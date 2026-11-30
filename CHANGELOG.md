@@ -6,6 +6,78 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Diagnostics
 and info). Update it in the release commit, before the tag.
 
+## [0.3.9] - 2026-11-30
+
+Select a word while you read and see what it means. The dictionaries are
+downloaded one language at a time and read on the device. This release
+also fixes the editor's saving, undo, lists and caret, and the EPUB reader
+and export.
+
+**Look up** is offered for any selection:
+- in a book, where it comes first on a phone's bar;
+- in a PDF;
+- in the OCR's Text pane;
+- on a scan's recognized line;
+- in the editor's context menu;
+- with Ctrl+D (⌘D on a Mac).
+
+On a phone the meaning opens in a sheet; on the desktop, in a panel under
+the word. It shows the dictionary form of the word you read (*caminetti* →
+*caminetto*), its senses with examples, its forms and the entries nearby.
+*Annotate with the definition* puts the meaning in a note on the passage.
+
+The dictionaries come from Wiktionary, one for each of the app's 37
+languages. They are under **Settings → Dictionaries**, and a missing one
+can be downloaded from the panel itself. Italian is 23 MB, English 72 MB.
+
+Where a language has its own Wiktionary, the definitions are in that
+language, with an English one for a word it lacks. No look-up ever goes
+to the network.
+
+### Added
+- **Look up** (*Significato*): the meaning of a selected word in books, PDFs, the OCR Text pane, a scan's lines and the editor, as a sheet on a phone and a panel under the word on the desktop, with Ctrl/⌘+D (#1379, #1383, #1384, #1385)
+- **Settings → Dictionaries**: a dictionary per language, downloaded, unpacked and indexed on the device, removable; a pack whose index cannot be built says so, with Retry (#1382)
+- **Dictionaries**: built from Wiktionary (CC BY-SA 4.0, GFDL) for the app's 37 languages; the language is the book's, the PDF's (chosen in the panel and kept per file, synced with the reading positions) or the library's spelling language (#1380, #1381)
+
+### Changed
+- **Flowcharts**: subgraphs are laid out as Mermaid does, with a compound layered layout, instead of in one row (#1302)
+- **EPUB export**: a folder's chapters follow the tree's order, and a picture from the web is downloaded into the book (#1308, #1309)
+- **Undo** on phones and tablets; an undo brings back the selection, and a paste or a cut is a step of its own (#1336, #1338, #1339)
+
+### Fixed
+- **Saving**:
+  - a note deleted or moved away with unsaved edits is no longer written back (#1321);
+  - an outside edit during a save, or with history off, is no longer overwritten silently (#1333, #1361, #1362);
+  - Windows waits for pending saves at shutdown (#1364);
+  - a symlinked note stays a link (#1368);
+  - a long-lined note keeps every line (#1320, #1369).
+- **Encoding**:
+  - a UTF-16 note opens and saves as UTF-16 (#1332);
+  - a Windows-1252 note is no longer rewritten as UTF-8 silently (#1367);
+  - a file outside a library keeps its BOM (#1334);
+  - lone CRs survive a save (#1366).
+- **Lists, Tab and Enter**: numbered lists renumber, and continuation lines, thematic breaks, task boxes and Tab inside code, maths and frontmatter behave (#1335, #1340–#1345, #1355).
+- **Caret and input**:
+  - word motion over emoji and long clusters;
+  - Up/Down keep the column;
+  - ⌘/⌥ arrows and ⌘⌫ on macOS and iOS;
+  - right-to-left lines;
+  - split surrogate pairs (#1346–#1354).
+- **Find**: Replace all acts on the current query's matches and says when it stops (#1330, #1331, #1370).
+- **Parsing and colouring**:
+  - an unclosed `<?` or `<![CDATA[` no longer freezes the editor (#1322);
+  - frontmatter and maths blocks are read as the editor shows them (#1323, #1324, #1371);
+  - bare URLs keep their `#fragment` (#1325);
+  - colouring follows quotes and fences (#1326–#1329, #1372, #1373).
+- **EPUB**:
+  - a nav in the spine, a self-closed `<title/>` and UTF-16 chapters no longer empty a book (#1303, #1304, #1312);
+  - export runs off the UI isolate, keeps the book's identifier and gives a BMP a fallback (#1305, #1307, #1310);
+  - highlights in a long book are quick (#1306);
+  - the picture cache is pruned (#1311);
+  - conversion fixes (#1313–#1316);
+  - *Open with* on every platform (#1318).
+- **Downloads**: cancelling a download (OCR, transcription, dictionaries) no longer leaves its partial file behind on Windows.
+
 ## [0.3.8] - 2026-11-20
 
 A book kept as one note exports as a book of chapters, and a book whose
