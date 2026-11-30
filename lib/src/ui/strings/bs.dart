@@ -4837,6 +4837,9 @@ final class BosnianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Piše se i „$spelling“';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definicija na engleskom';
+
+  @override
   String get lookUpDidYouMean => 'Možda misliš na';
 
   @override

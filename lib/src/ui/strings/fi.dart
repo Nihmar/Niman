@@ -4839,6 +4839,9 @@ final class FinnishStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Kirjoitetaan myös ”$spelling”';
 
   @override
+  String get lookUpDefinitionEnglish => 'Määritelmä englanniksi';
+
+  @override
   String get lookUpDidYouMean => 'Tarkoititko';
 
   @override

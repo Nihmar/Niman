@@ -80,6 +80,27 @@ void main() {
     expect(result.entries.map((e) => e.headword).toList(), ['amo', 'amare']);
   });
 
+  test('a word only the English sample has is found, in English, marked, '
+      'and the own edition words are not', () async {
+    final result = await service.lookUp('ancorare', 'it');
+    expect(result.outcome, DictionaryOutcome.found);
+    final entry = result.entries.single;
+    expect(entry.headword, 'ancorare');
+    expect(entry.definitions, 'en');
+    expect(entry.isFallback, isTrue);
+    expect(entry.credit.definitions, 'it');
+    expect(entry.sections.single.senses.single.text, 'to anchor');
+    // Its forms reach it, and say so.
+    final form = await service.lookUp('ancoro', 'it');
+    expect(form.entries.first.headword, 'ancorare');
+    expect(form.entries.first.isFallback, isTrue);
+    expect(form.entries.first.foundForm?.tags, contains('present'));
+    // An entry of the own edition is in its language, with no mark.
+    final own = (await service.lookUp('caminetto', 'it')).entries.single;
+    expect(own.definitions, 'it');
+    expect(own.isFallback, isFalse);
+  });
+
   test('a multi-word headword is found whole, from a selection', () async {
     final result = await service.lookUp('«a priori»', 'it');
     expect(result.entries.first.headword, 'a priori');

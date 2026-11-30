@@ -4944,6 +4944,9 @@ final class FrenchStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Écrit aussi « $spelling »';
 
   @override
+  String get lookUpDefinitionEnglish => 'Définition en anglais';
+
+  @override
   String get lookUpDidYouMean => 'Vouliez-vous dire';
 
   @override

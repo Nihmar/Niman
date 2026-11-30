@@ -4840,6 +4840,9 @@ final class MacedonianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Се пишува и „$spelling“';
 
   @override
+  String get lookUpDefinitionEnglish => 'Дефиниција на англиски';
+
+  @override
   String get lookUpDidYouMean => 'Дали мислевте';
 
   @override

@@ -4872,6 +4872,9 @@ final class SpanishStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'También se escribe «$spelling»';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definición en inglés';
+
+  @override
   String get lookUpDidYouMean => 'Quizá querías decir';
 
   @override

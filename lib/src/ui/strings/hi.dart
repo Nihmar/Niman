@@ -4748,6 +4748,9 @@ final class HindiStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => '“$spelling” भी लिखा जाता है';
 
   @override
+  String get lookUpDefinitionEnglish => 'अंग्रेज़ी में परिभाषा';
+
+  @override
   String get lookUpDidYouMean => 'क्या आपका मतलब था';
 
   @override

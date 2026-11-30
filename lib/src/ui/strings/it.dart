@@ -4842,6 +4842,9 @@ final class ItalianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Si scrive anche «$spelling»';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definizione in inglese';
+
+  @override
   String get lookUpDidYouMean => 'Cercavi';
 
   @override

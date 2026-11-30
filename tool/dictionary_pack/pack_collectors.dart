@@ -69,8 +69,9 @@ final class EntryCollector implements EntrySink {
 }
 
 /// Keeps, by lemma, what the English edition says of a language: that the
-/// lemma has an entry, and every form it lists for it, whether in the
-/// lemma's own entry or as the entry of the inflected form.
+/// lemma has an entry, the entry itself (the fallback of an own edition's
+/// pack), and every form it lists for it, whether in the lemma's own entry or
+/// as the entry of the inflected form.
 final class EnglishFactCollector implements EntrySink {
   /// Collects the facts of one language into [sorter].
   new(this.sorter);
@@ -82,10 +83,25 @@ final class EnglishFactCollector implements EntrySink {
   /// forms the parser drops (`form_filter.dart`), by reason.
   final FormsLeftOut formsLeftOut = {};
 
+  int _seq = 0;
+
   @override
   void add(SourceEntry entry) {
     final word = Uint8List.fromList(utf8.encode(entry.word));
     sorter.add(word, EnglishHeadword(entry.senses.length).encode());
+    // An entry whose every sense is a form of another is an inflection page:
+    // it gives a form its lemma (below) and is no entry of its own.
+    if (entry.senses.any((sense) => sense.formOf.isEmpty)) {
+      sorter.add(
+        word,
+        EnglishSection(
+          _seq++,
+          entry.senses.length,
+          renderSection(entry),
+          {for (final sense in entry.senses) ...sense.formOf}.toList(),
+        ).encode(),
+      );
+    }
     for (final form in entry.forms) {
       sorter.add(word, EnglishForm(form.form, form.tags.join(' ')).encode());
     }

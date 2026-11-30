@@ -14,6 +14,7 @@ final class DictionaryEntry {
     required this.headword,
     required this.language,
     required this.credit,
+    this.definitions = '',
     this.sections = const [],
     this.forms = const [],
     this.foundForm,
@@ -25,6 +26,17 @@ final class DictionaryEntry {
   /// The language the look-up was for (a Croatian book finds an entry of the
   /// Serbo-Croatian pack and reads `hr`).
   final String language;
+
+  /// The language its glosses are written in: the pack's (`credit`), unless
+  /// the entry is marked as a fallback (`data-definitions`), which an own
+  /// edition's pack uses for a word its edition lacks (`en`).
+  final String definitions;
+
+  /// Whether the glosses are in another language than the pack's own.
+  bool get isFallback =>
+      definitions.isNotEmpty &&
+      credit.definitions.isNotEmpty &&
+      definitions != credit.definitions;
 
   /// The parts of speech, in the order the pack lists them.
   final List<DictionarySection> sections;

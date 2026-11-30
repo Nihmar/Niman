@@ -4822,6 +4822,9 @@ final class SwedishStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Skrivs även ”$spelling”';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definition på engelska';
+
+  @override
   String get lookUpDidYouMean => 'Menade du';
 
   @override

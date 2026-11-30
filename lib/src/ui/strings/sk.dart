@@ -4831,6 +4831,9 @@ final class SlovakStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Píše sa aj „$spelling“';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definícia v angličtine';
+
+  @override
   String get lookUpDidYouMean => 'Mali ste na mysli';
 
   @override

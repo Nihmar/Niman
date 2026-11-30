@@ -4811,6 +4811,9 @@ final class CzechStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Píše se také „$spelling“';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definice v angličtině';
+
+  @override
   String get lookUpDidYouMean => 'Měli jste na mysli';
 
   @override

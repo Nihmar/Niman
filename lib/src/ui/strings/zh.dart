@@ -4317,6 +4317,9 @@ final class ChineseStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => '亦写作“$spelling”';
 
   @override
+  String get lookUpDefinitionEnglish => '英文释义';
+
+  @override
   String get lookUpDidYouMean => '您是不是要找';
 
   @override

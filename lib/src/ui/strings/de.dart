@@ -4905,6 +4905,9 @@ final class GermanStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Auch geschrieben „$spelling“';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definition auf Englisch';
+
+  @override
   String get lookUpDidYouMean => 'Meintest du';
 
   @override

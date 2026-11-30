@@ -4798,6 +4798,9 @@ final class IcelandicStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Einnig ritað „$spelling“';
 
   @override
+  String get lookUpDefinitionEnglish => 'Skilgreining á ensku';
+
+  @override
   String get lookUpDidYouMean => 'Áttirðu við';
 
   @override

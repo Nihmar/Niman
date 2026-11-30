@@ -4854,6 +4854,9 @@ final class SlovenianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Zapisano tudi „$spelling“';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definicija v angleščini';
+
+  @override
   String get lookUpDidYouMean => 'Ste mislili';
 
   @override

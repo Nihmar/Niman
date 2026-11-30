@@ -4881,6 +4881,9 @@ final class RomanianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Scris și „$spelling”';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definiție în engleză';
+
+  @override
   String get lookUpDidYouMean => 'Ai vrut să spui';
 
   @override

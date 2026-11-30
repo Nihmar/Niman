@@ -4881,6 +4881,9 @@ final class CatalanStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => "També s'escriu «$spelling»";
 
   @override
+  String get lookUpDefinitionEnglish => 'Definició en anglès';
+
+  @override
   String get lookUpDidYouMean => 'Potser volies dir';
 
   @override

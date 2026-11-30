@@ -2459,6 +2459,7 @@ final class AppStrings {
   static String get lookUpForms => _s.lookUpForms;
   static String lookUpAlsoSpelled(String spelling) =>
       _s.lookUpAlsoSpelled(spelling);
+  static String get lookUpDefinitionEnglish => _s.lookUpDefinitionEnglish;
   static String get lookUpDidYouMean => _s.lookUpDidYouMean;
   static String get lookUpNearby => _s.lookUpNearby;
   static String lookUpNoDefinition(String language) =>

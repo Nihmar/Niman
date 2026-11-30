@@ -55,13 +55,22 @@ String renderForm(String form, List<String> tags) =>
     '<span data-tags="${_tags(tags)}">${escapeHtml(form)}</span>';
 
 /// The whole entry of [headword]: its [sections], then its [forms] (each
-/// already rendered by [renderForm]).
+/// already rendered by [renderForm]). [definitions] is the language its
+/// glosses are written in when that is not the pack's own: a fallback entry
+/// says `en`.
 String renderEntry(
   String headword,
   Iterable<String> sections,
-  Iterable<String> forms,
-) {
-  final out = StringBuffer('<div class="entry"><h1>')
+  Iterable<String> forms, {
+  String? definitions,
+}) {
+  final out = StringBuffer('<div class="entry"')
+    ..write(
+      definitions == null
+          ? ''
+          : ' data-definitions="${escapeHtml(definitions)}"',
+    )
+    ..write('><h1>')
     ..write(escapeHtml(headword))
     ..write('</h1>');
   sections.forEach(out.write);

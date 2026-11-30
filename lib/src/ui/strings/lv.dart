@@ -4811,6 +4811,9 @@ final class LatvianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Raksta arī „$spelling“';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definīcija angļu valodā';
+
+  @override
   String get lookUpDidYouMean => 'Vai domājāt';
 
   @override

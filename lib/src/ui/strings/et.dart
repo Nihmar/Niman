@@ -4748,6 +4748,9 @@ final class EstonianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Kirjutatakse ka „$spelling“';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definitsioon inglise keeles';
+
+  @override
   String get lookUpDidYouMean => 'Kas mõtlesid';
 
   @override

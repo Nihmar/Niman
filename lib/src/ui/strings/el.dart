@@ -4960,6 +4960,9 @@ final class GreekStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Γράφεται και «$spelling»';
 
   @override
+  String get lookUpDefinitionEnglish => 'Ορισμός στα αγγλικά';
+
+  @override
   String get lookUpDidYouMean => 'Εννοούσατε';
 
   @override

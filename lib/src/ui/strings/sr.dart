@@ -4829,6 +4829,9 @@ final class SerbianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Пише се и „$spelling“';
 
   @override
+  String get lookUpDefinitionEnglish => 'Дефиниција на енглеском';
+
+  @override
   String get lookUpDidYouMean => 'Да ли сте мислили';
 
   @override

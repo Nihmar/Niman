@@ -20,6 +20,7 @@ import 'package:niman/src/dictionary/dictionary_result.dart';
 import 'package:niman/src/ui/dictionaries/dictionary_names.dart';
 import 'package:niman/src/ui/dictionary_panel/definition_text.dart';
 import 'package:niman/src/ui/dictionary_panel/entry_view.dart';
+import 'package:niman/src/ui/dictionary_panel/fallback_note.dart';
 import 'package:niman/src/ui/dictionary_panel/language_chooser.dart';
 import 'package:niman/src/ui/dictionary_panel/lookup_no_pack.dart';
 import 'package:niman/src/ui/dictionary_panel/lookup_session.dart';
@@ -358,6 +359,9 @@ final class _Header extends StatelessWidget {
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
+                if (result?.outcome == DictionaryOutcome.found &&
+                    FallbackNote.applies(groups.first.entry))
+                  const FallbackNote(size: 14),
               ],
             ),
           ),

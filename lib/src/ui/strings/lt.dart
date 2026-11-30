@@ -4869,6 +4869,9 @@ final class LithuanianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Taip pat rašoma „$spelling“';
 
   @override
+  String get lookUpDefinitionEnglish => 'Apibrėžimas anglų kalba';
+
+  @override
   String get lookUpDidYouMean => 'Ar turėjote omenyje';
 
   @override

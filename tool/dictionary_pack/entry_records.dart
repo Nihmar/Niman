@@ -79,6 +79,7 @@ sealed class EnglishFact {
     if (value[0] == 0) {
       return EnglishHeadword(ByteData.sublistView(value).getUint32(1));
     }
+    if (value[0] == 2) return EnglishSection.decode(value);
     final text = utf8.decode(Uint8List.sublistView(value, 1));
     final tab = text.indexOf('\t');
     return EnglishForm(text.substring(tab + 1), text.substring(0, tab));
@@ -114,4 +115,53 @@ final class EnglishForm extends EnglishFact {
 
   /// The value of a sort record.
   Uint8List encode() => Uint8List.fromList([1, ...utf8.encode('$tags\t$form')]);
+}
+
+/// The English edition has a lemma entry for the headword, rendered: the
+/// fallback an own edition's pack uses when its own edition lacks the word.
+/// Only an entry with a sense that is not a form of another has one.
+final class EnglishSection extends EnglishFact {
+  /// The [section] of [senses] senses; [seq] keeps the English edition's
+  /// order, and [formOf] are the lemmas its section names.
+  const new(this.seq, this.senses, this.section, this.formOf);
+
+  factory decode(Uint8List value) {
+    final data = ByteData.sublistView(value);
+    final textEnd = 17 + data.getUint32(13);
+    final lemmas = utf8.decode(Uint8List.sublistView(value, textEnd));
+    return EnglishSection(
+      data.getUint64(1),
+      data.getUint32(9),
+      utf8.decode(Uint8List.sublistView(value, 17, textEnd)),
+      lemmas.isEmpty ? const [] : lemmas.split('\n'),
+    );
+  }
+
+  /// What the sort keeps equal headwords in the input's order by.
+  final int seq;
+
+  /// The senses in [section].
+  final int senses;
+
+  /// The rendered `<section>`.
+  final String section;
+
+  /// The lemmas the section is an inflected form or spelling of.
+  final List<String> formOf;
+
+  /// The value of a sort record.
+  Uint8List encode() {
+    final text = utf8.encode(section);
+    final lemmas = utf8.encode(formOf.join('\n'));
+    final bytes = Uint8List(17 + text.length + lemmas.length);
+    ByteData.sublistView(bytes)
+      ..setUint8(0, 2)
+      ..setUint64(1, seq)
+      ..setUint32(9, senses)
+      ..setUint32(13, text.length);
+    bytes
+      ..setRange(17, 17 + text.length, text)
+      ..setRange(17 + text.length, bytes.length, lemmas);
+    return bytes;
+  }
 }

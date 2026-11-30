@@ -4866,6 +4866,9 @@ final class BelarusianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Таксама пішацца «$spelling»';
 
   @override
+  String get lookUpDefinitionEnglish => 'Азначэнне па-англійску';
+
+  @override
   String get lookUpDidYouMean => 'Магчыма, вы мелі на ўвазе';
 
   @override

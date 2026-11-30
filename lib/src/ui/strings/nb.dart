@@ -4785,6 +4785,9 @@ final class NorwegianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Skrives også «$spelling»';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definisjon på engelsk';
+
+  @override
   String get lookUpDidYouMean => 'Mente du';
 
   @override

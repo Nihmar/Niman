@@ -4864,6 +4864,9 @@ final class BasqueStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => '«$spelling» ere idazten da';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definizioa ingelesez';
+
+  @override
   String get lookUpDidYouMean => 'Agian hau esan nahi zenuen';
 
   @override

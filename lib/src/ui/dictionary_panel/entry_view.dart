@@ -5,6 +5,7 @@ import 'package:niman/src/dictionary/dictionary_run.dart';
 import 'package:niman/src/dictionary/dictionary_section.dart';
 import 'package:niman/src/dictionary/dictionary_sense.dart';
 import 'package:niman/src/ui/dictionary_panel/definition_text.dart';
+import 'package:niman/src/ui/dictionary_panel/fallback_note.dart';
 import 'package:niman/src/ui/dictionary_panel/grammar_names.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -69,6 +70,7 @@ final class EntryView extends StatelessWidget {
               from,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
+          if (FallbackNote.applies(entry)) FallbackNote(size: fontSize),
           const SizedBox(height: 4),
         ],
         for (final section in entry.sections)

@@ -17,6 +17,7 @@ import 'entry_records.dart';
 import 'external_sorter.dart';
 import 'largest_entries.dart';
 import 'pack_collectors.dart';
+import 'pack_groups.dart';
 import 'pack_ifo.dart';
 import 'pack_languages.dart';
 import 'pack_report.dart';
@@ -58,7 +59,7 @@ PackReport writePack(
   final keys = File(p.join(setup.workDir.path, '$id.keys'));
   final keyWriter = BufferedFileWriter(keys);
   final syn = ExternalSorter(setup.workDir, '$id.syn', setup.budget);
-  final cursor = facts == null ? null : _FactCursor(facts);
+  final cursor = facts == null ? null : FactCursor(facts);
 
   var headwords = 0;
   var inflectionHeadwords = 0;
@@ -70,8 +71,10 @@ PackReport writePack(
   var sharedHeadwords = 0;
   var sharedOwnSenses = 0;
   var sharedEnglishSenses = 0;
+  var fallbackHeadwords = 0;
+  var mergedLemmas = 0;
 
-  for (final group in _groups(collector.sorter.drain())) {
+  for (final group in packGroups(collector.sorter.drain(), cursor)) {
     final headword = utf8.decode(group.key);
     final sections = <String>[];
     final formOf = <String>{};
@@ -90,11 +93,16 @@ PackReport writePack(
         );
       }
     }
+    // The own edition's entry wins; the English edition's stands in only for
+    // a headword the own edition lacks, and only its lemma entries do.
+    final fallback = [...group.facts.whereType<EnglishSection>()];
+    final isFallback = group.records.isEmpty;
+    if (isFallback && fallback.isEmpty) continue;
     if (cursor != null) {
       final known = {for (final (_, form) in spans.values) form};
       var english = 0;
       var hasEnglishHeadword = false;
-      for (final fact in cursor.factsFor(group.key)) {
+      for (final fact in group.facts) {
         switch (fact) {
           case EnglishHeadword(:final senses):
             hasEnglishHeadword = true;
@@ -102,15 +110,24 @@ PackReport writePack(
           case EnglishForm(:final form, :final tags):
             if (form != headword && known.add(form)) {
               spans['$tags\t$form'] = (tags, form);
-              formsFromEnglish++;
+              if (!isFallback) formsFromEnglish++;
             }
+          case EnglishSection():
         }
       }
-      if (hasEnglishHeadword) {
+      if (isFallback) {
+        for (final section in fallback) {
+          sections.add(section.section);
+          formOf.addAll(section.formOf);
+          groupSenses += section.senses;
+        }
+        fallbackHeadwords++;
+      } else if (hasEnglishHeadword) {
         sharedHeadwords++;
         sharedOwnSenses += groupSenses;
         sharedEnglishSenses += english;
       }
+      if (fallback.isNotEmpty) mergedLemmas++;
     }
 
     // The entry lists a few of the forms; the `.syn` below gets all of them.
@@ -119,7 +136,7 @@ PackReport writePack(
       renderEntry(headword, sections, [
         for (final (tags, form) in listed)
           renderForm(form, tags.isEmpty ? const [] : tags.split(' ')),
-      ]),
+      ], definitions: isFallback ? fallbackLanguage : null),
     );
     largest.add(headword, html.length);
     if (html.length > entryBytesMax) entryBytesMax = html.length;
@@ -166,7 +183,6 @@ PackReport writePack(
       inflectionHeadwords++;
     }
   }
-  cursor?.finish();
   dict.close();
   idx.close();
   keyWriter.close();
@@ -177,6 +193,7 @@ PackReport writePack(
   writeIfo(file('ifo'), (
     language: setup.language,
     definitions: setup.definitions,
+    fallback: cursor == null ? null : fallbackLanguage,
     source: setup.source,
     wordCount: headwords,
     synWordCount: synRecords,
@@ -220,6 +237,9 @@ PackReport writePack(
             sharedOwnSenses: sharedOwnSenses,
             sharedEnglishSenses: sharedEnglishSenses,
             formsFromEnglish: formsFromEnglish,
+            englishLemmas: cursor.lemmas,
+            fallbackHeadwords: fallbackHeadwords,
+            mergedLemmas: mergedLemmas,
           ),
   );
 }
@@ -258,66 +278,4 @@ int _writeSyn(ExternalSorter syn, File keys, File target) {
   headwords.close();
   out.close();
   return count;
-}
-
-/// The records of one headword.
-typedef _Group = ({Uint8List key, List<SortRecord> records});
-
-Iterable<_Group> _groups(Iterable<SortRecord> sorted) sync* {
-  Uint8List? key;
-  var records = <SortRecord>[];
-  for (final record in sorted) {
-    if (key != null && compareBytes(key, record.key) != 0) {
-      yield (key: key, records: records);
-      records = [];
-    }
-    key = record.key;
-    records.add(record);
-  }
-  if (key != null) yield (key: key, records: records);
-}
-
-/// The English edition's facts, read forward in step with the entries.
-final class _FactCursor {
-  new(Iterable<SortRecord> records) : _iterator = records.iterator {
-    _advance();
-  }
-
-  final Iterator<SortRecord> _iterator;
-  SortRecord? _head;
-  Uint8List? _lastHeadword;
-
-  /// The distinct lemmas the English edition has an entry for, and the senses
-  /// of them: complete once [finish] has run.
-  int headwords = 0;
-  int senses = 0;
-
-  void _advance() => _head = _iterator.moveNext() ? _iterator.current : null;
-
-  /// The facts of exactly [key]. The facts of keys before it are passed over
-  /// (and counted), since the entries arrive in the same order.
-  List<EnglishFact> factsFor(Uint8List key) {
-    final facts = <EnglishFact>[];
-    for (var head = _head; head != null; head = _head) {
-      final order = compareStarDictKeys(head.key, key);
-      if (order > 0) break;
-      final fact = EnglishFact.decode(head.value);
-      if (fact is EnglishHeadword) {
-        final last = _lastHeadword;
-        if (last == null || compareBytes(last, head.key) != 0) headwords++;
-        _lastHeadword = head.key;
-        senses += fact.senses;
-      }
-      if (order == 0) facts.add(fact);
-      _advance();
-    }
-    return facts;
-  }
-
-  /// Counts what the entries left behind.
-  void finish() {
-    for (var head = _head; head != null; head = _head) {
-      factsFor(head.key);
-    }
-  }
 }

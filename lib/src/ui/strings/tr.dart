@@ -4763,6 +4763,9 @@ final class TurkishStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Ayrıca “$spelling” yazılır';
 
   @override
+  String get lookUpDefinitionEnglish => 'İngilizce tanım';
+
+  @override
   String get lookUpDidYouMean => 'Bunu mu demek istediniz';
 
   @override

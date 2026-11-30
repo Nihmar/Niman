@@ -373,6 +373,86 @@ void main() {
     expect(title(tester), 'књига');
   });
 
+  group('an entry glossed in English by an Italian pack', () {
+    DictionaryEntry entry(String headword, {String? definitions}) =>
+        DictionaryEntry(
+          headword: headword,
+          language: 'it',
+          definitions: definitions ?? 'it',
+          credit: const DictionaryCredit(
+            bookName: 'Niman it',
+            definitions: 'it',
+          ),
+          sections: [
+            const DictionarySection(
+              'verb',
+              senses: [
+                DictionarySense([DictionaryRun('A meaning.')]),
+              ],
+            ),
+          ],
+        );
+
+    Future<DictionaryLookupSession> show(
+      WidgetTester tester,
+      List<DictionaryEntry> entries,
+    ) async {
+      final session = await open(
+        tester,
+        entries.first.headword,
+        'it',
+        lookUp: (selection, language) async => DictionaryResult(
+          outcome: DictionaryOutcome.found,
+          selection: selection,
+          language: language,
+          packId: 'niman-it',
+          matched: selection,
+          entries: entries,
+        ),
+      );
+      await settled(tester, session);
+      return session;
+    }
+
+    final note = find.text(AppStrings.lookUpDefinitionEnglish);
+
+    testWidgets('says so under the headword, in the header', (tester) async {
+      await show(tester, [entry('ancorare', definitions: 'en')]);
+      expect(note, findsOne);
+      expect(
+        tester.getTopLeft(note).dy,
+        greaterThan(
+          tester.getTopLeft(find.byKey(const Key('lookup-subtitle'))).dy,
+        ),
+      );
+      // The credit stays the pack's.
+      expect(
+        tester.widget<Text>(find.byKey(const Key('lookup-credit'))).data,
+        'Niman it',
+      );
+    });
+
+    testWidgets("an entry in the pack's language says nothing", (tester) async {
+      await show(tester, [entry('amare')]);
+      expect(note, findsNothing);
+    });
+
+    testWidgets('only the entry that is a fallback says it', (tester) async {
+      await show(tester, [entry('amo'), entry('ancorare', definitions: 'en')]);
+      expect(note, findsOne);
+      // It is under the second entry's heading, in the body.
+      expect(
+        tester.getTopLeft(note).dy,
+        greaterThan(tester.getTopLeft(find.text('ancorare')).dy),
+      );
+    });
+
+    testWidgets("the first entry's note is not said twice", (tester) async {
+      await show(tester, [entry('ancorare', definitions: 'en'), entry('amo')]);
+      expect(note, findsOne);
+    });
+  });
+
   testWidgets('a section that is an inflected form says which lemma, and the '
       'lemma looks itself up, with a way back', (tester) async {
     await withFixturePacks(tester);

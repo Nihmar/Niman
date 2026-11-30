@@ -48,9 +48,19 @@ final class DictionaryEntryParser {
     ];
     if (sections.isEmpty) sections = _asText(root);
     final entryHeadword = headword.isEmpty ? matched : headword;
+    // A fallback entry says on its root which language it is glossed in; the
+    // others are in the pack's.
+    final marked = root
+        .outermost('div', 'entry')
+        .firstOrNull
+        ?.attributes['data-definitions']
+        ?.trim();
     return DictionaryEntry(
       headword: entryHeadword,
       language: language,
+      definitions: marked == null || marked.isEmpty
+          ? credit.definitions
+          : marked,
       credit: credit,
       sections: sections,
       forms: forms,

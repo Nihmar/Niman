@@ -286,6 +286,66 @@ void main() {
     }
   });
 
+  group('the language of the definitions', () {
+    const english = DictionaryCredit(
+      bookName: 'Niman it',
+      definitions: 'it',
+      source: 'it.wiktionary+en.wiktionary',
+    );
+
+    DictionaryEntry read(String html, [DictionaryCredit credit = english]) =>
+        DictionaryEntryParser.parse(
+          html,
+          language: 'it',
+          matched: 'ancorare',
+          credit: credit,
+        );
+
+    test("an entry with no attribute is in the pack's language", () {
+      final entry = read(
+        '<div class="entry"><h1>ancorare</h1><section data-pos="verb" '
+        'data-tags=""><ol><li>Fermare con l\'ancora.</li></ol></section></div>',
+      );
+      expect(entry.definitions, 'it');
+      expect(entry.isFallback, isFalse);
+    });
+
+    test('a marked entry says its own, and is a fallback', () {
+      final entry = read(
+        '<div class="entry" data-definitions="en"><h1>ancorare</h1>'
+        '<section data-pos="verb" data-tags=""><ol><li>to anchor</li></ol>'
+        '</section></div>',
+      );
+      expect(entry.definitions, 'en');
+      expect(entry.isFallback, isTrue);
+      expect(entry.sections.single.senses.single.text, 'to anchor');
+    });
+
+    test("a mark that is the pack's own language is no fallback", () {
+      final entry = read(
+        '<div class="entry" data-definitions="it"><h1>ancorare</h1>'
+        '<section data-pos="verb" data-tags=""><ol><li>x</li></ol></section>'
+        '</div>',
+      );
+      expect(entry.isFallback, isFalse);
+    });
+
+    test('an empty mark, or a pack that says nothing, is none', () {
+      final empty = read(
+        '<div class="entry" data-definitions=""><h1>a</h1>'
+        '<section data-pos="verb" data-tags=""><ol><li>x</li></ol></section>'
+        '</div>',
+      );
+      expect(empty.definitions, 'it');
+      expect(empty.isFallback, isFalse);
+      final unknown = read(
+        '<div class="entry" data-definitions="en"><h1>a</h1></div>',
+        _credit,
+      );
+      expect(unknown.isFallback, isFalse);
+    });
+  });
+
   test('the credit is made from an .ifo', () {
     final ifo = StardictIfo.parse(
       "StarDict's dict ifo file\nbookname=Niman it\nlicense=CC BY-SA\n"

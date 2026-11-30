@@ -4834,6 +4834,9 @@ final class PortugueseStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Também escrito «$spelling»';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definição em inglês';
+
+  @override
   String get lookUpDidYouMean => 'Quis dizer';
 
   @override

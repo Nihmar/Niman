@@ -4877,6 +4877,9 @@ final class PolishStrings extends Strings {
       'Zapisywane też jako „$spelling”';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definicja po angielsku';
+
+  @override
   String get lookUpDidYouMean => 'Czy chodziło o';
 
   @override

@@ -2534,6 +2534,7 @@ abstract base class Strings {
   String lookUpFormOfPlain(String lemma);
   String get lookUpForms;
   String lookUpAlsoSpelled(String spelling);
+  String get lookUpDefinitionEnglish;
   String get lookUpDidYouMean;
   String get lookUpNearby;
   String lookUpNoDefinition(String language);

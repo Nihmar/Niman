@@ -4779,6 +4779,9 @@ final class DanishStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Skrives også »$spelling«';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definition på engelsk';
+
+  @override
   String get lookUpDidYouMean => 'Mente du';
 
   @override

@@ -4826,6 +4826,9 @@ final class HungarianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Írják így is: „$spelling”';
 
   @override
+  String get lookUpDefinitionEnglish => 'Meghatározás angolul';
+
+  @override
   String get lookUpDidYouMean => 'Erre gondoltál';
 
   @override

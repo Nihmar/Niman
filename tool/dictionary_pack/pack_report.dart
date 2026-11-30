@@ -13,6 +13,9 @@ final class EnglishComparison {
     required this.sharedOwnSenses,
     required this.sharedEnglishSenses,
     required this.formsFromEnglish,
+    required this.englishLemmas,
+    required this.fallbackHeadwords,
+    required this.mergedLemmas,
   });
 
   /// The headwords the English edition has for the language.
@@ -33,9 +36,24 @@ final class EnglishComparison {
   /// The forms the own edition's pack gained from the English one.
   final int formsFromEnglish;
 
+  /// The headwords the English edition has an entry for that is not an
+  /// inflection page (a lemma).
+  final int englishLemmas;
+
+  /// The entries the pack took from the English edition, for words its own
+  /// edition lacks.
+  final int fallbackHeadwords;
+
+  /// Of the English lemmas, those the merged pack has, from either edition.
+  final int mergedLemmas;
+
   /// The share of the English edition's headwords the own edition has.
   double get coverage =>
       englishHeadwords == 0 ? 0 : sharedHeadwords / englishHeadwords;
+
+  /// The share of the English edition's lemmas the merged pack has.
+  double get mergedCoverage =>
+      englishLemmas == 0 ? 0 : mergedLemmas / englishLemmas;
 
   /// The own edition's senses for each of the shared headwords, against the
   /// English edition's.
@@ -52,6 +70,10 @@ final class EnglishComparison {
     'sharedEnglishSenses': sharedEnglishSenses,
     'senseRatio': _round(senseRatio),
     'formsFromEnglish': formsFromEnglish,
+    'englishLemmas': englishLemmas,
+    'fallbackHeadwords': fallbackHeadwords,
+    'mergedLemmas': mergedLemmas,
+    'mergedCoverage': _round(mergedCoverage),
   };
 }
 
@@ -160,7 +182,11 @@ final class PackReport {
     'skipped': skipped,
     'formsLeftOut': formsLeftOut,
     'fileSizes': fileSizes,
-    if (comparison != null) 'english': comparison!.toJson(),
+    if (comparison case final c?)
+      'english': {
+        ...c.toJson(),
+        'ownHeadwords': headwords - c.fallbackHeadwords,
+      },
   };
 
   /// The readable lines of the report.
@@ -214,7 +240,15 @@ final class PackReport {
           'english ${c.sharedEnglishSenses} '
           '(ratio ${c.senseRatio.toStringAsFixed(2)})',
         )
-        ..writeln('    forms from english ${c.formsFromEnglish}');
+        ..writeln('    forms from english ${c.formsFromEnglish}')
+        ..writeln(
+          '    entries            own ${headwords - c.fallbackHeadwords}, '
+          'fallback from english ${c.fallbackHeadwords}',
+        )
+        ..writeln(
+          '    merged coverage    ${c.mergedLemmas} of ${c.englishLemmas} '
+          'english lemmas (${(c.mergedCoverage * 100).toStringAsFixed(1)}%)',
+        );
     }
     return out.toString();
   }

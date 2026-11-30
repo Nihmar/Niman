@@ -7,6 +7,10 @@ import 'pack_languages.dart';
 /// The version of the format [writeIfo] writes: `niman-pack`.
 const int packFormatVersion = 1;
 
+/// The language of the glosses a merged pack falls back to: an own edition's
+/// pack takes a word its edition lacks from the English one.
+const String fallbackLanguage = 'en';
+
 /// The attribution every pack carries in its `description`: the licences of
 /// Wiktionary's text, and the citation wiktextract asks for.
 const String packAttribution =
@@ -19,6 +23,7 @@ const String packAttribution =
 typedef IfoFacts = ({
   PackLanguage language,
   String definitions,
+  String? fallback,
   String source,
   int wordCount,
   int synWordCount,
@@ -49,6 +54,7 @@ String ifoText(IfoFacts facts) {
     ('niman-pack', '$packFormatVersion'),
     ('languages', language.languages.join(',')),
     ('definitions', facts.definitions),
+    if (facts.fallback case final fallback?) ('fallback', fallback),
     ('source', facts.source),
     ('license', 'CC BY-SA 4.0; GFDL'),
   ];

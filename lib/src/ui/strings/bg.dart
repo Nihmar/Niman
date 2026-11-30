@@ -4829,6 +4829,9 @@ final class BulgarianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Пише се и „$spelling“';
 
   @override
+  String get lookUpDefinitionEnglish => 'Определение на английски';
+
+  @override
   String get lookUpDidYouMean => 'Може би имахте предвид';
 
   @override

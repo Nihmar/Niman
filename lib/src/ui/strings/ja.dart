@@ -4423,6 +4423,9 @@ final class JapaneseStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => '別の表記:「$spelling」';
 
   @override
+  String get lookUpDefinitionEnglish => '英語の定義';
+
+  @override
   String get lookUpDidYouMean => 'もしかして';
 
   @override

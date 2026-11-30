@@ -4860,6 +4860,9 @@ final class UkrainianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Також пишеться «$spelling»';
 
   @override
+  String get lookUpDefinitionEnglish => 'Визначення англійською';
+
+  @override
   String get lookUpDidYouMean => 'Можливо, ви мали на увазі';
 
   @override

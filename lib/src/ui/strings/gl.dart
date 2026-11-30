@@ -4838,6 +4838,9 @@ final class GalicianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Tamén se escribe «$spelling»';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definición en inglés';
+
+  @override
   String get lookUpDidYouMean => 'Querías dicir';
 
   @override

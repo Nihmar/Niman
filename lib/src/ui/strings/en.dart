@@ -4745,6 +4745,9 @@ final class EnglishStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Also written «$spelling»';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definition in English';
+
+  @override
   String get lookUpDidYouMean => 'Did you mean';
 
   @override

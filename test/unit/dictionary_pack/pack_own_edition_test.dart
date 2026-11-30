@@ -61,6 +61,7 @@ void main() {
     test('the .ifo says the glosses are Italian, from two editions', () {
       final it = readPack('with-english');
       expect(it.ifo['definitions'], 'it');
+      expect(it.ifo['fallback'], 'en');
       expect(it.ifo['source'], 'it.wiktionary+en.wiktionary');
       expect(it.ifo['languages'], 'it');
       expect(it.ifo['website'], 'https://it.wiktionary.org');
@@ -74,6 +75,7 @@ void main() {
         'amare',
         'amo',
         'ancora',
+        'ancorare',
         'caminetto',
         'ghiaccio',
         'ghiaccioli',
@@ -103,6 +105,34 @@ void main() {
       expect(it.html('amare'), contains('<span class="q">sentimenti</span>'));
     });
 
+    test('a word only the English edition has is in the pack, marked', () {
+      final it = readPack('with-english');
+      expect(
+        it.html('ancorare'),
+        startsWith(
+          '<div class="entry" data-definitions="en"><h1>ancorare</h1>'
+          '<section data-pos="verb" data-tags=""><ol>'
+          '<li><span class="q">transitive</span> to anchor</li></ol>'
+          '</section><div class="forms">',
+        ),
+      );
+      expect(it.html('ancorare'), contains('>ancoro</span>'));
+      // The pack's own entries carry no mark: they are in its language.
+      for (final word in ['ancora', 'amare', 'caminetto', 'ghiaccio']) {
+        expect(
+          it.html(word),
+          isNot(contains('data-definitions')),
+          reason: word,
+        );
+      }
+    });
+
+    test('an English inflection page is no entry, only a way to its lemma', () {
+      final it = readPack('with-english');
+      expect(it.find('caminetti'), isNull);
+      expect(it.lemmasOf('caminetti'), ['caminetto']);
+    });
+
     test('the English edition completes the forms of the lemmas it has', () {
       final it = readPack('with-english');
       // caminetto's own entry lists no form; the English one lists caminetti
@@ -115,10 +145,11 @@ void main() {
       // The pack's own forms stay, and a form equal to the headword is none.
       expect(it.lemmasOf('ghiacci'), ['ghiaccio']);
       expect(it.lemmasOf('ghiaccio'), isEmpty);
-      // ancorare is not in the own edition: its forms have no lemma to point
-      // at, so neither ancoro nor ancora reaches it.
-      expect(it.lemmasOf('ancoro'), isEmpty);
-      expect(it.lemmasOf('ancora'), isEmpty);
+      // ancorare is only in the English edition, which stands in for it: its
+      // forms reach it. ancora keeps its record, being a headword whose own
+      // entry does not name ancorare.
+      expect(it.lemmasOf('ancoro'), ['ancorare']);
+      expect(it.lemmasOf('ancora'), ['ancorare']);
       // amo is a headword here and a form of amare: its entry does not name
       // amare, so it keeps the record.
       expect(it.lemmasOf('amo'), ['amare']);
@@ -126,7 +157,7 @@ void main() {
       // names ghiacciolo in a form-of paragraph: no record.
       expect(it.lemmasOf('ghiaccioli'), isEmpty);
       expect(it.html('ghiaccioli'), contains('class="form-of"'));
-      expect(it.syn, hasLength(6));
+      expect(it.syn, hasLength(8));
     });
 
     test('every key is found, in either file', () {
@@ -142,8 +173,8 @@ void main() {
     test('the report sets the own edition against the English one', () {
       final c = report.comparison!;
       // English Italian: caminetto, caminetti, ancora, ancorare, amare, amo,
-      // a priori. Own: those but caminetti and ancorare, and ghiaccio and
-      // ghiaccioli.
+      // a priori. Own: those but caminetti (an inflection page) and
+      // ancorare, and ghiaccio and ghiaccioli.
       expect(c.englishHeadwords, 7);
       expect(c.englishSenses, 11);
       expect(c.sharedHeadwords, 5);
@@ -152,10 +183,15 @@ void main() {
       expect(c.sharedEnglishSenses, 9);
       expect(c.senseRatio, closeTo(7 / 9, 1e-9));
       expect(c.formsFromEnglish, 5);
-      expect(report.headwords, 8);
+      // The English lemmas are those but caminetti; the merged pack has all.
+      expect(c.englishLemmas, 6);
+      expect(c.fallbackHeadwords, 1);
+      expect(c.mergedLemmas, 6);
+      expect(c.mergedCoverage, 1);
+      expect(report.headwords, 9);
       expect(report.inflectionHeadwords, 1);
       expect(report.sourceEntries, 9);
-      expect(report.senses, 10);
+      expect(report.senses, 11);
       expect(report.skipped, isEmpty);
       expect(report.summary(), contains('coverage 71.4%'));
     });
@@ -165,6 +201,7 @@ void main() {
     test("forms are the own edition's alone, and it says so", () {
       final it = readPack('alone');
       expect(it.ifo['source'], 'it.wiktionary');
+      expect(it.ifo.containsKey('fallback'), isFalse);
       expect(it.lemmasOf('caminetti'), isEmpty);
       expect(it.lemmasOf('ghiacci'), ['ghiaccio']);
       expect(alone.comparison, isNull);

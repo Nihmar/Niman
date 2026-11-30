@@ -4843,6 +4843,9 @@ final class AlbanianStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Shkruhet edhe «$spelling»';
 
   @override
+  String get lookUpDefinitionEnglish => 'Përkufizim në anglisht';
+
+  @override
   String get lookUpDidYouMean => 'Mos e keni fjalën për';
 
   @override

@@ -4860,6 +4860,9 @@ final class DutchStrings extends Strings {
   String lookUpAlsoSpelled(String spelling) => 'Ook geschreven als “$spelling”';
 
   @override
+  String get lookUpDefinitionEnglish => 'Definitie in het Engels';
+
+  @override
   String get lookUpDidYouMean => 'Bedoel je';
 
   @override
