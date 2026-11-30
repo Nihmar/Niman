@@ -50,7 +50,9 @@ const AppLogger _log = AppLogger(name: 'dictionary');
 /// from; a phone's sheet has no use for it. [annotate] annotates the
 /// passage with the definition, null where the surface cannot, and
 /// [onLanguage] is told the language the reader picked in the panel, to be
-/// kept for the file.
+/// kept for the file. A scan's line passes its [words] with the index of
+/// the [chosenWord], which is [selection]: the panel heads the meaning with
+/// them as chips.
 ///
 /// With a panel already open on a desktop, it is updated in place and the
 /// future completes at once.
@@ -62,6 +64,8 @@ Future<void> showDictionaryLookup(
   Rect? anchor,
   DictionaryAnnotate? annotate,
   ValueChanged<String>? onLanguage,
+  List<String> words = const [],
+  int chosenWord = 0,
 }) async {
   final container = ProviderScope.containerOf(context, listen: false);
   final navigator = Navigator.of(context, rootNavigator: true);
@@ -83,7 +87,7 @@ Future<void> showDictionaryLookup(
   if (DictionaryPopup.current case final open?) {
     open.session
       ..onLanguage = onLanguage
-      ..restart(text, code).ignore();
+      ..restart(text, code, words: words, chosen: chosenWord).ignore();
     open.update(anchor: here, annotate: annotate);
     return;
   }
@@ -103,6 +107,8 @@ Future<void> showDictionaryLookup(
             .handleError((Object _) {})
             .asBroadcastStream(),
     onLanguage: onLanguage,
+    words: words,
+    chosen: chosenWord,
   );
   void openSettings() => unawaited(_openSettings(navigator, container));
   if (pointerDense(Theme.of(context))) {

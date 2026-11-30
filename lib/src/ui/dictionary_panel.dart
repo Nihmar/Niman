@@ -6,6 +6,7 @@
 /// their place; a foot with the pack's name and licence and the two actions,
 /// Copy and Annotate with the definition. The icons stay where they are
 /// whatever the answer, greyed when there is nothing to copy or annotate.
+/// A scan's line adds its words as chips above the header.
 library;
 
 import 'dart:async';
@@ -23,6 +24,7 @@ import 'package:niman/src/ui/dictionary_panel/language_chooser.dart';
 import 'package:niman/src/ui/dictionary_panel/lookup_no_pack.dart';
 import 'package:niman/src/ui/dictionary_panel/lookup_session.dart';
 import 'package:niman/src/ui/dictionary_panel/lookup_states.dart';
+import 'package:niman/src/ui/dictionary_panel/word_chips.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Annotates the passage with [definition], the text of the look-up.
@@ -136,6 +138,21 @@ final class _DictionaryPanelState extends State<DictionaryPanel> {
         mainAxisSize: widget.fill ? MainAxisSize.max : MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          // A scan's line: its words, over the meaning of the chosen one.
+          if (session.words.isNotEmpty) ...[
+            Padding(
+              padding: EdgeInsets.only(top: widget.compact ? 10 : 4),
+              child: LookupWordChips(
+                words: session.words,
+                chosen: session.chosen,
+                padding: pad,
+                compact: widget.compact,
+                onChosen: (i) => unawaited(session.chooseWord(i)),
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Divider(height: 1),
+          ],
           _Header(
             session: session,
             padding: pad,
