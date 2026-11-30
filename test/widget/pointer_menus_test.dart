@@ -256,6 +256,7 @@ void main() {
                   ),
                   ContextMenuButtonItem(label: 'Annotate', onPressed: () {}),
                 ],
+                shortcuts: const {'Annotate': 'Ctrl+D'},
               ),
             ),
           ],
@@ -269,6 +270,8 @@ void main() {
         );
       }
       expect(find.text('Annotate'), findsOne);
+      // The keys of an entry that has some are written at its end.
+      expect(find.text('Ctrl+D'), findsOne);
     });
   });
 
