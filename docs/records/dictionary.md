@@ -688,6 +688,49 @@ from the key.
 **Strings:** 22, plus the grammar's 54 names, in all 37 locales. They are
 machine-translated and await a check by native readers.
 
+### As built: a scan's line (#1384, 2026-11-30)
+
+**The menu.** The line's menu moved out of the PDF view into
+`ui/pdf_line_menu.dart`. *Significato* comes first in it, and is greyed
+when the line has no letters. `PdfLookUp.lookUpLine` uses the file's
+language, as a selection does. *Annotate with the definition* annotates
+the line: its page, with its text as the quote.
+
+**Cutting the line into words.** `dictionary/line_words.dart` does it.
+- A word is letters, marks and digits, kept together across an
+  apostrophe, a hyphen or a soft hyphen (*dell'acqua*, *porta-lettere*).
+- A hyphen at the line's end stays with its word. The engine trims it, so
+  *cam-* does not find *cammino*: joining it to the next line would need
+  a neighbouring line the pane does not have.
+- Tokens with no letter are dropped.
+- Han script gives one chip per character, and a kana run stays whole.
+  Chinese loses its words of several characters this way. ICU word
+  boundaries or per-word boxes would be the real fix.
+
+**The word under the tap.** `OcrLineTap` carries the tap's point, the
+line's box in window coordinates (zoom included) and the fraction along
+it.
+- The fraction becomes a place along the text by estimated widths:
+  - 0.5 for *i*, *l* and punctuation;
+  - 1.5 for *m* and *w*;
+  - 1.2 for capitals;
+  - 0.55 for a space;
+  - 2 for full-width CJK.
+- The word containing that place is chosen; between two words, the nearer
+  one.
+- Counting characters instead would pick the wrong word in a
+  proportional face, and a test pins such a case.
+
+**The chips.** `dictionary_panel/word_chips.dart` draws them as choice
+chips without a check mark, above the entry, on the phone's sheet and the
+desktop's popup alike.
+- They wrap over up to three rows, then scroll, keeping the chosen one in
+  view.
+- No chip moves when another is chosen (tested).
+- A chip starts a new look-up and clears the way back.
+
+**The popup is anchored on the line's box**, so it sits under the line.
+
 ## Not now (#1386)
 
 - **Flashcards**: *Create a flashcard* adding `- word :: definition` to a
