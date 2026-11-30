@@ -624,6 +624,70 @@ session is finished before the first look-up.
 - Icons are outline; nothing appears or disappears in a row as a state
   changes.
 
+### As built (#1383, 2026-11-30)
+
+**Where the code is.**
+- **`ui/dictionary_lookup_flow.dart`** opens the sheet or the popup.
+- **`ui/dictionary_panel.dart`** and **`ui/dictionary_panel/`** hold the
+  content:
+  - the entry;
+  - the states (loading, not found, nearby, no pack, unavailable);
+  - the language chooser;
+  - the popup's placement;
+  - the grammar's names: wiktextract's part-of-speech codes and common
+    tags in the UI language, the raw tag as the fallback.
+- **`ui/dictionary_look_up_action.dart`** builds the one
+  `ReadSelectionAction`. **`ui/pdf_look_up.dart`** holds the PDF's menu
+  item, its key and the file's language.
+- `ReadSelectionAction` is now a class with an optional shortcut, and a
+  `ReadSelection` carries its anchor.
+
+**The menus.**
+- In a book, *Significato* is first and *Read aloud from here* second.
+- It is the only action in the OCR Text pane.
+- In a PDF it comes after Annotate, and stands alone outside a library.
+- **A note's read pane is not selectable today** (`NoteReadPane` passes no
+  selection actions). So "the read view" of this record means the book
+  and the OCR Text pane. Making a note's read pane selectable is a
+  decision of its own.
+
+**The key.** Ctrl+D (⌘D on a Mac).
+- The pointer's menu writes it at the row's end: `ContextMenuRow` gained
+  an optional shortcut.
+- *Keyboard shortcuts* lists it, read-only, under *Reading books and
+  PDFs*, and drops it while a command holds the key.
+
+**Nearby entries.** A found look-up also returns the keys near its first
+entry, leaving out the headwords, the form read and the entry's forms.
+This is an engine change made in this phase. Each nearby entry looks
+itself up, with a way back.
+
+**Annotate with the definition** opens the annotation flow with the
+definition as its text. Where the surface cannot annotate, it is disabled,
+not hidden.
+
+**The language of a PDF** is an optional `language` in the file's entry of
+`<library>/.niman/reading.json`.
+- It is the file's, so it follows the file when it is moved, and syncs.
+- `ReadingPositions.setLanguage` leaves the place and its time alone.
+- `mergeReadingJson` keeps the winning entry's language, else the other
+  side's.
+- An entry holding only a language reads as no place, and old files read
+  as before.
+- A PDF outside a library keeps its choice while its view lives.
+
+**Startup.** `LibraryHome.build` reads `dictionaryInstallationProvider`
+where `ocrInstallationProvider` is read. A pack downloaded in an earlier
+session is unpacked and indexed before the first look-up.
+
+**The panel on the desktop closes on a click outside.** So selecting
+another word with the panel open closes it first, and a new *Significato*
+opens it again. The in-place update of decision 8 still works, but only
+from the key.
+
+**Strings:** 22, plus the grammar's 54 names, in all 37 locales. They are
+machine-translated and await a check by native readers.
+
 ## Not now (#1386)
 
 - **Flashcards**: *Create a flashcard* adding `- word :: definition` to a
