@@ -270,6 +270,42 @@ for the language that the own edition also has:
    - This replaces the bar of *The packs*: every own-edition language now
      finds every word either edition knows.
 
+### The build that shipped (2026-11-30)
+
+The prerelease of the first build was deleted, and `dictionary-pack-1` was
+published again from 04bb923ae. The packs are gzipped, possessive and
+clitic forms are left out, and the own editions are merged with the
+English fallback. The run took 38 minutes, and the catalog it generated is
+committed.
+
+**The total fell from 1.83 GB to 0.67 GB.**
+
+| Pack | `.tar.gz` | Of note |
+|---|---|---|
+| fr | 135 MB | 11,750 fallback entries |
+| de | 87 MB | 27,875 fallback entries |
+| en | 72 MB | |
+| el | 40 MB | |
+| nl | 39 MB | |
+| fi | 37 MB | was 619 MB; 25,093,274 possessive forms left out |
+| es | 34 MB | |
+| pl | 27 MB | |
+| it | 23 MB | 540,964 own entries, 101,255 fallback |
+| tr | 22 MB | 679,344 possessive forms left out |
+| ja | 17 MB | 40,796 fallback entries |
+| zh | 17 MB | 132,017 fallback entries |
+| pt | 16 MB | |
+
+Every other pack is 12 MB or less, and sl, the smallest, is 0.7 MB.
+
+**What the merge and the filters did:**
+- Every merged pack now covers 100% of the English edition's lemmas for
+  its language.
+- In the languages that are not agglutinative, the possessive and clitic
+  filters took out next to nothing. Two exceptions:
+  - Czech lost 16,301 forms, which are the possessive adjectives' (*matčin*);
+  - Hungarian lost 229,173.
+
 ## The pack format, version 1
 
 This is the contract between the pipeline, which writes a pack, and the
