@@ -222,6 +222,22 @@ void main() {
     expect(AppKeyMap.current.value, KeyMap.defaults);
   });
 
+  testWidgets("the readers' own Look up key is listed, and leaves while a "
+      'command holds it', (tester) async {
+    await pump(tester);
+    final row = find.byKey(const Key('shortcut-reader-look-up'));
+    expect(row, findsOne);
+    expect(find.descendant(of: row, matching: find.text('Ctrl+D')), findsOne);
+    expect(find.text(AppStrings.shortcutReaderSection.toUpperCase()), findsOne);
+
+    await record(tester, AppCommand.newNote, LogicalKeyboardKey.keyD);
+    expect(row, findsNothing);
+    expect(
+      find.text(AppStrings.shortcutReaderSection.toUpperCase()),
+      findsNothing,
+    );
+  });
+
   testWidgets('restore defaults puts every key back', (tester) async {
     await pump(tester);
     await tester.tap(find.byKey(const Key('shortcut-clear-newNote')));
