@@ -87,8 +87,12 @@ jobs:
       # disk. --memory is what the sorts hold before they spill, and the Dart
       # heap takes about twice that. --archives-only drops each pack's folder
       # once it is in its tar.
+      # The log is printed whatever the tool's exit: under `bash -e` a failed
+      # run used to stop the step before its tail, and the error was never
+      # seen (dictionary-pack-1's first run).
       - name: Build the packs
         run: |
+          set +e
           dart run tool/dictionary_pack.dart \
             --out build/dictionary \
             --work "$RUNNER_TEMP/dictionary-work" \
@@ -108,7 +112,10 @@ jobs:
             --memory 2048 \
             --date "$(date -u +%F)" \
             --archives-only 2> build.log
-          tail -n 40 build.log
+          status=$?
+          set -e
+          tail -n 80 build.log
+          test "$status" -eq 0
           rm -rf raw
           df -h /
           ls -l build/dictionary
@@ -136,8 +143,10 @@ jobs:
           cp lib/src/dictionary/dictionary_catalog.dart build/dictionary/
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
         with:
           name: dictionary-reports
+          if-no-files-found: warn
           path: |
             build/dictionary/*.report.json
             build/dictionary/report.txt
