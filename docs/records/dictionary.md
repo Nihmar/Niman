@@ -292,6 +292,9 @@ Niman adds keys of its own, which StarDict ignores:
 - `niman-pack=1`
 - `languages=it` (several, comma-separated, for `niman-sh`: `hr,sr,bs`)
 - `definitions=it`: the language the glosses are written in
+- `fallback=en`: only in a pack merged with the English edition (the own
+  editions but `en`), where a headword its own edition lacks is defined
+  from the English edition (see *An entry*)
 - `source=it.wiktionary+en.wiktionary`
 - `license=CC BY-SA 4.0; GFDL`
 
@@ -324,6 +327,15 @@ returns the headword's entry and the lemma's, headword first.
 
 **An entry** is UTF-8 HTML. The grammar is closed. Text is escaped (`&amp;`
 `&lt;` `&gt;` `&quot;`), and nothing outside it is written.
+
+**Fallback entries.**
+- The root `<div class="entry">` may carry `data-definitions="en"`. Its
+  glosses are then in that language, not in the pack's `definitions`:
+  this is a fallback entry, and the panel says *Definition in English*.
+- An entry with no attribute is in the pack's `definitions` language.
+- Only a lemma falls back. An English entry whose every sense is a form
+  of another becomes no entry; its form leads to the lemma through
+  `.syn`.
 
 ```html
 <div class="entry">
@@ -368,6 +380,12 @@ returns the headword's entry and the lemma's, headword first.
     (32,762 chunks of 65,000 bytes). The tool now stops with
     `PackTooLarge`, naming the pack and its largest entries, before that
     can happen.
+  - Forms with a possessive suffix or a clitic are in neither the list
+    nor `.syn`. These are wiktextract's tags `possessive`,
+    `singular-possessive`, `plural-possessive`, `clitic`, `enclitic` and
+    `proclitic`. A possessive pronoun or determiner (tagged `determiner`,
+    `pronoun`, `with-noun`, `without-noun`, `possessive-substantive`) is
+    not one, and stays.
 - `<i>`, `<b>` and the elements above are the whole grammar. The engine's
   parser reads anything else as text.
 
@@ -555,8 +573,11 @@ dart run tool/dictionary_catalog.dart build/dictionary dictionary-pack-1
 - The chunk size grows if a pack would need more than 32,762 chunks.
 - `dictunzip` itself is checked in the workflow, as a warning only.
 
-**What is published.** One uncompressed ustar `niman-<code>.tar` per pack,
-holding the four files:
+**What is published.** One gzipped flat ustar, `niman-<code>.tar.gz`, per
+pack, holding the four files. It was an uncompressed `.tar` until the first
+real build's sizes. The app unpacks it through a streaming gzip decoder,
+one chunk at a time, and drains the stream past the tar's end so the gzip
+checksum is checked.
 - one `Downloadable` and one SHA-256 per language;
 - it unpacks as a stream, with no central directory to seek to;
 - the prerelease also carries `SHA256SUMS`.
