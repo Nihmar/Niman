@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
@@ -213,4 +214,157 @@ void main() {
     expect(File(target()).existsSync(), false);
     expect(File('${target()}${DownloadFiles.partSuffix}').existsSync(), false);
   });
+
+  /// A response that never ends: 8 kB chunks until the client hangs up.
+  Future<void> streamForever(HttpRequest request) async {
+    request.response.contentLength = 100 * 1024 * 1024;
+    final chunk = Uint8List(8192);
+    try {
+      while (true) {
+        request.response.add(chunk);
+        await request.response.flush();
+        await Future<void>.delayed(const Duration(milliseconds: 1));
+      }
+    } on Object {
+      // The client went away.
+    }
+  }
+
+  /// Starts the download of [target] and waits until [bytes] are on disk.
+  Future<FileDownload> startStreaming(int bytes) async {
+    final reached = Completer<void>();
+    final download = await FileDownload.start(
+      uri: url(),
+      target: target(),
+      progressInterval: Duration.zero,
+      onProgress: (received) {
+        if (received >= bytes && !reached.isCompleted) reached.complete();
+      },
+    );
+    await reached.future;
+    return download;
+  }
+
+  File part() => File('${target()}${DownloadFiles.partSuffix}');
+
+  test(
+    'cancel while bytes are streaming leaves nothing, then or later',
+    () async {
+      handler = streamForever;
+      final download = await startStreaming(50000);
+      expect(part().existsSync(), true);
+      await download.cancel();
+      await expectLater(download.done, throwsA(isA<DownloadCancelled>()));
+      expect(File(target()).existsSync(), false);
+      expect(part().existsSync(), false);
+      // Nothing writes to the file once the cancel has returned.
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(part().existsSync(), false);
+    },
+  );
+
+  test('a download started right after a cancel starts from scratch', () async {
+    final ranges = <String?>[];
+    handler = (request) async {
+      ranges.add(request.headers.value(HttpHeaders.rangeHeader));
+      await (ranges.length == 1
+          ? streamForever(request)
+          : servePayload(request));
+    };
+    final first = await startStreaming(50000);
+    await first.cancel();
+
+    final second = await FileDownload.start(
+      uri: url(),
+      target: target(),
+      onProgress: (_) {},
+    );
+    expect(await second.done, payload.length);
+    expect(ranges, [null, null]);
+    expect(await File(target()).readAsBytes(), payload);
+    expect(part().existsSync(), false);
+  });
+
+  test('stop keeps the partial file, which a resume completes', () async {
+    final ranges = <String?>[];
+    handler = (request) async {
+      final range = request.headers.value(HttpHeaders.rangeHeader);
+      ranges.add(range);
+      final from = range == null
+          ? 0
+          : int.parse(range.substring('bytes='.length, range.length - 1));
+      request.response
+        ..statusCode = from == 0 ? HttpStatus.ok : HttpStatus.partialContent
+        ..contentLength = payload.length - from;
+      if (from > 0) {
+        request.response.headers.set(
+          HttpHeaders.contentRangeHeader,
+          'bytes $from-${payload.length - 1}/${payload.length}',
+        );
+      }
+      try {
+        if (from > 0) {
+          request.response.add(payload.sublist(from));
+          await request.response.close();
+          return;
+        }
+        // The first attempt sends 100 kB, then waits for the client to go.
+        request.response.add(payload.sublist(0, 100000));
+        await request.response.flush();
+        await Future<void>.delayed(const Duration(seconds: 20));
+      } on Object {
+        // The client went away.
+      }
+    };
+    final reached = Completer<void>();
+    final first = await FileDownload.start(
+      uri: url(),
+      target: target(),
+      progressInterval: Duration.zero,
+      onProgress: (received) {
+        if (received >= 100000 && !reached.isCompleted) reached.complete();
+      },
+    );
+    await reached.future;
+    await first.stop();
+    await expectLater(first.done, throwsA(isA<DownloadCancelled>()));
+    expect(File(target()).existsSync(), false);
+    final kept = await part().readAsBytes();
+    expect(kept.length, greaterThanOrEqualTo(100000));
+    expect(kept, payload.sublist(0, kept.length));
+
+    final second = await FileDownload.start(
+      uri: url(),
+      target: target(),
+      onProgress: (_) {},
+    );
+    expect(await second.done, payload.length);
+    expect(ranges.last, 'bytes=${kept.length}-');
+    expect(await File(target()).readAsBytes(), payload);
+    expect(part().existsSync(), false);
+  });
+
+  test('an isolate that does not answer is killed, its file removed', () async {
+    final download = await FileDownload.startForTest(
+      entry: _unresponsive,
+      target: target(),
+      stopTimeout: const Duration(milliseconds: 200),
+    );
+    while (!part().existsSync()) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+    await download.cancel();
+    await expectLater(download.done, throwsA(isA<DownloadCancelled>()));
+    expect(part().existsSync(), false);
+  });
+}
+
+/// A download isolate stuck in a loop that never yields, after leaving a
+/// partial file.
+void _unresponsive((SendPort, String) message) {
+  File('${message.$2}${DownloadFiles.partSuffix}')
+    ..parent.createSync(recursive: true)
+    ..writeAsBytesSync([1, 2, 3]);
+  final clock = Stopwatch()..start();
+  while (clock.elapsed < const Duration(minutes: 1)) {}
 }

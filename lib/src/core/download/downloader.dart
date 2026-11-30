@@ -214,7 +214,7 @@ final class Downloader<T extends Downloadable> {
     _running[item.id] = download;
     // Cancelled while it was connecting: nothing was running to stop.
     if (_closed) {
-      download.stop();
+      unawaited(download.stop());
     } else if (_cancelled.contains(item.id)) {
       unawaited(download.cancel());
     }
@@ -275,6 +275,8 @@ final class Downloader<T extends Downloadable> {
         if (_waits[item.id] case final wake? when !wake.isCompleted) {
           wake.complete();
         }
+        // Back once the download's isolate is gone and its partial file
+        // with it, so a download started right after finds nothing to resume.
         await _running[item.id]?.cancel();
         // Over once the download has wound down and said so: a caller
         // reads NotDownloaded, not a state the cancel is still undoing.
@@ -291,8 +293,9 @@ final class Downloader<T extends Downloadable> {
   /// launch.
   void close() {
     _closed = true;
+    // Each isolate closes its file as it ends; nothing here waits for it.
     for (final download in _running.values) {
-      download.stop();
+      unawaited(download.stop());
     }
     _running.clear();
     for (final wake in _waits.values) {
