@@ -52,8 +52,8 @@ final class DictionaryResult {
   /// both. Each says, in `foundForm`, the form it was read through.
   final List<DictionaryEntry> entries;
 
-  /// The nearest keys when nothing was found, a handful, to offer as *did
-  /// you mean*.
+  /// The nearest keys, a handful: when nothing was found, to offer as *did
+  /// you mean*; when something was, the entries near the first, to follow.
   final List<String> suggestions;
 
   /// Why a pack is unavailable, for [DictionaryOutcome.unavailable].

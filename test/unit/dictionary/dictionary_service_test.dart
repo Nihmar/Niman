@@ -51,6 +51,22 @@ void main() {
       expect(entry.credit.source, 'it.wiktionary');
     });
 
+    test(
+      'a found entry has the keys near it, not itself nor its forms',
+      () async {
+        final result = await service.lookUp('caminetto', 'it');
+        expect(result.suggestions, ['camini', 'camino']);
+        final form = await service.lookUp('caminetti', 'it');
+        expect(form.suggestions, ['camini', 'camino']);
+      },
+    );
+
+    test('a found entry with nothing near it has no neighbour', () async {
+      final result = await service.lookUp('acqua', 'it');
+      expect(result.isFound, isTrue);
+      expect(result.suggestions, isEmpty);
+    });
+
     test('a .syn form leads to its lemma, and says the form read', () async {
       final result = await service.lookUp('caminetti', 'it');
       expect(result.matched, 'caminetti');

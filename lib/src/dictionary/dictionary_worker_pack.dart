@@ -11,7 +11,8 @@ import 'package:niman/src/dictionary/stardict_ifo.dart';
 import 'package:path/path.dart' as p;
 
 /// What a look-up found: the candidate that matched (null when none did),
-/// the entries it leads to, and the nearest keys when it led nowhere.
+/// the entries it leads to, and the nearest keys: those to offer when it led
+/// nowhere, those beside the first entry when it did.
 typedef PackAnswer = ({
   String? matched,
   List<DictionaryEntry> entries,
@@ -29,7 +30,7 @@ final class DictionaryWorkerPack {
   /// The most entries a form shared by several lemmas shows.
   static const int maxEntries = 8;
 
-  /// How many nearest keys a look-up that found nothing offers.
+  /// How many nearest keys a look-up offers.
   static const int suggestionLimit = 6;
 
   /// The shortest prefix the nearest keys are looked for under, so *did you
@@ -97,12 +98,22 @@ final class DictionaryWorkerPack {
         for (final hit in hits)
           if (hit.isSyn) hit.entry,
       }.take(maxEntries);
+      final read = [
+        for (final entry in entries) await _read(entry, candidate, language),
+      ];
+      // The entries near the first one, for a reader who meant the one
+      // beside it; never the ones already drawn, nor their forms.
+      final drawn = {
+        candidate,
+        for (final entry in read) ...[
+          entry.headword,
+          for (final form in entry.forms) form.text,
+        ],
+      };
       return (
         matched: candidate,
-        entries: [
-          for (final entry in entries) await _read(entry, candidate, language),
-        ],
-        suggestions: const <String>[],
+        entries: read,
+        suggestions: await _suggestions([read.first.headword], not: drawn),
       );
     }
     return (
@@ -127,9 +138,13 @@ final class DictionaryWorkerPack {
     );
   }
 
-  /// The nearest keys to a word that is not one: those that start with its
-  /// longest prefix that starts any, in each of [bases]' spellings.
-  Future<List<String>> _suggestions(List<String> bases) async {
+  /// The nearest keys to a word: those that start with its longest prefix
+  /// that starts any, in each of [bases]' spellings, leaving out [not] (the
+  /// word itself, when it is one).
+  Future<List<String>> _suggestions(
+    List<String> bases, {
+    Set<String> not = const {},
+  }) async {
     final lengths = [for (final base in bases) base.runes.length];
     if (lengths.isEmpty) return const [];
     final longest = lengths.reduce((a, b) => a > b ? a : b);
@@ -141,9 +156,11 @@ final class DictionaryWorkerPack {
         final prefix = String.fromCharCodes(base.runes.take(length));
         for (final key in await _index.keysWithPrefix(
           prefix,
-          suggestionLimit,
+          suggestionLimit + not.length,
         )) {
-          if (!found.contains(key) && found.length < suggestionLimit) {
+          if (!not.contains(key) &&
+              !found.contains(key) &&
+              found.length < suggestionLimit) {
             found.add(key);
           }
         }
