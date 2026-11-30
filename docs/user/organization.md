@@ -700,7 +700,8 @@ leaves those commands out too.
 **Look up** shows what a selection means, from a dictionary downloaded in
 **Settings → Dictionaries** (see [settings](settings.md#dictionaries)); nothing
 is sent anywhere. It is offered for every selection — a word, a phrase, a
-sentence — in a book, in a PDF and in the text read from a scan:
+sentence — in a book, in a PDF, in the text read from a scan and in the note
+editor:
 
 - In a book it is **first** in the selection's menu, where a phone keeps it
   in sight; *Read aloud from here* follows the other actions.
@@ -709,11 +710,17 @@ sentence — in a book, in a PDF and in the text read from a scan:
 - On a line of a scan's recognized text, picked on the PDF, it is first in the
   line's menu and opens with the line's words as chips over the meaning (see
   [text recognition](text-recognition.md#looking-up-a-word-on-a-line)).
+- In the note editor it is in the word's group of the context menu, for the
+  selection or the word at the caret, in the library's first spelling
+  language (see [editing](editing.md#editors)); greyed where there is no
+  word. A note has no passage to annotate, so *Annotate with the definition*
+  is greyed there.
 - On a desktop, `Ctrl+D` (`⌘D` on a Mac) looks up the selection without the
   menu; the menu writes it beside the entry, and Settings → Keyboard shortcuts
-  lists it under *Reading books and PDFs*. It is the readers' own key, not a
-  command of the palette: it needs the selection of the pane you are in, and it
-  is left alone when you have given `Ctrl+D` to a command of the app.
+  lists it under *Reading books and PDFs* and *In the editor*. It is the
+  readers' own key, not a command of the palette: it needs the selection of
+  the pane you are in, and it is left alone when you have given `Ctrl+D` to a
+  command of the app — in the editor, to a formatting action as well.
 
 The whole selection is looked up first, since a dictionary has entries such as
 *a priori*; failing that, its first word. A form finds its lemma: *caminetti*

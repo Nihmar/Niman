@@ -188,6 +188,12 @@ Editor find/replace follows the familiar bindings:
   replacement field replaces the match instead)
 - `Tab` / `Shift+Tab` — between the query and the replacement fields
 
+- `Ctrl/⌘+D` — look up the selection, or the word at the caret, in a panel
+  under it (see [organization](organization.md#looking-up-a-word)). It is the
+  readers' key, and is left to a command of the app or a formatting action
+  if you have given `Ctrl+D` to one in Settings → Keyboard shortcuts, which
+  lists it under *In the editor*.
+
 Links: `Ctrl+click` a link in the source editor to follow it.
 
 Selecting with the mouse: drag over the text, or `Shift+click` to select
