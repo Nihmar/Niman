@@ -220,6 +220,56 @@ pack would hold.
 - **Nynorsk is not one of the app's languages**: a book tagged `nn` finds
   no pack and is offered to change the language.
 
+### The first real build (2026-11-30)
+
+The third run of `dictionary-pack-1` built all 35 packs in 36 minutes on a
+hosted runner, 1.83 GB in all. The first run had failed on the inflection
+tables (see the `forms` division below); the second added the logs that
+showed why.
+
+**Download sizes,** as uncompressed `.tar` archives:
+
+| Pack | Archive | Of which `.syn` |
+|---|---|---|
+| fi | 619 MB | 597 MB (27,278,452 forms) |
+| fr | 271 MB | 134 MB |
+| de | 173 MB | 95 MB |
+| el | 91 MB | 43 MB |
+| en | 91 MB | 5 MB |
+| tr | 85 MB | 69 MB |
+| es | 62 MB | 28 MB |
+| it | 34 MB | 12 MB |
+
+Every other pack is under 35 MB, and 15 of them are under 10 MB.
+
+**Own-edition coverage** is the share of the English edition's headwords
+for the language that the own edition also has:
+
+| Edition | Coverage | Edition | Coverage |
+|---|---|---|---|
+| fr | 94.3% | es | 60.4% |
+| nl | 77.0% | pt | 50.7% |
+| de | 76.7% | zh | 46.3% |
+| el | 73.2% | ja | 38.4% |
+| tr | 65.2% | cs | 37.6% |
+| it | 63.1% | pl | 31.0% |
+
+**Decided by the owner on these numbers:**
+1. **The archive is gzipped** (`niman-<code>.tar.gz`). The lists of words
+   in `.syn` and `.idx` compress well.
+2. **Possessive and clitic forms are left out** of `.syn` and of the
+   entries. In agglutinative languages they multiply the forms without
+   being dictionary words: Finnish *talossani*, "in my house", and
+   *talossakin*. The cases, numbers, persons, tenses and participles stay,
+   so *talossa* still finds *talo*.
+3. **Own editions are merged with an English fallback; there is no bar.**
+   - A word the language's own edition defines is defined there.
+   - A lemma only the English edition has is included with its English
+     definition, marked as such in the panel.
+   - The English edition's inflection pages only feed `.syn`.
+   - This replaces the bar of *The packs*: every own-edition language now
+     finds every word either edition knows.
+
 ## The pack format, version 1
 
 This is the contract between the pipeline, which writes a pack, and the
