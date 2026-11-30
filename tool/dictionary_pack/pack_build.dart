@@ -16,6 +16,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
+import 'dictzip_writer.dart';
 import 'external_sorter.dart';
 import 'pack_archive.dart';
 import 'pack_collectors.dart';
@@ -38,6 +39,7 @@ final class BuildOptions {
     this.ownEditions = const {},
     this.memoryBytes = 1 << 30,
     this.dictzip = true,
+    this.dictLimit = dictzipMaxLength,
     this.maxExamples = 2,
     this.keepFolders = true,
   });
@@ -66,6 +68,10 @@ final class BuildOptions {
 
   /// Whether `.dict` is compressed (it always is, but in a test).
   final bool dictzip;
+
+  /// The most bytes a `.dict` may reach before the build stops: what dictzip
+  /// holds, unless a test asks for less.
+  final int dictLimit;
 
   /// The examples a sense keeps.
   final int maxExamples;
@@ -229,6 +235,7 @@ PackReport _write(
       budget: budget,
       date: options.date,
       dictzip: options.dictzip,
+      dictLimit: options.dictLimit,
     ),
     collector,
     facts: facts,

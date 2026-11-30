@@ -55,6 +55,9 @@ final class EnglishComparison {
   };
 }
 
+/// The size of one entry in the `.dict`, by headword.
+typedef EntrySize = ({String headword, int bytes});
+
 /// What one pack holds and weighs.
 final class PackReport {
   /// The report of the pack [id].
@@ -67,8 +70,10 @@ final class PackReport {
     required this.inflectionHeadwords,
     required this.sourceEntries,
     required this.senses,
-    required this.forms,
+    required this.formsListed,
     required this.synRecords,
+    required this.entryBytesMax,
+    required this.largestEntries,
     required this.skipped,
     required this.fileSizes,
     this.comparison,
@@ -98,11 +103,18 @@ final class PackReport {
   /// The senses in the pack.
   final int senses;
 
-  /// The distinct forms listed on the headwords.
-  final int forms;
+  /// The forms the entries list (at most a dozen each, for display).
+  final int formsListed;
 
-  /// The `.syn` records.
+  /// The `.syn` records: every form that leads to a lemma.
   final int synRecords;
+
+  /// The size of the biggest entry in the `.dict`, in bytes.
+  final int entryBytesMax;
+
+  /// The few biggest entries, the biggest first: what to look at when a pack
+  /// outgrows what dictzip holds.
+  final List<EntrySize> largestEntries;
 
   /// The source entries left out, by reason.
   final Map<String, int> skipped;
@@ -117,6 +129,10 @@ final class PackReport {
   /// The senses a headword has on average.
   double get sensesPerHeadword => headwords == 0 ? 0 : senses / headwords;
 
+  /// The size of an entry in the `.dict` on average, in bytes.
+  double get entryBytesMean =>
+      headwords == 0 ? 0 : (fileSizes['dict'] ?? 0) / headwords;
+
   /// The JSON form.
   Map<String, Object?> toJson() => {
     'id': id,
@@ -128,8 +144,14 @@ final class PackReport {
     'sourceEntries': sourceEntries,
     'senses': senses,
     'sensesPerHeadword': _round(sensesPerHeadword),
-    'forms': forms,
+    'formsListed': formsListed,
     'synRecords': synRecords,
+    'entryBytesMean': _round(entryBytesMean),
+    'entryBytesMax': entryBytesMax,
+    'largestEntries': [
+      for (final e in largestEntries)
+        {'headword': e.headword, 'bytes': e.bytes},
+    ],
     'skipped': skipped,
     'fileSizes': fileSizes,
     if (comparison != null) 'english': comparison!.toJson(),
@@ -148,8 +170,16 @@ final class PackReport {
         '  senses           $senses '
         '(${sensesPerHeadword.toStringAsFixed(2)} per headword)',
       )
-      ..writeln('  forms            $forms')
-      ..writeln('  .syn records     $synRecords');
+      ..writeln('  forms listed     $formsListed (in the entries)')
+      ..writeln('  .syn records     $synRecords (every form)')
+      ..writeln(
+        '  entry size       mean ${entryBytesMean.toStringAsFixed(0)}, '
+        'max $entryBytesMax bytes',
+      );
+    if (largestEntries.isNotEmpty) {
+      final biggest = largestEntries.map((e) => '${e.headword} ${e.bytes}');
+      out.writeln('  largest entries  ${biggest.join(', ')}');
+    }
     fileSizes.forEach(
       (name, size) => out.writeln('  ${'.$name'.padRight(15)}  $size bytes'),
     );

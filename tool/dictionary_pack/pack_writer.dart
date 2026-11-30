@@ -15,10 +15,12 @@ import 'dictzip_writer.dart';
 import 'entry_html.dart';
 import 'entry_records.dart';
 import 'external_sorter.dart';
+import 'largest_entries.dart';
 import 'pack_collectors.dart';
 import 'pack_ifo.dart';
 import 'pack_languages.dart';
 import 'pack_report.dart';
+import 'principal_forms.dart';
 import 'record_io.dart';
 import 'source_entry.dart';
 import 'star_dict_order.dart';
@@ -33,6 +35,7 @@ typedef PackSetup = ({
   SpillBudget budget,
   String date,
   bool dictzip,
+  int dictLimit,
 });
 
 /// Writes the pack of [setup] into `setup.outDir` and returns its report.
@@ -58,7 +61,9 @@ PackReport writePack(
   var headwords = 0;
   var inflectionHeadwords = 0;
   var senses = 0;
-  var forms = 0;
+  var formsListed = 0;
+  var entryBytesMax = 0;
+  final largest = LargestEntries();
   var formsFromEnglish = 0;
   var sharedHeadwords = 0;
   var sharedOwnSenses = 0;
@@ -106,14 +111,28 @@ PackReport writePack(
       }
     }
 
+    // The entry lists a few of the forms; the `.syn` below gets all of them.
+    final listed = selectListedForms(spans.values);
     final html = utf8.encode(
       renderEntry(headword, sections, [
-        for (final (tags, form) in spans.values)
+        for (final (tags, form) in listed)
           renderForm(form, tags.isEmpty ? const [] : tags.split(' ')),
       ]),
     );
-    if (dict.position + html.length > 0xffffffff) {
+    largest.add(headword, html.length);
+    if (html.length > entryBytesMax) entryBytesMax = html.length;
+    final end = dict.position + html.length;
+    if (end > 0xffffffff) {
       throw StateError('$id.dict outgrows 32-bit offsets at "$headword".');
+    }
+    if (setup.dictzip && end > setup.dictLimit) {
+      throw PackTooLarge(
+        id,
+        headword,
+        end,
+        setup.dictLimit,
+        largest.describe(),
+      );
     }
     idx
       ..write(group.key)
@@ -140,7 +159,7 @@ PackReport writePack(
     }
     headwords++;
     senses += groupSenses;
-    forms += spans.length;
+    formsListed += listed.length;
     if (sections.any((s) => s.contains('class="form-of"'))) {
       inflectionHeadwords++;
     }
@@ -183,8 +202,10 @@ PackReport writePack(
     inflectionHeadwords: inflectionHeadwords,
     sourceEntries: collector.entries,
     senses: senses,
-    forms: forms,
+    formsListed: formsListed,
     synRecords: synRecords,
+    entryBytesMax: entryBytesMax,
+    largestEntries: largest.entries,
     skipped: skipped,
     fileSizes: sizes,
     comparison: cursor == null

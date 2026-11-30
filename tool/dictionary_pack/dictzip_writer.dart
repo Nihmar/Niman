@@ -23,6 +23,17 @@ const int _maxCompressedChunk = 0xffff;
 /// The final empty block (fixed Huffman, nothing in it) that ends the stream.
 const List<int> _finalBlock = [0x03, 0x00];
 
+/// The table of chunks holds at most this many.
+const int _maxChunks = 32762;
+
+/// The biggest chunk a header can carry: a chunk of incompressible text this
+/// size still packs to under 16 bits.
+const int _maxChunkLength = 65000;
+
+/// The most bytes a dictzip file can hold: the table's chunks, each at its
+/// biggest. A `.dict` past it cannot be a `.dict.dz`.
+const int dictzipMaxLength = _maxChunks * _maxChunkLength;
+
 /// What [writeDictzip] wrote.
 typedef DictzipResult = ({int uncompressed, int compressed, int chunks});
 
@@ -37,13 +48,15 @@ DictzipResult writeDictzip(
   String name = '',
 }) {
   final length = source.lengthSync();
-  const maxChunks = 32762;
   var size = chunkLength;
-  if ((length + size - 1) ~/ size > maxChunks) {
-    size = (length + maxChunks - 1) ~/ maxChunks;
+  if ((length + size - 1) ~/ size > _maxChunks) {
+    size = (length + _maxChunks - 1) ~/ _maxChunks;
   }
-  if (size > 65000) {
-    throw StateError('$length bytes do not fit a dictzip file.');
+  if (size > _maxChunkLength) {
+    throw StateError(
+      '${name.isEmpty ? source.path : name} is $length bytes, more than the '
+      '$dictzipMaxLength a dictzip file holds.',
+    );
   }
   final chunks = length == 0 ? 1 : (length + size - 1) ~/ size;
   // The sizes are not known before the data is compressed: the data goes to

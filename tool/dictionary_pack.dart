@@ -28,6 +28,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
+import 'dictionary_pack/largest_entries.dart';
 import 'dictionary_pack/pack_build.dart';
 import 'dictionary_pack/pack_languages.dart';
 
@@ -50,6 +51,9 @@ Future<void> main(List<String> args) async {
   } on FormatException catch (e) {
     stderr.writeln(e.message);
     exit(64);
+  } on PackTooLarge catch (e) {
+    stderr.writeln(e);
+    exit(1);
   }
 }
 

@@ -299,7 +299,7 @@ void main() {
       expect(it.inflectionHeadwords, 1);
       expect(it.sourceEntries, 9);
       expect(it.senses, 11);
-      expect(it.forms, 7);
+      expect(it.formsListed, 7);
       expect(it.synRecords, 6);
       expect(it.skipped, {'no sense with a gloss': 1, 'redirect': 1});
       expect(it.comparison, isNull);
