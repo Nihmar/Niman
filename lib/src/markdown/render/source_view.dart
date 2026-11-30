@@ -280,6 +280,10 @@ final class MarkdownSourceViewState extends State<MarkdownSourceView> {
   /// The caret's rectangle ([SourceEditorLayout.caretRect]).
   Rect? get caretRect => _layout.caretRect;
 
+  /// The caret rectangle at [offset] in global coordinates, or null while its
+  /// line is not built ([SourceEditorLayout.caretRectAt]).
+  Rect? caretRectAt(int offset) => _layout.caretRectAt(offset);
+
   /// The offset a tap at [global] lands on, or null when it lands outside a
   /// line.
   int? offsetAt(Offset global) => _layout.offsetAt(global);

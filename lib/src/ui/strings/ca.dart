@@ -4759,4 +4759,224 @@ final class CatalanStrings extends Strings {
   String get recurFromDueDate => 'Des del venciment';
   @override
   String get recurFromCompletion => 'Des de la finalització';
+
+  @override
+  String get settingsSectionDictionaries => 'Diccionaris';
+
+  @override
+  String get dictionariesIntro =>
+      'Els significats es busquen en diccionaris guardats en aquest '
+      'dispositiu, un per llengua. Una cerca no va mai a la xarxa.';
+
+  @override
+  String get dictionariesInstalled => 'Instal·lats';
+
+  @override
+  String get dictionariesDownload => 'Baixa un diccionari';
+
+  @override
+  String get dictionariesSearchHint => 'Cerca una llengua';
+
+  @override
+  String get dictionariesNoneInstalled =>
+      'Encara no hi ha cap diccionari instal·lat.';
+
+  @override
+  String get dictionariesUnavailable =>
+      'Encara no hi ha diccionaris per baixar.';
+
+  @override
+  String get dictionariesNoMatch => 'Cap llengua coincideix amb la cerca.';
+
+  @override
+  String get dictionariesAllInstalled =>
+      'Tots els diccionaris disponibles estan instal·lats.';
+
+  @override
+  String dictionaryDefinitions(String language) => 'Definicions: $language';
+
+  @override
+  String dictionaryServes(String languages) => 'Per a $languages';
+
+  @override
+  String dictionaryDeleteTitle(String language) =>
+      'Vols suprimir el diccionari de $language?';
+
+  @override
+  String dictionaryDeleteBody(String size) =>
+      'Allibera $size. Podràs tornar-lo a baixar.';
+
+  @override
+  String get dictionaryUnpacking => 'Descomprimint…';
+
+  @override
+  String dictionaryIndexing(int percent) => "Creant l'índex… $percent %";
+
+  @override
+  String dictionaryUnusable(String reason) => 'No es pot fer servir: $reason';
+
+  @override
+  String dictionaryRemoveFailed(String language, String reason) =>
+      "No s'ha pogut suprimir el diccionari de $language: $reason";
+
+  @override
+  String get dictionaryPdfLanguageTitle => "Llengua d'un PDF";
+
+  @override
+  String get dictionaryPdfLanguageNote =>
+      "Un PDF no diu en quina llengua està: s'utilitza la primera llengua "
+      "d'ortografia de la biblioteca fins que la canviïs al panell de "
+      "significats. L'elecció es guarda per a aquest fitxer.";
+
+  @override
+  String get dictionaryNotice =>
+      "Els diccionaris són a la carpeta de dades de l'app, no a la "
+      "biblioteca: no se sincronitzen i no són notes. L'índex d'un "
+      'diccionari es reconstrueix sol si se suprimeix.';
+
+  @override
+  String get dictionaryLicense =>
+      'Textos del Wiktionary, CC BY-SA 4.0 i GFDL, extrets amb wiktextract.';
+
+  @override
+  String dictionaryIndexFailed(String reason) =>
+      "No s'ha pogut crear l'índex: $reason";
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Significat';
+
+  @override
+  String get lookUpSelectWord =>
+      'Selecciona una paraula per veure’n el significat';
+
+  @override
+  String get lookUpCopy => 'Copia la definició';
+
+  @override
+  String get lookUpAnnotate => 'Anota amb la definició';
+
+  @override
+  String get lookUpLanguageTitle => 'Cerca en';
+
+  @override
+  String get lookUpBack => 'Torna a la cerca anterior';
+
+  @override
+  String lookUpFromForm(String form) => 'De «$form»';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'De «$form», $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags de «$lemma»';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Forma de «$lemma»';
+
+  @override
+  String get lookUpForms => 'Formes';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => "També s'escriu «$spelling»";
+
+  @override
+  String get lookUpDefinitionEnglish => 'Definició en anglès';
+
+  @override
+  String get lookUpDidYouMean => 'Potser volies dir';
+
+  @override
+  String get lookUpNearby => 'Entrades properes';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · sense definició';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Diccionari: $language — no hi ha cap entrada per a això, ni cap forma '
+      'de la qual derivar-la.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'En aquest dispositiu no hi ha cap diccionari: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Baixa: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'o canvia la llengua';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Diccionari: $language — encara no hi ha cap versió per baixar.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Diccionari: $language — no es pot utilitzar.';
+
+  @override
+  String get lookUpOpenSettings => 'Obre els diccionaris a Configuració';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'nom',
+    'name': 'nom propi',
+    'verb': 'verb',
+    'adj': 'adjectiu',
+    'adv': 'adverbi',
+    'pron': 'pronom',
+    'det': 'determinant',
+    'prep': 'preposició',
+    'postp': 'postposició',
+    'conj': 'conjunció',
+    'intj': 'interjecció',
+    'num': 'numeral',
+    'article': 'article',
+    'particle': 'partícula',
+    'prefix': 'prefix',
+    'suffix': 'sufix',
+    'phrase': 'locució',
+    'proverb': 'proverbi',
+    'abbrev': 'abreviatura',
+    'contraction': 'contracció',
+    'masculine': 'masculí',
+    'feminine': 'femení',
+    'neuter': 'neutre',
+    'common': 'gènere comú',
+    'singular': 'singular',
+    'plural': 'plural',
+    'dual': 'dual',
+    'first-person': 'primera persona',
+    'second-person': 'segona persona',
+    'third-person': 'tercera persona',
+    'present': 'present',
+    'past': 'passat',
+    'future': 'futur',
+    'imperfect': 'imperfet',
+    'preterite': 'pretèrit',
+    'participle': 'participi',
+    'infinitive': 'infinitiu',
+    'gerund': 'gerundi',
+    'indicative': 'indicatiu',
+    'subjunctive': 'subjuntiu',
+    'conditional': 'condicional',
+    'imperative': 'imperatiu',
+    'comparative': 'comparatiu',
+    'superlative': 'superlatiu',
+    'diminutive': 'diminutiu',
+    'nominative': 'nominatiu',
+    'accusative': 'acusatiu',
+    'genitive': 'genitiu',
+    'dative': 'datiu',
+    'definite': 'definit',
+    'indefinite': 'indefinit',
+    'active': 'actiu',
+    'passive': 'passiu',
+    'alternative': 'forma alternativa',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Lectura de llibres i PDF';
 }

@@ -20,7 +20,9 @@ typedef MenuCommand = MarkdownEdit Function(String text, TextSelection sel);
 /// shows right after the clipboard's Paste. [onMoveToTasks], when there is
 /// one, offers Move to tasks (#1152) first, on the checkbox items [moves]
 /// finds under the selection: greyed with its reason where they all have
-/// sub-items, and left out where there are none.
+/// sub-items, and left out where there are none. [lookUp], when there is
+/// one, is Look up (#1385), which the menu draws with the spelling's
+/// entries (its [ContextMenuAction.word]).
 ContextMenuPart editorMenu({
   required Set<ToolbarItem> active,
   required int headingLevel,
@@ -30,6 +32,7 @@ ContextMenuPart editorMenu({
   VoidCallback? onPasteMarkdown,
   VoidCallback? onMoveToTasks,
   MoveAvailability moves = MoveAvailability.none,
+  ContextMenuAction? lookUp,
 }) {
   ContextMenuAction wrap(
     String id,
@@ -78,6 +81,7 @@ ContextMenuPart editorMenu({
   ];
 
   return [
+    if (lookUp != null) [lookUp],
     if (onMoveToTasks != null && moves != MoveAvailability.none)
       [
         ContextMenuAction(

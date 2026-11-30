@@ -16,13 +16,22 @@ import 'package:niman/src/editor/context_menu_row.dart';
 /// with their icons.
 final class SelectionButtonsMenu extends StatelessWidget {
   /// Creates the menu for [items].
-  const new({required this.anchor, required this.items, super.key});
+  const new({
+    required this.anchor,
+    required this.items,
+    this.shortcuts = const {},
+    super.key,
+  });
 
   /// Where the menu opens, in the coordinates of the box it fills.
   final Offset anchor;
 
   /// The buttons, in order; one with no action is greyed out.
   final List<ContextMenuButtonItem> items;
+
+  /// The keys written at the end of the rows that have some, by the row's
+  /// label.
+  final Map<String, String> shortcuts;
 
   @override
   Widget build(BuildContext context) {
@@ -36,6 +45,7 @@ final class SelectionButtonsMenu extends StatelessWidget {
             label:
                 item.label ??
                 AdaptiveTextSelectionToolbar.getButtonLabel(context, item),
+            shortcut: shortcuts[item.label],
             onPressed: item.onPressed,
             onHover: () => rows.open(null),
           ),

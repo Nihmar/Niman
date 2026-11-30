@@ -128,7 +128,10 @@ final class NoteSourcePane extends StatelessWidget {
       find: parts.sourceFind,
       column: parts.view.options.noteColumn,
       frontmatter: frontmatter,
-      onKey: parts.findKeys.onKey,
+      onKey: (node, event) =>
+          parts.findKeys.onKey(node, event) == KeyEventResult.handled
+          ? KeyEventResult.handled
+          : parts.lookUp.onKey(node, event),
       child: dropping,
     );
   }

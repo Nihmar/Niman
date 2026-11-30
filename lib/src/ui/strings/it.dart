@@ -4721,4 +4721,224 @@ final class ItalianStrings extends Strings {
   String get recurFromDueDate => 'Dalla scadenza';
   @override
   String get recurFromCompletion => 'Dal completamento';
+
+  @override
+  String get settingsSectionDictionaries => 'Dizionari';
+
+  @override
+  String get dictionariesIntro =>
+      'I significati si cercano in dizionari tenuti su questo dispositivo, '
+      'uno per lingua. Una ricerca non va mai in rete.';
+
+  @override
+  String get dictionariesInstalled => 'Installati';
+
+  @override
+  String get dictionariesDownload => 'Scarica un dizionario';
+
+  @override
+  String get dictionariesSearchHint => 'Cerca una lingua';
+
+  @override
+  String get dictionariesNoneInstalled => 'Nessun dizionario installato.';
+
+  @override
+  String get dictionariesUnavailable =>
+      'Non ci sono ancora dizionari da scaricare.';
+
+  @override
+  String get dictionariesNoMatch => 'Nessuna lingua corrisponde alla ricerca.';
+
+  @override
+  String get dictionariesAllInstalled =>
+      'Tutti i dizionari disponibili sono installati.';
+
+  @override
+  String dictionaryDefinitions(String language) => 'Definizioni: $language';
+
+  @override
+  String dictionaryServes(String languages) => 'Per $languages';
+
+  @override
+  String dictionaryDeleteTitle(String language) =>
+      'Eliminare il dizionario $language?';
+
+  @override
+  String dictionaryDeleteBody(String size) =>
+      'Libera $size. Potrai scaricarlo di nuovo.';
+
+  @override
+  String get dictionaryUnpacking => 'Estrazione in corso…';
+
+  @override
+  String dictionaryIndexing(int percent) => "Creazione dell'indice… $percent%";
+
+  @override
+  String dictionaryUnusable(String reason) => 'Non utilizzabile: $reason';
+
+  @override
+  String dictionaryRemoveFailed(String language, String reason) =>
+      'Impossibile eliminare il dizionario $language: $reason';
+
+  @override
+  String get dictionaryPdfLanguageTitle => 'Lingua di un PDF';
+
+  @override
+  String get dictionaryPdfLanguageNote =>
+      'Un PDF non dice in che lingua è: si usa la prima lingua del controllo '
+      'ortografico della libreria, finché non la cambi nel riquadro del '
+      'significato. La scelta resta per quel file.';
+
+  @override
+  String get dictionaryNotice =>
+      "I dizionari stanno nella cartella dei dati dell'app, non nella "
+      "libreria: non si sincronizzano e non sono note. L'indice di un "
+      'dizionario si ricostruisce da solo se viene cancellato.';
+
+  @override
+  String get dictionaryLicense =>
+      'Testi da Wiktionary, CC BY-SA 4.0 e GFDL, estratti con wiktextract.';
+
+  @override
+  String dictionaryIndexFailed(String reason) =>
+      "Impossibile creare l'indice: $reason";
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Significato';
+
+  @override
+  String get lookUpSelectWord =>
+      'Seleziona una parola per vederne il significato';
+
+  @override
+  String get lookUpCopy => 'Copia la definizione';
+
+  @override
+  String get lookUpAnnotate => 'Annota con la definizione';
+
+  @override
+  String get lookUpLanguageTitle => 'Cerca in';
+
+  @override
+  String get lookUpBack => 'Torna alla ricerca precedente';
+
+  @override
+  String lookUpFromForm(String form) => 'Da «$form»';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Da «$form», $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags di «$lemma»';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Forma di «$lemma»';
+
+  @override
+  String get lookUpForms => 'Forme';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Si scrive anche «$spelling»';
+
+  @override
+  String get lookUpDefinitionEnglish => 'Definizione in inglese';
+
+  @override
+  String get lookUpDidYouMean => 'Cercavi';
+
+  @override
+  String get lookUpNearby => 'Voci vicine';
+
+  @override
+  String lookUpNoDefinition(String language) =>
+      '$language · nessuna definizione';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Dizionario $language: nessuna voce per questo termine, né una forma da '
+      'cui derivarlo.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      "Su questo dispositivo non c'è il dizionario $language.";
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Scarica $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'oppure cambia lingua';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Il dizionario $language non è ancora disponibile per il download.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Il dizionario $language non può essere usato.';
+
+  @override
+  String get lookUpOpenSettings => 'Apri i dizionari nelle Impostazioni';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'sostantivo',
+    'name': 'nome proprio',
+    'verb': 'verbo',
+    'adj': 'aggettivo',
+    'adv': 'avverbio',
+    'pron': 'pronome',
+    'det': 'determinante',
+    'prep': 'preposizione',
+    'postp': 'postposizione',
+    'conj': 'congiunzione',
+    'intj': 'interiezione',
+    'num': 'numerale',
+    'article': 'articolo',
+    'particle': 'particella',
+    'prefix': 'prefisso',
+    'suffix': 'suffisso',
+    'phrase': 'locuzione',
+    'proverb': 'proverbio',
+    'abbrev': 'abbreviazione',
+    'contraction': 'contrazione',
+    'masculine': 'maschile',
+    'feminine': 'femminile',
+    'neuter': 'neutro',
+    'common': 'genere comune',
+    'singular': 'singolare',
+    'plural': 'plurale',
+    'dual': 'duale',
+    'first-person': 'prima persona',
+    'second-person': 'seconda persona',
+    'third-person': 'terza persona',
+    'present': 'presente',
+    'past': 'passato',
+    'future': 'futuro',
+    'imperfect': 'imperfetto',
+    'preterite': 'passato remoto',
+    'participle': 'participio',
+    'infinitive': 'infinito',
+    'gerund': 'gerundio',
+    'indicative': 'indicativo',
+    'subjunctive': 'congiuntivo',
+    'conditional': 'condizionale',
+    'imperative': 'imperativo',
+    'comparative': 'comparativo',
+    'superlative': 'superlativo',
+    'diminutive': 'diminutivo',
+    'nominative': 'nominativo',
+    'accusative': 'accusativo',
+    'genitive': 'genitivo',
+    'dative': 'dativo',
+    'definite': 'determinativo',
+    'indefinite': 'indeterminativo',
+    'active': 'attivo',
+    'passive': 'passivo',
+    'alternative': 'forma alternativa',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Lettura di libri e PDF';
 }

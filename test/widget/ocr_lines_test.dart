@@ -44,6 +44,7 @@ void main() {
     final selected = ValueNotifier<OcrPlacedLine?>(null);
     addTearDown(selected.dispose);
     final picked = <String>[];
+    final taps = <OcrLineTap>[];
     await tester.pumpWidget(
       MaterialApp(
         home: OcrLinesScope(
@@ -58,8 +59,9 @@ void main() {
                   context,
                   const Rect.fromLTWH(0, 0, 400, 600),
                   1,
-                  onPick: (line, _) {
+                  onPick: (line, tap) {
                     picked.add(line.text);
+                    taps.add(tap);
                     selected.value = line;
                   },
                 ),
@@ -76,6 +78,11 @@ void main() {
     await tester.tap(box);
     await tester.pump();
     expect(picked, ['Second']);
+    // The tap says where it fell: the line's box in the window, and how far
+    // along it (the middle, for a tap at the centre).
+    expect(taps.single.box, const Rect.fromLTWH(40, 120, 320, 30));
+    expect(taps.single.along, closeTo(0.5, 0.001));
+    expect(taps.single.at, const Offset(200, 135));
     final decoration =
         tester
                 .widget<DecoratedBox>(

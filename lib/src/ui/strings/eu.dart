@@ -4740,4 +4740,226 @@ final class BasqueStrings extends Strings {
   String get recurFromDueDate => 'Epemugatik';
   @override
   String get recurFromCompletion => 'Amaitzetik';
+
+  @override
+  String get settingsSectionDictionaries => 'Hiztegiak';
+
+  @override
+  String get dictionariesIntro =>
+      'Esanahiak gailu honetan gordetako hiztegietan bilatzen dira, '
+      'hizkuntza bakoitzeko bat. Bilaketak ez du inoiz sarera jotzen.';
+
+  @override
+  String get dictionariesInstalled => 'Instalatuta';
+
+  @override
+  String get dictionariesDownload => 'Deskargatu hiztegi bat';
+
+  @override
+  String get dictionariesSearchHint => 'Bilatu hizkuntza bat';
+
+  @override
+  String get dictionariesNoneInstalled =>
+      'Oraindik ez dago hiztegirik instalatuta.';
+
+  @override
+  String get dictionariesUnavailable =>
+      'Oraindik ez dago deskargatzeko hiztegirik.';
+
+  @override
+  String get dictionariesNoMatch =>
+      'Ez dago bilaketarekin bat datorren hizkuntzarik.';
+
+  @override
+  String get dictionariesAllInstalled =>
+      'Eskuragarri dauden hiztegi guztiak instalatuta daude.';
+
+  @override
+  String dictionaryDefinitions(String language) => 'Definizioak: $language';
+
+  @override
+  String dictionaryServes(String languages) => 'Hauentzat: $languages';
+
+  @override
+  String dictionaryDeleteTitle(String language) =>
+      '$language hiztegia ezabatu nahi duzu?';
+
+  @override
+  String dictionaryDeleteBody(String size) =>
+      '$size askatzen ditu. Berriro deskarga dezakezu.';
+
+  @override
+  String get dictionaryUnpacking => 'Deskonprimatzen…';
+
+  @override
+  String dictionaryIndexing(int percent) => 'Indizea eraikitzen… %$percent';
+
+  @override
+  String dictionaryUnusable(String reason) => 'Ezin da erabili: $reason';
+
+  @override
+  String dictionaryRemoveFailed(String language, String reason) =>
+      'Ezin izan da $language hiztegia ezabatu: $reason';
+
+  @override
+  String get dictionaryPdfLanguageTitle => 'PDF baten hizkuntza';
+
+  @override
+  String get dictionaryPdfLanguageNote =>
+      'PDF batek ez du esaten zer hizkuntzatan dagoen: liburutegiaren lehen '
+      'ortografia-hizkuntza erabiltzen da, esanahien panelean aldatu arte. '
+      'Aukera fitxategi horretarako gordetzen da.';
+
+  @override
+  String get dictionaryNotice =>
+      'Hiztegiak aplikazioaren datu-karpetan daude, ez liburutegian: ez dira '
+      'sinkronizatzen eta ez dira oharrak. Hiztegi baten indizea berez '
+      'berreraikitzen da ezabatzen bada.';
+
+  @override
+  String get dictionaryLicense =>
+      'Wiktionary-ko testuak, CC BY-SA 4.0 eta GFDL, wiktextract-ekin atera '
+      'direnak.';
+
+  @override
+  String dictionaryIndexFailed(String reason) =>
+      'Ezin izan da indizea eraiki: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Esanahia';
+
+  @override
+  String get lookUpSelectWord => 'Hautatu hitz bat haren esanahia ikusteko';
+
+  @override
+  String get lookUpCopy => 'Kopiatu definizioa';
+
+  @override
+  String get lookUpAnnotate => 'Gehitu definizioa ohar gisa';
+
+  @override
+  String get lookUpLanguageTitle => 'Bilaketa-hizkuntza';
+
+  @override
+  String get lookUpBack => 'Itzuli aurreko bilaketara';
+
+  @override
+  String lookUpFromForm(String form) => '«$form» formatik';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      '«$form» formatik, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '«$lemma» hitzaren $tags';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => '«$lemma» hitzaren forma';
+
+  @override
+  String get lookUpForms => 'Formak';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => '«$spelling» ere idazten da';
+
+  @override
+  String get lookUpDefinitionEnglish => 'Definizioa ingelesez';
+
+  @override
+  String get lookUpDidYouMean => 'Agian hau esan nahi zenuen';
+
+  @override
+  String get lookUpNearby => 'Inguruko sarrerak';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · definiziorik ez';
+
+  @override
+  String lookUpNotFound(String language) =>
+      '$language hiztegian ez dago horren sarrerarik, ezta handik eratortzeko '
+      'formarik ere.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Gailu honetan ez dago $language hiztegirik.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Deskargatu $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'edo aldatu hizkuntza';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Oraindik ez dago $language hiztegirik deskargatzeko.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      '$language hiztegia ezin da erabili.';
+
+  @override
+  String get lookUpOpenSettings => 'Ireki hiztegiak Ezarpenetan';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'izena',
+    'name': 'izen propioa',
+    'verb': 'aditza',
+    'adj': 'izenondoa',
+    'adv': 'adberbioa',
+    'pron': 'izenordaina',
+    'det': 'determinatzailea',
+    'prep': 'preposizioa',
+    'postp': 'postposizioa',
+    'conj': 'juntagailua',
+    'intj': 'interjekzioa',
+    'num': 'zenbatzailea',
+    'article': 'artikulua',
+    'particle': 'partikula',
+    'prefix': 'aurrizkia',
+    'suffix': 'atzizkia',
+    'phrase': 'esapidea',
+    'proverb': 'atsotitza',
+    'abbrev': 'laburdura',
+    'contraction': 'kontrakzioa',
+    'masculine': 'maskulinoa',
+    'feminine': 'femeninoa',
+    'neuter': 'neutroa',
+    'common': 'genero komuna',
+    'singular': 'singularra',
+    'plural': 'plurala',
+    'dual': 'duala',
+    'first-person': 'lehen pertsona',
+    'second-person': 'bigarren pertsona',
+    'third-person': 'hirugarren pertsona',
+    'present': 'orainaldia',
+    'past': 'iraganaldia',
+    'future': 'geroaldia',
+    'imperfect': 'iragan inperfektua',
+    'preterite': 'preteritoa',
+    'participle': 'partizipioa',
+    'infinitive': 'infinitiboa',
+    'gerund': 'gerundioa',
+    'indicative': 'indikatiboa',
+    'subjunctive': 'subjuntiboa',
+    'conditional': 'baldintzazkoa',
+    'imperative': 'agintera',
+    'comparative': 'konparatiboa',
+    'superlative': 'superlatiboa',
+    'diminutive': 'txikigarria',
+    'nominative': 'nominatiboa',
+    'accusative': 'akusatiboa',
+    'genitive': 'genitiboa',
+    'dative': 'datiboa',
+    'definite': 'mugatua',
+    'indefinite': 'mugagabea',
+    'active': 'aktiboa',
+    'passive': 'pasiboa',
+    'alternative': 'forma alternatiboa',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Liburuak eta PDFak irakurtzen';
 }

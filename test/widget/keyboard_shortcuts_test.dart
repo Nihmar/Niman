@@ -6,6 +6,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/keyboard_shortcuts.dart';
@@ -220,6 +221,41 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('key-capture')), findsNothing);
     expect(AppKeyMap.current.value, KeyMap.defaults);
+  });
+
+  testWidgets("the readers' own Look up key is listed, and leaves while a "
+      'command holds it', (tester) async {
+    await pump(tester);
+    final row = find.byKey(const Key('shortcut-reader-look-up'));
+    expect(row, findsOne);
+    expect(find.descendant(of: row, matching: find.text('Ctrl+D')), findsOne);
+    expect(find.text(AppStrings.shortcutReaderSection.toUpperCase()), findsOne);
+    // The same key works in the editor (#1385), listed with its find keys.
+    final editorRow = find.byKey(const Key('shortcut-editor-look-up'));
+    expect(editorRow, findsOne);
+    expect(
+      find.descendant(of: editorRow, matching: find.text('Ctrl+D')),
+      findsOne,
+    );
+
+    await record(tester, AppCommand.newNote, LogicalKeyboardKey.keyD);
+    expect(row, findsNothing);
+    expect(editorRow, findsNothing);
+    expect(
+      find.text(AppStrings.shortcutReaderSection.toUpperCase()),
+      findsNothing,
+    );
+  });
+
+  testWidgets('a formatting action on Ctrl+D takes the editor Look up row '
+      'away; the readers one stays', (tester) async {
+    AppKeyMap.current.value = KeyMap.defaults.withEditorBinding(
+      ToolbarItem.bold,
+      const SingleActivator(LogicalKeyboardKey.keyD, control: true),
+    );
+    await pump(tester);
+    expect(find.byKey(const Key('shortcut-editor-look-up')), findsNothing);
+    expect(find.byKey(const Key('shortcut-reader-look-up')), findsOne);
   });
 
   testWidgets('restore defaults puts every key back', (tester) async {

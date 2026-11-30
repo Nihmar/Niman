@@ -2496,4 +2496,55 @@ abstract base class Strings {
   String get recurUnitYears;
   String get recurFromDueDate;
   String get recurFromCompletion;
+
+  // Settings: dictionaries (#1382).
+  String get settingsSectionDictionaries;
+  String get dictionariesIntro;
+  String get dictionariesInstalled;
+  String get dictionariesDownload;
+  String get dictionariesSearchHint;
+  String get dictionariesNoneInstalled;
+  String get dictionariesUnavailable;
+  String get dictionariesNoMatch;
+  String get dictionariesAllInstalled;
+  String dictionaryDefinitions(String language);
+  String dictionaryServes(String languages);
+  String dictionaryDeleteTitle(String language);
+  String dictionaryDeleteBody(String size);
+  String get dictionaryUnpacking;
+  String dictionaryIndexing(int percent);
+  String dictionaryUnusable(String reason);
+  String dictionaryRemoveFailed(String language, String reason);
+  String get dictionaryPdfLanguageTitle;
+  String get dictionaryPdfLanguageNote;
+  String get dictionaryNotice;
+  String get dictionaryLicense;
+  String dictionaryIndexFailed(String reason);
+
+  // Look up (#1383).
+  String get lookUpAction;
+  String get lookUpSelectWord;
+  String get lookUpCopy;
+  String get lookUpAnnotate;
+  String get lookUpLanguageTitle;
+  String get lookUpBack;
+  String lookUpFromForm(String form);
+  String lookUpFromFormTags(String form, String tags);
+  String lookUpFormOf(String tags, String lemma);
+  String lookUpFormOfPlain(String lemma);
+  String get lookUpForms;
+  String lookUpAlsoSpelled(String spelling);
+  String get lookUpDefinitionEnglish;
+  String get lookUpDidYouMean;
+  String get lookUpNearby;
+  String lookUpNoDefinition(String language);
+  String lookUpNotFound(String language);
+  String lookUpNoPack(String language);
+  String lookUpDownloadPack(String language, String size);
+  String get lookUpOrChangeLanguage;
+  String lookUpNoPackOffered(String language);
+  String lookUpUnavailable(String language);
+  String get lookUpOpenSettings;
+  Map<String, String> get lookUpGrammar;
+  String get shortcutReaderSection;
 }

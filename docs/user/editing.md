@@ -793,8 +793,20 @@ Obsidian's is:
   entry of the bar; where the item has sub-items it is greyed, with the
   reason as its tooltip on a desktop and as a message when tapped on a phone,
   and on a line that is no checkbox item it is not there;
-- the spelling's suggestions for a misspelled word, and a table's
-  **Row ›**, **Column ›** and sorts on a table's cell, next;
+- the word's group: the spelling's suggestions for a misspelled word and
+  **Look up**, which shows what the selection — or, with none, the word at the
+  caret — means, from a dictionary downloaded in **Settings → Dictionaries**
+  (see [looking up a word](organization.md#looking-up-a-word)). The panel
+  opens under the word on a desktop, with `Ctrl+D` (`⌘D` on a Mac) written
+  beside the entry, and as a sheet on a phone, where the entry follows the
+  clipboard's in the selection bar. With no word to look up — the caret on a
+  blank line, a selection of spaces — it is greyed, with its reason as its
+  tooltip on a desktop and as a message when tapped on a phone. The language is
+  the library's first spelling language (see
+  [spellcheck](#spellcheck)), else the app's. A note has no passage to
+  annotate, so **Annotate with the definition** is greyed in the panel there;
+  **Copy** works. A table's **Row ›**, **Column ›** and sorts on a table's
+  cell come next;
 - **Paste as Markdown**: what was copied from a web page, as Markdown
   linked to its page (see
   [web capture](web-capture.md#paste-as-markdown));

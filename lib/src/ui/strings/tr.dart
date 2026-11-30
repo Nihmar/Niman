@@ -4642,4 +4642,222 @@ final class TurkishStrings extends Strings {
   String get recurFromDueDate => 'Bitiş tarihinden';
   @override
   String get recurFromCompletion => 'Tamamlanma tarihinden';
+
+  @override
+  String get settingsSectionDictionaries => 'Sözlükler';
+
+  @override
+  String get dictionariesIntro =>
+      'Anlamlar, bu cihazda saklanan sözlüklerde aranır; her dil için bir '
+      'tane. Bir arama asla ağa çıkmaz.';
+
+  @override
+  String get dictionariesInstalled => 'Yüklü';
+
+  @override
+  String get dictionariesDownload => 'Sözlük indir';
+
+  @override
+  String get dictionariesSearchHint => 'Dil ara';
+
+  @override
+  String get dictionariesNoneInstalled => 'Henüz yüklü sözlük yok.';
+
+  @override
+  String get dictionariesUnavailable => 'İndirilebilecek sözlük henüz yok.';
+
+  @override
+  String get dictionariesNoMatch => 'Hiçbir dil aramayla eşleşmiyor.';
+
+  @override
+  String get dictionariesAllInstalled => 'Kullanılabilir tüm sözlükler yüklü.';
+
+  @override
+  String dictionaryDefinitions(String language) => 'Tanımlar: $language';
+
+  @override
+  String dictionaryServes(String languages) => 'Şunlar için: $languages';
+
+  @override
+  String dictionaryDeleteTitle(String language) =>
+      '$language sözlüğü silinsin mi?';
+
+  @override
+  String dictionaryDeleteBody(String size) =>
+      '$size yer açar. Yeniden indirebilirsiniz.';
+
+  @override
+  String get dictionaryUnpacking => 'Açılıyor…';
+
+  @override
+  String dictionaryIndexing(int percent) => 'Dizin oluşturuluyor… %$percent';
+
+  @override
+  String dictionaryUnusable(String reason) => 'Kullanılamıyor: $reason';
+
+  @override
+  String dictionaryRemoveFailed(String language, String reason) =>
+      '$language sözlüğü silinemedi: $reason';
+
+  @override
+  String get dictionaryPdfLanguageTitle => "Bir PDF'in dili";
+
+  @override
+  String get dictionaryPdfLanguageNote =>
+      'Bir PDF hangi dilde olduğunu söylemez; siz anlam panelinde '
+      'değiştirene kadar kütüphanenin ilk yazım denetimi dili kullanılır. '
+      'Seçim o dosya için saklanır.';
+
+  @override
+  String get dictionaryNotice =>
+      'Sözlükler kütüphanede değil, uygulamanın veri klasöründe tutulur: '
+      'eşitlenmez ve not değildir. Bir sözlüğün dizini silinirse kendi '
+      'kendine yeniden oluşur.';
+
+  @override
+  String get dictionaryLicense =>
+      "Metinler Wiktionary'den, CC BY-SA 4.0 ve GFDL, wiktextract ile "
+      'çıkarıldı.';
+
+  @override
+  String dictionaryIndexFailed(String reason) =>
+      'Dizin oluşturulamadı: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Anlamı';
+
+  @override
+  String get lookUpSelectWord => 'Anlamına bakmak için bir sözcük seçin';
+
+  @override
+  String get lookUpCopy => 'Tanımı kopyala';
+
+  @override
+  String get lookUpAnnotate => 'Tanımla not al';
+
+  @override
+  String get lookUpLanguageTitle => 'Şu dilde ara';
+
+  @override
+  String get lookUpBack => 'Önceki aramaya dön';
+
+  @override
+  String lookUpFromForm(String form) => '“$form” biçiminden';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      '“$form” biçiminden, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) =>
+      '“$lemma” sözcüğünün $tags biçimi';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => '“$lemma” sözcüğünün biçimi';
+
+  @override
+  String get lookUpForms => 'Biçimler';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Ayrıca “$spelling” yazılır';
+
+  @override
+  String get lookUpDefinitionEnglish => 'İngilizce tanım';
+
+  @override
+  String get lookUpDidYouMean => 'Bunu mu demek istediniz';
+
+  @override
+  String get lookUpNearby => 'Yakın maddeler';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · tanım yok';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Sözlük: $language — bunun için madde yok, türetilebileceği bir biçim de '
+      'yok.';
+
+  @override
+  String lookUpNoPack(String language) => 'Bu cihazda sözlük yok: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'İndir: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'veya dili değiştir';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Sözlük: $language — henüz indirilebilir değil.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Sözlük: $language — kullanılamıyor.';
+
+  @override
+  String get lookUpOpenSettings => 'Sözlükleri Ayarlar’da aç';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'isim',
+    'name': 'özel isim',
+    'verb': 'fiil',
+    'adj': 'sıfat',
+    'adv': 'zarf',
+    'pron': 'zamir',
+    'det': 'belirleyici',
+    'prep': 'edat',
+    'postp': 'art edat',
+    'conj': 'bağlaç',
+    'intj': 'ünlem',
+    'num': 'sayı',
+    'article': 'tanımlık',
+    'particle': 'parçacık',
+    'prefix': 'önek',
+    'suffix': 'sonek',
+    'phrase': 'öbek',
+    'proverb': 'atasözü',
+    'abbrev': 'kısaltma',
+    'contraction': 'kaynaşmış biçim',
+    'masculine': 'eril',
+    'feminine': 'dişil',
+    'neuter': 'nötr',
+    'common': 'ortak cinsiyet',
+    'singular': 'tekil',
+    'plural': 'çoğul',
+    'dual': 'ikil',
+    'first-person': 'birinci kişi',
+    'second-person': 'ikinci kişi',
+    'third-person': 'üçüncü kişi',
+    'present': 'şimdiki zaman',
+    'past': 'geçmiş zaman',
+    'future': 'gelecek zaman',
+    'imperfect': 'eksik geçmiş',
+    'preterite': 'belirli geçmiş zaman',
+    'participle': 'ortaç',
+    'infinitive': 'mastar',
+    'gerund': 'ulaç',
+    'indicative': 'bildirme kipi',
+    'subjunctive': 'dilek kipi',
+    'conditional': 'koşul kipi',
+    'imperative': 'emir kipi',
+    'comparative': 'karşılaştırma',
+    'superlative': 'üstünlük',
+    'diminutive': 'küçültme',
+    'nominative': 'yalın hâl',
+    'accusative': 'belirtme hâli',
+    'genitive': 'tamlayan hâli',
+    'dative': 'yönelme hâli',
+    'definite': 'belirli',
+    'indefinite': 'belirsiz',
+    'active': 'etken',
+    'passive': 'edilgen',
+    'alternative': 'alternatif biçim',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Kitap ve PDF okuma';
 }

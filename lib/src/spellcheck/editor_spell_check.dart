@@ -489,10 +489,18 @@ final class EditorSpellCheck extends ChangeNotifier implements Reclaimable {
 /// text. A caret at a word's edge still names that word: that is where the
 /// writer leaves it after clicking on the word.
 String? spellWordAt(String text, int position) {
+  final span = spellWordSpanAt(text, position);
+  return span == null ? null : text.substring(span.start, span.end);
+}
+
+/// Where [spellWordAt]'s word stands in [text], or null for none.
+TextRange? spellWordSpanAt(String text, int position) {
   if (position < 0 || position > text.length) return null;
   for (final match in EditorSpellCheck._word.allMatches(text)) {
     if (match.start > position) break;
-    if (position <= match.end) return match.group(0);
+    if (position <= match.end) {
+      return TextRange(start: match.start, end: match.end);
+    }
   }
   return null;
 }

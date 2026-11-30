@@ -32,6 +32,8 @@ final class ContextMenuAction extends ContextMenuItem {
     this.active = false,
     this.hint,
     this.leads = false,
+    this.word = false,
+    this.shortcut,
   });
 
   /// What it does, or null when it does not apply.
@@ -47,6 +49,15 @@ final class ContextMenuAction extends ContextMenuItem {
   /// Whether a phone's bar shows it before the clipboard's entries: the
   /// action the writer came to the line's menu for (Move to tasks, #1152).
   final bool leads;
+
+  /// Whether it is about the word at the caret or the selection, and so
+  /// goes in the word's group beside the spelling's entries, wherever the
+  /// menu's structure holds it (Look up, #1385).
+  final bool word;
+
+  /// The keys that do the same without the menu, written at the desktop
+  /// row's end.
+  final String? shortcut;
 }
 
 /// A submenu: its actions, in sections set apart.

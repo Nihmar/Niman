@@ -42,6 +42,7 @@ import 'package:niman/src/ui/note_frontmatter_panel.dart';
 import 'package:niman/src/ui/note_inserts.dart';
 import 'package:niman/src/ui/note_link_actions.dart';
 import 'package:niman/src/ui/note_links.dart';
+import 'package:niman/src/ui/note_look_up.dart';
 import 'package:niman/src/ui/note_mind_map.dart';
 import 'package:niman/src/ui/note_paste.dart';
 import 'package:niman/src/ui/note_place.dart';
@@ -305,6 +306,14 @@ final class NoteViewParts {
     },
   );
 
+  /// Look up, in the context menu and on its key (#1385).
+  late final NoteLookUp lookUp = NoteLookUp(
+    surface: () => session.surface,
+    sourceView: () => sourceViewKey.currentState,
+    context: context,
+    mounted: mounted,
+  );
+
   /// The note's editing commands: the toolbar's, the format keys', the
   /// context menu's and the Tools sheet's.
   late final NoteEditCommands commands = NoteEditCommands(
@@ -345,6 +354,7 @@ final class NoteViewParts {
       refreshPreview();
     },
     mindMap: mindMap,
+    lookUpAction: lookUp.menuAction,
   );
 
   /// The note's file: reading it off the UI isolate, and what it looked like

@@ -4690,4 +4690,223 @@ final class CzechStrings extends Strings {
   String get recurFromDueDate => 'Od termínu';
   @override
   String get recurFromCompletion => 'Od dokončení';
+
+  @override
+  String get settingsSectionDictionaries => 'Slovníky';
+
+  @override
+  String get dictionariesIntro =>
+      'Významy se hledají ve slovnících uložených v tomto zařízení, jeden na '
+      'jazyk. Vyhledávání nikdy nejde přes internet.';
+
+  @override
+  String get dictionariesInstalled => 'Nainstalované';
+
+  @override
+  String get dictionariesDownload => 'Stáhnout slovník';
+
+  @override
+  String get dictionariesSearchHint => 'Hledat jazyk';
+
+  @override
+  String get dictionariesNoneInstalled =>
+      'Zatím není nainstalován žádný slovník.';
+
+  @override
+  String get dictionariesUnavailable =>
+      'Zatím nejsou ke stažení žádné slovníky.';
+
+  @override
+  String get dictionariesNoMatch => 'Hledání neodpovídá žádný jazyk.';
+
+  @override
+  String get dictionariesAllInstalled =>
+      'Všechny dostupné slovníky jsou nainstalovány.';
+
+  @override
+  String dictionaryDefinitions(String language) => 'Definice: $language';
+
+  @override
+  String dictionaryServes(String languages) => 'Pro: $languages';
+
+  @override
+  String dictionaryDeleteTitle(String language) => 'Smazat slovník $language?';
+
+  @override
+  String dictionaryDeleteBody(String size) =>
+      'Uvolní $size. Můžete si ho stáhnout znovu.';
+
+  @override
+  String get dictionaryUnpacking => 'Rozbaluje se…';
+
+  @override
+  String dictionaryIndexing(int percent) => 'Vytváří se index… $percent %';
+
+  @override
+  String dictionaryUnusable(String reason) => 'Nelze použít: $reason';
+
+  @override
+  String dictionaryRemoveFailed(String language, String reason) =>
+      'Slovník $language se nepodařilo smazat: $reason';
+
+  @override
+  String get dictionaryPdfLanguageTitle => 'Jazyk PDF';
+
+  @override
+  String get dictionaryPdfLanguageNote =>
+      'PDF svůj jazyk neuvádí, proto se použije první jazyk pravopisu '
+      'knihovny, dokud ho nezměníte v panelu významů. Volba se pamatuje pro '
+      'daný soubor.';
+
+  @override
+  String get dictionaryNotice =>
+      'Slovníky jsou v datové složce aplikace, ne v knihovně: '
+      'nesynchronizují se a nejsou to poznámky. Index slovníku se po smazání '
+      'sám obnoví.';
+
+  @override
+  String get dictionaryLicense =>
+      'Texty z Wiktionary, CC BY-SA 4.0 a GFDL, získané pomocí wiktextract.';
+
+  @override
+  String dictionaryIndexFailed(String reason) =>
+      'Index se nepodařilo vytvořit: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Význam';
+
+  @override
+  String get lookUpSelectWord => 'Vyberte slovo, jehož význam chcete zjistit';
+
+  @override
+  String get lookUpCopy => 'Zkopírovat definici';
+
+  @override
+  String get lookUpAnnotate => 'Anotovat definicí';
+
+  @override
+  String get lookUpLanguageTitle => 'Vyhledat v';
+
+  @override
+  String get lookUpBack => 'Zpět na předchozí hledání';
+
+  @override
+  String lookUpFromForm(String form) => 'Z tvaru „$form“';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      'Z tvaru „$form“, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags slova „$lemma“';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Tvar slova „$lemma“';
+
+  @override
+  String get lookUpForms => 'Tvary';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Píše se také „$spelling“';
+
+  @override
+  String get lookUpDefinitionEnglish => 'Definice v angličtině';
+
+  @override
+  String get lookUpDidYouMean => 'Měli jste na mysli';
+
+  @override
+  String get lookUpNearby => 'Blízká hesla';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · bez definice';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Slovník: $language — k tomuto výrazu není heslo ani tvar, ze kterého by '
+      'se dal odvodit.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'V tomto zařízení není slovník: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Stáhnout: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'nebo změnit jazyk';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Slovník: $language — zatím není ke stažení.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Slovník: $language — nelze použít.';
+
+  @override
+  String get lookUpOpenSettings => 'Otevřít slovníky v Nastavení';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'podstatné jméno',
+    'name': 'vlastní jméno',
+    'verb': 'sloveso',
+    'adj': 'přídavné jméno',
+    'adv': 'příslovce',
+    'pron': 'zájmeno',
+    'det': 'determinativ',
+    'prep': 'předložka',
+    'postp': 'postpozice',
+    'conj': 'spojka',
+    'intj': 'citoslovce',
+    'num': 'číslovka',
+    'article': 'člen',
+    'particle': 'částice',
+    'prefix': 'předpona',
+    'suffix': 'přípona',
+    'phrase': 'fráze',
+    'proverb': 'přísloví',
+    'abbrev': 'zkratka',
+    'contraction': 'kontrakce',
+    'masculine': 'mužský rod',
+    'feminine': 'ženský rod',
+    'neuter': 'střední rod',
+    'common': 'společný rod',
+    'singular': 'jednotné číslo',
+    'plural': 'množné číslo',
+    'dual': 'dvojné číslo',
+    'first-person': 'první osoba',
+    'second-person': 'druhá osoba',
+    'third-person': 'třetí osoba',
+    'present': 'přítomný čas',
+    'past': 'minulý čas',
+    'future': 'budoucí čas',
+    'imperfect': 'imperfektum',
+    'preterite': 'préteritum',
+    'participle': 'příčestí',
+    'infinitive': 'infinitiv',
+    'gerund': 'gerundium',
+    'indicative': 'oznamovací způsob',
+    'subjunctive': 'konjunktiv',
+    'conditional': 'podmiňovací způsob',
+    'imperative': 'rozkazovací způsob',
+    'comparative': 'komparativ',
+    'superlative': 'superlativ',
+    'diminutive': 'zdrobnělina',
+    'nominative': 'nominativ',
+    'accusative': 'akuzativ',
+    'genitive': 'genitiv',
+    'dative': 'dativ',
+    'definite': 'určitý',
+    'indefinite': 'neurčitý',
+    'active': 'činný rod',
+    'passive': 'trpný rod',
+    'alternative': 'alternativní tvar',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Čtení knih a PDF';
 }

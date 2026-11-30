@@ -4750,4 +4750,221 @@ final class LithuanianStrings extends Strings {
   String get recurFromDueDate => 'Nuo termino';
   @override
   String get recurFromCompletion => 'Nuo atlikimo';
+
+  @override
+  String get settingsSectionDictionaries => 'Žodynai';
+
+  @override
+  String get dictionariesIntro =>
+      'Reikšmių ieškoma šiame įrenginyje saugomuose žodynuose, po vieną '
+      'kiekvienai kalbai. Paieška niekada nesikreipia į tinklą.';
+
+  @override
+  String get dictionariesInstalled => 'Įdiegti';
+
+  @override
+  String get dictionariesDownload => 'Atsisiųsti žodyną';
+
+  @override
+  String get dictionariesSearchHint => 'Ieškoti kalbos';
+
+  @override
+  String get dictionariesNoneInstalled => 'Dar neįdiegtas joks žodynas.';
+
+  @override
+  String get dictionariesUnavailable => 'Atsisiųsti skirtų žodynų dar nėra.';
+
+  @override
+  String get dictionariesNoMatch => 'Jokia kalba neatitinka paieškos.';
+
+  @override
+  String get dictionariesAllInstalled => 'Visi prieinami žodynai įdiegti.';
+
+  @override
+  String dictionaryDefinitions(String language) => 'Apibrėžimai: $language';
+
+  @override
+  String dictionaryServes(String languages) => 'Kalboms: $languages';
+
+  @override
+  String dictionaryDeleteTitle(String language) =>
+      'Ištrinti žodyną: $language?';
+
+  @override
+  String dictionaryDeleteBody(String size) =>
+      'Atlaisvins $size. Galėsite jį atsisiųsti iš naujo.';
+
+  @override
+  String get dictionaryUnpacking => 'Išpakuojama…';
+
+  @override
+  String dictionaryIndexing(int percent) => 'Kuriamas indeksas… $percent %';
+
+  @override
+  String dictionaryUnusable(String reason) => 'Negalima naudoti: $reason';
+
+  @override
+  String dictionaryRemoveFailed(String language, String reason) =>
+      'Nepavyko ištrinti žodyno ($language): $reason';
+
+  @override
+  String get dictionaryPdfLanguageTitle => 'PDF kalba';
+
+  @override
+  String get dictionaryPdfLanguageNote =>
+      'PDF nenurodo, kokia kalba jis parašytas, todėl naudojama pirmoji '
+      'bibliotekos rašybos kalba, kol pakeisite ją reikšmių skydelyje. '
+      'Pasirinkimas įsimenamas tam failui.';
+
+  @override
+  String get dictionaryNotice =>
+      'Žodynai yra programos duomenų aplanke, o ne bibliotekoje: jie '
+      'nesinchronizuojami ir nėra užrašai. Žodyno indeksas pats atsikuria, '
+      'jei jis ištrinamas.';
+
+  @override
+  String get dictionaryLicense =>
+      'Tekstai iš Wiktionary, CC BY-SA 4.0 ir GFDL, išgauti naudojant '
+      'wiktextract.';
+
+  @override
+  String dictionaryIndexFailed(String reason) =>
+      'Nepavyko sukurti indekso: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Ieškoti žodyne';
+
+  @override
+  String get lookUpSelectWord => 'Pasirinkite žodį, kad jį rastumėte žodyne';
+
+  @override
+  String get lookUpCopy => 'Kopijuoti apibrėžimą';
+
+  @override
+  String get lookUpAnnotate => 'Anotuoti apibrėžimu';
+
+  @override
+  String get lookUpLanguageTitle => 'Paieškos kalba';
+
+  @override
+  String get lookUpBack => 'Atgal į ankstesnę paiešką';
+
+  @override
+  String lookUpFromForm(String form) => 'Iš „$form“';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Iš „$form“, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => 'Žodžio „$lemma“ $tags';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Žodžio „$lemma“ forma';
+
+  @override
+  String get lookUpForms => 'Formos';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Taip pat rašoma „$spelling“';
+
+  @override
+  String get lookUpDefinitionEnglish => 'Apibrėžimas anglų kalba';
+
+  @override
+  String get lookUpDidYouMean => 'Ar turėjote omenyje';
+
+  @override
+  String get lookUpNearby => 'Artimi įrašai';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · apibrėžimo nėra';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Žodynas $language: tokio įrašo nėra ir nėra formos, iš kurios jį būtų '
+      'galima išvesti.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Šiame įrenginyje nėra žodyno $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Atsisiųsti $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'arba pakeisti kalbą';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Žodyno $language atsisiųsti dar negalima.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Žodyno $language naudoti negalima.';
+
+  @override
+  String get lookUpOpenSettings => 'Atidaryti žodynus nustatymuose';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'daiktavardis',
+    'name': 'tikrinis daiktavardis',
+    'verb': 'veiksmažodis',
+    'adj': 'būdvardis',
+    'adv': 'prieveiksmis',
+    'pron': 'įvardis',
+    'det': 'determinantas',
+    'prep': 'prielinksnis',
+    'postp': 'poliniksnis',
+    'conj': 'jungtukas',
+    'intj': 'jaustukas',
+    'num': 'skaitvardis',
+    'article': 'artikelis',
+    'particle': 'dalelytė',
+    'prefix': 'priešdėlis',
+    'suffix': 'priesaga',
+    'phrase': 'frazė',
+    'proverb': 'patarlė',
+    'abbrev': 'santrumpa',
+    'contraction': 'sutrauka',
+    'masculine': 'vyriškoji giminė',
+    'feminine': 'moteriškoji giminė',
+    'neuter': 'bevardė giminė',
+    'common': 'bendroji giminė',
+    'singular': 'vienaskaita',
+    'plural': 'daugiskaita',
+    'dual': 'dviskaita',
+    'first-person': 'pirmasis asmuo',
+    'second-person': 'antrasis asmuo',
+    'third-person': 'trečiasis asmuo',
+    'present': 'esamasis laikas',
+    'past': 'būtasis laikas',
+    'future': 'būsimasis laikas',
+    'imperfect': 'imperfektas',
+    'preterite': 'būtasis kartinis laikas',
+    'participle': 'dalyvis',
+    'infinitive': 'bendratis',
+    'gerund': 'gerundijus',
+    'indicative': 'tiesioginė nuosaka',
+    'subjunctive': 'konjunktyvas',
+    'conditional': 'tariamoji nuosaka',
+    'imperative': 'liepiamoji nuosaka',
+    'comparative': 'aukštesnysis laipsnis',
+    'superlative': 'aukščiausiasis laipsnis',
+    'diminutive': 'mažybinė forma',
+    'nominative': 'vardininkas',
+    'accusative': 'galininkas',
+    'genitive': 'kilmininkas',
+    'dative': 'naudininkas',
+    'definite': 'apibrėžtoji forma',
+    'indefinite': 'neapibrėžtoji forma',
+    'active': 'aktyvas',
+    'passive': 'pasyvas',
+    'alternative': 'alternatyvi forma',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Knygų ir PDF skaitymas';
 }

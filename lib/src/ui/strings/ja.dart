@@ -4311,4 +4311,211 @@ final class JapaneseStrings extends Strings {
   String get recurFromDueDate => '期限日から';
   @override
   String get recurFromCompletion => '完了日から';
+
+  @override
+  String get settingsSectionDictionaries => '辞書';
+
+  @override
+  String get dictionariesIntro =>
+      '意味は、このデバイスに保存された辞書（言語ごとに1つ）で調べます。検索がネットワークに出ることはありません。';
+
+  @override
+  String get dictionariesInstalled => 'インストール済み';
+
+  @override
+  String get dictionariesDownload => '辞書をダウンロード';
+
+  @override
+  String get dictionariesSearchHint => '言語を検索';
+
+  @override
+  String get dictionariesNoneInstalled => 'インストールされた辞書はまだありません。';
+
+  @override
+  String get dictionariesUnavailable => 'ダウンロードできる辞書はまだありません。';
+
+  @override
+  String get dictionariesNoMatch => '検索に一致する言語はありません。';
+
+  @override
+  String get dictionariesAllInstalled => '利用できる辞書はすべてインストール済みです。';
+
+  @override
+  String dictionaryDefinitions(String language) => '定義: $language';
+
+  @override
+  String dictionaryServes(String languages) => '対象: $languages';
+
+  @override
+  String dictionaryDeleteTitle(String language) => '$languageの辞書を削除しますか？';
+
+  @override
+  String dictionaryDeleteBody(String size) => '$sizeが空きます。もう一度ダウンロードできます。';
+
+  @override
+  String get dictionaryUnpacking => '展開中…';
+
+  @override
+  String dictionaryIndexing(int percent) => 'インデックスを作成中… $percent%';
+
+  @override
+  String dictionaryUnusable(String reason) => '使用できません: $reason';
+
+  @override
+  String dictionaryRemoveFailed(String language, String reason) =>
+      '$languageの辞書を削除できませんでした: $reason';
+
+  @override
+  String get dictionaryPdfLanguageTitle => 'PDFの言語';
+
+  @override
+  String get dictionaryPdfLanguageNote =>
+      'PDFは自身の言語を示さないため、意味パネルで変更するまで、ライブラリの最初のスペルチェック言語を使います。選択はそのファイルごとに保存されま'
+      'す。';
+
+  @override
+  String get dictionaryNotice =>
+      '辞書はライブラリではなく、アプリのデータフォルダーに保存されます。同期されず、ノートでもありません。辞書のインデックスは、削除されても自動で再'
+      '構築されます。';
+
+  @override
+  String get dictionaryLicense =>
+      'テキストは Wiktionary（CC BY-SA 4.0 と GFDL）から、wiktextract で抽出したものです。';
+
+  @override
+  String dictionaryIndexFailed(String reason) => 'インデックスを作成できませんでした: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => '辞書で調べる';
+
+  @override
+  String get lookUpSelectWord => '調べたい単語を選択してください';
+
+  @override
+  String get lookUpCopy => '定義をコピー';
+
+  @override
+  String get lookUpAnnotate => '定義で注釈を付ける';
+
+  @override
+  String get lookUpLanguageTitle => '調べる言語';
+
+  @override
+  String get lookUpBack => '前の検索に戻る';
+
+  @override
+  String lookUpFromForm(String form) => '「$form」から';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => '「$form」($tags)から';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '「$lemma」の$tags';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => '「$lemma」の変化形';
+
+  @override
+  String get lookUpForms => '変化形';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => '別の表記:「$spelling」';
+
+  @override
+  String get lookUpDefinitionEnglish => '英語の定義';
+
+  @override
+  String get lookUpDidYouMean => 'もしかして';
+
+  @override
+  String get lookUpNearby => '近くの見出し語';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · 定義なし';
+
+  @override
+  String lookUpNotFound(String language) =>
+      '$language辞書には、この語の項目も、元になる語形もありません。';
+
+  @override
+  String lookUpNoPack(String language) => 'この端末に$language辞書がありません。';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      '$languageをダウンロード · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'または言語を変更';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'ダウンロードできる$language辞書はまだありません。';
+
+  @override
+  String lookUpUnavailable(String language) => '$language辞書は使用できません。';
+
+  @override
+  String get lookUpOpenSettings => '設定で辞書を開く';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': '名詞',
+    'name': '固有名詞',
+    'verb': '動詞',
+    'adj': '形容詞',
+    'adv': '副詞',
+    'pron': '代名詞',
+    'det': '限定詞',
+    'prep': '前置詞',
+    'postp': '後置詞',
+    'conj': '接続詞',
+    'intj': '感動詞',
+    'num': '数詞',
+    'article': '冠詞',
+    'particle': '助詞',
+    'prefix': '接頭辞',
+    'suffix': '接尾辞',
+    'phrase': '句',
+    'proverb': 'ことわざ',
+    'abbrev': '略語',
+    'contraction': '縮約形',
+    'masculine': '男性',
+    'feminine': '女性',
+    'neuter': '中性',
+    'common': '通性',
+    'singular': '単数',
+    'plural': '複数',
+    'dual': '双数',
+    'first-person': '一人称',
+    'second-person': '二人称',
+    'third-person': '三人称',
+    'present': '現在',
+    'past': '過去',
+    'future': '未来',
+    'imperfect': '未完了過去',
+    'preterite': '単純過去',
+    'participle': '分詞',
+    'infinitive': '不定詞',
+    'gerund': '動名詞',
+    'indicative': '直説法',
+    'subjunctive': '接続法',
+    'conditional': '条件法',
+    'imperative': '命令法',
+    'comparative': '比較級',
+    'superlative': '最上級',
+    'diminutive': '指小辞',
+    'nominative': '主格',
+    'accusative': '対格',
+    'genitive': '属格',
+    'dative': '与格',
+    'definite': '定形',
+    'indefinite': '不定形',
+    'active': '能動',
+    'passive': '受動',
+    'alternative': '異形',
+  };
+
+  @override
+  String get shortcutReaderSection => '書籍とPDFの閲覧';
 }

@@ -2409,4 +2409,71 @@ final class AppStrings {
   static String get recurUnitYears => _s.recurUnitYears;
   static String get recurFromDueDate => _s.recurFromDueDate;
   static String get recurFromCompletion => _s.recurFromCompletion;
+
+  // Settings: dictionaries (#1382).
+  static String get settingsSectionDictionaries =>
+      _s.settingsSectionDictionaries;
+  static String get dictionariesIntro => _s.dictionariesIntro;
+  static String get dictionariesInstalled => _s.dictionariesInstalled;
+  static String get dictionariesDownload => _s.dictionariesDownload;
+  static String get dictionariesSearchHint => _s.dictionariesSearchHint;
+  static String get dictionariesNoneInstalled => _s.dictionariesNoneInstalled;
+  static String get dictionariesUnavailable => _s.dictionariesUnavailable;
+  static String get dictionariesNoMatch => _s.dictionariesNoMatch;
+  static String get dictionariesAllInstalled => _s.dictionariesAllInstalled;
+  static String dictionaryDefinitions(String language) =>
+      _s.dictionaryDefinitions(language);
+  static String dictionaryServes(String languages) =>
+      _s.dictionaryServes(languages);
+  static String dictionaryDeleteTitle(String language) =>
+      _s.dictionaryDeleteTitle(language);
+  static String dictionaryDeleteBody(String size) =>
+      _s.dictionaryDeleteBody(size);
+  static String get dictionaryUnpacking => _s.dictionaryUnpacking;
+  static String dictionaryIndexing(int percent) =>
+      _s.dictionaryIndexing(percent);
+  static String dictionaryUnusable(String reason) =>
+      _s.dictionaryUnusable(reason);
+  static String dictionaryRemoveFailed(String language, String reason) =>
+      _s.dictionaryRemoveFailed(language, reason);
+  static String get dictionaryPdfLanguageTitle => _s.dictionaryPdfLanguageTitle;
+  static String get dictionaryPdfLanguageNote => _s.dictionaryPdfLanguageNote;
+  static String get dictionaryNotice => _s.dictionaryNotice;
+  static String get dictionaryLicense => _s.dictionaryLicense;
+  static String dictionaryIndexFailed(String reason) =>
+      _s.dictionaryIndexFailed(reason);
+
+  // Look up (#1383).
+  static String get lookUpAction => _s.lookUpAction;
+  static String get lookUpSelectWord => _s.lookUpSelectWord;
+  static String get lookUpCopy => _s.lookUpCopy;
+  static String get lookUpAnnotate => _s.lookUpAnnotate;
+  static String get lookUpLanguageTitle => _s.lookUpLanguageTitle;
+  static String get lookUpBack => _s.lookUpBack;
+  static String lookUpFromForm(String form) => _s.lookUpFromForm(form);
+  static String lookUpFromFormTags(String form, String tags) =>
+      _s.lookUpFromFormTags(form, tags);
+  static String lookUpFormOf(String tags, String lemma) =>
+      _s.lookUpFormOf(tags, lemma);
+  static String lookUpFormOfPlain(String lemma) => _s.lookUpFormOfPlain(lemma);
+  static String get lookUpForms => _s.lookUpForms;
+  static String lookUpAlsoSpelled(String spelling) =>
+      _s.lookUpAlsoSpelled(spelling);
+  static String get lookUpDefinitionEnglish => _s.lookUpDefinitionEnglish;
+  static String get lookUpDidYouMean => _s.lookUpDidYouMean;
+  static String get lookUpNearby => _s.lookUpNearby;
+  static String lookUpNoDefinition(String language) =>
+      _s.lookUpNoDefinition(language);
+  static String lookUpNotFound(String language) => _s.lookUpNotFound(language);
+  static String lookUpNoPack(String language) => _s.lookUpNoPack(language);
+  static String lookUpDownloadPack(String language, String size) =>
+      _s.lookUpDownloadPack(language, size);
+  static String get lookUpOrChangeLanguage => _s.lookUpOrChangeLanguage;
+  static String lookUpNoPackOffered(String language) =>
+      _s.lookUpNoPackOffered(language);
+  static String lookUpUnavailable(String language) =>
+      _s.lookUpUnavailable(language);
+  static String get lookUpOpenSettings => _s.lookUpOpenSettings;
+  static Map<String, String> get lookUpGrammar => _s.lookUpGrammar;
+  static String get shortcutReaderSection => _s.shortcutReaderSection;
 }

@@ -4627,4 +4627,223 @@ final class HindiStrings extends Strings {
   String get recurFromDueDate => 'नियत तिथि से';
   @override
   String get recurFromCompletion => 'पूरा होने से';
+
+  @override
+  String get settingsSectionDictionaries => 'शब्दकोश';
+
+  @override
+  String get dictionariesIntro =>
+      'अर्थ इस डिवाइस पर रखे शब्दकोशों में खोजे जाते हैं, हर भाषा के लिए एक। '
+      'खोज कभी इंटरनेट पर नहीं जाती।';
+
+  @override
+  String get dictionariesInstalled => 'इंस्टॉल किए गए';
+
+  @override
+  String get dictionariesDownload => 'शब्दकोश डाउनलोड करें';
+
+  @override
+  String get dictionariesSearchHint => 'भाषा खोजें';
+
+  @override
+  String get dictionariesNoneInstalled => 'अभी कोई शब्दकोश इंस्टॉल नहीं है।';
+
+  @override
+  String get dictionariesUnavailable =>
+      'डाउनलोड के लिए अभी कोई शब्दकोश उपलब्ध नहीं है।';
+
+  @override
+  String get dictionariesNoMatch => 'कोई भाषा खोज से मेल नहीं खाती।';
+
+  @override
+  String get dictionariesAllInstalled => 'उपलब्ध सभी शब्दकोश इंस्टॉल हैं।';
+
+  @override
+  String dictionaryDefinitions(String language) => 'परिभाषाएँ: $language';
+
+  @override
+  String dictionaryServes(String languages) => 'इनके लिए: $languages';
+
+  @override
+  String dictionaryDeleteTitle(String language) => '$language शब्दकोश हटाएँ?';
+
+  @override
+  String dictionaryDeleteBody(String size) =>
+      'इससे $size जगह खाली होगी। आप इसे फिर से डाउनलोड कर सकते हैं।';
+
+  @override
+  String get dictionaryUnpacking => 'खोला जा रहा है…';
+
+  @override
+  String dictionaryIndexing(int percent) =>
+      'इंडेक्स बनाया जा रहा है… $percent%';
+
+  @override
+  String dictionaryUnusable(String reason) =>
+      'उपयोग नहीं किया जा सकता: $reason';
+
+  @override
+  String dictionaryRemoveFailed(String language, String reason) =>
+      '$language शब्दकोश हटाया नहीं जा सका: $reason';
+
+  @override
+  String get dictionaryPdfLanguageTitle => 'PDF की भाषा';
+
+  @override
+  String get dictionaryPdfLanguageNote =>
+      'PDF यह नहीं बताता कि वह किस भाषा में है, इसलिए जब तक आप अर्थ पैनल में '
+      'इसे बदलते नहीं, लाइब्रेरी की पहली वर्तनी भाषा इस्तेमाल होती है। यह '
+      'चुनाव उस फ़ाइल के लिए याद रखा जाता है।';
+
+  @override
+  String get dictionaryNotice =>
+      'शब्दकोश ऐप के डेटा फ़ोल्डर में रखे जाते हैं, लाइब्रेरी में नहीं: वे '
+      'सिंक नहीं होते और नोट नहीं हैं। किसी शब्दकोश का इंडेक्स हटा दिए जाने '
+      'पर अपने आप दोबारा बन जाता है।';
+
+  @override
+  String get dictionaryLicense =>
+      'Wiktionary से लिए गए पाठ, CC BY-SA 4.0 और GFDL, wiktextract से निकाले '
+      'गए।';
+
+  @override
+  String dictionaryIndexFailed(String reason) =>
+      'इंडेक्स नहीं बनाया जा सका: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'अर्थ देखें';
+
+  @override
+  String get lookUpSelectWord => 'अर्थ देखने के लिए कोई शब्द चुनें';
+
+  @override
+  String get lookUpCopy => 'परिभाषा कॉपी करें';
+
+  @override
+  String get lookUpAnnotate => 'परिभाषा के साथ टिप्पणी जोड़ें';
+
+  @override
+  String get lookUpLanguageTitle => 'इसमें खोजें';
+
+  @override
+  String get lookUpBack => 'पिछली खोज पर वापस जाएँ';
+
+  @override
+  String lookUpFromForm(String form) => '“$form” से';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => '“$form” से, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '“$lemma” का रूप: $tags';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => '“$lemma” का रूप';
+
+  @override
+  String get lookUpForms => 'रूप';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => '“$spelling” भी लिखा जाता है';
+
+  @override
+  String get lookUpDefinitionEnglish => 'अंग्रेज़ी में परिभाषा';
+
+  @override
+  String get lookUpDidYouMean => 'क्या आपका मतलब था';
+
+  @override
+  String get lookUpNearby => 'आस-पास की प्रविष्टियाँ';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · कोई परिभाषा नहीं';
+
+  @override
+  String lookUpNotFound(String language) =>
+      '$language शब्दकोश में इसकी कोई प्रविष्टि नहीं है, न ही कोई ऐसा रूप '
+      'जिससे इसे निकाला जा सके।';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'इस डिवाइस पर $language शब्दकोश नहीं है।';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'डाउनलोड करें: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'या भाषा बदलें';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      '$language शब्दकोश अभी डाउनलोड के लिए उपलब्ध नहीं है।';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      '$language शब्दकोश का उपयोग नहीं किया जा सकता।';
+
+  @override
+  String get lookUpOpenSettings => 'सेटिंग्स में शब्दकोश खोलें';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'संज्ञा',
+    'name': 'व्यक्तिवाचक संज्ञा',
+    'verb': 'क्रिया',
+    'adj': 'विशेषण',
+    'adv': 'क्रिया-विशेषण',
+    'pron': 'सर्वनाम',
+    'det': 'निर्धारक',
+    'prep': 'पूर्वसर्ग',
+    'postp': 'परसर्ग',
+    'conj': 'समुच्चयबोधक',
+    'intj': 'विस्मयादिबोधक',
+    'num': 'संख्यावाचक',
+    'article': 'उपपद',
+    'particle': 'कण',
+    'prefix': 'उपसर्ग',
+    'suffix': 'प्रत्यय',
+    'phrase': 'वाक्यांश',
+    'proverb': 'कहावत',
+    'abbrev': 'संक्षिप्त रूप',
+    'contraction': 'संकुचित रूप',
+    'masculine': 'पुल्लिंग',
+    'feminine': 'स्त्रीलिंग',
+    'neuter': 'नपुंसकलिंग',
+    'common': 'सामान्य लिंग',
+    'singular': 'एकवचन',
+    'plural': 'बहुवचन',
+    'dual': 'द्विवचन',
+    'first-person': 'उत्तम पुरुष',
+    'second-person': 'मध्यम पुरुष',
+    'third-person': 'अन्य पुरुष',
+    'present': 'वर्तमान काल',
+    'past': 'भूतकाल',
+    'future': 'भविष्य काल',
+    'imperfect': 'अपूर्ण भूतकाल',
+    'preterite': 'सामान्य भूतकाल',
+    'participle': 'कृदंत',
+    'infinitive': 'क्रियार्थक संज्ञा',
+    'gerund': 'गेरुंड',
+    'indicative': 'निश्चयार्थ',
+    'subjunctive': 'संभावनार्थ',
+    'conditional': 'संकेतार्थ',
+    'imperative': 'आज्ञार्थ',
+    'comparative': 'तुलनात्मक',
+    'superlative': 'उत्तमावस्था',
+    'diminutive': 'लघुतावाचक',
+    'nominative': 'कर्ता कारक',
+    'accusative': 'कर्म कारक',
+    'genitive': 'संबंध कारक',
+    'dative': 'संप्रदान कारक',
+    'definite': 'निश्चित',
+    'indefinite': 'अनिश्चित',
+    'active': 'कर्तृवाच्य',
+    'passive': 'कर्मवाच्य',
+    'alternative': 'वैकल्पिक रूप',
+  };
+
+  @override
+  String get shortcutReaderSection => 'किताबें और PDF पढ़ना';
 }

@@ -4835,4 +4835,227 @@ final class GreekStrings extends Strings {
   String get recurFromDueDate => 'Από την προθεσμία';
   @override
   String get recurFromCompletion => 'Από την ολοκλήρωση';
+
+  @override
+  String get settingsSectionDictionaries => 'Λεξικά';
+
+  @override
+  String get dictionariesIntro =>
+      'Οι σημασίες αναζητούνται σε λεξικά που φυλάσσονται σε αυτή τη '
+      'συσκευή, ένα ανά γλώσσα. Μια αναζήτηση δεν γίνεται ποτέ μέσω δικτύου.';
+
+  @override
+  String get dictionariesInstalled => 'Εγκατεστημένα';
+
+  @override
+  String get dictionariesDownload => 'Λήψη λεξικού';
+
+  @override
+  String get dictionariesSearchHint => 'Αναζήτηση γλώσσας';
+
+  @override
+  String get dictionariesNoneInstalled =>
+      'Δεν έχει εγκατασταθεί ακόμη κανένα λεξικό.';
+
+  @override
+  String get dictionariesUnavailable =>
+      'Δεν υπάρχουν ακόμη λεξικά διαθέσιμα για λήψη.';
+
+  @override
+  String get dictionariesNoMatch =>
+      'Καμία γλώσσα δεν ταιριάζει με την αναζήτηση.';
+
+  @override
+  String get dictionariesAllInstalled =>
+      'Όλα τα διαθέσιμα λεξικά είναι εγκατεστημένα.';
+
+  @override
+  String dictionaryDefinitions(String language) => 'Ορισμοί: $language';
+
+  @override
+  String dictionaryServes(String languages) => 'Για: $languages';
+
+  @override
+  String dictionaryDeleteTitle(String language) =>
+      'Διαγραφή του λεξικού $language;';
+
+  @override
+  String dictionaryDeleteBody(String size) =>
+      'Ελευθερώνει $size. Μπορείτε να το κατεβάσετε ξανά.';
+
+  @override
+  String get dictionaryUnpacking => 'Αποσυμπίεση…';
+
+  @override
+  String dictionaryIndexing(int percent) => 'Δημιουργία ευρετηρίου… $percent%';
+
+  @override
+  String dictionaryUnusable(String reason) =>
+      'Δεν μπορεί να χρησιμοποιηθεί: $reason';
+
+  @override
+  String dictionaryRemoveFailed(String language, String reason) =>
+      'Δεν ήταν δυνατή η διαγραφή του λεξικού $language: $reason';
+
+  @override
+  String get dictionaryPdfLanguageTitle => 'Γλώσσα ενός PDF';
+
+  @override
+  String get dictionaryPdfLanguageNote =>
+      'Ένα PDF δεν λέει σε ποια γλώσσα είναι: χρησιμοποιείται η πρώτη γλώσσα '
+      'ορθογραφίας της βιβλιοθήκης, μέχρι να την αλλάξετε στον πίνακα της '
+      'σημασίας. Η επιλογή διατηρείται για το αρχείο αυτό.';
+
+  @override
+  String get dictionaryNotice =>
+      'Τα λεξικά βρίσκονται στον φάκελο δεδομένων της εφαρμογής, όχι στη '
+      'βιβλιοθήκη: δεν συγχρονίζονται και δεν είναι σημειώσεις. Το ευρετήριο '
+      'ενός λεξικού ξαναχτίζεται από μόνο του αν διαγραφεί.';
+
+  @override
+  String get dictionaryLicense =>
+      'Κείμενα από το Wiktionary, CC BY-SA 4.0 και GFDL, που εξήχθησαν με το '
+      'wiktextract.';
+
+  @override
+  String dictionaryIndexFailed(String reason) =>
+      'Δεν ήταν δυνατή η δημιουργία του ευρετηρίου: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Σημασία';
+
+  @override
+  String get lookUpSelectWord =>
+      'Επιλέξτε μια λέξη για να δείτε τη σημασία της';
+
+  @override
+  String get lookUpCopy => 'Αντιγραφή του ορισμού';
+
+  @override
+  String get lookUpAnnotate => 'Σχολιασμός με τον ορισμό';
+
+  @override
+  String get lookUpLanguageTitle => 'Αναζήτηση σε';
+
+  @override
+  String get lookUpBack => 'Πίσω στην προηγούμενη αναζήτηση';
+
+  @override
+  String lookUpFromForm(String form) => 'Από «$form»';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Από «$form», $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags του «$lemma»';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Τύπος του «$lemma»';
+
+  @override
+  String get lookUpForms => 'Τύποι';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Γράφεται και «$spelling»';
+
+  @override
+  String get lookUpDefinitionEnglish => 'Ορισμός στα αγγλικά';
+
+  @override
+  String get lookUpDidYouMean => 'Εννοούσατε';
+
+  @override
+  String get lookUpNearby => 'Κοντινά λήμματα';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · χωρίς ορισμό';
+
+  @override
+  String lookUpNotFound(String language) =>
+      "Λεξικό: $language — δεν υπάρχει λήμμα γι' αυτό, ούτε τύπος από τον "
+      'οποίο να προκύπτει.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Δεν υπάρχει λεξικό σε αυτήν τη συσκευή: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Λήψη: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'ή αλλαγή γλώσσας';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Λεξικό: $language — δεν είναι ακόμη διαθέσιμο για λήψη.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Λεξικό: $language — δεν μπορεί να χρησιμοποιηθεί.';
+
+  @override
+  String get lookUpOpenSettings => 'Άνοιγμα των λεξικών στις Ρυθμίσεις';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'ουσιαστικό',
+    'name': 'κύριο όνομα',
+    'verb': 'ρήμα',
+    'adj': 'επίθετο',
+    'adv': 'επίρρημα',
+    'pron': 'αντωνυμία',
+    'det': 'προσδιοριστικό',
+    'prep': 'πρόθεση',
+    'postp': 'μεταθετική πρόθεση',
+    'conj': 'σύνδεσμος',
+    'intj': 'επιφώνημα',
+    'num': 'αριθμητικό',
+    'article': 'άρθρο',
+    'particle': 'μόριο',
+    'prefix': 'πρόθημα',
+    'suffix': 'επίθημα',
+    'phrase': 'φράση',
+    'proverb': 'παροιμία',
+    'abbrev': 'συντομογραφία',
+    'contraction': 'συναίρεση',
+    'masculine': 'αρσενικό',
+    'feminine': 'θηλυκό',
+    'neuter': 'ουδέτερο',
+    'common': 'κοινό γένος',
+    'singular': 'ενικός',
+    'plural': 'πληθυντικός',
+    'dual': 'δυϊκός',
+    'first-person': 'πρώτο πρόσωπο',
+    'second-person': 'δεύτερο πρόσωπο',
+    'third-person': 'τρίτο πρόσωπο',
+    'present': 'ενεστώτας',
+    'past': 'παρελθόν',
+    'future': 'μέλλοντας',
+    'imperfect': 'παρατατικός',
+    'preterite': 'αόριστος',
+    'participle': 'μετοχή',
+    'infinitive': 'απαρέμφατο',
+    'gerund': 'γερούνδιο',
+    'indicative': 'οριστική',
+    'subjunctive': 'υποτακτική',
+    'conditional': 'υποθετική',
+    'imperative': 'προστακτική',
+    'comparative': 'συγκριτικός',
+    'superlative': 'υπερθετικός',
+    'diminutive': 'υποκοριστικό',
+    'nominative': 'ονομαστική',
+    'accusative': 'αιτιατική',
+    'genitive': 'γενική',
+    'dative': 'δοτική',
+    'definite': 'ορισμένος',
+    'indefinite': 'αόριστος',
+    'active': 'ενεργητική',
+    'passive': 'παθητική',
+    'alternative': 'εναλλακτικός τύπος',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Ανάγνωση βιβλίων και PDF';
 }

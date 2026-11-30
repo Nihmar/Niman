@@ -4743,4 +4743,225 @@ final class BelarusianStrings extends Strings {
   String get recurFromDueDate => 'Ад тэрміну';
   @override
   String get recurFromCompletion => 'Ад выканання';
+
+  @override
+  String get settingsSectionDictionaries => 'Слоўнікі';
+
+  @override
+  String get dictionariesIntro =>
+      'Значэнні шукаюцца ў слоўніках, якія захоўваюцца на гэтай прыладзе, па '
+      'адным на мову. Пошук ніколі не выходзіць у сетку.';
+
+  @override
+  String get dictionariesInstalled => 'Усталяваныя';
+
+  @override
+  String get dictionariesDownload => 'Спампаваць слоўнік';
+
+  @override
+  String get dictionariesSearchHint => 'Пошук мовы';
+
+  @override
+  String get dictionariesNoneInstalled =>
+      'Ніводнага слоўніка яшчэ не ўсталявана.';
+
+  @override
+  String get dictionariesUnavailable =>
+      'Слоўнікаў для спампоўвання пакуль няма.';
+
+  @override
+  String get dictionariesNoMatch => 'Ніводная мова не адпавядае пошуку.';
+
+  @override
+  String get dictionariesAllInstalled => 'Усе даступныя слоўнікі ўсталяваны.';
+
+  @override
+  String dictionaryDefinitions(String language) => 'Вызначэнні: $language';
+
+  @override
+  String dictionaryServes(String languages) => 'Для: $languages';
+
+  @override
+  String dictionaryDeleteTitle(String language) =>
+      'Выдаліць слоўнік $language?';
+
+  @override
+  String dictionaryDeleteBody(String size) =>
+      'Вызваліць $size. Яго можна спампаваць зноў.';
+
+  @override
+  String get dictionaryUnpacking => 'Распакоўка…';
+
+  @override
+  String dictionaryIndexing(int percent) => 'Стварэнне індэкса… $percent%';
+
+  @override
+  String dictionaryUnusable(String reason) =>
+      'Немагчыма выкарыстоўваць: $reason';
+
+  @override
+  String dictionaryRemoveFailed(String language, String reason) =>
+      'Не ўдалося выдаліць слоўнік $language: $reason';
+
+  @override
+  String get dictionaryPdfLanguageTitle => 'Мова PDF';
+
+  @override
+  String get dictionaryPdfLanguageNote =>
+      'PDF не паказвае, на якой мове ён, таму выкарыстоўваецца першая мова '
+      'праверкі правапісу бібліятэкі, пакуль вы не зменіце яе ў панэлі '
+      'значэнняў. Выбар запамінаецца для гэтага файла.';
+
+  @override
+  String get dictionaryNotice =>
+      'Слоўнікі знаходзяцца ў тэчцы даных праграмы, а не ў бібліятэцы: яны '
+      "не сінхранізуюцца і не з'яўляюцца нататкамі. Індэкс слоўніка "
+      'адбудоўваецца сам, калі яго выдаліць.';
+
+  @override
+  String get dictionaryLicense =>
+      'Тэксты з Wiktionary, CC BY-SA 4.0 і GFDL, атрыманыя з дапамогай '
+      'wiktextract.';
+
+  @override
+  String dictionaryIndexFailed(String reason) =>
+      'Не ўдалося стварыць індэкс: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Значэнне';
+
+  @override
+  String get lookUpSelectWord => 'Вылучыце слова, каб знайсці яго значэнне';
+
+  @override
+  String get lookUpCopy => 'Скапіяваць азначэнне';
+
+  @override
+  String get lookUpAnnotate => 'Анатаваць азначэннем';
+
+  @override
+  String get lookUpLanguageTitle => 'Шукаць у';
+
+  @override
+  String get lookUpBack => 'Назад да папярэдняга пошуку';
+
+  @override
+  String lookUpFromForm(String form) => 'З формы «$form»';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      'З формы «$form», $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags ад «$lemma»';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Форма слова «$lemma»';
+
+  @override
+  String get lookUpForms => 'Формы';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Таксама пішацца «$spelling»';
+
+  @override
+  String get lookUpDefinitionEnglish => 'Азначэнне па-англійску';
+
+  @override
+  String get lookUpDidYouMean => 'Магчыма, вы мелі на ўвазе';
+
+  @override
+  String get lookUpNearby => 'Блізкія словы';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · няма азначэння';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Слоўнік: $language — няма артыкула для гэтага, як і формы, ад якой яго '
+      'можна вывесці.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'На гэтай прыладзе няма слоўніка: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Спампаваць: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'або змяніць мову';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Слоўнік: $language — пакуль недаступны для спампоўвання.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Слоўнік: $language — немагчыма выкарыстоўваць.';
+
+  @override
+  String get lookUpOpenSettings => 'Адкрыць слоўнікі ў наладах';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'назоўнік',
+    'name': 'уласнае імя',
+    'verb': 'дзеяслоў',
+    'adj': 'прыметнік',
+    'adv': 'прыслоўе',
+    'pron': 'займеннік',
+    'det': 'дэтэрмінатыў',
+    'prep': 'прыназоўнік',
+    'postp': 'паслялог',
+    'conj': 'злучнік',
+    'intj': 'выклічнік',
+    'num': 'лічэбнік',
+    'article': 'артыкль',
+    'particle': 'часціца',
+    'prefix': 'прыстаўка',
+    'suffix': 'суфікс',
+    'phrase': 'фраза',
+    'proverb': 'прыказка',
+    'abbrev': 'абрэвіятура',
+    'contraction': 'сцягнутая форма',
+    'masculine': 'мужчынскі род',
+    'feminine': 'жаночы род',
+    'neuter': 'ніякі род',
+    'common': 'агульны род',
+    'singular': 'адзіночны лік',
+    'plural': 'множны лік',
+    'dual': 'двойны лік',
+    'first-person': 'першая асоба',
+    'second-person': 'другая асоба',
+    'third-person': 'трэцяя асоба',
+    'present': 'цяперашні час',
+    'past': 'прошлы час',
+    'future': 'будучы час',
+    'imperfect': 'імперфект',
+    'preterite': 'прэтэрыт',
+    'participle': 'дзеепрыметнік',
+    'infinitive': 'інфінітыў',
+    'gerund': 'герундый',
+    'indicative': 'абвесны лад',
+    'subjunctive': "кан'юнктыў",
+    'conditional': 'умоўны лад',
+    'imperative': 'загадны лад',
+    'comparative': 'вышэйшая ступень',
+    'superlative': 'найвышэйшая ступень',
+    'diminutive': 'памяншальная форма',
+    'nominative': 'назоўны склон',
+    'accusative': 'вінавальны склон',
+    'genitive': 'родны склон',
+    'dative': 'давальны склон',
+    'definite': 'азначаны',
+    'indefinite': 'неазначаны',
+    'active': 'незалежны залог',
+    'passive': 'залежны залог',
+    'alternative': 'варыянтная форма',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Чытанне кніг і PDF';
 }

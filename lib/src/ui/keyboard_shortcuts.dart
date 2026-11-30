@@ -17,6 +17,7 @@ import 'package:flutter/services.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/dictionary_look_up_action.dart';
 import 'package:niman/src/ui/key_capture_dialog.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/palette/palette_command.dart';
@@ -294,6 +295,26 @@ final class KeyboardShortcutsScreen extends StatelessWidget {
                       ),
                     ),
                   ),
+                  // Look up in the editor (#1385): the readers' key, left out
+                  // while a command or a formatting action holds it.
+                  if (editorLookUpShortcut() case final keys?)
+                    ListTile(
+                      dense: true,
+                      key: const Key('shortcut-editor-look-up'),
+                      title: Text(AppStrings.lookUpAction),
+                      trailing: ShortcutKeys(describeActivator(keys)),
+                    ),
+                  // The readers' own key (#1383): not a command, so not a row
+                  // to change, and left out while a command holds it.
+                  if (lookUpShortcut() case final keys?) ...[
+                    SettingsListHeading(AppStrings.shortcutReaderSection),
+                    ListTile(
+                      dense: true,
+                      key: const Key('shortcut-reader-look-up'),
+                      title: Text(AppStrings.lookUpAction),
+                      trailing: ShortcutKeys(describeActivator(keys)),
+                    ),
+                  ],
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                     child: Text(

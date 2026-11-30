@@ -4708,4 +4708,223 @@ final class SerbianStrings extends Strings {
   String get recurFromDueDate => 'Од рока';
   @override
   String get recurFromCompletion => 'Од завршетка';
+
+  @override
+  String get settingsSectionDictionaries => 'Речници';
+
+  @override
+  String get dictionariesIntro =>
+      'Значења се траже у речницима сачуваним на овом уређају, по један за '
+      'сваки језик. Претрага никада не иде на мрежу.';
+
+  @override
+  String get dictionariesInstalled => 'Инсталирани';
+
+  @override
+  String get dictionariesDownload => 'Преузми речник';
+
+  @override
+  String get dictionariesSearchHint => 'Тражи језик';
+
+  @override
+  String get dictionariesNoneInstalled => 'Још није инсталиран ниједан речник.';
+
+  @override
+  String get dictionariesUnavailable => 'Још нема речника за преузимање.';
+
+  @override
+  String get dictionariesNoMatch => 'Ниједан језик не одговара претрази.';
+
+  @override
+  String get dictionariesAllInstalled => 'Сви доступни речници су инсталирани.';
+
+  @override
+  String dictionaryDefinitions(String language) => 'Дефиниције: $language';
+
+  @override
+  String dictionaryServes(String languages) => 'За: $languages';
+
+  @override
+  String dictionaryDeleteTitle(String language) =>
+      'Избрисати речник $language?';
+
+  @override
+  String dictionaryDeleteBody(String size) =>
+      'Ослобађа $size. Можете га поново преузети.';
+
+  @override
+  String get dictionaryUnpacking => 'Распакивање…';
+
+  @override
+  String dictionaryIndexing(int percent) => 'Прављење индекса… $percent%';
+
+  @override
+  String dictionaryUnusable(String reason) => 'Не може се користити: $reason';
+
+  @override
+  String dictionaryRemoveFailed(String language, String reason) =>
+      'Речник $language није било могуће избрисати: $reason';
+
+  @override
+  String get dictionaryPdfLanguageTitle => 'Језик PDF-а';
+
+  @override
+  String get dictionaryPdfLanguageNote =>
+      'PDF не каже на ком је језику па се користи први језик провере '
+      'правописа библиотеке док га не промените у панелу значења. Избор се '
+      'памти за ту датотеку.';
+
+  @override
+  String get dictionaryNotice =>
+      'Речници су у фасцикли података апликације, не у библиотеци: не '
+      'синхронизују се и нису белешке. Индекс речника се сам поново изгради '
+      'ако се избрише.';
+
+  @override
+  String get dictionaryLicense =>
+      'Текстови са Wiktionary-ја, CC BY-SA 4.0 и GFDL, издвојени алатом '
+      'wiktextract.';
+
+  @override
+  String dictionaryIndexFailed(String reason) =>
+      'Индекс није било могуће направити: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Значење';
+
+  @override
+  String get lookUpSelectWord => 'Изаберите реч да видите њено значење';
+
+  @override
+  String get lookUpCopy => 'Копирај дефиницију';
+
+  @override
+  String get lookUpAnnotate => 'Забележи са дефиницијом';
+
+  @override
+  String get lookUpLanguageTitle => 'Тражи у';
+
+  @override
+  String get lookUpBack => 'Назад на претходну претрагу';
+
+  @override
+  String lookUpFromForm(String form) => 'Из облика „$form“';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      'Из облика „$form“, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) =>
+      'Облик речи „$lemma“ ($tags)';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Облик речи „$lemma“';
+
+  @override
+  String get lookUpForms => 'Облици';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Пише се и „$spelling“';
+
+  @override
+  String get lookUpDefinitionEnglish => 'Дефиниција на енглеском';
+
+  @override
+  String get lookUpDidYouMean => 'Да ли сте мислили';
+
+  @override
+  String get lookUpNearby => 'Оближњи чланци';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · без дефиниције';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Речник: $language – нема одреднице за ово, ни облика из ког би се '
+      'извело.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'На овом уређају нема речника: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Преузми $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'или промени језик';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Речник: $language – још није доступан за преузимање.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Речник: $language – не може се користити.';
+
+  @override
+  String get lookUpOpenSettings => 'Отвори речнике у подешавањима';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'именица',
+    'name': 'властита именица',
+    'verb': 'глагол',
+    'adj': 'придев',
+    'adv': 'прилог',
+    'pron': 'заменица',
+    'det': 'детерминатор',
+    'prep': 'предлог',
+    'postp': 'постпозиција',
+    'conj': 'везник',
+    'intj': 'узвик',
+    'num': 'број',
+    'article': 'члан',
+    'particle': 'речца',
+    'prefix': 'префикс',
+    'suffix': 'суфикс',
+    'phrase': 'фраза',
+    'proverb': 'пословица',
+    'abbrev': 'скраћеница',
+    'contraction': 'контракција',
+    'masculine': 'мушки род',
+    'feminine': 'женски род',
+    'neuter': 'средњи род',
+    'common': 'заједнички род',
+    'singular': 'једнина',
+    'plural': 'множина',
+    'dual': 'дуал',
+    'first-person': 'прво лице',
+    'second-person': 'друго лице',
+    'third-person': 'треће лице',
+    'present': 'презент',
+    'past': 'прошло време',
+    'future': 'будуће време',
+    'imperfect': 'имперфекат',
+    'preterite': 'аорист',
+    'participle': 'глаголски придев',
+    'infinitive': 'инфинитив',
+    'gerund': 'глаголски прилог',
+    'indicative': 'индикатив',
+    'subjunctive': 'конјунктив',
+    'conditional': 'потенцијал',
+    'imperative': 'императив',
+    'comparative': 'компаратив',
+    'superlative': 'суперлатив',
+    'diminutive': 'деминутив',
+    'nominative': 'номинатив',
+    'accusative': 'акузатив',
+    'genitive': 'генитив',
+    'dative': 'датив',
+    'definite': 'одређени вид',
+    'indefinite': 'неодређени вид',
+    'active': 'активни',
+    'passive': 'пасивни',
+    'alternative': 'алтернативни облик',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Читање књига и PDF-ова';
 }

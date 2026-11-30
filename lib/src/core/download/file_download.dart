@@ -2,8 +2,9 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:niman/src/core/download/download_files.dart';
-import 'package:niman/src/core/files_blocking.dart' show hashFileSha256;
 
 /// A download running in its own isolate: a transcription model, the OCR
 /// engine, an OCR language.
@@ -21,8 +22,14 @@ import 'package:niman/src/core/files_blocking.dart' show hashFileSha256;
 /// with an HTTP `Range` request: Android freezes an app that leaves the
 /// foreground, which drops the connection, and starting a 466 MB model
 /// over each time would never finish.
+///
+/// The isolate owns the partial file, so it is the one to end: [cancel]
+/// and [stop] ask it to stop, and it closes the file (and removes it, for
+/// a cancel) before it exits. Killing it from outside would leave its
+/// handle open for a while, which Windows refuses to delete, and let it
+/// write once more after the delete.
 final class FileDownload {
-  new _(this._isolate, this._port, this._exit, this.target);
+  new _(this._isolate, this._port, this._exit, this.target, this._stopTimeout);
 
   /// Starts downloading [uri] into [target], resuming a partial file.
   ///
@@ -30,7 +37,8 @@ final class FileDownload {
   /// none), the time to the first response and the byte offset it
   /// resumed from; [onProgress] the bytes on disk so far, throttled to
   /// about [progressInterval]. With [sha256] the finished file must hash
-  /// to it, or it is deleted and the download fails for good.
+  /// to it, or it is deleted and the download fails for good. An isolate
+  /// that does not answer a stop within [stopTimeout] is killed.
   static Future<FileDownload> start({
     required Uri uri,
     required String target,
@@ -39,89 +47,157 @@ final class FileDownload {
     void Function(int? total, int elapsedMs, int resumedFrom)? onHeaders,
     Duration progressInterval = const Duration(milliseconds: 250),
     Duration stallTimeout = const Duration(seconds: 30),
+    Duration stopTimeout = const Duration(seconds: 5),
+  }) => _launch<_Request>(
+    entry: _run,
+    message: (port) => _Request(
+      port,
+      uri.toString(),
+      target,
+      progressInterval.inMilliseconds,
+      stallTimeout.inMilliseconds,
+      sha256,
+    ),
+    target: target,
+    onProgress: onProgress,
+    onHeaders: onHeaders,
+    stopTimeout: stopTimeout,
+  );
+
+  /// Runs [entry] in place of the download, to try the fallback that
+  /// kills an isolate that does not answer a stop.
+  @visibleForTesting
+  static Future<FileDownload> startForTest({
+    required void Function((SendPort, String)) entry,
+    required String target,
+    required Duration stopTimeout,
+  }) => _launch<(SendPort, String)>(
+    entry: entry,
+    message: (port) => (port, target),
+    target: target,
+    onProgress: (_) {},
+    stopTimeout: stopTimeout,
+  );
+
+  static Future<FileDownload> _launch<M>({
+    required void Function(M) entry,
+    required M Function(SendPort) message,
+    required String target,
+    required void Function(int received) onProgress,
+    required Duration stopTimeout,
+    void Function(int? total, int elapsedMs, int resumedFrom)? onHeaders,
   }) async {
     final port = ReceivePort();
     final exit = ReceivePort();
     final isolate = await Isolate.spawn(
-      _run,
-      _Request(
-        port.sendPort,
-        uri.toString(),
-        target,
-        progressInterval.inMilliseconds,
-        stallTimeout.inMilliseconds,
-        sha256,
-      ),
+      entry,
+      message(port.sendPort),
       onExit: exit.sendPort,
       debugName: 'file-download',
     );
-    final download = FileDownload._(isolate, port, exit, target);
+    final download = FileDownload._(isolate, port, exit, target, stopTimeout);
     // A cancel before anyone awaits [done] must not surface as an
     // unhandled error; later listeners still receive it.
     download._done.future.ignore();
     port.listen((message) {
       switch (message) {
+        case ('control', final SendPort control):
+          download._control = control;
+          if (download._discard case final discard?) {
+            control.send(('stop', discard));
+          }
         case ('headers', final int? total, final int ms, final int from):
           onHeaders?.call(total, ms, from);
         case ('progress', final int received):
           onProgress(received);
         case ('done', final int bytes):
           download._finish(bytes: bytes);
+        case ('cancelled', final bool removed):
+          download
+            .._cleaned = removed
+            .._finish(error: const DownloadCancelled());
         case ('error', final String reason, final bool transient):
           download._finish(
             error: DownloadException(reason, transient: transient),
           );
       }
     });
-    exit.listen((_) {
-      // The isolate ended without reporting: killed, or crashed hard.
-      download._finish(
-        error: download._cancelled
-            ? const DownloadCancelled()
-            : const DownloadException(
-                'download stopped unexpectedly',
-                transient: true,
-              ),
-      );
-    });
+    exit.listen((_) => unawaited(download._exited()));
     return download;
   }
 
   final Isolate _isolate;
   final ReceivePort _port;
   final ReceivePort _exit;
+  final Duration _stopTimeout;
 
   /// Where the finished file lands.
   final String target;
 
   final Completer<int> _done = Completer<int>();
-  bool _cancelled = false;
+  final Completer<void> _gone = Completer<void>();
+  SendPort? _control;
+
+  /// Null until a stop is asked for, then whether to remove the partial
+  /// file.
+  bool? _discard;
+
+  /// Whether the isolate did what was asked of the partial file itself.
+  bool _cleaned = false;
+  Timer? _fallback;
 
   /// Completes with the file's size once it is in place; fails with
   /// [DownloadException], or [DownloadCancelled] after [cancel].
   Future<int> get done => _done.future;
 
   /// Stops the download and removes its partial file: unlike a failure, a
-  /// cancel means the bytes are not wanted.
-  Future<void> cancel() async {
-    if (_done.isCompleted) return;
-    stop();
-    await DownloadFiles.deletePart(target);
-  }
+  /// cancel means the bytes are not wanted. Completes once the isolate is
+  /// gone, so nothing holds the file and nothing writes to it any more.
+  Future<void> cancel() => _end(discard: true);
 
   /// Stops the download and keeps its partial file for a later resume
-  /// (the app shutting down).
-  void stop() {
-    if (_done.isCompleted) return;
-    _cancelled = true;
-    _isolate.kill(priority: Isolate.immediate);
-    _finish(error: const DownloadCancelled());
+  /// (the app shutting down). Completes once the isolate is gone and has
+  /// let go of the file.
+  Future<void> stop() => _end(discard: false);
+
+  Future<void> _end({required bool discard}) {
+    if (_done.isCompleted) return _gone.future;
+    // A cancel after a stop upgrades it: the isolate honours either.
+    if (_discard == null || (discard && _discard == false)) {
+      _discard = discard;
+      _control?.send(('stop', discard));
+      _fallback ??= Timer(_stopTimeout, () {
+        // It did not answer: stuck somewhere that never yields. A kill
+        // cannot be refused, and its exit is what is waited for. A handle
+        // it held then stays open, which is why it is not the first
+        // resort.
+        _isolate.kill(priority: Isolate.immediate);
+      });
+    }
+    return _gone.future;
+  }
+
+  Future<void> _exited() async {
+    _fallback?.cancel();
+    // Killed before it could clean up; its handles died with it.
+    if ((_discard ?? false) && !_cleaned) {
+      await DownloadFiles.deletePart(target);
+    }
+    _exit.close();
+    _finish(
+      error: _discard != null
+          ? const DownloadCancelled()
+          : const DownloadException(
+              'download stopped unexpectedly',
+              transient: true,
+            ),
+    );
+    _gone.complete();
   }
 
   void _finish({int? bytes, Object? error}) {
     if (_done.isCompleted) return;
     _port.close();
-    _exit.close();
     if (error != null) {
       _done.completeError(error);
     } else {
@@ -174,20 +250,61 @@ final class _Request {
   final String? sha256;
 }
 
+/// The stop the parent asked for, seen from the download isolate.
+final class _StopSignal {
+  final Completer<void> _asked = Completer<void>();
+
+  /// Whether the partial file goes too.
+  bool discard = false;
+
+  /// Records a stop; a later one that discards upgrades an earlier one.
+  void ask({required bool discard}) {
+    this.discard = this.discard || discard;
+    if (!_asked.isCompleted) _asked.complete();
+  }
+
+  /// Throws [_Stopped] once a stop was asked for.
+  void check() {
+    if (_asked.isCompleted) throw const _Stopped();
+  }
+
+  /// [work]'s result, or [_Stopped] as soon as a stop is asked for: a
+  /// stalled connection must not hold the stop for its whole timeout.
+  Future<T> guard<T>(Future<T> work) {
+    check();
+    return Future.any<T>([
+      work,
+      _asked.future.then<T>((_) => throw const _Stopped()),
+    ]);
+  }
+}
+
+final class _Stopped implements Exception {
+  const new();
+}
+
 Future<void> _run(_Request request) async {
   final port = request.port;
   final stall = Duration(milliseconds: request.stallMs);
   final clock = Stopwatch()..start();
   final client = HttpClient()..connectionTimeout = stall;
   final part = File('${request.target}${DownloadFiles.partSuffix}');
-  IOSink? sink;
+  final control = ReceivePort();
+  final stop = _StopSignal();
+  control.listen((message) {
+    if (message case ('stop', final bool discard)) {
+      stop.ask(discard: discard);
+    }
+  });
+  port.send(('control', control.sendPort));
+  RandomAccessFile? out;
   try {
     final existing = part.existsSync() ? part.lengthSync() : 0;
-    final httpRequest = await client.getUrl(Uri.parse(request.uri));
+    final httpRequest = await stop.guard(client.getUrl(Uri.parse(request.uri)));
     if (existing > 0) {
       httpRequest.headers.set(HttpHeaders.rangeHeader, 'bytes=$existing-');
     }
-    final response = await httpRequest.close().timeout(stall);
+    final response = await stop.guard(httpRequest.close().timeout(stall));
     final status = response.statusCode;
     final int from;
     final int? total;
@@ -205,9 +322,9 @@ Future<void> _run(_Request request) async {
     } else {
       if (status == HttpStatus.requestedRangeNotSatisfiable) {
         // The partial file does not fit the file any more.
-        await part.delete();
+        part.deleteSync();
       }
-      await response.drain<void>();
+      await stop.guard(response.drain<void>());
       port.send((
         'error',
         'HTTP $status',
@@ -219,58 +336,74 @@ Future<void> _run(_Request request) async {
       return;
     }
     port.send(('headers', total, clock.elapsedMilliseconds, from));
-    await part.parent.create(recursive: true);
-    sink = part.openWrite(mode: from > 0 ? FileMode.append : FileMode.write);
+    part.parent.createSync(recursive: true);
+    final file = out = part.openSync(
+      mode: from > 0 ? FileMode.append : FileMode.write,
+    );
     var received = from;
     var lastReport = 0;
-    await sink.addStream(
-      response
-          .timeout(
-            stall,
-            onTimeout: (events) => events.addError(
-              TimeoutException('no data for ${request.stallMs} ms'),
-            ),
-          )
-          .map((chunk) {
-            received += chunk.length;
-            final now = clock.elapsedMilliseconds;
-            if (now - lastReport >= request.progressMs) {
-              lastReport = now;
-              port.send(('progress', received));
-            }
-            return chunk;
-          }),
+    final chunks = StreamIterator(
+      response.timeout(
+        stall,
+        onTimeout: (events) => events.addError(
+          TimeoutException('no data for ${request.stallMs} ms'),
+        ),
+      ),
     );
-    await sink.close();
-    sink = null;
+    try {
+      while (await stop.guard(chunks.moveNext())) {
+        final chunk = chunks.current;
+        await file.writeFrom(chunk);
+        received += chunk.length;
+        final now = clock.elapsedMilliseconds;
+        if (now - lastReport >= request.progressMs) {
+          lastReport = now;
+          port.send(('progress', received));
+        }
+      }
+    } finally {
+      // Hangs up on the server when the loop ends early.
+      await chunks.cancel();
+    }
+    await file.close();
+    out = null;
     port.send(('progress', received));
     if (total != null && received < total) {
       port.send(('error', 'incomplete: $received of $total bytes', true));
       return;
     }
     if (total != null && received > total) {
-      await part.delete();
+      part.deleteSync();
       port.send(('error', 'too long: $received of $total bytes', true));
       return;
     }
     final expected = request.sha256;
     if (expected != null) {
-      final actual = await hashFileSha256(part);
+      final actual = await _hashPart(part, stop);
       if (actual != expected) {
         // Not a resume candidate: the bytes on disk are the wrong ones.
-        await part.delete();
+        part.deleteSync();
         port.send(('error', 'sha256 mismatch: got $actual', false));
         return;
       }
     }
+    stop.check();
     await part.rename(request.target);
     port.send(('done', received));
-  } on Object catch (error) {
-    try {
-      await sink?.close();
-    } on Object {
-      // The write already failed; the reason below is what matters.
+  } on _Stopped {
+    await _closeQuietly(out);
+    var removed = !stop.discard;
+    if (stop.discard) {
+      try {
+        if (part.existsSync()) part.deleteSync();
+        removed = true;
+      } on FileSystemException {
+        // The parent tries again once this isolate is gone.
+      }
     }
+    port.send(('cancelled', removed));
+  } on Object catch (error) {
+    await _closeQuietly(out);
     // The partial file stays: the next attempt resumes from it. Progress
     // is throttled, so report what actually reached the disk.
     try {
@@ -287,6 +420,43 @@ Future<void> _run(_Request request) async {
     ));
   } finally {
     client.close(force: true);
+    control.close();
+  }
+}
+
+/// The SHA-256 of [file], read in chunks that yield, so a stop is heard
+/// between them and the file is let go of before the isolate ends: a kill
+/// in the middle would leave the handle open on Windows.
+Future<String> _hashPart(File file, _StopSignal stop) async {
+  final digest = _DigestBox();
+  final sink = sha256.startChunkedConversion(digest);
+  final chunks = StreamIterator(file.openRead());
+  try {
+    while (await stop.guard(chunks.moveNext())) {
+      sink.add(chunks.current);
+    }
+  } finally {
+    await chunks.cancel();
+  }
+  sink.close();
+  return digest.value.toString();
+}
+
+final class _DigestBox implements Sink<Digest> {
+  late Digest value;
+
+  @override
+  void add(Digest data) => value = data;
+
+  @override
+  void close() {}
+}
+
+Future<void> _closeQuietly(RandomAccessFile? file) async {
+  try {
+    await file?.close();
+  } on Object {
+    // The write already failed; the reason reported is what matters.
   }
 }
 

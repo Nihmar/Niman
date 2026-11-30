@@ -4,10 +4,8 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
-import 'package:niman/src/ocr/ocr_placed_lines.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/annotation_mark_chooser.dart';
@@ -17,14 +15,14 @@ import 'package:niman/src/ui/file_marks.dart';
 import 'package:niman/src/ui/highlight_menu.dart';
 import 'package:niman/src/ui/ocr/ocr_file_controls.dart';
 import 'package:niman/src/ui/ocr/ocr_line_layer.dart';
-import 'package:niman/src/ui/ocr/ocr_lines_scope.dart';
 import 'package:niman/src/ui/pdf_document_view.dart';
 import 'package:niman/src/ui/pdf_held_document.dart';
+import 'package:niman/src/ui/pdf_line_menu.dart';
+import 'package:niman/src/ui/pdf_look_up.dart';
 import 'package:niman/src/ui/pdf_mark_layer.dart';
 import 'package:niman/src/ui/pdf_selection_menu.dart';
 import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/pointer_density.dart';
-import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 import 'package:pdfrx/pdfrx.dart';
@@ -48,6 +46,13 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
 
   /// The text selected, when some is.
   PdfTextSelection? _selection;
+
+  /// What looks the selection up (#1383), and keeps the language chosen for
+  /// the file.
+  late PdfLookUp _lookUp;
+
+  /// The menu of a recognized line picked on the scan (#596).
+  late PdfLineMenu _lineMenu;
 
   /// The PDF's marks, while it is in a library that has them, and where
   /// they are drawn.
@@ -117,6 +122,22 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   }
 
   void _follow() {
+    _lookUp = PdfLookUp(
+      owner: this,
+      path: widget.path,
+      positions: widget.positions,
+      passage: (selection) async =>
+          _annotates ? await _selected(selection) : null,
+      annotate: (annotation) => widget.onAnnotate?.call(annotation),
+    );
+    unawaited(_lookUp.load());
+    _lineMenu = PdfLineMenu(
+      path: widget.positions?.keyOf(widget.path),
+      label: _label,
+      linkType: widget.linkType,
+      lookUp: _lookUp,
+      onAnnotate: widget.onAnnotate,
+    );
     _reading = ReadingTracker(widget.positions, widget.path);
     _left = _reading.read();
     _marks?.dispose();
@@ -224,65 +245,6 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     return (page: place?.page ?? 1, count: _controller.pageCount);
   }
 
-  /// A recognized line picked on the scan (#596): selected on both sides,
-  /// then annotated, copied, or linked to — its page, since a scan has no
-  /// characters to point at.
-  Future<void> _lineMenu(
-    BuildContext context,
-    OcrPlacedLine line,
-    Offset at,
-  ) async {
-    OcrLinesScope.maybeOf(context)?.selected = line;
-    final key = widget.positions?.keyOf(widget.path);
-    final place = PdfLocation(page: line.page);
-    final choice = await showMenu<String>(
-      context: context,
-      position: RelativeRect.fromLTRB(at.dx, at.dy, at.dx, at.dy),
-      items: [
-        if (_annotates)
-          menuItem(
-            context,
-            key: const Key('ocr-line-annotate'),
-            value: 'annotate',
-            child: Text(AppStrings.annotateAction),
-          ),
-        menuItem(
-          context,
-          key: const Key('ocr-line-copy'),
-          value: 'copy',
-          child: Text(AppStrings.ocrCopyText),
-        ),
-        if (key != null)
-          menuItem(
-            context,
-            key: const Key('ocr-line-link'),
-            value: 'link',
-            child: Text(AppStrings.copyPlaceLink),
-          ),
-      ],
-    );
-    if (!mounted) return;
-    switch (choice) {
-      case 'annotate' when key != null:
-        widget.onAnnotate?.call(
-          Annotation(
-            path: key,
-            place: place,
-            label: _label(line.page),
-            quote: line.text,
-          ),
-        );
-      case 'copy':
-        await Clipboard.setData(ClipboardData(text: line.text));
-      case 'link' when key != null && context.mounted:
-        await copyPlaceLink(context, (
-          path: key,
-          place: place,
-          label: _label(line.page),
-        ), widget.linkType);
-    }
-  }
-
   /// Whether a passage or a page can be annotated: the PDF is in a
   /// library, and someone writes annotations.
   bool get _annotates => widget.onAnnotate != null && widget.positions != null;
@@ -342,40 +304,57 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     );
   }
 
-  /// A selection's menu, with the passage's highlight and annotation.
-  void _selectionMenu(
+  /// A selection's menu, with the passage's highlight and annotation, and
+  /// looking it up.
+  @visibleForTesting
+  void selectionMenu(
     PdfViewerContextMenuBuilderParams params,
     List<ContextMenuButtonItem> items,
   ) {
     final selection = params.textSelectionDelegate;
-    if (!_annotates || !selection.hasSelectedText) return;
-    if (widget.marks != null) {
+    if (!selection.hasSelectedText) return;
+    if (_annotates) {
+      if (widget.marks != null) {
+        items.add(
+          ContextMenuButtonItem(
+            label: AppStrings.highlightAction,
+            onPressed: () {
+              params.dismissContextMenu();
+              unawaited(_highlightSelection(selection));
+            },
+          ),
+        );
+      }
       items.add(
         ContextMenuButtonItem(
-          label: AppStrings.highlightAction,
+          label: AppStrings.annotateAction,
           onPressed: () {
             params.dismissContextMenu();
-            unawaited(_highlightSelection(selection));
+            unawaited(_annotateSelection(selection));
           },
         ),
       );
     }
-    items.add(
-      ContextMenuButtonItem(
-        label: AppStrings.annotateAction,
-        onPressed: () {
-          params.dismissContextMenu();
-          unawaited(_annotateSelection(selection));
-        },
-      ),
-    );
+    // A PDF outside a library is looked up too: only the annotating of the
+    // passage with the definition is not there.
+    items.add(_lookUp.menuItem(params));
   }
 
   String _label(int page) =>
       AppStrings.pdfPageLabel(p.basenameWithoutExtension(widget.path), page);
 
   /// The PDF's pages, from the document [ref] opens.
-  Widget _viewer(PdfDocumentRef ref) => PdfViewer(
+  Widget _viewer(PdfDocumentRef ref) => CallbackShortcuts(
+    bindings: _lookUp.bindings(() => _selection),
+    child: Listener(
+      behavior: HitTestBehavior.translucent,
+      onPointerHover: (event) => _lookUp.pointer = event.position,
+      onPointerUp: (event) => _lookUp.pointer = event.position,
+      child: _pdfViewer(ref),
+    ),
+  );
+
+  Widget _pdfViewer(PdfDocumentRef ref) => PdfViewer(
     ref,
     key: const Key('attachment-pdf'),
     controller: _controller,
@@ -394,7 +373,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
           context,
           pageRect,
           page.pageNumber,
-          onPick: (line, at) => unawaited(_lineMenu(context, line, at)),
+          onPick: (line, tap) => unawaited(_lineMenu.show(context, line, tap)),
         ),
       ],
       errorBannerBuilder: (context, error, stack, documentRef) =>
@@ -402,11 +381,15 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
       textSelectionParams: PdfTextSelectionParams(
         onTextSelectionChange: (selection) => _selection = selection,
       ),
-      customizeContextMenuItems: _selectionMenu,
+      customizeContextMenuItems: selectionMenu,
       // A pointer's menu is the app's compact one (`pointer_menu.dart`).
       buildContextMenu: pointerDense(Theme.of(context))
-          ? (context, params) =>
-                pdfSelectionMenu(context, params, customize: _selectionMenu)
+          ? (context, params) => pdfSelectionMenu(
+              context,
+              params,
+              customize: selectionMenu,
+              shortcuts: _lookUp.shortcuts,
+            )
           : null,
     ),
   );

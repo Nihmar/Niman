@@ -15,6 +15,7 @@ final class ContextMenuRow extends StatelessWidget {
     this.icon,
     this.active = false,
     this.trailing,
+    this.shortcut,
     this.onHover,
     this.tooltip,
     super.key,
@@ -45,6 +46,9 @@ final class ContextMenuRow extends StatelessWidget {
 
   /// An icon at the row's end: the arrow of an entry opening a submenu.
   final IconData? trailing;
+
+  /// The keys that do the same without the menu, written at the row's end.
+  final String? shortcut;
 
   @override
   Widget build(BuildContext context) {
@@ -93,6 +97,16 @@ final class ContextMenuRow extends StatelessWidget {
                   ),
                 ),
               ),
+              if (shortcut case final keys?)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 16),
+                  child: Text(
+                    keys,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
               if (trailing != null)
                 Icon(
                   trailing,

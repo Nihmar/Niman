@@ -4664,4 +4664,223 @@ final class NorwegianStrings extends Strings {
   String get recurFromDueDate => 'Fra fristen';
   @override
   String get recurFromCompletion => 'Fra fullføring';
+
+  @override
+  String get settingsSectionDictionaries => 'Ordbøker';
+
+  @override
+  String get dictionariesIntro =>
+      'Betydninger slås opp i ordbøker som ligger på denne enheten, én per '
+      'språk. Et oppslag går aldri ut på nett.';
+
+  @override
+  String get dictionariesInstalled => 'Installert';
+
+  @override
+  String get dictionariesDownload => 'Last ned en ordbok';
+
+  @override
+  String get dictionariesSearchHint => 'Søk etter et språk';
+
+  @override
+  String get dictionariesNoneInstalled => 'Ingen ordbok er installert ennå.';
+
+  @override
+  String get dictionariesUnavailable =>
+      'Det finnes ingen ordbøker å laste ned ennå.';
+
+  @override
+  String get dictionariesNoMatch => 'Ingen språk samsvarer med søket.';
+
+  @override
+  String get dictionariesAllInstalled =>
+      'Alle tilgjengelige ordbøker er installert.';
+
+  @override
+  String dictionaryDefinitions(String language) => 'Definisjoner: $language';
+
+  @override
+  String dictionaryServes(String languages) => 'For $languages';
+
+  @override
+  String dictionaryDeleteTitle(String language) =>
+      'Slette ordboken for $language?';
+
+  @override
+  String dictionaryDeleteBody(String size) =>
+      'Det frigjør $size. Du kan laste den ned igjen.';
+
+  @override
+  String get dictionaryUnpacking => 'Pakker ut…';
+
+  @override
+  String dictionaryIndexing(int percent) => 'Bygger indeksen… $percent %';
+
+  @override
+  String dictionaryUnusable(String reason) => 'Kan ikke brukes: $reason';
+
+  @override
+  String dictionaryRemoveFailed(String language, String reason) =>
+      'Kunne ikke slette ordboken for $language: $reason';
+
+  @override
+  String get dictionaryPdfLanguageTitle => 'Språket i en PDF';
+
+  @override
+  String get dictionaryPdfLanguageNote =>
+      'En PDF oppgir ikke hvilket språk den er på: bibliotekets første '
+      'rettskrivingsspråk brukes til du endrer det i betydningspanelet. '
+      'Valget huskes for den filen.';
+
+  @override
+  String get dictionaryNotice =>
+      'Ordbøkene ligger i appens datamappe, ikke i biblioteket: de '
+      'synkroniseres ikke og er ikke notater. Indeksen til en ordbok bygges '
+      'opp igjen av seg selv hvis den slettes.';
+
+  @override
+  String get dictionaryLicense =>
+      'Tekster fra Wiktionary, CC BY-SA 4.0 og GFDL, hentet ut med '
+      'wiktextract.';
+
+  @override
+  String dictionaryIndexFailed(String reason) =>
+      'Indeksen kunne ikke bygges: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Slå opp';
+
+  @override
+  String get lookUpSelectWord => 'Merk et ord for å slå det opp';
+
+  @override
+  String get lookUpCopy => 'Kopier definisjonen';
+
+  @override
+  String get lookUpAnnotate => 'Annoter med definisjonen';
+
+  @override
+  String get lookUpLanguageTitle => 'Slå opp i';
+
+  @override
+  String get lookUpBack => 'Tilbake til forrige oppslag';
+
+  @override
+  String lookUpFromForm(String form) => 'Fra «$form»';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Fra «$form», $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags av «$lemma»';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Form av «$lemma»';
+
+  @override
+  String get lookUpForms => 'Former';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Skrives også «$spelling»';
+
+  @override
+  String get lookUpDefinitionEnglish => 'Definisjon på engelsk';
+
+  @override
+  String get lookUpDidYouMean => 'Mente du';
+
+  @override
+  String get lookUpNearby => 'Oppslag i nærheten';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · ingen definisjon';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Ordboken for $language har ingen oppføring for dette, og heller ingen '
+      'form det kan avledes fra.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Det finnes ingen ordbok for $language på denne enheten.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Last ned $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'eller bytt språk';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Ingen ordbok for $language er tilgjengelig for nedlasting ennå.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Ordboken for $language kan ikke brukes.';
+
+  @override
+  String get lookUpOpenSettings => 'Åpne ordbøkene i Innstillinger';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'substantiv',
+    'name': 'egennavn',
+    'verb': 'verb',
+    'adj': 'adjektiv',
+    'adv': 'adverb',
+    'pron': 'pronomen',
+    'det': 'determinativ',
+    'prep': 'preposisjon',
+    'postp': 'postposisjon',
+    'conj': 'konjunksjon',
+    'intj': 'interjeksjon',
+    'num': 'tallord',
+    'article': 'artikkel',
+    'particle': 'partikkel',
+    'prefix': 'prefiks',
+    'suffix': 'suffiks',
+    'phrase': 'frase',
+    'proverb': 'ordtak',
+    'abbrev': 'forkortelse',
+    'contraction': 'sammentrekning',
+    'masculine': 'maskulinum',
+    'feminine': 'femininum',
+    'neuter': 'nøytrum',
+    'common': 'felleskjønn',
+    'singular': 'entall',
+    'plural': 'flertall',
+    'dual': 'dual',
+    'first-person': 'første person',
+    'second-person': 'andre person',
+    'third-person': 'tredje person',
+    'present': 'presens',
+    'past': 'fortid',
+    'future': 'futurum',
+    'imperfect': 'imperfektum',
+    'preterite': 'preteritum',
+    'participle': 'partisipp',
+    'infinitive': 'infinitiv',
+    'gerund': 'gerundium',
+    'indicative': 'indikativ',
+    'subjunctive': 'konjunktiv',
+    'conditional': 'kondisjonalis',
+    'imperative': 'imperativ',
+    'comparative': 'komparativ',
+    'superlative': 'superlativ',
+    'diminutive': 'diminutiv',
+    'nominative': 'nominativ',
+    'accusative': 'akkusativ',
+    'genitive': 'genitiv',
+    'dative': 'dativ',
+    'definite': 'bestemt',
+    'indefinite': 'ubestemt',
+    'active': 'aktiv',
+    'passive': 'passiv',
+    'alternative': 'alternativ form',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Lese bøker og PDF-er';
 }

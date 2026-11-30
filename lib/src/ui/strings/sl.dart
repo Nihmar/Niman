@@ -4732,4 +4732,224 @@ final class SlovenianStrings extends Strings {
   String get recurFromDueDate => 'Od roka';
   @override
   String get recurFromCompletion => 'Od dokončanja';
+
+  @override
+  String get settingsSectionDictionaries => 'Slovarji';
+
+  @override
+  String get dictionariesIntro =>
+      'Pomeni se iščejo v slovarjih, shranjenih v tej napravi, po en za '
+      'jezik. Iskanje nikoli ne gre prek spleta.';
+
+  @override
+  String get dictionariesInstalled => 'Nameščeni';
+
+  @override
+  String get dictionariesDownload => 'Prenesi slovar';
+
+  @override
+  String get dictionariesSearchHint => 'Poišči jezik';
+
+  @override
+  String get dictionariesNoneInstalled => 'Noben slovar še ni nameščen.';
+
+  @override
+  String get dictionariesUnavailable =>
+      'Za prenos še ni na voljo nobenega slovarja.';
+
+  @override
+  String get dictionariesNoMatch => 'Nobeden jezik ne ustreza iskanju.';
+
+  @override
+  String get dictionariesAllInstalled =>
+      'Vsi razpoložljivi slovarji so nameščeni.';
+
+  @override
+  String dictionaryDefinitions(String language) => 'Definicije: $language';
+
+  @override
+  String dictionaryServes(String languages) => 'Za: $languages';
+
+  @override
+  String dictionaryDeleteTitle(String language) => 'Izbrišem slovar $language?';
+
+  @override
+  String dictionaryDeleteBody(String size) =>
+      'Sprosti $size. Lahko ga znova prenesete.';
+
+  @override
+  String get dictionaryUnpacking => 'Razpakiranje …';
+
+  @override
+  String dictionaryIndexing(int percent) => 'Gradnja kazala … $percent %';
+
+  @override
+  String dictionaryUnusable(String reason) => 'Ni mogoče uporabiti: $reason';
+
+  @override
+  String dictionaryRemoveFailed(String language, String reason) =>
+      'Slovarja $language ni bilo mogoče izbrisati: $reason';
+
+  @override
+  String get dictionaryPdfLanguageTitle => 'Jezik PDF-ja';
+
+  @override
+  String get dictionaryPdfLanguageNote =>
+      'PDF ne pove, v katerem jeziku je, zato se uporabi prvi črkovalni '
+      'jezik knjižnice, dokler ga ne spremenite v plošči pomenov. Izbira se '
+      'za to datoteko ohrani.';
+
+  @override
+  String get dictionaryNotice =>
+      'Slovarji so v podatkovni mapi aplikacije, ne v knjižnici: ne '
+      'sinhronizirajo se in niso zapiski. Kazalo slovarja se po izbrisu samo '
+      'znova zgradi.';
+
+  @override
+  String get dictionaryLicense =>
+      'Besedila iz Wiktionary, CC BY-SA 4.0 in GFDL, pridobljena z '
+      'wiktextract.';
+
+  @override
+  String dictionaryIndexFailed(String reason) =>
+      'Kazala ni bilo mogoče zgraditi: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Poišči';
+
+  @override
+  String get lookUpSelectWord => 'Izberite besedo, da jo poiščete';
+
+  @override
+  String get lookUpCopy => 'Kopiraj razlago';
+
+  @override
+  String get lookUpAnnotate => 'Dodaj razlago kot opombo';
+
+  @override
+  String get lookUpLanguageTitle => 'Išči v jeziku';
+
+  @override
+  String get lookUpBack => 'Nazaj na prejšnje iskanje';
+
+  @override
+  String lookUpFromForm(String form) => 'Iz oblike „$form“';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      'Iz oblike „$form“, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) =>
+      'Oblika besede „$lemma“ ($tags)';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Oblika besede „$lemma“';
+
+  @override
+  String get lookUpForms => 'Oblike';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Zapisano tudi „$spelling“';
+
+  @override
+  String get lookUpDefinitionEnglish => 'Definicija v angleščini';
+
+  @override
+  String get lookUpDidYouMean => 'Ste mislili';
+
+  @override
+  String get lookUpNearby => 'Bližnja gesla';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · brez razlage';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Slovar: $language – za to ni gesla, prav tako ni oblike, iz katere bi '
+      'ga lahko izpeljali.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Slovar: $language – na tej napravi ni na voljo.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Prenesi $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'ali zamenjaj jezik';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Slovar: $language – še ni na voljo za prenos.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Slovar: $language – ni mogoče uporabiti.';
+
+  @override
+  String get lookUpOpenSettings => 'Odpri slovarje v nastavitvah';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'samostalnik',
+    'name': 'lastno ime',
+    'verb': 'glagol',
+    'adj': 'pridevnik',
+    'adv': 'prislov',
+    'pron': 'zaimek',
+    'det': 'določilnik',
+    'prep': 'predlog',
+    'postp': 'poimenska predpozicija',
+    'conj': 'veznik',
+    'intj': 'medmet',
+    'num': 'števnik',
+    'article': 'člen',
+    'particle': 'členek',
+    'prefix': 'predpona',
+    'suffix': 'pripona',
+    'phrase': 'fraza',
+    'proverb': 'pregovor',
+    'abbrev': 'kratica',
+    'contraction': 'skrčena oblika',
+    'masculine': 'moški spol',
+    'feminine': 'ženski spol',
+    'neuter': 'srednji spol',
+    'common': 'skupni spol',
+    'singular': 'ednina',
+    'plural': 'množina',
+    'dual': 'dvojina',
+    'first-person': '1. oseba',
+    'second-person': '2. oseba',
+    'third-person': '3. oseba',
+    'present': 'sedanjik',
+    'past': 'preteklik',
+    'future': 'prihodnjik',
+    'imperfect': 'imperfekt',
+    'preterite': 'preterit',
+    'participle': 'deležnik',
+    'infinitive': 'nedoločnik',
+    'gerund': 'glagolnik',
+    'indicative': 'oznamovalni naklon',
+    'subjunctive': 'konjunktiv',
+    'conditional': 'pogojnik',
+    'imperative': 'velelnik',
+    'comparative': 'primernik',
+    'superlative': 'presežnik',
+    'diminutive': 'manjšalnica',
+    'nominative': 'imenovalnik',
+    'accusative': 'tožilnik',
+    'genitive': 'rodilnik',
+    'dative': 'dajalnik',
+    'definite': 'določna oblika',
+    'indefinite': 'nedoločna oblika',
+    'active': 'tvorni način',
+    'passive': 'trpni način',
+    'alternative': 'druga oblika',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Branje knjig in datotek PDF';
 }
