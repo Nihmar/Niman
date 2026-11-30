@@ -35,7 +35,7 @@ void main() {
     tar = (await fixtureTar(dir)).readAsBytesSync();
     served
       ..clear()
-      ..['/niman-it.tar'] = tar;
+      ..['/niman-it.tar.gz'] = tar;
     hold = null;
     reached = null;
     server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0)
@@ -81,8 +81,8 @@ void main() {
       definitions: 'it',
       source: 'it.wiktionary',
       headwords: 5,
-      fileName: 'niman-it.tar',
-      url: 'http://127.0.0.1:${server.port}/niman-it.tar$query',
+      fileName: 'niman-it.tar.gz',
+      url: 'http://127.0.0.1:${server.port}/niman-it.tar.gz$query',
       bytes: body.length,
       sha256: sha ?? sha256.convert(body).toString(),
     );
@@ -165,7 +165,7 @@ void main() {
 
   test('a download that is not the pinned file installs nothing', () async {
     final wrong = Uint8List.fromList([for (final b in tar) b ^ 1]);
-    served['/niman-it.tar'] = wrong;
+    served['/niman-it.tar.gz'] = wrong;
     final dictionaries = installation([info()]);
     await dictionaries.load();
     final pack = dictionaries.packs.single;
@@ -177,8 +177,8 @@ void main() {
 
   test('an archive that downloads whole but will not unpack installs nothing '
       'and is not kept', () async {
-    final cut = tar.sublist(0, tar.length - 3000);
-    served['/niman-it.tar'] = cut;
+    final cut = tar.sublist(0, tar.length ~/ 2);
+    served['/niman-it.tar.gz'] = cut;
     final dictionaries = installation([info(bytes: cut)]);
     await dictionaries.load();
     final pack = dictionaries.packs.single;
@@ -189,7 +189,7 @@ void main() {
     // Neither a pack, nor a half-unpacked one, nor the archive.
     expect(names(root), isEmpty);
     // A later ask downloads it again.
-    served['/niman-it.tar'] = tar;
+    served['/niman-it.tar.gz'] = tar;
     final again = installation([info()]);
     await again.load();
     await again.download(again.packs.single);
@@ -198,7 +198,7 @@ void main() {
 
   test('an archive left whole by an earlier run is unpacked at load', () async {
     root.createSync(recursive: true);
-    File(p.join(root.path, 'niman-it.tar')).writeAsBytesSync(tar);
+    File(p.join(root.path, 'niman-it.tar.gz')).writeAsBytesSync(tar);
     // And what an interrupted unpacking left beside it.
     Directory(p.join(root.path, '.niman-it.unpacking')).createSync();
     final dictionaries = installation([info()]);
@@ -210,7 +210,7 @@ void main() {
 
   test('a download cut off by the app closing shows as resumable', () async {
     root.createSync(recursive: true);
-    File(p.join(root.path, 'niman-it.tar.part')).writeAsBytesSync([1, 2, 3]);
+    File(p.join(root.path, 'niman-it.tar.gz.part')).writeAsBytesSync([1, 2, 3]);
     final dictionaries = installation([info()]);
     await dictionaries.load();
     expect(
@@ -303,10 +303,10 @@ void main() {
       final idx = File(p.join(copy.path, 'niman-it.idx'));
       goodIdx = idx.readAsBytesSync();
       idx.writeAsBytesSync(goodIdx.sublist(0, goodIdx.length - 3));
-      final tarFile = File(p.join(dir.path, 'broken', 'niman-it.tar'));
-      writePackTar(copy, 'niman-it', tarFile);
+      final tarFile = File(p.join(dir.path, 'broken', 'niman-it.tar.gz'));
+      writePackArchive(copy, 'niman-it', tarFile);
       brokenTar = tarFile.readAsBytesSync();
-      served['/niman-it.tar'] = brokenTar;
+      served['/niman-it.tar.gz'] = brokenTar;
     });
 
     test('is installed, says why it cannot be used, and tries again when '

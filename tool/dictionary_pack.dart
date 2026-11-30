@@ -14,7 +14,7 @@
 // English edition builds all of the latter at once. Without `--languages`
 // every pack of the record's table is built.
 //
-// Per pack it writes `<out>/niman-xx/` (the StarDict files), `niman-xx.tar`
+// Per pack it writes `<out>/niman-xx/` (the StarDict files), `niman-xx.tar.gz`
 // (what is published) and `niman-xx.report.json`, and `report.txt` for all.
 //
 // Other flags: `--work <dir>` for the spill files (default `<out>/work`),

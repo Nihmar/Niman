@@ -120,7 +120,7 @@ final class PackReport {
   final Map<String, int> skipped;
 
   /// The size in bytes of each file, by extension (`ifo`, `idx`, `syn`,
-  /// `dict`, `dict.dz`), and of the `tar` once it is made.
+  /// `dict`, `dict.dz`), and of the `tar.gz` once it is made.
   final Map<String, int> fileSizes;
 
   /// Against the English edition, for an own edition.

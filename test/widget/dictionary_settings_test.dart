@@ -31,14 +31,14 @@ DictionaryPackInfo _info(
   List<String>? languages,
   String definitions = 'en',
   int megabytes = 40,
-  String url = 'http://127.0.0.1:1/x.tar',
+  String url = 'http://127.0.0.1:1/x.tar.gz',
 }) => DictionaryPackInfo(
   'niman-$code',
   languages: languages ?? [code],
   definitions: definitions,
   source: 'en.wiktionary',
   headwords: 1000,
-  fileName: 'niman-$code.tar',
+  fileName: 'niman-$code.tar.gz',
   url: url,
   bytes: megabytes * _mb,
   sha256: '0' * 64,
@@ -514,7 +514,7 @@ void main() {
       catalog: [
         _info('it'),
         _info('en'),
-        _info('de', url: 'http://127.0.0.1:${started.port}/de.tar'),
+        _info('de', url: 'http://127.0.0.1:${started.port}/de.tar.gz'),
       ],
     );
     final heading = find.text(AppStrings.dictionariesDownload);

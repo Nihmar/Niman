@@ -39,8 +39,8 @@ DictionaryPackInfo _info(String code, Uint8List tar, int port) =>
       definitions: code,
       source: 'test.wiktionary',
       headwords: 5,
-      fileName: 'niman-$code.tar',
-      url: 'http://127.0.0.1:$port/niman-$code.tar',
+      fileName: 'niman-$code.tar.gz',
+      url: 'http://127.0.0.1:$port/niman-$code.tar.gz',
       bytes: tar.length,
       sha256: sha256.convert(tar).toString(),
     );
@@ -473,8 +473,8 @@ void main() {
       definitions: 'it',
       source: 'test.wiktionary',
       headwords: 5,
-      fileName: 'niman-it.tar',
-      url: 'http://127.0.0.1:1/niman-it.tar',
+      fileName: 'niman-it.tar.gz',
+      url: 'http://127.0.0.1:1/niman-it.tar.gz',
       bytes: 4000,
       sha256: '0' * 64,
     );

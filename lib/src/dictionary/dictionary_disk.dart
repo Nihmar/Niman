@@ -47,7 +47,7 @@ final class DictionaryDisk {
     bool sweep = false,
   }) => Isolate.run(() => _scan(root, sweep));
 
-  /// Unpacks `<root>/<id>.tar` into `<root>/<id>/` and deletes the
+  /// Unpacks `<root>/<id>.tar.gz` into `<root>/<id>/` and deletes the
   /// archive, returning null; or returns why it could not, leaving the
   /// archive and no pack folder.
   ///
@@ -111,12 +111,12 @@ int _bytesIn(String directory) {
   return total;
 }
 
-String? _install(String root, String id) {
-  final archive = File(p.join(root, '$id.tar'));
+Future<String?> _install(String root, String id) async {
+  final archive = File(p.join(root, '$id.tar.gz'));
   final staging = Directory(DictionaryDisk.unpackingFolder(root, id));
   try {
     if (staging.existsSync()) staging.deleteSync(recursive: true);
-    final names = TarUnpacker.unpackSync(
+    final names = await TarUnpacker.unpack(
       archive,
       staging,
       accepts: (name) => _isMemberOf(id, name),
@@ -163,7 +163,7 @@ String? _remove(String root, String id) {
   try {
     if (doomed.existsSync()) doomed.deleteSync(recursive: true);
     if (pack.existsSync()) pack.renameSync(doomed.path);
-    final archive = File(p.join(root, '$id.tar'));
+    final archive = File(p.join(root, '$id.tar.gz'));
     if (archive.existsSync()) archive.deleteSync();
   } on FileSystemException catch (error) {
     final reason = error.osError?.message.trim() ?? '';

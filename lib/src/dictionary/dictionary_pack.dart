@@ -3,12 +3,12 @@ import 'package:niman/src/core/download/downloadable.dart';
 import 'package:niman/src/dictionary/dictionary_pack_info.dart';
 
 /// A dictionary pack as the downloader sees it: the catalog's
-/// [DictionaryPackInfo], and the `.tar` it is published as.
+/// [DictionaryPackInfo], and the `.tar.gz` it is published as.
 ///
 /// The archive lands in the dictionaries folder itself, beside the pack
-/// folders (`niman-it.tar` next to `niman-it/`), and is unpacked and
+/// folders (`niman-it.tar.gz` next to `niman-it/`), and is unpacked and
 /// deleted once it is whole: the downloader checks its size and SHA-256
-/// before it takes its final name, so a `.tar` that is there is a genuine
+/// before it takes its final name, so a `.tar.gz` that is there is a genuine
 /// one, and the one install step left.
 @immutable
 final class DictionaryPack implements Downloadable {
@@ -28,7 +28,7 @@ final class DictionaryPack implements Downloadable {
   @override
   int get bytes => info.bytes;
 
-  /// `niman-it.tar`, in the dictionaries folder.
+  /// `niman-it.tar.gz`, in the dictionaries folder.
   @override
   String get fileName => info.fileName;
 

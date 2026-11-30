@@ -2,17 +2,19 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:niman/src/dictionary/chunk_reader.dart';
 import 'package:path/path.dart' as p;
 
-/// Unpacks the uncompressed ustar archive a dictionary pack is published
-/// as (`niman-it.tar`, written by `tool/dictionary_pack/pack_archive.dart`):
+/// Unpacks the gzipped ustar archive a dictionary pack is published as
+/// (`niman-it.tar.gz`, written by `tool/dictionary_pack/pack_archive.dart`):
 /// the pack's four files, flat, one header and one run of bytes each.
 ///
-/// Written by hand and read as a stream, header by header, so a 300 MB pack
-/// is never in memory and no central directory has to be found at its end;
-/// `package:archive` would hold the whole archive. It is strict, because
-/// what it reads came from the network: a member that is not a plain file
-/// of a flat name, a bad checksum, a name the caller does not expect or an
+/// Written by hand and read as a stream, through `dart:io`'s gzip decoder,
+/// header by header, so a 600 MB pack is never in memory and no central
+/// directory has to be found at its end; `package:archive` would hold the
+/// whole archive. It is strict, because what it reads came from the
+/// network: a member that is not a plain file of a flat name, a bad
+/// checksum, a name the caller does not expect, a damaged gzip stream or an
 /// archive that ends before its end marker is [FormatException], never a
 /// half-written folder that looks complete.
 final class TarUnpacker {
@@ -24,30 +26,31 @@ final class TarUnpacker {
   /// there) and returns their names, in the order they were stored.
   ///
   /// [accepts] says which member names the caller expects; any other is
-  /// refused before a byte of it is written. Synchronous: call it on an
-  /// isolate of its own.
-  static List<String> unpackSync(
+  /// refused before a byte of it is written. Run it on an isolate of its
+  /// own: the writes are synchronous.
+  static Future<List<String>> unpack(
     File archive,
     Directory folder, {
     bool Function(String name)? accepts,
-  }) {
-    final input = archive.openSync();
+  }) async {
+    final reader = ChunkReader(archive.openRead().transform(gzip.decoder));
     try {
-      final length = input.lengthSync();
       folder.createSync(recursive: true);
       final names = <String>[];
-      var at = 0;
       for (;;) {
-        if (at + _block > length) {
+        final header = await reader.read(_block);
+        if (header.isEmpty) {
           throw const FormatException('the archive ends before its end marker');
         }
-        input.setPositionSync(at);
-        final header = input.readSync(_block);
         if (header.length < _block) {
           throw const FormatException('the archive ends inside a header');
         }
         // Two zero blocks close an archive; the first is enough to know.
-        if (header.every((byte) => byte == 0)) return names;
+        if (header.every((byte) => byte == 0)) {
+          // The rest is read through, so the gzip trailer's CRC is checked.
+          await reader.drain();
+          return names;
+        }
         final (:name, :size) = _readHeader(header);
         if (accepts != null && !accepts(name)) {
           throw FormatException('unexpected member $name');
@@ -55,16 +58,15 @@ final class TarUnpacker {
         if (names.contains(name)) {
           throw FormatException('member $name twice');
         }
-        final padded = (size + _block - 1) ~/ _block * _block;
-        if (at + _block + padded > length) {
+        await _copy(reader, File(p.join(folder.path, name)), name, size);
+        final padding = (_block - size % _block) % _block;
+        if (await reader.skip(padding) < padding) {
           throw FormatException('the archive ends inside $name');
         }
-        _copy(input, File(p.join(folder.path, name)), size);
         names.add(name);
-        at += _block + padded;
       }
     } finally {
-      input.closeSync();
+      await reader.close();
     }
   }
 
@@ -121,22 +123,17 @@ final class TarUnpacker {
     return value;
   }
 
-  /// Copies [size] bytes from where [input] is to [target].
-  static void _copy(RandomAccessFile input, File target, int size) {
+  /// Copies [size] bytes from [reader] to [target].
+  static Future<void> _copy(
+    ChunkReader reader,
+    File target,
+    String name,
+    int size,
+  ) async {
     final output = target.openSync(mode: FileMode.write);
     try {
-      final buffer = Uint8List(1 << 20);
-      var left = size;
-      while (left > 0) {
-        final read = input.readIntoSync(
-          buffer,
-          0,
-          left < buffer.length ? left : buffer.length,
-        );
-        if (read == 0) throw const FormatException('a member is cut short');
-        output.writeFromSync(buffer, 0, read);
-        left -= read;
-      }
+      final copied = await reader.copy(size, output.writeFromSync);
+      if (copied < size) throw FormatException('the archive ends inside $name');
     } finally {
       output.closeSync();
     }

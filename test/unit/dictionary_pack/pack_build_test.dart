@@ -273,19 +273,16 @@ void main() {
       }
     });
 
-    test('the archive holds the four files, flat', () {
+    test('the archive is a gzipped tar of the four files, flat', () async {
       for (final id in reports.keys) {
-        final tar = File(p.join(dir.path, 'out', '$id.tar'));
-        final members = readTarMembers(tar);
-        expect(members.map((m) => m.name), [
-          '$id.ifo',
-          '$id.idx',
-          '$id.syn',
-          '$id.dict.dz',
-        ]);
-        // An independent reader agrees.
-        final archive = TarDecoder().decodeBytes(tar.readAsBytesSync());
-        expect(archive.files.map((f) => f.name), members.map((m) => m.name));
+        final tar = File(p.join(dir.path, 'out', '$id.tar.gz'));
+        final names = await readPackMemberNames(tar);
+        expect(names, ['$id.ifo', '$id.idx', '$id.syn', '$id.dict.dz']);
+        // Independent readers agree.
+        final archive = TarDecoder().decodeBytes(
+          const GZipDecoder().decodeBytes(tar.readAsBytesSync()),
+        );
+        expect(archive.files.map((f) => f.name), names);
         for (final file in archive.files) {
           final source = File(p.join(dir.path, 'out', id, file.name));
           expect(file.content, source.readAsBytesSync(), reason: file.name);
@@ -308,8 +305,8 @@ void main() {
       expect(it.fileSizes['dict'], pack.dict.length);
       expect(it.fileSizes['dict.dz'], pack.file('dict.dz').lengthSync());
       expect(
-        it.fileSizes['tar'],
-        File(p.join(dir.path, 'out', 'niman-it.tar')).lengthSync(),
+        it.fileSizes['tar.gz'],
+        File(p.join(dir.path, 'out', 'niman-it.tar.gz')).lengthSync(),
       );
       final json = jsonDecode(
         File(p.join(dir.path, 'out', 'niman-it.report.json'))

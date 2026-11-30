@@ -41,8 +41,8 @@ void main() {
       definitions: 'it',
       source: 'it.wiktionary',
       headwords: 1,
-      fileName: 'niman-it.tar',
-      url: 'http://127.0.0.1:1/niman-it.tar',
+      fileName: 'niman-it.tar.gz',
+      url: 'http://127.0.0.1:1/niman-it.tar.gz',
       bytes: 10,
       sha256:
           '0000000000000000000000000000000000000000000000000000000000000000',

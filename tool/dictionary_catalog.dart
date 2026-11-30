@@ -3,7 +3,7 @@
 // `dictionary-pack-N` prerelease and the size and SHA-256 of its archive
 // (#1381).
 //
-//   dart run tool/dictionary_catalog.dart <dir of niman-xx.tar> <tag>
+//   dart run tool/dictionary_catalog.dart <dir of niman-xx.tar.gz> <tag>
 //   dart run tool/dictionary_catalog.dart build/dictionary dictionary-pack-1
 //   dart run tool/dictionary_catalog.dart --empty
 //

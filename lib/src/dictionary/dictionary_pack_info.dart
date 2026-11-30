@@ -33,8 +33,8 @@ final class DictionaryPackInfo {
   /// How many headwords the pack holds.
   final int headwords;
 
-  /// The published archive's name (`niman-it.tar`): the pack's four files,
-  /// stored in one tar.
+  /// The published archive's name (`niman-it.tar.gz`): the pack's four files,
+  /// in one gzipped tar.
   final String fileName;
 
   /// Where the archive is downloaded from.

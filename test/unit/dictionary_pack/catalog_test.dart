@@ -8,15 +8,15 @@ import 'package:path/path.dart' as p;
 import '../../../tool/dictionary_pack/catalog_writer.dart';
 import '../../../tool/dictionary_pack/pack_archive.dart';
 
-/// A pack of hand-written files, archived: its bytes do not depend on a
-/// compressor, so the digest in the golden below is a constant.
+/// A pack of hand-written files, archived: the tests take the size and digest
+/// from the file written, so no compressor's output is pinned.
 void _archive(Directory dir, String id, String ifo) {
   final folder = Directory(p.join(dir.path, id))..createSync();
   File(p.join(folder.path, '$id.ifo')).writeAsStringSync(ifo);
   File(p.join(folder.path, '$id.idx')).writeAsStringSync('idx');
   File(p.join(folder.path, '$id.syn')).writeAsStringSync('syn');
   File(p.join(folder.path, '$id.dict.dz')).writeAsStringSync('dz');
-  writePackTar(folder, id, File(p.join(dir.path, '$id.tar')));
+  writePackArchive(folder, id, File(p.join(dir.path, '$id.tar.gz')));
 }
 
 String _ifo(String languages, String definitions, String source, int words) =>
@@ -87,13 +87,13 @@ void main() {
   tearDown(() => dir.deleteSync(recursive: true));
 
   Future<String> sha(String id) async =>
-      (await sha256.bind(File(p.join(dir.path, '$id.tar')).openRead()).first)
+      (await sha256.bind(File(p.join(dir.path, '$id.tar.gz')).openRead()).first)
           .toString();
 
   test('lists every archive with its URL, size and digest', () async {
     final source = await generateCatalog(dir, 'dictionary-pack-1');
-    final itBytes = File(p.join(dir.path, 'niman-it.tar')).lengthSync();
-    final shBytes = File(p.join(dir.path, 'niman-sh.tar')).lengthSync();
+    final itBytes = File(p.join(dir.path, 'niman-it.tar.gz')).lengthSync();
+    final shBytes = File(p.join(dir.path, 'niman-sh.tar.gz')).lengthSync();
     final itSha = await sha('niman-it');
     final shSha = await sha('niman-sh');
     expect(
@@ -114,8 +114,8 @@ void main() {
       "    definitions: 'it',\n"
       "    source: 'it.wiktionary+en.wiktionary',\n"
       '    headwords: 612345,\n'
-      "    fileName: 'niman-it.tar',\n"
-      "    url: 'https://github.com/Nihmar/Niman/releases/download/dictionary-pack-1/niman-it.tar',\n"
+      "    fileName: 'niman-it.tar.gz',\n"
+      "    url: 'https://github.com/Nihmar/Niman/releases/download/dictionary-pack-1/niman-it.tar.gz',\n"
       '    bytes: $itBytes,\n'
       "    sha256: '$itSha',\n"
       '  ),\n'
@@ -125,19 +125,17 @@ void main() {
       "    definitions: 'en',\n"
       "    source: 'en.wiktionary',\n"
       '    headwords: 92304,\n'
-      "    fileName: 'niman-sh.tar',\n"
-      "    url: 'https://github.com/Nihmar/Niman/releases/download/dictionary-pack-1/niman-sh.tar',\n"
+      "    fileName: 'niman-sh.tar.gz',\n"
+      "    url: 'https://github.com/Nihmar/Niman/releases/download/dictionary-pack-1/niman-sh.tar.gz',\n"
       '    bytes: $shBytes,\n'
       "    sha256: '$shSha',\n"
       '  ),\n'
       '];\n',
     );
-    // The archive of hand-written files is the same bytes on every host.
-    expect(shBytes, 5120);
-    expect(
-      shSha,
-      '0bf6de5362fbe5e5b5990088fe0ccd29ddf2cb5796d7c5c4afda32969fe14e8d',
-    );
+    // A gzip file, whose bytes (the OS byte of its header) are zlib's to
+    // choose: the size and digest are pinned to the file, not to a constant.
+    final head = File(p.join(dir.path, 'niman-sh.tar.gz')).readAsBytesSync();
+    expect(head.sublist(0, 2), [0x1f, 0x8b]);
     expect(itSha, hasLength(64));
     expect(itSha, isNot(shSha));
   });
@@ -145,10 +143,10 @@ void main() {
   test('the digest is the SHA-256 of the archive file', () async {
     final source = await generateCatalog(dir, 'dictionary-pack-7');
     final digest = sha256.convert(
-      File(p.join(dir.path, 'niman-sh.tar')).readAsBytesSync(),
+      File(p.join(dir.path, 'niman-sh.tar.gz')).readAsBytesSync(),
     );
     expect(source, contains(digest.toString()));
-    expect(source, contains('dictionary-pack-7/niman-sh.tar'));
+    expect(source, contains('dictionary-pack-7/niman-sh.tar.gz'));
   });
 
   test('the generated file is formatted Dart that passes the lints', () async {

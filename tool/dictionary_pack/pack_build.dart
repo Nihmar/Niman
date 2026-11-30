@@ -241,9 +241,9 @@ PackReport _write(
     facts: facts,
     skipped: _skipped(parsers),
   );
-  final archive = File(p.join(options.outDir.path, '${language.id}.tar'));
-  writePackTar(packDir, language.id, archive);
-  report.fileSizes['tar'] = archive.lengthSync();
+  final archive = File(p.join(options.outDir.path, '${language.id}.tar.gz'));
+  writePackArchive(packDir, language.id, archive);
+  report.fileSizes['tar.gz'] = archive.lengthSync();
   if (!options.keepFolders) packDir.deleteSync(recursive: true);
   File(p.join(options.outDir.path, '${language.id}.report.json'))
       .writeAsStringSync(

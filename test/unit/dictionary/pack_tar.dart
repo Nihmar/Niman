@@ -1,6 +1,6 @@
 // The archives the install tests unpack: a fixture pack archived the way the
 // pipeline archives a real one (`tool/dictionary_pack/pack_archive.dart`),
-// and ustar bytes assembled by hand, so a test can break exactly one thing.
+// and gzipped ustar bytes assembled by hand, so a test can break one thing.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -10,21 +10,22 @@ import 'package:path/path.dart' as p;
 import '../../../tool/dictionary_pack/pack_archive.dart';
 import 'fixture_packs.dart';
 
-/// `<out>/<id>.tar`: the fixture pack [id] (`niman-it`) archived as the
+/// `<out>/<id>.tar.gz`: the fixture pack [id] (`niman-it`) archived as the
 /// pipeline publishes it.
 Future<File> fixtureTar(Directory out, [String id = 'niman-it']) async {
   final source = Directory(p.join(out.path, 'source'))
     ..createSync(recursive: true);
   await writeFixturePacks(source.path);
-  final tar = File(p.join(out.path, '$id.tar'));
-  writePackTar(Directory(p.join(source.path, id)), id, tar);
+  final tar = File(p.join(out.path, '$id.tar.gz'));
+  writePackArchive(Directory(p.join(source.path, id)), id, tar);
   return tar;
 }
 
 /// One member of a hand-made tar.
 typedef TarFile = ({String name, List<int> data});
 
-/// A ustar archive of [members]. [type] is the typeflag of every header,
+/// A gzipped ustar archive of [members] (plain ustar with [gzipped] false).
+/// [type] is the typeflag of every header,
 /// [corruptChecksum] spoils the first header's checksum, and [endMarker]
 /// false leaves the two closing zero blocks out.
 Uint8List tarBytes(
@@ -32,6 +33,7 @@ Uint8List tarBytes(
   String type = '0',
   bool corruptChecksum = false,
   bool endMarker = true,
+  bool gzipped = true,
 }) {
   final out = BytesBuilder();
   for (final (index, member) in members.indexed) {
@@ -48,7 +50,8 @@ Uint8List tarBytes(
       ..add(Uint8List((512 - member.data.length % 512) % 512));
   }
   if (endMarker) out.add(Uint8List(1024));
-  return out.takeBytes();
+  final tar = out.takeBytes();
+  return gzipped ? Uint8List.fromList(gzip.encode(tar)) : tar;
 }
 
 Uint8List _header(String name, int size, String type, {bool corrupt = false}) {

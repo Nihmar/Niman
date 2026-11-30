@@ -125,17 +125,17 @@ jobs:
       - name: Check the archives
         run: |
           cd build/dictionary
-          test "$(ls niman-*.tar | wc -l)" -eq 35
-          for tar in niman-*.tar; do
-            id="${tar%.tar}"
-            test "$(tar -tf "$tar" | tr '\n' ' ')" = \
+          test "$(ls niman-*.tar.gz | wc -l)" -eq 35
+          for tar in niman-*.tar.gz; do
+            id="${tar%.tar.gz}"
+            test "$(tar -tzf "$tar" | tr '\n' ' ')" = \
               "$id.ifo $id.idx $id.syn $id.dict.dz "
-            tar -xOf "$tar" "$id.dict.dz" | gzip -t
+            tar -xzOf "$tar" "$id.dict.dz" | gzip -t
           done
-          tar -xOf niman-it.tar niman-it.dict.dz > "$RUNNER_TEMP/niman-it.dict.dz"
+          tar -xzOf niman-it.tar.gz niman-it.dict.dz > "$RUNNER_TEMP/niman-it.dict.dz"
           dictunzip -c "$RUNNER_TEMP/niman-it.dict.dz" | wc -c \
             || echo "::warning::dictunzip could not read niman-it.dict.dz"
-          sha256sum niman-*.tar | tee SHA256SUMS
+          sha256sum niman-*.tar.gz | tee SHA256SUMS
 
       - name: Catalog
         run: |
@@ -167,5 +167,5 @@ jobs:
             Wiktionary as Machine-Readable Structured Data", LREC 2022). Not
             an app release.
           files: |
-            build/dictionary/niman-*.tar
+            build/dictionary/niman-*.tar.gz
             build/dictionary/SHA256SUMS

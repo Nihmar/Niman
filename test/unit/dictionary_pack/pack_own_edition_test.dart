@@ -186,7 +186,7 @@ void main() {
       isFalse,
     );
     expect(
-      File(p.join(dir.path, 'archived', 'niman-it.tar')).existsSync(),
+      File(p.join(dir.path, 'archived', 'niman-it.tar.gz')).existsSync(),
       isTrue,
     );
     expect(

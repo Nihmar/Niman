@@ -20,7 +20,7 @@ void main() {
   /// The fixture archive, where a download leaves it.
   Future<File> archive([String id = 'niman-it']) async {
     final built = await fixtureTar(dir, id);
-    return built.renameSync(p.join(root.path, '$id.tar'));
+    return built.renameSync(p.join(root.path, '$id.tar.gz'));
   }
 
   List<String> names(Directory folder) =>
@@ -47,22 +47,44 @@ void main() {
       tar.writeAsBytesSync(bytes.sublist(0, bytes.length ~/ 2));
       final error = await DictionaryDisk.install(root.path, 'niman-it');
       expect(error, isNotNull);
-      expect(names(root), ['niman-it.tar']);
+      expect(names(root), ['niman-it.tar.gz']);
       expect(await DictionaryDisk.scan(root.path), isEmpty);
     });
 
     test('a corrupt archive installs nothing', () async {
-      File(p.join(root.path, 'niman-it.tar')).writeAsBytesSync(
+      File(p.join(root.path, 'niman-it.tar.gz')).writeAsBytesSync(
         tarBytes([
           (name: 'niman-it.ifo', data: [1]),
         ], corruptChecksum: true),
       );
       expect(await DictionaryDisk.install(root.path, 'niman-it'), isNotNull);
-      expect(names(root), ['niman-it.tar']);
+      expect(names(root), ['niman-it.tar.gz']);
+    });
+
+    test('an archive that is not gzipped installs nothing', () async {
+      File(p.join(root.path, 'niman-it.tar.gz')).writeAsBytesSync(
+        tarBytes([
+          (name: 'niman-it.ifo', data: [1]),
+        ], gzipped: false),
+      );
+      expect(await DictionaryDisk.install(root.path, 'niman-it'), isNotNull);
+      expect(names(root), ['niman-it.tar.gz']);
+    });
+
+    test('a gzip stream with a bad CRC installs nothing', () async {
+      final bytes = tarBytes([
+        (name: 'niman-it.ifo', data: [1]),
+        (name: 'niman-it.idx', data: [1]),
+        (name: 'niman-it.dict.dz', data: [1]),
+      ]);
+      bytes[bytes.length - 8] ^= 0xff;
+      File(p.join(root.path, 'niman-it.tar.gz')).writeAsBytesSync(bytes);
+      expect(await DictionaryDisk.install(root.path, 'niman-it'), isNotNull);
+      expect(names(root), ['niman-it.tar.gz']);
     });
 
     test('an archive without a pack file installs nothing', () async {
-      File(p.join(root.path, 'niman-it.tar')).writeAsBytesSync(
+      File(p.join(root.path, 'niman-it.tar.gz')).writeAsBytesSync(
         tarBytes([
           (name: 'niman-it.ifo', data: [1]),
           (name: 'niman-it.idx', data: [1]),
@@ -70,17 +92,17 @@ void main() {
       );
       final error = await DictionaryDisk.install(root.path, 'niman-it');
       expect(error, contains('niman-it.dict.dz'));
-      expect(names(root), ['niman-it.tar']);
+      expect(names(root), ['niman-it.tar.gz']);
     });
 
     test('a file of another pack, or of no pack, is refused', () async {
-      File(p.join(root.path, 'niman-it.tar')).writeAsBytesSync(
+      File(p.join(root.path, 'niman-it.tar.gz')).writeAsBytesSync(
         tarBytes([
           (name: 'niman-en.ifo', data: [1]),
         ]),
       );
       expect(await DictionaryDisk.install(root.path, 'niman-it'), isNotNull);
-      expect(names(root), ['niman-it.tar']);
+      expect(names(root), ['niman-it.tar.gz']);
     });
 
     test('an older copy of the pack is replaced', () async {
@@ -129,11 +151,11 @@ void main() {
         Directory(p.join(root.path, name)).createSync();
         File(p.join(root.path, name, 'f')).writeAsStringSync('x');
       }
-      File(p.join(root.path, 'niman-it.tar.part')).writeAsStringSync('x');
+      File(p.join(root.path, 'niman-it.tar.gz.part')).writeAsStringSync('x');
       await DictionaryDisk.scan(root.path);
       expect(names(root), contains('.niman-it.unpacking'));
       await DictionaryDisk.scan(root.path, sweep: true);
-      expect(names(root), ['.niman-fr.other', 'niman-it.tar.part', 'plain']);
+      expect(names(root), ['.niman-fr.other', 'niman-it.tar.gz.part', 'plain']);
     });
   });
 
@@ -141,7 +163,7 @@ void main() {
     test('deletes the folder and any archive left, and is done', () async {
       await archive();
       await DictionaryDisk.install(root.path, 'niman-it');
-      File(p.join(root.path, 'niman-it.tar')).writeAsStringSync('x');
+      File(p.join(root.path, 'niman-it.tar.gz')).writeAsStringSync('x');
       expect(await DictionaryDisk.remove(root.path, 'niman-it'), isNull);
       expect(names(root), isEmpty);
     });

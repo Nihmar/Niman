@@ -15,13 +15,13 @@ import 'pack_languages.dart';
 const String releaseDownloadBase =
     'https://github.com/Nihmar/Niman/releases/download';
 
-/// The catalog's source for the packs archived in [dir] (every `niman-*.tar`),
+/// The catalog's source for the packs archived in [dir] (`niman-*.tar.gz`),
 /// published on the release [tag] (`dictionary-pack-1`).
 Future<String> generateCatalog(Directory dir, String tag) async {
   if (!RegExp(r'^dictionary-pack-\d+$').hasMatch(tag)) {
     throw FormatException('"$tag" is not a dictionary-pack-N tag.');
   }
-  final pattern = RegExp(r'niman-[a-z]+\.tar$');
+  final pattern = RegExp(r'niman-[a-z]+\.tar\.gz$');
   final archives = [
     for (final entity in dir.listSync())
       if (entity is File && pattern.hasMatch(entity.path)) entity,
@@ -32,9 +32,9 @@ Future<String> generateCatalog(Directory dir, String tag) async {
   final out = _preamble(tag)
     ..writeln('const List<DictionaryPackInfo> dictionaryPacks = [');
   for (final archive in archives) {
-    final ifo = _readIfo(archive);
+    final ifo = await _readIfo(archive);
     final name = p.basename(archive.path);
-    final id = name.substring(0, name.length - '.tar'.length);
+    final id = name.substring(0, name.length - '.tar.gz'.length);
     if (ifo['niman-pack'] != '1') {
       throw FormatException('$name is not a version 1 pack.');
     }
@@ -107,11 +107,16 @@ String _quote(String s) {
 }
 
 /// The `.ifo` inside [archive], as `key: value`.
-Map<String, String> _readIfo(File archive) {
-  final members = readTarMembers(archive);
-  final ifo = members.where((m) => m.name.endsWith('.ifo')).firstOrNull;
+Future<Map<String, String>> _readIfo(File archive) async {
+  // The `.ifo` is the first member: the rest of a big pack is never inflated.
+  final members = await readPackArchive(
+    archive,
+    wanted: (name) => name.endsWith('.ifo'),
+    limit: 1,
+  );
+  final ifo = members.values.firstOrNull;
   if (ifo == null) throw FormatException('${archive.path} has no .ifo.');
-  final text = utf8.decode(readTarMember(archive, ifo));
+  final text = utf8.decode(ifo);
   return {
     for (final line in text.split('\n').skip(1))
       if (line.contains('='))

@@ -1,9 +1,11 @@
-// A pack is published as one `.tar` of its four files: one download per pack,
-// one size and one SHA-256 to pin. A tar and not a zip because the app can
-// unpack it as a stream, header by header, with no central directory to find
-// at the far end of a 300 MB file and no dependency: each member is a 512-byte
-// header and the file's bytes, padded to 512. It is stored uncompressed, since
-// `.dict.dz` is compressed already and the rest is small beside it.
+// A pack is published as one `.tar.gz` of its four files: one download per
+// pack, one size and one SHA-256 to pin. A tar and not a zip because the app
+// can unpack it as a stream, header by header, with no central directory to
+// find at the far end of a 300 MB file and no dependency: each member is a
+// 512-byte header and the file's bytes, padded to 512. The whole tar is
+// gzipped, since `.dict.dz` is compressed already but the `.syn` and the
+// `.idx` are not, and they are a third of a big pack (the Finnish `.syn`
+// alone was 597 MB).
 //
 // The members are flat (`niman-it.ifo`, not `niman-it/niman-it.ifo`): the app
 // chooses the folder, so no name in a download can leave it.
@@ -11,7 +13,10 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:niman/src/dictionary/chunk_reader.dart';
 import 'package:path/path.dart' as p;
+
+import 'gzip_file_writer.dart';
 
 const int _block = 512;
 
@@ -19,10 +24,11 @@ const int _block = 512;
 /// a reader knows what it has before it reads the rest.
 const List<String> packMemberExtensions = ['ifo', 'idx', 'syn', 'dict.dz'];
 
-/// Writes the files of the pack [id] in [packDir] into the tar [target]. A
-/// pack without dictzip (a plain `.dict`) is archived with that instead.
-void writePackTar(Directory packDir, String id, File target) {
-  final out = target.openSync(mode: FileMode.write);
+/// Writes the files of the pack [id] in [packDir] into the gzipped tar
+/// [target]. A pack without dictzip (a plain `.dict`) is archived with that
+/// instead.
+void writePackArchive(Directory packDir, String id, File target) {
+  final out = GzipFileWriter(target);
   try {
     for (final extension in packMemberExtensions) {
       var file = File(p.join(packDir.path, '$id.$extension'));
@@ -31,33 +37,33 @@ void writePackTar(Directory packDir, String id, File target) {
       }
       _writeMember(out, p.basename(file.path), file);
     }
-    out.writeFromSync(Uint8List(_block * 2));
+    out.write(Uint8List(_block * 2));
   } finally {
-    out.closeSync();
+    out.close();
   }
 }
 
-void _writeMember(RandomAccessFile out, String name, File file) {
+void _writeMember(GzipFileWriter out, String name, File file) {
   final size = file.lengthSync();
   if (name.length > 99) throw StateError('A tar name holds 99 bytes: $name');
-  out.writeFromSync(_header(name, size));
+  out.write(_header(name, size));
   final input = file.openSync();
   try {
     final buffer = Uint8List(1 << 20);
     for (;;) {
       final read = input.readIntoSync(buffer);
       if (read == 0) break;
-      out.writeFromSync(buffer, 0, read);
+      out.write(buffer, 0, read);
     }
   } finally {
     input.closeSync();
   }
   final padding = (_block - size % _block) % _block;
-  if (padding > 0) out.writeFromSync(Uint8List(padding));
+  if (padding > 0) out.write(Uint8List(padding));
 }
 
 /// A ustar header for a regular file: fixed times and owners, so the same
-/// pack always archives to the same bytes.
+/// pack always archives to the same tar.
 Uint8List _header(String name, int size) {
   final header = Uint8List(_block);
   void put(int offset, String text) =>
@@ -77,39 +83,53 @@ Uint8List _header(String name, int size) {
   return header;
 }
 
-/// One member of a tar: its name, and where its bytes start.
-typedef TarMember = ({String name, int size, int offset});
-
-/// The members of a tar file, read from the headers alone.
-List<TarMember> readTarMembers(File file) {
-  final input = file.openSync();
+/// The members of the gzipped tar [archive], read through the gzip stream: a
+/// map from name to bytes for the members [wanted] says yes to (all of them
+/// by default), the others skipped. It stops after [limit] wanted members,
+/// which is how a reader takes the `.ifo` of a big pack without inflating it
+/// all. The members are held in memory: ask for the small ones.
+Future<Map<String, Uint8List>> readPackArchive(
+  File archive, {
+  bool Function(String name)? wanted,
+  int? limit,
+}) async {
+  final reader = ChunkReader(archive.openRead().transform(gzip.decoder));
+  final found = <String, Uint8List>{};
   try {
-    final members = <TarMember>[];
-    var at = 0;
-    final length = input.lengthSync();
-    while (at + _block <= length) {
-      input.setPositionSync(at);
-      final header = input.readSync(_block);
-      if (header.every((b) => b == 0)) break;
-      final nameEnd = header.indexOf(0);
-      final name = ascii.decode(header.sublist(0, nameEnd));
-      final sizeText = ascii.decode(header.sublist(124, 135));
-      final size = int.parse(sizeText, radix: 8);
-      members.add((name: name, size: size, offset: at + _block));
-      at += _block + ((size + _block - 1) ~/ _block) * _block;
+    for (;;) {
+      final header = await reader.read(_block);
+      if (header.length < _block || header.every((b) => b == 0)) break;
+      final name = ascii.decode(header.sublist(0, header.indexOf(0)));
+      final size = int.parse(ascii.decode(header.sublist(124, 135)), radix: 8);
+      final padded = (size + _block - 1) ~/ _block * _block;
+      if (wanted == null || wanted(name)) {
+        final bytes = await reader.read(padded);
+        found[name] = Uint8List.sublistView(bytes, 0, size);
+        if (limit != null && found.length >= limit) break;
+      } else {
+        await reader.skip(padded);
+      }
     }
-    return members;
   } finally {
-    input.closeSync();
+    await reader.close();
   }
+  return found;
 }
 
-/// The bytes of [member] in the tar [file].
-Uint8List readTarMember(File file, TarMember member) {
-  final input = file.openSync()..setPositionSync(member.offset);
+/// The names of the members of the gzipped tar [archive], in order.
+Future<List<String>> readPackMemberNames(File archive) async {
+  final reader = ChunkReader(archive.openRead().transform(gzip.decoder));
+  final names = <String>[];
   try {
-    return input.readSync(member.size);
+    for (;;) {
+      final header = await reader.read(_block);
+      if (header.length < _block || header.every((b) => b == 0)) break;
+      names.add(ascii.decode(header.sublist(0, header.indexOf(0))));
+      final size = int.parse(ascii.decode(header.sublist(124, 135)), radix: 8);
+      await reader.skip((size + _block - 1) ~/ _block * _block);
+    }
   } finally {
-    input.closeSync();
+    await reader.close();
   }
+  return names;
 }
