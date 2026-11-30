@@ -3,6 +3,7 @@
 // wiktextract sample are looked up by the engine the app ships. Each side
 // is tested against the contract on its own; this is what catches the two
 // reading it differently.
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -103,5 +104,117 @@ void main() {
   test('a word no pack has is not found, with no error', () async {
     final result = await service.lookUp('sbrindellato', 'it');
     expect(result.outcome, DictionaryOutcome.notFound);
+  });
+
+  group('a form the entry does not list', () {
+    late Directory finnish;
+    late DictionaryService packs;
+
+    Map<String, Object?> verb(
+      String word,
+      List<Map<String, Object?>> forms,
+      Map<String, Object?> sense,
+    ) => {
+      'word': word,
+      'lang_code': 'fi',
+      'lang': 'Finnish',
+      'pos': 'verb',
+      'forms': forms,
+      'senses': [sense],
+    };
+
+    setUpAll(() async {
+      finnish = Directory.systemTemp.createTempSync('niman_pack_forms');
+      final dump = File(p.join(finnish.path, 'en.jsonl'))
+        ..writeAsStringSync(
+          [
+            verb(
+              'puhua',
+              [
+                {
+                  'form': 'puhunut',
+                  'tags': ['participle', 'past'],
+                },
+                for (var i = 0; i < 20; i++)
+                  {
+                    'form': 'puhu$i',
+                    'tags': ['first-person', 'singular', 'present'],
+                  },
+                {
+                  'form': 'puhut',
+                  'tags': ['second-person', 'singular', 'present'],
+                },
+                {
+                  'form': 'puhuttaisiin',
+                  'tags': ['passive', 'conditional', 'present'],
+                },
+              ],
+              {
+                'glosses': ['to speak'],
+              },
+            ),
+            // The form's own entry, naming the lemma.
+            verb('puhut', [], {
+              'glosses': ['second-person singular present of puhua'],
+              'tags': ['form-of', 'second-person', 'singular', 'present'],
+              'form_of': [
+                {'word': 'puhua'},
+              ],
+            }),
+          ].map(jsonEncode).join('\n'),
+        );
+      await buildPacks(
+        BuildOptions(
+          outDir: Directory(p.join(finnish.path, 'packs')),
+          workDir: Directory(p.join(finnish.path, 'work')),
+          languages: [packLanguageFor('fi')!],
+          date: '2026-11-30',
+          englishEdition: dump,
+        ),
+        (_) {},
+      );
+      packs = DictionaryService(directory: p.join(finnish.path, 'packs'));
+    });
+
+    tearDownAll(() async {
+      await packs.dispose();
+      finnish.deleteSync(recursive: true);
+    });
+
+    test('the entry lists a few forms, and the principal ones', () async {
+      final entry = (await packs.lookUp('puhua', 'fi')).entries.single;
+      expect(entry.forms, hasLength(12));
+      expect(entry.forms.first.text, 'puhunut');
+      expect(entry.forms.map((f) => f.text), isNot(contains('puhuttaisiin')));
+    });
+
+    test('a listed form says its tags', () async {
+      final entry = (await packs.lookUp('puhunut', 'fi')).entries.single;
+      expect(entry.headword, 'puhua');
+      expect(entry.foundForm?.text, 'puhunut');
+      expect(entry.foundForm?.tags, ['participle', 'past']);
+    });
+
+    test('a form with an entry of its own is read there, and that entry '
+        'says what form it is of the lemma', () async {
+      final result = await packs.lookUp('puhut', 'fi');
+      final entry = result.entries.single;
+      expect(entry.headword, 'puhut');
+      expect(entry.foundForm, isNull);
+      expect(entry.sections.single.formOf.single.text, 'puhua');
+      expect(entry.sections.single.formOf.single.tags, [
+        'second-person',
+        'singular',
+        'present',
+      ]);
+    });
+
+    test('a form with neither is still found, as "from the form"', () async {
+      final result = await packs.lookUp('puhuttaisiin', 'fi');
+      final entry = result.entries.single;
+      expect(entry.headword, 'puhua');
+      expect(entry.foundForm?.text, 'puhuttaisiin');
+      expect(entry.foundForm?.tags, isEmpty);
+    });
   });
 }

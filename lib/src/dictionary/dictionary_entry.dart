@@ -29,11 +29,13 @@ final class DictionaryEntry {
   /// The parts of speech, in the order the pack lists them.
   final List<DictionarySection> sections;
 
-  /// The headword's inflected forms, with their tags.
+  /// The headword's principal forms, a dozen at most, with their tags: the
+  /// pack lists those for display, and the rest lead here through `.syn`.
   final List<DictionaryForm> forms;
 
   /// The form that was looked up, when it is not the headword: *caminetti*,
-  /// plural. Null when the headword itself was.
+  /// plural. Its tags are empty when the entry does not list the form. Null
+  /// when the headword itself was.
   final DictionaryForm? foundForm;
 
   /// The pack's licence and sources.

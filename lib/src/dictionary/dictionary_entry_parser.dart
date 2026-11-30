@@ -68,7 +68,8 @@ final class DictionaryEntryParser {
     for (final form in forms) {
       if (form.text == matched) return form;
     }
-    // A key of the `.syn` the entry does not list (an alternative spelling).
+    // A key of the `.syn` the entry does not list: most forms are not, and an
+    // alternative spelling is not.
     return DictionaryForm(matched);
   }
 

@@ -22,6 +22,7 @@ import 'package:niman/src/dictionary/dictionary_section.dart';
 import 'package:niman/src/dictionary/dictionary_sense.dart';
 import 'package:niman/src/dictionary/dictionary_service.dart';
 import 'package:niman/src/ui/dictionary_panel.dart';
+import 'package:niman/src/ui/dictionary_panel/definition_text.dart';
 import 'package:niman/src/ui/dictionary_panel/grammar_names.dart';
 import 'package:niman/src/ui/dictionary_panel/lookup_session.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -29,6 +30,7 @@ import 'package:path/path.dart' as p;
 
 import '../unit/dictionary/fixture_packs.dart';
 import '../unit/dictionary/pack_tar.dart';
+import '../unit/dictionary/pack_writer.dart';
 
 DictionaryPackInfo _info(String code, Uint8List tar, int port) =>
     DictionaryPackInfo(
@@ -230,6 +232,70 @@ void main() {
       contains('CC BY-SA 4.0'),
     );
     expect(find.text('Italiano'), findsOne);
+  });
+
+  /// An entry of the closed grammar, as the pipeline writes it.
+  PackEntry packEntry(String headword, String sense, {String formOf = ''}) => (
+    headword: headword,
+    html:
+        // The markup has no whitespace between its elements.
+        // ignore: missing_whitespace_between_adjacent_strings
+        '<div class="entry"><h1>$headword</h1>'
+        '<section data-pos="noun" data-tags=""><ol><li>$sense</li></ol>'
+        '$formOf</section></div>',
+  );
+
+  testWidgets('a form the entry does not list is still said to be read: '
+      '"from the form", with no tags', (tester) async {
+    await real(
+      tester,
+      () => writePack(
+        root.path,
+        code: 'it',
+        entries: [packEntry('caminetto', 'A small fireplace.')],
+        forms: {
+          'camminetto': ['caminetto'],
+        },
+        definitions: 'it',
+      ),
+    );
+    final session = await open(tester, 'camminetto', 'it');
+    await settled(tester, session);
+
+    expect(title(tester), 'caminetto');
+    expect(subtitle(tester), AppStrings.lookUpFromForm('camminetto'));
+  });
+
+  testWidgets('a form with an entry of its own is read there: the lemma is '
+      'a link that says which form this is', (tester) async {
+    await real(
+      tester,
+      () => writePack(
+        root.path,
+        code: 'it',
+        entries: [
+          packEntry('caminetto', 'A small fireplace.'),
+          packEntry(
+            'caminetti',
+            'plural of caminetto',
+            formOf: '<p class="form-of" data-tags="plural">caminetto</p>',
+          ),
+        ],
+        definitions: 'it',
+      ),
+    );
+    final session = await open(tester, 'caminetti', 'it');
+    await settled(tester, session);
+
+    expect(title(tester), 'caminetti');
+    expect(subtitle(tester), isNot(contains('caminetto')));
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('lookup-lemma-caminetto')),
+        matching: find.text(DefinitionText.formOfLine(['plural'], 'caminetto')),
+      ),
+      findsOne,
+    );
   });
 
   testWidgets('the entries near the one found are offered, and one looks '
