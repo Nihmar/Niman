@@ -301,9 +301,23 @@ returns the headword's entry and the lemma's, headword first.
 - `<p class="form-of">` appears when the section is itself an inflected
   form ("plural of *camino*"). Its text is the lemma, which the panel
   makes a look-up.
-- `<div class="forms">` lists the headword's inflected forms with their
-  tags. The panel finds the form read there, to say "from *caminetti*,
-  plural".
+- `<div class="forms">` lists the headword's principal forms with their
+  tags, for display. It is not the inflection table, and the full set of
+  forms is in `.syn`.
+  - At most 12 forms, each with at most 4 tags.
+  - The principal parts come first (plural, feminine, comparative,
+    infinitive, participles, the base case…), then the first of the
+    rest, in wiktextract's order.
+  - The panel finds the form read in this list, to say "from
+    *caminetti*, plural".
+  - A form the list does not name is still found through `.syn`. It is
+    said without tags, unless its own entry names the lemma in a
+    `form-of` paragraph, which carries them.
+  - The full tables made the first run of `dictionary-pack-1` fail. The
+    Finnish pack's `.dict` reached 2.67 GB, beyond what dictzip can hold
+    (32,762 chunks of 65,000 bytes). The tool now stops with
+    `PackTooLarge`, naming the pack and its largest entries, before that
+    can happen.
 - `<i>`, `<b>` and the elements above are the whole grammar. The engine's
   parser reads anything else as text.
 
