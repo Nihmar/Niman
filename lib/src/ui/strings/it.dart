@@ -4808,6 +4808,10 @@ final class ItalianStrings extends Strings {
   String get lookUpAction => 'Significato';
 
   @override
+  String get lookUpSelectWord =>
+      'Seleziona una parola per vederne il significato';
+
+  @override
   String get lookUpCopy => 'Copia la definizione';
 
   @override

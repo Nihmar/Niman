@@ -4842,6 +4842,9 @@ final class PolishStrings extends Strings {
   String get lookUpAction => 'Znaczenie';
 
   @override
+  String get lookUpSelectWord => 'Zaznacz słowo, aby zobaczyć jego znaczenie';
+
+  @override
   String get lookUpCopy => 'Kopiuj definicję';
 
   @override

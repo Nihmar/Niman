@@ -4778,6 +4778,9 @@ final class LatvianStrings extends Strings {
   String get lookUpAction => 'Nozīme';
 
   @override
+  String get lookUpSelectWord => 'Atlasiet vārdu, lai uzzinātu tā nozīmi';
+
+  @override
   String get lookUpCopy => 'Kopēt definīciju';
 
   @override

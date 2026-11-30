@@ -4746,6 +4746,9 @@ final class DanishStrings extends Strings {
   String get lookUpAction => 'Slå op';
 
   @override
+  String get lookUpSelectWord => 'Markér et ord for at slå det op';
+
+  @override
   String get lookUpCopy => 'Kopiér definitionen';
 
   @override

@@ -2445,6 +2445,7 @@ final class AppStrings {
 
   // Look up (#1383).
   static String get lookUpAction => _s.lookUpAction;
+  static String get lookUpSelectWord => _s.lookUpSelectWord;
   static String get lookUpCopy => _s.lookUpCopy;
   static String get lookUpAnnotate => _s.lookUpAnnotate;
   static String get lookUpLanguageTitle => _s.lookUpLanguageTitle;

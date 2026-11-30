@@ -4714,6 +4714,9 @@ final class EstonianStrings extends Strings {
   String get lookUpAction => 'Otsi sõnastikust';
 
   @override
+  String get lookUpSelectWord => 'Vali sõna, mida sõnastikust otsida';
+
+  @override
   String get lookUpCopy => 'Kopeeri definitsioon';
 
   @override

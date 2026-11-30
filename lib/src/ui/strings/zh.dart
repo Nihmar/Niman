@@ -4284,6 +4284,9 @@ final class ChineseStrings extends Strings {
   String get lookUpAction => '查词';
 
   @override
+  String get lookUpSelectWord => '选择一个词以查词';
+
+  @override
   String get lookUpCopy => '复制释义';
 
   @override

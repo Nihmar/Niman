@@ -4847,6 +4847,10 @@ final class CatalanStrings extends Strings {
   String get lookUpAction => 'Significat';
 
   @override
+  String get lookUpSelectWord =>
+      'Selecciona una paraula per veure’n el significat';
+
+  @override
   String get lookUpCopy => 'Copia la definició';
 
   @override

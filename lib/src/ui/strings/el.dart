@@ -4926,6 +4926,10 @@ final class GreekStrings extends Strings {
   String get lookUpAction => 'Σημασία';
 
   @override
+  String get lookUpSelectWord =>
+      'Επιλέξτε μια λέξη για να δείτε τη σημασία της';
+
+  @override
   String get lookUpCopy => 'Αντιγραφή του ορισμού';
 
   @override

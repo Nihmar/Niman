@@ -4765,6 +4765,9 @@ final class IcelandicStrings extends Strings {
   String get lookUpAction => 'Merking';
 
   @override
+  String get lookUpSelectWord => 'Veldu orð til að fletta því upp';
+
+  @override
   String get lookUpCopy => 'Afrita skilgreininguna';
 
   @override

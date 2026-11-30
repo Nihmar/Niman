@@ -4830,6 +4830,9 @@ final class BasqueStrings extends Strings {
   String get lookUpAction => 'Esanahia';
 
   @override
+  String get lookUpSelectWord => 'Hautatu hitz bat haren esanahia ikusteko';
+
+  @override
   String get lookUpCopy => 'Kopiatu definizioa';
 
   @override

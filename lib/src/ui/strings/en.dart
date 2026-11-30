@@ -4712,6 +4712,9 @@ final class EnglishStrings extends Strings {
   String get lookUpAction => 'Look up';
 
   @override
+  String get lookUpSelectWord => 'Select a word to look up';
+
+  @override
   String get lookUpCopy => 'Copy the definition';
 
   @override

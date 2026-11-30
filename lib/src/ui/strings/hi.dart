@@ -4715,6 +4715,9 @@ final class HindiStrings extends Strings {
   String get lookUpAction => 'अर्थ देखें';
 
   @override
+  String get lookUpSelectWord => 'अर्थ देखने के लिए कोई शब्द चुनें';
+
+  @override
   String get lookUpCopy => 'परिभाषा कॉपी करें';
 
   @override

@@ -4838,6 +4838,10 @@ final class SpanishStrings extends Strings {
   String get lookUpAction => 'Significado';
 
   @override
+  String get lookUpSelectWord =>
+      'Selecciona una palabra para ver su significado';
+
+  @override
   String get lookUpCopy => 'Copiar la definición';
 
   @override

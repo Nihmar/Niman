@@ -4803,6 +4803,9 @@ final class BosnianStrings extends Strings {
   String get lookUpAction => 'Značenje';
 
   @override
+  String get lookUpSelectWord => 'Označite riječ da vidite njeno značenje';
+
+  @override
   String get lookUpCopy => 'Kopiraj definiciju';
 
   @override

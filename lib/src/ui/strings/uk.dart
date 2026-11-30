@@ -4825,6 +4825,9 @@ final class UkrainianStrings extends Strings {
   String get lookUpAction => 'Значення';
 
   @override
+  String get lookUpSelectWord => 'Виділіть слово, щоб побачити його значення';
+
+  @override
   String get lookUpCopy => 'Копіювати визначення';
 
   @override

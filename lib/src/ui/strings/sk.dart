@@ -4795,6 +4795,10 @@ final class SlovakStrings extends Strings {
   String get lookUpAction => 'Vyhľadať';
 
   @override
+  String get lookUpSelectWord =>
+      'Vyberte slovo, ktorého význam chcete vyhľadať';
+
+  @override
   String get lookUpCopy => 'Kopírovať definíciu';
 
   @override

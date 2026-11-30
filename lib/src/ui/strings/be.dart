@@ -4832,6 +4832,9 @@ final class BelarusianStrings extends Strings {
   String get lookUpAction => 'Значэнне';
 
   @override
+  String get lookUpSelectWord => 'Вылучыце слова, каб знайсці яго значэнне';
+
+  @override
   String get lookUpCopy => 'Скапіяваць азначэнне';
 
   @override

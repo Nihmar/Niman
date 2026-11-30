@@ -4872,6 +4872,9 @@ final class GermanStrings extends Strings {
   String get lookUpAction => 'Nachschlagen';
 
   @override
+  String get lookUpSelectWord => 'Wort markieren, um es nachzuschlagen';
+
+  @override
   String get lookUpCopy => 'Definition kopieren';
 
   @override

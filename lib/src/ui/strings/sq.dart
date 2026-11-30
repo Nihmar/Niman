@@ -4809,6 +4809,10 @@ final class AlbanianStrings extends Strings {
   String get lookUpAction => 'Kuptimi';
 
   @override
+  String get lookUpSelectWord =>
+      'Zgjidhni një fjalë për të parë kuptimin e saj';
+
+  @override
   String get lookUpCopy => 'Kopjo përkufizimin';
 
   @override

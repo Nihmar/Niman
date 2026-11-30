@@ -4777,6 +4777,9 @@ final class CzechStrings extends Strings {
   String get lookUpAction => 'Význam';
 
   @override
+  String get lookUpSelectWord => 'Vyberte slovo, jehož význam chcete zjistit';
+
+  @override
   String get lookUpCopy => 'Zkopírovat definici';
 
   @override

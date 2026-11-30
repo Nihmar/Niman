@@ -4805,6 +4805,9 @@ final class FinnishStrings extends Strings {
   String get lookUpAction => 'Hae merkitys';
 
   @override
+  String get lookUpSelectWord => 'Valitse sana, jonka merkityksen haluat hakea';
+
+  @override
   String get lookUpCopy => 'Kopioi määritelmä';
 
   @override

@@ -4804,6 +4804,10 @@ final class GalicianStrings extends Strings {
   String get lookUpAction => 'Significado';
 
   @override
+  String get lookUpSelectWord =>
+      'Selecciona unha palabra para ver o seu significado';
+
+  @override
   String get lookUpCopy => 'Copiar a definición';
 
   @override

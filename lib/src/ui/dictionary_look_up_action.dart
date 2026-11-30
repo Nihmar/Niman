@@ -23,6 +23,15 @@ SingleActivator? lookUpShortcut() {
   return AppKeyMap.current.value.commandsOn(keys).isEmpty ? keys : null;
 }
 
+/// The same key in the note's editor (#1385): [lookUpShortcut], unless the
+/// reader has given it to a formatting action of the editor, which keeps it.
+/// Nothing the editor binds itself is on it.
+SingleActivator? editorLookUpShortcut() {
+  final keys = lookUpShortcut();
+  if (keys == null) return null;
+  return AppKeyMap.current.value.editorItemOn(keys) == null ? keys : null;
+}
+
 /// *Look up* as an entry of a read selection's menu, with its key.
 ///
 /// [surface] and [language] say what the language comes from (a book's

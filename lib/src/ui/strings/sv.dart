@@ -4789,6 +4789,9 @@ final class SwedishStrings extends Strings {
   String get lookUpAction => 'Slå upp';
 
   @override
+  String get lookUpSelectWord => 'Markera ett ord för att slå upp det';
+
+  @override
   String get lookUpCopy => 'Kopiera definitionen';
 
   @override

@@ -4802,6 +4802,9 @@ final class CroatianStrings extends Strings {
   String get lookUpAction => 'Značenje';
 
   @override
+  String get lookUpSelectWord => 'Označite riječ da vidite njezino značenje';
+
+  @override
   String get lookUpCopy => 'Kopiraj definiciju';
 
   @override

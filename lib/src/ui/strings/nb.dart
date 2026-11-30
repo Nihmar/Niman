@@ -4752,6 +4752,9 @@ final class NorwegianStrings extends Strings {
   String get lookUpAction => 'Slå opp';
 
   @override
+  String get lookUpSelectWord => 'Merk et ord for å slå det opp';
+
+  @override
   String get lookUpCopy => 'Kopier definisjonen';
 
   @override

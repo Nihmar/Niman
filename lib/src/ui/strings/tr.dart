@@ -4728,6 +4728,9 @@ final class TurkishStrings extends Strings {
   String get lookUpAction => 'Anlamı';
 
   @override
+  String get lookUpSelectWord => 'Anlamına bakmak için bir sözcük seçin';
+
+  @override
   String get lookUpCopy => 'Tanımı kopyala';
 
   @override

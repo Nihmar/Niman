@@ -4847,6 +4847,10 @@ final class RomanianStrings extends Strings {
   String get lookUpAction => 'Definiție';
 
   @override
+  String get lookUpSelectWord =>
+      'Selectați un cuvânt pentru a-i vedea definiția';
+
+  @override
   String get lookUpCopy => 'Copiază definiția';
 
   @override

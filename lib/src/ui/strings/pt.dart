@@ -4801,6 +4801,9 @@ final class PortugueseStrings extends Strings {
   String get lookUpAction => 'Significado';
 
   @override
+  String get lookUpSelectWord => 'Selecione uma palavra para ver o significado';
+
+  @override
   String get lookUpCopy => 'Copiar a definição';
 
   @override

@@ -71,6 +71,7 @@ final class NoteEditCommands {
     required this.importImage,
     required this.onInserted,
     required this.mindMap,
+    this.lookUpAction,
   });
 
   /// The note on the editor surface, or null before one is open.
@@ -136,6 +137,10 @@ final class NoteEditCommands {
   /// Text was inserted from outside the editor (an image): the statistics
   /// and the preview are brought up to date.
   final VoidCallback onInserted;
+
+  /// Look up as the context menu's entry (#1385), read as the menu opens;
+  /// null leaves it out.
+  final ContextMenuAction? Function()? lookUpAction;
 
   /// The list-to-mind-map conversion, which the Tools sheet offers.
   final NoteMindMap mindMap;
@@ -276,6 +281,7 @@ final class NoteEditCommands {
       moves: moveToTasks() == null
           ? MoveAvailability.none
           : taskItems.availability(),
+      lookUp: lookUpAction?.call(),
     );
   }
 

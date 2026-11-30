@@ -4791,6 +4791,10 @@ final class HungarianStrings extends Strings {
   String get lookUpAction => 'Jelentés';
 
   @override
+  String get lookUpSelectWord =>
+      'Jelöljön ki egy szót a jelentésének megtekintéséhez';
+
+  @override
   String get lookUpCopy => 'Definíció másolása';
 
   @override

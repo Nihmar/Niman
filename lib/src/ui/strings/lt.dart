@@ -4836,6 +4836,9 @@ final class LithuanianStrings extends Strings {
   String get lookUpAction => 'Ieškoti žodyne';
 
   @override
+  String get lookUpSelectWord => 'Pasirinkite žodį, kad jį rastumėte žodyne';
+
+  @override
   String get lookUpCopy => 'Kopijuoti apibrėžimą';
 
   @override

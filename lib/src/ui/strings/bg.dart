@@ -4796,6 +4796,9 @@ final class BulgarianStrings extends Strings {
   String get lookUpAction => 'Значение';
 
   @override
+  String get lookUpSelectWord => 'Изберете дума, за да видите значението ѝ';
+
+  @override
   String get lookUpCopy => 'Копиране на определението';
 
   @override

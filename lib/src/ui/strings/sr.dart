@@ -4794,6 +4794,9 @@ final class SerbianStrings extends Strings {
   String get lookUpAction => 'Значење';
 
   @override
+  String get lookUpSelectWord => 'Изаберите реч да видите њено значење';
+
+  @override
   String get lookUpCopy => 'Копирај дефиницију';
 
   @override

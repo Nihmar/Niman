@@ -4910,6 +4910,9 @@ final class FrenchStrings extends Strings {
   String get lookUpAction => 'Définition';
 
   @override
+  String get lookUpSelectWord => 'Sélectionnez un mot pour voir sa définition';
+
+  @override
   String get lookUpCopy => 'Copier la définition';
 
   @override

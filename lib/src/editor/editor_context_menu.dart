@@ -3,9 +3,9 @@
 /// Add to dictionary) — three groups, set apart.
 ///
 /// The unified surface groups it by what the writer is doing instead
-/// (#260), as Obsidian does: the word's spelling, the table's cell, the
-/// links, Format ›, Paragraph › and Insert › as submenus, and the
-/// clipboard last.
+/// (#260), as Obsidian does: the word's spelling and its meaning (Look up,
+/// #1385), the table's cell, the links, Format ›, Paragraph › and Insert ›
+/// as submenus, and the clipboard last.
 ///
 /// Both editors build it, so a selection can do the same things on both
 /// surfaces and on both platforms. The toolbar stays; this is the second
@@ -89,7 +89,9 @@ final class EditorContextMenu extends StatelessWidget {
 
   /// The menu grouped by what the writer is doing (#260): the links, then
   /// Format, Paragraph and Insert. With it the spelling and the table come
-  /// first and the clipboard last, and [formats] is not shown.
+  /// first and the clipboard last, and [formats] is not shown. Its actions
+  /// about the word ([ContextMenuAction.word]) are drawn with the
+  /// spelling's.
   final ContextMenuPart? structure;
 
   /// Closes the menu.
@@ -104,6 +106,24 @@ final class EditorContextMenu extends StatelessWidget {
     onDismiss();
     action();
   }
+
+  /// The structure's actions about the word, which go with the spelling's.
+  List<ContextMenuAction> get _wordActions => [
+    for (final section in structure ?? const <List<ContextMenuItem>>[])
+      for (final item in section)
+        if (item is ContextMenuAction && item.word) item,
+  ];
+
+  /// The structure without them.
+  ContextMenuPart? get _structureRest => structure == null
+      ? null
+      : [
+          for (final section in structure!)
+            [
+              for (final item in section)
+                if (!(item is ContextMenuAction && item.word)) item,
+            ],
+        ];
 
   @override
   Widget build(BuildContext context) {
@@ -144,6 +164,7 @@ final class EditorContextMenu extends StatelessWidget {
       label: action.label,
       active: action.active,
       tooltip: action.hint,
+      shortcut: action.shortcut,
       onPressed: pressed == null ? null : () => _run(pressed),
       onHover: onHover,
     );
@@ -197,7 +218,10 @@ final class EditorContextMenu extends StatelessWidget {
       );
     }
     final clipboardRows = [for (final item in clipboard) plain(item)];
-    final extraRows = [for (final item in extras) plain(item)];
+    final extraRows = [
+      for (final item in extras) plain(item),
+      for (final action in _wordActions) _actionRow(action, onHover: away),
+    ];
     final linkRows = [
       for (final action in linkActions ?? const <ContextMenuAction>[])
         _actionRow(action, onHover: away),
@@ -214,7 +238,7 @@ final class EditorContextMenu extends StatelessWidget {
             linkRows,
             extraRows,
             ...sections(table),
-            ...sections(structure),
+            ...sections(_structureRest),
             clipboardRows,
           ];
     final children = <Widget>[];
@@ -271,7 +295,10 @@ final class EditorContextMenu extends StatelessWidget {
       ] else ...[
         for (final item in extras)
           if (item.onPressed case final pressed?) (Text(label(item)), pressed),
-        for (final part in [table, structure])
+        // Kept when it cannot run, dimmed with its reason: the bar's shape
+        // does not change with the caret.
+        for (final action in _wordActions) ?_mobileEntry(context, action),
+        for (final part in [table, _structureRest])
           for (final section in part ?? const <List<ContextMenuItem>>[])
             for (final item in section)
               if (!leads(item)) ?_mobileEntry(context, item),

@@ -4390,6 +4390,9 @@ final class JapaneseStrings extends Strings {
   String get lookUpAction => '辞書で調べる';
 
   @override
+  String get lookUpSelectWord => '調べたい単語を選択してください';
+
+  @override
   String get lookUpCopy => '定義をコピー';
 
   @override

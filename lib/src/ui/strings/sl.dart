@@ -4819,6 +4819,9 @@ final class SlovenianStrings extends Strings {
   String get lookUpAction => 'Poišči';
 
   @override
+  String get lookUpSelectWord => 'Izberite besedo, da jo poiščete';
+
+  @override
   String get lookUpCopy => 'Kopiraj razlago';
 
   @override

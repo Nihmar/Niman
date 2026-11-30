@@ -4806,6 +4806,10 @@ final class MacedonianStrings extends Strings {
   String get lookUpAction => 'Значење';
 
   @override
+  String get lookUpSelectWord =>
+      'Изберете збор за да го видите неговото значење';
+
+  @override
   String get lookUpCopy => 'Копирај ја дефиницијата';
 
   @override

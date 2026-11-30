@@ -4827,6 +4827,9 @@ final class DutchStrings extends Strings {
   String get lookUpAction => 'Opzoeken';
 
   @override
+  String get lookUpSelectWord => 'Selecteer een woord om het op te zoeken';
+
+  @override
   String get lookUpCopy => 'Definitie kopiëren';
 
   @override

@@ -2523,6 +2523,7 @@ abstract base class Strings {
 
   // Look up (#1383).
   String get lookUpAction;
+  String get lookUpSelectWord;
   String get lookUpCopy;
   String get lookUpAnnotate;
   String get lookUpLanguageTitle;
