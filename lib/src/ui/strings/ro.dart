@@ -4841,6 +4841,137 @@ final class RomanianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Indexul nu a putut fi construit: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Definiție';
+
+  @override
+  String get lookUpCopy => 'Copiază definiția';
+
+  @override
+  String get lookUpAnnotate => 'Adnotează cu definiția';
+
+  @override
+  String get lookUpLanguageTitle => 'Caută în';
+
+  @override
+  String get lookUpBack => 'Înapoi la căutarea anterioară';
+
+  @override
+  String lookUpFromForm(String form) => 'Din „$form”';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Din „$form”, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => 'Formă de „$lemma” ($tags)';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Formă de „$lemma”';
+
+  @override
+  String get lookUpForms => 'Forme';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Scris și „$spelling”';
+
+  @override
+  String get lookUpDidYouMean => 'Ai vrut să spui';
+
+  @override
+  String get lookUpNearby => 'Intrări apropiate';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · fără definiție';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Dicționar $language: nicio intrare pentru aceasta și nicio formă din '
+      'care să fie derivată.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Pe acest dispozitiv nu există niciun dicționar $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Descarcă $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'sau schimbă limba';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Nu este încă disponibil la descărcare niciun dicționar $language.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Dicționarul $language nu poate fi folosit.';
+
+  @override
+  String get lookUpOpenSettings => 'Deschide dicționarele din Setări';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'substantiv',
+    'name': 'substantiv propriu',
+    'verb': 'verb',
+    'adj': 'adjectiv',
+    'adv': 'adverb',
+    'pron': 'pronume',
+    'det': 'determinant',
+    'prep': 'prepoziție',
+    'postp': 'postpoziție',
+    'conj': 'conjuncție',
+    'intj': 'interjecție',
+    'num': 'numeral',
+    'article': 'articol',
+    'particle': 'particulă',
+    'prefix': 'prefix',
+    'suffix': 'sufix',
+    'phrase': 'locuțiune',
+    'proverb': 'proverb',
+    'abbrev': 'abreviere',
+    'contraction': 'contragere',
+    'masculine': 'masculin',
+    'feminine': 'feminin',
+    'neuter': 'neutru',
+    'common': 'gen comun',
+    'singular': 'singular',
+    'plural': 'plural',
+    'dual': 'dual',
+    'first-person': 'persoana I',
+    'second-person': 'persoana a II-a',
+    'third-person': 'persoana a III-a',
+    'present': 'prezent',
+    'past': 'trecut',
+    'future': 'viitor',
+    'imperfect': 'imperfect',
+    'preterite': 'perfect simplu',
+    'participle': 'participiu',
+    'infinitive': 'infinitiv',
+    'gerund': 'gerunziu',
+    'indicative': 'indicativ',
+    'subjunctive': 'conjunctiv',
+    'conditional': 'condițional',
+    'imperative': 'imperativ',
+    'comparative': 'comparativ',
+    'superlative': 'superlativ',
+    'diminutive': 'diminutiv',
+    'nominative': 'nominativ',
+    'accusative': 'acuzativ',
+    'genitive': 'genitiv',
+    'dative': 'dativ',
+    'definite': 'hotărât',
+    'indefinite': 'nehotărât',
+    'active': 'activ',
+    'passive': 'pasiv',
+    'alternative': 'formă alternativă',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Citirea cărților și a fișierelor PDF';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

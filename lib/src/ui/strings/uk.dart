@@ -4819,4 +4819,137 @@ final class UkrainianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Не вдалося створити індекс: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Значення';
+
+  @override
+  String get lookUpCopy => 'Копіювати визначення';
+
+  @override
+  String get lookUpAnnotate => 'Анотувати визначенням';
+
+  @override
+  String get lookUpLanguageTitle => 'Шукати в';
+
+  @override
+  String get lookUpBack => 'Назад до попереднього пошуку';
+
+  @override
+  String lookUpFromForm(String form) => 'З форми «$form»';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      'З форми «$form», $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) =>
+      'Форма слова «$lemma» ($tags)';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Форма слова «$lemma»';
+
+  @override
+  String get lookUpForms => 'Форми';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Також пишеться «$spelling»';
+
+  @override
+  String get lookUpDidYouMean => 'Можливо, ви мали на увазі';
+
+  @override
+  String get lookUpNearby => 'Сусідні статті';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · без визначення';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Словник: $language — для цього немає статті, як і форми, від якої її '
+      'можна утворити.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'На цьому пристрої немає словника: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Завантажити $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'або змінити мову';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Словник: $language — ще немає для завантаження.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Словник: $language — неможливо використати.';
+
+  @override
+  String get lookUpOpenSettings => 'Відкрити словники в налаштуваннях';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'іменник',
+    'name': 'власна назва',
+    'verb': 'дієслово',
+    'adj': 'прикметник',
+    'adv': 'прислівник',
+    'pron': 'займенник',
+    'det': 'детермінатив',
+    'prep': 'прийменник',
+    'postp': 'післяйменник',
+    'conj': 'сполучник',
+    'intj': 'вигук',
+    'num': 'числівник',
+    'article': 'артикль',
+    'particle': 'частка',
+    'prefix': 'префікс',
+    'suffix': 'суфікс',
+    'phrase': 'фраза',
+    'proverb': 'приказка',
+    'abbrev': 'скорочення',
+    'contraction': 'стягнена форма',
+    'masculine': 'чоловічий рід',
+    'feminine': 'жіночий рід',
+    'neuter': 'середній рід',
+    'common': 'спільний рід',
+    'singular': 'однина',
+    'plural': 'множина',
+    'dual': 'двоїна',
+    'first-person': 'перша особа',
+    'second-person': 'друга особа',
+    'third-person': 'третя особа',
+    'present': 'теперішній час',
+    'past': 'минулий час',
+    'future': 'майбутній час',
+    'imperfect': 'імперфект',
+    'preterite': 'претерит',
+    'participle': 'дієприкметник',
+    'infinitive': 'інфінітив',
+    'gerund': 'герундій',
+    'indicative': 'дійсний спосіб',
+    'subjunctive': 'умовний спосіб',
+    'conditional': 'кондиціоналіс',
+    'imperative': 'наказовий спосіб',
+    'comparative': 'вищий ступінь',
+    'superlative': 'найвищий ступінь',
+    'diminutive': 'зменшувальна форма',
+    'nominative': 'називний відмінок',
+    'accusative': 'знахідний відмінок',
+    'genitive': 'родовий відмінок',
+    'dative': 'давальний відмінок',
+    'definite': 'означений',
+    'indefinite': 'неозначений',
+    'active': 'активний стан',
+    'passive': 'пасивний стан',
+    'alternative': 'варіантна форма',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Читання книг і PDF';
 }

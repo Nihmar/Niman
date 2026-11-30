@@ -4821,4 +4821,135 @@ final class DutchStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'De index kon niet worden opgebouwd: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Opzoeken';
+
+  @override
+  String get lookUpCopy => 'Definitie kopiëren';
+
+  @override
+  String get lookUpAnnotate => 'Annoteren met de definitie';
+
+  @override
+  String get lookUpLanguageTitle => 'Opzoeken in';
+
+  @override
+  String get lookUpBack => 'Terug naar de vorige opzoeking';
+
+  @override
+  String lookUpFromForm(String form) => 'Van “$form”';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Van “$form”, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags van “$lemma”';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Vorm van “$lemma”';
+
+  @override
+  String get lookUpForms => 'Vormen';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Ook geschreven als “$spelling”';
+
+  @override
+  String get lookUpDidYouMean => 'Bedoel je';
+
+  @override
+  String get lookUpNearby => "Lemma's in de buurt";
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · geen definitie';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Woordenboek $language: geen lemma hiervoor, en ook geen vorm om het van '
+      'af te leiden.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Er is geen woordenboek $language op dit apparaat.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Download $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'of kies een andere taal';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Er is nog geen woordenboek $language beschikbaar om te downloaden.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Het woordenboek $language kan niet worden gebruikt.';
+
+  @override
+  String get lookUpOpenSettings => 'Woordenboeken openen in Instellingen';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'zelfstandig naamwoord',
+    'name': 'eigennaam',
+    'verb': 'werkwoord',
+    'adj': 'bijvoeglijk naamwoord',
+    'adv': 'bijwoord',
+    'pron': 'voornaamwoord',
+    'det': 'determinator',
+    'prep': 'voorzetsel',
+    'postp': 'postpositie',
+    'conj': 'voegwoord',
+    'intj': 'tussenwerpsel',
+    'num': 'telwoord',
+    'article': 'lidwoord',
+    'particle': 'partikel',
+    'prefix': 'voorvoegsel',
+    'suffix': 'achtervoegsel',
+    'phrase': 'uitdrukking',
+    'proverb': 'spreekwoord',
+    'abbrev': 'afkorting',
+    'contraction': 'samentrekking',
+    'masculine': 'mannelijk',
+    'feminine': 'vrouwelijk',
+    'neuter': 'onzijdig',
+    'common': 'gemeenschappelijk geslacht',
+    'singular': 'enkelvoud',
+    'plural': 'meervoud',
+    'dual': 'dualis',
+    'first-person': 'eerste persoon',
+    'second-person': 'tweede persoon',
+    'third-person': 'derde persoon',
+    'present': 'tegenwoordige tijd',
+    'past': 'verleden tijd',
+    'future': 'toekomende tijd',
+    'imperfect': 'imperfectum',
+    'preterite': 'preteritum',
+    'participle': 'deelwoord',
+    'infinitive': 'infinitief',
+    'gerund': 'gerundium',
+    'indicative': 'aantonende wijs',
+    'subjunctive': 'aanvoegende wijs',
+    'conditional': 'voorwaardelijke wijs',
+    'imperative': 'gebiedende wijs',
+    'comparative': 'vergrotende trap',
+    'superlative': 'overtreffende trap',
+    'diminutive': 'verkleinwoord',
+    'nominative': 'nominatief',
+    'accusative': 'accusatief',
+    'genitive': 'genitief',
+    'dative': 'datief',
+    'definite': 'bepaald',
+    'indefinite': 'onbepaald',
+    'active': 'actief',
+    'passive': 'passief',
+    'alternative': 'alternatieve vorm',
+  };
+
+  @override
+  String get shortcutReaderSection => "Boeken en pdf's lezen";
 }

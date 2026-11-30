@@ -4278,4 +4278,130 @@ final class ChineseStrings extends Strings {
 
   @override
   String dictionaryIndexFailed(String reason) => '无法建立索引：$reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => '查词';
+
+  @override
+  String get lookUpCopy => '复制释义';
+
+  @override
+  String get lookUpAnnotate => '以释义添加批注';
+
+  @override
+  String get lookUpLanguageTitle => '查询语言';
+
+  @override
+  String get lookUpBack => '返回上一次查词';
+
+  @override
+  String lookUpFromForm(String form) => '来自“$form”';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => '来自“$form”，$tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '“$lemma”的$tags';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => '“$lemma”的变形';
+
+  @override
+  String get lookUpForms => '变形';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => '亦写作“$spelling”';
+
+  @override
+  String get lookUpDidYouMean => '您是不是要找';
+
+  @override
+  String get lookUpNearby => '相邻词条';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · 无释义';
+
+  @override
+  String lookUpNotFound(String language) => '$language 词典中没有此词条，也没有可据以推导的形式。';
+
+  @override
+  String lookUpNoPack(String language) => '此设备上没有 $language 词典。';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      '下载 $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => '或更换语言';
+
+  @override
+  String lookUpNoPackOffered(String language) => '暂无可下载的 $language 词典。';
+
+  @override
+  String lookUpUnavailable(String language) => '无法使用 $language 词典。';
+
+  @override
+  String get lookUpOpenSettings => '在“设置”中打开词典';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': '名词',
+    'name': '专有名词',
+    'verb': '动词',
+    'adj': '形容词',
+    'adv': '副词',
+    'pron': '代词',
+    'det': '限定词',
+    'prep': '介词',
+    'postp': '后置词',
+    'conj': '连词',
+    'intj': '感叹词',
+    'num': '数词',
+    'article': '冠词',
+    'particle': '助词',
+    'prefix': '前缀',
+    'suffix': '后缀',
+    'phrase': '短语',
+    'proverb': '谚语',
+    'abbrev': '缩写',
+    'contraction': '缩约形式',
+    'masculine': '阳性',
+    'feminine': '阴性',
+    'neuter': '中性',
+    'common': '通性',
+    'singular': '单数',
+    'plural': '复数',
+    'dual': '双数',
+    'first-person': '第一人称',
+    'second-person': '第二人称',
+    'third-person': '第三人称',
+    'present': '现在时',
+    'past': '过去时',
+    'future': '将来时',
+    'imperfect': '未完成过去时',
+    'preterite': '简单过去时',
+    'participle': '分词',
+    'infinitive': '不定式',
+    'gerund': '动名词',
+    'indicative': '陈述式',
+    'subjunctive': '虚拟式',
+    'conditional': '条件式',
+    'imperative': '祈使式',
+    'comparative': '比较级',
+    'superlative': '最高级',
+    'diminutive': '指小形式',
+    'nominative': '主格',
+    'accusative': '宾格',
+    'genitive': '属格',
+    'dative': '与格',
+    'definite': '定指',
+    'indefinite': '不定指',
+    'active': '主动',
+    'passive': '被动',
+    'alternative': '变体形式',
+  };
+
+  @override
+  String get shortcutReaderSection => '阅读图书和 PDF';
 }

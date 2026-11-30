@@ -4800,4 +4800,135 @@ final class MacedonianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Индексот не можеше да се изгради: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Значење';
+
+  @override
+  String get lookUpCopy => 'Копирај ја дефиницијата';
+
+  @override
+  String get lookUpAnnotate => 'Анотирај со дефиницијата';
+
+  @override
+  String get lookUpLanguageTitle => 'Јазик на пребарување';
+
+  @override
+  String get lookUpBack => 'Назад кон претходното пребарување';
+
+  @override
+  String lookUpFromForm(String form) => 'Од „$form“';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Од „$form“, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags на „$lemma“';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Облик на „$lemma“';
+
+  @override
+  String get lookUpForms => 'Облици';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Се пишува и „$spelling“';
+
+  @override
+  String get lookUpDidYouMean => 'Дали мислевте';
+
+  @override
+  String get lookUpNearby => 'Блиски одредници';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · нема дефиниција';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Речник $language: нема одредница за ова, ниту облик од кој може да се '
+      'изведе.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'На овој уред нема речник за $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Преземи $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'или промени го јазикот';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Сè уште нема речник за $language достапен за преземање.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Речникот за $language не може да се користи.';
+
+  @override
+  String get lookUpOpenSettings => 'Отвори ги речниците во Поставки';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'именка',
+    'name': 'сопствена именка',
+    'verb': 'глагол',
+    'adj': 'придавка',
+    'adv': 'прилог',
+    'pron': 'заменка',
+    'det': 'детерминатор',
+    'prep': 'предлог',
+    'postp': 'постпозиција',
+    'conj': 'сврзник',
+    'intj': 'извик',
+    'num': 'број',
+    'article': 'член',
+    'particle': 'честичка',
+    'prefix': 'префикс',
+    'suffix': 'суфикс',
+    'phrase': 'фраза',
+    'proverb': 'пословица',
+    'abbrev': 'скратеница',
+    'contraction': 'контракција',
+    'masculine': 'машки род',
+    'feminine': 'женски род',
+    'neuter': 'среден род',
+    'common': 'заеднички род',
+    'singular': 'еднина',
+    'plural': 'множина',
+    'dual': 'двојна',
+    'first-person': 'прво лице',
+    'second-person': 'второ лице',
+    'third-person': 'трето лице',
+    'present': 'сегашно време',
+    'past': 'минато време',
+    'future': 'идно време',
+    'imperfect': 'имперфект',
+    'preterite': 'аорист',
+    'participle': 'партицип',
+    'infinitive': 'инфинитив',
+    'gerund': 'герунд',
+    'indicative': 'индикатив',
+    'subjunctive': 'субјунктив',
+    'conditional': 'кондиционал',
+    'imperative': 'императив',
+    'comparative': 'компаратив',
+    'superlative': 'суперлатив',
+    'diminutive': 'деминутив',
+    'nominative': 'номинатив',
+    'accusative': 'акузатив',
+    'genitive': 'генитив',
+    'dative': 'датив',
+    'definite': 'определен',
+    'indefinite': 'неопределен',
+    'active': 'активен',
+    'passive': 'пасивен',
+    'alternative': 'алтернативен облик',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Читање книги и PDF';
 }

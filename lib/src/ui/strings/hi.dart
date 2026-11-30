@@ -4709,4 +4709,135 @@ final class HindiStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'इंडेक्स नहीं बनाया जा सका: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'अर्थ देखें';
+
+  @override
+  String get lookUpCopy => 'परिभाषा कॉपी करें';
+
+  @override
+  String get lookUpAnnotate => 'परिभाषा के साथ टिप्पणी जोड़ें';
+
+  @override
+  String get lookUpLanguageTitle => 'इसमें खोजें';
+
+  @override
+  String get lookUpBack => 'पिछली खोज पर वापस जाएँ';
+
+  @override
+  String lookUpFromForm(String form) => '“$form” से';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => '“$form” से, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '“$lemma” का रूप: $tags';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => '“$lemma” का रूप';
+
+  @override
+  String get lookUpForms => 'रूप';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => '“$spelling” भी लिखा जाता है';
+
+  @override
+  String get lookUpDidYouMean => 'क्या आपका मतलब था';
+
+  @override
+  String get lookUpNearby => 'आस-पास की प्रविष्टियाँ';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · कोई परिभाषा नहीं';
+
+  @override
+  String lookUpNotFound(String language) =>
+      '$language शब्दकोश में इसकी कोई प्रविष्टि नहीं है, न ही कोई ऐसा रूप '
+      'जिससे इसे निकाला जा सके।';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'इस डिवाइस पर $language शब्दकोश नहीं है।';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'डाउनलोड करें: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'या भाषा बदलें';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      '$language शब्दकोश अभी डाउनलोड के लिए उपलब्ध नहीं है।';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      '$language शब्दकोश का उपयोग नहीं किया जा सकता।';
+
+  @override
+  String get lookUpOpenSettings => 'सेटिंग्स में शब्दकोश खोलें';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'संज्ञा',
+    'name': 'व्यक्तिवाचक संज्ञा',
+    'verb': 'क्रिया',
+    'adj': 'विशेषण',
+    'adv': 'क्रिया-विशेषण',
+    'pron': 'सर्वनाम',
+    'det': 'निर्धारक',
+    'prep': 'पूर्वसर्ग',
+    'postp': 'परसर्ग',
+    'conj': 'समुच्चयबोधक',
+    'intj': 'विस्मयादिबोधक',
+    'num': 'संख्यावाचक',
+    'article': 'उपपद',
+    'particle': 'कण',
+    'prefix': 'उपसर्ग',
+    'suffix': 'प्रत्यय',
+    'phrase': 'वाक्यांश',
+    'proverb': 'कहावत',
+    'abbrev': 'संक्षिप्त रूप',
+    'contraction': 'संकुचित रूप',
+    'masculine': 'पुल्लिंग',
+    'feminine': 'स्त्रीलिंग',
+    'neuter': 'नपुंसकलिंग',
+    'common': 'सामान्य लिंग',
+    'singular': 'एकवचन',
+    'plural': 'बहुवचन',
+    'dual': 'द्विवचन',
+    'first-person': 'उत्तम पुरुष',
+    'second-person': 'मध्यम पुरुष',
+    'third-person': 'अन्य पुरुष',
+    'present': 'वर्तमान काल',
+    'past': 'भूतकाल',
+    'future': 'भविष्य काल',
+    'imperfect': 'अपूर्ण भूतकाल',
+    'preterite': 'सामान्य भूतकाल',
+    'participle': 'कृदंत',
+    'infinitive': 'क्रियार्थक संज्ञा',
+    'gerund': 'गेरुंड',
+    'indicative': 'निश्चयार्थ',
+    'subjunctive': 'संभावनार्थ',
+    'conditional': 'संकेतार्थ',
+    'imperative': 'आज्ञार्थ',
+    'comparative': 'तुलनात्मक',
+    'superlative': 'उत्तमावस्था',
+    'diminutive': 'लघुतावाचक',
+    'nominative': 'कर्ता कारक',
+    'accusative': 'कर्म कारक',
+    'genitive': 'संबंध कारक',
+    'dative': 'संप्रदान कारक',
+    'definite': 'निश्चित',
+    'indefinite': 'अनिश्चित',
+    'active': 'कर्तृवाच्य',
+    'passive': 'कर्मवाच्य',
+    'alternative': 'वैकल्पिक रूप',
+  };
+
+  @override
+  String get shortcutReaderSection => 'किताबें और PDF पढ़ना';
 }

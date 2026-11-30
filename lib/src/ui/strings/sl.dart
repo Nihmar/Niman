@@ -4813,4 +4813,137 @@ final class SlovenianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Kazala ni bilo mogoče zgraditi: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Poišči';
+
+  @override
+  String get lookUpCopy => 'Kopiraj razlago';
+
+  @override
+  String get lookUpAnnotate => 'Dodaj razlago kot opombo';
+
+  @override
+  String get lookUpLanguageTitle => 'Išči v jeziku';
+
+  @override
+  String get lookUpBack => 'Nazaj na prejšnje iskanje';
+
+  @override
+  String lookUpFromForm(String form) => 'Iz oblike „$form“';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      'Iz oblike „$form“, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) =>
+      'Oblika besede „$lemma“ ($tags)';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Oblika besede „$lemma“';
+
+  @override
+  String get lookUpForms => 'Oblike';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Zapisano tudi „$spelling“';
+
+  @override
+  String get lookUpDidYouMean => 'Ste mislili';
+
+  @override
+  String get lookUpNearby => 'Bližnja gesla';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · brez razlage';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Slovar: $language – za to ni gesla, prav tako ni oblike, iz katere bi '
+      'ga lahko izpeljali.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Slovar: $language – na tej napravi ni na voljo.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Prenesi $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'ali zamenjaj jezik';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Slovar: $language – še ni na voljo za prenos.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Slovar: $language – ni mogoče uporabiti.';
+
+  @override
+  String get lookUpOpenSettings => 'Odpri slovarje v nastavitvah';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'samostalnik',
+    'name': 'lastno ime',
+    'verb': 'glagol',
+    'adj': 'pridevnik',
+    'adv': 'prislov',
+    'pron': 'zaimek',
+    'det': 'določilnik',
+    'prep': 'predlog',
+    'postp': 'poimenska predpozicija',
+    'conj': 'veznik',
+    'intj': 'medmet',
+    'num': 'števnik',
+    'article': 'člen',
+    'particle': 'členek',
+    'prefix': 'predpona',
+    'suffix': 'pripona',
+    'phrase': 'fraza',
+    'proverb': 'pregovor',
+    'abbrev': 'kratica',
+    'contraction': 'skrčena oblika',
+    'masculine': 'moški spol',
+    'feminine': 'ženski spol',
+    'neuter': 'srednji spol',
+    'common': 'skupni spol',
+    'singular': 'ednina',
+    'plural': 'množina',
+    'dual': 'dvojina',
+    'first-person': '1. oseba',
+    'second-person': '2. oseba',
+    'third-person': '3. oseba',
+    'present': 'sedanjik',
+    'past': 'preteklik',
+    'future': 'prihodnjik',
+    'imperfect': 'imperfekt',
+    'preterite': 'preterit',
+    'participle': 'deležnik',
+    'infinitive': 'nedoločnik',
+    'gerund': 'glagolnik',
+    'indicative': 'oznamovalni naklon',
+    'subjunctive': 'konjunktiv',
+    'conditional': 'pogojnik',
+    'imperative': 'velelnik',
+    'comparative': 'primernik',
+    'superlative': 'presežnik',
+    'diminutive': 'manjšalnica',
+    'nominative': 'imenovalnik',
+    'accusative': 'tožilnik',
+    'genitive': 'rodilnik',
+    'dative': 'dajalnik',
+    'definite': 'določna oblika',
+    'indefinite': 'nedoločna oblika',
+    'active': 'tvorni način',
+    'passive': 'trpni način',
+    'alternative': 'druga oblika',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Branje knjig in datotek PDF';
 }

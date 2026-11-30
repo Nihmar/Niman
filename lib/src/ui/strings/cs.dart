@@ -4771,4 +4771,136 @@ final class CzechStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Index se nepodařilo vytvořit: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Význam';
+
+  @override
+  String get lookUpCopy => 'Zkopírovat definici';
+
+  @override
+  String get lookUpAnnotate => 'Anotovat definicí';
+
+  @override
+  String get lookUpLanguageTitle => 'Vyhledat v';
+
+  @override
+  String get lookUpBack => 'Zpět na předchozí hledání';
+
+  @override
+  String lookUpFromForm(String form) => 'Z tvaru „$form“';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      'Z tvaru „$form“, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags slova „$lemma“';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Tvar slova „$lemma“';
+
+  @override
+  String get lookUpForms => 'Tvary';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Píše se také „$spelling“';
+
+  @override
+  String get lookUpDidYouMean => 'Měli jste na mysli';
+
+  @override
+  String get lookUpNearby => 'Blízká hesla';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · bez definice';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Slovník: $language — k tomuto výrazu není heslo ani tvar, ze kterého by '
+      'se dal odvodit.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'V tomto zařízení není slovník: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Stáhnout: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'nebo změnit jazyk';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Slovník: $language — zatím není ke stažení.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Slovník: $language — nelze použít.';
+
+  @override
+  String get lookUpOpenSettings => 'Otevřít slovníky v Nastavení';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'podstatné jméno',
+    'name': 'vlastní jméno',
+    'verb': 'sloveso',
+    'adj': 'přídavné jméno',
+    'adv': 'příslovce',
+    'pron': 'zájmeno',
+    'det': 'determinativ',
+    'prep': 'předložka',
+    'postp': 'postpozice',
+    'conj': 'spojka',
+    'intj': 'citoslovce',
+    'num': 'číslovka',
+    'article': 'člen',
+    'particle': 'částice',
+    'prefix': 'předpona',
+    'suffix': 'přípona',
+    'phrase': 'fráze',
+    'proverb': 'přísloví',
+    'abbrev': 'zkratka',
+    'contraction': 'kontrakce',
+    'masculine': 'mužský rod',
+    'feminine': 'ženský rod',
+    'neuter': 'střední rod',
+    'common': 'společný rod',
+    'singular': 'jednotné číslo',
+    'plural': 'množné číslo',
+    'dual': 'dvojné číslo',
+    'first-person': 'první osoba',
+    'second-person': 'druhá osoba',
+    'third-person': 'třetí osoba',
+    'present': 'přítomný čas',
+    'past': 'minulý čas',
+    'future': 'budoucí čas',
+    'imperfect': 'imperfektum',
+    'preterite': 'préteritum',
+    'participle': 'příčestí',
+    'infinitive': 'infinitiv',
+    'gerund': 'gerundium',
+    'indicative': 'oznamovací způsob',
+    'subjunctive': 'konjunktiv',
+    'conditional': 'podmiňovací způsob',
+    'imperative': 'rozkazovací způsob',
+    'comparative': 'komparativ',
+    'superlative': 'superlativ',
+    'diminutive': 'zdrobnělina',
+    'nominative': 'nominativ',
+    'accusative': 'akuzativ',
+    'genitive': 'genitiv',
+    'dative': 'dativ',
+    'definite': 'určitý',
+    'indefinite': 'neurčitý',
+    'active': 'činný rod',
+    'passive': 'trpný rod',
+    'alternative': 'alternativní tvar',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Čtení knih a PDF';
 }

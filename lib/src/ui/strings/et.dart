@@ -4708,4 +4708,137 @@ final class EstonianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Indeksi loomine ebaõnnestus: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Otsi sõnastikust';
+
+  @override
+  String get lookUpCopy => 'Kopeeri definitsioon';
+
+  @override
+  String get lookUpAnnotate => 'Lisa märkus definitsiooniga';
+
+  @override
+  String get lookUpLanguageTitle => 'Otsingu keel';
+
+  @override
+  String get lookUpBack => 'Tagasi eelmise otsingu juurde';
+
+  @override
+  String lookUpFromForm(String form) => 'Vormist „$form“';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      'Vormist „$form“, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => 'Sõna „$lemma“ vorm: $tags';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Sõna „$lemma“ vorm';
+
+  @override
+  String get lookUpForms => 'Vormid';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Kirjutatakse ka „$spelling“';
+
+  @override
+  String get lookUpDidYouMean => 'Kas mõtlesid';
+
+  @override
+  String get lookUpNearby => 'Lähedased märksõnad';
+
+  @override
+  String lookUpNoDefinition(String language) =>
+      '$language · definitsioon puudub';
+
+  @override
+  String lookUpNotFound(String language) =>
+      '$language sõnastikus pole selle kohta kirjet ega vormi, millest seda '
+      'tuletada.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Selles seadmes pole $language sõnastikku.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Laadi alla: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'või muuda keelt';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      '$language sõnastikku ei ole veel allalaadimiseks saadaval.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      '$language sõnastikku ei saa kasutada.';
+
+  @override
+  String get lookUpOpenSettings => 'Ava sõnastikud seadetes';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'nimisõna',
+    'name': 'pärisnimi',
+    'verb': 'tegusõna',
+    'adj': 'omadussõna',
+    'adv': 'määrsõna',
+    'pron': 'asesõna',
+    'det': 'determinant',
+    'prep': 'eessõna',
+    'postp': 'tagasõna',
+    'conj': 'sidesõna',
+    'intj': 'hüüdsõna',
+    'num': 'arvsõna',
+    'article': 'artikkel',
+    'particle': 'partikkel',
+    'prefix': 'eesliide',
+    'suffix': 'järelliide',
+    'phrase': 'fraas',
+    'proverb': 'vanasõna',
+    'abbrev': 'lühend',
+    'contraction': 'kokkutõmme',
+    'masculine': 'meessugu',
+    'feminine': 'naissugu',
+    'neuter': 'kesksugu',
+    'common': 'ühine sugu',
+    'singular': 'ainsus',
+    'plural': 'mitmus',
+    'dual': 'kahendarv',
+    'first-person': '1. isik',
+    'second-person': '2. isik',
+    'third-person': '3. isik',
+    'present': 'olevik',
+    'past': 'minevik',
+    'future': 'tulevik',
+    'imperfect': 'imperfekt',
+    'preterite': 'preteeritum',
+    'participle': 'kesksõna',
+    'infinitive': 'infinitiiv',
+    'gerund': 'gerundium',
+    'indicative': 'kindel kõneviis',
+    'subjunctive': 'konjunktiiv',
+    'conditional': 'tingiv kõneviis',
+    'imperative': 'käskiv kõneviis',
+    'comparative': 'keskvõrre',
+    'superlative': 'ülivõrre',
+    'diminutive': 'deminutiiv',
+    'nominative': 'nimetav',
+    'accusative': 'akusatiiv',
+    'genitive': 'omastav',
+    'dative': 'datiiv',
+    'definite': 'määratud',
+    'indefinite': 'määramata',
+    'active': 'aktiiv',
+    'passive': 'passiiv',
+    'alternative': 'alternatiivvorm',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Raamatute ja PDF-ide lugemine';
 }

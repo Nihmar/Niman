@@ -4746,4 +4746,135 @@ final class NorwegianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Indeksen kunne ikke bygges: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Slå opp';
+
+  @override
+  String get lookUpCopy => 'Kopier definisjonen';
+
+  @override
+  String get lookUpAnnotate => 'Annoter med definisjonen';
+
+  @override
+  String get lookUpLanguageTitle => 'Slå opp i';
+
+  @override
+  String get lookUpBack => 'Tilbake til forrige oppslag';
+
+  @override
+  String lookUpFromForm(String form) => 'Fra «$form»';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Fra «$form», $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags av «$lemma»';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Form av «$lemma»';
+
+  @override
+  String get lookUpForms => 'Former';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Skrives også «$spelling»';
+
+  @override
+  String get lookUpDidYouMean => 'Mente du';
+
+  @override
+  String get lookUpNearby => 'Oppslag i nærheten';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · ingen definisjon';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Ordboken for $language har ingen oppføring for dette, og heller ingen '
+      'form det kan avledes fra.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Det finnes ingen ordbok for $language på denne enheten.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Last ned $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'eller bytt språk';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Ingen ordbok for $language er tilgjengelig for nedlasting ennå.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Ordboken for $language kan ikke brukes.';
+
+  @override
+  String get lookUpOpenSettings => 'Åpne ordbøkene i Innstillinger';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'substantiv',
+    'name': 'egennavn',
+    'verb': 'verb',
+    'adj': 'adjektiv',
+    'adv': 'adverb',
+    'pron': 'pronomen',
+    'det': 'determinativ',
+    'prep': 'preposisjon',
+    'postp': 'postposisjon',
+    'conj': 'konjunksjon',
+    'intj': 'interjeksjon',
+    'num': 'tallord',
+    'article': 'artikkel',
+    'particle': 'partikkel',
+    'prefix': 'prefiks',
+    'suffix': 'suffiks',
+    'phrase': 'frase',
+    'proverb': 'ordtak',
+    'abbrev': 'forkortelse',
+    'contraction': 'sammentrekning',
+    'masculine': 'maskulinum',
+    'feminine': 'femininum',
+    'neuter': 'nøytrum',
+    'common': 'felleskjønn',
+    'singular': 'entall',
+    'plural': 'flertall',
+    'dual': 'dual',
+    'first-person': 'første person',
+    'second-person': 'andre person',
+    'third-person': 'tredje person',
+    'present': 'presens',
+    'past': 'fortid',
+    'future': 'futurum',
+    'imperfect': 'imperfektum',
+    'preterite': 'preteritum',
+    'participle': 'partisipp',
+    'infinitive': 'infinitiv',
+    'gerund': 'gerundium',
+    'indicative': 'indikativ',
+    'subjunctive': 'konjunktiv',
+    'conditional': 'kondisjonalis',
+    'imperative': 'imperativ',
+    'comparative': 'komparativ',
+    'superlative': 'superlativ',
+    'diminutive': 'diminutiv',
+    'nominative': 'nominativ',
+    'accusative': 'akkusativ',
+    'genitive': 'genitiv',
+    'dative': 'dativ',
+    'definite': 'bestemt',
+    'indefinite': 'ubestemt',
+    'active': 'aktiv',
+    'passive': 'passiv',
+    'alternative': 'alternativ form',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Lese bøker og PDF-er';
 }

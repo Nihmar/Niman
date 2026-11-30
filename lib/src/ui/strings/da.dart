@@ -4740,4 +4740,135 @@ final class DanishStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Indekset kunne ikke opbygges: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Slå op';
+
+  @override
+  String get lookUpCopy => 'Kopiér definitionen';
+
+  @override
+  String get lookUpAnnotate => 'Annotér med definitionen';
+
+  @override
+  String get lookUpLanguageTitle => 'Slå op i';
+
+  @override
+  String get lookUpBack => 'Tilbage til det forrige opslag';
+
+  @override
+  String lookUpFromForm(String form) => 'Fra »$form«';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Fra »$form«, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags af »$lemma«';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Form af »$lemma«';
+
+  @override
+  String get lookUpForms => 'Former';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Skrives også »$spelling«';
+
+  @override
+  String get lookUpDidYouMean => 'Mente du';
+
+  @override
+  String get lookUpNearby => 'Nærliggende opslag';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · ingen definition';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Ordbog: $language — ingen opslag på dette, og heller ingen form at '
+      'udlede det fra.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Der er ingen ordbog på denne enhed: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Download: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'eller skift sprog';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Ordbog: $language — kan endnu ikke downloades.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Ordbog: $language — kan ikke bruges.';
+
+  @override
+  String get lookUpOpenSettings => 'Åbn ordbøgerne i Indstillinger';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'substantiv',
+    'name': 'egennavn',
+    'verb': 'verbum',
+    'adj': 'adjektiv',
+    'adv': 'adverbium',
+    'pron': 'pronomen',
+    'det': 'determinativ',
+    'prep': 'præposition',
+    'postp': 'postposition',
+    'conj': 'konjunktion',
+    'intj': 'interjektion',
+    'num': 'numerale',
+    'article': 'artikel',
+    'particle': 'partikel',
+    'prefix': 'præfiks',
+    'suffix': 'suffiks',
+    'phrase': 'frase',
+    'proverb': 'ordsprog',
+    'abbrev': 'forkortelse',
+    'contraction': 'kontraktion',
+    'masculine': 'hankøn',
+    'feminine': 'hunkøn',
+    'neuter': 'intetkøn',
+    'common': 'fælleskøn',
+    'singular': 'ental',
+    'plural': 'flertal',
+    'dual': 'dual',
+    'first-person': 'første person',
+    'second-person': 'anden person',
+    'third-person': 'tredje person',
+    'present': 'nutid',
+    'past': 'datid',
+    'future': 'fremtid',
+    'imperfect': 'imperfektum',
+    'preterite': 'præteritum',
+    'participle': 'participium',
+    'infinitive': 'infinitiv',
+    'gerund': 'gerundium',
+    'indicative': 'indikativ',
+    'subjunctive': 'konjunktiv',
+    'conditional': 'konditionalis',
+    'imperative': 'imperativ',
+    'comparative': 'komparativ',
+    'superlative': 'superlativ',
+    'diminutive': 'diminutiv',
+    'nominative': 'nominativ',
+    'accusative': 'akkusativ',
+    'genitive': 'genitiv',
+    'dative': 'dativ',
+    'definite': 'bestemt',
+    'indefinite': 'ubestemt',
+    'active': 'aktiv',
+    'passive': 'passiv',
+    'alternative': 'alternativ form',
+  };
+
+  @override
+  String get shortcutReaderSection => "Læsning af bøger og PDF'er";
 }

@@ -4759,4 +4759,136 @@ final class IcelandicStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Ekki tókst að búa til vísinn: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Merking';
+
+  @override
+  String get lookUpCopy => 'Afrita skilgreininguna';
+
+  @override
+  String get lookUpAnnotate => 'Skrá athugasemd með skilgreiningunni';
+
+  @override
+  String get lookUpLanguageTitle => 'Fletta upp í';
+
+  @override
+  String get lookUpBack => 'Aftur í fyrri uppflettingu';
+
+  @override
+  String lookUpFromForm(String form) => 'Úr „$form“';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Úr „$form“, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags af „$lemma“';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Beygingarmynd af „$lemma“';
+
+  @override
+  String get lookUpForms => 'Beygingarmyndir';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Einnig ritað „$spelling“';
+
+  @override
+  String get lookUpDidYouMean => 'Áttirðu við';
+
+  @override
+  String get lookUpNearby => 'Nálægar færslur';
+
+  @override
+  String lookUpNoDefinition(String language) =>
+      '$language · engin skilgreining';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Í orðabókinni $language er engin færsla fyrir þetta og engin mynd sem '
+      'leiða má það af.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Engin orðabók fyrir $language er í þessu tæki.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Sækja $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'eða skipta um tungumál';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Orðabók fyrir $language er ekki enn tiltæk til niðurhals.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Ekki er hægt að nota orðabókina fyrir $language.';
+
+  @override
+  String get lookUpOpenSettings => 'Opna orðabækur í stillingum';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'nafnorð',
+    'name': 'sérnafn',
+    'verb': 'sagnorð',
+    'adj': 'lýsingarorð',
+    'adv': 'atviksorð',
+    'pron': 'fornafn',
+    'det': 'ákvæðisorð',
+    'prep': 'forsetning',
+    'postp': 'eftirsetning',
+    'conj': 'samtenging',
+    'intj': 'upphrópun',
+    'num': 'töluorð',
+    'article': 'greinir',
+    'particle': 'smáorð',
+    'prefix': 'forskeyti',
+    'suffix': 'viðskeyti',
+    'phrase': 'orðasamband',
+    'proverb': 'málsháttur',
+    'abbrev': 'skammstöfun',
+    'contraction': 'samdráttur',
+    'masculine': 'karlkyn',
+    'feminine': 'kvenkyn',
+    'neuter': 'hvorugkyn',
+    'common': 'samkyn',
+    'singular': 'eintala',
+    'plural': 'fleirtala',
+    'dual': 'tvítala',
+    'first-person': 'fyrsta persóna',
+    'second-person': 'önnur persóna',
+    'third-person': 'þriðja persóna',
+    'present': 'nútíð',
+    'past': 'þátíð',
+    'future': 'framtíð',
+    'imperfect': 'ófullkomin þátíð',
+    'preterite': 'einföld þátíð',
+    'participle': 'lýsingarháttur',
+    'infinitive': 'nafnháttur',
+    'gerund': 'gerúndíum',
+    'indicative': 'framsöguháttur',
+    'subjunctive': 'viðtengingarháttur',
+    'conditional': 'skilyrðisháttur',
+    'imperative': 'boðháttur',
+    'comparative': 'miðstig',
+    'superlative': 'efsta stig',
+    'diminutive': 'smækkunarmynd',
+    'nominative': 'nefnifall',
+    'accusative': 'þolfall',
+    'genitive': 'eignarfall',
+    'dative': 'þágufall',
+    'definite': 'ákveðinn',
+    'indefinite': 'óákveðinn',
+    'active': 'germynd',
+    'passive': 'þolmynd',
+    'alternative': 'afbrigði',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Lestur bóka og PDF-skjala';
 }

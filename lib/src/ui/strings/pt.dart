@@ -4795,4 +4795,135 @@ final class PortugueseStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Não foi possível criar o índice: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Significado';
+
+  @override
+  String get lookUpCopy => 'Copiar a definição';
+
+  @override
+  String get lookUpAnnotate => 'Anotar com a definição';
+
+  @override
+  String get lookUpLanguageTitle => 'Pesquisar em';
+
+  @override
+  String get lookUpBack => 'Voltar à pesquisa anterior';
+
+  @override
+  String lookUpFromForm(String form) => 'De «$form»';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'De «$form», $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags de «$lemma»';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Forma de «$lemma»';
+
+  @override
+  String get lookUpForms => 'Formas';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Também escrito «$spelling»';
+
+  @override
+  String get lookUpDidYouMean => 'Quis dizer';
+
+  @override
+  String get lookUpNearby => 'Entradas próximas';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · sem definição';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'O dicionário de $language não tem entrada para isto, nem uma forma da '
+      'qual derivá-lo.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Não há dicionário de $language neste dispositivo.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Baixar $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'ou alterar o idioma';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Ainda não há dicionário de $language disponível para baixar.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'O dicionário de $language não pode ser usado.';
+
+  @override
+  String get lookUpOpenSettings => 'Abrir os dicionários nas Configurações';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'substantivo',
+    'name': 'nome próprio',
+    'verb': 'verbo',
+    'adj': 'adjetivo',
+    'adv': 'advérbio',
+    'pron': 'pronome',
+    'det': 'determinante',
+    'prep': 'preposição',
+    'postp': 'posposição',
+    'conj': 'conjunção',
+    'intj': 'interjeição',
+    'num': 'numeral',
+    'article': 'artigo',
+    'particle': 'partícula',
+    'prefix': 'prefixo',
+    'suffix': 'sufixo',
+    'phrase': 'locução',
+    'proverb': 'provérbio',
+    'abbrev': 'abreviatura',
+    'contraction': 'contração',
+    'masculine': 'masculino',
+    'feminine': 'feminino',
+    'neuter': 'neutro',
+    'common': 'género comum',
+    'singular': 'singular',
+    'plural': 'plural',
+    'dual': 'dual',
+    'first-person': 'primeira pessoa',
+    'second-person': 'segunda pessoa',
+    'third-person': 'terceira pessoa',
+    'present': 'presente',
+    'past': 'passado',
+    'future': 'futuro',
+    'imperfect': 'imperfeito',
+    'preterite': 'pretérito',
+    'participle': 'particípio',
+    'infinitive': 'infinitivo',
+    'gerund': 'gerúndio',
+    'indicative': 'indicativo',
+    'subjunctive': 'conjuntivo',
+    'conditional': 'condicional',
+    'imperative': 'imperativo',
+    'comparative': 'comparativo',
+    'superlative': 'superlativo',
+    'diminutive': 'diminutivo',
+    'nominative': 'nominativo',
+    'accusative': 'acusativo',
+    'genitive': 'genitivo',
+    'dative': 'dativo',
+    'definite': 'definido',
+    'indefinite': 'indefinido',
+    'active': 'ativo',
+    'passive': 'passivo',
+    'alternative': 'forma alternativa',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Leitura de livros e PDFs';
 }

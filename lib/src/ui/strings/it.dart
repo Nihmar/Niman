@@ -4802,4 +4802,136 @@ final class ItalianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       "Impossibile creare l'indice: $reason";
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Significato';
+
+  @override
+  String get lookUpCopy => 'Copia la definizione';
+
+  @override
+  String get lookUpAnnotate => 'Annota con la definizione';
+
+  @override
+  String get lookUpLanguageTitle => 'Cerca in';
+
+  @override
+  String get lookUpBack => 'Torna alla ricerca precedente';
+
+  @override
+  String lookUpFromForm(String form) => 'Da «$form»';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Da «$form», $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags di «$lemma»';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Forma di «$lemma»';
+
+  @override
+  String get lookUpForms => 'Forme';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Si scrive anche «$spelling»';
+
+  @override
+  String get lookUpDidYouMean => 'Cercavi';
+
+  @override
+  String get lookUpNearby => 'Voci vicine';
+
+  @override
+  String lookUpNoDefinition(String language) =>
+      '$language · nessuna definizione';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Dizionario $language: nessuna voce per questo termine, né una forma da '
+      'cui derivarlo.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      "Su questo dispositivo non c'è il dizionario $language.";
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Scarica $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'oppure cambia lingua';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Il dizionario $language non è ancora disponibile per il download.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Il dizionario $language non può essere usato.';
+
+  @override
+  String get lookUpOpenSettings => 'Apri i dizionari nelle Impostazioni';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'sostantivo',
+    'name': 'nome proprio',
+    'verb': 'verbo',
+    'adj': 'aggettivo',
+    'adv': 'avverbio',
+    'pron': 'pronome',
+    'det': 'determinante',
+    'prep': 'preposizione',
+    'postp': 'postposizione',
+    'conj': 'congiunzione',
+    'intj': 'interiezione',
+    'num': 'numerale',
+    'article': 'articolo',
+    'particle': 'particella',
+    'prefix': 'prefisso',
+    'suffix': 'suffisso',
+    'phrase': 'locuzione',
+    'proverb': 'proverbio',
+    'abbrev': 'abbreviazione',
+    'contraction': 'contrazione',
+    'masculine': 'maschile',
+    'feminine': 'femminile',
+    'neuter': 'neutro',
+    'common': 'genere comune',
+    'singular': 'singolare',
+    'plural': 'plurale',
+    'dual': 'duale',
+    'first-person': 'prima persona',
+    'second-person': 'seconda persona',
+    'third-person': 'terza persona',
+    'present': 'presente',
+    'past': 'passato',
+    'future': 'futuro',
+    'imperfect': 'imperfetto',
+    'preterite': 'passato remoto',
+    'participle': 'participio',
+    'infinitive': 'infinito',
+    'gerund': 'gerundio',
+    'indicative': 'indicativo',
+    'subjunctive': 'congiuntivo',
+    'conditional': 'condizionale',
+    'imperative': 'imperativo',
+    'comparative': 'comparativo',
+    'superlative': 'superlativo',
+    'diminutive': 'diminutivo',
+    'nominative': 'nominativo',
+    'accusative': 'accusativo',
+    'genitive': 'genitivo',
+    'dative': 'dativo',
+    'definite': 'determinativo',
+    'indefinite': 'indeterminativo',
+    'active': 'attivo',
+    'passive': 'passivo',
+    'alternative': 'forma alternativa',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Lettura di libri e PDF';
 }

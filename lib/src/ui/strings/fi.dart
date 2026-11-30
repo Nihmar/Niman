@@ -4799,4 +4799,136 @@ final class FinnishStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Hakemiston rakentaminen epäonnistui: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Hae merkitys';
+
+  @override
+  String get lookUpCopy => 'Kopioi määritelmä';
+
+  @override
+  String get lookUpAnnotate => 'Merkitse kohta määritelmällä';
+
+  @override
+  String get lookUpLanguageTitle => 'Hae kielellä';
+
+  @override
+  String get lookUpBack => 'Takaisin edelliseen hakuun';
+
+  @override
+  String lookUpFromForm(String form) => 'Muodosta ”$form”';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      'Muodosta ”$form”, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => 'Sanan ”$lemma” $tags';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Sanan ”$lemma” muoto';
+
+  @override
+  String get lookUpForms => 'Muodot';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Kirjoitetaan myös ”$spelling”';
+
+  @override
+  String get lookUpDidYouMean => 'Tarkoititko';
+
+  @override
+  String get lookUpNearby => 'Läheiset hakusanat';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · ei määritelmää';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Sanakirjassa ($language) ei ole tälle hakusanaa eikä muotoa, josta se '
+      'voitaisiin johtaa.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Laitteella ei ole $language-sanakirjaa.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Lataa $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'tai vaihda kieli';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      '$language-sanakirjaa ei ole vielä ladattavissa.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      '$language-sanakirjaa ei voi käyttää.';
+
+  @override
+  String get lookUpOpenSettings => 'Avaa sanakirjat asetuksissa';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'substantiivi',
+    'name': 'erisnimi',
+    'verb': 'verbi',
+    'adj': 'adjektiivi',
+    'adv': 'adverbi',
+    'pron': 'pronomini',
+    'det': 'determinantti',
+    'prep': 'prepositio',
+    'postp': 'postpositio',
+    'conj': 'konjunktio',
+    'intj': 'interjektio',
+    'num': 'numeraali',
+    'article': 'artikkeli',
+    'particle': 'partikkeli',
+    'prefix': 'etuliite',
+    'suffix': 'jälkiliite',
+    'phrase': 'fraasi',
+    'proverb': 'sananlasku',
+    'abbrev': 'lyhenne',
+    'contraction': 'supistuma',
+    'masculine': 'maskuliini',
+    'feminine': 'feminiini',
+    'neuter': 'neutri',
+    'common': 'yhteissukuinen',
+    'singular': 'yksikkö',
+    'plural': 'monikko',
+    'dual': 'duaali',
+    'first-person': '1. persoona',
+    'second-person': '2. persoona',
+    'third-person': '3. persoona',
+    'present': 'preesens',
+    'past': 'mennyt aika',
+    'future': 'futuuri',
+    'imperfect': 'imperfekti',
+    'preterite': 'preteriti',
+    'participle': 'partisiippi',
+    'infinitive': 'infinitiivi',
+    'gerund': 'gerundi',
+    'indicative': 'indikatiivi',
+    'subjunctive': 'konjunktiivi',
+    'conditional': 'konditionaali',
+    'imperative': 'imperatiivi',
+    'comparative': 'komparatiivi',
+    'superlative': 'superlatiivi',
+    'diminutive': 'deminutiivi',
+    'nominative': 'nominatiivi',
+    'accusative': 'akkusatiivi',
+    'genitive': 'genetiivi',
+    'dative': 'datiivi',
+    'definite': 'määräinen',
+    'indefinite': 'epämääräinen',
+    'active': 'aktiivi',
+    'passive': 'passiivi',
+    'alternative': 'vaihtoehtoinen muoto',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Kirjojen ja PDF-tiedostojen lukeminen';
 }

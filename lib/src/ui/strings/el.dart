@@ -4920,4 +4920,135 @@ final class GreekStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Δεν ήταν δυνατή η δημιουργία του ευρετηρίου: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Σημασία';
+
+  @override
+  String get lookUpCopy => 'Αντιγραφή του ορισμού';
+
+  @override
+  String get lookUpAnnotate => 'Σχολιασμός με τον ορισμό';
+
+  @override
+  String get lookUpLanguageTitle => 'Αναζήτηση σε';
+
+  @override
+  String get lookUpBack => 'Πίσω στην προηγούμενη αναζήτηση';
+
+  @override
+  String lookUpFromForm(String form) => 'Από «$form»';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Από «$form», $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags του «$lemma»';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Τύπος του «$lemma»';
+
+  @override
+  String get lookUpForms => 'Τύποι';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Γράφεται και «$spelling»';
+
+  @override
+  String get lookUpDidYouMean => 'Εννοούσατε';
+
+  @override
+  String get lookUpNearby => 'Κοντινά λήμματα';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · χωρίς ορισμό';
+
+  @override
+  String lookUpNotFound(String language) =>
+      "Λεξικό: $language — δεν υπάρχει λήμμα γι' αυτό, ούτε τύπος από τον "
+      'οποίο να προκύπτει.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Δεν υπάρχει λεξικό σε αυτήν τη συσκευή: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Λήψη: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'ή αλλαγή γλώσσας';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Λεξικό: $language — δεν είναι ακόμη διαθέσιμο για λήψη.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Λεξικό: $language — δεν μπορεί να χρησιμοποιηθεί.';
+
+  @override
+  String get lookUpOpenSettings => 'Άνοιγμα των λεξικών στις Ρυθμίσεις';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'ουσιαστικό',
+    'name': 'κύριο όνομα',
+    'verb': 'ρήμα',
+    'adj': 'επίθετο',
+    'adv': 'επίρρημα',
+    'pron': 'αντωνυμία',
+    'det': 'προσδιοριστικό',
+    'prep': 'πρόθεση',
+    'postp': 'μεταθετική πρόθεση',
+    'conj': 'σύνδεσμος',
+    'intj': 'επιφώνημα',
+    'num': 'αριθμητικό',
+    'article': 'άρθρο',
+    'particle': 'μόριο',
+    'prefix': 'πρόθημα',
+    'suffix': 'επίθημα',
+    'phrase': 'φράση',
+    'proverb': 'παροιμία',
+    'abbrev': 'συντομογραφία',
+    'contraction': 'συναίρεση',
+    'masculine': 'αρσενικό',
+    'feminine': 'θηλυκό',
+    'neuter': 'ουδέτερο',
+    'common': 'κοινό γένος',
+    'singular': 'ενικός',
+    'plural': 'πληθυντικός',
+    'dual': 'δυϊκός',
+    'first-person': 'πρώτο πρόσωπο',
+    'second-person': 'δεύτερο πρόσωπο',
+    'third-person': 'τρίτο πρόσωπο',
+    'present': 'ενεστώτας',
+    'past': 'παρελθόν',
+    'future': 'μέλλοντας',
+    'imperfect': 'παρατατικός',
+    'preterite': 'αόριστος',
+    'participle': 'μετοχή',
+    'infinitive': 'απαρέμφατο',
+    'gerund': 'γερούνδιο',
+    'indicative': 'οριστική',
+    'subjunctive': 'υποτακτική',
+    'conditional': 'υποθετική',
+    'imperative': 'προστακτική',
+    'comparative': 'συγκριτικός',
+    'superlative': 'υπερθετικός',
+    'diminutive': 'υποκοριστικό',
+    'nominative': 'ονομαστική',
+    'accusative': 'αιτιατική',
+    'genitive': 'γενική',
+    'dative': 'δοτική',
+    'definite': 'ορισμένος',
+    'indefinite': 'αόριστος',
+    'active': 'ενεργητική',
+    'passive': 'παθητική',
+    'alternative': 'εναλλακτικός τύπος',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Ανάγνωση βιβλίων και PDF';
 }

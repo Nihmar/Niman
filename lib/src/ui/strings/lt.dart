@@ -4830,4 +4830,135 @@ final class LithuanianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Nepavyko sukurti indekso: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Ieškoti žodyne';
+
+  @override
+  String get lookUpCopy => 'Kopijuoti apibrėžimą';
+
+  @override
+  String get lookUpAnnotate => 'Anotuoti apibrėžimu';
+
+  @override
+  String get lookUpLanguageTitle => 'Paieškos kalba';
+
+  @override
+  String get lookUpBack => 'Atgal į ankstesnę paiešką';
+
+  @override
+  String lookUpFromForm(String form) => 'Iš „$form“';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Iš „$form“, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => 'Žodžio „$lemma“ $tags';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Žodžio „$lemma“ forma';
+
+  @override
+  String get lookUpForms => 'Formos';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Taip pat rašoma „$spelling“';
+
+  @override
+  String get lookUpDidYouMean => 'Ar turėjote omenyje';
+
+  @override
+  String get lookUpNearby => 'Artimi įrašai';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · apibrėžimo nėra';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Žodynas $language: tokio įrašo nėra ir nėra formos, iš kurios jį būtų '
+      'galima išvesti.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Šiame įrenginyje nėra žodyno $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Atsisiųsti $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'arba pakeisti kalbą';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Žodyno $language atsisiųsti dar negalima.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Žodyno $language naudoti negalima.';
+
+  @override
+  String get lookUpOpenSettings => 'Atidaryti žodynus nustatymuose';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'daiktavardis',
+    'name': 'tikrinis daiktavardis',
+    'verb': 'veiksmažodis',
+    'adj': 'būdvardis',
+    'adv': 'prieveiksmis',
+    'pron': 'įvardis',
+    'det': 'determinantas',
+    'prep': 'prielinksnis',
+    'postp': 'poliniksnis',
+    'conj': 'jungtukas',
+    'intj': 'jaustukas',
+    'num': 'skaitvardis',
+    'article': 'artikelis',
+    'particle': 'dalelytė',
+    'prefix': 'priešdėlis',
+    'suffix': 'priesaga',
+    'phrase': 'frazė',
+    'proverb': 'patarlė',
+    'abbrev': 'santrumpa',
+    'contraction': 'sutrauka',
+    'masculine': 'vyriškoji giminė',
+    'feminine': 'moteriškoji giminė',
+    'neuter': 'bevardė giminė',
+    'common': 'bendroji giminė',
+    'singular': 'vienaskaita',
+    'plural': 'daugiskaita',
+    'dual': 'dviskaita',
+    'first-person': 'pirmasis asmuo',
+    'second-person': 'antrasis asmuo',
+    'third-person': 'trečiasis asmuo',
+    'present': 'esamasis laikas',
+    'past': 'būtasis laikas',
+    'future': 'būsimasis laikas',
+    'imperfect': 'imperfektas',
+    'preterite': 'būtasis kartinis laikas',
+    'participle': 'dalyvis',
+    'infinitive': 'bendratis',
+    'gerund': 'gerundijus',
+    'indicative': 'tiesioginė nuosaka',
+    'subjunctive': 'konjunktyvas',
+    'conditional': 'tariamoji nuosaka',
+    'imperative': 'liepiamoji nuosaka',
+    'comparative': 'aukštesnysis laipsnis',
+    'superlative': 'aukščiausiasis laipsnis',
+    'diminutive': 'mažybinė forma',
+    'nominative': 'vardininkas',
+    'accusative': 'galininkas',
+    'genitive': 'kilmininkas',
+    'dative': 'naudininkas',
+    'definite': 'apibrėžtoji forma',
+    'indefinite': 'neapibrėžtoji forma',
+    'active': 'aktyvas',
+    'passive': 'pasyvas',
+    'alternative': 'alternatyvi forma',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Knygų ir PDF skaitymas';
 }

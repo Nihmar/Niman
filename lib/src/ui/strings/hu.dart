@@ -4785,4 +4785,136 @@ final class HungarianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Az indexet nem sikerült felépíteni: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Jelentés';
+
+  @override
+  String get lookUpCopy => 'Definíció másolása';
+
+  @override
+  String get lookUpAnnotate => 'Jegyzet a definícióval';
+
+  @override
+  String get lookUpLanguageTitle => 'Keresés ebben:';
+
+  @override
+  String get lookUpBack => 'Vissza az előző kereséshez';
+
+  @override
+  String lookUpFromForm(String form) => 'Ebből: „$form”';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      'Ebből: „$form”, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '„$lemma” alakja: $tags';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => '„$lemma” egy alakja';
+
+  @override
+  String get lookUpForms => 'Alakok';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Írják így is: „$spelling”';
+
+  @override
+  String get lookUpDidYouMean => 'Erre gondoltál';
+
+  @override
+  String get lookUpNearby => 'Közeli szócikkek';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · nincs definíció';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'A(z) $language szótárban nincs szócikk ehhez, és olyan alak sincs, '
+      'amelyből levezethető lenne.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Ezen az eszközön nincs $language szótár.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      '$language letöltése · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'vagy másik nyelv választása';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Még nem tölthető le $language szótár.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'A(z) $language szótár nem használható.';
+
+  @override
+  String get lookUpOpenSettings => 'Szótárak megnyitása a beállításokban';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'főnév',
+    'name': 'tulajdonnév',
+    'verb': 'ige',
+    'adj': 'melléknév',
+    'adv': 'határozószó',
+    'pron': 'névmás',
+    'det': 'determináns',
+    'prep': 'elöljárószó',
+    'postp': 'névutó',
+    'conj': 'kötőszó',
+    'intj': 'indulatszó',
+    'num': 'számnév',
+    'article': 'névelő',
+    'particle': 'partikula',
+    'prefix': 'előtag',
+    'suffix': 'toldalék',
+    'phrase': 'kifejezés',
+    'proverb': 'közmondás',
+    'abbrev': 'rövidítés',
+    'contraction': 'összevonás',
+    'masculine': 'hímnem',
+    'feminine': 'nőnem',
+    'neuter': 'semleges nem',
+    'common': 'közös nem',
+    'singular': 'egyes szám',
+    'plural': 'többes szám',
+    'dual': 'kettes szám',
+    'first-person': 'első személy',
+    'second-person': 'második személy',
+    'third-person': 'harmadik személy',
+    'present': 'jelen idő',
+    'past': 'múlt idő',
+    'future': 'jövő idő',
+    'imperfect': 'imperfektum',
+    'preterite': 'preteritum',
+    'participle': 'igenév',
+    'infinitive': 'főnévi igenév',
+    'gerund': 'határozói igenév',
+    'indicative': 'kijelentő mód',
+    'subjunctive': 'kötőmód',
+    'conditional': 'feltételes mód',
+    'imperative': 'felszólító mód',
+    'comparative': 'középfok',
+    'superlative': 'felsőfok',
+    'diminutive': 'kicsinyítő alak',
+    'nominative': 'alanyeset',
+    'accusative': 'tárgyeset',
+    'genitive': 'birtokos eset',
+    'dative': 'részes eset',
+    'definite': 'határozott',
+    'indefinite': 'határozatlan',
+    'active': 'cselekvő',
+    'passive': 'szenvedő',
+    'alternative': 'alternatív alak',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Könyvek és PDF-ek olvasása';
 }

@@ -4803,4 +4803,135 @@ final class AlbanianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Indeksi nuk u ndërtua dot: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Kuptimi';
+
+  @override
+  String get lookUpCopy => 'Kopjo përkufizimin';
+
+  @override
+  String get lookUpAnnotate => 'Shënoje me përkufizimin';
+
+  @override
+  String get lookUpLanguageTitle => 'Kërko në';
+
+  @override
+  String get lookUpBack => 'Mbrapa te kërkimi i mëparshëm';
+
+  @override
+  String lookUpFromForm(String form) => 'Nga «$form»';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Nga «$form», $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => 'Formë e «$lemma» ($tags)';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Formë e «$lemma»';
+
+  @override
+  String get lookUpForms => 'Format';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Shkruhet edhe «$spelling»';
+
+  @override
+  String get lookUpDidYouMean => 'Mos e keni fjalën për';
+
+  @override
+  String get lookUpNearby => 'Hyrje të afërta';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · pa përkufizim';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Fjalori: $language — nuk ka hyrje për këtë, as formë nga e cila të '
+      'rrjedhë.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Në këtë pajisje nuk ka fjalor: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Shkarko $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'ose ndrysho gjuhën';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Fjalori: $language — ende nuk ofrohet për shkarkim.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Fjalori: $language — nuk mund të përdoret.';
+
+  @override
+  String get lookUpOpenSettings => 'Hap fjalorët te Cilësimet';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'emër',
+    'name': 'emër i përveçëm',
+    'verb': 'folje',
+    'adj': 'mbiemër',
+    'adv': 'ndajfolje',
+    'pron': 'përemër',
+    'det': 'përcaktues',
+    'prep': 'parafjalë',
+    'postp': 'pasfjalë',
+    'conj': 'lidhëz',
+    'intj': 'pasthirrmë',
+    'num': 'numëror',
+    'article': 'nyje',
+    'particle': 'pjesëz',
+    'prefix': 'parashtesë',
+    'suffix': 'prapashtesë',
+    'phrase': 'frazë',
+    'proverb': 'proverb',
+    'abbrev': 'shkurtesë',
+    'contraction': 'tkurrje',
+    'masculine': 'mashkullore',
+    'feminine': 'femërore',
+    'neuter': 'asnjanëse',
+    'common': 'gjini e përbashkët',
+    'singular': 'njëjës',
+    'plural': 'shumës',
+    'dual': 'dual',
+    'first-person': 'vetë e parë',
+    'second-person': 'vetë e dytë',
+    'third-person': 'vetë e tretë',
+    'present': 'e tashme',
+    'past': 'e shkuar',
+    'future': 'e ardhme',
+    'imperfect': 'e pakryer',
+    'preterite': 'e kryer e thjeshtë',
+    'participle': 'pjesore',
+    'infinitive': 'paskajore',
+    'gerund': 'përcjellore',
+    'indicative': 'dëftore',
+    'subjunctive': 'lidhore',
+    'conditional': 'kushtore',
+    'imperative': 'urdhërore',
+    'comparative': 'krahasore',
+    'superlative': 'sipërore',
+    'diminutive': 'zvogëluese',
+    'nominative': 'emërore',
+    'accusative': 'kallëzore',
+    'genitive': 'gjinore',
+    'dative': 'dhanore',
+    'definite': 'e shquar',
+    'indefinite': 'e pashquar',
+    'active': 'veprore',
+    'passive': 'pësore',
+    'alternative': 'formë alternative',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Leximi i librave dhe PDF-ve';
 }

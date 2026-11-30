@@ -4904,4 +4904,136 @@ final class FrenchStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       "Impossible de créer l'index : $reason";
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Définition';
+
+  @override
+  String get lookUpCopy => 'Copier la définition';
+
+  @override
+  String get lookUpAnnotate => 'Annoter avec la définition';
+
+  @override
+  String get lookUpLanguageTitle => 'Rechercher dans';
+
+  @override
+  String get lookUpBack => 'Retour à la recherche précédente';
+
+  @override
+  String lookUpFromForm(String form) => 'Depuis « $form »';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      'Depuis « $form », $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags de « $lemma »';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Forme de « $lemma »';
+
+  @override
+  String get lookUpForms => 'Formes';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Écrit aussi « $spelling »';
+
+  @override
+  String get lookUpDidYouMean => 'Vouliez-vous dire';
+
+  @override
+  String get lookUpNearby => 'Entrées voisines';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · aucune définition';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Le dictionnaire $language ne contient ni entrée pour ce mot, ni forme '
+      'dont il dériverait.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      "Aucun dictionnaire $language n'est installé sur cet appareil.";
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Télécharger $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'ou changer de langue';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      "Aucun dictionnaire $language n'est encore disponible au téléchargement.";
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Le dictionnaire $language est inutilisable.';
+
+  @override
+  String get lookUpOpenSettings => 'Ouvrir les dictionnaires dans les réglages';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'nom',
+    'name': 'nom propre',
+    'verb': 'verbe',
+    'adj': 'adjectif',
+    'adv': 'adverbe',
+    'pron': 'pronom',
+    'det': 'déterminant',
+    'prep': 'préposition',
+    'postp': 'postposition',
+    'conj': 'conjonction',
+    'intj': 'interjection',
+    'num': 'numéral',
+    'article': 'article',
+    'particle': 'particule',
+    'prefix': 'préfixe',
+    'suffix': 'suffixe',
+    'phrase': 'locution',
+    'proverb': 'proverbe',
+    'abbrev': 'abréviation',
+    'contraction': 'contraction',
+    'masculine': 'masculin',
+    'feminine': 'féminin',
+    'neuter': 'neutre',
+    'common': 'genre commun',
+    'singular': 'singulier',
+    'plural': 'pluriel',
+    'dual': 'duel',
+    'first-person': 'première personne',
+    'second-person': 'deuxième personne',
+    'third-person': 'troisième personne',
+    'present': 'présent',
+    'past': 'passé',
+    'future': 'futur',
+    'imperfect': 'imparfait',
+    'preterite': 'passé simple',
+    'participle': 'participe',
+    'infinitive': 'infinitif',
+    'gerund': 'gérondif',
+    'indicative': 'indicatif',
+    'subjunctive': 'subjonctif',
+    'conditional': 'conditionnel',
+    'imperative': 'impératif',
+    'comparative': 'comparatif',
+    'superlative': 'superlatif',
+    'diminutive': 'diminutif',
+    'nominative': 'nominatif',
+    'accusative': 'accusatif',
+    'genitive': 'génitif',
+    'dative': 'datif',
+    'definite': 'défini',
+    'indefinite': 'indéfini',
+    'active': 'actif',
+    'passive': 'passif',
+    'alternative': 'forme alternative',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Lecture de livres et de PDF';
 }

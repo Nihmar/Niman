@@ -4797,4 +4797,136 @@ final class BosnianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Indeks nije bilo moguće izraditi: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Značenje';
+
+  @override
+  String get lookUpCopy => 'Kopiraj definiciju';
+
+  @override
+  String get lookUpAnnotate => 'Dodaj definiciju kao bilješku';
+
+  @override
+  String get lookUpLanguageTitle => 'Traži u';
+
+  @override
+  String get lookUpBack => 'Nazad na prethodno traženje';
+
+  @override
+  String lookUpFromForm(String form) => 'Iz oblika „$form“';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      'Iz oblika „$form“, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags od „$lemma“';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Oblik riječi „$lemma“';
+
+  @override
+  String get lookUpForms => 'Oblici';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Piše se i „$spelling“';
+
+  @override
+  String get lookUpDidYouMean => 'Možda misliš na';
+
+  @override
+  String get lookUpNearby => 'Obližnje riječi';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · nema definicije';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Rječnik: $language — nema odrednice za ovo, ni oblika iz kojeg bi se '
+      'izveo.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Na ovom uređaju nema rječnika: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Preuzmi: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'ili promijeni jezik';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Rječnik: $language — još nije dostupan za preuzimanje.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Rječnik: $language — ne može se koristiti.';
+
+  @override
+  String get lookUpOpenSettings => 'Otvori rječnike u postavkama';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'imenica',
+    'name': 'vlastita imenica',
+    'verb': 'glagol',
+    'adj': 'pridjev',
+    'adv': 'prilog',
+    'pron': 'zamjenica',
+    'det': 'determinativ',
+    'prep': 'prijedlog',
+    'postp': 'postpozicija',
+    'conj': 'veznik',
+    'intj': 'uzvik',
+    'num': 'broj',
+    'article': 'član',
+    'particle': 'čestica',
+    'prefix': 'prefiks',
+    'suffix': 'sufiks',
+    'phrase': 'fraza',
+    'proverb': 'poslovica',
+    'abbrev': 'skraćenica',
+    'contraction': 'kontrakcija',
+    'masculine': 'muški rod',
+    'feminine': 'ženski rod',
+    'neuter': 'srednji rod',
+    'common': 'zajednički rod',
+    'singular': 'jednina',
+    'plural': 'množina',
+    'dual': 'dvojina',
+    'first-person': 'prvo lice',
+    'second-person': 'drugo lice',
+    'third-person': 'treće lice',
+    'present': 'prezent',
+    'past': 'prošlo vrijeme',
+    'future': 'buduće vrijeme',
+    'imperfect': 'imperfekt',
+    'preterite': 'preterit',
+    'participle': 'particip',
+    'infinitive': 'infinitiv',
+    'gerund': 'gerund',
+    'indicative': 'indikativ',
+    'subjunctive': 'konjunktiv',
+    'conditional': 'kondicional',
+    'imperative': 'imperativ',
+    'comparative': 'komparativ',
+    'superlative': 'superlativ',
+    'diminutive': 'deminutiv',
+    'nominative': 'nominativ',
+    'accusative': 'akuzativ',
+    'genitive': 'genitiv',
+    'dative': 'dativ',
+    'definite': 'određeni',
+    'indefinite': 'neodređeni',
+    'active': 'aktiv',
+    'passive': 'pasiv',
+    'alternative': 'alternativni oblik',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Čitanje knjiga i PDF-ova';
 }

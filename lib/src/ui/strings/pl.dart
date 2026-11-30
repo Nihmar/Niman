@@ -4836,4 +4836,137 @@ final class PolishStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Nie udało się utworzyć indeksu: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Znaczenie';
+
+  @override
+  String get lookUpCopy => 'Kopiuj definicję';
+
+  @override
+  String get lookUpAnnotate => 'Dodaj adnotację z definicją';
+
+  @override
+  String get lookUpLanguageTitle => 'Szukaj w języku';
+
+  @override
+  String get lookUpBack => 'Wróć do poprzedniego wyszukiwania';
+
+  @override
+  String lookUpFromForm(String form) => 'Z formy „$form”';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      'Z formy „$form”, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags wyrazu „$lemma”';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Forma wyrazu „$lemma”';
+
+  @override
+  String get lookUpForms => 'Formy';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) =>
+      'Zapisywane też jako „$spelling”';
+
+  @override
+  String get lookUpDidYouMean => 'Czy chodziło o';
+
+  @override
+  String get lookUpNearby => 'Pobliskie hasła';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · brak definicji';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Słownik: $language — brak hasła dla tego wyrazu ani formy, od której '
+      'można by go wyprowadzić.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Na tym urządzeniu nie ma słownika: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Pobierz $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'lub zmień język';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Słownik: $language nie jest jeszcze dostępny do pobrania.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Nie można użyć słownika: $language.';
+
+  @override
+  String get lookUpOpenSettings => 'Otwórz słowniki w Ustawieniach';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'rzeczownik',
+    'name': 'nazwa własna',
+    'verb': 'czasownik',
+    'adj': 'przymiotnik',
+    'adv': 'przysłówek',
+    'pron': 'zaimek',
+    'det': 'określnik',
+    'prep': 'przyimek',
+    'postp': 'postpozycja',
+    'conj': 'spójnik',
+    'intj': 'wykrzyknik',
+    'num': 'liczebnik',
+    'article': 'rodzajnik',
+    'particle': 'partykuła',
+    'prefix': 'przedrostek',
+    'suffix': 'przyrostek',
+    'phrase': 'fraza',
+    'proverb': 'przysłowie',
+    'abbrev': 'skrót',
+    'contraction': 'forma ściągnięta',
+    'masculine': 'rodzaj męski',
+    'feminine': 'rodzaj żeński',
+    'neuter': 'rodzaj nijaki',
+    'common': 'rodzaj wspólny',
+    'singular': 'liczba pojedyncza',
+    'plural': 'liczba mnoga',
+    'dual': 'liczba podwójna',
+    'first-person': 'pierwsza osoba',
+    'second-person': 'druga osoba',
+    'third-person': 'trzecia osoba',
+    'present': 'czas teraźniejszy',
+    'past': 'czas przeszły',
+    'future': 'czas przyszły',
+    'imperfect': 'imperfekt',
+    'preterite': 'preteryt',
+    'participle': 'imiesłów',
+    'infinitive': 'bezokolicznik',
+    'gerund': 'gerundium',
+    'indicative': 'tryb oznajmujący',
+    'subjunctive': 'koniunktiw',
+    'conditional': 'tryb warunkowy',
+    'imperative': 'tryb rozkazujący',
+    'comparative': 'stopień wyższy',
+    'superlative': 'stopień najwyższy',
+    'diminutive': 'zdrobnienie',
+    'nominative': 'mianownik',
+    'accusative': 'biernik',
+    'genitive': 'dopełniacz',
+    'dative': 'celownik',
+    'definite': 'określony',
+    'indefinite': 'nieokreślony',
+    'active': 'strona czynna',
+    'passive': 'strona bierna',
+    'alternative': 'forma alternatywna',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Czytanie książek i plików PDF';
 }

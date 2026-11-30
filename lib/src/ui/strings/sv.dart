@@ -4783,4 +4783,135 @@ final class SwedishStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Det gick inte att bygga indexet: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Slå upp';
+
+  @override
+  String get lookUpCopy => 'Kopiera definitionen';
+
+  @override
+  String get lookUpAnnotate => 'Anteckna med definitionen';
+
+  @override
+  String get lookUpLanguageTitle => 'Slå upp i';
+
+  @override
+  String get lookUpBack => 'Tillbaka till föregående uppslag';
+
+  @override
+  String lookUpFromForm(String form) => 'Från ”$form”';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'Från ”$form”, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags av ”$lemma”';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Form av ”$lemma”';
+
+  @override
+  String get lookUpForms => 'Former';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Skrivs även ”$spelling”';
+
+  @override
+  String get lookUpDidYouMean => 'Menade du';
+
+  @override
+  String get lookUpNearby => 'Närliggande ord';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · ingen definition';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Ordbok för $language: ingen post för detta, och ingen form att härleda '
+      'det från.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Det finns ingen ordbok för $language på den här enheten.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Ladda ner $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'eller byt språk';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Ingen ordbok för $language finns ännu att ladda ner.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Ordboken för $language kan inte användas.';
+
+  @override
+  String get lookUpOpenSettings => 'Öppna ordböckerna i Inställningar';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'substantiv',
+    'name': 'egennamn',
+    'verb': 'verb',
+    'adj': 'adjektiv',
+    'adv': 'adverb',
+    'pron': 'pronomen',
+    'det': 'determinativ',
+    'prep': 'preposition',
+    'postp': 'postposition',
+    'conj': 'konjunktion',
+    'intj': 'interjektion',
+    'num': 'räkneord',
+    'article': 'artikel',
+    'particle': 'partikel',
+    'prefix': 'prefix',
+    'suffix': 'suffix',
+    'phrase': 'fras',
+    'proverb': 'ordspråk',
+    'abbrev': 'förkortning',
+    'contraction': 'sammandragning',
+    'masculine': 'maskulinum',
+    'feminine': 'femininum',
+    'neuter': 'neutrum',
+    'common': 'utrum',
+    'singular': 'singular',
+    'plural': 'plural',
+    'dual': 'dual',
+    'first-person': 'första person',
+    'second-person': 'andra person',
+    'third-person': 'tredje person',
+    'present': 'presens',
+    'past': 'dåtid',
+    'future': 'framtid',
+    'imperfect': 'imperfekt',
+    'preterite': 'preteritum',
+    'participle': 'particip',
+    'infinitive': 'infinitiv',
+    'gerund': 'gerundium',
+    'indicative': 'indikativ',
+    'subjunctive': 'konjunktiv',
+    'conditional': 'konditionalis',
+    'imperative': 'imperativ',
+    'comparative': 'komparativ',
+    'superlative': 'superlativ',
+    'diminutive': 'diminutiv',
+    'nominative': 'nominativ',
+    'accusative': 'ackusativ',
+    'genitive': 'genitiv',
+    'dative': 'dativ',
+    'definite': 'bestämd',
+    'indefinite': 'obestämd',
+    'active': 'aktiv',
+    'passive': 'passiv',
+    'alternative': 'alternativ form',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Läsa böcker och PDF-filer';
 }

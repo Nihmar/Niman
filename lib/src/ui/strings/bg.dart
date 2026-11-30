@@ -4790,4 +4790,135 @@ final class BulgarianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Индексът не можа да бъде изграден: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Значение';
+
+  @override
+  String get lookUpCopy => 'Копиране на определението';
+
+  @override
+  String get lookUpAnnotate => 'Анотиране с определението';
+
+  @override
+  String get lookUpLanguageTitle => 'Търсене в';
+
+  @override
+  String get lookUpBack => 'Назад към предишното търсене';
+
+  @override
+  String lookUpFromForm(String form) => 'От „$form“';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'От „$form“, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags на „$lemma“';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Форма на „$lemma“';
+
+  @override
+  String get lookUpForms => 'Форми';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Пише се и „$spelling“';
+
+  @override
+  String get lookUpDidYouMean => 'Може би имахте предвид';
+
+  @override
+  String get lookUpNearby => 'Близки думи';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · няма определение';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Речник: $language — няма статия за това, нито форма, от която да се '
+      'изведе.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'На това устройство няма речник: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Изтегляне: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'или смяна на езика';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Речник: $language — все още не е наличен за изтегляне.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Речник: $language — не може да се използва.';
+
+  @override
+  String get lookUpOpenSettings => 'Отваряне на речниците в Настройки';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'съществително име',
+    'name': 'собствено име',
+    'verb': 'глагол',
+    'adj': 'прилагателно име',
+    'adv': 'наречие',
+    'pron': 'местоимение',
+    'det': 'определител',
+    'prep': 'предлог',
+    'postp': 'послелог',
+    'conj': 'съюз',
+    'intj': 'междуметие',
+    'num': 'числително име',
+    'article': 'член',
+    'particle': 'частица',
+    'prefix': 'представка',
+    'suffix': 'наставка',
+    'phrase': 'фраза',
+    'proverb': 'поговорка',
+    'abbrev': 'съкращение',
+    'contraction': 'съкратена форма',
+    'masculine': 'мъжки род',
+    'feminine': 'женски род',
+    'neuter': 'среден род',
+    'common': 'общ род',
+    'singular': 'единствено число',
+    'plural': 'множествено число',
+    'dual': 'двойствено число',
+    'first-person': 'първо лице',
+    'second-person': 'второ лице',
+    'third-person': 'трето лице',
+    'present': 'сегашно време',
+    'past': 'минало време',
+    'future': 'бъдеще време',
+    'imperfect': 'имперфект',
+    'preterite': 'аорист',
+    'participle': 'причастие',
+    'infinitive': 'инфинитив',
+    'gerund': 'деепричастие',
+    'indicative': 'изявително наклонение',
+    'subjunctive': 'подчинително наклонение',
+    'conditional': 'условно наклонение',
+    'imperative': 'повелително наклонение',
+    'comparative': 'сравнителна степен',
+    'superlative': 'превъзходна степен',
+    'diminutive': 'умалителна форма',
+    'nominative': 'именителен падеж',
+    'accusative': 'винителен падеж',
+    'genitive': 'родителен падеж',
+    'dative': 'дателен падеж',
+    'definite': 'определен',
+    'indefinite': 'неопределен',
+    'active': 'действителен залог',
+    'passive': 'страдателен залог',
+    'alternative': 'алтернативна форма',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Четене на книги и PDF';
 }

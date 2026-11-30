@@ -4772,4 +4772,135 @@ final class LatvianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Neizdevās izveidot indeksu: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Nozīme';
+
+  @override
+  String get lookUpCopy => 'Kopēt definīciju';
+
+  @override
+  String get lookUpAnnotate => 'Anotēt ar definīciju';
+
+  @override
+  String get lookUpLanguageTitle => 'Meklēt valodā';
+
+  @override
+  String get lookUpBack => 'Atpakaļ uz iepriekšējo meklējumu';
+
+  @override
+  String lookUpFromForm(String form) => 'No „$form“';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'No „$form“, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => 'Vārda „$lemma“ $tags';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Vārda „$lemma“ forma';
+
+  @override
+  String get lookUpForms => 'Formas';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Raksta arī „$spelling“';
+
+  @override
+  String get lookUpDidYouMean => 'Vai domājāt';
+
+  @override
+  String get lookUpNearby => 'Tuvumā esošie šķirkļi';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · nav definīcijas';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Vārdnīca $language: nav šāda šķirkļa un nav formas, no kuras to '
+      'atvasināt.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Šajā ierīcē nav vārdnīcas $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Lejupielādēt $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'vai mainīt valodu';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Vārdnīca $language vēl nav pieejama lejupielādei.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Vārdnīcu $language nevar izmantot.';
+
+  @override
+  String get lookUpOpenSettings => 'Atvērt vārdnīcas iestatījumos';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'lietvārds',
+    'name': 'īpašvārds',
+    'verb': 'darbības vārds',
+    'adj': 'īpašības vārds',
+    'adv': 'apstākļa vārds',
+    'pron': 'vietniekvārds',
+    'det': 'determinants',
+    'prep': 'prievārds',
+    'postp': 'postpozīcija',
+    'conj': 'saiklis',
+    'intj': 'izsauksmes vārds',
+    'num': 'skaitļa vārds',
+    'article': 'artikuls',
+    'particle': 'partikula',
+    'prefix': 'prefikss',
+    'suffix': 'sufikss',
+    'phrase': 'frāze',
+    'proverb': 'paruna',
+    'abbrev': 'saīsinājums',
+    'contraction': 'kontrakcija',
+    'masculine': 'vīriešu dzimte',
+    'feminine': 'sieviešu dzimte',
+    'neuter': 'neitrāla dzimte',
+    'common': 'kopdzimte',
+    'singular': 'vienskaitlis',
+    'plural': 'daudzskaitlis',
+    'dual': 'divskaitlis',
+    'first-person': 'pirmā persona',
+    'second-person': 'otrā persona',
+    'third-person': 'trešā persona',
+    'present': 'tagadne',
+    'past': 'pagātne',
+    'future': 'nākotne',
+    'imperfect': 'imperfekts',
+    'preterite': 'pretērits',
+    'participle': 'divdabis',
+    'infinitive': 'nenoteiksme',
+    'gerund': 'gerundijs',
+    'indicative': 'īstenības izteiksme',
+    'subjunctive': 'subjunktīvs',
+    'conditional': 'vēlējuma izteiksme',
+    'imperative': 'pavēles izteiksme',
+    'comparative': 'pārākā pakāpe',
+    'superlative': 'vispārākā pakāpe',
+    'diminutive': 'deminutīvs',
+    'nominative': 'nominatīvs',
+    'accusative': 'akuzatīvs',
+    'genitive': 'ģenitīvs',
+    'dative': 'datīvs',
+    'definite': 'noteiktā forma',
+    'indefinite': 'nenoteiktā forma',
+    'active': 'darāmā kārta',
+    'passive': 'ciešamā kārta',
+    'alternative': 'alternatīvā forma',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Grāmatu un PDF lasīšana';
 }

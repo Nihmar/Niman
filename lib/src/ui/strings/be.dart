@@ -4826,4 +4826,136 @@ final class BelarusianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Не ўдалося стварыць індэкс: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Значэнне';
+
+  @override
+  String get lookUpCopy => 'Скапіяваць азначэнне';
+
+  @override
+  String get lookUpAnnotate => 'Анатаваць азначэннем';
+
+  @override
+  String get lookUpLanguageTitle => 'Шукаць у';
+
+  @override
+  String get lookUpBack => 'Назад да папярэдняга пошуку';
+
+  @override
+  String lookUpFromForm(String form) => 'З формы «$form»';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      'З формы «$form», $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags ад «$lemma»';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Форма слова «$lemma»';
+
+  @override
+  String get lookUpForms => 'Формы';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Таксама пішацца «$spelling»';
+
+  @override
+  String get lookUpDidYouMean => 'Магчыма, вы мелі на ўвазе';
+
+  @override
+  String get lookUpNearby => 'Блізкія словы';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · няма азначэння';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Слоўнік: $language — няма артыкула для гэтага, як і формы, ад якой яго '
+      'можна вывесці.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'На гэтай прыладзе няма слоўніка: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Спампаваць: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'або змяніць мову';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Слоўнік: $language — пакуль недаступны для спампоўвання.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Слоўнік: $language — немагчыма выкарыстоўваць.';
+
+  @override
+  String get lookUpOpenSettings => 'Адкрыць слоўнікі ў наладах';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'назоўнік',
+    'name': 'уласнае імя',
+    'verb': 'дзеяслоў',
+    'adj': 'прыметнік',
+    'adv': 'прыслоўе',
+    'pron': 'займеннік',
+    'det': 'дэтэрмінатыў',
+    'prep': 'прыназоўнік',
+    'postp': 'паслялог',
+    'conj': 'злучнік',
+    'intj': 'выклічнік',
+    'num': 'лічэбнік',
+    'article': 'артыкль',
+    'particle': 'часціца',
+    'prefix': 'прыстаўка',
+    'suffix': 'суфікс',
+    'phrase': 'фраза',
+    'proverb': 'прыказка',
+    'abbrev': 'абрэвіятура',
+    'contraction': 'сцягнутая форма',
+    'masculine': 'мужчынскі род',
+    'feminine': 'жаночы род',
+    'neuter': 'ніякі род',
+    'common': 'агульны род',
+    'singular': 'адзіночны лік',
+    'plural': 'множны лік',
+    'dual': 'двойны лік',
+    'first-person': 'першая асоба',
+    'second-person': 'другая асоба',
+    'third-person': 'трэцяя асоба',
+    'present': 'цяперашні час',
+    'past': 'прошлы час',
+    'future': 'будучы час',
+    'imperfect': 'імперфект',
+    'preterite': 'прэтэрыт',
+    'participle': 'дзеепрыметнік',
+    'infinitive': 'інфінітыў',
+    'gerund': 'герундый',
+    'indicative': 'абвесны лад',
+    'subjunctive': "кан'юнктыў",
+    'conditional': 'умоўны лад',
+    'imperative': 'загадны лад',
+    'comparative': 'вышэйшая ступень',
+    'superlative': 'найвышэйшая ступень',
+    'diminutive': 'памяншальная форма',
+    'nominative': 'назоўны склон',
+    'accusative': 'вінавальны склон',
+    'genitive': 'родны склон',
+    'dative': 'давальны склон',
+    'definite': 'азначаны',
+    'indefinite': 'неазначаны',
+    'active': 'незалежны залог',
+    'passive': 'залежны залог',
+    'alternative': 'варыянтная форма',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Чытанне кніг і PDF';
 }

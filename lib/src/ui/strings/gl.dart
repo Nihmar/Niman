@@ -4798,4 +4798,135 @@ final class GalicianStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Non se puido crear o índice: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Significado';
+
+  @override
+  String get lookUpCopy => 'Copiar a definición';
+
+  @override
+  String get lookUpAnnotate => 'Anotar coa definición';
+
+  @override
+  String get lookUpLanguageTitle => 'Buscar en';
+
+  @override
+  String get lookUpBack => 'Volver á busca anterior';
+
+  @override
+  String lookUpFromForm(String form) => 'De «$form»';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'De «$form», $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags de «$lemma»';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Forma de «$lemma»';
+
+  @override
+  String get lookUpForms => 'Formas';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Tamén se escribe «$spelling»';
+
+  @override
+  String get lookUpDidYouMean => 'Querías dicir';
+
+  @override
+  String get lookUpNearby => 'Entradas próximas';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · sen definición';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'O dicionario de $language non ten entrada para isto, nin unha forma da '
+      'que derivalo.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'Non hai ningún dicionario de $language neste dispositivo.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Descargar $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'ou cambiar de idioma';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Aínda non hai ningún dicionario de $language dispoñible para descargar.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'O dicionario de $language non se pode usar.';
+
+  @override
+  String get lookUpOpenSettings => 'Abrir os dicionarios en Configuración';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'substantivo',
+    'name': 'nome propio',
+    'verb': 'verbo',
+    'adj': 'adxectivo',
+    'adv': 'adverbio',
+    'pron': 'pronome',
+    'det': 'determinante',
+    'prep': 'preposición',
+    'postp': 'posposición',
+    'conj': 'conxunción',
+    'intj': 'interxección',
+    'num': 'numeral',
+    'article': 'artigo',
+    'particle': 'partícula',
+    'prefix': 'prefixo',
+    'suffix': 'sufixo',
+    'phrase': 'locución',
+    'proverb': 'refrán',
+    'abbrev': 'abreviatura',
+    'contraction': 'contracción',
+    'masculine': 'masculino',
+    'feminine': 'feminino',
+    'neuter': 'neutro',
+    'common': 'xénero común',
+    'singular': 'singular',
+    'plural': 'plural',
+    'dual': 'dual',
+    'first-person': 'primeira persoa',
+    'second-person': 'segunda persoa',
+    'third-person': 'terceira persoa',
+    'present': 'presente',
+    'past': 'pasado',
+    'future': 'futuro',
+    'imperfect': 'pretérito imperfecto',
+    'preterite': 'pretérito',
+    'participle': 'participio',
+    'infinitive': 'infinitivo',
+    'gerund': 'xerundio',
+    'indicative': 'indicativo',
+    'subjunctive': 'subxuntivo',
+    'conditional': 'condicional',
+    'imperative': 'imperativo',
+    'comparative': 'comparativo',
+    'superlative': 'superlativo',
+    'diminutive': 'diminutivo',
+    'nominative': 'nominativo',
+    'accusative': 'acusativo',
+    'genitive': 'xenitivo',
+    'dative': 'dativo',
+    'definite': 'definido',
+    'indefinite': 'indefinido',
+    'active': 'activo',
+    'passive': 'pasivo',
+    'alternative': 'forma alternativa',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Lectura de libros e PDF';
 }

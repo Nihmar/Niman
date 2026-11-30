@@ -4841,4 +4841,135 @@ final class CatalanStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       "No s'ha pogut crear l'índex: $reason";
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Significat';
+
+  @override
+  String get lookUpCopy => 'Copia la definició';
+
+  @override
+  String get lookUpAnnotate => 'Anota amb la definició';
+
+  @override
+  String get lookUpLanguageTitle => 'Cerca en';
+
+  @override
+  String get lookUpBack => 'Torna a la cerca anterior';
+
+  @override
+  String lookUpFromForm(String form) => 'De «$form»';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) => 'De «$form», $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) => '$tags de «$lemma»';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => 'Forma de «$lemma»';
+
+  @override
+  String get lookUpForms => 'Formes';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => "També s'escriu «$spelling»";
+
+  @override
+  String get lookUpDidYouMean => 'Potser volies dir';
+
+  @override
+  String get lookUpNearby => 'Entrades properes';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · sense definició';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Diccionari: $language — no hi ha cap entrada per a això, ni cap forma '
+      'de la qual derivar-la.';
+
+  @override
+  String lookUpNoPack(String language) =>
+      'En aquest dispositiu no hi ha cap diccionari: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'Baixa: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'o canvia la llengua';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Diccionari: $language — encara no hi ha cap versió per baixar.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Diccionari: $language — no es pot utilitzar.';
+
+  @override
+  String get lookUpOpenSettings => 'Obre els diccionaris a Configuració';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'nom',
+    'name': 'nom propi',
+    'verb': 'verb',
+    'adj': 'adjectiu',
+    'adv': 'adverbi',
+    'pron': 'pronom',
+    'det': 'determinant',
+    'prep': 'preposició',
+    'postp': 'postposició',
+    'conj': 'conjunció',
+    'intj': 'interjecció',
+    'num': 'numeral',
+    'article': 'article',
+    'particle': 'partícula',
+    'prefix': 'prefix',
+    'suffix': 'sufix',
+    'phrase': 'locució',
+    'proverb': 'proverbi',
+    'abbrev': 'abreviatura',
+    'contraction': 'contracció',
+    'masculine': 'masculí',
+    'feminine': 'femení',
+    'neuter': 'neutre',
+    'common': 'gènere comú',
+    'singular': 'singular',
+    'plural': 'plural',
+    'dual': 'dual',
+    'first-person': 'primera persona',
+    'second-person': 'segona persona',
+    'third-person': 'tercera persona',
+    'present': 'present',
+    'past': 'passat',
+    'future': 'futur',
+    'imperfect': 'imperfet',
+    'preterite': 'pretèrit',
+    'participle': 'participi',
+    'infinitive': 'infinitiu',
+    'gerund': 'gerundi',
+    'indicative': 'indicatiu',
+    'subjunctive': 'subjuntiu',
+    'conditional': 'condicional',
+    'imperative': 'imperatiu',
+    'comparative': 'comparatiu',
+    'superlative': 'superlatiu',
+    'diminutive': 'diminutiu',
+    'nominative': 'nominatiu',
+    'accusative': 'acusatiu',
+    'genitive': 'genitiu',
+    'dative': 'datiu',
+    'definite': 'definit',
+    'indefinite': 'indefinit',
+    'active': 'actiu',
+    'passive': 'passiu',
+    'alternative': 'forma alternativa',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Lectura de llibres i PDF';
 }

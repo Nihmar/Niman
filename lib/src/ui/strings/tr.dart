@@ -4722,4 +4722,136 @@ final class TurkishStrings extends Strings {
   @override
   String dictionaryIndexFailed(String reason) =>
       'Dizin oluşturulamadı: $reason';
+
+  // Look up (#1383).
+  @override
+  String get lookUpAction => 'Anlamı';
+
+  @override
+  String get lookUpCopy => 'Tanımı kopyala';
+
+  @override
+  String get lookUpAnnotate => 'Tanımla not al';
+
+  @override
+  String get lookUpLanguageTitle => 'Şu dilde ara';
+
+  @override
+  String get lookUpBack => 'Önceki aramaya dön';
+
+  @override
+  String lookUpFromForm(String form) => '“$form” biçiminden';
+
+  @override
+  String lookUpFromFormTags(String form, String tags) =>
+      '“$form” biçiminden, $tags';
+
+  @override
+  String lookUpFormOf(String tags, String lemma) =>
+      '“$lemma” sözcüğünün $tags biçimi';
+
+  @override
+  String lookUpFormOfPlain(String lemma) => '“$lemma” sözcüğünün biçimi';
+
+  @override
+  String get lookUpForms => 'Biçimler';
+
+  @override
+  String lookUpAlsoSpelled(String spelling) => 'Ayrıca “$spelling” yazılır';
+
+  @override
+  String get lookUpDidYouMean => 'Bunu mu demek istediniz';
+
+  @override
+  String get lookUpNearby => 'Yakın maddeler';
+
+  @override
+  String lookUpNoDefinition(String language) => '$language · tanım yok';
+
+  @override
+  String lookUpNotFound(String language) =>
+      'Sözlük: $language — bunun için madde yok, türetilebileceği bir biçim de '
+      'yok.';
+
+  @override
+  String lookUpNoPack(String language) => 'Bu cihazda sözlük yok: $language.';
+
+  @override
+  String lookUpDownloadPack(String language, String size) =>
+      'İndir: $language · $size';
+
+  @override
+  String get lookUpOrChangeLanguage => 'veya dili değiştir';
+
+  @override
+  String lookUpNoPackOffered(String language) =>
+      'Sözlük: $language — henüz indirilebilir değil.';
+
+  @override
+  String lookUpUnavailable(String language) =>
+      'Sözlük: $language — kullanılamıyor.';
+
+  @override
+  String get lookUpOpenSettings => 'Sözlükleri Ayarlar’da aç';
+
+  @override
+  Map<String, String> get lookUpGrammar => const {
+    'noun': 'isim',
+    'name': 'özel isim',
+    'verb': 'fiil',
+    'adj': 'sıfat',
+    'adv': 'zarf',
+    'pron': 'zamir',
+    'det': 'belirleyici',
+    'prep': 'edat',
+    'postp': 'art edat',
+    'conj': 'bağlaç',
+    'intj': 'ünlem',
+    'num': 'sayı',
+    'article': 'tanımlık',
+    'particle': 'parçacık',
+    'prefix': 'önek',
+    'suffix': 'sonek',
+    'phrase': 'öbek',
+    'proverb': 'atasözü',
+    'abbrev': 'kısaltma',
+    'contraction': 'kaynaşmış biçim',
+    'masculine': 'eril',
+    'feminine': 'dişil',
+    'neuter': 'nötr',
+    'common': 'ortak cinsiyet',
+    'singular': 'tekil',
+    'plural': 'çoğul',
+    'dual': 'ikil',
+    'first-person': 'birinci kişi',
+    'second-person': 'ikinci kişi',
+    'third-person': 'üçüncü kişi',
+    'present': 'şimdiki zaman',
+    'past': 'geçmiş zaman',
+    'future': 'gelecek zaman',
+    'imperfect': 'eksik geçmiş',
+    'preterite': 'belirli geçmiş zaman',
+    'participle': 'ortaç',
+    'infinitive': 'mastar',
+    'gerund': 'ulaç',
+    'indicative': 'bildirme kipi',
+    'subjunctive': 'dilek kipi',
+    'conditional': 'koşul kipi',
+    'imperative': 'emir kipi',
+    'comparative': 'karşılaştırma',
+    'superlative': 'üstünlük',
+    'diminutive': 'küçültme',
+    'nominative': 'yalın hâl',
+    'accusative': 'belirtme hâli',
+    'genitive': 'tamlayan hâli',
+    'dative': 'yönelme hâli',
+    'definite': 'belirli',
+    'indefinite': 'belirsiz',
+    'active': 'etken',
+    'passive': 'edilgen',
+    'alternative': 'alternatif biçim',
+  };
+
+  @override
+  String get shortcutReaderSection => 'Kitap ve PDF okuma';
 }
