@@ -11,11 +11,13 @@ import 'package:pdfrx/pdfrx.dart';
 /// buttons set their own size; this is its default list — Copy, Select
 /// all — handed to [customize] (the app's Highlight and Annotate) and drawn
 /// as a [SelectionButtonsMenu] at the selection's anchor. Null when there
-/// is nothing to offer.
+/// is nothing to offer. [shortcuts] are the keys written beside the entries
+/// that have some, by label.
 Widget? pdfSelectionMenu(
   BuildContext context,
   PdfViewerContextMenuBuilderParams params, {
   required PdfViewerContextMenuUpdateMenuItemsFunction customize,
+  Map<String, String> shortcuts = const {},
 }) {
   final selection = params.textSelectionDelegate;
   final items = <ContextMenuButtonItem>[
@@ -34,5 +36,9 @@ Widget? pdfSelectionMenu(
   ];
   customize(params, items);
   if (items.isEmpty) return null;
-  return SelectionButtonsMenu(anchor: params.anchorA, items: items);
+  return SelectionButtonsMenu(
+    anchor: params.anchorA,
+    items: items,
+    shortcuts: shortcuts,
+  );
 }
