@@ -41,6 +41,9 @@ const List<List<String>> _possessives = [
   ['first-person', 'plural', 'possessive'],
   ['second-person', 'plural', 'possessive'],
   ['third-person', 'plural', 'possessive'],
+  ['clitic'],
+  ['enclitic'],
+  ['second-person', 'singular', 'possessive', 'clitic'],
 ];
 
 const List<String> _basqueCases = [
@@ -188,15 +191,35 @@ void main() {
       }
     });
 
-    test('the .syn still has every form, each pointing at its lemma', () {
+    test('the .syn keeps every form but the suffixed and clitic ones', () {
       final fi = readPack('niman-fi');
       final eu = readPack('niman-eu');
-      // Per headword: 2 numbers x 15 cases x 7 possessives.
-      expect(fi.syn, hasLength(finnish * 2 * 15 * 7));
+      // Per headword: 2 numbers x 15 cases, with no possessive and no clitic.
+      expect(fi.syn, hasLength(finnish * 2 * 15));
       expect(reports['niman-fi']!.synRecords, fi.syn.length);
       expect(eu.syn, hasLength(basque * 12 * 4 * 4));
-      expect(fi.lemmasOf('talo7-elap3'), ['talo7']);
+      expect(fi.lemmasOf('talo7-elas0'), ['talo7']);
+      expect(fi.lemmasOf('talo7-elap0'), ['talo7']);
       expect(eu.lemmasOf('etxe9-pro33'), ['etxe9']);
+      // Every possessive (1 to 6) and clitic (7 to 9) variant is gone, from
+      // the .syn and from the entry.
+      for (var k = 1; k < _possessives.length; k++) {
+        expect(fi.lemmasOf('talo7-elas$k'), isEmpty, reason: '$k');
+      }
+      expect(fi.html('talo7'), isNot(contains('possessive')));
+      expect(fi.html('talo7'), isNot(contains('clitic')));
+    });
+
+    test('the report counts the forms left out, by reason', () {
+      final fi = reports['niman-fi']!;
+      // Per headword: 2 numbers x 15 cases x (6 possessive, 3 clitic).
+      expect(fi.formsLeftOut, {
+        'possessive suffix': finnish * 30 * 6,
+        'clitic': finnish * 30 * 3,
+      });
+      expect(fi.summary(), contains('forms left out'));
+      expect(fi.toJson()['formsLeftOut'], fi.formsLeftOut);
+      expect(reports['niman-eu']!.formsLeftOut, isEmpty);
     });
 
     test('the entry lists the principal forms first', () {
@@ -206,7 +229,7 @@ void main() {
       expect(html, contains('<span data-tags="genitive singular">'));
       expect(html, contains('<span data-tags="genitive plural">'));
       // A form deep in the table is found, but not drawn.
-      expect(html, isNot(contains('talo7-elap3')));
+      expect(html, isNot(contains('talo7-elap0')));
     });
 
     test('the report names the largest entries', () {

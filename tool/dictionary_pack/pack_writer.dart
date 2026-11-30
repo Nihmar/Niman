@@ -40,12 +40,14 @@ typedef PackSetup = ({
 
 /// Writes the pack of [setup] into `setup.outDir` and returns its report.
 /// [facts] is what the English edition says of the language, sorted by
-/// lemma, for an own edition's pack; [skipped] what the parsers left out.
+/// lemma, for an own edition's pack; [skipped] the entries and
+/// [formsLeftOut] the forms the parsers left out.
 PackReport writePack(
   PackSetup setup,
   EntryCollector collector, {
   Iterable<SortRecord>? facts,
   Map<String, int> skipped = const {},
+  Map<String, int> formsLeftOut = const {},
 }) {
   final id = setup.language.id;
   setup.outDir.createSync(recursive: true);
@@ -207,6 +209,7 @@ PackReport writePack(
     entryBytesMax: entryBytesMax,
     largestEntries: largest.entries,
     skipped: skipped,
+    formsLeftOut: formsLeftOut,
     fileSizes: sizes,
     comparison: cursor == null
         ? null

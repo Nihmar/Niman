@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'entry_html.dart';
 import 'entry_records.dart';
 import 'external_sorter.dart';
+import 'form_filter.dart';
 import 'pack_languages.dart';
 import 'serbo_croatian.dart';
 import 'source_entry.dart';
@@ -77,6 +78,10 @@ final class EnglishFactCollector implements EntrySink {
   /// The facts, by lemma.
   final ExternalSorter sorter;
 
+  /// The links from a form's own entry left out for the same reason as the
+  /// forms the parser drops (`form_filter.dart`), by reason.
+  final FormsLeftOut formsLeftOut = {};
+
   @override
   void add(SourceEntry entry) {
     final word = Uint8List.fromList(utf8.encode(entry.word));
@@ -86,6 +91,12 @@ final class EnglishFactCollector implements EntrySink {
     }
     final seen = <String>{};
     for (final sense in entry.senses) {
+      if (formLeftOut(sense.tags) case final FormLeftOut left) {
+        if (sense.formOf.isNotEmpty) {
+          formsLeftOut[left.label] = (formsLeftOut[left.label] ?? 0) + 1;
+        }
+        continue;
+      }
       for (final lemma in sense.formOf) {
         if (lemma == entry.word || !seen.add(lemma)) continue;
         sorter.add(

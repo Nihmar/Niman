@@ -18,6 +18,7 @@ import 'package:path/path.dart' as p;
 
 import 'dictzip_writer.dart';
 import 'external_sorter.dart';
+import 'form_filter.dart';
 import 'pack_archive.dart';
 import 'pack_collectors.dart';
 import 'pack_languages.dart';
@@ -108,6 +109,7 @@ Future<List<PackReport>> buildPacks(
   final collectors = <String, EntryCollector>{};
   final parsers = <String, List<EntryParser>>{};
   final facts = <String, ExternalSorter>{};
+  final factCollectors = <String, EnglishFactCollector>{};
   if (englishFile != null) {
     final routes = <String, LanguageRoute>{};
     for (final language in english) {
@@ -125,14 +127,9 @@ Future<List<PackReport>> buildPacks(
         budget,
       );
       facts[language.code] = sorter;
-      _route(
-        routes,
-        parsers,
-        language,
-        EnglishFactCollector(sorter),
-        true,
-        options,
-      );
+      final collector = EnglishFactCollector(sorter);
+      factCollectors[language.code] = collector;
+      _route(routes, parsers, language, collector, true, options);
     }
     log('English edition: ${englishFile.path}');
     final result = await streamEntries(englishFile, routes, log);
@@ -177,6 +174,12 @@ Future<List<PackReport>> buildPacks(
         language,
         collector,
         ownParsers[language.code]!,
+        // The English edition's forms were parsed in the first pass.
+        alsoLeftOut: [
+          ...?parsers[language.code]?.map((parser) => parser.formsLeftOut),
+          if (factCollectors[language.code] case final fromEnglish?)
+            fromEnglish.formsLeftOut,
+        ],
         definitions: language.code,
         source: sorter == null
             ? '${language.code}.wiktionary'
@@ -223,7 +226,15 @@ PackReport _write(
   required String definitions,
   required String source,
   Iterable<SortRecord>? facts,
+  List<FormsLeftOut> alsoLeftOut = const [],
 }) {
+  final formsLeftOut = <String, int>{};
+  for (final parser in parsers) {
+    addFormsLeftOut(formsLeftOut, parser.formsLeftOut);
+  }
+  for (final counts in alsoLeftOut) {
+    addFormsLeftOut(formsLeftOut, counts);
+  }
   final packDir = Directory(p.join(options.outDir.path, language.id));
   final report = writePack(
     (
@@ -240,6 +251,7 @@ PackReport _write(
     collector,
     facts: facts,
     skipped: _skipped(parsers),
+    formsLeftOut: formsLeftOut,
   );
   final archive = File(p.join(options.outDir.path, '${language.id}.tar.gz'));
   writePackArchive(packDir, language.id, archive);

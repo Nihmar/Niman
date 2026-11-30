@@ -14,6 +14,8 @@
 // So each field is read defensively: a wrong type is "absent", never an error.
 import 'dart:convert';
 
+import 'form_filter.dart';
+
 /// An inflected form, or another spelling, of an entry's headword.
 final class SourceForm {
   /// The [form] with its [tags].
@@ -142,6 +144,9 @@ final class EntryParser {
   /// Why entries were left out, counted by reason.
   final Map<String, int> skipped = {};
 
+  /// The forms left out, counted by reason (`form_filter.dart`).
+  final FormsLeftOut formsLeftOut = {};
+
   /// The longest example worth keeping: longer ones are quotations.
   static const int _maxExampleLength = 240;
 
@@ -264,6 +269,10 @@ final class EntryParser {
         continue;
       }
       if (tags.contains('romanization') && !keepRomanization) continue;
+      if (formLeftOut(tags) case final FormLeftOut left) {
+        formsLeftOut[left.label] = (formsLeftOut[left.label] ?? 0) + 1;
+        continue;
+      }
       forms.add(SourceForm(form, tags));
     }
     return forms;

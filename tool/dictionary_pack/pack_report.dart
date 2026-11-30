@@ -76,6 +76,7 @@ final class PackReport {
     required this.largestEntries,
     required this.skipped,
     required this.fileSizes,
+    this.formsLeftOut = const {},
     this.comparison,
   });
 
@@ -119,6 +120,10 @@ final class PackReport {
   /// The source entries left out, by reason.
   final Map<String, int> skipped;
 
+  /// The forms left out of the entries and the `.syn`, by reason: a
+  /// possessive suffix or a clitic (`form_filter.dart`).
+  final Map<String, int> formsLeftOut;
+
   /// The size in bytes of each file, by extension (`ifo`, `idx`, `syn`,
   /// `dict`, `dict.dz`), and of the `tar.gz` once it is made.
   final Map<String, int> fileSizes;
@@ -153,6 +158,7 @@ final class PackReport {
         {'headword': e.headword, 'bytes': e.bytes},
     ],
     'skipped': skipped,
+    'formsLeftOut': formsLeftOut,
     'fileSizes': fileSizes,
     if (comparison != null) 'english': comparison!.toJson(),
   };
@@ -186,6 +192,10 @@ final class PackReport {
     if (skipped.isNotEmpty) {
       final left = skipped.entries.map((e) => '${e.key}: ${e.value}');
       out.writeln('  left out         ${left.join(', ')}');
+    }
+    if (formsLeftOut.isNotEmpty) {
+      final left = formsLeftOut.entries.map((e) => '${e.key}: ${e.value}');
+      out.writeln('  forms left out   ${left.join(', ')}');
     }
     final c = comparison;
     if (c != null) {
