@@ -73,11 +73,36 @@ On a PDF with a recognized text, each recognized line is a target on the
 page: tap or click one and it is selected — tinted on the scan, marked in
 the **Text** pane, which scrolls to it — with a menu:
 
+- **Look up** — what a word of the line means, from a dictionary (see
+  [below](#looking-up-a-word-on-a-line));
 - **Annotate** — an annotation in the PDF's companion note, quoting the
   line, on its page (a scan has no characters to point at, so the place is
   the page);
 - **Copy** — the line's text;
 - **Copy link to this place** — a link to its page.
+
+### Looking up a word on a line
+
+**Look up** is first in the line's menu. The recognition keeps a box for
+each line, not for each word, so the panel opens with **the line's words as
+chips** above the meaning, and the chosen chip is the word you tapped,
+estimated from where along the line the tap fell. The estimate is a guess:
+if it is a neighbour, tap the word you meant — any chip looks itself up in
+the same panel, with the chosen one filled and the others outlined, and
+nothing moves when you do. A long line takes up to three rows of chips, then
+scrolls, with the chosen word in view. On a desktop the same chips head the
+panel under the line.
+
+Words are taken as they are written: punctuation is left off, and an
+apostrophe or a hyphen inside a word stays (*dell'acqua*, *porta-lettere*).
+A hyphen that ends the line stays with its word, whose rest is on the
+next line. Chinese is a chip a character, and Japanese kana run together,
+because those scripts do not mark their words.
+
+The language is the PDF's: the one you chose for the file with the panel's
+chip, else the first spelling language of the library. **Annotate with the
+definition** annotates the line, as **Annotate** does, with the definition
+as the annotation's text. The `.ocr.md` file does not change.
 
 A line keeps its place through the comment at its end. Join two lines or
 split one by hand and they lose it: the **Text** pane says so at its top

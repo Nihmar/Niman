@@ -12,10 +12,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/annotations/annotation.dart';
+import 'package:niman/src/dictionary/line_words.dart';
+import 'package:niman/src/ocr/ocr_placed_lines.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/dictionary_look_up_action.dart';
 import 'package:niman/src/ui/dictionary_lookup_flow.dart';
+import 'package:niman/src/ui/ocr/ocr_line_layer.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:pdfrx/pdfrx.dart';
 
@@ -127,6 +130,34 @@ final class PdfLookUp {
           ? null
           : (definition) async => _annotate(annotation.withComment(definition)),
       onLanguage: _keep,
+    );
+  }
+
+  /// Looks up the words of a scan's recognized [line] (decision 13): the panel
+  /// heads the meaning with them as chips, and opens on the word [tap] fell
+  /// on. [annotation] is the line's place, which *Annotate with the
+  /// definition* writes the definition into; null where the file cannot be
+  /// annotated.
+  Future<void> lookUpLine(
+    OcrPlacedLine line,
+    OcrLineTap tap, {
+    Annotation? annotation,
+  }) async {
+    final words = LineWords.of(line.text);
+    final chosen = words.indexAt(tap.along);
+    if (chosen == null || !_owner.mounted) return;
+    await showDictionaryLookup(
+      _owner.context,
+      selection: words.words[chosen].text,
+      surface: DictionarySurface.pdf,
+      language: _language,
+      anchor: tap.box,
+      annotate: annotation == null
+          ? null
+          : (definition) async => _annotate(annotation.withComment(definition)),
+      onLanguage: _keep,
+      words: [for (final word in words.words) word.text],
+      chosenWord: chosen,
     );
   }
 

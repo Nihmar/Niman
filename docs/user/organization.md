@@ -706,6 +706,9 @@ sentence — in a book, in a PDF and in the text read from a scan:
   in sight; *Read aloud from here* follows the other actions.
 - In a PDF it comes after Annotate, and in a PDF outside any library as well,
   where only annotating the passage with the definition is missing.
+- On a line of a scan's recognized text, picked on the PDF, it is first in the
+  line's menu and opens with the line's words as chips over the meaning (see
+  [text recognition](text-recognition.md#looking-up-a-word-on-a-line)).
 - On a desktop, `Ctrl+D` (`⌘D` on a Mac) looks up the selection without the
   menu; the menu writes it beside the entry, and Settings → Keyboard shortcuts
   lists it under *Reading books and PDFs*. It is the readers' own key, not a

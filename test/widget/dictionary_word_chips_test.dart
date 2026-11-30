@@ -196,7 +196,7 @@ void main() {
       expect(title(tester), 'amare');
     });
 
-    testWidgets('Annotate with the definition carries the chosen word\'s '
+    testWidgets("Annotate with the definition carries the chosen word's "
         'definition', (tester) async {
       await pump(tester, words: line, chosen: 1, pointer: false);
       await tester.tap(find.byKey(const Key('lookup-word-3')));
