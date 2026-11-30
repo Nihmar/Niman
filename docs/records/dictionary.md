@@ -731,6 +731,40 @@ desktop's popup alike.
 
 **The popup is anchored on the line's box**, so it sits under the line.
 
+### As built: the editor (#1385, 2026-11-30)
+
+**Where the code is.** `ui/note_look_up.dart` (`NoteLookUp`) holds the
+wiring: the menu entry, the key and the call to the look-up flow. The note
+view and the source pane only wire it in. There is one editor today, the
+source surface.
+
+**The menu.**
+- *Significato* is the menu's `word` action. It is drawn with the
+  spelling's entries, above *Format ›* and the clipboard, with its key
+  written beside it.
+- On a phone's bar it follows the spelling, before the table's and the
+  structure's entries. With no word it stays there, dimmed, and a tap
+  shows a hint (`lookUpSelectWord`, the one new string).
+
+**What is looked up.**
+- With a selection: its first 200 characters, if they hold a letter.
+- With none: the word under the caret, found by `spellWordSpanAt`, the
+  same rule the spelling's entries use.
+- Neither: the entry is disabled.
+
+**The rest.**
+- **The anchor** is built from `MarkdownSourceViewState.caretRectAt`.
+- **The language** is the library's first spelling language, else the
+  UI's.
+- **Annotate** is disabled, since a note has no passage to annotate.
+  *Copy* works.
+- **The key** is Ctrl+D (⌘D on a Mac), `editorLookUpShortcut()`. It is on
+  only while no app command and no formatting action holds it, and it is
+  listed under *In the editor* in *Keyboard shortcuts*.
+
+**Not built:** *Insert the definition* in the note, which this record
+never asked for; it is left as an open question.
+
 ## Not now (#1386)
 
 - **Flashcards**: *Create a flashcard* adding `- word :: definition` to a
