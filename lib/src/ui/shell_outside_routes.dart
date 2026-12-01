@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/share_in.dart';
 import 'package:niman/src/core/shortcuts.dart';
 import 'package:niman/src/todo/reminders.dart';
@@ -194,7 +195,11 @@ final class ShellOutsideRoutes {
       book.path,
       name: book.name,
       consume: book.consume,
-      onAddToLibrary: OutsideBookAdd.forSession(session, open: openNote).add,
+      // With the readers off the library would not read it: no adding.
+      onAddToLibrary:
+          session.librarySettings.features.value.isOn(LibraryFeature.readers)
+          ? OutsideBookAdd.forSession(session, open: openNote).add
+          : null,
       // The copy of a share is the conversion's to delete from here on.
       onConvert: (path) {
         if (!context.mounted) return;

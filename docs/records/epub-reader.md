@@ -305,7 +305,9 @@ A failed copy leaves the screen as it was.
 
 The pane is not asked about the readers switch of Features (#1109): a book
 outside any library has no library to ask. A book inside the library, and a
-book just added to it, open through `isShownAttachment`, which does.
+book just added to it, open through `isShownAttachment`, which does; so
+*Add to library* is not offered while the open library has its readers
+off, as the book would not be read where it lands.
 
 Tests: `test/unit/outside_books_test.dart`, `test/unit/outside_book_key_test.dart`,
 `test/unit/outside_epub_look_test.dart`, `test/unit/book_into_library_test.dart`,

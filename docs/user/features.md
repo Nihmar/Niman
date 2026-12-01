@@ -108,8 +108,9 @@ a preset and selected when they match none.
   whatever the readers say. A book opened from outside any library, on
   [its own screen](organization.md#a-book-opened-from-outside-a-library), is
   read whatever the readers say: it is in no library, so there is no switch
-  to ask. A book inside the open library opens as the pane that names the
-  file.
+  to ask; but it is not offered to a library whose readers are off
+  (**Add to library** is not there). A book inside the open library opens
+  as the pane that names the file.
 - **Shortcuts, notifications and widgets.** A launcher shortcut, a
   reminder notification or a widget tap that leads to a feature that is off
   opens one sentence, *Todo and reminders is off in this library*, with

@@ -906,7 +906,8 @@ Android, are
   beside the book and a link by its place in the library, and a book
   outside one has neither: those buttons are greyed.
 - **Add to library**, in the screen's bar, brings them. It is there
-  whenever a library is open. It asks the folder — the library's own
+  whenever a library is open and its readers are on (with them off the
+  library would not read the book). It asks the folder — the library's own
   folder picker, on the attachments folder to start with, which can also
   make a new one — and copies the book there under its name, or under the
   first free one (`Dune_1.epub`); if the same book is already at that

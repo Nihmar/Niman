@@ -11,6 +11,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/core/launch_args.dart';
 import 'package:niman/src/core/launch_requests.dart';
+import 'package:niman/src/core/settings/features.dart';
+import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/reading/outside_books.dart';
 import 'package:niman/src/todo/todo_source.dart';
@@ -217,6 +219,21 @@ void main() {
       expect(pane.positions, isNull);
       expect(book.existsSync(), isTrue);
       expect(addToLibrary, findsOne, reason: 'a library to add it to');
+    });
+
+    testWidgets('with the library’s readers off, it is read but not '
+        'offered to that library, which would not read it', (tester) async {
+      await pumpBooks(tester);
+      await openLibrary(tester, filePicker);
+      await controller.setFeatures(
+        const Features().withSwitch(LibraryFeature.readers, on: false),
+      );
+      final book = dune();
+
+      await launch(tester, book.path);
+      await read(tester);
+      expect(reading, findsOne);
+      expect(addToLibrary, findsNothing);
     });
 
     testWidgets('and there it can be converted into notes: the screen goes '
