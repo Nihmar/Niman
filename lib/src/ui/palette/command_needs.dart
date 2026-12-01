@@ -127,6 +127,7 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.insertLineAbove ||
   AppCommand.selectLine ||
   AppCommand.goToMatchingBracket ||
+  AppCommand.formatTable ||
   AppCommand.toggleComment ||
   AppCommand.joinLines ||
   AppCommand.changeToUpperCase ||

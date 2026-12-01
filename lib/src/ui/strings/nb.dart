@@ -3512,6 +3512,9 @@ final class NorwegianStrings extends Strings {
   String get commandInsertLineAbove => 'Sett inn linje over';
   @override
   String get commandSelectLine => 'Merk linje';
+
+  @override
+  String get commandFormatTable => 'Formater tabell';
   @override
   String get commandGoToMatchingBracket => 'Gå til tilsvarende parentes';
   @override

@@ -3556,6 +3556,9 @@ final class ItalianStrings extends Strings {
   String get commandInsertLineAbove => 'Inserisci riga sopra';
   @override
   String get commandSelectLine => 'Seleziona riga';
+
+  @override
+  String get commandFormatTable => 'Formatta tabella';
   @override
   String get commandGoToMatchingBracket => 'Vai alla parentesi corrispondente';
   @override

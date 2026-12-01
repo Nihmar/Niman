@@ -18,6 +18,7 @@ const Map<AppCommand, LineCommand> lineCommandOf = {
   AppCommand.insertLineAbove: LineCommand.insertAbove,
   AppCommand.selectLine: LineCommand.select,
   AppCommand.goToMatchingBracket: LineCommand.goToMatchingBracket,
+  AppCommand.formatTable: LineCommand.formatTable,
   AppCommand.toggleComment: LineCommand.toggleComment,
   AppCommand.joinLines: LineCommand.join,
   AppCommand.changeToUpperCase: LineCommand.upperCase,

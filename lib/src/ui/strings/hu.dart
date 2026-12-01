@@ -3540,6 +3540,9 @@ final class HungarianStrings extends Strings {
   String get commandInsertLineAbove => 'Sor beszúrása fölé';
   @override
   String get commandSelectLine => 'Sor kijelölése';
+
+  @override
+  String get commandFormatTable => 'Táblázat formázása';
   @override
   String get commandGoToMatchingBracket => 'Ugrás a megfelelő zárójelre';
   @override

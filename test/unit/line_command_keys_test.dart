@@ -36,6 +36,7 @@ void main() {
 
   /// The commands that ship with no key, as VS Code's do not.
   const unbound = {
+    AppCommand.formatTable,
     AppCommand.changeToUpperCase,
     AppCommand.changeToLowerCase,
     AppCommand.changeToTitleCase,

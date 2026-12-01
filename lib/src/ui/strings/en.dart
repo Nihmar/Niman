@@ -3479,6 +3479,9 @@ final class EnglishStrings extends Strings {
   String get commandInsertLineAbove => 'Insert line above';
   @override
   String get commandSelectLine => 'Select line';
+
+  @override
+  String get commandFormatTable => 'Format table';
   @override
   String get commandGoToMatchingBracket => 'Go to matching bracket';
   @override

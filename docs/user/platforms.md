@@ -681,7 +681,11 @@ phone or a tablet without a keyboard (see
 [editing](editing.md#line-commands) and
 [line transforms](editing.md#line-transforms)); the boxes around the bracket
 the caret is next to show on all of them too, and
-[matching bracket](editing.md#matching-bracket) says how.
+[matching bracket](editing.md#matching-bracket) says how. **Format table**,
+and Tab between the cells of a table in the source editor, are the same on
+every platform; Tab needs a keyboard, and without one Format table is in the
+palette and the live table's context menu (see
+[tables in the source editor](editing.md#tables-in-the-source-editor)).
 
 **The overview ruler** along the editor's scrollbar (see
 [editing](editing.md#overview-ruler)) is for the desktops — Linux, Windows and

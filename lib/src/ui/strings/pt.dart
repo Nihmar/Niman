@@ -3548,6 +3548,9 @@ final class PortugueseStrings extends Strings {
   String get commandInsertLineAbove => 'Inserir linha acima';
   @override
   String get commandSelectLine => 'Selecionar linha';
+
+  @override
+  String get commandFormatTable => 'Formatar tabela';
   @override
   String get commandGoToMatchingBracket => 'Ir para o parêntese correspondente';
   @override

@@ -3519,6 +3519,9 @@ final class LatvianStrings extends Strings {
   String get commandInsertLineAbove => 'Ievietot rindu augstāk';
   @override
   String get commandSelectLine => 'Atlasīt rindu';
+
+  @override
+  String get commandFormatTable => 'Formatēt tabulu';
   @override
   String get commandGoToMatchingBracket => 'Pāriet uz atbilstošo iekavu';
   @override

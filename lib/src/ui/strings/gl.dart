@@ -3549,6 +3549,9 @@ final class GalicianStrings extends Strings {
   String get commandInsertLineAbove => 'Inserir liña enriba';
   @override
   String get commandSelectLine => 'Seleccionar a liña';
+
+  @override
+  String get commandFormatTable => 'Dar formato á táboa';
   @override
   String get commandGoToMatchingBracket => 'Ir ao corchete correspondente';
   @override

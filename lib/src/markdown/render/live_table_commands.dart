@@ -31,6 +31,7 @@ final class LiveTableCommands {
     required this.block,
     required this.table,
     required this.cell,
+    required this.offset,
     required this.replace,
   });
 
@@ -60,6 +61,7 @@ final class LiveTableCommands {
       block: block,
       table: table,
       cell: (row: row, column: column),
+      offset: offset,
       replace: replace,
     );
   }
@@ -76,11 +78,17 @@ final class LiveTableCommands {
   /// The cell the caret is in.
   final TableSpot cell;
 
+  /// Where the caret is in the note.
+  final int offset;
+
   /// Writes an edit.
   final TableReplace replace;
 
   /// Runs [edit] and writes what it made; nothing when it does not apply.
-  void run(TableEdit? edit) {
+  ///
+  /// The caret goes to the end of the cell [edit] leaves it in, or [within]
+  /// characters into its text.
+  void run(TableEdit? edit, {int? within}) {
     if (edit == null) return;
     final lines = edit.table.toLines();
     final start = buffer.offsetOfLine(block.startLine);
@@ -88,13 +96,41 @@ final class LiveTableCommands {
     final end = buffer.offsetOfLine(last) + buffer.lineLengthAt(last);
     final caret = edit.caret;
     final line = caret.row == 0 ? 0 : caret.row + 1;
-    var offset = 0;
+    var landing = 0;
     for (var at = 0; at < line; at++) {
-      offset += lines[at].length + 1;
+      landing += lines[at].length + 1;
     }
     final cells = LiveTables.cellsOf(lines[line]);
-    if (caret.column < cells.length) offset += cells[caret.column].$2;
-    replace(start, end, lines.join('\n'), start + offset);
+    if (caret.column < cells.length) {
+      final (from, to) = cells[caret.column];
+      landing += within == null ? to : from + within.clamp(0, to - from);
+    }
+    replace(start, end, lines.join('\n'), start + landing);
+  }
+
+  /// The table padded so its pipes stand under one another, one edit
+  /// (#1407); the caret stays at its place in the text of its cell. Nothing
+  /// when it is padded already.
+  void format() {
+    final edit = TableEdits.format(table, cell);
+    final start = buffer.offsetOfLine(block.startLine);
+    final last = block.endLine - 1;
+    final end = buffer.offsetOfLine(last) + buffer.lineLengthAt(last);
+    if (edit.table.toLines().join('\n') == buffer.substring(start, end)) {
+      return;
+    }
+    final line = buffer.lineOf(offset);
+    var within = 0;
+    // A caret on the delimiter row has no text of its own in the cell.
+    if (line - block.startLine != 1) {
+      final column = offset - buffer.offsetOfLine(line);
+      final cells = LiveTables.cellsOf(buffer.lineAt(line));
+      if (cell.column < cells.length) {
+        final (from, to) = cells[cell.column];
+        within = (column - from).clamp(0, to - from);
+      }
+    }
+    run(edit, within: within);
   }
 
   /// A new row at the table's foot: the `+` under it.
@@ -250,6 +286,12 @@ final class LiveTableCommands {
           AppStrings.tableSortDescending,
           Icons.sort,
           TableEdits.sortByColumn(table, at, descending: true),
+        ),
+        ContextMenuAction(
+          id: 'table-format',
+          label: AppStrings.commandFormatTable,
+          icon: Icons.table_chart_outlined,
+          onPressed: format,
         ),
       ],
     ];

@@ -3538,6 +3538,9 @@ final class SlovakStrings extends Strings {
   String get commandInsertLineAbove => 'Vložiť riadok nad';
   @override
   String get commandSelectLine => 'Vybrať riadok';
+
+  @override
+  String get commandFormatTable => 'Formátovať tabuľku';
   @override
   String get commandGoToMatchingBracket => 'Prejsť na zodpovedajúcu zátvorku';
   @override

@@ -3527,6 +3527,9 @@ final class CzechStrings extends Strings {
   String get commandInsertLineAbove => 'Vložit řádek nad';
   @override
   String get commandSelectLine => 'Vybrat řádek';
+
+  @override
+  String get commandFormatTable => 'Formátovat tabulku';
   @override
   String get commandGoToMatchingBracket => 'Přejít na odpovídající závorku';
   @override

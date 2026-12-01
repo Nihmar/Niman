@@ -3582,6 +3582,9 @@ final class PolishStrings extends Strings {
   String get commandInsertLineAbove => 'Wstaw wiersz powyżej';
   @override
   String get commandSelectLine => 'Zaznacz wiersz';
+
+  @override
+  String get commandFormatTable => 'Formatuj tabelę';
   @override
   String get commandGoToMatchingBracket => 'Przejdź do pasującego nawiasu';
   @override

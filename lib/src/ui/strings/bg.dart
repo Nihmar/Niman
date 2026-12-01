@@ -3545,6 +3545,9 @@ final class BulgarianStrings extends Strings {
   String get commandInsertLineAbove => 'Вмъкни ред отгоре';
   @override
   String get commandSelectLine => 'Избери реда';
+
+  @override
+  String get commandFormatTable => 'Форматиране на таблицата';
   @override
   String get commandGoToMatchingBracket => 'Към съответната скоба';
   @override

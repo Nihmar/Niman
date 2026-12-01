@@ -3539,6 +3539,9 @@ final class SwedishStrings extends Strings {
   String get commandInsertLineAbove => 'Infoga rad ovanför';
   @override
   String get commandSelectLine => 'Markera rad';
+
+  @override
+  String get commandFormatTable => 'Formatera tabell';
   @override
   String get commandGoToMatchingBracket => 'Gå till matchande parentes';
   @override

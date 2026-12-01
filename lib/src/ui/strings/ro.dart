@@ -3589,6 +3589,9 @@ final class RomanianStrings extends Strings {
   String get commandInsertLineAbove => 'Inserează o linie deasupra';
   @override
   String get commandSelectLine => 'Selectează linia';
+
+  @override
+  String get commandFormatTable => 'Formatează tabelul';
   @override
   String get commandGoToMatchingBracket => 'Salt la paranteza corespunzătoare';
   @override

@@ -3127,6 +3127,9 @@ final class ChineseStrings extends Strings {
   String get commandInsertLineAbove => '在上方插入行';
   @override
   String get commandSelectLine => '选择行';
+
+  @override
+  String get commandFormatTable => '格式化表格';
   @override
   String get commandGoToMatchingBracket => '转到匹配的括号';
   @override

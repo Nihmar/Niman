@@ -122,6 +122,11 @@ abstract final class TableEdits {
     );
   }
 
+  /// The table with every column padded to its widest cell (#1407): its
+  /// cells as they were, the caret where it was.
+  static TableEdit format(MarkdownTable table, TableSpot at) =>
+      (table: table.formatted(), caret: at);
+
   /// [at]'s column, gone; null for a table's only column.
   static TableEdit? deleteColumn(MarkdownTable table, TableSpot at) {
     if (table.columns < 2) return null;

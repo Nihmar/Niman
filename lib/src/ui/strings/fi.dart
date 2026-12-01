@@ -3552,6 +3552,9 @@ final class FinnishStrings extends Strings {
   String get commandInsertLineAbove => 'Lisää rivi ylle';
   @override
   String get commandSelectLine => 'Valitse rivi';
+
+  @override
+  String get commandFormatTable => 'Muotoile taulukko';
   @override
   String get commandGoToMatchingBracket => 'Siirry vastaavaan sulkuun';
   @override

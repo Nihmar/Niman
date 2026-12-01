@@ -162,6 +162,10 @@ enum AppCommand {
   /// (#1405).
   goToMatchingBracket,
 
+  /// Pad the table at the caret so its pipes stand under one another
+  /// (#1407).
+  formatTable,
+
   /// Wrap the selection, or the caret's line, in an HTML comment, or take
   /// the comment off (#1392).
   toggleComment,
@@ -650,6 +654,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.insertLineAbove => AppStrings.commandInsertLineAbove,
   AppCommand.selectLine => AppStrings.commandSelectLine,
   AppCommand.goToMatchingBracket => AppStrings.commandGoToMatchingBracket,
+  AppCommand.formatTable => AppStrings.commandFormatTable,
   AppCommand.toggleComment => AppStrings.commandToggleComment,
   AppCommand.joinLines => AppStrings.commandJoinLines,
   AppCommand.changeToUpperCase => AppStrings.commandUpperCase,

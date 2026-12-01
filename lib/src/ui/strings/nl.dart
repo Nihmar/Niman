@@ -3572,6 +3572,9 @@ final class DutchStrings extends Strings {
   String get commandInsertLineAbove => 'Regel erboven invoegen';
   @override
   String get commandSelectLine => 'Regel selecteren';
+
+  @override
+  String get commandFormatTable => 'Tabel opmaken';
   @override
   String get commandGoToMatchingBracket => 'Ga naar het bijbehorende haakje';
   @override

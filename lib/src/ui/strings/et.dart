@@ -3477,6 +3477,9 @@ final class EstonianStrings extends Strings {
   String get commandInsertLineAbove => 'Lisa rida ülespoole';
   @override
   String get commandSelectLine => 'Vali rida';
+
+  @override
+  String get commandFormatTable => 'Vorminda tabel';
   @override
   String get commandGoToMatchingBracket => 'Mine vastavale sulule';
   @override

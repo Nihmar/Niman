@@ -3554,6 +3554,9 @@ final class CroatianStrings extends Strings {
   String get commandInsertLineAbove => 'Umetni redak iznad';
   @override
   String get commandSelectLine => 'Odaberi redak';
+
+  @override
+  String get commandFormatTable => 'Formatiraj tablicu';
   @override
   String get commandGoToMatchingBracket => 'Idi na odgovarajuću zagradu';
   @override

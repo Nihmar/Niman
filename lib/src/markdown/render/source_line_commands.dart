@@ -36,6 +36,7 @@ final class SourceLineCommands {
     required this._indentWidth,
     required this._isPlainLine,
     required this._tableExit,
+    required this._formatTable,
     required this._select,
     required this._bracketTarget,
     required this._replace,
@@ -60,6 +61,10 @@ final class SourceLineCommands {
   /// Out of a table `live` draws, when the caret is in one: what Ctrl+Enter
   /// does there, which a line opened below would break. Whether it was in one.
   final bool Function() _tableExit;
+
+  /// Format table, on the table the caret is in, whatever the editor draws:
+  /// whether it was in one.
+  final bool Function() _formatTable;
 
   /// Makes a selection the view's, scrolled into view.
   final void Function(SelectionModel next) _select;
@@ -102,6 +107,8 @@ final class SourceLineCommands {
       case LineCommand.goToMatchingBracket:
         final target = _bracketTarget();
         if (target != null) _select(selection.collapsedTo(target));
+      case LineCommand.formatTable:
+        _formatTable();
       case LineCommand.toggleComment:
         _apply(toggleCommentEdit(buffer, selection));
       case LineCommand.join:

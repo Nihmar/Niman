@@ -113,7 +113,9 @@ Lines, in the editor, source or live (see [editing](editing.md#line-commands)):
 - `Ctrl+/` — comment the selection or the line (`<!-- … -->`), or take the
   comment off; `Ctrl+J` — join the lines with one space. Upper case, lower
   case, title case and Sort lines have no key as shipped: give them one in
-  Settings → Keyboard shortcuts (see [editing](editing.md#line-transforms))
+  Settings → Keyboard shortcuts (see [editing](editing.md#line-transforms));
+  Format table, which pads a table's columns, has none either
+  (see [editing](editing.md#tables-in-the-source-editor))
 
 On a Mac, where `⌥↑` and `⌥↓` go to the line's ends, move is `⌃⌥↑` / `⌃⌥↓` and
 copy `⇧⌃⌥↑` / `⇧⌃⌥↓`, and the others are `⇧⌘K`, `⌘↩`, `⇧⌘↩`, `⌘L`, `⇧⌘\`, `⌘/` and
@@ -160,7 +162,8 @@ Moving and selecting in the source editor, on Windows and Linux:
 - `Tab` / `Shift+Tab` — indent and outdent the line (a list item nests under
   the item above it and back, see [editing](editing.md); on any other line the
   two undo each other, and in code, maths or the frontmatter they only add and
-  take spaces); in a table in live mode, the next and the previous cell instead
+  take spaces); in a table, in source or live mode, the next and the previous
+  cell instead
 
 On a Mac, and on an iPad or iPhone with a hardware keyboard, the source
 editor takes the chords the system's own text fields take, since `Ctrl+←` is

@@ -3550,6 +3550,9 @@ final class SlovenianStrings extends Strings {
   String get commandInsertLineAbove => 'Vstavi vrstico zgoraj';
   @override
   String get commandSelectLine => 'Izberi vrstico';
+
+  @override
+  String get commandFormatTable => 'Oblikuj tabelo';
   @override
   String get commandGoToMatchingBracket => 'Pojdi na ustrezni oklepaj';
   @override

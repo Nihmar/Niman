@@ -29,6 +29,10 @@ enum LineCommand {
   /// (#1405).
   goToMatchingBracket,
 
+  /// Pad the table the caret is in so its pipes stand under one another
+  /// (#1407).
+  formatTable,
+
   /// Wrap the selection, or the caret's line, in an HTML comment; inside
   /// one, take it off.
   toggleComment,

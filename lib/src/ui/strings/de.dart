@@ -3611,6 +3611,9 @@ final class GermanStrings extends Strings {
   String get commandInsertLineAbove => 'Zeile darüber einfügen';
   @override
   String get commandSelectLine => 'Zeile auswählen';
+
+  @override
+  String get commandFormatTable => 'Tabelle formatieren';
   @override
   String get commandGoToMatchingBracket => 'Zur passenden Klammer springen';
   @override

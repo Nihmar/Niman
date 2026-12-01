@@ -3578,6 +3578,9 @@ final class SpanishStrings extends Strings {
   String get commandInsertLineAbove => 'Insertar línea encima';
   @override
   String get commandSelectLine => 'Seleccionar línea';
+
+  @override
+  String get commandFormatTable => 'Dar formato a la tabla';
   @override
   String get commandGoToMatchingBracket => 'Ir al corchete correspondiente';
   @override

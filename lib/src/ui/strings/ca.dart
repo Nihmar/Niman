@@ -3586,6 +3586,9 @@ final class CatalanStrings extends Strings {
   String get commandInsertLineAbove => 'Insereix una línia a sobre';
   @override
   String get commandSelectLine => 'Selecciona la línia';
+
+  @override
+  String get commandFormatTable => 'Formata la taula';
   @override
   String get commandGoToMatchingBracket => 'Vés al claudàtor corresponent';
   @override

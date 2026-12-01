@@ -678,6 +678,7 @@ final class AppStrings {
   static String get commandInsertLineAbove => _s.commandInsertLineAbove;
   static String get commandSelectLine => _s.commandSelectLine;
   static String get commandGoToMatchingBracket => _s.commandGoToMatchingBracket;
+  static String get commandFormatTable => _s.commandFormatTable;
   static String get commandToggleComment => _s.commandToggleComment;
   static String get commandJoinLines => _s.commandJoinLines;
   static String get commandUpperCase => _s.commandUpperCase;

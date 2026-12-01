@@ -3484,6 +3484,9 @@ final class TurkishStrings extends Strings {
   String get commandInsertLineAbove => 'Üstüne satır ekle';
   @override
   String get commandSelectLine => 'Satırı seç';
+
+  @override
+  String get commandFormatTable => 'Tabloyu biçimlendir';
   @override
   String get commandGoToMatchingBracket => 'Eşleşen ayraca git';
   @override

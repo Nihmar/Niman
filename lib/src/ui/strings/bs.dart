@@ -3555,6 +3555,9 @@ final class BosnianStrings extends Strings {
   String get commandInsertLineAbove => 'Umetni red iznad';
   @override
   String get commandSelectLine => 'Odaberi red';
+
+  @override
+  String get commandFormatTable => 'Formatiraj tabelu';
   @override
   String get commandGoToMatchingBracket => 'Idi na odgovarajuću zagradu';
   @override

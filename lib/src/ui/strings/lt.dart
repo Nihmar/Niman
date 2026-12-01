@@ -3568,6 +3568,9 @@ final class LithuanianStrings extends Strings {
   String get commandInsertLineAbove => 'Įterpti eilutę aukščiau';
   @override
   String get commandSelectLine => 'Pasirinkti eilutę';
+
+  @override
+  String get commandFormatTable => 'Formatuoti lentelę';
   @override
   String get commandGoToMatchingBracket => 'Eiti prie atitinkamo skliaustelio';
   @override

@@ -3648,6 +3648,9 @@ final class GreekStrings extends Strings {
   String get commandInsertLineAbove => 'Εισαγωγή γραμμής από πάνω';
   @override
   String get commandSelectLine => 'Επιλογή γραμμής';
+
+  @override
+  String get commandFormatTable => 'Μορφοποίηση πίνακα';
   @override
   String get commandGoToMatchingBracket => 'Μετάβαση στην αντίστοιχη παρένθεση';
   @override

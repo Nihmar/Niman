@@ -1079,7 +1079,8 @@ table (as Obsidian does):
   column right, deleting the only column.
 - **Tab** goes to the next cell and Shift+Tab to the one before, the
   cell's text selected so what you type replaces it; Tab past the last
-  cell adds a row. Outside a table Tab indents, as ever.
+  cell adds a row. Outside a table Tab indents, as ever. The source editor
+  does the same in a table (see *Tables in the source editor* below).
 - **Enter** goes to the end of the cell below, in the same column; on the
   last row it leaves the table, to the line after it. **Shift+Enter** or
   **Ctrl+Enter** leave it from any row, and **Down** on the last row does
@@ -1497,6 +1498,33 @@ pressing it again comes back. It is in the command palette (**Editor**), is
 changeable in Settings → Keyboard shortcuts, and is offered while the note is
 open in an editor. Where the backslash needs `AltGr`, as on an Italian or a
 German keyboard, give the command another key there.
+### Tables in the source editor
+
+A table is text there, and the keys that move through one in live mode work on
+it too (#1407):
+
+- **Tab** goes to the next cell and **Shift+Tab** to the one before, the cell's
+  text selected (with nothing in it, the caret between its pipes), going on
+  over the rows; **Tab past the last cell adds a row**, one undo step. With
+  several lines selected Tab still indents them, and outside a table it indents
+  as ever.
+- **Format table** (in the command palette, and in the live table's context
+  menu; it has no key as shipped, so give it one in Settings → Keyboard
+  shortcuts) pads every column to its widest cell so the pipes stand under one
+  another, in the source editor and in live mode alike, as one undo step with
+  the caret at its place in the text of its cell. The delimiter row is dashed
+  to match and keeps each column's alignment: `:--` left, `:-:` centred and
+  `--:` right, the cells' text aligned the same way. Width is measured in
+  grapheme clusters, a Chinese, Japanese or Korean character, a fullwidth form
+  or an emoji counting for two columns and an accent written as a combining
+  mark for none, so a table of such cells lines up in a monospaced face. A
+  row that is short is filled in and one that is long widens the table; the
+  outer pipes are written if the table had none. The cells' text, trimmed, is
+  never changed, and a table that is padded already is left and leaves no undo
+  step. Nothing happens with the caret outside a table.
+
+Tab needs a keyboard, and a phone's has none; on a phone Format table is in the
+command palette, and in the live table's context menu.
 
 ### Move to tasks
 

@@ -3549,6 +3549,9 @@ final class SerbianStrings extends Strings {
   String get commandInsertLineAbove => 'Уметни ред изнад';
   @override
   String get commandSelectLine => 'Изабери ред';
+
+  @override
+  String get commandFormatTable => 'Форматирај табелу';
   @override
   String get commandGoToMatchingBracket => 'Иди на одговарајућу заграду';
   @override

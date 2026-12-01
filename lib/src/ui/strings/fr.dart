@@ -3639,6 +3639,9 @@ final class FrenchStrings extends Strings {
   String get commandInsertLineAbove => 'Insérer une ligne dessus';
   @override
   String get commandSelectLine => 'Sélectionner la ligne';
+
+  @override
+  String get commandFormatTable => 'Mettre en forme le tableau';
   @override
   String get commandGoToMatchingBracket =>
       'Aller à la parenthèse correspondante';

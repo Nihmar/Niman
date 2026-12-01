@@ -3524,6 +3524,9 @@ final class IcelandicStrings extends Strings {
   String get commandInsertLineAbove => 'Setja inn línu fyrir ofan';
   @override
   String get commandSelectLine => 'Velja línu';
+
+  @override
+  String get commandFormatTable => 'Forsníða töflu';
   @override
   String get commandGoToMatchingBracket => 'Fara í samsvarandi sviga';
   @override

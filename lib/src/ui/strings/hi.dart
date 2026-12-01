@@ -3479,6 +3479,9 @@ final class HindiStrings extends Strings {
   String get commandInsertLineAbove => 'ऊपर पंक्ति जोड़ें';
   @override
   String get commandSelectLine => 'पंक्ति चुनें';
+
+  @override
+  String get commandFormatTable => 'तालिका को प्रारूपित करें';
   @override
   String get commandGoToMatchingBracket => 'मिलते ब्रैकेट पर जाएँ';
   @override

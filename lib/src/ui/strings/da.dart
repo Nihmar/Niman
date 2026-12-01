@@ -3505,6 +3505,9 @@ final class DanishStrings extends Strings {
   String get commandInsertLineAbove => 'Indsæt linje ovenover';
   @override
   String get commandSelectLine => 'Markér linje';
+
+  @override
+  String get commandFormatTable => 'Formatér tabel';
   @override
   String get commandGoToMatchingBracket => 'Gå til tilsvarende parentes';
   @override

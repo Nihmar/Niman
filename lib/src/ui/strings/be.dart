@@ -3567,6 +3567,9 @@ final class BelarusianStrings extends Strings {
   String get commandInsertLineAbove => 'Уставіць радок вышэй';
   @override
   String get commandSelectLine => 'Вылучыць радок';
+
+  @override
+  String get commandFormatTable => 'Адфарматаваць табліцу';
   @override
   String get commandGoToMatchingBracket => 'Перайсці да парнай дужкі';
   @override

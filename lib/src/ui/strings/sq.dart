@@ -3554,6 +3554,9 @@ final class AlbanianStrings extends Strings {
   String get commandInsertLineAbove => 'Fut një rresht sipër';
   @override
   String get commandSelectLine => 'Zgjidh rreshtin';
+
+  @override
+  String get commandFormatTable => 'Formato tabelën';
   @override
   String get commandGoToMatchingBracket => 'Shko te kllapa përkatëse';
   @override

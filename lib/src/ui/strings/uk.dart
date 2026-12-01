@@ -3568,6 +3568,9 @@ final class UkrainianStrings extends Strings {
   String get commandInsertLineAbove => 'Вставити рядок вище';
   @override
   String get commandSelectLine => 'Виділити рядок';
+
+  @override
+  String get commandFormatTable => 'Форматувати таблицю';
   @override
   String get commandGoToMatchingBracket => 'Перейти до парної дужки';
   @override

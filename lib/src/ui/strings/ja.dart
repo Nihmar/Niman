@@ -3223,6 +3223,9 @@ final class JapaneseStrings extends Strings {
   String get commandInsertLineAbove => '上に行を挿入';
   @override
   String get commandSelectLine => '行を選択';
+
+  @override
+  String get commandFormatTable => '表を整形';
   @override
   String get commandGoToMatchingBracket => '対応する括弧へ移動';
   @override

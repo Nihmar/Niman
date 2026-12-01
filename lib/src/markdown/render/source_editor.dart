@@ -715,6 +715,7 @@ final class SourceEditor extends ChangeNotifier {
     indentWidth: () => behaviour.indentWidth,
     isPlainLine: typing.isPlainLine,
     tableExit: () => controls.tableKeys.exit(),
+    formatTable: () => controls.tableKeys.format(),
     select: (next) => applySelection(next, rebuild: true, reveal: true),
     bracketTarget: () => matchingBrackets.jumpTarget,
     // A step of its own, as every command the shell asks for.

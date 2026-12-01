@@ -565,6 +565,10 @@ abstract base class Strings {
   /// The palette's Go to matching bracket (#1405).
   String get commandGoToMatchingBracket;
 
+  /// Format table: pad the table at the caret so its pipes stand under one
+  /// another (issue #1407).
+  String get commandFormatTable;
+
   /// The palette's Toggle comment (#1392).
   String get commandToggleComment;
 
