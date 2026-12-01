@@ -3954,6 +3954,9 @@ final class PortugueseStrings extends Strings {
   String get pastedAsTable => 'Colado como tabela';
 
   @override
+  String get pastedAsLink => 'Colado como link';
+
+  @override
   String get pasteAsText => 'Colar como texto';
 
   @override

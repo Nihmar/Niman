@@ -3952,6 +3952,9 @@ final class BosnianStrings extends Strings {
   String get pastedAsTable => 'Zalijepljeno kao tabela';
 
   @override
+  String get pastedAsLink => 'Zalijepljeno kao veza';
+
+  @override
   String get pasteAsText => 'Zalijepi kao tekst';
 
   @override

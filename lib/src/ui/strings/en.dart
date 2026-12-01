@@ -3879,6 +3879,9 @@ final class EnglishStrings extends Strings {
   String get pastedAsTable => 'Pasted as a table';
 
   @override
+  String get pastedAsLink => 'Pasted as a link';
+
+  @override
   String get pasteAsText => 'Paste as text';
 
   @override

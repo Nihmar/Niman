@@ -3942,6 +3942,9 @@ final class SwedishStrings extends Strings {
   String get pastedAsTable => 'Inklistrat som tabell';
 
   @override
+  String get pastedAsLink => 'Inklistrat som länk';
+
+  @override
   String get pasteAsText => 'Klistra in som text';
 
   @override

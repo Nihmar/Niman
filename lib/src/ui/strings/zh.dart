@@ -3504,6 +3504,9 @@ final class ChineseStrings extends Strings {
   String get pastedAsTable => '已粘贴为表格';
 
   @override
+  String get pastedAsLink => '已粘贴为链接';
+
+  @override
   String get pasteAsText => '粘贴为文本';
 
   @override

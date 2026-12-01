@@ -4018,6 +4018,9 @@ final class GermanStrings extends Strings {
   String get pastedAsTable => 'Als Tabelle eingefügt';
 
   @override
+  String get pastedAsLink => 'Als Link eingefügt';
+
+  @override
   String get pasteAsText => 'Als Text einfügen';
 
   @override

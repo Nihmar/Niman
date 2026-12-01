@@ -2218,6 +2218,9 @@ abstract base class Strings {
   /// (issue #1248).
   String get pastedAsTable;
 
+  /// A URL pasted over a line of text, which became a link to it (issue #1397).
+  String get pastedAsLink;
+
   /// The action that puts the clipboard's text back in place of the table.
   String get pasteAsText;
 

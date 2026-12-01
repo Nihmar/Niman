@@ -2093,6 +2093,7 @@ final class AppStrings {
   static String get pasteAsMarkdown => _s.pasteAsMarkdown;
   static String get pastedAsMarkdown => _s.pastedAsMarkdown;
   static String get pastedAsTable => _s.pastedAsTable;
+  static String get pastedAsLink => _s.pastedAsLink;
   static String get pasteAsText => _s.pasteAsText;
   static String attachFailed(String name) => _s.attachFailed(name);
   static String pastedAsMarkdownWithLink(String host) =>

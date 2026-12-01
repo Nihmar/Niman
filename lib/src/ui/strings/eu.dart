@@ -3969,6 +3969,9 @@ final class BasqueStrings extends Strings {
   String get pastedAsTable => 'Taula gisa itsatsi da';
 
   @override
+  String get pastedAsLink => 'Esteka gisa itsatsi da';
+
+  @override
   String get pasteAsText => 'Itsatsi testu gisa';
 
   @override

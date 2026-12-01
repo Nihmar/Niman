@@ -3947,6 +3947,9 @@ final class BulgarianStrings extends Strings {
   String get pastedAsTable => 'Поставено като таблица';
 
   @override
+  String get pastedAsLink => 'Поставено като връзка';
+
+  @override
   String get pasteAsText => 'Постави като текст';
 
   @override

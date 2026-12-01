@@ -3976,6 +3976,9 @@ final class DutchStrings extends Strings {
   String get pastedAsTable => 'Geplakt als tabel';
 
   @override
+  String get pastedAsLink => 'Geplakt als link';
+
+  @override
   String get pasteAsText => 'Plakken als tekst';
 
   @override

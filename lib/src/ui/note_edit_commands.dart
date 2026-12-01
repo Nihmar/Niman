@@ -27,6 +27,7 @@ import 'package:niman/src/ui/editor_menu.dart';
 import 'package:niman/src/ui/editor_tools_sheet.dart';
 import 'package:niman/src/ui/heading_level_sheet.dart';
 import 'package:niman/src/ui/list_tally_sheet.dart';
+import 'package:niman/src/ui/note_clipboard_link.dart';
 import 'package:niman/src/ui/note_mind_map.dart';
 import 'package:niman/src/ui/note_task_items.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -144,6 +145,13 @@ final class NoteEditCommands {
 
   /// The list-to-mind-map conversion, which the Tools sheet offers.
   final NoteMindMap mindMap;
+
+  /// The link button over a line of text with a URL on the clipboard.
+  late final NoteClipboardLink clipboardLink = NoteClipboardLink(
+    surface: surface,
+    canInsert: canInsert,
+    activeFormats: activeFormats,
+  );
 
   /// What each toolbar button does. The catalogue and the order live in
   /// `editor/toolbar_item.dart`; the commands stay here, with the
@@ -537,7 +545,27 @@ final class NoteEditCommands {
 
   /// Inserts a link in the format chosen in settings (wikilink `[[…]]`
   /// or markdown `[…](…)`).
+  ///
+  /// A line of text selected with a URL on the clipboard becomes a link to
+  /// it, in the Markdown format whatever the setting (#1397).
   void _insertLink() {
+    if (clipboardLink.offered) {
+      unawaited(_linkFromClipboard());
+    } else {
+      _wrapLink();
+    }
+  }
+
+  Future<void> _linkFromClipboard() async {
+    if (await clipboardLink.insert()) {
+      focus();
+      onInserted();
+    } else {
+      _wrapLink();
+    }
+  }
+
+  void _wrapLink() {
     final markdown = linkType() == LinkType.markdown;
     run(
       (text, selection) => wrapSelection(

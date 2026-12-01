@@ -520,6 +520,20 @@ that) stay text; the text is refused as a table at the first line that is not
 shaped like one, so a long article costs a paste nothing extra. On every
 platform.
 
+A URL — `http(s)`, `ftp`, `mailto:`, `tel:`, `file:` and the like — pasted
+over a **line of selected text** makes the text a link to it:
+`[the docs](https://example.com)`, one undo step. A snackbar says so, and
+its **Paste as text** puts the URL there instead, as `Ctrl/⌘+V` always did.
+The link is always the Markdown one, whatever the library's link format:
+a wikilink has no place for an address. Brackets that nothing balances in
+the text are escaped, and an address with a space or an unbalanced
+parenthesis is written between `<…>`. Nothing changes in code, with no
+selection, over several lines, over text that is a URL itself, over text
+that holds a link already, or for a clipboard that is more than one URL.
+`Ctrl/⌘+K` over the same selection, with a URL on the clipboard, writes the
+link directly rather than leaving `(...)` to fill in; so does the toolbar's
+link button. On every platform.
+
 Files copied in a file manager — Finder, Explorer, Nautilus, Dolphin, the
 Files app — and pasted into a note are **attached**: each is copied into
 the library's [attachments folder](settings.md) and linked where the

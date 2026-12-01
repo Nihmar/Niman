@@ -3968,6 +3968,9 @@ final class LithuanianStrings extends Strings {
   String get pastedAsTable => 'Įklijuota kaip lentelė';
 
   @override
+  String get pastedAsLink => 'Įklijuota kaip nuoroda';
+
+  @override
   String get pasteAsText => 'Įklijuoti kaip tekstą';
 
   @override

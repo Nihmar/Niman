@@ -3938,6 +3938,9 @@ final class SlovakStrings extends Strings {
   String get pastedAsTable => 'Vložené ako tabuľka';
 
   @override
+  String get pastedAsLink => 'Vložené ako odkaz';
+
+  @override
   String get pasteAsText => 'Vložiť ako text';
 
   @override

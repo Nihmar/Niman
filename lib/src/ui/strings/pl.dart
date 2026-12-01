@@ -3981,6 +3981,9 @@ final class PolishStrings extends Strings {
   String get pastedAsTable => 'Wklejono jako tabelę';
 
   @override
+  String get pastedAsLink => 'Wklejono jako link';
+
+  @override
   String get pasteAsText => 'Wklej jako tekst';
 
   @override

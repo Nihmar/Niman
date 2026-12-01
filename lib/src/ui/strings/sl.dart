@@ -3949,6 +3949,9 @@ final class SlovenianStrings extends Strings {
   String get pastedAsTable => 'Prilepljeno kot tabela';
 
   @override
+  String get pastedAsLink => 'Prilepljeno kot povezava';
+
+  @override
   String get pasteAsText => 'Prilepi kot besedilo';
 
   @override

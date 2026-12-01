@@ -3925,6 +3925,9 @@ final class CzechStrings extends Strings {
   String get pastedAsTable => 'Vloženo jako tabulka';
 
   @override
+  String get pastedAsLink => 'Vloženo jako odkaz';
+
+  @override
   String get pasteAsText => 'Vložit jako text';
 
   @override

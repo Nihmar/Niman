@@ -3958,6 +3958,9 @@ final class MacedonianStrings extends Strings {
   String get pastedAsTable => 'Залепено како табела';
 
   @override
+  String get pastedAsLink => 'Залепено како врска';
+
+  @override
   String get pasteAsText => 'Залепи како текст';
 
   @override

@@ -3917,6 +3917,9 @@ final class LatvianStrings extends Strings {
   String get pastedAsTable => 'Ielīmēts kā tabula';
 
   @override
+  String get pastedAsLink => 'Ielīmēts kā saite';
+
+  @override
   String get pasteAsText => 'Ielīmēt kā tekstu';
 
   @override

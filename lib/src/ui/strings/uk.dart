@@ -3967,6 +3967,9 @@ final class UkrainianStrings extends Strings {
   String get pastedAsTable => 'Вставлено як таблицю';
 
   @override
+  String get pastedAsLink => 'Вставлено як посилання';
+
+  @override
   String get pasteAsText => 'Вставити як текст';
 
   @override

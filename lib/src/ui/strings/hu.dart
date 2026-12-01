@@ -3943,6 +3943,9 @@ final class HungarianStrings extends Strings {
   String get pastedAsTable => 'Táblázatként beillesztve';
 
   @override
+  String get pastedAsLink => 'Hivatkozásként beillesztve';
+
+  @override
   String get pasteAsText => 'Beillesztés szövegként';
 
   @override

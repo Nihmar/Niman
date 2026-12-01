@@ -3987,6 +3987,9 @@ final class SpanishStrings extends Strings {
   String get pastedAsTable => 'Pegado como tabla';
 
   @override
+  String get pastedAsLink => 'Pegado como enlace';
+
+  @override
   String get pasteAsText => 'Pegar como texto';
 
   @override

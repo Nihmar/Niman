@@ -92,6 +92,7 @@ void main() {
         attach: (_) async => false,
         caretInCode: () => false,
         surroundings: () => (before: '', after: ''),
+        selectedText: () => '',
         plainText: () async {
           reads++;
           return 'one, two, three\nfour five six';
@@ -117,6 +118,7 @@ void main() {
           attach: (_) async => false,
           caretInCode: () => false,
           surroundings: () => (before: '', after: ''),
+          selectedText: () => '',
           plainText: () async => 'some text',
           pasteText: (_) => null as PastedText?,
           replacePasted: (_, _) {},
@@ -134,6 +136,7 @@ void main() {
         attach: (_) async => false,
         caretInCode: () => true,
         surroundings: () => (before: '', after: ''),
+        selectedText: () => '',
         plainText: () async {
           reads++;
           return 'x';

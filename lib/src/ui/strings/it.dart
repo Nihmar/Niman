@@ -3961,6 +3961,9 @@ final class ItalianStrings extends Strings {
   String get pastedAsTable => 'Incollato come tabella';
 
   @override
+  String get pastedAsLink => 'Incollato come link';
+
+  @override
   String get pasteAsText => 'Incolla come testo';
 
   @override

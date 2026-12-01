@@ -3922,6 +3922,9 @@ final class IcelandicStrings extends Strings {
   String get pastedAsTable => 'Límt sem tafla';
 
   @override
+  String get pastedAsLink => 'Límt sem tengill';
+
+  @override
   String get pasteAsText => 'Líma sem texta';
 
   @override

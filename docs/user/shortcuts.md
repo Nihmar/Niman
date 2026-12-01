@@ -81,7 +81,8 @@ Formatting, in both editors, on the note's selection:
 
 - `Ctrl/⌘+B` — bold, `Ctrl/⌘+I` — italic, `Ctrl/⌘+U` — underline
 - `Ctrl/⌘+Shift+S` — strikethrough, `Ctrl/⌘+Shift+E` — code block
-- `Ctrl/⌘+K` — link, `Ctrl/⌘+Shift+H` — heading level
+- `Ctrl/⌘+K` — link (with a URL on the clipboard and a line of text selected, the
+  link to it), `Ctrl/⌘+Shift+H` — heading level
 - `Ctrl/⌘+Shift+L` — bulleted list, `Ctrl/⌘+Shift+D` — numbered list
 - `Ctrl/⌘+Shift+Q` — quote
 - `Ctrl/⌘+M` / `Ctrl/⌘+Shift+M` — indent / outdent (a list item nests under

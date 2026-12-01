@@ -3878,6 +3878,9 @@ final class HindiStrings extends Strings {
   String get pastedAsTable => 'तालिका के रूप में चिपकाया गया';
 
   @override
+  String get pastedAsLink => 'लिंक के रूप में चिपकाया गया';
+
+  @override
   String get pasteAsText => 'पाठ के रूप में चिपकाएँ';
 
   @override

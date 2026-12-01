@@ -263,6 +263,7 @@ final class NoteViewParts {
     attach: attach.attach,
     caretInCode: () => sourceViewKey.currentState?.caretInCode ?? false,
     surroundings: inserts.surroundings,
+    selectedText: () => inserts.selectedText,
     plainText: readPlainClipboard,
     pasteText: inserts.pasteText,
     replacePasted: inserts.replacePasted,

@@ -3906,6 +3906,9 @@ final class DanishStrings extends Strings {
   String get pastedAsTable => 'Indsat som tabel';
 
   @override
+  String get pastedAsLink => 'Indsat som link';
+
+  @override
   String get pasteAsText => 'Indsæt som tekst';
 
   @override

@@ -3886,6 +3886,9 @@ final class TurkishStrings extends Strings {
   String get pastedAsTable => 'Tablo olarak yapıştırıldı';
 
   @override
+  String get pastedAsLink => 'Bağlantı olarak yapıştırıldı';
+
+  @override
   String get pasteAsText => 'Metin olarak yapıştır';
 
   @override

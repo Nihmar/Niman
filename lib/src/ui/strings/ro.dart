@@ -3995,6 +3995,9 @@ final class RomanianStrings extends Strings {
   String get pastedAsTable => 'Lipit ca tabel';
 
   @override
+  String get pastedAsLink => 'Lipit ca link';
+
+  @override
   String get pasteAsText => 'Lipește ca text';
 
   @override

@@ -3603,6 +3603,9 @@ final class JapaneseStrings extends Strings {
   String get pastedAsTable => '表として貼り付けました';
 
   @override
+  String get pastedAsLink => 'リンクとして貼り付けました';
+
+  @override
   String get pasteAsText => 'テキストとして貼り付け';
 
   @override

@@ -3944,6 +3944,9 @@ final class SerbianStrings extends Strings {
   String get pastedAsTable => 'Налепљено као табела';
 
   @override
+  String get pastedAsLink => 'Налепљено као веза';
+
+  @override
   String get pasteAsText => 'Налепи као текст';
 
   @override

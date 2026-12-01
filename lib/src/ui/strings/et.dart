@@ -3872,6 +3872,9 @@ final class EstonianStrings extends Strings {
   String get pastedAsTable => 'Kleebiti tabelina';
 
   @override
+  String get pastedAsLink => 'Kleebiti viitena';
+
+  @override
   String get pasteAsText => 'Kleebi tekstina';
 
   @override

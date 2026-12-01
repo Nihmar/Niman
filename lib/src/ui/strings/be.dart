@@ -3967,6 +3967,9 @@ final class BelarusianStrings extends Strings {
   String get pastedAsTable => 'Устаўлена як табліца';
 
   @override
+  String get pastedAsLink => 'Устаўлена як спасылка';
+
+  @override
   String get pasteAsText => 'Уставіць як тэкст';
 
   @override

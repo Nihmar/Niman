@@ -3915,6 +3915,9 @@ final class NorwegianStrings extends Strings {
   String get pastedAsTable => 'Limt inn som tabell';
 
   @override
+  String get pastedAsLink => 'Limt inn som lenke';
+
+  @override
   String get pasteAsText => 'Lim inn som tekst';
 
   @override

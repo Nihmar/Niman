@@ -3999,6 +3999,9 @@ final class CatalanStrings extends Strings {
   String get pastedAsTable => 'Enganxat com a taula';
 
   @override
+  String get pastedAsLink => 'Enganxat com a enllaç';
+
+  @override
   String get pasteAsText => 'Enganxa com a text';
 
   @override

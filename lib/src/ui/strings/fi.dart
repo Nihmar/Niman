@@ -3955,6 +3955,9 @@ final class FinnishStrings extends Strings {
   String get pastedAsTable => 'Liitetty taulukkona';
 
   @override
+  String get pastedAsLink => 'Liitetty linkkinä';
+
+  @override
   String get pasteAsText => 'Liitä tekstinä';
 
   @override

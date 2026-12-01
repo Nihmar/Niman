@@ -3957,6 +3957,9 @@ final class AlbanianStrings extends Strings {
   String get pastedAsTable => 'U ngjit si tabelë';
 
   @override
+  String get pastedAsLink => 'U ngjit si lidhje';
+
+  @override
   String get pasteAsText => 'Ngjite si tekst';
 
   @override

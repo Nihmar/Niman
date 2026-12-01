@@ -4060,6 +4060,9 @@ final class GreekStrings extends Strings {
   String get pastedAsTable => 'Επικολλήθηκε ως πίνακας';
 
   @override
+  String get pastedAsLink => 'Επικολλήθηκε ως σύνδεσμος';
+
+  @override
   String get pasteAsText => 'Επικόλληση ως κείμενο';
 
   @override

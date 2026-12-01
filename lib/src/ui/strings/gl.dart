@@ -3955,6 +3955,9 @@ final class GalicianStrings extends Strings {
   String get pastedAsTable => 'Pegado como táboa';
 
   @override
+  String get pastedAsLink => 'Pegado como ligazón';
+
+  @override
   String get pasteAsText => 'Pegar como texto';
 
   @override

@@ -4051,6 +4051,9 @@ final class FrenchStrings extends Strings {
   String get pastedAsTable => 'Collé sous forme de tableau';
 
   @override
+  String get pastedAsLink => 'Collé sous forme de lien';
+
+  @override
   String get pasteAsText => 'Coller comme texte';
 
   @override
