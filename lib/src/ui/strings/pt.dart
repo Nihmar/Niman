@@ -3525,6 +3525,22 @@ final class PortugueseStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Converter lista em mapa mental';
   @override
+  String get commandMoveLineUp => 'Mover linha para cima';
+  @override
+  String get commandMoveLineDown => 'Mover linha para baixo';
+  @override
+  String get commandDuplicateLineUp => 'Duplicar linha para cima';
+  @override
+  String get commandDuplicateLineDown => 'Duplicar linha para baixo';
+  @override
+  String get commandDeleteLine => 'Eliminar linha';
+  @override
+  String get commandInsertLineBelow => 'Inserir linha abaixo';
+  @override
+  String get commandInsertLineAbove => 'Inserir linha acima';
+  @override
+  String get commandSelectLine => 'Selecionar linha';
+  @override
   String get toolMindMapSubtitle =>
       'Substitui a lista no cursor por um mapa mental';
 

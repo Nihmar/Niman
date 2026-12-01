@@ -3587,6 +3587,22 @@ final class GermanStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Liste in Mindmap umwandeln';
   @override
+  String get commandMoveLineUp => 'Zeile nach oben verschieben';
+  @override
+  String get commandMoveLineDown => 'Zeile nach unten verschieben';
+  @override
+  String get commandDuplicateLineUp => 'Zeile nach oben duplizieren';
+  @override
+  String get commandDuplicateLineDown => 'Zeile nach unten duplizieren';
+  @override
+  String get commandDeleteLine => 'Zeile löschen';
+  @override
+  String get commandInsertLineBelow => 'Zeile darunter einfügen';
+  @override
+  String get commandInsertLineAbove => 'Zeile darüber einfügen';
+  @override
+  String get commandSelectLine => 'Zeile auswählen';
+  @override
   String get toolMindMapSubtitle =>
       'Ersetzt die Liste am Cursor durch eine Mindmap';
 

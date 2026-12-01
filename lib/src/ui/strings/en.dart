@@ -3456,6 +3456,22 @@ final class EnglishStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Convert list to mind map';
   @override
+  String get commandMoveLineUp => 'Move line up';
+  @override
+  String get commandMoveLineDown => 'Move line down';
+  @override
+  String get commandDuplicateLineUp => 'Duplicate line up';
+  @override
+  String get commandDuplicateLineDown => 'Duplicate line down';
+  @override
+  String get commandDeleteLine => 'Delete line';
+  @override
+  String get commandInsertLineBelow => 'Insert line below';
+  @override
+  String get commandInsertLineAbove => 'Insert line above';
+  @override
+  String get commandSelectLine => 'Select line';
+  @override
   String get toolMindMapSubtitle =>
       'Replace the list at the cursor with a mind map';
 

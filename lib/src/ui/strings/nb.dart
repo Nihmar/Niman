@@ -3489,6 +3489,22 @@ final class NorwegianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Gjør listen om til tankekart';
   @override
+  String get commandMoveLineUp => 'Flytt linje opp';
+  @override
+  String get commandMoveLineDown => 'Flytt linje ned';
+  @override
+  String get commandDuplicateLineUp => 'Dupliser linje opp';
+  @override
+  String get commandDuplicateLineDown => 'Dupliser linje ned';
+  @override
+  String get commandDeleteLine => 'Slett linje';
+  @override
+  String get commandInsertLineBelow => 'Sett inn linje under';
+  @override
+  String get commandInsertLineAbove => 'Sett inn linje over';
+  @override
+  String get commandSelectLine => 'Merk linje';
+  @override
   String get toolMindMapSubtitle =>
       'Erstatter listen ved markøren med et tankekart';
 

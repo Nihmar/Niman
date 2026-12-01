@@ -669,6 +669,14 @@ final class AppStrings {
   static String get commandInsertMindMap => _s.commandInsertMindMap;
   static String get commandConvertListToMindMap =>
       _s.commandConvertListToMindMap;
+  static String get commandMoveLineUp => _s.commandMoveLineUp;
+  static String get commandMoveLineDown => _s.commandMoveLineDown;
+  static String get commandDuplicateLineUp => _s.commandDuplicateLineUp;
+  static String get commandDuplicateLineDown => _s.commandDuplicateLineDown;
+  static String get commandDeleteLine => _s.commandDeleteLine;
+  static String get commandInsertLineBelow => _s.commandInsertLineBelow;
+  static String get commandInsertLineAbove => _s.commandInsertLineAbove;
+  static String get commandSelectLine => _s.commandSelectLine;
   static String get tallySourceLabel => _s.tallySourceLabel;
   static String get tallyCutLabel => _s.tallyCutLabel;
   static String get tallyCutDash => _s.tallyCutDash;

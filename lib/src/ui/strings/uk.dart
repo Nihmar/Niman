@@ -3545,6 +3545,22 @@ final class UkrainianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Перетворити список на карту думок';
   @override
+  String get commandMoveLineUp => 'Перемістити рядок угору';
+  @override
+  String get commandMoveLineDown => 'Перемістити рядок униз';
+  @override
+  String get commandDuplicateLineUp => 'Дублювати рядок угору';
+  @override
+  String get commandDuplicateLineDown => 'Дублювати рядок униз';
+  @override
+  String get commandDeleteLine => 'Видалити рядок';
+  @override
+  String get commandInsertLineBelow => 'Вставити рядок нижче';
+  @override
+  String get commandInsertLineAbove => 'Вставити рядок вище';
+  @override
+  String get commandSelectLine => 'Виділити рядок';
+  @override
   String get toolMindMapSubtitle =>
       'Замінює список під курсором на карту думок';
 

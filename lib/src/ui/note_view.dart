@@ -12,9 +12,11 @@ import 'package:niman/src/editor/task_items.dart';
 import 'package:niman/src/editor/task_items_edit.dart';
 import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/links/parser.dart';
+import 'package:niman/src/markdown/edit/line_command.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
 import 'package:niman/src/ui/note_footer.dart';
+import 'package:niman/src/ui/note_line_commands.dart';
 import 'package:niman/src/ui/note_links.dart';
 import 'package:niman/src/ui/note_load_error.dart';
 import 'package:niman/src/ui/note_place.dart';
@@ -319,6 +321,16 @@ final class _NoteViewState extends State<NoteView>
 
   @override
   void insertEisenhower() => _parts.commands.insertEisenhowerMatrixAtCaret();
+
+  /// The line commands: move, copy, delete, open and select lines (#1391).
+  late final NoteLineCommands _lineCommands = NoteLineCommands(
+    canInsert: () => _parts.canInsert,
+    focus: _parts.refocus,
+    sourceView: () => _parts.sourceViewKey.currentState,
+  );
+
+  @override
+  void runLineCommand(LineCommand command) => _lineCommands.run(command);
 
   @override
   Future<bool> attachFiles(List<String> paths) =>

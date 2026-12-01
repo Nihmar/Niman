@@ -3500,6 +3500,22 @@ final class IcelandicStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Breyta lista í hugarkort';
   @override
+  String get commandMoveLineUp => 'Færa línu upp';
+  @override
+  String get commandMoveLineDown => 'Færa línu niður';
+  @override
+  String get commandDuplicateLineUp => 'Afrita línu upp';
+  @override
+  String get commandDuplicateLineDown => 'Afrita línu niður';
+  @override
+  String get commandDeleteLine => 'Eyða línu';
+  @override
+  String get commandInsertLineBelow => 'Setja inn línu fyrir neðan';
+  @override
+  String get commandInsertLineAbove => 'Setja inn línu fyrir ofan';
+  @override
+  String get commandSelectLine => 'Velja línu';
+  @override
   String get toolMindMapSubtitle =>
       'Skiptir listanum við bendilinn út fyrir hugarkort';
 

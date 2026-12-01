@@ -1345,6 +1345,47 @@ for `- ` or `- [ ] `.
   or at the start of each selected line — and nothing is nested or renumbered.
   The same holds for a selection that reaches into code from the lines above.
 
+### Line commands
+
+The source editor has the commands every code editor has for working on whole
+lines. Each is one undo step, is in the command palette (**Editor**), and has a
+key that can be changed in Settings → Keyboard shortcuts; on a phone the
+palette is the way to them. They work on the lines the selection touches, and a
+selection that ends at the very start of a line does not touch that line, as for
+the other commands on lines.
+
+- **Move line up / down** (`Alt+↑` / `Alt+↓`) moves the lines one place, the
+  selection staying on them. A folded heading moves with its section, and a
+  line that meets a folded section goes past all of it; the fold stays on the
+  heading. The last line of a note that does not end with a line break is still
+  the last one afterwards, and a note keeps its own line endings, CRLF
+  included.
+- **Duplicate line up / down** (`Shift+Alt+↑` / `Shift+Alt+↓`) copies the lines
+  above or below them; the selection goes to the lower copy for *down* and stays
+  on the upper one for *up*, so pressing it again goes on from there. A copy of a
+  folded heading is folded too.
+- **Delete line** (`Ctrl+Shift+K`) deletes the lines with their line breaks,
+  and a folded heading with its section. The caret goes to the line that took
+  their place, in the column it was in.
+- **Insert line below / above** (`Ctrl+Enter` / `Ctrl+Shift+Enter`) opens a new
+  line, the way Enter at the end of the line does: a list item or a quote line
+  starts the next one with its marker or its marks — also an empty item, which
+  Enter would end the list on — and a numbered list is numbered on (above the
+  item, the new item takes its number and the following ones are one up). Below a
+  folded heading is below its section, and in code, maths or the frontmatter the
+  new line is empty. In a table in live mode these two keys keep leaving the
+  table, as they always did.
+- **Select line** (`Ctrl+L`) selects the lines with their line breaks; pressed
+  again, it takes one line more.
+
+On a Mac `⌥↑` and `⌥↓` already go to the start and end of the line, so move is
+`⌃⌥↑` / `⌃⌥↓` and duplicate `⇧⌃⌥↑` / `⇧⌃⌥↓`; the others are `Ctrl` with `⌘`
+instead: `⇧⌘K`, `⌘↩`, `⇧⌘↩`, `⌘L`. A key does nothing while a text field outside
+the note — the search box, a rename — has the keyboard, so it stays what that
+field means by it; the palette and the menus run the commands whatever has the
+focus. The commands are the source editor's, in Source and Live mode; the
+WYSIWYG editor has none.
+
 ### Move to tasks
 
 Turns the checkbox items under the cursor or the selection into tasks of the

@@ -3515,6 +3515,22 @@ final class SlovakStrings extends Strings {
   String get commandConvertListToMindMap =>
       'Previesť zoznam na myšlienkovú mapu';
   @override
+  String get commandMoveLineUp => 'Presunúť riadok nahor';
+  @override
+  String get commandMoveLineDown => 'Presunúť riadok nadol';
+  @override
+  String get commandDuplicateLineUp => 'Duplikovať riadok nahor';
+  @override
+  String get commandDuplicateLineDown => 'Duplikovať riadok nadol';
+  @override
+  String get commandDeleteLine => 'Odstrániť riadok';
+  @override
+  String get commandInsertLineBelow => 'Vložiť riadok pod';
+  @override
+  String get commandInsertLineAbove => 'Vložiť riadok nad';
+  @override
+  String get commandSelectLine => 'Vybrať riadok';
+  @override
   String get toolMindMapSubtitle =>
       'Nahradí zoznam na kurzore myšlienkovou mapou';
 

@@ -3515,6 +3515,22 @@ final class SwedishStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Omvandla lista till tankekarta';
   @override
+  String get commandMoveLineUp => 'Flytta rad uppåt';
+  @override
+  String get commandMoveLineDown => 'Flytta rad nedåt';
+  @override
+  String get commandDuplicateLineUp => 'Duplicera rad uppåt';
+  @override
+  String get commandDuplicateLineDown => 'Duplicera rad nedåt';
+  @override
+  String get commandDeleteLine => 'Ta bort rad';
+  @override
+  String get commandInsertLineBelow => 'Infoga rad nedanför';
+  @override
+  String get commandInsertLineAbove => 'Infoga rad ovanför';
+  @override
+  String get commandSelectLine => 'Markera rad';
+  @override
   String get toolMindMapSubtitle =>
       'Ersätter listan vid markören med en tankekarta';
 

@@ -96,6 +96,22 @@ own commands keep off them, so a combination means one thing: `Ctrl/⌘+B`
 is bold inside an editor and the side panel outside one, the one overlap
 the two have always shared.
 
+Lines, in the source editor (see [editing](editing.md#line-commands)):
+
+- `Alt+↑` / `Alt+↓` — move the line, or the selected lines, up and down; a
+  folded heading moves with its section
+- `Shift+Alt+↑` / `Shift+Alt+↓` — copy the lines above or below
+- `Ctrl+Shift+K` — delete the lines
+- `Ctrl+Enter` / `Ctrl+Shift+Enter` — open a line below or above, carrying the
+  list or quote marks as Enter does (in a table in live mode they leave the
+  table)
+- `Ctrl+L` — select the line, with its line break; again, one more line
+
+On a Mac, where `⌥↑` and `⌥↓` go to the line's ends, move is `⌃⌥↑` / `⌃⌥↓` and
+copy `⇧⌃⌥↑` / `⇧⌃⌥↓`, and the others are `⇧⌘K`, `⌘↩`, `⇧⌘↩` and `⌘L`. These
+commands are in the palette, changeable in Settings → Keyboard shortcuts, and a
+key does nothing while a text field outside the note has the keyboard.
+
 Moving and selecting in the source editor, on Windows and Linux:
 
 - `←` / `→` — one character; on a selection, without `Shift`, they close it

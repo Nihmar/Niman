@@ -37,6 +37,7 @@ import 'package:niman/src/markdown/edit/caret_motion.dart';
 import 'package:niman/src/markdown/edit/caret_spot.dart';
 import 'package:niman/src/markdown/edit/edit_history.dart';
 import 'package:niman/src/markdown/edit/edit_step.dart';
+import 'package:niman/src/markdown/edit/line_command.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/markdown/render/scroll_anchor.dart';
@@ -407,6 +408,10 @@ final class MarkdownSourceViewState extends State<MarkdownSourceView> {
   /// Folds the section under the heading on [line], or unfolds it
   /// ([SourceEditor.toggleFold]).
   void toggleFold(int line) => _editor.toggleFold(line);
+
+  /// Runs a line command on the lines the selection touches, as one undo
+  /// step ([SourceEditor.lineCommands]).
+  void runLineCommand(LineCommand command) => _editor.lineCommands.run(command);
 
   /// Selects everything.
   void selectAll() => _editor.selectAll();

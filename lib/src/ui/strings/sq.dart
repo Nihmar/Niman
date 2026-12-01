@@ -3531,6 +3531,22 @@ final class AlbanianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Shndërro listën në hartë mendore';
   @override
+  String get commandMoveLineUp => 'Zhvendos rreshtin lart';
+  @override
+  String get commandMoveLineDown => 'Zhvendos rreshtin poshtë';
+  @override
+  String get commandDuplicateLineUp => 'Dyfisho rreshtin lart';
+  @override
+  String get commandDuplicateLineDown => 'Dyfisho rreshtin poshtë';
+  @override
+  String get commandDeleteLine => 'Fshi rreshtin';
+  @override
+  String get commandInsertLineBelow => 'Fut një rresht poshtë';
+  @override
+  String get commandInsertLineAbove => 'Fut një rresht sipër';
+  @override
+  String get commandSelectLine => 'Zgjidh rreshtin';
+  @override
   String get toolMindMapSubtitle =>
       'Zëvendëson listën te kursori me një hartë mendore';
 

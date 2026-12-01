@@ -537,6 +537,30 @@ abstract base class Strings {
   String get eisenhowerMatrix;
   String get commandInsertMindMap;
   String get commandConvertListToMindMap;
+
+  /// The palette's Move line up (#1391).
+  String get commandMoveLineUp;
+
+  /// The palette's Move line down.
+  String get commandMoveLineDown;
+
+  /// The palette's Duplicate line up.
+  String get commandDuplicateLineUp;
+
+  /// The palette's Duplicate line down.
+  String get commandDuplicateLineDown;
+
+  /// The palette's Delete line.
+  String get commandDeleteLine;
+
+  /// The palette's Insert line below.
+  String get commandInsertLineBelow;
+
+  /// The palette's Insert line above.
+  String get commandInsertLineAbove;
+
+  /// The palette's Select line.
+  String get commandSelectLine;
   String get tallySourceLabel;
   String get tallyCutLabel;
   String get tallyCutDash;

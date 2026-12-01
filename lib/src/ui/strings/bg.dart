@@ -3521,6 +3521,22 @@ final class BulgarianStrings extends Strings {
   String get commandConvertListToMindMap =>
       'Превърни списъка в интелектуална карта';
   @override
+  String get commandMoveLineUp => 'Премести реда нагоре';
+  @override
+  String get commandMoveLineDown => 'Премести реда надолу';
+  @override
+  String get commandDuplicateLineUp => 'Дублирай реда нагоре';
+  @override
+  String get commandDuplicateLineDown => 'Дублирай реда надолу';
+  @override
+  String get commandDeleteLine => 'Изтрий реда';
+  @override
+  String get commandInsertLineBelow => 'Вмъкни ред отдолу';
+  @override
+  String get commandInsertLineAbove => 'Вмъкни ред отгоре';
+  @override
+  String get commandSelectLine => 'Избери реда';
+  @override
   String get toolMindMapSubtitle =>
       'Заменя списъка при курсора с интелектуална карта';
 

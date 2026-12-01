@@ -3504,6 +3504,22 @@ final class CzechStrings extends Strings {
   String get commandConvertListToMindMap =>
       'Převést seznam na myšlenkovou mapu';
   @override
+  String get commandMoveLineUp => 'Přesunout řádek nahoru';
+  @override
+  String get commandMoveLineDown => 'Přesunout řádek dolů';
+  @override
+  String get commandDuplicateLineUp => 'Duplikovat řádek nahoru';
+  @override
+  String get commandDuplicateLineDown => 'Duplikovat řádek dolů';
+  @override
+  String get commandDeleteLine => 'Smazat řádek';
+  @override
+  String get commandInsertLineBelow => 'Vložit řádek pod';
+  @override
+  String get commandInsertLineAbove => 'Vložit řádek nad';
+  @override
+  String get commandSelectLine => 'Vybrat řádek';
+  @override
   String get toolMindMapSubtitle =>
       'Nahradí seznam na kurzoru myšlenkovou mapou';
 

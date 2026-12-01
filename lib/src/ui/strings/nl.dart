@@ -3548,6 +3548,22 @@ final class DutchStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Lijst omzetten in mindmap';
   @override
+  String get commandMoveLineUp => 'Regel omhoog verplaatsen';
+  @override
+  String get commandMoveLineDown => 'Regel omlaag verplaatsen';
+  @override
+  String get commandDuplicateLineUp => 'Regel omhoog dupliceren';
+  @override
+  String get commandDuplicateLineDown => 'Regel omlaag dupliceren';
+  @override
+  String get commandDeleteLine => 'Regel verwijderen';
+  @override
+  String get commandInsertLineBelow => 'Regel eronder invoegen';
+  @override
+  String get commandInsertLineAbove => 'Regel erboven invoegen';
+  @override
+  String get commandSelectLine => 'Regel selecteren';
+  @override
   String get toolMindMapSubtitle =>
       'Vervangt de lijst bij de cursor door een mindmap';
 

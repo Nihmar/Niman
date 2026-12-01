@@ -134,6 +134,30 @@ enum AppCommand {
   /// Paste the clipboard's HTML as Markdown at the caret (#531).
   pasteAsMarkdown,
 
+  /// Move the lines the selection touches one place up (#1391).
+  moveLineUp,
+
+  /// Move them one place down (#1391).
+  moveLineDown,
+
+  /// Copy them above (#1391).
+  duplicateLineUp,
+
+  /// Copy them below (#1391).
+  duplicateLineDown,
+
+  /// Delete them (#1391).
+  deleteLine,
+
+  /// Open a line below, as Enter at the end of the line does (#1391).
+  insertLineBelow,
+
+  /// Open a line above (#1391).
+  insertLineAbove,
+
+  /// Select the lines, line breaks included (#1391).
+  selectLine,
+
   /// Write the note on screen out as a file (#24).
   exportNote,
 
@@ -359,6 +383,63 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
     AppCommand.pasteAsMarkdown,
     SingleActivator(LogicalKeyboardKey.keyV, control: true, shift: true),
   ),
+  // The line commands, VS Code's keys (#1391). On a Mac Option+Up and
+  // Option+Down go to the line's ends, so move and duplicate take Control
+  // too; the rest follow the usual swap of Ctrl for Command.
+  AppShortcut(
+    AppCommand.moveLineUp,
+    SingleActivator(LogicalKeyboardKey.arrowUp, alt: true),
+    apple: SingleActivator(
+      LogicalKeyboardKey.arrowUp,
+      control: true,
+      alt: true,
+    ),
+  ),
+  AppShortcut(
+    AppCommand.moveLineDown,
+    SingleActivator(LogicalKeyboardKey.arrowDown, alt: true),
+    apple: SingleActivator(
+      LogicalKeyboardKey.arrowDown,
+      control: true,
+      alt: true,
+    ),
+  ),
+  AppShortcut(
+    AppCommand.duplicateLineUp,
+    SingleActivator(LogicalKeyboardKey.arrowUp, alt: true, shift: true),
+    apple: SingleActivator(
+      LogicalKeyboardKey.arrowUp,
+      control: true,
+      alt: true,
+      shift: true,
+    ),
+  ),
+  AppShortcut(
+    AppCommand.duplicateLineDown,
+    SingleActivator(LogicalKeyboardKey.arrowDown, alt: true, shift: true),
+    apple: SingleActivator(
+      LogicalKeyboardKey.arrowDown,
+      control: true,
+      alt: true,
+      shift: true,
+    ),
+  ),
+  AppShortcut(
+    AppCommand.deleteLine,
+    SingleActivator(LogicalKeyboardKey.keyK, control: true, shift: true),
+  ),
+  AppShortcut(
+    AppCommand.insertLineBelow,
+    SingleActivator(LogicalKeyboardKey.enter, control: true),
+  ),
+  AppShortcut(
+    AppCommand.insertLineAbove,
+    SingleActivator(LogicalKeyboardKey.enter, control: true, shift: true),
+  ),
+  AppShortcut(
+    AppCommand.selectLine,
+    SingleActivator(LogicalKeyboardKey.keyL, control: true),
+  ),
   // F11, the key that means fullscreen elsewhere: the issue's
   // Ctrl+Shift+Z is redo in both editors.
   // F11 shows the desktop on a Mac; ⌃⌘F is its full screen.
@@ -518,6 +599,14 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.convertListToMindMap => AppStrings.commandConvertListToMindMap,
   AppCommand.moveToTasks => AppStrings.moveToTasks,
   AppCommand.pasteAsMarkdown => AppStrings.pasteAsMarkdown,
+  AppCommand.moveLineUp => AppStrings.commandMoveLineUp,
+  AppCommand.moveLineDown => AppStrings.commandMoveLineDown,
+  AppCommand.duplicateLineUp => AppStrings.commandDuplicateLineUp,
+  AppCommand.duplicateLineDown => AppStrings.commandDuplicateLineDown,
+  AppCommand.deleteLine => AppStrings.commandDeleteLine,
+  AppCommand.insertLineBelow => AppStrings.commandInsertLineBelow,
+  AppCommand.insertLineAbove => AppStrings.commandInsertLineAbove,
+  AppCommand.selectLine => AppStrings.commandSelectLine,
   AppCommand.exportNote => AppStrings.exportTitle,
   AppCommand.recognizeText => AppStrings.ocrRecognizeAction,
   AppCommand.exportLibrary => AppStrings.exportLibraryTitle,
@@ -666,6 +755,12 @@ const Map<AppCommand, List<SingleActivator>> _alsoShipped = {
   ],
   AppCommand.zoomOut: [
     SingleActivator(LogicalKeyboardKey.numpadSubtract, control: true),
+  ],
+  AppCommand.insertLineBelow: [
+    SingleActivator(LogicalKeyboardKey.numpadEnter, control: true),
+  ],
+  AppCommand.insertLineAbove: [
+    SingleActivator(LogicalKeyboardKey.numpadEnter, control: true, shift: true),
   ],
 };
 

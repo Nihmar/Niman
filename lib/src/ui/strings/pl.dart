@@ -3558,6 +3558,22 @@ final class PolishStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Przekształć listę w mapę myśli';
   @override
+  String get commandMoveLineUp => 'Przenieś wiersz w górę';
+  @override
+  String get commandMoveLineDown => 'Przenieś wiersz w dół';
+  @override
+  String get commandDuplicateLineUp => 'Powiel wiersz w górę';
+  @override
+  String get commandDuplicateLineDown => 'Powiel wiersz w dół';
+  @override
+  String get commandDeleteLine => 'Usuń wiersz';
+  @override
+  String get commandInsertLineBelow => 'Wstaw wiersz poniżej';
+  @override
+  String get commandInsertLineAbove => 'Wstaw wiersz powyżej';
+  @override
+  String get commandSelectLine => 'Zaznacz wiersz';
+  @override
   String get toolMindMapSubtitle => 'Zastępuje listę pod kursorem mapą myśli';
 
   @override

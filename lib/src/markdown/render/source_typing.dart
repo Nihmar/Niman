@@ -192,7 +192,7 @@ final class SourceTyping {
     if (_tableEnter()) return true;
     if (start != end) return false;
     final buffer = _buffer();
-    if (!_isPlainLine(buffer.lineOf(start))) return false;
+    if (!isPlainLine(buffer.lineOf(start))) return false;
     // The rule is `enterEdit`'s: a list item behind its quote marks is
     // carried on, a quote line starts the next with its marks, an empty
     // nested item goes back a level (#1049).
@@ -212,7 +212,7 @@ final class SourceTyping {
   /// maths or frontmatter, where a dash starts nothing. Answered by the
   /// colours the view already keeps, so the two cannot disagree about what a
   /// list is.
-  bool _isPlainLine(int index) {
+  bool isPlainLine(int index) {
     if (index < 0 || index >= _buffer().lineCount) return true;
     for (final token in _tokensOf(index)) {
       if (token.kind == TokenKind.codeFence ||
@@ -238,7 +238,7 @@ final class SourceTyping {
   /// fenced or indented code block, a line of display maths, or an inline code
   /// or maths span over the character.
   ///
-  /// Answered by the colours the view already keeps, as [_isPlainLine] is, so
+  /// Answered by the colours the view already keeps, as [isPlainLine] is, so
   /// the two cannot disagree about what the note reads as code. A span is
   /// drawn as several runs — its delimiters, its text — and they are disjoint,
   /// so the character the offset stands on is the one to ask about: a caret
@@ -287,7 +287,7 @@ final class SourceTyping {
         selection.isCollapsed &&
         ListRow(buffer.lineAt(touched.first)).head == null;
     for (var line = touched.first; !text && line <= touched.last; line++) {
-      text = !_isPlainLine(line);
+      text = !isPlainLine(line);
     }
     final edit = (text ? plainIndentEdit : listIndentEdit)(
       buffer,

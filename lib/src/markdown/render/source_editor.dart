@@ -20,6 +20,7 @@ import 'package:niman/src/markdown/render/source_editor_controls.dart';
 import 'package:niman/src/markdown/render/source_editor_layout.dart';
 import 'package:niman/src/markdown/render/source_folds.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
+import 'package:niman/src/markdown/render/source_line_commands.dart';
 import 'package:niman/src/markdown/render/source_rows.dart';
 import 'package:niman/src/markdown/render/source_sections.dart';
 import 'package:niman/src/markdown/render/source_styling.dart';
@@ -661,6 +662,42 @@ final class SourceEditor extends ChangeNotifier {
     tableEnter: () => controls.tableKeys.enter(),
     onPaste: () => actions.onPaste,
   );
+
+  /// The line commands: move, duplicate, delete, insert and select lines
+  /// (#1391).
+  late final SourceLineCommands lineCommands = SourceLineCommands(
+    buffer: () => buffer,
+    selection: () => selection,
+    folds: () => folds,
+    indentWidth: () => behaviour.indentWidth,
+    isPlainLine: typing.isPlainLine,
+    tableExit: () => controls.tableKeys.exit(),
+    select: (next) => applySelection(next, rebuild: true, reveal: true),
+    // A step of its own, as every command the shell asks for.
+    replace: (start, end, text, {caret, verbatim = false}) => replaceRange(
+      start,
+      end,
+      text,
+      caret: caret,
+      verbatim: verbatim,
+      alone: true,
+    ),
+    restoreFolds: _restoreFolds,
+  );
+
+  /// Folds the sections an edit unfolded because it touched their lines, at
+  /// the lines they moved to.
+  void _restoreFolds(List<(int, int)> restored) {
+    layout.rows.reshape(() {
+      for (final (line, end) in restored) {
+        if (line < buffer.lineCount && end <= buffer.lineCount) {
+          folds.fold(line, end);
+        }
+      }
+      return true;
+    });
+    rebuild();
+  }
 
   /// Deletes the selection, or what is before the caret: one character, or a
   /// word with [word] ([SourceTyping.delete]).

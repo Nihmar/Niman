@@ -3532,6 +3532,22 @@ final class ItalianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Converti elenco in mappa mentale';
   @override
+  String get commandMoveLineUp => 'Sposta riga su';
+  @override
+  String get commandMoveLineDown => 'Sposta riga giù';
+  @override
+  String get commandDuplicateLineUp => 'Duplica riga sopra';
+  @override
+  String get commandDuplicateLineDown => 'Duplica riga sotto';
+  @override
+  String get commandDeleteLine => 'Elimina riga';
+  @override
+  String get commandInsertLineBelow => 'Inserisci riga sotto';
+  @override
+  String get commandInsertLineAbove => 'Inserisci riga sopra';
+  @override
+  String get commandSelectLine => 'Seleziona riga';
+  @override
   String get toolMindMapSubtitle =>
       'Sostituisce con una mappa mentale l’elenco in cui si trova il cursore';
 

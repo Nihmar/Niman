@@ -3526,6 +3526,22 @@ final class GalicianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Converter lista en mapa mental';
   @override
+  String get commandMoveLineUp => 'Mover a liña cara arriba';
+  @override
+  String get commandMoveLineDown => 'Mover a liña cara abaixo';
+  @override
+  String get commandDuplicateLineUp => 'Duplicar a liña cara arriba';
+  @override
+  String get commandDuplicateLineDown => 'Duplicar a liña cara abaixo';
+  @override
+  String get commandDeleteLine => 'Eliminar a liña';
+  @override
+  String get commandInsertLineBelow => 'Inserir liña debaixo';
+  @override
+  String get commandInsertLineAbove => 'Inserir liña enriba';
+  @override
+  String get commandSelectLine => 'Seleccionar a liña';
+  @override
   String get toolMindMapSubtitle =>
       'Substitúe a lista no cursor por un mapa mental';
 

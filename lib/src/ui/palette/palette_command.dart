@@ -73,6 +73,14 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.convertListToMindMap ||
   AppCommand.moveToTasks ||
   AppCommand.pasteAsMarkdown ||
+  AppCommand.moveLineUp ||
+  AppCommand.moveLineDown ||
+  AppCommand.duplicateLineUp ||
+  AppCommand.duplicateLineDown ||
+  AppCommand.deleteLine ||
+  AppCommand.insertLineBelow ||
+  AppCommand.insertLineAbove ||
+  AppCommand.selectLine ||
   AppCommand.markdownCheatsheet => PaletteGroup.editor,
   AppCommand.toggleSidebar ||
   AppCommand.toggleDock ||

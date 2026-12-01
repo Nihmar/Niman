@@ -67,7 +67,7 @@ const int _firstRead = 32;
       if (counting.run[next] == at) {
         expected += 1;
         text.write(
-          _renumbered(rows[at], rows[at].head!.markerFor(expected + 1)),
+          renumberedLine(rows[at], rows[at].head!.markerFor(expected + 1)),
         );
         next++;
       } else {
@@ -87,7 +87,7 @@ const int _firstRead = 32;
 
 /// [row]'s line with its marker replaced by [marker], the rest — the quote
 /// marks, the indent as it was written, what the item says — untouched.
-String _renumbered(ListRow row, String marker) {
+String renumberedLine(ListRow row, String marker) {
   final head = row.head!;
   return '${row.marks}${row.body.substring(0, row.lead)}$marker'
       '${row.body.substring(row.lead + head.marker.length)}${row.cr}';

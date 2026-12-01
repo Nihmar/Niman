@@ -3482,6 +3482,22 @@ final class DanishStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Konverter liste til mindmap';
   @override
+  String get commandMoveLineUp => 'Flyt linje op';
+  @override
+  String get commandMoveLineDown => 'Flyt linje ned';
+  @override
+  String get commandDuplicateLineUp => 'Duplikér linje opad';
+  @override
+  String get commandDuplicateLineDown => 'Duplikér linje nedad';
+  @override
+  String get commandDeleteLine => 'Slet linje';
+  @override
+  String get commandInsertLineBelow => 'Indsæt linje nedenunder';
+  @override
+  String get commandInsertLineAbove => 'Indsæt linje ovenover';
+  @override
+  String get commandSelectLine => 'Markér linje';
+  @override
   String get toolMindMapSubtitle =>
       'Erstatter listen ved markøren med et mindmap';
 

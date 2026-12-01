@@ -3544,6 +3544,22 @@ final class LithuanianStrings extends Strings {
   String get commandConvertListToMindMap =>
       'Konvertuoti sąrašą į minčių žemėlapį';
   @override
+  String get commandMoveLineUp => 'Perkelti eilutę aukštyn';
+  @override
+  String get commandMoveLineDown => 'Perkelti eilutę žemyn';
+  @override
+  String get commandDuplicateLineUp => 'Dubliuoti eilutę aukštyn';
+  @override
+  String get commandDuplicateLineDown => 'Dubliuoti eilutę žemyn';
+  @override
+  String get commandDeleteLine => 'Ištrinti eilutę';
+  @override
+  String get commandInsertLineBelow => 'Įterpti eilutę žemiau';
+  @override
+  String get commandInsertLineAbove => 'Įterpti eilutę aukščiau';
+  @override
+  String get commandSelectLine => 'Pasirinkti eilutę';
+  @override
   String get toolMindMapSubtitle =>
       'Pakeičia sąrašą prie žymeklio minčių žemėlapiu';
 

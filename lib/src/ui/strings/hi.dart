@@ -3456,6 +3456,22 @@ final class HindiStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'सूची को माइंड मैप में बदलें';
   @override
+  String get commandMoveLineUp => 'पंक्ति ऊपर ले जाएँ';
+  @override
+  String get commandMoveLineDown => 'पंक्ति नीचे ले जाएँ';
+  @override
+  String get commandDuplicateLineUp => 'पंक्ति ऊपर दोहराएँ';
+  @override
+  String get commandDuplicateLineDown => 'पंक्ति नीचे दोहराएँ';
+  @override
+  String get commandDeleteLine => 'पंक्ति हटाएँ';
+  @override
+  String get commandInsertLineBelow => 'नीचे पंक्ति जोड़ें';
+  @override
+  String get commandInsertLineAbove => 'ऊपर पंक्ति जोड़ें';
+  @override
+  String get commandSelectLine => 'पंक्ति चुनें';
+  @override
   String get toolMindMapSubtitle => 'कर्सर पर सूची को माइंड मैप से बदलता है';
 
   @override

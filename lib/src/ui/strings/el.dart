@@ -3624,6 +3624,22 @@ final class GreekStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Μετατροπή λίστας σε νοητικό χάρτη';
   @override
+  String get commandMoveLineUp => 'Μετακίνηση γραμμής προς τα πάνω';
+  @override
+  String get commandMoveLineDown => 'Μετακίνηση γραμμής προς τα κάτω';
+  @override
+  String get commandDuplicateLineUp => 'Αντιγραφή γραμμής προς τα πάνω';
+  @override
+  String get commandDuplicateLineDown => 'Αντιγραφή γραμμής προς τα κάτω';
+  @override
+  String get commandDeleteLine => 'Διαγραφή γραμμής';
+  @override
+  String get commandInsertLineBelow => 'Εισαγωγή γραμμής από κάτω';
+  @override
+  String get commandInsertLineAbove => 'Εισαγωγή γραμμής από πάνω';
+  @override
+  String get commandSelectLine => 'Επιλογή γραμμής';
+  @override
   String get toolMindMapSubtitle =>
       'Αντικαθιστά τη λίστα στον δείκτη με νοητικό χάρτη';
 

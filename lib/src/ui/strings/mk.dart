@@ -3533,6 +3533,22 @@ final class MacedonianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Претвори листа во ментална мапа';
   @override
+  String get commandMoveLineUp => 'Премести ред нагоре';
+  @override
+  String get commandMoveLineDown => 'Премести ред надолу';
+  @override
+  String get commandDuplicateLineUp => 'Дуплирај ред нагоре';
+  @override
+  String get commandDuplicateLineDown => 'Дуплирај ред надолу';
+  @override
+  String get commandDeleteLine => 'Избриши ред';
+  @override
+  String get commandInsertLineBelow => 'Вметни ред подолу';
+  @override
+  String get commandInsertLineAbove => 'Вметни ред погоре';
+  @override
+  String get commandSelectLine => 'Избери ред';
+  @override
   String get toolMindMapSubtitle =>
       'Ја заменува листата на курсорот со ментална мапа';
 

@@ -11,6 +11,7 @@ import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/editor/task_items.dart';
 import 'package:niman/src/editor/task_items_edit.dart';
 import 'package:niman/src/history/history_manifest.dart';
+import 'package:niman/src/markdown/edit/line_command.dart';
 import 'package:niman/src/search/tag_repo.dart';
 import 'package:niman/src/ui/dock/history_dock_pane.dart';
 import 'package:niman/src/ui/dock/outline_dock_pane.dart';
@@ -63,6 +64,9 @@ final class _Note implements NoteViewHandle {
 
   @override
   void insertEisenhower() {}
+
+  @override
+  void runLineCommand(LineCommand command) {}
 
   @override
   void convertListToMindMap() {}

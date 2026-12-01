@@ -1,0 +1,28 @@
+import 'package:flutter/widgets.dart';
+import 'package:niman/src/markdown/edit/line_command.dart';
+import 'package:niman/src/ui/app_shortcuts.dart';
+
+/// The [AppCommand]s that run a [LineCommand] on the note on screen (#1391),
+/// each with the one it runs.
+///
+/// Their keys are the editor's: a text field elsewhere on screen keeps them
+/// (see `ShellCommands.keyHandlers`), and the Mac's menu bar, whose keys
+/// reach it before the note does, leaves them to the note.
+const Map<AppCommand, LineCommand> lineCommandOf = {
+  AppCommand.moveLineUp: LineCommand.moveUp,
+  AppCommand.moveLineDown: LineCommand.moveDown,
+  AppCommand.duplicateLineUp: LineCommand.duplicateUp,
+  AppCommand.duplicateLineDown: LineCommand.duplicateDown,
+  AppCommand.deleteLine: LineCommand.delete,
+  AppCommand.insertLineBelow: LineCommand.insertBelow,
+  AppCommand.insertLineAbove: LineCommand.insertAbove,
+  AppCommand.selectLine: LineCommand.select,
+};
+
+/// Whether a text field has the keyboard: the note's editor is no text field
+/// in this sense (it paints its own text), a search box, a rename field or the
+/// find bar is.
+bool textFieldHasFocus() =>
+    FocusManager.instance.primaryFocus?.context
+        ?.findAncestorWidgetOfExactType<EditableText>() !=
+    null;

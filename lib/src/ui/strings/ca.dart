@@ -3563,6 +3563,22 @@ final class CatalanStrings extends Strings {
   String get commandConvertListToMindMap =>
       'Converteix la llista en mapa mental';
   @override
+  String get commandMoveLineUp => 'Mou la línia amunt';
+  @override
+  String get commandMoveLineDown => 'Mou la línia avall';
+  @override
+  String get commandDuplicateLineUp => 'Duplica la línia amunt';
+  @override
+  String get commandDuplicateLineDown => 'Duplica la línia avall';
+  @override
+  String get commandDeleteLine => 'Elimina la línia';
+  @override
+  String get commandInsertLineBelow => 'Insereix una línia a sota';
+  @override
+  String get commandInsertLineAbove => 'Insereix una línia a sobre';
+  @override
+  String get commandSelectLine => 'Selecciona la línia';
+  @override
   String get toolMindMapSubtitle =>
       'Reemplaça la llista del cursor per un mapa mental';
 

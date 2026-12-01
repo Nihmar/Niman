@@ -82,6 +82,14 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.insertColumns ||
   AppCommand.insertEisenhower ||
   AppCommand.convertListToMindMap ||
+  AppCommand.moveLineUp ||
+  AppCommand.moveLineDown ||
+  AppCommand.duplicateLineUp ||
+  AppCommand.duplicateLineDown ||
+  AppCommand.deleteLine ||
+  AppCommand.insertLineBelow ||
+  AppCommand.insertLineAbove ||
+  AppCommand.selectLine ||
   AppCommand.pasteAsMarkdown ||
   AppCommand.exportNote ||
   AppCommand.newTaskForNote ||

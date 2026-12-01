@@ -3529,6 +3529,22 @@ final class FinnishStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Muunna luettelo miellekartaksi';
   @override
+  String get commandMoveLineUp => 'Siirrä rivi ylös';
+  @override
+  String get commandMoveLineDown => 'Siirrä rivi alas';
+  @override
+  String get commandDuplicateLineUp => 'Kopioi rivi ylös';
+  @override
+  String get commandDuplicateLineDown => 'Kopioi rivi alas';
+  @override
+  String get commandDeleteLine => 'Poista rivi';
+  @override
+  String get commandInsertLineBelow => 'Lisää rivi alle';
+  @override
+  String get commandInsertLineAbove => 'Lisää rivi ylle';
+  @override
+  String get commandSelectLine => 'Valitse rivi';
+  @override
   String get toolMindMapSubtitle =>
       'Korvaa kohdistimen luettelon miellekartalla';
 

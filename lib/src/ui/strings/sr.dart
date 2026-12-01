@@ -3526,6 +3526,22 @@ final class SerbianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Претвори листу у мапу ума';
   @override
+  String get commandMoveLineUp => 'Помери ред горе';
+  @override
+  String get commandMoveLineDown => 'Помери ред доле';
+  @override
+  String get commandDuplicateLineUp => 'Дуплирај ред нагоре';
+  @override
+  String get commandDuplicateLineDown => 'Дуплирај ред надоле';
+  @override
+  String get commandDeleteLine => 'Обриши ред';
+  @override
+  String get commandInsertLineBelow => 'Уметни ред испод';
+  @override
+  String get commandInsertLineAbove => 'Уметни ред изнад';
+  @override
+  String get commandSelectLine => 'Изабери ред';
+  @override
   String get toolMindMapSubtitle => 'Замењује листу на курзору мапом ума';
 
   @override

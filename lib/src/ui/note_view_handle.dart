@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/editor/task_items.dart';
 import 'package:niman/src/editor/task_items_edit.dart';
+import 'package:niman/src/markdown/edit/line_command.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/spellcheck/spell_issue.dart';
 
@@ -107,6 +108,11 @@ abstract interface class NoteViewHandle {
   /// Puts an Eisenhower matrix at the caret, on lines of its own, one undo
   /// step, the caret in its first quadrant (#1139).
   void insertEisenhower();
+
+  /// Runs a line command (move, copy, delete, open or select lines) on the
+  /// lines the editor's selection touches, one undo step; nothing where the
+  /// source editor is not on screen (#1391).
+  void runLineCommand(LineCommand command);
 
   /// Puts [text] in place of the selection, as a paste does, one undo
   /// step; what the note stored, and where, or null when the note takes

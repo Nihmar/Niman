@@ -3531,6 +3531,22 @@ final class CroatianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Pretvori popis u mentalnu mapu';
   @override
+  String get commandMoveLineUp => 'Pomakni redak gore';
+  @override
+  String get commandMoveLineDown => 'Pomakni redak dolje';
+  @override
+  String get commandDuplicateLineUp => 'Dupliciraj redak prema gore';
+  @override
+  String get commandDuplicateLineDown => 'Dupliciraj redak prema dolje';
+  @override
+  String get commandDeleteLine => 'Izbriši redak';
+  @override
+  String get commandInsertLineBelow => 'Umetni redak ispod';
+  @override
+  String get commandInsertLineAbove => 'Umetni redak iznad';
+  @override
+  String get commandSelectLine => 'Odaberi redak';
+  @override
   String get toolMindMapSubtitle =>
       'Zamjenjuje popis na pokazivaču mentalnom mapom';
 

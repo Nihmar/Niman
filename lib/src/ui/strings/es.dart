@@ -3555,6 +3555,22 @@ final class SpanishStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Convertir la lista en mapa mental';
   @override
+  String get commandMoveLineUp => 'Mover línea hacia arriba';
+  @override
+  String get commandMoveLineDown => 'Mover línea hacia abajo';
+  @override
+  String get commandDuplicateLineUp => 'Duplicar línea hacia arriba';
+  @override
+  String get commandDuplicateLineDown => 'Duplicar línea hacia abajo';
+  @override
+  String get commandDeleteLine => 'Eliminar línea';
+  @override
+  String get commandInsertLineBelow => 'Insertar línea debajo';
+  @override
+  String get commandInsertLineAbove => 'Insertar línea encima';
+  @override
+  String get commandSelectLine => 'Seleccionar línea';
+  @override
   String get toolMindMapSubtitle =>
       'Reemplaza la lista del cursor por un mapa mental';
 

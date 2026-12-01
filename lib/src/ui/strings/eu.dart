@@ -3541,6 +3541,22 @@ final class BasqueStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Bihurtu zerrenda mapa mental';
   @override
+  String get commandMoveLineUp => 'Eraman lerroa gora';
+  @override
+  String get commandMoveLineDown => 'Eraman lerroa behera';
+  @override
+  String get commandDuplicateLineUp => 'Bikoiztu lerroa gorantz';
+  @override
+  String get commandDuplicateLineDown => 'Bikoiztu lerroa beherantz';
+  @override
+  String get commandDeleteLine => 'Ezabatu lerroa';
+  @override
+  String get commandInsertLineBelow => 'Txertatu lerroa azpian';
+  @override
+  String get commandInsertLineAbove => 'Txertatu lerroa gainean';
+  @override
+  String get commandSelectLine => 'Hautatu lerroa';
+  @override
   String get toolMindMapSubtitle =>
       'Kurtsorean dagoen zerrenda mapa mental batekin ordezkatzen du';
 

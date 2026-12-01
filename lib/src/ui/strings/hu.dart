@@ -3516,6 +3516,22 @@ final class HungarianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Lista átalakítása elmetérképpé';
   @override
+  String get commandMoveLineUp => 'Sor mozgatása felfelé';
+  @override
+  String get commandMoveLineDown => 'Sor mozgatása lefelé';
+  @override
+  String get commandDuplicateLineUp => 'Sor másolása felfelé';
+  @override
+  String get commandDuplicateLineDown => 'Sor másolása lefelé';
+  @override
+  String get commandDeleteLine => 'Sor törlése';
+  @override
+  String get commandInsertLineBelow => 'Sor beszúrása alá';
+  @override
+  String get commandInsertLineAbove => 'Sor beszúrása fölé';
+  @override
+  String get commandSelectLine => 'Sor kijelölése';
+  @override
   String get toolMindMapSubtitle =>
       'A kurzornál lévő listát elmetérképre cseréli';
 

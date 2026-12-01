@@ -3496,6 +3496,22 @@ final class LatvianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Pārvērst sarakstu prāta kartē';
   @override
+  String get commandMoveLineUp => 'Pārvietot rindu uz augšu';
+  @override
+  String get commandMoveLineDown => 'Pārvietot rindu uz leju';
+  @override
+  String get commandDuplicateLineUp => 'Dublēt rindu uz augšu';
+  @override
+  String get commandDuplicateLineDown => 'Dublēt rindu uz leju';
+  @override
+  String get commandDeleteLine => 'Dzēst rindu';
+  @override
+  String get commandInsertLineBelow => 'Ievietot rindu zemāk';
+  @override
+  String get commandInsertLineAbove => 'Ievietot rindu augstāk';
+  @override
+  String get commandSelectLine => 'Atlasīt rindu';
+  @override
   String get toolMindMapSubtitle =>
       'Aizstāj sarakstu pie kursora ar prāta karti';
 

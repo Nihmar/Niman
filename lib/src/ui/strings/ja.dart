@@ -3200,6 +3200,22 @@ final class JapaneseStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'リストをマインドマップに変換';
   @override
+  String get commandMoveLineUp => '行を上へ移動';
+  @override
+  String get commandMoveLineDown => '行を下へ移動';
+  @override
+  String get commandDuplicateLineUp => '行を上に複製';
+  @override
+  String get commandDuplicateLineDown => '行を下に複製';
+  @override
+  String get commandDeleteLine => '行を削除';
+  @override
+  String get commandInsertLineBelow => '下に行を挿入';
+  @override
+  String get commandInsertLineAbove => '上に行を挿入';
+  @override
+  String get commandSelectLine => '行を選択';
+  @override
   String get toolMindMapSubtitle => 'カーソル位置のリストをマインドマップに置き換えます';
 
   @override

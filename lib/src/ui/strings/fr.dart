@@ -3616,6 +3616,22 @@ final class FrenchStrings extends Strings {
   String get commandConvertListToMindMap =>
       'Convertir la liste en carte mentale';
   @override
+  String get commandMoveLineUp => 'Déplacer la ligne vers le haut';
+  @override
+  String get commandMoveLineDown => 'Déplacer la ligne vers le bas';
+  @override
+  String get commandDuplicateLineUp => 'Dupliquer la ligne vers le haut';
+  @override
+  String get commandDuplicateLineDown => 'Dupliquer la ligne vers le bas';
+  @override
+  String get commandDeleteLine => 'Supprimer la ligne';
+  @override
+  String get commandInsertLineBelow => 'Insérer une ligne dessous';
+  @override
+  String get commandInsertLineAbove => 'Insérer une ligne dessus';
+  @override
+  String get commandSelectLine => 'Sélectionner la ligne';
+  @override
   String get toolMindMapSubtitle =>
       'Remplace la liste au curseur par une carte mentale';
 

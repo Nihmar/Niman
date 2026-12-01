@@ -328,6 +328,10 @@ list at the end says what else it still lacks.
 - **Spell check** is the system's own (the one TextEdit and Mail use),
   in the languages the Mac has; the per-library personal dictionary
   applies on top.
+- **Line keys in the editor** (move, copy, delete, open and select lines,
+  see [editing](editing.md#line-commands)) cannot be `⌥↑` and `⌥↓`, which go to
+  the line's ends there: move is `⌃⌥↑` / `⌃⌥↓` and copy `⇧⌃⌥↑` / `⇧⌃⌥↓`; a
+  menu item shows no key for them, the note takes it first.
 - **Text keys in the editor** are the Mac's: `⌥` for a word, `⌘` for the
   row's (and then the line's) and the note's ends, `⌥↑` and `⌥↓` to the
   ends of the line where Windows and Linux have `Ctrl+↑` and `Ctrl+↓` for
@@ -666,6 +670,10 @@ ones used lately. The pin on a command's row pins and unpins it, and
 `Alt+P` does the same to the selected row. Pins belong to the device,
 like the shortcuts, and a pinned command still shows only where it can
 run.
+
+**Line commands** (move, copy, delete, open and select lines) are keys and
+palette entries on every platform, and the palette is the way to them on a
+phone or a tablet without a keyboard (see [editing](editing.md#line-commands)).
 
 **Keyboard shortcuts** can be changed wherever there is a keyboard: on
 Linux, Windows and macOS, and on Android, iPadOS and iOS with a hardware

@@ -3460,6 +3460,22 @@ final class TurkishStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Listeyi zihin haritasına dönüştür';
   @override
+  String get commandMoveLineUp => 'Satırı yukarı taşı';
+  @override
+  String get commandMoveLineDown => 'Satırı aşağı taşı';
+  @override
+  String get commandDuplicateLineUp => 'Satırı yukarı çoğalt';
+  @override
+  String get commandDuplicateLineDown => 'Satırı aşağı çoğalt';
+  @override
+  String get commandDeleteLine => 'Satırı sil';
+  @override
+  String get commandInsertLineBelow => 'Altına satır ekle';
+  @override
+  String get commandInsertLineAbove => 'Üstüne satır ekle';
+  @override
+  String get commandSelectLine => 'Satırı seç';
+  @override
   String get toolMindMapSubtitle =>
       'İmleçteki listeyi zihin haritasıyla değiştirir';
 

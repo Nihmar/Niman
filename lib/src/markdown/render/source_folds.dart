@@ -159,6 +159,22 @@ final class SourceFolds {
     return at >= 0 && line < _foldedRanges[at].$2;
   }
 
+  /// The lines `[start, end)` the folds hide that [line] is one of, or null
+  /// when it is shown: the range's first line is the one after the heading
+  /// that hides it.
+  ({int start, int end})? foldedRangeAt(int line) {
+    final at = _startingAtOrBefore(_foldedRanges, line);
+    if (at < 0 || line >= _foldedRanges[at].$2) return null;
+    return (start: _foldedRanges[at].$1, end: _foldedRanges[at].$2);
+  }
+
+  /// The folds whose heading stands on a line of `[from, to)`: each
+  /// heading's line, and the end of the section it hides.
+  List<(int, int)> foldedWithin(int from, int to) => <(int, int)>[
+    for (final MapEntry(key: anchor, value: end) in _folded.entries)
+      if (anchor >= from && anchor < to) (anchor, end),
+  ];
+
   /// The row [line] is drawn in; a hidden line answers the row of the
   /// heading that hides it, which is where it would be.
   int rowOf(int line) {

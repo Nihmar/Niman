@@ -3526,6 +3526,22 @@ final class SlovenianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Pretvori seznam v miselni vzorec';
   @override
+  String get commandMoveLineUp => 'Premakni vrstico navzgor';
+  @override
+  String get commandMoveLineDown => 'Premakni vrstico navzdol';
+  @override
+  String get commandDuplicateLineUp => 'Podvoji vrstico navzgor';
+  @override
+  String get commandDuplicateLineDown => 'Podvoji vrstico navzdol';
+  @override
+  String get commandDeleteLine => 'Izbriši vrstico';
+  @override
+  String get commandInsertLineBelow => 'Vstavi vrstico spodaj';
+  @override
+  String get commandInsertLineAbove => 'Vstavi vrstico zgoraj';
+  @override
+  String get commandSelectLine => 'Izberi vrstico';
+  @override
   String get toolMindMapSubtitle =>
       'Zamenja seznam pri kazalki z miselnim vzorcem';
 

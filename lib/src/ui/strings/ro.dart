@@ -3566,6 +3566,22 @@ final class RomanianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Transformă lista în hartă mentală';
   @override
+  String get commandMoveLineUp => 'Mută linia în sus';
+  @override
+  String get commandMoveLineDown => 'Mută linia în jos';
+  @override
+  String get commandDuplicateLineUp => 'Duplică linia în sus';
+  @override
+  String get commandDuplicateLineDown => 'Duplică linia în jos';
+  @override
+  String get commandDeleteLine => 'Șterge linia';
+  @override
+  String get commandInsertLineBelow => 'Inserează o linie dedesubt';
+  @override
+  String get commandInsertLineAbove => 'Inserează o linie deasupra';
+  @override
+  String get commandSelectLine => 'Selectează linia';
+  @override
   String get toolMindMapSubtitle =>
       'Înlocuiește lista de la cursor cu o hartă mentală';
 

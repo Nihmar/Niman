@@ -3544,6 +3544,22 @@ final class BelarusianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Пераўтварыць спіс у карту думак';
   @override
+  String get commandMoveLineUp => 'Перамясціць радок уверх';
+  @override
+  String get commandMoveLineDown => 'Перамясціць радок уніз';
+  @override
+  String get commandDuplicateLineUp => 'Дубліраваць радок уверх';
+  @override
+  String get commandDuplicateLineDown => 'Дубліраваць радок уніз';
+  @override
+  String get commandDeleteLine => 'Выдаліць радок';
+  @override
+  String get commandInsertLineBelow => 'Уставіць радок ніжэй';
+  @override
+  String get commandInsertLineAbove => 'Уставіць радок вышэй';
+  @override
+  String get commandSelectLine => 'Вылучыць радок';
+  @override
   String get toolMindMapSubtitle => 'Замяняе спіс пад курсорам на карту думак';
 
   @override

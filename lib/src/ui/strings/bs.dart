@@ -3532,6 +3532,22 @@ final class BosnianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Pretvori listu u mentalnu mapu';
   @override
+  String get commandMoveLineUp => 'Pomjeri red gore';
+  @override
+  String get commandMoveLineDown => 'Pomjeri red dolje';
+  @override
+  String get commandDuplicateLineUp => 'Dupliraj red prema gore';
+  @override
+  String get commandDuplicateLineDown => 'Dupliraj red prema dolje';
+  @override
+  String get commandDeleteLine => 'Izbriši red';
+  @override
+  String get commandInsertLineBelow => 'Umetni red ispod';
+  @override
+  String get commandInsertLineAbove => 'Umetni red iznad';
+  @override
+  String get commandSelectLine => 'Odaberi red';
+  @override
   String get toolMindMapSubtitle =>
       'Zamjenjuje listu na kursoru mentalnom mapom';
 

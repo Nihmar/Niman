@@ -3453,6 +3453,22 @@ final class EstonianStrings extends Strings {
   @override
   String get commandConvertListToMindMap => 'Teisenda loend mõttemapiks';
   @override
+  String get commandMoveLineUp => 'Teisalda rida üles';
+  @override
+  String get commandMoveLineDown => 'Teisalda rida alla';
+  @override
+  String get commandDuplicateLineUp => 'Dubleeri rida üles';
+  @override
+  String get commandDuplicateLineDown => 'Dubleeri rida alla';
+  @override
+  String get commandDeleteLine => 'Kustuta rida';
+  @override
+  String get commandInsertLineBelow => 'Lisa rida allapoole';
+  @override
+  String get commandInsertLineAbove => 'Lisa rida ülespoole';
+  @override
+  String get commandSelectLine => 'Vali rida';
+  @override
   String get toolMindMapSubtitle => 'Asendab kursoril oleva loendi mõttemapiga';
 
   @override

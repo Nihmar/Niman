@@ -3105,6 +3105,22 @@ final class ChineseStrings extends Strings {
   @override
   String get commandConvertListToMindMap => '将列表转换为思维导图';
   @override
+  String get commandMoveLineUp => '上移行';
+  @override
+  String get commandMoveLineDown => '下移行';
+  @override
+  String get commandDuplicateLineUp => '向上复制行';
+  @override
+  String get commandDuplicateLineDown => '向下复制行';
+  @override
+  String get commandDeleteLine => '删除行';
+  @override
+  String get commandInsertLineBelow => '在下方插入行';
+  @override
+  String get commandInsertLineAbove => '在上方插入行';
+  @override
+  String get commandSelectLine => '选择行';
+  @override
   String get toolMindMapSubtitle => '将光标处的列表替换为思维导图';
 
   @override
