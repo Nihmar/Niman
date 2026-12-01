@@ -35,6 +35,7 @@ import 'package:niman/src/ui/note_disk.dart';
 import 'package:niman/src/ui/note_edit_commands.dart';
 import 'package:niman/src/ui/note_find_keys.dart';
 import 'package:niman/src/ui/note_frontmatter_panel.dart';
+import 'package:niman/src/ui/note_history_keeper.dart';
 import 'package:niman/src/ui/note_inserts.dart';
 import 'package:niman/src/ui/note_link_actions.dart';
 import 'package:niman/src/ui/note_links.dart';
@@ -122,8 +123,30 @@ final class NoteViewParts {
     landings: (path) => view.services.unsavedTracker?.landings(path) ?? 0,
     restored: (path) =>
         view.services.unsavedTracker?.takeRestored(path) ?? false,
+    keeper: keeper,
     alive: mounted,
   );
+
+  /// What the note's undo does when its editor goes and when the note is
+  /// opened again (#1406).
+  late final NoteHistoryKeeper keeper = NoteHistoryKeeper(
+    store: () => view.services.closedHistories,
+    root: () => view.services.libraryRoot,
+  );
+
+  /// The editor of the note at [path] is going — the tab closed, or the view
+  /// taken by another note: [save] writes what it holds, and its undo history
+  /// is kept for the session. Answers the save.
+  Future<void> closing(String path, Future<void> Function() save) {
+    final history = session.surface?.history;
+    // A note with nothing owed to its file, and no save running, is what its
+    // stamp says it is, or it was changed from outside.
+    final settled = !saves.dirty && !saves.busy;
+    final stamp = settled ? disk.stamp : null;
+    final saved = save();
+    keeper.park(path, history, saved, unchanged: stamp);
+    return saved;
+  }
 
   /// Where the note is read: the memento it hands in as it is left, and the
   /// place it is put back at (#23).

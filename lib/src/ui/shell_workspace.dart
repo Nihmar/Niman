@@ -11,6 +11,7 @@ library;
 import 'dart:async';
 
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/markdown/edit/closed_note_histories.dart';
 import 'package:niman/src/workspace/note_history.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -339,12 +340,19 @@ final class ShellWorkspace {
       if (moved != path) _lengths[moved] = _lengths.remove(path)!;
     }
     history.moved(from, to);
+    // The undo of a closed note goes with it (#1406).
+    if (_session.root case final root?) {
+      ClosedNoteHistories.shared.moved(root, from, to);
+    }
     controller.update((w) => w.renamed(from, to));
   }
 
   /// [path] is gone: a note, or a folder with notes under it.
   void deleted(String path) {
     history.forget(path);
+    if (_session.root case final root?) {
+      ClosedNoteHistories.shared.deleted(root, path);
+    }
     controller.update((w) => w.deleted(path));
   }
 

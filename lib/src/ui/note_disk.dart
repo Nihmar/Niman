@@ -52,13 +52,15 @@ final class NoteDisk {
   NoteFraming framing = NoteFraming.plain;
 
   /// Reads the note at [path] to open it; throws what the read failed with.
-  Future<NoteOpened> open(String path) async {
+  /// With [fingerprint] the file's fingerprint is worked out with the read
+  /// (#1406).
+  Future<NoteOpened> open(String path, {bool fingerprint = false}) async {
     final seam = readNote();
     if (seam != null) {
       // The test seam: content per the injected reader.
       return (content: await seam(path), ready: null);
     }
-    final loaded = await loadNote(path);
+    final loaded = await loadNote(path, fingerprint: fingerprint);
     if (loaded is NoteReadFailure) throw loaded;
     final ready = loaded as LoadedNote;
     return (content: ready.text, ready: ready);

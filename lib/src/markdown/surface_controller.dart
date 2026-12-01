@@ -37,7 +37,7 @@ final class MarkdownSurfaceController {
   /// built it off the UI isolate; without it the count is empty and
   /// [buildWords] fills it in.
   new(this.buffer, {int caret = 0, EditHistory? history, WordCount? words})
-    : history = history ?? EditHistory(),
+    : _history = history ?? EditHistory(),
       words = words ?? WordCount(),
       _pending = SelectionModel.at(caret.clamp(0, buffer.length));
 
@@ -45,7 +45,17 @@ final class MarkdownSurfaceController {
   final SourceBuffer buffer;
 
   /// Its undo history — the shell's, so it survives the view.
-  final EditHistory history;
+  EditHistory get history => _history;
+  EditHistory _history;
+
+  /// Takes [kept] as the note's undo history: the one it had when it was
+  /// last closed, for a note opened again with the text that history ends at
+  /// (#1406). Before the note is shown, and only over a history with nothing
+  /// in it.
+  void adoptHistory(EditHistory kept) {
+    if (_history.canUndo || _history.canRedo) return;
+    _history = kept;
+  }
 
   /// The note's word count, kept current by its edits: no pass over the text
   /// when a reader asks, and none after a pause in the typing

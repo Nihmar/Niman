@@ -22,6 +22,7 @@ import 'package:meta/meta.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/markdown/line_ending.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
+import 'package:niman/src/markdown/note_fingerprint.dart';
 import 'package:niman/src/markdown/note_framing.dart';
 import 'package:niman/src/markdown/note_read_failure.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
@@ -35,6 +36,7 @@ final class LoadedNote {
     required this.buffer,
     this.framing = NoteFraming.plain,
     this.stamp,
+    this.fingerprint,
   });
 
   /// The note's text, its line endings `\n`.
@@ -53,6 +55,10 @@ final class LoadedNote {
   /// the read would match the new file while [text] is the old one, and the
   /// note would never be reloaded. Null when the file could not be stat'ed.
   final DiskStamp? stamp;
+
+  /// The fingerprint of the file's bytes, worked out here — the bytes are in
+  /// hand — when the caller asked for it (#1406); null otherwise.
+  final NoteFingerprint? fingerprint;
 }
 
 /// A note's text as it is written, read for a reload: [text] with the
@@ -99,7 +105,12 @@ String normalizedLineEndings(String text, {LineEnding? dominant}) {
 /// The closure crosses to the isolate with nothing but [path] in it, which
 /// is why this is a top-level function: one made inside a widget's state
 /// carries the state with it, and the isolate refuses it.
-Future<Object> loadNote(String path) => Isolate.run(() => loadNoteSync(path));
+///
+/// With [fingerprint] the file's fingerprint comes with it (#1406): worked
+/// out here, off the UI isolate, for a note whose undo was kept when it was
+/// closed and is to be told whether this is the text it ended at.
+Future<Object> loadNote(String path, {bool fingerprint = false}) =>
+    Isolate.run(() => loadNoteSync(path, fingerprint: fingerprint));
 
 /// Reads the text of the note at [path], in an isolate: a [NoteTextRead] —
 /// the text as it is written, with the file's stamp from before the read —
@@ -143,7 +154,11 @@ NoteReadFailure _unreadable(String path, FileSystemException error) =>
 /// on its own for the test that counts its decodes. [readBytes] is the
 /// test's seam for the read itself.
 @visibleForTesting
-Object loadNoteSync(String path, {List<int> Function(String path)? readBytes}) {
+Object loadNoteSync(
+  String path, {
+  List<int> Function(String path)? readBytes,
+  bool fingerprint = false,
+}) {
   // Before the read, not after it (see [LoadedNote.stamp]).
   final stamp = DiskStamp.of(path);
   final DecodedNote? read;
@@ -163,6 +178,7 @@ Object loadNoteSync(String path, {List<int> Function(String path)? readBytes}) {
     buffer: SourceBuffer.fromText(text),
     framing: framing,
     stamp: _vouched(stamp, bytes),
+    fingerprint: fingerprint ? NoteFingerprint.ofBytes(bytes) : null,
   );
 }
 

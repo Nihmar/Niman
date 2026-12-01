@@ -4,6 +4,7 @@ import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/library/attachment_store.dart';
 import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
+import 'package:niman/src/markdown/edit/closed_note_histories.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/note_save_pipeline.dart';
 import 'package:niman/src/ui/note_tasks_host.dart';
@@ -25,6 +26,7 @@ final class NoteServices {
     this.tasks,
     this.features,
     this.unsavedTracker,
+    this.closedHistories,
     this.spellCheck,
     this.saveNote,
     this.saveNoteStream,
@@ -69,6 +71,11 @@ final class NoteServices {
   /// (most widget tests). The view reports its note's live revision pair,
   /// so the tracker never holds a copy of the text.
   final UnsavedTracker? unsavedTracker;
+
+  /// Where a closed note's undo history is kept for the session (#1406), so
+  /// that opening it again with the same text brings it back; null keeps
+  /// none.
+  final ClosedNoteHistories? closedHistories;
 
   /// The editor's spelling state (T-PP-09): underlines misspelled prose.
   /// Null (most widget tests, and a platform without hunspell) draws none.

@@ -508,7 +508,13 @@ final class _NoteViewState extends State<NoteView>
       _parts.place.hand(oldWidget.path);
       // Persist the outgoing note under its own path before the buffer is
       // replaced by the incoming one: the _load below resets it.
-      _closed(oldWidget.path, _parts.saves.saveOutgoing(oldWidget.path));
+      _closed(
+        oldWidget.path,
+        _parts.closing(
+          oldWidget.path,
+          () => _parts.saves.saveOutgoing(oldWidget.path),
+        ),
+      );
       // The tracker now sees the incoming path (the adapter reads it
       // live) — re-read the dirty set so the guard does not act on the
       // outgoing note.
@@ -587,7 +593,7 @@ final class _NoteViewState extends State<NoteView>
     _parts.saves.cancel();
     _parts.previewTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
-    _closed(widget.path, _parts.saves.close());
+    _closed(widget.path, _parts.closing(widget.path, _parts.saves.close));
     _parts.session
       ..removeListener(_parts.onSession)
       ..dispose();

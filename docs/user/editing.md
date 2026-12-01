@@ -228,8 +228,9 @@ last used on this device (`editorKind`); **Settings → Editor** has a
 switch for **Markdown source** and one for **WYSIWYG**, to offer both or
 only one (the last one on cannot be switched off). The last few tabs you looked at keep everything
 behind them, undo included. Older ones come back to where you left them
-(caret, selection, scroll) but start a fresh undo history. A very long
-note keeps its editor only while it is on screen.
+(caret, selection, scroll), and their undo history comes back too as long
+as the note is the same as when you left it (see *Undo and redo*). A very
+long note keeps its editor only while it is on screen.
 
 **On a phone** (upright or turned: one note on one screen, never panes or
 tabs) the notes you open stay open after you go back to the
@@ -643,6 +644,16 @@ stays. A change over a long stretch of the note keeps only what it changed:
 Replace All one piece per match, Tidy the lines that differ, a format command
 the words it touched rather than their line, and a long deletion — the whole
 note selected and deleted — the note's own text where it stands, not a copy.
+
+A note you close keeps its undo history for the rest of the session, in memory
+only and never written anywhere: close its tab, let it fall out of the tabs the
+app keeps open, or switch library, and open it again, and Undo goes back past
+the reopen. It comes back only when the note is exactly the text you left, so
+a note changed on disk in the meantime (by another program, or a sync)
+starts with an empty history. Renaming or moving the note, or its folder,
+carries the history to its new place; deleting it drops it. All the closed
+notes together keep up to about 64 MB of undo text, the one closed longest ago
+going first; quitting the app forgets it all.
 
 A note undone back to the text on the disk is the saved text: it is not marked
 unsaved and is not written again, and an outside change to it is adopted as it

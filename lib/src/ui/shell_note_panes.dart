@@ -6,6 +6,7 @@ import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/text_scale.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/markdown/edit/closed_note_histories.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
@@ -313,6 +314,7 @@ final class ShellNotePanes {
     onOpenNote: openNote,
     features: controller.librarySettings.features,
     unsavedTracker: unsaved,
+    closedHistories: ClosedNoteHistories.shared,
     spellCheck: spellCheck,
     saveNote: noteSaverFor(controller, mustExist: true),
     saveNoteStream: noteStreamSaverFor(controller, mustExist: true),
