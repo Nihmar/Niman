@@ -1574,6 +1574,14 @@ final class JapaneseStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'ノートのプロパティを上に表示します。開くまで閉じており、スクロールすると引っ込みます。';
+
+  @override
+  String get convertHtmlOnPasteTitle => '貼り付け時に HTML を変換';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Web ページからコピーしたテキストを Markdown として貼り付けます。このとき「Markdown '
+      'として貼り付け」コマンドはプレーンテキストを貼り付けます。';
   @override
   String get frontmatterShowRaw => '生の YAML';
   @override

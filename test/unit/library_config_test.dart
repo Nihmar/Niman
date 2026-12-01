@@ -810,6 +810,23 @@ void main() {
       },
     );
 
+    test(
+      'converting HTML on paste is a device key, off by default (#1397)',
+      () {
+        expect(LibraryConfig.defaults.convertHtmlOnPaste, isFalse);
+        expect(LibraryConfig.deviceKeys, contains('convertHtmlOnPaste'));
+        final on = LibraryConfig.defaults.copyWith(convertHtmlOnPaste: true);
+        expect(on.deviceJsonMap()['convertHtmlOnPaste'], isTrue);
+        expect(on.libraryJsonMap().containsKey('convertHtmlOnPaste'), isFalse);
+        expect(LibraryConfig.fromJsonMap(on.toJsonMap()), on);
+        expect(
+          LibraryConfig.fromJsonMap(const {'convertHtmlOnPaste': 'yes'})
+              .convertHtmlOnPaste,
+          isFalse,
+        );
+      },
+    );
+
     test('the Files pane view is a device key, list by default (#727)', () {
       expect(LibraryConfig.defaults.treeView, TreeView.list);
       expect(LibraryConfig.deviceKeys, contains('treeView'));

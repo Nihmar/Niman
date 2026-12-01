@@ -1704,6 +1704,14 @@ final class CatalanStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Mostra les propietats de la nota a sobre. Tancat fins que '
       'l’obriu, i s’aparta en desplaçar-vos.';
+
+  @override
+  String get convertHtmlOnPasteTitle => "Converteix l'HTML en enganxar";
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      "El text copiat d'una pàgina web s'enganxa com a Markdown. L'ordre "
+      '«Enganxa com a Markdown» enganxa llavors el text net.';
   @override
   String get frontmatterShowRaw => 'YAML en brut';
   @override

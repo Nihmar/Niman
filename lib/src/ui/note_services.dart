@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/capture/paste/clipboard_html.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/library/attachment_store.dart';
 import 'package:niman/src/links/library_links.dart';
@@ -35,6 +36,7 @@ final class NoteServices {
     this.pickImagePath,
     this.importImage,
     this.readClipboardFiles,
+    this.readClipboardHtml,
     this.onOpenNote,
     this.keepFindOptions,
   });
@@ -119,6 +121,11 @@ final class NoteServices {
   /// Reads the paths of the files on the clipboard, which a paste attaches
   /// (#1249); the default is the platform's reader. Tests inject a seam.
   final Future<List<String>> Function()? readClipboardFiles;
+
+  /// Reads the clipboard's HTML, which a paste converts to Markdown when the
+  /// library asks for it (#1397); the default is the platform's reader.
+  /// Tests inject a seam.
+  final Future<ClipboardHtml?> Function()? readClipboardHtml;
 
   /// Opens a note by library-relative path, then (optionally) jumps to a
   /// heading; the shell implements it (T-M3-07).

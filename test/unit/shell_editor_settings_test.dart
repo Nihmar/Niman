@@ -103,6 +103,10 @@ final class _CountedReads implements LibrarySession, LibraryPreferences {
   Future<String> get findOptions => _read(_inner.librarySettings.findOptions);
 
   @override
+  Future<bool> get convertHtmlOnPaste =>
+      _read(_inner.librarySettings.convertHtmlOnPaste);
+
+  @override
   Future<bool> get tidyOnClose => _read(_inner.librarySettings.tidyOnClose);
 
   @override
@@ -232,6 +236,18 @@ void main() {
     },
   );
 
+  test('the read picks up converting HTML on paste (#1397)', () async {
+    final session = FakeLibrarySession();
+    final off = await ShellEditorSettings.read(session);
+    expect(off.convertHtmlOnPaste, isFalse, reason: 'off until asked for');
+    expect(off.noteOptions.convertHtmlOnPaste, isFalse);
+    await session.setConvertHtmlOnPaste(enabled: true);
+    final read = await ShellEditorSettings.read(session);
+    expect(read.convertHtmlOnPaste, isTrue);
+    expect(read.noteOptions.convertHtmlOnPaste, isTrue);
+    expect(read, isNot(off));
+  });
+
   test('the read asks for the settings together (#362)', () async {
     final session = _CountedReads(FakeLibrarySession());
 
@@ -240,7 +256,7 @@ void main() {
     expect(settings, ShellEditorSettings.defaults);
     expect(
       session.reads,
-      22,
+      23,
       reason: 'every setting the session answers; the two folders ride on ops',
     );
     expect(

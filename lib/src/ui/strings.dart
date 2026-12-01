@@ -1137,6 +1137,8 @@ final class AppStrings {
   static String get frontmatterTitle => _s.frontmatterTitle;
   static String get frontmatterPanelTitle => _s.frontmatterPanelTitle;
   static String get frontmatterPanelSubtitle => _s.frontmatterPanelSubtitle;
+  static String get convertHtmlOnPasteTitle => _s.convertHtmlOnPasteTitle;
+  static String get convertHtmlOnPasteSubtitle => _s.convertHtmlOnPasteSubtitle;
   static String get frontmatterShowRaw => _s.frontmatterShowRaw;
   static String get frontmatterShowFields => _s.frontmatterShowFields;
   static String get frontmatterAddField => _s.frontmatterAddField;

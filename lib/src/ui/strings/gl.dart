@@ -1684,6 +1684,14 @@ final class GalicianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Amosa as propiedades da nota enriba. Pechado ata que o abras, '
       'e retírase ao desprazarte.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Converter o HTML ao pegar';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'O texto copiado dunha páxina web pégase como Markdown. O comando '
+      '«Pegar como Markdown» pega entón o texto sen formato.';
   @override
   String get frontmatterShowRaw => 'YAML en bruto';
   @override

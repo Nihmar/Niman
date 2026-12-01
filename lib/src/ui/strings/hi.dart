@@ -1648,6 +1648,14 @@ final class HindiStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'नोट के गुण उसके ऊपर दिखाता है। जब तक आप इसे न खोलें बंद रहता '
       'है, और स्क्रॉल करने पर हट जाता है।';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'चिपकाते समय HTML बदलें';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'वेब पेज से कॉपी किया गया पाठ Markdown के रूप में चिपकाया जाता है। '
+      'तब «Markdown के रूप में चिपकाएँ» आदेश सादा पाठ चिपकाता है।';
   @override
   String get frontmatterShowRaw => 'कच्चा YAML';
   @override

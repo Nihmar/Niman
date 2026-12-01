@@ -401,6 +401,18 @@ final class OpenLibraryPreferences implements LibraryPreferences {
     await _settings.edit((c) => c.copyWith(findOptions: options));
   }
 
+  /// Whether a plain paste of a web page's HTML goes in as Markdown.
+  @override
+  Future<bool> get convertHtmlOnPaste async =>
+      (await _settings.config).convertHtmlOnPaste;
+
+  /// Sets (and persists) the convert-HTML-on-paste toggle.
+  @override
+  Future<void> setConvertHtmlOnPaste({required bool enabled}) async {
+    _log.info('convert HTML on paste set to $enabled');
+    await _settings.edit((c) => c.copyWith(convertHtmlOnPaste: enabled));
+  }
+
   /// The interface text size.
   @override
   Future<double> get uiTextScale async => (await _settings.config).uiTextScale;

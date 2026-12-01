@@ -1683,6 +1683,14 @@ final class PortugueseStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Mostra as propriedades da nota por cima. Fechado até o '
       'abrires, e sai da frente ao deslocares.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Converter HTML ao colar';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'O texto copiado de uma página web é colado como Markdown. O '
+      'comando «Colar como Markdown» cola então o texto simples.';
   @override
   String get frontmatterShowRaw => 'YAML em bruto';
   @override

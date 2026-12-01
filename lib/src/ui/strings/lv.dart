@@ -1667,6 +1667,14 @@ final class LatvianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Rāda piezīmes rekvizītus virs tās. Aizvērts, līdz to atverat, '
       'un aiziet, kad ritina.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Pārvērst HTML ielīmējot';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'No tīmekļa lapas nokopēts teksts tiek ielīmēts kā Markdown. '
+      'Komanda “Ielīmēt kā Markdown” tad ielīmē vienkāršu tekstu.';
   @override
   String get frontmatterShowRaw => 'Neapstrādāts YAML';
   @override

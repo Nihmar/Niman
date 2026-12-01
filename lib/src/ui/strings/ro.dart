@@ -1690,6 +1690,14 @@ final class RomanianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Arată proprietățile notei deasupra ei. Închis până îl '
       'deschizi, și se retrage când derulezi.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Convertește HTML la lipire';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Textul copiat dintr-o pagină web este lipit ca Markdown. Comanda '
+      '„Lipește ca Markdown” lipește atunci textul simplu.';
   @override
   String get frontmatterShowRaw => 'YAML brut';
   @override

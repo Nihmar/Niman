@@ -93,6 +93,7 @@ final class LibraryConfig {
     this.newCardsPerDay = defaultNewCardsPerDay,
     this.editorToolbar = '',
     this.findOptions = '',
+    this.convertHtmlOnPaste = false,
     this.uiTextScale = defaultTextScale,
     this.noteTextScale = defaultTextScale,
     this.sourceFont = defaultSourceFont,
@@ -292,6 +293,12 @@ final class LibraryConfig {
   /// (#1394); empty when none is.
   final String findOptions;
 
+  /// Whether a plain paste whose clipboard carries a web page's HTML goes in
+  /// as Markdown (#1397), and Paste as Markdown pastes the plain text. Off by
+  /// default; kept on the device, since what a clipboard holds is the
+  /// device's.
+  final bool convertHtmlOnPaste;
+
   /// How much larger than shipped the interface text is (default 1.0).
   ///
   /// Per library rather than per install (user, 2026-09-09): the size a
@@ -405,6 +412,7 @@ final class LibraryConfig {
     int? newCardsPerDay,
     String? editorToolbar,
     String? findOptions,
+    bool? convertHtmlOnPaste,
     double? uiTextScale,
     double? noteTextScale,
     SourceFont? sourceFont,
@@ -464,6 +472,7 @@ final class LibraryConfig {
       newCardsPerDay: newCardsPerDay ?? this.newCardsPerDay,
       editorToolbar: editorToolbar ?? this.editorToolbar,
       findOptions: findOptions ?? this.findOptions,
+      convertHtmlOnPaste: convertHtmlOnPaste ?? this.convertHtmlOnPaste,
       uiTextScale: uiTextScale ?? this.uiTextScale,
       noteTextScale: noteTextScale ?? this.noteTextScale,
       sourceFont: sourceFont ?? this.sourceFont,
@@ -523,6 +532,7 @@ final class LibraryConfig {
     'treeView',
     'editorToolbar',
     'findOptions',
+    'convertHtmlOnPaste',
     'uiTextScale',
     'noteTextScale',
     'sourceFont',
@@ -618,6 +628,7 @@ final class LibraryConfig {
         newCardsPerDay == other.newCardsPerDay &&
         editorToolbar == other.editorToolbar &&
         findOptions == other.findOptions &&
+        convertHtmlOnPaste == other.convertHtmlOnPaste &&
         uiTextScale == other.uiTextScale &&
         noteTextScale == other.noteTextScale &&
         sourceFont == other.sourceFont &&

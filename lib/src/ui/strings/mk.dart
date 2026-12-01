@@ -1687,6 +1687,14 @@ final class MacedonianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Ги прикажува својствата на белешката над неа. Затворен додека '
       'не го отворите, и се повлекува при лизгање.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Претвори го HTML при залепување';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Текстот копиран од веб-страница се залепува како Markdown. '
+      'Командата „Залепи како Markdown“ тогаш залепува обичен текст.';
   @override
   String get frontmatterShowRaw => 'Суров YAML';
   @override

@@ -90,6 +90,14 @@ List<SettingsSearchEntry> editorSearchEntries(SettingsSearchScope scope) {
       open: () => pushEditor(SettingsKeys.linkPreview),
     ),
     SettingsSearchEntry(
+      title: AppStrings.convertHtmlOnPasteTitle,
+      area: editor,
+      rowKey: SettingsKeys.convertHtmlOnPaste,
+      value: () async => scope.onOff(on: await settings.convertHtmlOnPaste),
+      areaId: SettingsAreaId.editor,
+      open: () => pushEditor(SettingsKeys.convertHtmlOnPaste),
+    ),
+    SettingsSearchEntry(
       title: AppStrings.linkTypeTitle,
       area: editor,
       rowKey: SettingsKeys.linkType,

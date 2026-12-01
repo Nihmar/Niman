@@ -1671,6 +1671,15 @@ final class SlovenianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Prikaže lastnosti zapiska nad njim. Zaprta, dokler je ne '
       'odprete, in se umakne ob drsenju.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Pretvori HTML pri lepljenju';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Besedilo, kopirano s spletne strani, se prilepi kot Markdown. Ukaz'
+      ' '
+      '»Prilepi kot Markdown« nato prilepi navadno besedilo.';
   @override
   String get frontmatterShowRaw => 'Surovi YAML';
   @override

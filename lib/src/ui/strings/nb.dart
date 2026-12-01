@@ -1667,6 +1667,14 @@ final class NorwegianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Viser notatets egenskaper over det. Lukket til du åpner det, '
       'og viker unna når du ruller.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Konverter HTML ved innliming';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Tekst kopiert fra en nettside limes inn som Markdown. Kommandoen '
+      '«Lim inn som Markdown» limer da inn ren tekst.';
   @override
   String get frontmatterShowRaw => 'Rå YAML';
   @override

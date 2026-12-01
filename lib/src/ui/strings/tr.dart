@@ -1658,6 +1658,15 @@ final class TurkishStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Notun özelliklerini üstünde gösterir. Siz açana kadar '
       'kapalıdır ve kaydırınca çekilir.';
+
+  @override
+  String get convertHtmlOnPasteTitle => "Yapıştırırken HTML'yi dönüştür";
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Bir web sayfasından kopyalanan metin Markdown olarak yapıştırılır.'
+      ' '
+      '“Markdown olarak yapıştır” komutu bu durumda düz metni yapıştırır.';
   @override
   String get frontmatterShowRaw => 'Ham YAML';
   @override

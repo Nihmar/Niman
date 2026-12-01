@@ -1667,6 +1667,14 @@ final class DanishStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Viser notens egenskaber over den. Lukket indtil du åbner det, '
       'og væk når du ruller.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Konvertér HTML ved indsættelse';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Tekst kopieret fra en webside indsættes som Markdown. Kommandoen '
+      '»Indsæt som Markdown« indsætter så ren tekst.';
   @override
   String get frontmatterShowRaw => 'Rå YAML';
   @override

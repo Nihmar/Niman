@@ -1717,6 +1717,14 @@ final class FrenchStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Affiche les propriétés de la note au-dessus. Fermé jusqu’à '
       'son ouverture, et s’efface au défilement.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Convertir le HTML au collage';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Le texte copié depuis une page web est collé en Markdown. La '
+      'commande « Coller en Markdown » colle alors le texte brut.';
   @override
   String get frontmatterShowRaw => 'YAML brut';
   @override

@@ -1537,6 +1537,13 @@ final class ChineseStrings extends Strings {
   String get frontmatterPanelTitle => '属性面板';
   @override
   String get frontmatterPanelSubtitle => '在笔记上方显示其属性。未打开前保持折叠，滚动时自动收起。';
+
+  @override
+  String get convertHtmlOnPasteTitle => '粘贴时转换 HTML';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      '从网页复制的文本会以 Markdown 形式粘贴。此时“粘贴为 Markdown”命令将粘贴纯文本。';
   @override
   String get frontmatterShowRaw => '原始 YAML';
   @override

@@ -1701,6 +1701,15 @@ final class GermanStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Zeigt die Eigenschaften der Notiz darüber. Geschlossen, bis '
       'du sie öffnest, und tritt beim Scrollen beiseite.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'HTML beim Einfügen umwandeln';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Von einer Webseite kopierter Text wird als Markdown eingefügt. Der'
+      ' '
+      'Befehl „Als Markdown einfügen“ fügt dann den reinen Text ein.';
   @override
   String get frontmatterShowRaw => 'Rohes YAML';
   @override

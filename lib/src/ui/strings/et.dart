@@ -1654,6 +1654,15 @@ final class EstonianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Näitab märkme omadusi selle kohal. Suletud, kuni selle avad, '
       'ja taandub kerimisel.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Teisenda HTML kleepimisel';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Veebilehelt kopeeritud tekst kleebitakse Markdownina. Käsk „Kleebi'
+      ' '
+      'Markdownina“ kleebib siis lihttekstina.';
   @override
   String get frontmatterShowRaw => 'Töötlemata YAML';
   @override

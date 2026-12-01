@@ -28,6 +28,7 @@ final class NoteEditorOptions {
     this.frontmatterPanel = true,
     this.linkPreview = true,
     this.findOptions = '',
+    this.convertHtmlOnPaste = false,
   });
 
   /// Whether the editor shows the row-number column (settings toggle).
@@ -88,4 +89,7 @@ final class NoteEditorOptions {
   /// The find bar's toggles that are on, as this device keeps them (#1394):
   /// what `FindOptions.encode` wrote.
   final String findOptions;
+
+  /// Whether a plain paste of a web page's HTML goes in as Markdown (#1397).
+  final bool convertHtmlOnPaste;
 }

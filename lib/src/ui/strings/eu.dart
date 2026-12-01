@@ -1683,6 +1683,14 @@ final class BasqueStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Oharraren propietateak gainean erakusten ditu. Itxita egoten '
       'da ireki arte, eta baztertu egiten da korritzean.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Bihurtu HTMLa itsasterakoan';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Web-orri batetik kopiatutako testua Markdown gisa itsasten da. '
+      'Orduan «Itsatsi Markdown gisa» komandoak testu soila itsasten du.';
   @override
   String get frontmatterShowRaw => 'YAML gordina';
   @override

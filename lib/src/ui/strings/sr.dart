@@ -1675,6 +1675,14 @@ final class SerbianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Приказује својства белешке изнад ње. Затворен док га не '
       'отворите, и склања се при померању.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Претвори HTML при налепљивању';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Текст копиран са веб-странице налепљује се као Markdown. Наредба '
+      '„Налепи као Markdown“ тада налепљује обичан текст.';
   @override
   String get frontmatterShowRaw => 'Сирови YAML';
   @override

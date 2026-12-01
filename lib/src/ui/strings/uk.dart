@@ -1675,6 +1675,14 @@ final class UkrainianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Показує властивості нотатки над нею. Закрито, доки ви його не '
       'відкриєте, і він відступає під час прокручування.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Перетворювати HTML під час вставлення';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Текст, скопійований з вебсторінки, вставляється як Markdown. '
+      'Команда «Вставити як Markdown» тоді вставляє звичайний текст.';
   @override
   String get frontmatterShowRaw => 'Необроблений YAML';
   @override

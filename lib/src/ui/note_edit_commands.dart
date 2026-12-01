@@ -73,7 +73,10 @@ final class NoteEditCommands {
     required this.onInserted,
     required this.mindMap,
     this.lookUpAction,
+    this.pastesPlain = _never,
   });
+
+  static bool _never() => false;
 
   /// The note on the editor surface, or null before one is open.
   final MarkdownSurfaceController? Function() surface;
@@ -145,6 +148,10 @@ final class NoteEditCommands {
 
   /// The list-to-mind-map conversion, which the Tools sheet offers.
   final NoteMindMap mindMap;
+
+  /// Whether the library converts HTML on every paste, which makes the
+  /// menu's Paste as Markdown paste the plain text (#1397).
+  final bool Function() pastesPlain;
 
   /// The link button over a line of text with a URL on the clipboard.
   late final NoteClipboardLink clipboardLink = NoteClipboardLink(
@@ -302,6 +309,7 @@ final class NoteEditCommands {
       onImage: insertImage,
       onFootnote: _insertFootnote,
       onPasteMarkdown: pasteAsMarkdown(),
+      pastesPlain: pastesPlain(),
       onMoveToTasks: moveToTasks(),
       moves: moveToTasks() == null
           ? MoveAvailability.none

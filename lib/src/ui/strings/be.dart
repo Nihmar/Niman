@@ -1672,6 +1672,14 @@ final class BelarusianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Паказвае ўласцівасці нататкі над ёй. Згорнуты, пакуль вы яго '
       'не адкрыеце, і сыходзіць, калі пракруціць.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Пераўтвараць HTML пры ўстаўцы';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Тэкст, скапіяваны з вэб-старонкі, уставіцца як Markdown. Каманда '
+      '«Уставіць як Markdown» тады ўстаўляе звычайны тэкст.';
   @override
   String get frontmatterShowRaw => 'Чысты YAML';
   @override

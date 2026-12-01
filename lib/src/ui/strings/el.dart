@@ -1728,6 +1728,15 @@ final class GreekStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Δείχνει τις ιδιότητες της σημείωσης από πάνω. Κλειστός μέχρι '
       'να τον ανοίξετε, και αποσύρεται με την κύλιση.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Μετατροπή HTML κατά την επικόλληση';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Το κείμενο που αντιγράφεται από μια ιστοσελίδα επικολλάται ως '
+      'Markdown. Η εντολή «Επικόλληση ως Markdown» επικολλά τότε απλό '
+      'κείμενο.';
   @override
   String get frontmatterShowRaw => 'Ακατέργαστο YAML';
   @override

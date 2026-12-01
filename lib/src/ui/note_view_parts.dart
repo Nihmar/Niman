@@ -1,8 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/capture/paste/clipboard_files.dart';
-import 'package:niman/src/capture/paste/platform_clipboard_files.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/logging.dart';
@@ -29,11 +27,9 @@ import 'package:niman/src/markdown/surface.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
 import 'package:niman/src/preview/math_cache.dart';
 import 'package:niman/src/templates/check_state.dart';
-import 'package:niman/src/ui/capture/paste_markdown_flow.dart'
-    show readPlainClipboard;
 import 'package:niman/src/ui/dead_link_watcher.dart';
 import 'package:niman/src/ui/link_preview/note_link_preview.dart';
-import 'package:niman/src/ui/note_attach.dart';
+import 'package:niman/src/ui/note_clipboard.dart';
 import 'package:niman/src/ui/note_dead_links.dart';
 import 'package:niman/src/ui/note_disk.dart';
 import 'package:niman/src/ui/note_edit_commands.dart';
@@ -44,7 +40,6 @@ import 'package:niman/src/ui/note_link_actions.dart';
 import 'package:niman/src/ui/note_links.dart';
 import 'package:niman/src/ui/note_look_up.dart';
 import 'package:niman/src/ui/note_mind_map.dart';
-import 'package:niman/src/ui/note_paste.dart';
 import 'package:niman/src/ui/note_place.dart';
 import 'package:niman/src/ui/note_read_snapshot.dart';
 import 'package:niman/src/ui/note_read_tasks.dart';
@@ -227,46 +222,18 @@ final class NoteViewParts {
     },
   );
 
-  /// Files pasted or dropped on the note, copied into the attachments
-  /// folder and linked at the caret (#1249, #1250).
-  late final NoteAttach attach = NoteAttach(
-    libraryRoot: () => view.services.libraryRoot,
-    notePath: () => view.path,
-    linkType: () => view.options.linkType,
-    // Without the suggester, the file's name: a note's without `.md`, as a
-    // wikilink names it, anything else's with its extension.
-    wikiTarget: (path) async =>
-        await view.services.wikilinkSuggester?.targetOf(path) ??
-        (p.extension(path).toLowerCase() == '.md'
-            ? p.basenameWithoutExtension(path)
-            : p.basename(path)),
-    importFile: (root, source) =>
-        view.services.importImage?.call(root, source) ??
-        importImageToLibrary(
-          libraryRoot: root,
-          sourcePath: source,
-          attachmentsFolder: view.options.attachmentsFolder,
-        ),
-    insert: inserts.insertAttachmentLinks,
-    messenger: () => mounted() ? ScaffoldMessenger.maybeOf(context()) : null,
-  );
-
-  /// The platform's reader of the files on the clipboard (#1249).
-  late final ClipboardFilesReader clipboardFiles = platformClipboardFiles();
-
-  /// The editor's paste, before it is plain text: spreadsheet cells
-  /// become a table (#1248).
-  late final NotePaste paste = NotePaste(
+  /// The files attached to the note and what a paste does before it is
+  /// plain text (#1249, #1250, #1248, #1397).
+  late final NoteClipboard clipboard = NoteClipboard(
+    services: () => view.services,
+    options: () => view.options,
+    path: () => view.path,
     canInsert: () => canInsert,
-    clipboardFiles: () =>
-        view.services.readClipboardFiles?.call() ?? clipboardFiles.read(),
-    attach: attach.attach,
+    inserts: inserts,
     caretInCode: () => sourceViewKey.currentState?.caretInCode ?? false,
-    surroundings: inserts.surroundings,
-    selectedText: () => inserts.selectedText,
-    plainText: readPlainClipboard,
-    pasteText: inserts.pasteText,
-    replacePasted: inserts.replacePasted,
+    // The library's web capture off takes the conversion with it (#1109).
+    convertsHtml: () =>
+        view.options.convertHtmlOnPaste && view.onPasteAsMarkdown != null,
     messenger: () => mounted() ? ScaffoldMessenger.maybeOf(context()) : null,
   );
 
@@ -358,6 +325,7 @@ final class NoteViewParts {
     },
     mindMap: mindMap,
     lookUpAction: lookUp.menuAction,
+    pastesPlain: clipboard.convertsHtml,
   );
 
   /// The note's file: reading it off the UI isolate, and what it looked like

@@ -48,6 +48,7 @@ final class ShellEditorSettings {
     this.frontmatterPanel = true,
     this.lintRulesOff = LintRule.offByDefaultIds,
     this.findOptions = '',
+    this.convertHtmlOnPaste = false,
   });
 
   /// What the shell shows before the first read lands.
@@ -129,6 +130,9 @@ final class ShellEditorSettings {
   /// The find bar's toggles that are on, as this device keeps them (#1394).
   final String findOptions;
 
+  /// Whether a plain paste of a web page's HTML goes in as Markdown (#1397).
+  final bool convertHtmlOnPaste;
+
   /// What of these the note views take (#1257).
   NoteEditorOptions get noteOptions => NoteEditorOptions(
     showLineNumbers: lineNumbers,
@@ -146,6 +150,7 @@ final class ShellEditorSettings {
     frontmatterPanel: frontmatterPanel,
     linkPreview: linkPreview,
     findOptions: findOptions,
+    convertHtmlOnPaste: convertHtmlOnPaste,
   );
 
   /// The rules a tidy applies: every rule but the ones turned off.
@@ -184,6 +189,7 @@ final class ShellEditorSettings {
     final panel = settings.frontmatterPanel;
     final preview = settings.linkPreview;
     final findOptions = settings.findOptions;
+    final htmlOnPaste = settings.convertHtmlOnPaste;
     final body = (
       settings.treeSort,
       settings.treeWidth,
@@ -228,6 +234,7 @@ final class ShellEditorSettings {
     final frontmatterPanel = await panel;
     final linkPreview = await preview;
     final find = await findOptions;
+    final convertHtml = await htmlOnPaste;
     final enabled = editorsEnabled.isEmpty
         ? const {EditorKind.source, EditorKind.wysiwyg}
         : editorsEnabled;
@@ -262,6 +269,7 @@ final class ShellEditorSettings {
       frontmatterPanel: frontmatterPanel,
       lintRulesOff: lintRulesOff,
       findOptions: find,
+      convertHtmlOnPaste: convertHtml,
     );
   }
 
@@ -308,6 +316,7 @@ final class ShellEditorSettings {
       frontmatterPanel: frontmatterPanel,
       lintRulesOff: lintRulesOff ?? this.lintRulesOff,
       findOptions: findOptions ?? this.findOptions,
+      convertHtmlOnPaste: convertHtmlOnPaste,
     );
   }
 
@@ -337,6 +346,7 @@ final class ShellEditorSettings {
         frontmatterPanel == other.frontmatterPanel &&
         setEquals(lintRulesOff, other.lintRulesOff) &&
         findOptions == other.findOptions &&
+        convertHtmlOnPaste == other.convertHtmlOnPaste &&
         // The layout compares by what it is written as: two parses of the
         // same string are two objects.
         toolbarLayout.encode() == other.toolbarLayout.encode();
@@ -366,6 +376,10 @@ final class ShellEditorSettings {
     cascadeChecklist,
     // One slot for the pair, past [Object.hash]'s twenty.
     Object.hash(frontmatterPanel, linkPreview),
-    Object.hash(Object.hashAllUnordered(lintRulesOff), findOptions),
+    Object.hash(
+      Object.hashAllUnordered(lintRulesOff),
+      findOptions,
+      convertHtmlOnPaste,
+    ),
   );
 }

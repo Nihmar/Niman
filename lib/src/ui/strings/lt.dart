@@ -1673,6 +1673,15 @@ final class LithuanianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Rodo užrašo savybes virš jo. Uždarytas, kol atversite, ir '
       'pasitraukia slenkant.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Konvertuoti HTML įklijuojant';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Iš interneto puslapio nukopijuotas tekstas įklijuojamas kaip '
+      'Markdown. Tuomet komanda „Įklijuoti kaip Markdown“ įklijuoja '
+      'paprastą tekstą.';
   @override
   String get frontmatterShowRaw => 'Neapdorotas YAML';
   @override

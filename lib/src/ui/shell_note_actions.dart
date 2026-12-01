@@ -427,8 +427,17 @@ final class ShellNoteActions {
   }
 
   /// Pastes the clipboard's HTML into [note] as Markdown (#531).
-  void pasteMarkdown(NoteViewHandle note) =>
-      unawaited(pasteAsMarkdown(context(), note, read(pasteServicesProvider)));
+  ///
+  /// With the library converting HTML on every paste (#1397) the command
+  /// is the other way: the clipboard's plain text.
+  void pasteMarkdown(NoteViewHandle note) => unawaited(
+    pasteAsMarkdown(
+      context(),
+      note,
+      read(pasteServicesProvider),
+      plainOnly: settings.editor.convertHtmlOnPaste,
+    ),
+  );
 
   /// Tidies the open note's Markdown (#227).
   ///

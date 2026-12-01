@@ -1684,6 +1684,15 @@ final class HungarianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'A jegyzet tulajdonságait mutatja felette. Csukva, amíg ki nem '
       'nyitod, és elhúzódik görgetéskor.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'HTML átalakítása beillesztéskor';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'A weboldalról másolt szöveg Markdownként kerül beillesztésre. A '
+      '„Beillesztés Markdownként” parancs ilyenkor egyszerű szöveget '
+      'illeszt be.';
   @override
   String get frontmatterShowRaw => 'Nyers YAML';
   @override

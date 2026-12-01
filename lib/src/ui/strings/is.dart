@@ -1673,6 +1673,15 @@ final class IcelandicStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Sýnir eiginleika skjalsins fyrir ofan það. Lokað þar til þú '
       'opnar það, og víkur þegar skrollað er.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Umbreyta HTML við límingu';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Texti sem er afritaður af vefsíðu er límdur sem Markdown. Skipunin'
+      ' '
+      '„Líma sem Markdown“ límir þá hreinan texta.';
   @override
   String get frontmatterShowRaw => 'Hrátt YAML';
   @override

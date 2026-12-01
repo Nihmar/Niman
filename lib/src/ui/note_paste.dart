@@ -2,14 +2,19 @@
 /// a file manager are attached (#1249); cells copied from a spreadsheet, or
 /// a CSV file's lines, become a Markdown table, and a snackbar offers the
 /// text as it was (#1248). A URL pasted over a line of text makes the text a
-/// link to it (#1397), and the snackbar offers the text as it was too.
+/// link to it (#1397), and the snackbar offers the text as it was too. A web
+/// page's HTML becomes Markdown when the library asks for it (#1397).
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/capture/paste/clipboard_html.dart';
+import 'package:niman/src/capture/paste/paste_markdown.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/editor/block_padding.dart';
 import 'package:niman/src/editor/link_paste.dart';
 import 'package:niman/src/markdown/table/clipboard_table.dart';
+import 'package:niman/src/ui/capture/paste_markdown_flow.dart'
+    show offerPlainText;
 import 'package:niman/src/ui/note_view_handle.dart' show PastedText;
 import 'package:niman/src/ui/strings.dart';
 
@@ -29,6 +34,8 @@ final class NotePaste {
     required this.surroundings,
     required this.selectedText,
     required this.plainText,
+    required this.clipboardHtml,
+    required this.convertsHtml,
     required this.pasteText,
     required this.replacePasted,
     required this.messenger,
@@ -55,6 +62,12 @@ final class NotePaste {
 
   /// Reads the clipboard's plain text.
   final Future<String?> Function() plainText;
+
+  /// Reads the clipboard's HTML, and the page it came from.
+  final Future<ClipboardHtml?> Function() clipboardHtml;
+
+  /// Whether a plain paste converts the clipboard's HTML to Markdown.
+  final bool Function() convertsHtml;
 
   /// Puts text in place of the selection, one undo step.
   final PastedText? Function(String text) pasteText;
@@ -83,7 +96,7 @@ final class NotePaste {
     final table = tableFromClipboard(text);
     final around = surroundings();
     if (around == null) return false;
-    if (table == null) return _pasteText(text);
+    if (table == null) return await _pasteText(text);
     final block = padBlock(
       table.toLines().join('\n'),
       before: around.before,
@@ -101,12 +114,16 @@ final class NotePaste {
     return true;
   }
 
-  /// Pastes [text]: as a link over the selected line when it is one URL,
+  /// Pastes [text]: as a link over the selected line when it is one URL, as
+  /// Markdown when the clipboard carries HTML and the library converts it,
   /// otherwise as it is.
-  bool _pasteText(String text) {
+  Future<bool> _pasteText(String text) async {
     final url = clipboardUrl(text);
     final link = url == null ? null : linkOverSelection(selectedText(), url);
-    if (link == null) return pasteText(text) != null;
+    if (link == null) {
+      if (convertsHtml() && await _pasteHtml(text)) return true;
+      return pasteText(text) != null;
+    }
     final pasted = pasteText(link);
     if (pasted == null) return false;
     _offerText(
@@ -114,6 +131,27 @@ final class NotePaste {
       AppStrings.pastedAsLink,
       pasted,
       text,
+    );
+    return true;
+  }
+
+  /// Pastes the clipboard's HTML as Markdown, linked to its page when the
+  /// browser said which, and offers Undo, which puts [text] in its place:
+  /// false when the HTML says nothing the plain text does not.
+  Future<bool> _pasteHtml(String text) async {
+    final choice = choosePaste(clip: await clipboardHtml(), plain: text);
+    if (choice == null || !choice.markdown) return false;
+    // HTML that comes to the text already — most of what an editor copies —
+    // is not worth a conversion.
+    if (choice.text.trim() == text.trim()) return false;
+    final pasted = pasteText(choice.text);
+    if (pasted == null) return false;
+    _log.info('html: ${choice.text.length} characters of Markdown');
+    offerPlainText(
+      messenger(),
+      choice,
+      text,
+      () => replacePasted(pasted, text),
     );
     return true;
   }

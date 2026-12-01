@@ -1693,6 +1693,15 @@ final class PolishStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Pokazuje właściwości notatki nad nią. Zamknięty, dopóki go '
       'nie otworzysz, i ustępuje przy przewijaniu.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Konwertuj HTML przy wklejaniu';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Tekst skopiowany ze strony internetowej jest wklejany jako '
+      'Markdown. Polecenie „Wklej jako Markdown” wkleja wtedy zwykły '
+      'tekst.';
   @override
   String get frontmatterShowRaw => 'Surowy YAML';
   @override

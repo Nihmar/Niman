@@ -55,7 +55,7 @@ final class NoteSourcePane extends StatelessWidget {
         wikilinkSuggester: parts.view.services.wikilinkSuggester,
         deadLinks: parts.deadLinks,
         onLinkHover: parts.preview.editorHover,
-        onPaste: parts.paste.paste,
+        onPaste: parts.clipboard.paste.paste,
         notePath: parts.libraryPath,
         blockAnchors: parts.links.blockAnchors,
         // The shell's own focus node: the phone toolbar, the format keys,

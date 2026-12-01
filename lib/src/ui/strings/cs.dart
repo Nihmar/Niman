@@ -1667,6 +1667,14 @@ final class CzechStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Zobrazuje vlastnosti poznámky nad ní. Zavřený, dokud ho '
       'neotevřete, a ustoupí při posouvání.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Převádět HTML při vkládání';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Text zkopírovaný z webové stránky se vloží jako Markdown. Příkaz '
+      '„Vložit jako Markdown“ pak vloží prostý text.';
   @override
   String get frontmatterShowRaw => 'Surové YAML';
   @override

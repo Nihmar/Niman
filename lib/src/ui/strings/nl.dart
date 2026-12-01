@@ -1691,6 +1691,15 @@ final class DutchStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Toont de eigenschappen van de notitie erboven. Gesloten tot '
       'je het opent, en het wijkt bij scrollen.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'HTML omzetten bij plakken';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Tekst die van een webpagina is gekopieerd, wordt als Markdown '
+      'geplakt. Het commando ‘Plakken als Markdown’ plakt dan platte '
+      'tekst.';
   @override
   String get frontmatterShowRaw => 'Ruwe YAML';
   @override

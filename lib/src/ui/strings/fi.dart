@@ -1688,6 +1688,14 @@ final class FinnishStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Näyttää muistiinpanon ominaisuudet sen yläpuolella. Kiinni, '
       'kunnes avaat sen, ja väistyy vieritettäessä.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Muunna HTML liitettäessä';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Verkkosivulta kopioitu teksti liitetään Markdownina. Komento '
+      '”Liitä Markdownina” liittää silloin pelkän tekstin.';
   @override
   String get frontmatterShowRaw => 'Raaka YAML';
   @override

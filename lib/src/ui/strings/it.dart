@@ -1695,6 +1695,15 @@ final class ItalianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Mostra le proprietà della nota sopra di essa. Chiuso finché '
       'non lo apri, e si ritira quando scorri.';
+
+  @override
+  String get convertHtmlOnPasteTitle => "Converti l'HTML all'incolla";
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Il testo copiato da una pagina web viene incollato come Markdown. '
+      'Il comando «Incolla come Markdown» incolla allora il testo '
+      'semplice.';
   @override
   String get frontmatterShowRaw => 'YAML grezzo';
   @override

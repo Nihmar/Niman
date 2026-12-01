@@ -779,6 +779,14 @@ final class FakeLibrarySession
   }
 
   @override
+  Future<bool> get convertHtmlOnPaste async => _config.convertHtmlOnPaste;
+
+  @override
+  Future<void> setConvertHtmlOnPaste({required bool enabled}) async {
+    _config = _config.copyWith(convertHtmlOnPaste: enabled);
+  }
+
+  @override
   Future<double> get uiTextScale async => _config.uiTextScale;
 
   @override

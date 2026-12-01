@@ -122,7 +122,8 @@ keyboard has them there and nowhere else.
   the HTML a browser copies but not the page it came from, so the paste
   is not linked to its page, and links written relative to it stay as
   the page wrote them (see
-  [web capture](web-capture.md#paste-as-markdown)).
+  [web capture](web-capture.md#paste-as-markdown)). **Convert HTML on
+  paste** reads it the same way.
 
 ## Linux
 
@@ -210,7 +211,8 @@ keyboard has them there and nowhere else.
 - **Paste as Markdown:** the clipboard's HTML is read through GTK, on X11
   and Wayland alike; the page it came from is the one Chromium-family
   browsers and Firefox name beside it (see
-  [web capture](web-capture.md#paste-as-markdown)).
+  [web capture](web-capture.md#paste-as-markdown)). **Convert HTML on
+  paste** reads it the same way.
 
 ## Windows
 
@@ -288,7 +290,8 @@ keyboard has them there and nowhere else.
   with a throwaway profile (see [web capture](web-capture.md)).
 - **Paste as Markdown:** the clipboard's `HTML Format`, which the
   browsers write with the page it came from (see
-  [web capture](web-capture.md#paste-as-markdown)).
+  [web capture](web-capture.md#paste-as-markdown)). **Convert HTML on
+  paste** reads it the same way.
 
 ## macOS
 
@@ -373,7 +376,7 @@ list at the end says what else it still lacks.
   icon.
 - **Paste as Markdown** reads the clipboard's HTML the browsers write:
   Safari, Chrome, Edge and Firefox, with the page it came from except from
-  Firefox.
+  Firefox; so does **Convert HTML on paste**.
 - **Slides** keep the screen on while they are presented.
 - **Date created** is the file's own creation time, kept across saves
   (see [Date created](#date-created)).
@@ -440,7 +443,7 @@ page says of Android's screens holds there.
   and the other formats iOS plays.
 - **Link preview** is a long press in the read view, as on Android.
 - **Paste as Markdown** reads the HTML Safari and the other browsers put
-  on the clipboard.
+  on the clipboard; so does **Convert HTML on paste**.
 - **Slides** keep the screen on while they are presented.
 - **A hardware keyboard** gets the keys with `⌘`, as on a Mac (see
   [shortcuts](shortcuts.md)), the editor's word and line motions among

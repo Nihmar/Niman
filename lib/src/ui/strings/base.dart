@@ -961,6 +961,14 @@ abstract base class Strings {
   String get frontmatterTitle;
   String get frontmatterPanelTitle;
   String get frontmatterPanelSubtitle;
+
+  /// The Editor row that converts a web page's HTML to Markdown on paste
+  /// (issue #1397).
+  String get convertHtmlOnPasteTitle;
+
+  /// Says what converting HTML on paste does, and what Paste as Markdown
+  /// does then.
+  String get convertHtmlOnPasteSubtitle;
   String get frontmatterShowRaw;
   String get frontmatterShowFields;
   String get frontmatterAddField;

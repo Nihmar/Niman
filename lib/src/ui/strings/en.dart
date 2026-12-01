@@ -1661,6 +1661,14 @@ final class EnglishStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Shows a note’s fields above it: closed until you open it, and out of '
       'the way once you scroll.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Convert HTML on paste';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Text copied from a web page is pasted as Markdown. The Paste as '
+      'Markdown command then pastes plain text.';
   @override
   String get frontmatterShowRaw => 'Raw YAML';
   @override

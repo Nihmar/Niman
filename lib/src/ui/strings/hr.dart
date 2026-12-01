@@ -1667,6 +1667,14 @@ final class CroatianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Prikazuje svojstva bilješke iznad nje. Zatvorena dok je ne '
       'otvorite, a sklanja se pri pomicanju.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Pretvori HTML pri lijepljenju';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Tekst kopiran s web-stranice zalijepi se kao Markdown. Naredba '
+      '„Zalijepi kao Markdown“ tada lijepi običan tekst.';
   @override
   String get frontmatterShowRaw => 'Sirovi YAML';
   @override

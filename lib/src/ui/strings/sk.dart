@@ -1671,6 +1671,14 @@ final class SlovakStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Zobrazuje vlastnosti poznámky nad ňou. Zatvorený, kým ho '
       'neotvoríte, a ustúpi pri posúvaní.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Previesť HTML pri vkladaní';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Text skopírovaný z webovej stránky sa vloží ako Markdown. Príkaz '
+      '„Vložiť ako Markdown“ potom vloží obyčajný text.';
   @override
   String get frontmatterShowRaw => 'Surové YAML';
   @override

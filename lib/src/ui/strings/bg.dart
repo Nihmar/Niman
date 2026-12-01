@@ -1685,6 +1685,15 @@ final class BulgarianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Показва свойствата на бележката над нея. Затворен, докато не '
       'го отворите, и се отдръпва при превъртане.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Преобразуване на HTML при поставяне';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Текст, копиран от уеб страница, се поставя като Markdown. '
+      'Командата „Поставяне като Markdown“ тогава поставя обикновен '
+      'текст.';
   @override
   String get frontmatterShowRaw => 'Суров YAML';
   @override

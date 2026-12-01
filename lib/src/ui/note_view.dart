@@ -334,7 +334,7 @@ final class _NoteViewState extends State<NoteView>
 
   @override
   Future<bool> attachFiles(List<String> paths) =>
-      canInsert ? _parts.attach.attach(paths) : Future.value(false);
+      canInsert ? _parts.clipboard.attach.attach(paths) : Future.value(false);
 
   @override
   PastedText? pasteText(String text) => _parts.inserts.pasteText(text);

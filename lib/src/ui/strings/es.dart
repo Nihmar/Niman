@@ -1699,6 +1699,14 @@ final class SpanishStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Muestra las propiedades de la nota encima. Cerrado hasta que '
       'lo abras, y se aparta al desplazarte.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Convertir HTML al pegar';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'El texto copiado de una página web se pega como Markdown. El '
+      'comando «Pegar como Markdown» pega entonces el texto sin formato.';
   @override
   String get frontmatterShowRaw => 'YAML sin procesar';
   @override

@@ -254,6 +254,13 @@ abstract interface class LibraryPreferences {
   /// Sets (and persists) the find bar's toggles.
   Future<void> setFindOptions(String options);
 
+  /// Whether a plain paste of a web page's HTML goes in as Markdown
+  /// (default false, #1397): kept on this device.
+  Future<bool> get convertHtmlOnPaste;
+
+  /// Sets (and persists) the convert-HTML-on-paste toggle.
+  Future<void> setConvertHtmlOnPaste({required bool enabled});
+
   /// The interface text size, as a multiplier of the shipped one
   /// (default 1.0). Applied by the app root, which also multiplies the
   /// platform's own scale.

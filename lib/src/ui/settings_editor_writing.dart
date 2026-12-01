@@ -8,7 +8,8 @@ import 'package:niman/src/ui/strings.dart';
 
 /// The Editor area's writing switches: typewriter mode (#70), the
 /// cascading checklist (#326), link previews (#846), the properties panel
-/// (#157) and, on a phone or a tablet, the keyboard on opening a note.
+/// (#157), HTML converted on paste (#1397) and, on a phone or a tablet, the
+/// keyboard on opening a note.
 final class SettingsEditorWriting extends StatelessWidget {
   /// Creates the switches for their current values.
   const new({
@@ -16,11 +17,13 @@ final class SettingsEditorWriting extends StatelessWidget {
     required this.cascadeChecklist,
     required this.linkPreview,
     required this.frontmatterPanel,
+    required this.convertHtmlOnPaste,
     required this.autofocusEditor,
     required this.onTypewriter,
     required this.onCascadeChecklist,
     required this.onLinkPreview,
     required this.onFrontmatterPanel,
+    required this.onConvertHtmlOnPaste,
     required this.onAutofocusEditor,
     super.key,
   });
@@ -37,6 +40,9 @@ final class SettingsEditorWriting extends StatelessWidget {
   /// Whether a note's properties show in a panel above it.
   final bool frontmatterPanel;
 
+  /// Whether a plain paste of a web page's HTML goes in as Markdown.
+  final bool convertHtmlOnPaste;
+
   /// Whether opening a note brings up the keyboard; null until read.
   final bool? autofocusEditor;
 
@@ -51,6 +57,9 @@ final class SettingsEditorWriting extends StatelessWidget {
 
   /// Persists the properties panel.
   final ValueChanged<bool> onFrontmatterPanel;
+
+  /// Persists converting HTML on paste.
+  final ValueChanged<bool> onConvertHtmlOnPaste;
 
   /// Persists the keyboard on opening a note.
   final ValueChanged<bool> onAutofocusEditor;
@@ -95,6 +104,15 @@ final class SettingsEditorWriting extends StatelessWidget {
             description: AppStrings.frontmatterPanelSubtitle,
             value: frontmatterPanel,
             onChanged: onFrontmatterPanel,
+          ),
+        ),
+        HighlightRow(
+          key: SettingsKeys.convertHtmlOnPaste,
+          child: SettingsSwitchRow(
+            title: AppStrings.convertHtmlOnPasteTitle,
+            description: AppStrings.convertHtmlOnPasteSubtitle,
+            value: convertHtmlOnPaste,
+            onChanged: onConvertHtmlOnPaste,
           ),
         ),
         // Phones and tablets only: there is no on-screen keyboard to

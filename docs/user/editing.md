@@ -534,6 +534,11 @@ that holds a link already, or for a clipboard that is more than one URL.
 link directly rather than leaving `(...)` to fill in; so does the toolbar's
 link button. On every platform.
 
+With **Settings → Editor → Convert HTML on paste** on (off by default), a
+plain paste of text copied from a web page goes in as Markdown, with a
+snackbar whose **Undo** puts the plain text back, and `Ctrl/⌘+Shift+V`
+pastes the plain text (see [web capture](web-capture.md#convert-html-on-paste)).
+
 Files copied in a file manager — Finder, Explorer, Nautilus, Dolphin, the
 Files app — and pasted into a note are **attached**: each is copied into
 the library's [attachments folder](settings.md) and linked where the

@@ -1681,6 +1681,15 @@ final class SwedishStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Visar anteckningens egenskaper ovanför den. Stängt tills du '
       'öppnar det, och viker undan när du rullar.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Konvertera HTML vid inklistring';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Text som kopierats från en webbsida klistras in som Markdown. '
+      'Kommandot ”Klistra in som Markdown” klistrar då in oformaterad '
+      'text.';
   @override
   String get frontmatterShowRaw => 'Rå YAML';
   @override

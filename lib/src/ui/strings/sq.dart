@@ -1686,6 +1686,14 @@ final class AlbanianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Shfaq vetitë e shënimit sipër tij. I mbyllur derisa ta '
       'hapësh, dhe tërhiqet kur lëviz.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Konverto HTML gjatë ngjitjes';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Teksti i kopjuar nga një faqe uebi ngjitet si Markdown. Komanda '
+      '«Ngjit si Markdown» atëherë ngjit tekstin e thjeshtë.';
   @override
   String get frontmatterShowRaw => 'YAML i papërpunuar';
   @override
