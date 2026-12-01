@@ -3,12 +3,13 @@
 ///
 /// A library publishes its own look into `EpubLooks` when it opens, and the
 /// book's pane reads it there. A book outside any library has none, so its
-/// screen publishes the device's while the book is on screen (`show`) and
-/// puts back exactly what was published before when it goes (`restore`).
+/// screen puts the device's over it while the book is on screen (`show`) and
+/// takes it away when it goes (`hide`): what a library publishes meanwhile
+/// shows when it does.
 ///
-/// The first time, with no look kept yet, the look is the one published when
-/// the screen opened (the open library's, or the default): it is kept from
-/// the first change on.
+/// The first time, with no look kept yet, the look is the one that showed
+/// when the screen opened (the open library's, or the default): it is kept
+/// from the first change on.
 library;
 
 import 'dart:async';
@@ -35,37 +36,35 @@ final class OutsideEpubLook implements EpubLookSource {
   /// Where the custom themes are.
   final AppPreferences themes;
 
-  /// What was published before [show], while it is on screen.
-  PublishedLook? _before;
+  bool _shown = false;
 
   /// The last change, which the next one waits for.
   Future<void> _last = Future<void>.value();
 
   /// Whether the device's look is on screen.
-  bool get shown => _before != null;
+  bool get shown => _shown;
 
-  /// Puts the device's look on screen, after putting away what was there.
-  /// Does nothing while it is on screen already.
+  /// Puts the device's look over the library's. Does nothing while it is on
+  /// screen already.
   Future<void> show() async {
-    if (_before != null) return;
-    _before = EpubLooks.published;
+    if (_shown) return;
+    _shown = true;
     await _serial(() async {
       // Gone before it was read: nothing to put on screen.
-      if (_before != null) await _publish(await look);
+      if (_shown) await _publish(await look);
     });
   }
 
-  /// Puts back what was published before [show], look and theme. Does
-  /// nothing when the device's look is not on screen.
-  void restore() {
-    final before = _before;
-    _before = null;
-    if (before != null) EpubLooks.restore(before);
+  /// Takes the device's look away: the library's shows again. Does nothing
+  /// when it is not on screen.
+  void hide() {
+    if (!_shown) return;
+    _shown = false;
+    EpubLooks.clearOverride();
   }
 
   @override
-  Future<EpubLook> get look async =>
-      await books.storedLook() ?? _before?.look ?? EpubLooks.look;
+  Future<EpubLook> get look async => await books.storedLook() ?? EpubLooks.look;
 
   /// Keeps [look] on the device and, while it is on screen, shows it.
   @override
@@ -97,8 +96,8 @@ final class OutsideEpubLook implements EpubLookSource {
 
   Future<void> _publish(EpubLook look) async {
     final theme = await resolveEpubTheme(look, themes.customTheme);
-    // Put away while the theme was looked for: it is not shown any more.
-    if (shown) EpubLooks.apply(look, theme: theme);
+    // Gone while the theme was looked for: it is not shown any more.
+    if (shown) EpubLooks.override(look, theme: theme);
   }
 
   /// Runs [job] after every earlier one: a change reads the look and writes

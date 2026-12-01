@@ -41,7 +41,10 @@ final class _MemoryLook implements EpubLookSource {
 }
 
 void main() {
-  tearDown(EpubLooks.reset);
+  tearDown(() {
+    EpubLooks.clearOverride();
+    EpubLooks.reset();
+  });
 
   Future<void> open(WidgetTester tester, EpubLookSource source) async {
     tester.view.physicalSize = const Size(900, 900);
@@ -126,7 +129,7 @@ void main() {
 
     expect((await tester.runAsync(books.look))?.font, EpubFont.serif);
     expect(EpubLooks.look.font, EpubFont.serif);
-    outside.restore();
+    outside.hide();
     expect(EpubLooks.look, const EpubLook());
   });
 }

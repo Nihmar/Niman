@@ -51,10 +51,8 @@ Future<void> keepEpubProgressView(
 }
 
 /// Shows [view] on every open book at once, before it is kept.
-void showEpubProgressView(EpubProgressView view) => EpubLooks.apply(
-  EpubLooks.look.copyWith(progress: view),
-  theme: EpubLooks.theme,
-);
+void showEpubProgressView(EpubProgressView view) =>
+    EpubLooks.preview(EpubLooks.look.copyWith(progress: view));
 
 /// The progress line of a book.
 final class EpubProgressLine extends StatelessWidget {

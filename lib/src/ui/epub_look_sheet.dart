@@ -93,7 +93,7 @@ final class _EpubLookPanelState extends State<EpubLookPanel> {
   /// when the slider is let go.
   void _preview(EpubLook look) {
     setState(() => _look = look);
-    EpubLooks.apply(look, theme: EpubLooks.theme);
+    EpubLooks.preview(look);
   }
 
   /// Every theme a book can wear, by id: the shipped palettes, then the

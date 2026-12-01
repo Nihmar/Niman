@@ -1,5 +1,5 @@
 // The look of the books opened from outside any library: kept on the device,
-// put on screen while one is read and put back, exactly, when it goes.
+// put over the library's while one is read and taken away when it goes.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -29,6 +29,7 @@ void main() {
     outside = OutsideEpubLook(books, app);
   });
   tearDown(() {
+    EpubLooks.clearOverride();
     EpubLooks.reset();
     dir.deleteSync(recursive: true);
   });
@@ -105,7 +106,7 @@ void main() {
       expect(await books.storedLook(), isNull);
     });
 
-    test('puts back, when it goes, what was published', () async {
+    test('shows the look of the library again, when it goes', () async {
       final before = EpubLook(
         theme: AppPalette.gruvbox.id,
         brightness: AppBrightness.night,
@@ -114,35 +115,32 @@ void main() {
       await books.writeLook(EpubLook(theme: AppPalette.sepia.id));
       await outside.show();
       expect(EpubLooks.look.theme, AppPalette.sepia.id);
-      outside.restore();
+      outside.hide();
       expect(outside.shown, isFalse);
       expect(EpubLooks.look, before);
       expect(EpubLooks.theme?.id, AppPalette.gruvbox.id);
     });
 
-    test(
-      'puts back the default look, and no theme, as it found them',
-      () async {
-        await books.writeLook(EpubLook(theme: AppPalette.sepia.id));
-        await outside.show();
-        outside.restore();
-        expect(EpubLooks.look, const EpubLook());
-        expect(EpubLooks.theme, isNull);
-      },
-    );
+    test('shows the default look, and no theme, when it goes', () async {
+      await books.writeLook(EpubLook(theme: AppPalette.sepia.id));
+      await outside.show();
+      outside.hide();
+      expect(EpubLooks.look, const EpubLook());
+      expect(EpubLooks.theme, isNull);
+    });
 
-    test('shown twice puts back what was there before the first', () async {
+    test('shown twice is on screen once', () async {
       EpubLooks.apply(published);
       await books.writeLook(const EpubLook(font: EpubFont.sans));
       await outside.show();
       await outside.show();
-      outside.restore();
+      outside.hide();
       expect(EpubLooks.look, published);
     });
 
-    test('restored while it is not shown does nothing', () async {
+    test('hidden while it is not shown does nothing', () async {
       EpubLooks.apply(published);
-      outside.restore();
+      outside.hide();
       expect(EpubLooks.look, published);
     });
 
@@ -150,9 +148,33 @@ void main() {
       EpubLooks.apply(published);
       await books.writeLook(const EpubLook(font: EpubFont.sans));
       final shown = outside.show();
-      outside.restore();
+      outside.hide();
       await shown;
       expect(EpubLooks.look, published);
+    });
+
+    test('keeps its look over what a library publishes meanwhile', () async {
+      final kept = EpubLook(theme: AppPalette.sepia.id);
+      await books.writeLook(kept);
+      await outside.show();
+      final later = EpubLook(theme: AppPalette.gruvbox.id, textScale: 1.2);
+      EpubLooks.apply(later, theme: gruvbox);
+      expect(EpubLooks.look, kept, reason: 'the device look wins');
+      expect(EpubLooks.theme?.id, AppPalette.sepia.id);
+      outside.hide();
+      expect(EpubLooks.look, later, reason: 'the library look shows now');
+      expect(EpubLooks.theme, gruvbox);
+    });
+
+    test('previews on the layer that shows', () async {
+      await books.writeLook(const EpubLook(font: EpubFont.sans));
+      await outside.show();
+      EpubLooks.apply(published, theme: gruvbox);
+      EpubLooks.preview(EpubLooks.look.copyWith(textScale: 1.8));
+      expect(EpubLooks.look.font, EpubFont.sans);
+      expect(EpubLooks.look.textScale, 1.8);
+      outside.hide();
+      expect(EpubLooks.look, published, reason: 'the library look as it was');
     });
 
     test('follows what is set while it is on screen', () async {
@@ -161,7 +183,7 @@ void main() {
       expect(EpubLooks.look.theme, AppPalette.sepia.id);
       expect(EpubLooks.theme?.id, AppPalette.sepia.id);
       expect((await books.look()).theme, AppPalette.sepia.id);
-      outside.restore();
+      outside.hide();
       expect(EpubLooks.look, const EpubLook());
     });
   });
