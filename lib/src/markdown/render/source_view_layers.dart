@@ -59,6 +59,7 @@ final class SourceViewLayers {
       suggest: controls.suggest,
       codeCopies: controls.codeCopies,
       drop: controls.drop,
+      floating: controls.floating,
       child: note,
     );
   }
@@ -110,6 +111,7 @@ final class SourceViewLayers {
           onLongPressMoveUpdate: (details) =>
               pointer.longPressAt(details.globalPosition, start: false),
           onLongPressEnd: (_) => pointer.longPressEnd(),
+          onLongPressCancel: pointer.longPressCancel,
           // The text's own pointer over the note; the gutter keeps the
           // arrow (`_Line`), and a drawn task box the hand (#505).
           child: ValueListenableBuilder<MouseCursor>(

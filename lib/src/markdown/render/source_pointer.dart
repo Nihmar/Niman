@@ -308,8 +308,11 @@ final class SourcePointer {
   /// A finger's long press let go: the toolbar comes up.
   void longPressEnd() {
     if (_lastPointerKind == PointerDeviceKind.mouse) return;
-    _touch.show(toolbar: true);
+    _touch.longPressEnd();
   }
+
+  /// A finger's long press was called off: the magnifier goes with it.
+  void longPressCancel() => _touch.hideMagnifier();
 
   /// The mouse left the note: the table's handles go, the cursor is the
   /// text's again, and no link is hovered.

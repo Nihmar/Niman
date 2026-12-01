@@ -352,6 +352,7 @@ final class SourceEditor extends ChangeNotifier {
     onTyped: typing.typed,
     onSelector: (selector) =>
         performAppleSelector(selector, controls.keyActions),
+    onFloatingCursor: (point) => controls.floating.update(point),
     onTokenizer: (edit, buffer) {
       // The edit path's clock: opened here and closed by `onEdited`, the
       // two ends of the same `_replace` (#316) — and only when a profiling

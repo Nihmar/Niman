@@ -81,8 +81,13 @@ final class TouchSelectionOverlay extends StatelessWidget {
   final VoidCallback? onDismiss;
 
   /// A handle was dragged to a point — the middle of the line the finger is
-  /// pointing at, in global coordinates.
-  final void Function(SelectionHandle handle, Offset point) onHandleDrag;
+  /// pointing at, in global coordinates — by a pointer of that kind.
+  final void Function(
+    SelectionHandle handle,
+    Offset point,
+    PointerDeviceKind kind,
+  )
+  onHandleDrag;
 
   /// A handle was let go.
   final VoidCallback onHandleDragEnd;
@@ -160,7 +165,12 @@ final class _Handle extends StatefulWidget {
   /// The same rectangle in global coordinates, where the drag is reported.
   final Rect global;
 
-  final void Function(SelectionHandle handle, Offset point) onDrag;
+  final void Function(
+    SelectionHandle handle,
+    Offset point,
+    PointerDeviceKind kind,
+  )
+  onDrag;
   final VoidCallback onDragEnd;
 
   @override
@@ -172,6 +182,9 @@ final class _HandleState extends State<_Handle> {
   /// the drag starts, so the text under the handle does not jump to the
   /// finger.
   Offset _grab = Offset.zero;
+
+  /// What the drag is made with: a finger's earns a magnifier, a mouse's not.
+  PointerDeviceKind _kind = PointerDeviceKind.touch;
 
   TextSelectionHandleType get _type => widget.which == SelectionHandle.start
       ? TextSelectionHandleType.left
@@ -198,9 +211,10 @@ final class _HandleState extends State<_Handle> {
         dragStartBehavior: DragStartBehavior.down,
         onPanStart: (details) {
           _grab = widget.global.centerLeft - details.globalPosition;
+          _kind = details.kind ?? PointerDeviceKind.touch;
         },
         onPanUpdate: (details) =>
-            widget.onDrag(widget.which, details.globalPosition + _grab),
+            widget.onDrag(widget.which, details.globalPosition + _grab, _kind),
         onPanEnd: (_) => widget.onDragEnd(),
         onPanCancel: widget.onDragEnd,
         child: Padding(

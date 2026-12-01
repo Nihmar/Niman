@@ -33,7 +33,12 @@ same Markdown either way, and only how it is drawn differs. The read view
   indent and outdent** (the note keeps the focus; on a list item they nest
   and un-nest it, see *Indenting a list item* below), PageUp/PageDown page, and
   on a phone a **long press selects a word**, with handles to adjust it and a
-  toolbar to cut, copy, paste or select all. Both have the find and replace
+  toolbar to cut, copy, paste or select all; a **magnifier** follows the
+  finger while it drags a handle, or a long press on to more words, so the
+  character under it can be seen (Android and iOS); on an iPhone, holding
+  the space bar turns the keyboard into a trackpad, with a **floating
+  caret** that moves the caret over the text, and Android's keyboard moves
+  the caret the same way with a swipe on its space bar. Both have the find and replace
   bar, the spelling underline and its panel, the context menu, Ctrl+click on
   links, folding, typewriter mode and Zen.
 - **WYSIWYG editor** (called *live* elsewhere in this guide, as in *live

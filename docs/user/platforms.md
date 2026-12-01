@@ -608,6 +608,16 @@ Windows, macOS and an iPad with a mouse or a trackpad. A finger on a phone
 or a tablet keeps the selection handles and a long press, and its drag
 scrolls the note: a decision, not an omission.
 
+## Moving the caret by touch
+
+The **magnifier** over a handle, or a long press, being dragged is the
+platform's own: Material's loupe on Android, Cupertino's on iOS. Linux,
+Windows and macOS draw none, and a mouse never asks for one. The **floating
+caret** of the space bar held down is iOS's keyboard; Android's keyboard
+moves the caret with a swipe along its space bar, which needs nothing of its
+own. Neither has been tried on a device yet: the tests drive the same events
+the platform sends.
+
 ## Open notes
 
 On Linux and Windows the open notes are **tabs** in the title bar, and

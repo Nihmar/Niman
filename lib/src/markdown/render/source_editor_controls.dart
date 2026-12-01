@@ -13,7 +13,9 @@ import 'package:niman/src/markdown/render/source_code_copies.dart';
 import 'package:niman/src/markdown/render/source_context_menu.dart';
 import 'package:niman/src/markdown/render/source_drag_drop.dart';
 import 'package:niman/src/markdown/render/source_editor.dart';
+import 'package:niman/src/markdown/render/source_floating_cursor.dart';
 import 'package:niman/src/markdown/render/source_live_lines.dart';
+import 'package:niman/src/markdown/render/source_magnifier.dart';
 import 'package:niman/src/markdown/render/source_menu_keys.dart';
 import 'package:niman/src/markdown/render/source_pointer.dart';
 import 'package:niman/src/markdown/render/source_table_hover.dart';
@@ -51,6 +53,29 @@ final class SourceEditorControls {
     focused: () => focus.hasFocus,
   );
 
+  /// The platform's magnifier over the line a finger is dragging a handle or
+  /// the caret on (#1399).
+  late final SourceMagnifier magnifier = SourceMagnifier(
+    context: editor.context,
+    buffer: () => editor.buffer,
+    noteBox: () => editor.layout.noteBox,
+    caretRectAt: editor.layout.caretRectAt,
+  );
+
+  /// The iOS floating cursor, the space bar held down as a trackpad (#1399):
+  /// the caret it draws and the real one it moves.
+  late final SourceFloatingCursor floating = SourceFloatingCursor(
+    selection: () => editor.selection,
+    caretRectAt: editor.layout.caretRectAt,
+    noteBox: () => editor.layout.noteBox,
+    scrollOffset: () =>
+        editor.layout.scroll.hasClients ? editor.layout.scroll.offset : 0,
+    offsetAt: editor.layout.offsetAt,
+    placeCaret: (offset) =>
+        editor.placeCaret(editor.layout.motion.inCell(offset, 0)),
+    holdSync: ({required hold}) => editor.input.holdSync = hold,
+  );
+
   /// The selection by touch (#291): its handles, its toolbar, and the
   /// gestures that bring them. Listened to from [start]: the note rebuilds
   /// when they come or go.
@@ -68,6 +93,7 @@ final class SourceEditorControls {
     formats: _menuFormats,
     structure: () => editor.actions.editorMenu?.call(),
     table: () => tableKeys.commands()?.menu(),
+    magnifier: magnifier,
   );
 
   /// Moving the selection by dragging it with the mouse (#1393): the drop
@@ -321,6 +347,7 @@ final class SourceEditorControls {
       if (!editor.mounted) return;
       handles.overlay.show();
       drop.overlay.show();
+      floating.overlay.show();
       hints.overlay.show();
       // The copy buttons ride the note's paint: off stage the pane hides,
       // and they go with it rather than drawing over the pane that is on.
@@ -349,6 +376,7 @@ final class SourceEditorControls {
     handles.dispose();
     pointer.dispose();
     drop.dispose();
+    floating.dispose();
     _unlisten(editor.services);
     hints.dispose();
     suggest

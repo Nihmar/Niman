@@ -4,6 +4,7 @@ import 'package:niman/src/markdown/edit/caret_spot.dart';
 import 'package:niman/src/markdown/render/source_code_copies.dart';
 import 'package:niman/src/markdown/render/source_context_menu.dart';
 import 'package:niman/src/markdown/render/source_drag_drop.dart';
+import 'package:niman/src/markdown/render/source_floating_cursor.dart';
 import 'package:niman/src/markdown/render/source_table_hover.dart';
 import 'package:niman/src/markdown/render/source_template_hint.dart';
 import 'package:niman/src/markdown/render/source_touch.dart';
@@ -27,6 +28,7 @@ final class SourceOverlays extends StatelessWidget {
     required this.suggest,
     required this.codeCopies,
     required this.drop,
+    required this.floating,
     required this.child,
     super.key,
   });
@@ -58,6 +60,9 @@ final class SourceOverlays extends StatelessWidget {
 
   /// The drop caret of a selection being dragged.
   final SourceDragDrop drop;
+
+  /// The floating cursor's caret.
+  final SourceFloatingCursor floating;
 
   /// The note.
   final Widget child;
@@ -110,7 +115,15 @@ final class SourceOverlays extends StatelessWidget {
                   listenable: Listenable.merge([scroll, drop.at]),
                   builder: (context, _) => drop.buildOverlay(context),
                 ),
-                child: child,
+                child: OverlayPortal(
+                  // The floating cursor of the iOS space bar, as near.
+                  controller: floating.overlay,
+                  overlayChildBuilder: (context) => ListenableBuilder(
+                    listenable: Listenable.merge([scroll, floating.tick]),
+                    builder: (context, _) => floating.buildOverlay(context),
+                  ),
+                  child: child,
+                ),
               ),
             ),
           ),
