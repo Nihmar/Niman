@@ -105,7 +105,9 @@ was left (`.niman/reading.json`) and personal dictionary
 (`.niman/dictionary.txt`, the words added with *Add to dictionary*) and
 the state of your flashcard reviews (`.niman/review.json`, merged card by
 card). What stays on each
-device: `.trash/`, `.history/`, any other dot folder (a `.git/`, for
+device: `.trash/`, `.history/`, the place of a
+[book opened from outside a library](organization.md#a-book-opened-from-outside-a-library)
+(it is in no library), any other dot folder (a `.git/`, for
 example), and the files the operating system drops into folders
 (`Thumbs.db`, `desktop.ini`).
 

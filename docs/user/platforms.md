@@ -156,10 +156,14 @@ keyboard has them there and nowhere else.
   running, or starts one.
 - **Books (`.epub`) open in Niman too:** the entry declares
   `application/epub+zip`, so Niman is in a book's *Open With* list, and
-  can be made its default app. A book opened that way is offered for
-  [conversion into notes](organization.md#converting-a-book-into-notes)
-  in the Niman already running, or in one started for it; the book itself
-  is left where it is. With no library open, a message says one is needed.
+  can be made its default app. A book opened that way is read, in the
+  Niman already running or in one started for it: one inside the open
+  library opens in the note pane, any other is
+  [read on a screen of its own](organization.md#a-book-opened-from-outside-a-library),
+  where it can be added to the library or
+  [converted into notes](organization.md#converting-a-book-into-notes).
+  The book itself is left where it is. A book dropped on the window is
+  offered for conversion while a library is open, and read with none.
 - **The `niman` command** is the package's, not the AppImage's. The Arch
   package installs it at `/usr/bin/niman`, so it is on `PATH`. The
   `.tar.gz` ships a `niman` launcher at its root beside the bundle: put
@@ -249,10 +253,14 @@ keyboard has them there and nowhere else.
   one.
 - The installer can also offer Niman for **`.epub`** books (a second
   checkbox, on by default), the same way: in the *Open with* list, never
-  the default unless you pick it. A book opened that way is offered for
-  [conversion into notes](organization.md#converting-a-book-into-notes) in
-  the Niman already running, or in one started for it; the book itself is
-  left where it is. With no library open, a message says one is needed.
+  the default unless you pick it. A book opened that way is read, in the
+  Niman already running or in one started for it: one inside the open
+  library opens in the note pane, any other is
+  [read on a screen of its own](organization.md#a-book-opened-from-outside-a-library),
+  where it can be added to the library or
+  [converted into notes](organization.md#converting-a-book-into-notes).
+  The book itself is left where it is. A book dropped on the window is
+  offered for conversion while a library is open, and read with none.
 - **The `niman` command** is the `niman.exe` in the install folder
   (`%LOCALAPPDATA%\Programs\Niman` for the per-user install). The
   installer puts nothing on `PATH`, so call it by path or add that folder
@@ -345,10 +353,14 @@ list at the end says what else it still lacks.
   set to open with Niman, or dropping one on its Dock icon, opens it in the
   Niman already running, or starts one.
 - **Opening an `.epub` from Finder:** Niman is in its *Open With* menu
-  too, as an alternate. A book opened that way is offered for
-  [conversion into notes](organization.md#converting-a-book-into-notes), in
-  the Niman already running or in one started for it; the book itself is
-  left where it is. With no library open, a message says one is needed.
+  too, as an alternate. A book opened that way is read, in the Niman
+  already running or in one started for it: one inside the open library
+  opens in the note pane, any other is
+  [read on a screen of its own](organization.md#a-book-opened-from-outside-a-library),
+  where it can be added to the library or
+  [converted into notes](organization.md#converting-a-book-into-notes).
+  The book itself is left where it is. A book dropped on the window is
+  offered for conversion while a library is open, and read with none.
 - **The Dock icon's menu** holds the same quick actions as the menu bar's
   icon.
 - **Paste as Markdown** reads the clipboard's HTML the browsers write:
@@ -396,9 +408,12 @@ page says of Android's screens holds there.
   opens it in Niman, in place: a note outside a library opens on its own.
 - **Opening an `.epub` from Files** or another app's *Share* or *Open in*
   offers Niman for it as an alternate, the default staying the app you
-  chose, and the book is offered for
-  [conversion into notes](organization.md#converting-a-book-into-notes);
-  the book itself is left where it is. This takes the way a `.md` arrives
+  chose, and the book is read: one inside the open library opens in the
+  note pane, any other
+  [on a screen of its own](organization.md#a-book-opened-from-outside-a-library),
+  where it can be added to the library or
+  [converted into notes](organization.md#converting-a-book-into-notes). The
+  book itself is left where it is. This takes the way a `.md` arrives
   and is untried on a device, as everything on iOS is not yet released.
 - **Spell check** is the system's own, in the languages the keyboards
   have; the per-library personal dictionary applies on top.
@@ -693,7 +708,7 @@ back.
 
 **Sharing into Niman (Android)** goes the other way: another app's
 **Share** menu offers Niman for text and for a Markdown file, and a file
-manager's **Open with** does for a `.md`. A web page or a passage of one
+manager's **Open with** does for a `.md` and for a book. A web page or a passage of one
 shared from the browser opens the [web capture](web-capture.md) sheet,
 saved in the background with Niman off screen. Other shared text is
 appended to the
@@ -707,14 +722,25 @@ root when no note is open), and opened. A copy, because Android hands the sender
 file as a read-only `content://` reference, not a path Niman could edit
 in place. A Notion export (a `.zip`) shared the same way is
 [imported](organization.md#importing-a-notion-export) instead of copied
-as one note, a book (`.epub`), shared or opened with Niman from a file
-manager, is [converted into notes](organization.md#converting-a-book-into-notes),
+as one note, a book (`.epub`) *shared* is
+[converted into notes](organization.md#converting-a-book-into-notes),
 and so is a web page (`.html`, `.htm`, `.xhtml`) —
 [into a note](organization.md#converting-a-web-page-into-a-note) — told by
 its name, or by how the file begins when the sender gave it none. That copy is made in the background, so the app stays
 responsive while a large share is read, and it is capped at 512 MB: past
 that the share is refused rather than copied — the sender's text arrives
 instead, if it attached any.
+
+**Opening a book (Android)** is not sharing one: a file manager's **Open
+with** on an `.epub` [reads it](organization.md#a-book-opened-from-outside-a-library),
+with or without a library, where **Share** converts it into notes. Android
+hands over a `content://` reference rather than a path, so Niman reads a
+copy it makes in its cache, and deletes it when the screen closes — or once
+the book has been added to the library or converted, which are made from
+that copy. A file manager that reports the book only as
+`application/octet-stream` is still offered Niman for it, matched by the
+`.epub` in its name; a share is told by its name, or by how the file
+begins when the sender gave none.
 
 The **side panel** (outline, the spelling review, tags, the notes that
 link here, the tasks that link it, history beside the note, and the
