@@ -149,6 +149,11 @@ final class TreeExport {
   /// [ExportCancelled].
   Future<void> get done => _done.future;
 
+  /// Whether the export is over, however it ended: [progress] is disposed
+  /// with it, and a dialog that is first built after that has nothing to
+  /// listen to.
+  bool get isOver => _done.isCompleted;
+
   /// Starts exporting [dir] (absolute) into [zipPath].
   ///
   /// [engine] is the PDF format's browser (Edge, Chromium): the printer a

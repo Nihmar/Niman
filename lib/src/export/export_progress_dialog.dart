@@ -54,25 +54,14 @@ final class _ExportProgressDialogState extends State<ExportProgressDialog> {
     return AlertDialog(
       key: const Key('export-progress'),
       title: Text(AppStrings.exportTitle),
-      content: ValueListenableBuilder<ExportProgress?>(
-        valueListenable: widget.export.progress,
-        builder: (context, progress, _) => Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            LinearProgressIndicator(value: progress?.fraction),
-            const SizedBox(height: 12),
-            Text(
-              progress?.current ?? '',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+      // An export that ended before this was first built (a small folder
+      // is quick) has disposed its progress: there is nothing to watch.
+      content: widget.export.isOver
+          ? _content(theme, null)
+          : ValueListenableBuilder<ExportProgress?>(
+              valueListenable: widget.export.progress,
+              builder: (context, progress, _) => _content(theme, progress),
             ),
-          ],
-        ),
-      ),
       actions: [
         TextButton(
           key: const Key('export-cancel'),
@@ -82,4 +71,21 @@ final class _ExportProgressDialogState extends State<ExportProgressDialog> {
       ],
     );
   }
+
+  Widget _content(ThemeData theme, ExportProgress? progress) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      LinearProgressIndicator(value: progress?.fraction),
+      const SizedBox(height: 12),
+      Text(
+        progress?.current ?? '',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+      ),
+    ],
+  );
 }
