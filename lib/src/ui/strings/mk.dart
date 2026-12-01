@@ -2348,6 +2348,10 @@ final class MacedonianStrings extends Strings {
       '$keys е и „$what“ во текстуалните полиња и уредувачот. Таму ќе ја '
       'преземе вашата команда.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys е и „$what“ во текстуалните полиња и уредувачот. Таму ќе ја '
+      'преземе ова копче на курсорот.';
+  @override
   String get openFileMissing => 'Датотеката на оваа белешка не е на дискот';
   @override
   String get openFileFailed =>

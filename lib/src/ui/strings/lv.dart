@@ -2321,6 +2321,10 @@ final class LatvianStrings extends Strings {
       '$keys teksta laukos un redaktorā ir arī $what. Tur to pārņems jūsu '
       'komanda.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys teksta laukos un redaktorā ir arī $what. Tur to pārņems šis '
+      'kursora taustiņš.';
+  @override
   String get openFileMissing => 'Šīs piezīmes faila diskā nav';
   @override
   String get openFileFailed => 'Šo piezīmi neizdevās atvērt ārpus Niman';

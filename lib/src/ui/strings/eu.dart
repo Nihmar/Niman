@@ -2345,6 +2345,10 @@ final class BasqueStrings extends Strings {
       '$keys ere $what da testu-eremuetan eta editorean. Han zure komandoak '
       'hartuko du.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys ere $what da testu-eremuetan eta editorean. Han kurtsorearen '
+      'tekla honek hartuko du.';
+  @override
   String get openFileMissing => 'Ohar honen fitxategia ez dago diskoan';
   @override
   String get openFileFailed => 'Ezin izan da ohar hau Nimanetik kanpo ireki';

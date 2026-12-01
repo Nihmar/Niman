@@ -2357,6 +2357,10 @@ final class PolishStrings extends Strings {
       '$keys to także $what w polach tekstowych i edytorze. Tam przejmie go '
       'Twoje polecenie.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys to także $what w polach tekstowych i edytorze. Tam przejmie go '
+      'ten klawisz kursora.';
+  @override
   String get openFileMissing => 'Pliku tej notatki nie ma na dysku';
   @override
   String get openFileFailed =>

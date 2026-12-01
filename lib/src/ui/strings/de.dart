@@ -2375,6 +2375,10 @@ final class GermanStrings extends Strings {
       '$keys ist in Textfeldern und im Editor auch $what. Dort übernimmt Ihr '
       'Befehl sie.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys ist in Textfeldern und im Editor auch $what. Dort übernimmt diese '
+      'Cursor-Taste sie.';
+  @override
   String get openFileMissing =>
       'Die Datei dieser Notiz liegt nicht auf dem Datenträger';
   @override

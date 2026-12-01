@@ -2348,6 +2348,10 @@ final class AlbanianStrings extends Strings {
       '$keys është edhe $what në fushat e tekstit dhe në redaktor. Atje do '
       'ta marrë komanda jote.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys është edhe $what në fushat e tekstit dhe në redaktor. Atje do ta '
+      'marrë ky tast i kursorit.';
+  @override
   String get openFileMissing => 'Skedari i këtij shënimi nuk ndodhet në disk';
   @override
   String get openFileFailed => 'Ky shënim nuk u hap dot jashtë Niman';

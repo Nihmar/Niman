@@ -2320,6 +2320,10 @@ final class CzechStrings extends Strings {
       '$keys je také $what v textových polích a editoru. Tam ji převezme váš '
       'příkaz.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys je také $what v textových polích a editoru. Tam ji převezme tato '
+      'klávesa kurzoru.';
+  @override
   String get openFileMissing => 'Soubor této poznámky na disku není';
   @override
   String get openFileFailed => 'Tuto poznámku se nepodařilo otevřít mimo Niman';

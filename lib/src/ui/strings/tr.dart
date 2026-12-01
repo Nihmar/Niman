@@ -2313,6 +2313,10 @@ final class TurkishStrings extends Strings {
       '$keys metin alanlarında ve düzenleyicide $what da demek. Orada '
       'komutunuz onu alacak.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys metin alanlarında ve düzenleyicide $what da demek. Orada bu imleç '
+      'tuşu onu alacak.';
+  @override
   String get openFileMissing => 'Bu notun dosyası diskte yok';
   @override
   String get openFileFailed => 'Bu not Niman dışında açılamadı';

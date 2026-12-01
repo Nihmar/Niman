@@ -178,7 +178,9 @@ Future<KeyMap?> _cleared(
   if (editor != null) {
     final take = await _ask(
       context,
-      AppStrings.shortcutTakesEditorKey(described, editor),
+      cursor == null
+          ? AppStrings.shortcutTakesEditorKey(described, editor)
+          : AppStrings.shortcutCursorTakesEditorKey(described, editor),
       AppStrings.shortcutUseAnyway,
       key: const Key('shortcut-editor-key'),
     );

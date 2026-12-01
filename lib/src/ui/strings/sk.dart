@@ -2327,6 +2327,10 @@ final class SlovakStrings extends Strings {
       '$keys je aj $what v textových poliach a editore. Tam ju prevezme váš '
       'príkaz.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys je aj $what v textových poliach a editore. Tam ju prevezme táto '
+      'klávesa kurzora.';
+  @override
   String get openFileMissing => 'Súbor tejto poznámky na disku nie je';
   @override
   String get openFileFailed =>

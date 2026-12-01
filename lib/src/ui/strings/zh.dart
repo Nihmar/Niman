@@ -2133,6 +2133,9 @@ final class ChineseStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys 在文本框和编辑器中也是“$what”。在那里将由你的命令接管。';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys 在文本框和编辑器中也是“$what”。在那里将由这个光标键接管。';
+  @override
   String get openFileMissing => '这篇笔记的文件不在磁盘上';
   @override
   String get openFileFailed => '无法在 Niman 之外打开这篇笔记';

@@ -2346,6 +2346,10 @@ final class HungarianStrings extends Strings {
       'A(z) $keys a szövegmezőkben és a szerkesztőben $what is. Ott a '
       'parancsod veszi át.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      'A(z) $keys a szövegmezőkben és a szerkesztőben $what is. Ott ez a '
+      'kurzorbillentyű veszi át.';
+  @override
   String get openFileMissing => 'Ennek a jegyzetnek a fájlja nincs a lemezen';
   @override
   String get openFileFailed =>

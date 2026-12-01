@@ -2307,6 +2307,10 @@ final class EnglishStrings extends Strings {
       '$keys is also $what in text fields and the editor. Your command will '
       'take it there.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys is also $what in text fields and the editor. This cursor key will '
+      'take it there.';
+  @override
   String get openFileMissing => 'This note’s file is not on disk';
   @override
   String get openFileFailed => 'Could not open this note outside Niman';

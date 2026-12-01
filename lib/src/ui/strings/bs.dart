@@ -2330,6 +2330,10 @@ final class BosnianStrings extends Strings {
       '$keys je i $what u tekstualnim poljima i uređivaču. Tamo će je '
       'preuzeti vaša naredba.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys je i $what u tekstualnim poljima i uređivaču. Tamo će je preuzeti '
+      'ovaj taster kursora.';
+  @override
   String get openFileMissing => 'Datoteka ove bilješke nije na disku';
   @override
   String get openFileFailed =>

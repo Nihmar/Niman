@@ -8,10 +8,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/editor/toolbar.dart';
+import 'package:niman/src/markdown/edit/cursor_keys.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/ui/cheatsheet/cheatsheet_entries.dart';
 import 'package:niman/src/ui/cheatsheet/cheatsheet_screen.dart';
+import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/note_view.dart';
@@ -68,6 +70,54 @@ Future<void> _settleSave(WidgetTester tester) async {
 }
 
 void main() {
+  for (final showWysiwyg in [false, true]) {
+    testWidgets('a rebound cursor key moves the caret in the '
+        '${showWysiwyg ? 'WYSIWYG' : 'source'} editor (#1404)', (tester) async {
+      addTearDown(() => AppKeyMap.current.value = KeyMap.defaults);
+      await _pump(
+        tester,
+        _view(
+          readNote: (_) async => 'one two three',
+          writes: [],
+          showWysiwyg: showWysiwyg,
+        ),
+      );
+      final state = _surface(tester);
+      await tester.tap(find.byType(MarkdownSourceView));
+      await tester.pump();
+      Future<void> press(
+        LogicalKeyboardKey key, {
+        bool control = false,
+        bool alt = false,
+      }) async {
+        if (control) {
+          await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+        }
+        if (alt) await tester.sendKeyDownEvent(LogicalKeyboardKey.alt);
+        await tester.sendKeyEvent(key);
+        if (alt) await tester.sendKeyUpEvent(LogicalKeyboardKey.alt);
+        if (control) await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+        await tester.pump();
+      }
+
+      state.placeCaret(13);
+      await tester.pump();
+      await press(LogicalKeyboardKey.arrowLeft, control: true);
+      expect(state.selection.extent, 8, reason: 'the shipped key');
+      AppKeyMap.current.value = KeyMap.defaults.withCursorBinding(
+        CursorKey.wordLeft,
+        const SingleActivator(LogicalKeyboardKey.keyJ, alt: true),
+      );
+      await tester.pump();
+      state.placeCaret(13);
+      await press(LogicalKeyboardKey.keyJ, alt: true);
+      expect(state.selection.extent, 8, reason: 'the new key');
+      state.placeCaret(13);
+      await press(LogicalKeyboardKey.arrowLeft, control: true);
+      expect(state.selection.extent, 13, reason: 'the old key is free');
+    });
+  }
+
   testWidgets('a note of tens of megabytes waits for a real pause to save', (
     tester,
   ) async {

@@ -2353,6 +2353,10 @@ final class RomanianStrings extends Strings {
       '$keys este și $what în câmpurile de text și în editor. Acolo o va '
       'prelua comanda ta.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys este și $what în câmpurile de text și în editor. Acolo o va '
+      'prelua această tastă a cursorului.';
+  @override
   String get openFileMissing => 'Fișierul acestei note nu este pe disc';
   @override
   String get openFileFailed => 'Nota nu a putut fi deschisă în afara Niman';

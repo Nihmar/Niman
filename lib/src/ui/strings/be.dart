@@ -2332,6 +2332,10 @@ final class BelarusianStrings extends Strings {
       '$keys таксама $what у тэкставых палях і рэдактары. Там яго возьме '
       'ваша каманда.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys таксама $what у тэкставых палях і рэдактары. Там яго возьме гэты '
+      'клавіш курсора.';
+  @override
   String get openFileMissing => 'Файла гэтай заўвагі няма на дыску';
   @override
   String get openFileFailed => 'Не ўдалося адкрыць гэтую заўвагу па-за Niman';

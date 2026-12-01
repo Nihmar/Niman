@@ -2319,6 +2319,10 @@ final class DanishStrings extends Strings {
       '$keys er også $what i tekstfelter og editoren. Dér tager din kommando '
       'den.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys er også $what i tekstfelter og editoren. Dér tager denne '
+      'markørtast den.';
+  @override
   String get openFileMissing => 'Denne notes fil findes ikke på disken';
   @override
   String get openFileFailed => 'Noten kunne ikke åbnes uden for Niman';

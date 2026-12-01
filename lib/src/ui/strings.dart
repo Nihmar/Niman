@@ -1469,6 +1469,8 @@ final class AppStrings {
       _s.shortcutConflict(keys, other);
   static String shortcutTakesEditorKey(String keys, String what) =>
       _s.shortcutTakesEditorKey(keys, what);
+  static String shortcutCursorTakesEditorKey(String keys, String what) =>
+      _s.shortcutCursorTakesEditorKey(keys, what);
   static String get openFileMissing => _s.openFileMissing;
   static String get openFileFailed => _s.openFileFailed;
   static String get attachmentUnreadable => _s.attachmentUnreadable;

@@ -2316,6 +2316,10 @@ final class NorwegianStrings extends Strings {
       '$keys er også $what i tekstfelt og redigeringen. Der tar kommandoen '
       'din den.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys er også $what i tekstfelt og redigeringen. Der tar denne '
+      'markørtasten den.';
+  @override
   String get openFileMissing => 'Filen til dette notatet finnes ikke på disken';
   @override
   String get openFileFailed => 'Notatet kunne ikke åpnes utenfor Niman';

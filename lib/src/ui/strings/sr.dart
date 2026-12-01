@@ -2328,6 +2328,10 @@ final class SerbianStrings extends Strings {
       '$keys је и „$what“ у текстуалним пољима и уређивачу. Тамо ће је '
       'преузети ваша команда.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys је и „$what“ у текстуалним пољима и уређивачу. Тамо ће је '
+      'преузети ова типка курсора.';
+  @override
   String get openFileMissing => 'Датотека ове белешке није на диску';
   @override
   String get openFileFailed =>

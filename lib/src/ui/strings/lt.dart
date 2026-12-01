@@ -2329,6 +2329,10 @@ final class LithuanianStrings extends Strings {
       '$keys teksto laukuose ir redaktoriuje taip pat yra $what. Ten jį '
       'perims jūsų komanda.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys teksto laukuose ir redaktoriuje taip pat yra $what. Ten jį perims '
+      'šis žymeklio klavišas.';
+  @override
   String get openFileMissing => 'Šios pastabos failo diske nėra';
   @override
   String get openFileFailed => 'Nepavyko atverti šios pastabos už Niman ribų';

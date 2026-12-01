@@ -2185,6 +2185,9 @@ final class JapaneseStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys はテキスト欄とエディタでは「$what」でもあります。そこでもあなたのコマンドが優先されます。';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys はテキスト欄とエディタでは「$what」でもあります。そこでもこのカーソルキーが優先されます。';
+  @override
   String get openFileMissing => 'このノートのファイルがディスクにありません';
   @override
   String get openFileFailed => 'このノートを Niman の外で開けませんでした';

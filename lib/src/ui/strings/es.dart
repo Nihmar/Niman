@@ -2365,6 +2365,10 @@ final class SpanishStrings extends Strings {
       '$keys también es $what en los campos de texto y el editor. Allí lo '
       'tomará tu comando.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys también es $what en los campos de texto y el editor. Allí lo '
+      'tomará esta tecla del cursor.';
+  @override
   String get openFileMissing => 'El archivo de esta nota no está en el disco';
   @override
   String get openFileFailed => 'No se pudo abrir esta nota fuera de Niman';

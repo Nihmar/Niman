@@ -2327,6 +2327,10 @@ final class IcelandicStrings extends Strings {
       '$keys er líka $what í textareitum og ritlinum. Þar tekur skipunin þín '
       'hann.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys er líka $what í textareitum og ritlinum. Þar tekur þessi '
+      'bendilslykill hann.';
+  @override
   String get openFileMissing => 'Skrá þessa minnisblaðs er ekki á disknum';
   @override
   String get openFileFailed => 'Ekki tókst að opna þetta minnisblað utan Niman';

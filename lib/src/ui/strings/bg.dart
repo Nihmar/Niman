@@ -2351,6 +2351,10 @@ final class BulgarianStrings extends Strings {
       '$keys е и „$what“ в текстовите полета и редактора. Там ще я поеме '
       'вашата команда.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys е и „$what“ в текстовите полета и редактора. Там ще я поеме този '
+      'клавиш за курсора.';
+  @override
   String get openFileMissing => 'Файлът на тази бележка не е на диска';
   @override
   String get openFileFailed => 'Бележката не можа да бъде отворена извън Niman';

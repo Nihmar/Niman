@@ -2306,6 +2306,10 @@ final class EstonianStrings extends Strings {
       '$keys on tekstiväljades ja redaktoris ka $what. Seal võtab selle üle '
       'sinu käsk.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys on tekstiväljades ja redaktoris ka $what. Seal võtab selle üle '
+      'see kursoriklahv.';
+  @override
   String get openFileMissing => 'Selle märkme faili kettal ei ole';
   @override
   String get openFileFailed =>

@@ -304,6 +304,8 @@ void main() {
       control: true,
     );
     expect(find.byKey(const Key('shortcut-editor-key')), findsOne);
+    // The warning speaks of a cursor key, not of a command.
+    expect(find.textContaining('This cursor key'), findsOne);
     await tester.tap(find.byKey(const Key('shortcut-editor-key-yes')));
     await tester.pumpAndSettle();
     expect(

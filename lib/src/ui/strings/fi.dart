@@ -2348,6 +2348,10 @@ final class FinnishStrings extends Strings {
       '$keys on myös $what tekstikentissä ja editorissa. Siellä komentosi '
       'ottaa sen.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys on myös $what tekstikentissä ja editorissa. Siellä tämä '
+      'kohdistimen näppäin ottaa sen.';
+  @override
   String get openFileMissing => 'Tämän muistiinpanon tiedostoa ei ole levyllä';
   @override
   String get openFileFailed =>

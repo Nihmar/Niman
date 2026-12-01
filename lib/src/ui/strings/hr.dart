@@ -2323,6 +2323,10 @@ final class CroatianStrings extends Strings {
       '$keys je i $what u tekstnim poljima i uređivaču. Ondje će ga preuzeti '
       'vaša naredba.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys je i $what u tekstnim poljima i uređivaču. Ondje će ga preuzeti '
+      'ova tipka kursora.';
+  @override
   String get openFileMissing => 'Datoteka ove napomene nije na disku';
   @override
   String get openFileFailed =>

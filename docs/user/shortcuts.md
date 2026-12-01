@@ -123,10 +123,10 @@ copy `⇧⌃⌥↑` / `⇧⌃⌥↓`, and the others are `⇧⌘K`, `⌘↩`, `�
 shortcuts, and a key does nothing while a text field outside the note has the
 keyboard.
 
-Moving and selecting in the source editor, on Windows and Linux. These are
-the keys Niman ships; all but the plain arrows, `Backspace`, `Delete`,
-`Enter` and `Tab` can be changed in Settings → Keyboard shortcuts → **Cursor and selection** (see
-[Changing a shortcut](#changing-a-shortcut)):
+Moving and selecting in the source and the WYSIWYG editors, on Windows and
+Linux. These are the keys Niman ships; all but the plain arrows, `Backspace`,
+`Delete`, `Enter` and `Tab` can be changed in Settings → Keyboard shortcuts →
+**Cursor and selection** (see [Changing a shortcut](#changing-a-shortcut)):
 
 - `←` / `→` — one character (not changeable); on a selection, without
   `Shift`, they close it to its left or right edge (select a word, press
@@ -190,7 +190,7 @@ key bindings can send), for a chord that is not bound here — which includes
 one you have moved or removed in **Cursor and selection**, whose old chord
 the Mac's text system may then answer on its own.
 
-Also in the source editor, and in the live editor, which shares its keys:
+Also in both editors, the source and the WYSIWYG one, which share their keys:
 `Ctrl+Backspace` / `Ctrl+Delete` (`⌥⌫` / `⌥⌦` on a Mac; `Alt+Backspace` /
 `Alt+Delete` also work on Windows and Linux) delete the word before and after
 the caret, `Ctrl+Z` undoes, and `Ctrl+Shift+Z` or `Ctrl+Y` redoes (`⌘Z` and
@@ -303,8 +303,9 @@ there.
   warning: your command takes them there too, outside an editor. Undo and
   redo, with the editor's other cursor keys, are asked about as in the group
   below.
-- **The Cursor and selection group** lists the source and live editors'
-  own motions and deletions, and reaches an editor that is open at once:
+- **The Cursor and selection group** lists the editor's own motions and
+  deletions, the same in the source editor and in the WYSIWYG one (`live`),
+  and reaches an editor that is open at once:
   a word to the left and right; the start and end of the row, of the line
   (the Mac's `⌥↑` / `⌥↓`) and of the note; the previous and next paragraph;
   a page up and down — each with a *Select:* twin that extends the
@@ -319,11 +320,10 @@ there.
   **↺** brings them back. A combination another cursor key, a formatting
   key or an app command already has is named, and moving it leaves the
   other without a shortcut; the same goes for an app command or a
-  formatting key taken onto a cursor key. Copy, cut, paste and select all are asked about
-  as for a command. What is **not** in the group stays as it is: the plain
-  arrows and `Shift`+arrows, `Backspace`, `Delete`, `Enter`, `Tab` and the
-  clipboard keys. The WYSIWYG editor, which has keys of its own, does not
-  read the group.
+  formatting key taken onto a cursor key. Copy, cut, paste and select all
+  are asked about as for a command. What is **not** in the group stays as it
+  is: the plain arrows and `Shift`+arrows, `Backspace`, `Delete`, `Enter`,
+  `Tab` and the clipboard keys.
 - **The Formatting group** changes the same way, with its own conflicts:
   a formatting key collides with another formatting key, not with an app
   command, since the two apply in different places. A formatting key you

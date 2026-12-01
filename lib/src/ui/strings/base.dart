@@ -1296,6 +1296,7 @@ abstract base class Strings {
   String shortcutCaptureTitle(String command);
   String shortcutConflict(String keys, String other);
   String shortcutTakesEditorKey(String keys, String what);
+  String shortcutCursorTakesEditorKey(String keys, String what);
   String get openFileMissing;
   String get openFileFailed;
   String get attachmentUnreadable;

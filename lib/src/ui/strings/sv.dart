@@ -2339,6 +2339,10 @@ final class SwedishStrings extends Strings {
       '$keys är även $what i textfält och redigeraren. Där tar ditt kommando '
       'det.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys är även $what i textfält och redigeraren. Där tar denna '
+      'markörtangent den.';
+  @override
   String get openFileMissing =>
       'Den här anteckningens fil finns inte på disken';
   @override

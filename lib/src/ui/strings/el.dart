@@ -2409,6 +2409,10 @@ final class GreekStrings extends Strings {
       'Το $keys είναι επίσης «$what» στα πεδία κειμένου και στον '
       'επεξεργαστή. Εκεί θα το πάρει η εντολή σας.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      'Το $keys είναι επίσης «$what» στα πεδία κειμένου και στον επεξεργαστή. '
+      'Εκεί θα το πάρει αυτό το πλήκτρο του κέρσορα.';
+  @override
   String get openFileMissing =>
       'Το αρχείο αυτής της σημείωσης δεν βρίσκεται στον δίσκο';
   @override

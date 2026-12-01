@@ -2325,6 +2325,10 @@ final class SlovenianStrings extends Strings {
       '$keys je v besedilnih poljih in urejevalniku tudi $what. Tam jo bo '
       'prevzel vaš ukaz.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys je v besedilnih poljih in urejevalniku tudi $what. Tam jo bo '
+      'prevzela ta tipka kazalca.';
+  @override
   String get openFileMissing => 'Datoteke te opombe ni na disku';
   @override
   String get openFileFailed => 'Te opombe ni bilo mogoče odpreti zunaj Nimana';

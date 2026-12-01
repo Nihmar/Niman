@@ -2392,6 +2392,10 @@ final class FrenchStrings extends Strings {
       '$keys est aussi $what dans les champs de texte et l’éditeur. Votre '
       'commande le prendra là aussi.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys est aussi $what dans les champs de texte et l’éditeur. Cette '
+      'touche du curseur le prendra là aussi.';
+  @override
   String get openFileMissing =>
       'Le fichier de cette note est introuvable sur le disque';
   @override

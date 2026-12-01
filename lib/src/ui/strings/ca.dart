@@ -2369,6 +2369,10 @@ final class CatalanStrings extends Strings {
       '$keys també és $what als camps de text i a l’editor. Allà l’agafarà '
       'la vostra ordre.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys també és $what als camps de text i a l’editor. Allà l’agafarà '
+      'aquesta tecla del cursor.';
+  @override
   String get openFileMissing => 'El fitxer d’aquesta nota no és al disc';
   @override
   String get openFileFailed =>

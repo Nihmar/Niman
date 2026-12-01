@@ -2333,6 +2333,10 @@ final class UkrainianStrings extends Strings {
       '$keys також «$what» у текстових полях і редакторі. Там його візьме '
       'ваша команда.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys також «$what» у текстових полях і редакторі. Там його візьме ця '
+      'клавіша курсора.';
+  @override
   String get openFileMissing => 'Файлу цієї нотатки немає на диску';
   @override
   String get openFileFailed => 'Не вдалося відкрити цю нотатку поза Niman';

@@ -2301,6 +2301,10 @@ final class HindiStrings extends Strings {
       '$keys टेक्स्ट फ़ील्ड और एडिटर में $what भी है। वहाँ आपका कमांड इसे ले '
       'लेगा।';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys टेक्स्ट फ़ील्ड और एडिटर में $what भी है। वहाँ कर्सर की यह कुंजी '
+      'इसे ले लेगी।';
+  @override
   String get openFileMissing => 'इस नोट की फ़ाइल डिस्क पर नहीं है';
   @override
   String get openFileFailed => 'यह नोट Niman के बाहर नहीं खुल सका';

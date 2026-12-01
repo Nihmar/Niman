@@ -2359,6 +2359,10 @@ final class DutchStrings extends Strings {
       '$keys is ook $what in tekstvelden en de editor. Daar neemt je '
       'opdracht hem over.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys is ook $what in tekstvelden en de editor. Daar neemt deze '
+      'cursortoets hem over.';
+  @override
   String get openFileMissing =>
       'Het bestand van deze notitie staat niet op de schijf';
   @override

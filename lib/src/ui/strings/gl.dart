@@ -2346,6 +2346,10 @@ final class GalicianStrings extends Strings {
       '$keys tamén é $what nos campos de texto e no editor. Alí collerao a '
       'túa orde.';
   @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys tamén é $what nos campos de texto e no editor. Alí collerao esta '
+      'tecla do cursor.';
+  @override
   String get openFileMissing => 'O ficheiro desta nota non está no disco';
   @override
   String get openFileFailed => 'Non foi posible abrir esta nota fóra do Niman';
