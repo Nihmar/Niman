@@ -9,9 +9,8 @@ library;
 
 import 'dart:async';
 
-import 'package:flutter/services.dart' show SystemChrome, SystemUiMode;
 import 'package:flutter/widgets.dart';
-import 'package:niman/src/core/host_platform.dart';
+import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:niman/src/ui/zen_mode.dart';
 
@@ -66,18 +65,8 @@ final class ShellImmersive extends ChangeNotifier {
   /// itself), and a book pane disposed while it holds the full screen
   /// clears it from `dispose`, inside the frame's tree finalization: a
   /// notify there would rebuild the shell while the tree is locked.
-  void _applyFullScreen() {
-    final on = fullScreen.value != null;
-    if (HostPlatform.isMobile) {
-      unawaited(
-        SystemChrome.setEnabledSystemUIMode(
-          on ? SystemUiMode.immersiveSticky : SystemUiMode.edgeToEdge,
-        ),
-      );
-    } else {
-      unawaited(window.setFullScreen(on: on));
-    }
-  }
+  void _applyFullScreen() =>
+      applyFullScreen(window, on: fullScreen.value != null);
 
   @override
   void dispose() {

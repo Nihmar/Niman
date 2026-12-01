@@ -36,7 +36,7 @@ import 'package:path_provider/path_provider.dart';
 export 'package:niman/src/ui/epub_pane_state.dart' show EpubPaneState;
 
 /// The folder of the app's cache the books' pictures go under.
-Future<String> _epubCacheDir() async =>
+Future<String> epubCacheDir() async =>
     p.join((await getApplicationCacheDirectory()).path, 'epub');
 
 /// The EPUB at [path], an absolute path, read in the note pane.
@@ -46,7 +46,7 @@ final class EpubPane extends StatefulWidget {
     required this.path,
     this.launcher = const OsLauncher(),
     this.column = NoteColumn.off,
-    this.cacheDir = _epubCacheDir,
+    this.cacheDir = epubCacheDir,
     this.onEditLook,
     this.onTextScale,
     this.onProgressView,
