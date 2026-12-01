@@ -609,10 +609,13 @@ press, drag by word, *Delete word*, *Expand selection* and the find bar's
 the run of that script around the caret only (at most 2 000 units either
 side), so a very long line costs nothing more.
 
-- **Windows** (10 1903 and later; 1703 through `icuuc.dll`), **macOS** and
-  **iOS**: the system's ICU, called directly (`icu.dll`,
-  `libicucore.dylib`); an answer is immediate. Windows is the platform this
-  was tried on, with `我们今天去北京` cut as `我们 | 今天 | 去 | 北京`.
+- **Windows** (10 1903 and later; 1703 through `icuuc.dll`): the system's
+  ICU, called directly (`icu.dll`); an answer is immediate. Windows is the
+  platform this was tried on, with `我们今天去北京` cut as
+  `我们 | 今天 | 去 | 北京`.
+- **macOS** and **iOS**: CoreFoundation's `CFStringTokenizer` (word
+  boundary unit), a public API called through `dart:ffi`; ICU itself is not
+  public there and is not used. An answer is immediate.
 - **Linux**: the distribution's `libicuuc.so.NN`, whose functions carry the
   version as a suffix and so are probed (NN from 90 down to 44). A system
   without it keeps the fallback.
@@ -626,7 +629,8 @@ side), so a very long line costs nothing more.
   word, as it was before.
 
 macOS, iOS, Linux and Android are written to the same service but have not
-been run on a device; the Windows build is the one that is tested against the
+been run on a device (macOS and iOS in particular: the tokenizer's calls are
+unverified); the Windows build is the one that is tested against the
 real ICU.
 
 ## Selecting with the mouse

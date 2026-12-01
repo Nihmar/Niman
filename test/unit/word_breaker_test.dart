@@ -3,6 +3,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/word_segmenter/channel_word_segmenter.dart';
+import 'package:niman/src/core/word_segmenter/core_foundation_word_segmenter.dart';
 import 'package:niman/src/core/word_segmenter/word_segmenter.dart';
 import 'package:niman/src/markdown/edit/word_breaker.dart';
 import 'package:niman/src/markdown/edit/word_script.dart';
@@ -108,6 +109,56 @@ void main() {
         }),
       );
       expect(breaker.breaks('らーめん'), [2]);
+    });
+  });
+
+  group('CoreFoundation tokens', () {
+    test('the edges of the tokens inside the run are the boundaries', () {
+      expect(
+        CoreFoundationWordSegmenter.boundariesOf([
+          (0, 2),
+          (2, 4),
+          (4, 5),
+          (5, 7),
+        ], 7),
+        [2, 4, 5],
+      );
+    });
+
+    test('a gap between tokens is two edges, a repeated edge one', () {
+      expect(
+        CoreFoundationWordSegmenter.boundariesOf([(0, 2), (3, 5), (5, 6)], 6),
+        [2, 3, 5],
+      );
+    });
+
+    test('an edge outside the run, or not found, is dropped', () {
+      expect(
+        CoreFoundationWordSegmenter.boundariesOf([(-1, 0), (0, 9)], 4),
+        isEmpty,
+      );
+    });
+
+    test('the segmenter answers what its tokenizer read, and keeps it', () {
+      var read = 0;
+      final segmenter = CoreFoundationWordSegmenter((run) {
+        read++;
+        return [(0, 2), (2, run.length)];
+      });
+      expect(segmenter.segment('我们今天'), [2]);
+      expect(segmenter.segment('我们今天'), [2]);
+      expect(read, 1);
+      expect(CoreFoundationWordSegmenter((_) => null).segment('我们'), isNull);
+    });
+
+    test('the breaker puts the answer through its own rules', () {
+      final breaker = WordBreaker(
+        CoreFoundationWordSegmenter((run) => [(0, 1), (1, 2), (2, 3)]),
+      );
+      // Cuts after 1 and 2 of `らーめ`: the one before the prolonged sound
+      // mark is dropped, and `ไ` is another family from the kana.
+      expect(breaker.breaks('らーめ'), [2]);
+      expect(breaker.breaks('今ไ'), [1]);
     });
   });
 

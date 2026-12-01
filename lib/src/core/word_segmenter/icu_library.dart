@@ -25,12 +25,14 @@ typedef _CloseDart = void Function(Pointer<Void> iterator);
 /// The word break iterator of the ICU the system ships, called through
 /// `dart:ffi` (#1403).
 ///
-/// Windows 10 1903 and later ship `icu.dll` (1703 and later `icuuc.dll`) and
-/// macOS and iOS ship `libicucore.dylib`, both with the C API under its plain
-/// names. A Linux distribution ships `libicuuc.so.NN` with every function
-/// renamed `name_NN`, and NN is the version of the ICU it carries, so it is
-/// probed. A library that is not there, or lacks a function, is not an error:
-/// [load] answers null and the editor keeps its fallback rule.
+/// Windows 10 1903 and later ship `icu.dll` (1703 and later `icuuc.dll`) with
+/// the C API under its plain names. A Linux distribution ships
+/// `libicuuc.so.NN` with every function renamed `name_NN`, and NN is the
+/// version of the ICU it carries, so it is probed. A library that is not
+/// there, or lacks a function, is not an error: [load] answers null and the
+/// editor keeps its fallback rule. Apple's `libicucore` is not public API and
+/// is not used: macOS and iOS go through CoreFoundation
+/// (`core_foundation_library.dart`).
 final class IcuLibrary {
   new _(this._open, this._first, this._next, this._close);
 
@@ -54,9 +56,6 @@ final class IcuLibrary {
   static IcuLibrary? load() {
     if (Platform.isWindows) {
       return _probe(['icu.dll', 'icuuc.dll'], ['']);
-    }
-    if (Platform.isMacOS || Platform.isIOS) {
-      return _probe(['/usr/lib/libicucore.dylib', 'libicucore.dylib'], ['']);
     }
     if (Platform.isLinux) {
       // Newest first: a system that carries two keeps the newer one's data.
