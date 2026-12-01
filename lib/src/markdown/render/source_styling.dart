@@ -20,6 +20,7 @@ final class SourceStyling {
     required this._progressiveLines,
     required this._landed,
     required this._settled,
+    required this._created,
   });
 
   /// The note the view draws.
@@ -41,6 +42,10 @@ final class SourceStyling {
 
   /// A slice of the scan an edit left owed ran, and settled it.
   final void Function() _settled;
+
+  /// A styler is in place: what keeps something per block asks it for its
+  /// changes from here on, so the first edit after it is not a mystery.
+  final void Function(SourceStyler styler) _created;
 
   /// How many lines of such a note are read before its first frame: a
   /// screen and more. A frame placed further down — a note reopened where
@@ -87,10 +92,11 @@ final class SourceStyling {
     if (!_readsInBackground(buffer)) {
       _reading = null;
       final progressive = buffer.lineCount >= _progressiveLines();
-      _styler = SourceStyler(
+      final styler = _styler = SourceStyler(
         buffer,
         firstLines: progressive ? _firstScanLines : null,
       );
+      _created(styler);
       if (progressive) _carryScanOn();
       return;
     }
@@ -105,6 +111,7 @@ final class SourceStyling {
         return;
       }
       _styler = styler;
+      _created(styler);
       _landed();
     });
     _reading = landing;

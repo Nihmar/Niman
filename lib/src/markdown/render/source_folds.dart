@@ -13,6 +13,14 @@
 /// question, because only its tokenizer and its blocks know what a heading,
 /// an item or a fence is.
 ///
+/// **Kept in trees** ([FoldTree], #1396): every fold, and the merged ranges
+/// they hide, which the mapping is read off. An edit moves everything below it
+/// by one lazy shift, and what it takes out of the folds it touches — so a
+/// keystroke costs O(log folds) however many a note has been folded to, where
+/// a list rebuilt on every edit cost 77 ms at 19 000 folds. The way the folds
+/// were kept before is `test/support/naive_folds.dart`, the oracle the tree
+/// is held to.
+///
 /// A second kind of range takes rows away the same way: the lines of a
 /// side-by-side `columns` block past its opener (#729), **hosted** — drawn
 /// inside the opener's row, in their columns. A hosted line answers its
@@ -22,37 +30,42 @@ library;
 
 import 'dart:collection';
 
+import 'package:niman/src/markdown/render/fold_tree.dart';
 import 'package:niman/src/markdown/source_edit.dart';
 
 /// The folded sections, and the rows they leave.
 final class SourceFolds {
-  /// Each folded heading line, and the end (exclusive) of the lines it hides.
-  final SplayTreeMap<int, int> _folded = SplayTreeMap<int, int>();
+  /// Nothing folded, nothing hosted.
+  new();
+
+  /// Each folded line and the end (exclusive) of the lines it hides.
+  FoldTree _folds = FoldTree();
+
+  /// The lines the folds alone hide, merged: each range's first fold's line
+  /// and the end, weighted by how many lines it hides.
+  FoldTree _foldRanges = FoldTree();
+
+  /// The lines no row draws — folded or hosted — merged the same way, kept
+  /// only while something is hosted: until then it is [_foldRanges].
+  FoldTree _hostedRanges = FoldTree();
 
   /// Each side-by-side `columns` block's opener, and the end (exclusive) of
   /// the lines it hosts.
   final SplayTreeMap<int, int> _hosted = SplayTreeMap<int, int>();
 
-  /// The lines no row draws — folded or hosted — merged: sorted, disjoint
-  /// `[start, end)` ranges.
-  List<(int, int)> _hidden = const <(int, int)>[];
-
-  /// How many lines the ranges before range *i* hide.
-  List<int> _hiddenBefore = const <int>[];
-
-  /// The lines the folds alone hide, merged as [_hidden] is: what
-  /// [isHidden] answers from, a hosted line being no hidden one.
-  List<(int, int)> _foldedRanges = const <(int, int)>[];
+  /// The ranges the rows are read off.
+  FoldTree get _rows => _hosted.isEmpty ? _foldRanges : _hostedRanges;
 
   /// Whether nothing is folded and nothing hosted: every line is a row.
-  bool get isEmpty => _folded.isEmpty && _hosted.isEmpty;
+  bool get isEmpty => _folds.isEmpty && _hosted.isEmpty;
 
   /// These folds and hosts as they stand, to compare with after a change.
   SourceFolds copy() {
-    final copy = SourceFolds();
-    copy._folded.addAll(_folded);
+    final copy = SourceFolds()
+      .._folds = _folds.copy()
+      .._foldRanges = _foldRanges.copy()
+      .._hostedRanges = _hostedRanges.copy();
     copy._hosted.addAll(_hosted);
-    copy._merge();
     return copy;
   }
 
@@ -81,157 +94,162 @@ final class SourceFolds {
     _hosted
       ..clear()
       ..addAll(hosts);
-    _merge();
+    _rebuildRows();
     return true;
   }
 
-  /// The folded heading lines, in order.
-  Iterable<int> get anchors => _folded.keys;
+  /// The folded lines, in order.
+  Iterable<int> get anchors => [for (final fold in _folds.toList()) fold.key];
 
-  /// Whether a folded heading stands on a line of `[start, end)`.
+  /// Whether a folded line stands on a line of `[start, end)`.
   bool foldsWithin(int start, int end) {
-    final anchor = _folded.firstKeyAfter(start - 1);
-    return anchor != null && anchor < end;
+    final fold = _folds.firstFrom(start);
+    return fold != null && fold.key < end;
   }
 
   /// The lines of `[from, to)` no fold hides, as `[start, end)` spans in
   /// order: a hosted line is no hidden one.
   Iterable<(int, int)> unfoldedSpans(int from, int to) sync* {
     var line = from;
-    var at = _startingAtOrBefore(_foldedRanges, from);
-    if (at < 0) at = 0;
-    for (; at < _foldedRanges.length && line < to; at++) {
-      final (start, end) = _foldedRanges[at];
-      if (end <= line) continue;
+    final before = _foldRanges.lastBefore(from);
+    final ranges = _foldRanges.range(before?.entry.key ?? from, to);
+    for (final range in ranges) {
+      final start = range.key + 1;
+      if (range.end <= line) continue;
       if (start >= to) break;
       if (start > line) yield (line, start);
-      if (end > line) line = end;
+      if (range.end > line) line = range.end;
     }
     if (line < to) yield (line, to);
   }
 
-  /// The merged hidden ranges.
-  List<(int, int)> get hidden => _hidden;
+  /// The merged hidden ranges, as `[start, end)` lines.
+  List<(int, int)> get hidden => [
+    for (final range in _rows.toList()) (range.key + 1, range.end),
+  ];
 
-  /// Whether the heading on [line] is folded.
-  bool isFolded(int line) => _folded.containsKey(line);
+  /// Whether the fold on [line] is there.
+  bool isFolded(int line) => _folds.find(line) != null;
 
   /// How many lines are hidden in all.
-  int get hiddenCount =>
-      _hidden.isEmpty ? 0 : _hiddenBefore.last + _length(_hidden.last);
+  int get hiddenCount => _rows.sum;
 
   /// How many rows a note of [lines] lines shows.
   int rowCount(int lines) => lines - hiddenCount;
 
-  /// Folds the heading on [line], hiding `[line + 1, end)`.
+  /// Folds [line], hiding `[line + 1, end)`.
   void fold(int line, int end) {
     if (end <= line + 1) return;
-    _folded[line] = end;
-    _merge();
+    _folds.insert(line, end, 0);
+    _refresh(line, end);
   }
 
   /// Folds every `(anchor, end)` of [ranges], as [fold] does one: the folds
   /// are merged once, which is the whole difference for a note folded all
   /// through (#1396).
   void foldMany(Iterable<(int, int)> ranges) {
-    var changed = false;
-    for (final (anchor, end) in ranges) {
-      if (end <= anchor + 1) continue;
-      _folded[anchor] = end;
-      changed = true;
+    final valid = [
+      for (final (anchor, end) in ranges)
+        if (end > anchor + 1) (anchor, end),
+    ];
+    if (valid.isEmpty) return;
+    if (valid.length <= _smallBatch) {
+      for (final range in valid) {
+        fold(range.$1, range.$2);
+      }
+      return;
     }
-    if (changed) _merge();
+    for (final (anchor, end) in valid) {
+      _folds.insert(anchor, end, 0);
+    }
+    _rebuildFolds();
   }
 
-  /// Unfolds the heading on [line].
+  /// How many folds are put in one at a time before they are merged whole.
+  static const int _smallBatch = 8;
+
+  /// Unfolds the line [line].
   void unfold(int line) {
-    if (_folded.remove(line) != null) _merge();
+    final fold = _folds.remove(line);
+    if (fold != null) _refresh(line, fold.end);
   }
 
   /// Unfolds every fold, and leaves the side-by-side blocks where they are
   /// (#1396).
   void unfoldAll() {
-    if (_folded.isEmpty) return;
-    _folded.clear();
-    _merge();
+    if (_folds.isEmpty) return;
+    _folds.clear();
+    _rebuildFolds();
   }
 
   /// Unfolds everything that hides [line]; true when anything did.
   bool reveal(int line) {
-    final covering = <int>[
-      for (final MapEntry(key: anchor, value: end) in _folded.entries)
-        if (line > anchor && line < end) anchor,
+    final range = _foldRanges.lastBefore(line)?.entry;
+    if (range == null || line >= range.end) return false;
+    final covering = [
+      for (final fold in _folds.range(range.key, line))
+        if (fold.end > line) fold.key,
     ];
     if (covering.isEmpty) return false;
-    covering.forEach(_folded.remove);
-    _merge();
+    covering.forEach(_folds.remove);
+    _refresh(range.key, range.end);
     return true;
   }
 
   /// Unfolds everything, and hosts nothing.
   void clear() {
-    _folded.clear();
+    _folds.clear();
     _hosted.clear();
-    _merge();
+    _rebuildFolds();
   }
 
   /// Whether [line] is folded away.
   bool isHidden(int line) {
-    final at = _startingAtOrBefore(_foldedRanges, line);
-    return at >= 0 && line < _foldedRanges[at].$2;
+    final range = _foldRanges.lastBefore(line)?.entry;
+    return range != null && line < range.end;
   }
 
   /// The lines `[start, end)` the folds hide that [line] is one of, or null
-  /// when it is shown: the range's first line is the one after the heading
-  /// that hides it.
+  /// when it is shown: the range's first line is the one after the line that
+  /// hides it.
   ({int start, int end})? foldedRangeAt(int line) {
-    final at = _startingAtOrBefore(_foldedRanges, line);
-    if (at < 0 || line >= _foldedRanges[at].$2) return null;
-    return (start: _foldedRanges[at].$1, end: _foldedRanges[at].$2);
+    final range = _foldRanges.lastBefore(line)?.entry;
+    if (range == null || line >= range.end) return null;
+    return (start: range.key + 1, end: range.end);
   }
 
-  /// The folds whose heading stands on a line of `[from, to)`: each
-  /// heading's line, and the end of the section it hides.
-  List<(int, int)> foldedWithin(int from, int to) => <(int, int)>[
-    for (final MapEntry(key: anchor, value: end) in _folded.entries)
-      if (anchor >= from && anchor < to) (anchor, end),
+  /// The folds whose line is one of `[from, to)`: each line, and the end of
+  /// the range it hides.
+  List<(int, int)> foldedWithin(int from, int to) => [
+    for (final fold in _folds.range(from, to)) (fold.key, fold.end),
   ];
 
   /// The row [line] is drawn in; a hidden line answers the row of the
-  /// heading that hides it, which is where it would be.
+  /// line that hides it, which is where it would be.
   int rowOf(int line) {
-    final at = _rangeAtOrBefore(line);
-    if (at < 0) return line;
-    final (start, end) = _hidden[at];
-    if (line < end) return start - 1 - _hiddenBefore[at];
-    return line - _hiddenBefore[at] - _length(_hidden[at]);
+    final found = _rows.lastBefore(line);
+    if (found == null) return line;
+    final range = found.entry;
+    if (line < range.end) return range.key - found.before;
+    return line - found.before - range.weight;
   }
 
   /// The line drawn in row [row].
-  int lineOf(int row) {
-    // The last range whose first row-after is at or before [row]: every range
-    // before it hides lines above the row.
-    var low = 0;
-    var high = _hidden.length;
-    while (low < high) {
-      final mid = (low + high) >> 1;
-      // Rows before range *mid*'s start.
-      if (_hidden[mid].$1 - _hiddenBefore[mid] <= row) {
-        low = mid + 1;
-      } else {
-        high = mid;
-      }
-    }
-    if (low == 0) return row;
-    final at = low - 1;
-    return row + _hiddenBefore[at] + _length(_hidden[at]);
-  }
+  int lineOf(int row) => row + _rows.weightAboveRow(row);
 
-  /// Follows [edit] to a note of [lines] lines: the headings after it move
-  /// with the lines, and a fold whose section — or whose heading's line
+  // --------------------------------------------------------------- edits
+
+  /// Follows [edit] to a note of [lines] lines: the folds after it move with
+  /// the lines — all at once — and a fold whose range — or whose line's line
   /// count — the edit touched is let go, since what it hid is not what it
-  /// hides now. [endOf] says where each remaining heading's section ends
-  /// now, or null when the line is no longer a heading.
+  /// hides now. [endOf] says where each remaining fold's range ends now, or
+  /// null when the line opens none.
+  ///
+  /// The folds that [endOf] is asked of are the ones the edit can have
+  /// changed: those on the lines it wrote, those ending there, and those on or
+  /// ending at the stretches of lines [changed] says the scan read again — a
+  /// fence opened above changes what is a fence below. With [changed] null
+  /// that is not known and every fold is asked, as it was before the trees.
   ///
   /// Answers whether the rows changed other than by the edit's own lines, so
   /// the view knows whether its row heights can be spliced or must be
@@ -241,42 +259,120 @@ final class SourceFolds {
   /// lines, and one it lands inside grows or shrinks by its lines, which
   /// changes no row — its lines are no rows. One whose opener the edit
   /// touched is let go; the view's next layout reads the blocks again.
-  bool edited(SourceEdit edit, int lines, int? Function(int line) endOf) {
+  bool edited(
+    SourceEdit edit,
+    int lines,
+    int? Function(int line) endOf, {
+    List<(int, int)>? changed,
+  }) {
+    final hosts = _hosted.isNotEmpty;
     _hostsEdited(edit);
-    if (_folded.isEmpty) {
-      _merge();
+    if (_folds.isEmpty) {
+      if (hosts || _hosted.isNotEmpty) _rebuildRows();
       return false;
     }
-    final before = <int, int>{
-      for (final MapEntry(key: anchor, value: end) in _folded.entries)
-        anchor: end,
-    };
     final first = edit.firstLine;
     final untouched = edit.firstUntouchedLine;
-    var reshaped = false;
-    _folded.clear();
-    for (final MapEntry(key: anchor, value: end) in before.entries) {
-      // Typing in a folded heading keeps it folded; anything that adds or
-      // takes lines at the heading, or touches what it hides, lets it go.
-      final touchesHeading =
-          first <= anchor && untouched > anchor && !edit.preservesLineCount;
-      final touchesBody = first < end && untouched > anchor + 1;
-      if (touchesHeading || touchesBody) {
-        reshaped = true;
-        continue;
+    final delta = edit.lineDelta;
+    final written = edit.insertedLines;
+
+    // The folds the edit touched: on the lines it replaced — which go, bar a
+    // line typed in that kept its place — or hiding them.
+    final dropped = <FoldEntry>[];
+    for (final fold in _folds.range(first, untouched)) {
+      if (!edit.preservesLineCount || untouched > fold.key + 1) {
+        dropped.add(fold);
       }
-      final moved = anchor >= untouched ? anchor + edit.lineDelta : anchor;
-      final shiftedEnd = end >= untouched ? end + edit.lineDelta : end;
-      final now = moved < lines ? endOf(moved) : null;
-      if (now == null || now <= moved + 1) {
-        reshaped = true;
-        continue;
-      }
-      if (now != shiftedEnd) reshaped = true;
-      _folded[moved] = now;
     }
-    _merge();
+    final around = _foldRanges.lastBefore(first)?.entry;
+    if (around != null && first < around.end) {
+      for (final fold in _folds.range(around.key, first)) {
+        if (fold.end > first) dropped.add(fold);
+      }
+    }
+    for (final fold in dropped) {
+      _folds.remove(fold.key);
+    }
+
+    // The merged ranges the edit covers go with them, before the lines move
+    // and while their places are still the ones they had.
+    // Only when a fold went: the ranges a kept fold stands in are as they were.
+    var windowStart = first;
+    var windowEnd = first + written;
+    if (dropped.isNotEmpty) {
+      for (final range in _staleRanges(first, untouched)) {
+        _foldRanges.remove(range.key);
+        if (range.key < windowStart) windowStart = range.key;
+        final end = range.end >= untouched ? range.end + delta : range.end;
+        if (end > windowEnd) windowEnd = end;
+      }
+      for (final fold in dropped) {
+        if (fold.key < windowStart) windowStart = fold.key;
+      }
+    }
+
+    if (delta != 0) {
+      _folds.shiftFrom(untouched, delta);
+      _foldRanges.shiftFrom(untouched, delta);
+    }
+    var reshaped = dropped.isNotEmpty;
+    // The ranges the edit covered are merged again from the folds that are
+    // left, so what follows asks the ranges as they are.
+    if (dropped.isNotEmpty) _refreshRanges(windowStart, windowEnd);
+
+    // The folds whose range may have changed without being touched.
+    final windows = <(int, int)>[];
+    final asked = changed == null
+        ? _folds.toList()
+        : _candidates(first, first + written, changed);
+    for (final fold in asked) {
+      final now = endOf(fold.key);
+      if (now == fold.end && now != null) continue;
+      reshaped = true;
+      _folds.remove(fold.key);
+      if (now != null && now > fold.key + 1) _folds.insert(fold.key, now, 0);
+      windows.add((fold.key, now == null ? fold.end : _max(fold.end, now)));
+    }
+    for (final (start, end) in windows) {
+      _refreshRanges(start, end);
+    }
+    if (hosts || _hosted.isNotEmpty) {
+      _rebuildRows();
+    }
     return reshaped;
+  }
+
+  static int _max(int a, int b) => a > b ? a : b;
+
+  /// The merged ranges that hold a line the edit replaced, or start on one.
+  List<FoldEntry> _staleRanges(int first, int untouched) {
+    final stale = <FoldEntry>[];
+    final around = _foldRanges.lastBefore(first)?.entry;
+    if (around != null && first < around.end) stale.add(around);
+    stale.addAll(_foldRanges.range(first, untouched));
+    return stale;
+  }
+
+  /// The folds, in the lines as they are now, that sit on or end on a line of
+  /// `[from, to]` or of one of [changed] — the places the lines an edit wrote
+  /// or the scan read again can have changed a fold's range.
+  List<FoldEntry> _candidates(int from, int to, List<(int, int)> changed) {
+    final byKey = <int, FoldEntry>{};
+    for (final (start, end) in [(from, to), ...changed]) {
+      for (final fold in _folds.range(start, end + 1)) {
+        byKey[fold.key] = fold;
+      }
+      // A range that ends on a line of the stretch, though it starts above.
+      final above = _foldRanges.lastBefore(start)?.entry;
+      if (above != null && above.end >= start) {
+        for (final fold in _folds.range(above.key, start)) {
+          if (fold.end >= start && fold.end <= end + 1) {
+            byKey[fold.key] = fold;
+          }
+        }
+      }
+    }
+    return byKey.values.toList();
   }
 
   /// Moves the side-by-side blocks with [edit].
@@ -306,66 +402,112 @@ final class SourceFolds {
     }
   }
 
-  static int _length((int, int) range) => range.$2 - range.$1;
+  // ------------------------------------------------------- merged ranges
 
-  /// The index of the last hidden range starting at or before [line], or -1.
-  int _rangeAtOrBefore(int line) => _startingAtOrBefore(_hidden, line);
-
-  /// The index of the last of [ranges] — sorted — starting at or before
-  /// [line], or -1.
-  static int _startingAtOrBefore(List<(int, int)> ranges, int line) {
-    var low = 0;
-    var high = ranges.length;
-    while (low < high) {
-      final mid = (low + high) >> 1;
-      if (ranges[mid].$1 <= line) {
-        low = mid + 1;
-      } else {
-        high = mid;
-      }
-    }
-    return low - 1;
+  /// Merges the folds again around `[start, end)`, which a fold went in or
+  /// out of: in the ranges of the folds alone, and in the rows' when
+  /// something is hosted.
+  void _refresh(int start, int end) {
+    _refreshRanges(start, end);
+    if (_hosted.isNotEmpty) _rebuildRows();
   }
 
-  /// [ranges] — each an anchor and the end of the lines past it — sorted
-  /// by anchor, as the disjoint `[start, end)` ranges of lines they cover.
-  static List<(int, int)> _merged(Iterable<(int, int)> ranges) {
-    final merged = <(int, int)>[];
-    for (final (anchor, end) in ranges) {
-      final start = anchor + 1;
-      if (merged.isNotEmpty && start <= merged.last.$2) {
-        if (end > merged.last.$2) merged.last = (merged.last.$1, end);
-      } else {
-        merged.add((start, end));
+  /// [_refresh] for the folds' own ranges.
+  void _refreshRanges(int start, int end) {
+    var from = start;
+    var to = end;
+    // A range already hiding the line, or ending where this one starts,
+    // is part of the one it makes.
+    final above = _foldRanges.lastBefore(from + 1)?.entry;
+    if (above != null && above.end >= from + 1) {
+      if (above.key < from) from = above.key;
+      if (above.end > to) to = above.end;
+    }
+    final merged = <FoldEntry>[];
+    int? key;
+    var rangeEnd = 0;
+    var limit = to;
+    var cursor = from;
+    while (true) {
+      final fold = _folds.firstFrom(cursor);
+      if (fold == null) break;
+      if (fold.end <= fold.key + 1) {
+        cursor = fold.key + 1;
+        continue;
       }
+      if (key != null && fold.key + 1 <= rangeEnd) {
+        if (fold.end > rangeEnd) rangeEnd = fold.end;
+      } else {
+        if (key != null) {
+          merged.add((key: key, end: rangeEnd, weight: rangeEnd - key - 1));
+          if (rangeEnd > limit) limit = rangeEnd;
+        }
+        if (fold.key >= limit) {
+          key = null;
+          break;
+        }
+        key = fold.key;
+        rangeEnd = fold.end;
+      }
+      cursor = fold.key + 1;
     }
-    return merged;
-  }
-
-  void _merge() {
-    final folded = <(int, int)>[
-      for (final MapEntry(key: anchor, value: end) in _folded.entries)
-        (anchor, end),
-    ];
-    _foldedRanges = _merged(folded);
-    if (_hosted.isEmpty) {
-      _hidden = _foldedRanges;
-    } else {
-      final ranges = <(int, int)>[
-        ...folded,
-        for (final MapEntry(key: anchor, value: end) in _hosted.entries)
-          (anchor, end),
-      ];
-      if (folded.isNotEmpty) ranges.sort((a, b) => a.$1.compareTo(b.$1));
-      _hidden = _merged(ranges);
+    if (key != null) {
+      merged.add((key: key, end: rangeEnd, weight: rangeEnd - key - 1));
+      if (rangeEnd > limit) limit = rangeEnd;
     }
-    final merged = _hidden;
-    final before = <int>[];
-    var count = 0;
+    // Whatever the tree had in the stretch is stale.
+    for (
+      var stale = _foldRanges.firstFrom(from);
+      stale != null && stale.key < limit;
+      stale = _foldRanges.firstFrom(from)
+    ) {
+      _foldRanges.remove(stale.key);
+    }
     for (final range in merged) {
-      before.add(count);
-      count += _length(range);
+      _foldRanges.insert(range.key, range.end, range.weight);
     }
-    _hiddenBefore = before;
+  }
+
+  /// Merges every fold again, and the rows' ranges with them.
+  void _rebuildFolds() {
+    _foldRanges = FoldTree.fromSorted(
+      _merged([for (final fold in _folds.toList()) (fold.key, fold.end)]),
+    );
+    _rebuildRows();
+  }
+
+  /// Merges the folds and the side-by-side blocks into the rows' ranges, or
+  /// drops them when nothing is hosted.
+  void _rebuildRows() {
+    if (_hosted.isEmpty) {
+      _hostedRanges = FoldTree();
+      return;
+    }
+    final all = <(int, int)>[
+      for (final fold in _folds.toList()) (fold.key, fold.end),
+      for (final MapEntry(key: opener, value: end) in _hosted.entries)
+        (opener, end),
+    ]..sort((a, b) => a.$1.compareTo(b.$1));
+    _hostedRanges = FoldTree.fromSorted(_merged(all));
+  }
+
+  /// [ranges] — each a line and the end of the lines past it — sorted by
+  /// line, as the disjoint ranges they merge into.
+  static List<FoldEntry> _merged(List<(int, int)> ranges) {
+    final merged = <FoldEntry>[];
+    int? key;
+    var end = 0;
+    for (final (anchor, stop) in ranges) {
+      if (stop <= anchor + 1) continue;
+      if (key != null && anchor + 1 <= end) {
+        if (stop > end) end = stop;
+        continue;
+      }
+      if (key != null) merged.add((key: key, end: end, weight: end - key - 1));
+      key = anchor;
+      end = stop;
+    }
+    if (key != null) merged.add((key: key, end: end, weight: end - key - 1));
+    return merged;
   }
 }

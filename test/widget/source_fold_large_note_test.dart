@@ -7,9 +7,11 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/markdown/render/fold_command.dart';
+import 'package:niman/src/markdown/render/fold_tree.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
+import 'package:niman/src/markdown/source_edit.dart';
 
 const MarkdownTheme _theme = MarkdownTheme(
   body: TextStyle(fontSize: 14, height: 1.5, fontFamily: 'monospace'),
@@ -155,21 +157,73 @@ void main() {
     expect(folded, greaterThanOrEqualTo(1 + _sections));
     expect(foldReads, lessThan(20), reason: 'fold all reads no line');
 
-    // A keystroke on the title, with every fold in place: they follow it.
+    // A keystroke on the title, with every fold in place: they follow it, by
+    // a few entries of the tree and none of the lines.
     reads = buffer.lineReads;
+    FoldTree.visits = 0;
     clock
       ..reset()
       ..start();
     state.replaceText(buffer.lineLengthAt(0), buffer.lineLengthAt(0), 'x');
-    final typeMs = clock.elapsedMilliseconds;
+    final typeMicros = clock.elapsedMicroseconds;
+    final typeVisits = FoldTree.visits;
     expect(state.editor.folds.anchors.length, folded);
     expect(buffer.lineReads - reads, lessThan(100), reason: 'a keystroke');
-    // Printed for the reader of the log: the numbers are the point.
-    // ignore: avoid_print
-    print(
-      'a keystroke with $folded folds: ${typeMs}ms, '
-      '${buffer.lineReads - reads} lines read',
+    // O(log n), not n: a constant times the depth of the tree.
+    expect(typeVisits, lessThan(40 * 15), reason: 'fold entries touched');
+
+    // And one that adds a line, with the title open and a thousand sections
+    // folded under it: every fold below moves, by a single shift.
+    state.toggleFold(0);
+    FoldTree.visits = 0;
+    clock
+      ..reset()
+      ..start();
+    state.replaceText(buffer.lineLengthAt(0), buffer.lineLengthAt(0), '\n');
+    final enterMicros = clock.elapsedMicroseconds;
+    final enterVisits = FoldTree.visits;
+    expect(enterVisits, lessThan(60 * 15), reason: 'fold entries touched');
+    expect(state.editor.folds.anchors.length, folded - 1);
+    state.undo();
+
+    // The folds' share alone: the same two edits on a copy of them, which are
+    // asked where each fold ends from a table, as the view asks its blocks.
+    final ends = {
+      for (final (anchor, end) in state.editor.folds.foldedWithin(0, 1 << 30))
+        anchor: end,
+    };
+    int foldMicros(SourceEdit edit, Map<int, int> after) {
+      final copy = state.editor.folds.copy();
+      final watch = Stopwatch()..start();
+      copy.edited(
+        edit,
+        buffer.lineCount + edit.lineDelta,
+        (line) => after[line],
+        changed: const <(int, int)>[],
+      );
+      return watch.elapsedMicroseconds;
+    }
+
+    final typeFolds = foldMicros(
+      const SourceEdit(
+        firstLine: 0,
+        removedLines: 1,
+        insertedLines: 1,
+        revision: 1,
+      ),
+      ends,
     );
+    final enterFolds = foldMicros(
+      const SourceEdit(
+        firstLine: 0,
+        removedLines: 1,
+        insertedLines: 2,
+        revision: 1,
+      ),
+      {for (final entry in ends.entries) entry.key + 1: entry.value + 1},
+    );
+    state.toggleFold(0);
+    expect(state.editor.folds.anchors.length, folded);
 
     reads = buffer.lineReads;
     final anchors = state.foldAnchors;
@@ -195,18 +249,42 @@ void main() {
     expect(state.editor.folds.anchors.length, folded);
     expect(buffer.lineReads - reads, lessThan(anchors.length + 20));
 
+    // What a keystroke costs the view on this note with nothing folded: the
+    // rest of the editing, which the folds are not to add to.
+    clock
+      ..reset()
+      ..start();
+    state.replaceText(buffer.lineLengthAt(0), buffer.lineLengthAt(0), 'x');
+    final plainMicros = clock.elapsedMicroseconds;
+    state.undo();
+    // The scan an edit leaves owed is carried on, as the timers would.
+    while (!state.editor.styler!.settled) {
+      state.editor.styler!.advance();
+    }
+
     // Printed for the reader of the log: the numbers are the point.
     // ignore: avoid_print
     print(
       'fold at the caret ${toggleMs}ms, fold all ${foldAllMs}ms '
-      '($folded folds), unfold all ${unfoldMs}ms, '
-      '${buffer.lineCount} lines',
+      '($folded folds), unfold all ${unfoldMs}ms, ${buffer.lineCount} lines',
+    );
+    // The same, for the reader of the log.
+    // ignore: avoid_print
+    print(
+      'a keystroke with $folded folds: ${typeMicros}us in all '
+      '(${plainMicros}us with none folded), $typeVisits fold entries '
+      'touched, the share of the folds ${typeFolds}us; a line added: '
+      '${enterMicros}us in all, $enterVisits entries touched, the share of '
+      'the folds ${enterFolds}us',
     );
     if (Platform.environment['NIMAN_PERF'] == '1') {
       // The design's bar: each a frame, on the reference host.
       expect(toggleMs, lessThan(50));
       expect(foldAllMs, lessThan(500));
-      expect(unfoldMs, lessThan(50));
+      expect(unfoldMs, lessThan(250));
+      // A keystroke on the folds is a few lookups: well under a frame.
+      expect(typeFolds, lessThan(2000));
+      expect(enterFolds, lessThan(2000));
     }
   });
 

@@ -350,6 +350,47 @@ void main() {
     });
   });
 
+  group('a fold below an edit that changes what is below it', () {
+    const cascade = '# A\nx\n## B\nb1\nb2\nb3\n## C\nc1\nc2\nc3';
+
+    both('is let go when a fence opened above swallows its heading', (
+      tester,
+      mode,
+    ) async {
+      final state = await _pump(
+        tester,
+        live: mode == _Mode.live,
+        text: cascade,
+      );
+      state
+        ..toggleFold(2)
+        ..toggleFold(6);
+      await tester.pump();
+      expect(state.foldAnchors.map((fold) => fold.line), [2, 6]);
+      // The line after `# A` opens a code block that never closes.
+      final start = state.widget.buffer.offsetOfLine(1);
+      state.replaceText(start, start + 1, '```');
+      await tester.pump();
+      expect(state.foldAnchors, isEmpty);
+      expect(_drawn('b2'), isTrue);
+      expect(_drawn('c2'), isTrue);
+    });
+
+    both('keeps a fold the same edit left as it was', (tester, mode) async {
+      final state = await _pump(
+        tester,
+        live: mode == _Mode.live,
+        text: cascade,
+      );
+      state.toggleFold(6);
+      final start = state.widget.buffer.offsetOfLine(1);
+      state.replaceText(start, start + 1, 'y');
+      await tester.pump();
+      expect(state.foldAnchors.map((fold) => fold.line), [6]);
+      expect(_drawn('c2'), isFalse);
+    });
+  });
+
   group('with the line commands', () {
     both('a folded block moves with its hidden lines and stays folded', (
       tester,

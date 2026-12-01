@@ -398,6 +398,16 @@ final class SourceStyler implements Reclaimable {
     );
   }
 
+  /// The stretches of lines whose blocks the scan replaced since [reader]
+  /// last asked, as `[start, end)` — or null when that is not known: the first
+  /// ask, a scan still owed, or an edit all over the note (#1396).
+  ///
+  /// What a reader that keeps a range per block — the folds — must look at
+  /// again after an edit, beyond the lines the edit wrote: a fence opened
+  /// above changes every block below it.
+  List<(int, int)>? changedLines(Object reader) =>
+      _scanner.changedLines(reader);
+
   /// Whether every line's block is current. An edit that changes the rest of
   /// the note — a `$$` opened, a fence — scans a budget of lines past itself
   /// and leaves the rest to [advance] (`BlockScanner.edited`).

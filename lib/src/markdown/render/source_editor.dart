@@ -141,6 +141,8 @@ final class SourceEditor extends ChangeNotifier {
       // for the caret to be measured again.
       layout.measureCaretAfterFrame();
     },
+    // The folds follow the scan's changes from the styler's first moment.
+    created: (styler) => styler.changedLines(folds),
     settled: () {
       // A layout that found the scan owed drew the `columns` blocks
       // stacked (#729): settled, it lays them out side by side.
@@ -750,11 +752,18 @@ final class SourceEditor extends ChangeNotifier {
     reshape: layout.rows.reshape,
     placeCaret: placeCaret,
     revealCaret: revealCaret,
-    changed: () {
-      rebuild();
-      onFoldsChanged?.call();
-    },
+    changed: _foldsChanged,
   );
+
+  /// The folds changed — by a command, a toggle, a restore — and were made
+  /// from the blocks as they are: what the scan did up to now is no change to
+  /// them, so the record of it starts again, and the view and the place are
+  /// told.
+  void _foldsChanged() {
+    styler?.changedLines(folds);
+    rebuild();
+    onFoldsChanged?.call();
+  }
 
   /// The note's blocks, the scan carried on to the end of the note when an
   /// edit left part of it owed: Fold all is the writer's call for the whole
@@ -779,7 +788,7 @@ final class SourceEditor extends ChangeNotifier {
       }
       return true;
     });
-    rebuild();
+    _foldsChanged();
   }
 
   /// Deletes the selection, or what is before the caret: one character, or a
@@ -878,8 +887,7 @@ final class SourceEditor extends ChangeNotifier {
         placeCaret(buffer.offsetOfLine(line) + buffer.lineLengthAt(line));
       }
     }
-    rebuild();
-    onFoldsChanged?.call();
+    _foldsChanged();
   }
 
   /// Unfolds what hides the caret, when an edit, a find or a motion took it
@@ -887,6 +895,9 @@ final class SourceEditor extends ChangeNotifier {
   void revealCaret() {
     if (folds.isEmpty) return;
     final line = buffer.lineOf(selection.extent.clamp(0, buffer.length));
+    // The caret is on a line the folds hide, or nothing changes: the rows are
+    // not measured again for a caret that moves in the open.
+    if (!folds.isHidden(line)) return;
     var revealed = false;
     layout.rows.reshape(() => revealed = folds.reveal(line));
     if (revealed && mounted) rebuild();

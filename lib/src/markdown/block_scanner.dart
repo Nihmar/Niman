@@ -172,6 +172,29 @@ final class BlockScanner {
     return taken;
   }
 
+  /// The lines of the blocks the splices since [reader] last asked replaced,
+  /// as `[start, end)` stretches in the lines as they are now, or null when
+  /// they are not known: [reader] never asked, the changes overflowed, or the
+  /// scan is owed ([settled]), so what follows may change again.
+  List<(int, int)>? changedLines(Object reader) {
+    final known = _changes.containsKey(reader);
+    final stretches = takeChanges(reader).stretches;
+    if (!known || stretches == null || !settled) return null;
+    final out = <(int, int)>[];
+    for (final stretch in stretches) {
+      if (stretch.start >= _blocks.length) {
+        out.add((buffer.lineCount, buffer.lineCount));
+        continue;
+      }
+      final start = _blocks[stretch.start].startLine;
+      final end = stretch.inserted > 0
+          ? _blocks[stretch.start + stretch.inserted - 1].endLine
+          : start;
+      out.add((start, end));
+    }
+    return out;
+  }
+
   /// The reader [takeChanges] answers when none is named.
   static final Object _handOver = Object();
 

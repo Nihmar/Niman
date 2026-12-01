@@ -75,6 +75,7 @@ final class SourceEditorLayout {
     folds: editor.folds,
     hosts: hosts,
     sectionEnd: editor.sections.endOf,
+    changedLines: () => editor.styler?.changedLines(editor.folds),
     em: () => metrics.em,
     rowHeight: () => metrics.rowHeight,
     gap: () => metrics.gap,
@@ -373,7 +374,9 @@ final class SourceEditorLayout {
     if (line < 0 || line >= editor.buffer.lineCount || !scroll.hasClients) {
       return;
     }
-    rows.reshape(() => editor.folds.reveal(line));
+    if (editor.folds.isHidden(line)) {
+      rows.reshape(() => editor.folds.reveal(line));
+    }
     final box = geometry.lineBox(line);
     final above = centered
         ? (scroll.position.viewportDimension - box.height) / 2
