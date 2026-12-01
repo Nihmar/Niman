@@ -3528,6 +3528,15 @@ final class DanishStrings extends Strings {
   String get commandPreviousHeading => 'Forrige overskrift';
 
   @override
+  String get commandToggleFold => 'Fold sammen eller ud';
+
+  @override
+  String get commandFoldAll => 'Fold alle sammen';
+
+  @override
+  String get commandUnfoldAll => 'Fold alle ud';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Linje $line af $lines. Skriv et linjenummer eller linje:kolonne.';
 

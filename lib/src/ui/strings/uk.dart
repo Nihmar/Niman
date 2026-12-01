@@ -3591,6 +3591,15 @@ final class UkrainianStrings extends Strings {
   String get commandPreviousHeading => 'Попередній заголовок';
 
   @override
+  String get commandToggleFold => 'Згорнути або розгорнути';
+
+  @override
+  String get commandFoldAll => 'Згорнути все';
+
+  @override
+  String get commandUnfoldAll => 'Розгорнути все';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Рядок $line з $lines. Введіть номер рядка або рядок:стовпець.';
 

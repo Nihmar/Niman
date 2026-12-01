@@ -3579,6 +3579,15 @@ final class ItalianStrings extends Strings {
   String get commandPreviousHeading => 'Titolo precedente';
 
   @override
+  String get commandToggleFold => 'Comprimi o espandi';
+
+  @override
+  String get commandFoldAll => 'Comprimi tutto';
+
+  @override
+  String get commandUnfoldAll => 'Espandi tutto';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Riga $line di $lines. Scrivi un numero di riga, o riga:colonna.';
 

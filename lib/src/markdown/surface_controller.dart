@@ -24,6 +24,7 @@ import 'package:niman/src/editor/word_count_index.dart';
 import 'package:niman/src/markdown/edit/edit_history.dart';
 import 'package:niman/src/markdown/edit/edit_step.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/markdown/fold_anchor.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/source_edit.dart';
@@ -150,7 +151,42 @@ final class MarkdownSurfaceController {
   void detachView(MarkdownSourceViewState view) {
     if (!identical(_view, view)) return;
     _pending = view.selection;
+    // The folds go on waiting for the next view, as the caret does.
+    _folds = view.foldAnchors ?? _folds;
     _view = null;
+  }
+
+  /// Told when the view folded or unfolded something (#1396): the shell keeps
+  /// the folds with the place the note was left at.
+  VoidCallback? onFoldsChanged;
+
+  /// Called by the view when its folds changed; not for the shell.
+  void foldsChanged() => onFoldsChanged?.call();
+
+  /// The folds waiting for a view to put them back on: what a tab
+  /// remembered, or what the view that went had.
+  List<FoldAnchor>? _folds;
+
+  /// The note's folds as they are: the view's, or those waiting for one; null
+  /// when none is known (#1396).
+  List<FoldAnchor>? get folds => _view?.foldAnchors ?? _folds;
+
+  /// Folds the note again as [anchors] say it was: now, when a view is up,
+  /// else when the next one mounts (#1396).
+  void restoreFolds(List<FoldAnchor> anchors) {
+    final view = _view;
+    if (view != null) {
+      view.restoreFolds(anchors);
+    } else {
+      _folds = anchors;
+    }
+  }
+
+  /// The folds a mounting view should put back, once.
+  List<FoldAnchor>? takePendingFolds() {
+    final folds = _folds;
+    _folds = null;
+    return folds;
   }
 
   /// The scroll offset a mounting view should restore, once.

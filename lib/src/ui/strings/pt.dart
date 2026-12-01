@@ -3571,6 +3571,15 @@ final class PortugueseStrings extends Strings {
   String get commandPreviousHeading => 'Título anterior';
 
   @override
+  String get commandToggleFold => 'Alternar dobra';
+
+  @override
+  String get commandFoldAll => 'Dobrar tudo';
+
+  @override
+  String get commandUnfoldAll => 'Desdobrar tudo';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Linha $line de $lines. Digite um número de linha ou linha:coluna.';
 

@@ -66,6 +66,9 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.goToLine ||
   AppCommand.nextHeading ||
   AppCommand.previousHeading ||
+  AppCommand.toggleFold ||
+  AppCommand.foldAll ||
+  AppCommand.unfoldAll ||
   AppCommand.insertDiagram ||
   AppCommand.insertMindMap ||
   AppCommand.insertColumns ||

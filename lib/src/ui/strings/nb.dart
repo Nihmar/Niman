@@ -3535,6 +3535,15 @@ final class NorwegianStrings extends Strings {
   String get commandPreviousHeading => 'Forrige overskrift';
 
   @override
+  String get commandToggleFold => 'Fold sammen eller ut';
+
+  @override
+  String get commandFoldAll => 'Fold sammen alt';
+
+  @override
+  String get commandUnfoldAll => 'Fold ut alt';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Linje $line av $lines. Skriv et linjenummer eller linje:kolonne.';
 

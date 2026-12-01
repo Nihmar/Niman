@@ -3595,6 +3595,15 @@ final class DutchStrings extends Strings {
   String get commandPreviousHeading => 'Vorige kop';
 
   @override
+  String get commandToggleFold => 'In-/uitvouwen';
+
+  @override
+  String get commandFoldAll => 'Alles invouwen';
+
+  @override
+  String get commandUnfoldAll => 'Alles uitvouwen';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Regel $line van $lines. Typ een regelnummer, of regel:kolom.';
 

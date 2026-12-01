@@ -3562,6 +3562,15 @@ final class SwedishStrings extends Strings {
   String get commandPreviousHeading => 'Föregående rubrik';
 
   @override
+  String get commandToggleFold => 'Fäll ihop eller ut';
+
+  @override
+  String get commandFoldAll => 'Fäll ihop alla';
+
+  @override
+  String get commandUnfoldAll => 'Fäll ut alla';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Rad $line av $lines. Skriv ett radnummer, eller rad:kolumn.';
 

@@ -3577,6 +3577,15 @@ final class AlbanianStrings extends Strings {
   String get commandPreviousHeading => 'Titulli i mëparshëm';
 
   @override
+  String get commandToggleFold => 'Palos ose hap';
+
+  @override
+  String get commandFoldAll => 'Palos të gjitha';
+
+  @override
+  String get commandUnfoldAll => 'Hap të gjitha';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Rreshti $line nga $lines. '
       'Shkruani një numër rreshti ose rreshti:kolona.';

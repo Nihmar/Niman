@@ -3605,6 +3605,15 @@ final class PolishStrings extends Strings {
   String get commandPreviousHeading => 'Poprzedni nagłówek';
 
   @override
+  String get commandToggleFold => 'Zwiń lub rozwiń';
+
+  @override
+  String get commandFoldAll => 'Zwiń wszystko';
+
+  @override
+  String get commandUnfoldAll => 'Rozwiń wszystko';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Wiersz $line z $lines. Wpisz numer wiersza lub wiersz:kolumna.';
 

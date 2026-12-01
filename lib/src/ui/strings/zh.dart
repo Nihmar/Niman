@@ -3149,6 +3149,15 @@ final class ChineseStrings extends Strings {
   String get commandPreviousHeading => '上一个标题';
 
   @override
+  String get commandToggleFold => '切换折叠';
+
+  @override
+  String get commandFoldAll => '全部折叠';
+
+  @override
+  String get commandUnfoldAll => '全部展开';
+
+  @override
   String goToLineHint(int line, int lines) =>
       '第 $line 行，共 $lines 行。输入行号，或 行:列。';
 

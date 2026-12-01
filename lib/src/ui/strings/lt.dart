@@ -3590,6 +3590,15 @@ final class LithuanianStrings extends Strings {
   String get commandPreviousHeading => 'Ankstesnė antraštė';
 
   @override
+  String get commandToggleFold => 'Perjungti sutraukimą';
+
+  @override
+  String get commandFoldAll => 'Sutraukti viską';
+
+  @override
+  String get commandUnfoldAll => 'Išskleisti viską';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Eilutė $line iš $lines. Įveskite eilutės numerį arba eilutė:stulpelis.';
 

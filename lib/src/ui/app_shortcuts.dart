@@ -125,6 +125,15 @@ enum AppCommand {
   /// Go to the previous heading above the caret (#1395).
   previousHeading,
 
+  /// Fold the range the caret is in, or unfold it (#1396).
+  toggleFold,
+
+  /// Fold every range of the note that can be folded (#1396).
+  foldAll,
+
+  /// Unfold every fold of the note (#1396).
+  unfoldAll,
+
   /// Insert a Mermaid diagram fence at the caret (#530).
   insertDiagram,
 
@@ -656,6 +665,9 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.goToLine => AppStrings.commandGoToLine,
   AppCommand.nextHeading => AppStrings.commandNextHeading,
   AppCommand.previousHeading => AppStrings.commandPreviousHeading,
+  AppCommand.toggleFold => AppStrings.commandToggleFold,
+  AppCommand.foldAll => AppStrings.commandFoldAll,
+  AppCommand.unfoldAll => AppStrings.commandUnfoldAll,
   AppCommand.insertDiagram => AppStrings.commandInsertDiagram,
   AppCommand.insertMindMap => AppStrings.commandInsertMindMap,
   AppCommand.insertColumns => AppStrings.commandInsertColumns,

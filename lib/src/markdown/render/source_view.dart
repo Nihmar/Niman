@@ -39,11 +39,14 @@ import 'package:niman/src/markdown/edit/edit_history.dart';
 import 'package:niman/src/markdown/edit/edit_step.dart';
 import 'package:niman/src/markdown/edit/line_command.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/markdown/fold_anchor.dart';
 import 'package:niman/src/markdown/note_references.dart';
+import 'package:niman/src/markdown/render/fold_command.dart';
 import 'package:niman/src/markdown/render/scroll_anchor.dart';
 import 'package:niman/src/markdown/render/source_caret_motion.dart';
 import 'package:niman/src/markdown/render/source_editor.dart';
 import 'package:niman/src/markdown/render/source_editor_layout.dart';
+import 'package:niman/src/markdown/render/source_fold_commands.dart';
 import 'package:niman/src/markdown/render/source_typing.dart';
 import 'package:niman/src/markdown/render/source_view_config.dart';
 import 'package:niman/src/markdown/render/source_view_layers.dart';
@@ -161,7 +164,9 @@ final class MarkdownSourceViewState extends State<MarkdownSourceView> {
       context: () => context,
     )..addListener(_rebuild);
     _editor.start();
+    _editor.onFoldsChanged = () => widget.surface?.foldsChanged();
     surface?.attachView(this);
+    if (surface?.takePendingFolds() case final folds?) restoreFolds(folds);
     final scroll = surface?.takePendingScroll();
     if (scroll != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -410,6 +415,18 @@ final class MarkdownSourceViewState extends State<MarkdownSourceView> {
   /// Folds the section under the heading on [line], or unfolds it
   /// ([SourceEditor.toggleFold]).
   void toggleFold(int line) => _editor.toggleFold(line);
+
+  /// Runs a folding command: toggle the range at the caret, fold all, unfold
+  /// all ([SourceFoldCommands], #1396).
+  void runFoldCommand(FoldCommand command) => _editor.foldCommands.run(command);
+
+  /// The folds as a tab remembers them, or null where the view offers none
+  /// ([SourceFoldCommands.anchors]).
+  List<FoldAnchor>? get foldAnchors => _editor.foldCommands.anchors();
+
+  /// Folds again what a tab remembers ([SourceFoldCommands.restore]).
+  void restoreFolds(List<FoldAnchor> anchors) =>
+      _editor.foldCommands.restore(anchors);
 
   /// Runs a line command on the lines the selection touches, as one undo
   /// step ([SourceEditor.lineCommands]).

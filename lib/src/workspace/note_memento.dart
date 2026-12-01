@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/markdown/fold_anchor.dart';
 
 /// Where a note was left in its tab (issue #23): enough to put the reader
 /// back — caret, selection, scroll, which editor, whether the preview was
@@ -8,6 +9,11 @@ import 'package:flutter/foundation.dart';
 /// top of whichever pane showed the note, and how far into it (#1077).
 /// Pixels mean nothing once the window, the text size or the note column
 /// changes, nor across the editor and the preview.
+///
+/// The folds are kept too (#1396), each as the line that was folded and what
+/// it said, so the note comes back as it was left; a note changed outside
+/// meanwhile puts a fold back on the nearest line that says the same, or lets
+/// it go.
 ///
 /// Not the undo history: that lives in the editor, and only a tab kept
 /// alive keeps it (the plan on #23, decision 4).
@@ -23,6 +29,7 @@ final class NoteMemento {
     this.scrollOffset,
     this.editorKind,
     this.preview,
+    this.folds,
   });
 
   /// Reads one written by [toJson]; anything malformed reads as absent.
@@ -35,6 +42,7 @@ final class NoteMemento {
     final kind = json['editor'];
     final preview = json['preview'];
     final line = integer(json['line']);
+    final folds = json['folds'];
     return NoteMemento(
       selectionBase: integer(json['base']),
       selectionExtent: integer(json['extent']),
@@ -49,6 +57,9 @@ final class NoteMemento {
           : null,
       editorKind: kind is String && kind.isNotEmpty ? kind : null,
       preview: preview is bool ? preview : null,
+      folds: folds is List
+          ? [for (final raw in folds) ?FoldAnchor.fromJson(raw)]
+          : null,
     );
   }
 
@@ -75,6 +86,10 @@ final class NoteMemento {
   /// Whether the preview was showing.
   final bool? preview;
 
+  /// The folded lines the note was left with, in line order; empty when none
+  /// was folded, null when the memento does not know (#1396).
+  final List<FoldAnchor>? folds;
+
   /// Whether it knows where the note was scrolled to.
   bool get hasScroll => scrollLine != null || scrollOffset != null;
 
@@ -87,23 +102,29 @@ final class NoteMemento {
     scrollOffset: scrollOffset,
     editorKind: editorKind ?? this.editorKind,
     preview: preview ?? this.preview,
+    folds: folds,
   );
 
   /// This memento, with [previous]'s scroll where this one knows none: a
   /// view torn down before it was laid out cannot say where it was, and that
-  /// is not a note scrolled back to the top (#1075).
-  NoteMemento keepingScrollOf(NoteMemento previous) =>
-      hasScroll || !previous.hasScroll
-      ? this
-      : NoteMemento(
-          selectionBase: selectionBase,
-          selectionExtent: selectionExtent,
-          scrollLine: previous.scrollLine,
-          scrollFraction: previous.scrollFraction,
-          scrollOffset: previous.scrollOffset,
-          editorKind: editorKind,
-          preview: preview,
-        );
+  /// is not a note scrolled back to the top (#1075). The folds it does not know
+  /// are [previous]'s too: a note shown as its preview has no folds to tell of,
+  /// and that is not a note unfolded (#1396).
+  NoteMemento keepingScrollOf(NoteMemento previous) {
+    final keepScroll = !hasScroll && previous.hasScroll;
+    final keepFolds = folds == null && previous.folds != null;
+    if (!keepScroll && !keepFolds) return this;
+    return NoteMemento(
+      selectionBase: selectionBase,
+      selectionExtent: selectionExtent,
+      scrollLine: keepScroll ? previous.scrollLine : scrollLine,
+      scrollFraction: keepScroll ? previous.scrollFraction : scrollFraction,
+      scrollOffset: keepScroll ? previous.scrollOffset : scrollOffset,
+      editorKind: editorKind,
+      preview: preview,
+      folds: keepFolds ? previous.folds : folds,
+    );
+  }
 
   /// Whether it remembers nothing.
   bool get isEmpty =>
@@ -111,7 +132,8 @@ final class NoteMemento {
       selectionExtent == null &&
       !hasScroll &&
       editorKind == null &&
-      preview == null;
+      preview == null &&
+      (folds == null || folds!.isEmpty);
 
   /// The fields that are set, under short keys.
   Map<String, Object> toJson() => {
@@ -122,6 +144,8 @@ final class NoteMemento {
     'scroll': ?scrollOffset,
     'editor': ?editorKind,
     'preview': ?preview,
+    if (folds != null && folds!.isNotEmpty)
+      'folds': [for (final fold in folds!) fold.toJson()],
   };
 
   @override
@@ -133,7 +157,8 @@ final class NoteMemento {
       other.scrollFraction == scrollFraction &&
       other.scrollOffset == scrollOffset &&
       other.editorKind == editorKind &&
-      other.preview == preview;
+      other.preview == preview &&
+      listEquals(other.folds, folds);
 
   @override
   int get hashCode => Object.hash(
@@ -144,5 +169,6 @@ final class NoteMemento {
     scrollOffset,
     editorKind,
     preview,
+    folds == null ? null : Object.hashAll(folds!),
   );
 }

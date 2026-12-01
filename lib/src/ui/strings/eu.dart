@@ -3587,6 +3587,15 @@ final class BasqueStrings extends Strings {
   String get commandPreviousHeading => 'Aurreko izenburua';
 
   @override
+  String get commandToggleFold => 'Txandakatu tolestura';
+
+  @override
+  String get commandFoldAll => 'Tolestu dena';
+
+  @override
+  String get commandUnfoldAll => 'Zabaldu dena';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Lerroa: $line / $lines. Idatzi lerro-zenbaki bat, edo lerroa:zutabea.';
 

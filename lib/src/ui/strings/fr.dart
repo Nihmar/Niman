@@ -3661,6 +3661,15 @@ final class FrenchStrings extends Strings {
   String get commandPreviousHeading => 'Titre précédent';
 
   @override
+  String get commandToggleFold => 'Basculer le pliage';
+
+  @override
+  String get commandFoldAll => 'Tout replier';
+
+  @override
+  String get commandUnfoldAll => 'Tout déplier';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Ligne $line sur $lines. Saisissez un numéro de ligne, ou ligne:colonne.';
 

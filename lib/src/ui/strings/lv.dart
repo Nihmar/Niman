@@ -3542,6 +3542,15 @@ final class LatvianStrings extends Strings {
   String get commandPreviousHeading => 'Iepriekšējais virsraksts';
 
   @override
+  String get commandToggleFold => 'Pārslēgt sakļaušanu';
+
+  @override
+  String get commandFoldAll => 'Sakļaut visu';
+
+  @override
+  String get commandUnfoldAll => 'Izvērst visu';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Rinda $line no $lines. Ievadiet rindas numuru vai rinda:kolonna.';
 

@@ -3608,6 +3608,15 @@ final class CatalanStrings extends Strings {
   String get commandPreviousHeading => 'Títol anterior';
 
   @override
+  String get commandToggleFold => 'Alterna el plegament';
+
+  @override
+  String get commandFoldAll => 'Plega-ho tot';
+
+  @override
+  String get commandUnfoldAll => 'Desplega-ho tot';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Línia $line de $lines. Escriviu un número de línia o línia:columna.';
 

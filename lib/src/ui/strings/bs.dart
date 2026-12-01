@@ -3578,6 +3578,15 @@ final class BosnianStrings extends Strings {
   String get commandPreviousHeading => 'Prethodni naslov';
 
   @override
+  String get commandToggleFold => 'Sažmi ili proširi';
+
+  @override
+  String get commandFoldAll => 'Sažmi sve';
+
+  @override
+  String get commandUnfoldAll => 'Proširi sve';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Red $line od $lines. Upišite broj reda ili red:kolona.';
 

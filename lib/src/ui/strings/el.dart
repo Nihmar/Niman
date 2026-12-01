@@ -3671,6 +3671,15 @@ final class GreekStrings extends Strings {
   String get commandPreviousHeading => 'Προηγούμενος τίτλος';
 
   @override
+  String get commandToggleFold => 'Αναδίπλωση/Ξεδίπλωση';
+
+  @override
+  String get commandFoldAll => 'Αναδίπλωση όλων';
+
+  @override
+  String get commandUnfoldAll => 'Ξεδίπλωση όλων';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Γραμμή $line από $lines. Πληκτρολογήστε αριθμό γραμμής ή γραμμή:στήλη.';
 

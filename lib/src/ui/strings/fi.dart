@@ -3575,6 +3575,15 @@ final class FinnishStrings extends Strings {
   String get commandPreviousHeading => 'Edellinen otsikko';
 
   @override
+  String get commandToggleFold => 'Tiivistä tai laajenna';
+
+  @override
+  String get commandFoldAll => 'Tiivistä kaikki';
+
+  @override
+  String get commandUnfoldAll => 'Laajenna kaikki';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Rivi $line / $lines. Kirjoita rivin numero tai rivi:sarake.';
 

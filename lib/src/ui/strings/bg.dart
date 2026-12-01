@@ -3567,6 +3567,15 @@ final class BulgarianStrings extends Strings {
   String get commandPreviousHeading => 'Предишно заглавие';
 
   @override
+  String get commandToggleFold => 'Свиване или разгъване';
+
+  @override
+  String get commandFoldAll => 'Свий всичко';
+
+  @override
+  String get commandUnfoldAll => 'Разгъни всичко';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Ред $line от $lines. Въведете номер на ред или ред:колона.';
 

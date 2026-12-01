@@ -134,6 +134,12 @@ On a Mac Go to line is `⌃G`, Go to heading `⌃⇧G`, and the next and previou
 heading `⌃⌘↓` and `⌃⌘↑`. A key does nothing while a text field outside the note
 has the keyboard.
 
+Folding, in the editor, source or live (see [editing](editing.md#folding)):
+
+- `Ctrl+Shift+[` — fold the range at the caret, or unfold it (`⌥⌘[` on a Mac).
+  *Fold all* and *Unfold all* have no key as shipped: give them one in
+  Settings → Keyboard shortcuts, or use the command palette
+
 Moving and selecting in the source and the WYSIWYG editors, on Windows and
 Linux. These are the keys Niman ships; all but the plain arrows, `Backspace`,
 `Delete`, `Enter` and `Tab` can be changed in Settings → Keyboard shortcuts →

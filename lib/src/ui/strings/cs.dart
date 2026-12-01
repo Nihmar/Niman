@@ -3549,6 +3549,15 @@ final class CzechStrings extends Strings {
   String get commandPreviousHeading => 'Předchozí nadpis';
 
   @override
+  String get commandToggleFold => 'Sbalit nebo rozbalit';
+
+  @override
+  String get commandFoldAll => 'Sbalit vše';
+
+  @override
+  String get commandUnfoldAll => 'Rozbalit vše';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Řádek $line z $lines. Zadejte číslo řádku nebo řádek:sloupec.';
 

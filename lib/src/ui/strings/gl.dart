@@ -3572,6 +3572,15 @@ final class GalicianStrings extends Strings {
   String get commandPreviousHeading => 'Título anterior';
 
   @override
+  String get commandToggleFold => 'Alternar pregado';
+
+  @override
+  String get commandFoldAll => 'Pregar todo';
+
+  @override
+  String get commandUnfoldAll => 'Despregar todo';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Liña $line de $lines. Escribe un número de liña ou liña:columna.';
 

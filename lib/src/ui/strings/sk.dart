@@ -3560,6 +3560,15 @@ final class SlovakStrings extends Strings {
   String get commandPreviousHeading => 'Predchádzajúci nadpis';
 
   @override
+  String get commandToggleFold => 'Zbaliť alebo rozbaliť';
+
+  @override
+  String get commandFoldAll => 'Zbaliť všetko';
+
+  @override
+  String get commandUnfoldAll => 'Rozbaliť všetko';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Riadok $line z $lines. Zadajte číslo riadka alebo riadok:stĺpec.';
 

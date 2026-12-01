@@ -744,6 +744,12 @@ to them; the Mac and iPad keys are `⌃G`, `⌃⇧G`, `⌃⌘↓` and `⌃⌘↑
 Select line and the Windows and Linux keys take `Ctrl` with `PageDown` and
 `PageUp`.
 
+**Folding** (see [editing](editing.md#folding)) — the arrows, *Toggle fold*,
+*Fold all* and *Unfold all*, and the folds kept with the note — is on every
+platform; on a phone or a tablet without a keyboard the arrows and the palette
+are the way to it. The folds are kept on the device, beside the caret and the
+scroll, and do not travel with the library.
+
 **Keyboard shortcuts** can be changed wherever there is a keyboard: on
 Linux, Windows and macOS, and on Android, iPadOS and iOS with a hardware
 keyboard attached, the same screen under Settings — the editor's motions

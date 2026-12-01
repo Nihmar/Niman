@@ -22,6 +22,33 @@ void main() {
     expect(folds.lineOf(7), 7);
   });
 
+  test('folding many at once is folding them one by one (#1396)', () {
+    final ranges = <(int, int)>[(2, 6), (3, 5), (8, 12), (9, 11), (14, 15)];
+    final many = SourceFolds()..foldMany(ranges);
+    final one = SourceFolds();
+    for (final (anchor, end) in ranges) {
+      one.fold(anchor, end);
+    }
+    expect(many.anchors.toList(), [2, 3, 8, 9]);
+    expect(many.hidden, one.hidden);
+    for (var line = 0; line < 16; line++) {
+      expect(many.isHidden(line), one.isHidden(line), reason: 'line $line');
+      expect(many.rowOf(line), one.rowOf(line), reason: 'line $line');
+    }
+  });
+
+  test('unfolding all leaves the side-by-side blocks (#1396)', () {
+    final folds = SourceFolds()
+      ..fold(2, 6)
+      ..fold(8, 12)
+      ..setHosts({14: 18})
+      ..unfoldAll();
+    expect(folds.anchors, isEmpty);
+    expect(folds.isHidden(3), isFalse);
+    expect(folds.isHost(14), isTrue);
+    expect(folds.rowCount(20), 17);
+  });
+
   test('a fold hides its section, and the rows close up', () {
     final folds = SourceFolds()..fold(2, 6);
     expect(folds.rowCount(10), 7);

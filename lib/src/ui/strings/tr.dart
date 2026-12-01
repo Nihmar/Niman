@@ -3507,6 +3507,15 @@ final class TurkishStrings extends Strings {
   String get commandPreviousHeading => 'Önceki başlık';
 
   @override
+  String get commandToggleFold => 'Katla veya aç';
+
+  @override
+  String get commandFoldAll => 'Tümünü katla';
+
+  @override
+  String get commandUnfoldAll => 'Tümünü aç';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Satır $line / $lines. Bir satır numarası veya satır:sütun yazın.';
 

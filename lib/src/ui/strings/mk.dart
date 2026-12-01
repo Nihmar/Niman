@@ -3579,6 +3579,15 @@ final class MacedonianStrings extends Strings {
   String get commandPreviousHeading => 'Претходен наслов';
 
   @override
+  String get commandToggleFold => 'Собери или рашири';
+
+  @override
+  String get commandFoldAll => 'Собери сè';
+
+  @override
+  String get commandUnfoldAll => 'Рашири сè';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Ред $line од $lines. Внесете број на ред или ред:колона.';
 

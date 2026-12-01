@@ -3563,6 +3563,15 @@ final class HungarianStrings extends Strings {
   String get commandPreviousHeading => 'Előző címsor';
 
   @override
+  String get commandToggleFold => 'Összecsukás/kibontás';
+
+  @override
+  String get commandFoldAll => 'Az összes összecsukása';
+
+  @override
+  String get commandUnfoldAll => 'Az összes kibontása';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Sor: $line / $lines. Írjon be egy sorszámot, vagy sor:oszlop alakot.';
 

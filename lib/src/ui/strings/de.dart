@@ -3634,6 +3634,15 @@ final class GermanStrings extends Strings {
   String get commandPreviousHeading => 'Vorherige Überschrift';
 
   @override
+  String get commandToggleFold => 'Auf-/Zuklappen';
+
+  @override
+  String get commandFoldAll => 'Alle zuklappen';
+
+  @override
+  String get commandUnfoldAll => 'Alle aufklappen';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Zeile $line von $lines. Gib eine Zeilennummer ein oder Zeile:Spalte.';
 

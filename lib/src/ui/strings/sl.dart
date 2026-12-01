@@ -3573,6 +3573,15 @@ final class SlovenianStrings extends Strings {
   String get commandPreviousHeading => 'Prejšnji naslov';
 
   @override
+  String get commandToggleFold => 'Skrči ali razširi';
+
+  @override
+  String get commandFoldAll => 'Skrči vse';
+
+  @override
+  String get commandUnfoldAll => 'Razširi vse';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Vrstica $line od $lines. Vnesite številko vrstice ali vrstica:stolpec.';
 

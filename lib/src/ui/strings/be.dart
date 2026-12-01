@@ -3590,6 +3590,15 @@ final class BelarusianStrings extends Strings {
   String get commandPreviousHeading => 'Папярэдні загаловак';
 
   @override
+  String get commandToggleFold => 'Згарнуць або разгарнуць';
+
+  @override
+  String get commandFoldAll => 'Згарнуць усё';
+
+  @override
+  String get commandUnfoldAll => 'Разгарнуць усё';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Радок $line з $lines. Увядзіце нумар радка або радок:слупок.';
 

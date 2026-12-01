@@ -122,6 +122,9 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.goToLine ||
   AppCommand.nextHeading ||
   AppCommand.previousHeading ||
+  AppCommand.toggleFold ||
+  AppCommand.foldAll ||
+  AppCommand.unfoldAll ||
   AppCommand.moveLineUp ||
   AppCommand.moveLineDown ||
   AppCommand.duplicateLineUp ||

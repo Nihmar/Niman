@@ -352,6 +352,8 @@ final class ShellCommands {
       },
       AppCommand.nextHeading: () => shown.handle?.stepHeading(1),
       AppCommand.previousHeading: () => shown.handle?.stepHeading(-1),
+      for (final MapEntry(key: command, value: fold) in foldCommandOf.entries)
+        command: () => shown.handle?.runFoldCommand(fold),
       AppCommand.insertDiagram: () =>
           shown.handle?.insertAtCaret(mermaidDiagramTemplate),
       AppCommand.insertMindMap: () =>

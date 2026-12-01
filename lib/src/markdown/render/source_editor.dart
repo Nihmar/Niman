@@ -20,6 +20,7 @@ import 'package:niman/src/markdown/render/ruler_scans.dart';
 import 'package:niman/src/markdown/render/source_brackets.dart';
 import 'package:niman/src/markdown/render/source_editor_controls.dart';
 import 'package:niman/src/markdown/render/source_editor_layout.dart';
+import 'package:niman/src/markdown/render/source_fold_commands.dart';
 import 'package:niman/src/markdown/render/source_folds.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
 import 'package:niman/src/markdown/render/source_line_commands.dart';
@@ -102,6 +103,10 @@ final class SourceEditor extends ChangeNotifier {
 
   /// Told after every edit; see `MarkdownSourceView.onChanged`.
   ValueChanged<SourceEdit>? onChanged;
+
+  /// Told when the writer or a command folded or unfolded something, so a
+  /// tab can keep the folds as part of where the note was left (#1396).
+  VoidCallback? onFoldsChanged;
 
   bool _disposed = false;
 
@@ -731,6 +736,26 @@ final class SourceEditor extends ChangeNotifier {
     restoreFolds: _restoreFolds,
   );
 
+  /// The folding commands (#1396): toggle, fold all, unfold all, and the
+  /// folds a tab remembers.
+  late final SourceFoldCommands foldCommands = SourceFoldCommands(
+    buffer: () => buffer,
+    selection: () => selection.extent,
+    folds: () => folds,
+    sections: () => sections,
+    blocks: () => blocks,
+    blockAt: (line) => blockAt?.call(line),
+    headings: () => headings,
+    enabled: () => _foldingEnabled,
+    reshape: layout.rows.reshape,
+    placeCaret: placeCaret,
+    revealCaret: revealCaret,
+    changed: () {
+      rebuild();
+      onFoldsChanged?.call();
+    },
+  );
+
   /// Folds the sections an edit unfolded because it touched their lines, at
   /// the lines they moved to.
   void _restoreFolds(List<(int, int)> restored) {
@@ -851,6 +876,7 @@ final class SourceEditor extends ChangeNotifier {
       }
     }
     rebuild();
+    onFoldsChanged?.call();
   }
 
   /// Unfolds what hides the caret, when an edit, a find or a motion took it

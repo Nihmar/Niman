@@ -3601,6 +3601,15 @@ final class SpanishStrings extends Strings {
   String get commandPreviousHeading => 'Título anterior';
 
   @override
+  String get commandToggleFold => 'Alternar plegado';
+
+  @override
+  String get commandFoldAll => 'Plegar todo';
+
+  @override
+  String get commandUnfoldAll => 'Desplegar todo';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Línea $line de $lines. Escribe un número de línea, o línea:columna.';
 

@@ -786,6 +786,8 @@ final class NoteViewParts {
         // What the bar found was in the note that went.
         sourceFind.close(refocus: false);
         surfaceCaretLine = null;
+        // A fold changed: the place the note is left at is kept (#1396).
+        session.surface?.onFoldsChanged = place.schedule;
         // A template `{{cursor}}` landing (#53): the surface was given the
         // caret with its buffer, and a memento must not take it back (a note
         // created at a path that had one lost its `{{cursor}}`).

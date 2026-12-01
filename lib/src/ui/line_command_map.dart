@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/edit/line_command.dart';
+import 'package:niman/src/markdown/render/fold_command.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 
 /// The [AppCommand]s that run a [LineCommand] on the note on screen (#1391),
@@ -28,13 +29,23 @@ const Map<AppCommand, LineCommand> lineCommandOf = {
   AppCommand.sortLinesDescending: LineCommand.sortDescending,
 };
 
-/// The [AppCommand]s whose keys are the note's: the line commands, and the
-/// ones that move through the note by heading and by line number (#1395).
+/// The [AppCommand]s that fold the note on screen (#1396), each with the one
+/// it runs.
+const Map<AppCommand, FoldCommand> foldCommandOf = {
+  AppCommand.toggleFold: FoldCommand.toggle,
+  AppCommand.foldAll: FoldCommand.foldAll,
+  AppCommand.unfoldAll: FoldCommand.unfoldAll,
+};
+
+/// The [AppCommand]s whose keys are the note's: the line commands, the ones
+/// that move through the note by heading and by line number (#1395), and the
+/// folding ones (#1396).
 ///
 /// A text field elsewhere keeps their keys (see `ShellCommands.keyHandlers`),
 /// and the Mac's menu bar leaves them to the note.
 final Set<AppCommand> noteKeyedCommands = {
   ...lineCommandOf.keys,
+  ...foldCommandOf.keys,
   AppCommand.goToHeading,
   AppCommand.goToLine,
   AppCommand.nextHeading,

@@ -685,6 +685,9 @@ final class AppStrings {
   static String get commandGoToLine => _s.commandGoToLine;
   static String get commandNextHeading => _s.commandNextHeading;
   static String get commandPreviousHeading => _s.commandPreviousHeading;
+  static String get commandToggleFold => _s.commandToggleFold;
+  static String get commandFoldAll => _s.commandFoldAll;
+  static String get commandUnfoldAll => _s.commandUnfoldAll;
   static String goToLineHint(int line, int lines) =>
       _s.goToLineHint(line, lines);
   static String get commandInsertColumns => _s.commandInsertColumns;

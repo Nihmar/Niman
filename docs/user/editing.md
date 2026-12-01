@@ -1583,6 +1583,48 @@ while a text field outside the note has the keyboard; the palette runs the
 commands whatever has the focus. Go to line and the two steps work while the
 note is open in an editor, source or live; Go to heading also in the preview.
 
+### Folding
+
+A fold arrow stands in the gutter beside the first line of what can be folded;
+a click folds it to that line, and the arrow turns to say it is folded. What
+folds:
+
+- a **heading**, with the section under it up to the next heading of its level
+  or above (when it has two lines or more under it);
+- a **list item** with something under it: its sub-items and the lines that
+  continue it, up to the next item of its own level;
+- a **fenced code block** or a **math block**, folded to its opening line;
+- a **quote** or a **callout** of more than one line, folded to its first line;
+- a `columns` block, folded to its opener (see [Columns](#columns)).
+
+Folds nest: a folded item inside an unfolded section is still folded when the
+section is opened. Folding is for the notes up to 20 000 lines, and needs the
+line numbers (Settings → Editor) that the arrows stand in; it works in the
+editor, source and live alike.
+
+Three commands work on the folds: **Toggle fold**, **Fold all** and **Unfold
+all**, in the command palette (**Editor**) and changeable in Settings →
+Keyboard shortcuts. *Toggle fold* (`Ctrl+Shift+[`, `⌥⌘[` on a Mac) folds the
+range the caret's line opens, or unfolds it when it is folded; on a line that
+opens none it folds the innermost range around the caret — the code block or the
+callout it is in, the list item, the heading's section — and puts the caret on
+the line the fold leaves. *Fold all* folds every heading, item, code block and
+quote of the note (not what stands in a side-by-side column); *Unfold all* opens
+every fold. Those two have no key as shipped, as in VS Code, where they are
+chords; `[` needs a key of its own, so on a keyboard that types it with `AltGr`
+the key is to be changed in Settings.
+
+The caret, a find, Go to heading and the next and previous heading open a fold
+they land in, as a heading's has always been opened.
+
+**Folds are kept with the note on this device**, as the caret and the scroll
+are: closing the note and opening it again, or restarting the app, puts them
+back. Each is kept as its line and what the line says (the first 80 characters),
+so a note changed outside the app — by sync, or another editor — gets each fold
+on the nearest line, within 60 lines of where it was, that still says the same,
+and one whose line is gone, or no longer opens anything, is let go. At most 128
+folds are kept for a note, the first ones in the note's order.
+
 ### Move to tasks
 
 Turns the checkbox items under the cursor or the selection into tasks of the
@@ -1680,7 +1722,7 @@ pane at its top, however differently the two draw what is above it.
 The rendered note shows Markdown, math, diagrams, and fenced code
 coloured by the language its fence names.
 
-Extras: word count, heading outline, heading folding.
+Extras: word count, heading outline, [folding](#folding).
 
 The word count is of your words, not of the Markdown around them. The
 marks at the head of a line — a heading's `#`, a list's `-` or `1.` and

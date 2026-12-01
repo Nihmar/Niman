@@ -3500,6 +3500,15 @@ final class EstonianStrings extends Strings {
   String get commandPreviousHeading => 'Eelmine pealkiri';
 
   @override
+  String get commandToggleFold => 'Voldi või laienda';
+
+  @override
+  String get commandFoldAll => 'Voldi kõik kokku';
+
+  @override
+  String get commandUnfoldAll => 'Laienda kõik';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Rida $line / $lines. Sisesta reanumber või rida:veerg.';
 

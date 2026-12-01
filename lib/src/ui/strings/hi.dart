@@ -3502,6 +3502,15 @@ final class HindiStrings extends Strings {
   String get commandPreviousHeading => 'पिछली हेडिंग';
 
   @override
+  String get commandToggleFold => 'फ़ोल्ड टॉगल करें';
+
+  @override
+  String get commandFoldAll => 'सभी फ़ोल्ड करें';
+
+  @override
+  String get commandUnfoldAll => 'सभी अनफ़ोल्ड करें';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'पंक्ति $line / $lines. पंक्ति संख्या लिखें, या पंक्ति:स्तंभ।';
 

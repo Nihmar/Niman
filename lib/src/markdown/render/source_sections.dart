@@ -3,7 +3,10 @@ import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 
 /// Where the sections the source view folds end: a heading's, up to the next
-/// heading of its level or above, and a `columns` block's (#729).
+/// heading of its level or above, a `columns` block's (#729), and — from the
+/// note's blocks, which know where a construct ends — a list item's, up to
+/// the end of its sub-items, a fenced code or math block's, and a quote's or a
+/// callout's (#1396).
 ///
 /// `SourceFolds` is the arithmetic of what is folded; where a section ends
 /// is the view's question, because only its tokenizer knows what a heading
@@ -58,7 +61,9 @@ final class SourceSections {
     }
     final level = headingLevel(line);
     int? end;
-    if (level != null) {
+    if (level == null) {
+      end = block != null && block.startLine == line ? _blockEnd(block) : null;
+    } else {
       final count = _buffer().lineCount;
       // A heading in a column folds its section inside the column (#729):
       // a block in fewer divs ends it, and a heading in more does not.
@@ -80,6 +85,35 @@ final class SourceSections {
     return _ends[line] = end;
   }
 
+  /// Where the range a block opens ends, or null when it opens none: a fence
+  /// folds to its closer, a quote or a callout to its last line, a list item
+  /// to the end of what is under it.
+  int? _blockEnd(Block block) => switch (block.kind) {
+    BlockKind.fencedCode || BlockKind.math || BlockKind.quote => block.endLine,
+    BlockKind.listItem => _itemEnd(block),
+    _ => null,
+  };
+
+  /// Where the list item [item] ends: past its continuation lines and its
+  /// sub-items — the blocks after it in a deeper list, and the ones in its own
+  /// list that are not another item — less the blank lines it ends on.
+  int _itemEnd(Block item) {
+    final count = _buffer().lineCount;
+    var end = item.endLine;
+    var at = end;
+    while (at < count) {
+      final next = _blockOf(at);
+      if (next == null) break;
+      final inside =
+          next.listDepth > item.listDepth ||
+          (next.listDepth == item.listDepth && next.kind != BlockKind.listItem);
+      if (!inside || next.endLine <= at) break;
+      at = next.endLine;
+      if (next.kind != BlockKind.blank) end = at;
+    }
+    return end;
+  }
+
   /// Where the `columns` block opened on [line], [depth] divs in, ends
   /// (#729): past its closer, or at the first line outside it when its
   /// container ends it.
@@ -99,11 +133,20 @@ final class SourceSections {
     return count;
   }
 
-  /// Where the heading on [line] would fold to, when it has a section worth
-  /// folding: two lines or more under it, the legacy editor's rule.
+  /// Where the range opened on [line] would fold to, when it is worth
+  /// folding: a heading with two lines or more under it, the legacy editor's
+  /// rule, and any other range with a line to hide.
   int? foldableEnd(int line) {
     final end = endOf(line);
-    if (end == null || end - line - 1 < 2) return null;
-    return end;
+    if (end == null) return null;
+    // A heading and a `columns` block need two lines under them; the ranges
+    // the blocks give, one.
+    final opensBlock =
+        headingLevel(line) == null &&
+        _blockOf(line)?.divRole != DivRole.opensColumns;
+    return end - line - 1 < (opensBlock ? 1 : 2) ? null : end;
   }
+
+  /// Whether [line] opens a range [foldableEnd] would fold.
+  bool canFold(int line) => foldableEnd(line) != null;
 }

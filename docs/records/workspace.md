@@ -15,8 +15,8 @@ Issue #23; the plan and its four decisions are in
 - `WorkspaceTab` holds a library-relative path, a `NoteMemento` and a
   runtime `missing` flag.
 - `NoteMemento` records where the note was left: selection, scroll,
-  editor, preview. It does not hold undo, which lives in a mounted editor
-  only.
+  editor, preview, and the folds (#1396). It does not hold undo, which lives
+  in a mounted editor only.
 
 Its rules are tested in `test/unit/workspace_test.dart`:
 
@@ -88,6 +88,18 @@ A new `NoteView` gets its tab's memento as `initialMemento`. The
 selection is put back only in the editor it was taken in, because source
 and WYSIWYG offsets count different things. The scroll is put back
 after the first layout.
+
+The folds are kept as `FoldAnchor`s (#1396): the folded line and its text,
+trimmed and cut at 80 characters, at most 128 of them. The end of a fold is
+not kept; it comes from the note's blocks when the fold is put back, so a fold
+never hides more or less than its line opens now. A fold goes back on its own
+line when that still says the same, else on the nearest line within 60 that
+does, else it is dropped — and so is one whose line opens no range any more.
+Both editors draw the same lines, so the folds are put back whichever pane the
+memento was taken in. A memento that knows no folds (a note shown only as its
+preview) keeps the ones the store had, as it keeps the scroll. The surface
+holds them while no source pane is mounted, so flipping to the preview and back
+loses none; a fold changing asks for a memento like a scroll does.
 
 ### The acceptance criteria
 

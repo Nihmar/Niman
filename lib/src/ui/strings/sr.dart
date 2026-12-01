@@ -3572,6 +3572,15 @@ final class SerbianStrings extends Strings {
   String get commandPreviousHeading => 'Претходни наслов';
 
   @override
+  String get commandToggleFold => 'Скупи или прошири';
+
+  @override
+  String get commandFoldAll => 'Скупи све';
+
+  @override
+  String get commandUnfoldAll => 'Прошири све';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Ред $line од $lines. Унесите број реда или ред:колона.';
 

@@ -3612,6 +3612,15 @@ final class RomanianStrings extends Strings {
   String get commandPreviousHeading => 'Titlul anterior';
 
   @override
+  String get commandToggleFold => 'Restrânge sau extinde';
+
+  @override
+  String get commandFoldAll => 'Restrânge tot';
+
+  @override
+  String get commandUnfoldAll => 'Extinde tot';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Linia $line din $lines. '
       'Introduceți un număr de linie sau linie:coloană.';

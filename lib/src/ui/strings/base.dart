@@ -556,6 +556,16 @@ abstract base class Strings {
   /// The palette's Previous heading (#1395).
   String get commandPreviousHeading;
 
+  /// The palette's Toggle fold (#1396): the range at the caret folded, or
+  /// unfolded.
+  String get commandToggleFold;
+
+  /// The palette's Fold all (#1396).
+  String get commandFoldAll;
+
+  /// The palette's Unfold all (#1396).
+  String get commandUnfoldAll;
+
   /// Under Go to line's field (#1395): the caret is on [line] of [lines], and
   /// what can be typed.
   String goToLineHint(int line, int lines);

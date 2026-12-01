@@ -14,6 +14,7 @@ import 'package:niman/src/editor/task_items_edit.dart';
 import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/markdown/edit/line_command.dart';
+import 'package:niman/src/markdown/render/fold_command.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
 import 'package:niman/src/ui/note_footer.dart';
@@ -330,6 +331,9 @@ final class _NoteViewState extends State<NoteView>
 
   @override
   void goToLine(LineTarget target) => _navigation.goToLine(target);
+
+  @override
+  void runFoldCommand(FoldCommand command) => _navigation.runFold(command);
 
   @override
   void setNoteKind(String? type) => _parts.setNoteKind(type);

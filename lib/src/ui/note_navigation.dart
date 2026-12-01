@@ -1,12 +1,14 @@
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/editor/outline_steps.dart';
+import 'package:niman/src/markdown/render/fold_command.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
 
-/// The open note's moves by heading and by line number (#1395): what the
-/// palette's Go to heading and Go to line, and the keys for the next and the
-/// previous heading, run.
+/// The open note's moves by heading and by line number (#1395) and its folds
+/// (#1396): what the palette's Go to heading and Go to line, the keys for the
+/// next and the previous heading, and Toggle fold, Fold all and Unfold all,
+/// run.
 ///
 /// Read off the outline the editor already holds and the note's buffer: no
 /// scan of the note. The note view owns this and hands it the surface and the
@@ -85,6 +87,15 @@ final class NoteNavigation {
     final buffer = surface.buffer;
     final offset = lineTargetOffset(buffer, target);
     surface.jumpToLine(buffer.lineOf(offset), offset: offset, centered: true);
+    focus();
+  }
+
+  /// Folds or unfolds the note's ranges (#1396); the source pane is where
+  /// they are drawn, and where there is none nothing happens.
+  void runFold(FoldCommand command) {
+    final view = sourceView();
+    if (view == null || !canMove()) return;
+    view.runFoldCommand(command);
     focus();
   }
 

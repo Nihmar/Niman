@@ -3245,6 +3245,15 @@ final class JapaneseStrings extends Strings {
   String get commandPreviousHeading => '前の見出し';
 
   @override
+  String get commandToggleFold => '折りたたみを切り替え';
+
+  @override
+  String get commandFoldAll => 'すべて折りたたむ';
+
+  @override
+  String get commandUnfoldAll => 'すべて展開';
+
+  @override
   String goToLineHint(int line, int lines) =>
       '$line / $lines 行目。行番号、または 行:桁 を入力します。';
 

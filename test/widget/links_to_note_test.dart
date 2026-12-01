@@ -11,6 +11,7 @@ import 'package:niman/src/editor/task_items.dart';
 import 'package:niman/src/editor/task_items_edit.dart';
 import 'package:niman/src/links/mentions.dart';
 import 'package:niman/src/markdown/edit/line_command.dart';
+import 'package:niman/src/markdown/render/fold_command.dart';
 import 'package:niman/src/ui/dock/links_dock_pane.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
 
@@ -66,6 +67,9 @@ final class _Note implements NoteViewHandle {
 
   @override
   void goToLine(LineTarget target) {}
+
+  @override
+  void runFoldCommand(FoldCommand command) {}
 
   @override
   void expandSelection() {}

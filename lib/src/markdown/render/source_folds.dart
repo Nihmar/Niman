@@ -1,16 +1,17 @@
-/// The heading sections the source surface has folded (#245, phase 3; the
-/// legacy editor's T-M2-07).
+/// The sections the source surface has folded (#245, phase 3; the legacy
+/// editor's T-M2-07): a heading's, a list item's, a code block's, a quote's.
 ///
-/// A folded heading hides the lines of its section — up to the next heading
-/// of its level or above — and the view draws **rows**, not lines: row *r* is
-/// the *r*-th line nobody has hidden. So a folded section of a hundred
+/// A folded line hides the lines of its range — a heading's, up to the next
+/// heading of its level or above — and the view draws **rows**, not lines: row
+/// *r* is the *r*-th line nobody has hidden. So a folded section of a hundred
 /// thousand lines is not a hundred thousand empty children the sliver has to
 /// build and walk, it is simply not in the list; and with nothing folded the
 /// mapping is the identity, at no cost.
 ///
 /// This class is the arithmetic only — which lines are hidden, and the two
-/// directions of the line ↔ row mapping. Where a section ends is the view's
-/// question, because only its tokenizer knows what a heading is.
+/// directions of the line ↔ row mapping. Where a range ends is the view's
+/// question, because only its tokenizer and its blocks know what a heading,
+/// an item or a fence is.
 ///
 /// A second kind of range takes rows away the same way: the lines of a
 /// side-by-side `columns` block past its opener (#729), **hosted** — drawn
@@ -129,9 +130,30 @@ final class SourceFolds {
     _merge();
   }
 
+  /// Folds every `(anchor, end)` of [ranges], as [fold] does one: the folds
+  /// are merged once, which is the whole difference for a note folded all
+  /// through (#1396).
+  void foldMany(Iterable<(int, int)> ranges) {
+    var changed = false;
+    for (final (anchor, end) in ranges) {
+      if (end <= anchor + 1) continue;
+      _folded[anchor] = end;
+      changed = true;
+    }
+    if (changed) _merge();
+  }
+
   /// Unfolds the heading on [line].
   void unfold(int line) {
     if (_folded.remove(line) != null) _merge();
+  }
+
+  /// Unfolds every fold, and leaves the side-by-side blocks where they are
+  /// (#1396).
+  void unfoldAll() {
+    if (_folded.isEmpty) return;
+    _folded.clear();
+    _merge();
   }
 
   /// Unfolds everything that hides [line]; true when anything did.

@@ -1,11 +1,12 @@
-// The keys that go through a note (#1395) bound above the note, as the shell
-// binds them: the source editor must let them through, and
+// The keys that go through a note and fold it (#1395, #1396) bound above the
+// note, as the shell binds them: the source editor must let them through, and
 // the handle the shell calls must do the work in the note.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/line_command_map.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/note_view.dart';
@@ -39,6 +40,8 @@ void main() {
       AppCommand.goToLine: () => asked.add('line ${note().caretPlace?.line}'),
       AppCommand.goToHeading: () =>
           asked.add('heading ${note().headings.length}'),
+      for (final MapEntry(key: command, value: fold) in foldCommandOf.entries)
+        command: () => note().runFoldCommand(fold),
     };
     await tester.pumpWidget(
       MaterialApp(
@@ -108,6 +111,29 @@ void main() {
     await chord(tester, LogicalKeyboardKey.keyG, control: true);
     await chord(tester, LogicalKeyboardKey.keyG, control: true, shift: true);
     expect(asked, ['line 1', 'heading 3']);
+    await tester.pump(const Duration(seconds: 1));
+  });
+
+  testWidgets('Ctrl+Shift+[ folds the range at the caret, and again unfolds', (
+    tester,
+  ) async {
+    final state = await pumpNote(tester);
+    state.placeCaret(state.editor.buffer.offsetOfLine(7));
+    await chord(
+      tester,
+      LogicalKeyboardKey.bracketLeft,
+      control: true,
+      shift: true,
+    );
+    expect(state.isFolded(6), isTrue, reason: 'the fence around the caret');
+    expect(caretLine(state), 6);
+    await chord(
+      tester,
+      LogicalKeyboardKey.bracketLeft,
+      control: true,
+      shift: true,
+    );
+    expect(state.isFolded(6), isFalse);
     await tester.pump(const Duration(seconds: 1));
   });
 }

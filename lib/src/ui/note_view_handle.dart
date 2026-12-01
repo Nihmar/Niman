@@ -4,6 +4,7 @@ import 'package:niman/src/editor/outline_steps.dart';
 import 'package:niman/src/editor/task_items.dart';
 import 'package:niman/src/editor/task_items_edit.dart';
 import 'package:niman/src/markdown/edit/line_command.dart';
+import 'package:niman/src/markdown/render/fold_command.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/spellcheck/spell_issue.dart';
 
@@ -140,6 +141,11 @@ abstract interface class NoteViewHandle {
   /// lines the editor's selection touches, one undo step; nothing where the
   /// source editor is not on screen (#1391).
   void runLineCommand(LineCommand command);
+
+  /// Folds or unfolds the note's ranges — the one at the caret, or all of
+  /// them; nothing where the source editor is not on screen, or the note is
+  /// too long or has no line numbers to fold on (#1396).
+  void runFoldCommand(FoldCommand command);
 
   /// Puts [text] in place of the selection, as a paste does, one undo
   /// step; what the note stored, and where, or null when the note takes

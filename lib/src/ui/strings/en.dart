@@ -3502,6 +3502,15 @@ final class EnglishStrings extends Strings {
   String get commandPreviousHeading => 'Previous heading';
 
   @override
+  String get commandToggleFold => 'Toggle fold';
+
+  @override
+  String get commandFoldAll => 'Fold all';
+
+  @override
+  String get commandUnfoldAll => 'Unfold all';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Line $line of $lines. Type a line number, or line:column.';
 

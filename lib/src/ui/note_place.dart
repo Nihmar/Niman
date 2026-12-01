@@ -101,6 +101,7 @@ final class NotePlace {
           scrollFraction: anchor?.fraction,
           editorKind: wysiwyg() ? wysiwygEditorKind : sourceEditorKind,
           preview: preview(),
+          folds: surface.folds,
         ),
       );
       return;
@@ -145,6 +146,11 @@ final class NotePlace {
       // takes them.
       scroll: line == null ? memento.scrollOffset : null,
     );
+    // The folds are the note's, whichever pane the memento was taken in: both
+    // draw the same lines (#1396).
+    if (memento.folds case final folds? when folds.isNotEmpty) {
+      surface()?.restoreFolds(folds);
+    }
     if (line != null) {
       land((line: line, fraction: memento.scrollFraction ?? 0.0));
     }

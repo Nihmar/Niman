@@ -3547,6 +3547,15 @@ final class IcelandicStrings extends Strings {
   String get commandPreviousHeading => 'Fyrri titill';
 
   @override
+  String get commandToggleFold => 'Fella saman eða opna';
+
+  @override
+  String get commandFoldAll => 'Fella allt saman';
+
+  @override
+  String get commandUnfoldAll => 'Opna allt';
+
+  @override
   String goToLineHint(int line, int lines) =>
       'Lína $line af $lines. Sláðu inn línunúmer, eða lína:dálkur.';
 
