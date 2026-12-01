@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/edit/caret_spot.dart';
 import 'package:niman/src/markdown/render/source_code_copies.dart';
 import 'package:niman/src/markdown/render/source_context_menu.dart';
+import 'package:niman/src/markdown/render/source_drag_drop.dart';
 import 'package:niman/src/markdown/render/source_table_hover.dart';
 import 'package:niman/src/markdown/render/source_template_hint.dart';
 import 'package:niman/src/markdown/render/source_touch.dart';
@@ -25,6 +26,7 @@ final class SourceOverlays extends StatelessWidget {
     required this.hints,
     required this.suggest,
     required this.codeCopies,
+    required this.drop,
     required this.child,
     super.key,
   });
@@ -53,6 +55,9 @@ final class SourceOverlays extends StatelessWidget {
 
   /// The code blocks' copy buttons.
   final SourceCodeCopies codeCopies;
+
+  /// The drop caret of a selection being dragged.
+  final SourceDragDrop drop;
 
   /// The note.
   final Widget child;
@@ -97,7 +102,16 @@ final class SourceOverlays extends StatelessWidget {
                 listenable: Listenable.merge([scroll, caretSpot]),
                 builder: (context, _) => codeCopies.build(context),
               ),
-              child: child,
+              child: OverlayPortal(
+                // The drop caret, nearest the note: it points at the text
+                // a drag would land in.
+                controller: drop.overlay,
+                overlayChildBuilder: (context) => ListenableBuilder(
+                  listenable: Listenable.merge([scroll, drop.at]),
+                  builder: (context, _) => drop.buildOverlay(context),
+                ),
+                child: child,
+              ),
             ),
           ),
         ),

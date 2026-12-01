@@ -11,6 +11,7 @@ import 'package:niman/src/markdown/render/live_blocks.dart';
 import 'package:niman/src/markdown/render/source_caret_blink.dart';
 import 'package:niman/src/markdown/render/source_code_copies.dart';
 import 'package:niman/src/markdown/render/source_context_menu.dart';
+import 'package:niman/src/markdown/render/source_drag_drop.dart';
 import 'package:niman/src/markdown/render/source_editor.dart';
 import 'package:niman/src/markdown/render/source_live_lines.dart';
 import 'package:niman/src/markdown/render/source_menu_keys.dart';
@@ -69,6 +70,26 @@ final class SourceEditorControls {
     table: () => tableKeys.commands()?.menu(),
   );
 
+  /// Moving the selection by dragging it with the mouse (#1393): the drop
+  /// caret and the edit a drop makes.
+  late final SourceDragDrop drop = SourceDragDrop(
+    buffer: () => editor.buffer,
+    selection: () => editor.selection,
+    caretRectAt: editor.layout.caretRectAt,
+    noteBox: () => editor.layout.noteBox,
+    replace: (start, end, text, caret, hunks) => editor.replaceRange(
+      start,
+      end,
+      text,
+      caret: caret,
+      verbatim: true,
+      follow: false,
+      alone: true,
+      hunks: hunks,
+    ),
+    placeCaret: editor.placeCaret,
+  );
+
   /// The mouse's press, drag and hover over the note, the taps a click
   /// counts, and the cursor it shows.
   late final SourcePointer pointer = SourcePointer(
@@ -94,6 +115,9 @@ final class SourceEditorControls {
     select: editor.selectRange,
     inCell: (offset) => editor.layout.motion.inCell(offset, 0),
     holdSync: ({required hold}) => editor.input.holdSync = hold,
+    drop: drop,
+    scroll: () => editor.layout.scroll,
+    viewBox: () => editor.layout.noteBox,
   );
 
   /// The desktop context menu, and the clipboard's and the spelling's
@@ -249,6 +273,7 @@ final class SourceEditorControls {
     suggest: suggest,
     selection: () => editor.selection,
     placeCaret: editor.placeCaret,
+    cancelDrop: () => pointer.cancelDrop(),
     tableExit: () => tableKeys.exit(),
   );
 
@@ -295,6 +320,7 @@ final class SourceEditorControls {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!editor.mounted) return;
       handles.overlay.show();
+      drop.overlay.show();
       hints.overlay.show();
       // The copy buttons ride the note's paint: off stage the pane hides,
       // and they go with it rather than drawing over the pane that is on.
@@ -322,6 +348,7 @@ final class SourceEditorControls {
   void dispose() {
     handles.dispose();
     pointer.dispose();
+    drop.dispose();
     _unlisten(editor.services);
     hints.dispose();
     suggest

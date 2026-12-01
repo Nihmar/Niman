@@ -57,6 +57,7 @@ final class SourceViewLayers {
       hints: controls.hints,
       suggest: controls.suggest,
       codeCopies: controls.codeCopies,
+      drop: controls.drop,
       child: note,
     );
   }

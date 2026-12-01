@@ -592,6 +592,15 @@ phone shows the tree or the note, never both, so it has nothing to drop
 onto: there the link is written from the note, with the link button or
 by typing `[[` and picking from the panel. A decision, not an omission.
 
+## Selecting with the mouse
+
+Dragging a selection by words or lines, scrolling the note while a drag is
+held past its edge, and moving or copying a selection by dragging it
+([editing](editing.md#selecting-with-the-mouse)) are the mouse's, on Linux,
+Windows, macOS and an iPad with a mouse or a trackpad. A finger on a phone
+or a tablet keeps the selection handles and a long press, and its drag
+scrolls the note: a decision, not an omission.
+
 ## Open notes
 
 On Linux and Windows the open notes are **tabs** in the title bar, and

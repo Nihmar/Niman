@@ -503,6 +503,32 @@ holds no text beside it: cells copied from a spreadsheet come with a
 picture of themselves, and they paste as the table above. On every
 platform.
 
+### Selecting with the mouse
+
+With the mouse, a drag over the text selects it, and a `Shift+click`
+extends the selection from where it began. A **double click** takes the
+word under it and a **triple click** the line, and dragging on from either
+one extends the selection by whole words or whole lines: the end that moves
+snaps to the word or line under the pointer, in the direction of the drag,
+and the first word or line stays selected.
+
+A drag held above or below the note scrolls it, faster the further the
+pointer is out, and the selection follows, so text beyond the screen can
+be reached without letting go. It stops when the pointer comes back
+inside or the button is released. A drag that began on the scrollbar is the
+scrollbar's, and a finger's drag scrolls the note instead of selecting.
+
+A selection moves by dragging it: press on the selected text, drag, and a
+caret shows where it would land; letting go there moves the text, as one
+step of undo. Hold `Ctrl` (`⌥` on a Mac) as you let go to copy it
+instead. Letting go on the selection itself does nothing, `Esc` calls the
+drag off, and a click on the selection that does not move places the caret
+as any click does. The same in source and in live mode, and the note
+scrolls at its edges as it does for a selecting drag.
+
+On Linux, Windows and macOS, and on an iPad with a mouse or a trackpad.
+Touch keeps its handles.
+
 ### Undo and redo
 
 Undo goes back one step at a time, and a step is what a writer would call

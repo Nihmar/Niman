@@ -19,6 +19,7 @@ final class SourceMenuKeys {
     required this._suggest,
     required this._selection,
     required this._placeCaret,
+    required this._cancelDrop,
     required this._tableExit,
   });
 
@@ -36,6 +37,10 @@ final class SourceMenuKeys {
 
   /// Puts the caret at an offset and keeps it on screen.
   final void Function(int offset) _placeCaret;
+
+  /// Calls off a drag of the selection the mouse is holding; whether there
+  /// was one (#1393).
+  final bool Function() _cancelDrop;
 
   /// Shift+Enter or Ctrl+Enter in a table in `live`: out of it; whether the
   /// caret was in one.
@@ -61,6 +66,7 @@ final class SourceMenuKeys {
     );
     if (taken != null) return taken;
     if (key == LogicalKeyboardKey.escape) {
+      if (_cancelDrop()) return KeyEventResult.handled;
       if (_menu.isShown) {
         _menu.hide();
         return KeyEventResult.handled;

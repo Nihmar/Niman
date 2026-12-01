@@ -214,7 +214,12 @@ Editor find/replace follows the familiar bindings:
 Links: `Ctrl+click` a link in the source editor to follow it.
 
 Selecting with the mouse: drag over the text, or `Shift+click` to select
-from the caret to the click (a drag after it goes on extending).
+from the caret to the click (a drag after it goes on extending). A double
+click takes the word and a triple click the line, and a drag after either
+extends by words or lines; a drag held past the top or bottom of the note
+scrolls it. Drag selected text to move it, with `Ctrl` (`⌥` on a Mac)
+held to copy it; `Esc` calls the drag off
+([editing](editing.md#selecting-with-the-mouse)).
 
 ## Changing a shortcut
 
