@@ -2095,6 +2095,21 @@ final class AlbanianStrings extends Strings {
   @override
   String get exportTitle => 'Eksporto';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Jashtë aplikacionit';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Ruhet ku zgjidhni, me dialogun e sistemit';
+  @override
+  String get exportDestinationLibrary => 'Në bibliotekë';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Shkruhet në një dosje të kësaj biblioteke';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Eksporto “$name” si $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Eksportimi';

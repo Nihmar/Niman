@@ -2087,6 +2087,21 @@ final class SwedishStrings extends Strings {
   @override
   String get exportTitle => 'Exportera';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Utanför appen';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Sparas där du väljer, med systemets dialogruta';
+  @override
+  String get exportDestinationLibrary => 'In i biblioteket';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Skrivs till en mapp i det här biblioteket';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Exportera ”$name” som $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Export';

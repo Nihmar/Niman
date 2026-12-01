@@ -2055,6 +2055,20 @@ final class EstonianStrings extends Strings {
   @override
   String get exportTitle => 'Ekspordi';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Rakendusest väljapoole';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Salvestatakse sinu valitud kohta süsteemi dialoogiga';
+  @override
+  String get exportDestinationLibrary => 'Kogusse';
+  @override
+  String get exportDestinationLibraryDetail => 'Kirjutatakse selle kogu kausta';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Ekspordi „$name“ vormingus $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Eksport';

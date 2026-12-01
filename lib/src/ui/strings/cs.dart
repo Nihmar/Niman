@@ -2068,6 +2068,21 @@ final class CzechStrings extends Strings {
   @override
   String get exportTitle => 'Export';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Mimo aplikaci';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Uloží se, kam zvolíte, systémovým dialogem';
+  @override
+  String get exportDestinationLibrary => 'Do knihovny';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Zapíše se do složky této knihovny';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Export „$name“ jako $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Export';

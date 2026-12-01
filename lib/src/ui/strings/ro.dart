@@ -2100,6 +2100,21 @@ final class RomanianStrings extends Strings {
   @override
   String get exportTitle => 'Exportă';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'În afara aplicației';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Salvat unde alegi, cu fereastra sistemului';
+  @override
+  String get exportDestinationLibrary => 'În bibliotecă';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Scris într-un dosar al acestei biblioteci';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Exportă „$name” ca $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Exportare';

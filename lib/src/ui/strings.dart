@@ -1307,6 +1307,14 @@ final class AppStrings {
   static String get formatNoteDone => _s.formatNoteDone;
   static String get formatNoteAlreadyTidy => _s.formatNoteAlreadyTidy;
   static String get exportTitle => _s.exportTitle;
+  static String get exportDestinationOutside => _s.exportDestinationOutside;
+  static String get exportDestinationOutsideDetail =>
+      _s.exportDestinationOutsideDetail;
+  static String get exportDestinationLibrary => _s.exportDestinationLibrary;
+  static String get exportDestinationLibraryDetail =>
+      _s.exportDestinationLibraryDetail;
+  static String exportDestinationWhat(String format, String name) =>
+      _s.exportDestinationWhat(format, name);
 
   // Settings: export (#1285).
   static String get settingsSectionExport => _s.settingsSectionExport;

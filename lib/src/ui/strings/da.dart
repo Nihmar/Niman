@@ -2068,6 +2068,21 @@ final class DanishStrings extends Strings {
   @override
   String get exportTitle => 'Eksportér';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Uden for appen';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Gemmes, hvor du vælger, med systemets dialog';
+  @override
+  String get exportDestinationLibrary => 'I biblioteket';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Skrives i en mappe i dette bibliotek';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Eksportér “$name” som $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Eksport';

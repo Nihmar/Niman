@@ -2096,6 +2096,21 @@ final class BulgarianStrings extends Strings {
   @override
   String get exportTitle => 'Изнасяне';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Извън приложението';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Записва се там, където изберете, със системния диалог';
+  @override
+  String get exportDestinationLibrary => 'В библиотеката';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Записва се в папка на тази библиотека';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Изнасяне на „$name“ като $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Експортиране';

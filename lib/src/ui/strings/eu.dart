@@ -2092,6 +2092,22 @@ final class BasqueStrings extends Strings {
   @override
   String get exportTitle => 'Esportatu';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Aplikaziotik kanpora';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Zuk aukeratutako lekuan gordetzen da, sistemaren '
+      'elkarrizketa-koadroarekin';
+  @override
+  String get exportDestinationLibrary => 'Bibliotekara';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Biblioteka honen karpeta batean idazten da';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      '“$name” $format gisa esportatu';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Esportazioa';

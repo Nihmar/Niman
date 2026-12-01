@@ -2072,6 +2072,21 @@ final class CroatianStrings extends Strings {
   @override
   String get exportTitle => 'Izvezi';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Izvan aplikacije';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Sprema se gdje odaberete, sustavskim dijalogom';
+  @override
+  String get exportDestinationLibrary => 'U biblioteku';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Zapisuje se u mapu ove biblioteke';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Izvezi „$name“ kao $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Izvoz';

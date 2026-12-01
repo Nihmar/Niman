@@ -2095,6 +2095,21 @@ final class MacedonianStrings extends Strings {
   @override
   String get exportTitle => 'Извези';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Надвор од апликацијата';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Се зачувува каде што ќе изберете, со системскиот дијалог';
+  @override
+  String get exportDestinationLibrary => 'Во библиотеката';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Се запишува во папка на оваа библиотека';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Извези „$name“ како $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Извоз';

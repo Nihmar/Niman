@@ -2149,6 +2149,21 @@ final class GreekStrings extends Strings {
   @override
   String get exportTitle => 'Εξαγωγή';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Εκτός της εφαρμογής';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Αποθηκεύεται όπου επιλέξετε, με το παράθυρο του συστήματος';
+  @override
+  String get exportDestinationLibrary => 'Στη βιβλιοθήκη';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Γράφεται σε έναν φάκελο αυτής της βιβλιοθήκης';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Εξαγωγή του «$name» ως $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Εξαγωγή';

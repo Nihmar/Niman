@@ -590,6 +590,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     todoBlocks: _tasks.exportBlocks,
     wide: () => _wide,
     shownNote: () => _shown.path,
+    reveal: _revealFolder,
   );
 
   /// Converting a book into notes (#1138): from its row in the reader, the

@@ -1101,6 +1101,13 @@ abstract base class Strings {
   String get formatNoteAlreadyTidy;
   String get exportTitle;
 
+  // Where an export goes: outside the app or into the library.
+  String get exportDestinationOutside;
+  String get exportDestinationOutsideDetail;
+  String get exportDestinationLibrary;
+  String get exportDestinationLibraryDetail;
+  String exportDestinationWhat(String format, String name);
+
   // Settings: export (#1285).
   String get settingsSectionExport;
   String get pdfPaperTitle;

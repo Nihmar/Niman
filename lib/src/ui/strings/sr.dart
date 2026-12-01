@@ -2079,6 +2079,21 @@ final class SerbianStrings extends Strings {
   @override
   String get exportTitle => 'Извези';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Ван апликације';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Чува се где изаберете, системским дијалогом';
+  @override
+  String get exportDestinationLibrary => 'У библиотеку';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Записује се у фасциклу ове библиотеке';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Извези „$name“ као $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Извоз';

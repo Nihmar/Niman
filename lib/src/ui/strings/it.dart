@@ -2104,6 +2104,21 @@ final class ItalianStrings extends Strings {
   @override
   String get exportTitle => 'Esporta';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Fuori dall’app';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Salvato dove scegli, con la finestra di sistema';
+  @override
+  String get exportDestinationLibrary => 'Nella libreria';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Scritto in una cartella di questa libreria';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Esporta “$name” come $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Esportazione';

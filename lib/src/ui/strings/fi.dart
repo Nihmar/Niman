@@ -2096,6 +2096,21 @@ final class FinnishStrings extends Strings {
   @override
   String get exportTitle => 'Vie';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Sovelluksen ulkopuolelle';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Tallennetaan valitsemaasi paikkaan järjestelmän ikkunalla';
+  @override
+  String get exportDestinationLibrary => 'Kirjastoon';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Kirjoitetaan tämän kirjaston kansioon';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Vie ”$name” muodossa $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Vienti';

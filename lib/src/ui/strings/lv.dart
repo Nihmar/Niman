@@ -2071,6 +2071,20 @@ final class LatvianStrings extends Strings {
   @override
   String get exportTitle => 'Eksportēt';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Ārpus lietotnes';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Saglabā jūsu izvēlētajā vietā, izmantojot sistēmas dialogu';
+  @override
+  String get exportDestinationLibrary => 'Bibliotēkā';
+  @override
+  String get exportDestinationLibraryDetail => 'Ieraksta šīs bibliotēkas mapē';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Eksportēt “$name” kā $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Eksports';

@@ -2076,6 +2076,21 @@ final class SlovakStrings extends Strings {
   @override
   String get exportTitle => 'Exportovať';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Mimo aplikácie';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Uloží sa, kam zvolíte, systémovým dialógom';
+  @override
+  String get exportDestinationLibrary => 'Do knižnice';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Zapíše sa do priečinka tejto knižnice';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Exportovať „$name“ ako $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Export';

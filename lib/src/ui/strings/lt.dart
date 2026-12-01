@@ -2074,6 +2074,21 @@ final class LithuanianStrings extends Strings {
   @override
   String get exportTitle => 'Eksportuoti';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Už programos ribų';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Išsaugoma jūsų pasirinktoje vietoje, sistemos dialogu';
+  @override
+  String get exportDestinationLibrary => 'Į biblioteką';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Įrašoma į šios bibliotekos aplanką';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Eksportuoti „$name“ kaip $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Eksportas';

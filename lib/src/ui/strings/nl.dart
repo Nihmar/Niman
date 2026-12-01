@@ -2102,6 +2102,21 @@ final class DutchStrings extends Strings {
   @override
   String get exportTitle => 'Exporteren';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Buiten de app';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Opgeslagen waar je kiest, met het systeemvenster';
+  @override
+  String get exportDestinationLibrary => 'In de bibliotheek';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Weggeschreven in een map van deze bibliotheek';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      '“$name” exporteren als $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Exporteren';

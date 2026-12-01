@@ -2092,6 +2092,20 @@ final class HungarianStrings extends Strings {
   @override
   String get exportTitle => 'Exportálás';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Az alkalmazáson kívül';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'A rendszer párbeszédablakában választott helyre kerül';
+  @override
+  String get exportDestinationLibrary => 'A könyvtárba';
+  @override
+  String get exportDestinationLibraryDetail => 'A könyvtár egy mappájába kerül';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      '„$name” exportálása $format formátumban';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Exportálás';

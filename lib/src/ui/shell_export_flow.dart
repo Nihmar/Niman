@@ -28,7 +28,9 @@ import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/export_delivery.dart';
+import 'package:niman/src/ui/export_destination.dart';
 import 'package:niman/src/ui/export_zip_name.dart';
+import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/note_export_builder.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree.dart';
@@ -51,6 +53,7 @@ final class ShellExportFlow {
     required this.todoBlocks,
     required this.wide,
     required this.shownNote,
+    required this.reveal,
   });
 
   /// The open library's session.
@@ -95,6 +98,9 @@ final class ShellExportFlow {
   /// The note on screen, or null.
   final String? Function() shownNote;
 
+  /// Shows a folder of the library in the tree, by library-relative path.
+  final void Function(String folder) reveal;
+
   late final NoteExportBuilder _builder = NoteExportBuilder(
     pdfPrinter: pdfPrinter,
     epubExport: epubExport,
@@ -103,14 +109,16 @@ final class ShellExportFlow {
   late final ExportDelivery _delivery = ExportDelivery(
     saveExportFile: saveExportFile,
     wide: wide,
+    reveal: reveal,
   );
 
   /// Whether the Kanban feature is on (#1170): a board is exported as one.
   bool get _kanban =>
       controller.librarySettings.features.value.isOn(LibraryFeature.kindKanban);
 
-  /// Exports the note at [path] as a file (#24): asks which format, reads
-  /// the note (the buffer's edits first) and asks where to save it.
+  /// Exports the note at [path] as a file (#24): asks which format and
+  /// where it goes — outside the app or into the library — reads the note
+  /// (the buffer's edits first) and writes it there.
   ///
   /// [slidesPdf] exports a slides note's slides (#534): a PDF, one 16:9
   /// sheet a slide, its text as large as the slide's, no format to ask.
@@ -135,12 +143,26 @@ final class ShellExportFlow {
     final ops = controller.ops;
     final root = controller.root;
     if (ops == null || root == null) return;
+    final note = await ops.find(path);
+    final title = note == null ? p.basename(path) : displayNameOf(note);
+    if (!context.mounted) return;
+    final destination = await showExportDestinationDialog(
+      context,
+      what: AppStrings.exportDestinationWhat(_exportFormatName(format), title),
+      // The note's own folder: a file beside what it was made from.
+      folder: _parentOf(path),
+      pickFolder: (current) => pickLibraryFolder(
+        context,
+        controller,
+        current: current,
+        title: AppStrings.convertInto,
+      ),
+    );
+    if (destination == null || !context.mounted) return;
     await guard(() async {
       // What is exported is the note as it stands, not as it was last
       // written: the editors' pending edits land first.
       await saveOpen();
-      final note = await ops.find(path);
-      final title = note == null ? p.basename(path) : displayNameOf(note);
       if (!context.mounted) return;
       final paper = await controller.appSettings.pdfPaper;
       if (!context.mounted) return;
@@ -165,13 +187,21 @@ final class ShellExportFlow {
         root,
       );
       if (!context.mounted) return;
-      await _delivery.saveNote(
+      await _delivery.deliverNote(
         context,
         built,
+        destination,
+        root: root,
         // Where the library says the dialog opens (#1286).
         initialDirectory: start,
       );
     });
+  }
+
+  /// The library-relative folder holding [path]: '' for the top.
+  static String _parentOf(String path) {
+    final parent = p.posix.dirname(path);
+    return parent == '.' ? '' : parent;
   }
 
   /// Exports the note showing, from the palette (#24).

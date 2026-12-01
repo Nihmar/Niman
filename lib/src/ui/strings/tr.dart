@@ -2061,6 +2061,21 @@ final class TurkishStrings extends Strings {
   @override
   String get exportTitle => 'Dışa aktar';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Uygulamanın dışına';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Seçtiğiniz yere, sistem iletişim kutusuyla kaydedilir';
+  @override
+  String get exportDestinationLibrary => 'Kütüphaneye';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Bu kütüphanenin bir klasörüne yazılır';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      '“$name” öğesini $format olarak dışa aktar';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Dışa aktarma';

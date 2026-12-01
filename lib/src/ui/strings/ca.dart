@@ -2116,6 +2116,21 @@ final class CatalanStrings extends Strings {
   @override
   String get exportTitle => 'Exporta';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Fora de l’aplicació';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Es desa on triïs, amb el diàleg del sistema';
+  @override
+  String get exportDestinationLibrary => 'A la biblioteca';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'S’escriu en una carpeta d’aquesta biblioteca';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Exporta «$name» com a $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Exportació';

@@ -2079,6 +2079,21 @@ final class UkrainianStrings extends Strings {
   @override
   String get exportTitle => 'Експортувати';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Поза застосунком';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Зберігається туди, куди ви виберете, системним діалогом';
+  @override
+  String get exportDestinationLibrary => 'До бібліотеки';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Записується в папку цієї бібліотеки';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Експортувати «$name» як $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Експорт';

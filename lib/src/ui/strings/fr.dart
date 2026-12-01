@@ -2136,6 +2136,21 @@ final class FrenchStrings extends Strings {
   @override
   String get exportTitle => 'Exporter';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Hors de l’application';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Enregistré où vous voulez, avec la boîte de dialogue du système';
+  @override
+  String get exportDestinationLibrary => 'Dans la bibliothèque';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Écrit dans un dossier de cette bibliothèque';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Exporter « $name » en $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Exportation';

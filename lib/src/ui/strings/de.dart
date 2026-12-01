@@ -2115,6 +2115,21 @@ final class GermanStrings extends Strings {
   @override
   String get exportTitle => 'Exportieren';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Außerhalb der App';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Gespeichert, wo du willst, mit dem System-Dialog';
+  @override
+  String get exportDestinationLibrary => 'In die Bibliothek';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'In einen Ordner dieser Bibliothek geschrieben';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      '„$name“ als $format exportieren';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Export';

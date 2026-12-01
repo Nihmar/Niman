@@ -4,24 +4,90 @@
 library;
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/files.dart';
 import 'package:niman/src/export/export_files.dart';
+import 'package:niman/src/ui/export_destination.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/note_export_builder.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:path/path.dart' as p;
 
 /// Writes what an export made and says where it went.
 final class ExportDelivery {
   /// Saves through [saveExportFile]; [wide] says whether the window is
-  /// wide, as the banner's close button needs.
-  const new({required this.saveExportFile, required this.wide});
+  /// wide, as the banner's close button needs, and [reveal] shows a folder
+  /// of the library in the tree.
+  const new({
+    required this.saveExportFile,
+    required this.wide,
+    required this.reveal,
+  });
 
   /// Saves one exported file where the user picks.
   final SaveExportFile saveExportFile;
 
   /// Whether the window is wide: a close button on the banner there.
   final bool Function() wide;
+
+  /// Shows a folder of the library in the tree, by library-relative path.
+  final void Function(String folder) reveal;
+
+  /// Writes the note [built] where [destination] says: outside the app
+  /// ([saveNote]) or into the library's folder under [root] — a name no file
+  /// there holds ([uniqueFileName]: `note_1.pdf`), written whole under a
+  /// hidden name and renamed, so the watcher sees one complete file — and
+  /// says where it went.
+  Future<void> deliverNote(
+    BuildContext context,
+    BuiltNoteExport built,
+    ExportDestination destination, {
+    required String root,
+    String? initialDirectory,
+  }) async {
+    switch (destination) {
+      case ExportOutside():
+        await saveNote(context, built, initialDirectory: initialDirectory);
+      case ExportIntoLibrary(:final folder):
+        await _writeIntoLibrary(context, built, folder, root);
+    }
+  }
+
+  Future<void> _writeIntoLibrary(
+    BuildContext context,
+    BuiltNoteExport built,
+    String folder,
+    String root,
+  ) async {
+    final dir = Directory(folder.isEmpty ? root : p.join(root, folder));
+    final wanted = built.payload.name;
+    final String name;
+    try {
+      name = await uniqueFileName(
+        dir,
+        p.basenameWithoutExtension(wanted),
+        p.extension(wanted),
+      );
+      await writeFileAtomically(
+        File(p.join(dir.path, name)),
+        built.payload.bytes,
+      );
+    } on Object catch (error) {
+      if (context.mounted) showFailed(context, error);
+      return;
+    }
+    reveal(folder);
+    if (!context.mounted) return;
+    showDone(
+      context,
+      folder.isEmpty ? name : '$folder/$name',
+      picture: !built.selectable,
+      engineFailure: built.engineFailure,
+      path: p.join(dir.path, name),
+    );
+  }
 
   /// Saves the note [built] where the user picks — the save dialog, opening
   /// at [initialDirectory] — and says where it landed. A dismissed dialog
@@ -65,11 +131,16 @@ final class ExportDelivery {
   /// can be given one (a desktop; on Android the picker already knows),
   /// and — for a PDF drawn here — that it is a picture of the pages, with
   /// [engineFailure] saying why when the engine was there and failed.
+  ///
+  /// [path] is the file's absolute path when [place] is not it — a file in
+  /// the library is said by its library-relative path — for the way to the
+  /// file manager.
   void showDone(
     BuildContext context,
     String place, {
     bool picture = false,
     String? engineFailure,
+    String? path,
   }) {
     final lines = <String>[AppStrings.exportDone(place)];
     if (picture) {
@@ -91,7 +162,7 @@ final class ExportDelivery {
         action: supportsTreeContextActions
             ? SnackBarAction(
                 label: AppStrings.openInFileManager,
-                onPressed: () => unawaited(_reveal(context, place)),
+                onPressed: () => unawaited(_reveal(context, path ?? place)),
               )
             : null,
       ),

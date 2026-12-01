@@ -2057,6 +2057,21 @@ final class EnglishStrings extends Strings {
   @override
   String get exportTitle => 'Export';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Outside the app';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Saved where you choose, with the system’s dialog';
+  @override
+  String get exportDestinationLibrary => 'Into the library';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Written into a folder of this library';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Export “$name” as $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Export';

@@ -1948,6 +1948,19 @@ final class JapaneseStrings extends Strings {
   @override
   String get exportTitle => 'エクスポート';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'アプリの外';
+  @override
+  String get exportDestinationOutsideDetail => '選んだ場所に、システムのダイアログで保存します';
+  @override
+  String get exportDestinationLibrary => 'ライブラリ内';
+  @override
+  String get exportDestinationLibraryDetail => 'このライブラリのフォルダに書き込みます';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      '「$name」を$formatとしてエクスポート';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'エクスポート';

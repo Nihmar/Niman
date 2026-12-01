@@ -2100,6 +2100,21 @@ final class PolishStrings extends Strings {
   @override
   String get exportTitle => 'Eksportuj';
 
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Poza aplikacją';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Zapisane tam, gdzie wskażesz, w oknie systemowym';
+  @override
+  String get exportDestinationLibrary => 'Do biblioteki';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Zapisane w folderze tej biblioteki';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Eksportuj „$name” jako $format';
+
   // Settings: export (#1285).
   @override
   String get settingsSectionExport => 'Eksport';
