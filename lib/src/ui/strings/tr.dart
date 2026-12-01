@@ -3476,6 +3476,20 @@ final class TurkishStrings extends Strings {
   @override
   String get commandSelectLine => 'Satırı seç';
   @override
+  String get commandToggleComment => 'Yorumu aç/kapat';
+  @override
+  String get commandJoinLines => 'Satırları birleştir';
+  @override
+  String get commandUpperCase => 'Büyük harfe dönüştür';
+  @override
+  String get commandLowerCase => 'Küçük harfe dönüştür';
+  @override
+  String get commandTitleCase => 'Başlık biçimine dönüştür';
+  @override
+  String get commandSortLinesAscending => 'Satırları artan sırala';
+  @override
+  String get commandSortLinesDescending => 'Satırları azalan sırala';
+  @override
   String get toolMindMapSubtitle =>
       'İmleçteki listeyi zihin haritasıyla değiştirir';
 

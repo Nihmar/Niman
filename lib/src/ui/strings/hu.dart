@@ -3532,6 +3532,21 @@ final class HungarianStrings extends Strings {
   @override
   String get commandSelectLine => 'Sor kijelölése';
   @override
+  String get commandToggleComment => 'Megjegyzés be/ki';
+  @override
+  String get commandJoinLines => 'Sorok egyesítése';
+  @override
+  String get commandUpperCase => 'Átalakítás nagybetűssé';
+  @override
+  String get commandLowerCase => 'Átalakítás kisbetűssé';
+  @override
+  String get commandTitleCase => 'Átalakítás címszerű írásmóddá';
+  @override
+  String get commandSortLinesAscending => 'Sorok rendezése növekvő sorrendben';
+  @override
+  String get commandSortLinesDescending =>
+      'Sorok rendezése csökkenő sorrendben';
+  @override
   String get toolMindMapSubtitle =>
       'A kurzornál lévő listát elmetérképre cseréli';
 

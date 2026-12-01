@@ -3469,6 +3469,20 @@ final class EstonianStrings extends Strings {
   @override
   String get commandSelectLine => 'Vali rida';
   @override
+  String get commandToggleComment => 'Lülita kommentaar sisse/välja';
+  @override
+  String get commandJoinLines => 'Ühenda read';
+  @override
+  String get commandUpperCase => 'Muuda suurtähtedeks';
+  @override
+  String get commandLowerCase => 'Muuda väiketähtedeks';
+  @override
+  String get commandTitleCase => 'Muuda pealkirjakujuks';
+  @override
+  String get commandSortLinesAscending => 'Sorteeri read kasvavalt';
+  @override
+  String get commandSortLinesDescending => 'Sorteeri read kahanevalt';
+  @override
   String get toolMindMapSubtitle => 'Asendab kursoril oleva loendi mõttemapiga';
 
   @override

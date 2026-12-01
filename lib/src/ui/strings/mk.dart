@@ -3549,6 +3549,20 @@ final class MacedonianStrings extends Strings {
   @override
   String get commandSelectLine => 'Избери ред';
   @override
+  String get commandToggleComment => 'Вклучи/исклучи коментар';
+  @override
+  String get commandJoinLines => 'Спој ги редовите';
+  @override
+  String get commandUpperCase => 'Претвори во големи букви';
+  @override
+  String get commandLowerCase => 'Претвори во мали букви';
+  @override
+  String get commandTitleCase => 'Претвори во големи почетни букви';
+  @override
+  String get commandSortLinesAscending => 'Подреди ги редовите растечки';
+  @override
+  String get commandSortLinesDescending => 'Подреди ги редовите опаѓачки';
+  @override
   String get toolMindMapSubtitle =>
       'Ја заменува листата на курсорот со ментална мапа';
 

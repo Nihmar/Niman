@@ -3216,6 +3216,20 @@ final class JapaneseStrings extends Strings {
   @override
   String get commandSelectLine => '行を選択';
   @override
+  String get commandToggleComment => 'コメントを切り替え';
+  @override
+  String get commandJoinLines => '行を結合';
+  @override
+  String get commandUpperCase => '大文字に変換';
+  @override
+  String get commandLowerCase => '小文字に変換';
+  @override
+  String get commandTitleCase => 'タイトルケースに変換';
+  @override
+  String get commandSortLinesAscending => '行を昇順に並べ替え';
+  @override
+  String get commandSortLinesDescending => '行を降順に並べ替え';
+  @override
   String get toolMindMapSubtitle => 'カーソル位置のリストをマインドマップに置き換えます';
 
   @override

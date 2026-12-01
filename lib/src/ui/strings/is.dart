@@ -3516,6 +3516,20 @@ final class IcelandicStrings extends Strings {
   @override
   String get commandSelectLine => 'Velja línu';
   @override
+  String get commandToggleComment => 'Víxla athugasemd';
+  @override
+  String get commandJoinLines => 'Sameina línur';
+  @override
+  String get commandUpperCase => 'Breyta í há stafi';
+  @override
+  String get commandLowerCase => 'Breyta í lágstafi';
+  @override
+  String get commandTitleCase => 'Breyta í titilritun';
+  @override
+  String get commandSortLinesAscending => 'Raða línum í hækkandi röð';
+  @override
+  String get commandSortLinesDescending => 'Raða línum í lækkandi röð';
+  @override
   String get toolMindMapSubtitle =>
       'Skiptir listanum við bendilinn út fyrir hugarkort';
 

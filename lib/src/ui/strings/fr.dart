@@ -3632,6 +3632,22 @@ final class FrenchStrings extends Strings {
   @override
   String get commandSelectLine => 'Sélectionner la ligne';
   @override
+  String get commandToggleComment => 'Basculer le commentaire';
+  @override
+  String get commandJoinLines => 'Joindre les lignes';
+  @override
+  String get commandUpperCase => 'Convertir en majuscules';
+  @override
+  String get commandLowerCase => 'Convertir en minuscules';
+  @override
+  String get commandTitleCase => 'Convertir en casse de titre';
+  @override
+  String get commandSortLinesAscending =>
+      'Trier les lignes par ordre croissant';
+  @override
+  String get commandSortLinesDescending =>
+      'Trier les lignes par ordre décroissant';
+  @override
   String get toolMindMapSubtitle =>
       'Remplace la liste au curseur par une carte mentale';
 

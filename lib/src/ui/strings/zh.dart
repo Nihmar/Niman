@@ -3121,6 +3121,20 @@ final class ChineseStrings extends Strings {
   @override
   String get commandSelectLine => '选择行';
   @override
+  String get commandToggleComment => '切换注释';
+  @override
+  String get commandJoinLines => '合并行';
+  @override
+  String get commandUpperCase => '转换为大写';
+  @override
+  String get commandLowerCase => '转换为小写';
+  @override
+  String get commandTitleCase => '转换为标题大小写';
+  @override
+  String get commandSortLinesAscending => '升序排序行';
+  @override
+  String get commandSortLinesDescending => '降序排序行';
+  @override
   String get toolMindMapSubtitle => '将光标处的列表替换为思维导图';
 
   @override

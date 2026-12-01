@@ -3564,6 +3564,20 @@ final class DutchStrings extends Strings {
   @override
   String get commandSelectLine => 'Regel selecteren';
   @override
+  String get commandToggleComment => 'Commentaar in-/uitschakelen';
+  @override
+  String get commandJoinLines => 'Regels samenvoegen';
+  @override
+  String get commandUpperCase => 'Omzetten naar hoofdletters';
+  @override
+  String get commandLowerCase => 'Omzetten naar kleine letters';
+  @override
+  String get commandTitleCase => 'Omzetten naar titelnotatie';
+  @override
+  String get commandSortLinesAscending => 'Regels oplopend sorteren';
+  @override
+  String get commandSortLinesDescending => 'Regels aflopend sorteren';
+  @override
   String get toolMindMapSubtitle =>
       'Vervangt de lijst bij de cursor door een mindmap';
 

@@ -3542,6 +3542,20 @@ final class SerbianStrings extends Strings {
   @override
   String get commandSelectLine => 'Изабери ред';
   @override
+  String get commandToggleComment => 'Укључи/искључи коментар';
+  @override
+  String get commandJoinLines => 'Споји редове';
+  @override
+  String get commandUpperCase => 'Претвори у велика слова';
+  @override
+  String get commandLowerCase => 'Претвори у мала слова';
+  @override
+  String get commandTitleCase => 'Претвори у велика почетна слова';
+  @override
+  String get commandSortLinesAscending => 'Сортирај редове узлазно';
+  @override
+  String get commandSortLinesDescending => 'Сортирај редове силазно';
+  @override
   String get toolMindMapSubtitle => 'Замењује листу на курзору мапом ума';
 
   @override

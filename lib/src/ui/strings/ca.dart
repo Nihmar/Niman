@@ -3579,6 +3579,22 @@ final class CatalanStrings extends Strings {
   @override
   String get commandSelectLine => 'Selecciona la línia';
   @override
+  String get commandToggleComment => 'Alterna el comentari';
+  @override
+  String get commandJoinLines => 'Uneix les línies';
+  @override
+  String get commandUpperCase => 'Transforma en majúscules';
+  @override
+  String get commandLowerCase => 'Transforma en minúscules';
+  @override
+  String get commandTitleCase => 'Transforma en format de títol';
+  @override
+  String get commandSortLinesAscending =>
+      'Ordena les línies de manera ascendent';
+  @override
+  String get commandSortLinesDescending =>
+      'Ordena les línies de manera descendent';
+  @override
   String get toolMindMapSubtitle =>
       'Reemplaça la llista del cursor per un mapa mental';
 

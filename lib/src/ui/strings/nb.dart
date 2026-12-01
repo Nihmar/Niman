@@ -3505,6 +3505,20 @@ final class NorwegianStrings extends Strings {
   @override
   String get commandSelectLine => 'Merk linje';
   @override
+  String get commandToggleComment => 'Veksle kommentar';
+  @override
+  String get commandJoinLines => 'Slå sammen linjer';
+  @override
+  String get commandUpperCase => 'Konverter til store bokstaver';
+  @override
+  String get commandLowerCase => 'Konverter til små bokstaver';
+  @override
+  String get commandTitleCase => 'Konverter til tittelformat';
+  @override
+  String get commandSortLinesAscending => 'Sorter linjer stigende';
+  @override
+  String get commandSortLinesDescending => 'Sorter linjer synkende';
+  @override
   String get toolMindMapSubtitle =>
       'Erstatter listen ved markøren med et tankekart';
 

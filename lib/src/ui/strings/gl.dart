@@ -3542,6 +3542,20 @@ final class GalicianStrings extends Strings {
   @override
   String get commandSelectLine => 'Seleccionar a liña';
   @override
+  String get commandToggleComment => 'Alternar comentario';
+  @override
+  String get commandJoinLines => 'Unir liñas';
+  @override
+  String get commandUpperCase => 'Transformar en maiúsculas';
+  @override
+  String get commandLowerCase => 'Transformar en minúsculas';
+  @override
+  String get commandTitleCase => 'Transformar en formato de título';
+  @override
+  String get commandSortLinesAscending => 'Ordenar liñas de forma ascendente';
+  @override
+  String get commandSortLinesDescending => 'Ordenar liñas de forma descendente';
+  @override
   String get toolMindMapSubtitle =>
       'Substitúe a lista no cursor por un mapa mental';
 

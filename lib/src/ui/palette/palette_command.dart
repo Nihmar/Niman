@@ -81,6 +81,13 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.insertLineBelow ||
   AppCommand.insertLineAbove ||
   AppCommand.selectLine ||
+  AppCommand.toggleComment ||
+  AppCommand.joinLines ||
+  AppCommand.changeToUpperCase ||
+  AppCommand.changeToLowerCase ||
+  AppCommand.changeToTitleCase ||
+  AppCommand.sortLinesAscending ||
+  AppCommand.sortLinesDescending ||
   AppCommand.markdownCheatsheet => PaletteGroup.editor,
   AppCommand.toggleSidebar ||
   AppCommand.toggleDock ||

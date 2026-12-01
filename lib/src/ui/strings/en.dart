@@ -3472,6 +3472,20 @@ final class EnglishStrings extends Strings {
   @override
   String get commandSelectLine => 'Select line';
   @override
+  String get commandToggleComment => 'Toggle comment';
+  @override
+  String get commandJoinLines => 'Join lines';
+  @override
+  String get commandUpperCase => 'Transform to upper case';
+  @override
+  String get commandLowerCase => 'Transform to lower case';
+  @override
+  String get commandTitleCase => 'Transform to title case';
+  @override
+  String get commandSortLinesAscending => 'Sort lines ascending';
+  @override
+  String get commandSortLinesDescending => 'Sort lines descending';
+  @override
   String get toolMindMapSubtitle =>
       'Replace the list at the cursor with a mind map';
 

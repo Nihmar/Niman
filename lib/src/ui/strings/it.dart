@@ -3548,6 +3548,20 @@ final class ItalianStrings extends Strings {
   @override
   String get commandSelectLine => 'Seleziona riga';
   @override
+  String get commandToggleComment => 'Attiva/disattiva commento';
+  @override
+  String get commandJoinLines => 'Unisci righe';
+  @override
+  String get commandUpperCase => 'Trasforma in maiuscolo';
+  @override
+  String get commandLowerCase => 'Trasforma in minuscolo';
+  @override
+  String get commandTitleCase => 'Trasforma in iniziali maiuscole';
+  @override
+  String get commandSortLinesAscending => 'Ordina righe in modo crescente';
+  @override
+  String get commandSortLinesDescending => 'Ordina righe in modo decrescente';
+  @override
   String get toolMindMapSubtitle =>
       'Sostituisce con una mappa mentale l’elenco in cui si trova il cursore';
 

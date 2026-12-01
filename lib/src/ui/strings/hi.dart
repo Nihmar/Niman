@@ -3472,6 +3472,20 @@ final class HindiStrings extends Strings {
   @override
   String get commandSelectLine => 'पंक्ति चुनें';
   @override
+  String get commandToggleComment => 'टिप्पणी टॉगल करें';
+  @override
+  String get commandJoinLines => 'पंक्तियाँ जोड़ें';
+  @override
+  String get commandUpperCase => 'अपरकेस में बदलें';
+  @override
+  String get commandLowerCase => 'लोअरकेस में बदलें';
+  @override
+  String get commandTitleCase => 'टाइटल केस में बदलें';
+  @override
+  String get commandSortLinesAscending => 'पंक्तियों को आरोही क्रम में लगाएँ';
+  @override
+  String get commandSortLinesDescending => 'पंक्तियों को अवरोही क्रम में लगाएँ';
+  @override
   String get toolMindMapSubtitle => 'कर्सर पर सूची को माइंड मैप से बदलता है';
 
   @override

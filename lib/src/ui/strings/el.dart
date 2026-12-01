@@ -3640,6 +3640,21 @@ final class GreekStrings extends Strings {
   @override
   String get commandSelectLine => 'Επιλογή γραμμής';
   @override
+  String get commandToggleComment => 'Εναλλαγή σχολίου';
+  @override
+  String get commandJoinLines => 'Συγχώνευση γραμμών';
+  @override
+  String get commandUpperCase => 'Μετατροπή σε κεφαλαία';
+  @override
+  String get commandLowerCase => 'Μετατροπή σε πεζά';
+  @override
+  String get commandTitleCase => 'Μετατροπή σε κεφαλαίο αρχικό γράμμα';
+  @override
+  String get commandSortLinesAscending => 'Ταξινόμηση γραμμών σε αύξουσα σειρά';
+  @override
+  String get commandSortLinesDescending =>
+      'Ταξινόμηση γραμμών σε φθίνουσα σειρά';
+  @override
   String get toolMindMapSubtitle =>
       'Αντικαθιστά τη λίστα στον δείκτη με νοητικό χάρτη';
 

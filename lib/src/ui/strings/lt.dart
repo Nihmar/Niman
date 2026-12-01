@@ -3560,6 +3560,20 @@ final class LithuanianStrings extends Strings {
   @override
   String get commandSelectLine => 'Pasirinkti eilutę';
   @override
+  String get commandToggleComment => 'Perjungti komentarą';
+  @override
+  String get commandJoinLines => 'Sujungti eilutes';
+  @override
+  String get commandUpperCase => 'Konvertuoti į didžiąsias raides';
+  @override
+  String get commandLowerCase => 'Konvertuoti į mažąsias raides';
+  @override
+  String get commandTitleCase => 'Konvertuoti į antraštės raides';
+  @override
+  String get commandSortLinesAscending => 'Rikiuoti eilutes didėjimo tvarka';
+  @override
+  String get commandSortLinesDescending => 'Rikiuoti eilutes mažėjimo tvarka';
+  @override
   String get toolMindMapSubtitle =>
       'Pakeičia sąrašą prie žymeklio minčių žemėlapiu';
 

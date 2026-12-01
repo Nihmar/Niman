@@ -3498,6 +3498,20 @@ final class DanishStrings extends Strings {
   @override
   String get commandSelectLine => 'Markér linje';
   @override
+  String get commandToggleComment => 'Skift kommentar';
+  @override
+  String get commandJoinLines => 'Saml linjer';
+  @override
+  String get commandUpperCase => 'Konvertér til store bogstaver';
+  @override
+  String get commandLowerCase => 'Konvertér til små bogstaver';
+  @override
+  String get commandTitleCase => 'Konvertér til titelformat';
+  @override
+  String get commandSortLinesAscending => 'Sortér linjer stigende';
+  @override
+  String get commandSortLinesDescending => 'Sortér linjer faldende';
+  @override
   String get toolMindMapSubtitle =>
       'Erstatter listen ved markøren med et mindmap';
 

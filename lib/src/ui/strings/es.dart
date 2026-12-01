@@ -3571,6 +3571,21 @@ final class SpanishStrings extends Strings {
   @override
   String get commandSelectLine => 'Seleccionar línea';
   @override
+  String get commandToggleComment => 'Alternar comentario';
+  @override
+  String get commandJoinLines => 'Unir líneas';
+  @override
+  String get commandUpperCase => 'Transformar en mayúsculas';
+  @override
+  String get commandLowerCase => 'Transformar en minúsculas';
+  @override
+  String get commandTitleCase => 'Transformar en tipo título';
+  @override
+  String get commandSortLinesAscending => 'Ordenar líneas de forma ascendente';
+  @override
+  String get commandSortLinesDescending =>
+      'Ordenar líneas de forma descendente';
+  @override
   String get toolMindMapSubtitle =>
       'Reemplaza la lista del cursor por un mapa mental';
 

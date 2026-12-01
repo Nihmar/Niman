@@ -3547,6 +3547,20 @@ final class AlbanianStrings extends Strings {
   @override
   String get commandSelectLine => 'Zgjidh rreshtin';
   @override
+  String get commandToggleComment => 'Ndërro komentin';
+  @override
+  String get commandJoinLines => 'Bashko rreshtat';
+  @override
+  String get commandUpperCase => 'Shndërro në shkronja të mëdha';
+  @override
+  String get commandLowerCase => 'Shndërro në shkronja të vogla';
+  @override
+  String get commandTitleCase => 'Shndërro në shkronja titulli';
+  @override
+  String get commandSortLinesAscending => 'Rendit rreshtat në rritje';
+  @override
+  String get commandSortLinesDescending => 'Rendit rreshtat në zbritje';
+  @override
   String get toolMindMapSubtitle =>
       'Zëvendëson listën te kursori me një hartë mendore';
 

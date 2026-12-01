@@ -3541,6 +3541,21 @@ final class PortugueseStrings extends Strings {
   @override
   String get commandSelectLine => 'Selecionar linha';
   @override
+  String get commandToggleComment => 'Alternar comentário';
+  @override
+  String get commandJoinLines => 'Juntar linhas';
+  @override
+  String get commandUpperCase => 'Transformar em maiúsculas';
+  @override
+  String get commandLowerCase => 'Transformar em minúsculas';
+  @override
+  String get commandTitleCase => 'Transformar em formato de título';
+  @override
+  String get commandSortLinesAscending => 'Ordenar linhas por ordem crescente';
+  @override
+  String get commandSortLinesDescending =>
+      'Ordenar linhas por ordem decrescente';
+  @override
   String get toolMindMapSubtitle =>
       'Substitui a lista no cursor por um mapa mental';
 

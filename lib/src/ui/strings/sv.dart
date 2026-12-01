@@ -3531,6 +3531,20 @@ final class SwedishStrings extends Strings {
   @override
   String get commandSelectLine => 'Markera rad';
   @override
+  String get commandToggleComment => 'Växla kommentar';
+  @override
+  String get commandJoinLines => 'Sammanfoga rader';
+  @override
+  String get commandUpperCase => 'Konvertera till versaler';
+  @override
+  String get commandLowerCase => 'Konvertera till gemener';
+  @override
+  String get commandTitleCase => 'Konvertera till titelformat';
+  @override
+  String get commandSortLinesAscending => 'Sortera rader stigande';
+  @override
+  String get commandSortLinesDescending => 'Sortera rader fallande';
+  @override
   String get toolMindMapSubtitle =>
       'Ersätter listan vid markören med en tankekarta';
 

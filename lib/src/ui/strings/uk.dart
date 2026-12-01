@@ -3561,6 +3561,20 @@ final class UkrainianStrings extends Strings {
   @override
   String get commandSelectLine => 'Виділити рядок';
   @override
+  String get commandToggleComment => 'Перемкнути коментар';
+  @override
+  String get commandJoinLines => 'Об’єднати рядки';
+  @override
+  String get commandUpperCase => 'Перетворити на великі літери';
+  @override
+  String get commandLowerCase => 'Перетворити на малі літери';
+  @override
+  String get commandTitleCase => 'Перетворити на великі початкові літери';
+  @override
+  String get commandSortLinesAscending => 'Сортувати рядки за зростанням';
+  @override
+  String get commandSortLinesDescending => 'Сортувати рядки за спаданням';
+  @override
   String get toolMindMapSubtitle =>
       'Замінює список під курсором на карту думок';
 

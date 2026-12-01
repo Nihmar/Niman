@@ -3560,6 +3560,20 @@ final class BelarusianStrings extends Strings {
   @override
   String get commandSelectLine => 'Вылучыць радок';
   @override
+  String get commandToggleComment => 'Пераключыць каментарый';
+  @override
+  String get commandJoinLines => 'Аб’яднаць радкі';
+  @override
+  String get commandUpperCase => 'Пераўтварыць у вялікія літары';
+  @override
+  String get commandLowerCase => 'Пераўтварыць у малыя літары';
+  @override
+  String get commandTitleCase => 'Пераўтварыць у вялікія першыя літары';
+  @override
+  String get commandSortLinesAscending => 'Сартаваць радкі па ўзрастанні';
+  @override
+  String get commandSortLinesDescending => 'Сартаваць радкі па змяншэнні';
+  @override
   String get toolMindMapSubtitle => 'Замяняе спіс пад курсорам на карту думак';
 
   @override

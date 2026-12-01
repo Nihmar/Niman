@@ -1386,6 +1386,35 @@ field means by it; the palette and the menus run the commands whatever has the
 focus. The commands are the source editor's, in Source and Live mode; the
 WYSIWYG editor has none.
 
+### Line transforms
+
+Four more commands work on the selection or the lines it touches. Like the line
+commands they are one undo step, in the command palette (**Editor**), changeable
+in Settings → Keyboard shortcuts, and the source editor's only; the last three
+ship with no key, as in VS Code.
+
+- **Toggle comment** (`Ctrl/⌘+/`) wraps the selection — or, with a caret, the
+  line, from its first character to its last — in `<!-- … -->`, the comment
+  every Markdown renderer hides (Obsidian's `%%` is not Markdown). With the
+  caret or the selection inside a comment, or on a line that is one, it takes
+  the markers off instead, with the space either side and the lines the markers
+  stood alone on; a comment of several lines comes off whole. Comments do not
+  nest, so text that holds a `-->` is left as it is. On an empty line it opens
+  an empty comment with the caret inside.
+- **Join lines** (`Ctrl/⌘+J`) joins the selected lines — or the caret's line and
+  the next — with one space. What opens each line after the first is left out:
+  its quote marks, its list marker and its task box; a line with nothing after
+  them adds nothing. The caret goes to the join.
+- **Transform to upper case, lower case, title case** change the selection, or
+  the word at the caret, which stays where it was. A word is what the caret
+  moves by (letters, digits and underscores, an accent staying with its
+  letter), and in a title an apostrophe between two letters belongs to it:
+  `don't` is `Don't`.
+- **Sort lines ascending, descending** sorts the selected lines the way a
+  table's column is sorted: numbers as numbers, the rest without regard to
+  case, equal lines in the order they had. The last line of a note that does
+  not end with a line break is still the last one afterwards.
+
 ### Move to tasks
 
 Turns the checkbox items under the cursor or the selection into tasks of the

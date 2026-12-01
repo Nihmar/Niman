@@ -1,10 +1,14 @@
 import 'package:niman/src/editor/touched_lines.dart';
+import 'package:niman/src/markdown/edit/case_edit.dart';
+import 'package:niman/src/markdown/edit/comment_edit.dart';
+import 'package:niman/src/markdown/edit/join_edit.dart';
 import 'package:niman/src/markdown/edit/line_command.dart';
 import 'package:niman/src/markdown/edit/line_delete_edit.dart';
 import 'package:niman/src/markdown/edit/line_edit.dart';
 import 'package:niman/src/markdown/edit/line_insert_edit.dart';
 import 'package:niman/src/markdown/edit/line_move_edit.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/markdown/edit/sort_edit.dart';
 import 'package:niman/src/markdown/render/source_folds.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 
@@ -91,6 +95,20 @@ final class SourceLineCommands {
       case LineCommand.select:
         final next = selectLineSelection(buffer, selection);
         if (next != null) _select(next);
+      case LineCommand.toggleComment:
+        _apply(toggleCommentEdit(buffer, selection));
+      case LineCommand.join:
+        _apply(joinLinesEdit(buffer, selection));
+      case LineCommand.upperCase:
+        _apply(caseEdit(buffer, selection, CaseChange.upper));
+      case LineCommand.lowerCase:
+        _apply(caseEdit(buffer, selection, CaseChange.lower));
+      case LineCommand.titleCase:
+        _apply(caseEdit(buffer, selection, CaseChange.title));
+      case LineCommand.sortAscending:
+        _apply(sortLinesEdit(buffer, selection, descending: false));
+      case LineCommand.sortDescending:
+        _apply(sortLinesEdit(buffer, selection, descending: true));
     }
   }
 

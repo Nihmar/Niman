@@ -158,6 +158,29 @@ enum AppCommand {
   /// Select the lines, line breaks included (#1391).
   selectLine,
 
+  /// Wrap the selection, or the caret's line, in an HTML comment, or take
+  /// the comment off (#1392).
+  toggleComment,
+
+  /// Join the lines the selection touches with one space (#1392).
+  joinLines,
+
+  /// Capitals for the selection or the word at the caret (#1392).
+  changeToUpperCase,
+
+  /// Small letters for the selection or the word at the caret (#1392).
+  changeToLowerCase,
+
+  /// A capital to every word of the selection or the word at the caret
+  /// (#1392).
+  changeToTitleCase,
+
+  /// Sort the lines the selection touches A to Z (#1392).
+  sortLinesAscending,
+
+  /// Sort the lines the selection touches Z to A (#1392).
+  sortLinesDescending,
+
   /// Write the note on screen out as a file (#24).
   exportNote,
 
@@ -440,6 +463,16 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
     AppCommand.selectLine,
     SingleActivator(LogicalKeyboardKey.keyL, control: true),
   ),
+  // VS Code's comment and join keys (#1392); the case and the sorts ship
+  // with none, as there.
+  AppShortcut(
+    AppCommand.toggleComment,
+    SingleActivator(LogicalKeyboardKey.slash, control: true),
+  ),
+  AppShortcut(
+    AppCommand.joinLines,
+    SingleActivator(LogicalKeyboardKey.keyJ, control: true),
+  ),
   // F11, the key that means fullscreen elsewhere: the issue's
   // Ctrl+Shift+Z is redo in both editors.
   // F11 shows the desktop on a Mac; ⌃⌘F is its full screen.
@@ -607,6 +640,13 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.insertLineBelow => AppStrings.commandInsertLineBelow,
   AppCommand.insertLineAbove => AppStrings.commandInsertLineAbove,
   AppCommand.selectLine => AppStrings.commandSelectLine,
+  AppCommand.toggleComment => AppStrings.commandToggleComment,
+  AppCommand.joinLines => AppStrings.commandJoinLines,
+  AppCommand.changeToUpperCase => AppStrings.commandUpperCase,
+  AppCommand.changeToLowerCase => AppStrings.commandLowerCase,
+  AppCommand.changeToTitleCase => AppStrings.commandTitleCase,
+  AppCommand.sortLinesAscending => AppStrings.commandSortLinesAscending,
+  AppCommand.sortLinesDescending => AppStrings.commandSortLinesDescending,
   AppCommand.exportNote => AppStrings.exportTitle,
   AppCommand.recognizeText => AppStrings.ocrRecognizeAction,
   AppCommand.exportLibrary => AppStrings.exportLibraryTitle,
@@ -755,6 +795,12 @@ const Map<AppCommand, List<SingleActivator>> _alsoShipped = {
   ],
   AppCommand.zoomOut: [
     SingleActivator(LogicalKeyboardKey.numpadSubtract, control: true),
+  ],
+  // The slash is Shift+7 on an Italian or a German keyboard, and the
+  // numpad has its own (#1392).
+  AppCommand.toggleComment: [
+    SingleActivator(LogicalKeyboardKey.slash, control: true, shift: true),
+    SingleActivator(LogicalKeyboardKey.numpadDivide, control: true),
   ],
   AppCommand.insertLineBelow: [
     SingleActivator(LogicalKeyboardKey.numpadEnter, control: true),

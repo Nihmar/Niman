@@ -3542,6 +3542,20 @@ final class SlovenianStrings extends Strings {
   @override
   String get commandSelectLine => 'Izberi vrstico';
   @override
+  String get commandToggleComment => 'Preklopi komentar';
+  @override
+  String get commandJoinLines => 'Združi vrstice';
+  @override
+  String get commandUpperCase => 'Pretvori v velike črke';
+  @override
+  String get commandLowerCase => 'Pretvori v male črke';
+  @override
+  String get commandTitleCase => 'Pretvori v velike začetnice';
+  @override
+  String get commandSortLinesAscending => 'Razvrsti vrstice naraščajoče';
+  @override
+  String get commandSortLinesDescending => 'Razvrsti vrstice padajoče';
+  @override
   String get toolMindMapSubtitle =>
       'Zamenja seznam pri kazalki z miselnim vzorcem';
 

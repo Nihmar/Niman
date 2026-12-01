@@ -677,6 +677,13 @@ final class AppStrings {
   static String get commandInsertLineBelow => _s.commandInsertLineBelow;
   static String get commandInsertLineAbove => _s.commandInsertLineAbove;
   static String get commandSelectLine => _s.commandSelectLine;
+  static String get commandToggleComment => _s.commandToggleComment;
+  static String get commandJoinLines => _s.commandJoinLines;
+  static String get commandUpperCase => _s.commandUpperCase;
+  static String get commandLowerCase => _s.commandLowerCase;
+  static String get commandTitleCase => _s.commandTitleCase;
+  static String get commandSortLinesAscending => _s.commandSortLinesAscending;
+  static String get commandSortLinesDescending => _s.commandSortLinesDescending;
   static String get tallySourceLabel => _s.tallySourceLabel;
   static String get tallyCutLabel => _s.tallyCutLabel;
   static String get tallyCutDash => _s.tallyCutDash;

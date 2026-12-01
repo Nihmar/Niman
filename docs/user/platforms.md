@@ -329,7 +329,7 @@ list at the end says what else it still lacks.
   in the languages the Mac has; the per-library personal dictionary
   applies on top.
 - **Line keys in the editor** (move, copy, delete, open and select lines,
-  see [editing](editing.md#line-commands)) cannot be `⌥↑` and `⌥↓`, which go to
+  comment and join, see [editing](editing.md#line-commands)) cannot be `⌥↑` and `⌥↓`, which go to
   the line's ends there: move is `⌃⌥↑` / `⌃⌥↓` and copy `⇧⌃⌥↑` / `⇧⌃⌥↓`; a
   menu item shows no key for them, the note takes it first.
 - **Text keys in the editor** are the Mac's: `⌥` for a word, `⌘` for the
@@ -671,9 +671,11 @@ ones used lately. The pin on a command's row pins and unpins it, and
 like the shortcuts, and a pinned command still shows only where it can
 run.
 
-**Line commands** (move, copy, delete, open and select lines) are keys and
-palette entries on every platform, and the palette is the way to them on a
-phone or a tablet without a keyboard (see [editing](editing.md#line-commands)).
+**Line commands** (move, copy, delete, open and select lines) and the line
+transforms (comment, join, case, sort) are keys and palette entries on every
+platform, and the palette is the way to them on a phone or a tablet without a
+keyboard (see [editing](editing.md#line-commands) and
+[line transforms](editing.md#line-transforms)).
 
 **Keyboard shortcuts** can be changed wherever there is a keyboard: on
 Linux, Windows and macOS, and on Android, iPadOS and iOS with a hardware

@@ -33,10 +33,47 @@ bool _same(SingleActivator a, SingleActivator b) => KeyMap.sameKeys(a, b);
 void main() {
   tearDown(() => debugDefaultTargetPlatformOverride = null);
 
-  test('every line command has a name, a key and a place in the palette', () {
+  /// The commands that ship with no key, as VS Code's do not.
+  const unbound = {
+    AppCommand.changeToUpperCase,
+    AppCommand.changeToLowerCase,
+    AppCommand.changeToTitleCase,
+    AppCommand.sortLinesAscending,
+    AppCommand.sortLinesDescending,
+  };
+
+  /// The line commands that ship with a key.
+  final bound = [
+    for (final command in lineCommandOf.keys)
+      if (!unbound.contains(command)) command,
+  ];
+
+  test('every line command has a name, and a key unless it ships without', () {
     for (final command in lineCommandOf.keys) {
       expect(appCommandLabel(command), isNotEmpty, reason: command.name);
-      expect(KeyMap.defaultOf(command), isNotNull, reason: command.name);
+      expect(
+        KeyMap.defaultOf(command),
+        unbound.contains(command) ? isNull : isNotNull,
+        reason: command.name,
+      );
+    }
+  });
+
+  test('the comment key answers on every layout that types a slash', () {
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    final bindings = appShortcutBindings({AppCommand.toggleComment: () {}});
+    for (final keys in const [
+      SingleActivator(LogicalKeyboardKey.slash, control: true),
+      SingleActivator(LogicalKeyboardKey.slash, control: true, shift: true),
+      SingleActivator(LogicalKeyboardKey.numpadDivide, control: true),
+    ]) {
+      expect(
+        bindings.keys.whereType<SingleActivator>().any(
+          (bound) => _same(bound, keys),
+        ),
+        isTrue,
+        reason: '$keys',
+      );
     }
   });
 
@@ -91,6 +128,14 @@ void main() {
       AppCommand.selectLine,
       const SingleActivator(LogicalKeyboardKey.keyL, control: true),
     );
+    expectKeys(
+      AppCommand.toggleComment,
+      const SingleActivator(LogicalKeyboardKey.slash, control: true),
+    );
+    expectKeys(
+      AppCommand.joinLines,
+      const SingleActivator(LogicalKeyboardKey.keyJ, control: true),
+    );
   });
 
   test('on a Mac move and duplicate take Control too, the rest Command', () {
@@ -105,6 +150,8 @@ void main() {
     expect(keys(AppCommand.insertLineBelow), startsWith('⌘'));
     expect(keys(AppCommand.insertLineAbove), startsWith('⇧⌘'));
     expect(keys(AppCommand.selectLine), '⌘L');
+    expect(keys(AppCommand.toggleComment), '⌘/');
+    expect(keys(AppCommand.joinLines), '⌘J');
   });
 
   for (final platform in [TargetPlatform.windows, TargetPlatform.macOS]) {
@@ -117,7 +164,7 @@ void main() {
       final editor = [
         for (final keys in editorShortcutDefaults.values) hostKeys(keys),
       ];
-      for (final command in lineCommandOf.keys) {
+      for (final command in bound) {
         final keys = KeyMap.defaultOf(command)!;
         expect(
           surface.any((other) => _same(other, keys)),

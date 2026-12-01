@@ -3537,6 +3537,21 @@ final class BulgarianStrings extends Strings {
   @override
   String get commandSelectLine => 'Избери реда';
   @override
+  String get commandToggleComment => 'Превключване на коментар';
+  @override
+  String get commandJoinLines => 'Обединяване на редове';
+  @override
+  String get commandUpperCase => 'Преобразуване в главни букви';
+  @override
+  String get commandLowerCase => 'Преобразуване в малки букви';
+  @override
+  String get commandTitleCase => 'Преобразуване в заглавни начални букви';
+  @override
+  String get commandSortLinesAscending =>
+      'Сортиране на редове във възходящ ред';
+  @override
+  String get commandSortLinesDescending => 'Сортиране на редове в низходящ ред';
+  @override
   String get toolMindMapSubtitle =>
       'Заменя списъка при курсора с интелектуална карта';
 

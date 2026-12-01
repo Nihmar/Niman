@@ -561,6 +561,27 @@ abstract base class Strings {
 
   /// The palette's Select line.
   String get commandSelectLine;
+
+  /// The palette's Toggle comment (#1392).
+  String get commandToggleComment;
+
+  /// The palette's Join lines.
+  String get commandJoinLines;
+
+  /// The palette's Transform to upper case.
+  String get commandUpperCase;
+
+  /// The palette's Transform to lower case.
+  String get commandLowerCase;
+
+  /// The palette's Transform to title case.
+  String get commandTitleCase;
+
+  /// The palette's Sort lines ascending.
+  String get commandSortLinesAscending;
+
+  /// The palette's Sort lines descending.
+  String get commandSortLinesDescending;
   String get tallySourceLabel;
   String get tallyCutLabel;
   String get tallyCutDash;

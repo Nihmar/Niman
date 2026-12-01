@@ -3512,6 +3512,20 @@ final class LatvianStrings extends Strings {
   @override
   String get commandSelectLine => 'Atlasīt rindu';
   @override
+  String get commandToggleComment => 'Pārslēgt komentāru';
+  @override
+  String get commandJoinLines => 'Apvienot rindas';
+  @override
+  String get commandUpperCase => 'Pārveidot par lielajiem burtiem';
+  @override
+  String get commandLowerCase => 'Pārveidot par mazajiem burtiem';
+  @override
+  String get commandTitleCase => 'Pārveidot uz virsraksta burtiem';
+  @override
+  String get commandSortLinesAscending => 'Kārtot rindas augošā secībā';
+  @override
+  String get commandSortLinesDescending => 'Kārtot rindas dilstošā secībā';
+  @override
   String get toolMindMapSubtitle =>
       'Aizstāj sarakstu pie kursora ar prāta karti';
 

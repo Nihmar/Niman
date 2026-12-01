@@ -3603,6 +3603,20 @@ final class GermanStrings extends Strings {
   @override
   String get commandSelectLine => 'Zeile auswählen';
   @override
+  String get commandToggleComment => 'Kommentar umschalten';
+  @override
+  String get commandJoinLines => 'Zeilen verbinden';
+  @override
+  String get commandUpperCase => 'In Großbuchstaben umwandeln';
+  @override
+  String get commandLowerCase => 'In Kleinbuchstaben umwandeln';
+  @override
+  String get commandTitleCase => 'In Titelschreibweise umwandeln';
+  @override
+  String get commandSortLinesAscending => 'Zeilen aufsteigend sortieren';
+  @override
+  String get commandSortLinesDescending => 'Zeilen absteigend sortieren';
+  @override
   String get toolMindMapSubtitle =>
       'Ersetzt die Liste am Cursor durch eine Mindmap';
 

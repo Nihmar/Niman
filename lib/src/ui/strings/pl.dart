@@ -3574,6 +3574,20 @@ final class PolishStrings extends Strings {
   @override
   String get commandSelectLine => 'Zaznacz wiersz';
   @override
+  String get commandToggleComment => 'Przełącz komentarz';
+  @override
+  String get commandJoinLines => 'Połącz wiersze';
+  @override
+  String get commandUpperCase => 'Zamień na wielkie litery';
+  @override
+  String get commandLowerCase => 'Zamień na małe litery';
+  @override
+  String get commandTitleCase => 'Zamień na wielkie litery w wyrazach';
+  @override
+  String get commandSortLinesAscending => 'Sortuj wiersze rosnąco';
+  @override
+  String get commandSortLinesDescending => 'Sortuj wiersze malejąco';
+  @override
   String get toolMindMapSubtitle => 'Zastępuje listę pod kursorem mapą myśli';
 
   @override

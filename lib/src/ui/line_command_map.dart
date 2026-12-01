@@ -17,6 +17,13 @@ const Map<AppCommand, LineCommand> lineCommandOf = {
   AppCommand.insertLineBelow: LineCommand.insertBelow,
   AppCommand.insertLineAbove: LineCommand.insertAbove,
   AppCommand.selectLine: LineCommand.select,
+  AppCommand.toggleComment: LineCommand.toggleComment,
+  AppCommand.joinLines: LineCommand.join,
+  AppCommand.changeToUpperCase: LineCommand.upperCase,
+  AppCommand.changeToLowerCase: LineCommand.lowerCase,
+  AppCommand.changeToTitleCase: LineCommand.titleCase,
+  AppCommand.sortLinesAscending: LineCommand.sortAscending,
+  AppCommand.sortLinesDescending: LineCommand.sortDescending,
 };
 
 /// Whether a text field has the keyboard: the note's editor is no text field

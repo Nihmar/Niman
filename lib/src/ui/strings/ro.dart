@@ -3582,6 +3582,21 @@ final class RomanianStrings extends Strings {
   @override
   String get commandSelectLine => 'Selectează linia';
   @override
+  String get commandToggleComment => 'Comută comentariul';
+  @override
+  String get commandJoinLines => 'Îmbină liniile';
+  @override
+  String get commandUpperCase => 'Transformă în majuscule';
+  @override
+  String get commandLowerCase => 'Transformă în minuscule';
+  @override
+  String get commandTitleCase =>
+      'Transformă în majuscule la începutul cuvintelor';
+  @override
+  String get commandSortLinesAscending => 'Sortează liniile crescător';
+  @override
+  String get commandSortLinesDescending => 'Sortează liniile descrescător';
+  @override
   String get toolMindMapSubtitle =>
       'Înlocuiește lista de la cursor cu o hartă mentală';
 

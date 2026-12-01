@@ -3548,6 +3548,20 @@ final class BosnianStrings extends Strings {
   @override
   String get commandSelectLine => 'Odaberi red';
   @override
+  String get commandToggleComment => 'Uključi/isključi komentar';
+  @override
+  String get commandJoinLines => 'Spoji redove';
+  @override
+  String get commandUpperCase => 'Pretvori u velika slova';
+  @override
+  String get commandLowerCase => 'Pretvori u mala slova';
+  @override
+  String get commandTitleCase => 'Pretvori u velika početna slova';
+  @override
+  String get commandSortLinesAscending => 'Sortiraj redove uzlazno';
+  @override
+  String get commandSortLinesDescending => 'Sortiraj redove silazno';
+  @override
   String get toolMindMapSubtitle =>
       'Zamjenjuje listu na kursoru mentalnom mapom';
 

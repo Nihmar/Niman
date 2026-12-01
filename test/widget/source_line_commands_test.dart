@@ -167,6 +167,53 @@ void main() {
     expect(state.isFolded(4), isTrue);
   });
 
+  testWidgets('a comment is one step, and toggles off from inside', (
+    tester,
+  ) async {
+    final (state, buffer, _) = await _pump(tester, text: 'ab\ncd', caret: 1);
+    state.runLineCommand(LineCommand.toggleComment);
+    await tester.pump();
+    expect(buffer.text, '<!-- ab -->\ncd');
+    expect(state.selection, const SelectionModel.at(6));
+    state.runLineCommand(LineCommand.toggleComment);
+    await tester.pump();
+    expect(buffer.text, 'ab\ncd');
+    expect(state.selection, const SelectionModel.at(1));
+    state.undo();
+    await tester.pump();
+    expect(buffer.text, '<!-- ab -->\ncd');
+    state.undo();
+    await tester.pump();
+    expect(buffer.text, 'ab\ncd');
+  });
+
+  testWidgets('join, case and sort are one step each', (tester) async {
+    final (state, buffer, _) = await _pump(
+      tester,
+      text: 'c\nb\na\n\nhello world',
+    );
+    state.select(const SelectionModel(anchor: 0, extent: 5));
+    await tester.pump();
+    state.runLineCommand(LineCommand.sortAscending);
+    await tester.pump();
+    expect(buffer.text, 'a\nb\nc\n\nhello world');
+    state.runLineCommand(LineCommand.join);
+    await tester.pump();
+    expect(buffer.text, 'a b c\n\nhello world');
+    state.undo();
+    await tester.pump();
+    expect(buffer.text, 'a\nb\nc\n\nhello world');
+    state.placeCaret(buffer.offsetOfLine(4) + 2);
+    await tester.pump();
+    state.runLineCommand(LineCommand.titleCase);
+    await tester.pump();
+    expect(buffer.lineAt(4), 'Hello world');
+    expect(state.selection, SelectionModel.at(buffer.offsetOfLine(4) + 2));
+    state.undo();
+    await tester.pump();
+    expect(buffer.lineAt(4), 'hello world');
+  });
+
   testWidgets('in a table in live, the key that opens a line leaves it', (
     tester,
   ) async {

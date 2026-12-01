@@ -90,6 +90,13 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.insertLineBelow ||
   AppCommand.insertLineAbove ||
   AppCommand.selectLine ||
+  AppCommand.toggleComment ||
+  AppCommand.joinLines ||
+  AppCommand.changeToUpperCase ||
+  AppCommand.changeToLowerCase ||
+  AppCommand.changeToTitleCase ||
+  AppCommand.sortLinesAscending ||
+  AppCommand.sortLinesDescending ||
   AppCommand.pasteAsMarkdown ||
   AppCommand.exportNote ||
   AppCommand.newTaskForNote ||

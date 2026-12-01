@@ -3520,6 +3520,20 @@ final class CzechStrings extends Strings {
   @override
   String get commandSelectLine => 'Vybrat řádek';
   @override
+  String get commandToggleComment => 'Přepnout komentář';
+  @override
+  String get commandJoinLines => 'Spojit řádky';
+  @override
+  String get commandUpperCase => 'Převést na velká písmena';
+  @override
+  String get commandLowerCase => 'Převést na malá písmena';
+  @override
+  String get commandTitleCase => 'Převést na velká počáteční písmena';
+  @override
+  String get commandSortLinesAscending => 'Seřadit řádky vzestupně';
+  @override
+  String get commandSortLinesDescending => 'Seřadit řádky sestupně';
+  @override
   String get toolMindMapSubtitle =>
       'Nahradí seznam na kurzoru myšlenkovou mapou';
 

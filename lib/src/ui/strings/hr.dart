@@ -3547,6 +3547,20 @@ final class CroatianStrings extends Strings {
   @override
   String get commandSelectLine => 'Odaberi redak';
   @override
+  String get commandToggleComment => 'Uključi/isključi komentar';
+  @override
+  String get commandJoinLines => 'Spoji retke';
+  @override
+  String get commandUpperCase => 'Pretvori u velika slova';
+  @override
+  String get commandLowerCase => 'Pretvori u mala slova';
+  @override
+  String get commandTitleCase => 'Pretvori u velika početna slova';
+  @override
+  String get commandSortLinesAscending => 'Sortiraj retke uzlazno';
+  @override
+  String get commandSortLinesDescending => 'Sortiraj retke silazno';
+  @override
   String get toolMindMapSubtitle =>
       'Zamjenjuje popis na pokazivaču mentalnom mapom';
 

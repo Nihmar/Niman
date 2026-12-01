@@ -3545,6 +3545,20 @@ final class FinnishStrings extends Strings {
   @override
   String get commandSelectLine => 'Valitse rivi';
   @override
+  String get commandToggleComment => 'Vaihda kommentti';
+  @override
+  String get commandJoinLines => 'Yhdistä rivit';
+  @override
+  String get commandUpperCase => 'Muunna isoiksi kirjaimiksi';
+  @override
+  String get commandLowerCase => 'Muunna pieniksi kirjaimiksi';
+  @override
+  String get commandTitleCase => 'Muunna otsikkomuotoon';
+  @override
+  String get commandSortLinesAscending => 'Lajittele rivit nousevasti';
+  @override
+  String get commandSortLinesDescending => 'Lajittele rivit laskevasti';
+  @override
   String get toolMindMapSubtitle =>
       'Korvaa kohdistimen luettelon miellekartalla';
 

@@ -24,4 +24,26 @@ enum LineCommand {
 
   /// Select the lines, line breaks included; again, one line more.
   select,
+
+  /// Wrap the selection, or the caret's line, in an HTML comment; inside
+  /// one, take it off.
+  toggleComment,
+
+  /// Join the lines with one space.
+  join,
+
+  /// Capitals for the selection, or the word at the caret.
+  upperCase,
+
+  /// Small letters for the selection, or the word at the caret.
+  lowerCase,
+
+  /// A capital to every word, small letters after it.
+  titleCase,
+
+  /// Sort the lines A to Z.
+  sortAscending,
+
+  /// Sort the lines Z to A.
+  sortDescending,
 }

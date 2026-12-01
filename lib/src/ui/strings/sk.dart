@@ -3531,6 +3531,20 @@ final class SlovakStrings extends Strings {
   @override
   String get commandSelectLine => 'Vybrať riadok';
   @override
+  String get commandToggleComment => 'Prepnúť komentár';
+  @override
+  String get commandJoinLines => 'Spojiť riadky';
+  @override
+  String get commandUpperCase => 'Previesť na veľké písmená';
+  @override
+  String get commandLowerCase => 'Previesť na malé písmená';
+  @override
+  String get commandTitleCase => 'Previesť na veľké začiatočné písmená';
+  @override
+  String get commandSortLinesAscending => 'Zoradiť riadky vzostupne';
+  @override
+  String get commandSortLinesDescending => 'Zoradiť riadky zostupne';
+  @override
   String get toolMindMapSubtitle =>
       'Nahradí zoznam na kurzore myšlienkovou mapou';
 
