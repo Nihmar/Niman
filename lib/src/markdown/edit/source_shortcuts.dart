@@ -137,8 +137,8 @@ Map<ShortcutActivator, VoidCallback> _common(
     LogicalKeyboardKey.arrowRight,
     CaretMotion.characterRight,
   ),
-  ..._motion(actions, LogicalKeyboardKey.home, CaretMotion.lineTextStart),
-  ..._motion(actions, LogicalKeyboardKey.end, CaretMotion.lineEnd),
+  ..._motion(actions, LogicalKeyboardKey.home, CaretMotion.rowTextStart),
+  ..._motion(actions, LogicalKeyboardKey.end, CaretMotion.rowEnd),
   const SingleActivator(LogicalKeyboardKey.pageUp): () => actions.page(-1),
   const SingleActivator(LogicalKeyboardKey.pageDown): () => actions.page(1),
   const SingleActivator(LogicalKeyboardKey.pageUp, shift: true): () =>
@@ -220,7 +220,7 @@ Map<ShortcutActivator, VoidCallback> _control(SourceKeyActions actions) =>
           actions.deleteForward(word: true),
     };
 
-/// macOS and iOS: `⌥` moves by a word, `⌘` to the ends of the line (← and →)
+/// macOS and iOS: `⌥` moves by a word, `⌘` to the ends of the row (← and →)
 /// and of the note (↑ and ↓), `⌥↑` and `⌥↓` by a paragraph — a source line —
 /// and `⌘⌫` and `⌘⌦` delete to the line's start and end.
 Map<ShortcutActivator, VoidCallback> _apple(SourceKeyActions actions) =>
@@ -240,13 +240,13 @@ Map<ShortcutActivator, VoidCallback> _apple(SourceKeyActions actions) =>
       ..._motion(
         actions,
         LogicalKeyboardKey.arrowLeft,
-        CaretMotion.lineTextStart,
+        CaretMotion.rowTextStart,
         meta: true,
       ),
       ..._motion(
         actions,
         LogicalKeyboardKey.arrowRight,
-        CaretMotion.lineEnd,
+        CaretMotion.rowEnd,
         meta: true,
       ),
       ..._motion(

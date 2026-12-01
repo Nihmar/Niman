@@ -110,14 +110,19 @@ Moving and selecting in the source editor, on Windows and Linux:
   in the keys, in a double click and in a long press; a character with
   many marks on it (or a long joined emoji sequence) is one step, however
   long
-- `Home` / `End` — start and end of the line, `Shift` to select; `Home` stops
-  first where the text starts, past the indentation and any list marker,
-  task box, quote mark or heading hashes, and a second press goes to the
-  very start of the line; with the caret already before the text (among
-  the hashes, in the indentation) a single press goes to the start of the
-  line, never rightwards; in a code block, a math block, HTML or the
-  frontmatter a `#`, `-` or `>` is text, so only the indentation is skipped
-  — there and for `Ctrl+←` / `Ctrl+→` alike
+- `Home` / `End` — start and end of the row the caret is on, `Shift` to
+  select. A paragraph that wraps is one line drawn over several rows: on its
+  second row `Home` goes to where the row starts and `End` to where it ends,
+  the caret drawn there (at the end of the row, not at the start of the
+  next); pressed again at that edge they go to the line's own start and end.
+  On a line's first row `Home` stops first where the text starts, past the
+  indentation and any list marker, task box, quote mark or heading hashes,
+  and a second press goes to the very start of the line; with the caret
+  already before the text (among the hashes, in the indentation) a single
+  press goes to the start of the line, never rightwards; in a code block, a
+  math block, HTML or the frontmatter a `#`, `-` or `>` is text, so only the
+  indentation is skipped — there and for `Ctrl+←` / `Ctrl+→` alike. A line
+  that does not wrap, and a table's row in live mode, keep the line's ends
 - `Ctrl+Home` / `Ctrl+End` — start and end of the note
 - `Tab` / `Shift+Tab` — indent and outdent the line (a list item nests under
   the item above it and back, see [editing](editing.md); on any other line the
@@ -130,9 +135,9 @@ Mission Control there:
 
 - `⌥←` / `⌥→` — jump a word; `⌥↑` / `⌥↓` — to the start and end of the line;
   with `Shift`, select
-- `⌘←` / `⌘→` — to the start (past the indentation and any list marker, as
-  `Home`) and the end of the line; `⌘↑` / `⌘↓` — to the start and end of the
-  note; with `Shift`, select
+- `⌘←` / `⌘→` — to the start (past the indentation and any list marker) and
+  the end of the row, and then of the line, as `Home` and `End`; `⌘↑` / `⌘↓` —
+  to the start and end of the note; with `Shift`, select
 - `⌥⌫` / `⌥⌦` — delete a word before and after the caret; `⌘⌫` / `⌘⌦` — delete
   to the start and to the end of the line
 

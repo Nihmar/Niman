@@ -203,6 +203,7 @@ final class SourceEditorLayout {
     gap: () => metrics.gap,
     rowHeight: () => metrics.rowHeight,
     verbatimQuotes: editor.verbatimQuotes,
+    upstream: () => caret.upstream,
     apply: editor.applySelection,
   );
 

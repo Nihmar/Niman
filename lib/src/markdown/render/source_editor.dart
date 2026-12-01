@@ -685,13 +685,16 @@ final class SourceEditor extends ChangeNotifier {
   /// moved.
   ///
   /// [reveal] scrolls the caret into view. [suggest] lets the wikilink panel
-  /// follow the caret — or close behind it.
+  /// follow the caret — or close behind it. [upstream] draws a caret at a
+  /// soft wrap at the end of the row before it rather than at the start of
+  /// the row after (End, #1390).
   void applySelection(
     SelectionModel next, {
     bool rebuild = false,
     bool reveal = false,
     bool suggest = true,
     bool endStep = true,
+    bool upstream = false,
   }) {
     final clamped = next.clampTo(buffer.length);
     // A caret the writer moved ends the typing step: what is typed next is
@@ -700,6 +703,7 @@ final class SourceEditor extends ChangeNotifier {
     if (endStep) _history.seal();
     final wasRange = !selection.isCollapsed;
     _ownSelection = clamped;
+    layout.caret.upstreamAt = upstream ? clamped.extent : null;
     if (rebuild || !clamped.isCollapsed || wasRange) this.rebuild();
     layout.caret.spot.value = layout.caret.spotOf(clamped.extent);
     if (suggest) controls.suggest.refresh();

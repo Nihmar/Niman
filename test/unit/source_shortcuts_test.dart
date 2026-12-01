@@ -93,12 +93,12 @@ void main() {
         );
       });
 
-      test('⌘← and ⌘→ go to the ends of the line', () {
+      test('⌘← and ⌘→ go to the ends of the row', () {
         expect(_pressed(platform, LogicalKeyboardKey.arrowLeft, meta: true), [
-          'lineTextStart',
+          'rowTextStart',
         ]);
         expect(_pressed(platform, LogicalKeyboardKey.arrowRight, meta: true), [
-          'lineEnd',
+          'rowEnd',
         ]);
         expect(
           _pressed(
@@ -107,7 +107,7 @@ void main() {
             meta: true,
             shift: true,
           ),
-          ['lineEnd extend'],
+          ['rowEnd extend'],
         );
       });
 
@@ -201,6 +201,19 @@ void main() {
     }
   });
 
+  test('Home and End go to the edges of the row on every platform', () {
+    for (final platform in TargetPlatform.values) {
+      expect(_pressed(platform, LogicalKeyboardKey.home), ['rowTextStart']);
+      expect(_pressed(platform, LogicalKeyboardKey.end), ['rowEnd']);
+      expect(_pressed(platform, LogicalKeyboardKey.home, shift: true), [
+        'rowTextStart extend',
+      ]);
+      expect(_pressed(platform, LogicalKeyboardKey.end, shift: true), [
+        'rowEnd extend',
+      ]);
+    }
+  });
+
   test('without a platform given, the platform the app runs on', () {
     debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
@@ -230,10 +243,10 @@ void main() {
       expect(asked('moveRightAndModifySelection:'), ['characterRight extend']);
       expect(asked('moveWordLeft:'), ['wordLeft']);
       expect(asked('moveWordRightAndModifySelection:'), ['wordRight extend']);
-      expect(asked('moveToBeginningOfLine:'), ['lineTextStart']);
-      expect(asked('moveToLeftEndOfLine:'), ['lineTextStart']);
+      expect(asked('moveToBeginningOfLine:'), ['rowTextStart']);
+      expect(asked('moveToLeftEndOfLine:'), ['rowTextStart']);
       expect(asked('moveToRightEndOfLineAndModifySelection:'), [
-        'lineEnd extend',
+        'rowEnd extend',
       ]);
       expect(asked('moveToEndOfParagraph:'), ['lineEnd']);
       expect(asked('moveToBeginningOfDocument:'), ['documentStart']);

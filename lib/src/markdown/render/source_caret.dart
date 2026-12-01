@@ -88,6 +88,14 @@ final class SourceCaret {
     const CaretSpot(0, 0, 0),
   );
 
+  /// The offset the caret is drawn at the end of the row before, not at the
+  /// start of the one after — the soft wrap there being both — or null: where
+  /// End put it (#1390). It holds only while the selection ends there.
+  int? upstreamAt;
+
+  /// Whether the caret is drawn at the end of the row before its offset.
+  bool get upstream => upstreamAt != null && upstreamAt == _selection().extent;
+
   /// How many times the caret was measured.
   int get measures => _measures;
   int _measures = 0;
@@ -153,6 +161,7 @@ final class SourceCaret {
     final length = paragraph.text.toPlainText().length;
     final position = TextPosition(
       offset: (local - piece.start).clamp(0, length),
+      affinity: upstream ? TextAffinity.upstream : TextAffinity.downstream,
     );
     rect.value = sourceCaretRectIn(paragraph, position, length, _width());
     _measured();

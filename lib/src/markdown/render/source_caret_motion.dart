@@ -9,6 +9,7 @@ import 'package:niman/src/markdown/render/live_hosts.dart';
 import 'package:niman/src/markdown/render/live_run.dart';
 import 'package:niman/src/markdown/render/live_tables.dart';
 import 'package:niman/src/markdown/render/source_folds.dart';
+import 'package:niman/src/markdown/render/source_row_edges.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 
 /// Where the source view's caret goes when the keys move it: by a logical
@@ -41,6 +42,7 @@ final class SourceCaretMotion {
     required this._gap,
     required this._rowHeight,
     required this._verbatimQuotes,
+    required this._upstream,
     required this._apply,
   });
 
@@ -103,15 +105,50 @@ final class SourceCaretMotion {
   /// syntax of its own (#579).
   final int? Function(int line) _verbatimQuotes;
 
-  /// Makes a selection the view's — scrolled into view with `reveal`.
-  final void Function(SelectionModel next, {required bool reveal}) _apply;
+  /// Whether the caret is drawn at the end of the row before its offset.
+  final bool Function() _upstream;
+
+  /// Makes a selection the view's — scrolled into view with `reveal`, and
+  /// drawn at the end of the row before it with `upstream` (#1390).
+  final void Function(
+    SelectionModel next, {
+    required bool reveal,
+    bool upstream,
+  })
+  _apply;
+
+  /// The edges of the visual row, for Home and End.
+  late final SourceRowEdges _rows = SourceRowEdges(
+    buffer: _buffer,
+    paragraphAt: _paragraphAt,
+    unwrapped: (line) => _live() && _blockOf(line)?.kind == BlockKind.table,
+    upstream: _upstream,
+  );
 
   int get _lineCount => _buffer().lineCount;
 
   /// Moves the caret by [pressed], the logical motions the key table calls.
   void moveBy(CaretMotion pressed, {bool extend = false}) {
     final selection = _selection();
-    final motion = _visually(pressed, selection);
+    final visual = _visually(pressed, selection);
+    // Home and End go to the edge of the drawn row; at that edge, or where
+    // the layout cannot say, they are the line's (#1390).
+    final row = _rows.edge(visual, selection.extent);
+    if (row != null) {
+      _apply(
+        extend
+            ? SelectionModel(anchor: selection.anchor, extent: row.offset)
+            : SelectionModel.at(row.offset),
+        reveal: true,
+        upstream: row.upstream,
+      );
+      return;
+    }
+    final motion = switch (visual) {
+      CaretMotion.rowTextStart => CaretMotion.lineTextStart,
+      CaretMotion.rowEnd => CaretMotion.lineEnd,
+      _ => visual,
+    };
     // A range left by an arrow goes to its edge, which is where it stops.
     final collapsed = collapseTarget(selection, motion, extend: extend);
     if (collapsed != null) {
@@ -130,8 +167,10 @@ final class SourceCaretMotion {
       CaretMotion.characterLeft || CaretMotion.wordLeft => -1,
       CaretMotion.characterRight || CaretMotion.wordRight => 1,
       // Home goes to the row's first cell, End to its last one.
-      CaretMotion.lineStart || CaretMotion.lineTextStart => 1,
-      CaretMotion.lineEnd => -1,
+      CaretMotion.lineStart ||
+      CaretMotion.lineTextStart ||
+      CaretMotion.rowTextStart => 1,
+      CaretMotion.lineEnd || CaretMotion.rowEnd => -1,
       CaretMotion.documentStart => 1,
       CaretMotion.documentEnd => -1,
     };

@@ -69,12 +69,11 @@ const Map<String, CaretMotion> _motions = <String, CaretMotion>{
   'moveWordBackward:': CaretMotion.wordLeft,
   'moveWordRight:': CaretMotion.wordRight,
   'moveWordForward:': CaretMotion.wordRight,
-  // The line is the source line: a paragraph is one, and the soft-wrapped
-  // row the platform means by `LeftEndOfLine` is the line's whole.
-  'moveToBeginningOfLine:': CaretMotion.lineTextStart,
-  'moveToLeftEndOfLine:': CaretMotion.lineTextStart,
-  'moveToEndOfLine:': CaretMotion.lineEnd,
-  'moveToRightEndOfLine:': CaretMotion.lineEnd,
+  // The platform's line is the drawn row; its paragraph is the source line.
+  'moveToBeginningOfLine:': CaretMotion.rowTextStart,
+  'moveToLeftEndOfLine:': CaretMotion.rowTextStart,
+  'moveToEndOfLine:': CaretMotion.rowEnd,
+  'moveToRightEndOfLine:': CaretMotion.rowEnd,
   'moveToBeginningOfParagraph:': CaretMotion.lineStart,
   'moveParagraphBackward:': CaretMotion.lineStart,
   'moveToEndOfParagraph:': CaretMotion.lineEnd,

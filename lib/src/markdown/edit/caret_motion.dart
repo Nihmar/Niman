@@ -46,6 +46,15 @@ enum CaretMotion {
   /// from there, the start of the line (#545).
   lineTextStart,
 
+  /// The start of the visual row the caret is drawn on — the row of a
+  /// wrapped line — or, pressed again there, what [lineTextStart] is
+  /// (#1390). Without a layout to ask, [lineTextStart] itself.
+  rowTextStart,
+
+  /// The end of the visual row the caret is drawn on or, pressed again
+  /// there, the end of its line (#1390). Without a layout to ask, [lineEnd].
+  rowEnd,
+
   /// The start of the note.
   documentStart,
 
@@ -172,8 +181,9 @@ SelectionModel moveCaret(
     CaretMotion.wordLeft => _wordLeft(buffer, from, body),
     CaretMotion.wordRight => _wordRight(buffer, from, body),
     CaretMotion.lineStart => buffer.offsetOfLine(buffer.lineOf(from)),
-    CaretMotion.lineTextStart => _textStart(buffer, from, body),
-    CaretMotion.lineEnd => _lineEnd(buffer, from),
+    CaretMotion.lineTextStart ||
+    CaretMotion.rowTextStart => _textStart(buffer, from, body),
+    CaretMotion.lineEnd || CaretMotion.rowEnd => _lineEnd(buffer, from),
     CaretMotion.documentStart => 0,
     CaretMotion.documentEnd => buffer.length,
   };
