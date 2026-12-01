@@ -110,6 +110,7 @@ final class ShellExportFlow {
     pickExportFolder: pickExportFolder,
     wide: wide,
     reveal: reveal,
+    openRoot: () => controller.root,
   );
 
   /// Whether the Kanban feature is on (#1170): a board is exported as one.

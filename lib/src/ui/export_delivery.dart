@@ -38,19 +38,27 @@ final class TreeExportTarget {
 
 /// Where an export landed: `place` says it, `path` is its absolute path when
 /// `place` is not it, and `folder` is the library-relative folder it is in
-/// when it is in the library.
-typedef ExportLanding = ({String place, String? path, String? folder});
+/// when it is in the library, whose absolute root is `root`.
+typedef ExportLanding = ({
+  String place,
+  String? path,
+  String? folder,
+  String? root,
+});
 
 /// Writes what an export made and says where it went.
 final class ExportDelivery {
   /// Saves through [saveExportFile] and [pickExportFolder]; [wide] says
   /// whether the window is wide, as the banner's close button needs, and
-  /// [reveal] shows a folder of the library in the tree.
+  /// [reveal] shows a folder of the library in the tree — when [openRoot],
+  /// the root of the library open now, is still the one the file was
+  /// written into.
   const new({
     required this.saveExportFile,
     required this.pickExportFolder,
     required this.wide,
     required this.reveal,
+    required this.openRoot,
   });
 
   /// Saves one exported file where the user picks.
@@ -64,6 +72,9 @@ final class ExportDelivery {
 
   /// Shows a folder of the library in the tree, by library-relative path.
   final void Function(String folder) reveal;
+
+  /// The root of the library open now, or null when there is none.
+  final String? Function() openRoot;
 
   /// Writes the note [built] where [destination] says: outside the app
   /// ([saveNote]) or into the library's folder under [root] — a name no file
@@ -115,6 +126,7 @@ final class ExportDelivery {
         place: folder.isEmpty ? name : '$folder/$name',
         path: p.join(dir.path, name),
         folder: folder,
+        root: root,
       ),
       picture: !built.selectable,
       engineFailure: built.engineFailure,
@@ -174,7 +186,9 @@ final class ExportDelivery {
     required String root,
   }) async {
     final folder = target.folder;
-    if (folder == null) return (place: target.path, path: null, folder: null);
+    if (folder == null) {
+      return (place: target.path, path: null, folder: null, root: null);
+    }
     final directory = folder.isEmpty ? root : p.join(root, folder);
     try {
       final name = await uniqueFileName(
@@ -187,6 +201,7 @@ final class ExportDelivery {
         place: folder.isEmpty ? name : '$folder/$name',
         path: p.join(directory, name),
         folder: folder,
+        root: root,
       );
     } on Object {
       await _discard(target.path);
@@ -241,7 +256,9 @@ final class ExportDelivery {
   }
 
   /// Says where an export [landing] is, showing its folder in the tree when
-  /// it is in the library; [picture] and [engineFailure] as [showDone].
+  /// it is in the library — and that library is still the one open: a long
+  /// export outlives a switch of library, and its folder is not in this
+  /// tree. [picture] and [engineFailure] as [showDone].
   void showLanded(
     BuildContext context,
     ExportLanding landing, {
@@ -249,7 +266,7 @@ final class ExportDelivery {
     String? engineFailure,
   }) {
     final folder = landing.folder;
-    if (folder != null) reveal(folder);
+    if (folder != null && landing.root == openRoot()) reveal(folder);
     showDone(
       context,
       landing.place,
