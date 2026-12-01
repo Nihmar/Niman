@@ -17,8 +17,8 @@ import 'package:niman/src/import/html/html_file.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/convert_progress_dialog.dart';
 import 'package:niman/src/ui/convert_words.dart';
-import 'package:niman/src/ui/folder_picker.dart';
 import 'package:niman/src/ui/html_convert_dialog.dart';
+import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -109,18 +109,12 @@ final class HtmlConvertFlow {
       name: name,
       parent: parent,
       preview: preview,
-      pickFolder: (current) async {
-        final folders = await session.tree.folders();
-        if (!context.mounted) return null;
-        return await showFolderPicker(
-          context,
-          title: AppStrings.convertInto,
-          folders: folders,
-          ops: ops,
-          current: current,
-          allowRoot: true,
-        );
-      },
+      pickFolder: (current) => pickLibraryFolder(
+        context,
+        session,
+        current: current,
+        title: AppStrings.convertInto,
+      ),
     );
     if (choice == null || !context.mounted) return;
     final attachments = await ops.attachmentsFolder;

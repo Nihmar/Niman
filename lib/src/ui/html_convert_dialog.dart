@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/import/book/book_plan.dart';
 import 'package:niman/src/import/html/html_conversion.dart';
 import 'package:niman/src/ui/convert_words.dart';
+import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -178,16 +179,11 @@ final class _HtmlConvertDialogState extends State<HtmlConvertDialog> {
                 Expanded(child: Text(AppStrings.htmlConvertReading)),
               ],
             ),
-          ListTile(
+          LibraryFolderTile(
             key: const Key('html-convert-folder'),
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.folder_outlined),
-            title: Text(AppStrings.convertInto),
-            subtitle: Text(_parent.isEmpty ? AppStrings.libraryRoot : _parent),
-            trailing: widget.pickFolder == null
-                ? null
-                : const Icon(Icons.chevron_right),
-            onTap: widget.pickFolder == null ? null : _pick,
+            title: AppStrings.convertInto,
+            folder: _parent,
+            onPick: widget.pickFolder == null ? null : _pick,
           ),
         ],
       ),
