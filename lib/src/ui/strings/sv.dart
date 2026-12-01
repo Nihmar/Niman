@@ -3495,6 +3495,12 @@ final class SwedishStrings extends Strings {
   String get commandInsertDiagram => 'Infoga diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Utöka markeringen';
+
+  @override
+  String get commandShrinkSelection => 'Krymp markeringen';
+
+  @override
   String get commandInsertColumns => 'Infoga kolumner';
 
   @override

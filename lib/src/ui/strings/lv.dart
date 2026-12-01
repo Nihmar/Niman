@@ -3476,6 +3476,12 @@ final class LatvianStrings extends Strings {
   String get commandInsertDiagram => 'Ievietot diagrammu (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Izvērst atlasi';
+
+  @override
+  String get commandShrinkSelection => 'Sašaurināt atlasi';
+
+  @override
   String get commandInsertColumns => 'Ievietot kolonnas';
 
   @override

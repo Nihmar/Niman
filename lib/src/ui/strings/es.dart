@@ -3535,6 +3535,12 @@ final class SpanishStrings extends Strings {
   String get commandInsertDiagram => 'Insertar diagrama (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Ampliar selección';
+
+  @override
+  String get commandShrinkSelection => 'Reducir selección';
+
+  @override
   String get commandInsertColumns => 'Insertar columnas';
 
   @override

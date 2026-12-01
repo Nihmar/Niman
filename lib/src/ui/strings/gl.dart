@@ -3506,6 +3506,12 @@ final class GalicianStrings extends Strings {
   String get commandInsertDiagram => 'Inserir diagrama (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Ampliar a selección';
+
+  @override
+  String get commandShrinkSelection => 'Reducir a selección';
+
+  @override
   String get commandInsertColumns => 'Inserir columnas';
 
   @override

@@ -3180,6 +3180,12 @@ final class JapaneseStrings extends Strings {
   String get commandInsertDiagram => '図を挿入（Mermaid）';
 
   @override
+  String get commandExpandSelection => '選択範囲を拡大';
+
+  @override
+  String get commandShrinkSelection => '選択範囲を縮小';
+
+  @override
   String get commandInsertColumns => '段組みを挿入';
 
   @override

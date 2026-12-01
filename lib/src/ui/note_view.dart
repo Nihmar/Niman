@@ -309,6 +309,12 @@ final class _NoteViewState extends State<NoteView>
       _parts.commands.insertSnippetAtCaret(markdown);
 
   @override
+  void expandSelection() => _parts.commands.expandSelection();
+
+  @override
+  void shrinkSelection() => _parts.commands.shrinkSelection();
+
+  @override
   void insertColumns() => _parts.commands.insertColumnsAtCaret();
 
   @override

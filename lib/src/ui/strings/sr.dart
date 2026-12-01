@@ -3506,6 +3506,12 @@ final class SerbianStrings extends Strings {
   String get commandInsertDiagram => 'Убаци дијаграм (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Прошири избор';
+
+  @override
+  String get commandShrinkSelection => 'Сузи избор';
+
+  @override
   String get commandInsertColumns => 'Убаци колоне';
 
   @override

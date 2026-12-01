@@ -3511,6 +3511,12 @@ final class CroatianStrings extends Strings {
   String get commandInsertDiagram => 'Umetni dijagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Proširi odabir';
+
+  @override
+  String get commandShrinkSelection => 'Suzi odabir';
+
+  @override
   String get commandInsertColumns => 'Umetni stupce';
 
   @override

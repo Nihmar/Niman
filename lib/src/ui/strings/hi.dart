@@ -3436,6 +3436,12 @@ final class HindiStrings extends Strings {
   String get commandInsertDiagram => 'आरेख डालें (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'चयन विस्तृत करें';
+
+  @override
+  String get commandShrinkSelection => 'चयन संकुचित करें';
+
+  @override
   String get commandInsertColumns => 'स्तंभ डालें';
 
   @override

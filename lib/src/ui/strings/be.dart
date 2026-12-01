@@ -3524,6 +3524,12 @@ final class BelarusianStrings extends Strings {
   String get commandInsertDiagram => 'Уставіць дыяграму (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Пашырыць вылучэнне';
+
+  @override
+  String get commandShrinkSelection => 'Звузіць вылучэнне';
+
+  @override
   String get commandInsertColumns => 'Уставіць слупкі';
 
   @override

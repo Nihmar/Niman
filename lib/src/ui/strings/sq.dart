@@ -3511,6 +3511,12 @@ final class AlbanianStrings extends Strings {
   String get commandInsertDiagram => 'Fut diagramë (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Zgjero përzgjedhjen';
+
+  @override
+  String get commandShrinkSelection => 'Ngushto përzgjedhjen';
+
+  @override
   String get commandInsertColumns => 'Fut kolona';
 
   @override

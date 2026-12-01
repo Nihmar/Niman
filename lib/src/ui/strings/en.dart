@@ -3436,6 +3436,12 @@ final class EnglishStrings extends Strings {
   String get commandInsertDiagram => 'Insert diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Expand selection';
+
+  @override
+  String get commandShrinkSelection => 'Shrink selection';
+
+  @override
   String get commandInsertColumns => 'Insert columns';
 
   @override

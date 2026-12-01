@@ -3462,6 +3462,12 @@ final class DanishStrings extends Strings {
   String get commandInsertDiagram => 'Indsæt diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Udvid markering';
+
+  @override
+  String get commandShrinkSelection => 'Formindsk markering';
+
+  @override
   String get commandInsertColumns => 'Indsæt kolonner';
 
   @override

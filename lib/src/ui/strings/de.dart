@@ -3567,6 +3567,12 @@ final class GermanStrings extends Strings {
   String get commandInsertDiagram => 'Diagramm einfügen (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Auswahl erweitern';
+
+  @override
+  String get commandShrinkSelection => 'Auswahl verkleinern';
+
+  @override
   String get commandInsertColumns => 'Spalten einfügen';
 
   @override

@@ -105,6 +105,13 @@ enum AppCommand {
   /// Tidy the note's Markdown (#227).
   formatNote,
 
+  /// Select one step more of the note at the caret: the word, what it is
+  /// in, up to the note (#1398).
+  expandSelection,
+
+  /// Take back the last Expand selection (#1398).
+  shrinkSelection,
+
   /// Insert a Mermaid diagram fence at the caret (#530).
   insertDiagram,
 
@@ -388,6 +395,28 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
     AppCommand.zoomReset,
     SingleActivator(LogicalKeyboardKey.digit0, control: true),
   ),
+  // VS Code's smart select. On a Mac ⌥⇧← and ⌥⇧→ select by words, so the
+  // keys there carry ⌃⌘ too (#1398).
+  AppShortcut(
+    AppCommand.expandSelection,
+    SingleActivator(LogicalKeyboardKey.arrowRight, shift: true, alt: true),
+    apple: SingleActivator(
+      LogicalKeyboardKey.arrowRight,
+      control: true,
+      shift: true,
+      meta: true,
+    ),
+  ),
+  AppShortcut(
+    AppCommand.shrinkSelection,
+    SingleActivator(LogicalKeyboardKey.arrowLeft, shift: true, alt: true),
+    apple: SingleActivator(
+      LogicalKeyboardKey.arrowLeft,
+      control: true,
+      shift: true,
+      meta: true,
+    ),
+  ),
   AppShortcut(
     AppCommand.openPalette,
     SingleActivator(LogicalKeyboardKey.keyP, control: true, shift: true),
@@ -480,6 +509,8 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.zoomOut => AppStrings.zoomOut,
   AppCommand.zoomReset => AppStrings.zoomReset,
   AppCommand.formatNote => AppStrings.formatNoteTitle,
+  AppCommand.expandSelection => AppStrings.commandExpandSelection,
+  AppCommand.shrinkSelection => AppStrings.commandShrinkSelection,
   AppCommand.insertDiagram => AppStrings.commandInsertDiagram,
   AppCommand.insertMindMap => AppStrings.commandInsertMindMap,
   AppCommand.insertColumns => AppStrings.commandInsertColumns,

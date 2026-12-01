@@ -519,6 +519,13 @@ abstract base class Strings {
   String get fullScreen;
   String get commandInsertDiagram;
 
+  /// The palette's Expand selection (#1398): one step more of the note
+  /// selected.
+  String get commandExpandSelection;
+
+  /// The palette's Shrink selection (#1398): the last Expand taken back.
+  String get commandShrinkSelection;
+
   /// The palette's Insert columns (#729).
   String get commandInsertColumns;
 

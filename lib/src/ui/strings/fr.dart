@@ -3595,6 +3595,12 @@ final class FrenchStrings extends Strings {
   String get commandInsertDiagram => 'Insérer un diagramme (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Étendre la sélection';
+
+  @override
+  String get commandShrinkSelection => 'Réduire la sélection';
+
+  @override
   String get commandInsertColumns => 'Insérer des colonnes';
 
   @override

@@ -3521,6 +3521,12 @@ final class BasqueStrings extends Strings {
   String get commandInsertDiagram => 'Txertatu diagrama (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Zabaldu hautapena';
+
+  @override
+  String get commandShrinkSelection => 'Murriztu hautapena';
+
+  @override
   String get commandInsertColumns => 'Txertatu zutabeak';
 
   @override

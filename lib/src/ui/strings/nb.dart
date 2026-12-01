@@ -3469,6 +3469,12 @@ final class NorwegianStrings extends Strings {
   String get commandInsertDiagram => 'Sett inn diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Utvid markering';
+
+  @override
+  String get commandShrinkSelection => 'Krymp markering';
+
+  @override
   String get commandInsertColumns => 'Sett inn kolonner';
 
   @override

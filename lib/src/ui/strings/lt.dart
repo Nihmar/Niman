@@ -3523,6 +3523,12 @@ final class LithuanianStrings extends Strings {
   String get commandInsertDiagram => 'Įterpti diagramą (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Išplėsti pasirinkimą';
+
+  @override
+  String get commandShrinkSelection => 'Susiaurinti pasirinkimą';
+
+  @override
   String get commandInsertColumns => 'Įterpti stulpelius';
 
   @override

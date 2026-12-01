@@ -335,6 +335,8 @@ final class ShellCommands {
       AppCommand.zoomOut: () => unawaited(noteActions.zoom(-1)),
       AppCommand.zoomReset: () => unawaited(noteActions.zoom(0)),
       AppCommand.formatNote: () => unawaited(noteActions.format()),
+      AppCommand.expandSelection: () => shown.handle?.expandSelection(),
+      AppCommand.shrinkSelection: () => shown.handle?.shrinkSelection(),
       AppCommand.insertDiagram: () =>
           shown.handle?.insertAtCaret(mermaidDiagramTemplate),
       AppCommand.insertMindMap: () =>

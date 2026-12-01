@@ -354,6 +354,50 @@ the other, and entering or leaving Zen leaves typewriter mode as it
 was. In Zen the status row is hidden, so the key and the palette are
 the way to it.
 
+### Expand and shrink the selection
+
+*Expand selection* (`Shift+Alt+→`; `⌃⇧⌘→` on a Mac) selects one step more
+of the note around the caret or the selection, and *Shrink selection*
+(`Shift+Alt+←`; `⌃⇧⌘←`) takes the last step back. Each press goes to the
+smallest of these that holds what is selected and is more than it:
+
+1. the word;
+2. the text of an emphasis, a link or a code span, then the whole
+   construct, markers included (inside `**bold *it* more**`: `it`,
+   `*it*`, `bold *it* more`, `**bold *it* more**`);
+3. in a table, the cell;
+4. the sentence;
+5. the line's text, past its list marker, quote mark or heading hashes, and
+   the whole line;
+6. the block: a paragraph, a list item, a quote, a table; in a fenced code
+   block, the code between the fences, then the block with them;
+7. the list item with its sub-items, the item it is in, up to the whole
+   list; the quote it is in, up to the outermost one;
+8. the heading section the block is in, then the section of the heading
+   above it, and so on up;
+9. the whole note.
+
+A step that selects what is selected already, or less, is skipped, so a
+paragraph of one line goes from the line to the section at once. Shrink
+walks back through the steps Expand took, to the caret or the selection
+it began with; it does nothing once the selection was moved by anything
+else, or the note changed.
+
+A sentence ends at `.`, `!`, `?` or `…` — and at the Chinese and Japanese
+full stops — when a space or the end of the line follows, closing quotes and
+brackets included (`He said "no."`). A stop inside a number (`3.14`) or a
+name (`file.md`) ends nothing. An abbreviation (`e.g. this`) is not told
+from the end of a sentence: it ends one, and the next press goes on to
+the line. A sentence is looked for within its line.
+
+The steps are read from the note's blocks the pane already holds, so a long
+note costs only the line, list, quote or section being measured. Both
+commands are in the command palette (*Expand selection*, *Shrink
+selection*), which is how a phone or tablet without a keyboard reaches them,
+and their keys can be changed under Settings → Keyboard shortcuts. They work
+in the source editor, in `source` and in `live`; the WYSIWYG editor has
+neither.
+
 ### Find and replace
 
 The find bar searches the note a line at a time, without making a copy of

@@ -75,6 +75,8 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.moveNote ||
   AppCommand.deleteNote => const {CommandNeed.openNote},
   AppCommand.formatNote => const {CommandNeed.textNote, CommandNeed.proseNote},
+  AppCommand.expandSelection ||
+  AppCommand.shrinkSelection ||
   AppCommand.insertDiagram ||
   AppCommand.insertMindMap ||
   AppCommand.insertColumns ||

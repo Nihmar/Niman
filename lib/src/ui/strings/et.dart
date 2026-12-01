@@ -3433,6 +3433,12 @@ final class EstonianStrings extends Strings {
   String get commandInsertDiagram => 'Lisa diagramm (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Laienda valikut';
+
+  @override
+  String get commandShrinkSelection => 'Ahenda valikut';
+
+  @override
   String get commandInsertColumns => 'Lisa veerud';
 
   @override

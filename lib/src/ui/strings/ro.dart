@@ -3546,6 +3546,12 @@ final class RomanianStrings extends Strings {
   String get commandInsertDiagram => 'Inserează diagramă (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Extinde selecția';
+
+  @override
+  String get commandShrinkSelection => 'Restrânge selecția';
+
+  @override
   String get commandInsertColumns => 'Inserează coloane';
 
   @override

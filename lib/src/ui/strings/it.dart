@@ -3512,6 +3512,12 @@ final class ItalianStrings extends Strings {
   String get commandInsertDiagram => 'Inserisci diagramma (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Espandi selezione';
+
+  @override
+  String get commandShrinkSelection => 'Riduci selezione';
+
+  @override
   String get commandInsertColumns => 'Inserisci colonne';
 
   @override

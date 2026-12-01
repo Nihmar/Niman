@@ -3085,6 +3085,12 @@ final class ChineseStrings extends Strings {
   String get commandInsertDiagram => '插入图表（Mermaid）';
 
   @override
+  String get commandExpandSelection => '扩大选区';
+
+  @override
+  String get commandShrinkSelection => '缩小选区';
+
+  @override
   String get commandInsertColumns => '插入分栏';
 
   @override

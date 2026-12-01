@@ -3506,6 +3506,12 @@ final class SlovenianStrings extends Strings {
   String get commandInsertDiagram => 'Vstavi diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Razširi izbor';
+
+  @override
+  String get commandShrinkSelection => 'Skrči izbor';
+
+  @override
   String get commandInsertColumns => 'Vstavi stolpce';
 
   @override

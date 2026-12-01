@@ -3483,6 +3483,12 @@ final class CzechStrings extends Strings {
   String get commandInsertDiagram => 'Vložit diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Rozšířit výběr';
+
+  @override
+  String get commandShrinkSelection => 'Zúžit výběr';
+
+  @override
   String get commandInsertColumns => 'Vložit sloupce';
 
   @override

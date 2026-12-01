@@ -3538,6 +3538,12 @@ final class PolishStrings extends Strings {
   String get commandInsertDiagram => 'Wstaw diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Rozszerz zaznaczenie';
+
+  @override
+  String get commandShrinkSelection => 'Zawęź zaznaczenie';
+
+  @override
   String get commandInsertColumns => 'Wstaw kolumny';
 
   @override

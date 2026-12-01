@@ -329,7 +329,11 @@ list at the end says what else it still lacks.
   in the languages the Mac has; the per-library personal dictionary
   applies on top.
 - **Text keys in the editor** are the Mac's: `⌥` for a word, `⌘` for the
-  line's and the note's ends, `⌥⌫` and `⌘⌫` to delete, and the system's own
+  row's (and then the line's) and the note's ends, `⌥↑` and `⌥↓` to the
+  ends of the line where Windows and Linux have `Ctrl+↑` and `Ctrl+↓` for
+  a paragraph, `⌃⇧⌘→` and `⌃⇧⌘←` to expand and shrink the selection (where
+  Windows and Linux have `Shift+Alt+→` and `←`), `⌥⌫` and `⌘⌫` to delete,
+  and the system's own
   text commands (what a key bindings file maps to `moveWordLeft:` and the
   like) do what the same chord does. They are checked by key-binding tests,
   not yet on a Mac with a keyboard in hand (see [shortcuts](shortcuts.md)).

@@ -3525,6 +3525,12 @@ final class UkrainianStrings extends Strings {
   String get commandInsertDiagram => 'Вставити діаграму (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Розширити виділення';
+
+  @override
+  String get commandShrinkSelection => 'Звузити виділення';
+
+  @override
   String get commandInsertColumns => 'Вставити стовпці';
 
   @override

@@ -3542,6 +3542,12 @@ final class CatalanStrings extends Strings {
   String get commandInsertDiagram => 'Insereix diagrama (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Amplia la selecció';
+
+  @override
+  String get commandShrinkSelection => 'Redueix la selecció';
+
+  @override
   String get commandInsertColumns => 'Insereix columnes';
 
   @override

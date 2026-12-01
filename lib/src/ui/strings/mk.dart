@@ -3513,6 +3513,12 @@ final class MacedonianStrings extends Strings {
   String get commandInsertDiagram => 'Вметни дијаграм (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Прошири избор';
+
+  @override
+  String get commandShrinkSelection => 'Намали избор';
+
+  @override
   String get commandInsertColumns => 'Вметни колони';
 
   @override

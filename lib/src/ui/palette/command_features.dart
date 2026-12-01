@@ -60,6 +60,8 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.zoomOut ||
   AppCommand.zoomReset ||
   AppCommand.formatNote ||
+  AppCommand.expandSelection ||
+  AppCommand.shrinkSelection ||
   AppCommand.insertDiagram ||
   AppCommand.insertMindMap ||
   AppCommand.insertColumns ||

@@ -3509,6 +3509,12 @@ final class FinnishStrings extends Strings {
   String get commandInsertDiagram => 'Lisää kaavio (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Laajenna valintaa';
+
+  @override
+  String get commandShrinkSelection => 'Supista valintaa';
+
+  @override
   String get commandInsertColumns => 'Lisää sarakkeet';
 
   @override

@@ -48,6 +48,12 @@ final class _Note implements NoteViewHandle {
   void insertAtCaret(String markdown) {}
 
   @override
+  void expandSelection() {}
+
+  @override
+  void shrinkSelection() {}
+
+  @override
   void insertColumns() {}
 
   @override

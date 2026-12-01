@@ -3500,6 +3500,12 @@ final class BulgarianStrings extends Strings {
   String get commandInsertDiagram => 'Вмъкни диаграма (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Разшири избора';
+
+  @override
+  String get commandShrinkSelection => 'Стесни избора';
+
+  @override
   String get commandInsertColumns => 'Вмъкни колони';
 
   @override

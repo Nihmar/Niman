@@ -3505,6 +3505,12 @@ final class PortugueseStrings extends Strings {
   String get commandInsertDiagram => 'Inserir diagrama (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Expandir seleção';
+
+  @override
+  String get commandShrinkSelection => 'Reduzir seleção';
+
+  @override
   String get commandInsertColumns => 'Inserir colunas';
 
   @override

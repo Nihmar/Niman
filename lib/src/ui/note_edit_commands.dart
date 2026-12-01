@@ -194,6 +194,23 @@ final class NoteEditCommands {
     );
   }
 
+  /// One step more of the note selected, in the source editor (#1398): the
+  /// palette's Expand selection and its key.
+  void expandSelection() {
+    final view = sourceView();
+    if (view == null) return;
+    view.expandSelection();
+    focus();
+  }
+
+  /// The last Expand selection taken back (#1398).
+  void shrinkSelection() {
+    final view = sourceView();
+    if (view == null) return;
+    view.shrinkSelection();
+    focus();
+  }
+
   /// Two columns at the caret, on lines of their own, the first column's
   /// text selected (#729): the toolbar's Columns, the palette's Insert
   /// columns.

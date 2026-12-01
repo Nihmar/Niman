@@ -3480,6 +3480,12 @@ final class IcelandicStrings extends Strings {
   String get commandInsertDiagram => 'Setja inn skýringarmynd (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Víkka val';
+
+  @override
+  String get commandShrinkSelection => 'Þrengja val';
+
+  @override
   String get commandInsertColumns => 'Setja inn dálka';
 
   @override

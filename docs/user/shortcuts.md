@@ -52,6 +52,10 @@ The Mac's menu bar holds the same commands, each with its key:
 - While studying: `Space` shows the answer, then grades Good; `1`–`4`
   grade Again, Hard, Good, Easy; `Ctrl/⌘+Z` takes the last grade back;
   `Esc` ends the session (see [flashcards](flashcards.md#studying))
+- `Shift+Alt+→` / `Shift+Alt+←` — expand / shrink the selection: the word,
+  what it is in, the sentence, the line, the block, the section, the note
+  (`⌃⇧⌘→` / `⌃⇧⌘←` on a Mac, where `⌥⇧→` selects by word; see
+  [editing](editing.md#expand-and-shrink-the-selection))
 - `Ctrl/⌘+Shift+T` — typewriter mode on or off: the line being written
   stays in the middle (see [editing](editing.md#typewriter-mode))
 - `Ctrl/⌘+=` / `Ctrl/⌘+-` — zoom the note's text in and out, `Ctrl/⌘+0`

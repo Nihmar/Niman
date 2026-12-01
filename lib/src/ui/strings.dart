@@ -661,6 +661,8 @@ final class AppStrings {
   static String get diagramTitle => _s.diagramTitle;
   static String get fullScreen => _s.fullScreen;
   static String get commandInsertDiagram => _s.commandInsertDiagram;
+  static String get commandExpandSelection => _s.commandExpandSelection;
+  static String get commandShrinkSelection => _s.commandShrinkSelection;
   static String get commandInsertColumns => _s.commandInsertColumns;
   static String get commandInsertEisenhower => _s.commandInsertEisenhower;
   static String get eisenhowerMatrix => _s.eisenhowerMatrix;

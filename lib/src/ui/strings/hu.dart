@@ -3496,6 +3496,12 @@ final class HungarianStrings extends Strings {
   String get commandInsertDiagram => 'Diagram beszúrása (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Kijelölés bővítése';
+
+  @override
+  String get commandShrinkSelection => 'Kijelölés szűkítése';
+
+  @override
   String get commandInsertColumns => 'Hasábok beszúrása';
 
   @override

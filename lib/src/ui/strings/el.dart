@@ -3604,6 +3604,12 @@ final class GreekStrings extends Strings {
   String get commandInsertDiagram => 'Εισαγωγή διαγράμματος (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Επέκταση επιλογής';
+
+  @override
+  String get commandShrinkSelection => 'Συρρίκνωση επιλογής';
+
+  @override
   String get commandInsertColumns => 'Εισαγωγή στηλών';
 
   @override

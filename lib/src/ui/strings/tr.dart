@@ -3440,6 +3440,12 @@ final class TurkishStrings extends Strings {
   String get commandInsertDiagram => 'Diyagram ekle (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Seçimi genişlet';
+
+  @override
+  String get commandShrinkSelection => 'Seçimi daralt';
+
+  @override
   String get commandInsertColumns => 'Sütun ekle';
 
   @override

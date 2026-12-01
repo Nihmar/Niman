@@ -3528,6 +3528,12 @@ final class DutchStrings extends Strings {
   String get commandInsertDiagram => 'Diagram invoegen (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Selectie uitbreiden';
+
+  @override
+  String get commandShrinkSelection => 'Selectie verkleinen';
+
+  @override
   String get commandInsertColumns => 'Kolommen invoegen';
 
   @override

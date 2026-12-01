@@ -3494,6 +3494,12 @@ final class SlovakStrings extends Strings {
   String get commandInsertDiagram => 'Vložiť diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Rozšíriť výber';
+
+  @override
+  String get commandShrinkSelection => 'Zúžiť výber';
+
+  @override
   String get commandInsertColumns => 'Vložiť stĺpce';
 
   @override
