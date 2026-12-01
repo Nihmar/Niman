@@ -395,8 +395,8 @@ note costs only the line, list, quote or section being measured. Both
 commands are in the command palette (*Expand selection*, *Shrink
 selection*), which is how a phone or tablet without a keyboard reaches them,
 and their keys can be changed under Settings → Keyboard shortcuts. They work
-in the source editor, in `source` and in `live`; the WYSIWYG editor has
-neither.
+in both editors, the source editor and the WYSIWYG one (`live`), on every
+platform; a note a kind's own view shows instead of its text takes neither.
 
 ### Find and replace
 

@@ -194,7 +194,7 @@ final class NoteEditCommands {
     );
   }
 
-  /// One step more of the note selected, in the source editor (#1398): the
+  /// One step more of the note selected, in either editor (#1398): the
   /// palette's Expand selection and its key.
   void expandSelection() {
     final view = sourceView();

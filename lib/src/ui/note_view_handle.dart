@@ -94,7 +94,7 @@ abstract interface class NoteViewHandle {
 
   /// Selects one step more of the note at the caret or the selection: the
   /// word, the construct, the sentence, the line, the block, up to the note
-  /// (#1398). Nothing happens where the note is not in the source editor.
+  /// (#1398). Nothing happens where the note's text is not on screen.
   void expandSelection();
 
   /// Takes back the last [expandSelection].
