@@ -2038,6 +2038,11 @@ final class PolishStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Otwórz bibliotekę, aby skonwertować książkę na notatki';
   @override
+  String get addBookToLibrary => 'Dodaj do biblioteki';
+  @override
+  String addBookFailed(String name) =>
+      'Nie udało się dodać $name do biblioteki';
+  @override
   String get convertChapterName => 'Rozdział {n}';
   @override
   String get convertOpening => 'Strony tytułowe';

@@ -2034,6 +2034,11 @@ final class FinnishStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Avaa kirjasto muuntaaksesi kirjan muistiinpanoiksi';
   @override
+  String get addBookToLibrary => 'Lisää kirjastoon';
+  @override
+  String addBookFailed(String name) =>
+      'Tiedostoa $name ei voitu lisätä kirjastoon';
+  @override
   String get convertChapterName => 'Luku {n}';
   @override
   String get convertOpening => 'Alkusivut';

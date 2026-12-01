@@ -2007,6 +2007,10 @@ final class DanishStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Åbn et bibliotek for at konvertere en bog til noter';
   @override
+  String get addBookToLibrary => 'Føj til biblioteket';
+  @override
+  String addBookFailed(String name) => 'Kunne ikke føje $name til biblioteket';
+  @override
   String get convertChapterName => 'Kapitel {n}';
   @override
   String get convertOpening => 'Forsats';

@@ -2036,6 +2036,11 @@ final class RomanianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Deschide o bibliotecă pentru a converti o carte în note';
   @override
+  String get addBookToLibrary => 'Adaugă în bibliotecă';
+  @override
+  String addBookFailed(String name) =>
+      '$name nu a putut fi adăugat în bibliotecă';
+  @override
   String get convertChapterName => 'Capitolul {n}';
   @override
   String get convertOpening => 'Pagini preliminare';

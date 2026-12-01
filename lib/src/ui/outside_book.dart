@@ -14,9 +14,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/reading/outside_books.dart';
+import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/outside_book_screen.dart';
+
+/// Adds a book to the library the app has open: asks where, copies it and
+/// carries the place it was left at ([place], its place on this device).
+/// Answers what is left to do once the outside screen is closed — open the
+/// book where it went — or null when nothing was added: the question
+/// dismissed, or the copy failed and was said.
+typedef AddOutsideBook = Future<VoidCallback?> Function(
+  BuildContext context,
+  OutsideBookRequest book,
+  OutsidePlace? place,
+);
 
 /// A book asked to be read from outside any library.
 final class OutsideBookRequest {
@@ -27,8 +39,16 @@ final class OutsideBookRequest {
   /// the cache): it is deleted when the screen lets the book go. A user's
   /// own file is never. [onConvert], when given, puts a button on the book to
   /// convert it into notes: it runs once the screen is closed, and then the
-  /// file is its to keep or delete.
-  new({required this.path, this.name, this.consume = false, this.onConvert});
+  /// file is its to keep or delete. [onAddToLibrary], when given, puts a
+  /// button on the screen that adds the book to the library: nothing outside
+  /// one has annotations, marks or links to a place.
+  new({
+    required this.path,
+    this.name,
+    this.consume = false,
+    this.onConvert,
+    this.onAddToLibrary,
+  });
 
   /// The book's absolute path.
   final String path;
@@ -41,6 +61,9 @@ final class OutsideBookRequest {
 
   /// Converts the book into notes, with the path to read it from.
   final void Function(String path)? onConvert;
+
+  /// Adds the book to the library; null when there is none to add it to.
+  final AddOutsideBook? onAddToLibrary;
 
   bool _handedOver = false;
 }
@@ -68,7 +91,7 @@ final class OutsideBook extends ChangeNotifier {
   static const AppLogger _log = AppLogger(name: 'outside-book');
 
   OutsideBookRequest? _current;
-  OutsideBookRequest? _converting;
+  VoidCallback? _afterClose;
   bool _showing = false;
 
   /// The book on screen, or null.
@@ -96,19 +119,27 @@ final class OutsideBook extends ChangeNotifier {
     final book = _current;
     if (book == null || book.onConvert == null) return;
     book._handedOver = true;
-    _converting = book;
+    _afterClose = () => book.onConvert?.call(book.path);
   }
 
-  /// The screen is gone: lets go of the book showing. Returns the request
-  /// whose conversion was asked, to run now; null when none was.
-  OutsideBookRequest? release() {
+  /// The reader added the book on screen to the library: [after] runs once
+  /// the screen is closed, to open it there. The file stays what it was —
+  /// the library holds its own copy — so a share's cache copy still goes.
+  void added(VoidCallback after) {
+    if (_current != null) _afterClose = after;
+  }
+
+  /// The screen is gone: lets go of the book showing. Returns what the
+  /// reader asked to be done now that it is — the conversion, or opening the
+  /// book added to the library —, or null when nothing was.
+  VoidCallback? release() {
     final book = _current;
     _current = null;
     _showing = false;
     if (book != null) _letGo(book);
-    final converting = _converting;
-    _converting = null;
-    return converting;
+    final after = _afterClose;
+    _afterClose = null;
+    return after;
   }
 
   /// Deletes [book]'s file when it is a copy this screen was given, and its
@@ -137,15 +168,17 @@ final outsideBookProvider = Provider<OutsideBook>((ref) {
 /// Reads the EPUB at [path] without a library: in the outside screen, pushed
 /// over whatever [context] shows, or in it already when it is up.
 ///
-/// [name], [consume] and [onConvert] are the request's
+/// [name], [consume], [onConvert] and [onAddToLibrary] are the request's
 /// ([OutsideBookRequest]). Completes when the screen is closed, and after
-/// [onConvert] has been called, if the reader asked for it.
+/// what the reader asked for has been done: the conversion called, or the
+/// book added to the library opened.
 Future<void> openOutsideBook(
   BuildContext context,
   String path, {
   String? name,
   bool consume = false,
   void Function(String path)? onConvert,
+  AddOutsideBook? onAddToLibrary,
 }) async {
   final book = ProviderScope.containerOf(context).read(outsideBookProvider);
   final first = book.open(
@@ -154,11 +187,11 @@ Future<void> openOutsideBook(
       name: name,
       consume: consume,
       onConvert: onConvert,
+      onAddToLibrary: onAddToLibrary,
     ),
   );
   if (!first) return;
   await Navigator.of(context)
       .push(MaterialPageRoute<void>(builder: (_) => const OutsideBookScreen()));
-  final converting = book.release();
-  converting?.onConvert?.call(converting.path);
+  book.release()?.call();
 }

@@ -129,6 +129,7 @@ void main() {
     final dialog = find.byKey(const Key('epub-convert-dialog'));
     final reading = find.byKey(const Key('outside-book-bar'));
     final needsLibrary = find.text(AppStrings.epubConvertNeedsLibrary);
+    final addToLibrary = find.byKey(const Key('outside-book-add'));
 
     late Directory dir;
     late LaunchRequests requests;
@@ -215,6 +216,7 @@ void main() {
       expect(pane.outside, isNotNull, reason: 'its place is the device’s');
       expect(pane.positions, isNull);
       expect(book.existsSync(), isTrue);
+      expect(addToLibrary, findsOne, reason: 'a library to add it to');
     });
 
     testWidgets('and there it can be converted into notes: the screen goes '
@@ -261,6 +263,7 @@ void main() {
         isNull,
         reason: 'no library to convert into',
       );
+      expect(addToLibrary, findsNothing, reason: 'none to add it to');
       await tester.tap(
         find.descendant(of: reading, matching: find.byType(BackButton)),
       );

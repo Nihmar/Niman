@@ -2031,6 +2031,11 @@ final class AlbanianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Hapni një bibliotekë për ta shndërruar një libër në shënime';
   @override
+  String get addBookToLibrary => 'Shto në bibliotekë';
+  @override
+  String addBookFailed(String name) =>
+      '$name nuk mund të shtohej në bibliotekë';
+  @override
   String get convertChapterName => 'Kapitulli {n}';
   @override
   String get convertOpening => 'Faqet hyrëse';

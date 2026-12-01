@@ -2053,6 +2053,11 @@ final class CatalanStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Obriu una biblioteca per convertir un llibre en notes';
   @override
+  String get addBookToLibrary => 'Afegeix a la biblioteca';
+  @override
+  String addBookFailed(String name) =>
+      'No s’ha pogut afegir $name a la biblioteca';
+  @override
   String get convertChapterName => 'Capítol {n}';
   @override
   String get convertOpening => 'Pàgines preliminars';

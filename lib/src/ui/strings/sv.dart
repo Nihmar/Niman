@@ -2025,6 +2025,11 @@ final class SwedishStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Öppna ett bibliotek för att konvertera en bok till anteckningar';
   @override
+  String get addBookToLibrary => 'Lägg till i biblioteket';
+  @override
+  String addBookFailed(String name) =>
+      'Det gick inte att lägga till $name i biblioteket';
+  @override
   String get convertChapterName => 'Kapitel {n}';
   @override
   String get convertOpening => 'Försättsblad';

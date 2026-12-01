@@ -2005,6 +2005,11 @@ final class NorwegianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Åpne et bibliotek for å konvertere en bok til notater';
   @override
+  String get addBookToLibrary => 'Legg til i biblioteket';
+  @override
+  String addBookFailed(String name) =>
+      'Kunne ikke legge $name til i biblioteket';
+  @override
   String get convertChapterName => 'Kapittel {n}';
   @override
   String get convertOpening => 'Innledende sider';

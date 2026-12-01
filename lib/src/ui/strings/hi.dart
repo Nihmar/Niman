@@ -1985,6 +1985,11 @@ final class HindiStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'किताब को नोट्स में बदलने के लिए कोई लाइब्रेरी खोलें';
   @override
+  String get addBookToLibrary => 'लाइब्रेरी में जोड़ें';
+  @override
+  String addBookFailed(String name) =>
+      '$name को लाइब्रेरी में नहीं जोड़ा जा सका';
+  @override
   String get convertChapterName => 'अध्याय {n}';
   @override
   String get convertOpening => 'प्रारंभिक पृष्ठ';

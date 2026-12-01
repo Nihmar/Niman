@@ -18,6 +18,7 @@ import 'package:niman/src/ui/intent_features.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/ocr/ocr_notifier.dart';
 import 'package:niman/src/ui/outside_book.dart';
+import 'package:niman/src/ui/outside_book_add.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_features_intro.dart';
 import 'package:niman/src/ui/shell_import_flow.dart';
@@ -175,13 +176,15 @@ final class ShellOutsideRoutes {
   /// A book a launch carried (#281): read. One inside the open library
   /// opens in the library's own pane, as a click on it in the tree does; any
   /// other on a screen of its own, where it can be converted into notes
-  /// (#1318) and is left where it is (it is the user's own file, never a
-  /// share's cache copy to delete). The Features introduction waits for it.
+  /// (#1318) or added to the library, and is left where it is (it is the
+  /// user's own file; a share's cache copy goes with the screen). The
+  /// Features introduction waits for it.
   Future<void> readLaunchedBook(BuildContext context, LaunchedBook book) async {
     featuresIntro.requested();
     if (!context.mounted) return;
     // The library the books are converted into is the open one.
-    final root = imports.epubConvert.session.root;
+    final session = imports.epubConvert.session;
+    final root = session.root;
     if (root != null && p.isWithin(root, book.path)) {
       openNote(relPath(book.path, root));
       return;
@@ -191,6 +194,7 @@ final class ShellOutsideRoutes {
       book.path,
       name: book.name,
       consume: book.consume,
+      onAddToLibrary: OutsideBookAdd.forSession(session, open: openNote).add,
       // The copy of a share is the conversion's to delete from here on.
       onConvert: (path) {
         if (!context.mounted) return;

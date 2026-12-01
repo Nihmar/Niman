@@ -2015,6 +2015,10 @@ final class BelarusianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Адкрыйце бібліятэку, каб пераўтварыць кнігу ў нататкі';
   @override
+  String get addBookToLibrary => 'Дадаць у бібліятэку';
+  @override
+  String addBookFailed(String name) => 'Не ўдалося дадаць $name у бібліятэку';
+  @override
   String get convertChapterName => 'Раздзел {n}';
   @override
   String get convertOpening => 'Пачатковыя старонкі';

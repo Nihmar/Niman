@@ -2010,6 +2010,10 @@ final class LatvianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Atveriet bibliotēku, lai pārvērstu grāmatu piezīmēs';
   @override
+  String get addBookToLibrary => 'Pievienot bibliotēkai';
+  @override
+  String addBookFailed(String name) => 'Neizdevās pievienot $name bibliotēkai';
+  @override
   String get convertChapterName => '{n}. nodaļa';
   @override
   String get convertOpening => 'Ievada lapas';

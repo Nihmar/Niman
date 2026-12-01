@@ -2018,6 +2018,10 @@ final class SerbianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Отворите библиотеку да бисте књигу претворили у белешке';
   @override
+  String get addBookToLibrary => 'Додај у библиотеку';
+  @override
+  String addBookFailed(String name) => '$name није могуће додати у библиотеку';
+  @override
   String get convertChapterName => 'Поглавље {n}';
   @override
   String get convertOpening => 'Уводне странице';

@@ -4,7 +4,8 @@
 /// this device (`OutsideEpubLook`), and it keeps its place there too
 /// (`OutsideBooks`). What goes is everything that needs a library: no links
 /// to a place, no annotations, no marks. It can be read in full screen, and
-/// Back leaves that first.
+/// Back leaves that first. With a library open the screen's bar offers *Add
+/// to library*, which is how a book gets them.
 library;
 
 import 'dart:async';
@@ -20,6 +21,7 @@ import 'package:niman/src/ui/epub_look_sheet.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/outside_book.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/title_bar.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
@@ -49,6 +51,7 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
   String? _key;
   bool _keyKnown = false;
   bool _lookShown = false;
+  bool _adding = false;
 
   @override
   void initState() {
@@ -123,6 +126,47 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
     Navigator.of(context).pop();
   }
 
+  /// Adds the book to the library and leaves the screen, which opens it there
+  /// once it is gone. The screen stays as it was when nothing was added.
+  Future<void> _addToLibrary() async {
+    final request = _book.current;
+    final add = request?.onAddToLibrary;
+    if (request == null || add == null || _adding) return;
+    final key = _key;
+    setState(() => _adding = true);
+    VoidCallback? after;
+    try {
+      after = await add(
+        context,
+        request,
+        key == null ? null : OutsidePlace(_book.places, key),
+      );
+    } finally {
+      if (mounted) setState(() => _adding = false);
+    }
+    if (after == null || !mounted) return;
+    if (_book.current != request) {
+      // Another book was asked for meanwhile: this one is in the library
+      // all the same, and the screen is for the new one.
+      after();
+      return;
+    }
+    _book.added(after);
+    Navigator.of(context).pop();
+  }
+
+  /// The buttons of the screen's bar.
+  List<Widget> _actions(OutsideBookRequest? request) => [
+    if (request?.onAddToLibrary != null)
+      IconButton(
+        key: const Key('outside-book-add'),
+        icon: const Icon(Icons.library_add_outlined),
+        tooltip: AppStrings.addBookToLibrary,
+        // Once the place is known: it is what goes with the book.
+        onPressed: _keyKnown && !_adding ? _addToLibrary : null,
+      ),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final request = _book.current;
@@ -145,7 +189,10 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
       child: Scaffold(
         appBar: _window.customTitleBar
             ? null
-            : AppBar(title: Text(title, key: const Key('outside-book-title'))),
+            : AppBar(
+                title: Text(title, key: const Key('outside-book-title')),
+                actions: _actions(request),
+              ),
         body: Column(
           children: [
             if (_window.customTitleBar)
@@ -153,6 +200,7 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
                 key: const Key('outside-book-bar'),
                 title: title,
                 window: _window,
+                actions: _actions(request),
                 leading: BackButton(
                   onPressed: () => Navigator.of(context).maybePop(),
                 ),

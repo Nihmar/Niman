@@ -2031,6 +2031,10 @@ final class BasqueStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Ireki liburutegi bat liburu bat ohar bihurtzeko';
   @override
+  String get addBookToLibrary => 'Gehitu bibliotekara';
+  @override
+  String addBookFailed(String name) => 'Ezin izan da $name bibliotekara gehitu';
+  @override
   String get convertChapterName => '{n}. kapitulua';
   @override
   String get convertOpening => 'Hasierako orriak';

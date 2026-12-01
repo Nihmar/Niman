@@ -2030,6 +2030,11 @@ final class GalicianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Abre unha biblioteca para converter un libro en notas';
   @override
+  String get addBookToLibrary => 'Engadir á biblioteca';
+  @override
+  String addBookFailed(String name) =>
+      'Non se puido engadir $name á biblioteca';
+  @override
   String get convertChapterName => 'Capítulo {n}';
   @override
   String get convertOpening => 'Páxinas preliminares';

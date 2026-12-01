@@ -2018,6 +2018,10 @@ final class UkrainianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Відкрийте бібліотеку, щоб перетворити книгу на нотатки';
   @override
+  String get addBookToLibrary => 'Додати до бібліотеки';
+  @override
+  String addBookFailed(String name) => 'Не вдалося додати $name до бібліотеки';
+  @override
   String get convertChapterName => 'Розділ {n}';
   @override
   String get convertOpening => 'Початкові сторінки';
