@@ -8,6 +8,7 @@ import 'package:niman/src/markdown/live_inlines.dart';
 import 'package:niman/src/markdown/render/content_clamp_physics.dart';
 import 'package:niman/src/markdown/render/footnote_list.dart';
 import 'package:niman/src/markdown/render/live_decorations.dart';
+import 'package:niman/src/markdown/render/ruler_painter.dart';
 import 'package:niman/src/markdown/render/source_editor.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
 import 'package:niman/src/markdown/render/source_live_lines.dart';
@@ -122,7 +123,7 @@ final class SourceViewLayers {
               onNotification: layout.reveal.onScrollMetrics,
               child: NotificationListener<ScrollNotification>(
                 onNotification: layout.reveal.onScroll,
-                child: _scrollView(constraints.maxHeight),
+                child: _ruled(context, _scrollView(constraints.maxHeight)),
               ),
             ),
           ),
@@ -130,6 +131,43 @@ final class SourceViewLayers {
       );
     },
   );
+
+  /// [view], the scroll view, with the overview ruler (#1402) laid over its
+  /// scrollbar's track: marks that take no pointer, so a click on the track
+  /// is the scrollbar's as it always was.
+  Widget _ruled(BuildContext context, Widget view) {
+    final layout = editor.layout;
+    final colors = Theme.of(context).colorScheme;
+    return Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        view,
+        Positioned.fill(
+          child: IgnorePointer(
+            child: CustomPaint(
+              painter: RulerPainter(
+                ruler: editor.ruler,
+                track: layout.scrollbarTrack,
+                colors: (
+                  heading: editor.look.theme.markerDim,
+                  spelling: colors.error,
+                  find: const Color(0xFFFFB300),
+                  currentFind: const Color(0xFFFF8F00),
+                  caret: colors.primary,
+                ),
+                repaint: Listenable.merge(<Listenable?>[
+                  editor,
+                  layout.caret.spot,
+                  editor.rulerScans,
+                  editor.services.findMatches,
+                ]),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
   /// The note's rows in their scroll view, and the footnotes `live` ends
   /// it with, in a pane [height] tall.

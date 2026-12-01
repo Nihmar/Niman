@@ -680,6 +680,12 @@ phone or a tablet without a keyboard (see
 the caret is next to show on all of them too, and
 [matching bracket](editing.md#matching-bracket) says how.
 
+**The overview ruler** along the editor's scrollbar (see
+[editing](editing.md#overview-ruler)) is for the desktops — Linux, Windows and
+macOS — where the editor has a scrollbar. A phone or a tablet scrolls by touch
+and shows no bar, so it has no ruler; the outline and the find bar's counter
+say there what the marks say here.
+
 **Keyboard shortcuts** can be changed wherever there is a keyboard: on
 Linux, Windows and macOS, and on Android, iPadOS and iOS with a hardware
 keyboard attached, the same screen under Settings. Without a keyboard the

@@ -37,25 +37,11 @@ import 'package:niman/src/markdown/edit/find_options.dart';
 import 'package:niman/src/markdown/edit/find_range.dart';
 import 'package:niman/src/markdown/edit/find_replace_all.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/markdown/edit/sorted_search.dart';
+import 'package:niman/src/markdown/edit/source_matches.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/source_edit.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
-
-/// The matches a view paints, line by line.
-abstract interface class SourceMatches implements Listenable {
-  /// Whether the bar is open: the caret it moves is followed as the writer's
-  /// is.
-  bool get visible;
-
-  /// The matches overlapping `[start, end)` of the note, clipped to it and
-  /// made local to [start], each with whether it is the current one.
-  Iterable<(int, int, bool)> within(int start, int end);
-
-  /// The range the search is held to — *find in selection* — cut to
-  /// `[start, end)` and made local to [start]; null when it holds nothing
-  /// there, or the search is not held to one.
-  (int, int)? scopeWithin(int start, int end);
-}
 
 /// The find state of one note on the unified surface.
 final class SourceFindController extends ChangeNotifier
@@ -557,16 +543,7 @@ final class SourceFindController extends ChangeNotifier
   Iterable<(int, int, bool)> within(int start, int end) sync* {
     if (!_visible || _starts.isEmpty || end <= start) return;
     // The first match that ends after [start].
-    var low = 0;
-    var high = _ends.length;
-    while (low < high) {
-      final mid = (low + high) >> 1;
-      if (_ends[mid] <= start) {
-        low = mid + 1;
-      } else {
-        high = mid;
-      }
-    }
+    final low = lowerBound(_ends, start + 1);
     for (var match = low; match < _starts.length; match++) {
       final from = _starts[match];
       if (from >= end) break;
@@ -577,6 +554,22 @@ final class SourceFindController extends ChangeNotifier
         match == _index,
       );
     }
+  }
+
+  @override
+  ({bool any, bool current}) startingWithin(int start, int end) {
+    if (!_visible || _starts.isEmpty || end <= start) {
+      return (any: false, current: false);
+    }
+    final low = lowerBound(_starts, start);
+    return (
+      any: low < _starts.length && _starts[low] < end,
+      current:
+          _index >= 0 &&
+          _index < _starts.length &&
+          _starts[_index] >= start &&
+          _starts[_index] < end,
+    );
   }
 
   @override

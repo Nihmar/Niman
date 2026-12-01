@@ -349,6 +349,13 @@ final class SourceEditorLayout {
     global: global,
   );
 
+  /// The scrollbar's track in the scroll view's coordinates, or null when
+  /// there is no bar (#1402): the overview ruler is laid along it.
+  Rect? scrollbarTrack() => scrollbarTrackOf(
+    scrollView: scrollKey.currentContext?.findRenderObject(),
+    metrics: scroll.hasClients ? scroll.position : null,
+  );
+
   /// Scrolls so [line] is at the top, as far as the map knows.
   void jumpToLine(int line) {
     if (line < 0 || line >= editor.buffer.lineCount || !scroll.hasClients) {

@@ -9,7 +9,7 @@ import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/links/dead_links.dart';
 import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/markdown/buffer_block_anchors.dart';
-import 'package:niman/src/markdown/edit/source_find.dart';
+import 'package:niman/src/markdown/edit/source_matches.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/source_pointer.dart';
 import 'package:niman/src/preview/math_cache.dart';

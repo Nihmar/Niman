@@ -459,6 +459,36 @@ them; *in selection* is not, as it is a range of one note.
   `replacement`). A mixed match (`wORD`) leaves the replacement as written.
   With a regular expression, the groups are put in first.
 
+### Overview ruler
+
+On a desktop the editor's scrollbar carries an overview ruler: thin marks along
+its track, so that what is not on screen can be seen from the scrollbar. Three
+lanes side by side — the **headings** on the left, the **find bar's matches**
+in the middle (the one the bar is on is stronger and taller), the **spelling
+errors** on the right — and the line the **caret** is on across all three. A
+click on the track scrolls as it always did; the marks take no click of their
+own.
+
+A mark stands where its line is among the lines the note shows, so a section
+folded away takes no room on the ruler and marks its heading's place; the
+scrollbar's thumb is positioned by height rather than by line, so in a note
+with tall headings or long wrapped paragraphs a mark sits a little off the
+thumb's own place for its line. The ruler is drawn again only when something
+it marks changes, and what it draws is the track's height in pixel rows,
+however many matches, errors or lines the note has, so it costs a huge note
+nothing. The headings and the spelling are read a moment after you stop typing,
+not on every keystroke: the headings of a note of up to 100 000 lines, the
+spelling of one of up to 20 000, and for the first 200 misspelled words, the
+most the spelling review lists.
+
+There is no ruler on a phone or a tablet, which have no scrollbar to carry
+it, and none while the note fits the pane.
+
+**There is no minimap.** VS Code's minimap draws the note's text in miniature
+down the side; on prose that is an unreadable texture of wrapped paragraphs,
+and a note is navigated by its headings, which the ruler marks and the outline
+lists. So the ruler's heading marks are the map, and no minimap is added.
+
 ### Copy and paste
 
 The clipboard carries Markdown on both editors, so copying the same text

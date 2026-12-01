@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/links/dead_links.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
-import 'package:niman/src/markdown/edit/source_find.dart';
+import 'package:niman/src/markdown/edit/source_matches.dart';
 import 'package:niman/src/markdown/render/dead_link_ranges.dart';
 import 'package:niman/src/markdown/render/source_brackets.dart';
 import 'package:niman/src/markdown/source_buffer.dart';

@@ -16,6 +16,7 @@ import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/edit/source_input.dart';
 import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/markdown/render/link_run.dart';
+import 'package:niman/src/markdown/render/ruler_scans.dart';
 import 'package:niman/src/markdown/render/source_brackets.dart';
 import 'package:niman/src/markdown/render/source_editor_controls.dart';
 import 'package:niman/src/markdown/render/source_editor_layout.dart';
@@ -23,6 +24,7 @@ import 'package:niman/src/markdown/render/source_folds.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
 import 'package:niman/src/markdown/render/source_line_commands.dart';
 import 'package:niman/src/markdown/render/source_rows.dart';
+import 'package:niman/src/markdown/render/source_ruler.dart';
 import 'package:niman/src/markdown/render/source_sections.dart';
 import 'package:niman/src/markdown/render/source_styling.dart';
 import 'package:niman/src/markdown/render/source_typing.dart';
@@ -119,8 +121,10 @@ final class SourceEditor extends ChangeNotifier {
     readsInBackground: readsInBackground,
     progressiveLines: () => progressiveLines,
     landed: () {
-      // What is code, for the bracket's pair, is read again.
+      // What is code, for the bracket's pair, is read again, and so are the
+      // headings the ruler marks.
       matchingBrackets.invalidate();
+      rulerScans.refresh();
       rebuild();
       // The colours landing is also the formats landing: until they are
       // read, the caret's line has no tokens and the toolbar would show
@@ -218,6 +222,9 @@ final class SourceEditor extends ChangeNotifier {
     layout.rows.rebuild();
     input = _makeInput();
     controls.start();
+    rulerScans
+      ..watch(services.spellCheck)
+      ..refresh();
     layout.scheduleCaret();
   }
 
@@ -288,6 +295,7 @@ final class SourceEditor extends ChangeNotifier {
     _ownSelection = initial;
     input = _makeInput();
     typing.brackets.clear();
+    rulerScans.refresh();
     _resync();
     // Another note to check: the first answer is read off it, not off the
     // one it replaced.
@@ -304,6 +312,7 @@ final class SourceEditor extends ChangeNotifier {
   /// read from the text that went, so the panel goes with them (#494).
   void _editedBehind() {
     controls.suggest.dropInUpdate();
+    rulerScans.refresh();
     _resync();
     controls.hints.schedule();
     // And the platform's copy is now of a note that is not there any more.
@@ -328,6 +337,7 @@ final class SourceEditor extends ChangeNotifier {
     // The keyboard's connection goes before the focus it was opened for.
     input.detach();
     controls.dispose();
+    rulerScans.dispose();
     styling.dispose();
     layout.dispose();
     super.dispose();
@@ -635,6 +645,7 @@ final class SourceEditor extends ChangeNotifier {
     // A template's problems are read off the text again, once the writer
     // pauses: the keystroke that led here pays for the timer alone (#316).
     controls.hints.schedule();
+    rulerScans.refresh();
     onChanged?.call(edit);
   }
 
@@ -673,6 +684,25 @@ final class SourceEditor extends ChangeNotifier {
     blockOf: (line) => styler?.blockOf(line),
     inCode: typing.inCodeAt,
     live: () => look.hideMarkers,
+  );
+
+  /// The headings and the spelling's lines, read a moment after the writer
+  /// stops, for the overview ruler (#1402).
+  late final RulerScans rulerScans = RulerScans(
+    buffer: () => buffer,
+    headings: () => headings,
+    tokensAt: tokensAt,
+    mounted: () => mounted,
+  );
+
+  /// What the overview ruler along the scrollbar marks (#1402).
+  late final SourceRuler ruler = SourceRuler(
+    buffer: () => buffer,
+    selection: () => selection,
+    folds: () => folds,
+    headings: () => rulerScans.headingLines,
+    matches: () => services.findMatches,
+    spelling: () => rulerScans.spellingLines,
   );
 
   /// The line commands: move, duplicate, delete, insert and select lines

@@ -410,6 +410,7 @@ final class SourceEditorControls {
     if (!identical(old.spellCheck, services.spellCheck)) {
       old.spellCheck?.removeListener(_onSpellingChanged);
       services.spellCheck?.addListener(_onSpellingChanged);
+      editor.rulerScans.watch(services.spellCheck);
     }
     if (!identical(old.templateCheck, services.templateCheck)) {
       old.templateCheck?.removeListener(_onSpellingChanged);
