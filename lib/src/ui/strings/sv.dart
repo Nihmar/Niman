@@ -4590,6 +4590,9 @@ final class SwedishStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Kräver en öppen anteckning utan typ';
   @override
+  String get commandNeedEditorOpen =>
+      'Kräver en anteckning öppen i redigeraren';
+  @override
   String get studyNothingToday => 'Inget att studera i dag';
   @override
   String get featureNameKanban => 'Kanbantavlor';

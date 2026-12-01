@@ -4649,6 +4649,8 @@ final class RomanianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Necesită o notă deschisă fără tip';
   @override
+  String get commandNeedEditorOpen => 'Necesită o notă deschisă în editor';
+  @override
   String get studyNothingToday => 'Nimic de studiat azi';
   @override
   String get featureNameKanban => 'Panouri Kanban';

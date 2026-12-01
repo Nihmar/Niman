@@ -4103,6 +4103,8 @@ final class ChineseStrings extends Strings {
   @override
   String get commandNeedPlainNote => '需要打开一个没有类型的笔记';
   @override
+  String get commandNeedEditorOpen => '需要在编辑器中打开的笔记';
+  @override
   String get studyNothingToday => '今天没有要学习的内容';
   @override
   String get featureNameKanban => '看板';

@@ -4598,6 +4598,9 @@ final class HungarianStrings extends Strings {
   String get commandNeedPlainNote =>
       'Típus nélküli megnyitott jegyzetet igényel';
   @override
+  String get commandNeedEditorOpen =>
+      'A szerkesztőben megnyitott jegyzet szükséges';
+  @override
   String get studyNothingToday => 'Ma nincs mit tanulni';
   @override
   String get featureNameKanban => 'Kanban-táblák';

@@ -4551,6 +4551,8 @@ final class DanishStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Kræver en åben note uden type';
   @override
+  String get commandNeedEditorOpen => 'Kræver en note åbnet i editoren';
+  @override
   String get studyNothingToday => 'Intet at studere i dag';
   @override
   String get featureNameKanban => 'Kanban-tavler';

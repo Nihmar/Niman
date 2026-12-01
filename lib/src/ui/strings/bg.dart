@@ -4603,6 +4603,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Изисква отворена бележка без тип';
   @override
+  String get commandNeedEditorOpen => 'Изисква бележка, отворена в редактора';
+  @override
   String get studyNothingToday => 'Днес няма нищо за учене';
   @override
   String get featureNameKanban => 'Канбан дъски';

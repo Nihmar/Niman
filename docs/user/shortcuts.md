@@ -96,7 +96,7 @@ own commands keep off them, so a combination means one thing: `Ctrl/⌘+B`
 is bold inside an editor and the side panel outside one, the one overlap
 the two have always shared.
 
-Lines, in the source editor (see [editing](editing.md#line-commands)):
+Lines, in the editor, source or live (see [editing](editing.md#line-commands)):
 
 - `Alt+↑` / `Alt+↓` — move the line, or the selected lines, up and down; a
   folded heading moves with its section

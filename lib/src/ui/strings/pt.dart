@@ -4606,6 +4606,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Requer uma nota aberta sem tipo';
   @override
+  String get commandNeedEditorOpen => 'Requer uma nota aberta no editor';
+  @override
   String get studyNothingToday => 'Nada para estudar hoje';
   @override
   String get featureNameKanban => 'Quadros Kanban';

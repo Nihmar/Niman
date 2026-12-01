@@ -4519,6 +4519,8 @@ final class EstonianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Vajab avatud tüübita märget';
   @override
+  String get commandNeedEditorOpen => 'Nõuab redaktoris avatud märget';
+  @override
   String get studyNothingToday => 'Täna pole midagi õppida';
   @override
   String get featureNameKanban => 'Kanbani tahvlid';

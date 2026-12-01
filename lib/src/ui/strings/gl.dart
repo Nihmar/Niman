@@ -4611,6 +4611,8 @@ final class GalicianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Require unha nota aberta sen tipo';
   @override
+  String get commandNeedEditorOpen => 'Require unha nota aberta no editor';
+  @override
   String get studyNothingToday => 'Hoxe non hai nada que estudar';
   @override
   String get featureNameKanban => 'Taboleiros Kanban';

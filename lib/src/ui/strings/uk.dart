@@ -4610,6 +4610,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Потрібна відкрита нотатка без типу';
   @override
+  String get commandNeedEditorOpen => 'Потрібна нотатка, відкрита в редакторі';
+  @override
   String get studyNothingToday => 'Сьогодні нічого вчити';
   @override
   String get featureNameKanban => 'Канбан-дошки';

@@ -4522,6 +4522,8 @@ final class HindiStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'बिना प्रकार का एक खुला नोट चाहिए';
   @override
+  String get commandNeedEditorOpen => 'संपादक में खुला नोट आवश्यक है';
+  @override
   String get studyNothingToday => 'आज पढ़ने के लिए कुछ नहीं';
   @override
   String get featureNameKanban => 'कानबन बोर्ड';

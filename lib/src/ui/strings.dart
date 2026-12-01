@@ -2352,6 +2352,7 @@ final class AppStrings {
       _s.makeFlashcardsAction(count);
   static String get makeFlashcardsNone => _s.makeFlashcardsNone;
   static String get commandNeedPlainNote => _s.commandNeedPlainNote;
+  static String get commandNeedEditorOpen => _s.commandNeedEditorOpen;
   static String get studyNothingToday => _s.studyNothingToday;
   static String get featureNameKanban => _s.featureNameKanban;
   static String get newKanbanHere => _s.newKanbanHere;

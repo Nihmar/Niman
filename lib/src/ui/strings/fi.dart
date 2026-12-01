@@ -4608,6 +4608,8 @@ final class FinnishStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Vaatii avoimen tyypittömän muistiinpanon';
   @override
+  String get commandNeedEditorOpen => 'Vaatii editorissa avatun muistiinpanon';
+  @override
   String get studyNothingToday => 'Tänään ei ole opiskeltavaa';
   @override
   String get featureNameKanban => 'Kanban-taulut';

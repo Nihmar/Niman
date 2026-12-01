@@ -4612,6 +4612,9 @@ final class LithuanianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Reikia atidaryto užrašo be tipo';
   @override
+  String get commandNeedEditorOpen =>
+      'Reikalinga redaktoriuje atidaryta pastaba';
+  @override
   String get studyNothingToday => 'Šiandien nėra ką mokytis';
   @override
   String get featureNameKanban => 'Kanban lentos';

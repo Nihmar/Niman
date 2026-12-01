@@ -4588,6 +4588,8 @@ final class SerbianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Захтева отворену белешку без врсте';
   @override
+  String get commandNeedEditorOpen => 'Захтева белешку отворену у уређивачу';
+  @override
   String get studyNothingToday => 'Данас нема ничега за учење';
   @override
   String get featureNameKanban => 'Канбан табле';

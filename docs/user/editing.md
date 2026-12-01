@@ -1347,7 +1347,7 @@ for `- ` or `- [ ] `.
 
 ### Line commands
 
-The source editor has the commands every code editor has for working on whole
+The editor has the commands every code editor has for working on whole
 lines. Each is one undo step, is in the command palette (**Editor**), and has a
 key that can be changed in Settings → Keyboard shortcuts; on a phone the
 palette is the way to them. They work on the lines the selection touches, and a
@@ -1383,15 +1383,17 @@ On a Mac `⌥↑` and `⌥↓` already go to the start and end of the line, so m
 instead: `⇧⌘K`, `⌘↩`, `⇧⌘↩`, `⌘L`. A key does nothing while a text field outside
 the note — the search box, a rename — has the keyboard, so it stays what that
 field means by it; the palette and the menus run the commands whatever has the
-focus. The commands are the source editor's, in Source and Live mode; the
-WYSIWYG editor has none.
+focus. The commands work in the editor, in Source and in Live mode alike: the
+palette offers them, and the keys answer, while the note is open in an editor —
+not while it is shown only as its preview.
 
 ### Line transforms
 
-Four more commands work on the selection or the lines it touches. Like the line
-commands they are one undo step, in the command palette (**Editor**), changeable
-in Settings → Keyboard shortcuts, and the source editor's only; the last three
-ship with no key, as in VS Code.
+More commands work on the selection or the lines it touches. Like the line
+commands they are one undo step each, in the command palette (**Editor**),
+changeable in Settings → Keyboard shortcuts, and offered while the note is open
+in an editor. Toggle comment and Join lines ship with a key; the case and sort
+commands ship with none, as in VS Code.
 
 - **Toggle comment** (`Ctrl/⌘+/`) wraps the selection — or, with a caret, the
   line, from its first character to its last — in `<!-- … -->`, the comment

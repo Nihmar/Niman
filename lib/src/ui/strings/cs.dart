@@ -4566,6 +4566,8 @@ final class CzechStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Vyžaduje otevřenou poznámku bez typu';
   @override
+  String get commandNeedEditorOpen => 'Vyžaduje poznámku otevřenou v editoru';
+  @override
   String get studyNothingToday => 'Dnes není co studovat';
   @override
   String get featureNameKanban => 'Kanban tabule';

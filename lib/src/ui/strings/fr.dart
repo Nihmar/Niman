@@ -4711,6 +4711,9 @@ final class FrenchStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Nécessite une note ouverte sans type';
   @override
+  String get commandNeedEditorOpen =>
+      'Nécessite une note ouverte dans l’éditeur';
+  @override
   String get studyNothingToday => 'Rien à réviser aujourd’hui';
   @override
   String get featureNameKanban => 'Tableaux Kanban';

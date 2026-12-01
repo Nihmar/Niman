@@ -280,6 +280,8 @@ final class ShellCommands {
     CommandNeed.slidesNote => kind.shown == 'slides',
     CommandNeed.flashcardNote => kind.showsDeck,
     CommandNeed.plainNote => noteActions.plainNote,
+    CommandNeed.editorOpen =>
+      shown.path != null && !shown.isAttachment && !shown.preview,
     CommandNeed.ocrFile =>
       ocrFlow() != null &&
           shown.isAttachment &&

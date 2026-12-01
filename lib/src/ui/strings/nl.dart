@@ -4629,6 +4629,9 @@ final class DutchStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Vereist een geopende notitie zonder type';
   @override
+  String get commandNeedEditorOpen =>
+      'Vereist een notitie die in de editor is geopend';
+  @override
   String get studyNothingToday => 'Vandaag niets te studeren';
   @override
   String get featureNameKanban => 'Kanbanborden';

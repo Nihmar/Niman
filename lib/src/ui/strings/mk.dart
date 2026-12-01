@@ -4608,6 +4608,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Бара отворена белешка без тип';
   @override
+  String get commandNeedEditorOpen => 'Бара белешка отворена во уредникот';
+  @override
   String get studyNothingToday => 'Денес нема ништо за учење';
   @override
   String get featureNameKanban => 'Канбан табли';

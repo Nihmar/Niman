@@ -4558,6 +4558,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Krever et åpent notat uten type';
   @override
+  String get commandNeedEditorOpen => 'Krever et notat åpnet i editoren';
+  @override
   String get studyNothingToday => 'Ingenting å studere i dag';
   @override
   String get featureNameKanban => 'Kanban-tavler';

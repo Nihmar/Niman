@@ -4674,6 +4674,9 @@ final class GermanStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Benötigt eine geöffnete Notiz ohne Typ';
   @override
+  String get commandNeedEditorOpen =>
+      'Erfordert eine im Editor geöffnete Notiz';
+  @override
   String get studyNothingToday => 'Heute nichts zu lernen';
   @override
   String get featureNameKanban => 'Kanban-Boards';

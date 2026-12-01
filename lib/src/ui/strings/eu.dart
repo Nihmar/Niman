@@ -4632,6 +4632,8 @@ final class BasqueStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Motarik gabeko ohar ireki bat behar du';
   @override
+  String get commandNeedEditorOpen => 'Editorean irekitako ohar bat behar du';
+  @override
   String get studyNothingToday => 'Gaur ez dago ezer ikasteko';
   @override
   String get featureNameKanban => 'Kanban taulak';

@@ -4596,6 +4596,8 @@ final class BosnianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Zahtijeva otvorenu bilješku bez tipa';
   @override
+  String get commandNeedEditorOpen => 'Zahtijeva bilješku otvorenu u uređivaču';
+  @override
   String get studyNothingToday => 'Danas nema ništa za učenje';
   @override
   String get featureNameKanban => 'Kanban ploče';

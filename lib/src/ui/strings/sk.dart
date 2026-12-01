@@ -4580,6 +4580,8 @@ final class SlovakStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Vyžaduje otvorenú poznámku bez typu';
   @override
+  String get commandNeedEditorOpen => 'Vyžaduje poznámku otvorenú v editore';
+  @override
   String get studyNothingToday => 'Dnes nie je čo študovať';
   @override
   String get featureNameKanban => 'Kanban tabule';

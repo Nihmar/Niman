@@ -162,6 +162,8 @@ void main() {
         CommandNeed.proseNote,
         // Of no type: it can be made a deck (#533).
         CommandNeed.plainNote,
+        // In an editor, which the line commands (#1391) work in.
+        CommandNeed.editorOpen,
       }),
     );
   });

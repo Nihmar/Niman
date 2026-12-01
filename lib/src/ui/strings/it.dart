@@ -4613,6 +4613,8 @@ final class ItalianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Richiede una nota aperta senza un tipo';
   @override
+  String get commandNeedEditorOpen => 'Richiede una nota aperta nell’editor';
+  @override
   String get studyNothingToday => 'Niente da studiare oggi';
   @override
   String get featureNameKanban => 'Bacheche Kanban';

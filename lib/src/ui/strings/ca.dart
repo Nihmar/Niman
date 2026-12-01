@@ -4656,6 +4656,8 @@ final class CatalanStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Cal una nota oberta sense tipus';
   @override
+  String get commandNeedEditorOpen => 'Cal una nota oberta a l’editor';
+  @override
   String get studyNothingToday => 'Avui no hi ha res per estudiar';
   @override
   String get featureNameKanban => 'Taulers Kanban';

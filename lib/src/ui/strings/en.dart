@@ -4518,6 +4518,8 @@ final class EnglishStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Needs an open note of no particular type';
   @override
+  String get commandNeedEditorOpen => 'Needs a note open in the editor';
+  @override
   String get studyNothingToday => 'Nothing to study today';
   @override
   String get featureNameKanban => 'Kanban boards';

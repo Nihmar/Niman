@@ -10,6 +10,7 @@ import 'package:niman/src/markdown/edit/source_shortcuts.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/line_command_map.dart';
+import 'package:niman/src/ui/palette/command_needs.dart';
 
 SourceKeyActions _actions() => SourceKeyActions(
   moveVertically: (rows, {extend = false}) {},
@@ -56,6 +57,16 @@ void main() {
         unbound.contains(command) ? isNull : isNotNull,
         reason: command.name,
       );
+    }
+  });
+
+  test('the line commands wait on a note open in an editor', () {
+    for (final command in lineCommandOf.keys) {
+      expect(commandNeeds(command), {
+        CommandNeed.textNote,
+        CommandNeed.editorOpen,
+      }, reason: command.name);
+      expect(commandNeedLabel(CommandNeed.editorOpen), isNotEmpty);
     }
   });
 

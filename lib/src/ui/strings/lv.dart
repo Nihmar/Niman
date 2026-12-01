@@ -4563,6 +4563,9 @@ final class LatvianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Nepieciešama atvērta piezīme bez veida';
   @override
+  String get commandNeedEditorOpen =>
+      'Nepieciešama piezīme, kas atvērta redaktorā';
+  @override
   String get studyNothingToday => 'Šodien nav ko mācīties';
   @override
   String get featureNameKanban => 'Kanban dēļi';

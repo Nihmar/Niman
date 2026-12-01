@@ -4595,6 +4595,8 @@ final class CroatianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Traži otvorenu bilješku bez vrste';
   @override
+  String get commandNeedEditorOpen => 'Zahtijeva bilješku otvorenu u uređivaču';
+  @override
   String get studyNothingToday => 'Danas nema ništa za učenje';
   @override
   String get featureNameKanban => 'Kanban ploče';

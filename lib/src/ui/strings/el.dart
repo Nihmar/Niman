@@ -4722,6 +4722,9 @@ final class GreekStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Απαιτεί ανοιχτή σημείωση χωρίς τύπο';
   @override
+  String get commandNeedEditorOpen =>
+      'Απαιτεί σημείωση ανοιχτή στον επεξεργαστή';
+  @override
   String get studyNothingToday => 'Τίποτα για μελέτη σήμερα';
   @override
   String get featureNameKanban => 'Πίνακες Kanban';

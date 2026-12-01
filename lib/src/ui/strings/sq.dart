@@ -4608,6 +4608,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Kërkon një shënim të hapur pa lloj';
   @override
+  String get commandNeedEditorOpen => 'Kërkon një shënim të hapur në redaktues';
+  @override
   String get studyNothingToday => 'Asgjë për të studiuar sot';
   @override
   String get featureNameKanban => 'Tabela Kanban';

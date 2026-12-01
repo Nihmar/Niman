@@ -4613,6 +4613,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Патрэбна адкрытая нататка без тыпу';
   @override
+  String get commandNeedEditorOpen => 'Патрэбная нататка, адкрытая ў рэдактары';
+  @override
   String get studyNothingToday => 'Сёння няма чаго вучыць';
   @override
   String get featureNameKanban => 'Канбан-дошкі';

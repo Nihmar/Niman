@@ -2477,6 +2477,10 @@ abstract base class Strings {
   String makeFlashcardsAction(int count);
   String get makeFlashcardsNone;
   String get commandNeedPlainNote;
+
+  /// What the line commands wait on (#1391): the note is open in an editor,
+  /// not shown only as its preview.
+  String get commandNeedEditorOpen;
   String get studyNothingToday;
   // Kanban boards (#1166).
   String get featureNameKanban;

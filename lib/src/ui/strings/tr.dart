@@ -4535,6 +4535,8 @@ final class TurkishStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Türü olmayan açık bir not gerektirir';
   @override
+  String get commandNeedEditorOpen => 'Düzenleyicide açık bir not gerekir';
+  @override
   String get studyNothingToday => 'Bugün çalışılacak bir şey yok';
   @override
   String get featureNameKanban => 'Kanban panoları';

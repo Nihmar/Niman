@@ -4572,6 +4572,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get commandNeedPlainNote => 'Krefst opinnar glósu án tegundar';
   @override
+  String get commandNeedEditorOpen => 'Krefst minnisblaðs opins í ritlinum';
+  @override
   String get studyNothingToday => 'Ekkert að læra í dag';
   @override
   String get featureNameKanban => 'Kanban-töflur';
