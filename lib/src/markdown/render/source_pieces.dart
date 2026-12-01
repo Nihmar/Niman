@@ -117,9 +117,15 @@ final class SourcePieces {
     final block = _styler()?.blockOf(line);
     if (block == null || block.kind != BlockKind.table) return single;
     final row = tableRowAt(line, block, _caretSpot());
-    final wrapped = row?.wrapped;
-    if (wrapped == null || wrapped.isEmpty) return single;
+    if (row == null) return single;
+    // A table's row is drawn inside its cell padding, wrapped or not: the
+    // caret is measured in the paragraph and painted from the row's top, so
+    // the paragraph's own shift has to carry the padding (#1409).
     final pad = _theme().tableCellPadding.top;
+    final wrapped = row.wrapped;
+    if (wrapped.isEmpty) {
+      return <SourcePiece>[one(0, length, 0, pad)];
+    }
     final pieces = <SourcePiece>[];
     var y = pad;
     for (final visualLine in wrapped) {
