@@ -216,17 +216,52 @@ library of any size exports without the whole of it ever being in memory.
 A progress dialog shows the entry being written and can stop the run; a
 cancelled export removes the half-written zip — unless Windows has not
 let go of the file yet, and then the app says so. An export never
-overwrites the last one: a second zip of the same folder is written as
-`name (2).zip` beside it.
+overwrites the last one: a second zip of the same folder, placed outside
+the app, is written as `name (2).zip` beside it.
 
 On a desktop the progress of every export — a folder's zip or book, a
 note's PDF or EPUB — is a card in the window's bottom-right corner rather
 than a dialog (#712): you can keep writing while a long PDF is drawn, and
 **Cancel** on the card stops it. A phone keeps the dialog.
 
+## Where it goes
+
+Every export asks, once its format is chosen — and, for a book, once its
+metadata has been looked at — where the file goes:
+
+- **Outside the app** (the choice it starts on) — through the system's own
+  dialog, as [below](#where-it-lands): the save dialog for a note, the
+  folder picker for a folder's or the library's zip or book.
+- **Into the library** — a file written into a folder of the open
+  library, picked with Niman's own folder picker (the one **Move to…**
+  uses, which can also make a folder that does not exist yet). It starts
+  on the note's own folder; for a folder or the library, on the folder
+  that holds the exported one — the top of the library for the library
+  itself. The file is an ordinary file of the library, in the tree beside
+  the notes: no system dialog is opened, and the tree shows its folder
+  when the banner says where it went.
+
+Into the library, the file never replaces one that is there: it takes the
+library's own name for a copy, the first free of `name.pdf`, `name_1.pdf`,
+`name_2.pdf` and so on (`Docs.zip`, `Docs_1.zip` for a folder's zip, and
+`Docs.epub` for its book). It is written whole under a hidden name first
+and renamed when it is finished, so the library never sees half a file.
+
+A folder can be exported **into itself** — pick the folder as the
+destination. The zip being written is hidden while it grows and the walk
+skips what is hidden, so it never holds itself; a zip or book left there by
+an earlier export is a file of the folder like any other, and the next export
+carries it. A note exported as Markdown into its own folder is a copy
+of it, `name_1.md`.
+
+It is the same on every platform: into the library is plain files; outside
+the app is the system's dialog or picker, as the platforms differ in
+[where it opens](platforms.md#where-an-exports-dialog-opens).
+
 ## Where it lands
 
-The save dialog on the desktop, or the system picker on Android, decides.
+Outside the app, the save dialog on the desktop, or the system picker on
+Android, decides.
 Where it opens is the library's choice (**Settings → Folders and paths →
 Export folder**, #1286): wherever the system opens it — the home folder on
 Linux, the last one used elsewhere — or **this library's folder**. On
@@ -234,7 +269,8 @@ Android the library's folder is the place the picker starts from when a
 note is saved; a folder's zip is placed with the system's folder picker,
 which takes no starting place. On a Mac and an iPhone the system chooses
 (see [platforms](platforms.md#where-an-exports-dialog-opens)).
-Niman says where the file went when it is done. The banner goes away on its
+Niman says where the file went when it is done — for a file written into the
+library, by its path in the library. The banner goes away on its
 own after a few seconds; on a wide window it also has a close button, and on
 desktop it offers **Show in file manager** to open the folder with the file
 selected. Nothing waits for you to press it.
