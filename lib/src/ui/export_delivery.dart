@@ -10,24 +10,54 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/export/export_files.dart';
 import 'package:niman/src/ui/export_destination.dart';
+import 'package:niman/src/ui/export_zip_name.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/note_export_builder.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
+/// Where a folder's export is written, and where it ends up: a file of
+/// the library is written under a hidden name first.
+final class TreeExportTarget {
+  const new _(this.path, {this.folder, this.stem, this.extension});
+
+  /// Where the export writes: the file itself outside the app, a hidden
+  /// staging file beside its place in the library.
+  final String path;
+
+  /// The library-relative folder the file is published in ('' is the top);
+  /// null outside the app.
+  final String? folder;
+
+  /// The name the file has in the library, without its extension.
+  final String? stem;
+
+  /// The extension of the file in the library, dot included.
+  final String? extension;
+}
+
+/// Where an export landed: `place` says it, `path` is its absolute path when
+/// `place` is not it, and `folder` is the library-relative folder it is in
+/// when it is in the library.
+typedef ExportLanding = ({String place, String? path, String? folder});
+
 /// Writes what an export made and says where it went.
 final class ExportDelivery {
-  /// Saves through [saveExportFile]; [wide] says whether the window is
-  /// wide, as the banner's close button needs, and [reveal] shows a folder
-  /// of the library in the tree.
+  /// Saves through [saveExportFile] and [pickExportFolder]; [wide] says
+  /// whether the window is wide, as the banner's close button needs, and
+  /// [reveal] shows a folder of the library in the tree.
   const new({
     required this.saveExportFile,
+    required this.pickExportFolder,
     required this.wide,
     required this.reveal,
   });
 
   /// Saves one exported file where the user picks.
   final SaveExportFile saveExportFile;
+
+  /// Picks the folder a folder's export is written into.
+  final PickExportFolder pickExportFolder;
 
   /// Whether the window is wide: a close button on the banner there.
   final bool Function() wide;
@@ -78,15 +108,98 @@ final class ExportDelivery {
       if (context.mounted) showFailed(context, error);
       return;
     }
-    reveal(folder);
     if (!context.mounted) return;
-    showDone(
+    showLanded(
       context,
-      folder.isEmpty ? name : '$folder/$name',
+      (
+        place: folder.isEmpty ? name : '$folder/$name',
+        path: p.join(dir.path, name),
+        folder: folder,
+      ),
       picture: !built.selectable,
       engineFailure: built.engineFailure,
-      path: p.join(dir.path, name),
     );
+  }
+
+  /// Settles where a folder's export — [name], as a file of [extension]
+  /// (`zip` or `epub`) — is written for [destination]; null when the
+  /// user dismisses the system's folder picker.
+  ///
+  /// Outside the app the picker chooses the folder, opening at
+  /// [initialDirectory], and the file is `name (2).zip` where one is
+  /// already there. Into the library the export is written under a hidden
+  /// name in the library's folder — which a folder exported into itself
+  /// does not zip, as it walks nothing hidden — and [publishTree] gives it
+  /// its own name when the work is done.
+  Future<TreeExportTarget?> treeTarget(
+    ExportDestination destination, {
+    required String name,
+    required String extension,
+    required String root,
+    String? initialDirectory,
+  }) async {
+    switch (destination) {
+      case ExportOutside():
+        final folder = await pickExportFolder(
+          dialogTitle: AppStrings.exportTitle,
+          initialDirectory: initialDirectory,
+        );
+        if (folder == null) return null;
+        // An existing file is never overwritten silently: a second export
+        // of the same folder writes `name (2).zip` (L6).
+        return TreeExportTarget._(await freeZipPath(folder, name, extension));
+      case ExportIntoLibrary(:final folder):
+        final directory = folder.isEmpty ? root : p.join(root, folder);
+        final wanted = zipFileName(name, extension);
+        final staging = atomicTempPath(
+          File(p.join(directory, wanted)),
+          DateTime.now().microsecondsSinceEpoch,
+        );
+        return TreeExportTarget._(
+          staging.path,
+          folder: folder,
+          stem: p.basenameWithoutExtension(wanted),
+          extension: p.extension(wanted),
+        );
+    }
+  }
+
+  /// Publishes a folder's export written at [target] and answers where it
+  /// landed. Outside the app it is already where it goes; in the library
+  /// the staged file is given a name no file there holds ([uniqueFileName]:
+  /// `Docs_1.zip`) under [root] — and when that fails nothing is left
+  /// behind, the error rethrown.
+  Future<ExportLanding> publishTree(
+    TreeExportTarget target, {
+    required String root,
+  }) async {
+    final folder = target.folder;
+    if (folder == null) return (place: target.path, path: null, folder: null);
+    final directory = folder.isEmpty ? root : p.join(root, folder);
+    try {
+      final name = await uniqueFileName(
+        Directory(directory),
+        target.stem!,
+        target.extension!,
+      );
+      await File(target.path).rename(p.join(directory, name));
+      return (
+        place: folder.isEmpty ? name : '$folder/$name',
+        path: p.join(directory, name),
+        folder: folder,
+      );
+    } on Object {
+      await _discard(target.path);
+      rethrow;
+    }
+  }
+
+  Future<void> _discard(String path) async {
+    try {
+      await File(path).delete();
+    } on FileSystemException {
+      // Already gone, or held: the failure is what the user is told.
+    }
   }
 
   /// Saves the note [built] where the user picks — the save dialog, opening
@@ -125,6 +238,25 @@ final class ExportDelivery {
   void showFailed(BuildContext context, Object error) {
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(AppStrings.exportFailed(error))));
+  }
+
+  /// Says where an export [landing] is, showing its folder in the tree when
+  /// it is in the library; [picture] and [engineFailure] as [showDone].
+  void showLanded(
+    BuildContext context,
+    ExportLanding landing, {
+    bool picture = false,
+    String? engineFailure,
+  }) {
+    final folder = landing.folder;
+    if (folder != null) reveal(folder);
+    showDone(
+      context,
+      landing.place,
+      picture: picture,
+      engineFailure: engineFailure,
+      path: landing.path,
+    );
   }
 
   /// Says where an export landed, with a way to its folder where the OS

@@ -29,7 +29,6 @@ import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/export_delivery.dart';
 import 'package:niman/src/ui/export_destination.dart';
-import 'package:niman/src/ui/export_zip_name.dart';
 import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/note_export_builder.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -108,6 +107,7 @@ final class ShellExportFlow {
 
   late final ExportDelivery _delivery = ExportDelivery(
     saveExportFile: saveExportFile,
+    pickExportFolder: pickExportFolder,
     wide: wide,
     reveal: reveal,
   );
@@ -252,8 +252,9 @@ final class ShellExportFlow {
   };
 
   /// Exports the folder at library-relative [dir] ('' = the library root)
-  /// as one zip (#24): asks the format and the destination, runs the
-  /// export behind its progress dialog, and says where the file landed.
+  /// as one zip or book (#24): asks the format and where it goes — outside
+  /// the app or into the library — runs the export behind its progress
+  /// dialog, and says where the file landed.
   Future<void> runFolderExport(
     BuildContext context,
     String dir, {
@@ -289,25 +290,40 @@ final class ShellExportFlow {
       if (problem != null && !await _confirmEpubMetadata(context, problem)) {
         return;
       }
+      if (!context.mounted) return;
     }
-    final folder = await pickExportFolder(
-      dialogTitle: AppStrings.exportTitle,
+    final name = dir.isEmpty ? p.basename(root) : p.basename(dir);
+    final destination = await showExportDestinationDialog(
+      context,
+      what: AppStrings.exportDestinationWhat(_treeFormatName(format), name),
+      // Beside the folder, where its parent is.
+      folder: _parentOf(dir),
+      pickFolder: (current) => pickLibraryFolder(
+        context,
+        controller,
+        current: current,
+        title: AppStrings.convertInto,
+      ),
+    );
+    if (destination == null || !context.mounted) return;
+    // A book is a `.epub`.
+    final extension = format == ExportTreeFormat.epub ? 'epub' : 'zip';
+    final target = await _delivery.treeTarget(
+      destination,
+      name: name,
+      extension: extension,
+      root: root,
       initialDirectory: exportStartFolder(
         await controller.librarySettings.exportFolder,
         root,
       ),
     );
-    if (folder == null || !context.mounted) return;
-    final name = dir.isEmpty ? p.basename(root) : p.basename(dir);
-    // An existing file is never overwritten silently: a second export of
-    // the same folder writes `name (2).zip` (L6). A book is a `.epub`.
-    final extension = format == ExportTreeFormat.epub ? 'epub' : 'zip';
-    final zipPath = await freeZipPath(folder, name, extension);
+    if (target == null || !context.mounted) return;
     final TreeExport export;
     try {
       export = await TreeExport.start(
         dir: dir.isEmpty ? root : p.join(root, dir),
-        zipPath: zipPath,
+        zipPath: target.path,
         format: format,
         language: AppLanguages.resolved.id,
         engine: engine,
@@ -331,8 +347,11 @@ final class ShellExportFlow {
     );
     try {
       await export.done;
+      // Published whether or not the screen is still there: a staged file
+      // left behind is a file the user never asked for.
+      final landing = await _delivery.publishTree(target, root: root);
       if (!context.mounted) return;
-      _delivery.showDone(context, zipPath);
+      _delivery.showLanded(context, landing);
     } on ExportCancelled catch (cancelled) {
       // The dialog closed itself; a cancel says nothing unless the zip is
       // still there (a Windows handle the killed isolate did not let go).

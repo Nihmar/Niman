@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:archive/archive.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -189,7 +190,7 @@ void main() {
     await settle(tester);
   }
 
-  group('into the library', () {
+  group('written to disk', () {
     late Directory root;
 
     // The fake library is in memory; what is written into it is real, in a
@@ -201,11 +202,25 @@ void main() {
       root = Directory(controller.root!)..createSync();
     }
 
-    Future<void> exportIntoLibrary(
-      WidgetTester tester, {
-      String? folder,
-    }) async {
-      await openDestination(tester, 'markdown');
+    /// Gives the real work real time, a turn at a time, until the banner
+    /// says how it ended: the fake clock never delivers I/O or isolates.
+    Future<void> untilBanner(WidgetTester tester) async {
+      for (
+        var i = 0;
+        i < 200 && find.byType(SnackBar).evaluate().isEmpty;
+        i++
+      ) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await tester.pump();
+      }
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+
+    /// Chooses the library in the destination dialog, [folder] in its
+    /// picker when given, and starts.
+    Future<void> startIntoLibrary(WidgetTester tester, {String? folder}) async {
       await tester.tap(find.byKey(const Key('export-destination-library')));
       await tester.pump();
       if (folder != null) {
@@ -218,21 +233,48 @@ void main() {
       }
       await tester.tap(find.byKey(const Key('export-destination-start')));
       await tester.pump();
-      // The write is real I/O, which the fake clock never delivers: the
-      // test gives it real time, a turn at a time, until the banner says
-      // how it ended.
-      for (
-        var i = 0;
-        i < 100 && find.byType(SnackBar).evaluate().isEmpty;
-        i++
-      ) {
-        await tester.runAsync(
-          () => Future<void>.delayed(const Duration(milliseconds: 50)),
-        );
-        await tester.pump();
-      }
-      await tester.pump(const Duration(milliseconds: 300));
     }
+
+    Future<void> exportIntoLibrary(
+      WidgetTester tester, {
+      String? folder,
+    }) async {
+      await openDestination(tester, 'markdown');
+      await startIntoLibrary(tester, folder: folder);
+      await untilBanner(tester);
+    }
+
+    /// Exports the folder `Docs` (a real one, with a note in it) as
+    /// [format] into the library.
+    Future<void> exportDocsIntoLibrary(
+      WidgetTester tester,
+      String format, {
+      String? folder,
+    }) async {
+      await tester.longPress(noteRow('Docs'));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('menu-export-folder')));
+      await settle(tester);
+      await tester.tap(find.byKey(Key('export-tree-$format')));
+      await settle(tester);
+      await startIntoLibrary(tester, folder: folder);
+      await untilBanner(tester);
+    }
+
+    Future<void> seedDocs(WidgetTester tester) async {
+      await controller.createFolder(parentPath: '', name: 'Docs');
+      Directory(p.join(root.path, 'Docs')).createSync();
+      File(p.join(root.path, 'Docs', 'a.md')).writeAsStringSync('# A\n');
+      await settle(tester);
+    }
+
+    /// The entries of the archive at [relative] in the library.
+    List<String> entriesOf(String relative) => [
+      for (final file in ZipDecoder().decodeBytes(
+        File(p.join(root.path, relative)).readAsBytesSync(),
+      ))
+        file.name,
+    ];
 
     List<String> names(String relative) => [
       for (final entry in Directory(p.join(root.path, relative)).listSync())
@@ -284,6 +326,102 @@ void main() {
 
       expect(names(''), isEmpty);
       expect(find.textContaining('Export failed'), findsOne);
+    });
+
+    testWidgets('a folder is published as a zip beside it', (tester) async {
+      await pumpLibrary(tester);
+      await seedDocs(tester);
+      await exportDocsIntoLibrary(tester, 'markdown');
+
+      // Beside the folder, by default; no staging file left.
+      expect(names(''), ['Docs', 'Docs.zip']);
+      expect(entriesOf('Docs.zip').any((n) => n.endsWith('a.md')), isTrue);
+      expect(find.text(AppStrings.exportDone('Docs.zip')), findsOne);
+      expect(pickedTitle, isNull, reason: 'no system folder picker');
+    });
+
+    testWidgets('a folder exported into itself does not zip its own file', (
+      tester,
+    ) async {
+      await pumpLibrary(tester);
+      await seedDocs(tester);
+      await exportDocsIntoLibrary(tester, 'markdown', folder: 'Docs');
+
+      expect(names('Docs'), ['Docs.zip', 'a.md']);
+      expect(entriesOf(p.join('Docs', 'Docs.zip')), hasLength(1));
+      expect(find.text(AppStrings.exportDone('Docs/Docs.zip')), findsOne);
+
+      // The next one takes a free name, and holds the first — a file of the
+      // folder — and not itself.
+      await settle(tester);
+      await exportDocsIntoLibrary(tester, 'markdown', folder: 'Docs');
+      expect(names('Docs'), ['Docs.zip', 'Docs_1.zip', 'a.md']);
+      expect(
+        entriesOf(p.join('Docs', 'Docs_1.zip')).any((n) => n.endsWith('.zip')),
+        isTrue,
+      );
+    });
+
+    testWidgets('a book is published as an EPUB', (tester) async {
+      await pumpLibrary(tester);
+      await seedDocs(tester);
+      await exportDocsIntoLibrary(tester, 'epub');
+
+      expect(names(''), ['Docs', 'Docs.epub']);
+      expect(find.text(AppStrings.exportDone('Docs.epub')), findsOne);
+    });
+
+    testWidgets('outside the app the system picker takes the folder zip', (
+      tester,
+    ) async {
+      await pumpLibrary(tester);
+      await seedDocs(tester);
+      final outside = Directory.systemTemp.createTempSync('niman-outside-');
+      addTearDown(() => outside.deleteSync(recursive: true));
+      pickedFolder = outside.path;
+
+      for (final expected in ['Docs.zip', 'Docs (2).zip']) {
+        await tester.longPress(noteRow('Docs'));
+        await settle(tester);
+        await tester.tap(find.byKey(const Key('menu-export-folder')));
+        await settle(tester);
+        await tester.tap(find.byKey(const Key('export-tree-markdown')));
+        await settle(tester);
+        await tester.tap(find.byKey(const Key('export-destination-start')));
+        await tester.pump();
+        await untilBanner(tester);
+        expect(
+          find.text(AppStrings.exportDone(p.join(outside.path, expected))),
+          findsOne,
+        );
+        await settle(tester);
+      }
+
+      // An existing export is never overwritten, and the library holds none.
+      expect([for (final e in outside.listSync()) p.basename(e.path)]..sort(), [
+        'Docs (2).zip',
+        'Docs.zip',
+      ]);
+      expect(names(''), ['Docs']);
+    });
+
+    testWidgets('Cancel on a folder export writes nothing', (tester) async {
+      await pumpLibrary(tester);
+      await seedDocs(tester);
+      await tester.longPress(noteRow('Docs'));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('menu-export-folder')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('export-tree-markdown')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('export-destination-library')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('export-destination-cancel')));
+      await settle(tester);
+
+      expect(names(''), ['Docs']);
+      expect(names('Docs'), ['a.md']);
+      expect(find.byType(SnackBar), findsNothing);
     });
 
     testWidgets('Cancel on the destination writes nothing', (tester) async {
@@ -354,6 +492,8 @@ void main() {
       await tester.tap(find.byKey(const Key('menu-export-folder')));
       await settle(tester);
       await tester.tap(find.byKey(const Key('export-tree-markdown')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('export-destination-start')));
       await settle(tester);
       expect(pickedFrom, controller.root);
     });
@@ -629,6 +769,8 @@ void main() {
     expect(find.byKey(const Key('export-tree-dialog')), findsOne);
     await tester.tap(find.byKey(const Key('export-tree-markdown')));
     await settle(tester);
+    await tester.tap(find.byKey(const Key('export-destination-start')));
+    await settle(tester);
     expect(pickedTitle, AppStrings.exportTitle);
     expect(find.byType(SnackBar), findsNothing);
   });
@@ -667,6 +809,7 @@ void main() {
     // Stopping is before the destination is even asked for (E3).
     await tester.tap(find.byKey(const Key('export-epub-cancel')));
     await settle(tester);
+    expect(find.byKey(const Key('export-destination-dialog')), findsNothing);
     expect(pickedTitle, isNull);
     expect(find.byType(SnackBar), findsNothing);
   });
@@ -691,6 +834,8 @@ void main() {
       expect(find.text(AppStrings.exportEpubNoFrontmatter), findsOneWidget);
       await tester.tap(find.byKey(const Key('export-epub-anyway')));
       await settle(tester);
+      await tester.tap(find.byKey(const Key('export-destination-start')));
+      await settle(tester);
       expect(pickedTitle, AppStrings.exportTitle);
     },
   );
@@ -707,6 +852,8 @@ void main() {
     await settle(tester);
 
     expect(find.byKey(const Key('export-epub-metadata-dialog')), findsNothing);
+    await tester.tap(find.byKey(const Key('export-destination-start')));
+    await settle(tester);
     expect(pickedTitle, AppStrings.exportTitle);
   });
 
@@ -741,10 +888,13 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await settle(tester);
 
-    // The format chooser, titled for the library, then the folder picker.
+    // The format chooser, titled for the library, then where it goes, then
+    // the folder picker.
     expect(find.byKey(const Key('export-tree-dialog')), findsOne);
     expect(find.text(AppStrings.exportLibraryTitle), findsOneWidget);
     await tester.tap(find.byKey(const Key('export-tree-markdown')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('export-destination-start')));
     await settle(tester);
     expect(pickedTitle, AppStrings.exportTitle);
   });
