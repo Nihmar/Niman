@@ -1055,6 +1055,16 @@ final class IcelandicStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Há/lágstafir';
   @override
+  String get editorFindWholeWordTooltip => 'Heil orð';
+  @override
+  String get editorFindRegexTooltip => 'Regluleg segð';
+  @override
+  String get editorFindInSelectionTooltip => 'Í vali';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Halda há-/lágstöfum';
+  @override
+  String get editorFindInvalidPattern => 'Ógilt mynstur';
+  @override
   String get editorFindPreviousTooltip => 'Fyrri samanburður';
   @override
   String get editorFindNextTooltip => 'Næsti samanburður';

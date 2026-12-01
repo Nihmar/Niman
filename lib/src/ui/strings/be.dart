@@ -1054,6 +1054,16 @@ final class BelarusianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Адрозніваць вялікія і малыя літары';
   @override
+  String get editorFindWholeWordTooltip => 'Слова цалкам';
+  @override
+  String get editorFindRegexTooltip => 'Рэгулярны выраз';
+  @override
+  String get editorFindInSelectionTooltip => 'У вылучаным';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Захоўваць рэгістр';
+  @override
+  String get editorFindInvalidPattern => 'Няправільны шаблон';
+  @override
   String get editorFindPreviousTooltip => 'Папярэдні вынік';
   @override
   String get editorFindNextTooltip => 'Наступны вынік';

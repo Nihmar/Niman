@@ -47,6 +47,7 @@ final class ShellEditorSettings {
     this.linkPreview = true,
     this.frontmatterPanel = true,
     this.lintRulesOff = LintRule.offByDefaultIds,
+    this.findOptions = '',
   });
 
   /// What the shell shows before the first read lands.
@@ -125,6 +126,9 @@ final class ShellEditorSettings {
   /// run.
   final Set<String> lintRulesOff;
 
+  /// The find bar's toggles that are on, as this device keeps them (#1394).
+  final String findOptions;
+
   /// What of these the note views take (#1257).
   NoteEditorOptions get noteOptions => NoteEditorOptions(
     showLineNumbers: lineNumbers,
@@ -141,6 +145,7 @@ final class ShellEditorSettings {
     cascadeChecklist: cascadeChecklist,
     frontmatterPanel: frontmatterPanel,
     linkPreview: linkPreview,
+    findOptions: findOptions,
   );
 
   /// The rules a tidy applies: every rule but the ones turned off.
@@ -178,6 +183,7 @@ final class ShellEditorSettings {
     // nine futures, and this one makes the group ten (#157).
     final panel = settings.frontmatterPanel;
     final preview = settings.linkPreview;
+    final findOptions = settings.findOptions;
     final body = (
       settings.treeSort,
       settings.treeWidth,
@@ -221,6 +227,7 @@ final class ShellEditorSettings {
     final (attachmentsFolder, templateFolder) = await folders;
     final frontmatterPanel = await panel;
     final linkPreview = await preview;
+    final find = await findOptions;
     final enabled = editorsEnabled.isEmpty
         ? const {EditorKind.source, EditorKind.wysiwyg}
         : editorsEnabled;
@@ -254,6 +261,7 @@ final class ShellEditorSettings {
       linkPreview: linkPreview,
       frontmatterPanel: frontmatterPanel,
       lintRulesOff: lintRulesOff,
+      findOptions: find,
     );
   }
 
@@ -274,6 +282,7 @@ final class ShellEditorSettings {
     bool? tidyOnClose,
     Set<String>? lintRulesOff,
     SourceFont? sourceFont,
+    String? findOptions,
   }) {
     return ShellEditorSettings(
       lineNumbers: lineNumbers,
@@ -298,6 +307,7 @@ final class ShellEditorSettings {
       linkPreview: linkPreview,
       frontmatterPanel: frontmatterPanel,
       lintRulesOff: lintRulesOff ?? this.lintRulesOff,
+      findOptions: findOptions ?? this.findOptions,
     );
   }
 
@@ -326,6 +336,7 @@ final class ShellEditorSettings {
         linkPreview == other.linkPreview &&
         frontmatterPanel == other.frontmatterPanel &&
         setEquals(lintRulesOff, other.lintRulesOff) &&
+        findOptions == other.findOptions &&
         // The layout compares by what it is written as: two parses of the
         // same string are two objects.
         toolbarLayout.encode() == other.toolbarLayout.encode();
@@ -355,6 +366,6 @@ final class ShellEditorSettings {
     cascadeChecklist,
     // One slot for the pair, past [Object.hash]'s twenty.
     Object.hash(frontmatterPanel, linkPreview),
-    Object.hashAllUnordered(lintRulesOff),
+    Object.hash(Object.hashAllUnordered(lintRulesOff), findOptions),
   );
 }

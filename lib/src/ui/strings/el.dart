@@ -1081,6 +1081,16 @@ final class GreekStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Ταύτιση πεζών/κεφαλαίων';
   @override
+  String get editorFindWholeWordTooltip => 'Ολόκληρες λέξεις';
+  @override
+  String get editorFindRegexTooltip => 'Κανονική έκφραση';
+  @override
+  String get editorFindInSelectionTooltip => 'Στην επιλογή';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Διατήρηση πεζών/κεφαλαίων';
+  @override
+  String get editorFindInvalidPattern => 'Μη έγκυρο μοτίβο';
+  @override
   String get editorFindPreviousTooltip => 'Προηγούμενο ταύτιμα';
   @override
   String get editorFindNextTooltip => 'Επόμενο ταύτιμα';

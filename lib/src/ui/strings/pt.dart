@@ -1058,6 +1058,16 @@ final class PortugueseStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Diferenciar maiúsculas';
   @override
+  String get editorFindWholeWordTooltip => 'Palavra inteira';
+  @override
+  String get editorFindRegexTooltip => 'Expressão regular';
+  @override
+  String get editorFindInSelectionTooltip => 'Na seleção';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Preservar maiúsculas';
+  @override
+  String get editorFindInvalidPattern => 'Padrão inválido';
+  @override
   String get editorFindPreviousTooltip => 'Correspondência anterior';
   @override
   String get editorFindNextTooltip => 'Próxima correspondência';

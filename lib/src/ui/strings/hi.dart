@@ -1043,6 +1043,16 @@ final class HindiStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'केस-सांवेदनशील';
   @override
+  String get editorFindWholeWordTooltip => 'पूरा शब्द';
+  @override
+  String get editorFindRegexTooltip => 'रेगुलर एक्सप्रेशन';
+  @override
+  String get editorFindInSelectionTooltip => 'चयन में';
+  @override
+  String get editorFindPreserveCaseTooltip => 'केस बनाए रखें';
+  @override
+  String get editorFindInvalidPattern => 'अमान्य पैटर्न';
+  @override
   String get editorFindPreviousTooltip => 'पिछला मेल';
   @override
   String get editorFindNextTooltip => 'अगला मेल';

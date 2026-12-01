@@ -1059,6 +1059,16 @@ final class SwedishStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Skiftlägeskänsligt';
   @override
+  String get editorFindWholeWordTooltip => 'Hela ord';
+  @override
+  String get editorFindRegexTooltip => 'Reguljärt uttryck';
+  @override
+  String get editorFindInSelectionTooltip => 'I markeringen';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Behåll skiftläge';
+  @override
+  String get editorFindInvalidPattern => 'Ogiltigt mönster';
+  @override
   String get editorFindPreviousTooltip => 'Föregående träff';
   @override
   String get editorFindNextTooltip => 'Nästa träff';

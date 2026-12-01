@@ -1057,6 +1057,16 @@ final class SerbianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Разликуј величину слова';
   @override
+  String get editorFindWholeWordTooltip => 'Целе речи';
+  @override
+  String get editorFindRegexTooltip => 'Регуларни израз';
+  @override
+  String get editorFindInSelectionTooltip => 'У избору';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Сачувај величину слова';
+  @override
+  String get editorFindInvalidPattern => 'Неисправан образац';
+  @override
   String get editorFindPreviousTooltip => 'Претходно поклапање';
   @override
   String get editorFindNextTooltip => 'Следње поклапање';

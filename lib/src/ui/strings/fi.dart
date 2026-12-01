@@ -1061,6 +1061,16 @@ final class FinnishStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Havaitse isot ja pienet kirjaimet';
   @override
+  String get editorFindWholeWordTooltip => 'Kokonaiset sanat';
+  @override
+  String get editorFindRegexTooltip => 'Säännöllinen lauseke';
+  @override
+  String get editorFindInSelectionTooltip => 'Valinnassa';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Säilytä kirjainkoko';
+  @override
+  String get editorFindInvalidPattern => 'Virheellinen lauseke';
+  @override
   String get editorFindPreviousTooltip => 'Edellinen osuma';
   @override
   String get editorFindNextTooltip => 'Seuraava osuma';

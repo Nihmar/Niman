@@ -1054,6 +1054,16 @@ final class CroatianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Razlikuj velika i mala slova';
   @override
+  String get editorFindWholeWordTooltip => 'Cijele riječi';
+  @override
+  String get editorFindRegexTooltip => 'Regularni izraz';
+  @override
+  String get editorFindInSelectionTooltip => 'U odabiru';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Sačuvaj velika i mala slova';
+  @override
+  String get editorFindInvalidPattern => 'Neispravan uzorak';
+  @override
   String get editorFindPreviousTooltip => 'Prethodni rezultat';
   @override
   String get editorFindNextTooltip => 'Sljedeći rezultat';

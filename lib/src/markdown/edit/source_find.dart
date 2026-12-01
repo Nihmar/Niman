@@ -6,7 +6,8 @@
 ///
 /// Three decisions:
 ///
-/// * **Literal, a line at a time, on this isolate.** The note is never joined
+/// * **A line at a time, on this isolate** — literal text, or a regular
+///   expression read one line at a time (#1394). The note is never joined
 ///   (#1047): each line is searched where the buffer keeps it, matches are
 ///   offsets, and a note past a megabyte is searched in slices of lines a
 ///   moment after the query stops changing rather than on every character.
@@ -14,7 +15,10 @@
 ///   Replace all makes one edit over the span of the matches, built from the
 ///   buffer's pieces, as one undo step that keeps one hunk per match (#1359).
 ///   The query is one line: the field is a single-line one, so no query holds
-///   a line break and none is searched over the note whole (#1370).
+///   a line break and none is searched over the note whole (#1370). A regular
+///   expression cannot be interrupted once it runs, so a long note's scan with
+///   one is cut by time rather than by lines, and an invalid one is an error
+///   state of the bar, not an exception.
 /// * **The current match is the selection.** Going to a match selects it in
 ///   the note, so Escape leaves it selected and the next keystroke replaces it
 ///   — what every editor does — and the view has one thing to bring into view.
@@ -28,9 +32,13 @@ import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/editor/find_bar.dart';
-import 'package:niman/src/markdown/edit/edit_step.dart';
+import 'package:niman/src/markdown/edit/find_matcher.dart';
+import 'package:niman/src/markdown/edit/find_options.dart';
+import 'package:niman/src/markdown/edit/find_range.dart';
+import 'package:niman/src/markdown/edit/find_replace_all.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
+import 'package:niman/src/markdown/source_edit.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
 
 /// The matches a view paints, line by line.
@@ -42,20 +50,38 @@ abstract interface class SourceMatches implements Listenable {
   /// The matches overlapping `[start, end)` of the note, clipped to it and
   /// made local to [start], each with whether it is the current one.
   Iterable<(int, int, bool)> within(int start, int end);
+
+  /// The range the search is held to — *find in selection* — cut to
+  /// `[start, end)` and made local to [start]; null when it holds nothing
+  /// there, or the search is not held to one.
+  (int, int)? scopeWithin(int start, int end);
 }
 
 /// The find state of one note on the unified surface.
 final class SourceFindController extends ChangeNotifier
     implements FindBarModel, SourceMatches {
   /// Finds in the note `surface` answers with; [onClose] takes the focus back
-  /// to it.
-  new({required this._surface, this.onClose});
+  /// to it. [remembered] reads the toggles kept on the device (what
+  /// [FindOptions.encode] wrote) when the bar opens, and [onOptionsChanged]
+  /// is told the new ones as the writer flips a toggle.
+  new({
+    required this._surface,
+    this.onClose,
+    this.remembered,
+    this.onOptionsChanged,
+  });
 
   /// The note being searched, when there is one.
   final MarkdownSurfaceController? Function() _surface;
 
   /// Called when the bar closes, so the note has the keyboard again.
   final VoidCallback? onClose;
+
+  /// The toggles kept on the device, as [FindOptions.encode] wrote them.
+  final String Function()? remembered;
+
+  /// Keeps the toggles on the device.
+  final ValueChanged<String>? onOptionsChanged;
 
   @override
   final TextEditingController findInput = TextEditingController();
@@ -73,7 +99,17 @@ final class SourceFindController extends ChangeNotifier
 
   bool _visible = false;
   bool _replaceMode = false;
-  bool _caseSensitive = false;
+  FindOptions _options = const FindOptions();
+
+  /// The range *find in selection* holds the search to, the buffer it is a
+  /// range of and the revision it is as of: an edit that reports itself moves
+  /// it once, whether the pane or the replacement saw it first.
+  FindRange? _scope;
+  SourceBuffer? _scopeBuffer;
+  int _scopeRevision = -1;
+
+  /// Why the query is not a pattern, when it is not (#1394).
+  String? _queryError;
 
   /// Where each match starts and ends, in note order.
   List<int> _starts = const <int>[];
@@ -86,7 +122,9 @@ final class SourceFindController extends ChangeNotifier
   SourceBuffer? _buffer;
   int _revision = -1;
   String _matchedQuery = '';
-  bool _matchedCase = false;
+  FindOptions _matchedOptions = const FindOptions();
+  FindRange? _matchedScope;
+  FindMatcher? _matcher;
 
   /// Whether the scan stopped at [_maxMatches]: there are more matches than
   /// the bar lists.
@@ -110,7 +148,22 @@ final class SourceFindController extends ChangeNotifier
   bool get replaceMode => _replaceMode;
 
   @override
-  bool get caseSensitive => _caseSensitive;
+  bool get caseSensitive => _options.caseSensitive;
+
+  @override
+  bool get regex => _options.regex;
+
+  @override
+  bool get wholeWord => _options.wholeWord;
+
+  @override
+  bool get preserveCase => _options.preserveCase;
+
+  @override
+  bool get inSelection => _scope != null;
+
+  @override
+  String? get queryError => _queryError;
 
   @override
   int get matchCount => _starts.length;
@@ -120,18 +173,23 @@ final class SourceFindController extends ChangeNotifier
 
   /// Opens the bar — with the replace row for [replace] — on the selection
   /// when it is a piece of one line, or on the query it had.
+  ///
+  /// A selection over several lines is the range the search is held to
+  /// (#1394).
   void open({bool replace = false}) {
+    if (!_visible) _recall();
     final surface = _surface();
     if (surface != null) {
-      final selection = surface.selection.clampTo(surface.buffer.length);
-      if (!selection.isCollapsed &&
-          selection.end - selection.start <= 200 &&
-          surface.buffer.lineOf(selection.start) ==
-              surface.buffer.lineOf(selection.end)) {
-        findInput.text = surface.buffer.substring(
-          selection.start,
-          selection.end,
-        );
+      final buffer = surface.buffer;
+      final selection = surface.selection.clampTo(buffer.length);
+      if (!selection.isCollapsed) {
+        if (selection.end - selection.start <= 200 &&
+            buffer.lineOf(selection.start) == buffer.lineOf(selection.end)) {
+          findInput.text = buffer.substring(selection.start, selection.end);
+        } else if (buffer.lineOf(selection.start) !=
+            buffer.lineOf(selection.end)) {
+          _holdTo(buffer, FindRange(selection.start, selection.end));
+        }
       }
     }
     findInput.selection = TextSelection(
@@ -178,6 +236,14 @@ final class SourceFindController extends ChangeNotifier
     }
     if (best == null) return;
     findInput.text = best;
+    // What a search result opens is its words as written, wherever they are
+    // in the note: not a pattern, not a range, and not by case.
+    _options = _options.copyWith(
+      caseSensitive: false,
+      regex: false,
+      wholeWord: false,
+    );
+    _scope = null;
     _visible = true;
     _run(reveal: true, from: 0);
   }
@@ -190,6 +256,7 @@ final class SourceFindController extends ChangeNotifier
     _debounce?.cancel();
     _visible = false;
     _replaceMode = false;
+    _scope = null;
     _clear();
     notifyListeners();
     if (refocus) onClose?.call();
@@ -202,9 +269,84 @@ final class SourceFindController extends ChangeNotifier
   }
 
   @override
-  void toggleCaseSensitive() {
-    _caseSensitive = !_caseSensitive;
-    _run(reveal: true);
+  void toggleCaseSensitive() =>
+      _flip(_options.copyWith(caseSensitive: !_options.caseSensitive));
+
+  @override
+  void toggleRegex() => _flip(_options.copyWith(regex: !_options.regex));
+
+  @override
+  void toggleWholeWord() =>
+      _flip(_options.copyWith(wholeWord: !_options.wholeWord));
+
+  @override
+  void togglePreserveCase() =>
+      _flip(_options.copyWith(preserveCase: !_options.preserveCase));
+
+  @override
+  void toggleInSelection() {
+    final surface = _surface();
+    if (_scope != null) {
+      _scope = null;
+      _run(reveal: false);
+      return;
+    }
+    if (surface == null) return;
+    final buffer = surface.buffer;
+    final selection = surface.selection.clampTo(buffer.length);
+    // The match the bar put the selection on is not a range the writer chose.
+    final onMatch =
+        _index >= 0 &&
+        _index < _starts.length &&
+        selection.start == _starts[_index] &&
+        selection.end == _ends[_index];
+    if (selection.isCollapsed || onMatch) return;
+    _holdTo(buffer, FindRange(selection.start, selection.end));
+    _run(reveal: false);
+  }
+
+  /// Takes [next] as the toggles, keeps them on the device, and searches
+  /// again when they change what is found.
+  void _flip(FindOptions next) {
+    final was = _options;
+    _options = next;
+    onOptionsChanged?.call(next.encode());
+    if (was.preserveCase != next.preserveCase) {
+      // Only what a replacement writes: the matches are the same.
+      notifyListeners();
+    } else {
+      _run(reveal: true);
+    }
+  }
+
+  /// Takes the toggles kept on the device, when the bar opens.
+  void _recall() {
+    final kept = remembered?.call();
+    if (kept != null) _options = FindOptions.parse(kept);
+  }
+
+  /// Holds the search to [range] of [buffer].
+  void _holdTo(SourceBuffer buffer, FindRange range) {
+    _scope = range;
+    _scopeBuffer = buffer;
+    _scopeRevision = buffer.revision;
+  }
+
+  /// Moves the range the search is held to by an edit of the note: once,
+  /// whichever of the pane and a replacement hears of it first.
+  void _moveScope(
+    SourceBuffer buffer,
+    int revision,
+    int at,
+    int removed,
+    int inserted,
+  ) {
+    final scope = _scope;
+    if (scope == null || !identical(buffer, _scopeBuffer)) return;
+    if (revision <= _scopeRevision) return;
+    _scopeRevision = revision;
+    if (at < 0) return;
+    _scope = scope.through(at, removed, inserted);
   }
 
   @override
@@ -220,8 +362,18 @@ final class SourceFindController extends ChangeNotifier
 
   /// The note changed while the bar may be open: its matches are found again
   /// a moment later, without moving the caret.
-  void noteEdited() {
+  void noteEdited([SourceEdit? edit]) {
     if (!_visible) return;
+    final buffer = _surface()?.buffer;
+    if (edit != null && buffer != null) {
+      _moveScope(
+        buffer,
+        edit.revision,
+        edit.start,
+        edit.removedLength,
+        edit.insertedLength,
+      );
+    }
     _debounce?.cancel();
     _debounce = Timer(_rest, () => _run(reveal: false));
   }
@@ -248,14 +400,28 @@ final class SourceFindController extends ChangeNotifier
     if (surface == null || _index < 0 || _index >= _starts.length) return;
     final start = _starts[_index];
     final end = _ends[_index];
-    final replacement = replaceInput.text;
     final buffer = surface.buffer;
+    final matcher = _matcherFor(findInput.text);
+    final String replacement;
+    if (matcher.replacesAlike) {
+      replacement = replaceInput.text;
+    } else {
+      final line = buffer.lineOf(start);
+      final lineStart = buffer.offsetOfLine(line);
+      replacement = matcher.replacementFor(
+        buffer.lineAt(line),
+        start - lineStart,
+        end - lineStart,
+        replaceInput.text,
+      );
+    }
     surface.replaceRange(
       start,
       end,
       replacement,
       caret: SelectionModel.at(start + replacement.length),
     );
+    _moveScope(buffer, buffer.revision, start, end - start, replacement.length);
     if (buffer.revision != _revision + 1 || !identical(buffer, _buffer)) {
       // Not the edit alone (another edit got in): search again.
       _run(reveal: true, from: start + replacement.length);
@@ -286,28 +452,30 @@ final class SourceFindController extends ChangeNotifier
     final delta = length - (end - start);
     final line = buffer.lineOf(start);
     final lineStart = buffer.offsetOfLine(line);
-    final lineEnd = lineStart + buffer.lineLengthAt(line);
+    // Where the line ended before the replacement: the matches that began on
+    // it (one that matches nothing, at its end, included) are read again, the
+    // rest moved.
+    final oldLineEnd = lineStart + buffer.lineLengthAt(line) - delta;
     final starts = <int>[];
     final ends = <int>[];
     var at = 0;
-    // Before the line: unchanged.
-    while (at < _starts.length && _ends[at] <= lineStart) {
+    while (at < _starts.length && _starts[at] < lineStart) {
       starts.add(_starts[at]);
       ends.add(_ends[at]);
       at++;
     }
-    // Those on the replaced line are dropped, and the line read again.
-    while (at < _starts.length && _starts[at] < end) {
+    while (at < _starts.length && _starts[at] <= oldLineEnd) {
       at++;
     }
-    final query = findInput.text;
-    final pattern = _pattern(query);
-    _matchLine(buffer.lineAt(line), lineStart, query, pattern, starts, ends);
-    // After it: moved. (A match on the same line that began after the one
-    // replaced is found again with the line, so skip those.)
-    while (at < _starts.length && _starts[at] < lineEnd - delta) {
-      at++;
-    }
+    _matcherFor(findInput.text).scanLine(
+      buffer,
+      line,
+      lineStart,
+      _scope?.clampTo(buffer.length),
+      starts,
+      ends,
+      _maxMatches,
+    );
     for (; at < _starts.length; at++) {
       starts.add(_starts[at] + delta);
       ends.add(_ends[at] + delta);
@@ -315,6 +483,7 @@ final class SourceFindController extends ChangeNotifier
     _starts = starts;
     _ends = ends;
     _revision = buffer.revision;
+    _matchedScope = _scope?.clampTo(buffer.length);
     if (starts.isEmpty) {
       _index = -1;
     } else {
@@ -332,6 +501,7 @@ final class SourceFindController extends ChangeNotifier
     if (surface == null || _starts.isEmpty) return;
     final buffer = surface.buffer;
     final query = findInput.text;
+    final matcher = _matcherFor(query);
     // The bar lists at most [_maxMatches]; Replace all is the whole note's,
     // so a list that stopped there is read again to the end (#1331).
     var starts = _starts;
@@ -339,59 +509,46 @@ final class SourceFindController extends ChangeNotifier
     if (_capped) {
       starts = <int>[];
       ends = <int>[];
-      final pattern = _pattern(query);
-      var offset = 0;
-      for (var line = 0; line < buffer.lineCount; line++) {
-        final text = buffer.lineAt(line);
-        _matchLine(text, offset, query, pattern, starts, ends, 1 << 62);
-        offset += text.length + buffer.terminatorAt(line).length;
+      final scope = _scope?.clampTo(buffer.length);
+      var line = scope == null ? 0 : buffer.lineOf(scope.start);
+      var offset = buffer.offsetOfLine(line);
+      while (line < buffer.lineCount && (scope == null || offset < scope.end)) {
+        offset += matcher.scanLine(
+          buffer,
+          line++,
+          offset,
+          scope,
+          starts,
+          ends,
+          1 << 62,
+        );
       }
     }
-    final replacement = replaceInput.text;
     // The caret stays where the writer had it, moved by the matches before
     // it; the note is not scrolled to the first match.
     final was = surface.selection.clampTo(buffer.length);
-    var caret = was.extent;
-    for (var match = 0; match < starts.length; match++) {
-      if (ends[match] <= was.extent) {
-        caret += replacement.length - (ends[match] - starts[match]);
-      }
-    }
-    // One edit over the span from the first match to the last, built from
-    // the buffer's own pieces (the note is not joined), and so one undo step
-    // however many matches there were. The step is one hunk a match —
-    // what each was, what replaced it, the unchanged text between — handed
-    // over as it is: the span is neither copied nor compared to find what
-    // changed (#1359).
-    final first = starts.first;
-    final out = StringBuffer();
-    final hunks = <EditHunk>[];
-    var at = first;
-    for (var match = 0; match < starts.length; match++) {
-      final gap = buffer.substring(at, starts[match]);
-      out
-        ..write(gap)
-        ..write(replacement);
-      hunks.add(
-        EditHunk(
-          gap: gap.length,
-          // What the query matched, as the note spells it: the query itself
-          // when the search is by case, the note's own text when it is not.
-          removed: _caseSensitive
-              ? query
-              : buffer.substring(starts[match], ends[match]),
-          inserted: replacement,
-        ),
-      );
-      at = ends[match];
-    }
+    final edit = ReplaceAllEdit.of(
+      buffer,
+      starts,
+      ends,
+      matcher,
+      replaceInput.text,
+      caretWas: was.extent,
+    );
     surface.replaceRange(
-      first,
-      at,
-      out.toString(),
-      caret: SelectionModel.at(caret),
+      edit.start,
+      edit.end,
+      edit.text,
+      caret: SelectionModel.at(edit.caret),
       verbatim: true,
-      hunks: hunks,
+      hunks: edit.hunks,
+    );
+    _moveScope(
+      buffer,
+      buffer.revision,
+      edit.start,
+      edit.end - edit.start,
+      edit.text.length,
     );
     _run(reveal: false);
   }
@@ -422,6 +579,21 @@ final class SourceFindController extends ChangeNotifier
     }
   }
 
+  @override
+  (int, int)? scopeWithin(int start, int end) {
+    final scope = _scope;
+    if (!_visible ||
+        scope == null ||
+        scope.end <= start ||
+        scope.start >= end) {
+      return null;
+    }
+    return (
+      (scope.start < start ? start : scope.start) - start,
+      (scope.end > end ? end : scope.end) - start,
+    );
+  }
+
   /// Finds the query again when the note has changed since it was last
   /// searched — or the query has, which a long note's matches follow a moment
   /// late (#1330) — so a step or a replacement never acts on stale offsets,
@@ -432,7 +604,8 @@ final class SourceFindController extends ChangeNotifier
     if (!identical(buffer, _buffer) ||
         buffer.revision != _revision ||
         findInput.text != _matchedQuery ||
-        _caseSensitive != _matchedCase) {
+        _options != _matchedOptions ||
+        _scope?.clampTo(buffer.length) != _matchedScope) {
       _debounce?.cancel();
       // At once: the caller acts on the matches it asks for.
       _run(reveal: false, sync: true);
@@ -453,30 +626,64 @@ final class SourceFindController extends ChangeNotifier
     _slice?.cancel();
     final scan = ++_scanId;
     final revision = buffer.revision;
-    final pattern = _pattern(query);
+    final matcher = _matcherFor(query);
+    if (matcher.error != null) {
+      // Not a pattern: nothing is found, and the bar says so.
+      _clear();
+      _queryError = matcher.error;
+      notifyListeners();
+      return;
+    }
+    if (!identical(_scopeBuffer, buffer)) _scope = null;
+    final scope = _scope?.clampTo(buffer.length);
     final starts = <int>[];
     final ends = <int>[];
     var line = 0;
     var offset = 0;
+    var last = buffer.lineCount;
+    if (scope != null) {
+      line = buffer.lineOf(scope.start);
+      offset = buffer.offsetOfLine(line);
+      if (scope.isEmpty) last = line;
+    }
     // A slice of lines, then the frame back: a long note's matches arrive
-    // over several turns instead of one freeze.
+    // over several turns instead of one freeze. What a pattern costs is not
+    // in the lines, so its slice is the time it took.
     void slice() {
       if (scan != _scanId || buffer.revision != revision) return;
       slices++;
-      final stop = sync || buffer.length <= _immediateLimit
-          ? buffer.lineCount
-          : min(buffer.lineCount, line + _sliceLines);
+      final timed = matcher.isPattern && !sync;
+      final cut = !sync && !timed && buffer.length > _immediateLimit;
+      final stop = cut ? min(last, line + _sliceLines) : last;
+      final watch = timed ? (Stopwatch()..start()) : null;
+      final began = line;
       for (; line < stop && starts.length < _maxMatches; line++) {
+        if (scope != null && offset >= scope.end) {
+          line = last;
+          break;
+        }
+        if (watch != null &&
+            line > began &&
+            (line & _timeCheck) == 0 &&
+            watch.elapsed >= _sliceTime) {
+          break;
+        }
         linesRead++;
-        final text = buffer.lineAt(line);
-        _matchLine(text, offset, query, pattern, starts, ends);
-        offset += text.length + buffer.terminatorAt(line).length;
+        offset += matcher.scanLine(
+          buffer,
+          line,
+          offset,
+          scope,
+          starts,
+          ends,
+          _maxMatches,
+        );
       }
-      if (line < buffer.lineCount && starts.length < _maxMatches) {
+      if (line < last && starts.length < _maxMatches) {
         _slice = Timer(Duration.zero, slice);
         return;
       }
-      _finish(buffer, query, starts, ends, reveal: reveal, from: from);
+      _finish(buffer, query, starts, ends, scope, reveal: reveal, from: from);
     }
 
     slice();
@@ -487,7 +694,8 @@ final class SourceFindController extends ChangeNotifier
     SourceBuffer buffer,
     String query,
     List<int> starts,
-    List<int> ends, {
+    List<int> ends,
+    FindRange? scope, {
     required bool reveal,
     int? from,
   }) {
@@ -496,7 +704,9 @@ final class SourceFindController extends ChangeNotifier
     _buffer = buffer;
     _revision = buffer.revision;
     _matchedQuery = query;
-    _matchedCase = _caseSensitive;
+    _matchedOptions = _options;
+    _matchedScope = scope;
+    _queryError = null;
     _capped = starts.length >= _maxMatches;
     final surface = _surface();
     final anchor = from ?? surface?.selection.clampTo(buffer.length).start ?? 0;
@@ -510,39 +720,13 @@ final class SourceFindController extends ChangeNotifier
     notifyListeners();
   }
 
-  /// The case-insensitive pattern for [query], or null when the search is
-  /// case sensitive. A pattern, not a lowered copy: lowering can change a
-  /// string's length (`İ`), and the offsets have to be the note's.
-  RegExp? _pattern(String query) => _caseSensitive
-      ? null
-      : RegExp(RegExp.escape(query), caseSensitive: false, unicode: true);
-
-  /// Adds the matches of [query] in [text], which starts at [base] in the
-  /// note, to [starts] and [ends].
-  void _matchLine(
-    String text,
-    int base,
-    String query,
-    RegExp? pattern,
-    List<int> starts,
-    List<int> ends, [
-    int limit = _maxMatches,
-  ]) {
-    if (pattern == null) {
-      var at = text.indexOf(query);
-      while (at >= 0 && starts.length < limit) {
-        starts.add(base + at);
-        ends.add(base + at + query.length);
-        at = text.indexOf(query, at + query.length);
-      }
-      return;
+  /// The matcher for [query] with the toggles as they are.
+  FindMatcher _matcherFor(String query) {
+    final held = _matcher;
+    if (held != null && held.query == query && held.options == _options) {
+      return held;
     }
-    for (final match in pattern.allMatches(text)) {
-      if (match.end == match.start) continue;
-      starts.add(base + match.start);
-      ends.add(base + match.end);
-      if (starts.length >= limit) break;
-    }
+    return _matcher = FindMatcher(query, _options);
   }
 
   /// The scan in progress, and its turn.
@@ -551,6 +735,12 @@ final class SourceFindController extends ChangeNotifier
 
   /// How many lines a slice of a long note's scan reads.
   static const int _sliceLines = 20000;
+
+  /// How long a slice of a scan with a pattern runs before the frame comes
+  /// back, and how often (every this many lines, less one) it looks at the
+  /// clock.
+  static const Duration _sliceTime = Duration(milliseconds: 8);
+  static const int _timeCheck = 31;
 
   /// How many lines the scans have read, for a test to see that a
   /// replacement does not read the note again.
@@ -578,7 +768,9 @@ final class SourceFindController extends ChangeNotifier
     _buffer = null;
     _revision = -1;
     _matchedQuery = '';
-    _matchedCase = _caseSensitive;
+    _matchedOptions = _options;
+    _matchedScope = null;
+    _queryError = null;
     _capped = false;
   }
 

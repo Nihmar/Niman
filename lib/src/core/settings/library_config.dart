@@ -92,6 +92,7 @@ final class LibraryConfig {
     this.indentWidth = defaultIndentWidth,
     this.newCardsPerDay = defaultNewCardsPerDay,
     this.editorToolbar = '',
+    this.findOptions = '',
     this.uiTextScale = defaultTextScale,
     this.noteTextScale = defaultTextScale,
     this.sourceFont = defaultSourceFont,
@@ -287,6 +288,10 @@ final class LibraryConfig {
   /// The arranged editor toolbar; empty means the shipped one.
   final String editorToolbar;
 
+  /// The find bar's toggles that are on, as `FindOptions.encode` writes them
+  /// (#1394); empty when none is.
+  final String findOptions;
+
   /// How much larger than shipped the interface text is (default 1.0).
   ///
   /// Per library rather than per install (user, 2026-09-09): the size a
@@ -399,6 +404,7 @@ final class LibraryConfig {
     int? indentWidth,
     int? newCardsPerDay,
     String? editorToolbar,
+    String? findOptions,
     double? uiTextScale,
     double? noteTextScale,
     SourceFont? sourceFont,
@@ -457,6 +463,7 @@ final class LibraryConfig {
       indentWidth: indentWidth ?? this.indentWidth,
       newCardsPerDay: newCardsPerDay ?? this.newCardsPerDay,
       editorToolbar: editorToolbar ?? this.editorToolbar,
+      findOptions: findOptions ?? this.findOptions,
       uiTextScale: uiTextScale ?? this.uiTextScale,
       noteTextScale: noteTextScale ?? this.noteTextScale,
       sourceFont: sourceFont ?? this.sourceFont,
@@ -515,6 +522,7 @@ final class LibraryConfig {
     'todoCollapsedSections',
     'treeView',
     'editorToolbar',
+    'findOptions',
     'uiTextScale',
     'noteTextScale',
     'sourceFont',
@@ -609,6 +617,7 @@ final class LibraryConfig {
         indentWidth == other.indentWidth &&
         newCardsPerDay == other.newCardsPerDay &&
         editorToolbar == other.editorToolbar &&
+        findOptions == other.findOptions &&
         uiTextScale == other.uiTextScale &&
         noteTextScale == other.noteTextScale &&
         sourceFont == other.sourceFont &&

@@ -1057,6 +1057,16 @@ final class GalicianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Sensibilidade a maiúsculas/minúsculas';
   @override
+  String get editorFindWholeWordTooltip => 'Palabra completa';
+  @override
+  String get editorFindRegexTooltip => 'Expresión regular';
+  @override
+  String get editorFindInSelectionTooltip => 'Na selección';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Conservar maiúsculas';
+  @override
+  String get editorFindInvalidPattern => 'Patrón non válido';
+  @override
   String get editorFindPreviousTooltip => 'Coincidencia anterior';
   @override
   String get editorFindNextTooltip => 'Coincidencia seguinte';

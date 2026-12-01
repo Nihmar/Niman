@@ -542,6 +542,7 @@ void main() {
         indentWidth: 4,
         newCardsPerDay: 35,
         editorToolbar: 'link,-bold',
+        findOptions: 'case,regex',
         readableLineLength: false,
         noteColumnWidth: 900,
         typewriter: true,
@@ -573,6 +574,7 @@ void main() {
         'indentWidth',
         'newCardsPerDay',
         'editorToolbar',
+        'findOptions',
         'enabledEditors',
         'treeWidth',
         'readableLineLength',
@@ -791,6 +793,22 @@ void main() {
       expect(off.libraryJsonMap()['tidyOnClose'], isFalse);
       expect(off.deviceJsonMap().containsKey('tidyOnClose'), isFalse);
     });
+
+    test(
+      'the find bar toggles are a device key, none on by default (#1394)',
+      () {
+        expect(LibraryConfig.defaults.findOptions, '');
+        expect(LibraryConfig.deviceKeys, contains('findOptions'));
+        final on = LibraryConfig.defaults.copyWith(findOptions: 'regex,word');
+        expect(on.deviceJsonMap()['findOptions'], 'regex,word');
+        expect(on.libraryJsonMap().containsKey('findOptions'), isFalse);
+        expect(LibraryConfig.fromJsonMap(on.toJsonMap()), on);
+        expect(
+          LibraryConfig.fromJsonMap(const {'findOptions': 3}).findOptions,
+          '',
+        );
+      },
+    );
 
     test('the Files pane view is a device key, list by default (#727)', () {
       expect(LibraryConfig.defaults.treeView, TreeView.list);

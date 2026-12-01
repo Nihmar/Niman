@@ -27,6 +27,7 @@ final class NoteEditorOptions {
     this.cascadeChecklist = true,
     this.frontmatterPanel = true,
     this.linkPreview = true,
+    this.findOptions = '',
   });
 
   /// Whether the editor shows the row-number column (settings toggle).
@@ -83,4 +84,8 @@ final class NoteEditorOptions {
   /// pressing and holding it in the read view on a touch screen previews
   /// the note it points at (settings, #846).
   final bool linkPreview;
+
+  /// The find bar's toggles that are on, as this device keeps them (#1394):
+  /// what `FindOptions.encode` wrote.
+  final String findOptions;
 }

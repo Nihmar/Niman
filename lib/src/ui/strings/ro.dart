@@ -1070,6 +1070,16 @@ final class RomanianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Distinge majusculele de minuscule';
   @override
+  String get editorFindWholeWordTooltip => 'Cuvinte întregi';
+  @override
+  String get editorFindRegexTooltip => 'Expresie regulată';
+  @override
+  String get editorFindInSelectionTooltip => 'În selecție';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Păstrează majusculele';
+  @override
+  String get editorFindInvalidPattern => 'Model nevalid';
+  @override
   String get editorFindPreviousTooltip => 'Potrivirea anterioară';
   @override
   String get editorFindNextTooltip => 'Potrivirea următoare';

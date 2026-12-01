@@ -1065,6 +1065,16 @@ final class GermanStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Groß-/Kleinschreibung beachten';
   @override
+  String get editorFindWholeWordTooltip => 'Ganzes Wort';
+  @override
+  String get editorFindRegexTooltip => 'Regulärer Ausdruck';
+  @override
+  String get editorFindInSelectionTooltip => 'In Auswahl';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Schreibung beibehalten';
+  @override
+  String get editorFindInvalidPattern => 'Ungültiges Muster';
+  @override
   String get editorFindPreviousTooltip => 'Vorheriger Treffer';
   @override
   String get editorFindNextTooltip => 'Nächster Treffer';

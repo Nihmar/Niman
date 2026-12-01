@@ -1057,6 +1057,16 @@ final class LithuanianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Skirti didžiąsias ir mažąsias raides';
   @override
+  String get editorFindWholeWordTooltip => 'Ištisi žodžiai';
+  @override
+  String get editorFindRegexTooltip => 'Reguliarioji išraiška';
+  @override
+  String get editorFindInSelectionTooltip => 'Pažymėtame';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Išlaikyti raidžių dydį';
+  @override
+  String get editorFindInvalidPattern => 'Netinkamas šablonas';
+  @override
   String get editorFindPreviousTooltip => 'Ankstesnis rezultatas';
   @override
   String get editorFindNextTooltip => 'Kitas rezultatas';

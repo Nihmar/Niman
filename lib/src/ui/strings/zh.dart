@@ -989,6 +989,16 @@ final class ChineseStrings extends Strings {
   @override
   String get editorFindCaseTooltip => '区分大小写';
   @override
+  String get editorFindWholeWordTooltip => '全字匹配';
+  @override
+  String get editorFindRegexTooltip => '正则表达式';
+  @override
+  String get editorFindInSelectionTooltip => '在选区内';
+  @override
+  String get editorFindPreserveCaseTooltip => '保留大小写';
+  @override
+  String get editorFindInvalidPattern => '无效的模式';
+  @override
   String get editorFindPreviousTooltip => '上一个匹配';
   @override
   String get editorFindNextTooltip => '下一个匹配';

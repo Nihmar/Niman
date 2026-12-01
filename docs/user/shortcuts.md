@@ -187,6 +187,10 @@ Editor find/replace follows the familiar bindings:
 - `Enter` / `Shift+Enter` — next / previous result (`Enter` in the
   replacement field replaces the match instead)
 - `Tab` / `Shift+Tab` — between the query and the replacement fields
+- While the bar has the focus, the find options (also buttons on the bar):
+  `Alt+C` match case, `Alt+W` whole word, `Alt+R` regular expression,
+  `Alt+L` in selection, `Alt+P` preserve case (`⌥⌘` instead of `Alt` on a Mac
+  and an iPad's keyboard, where `⌥` alone types a letter)
 
 - `Ctrl/⌘+D` — look up the selection, or the word at the caret, in a panel
   under it (see [organization](organization.md#looking-up-a-word)). It is the

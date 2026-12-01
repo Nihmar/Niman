@@ -1051,6 +1051,16 @@ final class LatvianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Atšķirt lielos un mazos burtus';
   @override
+  String get editorFindWholeWordTooltip => 'Veseli vārdi';
+  @override
+  String get editorFindRegexTooltip => 'Regulārā izteiksme';
+  @override
+  String get editorFindInSelectionTooltip => 'Atlasē';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Saglabāt burtu reģistru';
+  @override
+  String get editorFindInvalidPattern => 'Nederīgs šablons';
+  @override
   String get editorFindPreviousTooltip => 'Iepriekšējais rezultāts';
   @override
   String get editorFindNextTooltip => 'Nākamais rezultāts';

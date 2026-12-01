@@ -732,6 +732,13 @@ final class AppStrings {
   static String get editorFindHint => _s.editorFindHint;
   static String get editorReplaceHint => _s.editorReplaceHint;
   static String get editorFindCaseTooltip => _s.editorFindCaseTooltip;
+  static String get editorFindWholeWordTooltip => _s.editorFindWholeWordTooltip;
+  static String get editorFindRegexTooltip => _s.editorFindRegexTooltip;
+  static String get editorFindInSelectionTooltip =>
+      _s.editorFindInSelectionTooltip;
+  static String get editorFindPreserveCaseTooltip =>
+      _s.editorFindPreserveCaseTooltip;
+  static String get editorFindInvalidPattern => _s.editorFindInvalidPattern;
   static String get editorFindPreviousTooltip => _s.editorFindPreviousTooltip;
   static String get editorFindNextTooltip => _s.editorFindNextTooltip;
   static String get editorFindCloseTooltip => _s.editorFindCloseTooltip;

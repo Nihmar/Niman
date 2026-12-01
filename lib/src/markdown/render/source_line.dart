@@ -65,6 +65,7 @@ final class SourceLine extends StatelessWidget {
     required this.deadLinks,
     required this.templateProblems,
     required this.found,
+    required this.scope,
     required this.rowColor,
     required this.fold,
     required this.onFold,
@@ -194,6 +195,10 @@ final class SourceLine extends StatelessWidget {
   /// The find bar's matches on this line, local, and whether each is the
   /// current one.
   final List<(int, int, bool)> found;
+
+  /// The range of this line the find bar holds the search to (find in
+  /// selection, #1394), local, or null: shown behind the matches.
+  final (int, int)? scope;
 
   /// The light behind the caret's row (typewriter mode), or null.
   final Color? rowColor;

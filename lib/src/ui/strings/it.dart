@@ -1065,6 +1065,16 @@ final class ItalianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Distingui maiuscole';
   @override
+  String get editorFindWholeWordTooltip => 'Parola intera';
+  @override
+  String get editorFindRegexTooltip => 'Espressione regolare';
+  @override
+  String get editorFindInSelectionTooltip => 'Nella selezione';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Mantieni maiuscole';
+  @override
+  String get editorFindInvalidPattern => 'Modello non valido';
+  @override
   String get editorFindPreviousTooltip => 'Corrispondenza precedente';
   @override
   String get editorFindNextTooltip => 'Corrispondenza successiva';

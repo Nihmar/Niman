@@ -247,6 +247,13 @@ abstract interface class LibraryPreferences {
   /// Sets (and persists) the editor-toolbar layout.
   Future<void> setEditorToolbar(String layout);
 
+  /// The find bar's toggles that are on, as `FindOptions.encode` writes them
+  /// (#1394): kept on this device.
+  Future<String> get findOptions;
+
+  /// Sets (and persists) the find bar's toggles.
+  Future<void> setFindOptions(String options);
+
   /// The interface text size, as a multiplier of the shipped one
   /// (default 1.0). Applied by the app root, which also multiplies the
   /// platform's own scale.

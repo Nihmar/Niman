@@ -118,6 +118,16 @@ final class SourceLineMarks {
     return matches.within(start, start + buffer.lineLengthAt(index)).toList();
   }
 
+  /// The range the find bar holds the search to — find in selection, #1394 —
+  /// on line [index], as offsets local to it, or null.
+  (int, int)? scopeIn(int index) {
+    final matches = _findMatches();
+    if (matches == null) return null;
+    final buffer = _buffer();
+    final start = buffer.offsetOfLine(index);
+    return matches.scopeWithin(start, start + buffer.lineLengthAt(index));
+  }
+
   /// `[from, to)` of the note, as offsets local to line [index], or null.
   (int, int)? _rangeIn(int index, int from, int to) {
     final buffer = _buffer();

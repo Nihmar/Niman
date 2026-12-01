@@ -1065,6 +1065,16 @@ final class PolishStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Uwzględnij wielkość liter';
   @override
+  String get editorFindWholeWordTooltip => 'Całe wyrazy';
+  @override
+  String get editorFindRegexTooltip => 'Wyrażenie regularne';
+  @override
+  String get editorFindInSelectionTooltip => 'W zaznaczeniu';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Zachowaj wielkość liter';
+  @override
+  String get editorFindInvalidPattern => 'Nieprawidłowy wzorzec';
+  @override
   String get editorFindPreviousTooltip => 'Poprzednie dopasowanie';
   @override
   String get editorFindNextTooltip => 'Następne dopasowanie';

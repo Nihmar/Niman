@@ -1050,6 +1050,16 @@ final class DanishStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Store/små bogstaver';
   @override
+  String get editorFindWholeWordTooltip => 'Hele ord';
+  @override
+  String get editorFindRegexTooltip => 'Regulært udtryk';
+  @override
+  String get editorFindInSelectionTooltip => 'I markeringen';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Bevar store/små bogstaver';
+  @override
+  String get editorFindInvalidPattern => 'Ugyldigt mønster';
+  @override
   String get editorFindPreviousTooltip => 'Forrige match';
   @override
   String get editorFindNextTooltip => 'Næste match';

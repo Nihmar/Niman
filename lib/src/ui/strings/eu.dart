@@ -1056,6 +1056,16 @@ final class BasqueStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Maiuskula/minuszkula';
   @override
+  String get editorFindWholeWordTooltip => 'Hitz osoa';
+  @override
+  String get editorFindRegexTooltip => 'Adierazpen erregularra';
+  @override
+  String get editorFindInSelectionTooltip => 'Hautapenean';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Mantendu maiuskulak/minuskulak';
+  @override
+  String get editorFindInvalidPattern => 'Eredu baliogabea';
+  @override
   String get editorFindPreviousTooltip => 'Aurreko emaitza';
   @override
   String get editorFindNextTooltip => 'Hurrengo emaitza';

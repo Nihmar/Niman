@@ -1059,6 +1059,16 @@ final class BulgarianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Различава главни и малки букви';
   @override
+  String get editorFindWholeWordTooltip => 'Цели думи';
+  @override
+  String get editorFindRegexTooltip => 'Регулярен израз';
+  @override
+  String get editorFindInSelectionTooltip => 'В избраното';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Запазване на регистъра';
+  @override
+  String get editorFindInvalidPattern => 'Невалиден шаблон';
+  @override
   String get editorFindPreviousTooltip => 'Предишен резултат';
   @override
   String get editorFindNextTooltip => 'Следващ резултат';

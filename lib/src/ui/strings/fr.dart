@@ -1074,6 +1074,16 @@ final class FrenchStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Respecter la casse';
   @override
+  String get editorFindWholeWordTooltip => 'Mot entier';
+  @override
+  String get editorFindRegexTooltip => 'Expression régulière';
+  @override
+  String get editorFindInSelectionTooltip => 'Dans la sélection';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Conserver la casse';
+  @override
+  String get editorFindInvalidPattern => 'Motif non valide';
+  @override
   String get editorFindPreviousTooltip => 'Correspondance précédente';
   @override
   String get editorFindNextTooltip => 'Correspondance suivante';

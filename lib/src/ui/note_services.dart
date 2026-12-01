@@ -36,6 +36,7 @@ final class NoteServices {
     this.importImage,
     this.readClipboardFiles,
     this.onOpenNote,
+    this.keepFindOptions,
   });
 
   /// The library root (T-M2-09): relative image links in the preview
@@ -122,4 +123,8 @@ final class NoteServices {
   /// Opens a note by library-relative path, then (optionally) jumps to a
   /// heading; the shell implements it (T-M3-07).
   final void Function(String path, String? anchor)? onOpenNote;
+
+  /// Keeps the find bar's toggles for this device (#1394); null keeps them
+  /// for the note only.
+  final void Function(String options)? keepFindOptions;
 }

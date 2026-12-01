@@ -1047,6 +1047,16 @@ final class EnglishStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Match case';
   @override
+  String get editorFindWholeWordTooltip => 'Whole word';
+  @override
+  String get editorFindRegexTooltip => 'Regular expression';
+  @override
+  String get editorFindInSelectionTooltip => 'In selection';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Preserve case';
+  @override
+  String get editorFindInvalidPattern => 'Invalid pattern';
+  @override
   String get editorFindPreviousTooltip => 'Previous match';
   @override
   String get editorFindNextTooltip => 'Next match';

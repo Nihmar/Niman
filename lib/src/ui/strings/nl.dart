@@ -1063,6 +1063,16 @@ final class DutchStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Hoofdlettergevoelig';
   @override
+  String get editorFindWholeWordTooltip => 'Hele woorden';
+  @override
+  String get editorFindRegexTooltip => 'Reguliere expressie';
+  @override
+  String get editorFindInSelectionTooltip => 'In selectie';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Hoofdletters behouden';
+  @override
+  String get editorFindInvalidPattern => 'Ongeldig patroon';
+  @override
   String get editorFindPreviousTooltip => 'Vorige match';
   @override
   String get editorFindNextTooltip => 'Volgende match';

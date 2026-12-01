@@ -1060,6 +1060,16 @@ final class HungarianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Nagy és kisbetűk megkülönböztetése';
   @override
+  String get editorFindWholeWordTooltip => 'Egész szó';
+  @override
+  String get editorFindRegexTooltip => 'Reguláris kifejezés';
+  @override
+  String get editorFindInSelectionTooltip => 'A kijelölésben';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Kis- és nagybetűk megőrzése';
+  @override
+  String get editorFindInvalidPattern => 'Érvénytelen minta';
+  @override
   String get editorFindPreviousTooltip => 'Előző találat';
   @override
   String get editorFindNextTooltip => 'Következő találat';

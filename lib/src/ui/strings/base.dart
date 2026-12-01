@@ -602,6 +602,11 @@ abstract base class Strings {
   String get editorFindHint;
   String get editorReplaceHint;
   String get editorFindCaseTooltip;
+  String get editorFindWholeWordTooltip;
+  String get editorFindRegexTooltip;
+  String get editorFindInSelectionTooltip;
+  String get editorFindPreserveCaseTooltip;
+  String get editorFindInvalidPattern;
   String get editorFindPreviousTooltip;
   String get editorFindNextTooltip;
   String get editorFindCloseTooltip;

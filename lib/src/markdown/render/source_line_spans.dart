@@ -28,6 +28,7 @@ typedef _Ink = ({
   (int, int)? selected,
   (int, int)? composing,
   List<(int, int, bool)> found,
+  (int, int)? scope,
 });
 
 /// The colour a selected run is painted with.
@@ -37,6 +38,9 @@ const Color _selectionColor = Color(0x553B82F6);
 /// one the bar is on.
 const Color _matchColor = Color(0x55FFB300);
 const Color _currentMatchColor = Color(0xAAFF8F00);
+
+/// The range a search in the selection is held to, behind the matches.
+const Color _scopeColor = Color(0x22FFB300);
 
 /// The line's runs, as the paragraph draws them.
 extension SourceLineSpans on SourceLine {
@@ -75,6 +79,7 @@ extension SourceLineSpans on SourceLine {
               match.$3,
             ),
       ],
+      scope: _clipTo(scope, start, end),
     );
     var at = start;
     for (final token in styled.tokens) {
@@ -258,10 +263,12 @@ extension SourceLineSpans on SourceLine {
     final chosen = ink == null ? selected : ink.selected;
     final written = ink == null ? composing : ink.composing;
     final matches = ink == null ? found : ink.found;
+    final held = ink == null ? scope : ink.scope;
     final cuts = <int>{start, end};
     for (final range in <(int, int)?>[
       chosen,
       written,
+      held,
       for (final match in matches) (match.$1, match.$2),
       for (final hidden in concealed) (hidden.$1, hidden.$2),
     ]) {
@@ -284,6 +291,11 @@ extension SourceLineSpans on SourceLine {
           piece = hidden.$3;
           whole = hidden.whole;
         }
+      }
+      if (inside(held)) {
+        piece = (piece ?? const TextStyle()).copyWith(
+          background: Paint()..color = _scopeColor,
+        );
       }
       if (inside(chosen)) {
         piece = (piece ?? const TextStyle()).copyWith(

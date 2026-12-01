@@ -1062,6 +1062,16 @@ final class SpanishStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Distinguir mayúsculas';
   @override
+  String get editorFindWholeWordTooltip => 'Palabra completa';
+  @override
+  String get editorFindRegexTooltip => 'Expresión regular';
+  @override
+  String get editorFindInSelectionTooltip => 'En la selección';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Conservar mayúsculas';
+  @override
+  String get editorFindInvalidPattern => 'Patrón no válido';
+  @override
   String get editorFindPreviousTooltip => 'Coincidencia anterior';
   @override
   String get editorFindNextTooltip => 'Coincidencia siguiente';

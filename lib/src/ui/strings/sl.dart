@@ -1061,6 +1061,16 @@ final class SlovenianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Razlikuj velike in male črke';
   @override
+  String get editorFindWholeWordTooltip => 'Cele besede';
+  @override
+  String get editorFindRegexTooltip => 'Regularni izraz';
+  @override
+  String get editorFindInSelectionTooltip => 'V izboru';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Ohrani velikost črk';
+  @override
+  String get editorFindInvalidPattern => 'Neveljaven vzorec';
+  @override
   String get editorFindPreviousTooltip => 'Prejšnji zadetek';
   @override
   String get editorFindNextTooltip => 'Naslednji zadetek';

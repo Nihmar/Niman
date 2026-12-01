@@ -999,6 +999,16 @@ final class JapaneseStrings extends Strings {
   @override
   String get editorFindCaseTooltip => '大文字 / 小文字を区別';
   @override
+  String get editorFindWholeWordTooltip => '単語単位';
+  @override
+  String get editorFindRegexTooltip => '正規表現';
+  @override
+  String get editorFindInSelectionTooltip => '選択範囲内';
+  @override
+  String get editorFindPreserveCaseTooltip => '大文字 / 小文字を保持';
+  @override
+  String get editorFindInvalidPattern => '無効なパターン';
+  @override
   String get editorFindPreviousTooltip => '前の一致';
   @override
   String get editorFindNextTooltip => '次の一致';

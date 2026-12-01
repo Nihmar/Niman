@@ -319,6 +319,7 @@ final class ShellNotePanes {
     createNote: noteSaverFor(controller),
     createNoteStream: noteStreamSaverFor(controller),
     createMissingNote: missingNoteCreatorFor(controller),
+    keepFindOptions: settings.setFindOptions,
   );
 
   /// [note] with its text zoomed by a pinch (#538): each step shown at

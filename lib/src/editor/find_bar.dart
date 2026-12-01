@@ -4,6 +4,7 @@
 /// row, the replace row, the match counter and the navigation buttons.
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/editor/note_column.dart';
@@ -20,6 +21,21 @@ abstract interface class FindBarModel implements Listenable {
 
   /// Whether the query is matched case-sensitively.
   bool get caseSensitive;
+
+  /// Whether the query is a regular expression (#1394).
+  bool get regex;
+
+  /// Whether a match has to be a whole word.
+  bool get wholeWord;
+
+  /// Whether a replacement takes the case of the match it replaces.
+  bool get preserveCase;
+
+  /// Whether the search is held to a range of the note.
+  bool get inSelection;
+
+  /// Why the query is not a valid pattern, or null when it is one.
+  String? get queryError;
 
   /// How many matches the query has.
   int get matchCount;
@@ -49,6 +65,18 @@ abstract interface class FindBarModel implements Listenable {
 
   /// Flips case sensitivity.
   void toggleCaseSensitive();
+
+  /// Flips the regular expression.
+  void toggleRegex();
+
+  /// Flips whole words.
+  void toggleWholeWord();
+
+  /// Flips holding the search to the selection.
+  void toggleInSelection();
+
+  /// Flips the case a replacement keeps.
+  void togglePreserveCase();
 
   /// Goes to the next match, wrapping around.
   void nextMatch();
@@ -89,11 +117,42 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
   /// Height of one row of the bar.
   static const double _rowHeight = 44;
 
+  /// How wide the bar has to be for its option toggles to share the query's
+  /// row; on a narrower one (a phone) they have a row of their own.
+  static const double _wideBar = 560;
+
   @override
   Size get preferredSize => Size(
     double.infinity,
     controller.visible && controller.replaceMode ? _rowHeight * 2 : _rowHeight,
   );
+
+  /// The key of an option toggle, as the tooltip names it: `Alt+R`, and
+  /// `⌥⌘R` where the modifier is the Mac's.
+  static String keyLabel(String letter, {TargetPlatform? platform}) =>
+      _isApple(platform) ? '⌥⌘$letter' : 'Alt+$letter';
+
+  static bool _isApple(TargetPlatform? platform) =>
+      switch (platform ?? defaultTargetPlatform) {
+        TargetPlatform.macOS || TargetPlatform.iOS => true,
+        _ => false,
+      };
+
+  /// The option keys: `Alt+C` case, `Alt+W` whole word, `Alt+R` regular
+  /// expression, `Alt+L` in selection and `Alt+P` preserve case — `⌥⌘` on a
+  /// Mac, where `⌥` alone types a letter.
+  Map<ShortcutActivator, VoidCallback> _optionKeys() {
+    final apple = _isApple(null);
+    SingleActivator key(LogicalKeyboardKey letter) =>
+        SingleActivator(letter, alt: true, meta: apple);
+    return <ShortcutActivator, VoidCallback>{
+      key(LogicalKeyboardKey.keyC): controller.toggleCaseSensitive,
+      key(LogicalKeyboardKey.keyW): controller.toggleWholeWord,
+      key(LogicalKeyboardKey.keyR): controller.toggleRegex,
+      key(LogicalKeyboardKey.keyL): controller.toggleInSelection,
+      key(LogicalKeyboardKey.keyP): controller.togglePreserveCase,
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -109,6 +168,7 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
         const SingleActivator(LogicalKeyboardKey.f3): controller.nextMatch,
         const SingleActivator(LogicalKeyboardKey.f3, shift: true):
             controller.previousMatch,
+        ..._optionKeys(),
         // The page keys walk the results.
         const SingleActivator(LogicalKeyboardKey.pageDown):
             controller.nextMatch,
@@ -142,12 +202,20 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
         children: [
           NoteColumnPadding(
             column: column,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _findRow(theme),
-                if (controller.replaceMode) _replaceRow(theme),
-              ],
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                // The toggles share the query's row where there is room for
+                // them, and are a row of their own where there is not.
+                final wide = constraints.maxWidth >= _wideBar;
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _findRow(theme, wide: wide),
+                    if (!wide) _optionsRow(theme),
+                    if (controller.replaceMode) _replaceRow(theme),
+                  ],
+                );
+              },
             ),
           ),
           const Divider(height: 1, thickness: 1),
@@ -156,9 +224,15 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
     );
   }
 
-  Widget _findRow(ThemeData theme) {
+  Widget _findRow(ThemeData theme, {required bool wide}) {
     final count = controller.matchCount;
-    final label = count == 0 ? '0' : '${controller.matchIndex + 1}/$count';
+    final invalid = controller.queryError != null;
+    final label = invalid
+        ? AppStrings.editorFindInvalidPattern
+        : count == 0
+        ? '0'
+        : '${controller.matchIndex + 1}/$count';
+    final error = theme.colorScheme.error;
     return SizedBox(
       height: _rowHeight,
       child: Row(
@@ -186,7 +260,11 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
               controller: controller.findInput,
               focusNode: controller.findFocus,
               autofocus: true,
-              style: theme.textTheme.bodyMedium,
+              // A query that is not a pattern is written in the error colour,
+              // and the bar says it where the count would be.
+              style: invalid
+                  ? theme.textTheme.bodyMedium?.copyWith(color: error)
+                  : theme.textTheme.bodyMedium,
               decoration: InputDecoration(
                 hintText: AppStrings.editorFindHint,
                 border: InputBorder.none,
@@ -197,16 +275,18 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
               onSubmitted: (_) => controller.nextMatch(),
             ),
           ),
-          Text(label, style: theme.textTheme.bodySmall),
-          const SizedBox(width: 8),
-          _iconButton(
-            key: Key('$keyPrefix-find-case'),
-            tooltip: AppStrings.editorFindCaseTooltip,
-            icon: Icons.text_fields,
-            active: controller.caseSensitive,
-            theme: theme,
-            onPressed: controller.toggleCaseSensitive,
+          Tooltip(
+            message: controller.queryError ?? '',
+            child: Text(
+              label,
+              key: Key('$keyPrefix-find-count'),
+              style: invalid
+                  ? theme.textTheme.bodySmall?.copyWith(color: error)
+                  : theme.textTheme.bodySmall,
+            ),
           ),
+          const SizedBox(width: 8),
+          if (wide) ..._toggles(theme),
           _iconButton(
             key: Key('$keyPrefix-find-prev'),
             tooltip: AppStrings.editorFindPreviousTooltip,
@@ -233,6 +313,54 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
     );
   }
 
+  /// The toggles of what a query means: the case, whole words, a regular
+  /// expression and the selection.
+  List<Widget> _toggles(ThemeData theme) => <Widget>[
+    _toggle(
+      key: Key('$keyPrefix-find-case'),
+      tooltip: AppStrings.editorFindCaseTooltip,
+      letter: 'C',
+      icon: Icons.text_fields,
+      active: controller.caseSensitive,
+      theme: theme,
+      onPressed: controller.toggleCaseSensitive,
+    ),
+    _toggle(
+      key: Key('$keyPrefix-find-word'),
+      tooltip: AppStrings.editorFindWholeWordTooltip,
+      letter: 'W',
+      icon: Icons.abc,
+      active: controller.wholeWord,
+      theme: theme,
+      onPressed: controller.toggleWholeWord,
+    ),
+    _toggle(
+      key: Key('$keyPrefix-find-regex'),
+      tooltip: AppStrings.editorFindRegexTooltip,
+      letter: 'R',
+      glyph: '.*',
+      active: controller.regex,
+      theme: theme,
+      onPressed: controller.toggleRegex,
+    ),
+    _toggle(
+      key: Key('$keyPrefix-find-selection'),
+      tooltip: AppStrings.editorFindInSelectionTooltip,
+      letter: 'L',
+      icon: Icons.select_all,
+      active: controller.inSelection,
+      theme: theme,
+      onPressed: controller.toggleInSelection,
+    ),
+  ];
+
+  /// The toggles on a row of their own, under a narrow bar's query: where the
+  /// replace row has its own, so that nothing moves as the bar changes.
+  Widget _optionsRow(ThemeData theme) => SizedBox(
+    height: _rowHeight - 8,
+    child: Row(children: [const SizedBox(width: 48), ..._toggles(theme)]),
+  );
+
   Widget _replaceRow(ThemeData theme) => SizedBox(
     height: _rowHeight,
     child: Row(
@@ -251,6 +379,15 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
             ),
             onSubmitted: (_) => controller.replaceMatch(),
           ),
+        ),
+        _toggle(
+          key: Key('$keyPrefix-replace-case'),
+          tooltip: AppStrings.editorFindPreserveCaseTooltip,
+          letter: 'P',
+          glyph: 'Ab',
+          active: controller.preserveCase,
+          theme: theme,
+          onPressed: controller.togglePreserveCase,
         ),
         _iconButton(
           key: Key('$keyPrefix-replace-one'),
@@ -281,20 +418,58 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
     required IconData icon,
     required ThemeData theme,
     VoidCallback? onPressed,
-    bool active = false,
   }) => _unfocusable(
     IconButton(
       key: key,
       tooltip: tooltip,
-      icon: Icon(
-        icon,
-        size: 18,
-        color: active ? theme.colorScheme.primary : null,
-      ),
+      icon: Icon(icon, size: 18),
       visualDensity: VisualDensity.compact,
       onPressed: onPressed,
     ),
   );
+
+  /// A toggle: an [icon] or a [glyph] written out, in the primary colour on a
+  /// tint while it is on, with its key (`Alt+[letter]`) in the tooltip.
+  Widget _toggle({
+    required Key key,
+    required String tooltip,
+    required String letter,
+    required bool active,
+    required ThemeData theme,
+    required VoidCallback onPressed,
+    IconData? icon,
+    String? glyph,
+  }) {
+    final colour = active ? theme.colorScheme.primary : null;
+    return _unfocusable(
+      Semantics(
+        toggled: active,
+        child: IconButton(
+          key: key,
+          tooltip: '$tooltip (${keyLabel(letter)})',
+          isSelected: active,
+          icon: icon != null
+              ? Icon(icon, size: 18, color: colour)
+              : Text(
+                  glyph!,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    fontFamily: 'monospace',
+                    color: colour,
+                  ),
+                ),
+          style: IconButton.styleFrom(
+            backgroundColor: active
+                ? theme.colorScheme.primary.withAlpha(36)
+                : null,
+          ),
+          visualDensity: VisualDensity.compact,
+          onPressed: onPressed,
+        ),
+      ),
+    );
+  }
 
   /// [button], left out of the Tab order: Tab goes from the query to the
   /// replacement and back, the fields a keyboard types in, and the buttons

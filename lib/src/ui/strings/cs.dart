@@ -1055,6 +1055,16 @@ final class CzechStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Rozlišovat velká a malá písmena';
   @override
+  String get editorFindWholeWordTooltip => 'Celá slova';
+  @override
+  String get editorFindRegexTooltip => 'Regulární výraz';
+  @override
+  String get editorFindInSelectionTooltip => 'Ve výběru';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Zachovat velikost písmen';
+  @override
+  String get editorFindInvalidPattern => 'Neplatný vzor';
+  @override
   String get editorFindPreviousTooltip => 'Předchozí shoda';
   @override
   String get editorFindNextTooltip => 'Následující shoda';

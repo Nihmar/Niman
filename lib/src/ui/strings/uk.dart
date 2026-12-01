@@ -1056,6 +1056,16 @@ final class UkrainianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Відмінювати великі та малі літери';
   @override
+  String get editorFindWholeWordTooltip => 'Цілі слова';
+  @override
+  String get editorFindRegexTooltip => 'Регулярний вираз';
+  @override
+  String get editorFindInSelectionTooltip => 'У виділеному';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Зберігати регістр';
+  @override
+  String get editorFindInvalidPattern => 'Недійсний шаблон';
+  @override
   String get editorFindPreviousTooltip => 'Попередній результат';
   @override
   String get editorFindNextTooltip => 'Наступний результат';

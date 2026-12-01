@@ -1064,6 +1064,16 @@ final class CatalanStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Sensibilitat a majúscules i minúscules';
   @override
+  String get editorFindWholeWordTooltip => 'Paraula sencera';
+  @override
+  String get editorFindRegexTooltip => 'Expressió regular';
+  @override
+  String get editorFindInSelectionTooltip => 'A la selecció';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Conserva les majúscules';
+  @override
+  String get editorFindInvalidPattern => 'Patró no vàlid';
+  @override
   String get editorFindPreviousTooltip => 'Coincidència anterior';
   @override
   String get editorFindNextTooltip => 'Coincidència següent';

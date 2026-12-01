@@ -368,10 +368,52 @@ always those of the query in the bar: pressing Next, Replace or Replace all
 right after changing the query, on a note long enough that its matches arrive
 a moment late, searches again first rather than acting on the old ones.
 
-What the bar does and does not do: the query and the replacement are plain
-text, one line each — a line break cannot be typed or pasted into either, so a
-query never spans lines — matched letter by letter, ignoring case unless the
-case button is on. There is no regular expression and no whole-word option.
+What the bar does and does not do: the query and the replacement are one line
+each — a line break cannot be typed or pasted into either, so a query never
+spans lines. A query is matched letter by letter, ignoring case, unless one of
+the options beside it says otherwise. On a phone the options have a row of
+their own under the query.
+
+**Options.** Each is a button on the bar and a key while the bar has the focus
+(`Alt+…`, `⌥⌘…` on a Mac). Match case, whole word, regular expression and
+preserve case are remembered on the device, per library, as the writer left
+them; *in selection* is not, as it is a range of one note.
+
+- **Match case** (`Alt+C`): `a` and `A` are different letters.
+- **Whole word** (`Alt+W`): a match is not part of a longer word — a word is a
+  run of letters, digits and `_`, with their accents, as the caret's word
+  motions read it. `cat` is not found in `concat` or `cats`, and is in `(cat)`.
+  A match that itself begins or ends with something that is not a word
+  character (`(cat)`, `-x`) is not held to the side it does so on. It
+  combines with a regular expression.
+- **Regular expression** (`Alt+R`): the query is a Dart regular expression
+  (`\d+`, `(?<year>\d{4})`, `^`, `\p{L}+`), read one line at a time — the
+  note is never joined, so `^` and `$` are those of each line, and a pattern
+  cannot match across a line break. Case follows *match case*. A pattern that
+  is not valid colours the query and says *Invalid pattern* in place of the
+  count (the tooltip on it says why); nothing is found and nothing is
+  replaced. A pattern that matches nothing (`^`, `$`, `a*`) is a match
+  too, so replacing `^` with `> ` quotes every line. The replacement may name
+  the match's groups: `$1`…`$99`, `$<name>`, `$0` or `$&` for the whole match,
+  and `$$` for a dollar sign; one that names nothing is written as it stands.
+  Without the option the replacement is plain text, `$` included. A very long
+  note is searched in turns, so the app stays usable, but a pattern that backtracks
+  badly (`(a+)+b`) can still make one line slow: a regular expression cannot be
+  interrupted while it runs.
+- **In selection** (`Alt+L`): the search is held to a range of the note. With
+  several lines selected as the bar opens, that selection is the range; with
+  the bar open, select some text and turn the option on. The range is shown
+  behind the matches, and follows the edits made in the note — the
+  replacements included: text written at either edge of it is inside it. A match
+  has to lie wholly inside; the lines after the last one are not touched even by
+  `^`. Turning the option off, or closing the bar, lets go of the range. With
+  nothing selected the option stays off.
+- **Preserve case** (`Alt+P`, on the replacement row): a replacement takes the
+  case of the match it replaces — all capitals gives all capitals, all lower
+  case gives all lower case, a capital first letter gives a capital first
+  letter (`Word` → `Replacement`, `WORD` → `REPLACEMENT`, `word` →
+  `replacement`). A mixed match (`wORD`) leaves the replacement as written.
+  With a regular expression, the groups are put in first.
 
 ### Copy and paste
 

@@ -1057,6 +1057,16 @@ final class SlovakStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Rozlišovať veľké a malé písmená';
   @override
+  String get editorFindWholeWordTooltip => 'Celé slová';
+  @override
+  String get editorFindRegexTooltip => 'Regulárny výraz';
+  @override
+  String get editorFindInSelectionTooltip => 'Vo výbere';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Zachovať veľkosť písmen';
+  @override
+  String get editorFindInvalidPattern => 'Neplatný vzor';
+  @override
   String get editorFindPreviousTooltip => 'Predchádzajúci výsledok';
   @override
   String get editorFindNextTooltip => 'Nasledujúci výsledok';

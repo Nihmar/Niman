@@ -1055,6 +1055,16 @@ final class AlbanianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Përputhje e shkrimit';
   @override
+  String get editorFindWholeWordTooltip => 'Fjalë të plota';
+  @override
+  String get editorFindRegexTooltip => 'Shprehje e rregullt';
+  @override
+  String get editorFindInSelectionTooltip => 'Në përzgjedhje';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Ruaj shkronjat e mëdha/të vogla';
+  @override
+  String get editorFindInvalidPattern => 'Model i pavlefshëm';
+  @override
   String get editorFindPreviousTooltip => 'Përputhja e mëparshme';
   @override
   String get editorFindNextTooltip => 'Përputhja tjetër';

@@ -1059,6 +1059,16 @@ final class BosnianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Razlikuj veličinu slova';
   @override
+  String get editorFindWholeWordTooltip => 'Cijele riječi';
+  @override
+  String get editorFindRegexTooltip => 'Regularni izraz';
+  @override
+  String get editorFindInSelectionTooltip => 'U odabiru';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Sačuvaj velika i mala slova';
+  @override
+  String get editorFindInvalidPattern => 'Neispravan obrazac';
+  @override
   String get editorFindPreviousTooltip => 'Prethodno podudaranje';
   @override
   String get editorFindNextTooltip => 'Sljedeće podudaranje';

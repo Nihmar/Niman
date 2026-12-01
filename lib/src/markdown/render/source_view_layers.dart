@@ -281,6 +281,7 @@ final class SourceViewLayers {
       misspelled: marks.misspelledIn(index),
       deadLinks: marks.deadLinksIn(index, styled),
       found: marks.foundIn(index),
+      scope: marks.scopeIn(index),
       templateProblems: controls.hints.problemsIn(index),
       misspelledColor: Theme.of(context).colorScheme.error,
       width: width,

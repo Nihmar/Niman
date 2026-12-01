@@ -1050,6 +1050,16 @@ final class NorwegianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Skiller store og små bokstaver';
   @override
+  String get editorFindWholeWordTooltip => 'Hele ord';
+  @override
+  String get editorFindRegexTooltip => 'Regulært uttrykk';
+  @override
+  String get editorFindInSelectionTooltip => 'I markeringen';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Behold store/små bokstaver';
+  @override
+  String get editorFindInvalidPattern => 'Ugyldig mønster';
+  @override
   String get editorFindPreviousTooltip => 'Forrige treff';
   @override
   String get editorFindNextTooltip => 'Neste treff';

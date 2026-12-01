@@ -1046,6 +1046,16 @@ final class TurkishStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Büyük/küçük harf eşleşmesi';
   @override
+  String get editorFindWholeWordTooltip => 'Tam sözcük';
+  @override
+  String get editorFindRegexTooltip => 'Düzenli ifade';
+  @override
+  String get editorFindInSelectionTooltip => 'Seçimde';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Harf büyüklüğünü koru';
+  @override
+  String get editorFindInvalidPattern => 'Geçersiz desen';
+  @override
   String get editorFindPreviousTooltip => 'Önceki eşleşme';
   @override
   String get editorFindNextTooltip => 'Sonraki eşleşme';

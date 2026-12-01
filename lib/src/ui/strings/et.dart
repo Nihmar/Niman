@@ -1048,6 +1048,16 @@ final class EstonianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Suur- ja väiketundlik';
   @override
+  String get editorFindWholeWordTooltip => 'Terved sõnad';
+  @override
+  String get editorFindRegexTooltip => 'Regulaaravaldis';
+  @override
+  String get editorFindInSelectionTooltip => 'Valikus';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Säilita suurtähed';
+  @override
+  String get editorFindInvalidPattern => 'Kehtetu muster';
+  @override
   String get editorFindPreviousTooltip => 'Eelmine tulemus';
   @override
   String get editorFindNextTooltip => 'Järgmine tulemus';

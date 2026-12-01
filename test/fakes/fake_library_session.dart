@@ -771,6 +771,14 @@ final class FakeLibrarySession
   }
 
   @override
+  Future<String> get findOptions async => _config.findOptions;
+
+  @override
+  Future<void> setFindOptions(String options) async {
+    _config = _config.copyWith(findOptions: options);
+  }
+
+  @override
   Future<double> get uiTextScale async => _config.uiTextScale;
 
   @override

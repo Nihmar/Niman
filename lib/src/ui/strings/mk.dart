@@ -1064,6 +1064,16 @@ final class MacedonianStrings extends Strings {
   @override
   String get editorFindCaseTooltip => 'Совпаѓање големина на букви';
   @override
+  String get editorFindWholeWordTooltip => 'Цели зборови';
+  @override
+  String get editorFindRegexTooltip => 'Регуларен израз';
+  @override
+  String get editorFindInSelectionTooltip => 'Во изборот';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Зачувај големина на букви';
+  @override
+  String get editorFindInvalidPattern => 'Неважечки шаблон';
+  @override
   String get editorFindPreviousTooltip => 'Претходно совпаѓање';
   @override
   String get editorFindNextTooltip => 'Следно совпаѓање';

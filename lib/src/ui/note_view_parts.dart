@@ -104,6 +104,8 @@ final class NoteViewParts {
   late final SourceFindController sourceFind = SourceFindController(
     surface: () => session.surface,
     onClose: focus.requestFocus,
+    remembered: () => view.options.findOptions,
+    onOptionsChanged: (options) => view.services.keepFindOptions?.call(options),
   );
 
   /// The open note's lifecycle (#1257): its load, its reload, loading /
