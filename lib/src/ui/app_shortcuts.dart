@@ -158,6 +158,10 @@ enum AppCommand {
   /// Select the lines, line breaks included (#1391).
   selectLine,
 
+  /// Put the caret on the bracket that pairs with the one it stands next to
+  /// (#1405).
+  goToMatchingBracket,
+
   /// Wrap the selection, or the caret's line, in an HTML comment, or take
   /// the comment off (#1392).
   toggleComment,
@@ -463,6 +467,11 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
     AppCommand.selectLine,
     SingleActivator(LogicalKeyboardKey.keyL, control: true),
   ),
+  // VS Code's Go to Bracket (#1405).
+  AppShortcut(
+    AppCommand.goToMatchingBracket,
+    SingleActivator(LogicalKeyboardKey.backslash, control: true, shift: true),
+  ),
   // VS Code's comment and join keys (#1392); the case and the sorts ship
   // with none, as there.
   AppShortcut(
@@ -640,6 +649,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.insertLineBelow => AppStrings.commandInsertLineBelow,
   AppCommand.insertLineAbove => AppStrings.commandInsertLineAbove,
   AppCommand.selectLine => AppStrings.commandSelectLine,
+  AppCommand.goToMatchingBracket => AppStrings.commandGoToMatchingBracket,
   AppCommand.toggleComment => AppStrings.commandToggleComment,
   AppCommand.joinLines => AppStrings.commandJoinLines,
   AppCommand.changeToUpperCase => AppStrings.commandUpperCase,

@@ -66,6 +66,7 @@ final class SourceLine extends StatelessWidget {
     required this.templateProblems,
     required this.found,
     required this.scope,
+    required this.brackets,
     required this.rowColor,
     required this.fold,
     required this.onFold,
@@ -199,6 +200,10 @@ final class SourceLine extends StatelessWidget {
   /// The range of this line the find bar holds the search to (find in
   /// selection, #1394), local, or null: shown behind the matches.
   final (int, int)? scope;
+
+  /// The brackets boxed on this line (#1405): the caret's and its pair,
+  /// local, each with whether it has its pair.
+  final List<(int, bool)> brackets;
 
   /// The light behind the caret's row (typewriter mode), or null.
   final Color? rowColor;

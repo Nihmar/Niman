@@ -3532,6 +3532,8 @@ final class HungarianStrings extends Strings {
   @override
   String get commandSelectLine => 'Sor kijelölése';
   @override
+  String get commandGoToMatchingBracket => 'Ugrás a megfelelő zárójelre';
+  @override
   String get commandToggleComment => 'Megjegyzés be/ki';
   @override
   String get commandJoinLines => 'Sorok egyesítése';

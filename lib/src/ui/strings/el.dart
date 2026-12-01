@@ -3640,6 +3640,8 @@ final class GreekStrings extends Strings {
   @override
   String get commandSelectLine => 'Επιλογή γραμμής';
   @override
+  String get commandGoToMatchingBracket => 'Μετάβαση στην αντίστοιχη παρένθεση';
+  @override
   String get commandToggleComment => 'Εναλλαγή σχολίου';
   @override
   String get commandJoinLines => 'Συγχώνευση γραμμών';

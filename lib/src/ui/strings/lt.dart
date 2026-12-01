@@ -3560,6 +3560,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get commandSelectLine => 'Pasirinkti eilutę';
   @override
+  String get commandGoToMatchingBracket => 'Eiti prie atitinkamo skliaustelio';
+  @override
   String get commandToggleComment => 'Perjungti komentarą';
   @override
   String get commandJoinLines => 'Sujungti eilutes';

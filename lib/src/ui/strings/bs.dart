@@ -3548,6 +3548,8 @@ final class BosnianStrings extends Strings {
   @override
   String get commandSelectLine => 'Odaberi red';
   @override
+  String get commandGoToMatchingBracket => 'Idi na odgovarajuću zagradu';
+  @override
   String get commandToggleComment => 'Uključi/isključi komentar';
   @override
   String get commandJoinLines => 'Spoji redove';

@@ -3603,6 +3603,8 @@ final class GermanStrings extends Strings {
   @override
   String get commandSelectLine => 'Zeile auswählen';
   @override
+  String get commandGoToMatchingBracket => 'Zur passenden Klammer springen';
+  @override
   String get commandToggleComment => 'Kommentar umschalten';
   @override
   String get commandJoinLines => 'Zeilen verbinden';

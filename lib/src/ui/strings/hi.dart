@@ -3472,6 +3472,8 @@ final class HindiStrings extends Strings {
   @override
   String get commandSelectLine => 'पंक्ति चुनें';
   @override
+  String get commandGoToMatchingBracket => 'मिलते ब्रैकेट पर जाएँ';
+  @override
   String get commandToggleComment => 'टिप्पणी टॉगल करें';
   @override
   String get commandJoinLines => 'पंक्तियाँ जोड़ें';

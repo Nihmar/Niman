@@ -3557,6 +3557,8 @@ final class BasqueStrings extends Strings {
   @override
   String get commandSelectLine => 'Hautatu lerroa';
   @override
+  String get commandGoToMatchingBracket => 'Joan parekatutako parentesira';
+  @override
   String get commandToggleComment => 'Txandakatu iruzkina';
   @override
   String get commandJoinLines => 'Elkartu lerroak';

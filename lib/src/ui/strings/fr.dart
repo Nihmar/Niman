@@ -3632,6 +3632,9 @@ final class FrenchStrings extends Strings {
   @override
   String get commandSelectLine => 'Sélectionner la ligne';
   @override
+  String get commandGoToMatchingBracket =>
+      'Aller à la parenthèse correspondante';
+  @override
   String get commandToggleComment => 'Basculer le commentaire';
   @override
   String get commandJoinLines => 'Joindre les lignes';

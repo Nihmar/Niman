@@ -37,6 +37,7 @@ final class SourceLineCommands {
     required this._isPlainLine,
     required this._tableExit,
     required this._select,
+    required this._bracketTarget,
     required this._replace,
     required this._restoreFolds,
   });
@@ -62,6 +63,9 @@ final class SourceLineCommands {
 
   /// Makes a selection the view's, scrolled into view.
   final void Function(SelectionModel next) _select;
+
+  /// Where the caret goes to reach the bracket's partner, or null.
+  final int? Function() _bracketTarget;
 
   /// The view's one way to edit the note.
   final LineReplace _replace;
@@ -95,6 +99,9 @@ final class SourceLineCommands {
       case LineCommand.select:
         final next = selectLineSelection(buffer, selection);
         if (next != null) _select(next);
+      case LineCommand.goToMatchingBracket:
+        final target = _bracketTarget();
+        if (target != null) _select(selection.collapsedTo(target));
       case LineCommand.toggleComment:
         _apply(toggleCommentEdit(buffer, selection));
       case LineCommand.join:

@@ -25,6 +25,10 @@ enum LineCommand {
   /// Select the lines, line breaks included; again, one line more.
   select,
 
+  /// Put the caret on the other bracket of the pair it stands next to
+  /// (#1405).
+  goToMatchingBracket,
+
   /// Wrap the selection, or the caret's line, in an HTML comment; inside
   /// one, take it off.
   toggleComment,

@@ -672,10 +672,13 @@ like the shortcuts, and a pinned command still shows only where it can
 run.
 
 **Line commands** (move, copy, delete, open and select lines) and the line
-transforms (comment, join, case, sort) are keys and palette entries on every
-platform, and the palette is the way to them on a phone or a tablet without a
-keyboard (see [editing](editing.md#line-commands) and
-[line transforms](editing.md#line-transforms)).
+transforms (comment, join, case, sort) and Go to matching bracket are keys and
+palette entries on every platform, and the palette is the way to them on a
+phone or a tablet without a keyboard (see
+[editing](editing.md#line-commands) and
+[line transforms](editing.md#line-transforms)); the boxes around the bracket
+the caret is next to show on all of them too, and
+[matching bracket](editing.md#matching-bracket) says how.
 
 **Keyboard shortcuts** can be changed wherever there is a keyboard: on
 Linux, Windows and macOS, and on Android, iPadOS and iOS with a hardware

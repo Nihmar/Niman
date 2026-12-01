@@ -3564,6 +3564,8 @@ final class DutchStrings extends Strings {
   @override
   String get commandSelectLine => 'Regel selecteren';
   @override
+  String get commandGoToMatchingBracket => 'Ga naar het bijbehorende haakje';
+  @override
   String get commandToggleComment => 'Commentaar in-/uitschakelen';
   @override
   String get commandJoinLines => 'Regels samenvoegen';

@@ -3548,6 +3548,8 @@ final class ItalianStrings extends Strings {
   @override
   String get commandSelectLine => 'Seleziona riga';
   @override
+  String get commandGoToMatchingBracket => 'Vai alla parentesi corrispondente';
+  @override
   String get commandToggleComment => 'Attiva/disattiva commento';
   @override
   String get commandJoinLines => 'Unisci righe';

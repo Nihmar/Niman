@@ -3498,6 +3498,8 @@ final class DanishStrings extends Strings {
   @override
   String get commandSelectLine => 'Markér linje';
   @override
+  String get commandGoToMatchingBracket => 'Gå til tilsvarende parentes';
+  @override
   String get commandToggleComment => 'Skift kommentar';
   @override
   String get commandJoinLines => 'Saml linjer';

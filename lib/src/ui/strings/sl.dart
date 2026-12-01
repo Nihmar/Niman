@@ -3542,6 +3542,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get commandSelectLine => 'Izberi vrstico';
   @override
+  String get commandGoToMatchingBracket => 'Pojdi na ustrezni oklepaj';
+  @override
   String get commandToggleComment => 'Preklopi komentar';
   @override
   String get commandJoinLines => 'Združi vrstice';

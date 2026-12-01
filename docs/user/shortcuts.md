@@ -106,13 +106,16 @@ Lines, in the editor, source or live (see [editing](editing.md#line-commands)):
   list or quote marks as Enter does (in a table in live mode they leave the
   table)
 - `Ctrl+L` — select the line, with its line break; again, one more line
+- `Ctrl+Shift+\` — go to the bracket that pairs with the one next to the caret
+  (see [editing](editing.md#matching-bracket)); where the backslash needs
+  `AltGr`, give it another key in Settings → Keyboard shortcuts
 - `Ctrl+/` — comment the selection or the line (`<!-- … -->`), or take the
   comment off; `Ctrl+J` — join the lines with one space. Upper case, lower
   case, title case and Sort lines have no key as shipped: give them one in
   Settings → Keyboard shortcuts (see [editing](editing.md#line-transforms))
 
 On a Mac, where `⌥↑` and `⌥↓` go to the line's ends, move is `⌃⌥↑` / `⌃⌥↓` and
-copy `⇧⌃⌥↑` / `⇧⌃⌥↓`, and the others are `⇧⌘K`, `⌘↩`, `⇧⌘↩`, `⌘L`, `⌘/` and
+copy `⇧⌃⌥↑` / `⇧⌃⌥↓`, and the others are `⇧⌘K`, `⌘↩`, `⇧⌘↩`, `⌘L`, `⇧⌘\`, `⌘/` and
 `⌘J`. These commands are in the palette, changeable in Settings → Keyboard
 shortcuts, and a key does nothing while a text field outside the note has the
 keyboard.

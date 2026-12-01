@@ -3476,6 +3476,8 @@ final class TurkishStrings extends Strings {
   @override
   String get commandSelectLine => 'Satırı seç';
   @override
+  String get commandGoToMatchingBracket => 'Eşleşen ayraca git';
+  @override
   String get commandToggleComment => 'Yorumu aç/kapat';
   @override
   String get commandJoinLines => 'Satırları birleştir';

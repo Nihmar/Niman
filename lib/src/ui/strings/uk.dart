@@ -3561,6 +3561,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get commandSelectLine => 'Виділити рядок';
   @override
+  String get commandGoToMatchingBracket => 'Перейти до парної дужки';
+  @override
   String get commandToggleComment => 'Перемкнути коментар';
   @override
   String get commandJoinLines => 'Об’єднати рядки';

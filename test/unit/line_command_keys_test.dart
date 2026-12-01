@@ -140,6 +140,14 @@ void main() {
       const SingleActivator(LogicalKeyboardKey.keyL, control: true),
     );
     expectKeys(
+      AppCommand.goToMatchingBracket,
+      const SingleActivator(
+        LogicalKeyboardKey.backslash,
+        control: true,
+        shift: true,
+      ),
+    );
+    expectKeys(
       AppCommand.toggleComment,
       const SingleActivator(LogicalKeyboardKey.slash, control: true),
     );
@@ -161,6 +169,7 @@ void main() {
     expect(keys(AppCommand.insertLineBelow), startsWith('⌘'));
     expect(keys(AppCommand.insertLineAbove), startsWith('⇧⌘'));
     expect(keys(AppCommand.selectLine), '⌘L');
+    expect(keys(AppCommand.goToMatchingBracket), r'⇧⌘\');
     expect(keys(AppCommand.toggleComment), '⌘/');
     expect(keys(AppCommand.joinLines), '⌘J');
   });

@@ -1417,6 +1417,32 @@ commands ship with none, as in VS Code.
   case, equal lines in the order they had. The last line of a note that does
   not end with a line break is still the last one afterwards.
 
+### Matching bracket
+
+With the caret right after or right before a `(`, `[` or `{` or its closer, the
+bracket and the one it pairs with are boxed, in Source mode and in the code of
+Live mode; a bracket with no pair is boxed in the error colour instead. The
+bracket before the caret is the one looked at first. Nothing is boxed while
+something is selected.
+
+The pair is found when the caret moves, not as the note is drawn, and the
+search is bounded so it costs nothing on a huge note: it reads at most 10 000
+characters from the bracket, and never goes out of the block the caret is in
+— a paragraph, a list item, a code block — so a `(` and a `)` in two paragraphs
+are no pair. Each kind is counted on its own, so the `[` and `{` between a `(`
+and its `)` are not looked at. In prose the brackets inside a code span are
+left out; in a code block everything in the block is counted, as code is
+written with brackets that nothing else says anything about. An escaped
+bracket counts like any other, and in a table that Live mode draws as a grid
+nothing is boxed, as there is no source to box.
+
+**Go to matching bracket** (`Ctrl+Shift+\`, `⇧⌘\` on a Mac) puts the caret on
+the other bracket of the pair: after a closer, before an opener, so that
+pressing it again comes back. It is in the command palette (**Editor**), is
+changeable in Settings → Keyboard shortcuts, and is offered while the note is
+open in an editor. Where the backslash needs `AltGr`, as on an Italian or a
+German keyboard, give the command another key there.
+
 ### Move to tasks
 
 Turns the checkbox items under the cursor or the selection into tasks of the

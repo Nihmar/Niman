@@ -3505,6 +3505,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get commandSelectLine => 'Merk linje';
   @override
+  String get commandGoToMatchingBracket => 'Gå til tilsvarende parentes';
+  @override
   String get commandToggleComment => 'Veksle kommentar';
   @override
   String get commandJoinLines => 'Slå sammen linjer';

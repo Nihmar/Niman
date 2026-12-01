@@ -283,6 +283,7 @@ final class SourceViewLayers {
       deadLinks: marks.deadLinksIn(index, styled),
       found: marks.foundIn(index),
       scope: marks.scopeIn(index),
+      brackets: marks.bracketsIn(index),
       templateProblems: controls.hints.problemsIn(index),
       misspelledColor: Theme.of(context).colorScheme.error,
       width: width,

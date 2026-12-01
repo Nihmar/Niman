@@ -3216,6 +3216,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get commandSelectLine => '行を選択';
   @override
+  String get commandGoToMatchingBracket => '対応する括弧へ移動';
+  @override
   String get commandToggleComment => 'コメントを切り替え';
   @override
   String get commandJoinLines => '行を結合';

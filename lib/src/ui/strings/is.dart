@@ -3516,6 +3516,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get commandSelectLine => 'Velja línu';
   @override
+  String get commandGoToMatchingBracket => 'Fara í samsvarandi sviga';
+  @override
   String get commandToggleComment => 'Víxla athugasemd';
   @override
   String get commandJoinLines => 'Sameina línur';

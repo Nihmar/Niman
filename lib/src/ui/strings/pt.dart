@@ -3541,6 +3541,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get commandSelectLine => 'Selecionar linha';
   @override
+  String get commandGoToMatchingBracket => 'Ir para o parêntese correspondente';
+  @override
   String get commandToggleComment => 'Alternar comentário';
   @override
   String get commandJoinLines => 'Juntar linhas';

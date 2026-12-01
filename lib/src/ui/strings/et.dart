@@ -3469,6 +3469,8 @@ final class EstonianStrings extends Strings {
   @override
   String get commandSelectLine => 'Vali rida';
   @override
+  String get commandGoToMatchingBracket => 'Mine vastavale sulule';
+  @override
   String get commandToggleComment => 'Lülita kommentaar sisse/välja';
   @override
   String get commandJoinLines => 'Ühenda read';

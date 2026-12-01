@@ -3547,6 +3547,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get commandSelectLine => 'Zgjidh rreshtin';
   @override
+  String get commandGoToMatchingBracket => 'Shko te kllapa përkatëse';
+  @override
   String get commandToggleComment => 'Ndërro komentin';
   @override
   String get commandJoinLines => 'Bashko rreshtat';

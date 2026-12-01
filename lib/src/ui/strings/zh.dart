@@ -3121,6 +3121,8 @@ final class ChineseStrings extends Strings {
   @override
   String get commandSelectLine => '选择行';
   @override
+  String get commandGoToMatchingBracket => '转到匹配的括号';
+  @override
   String get commandToggleComment => '切换注释';
   @override
   String get commandJoinLines => '合并行';

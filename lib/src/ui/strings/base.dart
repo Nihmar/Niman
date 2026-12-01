@@ -562,6 +562,9 @@ abstract base class Strings {
   /// The palette's Select line.
   String get commandSelectLine;
 
+  /// The palette's Go to matching bracket (#1405).
+  String get commandGoToMatchingBracket;
+
   /// The palette's Toggle comment (#1392).
   String get commandToggleComment;
 

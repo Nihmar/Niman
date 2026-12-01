@@ -3537,6 +3537,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get commandSelectLine => 'Избери реда';
   @override
+  String get commandGoToMatchingBracket => 'Към съответната скоба';
+  @override
   String get commandToggleComment => 'Превключване на коментар';
   @override
   String get commandJoinLines => 'Обединяване на редове';

@@ -16,6 +16,7 @@ import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/edit/source_input.dart';
 import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/markdown/render/link_run.dart';
+import 'package:niman/src/markdown/render/source_brackets.dart';
 import 'package:niman/src/markdown/render/source_editor_controls.dart';
 import 'package:niman/src/markdown/render/source_editor_layout.dart';
 import 'package:niman/src/markdown/render/source_folds.dart';
@@ -118,6 +119,8 @@ final class SourceEditor extends ChangeNotifier {
     readsInBackground: readsInBackground,
     progressiveLines: () => progressiveLines,
     landed: () {
+      // What is code, for the bracket's pair, is read again.
+      matchingBrackets.invalidate();
       rebuild();
       // The colours landing is also the formats landing: until they are
       // read, the caret's line has no tokens and the toolbar would show
@@ -663,6 +666,15 @@ final class SourceEditor extends ChangeNotifier {
     onPaste: () => actions.onPaste,
   );
 
+  /// The caret's bracket and its pair, boxed in the lines (#1405).
+  late final SourceBrackets matchingBrackets = SourceBrackets(
+    buffer: () => buffer,
+    selection: () => selection,
+    blockOf: (line) => styler?.blockOf(line),
+    inCode: typing.inCodeAt,
+    live: () => look.hideMarkers,
+  );
+
   /// The line commands: move, duplicate, delete, insert and select lines
   /// (#1391).
   late final SourceLineCommands lineCommands = SourceLineCommands(
@@ -673,6 +685,7 @@ final class SourceEditor extends ChangeNotifier {
     isPlainLine: typing.isPlainLine,
     tableExit: () => controls.tableKeys.exit(),
     select: (next) => applySelection(next, rebuild: true, reveal: true),
+    bracketTarget: () => matchingBrackets.jumpTarget,
     // A step of its own, as every command the shell asks for.
     replace: (start, end, text, {caret, verbatim = false}) => replaceRange(
       start,
@@ -741,7 +754,9 @@ final class SourceEditor extends ChangeNotifier {
     final wasRange = !selection.isCollapsed;
     _ownSelection = clamped;
     layout.caret.upstreamAt = upstream ? clamped.extent : null;
-    if (rebuild || !clamped.isCollapsed || wasRange) this.rebuild();
+    // A caret that moved among brackets changes what is boxed.
+    final boxed = matchingBrackets.refresh();
+    if (rebuild || !clamped.isCollapsed || wasRange || boxed) this.rebuild();
     layout.caret.spot.value = layout.caret.spotOf(clamped.extent);
     if (suggest) controls.suggest.refresh();
     onSelection?.call(clamped);

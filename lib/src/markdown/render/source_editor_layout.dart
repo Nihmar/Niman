@@ -152,6 +152,7 @@ final class SourceEditorLayout {
     deadLinks: () => editor.services.deadLinks,
     linkHrefAt: (index, start) => editor.styler?.linkHrefAt(index, start),
     findMatches: () => editor.services.findMatches,
+    brackets: () => editor.matchingBrackets,
   );
 
   /// The caret as the lines and the toolbar are told it: its spot, its

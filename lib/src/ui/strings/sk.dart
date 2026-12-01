@@ -3531,6 +3531,8 @@ final class SlovakStrings extends Strings {
   @override
   String get commandSelectLine => 'Vybrať riadok';
   @override
+  String get commandGoToMatchingBracket => 'Prejsť na zodpovedajúcu zátvorku';
+  @override
   String get commandToggleComment => 'Prepnúť komentár';
   @override
   String get commandJoinLines => 'Spojiť riadky';

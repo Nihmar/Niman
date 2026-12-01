@@ -3560,6 +3560,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get commandSelectLine => 'Вылучыць радок';
   @override
+  String get commandGoToMatchingBracket => 'Перайсці да парнай дужкі';
+  @override
   String get commandToggleComment => 'Пераключыць каментарый';
   @override
   String get commandJoinLines => 'Аб’яднаць радкі';

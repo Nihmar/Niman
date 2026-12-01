@@ -3582,6 +3582,8 @@ final class RomanianStrings extends Strings {
   @override
   String get commandSelectLine => 'Selectează linia';
   @override
+  String get commandGoToMatchingBracket => 'Salt la paranteza corespunzătoare';
+  @override
   String get commandToggleComment => 'Comută comentariul';
   @override
   String get commandJoinLines => 'Îmbină liniile';

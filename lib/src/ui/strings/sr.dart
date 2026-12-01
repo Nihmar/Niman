@@ -3542,6 +3542,8 @@ final class SerbianStrings extends Strings {
   @override
   String get commandSelectLine => 'Изабери ред';
   @override
+  String get commandGoToMatchingBracket => 'Иди на одговарајућу заграду';
+  @override
   String get commandToggleComment => 'Укључи/искључи коментар';
   @override
   String get commandJoinLines => 'Споји редове';

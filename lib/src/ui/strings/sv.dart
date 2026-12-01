@@ -3531,6 +3531,8 @@ final class SwedishStrings extends Strings {
   @override
   String get commandSelectLine => 'Markera rad';
   @override
+  String get commandGoToMatchingBracket => 'Gå till matchande parentes';
+  @override
   String get commandToggleComment => 'Växla kommentar';
   @override
   String get commandJoinLines => 'Sammanfoga rader';

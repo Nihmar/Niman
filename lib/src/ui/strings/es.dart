@@ -3571,6 +3571,8 @@ final class SpanishStrings extends Strings {
   @override
   String get commandSelectLine => 'Seleccionar línea';
   @override
+  String get commandGoToMatchingBracket => 'Ir al corchete correspondiente';
+  @override
   String get commandToggleComment => 'Alternar comentario';
   @override
   String get commandJoinLines => 'Unir líneas';

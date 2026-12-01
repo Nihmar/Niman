@@ -3542,6 +3542,8 @@ final class GalicianStrings extends Strings {
   @override
   String get commandSelectLine => 'Seleccionar a liña';
   @override
+  String get commandGoToMatchingBracket => 'Ir ao corchete correspondente';
+  @override
   String get commandToggleComment => 'Alternar comentario';
   @override
   String get commandJoinLines => 'Unir liñas';

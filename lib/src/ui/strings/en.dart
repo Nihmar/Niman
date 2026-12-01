@@ -3472,6 +3472,8 @@ final class EnglishStrings extends Strings {
   @override
   String get commandSelectLine => 'Select line';
   @override
+  String get commandGoToMatchingBracket => 'Go to matching bracket';
+  @override
   String get commandToggleComment => 'Toggle comment';
   @override
   String get commandJoinLines => 'Join lines';

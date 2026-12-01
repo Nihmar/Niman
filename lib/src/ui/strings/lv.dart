@@ -3512,6 +3512,8 @@ final class LatvianStrings extends Strings {
   @override
   String get commandSelectLine => 'Atlasīt rindu';
   @override
+  String get commandGoToMatchingBracket => 'Pāriet uz atbilstošo iekavu';
+  @override
   String get commandToggleComment => 'Pārslēgt komentāru';
   @override
   String get commandJoinLines => 'Apvienot rindas';

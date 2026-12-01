@@ -3549,6 +3549,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get commandSelectLine => 'Избери ред';
   @override
+  String get commandGoToMatchingBracket => 'Оди до соодветната заграда';
+  @override
   String get commandToggleComment => 'Вклучи/исклучи коментар';
   @override
   String get commandJoinLines => 'Спој ги редовите';

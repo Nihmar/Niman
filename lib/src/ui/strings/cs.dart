@@ -3520,6 +3520,8 @@ final class CzechStrings extends Strings {
   @override
   String get commandSelectLine => 'Vybrat řádek';
   @override
+  String get commandGoToMatchingBracket => 'Přejít na odpovídající závorku';
+  @override
   String get commandToggleComment => 'Přepnout komentář';
   @override
   String get commandJoinLines => 'Spojit řádky';

@@ -3579,6 +3579,8 @@ final class CatalanStrings extends Strings {
   @override
   String get commandSelectLine => 'Selecciona la línia';
   @override
+  String get commandGoToMatchingBracket => 'Vés al claudàtor corresponent';
+  @override
   String get commandToggleComment => 'Alterna el comentari';
   @override
   String get commandJoinLines => 'Uneix les línies';

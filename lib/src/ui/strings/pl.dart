@@ -3574,6 +3574,8 @@ final class PolishStrings extends Strings {
   @override
   String get commandSelectLine => 'Zaznacz wiersz';
   @override
+  String get commandGoToMatchingBracket => 'Przejdź do pasującego nawiasu';
+  @override
   String get commandToggleComment => 'Przełącz komentarz';
   @override
   String get commandJoinLines => 'Połącz wiersze';

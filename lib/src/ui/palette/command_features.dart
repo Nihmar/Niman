@@ -75,6 +75,7 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.insertLineBelow ||
   AppCommand.insertLineAbove ||
   AppCommand.selectLine ||
+  AppCommand.goToMatchingBracket ||
   AppCommand.toggleComment ||
   AppCommand.joinLines ||
   AppCommand.changeToUpperCase ||

@@ -3545,6 +3545,8 @@ final class FinnishStrings extends Strings {
   @override
   String get commandSelectLine => 'Valitse rivi';
   @override
+  String get commandGoToMatchingBracket => 'Siirry vastaavaan sulkuun';
+  @override
   String get commandToggleComment => 'Vaihda kommentti';
   @override
   String get commandJoinLines => 'Yhdistä rivit';
