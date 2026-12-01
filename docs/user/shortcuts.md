@@ -123,6 +123,10 @@ Moving and selecting in the source editor, on Windows and Linux:
   math block, HTML or the frontmatter a `#`, `-` or `>` is text, so only the
   indentation is skipped — there and for `Ctrl+←` / `Ctrl+→` alike. A line
   that does not wrap, and a table's row in live mode, keep the line's ends
+- `Ctrl+↑` / `Ctrl+↓` — to the start of the paragraph the caret is in (or,
+  at its start, of the one before), and to the start of the next one; with
+  `Shift`, select. A paragraph is a run of lines that are not blank, the way
+  prose is written; on a Mac `⌥↑` / `⌥↓` go to the ends of the line
 - `Ctrl+Home` / `Ctrl+End` — start and end of the note
 - `Tab` / `Shift+Tab` — indent and outdent the line (a list item nests under
   the item above it and back, see [editing](editing.md); on any other line the

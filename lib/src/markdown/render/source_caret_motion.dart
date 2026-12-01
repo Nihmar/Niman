@@ -171,6 +171,9 @@ final class SourceCaretMotion {
       CaretMotion.lineTextStart ||
       CaretMotion.rowTextStart => 1,
       CaretMotion.lineEnd || CaretMotion.rowEnd => -1,
+      // A paragraph starts on the first character a caret can stop at, past
+      // a fence that opens it.
+      CaretMotion.paragraphBefore || CaretMotion.paragraphAfter => 1,
       CaretMotion.documentStart => 1,
       CaretMotion.documentEnd => -1,
     };

@@ -55,6 +55,14 @@ enum CaretMotion {
   /// there, the end of its line (#1390). Without a layout to ask, [lineEnd].
   rowEnd,
 
+  /// The start of the paragraph the caret is in or, at its start or on a
+  /// blank line, of the one before: Ctrl+Up on Windows and Linux (#1398).
+  paragraphBefore,
+
+  /// The start of the next paragraph, or the note's end after the last:
+  /// Ctrl+Down on Windows and Linux (#1398).
+  paragraphAfter,
+
   /// The start of the note.
   documentStart,
 
@@ -184,6 +192,8 @@ SelectionModel moveCaret(
     CaretMotion.lineTextStart ||
     CaretMotion.rowTextStart => _textStart(buffer, from, body),
     CaretMotion.lineEnd || CaretMotion.rowEnd => _lineEnd(buffer, from),
+    CaretMotion.paragraphBefore => _paragraphBefore(buffer, from),
+    CaretMotion.paragraphAfter => _paragraphAfter(buffer, from),
     CaretMotion.documentStart => 0,
     CaretMotion.documentEnd => buffer.length,
   };
@@ -269,6 +279,56 @@ int _wordRight(SourceBuffer buffer, int at, int Function(int line) body) {
 int _lineEnd(SourceBuffer buffer, int at) {
   final line = buffer.lineOf(at);
   return buffer.offsetOfLine(line) + buffer.lineLengthAt(line);
+}
+
+/// Whether line [line] is empty or only spaces: what separates two
+/// paragraphs.
+bool _isBlankLine(SourceBuffer buffer, int line) =>
+    buffer.lineAt(line).trim().isEmpty;
+
+/// The first line of the paragraph line [line], not blank, is in.
+int _paragraphFirst(SourceBuffer buffer, int line) {
+  var first = line;
+  while (first > 0 && !_isBlankLine(buffer, first - 1)) {
+    first--;
+  }
+  return first;
+}
+
+/// The start of the paragraph holding [at] when the caret is past it, or of
+/// the one before when it is at the start or between two (#1398).
+///
+/// A paragraph is a run of lines that are not blank — what a word processor
+/// calls one and a note's prose writes — whatever blocks the Markdown reads
+/// in it. The walk goes line by line from the caret to the start of its
+/// paragraph, as far as the paragraph is long.
+int _paragraphBefore(SourceBuffer buffer, int at) {
+  var line = buffer.lineOf(at);
+  if (!_isBlankLine(buffer, line)) {
+    final first = _paragraphFirst(buffer, line);
+    final start = buffer.offsetOfLine(first);
+    if (at > start) return start;
+    line = first - 1;
+  }
+  while (line >= 0 && _isBlankLine(buffer, line)) {
+    line--;
+  }
+  if (line < 0) return 0;
+  return buffer.offsetOfLine(_paragraphFirst(buffer, line));
+}
+
+/// The start of the paragraph after the one holding [at], or the note's end
+/// when there is none (#1398).
+int _paragraphAfter(SourceBuffer buffer, int at) {
+  final count = buffer.lineCount;
+  var line = buffer.lineOf(at);
+  while (line < count && !_isBlankLine(buffer, line)) {
+    line++;
+  }
+  while (line < count && _isBlankLine(buffer, line)) {
+    line++;
+  }
+  return line >= count ? buffer.length : buffer.offsetOfLine(line);
 }
 
 /// Where Home goes: the start of the line's text, past its indentation and

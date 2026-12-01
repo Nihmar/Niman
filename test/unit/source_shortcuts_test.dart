@@ -188,6 +188,18 @@ void main() {
         expect(_pressed(platform, LogicalKeyboardKey.home, control: true), [
           'documentStart',
         ]);
+        expect(_pressed(platform, LogicalKeyboardKey.arrowUp, control: true), [
+          'paragraphBefore',
+        ]);
+        expect(
+          _pressed(
+            platform,
+            LogicalKeyboardKey.arrowDown,
+            control: true,
+            shift: true,
+          ),
+          ['paragraphAfter extend'],
+        );
         expect(
           _pressed(platform, LogicalKeyboardKey.backspace, control: true),
           ['deleteBackward word'],

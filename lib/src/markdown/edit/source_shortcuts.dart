@@ -187,7 +187,8 @@ Map<ShortcutActivator, VoidCallback> _common(
   const SingleActivator(LogicalKeyboardKey.keyY, control: true): actions.redo,
 };
 
-/// Windows and Linux: `Ctrl` for a word and for the note's ends.
+/// Windows and Linux: `Ctrl` for a word, a paragraph (↑ and ↓) and the
+/// note's ends.
 Map<ShortcutActivator, VoidCallback> _control(SourceKeyActions actions) =>
     <ShortcutActivator, VoidCallback>{
       ..._motion(
@@ -200,6 +201,18 @@ Map<ShortcutActivator, VoidCallback> _control(SourceKeyActions actions) =>
         actions,
         LogicalKeyboardKey.arrowRight,
         CaretMotion.wordRight,
+        control: true,
+      ),
+      ..._motion(
+        actions,
+        LogicalKeyboardKey.arrowUp,
+        CaretMotion.paragraphBefore,
+        control: true,
+      ),
+      ..._motion(
+        actions,
+        LogicalKeyboardKey.arrowDown,
+        CaretMotion.paragraphAfter,
         control: true,
       ),
       ..._motion(
