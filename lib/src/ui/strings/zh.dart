@@ -3137,6 +3137,22 @@ final class ChineseStrings extends Strings {
   String get commandShrinkSelection => '缩小选区';
 
   @override
+  String get commandGoToHeading => '转到标题';
+
+  @override
+  String get commandGoToLine => '转到行';
+
+  @override
+  String get commandNextHeading => '下一个标题';
+
+  @override
+  String get commandPreviousHeading => '上一个标题';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      '第 $line 行，共 $lines 行。输入行号，或 行:列。';
+
+  @override
   String get commandInsertColumns => '插入分栏';
 
   @override

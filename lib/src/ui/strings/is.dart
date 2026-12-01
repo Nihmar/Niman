@@ -3535,6 +3535,22 @@ final class IcelandicStrings extends Strings {
   String get commandShrinkSelection => 'Þrengja val';
 
   @override
+  String get commandGoToHeading => 'Fara í titil';
+
+  @override
+  String get commandGoToLine => 'Fara í línu';
+
+  @override
+  String get commandNextHeading => 'Næsti titill';
+
+  @override
+  String get commandPreviousHeading => 'Fyrri titill';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Lína $line af $lines. Sláðu inn línunúmer, eða lína:dálkur.';
+
+  @override
   String get commandInsertColumns => 'Setja inn dálka';
 
   @override

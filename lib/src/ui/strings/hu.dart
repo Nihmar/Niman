@@ -3551,6 +3551,22 @@ final class HungarianStrings extends Strings {
   String get commandShrinkSelection => 'Kijelölés szűkítése';
 
   @override
+  String get commandGoToHeading => 'Ugrás a címsorra';
+
+  @override
+  String get commandGoToLine => 'Ugrás a sorra';
+
+  @override
+  String get commandNextHeading => 'Következő címsor';
+
+  @override
+  String get commandPreviousHeading => 'Előző címsor';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Sor: $line / $lines. Írjon be egy sorszámot, vagy sor:oszlop alakot.';
+
+  @override
   String get commandInsertColumns => 'Hasábok beszúrása';
 
   @override

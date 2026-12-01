@@ -18,7 +18,10 @@ import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/note_view_handle.dart';
 import 'package:niman/src/ui/palette/command_palette.dart';
+import 'package:niman/src/ui/palette/heading_palette.dart';
+import 'package:niman/src/ui/palette/line_palette.dart';
 import 'package:niman/src/ui/palette/palette_choice.dart';
 import 'package:niman/src/ui/palette/palette_command.dart';
 import 'package:niman/src/ui/palette/palette_setting.dart';
@@ -131,6 +134,32 @@ final class ShellPalette {
       case PaletteFeaturesChoice():
         openFeatures();
     }
+  }
+
+  /// Go to heading (#1395), a mode of the palette: the headings of [note],
+  /// the one picked shown with the caret at its text.
+  Future<void> goToHeading(BuildContext context, NoteViewHandle note) async {
+    final place = note.caretPlace;
+    final line = await showHeadingPalette(
+      context,
+      headings: note.headings,
+      caretLine: place == null ? 0 : place.line - 1,
+    );
+    if (line != null && context.mounted) note.goToHeading(line);
+  }
+
+  /// Go to line (#1395), a mode of the palette: a `line` or a `line:column`
+  /// typed, the caret put there.
+  Future<void> goToLine(BuildContext context, NoteViewHandle note) async {
+    final place = note.caretPlace;
+    if (place == null) return;
+    final target = await showLinePalette(
+      context,
+      line: place.line,
+      lines: place.lines,
+      clamp: (target) => note.clampLineTarget(target),
+    );
+    if (target != null && context.mounted) note.goToLine(target);
   }
 
   /// Every action of the Home on show (#535), for the palette: the

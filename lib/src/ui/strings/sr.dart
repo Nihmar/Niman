@@ -3560,6 +3560,22 @@ final class SerbianStrings extends Strings {
   String get commandShrinkSelection => 'Сузи избор';
 
   @override
+  String get commandGoToHeading => 'Иди на наслов';
+
+  @override
+  String get commandGoToLine => 'Иди на ред';
+
+  @override
+  String get commandNextHeading => 'Следећи наслов';
+
+  @override
+  String get commandPreviousHeading => 'Претходни наслов';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Ред $line од $lines. Унесите број реда или ред:колона.';
+
+  @override
   String get commandInsertColumns => 'Убаци колоне';
 
   @override

@@ -289,8 +289,10 @@ final class MarkdownSourceViewState extends State<MarkdownSourceView> {
   /// line.
   int? offsetAt(Offset global) => _layout.offsetAt(global);
 
-  /// Scrolls so [line] is at the top, as far as the map knows.
-  void jumpToLine(int line) => _layout.jumpToLine(line);
+  /// Scrolls so [line] is at the top, or in the middle with [centered], as
+  /// far as the map knows.
+  void jumpToLine(int line, {bool centered = false}) =>
+      _layout.jumpToLine(line, centered: centered);
 
   /// How far the note is scrolled, for a memento.
   double get scrollOffset => _layout.scrollOffset;

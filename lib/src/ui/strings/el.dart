@@ -3659,6 +3659,22 @@ final class GreekStrings extends Strings {
   String get commandShrinkSelection => 'Συρρίκνωση επιλογής';
 
   @override
+  String get commandGoToHeading => 'Μετάβαση σε τίτλο';
+
+  @override
+  String get commandGoToLine => 'Μετάβαση σε γραμμή';
+
+  @override
+  String get commandNextHeading => 'Επόμενος τίτλος';
+
+  @override
+  String get commandPreviousHeading => 'Προηγούμενος τίτλος';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Γραμμή $line από $lines. Πληκτρολογήστε αριθμό γραμμής ή γραμμή:στήλη.';
+
+  @override
   String get commandInsertColumns => 'Εισαγωγή στηλών';
 
   @override

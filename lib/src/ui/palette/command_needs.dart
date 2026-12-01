@@ -81,6 +81,7 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.formatNote => const {CommandNeed.textNote, CommandNeed.proseNote},
   AppCommand.expandSelection ||
   AppCommand.shrinkSelection ||
+  AppCommand.goToHeading ||
   AppCommand.insertDiagram ||
   AppCommand.insertMindMap ||
   AppCommand.insertColumns ||
@@ -118,6 +119,9 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
     CommandNeed.textNote,
     CommandNeed.plainNote,
   },
+  AppCommand.goToLine ||
+  AppCommand.nextHeading ||
+  AppCommand.previousHeading ||
   AppCommand.moveLineUp ||
   AppCommand.moveLineDown ||
   AppCommand.duplicateLineUp ||

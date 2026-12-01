@@ -66,6 +66,10 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.formatNote ||
   AppCommand.expandSelection ||
   AppCommand.shrinkSelection ||
+  AppCommand.goToHeading ||
+  AppCommand.goToLine ||
+  AppCommand.nextHeading ||
+  AppCommand.previousHeading ||
   AppCommand.insertDiagram ||
   AppCommand.insertMindMap ||
   AppCommand.insertColumns ||
@@ -148,6 +152,8 @@ bool paletteAsks(AppCommand command) => switch (command) {
   AppCommand.convertEpub ||
   AppCommand.convertHtml ||
   AppCommand.openFile ||
+  AppCommand.goToHeading ||
+  AppCommand.goToLine ||
   AppCommand.switchLibrary => true,
   _ => false,
 };

@@ -28,6 +28,19 @@ const Map<AppCommand, LineCommand> lineCommandOf = {
   AppCommand.sortLinesDescending: LineCommand.sortDescending,
 };
 
+/// The [AppCommand]s whose keys are the note's: the line commands, and the
+/// ones that move through the note by heading and by line number (#1395).
+///
+/// A text field elsewhere keeps their keys (see `ShellCommands.keyHandlers`),
+/// and the Mac's menu bar leaves them to the note.
+final Set<AppCommand> noteKeyedCommands = {
+  ...lineCommandOf.keys,
+  AppCommand.goToHeading,
+  AppCommand.goToLine,
+  AppCommand.nextHeading,
+  AppCommand.previousHeading,
+};
+
 /// Whether a text field has the keyboard: the note's editor is no text field
 /// in this sense (it paints its own text), a search box, a rename field or the
 /// find bar is.

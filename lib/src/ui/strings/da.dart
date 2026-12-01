@@ -3516,6 +3516,22 @@ final class DanishStrings extends Strings {
   String get commandShrinkSelection => 'Formindsk markering';
 
   @override
+  String get commandGoToHeading => 'Gå til overskrift';
+
+  @override
+  String get commandGoToLine => 'Gå til linje';
+
+  @override
+  String get commandNextHeading => 'Næste overskrift';
+
+  @override
+  String get commandPreviousHeading => 'Forrige overskrift';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Linje $line af $lines. Skriv et linjenummer eller linje:kolonne.';
+
+  @override
   String get commandInsertColumns => 'Indsæt kolonner';
 
   @override

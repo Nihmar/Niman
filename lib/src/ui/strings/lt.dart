@@ -3578,6 +3578,22 @@ final class LithuanianStrings extends Strings {
   String get commandShrinkSelection => 'Susiaurinti pasirinkimą';
 
   @override
+  String get commandGoToHeading => 'Eiti į antraštę';
+
+  @override
+  String get commandGoToLine => 'Eiti į eilutę';
+
+  @override
+  String get commandNextHeading => 'Kita antraštė';
+
+  @override
+  String get commandPreviousHeading => 'Ankstesnė antraštė';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Eilutė $line iš $lines. Įveskite eilutės numerį arba eilutė:stulpelis.';
+
+  @override
   String get commandInsertColumns => 'Įterpti stulpelius';
 
   @override

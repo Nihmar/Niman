@@ -3578,6 +3578,22 @@ final class BelarusianStrings extends Strings {
   String get commandShrinkSelection => 'Звузіць вылучэнне';
 
   @override
+  String get commandGoToHeading => 'Перайсці да загалоўка';
+
+  @override
+  String get commandGoToLine => 'Перайсці да радка';
+
+  @override
+  String get commandNextHeading => 'Наступны загаловак';
+
+  @override
+  String get commandPreviousHeading => 'Папярэдні загаловак';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Радок $line з $lines. Увядзіце нумар радка або радок:слупок.';
+
+  @override
   String get commandInsertColumns => 'Уставіць слупкі';
 
   @override

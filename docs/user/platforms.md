@@ -737,6 +737,13 @@ macOS — where the editor has a scrollbar. A phone or a tablet scrolls by touch
 and shows no bar, so it has no ruler; the outline and the find bar's counter
 say there what the marks say here.
 
+**Go to heading, Go to line and the next and previous heading** (see
+[editing](editing.md#go-to-heading-go-to-line)) are keys and palette entries on
+every platform. On a phone or a tablet without a keyboard the palette is the way
+to them; the Mac and iPad keys are `⌃G`, `⌃⇧G`, `⌃⌘↓` and `⌃⌘↑`, since `⌘L` is
+Select line and the Windows and Linux keys take `Ctrl` with `PageDown` and
+`PageUp`.
+
 **Keyboard shortcuts** can be changed wherever there is a keyboard: on
 Linux, Windows and macOS, and on Android, iPadOS and iOS with a hardware
 keyboard attached, the same screen under Settings — the editor's motions

@@ -3561,6 +3561,22 @@ final class SlovenianStrings extends Strings {
   String get commandShrinkSelection => 'Skrči izbor';
 
   @override
+  String get commandGoToHeading => 'Pojdi na naslov';
+
+  @override
+  String get commandGoToLine => 'Pojdi na vrstico';
+
+  @override
+  String get commandNextHeading => 'Naslednji naslov';
+
+  @override
+  String get commandPreviousHeading => 'Prejšnji naslov';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Vrstica $line od $lines. Vnesite številko vrstice ali vrstica:stolpec.';
+
+  @override
   String get commandInsertColumns => 'Vstavi stolpce';
 
   @override

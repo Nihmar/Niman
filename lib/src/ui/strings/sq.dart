@@ -3565,6 +3565,23 @@ final class AlbanianStrings extends Strings {
   String get commandShrinkSelection => 'Ngushto përzgjedhjen';
 
   @override
+  String get commandGoToHeading => 'Shko te titulli';
+
+  @override
+  String get commandGoToLine => 'Shko te rreshti';
+
+  @override
+  String get commandNextHeading => 'Titulli tjetër';
+
+  @override
+  String get commandPreviousHeading => 'Titulli i mëparshëm';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Rreshti $line nga $lines. '
+      'Shkruani një numër rreshti ose rreshti:kolona.';
+
+  @override
   String get commandInsertColumns => 'Fut kolona';
 
   @override

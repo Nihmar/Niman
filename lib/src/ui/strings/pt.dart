@@ -3559,6 +3559,22 @@ final class PortugueseStrings extends Strings {
   String get commandShrinkSelection => 'Reduzir seleção';
 
   @override
+  String get commandGoToHeading => 'Ir para o título';
+
+  @override
+  String get commandGoToLine => 'Ir para a linha';
+
+  @override
+  String get commandNextHeading => 'Título seguinte';
+
+  @override
+  String get commandPreviousHeading => 'Título anterior';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Linha $line de $lines. Digite um número de linha ou linha:coluna.';
+
+  @override
   String get commandInsertColumns => 'Inserir colunas';
 
   @override

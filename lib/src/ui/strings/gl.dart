@@ -3560,6 +3560,22 @@ final class GalicianStrings extends Strings {
   String get commandShrinkSelection => 'Reducir a selección';
 
   @override
+  String get commandGoToHeading => 'Ir ao título';
+
+  @override
+  String get commandGoToLine => 'Ir á liña';
+
+  @override
+  String get commandNextHeading => 'Título seguinte';
+
+  @override
+  String get commandPreviousHeading => 'Título anterior';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Liña $line de $lines. Escribe un número de liña ou liña:columna.';
+
+  @override
   String get commandInsertColumns => 'Inserir columnas';
 
   @override

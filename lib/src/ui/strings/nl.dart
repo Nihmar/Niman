@@ -3583,6 +3583,22 @@ final class DutchStrings extends Strings {
   String get commandShrinkSelection => 'Selectie verkleinen';
 
   @override
+  String get commandGoToHeading => 'Ga naar kop';
+
+  @override
+  String get commandGoToLine => 'Ga naar regel';
+
+  @override
+  String get commandNextHeading => 'Volgende kop';
+
+  @override
+  String get commandPreviousHeading => 'Vorige kop';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Regel $line van $lines. Typ een regelnummer, of regel:kolom.';
+
+  @override
   String get commandInsertColumns => 'Kolommen invoegen';
 
   @override

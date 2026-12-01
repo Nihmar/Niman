@@ -3566,6 +3566,22 @@ final class BosnianStrings extends Strings {
   String get commandShrinkSelection => 'Suzi odabir';
 
   @override
+  String get commandGoToHeading => 'Idi na naslov';
+
+  @override
+  String get commandGoToLine => 'Idi na red';
+
+  @override
+  String get commandNextHeading => 'Sljedeći naslov';
+
+  @override
+  String get commandPreviousHeading => 'Prethodni naslov';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Red $line od $lines. Upišite broj reda ili red:kolona.';
+
+  @override
   String get commandInsertColumns => 'Umetni kolone';
 
   @override

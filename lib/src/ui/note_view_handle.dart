@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/editor/outline.dart';
+import 'package:niman/src/editor/outline_steps.dart';
 import 'package:niman/src/editor/task_items.dart';
 import 'package:niman/src/editor/task_items_edit.dart';
 import 'package:niman/src/markdown/edit/line_command.dart';
@@ -73,6 +74,32 @@ abstract interface class NoteViewHandle {
 
   /// Takes the caret to the heading on source [line] and shows it.
   void jumpToHeading(int line);
+
+  /// The note's headings as the editor has them now, which the outline's
+  /// [outline] reaches a moment after the typing stops (#1395).
+  List<OutlineEntry> get headings;
+
+  /// Takes the caret to the start of the text of the heading on source
+  /// [line], past its `#`s, and shows it, unfolding what hides it (#1395).
+  void goToHeading(int line);
+
+  /// Goes to the next heading below the caret's line, or with a negative
+  /// [direction] the previous one above it; nothing where there is none, or
+  /// where the note is not open in an editor (#1395).
+  void stepHeading(int direction);
+
+  /// The caret's line and column, counted from 1, and how many lines the note
+  /// has; null where the note is not open in an editor (#1395).
+  ({int line, int column, int lines})? get caretPlace;
+
+  /// Where [target] lands: its line and column clamped into the note, the
+  /// column kept absent when it was (#1395).
+  LineTarget clampLineTarget(LineTarget target);
+
+  /// Puts the caret on [target], clamped into the note, and shows it in the
+  /// middle of the view; nothing where the note is not open in an editor
+  /// (#1395).
+  void goToLine(LineTarget target);
 
   /// Whether the note takes Markdown where its caret is: a Markdown note
   /// whose text is on screen, not a kind's own view of it.

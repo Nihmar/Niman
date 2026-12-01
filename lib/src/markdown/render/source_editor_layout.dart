@@ -367,17 +367,19 @@ final class SourceEditorLayout {
       ? scroll.position.maxScrollExtent + scroll.position.viewportDimension
       : 1;
 
-  /// Scrolls so [line] is at the top, as far as the map knows.
-  void jumpToLine(int line) {
+  /// Scrolls so [line] is at the top, or in the middle with [centered], as
+  /// far as the map knows.
+  void jumpToLine(int line, {bool centered = false}) {
     if (line < 0 || line >= editor.buffer.lineCount || !scroll.hasClients) {
       return;
     }
     rows.reshape(() => editor.folds.reveal(line));
+    final box = geometry.lineBox(line);
+    final above = centered
+        ? (scroll.position.viewportDimension - box.height) / 2
+        : editor.look.padding.top;
     scroll.jumpTo(
-      (geometry.lineBox(line).top - editor.look.padding.top).clamp(
-        0.0,
-        scroll.position.maxScrollExtent,
-      ),
+      (box.top - above).clamp(0.0, scroll.position.maxScrollExtent),
     );
     scheduleCaret();
   }

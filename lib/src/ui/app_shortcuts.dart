@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/keyboard_presence.dart';
+import 'package:niman/src/ui/navigation_shortcuts.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// A command the shell can run from the keyboard.
@@ -111,6 +112,18 @@ enum AppCommand {
 
   /// Take back the last Expand selection (#1398).
   shrinkSelection,
+
+  /// The palette on the note's headings: go to the one picked (#1395).
+  goToHeading,
+
+  /// Ask for a line, or a line and a column, and go there (#1395).
+  goToLine,
+
+  /// Go to the next heading below the caret (#1395).
+  nextHeading,
+
+  /// Go to the previous heading above the caret (#1395).
+  previousHeading,
 
   /// Insert a Mermaid diagram fence at the caret (#530).
   insertDiagram,
@@ -544,6 +557,7 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
       meta: true,
     ),
   ),
+  ...navigationShortcuts,
   AppShortcut(
     AppCommand.openPalette,
     SingleActivator(LogicalKeyboardKey.keyP, control: true, shift: true),
@@ -638,6 +652,10 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.formatNote => AppStrings.formatNoteTitle,
   AppCommand.expandSelection => AppStrings.commandExpandSelection,
   AppCommand.shrinkSelection => AppStrings.commandShrinkSelection,
+  AppCommand.goToHeading => AppStrings.commandGoToHeading,
+  AppCommand.goToLine => AppStrings.commandGoToLine,
+  AppCommand.nextHeading => AppStrings.commandNextHeading,
+  AppCommand.previousHeading => AppStrings.commandPreviousHeading,
   AppCommand.insertDiagram => AppStrings.commandInsertDiagram,
   AppCommand.insertMindMap => AppStrings.commandInsertMindMap,
   AppCommand.insertColumns => AppStrings.commandInsertColumns,

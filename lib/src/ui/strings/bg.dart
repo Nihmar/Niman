@@ -3555,6 +3555,22 @@ final class BulgarianStrings extends Strings {
   String get commandShrinkSelection => 'Стесни избора';
 
   @override
+  String get commandGoToHeading => 'Към заглавие';
+
+  @override
+  String get commandGoToLine => 'Към ред';
+
+  @override
+  String get commandNextHeading => 'Следващо заглавие';
+
+  @override
+  String get commandPreviousHeading => 'Предишно заглавие';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Ред $line от $lines. Въведете номер на ред или ред:колона.';
+
+  @override
   String get commandInsertColumns => 'Вмъкни колони';
 
   @override

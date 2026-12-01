@@ -3567,6 +3567,22 @@ final class ItalianStrings extends Strings {
   String get commandShrinkSelection => 'Riduci selezione';
 
   @override
+  String get commandGoToHeading => 'Vai al titolo';
+
+  @override
+  String get commandGoToLine => 'Vai alla riga';
+
+  @override
+  String get commandNextHeading => 'Titolo successivo';
+
+  @override
+  String get commandPreviousHeading => 'Titolo precedente';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Riga $line di $lines. Scrivi un numero di riga, o riga:colonna.';
+
+  @override
   String get commandInsertColumns => 'Inserisci colonne';
 
   @override

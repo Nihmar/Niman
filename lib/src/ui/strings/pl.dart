@@ -3593,6 +3593,22 @@ final class PolishStrings extends Strings {
   String get commandShrinkSelection => 'Zawęź zaznaczenie';
 
   @override
+  String get commandGoToHeading => 'Przejdź do nagłówka';
+
+  @override
+  String get commandGoToLine => 'Przejdź do wiersza';
+
+  @override
+  String get commandNextHeading => 'Następny nagłówek';
+
+  @override
+  String get commandPreviousHeading => 'Poprzedni nagłówek';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Wiersz $line z $lines. Wpisz numer wiersza lub wiersz:kolumna.';
+
+  @override
   String get commandInsertColumns => 'Wstaw kolumny';
 
   @override

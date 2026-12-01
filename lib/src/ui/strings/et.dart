@@ -3488,6 +3488,22 @@ final class EstonianStrings extends Strings {
   String get commandShrinkSelection => 'Ahenda valikut';
 
   @override
+  String get commandGoToHeading => 'Mine pealkirjale';
+
+  @override
+  String get commandGoToLine => 'Mine reale';
+
+  @override
+  String get commandNextHeading => 'Järgmine pealkiri';
+
+  @override
+  String get commandPreviousHeading => 'Eelmine pealkiri';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Rida $line / $lines. Sisesta reanumber või rida:veerg.';
+
+  @override
   String get commandInsertColumns => 'Lisa veerud';
 
   @override

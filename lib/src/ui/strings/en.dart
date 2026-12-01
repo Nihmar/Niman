@@ -3490,6 +3490,22 @@ final class EnglishStrings extends Strings {
   String get commandShrinkSelection => 'Shrink selection';
 
   @override
+  String get commandGoToHeading => 'Go to heading';
+
+  @override
+  String get commandGoToLine => 'Go to line';
+
+  @override
+  String get commandNextHeading => 'Next heading';
+
+  @override
+  String get commandPreviousHeading => 'Previous heading';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Line $line of $lines. Type a line number, or line:column.';
+
+  @override
   String get commandInsertColumns => 'Insert columns';
 
   @override

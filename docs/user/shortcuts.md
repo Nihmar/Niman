@@ -123,6 +123,17 @@ copy `⇧⌃⌥↑` / `⇧⌃⌥↓`, and the others are `⇧⌘K`, `⌘↩`, `�
 shortcuts, and a key does nothing while a text field outside the note has the
 keyboard.
 
+Going to a place in the note, in the editor, source or live (see
+[editing](editing.md#go-to-heading-go-to-line)):
+
+- `Ctrl+G` — go to a line, or a `line:column`; `Ctrl+Shift+G` — the palette on
+  the note's headings, to go to the one picked
+- `Ctrl+PageDown` / `Ctrl+PageUp` — the next and the previous heading
+
+On a Mac Go to line is `⌃G`, Go to heading `⌃⇧G`, and the next and previous
+heading `⌃⌘↓` and `⌃⌘↑`. A key does nothing while a text field outside the note
+has the keyboard.
+
 Moving and selecting in the source and the WYSIWYG editors, on Windows and
 Linux. These are the keys Niman ships; all but the plain arrows, `Backspace`,
 `Delete`, `Enter` and `Tab` can be changed in Settings → Keyboard shortcuts →

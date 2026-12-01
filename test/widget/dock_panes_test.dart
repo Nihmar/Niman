@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/name_sort_key.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/editor/outline.dart';
+import 'package:niman/src/editor/outline_steps.dart';
 import 'package:niman/src/editor/task_items.dart';
 import 'package:niman/src/editor/task_items_edit.dart';
 import 'package:niman/src/history/history_manifest.dart';
@@ -52,6 +53,24 @@ final class _Note implements NoteViewHandle {
 
   @override
   void insertAtCaret(String markdown) => currentText += markdown;
+
+  @override
+  List<OutlineEntry> get headings => outline.value;
+
+  @override
+  void goToHeading(int line) {}
+
+  @override
+  void stepHeading(int direction) {}
+
+  @override
+  ({int line, int column, int lines})? get caretPlace => null;
+
+  @override
+  LineTarget clampLineTarget(LineTarget target) => target;
+
+  @override
+  void goToLine(LineTarget target) {}
 
   @override
   void expandSelection() {}

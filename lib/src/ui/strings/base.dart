@@ -544,6 +544,22 @@ abstract base class Strings {
   /// The palette's Shrink selection (#1398): the last Expand taken back.
   String get commandShrinkSelection;
 
+  /// The palette's Go to heading (#1395), and the hint of its field.
+  String get commandGoToHeading;
+
+  /// The palette's Go to line (#1395), and the hint of its field.
+  String get commandGoToLine;
+
+  /// The palette's Next heading (#1395).
+  String get commandNextHeading;
+
+  /// The palette's Previous heading (#1395).
+  String get commandPreviousHeading;
+
+  /// Under Go to line's field (#1395): the caret is on [line] of [lines], and
+  /// what can be typed.
+  String goToLineHint(int line, int lines);
+
   /// The palette's Insert columns (#729).
   String get commandInsertColumns;
 

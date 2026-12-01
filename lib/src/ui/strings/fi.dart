@@ -3563,6 +3563,22 @@ final class FinnishStrings extends Strings {
   String get commandShrinkSelection => 'Supista valintaa';
 
   @override
+  String get commandGoToHeading => 'Siirry otsikkoon';
+
+  @override
+  String get commandGoToLine => 'Siirry riville';
+
+  @override
+  String get commandNextHeading => 'Seuraava otsikko';
+
+  @override
+  String get commandPreviousHeading => 'Edellinen otsikko';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Rivi $line / $lines. Kirjoita rivin numero tai rivi:sarake.';
+
+  @override
   String get commandInsertColumns => 'Lisää sarakkeet';
 
   @override

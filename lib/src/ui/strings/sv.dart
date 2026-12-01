@@ -3550,6 +3550,22 @@ final class SwedishStrings extends Strings {
   String get commandShrinkSelection => 'Krymp markeringen';
 
   @override
+  String get commandGoToHeading => 'Gå till rubrik';
+
+  @override
+  String get commandGoToLine => 'Gå till rad';
+
+  @override
+  String get commandNextHeading => 'Nästa rubrik';
+
+  @override
+  String get commandPreviousHeading => 'Föregående rubrik';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Rad $line av $lines. Skriv ett radnummer, eller rad:kolumn.';
+
+  @override
   String get commandInsertColumns => 'Infoga kolumner';
 
   @override

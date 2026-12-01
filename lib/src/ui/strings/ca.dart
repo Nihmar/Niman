@@ -3596,6 +3596,22 @@ final class CatalanStrings extends Strings {
   String get commandShrinkSelection => 'Redueix la selecció';
 
   @override
+  String get commandGoToHeading => 'Ves al títol';
+
+  @override
+  String get commandGoToLine => 'Ves a la línia';
+
+  @override
+  String get commandNextHeading => 'Títol següent';
+
+  @override
+  String get commandPreviousHeading => 'Títol anterior';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Línia $line de $lines. Escriviu un número de línia o línia:columna.';
+
+  @override
   String get commandInsertColumns => 'Insereix columnes';
 
   @override

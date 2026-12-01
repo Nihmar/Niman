@@ -3537,6 +3537,22 @@ final class CzechStrings extends Strings {
   String get commandShrinkSelection => 'Zúžit výběr';
 
   @override
+  String get commandGoToHeading => 'Přejít na nadpis';
+
+  @override
+  String get commandGoToLine => 'Přejít na řádek';
+
+  @override
+  String get commandNextHeading => 'Další nadpis';
+
+  @override
+  String get commandPreviousHeading => 'Předchozí nadpis';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Řádek $line z $lines. Zadejte číslo řádku nebo řádek:sloupec.';
+
+  @override
   String get commandInsertColumns => 'Vložit sloupce';
 
   @override

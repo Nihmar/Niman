@@ -3649,6 +3649,22 @@ final class FrenchStrings extends Strings {
   String get commandShrinkSelection => 'Réduire la sélection';
 
   @override
+  String get commandGoToHeading => 'Aller au titre';
+
+  @override
+  String get commandGoToLine => 'Aller à la ligne';
+
+  @override
+  String get commandNextHeading => 'Titre suivant';
+
+  @override
+  String get commandPreviousHeading => 'Titre précédent';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Ligne $line sur $lines. Saisissez un numéro de ligne, ou ligne:colonne.';
+
+  @override
   String get commandInsertColumns => 'Insérer des colonnes';
 
   @override

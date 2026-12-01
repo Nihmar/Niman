@@ -3579,6 +3579,22 @@ final class UkrainianStrings extends Strings {
   String get commandShrinkSelection => 'Звузити виділення';
 
   @override
+  String get commandGoToHeading => 'Перейти до заголовка';
+
+  @override
+  String get commandGoToLine => 'Перейти до рядка';
+
+  @override
+  String get commandNextHeading => 'Наступний заголовок';
+
+  @override
+  String get commandPreviousHeading => 'Попередній заголовок';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Рядок $line з $lines. Введіть номер рядка або рядок:стовпець.';
+
+  @override
   String get commandInsertColumns => 'Вставити стовпці';
 
   @override

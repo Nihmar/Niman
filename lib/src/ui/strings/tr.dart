@@ -3495,6 +3495,22 @@ final class TurkishStrings extends Strings {
   String get commandShrinkSelection => 'Seçimi daralt';
 
   @override
+  String get commandGoToHeading => 'Başlığa git';
+
+  @override
+  String get commandGoToLine => 'Satıra git';
+
+  @override
+  String get commandNextHeading => 'Sonraki başlık';
+
+  @override
+  String get commandPreviousHeading => 'Önceki başlık';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Satır $line / $lines. Bir satır numarası veya satır:sütun yazın.';
+
+  @override
   String get commandInsertColumns => 'Sütun ekle';
 
   @override

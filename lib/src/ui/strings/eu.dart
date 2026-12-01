@@ -3575,6 +3575,22 @@ final class BasqueStrings extends Strings {
   String get commandShrinkSelection => 'Murriztu hautapena';
 
   @override
+  String get commandGoToHeading => 'Joan izenburura';
+
+  @override
+  String get commandGoToLine => 'Joan lerrora';
+
+  @override
+  String get commandNextHeading => 'Hurrengo izenburua';
+
+  @override
+  String get commandPreviousHeading => 'Aurreko izenburua';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Lerroa: $line / $lines. Idatzi lerro-zenbaki bat, edo lerroa:zutabea.';
+
+  @override
   String get commandInsertColumns => 'Txertatu zutabeak';
 
   @override

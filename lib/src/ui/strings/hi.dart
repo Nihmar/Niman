@@ -3490,6 +3490,22 @@ final class HindiStrings extends Strings {
   String get commandShrinkSelection => 'चयन संकुचित करें';
 
   @override
+  String get commandGoToHeading => 'हेडिंग पर जाएँ';
+
+  @override
+  String get commandGoToLine => 'पंक्ति पर जाएँ';
+
+  @override
+  String get commandNextHeading => 'अगली हेडिंग';
+
+  @override
+  String get commandPreviousHeading => 'पिछली हेडिंग';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'पंक्ति $line / $lines. पंक्ति संख्या लिखें, या पंक्ति:स्तंभ।';
+
+  @override
   String get commandInsertColumns => 'स्तंभ डालें';
 
   @override

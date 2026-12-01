@@ -3589,6 +3589,22 @@ final class SpanishStrings extends Strings {
   String get commandShrinkSelection => 'Reducir selección';
 
   @override
+  String get commandGoToHeading => 'Ir al título';
+
+  @override
+  String get commandGoToLine => 'Ir a la línea';
+
+  @override
+  String get commandNextHeading => 'Título siguiente';
+
+  @override
+  String get commandPreviousHeading => 'Título anterior';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Línea $line de $lines. Escribe un número de línea, o línea:columna.';
+
+  @override
   String get commandInsertColumns => 'Insertar columnas';
 
   @override

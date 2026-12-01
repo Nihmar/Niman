@@ -3567,6 +3567,22 @@ final class MacedonianStrings extends Strings {
   String get commandShrinkSelection => 'Намали избор';
 
   @override
+  String get commandGoToHeading => 'Оди до наслов';
+
+  @override
+  String get commandGoToLine => 'Оди до ред';
+
+  @override
+  String get commandNextHeading => 'Следен наслов';
+
+  @override
+  String get commandPreviousHeading => 'Претходен наслов';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Ред $line од $lines. Внесете број на ред или ред:колона.';
+
+  @override
   String get commandInsertColumns => 'Вметни колони';
 
   @override

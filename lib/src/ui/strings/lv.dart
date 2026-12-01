@@ -3530,6 +3530,22 @@ final class LatvianStrings extends Strings {
   String get commandShrinkSelection => 'Sašaurināt atlasi';
 
   @override
+  String get commandGoToHeading => 'Pāriet uz virsrakstu';
+
+  @override
+  String get commandGoToLine => 'Pāriet uz rindu';
+
+  @override
+  String get commandNextHeading => 'Nākamais virsraksts';
+
+  @override
+  String get commandPreviousHeading => 'Iepriekšējais virsraksts';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Rinda $line no $lines. Ievadiet rindas numuru vai rinda:kolonna.';
+
+  @override
   String get commandInsertColumns => 'Ievietot kolonnas';
 
   @override

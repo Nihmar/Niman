@@ -340,6 +340,18 @@ final class ShellCommands {
       AppCommand.formatNote: () => unawaited(noteActions.format()),
       AppCommand.expandSelection: () => shown.handle?.expandSelection(),
       AppCommand.shrinkSelection: () => shown.handle?.shrinkSelection(),
+      AppCommand.goToHeading: () {
+        if (shown.handle case final note?) {
+          unawaited(palette().goToHeading(context(), note));
+        }
+      },
+      AppCommand.goToLine: () {
+        if (shown.handle case final note?) {
+          unawaited(palette().goToLine(context(), note));
+        }
+      },
+      AppCommand.nextHeading: () => shown.handle?.stepHeading(1),
+      AppCommand.previousHeading: () => shown.handle?.stepHeading(-1),
       AppCommand.insertDiagram: () =>
           shown.handle?.insertAtCaret(mermaidDiagramTemplate),
       AppCommand.insertMindMap: () =>
@@ -441,12 +453,12 @@ final class ShellCommands {
       appShortcutBindings(keyHandlers());
 
   /// [handlers] as the keys run them: the editor's own keys — the line
-  /// commands' (#1391) — do nothing while a text field has the focus, which
-  /// keeps them for what it is typing; the palette and the menus run the
-  /// commands as they are.
+  /// commands' (#1391), the moves by heading and line (#1395) — do nothing
+  /// while a text field has the focus, which keeps them for what it is typing;
+  /// the palette and the menus run the commands as they are.
   Map<AppCommand, VoidCallback> keyHandlers() => {
     for (final MapEntry(key: command, value: handler) in handlers().entries)
-      command: lineCommandOf.containsKey(command)
+      command: noteKeyedCommands.contains(command)
           ? () {
               if (!textFieldHasFocus()) handler();
             }

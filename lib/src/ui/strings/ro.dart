@@ -3600,6 +3600,23 @@ final class RomanianStrings extends Strings {
   String get commandShrinkSelection => 'Restrânge selecția';
 
   @override
+  String get commandGoToHeading => 'Mergi la titlu';
+
+  @override
+  String get commandGoToLine => 'Mergi la linia';
+
+  @override
+  String get commandNextHeading => 'Titlul următor';
+
+  @override
+  String get commandPreviousHeading => 'Titlul anterior';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Linia $line din $lines. '
+      'Introduceți un număr de linie sau linie:coloană.';
+
+  @override
   String get commandInsertColumns => 'Inserează coloane';
 
   @override

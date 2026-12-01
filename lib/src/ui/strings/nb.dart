@@ -3523,6 +3523,22 @@ final class NorwegianStrings extends Strings {
   String get commandShrinkSelection => 'Krymp markering';
 
   @override
+  String get commandGoToHeading => 'Gå til overskrift';
+
+  @override
+  String get commandGoToLine => 'Gå til linje';
+
+  @override
+  String get commandNextHeading => 'Neste overskrift';
+
+  @override
+  String get commandPreviousHeading => 'Forrige overskrift';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Linje $line av $lines. Skriv et linjenummer eller linje:kolonne.';
+
+  @override
   String get commandInsertColumns => 'Sett inn kolonner';
 
   @override

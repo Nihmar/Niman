@@ -681,6 +681,12 @@ final class AppStrings {
   static String get commandInsertDiagram => _s.commandInsertDiagram;
   static String get commandExpandSelection => _s.commandExpandSelection;
   static String get commandShrinkSelection => _s.commandShrinkSelection;
+  static String get commandGoToHeading => _s.commandGoToHeading;
+  static String get commandGoToLine => _s.commandGoToLine;
+  static String get commandNextHeading => _s.commandNextHeading;
+  static String get commandPreviousHeading => _s.commandPreviousHeading;
+  static String goToLineHint(int line, int lines) =>
+      _s.goToLineHint(line, lines);
   static String get commandInsertColumns => _s.commandInsertColumns;
   static String get commandInsertEisenhower => _s.commandInsertEisenhower;
   static String get eisenhowerMatrix => _s.eisenhowerMatrix;

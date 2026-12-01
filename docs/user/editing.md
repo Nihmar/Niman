@@ -1526,6 +1526,7 @@ pressing it again comes back. It is in the command palette (**Editor**), is
 changeable in Settings → Keyboard shortcuts, and is offered while the note is
 open in an editor. Where the backslash needs `AltGr`, as on an Italian or a
 German keyboard, give the command another key there.
+
 ### Tables in the source editor
 
 A table is text there, and the keys that move through one in live mode work on
@@ -1553,6 +1554,34 @@ it too (#1407):
 
 Tab needs a keyboard, and a phone's has none; on a phone Format table is in the
 command palette, and in the live table's context menu.
+
+### Go to heading, Go to line
+
+Two modes of the command palette move through a long note, and two commands
+step through its headings. All four are in the palette (**Editor**) and have a
+key that can be changed in Settings → Keyboard shortcuts.
+
+- **Go to heading…** (`Ctrl+Shift+G`) lists the note's headings, indented by
+  level, with the one the caret is under selected. Typing filters them, every
+  word typed having to be in the heading, the best match first; `Enter` goes
+  there, with the caret at the start of the heading's text and the heading at
+  the top of the view. A heading inside a folded section unfolds it. It reads the
+  outline the editor already holds, so it works on a note of any length, and it
+  works while the note is shown only as its preview too.
+- **Go to line…** (`Ctrl+G`) asks for a `line`, or a `line:column`, counted from
+  1: `120` goes to line 120, `120:8` to its eighth character. A number past the
+  note goes to its last line, one past the line's end to the line's end, and the
+  row under the field says where the number lands before `Enter` goes there. The
+  caret goes to the middle of the view.
+- **Next heading** (`Ctrl+PageDown`) and **Previous heading** (`Ctrl+PageUp`) go
+  to the first heading below the caret's line, or the last one above it, the same
+  way; nothing happens past the first or the last.
+
+On a Mac Go to line is `⌃G` — `⌘L` is Select line — and Go to heading `⌃⇧G`;
+the next and the previous heading are `⌃⌘↓` and `⌃⌘↑`. The keys do nothing
+while a text field outside the note has the keyboard; the palette runs the
+commands whatever has the focus. Go to line and the two steps work while the
+note is open in an editor, source or live; Go to heading also in the preview.
 
 ### Move to tasks
 

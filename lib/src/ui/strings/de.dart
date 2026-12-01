@@ -3622,6 +3622,22 @@ final class GermanStrings extends Strings {
   String get commandShrinkSelection => 'Auswahl verkleinern';
 
   @override
+  String get commandGoToHeading => 'Gehe zu Überschrift';
+
+  @override
+  String get commandGoToLine => 'Gehe zu Zeile';
+
+  @override
+  String get commandNextHeading => 'Nächste Überschrift';
+
+  @override
+  String get commandPreviousHeading => 'Vorherige Überschrift';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Zeile $line von $lines. Gib eine Zeilennummer ein oder Zeile:Spalte.';
+
+  @override
   String get commandInsertColumns => 'Spalten einfügen';
 
   @override

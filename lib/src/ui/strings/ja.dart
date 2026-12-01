@@ -3233,6 +3233,22 @@ final class JapaneseStrings extends Strings {
   String get commandShrinkSelection => '選択範囲を縮小';
 
   @override
+  String get commandGoToHeading => '見出しへ移動';
+
+  @override
+  String get commandGoToLine => '行へ移動';
+
+  @override
+  String get commandNextHeading => '次の見出し';
+
+  @override
+  String get commandPreviousHeading => '前の見出し';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      '$line / $lines 行目。行番号、または 行:桁 を入力します。';
+
+  @override
   String get commandInsertColumns => '段組みを挿入';
 
   @override

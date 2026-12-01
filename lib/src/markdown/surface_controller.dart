@@ -545,10 +545,11 @@ final class MarkdownSurfaceController {
     }
   }
 
-  /// Brings line [line] to the top of the view, caret at its start.
-  void jumpToLine(int line) {
+  /// Brings line [line] to the top of the view, or to its middle with
+  /// [centered], the caret at its start or at [offset].
+  void jumpToLine(int line, {int? offset, bool centered = false}) {
     if (line < 0 || line >= buffer.lineCount) return;
-    placeCaret(buffer.offsetOfLine(line));
-    _view?.jumpToLine(line);
+    placeCaret(offset ?? buffer.offsetOfLine(line));
+    _view?.jumpToLine(line, centered: centered);
   }
 }

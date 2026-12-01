@@ -3548,6 +3548,22 @@ final class SlovakStrings extends Strings {
   String get commandShrinkSelection => 'Zúžiť výber';
 
   @override
+  String get commandGoToHeading => 'Prejsť na nadpis';
+
+  @override
+  String get commandGoToLine => 'Prejsť na riadok';
+
+  @override
+  String get commandNextHeading => 'Ďalší nadpis';
+
+  @override
+  String get commandPreviousHeading => 'Predchádzajúci nadpis';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Riadok $line z $lines. Zadajte číslo riadka alebo riadok:stĺpec.';
+
+  @override
   String get commandInsertColumns => 'Vložiť stĺpce';
 
   @override

@@ -3565,6 +3565,22 @@ final class CroatianStrings extends Strings {
   String get commandShrinkSelection => 'Suzi odabir';
 
   @override
+  String get commandGoToHeading => 'Idi na naslov';
+
+  @override
+  String get commandGoToLine => 'Idi na redak';
+
+  @override
+  String get commandNextHeading => 'Sljedeći naslov';
+
+  @override
+  String get commandPreviousHeading => 'Prethodni naslov';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Redak $line od $lines. Upišite broj retka ili redak:stupac.';
+
+  @override
   String get commandInsertColumns => 'Umetni stupce';
 
   @override
