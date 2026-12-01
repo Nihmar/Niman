@@ -1,0 +1,92 @@
+// The key an EPUB opened from outside any library is known by: the book's
+// own identifier when its package names one, else the hash of its bytes,
+// and never its path, which changes with every copy a share makes.
+//
+// XML is written in pieces, and a space between two would be text of the
+// book: its literals run on without one.
+// ignore_for_file: missing_whitespace_between_adjacent_strings
+import 'dart:io';
+
+import 'package:crypto/crypto.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/reading/outside_book_key.dart';
+import 'package:path/path.dart' as p;
+
+import '../fakes/epub_builder.dart';
+
+void main() {
+  late Directory dir;
+  setUp(() => dir = Directory.systemTemp.createTempSync('niman_book_key_'));
+  tearDown(() => dir.deleteSync(recursive: true));
+
+  const chapters = [(path: 'one.xhtml', body: '<p>It begins.</p>')];
+
+  String book(String name, {String metadata = '', String? unique}) =>
+      writeTestEpub(
+        p.join(dir.path, name),
+        chapters: chapters,
+        metadata: metadata,
+        unique: unique,
+      ).path;
+
+  test('is the identifier the package names as unique', () async {
+    final path = book(
+      'a.epub',
+      unique: 'uid',
+      metadata:
+          '<dc:identifier id="other">urn:other</dc:identifier>'
+          '<dc:identifier id="uid">urn:uuid:1234</dc:identifier>',
+    );
+    expect(await outsideBookKey(path), 'id:urn:uuid:1234');
+  });
+
+  test('is the first identifier when none is named unique', () async {
+    final path = book(
+      'a.epub',
+      metadata:
+          '<dc:identifier>first-one</dc:identifier>'
+          '<dc:identifier>second</dc:identifier>',
+    );
+    expect(await outsideBookKey(path), 'id:first-one');
+  });
+
+  test('is the ISBN when that is what the book is known by', () async {
+    final path = book(
+      'a.epub',
+      metadata: '<dc:identifier>urn:isbn:978-3-16-148410-0</dc:identifier>',
+    );
+    expect(await outsideBookKey(path), 'id:9783161484100');
+  });
+
+  test('is the same for the same book at another path', () async {
+    const metadata = '<dc:identifier>urn:uuid:1234</dc:identifier>';
+    final first = book('a.epub', metadata: metadata);
+    final copy = book('cache-7731.epub', metadata: metadata);
+    expect(await outsideBookKey(copy), await outsideBookKey(first));
+  });
+
+  test('is the hash of the file when it names no identifier', () async {
+    final path = book('a.epub');
+    final digest = sha256.convert(File(path).readAsBytesSync());
+    expect(await outsideBookKey(path), 'sha256:$digest');
+  });
+
+  test('is the hash of the file when it is not a book that reads', () async {
+    final file = File(p.join(dir.path, 'not-a-book.epub'))
+      ..writeAsStringSync('plain text');
+    final digest = sha256.convert(file.readAsBytesSync());
+    expect(await outsideBookKey(file.path), 'sha256:$digest');
+  });
+
+  test('differs between two books of no identifier', () async {
+    final one = writeTestEpub(
+      p.join(dir.path, 'one.epub'),
+      chapters: chapters,
+    ).path;
+    final two = writeTestEpub(
+      p.join(dir.path, 'two.epub'),
+      chapters: [(path: 'one.xhtml', body: '<p>Another book.</p>')],
+    ).path;
+    expect(await outsideBookKey(one), isNot(await outsideBookKey(two)));
+  });
+}

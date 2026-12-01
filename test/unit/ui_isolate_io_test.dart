@@ -82,6 +82,7 @@ const Map<String, String> _offTheUiIsolate = {
   'library/wav_duration.dart': 'the probe, in Isolate.run',
   'links/link_spot_slices.dart': 'the slice read, in Isolate.run',
   'markdown/note_load.dart': 'loadNoteSync, in Isolate.run',
+  'reading/outside_book_key.dart': 'the package read, in Isolate.run',
   'search/replace.dart': 'the preview and replace chunks, in Isolate.run',
   'spellcheck/hunspell_spell_checker.dart':
       'the dictionary search and load, in Isolate.run',

@@ -29,10 +29,11 @@ library;
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/library_state_file.dart';
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/position_store.dart';
 import 'package:path/path.dart' as p;
 
 /// The reading positions of the library at [root].
-final class ReadingPositions {
+final class ReadingPositions implements PositionStore {
   /// The positions of the library whose absolute path is [root].
   const new(this.root);
 
@@ -57,11 +58,13 @@ final class ReadingPositions {
 
   /// Where the file at [path], library-relative, was left; null when it
   /// never was, or the entry does not read.
+  @override
   Future<BookLocation?> read(String path) async =>
       BookLocation.fromJson((await _state.read([path]))[path]);
 
   /// Records that the file at [path], library-relative, was left at
   /// [location], now or [at].
+  @override
   Future<void> write(String path, BookLocation location, {DateTime? at}) {
     final entry = {
       ...location.toJson(),

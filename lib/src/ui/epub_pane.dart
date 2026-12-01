@@ -24,7 +24,9 @@ import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/epub_pane_state.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
@@ -49,6 +51,7 @@ final class EpubPane extends StatefulWidget {
     this.onTextScale,
     this.onProgressView,
     this.positions,
+    this.outside,
     this.anchor,
     this.reloadToken = 0,
     this.linkType = LinkType.wikilink,
@@ -90,6 +93,12 @@ final class EpubPane extends StatefulWidget {
   /// the book opens at its start.
   final ReadingPositions? positions;
 
+  /// Where a book opened from outside any library keeps its place, on the
+  /// device; null for a book of a library. It is for the place alone:
+  /// [positions] stays null there, and with it the links, marks and
+  /// annotations that point into a library.
+  final OutsidePlace? outside;
+
   /// The fragment of the link the book was opened by (#282), naming a place
   /// in it: `chapter=OEBPS/ch5.xhtml&line=12`. It wins over where the book
   /// was left.
@@ -123,6 +132,13 @@ final class EpubPane extends StatefulWidget {
   /// platform's, which only Android has for now — elsewhere there is no
   /// control to read aloud.
   final ReadAloudEngine? readAloud;
+
+  /// Follows the reader through the book: in [outside] when it is given,
+  /// else in the library's [positions].
+  ReadingTracker readingTracker() => switch (outside) {
+    final place? => ReadingTracker.keyed(place.store, place.key),
+    null => ReadingTracker(positions, path),
+  };
 
   @override
   State<EpubPane> createState() => EpubPaneState();

@@ -23,6 +23,8 @@ import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/render/range_highlight.dart';
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/outside_books.dart';
+import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/epub_pane.dart';
@@ -44,6 +46,7 @@ void main() {
     String path, {
     ValueChanged<Rect?>? onEditLook,
     ReadingPositions? positions,
+    OutsidePlace? outside,
     String? anchor,
     int reloadToken = 0,
     void Function(Annotation annotation)? onAnnotate,
@@ -58,6 +61,7 @@ void main() {
         cacheDir: () async => p.join(dir.path, 'cache'),
         onEditLook: onEditLook,
         positions: positions,
+        outside: outside,
         anchor: anchor,
         reloadToken: reloadToken,
         onAnnotate: onAnnotate,
@@ -73,6 +77,7 @@ void main() {
     String path, {
     ValueChanged<Rect?>? onEditLook,
     ReadingPositions? positions,
+    OutsidePlace? outside,
     String? anchor,
     void Function(Annotation annotation)? onAnnotate,
     AnnotationMarkSource? marks,
@@ -87,6 +92,7 @@ void main() {
           path,
           onEditLook: onEditLook,
           positions: positions,
+          outside: outside,
           anchor: anchor,
           onAnnotate: onAnnotate,
           marks: marks,
@@ -430,6 +436,99 @@ void main() {
       await tester.pump();
       await tester.pumpWidget(const SizedBox());
       expect(await settled(tester), isA<EpubLocation>());
+    });
+  });
+
+  group('a book opened from outside a library', () {
+    late OutsideBooks books;
+    late OutsidePlace place;
+    setUp(() {
+      books = OutsideBooks(() async => dir.path);
+      place = OutsidePlace(books, 'id:novel');
+    });
+
+    File outsideFile() => File(p.join(dir.path, OutsideBooks.fileName));
+
+    Future<BookLocation?> settled(WidgetTester tester) async {
+      for (var i = 0; i < 50 && !outsideFile().existsSync(); i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump();
+      }
+      return await tester.runAsync<BookLocation?>(() => books.read('id:novel'));
+    }
+
+    testWidgets('opens where the device left it', (tester) async {
+      final path = twoChapters();
+      final two = readEpub(path, p.join(dir.path, 'probe')).chapters[1];
+      await tester.runAsync(
+        () =>
+            books.write('id:novel', EpubLocation(chapter: two.file, line: 60)),
+      );
+      await pump(tester, path, outside: place);
+      final view = tester.state<MarkdownReadViewState>(
+        find.byType(MarkdownReadView),
+      );
+      expect(view.topAnchor?.line, two.line + 60);
+      expect(find.text('Chapter one'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('writes where the reader rested to the device', (tester) async {
+      final path = twoChapters();
+      await pump(tester, path, outside: place);
+      tester
+          .state<MarkdownReadViewState>(find.byType(MarkdownReadView))
+          .jumpToLine(100);
+      await tester.pump();
+      expect(outsideFile().existsSync(), isFalse);
+      await tester.pump(const Duration(seconds: 2));
+      final left = await settled(tester);
+      final document = readEpub(path, p.join(dir.path, 'probe'));
+      expect(
+        left is EpubLocation ? document.lineOfLocation(left) : left,
+        inInclusiveRange(99, 100),
+      );
+      expect(
+        kept().existsSync(),
+        isFalse,
+        reason: 'no library file is written',
+      );
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('writes the place of a pane closed before the rest', (
+      tester,
+    ) async {
+      await pump(tester, twoChapters(), outside: place);
+      tester
+          .state<MarkdownReadViewState>(find.byType(MarkdownReadView))
+          .jumpToLine(100);
+      await tester.pump();
+      await tester.pumpWidget(const SizedBox());
+      expect(await settled(tester), isA<EpubLocation>());
+    });
+
+    testWidgets('has no place to link to, annotate or mark', (tester) async {
+      final annotated = <Annotation>[];
+      await pump(
+        tester,
+        twoChapters(),
+        outside: place,
+        onAnnotate: annotated.add,
+      );
+      for (final key in const [
+        Key('place-link-button'),
+        Key('annotate-button'),
+      ]) {
+        expect(
+          tester.widget<IconButton>(find.byKey(key)).onPressed,
+          isNull,
+          reason: '$key',
+        );
+      }
+      await tester.pumpWidget(const SizedBox());
     });
   });
 

@@ -10,6 +10,7 @@ library;
 import 'dart:async';
 
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/position_store.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 
 /// The reading position of the document at one path.
@@ -17,13 +18,16 @@ final class ReadingTracker {
   /// Follows the document at [path], an absolute path, among [positions];
   /// null positions, or a path outside their library, keep nothing.
   new(ReadingPositions? positions, String path)
-    : _positions = positions,
-      _key = positions?.keyOf(path);
+    : this.keyed(positions, positions?.keyOf(path));
+
+  /// Follows the document under a key among the positions of a store; a
+  /// null store or key keeps nothing.
+  new keyed(this._store, this._key);
 
   /// How long the reader rests before the place is written down.
   static const Duration restDelay = Duration(seconds: 1);
 
-  final ReadingPositions? _positions;
+  final PositionStore? _store;
   final String? _key;
 
   /// Whether the document was set where it was left: moves before are the
@@ -40,10 +44,10 @@ final class ReadingTracker {
 
   /// Where the document was left, or null.
   Future<BookLocation?> read() async {
-    final positions = _positions;
+    final store = _store;
     final key = _key;
-    if (positions == null || key == null) return null;
-    return await positions.read(key);
+    if (store == null || key == null) return null;
+    return await store.read(key);
   }
 
   /// The document is set: at [location], where it was left, or at its
@@ -70,11 +74,11 @@ final class ReadingTracker {
   void flush() {
     _timer?.cancel();
     final here = _unsaved;
-    final positions = _positions;
+    final store = _store;
     final key = _key;
     _unsaved = null;
-    if (here == null || positions == null || key == null) return;
+    if (here == null || store == null || key == null) return;
     _saved = here;
-    unawaited(positions.write(key, here));
+    unawaited(store.write(key, here));
   }
 }
