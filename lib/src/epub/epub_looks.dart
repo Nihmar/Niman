@@ -10,6 +10,9 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/app_theme.dart';
 import 'package:niman/src/epub/epub_look.dart';
 
+/// A look as it is published, and the theme it names.
+typedef PublishedLook = ({EpubLook look, AppTheme? theme});
+
 /// The books' look, and the theme it names.
 final class EpubLooks {
   const new _();
@@ -28,6 +31,10 @@ final class EpubLooks {
   /// and when it names a custom theme this device no longer holds.
   static AppTheme? get theme => _theme;
 
+  /// What is published now, for whoever puts it away for a while and gives
+  /// it back with [restore].
+  static PublishedLook get published => (look: _look, theme: _theme);
+
   /// Publishes [look], and [theme], the theme it names.
   static void apply(EpubLook look, {AppTheme? theme}) {
     if (_look == look && _theme == theme) return;
@@ -35,6 +42,10 @@ final class EpubLooks {
     _theme = theme;
     revision.value++;
   }
+
+  /// Publishes again what [published] was, look and theme.
+  static void restore(PublishedLook published) =>
+      apply(published.look, theme: published.theme);
 
   /// Puts back a fresh library's look: no library is open.
   static void reset() => apply(const EpubLook());

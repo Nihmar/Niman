@@ -10,8 +10,10 @@ import 'package:niman/src/core/custom_theme.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/epub/epub_look.dart';
+import 'package:niman/src/epub/epub_look_source.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/library/session_epub_look.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/epub_theme.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
@@ -25,28 +27,33 @@ String epubLookSummary(EpubLook look) {
   return '${epubFontLabel(look.font)} · $size';
 }
 
-/// Opens the sheet that sets how [session]'s books look. Every pick is
-/// kept at once, and an open book follows it behind the sheet. A
-/// pointer's menu grows from [anchor], the control that opened it.
+/// Opens the sheet that sets how the books look: [session]'s library's, or
+/// [source]'s when one is given. Every pick is kept at once, and an open book
+/// follows it behind the sheet. A pointer's menu grows from [anchor], the
+/// control that opened it.
 Future<void> showEpubLookSheet(
   BuildContext context, {
-  required LibrarySession session,
+  LibrarySession? session,
+  EpubLookSource? source,
   Rect? anchor,
 }) => showActionSheet<void>(
   context,
   sheetKey: const Key('epub-look-sheet'),
   anchor: anchor,
   title: AppStrings.epubLookTitle,
-  items: (context) => [EpubLookPanel(session: session)],
+  items: (context) => [EpubLookPanel(session: session, source: source)],
 );
 
 /// The books' theme, brightness, font and text size.
 final class EpubLookPanel extends StatefulWidget {
-  /// The panel for [session]'s books.
-  const new({required this.session, super.key});
+  /// The panel for [source]'s books, or [session]'s library's when none is
+  /// given.
+  new({LibrarySession? session, EpubLookSource? source, super.key})
+    : assert(session != null || source != null, 'a look to set'),
+      source = source ?? SessionEpubLook(session!);
 
-  /// The session holding the settings.
-  final LibrarySession session;
+  /// Where the look is read from and kept.
+  final EpubLookSource source;
 
   @override
   State<EpubLookPanel> createState() => _EpubLookPanelState();
@@ -68,8 +75,8 @@ final class _EpubLookPanelState extends State<EpubLookPanel> {
   }
 
   Future<void> _load() async {
-    final look = await widget.session.librarySettings.epubLook;
-    final custom = await widget.session.appSettings.customThemes();
+    final look = await widget.source.look;
+    final custom = await widget.source.customThemes();
     if (!mounted) return;
     setState(() {
       _look = look;
@@ -79,7 +86,7 @@ final class _EpubLookPanelState extends State<EpubLookPanel> {
 
   Future<void> _set(EpubLook look) async {
     setState(() => _look = look);
-    await widget.session.librarySettings.setEpubLook(look);
+    await widget.source.setLook(look);
   }
 
   /// Shows [look] on the open book while the slider moves; it is kept
