@@ -1,6 +1,5 @@
 // Ctrl+Up and Ctrl+Down walk the paragraphs of the source editor on Windows
 // and Linux (#1398).
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

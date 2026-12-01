@@ -341,6 +341,13 @@ final class MarkdownSourceViewState extends State<MarkdownSourceView> {
   void moveCaretBy(CaretMotion motion, {bool extend = false}) =>
       _layout.moveCaretBy(motion, extend: extend);
 
+  /// Selects one step more of the note ([SourceEditorLayout.expandSelection],
+  /// #1398).
+  bool expandSelection() => _layout.expandSelection();
+
+  /// Takes back the last step of [expandSelection].
+  bool shrinkSelection() => _layout.shrinkSelection();
+
   /// Moves the caret [rows] visual rows up (negative) or down
   /// ([SourceCaretMotion.moveVertically]).
   void moveCaretVertically(int rows, {bool extend = false}) =>

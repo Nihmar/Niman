@@ -491,6 +491,16 @@ final class SourceStyler implements Reclaimable {
     return null;
   }
 
+  /// The delimited constructs on line [line] that lie within it — emphasis,
+  /// a link, a code span — in the line's columns, innermost last.
+  List<LineSpan> spansOf(int line) {
+    final block = _scanner.blockAt(line);
+    if (block == null) return const <LineSpan>[];
+    final parsed = _parsedOf(block);
+    if (parsed == null) return const <LineSpan>[];
+    return parsed.inlines.spansOn(line - block.startLine);
+  }
+
   /// Line [line]'s tokens, disjoint and sorted.
   List<Token> tokensOf(int line) {
     final block = _scanner.blockAt(line);

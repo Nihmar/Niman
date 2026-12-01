@@ -47,6 +47,10 @@ typedef LinePicture = ({
 /// A link on a line: its columns and where it goes.
 typedef LineLink = ({int start, int end, String href});
 
+/// A construct that begins and ends on one line: its source, markers
+/// included, and the text between its markers, in the line's columns.
+typedef LineSpan = ({int start, int end, int innerStart, int innerEnd});
+
 /// A block's constructs, line by line, its lines counted from the block's
 /// first: the same answer wherever the block moves to.
 final class LiveInlines {
@@ -87,6 +91,7 @@ final class LiveInlines {
   final Map<int, List<InlinePiece>> _pieces = <int, List<InlinePiece>>{};
   final Map<int, List<LinePicture>> _pictures = <int, List<LinePicture>>{};
   final Map<int, List<LineLink>> _links = <int, List<LineLink>>{};
+  final Map<int, List<LineSpan>> _spans = <int, List<LineSpan>>{};
 
   /// The pieces on line [index] of the block.
   List<InlinePiece> piecesOn(int index) =>
@@ -98,6 +103,10 @@ final class LiveInlines {
 
   /// The links on line [index] of the block.
   List<LineLink> linksOn(int index) => _links[index] ?? const <LineLink>[];
+
+  /// The delimited constructs on line [index] of the block that lie within
+  /// it — emphasis, a link, a code span — what Expand selection climbs.
+  List<LineSpan> spansOn(int index) => _spans[index] ?? const <LineSpan>[];
 
   /// Reads [inline]'s nodes, without recursion: emphasis thousands deep is
   /// a note's to write.
@@ -114,19 +123,21 @@ final class LiveInlines {
     final stack = <(InlineNode, int)>[
       for (final node in inline.nodes.reversed) (node, 0),
     ];
-    void add(
+    List<({int line, int start, int end})> add(
       TokenKind kind,
       int from,
       int to,
       int depth, {
       bool marker = false,
     }) {
-      if (from >= to) return;
-      for (final span in map.spans(from, to)) {
+      if (from >= to) return const <({int line, int start, int end})>[];
+      final spans = map.spans(from, to);
+      for (final span in spans) {
         (_pieces[span.line - _first] ??= <InlinePiece>[]).add(
           InlinePiece(kind, span.start, span.end, depth, marker: marker),
         );
       }
+      return spans;
     }
 
     void construct(
@@ -136,9 +147,10 @@ final class LiveInlines {
       int close,
       int depth,
     ) {
-      add(kind, node.start, open, depth, marker: true);
-      add(kind, open, close, depth);
-      add(kind, close, node.end, depth, marker: true);
+      final head = add(kind, node.start, open, depth, marker: true);
+      final body = add(kind, open, close, depth);
+      final tail = add(kind, close, node.end, depth, marker: true);
+      _span(head, body, tail);
     }
 
     void children(List<InlineNode> nodes, int depth) {
@@ -254,6 +266,36 @@ final class LiveInlines {
           break;
       }
     }
+  }
+
+  /// Notes the construct made of [head], [body] and [tail] — its opening
+  /// marker, its text and its closing marker, on the lines they cover — when
+  /// it lies on one line.
+  void _span(
+    List<({int line, int start, int end})> head,
+    List<({int line, int start, int end})> body,
+    List<({int line, int start, int end})> tail,
+  ) {
+    final first = head.isNotEmpty
+        ? head.first
+        : body.isNotEmpty
+        ? body.first
+        : null;
+    final last = tail.isNotEmpty
+        ? tail.last
+        : body.isNotEmpty
+        ? body.last
+        : null;
+    if (first == null || last == null || first.line != last.line) return;
+    final inner = body.isEmpty
+        ? (head.isEmpty ? first.start : head.last.end)
+        : body.first.start;
+    (_spans[first.line - _first] ??= <LineSpan>[]).add((
+      start: first.start,
+      end: last.end,
+      innerStart: inner,
+      innerEnd: body.isEmpty ? inner : body.last.end,
+    ));
   }
 
   /// The depth a cell's escaping `\` wins at: deeper than any construct it

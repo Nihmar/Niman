@@ -3,6 +3,9 @@ import 'package:flutter/widgets.dart';
 import 'package:niman/src/editor/typewriter_scroll.dart';
 import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/edit/caret_motion.dart';
+import 'package:niman/src/markdown/edit/selection_expansion.dart';
+import 'package:niman/src/markdown/edit/selection_ladder.dart';
+import 'package:niman/src/markdown/live_inlines.dart' show LineSpan;
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/render/block_height_map.dart';
 import 'package:niman/src/markdown/render/fence_band_painter.dart';
@@ -215,6 +218,33 @@ final class SourceEditorLayout {
   /// horizontal place ([SourceCaretMotion.moveVertically]).
   void moveCaretVertically(int rows, {bool extend = false}) =>
       motion.moveVertically(rows, extend: extend);
+
+  /// The climb of Expand selection and Shrink selection (#1398), over the
+  /// blocks and constructs the view holds.
+  late final SelectionExpansion expansion = SelectionExpansion(
+    () => SelectionLadder(
+      editor.buffer,
+      blockOf: (line) => editor.styler?.blockOf(line),
+      spansOf: (line) => editor.styler?.spansOf(line) ?? const <LineSpan>[],
+    ),
+    () => editor.buffer.revision,
+  );
+
+  /// Selects one step more of the note: the word, what it is in, up to the
+  /// note; false when it is the note's whole.
+  bool expandSelection() {
+    final next = expansion.expand(editor.selection);
+    if (next != null) editor.select(next);
+    return next != null;
+  }
+
+  /// Takes back the last Expand selection; false when there is none to take
+  /// back.
+  bool shrinkSelection() {
+    final next = expansion.shrink(editor.selection);
+    if (next != null) editor.select(next);
+    return next != null;
+  }
 
   /// A quote's content read again as blocks, so `live` draws a quote's lines
   /// as the blocks they are inside it, as the read view does.
