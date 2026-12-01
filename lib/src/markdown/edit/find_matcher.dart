@@ -189,8 +189,18 @@ final class FindMatcher {
     } else {
       after = steps == null ? text[end] : text.substring(end, steps.next(end));
     }
-    final left = before == null || !isWordChar(before) || !isWordChar(first);
-    final right = after == null || !isWordChar(after) || !isWordChar(last);
+    // A word boundary inside a run of unspaced script, or between it and a
+    // spaced one, is where a whole word may begin or end (#1403).
+    final left =
+        before == null ||
+        !isWordChar(before) ||
+        !isWordChar(first) ||
+        (steps != null && steps.isWordBoundary(start));
+    final right =
+        after == null ||
+        !isWordChar(after) ||
+        !isWordChar(last) ||
+        (steps != null && steps.isWordBoundary(end));
     return left && right;
   }
 

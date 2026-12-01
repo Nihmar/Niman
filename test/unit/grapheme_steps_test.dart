@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/markdown/edit/grapheme_steps.dart';
+import 'package:niman/src/markdown/edit/word_script.dart';
 
 /// Pieces a note can be made of, the awkward ones in numbers: clusters longer
 /// than any window, runs of flags, joiners, syllables of scripts whose letters
@@ -133,11 +134,30 @@ void main() {
       final boundaries = _boundaries(text);
       bool word(int i) =>
           isWordChar(text.substring(boundaries[i], boundaries[i + 1]));
+      WordScript script(int i) =>
+          wordScriptOf(text.substring(boundaries[i], boundaries[i + 1]));
+      // A word run is one script's; an ideograph is a run of its own, and a
+      // script that spaces its words goes on as far as it did before (#1403).
+      bool together(int a, int b) =>
+          word(a) &&
+          word(b) &&
+          script(a) == script(b) &&
+          script(a) != WordScript.han;
       for (var i = 0; i < boundaries.length; i++) {
         for (final kind in <bool>[true, false]) {
           var forward = i;
-          while (forward + 1 < boundaries.length && word(forward) == kind) {
-            forward++;
+          if (kind) {
+            if (forward + 1 < boundaries.length && word(forward)) {
+              forward++;
+              while (forward + 1 < boundaries.length &&
+                  together(forward - 1, forward)) {
+                forward++;
+              }
+            }
+          } else {
+            while (forward + 1 < boundaries.length && !word(forward)) {
+              forward++;
+            }
           }
           expect(
             steps.runForward(boundaries[i], word: kind),
@@ -145,8 +165,17 @@ void main() {
             reason: 'runForward($i, $kind) of #$round',
           );
           var backward = i;
-          while (backward > 0 && word(backward - 1) == kind) {
-            backward--;
+          if (kind) {
+            if (backward > 0 && word(backward - 1)) {
+              backward--;
+              while (backward > 0 && together(backward - 1, backward)) {
+                backward--;
+              }
+            }
+          } else {
+            while (backward > 0 && !word(backward - 1)) {
+              backward--;
+            }
           }
           expect(
             steps.runBackward(boundaries[i], word: kind),

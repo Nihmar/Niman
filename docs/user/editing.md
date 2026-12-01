@@ -431,7 +431,8 @@ them; *in selection* is not, as it is a range of one note.
 - **Match case** (`Alt+C`): `a` and `A` are different letters.
 - **Whole word** (`Alt+W`): a match is not part of a longer word — a word is a
   run of letters, digits and `_`, with their accents, as the caret's word
-  motions read it. `cat` is not found in `concat` or `cats`, and is in `(cat)`.
+  motions read it (and, in Chinese, Japanese or Thai, as the platform cuts
+  it into words). `cat` is not found in `concat` or `cats`, and is in `(cat)`.
   A match that itself begins or ends with something that is not a word
   character (`(cat)`, `-x`) is not held to the side it does so on. It
   combines with a regular expression.
@@ -571,6 +572,17 @@ word under it and a **triple click** the line, and dragging on from either
 one extends the selection by whole words or whole lines: the end that moves
 snaps to the word or line under the pointer, in the direction of the drag,
 and the first word or line stays selected.
+
+Chinese, Japanese, Thai, Lao, Khmer and Myanmar are written without spaces,
+and a word there is cut by the platform's dictionary, only over the run of
+that script around the caret: `我们今天去北京` is walked as `我们`, `今天`,
+`去`, `北京` by `Ctrl+←` / `Ctrl+→`, selected by a double click or a long
+press, and deleted by *Delete word*. Where the platform has no dictionary
+(or has not answered yet) a Chinese character is a word of its own, a run of
+hiragana or of katakana is one, and the other scripts are one word as they
+always were. Latin, Cyrillic, Hangul and every other script that spaces its
+words are unchanged, and so is a Latin word typed against Chinese: `abc我`
+is two words (see [platforms](platforms.md#words-in-chinese-japanese-and-thai)).
 
 A drag held above or below the note scrolls it, faster the further the
 pointer is out, and the selection follows, so text beyond the screen can

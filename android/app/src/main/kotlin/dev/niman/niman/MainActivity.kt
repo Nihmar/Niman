@@ -34,6 +34,7 @@ class MainActivity : FlutterActivity() {
     private val drops = DropBridge(this)
     private val openFile = OpenFileBridge(this)
     private val readAloud = ReadAloudBridge(this)
+    private val wordBreaks = WordBreakBridge()
 
     /** The launching intent, handled once (#721). */
     private val launch = LaunchIntent()
@@ -64,6 +65,7 @@ class MainActivity : FlutterActivity() {
         drops.attach(flutterEngine.dartExecutor.binaryMessenger)
         openFile.attach(flutterEngine.dartExecutor.binaryMessenger)
         readAloud.attach(flutterEngine.dartExecutor.binaryMessenger)
+        wordBreaks.attach(flutterEngine.dartExecutor.binaryMessenger)
         // Cold start: this runs while Dart is still booting, so the
         // launching intent's action waits until Dart asks for it.
         //
@@ -181,6 +183,7 @@ class MainActivity : FlutterActivity() {
         clipboard.detach()
         drops.detach()
         readAloud.detach()
+        wordBreaks.detach()
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

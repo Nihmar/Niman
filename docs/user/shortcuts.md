@@ -140,7 +140,11 @@ Moving and selecting in the source editor, on Windows and Linux:
   letter outside the Basic Multilingual Plane are all part of their word,
   in the keys, in a double click and in a long press; a character with
   many marks on it (or a long joined emoji sequence) is one step, however
-  long
+  long. Text written without spaces — Chinese, Japanese, Thai, Lao, Khmer,
+  Myanmar — is cut into words where the platform can tell
+  ([platforms](platforms.md#words-in-chinese-japanese-and-thai)), by the
+  keys, a double click, a long press, a drag by word, *Delete word* and
+  *Expand selection* alike
 - `Home` / `End` — start and end of the row the caret is on, `Shift` to
   select. A paragraph that wraps is one line drawn over several rows: on its
   second row `Home` goes to where the row starts and `End` to where it ends,

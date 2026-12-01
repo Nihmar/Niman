@@ -599,6 +599,36 @@ phone shows the tree or the note, never both, so it has nothing to drop
 onto: there the link is written from the note, with the link button or
 by typing `[[` and picking from the panel. A decision, not an omission.
 
+## Words in Chinese, Japanese and Thai
+
+Where a word ends in text written without spaces (Chinese, Japanese, Thai,
+Lao, Khmer, Myanmar) is the platform's ICU word break iterator's to say,
+through one service in the editor that the word keys, double click, long
+press, drag by word, *Delete word*, *Expand selection* and the find bar's
+*Whole word* all read ([editing](editing.md#selecting-with-the-mouse)), over
+the run of that script around the caret only (at most 2 000 units either
+side), so a very long line costs nothing more.
+
+- **Windows** (10 1903 and later; 1703 through `icuuc.dll`), **macOS** and
+  **iOS**: the system's ICU, called directly (`icu.dll`,
+  `libicucore.dylib`); an answer is immediate. Windows is the platform this
+  was tried on, with `我们今天去北京` cut as `我们 | 今天 | 去 | 北京`.
+- **Linux**: the distribution's `libicuuc.so.NN`, whose functions carry the
+  version as a suffix and so are probed (NN from 90 down to 44). A system
+  without it keeps the fallback.
+- **Android**: ICU is reachable from Java only, so the first look at a run
+  is asked of `android.icu.text.BreakIterator` through a channel and the
+  answer is kept for the next key press; until it arrives the fallback
+  rule answers.
+- **Without a segmenter** (or until it answers): a Chinese character is a
+  word of its own, a run of hiragana or of katakana is one word (`ー`
+  with the kana before it), and a run of Thai, Lao, Khmer or Myanmar is one
+  word, as it was before.
+
+macOS, iOS, Linux and Android are written to the same service but have not
+been run on a device; the Windows build is the one that is tested against the
+real ICU.
+
 ## Selecting with the mouse
 
 Dragging a selection by words or lines, scrolling the note while a drag is

@@ -109,9 +109,11 @@ enum CaretMotion {
   if (!isWordChar(text.substring(unitStart, unitEnd))) {
     return (unitStart, unitEnd);
   }
+  // Each end is read from the far side of the cluster, so that in a run of
+  // unspaced script the word is the one the cluster is in (#1403).
   return (
-    steps.runBackward(unitStart, word: true),
-    steps.runForward(unitEnd, word: true),
+    steps.runBackward(unitEnd, word: true),
+    steps.runForward(unitStart, word: true),
   );
 }
 
