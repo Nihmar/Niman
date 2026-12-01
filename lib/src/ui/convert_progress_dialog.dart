@@ -90,8 +90,17 @@ final class _ConvertProgressDialogState extends State<ConvertProgressDialog> {
     );
   }
 
+  /// Closes this dialog's own route. A dialog the caller opened since the
+  /// conversion ended — a quick page ends before the first frame draws this
+  /// one — is on top of it, and a plain pop would close that one instead.
   void _close() {
-    if (mounted) Navigator.of(context).pop();
+    if (!mounted) return;
+    final route = ModalRoute.of(context);
+    if (route == null || route.isCurrent) {
+      Navigator.of(context).pop();
+    } else {
+      Navigator.of(context).removeRoute(route);
+    }
   }
 
   @override
