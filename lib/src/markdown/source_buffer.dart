@@ -357,9 +357,11 @@ final class SourceBuffer {
         removedLines: 1,
         insertedLines: 1,
         revision: _revision,
+        start: start,
       );
     }
 
+    final lengthBefore = _length;
     final startLine = lineOf(start);
     final startColumn = start - offsetOfLine(startLine);
     final endLine = lineOf(end);
@@ -419,6 +421,9 @@ final class SourceBuffer {
       removedLines: removedCount,
       insertedLines: merged.length,
       revision: _revision,
+      start: start,
+      removedLength: end - start,
+      insertedLength: _length - lengthBefore + (end - start),
     );
   }
 
