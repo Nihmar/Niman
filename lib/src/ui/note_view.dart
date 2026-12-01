@@ -8,20 +8,16 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/editor/outline.dart';
-import 'package:niman/src/editor/outline_steps.dart';
 import 'package:niman/src/editor/task_items.dart';
 import 'package:niman/src/editor/task_items_edit.dart';
 import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/links/parser.dart';
-import 'package:niman/src/markdown/edit/line_command.dart';
-import 'package:niman/src/markdown/render/fold_command.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
+import 'package:niman/src/ui/note_editor_handle.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
 import 'package:niman/src/ui/note_footer.dart';
-import 'package:niman/src/ui/note_line_commands.dart';
 import 'package:niman/src/ui/note_links.dart';
 import 'package:niman/src/ui/note_load_error.dart';
-import 'package:niman/src/ui/note_navigation.dart';
 import 'package:niman/src/ui/note_place.dart';
 import 'package:niman/src/ui/note_read_pane.dart';
 import 'package:niman/src/ui/note_related_counters.dart';
@@ -262,7 +258,7 @@ final class NoteView extends StatefulWidget {
 }
 
 final class _NoteViewState extends State<NoteView>
-    with WidgetsBindingObserver
+    with WidgetsBindingObserver, NoteEditorHandle
     implements NoteViewHandle {
   /// The note view's collaborators and how they are wired (#1257).
   late final NoteViewParts _parts = NoteViewParts(
@@ -301,71 +297,16 @@ final class _NoteViewState extends State<NoteView>
       _parts.links.resolveEmbed(target);
 
   @override
+  NoteViewParts get editorParts => _parts;
+
+  @override
   void jumpToHeading(int line) => _parts.links.jumpToHeading(line);
-
-  /// The moves by heading and by line number (#1395).
-  late final NoteNavigation _navigation = NoteNavigation(
-    surface: () => _parts.session.surface,
-    sourceView: () => _parts.sourceViewKey.currentState,
-    outline: () => _parts.stats.outline.value,
-    showHeading: (line) => _parts.links.jumpToHeading(line, atText: true),
-    canMove: () => _parts.canInsert && !NoteViewParts.previewIn(widget),
-    focus: _parts.refocus,
-  );
-
-  @override
-  List<OutlineEntry> get headings => _navigation.headings;
-
-  @override
-  void goToHeading(int line) => _navigation.goToHeading(line);
-
-  @override
-  void stepHeading(int direction) => _navigation.stepHeading(direction);
-
-  @override
-  ({int line, int column, int lines})? get caretPlace => _navigation.caretPlace;
-
-  @override
-  LineTarget clampLineTarget(LineTarget target) =>
-      _navigation.clampLineTarget(target);
-
-  @override
-  void goToLine(LineTarget target) => _navigation.goToLine(target);
-
-  @override
-  void runFoldCommand(FoldCommand command) => _navigation.runFold(command);
 
   @override
   void setNoteKind(String? type) => _parts.setNoteKind(type);
 
   @override
   void applyKindEdit(String newText) => _parts.applyKindEdit(newText);
-
-  @override
-  void insertAtCaret(String markdown) =>
-      _parts.commands.insertSnippetAtCaret(markdown);
-
-  @override
-  void expandSelection() => _parts.commands.expandSelection();
-
-  @override
-  void shrinkSelection() => _parts.commands.shrinkSelection();
-
-  @override
-  void insertColumns() => _parts.commands.insertColumnsAtCaret();
-
-  @override
-  void insertEisenhower() => _parts.commands.insertEisenhowerMatrixAtCaret();
-
-  /// The line commands: move, copy, delete, open and select lines (#1391).
-  late final NoteLineCommands _lineCommands = NoteLineCommands(
-    canInsert: () => _parts.canInsert,
-    focus: _parts.refocus,
-    sourceView: () => _parts.sourceViewKey.currentState,
-  );
-
-  @override
-  void runLineCommand(LineCommand command) => _lineCommands.run(command);
 
   @override
   Future<bool> attachFiles(List<String> paths) =>
