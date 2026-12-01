@@ -1598,9 +1598,15 @@ folds:
 - a `columns` block, folded to its opener (see [Columns](#columns)).
 
 Folds nest: a folded item inside an unfolded section is still folded when the
-section is opened. Folding is for the notes up to 20 000 lines, and needs the
-line numbers (Settings → Editor) that the arrows stand in; it works in the
-editor, source and live alike.
+section is opened. Folding works in the editor, source and live alike, on a note
+of any length: where a range ends is read off the note's blocks, which the
+editor already holds, so folding a section of a 300 000-line note costs what its
+blocks do and no line of the note is read to find it.
+
+The arrows stand in the gutter, between the line numbers and the text. With the
+line numbers off (Settings → Editor) they stand alone in the margin to the left
+of the text, which does not move: an open arrow fainter, a folded one in full.
+The three commands below do not need the gutter at all.
 
 Three commands work on the folds: **Toggle fold**, **Fold all** and **Unfold
 all**, in the command palette (**Editor**) and changeable in Settings →
@@ -1619,11 +1625,12 @@ they land in, as a heading's has always been opened.
 
 **Folds are kept with the note on this device**, as the caret and the scroll
 are: closing the note and opening it again, or restarting the app, puts them
-back. Each is kept as its line and what the line says (the first 80 characters),
-so a note changed outside the app — by sync, or another editor — gets each fold
-on the nearest line, within 60 lines of where it was, that still says the same,
-and one whose line is gone, or no longer opens anything, is let go. At most 128
-folds are kept for a note, the first ones in the note's order.
+back. Each is kept as its line and a hash of what the line says (its first 80
+characters), a few bytes a fold, so every fold of a note is kept, however many.
+A note changed outside the app — by sync, or another editor — gets each fold on
+the nearest line, within 60 lines of where it was, that still says the same,
+and one whose line is gone, or no longer opens anything, is let go; folds that
+all moved by the same number of lines are put back a line each.
 
 ### Move to tasks
 

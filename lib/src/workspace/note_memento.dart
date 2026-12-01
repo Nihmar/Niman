@@ -10,10 +10,10 @@ import 'package:niman/src/markdown/fold_anchor.dart';
 /// Pixels mean nothing once the window, the text size or the note column
 /// changes, nor across the editor and the preview.
 ///
-/// The folds are kept too (#1396), each as the line that was folded and what
-/// it said, so the note comes back as it was left; a note changed outside
-/// meanwhile puts a fold back on the nearest line that says the same, or lets
-/// it go.
+/// The folds are kept too (#1396), each as the line that was folded and a hash
+/// of what it said, so the note comes back as it was left, whatever the number
+/// of folds; a note changed outside meanwhile puts a fold back on the nearest
+/// line that says the same, or lets it go.
 ///
 /// Not the undo history: that lives in the editor, and only a tab kept
 /// alive keeps it (the plan on #23, decision 4).

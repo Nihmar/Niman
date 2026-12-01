@@ -165,6 +165,73 @@ final class BlockList with ListMixin<Block> implements List<Block> {
     }
   }
 
+  /// The first block of [kind] that starts at or after [line] and [test]
+  /// accepts, or null: what a reader after the next heading of a section asks
+  /// (#1396).
+  ///
+  /// Read off the chunks' kind column from the block [line] is at, so the
+  /// blocks of other kinds in between cost no object, and the walk is the
+  /// number of blocks between, never the lines.
+  Block? firstFrom(int line, BlockKind kind, bool Function(Block block) test) {
+    var low = 0;
+    var high = _length;
+    while (low < high) {
+      final mid = (low + high) >> 1;
+      if (this[mid].startLine < line) {
+        low = mid + 1;
+      } else {
+        high = mid;
+      }
+    }
+    if (low >= _length) return null;
+    for (var at = _chunkOf(low); at < _chunks.length; at++) {
+      final chunk = _chunks[at];
+      final shift = _shifts[at];
+      for (
+        var local = low > _starts[at] ? low - _starts[at] : 0;
+        local < chunk.length;
+        local++
+      ) {
+        if (chunk.kindAt(local) != kind) continue;
+        final block = chunk.blockAt(local, shift);
+        if (test(block)) return block;
+      }
+    }
+    return null;
+  }
+
+  /// The last block of [kind] that starts at or before [line] and [test]
+  /// accepts, or null: [firstFrom], looking back.
+  Block? lastUpTo(int line, BlockKind kind, bool Function(Block block) test) {
+    var low = 0;
+    var high = _length;
+    while (low < high) {
+      final mid = (low + high) >> 1;
+      if (this[mid].startLine <= line) {
+        low = mid + 1;
+      } else {
+        high = mid;
+      }
+    }
+    final last = low - 1;
+    if (last < 0) return null;
+    for (var at = _chunkOf(last); at >= 0; at--) {
+      final chunk = _chunks[at];
+      final shift = _shifts[at];
+      final top = last - _starts[at];
+      for (
+        var local = top < chunk.length ? top : chunk.length - 1;
+        local >= 0;
+        local--
+      ) {
+        if (chunk.kindAt(local) != kind) continue;
+        final block = chunk.blockAt(local, shift);
+        if (test(block)) return block;
+      }
+    }
+    return null;
+  }
+
   // Changed only through [shiftFrom] and [splice]: a reader holds a copy, and
   // a copy that could be written as a list would be a second way in.
   @override

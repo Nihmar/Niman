@@ -248,7 +248,7 @@ void main() {
       expect(editor.folds.isFolded(0), isFalse);
     });
 
-    test('a note without line numbers offers no fold', () {
+    test('a note without line numbers still folds, in the margin (#1396)', () {
       final editor = SourceEditor(
         buffer: SourceBuffer.fromText(note),
         look: const SourceLook(theme: _theme, showLineNumbers: false),
@@ -256,7 +256,9 @@ void main() {
       )..start();
       addTearDown(editor.dispose);
 
-      expect(editor.foldMarkOf(0), SourceFoldMark.none);
+      expect(editor.foldMarkOf(0), SourceFoldMark.open);
+      editor.toggleFold(0);
+      expect(editor.foldMarkOf(0), SourceFoldMark.closed);
     });
   });
 }

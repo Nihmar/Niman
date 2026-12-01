@@ -420,9 +420,8 @@ final class MarkdownSourceViewState extends State<MarkdownSourceView> {
   /// all ([SourceFoldCommands], #1396).
   void runFoldCommand(FoldCommand command) => _editor.foldCommands.run(command);
 
-  /// The folds as a tab remembers them, or null where the view offers none
-  /// ([SourceFoldCommands.anchors]).
-  List<FoldAnchor>? get foldAnchors => _editor.foldCommands.anchors();
+  /// The folds as a tab remembers them ([SourceFoldCommands.anchors]).
+  List<FoldAnchor> get foldAnchors => _editor.foldCommands.anchors();
 
   /// Folds again what a tab remembers ([SourceFoldCommands.restore]).
   void restoreFolds(List<FoldAnchor> anchors) =>

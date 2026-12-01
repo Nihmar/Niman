@@ -274,7 +274,7 @@ void main() {
       final state = await _pump(tester, live: mode == _Mode.live);
       state.runFoldCommand(FoldCommand.foldAll);
       await tester.pump();
-      expect(state.foldAnchors!.map((fold) => fold.line), [0, 3, 8, 12, 16]);
+      expect(state.foldAnchors.map((fold) => fold.line), [0, 3, 8, 12, 16]);
       expect(_drawn('intro'), isFalse);
       state.runFoldCommand(FoldCommand.unfoldAll);
       await tester.pump();
@@ -391,16 +391,16 @@ void main() {
         ..toggleFold(3);
       await tester.pump();
       expect(state.foldAnchors, [
-        const FoldAnchor(line: 3, text: '- alpha'),
-        const FoldAnchor(line: 8, text: '```dart'),
+        FoldAnchor.of(3, '- alpha'),
+        FoldAnchor.of(8, '```dart'),
       ]);
     });
 
     both('put back on the lines that say the same', (tester, mode) async {
       final state = await _pump(tester, live: mode == _Mode.live);
-      state.restoreFolds(const [
-        FoldAnchor(line: 8, text: '```dart'),
-        FoldAnchor(line: 16, text: '## Due'),
+      state.restoreFolds([
+        FoldAnchor.of(8, '```dart'),
+        FoldAnchor.of(16, '## Due'),
       ]);
       await tester.pump();
       expect(state.isFolded(8), isTrue);
@@ -414,24 +414,24 @@ void main() {
       mode,
     ) async {
       final state = await _pump(tester, live: mode == _Mode.live);
-      state.restoreFolds(const [
+      state.restoreFolds([
         // An edit outside the app put three lines in above the fence.
-        FoldAnchor(line: 5, text: '```dart'),
+        FoldAnchor.of(5, '```dart'),
         // A heading that is gone, and a line that opens nothing now.
-        FoldAnchor(line: 14, text: '## Gone'),
-        FoldAnchor(line: 1, text: 'intro'),
+        FoldAnchor.of(14, '## Gone'),
+        FoldAnchor.of(1, 'intro'),
         // One that is too far from where it was.
-        FoldAnchor(line: 300, text: '## Due'),
+        FoldAnchor.of(300, '## Due'),
       ]);
       await tester.pump();
-      expect(state.foldAnchors, [const FoldAnchor(line: 8, text: '```dart')]);
+      expect(state.foldAnchors, [FoldAnchor.of(8, '```dart')]);
     });
 
     testWidgets('wait for a view on the surface, and survive its going', (
       tester,
     ) async {
       final surface = MarkdownSurfaceController(SourceBuffer.fromText(_note))
-        ..restoreFolds(const [FoldAnchor(line: 12, text: '> [!note] Title')]);
+        ..restoreFolds([FoldAnchor.of(12, '> [!note] Title')]);
       var state = await _pump(tester, surface: surface);
       expect(state.isFolded(12), isTrue, reason: 'put back as the view mounts');
       state.toggleFold(3);
@@ -459,16 +459,60 @@ void main() {
     });
   });
 
-  testWidgets('without line numbers there is no fold to command or keep', (
-    tester,
-  ) async {
-    final state = await _pump(tester, lineNumbers: false);
-    _caretOn(state, 3);
-    state
-      ..runFoldCommand(FoldCommand.toggle)
-      ..runFoldCommand(FoldCommand.foldAll);
-    await tester.pump();
-    expect(state.isFolded(3), isFalse);
-    expect(state.foldAnchors, isNull, reason: 'what was kept is left alone');
+  group('without line numbers', () {
+    both('the arrows stand in the margin and fold', (tester, mode) async {
+      final state = await _pump(
+        tester,
+        live: mode == _Mode.live,
+        lineNumbers: false,
+      );
+      for (final line in [0, 3, 8, 12, 16]) {
+        expect(_arrow(line), findsOneWidget, reason: 'line $line');
+      }
+      expect(_arrow(1), findsNothing);
+      await tester.tap(_arrow(8));
+      await tester.pump();
+      expect(state.isFolded(8), isTrue);
+      expect(_drawn('void main'), isFalse);
+      await tester.tap(_arrow(8));
+      await tester.pump();
+      expect(state.isFolded(8), isFalse);
+    });
+
+    both('the arrow is in the margin, left of the text, and inside it', (
+      tester,
+      mode,
+    ) async {
+      await _pump(tester, live: mode == _Mode.live, lineNumbers: false);
+      final arrow = tester.getRect(find.byIcon(Icons.expand_more).first);
+      final text = tester.getRect(find.textContaining('Uno').first);
+      expect(arrow.right, lessThanOrEqualTo(text.left));
+      expect(arrow.left, greaterThanOrEqualTo(0));
+    });
+
+    both('Toggle fold, Fold all and Unfold all work', (tester, mode) async {
+      final state = await _pump(
+        tester,
+        live: mode == _Mode.live,
+        lineNumbers: false,
+      );
+      _caretOn(state, 9);
+      state.runFoldCommand(FoldCommand.toggle);
+      await tester.pump();
+      expect(state.isFolded(8), isTrue);
+      state.runFoldCommand(FoldCommand.foldAll);
+      await tester.pump();
+      expect(state.foldAnchors.map((fold) => fold.line), [0, 3, 8, 12, 16]);
+      state.runFoldCommand(FoldCommand.unfoldAll);
+      await tester.pump();
+      expect(state.foldAnchors, isEmpty);
+    });
+
+    testWidgets('the folds are kept as with the numbers', (tester) async {
+      final surface = MarkdownSurfaceController(SourceBuffer.fromText(_note));
+      final state = await _pump(tester, surface: surface, lineNumbers: false);
+      state.toggleFold(3);
+      expect(surface.folds, [FoldAnchor.of(3, '- alpha')]);
+    });
   });
 }

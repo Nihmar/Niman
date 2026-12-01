@@ -41,6 +41,7 @@ library;
 
 import 'dart:typed_data';
 
+import 'package:meta/meta.dart';
 import 'package:niman/src/markdown/line_store.dart';
 import 'package:niman/src/markdown/prefix_sums.dart';
 import 'package:niman/src/markdown/source_edit.dart';
@@ -217,9 +218,15 @@ final class SourceBuffer {
     return (text: buffer.toString(), next: at);
   }
 
+  /// How many lines [lineAt] has been asked for since the buffer was made:
+  /// what the tests that hold an operation to the lines it may read count.
+  @visibleForTesting
+  int lineReads = 0;
+
   /// Line [line]'s text, without its terminator.
   String lineAt(int line) {
     assert(line >= 0 && line < _store.length, 'line $line out of range');
+    lineReads++;
     return _store.lineAt(line);
   }
 

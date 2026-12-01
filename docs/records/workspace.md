@@ -89,12 +89,15 @@ selection is put back only in the editor it was taken in, because source
 and WYSIWYG offsets count different things. The scroll is put back
 after the first layout.
 
-The folds are kept as `FoldAnchor`s (#1396): the folded line and its text,
-trimmed and cut at 80 characters, at most 128 of them. The end of a fold is
+The folds are kept as `FoldAnchor`s (#1396): the folded line and a 32-bit
+FNV-1a hash of its text, trimmed and cut at 80 characters — two integers a
+fold, and every fold of the note, with no cap. The end of a fold is
 not kept; it comes from the note's blocks when the fold is put back, so a fold
 never hides more or less than its line opens now. A fold goes back on its own
-line when that still says the same, else on the nearest line within 60 that
-does, else it is dropped — and so is one whose line opens no range any more.
+line when that still says the same, else on the line the fold before it moved
+by when that does, else on the nearest line within 60 that does (so a fold reads
+at most 121 lines, and a note moved as a whole about two each), else it is
+dropped — and so is one whose line opens no range any more.
 Both editors draw the same lines, so the folds are put back whichever pane the
 memento was taken in. A memento that knows no folds (a note shown only as its
 preview) keeps the ones the store had, as it keeps the scroll. The surface

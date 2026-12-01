@@ -194,6 +194,18 @@ final class BlockScanner {
     );
   }
 
+  /// The first block of [kind] that starts at or after [line] and [test]
+  /// accepts, off the blocks as they stand and without scanning on: the answer
+  /// holds where the scan is current ([settled]) (#1396).
+  Block? firstFrom(int line, BlockKind kind, bool Function(Block) test) =>
+      _blocks.firstFrom(line, kind, test);
+
+  /// The last block of [kind] that starts at or before [line] and [test]
+  /// accepts, off the blocks as they stand; it holds for a [line] the scan has
+  /// been asked up to ([blockAt]), which every block before is.
+  Block? lastUpTo(int line, BlockKind kind, bool Function(Block) test) =>
+      _blocks.lastUpTo(line, kind, test);
+
   /// The fence lines of the note's fenced divs (#729), in order, as the
   /// list has them: current when [settled]. O(chunks) for a note with none.
   Iterable<Block> get divBlocks => _blocks.divBlocks;

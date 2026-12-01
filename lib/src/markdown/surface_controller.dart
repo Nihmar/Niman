@@ -152,7 +152,7 @@ final class MarkdownSurfaceController {
     if (!identical(_view, view)) return;
     _pending = view.selection;
     // The folds go on waiting for the next view, as the caret does.
-    _folds = view.foldAnchors ?? _folds;
+    _folds = view.foldAnchors;
     _view = null;
   }
 
@@ -168,7 +168,7 @@ final class MarkdownSurfaceController {
   List<FoldAnchor>? _folds;
 
   /// The note's folds as they are: the view's, or those waiting for one; null
-  /// when none is known (#1396).
+  /// when none is known, which is not the same as none (#1396).
   List<FoldAnchor>? get folds => _view?.foldAnchors ?? _folds;
 
   /// Folds the note again as [anchors] say it was: now, when a view is up,

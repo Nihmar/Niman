@@ -80,7 +80,7 @@ void main() {
     await tester.pumpAndSettle();
     _source(tester).toggleFold(8);
     await tester.pump(const Duration(seconds: 2));
-    expect(handed?.folds, [const FoldAnchor(line: 8, text: '```dart')]);
+    expect(handed?.folds, [FoldAnchor.of(8, '```dart')]);
     handle().runFoldCommand(FoldCommand.unfoldAll);
     await tester.pump(const Duration(seconds: 2));
     expect(handed?.folds, isEmpty);
@@ -106,11 +106,8 @@ void main() {
         _note(
           key,
           live: live,
-          memento: const NoteMemento(
-            folds: [
-              FoldAnchor(line: 3, text: '- alpha'),
-              FoldAnchor(line: 8, text: '```dart'),
-            ],
+          memento: NoteMemento(
+            folds: [FoldAnchor.of(3, '- alpha'), FoldAnchor.of(8, '```dart')],
           ),
         ),
       );
@@ -137,17 +134,14 @@ void main() {
       _note(
         key,
         text: changed,
-        memento: const NoteMemento(
-          folds: [
-            FoldAnchor(line: 3, text: '- alpha'),
-            FoldAnchor(line: 8, text: '```dart'),
-          ],
+        memento: NoteMemento(
+          folds: [FoldAnchor.of(3, '- alpha'), FoldAnchor.of(8, '```dart')],
         ),
       ),
     );
     await tester.pumpAndSettle();
     final source = _source(tester);
-    expect(source.foldAnchors, [const FoldAnchor(line: 6, text: '```dart')]);
+    expect(source.foldAnchors, [FoldAnchor.of(6, '```dart')]);
     expect(source.isFolded(6), isTrue);
   });
 

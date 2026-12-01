@@ -203,6 +203,12 @@ final class Block {
   /// How many lines it covers.
   int get lineCount => endLine - startLine;
 
+  /// Whether this is an ATX heading — one line, with a level — the one the
+  /// outline lists and a fold's section ends at: not a setext heading, which
+  /// has no marker to count.
+  bool get isAtxHeading =>
+      kind == BlockKind.heading && headingLevel > 0 && lineCount == 1;
+
   /// Whether [line] is inside the block.
   bool contains(int line) => line >= startLine && line < endLine;
 

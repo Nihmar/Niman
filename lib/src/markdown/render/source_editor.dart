@@ -156,11 +156,13 @@ final class SourceEditor extends ChangeNotifier {
   final SourceFolds folds = SourceFolds();
 
   /// Where the sections those folds hide end, kept for the buffer's
-  /// revision: the tokenizer's question, as far as it has been asked.
+  /// revision: read off the note's blocks, as far as it has been asked.
   late final SourceSections sections = SourceSections(
     buffer: () => buffer,
     blockOf: (line) => blockAt?.call(line),
-    tokensOf: (line) => lineAt(line).tokens,
+    headingFrom: (line, maxLevel) => styler?.headingFrom(line, maxLevel),
+    headingBefore: (line, belowLevel) =>
+        styler?.headingBefore(line, belowLevel),
   );
 
   /// The keyboard, wired to the buffer this editor holds.
@@ -743,10 +745,8 @@ final class SourceEditor extends ChangeNotifier {
     selection: () => selection.extent,
     folds: () => folds,
     sections: () => sections,
-    blocks: () => blocks,
+    blocks: _settledBlocks,
     blockAt: (line) => blockAt?.call(line),
-    headings: () => headings,
-    enabled: () => _foldingEnabled,
     reshape: layout.rows.reshape,
     placeCaret: placeCaret,
     revealCaret: revealCaret,
@@ -755,6 +755,18 @@ final class SourceEditor extends ChangeNotifier {
       onFoldsChanged?.call();
     },
   );
+
+  /// The note's blocks, the scan carried on to the end of the note when an
+  /// edit left part of it owed: Fold all is the writer's call for the whole
+  /// note, which no frame is waiting on. Null while there is no scan.
+  List<Block>? _settledBlocks() {
+    final styler = this.styler;
+    if (styler == null) return null;
+    while (!styler.settled) {
+      styler.advance();
+    }
+    return styler.blocks;
+  }
 
   /// Folds the sections an edit unfolded because it touched their lines, at
   /// the lines they moved to.
@@ -842,15 +854,6 @@ final class SourceEditor extends ChangeNotifier {
   /// Selects everything.
   void selectAll() => selectRange(0, buffer.length);
 
-  /// Notes longer than this fold nothing: finding where a section ends walks
-  /// the lines after its heading, and the legacy editor drew no fold arrows
-  /// past the same size either.
-  static const int _foldLineLimit = 20000;
-
-  /// Whether the gutter offers fold arrows.
-  bool get _foldingEnabled =>
-      look.showLineNumbers && buffer.lineCount <= _foldLineLimit;
-
   /// Folds the section under the heading on [line], or unfolds it.
   ///
   /// A caret inside the section goes to the heading's end: the caret is never
@@ -891,10 +894,7 @@ final class SourceEditor extends ChangeNotifier {
 
   /// What the gutter shows beside line [line].
   SourceFoldMark foldMarkOf(int line) {
-    if (!_foldingEnabled) return SourceFoldMark.none;
     if (folds.isFolded(line)) return SourceFoldMark.closed;
-    return sections.foldableEnd(line) == null
-        ? SourceFoldMark.none
-        : SourceFoldMark.open;
+    return sections.canFold(line) ? SourceFoldMark.open : SourceFoldMark.none;
   }
 }
