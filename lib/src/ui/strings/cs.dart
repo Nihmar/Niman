@@ -687,6 +687,42 @@ final class CzechStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formátování';
   @override
+  String get shortcutCursorSection => 'Kurzor a výběr';
+  @override
+  String get cursorWordLeft => 'Slovo doleva';
+  @override
+  String get cursorWordRight => 'Slovo doprava';
+  @override
+  String get cursorRowStart => 'Začátek zobrazeného řádku';
+  @override
+  String get cursorRowEnd => 'Konec zobrazeného řádku';
+  @override
+  String get cursorLineStart => 'Začátek řádku';
+  @override
+  String get cursorLineEnd => 'Konec řádku';
+  @override
+  String get cursorNoteStart => 'Začátek poznámky';
+  @override
+  String get cursorNoteEnd => 'Konec poznámky';
+  @override
+  String get cursorParagraphUp => 'Předchozí odstavec';
+  @override
+  String get cursorParagraphDown => 'Další odstavec';
+  @override
+  String get cursorPageUp => 'Stránka nahoru';
+  @override
+  String get cursorPageDown => 'Stránka dolů';
+  @override
+  String get cursorDeleteWordBefore => 'Smazat slovo před';
+  @override
+  String get cursorDeleteWordAfter => 'Smazat slovo za';
+  @override
+  String get cursorDeleteToLineStart => 'Smazat do začátku řádku';
+  @override
+  String get cursorDeleteToLineEnd => 'Smazat do konce řádku';
+  @override
+  String cursorSelect(String what) => 'Vybrat: $what';
+  @override
   String get shortcutFind => 'Hledat';
   @override
   String get shortcutReplace => 'Najít a nahradit';

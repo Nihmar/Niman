@@ -687,6 +687,42 @@ final class DanishStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatering';
   @override
+  String get shortcutCursorSection => 'Markør og markering';
+  @override
+  String get cursorWordLeft => 'Ord til venstre';
+  @override
+  String get cursorWordRight => 'Ord til højre';
+  @override
+  String get cursorRowStart => 'Starten af rækken';
+  @override
+  String get cursorRowEnd => 'Slutningen af rækken';
+  @override
+  String get cursorLineStart => 'Starten af linjen';
+  @override
+  String get cursorLineEnd => 'Slutningen af linjen';
+  @override
+  String get cursorNoteStart => 'Starten af noten';
+  @override
+  String get cursorNoteEnd => 'Slutningen af noten';
+  @override
+  String get cursorParagraphUp => 'Forrige afsnit';
+  @override
+  String get cursorParagraphDown => 'Næste afsnit';
+  @override
+  String get cursorPageUp => 'Side op';
+  @override
+  String get cursorPageDown => 'Side ned';
+  @override
+  String get cursorDeleteWordBefore => 'Slet ordet før';
+  @override
+  String get cursorDeleteWordAfter => 'Slet ordet efter';
+  @override
+  String get cursorDeleteToLineStart => 'Slet til starten af linjen';
+  @override
+  String get cursorDeleteToLineEnd => 'Slet til slutningen af linjen';
+  @override
+  String cursorSelect(String what) => 'Markér: $what';
+  @override
   String get shortcutFind => 'Find';
   @override
   String get shortcutReplace => 'Find og erstat';

@@ -694,6 +694,42 @@ final class BulgarianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Форматиране';
   @override
+  String get shortcutCursorSection => 'Курсор и избор';
+  @override
+  String get cursorWordLeft => 'Дума наляво';
+  @override
+  String get cursorWordRight => 'Дума надясно';
+  @override
+  String get cursorRowStart => 'Начало на показания ред';
+  @override
+  String get cursorRowEnd => 'Край на показания ред';
+  @override
+  String get cursorLineStart => 'Начало на реда';
+  @override
+  String get cursorLineEnd => 'Край на реда';
+  @override
+  String get cursorNoteStart => 'Начало на бележката';
+  @override
+  String get cursorNoteEnd => 'Край на бележката';
+  @override
+  String get cursorParagraphUp => 'Предишен параграф';
+  @override
+  String get cursorParagraphDown => 'Следващ параграф';
+  @override
+  String get cursorPageUp => 'Страница нагоре';
+  @override
+  String get cursorPageDown => 'Страница надолу';
+  @override
+  String get cursorDeleteWordBefore => 'Изтриване на думата преди';
+  @override
+  String get cursorDeleteWordAfter => 'Изтриване на думата след';
+  @override
+  String get cursorDeleteToLineStart => 'Изтриване до началото на реда';
+  @override
+  String get cursorDeleteToLineEnd => 'Изтриване до края на реда';
+  @override
+  String cursorSelect(String what) => 'Избери: $what';
+  @override
   String get shortcutFind => 'Търси';
   @override
   String get shortcutReplace => 'Намери и замени';

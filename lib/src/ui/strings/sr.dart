@@ -690,6 +690,42 @@ final class SerbianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Обликовање';
   @override
+  String get shortcutCursorSection => 'Курсор и избор';
+  @override
+  String get cursorWordLeft => 'Реч улево';
+  @override
+  String get cursorWordRight => 'Реч удесно';
+  @override
+  String get cursorRowStart => 'Почетак приказаног реда';
+  @override
+  String get cursorRowEnd => 'Крај приказаног реда';
+  @override
+  String get cursorLineStart => 'Почетак реда';
+  @override
+  String get cursorLineEnd => 'Крај реда';
+  @override
+  String get cursorNoteStart => 'Почетак белешке';
+  @override
+  String get cursorNoteEnd => 'Крај белешке';
+  @override
+  String get cursorParagraphUp => 'Претходни пасус';
+  @override
+  String get cursorParagraphDown => 'Следећи пасус';
+  @override
+  String get cursorPageUp => 'Страна горе';
+  @override
+  String get cursorPageDown => 'Страна доле';
+  @override
+  String get cursorDeleteWordBefore => 'Обриши реч испред';
+  @override
+  String get cursorDeleteWordAfter => 'Обриши реч иза';
+  @override
+  String get cursorDeleteToLineStart => 'Обриши до почетка реда';
+  @override
+  String get cursorDeleteToLineEnd => 'Обриши до краја реда';
+  @override
+  String cursorSelect(String what) => 'Изабери: $what';
+  @override
   String get shortcutFind => 'Претрага';
   @override
   String get shortcutReplace => 'Пронађи и замени';

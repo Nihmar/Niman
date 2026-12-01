@@ -678,6 +678,42 @@ final class HindiStrings extends Strings {
   @override
   String get shortcutFormatSection => 'फ़ॉर्मैटिंग';
   @override
+  String get shortcutCursorSection => 'कर्सर और चयन';
+  @override
+  String get cursorWordLeft => 'शब्द बाएँ';
+  @override
+  String get cursorWordRight => 'शब्द दाएँ';
+  @override
+  String get cursorRowStart => 'दिखाई गई पंक्ति की शुरुआत';
+  @override
+  String get cursorRowEnd => 'दिखाई गई पंक्ति का अंत';
+  @override
+  String get cursorLineStart => 'पंक्ति की शुरुआत';
+  @override
+  String get cursorLineEnd => 'पंक्ति का अंत';
+  @override
+  String get cursorNoteStart => 'नोट की शुरुआत';
+  @override
+  String get cursorNoteEnd => 'नोट का अंत';
+  @override
+  String get cursorParagraphUp => 'पिछला अनुच्छेद';
+  @override
+  String get cursorParagraphDown => 'अगला अनुच्छेद';
+  @override
+  String get cursorPageUp => 'पेज ऊपर';
+  @override
+  String get cursorPageDown => 'पेज नीचे';
+  @override
+  String get cursorDeleteWordBefore => 'पिछला शब्द हटाएँ';
+  @override
+  String get cursorDeleteWordAfter => 'अगला शब्द हटाएँ';
+  @override
+  String get cursorDeleteToLineStart => 'पंक्ति की शुरुआत तक हटाएँ';
+  @override
+  String get cursorDeleteToLineEnd => 'पंक्ति के अंत तक हटाएँ';
+  @override
+  String cursorSelect(String what) => 'चुनें: $what';
+  @override
   String get shortcutFind => 'ढूँढें';
   @override
   String get shortcutReplace => 'ढूँढें और बदलें';

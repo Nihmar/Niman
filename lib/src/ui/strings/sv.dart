@@ -691,6 +691,42 @@ final class SwedishStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatering';
   @override
+  String get shortcutCursorSection => 'Markör och markering';
+  @override
+  String get cursorWordLeft => 'Ord åt vänster';
+  @override
+  String get cursorWordRight => 'Ord åt höger';
+  @override
+  String get cursorRowStart => 'Radens början';
+  @override
+  String get cursorRowEnd => 'Radens slut';
+  @override
+  String get cursorLineStart => 'Linjens början';
+  @override
+  String get cursorLineEnd => 'Linjens slut';
+  @override
+  String get cursorNoteStart => 'Anteckningens början';
+  @override
+  String get cursorNoteEnd => 'Anteckningens slut';
+  @override
+  String get cursorParagraphUp => 'Föregående stycke';
+  @override
+  String get cursorParagraphDown => 'Nästa stycke';
+  @override
+  String get cursorPageUp => 'Sida upp';
+  @override
+  String get cursorPageDown => 'Sida ned';
+  @override
+  String get cursorDeleteWordBefore => 'Ta bort ordet före';
+  @override
+  String get cursorDeleteWordAfter => 'Ta bort ordet efter';
+  @override
+  String get cursorDeleteToLineStart => 'Ta bort till linjens början';
+  @override
+  String get cursorDeleteToLineEnd => 'Ta bort till linjens slut';
+  @override
+  String cursorSelect(String what) => 'Markera: $what';
+  @override
   String get shortcutFind => 'Sök';
   @override
   String get shortcutReplace => 'Sök och ersätt';

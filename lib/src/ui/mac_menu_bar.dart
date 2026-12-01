@@ -118,6 +118,7 @@ final class _MacMenuBarState extends State<MacMenuBar> {
     final binding = keys.bindingOf(command);
     if (binding == null) return null;
     if (keys.editorItemOn(binding) != null) return null;
+    if (keys.cursorKeyOn(binding) != null) return null;
     // The line commands' keys are the note's, as its text keys are.
     if (lineCommandOf.containsKey(command)) return null;
     if (_textKeys.any((text) => KeyMap.sameKeys(text, binding))) return null;

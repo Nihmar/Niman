@@ -16,7 +16,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/markdown/edit/cursor_keys.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/cursor_key_labels.dart';
 import 'package:niman/src/ui/dictionary_look_up_action.dart';
 import 'package:niman/src/ui/key_capture_dialog.dart';
 import 'package:niman/src/ui/key_map.dart';
@@ -34,7 +36,15 @@ import 'package:niman/src/ui/strings.dart';
 /// editor has always shared with the shell, bold inside it and the side
 /// panel outside; what the warning does is say so instead of leaving it
 /// to be discovered.
-Map<String, String> _editorKeys(BuildContext context) {
+///
+/// The cursor's own keys (#1404) are not among them: they are settled
+/// against the commands and the formatting keys as a group of their own,
+/// undo and redo included. A cursor key leaves out the formatting keys,
+/// which are settled the same way.
+Map<String, String> _editorKeys(
+  BuildContext context, {
+  bool formatting = true,
+}) {
   final words = MaterialLocalizations.of(context);
   String keys(LogicalKeyboardKey key, {bool shift = false}) =>
       KeyMap.encodeKeys(SingleActivator(key, control: true, shift: shift));
@@ -43,14 +53,12 @@ Map<String, String> _editorKeys(BuildContext context) {
     keys(LogicalKeyboardKey.keyV): words.pasteButtonLabel,
     keys(LogicalKeyboardKey.keyX): words.cutButtonLabel,
     keys(LogicalKeyboardKey.keyA): words.selectAllButtonLabel,
-    keys(LogicalKeyboardKey.keyZ): AppStrings.shortcutUndo,
-    keys(LogicalKeyboardKey.keyY): AppStrings.shortcutRedo,
-    keys(LogicalKeyboardKey.keyZ, shift: true): AppStrings.shortcutRedo,
     keys(LogicalKeyboardKey.keyF): AppStrings.shortcutFind,
     keys(LogicalKeyboardKey.keyH): AppStrings.shortcutReplace,
-    for (final item in ToolbarItem.values)
-      if (AppKeyMap.current.value.editorBindingOf(item) case final format?)
-        KeyMap.encodeKeys(format): item.label,
+    if (formatting)
+      for (final item in ToolbarItem.values)
+        if (AppKeyMap.current.value.editorBindingOf(item) case final format?)
+          KeyMap.encodeKeys(format): item.label,
   };
 }
 
@@ -81,24 +89,41 @@ Future<void> changeEditorShortcut(
   await _keep(session, map.withEditorBinding(item, keys));
 }
 
+/// Records new keys for the cursor's [key] (#1404) and keeps them.
+Future<void> changeCursorShortcut(
+  BuildContext context,
+  CursorKey key,
+  LibrarySession session,
+) async {
+  final keys = await showKeyCaptureDialog(context, cursorKeyLabel(key));
+  if (keys == null || !context.mounted) return;
+  final map = await _cleared(context, keys, cursor: key);
+  if (map == null) return;
+  await _keep(session, map.withCursorBinding(key, keys));
+}
+
 /// The map with whatever else holds [keys] settled — the other command,
-/// the other formatting action, or a key the text fields and the editors
-/// already mean — or null if the user backed out.
+/// the other formatting action, the other cursor key, or a key the text
+/// fields and the editors already mean — or null if the user backed out.
 ///
-/// Commands collide with commands and formatting with formatting: the
+/// Formatting collides with formatting and commands with commands: the
 /// two are separate spaces (see [_editorKeys]), and the shipped ones keep
-/// off each other's keys (#370). The one being given the keys is left
-/// out, so re-recording its own keys asks nothing.
+/// off each other's keys (#370). The cursor's keys (#1404) are the
+/// editor's own and an app command wins over them, so they collide with
+/// all three — and a command or a formatting key taken onto one of them
+/// leaves it free. The one being given the keys is left out, so
+/// re-recording its own keys asks nothing.
 Future<KeyMap?> _cleared(
   BuildContext context,
   SingleActivator keys, {
   AppCommand? command,
   ToolbarItem? item,
+  CursorKey? cursor,
 }) async {
   var map = AppKeyMap.current.value;
   final described = describeActivator(keys);
   // Every command on the keys, not the first: F5 ships on two (#963).
-  final others = command == null
+  final others = command == null && cursor == null
       ? const <AppCommand>[]
       : [
           for (final holder in map.commandsOn(keys))
@@ -119,7 +144,9 @@ Future<KeyMap?> _cleared(
       map = map.withBinding(holder, null);
     }
   }
-  final otherItem = item == null ? null : map.editorItemOn(keys);
+  final otherItem = item == null && cursor == null
+      ? null
+      : map.editorItemOn(keys);
   if (otherItem != null && otherItem != item) {
     final move = await _ask(
       context,
@@ -130,11 +157,24 @@ Future<KeyMap?> _cleared(
     if (!move || !context.mounted) return null;
     map = map.withEditorBinding(otherItem, null);
   }
+  final otherCursor = map.cursorKeyOn(keys);
+  if (otherCursor != null && otherCursor != cursor) {
+    final move = await _ask(
+      context,
+      AppStrings.shortcutConflict(described, cursorKeyLabel(otherCursor)),
+      AppStrings.shortcutMove,
+      key: const Key('shortcut-conflict'),
+    );
+    if (!move || !context.mounted) return null;
+    map = map.withCursorBinding(otherCursor, null);
+  }
   // A formatting row is not warned about the formatting keys: its own
   // space was settled above.
   final editor = item != null
       ? null
-      : _editorKeys(context)[KeyMap.encodeKeys(keys)];
+      : _editorKeys(context, formatting: cursor == null)[KeyMap.encodeKeys(
+          keys,
+        )];
   if (editor != null) {
     final take = await _ask(
       context,
@@ -275,6 +315,23 @@ final class KeyboardShortcutsScreen extends StatelessWidget {
                           _keep(controller, map.editorReverted(item)),
                         ),
                       ),
+                  SettingsListHeading(AppStrings.shortcutCursorSection),
+                  for (final key in CursorKey.values)
+                    _KeysRow(
+                      rowKey: cursorShortcutRowKey(key),
+                      name: cursorKeyLabel(key),
+                      id: 'cursor-${key.id}',
+                      keys: map.cursorBindingOf(key),
+                      changed: map.isCursorChanged(key),
+                      onChange: () => unawaited(
+                        changeCursorShortcut(context, key, controller),
+                      ),
+                      onClear: () => unawaited(
+                        _keep(controller, map.withCursorBinding(key, null)),
+                      ),
+                      onRevert: () =>
+                          unawaited(_keep(controller, map.cursorReverted(key))),
+                    ),
                   SettingsListHeading(AppStrings.shortcutEditorSection),
                   // The editors' own find keys, built from the chords the
                   // editors bind (issue #381): `Ctrl+H` is not the key on
@@ -365,6 +422,9 @@ Key shortcutRowKey(AppCommand command) => Key('shortcut-${command.name}');
 
 /// The key of the formatting [item]'s row (#205).
 Key editorShortcutRowKey(ToolbarItem item) => Key('shortcut-format-${item.id}');
+
+/// The key of the cursor [key]'s row (#1404).
+Key cursorShortcutRowKey(CursorKey key) => Key('shortcut-cursor-${key.id}');
 
 /// One row: a name, its keys (or none), and the ways to change them —
 /// a command, or a formatting action (#205).

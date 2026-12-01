@@ -682,6 +682,42 @@ final class EstonianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Vormindus';
   @override
+  String get shortcutCursorSection => 'Kursor ja valik';
+  @override
+  String get cursorWordLeft => 'Sõna vasakule';
+  @override
+  String get cursorWordRight => 'Sõna paremale';
+  @override
+  String get cursorRowStart => 'Kuvatud rea algus';
+  @override
+  String get cursorRowEnd => 'Kuvatud rea lõpp';
+  @override
+  String get cursorLineStart => 'Rea algus';
+  @override
+  String get cursorLineEnd => 'Rea lõpp';
+  @override
+  String get cursorNoteStart => 'Märkme algus';
+  @override
+  String get cursorNoteEnd => 'Märkme lõpp';
+  @override
+  String get cursorParagraphUp => 'Eelmine lõik';
+  @override
+  String get cursorParagraphDown => 'Järgmine lõik';
+  @override
+  String get cursorPageUp => 'Leht üles';
+  @override
+  String get cursorPageDown => 'Leht alla';
+  @override
+  String get cursorDeleteWordBefore => 'Kustuta eelnev sõna';
+  @override
+  String get cursorDeleteWordAfter => 'Kustuta järgmine sõna';
+  @override
+  String get cursorDeleteToLineStart => 'Kustuta rea alguseni';
+  @override
+  String get cursorDeleteToLineEnd => 'Kustuta rea lõpuni';
+  @override
+  String cursorSelect(String what) => 'Vali: $what';
+  @override
   String get shortcutFind => 'Otsing';
   @override
   String get shortcutReplace => 'Otsi ja asenda';

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/markdown/edit/caret_motion.dart';
+import 'package:niman/src/markdown/edit/cursor_keys.dart';
 
 /// What the source view's own keys do: the logical motions, the table's
 /// Tab and Down, the clipboard, deleting and undo — the actions
@@ -82,44 +83,80 @@ final class SourceKeyActions {
 /// and an iPad's keyboard, where `Ctrl+←` is Mission Control and a text field
 /// that answers only `Ctrl` does nothing for the chords every Mac user has
 /// (#1351).
+///
+/// [keys] are the keys the motions, deletions, undo and redo answer to —
+/// the user's, from Settings → Keyboard shortcuts (#1404) — and the shipped
+/// ones of [platform] when null. The keys of [sourceFixedKeys] stay as they
+/// are.
 Map<ShortcutActivator, VoidCallback> sourceShortcuts(
   SourceKeyActions actions, {
   TargetPlatform? platform,
+  CursorBindings? keys,
 }) {
   final apple = switch (platform ?? defaultTargetPlatform) {
     TargetPlatform.macOS || TargetPlatform.iOS => true,
     _ => false,
   };
+  // Activators are compared by identity, so a chord on two entries would
+  // be two entries and the first one would answer: the table is built by
+  // chord, and the cursor's keys, which are the user's, replace a fixed
+  // one they were given.
+  final byChord = <String, MapEntry<ShortcutActivator, VoidCallback>>{
+    for (final entry in _fixed(actions).entries)
+      _chord(entry.key as SingleActivator): entry,
+  };
+  for (final MapEntry(:key, value: chords)
+      in (keys ?? cursorDefaultBindings(apple: apple)).entries) {
+    for (final chord in chords) {
+      byChord[_chord(chord)] = MapEntry(chord, _run(key, actions));
+    }
+  }
   return <ShortcutActivator, VoidCallback>{
-    ..._common(actions),
-    ...(apple ? _apple(actions) : _control(actions)),
+    for (final entry in byChord.values) entry.key: entry.value,
   };
 }
 
-/// A motion bound to [key] with the given modifiers, and — with `Shift`
-/// added — the same motion extending the selection.
+/// [chord]'s keys as one string: what two activators have in common when
+/// they are the same combination.
+String _chord(SingleActivator chord) =>
+    '${chord.trigger.keyId}:${chord.control}:${chord.alt}:${chord.meta}:'
+    '${chord.shift}';
+
+/// What [key] does when pressed.
+VoidCallback _run(CursorKey key, SourceKeyActions actions) {
+  final motion = key.motion;
+  if (motion != null) return () => actions.moveBy(motion, extend: key.extend);
+  return switch (key) {
+    CursorKey.pageUp ||
+    CursorKey.pageUpSelect => () => actions.page(-1, extend: key.extend),
+    CursorKey.pageDown ||
+    CursorKey.pageDownSelect => () => actions.page(1, extend: key.extend),
+    CursorKey.deleteWordBefore => () => actions.deleteBackward(word: true),
+    CursorKey.deleteWordAfter => () => actions.deleteForward(word: true),
+    CursorKey.deleteToLineStart => () => actions.deleteTo(
+      CaretMotion.lineStart,
+    ),
+    CursorKey.deleteToLineEnd => () => actions.deleteTo(CaretMotion.lineEnd),
+    CursorKey.undo => actions.undo,
+    CursorKey.redo => actions.redo,
+    _ => throw StateError('${key.name} has no action'),
+  };
+}
+
+/// A motion bound to [key], and — with `Shift` added — the same motion
+/// extending the selection.
 Map<ShortcutActivator, VoidCallback> _motion(
   SourceKeyActions actions,
   LogicalKeyboardKey key,
-  CaretMotion motion, {
-  bool control = false,
-  bool alt = false,
-  bool meta = false,
-}) => <ShortcutActivator, VoidCallback>{
-  SingleActivator(key, control: control, alt: alt, meta: meta): () =>
-      actions.moveBy(motion),
-  SingleActivator(
-    key,
-    shift: true,
-    control: control,
-    alt: alt,
-    meta: meta,
-  ): () =>
-      actions.moveBy(motion, extend: true),
+  CaretMotion motion,
+) => <ShortcutActivator, VoidCallback>{
+  SingleActivator(key): () => actions.moveBy(motion),
+  SingleActivator(key, shift: true): () => actions.moveBy(motion, extend: true),
 };
 
-/// What every platform binds the same way.
-Map<ShortcutActivator, VoidCallback> _common(
+/// What no setting changes: the plain arrows, Backspace and Delete, Tab and
+/// the clipboard ([sourceFixedKeys]).
+Map<ShortcutActivator, VoidCallback> _fixed(
   SourceKeyActions actions,
 ) => <ShortcutActivator, VoidCallback>{
   const SingleActivator(LogicalKeyboardKey.arrowUp): () =>
@@ -137,14 +174,6 @@ Map<ShortcutActivator, VoidCallback> _common(
     LogicalKeyboardKey.arrowRight,
     CaretMotion.characterRight,
   ),
-  ..._motion(actions, LogicalKeyboardKey.home, CaretMotion.rowTextStart),
-  ..._motion(actions, LogicalKeyboardKey.end, CaretMotion.rowEnd),
-  const SingleActivator(LogicalKeyboardKey.pageUp): () => actions.page(-1),
-  const SingleActivator(LogicalKeyboardKey.pageDown): () => actions.page(1),
-  const SingleActivator(LogicalKeyboardKey.pageUp, shift: true): () =>
-      actions.page(-1, extend: true),
-  const SingleActivator(LogicalKeyboardKey.pageDown, shift: true): () =>
-      actions.page(1, extend: true),
   // Tab is the note's: left to the app it moves the focus away, and the
   // keyboard with it.
   // In a table in `live` it goes from cell to cell instead (#261).
@@ -169,125 +198,9 @@ Map<ShortcutActivator, VoidCallback> _common(
   const SingleActivator(LogicalKeyboardKey.backspace): actions.deleteBackward,
   const SingleActivator(LogicalKeyboardKey.backspace, shift: true):
       actions.deleteBackward,
-  const SingleActivator(LogicalKeyboardKey.backspace, alt: true): () =>
-      actions.deleteBackward(word: true),
   const SingleActivator(LogicalKeyboardKey.delete): actions.deleteForward,
-  const SingleActivator(LogicalKeyboardKey.delete, alt: true): () =>
-      actions.deleteForward(word: true),
   // Enter is deliberately *not* bound here. The platform already sends the
   // line break as text — an IME commits it, and the Linux embedder inserts
   // it and then calls the newline action, which inserts nothing (see
   // `SourceInput.performAction`) — so the delta is the only source.
-  const SingleActivator(LogicalKeyboardKey.keyZ, control: true): actions.undo,
-  const SingleActivator(LogicalKeyboardKey.keyZ, meta: true): actions.undo,
-  const SingleActivator(LogicalKeyboardKey.keyZ, control: true, shift: true):
-      actions.redo,
-  const SingleActivator(LogicalKeyboardKey.keyZ, meta: true, shift: true):
-      actions.redo,
-  const SingleActivator(LogicalKeyboardKey.keyY, control: true): actions.redo,
 };
-
-/// Windows and Linux: `Ctrl` for a word, a paragraph (↑ and ↓) and the
-/// note's ends.
-Map<ShortcutActivator, VoidCallback> _control(SourceKeyActions actions) =>
-    <ShortcutActivator, VoidCallback>{
-      ..._motion(
-        actions,
-        LogicalKeyboardKey.arrowLeft,
-        CaretMotion.wordLeft,
-        control: true,
-      ),
-      ..._motion(
-        actions,
-        LogicalKeyboardKey.arrowRight,
-        CaretMotion.wordRight,
-        control: true,
-      ),
-      ..._motion(
-        actions,
-        LogicalKeyboardKey.arrowUp,
-        CaretMotion.paragraphBefore,
-        control: true,
-      ),
-      ..._motion(
-        actions,
-        LogicalKeyboardKey.arrowDown,
-        CaretMotion.paragraphAfter,
-        control: true,
-      ),
-      ..._motion(
-        actions,
-        LogicalKeyboardKey.home,
-        CaretMotion.documentStart,
-        control: true,
-      ),
-      ..._motion(
-        actions,
-        LogicalKeyboardKey.end,
-        CaretMotion.documentEnd,
-        control: true,
-      ),
-      const SingleActivator(LogicalKeyboardKey.backspace, control: true): () =>
-          actions.deleteBackward(word: true),
-      const SingleActivator(LogicalKeyboardKey.delete, control: true): () =>
-          actions.deleteForward(word: true),
-    };
-
-/// macOS and iOS: `⌥` moves by a word, `⌘` to the ends of the row (← and →)
-/// and of the note (↑ and ↓), `⌥↑` and `⌥↓` by a paragraph — a source line —
-/// and `⌘⌫` and `⌘⌦` delete to the line's start and end.
-Map<ShortcutActivator, VoidCallback> _apple(SourceKeyActions actions) =>
-    <ShortcutActivator, VoidCallback>{
-      ..._motion(
-        actions,
-        LogicalKeyboardKey.arrowLeft,
-        CaretMotion.wordLeft,
-        alt: true,
-      ),
-      ..._motion(
-        actions,
-        LogicalKeyboardKey.arrowRight,
-        CaretMotion.wordRight,
-        alt: true,
-      ),
-      ..._motion(
-        actions,
-        LogicalKeyboardKey.arrowLeft,
-        CaretMotion.rowTextStart,
-        meta: true,
-      ),
-      ..._motion(
-        actions,
-        LogicalKeyboardKey.arrowRight,
-        CaretMotion.rowEnd,
-        meta: true,
-      ),
-      ..._motion(
-        actions,
-        LogicalKeyboardKey.arrowUp,
-        CaretMotion.documentStart,
-        meta: true,
-      ),
-      ..._motion(
-        actions,
-        LogicalKeyboardKey.arrowDown,
-        CaretMotion.documentEnd,
-        meta: true,
-      ),
-      ..._motion(
-        actions,
-        LogicalKeyboardKey.arrowUp,
-        CaretMotion.lineStart,
-        alt: true,
-      ),
-      ..._motion(
-        actions,
-        LogicalKeyboardKey.arrowDown,
-        CaretMotion.lineEnd,
-        alt: true,
-      ),
-      const SingleActivator(LogicalKeyboardKey.backspace, meta: true): () =>
-          actions.deleteTo(CaretMotion.lineStart),
-      const SingleActivator(LogicalKeyboardKey.delete, meta: true): () =>
-          actions.deleteTo(CaretMotion.lineEnd),
-    };

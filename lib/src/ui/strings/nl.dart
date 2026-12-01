@@ -694,6 +694,42 @@ final class DutchStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Opmaak';
   @override
+  String get shortcutCursorSection => 'Cursor en selectie';
+  @override
+  String get cursorWordLeft => 'Woord links';
+  @override
+  String get cursorWordRight => 'Woord rechts';
+  @override
+  String get cursorRowStart => 'Begin van de weergegeven regel';
+  @override
+  String get cursorRowEnd => 'Einde van de weergegeven regel';
+  @override
+  String get cursorLineStart => 'Begin van de regel';
+  @override
+  String get cursorLineEnd => 'Einde van de regel';
+  @override
+  String get cursorNoteStart => 'Begin van de notitie';
+  @override
+  String get cursorNoteEnd => 'Einde van de notitie';
+  @override
+  String get cursorParagraphUp => 'Vorige alinea';
+  @override
+  String get cursorParagraphDown => 'Volgende alinea';
+  @override
+  String get cursorPageUp => 'Pagina omhoog';
+  @override
+  String get cursorPageDown => 'Pagina omlaag';
+  @override
+  String get cursorDeleteWordBefore => 'Woord ervoor verwijderen';
+  @override
+  String get cursorDeleteWordAfter => 'Woord erna verwijderen';
+  @override
+  String get cursorDeleteToLineStart => 'Verwijderen tot begin van regel';
+  @override
+  String get cursorDeleteToLineEnd => 'Verwijderen tot einde van regel';
+  @override
+  String cursorSelect(String what) => 'Selecteren: $what';
+  @override
   String get shortcutFind => 'Zoeken';
   @override
   String get shortcutReplace => 'Vinden en vervangen';

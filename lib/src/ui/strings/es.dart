@@ -694,6 +694,42 @@ final class SpanishStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formato';
   @override
+  String get shortcutCursorSection => 'Cursor y selección';
+  @override
+  String get cursorWordLeft => 'Palabra a la izquierda';
+  @override
+  String get cursorWordRight => 'Palabra a la derecha';
+  @override
+  String get cursorRowStart => 'Inicio de la fila';
+  @override
+  String get cursorRowEnd => 'Fin de la fila';
+  @override
+  String get cursorLineStart => 'Inicio de la línea';
+  @override
+  String get cursorLineEnd => 'Fin de la línea';
+  @override
+  String get cursorNoteStart => 'Inicio de la nota';
+  @override
+  String get cursorNoteEnd => 'Fin de la nota';
+  @override
+  String get cursorParagraphUp => 'Párrafo anterior';
+  @override
+  String get cursorParagraphDown => 'Párrafo siguiente';
+  @override
+  String get cursorPageUp => 'Página arriba';
+  @override
+  String get cursorPageDown => 'Página abajo';
+  @override
+  String get cursorDeleteWordBefore => 'Borrar la palabra anterior';
+  @override
+  String get cursorDeleteWordAfter => 'Borrar la palabra siguiente';
+  @override
+  String get cursorDeleteToLineStart => 'Borrar hasta el inicio de la línea';
+  @override
+  String get cursorDeleteToLineEnd => 'Borrar hasta el fin de la línea';
+  @override
+  String cursorSelect(String what) => 'Seleccionar: $what';
+  @override
   String get shortcutFind => 'Buscar';
   @override
   String get shortcutReplace => 'Buscar y reemplazar';

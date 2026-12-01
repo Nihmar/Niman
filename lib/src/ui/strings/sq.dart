@@ -688,6 +688,42 @@ final class AlbanianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatimi';
   @override
+  String get shortcutCursorSection => 'Kursori dhe përzgjedhja';
+  @override
+  String get cursorWordLeft => 'Fjala majtas';
+  @override
+  String get cursorWordRight => 'Fjala djathtas';
+  @override
+  String get cursorRowStart => 'Fillimi i rreshtit të shfaqur';
+  @override
+  String get cursorRowEnd => 'Fundi i rreshtit të shfaqur';
+  @override
+  String get cursorLineStart => 'Fillimi i rreshtit';
+  @override
+  String get cursorLineEnd => 'Fundi i rreshtit';
+  @override
+  String get cursorNoteStart => 'Fillimi i shënimit';
+  @override
+  String get cursorNoteEnd => 'Fundi i shënimit';
+  @override
+  String get cursorParagraphUp => 'Paragrafi i mëparshëm';
+  @override
+  String get cursorParagraphDown => 'Paragrafi tjetër';
+  @override
+  String get cursorPageUp => 'Faqja lart';
+  @override
+  String get cursorPageDown => 'Faqja poshtë';
+  @override
+  String get cursorDeleteWordBefore => 'Fshi fjalën para';
+  @override
+  String get cursorDeleteWordAfter => 'Fshi fjalën pas';
+  @override
+  String get cursorDeleteToLineStart => 'Fshi deri në fillim të rreshtit';
+  @override
+  String get cursorDeleteToLineEnd => 'Fshi deri në fund të rreshtit';
+  @override
+  String cursorSelect(String what) => 'Përzgjidh: $what';
+  @override
   String get shortcutFind => 'Kërko';
   @override
   String get shortcutReplace => 'Gjej dhe zëvendëso';

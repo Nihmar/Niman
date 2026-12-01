@@ -641,6 +641,42 @@ final class ChineseStrings extends Strings {
   @override
   String get shortcutFormatSection => '格式';
   @override
+  String get shortcutCursorSection => '光标与选择';
+  @override
+  String get cursorWordLeft => '向左移动一个词';
+  @override
+  String get cursorWordRight => '向右移动一个词';
+  @override
+  String get cursorRowStart => '显示行的开头';
+  @override
+  String get cursorRowEnd => '显示行的末尾';
+  @override
+  String get cursorLineStart => '行首';
+  @override
+  String get cursorLineEnd => '行尾';
+  @override
+  String get cursorNoteStart => '笔记开头';
+  @override
+  String get cursorNoteEnd => '笔记末尾';
+  @override
+  String get cursorParagraphUp => '上一段';
+  @override
+  String get cursorParagraphDown => '下一段';
+  @override
+  String get cursorPageUp => '向上翻页';
+  @override
+  String get cursorPageDown => '向下翻页';
+  @override
+  String get cursorDeleteWordBefore => '删除前一个词';
+  @override
+  String get cursorDeleteWordAfter => '删除后一个词';
+  @override
+  String get cursorDeleteToLineStart => '删除到行首';
+  @override
+  String get cursorDeleteToLineEnd => '删除到行尾';
+  @override
+  String cursorSelect(String what) => '选择：$what';
+  @override
   String get shortcutFind => '查找';
   @override
   String get shortcutReplace => '查找并替换';

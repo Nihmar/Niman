@@ -689,6 +689,42 @@ final class SlovakStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formátovanie';
   @override
+  String get shortcutCursorSection => 'Kurzor a výber';
+  @override
+  String get cursorWordLeft => 'Slovo doľava';
+  @override
+  String get cursorWordRight => 'Slovo doprava';
+  @override
+  String get cursorRowStart => 'Začiatok zobrazeného riadka';
+  @override
+  String get cursorRowEnd => 'Koniec zobrazeného riadka';
+  @override
+  String get cursorLineStart => 'Začiatok riadka';
+  @override
+  String get cursorLineEnd => 'Koniec riadka';
+  @override
+  String get cursorNoteStart => 'Začiatok poznámky';
+  @override
+  String get cursorNoteEnd => 'Koniec poznámky';
+  @override
+  String get cursorParagraphUp => 'Predchádzajúci odsek';
+  @override
+  String get cursorParagraphDown => 'Ďalší odsek';
+  @override
+  String get cursorPageUp => 'Strana nahor';
+  @override
+  String get cursorPageDown => 'Strana nadol';
+  @override
+  String get cursorDeleteWordBefore => 'Zmazať slovo pred';
+  @override
+  String get cursorDeleteWordAfter => 'Zmazať slovo za';
+  @override
+  String get cursorDeleteToLineStart => 'Zmazať do začiatku riadka';
+  @override
+  String get cursorDeleteToLineEnd => 'Zmazať do konca riadka';
+  @override
+  String cursorSelect(String what) => 'Vybrať: $what';
+  @override
   String get shortcutFind => 'Hľadať';
   @override
   String get shortcutReplace => 'Hľadať a nahradiť';

@@ -698,6 +698,42 @@ final class ItalianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formattazione';
   @override
+  String get shortcutCursorSection => 'Cursore e selezione';
+  @override
+  String get cursorWordLeft => 'Parola a sinistra';
+  @override
+  String get cursorWordRight => 'Parola a destra';
+  @override
+  String get cursorRowStart => 'Inizio della riga visiva';
+  @override
+  String get cursorRowEnd => 'Fine della riga visiva';
+  @override
+  String get cursorLineStart => 'Inizio della riga';
+  @override
+  String get cursorLineEnd => 'Fine della riga';
+  @override
+  String get cursorNoteStart => 'Inizio della nota';
+  @override
+  String get cursorNoteEnd => 'Fine della nota';
+  @override
+  String get cursorParagraphUp => 'Paragrafo precedente';
+  @override
+  String get cursorParagraphDown => 'Paragrafo successivo';
+  @override
+  String get cursorPageUp => 'Pagina su';
+  @override
+  String get cursorPageDown => 'Pagina giù';
+  @override
+  String get cursorDeleteWordBefore => 'Elimina parola prima';
+  @override
+  String get cursorDeleteWordAfter => 'Elimina parola dopo';
+  @override
+  String get cursorDeleteToLineStart => 'Elimina fino a inizio riga';
+  @override
+  String get cursorDeleteToLineEnd => 'Elimina fino a fine riga';
+  @override
+  String cursorSelect(String what) => 'Seleziona: $what';
+  @override
   String get shortcutFind => 'Trova';
   @override
   String get shortcutReplace => 'Trova e sostituisci';

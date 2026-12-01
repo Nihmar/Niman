@@ -690,6 +690,42 @@ final class HungarianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formázás';
   @override
+  String get shortcutCursorSection => 'Kurzor és kijelölés';
+  @override
+  String get cursorWordLeft => 'Szó balra';
+  @override
+  String get cursorWordRight => 'Szó jobbra';
+  @override
+  String get cursorRowStart => 'A megjelenített sor eleje';
+  @override
+  String get cursorRowEnd => 'A megjelenített sor vége';
+  @override
+  String get cursorLineStart => 'A sor eleje';
+  @override
+  String get cursorLineEnd => 'A sor vége';
+  @override
+  String get cursorNoteStart => 'A jegyzet eleje';
+  @override
+  String get cursorNoteEnd => 'A jegyzet vége';
+  @override
+  String get cursorParagraphUp => 'Előző bekezdés';
+  @override
+  String get cursorParagraphDown => 'Következő bekezdés';
+  @override
+  String get cursorPageUp => 'Oldal fel';
+  @override
+  String get cursorPageDown => 'Oldal le';
+  @override
+  String get cursorDeleteWordBefore => 'Előző szó törlése';
+  @override
+  String get cursorDeleteWordAfter => 'Következő szó törlése';
+  @override
+  String get cursorDeleteToLineStart => 'Törlés a sor elejéig';
+  @override
+  String get cursorDeleteToLineEnd => 'Törlés a sor végéig';
+  @override
+  String cursorSelect(String what) => 'Kijelölés: $what';
+  @override
   String get shortcutFind => 'Keresés';
   @override
   String get shortcutReplace => 'Keresés és csere';

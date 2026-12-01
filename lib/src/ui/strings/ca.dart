@@ -695,6 +695,42 @@ final class CatalanStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Format';
   @override
+  String get shortcutCursorSection => 'Cursor i selecció';
+  @override
+  String get cursorWordLeft => 'Paraula a l’esquerra';
+  @override
+  String get cursorWordRight => 'Paraula a la dreta';
+  @override
+  String get cursorRowStart => 'Inici de la fila';
+  @override
+  String get cursorRowEnd => 'Final de la fila';
+  @override
+  String get cursorLineStart => 'Inici de la línia';
+  @override
+  String get cursorLineEnd => 'Final de la línia';
+  @override
+  String get cursorNoteStart => 'Inici de la nota';
+  @override
+  String get cursorNoteEnd => 'Final de la nota';
+  @override
+  String get cursorParagraphUp => 'Paràgraf anterior';
+  @override
+  String get cursorParagraphDown => 'Paràgraf següent';
+  @override
+  String get cursorPageUp => 'Pàgina amunt';
+  @override
+  String get cursorPageDown => 'Pàgina avall';
+  @override
+  String get cursorDeleteWordBefore => 'Esborra la paraula anterior';
+  @override
+  String get cursorDeleteWordAfter => 'Esborra la paraula següent';
+  @override
+  String get cursorDeleteToLineStart => 'Esborra fins a l’inici de la línia';
+  @override
+  String get cursorDeleteToLineEnd => 'Esborra fins al final de la línia';
+  @override
+  String cursorSelect(String what) => 'Selecciona: $what';
+  @override
   String get shortcutFind => 'Cerca';
   @override
   String get shortcutReplace => 'Cerca i reemplaça';

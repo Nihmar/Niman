@@ -685,6 +685,42 @@ final class IcelandicStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Snið';
   @override
+  String get shortcutCursorSection => 'Bendill og val';
+  @override
+  String get cursorWordLeft => 'Orð til vinstri';
+  @override
+  String get cursorWordRight => 'Orð til hægri';
+  @override
+  String get cursorRowStart => 'Upphaf línunnar á skjánum';
+  @override
+  String get cursorRowEnd => 'Endir línunnar á skjánum';
+  @override
+  String get cursorLineStart => 'Upphaf línunnar';
+  @override
+  String get cursorLineEnd => 'Endir línunnar';
+  @override
+  String get cursorNoteStart => 'Upphaf minnisblaðsins';
+  @override
+  String get cursorNoteEnd => 'Endir minnisblaðsins';
+  @override
+  String get cursorParagraphUp => 'Fyrri málsgrein';
+  @override
+  String get cursorParagraphDown => 'Næsta málsgrein';
+  @override
+  String get cursorPageUp => 'Síða upp';
+  @override
+  String get cursorPageDown => 'Síða niður';
+  @override
+  String get cursorDeleteWordBefore => 'Eyða orðinu á undan';
+  @override
+  String get cursorDeleteWordAfter => 'Eyða orðinu á eftir';
+  @override
+  String get cursorDeleteToLineStart => 'Eyða að upphafi línu';
+  @override
+  String get cursorDeleteToLineEnd => 'Eyða að enda línu';
+  @override
+  String cursorSelect(String what) => 'Velja: $what';
+  @override
   String get shortcutFind => 'Leita';
   @override
   String get shortcutReplace => 'Finna og skipta út';

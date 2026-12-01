@@ -649,6 +649,42 @@ final class JapaneseStrings extends Strings {
   @override
   String get shortcutFormatSection => '書式';
   @override
+  String get shortcutCursorSection => 'カーソルと選択';
+  @override
+  String get cursorWordLeft => '単語の左へ';
+  @override
+  String get cursorWordRight => '単語の右へ';
+  @override
+  String get cursorRowStart => '表示行の先頭';
+  @override
+  String get cursorRowEnd => '表示行の末尾';
+  @override
+  String get cursorLineStart => '行の先頭';
+  @override
+  String get cursorLineEnd => '行の末尾';
+  @override
+  String get cursorNoteStart => 'ノートの先頭';
+  @override
+  String get cursorNoteEnd => 'ノートの末尾';
+  @override
+  String get cursorParagraphUp => '前の段落';
+  @override
+  String get cursorParagraphDown => '次の段落';
+  @override
+  String get cursorPageUp => 'ページアップ';
+  @override
+  String get cursorPageDown => 'ページダウン';
+  @override
+  String get cursorDeleteWordBefore => '前の単語を削除';
+  @override
+  String get cursorDeleteWordAfter => '次の単語を削除';
+  @override
+  String get cursorDeleteToLineStart => '行頭まで削除';
+  @override
+  String get cursorDeleteToLineEnd => '行末まで削除';
+  @override
+  String cursorSelect(String what) => '選択: $what';
+  @override
   String get shortcutFind => '検索';
   @override
   String get shortcutReplace => '検索して置換';

@@ -692,6 +692,42 @@ final class BosnianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatiranje';
   @override
+  String get shortcutCursorSection => 'Kursor i odabir';
+  @override
+  String get cursorWordLeft => 'Riječ ulijevo';
+  @override
+  String get cursorWordRight => 'Riječ udesno';
+  @override
+  String get cursorRowStart => 'Početak prikazanog reda';
+  @override
+  String get cursorRowEnd => 'Kraj prikazanog reda';
+  @override
+  String get cursorLineStart => 'Početak reda';
+  @override
+  String get cursorLineEnd => 'Kraj reda';
+  @override
+  String get cursorNoteStart => 'Početak bilješke';
+  @override
+  String get cursorNoteEnd => 'Kraj bilješke';
+  @override
+  String get cursorParagraphUp => 'Prethodni odlomak';
+  @override
+  String get cursorParagraphDown => 'Sljedeći odlomak';
+  @override
+  String get cursorPageUp => 'Stranica gore';
+  @override
+  String get cursorPageDown => 'Stranica dolje';
+  @override
+  String get cursorDeleteWordBefore => 'Izbriši riječ prije';
+  @override
+  String get cursorDeleteWordAfter => 'Izbriši riječ poslije';
+  @override
+  String get cursorDeleteToLineStart => 'Izbriši do početka reda';
+  @override
+  String get cursorDeleteToLineEnd => 'Izbriši do kraja reda';
+  @override
+  String cursorSelect(String what) => 'Odaberi: $what';
+  @override
   String get shortcutFind => 'Pretraga';
   @override
   String get shortcutReplace => 'Pronađi i zamijeni';

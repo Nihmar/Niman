@@ -705,6 +705,42 @@ final class GreekStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Μορφοποίηση';
   @override
+  String get shortcutCursorSection => 'Κέρσορας και επιλογή';
+  @override
+  String get cursorWordLeft => 'Λέξη αριστερά';
+  @override
+  String get cursorWordRight => 'Λέξη δεξιά';
+  @override
+  String get cursorRowStart => 'Αρχή της γραμμής στην οθόνη';
+  @override
+  String get cursorRowEnd => 'Τέλος της γραμμής στην οθόνη';
+  @override
+  String get cursorLineStart => 'Αρχή της γραμμής';
+  @override
+  String get cursorLineEnd => 'Τέλος της γραμμής';
+  @override
+  String get cursorNoteStart => 'Αρχή της σημείωσης';
+  @override
+  String get cursorNoteEnd => 'Τέλος της σημείωσης';
+  @override
+  String get cursorParagraphUp => 'Προηγούμενη παράγραφος';
+  @override
+  String get cursorParagraphDown => 'Επόμενη παράγραφος';
+  @override
+  String get cursorPageUp => 'Σελίδα επάνω';
+  @override
+  String get cursorPageDown => 'Σελίδα κάτω';
+  @override
+  String get cursorDeleteWordBefore => 'Διαγραφή της προηγούμενης λέξης';
+  @override
+  String get cursorDeleteWordAfter => 'Διαγραφή της επόμενης λέξης';
+  @override
+  String get cursorDeleteToLineStart => 'Διαγραφή έως την αρχή της γραμμής';
+  @override
+  String get cursorDeleteToLineEnd => 'Διαγραφή έως το τέλος της γραμμής';
+  @override
+  String cursorSelect(String what) => 'Επιλογή: $what';
+  @override
   String get shortcutFind => 'Εύρεση';
   @override
   String get shortcutReplace => 'Εύρεση και αντικατάσταση';

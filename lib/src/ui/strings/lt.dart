@@ -686,6 +686,42 @@ final class LithuanianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatavimas';
   @override
+  String get shortcutCursorSection => 'Žymeklis ir pasirinkimas';
+  @override
+  String get cursorWordLeft => 'Žodis kairėn';
+  @override
+  String get cursorWordRight => 'Žodis dešinėn';
+  @override
+  String get cursorRowStart => 'Rodomos eilutės pradžia';
+  @override
+  String get cursorRowEnd => 'Rodomos eilutės pabaiga';
+  @override
+  String get cursorLineStart => 'Eilutės pradžia';
+  @override
+  String get cursorLineEnd => 'Eilutės pabaiga';
+  @override
+  String get cursorNoteStart => 'Užrašo pradžia';
+  @override
+  String get cursorNoteEnd => 'Užrašo pabaiga';
+  @override
+  String get cursorParagraphUp => 'Ankstesnė pastraipa';
+  @override
+  String get cursorParagraphDown => 'Kita pastraipa';
+  @override
+  String get cursorPageUp => 'Puslapis aukštyn';
+  @override
+  String get cursorPageDown => 'Puslapis žemyn';
+  @override
+  String get cursorDeleteWordBefore => 'Ištrinti žodį prieš';
+  @override
+  String get cursorDeleteWordAfter => 'Ištrinti žodį po';
+  @override
+  String get cursorDeleteToLineStart => 'Ištrinti iki eilutės pradžios';
+  @override
+  String get cursorDeleteToLineEnd => 'Ištrinti iki eilutės pabaigos';
+  @override
+  String cursorSelect(String what) => 'Pasirinkti: $what';
+  @override
   String get shortcutFind => 'Ieškoti';
   @override
   String get shortcutReplace => 'Ieškoti ir pakeisti';

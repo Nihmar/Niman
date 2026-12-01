@@ -694,6 +694,42 @@ final class MacedonianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Форматирање';
   @override
+  String get shortcutCursorSection => 'Курсор и избор';
+  @override
+  String get cursorWordLeft => 'Збор налево';
+  @override
+  String get cursorWordRight => 'Збор надесно';
+  @override
+  String get cursorRowStart => 'Почеток на прикажаниот ред';
+  @override
+  String get cursorRowEnd => 'Крај на прикажаниот ред';
+  @override
+  String get cursorLineStart => 'Почеток на редот';
+  @override
+  String get cursorLineEnd => 'Крај на редот';
+  @override
+  String get cursorNoteStart => 'Почеток на белешката';
+  @override
+  String get cursorNoteEnd => 'Крај на белешката';
+  @override
+  String get cursorParagraphUp => 'Претходен пасус';
+  @override
+  String get cursorParagraphDown => 'Следен пасус';
+  @override
+  String get cursorPageUp => 'Страница нагоре';
+  @override
+  String get cursorPageDown => 'Страница надолу';
+  @override
+  String get cursorDeleteWordBefore => 'Избриши го зборот пред';
+  @override
+  String get cursorDeleteWordAfter => 'Избриши го зборот по';
+  @override
+  String get cursorDeleteToLineStart => 'Избриши до почетокот на редот';
+  @override
+  String get cursorDeleteToLineEnd => 'Избриши до крајот на редот';
+  @override
+  String cursorSelect(String what) => 'Избери: $what';
+  @override
   String get shortcutFind => 'Барај';
   @override
   String get shortcutReplace => 'Најди и замени';

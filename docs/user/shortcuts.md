@@ -123,12 +123,15 @@ copy `⇧⌃⌥↑` / `⇧⌃⌥↓`, and the others are `⇧⌘K`, `⌘↩`, `�
 shortcuts, and a key does nothing while a text field outside the note has the
 keyboard.
 
-Moving and selecting in the source editor, on Windows and Linux:
+Moving and selecting in the source editor, on Windows and Linux. These are
+the keys Niman ships; all but the plain arrows, `Backspace`, `Delete`,
+`Enter` and `Tab` can be changed in Settings → Keyboard shortcuts → **Cursor and selection** (see
+[Changing a shortcut](#changing-a-shortcut)):
 
-- `←` / `→` — one character; on a selection, without `Shift`, they close it
-  to its left or right edge (select a word, press `→`, and the caret is
-  right after it)
-- `↑` / `↓` (and `PageUp` / `PageDown`) — one row, or a page; the caret
+- `←` / `→` — one character (not changeable); on a selection, without
+  `Shift`, they close it to its left or right edge (select a word, press
+  `→`, and the caret is right after it)
+- `↑` / `↓` — one row; `PageUp` / `PageDown` — a page; the caret
   keeps its column through a shorter or an empty line and comes back to it
   on a longer one, until another key, a click or an edit moves it
 - `Ctrl+←` / `Ctrl+→` — jump a word; at the head of a line `Ctrl+←` goes to
@@ -183,7 +186,15 @@ Mission Control there:
 
 The same motions and deletions come from the system's own text commands
 (`moveToBeginningOfLine:`, `deleteWordBackward:` and the rest of what a Mac's
-key bindings can send), for a chord that is not bound here.
+key bindings can send), for a chord that is not bound here — which includes
+one you have moved or removed in **Cursor and selection**, whose old chord
+the Mac's text system may then answer on its own.
+
+Also in the source editor, and in the live editor, which shares its keys:
+`Ctrl+Backspace` / `Ctrl+Delete` (`⌥⌫` / `⌥⌦` on a Mac; `Alt+Backspace` /
+`Alt+Delete` also work on Windows and Linux) delete the word before and after
+the caret, `Ctrl+Z` undoes, and `Ctrl+Shift+Z` or `Ctrl+Y` redoes (`⌘Z` and
+`⇧⌘Z` on a Mac, where `⌃Z`, `⇧⌃Z` and `⌃Y` also answer).
 
 Reading a note in the read view (Markdown notes, with the unified
 engine), which takes the keyboard when you switch to it or click it:
@@ -288,17 +299,40 @@ there.
   combination shipped on two commands (`F5` presents slides and studies a
   deck) names both, and moving it leaves both without.
 - **Keys the text fields and the editors use.** Copy, paste, cut, select
-  all, undo, redo, find, replace and the formatting keys may be taken,
-  after a plain warning: your command takes them there too, outside an
-  editor.
+  all, find, replace and the formatting keys may be taken, after a plain
+  warning: your command takes them there too, outside an editor. Undo and
+  redo, with the editor's other cursor keys, are asked about as in the group
+  below.
+- **The Cursor and selection group** lists the source and live editors'
+  own motions and deletions, and reaches an editor that is open at once:
+  a word to the left and right; the start and end of the row, of the line
+  (the Mac's `⌥↑` / `⌥↓`) and of the note; the previous and next paragraph;
+  a page up and down — each with a *Select:* twin that extends the
+  selection — then delete the word before and after the caret, delete to the
+  start and end of the line (the Mac's `⌘⌫` / `⌘⌦`), undo and redo. Each
+  starts from the keys listed above for the platform; a motion the platform
+  ships no key for (the line's ends and deleting to them on Windows and
+  Linux, the paragraph on a Mac) shows *No shortcut* until you give it one.
+  Some answer to more than one key as shipped (`Ctrl+Backspace` and
+  `Alt+Backspace`, `Ctrl+Shift+Z` and `Ctrl+Y`, `Home` and `⌘←` on a Mac):
+  the screen shows the first, and a key of your own replaces all of them;
+  **↺** brings them back. A combination another cursor key, a formatting
+  key or an app command already has is named, and moving it leaves the
+  other without a shortcut; the same goes for an app command or a
+  formatting key taken onto a cursor key. Copy, cut, paste and select all are asked about
+  as for a command. What is **not** in the group stays as it is: the plain
+  arrows and `Shift`+arrows, `Backspace`, `Delete`, `Enter`, `Tab` and the
+  clipboard keys. The WYSIWYG editor, which has keys of its own, does not
+  read the group.
 - **The Formatting group** changes the same way, with its own conflicts:
   a formatting key collides with another formatting key, not with an app
   command, since the two apply in different places. A formatting key you
   moved stops working on its old combination in both editors. A key you
   give an app command wins over the formatting that has it, inside the
   editors too — your word is the last one.
-- **Remove and restore.** **×** removes a command's shortcut. A command
-  with none is still one `Ctrl+Shift+P` away in the command palette.
+- **Remove and restore.** **×** removes a command's shortcut (or a cursor
+  key's, which then does nothing). A command with none is still one
+  `Ctrl+Shift+P` away in the command palette.
   **↺** puts back the key Niman ships, and **Restore defaults** puts back
   every one.
 

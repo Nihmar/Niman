@@ -686,6 +686,42 @@ final class BelarusianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Фарматаванне';
   @override
+  String get shortcutCursorSection => 'Курсор і вылучэнне';
+  @override
+  String get cursorWordLeft => 'Слова налева';
+  @override
+  String get cursorWordRight => 'Слова направа';
+  @override
+  String get cursorRowStart => 'Пачатак радка на экране';
+  @override
+  String get cursorRowEnd => 'Канец радка на экране';
+  @override
+  String get cursorLineStart => 'Пачатак радка';
+  @override
+  String get cursorLineEnd => 'Канец радка';
+  @override
+  String get cursorNoteStart => 'Пачатак нататкі';
+  @override
+  String get cursorNoteEnd => 'Канец нататкі';
+  @override
+  String get cursorParagraphUp => 'Папярэдні абзац';
+  @override
+  String get cursorParagraphDown => 'Наступны абзац';
+  @override
+  String get cursorPageUp => 'Старонка ўверх';
+  @override
+  String get cursorPageDown => 'Старонка ўніз';
+  @override
+  String get cursorDeleteWordBefore => 'Выдаліць слова перад курсорам';
+  @override
+  String get cursorDeleteWordAfter => 'Выдаліць слова пасля курсора';
+  @override
+  String get cursorDeleteToLineStart => 'Выдаліць да пачатку радка';
+  @override
+  String get cursorDeleteToLineEnd => 'Выдаліць да канца радка';
+  @override
+  String cursorSelect(String what) => 'Вылучыць: $what';
+  @override
   String get shortcutFind => 'Шукаць';
   @override
   String get shortcutReplace => 'Знайсці і замяніць';

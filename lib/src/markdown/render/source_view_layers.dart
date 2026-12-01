@@ -15,6 +15,7 @@ import 'package:niman/src/markdown/render/source_live_lines.dart';
 import 'package:niman/src/markdown/render/source_overlays.dart';
 import 'package:niman/src/markdown/render/source_row_slivers.dart';
 import 'package:niman/src/markdown/render/source_semantics.dart';
+import 'package:niman/src/ui/key_map.dart';
 
 /// The source editor laid out (#1261), in its layers: the note's rows in
 /// their scroll view, under the pointer's gestures and the keys' focus;
@@ -72,14 +73,23 @@ final class SourceViewLayers {
   /// fires.
   Widget _keys(Widget child) {
     final controls = editor.controls;
-    return CallbackShortcuts(
-      bindings: sourceShortcuts(controls.keyActions),
+    // The cursor's keys are the user's (#1404): a change on the keyboard
+    // screen reaches an open editor at once, the focus untouched.
+    return ValueListenableBuilder<KeyMap>(
+      valueListenable: AppKeyMap.current,
       child: Focus(
         focusNode: controls.focus,
         autofocus: editor.behaviour.autofocus,
         onKeyEvent: controls.menuKeys.handle,
         onFocusChange: (hasFocus) => controls.focusChanged(hasFocus: hasFocus),
         child: child,
+      ),
+      builder: (context, map, focus) => CallbackShortcuts(
+        bindings: sourceShortcuts(
+          controls.keyActions,
+          keys: map.cursorBindings(),
+        ),
+        child: focus!,
       ),
     );
   }

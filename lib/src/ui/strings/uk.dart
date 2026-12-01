@@ -687,6 +687,42 @@ final class UkrainianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Форматування';
   @override
+  String get shortcutCursorSection => 'Курсор і виділення';
+  @override
+  String get cursorWordLeft => 'Слово ліворуч';
+  @override
+  String get cursorWordRight => 'Слово праворуч';
+  @override
+  String get cursorRowStart => 'Початок рядка на екрані';
+  @override
+  String get cursorRowEnd => 'Кінець рядка на екрані';
+  @override
+  String get cursorLineStart => 'Початок рядка';
+  @override
+  String get cursorLineEnd => 'Кінець рядка';
+  @override
+  String get cursorNoteStart => 'Початок нотатки';
+  @override
+  String get cursorNoteEnd => 'Кінець нотатки';
+  @override
+  String get cursorParagraphUp => 'Попередній абзац';
+  @override
+  String get cursorParagraphDown => 'Наступний абзац';
+  @override
+  String get cursorPageUp => 'Сторінка вгору';
+  @override
+  String get cursorPageDown => 'Сторінка вниз';
+  @override
+  String get cursorDeleteWordBefore => 'Видалити слово перед курсором';
+  @override
+  String get cursorDeleteWordAfter => 'Видалити слово після курсора';
+  @override
+  String get cursorDeleteToLineStart => 'Видалити до початку рядка';
+  @override
+  String get cursorDeleteToLineEnd => 'Видалити до кінця рядка';
+  @override
+  String cursorSelect(String what) => 'Виділити: $what';
+  @override
   String get shortcutFind => 'Шукати';
   @override
   String get shortcutReplace => 'Знайти і замінити';

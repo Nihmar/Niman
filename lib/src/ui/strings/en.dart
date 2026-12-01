@@ -685,6 +685,42 @@ final class EnglishStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatting';
   @override
+  String get shortcutCursorSection => 'Cursor and selection';
+  @override
+  String get cursorWordLeft => 'Word left';
+  @override
+  String get cursorWordRight => 'Word right';
+  @override
+  String get cursorRowStart => 'Start of the row';
+  @override
+  String get cursorRowEnd => 'End of the row';
+  @override
+  String get cursorLineStart => 'Start of the line';
+  @override
+  String get cursorLineEnd => 'End of the line';
+  @override
+  String get cursorNoteStart => 'Start of the note';
+  @override
+  String get cursorNoteEnd => 'End of the note';
+  @override
+  String get cursorParagraphUp => 'Previous paragraph';
+  @override
+  String get cursorParagraphDown => 'Next paragraph';
+  @override
+  String get cursorPageUp => 'Page up';
+  @override
+  String get cursorPageDown => 'Page down';
+  @override
+  String get cursorDeleteWordBefore => 'Delete word before';
+  @override
+  String get cursorDeleteWordAfter => 'Delete word after';
+  @override
+  String get cursorDeleteToLineStart => 'Delete to start of line';
+  @override
+  String get cursorDeleteToLineEnd => 'Delete to end of line';
+  @override
+  String cursorSelect(String what) => 'Select: $what';
+  @override
   String get shortcutFind => 'Find';
   @override
   String get shortcutReplace => 'Find and replace';

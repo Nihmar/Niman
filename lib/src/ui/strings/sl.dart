@@ -692,6 +692,42 @@ final class SlovenianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Oblikovanje';
   @override
+  String get shortcutCursorSection => 'Kazalec in izbor';
+  @override
+  String get cursorWordLeft => 'Beseda levo';
+  @override
+  String get cursorWordRight => 'Beseda desno';
+  @override
+  String get cursorRowStart => 'Začetek vrstice na zaslonu';
+  @override
+  String get cursorRowEnd => 'Konec vrstice na zaslonu';
+  @override
+  String get cursorLineStart => 'Začetek vrstice';
+  @override
+  String get cursorLineEnd => 'Konec vrstice';
+  @override
+  String get cursorNoteStart => 'Začetek zapiska';
+  @override
+  String get cursorNoteEnd => 'Konec zapiska';
+  @override
+  String get cursorParagraphUp => 'Prejšnji odstavek';
+  @override
+  String get cursorParagraphDown => 'Naslednji odstavek';
+  @override
+  String get cursorPageUp => 'Stran navzgor';
+  @override
+  String get cursorPageDown => 'Stran navzdol';
+  @override
+  String get cursorDeleteWordBefore => 'Izbriši besedo pred';
+  @override
+  String get cursorDeleteWordAfter => 'Izbriši besedo za';
+  @override
+  String get cursorDeleteToLineStart => 'Izbriši do začetka vrstice';
+  @override
+  String get cursorDeleteToLineEnd => 'Izbriši do konca vrstice';
+  @override
+  String cursorSelect(String what) => 'Izberi: $what';
+  @override
   String get shortcutFind => 'Iskanje';
   @override
   String get shortcutReplace => 'Iskanje in zamenjava';

@@ -29,7 +29,10 @@ SingleActivator? lookUpShortcut() {
 SingleActivator? editorLookUpShortcut() {
   final keys = lookUpShortcut();
   if (keys == null) return null;
-  return AppKeyMap.current.value.editorItemOn(keys) == null ? keys : null;
+  final map = AppKeyMap.current.value;
+  return map.editorItemOn(keys) == null && map.cursorKeyOn(keys) == null
+      ? keys
+      : null;
 }
 
 /// *Look up* as an entry of a read selection's menu, with its key.

@@ -694,6 +694,42 @@ final class GermanStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatierung';
   @override
+  String get shortcutCursorSection => 'Cursor und Auswahl';
+  @override
+  String get cursorWordLeft => 'Wort links';
+  @override
+  String get cursorWordRight => 'Wort rechts';
+  @override
+  String get cursorRowStart => 'Anfang der Zeile (Anzeige)';
+  @override
+  String get cursorRowEnd => 'Ende der Zeile (Anzeige)';
+  @override
+  String get cursorLineStart => 'Anfang der Zeile';
+  @override
+  String get cursorLineEnd => 'Ende der Zeile';
+  @override
+  String get cursorNoteStart => 'Anfang der Notiz';
+  @override
+  String get cursorNoteEnd => 'Ende der Notiz';
+  @override
+  String get cursorParagraphUp => 'Vorheriger Absatz';
+  @override
+  String get cursorParagraphDown => 'Nächster Absatz';
+  @override
+  String get cursorPageUp => 'Seite hoch';
+  @override
+  String get cursorPageDown => 'Seite runter';
+  @override
+  String get cursorDeleteWordBefore => 'Wort davor löschen';
+  @override
+  String get cursorDeleteWordAfter => 'Wort danach löschen';
+  @override
+  String get cursorDeleteToLineStart => 'Bis Zeilenanfang löschen';
+  @override
+  String get cursorDeleteToLineEnd => 'Bis Zeilenende löschen';
+  @override
+  String cursorSelect(String what) => 'Auswählen: $what';
+  @override
   String get shortcutFind => 'Suchen';
   @override
   String get shortcutReplace => 'Suchen und ersetzen';

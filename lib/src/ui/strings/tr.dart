@@ -681,6 +681,42 @@ final class TurkishStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Biçimlendirme';
   @override
+  String get shortcutCursorSection => 'İmleç ve seçim';
+  @override
+  String get cursorWordLeft => 'Sözcük sola';
+  @override
+  String get cursorWordRight => 'Sözcük sağa';
+  @override
+  String get cursorRowStart => 'Görünen satırın başı';
+  @override
+  String get cursorRowEnd => 'Görünen satırın sonu';
+  @override
+  String get cursorLineStart => 'Satırın başı';
+  @override
+  String get cursorLineEnd => 'Satırın sonu';
+  @override
+  String get cursorNoteStart => 'Notun başı';
+  @override
+  String get cursorNoteEnd => 'Notun sonu';
+  @override
+  String get cursorParagraphUp => 'Önceki paragraf';
+  @override
+  String get cursorParagraphDown => 'Sonraki paragraf';
+  @override
+  String get cursorPageUp => 'Sayfa yukarı';
+  @override
+  String get cursorPageDown => 'Sayfa aşağı';
+  @override
+  String get cursorDeleteWordBefore => 'Öndeki sözcüğü sil';
+  @override
+  String get cursorDeleteWordAfter => 'Sondaki sözcüğü sil';
+  @override
+  String get cursorDeleteToLineStart => 'Satır başına kadar sil';
+  @override
+  String get cursorDeleteToLineEnd => 'Satır sonuna kadar sil';
+  @override
+  String cursorSelect(String what) => 'Seç: $what';
+  @override
   String get shortcutFind => 'Bul';
   @override
   String get shortcutReplace => 'Bul ve değiştir';

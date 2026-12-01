@@ -691,6 +691,42 @@ final class GalicianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formato';
   @override
+  String get shortcutCursorSection => 'Cursor e selección';
+  @override
+  String get cursorWordLeft => 'Palabra á esquerda';
+  @override
+  String get cursorWordRight => 'Palabra á dereita';
+  @override
+  String get cursorRowStart => 'Inicio da fila';
+  @override
+  String get cursorRowEnd => 'Fin da fila';
+  @override
+  String get cursorLineStart => 'Inicio da liña';
+  @override
+  String get cursorLineEnd => 'Fin da liña';
+  @override
+  String get cursorNoteStart => 'Inicio da nota';
+  @override
+  String get cursorNoteEnd => 'Fin da nota';
+  @override
+  String get cursorParagraphUp => 'Parágrafo anterior';
+  @override
+  String get cursorParagraphDown => 'Parágrafo seguinte';
+  @override
+  String get cursorPageUp => 'Páxina arriba';
+  @override
+  String get cursorPageDown => 'Páxina abaixo';
+  @override
+  String get cursorDeleteWordBefore => 'Borrar a palabra anterior';
+  @override
+  String get cursorDeleteWordAfter => 'Borrar a palabra seguinte';
+  @override
+  String get cursorDeleteToLineStart => 'Borrar ata o inicio da liña';
+  @override
+  String get cursorDeleteToLineEnd => 'Borrar ata o fin da liña';
+  @override
+  String cursorSelect(String what) => 'Seleccionar: $what';
+  @override
   String get shortcutFind => 'Buscar';
   @override
   String get shortcutReplace => 'Buscar e substituír';

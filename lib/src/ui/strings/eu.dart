@@ -687,6 +687,42 @@ final class BasqueStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatua';
   @override
+  String get shortcutCursorSection => 'Kurtsorea eta hautapena';
+  @override
+  String get cursorWordLeft => 'Hitza ezkerrera';
+  @override
+  String get cursorWordRight => 'Hitza eskuinera';
+  @override
+  String get cursorRowStart => 'Errenkadaren hasiera';
+  @override
+  String get cursorRowEnd => 'Errenkadaren amaiera';
+  @override
+  String get cursorLineStart => 'Lerroaren hasiera';
+  @override
+  String get cursorLineEnd => 'Lerroaren amaiera';
+  @override
+  String get cursorNoteStart => 'Oharraren hasiera';
+  @override
+  String get cursorNoteEnd => 'Oharraren amaiera';
+  @override
+  String get cursorParagraphUp => 'Aurreko paragrafoa';
+  @override
+  String get cursorParagraphDown => 'Hurrengo paragrafoa';
+  @override
+  String get cursorPageUp => 'Orria gora';
+  @override
+  String get cursorPageDown => 'Orria behera';
+  @override
+  String get cursorDeleteWordBefore => 'Ezabatu aurreko hitza';
+  @override
+  String get cursorDeleteWordAfter => 'Ezabatu hurrengo hitza';
+  @override
+  String get cursorDeleteToLineStart => 'Ezabatu lerroaren hasierara arte';
+  @override
+  String get cursorDeleteToLineEnd => 'Ezabatu lerroaren amaierara arte';
+  @override
+  String cursorSelect(String what) => 'Hautatu: $what';
+  @override
   String get shortcutFind => 'Bilatu';
   @override
   String get shortcutReplace => 'Bilatu eta ordezkatu';

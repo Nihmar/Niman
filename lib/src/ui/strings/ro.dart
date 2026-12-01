@@ -698,6 +698,42 @@ final class RomanianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatare';
   @override
+  String get shortcutCursorSection => 'Cursor și selecție';
+  @override
+  String get cursorWordLeft => 'Cuvânt la stânga';
+  @override
+  String get cursorWordRight => 'Cuvânt la dreapta';
+  @override
+  String get cursorRowStart => 'Începutul rândului afișat';
+  @override
+  String get cursorRowEnd => 'Sfârșitul rândului afișat';
+  @override
+  String get cursorLineStart => 'Începutul liniei';
+  @override
+  String get cursorLineEnd => 'Sfârșitul liniei';
+  @override
+  String get cursorNoteStart => 'Începutul notei';
+  @override
+  String get cursorNoteEnd => 'Sfârșitul notei';
+  @override
+  String get cursorParagraphUp => 'Paragraful anterior';
+  @override
+  String get cursorParagraphDown => 'Paragraful următor';
+  @override
+  String get cursorPageUp => 'Pagină în sus';
+  @override
+  String get cursorPageDown => 'Pagină în jos';
+  @override
+  String get cursorDeleteWordBefore => 'Șterge cuvântul dinainte';
+  @override
+  String get cursorDeleteWordAfter => 'Șterge cuvântul de după';
+  @override
+  String get cursorDeleteToLineStart => 'Șterge până la începutul liniei';
+  @override
+  String get cursorDeleteToLineEnd => 'Șterge până la sfârșitul liniei';
+  @override
+  String cursorSelect(String what) => 'Selectează: $what';
+  @override
   String get shortcutFind => 'Caută';
   @override
   String get shortcutReplace => 'Caută și înlocuiește';

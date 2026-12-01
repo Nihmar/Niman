@@ -686,6 +686,42 @@ final class NorwegianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatering';
   @override
+  String get shortcutCursorSection => 'Markør og utvalg';
+  @override
+  String get cursorWordLeft => 'Ord til venstre';
+  @override
+  String get cursorWordRight => 'Ord til høyre';
+  @override
+  String get cursorRowStart => 'Starten av raden';
+  @override
+  String get cursorRowEnd => 'Slutten av raden';
+  @override
+  String get cursorLineStart => 'Starten av linjen';
+  @override
+  String get cursorLineEnd => 'Slutten av linjen';
+  @override
+  String get cursorNoteStart => 'Starten av notatet';
+  @override
+  String get cursorNoteEnd => 'Slutten av notatet';
+  @override
+  String get cursorParagraphUp => 'Forrige avsnitt';
+  @override
+  String get cursorParagraphDown => 'Neste avsnitt';
+  @override
+  String get cursorPageUp => 'Side opp';
+  @override
+  String get cursorPageDown => 'Side ned';
+  @override
+  String get cursorDeleteWordBefore => 'Slett ordet før';
+  @override
+  String get cursorDeleteWordAfter => 'Slett ordet etter';
+  @override
+  String get cursorDeleteToLineStart => 'Slett til starten av linjen';
+  @override
+  String get cursorDeleteToLineEnd => 'Slett til slutten av linjen';
+  @override
+  String cursorSelect(String what) => 'Marker: $what';
+  @override
   String get shortcutFind => 'Søk';
   @override
   String get shortcutReplace => 'Finn og erstat';

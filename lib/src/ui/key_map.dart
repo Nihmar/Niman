@@ -1,5 +1,6 @@
-/// The keys the user chose (#159, #205): which command — or which
-/// formatting action — each combination runs, over the ones Niman ships.
+/// The keys the user chose (#159, #205, #1404): which command — or which
+/// formatting action, or which motion of the cursor — each combination
+/// runs, over the ones Niman ships.
 ///
 /// Only the differences are kept — a key moved, a key cleared — so a
 /// command that ships a key later still gets it on a map that never
@@ -17,14 +18,20 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/editor/editor_shortcuts.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
+import 'package:niman/src/markdown/edit/cursor_keys.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 
 /// The shipped keys, changed where the user changed them.
 @immutable
 final class KeyMap {
-  /// A map with [overrides] for the app's commands and [editorOverrides]
-  /// for the editors' formatting (#205): a key, or null for none.
-  const new([this.overrides = const {}, this.editorOverrides = const {}]);
+  /// A map with [overrides] for the app's commands, [editorOverrides]
+  /// for the editors' formatting (#205) and [cursorOverrides] for the
+  /// cursor's keys (#1404): a key, or null for none.
+  const new([
+    this.overrides = const {},
+    this.editorOverrides = const {},
+    this.cursorOverrides = const {},
+  ]);
 
   /// Reads a stored form; anything unreadable is left out, so a key map
   /// written by a newer build loses only what this one cannot read.
@@ -39,12 +46,20 @@ final class KeyMap {
     if (raw is! Map) return KeyMap.defaults;
     final overrides = <AppCommand, SingleActivator?>{};
     final editorOverrides = <ToolbarItem, SingleActivator?>{};
+    final cursorOverrides = <CursorKey, SingleActivator?>{};
     for (final MapEntry(:key, :value) in raw.entries) {
       if (value != null && value is! String) continue;
       final keys = value is String ? decodeKeys(value) : null;
       if (value is String && keys == null) continue;
-      // The formatting keys live in the same object under a prefix
-      // (#205), so an older build reading this map simply skips them.
+      // The cursor's keys (#1404) and the formatting keys (#205) live in
+      // the same object under a prefix, so an older build reading this map
+      // simply skips them.
+      if (key is String && key.startsWith(_cursorPrefix)) {
+        final id = key.substring(_cursorPrefix.length);
+        final cursor = CursorKey.values.where((i) => i.id == id).firstOrNull;
+        if (cursor != null) cursorOverrides[cursor] = keys;
+        continue;
+      }
       if (key is String && key.startsWith(_editorPrefix)) {
         final id = key.substring(_editorPrefix.length);
         final item = ToolbarItem.values.where((i) => i.id == id).firstOrNull;
@@ -58,6 +73,7 @@ final class KeyMap {
     return KeyMap(
       Map.unmodifiable(overrides),
       Map.unmodifiable(editorOverrides),
+      Map.unmodifiable(cursorOverrides),
     );
   }
 
@@ -70,8 +86,15 @@ final class KeyMap {
   /// What the user changed among the editors' formatting keys (#205).
   final Map<ToolbarItem, SingleActivator?> editorOverrides;
 
+  /// What the user changed among the cursor's keys (#1404): the one key
+  /// that now answers, or null for none.
+  final Map<CursorKey, SingleActivator?> cursorOverrides;
+
   /// How the formatting keys are named in the stored form.
   static const String _editorPrefix = 'editor:';
+
+  /// How the cursor's keys are named in the stored form.
+  static const String _cursorPrefix = 'cursor:';
 
   /// The key [command] ships with, or null.
   static SingleActivator? defaultOf(AppCommand command) {
@@ -131,12 +154,72 @@ final class KeyMap {
     } else {
       next[item] = keys;
     }
-    return KeyMap(overrides, Map.unmodifiable(next));
+    return KeyMap(overrides, Map.unmodifiable(next), cursorOverrides);
   }
 
   /// [item] back on its shipped key.
-  KeyMap editorReverted(ToolbarItem item) =>
-      KeyMap(overrides, Map.unmodifiable({...editorOverrides}..remove(item)));
+  KeyMap editorReverted(ToolbarItem item) => KeyMap(
+    overrides,
+    Map.unmodifiable({...editorOverrides}..remove(item)),
+    cursorOverrides,
+  );
+
+  /// The keys [key] ships with on this host: the first is the one shown.
+  static List<SingleActivator> cursorDefaultsOf(CursorKey key, {bool? apple}) =>
+      cursorKeyDefaults(key, apple: apple ?? platformModifierIsMeta);
+
+  /// The keys [key] answers to now: the one the user chose, none, or the
+  /// shipped ones.
+  List<SingleActivator> cursorBindingsOf(CursorKey key, {bool? apple}) =>
+      cursorOverrides.containsKey(key)
+      ? [?cursorOverrides[key]]
+      : cursorDefaultsOf(key, apple: apple);
+
+  /// The key [key] is shown with, or null for none.
+  SingleActivator? cursorBindingOf(CursorKey key) =>
+      cursorBindingsOf(key).firstOrNull;
+
+  /// Whether [key]'s keys are the user's rather than the shipped ones.
+  bool isCursorChanged(CursorKey key) => cursorOverrides.containsKey(key);
+
+  /// Every cursor key with the keys it answers to now, for the surface.
+  CursorBindings cursorBindings({bool? apple}) => {
+    for (final key in CursorKey.values)
+      key: cursorBindingsOf(key, apple: apple),
+  };
+
+  /// The cursor key [keys] run now, or null.
+  CursorKey? cursorKeyOn(SingleActivator keys) {
+    for (final key in CursorKey.values) {
+      if (cursorBindingsOf(key).any((binding) => sameKeys(binding, keys))) {
+        return key;
+      }
+    }
+    return null;
+  }
+
+  /// [key] on [keys] (null clears it); a change back to the shipped
+  /// first key is no change at all.
+  KeyMap withCursorBinding(CursorKey key, SingleActivator? keys) {
+    final next = {...cursorOverrides};
+    final shipped = cursorDefaultsOf(key);
+    final same = keys == null
+        ? shipped.isEmpty
+        : shipped.isNotEmpty && sameKeys(keys, shipped.first);
+    if (same) {
+      next.remove(key);
+    } else {
+      next[key] = keys;
+    }
+    return KeyMap(overrides, editorOverrides, Map.unmodifiable(next));
+  }
+
+  /// [key] back on its shipped keys.
+  KeyMap cursorReverted(CursorKey key) => KeyMap(
+    overrides,
+    editorOverrides,
+    Map.unmodifiable({...cursorOverrides}..remove(key)),
+  );
 
   /// Every command [keys] run now, in the registry's order.
   ///
@@ -169,13 +252,14 @@ final class KeyMap {
     } else {
       next[command] = keys;
     }
-    return KeyMap(Map.unmodifiable(next), editorOverrides);
+    return KeyMap(Map.unmodifiable(next), editorOverrides, cursorOverrides);
   }
 
   /// [command] back on its shipped key.
   KeyMap reverted(AppCommand command) => KeyMap(
     Map.unmodifiable({...overrides}..remove(command)),
     editorOverrides,
+    cursorOverrides,
   );
 
   /// Whether two combinations are the same keys.
@@ -193,6 +277,8 @@ final class KeyMap {
       key.name: value == null ? null : encodeKeys(value),
     for (final MapEntry(:key, :value) in editorOverrides.entries)
       '$_editorPrefix${key.id}': value == null ? null : encodeKeys(value),
+    for (final MapEntry(:key, :value) in cursorOverrides.entries)
+      '$_cursorPrefix${key.id}': value == null ? null : encodeKeys(value),
   });
 
   /// `ctrl+shift+<key id>`: modifiers by name, the key by its id, which

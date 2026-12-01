@@ -682,6 +682,42 @@ final class LatvianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatējums';
   @override
+  String get shortcutCursorSection => 'Kursors un atlase';
+  @override
+  String get cursorWordLeft => 'Vārds pa kreisi';
+  @override
+  String get cursorWordRight => 'Vārds pa labi';
+  @override
+  String get cursorRowStart => 'Parādītās rindas sākums';
+  @override
+  String get cursorRowEnd => 'Parādītās rindas beigas';
+  @override
+  String get cursorLineStart => 'Rindas sākums';
+  @override
+  String get cursorLineEnd => 'Rindas beigas';
+  @override
+  String get cursorNoteStart => 'Piezīmes sākums';
+  @override
+  String get cursorNoteEnd => 'Piezīmes beigas';
+  @override
+  String get cursorParagraphUp => 'Iepriekšējā rindkopa';
+  @override
+  String get cursorParagraphDown => 'Nākamā rindkopa';
+  @override
+  String get cursorPageUp => 'Lapa uz augšu';
+  @override
+  String get cursorPageDown => 'Lapa uz leju';
+  @override
+  String get cursorDeleteWordBefore => 'Dzēst vārdu pirms';
+  @override
+  String get cursorDeleteWordAfter => 'Dzēst vārdu pēc';
+  @override
+  String get cursorDeleteToLineStart => 'Dzēst līdz rindas sākumam';
+  @override
+  String get cursorDeleteToLineEnd => 'Dzēst līdz rindas beigām';
+  @override
+  String cursorSelect(String what) => 'Atlasīt: $what';
+  @override
   String get shortcutFind => 'Meklēt';
   @override
   String get shortcutReplace => 'Meklēt un aizstāt';

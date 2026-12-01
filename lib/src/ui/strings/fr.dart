@@ -704,6 +704,42 @@ final class FrenchStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Mise en forme';
   @override
+  String get shortcutCursorSection => 'Curseur et sélection';
+  @override
+  String get cursorWordLeft => 'Mot à gauche';
+  @override
+  String get cursorWordRight => 'Mot à droite';
+  @override
+  String get cursorRowStart => 'Début de la ligne affichée';
+  @override
+  String get cursorRowEnd => 'Fin de la ligne affichée';
+  @override
+  String get cursorLineStart => 'Début de la ligne';
+  @override
+  String get cursorLineEnd => 'Fin de la ligne';
+  @override
+  String get cursorNoteStart => 'Début de la note';
+  @override
+  String get cursorNoteEnd => 'Fin de la note';
+  @override
+  String get cursorParagraphUp => 'Paragraphe précédent';
+  @override
+  String get cursorParagraphDown => 'Paragraphe suivant';
+  @override
+  String get cursorPageUp => 'Page précédente';
+  @override
+  String get cursorPageDown => 'Page suivante';
+  @override
+  String get cursorDeleteWordBefore => 'Supprimer le mot avant';
+  @override
+  String get cursorDeleteWordAfter => 'Supprimer le mot après';
+  @override
+  String get cursorDeleteToLineStart => 'Supprimer jusqu’au début de la ligne';
+  @override
+  String get cursorDeleteToLineEnd => 'Supprimer jusqu’à la fin de la ligne';
+  @override
+  String cursorSelect(String what) => 'Sélectionner : $what';
+  @override
   String get shortcutFind => 'Rechercher';
   @override
   String get shortcutReplace => 'Rechercher et remplacer';

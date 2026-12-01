@@ -690,6 +690,42 @@ final class PortugueseStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatação';
   @override
+  String get shortcutCursorSection => 'Cursor e seleção';
+  @override
+  String get cursorWordLeft => 'Palavra à esquerda';
+  @override
+  String get cursorWordRight => 'Palavra à direita';
+  @override
+  String get cursorRowStart => 'Início da linha exibida';
+  @override
+  String get cursorRowEnd => 'Fim da linha exibida';
+  @override
+  String get cursorLineStart => 'Início da linha';
+  @override
+  String get cursorLineEnd => 'Fim da linha';
+  @override
+  String get cursorNoteStart => 'Início da nota';
+  @override
+  String get cursorNoteEnd => 'Fim da nota';
+  @override
+  String get cursorParagraphUp => 'Parágrafo anterior';
+  @override
+  String get cursorParagraphDown => 'Próximo parágrafo';
+  @override
+  String get cursorPageUp => 'Página acima';
+  @override
+  String get cursorPageDown => 'Página abaixo';
+  @override
+  String get cursorDeleteWordBefore => 'Apagar a palavra anterior';
+  @override
+  String get cursorDeleteWordAfter => 'Apagar a palavra seguinte';
+  @override
+  String get cursorDeleteToLineStart => 'Apagar até o início da linha';
+  @override
+  String get cursorDeleteToLineEnd => 'Apagar até o fim da linha';
+  @override
+  String cursorSelect(String what) => 'Selecionar: $what';
+  @override
   String get shortcutFind => 'Localizar';
   @override
   String get shortcutReplace => 'Localizar e substituir';

@@ -694,6 +694,42 @@ final class PolishStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatowanie';
   @override
+  String get shortcutCursorSection => 'Kursor i zaznaczenie';
+  @override
+  String get cursorWordLeft => 'Słowo w lewo';
+  @override
+  String get cursorWordRight => 'Słowo w prawo';
+  @override
+  String get cursorRowStart => 'Początek wiersza na ekranie';
+  @override
+  String get cursorRowEnd => 'Koniec wiersza na ekranie';
+  @override
+  String get cursorLineStart => 'Początek wiersza';
+  @override
+  String get cursorLineEnd => 'Koniec wiersza';
+  @override
+  String get cursorNoteStart => 'Początek notatki';
+  @override
+  String get cursorNoteEnd => 'Koniec notatki';
+  @override
+  String get cursorParagraphUp => 'Poprzedni akapit';
+  @override
+  String get cursorParagraphDown => 'Następny akapit';
+  @override
+  String get cursorPageUp => 'Strona w górę';
+  @override
+  String get cursorPageDown => 'Strona w dół';
+  @override
+  String get cursorDeleteWordBefore => 'Usuń słowo przed kursorem';
+  @override
+  String get cursorDeleteWordAfter => 'Usuń słowo za kursorem';
+  @override
+  String get cursorDeleteToLineStart => 'Usuń do początku wiersza';
+  @override
+  String get cursorDeleteToLineEnd => 'Usuń do końca wiersza';
+  @override
+  String cursorSelect(String what) => 'Zaznacz: $what';
+  @override
   String get shortcutFind => 'Znajdź';
   @override
   String get shortcutReplace => 'Znajdź i zamień';

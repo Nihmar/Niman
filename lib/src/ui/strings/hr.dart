@@ -689,6 +689,42 @@ final class CroatianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Oblikovanje';
   @override
+  String get shortcutCursorSection => 'Kursor i odabir';
+  @override
+  String get cursorWordLeft => 'Riječ ulijevo';
+  @override
+  String get cursorWordRight => 'Riječ udesno';
+  @override
+  String get cursorRowStart => 'Početak prikazanog retka';
+  @override
+  String get cursorRowEnd => 'Kraj prikazanog retka';
+  @override
+  String get cursorLineStart => 'Početak retka';
+  @override
+  String get cursorLineEnd => 'Kraj retka';
+  @override
+  String get cursorNoteStart => 'Početak bilješke';
+  @override
+  String get cursorNoteEnd => 'Kraj bilješke';
+  @override
+  String get cursorParagraphUp => 'Prethodni odlomak';
+  @override
+  String get cursorParagraphDown => 'Sljedeći odlomak';
+  @override
+  String get cursorPageUp => 'Stranica gore';
+  @override
+  String get cursorPageDown => 'Stranica dolje';
+  @override
+  String get cursorDeleteWordBefore => 'Izbriši riječ prije';
+  @override
+  String get cursorDeleteWordAfter => 'Izbriši riječ poslije';
+  @override
+  String get cursorDeleteToLineStart => 'Izbriši do početka retka';
+  @override
+  String get cursorDeleteToLineEnd => 'Izbriši do kraja retka';
+  @override
+  String cursorSelect(String what) => 'Odaberi: $what';
+  @override
   String get shortcutFind => 'Traži';
   @override
   String get shortcutReplace => 'Traži i zamijeni';

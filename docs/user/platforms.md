@@ -739,8 +739,11 @@ say there what the marks say here.
 
 **Keyboard shortcuts** can be changed wherever there is a keyboard: on
 Linux, Windows and macOS, and on Android, iPadOS and iOS with a hardware
-keyboard attached, the same screen under Settings. Without a keyboard the
-screen says so instead of opening.
+keyboard attached, the same screen under Settings — the editor's motions
+and deletions too (**Cursor and selection**, see
+[shortcuts](shortcuts.md#changing-a-shortcut)), each platform starting from
+its own keys: `Ctrl` chords on Windows, Linux and Android, `⌥` and `⌘` on a
+Mac and an iPad. Without a keyboard the screen says so instead of opening.
 
 **Zen mode** (`F11`, `⌃⌘F` on a Mac, see
 [editing](editing.md#zen-mode)) is for the desktops: Linux, Windows and

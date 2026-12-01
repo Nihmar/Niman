@@ -688,6 +688,42 @@ final class FinnishStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Muotoilu';
   @override
+  String get shortcutCursorSection => 'Kohdistin ja valinta';
+  @override
+  String get cursorWordLeft => 'Sana vasemmalle';
+  @override
+  String get cursorWordRight => 'Sana oikealle';
+  @override
+  String get cursorRowStart => 'Rivin alku';
+  @override
+  String get cursorRowEnd => 'Rivin loppu';
+  @override
+  String get cursorLineStart => 'Lähderivin alku';
+  @override
+  String get cursorLineEnd => 'Lähderivin loppu';
+  @override
+  String get cursorNoteStart => 'Muistiinpanon alku';
+  @override
+  String get cursorNoteEnd => 'Muistiinpanon loppu';
+  @override
+  String get cursorParagraphUp => 'Edellinen kappale';
+  @override
+  String get cursorParagraphDown => 'Seuraava kappale';
+  @override
+  String get cursorPageUp => 'Sivu ylös';
+  @override
+  String get cursorPageDown => 'Sivu alas';
+  @override
+  String get cursorDeleteWordBefore => 'Poista edellinen sana';
+  @override
+  String get cursorDeleteWordAfter => 'Poista seuraava sana';
+  @override
+  String get cursorDeleteToLineStart => 'Poista lähderivin alkuun asti';
+  @override
+  String get cursorDeleteToLineEnd => 'Poista lähderivin loppuun asti';
+  @override
+  String cursorSelect(String what) => 'Valitse: $what';
+  @override
   String get shortcutFind => 'Etsi';
   @override
   String get shortcutReplace => 'Etsi ja korvaa';
