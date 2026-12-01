@@ -19,11 +19,14 @@ import java.util.concurrent.Executors
  *
  * Two shapes arrive. `ACTION_SEND` with `EXTRA_TEXT` is text, which Dart
  * puts at the end of the quick note. `ACTION_SEND` with `EXTRA_STREAM`, or
- * `ACTION_VIEW` on a `.md`, is a file — and Android hands it as a
+ * `ACTION_VIEW` on a `.md` or a book, is a file — and Android hands it as a
  * `content://` URI, which no file API can read or keep. The bridge reads
  * the bytes itself and writes a copy into the app cache; Dart imports that
  * copy and deletes it. One shape could not be forwarded as a path, the
  * other is a string, so both go over the channel as a map with a `type`.
+ * A file says whether it was opened (`ACTION_VIEW`) or sent
+ * (`ACTION_SEND`), see [SharePayload]: Dart reads an opened book and
+ * converts a sent one (#281).
  *
  * A share that starts the app cold is kept here until Dart asks for it,
  * because the engine is not listening when the intent arrives; a share
@@ -133,7 +136,7 @@ class ShareBridge(private val activity: Activity) :
             // any. The copy is accounted for however it went, so Dart is
             // answered rather than left waiting on a payload.
             val payload = try {
-                filePayload(uri) ?: text
+                filePayload(uri, opened = !isSend) ?: text
             } catch (e: Exception) {
                 text
             }
@@ -234,8 +237,11 @@ class ShareBridge(private val activity: Activity) :
         return payload
     }
 
-    /** The file payload [uri] becomes, or null when it cannot be one. */
-    private fun filePayload(uri: Uri): Map<String, String>? {
+    /**
+     * The file payload [uri] becomes, or null when it cannot be one.
+     * [opened] says it came from "Open with" rather than the share sheet.
+     */
+    private fun filePayload(uri: Uri, opened: Boolean): Map<String, String>? {
         val (name, reported) = metadataOf(uri)
         // A provider that reports the size answers the cap without a byte
         // read; the copy is the limit that holds, reported size or not.
@@ -253,11 +259,8 @@ class ShareBridge(private val activity: Activity) :
                     // Over the cap: ShareCopy deleted the half a copy, and
                     // the caller falls back to the share's text, if any.
                     ShareCopy.Result.TooLarge -> null
-                    is ShareCopy.Result.Copied -> mapOf(
-                        "type" to "file",
-                        "path" to copy.path,
-                        "name" to name,
-                    )
+                    is ShareCopy.Result.Copied ->
+                        SharePayload.file(copy.path, name, opened)
                 }
             }
         } catch (e: Exception) {

@@ -293,6 +293,53 @@ void main() {
       );
     });
 
+    testWidgets('a book another app opened Niman with, and no library: read '
+        'on its own, its copy deleted when it is closed', (tester) async {
+      await pumpBooks(tester);
+      final copy = dune();
+
+      requests.openBook((path: copy.path, name: 'Dune.epub', consume: true));
+      await settle(tester);
+      await read(tester);
+      expect(reading, findsOne);
+      expect(find.text('Dune'), findsWidgets, reason: 'named as it was sent');
+      expect(copy.existsSync(), isTrue);
+
+      await tester.tap(
+        find.descendant(of: reading, matching: find.byType(BackButton)),
+      );
+      await settle(tester);
+      for (var i = 0; i < 20 && copy.existsSync(); i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+      }
+      expect(copy.existsSync(), isFalse);
+    });
+
+    testWidgets('with a library open it can be converted, and the copy goes '
+        'with the conversion, not before', (tester) async {
+      await pumpBooks(tester);
+      await openLibrary(tester, filePicker);
+      final copy = dune();
+
+      requests.openBook((path: copy.path, name: 'Dune.epub', consume: true));
+      await settle(tester);
+      await read(tester);
+      await tester.tap(find.byKey(const Key('epub-convert-button')));
+      await settle(tester);
+      expect(dialog, findsOne);
+      expect(copy.existsSync(), isTrue, reason: 'the dialog reads it');
+
+      await closeDialog(tester);
+      for (var i = 0; i < 20 && copy.existsSync(); i++) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+      }
+      expect(copy.existsSync(), isFalse, reason: 'deleted once, after');
+    });
+
     testWidgets('a book dropped on a library is offered for conversion, as '
         'ever', (tester) async {
       await pumpBooks(tester);

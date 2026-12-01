@@ -4,6 +4,9 @@
 /// platform bridge turns the intent into one of the [ShareRequest]s here
 /// and this channel carries it to the shell. Text goes to the quick note,
 /// a file is imported into the library — see `_handleShare` in the shell.
+/// A book another app *opens* Niman with (*Open with*, as against *Share*)
+/// is read instead (#281): the service hands it to the launch requests, which
+/// route it as a book a desktop launch carries.
 ///
 /// The file half needs a copy: Android hands a `content://` URI, which no
 /// file API can read or keep, so the platform side reads the bytes and
@@ -15,7 +18,9 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/epub/epub_archive.dart';
 
 /// One thing another app shared into Niman.
 sealed class ShareRequest {
@@ -38,14 +43,18 @@ final class SharedText extends ShareRequest {
 
 /// A file shared into Niman, to import into the library.
 final class SharedFile extends ShareRequest {
-  /// Creates a file share.
-  const new({required this.path, required this.name});
+  /// Creates a file share; [opened] says it was *Open with*, not *Share*.
+  const new({required this.path, required this.name, this.opened = false});
 
   /// Absolute path of the copy the platform made in its own cache.
   final String path;
 
   /// The display name the sender gave the file, extension included.
   final String name;
+
+  /// Whether the file was opened with Niman (`ACTION_VIEW`) rather than sent
+  /// to it (`ACTION_SEND`): a platform side that does not say sent it.
+  final bool opened;
 }
 
 /// Reads a share payload off the channel, or null when it is not one this
@@ -70,6 +79,7 @@ ShareRequest? shareRequestFrom(Object? payload) {
       return SharedFile(
         path: path,
         name: name is String && name.trim().isNotEmpty ? name : 'Shared.md',
+        opened: payload['opened'] == 'true',
       );
     default:
       return null;
@@ -87,6 +97,12 @@ abstract interface class ShareInService {
   /// The share a cold start was launched with (once, then null).
   Future<ShareRequest?> consumeLaunchRequest();
 
+  /// Sorts the share a cold start was launched with: a book it opened Niman
+  /// with goes to the launch requests to be read, and is not the share
+  /// [consumeLaunchRequest] gives. Asked for at start, since a book needs no
+  /// library to be read in.
+  Future<void> routeLaunchedBook();
+
   /// Releases resources.
   Future<void> dispose();
 }
@@ -96,23 +112,33 @@ abstract interface class ShareInService {
 /// through the association and the drop, #41/#75).
 ///
 /// [isAndroid] overrides the host platform so a plain test can cover the
-/// branch that does not run here.
-ShareInService createShareInService({bool? isAndroid}) {
-  if (isAndroid ?? Platform.isAndroid) return PlatformShareInService();
+/// branch that does not run here. The books opened with Niman go to
+/// [launches].
+ShareInService createShareInService({
+  bool? isAndroid,
+  LaunchRequests? launches,
+}) {
+  if (isAndroid ?? Platform.isAndroid) {
+    return PlatformShareInService(launches: launches);
+  }
   return const NoopShareInService();
 }
 
 /// The app's share-in service.
 final shareInServiceProvider = Provider<ShareInService>((ref) {
-  final service = createShareInService();
+  final service = createShareInService(
+    launches: ref.read(launchRequestsProvider),
+  );
   ref.onDispose(() => unawaited(service.dispose()));
   return service;
 });
 
 /// Android share-in over the `niman/share` method channel.
 final class PlatformShareInService implements ShareInService {
-  /// Creates the service; [channel] is injected in tests.
-  new({MethodChannel? channel})
+  /// Creates the service; [channel] is injected in tests. With [launches],
+  /// a book opened with Niman is handed to it to be read; without, it is
+  /// a share like any other file.
+  new({MethodChannel? channel, this.launches})
     : _channel = channel ?? const MethodChannel('niman/share') {
     _channel.setMethodCallHandler(_onCall);
   }
@@ -120,6 +146,13 @@ final class PlatformShareInService implements ShareInService {
   static const AppLogger _log = AppLogger(name: 'share');
 
   final MethodChannel _channel;
+
+  /// Where the books opened with Niman go.
+  final LaunchRequests? launches;
+
+  /// The cold start's share, asked of the platform once and sorted.
+  Future<ShareRequest?>? _launch;
+  bool _launchTaken = false;
 
   /// Shares that arrived before anyone listened — a share that lands while
   /// the library picker is up has no shell to take it yet, and dropping it
@@ -141,17 +174,46 @@ final class PlatformShareInService implements ShareInService {
 
   @override
   Future<ShareRequest?> consumeLaunchRequest() async {
+    final request = await (_launch ??= _askLaunch());
+    if (_launchTaken) return null;
+    _launchTaken = true;
+    return request;
+  }
+
+  @override
+  Future<void> routeLaunchedBook() async {
+    await (_launch ??= _askLaunch());
+  }
+
+  /// The share the platform kept for the cold start, a book it opened
+  /// handed on to be read and none left to give.
+  Future<ShareRequest?> _askLaunch() async {
+    final ShareRequest? request;
     try {
       final payload = await _channel.invokeMethod<Object?>(
         'consumeLaunchRequest',
       );
-      return shareRequestFrom(payload);
+      request = shareRequestFrom(payload);
     } on PlatformException catch (error) {
       _log.warning('launch share unavailable ($error)');
       return null;
     } on MissingPluginException {
       return null;
     }
+    return request is SharedFile && await _readsOpened(request)
+        ? null
+        : request;
+  }
+
+  /// Hands [file] to the launch requests when it is a book opened with
+  /// Niman, and says whether it did. Its copy in the cache is the book's to
+  /// delete once it is let go.
+  Future<bool> _readsOpened(SharedFile file) async {
+    final launches = this.launches;
+    if (launches == null || !file.opened) return false;
+    if (!isEpubFile(file.name) && !await looksLikeEpub(file.path)) return false;
+    launches.openBook((path: file.path, name: file.name, consume: true));
+    return true;
   }
 
   /// The host forwards a share that reached an already-running app.
@@ -163,6 +225,7 @@ final class PlatformShareInService implements ShareInService {
       return;
     }
     _log.debug('shared in: ${request.runtimeType}');
+    if (request is SharedFile && await _readsOpened(request)) return;
     if (_requests.hasListener) {
       _requests.add(request);
     } else {
@@ -187,6 +250,9 @@ final class NoopShareInService implements ShareInService {
 
   @override
   Future<ShareRequest?> consumeLaunchRequest() async => null;
+
+  @override
+  Future<void> routeLaunchedBook() async {}
 
   @override
   Future<void> dispose() async {}

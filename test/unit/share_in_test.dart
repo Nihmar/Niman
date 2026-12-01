@@ -1,8 +1,14 @@
 // #40: the share-in channel — the payloads the Android bridge sends, the
 // cold-start request and the ones that arrive while the app runs.
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/core/share_in.dart';
+import 'package:path/path.dart' as p;
+
+import '../fakes/epub_builder.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -135,6 +141,160 @@ void main() {
       final service = PlatformShareInService();
       expect(await service.consumeLaunchRequest(), isNull);
       await service.dispose();
+    });
+  });
+
+  group('a book opened with Niman (#281)', () {
+    late Directory dir;
+    late LaunchRequests launches;
+    late PlatformShareInService service;
+    late List<LaunchedBook> books;
+    late List<ShareRequest> shared;
+
+    setUp(() {
+      dir = Directory.systemTemp.createTempSync('niman_share_book_');
+      launches = LaunchRequests();
+      books = [];
+      launches.books.listen(books.add);
+      service = PlatformShareInService(launches: launches);
+      shared = [];
+      service.requests.listen(shared.add);
+    });
+    tearDown(() async {
+      await service.dispose();
+      await launches.dispose();
+      dir.deleteSync(recursive: true);
+    });
+
+    String book(String name) => writeTestEpub(
+      p.join(dir.path, name),
+      chapters: const [(path: 'one.xhtml', body: '<p>Arrakis</p>')],
+    ).path;
+
+    Future<void> arrives(Map<String, String> payload) async {
+      await messenger.handlePlatformMessage(
+        'niman/share',
+        const StandardMethodCodec().encodeMethodCall(
+          MethodCall('share', payload),
+        ),
+        (_) {},
+      );
+      // The file is looked into before it is told what it is.
+      for (var i = 0; i < 50; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+        if (books.isNotEmpty || shared.isNotEmpty) break;
+      }
+      await pumpEventQueue();
+    }
+
+    Map<String, String> file(String path, String name, {bool opened = false}) =>
+        {
+          'type': 'file',
+          'path': path,
+          'name': name,
+          if (opened) 'opened': 'true',
+        };
+
+    test('the payload says whether the file was opened or sent', () {
+      final opened = shareRequestFrom(
+        file('/c/a.epub', 'a.epub', opened: true),
+      );
+      final sent = shareRequestFrom(file('/c/a.epub', 'a.epub'));
+      expect((opened! as SharedFile).opened, isTrue);
+      expect((sent! as SharedFile).opened, isFalse, reason: 'an old side');
+    });
+
+    test('one that is opened goes to be read, its copy the book’s', () async {
+      final path = book('1-Dune.epub');
+      await arrives(file(path, 'Dune.epub', opened: true));
+      expect(books, [(path: path, name: 'Dune.epub', consume: true)]);
+      expect(shared, isEmpty);
+    });
+
+    test(
+      'one that is opened, named by nothing, is told by its bytes',
+      () async {
+        final path = book('1-msf1234');
+        await arrives(file(path, 'msf:1234', opened: true));
+        expect(books.single.path, path);
+        expect(shared, isEmpty);
+      },
+    );
+
+    test('one that is sent is a share, to be converted', () async {
+      final path = book('1-Dune.epub');
+      await arrives(file(path, 'Dune.epub'));
+      expect(books, isEmpty);
+      expect((shared.single as SharedFile).path, path);
+    });
+
+    test('a file that is opened and no book is a share, as ever', () async {
+      final path = p.join(dir.path, '1-notes.md');
+      File(path).writeAsStringSync('# Notes');
+      await arrives(file(path, 'notes.md', opened: true));
+      expect(books, isEmpty);
+      expect((shared.single as SharedFile).name, 'notes.md');
+    });
+
+    test('without launch requests, a book opened is a share too', () async {
+      final plain = PlatformShareInService();
+      final seen = <ShareRequest>[];
+      plain.requests.listen(seen.add);
+      final path = book('1-Dune.epub');
+      await messenger.handlePlatformMessage(
+        'niman/share',
+        const StandardMethodCodec().encodeMethodCall(
+          MethodCall('share', file(path, 'Dune.epub', opened: true)),
+        ),
+        (_) {},
+      );
+      await pumpEventQueue();
+      expect((seen.single as SharedFile).opened, isTrue);
+      await plain.dispose();
+    });
+
+    test('a cold start’s book is sorted at start, and is no share', () async {
+      final path = book('1-Dune.epub');
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method != 'consumeLaunchRequest') return null;
+        return file(path, 'Dune.epub', opened: true);
+      });
+      await service.routeLaunchedBook();
+      expect(books, [(path: path, name: 'Dune.epub', consume: true)]);
+      expect(await service.consumeLaunchRequest(), isNull);
+    });
+
+    test('a cold start asked for by the shell first is sorted too', () async {
+      final path = book('1-Dune.epub');
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method != 'consumeLaunchRequest') return null;
+        return file(path, 'Dune.epub', opened: true);
+      });
+      expect(await service.consumeLaunchRequest(), isNull);
+      expect(books, hasLength(1));
+    });
+
+    test('a cold start’s text is left for the shell, once', () async {
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method != 'consumeLaunchRequest') return null;
+        return {'type': 'text', 'text': 'from a cold start'};
+      });
+      await service.routeLaunchedBook();
+      expect(books, isEmpty);
+      final request = await service.consumeLaunchRequest();
+      expect((request! as SharedText).text, 'from a cold start');
+      expect(await service.consumeLaunchRequest(), isNull);
+    });
+
+    test('a cold start’s book that is sent is left for the shell', () async {
+      final path = book('1-Dune.epub');
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method != 'consumeLaunchRequest') return null;
+        return file(path, 'Dune.epub');
+      });
+      await service.routeLaunchedBook();
+      expect(books, isEmpty);
+      expect((await service.consumeLaunchRequest())! is SharedFile, isTrue);
     });
   });
 

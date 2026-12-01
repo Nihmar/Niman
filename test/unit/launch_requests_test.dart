@@ -46,7 +46,7 @@ void main() {
   test('a book the app started with is not a text file to open (#281)', () {
     final requests = LaunchRequests(file: '/a/Dune.EPUB');
     expect(requests.consumeFile(), isNull);
-    expect(requests.consumeBook(), '/a/Dune.EPUB');
+    expect(requests.consumeBook()?.path, '/a/Dune.EPUB');
     expect(requests.consumeBook(), isNull);
   });
 
@@ -58,12 +58,23 @@ void main() {
     ]);
     final requests = LaunchRequests(later: later);
     final files = <String>[];
-    final books = <String>[];
+    final books = <LaunchedBook>[];
     requests.files.listen(files.add);
     requests.books.listen(books.add);
     await pumpEventQueue();
-    expect(books, ['/b/Dune.epub']);
+    expect(books.map((book) => book.path), ['/b/Dune.epub']);
     expect(files, ['/b/notes.md']);
     await requests.dispose();
+  });
+
+  test('a book kept is the one the app started with, once (#281)', () {
+    final requests = LaunchRequests()
+      ..keepBook((path: '/c/Dune.epub', name: 'Dune.epub', consume: true));
+    expect(requests.consumeBook(), (
+      path: '/c/Dune.epub',
+      name: 'Dune.epub',
+      consume: true,
+    ));
+    expect(requests.consumeBook(), isNull);
   });
 }

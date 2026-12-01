@@ -27,6 +27,9 @@ final class FakeShareInService implements ShareInService {
   }
 
   @override
+  Future<void> routeLaunchedBook() async {}
+
+  @override
   Future<void> dispose() async {
     await _requests.close();
   }

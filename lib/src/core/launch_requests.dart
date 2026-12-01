@@ -23,13 +23,21 @@ import 'package:path/path.dart' as p;
 /// a text file.
 bool isEpubFile(String path) => p.extension(path).toLowerCase() == '.epub';
 
+/// A book to read (#281): the file at `path` (absolute), called `name` when
+/// its file is not (the name a share came with), and a copy the app made for
+/// it when `consume` is set (a share's, in the cache): whoever lets the book
+/// go deletes it.
+typedef LaunchedBook = ({String path, String? name, bool consume});
+
 /// The requests that reach the app.
 final class LaunchRequests {
   /// Requests for an app that started with `file` (null for none) and is
   /// handed [later] launches afterwards.
   new({String? file, Stream<LaunchArgs> later = const Stream.empty()})
     : _file = file != null && isEpubFile(file) ? null : file,
-      _book = file != null && isEpubFile(file) ? file : null,
+      _book = file != null && isEpubFile(file)
+          ? (path: file, name: null, consume: false)
+          : null,
       _later = later.asBroadcastStream() {
     _laterFiles = _later.listen((launch) {
       if (launch.openPath case final path?) openFile(path);
@@ -37,11 +45,11 @@ final class LaunchRequests {
   }
 
   String? _file;
-  String? _book;
+  LaunchedBook? _book;
   final Stream<LaunchArgs> _later;
   late final StreamSubscription<LaunchArgs> _laterFiles;
   final StreamController<String> _files = StreamController.broadcast();
-  final StreamController<String> _books = StreamController.broadcast();
+  final StreamController<LaunchedBook> _books = StreamController.broadcast();
   final StreamController<String> _folders = StreamController.broadcast();
   final StreamController<Uri> _pages = StreamController.broadcast();
 
@@ -54,11 +62,17 @@ final class LaunchRequests {
 
   /// The book the app was started with, once; then null. Asked for apart
   /// from [consumeFile]: a book is read, not opened as a text file (#281).
-  String? consumeBook() {
+  LaunchedBook? consumeBook() {
     final book = _book;
     _book = null;
     return book;
   }
+
+  /// Keeps [book] to hand [consumeBook] as the one the app started with: for a
+  /// book that arrived while a library was on its way in, which the shell
+  /// takes once it is up.
+  // ignore: use_setters_to_change_properties
+  void keepBook(LaunchedBook book) => _book = book;
 
   /// Files to open: the ones later launches asked for, and the ones
   /// dropped on the window.
@@ -66,7 +80,7 @@ final class LaunchRequests {
 
   /// Books to read: the ones later launches asked for (#281). A dropped
   /// book comes as a [folders] entry.
-  Stream<String> get books => _books.stream;
+  Stream<LaunchedBook> get books => _books.stream;
 
   /// Folders dropped on the window (#75).
   Stream<String> get folders => _folders.stream;
@@ -81,7 +95,17 @@ final class LaunchRequests {
 
   /// Asks for the file at [path] (absolute) to be opened: a book, to be
   /// read instead (#281).
-  void openFile(String path) => (isEpubFile(path) ? _books : _files).add(path);
+  void openFile(String path) {
+    if (isEpubFile(path)) {
+      openBook((path: path, name: null, consume: false));
+    } else {
+      _files.add(path);
+    }
+  }
+
+  /// Asks for [book] to be read: one another app opened on Android, whose
+  /// copy in the cache is the app's to delete.
+  void openBook(LaunchedBook book) => _books.add(book);
 
   /// Asks for the folder at [path] (absolute) to be opened.
   void openFolder(String path) => _folders.add(path);

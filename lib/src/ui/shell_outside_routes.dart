@@ -7,6 +7,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/share_in.dart';
 import 'package:niman/src/core/shortcuts.dart';
@@ -176,20 +177,31 @@ final class ShellOutsideRoutes {
   /// other on a screen of its own, where it can be converted into notes
   /// (#1318) and is left where it is (it is the user's own file, never a
   /// share's cache copy to delete). The Features introduction waits for it.
-  Future<void> readLaunchedBook(BuildContext context, String path) async {
+  Future<void> readLaunchedBook(BuildContext context, LaunchedBook book) async {
     featuresIntro.requested();
     if (!context.mounted) return;
     // The library the books are converted into is the open one.
     final root = imports.epubConvert.session.root;
-    if (root != null && p.isWithin(root, path)) {
-      openNote(relPath(path, root));
+    if (root != null && p.isWithin(root, book.path)) {
+      openNote(relPath(book.path, root));
       return;
     }
     await openOutsideBook(
       context,
-      path,
-      onConvert: (book) {
-        if (context.mounted) unawaited(imports.epubConvert.run(context, book));
+      book.path,
+      name: book.name,
+      consume: book.consume,
+      // The copy of a share is the conversion's to delete from here on.
+      onConvert: (path) {
+        if (!context.mounted) return;
+        unawaited(
+          imports.epubConvert.run(
+            context,
+            path,
+            name: book.name,
+            consume: book.consume,
+          ),
+        );
       },
     );
   }

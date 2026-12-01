@@ -128,7 +128,7 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
     final request = _book.current;
     final title = request == null
         ? ''
-        : request.name ?? p.basenameWithoutExtension(request.path);
+        : p.basenameWithoutExtension(request.name ?? request.path);
     return PopScope(
       // Back leaves full screen first, then closes the screen. Not a
       // `canPop` that follows the full screen: a pane disposed in it clears

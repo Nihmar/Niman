@@ -212,13 +212,15 @@ final class ShellInboundRoutes {
     // the shell is on screen.
     _inbound.listen(
       launchRequests.books,
-      (path) => unawaited(outside.readLaunchedBook(context(), path)),
+      (book) => unawaited(outside.readLaunchedBook(context(), book)),
       request: true,
     );
     final started = launchRequests.consumeBook();
     if (started != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted()) unawaited(outside.readLaunchedBook(context(), started));
+        if (mounted()) {
+          unawaited(outside.readLaunchedBook(context(), started));
+        }
       });
     }
     // Folders dropped on the window (#75).

@@ -61,6 +61,9 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
       unawaited(_resume());
     }
     unawaited(_startLanguageAndActions());
+    // A book another app opened Niman with (Android) is told from the other
+    // shares at once: there may be no shell to ask for it.
+    unawaited(ref.read(shareInServiceProvider).routeLaunchedBook());
     unawaited(_applyTheme());
     _listenToLaunches();
   }
@@ -173,7 +176,7 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
     // A book is read on its own as well (#281), with no library to convert
     // it into.
     final book = requests.consumeBook();
-    if (book != null) _readOutside(book);
+    if (book != null) _readBook(book);
   }
 
   bool get _libraryReady =>
@@ -183,7 +186,7 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
   /// asks for opens here while there is no library for the shell.
   StreamSubscription<void>? _arrivals;
   StreamSubscription<String>? _launchFiles;
-  StreamSubscription<String>? _launchBooks;
+  StreamSubscription<LaunchedBook>? _launchBooks;
   StreamSubscription<String>? _launchFolders;
 
   void _listenToLaunches() {
@@ -194,8 +197,15 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
     _launchFiles = requests.files.listen((path) {
       if (mounted && !_libraryReady) _openOutside(path);
     });
-    _launchBooks = requests.books.listen((path) {
-      if (mounted && !_libraryReady) _readOutside(path);
+    _launchBooks = requests.books.listen((book) {
+      if (!mounted || _libraryReady) return;
+      if (ref.read(librarySessionProvider).phase == LibraryPhase.opening) {
+        // A library on its way in has the shell to take it, with the
+        // way to convert the book into it.
+        requests.keepBook(book);
+      } else {
+        _readBook(book);
+      }
     });
     // A folder dropped with no library open is one to open as a library
     // (#75), the way Open existing takes a folder; a book dropped is no
@@ -229,6 +239,10 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
   /// Reads the book at [path] on its own: with no library open there is
   /// nothing to convert it into.
   void _readOutside(String path) => unawaited(openOutsideBook(context, path));
+
+  void _readBook(LaunchedBook book) => unawaited(
+    openOutsideBook(context, book.path, name: book.name, consume: book.consume),
+  );
 
   @override
   Widget build(BuildContext context) {
