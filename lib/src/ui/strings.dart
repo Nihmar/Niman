@@ -1265,6 +1265,8 @@ final class AppStrings {
   static String get convertOneNote => _s.convertOneNote;
   static String get convertOneNoteDetail => _s.convertOneNoteDetail;
   static String get convertInto => _s.convertInto;
+  static String get convertTarget => _s.convertTarget;
+  static String get convertTargetNote => _s.convertTargetNote;
   static String get convertStart => _s.convertStart;
   static String convertProgress(int done, int total) =>
       _s.convertProgress(done, total);

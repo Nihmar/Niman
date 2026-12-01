@@ -2027,6 +2027,10 @@ final class GermanStrings extends Strings {
   @override
   String get convertInto => 'Nach';
   @override
+  String get convertTarget => 'Umwandeln in';
+  @override
+  String get convertTargetNote => 'Markdown-Notiz';
+  @override
   String get convertStart => 'Umwandeln';
   @override
   String convertProgress(int done, int total) => 'Schreibe $done von $total';

@@ -1990,6 +1990,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get convertInto => 'Į';
   @override
+  String get convertTarget => 'Konvertuoti į';
+  @override
+  String get convertTargetNote => 'Markdown pastaba';
+  @override
   String get convertStart => 'Konvertuoti';
   @override
   String convertProgress(int done, int total) => 'Rašoma $done iš $total';

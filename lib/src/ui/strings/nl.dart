@@ -2014,6 +2014,10 @@ final class DutchStrings extends Strings {
   @override
   String get convertInto => 'Naar';
   @override
+  String get convertTarget => 'Omzetten naar';
+  @override
+  String get convertTargetNote => 'Markdown-notitie';
+  @override
   String get convertStart => 'Omzetten';
   @override
   String convertProgress(int done, int total) => 'Schrijven $done van $total';

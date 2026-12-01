@@ -1991,6 +1991,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get convertInto => 'Í';
   @override
+  String get convertTarget => 'Umbreyta í';
+  @override
+  String get convertTargetNote => 'Markdown-minnisblað';
+  @override
   String get convertStart => 'Umbreyta';
   @override
   String convertProgress(int done, int total) => 'Skrifa $done af $total';

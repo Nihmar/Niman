@@ -1991,6 +1991,10 @@ final class SlovakStrings extends Strings {
   @override
   String get convertInto => 'Do';
   @override
+  String get convertTarget => 'Previesť na';
+  @override
+  String get convertTargetNote => 'Poznámka Markdown';
+  @override
   String get convertStart => 'Previesť';
   @override
   String convertProgress(int done, int total) => 'Zapisuje sa $done z $total';

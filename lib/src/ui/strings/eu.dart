@@ -2007,6 +2007,10 @@ final class BasqueStrings extends Strings {
   @override
   String get convertInto => 'Hona';
   @override
+  String get convertTarget => 'Bihurtu hau bezala';
+  @override
+  String get convertTargetNote => 'Markdown oharra';
+  @override
   String get convertStart => 'Bihurtu';
   @override
   String convertProgress(int done, int total) => 'Idazten: $done / $total';

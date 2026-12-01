@@ -1995,6 +1995,10 @@ final class SerbianStrings extends Strings {
   @override
   String get convertInto => 'У';
   @override
+  String get convertTarget => 'Претвори у';
+  @override
+  String get convertTargetNote => 'Markdown белешка';
+  @override
   String get convertStart => 'Претвори';
   @override
   String convertProgress(int done, int total) => 'Уписивање $done од $total';

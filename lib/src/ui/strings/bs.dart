@@ -1996,6 +1996,10 @@ final class BosnianStrings extends Strings {
   @override
   String get convertInto => 'U';
   @override
+  String get convertTarget => 'Pretvori u';
+  @override
+  String get convertTargetNote => 'Markdown bilješka';
+  @override
   String get convertStart => 'Pretvori';
   @override
   String convertProgress(int done, int total) => 'Upisivanje $done od $total';

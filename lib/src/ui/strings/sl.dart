@@ -1988,6 +1988,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get convertInto => 'V';
   @override
+  String get convertTarget => 'Pretvori v';
+  @override
+  String get convertTargetNote => 'Markdown opomba';
+  @override
   String get convertStart => 'Pretvori';
   @override
   String convertProgress(int done, int total) => 'Zapisovanje $done od $total';

@@ -1991,6 +1991,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get convertInto => 'У';
   @override
+  String get convertTarget => 'Пераўтварыць у';
+  @override
+  String get convertTargetNote => 'Заўвага Markdown';
+  @override
   String get convertStart => 'Пераўтварыць';
   @override
   String convertProgress(int done, int total) => 'Запіс $done з $total';

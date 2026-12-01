@@ -1972,6 +1972,10 @@ final class EstonianStrings extends Strings {
   @override
   String get convertInto => 'Kausta';
   @override
+  String get convertTarget => 'Teisenda';
+  @override
+  String get convertTargetNote => 'Markdown-märge';
+  @override
   String get convertStart => 'Teisenda';
   @override
   String convertProgress(int done, int total) => 'Kirjutamine $done/$total';

@@ -2006,6 +2006,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get convertInto => 'Në';
   @override
+  String get convertTarget => 'Shndërro në';
+  @override
+  String get convertTargetNote => 'Shënim Markdown';
+  @override
   String get convertStart => 'Shndërro';
   @override
   String convertProgress(int done, int total) => 'Po shkruhet $done nga $total';

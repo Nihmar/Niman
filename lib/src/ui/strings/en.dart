@@ -1972,6 +1972,10 @@ final class EnglishStrings extends Strings {
   @override
   String get convertInto => 'Into';
   @override
+  String get convertTarget => 'Convert to';
+  @override
+  String get convertTargetNote => 'Markdown note';
+  @override
   String get convertStart => 'Convert';
   @override
   String convertProgress(int done, int total) => 'Writing $done of $total';

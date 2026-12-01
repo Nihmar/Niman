@@ -2007,6 +2007,10 @@ final class HungarianStrings extends Strings {
   @override
   String get convertInto => 'Ide';
   @override
+  String get convertTarget => 'Átalakítás ebbe';
+  @override
+  String get convertTargetNote => 'Markdown jegyzet';
+  @override
   String get convertStart => 'Átalakítás';
   @override
   String convertProgress(int done, int total) => 'Írás: $done / $total';

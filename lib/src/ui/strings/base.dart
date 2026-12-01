@@ -1062,6 +1062,8 @@ abstract base class Strings {
   String get convertOneNote;
   String get convertOneNoteDetail;
   String get convertInto;
+  String get convertTarget;
+  String get convertTargetNote;
   String get convertStart;
   String convertProgress(int done, int total);
   String convertDone(String made, int notes, int pictures);

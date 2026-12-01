@@ -1873,6 +1873,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get convertInto => '保存先';
   @override
+  String get convertTarget => '変換先';
+  @override
+  String get convertTargetNote => 'Markdownノート';
+  @override
   String get convertStart => '変換';
   @override
   String convertProgress(int done, int total) => '$total 件中 $done 件を書き込み中';

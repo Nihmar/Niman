@@ -1984,6 +1984,10 @@ final class DanishStrings extends Strings {
   @override
   String get convertInto => 'Til';
   @override
+  String get convertTarget => 'Konvertér til';
+  @override
+  String get convertTargetNote => 'Markdown-note';
+  @override
   String get convertStart => 'Konvertér';
   @override
   String convertProgress(int done, int total) => 'Skriver $done af $total';

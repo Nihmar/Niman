@@ -1982,6 +1982,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get convertInto => 'Til';
   @override
+  String get convertTarget => 'Konverter til';
+  @override
+  String get convertTargetNote => 'Markdown-notat';
+  @override
   String get convertStart => 'Konverter';
   @override
   String convertProgress(int done, int total) => 'Skriver $done av $total';

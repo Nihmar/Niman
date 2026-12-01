@@ -2024,6 +2024,10 @@ final class SpanishStrings extends Strings {
   @override
   String get convertInto => 'En';
   @override
+  String get convertTarget => 'Convertir en';
+  @override
+  String get convertTargetNote => 'Nota Markdown';
+  @override
   String get convertStart => 'Convertir';
   @override
   String convertProgress(int done, int total) => 'Escribiendo $done de $total';

@@ -17,7 +17,10 @@ import 'package:niman/src/import/html/html_file.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/convert_progress_dialog.dart';
 import 'package:niman/src/ui/convert_words.dart';
+import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/html_convert_dialog.dart';
+import 'package:niman/src/ui/html_convert_target.dart';
+import 'package:niman/src/ui/html_export_flow.dart';
 import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -25,11 +28,13 @@ import 'package:path/path.dart' as p;
 /// The conversion of web pages into notes, for one library session.
 final class HtmlConvertFlow {
   /// Converts into [session]'s library; [reveal] shows a folder in the
-  /// tree and [open] opens a note, both by library-relative path.
+  /// tree and [open] opens a note, both by library-relative path. A page
+  /// made an EPUB or a PDF goes through [exports].
   const new({
     required this.session,
     required this.reveal,
     required this.open,
+    required this.exports,
     this.preview = previewHtmlOnIsolate,
   });
 
@@ -41,6 +46,9 @@ final class HtmlConvertFlow {
 
   /// Opens a note.
   final void Function(String note) open;
+
+  /// What an EPUB or a PDF of a page goes through.
+  final ExportSeams exports;
 
   /// What reads a page for the dialog, to tell whether it is a book; a test
   /// hands in its own.
@@ -117,6 +125,14 @@ final class HtmlConvertFlow {
       ),
     );
     if (choice == null || !context.mounted) return;
+    if (choice.target != HtmlConvertTarget.note) {
+      await HtmlExportFlow(
+        session: session,
+        seams: exports,
+        reveal: reveal,
+      ).run(context, sources, choice, name: name);
+      return;
+    }
     final attachments = await ops.attachmentsFolder;
     final linkType = await session.librarySettings.linkType;
     for (final source in sources) {

@@ -29,6 +29,7 @@ import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/export_delivery.dart';
 import 'package:niman/src/ui/export_destination.dart';
+import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/note_export_builder.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -99,6 +100,15 @@ final class ShellExportFlow {
 
   /// Shows a folder of the library in the tree, by library-relative path.
   final void Function(String folder) reveal;
+
+  /// What a note's file goes through, for the flows that make one too.
+  ExportSeams get seams => ExportSeams(
+    pdfPrinter: pdfPrinter,
+    epubExport: epubExport,
+    saveExportFile: saveExportFile,
+    pickExportFolder: pickExportFolder,
+    wide: wide,
+  );
 
   late final NoteExportBuilder _builder = NoteExportBuilder(
     pdfPrinter: pdfPrinter,

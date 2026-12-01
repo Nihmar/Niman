@@ -2058,6 +2058,10 @@ final class GreekStrings extends Strings {
   @override
   String get convertInto => 'Σε';
   @override
+  String get convertTarget => 'Μετατροπή σε';
+  @override
+  String get convertTargetNote => 'Σημείωση Markdown';
+  @override
   String get convertStart => 'Μετατροπή';
   @override
   String convertProgress(int done, int total) => 'Εγγραφή $done από $total';

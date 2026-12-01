@@ -10,6 +10,7 @@ import 'package:niman/src/import/html/html_conversion.dart';
 import 'package:niman/src/ui/html_convert_flow.dart';
 import 'package:niman/src/ui/strings.dart';
 
+import '../fakes/fake_export_seams.dart';
 import '../fakes/fake_library_session.dart';
 
 const HtmlConverted _note = (
@@ -61,6 +62,7 @@ void main() {
           session: session,
           reveal: revealed.add,
           open: opened.add,
+          exports: fakeExportSeams(),
         ).settle(
           context,
           done: done.future,

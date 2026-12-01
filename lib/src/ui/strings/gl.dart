@@ -2006,6 +2006,10 @@ final class GalicianStrings extends Strings {
   @override
   String get convertInto => 'En';
   @override
+  String get convertTarget => 'Converter en';
+  @override
+  String get convertTargetNote => 'Nota Markdown';
+  @override
   String get convertStart => 'Converter';
   @override
   String convertProgress(int done, int total) => 'Escribindo $done de $total';

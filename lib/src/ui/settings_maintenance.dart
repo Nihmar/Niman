@@ -2,10 +2,13 @@ import 'dart:async';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/import/notion.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/epub_convert_flow.dart';
+import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/folder_import_flow.dart';
 import 'package:niman/src/ui/html_convert_flow.dart';
 import 'package:niman/src/ui/settings_area.dart';
@@ -227,13 +230,20 @@ final class SettingsMaintenanceGroup extends StatelessWidget {
             visualDensity: compact ? VisualDensity.compact : null,
             leading: const Icon(Icons.web_outlined),
             title: Text(AppStrings.htmlConvertSettingsTitle),
-            onTap: () => unawaited(
-              HtmlConvertFlow(
-                session: controller,
-                reveal: (_) {},
-                open: (_) {},
-              ).pickAndRun(context),
-            ),
+            onTap: () {
+              final wide = isWideShell(context);
+              unawaited(
+                HtmlConvertFlow(
+                  session: controller,
+                  reveal: (_) {},
+                  open: (_) {},
+                  exports: ExportSeams.fromContainer(
+                    ProviderScope.containerOf(context, listen: false),
+                    wide: () => wide,
+                  ),
+                ).pickAndRun(context),
+              );
+            },
           ),
         ),
         // Above "Close library" on purpose: switching is the common

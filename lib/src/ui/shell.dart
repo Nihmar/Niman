@@ -417,7 +417,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     openQuickNote: _quickNote.openFromTile,
     openRecognizedText: _openRecognizedText,
     openNote: (path) => _openNoteFromLink(path, null),
-    revealFolder: _revealFolder,
+    revealFolder: _selection.revealFolder,
   );
 
   /// The home-screen widgets of this library: pushes out, taps back in
@@ -590,21 +590,22 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     todoBlocks: _tasks.exportBlocks,
     wide: () => _wide,
     shownNote: () => _shown.path,
-    reveal: _revealFolder,
+    reveal: _selection.revealFolder,
   );
 
   /// Converting a book into notes (#1138): from its row in the reader, the
   /// tree, the palette, a drop or a share.
   late final EpubConvertFlow _epubConvert = EpubConvertFlow(
     session: widget.controller,
-    reveal: _revealFolder,
+    reveal: _selection.revealFolder,
     open: (note) => _openNoteFromLink(note, null),
   );
 
   /// Converting a web page into a note (#1293), from the same places.
   late final HtmlConvertFlow _htmlConvert = HtmlConvertFlow(
     session: widget.controller,
-    reveal: _revealFolder,
+    reveal: _selection.revealFolder,
+    exports: _exportFlow.seams,
     open: (note) => _openNoteFromLink(note, null),
   );
 
@@ -626,7 +627,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     canAttachDropped: () => _noteActions.canAttachDropped,
     shareText: _quickNote.share,
     newItemFolder: () => _newItemRule.folder,
-    reveal: _revealFolder,
+    reveal: _selection.revealFolder,
     openNote: (path) => _openNoteFromLink(path, null),
   );
 
@@ -1789,11 +1790,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       EditorOnlyDocument(path),
     );
   }
-
-  /// Shows the library folder [folder] (relative; '' is the root) in the
-  /// tree: the Files tab, the tree open, the folder and every folder
-  /// above it expanded, and it selected.
-  void _revealFolder(String folder) => _selection.revealFolder(folder);
 
   /// The phone's expandable "+" and the scrim its menu draws (T-UI-05):
   /// the shell rebuilds as it opens and closes, for the FAB slot and the

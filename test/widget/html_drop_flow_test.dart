@@ -10,6 +10,7 @@ import 'package:niman/src/ui/html_drop_dialog.dart';
 import 'package:niman/src/ui/html_drop_flow.dart';
 import 'package:niman/src/ui/strings.dart';
 
+import '../fakes/fake_export_seams.dart';
 import '../fakes/fake_library_session.dart';
 
 void main() {
@@ -180,6 +181,7 @@ void main() {
                       session: session,
                       reveal: (_) {},
                       open: (_) {},
+                      exports: fakeExportSeams(),
                       // No page to read: none is a book.
                       preview: (source, words, {name}) async => null,
                     ),

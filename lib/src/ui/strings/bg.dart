@@ -2008,6 +2008,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get convertInto => 'В';
   @override
+  String get convertTarget => 'Преобразуване в';
+  @override
+  String get convertTargetNote => 'Бележка в Markdown';
+  @override
   String get convertStart => 'Преобразуване';
   @override
   String convertProgress(int done, int total) => 'Записване $done от $total';

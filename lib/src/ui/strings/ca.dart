@@ -2028,6 +2028,10 @@ final class CatalanStrings extends Strings {
   @override
   String get convertInto => 'A';
   @override
+  String get convertTarget => 'Converteix a';
+  @override
+  String get convertTargetNote => 'Nota Markdown';
+  @override
   String get convertStart => 'Converteix';
   @override
   String convertProgress(int done, int total) =>

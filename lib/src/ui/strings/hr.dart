@@ -1987,6 +1987,10 @@ final class CroatianStrings extends Strings {
   @override
   String get convertInto => 'U';
   @override
+  String get convertTarget => 'Pretvori u';
+  @override
+  String get convertTargetNote => 'Markdown napomena';
+  @override
   String get convertStart => 'Pretvori';
   @override
   String convertProgress(int done, int total) => 'Zapisivanje $done od $total';

@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/import/book/book_plan.dart';
 import 'package:niman/src/import/html/html_conversion.dart';
+import 'package:niman/src/ui/export_destination.dart';
 import 'package:niman/src/ui/html_convert_dialog.dart';
+import 'package:niman/src/ui/html_convert_target.dart';
 import 'package:niman/src/ui/strings.dart';
 
 Future<HtmlBookPreview?> _noBook(
@@ -69,7 +71,12 @@ void main() {
         await tester.tap(find.byKey(const Key('html-convert-start')));
       },
     );
-    expect(choice, (parent: 'Web', book: null));
+    expect(choice, (
+      target: HtmlConvertTarget.note,
+      parent: 'Web',
+      book: null,
+      destination: null,
+    ));
   });
 
   testWidgets('a share is named as it came, not by its copy', (tester) async {
@@ -112,7 +119,12 @@ void main() {
       },
     );
     expect(from, 'Web');
-    expect(choice, (parent: 'Archive/Web', book: null));
+    expect(choice, (
+      target: HtmlConvertTarget.note,
+      parent: 'Archive/Web',
+      book: null,
+      destination: null,
+    ));
   });
 
   testWidgets('a folder picker dismissed keeps the folder', (tester) async {
@@ -125,7 +137,12 @@ void main() {
         await tester.tap(find.byKey(const Key('html-convert-start')));
       },
     );
-    expect(choice, (parent: 'Web', book: null));
+    expect(choice, (
+      target: HtmlConvertTarget.note,
+      parent: 'Web',
+      book: null,
+      destination: null,
+    ));
   });
 
   testWidgets('several pages are counted and listed, asked once', (
@@ -142,7 +159,12 @@ void main() {
         await tester.tap(find.byKey(const Key('html-convert-start')));
       },
     );
-    expect(choice, (parent: 'Web', book: null));
+    expect(choice, (
+      target: HtmlConvertTarget.note,
+      parent: 'Web',
+      book: null,
+      destination: null,
+    ));
   });
 
   testWidgets('Cancel answers nothing', (tester) async {
@@ -151,6 +173,122 @@ void main() {
       act: () => tester.tap(find.byKey(const Key('html-convert-cancel'))),
     );
     expect(choice, isNull);
+  });
+
+  group('what the page becomes', () {
+    Future<HtmlBookPreview?> book(
+      String source,
+      BookWords words, {
+      String? name,
+    }) async =>
+        (title: 'The Novel', authors: ['Ada', 'Bo'], notes: 24, folders: 0);
+
+    testWidgets('offers a note, an EPUB and a PDF, a note first', (
+      tester,
+    ) async {
+      final choice = await ask(
+        tester,
+        act: () async {
+          expect(find.text(AppStrings.convertTarget), findsOne);
+          expect(find.text(AppStrings.convertTargetNote), findsOne);
+          expect(find.text(AppStrings.exportFormatEpub), findsOne);
+          expect(find.text(AppStrings.exportFormatPdf), findsOne);
+          // A note, which asks for a folder and nothing of destinations.
+          expect(find.byKey(const Key('html-convert-folder')), findsOne);
+          expect(
+            find.byKey(const Key('export-destination-outside')),
+            findsNothing,
+          );
+          await tester.tap(find.byKey(const Key('html-convert-start')));
+        },
+      );
+      expect(choice?.target, HtmlConvertTarget.note);
+    });
+
+    testWidgets('an EPUB asks where the file goes, and outside to start', (
+      tester,
+    ) async {
+      final choice = await ask(
+        tester,
+        act: () async {
+          await tester.tap(find.byKey(const Key('html-convert-target-epub')));
+          await tester.pumpAndSettle();
+          expect(find.byKey(const Key('html-convert-folder')), findsNothing);
+          expect(find.byKey(const Key('export-destination-outside')), findsOne);
+          expect(find.byKey(const Key('export-destination-library')), findsOne);
+          await tester.tap(find.byKey(const Key('html-convert-start')));
+        },
+      );
+      expect(choice, (
+        target: HtmlConvertTarget.epub,
+        parent: 'Web',
+        book: null,
+        destination: const ExportOutside(),
+      ));
+    });
+
+    testWidgets('a PDF into the library, in the folder picked', (tester) async {
+      String? from;
+      final choice = await ask(
+        tester,
+        pickFolder: (current) async {
+          from = current;
+          return 'Archive';
+        },
+        act: () async {
+          await tester.tap(find.byKey(const Key('html-convert-target-pdf')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const Key('export-destination-library')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const Key('export-destination-folder')));
+          await tester.pumpAndSettle();
+          expect(find.text('Archive'), findsOne);
+          await tester.tap(find.byKey(const Key('html-convert-start')));
+        },
+      );
+      expect(from, 'Web');
+      expect(choice?.target, HtmlConvertTarget.pdf);
+      expect(choice?.destination, isA<ExportIntoLibrary>());
+      expect((choice!.destination! as ExportIntoLibrary).folder, 'Archive');
+    });
+
+    testWidgets('a book is one note for a file, and is not asked how', (
+      tester,
+    ) async {
+      final choice = await ask(
+        tester,
+        preview: book,
+        act: () async {
+          expect(find.text(AppStrings.convertPerChapter), findsOne);
+          await tester.tap(find.byKey(const Key('html-convert-target-epub')));
+          await tester.pumpAndSettle();
+          expect(find.text(AppStrings.convertPerChapter), findsNothing);
+          expect(find.text(AppStrings.convertOneNote), findsNothing);
+          await tester.tap(find.byKey(const Key('html-convert-start')));
+        },
+      );
+      expect(choice?.book, HtmlBookSplit.oneNote);
+      expect(choice?.target, HtmlConvertTarget.epub);
+    });
+
+    testWidgets('back to a note, the book is cut as asked again', (
+      tester,
+    ) async {
+      final choice = await ask(
+        tester,
+        preview: book,
+        act: () async {
+          await tester.tap(find.byKey(const Key('html-convert-target-pdf')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const Key('html-convert-target-note')));
+          await tester.pumpAndSettle();
+          expect(find.text(AppStrings.convertPerChapter), findsOne);
+          await tester.tap(find.byKey(const Key('html-convert-start')));
+        },
+      );
+      expect(choice?.book, HtmlBookSplit.chapters);
+      expect(choice?.destination, isNull);
+    });
   });
 
   group('a page that is a book', () {
@@ -181,7 +319,12 @@ void main() {
         },
       );
       // A note a chapter is what a book is converted to, unless asked not.
-      expect(choice, (parent: 'Web', book: HtmlBookSplit.chapters));
+      expect(choice, (
+        target: HtmlConvertTarget.note,
+        parent: 'Web',
+        book: HtmlBookSplit.chapters,
+        destination: null,
+      ));
     });
 
     testWidgets('can be one note instead', (tester) async {
@@ -194,7 +337,12 @@ void main() {
           await tester.tap(find.byKey(const Key('html-convert-start')));
         },
       );
-      expect(choice, (parent: 'Web', book: HtmlBookSplit.oneNote));
+      expect(choice, (
+        target: HtmlConvertTarget.note,
+        parent: 'Web',
+        book: HtmlBookSplit.oneNote,
+        destination: null,
+      ));
     });
 
     testWidgets('of one chapter starts as one note', (tester) async {
@@ -204,7 +352,12 @@ void main() {
             (title: 'One Shot', authors: <String>[], notes: 1, folders: 0),
         act: () => tester.tap(find.byKey(const Key('html-convert-start'))),
       );
-      expect(choice, (parent: 'Web', book: HtmlBookSplit.oneNote));
+      expect(choice, (
+        target: HtmlConvertTarget.note,
+        parent: 'Web',
+        book: HtmlBookSplit.oneNote,
+        destination: null,
+      ));
     });
 
     testWidgets('asks where it goes as a page does', (tester) async {
@@ -213,12 +366,21 @@ void main() {
         preview: book,
         pickFolder: (_) async => 'Books',
         act: () async {
+          // The dialog scrolls: the row is below the book's two choices.
+          await tester.ensureVisible(
+            find.byKey(const Key('html-convert-folder')),
+          );
           await tester.tap(find.byKey(const Key('html-convert-folder')));
           await tester.pumpAndSettle();
           await tester.tap(find.byKey(const Key('html-convert-start')));
         },
       );
-      expect(choice, (parent: 'Books', book: HtmlBookSplit.chapters));
+      expect(choice, (
+        target: HtmlConvertTarget.note,
+        parent: 'Books',
+        book: HtmlBookSplit.chapters,
+        destination: null,
+      ));
     });
 
     testWidgets('is waited for: Convert is not offered before it is read', (
@@ -240,7 +402,12 @@ void main() {
           await tester.tap(find.byKey(const Key('html-convert-start')));
         },
       );
-      expect(choice, (parent: 'Web', book: null));
+      expect(choice, (
+        target: HtmlConvertTarget.note,
+        parent: 'Web',
+        book: null,
+        destination: null,
+      ));
     });
   });
 
@@ -252,7 +419,12 @@ void main() {
       preview: (source, words, {name}) => throw const FormatException('x'),
       act: () => tester.tap(find.byKey(const Key('html-convert-start'))),
     );
-    expect(choice, (parent: 'Web', book: null));
+    expect(choice, (
+      target: HtmlConvertTarget.note,
+      parent: 'Web',
+      book: null,
+      destination: null,
+    ));
   });
 
   testWidgets('several pages are not read for books', (tester) async {

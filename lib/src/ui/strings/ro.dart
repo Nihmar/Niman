@@ -2012,6 +2012,10 @@ final class RomanianStrings extends Strings {
   @override
   String get convertInto => 'În';
   @override
+  String get convertTarget => 'Convertește în';
+  @override
+  String get convertTargetNote => 'Notă Markdown';
+  @override
   String get convertStart => 'Convertește';
   @override
   String convertProgress(int done, int total) => 'Se scrie $done din $total';

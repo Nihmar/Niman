@@ -1976,6 +1976,10 @@ final class TurkishStrings extends Strings {
   @override
   String get convertInto => 'Hedef';
   @override
+  String get convertTarget => 'Şuna dönüştür';
+  @override
+  String get convertTargetNote => 'Markdown notu';
+  @override
   String get convertStart => 'Dönüştür';
   @override
   String convertProgress(int done, int total) => 'Yazılıyor: $done / $total';

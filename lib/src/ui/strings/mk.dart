@@ -2008,6 +2008,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get convertInto => 'Во';
   @override
+  String get convertTarget => 'Претвори во';
+  @override
+  String get convertTargetNote => 'Markdown белешка';
+  @override
   String get convertStart => 'Претвори';
   @override
   String convertProgress(int done, int total) => 'Запишување $done од $total';

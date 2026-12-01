@@ -1961,6 +1961,10 @@ final class HindiStrings extends Strings {
   @override
   String get convertInto => 'यहाँ';
   @override
+  String get convertTarget => 'इसमें बदलें';
+  @override
+  String get convertTargetNote => 'Markdown नोट';
+  @override
   String get convertStart => 'बदलें';
   @override
   String convertProgress(int done, int total) =>

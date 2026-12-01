@@ -1986,6 +1986,10 @@ final class LatvianStrings extends Strings {
   @override
   String get convertInto => 'Uz';
   @override
+  String get convertTarget => 'Pārvērst par';
+  @override
+  String get convertTargetNote => 'Markdown piezīme';
+  @override
   String get convertStart => 'Pārvērst';
   @override
   String convertProgress(int done, int total) => 'Raksta $done no $total';

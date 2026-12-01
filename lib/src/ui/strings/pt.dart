@@ -2003,6 +2003,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get convertInto => 'Para';
   @override
+  String get convertTarget => 'Converter em';
+  @override
+  String get convertTargetNote => 'Nota Markdown';
+  @override
   String get convertStart => 'Converter';
   @override
   String convertProgress(int done, int total) => 'A escrever $done de $total';

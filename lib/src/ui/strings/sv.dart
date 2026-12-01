@@ -2001,6 +2001,10 @@ final class SwedishStrings extends Strings {
   @override
   String get convertInto => 'Till';
   @override
+  String get convertTarget => 'Konvertera till';
+  @override
+  String get convertTargetNote => 'Markdown-anteckning';
+  @override
   String get convertStart => 'Konvertera';
   @override
   String convertProgress(int done, int total) => 'Skriver $done av $total';

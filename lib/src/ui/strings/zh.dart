@@ -1828,6 +1828,10 @@ final class ChineseStrings extends Strings {
   @override
   String get convertInto => '保存到';
   @override
+  String get convertTarget => '转换为';
+  @override
+  String get convertTargetNote => 'Markdown 笔记';
+  @override
   String get convertStart => '转换';
   @override
   String convertProgress(int done, int total) => '正在写入 $done / $total';

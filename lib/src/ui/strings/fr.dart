@@ -2047,6 +2047,10 @@ final class FrenchStrings extends Strings {
   @override
   String get convertInto => 'Dans';
   @override
+  String get convertTarget => 'Convertir en';
+  @override
+  String get convertTargetNote => 'Note Markdown';
+  @override
   String get convertStart => 'Convertir';
   @override
   String convertProgress(int done, int total) => 'Écriture $done sur $total';

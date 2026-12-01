@@ -1,12 +1,16 @@
-/// The question a web page's conversion into a note asks (#1293, #1294):
-/// which folder it goes in — and, for a page that is a book, how it is cut.
+/// The question a web page's conversion asks (#1293, #1294): what it
+/// becomes — a note, an EPUB or a PDF — and where it goes: a folder of the
+/// library for a note, outside the app or a folder of the library for the
+/// others — and, for a page that is a book made into notes, how it is cut.
 ///
 /// A single page is read first, on an isolate (`previewHtmlOnIsolate`: the
 /// UI isolate does no disk work), to tell whether it is a book. A page that
 /// is one is offered **One note per chapter** — the default, as the
 /// chapters found are what it is for — or **One note**, as an EPUB is
 /// (`epub_convert_dialog.dart`); one that is not asks only where it goes.
-/// A drop of several pages asks only where, and converts each as a page.
+/// A drop of several pages asks only where, and converts each as a page. An
+/// EPUB or a PDF is made of the page as one note, whose chapters the EPUB
+/// takes from its headings, so a book is not cut for them.
 library;
 
 import 'dart:async';
@@ -15,14 +19,23 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/import/book/book_plan.dart';
 import 'package:niman/src/import/html/html_conversion.dart';
 import 'package:niman/src/ui/convert_words.dart';
+import 'package:niman/src/ui/export_destination.dart';
+import 'package:niman/src/ui/html_convert_target.dart';
 import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
-/// What the dialog answers: the folder the pages go in, library-relative
-/// ('' for the top), and — when the page is a book — how it is cut; null
-/// for a page converted as one note, an article of it.
-typedef HtmlConvertChoice = ({String parent, HtmlBookSplit? book});
+/// What the dialog answers: what the pages become, the folder a note goes
+/// in, library-relative ('' for the top), and — when the page is a book —
+/// how it is cut; null for a page converted as one note, an article of it.
+/// For an EPUB or a PDF, `destination` says where the file goes; null for a
+/// note.
+typedef HtmlConvertChoice = ({
+  HtmlConvertTarget target,
+  String parent,
+  HtmlBookSplit? book,
+  ExportDestination? destination,
+});
 
 /// Reads what the page at a path would make if it is a book:
 /// [previewHtmlOnIsolate], or a test's own. Null when it is not one.
@@ -90,6 +103,8 @@ final class HtmlConvertDialog extends StatefulWidget {
 
 final class _HtmlConvertDialogState extends State<HtmlConvertDialog> {
   late String _parent = widget.parent;
+  HtmlConvertTarget _target = HtmlConvertTarget.note;
+  bool _intoLibrary = false;
 
   /// Whether the single page has been read yet.
   late bool _read = widget.sources.length > 1;
@@ -129,6 +144,8 @@ final class _HtmlConvertDialogState extends State<HtmlConvertDialog> {
   HtmlBookSplit? get _split {
     final book = _book;
     if (book == null) return null;
+    // A file is made of the page as one note.
+    if (_target != HtmlConvertTarget.note) return HtmlBookSplit.oneNote;
     // A book of one chapter is one note either way: it starts there.
     final oneNote = _oneNote ?? book.notes <= 1;
     return oneNote ? HtmlBookSplit.oneNote : HtmlBookSplit.chapters;
@@ -139,9 +156,10 @@ final class _HtmlConvertDialogState extends State<HtmlConvertDialog> {
     final theme = Theme.of(context);
     final many = widget.sources.length > 1;
     final book = _book;
+    final note = _target == HtmlConvertTarget.note;
     return AlertDialog(
       key: const Key('html-convert-dialog'),
-      title: Text(AppStrings.convertTitle),
+      title: Text(AppStrings.convertStart),
       scrollable: true,
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -165,7 +183,12 @@ final class _HtmlConvertDialogState extends State<HtmlConvertDialog> {
               key: const Key('html-convert-name'),
               style: theme.textTheme.titleMedium,
             ),
-          if (book != null) ..._bookChoices(theme, book),
+          const SizedBox(height: 12),
+          HtmlConvertTargetChoice(
+            target: _target,
+            onChanged: (value) => setState(() => _target = value),
+          ),
+          if (book != null && note) ..._bookChoices(theme, book),
           const SizedBox(height: 12),
           if (!_read)
             Row(
@@ -179,12 +202,23 @@ final class _HtmlConvertDialogState extends State<HtmlConvertDialog> {
                 Expanded(child: Text(AppStrings.htmlConvertReading)),
               ],
             ),
-          LibraryFolderTile(
-            key: const Key('html-convert-folder'),
-            title: AppStrings.convertInto,
-            folder: _parent,
-            onPick: widget.pickFolder == null ? null : _pick,
-          ),
+          if (note)
+            LibraryFolderTile(
+              key: const Key('html-convert-folder'),
+              title: AppStrings.convertInto,
+              folder: _parent,
+              onPick: widget.pickFolder == null ? null : _pick,
+            )
+          else
+            ExportDestinationChoice(
+              intoLibrary: _intoLibrary,
+              folder: _parent,
+              onIntoLibrary: (value) => setState(() => _intoLibrary = value),
+              onFolder: (value) {
+                if (mounted) setState(() => _parent = value);
+              },
+              pickFolder: widget.pickFolder ?? (_) async => null,
+            ),
         ],
       ),
       actions: [
@@ -197,8 +231,17 @@ final class _HtmlConvertDialogState extends State<HtmlConvertDialog> {
           key: const Key('html-convert-start'),
           onPressed: !_read
               ? null
-              : () =>
-                    Navigator.of(context).pop((parent: _parent, book: _split)),
+              : () => Navigator.of(context).pop((
+                  target: _target,
+                  parent: _parent,
+                  book: _split,
+                  destination: note
+                      ? null
+                      : ExportDestination.choose(
+                          intoLibrary: _intoLibrary,
+                          folder: _parent,
+                        ),
+                )),
           child: Text(AppStrings.convertStart),
         ),
       ],

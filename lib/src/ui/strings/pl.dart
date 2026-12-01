@@ -2014,6 +2014,10 @@ final class PolishStrings extends Strings {
   @override
   String get convertInto => 'Do';
   @override
+  String get convertTarget => 'Zamień na';
+  @override
+  String get convertTargetNote => 'Notatka Markdown';
+  @override
   String get convertStart => 'Konwertuj';
   @override
   String convertProgress(int done, int total) => 'Zapisywanie $done z $total';

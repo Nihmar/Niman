@@ -1995,6 +1995,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get convertInto => 'До';
   @override
+  String get convertTarget => 'Перетворити на';
+  @override
+  String get convertTargetNote => 'Нотатка Markdown';
+  @override
   String get convertStart => 'Перетворити';
   @override
   String convertProgress(int done, int total) => 'Запис $done з $total';

@@ -2017,6 +2017,10 @@ final class ItalianStrings extends Strings {
   @override
   String get convertInto => 'In';
   @override
+  String get convertTarget => 'Converti in';
+  @override
+  String get convertTargetNote => 'Nota Markdown';
+  @override
   String get convertStart => 'Converti';
   @override
   String convertProgress(int done, int total) => 'Scrittura $done di $total';

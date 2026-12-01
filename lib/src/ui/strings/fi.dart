@@ -2011,6 +2011,10 @@ final class FinnishStrings extends Strings {
   @override
   String get convertInto => 'Kohteeseen';
   @override
+  String get convertTarget => 'Muunna muotoon';
+  @override
+  String get convertTargetNote => 'Markdown-muistiinpano';
+  @override
   String get convertStart => 'Muunna';
   @override
   String convertProgress(int done, int total) => 'Kirjoitetaan $done/$total';
