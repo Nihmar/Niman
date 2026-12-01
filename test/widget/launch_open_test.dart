@@ -12,8 +12,11 @@ import 'package:niman/src/app.dart';
 import 'package:niman/src/core/launch_args.dart';
 import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/reading/outside_books.dart';
 import 'package:niman/src/todo/todo_source.dart';
+import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/note_view.dart';
+import 'package:niman/src/ui/outside_book.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
 import 'package:path/path.dart' as p;
@@ -122,76 +125,198 @@ void main() {
     expect(noteTree(), findsOne);
   });
 
-  group('a book (#1318)', () {
-    final needsLibrary = find.text(AppStrings.epubConvertNeedsLibrary);
+  group('a book (#281)', () {
     final dialog = find.byKey(const Key('epub-convert-dialog'));
+    final reading = find.byKey(const Key('outside-book-bar'));
+    final needsLibrary = find.text(AppStrings.epubConvertNeedsLibrary);
 
-    // The dialog reads the book on an isolate, which a test's fake clock
-    // does not wait for: give it the real time to answer, then close it.
-    Future<void> closeDialog(WidgetTester tester) async {
+    late Directory dir;
+    late LaunchRequests requests;
+    setUp(() => dir = Directory.systemTemp.createTempSync('niman_launch_book'));
+    tearDown(() => dir.deleteSync(recursive: true));
+
+    File dune() => writeTestEpub(
+      p.join(dir.path, 'Dune.epub'),
+      chapters: const [(path: 'one.xhtml', body: '<p>Arrakis</p>')],
+    );
+
+    // The book is read on an isolate, and the key of its place on another:
+    // real time, as the conversion dialog's is.
+    Future<void> real(WidgetTester tester, {bool Function()? until}) async {
       for (var i = 0; i < 40; i++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 250)),
         );
         await tester.pump();
-        final start = find.byKey(const Key('epub-convert-start'));
-        if (start.evaluate().isNotEmpty &&
-            tester.widget<FilledButton>(start).onPressed != null) {
-          break;
-        }
+        if (until?.call() ?? false) break;
       }
+      await settle(tester);
+    }
+
+    Future<void> pumpBooks(WidgetTester tester, {String? startedWith}) async {
+      requests = LaunchRequests(file: startedWith, later: later.stream);
+      setSurfaceSize(tester, const Size(1400, 900));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            librarySessionProvider.overrideWithValue(controller),
+            todoSourceFactoryProvider.overrideWithValue(
+              (_) => FakeTodoSource(),
+            ),
+            windowControllerProvider.overrideWithValue(window),
+            launchRequestsProvider.overrideWithValue(requests),
+            outsideBookProvider.overrideWithValue(
+              OutsideBook(
+                places: OutsideBooks(() async => dir.path),
+                cacheDir: () async => p.join(dir.path, 'cache'),
+              ),
+            ),
+          ],
+          child: const NimanApp(),
+        ),
+      );
+      await settle(tester);
+    }
+
+    // The dialog reads the book on an isolate, which a test's fake clock
+    // does not wait for: give it the real time to answer, then close it.
+    Future<void> closeDialog(WidgetTester tester) async {
+      await real(
+        tester,
+        until: () {
+          final start = find.byKey(const Key('epub-convert-start'));
+          return start.evaluate().isNotEmpty &&
+              tester.widget<FilledButton>(start).onPressed != null;
+        },
+      );
       await tester.tap(find.text(AppStrings.actionCancel));
       await settle(tester);
     }
 
-    testWidgets('a later launch’s book is offered for conversion, never '
-        'opened on its own, and its file stays', (tester) async {
-      await pumpApp(tester);
+    Future<void> read(WidgetTester tester) => real(
+      tester,
+      until: () =>
+          find.byType(EpubPane).evaluate().isNotEmpty &&
+          tester.state<EpubPaneState>(find.byType(EpubPane)).document != null,
+    );
+
+    testWidgets('with a library open, a later launch’s book outside it is '
+        'read on its own, and its file stays', (tester) async {
+      await pumpBooks(tester);
       await openLibrary(tester, filePicker);
-      final dir = Directory.systemTemp.createTempSync('niman_launch_book');
-      addTearDown(() => dir.deleteSync(recursive: true));
-      final book = writeTestEpub(
-        p.join(dir.path, 'Dune.epub'),
-        chapters: const [(path: 'one.xhtml', body: '<p>Arrakis</p>')],
-      );
+      final book = dune();
 
       await launch(tester, book.path);
-      expect(dialog, findsOne);
-      expect(outside, findsNothing);
+      await read(tester);
+      expect(reading, findsOne);
+      expect(dialog, findsNothing);
       expect(window.showCalls, 1);
+      final pane = tester.widget<EpubPane>(find.byType(EpubPane));
+      expect(pane.outside, isNotNull, reason: 'its place is the device’s');
+      expect(pane.positions, isNull);
+      expect(book.existsSync(), isTrue);
+    });
+
+    testWidgets('and there it can be converted into notes: the screen goes '
+        'and the question is asked', (tester) async {
+      await pumpBooks(tester);
+      await openLibrary(tester, filePicker);
+      final book = dune();
+      await launch(tester, book.path);
+      await read(tester);
+
+      await tester.tap(find.byKey(const Key('epub-convert-button')));
+      await settle(tester);
+      expect(reading, findsNothing);
+      expect(dialog, findsOne);
       await closeDialog(tester);
       expect(book.existsSync(), isTrue);
     });
 
-    testWidgets('with no library, a later launch’s book says a library is '
-        'needed', (tester) async {
-      await pumpApp(tester);
-      await launch(tester, '/elsewhere/Dune.epub');
-      expect(needsLibrary, findsOne);
-      expect(outside, findsNothing);
+    testWidgets('with a library open, a later launch’s book inside it opens '
+        'in the library’s own pane', (tester) async {
+      await pumpBooks(tester);
+      await openLibrary(tester, filePicker);
+
+      await launch(tester, '${controller.root}/Dune.epub');
+      expect(reading, findsNothing);
+      expect(dialog, findsNothing);
+      final pane = tester.widget<EpubPane>(find.byType(EpubPane));
+      expect(pane.path, endsWith('Dune.epub'));
+      expect(pane.outside, isNull);
+      expect(pane.positions, isNotNull, reason: 'a book of the library');
+    });
+
+    testWidgets('with no library, a later launch’s book is read on its '
+        'own', (tester) async {
+      await pumpBooks(tester);
+      await launch(tester, dune().path);
+      await read(tester);
+      expect(reading, findsOne);
+      expect(needsLibrary, findsNothing);
+      expect(
+        tester
+            .widget<IconButton>(find.byKey(const Key('epub-convert-button')))
+            .onPressed,
+        isNull,
+        reason: 'no library to convert into',
+      );
+      await tester.tap(
+        find.descendant(of: reading, matching: find.byType(BackButton)),
+      );
+      await settle(tester);
+      expect(reading, findsNothing);
       expect(find.byKey(const Key('open-outside-file')), findsOne);
     });
 
-    testWidgets('started with a book and no library to resume, it says a '
-        'library is needed', (tester) async {
-      await pumpApp(tester, startedWith: '/elsewhere/Dune.epub');
-      expect(needsLibrary, findsOne);
-      expect(outside, findsNothing);
+    testWidgets('started with a book and no library to resume, it is read '
+        'on its own', (tester) async {
+      await pumpBooks(tester, startedWith: dune().path);
+      await read(tester);
+      expect(reading, findsOne);
+      expect(needsLibrary, findsNothing);
     });
 
     testWidgets('started with a book while the last library resumes, the '
-        'shell offers it for conversion', (tester) async {
+        'shell reads it', (tester) async {
       controller = FakeLibrarySession(resumePath: '/fake/library');
-      final dir = Directory.systemTemp.createTempSync('niman_launch_book');
-      addTearDown(() => dir.deleteSync(recursive: true));
-      final book = writeTestEpub(
-        p.join(dir.path, 'Dune.epub'),
-        chapters: const [(path: 'one.xhtml', body: '<p>Arrakis</p>')],
+      await pumpBooks(tester, startedWith: dune().path);
+      await read(tester);
+      expect(reading, findsOne);
+      expect(dialog, findsNothing);
+      expect(
+        tester
+            .widget<IconButton>(find.byKey(const Key('epub-convert-button')))
+            .onPressed,
+        isNotNull,
+        reason: 'a library to convert into',
       );
-      await pumpApp(tester, startedWith: book.path);
+    });
+
+    testWidgets('a book dropped on a library is offered for conversion, as '
+        'ever', (tester) async {
+      await pumpBooks(tester);
+      await openLibrary(tester, filePicker);
+      final book = dune();
+
+      requests.openFolder(book.path);
+      await settle(tester);
       expect(dialog, findsOne);
-      expect(outside, findsNothing);
+      expect(reading, findsNothing);
       await closeDialog(tester);
+      expect(book.existsSync(), isTrue);
+    });
+
+    testWidgets('a book dropped with no library is read on its own', (
+      tester,
+    ) async {
+      await pumpBooks(tester);
+
+      requests.openFolder(dune().path);
+      await settle(tester);
+      await read(tester);
+      expect(reading, findsOne);
+      expect(needsLibrary, findsNothing);
     });
   });
 }

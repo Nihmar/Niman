@@ -3,7 +3,10 @@
 /// each of them as what a cold start carried.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
+import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/share_in.dart';
 import 'package:niman/src/core/shortcuts.dart';
@@ -13,11 +16,13 @@ import 'package:niman/src/ui/capture/capture_services.dart';
 import 'package:niman/src/ui/intent_features.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/ocr/ocr_notifier.dart';
+import 'package:niman/src/ui/outside_book.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_features_intro.dart';
 import 'package:niman/src/ui/shell_import_flow.dart';
 import 'package:niman/src/ui/shell_intent_gate.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
+import 'package:path/path.dart' as p;
 
 /// The shell's destinations for what reaches it from outside.
 final class ShellOutsideRoutes {
@@ -166,14 +171,27 @@ final class ShellOutsideRoutes {
     await imports.share(context, request);
   }
 
-  /// A book a launch carried (#1318): offered for conversion into notes as
-  /// a dropped one is, and left where it is (it is the user's own file,
-  /// never a share's cache copy to delete). The Features introduction waits
-  /// for it.
-  Future<void> bookLaunch(BuildContext context, String path) async {
+  /// A book a launch carried (#281): read. One inside the open library
+  /// opens in the library's own pane, as a click on it in the tree does; any
+  /// other on a screen of its own, where it can be converted into notes
+  /// (#1318) and is left where it is (it is the user's own file, never a
+  /// share's cache copy to delete). The Features introduction waits for it.
+  Future<void> readLaunchedBook(BuildContext context, String path) async {
     featuresIntro.requested();
     if (!context.mounted) return;
-    await imports.epubConvert.run(context, path);
+    // The library the books are converted into is the open one.
+    final root = imports.epubConvert.session.root;
+    if (root != null && p.isWithin(root, path)) {
+      openNote(relPath(path, root));
+      return;
+    }
+    await openOutsideBook(
+      context,
+      path,
+      onConvert: (book) {
+        if (context.mounted) unawaited(imports.epubConvert.run(context, book));
+      },
+    );
   }
 
   /// Where a capture's notification leads (#531): the note it made, its

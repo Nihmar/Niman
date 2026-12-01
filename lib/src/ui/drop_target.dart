@@ -77,8 +77,9 @@ SortedDrop sortDrop(
       files.add(path);
     } else if (extension == 'zip' || extension == 'epub') {
       // A Notion export, offered for import (#25), or a book, offered for
-      // conversion into notes (#1138): the shell decides by the extension
-      // what the archive is.
+      // conversion into notes (#1138), or read on its own when no library is
+      // open (#281): the shell decides by the extension what the archive
+      // is.
       folders.add(path);
     } else if (isHtmlFile(path)) {
       // Converted into a note, attached to the note on screen, or both: the

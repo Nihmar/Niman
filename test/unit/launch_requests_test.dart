@@ -43,15 +43,15 @@ void main() {
     await requests.dispose();
   });
 
-  test('a book the app started with is not a file to open (#1318)', () {
+  test('a book the app started with is not a text file to open (#281)', () {
     final requests = LaunchRequests(file: '/a/Dune.EPUB');
     expect(requests.consumeFile(), isNull);
     expect(requests.consumeBook(), '/a/Dune.EPUB');
     expect(requests.consumeBook(), isNull);
   });
 
-  test('a later launch’s book goes to the conversion, its note to the '
-      'files (#1318)', () async {
+  test('a later launch’s book is one to read, its note a file to open '
+      '(#281)', () async {
     final later = Stream.fromIterable(const [
       LaunchArgs(openPath: '/b/Dune.epub'),
       LaunchArgs(openPath: '/b/notes.md'),

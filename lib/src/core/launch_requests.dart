@@ -6,8 +6,11 @@
 /// shell, or, with no library, the screen that opens one. Folders the
 /// same. The quick actions a later launch carries go the way the launch
 /// flags always went, through the shortcut service. A book (`.epub`) a
-/// launch carries is not a file to open: it is offered for conversion into
-/// notes (#1318), as a dropped one is.
+/// launch carries is not a text file to open: it is read (#281), in the
+/// library's own pane when it is inside the open library, else on a screen
+/// of its own over whatever shows, and there it can be converted into notes
+/// (#1318). A dropped one is offered for conversion while a library is open,
+/// and read on its own with none.
 library;
 
 import 'dart:async';
@@ -16,17 +19,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/core/launch_args.dart';
 import 'package:path/path.dart' as p;
 
-/// Whether [path] names a book, which a launch offers for conversion
-/// rather than opens.
-bool isLaunchedBook(String path) => p.extension(path).toLowerCase() == '.epub';
+/// Whether [path] names a book, which a launch reads rather than opens as
+/// a text file.
+bool isEpubFile(String path) => p.extension(path).toLowerCase() == '.epub';
 
 /// The requests that reach the app.
 final class LaunchRequests {
   /// Requests for an app that started with `file` (null for none) and is
   /// handed [later] launches afterwards.
   new({String? file, Stream<LaunchArgs> later = const Stream.empty()})
-    : _file = file != null && isLaunchedBook(file) ? null : file,
-      _book = file != null && isLaunchedBook(file) ? file : null,
+    : _file = file != null && isEpubFile(file) ? null : file,
+      _book = file != null && isEpubFile(file) ? file : null,
       _later = later.asBroadcastStream() {
     _laterFiles = _later.listen((launch) {
       if (launch.openPath case final path?) openFile(path);
@@ -50,7 +53,7 @@ final class LaunchRequests {
   }
 
   /// The book the app was started with, once; then null. Asked for apart
-  /// from [consumeFile]: a book is converted, not opened (#1318).
+  /// from [consumeFile]: a book is read, not opened as a text file (#281).
   String? consumeBook() {
     final book = _book;
     _book = null;
@@ -61,8 +64,8 @@ final class LaunchRequests {
   /// dropped on the window.
   Stream<String> get files => _files.stream;
 
-  /// Books to offer for conversion into notes: the ones later launches
-  /// asked for (#1318). A dropped book comes as a [folders] entry.
+  /// Books to read: the ones later launches asked for (#281). A dropped
+  /// book comes as a [folders] entry.
   Stream<String> get books => _books.stream;
 
   /// Folders dropped on the window (#75).
@@ -77,9 +80,8 @@ final class LaunchRequests {
   Stream<void> get arrivals => _later.map((_) {});
 
   /// Asks for the file at [path] (absolute) to be opened: a book, to be
-  /// offered for conversion instead (#1318).
-  void openFile(String path) =>
-      (isLaunchedBook(path) ? _books : _files).add(path);
+  /// read instead (#281).
+  void openFile(String path) => (isEpubFile(path) ? _books : _files).add(path);
 
   /// Asks for the folder at [path] (absolute) to be opened.
   void openFolder(String path) => _folders.add(path);
