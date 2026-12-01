@@ -1995,6 +1995,10 @@ final class SerbianStrings extends Strings {
   @override
   String get convertInto => 'У';
   @override
+  String get convertTarget => 'Претвори у';
+  @override
+  String get convertTargetNote => 'Markdown белешка';
+  @override
   String get convertStart => 'Претвори';
   @override
   String convertProgress(int done, int total) => 'Уписивање $done од $total';
@@ -2078,6 +2082,21 @@ final class SerbianStrings extends Strings {
   String get formatNoteDone => 'Белешка је сложена.';
   @override
   String get exportTitle => 'Извези';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Ван апликације';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Чува се где изаберете, системским дијалогом';
+  @override
+  String get exportDestinationLibrary => 'У библиотеку';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Записује се у фасциклу ове библиотеке';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Извези „$name“ као $format';
 
   // Settings: export (#1285).
   @override

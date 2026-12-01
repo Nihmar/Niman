@@ -1062,6 +1062,8 @@ abstract base class Strings {
   String get convertOneNote;
   String get convertOneNoteDetail;
   String get convertInto;
+  String get convertTarget;
+  String get convertTargetNote;
   String get convertStart;
   String convertProgress(int done, int total);
   String convertDone(String made, int notes, int pictures);
@@ -1100,6 +1102,13 @@ abstract base class Strings {
   String get formatNoteDone;
   String get formatNoteAlreadyTidy;
   String get exportTitle;
+
+  // Where an export goes: outside the app or into the library.
+  String get exportDestinationOutside;
+  String get exportDestinationOutsideDetail;
+  String get exportDestinationLibrary;
+  String get exportDestinationLibraryDetail;
+  String exportDestinationWhat(String format, String name);
 
   // Settings: export (#1285).
   String get settingsSectionExport;

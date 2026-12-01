@@ -2014,6 +2014,10 @@ final class PolishStrings extends Strings {
   @override
   String get convertInto => 'Do';
   @override
+  String get convertTarget => 'Zamień na';
+  @override
+  String get convertTargetNote => 'Notatka Markdown';
+  @override
   String get convertStart => 'Konwertuj';
   @override
   String convertProgress(int done, int total) => 'Zapisywanie $done z $total';
@@ -2099,6 +2103,21 @@ final class PolishStrings extends Strings {
   String get formatNoteDone => 'Notatka została uporządkowana.';
   @override
   String get exportTitle => 'Eksportuj';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Poza aplikacją';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Zapisane tam, gdzie wskażesz, w oknie systemowym';
+  @override
+  String get exportDestinationLibrary => 'Do biblioteki';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Zapisane w folderze tej biblioteki';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Eksportuj „$name” jako $format';
 
   // Settings: export (#1285).
   @override

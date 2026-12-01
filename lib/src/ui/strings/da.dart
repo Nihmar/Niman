@@ -1984,6 +1984,10 @@ final class DanishStrings extends Strings {
   @override
   String get convertInto => 'Til';
   @override
+  String get convertTarget => 'Konvertér til';
+  @override
+  String get convertTargetNote => 'Markdown-note';
+  @override
   String get convertStart => 'Konvertér';
   @override
   String convertProgress(int done, int total) => 'Skriver $done af $total';
@@ -2067,6 +2071,21 @@ final class DanishStrings extends Strings {
   String get formatNoteDone => 'Noten blev ryddet op.';
   @override
   String get exportTitle => 'Eksportér';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Uden for appen';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Gemmes, hvor du vælger, med systemets dialog';
+  @override
+  String get exportDestinationLibrary => 'I biblioteket';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Skrives i en mappe i dette bibliotek';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Eksportér “$name” som $format';
 
   // Settings: export (#1285).
   @override

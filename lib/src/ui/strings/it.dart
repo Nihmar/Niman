@@ -2017,6 +2017,10 @@ final class ItalianStrings extends Strings {
   @override
   String get convertInto => 'In';
   @override
+  String get convertTarget => 'Converti in';
+  @override
+  String get convertTargetNote => 'Nota Markdown';
+  @override
   String get convertStart => 'Converti';
   @override
   String convertProgress(int done, int total) => 'Scrittura $done di $total';
@@ -2103,6 +2107,21 @@ final class ItalianStrings extends Strings {
   String get formatNoteDone => 'Nota sistemata.';
   @override
   String get exportTitle => 'Esporta';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Fuori dall’app';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Salvato dove scegli, con la finestra di sistema';
+  @override
+  String get exportDestinationLibrary => 'Nella libreria';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Scritto in una cartella di questa libreria';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Esporta “$name” come $format';
 
   // Settings: export (#1285).
   @override

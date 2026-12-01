@@ -1991,6 +1991,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get convertInto => 'Í';
   @override
+  String get convertTarget => 'Umbreyta í';
+  @override
+  String get convertTargetNote => 'Markdown-minnisblað';
+  @override
   String get convertStart => 'Umbreyta';
   @override
   String convertProgress(int done, int total) => 'Skrifa $done af $total';
@@ -2073,6 +2077,21 @@ final class IcelandicStrings extends Strings {
   String get formatNoteDone => 'Tekið var til í glósunni.';
   @override
   String get exportTitle => 'Flytja út';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Utan forritsins';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Vistað þar sem þú velur, með glugga kerfisins';
+  @override
+  String get exportDestinationLibrary => 'Í bókasafnið';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Skrifað í möppu í þessu bókasafni';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Flytja „$name“ út sem $format';
 
   // Settings: export (#1285).
   @override

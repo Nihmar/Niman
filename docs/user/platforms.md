@@ -10,6 +10,11 @@ Export is one feature on every platform: Markdown, HTML, PDF and EPUB
 are in both choosers, note and folder alike. EPUB is platform-neutral
 Dart — no engine, no WebView — so a book is built the same way
 everywhere; PDF goes through each platform's own printer (below).
+Where the file goes is the same on all of them too: **into the library**
+is plain files written into a folder of it (see
+[export](export.md#where-it-goes)), and **outside the app** is the
+system's own dialog or picker, which the sections below describe per
+platform.
 
 Dictionaries (**Settings → Dictionaries**, [settings](settings.md#dictionaries))
 are the same on every platform: one dictionary per language, downloaded

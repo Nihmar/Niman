@@ -1995,6 +1995,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get convertInto => 'До';
   @override
+  String get convertTarget => 'Перетворити на';
+  @override
+  String get convertTargetNote => 'Нотатка Markdown';
+  @override
   String get convertStart => 'Перетворити';
   @override
   String convertProgress(int done, int total) => 'Запис $done з $total';
@@ -2078,6 +2082,21 @@ final class UkrainianStrings extends Strings {
   String get formatNoteDone => 'Нотатку впорядковано.';
   @override
   String get exportTitle => 'Експортувати';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Поза застосунком';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Зберігається туди, куди ви виберете, системним діалогом';
+  @override
+  String get exportDestinationLibrary => 'До бібліотеки';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Записується в папку цієї бібліотеки';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Експортувати «$name» як $format';
 
   // Settings: export (#1285).
   @override

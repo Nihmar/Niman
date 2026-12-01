@@ -2001,6 +2001,10 @@ final class SwedishStrings extends Strings {
   @override
   String get convertInto => 'Till';
   @override
+  String get convertTarget => 'Konvertera till';
+  @override
+  String get convertTargetNote => 'Markdown-anteckning';
+  @override
   String get convertStart => 'Konvertera';
   @override
   String convertProgress(int done, int total) => 'Skriver $done av $total';
@@ -2086,6 +2090,21 @@ final class SwedishStrings extends Strings {
   String get formatNoteDone => 'Anteckningen städades.';
   @override
   String get exportTitle => 'Exportera';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Utanför appen';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Sparas där du väljer, med systemets dialogruta';
+  @override
+  String get exportDestinationLibrary => 'In i biblioteket';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Skrivs till en mapp i det här biblioteket';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Exportera ”$name” som $format';
 
   // Settings: export (#1285).
   @override

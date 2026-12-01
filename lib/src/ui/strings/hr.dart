@@ -1987,6 +1987,10 @@ final class CroatianStrings extends Strings {
   @override
   String get convertInto => 'U';
   @override
+  String get convertTarget => 'Pretvori u';
+  @override
+  String get convertTargetNote => 'Markdown napomena';
+  @override
   String get convertStart => 'Pretvori';
   @override
   String convertProgress(int done, int total) => 'Zapisivanje $done od $total';
@@ -2071,6 +2075,21 @@ final class CroatianStrings extends Strings {
   String get formatNoteDone => 'Bilješka je posložena.';
   @override
   String get exportTitle => 'Izvezi';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Izvan aplikacije';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Sprema se gdje odaberete, sustavskim dijalogom';
+  @override
+  String get exportDestinationLibrary => 'U biblioteku';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Zapisuje se u mapu ove biblioteke';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Izvezi „$name“ kao $format';
 
   // Settings: export (#1285).
   @override

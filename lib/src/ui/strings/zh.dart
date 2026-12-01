@@ -1828,6 +1828,10 @@ final class ChineseStrings extends Strings {
   @override
   String get convertInto => '保存到';
   @override
+  String get convertTarget => '转换为';
+  @override
+  String get convertTargetNote => 'Markdown 笔记';
+  @override
   String get convertStart => '转换';
   @override
   String convertProgress(int done, int total) => '正在写入 $done / $total';
@@ -1902,6 +1906,19 @@ final class ChineseStrings extends Strings {
   String get formatNoteDone => '已整理该笔记。';
   @override
   String get exportTitle => '导出';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => '应用之外';
+  @override
+  String get exportDestinationOutsideDetail => '保存到您选择的位置，使用系统对话框';
+  @override
+  String get exportDestinationLibrary => '到文库中';
+  @override
+  String get exportDestinationLibraryDetail => '写入此文库的某个文件夹';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      '将“$name”导出为 $format';
 
   // Settings: export (#1285).
   @override

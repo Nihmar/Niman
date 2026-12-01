@@ -1988,6 +1988,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get convertInto => 'V';
   @override
+  String get convertTarget => 'Pretvori v';
+  @override
+  String get convertTargetNote => 'Markdown opomba';
+  @override
   String get convertStart => 'Pretvori';
   @override
   String convertProgress(int done, int total) => 'Zapisovanje $done od $total';
@@ -2072,6 +2076,20 @@ final class SlovenianStrings extends Strings {
   String get formatNoteDone => 'Zapisek je bil pospravljen.';
   @override
   String get exportTitle => 'Izvozi';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Zunaj aplikacije';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Shranjeno, kamor izberete, s sistemskim pogovornim oknom';
+  @override
+  String get exportDestinationLibrary => 'V knjižnico';
+  @override
+  String get exportDestinationLibraryDetail => 'Zapisano v mapo te knjižnice';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Izvozi »$name« kot $format';
 
   // Settings: export (#1285).
   @override

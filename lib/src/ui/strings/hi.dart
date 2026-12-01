@@ -1961,6 +1961,10 @@ final class HindiStrings extends Strings {
   @override
   String get convertInto => 'यहाँ';
   @override
+  String get convertTarget => 'इसमें बदलें';
+  @override
+  String get convertTargetNote => 'Markdown नोट';
+  @override
   String get convertStart => 'बदलें';
   @override
   String convertProgress(int done, int total) =>
@@ -2045,6 +2049,21 @@ final class HindiStrings extends Strings {
   String get formatNoteDone => 'नोट व्यवस्थित कर दिया गया।';
   @override
   String get exportTitle => 'निर्यात';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'ऐप के बाहर';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'आपकी चुनी हुई जगह पर, सिस्टम के डायलॉग से सहेजा जाता है';
+  @override
+  String get exportDestinationLibrary => 'लाइब्रेरी में';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'इस लाइब्रेरी के किसी फ़ोल्डर में लिखा जाता है';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      '“$name” को $format के रूप में निर्यात करें';
 
   // Settings: export (#1285).
   @override

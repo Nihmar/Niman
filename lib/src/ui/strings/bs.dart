@@ -1996,6 +1996,10 @@ final class BosnianStrings extends Strings {
   @override
   String get convertInto => 'U';
   @override
+  String get convertTarget => 'Pretvori u';
+  @override
+  String get convertTargetNote => 'Markdown bilješka';
+  @override
   String get convertStart => 'Pretvori';
   @override
   String convertProgress(int done, int total) => 'Upisivanje $done od $total';
@@ -2080,6 +2084,21 @@ final class BosnianStrings extends Strings {
   String get formatNoteDone => 'Bilješka je posložena.';
   @override
   String get exportTitle => 'Izvoz';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Izvan aplikacije';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Sprema se gdje odaberete, sistemskim dijalogom';
+  @override
+  String get exportDestinationLibrary => 'U biblioteku';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Upisuje se u mapu ove biblioteke';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Izvoz „$name“ kao $format';
 
   // Settings: export (#1285).
   @override

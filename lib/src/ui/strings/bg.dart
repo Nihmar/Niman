@@ -2008,6 +2008,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get convertInto => 'В';
   @override
+  String get convertTarget => 'Преобразуване в';
+  @override
+  String get convertTargetNote => 'Бележка в Markdown';
+  @override
   String get convertStart => 'Преобразуване';
   @override
   String convertProgress(int done, int total) => 'Записване $done от $total';
@@ -2095,6 +2099,21 @@ final class BulgarianStrings extends Strings {
   String get formatNoteDone => 'Бележката беше подредена.';
   @override
   String get exportTitle => 'Изнасяне';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Извън приложението';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Записва се там, където изберете, със системния диалог';
+  @override
+  String get exportDestinationLibrary => 'В библиотеката';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Записва се в папка на тази библиотека';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Изнасяне на „$name“ като $format';
 
   // Settings: export (#1285).
   @override

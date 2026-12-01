@@ -2024,6 +2024,10 @@ final class SpanishStrings extends Strings {
   @override
   String get convertInto => 'En';
   @override
+  String get convertTarget => 'Convertir en';
+  @override
+  String get convertTargetNote => 'Nota Markdown';
+  @override
   String get convertStart => 'Convertir';
   @override
   String convertProgress(int done, int total) => 'Escribiendo $done de $total';
@@ -2110,6 +2114,21 @@ final class SpanishStrings extends Strings {
   String get formatNoteDone => 'La nota se ha ordenado.';
   @override
   String get exportTitle => 'Exportar';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Fuera de la app';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Se guarda donde elijas, con el diálogo del sistema';
+  @override
+  String get exportDestinationLibrary => 'En la biblioteca';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Se escribe en una carpeta de esta biblioteca';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Exportar «$name» como $format';
 
   // Settings: export (#1285).
   @override

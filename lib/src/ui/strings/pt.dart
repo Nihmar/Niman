@@ -2003,6 +2003,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get convertInto => 'Para';
   @override
+  String get convertTarget => 'Converter em';
+  @override
+  String get convertTargetNote => 'Nota Markdown';
+  @override
   String get convertStart => 'Converter';
   @override
   String convertProgress(int done, int total) => 'A escrever $done de $total';
@@ -2089,6 +2093,21 @@ final class PortugueseStrings extends Strings {
   String get formatNoteDone => 'A nota foi arrumada.';
   @override
   String get exportTitle => 'Exportar';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Fora do app';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Salvo onde você escolher, com a janela do sistema';
+  @override
+  String get exportDestinationLibrary => 'Na biblioteca';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Gravado numa pasta desta biblioteca';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Exportar “$name” como $format';
 
   // Settings: export (#1285).
   @override

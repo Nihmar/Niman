@@ -2007,6 +2007,10 @@ final class BasqueStrings extends Strings {
   @override
   String get convertInto => 'Hona';
   @override
+  String get convertTarget => 'Bihurtu hau bezala';
+  @override
+  String get convertTargetNote => 'Markdown oharra';
+  @override
   String get convertStart => 'Bihurtu';
   @override
   String convertProgress(int done, int total) => 'Idazten: $done / $total';
@@ -2091,6 +2095,22 @@ final class BasqueStrings extends Strings {
   String get formatNoteDone => 'Oharra txukundu da.';
   @override
   String get exportTitle => 'Esportatu';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Aplikaziotik kanpora';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Zuk aukeratutako lekuan gordetzen da, sistemaren '
+      'elkarrizketa-koadroarekin';
+  @override
+  String get exportDestinationLibrary => 'Bibliotekara';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Biblioteka honen karpeta batean idazten da';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      '“$name” $format gisa esportatu';
 
   // Settings: export (#1285).
   @override

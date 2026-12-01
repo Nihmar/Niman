@@ -1873,6 +1873,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get convertInto => '保存先';
   @override
+  String get convertTarget => '変換先';
+  @override
+  String get convertTargetNote => 'Markdownノート';
+  @override
   String get convertStart => '変換';
   @override
   String convertProgress(int done, int total) => '$total 件中 $done 件を書き込み中';
@@ -1947,6 +1951,19 @@ final class JapaneseStrings extends Strings {
   String get formatNoteDone => 'ノートを整えました。';
   @override
   String get exportTitle => 'エクスポート';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'アプリの外';
+  @override
+  String get exportDestinationOutsideDetail => '選んだ場所に、システムのダイアログで保存します';
+  @override
+  String get exportDestinationLibrary => 'ライブラリ内';
+  @override
+  String get exportDestinationLibraryDetail => 'このライブラリのフォルダに書き込みます';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      '「$name」を$formatとしてエクスポート';
 
   // Settings: export (#1285).
   @override

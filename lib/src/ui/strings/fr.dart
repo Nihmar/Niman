@@ -2047,6 +2047,10 @@ final class FrenchStrings extends Strings {
   @override
   String get convertInto => 'Dans';
   @override
+  String get convertTarget => 'Convertir en';
+  @override
+  String get convertTargetNote => 'Note Markdown';
+  @override
   String get convertStart => 'Convertir';
   @override
   String convertProgress(int done, int total) => 'Écriture $done sur $total';
@@ -2135,6 +2139,21 @@ final class FrenchStrings extends Strings {
   String get formatNoteDone => 'La note a été rangée.';
   @override
   String get exportTitle => 'Exporter';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Hors de l’application';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Enregistré où vous voulez, avec la boîte de dialogue du système';
+  @override
+  String get exportDestinationLibrary => 'Dans la bibliothèque';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Écrit dans un dossier de cette bibliothèque';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Exporter « $name » en $format';
 
   // Settings: export (#1285).
   @override

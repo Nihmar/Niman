@@ -1972,6 +1972,10 @@ final class EstonianStrings extends Strings {
   @override
   String get convertInto => 'Kausta';
   @override
+  String get convertTarget => 'Teisenda';
+  @override
+  String get convertTargetNote => 'Markdown-märge';
+  @override
   String get convertStart => 'Teisenda';
   @override
   String convertProgress(int done, int total) => 'Kirjutamine $done/$total';
@@ -2054,6 +2058,20 @@ final class EstonianStrings extends Strings {
   String get formatNoteDone => 'Märge korrastati.';
   @override
   String get exportTitle => 'Ekspordi';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Rakendusest väljapoole';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Salvestatakse sinu valitud kohta süsteemi dialoogiga';
+  @override
+  String get exportDestinationLibrary => 'Kogusse';
+  @override
+  String get exportDestinationLibraryDetail => 'Kirjutatakse selle kogu kausta';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Ekspordi „$name“ vormingus $format';
 
   // Settings: export (#1285).
   @override

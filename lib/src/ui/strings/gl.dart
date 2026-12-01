@@ -2006,6 +2006,10 @@ final class GalicianStrings extends Strings {
   @override
   String get convertInto => 'En';
   @override
+  String get convertTarget => 'Converter en';
+  @override
+  String get convertTargetNote => 'Nota Markdown';
+  @override
   String get convertStart => 'Converter';
   @override
   String convertProgress(int done, int total) => 'Escribindo $done de $total';
@@ -2093,6 +2097,21 @@ final class GalicianStrings extends Strings {
   String get formatNoteDone => 'A nota arranxouse.';
   @override
   String get exportTitle => 'Exportar';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Fóra da aplicación';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Gárdase onde escollas, co diálogo do sistema';
+  @override
+  String get exportDestinationLibrary => 'Na biblioteca';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Escríbese nun cartafol desta biblioteca';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Exportar «$name» como $format';
 
   // Settings: export (#1285).
   @override

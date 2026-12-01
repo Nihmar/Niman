@@ -1991,6 +1991,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get convertInto => 'У';
   @override
+  String get convertTarget => 'Пераўтварыць у';
+  @override
+  String get convertTargetNote => 'Заўвага Markdown';
+  @override
   String get convertStart => 'Пераўтварыць';
   @override
   String convertProgress(int done, int total) => 'Запіс $done з $total';
@@ -2077,6 +2081,21 @@ final class BelarusianStrings extends Strings {
   String get formatNoteDone => 'Нататка ўпарадкавана.';
   @override
   String get exportTitle => 'Экспарт';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Па-за праграмай';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Захаваць туды, дзе вы выберыце, праз сістэмнае акно';
+  @override
+  String get exportDestinationLibrary => 'У бібліятэку';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Запісаць у тэчку гэтай бібліятэкі';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Экспарт «$name» як $format';
 
   // Settings: export (#1285).
   @override

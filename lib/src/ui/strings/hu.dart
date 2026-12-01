@@ -2007,6 +2007,10 @@ final class HungarianStrings extends Strings {
   @override
   String get convertInto => 'Ide';
   @override
+  String get convertTarget => 'Átalakítás ebbe';
+  @override
+  String get convertTargetNote => 'Markdown jegyzet';
+  @override
   String get convertStart => 'Átalakítás';
   @override
   String convertProgress(int done, int total) => 'Írás: $done / $total';
@@ -2091,6 +2095,20 @@ final class HungarianStrings extends Strings {
   String get formatNoteDone => 'A jegyzet rendbe lett téve.';
   @override
   String get exportTitle => 'Exportálás';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Az alkalmazáson kívül';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'A rendszer párbeszédablakában választott helyre kerül';
+  @override
+  String get exportDestinationLibrary => 'A könyvtárba';
+  @override
+  String get exportDestinationLibraryDetail => 'A könyvtár egy mappájába kerül';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      '„$name” exportálása $format formátumban';
 
   // Settings: export (#1285).
   @override

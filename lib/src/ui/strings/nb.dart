@@ -1982,6 +1982,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get convertInto => 'Til';
   @override
+  String get convertTarget => 'Konverter til';
+  @override
+  String get convertTargetNote => 'Markdown-notat';
+  @override
   String get convertStart => 'Konverter';
   @override
   String convertProgress(int done, int total) => 'Skriver $done av $total';
@@ -2064,6 +2068,21 @@ final class NorwegianStrings extends Strings {
   String get formatNoteDone => 'Notatet ble ryddet.';
   @override
   String get exportTitle => 'Eksporter';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Utenfor appen';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Lagres der du velger, med systemets dialog';
+  @override
+  String get exportDestinationLibrary => 'Inn i biblioteket';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Skrives til en mappe i dette biblioteket';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Eksporter «$name» som $format';
 
   // Settings: export (#1285).
   @override

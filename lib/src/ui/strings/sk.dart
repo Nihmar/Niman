@@ -1991,6 +1991,10 @@ final class SlovakStrings extends Strings {
   @override
   String get convertInto => 'Do';
   @override
+  String get convertTarget => 'Previesť na';
+  @override
+  String get convertTargetNote => 'Poznámka Markdown';
+  @override
   String get convertStart => 'Previesť';
   @override
   String convertProgress(int done, int total) => 'Zapisuje sa $done z $total';
@@ -2075,6 +2079,21 @@ final class SlovakStrings extends Strings {
   String get formatNoteDone => 'Poznámka bola upratená.';
   @override
   String get exportTitle => 'Exportovať';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Mimo aplikácie';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Uloží sa, kam zvolíte, systémovým dialógom';
+  @override
+  String get exportDestinationLibrary => 'Do knižnice';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Zapíše sa do priečinka tejto knižnice';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Exportovať „$name“ ako $format';
 
   // Settings: export (#1285).
   @override

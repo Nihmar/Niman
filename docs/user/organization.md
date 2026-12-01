@@ -947,10 +947,12 @@ the **Convert** choice of a [drop on the window](#dropping-files-on-the-window)
 does, and what sharing a page to Niman, or opening it with Niman, does
 on Android.
 
-The dialog names the file and asks one thing: **Into** which folder — the
-one the page is in, when it is in the library, otherwise the top of the
-library; any other can be picked — and, for a page that is a
-[book](#a-page-that-is-a-book), how to cut it. The note is named after
+The dialog names the file and asks what it becomes — **Markdown note** (the
+default), **EPUB** or **PDF**, see
+[A web page as an EPUB or a PDF](#a-web-page-as-an-epub-or-a-pdf) — and, for
+a note, **Into** which folder — the one the page is in, when it is in the
+library, otherwise the top of the library; any other can be picked — and,
+for a page that is a [book](#a-page-that-is-a-book), how to cut it. The note is named after
 the page's title — the article's own, without the site's name a `<title>`
 often adds; with no article, the `<title>`, else the page's `og:title`,
 else its first heading, else the file's name — and numbered like any new
@@ -996,6 +998,29 @@ was; a shared page's copy is deleted.
 
 The limits on pictures are the web capture's: at most 60 downloaded for a
 page, each under 15 MB; the ones past it keep their web address.
+
+### A web page as an EPUB or a PDF
+
+Choose **EPUB** or **PDF** in the dialog and the page becomes that file
+instead of a note — no note is left in the library. The page is converted as
+above, into a scratch folder outside the library, and the note it made is
+exported as a note's own [EPUB or PDF](export.md#a-note) is: the same page,
+the same paper (**Settings → Export**), the same browser engine for the PDF —
+and, on a desktop with none, the same warning that the pages would be a
+picture — and the same working dialog with its stop. The scratch folder is
+removed when the export ends, whether it was written, stopped or failed.
+
+- **Where it goes** is asked in the same dialog, as for any
+  [export](export.md#where-it-goes): **Outside the app** (the default), with
+  the system's save dialog, or **Into the library**, in a folder you pick —
+  the page's own folder, or the top of the library, to start with — under
+  the first free name (`Dune review.epub`, then `Dune review_1.epub`).
+- **A page that is a book** is not cut into notes for a file: it is one
+  note, and the EPUB takes its chapters from the note's headings, as for
+  [a note](export.md#a-note). The choice of how to cut it is not asked.
+- **Several pages** dropped at once are each converted and delivered in turn:
+  outside the app that is one save dialog a page. A stop of one stops the
+  ones after it.
 
 ### A page that is a book
 

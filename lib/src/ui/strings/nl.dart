@@ -2014,6 +2014,10 @@ final class DutchStrings extends Strings {
   @override
   String get convertInto => 'Naar';
   @override
+  String get convertTarget => 'Omzetten naar';
+  @override
+  String get convertTargetNote => 'Markdown-notitie';
+  @override
   String get convertStart => 'Omzetten';
   @override
   String convertProgress(int done, int total) => 'Schrijven $done van $total';
@@ -2101,6 +2105,21 @@ final class DutchStrings extends Strings {
   String get formatNoteDone => 'De notitie is opgeruimd.';
   @override
   String get exportTitle => 'Exporteren';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Buiten de app';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Opgeslagen waar je kiest, met het systeemvenster';
+  @override
+  String get exportDestinationLibrary => 'In de bibliotheek';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Weggeschreven in een map van deze bibliotheek';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      '“$name” exporteren als $format';
 
   // Settings: export (#1285).
   @override

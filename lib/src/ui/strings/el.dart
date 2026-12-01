@@ -2058,6 +2058,10 @@ final class GreekStrings extends Strings {
   @override
   String get convertInto => 'Σε';
   @override
+  String get convertTarget => 'Μετατροπή σε';
+  @override
+  String get convertTargetNote => 'Σημείωση Markdown';
+  @override
   String get convertStart => 'Μετατροπή';
   @override
   String convertProgress(int done, int total) => 'Εγγραφή $done από $total';
@@ -2148,6 +2152,21 @@ final class GreekStrings extends Strings {
   String get formatNoteDone => 'Η σημείωση τακτοποιήθηκε.';
   @override
   String get exportTitle => 'Εξαγωγή';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Εκτός της εφαρμογής';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Αποθηκεύεται όπου επιλέξετε, με το παράθυρο του συστήματος';
+  @override
+  String get exportDestinationLibrary => 'Στη βιβλιοθήκη';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Γράφεται σε έναν φάκελο αυτής της βιβλιοθήκης';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Εξαγωγή του «$name» ως $format';
 
   // Settings: export (#1285).
   @override

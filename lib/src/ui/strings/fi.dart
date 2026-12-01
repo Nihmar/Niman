@@ -2011,6 +2011,10 @@ final class FinnishStrings extends Strings {
   @override
   String get convertInto => 'Kohteeseen';
   @override
+  String get convertTarget => 'Muunna muotoon';
+  @override
+  String get convertTargetNote => 'Markdown-muistiinpano';
+  @override
   String get convertStart => 'Muunna';
   @override
   String convertProgress(int done, int total) => 'Kirjoitetaan $done/$total';
@@ -2095,6 +2099,21 @@ final class FinnishStrings extends Strings {
   String get formatNoteDone => 'Muistiinpano siivottiin.';
   @override
   String get exportTitle => 'Vie';
+
+  // Where an export goes: outside the app or into the library.
+  @override
+  String get exportDestinationOutside => 'Sovelluksen ulkopuolelle';
+  @override
+  String get exportDestinationOutsideDetail =>
+      'Tallennetaan valitsemaasi paikkaan järjestelmän ikkunalla';
+  @override
+  String get exportDestinationLibrary => 'Kirjastoon';
+  @override
+  String get exportDestinationLibraryDetail =>
+      'Kirjoitetaan tämän kirjaston kansioon';
+  @override
+  String exportDestinationWhat(String format, String name) =>
+      'Vie ”$name” muodossa $format';
 
   // Settings: export (#1285).
   @override
