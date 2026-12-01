@@ -141,13 +141,20 @@ final class SourceViewLayers {
     return Stack(
       fit: StackFit.expand,
       children: <Widget>[
-        view,
+        NotificationListener<ScrollMetricsNotification>(
+          onNotification: (_) {
+            layout.extentChanged.value++;
+            return false;
+          },
+          child: view,
+        ),
         Positioned.fill(
           child: IgnorePointer(
             child: CustomPaint(
               painter: RulerPainter(
                 ruler: editor.ruler,
                 track: layout.scrollbarTrack,
+                extent: layout.scrollExtent,
                 colors: (
                   heading: editor.look.theme.markerDim,
                   spelling: colors.error,
@@ -158,6 +165,7 @@ final class SourceViewLayers {
                 repaint: Listenable.merge(<Listenable?>[
                   editor,
                   layout.caret.spot,
+                  layout.extentChanged,
                   editor.rulerScans,
                   editor.services.findMatches,
                 ]),

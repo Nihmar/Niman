@@ -51,6 +51,10 @@ final class SourceEditorLayout {
   /// The scroll view's key: the box a global point is measured against.
   final GlobalKey scrollKey = GlobalKey();
 
+  /// Counts the times the scroll view's extent or viewport changed, which
+  /// moves where the overview ruler's marks stand (#1402).
+  final ValueNotifier<int> extentChanged = ValueNotifier<int>(0);
+
   /// Takes the caller's scroll position, when it changed.
   void useController(ScrollController? controller) {
     if (_ownsScroll ? controller == null : identical(controller, scroll)) {
@@ -272,6 +276,7 @@ final class SourceEditorLayout {
   void dispose() {
     _typewriter.dispose();
     semanticsTick.dispose();
+    extentChanged.dispose();
     caret.dispose();
     footnoteMath.dispose();
     if (_ownsScroll) scroll.dispose();
@@ -355,6 +360,12 @@ final class SourceEditorLayout {
     scrollView: scrollKey.currentContext?.findRenderObject(),
     metrics: scroll.hasClients ? scroll.position : null,
   );
+
+  /// How tall the note is on the scrollbar's scale: what the thumb is a
+  /// fraction of, the scroll extent and one viewport.
+  double scrollExtent() => scroll.hasClients
+      ? scroll.position.maxScrollExtent + scroll.position.viewportDimension
+      : 1;
 
   /// Scrolls so [line] is at the top, as far as the map knows.
   void jumpToLine(int line) {

@@ -469,17 +469,23 @@ errors** on the right — and the line the **caret** is on across all three. A
 click on the track scrolls as it always did; the marks take no click of their
 own.
 
-A mark stands where its line is among the lines the note shows, so a section
-folded away takes no room on the ruler and marks its heading's place; the
-scrollbar's thumb is positioned by height rather than by line, so in a note
-with tall headings or long wrapped paragraphs a mark sits a little off the
-thumb's own place for its line. The ruler is drawn again only when something
-it marks changes, and what it draws is the track's height in pixel rows,
-however many matches, errors or lines the note has, so it costs a huge note
-nothing. The headings and the spelling are read a moment after you stop typing,
-not on every keystroke: the headings of a note of up to 100 000 lines, the
-spelling of one of up to 20 000, and for the first 200 misspelled words, the
-most the spelling review lists.
+A mark stands where scrolling to its line would put the scrollbar's thumb: the
+line's top over the height of the whole note, the same heights the scroll view
+makes its extent of, so tall headings and long wrapped paragraphs are placed
+as they are drawn. A section folded away takes no room on the ruler and marks
+its heading's place. The ruler is drawn again only when something it marks
+changes, and what it draws is the track's height in pixel rows, however many
+matches, errors or lines the note has, so it costs a huge note nothing.
+
+The headings and the spelling are read a moment after you stop typing, not on
+every keystroke, and with no limit on the note's size or the number of marks.
+The headings come from the outline the editor already holds. The spelling is
+read by a pass over every line of the note, in the background, a few hundred
+lines between two frames, and begun again from the top after the next edit; the
+marks of the last complete pass stay until the new one is through. It keeps the
+lines it flags in a fixed-size map, so a note full of errors costs no more than
+one with a single error. On a very long note the pass takes a while, so the
+spelling marks arrive after the headings and the matches.
 
 There is no ruler on a phone or a tablet, which have no scrollbar to carry
 it, and none while the note fits the pane.

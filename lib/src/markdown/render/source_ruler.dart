@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/edit/source_matches.dart';
+import 'package:niman/src/markdown/render/block_height_map.dart';
+import 'package:niman/src/markdown/render/line_buckets.dart';
 import 'package:niman/src/markdown/render/ruler_pixels.dart';
 import 'package:niman/src/markdown/render/source_folds.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
@@ -20,6 +22,7 @@ final class SourceRuler {
     required this._headings,
     required this._matches,
     required this._spelling,
+    required this._heights,
   });
 
   /// The note.
@@ -37,11 +40,16 @@ final class SourceRuler {
   /// The find bar's matches, or null.
   final SourceMatches? Function() _matches;
 
-  /// The lines the spelling flags a word on, ascending.
-  final List<int> Function() _spelling;
+  /// The lines the spelling flags a word on, or null before they are read.
+  final LineBuckets? Function() _spelling;
 
-  /// The marks on each of [height] pixel rows of the track.
-  Uint8List pixels(int height) {
+  /// The heights the rows are placed with: what the scroll view's extent is
+  /// made of.
+  final BlockHeightMap Function() _heights;
+
+  /// The marks on each of [height] pixel rows of the track, which stands for
+  /// a note [extent] tall: the scroll view's extent and one viewport.
+  Uint8List pixels(int height, double extent) {
     final buffer = _buffer();
     final lines = buffer.lineCount;
     final folds = _folds();
@@ -55,14 +63,29 @@ final class SourceRuler {
           buffer.offsetOfLine(from),
           to >= lines ? buffer.length + 1 : buffer.offsetOfLine(to),
         );
+    final map = _heights();
+    final rows = map.length;
+    // The first row that starts at or below the top of a pixel row, in the
+    // scroll offsets the thumb is a fraction of: a row's offset is where
+    // scrolling to it puts the thumb.
+    int rowAt(int pixel) {
+      if (pixel >= height) return rows;
+      final local = pixel * extent / height;
+      if (local <= 0) return 0;
+      final at = map.indexAt(local);
+      if (at == null) return rows;
+      return map.offsetOf(at) >= local ? at : at + 1;
+    }
+
     return rulerPixels(
       height: height,
-      rows: folds.rowCount(lines),
+      rows: rows,
       lines: lines,
       lineOfRow: folds.lineOf,
+      rowAt: rowAt,
       layers: <RulerKind, RulerLines>{
         RulerKind.heading: (from, to) => anyLineIn(headings, from, to),
-        RulerKind.spelling: (from, to) => anyLineIn(spelling, from, to),
+        RulerKind.spelling: (from, to) => spelling?.any(from, to) ?? false,
         if (matches != null) ...<RulerKind, RulerLines>{
           RulerKind.find: (from, to) => starting(from, to).any,
           RulerKind.currentFind: (from, to) => starting(from, to).current,

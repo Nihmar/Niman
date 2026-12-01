@@ -24,6 +24,7 @@ final class RulerPainter extends CustomPainter {
   const new({
     required this.ruler,
     required this.track,
+    required this.extent,
     required this.colors,
     super.repaint,
   });
@@ -33,6 +34,10 @@ final class RulerPainter extends CustomPainter {
 
   /// The track the marks are laid along, or null.
   final Rect? Function() track;
+
+  /// How tall the note is on the scrollbar's scale: the scroll extent and one
+  /// viewport.
+  final double Function() extent;
 
   /// The marks' colours.
   final RulerColors colors;
@@ -45,7 +50,7 @@ final class RulerPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final area = track();
     if (area == null || area.height < 1) return;
-    final pixels = ruler.pixels(area.height.floor());
+    final pixels = ruler.pixels(area.height.floor(), extent());
     final lane = area.width / 3;
     final paint = Paint();
     void mark(int row, int lane0, int lanes, Color color, [double? height]) {

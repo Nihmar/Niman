@@ -7,8 +7,33 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/markdown/render/ruler_pixels.dart';
 import 'package:niman/src/markdown/render/source_folds.dart';
 
+/// The pixel row each row of a note lands on when its rows are [heights] tall
+/// and the track is [height] pixels for the note's whole [extent], and the
+/// first row at or below each pixel row.
+({List<int> pixelOf, int Function(int) rowAt}) _placed(
+  List<double> heights,
+  int height,
+  double extent,
+) {
+  final pixelOf = <int>[];
+  var top = 0.0;
+  for (final each in heights) {
+    pixelOf.add((top * height / extent).floor().clamp(0, height - 1));
+    top += each;
+  }
+  int rowAt(int pixel) {
+    var row = 0;
+    while (row < pixelOf.length && pixelOf[row] < pixel) {
+      row++;
+    }
+    return row;
+  }
+
+  return (pixelOf: pixelOf, rowAt: rowAt);
+}
+
 void main() {
-  test('a line is marked at its row over the rows, folds taking no room', () {
+  test('a line is marked where its row stands, folds taking no room', () {
     final random = math.Random(1402);
     for (var round = 0; round < 300; round++) {
       final lines = 1 + random.nextInt(400);
@@ -24,19 +49,26 @@ void main() {
       }
       final rows = folds.rowCount(lines);
       final height = 1 + random.nextInt(600);
+      // Rows of every height: a heading, a paragraph of several wrapped rows.
+      final heights = [
+        for (var r = 0; r < rows; r++) 21.0 * (1 + random.nextInt(15)),
+      ];
+      final extent = heights.fold<double>(0, (a, b) => a + b) + 40;
       final marked = <int>{
         for (var i = 0; i < random.nextInt(30); i++) random.nextInt(lines),
       };
       final sorted = marked.toList()..sort();
+      final placed = _placed(heights, height, extent);
       final pixels = rulerPixels(
         height: height,
         rows: rows,
         lines: lines,
         lineOfRow: folds.lineOf,
+        rowAt: (pixel) => pixel >= height ? rows : placed.rowAt(pixel),
         layers: {RulerKind.find: (from, to) => anyLineIn(sorted, from, to)},
       );
       final expected = <int>{
-        for (final line in marked) folds.rowOf(line) * height ~/ rows,
+        for (final line in marked) placed.pixelOf[folds.rowOf(line)],
       };
       expect(pixels.length, height);
       expect(
@@ -56,6 +88,7 @@ void main() {
       rows: 4,
       lines: 4,
       lineOfRow: (row) => row,
+      rowAt: (pixel) => pixel,
       layers: {
         RulerKind.heading: (from, to) => from <= 1 && 1 < to,
         RulerKind.caret: (from, to) => from <= 1 && 1 < to,
@@ -76,6 +109,7 @@ void main() {
       rows: 2,
       lines: 2,
       lineOfRow: (row) => row,
+      rowAt: (pixel) => (pixel * 2 + 9) ~/ 10,
       layers: {RulerKind.find: (from, to) => to > from},
     );
     expect(pixels.where((mask) => mask != 0).length, 2);
@@ -92,6 +126,7 @@ void main() {
         rows: 1000000,
         lines: 1000000,
         lineOfRow: (row) => row,
+        rowAt: (pixel) => (pixel * 1000000 + 799) ~/ 800,
         layers: {
           RulerKind.find: (from, to) {
             asked++;
