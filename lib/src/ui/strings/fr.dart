@@ -2072,6 +2072,11 @@ final class FrenchStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Ouvrez une bibliothèque pour convertir un livre en notes';
   @override
+  String get addBookToLibrary => 'Ajouter à la bibliothèque';
+  @override
+  String addBookFailed(String name) =>
+      'Impossible d’ajouter $name à la bibliothèque';
+  @override
   String get convertChapterName => 'Chapitre {n}';
   @override
   String get convertOpening => 'Pages liminaires';

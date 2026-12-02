@@ -1072,6 +1072,8 @@ abstract base class Strings {
   String get epubConvertTooLarge;
   String get epubConvertFailed;
   String get epubConvertNeedsLibrary;
+  String get addBookToLibrary;
+  String addBookFailed(String name);
   String get convertChapterName;
   String get convertOpening;
   String get convertContents;

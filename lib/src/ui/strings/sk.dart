@@ -2014,6 +2014,11 @@ final class SlovakStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Otvorte knižnicu, aby ste mohli previesť knihu na poznámky';
   @override
+  String get addBookToLibrary => 'Pridať do knižnice';
+  @override
+  String addBookFailed(String name) =>
+      'Súbor $name sa nepodarilo pridať do knižnice';
+  @override
   String get convertChapterName => 'Kapitola {n}';
   @override
   String get convertOpening => 'Úvodné strany';

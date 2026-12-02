@@ -2000,6 +2000,10 @@ final class TurkishStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Bir kitabı notlara dönüştürmek için bir kitaplık açın';
   @override
+  String get addBookToLibrary => 'Kütüphaneye ekle';
+  @override
+  String addBookFailed(String name) => '$name kütüphaneye eklenemedi';
+  @override
   String get convertChapterName => 'Bölüm {n}';
   @override
   String get convertOpening => 'Ön sayfalar';

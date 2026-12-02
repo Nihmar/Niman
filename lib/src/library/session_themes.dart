@@ -6,6 +6,7 @@ import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/theme.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/epub/epub_look.dart';
+import 'package:niman/src/epub/epub_look_theme.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 
 /// The theme the app wears and the custom themes this installation holds
@@ -87,18 +88,10 @@ final class SessionThemes {
   /// Puts [look] on screen with the theme it names: a shipped palette, or
   /// a custom theme of this device's — none, the app's, when that is gone.
   Future<void> publishEpubLook(EpubLook look) async {
-    final id = look.theme;
-    AppTheme? theme;
-    if (id != null) {
-      final customId = AppTheme.customIdIn(id);
-      if (customId == null) {
-        theme = themeFromId(id);
-      } else {
-        final custom = await CustomThemeRepo(await appDatabase())
-            .byId(customId);
-        if (custom != null) theme = themeFromId(id, custom: custom);
-      }
-    }
+    final theme = await resolveEpubTheme(
+      look,
+      (id) async => await CustomThemeRepo(await appDatabase()).byId(id),
+    );
     EpubLooks.apply(look, theme: theme);
   }
 }

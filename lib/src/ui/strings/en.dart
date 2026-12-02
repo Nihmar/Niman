@@ -1996,6 +1996,10 @@ final class EnglishStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Open a library to convert a book into notes';
   @override
+  String get addBookToLibrary => 'Add to library';
+  @override
+  String addBookFailed(String name) => "Couldn't add $name to the library";
+  @override
   String get convertChapterName => 'Chapter {n}';
   @override
   String get convertOpening => 'Front matter';

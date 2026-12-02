@@ -2013,6 +2013,10 @@ final class LithuanianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Atidarykite biblioteką, kad knygą konvertuotumėte į pastabas';
   @override
+  String get addBookToLibrary => 'Pridėti į biblioteką';
+  @override
+  String addBookFailed(String name) => 'Nepavyko pridėti $name į biblioteką';
+  @override
   String get convertChapterName => '{n} skyrius';
   @override
   String get convertOpening => 'Įžanginiai puslapiai';

@@ -2030,6 +2030,11 @@ final class HungarianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Nyiss meg egy könyvtárat, hogy a könyvet jegyzetekké alakíthasd';
   @override
+  String get addBookToLibrary => 'Hozzáadás a könyvtárhoz';
+  @override
+  String addBookFailed(String name) =>
+      'A(z) $name nem adható hozzá a könyvtárhoz';
+  @override
   String get convertChapterName => '{n}. fejezet';
   @override
   String get convertOpening => 'Előzéklapok';

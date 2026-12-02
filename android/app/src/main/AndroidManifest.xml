@@ -108,7 +108,9 @@
                  at the end of the quick note; the file is copied into the
                  library as a new note, a Notion export (a zip, #25)
                  into a folder of pages, a book (#1138) converted
-                 into notes and a web page (#1293) into a note. -->
+                 into notes and a web page (#1293) into a note. A book
+                 *opened* with Niman is another thing, read (#281): see
+                 below. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -121,12 +123,22 @@
                 <data android:mimeType="text/html" />
                 <data android:mimeType="application/xhtml+xml" />
             </intent-filter>
-            <!-- "Open with" a book (#1138): converted into notes of the
-                 library, as a shared one is. -->
+            <!-- "Open with" a book (#281): read in Niman's book pane, with
+                 no library needed, and left to be converted into notes
+                 from there (#1138). A file manager that reports only
+                 application/octet-stream is matched through the name. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:mimeType="application/epub+zip" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:pathPattern=".*\\.epub" />
             </intent-filter>
             <!-- "Open with" a web page saved as a file (#1293): converted
                  into a note, as a shared one is. A type with no scheme

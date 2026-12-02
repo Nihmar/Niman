@@ -2031,6 +2031,11 @@ final class MacedonianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Отворете библиотека за да претворите книга во белешки';
   @override
+  String get addBookToLibrary => 'Додај во библиотеката';
+  @override
+  String addBookFailed(String name) =>
+      '$name не може да се додаде во библиотеката';
+  @override
   String get convertChapterName => 'Поглавје {n}';
   @override
   String get convertOpening => 'Воведни страници';

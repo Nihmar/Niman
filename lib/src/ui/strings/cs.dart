@@ -2006,6 +2006,11 @@ final class CzechStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Otevřete knihovnu, abyste mohli převést knihu na poznámky';
   @override
+  String get addBookToLibrary => 'Přidat do knihovny';
+  @override
+  String addBookFailed(String name) =>
+      'Soubor $name se nepodařilo přidat do knihovny';
+  @override
   String get convertChapterName => 'Kapitola {n}';
   @override
   String get convertOpening => 'Úvodní strany';

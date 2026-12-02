@@ -2032,6 +2032,11 @@ final class BulgarianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Отворете библиотека, за да преобразувате книга в бележки';
   @override
+  String get addBookToLibrary => 'Добавяне в библиотеката';
+  @override
+  String addBookFailed(String name) =>
+      'Неуспешно добавяне на $name в библиотеката';
+  @override
   String get convertChapterName => 'Глава {n}';
   @override
   String get convertOpening => 'Начални страници';

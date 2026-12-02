@@ -257,6 +257,63 @@ the `#281` groups of `test/widget/epub_pane_test.dart` and
 `test/unit/state_merge_test.dart`. The PDF view has no widget test:
 pdfium does not load under `flutter test`.
 
+## A book opened from outside any library (#281)
+
+A book a launch hands over — *Open with* on any platform, a path on the
+command line, a book dropped on the library picker — is read, not offered
+for conversion (the conversion stays what a drop onto an open library and an
+Android *Share* give). `ShellOutsideRoutes.readLaunchedBook` sorts it: a
+book inside the open library's root opens in the library's pane (`openNote`),
+as a click in the tree does; any other goes to `openOutsideBook`, which
+pushes `OutsideBookScreen` over whatever shows, one book at a time
+(`OutsideBook`, the app's single state; a second request replaces the first
+and lets its file go). `library_home.dart` does the same with no library, and
+passes no convert or add.
+
+The pane is the library's own `EpubPane`, given an `OutsidePlace` — a
+`PositionStore` and a key — instead of `ReadingPositions`, so `ReadingTracker`
+follows it unchanged. The store is `OutsideBooks`, one JSON file
+(`outside-books.json`, application support folder: `positions` by key, and
+the `look`), read and written through `LibraryStateFile` like the library's
+own state files, never synced; the 200 latest positions are kept. The key
+(`outsideBookKey`, on an isolate) is the book's package identifier with its
+title, else the SHA-256 of the file: not its path, since an Android *Open
+with* is a new copy in the cache each time. The look is `OutsideEpubLook`,
+an `EpubLookSource` the Aa sheet edits, put over `EpubLooks` while the screen
+is up and taken off after the frame it goes.
+
+`consume` marks a file the app made for the book (Android's copy): the screen
+deletes it when it lets the book go, unless a conversion took it. A user's
+own file is never deleted.
+
+**What is not there** is everything that needs a library: no annotations,
+marks or place links (their buttons are greyed). Adding the book to the
+library is how it gets them: `OutsideBookRequest.onAddToLibrary` is the way,
+and the screen's bar offers *Add to library* when the opener passes one (`OutsideBookAdd`, wired by
+`readLaunchedBook`; the library-less home passes none). It asks the folder
+with `pickLibraryFolder`, on the attachments folder (what the library
+already does with the files it is handed that are not notes), copies the
+file with `addBookToLibrary` — on an isolate, under its name made free by
+`uniqueFileName`, written under a hidden name and renamed in, as an export
+into the library is, so the watcher indexes it like any file put in the
+library's folders — or reuses the file when the same bytes are already under
+the name or one of its numbered successors, and writes the place read from
+`OutsideBooks` into `ReadingPositions` before the book opens. The screen
+closes first and the book opens afterwards (`OutsideBook.added`): a phone's
+pane is a route, and opening it under the screen would pop the wrong one.
+A failed copy leaves the screen as it was.
+
+The pane is not asked about the readers switch of Features (#1109): a book
+outside any library has no library to ask. A book inside the library, and a
+book just added to it, open through `isShownAttachment`, which does; so
+*Add to library* is not offered while the open library has its readers
+off, as the book would not be read where it lands.
+
+Tests: `test/unit/outside_books_test.dart`, `test/unit/outside_book_key_test.dart`,
+`test/unit/outside_epub_look_test.dart`, `test/unit/book_into_library_test.dart`,
+`test/widget/outside_book_screen_test.dart`,
+`test/widget/outside_book_add_test.dart`, `test/widget/launch_open_test.dart`.
+
 ## Converting a book into notes (#1138)
 
 The same parse (`parseEpub`) feeds the conversion, on an isolate of its

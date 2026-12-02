@@ -1995,6 +1995,11 @@ final class EstonianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Raamatu märkmeteks teisendamiseks ava kogu';
   @override
+  String get addBookToLibrary => 'Lisa kogusse';
+  @override
+  String addBookFailed(String name) =>
+      'Faili $name ei õnnestunud kogusse lisada';
+  @override
   String get convertChapterName => 'Peatükk {n}';
   @override
   String get convertOpening => 'Eessõnalehed';

@@ -1894,6 +1894,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get epubConvertNeedsLibrary => '本をノートに変換するにはライブラリを開いてください';
   @override
+  String get addBookToLibrary => 'ライブラリに追加';
+  @override
+  String addBookFailed(String name) => '$name をライブラリに追加できませんでした';
+  @override
   String get convertChapterName => '第{n}章';
   @override
   String get convertOpening => '前付け';

@@ -835,9 +835,11 @@ drop lands without it, for the reason
   left exactly as it was.
 - **A Notion export** (the `.zip` of *Export → Markdown & CSV*) is
   imported: see [Importing a Notion export](#importing-a-notion-export).
-- **A book** (`.epub`) is offered for conversion into notes: see
+- **A book** (`.epub`) is offered for conversion into notes while a
+  library is open: see
   [Converting a book into notes](#converting-a-book-into-notes). With no
-  library open, a message says one is needed.
+  library open it is read on a screen of its own instead: see
+  [A book opened from outside a library](#a-book-opened-from-outside-a-library).
 - **A web page** (`.html`, `.htm`, `.xhtml`) opens a dialog with three
   choices: **Convert** makes a note of it (see
   [Converting a web page into a note](#converting-a-web-page-into-a-note)),
@@ -864,6 +866,61 @@ the note on screen — or, for a web page, asked about as above. A drag that
 carries only text is not taken there: a passage selected in a browser is
 text, and a page saved as a file is told from it by being only itself.
 
+## A book opened from outside a library
+
+A book another app hands to Niman is read, not turned into notes. That is
+what *Open with* does in a file manager on Android, Linux, Windows and
+macOS, and *Open in* from Files on iOS; so does `niman <book>` on the
+command line, and a book dropped on the window when no library is open.
+Niman is offered for books there, never made the default app for them.
+(A book dropped while a library is open, and one *shared* to Niman on
+Android, are
+[offered for conversion](#converting-a-book-into-notes) instead.)
+
+- **A book inside the open library** opens in the note pane, as a click
+  on it in the tree does, with everything a library's book has.
+- **Any other book** opens on a screen of its own over whatever was
+  showing, as a file
+  [outside any library](#opening-a-file-outside-any-library) does, with the
+  book's name in a thin bar. **Back** closes it, after leaving full screen
+  if the book is in it. With no library open it is the same screen, over
+  the one that opens a library: no library is needed at all. One book is
+  on it at a time: opening another replaces it.
+- **It is read as a library's book is**: the contents, links within the
+  book, zoom, the line that says how far you have read, full screen, look
+  up (see [Looking up a word](#looking-up-a-word)) and, on Android, [reading it aloud](platforms.md#reading-a-book-aloud). The
+  readers switch of the [Features](features.md) is not asked here: a library
+  has the switch, and this book is in none, so it is read whatever the open
+  library says.
+- **Where you left it** is kept on this device, in a file of Niman's own
+  folder, never in a library and never synced. The book is told by its own
+  identifier and title, not by its path, so another copy of it opens at the
+  same place, and the new copy Android makes in its cache at each opening
+  does too. The last 200 books are kept.
+- **Its look is its own**: the **Aa** button opens the same sheet, and the
+  choices are kept on this device for the books read this way. The first
+  time, the look is the one that showed when the book opened — the open
+  library's, or the default. **Settings → Appearance → Book appearance** is
+  the library's and is left as it was.
+- **No annotations, no highlights, no link to a place.** They need a note
+  beside the book and a link by its place in the library, and a book
+  outside one has neither: those buttons are greyed.
+- **Add to library**, in the screen's bar, brings them. It is there
+  whenever a library is open and its readers are on (with them off the
+  library would not read the book). It asks the folder — the library's own
+  folder picker, on the attachments folder to start with, which can also
+  make a new one — and copies the book there under its name, or under the
+  first free one (`Dune_1.epub`); if the same book is already at that
+  name, it is used and nothing is copied again. The place you had reached
+  goes with it, so the book opens where you were reading, now in the
+  library's pane, and the screen closes. The file you opened is left where
+  it is; a copy Android made for the opening is deleted, as it is when the
+  screen closes. If the copy fails (no space, a folder that cannot be
+  written), a message says so and the screen stays as it was.
+- **Convert to Markdown…**, on the book's row, is there when a library is
+  open: the screen closes and [the question](#converting-a-book-into-notes)
+  is asked. With no library open the button is greyed.
+
 ## Converting a book into notes
 
 A book in EPUB is read in the note pane like a note, and it can also
@@ -872,13 +929,12 @@ become notes of the library: editable, searchable, linkable, and exportable to a
 tree's menu on an `.epub` row, in the palette (*Library: Convert EPUB to
 Markdown…*, which converts the book on screen or the one selected, and
 otherwise asks for a file), in *Settings → Maintenance* (a book outside
-the library), and it is what dropping a book on the window, sharing one
-to Niman on Android, or opening one with Niman from the system does: from
-a file manager's *Open with* on Android, Linux, Windows and macOS, and
-from Files on iOS. Niman is offered for books there, never made the
-default app for them, and the book itself is left where it is. With no
-library open, a message says one is needed. See [platforms](platforms.md) for what each system
-offers.
+the library), on the row of a
+[book opened from outside a library](#a-book-opened-from-outside-a-library),
+and it is what dropping a book on the window while a library is open, and
+sharing one to Niman on Android, do. The book itself is left where it is.
+Converting needs a library: with none open, a message says so. See
+[platforms](platforms.md) for what each system offers.
 
 The dialog says what the book will make, and asks two things:
 

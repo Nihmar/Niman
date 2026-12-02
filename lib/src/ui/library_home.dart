@@ -27,6 +27,7 @@ import 'package:niman/src/ui/close_to_tray.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/kinds/audio_transcript_writer.dart';
 import 'package:niman/src/ui/open_library.dart';
+import 'package:niman/src/ui/outside_book.dart';
 import 'package:niman/src/ui/outside_files.dart';
 import 'package:niman/src/ui/palette/pinned_commands.dart';
 import 'package:niman/src/ui/shell.dart';
@@ -60,6 +61,9 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
       unawaited(_resume());
     }
     unawaited(_startLanguageAndActions());
+    // A book another app opened Niman with (Android) is told from the other
+    // shares at once: there may be no shell to ask for it.
+    unawaited(ref.read(shareInServiceProvider).routeLaunchedBook());
     unawaited(_applyTheme());
     _listenToLaunches();
   }
@@ -169,13 +173,11 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
     final requests = ref.read(launchRequestsProvider);
     final path = requests.consumeFile();
     if (path != null) _openOutside(path);
-    // A book needs a library to be converted into (#1318): say so.
-    if (requests.consumeBook() != null) _bookNeedsLibrary();
+    // A book is read on its own as well (#281), with no library to convert
+    // it into.
+    final book = requests.consumeBook();
+    if (book != null) _readBook(book);
   }
-
-  void _bookNeedsLibrary() => ScaffoldMessenger.maybeOf(
-    context,
-  )?.showSnackBar(SnackBar(content: Text(AppStrings.epubConvertNeedsLibrary)));
 
   bool get _libraryReady =>
       ref.read(librarySessionProvider).phase == LibraryPhase.ready;
@@ -184,7 +186,7 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
   /// asks for opens here while there is no library for the shell.
   StreamSubscription<void>? _arrivals;
   StreamSubscription<String>? _launchFiles;
-  StreamSubscription<String>? _launchBooks;
+  StreamSubscription<LaunchedBook>? _launchBooks;
   StreamSubscription<String>? _launchFolders;
 
   void _listenToLaunches() {
@@ -195,16 +197,23 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
     _launchFiles = requests.files.listen((path) {
       if (mounted && !_libraryReady) _openOutside(path);
     });
-    _launchBooks = requests.books.listen((_) {
-      if (mounted && !_libraryReady) _bookNeedsLibrary();
+    _launchBooks = requests.books.listen((book) {
+      if (!mounted || _libraryReady) return;
+      if (ref.read(librarySessionProvider).phase == LibraryPhase.opening) {
+        // A library on its way in has the shell to take it, with the
+        // way to convert the book into it.
+        requests.keepBook(book);
+      } else {
+        _readBook(book);
+      }
     });
     // A folder dropped with no library open is one to open as a library
     // (#75), the way Open existing takes a folder; a book dropped is no
-    // folder, and needs a library to be converted into (#1318).
+    // folder, and is read on its own (#281).
     _launchFolders = requests.folders.listen((path) {
       final session = ref.read(librarySessionProvider);
-      if (isLaunchedBook(path)) {
-        if (mounted && !_libraryReady) _bookNeedsLibrary();
+      if (isEpubFile(path)) {
+        if (mounted && !_libraryReady) _readOutside(path);
         return;
       }
       // Only while nothing is open or opening: a library on its way in
@@ -225,6 +234,14 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
       ref.read(outsideFilesProvider),
       EditorOnlyDocument(path),
     ),
+  );
+
+  /// Reads the book at [path] on its own: with no library open there is
+  /// nothing to convert it into.
+  void _readOutside(String path) => unawaited(openOutsideBook(context, path));
+
+  void _readBook(LaunchedBook book) => unawaited(
+    openOutsideBook(context, book.path, name: book.name, consume: book.consume),
   );
 
   @override

@@ -2037,6 +2037,11 @@ final class DutchStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Open een bibliotheek om een boek naar notities om te zetten';
   @override
+  String get addBookToLibrary => 'Aan bibliotheek toevoegen';
+  @override
+  String addBookFailed(String name) =>
+      '$name kon niet aan de bibliotheek worden toegevoegd';
+  @override
   String get convertChapterName => 'Hoofdstuk {n}';
   @override
   String get convertOpening => 'Voorwerk';

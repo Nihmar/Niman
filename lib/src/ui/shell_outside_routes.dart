@@ -3,8 +3,13 @@
 /// each of them as what a cold start carried.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
+import 'package:niman/src/core/files.dart';
+import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/share_in.dart';
 import 'package:niman/src/core/shortcuts.dart';
 import 'package:niman/src/todo/reminders.dart';
@@ -13,11 +18,14 @@ import 'package:niman/src/ui/capture/capture_services.dart';
 import 'package:niman/src/ui/intent_features.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/ocr/ocr_notifier.dart';
+import 'package:niman/src/ui/outside_book.dart';
+import 'package:niman/src/ui/outside_book_add.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_features_intro.dart';
 import 'package:niman/src/ui/shell_import_flow.dart';
 import 'package:niman/src/ui/shell_intent_gate.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
+import 'package:path/path.dart' as p;
 
 /// The shell's destinations for what reaches it from outside.
 final class ShellOutsideRoutes {
@@ -166,14 +174,45 @@ final class ShellOutsideRoutes {
     await imports.share(context, request);
   }
 
-  /// A book a launch carried (#1318): offered for conversion into notes as
-  /// a dropped one is, and left where it is (it is the user's own file,
-  /// never a share's cache copy to delete). The Features introduction waits
-  /// for it.
-  Future<void> bookLaunch(BuildContext context, String path) async {
+  /// A book a launch carried (#281): read. One inside the open library
+  /// opens in the library's own pane, as a click on it in the tree does; any
+  /// other on a screen of its own, where it can be converted into notes
+  /// (#1318) or added to the library, and is left where it is (it is the
+  /// user's own file; a share's cache copy goes with the screen). The
+  /// Features introduction waits for it.
+  Future<void> readLaunchedBook(BuildContext context, LaunchedBook book) async {
     featuresIntro.requested();
     if (!context.mounted) return;
-    await imports.epubConvert.run(context, path);
+    // The library the books are converted into is the open one.
+    final session = imports.epubConvert.session;
+    final root = session.root;
+    if (root != null && p.isWithin(root, book.path)) {
+      openNote(relPath(book.path, root));
+      return;
+    }
+    await openOutsideBook(
+      context,
+      book.path,
+      name: book.name,
+      consume: book.consume,
+      // With the readers off the library would not read it: no adding.
+      onAddToLibrary:
+          session.librarySettings.features.value.isOn(LibraryFeature.readers)
+          ? OutsideBookAdd.forSession(session, open: openNote).add
+          : null,
+      // The copy of a share is the conversion's to delete from here on.
+      onConvert: (path) {
+        if (!context.mounted) return;
+        unawaited(
+          imports.epubConvert.run(
+            context,
+            path,
+            name: book.name,
+            consume: book.consume,
+          ),
+        );
+      },
+    );
   }
 
   /// Where a capture's notification leads (#531): the note it made, its

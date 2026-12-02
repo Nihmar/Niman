@@ -1849,6 +1849,10 @@ final class ChineseStrings extends Strings {
   @override
   String get epubConvertNeedsLibrary => '请打开一个资料库，以便将图书转换为笔记';
   @override
+  String get addBookToLibrary => '添加到文库';
+  @override
+  String addBookFailed(String name) => '无法将 $name 添加到文库';
+  @override
   String get convertChapterName => '第 {n} 章';
   @override
   String get convertOpening => '前置页';

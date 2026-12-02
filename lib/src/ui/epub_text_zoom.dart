@@ -41,9 +41,8 @@ final class EpubTextZoom {
 
   /// Puts [scale] on the open books, as the sheet's slider does while it
   /// moves; nothing is kept.
-  static void show(double scale) => EpubLooks.apply(
+  static void show(double scale) => EpubLooks.preview(
     EpubLooks.look.copyWith(textScale: normalizeBookTextScale(scale)),
-    theme: EpubLooks.theme,
   );
 
   /// The text [steps] zoom steps larger (smaller when negative), or back

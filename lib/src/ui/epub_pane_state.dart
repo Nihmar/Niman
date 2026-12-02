@@ -173,7 +173,7 @@ final class EpubPaneState extends State<EpubPane> {
   Future<void> _open() async {
     final open = ++_opens;
     _followMarks();
-    final reading = _reading = ReadingTracker(widget.positions, widget.path);
+    final reading = _reading = widget.readingTracker();
     try {
       final left = reading.read();
       final document = await openEpub(widget.path, await widget.cacheDir());

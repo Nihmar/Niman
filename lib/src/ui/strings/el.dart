@@ -2084,6 +2084,11 @@ final class GreekStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Ανοίξτε μια βιβλιοθήκη για να μετατρέψετε ένα βιβλίο σε σημειώσεις';
   @override
+  String get addBookToLibrary => 'Προσθήκη στη βιβλιοθήκη';
+  @override
+  String addBookFailed(String name) =>
+      'Δεν ήταν δυνατή η προσθήκη του $name στη βιβλιοθήκη';
+  @override
   String get convertChapterName => 'Κεφάλαιο {n}';
   @override
   String get convertOpening => 'Προλογικές σελίδες';

@@ -1278,6 +1278,8 @@ final class AppStrings {
   static String get epubConvertTooLarge => _s.epubConvertTooLarge;
   static String get epubConvertFailed => _s.epubConvertFailed;
   static String get epubConvertNeedsLibrary => _s.epubConvertNeedsLibrary;
+  static String get addBookToLibrary => _s.addBookToLibrary;
+  static String addBookFailed(String name) => _s.addBookFailed(name);
   static String get convertChapterName => _s.convertChapterName;
   static String get convertOpening => _s.convertOpening;
   static String get convertContents => _s.convertContents;

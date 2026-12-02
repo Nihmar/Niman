@@ -2051,6 +2051,11 @@ final class GermanStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Öffne eine Bibliothek, um ein Buch in Notizen umzuwandeln';
   @override
+  String get addBookToLibrary => 'Zur Bibliothek hinzufügen';
+  @override
+  String addBookFailed(String name) =>
+      '$name konnte nicht zur Bibliothek hinzugefügt werden';
+  @override
   String get convertChapterName => 'Kapitel {n}';
   @override
   String get convertOpening => 'Titelei';

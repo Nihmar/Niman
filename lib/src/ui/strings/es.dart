@@ -2048,6 +2048,11 @@ final class SpanishStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Abre una biblioteca para convertir un libro en notas';
   @override
+  String get addBookToLibrary => 'Añadir a la biblioteca';
+  @override
+  String addBookFailed(String name) =>
+      'No se pudo añadir $name a la biblioteca';
+  @override
   String get convertChapterName => 'Capítulo {n}';
   @override
   String get convertOpening => 'Páginas preliminares';

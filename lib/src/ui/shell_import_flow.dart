@@ -266,7 +266,9 @@ final class ShellImportFlow {
       await _importNotionArchive(context, File(path), p.basename(path));
       return;
     }
-    // A book: into notes (#1138), or a word that a library is needed.
+    // A book dropped on the window: offered for conversion into notes
+    // (#1138). With no library it is read on its own, by the screen that
+    // opens one (#281).
     if (isBook(path)) {
       await epubConvert.run(context, path);
       return;

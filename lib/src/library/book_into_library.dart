@@ -1,0 +1,105 @@
+/// A book brought into the library from outside it (#281): copied, under the
+/// name it has, into a folder of the library.
+///
+/// Unlike a picture (`attachment_store.dart`), a book keeps its name: it is
+/// a file to read and to find in the tree, not one a note's link points
+/// at by its content. A name another file holds is made free as the library
+/// does everywhere (`Dune_1.epub`), unless one of those is the same book, byte
+/// for byte, which is used as it is. The copy is written under a hidden name
+/// and renamed in, so the watcher and a sync see one complete file.
+library;
+
+import 'dart:io';
+import 'dart:isolate';
+
+import 'package:crypto/crypto.dart';
+import 'package:niman/src/core/files.dart';
+import 'package:niman/src/library/note_writer.dart' show swapFileIn;
+import 'package:path/path.dart' as p;
+
+/// The file name a book is given in the library: the name it came with when
+/// it has one (a share's own, whatever its copy in the cache is called),
+/// else its file's, always ending in `.epub`.
+String bookFileName(String source, String? name) {
+  final named = name == null || name.trim().isEmpty ? source : name;
+  final shown = p.basename(named.replaceAll(r'\', '/'));
+  final stem = shown.toLowerCase().endsWith(_extension)
+      ? shown.substring(0, shown.length - _extension.length)
+      : shown;
+  return '${sanitizeName(stem, fallback: 'Book')}$_extension';
+}
+
+const String _extension = '.epub';
+
+/// Where a book went in the library: its library-relative path,
+/// slash-separated, and whether the file was already there, the same book, so
+/// that nothing was copied.
+typedef BookAdded = ({String path, bool reused});
+
+/// Copies the book at [source], an absolute path, into [folder]
+/// (library-relative, '' for the top) of the library at [libraryRoot], called
+/// [fileName] ([bookFileName]) or the first free name after it.
+///
+/// Done on a background isolate; the folder is made when it is not there. A
+/// failure (no space, a folder that cannot be written) is thrown, and nothing
+/// is left behind.
+Future<BookAdded> addBookToLibrary({
+  required String libraryRoot,
+  required String folder,
+  required String source,
+  required String fileName,
+}) => Isolate.run(() => _add(libraryRoot, folder, source, fileName));
+
+Future<BookAdded> _add(
+  String libraryRoot,
+  String folder,
+  String source,
+  String fileName,
+) async {
+  final directory = Directory(
+    folder.isEmpty
+        ? libraryRoot
+        : p.joinAll([libraryRoot, ...folder.split('/')]),
+  );
+  await directory.create(recursive: true);
+  String placed(String name) => folder.isEmpty ? name : '$folder/$name';
+  final stem = p.basenameWithoutExtension(fileName);
+  final extension = p.extension(fileName);
+  // The names the library would try, in its order: the book already under
+  // one of them is the one wanted, and adding it twice adds it once.
+  for (var i = 0; i < _scanned; i++) {
+    final candidate = i == 0 ? fileName : '${stem}_$i$extension';
+    final held = File(p.join(directory.path, candidate));
+    if (!await held.exists()) break;
+    if (await _sameBytes(held, File(source))) {
+      return (path: placed(candidate), reused: true);
+    }
+  }
+  final name = await uniqueFileName(directory, stem, extension);
+  final target = File(p.join(directory.path, name));
+  final temp = atomicTempPath(target, DateTime.now().microsecondsSinceEpoch);
+  try {
+    await File(source).copy(temp.path);
+  } on Object {
+    try {
+      await temp.delete();
+    } on FileSystemException {
+      // Never written, or already gone: the failure is what is told.
+    }
+    rethrow;
+  }
+  await swapFileIn(target.path, temp.path);
+  return (path: placed(name), reused: false);
+}
+
+/// How many names are looked through for the book itself.
+const int _scanned = 20;
+
+/// Whether [a] and [b] hold the same bytes: the sizes first, a stat; the
+/// digests only when they agree.
+Future<bool> _sameBytes(File a, File b) async {
+  if (await a.length() != await b.length()) return false;
+  final first = await sha256.bind(a.openRead()).first;
+  final second = await sha256.bind(b.openRead()).first;
+  return first == second;
+}

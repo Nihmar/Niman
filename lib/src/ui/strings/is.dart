@@ -2015,6 +2015,11 @@ final class IcelandicStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Opnaðu safn til að umbreyta bók í glósur';
   @override
+  String get addBookToLibrary => 'Bæta við bókasafn';
+  @override
+  String addBookFailed(String name) =>
+      'Ekki tókst að bæta $name við bókasafnið';
+  @override
   String get convertChapterName => 'Kafli {n}';
   @override
   String get convertOpening => 'Forsíður';

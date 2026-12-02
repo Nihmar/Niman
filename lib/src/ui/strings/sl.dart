@@ -2011,6 +2011,11 @@ final class SlovenianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Odprite knjižnico, da knjigo pretvorite v zapiske';
   @override
+  String get addBookToLibrary => 'Dodaj v knjižnico';
+  @override
+  String addBookFailed(String name) =>
+      '$name ni bilo mogoče dodati v knjižnico';
+  @override
   String get convertChapterName => 'Poglavje {n}';
   @override
   String get convertOpening => 'Uvodne strani';

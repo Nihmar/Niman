@@ -2010,6 +2010,10 @@ final class CroatianStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Otvorite knjižnicu da biste knjigu pretvorili u bilješke';
   @override
+  String get addBookToLibrary => 'Dodaj u biblioteku';
+  @override
+  String addBookFailed(String name) => 'Nije moguće dodati $name u biblioteku';
+  @override
   String get convertChapterName => 'Poglavlje {n}';
   @override
   String get convertOpening => 'Uvodne stranice';

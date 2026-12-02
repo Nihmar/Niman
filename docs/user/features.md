@@ -105,7 +105,12 @@ a preset and selected when they match none.
   that names the file and offers **Open in default app**, on Linux,
   Windows, macOS and Android alike. On Android the file is handed over
   through a read-only grant for that one start. Pictures are shown
-  whatever the readers say.
+  whatever the readers say. A book opened from outside any library, on
+  [its own screen](organization.md#a-book-opened-from-outside-a-library), is
+  read whatever the readers say: it is in no library, so there is no switch
+  to ask; but it is not offered to a library whose readers are off
+  (**Add to library** is not there). A book inside the open library opens
+  as the pane that names the file.
 - **Shortcuts, notifications and widgets.** A launcher shortcut, a
   reminder notification or a widget tap that leads to a feature that is off
   opens one sentence, *Todo and reminders is off in this library*, with

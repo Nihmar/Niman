@@ -2026,6 +2026,11 @@ final class PortugueseStrings extends Strings {
   String get epubConvertNeedsLibrary =>
       'Abra uma biblioteca para converter um livro em notas';
   @override
+  String get addBookToLibrary => 'Adicionar à biblioteca';
+  @override
+  String addBookFailed(String name) =>
+      'Não foi possível adicionar $name à biblioteca';
+  @override
   String get convertChapterName => 'Capítulo {n}';
   @override
   String get convertOpening => 'Páginas iniciais';
