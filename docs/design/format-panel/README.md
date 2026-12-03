@@ -85,9 +85,7 @@ annotation, not part of the UI. Active tiles are filled and carry
 
 ## Open questions
 
-- **Desktop shortcut:** does the panel get a key of its own? None is drawn.
-- **Where do Columns and the Eisenhower matrix go?** They are toolbar items
-  and Insert › entries today but are not in this issue's list.
+None left; the next step is the spike on devices (#1413).
 
 ## Decided with them
 
@@ -121,3 +119,10 @@ annotation, not part of the UI. Active tiles are filled and carry
   about 380 px wide, with dense 32 px items; a click away or Esc closes
   it, and it never covers the caret line. D-2, the docked panel, was
   drawn and set aside.
+- **The panel's key is `Ctrl+.`** (`⌃.` on a Mac, where `⌘.` is the
+  system's cancel): it opens and closes the panel, it is rebindable in
+  Settings → Keyboard shortcuts, and *Format panel* is in the command
+  palette.
+- **Columns and the Eisenhower matrix go in the Insert tab**, which then
+  holds every insert the context menu has: ten tiles, still without
+  scrolling at the default text size. B-3 was drawn with the first eight.
