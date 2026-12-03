@@ -592,13 +592,32 @@ void main() {
       await tester.pump();
       await tester.tap(find.byKey(const Key('menu-diagram')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('diagram-kind-pie')));
+      // A kind with no builder: its starter goes in as it is.
+      await tester.tap(find.byKey(const Key('diagram-kind-gantt')));
       await tester.pumpAndSettle();
       expect(
         state.widget.buffer.text,
-        'riga\n\n```mermaid\n${DiagramKind.pie.starter}\n```',
+        'riga\n\n```mermaid\n${DiagramKind.gantt.starter}\n```',
       );
-      expect(state.selectedText, 'Pets');
+      expect(state.selectedText, DiagramKind.gantt.firstLabel);
+    }, variant: _desktop);
+
+    both('Insert › Diagram opens the builder of a kind that has one (#1415)', (
+      tester,
+      mode,
+    ) async {
+      final state = await open(tester, mode, 'riga', caret: 4);
+      await tester.tap(find.byKey(const Key('menu-insert')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('menu-diagram')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('diagram-kind-pie')));
+      await tester.pumpAndSettle();
+      expect(find.text('New pie chart'), findsOneWidget);
+      expect(state.widget.buffer.text, 'riga');
+      await tester.tap(find.byKey(const Key('builder-insert')));
+      await tester.pumpAndSettle();
+      expect(state.widget.buffer.text, startsWith('riga\n\n```mermaid\npie'));
     }, variant: _desktop);
 
     both('Insert › Eisenhower matrix writes the grid (#1139)', (

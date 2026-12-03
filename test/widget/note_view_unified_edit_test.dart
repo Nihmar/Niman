@@ -479,13 +479,46 @@ void main() {
       await tester.pump();
       await tester.tap(find.byKey(const Key('toolbar-diagram')));
       await tester.pumpAndSettle();
+      // A kind with no builder: its starter goes in as it is.
+      await tester.tap(find.byKey(const Key('diagram-kind-gantt')));
+      await tester.pumpAndSettle();
+      final fence = '```mermaid\n${DiagramKind.gantt.starter}\n```';
+      expect(surface.widget.buffer.text, 'una riga\n\n$fence\n');
+      final label = DiagramKind.gantt.firstLabel;
+      final start = surface.widget.buffer.text.indexOf(label, 9);
+      expect(surface.selection.start, start);
+      expect(surface.selection.end, start + label.length);
+      expect(surface.undo(), isTrue);
+      expect(surface.widget.buffer.text, 'una riga\n');
+    });
+
+    testWidgets('the diagram button opens the builder of a kind that has one '
+        'and Insert writes its fence, one undo step '
+        '(${live ? 'live' : 'source'})', (tester) async {
+      final writes = <String>[];
+      await _pump(
+        tester,
+        _view(
+          readNote: (_) async => 'una riga\n',
+          writes: writes,
+          showWysiwyg: live,
+        ),
+      );
+      final surface = _surface(tester)..placeCaret(8);
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('toolbar-diagram')));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('diagram-kind-flowchart')));
       await tester.pumpAndSettle();
-      final fence = '```mermaid\n${DiagramKind.flowchart.starter}\n```';
-      expect(surface.widget.buffer.text, 'una riga\n\n$fence\n');
-      const start = 'una riga\n\n```mermaid\nflowchart TD\n  A['.length;
-      expect(surface.selection.start, start);
-      expect(surface.selection.end, start + 'Start'.length);
+      // Nothing is written until Insert.
+      expect(find.text('New flowchart'), findsOneWidget);
+      expect(surface.widget.buffer.text, 'una riga\n');
+      await tester.tap(find.byKey(const Key('builder-insert')));
+      await tester.pumpAndSettle();
+      expect(
+        surface.widget.buffer.text,
+        startsWith('una riga\n\n```mermaid\nflowchart TD\n'),
+      );
       expect(surface.undo(), isTrue);
       expect(surface.widget.buffer.text, 'una riga\n');
     });
