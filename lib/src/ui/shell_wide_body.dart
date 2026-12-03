@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/dock/dock_overlay.dart';
 import 'package:niman/src/ui/dock/dock_toggles.dart';
+import 'package:niman/src/ui/format_panel_presence.dart';
 import 'package:niman/src/ui/island.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/pointer_density.dart';
@@ -144,18 +145,27 @@ final class ShellWideBody {
   /// comes and goes, so nothing on screen moves but the edge that has to.
   /// Zen drops the base: the note takes the window edge to edge.
   Widget build(BuildContext context, LibrarySession controller) =>
-      SoftKeyboardWatch(
-        onChanged: (up) {
-          _keyboardUp = up;
-          _syncWriting();
-        },
-        // Rebuilt when writing starts or stops, not on each frame of the
-        // keyboard's animation.
-        child: ListenableBuilder(
-          listenable: _writing,
-          builder: (context, _) => _body(context, controller),
+      FormatPanelScope(
+        presence: _formatPanels,
+        child: SoftKeyboardWatch(
+          // The format panel stands in the keyboard's place with the insets
+          // gone (#1413): that is still the keyboard being up.
+          held: _formatPanels,
+          onChanged: (up) {
+            _keyboardUp = up;
+            _syncWriting();
+          },
+          // Rebuilt when writing starts or stops, not on each frame of the
+          // keyboard's animation.
+          child: ListenableBuilder(
+            listenable: _writing,
+            builder: (context, _) => _body(context, controller),
+          ),
         ),
       );
+
+  /// The notes whose format panel is on screen (#1413).
+  final FormatPanelPresence _formatPanels = FormatPanelPresence();
 
   /// Whether a note is being written in (#1266): the keyboard up with the
   /// focus in the panes. A tablet's tree steps aside for it.
@@ -238,7 +248,15 @@ final class ShellWideBody {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          _wideRow(context, controller, zen: zen, treeBeside: beside),
+          _wideRow(
+            context,
+            controller,
+            zen: zen,
+            treeBeside: beside,
+            dockHandleReach: dock.shown && !zen && touch
+                ? ResizeDivider.touchOverhang
+                : 0,
+          ),
           if (beside && !zen)
             Positioned(
               left:
@@ -328,6 +346,7 @@ final class ShellWideBody {
     LibrarySession controller, {
     required bool zen,
     required bool treeBeside,
+    required double dockHandleReach,
   }) {
     return Row(
       children: [
@@ -359,32 +378,38 @@ final class ShellWideBody {
             child: Island(
               key: const Key('panes-island'),
               floating: !zen,
-              child: Column(
-                children: [
-                  // Without a title bar of the app's own (an Android
-                  // tablet, a phone in landscape) the tabs head the panes
-                  // instead: the same row, at the same x as the panes
-                  // below it.
-                  if (!customTitleBar()) ...[
-                    SizedBox(
-                      key: paneTabRowKey,
-                      height: NoteTabBar.rowHeight(
-                        touch: thumbDense(Theme.of(context)),
-                      ),
-                      child: LayoutBuilder(
-                        builder: (context, constraints) => tabRows.row(
-                          const SizedBox.shrink(),
-                          panesWidth: constraints.maxWidth,
-                          chrome: true,
+              // A thumb's handle for the dock reaches over the panes' edge
+              // (#849): what stands at that edge, the format panel's
+              // button or the scrollbar, is moved clear of it (#1413).
+              child: Padding(
+                padding: EdgeInsets.only(right: dockHandleReach),
+                child: Column(
+                  children: [
+                    // Without a title bar of the app's own (an Android
+                    // tablet, a phone in landscape) the tabs head the panes
+                    // instead: the same row, at the same x as the panes
+                    // below it.
+                    if (!customTitleBar()) ...[
+                      SizedBox(
+                        key: paneTabRowKey,
+                        height: NoteTabBar.rowHeight(
+                          touch: thumbDense(Theme.of(context)),
+                        ),
+                        child: LayoutBuilder(
+                          builder: (context, constraints) => tabRows.row(
+                            const SizedBox.shrink(),
+                            panesWidth: constraints.maxWidth,
+                            chrome: true,
+                          ),
                         ),
                       ),
+                      const Divider(height: 1),
+                    ],
+                    Expanded(
+                      child: zen ? zenPanes(controller) : panes(controller),
                     ),
-                    const Divider(height: 1),
                   ],
-                  Expanded(
-                    child: zen ? zenPanes(controller) : panes(controller),
-                  ),
-                ],
+                ),
               ),
             ),
           ),

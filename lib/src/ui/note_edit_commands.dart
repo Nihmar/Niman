@@ -327,7 +327,7 @@ final class NoteEditCommands {
       active: activeFormats.value,
       headingLevel: level,
       run: run,
-      onImage: insertImage,
+      onImage: libraryRoot() == null ? null : insertImage,
       onFootnote: _insertFootnote,
       onPasteMarkdown: pasteAsMarkdown(),
       pastesPlain: pastesPlain(),

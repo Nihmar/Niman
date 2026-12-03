@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/ui/action_sheet.dart';
@@ -37,20 +39,6 @@ final class FormatPanelGrid extends StatelessWidget {
   /// the heading strip as short, and no scrolling.
   final bool dense;
 
-  /// The controls that are not on or off: they run, and leave nothing lit.
-  static const Set<ToolbarItem> _plain = {
-    ToolbarItem.outdent,
-    ToolbarItem.indent,
-    ToolbarItem.image,
-    ToolbarItem.embedNote,
-    ToolbarItem.table,
-    ToolbarItem.columns,
-    ToolbarItem.eisenhower,
-    ToolbarItem.mathBlock,
-    ToolbarItem.footnote,
-    ToolbarItem.rule,
-  };
-
   static const double _padding = 12;
   static const double _gap = 8;
   static const double _maxWidth = 560;
@@ -73,13 +61,20 @@ final class FormatPanelGrid extends StatelessWidget {
       builder: (context, constraints) {
         final rows = (_items.length / tab.columns).ceil();
         final stripped = _strip.isNotEmpty;
+        final strip = stripped
+            ? FormatPanelHeadings.heightFor(
+                context,
+                items: _strip,
+                width: math.min(constraints.maxWidth - 2 * _padding, _maxWidth),
+              )
+            : 0.0;
         // What the rows share: the panel's height less its padding, the
         // strip and the gaps. Never less than a thumb's target, and past
         // that the page scrolls.
         final room =
             constraints.maxHeight -
             2 * _padding -
-            (stripped ? FormatPanelHeadings.height + _padding : 0) -
+            (stripped ? strip + _padding : 0) -
             _gap * (rows - 1);
         final height = (room / rows).clamp(
           FormatPanelTile.defaultHeight,
@@ -163,7 +158,7 @@ final class FormatPanelGrid extends StatelessWidget {
       icon: item.icon,
       label: item.label,
       active: active.contains(item),
-      toggle: !_plain.contains(item),
+      toggle: item.toggles,
       minHeight: height,
       dense: dense,
       onPressed: (tile) => _press(item, tile),

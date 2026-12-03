@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/ui/format_panel_grid.dart';
+import 'package:niman/src/ui/format_panel_presence.dart';
 import 'package:niman/src/ui/note_edit_commands.dart';
 import 'package:niman/src/ui/note_format_panel_state.dart';
 
@@ -46,19 +47,27 @@ final class NoteFormatPanel extends StatefulWidget {
 final class _NoteFormatPanelState extends State<NoteFormatPanel>
     with WidgetsBindingObserver {
   bool _measuring = false;
+  FormatPanelPresence? _presence;
 
   @override
   void initState() {
     super.initState();
     widget.state.hosted = true;
+    widget.state.addListener(_report);
     WidgetsBinding.instance.addObserver(this);
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _presence = FormatPanelScope.maybeOf(context);
     widget.state.metricsChanged(View.of(context), silent: true);
   }
+
+  /// Tells the shell whether the panel is on screen: with it up the keyboard
+  /// is away, and the shell must not take that for the end of writing.
+  void _report() =>
+      _presence?.report(widget.state, showing: widget.state.showing);
 
   @override
   void didChangeMetrics() {
@@ -68,6 +77,15 @@ final class _NoteFormatPanelState extends State<NoteFormatPanel>
   @override
   void dispose() {
     widget.state.hosted = false;
+    widget.state.removeListener(_report);
+    // The shell rebuilds on the report, which a tree being torn down cannot
+    // take: it hears it once the frame is over.
+    if (_presence case final presence? when widget.state.showing) {
+      final state = widget.state;
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => presence.report(state, showing: false),
+      );
+    }
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

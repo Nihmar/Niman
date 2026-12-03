@@ -11,6 +11,8 @@ final class EditorToolbarButton {
     required this.tooltip,
     required this.onPressed,
     this.onPressedAt,
+    this.label,
+    this.toggles = false,
     this.active = false,
     this.enabled = true,
     this.group,
@@ -25,6 +27,15 @@ final class EditorToolbarButton {
   /// The button's long-press tooltip.
   final String tooltip;
 
+  /// What a screen reader calls the button: its name without the keys the
+  /// tooltip adds. Null reads the [tooltip].
+  final String? label;
+
+  /// Whether the button is an on/off one, and says so to a screen reader:
+  /// pressed while [active]. A button that only runs — an indent, an
+  /// insert — has no state to report (#1413).
+  final bool toggles;
+
   /// The button's action.
   final VoidCallback onPressed;
 
@@ -32,6 +43,18 @@ final class EditorToolbarButton {
   /// the place on screen it was pressed in — the button, or the overflow
   /// button holding it — for a pointer's menu to grow from (#780).
   final ValueChanged<Rect?>? onPressedAt;
+
+  /// The button as a screen reader meets it: named, a button, and on or off
+  /// where it toggles. [child] is drawn; what it holds is left out.
+  Widget semantics({required Widget child, VoidCallback? onTap}) => Semantics(
+    button: true,
+    enabled: enabled,
+    toggled: toggles ? active : null,
+    label: label ?? tooltip,
+    onTap: onTap,
+    excludeSemantics: true,
+    child: child,
+  );
 
   /// Runs the button's action as pressed in [context]'s widget.
   void pressIn(BuildContext context) => switch (onPressedAt) {
@@ -214,30 +237,35 @@ final class EditorToolbar extends StatelessWidget {
             Tooltip(
               message: button.tooltip,
               child: Builder(
-                builder: (context) => InkWell(
-                  key: button.key,
+                builder: (context) => button.semantics(
                   onTap: button.enabled ? () => button.pressIn(context) : null,
-                  canRequestFocus: false,
-                  child: Padding(
-                    padding: _margin,
-                    child: Container(
-                      padding: _pad,
-                      decoration: button.active
-                          ? BoxDecoration(
-                              color: theme.colorScheme.primaryContainer,
-                              borderRadius: BorderRadius.circular(
-                                dense ? 6 : 10,
-                              ),
-                            )
-                          : null,
-                      child: Icon(
-                        button.icon,
-                        size: _iconSize,
-                        color: !button.enabled
-                            ? theme.disabledColor
-                            : button.active
-                            ? theme.colorScheme.onPrimaryContainer
+                  child: InkWell(
+                    key: button.key,
+                    onTap: button.enabled
+                        ? () => button.pressIn(context)
+                        : null,
+                    canRequestFocus: false,
+                    child: Padding(
+                      padding: _margin,
+                      child: Container(
+                        padding: _pad,
+                        decoration: button.active
+                            ? BoxDecoration(
+                                color: theme.colorScheme.primaryContainer,
+                                borderRadius: BorderRadius.circular(
+                                  dense ? 6 : 10,
+                                ),
+                              )
                             : null,
+                        child: Icon(
+                          button.icon,
+                          size: _iconSize,
+                          color: !button.enabled
+                              ? theme.disabledColor
+                              : button.active
+                              ? theme.colorScheme.onPrimaryContainer
+                              : null,
+                        ),
                       ),
                     ),
                   ),
@@ -264,24 +292,27 @@ final class EditorToolbar extends StatelessWidget {
       key: const Key('editor-toolbar-overflow'),
       menuChildren: [
         for (final button in buttons.skip(from))
-          MenuItemButton(
-            key: button.key,
-            onPressed: button.enabled ? () => button.pressIn(anchor) : null,
-            // A format on at the caret reads as on here too (#788), as the
-            // pressed button does in the row: the same tint, and a check
-            // a menu row says "on" with.
-            style: button.active
-                ? MenuItemButton.styleFrom(
-                    backgroundColor: theme.colorScheme.primaryContainer,
-                    foregroundColor: theme.colorScheme.onPrimaryContainer,
-                    iconColor: theme.colorScheme.onPrimaryContainer,
-                  )
-                : null,
-            leadingIcon: Icon(button.icon, size: theme.menuIconSize),
-            trailingIcon: button.active
-                ? Icon(Icons.check, size: theme.menuIconSize)
-                : null,
-            child: Text(button.tooltip),
+          Semantics(
+            toggled: button.toggles ? button.active : null,
+            child: MenuItemButton(
+              key: button.key,
+              onPressed: button.enabled ? () => button.pressIn(anchor) : null,
+              // A format on at the caret reads as on here too (#788), as the
+              // pressed button does in the row: the same tint, and a check
+              // a menu row says "on" with.
+              style: button.active
+                  ? MenuItemButton.styleFrom(
+                      backgroundColor: theme.colorScheme.primaryContainer,
+                      foregroundColor: theme.colorScheme.onPrimaryContainer,
+                      iconColor: theme.colorScheme.onPrimaryContainer,
+                    )
+                  : null,
+              leadingIcon: Icon(button.icon, size: theme.menuIconSize),
+              trailingIcon: button.active
+                  ? Icon(Icons.check, size: theme.menuIconSize)
+                  : null,
+              child: Text(button.tooltip),
+            ),
           ),
       ],
       builder: (context, controller, _) => Tooltip(

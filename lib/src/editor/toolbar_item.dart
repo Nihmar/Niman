@@ -150,6 +150,23 @@ enum ToolbarItem {
   /// Whether the button is on the toolbar before the user chooses.
   bool get shownByDefault => !startHidden.contains(this);
 
+  /// Whether the button is an on/off one, and says so to a screen reader
+  /// (#1413). The others run and leave nothing lit: an indent, an insert.
+  bool get toggles => !_plain.contains(this);
+
+  static const Set<ToolbarItem> _plain = {
+    ToolbarItem.outdent,
+    ToolbarItem.indent,
+    ToolbarItem.image,
+    ToolbarItem.embedNote,
+    ToolbarItem.table,
+    ToolbarItem.columns,
+    ToolbarItem.eisenhower,
+    ToolbarItem.mathBlock,
+    ToolbarItem.footnote,
+    ToolbarItem.rule,
+  };
+
   final String _key;
 
   /// The button's icon, in the toolbar and in the settings list.
