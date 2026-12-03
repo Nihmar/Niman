@@ -8,6 +8,7 @@ import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/diagram_builder/row_menu.dart';
+import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// One message of a sequence (#1415): who sends it to whom, how its arrow
@@ -86,7 +87,8 @@ final class SequenceMessageRow extends StatelessWidget {
                 onSelected: (kind) => onChanged(message.copyWith(kind: kind)),
                 itemBuilder: (context) => [
                   for (final kind in MessageKind.values)
-                    PopupMenuItem<MessageKind>(
+                    menuItem<MessageKind>(
+                      context,
                       value: kind,
                       child: Row(
                         children: [

@@ -6,6 +6,7 @@ import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/diagram_builder/row_menu.dart';
 import 'package:niman/src/ui/diagram_builder/step_shape_glyph.dart';
+import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// One step of a flowchart (#1415): a handle, its shape, its label and, in
@@ -65,7 +66,8 @@ final class FlowchartStepRow extends StatelessWidget {
             onSelected: onShape,
             itemBuilder: (context) => [
               for (final shape in StepShape.values)
-                PopupMenuItem<StepShape>(
+                menuItem<StepShape>(
+                  context,
                   value: shape,
                   child: Row(
                     children: [

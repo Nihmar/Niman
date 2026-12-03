@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/diagram_builder/row_action.dart';
+import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The more menu of a row: [actions], reported to [onAction].
@@ -32,7 +33,8 @@ final class RowMenu extends StatelessWidget {
     onSelected: onAction,
     itemBuilder: (context) => [
       for (final action in actions)
-        PopupMenuItem<RowAction>(
+        menuItem<RowAction>(
+          context,
           value: action,
           child: Row(
             children: [
