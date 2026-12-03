@@ -62,6 +62,17 @@ greyed when there is nothing to undo or redo — and, on a phone, also in the
 overflow of the toolbar over a selection once there is something to undo (#1336). A phone or a tablet with no
 keyboard has them there and nowhere else.
 
+The format panel ([editing](editing.md#the-format-panel)) is on every
+platform, with the same three tabs — Format, Paragraph, Insert — and the same
+commands, and only its shape follows the surface. Where a soft keyboard is, on
+Android and iOS, a phone or a tablet, the panel takes the keyboard's place at
+the keyboard's last height, from the **¶** button at the end of the toolbar
+row; where a pointer is, on Linux, Windows and macOS, it is a popover under
+that button, opened by `Ctrl+.` too (`⌃.` on a Mac). A tablet with a hardware
+keyboard, or Samsung DeX, has no keyboard height to copy and opens the panel at
+a default one. The tablet's tree stays aside while the panel is up, as it does
+for the keyboard.
+
 ## Android
 
 - **Android version:** Android 11 and later (minSdk 30, the oldest with
@@ -325,6 +336,10 @@ list at the end says what else it still lacks.
   key where the note needs that key first (`⌘B` stays bold). Niman's icon
   in the menu bar, drawn in the bar's own black or white, opens the quick
   actions menu. Keys use `⌘` (see [shortcuts](shortcuts.md)).
+- **The format panel** is the popover of Linux and Windows, on `⌃.` because
+  `⌘.` is the system's cancel (see [editing](editing.md#the-format-panel)). It
+  is built and tested the way CI tests the other platforms' — widget tests and
+  the key-binding tests — and has not been tried on a Mac.
 - **Reminders** for `todo.txt` and `calendar.txt` are scheduled with the
   system, so they arrive with Niman closed, as on Android; macOS asks for
   permission the first time one is set.
@@ -442,6 +457,14 @@ page says of Android's screens holds there.
 - **Transcription** reads WAV and, decoded by the system, m4a, mp3, AAC
   and the other formats iOS plays.
 - **Link preview** is a long press in the read view, as on Android.
+- **The format panel** takes the keyboard's place, as on Android (see
+  [editing](editing.md#the-format-panel)): the soft keyboard is hidden while
+  the editor's input connection stays open, so the caret and the selection
+  stay. That the connection survives the keyboard being hidden is **unverified
+  on iOS**: the panel is built and tested in CI's way only — the suite on a
+  Mac, the app in an iPhone simulator — and never tried on a device. If the
+  connection drops there, the fallback is an input control of the editor's
+  own.
 - **Paste as Markdown** reads the HTML Safari and the other browsers put
   on the clipboard; so does **Convert HTML on paste**.
 - **Slides** keep the screen on while they are presented.
