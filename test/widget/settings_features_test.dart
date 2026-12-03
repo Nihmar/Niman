@@ -12,12 +12,12 @@ import 'package:niman/src/core/settings/features_introduction.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/todo/reminder_cancellation.dart';
 import 'package:niman/src/ui/feature_names.dart';
-import 'package:niman/src/ui/features/features_host.dart';
 import 'package:niman/src/ui/features/settings_features.dart';
 import 'package:niman/src/ui/features_link.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -39,7 +39,7 @@ void main() {
   /// Pumps the screen over a home route, so leaving it has a place to go.
   Future<void> pump(
     WidgetTester tester, {
-    FeaturesHost host = const FeaturesHost(),
+    SettingsHost host = const SettingsHost(),
     Size size = const Size(900, 1800),
   }) async {
     tester.view.physicalSize = size;
@@ -298,7 +298,7 @@ void main() {
 
     testWidgets('a switch that cancelled reminders says how many, and Undo '
         'turns it back on', (tester) async {
-      await pump(tester, host: FeaturesHost(featureReconcile: three));
+      await pump(tester, host: SettingsHost(featureReconcile: three));
 
       await flip(tester, LibraryFeature.todo);
       expect(controller.features.value.isOn(LibraryFeature.todo), isFalse);
@@ -319,7 +319,7 @@ void main() {
     testWidgets('Undo leaves the switches changed since as they are', (
       tester,
     ) async {
-      await pump(tester, host: FeaturesHost(featureReconcile: three));
+      await pump(tester, host: SettingsHost(featureReconcile: three));
       await flip(tester, LibraryFeature.todo);
       await flip(tester, LibraryFeature.capture);
 
@@ -329,7 +329,7 @@ void main() {
     });
 
     testWidgets('a preset that turned Todo off says it too', (tester) async {
-      await pump(tester, host: FeaturesHost(featureReconcile: three));
+      await pump(tester, host: SettingsHost(featureReconcile: three));
       await tester.tap(find.byKey(const Key('feature-preset-notesOnly')));
       await tester.pumpAndSettle();
       expect(
@@ -343,7 +343,7 @@ void main() {
       var asked = 0;
       await pump(
         tester,
-        host: FeaturesHost(
+        host: SettingsHost(
           featureReconcile: () async {
             asked++;
             return ReminderCancellation.none;
@@ -362,7 +362,7 @@ void main() {
     testWidgets('one reminder is said in the singular', (tester) async {
       await pump(
         tester,
-        host: FeaturesHost(
+        host: SettingsHost(
           featureReconcile: () async => const ReminderCancellation(todo: 1),
         ),
       );
@@ -384,7 +384,7 @@ void main() {
     ) async {
       await pump(
         tester,
-        host: const FeaturesHost(introduction: FeaturesIntroduction.existing),
+        host: const SettingsHost(introduction: FeaturesIntroduction.existing),
       );
       expect(find.text(AppStrings.featuresIntroTitle), findsOneWidget);
       expect(find.text(AppStrings.featuresIntroBody), findsOneWidget);
@@ -400,7 +400,7 @@ void main() {
     testWidgets('back records it', (tester) async {
       await pump(
         tester,
-        host: const FeaturesHost(introduction: FeaturesIntroduction.existing),
+        host: const SettingsHost(introduction: FeaturesIntroduction.existing),
       );
       await tester.pageBack();
       await tester.pumpAndSettle();
@@ -412,7 +412,7 @@ void main() {
       controller.pendingIntroduction = FeaturesIntroduction.existing;
       await pump(
         tester,
-        host: const FeaturesHost(introduction: FeaturesIntroduction.existing),
+        host: const SettingsHost(introduction: FeaturesIntroduction.existing),
       );
       await flip(tester, LibraryFeature.capture);
       await tester.pump(const Duration(seconds: 5));
@@ -439,7 +439,7 @@ void main() {
     ) async {
       await pump(
         tester,
-        host: const FeaturesHost(introduction: FeaturesIntroduction.created),
+        host: const SettingsHost(introduction: FeaturesIntroduction.created),
       );
       expect(find.text(AppStrings.featuresCreatedTitle), findsOneWidget);
       expect(find.text(AppStrings.featuresCreatedBody), findsOneWidget);

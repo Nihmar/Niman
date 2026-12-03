@@ -9,9 +9,9 @@ import 'package:niman/src/ui/features/feature_presets_strip.dart';
 import 'package:niman/src/ui/features/feature_row.dart';
 import 'package:niman/src/ui/features/feature_sections.dart';
 import 'package:niman/src/ui/features/features_editor.dart';
-import 'package:niman/src/ui/features/features_host.dart';
 import 'package:niman/src/ui/features/features_introduction_card.dart';
 import 'package:niman/src/ui/settings_area.dart';
+import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -32,7 +32,7 @@ final class SettingsFeaturesScreen extends StatefulWidget {
   /// around it gives (the reminder count, the introduction to open with).
   const new({
     required this.controller,
-    this.host = const FeaturesHost(),
+    this.host = const SettingsHost(),
     this.highlight,
     super.key,
   });
@@ -41,7 +41,7 @@ final class SettingsFeaturesScreen extends StatefulWidget {
   final LibrarySession controller;
 
   /// What the shell around the screen gives it.
-  final FeaturesHost host;
+  final SettingsHost host;
 
   /// The row the settings search landed on, flashed once.
   final Key? highlight;

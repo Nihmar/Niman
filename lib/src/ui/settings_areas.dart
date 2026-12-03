@@ -11,7 +11,6 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
-import 'package:niman/src/ui/features/features_host.dart';
 import 'package:niman/src/ui/features/settings_features.dart';
 import 'package:niman/src/ui/features_link.dart';
 import 'package:niman/src/ui/journal/settings_journal.dart';
@@ -26,6 +25,7 @@ import 'package:niman/src/ui/settings_dictionaries.dart';
 import 'package:niman/src/ui/settings_editor.dart';
 import 'package:niman/src/ui/settings_export.dart';
 import 'package:niman/src/ui/settings_folders_paths.dart';
+import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_navigation_layout.dart';
 import 'package:niman/src/ui/settings_reminders.dart';
 import 'package:niman/src/ui/settings_themes.dart';
@@ -178,7 +178,7 @@ List<SettingsArea> settingsAreas({
   required bool keyboardAttached,
   OcrInstallation? ocr,
   String? version,
-  FeaturesHost featuresHost = const FeaturesHost(),
+  SettingsHost host = const SettingsHost(),
   void Function(SettingsAreaId area, Key? row)? openArea,
 }) {
   final sync = controller.sync;
@@ -325,7 +325,7 @@ List<SettingsArea> settingsAreas({
       title: AppStrings.featuresTitle,
       build: (highlight) => SettingsFeaturesScreen(
         controller: controller,
-        host: featuresHost,
+        host: host,
         highlight: highlight,
       ),
     ),

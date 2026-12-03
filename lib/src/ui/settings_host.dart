@@ -1,10 +1,10 @@
 import 'package:niman/src/core/settings/features_introduction.dart';
 import 'package:niman/src/todo/reminder_cancellation.dart';
 
-/// What the Features screen asks of the shell around it (#1109), given down
-/// through the settings the way the transcription models and the spell
-/// checker are.
-final class FeaturesHost {
+/// What the settings ask of the shell around them, given down through the
+/// settings the way the transcription models and the spell checker are:
+/// today the Features screen's reconcile and introduction (#1109).
+final class SettingsHost {
   /// A host with the [featureReconcile] of the shell's todo controller, and
   /// the [introduction] the screen opens with.
   const new({
@@ -25,8 +25,8 @@ final class FeaturesHost {
   final FeaturesIntroduction introduction;
 
   /// This host with [introduction] set.
-  FeaturesHost withIntroduction(FeaturesIntroduction introduction) =>
-      FeaturesHost(
+  SettingsHost withIntroduction(FeaturesIntroduction introduction) =>
+      SettingsHost(
         featureReconcile: featureReconcile,
         introduction: introduction,
       );

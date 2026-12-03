@@ -12,7 +12,6 @@ import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/todo/reminders.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/capture/capture_flow.dart';
-import 'package:niman/src/ui/features/features_host.dart';
 import 'package:niman/src/ui/home/action_runner.dart';
 import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_note_action.dart';
@@ -21,6 +20,7 @@ import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/quick_note_tab.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_tab.dart';
 import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
@@ -75,7 +75,7 @@ final class ShellTabBodies {
     required this.treeMenus,
     required this.syncActions,
     required this.windows,
-    required this.featuresHost,
+    required this.host,
     required this.unsaved,
     required this.reminders,
     required this.spellCheck,
@@ -151,7 +151,7 @@ final class ShellTabBodies {
   final ShellWindows windows;
 
   /// What Settings → Features asks of the shell.
-  final FeaturesHost featuresHost;
+  final SettingsHost host;
 
   /// The notes with unsaved edits.
   final UnsavedTracker unsaved;
@@ -254,7 +254,7 @@ final class ShellTabBodies {
         transcription: transcription,
         ocr: ocr,
         target: _settingsTarget,
-        featuresHost: featuresHost,
+        host: host,
       ),
     };
   }

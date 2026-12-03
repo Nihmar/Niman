@@ -5,9 +5,9 @@ import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/device_shape.dart';
-import 'package:niman/src/ui/features/features_host.dart';
 import 'package:niman/src/ui/settings.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_navigation.dart';
 import 'package:niman/src/ui/settings_section_pane.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
@@ -29,7 +29,7 @@ final class SettingsTab extends StatefulWidget {
     this.ocr,
     this.libraryRows = true,
     this.target,
-    this.featuresHost = const FeaturesHost(),
+    this.host = const SettingsHost(),
     super.key,
   });
 
@@ -59,7 +59,7 @@ final class SettingsTab extends StatefulWidget {
 
   /// What the Features area asks of the shell (#1109): the reminder count
   /// for its snackbar, and the introduction a normal open asked for.
-  final FeaturesHost featuresHost;
+  final SettingsHost host;
 
   /// The left column's width: the areas' names and the search, no more.
   static const double listWidth = 280;
@@ -93,7 +93,7 @@ final class _SettingsTabState extends State<SettingsTab> {
             ocr: widget.ocr,
             libraryRows: widget.libraryRows,
             target: widget.target,
-            featuresHost: widget.featuresHost,
+            host: widget.host,
           );
         }
         return Row(
@@ -109,7 +109,7 @@ final class _SettingsTabState extends State<SettingsTab> {
                 navigation: _navigation,
                 libraryRows: widget.libraryRows,
                 target: widget.target,
-                featuresHost: widget.featuresHost,
+                host: widget.host,
               ),
             ),
             const VerticalDivider(width: 1),
@@ -123,7 +123,7 @@ final class _SettingsTabState extends State<SettingsTab> {
                   transcription: widget.transcription,
                   ocr: widget.ocr,
                   keyboardAttached: true,
-                  featuresHost: widget.featuresHost,
+                  host: widget.host,
                   openArea: (area, row) =>
                       _navigation.select(area, highlight: row),
                 ),
