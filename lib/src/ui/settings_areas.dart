@@ -290,8 +290,11 @@ List<SettingsArea> settingsAreas({
       rowKey: const Key('settings-area-export'),
       icon: () => Icons.ios_share,
       title: AppStrings.settingsSectionExport,
-      build: (highlight) =>
-          SettingsExportScreen(controller: controller, highlight: highlight),
+      build: (highlight) => SettingsExportScreen(
+        controller: controller,
+        exports: host.exports,
+        highlight: highlight,
+      ),
     ),
     // A test build lists it too, to say why it has nothing to check (#900),
     // and so does iOS, which the App Store updates.

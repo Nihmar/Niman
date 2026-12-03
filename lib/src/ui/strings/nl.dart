@@ -2147,6 +2147,14 @@ final class DutchStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Bibliotheek exporteren…';
   @override
+  String get exportNoteTitle => 'Notitie exporteren…';
+  @override
+  String get exportNoteOpenOne => 'Open een notitie om die te exporteren';
+  @override
+  String exportFolderHint(String action) =>
+      'Om een map te exporteren, open je het menu op de rij ervan in de boom '
+      'en kies je „$action”.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

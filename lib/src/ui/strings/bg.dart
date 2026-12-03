@@ -2141,6 +2141,14 @@ final class BulgarianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Изнасяне на библиотеката…';
   @override
+  String get exportNoteTitle => 'Изнасяне на бележката…';
+  @override
+  String get exportNoteOpenOne => 'Отворете бележка, за да я изнесете';
+  @override
+  String exportFolderHint(String action) =>
+      'За да изнесете папка, отворете менюто на реда ѝ в дървото и изберете '
+      '„$action“.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

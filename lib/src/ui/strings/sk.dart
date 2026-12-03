@@ -2120,6 +2120,14 @@ final class SlovakStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Exportovať knižnicu…';
   @override
+  String get exportNoteTitle => 'Exportovať poznámku…';
+  @override
+  String get exportNoteOpenOne =>
+      'Otvorte poznámku, aby ste ju mohli exportovať';
+  @override
+  String exportFolderHint(String action) =>
+      'Priečinok exportujete z ponuky na jeho riadku v strome: „$action“.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

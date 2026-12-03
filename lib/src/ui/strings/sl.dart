@@ -2116,6 +2116,14 @@ final class SlovenianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Izvozi knjižnico…';
   @override
+  String get exportNoteTitle => 'Izvozi opombo…';
+  @override
+  String get exportNoteOpenOne => 'Odprite opombo, da jo izvozite';
+  @override
+  String exportFolderHint(String action) =>
+      'Če želite izvoziti mapo, v drevesu odprite meni na njeni vrstici in '
+      'izberite „$action“.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

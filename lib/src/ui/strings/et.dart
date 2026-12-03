@@ -2098,6 +2098,13 @@ final class EstonianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Ekspordi teek…';
   @override
+  String get exportNoteTitle => 'Ekspordi märge…';
+  @override
+  String get exportNoteOpenOne => 'Ava märge, et seda eksportida';
+  @override
+  String exportFolderHint(String action) =>
+      'Kausta eksportimiseks ava selle rea menüü puus ja vali „$action“.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

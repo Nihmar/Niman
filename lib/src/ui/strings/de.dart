@@ -2160,6 +2160,14 @@ final class GermanStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Bibliothek exportieren…';
   @override
+  String get exportNoteTitle => 'Notiz exportieren…';
+  @override
+  String get exportNoteOpenOne => 'Eine Notiz öffnen, um sie zu exportieren';
+  @override
+  String exportFolderHint(String action) =>
+      'Um einen Ordner zu exportieren, das Menü seiner Zeile im Baum öffnen '
+      'und „$action“ wählen.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

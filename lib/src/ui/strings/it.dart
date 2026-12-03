@@ -2148,6 +2148,14 @@ final class ItalianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Esporta libreria…';
   @override
+  String get exportNoteTitle => 'Esporta nota…';
+  @override
+  String get exportNoteOpenOne => 'Apri una nota per esportarla';
+  @override
+  String exportFolderHint(String action) =>
+      'Per esportare una cartella, apri il menu della sua riga nell’albero e '
+      'scegli “$action”.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

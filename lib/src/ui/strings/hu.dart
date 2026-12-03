@@ -2135,6 +2135,14 @@ final class HungarianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Könyvtár exportálása…';
   @override
+  String get exportNoteTitle => 'Jegyzet exportálása…';
+  @override
+  String get exportNoteOpenOne => 'Nyisson meg egy jegyzetet az exportáláshoz';
+  @override
+  String exportFolderHint(String action) =>
+      'Mappa exportálásához nyissa meg a sorához tartozó menüt a fában, és '
+      'válassza a „$action” parancsot.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

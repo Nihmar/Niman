@@ -2104,6 +2104,14 @@ final class TurkishStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Kitaplığı dışa aktar…';
   @override
+  String get exportNoteTitle => 'Notu dışa aktar…';
+  @override
+  String get exportNoteOpenOne => 'Dışa aktarmak için bir not açın';
+  @override
+  String exportFolderHint(String action) =>
+      'Bir klasörü dışa aktarmak için ağaçtaki satırının menüsünü açıp '
+      '“$action” seçeneğini seçin.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

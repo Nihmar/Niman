@@ -2140,6 +2140,14 @@ final class FinnishStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Vie kirjasto…';
   @override
+  String get exportNoteTitle => 'Vie muistiinpano…';
+  @override
+  String get exportNoteOpenOne => 'Avaa muistiinpano viedäksesi sen';
+  @override
+  String exportFolderHint(String action) =>
+      'Voit viedä kansion avaamalla sen rivin valikon puussa ja valitsemalla '
+      '”$action”.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

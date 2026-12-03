@@ -211,9 +211,18 @@ tray* (default on: the window's × hides Niman and leaves it running).
 
 ### Export
 
-**Settings → Export** holds what an export is made on, the same for
-every library:
+**Settings → Export** starts an export and holds what an export is made
+on, the same for every library:
 
+- **Export note…** — exports the note on screen: it asks the format and
+  where the file goes, as the note's ⋮ menu does. The row names the note;
+  with none on screen it stays in its place, greyed, and says to open a
+  note first.
+- **Export library…** — exports the whole library as one zip or book, as
+  the palette's *Library: Export library…* does.
+- A folder is exported from its row menu in the tree (**Export folder…**),
+  which the area says in a line under these two. The search finds the two
+  rows too.
 - **PDF paper** — the sheet a PDF export is printed on: A0, A1, A2, A3,
   **A4** (the default), A5, Letter, Legal or Tabloid. A note prints on it
   standing up; a kanban board on its side when its columns fit one row

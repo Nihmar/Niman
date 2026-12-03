@@ -2111,6 +2111,14 @@ final class DanishStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Eksportér bibliotek…';
   @override
+  String get exportNoteTitle => 'Eksportér note…';
+  @override
+  String get exportNoteOpenOne => 'Åbn en note for at eksportere den';
+  @override
+  String exportFolderHint(String action) =>
+      'For at eksportere en mappe skal du åbne menuen på dens række i træet '
+      'og vælge „$action“.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

@@ -2138,6 +2138,14 @@ final class GalicianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Exportar a biblioteca…';
   @override
+  String get exportNoteTitle => 'Exportar a nota…';
+  @override
+  String get exportNoteOpenOne => 'Abre unha nota para exportala';
+  @override
+  String exportFolderHint(String action) =>
+      'Para exportar un cartafol, abre o menú da súa fila na árbore e escolle '
+      '«$action».';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

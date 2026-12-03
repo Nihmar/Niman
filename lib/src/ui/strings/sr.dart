@@ -2122,6 +2122,14 @@ final class SerbianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Извези библиотеку…';
   @override
+  String get exportNoteTitle => 'Извези белешку…';
+  @override
+  String get exportNoteOpenOne => 'Отворите белешку да бисте је извезли';
+  @override
+  String exportFolderHint(String action) =>
+      'Да бисте извезли фасциклу, отворите мени на њеном реду у стаблу и '
+      'изаберите „$action“.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

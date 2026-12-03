@@ -2131,6 +2131,14 @@ final class SwedishStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Exportera bibliotek…';
   @override
+  String get exportNoteTitle => 'Exportera anteckning…';
+  @override
+  String get exportNoteOpenOne => 'Öppna en anteckning för att exportera den';
+  @override
+  String exportFolderHint(String action) =>
+      'Om du vill exportera en mapp öppnar du menyn på dess rad i trädet och '
+      'väljer ”$action”.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

@@ -2118,6 +2118,14 @@ final class LithuanianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Eksportuoti biblioteką…';
   @override
+  String get exportNoteTitle => 'Eksportuoti pastabą…';
+  @override
+  String get exportNoteOpenOne => 'Atidarykite pastabą, kad ją eksportuotumėte';
+  @override
+  String exportFolderHint(String action) =>
+      'Norėdami eksportuoti aplanką, medyje atidarykite jo eilutės meniu ir '
+      'pasirinkite „$action“.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

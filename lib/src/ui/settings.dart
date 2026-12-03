@@ -181,6 +181,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
         openArea: _openArea,
         keyboardAttached: _keyboard.attached,
         libraryRows: widget.libraryRows,
+        exports: widget.host.exports,
       ),
       query,
     );

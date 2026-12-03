@@ -1352,6 +1352,9 @@ final class AppStrings {
   static String get exportFormatHtml => _s.exportFormatHtml;
   static String get exportFolderTitle => _s.exportFolderTitle;
   static String get exportLibraryTitle => _s.exportLibraryTitle;
+  static String get exportNoteTitle => _s.exportNoteTitle;
+  static String get exportNoteOpenOne => _s.exportNoteOpenOne;
+  static String exportFolderHint(String action) => _s.exportFolderHint(action);
   static String get exportFormatPdf => _s.exportFormatPdf;
   static String get exportFormatEpub => _s.exportFormatEpub;
   static String get exportEpubNoMetadataTitle => _s.exportEpubNoMetadataTitle;

@@ -1120,6 +1120,9 @@ abstract base class Strings {
   String get exportFormatHtml;
   String get exportFolderTitle;
   String get exportLibraryTitle;
+  String get exportNoteTitle;
+  String get exportNoteOpenOne;
+  String exportFolderHint(String action);
   String get exportFormatPdf;
   String get exportFormatEpub;
 

@@ -2134,6 +2134,14 @@ final class PortugueseStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Exportar biblioteca…';
   @override
+  String get exportNoteTitle => 'Exportar nota…';
+  @override
+  String get exportNoteOpenOne => 'Abra uma nota para exportá-la';
+  @override
+  String exportFolderHint(String action) =>
+      'Para exportar uma pasta, abra o menu da linha dela na árvore e escolha '
+      '“$action”.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

@@ -2100,6 +2100,14 @@ final class EnglishStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Export library…';
   @override
+  String get exportNoteTitle => 'Export note…';
+  @override
+  String get exportNoteOpenOne => 'Open a note to export it';
+  @override
+  String exportFolderHint(String action) =>
+      'To export a folder, open the menu on its row in the tree and choose '
+      '“$action”.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

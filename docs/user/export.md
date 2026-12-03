@@ -6,8 +6,8 @@ is yours to keep: no account, no format of ours to get back in.
 
 ## A note
 
-The note's ⋮ menu (**Export…**) or the palette (*Note: Export…*) writes
-one file:
+The note's ⋮ menu (**Export…**), the palette (*Note: Export…*) or
+**Settings → Export → Export note…** writes one file:
 
 - **Markdown** — the note as it stands, under its own name (`Notes/it.md`
   becomes `it.md`).
@@ -157,8 +157,8 @@ move the note and it is a new book). Two notes are two books.
 ## A folder, or the whole library
 
 The row menu on a folder (**Export folder…**), the tree's empty space
-(**Export library…**), or the palette (*Library: Export library…*) writes
-one zip:
+(**Export library…**), the palette (*Library: Export library…*) or
+**Settings → Export → Export library…** writes one zip:
 
 - **Markdown** — the subtree as it is on disk, attachments included.
 - **HTML** — every Markdown note as a page at its own relative path, the
