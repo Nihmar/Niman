@@ -228,7 +228,9 @@ final class ShellExportFlow {
     BuildContext context, {
     Rect? anchor,
   }) {
-    final formats = <Widget>[
+    // The rows close the route they sit in: the caller's own navigator may
+    // be a nested one (the settings window's), not the dialog's.
+    List<Widget> formats(BuildContext context) => [
       for (final format in ExportFormat.values)
         ListTile(
           key: Key('export-format-${format.name}'),
@@ -242,7 +244,10 @@ final class ShellExportFlow {
         builder: (context) => AlertDialog(
           key: const Key('export-dialog'),
           title: Text(AppStrings.exportTitle),
-          content: Column(mainAxisSize: MainAxisSize.min, children: formats),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: formats(context),
+          ),
         ),
       );
     }
@@ -251,7 +256,7 @@ final class ShellExportFlow {
       title: AppStrings.exportTitle,
       sheetKey: const Key('export-sheet'),
       anchor: anchor,
-      items: (context) => formats,
+      items: formats,
     );
   }
 
@@ -422,7 +427,8 @@ final class ShellExportFlow {
     final title = library
         ? AppStrings.exportLibraryTitle
         : AppStrings.exportFolderTitle;
-    final formats = <Widget>[
+    // The rows close the route they sit in, as the note's chooser does.
+    List<Widget> formats(BuildContext context) => [
       for (final format in ExportTreeFormat.values)
         if (format != ExportTreeFormat.pdf || pdfAvailable)
           ListTile(
@@ -437,7 +443,10 @@ final class ShellExportFlow {
         builder: (context) => AlertDialog(
           key: const Key('export-tree-dialog'),
           title: Text(title),
-          content: Column(mainAxisSize: MainAxisSize.min, children: formats),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: formats(context),
+          ),
         ),
       );
     }
@@ -446,7 +455,7 @@ final class ShellExportFlow {
       title: title,
       sheetKey: const Key('export-tree-sheet'),
       anchor: anchor,
-      items: (context) => formats,
+      items: formats,
     );
   }
 
