@@ -5293,6 +5293,223 @@ final class RomanianStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Citirea cărților și a fișierelor PDF';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Diagramă de flux nouă';
+  @override
+  String get diagramBuilderTitleSequence => 'Diagramă de secvență nouă';
+  @override
+  String get diagramBuilderTitlePie => 'Diagramă circulară nouă';
+  @override
+  String get diagramBuilderClose => 'Închide';
+  @override
+  String get diagramBuilderInsert => 'Inserează';
+  @override
+  String get diagramBuilderDiscardTitle => 'Renunți la această diagramă?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Ce ai făcut aici nu este încă în notă.';
+  @override
+  String get diagramBuilderDiscard => 'Renunță';
+  @override
+  String get diagramBuilderKeepEditing => 'Continuă editarea';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Desenat de Niman, așa cum va apărea în notă';
+  @override
+  String get diagramBuilderMermaidText => 'Text Mermaid';
+  @override
+  String get diagramBuilderFit => 'Potrivește în vedere';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Diagramă de flux. Pași: $steps. Săgeți: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Diagramă de secvență. Participanți: $participants. Mesaje și note: '
+      '$items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Diagramă circulară. Felii: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Adaugă un pas ca să vezi diagrama de flux.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Adaugă un participant ca să vezi diagrama.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Adaugă o felie cu o valoare peste zero ca să vezi diagrama.';
+  @override
+  String get diagramBuilderCannotDraw => 'Încă nu se poate desena.';
+  @override
+  String get diagramBuilderMore => 'Mai multe acțiuni';
+  @override
+  String get diagramBuilderDragHandle => 'Trage pentru a reordona';
+  @override
+  String get diagramBuilderLabel => 'Etichetă';
+  @override
+  String get diagramBuilderText => 'Text';
+  @override
+  String get diagramBuilderFrom => 'De la';
+  @override
+  String get diagramBuilderTo => 'La';
+  @override
+  String get diagramBuilderTitle => 'Titlu';
+  @override
+  String get diagramBuilderShowValues => 'Arată valorile';
+  @override
+  String get diagramBuilderSlices => 'Felii';
+  @override
+  String diagramBuilderTotal(String total) => '$total în total';
+  @override
+  String get diagramBuilderAddSlice => 'Felie';
+  @override
+  String get diagramBuilderValue => 'Valoare';
+  @override
+  String get diagramBuilderValueDown => 'Scade valoarea';
+  @override
+  String get diagramBuilderValueUp => 'Crește valoarea';
+  @override
+  String get diagramBuilderValueInvalid => 'Introdu un număr peste zero';
+  @override
+  String get diagramBuilderDirection => 'Direcție';
+  @override
+  String get diagramBuilderDirectionDown => 'Jos';
+  @override
+  String get diagramBuilderDirectionRight => 'Dreapta';
+  @override
+  String get diagramBuilderDirectionUp => 'Sus';
+  @override
+  String get diagramBuilderDirectionLeft => 'Stânga';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Pași $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Săgeți $count';
+  @override
+  String get diagramBuilderAddStep => 'Pas';
+  @override
+  String get diagramBuilderAddChoice => 'Alegere';
+  @override
+  String get diagramBuilderAddArrow => 'Săgeată';
+  @override
+  String get diagramBuilderShape => 'Formă';
+  @override
+  String get diagramBuilderShapeBox => 'Casetă';
+  @override
+  String get diagramBuilderShapeRounded => 'Casetă rotunjită';
+  @override
+  String get diagramBuilderShapePill => 'Pastilă';
+  @override
+  String get diagramBuilderShapeChoice => 'Alegere';
+  @override
+  String get diagramBuilderShapeCircle => 'Cerc';
+  @override
+  String get diagramBuilderNoSteps => 'Niciun pas încă. Adaugă unul mai jos.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Nicio săgeată încă. Unește doi pași cu Săgeată.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Ștergi acest pas?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Dacă îl ștergi, se șterg și săgețile care îl ating: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Editează';
+  @override
+  String get diagramBuilderNewArrow => 'Săgeată nouă';
+  @override
+  String get diagramBuilderEditArrow => 'Editează săgeata';
+  @override
+  String get diagramBuilderSwap => 'Inversează De la și La';
+  @override
+  String get diagramBuilderLine => 'Linie';
+  @override
+  String get diagramBuilderLineSolid => 'Continuă';
+  @override
+  String get diagramBuilderLineDotted => 'Punctată';
+  @override
+  String get diagramBuilderLineThick => 'Groasă';
+  @override
+  String get diagramBuilderLineHidden => 'Ascunsă';
+  @override
+  String get diagramBuilderEnds => 'Capete';
+  @override
+  String get diagramBuilderEndsArrow => 'Săgeată';
+  @override
+  String get diagramBuilderEndsBoth => 'În ambele sensuri';
+  @override
+  String get diagramBuilderEndsNone => 'Niciunul';
+  @override
+  String get diagramBuilderEndsCircle => 'Cerc';
+  @override
+  String get diagramBuilderEndsCross => 'Cruce';
+  @override
+  String get diagramBuilderArrowAdd => 'Adaugă săgeata';
+  @override
+  String get diagramBuilderArrowSave => 'Salvează';
+  @override
+  String get diagramBuilderAddAfter => 'Adaugă un pas după acesta';
+  @override
+  String get diagramBuilderAddBeside => 'Adaugă un pas lângă acesta';
+  @override
+  String get diagramBuilderParticipants => 'Cine participă';
+  @override
+  String get diagramBuilderParticipant => 'Participant';
+  @override
+  String get diagramBuilderActor => 'Actor';
+  @override
+  String get diagramBuilderName => 'Nume';
+  @override
+  String get diagramBuilderMoveLeft => 'Mută la stânga';
+  @override
+  String get diagramBuilderMoveRight => 'Mută la dreapta';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Elimini acest participant?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Dacă îl elimini, se elimină și mesajele și notele care îl menționează: '
+      '$count.';
+  @override
+  String get diagramBuilderRemove => 'Elimină';
+  @override
+  String get diagramBuilderMessages => 'Mesaje, în ordine';
+  @override
+  String get diagramBuilderNoMessages => 'Niciun mesaj încă.';
+  @override
+  String get diagramBuilderAddMessage => 'Mesaj';
+  @override
+  String get diagramBuilderAddNote => 'Notă';
+  @override
+  String get diagramBuilderReply => 'Răspuns';
+  @override
+  String get diagramBuilderMessageKind => 'Stilul săgeții';
+  @override
+  String get diagramBuilderMsgRequest => 'Cerere';
+  @override
+  String get diagramBuilderMsgLine => 'Linie';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Linie întreruptă';
+  @override
+  String get diagramBuilderMsgCross => 'Cruce';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Cruce întreruptă';
+  @override
+  String get diagramBuilderMsgAsync => 'Asincron';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Asincron întrerupt';
+  @override
+  String get diagramBuilderNotePlacement => 'Unde';
+  @override
+  String get diagramBuilderNoteLeft => 'În stânga';
+  @override
+  String get diagramBuilderNoteRight => 'În dreapta';
+  @override
+  String get diagramBuilderNoteOver => 'Deasupra';
+  @override
+  String get diagramBuilderNoteAcross => 'Peste, până la';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Doar unul';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

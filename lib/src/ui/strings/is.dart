@@ -5210,4 +5210,220 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Lestur bóka og PDF-skjala';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Nýtt flæðirit';
+  @override
+  String get diagramBuilderTitleSequence => 'Nýtt runurit';
+  @override
+  String get diagramBuilderTitlePie => 'Nýtt skífurit';
+  @override
+  String get diagramBuilderClose => 'Loka';
+  @override
+  String get diagramBuilderInsert => 'Setja inn';
+  @override
+  String get diagramBuilderDiscardTitle => 'Henda þessu riti?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Það sem þú gerðir hér er ekki enn í minnispunktinum.';
+  @override
+  String get diagramBuilderDiscard => 'Henda';
+  @override
+  String get diagramBuilderKeepEditing => 'Halda áfram að breyta';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Teiknað af Niman, eins og það birtist í minnispunktinum';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid-texti';
+  @override
+  String get diagramBuilderFit => 'Laga að sýn';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Flæðirit. Skref: $steps. Örvar: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Runurit. Þátttakendur: $participants. Skilaboð og athugasemdir: $items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) => 'Skífurit. Sneiðar: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Bættu við skrefi til að sjá flæðiritið.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Bættu við þátttakanda til að sjá ritið.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Bættu við sneið með gildi yfir núlli til að sjá skífuritið.';
+  @override
+  String get diagramBuilderCannotDraw => 'Þetta er ekki hægt að teikna enn.';
+  @override
+  String get diagramBuilderMore => 'Fleiri aðgerðir';
+  @override
+  String get diagramBuilderDragHandle => 'Dragðu til að endurraða';
+  @override
+  String get diagramBuilderLabel => 'Merkimiði';
+  @override
+  String get diagramBuilderText => 'Texti';
+  @override
+  String get diagramBuilderFrom => 'Frá';
+  @override
+  String get diagramBuilderTo => 'Til';
+  @override
+  String get diagramBuilderTitle => 'Titill';
+  @override
+  String get diagramBuilderShowValues => 'Sýna gildi';
+  @override
+  String get diagramBuilderSlices => 'Sneiðar';
+  @override
+  String diagramBuilderTotal(String total) => '$total alls';
+  @override
+  String get diagramBuilderAddSlice => 'Sneið';
+  @override
+  String get diagramBuilderValue => 'Gildi';
+  @override
+  String get diagramBuilderValueDown => 'Lækka gildi';
+  @override
+  String get diagramBuilderValueUp => 'Hækka gildi';
+  @override
+  String get diagramBuilderValueInvalid => 'Sláðu inn tölu yfir núlli';
+  @override
+  String get diagramBuilderDirection => 'Stefna';
+  @override
+  String get diagramBuilderDirectionDown => 'Niður';
+  @override
+  String get diagramBuilderDirectionRight => 'Hægri';
+  @override
+  String get diagramBuilderDirectionUp => 'Upp';
+  @override
+  String get diagramBuilderDirectionLeft => 'Vinstri';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Skref $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Örvar $count';
+  @override
+  String get diagramBuilderAddStep => 'Skref';
+  @override
+  String get diagramBuilderAddChoice => 'Val';
+  @override
+  String get diagramBuilderAddArrow => 'Ör';
+  @override
+  String get diagramBuilderShape => 'Lögun';
+  @override
+  String get diagramBuilderShapeBox => 'Kassi';
+  @override
+  String get diagramBuilderShapeRounded => 'Ávalur kassi';
+  @override
+  String get diagramBuilderShapePill => 'Hylki';
+  @override
+  String get diagramBuilderShapeChoice => 'Val';
+  @override
+  String get diagramBuilderShapeCircle => 'Hringur';
+  @override
+  String get diagramBuilderNoSteps =>
+      'Engin skref enn. Bættu einu við hér að neðan.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Engar örvar enn. Tengdu tvö skref með Ör.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Eyða þessu skrefi?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Ef því er eytt eyðast líka örvarnar sem snerta það: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Breyta';
+  @override
+  String get diagramBuilderNewArrow => 'Ný ör';
+  @override
+  String get diagramBuilderEditArrow => 'Breyta ör';
+  @override
+  String get diagramBuilderSwap => 'Víxla frá og til';
+  @override
+  String get diagramBuilderLine => 'Lína';
+  @override
+  String get diagramBuilderLineSolid => 'Heil';
+  @override
+  String get diagramBuilderLineDotted => 'Punktalína';
+  @override
+  String get diagramBuilderLineThick => 'Þykk';
+  @override
+  String get diagramBuilderLineHidden => 'Falin';
+  @override
+  String get diagramBuilderEnds => 'Endar';
+  @override
+  String get diagramBuilderEndsArrow => 'Ör';
+  @override
+  String get diagramBuilderEndsBoth => 'Báðar leiðir';
+  @override
+  String get diagramBuilderEndsNone => 'Engin';
+  @override
+  String get diagramBuilderEndsCircle => 'Hringur';
+  @override
+  String get diagramBuilderEndsCross => 'Kross';
+  @override
+  String get diagramBuilderArrowAdd => 'Bæta við ör';
+  @override
+  String get diagramBuilderArrowSave => 'Vista';
+  @override
+  String get diagramBuilderAddAfter => 'Bæta við skrefi á eftir þessu';
+  @override
+  String get diagramBuilderAddBeside => 'Bæta við skrefi við hlið þessa';
+  @override
+  String get diagramBuilderParticipants => 'Hverjir taka þátt';
+  @override
+  String get diagramBuilderParticipant => 'Þátttakandi';
+  @override
+  String get diagramBuilderActor => 'Leikari';
+  @override
+  String get diagramBuilderName => 'Nafn';
+  @override
+  String get diagramBuilderMoveLeft => 'Færa til vinstri';
+  @override
+  String get diagramBuilderMoveRight => 'Færa til hægri';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Fjarlægja þennan þátttakanda?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Ef hann er fjarlægður hverfa líka skilaboðin og athugasemdirnar sem '
+      'nefna hann: $count.';
+  @override
+  String get diagramBuilderRemove => 'Fjarlægja';
+  @override
+  String get diagramBuilderMessages => 'Skilaboð, í röð';
+  @override
+  String get diagramBuilderNoMessages => 'Engin skilaboð enn.';
+  @override
+  String get diagramBuilderAddMessage => 'Skilaboð';
+  @override
+  String get diagramBuilderAddNote => 'Athugasemd';
+  @override
+  String get diagramBuilderReply => 'Svar';
+  @override
+  String get diagramBuilderMessageKind => 'Stíll örvar';
+  @override
+  String get diagramBuilderMsgRequest => 'Beiðni';
+  @override
+  String get diagramBuilderMsgLine => 'Lína';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Strikalína';
+  @override
+  String get diagramBuilderMsgCross => 'Kross';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Strikaður kross';
+  @override
+  String get diagramBuilderMsgAsync => 'Ósamstillt';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Strikað ósamstillt';
+  @override
+  String get diagramBuilderNotePlacement => 'Hvar';
+  @override
+  String get diagramBuilderNoteLeft => 'Vinstra megin við';
+  @override
+  String get diagramBuilderNoteRight => 'Hægra megin við';
+  @override
+  String get diagramBuilderNoteOver => 'Yfir';
+  @override
+  String get diagramBuilderNoteAcross => 'Þvert að';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Bara einn';
 }

@@ -5254,4 +5254,220 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Leximi i librave dhe PDF-ve';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Diagramë e re rrjedhe';
+  @override
+  String get diagramBuilderTitleSequence => 'Diagramë e re sekuence';
+  @override
+  String get diagramBuilderTitlePie => 'Grafik i ri qarkor';
+  @override
+  String get diagramBuilderClose => 'Mbyll';
+  @override
+  String get diagramBuilderInsert => 'Fut';
+  @override
+  String get diagramBuilderDiscardTitle => 'Ta heqësh këtë diagramë?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Ajo që ke bërë këtu nuk është ende në shënim.';
+  @override
+  String get diagramBuilderDiscard => 'Hiq';
+  @override
+  String get diagramBuilderKeepEditing => 'Vazhdo redaktimin';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Vizatuar nga Niman, ashtu siç do të shfaqet në shënim';
+  @override
+  String get diagramBuilderMermaidText => 'Teksti Mermaid';
+  @override
+  String get diagramBuilderFit => 'Përshtat në pamje';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Diagramë rrjedhe. Hapa: $steps. Shigjeta: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Diagramë sekuence. Pjesëmarrës: $participants. Mesazhe dhe shënime: '
+      '$items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Grafik qarkor. Fetë: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Shto një hap për të parë diagramën e rrjedhës.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Shto një pjesëmarrës për të parë diagramën.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Shto një fetë me vlerë mbi zero për të parë grafikun.';
+  @override
+  String get diagramBuilderCannotDraw => 'Kjo nuk mund të vizatohet ende.';
+  @override
+  String get diagramBuilderMore => 'Më shumë veprime';
+  @override
+  String get diagramBuilderDragHandle => 'Zvarrit për të ndryshuar renditjen';
+  @override
+  String get diagramBuilderLabel => 'Etiketa';
+  @override
+  String get diagramBuilderText => 'Teksti';
+  @override
+  String get diagramBuilderFrom => 'Nga';
+  @override
+  String get diagramBuilderTo => 'Te';
+  @override
+  String get diagramBuilderTitle => 'Titulli';
+  @override
+  String get diagramBuilderShowValues => 'Shfaq vlerat';
+  @override
+  String get diagramBuilderSlices => 'Fetë';
+  @override
+  String diagramBuilderTotal(String total) => '$total gjithsej';
+  @override
+  String get diagramBuilderAddSlice => 'Fetë';
+  @override
+  String get diagramBuilderValue => 'Vlera';
+  @override
+  String get diagramBuilderValueDown => 'Ul vlerën';
+  @override
+  String get diagramBuilderValueUp => 'Rrit vlerën';
+  @override
+  String get diagramBuilderValueInvalid => 'Fut një numër mbi zero';
+  @override
+  String get diagramBuilderDirection => 'Drejtimi';
+  @override
+  String get diagramBuilderDirectionDown => 'Poshtë';
+  @override
+  String get diagramBuilderDirectionRight => 'Djathtas';
+  @override
+  String get diagramBuilderDirectionUp => 'Lart';
+  @override
+  String get diagramBuilderDirectionLeft => 'Majtas';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Hapa $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Shigjeta $count';
+  @override
+  String get diagramBuilderAddStep => 'Hap';
+  @override
+  String get diagramBuilderAddChoice => 'Zgjedhje';
+  @override
+  String get diagramBuilderAddArrow => 'Shigjetë';
+  @override
+  String get diagramBuilderShape => 'Forma';
+  @override
+  String get diagramBuilderShapeBox => 'Kuti';
+  @override
+  String get diagramBuilderShapeRounded => 'Kuti e rrumbullakët';
+  @override
+  String get diagramBuilderShapePill => 'Kapsulë';
+  @override
+  String get diagramBuilderShapeChoice => 'Zgjedhje';
+  @override
+  String get diagramBuilderShapeCircle => 'Rreth';
+  @override
+  String get diagramBuilderNoSteps => 'Ende pa hapa. Shto një më poshtë.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Ende pa shigjeta. Lidh dy hapa me Shigjetë.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Ta fshish këtë hap?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Fshirja e tij fshin edhe shigjetat që e prekin: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Redakto';
+  @override
+  String get diagramBuilderNewArrow => 'Shigjetë e re';
+  @override
+  String get diagramBuilderEditArrow => 'Redakto shigjetën';
+  @override
+  String get diagramBuilderSwap => 'Ndërro Nga dhe Te';
+  @override
+  String get diagramBuilderLine => 'Vija';
+  @override
+  String get diagramBuilderLineSolid => 'E plotë';
+  @override
+  String get diagramBuilderLineDotted => 'Me pika';
+  @override
+  String get diagramBuilderLineThick => 'E trashë';
+  @override
+  String get diagramBuilderLineHidden => 'E fshehur';
+  @override
+  String get diagramBuilderEnds => 'Skajet';
+  @override
+  String get diagramBuilderEndsArrow => 'Shigjetë';
+  @override
+  String get diagramBuilderEndsBoth => 'Në të dy drejtimet';
+  @override
+  String get diagramBuilderEndsNone => 'Asnjë';
+  @override
+  String get diagramBuilderEndsCircle => 'Rreth';
+  @override
+  String get diagramBuilderEndsCross => 'Kryq';
+  @override
+  String get diagramBuilderArrowAdd => 'Shto shigjetën';
+  @override
+  String get diagramBuilderArrowSave => 'Ruaj';
+  @override
+  String get diagramBuilderAddAfter => 'Shto një hap pas këtij';
+  @override
+  String get diagramBuilderAddBeside => 'Shto një hap pranë këtij';
+  @override
+  String get diagramBuilderParticipants => 'Kush merr pjesë';
+  @override
+  String get diagramBuilderParticipant => 'Pjesëmarrës';
+  @override
+  String get diagramBuilderActor => 'Aktor';
+  @override
+  String get diagramBuilderName => 'Emri';
+  @override
+  String get diagramBuilderMoveLeft => 'Lëviz majtas';
+  @override
+  String get diagramBuilderMoveRight => 'Lëviz djathtas';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Ta heqësh këtë pjesëmarrës?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Heqja e tij heq edhe mesazhet dhe shënimet që e përmendin: $count.';
+  @override
+  String get diagramBuilderRemove => 'Hiq';
+  @override
+  String get diagramBuilderMessages => 'Mesazhet, me radhë';
+  @override
+  String get diagramBuilderNoMessages => 'Ende pa mesazhe.';
+  @override
+  String get diagramBuilderAddMessage => 'Mesazh';
+  @override
+  String get diagramBuilderAddNote => 'Shënim';
+  @override
+  String get diagramBuilderReply => 'Përgjigje';
+  @override
+  String get diagramBuilderMessageKind => 'Stili i shigjetës';
+  @override
+  String get diagramBuilderMsgRequest => 'Kërkesë';
+  @override
+  String get diagramBuilderMsgLine => 'Vijë';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Vijë e ndërprerë';
+  @override
+  String get diagramBuilderMsgCross => 'Kryq';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Kryq i ndërprerë';
+  @override
+  String get diagramBuilderMsgAsync => 'Asinkron';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Asinkron i ndërprerë';
+  @override
+  String get diagramBuilderNotePlacement => 'Ku';
+  @override
+  String get diagramBuilderNoteLeft => 'Në të majtë të';
+  @override
+  String get diagramBuilderNoteRight => 'Në të djathtë të';
+  @override
+  String get diagramBuilderNoteOver => 'Mbi';
+  @override
+  String get diagramBuilderNoteAcross => 'Përtej deri te';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Vetëm një';
 }

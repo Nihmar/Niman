@@ -5373,4 +5373,223 @@ final class GreekStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Ανάγνωση βιβλίων και PDF';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Νέο διάγραμμα ροής';
+  @override
+  String get diagramBuilderTitleSequence => 'Νέο διάγραμμα ακολουθίας';
+  @override
+  String get diagramBuilderTitlePie => 'Νέο διάγραμμα πίτας';
+  @override
+  String get diagramBuilderClose => 'Κλείσιμο';
+  @override
+  String get diagramBuilderInsert => 'Εισαγωγή';
+  @override
+  String get diagramBuilderDiscardTitle => 'Απόρριψη αυτού του διαγράμματος;';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Ό,τι φτιάξατε εδώ δεν είναι ακόμη στη σημείωση.';
+  @override
+  String get diagramBuilderDiscard => 'Απόρριψη';
+  @override
+  String get diagramBuilderKeepEditing => 'Συνέχεια επεξεργασίας';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Σχεδιασμένο από το Niman, όπως θα εμφανιστεί στη σημείωση';
+  @override
+  String get diagramBuilderMermaidText => 'Κείμενο Mermaid';
+  @override
+  String get diagramBuilderFit => 'Προσαρμογή στην προβολή';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Διάγραμμα ροής. Βήματα: $steps. Βέλη: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Διάγραμμα ακολουθίας. Συμμετέχοντες: $participants. Μηνύματα και '
+      'σημειώσεις: $items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Διάγραμμα πίτας. Φέτες: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Προσθέστε ένα βήμα για να δείτε το διάγραμμα ροής.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Προσθέστε έναν συμμετέχοντα για να δείτε το διάγραμμα.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Προσθέστε μια φέτα με τιμή πάνω από το μηδέν για να δείτε την πίτα.';
+  @override
+  String get diagramBuilderCannotDraw => 'Αυτό δεν μπορεί να σχεδιαστεί ακόμη.';
+  @override
+  String get diagramBuilderMore => 'Περισσότερες ενέργειες';
+  @override
+  String get diagramBuilderDragHandle => 'Σύρετε για αναδιάταξη';
+  @override
+  String get diagramBuilderLabel => 'Ετικέτα';
+  @override
+  String get diagramBuilderText => 'Κείμενο';
+  @override
+  String get diagramBuilderFrom => 'Από';
+  @override
+  String get diagramBuilderTo => 'Προς';
+  @override
+  String get diagramBuilderTitle => 'Τίτλος';
+  @override
+  String get diagramBuilderShowValues => 'Εμφάνιση τιμών';
+  @override
+  String get diagramBuilderSlices => 'Φέτες';
+  @override
+  String diagramBuilderTotal(String total) => '$total συνολικά';
+  @override
+  String get diagramBuilderAddSlice => 'Φέτα';
+  @override
+  String get diagramBuilderValue => 'Τιμή';
+  @override
+  String get diagramBuilderValueDown => 'Μείωση τιμής';
+  @override
+  String get diagramBuilderValueUp => 'Αύξηση τιμής';
+  @override
+  String get diagramBuilderValueInvalid =>
+      'Εισαγάγετε έναν αριθμό πάνω από το μηδέν';
+  @override
+  String get diagramBuilderDirection => 'Κατεύθυνση';
+  @override
+  String get diagramBuilderDirectionDown => 'Κάτω';
+  @override
+  String get diagramBuilderDirectionRight => 'Δεξιά';
+  @override
+  String get diagramBuilderDirectionUp => 'Πάνω';
+  @override
+  String get diagramBuilderDirectionLeft => 'Αριστερά';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Βήματα $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Βέλη $count';
+  @override
+  String get diagramBuilderAddStep => 'Βήμα';
+  @override
+  String get diagramBuilderAddChoice => 'Επιλογή';
+  @override
+  String get diagramBuilderAddArrow => 'Βέλος';
+  @override
+  String get diagramBuilderShape => 'Σχήμα';
+  @override
+  String get diagramBuilderShapeBox => 'Πλαίσιο';
+  @override
+  String get diagramBuilderShapeRounded => 'Στρογγυλεμένο πλαίσιο';
+  @override
+  String get diagramBuilderShapePill => 'Κάψουλα';
+  @override
+  String get diagramBuilderShapeChoice => 'Επιλογή';
+  @override
+  String get diagramBuilderShapeCircle => 'Κύκλος';
+  @override
+  String get diagramBuilderNoSteps =>
+      'Δεν υπάρχουν ακόμη βήματα. Προσθέστε ένα παρακάτω.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Δεν υπάρχουν ακόμη βέλη. Συνδέστε δύο βήματα με το Βέλος.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Διαγραφή αυτού του βήματος;';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Με τη διαγραφή του διαγράφονται και τα βέλη που το αγγίζουν: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Επεξεργασία';
+  @override
+  String get diagramBuilderNewArrow => 'Νέο βέλος';
+  @override
+  String get diagramBuilderEditArrow => 'Επεξεργασία βέλους';
+  @override
+  String get diagramBuilderSwap => 'Εναλλαγή αφετηρίας και προορισμού';
+  @override
+  String get diagramBuilderLine => 'Γραμμή';
+  @override
+  String get diagramBuilderLineSolid => 'Συνεχής';
+  @override
+  String get diagramBuilderLineDotted => 'Στικτή';
+  @override
+  String get diagramBuilderLineThick => 'Χοντρή';
+  @override
+  String get diagramBuilderLineHidden => 'Κρυφή';
+  @override
+  String get diagramBuilderEnds => 'Άκρα';
+  @override
+  String get diagramBuilderEndsArrow => 'Βέλος';
+  @override
+  String get diagramBuilderEndsBoth => 'Και προς τις δύο κατευθύνσεις';
+  @override
+  String get diagramBuilderEndsNone => 'Κανένα';
+  @override
+  String get diagramBuilderEndsCircle => 'Κύκλος';
+  @override
+  String get diagramBuilderEndsCross => 'Σταυρός';
+  @override
+  String get diagramBuilderArrowAdd => 'Προσθήκη βέλους';
+  @override
+  String get diagramBuilderArrowSave => 'Αποθήκευση';
+  @override
+  String get diagramBuilderAddAfter => 'Προσθήκη βήματος μετά από αυτό';
+  @override
+  String get diagramBuilderAddBeside => 'Προσθήκη βήματος δίπλα σε αυτό';
+  @override
+  String get diagramBuilderParticipants => 'Ποιοι συμμετέχουν';
+  @override
+  String get diagramBuilderParticipant => 'Συμμετέχων';
+  @override
+  String get diagramBuilderActor => 'Ηθοποιός';
+  @override
+  String get diagramBuilderName => 'Όνομα';
+  @override
+  String get diagramBuilderMoveLeft => 'Μετακίνηση αριστερά';
+  @override
+  String get diagramBuilderMoveRight => 'Μετακίνηση δεξιά';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Αφαίρεση αυτού του συμμετέχοντα;';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Με την αφαίρεσή του αφαιρούνται και τα μηνύματα και οι σημειώσεις που '
+      'τον αναφέρουν: $count.';
+  @override
+  String get diagramBuilderRemove => 'Αφαίρεση';
+  @override
+  String get diagramBuilderMessages => 'Μηνύματα, με τη σειρά';
+  @override
+  String get diagramBuilderNoMessages => 'Δεν υπάρχουν ακόμη μηνύματα.';
+  @override
+  String get diagramBuilderAddMessage => 'Μήνυμα';
+  @override
+  String get diagramBuilderAddNote => 'Σημείωση';
+  @override
+  String get diagramBuilderReply => 'Απάντηση';
+  @override
+  String get diagramBuilderMessageKind => 'Στυλ βέλους';
+  @override
+  String get diagramBuilderMsgRequest => 'Αίτημα';
+  @override
+  String get diagramBuilderMsgLine => 'Γραμμή';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Διακεκομμένη γραμμή';
+  @override
+  String get diagramBuilderMsgCross => 'Σταυρός';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Διακεκομμένος σταυρός';
+  @override
+  String get diagramBuilderMsgAsync => 'Ασύγχρονο';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Διακεκομμένο ασύγχρονο';
+  @override
+  String get diagramBuilderNotePlacement => 'Πού';
+  @override
+  String get diagramBuilderNoteLeft => 'Αριστερά από';
+  @override
+  String get diagramBuilderNoteRight => 'Δεξιά από';
+  @override
+  String get diagramBuilderNoteOver => 'Πάνω από';
+  @override
+  String get diagramBuilderNoteAcross => 'Μέχρι';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Μόνο ένας';
 }

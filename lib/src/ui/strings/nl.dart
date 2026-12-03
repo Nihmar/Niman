@@ -5273,4 +5273,222 @@ final class DutchStrings extends Strings {
 
   @override
   String get shortcutReaderSection => "Boeken en pdf's lezen";
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Nieuw stroomdiagram';
+  @override
+  String get diagramBuilderTitleSequence => 'Nieuw sequentiediagram';
+  @override
+  String get diagramBuilderTitlePie => 'Nieuw taartdiagram';
+  @override
+  String get diagramBuilderClose => 'Sluiten';
+  @override
+  String get diagramBuilderInsert => 'Invoegen';
+  @override
+  String get diagramBuilderDiscardTitle => 'Dit diagram verwerpen?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Wat je hier hebt gemaakt staat nog niet in de notitie.';
+  @override
+  String get diagramBuilderDiscard => 'Verwerpen';
+  @override
+  String get diagramBuilderKeepEditing => 'Doorgaan met bewerken';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Getekend door Niman, zoals het in de notitie komt te staan';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid-tekst';
+  @override
+  String get diagramBuilderFit => 'Aanpassen aan weergave';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Stroomdiagram. Stappen: $steps. Pijlen: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Sequentiediagram. Deelnemers: $participants. Berichten en notities: '
+      '$items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Taartdiagram. Taartpunten: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Voeg een stap toe om het stroomdiagram te zien.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Voeg een deelnemer toe om het diagram te zien.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Voeg een taartpunt met een waarde boven nul toe om de taart te zien.';
+  @override
+  String get diagramBuilderCannotDraw => 'Dit kan nog niet worden getekend.';
+  @override
+  String get diagramBuilderMore => 'Meer acties';
+  @override
+  String get diagramBuilderDragHandle => 'Slepen om te herordenen';
+  @override
+  String get diagramBuilderLabel => 'Label';
+  @override
+  String get diagramBuilderText => 'Tekst';
+  @override
+  String get diagramBuilderFrom => 'Van';
+  @override
+  String get diagramBuilderTo => 'Naar';
+  @override
+  String get diagramBuilderTitle => 'Titel';
+  @override
+  String get diagramBuilderShowValues => 'Waarden tonen';
+  @override
+  String get diagramBuilderSlices => 'Taartpunten';
+  @override
+  String diagramBuilderTotal(String total) => '$total in totaal';
+  @override
+  String get diagramBuilderAddSlice => 'Taartpunt';
+  @override
+  String get diagramBuilderValue => 'Waarde';
+  @override
+  String get diagramBuilderValueDown => 'Waarde verlagen';
+  @override
+  String get diagramBuilderValueUp => 'Waarde verhogen';
+  @override
+  String get diagramBuilderValueInvalid => 'Voer een getal boven nul in';
+  @override
+  String get diagramBuilderDirection => 'Richting';
+  @override
+  String get diagramBuilderDirectionDown => 'Omlaag';
+  @override
+  String get diagramBuilderDirectionRight => 'Rechts';
+  @override
+  String get diagramBuilderDirectionUp => 'Omhoog';
+  @override
+  String get diagramBuilderDirectionLeft => 'Links';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Stappen $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Pijlen $count';
+  @override
+  String get diagramBuilderAddStep => 'Stap';
+  @override
+  String get diagramBuilderAddChoice => 'Keuze';
+  @override
+  String get diagramBuilderAddArrow => 'Pijl';
+  @override
+  String get diagramBuilderShape => 'Vorm';
+  @override
+  String get diagramBuilderShapeBox => 'Rechthoek';
+  @override
+  String get diagramBuilderShapeRounded => 'Afgeronde rechthoek';
+  @override
+  String get diagramBuilderShapePill => 'Pil';
+  @override
+  String get diagramBuilderShapeChoice => 'Keuze';
+  @override
+  String get diagramBuilderShapeCircle => 'Cirkel';
+  @override
+  String get diagramBuilderNoSteps =>
+      'Nog geen stappen. Voeg hieronder een toe.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Nog geen pijlen. Verbind twee stappen met Pijl.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Deze stap verwijderen?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Hierdoor worden ook de pijlen verwijderd die eraan raken: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Bewerken';
+  @override
+  String get diagramBuilderNewArrow => 'Nieuwe pijl';
+  @override
+  String get diagramBuilderEditArrow => 'Pijl bewerken';
+  @override
+  String get diagramBuilderSwap => 'Van en naar omwisselen';
+  @override
+  String get diagramBuilderLine => 'Lijn';
+  @override
+  String get diagramBuilderLineSolid => 'Doorgetrokken';
+  @override
+  String get diagramBuilderLineDotted => 'Gestippeld';
+  @override
+  String get diagramBuilderLineThick => 'Dik';
+  @override
+  String get diagramBuilderLineHidden => 'Verborgen';
+  @override
+  String get diagramBuilderEnds => 'Uiteinden';
+  @override
+  String get diagramBuilderEndsArrow => 'Pijl';
+  @override
+  String get diagramBuilderEndsBoth => 'Beide kanten';
+  @override
+  String get diagramBuilderEndsNone => 'Geen';
+  @override
+  String get diagramBuilderEndsCircle => 'Cirkel';
+  @override
+  String get diagramBuilderEndsCross => 'Kruis';
+  @override
+  String get diagramBuilderArrowAdd => 'Pijl toevoegen';
+  @override
+  String get diagramBuilderArrowSave => 'Opslaan';
+  @override
+  String get diagramBuilderAddAfter => 'Een stap na deze toevoegen';
+  @override
+  String get diagramBuilderAddBeside => 'Een stap naast deze toevoegen';
+  @override
+  String get diagramBuilderParticipants => 'Wie doet mee';
+  @override
+  String get diagramBuilderParticipant => 'Deelnemer';
+  @override
+  String get diagramBuilderActor => 'Actor';
+  @override
+  String get diagramBuilderName => 'Naam';
+  @override
+  String get diagramBuilderMoveLeft => 'Naar links';
+  @override
+  String get diagramBuilderMoveRight => 'Naar rechts';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Deze deelnemer verwijderen?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Hierdoor worden ook de berichten en notities verwijderd die de '
+      'deelnemer noemen: $count.';
+  @override
+  String get diagramBuilderRemove => 'Verwijderen';
+  @override
+  String get diagramBuilderMessages => 'Berichten, op volgorde';
+  @override
+  String get diagramBuilderNoMessages => 'Nog geen berichten.';
+  @override
+  String get diagramBuilderAddMessage => 'Bericht';
+  @override
+  String get diagramBuilderAddNote => 'Notitie';
+  @override
+  String get diagramBuilderReply => 'Antwoord';
+  @override
+  String get diagramBuilderMessageKind => 'Pijlstijl';
+  @override
+  String get diagramBuilderMsgRequest => 'Verzoek';
+  @override
+  String get diagramBuilderMsgLine => 'Lijn';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Gestreepte lijn';
+  @override
+  String get diagramBuilderMsgCross => 'Kruis';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Gestreept kruis';
+  @override
+  String get diagramBuilderMsgAsync => 'Asynchroon';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Gestreept asynchroon';
+  @override
+  String get diagramBuilderNotePlacement => 'Waar';
+  @override
+  String get diagramBuilderNoteLeft => 'Links van';
+  @override
+  String get diagramBuilderNoteRight => 'Rechts van';
+  @override
+  String get diagramBuilderNoteOver => 'Boven';
+  @override
+  String get diagramBuilderNoteAcross => 'Tot en met';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Slechts één';
 }

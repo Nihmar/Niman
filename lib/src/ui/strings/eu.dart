@@ -5275,4 +5275,222 @@ final class BasqueStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Liburuak eta PDFak irakurtzen';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Fluxu-diagrama berria';
+  @override
+  String get diagramBuilderTitleSequence => 'Sekuentzia-diagrama berria';
+  @override
+  String get diagramBuilderTitlePie => 'Sektore-diagrama berria';
+  @override
+  String get diagramBuilderClose => 'Itxi';
+  @override
+  String get diagramBuilderInsert => 'Txertatu';
+  @override
+  String get diagramBuilderDiscardTitle => 'Diagrama hau baztertu?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Hemen egin duzuna ez dago oraindik oharrean.';
+  @override
+  String get diagramBuilderDiscard => 'Baztertu';
+  @override
+  String get diagramBuilderKeepEditing => 'Jarraitu editatzen';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Nimanek marraztua, oharrean agertuko den bezala';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid testua';
+  @override
+  String get diagramBuilderFit => 'Egokitu ikuspegira';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Fluxu-diagrama. Urratsak: $steps. Geziak: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Sekuentzia-diagrama. Parte-hartzaileak: $participants. Mezuak eta '
+      'oharrak: $items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Sektore-diagrama. Sektoreak: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Gehitu urrats bat fluxu-diagrama ikusteko.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Gehitu parte-hartzaile bat diagrama ikusteko.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Gehitu zero baino balio handiagoko sektore bat diagrama ikusteko.';
+  @override
+  String get diagramBuilderCannotDraw => 'Hau ezin da oraindik marraztu.';
+  @override
+  String get diagramBuilderMore => 'Ekintza gehiago';
+  @override
+  String get diagramBuilderDragHandle => 'Arrastatu ordena aldatzeko';
+  @override
+  String get diagramBuilderLabel => 'Etiketa';
+  @override
+  String get diagramBuilderText => 'Testua';
+  @override
+  String get diagramBuilderFrom => 'Nondik';
+  @override
+  String get diagramBuilderTo => 'Nora';
+  @override
+  String get diagramBuilderTitle => 'Izenburua';
+  @override
+  String get diagramBuilderShowValues => 'Erakutsi balioak';
+  @override
+  String get diagramBuilderSlices => 'Sektoreak';
+  @override
+  String diagramBuilderTotal(String total) => '$total guztira';
+  @override
+  String get diagramBuilderAddSlice => 'Sektorea';
+  @override
+  String get diagramBuilderValue => 'Balioa';
+  @override
+  String get diagramBuilderValueDown => 'Txikitu balioa';
+  @override
+  String get diagramBuilderValueUp => 'Handitu balioa';
+  @override
+  String get diagramBuilderValueInvalid =>
+      'Sartu zero baino handiagoa den zenbaki bat';
+  @override
+  String get diagramBuilderDirection => 'Norabidea';
+  @override
+  String get diagramBuilderDirectionDown => 'Behera';
+  @override
+  String get diagramBuilderDirectionRight => 'Eskuinera';
+  @override
+  String get diagramBuilderDirectionUp => 'Gora';
+  @override
+  String get diagramBuilderDirectionLeft => 'Ezkerrera';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Urratsak $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Geziak $count';
+  @override
+  String get diagramBuilderAddStep => 'Urratsa';
+  @override
+  String get diagramBuilderAddChoice => 'Aukera';
+  @override
+  String get diagramBuilderAddArrow => 'Gezia';
+  @override
+  String get diagramBuilderShape => 'Forma';
+  @override
+  String get diagramBuilderShapeBox => 'Kaxa';
+  @override
+  String get diagramBuilderShapeRounded => 'Ertz biribileko kaxa';
+  @override
+  String get diagramBuilderShapePill => 'Kapsula';
+  @override
+  String get diagramBuilderShapeChoice => 'Aukera';
+  @override
+  String get diagramBuilderShapeCircle => 'Zirkulua';
+  @override
+  String get diagramBuilderNoSteps =>
+      'Ez dago urratsik oraindik. Gehitu bat behean.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Ez dago gezirik oraindik. Lotu bi urrats Gezia erabiliz.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Urrats hau ezabatu?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Harekin lotutako geziak ere ezabatuko dira: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Editatu';
+  @override
+  String get diagramBuilderNewArrow => 'Gezi berria';
+  @override
+  String get diagramBuilderEditArrow => 'Editatu gezia';
+  @override
+  String get diagramBuilderSwap => 'Trukatu nondik eta nora';
+  @override
+  String get diagramBuilderLine => 'Lerroa';
+  @override
+  String get diagramBuilderLineSolid => 'Jarraitua';
+  @override
+  String get diagramBuilderLineDotted => 'Puntuduna';
+  @override
+  String get diagramBuilderLineThick => 'Lodia';
+  @override
+  String get diagramBuilderLineHidden => 'Ezkutua';
+  @override
+  String get diagramBuilderEnds => 'Muturrak';
+  @override
+  String get diagramBuilderEndsArrow => 'Gezia';
+  @override
+  String get diagramBuilderEndsBoth => 'Bi norabideetan';
+  @override
+  String get diagramBuilderEndsNone => 'Bat ere ez';
+  @override
+  String get diagramBuilderEndsCircle => 'Zirkulua';
+  @override
+  String get diagramBuilderEndsCross => 'Gurutzea';
+  @override
+  String get diagramBuilderArrowAdd => 'Gehitu gezia';
+  @override
+  String get diagramBuilderArrowSave => 'Gorde';
+  @override
+  String get diagramBuilderAddAfter => 'Gehitu urrats bat honen ondoren';
+  @override
+  String get diagramBuilderAddBeside => 'Gehitu urrats bat honen ondoan';
+  @override
+  String get diagramBuilderParticipants => 'Nork parte hartzen duen';
+  @override
+  String get diagramBuilderParticipant => 'Parte-hartzailea';
+  @override
+  String get diagramBuilderActor => 'Aktorea';
+  @override
+  String get diagramBuilderName => 'Izena';
+  @override
+  String get diagramBuilderMoveLeft => 'Eraman ezkerrera';
+  @override
+  String get diagramBuilderMoveRight => 'Eraman eskuinera';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Parte-hartzaile hau kendu?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Harekin lotutako mezuak eta oharrak ere kenduko dira: $count.';
+  @override
+  String get diagramBuilderRemove => 'Kendu';
+  @override
+  String get diagramBuilderMessages => 'Mezuak, ordenan';
+  @override
+  String get diagramBuilderNoMessages => 'Ez dago mezurik oraindik.';
+  @override
+  String get diagramBuilderAddMessage => 'Mezua';
+  @override
+  String get diagramBuilderAddNote => 'Oharra';
+  @override
+  String get diagramBuilderReply => 'Erantzuna';
+  @override
+  String get diagramBuilderMessageKind => 'Gezi-estiloa';
+  @override
+  String get diagramBuilderMsgRequest => 'Eskaera';
+  @override
+  String get diagramBuilderMsgLine => 'Lerroa';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Lerro etena';
+  @override
+  String get diagramBuilderMsgCross => 'Gurutzea';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Gurutze etena';
+  @override
+  String get diagramBuilderMsgAsync => 'Asinkronoa';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Asinkrono etena';
+  @override
+  String get diagramBuilderNotePlacement => 'Non';
+  @override
+  String get diagramBuilderNoteLeft => 'Ezkerrean';
+  @override
+  String get diagramBuilderNoteRight => 'Eskuinean';
+  @override
+  String get diagramBuilderNoteOver => 'Gainean';
+  @override
+  String get diagramBuilderNoteAcross => 'Honaino';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Bakarra';
 }

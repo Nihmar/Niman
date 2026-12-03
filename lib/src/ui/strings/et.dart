@@ -5158,4 +5158,216 @@ final class EstonianStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Raamatute ja PDF-ide lugemine';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Uus vooskeem';
+  @override
+  String get diagramBuilderTitleSequence => 'Uus jadadiagramm';
+  @override
+  String get diagramBuilderTitlePie => 'Uus sektordiagramm';
+  @override
+  String get diagramBuilderClose => 'Sulge';
+  @override
+  String get diagramBuilderInsert => 'Lisa';
+  @override
+  String get diagramBuilderDiscardTitle => 'Kas loobuda sellest diagrammist?';
+  @override
+  String get diagramBuilderDiscardBody => 'Siin tehtu pole veel märkes.';
+  @override
+  String get diagramBuilderDiscard => 'Loobu';
+  @override
+  String get diagramBuilderKeepEditing => 'Jätka muutmist';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Niman joonistas selle nii, nagu see märkes paistab';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid-tekst';
+  @override
+  String get diagramBuilderFit => 'Mahuta vaatesse';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Vooskeem. Sammud: $steps. Nooled: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Jadadiagramm. Osalejad: $participants. Sõnumid ja märkused: $items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Sektordiagramm. Sektorid: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart => 'Lisa samm, et näha vooskeemi.';
+  @override
+  String get diagramBuilderEmptySequence => 'Lisa osaleja, et näha diagrammi.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Lisa sektor, mille väärtus on üle nulli, et näha diagrammi.';
+  @override
+  String get diagramBuilderCannotDraw => 'Seda ei saa veel joonistada.';
+  @override
+  String get diagramBuilderMore => 'Veel toiminguid';
+  @override
+  String get diagramBuilderDragHandle => 'Lohista järjestamiseks';
+  @override
+  String get diagramBuilderLabel => 'Silt';
+  @override
+  String get diagramBuilderText => 'Tekst';
+  @override
+  String get diagramBuilderFrom => 'Kust';
+  @override
+  String get diagramBuilderTo => 'Kuhu';
+  @override
+  String get diagramBuilderTitle => 'Pealkiri';
+  @override
+  String get diagramBuilderShowValues => 'Näita väärtusi';
+  @override
+  String get diagramBuilderSlices => 'Sektorid';
+  @override
+  String diagramBuilderTotal(String total) => 'Kokku $total';
+  @override
+  String get diagramBuilderAddSlice => 'Sektor';
+  @override
+  String get diagramBuilderValue => 'Väärtus';
+  @override
+  String get diagramBuilderValueDown => 'Vähenda väärtust';
+  @override
+  String get diagramBuilderValueUp => 'Suurenda väärtust';
+  @override
+  String get diagramBuilderValueInvalid => 'Sisesta number üle nulli';
+  @override
+  String get diagramBuilderDirection => 'Suund';
+  @override
+  String get diagramBuilderDirectionDown => 'Alla';
+  @override
+  String get diagramBuilderDirectionRight => 'Paremale';
+  @override
+  String get diagramBuilderDirectionUp => 'Üles';
+  @override
+  String get diagramBuilderDirectionLeft => 'Vasakule';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Sammud $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Nooled $count';
+  @override
+  String get diagramBuilderAddStep => 'Samm';
+  @override
+  String get diagramBuilderAddChoice => 'Valik';
+  @override
+  String get diagramBuilderAddArrow => 'Nool';
+  @override
+  String get diagramBuilderShape => 'Kuju';
+  @override
+  String get diagramBuilderShapeBox => 'Kast';
+  @override
+  String get diagramBuilderShapeRounded => 'Ümardatud kast';
+  @override
+  String get diagramBuilderShapePill => 'Kapsel';
+  @override
+  String get diagramBuilderShapeChoice => 'Valik';
+  @override
+  String get diagramBuilderShapeCircle => 'Ring';
+  @override
+  String get diagramBuilderNoSteps => 'Samme pole veel. Lisa allpool üks.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Nooli pole veel. Ühenda kaks sammu noolega.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Kas kustutada see samm?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Samuti kustuvad nooled, mis selle külge puutuvad: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Muuda';
+  @override
+  String get diagramBuilderNewArrow => 'Uus nool';
+  @override
+  String get diagramBuilderEditArrow => 'Muuda noolt';
+  @override
+  String get diagramBuilderSwap => 'Vaheta kust ja kuhu';
+  @override
+  String get diagramBuilderLine => 'Joon';
+  @override
+  String get diagramBuilderLineSolid => 'Pidev';
+  @override
+  String get diagramBuilderLineDotted => 'Punktiir';
+  @override
+  String get diagramBuilderLineThick => 'Paks';
+  @override
+  String get diagramBuilderLineHidden => 'Peidetud';
+  @override
+  String get diagramBuilderEnds => 'Otsad';
+  @override
+  String get diagramBuilderEndsArrow => 'Nool';
+  @override
+  String get diagramBuilderEndsBoth => 'Mõlemal pool';
+  @override
+  String get diagramBuilderEndsNone => 'Puudub';
+  @override
+  String get diagramBuilderEndsCircle => 'Ring';
+  @override
+  String get diagramBuilderEndsCross => 'Rist';
+  @override
+  String get diagramBuilderArrowAdd => 'Lisa nool';
+  @override
+  String get diagramBuilderArrowSave => 'Salvesta';
+  @override
+  String get diagramBuilderAddAfter => 'Lisa samm pärast seda';
+  @override
+  String get diagramBuilderAddBeside => 'Lisa samm selle kõrvale';
+  @override
+  String get diagramBuilderParticipants => 'Osalejad';
+  @override
+  String get diagramBuilderParticipant => 'Osaleja';
+  @override
+  String get diagramBuilderActor => 'Tegutseja';
+  @override
+  String get diagramBuilderName => 'Nimi';
+  @override
+  String get diagramBuilderMoveLeft => 'Liiguta vasakule';
+  @override
+  String get diagramBuilderMoveRight => 'Liiguta paremale';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Kas eemaldada see osaleja?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Samuti eemaldatakse sõnumid ja märkused, mis teda nimetavad: $count.';
+  @override
+  String get diagramBuilderRemove => 'Eemalda';
+  @override
+  String get diagramBuilderMessages => 'Sõnumid järjekorras';
+  @override
+  String get diagramBuilderNoMessages => 'Sõnumeid pole veel.';
+  @override
+  String get diagramBuilderAddMessage => 'Sõnum';
+  @override
+  String get diagramBuilderAddNote => 'Märkus';
+  @override
+  String get diagramBuilderReply => 'Vastus';
+  @override
+  String get diagramBuilderMessageKind => 'Noole stiil';
+  @override
+  String get diagramBuilderMsgRequest => 'Päring';
+  @override
+  String get diagramBuilderMsgLine => 'Joon';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Katkendjoon';
+  @override
+  String get diagramBuilderMsgCross => 'Rist';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Katkendlik rist';
+  @override
+  String get diagramBuilderMsgAsync => 'Asünkroonne';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Katkendlik asünkroonne';
+  @override
+  String get diagramBuilderNotePlacement => 'Kus';
+  @override
+  String get diagramBuilderNoteLeft => 'Vasakul pool';
+  @override
+  String get diagramBuilderNoteRight => 'Paremal pool';
+  @override
+  String get diagramBuilderNoteOver => 'Kohal';
+  @override
+  String get diagramBuilderNoteAcross => 'Kuni';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Ainult üks';
 }

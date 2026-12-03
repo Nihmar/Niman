@@ -5158,4 +5158,217 @@ final class HindiStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'किताबें और PDF पढ़ना';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'नया फ़्लोचार्ट';
+  @override
+  String get diagramBuilderTitleSequence => 'नया अनुक्रम आरेख';
+  @override
+  String get diagramBuilderTitlePie => 'नया पाई चार्ट';
+  @override
+  String get diagramBuilderClose => 'बंद करें';
+  @override
+  String get diagramBuilderInsert => 'डालें';
+  @override
+  String get diagramBuilderDiscardTitle => 'इस आरेख को छोड़ दें?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'यहाँ जो आपने बनाया है, वह अभी नोट में नहीं है।';
+  @override
+  String get diagramBuilderDiscard => 'छोड़ें';
+  @override
+  String get diagramBuilderKeepEditing => 'संपादन जारी रखें';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Niman द्वारा बनाया गया, जैसा नोट में दिखेगा';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid टेक्स्ट';
+  @override
+  String get diagramBuilderFit => 'दृश्य में फ़िट करें';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'फ़्लोचार्ट। चरण: $steps। तीर: $arrows।';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'अनुक्रम आरेख। प्रतिभागी: $participants। संदेश और नोट: $items।';
+  @override
+  String diagramBuilderSummaryPie(int slices) => 'पाई चार्ट। हिस्से: $slices।';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'फ़्लोचार्ट देखने के लिए एक चरण जोड़ें।';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'आरेख देखने के लिए एक प्रतिभागी जोड़ें।';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'पाई देखने के लिए शून्य से ऊपर मान वाला एक हिस्सा जोड़ें।';
+  @override
+  String get diagramBuilderCannotDraw => 'इसे अभी नहीं बनाया जा सकता।';
+  @override
+  String get diagramBuilderMore => 'और क्रियाएँ';
+  @override
+  String get diagramBuilderDragHandle => 'क्रम बदलने के लिए खींचें';
+  @override
+  String get diagramBuilderLabel => 'लेबल';
+  @override
+  String get diagramBuilderText => 'टेक्स्ट';
+  @override
+  String get diagramBuilderFrom => 'से';
+  @override
+  String get diagramBuilderTo => 'तक';
+  @override
+  String get diagramBuilderTitle => 'शीर्षक';
+  @override
+  String get diagramBuilderShowValues => 'मान दिखाएँ';
+  @override
+  String get diagramBuilderSlices => 'हिस्से';
+  @override
+  String diagramBuilderTotal(String total) => 'कुल $total';
+  @override
+  String get diagramBuilderAddSlice => 'हिस्सा';
+  @override
+  String get diagramBuilderValue => 'मान';
+  @override
+  String get diagramBuilderValueDown => 'मान घटाएँ';
+  @override
+  String get diagramBuilderValueUp => 'मान बढ़ाएँ';
+  @override
+  String get diagramBuilderValueInvalid => 'शून्य से बड़ी संख्या डालें';
+  @override
+  String get diagramBuilderDirection => 'दिशा';
+  @override
+  String get diagramBuilderDirectionDown => 'नीचे';
+  @override
+  String get diagramBuilderDirectionRight => 'दाएँ';
+  @override
+  String get diagramBuilderDirectionUp => 'ऊपर';
+  @override
+  String get diagramBuilderDirectionLeft => 'बाएँ';
+  @override
+  String diagramBuilderStepsTab(int count) => 'चरण $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'तीर $count';
+  @override
+  String get diagramBuilderAddStep => 'चरण';
+  @override
+  String get diagramBuilderAddChoice => 'विकल्प';
+  @override
+  String get diagramBuilderAddArrow => 'तीर';
+  @override
+  String get diagramBuilderShape => 'आकार';
+  @override
+  String get diagramBuilderShapeBox => 'बॉक्स';
+  @override
+  String get diagramBuilderShapeRounded => 'गोल कोनों वाला बॉक्स';
+  @override
+  String get diagramBuilderShapePill => 'कैप्सूल';
+  @override
+  String get diagramBuilderShapeChoice => 'विकल्प';
+  @override
+  String get diagramBuilderShapeCircle => 'वृत्त';
+  @override
+  String get diagramBuilderNoSteps => 'अभी कोई चरण नहीं है। नीचे से जोड़ें।';
+  @override
+  String get diagramBuilderNoArrows =>
+      'अभी कोई तीर नहीं है। तीर से दो चरणों को जोड़ें।';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'यह चरण हटाएँ?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'इसे हटाने पर इससे जुड़े तीर भी हट जाएँगे: $arrows।';
+  @override
+  String get diagramBuilderEdit => 'संपादित करें';
+  @override
+  String get diagramBuilderNewArrow => 'नया तीर';
+  @override
+  String get diagramBuilderEditArrow => 'तीर संपादित करें';
+  @override
+  String get diagramBuilderSwap => 'से और तक की अदला-बदली करें';
+  @override
+  String get diagramBuilderLine => 'रेखा';
+  @override
+  String get diagramBuilderLineSolid => 'ठोस';
+  @override
+  String get diagramBuilderLineDotted => 'बिंदीदार';
+  @override
+  String get diagramBuilderLineThick => 'मोटी';
+  @override
+  String get diagramBuilderLineHidden => 'छिपी';
+  @override
+  String get diagramBuilderEnds => 'सिरे';
+  @override
+  String get diagramBuilderEndsArrow => 'तीर';
+  @override
+  String get diagramBuilderEndsBoth => 'दोनों ओर';
+  @override
+  String get diagramBuilderEndsNone => 'कोई नहीं';
+  @override
+  String get diagramBuilderEndsCircle => 'वृत्त';
+  @override
+  String get diagramBuilderEndsCross => 'क्रॉस';
+  @override
+  String get diagramBuilderArrowAdd => 'तीर जोड़ें';
+  @override
+  String get diagramBuilderArrowSave => 'सहेजें';
+  @override
+  String get diagramBuilderAddAfter => 'इसके बाद एक चरण जोड़ें';
+  @override
+  String get diagramBuilderAddBeside => 'इसके बगल में एक चरण जोड़ें';
+  @override
+  String get diagramBuilderParticipants => 'कौन भाग ले रहा है';
+  @override
+  String get diagramBuilderParticipant => 'प्रतिभागी';
+  @override
+  String get diagramBuilderActor => 'एक्टर';
+  @override
+  String get diagramBuilderName => 'नाम';
+  @override
+  String get diagramBuilderMoveLeft => 'बाएँ ले जाएँ';
+  @override
+  String get diagramBuilderMoveRight => 'दाएँ ले जाएँ';
+  @override
+  String get diagramBuilderRemoveParticipantTitle => 'इस प्रतिभागी को हटाएँ?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'इसे हटाने पर इसका नाम लेने वाले संदेश और नोट भी हट जाएँगे: $count।';
+  @override
+  String get diagramBuilderRemove => 'हटाएँ';
+  @override
+  String get diagramBuilderMessages => 'संदेश, क्रम से';
+  @override
+  String get diagramBuilderNoMessages => 'अभी कोई संदेश नहीं है।';
+  @override
+  String get diagramBuilderAddMessage => 'संदेश';
+  @override
+  String get diagramBuilderAddNote => 'नोट';
+  @override
+  String get diagramBuilderReply => 'उत्तर';
+  @override
+  String get diagramBuilderMessageKind => 'तीर की शैली';
+  @override
+  String get diagramBuilderMsgRequest => 'अनुरोध';
+  @override
+  String get diagramBuilderMsgLine => 'रेखा';
+  @override
+  String get diagramBuilderMsgDashedLine => 'डैश रेखा';
+  @override
+  String get diagramBuilderMsgCross => 'क्रॉस';
+  @override
+  String get diagramBuilderMsgDashedCross => 'डैश क्रॉस';
+  @override
+  String get diagramBuilderMsgAsync => 'असिंक्रोनस';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'डैश असिंक्रोनस';
+  @override
+  String get diagramBuilderNotePlacement => 'कहाँ';
+  @override
+  String get diagramBuilderNoteLeft => 'के बाएँ';
+  @override
+  String get diagramBuilderNoteRight => 'के दाएँ';
+  @override
+  String get diagramBuilderNoteOver => 'के ऊपर';
+  @override
+  String get diagramBuilderNoteAcross => 'तक';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'सिर्फ़ एक';
 }

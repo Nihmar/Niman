@@ -5234,4 +5234,221 @@ final class SwedishStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Läsa böcker och PDF-filer';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Nytt flödesschema';
+  @override
+  String get diagramBuilderTitleSequence => 'Nytt sekvensdiagram';
+  @override
+  String get diagramBuilderTitlePie => 'Nytt cirkeldiagram';
+  @override
+  String get diagramBuilderClose => 'Stäng';
+  @override
+  String get diagramBuilderInsert => 'Infoga';
+  @override
+  String get diagramBuilderDiscardTitle => 'Kasta det här diagrammet?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Det du har gjort här finns inte i anteckningen än.';
+  @override
+  String get diagramBuilderDiscard => 'Kasta';
+  @override
+  String get diagramBuilderKeepEditing => 'Fortsätt redigera';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Ritat av Niman, så som det visas i anteckningen';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid-text';
+  @override
+  String get diagramBuilderFit => 'Anpassa till vyn';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Flödesschema. Steg: $steps. Pilar: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Sekvensdiagram. Deltagare: $participants. Meddelanden och anteckningar: '
+      '$items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Cirkeldiagram. Segment: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Lägg till ett steg för att se flödesschemat.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Lägg till en deltagare för att se diagrammet.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Lägg till ett segment med ett värde över noll för att se diagrammet.';
+  @override
+  String get diagramBuilderCannotDraw => 'Det här går inte att rita än.';
+  @override
+  String get diagramBuilderMore => 'Fler åtgärder';
+  @override
+  String get diagramBuilderDragHandle => 'Dra för att ändra ordning';
+  @override
+  String get diagramBuilderLabel => 'Etikett';
+  @override
+  String get diagramBuilderText => 'Text';
+  @override
+  String get diagramBuilderFrom => 'Från';
+  @override
+  String get diagramBuilderTo => 'Till';
+  @override
+  String get diagramBuilderTitle => 'Titel';
+  @override
+  String get diagramBuilderShowValues => 'Visa värden';
+  @override
+  String get diagramBuilderSlices => 'Segment';
+  @override
+  String diagramBuilderTotal(String total) => '$total totalt';
+  @override
+  String get diagramBuilderAddSlice => 'Segment';
+  @override
+  String get diagramBuilderValue => 'Värde';
+  @override
+  String get diagramBuilderValueDown => 'Minska värdet';
+  @override
+  String get diagramBuilderValueUp => 'Öka värdet';
+  @override
+  String get diagramBuilderValueInvalid => 'Ange ett tal över noll';
+  @override
+  String get diagramBuilderDirection => 'Riktning';
+  @override
+  String get diagramBuilderDirectionDown => 'Ner';
+  @override
+  String get diagramBuilderDirectionRight => 'Höger';
+  @override
+  String get diagramBuilderDirectionUp => 'Upp';
+  @override
+  String get diagramBuilderDirectionLeft => 'Vänster';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Steg $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Pilar $count';
+  @override
+  String get diagramBuilderAddStep => 'Steg';
+  @override
+  String get diagramBuilderAddChoice => 'Val';
+  @override
+  String get diagramBuilderAddArrow => 'Pil';
+  @override
+  String get diagramBuilderShape => 'Form';
+  @override
+  String get diagramBuilderShapeBox => 'Ruta';
+  @override
+  String get diagramBuilderShapeRounded => 'Rundad ruta';
+  @override
+  String get diagramBuilderShapePill => 'Pill';
+  @override
+  String get diagramBuilderShapeChoice => 'Val';
+  @override
+  String get diagramBuilderShapeCircle => 'Cirkel';
+  @override
+  String get diagramBuilderNoSteps => 'Inga steg än. Lägg till ett nedan.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Inga pilar än. Förbind två steg med Pil.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Ta bort det här steget?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Om du tar bort det tas också pilarna som rör det bort: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Redigera';
+  @override
+  String get diagramBuilderNewArrow => 'Ny pil';
+  @override
+  String get diagramBuilderEditArrow => 'Redigera pil';
+  @override
+  String get diagramBuilderSwap => 'Byt Från och Till';
+  @override
+  String get diagramBuilderLine => 'Linje';
+  @override
+  String get diagramBuilderLineSolid => 'Hel';
+  @override
+  String get diagramBuilderLineDotted => 'Prickad';
+  @override
+  String get diagramBuilderLineThick => 'Tjock';
+  @override
+  String get diagramBuilderLineHidden => 'Dold';
+  @override
+  String get diagramBuilderEnds => 'Ändar';
+  @override
+  String get diagramBuilderEndsArrow => 'Pil';
+  @override
+  String get diagramBuilderEndsBoth => 'Åt båda håll';
+  @override
+  String get diagramBuilderEndsNone => 'Ingen';
+  @override
+  String get diagramBuilderEndsCircle => 'Cirkel';
+  @override
+  String get diagramBuilderEndsCross => 'Kryss';
+  @override
+  String get diagramBuilderArrowAdd => 'Lägg till pil';
+  @override
+  String get diagramBuilderArrowSave => 'Spara';
+  @override
+  String get diagramBuilderAddAfter => 'Lägg till ett steg efter det här';
+  @override
+  String get diagramBuilderAddBeside => 'Lägg till ett steg bredvid det här';
+  @override
+  String get diagramBuilderParticipants => 'Vilka som deltar';
+  @override
+  String get diagramBuilderParticipant => 'Deltagare';
+  @override
+  String get diagramBuilderActor => 'Aktör';
+  @override
+  String get diagramBuilderName => 'Namn';
+  @override
+  String get diagramBuilderMoveLeft => 'Flytta åt vänster';
+  @override
+  String get diagramBuilderMoveRight => 'Flytta åt höger';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Ta bort den här deltagaren?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Om du tar bort den tas också meddelandena och anteckningarna som nämner '
+      'den bort: $count.';
+  @override
+  String get diagramBuilderRemove => 'Ta bort';
+  @override
+  String get diagramBuilderMessages => 'Meddelanden, i ordning';
+  @override
+  String get diagramBuilderNoMessages => 'Inga meddelanden än.';
+  @override
+  String get diagramBuilderAddMessage => 'Meddelande';
+  @override
+  String get diagramBuilderAddNote => 'Anteckning';
+  @override
+  String get diagramBuilderReply => 'Svar';
+  @override
+  String get diagramBuilderMessageKind => 'Pilstil';
+  @override
+  String get diagramBuilderMsgRequest => 'Förfrågan';
+  @override
+  String get diagramBuilderMsgLine => 'Linje';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Streckad linje';
+  @override
+  String get diagramBuilderMsgCross => 'Kryss';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Streckat kryss';
+  @override
+  String get diagramBuilderMsgAsync => 'Asynkron';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Streckad asynkron';
+  @override
+  String get diagramBuilderNotePlacement => 'Var';
+  @override
+  String get diagramBuilderNoteLeft => 'Till vänster om';
+  @override
+  String get diagramBuilderNoteRight => 'Till höger om';
+  @override
+  String get diagramBuilderNoteOver => 'Över';
+  @override
+  String get diagramBuilderNoteAcross => 'Över till';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Bara en';
 }

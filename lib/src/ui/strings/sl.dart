@@ -5264,4 +5264,221 @@ final class SlovenianStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Branje knjig in datotek PDF';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Nov diagram poteka';
+  @override
+  String get diagramBuilderTitleSequence => 'Nov diagram zaporedja';
+  @override
+  String get diagramBuilderTitlePie => 'Nov tortni diagram';
+  @override
+  String get diagramBuilderClose => 'Zapri';
+  @override
+  String get diagramBuilderInsert => 'Vstavi';
+  @override
+  String get diagramBuilderDiscardTitle => 'Zavržem ta diagram?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Tega, kar si naredil tukaj, še ni v zapisku.';
+  @override
+  String get diagramBuilderDiscard => 'Zavrzi';
+  @override
+  String get diagramBuilderKeepEditing => 'Nadaljuj z urejanjem';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Nariše Niman, tako kot bo videti v zapisku';
+  @override
+  String get diagramBuilderMermaidText => 'Besedilo Mermaid';
+  @override
+  String get diagramBuilderFit => 'Prilagodi pogledu';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Diagram poteka. Koraki: $steps. Puščice: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Diagram zaporedja. Udeleženci: $participants. Sporočila in opombe: '
+      '$items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Tortni diagram. Izseki: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Dodaj korak, da se prikaže diagram poteka.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Dodaj udeleženca, da se prikaže diagram.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Dodaj izsek z vrednostjo nad nič, da se prikaže diagram.';
+  @override
+  String get diagramBuilderCannotDraw => 'Tega še ni mogoče narisati.';
+  @override
+  String get diagramBuilderMore => 'Več dejanj';
+  @override
+  String get diagramBuilderDragHandle => 'Povleci za spremembo vrstnega reda';
+  @override
+  String get diagramBuilderLabel => 'Oznaka';
+  @override
+  String get diagramBuilderText => 'Besedilo';
+  @override
+  String get diagramBuilderFrom => 'Od';
+  @override
+  String get diagramBuilderTo => 'Do';
+  @override
+  String get diagramBuilderTitle => 'Naslov';
+  @override
+  String get diagramBuilderShowValues => 'Pokaži vrednosti';
+  @override
+  String get diagramBuilderSlices => 'Izseki';
+  @override
+  String diagramBuilderTotal(String total) => 'Skupaj $total';
+  @override
+  String get diagramBuilderAddSlice => 'Izsek';
+  @override
+  String get diagramBuilderValue => 'Vrednost';
+  @override
+  String get diagramBuilderValueDown => 'Zmanjšaj vrednost';
+  @override
+  String get diagramBuilderValueUp => 'Povečaj vrednost';
+  @override
+  String get diagramBuilderValueInvalid => 'Vnesi število nad nič';
+  @override
+  String get diagramBuilderDirection => 'Smer';
+  @override
+  String get diagramBuilderDirectionDown => 'Navzdol';
+  @override
+  String get diagramBuilderDirectionRight => 'Desno';
+  @override
+  String get diagramBuilderDirectionUp => 'Navzgor';
+  @override
+  String get diagramBuilderDirectionLeft => 'Levo';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Koraki $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Puščice $count';
+  @override
+  String get diagramBuilderAddStep => 'Korak';
+  @override
+  String get diagramBuilderAddChoice => 'Izbira';
+  @override
+  String get diagramBuilderAddArrow => 'Puščica';
+  @override
+  String get diagramBuilderShape => 'Oblika';
+  @override
+  String get diagramBuilderShapeBox => 'Pravokotnik';
+  @override
+  String get diagramBuilderShapeRounded => 'Zaobljen pravokotnik';
+  @override
+  String get diagramBuilderShapePill => 'Kapsula';
+  @override
+  String get diagramBuilderShapeChoice => 'Izbira';
+  @override
+  String get diagramBuilderShapeCircle => 'Krog';
+  @override
+  String get diagramBuilderNoSteps => 'Še ni korakov. Dodaj enega spodaj.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Še ni puščic. Poveži dva koraka s Puščico.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Izbrišem ta korak?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Z brisanjem izbrišeš tudi puščice, ki se ga dotikajo: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Uredi';
+  @override
+  String get diagramBuilderNewArrow => 'Nova puščica';
+  @override
+  String get diagramBuilderEditArrow => 'Uredi puščico';
+  @override
+  String get diagramBuilderSwap => 'Zamenjaj Od in Do';
+  @override
+  String get diagramBuilderLine => 'Črta';
+  @override
+  String get diagramBuilderLineSolid => 'Polna';
+  @override
+  String get diagramBuilderLineDotted => 'Pikčasta';
+  @override
+  String get diagramBuilderLineThick => 'Debela';
+  @override
+  String get diagramBuilderLineHidden => 'Skrita';
+  @override
+  String get diagramBuilderEnds => 'Konca';
+  @override
+  String get diagramBuilderEndsArrow => 'Puščica';
+  @override
+  String get diagramBuilderEndsBoth => 'V obe smeri';
+  @override
+  String get diagramBuilderEndsNone => 'Brez';
+  @override
+  String get diagramBuilderEndsCircle => 'Krog';
+  @override
+  String get diagramBuilderEndsCross => 'Križec';
+  @override
+  String get diagramBuilderArrowAdd => 'Dodaj puščico';
+  @override
+  String get diagramBuilderArrowSave => 'Shrani';
+  @override
+  String get diagramBuilderAddAfter => 'Dodaj korak za tem';
+  @override
+  String get diagramBuilderAddBeside => 'Dodaj korak ob tem';
+  @override
+  String get diagramBuilderParticipants => 'Kdo sodeluje';
+  @override
+  String get diagramBuilderParticipant => 'Udeleženec';
+  @override
+  String get diagramBuilderActor => 'Akter';
+  @override
+  String get diagramBuilderName => 'Ime';
+  @override
+  String get diagramBuilderMoveLeft => 'Premakni levo';
+  @override
+  String get diagramBuilderMoveRight => 'Premakni desno';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Odstranim tega udeleženca?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Z odstranitvijo odstraniš tudi sporočila in opombe, ki ga omenjajo: '
+      '$count.';
+  @override
+  String get diagramBuilderRemove => 'Odstrani';
+  @override
+  String get diagramBuilderMessages => 'Sporočila po vrsti';
+  @override
+  String get diagramBuilderNoMessages => 'Še ni sporočil.';
+  @override
+  String get diagramBuilderAddMessage => 'Sporočilo';
+  @override
+  String get diagramBuilderAddNote => 'Opomba';
+  @override
+  String get diagramBuilderReply => 'Odgovor';
+  @override
+  String get diagramBuilderMessageKind => 'Slog puščice';
+  @override
+  String get diagramBuilderMsgRequest => 'Zahteva';
+  @override
+  String get diagramBuilderMsgLine => 'Črta';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Črtkana črta';
+  @override
+  String get diagramBuilderMsgCross => 'Križec';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Črtkan križec';
+  @override
+  String get diagramBuilderMsgAsync => 'Asinhrono';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Črtkano asinhrono';
+  @override
+  String get diagramBuilderNotePlacement => 'Kje';
+  @override
+  String get diagramBuilderNoteLeft => 'Levo od';
+  @override
+  String get diagramBuilderNoteRight => 'Desno od';
+  @override
+  String get diagramBuilderNoteOver => 'Nad';
+  @override
+  String get diagramBuilderNoteAcross => 'Čez do';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Samo eden';
 }

@@ -5238,4 +5238,223 @@ final class HungarianStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Könyvek és PDF-ek olvasása';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Új folyamatábra';
+  @override
+  String get diagramBuilderTitleSequence => 'Új szekvenciadiagram';
+  @override
+  String get diagramBuilderTitlePie => 'Új kördiagram';
+  @override
+  String get diagramBuilderClose => 'Bezárás';
+  @override
+  String get diagramBuilderInsert => 'Beszúrás';
+  @override
+  String get diagramBuilderDiscardTitle => 'Elveted ezt a diagramot?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Amit itt készítettél, az még nincs a jegyzetben.';
+  @override
+  String get diagramBuilderDiscard => 'Elvetés';
+  @override
+  String get diagramBuilderKeepEditing => 'Szerkesztés folytatása';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'A Niman rajzolta, úgy, ahogy a jegyzetben megjelenik';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid-szöveg';
+  @override
+  String get diagramBuilderFit => 'Igazítás a nézethez';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Folyamatábra. Lépések: $steps. Nyilak: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Szekvenciadiagram. Résztvevők: $participants. Üzenetek és megjegyzések: '
+      '$items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Kördiagram. Szeletek: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Adj hozzá egy lépést a folyamatábra megtekintéséhez.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Adj hozzá egy résztvevőt a diagram megtekintéséhez.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Adj hozzá egy nullánál nagyobb értékű szeletet a kördiagram '
+      'megtekintéséhez.';
+  @override
+  String get diagramBuilderCannotDraw => 'Ez még nem rajzolható meg.';
+  @override
+  String get diagramBuilderMore => 'További műveletek';
+  @override
+  String get diagramBuilderDragHandle => 'Húzd az átrendezéshez';
+  @override
+  String get diagramBuilderLabel => 'Címke';
+  @override
+  String get diagramBuilderText => 'Szöveg';
+  @override
+  String get diagramBuilderFrom => 'Honnan';
+  @override
+  String get diagramBuilderTo => 'Hová';
+  @override
+  String get diagramBuilderTitle => 'Cím';
+  @override
+  String get diagramBuilderShowValues => 'Értékek megjelenítése';
+  @override
+  String get diagramBuilderSlices => 'Szeletek';
+  @override
+  String diagramBuilderTotal(String total) => 'Összesen $total';
+  @override
+  String get diagramBuilderAddSlice => 'Szelet';
+  @override
+  String get diagramBuilderValue => 'Érték';
+  @override
+  String get diagramBuilderValueDown => 'Érték csökkentése';
+  @override
+  String get diagramBuilderValueUp => 'Érték növelése';
+  @override
+  String get diagramBuilderValueInvalid =>
+      'Adj meg egy nullánál nagyobb számot';
+  @override
+  String get diagramBuilderDirection => 'Irány';
+  @override
+  String get diagramBuilderDirectionDown => 'Le';
+  @override
+  String get diagramBuilderDirectionRight => 'Jobbra';
+  @override
+  String get diagramBuilderDirectionUp => 'Fel';
+  @override
+  String get diagramBuilderDirectionLeft => 'Balra';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Lépések $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Nyilak $count';
+  @override
+  String get diagramBuilderAddStep => 'Lépés';
+  @override
+  String get diagramBuilderAddChoice => 'Döntés';
+  @override
+  String get diagramBuilderAddArrow => 'Nyíl';
+  @override
+  String get diagramBuilderShape => 'Alak';
+  @override
+  String get diagramBuilderShapeBox => 'Doboz';
+  @override
+  String get diagramBuilderShapeRounded => 'Lekerekített doboz';
+  @override
+  String get diagramBuilderShapePill => 'Kapszula';
+  @override
+  String get diagramBuilderShapeChoice => 'Döntés';
+  @override
+  String get diagramBuilderShapeCircle => 'Kör';
+  @override
+  String get diagramBuilderNoSteps => 'Még nincs lépés. Adj hozzá egyet alul.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Még nincs nyíl. Köss össze két lépést a Nyíl gombbal.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Törlöd ezt a lépést?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'A törlés a hozzá csatlakozó nyilakat is törli: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Szerkesztés';
+  @override
+  String get diagramBuilderNewArrow => 'Új nyíl';
+  @override
+  String get diagramBuilderEditArrow => 'Nyíl szerkesztése';
+  @override
+  String get diagramBuilderSwap => 'Honnan és hová cseréje';
+  @override
+  String get diagramBuilderLine => 'Vonal';
+  @override
+  String get diagramBuilderLineSolid => 'Folytonos';
+  @override
+  String get diagramBuilderLineDotted => 'Pontozott';
+  @override
+  String get diagramBuilderLineThick => 'Vastag';
+  @override
+  String get diagramBuilderLineHidden => 'Rejtett';
+  @override
+  String get diagramBuilderEnds => 'Végek';
+  @override
+  String get diagramBuilderEndsArrow => 'Nyíl';
+  @override
+  String get diagramBuilderEndsBoth => 'Mindkét irányba';
+  @override
+  String get diagramBuilderEndsNone => 'Nincs';
+  @override
+  String get diagramBuilderEndsCircle => 'Kör';
+  @override
+  String get diagramBuilderEndsCross => 'Kereszt';
+  @override
+  String get diagramBuilderArrowAdd => 'Nyíl hozzáadása';
+  @override
+  String get diagramBuilderArrowSave => 'Mentés';
+  @override
+  String get diagramBuilderAddAfter => 'Lépés hozzáadása ez után';
+  @override
+  String get diagramBuilderAddBeside => 'Lépés hozzáadása ez mellé';
+  @override
+  String get diagramBuilderParticipants => 'Kik vesznek részt';
+  @override
+  String get diagramBuilderParticipant => 'Résztvevő';
+  @override
+  String get diagramBuilderActor => 'Szereplő';
+  @override
+  String get diagramBuilderName => 'Név';
+  @override
+  String get diagramBuilderMoveLeft => 'Mozgatás balra';
+  @override
+  String get diagramBuilderMoveRight => 'Mozgatás jobbra';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Eltávolítod ezt a résztvevőt?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Az eltávolítás a hozzá tartozó üzeneteket és megjegyzéseket is '
+      'eltávolítja: $count.';
+  @override
+  String get diagramBuilderRemove => 'Eltávolítás';
+  @override
+  String get diagramBuilderMessages => 'Üzenetek sorrendben';
+  @override
+  String get diagramBuilderNoMessages => 'Még nincs üzenet.';
+  @override
+  String get diagramBuilderAddMessage => 'Üzenet';
+  @override
+  String get diagramBuilderAddNote => 'Megjegyzés';
+  @override
+  String get diagramBuilderReply => 'Válasz';
+  @override
+  String get diagramBuilderMessageKind => 'Nyíl stílusa';
+  @override
+  String get diagramBuilderMsgRequest => 'Kérés';
+  @override
+  String get diagramBuilderMsgLine => 'Vonal';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Szaggatott vonal';
+  @override
+  String get diagramBuilderMsgCross => 'Kereszt';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Szaggatott kereszt';
+  @override
+  String get diagramBuilderMsgAsync => 'Aszinkron';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Szaggatott aszinkron';
+  @override
+  String get diagramBuilderNotePlacement => 'Hol';
+  @override
+  String get diagramBuilderNoteLeft => 'Balra';
+  @override
+  String get diagramBuilderNoteRight => 'Jobbra';
+  @override
+  String get diagramBuilderNoteOver => 'Felett';
+  @override
+  String get diagramBuilderNoteAcross => 'Eddig';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Csak egy';
 }

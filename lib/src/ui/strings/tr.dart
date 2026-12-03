@@ -5172,4 +5172,221 @@ final class TurkishStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Kitap ve PDF okuma';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Yeni akış şeması';
+  @override
+  String get diagramBuilderTitleSequence => 'Yeni sekans diyagramı';
+  @override
+  String get diagramBuilderTitlePie => 'Yeni pasta grafiği';
+  @override
+  String get diagramBuilderClose => 'Kapat';
+  @override
+  String get diagramBuilderInsert => 'Ekle';
+  @override
+  String get diagramBuilderDiscardTitle => 'Bu diyagramdan vazgeçilsin mi?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Burada yaptıklarınız henüz notta değil.';
+  @override
+  String get diagramBuilderDiscard => 'Vazgeç';
+  @override
+  String get diagramBuilderKeepEditing => 'Düzenlemeye devam et';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Niman tarafından çizildi, notta görüneceği şekilde';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid metni';
+  @override
+  String get diagramBuilderFit => 'Görünüme sığdır';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Akış şeması. Adımlar: $steps. Oklar: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Sekans diyagramı. Katılımcılar: $participants. Mesajlar ve notlar: '
+      '$items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Pasta grafiği. Dilimler: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Akış şemasını görmek için bir adım ekleyin.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Diyagramı görmek için bir katılımcı ekleyin.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Grafiği görmek için değeri sıfırdan büyük bir dilim ekleyin.';
+  @override
+  String get diagramBuilderCannotDraw => 'Bu henüz çizilemiyor.';
+  @override
+  String get diagramBuilderMore => 'Diğer eylemler';
+  @override
+  String get diagramBuilderDragHandle => 'Sırayı değiştirmek için sürükleyin';
+  @override
+  String get diagramBuilderLabel => 'Etiket';
+  @override
+  String get diagramBuilderText => 'Metin';
+  @override
+  String get diagramBuilderFrom => 'Nereden';
+  @override
+  String get diagramBuilderTo => 'Nereye';
+  @override
+  String get diagramBuilderTitle => 'Başlık';
+  @override
+  String get diagramBuilderShowValues => 'Değerleri göster';
+  @override
+  String get diagramBuilderSlices => 'Dilimler';
+  @override
+  String diagramBuilderTotal(String total) => 'Toplam $total';
+  @override
+  String get diagramBuilderAddSlice => 'Dilim';
+  @override
+  String get diagramBuilderValue => 'Değer';
+  @override
+  String get diagramBuilderValueDown => 'Değeri azalt';
+  @override
+  String get diagramBuilderValueUp => 'Değeri artır';
+  @override
+  String get diagramBuilderValueInvalid => 'Sıfırdan büyük bir sayı girin';
+  @override
+  String get diagramBuilderDirection => 'Yön';
+  @override
+  String get diagramBuilderDirectionDown => 'Aşağı';
+  @override
+  String get diagramBuilderDirectionRight => 'Sağa';
+  @override
+  String get diagramBuilderDirectionUp => 'Yukarı';
+  @override
+  String get diagramBuilderDirectionLeft => 'Sola';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Adımlar $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Oklar $count';
+  @override
+  String get diagramBuilderAddStep => 'Adım';
+  @override
+  String get diagramBuilderAddChoice => 'Seçim';
+  @override
+  String get diagramBuilderAddArrow => 'Ok';
+  @override
+  String get diagramBuilderShape => 'Şekil';
+  @override
+  String get diagramBuilderShapeBox => 'Kutu';
+  @override
+  String get diagramBuilderShapeRounded => 'Yuvarlak kutu';
+  @override
+  String get diagramBuilderShapePill => 'Hap';
+  @override
+  String get diagramBuilderShapeChoice => 'Seçim';
+  @override
+  String get diagramBuilderShapeCircle => 'Daire';
+  @override
+  String get diagramBuilderNoSteps =>
+      'Henüz adım yok. Aşağıdan bir tane ekleyin.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Henüz ok yok. İki adımı Ok ile birleştirin.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Bu adım silinsin mi?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Silerseniz ona bağlı oklar da silinir: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Düzenle';
+  @override
+  String get diagramBuilderNewArrow => 'Yeni ok';
+  @override
+  String get diagramBuilderEditArrow => 'Oku düzenle';
+  @override
+  String get diagramBuilderSwap => "Nereden ile Nereye'yi değiştir";
+  @override
+  String get diagramBuilderLine => 'Çizgi';
+  @override
+  String get diagramBuilderLineSolid => 'Düz';
+  @override
+  String get diagramBuilderLineDotted => 'Noktalı';
+  @override
+  String get diagramBuilderLineThick => 'Kalın';
+  @override
+  String get diagramBuilderLineHidden => 'Gizli';
+  @override
+  String get diagramBuilderEnds => 'Uçlar';
+  @override
+  String get diagramBuilderEndsArrow => 'Ok';
+  @override
+  String get diagramBuilderEndsBoth => 'Çift yönlü';
+  @override
+  String get diagramBuilderEndsNone => 'Yok';
+  @override
+  String get diagramBuilderEndsCircle => 'Daire';
+  @override
+  String get diagramBuilderEndsCross => 'Çarpı';
+  @override
+  String get diagramBuilderArrowAdd => 'Ok ekle';
+  @override
+  String get diagramBuilderArrowSave => 'Kaydet';
+  @override
+  String get diagramBuilderAddAfter => 'Bunun ardına adım ekle';
+  @override
+  String get diagramBuilderAddBeside => 'Bunun yanına adım ekle';
+  @override
+  String get diagramBuilderParticipants => 'Katılanlar';
+  @override
+  String get diagramBuilderParticipant => 'Katılımcı';
+  @override
+  String get diagramBuilderActor => 'Aktör';
+  @override
+  String get diagramBuilderName => 'Ad';
+  @override
+  String get diagramBuilderMoveLeft => 'Sola taşı';
+  @override
+  String get diagramBuilderMoveRight => 'Sağa taşı';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Bu katılımcı kaldırılsın mı?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Kaldırırsanız onu anan mesajlar ve notlar da kaldırılır: $count.';
+  @override
+  String get diagramBuilderRemove => 'Kaldır';
+  @override
+  String get diagramBuilderMessages => 'Mesajlar, sırayla';
+  @override
+  String get diagramBuilderNoMessages => 'Henüz mesaj yok.';
+  @override
+  String get diagramBuilderAddMessage => 'Mesaj';
+  @override
+  String get diagramBuilderAddNote => 'Not';
+  @override
+  String get diagramBuilderReply => 'Yanıt';
+  @override
+  String get diagramBuilderMessageKind => 'Ok biçimi';
+  @override
+  String get diagramBuilderMsgRequest => 'İstek';
+  @override
+  String get diagramBuilderMsgLine => 'Çizgi';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Kesik çizgi';
+  @override
+  String get diagramBuilderMsgCross => 'Çarpı';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Kesikli çarpı';
+  @override
+  String get diagramBuilderMsgAsync => 'Eşzamansız';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Kesikli eşzamansız';
+  @override
+  String get diagramBuilderNotePlacement => 'Nerede';
+  @override
+  String get diagramBuilderNoteLeft => 'Solunda';
+  @override
+  String get diagramBuilderNoteRight => 'Sağında';
+  @override
+  String get diagramBuilderNoteOver => 'Üzerinde';
+  @override
+  String get diagramBuilderNoteAcross => 'Şuraya kadar';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Yalnızca biri';
 }

@@ -5154,4 +5154,217 @@ final class EnglishStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Reading books and PDFs';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'New flowchart';
+  @override
+  String get diagramBuilderTitleSequence => 'New sequence diagram';
+  @override
+  String get diagramBuilderTitlePie => 'New pie chart';
+  @override
+  String get diagramBuilderClose => 'Close';
+  @override
+  String get diagramBuilderInsert => 'Insert';
+  @override
+  String get diagramBuilderDiscardTitle => 'Discard this diagram?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'What you made here is not in the note yet.';
+  @override
+  String get diagramBuilderDiscard => 'Discard';
+  @override
+  String get diagramBuilderKeepEditing => 'Keep editing';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Drawn by Niman, as it will show in the note';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid text';
+  @override
+  String get diagramBuilderFit => 'Fit to view';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Flowchart. Steps: $steps. Arrows: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Sequence diagram. Participants: $participants. Messages and notes: '
+      '$items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) => 'Pie chart. Slices: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart => 'Add a step to see the flowchart.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Add a participant to see the diagram.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Add a slice with a value above zero to see the pie.';
+  @override
+  String get diagramBuilderCannotDraw => 'This cannot be drawn yet.';
+  @override
+  String get diagramBuilderMore => 'More actions';
+  @override
+  String get diagramBuilderDragHandle => 'Drag to reorder';
+  @override
+  String get diagramBuilderLabel => 'Label';
+  @override
+  String get diagramBuilderText => 'Text';
+  @override
+  String get diagramBuilderFrom => 'From';
+  @override
+  String get diagramBuilderTo => 'To';
+  @override
+  String get diagramBuilderTitle => 'Title';
+  @override
+  String get diagramBuilderShowValues => 'Show values';
+  @override
+  String get diagramBuilderSlices => 'Slices';
+  @override
+  String diagramBuilderTotal(String total) => '$total in all';
+  @override
+  String get diagramBuilderAddSlice => 'Slice';
+  @override
+  String get diagramBuilderValue => 'Value';
+  @override
+  String get diagramBuilderValueDown => 'Decrease value';
+  @override
+  String get diagramBuilderValueUp => 'Increase value';
+  @override
+  String get diagramBuilderValueInvalid => 'Enter a number above zero';
+  @override
+  String get diagramBuilderDirection => 'Direction';
+  @override
+  String get diagramBuilderDirectionDown => 'Down';
+  @override
+  String get diagramBuilderDirectionRight => 'Right';
+  @override
+  String get diagramBuilderDirectionUp => 'Up';
+  @override
+  String get diagramBuilderDirectionLeft => 'Left';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Steps $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Arrows $count';
+  @override
+  String get diagramBuilderAddStep => 'Step';
+  @override
+  String get diagramBuilderAddChoice => 'Choice';
+  @override
+  String get diagramBuilderAddArrow => 'Arrow';
+  @override
+  String get diagramBuilderShape => 'Shape';
+  @override
+  String get diagramBuilderShapeBox => 'Box';
+  @override
+  String get diagramBuilderShapeRounded => 'Rounded box';
+  @override
+  String get diagramBuilderShapePill => 'Pill';
+  @override
+  String get diagramBuilderShapeChoice => 'Choice';
+  @override
+  String get diagramBuilderShapeCircle => 'Circle';
+  @override
+  String get diagramBuilderNoSteps => 'No steps yet. Add one below.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'No arrows yet. Join two steps with Arrow.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Delete this step?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Deleting it also deletes the arrows that touch it: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Edit';
+  @override
+  String get diagramBuilderNewArrow => 'New arrow';
+  @override
+  String get diagramBuilderEditArrow => 'Edit arrow';
+  @override
+  String get diagramBuilderSwap => 'Swap from and to';
+  @override
+  String get diagramBuilderLine => 'Line';
+  @override
+  String get diagramBuilderLineSolid => 'Solid';
+  @override
+  String get diagramBuilderLineDotted => 'Dotted';
+  @override
+  String get diagramBuilderLineThick => 'Thick';
+  @override
+  String get diagramBuilderLineHidden => 'Hidden';
+  @override
+  String get diagramBuilderEnds => 'Ends';
+  @override
+  String get diagramBuilderEndsArrow => 'Arrow';
+  @override
+  String get diagramBuilderEndsBoth => 'Both ways';
+  @override
+  String get diagramBuilderEndsNone => 'None';
+  @override
+  String get diagramBuilderEndsCircle => 'Circle';
+  @override
+  String get diagramBuilderEndsCross => 'Cross';
+  @override
+  String get diagramBuilderArrowAdd => 'Add arrow';
+  @override
+  String get diagramBuilderArrowSave => 'Save';
+  @override
+  String get diagramBuilderAddAfter => 'Add a step after this one';
+  @override
+  String get diagramBuilderAddBeside => 'Add a step beside this one';
+  @override
+  String get diagramBuilderParticipants => 'Who takes part';
+  @override
+  String get diagramBuilderParticipant => 'Participant';
+  @override
+  String get diagramBuilderActor => 'Actor';
+  @override
+  String get diagramBuilderName => 'Name';
+  @override
+  String get diagramBuilderMoveLeft => 'Move left';
+  @override
+  String get diagramBuilderMoveRight => 'Move right';
+  @override
+  String get diagramBuilderRemoveParticipantTitle => 'Remove this participant?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Removing it also removes the messages and notes that name it: $count.';
+  @override
+  String get diagramBuilderRemove => 'Remove';
+  @override
+  String get diagramBuilderMessages => 'Messages, in order';
+  @override
+  String get diagramBuilderNoMessages => 'No messages yet.';
+  @override
+  String get diagramBuilderAddMessage => 'Message';
+  @override
+  String get diagramBuilderAddNote => 'Note';
+  @override
+  String get diagramBuilderReply => 'Reply';
+  @override
+  String get diagramBuilderMessageKind => 'Arrow style';
+  @override
+  String get diagramBuilderMsgRequest => 'Request';
+  @override
+  String get diagramBuilderMsgLine => 'Line';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Dashed line';
+  @override
+  String get diagramBuilderMsgCross => 'Cross';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Dashed cross';
+  @override
+  String get diagramBuilderMsgAsync => 'Asynchronous';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Dashed asynchronous';
+  @override
+  String get diagramBuilderNotePlacement => 'Where';
+  @override
+  String get diagramBuilderNoteLeft => 'Left of';
+  @override
+  String get diagramBuilderNoteRight => 'Right of';
+  @override
+  String get diagramBuilderNoteOver => 'Over';
+  @override
+  String get diagramBuilderNoteAcross => 'Across to';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Just one';
 }

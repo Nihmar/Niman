@@ -5188,4 +5188,219 @@ final class DanishStrings extends Strings {
 
   @override
   String get shortcutReaderSection => "Læsning af bøger og PDF'er";
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Nyt rutediagram';
+  @override
+  String get diagramBuilderTitleSequence => 'Nyt sekvensdiagram';
+  @override
+  String get diagramBuilderTitlePie => 'Nyt cirkeldiagram';
+  @override
+  String get diagramBuilderClose => 'Luk';
+  @override
+  String get diagramBuilderInsert => 'Indsæt';
+  @override
+  String get diagramBuilderDiscardTitle => 'Kassér dette diagram?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Det, du har lavet her, er endnu ikke i noten.';
+  @override
+  String get diagramBuilderDiscard => 'Kassér';
+  @override
+  String get diagramBuilderKeepEditing => 'Fortsæt redigering';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Tegnet af Niman, som det vil se ud i noten';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid-tekst';
+  @override
+  String get diagramBuilderFit => 'Tilpas til visning';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Rutediagram. Trin: $steps. Pile: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Sekvensdiagram. Deltagere: $participants. Beskeder og noter: $items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Cirkeldiagram. Stykker: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Tilføj et trin for at se rutediagrammet.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Tilføj en deltager for at se diagrammet.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Tilføj et stykke med en værdi over nul for at se diagrammet.';
+  @override
+  String get diagramBuilderCannotDraw => 'Det kan ikke tegnes endnu.';
+  @override
+  String get diagramBuilderMore => 'Flere handlinger';
+  @override
+  String get diagramBuilderDragHandle => 'Træk for at ændre rækkefølgen';
+  @override
+  String get diagramBuilderLabel => 'Etiket';
+  @override
+  String get diagramBuilderText => 'Tekst';
+  @override
+  String get diagramBuilderFrom => 'Fra';
+  @override
+  String get diagramBuilderTo => 'Til';
+  @override
+  String get diagramBuilderTitle => 'Titel';
+  @override
+  String get diagramBuilderShowValues => 'Vis værdier';
+  @override
+  String get diagramBuilderSlices => 'Stykker';
+  @override
+  String diagramBuilderTotal(String total) => '$total i alt';
+  @override
+  String get diagramBuilderAddSlice => 'Stykke';
+  @override
+  String get diagramBuilderValue => 'Værdi';
+  @override
+  String get diagramBuilderValueDown => 'Sænk værdien';
+  @override
+  String get diagramBuilderValueUp => 'Øg værdien';
+  @override
+  String get diagramBuilderValueInvalid => 'Indtast et tal over nul';
+  @override
+  String get diagramBuilderDirection => 'Retning';
+  @override
+  String get diagramBuilderDirectionDown => 'Ned';
+  @override
+  String get diagramBuilderDirectionRight => 'Til højre';
+  @override
+  String get diagramBuilderDirectionUp => 'Op';
+  @override
+  String get diagramBuilderDirectionLeft => 'Til venstre';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Trin $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Pile $count';
+  @override
+  String get diagramBuilderAddStep => 'Trin';
+  @override
+  String get diagramBuilderAddChoice => 'Valg';
+  @override
+  String get diagramBuilderAddArrow => 'Pil';
+  @override
+  String get diagramBuilderShape => 'Form';
+  @override
+  String get diagramBuilderShapeBox => 'Boks';
+  @override
+  String get diagramBuilderShapeRounded => 'Afrundet boks';
+  @override
+  String get diagramBuilderShapePill => 'Pille';
+  @override
+  String get diagramBuilderShapeChoice => 'Valg';
+  @override
+  String get diagramBuilderShapeCircle => 'Cirkel';
+  @override
+  String get diagramBuilderNoSteps => 'Ingen trin endnu. Tilføj et nedenfor.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Ingen pile endnu. Forbind to trin med Pil.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Slet dette trin?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Når du sletter det, slettes også de pile, der rører det: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Rediger';
+  @override
+  String get diagramBuilderNewArrow => 'Ny pil';
+  @override
+  String get diagramBuilderEditArrow => 'Rediger pil';
+  @override
+  String get diagramBuilderSwap => 'Byt om på fra og til';
+  @override
+  String get diagramBuilderLine => 'Linje';
+  @override
+  String get diagramBuilderLineSolid => 'Fuld';
+  @override
+  String get diagramBuilderLineDotted => 'Prikket';
+  @override
+  String get diagramBuilderLineThick => 'Tyk';
+  @override
+  String get diagramBuilderLineHidden => 'Skjult';
+  @override
+  String get diagramBuilderEnds => 'Ender';
+  @override
+  String get diagramBuilderEndsArrow => 'Pil';
+  @override
+  String get diagramBuilderEndsBoth => 'Begge veje';
+  @override
+  String get diagramBuilderEndsNone => 'Ingen';
+  @override
+  String get diagramBuilderEndsCircle => 'Cirkel';
+  @override
+  String get diagramBuilderEndsCross => 'Kryds';
+  @override
+  String get diagramBuilderArrowAdd => 'Tilføj pil';
+  @override
+  String get diagramBuilderArrowSave => 'Gem';
+  @override
+  String get diagramBuilderAddAfter => 'Tilføj et trin efter dette';
+  @override
+  String get diagramBuilderAddBeside => 'Tilføj et trin ved siden af dette';
+  @override
+  String get diagramBuilderParticipants => 'Hvem deltager';
+  @override
+  String get diagramBuilderParticipant => 'Deltager';
+  @override
+  String get diagramBuilderActor => 'Aktør';
+  @override
+  String get diagramBuilderName => 'Navn';
+  @override
+  String get diagramBuilderMoveLeft => 'Flyt til venstre';
+  @override
+  String get diagramBuilderMoveRight => 'Flyt til højre';
+  @override
+  String get diagramBuilderRemoveParticipantTitle => 'Fjern denne deltager?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Når du fjerner den, fjernes også de beskeder og noter, der nævner den: '
+      '$count.';
+  @override
+  String get diagramBuilderRemove => 'Fjern';
+  @override
+  String get diagramBuilderMessages => 'Beskeder, i rækkefølge';
+  @override
+  String get diagramBuilderNoMessages => 'Ingen beskeder endnu.';
+  @override
+  String get diagramBuilderAddMessage => 'Besked';
+  @override
+  String get diagramBuilderAddNote => 'Note';
+  @override
+  String get diagramBuilderReply => 'Svar';
+  @override
+  String get diagramBuilderMessageKind => 'Pilestil';
+  @override
+  String get diagramBuilderMsgRequest => 'Anmodning';
+  @override
+  String get diagramBuilderMsgLine => 'Linje';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Stiplet linje';
+  @override
+  String get diagramBuilderMsgCross => 'Kryds';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Stiplet kryds';
+  @override
+  String get diagramBuilderMsgAsync => 'Asynkron';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Stiplet asynkron';
+  @override
+  String get diagramBuilderNotePlacement => 'Hvor';
+  @override
+  String get diagramBuilderNoteLeft => 'Til venstre for';
+  @override
+  String get diagramBuilderNoteRight => 'Til højre for';
+  @override
+  String get diagramBuilderNoteOver => 'Over';
+  @override
+  String get diagramBuilderNoteAcross => 'Hen til';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Kun én';
 }

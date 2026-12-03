@@ -5249,4 +5249,221 @@ final class FinnishStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Kirjojen ja PDF-tiedostojen lukeminen';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Uusi vuokaavio';
+  @override
+  String get diagramBuilderTitleSequence => 'Uusi sekvenssikaavio';
+  @override
+  String get diagramBuilderTitlePie => 'Uusi ympyräkaavio';
+  @override
+  String get diagramBuilderClose => 'Sulje';
+  @override
+  String get diagramBuilderInsert => 'Lisää';
+  @override
+  String get diagramBuilderDiscardTitle => 'Hylätäänkö tämä kaavio?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Tässä tekemääsi ei ole vielä muistiinpanossa.';
+  @override
+  String get diagramBuilderDiscard => 'Hylkää';
+  @override
+  String get diagramBuilderKeepEditing => 'Jatka muokkausta';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Niman piirsi tämän sellaisena kuin se näkyy muistiinpanossa';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid-teksti';
+  @override
+  String get diagramBuilderFit => 'Sovita näkymään';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Vuokaavio. Vaiheet: $steps. Nuolet: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Sekvenssikaavio. Osallistujat: $participants. Viestit ja huomautukset: '
+      '$items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Ympyräkaavio. Sektorit: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Lisää vaihe nähdäksesi vuokaavion.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Lisää osallistuja nähdäksesi kaavion.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Lisää sektori, jonka arvo on yli nolla, nähdäksesi kaavion.';
+  @override
+  String get diagramBuilderCannotDraw => 'Tätä ei voi vielä piirtää.';
+  @override
+  String get diagramBuilderMore => 'Lisää toimintoja';
+  @override
+  String get diagramBuilderDragHandle => 'Järjestä vetämällä';
+  @override
+  String get diagramBuilderLabel => 'Nimiö';
+  @override
+  String get diagramBuilderText => 'Teksti';
+  @override
+  String get diagramBuilderFrom => 'Mistä';
+  @override
+  String get diagramBuilderTo => 'Mihin';
+  @override
+  String get diagramBuilderTitle => 'Otsikko';
+  @override
+  String get diagramBuilderShowValues => 'Näytä arvot';
+  @override
+  String get diagramBuilderSlices => 'Sektorit';
+  @override
+  String diagramBuilderTotal(String total) => 'Yhteensä $total';
+  @override
+  String get diagramBuilderAddSlice => 'Sektori';
+  @override
+  String get diagramBuilderValue => 'Arvo';
+  @override
+  String get diagramBuilderValueDown => 'Pienennä arvoa';
+  @override
+  String get diagramBuilderValueUp => 'Suurenna arvoa';
+  @override
+  String get diagramBuilderValueInvalid => 'Anna nollaa suurempi luku';
+  @override
+  String get diagramBuilderDirection => 'Suunta';
+  @override
+  String get diagramBuilderDirectionDown => 'Alas';
+  @override
+  String get diagramBuilderDirectionRight => 'Oikealle';
+  @override
+  String get diagramBuilderDirectionUp => 'Ylös';
+  @override
+  String get diagramBuilderDirectionLeft => 'Vasemmalle';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Vaiheet $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Nuolet $count';
+  @override
+  String get diagramBuilderAddStep => 'Vaihe';
+  @override
+  String get diagramBuilderAddChoice => 'Valinta';
+  @override
+  String get diagramBuilderAddArrow => 'Nuoli';
+  @override
+  String get diagramBuilderShape => 'Muoto';
+  @override
+  String get diagramBuilderShapeBox => 'Laatikko';
+  @override
+  String get diagramBuilderShapeRounded => 'Pyöristetty laatikko';
+  @override
+  String get diagramBuilderShapePill => 'Kapseli';
+  @override
+  String get diagramBuilderShapeChoice => 'Valinta';
+  @override
+  String get diagramBuilderShapeCircle => 'Ympyrä';
+  @override
+  String get diagramBuilderNoSteps => 'Ei vaiheita vielä. Lisää yksi alta.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Ei nuolia vielä. Yhdistä kaksi vaihetta Nuolella.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Poistetaanko tämä vaihe?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Poisto poistaa myös siihen liittyvät nuolet: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Muokkaa';
+  @override
+  String get diagramBuilderNewArrow => 'Uusi nuoli';
+  @override
+  String get diagramBuilderEditArrow => 'Muokkaa nuolta';
+  @override
+  String get diagramBuilderSwap => 'Vaihda lähtö ja kohde';
+  @override
+  String get diagramBuilderLine => 'Viiva';
+  @override
+  String get diagramBuilderLineSolid => 'Yhtenäinen';
+  @override
+  String get diagramBuilderLineDotted => 'Pisteviiva';
+  @override
+  String get diagramBuilderLineThick => 'Paksu';
+  @override
+  String get diagramBuilderLineHidden => 'Piilotettu';
+  @override
+  String get diagramBuilderEnds => 'Päät';
+  @override
+  String get diagramBuilderEndsArrow => 'Nuoli';
+  @override
+  String get diagramBuilderEndsBoth => 'Molempiin suuntiin';
+  @override
+  String get diagramBuilderEndsNone => 'Ei mitään';
+  @override
+  String get diagramBuilderEndsCircle => 'Ympyrä';
+  @override
+  String get diagramBuilderEndsCross => 'Risti';
+  @override
+  String get diagramBuilderArrowAdd => 'Lisää nuoli';
+  @override
+  String get diagramBuilderArrowSave => 'Tallenna';
+  @override
+  String get diagramBuilderAddAfter => 'Lisää vaihe tämän jälkeen';
+  @override
+  String get diagramBuilderAddBeside => 'Lisää vaihe tämän viereen';
+  @override
+  String get diagramBuilderParticipants => 'Osallistujat';
+  @override
+  String get diagramBuilderParticipant => 'Osallistuja';
+  @override
+  String get diagramBuilderActor => 'Toimija';
+  @override
+  String get diagramBuilderName => 'Nimi';
+  @override
+  String get diagramBuilderMoveLeft => 'Siirrä vasemmalle';
+  @override
+  String get diagramBuilderMoveRight => 'Siirrä oikealle';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Poistetaanko tämä osallistuja?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Poisto poistaa myös viestit ja huomautukset, joissa se mainitaan: '
+      '$count.';
+  @override
+  String get diagramBuilderRemove => 'Poista';
+  @override
+  String get diagramBuilderMessages => 'Viestit järjestyksessä';
+  @override
+  String get diagramBuilderNoMessages => 'Ei viestejä vielä.';
+  @override
+  String get diagramBuilderAddMessage => 'Viesti';
+  @override
+  String get diagramBuilderAddNote => 'Huomautus';
+  @override
+  String get diagramBuilderReply => 'Vastaus';
+  @override
+  String get diagramBuilderMessageKind => 'Nuolen tyyli';
+  @override
+  String get diagramBuilderMsgRequest => 'Pyyntö';
+  @override
+  String get diagramBuilderMsgLine => 'Viiva';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Katkoviiva';
+  @override
+  String get diagramBuilderMsgCross => 'Risti';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Katkoristi';
+  @override
+  String get diagramBuilderMsgAsync => 'Asynkroninen';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Katkoviivainen asynkroninen';
+  @override
+  String get diagramBuilderNotePlacement => 'Missä';
+  @override
+  String get diagramBuilderNoteLeft => 'Vasemmalla';
+  @override
+  String get diagramBuilderNoteRight => 'Oikealla';
+  @override
+  String get diagramBuilderNoteOver => 'Päällä';
+  @override
+  String get diagramBuilderNoteAcross => 'Asti';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Vain yksi';
 }
