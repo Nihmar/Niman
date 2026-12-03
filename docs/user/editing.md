@@ -1370,6 +1370,53 @@ kind starts from a few lines that show its shape (a flowchart with a
 choice, a sequence with a reply), small enough to rewrite; a test holds
 every one of them to parse and be drawn. The insert is one undo step.
 
+#### Diagram builder
+
+Three kinds — **pie**, **flowchart** and **sequence** — carry a chevron in the
+picker, and choosing one opens a builder instead of dropping a starter: a
+form that makes the diagram without writing Mermaid. It starts from the
+kind's small example, ready to edit.
+
+- **Pie**: a title, a switch to show the values, and the slices as rows —
+  the colour the pie draws it in, a label, a value with minus and plus (or
+  typed), and a menu to delete. A value that is not above zero is marked,
+  and **Insert** waits for it.
+- **Flowchart**: the direction, then **Steps** and **Arrows** as two lists.
+  A step has a shape (box, rounded box, pill, choice, circle), a label and
+  an id shown muted, which the arrows know it by; its menu duplicates or
+  deletes it, and deleting a step says how many arrows go with it. **Step**,
+  **Choice** and **Arrow** add; an arrow is made or edited in a sheet (from,
+  to, label, solid, dotted, thick or hidden line, its ends) with a button to
+  swap its two steps.
+- **Sequence**: who takes part as chips (rename, participant or actor, move
+  left or right, remove — with a word on the messages that go with it), then
+  the messages and notes in the order they happen. A message has a sender,
+  a receiver, its text and the look of its arrow; a note sits left of, right
+  of or over one or two participants. **Message**, **Note** and **Reply** add;
+  a reply goes back from the last message's receiver to its sender, dashed.
+
+Rows reorder by their handle; every row is a labelled control, so the form
+is the diagram for a screen reader, and the preview carries a one-line
+summary. The preview is drawn by Niman's own engine from the text the
+builder writes, so it is what the note will show; it follows the edits
+after a short pause, and says calmly what is missing when there is nothing
+to draw yet. A tap on a step or a participant in the preview selects its
+row. The selected step of a flowchart carries two round **+** handles: one
+adds a step joined after it, the other a step joined from the step before
+it, beside it. The fit button puts a zoomed or dragged preview back.
+
+On a phone the builder is a page of its own with **Insert** at the top; on
+the desktop it is a dialog, the form on the left, the preview on the right
+and, under it, the Mermaid text being written, read-only. Ctrl+Enter
+inserts (Cmd+Enter on a Mac); Esc or the close button asks before it
+throws changes away. **Insert** writes a plain `mermaid` fence at the caret
+as one undo step and puts the caret on the line after it, so in live mode
+the diagram shows at once.
+
+The note keeps nothing but that fence: no sidecar, no hidden comment. Mermaid
+has no coordinates, so the layout is Mermaid's, and there is no dragging of
+boxes. The builder is for new diagrams; to change one, edit its text.
+
 ### Mind map
 
 **Insert mind map**, in the command palette, drops a small `mermaid` fence
