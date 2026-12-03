@@ -75,6 +75,7 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.foldAll ||
   AppCommand.unfoldAll ||
   AppCommand.insertDiagram ||
+  AppCommand.editDiagram ||
   AppCommand.insertMindMap ||
   AppCommand.insertColumns ||
   AppCommand.insertEisenhower ||
@@ -158,7 +159,8 @@ bool paletteAsks(AppCommand command) => switch (command) {
   AppCommand.openFile ||
   AppCommand.goToHeading ||
   AppCommand.goToLine ||
-  AppCommand.switchLibrary => true,
+  AppCommand.switchLibrary ||
+  AppCommand.insertDiagram => true,
   _ => false,
 };
 

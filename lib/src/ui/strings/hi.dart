@@ -430,6 +430,10 @@ final class HindiStrings extends Strings {
   String get epubProgressShowTime => 'बचा हुआ समय दिखाएँ';
   @override
   String get epubProgressShowChapter => 'अध्याय में प्रगति दिखाएँ';
+  @override
+  String get epubMoreTooltip => 'इस पुस्तक के लिए और';
+  @override
+  String get epubShowControlsHint => 'नियंत्रण दिखाएँ';
 
   // Books: read aloud (#1276).
   @override
@@ -3497,7 +3501,154 @@ final class HindiStrings extends Strings {
   @override
   String get fullScreen => 'पूर्ण स्क्रीन';
   @override
-  String get commandInsertDiagram => 'आरेख डालें (Mermaid)';
+  String get commandInsertDiagram => 'आरेख डालें…';
+
+  @override
+  String get toolbarDiagram => 'आरेख';
+
+  @override
+  String diagramAllKinds(int count) => 'सभी $count प्रकार';
+
+  @override
+  String get diagramCommonKinds => 'सामान्य प्रकार';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, बिल्डर खोलता है';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, शुरुआती ढाँचा डालता है';
+
+  @override
+  String get diagramKindFlowchart => 'फ़्लोचार्ट';
+
+  @override
+  String get diagramHintFlowchart => 'चरण और विकल्प';
+
+  @override
+  String get diagramKindSequence => 'अनुक्रम';
+
+  @override
+  String get diagramHintSequence => 'संदेश क्रम से';
+
+  @override
+  String get diagramKindPie => 'पाई चार्ट';
+
+  @override
+  String get diagramHintPie => 'पूरे के हिस्से';
+
+  @override
+  String get diagramKindGantt => 'गैंट चार्ट';
+
+  @override
+  String get diagramHintGantt => 'तारीख़ों पर कार्य';
+
+  @override
+  String get diagramKindMindMap => 'माइंड मैप';
+
+  @override
+  String get diagramHintMindMap => 'मूल के चारों ओर विचार';
+
+  @override
+  String get diagramKindTimeline => 'समयरेखा';
+
+  @override
+  String get diagramHintTimeline => 'घटनाएँ क्रम से';
+
+  @override
+  String get diagramKindClass => 'क्लास';
+
+  @override
+  String get diagramHintClass => 'प्रकार और संबंध';
+
+  @override
+  String get diagramKindState => 'अवस्था';
+
+  @override
+  String get diagramHintState => 'अवस्थाएँ और बदलाव';
+
+  @override
+  String get diagramKindEr => 'इकाई-संबंध';
+
+  @override
+  String get diagramHintEr => 'इकाइयाँ और संबंध';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'लोग और सिस्टम';
+
+  @override
+  String get diagramKindRequirement => 'आवश्यकताएँ';
+
+  @override
+  String get diagramHintRequirement => 'ज़रूरतें और उनकी पूर्ति';
+
+  @override
+  String get diagramKindJourney => 'यूज़र जर्नी';
+
+  @override
+  String get diagramHintJourney => 'कार्य कैसे हुआ';
+
+  @override
+  String get diagramKindGitGraph => 'Git ग्राफ़';
+
+  @override
+  String get diagramHintGitGraph => 'ब्रांच और कमिट';
+
+  @override
+  String get diagramKindKanban => 'कानबन';
+
+  @override
+  String get diagramHintKanban => 'कॉलम में कार्ड';
+
+  @override
+  String get diagramKindQuadrant => 'चतुर्थांश';
+
+  @override
+  String get diagramHintQuadrant => 'दो अक्षों पर बिंदु';
+
+  @override
+  String get diagramKindXyChart => 'XY चार्ट';
+
+  @override
+  String get diagramHintXyChart => 'बार और रेखाएँ';
+
+  @override
+  String get diagramKindSankey => 'सैंकी';
+
+  @override
+  String get diagramHintSankey => 'नोड के बीच प्रवाह';
+
+  @override
+  String get diagramKindBlock => 'ब्लॉक';
+
+  @override
+  String get diagramHintBlock => 'ग्रिड पर ब्लॉक';
+
+  @override
+  String get diagramKindPacket => 'पैकेट';
+
+  @override
+  String get diagramHintPacket => 'फ़ील्ड, बिट के अनुसार';
+
+  @override
+  String get diagramKindRadar => 'रडार';
+
+  @override
+  String get diagramHintRadar => 'अक्षों पर वक्र';
+
+  @override
+  String get diagramKindTreemap => 'ट्रीमैप';
+
+  @override
+  String get diagramHintTreemap => 'वृक्ष क्षेत्रफल के रूप में';
+
+  @override
+  String get diagramKindArchitecture => 'आर्किटेक्चर';
+
+  @override
+  String get diagramHintArchitecture => 'सेवाएँ और कड़ियाँ';
 
   @override
   String get commandExpandSelection => 'चयन विस्तृत करें';
@@ -5015,4 +5166,320 @@ final class HindiStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'किताबें और PDF पढ़ना';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'नया फ़्लोचार्ट';
+  @override
+  String get diagramBuilderTitleSequence => 'नया अनुक्रम आरेख';
+  @override
+  String get diagramBuilderTitlePie => 'नया पाई चार्ट';
+  @override
+  String get diagramBuilderClose => 'बंद करें';
+  @override
+  String get diagramBuilderInsert => 'डालें';
+  @override
+  String get diagramBuilderDiscardTitle => 'इस आरेख को छोड़ दें?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'यहाँ जो आपने बनाया है, वह अभी नोट में नहीं है।';
+  @override
+  String get diagramBuilderDiscard => 'छोड़ें';
+  @override
+  String get diagramBuilderKeepEditing => 'संपादन जारी रखें';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Niman द्वारा बनाया गया, जैसा नोट में दिखेगा';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid टेक्स्ट';
+  @override
+  String get diagramBuilderFit => 'दृश्य में फ़िट करें';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'फ़्लोचार्ट। चरण: $steps। तीर: $arrows।';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'अनुक्रम आरेख। प्रतिभागी: $participants। संदेश और नोट: $items।';
+  @override
+  String diagramBuilderSummaryPie(int slices) => 'पाई चार्ट। हिस्से: $slices।';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'फ़्लोचार्ट देखने के लिए एक चरण जोड़ें।';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'आरेख देखने के लिए एक प्रतिभागी जोड़ें।';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'पाई देखने के लिए शून्य से ऊपर मान वाला एक हिस्सा जोड़ें।';
+  @override
+  String get diagramBuilderCannotDraw => 'इसे अभी नहीं बनाया जा सकता।';
+  @override
+  String get diagramBuilderMore => 'और क्रियाएँ';
+  @override
+  String get diagramBuilderDragHandle => 'क्रम बदलने के लिए खींचें';
+  @override
+  String get diagramBuilderLabel => 'लेबल';
+  @override
+  String get diagramBuilderText => 'टेक्स्ट';
+  @override
+  String get diagramBuilderFrom => 'से';
+  @override
+  String get diagramBuilderTo => 'तक';
+  @override
+  String get diagramBuilderTitle => 'शीर्षक';
+  @override
+  String get diagramBuilderShowValues => 'मान दिखाएँ';
+  @override
+  String get diagramBuilderSlices => 'हिस्से';
+  @override
+  String diagramBuilderTotal(String total) => 'कुल $total';
+  @override
+  String get diagramBuilderAddSlice => 'हिस्सा';
+  @override
+  String get diagramBuilderValue => 'मान';
+  @override
+  String get diagramBuilderValueDown => 'मान घटाएँ';
+  @override
+  String get diagramBuilderValueUp => 'मान बढ़ाएँ';
+  @override
+  String get diagramBuilderValueInvalid => 'शून्य से बड़ी संख्या डालें';
+  @override
+  String get diagramBuilderDirection => 'दिशा';
+  @override
+  String get diagramBuilderDirectionDown => 'नीचे';
+  @override
+  String get diagramBuilderDirectionRight => 'दाएँ';
+  @override
+  String get diagramBuilderDirectionUp => 'ऊपर';
+  @override
+  String get diagramBuilderDirectionLeft => 'बाएँ';
+  @override
+  String diagramBuilderStepsTab(int count) => 'चरण $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'तीर $count';
+  @override
+  String get diagramBuilderAddStep => 'चरण';
+  @override
+  String get diagramBuilderAddChoice => 'विकल्प';
+  @override
+  String get diagramBuilderAddArrow => 'तीर';
+  @override
+  String get diagramBuilderShape => 'आकार';
+  @override
+  String get diagramBuilderShapeBox => 'बॉक्स';
+  @override
+  String get diagramBuilderShapeRounded => 'गोल कोनों वाला बॉक्स';
+  @override
+  String get diagramBuilderShapePill => 'कैप्सूल';
+  @override
+  String get diagramBuilderShapeChoice => 'विकल्प';
+  @override
+  String get diagramBuilderShapeCircle => 'वृत्त';
+  @override
+  String get diagramBuilderNoSteps => 'अभी कोई चरण नहीं है। नीचे से जोड़ें।';
+  @override
+  String get diagramBuilderNoArrows =>
+      'अभी कोई तीर नहीं है। तीर से दो चरणों को जोड़ें।';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'यह चरण हटाएँ?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'इसे हटाने पर इससे जुड़े तीर भी हट जाएँगे: $arrows।';
+  @override
+  String get diagramBuilderEdit => 'संपादित करें';
+  @override
+  String get diagramBuilderNewArrow => 'नया तीर';
+  @override
+  String get diagramBuilderEditArrow => 'तीर संपादित करें';
+  @override
+  String get diagramBuilderSwap => 'से और तक की अदला-बदली करें';
+  @override
+  String get diagramBuilderLine => 'रेखा';
+  @override
+  String get diagramBuilderLineSolid => 'ठोस';
+  @override
+  String get diagramBuilderLineDotted => 'बिंदीदार';
+  @override
+  String get diagramBuilderLineThick => 'मोटी';
+  @override
+  String get diagramBuilderLineHidden => 'छिपी';
+  @override
+  String get diagramBuilderEnds => 'सिरे';
+  @override
+  String get diagramBuilderEndsArrow => 'तीर';
+  @override
+  String get diagramBuilderEndsBoth => 'दोनों ओर';
+  @override
+  String get diagramBuilderEndsNone => 'कोई नहीं';
+  @override
+  String get diagramBuilderEndsCircle => 'वृत्त';
+  @override
+  String get diagramBuilderEndsCross => 'क्रॉस';
+  @override
+  String get diagramBuilderArrowAdd => 'तीर जोड़ें';
+  @override
+  String get diagramBuilderArrowSave => 'सहेजें';
+  @override
+  String get diagramBuilderAddAfter => 'इसके बाद एक चरण जोड़ें';
+  @override
+  String get diagramBuilderAddBeside => 'इसके बगल में एक चरण जोड़ें';
+  @override
+  String get diagramBuilderParticipants => 'कौन भाग ले रहा है';
+  @override
+  String get diagramBuilderParticipant => 'प्रतिभागी';
+  @override
+  String get diagramBuilderActor => 'एक्टर';
+  @override
+  String get diagramBuilderName => 'नाम';
+  @override
+  String get diagramBuilderMoveLeft => 'बाएँ ले जाएँ';
+  @override
+  String get diagramBuilderMoveRight => 'दाएँ ले जाएँ';
+  @override
+  String get diagramBuilderRemoveParticipantTitle => 'इस प्रतिभागी को हटाएँ?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'इसे हटाने पर इसका नाम लेने वाले संदेश और नोट भी हट जाएँगे: $count।';
+  @override
+  String get diagramBuilderRemove => 'हटाएँ';
+  @override
+  String get diagramBuilderMessages => 'संदेश, क्रम से';
+  @override
+  String get diagramBuilderNoMessages => 'अभी कोई संदेश नहीं है।';
+  @override
+  String get diagramBuilderAddMessage => 'संदेश';
+  @override
+  String get diagramBuilderAddNote => 'नोट';
+  @override
+  String get diagramBuilderReply => 'उत्तर';
+  @override
+  String get diagramBuilderMessageKind => 'तीर की शैली';
+  @override
+  String get diagramBuilderMsgRequest => 'अनुरोध';
+  @override
+  String get diagramBuilderMsgLine => 'रेखा';
+  @override
+  String get diagramBuilderMsgDashedLine => 'डैश रेखा';
+  @override
+  String get diagramBuilderMsgCross => 'क्रॉस';
+  @override
+  String get diagramBuilderMsgDashedCross => 'डैश क्रॉस';
+  @override
+  String get diagramBuilderMsgAsync => 'असिंक्रोनस';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'डैश असिंक्रोनस';
+  @override
+  String get diagramBuilderNotePlacement => 'कहाँ';
+  @override
+  String get diagramBuilderNoteLeft => 'के बाएँ';
+  @override
+  String get diagramBuilderNoteRight => 'के दाएँ';
+  @override
+  String get diagramBuilderNoteOver => 'के ऊपर';
+  @override
+  String get diagramBuilderNoteAcross => 'तक';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'सिर्फ़ एक';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'फ़्लोचार्ट संपादित करें';
+  @override
+  String get diagramBuilderEditTitleSequence => 'अनुक्रम आरेख संपादित करें';
+  @override
+  String get diagramBuilderEditTitlePie => 'पाई चार्ट संपादित करें';
+  @override
+  String get diagramBuilderSave => 'सहेजें';
+  @override
+  String get diagramEdit => 'आरेख संपादित करें';
+  @override
+  String get diagramEditAsText => 'टेक्स्ट के रूप में संपादित करें';
+  @override
+  String get diagramRefusedTitle => 'इस आरेख को यहाँ संपादित नहीं किया जा सकता';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'पंक्ति $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'इस आरेख में इतनी ज़्यादा पंक्तियाँ हैं कि इसे यहाँ आराम से संपादित नहीं '
+      'किया जा सकता। इसे टेक्स्ट के रूप में संपादित करें।';
+  @override
+  String get diagramRefusedNested =>
+      'यह आरेख किसी उद्धरण या सूची के अंदर है, जहाँ संपादक नहीं पहुँच सकता। '
+      'इसे टेक्स्ट के रूप में संपादित करें।';
+  @override
+  String get diagramChangedTitle => 'आरेख बदल गया';
+  @override
+  String get diagramChangedBody =>
+      'नोट में मौजूद आरेख वह नहीं है जो आपने खोला था: इस बीच उसे बदल दिया गया। '
+      'सहेजने पर वह बदलाव मिट जाएगा।';
+  @override
+  String get diagramChangedAddBelow => 'नए आरेख के रूप में नीचे जोड़ें';
+  @override
+  String get diagramIssueComment =>
+      'इसमें एक टिप्पणी है (%% से शुरू होने वाली पंक्ति)।';
+  @override
+  String get diagramIssueDirective => 'इसमें %%{ }%% निर्देश है।';
+  @override
+  String get diagramIssueFrontMatter => 'इसमें फ़्रंट मैटर ब्लॉक है (---)।';
+  @override
+  String get diagramIssueStyling =>
+      'इसमें स्टाइलिंग है (style, classDef, class, linkStyle या :::)।';
+  @override
+  String get diagramIssueInteraction =>
+      'यह किसी बॉक्स को क्लिक करने योग्य बनाता है (click या link)।';
+  @override
+  String get diagramIssueSubgraph => 'इसमें subgraph या दिशा वाली पंक्ति है।';
+  @override
+  String get diagramIssueBlock => 'इसमें alt, loop, opt या par जैसा ब्लॉक है।';
+  @override
+  String get diagramIssueGroup =>
+      'यह प्रतिभागियों या संदेशों को rect या box से समूहित करता है।';
+  @override
+  String get diagramIssueActivation =>
+      'इसमें सक्रियण है (activate, deactivate, destroy, + या -)।';
+  @override
+  String get diagramIssueAutonumber =>
+      'यह अपने संदेशों को क्रमांकित करता है (autonumber)।';
+  @override
+  String get diagramIssueMetadata =>
+      'इसमें शीर्षक, लिंक या एक्सेसिबिलिटी टेक्स्ट है, जिसे संपादक सहेजकर नहीं '
+      'रखता।';
+  @override
+  String get diagramIssueShape =>
+      'किसी चरण का आकार ऐसा है जो संपादक में उपलब्ध नहीं है।';
+  @override
+  String get diagramIssueEdge =>
+      'किसी तीर को ऐसी शैली में लिखा गया है जो संपादक में उपलब्ध नहीं है।';
+  @override
+  String get diagramIssueMultiTarget =>
+      'कई चरण एक ही तीर साझा करते हैं (A & B --> C)।';
+  @override
+  String get diagramIssueStatements =>
+      'कई कथन एक ही पंक्ति में हैं (; से अलग किए हुए)।';
+  @override
+  String get diagramIssueRepeatedDefinition => 'कोई चीज़ दो बार परिभाषित है।';
+  @override
+  String get diagramIssueMessageArrow =>
+      'कोई संदेश ऐसे तीर का उपयोग करता है जो संपादक में उपलब्ध नहीं है।';
+  @override
+  String get diagramIssueNotePlacement =>
+      'कोई नोट प्रतिभागियों पर ऐसे ढंग से रखा है जो संपादक में उपलब्ध नहीं है।';
+  @override
+  String get diagramIssueIdentifier =>
+      'किसी आईडी को वैसा का वैसा नहीं रखा जा सकता (वह कीवर्ड है, या उसमें डैश '
+      'है)।';
+  @override
+  String get diagramIssueValue =>
+      'किसी हिस्से का मान शून्य से ज़्यादा नहीं है।';
+  @override
+  String get diagramIssueUnknownStatement => 'संपादक इस कथन को नहीं पहचानता।';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid इस पंक्ति को पढ़ नहीं सकता।';
+  @override
+  String get diagramIssueWrongKind =>
+      'यह न पाई चार्ट है, न फ़्लोचार्ट, न अनुक्रम आरेख।';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'संपादक इस आरेख को ठीक वैसा ही वापस नहीं लिख सका जैसा वह बना है।';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'पाई चार्ट, फ़्लोचार्ट या अनुक्रम आरेख में कर्सर आवश्यक है';
 }

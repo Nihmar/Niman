@@ -42,8 +42,12 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
   late final WindowController _window;
   late final OutsideEpubLook _look;
 
-  /// Which book is read in full screen: its pane, or null.
-  final ValueNotifier<Object?> _fullScreen = ValueNotifier<Object?>(null);
+  /// What holds the screen: the book's pane, and whether the system's bars
+  /// are gone with it, or null.
+  final ValueNotifier<BookScreen?> _fullScreen = ValueNotifier<BookScreen?>(
+    null,
+  );
+  bool _taken = false;
 
   /// The request the key was asked for, and the key: null while it is
   /// worked out, and when the file gives none.
@@ -71,19 +75,22 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
   @override
   void dispose() {
     _book.removeListener(_onBook);
-    final wasOn = _fullScreen.value != null;
     _fullScreen
       ..removeListener(_onFullScreen)
       ..dispose();
-    if (wasOn) applyFullScreen(_window, on: false);
+    if (_taken) applyFullScreen(_window, on: false);
     // After the frame: the books under this screen listen to the look, and
     // the tree is locked while it is taken down.
     WidgetsBinding.instance.addPostFrameCallback((_) => _look.hide());
     super.dispose();
   }
 
-  void _onFullScreen() =>
-      applyFullScreen(_window, on: _fullScreen.value != null);
+  void _onFullScreen() {
+    final on = _fullScreen.value?.immersive ?? false;
+    if (on == _taken) return;
+    _taken = on;
+    applyFullScreen(_window, on: on);
+  }
 
   void _onBook() {
     if (!mounted) return;

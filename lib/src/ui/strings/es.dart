@@ -448,6 +448,10 @@ final class SpanishStrings extends Strings {
   String get epubProgressShowTime => 'Mostrar el tiempo restante';
   @override
   String get epubProgressShowChapter => 'Mostrar el progreso en el capítulo';
+  @override
+  String get epubMoreTooltip => 'Más para este libro';
+  @override
+  String get epubShowControlsHint => 'Mostrar los controles';
 
   // Books: read aloud (#1276).
   @override
@@ -3596,7 +3600,154 @@ final class SpanishStrings extends Strings {
   @override
   String get fullScreen => 'Pantalla completa';
   @override
-  String get commandInsertDiagram => 'Insertar diagrama (Mermaid)';
+  String get commandInsertDiagram => 'Insertar diagrama…';
+
+  @override
+  String get toolbarDiagram => 'Diagrama';
+
+  @override
+  String diagramAllKinds(int count) => 'Los $count tipos';
+
+  @override
+  String get diagramCommonKinds => 'Tipos habituales';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, abre el constructor';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, inserta una plantilla';
+
+  @override
+  String get diagramKindFlowchart => 'Diagrama de flujo';
+
+  @override
+  String get diagramHintFlowchart => 'Pasos y decisiones';
+
+  @override
+  String get diagramKindSequence => 'Secuencia';
+
+  @override
+  String get diagramHintSequence => 'Mensajes por turnos';
+
+  @override
+  String get diagramKindPie => 'Circular';
+
+  @override
+  String get diagramHintPie => 'Partes de un todo';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Tareas con fechas';
+
+  @override
+  String get diagramKindMindMap => 'Mapa mental';
+
+  @override
+  String get diagramHintMindMap => 'Ideas en torno a una raíz';
+
+  @override
+  String get diagramKindTimeline => 'Cronología';
+
+  @override
+  String get diagramHintTimeline => 'Hechos en orden';
+
+  @override
+  String get diagramKindClass => 'Clases';
+
+  @override
+  String get diagramHintClass => 'Tipos y relaciones';
+
+  @override
+  String get diagramKindState => 'Estados';
+
+  @override
+  String get diagramHintState => 'Estados y transiciones';
+
+  @override
+  String get diagramKindEr => 'Entidad-relación';
+
+  @override
+  String get diagramHintEr => 'Entidades y relaciones';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Personas y sistemas';
+
+  @override
+  String get diagramKindRequirement => 'Requisitos';
+
+  @override
+  String get diagramHintRequirement => 'Necesidades y su cobertura';
+
+  @override
+  String get diagramKindJourney => 'Recorrido del usuario';
+
+  @override
+  String get diagramHintJourney => 'Cómo fue una tarea';
+
+  @override
+  String get diagramKindGitGraph => 'Gráfico de Git';
+
+  @override
+  String get diagramHintGitGraph => 'Ramas y commits';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Tarjetas en columnas';
+
+  @override
+  String get diagramKindQuadrant => 'Cuadrante';
+
+  @override
+  String get diagramHintQuadrant => 'Puntos en dos ejes';
+
+  @override
+  String get diagramKindXyChart => 'Gráfico XY';
+
+  @override
+  String get diagramHintXyChart => 'Barras y líneas';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Flujos entre nodos';
+
+  @override
+  String get diagramKindBlock => 'Bloques';
+
+  @override
+  String get diagramHintBlock => 'Bloques en una cuadrícula';
+
+  @override
+  String get diagramKindPacket => 'Paquete';
+
+  @override
+  String get diagramHintPacket => 'Campos según sus bits';
+
+  @override
+  String get diagramKindRadar => 'Radar';
+
+  @override
+  String get diagramHintRadar => 'Curvas sobre ejes';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Un árbol como áreas';
+
+  @override
+  String get diagramKindArchitecture => 'Arquitectura';
+
+  @override
+  String get diagramHintArchitecture => 'Servicios y enlaces';
 
   @override
   String get commandExpandSelection => 'Ampliar selección';
@@ -5140,4 +5291,329 @@ final class SpanishStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Lectura de libros y PDF';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Nuevo diagrama de flujo';
+  @override
+  String get diagramBuilderTitleSequence => 'Nuevo diagrama de secuencia';
+  @override
+  String get diagramBuilderTitlePie => 'Nuevo gráfico circular';
+  @override
+  String get diagramBuilderClose => 'Cerrar';
+  @override
+  String get diagramBuilderInsert => 'Insertar';
+  @override
+  String get diagramBuilderDiscardTitle => '¿Descartar este diagrama?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Lo que has hecho aquí todavía no está en la nota.';
+  @override
+  String get diagramBuilderDiscard => 'Descartar';
+  @override
+  String get diagramBuilderKeepEditing => 'Seguir editando';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Dibujado por Niman, tal como se verá en la nota';
+  @override
+  String get diagramBuilderMermaidText => 'Texto Mermaid';
+  @override
+  String get diagramBuilderFit => 'Ajustar a la vista';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Diagrama de flujo. Pasos: $steps. Flechas: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Diagrama de secuencia. Participantes: $participants. Mensajes y notas: '
+      '$items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Gráfico circular. Porciones: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Añade un paso para ver el diagrama de flujo.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Añade un participante para ver el diagrama.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Añade una porción con un valor mayor que cero para ver el gráfico.';
+  @override
+  String get diagramBuilderCannotDraw => 'Esto todavía no se puede dibujar.';
+  @override
+  String get diagramBuilderMore => 'Más acciones';
+  @override
+  String get diagramBuilderDragHandle => 'Arrastra para reordenar';
+  @override
+  String get diagramBuilderLabel => 'Etiqueta';
+  @override
+  String get diagramBuilderText => 'Texto';
+  @override
+  String get diagramBuilderFrom => 'Origen';
+  @override
+  String get diagramBuilderTo => 'Destino';
+  @override
+  String get diagramBuilderTitle => 'Título';
+  @override
+  String get diagramBuilderShowValues => 'Mostrar valores';
+  @override
+  String get diagramBuilderSlices => 'Porciones';
+  @override
+  String diagramBuilderTotal(String total) => '$total en total';
+  @override
+  String get diagramBuilderAddSlice => 'Porción';
+  @override
+  String get diagramBuilderValue => 'Valor';
+  @override
+  String get diagramBuilderValueDown => 'Reducir el valor';
+  @override
+  String get diagramBuilderValueUp => 'Aumentar el valor';
+  @override
+  String get diagramBuilderValueInvalid => 'Introduce un número mayor que cero';
+  @override
+  String get diagramBuilderDirection => 'Dirección';
+  @override
+  String get diagramBuilderDirectionDown => 'Abajo';
+  @override
+  String get diagramBuilderDirectionRight => 'Derecha';
+  @override
+  String get diagramBuilderDirectionUp => 'Arriba';
+  @override
+  String get diagramBuilderDirectionLeft => 'Izquierda';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Pasos $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Flechas $count';
+  @override
+  String get diagramBuilderAddStep => 'Paso';
+  @override
+  String get diagramBuilderAddChoice => 'Decisión';
+  @override
+  String get diagramBuilderAddArrow => 'Flecha';
+  @override
+  String get diagramBuilderShape => 'Forma';
+  @override
+  String get diagramBuilderShapeBox => 'Caja';
+  @override
+  String get diagramBuilderShapeRounded => 'Caja redondeada';
+  @override
+  String get diagramBuilderShapePill => 'Píldora';
+  @override
+  String get diagramBuilderShapeChoice => 'Decisión';
+  @override
+  String get diagramBuilderShapeCircle => 'Círculo';
+  @override
+  String get diagramBuilderNoSteps => 'Aún no hay pasos. Añade uno abajo.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Aún no hay flechas. Une dos pasos con Flecha.';
+  @override
+  String get diagramBuilderDeleteStepTitle => '¿Eliminar este paso?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Al eliminarlo, también se eliminan las flechas que lo tocan: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Editar';
+  @override
+  String get diagramBuilderNewArrow => 'Nueva flecha';
+  @override
+  String get diagramBuilderEditArrow => 'Editar flecha';
+  @override
+  String get diagramBuilderSwap => 'Intercambiar origen y destino';
+  @override
+  String get diagramBuilderLine => 'Línea';
+  @override
+  String get diagramBuilderLineSolid => 'Continua';
+  @override
+  String get diagramBuilderLineDotted => 'Punteada';
+  @override
+  String get diagramBuilderLineThick => 'Gruesa';
+  @override
+  String get diagramBuilderLineHidden => 'Oculta';
+  @override
+  String get diagramBuilderEnds => 'Extremos';
+  @override
+  String get diagramBuilderEndsArrow => 'Flecha';
+  @override
+  String get diagramBuilderEndsBoth => 'En ambos sentidos';
+  @override
+  String get diagramBuilderEndsNone => 'Ninguno';
+  @override
+  String get diagramBuilderEndsCircle => 'Círculo';
+  @override
+  String get diagramBuilderEndsCross => 'Cruz';
+  @override
+  String get diagramBuilderArrowAdd => 'Añadir flecha';
+  @override
+  String get diagramBuilderArrowSave => 'Guardar';
+  @override
+  String get diagramBuilderAddAfter => 'Añadir un paso después de este';
+  @override
+  String get diagramBuilderAddBeside => 'Añadir un paso junto a este';
+  @override
+  String get diagramBuilderParticipants => 'Quién participa';
+  @override
+  String get diagramBuilderParticipant => 'Participante';
+  @override
+  String get diagramBuilderActor => 'Actor';
+  @override
+  String get diagramBuilderName => 'Nombre';
+  @override
+  String get diagramBuilderMoveLeft => 'Mover a la izquierda';
+  @override
+  String get diagramBuilderMoveRight => 'Mover a la derecha';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      '¿Quitar este participante?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Al quitarlo, también se quitan los mensajes y las notas que lo nombran: '
+      '$count.';
+  @override
+  String get diagramBuilderRemove => 'Quitar';
+  @override
+  String get diagramBuilderMessages => 'Mensajes, por orden';
+  @override
+  String get diagramBuilderNoMessages => 'Aún no hay mensajes.';
+  @override
+  String get diagramBuilderAddMessage => 'Mensaje';
+  @override
+  String get diagramBuilderAddNote => 'Nota';
+  @override
+  String get diagramBuilderReply => 'Respuesta';
+  @override
+  String get diagramBuilderMessageKind => 'Estilo de flecha';
+  @override
+  String get diagramBuilderMsgRequest => 'Petición';
+  @override
+  String get diagramBuilderMsgLine => 'Línea';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Línea discontinua';
+  @override
+  String get diagramBuilderMsgCross => 'Cruz';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Cruz discontinua';
+  @override
+  String get diagramBuilderMsgAsync => 'Asíncrono';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Asíncrono discontinuo';
+  @override
+  String get diagramBuilderNotePlacement => 'Dónde';
+  @override
+  String get diagramBuilderNoteLeft => 'A la izquierda de';
+  @override
+  String get diagramBuilderNoteRight => 'A la derecha de';
+  @override
+  String get diagramBuilderNoteOver => 'Sobre';
+  @override
+  String get diagramBuilderNoteAcross => 'Hasta';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Solo uno';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Editar diagrama de flujo';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Editar diagrama de secuencia';
+  @override
+  String get diagramBuilderEditTitlePie => 'Editar gráfico circular';
+  @override
+  String get diagramBuilderSave => 'Guardar';
+  @override
+  String get diagramEdit => 'Editar diagrama';
+  @override
+  String get diagramEditAsText => 'Editar como texto';
+  @override
+  String get diagramRefusedTitle => 'Este diagrama no se puede editar aquí';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Línea $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Este diagrama tiene demasiadas filas para editarlo cómodamente aquí. '
+      'Edítalo como texto.';
+  @override
+  String get diagramRefusedNested =>
+      'Este diagrama está dentro de una cita o una lista, donde el editor no '
+      'puede llegar. Edítalo como texto.';
+  @override
+  String get diagramChangedTitle => 'El diagrama ha cambiado';
+  @override
+  String get diagramChangedBody =>
+      'El diagrama de la nota no es el que abriste: se cambió mientras tanto. '
+      'Guardar sobrescribiría ese cambio.';
+  @override
+  String get diagramChangedAddBelow => 'Añadir debajo como diagrama nuevo';
+  @override
+  String get diagramIssueComment =>
+      'Tiene un comentario (una línea que empieza por %%).';
+  @override
+  String get diagramIssueDirective => 'Tiene una directiva %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter =>
+      'Tiene un bloque de front matter (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Tiene estilos (style, classDef, class, linkStyle o :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Hace que un paso se pueda pulsar (click o link).';
+  @override
+  String get diagramIssueSubgraph =>
+      'Tiene un subgraph o una línea de dirección.';
+  @override
+  String get diagramIssueBlock => 'Tiene un bloque como alt, loop, opt o par.';
+  @override
+  String get diagramIssueGroup =>
+      'Agrupa participantes o mensajes con rect o box.';
+  @override
+  String get diagramIssueActivation =>
+      'Tiene una activación (activate, deactivate, destroy, + o -).';
+  @override
+  String get diagramIssueAutonumber => 'Numera sus mensajes (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Tiene un título, enlaces o texto de accesibilidad que el editor no '
+      'conserva.';
+  @override
+  String get diagramIssueShape =>
+      'Un paso tiene una forma que el editor no ofrece.';
+  @override
+  String get diagramIssueEdge =>
+      'Una flecha está escrita en un estilo que el editor no ofrece.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Varios pasos comparten una flecha (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Varias instrucciones comparten una línea (separadas por ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Algo está definido dos veces.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Un mensaje usa una flecha que el editor no ofrece.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Una nota está sobre participantes de una forma que el editor no ofrece.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Un identificador no se puede conservar tal cual (es una palabra clave o '
+      'tiene un guion).';
+  @override
+  String get diagramIssueValue =>
+      'Una porción tiene un valor que no es mayor que cero.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'El editor no conoce esta instrucción.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid no puede leer esta línea.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Esto no es un gráfico circular, un diagrama de flujo ni un diagrama de '
+      'secuencia.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'El editor no pudo volver a escribir este diagrama exactamente como está '
+      'dibujado.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Requiere el cursor en un gráfico circular, un diagrama de flujo o un '
+      'diagrama de secuencia';
 }

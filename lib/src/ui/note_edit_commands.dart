@@ -28,6 +28,8 @@ import 'package:niman/src/ui/editor_tools_sheet.dart';
 import 'package:niman/src/ui/heading_level_sheet.dart';
 import 'package:niman/src/ui/list_tally_sheet.dart';
 import 'package:niman/src/ui/note_clipboard_link.dart';
+import 'package:niman/src/ui/note_diagram_edit.dart';
+import 'package:niman/src/ui/note_diagram_insert.dart';
 import 'package:niman/src/ui/note_mind_map.dart';
 import 'package:niman/src/ui/note_task_items.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -72,6 +74,8 @@ final class NoteEditCommands {
     required this.importImage,
     required this.onInserted,
     required this.mindMap,
+    required this.diagram,
+    required this.diagramEdit,
     this.lookUpAction,
     this.pastesPlain = _never,
   });
@@ -150,6 +154,13 @@ final class NoteEditCommands {
   /// The list-to-mind-map conversion, which the Tools sheet offers.
   final NoteMindMap mindMap;
 
+  /// The Diagram command: its picker and the starter it drops (#1415).
+  final NoteDiagramInsert diagram;
+
+  /// The Edit diagram command: the menu entry when the caret is in one
+  /// (#1415).
+  final NoteDiagramEdit diagramEdit;
+
   /// Whether the library converts HTML on every paste, which makes the
   /// menu's Paste as Markdown paste the plain text (#1397).
   final bool Function() pastesPlain;
@@ -188,6 +199,7 @@ final class NoteEditCommands {
         context: 1,
       ),
       ToolbarItem.columns: insertColumnsAtCaret,
+      ToolbarItem.diagram: () => unawaited(diagram.open()),
       ToolbarItem.eisenhower: insertEisenhowerMatrixAtCaret,
       ToolbarItem.mathBlock: () =>
           _insertBlockAt(const [r'$$', '', r'$$'], caret: (line: 1, column: 0)),
@@ -329,6 +341,10 @@ final class NoteEditCommands {
       run: run,
       onImage: libraryRoot() == null ? null : insertImage,
       onFootnote: _insertFootnote,
+      onDiagram: () => unawaited(diagram.open()),
+      onEditDiagram: diagramEdit.caretInDiagram
+          ? () => unawaited(diagramEdit.editAtCaret())
+          : null,
       onPasteMarkdown: pasteAsMarkdown(),
       pastesPlain: pastesPlain(),
       onMoveToTasks: moveToTasks(),

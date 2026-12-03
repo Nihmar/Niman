@@ -63,6 +63,10 @@ enum CommandNeed {
   /// The note on screen is open in an editor, source or live, where the line
   /// commands work (#1391): not shown only as its preview.
   editorOpen,
+
+  /// The caret is in a pie chart, a flowchart or a sequence diagram, which
+  /// the diagram builder can reopen (#1415).
+  diagramAtCaret,
 }
 
 /// What [command] waits on; empty for one that can always run.
@@ -146,6 +150,11 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
     CommandNeed.textNote,
     CommandNeed.editorOpen,
   },
+  AppCommand.editDiagram => const {
+    CommandNeed.textNote,
+    CommandNeed.editorOpen,
+    CommandNeed.diagramAtCaret,
+  },
   AppCommand.openFile => const {CommandNeed.desktop},
   AppCommand.openPalette ||
   AppCommand.goToNote ||
@@ -205,4 +214,5 @@ String commandNeedLabel(CommandNeed need) => switch (need) {
   CommandNeed.flashcardNote => AppStrings.commandNeedFlashcardNote,
   CommandNeed.plainNote => AppStrings.commandNeedPlainNote,
   CommandNeed.editorOpen => AppStrings.commandNeedEditorOpen,
+  CommandNeed.diagramAtCaret => AppStrings.commandNeedDiagramAtCaret,
 };

@@ -24,7 +24,10 @@ import 'package:niman/src/ui/attachment_unreadable.dart';
 import 'package:niman/src/ui/dictionary_look_up_action.dart';
 import 'package:niman/src/ui/dictionary_lookup_flow.dart';
 import 'package:niman/src/ui/epub_bar.dart';
+import 'package:niman/src/ui/epub_chrome.dart';
 import 'package:niman/src/ui/epub_contents_sheet.dart';
+import 'package:niman/src/ui/epub_controls.dart';
+import 'package:niman/src/ui/epub_line_keeper.dart';
 import 'package:niman/src/ui/epub_links.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_places.dart';
@@ -90,46 +93,58 @@ final class EpubPaneState extends State<EpubPane> {
   final GlobalKey _paneKey = GlobalKey();
   final FocusNode _fullScreenFocus = FocusNode(debugLabel: 'epub full screen');
 
-  /// Whether the book is read in full screen.
-  bool get fullScreen => _fullScreen;
-  bool _fullScreen = false;
+  /// The controls and the screen, which the pane only wires in.
+  late final EpubControls _controls = EpubControls(this);
+
+  /// Keeps the line being read still as the pane moves.
+  late final EpubLineKeeper _keeper = EpubLineKeeper(
+    view: () => _readKey.currentState,
+    scroll: _scroll,
+  );
+  bool _held = false;
+
+  /// What the pane does with the controls and the screen, so a test can ask.
+  EpubControls get controls => _controls;
+
+  /// Whether the book is read in full screen, the system's bars gone.
+  bool get fullScreen => _controls.immersive;
 
   @override
   void initState() {
     super.initState();
     _scroll.addListener(_onScroll);
-    widget.fullScreen?.addListener(_onFullScreen);
+    _controls
+      ..follow(widget.fullScreen)
+      ..addListener(_onControls);
+    _keeper.attach();
     unawaited(_open());
   }
 
-  /// Follows the shell's word on who reads in full screen: this pane's own
-  /// button, or the shell's Back.
-  void _onFullScreen() {
-    final on = widget.fullScreen?.value == this;
-    if (on == _fullScreen) return;
+  /// Follows the controls and the shell's word on the screen: this pane's
+  /// own taps and button, or the shell's Back.
+  void _onControls() {
+    final held = _controls.holdsScreen;
+    final moves = held != _held;
+    if (moves) {
+      _held = held;
+      _keeper.moved(held: held);
+    }
     setState(() {
-      _fullScreen = on;
-      on ? _portal.show() : _portal.hide();
+      if (moves) held ? _portal.show() : _portal.hide();
     });
-    if (on) {
+    if (moves && held) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _fullScreen) _fullScreenFocus.requestFocus();
+        if (mounted && _held) _fullScreenFocus.requestFocus();
       });
     }
-  }
-
-  void _toggleFullScreen() {
-    final owner = widget.fullScreen;
-    if (owner != null) owner.value = owner.value == this ? null : this;
   }
 
   @override
   void didUpdateWidget(EpubPane oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.fullScreen != widget.fullScreen) {
-      oldWidget.fullScreen?.removeListener(_onFullScreen);
-      widget.fullScreen?.addListener(_onFullScreen);
-      _onFullScreen();
+      _controls.follow(widget.fullScreen);
+      _onControls();
     }
     if (oldWidget.path == widget.path) {
       final anchor = widget.anchor;
@@ -157,9 +172,12 @@ final class EpubPaneState extends State<EpubPane> {
 
   @override
   void dispose() {
-    final owner = widget.fullScreen?..removeListener(_onFullScreen);
+    _keeper.detach();
+    _controls.removeListener(_onControls);
     // A book closed in full screen takes the window out with it.
-    if (owner?.value == this) owner!.value = null;
+    _controls
+      ..release()
+      ..dispose();
     _fullScreenFocus.dispose();
     _dropProgress();
     _dropAloud();
@@ -288,17 +306,25 @@ final class EpubPaneState extends State<EpubPane> {
   }
 
   /// The book's progress line, once the book is read and has text.
-  Widget Function({required bool inline})? get _progressLine {
+  Widget Function({required EpubProgressShape shape})? get _progressLine {
     final progress = _progress;
     final here = _here;
     if (progress == null || here == null || progress.isEmpty) return null;
-    return ({required inline}) => EpubProgressLine(
+    return ({required shape}) => EpubProgressLine(
       progress: progress,
       here: here,
       view: EpubLooks.look.progress,
       onView: widget.onProgressView == null ? null : _onProgressView,
-      inline: inline,
+      onControls: _controls.tap,
+      shape: shape,
     );
+  }
+
+  /// A tap on the text: the controls and the screen answer it, and the view
+  /// has the keyboard, as a click on it gives it.
+  void _tapText() {
+    _readKey.currentState?.focus();
+    _controls.tap();
   }
 
   void _onScroll() {
@@ -456,14 +482,14 @@ final class EpubPaneState extends State<EpubPane> {
           Actions(
             actions: <Type, Action<Intent>>{
               DismissIntent: CallbackAction<DismissIntent>(
-                onInvoke: (_) => _toggleFullScreen(),
+                onInvoke: (_) => _controls.leave(),
               ),
             },
             child: Focus(focusNode: _fullScreenFocus, child: pane),
           ),
         ),
       ),
-      child: _fullScreen ? const SizedBox.expand() : _zoomKeys(pane),
+      child: _held ? const SizedBox.expand() : _zoomKeys(pane),
     );
   }
 
@@ -472,47 +498,50 @@ final class EpubPaneState extends State<EpubPane> {
     final buffer = _buffer;
     return ColoredBox(
       color: Theme.of(context).colorScheme.surface,
-      child: Column(
-        children: [
-          Expanded(
-            child: _failed
-                ? const AttachmentUnreadable()
-                : document == null || buffer == null
-                ? const Center(child: CircularProgressIndicator())
-                : _book(context, document, buffer),
-          ),
-          if (_aloud case final aloud? when aloud.active)
-            aloud.bar(context)
-          else
-            EpubBar(
-              path: widget.path,
-              launcher: widget.launcher,
-              linkType: widget.linkType,
-              onEditLook: widget.onEditLook,
-              onContents: document == null || document.contents.isEmpty
-                  ? null
-                  : (anchor) => unawaited(_showContents(anchor)),
-              onConvert: document == null ? null : widget.onConvert,
-              here: document == null || widget.positions == null
-                  ? null
-                  : () => _places.here(),
-              onAnnotate:
-                  document == null ||
-                      widget.positions == null ||
-                      widget.onAnnotate == null
-                  ? null
-                  : () => _annotate(_places.annotationHere()),
-              fullScreen: _fullScreen,
-              onFullScreen: widget.fullScreen == null
-                  ? null
-                  : _toggleFullScreen,
-              progress: _progressLine,
-              readsAloud: _engine != null,
-              onReadAloud: _aloud == null
-                  ? null
-                  : () => _readAloudFrom(_places.topLine() ?? 0),
-            ),
-        ],
+      child: EpubChrome(
+        book: _failed
+            ? const AttachmentUnreadable()
+            : document == null || buffer == null
+            ? const Center(child: CircularProgressIndicator())
+            : _book(context, document, buffer),
+        row: EpubBar(
+          path: widget.path,
+          launcher: widget.launcher,
+          linkType: widget.linkType,
+          onEditLook: widget.onEditLook,
+          onContents: document == null || document.contents.isEmpty
+              ? null
+              : (anchor) => unawaited(_showContents(anchor)),
+          onConvert: document == null ? null : widget.onConvert,
+          here: document == null || widget.positions == null
+              ? null
+              : () => _places.here(),
+          onAnnotate:
+              document == null ||
+                  widget.positions == null ||
+                  widget.onAnnotate == null
+              ? null
+              : () => _annotate(_places.annotationHere()),
+          fullScreen: _controls.immersive,
+          onFullScreen: _controls.canTakeScreen
+              ? _controls.toggleFullScreen
+              : null,
+          progress: _progressLine,
+          readsAloud: _engine != null,
+          onReadAloud: _aloud == null
+              ? null
+              : () => _readAloudFrom(_places.topLine() ?? 0),
+        ),
+        hairline: _progressLine?.call(shape: EpubProgressShape.hairline),
+        player: switch (_aloud) {
+          final aloud? when aloud.active => aloud.bar(context),
+          _ => null,
+        },
+        shown: _controls.shown,
+        floating: _controls.floating,
+        inOverlay: _controls.holdsScreen,
+        onScroll: _controls.scrolled,
+        onPointer: _controls.pointer,
       ),
     );
   }
@@ -558,6 +587,7 @@ final class EpubPaneState extends State<EpubPane> {
       ]..sort((a, b) => a.line.compareTo(b.line)),
       onTapMark: (start, end, anchor) =>
           _openMarks(document, start, end, anchor),
+      onTapText: _tapText,
     ),
   );
 }

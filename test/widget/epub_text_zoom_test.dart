@@ -12,6 +12,7 @@ import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
+import 'package:niman/src/ui/full_screen.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/epub_builder.dart';
@@ -44,7 +45,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester, {
     bool zooms = true,
-    ValueNotifier<Object?>? fullScreen,
+    ValueNotifier<BookScreen?>? fullScreen,
   }) async {
     final path = novel();
     // Real time: the book is read on an isolate, which fake time never
@@ -191,7 +192,7 @@ void main() {
   testWidgets('the keys zoom the book read over the whole screen', (
     tester,
   ) async {
-    final fullScreen = ValueNotifier<Object?>(null);
+    final fullScreen = ValueNotifier<BookScreen?>(null);
     addTearDown(fullScreen.dispose);
     await pump(tester, fullScreen: fullScreen);
     await tester.tap(find.byKey(const Key('epub-full-screen-button')));

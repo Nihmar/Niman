@@ -67,13 +67,15 @@ Widget liveFormulaUnder(
 /// A tap on the diagram calls [onTapSource] with a line of the diagram's
 /// own source (1-based) — its first, or the one a parse error names — for
 /// the caret to go to, which shows the source again. [onPointerDown] hears
-/// a pointer going down on it before the note does.
+/// a pointer going down on it before the note does. [fenceLine] is the line
+/// of the note the fence opens on, for the Edit button (#1415).
 Widget liveDiagramUnder(
   Widget line, {
   required String source,
   required MarkdownTheme theme,
   required void Function(PointerDownEvent event) onPointerDown,
   required void Function(int line) onTapSource,
+  int? fenceLine,
 }) => Column(
   crossAxisAlignment: CrossAxisAlignment.stretch,
   children: <Widget>[
@@ -84,6 +86,7 @@ Widget liveDiagramUnder(
         source: source,
         theme: theme,
         onTapSource: onTapSource,
+        fenceLine: fenceLine,
       ),
     ),
   ],

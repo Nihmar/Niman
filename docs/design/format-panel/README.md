@@ -123,6 +123,7 @@ None left; the next step is the spike on devices (#1413).
   system's cancel): it opens and closes the panel, it is rebindable in
   Settings → Keyboard shortcuts, and *Format panel* is in the command
   palette.
-- **Columns and the Eisenhower matrix go in the Insert tab**, which then
-  holds every insert the context menu has: ten tiles, still without
-  scrolling at the default text size. B-3 was drawn with the first eight.
+- **Columns, the diagram picker and the Eisenhower matrix go in the Insert
+  tab**, which then holds every insert the context menu has: eleven tiles,
+  still without scrolling at the default text size. B-3 was drawn with the
+  first eight.

@@ -6,7 +6,8 @@ import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/editor/toolbar_layout.dart';
 
 /// The ids of the toolbar's buttons before the format panel (#1413), in
-/// the order they were shown.
+/// the order they were shown — and the diagram picker (#1415), which shipped
+/// on `main` before the panel did and keeps its place on the row.
 const List<String> _shipped = [
   'bold',
   'italic',
@@ -19,6 +20,7 @@ const List<String> _shipped = [
   'image',
   'table',
   'columns',
+  'diagram',
   'heading',
   'list',
   'ordered_list',

@@ -438,6 +438,10 @@ final class FinnishStrings extends Strings {
   String get epubProgressShowTime => 'Näytä jäljellä oleva aika';
   @override
   String get epubProgressShowChapter => 'Näytä edistyminen luvussa';
+  @override
+  String get epubMoreTooltip => 'Lisää tälle kirjalle';
+  @override
+  String get epubShowControlsHint => 'Näytä hallintapainikkeet';
 
   // Books: read aloud (#1276).
   @override
@@ -3570,7 +3574,154 @@ final class FinnishStrings extends Strings {
   @override
   String get fullScreen => 'Koko näyttö';
   @override
-  String get commandInsertDiagram => 'Lisää kaavio (Mermaid)';
+  String get commandInsertDiagram => 'Lisää kaavio…';
+
+  @override
+  String get toolbarDiagram => 'Kaavio';
+
+  @override
+  String diagramAllKinds(int count) => 'Kaikki $count tyyppiä';
+
+  @override
+  String get diagramCommonKinds => 'Yleiset tyypit';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, avaa rakentimen';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, lisää pohjan';
+
+  @override
+  String get diagramKindFlowchart => 'Vuokaavio';
+
+  @override
+  String get diagramHintFlowchart => 'Vaiheet ja valinnat';
+
+  @override
+  String get diagramKindSequence => 'Sekvenssikaavio';
+
+  @override
+  String get diagramHintSequence => 'Viestit järjestyksessä';
+
+  @override
+  String get diagramKindPie => 'Ympyräkaavio';
+
+  @override
+  String get diagramHintPie => 'Osuudet kokonaisuudesta';
+
+  @override
+  String get diagramKindGantt => 'Gantt-kaavio';
+
+  @override
+  String get diagramHintGantt => 'Tehtävät päivämäärillä';
+
+  @override
+  String get diagramKindMindMap => 'Miellekartta';
+
+  @override
+  String get diagramHintMindMap => 'Ideat juuren ympärillä';
+
+  @override
+  String get diagramKindTimeline => 'Aikajana';
+
+  @override
+  String get diagramHintTimeline => 'Tapahtumat järjestyksessä';
+
+  @override
+  String get diagramKindClass => 'Luokkakaavio';
+
+  @override
+  String get diagramHintClass => 'Tyypit ja suhteet';
+
+  @override
+  String get diagramKindState => 'Tilakaavio';
+
+  @override
+  String get diagramHintState => 'Tilat ja siirtymät';
+
+  @override
+  String get diagramKindEr => 'ER-kaavio';
+
+  @override
+  String get diagramHintEr => 'Entiteetit ja suhteet';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Ihmiset ja järjestelmät';
+
+  @override
+  String get diagramKindRequirement => 'Vaatimukset';
+
+  @override
+  String get diagramHintRequirement => 'Tarpeet ja niiden täyttö';
+
+  @override
+  String get diagramKindJourney => 'Käyttäjäpolku';
+
+  @override
+  String get diagramHintJourney => 'Tehtävän kulku';
+
+  @override
+  String get diagramKindGitGraph => 'Git-kaavio';
+
+  @override
+  String get diagramHintGitGraph => 'Haarat ja commitit';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Kortit sarakkeissa';
+
+  @override
+  String get diagramKindQuadrant => 'Kvadrantti';
+
+  @override
+  String get diagramHintQuadrant => 'Pisteet kahdella akselilla';
+
+  @override
+  String get diagramKindXyChart => 'XY-kaavio';
+
+  @override
+  String get diagramHintXyChart => 'Pylväät ja viivat';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Virrat solmujen välillä';
+
+  @override
+  String get diagramKindBlock => 'Lohkokaavio';
+
+  @override
+  String get diagramHintBlock => 'Lohkot ruudukossa';
+
+  @override
+  String get diagramKindPacket => 'Paketti';
+
+  @override
+  String get diagramHintPacket => 'Kentät bitteinä';
+
+  @override
+  String get diagramKindRadar => 'Tutkakaavio';
+
+  @override
+  String get diagramHintRadar => 'Käyrät akseleilla';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Puu pinta-aloina';
+
+  @override
+  String get diagramKindArchitecture => 'Arkkitehtuuri';
+
+  @override
+  String get diagramHintArchitecture => 'Palvelut ja yhteydet';
 
   @override
   String get commandExpandSelection => 'Laajenna valintaa';
@@ -5106,4 +5257,326 @@ final class FinnishStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Kirjojen ja PDF-tiedostojen lukeminen';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Uusi vuokaavio';
+  @override
+  String get diagramBuilderTitleSequence => 'Uusi sekvenssikaavio';
+  @override
+  String get diagramBuilderTitlePie => 'Uusi ympyräkaavio';
+  @override
+  String get diagramBuilderClose => 'Sulje';
+  @override
+  String get diagramBuilderInsert => 'Lisää';
+  @override
+  String get diagramBuilderDiscardTitle => 'Hylätäänkö tämä kaavio?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Tässä tekemääsi ei ole vielä muistiinpanossa.';
+  @override
+  String get diagramBuilderDiscard => 'Hylkää';
+  @override
+  String get diagramBuilderKeepEditing => 'Jatka muokkausta';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Niman piirsi tämän sellaisena kuin se näkyy muistiinpanossa';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid-teksti';
+  @override
+  String get diagramBuilderFit => 'Sovita näkymään';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Vuokaavio. Vaiheet: $steps. Nuolet: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Sekvenssikaavio. Osallistujat: $participants. Viestit ja huomautukset: '
+      '$items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Ympyräkaavio. Sektorit: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Lisää vaihe nähdäksesi vuokaavion.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Lisää osallistuja nähdäksesi kaavion.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Lisää sektori, jonka arvo on yli nolla, nähdäksesi kaavion.';
+  @override
+  String get diagramBuilderCannotDraw => 'Tätä ei voi vielä piirtää.';
+  @override
+  String get diagramBuilderMore => 'Lisää toimintoja';
+  @override
+  String get diagramBuilderDragHandle => 'Järjestä vetämällä';
+  @override
+  String get diagramBuilderLabel => 'Nimiö';
+  @override
+  String get diagramBuilderText => 'Teksti';
+  @override
+  String get diagramBuilderFrom => 'Mistä';
+  @override
+  String get diagramBuilderTo => 'Mihin';
+  @override
+  String get diagramBuilderTitle => 'Otsikko';
+  @override
+  String get diagramBuilderShowValues => 'Näytä arvot';
+  @override
+  String get diagramBuilderSlices => 'Sektorit';
+  @override
+  String diagramBuilderTotal(String total) => 'Yhteensä $total';
+  @override
+  String get diagramBuilderAddSlice => 'Sektori';
+  @override
+  String get diagramBuilderValue => 'Arvo';
+  @override
+  String get diagramBuilderValueDown => 'Pienennä arvoa';
+  @override
+  String get diagramBuilderValueUp => 'Suurenna arvoa';
+  @override
+  String get diagramBuilderValueInvalid => 'Anna nollaa suurempi luku';
+  @override
+  String get diagramBuilderDirection => 'Suunta';
+  @override
+  String get diagramBuilderDirectionDown => 'Alas';
+  @override
+  String get diagramBuilderDirectionRight => 'Oikealle';
+  @override
+  String get diagramBuilderDirectionUp => 'Ylös';
+  @override
+  String get diagramBuilderDirectionLeft => 'Vasemmalle';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Vaiheet $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Nuolet $count';
+  @override
+  String get diagramBuilderAddStep => 'Vaihe';
+  @override
+  String get diagramBuilderAddChoice => 'Valinta';
+  @override
+  String get diagramBuilderAddArrow => 'Nuoli';
+  @override
+  String get diagramBuilderShape => 'Muoto';
+  @override
+  String get diagramBuilderShapeBox => 'Laatikko';
+  @override
+  String get diagramBuilderShapeRounded => 'Pyöristetty laatikko';
+  @override
+  String get diagramBuilderShapePill => 'Kapseli';
+  @override
+  String get diagramBuilderShapeChoice => 'Valinta';
+  @override
+  String get diagramBuilderShapeCircle => 'Ympyrä';
+  @override
+  String get diagramBuilderNoSteps => 'Ei vaiheita vielä. Lisää yksi alta.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Ei nuolia vielä. Yhdistä kaksi vaihetta Nuolella.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Poistetaanko tämä vaihe?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Poisto poistaa myös siihen liittyvät nuolet: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Muokkaa';
+  @override
+  String get diagramBuilderNewArrow => 'Uusi nuoli';
+  @override
+  String get diagramBuilderEditArrow => 'Muokkaa nuolta';
+  @override
+  String get diagramBuilderSwap => 'Vaihda lähtö ja kohde';
+  @override
+  String get diagramBuilderLine => 'Viiva';
+  @override
+  String get diagramBuilderLineSolid => 'Yhtenäinen';
+  @override
+  String get diagramBuilderLineDotted => 'Pisteviiva';
+  @override
+  String get diagramBuilderLineThick => 'Paksu';
+  @override
+  String get diagramBuilderLineHidden => 'Piilotettu';
+  @override
+  String get diagramBuilderEnds => 'Päät';
+  @override
+  String get diagramBuilderEndsArrow => 'Nuoli';
+  @override
+  String get diagramBuilderEndsBoth => 'Molempiin suuntiin';
+  @override
+  String get diagramBuilderEndsNone => 'Ei mitään';
+  @override
+  String get diagramBuilderEndsCircle => 'Ympyrä';
+  @override
+  String get diagramBuilderEndsCross => 'Risti';
+  @override
+  String get diagramBuilderArrowAdd => 'Lisää nuoli';
+  @override
+  String get diagramBuilderArrowSave => 'Tallenna';
+  @override
+  String get diagramBuilderAddAfter => 'Lisää vaihe tämän jälkeen';
+  @override
+  String get diagramBuilderAddBeside => 'Lisää vaihe tämän viereen';
+  @override
+  String get diagramBuilderParticipants => 'Osallistujat';
+  @override
+  String get diagramBuilderParticipant => 'Osallistuja';
+  @override
+  String get diagramBuilderActor => 'Toimija';
+  @override
+  String get diagramBuilderName => 'Nimi';
+  @override
+  String get diagramBuilderMoveLeft => 'Siirrä vasemmalle';
+  @override
+  String get diagramBuilderMoveRight => 'Siirrä oikealle';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Poistetaanko tämä osallistuja?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Poisto poistaa myös viestit ja huomautukset, joissa se mainitaan: '
+      '$count.';
+  @override
+  String get diagramBuilderRemove => 'Poista';
+  @override
+  String get diagramBuilderMessages => 'Viestit järjestyksessä';
+  @override
+  String get diagramBuilderNoMessages => 'Ei viestejä vielä.';
+  @override
+  String get diagramBuilderAddMessage => 'Viesti';
+  @override
+  String get diagramBuilderAddNote => 'Huomautus';
+  @override
+  String get diagramBuilderReply => 'Vastaus';
+  @override
+  String get diagramBuilderMessageKind => 'Nuolen tyyli';
+  @override
+  String get diagramBuilderMsgRequest => 'Pyyntö';
+  @override
+  String get diagramBuilderMsgLine => 'Viiva';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Katkoviiva';
+  @override
+  String get diagramBuilderMsgCross => 'Risti';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Katkoristi';
+  @override
+  String get diagramBuilderMsgAsync => 'Asynkroninen';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Katkoviivainen asynkroninen';
+  @override
+  String get diagramBuilderNotePlacement => 'Missä';
+  @override
+  String get diagramBuilderNoteLeft => 'Vasemmalla';
+  @override
+  String get diagramBuilderNoteRight => 'Oikealla';
+  @override
+  String get diagramBuilderNoteOver => 'Päällä';
+  @override
+  String get diagramBuilderNoteAcross => 'Asti';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Vain yksi';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Muokkaa vuokaaviota';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Muokkaa sekvenssikaaviota';
+  @override
+  String get diagramBuilderEditTitlePie => 'Muokkaa ympyräkaaviota';
+  @override
+  String get diagramBuilderSave => 'Tallenna';
+  @override
+  String get diagramEdit => 'Muokkaa kaaviota';
+  @override
+  String get diagramEditAsText => 'Muokkaa tekstinä';
+  @override
+  String get diagramRefusedTitle => 'Tätä kaaviota ei voi muokata tässä';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Rivi $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Tässä kaaviossa on liian monta riviä, jotta sitä voisi muokata tässä '
+      'sujuvasti. Muokkaa sitä tekstinä.';
+  @override
+  String get diagramRefusedNested =>
+      'Tämä kaavio on lainauksen tai luettelon sisällä, johon muokkain ei '
+      'yllä. Muokkaa sitä tekstinä.';
+  @override
+  String get diagramChangedTitle => 'Kaavio on muuttunut';
+  @override
+  String get diagramChangedBody =>
+      'Muistiinpanon kaavio ei ole se, jonka avasit: sitä muutettiin välissä. '
+      'Tallennus ylikirjoittaisi muutoksen.';
+  @override
+  String get diagramChangedAddBelow => 'Lisää alle uutena kaaviona';
+  @override
+  String get diagramIssueComment =>
+      'Siinä on kommentti (rivi, joka alkaa merkeillä %%).';
+  @override
+  String get diagramIssueDirective => 'Siinä on %%{ }%%-direktiivi.';
+  @override
+  String get diagramIssueFrontMatter => 'Siinä on front matter -lohko (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Siinä on tyylejä (style, classDef, class, linkStyle tai :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Se tekee laatikosta napsautettavan (click tai link).';
+  @override
+  String get diagramIssueSubgraph => 'Siinä on subgraph tai suuntarivi.';
+  @override
+  String get diagramIssueBlock =>
+      'Siinä on lohko, kuten alt, loop, opt tai par.';
+  @override
+  String get diagramIssueGroup =>
+      'Siinä on osallistujia tai viestejä ryhmiteltynä avainsanalla rect tai '
+      'box.';
+  @override
+  String get diagramIssueActivation =>
+      'Siinä on aktivointi (activate, deactivate, destroy, + tai -).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Siinä viestit on numeroitu (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Siinä on otsikko, linkkejä tai saavutettavuusteksti, joita muokkain ei '
+      'säilytä.';
+  @override
+  String get diagramIssueShape =>
+      'Vaiheella on muoto, jota muokkain ei tarjoa.';
+  @override
+  String get diagramIssueEdge =>
+      'Nuoli on kirjoitettu tyylillä, jota muokkain ei tarjoa.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Useat vaiheet jakavat yhden nuolen (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Useita lauseita on samalla rivillä (erotettu merkillä ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Jokin on määritelty kahdesti.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Viesti käyttää nuolta, jota muokkain ei tarjoa.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Huomautus on osallistujien kohdalla tavalla, jota muokkain ei tarjoa.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Tunnusta ei voi säilyttää sellaisenaan (se on avainsana tai siinä on '
+      'yhdysmerkki).';
+  @override
+  String get diagramIssueValue => 'Sektorin arvo ei ole nollaa suurempi.';
+  @override
+  String get diagramIssueUnknownStatement => 'Muokkain ei tunne tätä lausetta.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid ei osaa lukea tätä riviä.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Tämä ei ole ympyräkaavio, vuokaavio eikä sekvenssikaavio.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Muokkain ei pystynyt kirjoittamaan tätä kaaviota takaisin täsmälleen '
+      'sellaisena kuin se on piirretty.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Vaatii kohdistimen ympyräkaaviossa, vuokaaviossa tai sekvenssikaaviossa';
 }

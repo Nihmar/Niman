@@ -439,6 +439,10 @@ final class CzechStrings extends Strings {
   String get epubProgressShowTime => 'Zobrazit zbývající čas';
   @override
   String get epubProgressShowChapter => 'Zobrazit postup v kapitole';
+  @override
+  String get epubMoreTooltip => 'Další akce pro tuto knihu';
+  @override
+  String get epubShowControlsHint => 'Zobrazit ovládací prvky';
 
   // Books: read aloud (#1276).
   @override
@@ -3544,7 +3548,154 @@ final class CzechStrings extends Strings {
   @override
   String get fullScreen => 'Celá obrazovka';
   @override
-  String get commandInsertDiagram => 'Vložit diagram (Mermaid)';
+  String get commandInsertDiagram => 'Vložit diagram…';
+
+  @override
+  String get toolbarDiagram => 'Diagram';
+
+  @override
+  String diagramAllKinds(int count) => 'Všech $count druhů';
+
+  @override
+  String get diagramCommonKinds => 'Běžné druhy';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, otevře tvůrce';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, vloží šablonu';
+
+  @override
+  String get diagramKindFlowchart => 'Vývojový diagram';
+
+  @override
+  String get diagramHintFlowchart => 'Kroky a rozhodnutí';
+
+  @override
+  String get diagramKindSequence => 'Sekvenční';
+
+  @override
+  String get diagramHintSequence => 'Zprávy za sebou';
+
+  @override
+  String get diagramKindPie => 'Koláčový';
+
+  @override
+  String get diagramHintPie => 'Podíly celku';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Úkoly podle dat';
+
+  @override
+  String get diagramKindMindMap => 'Myšlenková mapa';
+
+  @override
+  String get diagramHintMindMap => 'Nápady kolem kořene';
+
+  @override
+  String get diagramKindTimeline => 'Časová osa';
+
+  @override
+  String get diagramHintTimeline => 'Události v pořadí';
+
+  @override
+  String get diagramKindClass => 'Třídy';
+
+  @override
+  String get diagramHintClass => 'Typy a vztahy';
+
+  @override
+  String get diagramKindState => 'Stavy';
+
+  @override
+  String get diagramHintState => 'Stavy a přechody';
+
+  @override
+  String get diagramKindEr => 'Entity a vztahy';
+
+  @override
+  String get diagramHintEr => 'Entity a vztahy';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Lidé a systémy';
+
+  @override
+  String get diagramKindRequirement => 'Požadavky';
+
+  @override
+  String get diagramHintRequirement => 'Potřeby a jejich plnění';
+
+  @override
+  String get diagramKindJourney => 'Cesta uživatele';
+
+  @override
+  String get diagramHintJourney => 'Jak úkol probíhal';
+
+  @override
+  String get diagramKindGitGraph => 'Graf Gitu';
+
+  @override
+  String get diagramHintGitGraph => 'Větve a commity';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Karty ve sloupcích';
+
+  @override
+  String get diagramKindQuadrant => 'Kvadrant';
+
+  @override
+  String get diagramHintQuadrant => 'Body na dvou osách';
+
+  @override
+  String get diagramKindXyChart => 'XY graf';
+
+  @override
+  String get diagramHintXyChart => 'Sloupce a čáry';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Toky mezi uzly';
+
+  @override
+  String get diagramKindBlock => 'Blok';
+
+  @override
+  String get diagramHintBlock => 'Bloky v mřížce';
+
+  @override
+  String get diagramKindPacket => 'Paket';
+
+  @override
+  String get diagramHintPacket => 'Pole podle bitů';
+
+  @override
+  String get diagramKindRadar => 'Radar';
+
+  @override
+  String get diagramHintRadar => 'Křivky nad osami';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Strom jako plochy';
+
+  @override
+  String get diagramKindArchitecture => 'Architektura';
+
+  @override
+  String get diagramHintArchitecture => 'Služby a vazby';
 
   @override
   String get commandExpandSelection => 'Rozšířit výběr';
@@ -5078,4 +5229,321 @@ final class CzechStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Čtení knih a PDF';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Nový vývojový diagram';
+  @override
+  String get diagramBuilderTitleSequence => 'Nový sekvenční diagram';
+  @override
+  String get diagramBuilderTitlePie => 'Nový koláčový graf';
+  @override
+  String get diagramBuilderClose => 'Zavřít';
+  @override
+  String get diagramBuilderInsert => 'Vložit';
+  @override
+  String get diagramBuilderDiscardTitle => 'Zahodit tento diagram?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Co jste zde vytvořili, zatím není v poznámce.';
+  @override
+  String get diagramBuilderDiscard => 'Zahodit';
+  @override
+  String get diagramBuilderKeepEditing => 'Pokračovat v úpravách';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Nakresleno aplikací Niman, tak jak se zobrazí v poznámce';
+  @override
+  String get diagramBuilderMermaidText => 'Text Mermaid';
+  @override
+  String get diagramBuilderFit => 'Přizpůsobit zobrazení';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Vývojový diagram. Kroky: $steps. Šipky: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Sekvenční diagram. Účastníci: $participants. Zprávy a poznámky: $items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Koláčový graf. Výseče: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Přidejte krok, aby se zobrazil vývojový diagram.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Přidejte účastníka, aby se zobrazil diagram.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Přidejte výseč s hodnotou nad nulou, aby se zobrazil graf.';
+  @override
+  String get diagramBuilderCannotDraw => 'Toto zatím nelze nakreslit.';
+  @override
+  String get diagramBuilderMore => 'Další akce';
+  @override
+  String get diagramBuilderDragHandle => 'Přetažením změníte pořadí';
+  @override
+  String get diagramBuilderLabel => 'Popisek';
+  @override
+  String get diagramBuilderText => 'Text';
+  @override
+  String get diagramBuilderFrom => 'Odkud';
+  @override
+  String get diagramBuilderTo => 'Kam';
+  @override
+  String get diagramBuilderTitle => 'Název';
+  @override
+  String get diagramBuilderShowValues => 'Zobrazit hodnoty';
+  @override
+  String get diagramBuilderSlices => 'Výseče';
+  @override
+  String diagramBuilderTotal(String total) => 'Celkem $total';
+  @override
+  String get diagramBuilderAddSlice => 'Výseč';
+  @override
+  String get diagramBuilderValue => 'Hodnota';
+  @override
+  String get diagramBuilderValueDown => 'Snížit hodnotu';
+  @override
+  String get diagramBuilderValueUp => 'Zvýšit hodnotu';
+  @override
+  String get diagramBuilderValueInvalid => 'Zadejte číslo větší než nula';
+  @override
+  String get diagramBuilderDirection => 'Směr';
+  @override
+  String get diagramBuilderDirectionDown => 'Dolů';
+  @override
+  String get diagramBuilderDirectionRight => 'Doprava';
+  @override
+  String get diagramBuilderDirectionUp => 'Nahoru';
+  @override
+  String get diagramBuilderDirectionLeft => 'Doleva';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Kroky $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Šipky $count';
+  @override
+  String get diagramBuilderAddStep => 'Krok';
+  @override
+  String get diagramBuilderAddChoice => 'Rozhodnutí';
+  @override
+  String get diagramBuilderAddArrow => 'Šipka';
+  @override
+  String get diagramBuilderShape => 'Tvar';
+  @override
+  String get diagramBuilderShapeBox => 'Obdélník';
+  @override
+  String get diagramBuilderShapeRounded => 'Zaoblený obdélník';
+  @override
+  String get diagramBuilderShapePill => 'Pilulka';
+  @override
+  String get diagramBuilderShapeChoice => 'Rozhodnutí';
+  @override
+  String get diagramBuilderShapeCircle => 'Kruh';
+  @override
+  String get diagramBuilderNoSteps => 'Zatím žádné kroky. Přidejte první níže.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Zatím žádné šipky. Spojte dva kroky tlačítkem Šipka.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Smazat tento krok?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Smazáním se smažou i šipky, které se ho dotýkají: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Upravit';
+  @override
+  String get diagramBuilderNewArrow => 'Nová šipka';
+  @override
+  String get diagramBuilderEditArrow => 'Upravit šipku';
+  @override
+  String get diagramBuilderSwap => 'Prohodit začátek a konec';
+  @override
+  String get diagramBuilderLine => 'Čára';
+  @override
+  String get diagramBuilderLineSolid => 'Plná';
+  @override
+  String get diagramBuilderLineDotted => 'Tečkovaná';
+  @override
+  String get diagramBuilderLineThick => 'Tlustá';
+  @override
+  String get diagramBuilderLineHidden => 'Skrytá';
+  @override
+  String get diagramBuilderEnds => 'Konce';
+  @override
+  String get diagramBuilderEndsArrow => 'Šipka';
+  @override
+  String get diagramBuilderEndsBoth => 'Oběma směry';
+  @override
+  String get diagramBuilderEndsNone => 'Žádný';
+  @override
+  String get diagramBuilderEndsCircle => 'Kruh';
+  @override
+  String get diagramBuilderEndsCross => 'Křížek';
+  @override
+  String get diagramBuilderArrowAdd => 'Přidat šipku';
+  @override
+  String get diagramBuilderArrowSave => 'Uložit';
+  @override
+  String get diagramBuilderAddAfter => 'Přidat krok za tento';
+  @override
+  String get diagramBuilderAddBeside => 'Přidat krok vedle tohoto';
+  @override
+  String get diagramBuilderParticipants => 'Kdo se účastní';
+  @override
+  String get diagramBuilderParticipant => 'Účastník';
+  @override
+  String get diagramBuilderActor => 'Aktér';
+  @override
+  String get diagramBuilderName => 'Jméno';
+  @override
+  String get diagramBuilderMoveLeft => 'Posunout doleva';
+  @override
+  String get diagramBuilderMoveRight => 'Posunout doprava';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Odebrat tohoto účastníka?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Odebráním se odeberou i zprávy a poznámky, které ho uvádějí: $count.';
+  @override
+  String get diagramBuilderRemove => 'Odebrat';
+  @override
+  String get diagramBuilderMessages => 'Zprávy v pořadí';
+  @override
+  String get diagramBuilderNoMessages => 'Zatím žádné zprávy.';
+  @override
+  String get diagramBuilderAddMessage => 'Zpráva';
+  @override
+  String get diagramBuilderAddNote => 'Poznámka';
+  @override
+  String get diagramBuilderReply => 'Odpověď';
+  @override
+  String get diagramBuilderMessageKind => 'Styl šipky';
+  @override
+  String get diagramBuilderMsgRequest => 'Požadavek';
+  @override
+  String get diagramBuilderMsgLine => 'Čára';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Přerušovaná čára';
+  @override
+  String get diagramBuilderMsgCross => 'Křížek';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Přerušovaný křížek';
+  @override
+  String get diagramBuilderMsgAsync => 'Asynchronní';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Přerušovaná asynchronní';
+  @override
+  String get diagramBuilderNotePlacement => 'Kde';
+  @override
+  String get diagramBuilderNoteLeft => 'Vlevo od';
+  @override
+  String get diagramBuilderNoteRight => 'Vpravo od';
+  @override
+  String get diagramBuilderNoteOver => 'Nad';
+  @override
+  String get diagramBuilderNoteAcross => 'Až po';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Jen jeden';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Úprava vývojového diagramu';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Úprava sekvenčního diagramu';
+  @override
+  String get diagramBuilderEditTitlePie => 'Úprava koláčového grafu';
+  @override
+  String get diagramBuilderSave => 'Uložit';
+  @override
+  String get diagramEdit => 'Upravit diagram';
+  @override
+  String get diagramEditAsText => 'Upravit jako text';
+  @override
+  String get diagramRefusedTitle => 'Tento diagram zde nelze upravit';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Řádek $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Tento diagram má příliš mnoho řádků na pohodlnou úpravu zde. Upravte ho '
+      'jako text.';
+  @override
+  String get diagramRefusedNested =>
+      'Tento diagram je uvnitř citace nebo seznamu, kam se editor nedostane. '
+      'Upravte ho jako text.';
+  @override
+  String get diagramChangedTitle => 'Diagram se změnil';
+  @override
+  String get diagramChangedBody =>
+      'Diagram v poznámce není ten, který jste otevřeli: mezitím se změnil. '
+      'Uložením byste tuto změnu přepsali.';
+  @override
+  String get diagramChangedAddBelow => 'Přidat níže jako nový diagram';
+  @override
+  String get diagramIssueComment => 'Obsahuje komentář (řádek začínající %%).';
+  @override
+  String get diagramIssueDirective => 'Obsahuje direktivu %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter => 'Obsahuje blok front matter (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Obsahuje styly (style, classDef, class, linkStyle nebo :::).';
+  @override
+  String get diagramIssueInteraction => 'Dělá krok klikacím (click nebo link).';
+  @override
+  String get diagramIssueSubgraph => 'Obsahuje subgraph nebo řádek se směrem.';
+  @override
+  String get diagramIssueBlock =>
+      'Obsahuje blok, například alt, loop, opt nebo par.';
+  @override
+  String get diagramIssueGroup =>
+      'Seskupuje účastníky nebo zprávy pomocí rect nebo box.';
+  @override
+  String get diagramIssueActivation =>
+      'Obsahuje aktivaci (activate, deactivate, destroy, + nebo -).';
+  @override
+  String get diagramIssueAutonumber => 'Čísluje své zprávy (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Obsahuje název, odkazy nebo text pro přístupnost, které editor '
+      'neuchovává.';
+  @override
+  String get diagramIssueShape => 'Krok má tvar, který editor nenabízí.';
+  @override
+  String get diagramIssueEdge =>
+      'Šipka je zapsána ve stylu, který editor nenabízí.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Několik kroků sdílí jednu šipku (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Několik příkazů sdílí jeden řádek (oddělených ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Něco je definováno dvakrát.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Zpráva používá šipku, kterou editor nenabízí.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Poznámka je umístěna na účastnících způsobem, který editor nenabízí.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Identifikátor nelze zachovat tak, jak je (je to klíčové slovo nebo '
+      'obsahuje pomlčku).';
+  @override
+  String get diagramIssueValue =>
+      'Výseč má hodnotu, která není větší než nula.';
+  @override
+  String get diagramIssueUnknownStatement => 'Editor tento příkaz nezná.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid nedokáže přečíst tento řádek.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Toto není koláčový graf, vývojový diagram ani sekvenční diagram.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Editor nedokázal tento diagram zapsat zpět přesně tak, jak je '
+      'nakreslen.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Vyžaduje kurzor v koláčovém diagramu, vývojovém diagramu nebo '
+      'sekvenčním diagramu';
 }

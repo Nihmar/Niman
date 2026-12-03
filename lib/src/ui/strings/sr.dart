@@ -442,6 +442,10 @@ final class SerbianStrings extends Strings {
   String get epubProgressShowTime => 'Прикажи преостало време';
   @override
   String get epubProgressShowChapter => 'Прикажи напредак у поглављу';
+  @override
+  String get epubMoreTooltip => 'Више за ову књигу';
+  @override
+  String get epubShowControlsHint => 'Прикажи контроле';
 
   // Books: read aloud (#1276).
   @override
@@ -3567,7 +3571,154 @@ final class SerbianStrings extends Strings {
   @override
   String get fullScreen => 'Цео екран';
   @override
-  String get commandInsertDiagram => 'Убаци дијаграм (Mermaid)';
+  String get commandInsertDiagram => 'Убаци дијаграм…';
+
+  @override
+  String get toolbarDiagram => 'Дијаграм';
+
+  @override
+  String diagramAllKinds(int count) => 'Свих $count врста';
+
+  @override
+  String get diagramCommonKinds => 'Уобичајене врсте';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, отвара градитеља';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, убацује шаблон';
+
+  @override
+  String get diagramKindFlowchart => 'Дијаграм тока';
+
+  @override
+  String get diagramHintFlowchart => 'Кораци и избори';
+
+  @override
+  String get diagramKindSequence => 'Секвенца';
+
+  @override
+  String get diagramHintSequence => 'Поруке редом';
+
+  @override
+  String get diagramKindPie => 'Кружни';
+
+  @override
+  String get diagramHintPie => 'Делови целине';
+
+  @override
+  String get diagramKindGantt => 'Гант';
+
+  @override
+  String get diagramHintGantt => 'Задаци по датумима';
+
+  @override
+  String get diagramKindMindMap => 'Мапа ума';
+
+  @override
+  String get diagramHintMindMap => 'Идеје око теме';
+
+  @override
+  String get diagramKindTimeline => 'Временска линија';
+
+  @override
+  String get diagramHintTimeline => 'Догађаји редом';
+
+  @override
+  String get diagramKindClass => 'Класе';
+
+  @override
+  String get diagramHintClass => 'Типови и односи';
+
+  @override
+  String get diagramKindState => 'Стања';
+
+  @override
+  String get diagramHintState => 'Стања и прелази';
+
+  @override
+  String get diagramKindEr => 'Ентитети и односи';
+
+  @override
+  String get diagramHintEr => 'Ентитети и везе';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Људи и системи';
+
+  @override
+  String get diagramKindRequirement => 'Захтеви';
+
+  @override
+  String get diagramHintRequirement => 'Потребе и испуњења';
+
+  @override
+  String get diagramKindJourney => 'Корисничко путовање';
+
+  @override
+  String get diagramHintJourney => 'Како је текао задатак';
+
+  @override
+  String get diagramKindGitGraph => 'Git граф';
+
+  @override
+  String get diagramHintGitGraph => 'Гране и комити';
+
+  @override
+  String get diagramKindKanban => 'Канбан';
+
+  @override
+  String get diagramHintKanban => 'Картице у колонама';
+
+  @override
+  String get diagramKindQuadrant => 'Квадрант';
+
+  @override
+  String get diagramHintQuadrant => 'Тачке на две осе';
+
+  @override
+  String get diagramKindXyChart => 'XY графикон';
+
+  @override
+  String get diagramHintXyChart => 'Траке и линије';
+
+  @override
+  String get diagramKindSankey => 'Санки';
+
+  @override
+  String get diagramHintSankey => 'Токови међу чворовима';
+
+  @override
+  String get diagramKindBlock => 'Блок';
+
+  @override
+  String get diagramHintBlock => 'Блокови на мрежи';
+
+  @override
+  String get diagramKindPacket => 'Пакет';
+
+  @override
+  String get diagramHintPacket => 'Поља по битовима';
+
+  @override
+  String get diagramKindRadar => 'Радар';
+
+  @override
+  String get diagramHintRadar => 'Криве преко оса';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Стабло као површине';
+
+  @override
+  String get diagramKindArchitecture => 'Архитектура';
+
+  @override
+  String get diagramHintArchitecture => 'Услуге и везе';
 
   @override
   String get commandExpandSelection => 'Прошири избор';
@@ -5095,4 +5246,322 @@ final class SerbianStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Читање књига и PDF-ова';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Нови дијаграм тока';
+  @override
+  String get diagramBuilderTitleSequence => 'Нови секвенцни дијаграм';
+  @override
+  String get diagramBuilderTitlePie => 'Нови кружни дијаграм';
+  @override
+  String get diagramBuilderClose => 'Затвори';
+  @override
+  String get diagramBuilderInsert => 'Уметни';
+  @override
+  String get diagramBuilderDiscardTitle => 'Одбацити овај дијаграм?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Оно што сте направили овде још није у белешци.';
+  @override
+  String get diagramBuilderDiscard => 'Одбаци';
+  @override
+  String get diagramBuilderKeepEditing => 'Настави са уређивањем';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Нацртао Niman, онако како ће изгледати у белешци';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid текст';
+  @override
+  String get diagramBuilderFit => 'Уклопи у приказ';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Дијаграм тока. Кораци: $steps. Стрелице: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Секвенцни дијаграм. Учесници: $participants. Поруке и белешке: $items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Кружни дијаграм. Исечци: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Додајте корак да бисте видели дијаграм тока.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Додајте учесника да бисте видели дијаграм.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Додајте исечак са вредношћу изнад нуле да бисте видели дијаграм.';
+  @override
+  String get diagramBuilderCannotDraw => 'Ово још не може да се нацрта.';
+  @override
+  String get diagramBuilderMore => 'Још радњи';
+  @override
+  String get diagramBuilderDragHandle => 'Превуците да промените редослед';
+  @override
+  String get diagramBuilderLabel => 'Ознака';
+  @override
+  String get diagramBuilderText => 'Текст';
+  @override
+  String get diagramBuilderFrom => 'Од';
+  @override
+  String get diagramBuilderTo => 'До';
+  @override
+  String get diagramBuilderTitle => 'Наслов';
+  @override
+  String get diagramBuilderShowValues => 'Прикажи вредности';
+  @override
+  String get diagramBuilderSlices => 'Исечци';
+  @override
+  String diagramBuilderTotal(String total) => 'Укупно $total';
+  @override
+  String get diagramBuilderAddSlice => 'Исечак';
+  @override
+  String get diagramBuilderValue => 'Вредност';
+  @override
+  String get diagramBuilderValueDown => 'Смањи вредност';
+  @override
+  String get diagramBuilderValueUp => 'Повећај вредност';
+  @override
+  String get diagramBuilderValueInvalid => 'Унесите број изнад нуле';
+  @override
+  String get diagramBuilderDirection => 'Смер';
+  @override
+  String get diagramBuilderDirectionDown => 'Доле';
+  @override
+  String get diagramBuilderDirectionRight => 'Десно';
+  @override
+  String get diagramBuilderDirectionUp => 'Горе';
+  @override
+  String get diagramBuilderDirectionLeft => 'Лево';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Кораци $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Стрелице $count';
+  @override
+  String get diagramBuilderAddStep => 'Корак';
+  @override
+  String get diagramBuilderAddChoice => 'Избор';
+  @override
+  String get diagramBuilderAddArrow => 'Стрелица';
+  @override
+  String get diagramBuilderShape => 'Облик';
+  @override
+  String get diagramBuilderShapeBox => 'Правоугаоник';
+  @override
+  String get diagramBuilderShapeRounded => 'Заобљени правоугаоник';
+  @override
+  String get diagramBuilderShapePill => 'Капсула';
+  @override
+  String get diagramBuilderShapeChoice => 'Избор';
+  @override
+  String get diagramBuilderShapeCircle => 'Круг';
+  @override
+  String get diagramBuilderNoSteps => 'Још нема корака. Додајте један испод.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Још нема стрелица. Повежите два корака помоћу Стрелице.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Обрисати овај корак?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Брисањем се бришу и стрелице које га додирују: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Уреди';
+  @override
+  String get diagramBuilderNewArrow => 'Нова стрелица';
+  @override
+  String get diagramBuilderEditArrow => 'Уреди стрелицу';
+  @override
+  String get diagramBuilderSwap => 'Замени Од и До';
+  @override
+  String get diagramBuilderLine => 'Линија';
+  @override
+  String get diagramBuilderLineSolid => 'Пуна';
+  @override
+  String get diagramBuilderLineDotted => 'Тачкаста';
+  @override
+  String get diagramBuilderLineThick => 'Дебела';
+  @override
+  String get diagramBuilderLineHidden => 'Скривена';
+  @override
+  String get diagramBuilderEnds => 'Крајеви';
+  @override
+  String get diagramBuilderEndsArrow => 'Стрелица';
+  @override
+  String get diagramBuilderEndsBoth => 'У оба смера';
+  @override
+  String get diagramBuilderEndsNone => 'Нема';
+  @override
+  String get diagramBuilderEndsCircle => 'Круг';
+  @override
+  String get diagramBuilderEndsCross => 'Крстић';
+  @override
+  String get diagramBuilderArrowAdd => 'Додај стрелицу';
+  @override
+  String get diagramBuilderArrowSave => 'Сачувај';
+  @override
+  String get diagramBuilderAddAfter => 'Додај корак после овог';
+  @override
+  String get diagramBuilderAddBeside => 'Додај корак поред овог';
+  @override
+  String get diagramBuilderParticipants => 'Ко учествује';
+  @override
+  String get diagramBuilderParticipant => 'Учесник';
+  @override
+  String get diagramBuilderActor => 'Актер';
+  @override
+  String get diagramBuilderName => 'Име';
+  @override
+  String get diagramBuilderMoveLeft => 'Помери лево';
+  @override
+  String get diagramBuilderMoveRight => 'Помери десно';
+  @override
+  String get diagramBuilderRemoveParticipantTitle => 'Уклонити овог учесника?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Уклањањем се уклањају и поруке и белешке које га помињу: $count.';
+  @override
+  String get diagramBuilderRemove => 'Уклони';
+  @override
+  String get diagramBuilderMessages => 'Поруке, по реду';
+  @override
+  String get diagramBuilderNoMessages => 'Још нема порука.';
+  @override
+  String get diagramBuilderAddMessage => 'Порука';
+  @override
+  String get diagramBuilderAddNote => 'Белешка';
+  @override
+  String get diagramBuilderReply => 'Одговор';
+  @override
+  String get diagramBuilderMessageKind => 'Стил стрелице';
+  @override
+  String get diagramBuilderMsgRequest => 'Захтев';
+  @override
+  String get diagramBuilderMsgLine => 'Линија';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Испрекидана линија';
+  @override
+  String get diagramBuilderMsgCross => 'Крстић';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Испрекидани крстић';
+  @override
+  String get diagramBuilderMsgAsync => 'Асинхроно';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Испрекидано асинхроно';
+  @override
+  String get diagramBuilderNotePlacement => 'Где';
+  @override
+  String get diagramBuilderNoteLeft => 'Лево од';
+  @override
+  String get diagramBuilderNoteRight => 'Десно од';
+  @override
+  String get diagramBuilderNoteOver => 'Изнад';
+  @override
+  String get diagramBuilderNoteAcross => 'Преко до';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Само један';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Уреди дијаграм тока';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Уреди секвенцни дијаграм';
+  @override
+  String get diagramBuilderEditTitlePie => 'Уреди кружни дијаграм';
+  @override
+  String get diagramBuilderSave => 'Сачувај';
+  @override
+  String get diagramEdit => 'Уреди дијаграм';
+  @override
+  String get diagramEditAsText => 'Уреди као текст';
+  @override
+  String get diagramRefusedTitle => 'Овај дијаграм овде не може да се уреди';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Ред $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Овај дијаграм има превише редова за удобно уређивање овде. Уредите га '
+      'као текст.';
+  @override
+  String get diagramRefusedNested =>
+      'Овај дијаграм се налази унутар цитата или листе, где му визуелни '
+      'уређивач не може приступити. Уредите га као текст.';
+  @override
+  String get diagramChangedTitle => 'Дијаграм је измењен';
+  @override
+  String get diagramChangedBody =>
+      'Дијаграм у белешци није онај који сте отворили: у међувремену је '
+      'измењен. Чување би преписало ту измену.';
+  @override
+  String get diagramChangedAddBelow => 'Додај испод као нови дијаграм';
+  @override
+  String get diagramIssueComment => 'Садржи коментар (ред који почиње са %%).';
+  @override
+  String get diagramIssueDirective => 'Садржи директиву %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter => 'Садржи блок front matter (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Садржи стилизовање (style, classDef, class, linkStyle или :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Чини корак кликабилним (click или link).';
+  @override
+  String get diagramIssueSubgraph => 'Садржи subgraph или ред са смером.';
+  @override
+  String get diagramIssueBlock =>
+      'Садржи блок као што су alt, loop, opt или par.';
+  @override
+  String get diagramIssueGroup =>
+      'Групише учеснике или поруке помоћу rect или box.';
+  @override
+  String get diagramIssueActivation =>
+      'Садржи активацију (activate, deactivate, destroy, + или -).';
+  @override
+  String get diagramIssueAutonumber => 'Нумерише своје поруке (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Садржи наслов, везе или текст за приступачност које визуелни уређивач '
+      'не чува.';
+  @override
+  String get diagramIssueShape =>
+      'Корак има облик који визуелни уређивач не нуди.';
+  @override
+  String get diagramIssueEdge =>
+      'Стрелица је написана у стилу који визуелни уређивач не нуди.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Више корака дели једну стрелицу (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Више наредби је у једном реду (раздвојених са ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Нешто је дефинисано двапут.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Порука користи стрелицу коју визуелни уређивач не нуди.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Белешка је постављена уз учеснике на начин који визуелни уређивач не '
+      'нуди.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Ид не може да се задржи какав јесте (кључна је реч или садржи цртицу).';
+  @override
+  String get diagramIssueValue => 'Исечак има вредност која није изнад нуле.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Визуелни уређивач не препознаје ову наредбу.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid не може да прочита овај ред.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Ово није кружни дијаграм, дијаграм тока ни секвенцни дијаграм.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Визуелни уређивач није могао да упише овај дијаграм назад тачно онако '
+      'како је нацртан.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Захтева курсор у кружном дијаграму, дијаграму тока или дијаграму '
+      'секвенце';
 }

@@ -11,6 +11,7 @@ import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/detail_deck.dart';
+import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/note_view.dart';
@@ -53,6 +54,7 @@ final class ShellDetailPane extends StatelessWidget {
     this.onMemento,
     this.onLoaded,
     this.onEditedNoteClosed,
+    this.onShowEditor,
     this.header,
     this.shellFocus,
     this.onTabKind,
@@ -88,7 +90,7 @@ final class ShellDetailPane extends StatelessWidget {
   final ValueChanged<EpubProgressView>? onEpubProgressView;
 
   /// Which book is read in full screen (#621).
-  final ValueNotifier<Object?>? epubFullScreen;
+  final ValueNotifier<BookScreen?>? epubFullScreen;
 
   /// What the open library lends the note (#1257).
   final NoteServices services;
@@ -111,6 +113,10 @@ final class ShellDetailPane extends StatelessWidget {
   /// it, since the note closed is not always the tab's current one — a
   /// link followed in a tab closes the note it left.
   final void Function(String path)? onEditedNoteClosed;
+
+  /// Leaves the preview of the note at the library-relative path for its
+  /// editor ([NoteView.onShowEditor]).
+  final void Function(String path)? onShowEditor;
 
   /// How the library's settings say the note is edited (#1257).
   final NoteEditorOptions options;
@@ -276,6 +282,7 @@ final class ShellDetailPane extends StatelessWidget {
         ? null
         : (_, length) => onLoaded!(tab.path, length),
     onEditedNoteClosed: onEditedNoteClosed,
+    onShowEditor: onShowEditor == null ? null : () => onShowEditor!(tab.path),
     options: options,
     barActions: barActions,
     caretRequest: tab.path == caretPath ? caretRequest : 0,

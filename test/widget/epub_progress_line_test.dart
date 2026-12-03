@@ -1,6 +1,7 @@
 // A book's progress line (#1275): the chapter's percentage, the book's and
-// the time left, a tap moving to the next view and keeping it; over the
-// book's row on a narrow pane, in it on a wide one.
+// the time left, a tap moving to the next view and keeping it; between the
+// buttons of the book's one row on a narrow pane, beside its name on a
+// wide one.
 //
 // XHTML is written in pieces, and a space between two would be a word
 // of the book: its literals run on without one.
@@ -8,6 +9,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
@@ -75,8 +77,11 @@ void main() {
 
   /// What the line says now.
   String said(WidgetTester tester) => tester
-      .widget<Text>(find.descendant(of: line(), matching: find.byType(Text)))
-      .data!;
+      .widgetList<Text>(
+        find.descendant(of: line(), matching: find.byType(Text)),
+      )
+      .map((text) => text.data!)
+      .join();
 
   testWidgets('the line opens on the chapter, at its start', (tester) async {
     await pump(tester, twoChapters());
@@ -153,17 +158,63 @@ void main() {
       await pump(tester, twoChapters());
     }
 
-    testWidgets("over the book's row on a narrow pane", (tester) async {
+    testWidgets("between the buttons of the book's one row on a narrow pane", (
+      tester,
+    ) async {
       await sized(tester, const Size(400, 800));
       final rect = tester.getRect(line());
       expect(rect.height, EpubProgressLine.height);
-      expect(rect.width, 400);
-      expect(
-        rect.bottom,
-        lessThanOrEqualTo(tester.getRect(find.text('novel.epub')).top),
+      final contents = tester.getRect(
+        find.byKey(const Key('epub-contents-button')),
       );
+      final fullScreen = tester.getRect(
+        find.byKey(const Key('epub-full-screen-button')),
+      );
+      expect(rect.left, greaterThanOrEqualTo(contents.right));
+      expect(rect.right, lessThanOrEqualTo(fullScreen.left));
+      expect(rect.center.dy, closeTo(contents.center.dy, 1));
+      expect(find.text('novel.epub'), findsNothing);
       await tester.pumpWidget(const SizedBox());
     });
+
+    testWidgets(
+      'the chapter keeps its percentage whole, its title giving way',
+      (tester) async {
+        tester.view.physicalSize = const Size(400, 800);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final title = ('A chapter named at a length no phone has room for ' * 3)
+            .trim();
+        final path = writeTestEpub(
+          p.join(dir.path, 'long.epub'),
+          chapters: [
+            (path: 'one.xhtml', body: '<h1>Chapter one</h1><p>It begins.</p>'),
+          ],
+          nav: '<ol><li><a href="one.xhtml">$title</a></li></ol>',
+        ).path;
+        await pump(tester, path);
+        final percent = find.descendant(
+          of: line(),
+          matching: find.text(' · 0%'),
+        );
+        expect(percent, findsOneWidget);
+        expect(
+          tester.renderObject<RenderParagraph>(percent).didExceedMaxLines,
+          isFalse,
+        );
+        final name = find.descendant(of: line(), matching: find.text(title));
+        expect(
+          tester.renderObject<RenderParagraph>(name).didExceedMaxLines,
+          isTrue,
+          reason: 'the title is what gives way',
+        );
+        expect(
+          tester.getRect(percent).right,
+          lessThanOrEqualTo(tester.getRect(line()).right),
+        );
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
 
     testWidgets("in the book's row, beside its name, on a wide one", (
       tester,

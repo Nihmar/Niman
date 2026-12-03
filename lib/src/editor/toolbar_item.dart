@@ -58,6 +58,9 @@ enum ToolbarItem {
   /// Two columns at the caret, on lines of their own (#729).
   columns('columns', 'toolbar-columns', Icons.view_column_outlined),
 
+  /// The diagram picker: a starter fence at the caret (#1415).
+  diagram('diagram', 'toolbar-diagram', Icons.schema_outlined),
+
   /// An Eisenhower matrix at the caret (#1139).
   eisenhower('eisenhower', 'toolbar-eisenhower', Icons.grid_view_outlined),
 
@@ -161,6 +164,7 @@ enum ToolbarItem {
     ToolbarItem.embedNote,
     ToolbarItem.table,
     ToolbarItem.columns,
+    ToolbarItem.diagram,
     ToolbarItem.eisenhower,
     ToolbarItem.mathBlock,
     ToolbarItem.footnote,
@@ -196,6 +200,7 @@ enum ToolbarItem {
     ToolbarItem.image => AppStrings.toolbarImage,
     ToolbarItem.table => AppStrings.toolbarTable,
     ToolbarItem.columns => AppStrings.toolbarColumns,
+    ToolbarItem.diagram => AppStrings.toolbarDiagram,
     ToolbarItem.eisenhower => AppStrings.eisenhowerMatrix,
     ToolbarItem.mathBlock => AppStrings.insertMathBlock,
     ToolbarItem.footnote => AppStrings.insertFootnote,
@@ -250,6 +255,7 @@ enum ToolbarItem {
     ToolbarItem.image ||
     ToolbarItem.table ||
     ToolbarItem.columns ||
+    ToolbarItem.diagram ||
     ToolbarItem.eisenhower ||
     ToolbarItem.mathBlock ||
     ToolbarItem.footnote ||

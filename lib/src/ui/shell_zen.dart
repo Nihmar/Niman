@@ -33,10 +33,14 @@ final class ShellImmersive extends ChangeNotifier {
   /// Zen mode (#69), per window and never stored.
   late final ZenMode zen;
 
-  /// Which book is read in full screen (#621): its pane, or null.
-  final ValueNotifier<Object?> fullScreen = ValueNotifier<Object?>(null);
+  /// What holds the screen (#621): a book's pane, and whether the system's
+  /// bars are gone with it, or null.
+  final ValueNotifier<BookScreen?> fullScreen = ValueNotifier<BookScreen?>(
+    null,
+  );
 
   bool _disposed = false;
+  bool _taken = false;
 
   /// Whether Zen is what is on screen.
   bool get inZen => zen.on && possible();
@@ -58,15 +62,21 @@ final class ShellImmersive extends ChangeNotifier {
   }
 
   /// Takes the screen for the book read in full screen, or gives it back:
-  /// the window on the desktops, the system bars on Android.
+  /// the window on the desktops, the system bars on Android. A book that only
+  /// covers the shell ([BookScreen.immersive] false) leaves both as they
+  /// are.
   ///
   /// The platform call only — no [notifyListeners] (#784). Nothing in the
   /// shell's build reads [fullScreen] (the book's pane listens to it
   /// itself), and a book pane disposed while it holds the full screen
   /// clears it from `dispose`, inside the frame's tree finalization: a
   /// notify there would rebuild the shell while the tree is locked.
-  void _applyFullScreen() =>
-      applyFullScreen(window, on: fullScreen.value != null);
+  void _applyFullScreen() {
+    final on = fullScreen.value?.immersive ?? false;
+    if (on == _taken) return;
+    _taken = on;
+    applyFullScreen(window, on: on);
+  }
 
   @override
   void dispose() {

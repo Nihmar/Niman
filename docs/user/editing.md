@@ -1010,8 +1010,8 @@ Obsidian's is:
 - **Format ›** — bold, italic, strikethrough, highlight, underline, superscript,
   subscript, code — **Paragraph ›** — headings 1 to 6, **Body** (the
   heading taken off), bulleted, numbered and checkbox lists, quote — and
-  **Insert ›** — footnote, table, Eisenhower matrix, columns, horizontal
-  rule, code block, math block, image;
+  **Insert ›** — footnote, table, Eisenhower matrix, columns, diagram,
+  horizontal rule, code block, math block, image;
 - the clipboard last: Cut, Copy, Paste, Select all. What cannot run now
   (Cut with nothing selected) stays in its place, greyed out, so nothing
   moves under the pointer.
@@ -1110,11 +1110,11 @@ The panel has three tabs, which follow the groups of the context menu:
   superscript, subscript and inline math (`$…$`);
 - **Paragraph** — Body and the six heading levels in a row of their own, then
   the bulleted, numbered and checkbox lists, the quote, outdent and indent;
-- **Insert** — link, image, **embed a note** (`![[…]]`), table, columns,
-  Eisenhower matrix, code block, math block, footnote and horizontal rule:
-  every insert the context menu has. A file open outside a library has no
-  Image, in the panel, the toolbar and the context menu alike: there is
-  nowhere to copy the picture to.
+- **Insert** — link, image, **embed a note** (`![[…]]`), table, columns, the
+  diagram picker, Eisenhower matrix, code block, math block, footnote and
+  horizontal rule: every insert the context menu has. A file open outside a
+  library has no Image, in the panel, the toolbar and the context menu alike:
+  there is nowhere to copy the picture to.
 
 What is on at the caret is filled, as on the toolbar: the bold word's tile,
 the line's heading level. A tile works on the selection, or the caret, as the
@@ -1414,9 +1414,105 @@ it, and outside Niman the block stays standard Mermaid.
 The engine is Niman's own, written in Dart and drawn on every platform;
 there is no browser and no script inside the app.
 
-**Insert diagram (Mermaid)**, in the command palette, drops a small
-`mermaid` fence at the caret: a flowchart with one edge, `Start` to `End`,
-to edit from there.
+**Diagram** asks which kind to make and drops a small `mermaid` fence of
+it at the caret, on lines of its own, with its first label selected so
+typing replaces it. It is the **Diagram** toolbar button, **Insert ›
+Diagram** in the editor's menu (the Insert sheet on a phone) and **Insert
+diagram…** in the command palette, in the source editor and in live mode
+alike.
+
+The picker lists the common kinds first, each with a line on what it is
+for — flowchart, sequence, pie, Gantt, mind map, timeline, class and
+state — and **All 22 kinds** shows every one the section above lists. It
+is a sheet from the bottom on a phone and a dialog on the desktop. Each
+kind starts from a few lines that show its shape (a flowchart with a
+choice, a sequence with a reply), small enough to rewrite; a test holds
+every one of them to parse and be drawn. The insert is one undo step.
+
+#### Diagram builder
+
+Three kinds — **pie**, **flowchart** and **sequence** — carry a chevron in the
+picker, and choosing one opens a builder instead of dropping a starter: a
+form that makes the diagram without writing Mermaid. It starts from the
+kind's small example, ready to edit.
+
+- **Pie**: a title, a switch to show the values, and the slices as rows —
+  the colour the pie draws it in, a label, a value with minus and plus (or
+  typed), and a menu to delete. A value that is not above zero is marked,
+  and **Insert** waits for it.
+- **Flowchart**: the direction, then **Steps** and **Arrows** as two lists.
+  A step has a shape (box, rounded box, pill, choice, circle), a label and
+  an id shown muted, which the arrows know it by; its menu duplicates or
+  deletes it, and deleting a step says how many arrows go with it. **Step**,
+  **Choice** and **Arrow** add; an arrow is made or edited in a sheet (from,
+  to, label, solid, dotted, thick or hidden line, its ends) with a button to
+  swap its two steps.
+- **Sequence**: who takes part as chips (rename, participant or actor, move
+  left or right, remove — with a word on the messages that go with it), then
+  the messages and notes in the order they happen. A message has a sender,
+  a receiver, its text and the look of its arrow; a note sits left of, right
+  of or over one or two participants. **Message**, **Note** and **Reply** add;
+  a reply goes back from the last message's receiver to its sender, dashed.
+
+Rows reorder by their handle; every row is a labelled control, so the form
+is the diagram for a screen reader, and the preview carries a one-line
+summary. The preview is drawn by Niman's own engine from the text the
+builder writes, so it is what the note will show; it follows the edits
+after a short pause, and says calmly what is missing when there is nothing
+to draw yet. A tap on a step or a participant in the preview selects its
+row. The selected step of a flowchart carries two round **+** handles: one
+adds a step joined after it, the other a step joined from the step before
+it, beside it. The fit button puts a zoomed or dragged preview back.
+
+On a phone the builder is a page of its own with **Insert** at the top; on
+the desktop it is a dialog, the form on the left, the preview on the right
+and, under it, the Mermaid text being written, read-only. Ctrl+Enter
+inserts (Cmd+Enter on a Mac); Esc or the close button asks before it
+throws changes away. **Insert** writes a plain `mermaid` fence at the caret
+as one undo step and puts the caret on the line after it, so in live mode
+the diagram shows at once.
+
+The note keeps nothing but that fence: no sidecar, no hidden comment. Mermaid
+has no coordinates, so the layout is Mermaid's, and there is no dragging of
+boxes.
+
+##### Reopening a diagram
+
+A pie, a flowchart or a sequence already in the note opens in its builder
+again: with the **Edit** button beside the diagram's full-screen button, in
+live mode and in the read view, or with **Edit diagram** — in the editor's
+menu and in the command palette — while the caret is in the fence, in the
+source editor or in live mode. The builder opens on the diagram as it is,
+titled **Edit flowchart** (or sequence, or pie) with **Save** in place of
+Insert.
+
+- **What it refuses.** The builder keeps exactly what it shows and nothing
+  else, so a block that holds anything it cannot represent is not opened:
+  a comment or a directive, a front matter, a style or class, a click, a
+  subgraph, a sequence block (`alt`, `loop`, `opt`, `par`…), a `rect` or
+  `box`, an activation, `autonumber`, a title or link list it does not
+  keep, a step in a shape it does not offer, an arrow in a spelling it does
+  not offer, several steps on one side of an arrow, several statements on
+  one line, something defined twice, an id it cannot write back, a slice
+  that is not above zero, or a line Mermaid itself does not read. A dialog
+  names the line of the note and says in words what is there; **Edit as
+  text** puts the caret on that line (from the read view it switches to the
+  editor first), and Cancel leaves everything as it was. Nothing is ever
+  dropped or rewritten to make a block fit.
+- **Too big.** A block of more than 300 rows (slices, steps and arrows, or
+  participants and messages) is refused the same way. It is not a matter of
+  speed: such a diagram cannot be read in the preview, and a form of
+  hundreds of rows is a poor way to work on it. The text is the better
+  tool. A fence inside a quote or a list is refused too, since the builder
+  does not reach into other blocks.
+- **Save.** Save replaces the fence's body, as one undo step, with the
+  diagram in the builder's own form (indentation, `graph` written as
+  `flowchart`, one statement to a line) and puts the caret on the line after
+  the fence. If nothing was changed, nothing is written. Before it writes,
+  Niman checks that the fence in the note still says exactly what was read
+  when the builder opened — sync or another window may have changed it — and
+  if it does not, it does not overwrite it: it says so, and offers to add
+  the result below the block as a new diagram, or to discard it.
 
 ### Mind map
 

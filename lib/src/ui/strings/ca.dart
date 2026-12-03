@@ -446,6 +446,10 @@ final class CatalanStrings extends Strings {
   String get epubProgressShowTime => 'Mostra el temps que queda';
   @override
   String get epubProgressShowChapter => 'Mostra el progrés al capítol';
+  @override
+  String get epubMoreTooltip => 'Més per a aquest llibre';
+  @override
+  String get epubShowControlsHint => 'Mostra els controls';
 
   // Books: read aloud (#1276).
   @override
@@ -3603,7 +3607,154 @@ final class CatalanStrings extends Strings {
   @override
   String get fullScreen => 'Pantalla completa';
   @override
-  String get commandInsertDiagram => 'Insereix diagrama (Mermaid)';
+  String get commandInsertDiagram => 'Insereix diagrama…';
+
+  @override
+  String get toolbarDiagram => 'Diagrama';
+
+  @override
+  String diagramAllKinds(int count) => 'Els $count tipus';
+
+  @override
+  String get diagramCommonKinds => 'Tipus habituals';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, obre el constructor';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, insereix una plantilla';
+
+  @override
+  String get diagramKindFlowchart => 'Diagrama de flux';
+
+  @override
+  String get diagramHintFlowchart => 'Passos i decisions';
+
+  @override
+  String get diagramKindSequence => 'Seqüència';
+
+  @override
+  String get diagramHintSequence => 'Missatges per ordre';
+
+  @override
+  String get diagramKindPie => 'Circular';
+
+  @override
+  String get diagramHintPie => 'Parts d’un tot';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Tasques amb dates';
+
+  @override
+  String get diagramKindMindMap => 'Mapa mental';
+
+  @override
+  String get diagramHintMindMap => 'Idees entorn d’una arrel';
+
+  @override
+  String get diagramKindTimeline => 'Cronologia';
+
+  @override
+  String get diagramHintTimeline => 'Fets per ordre';
+
+  @override
+  String get diagramKindClass => 'Classes';
+
+  @override
+  String get diagramHintClass => 'Tipus i relacions';
+
+  @override
+  String get diagramKindState => 'Estats';
+
+  @override
+  String get diagramHintState => 'Estats i transicions';
+
+  @override
+  String get diagramKindEr => 'Entitat-relació';
+
+  @override
+  String get diagramHintEr => 'Entitats i relacions';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Persones i sistemes';
+
+  @override
+  String get diagramKindRequirement => 'Requisits';
+
+  @override
+  String get diagramHintRequirement => 'Necessitats i compliment';
+
+  @override
+  String get diagramKindJourney => 'Recorregut de l’usuari';
+
+  @override
+  String get diagramHintJourney => 'Com ha anat una tasca';
+
+  @override
+  String get diagramKindGitGraph => 'Graf de Git';
+
+  @override
+  String get diagramHintGitGraph => 'Branques i commits';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Fitxes en columnes';
+
+  @override
+  String get diagramKindQuadrant => 'Quadrant';
+
+  @override
+  String get diagramHintQuadrant => 'Punts en dos eixos';
+
+  @override
+  String get diagramKindXyChart => 'Gràfic XY';
+
+  @override
+  String get diagramHintXyChart => 'Barres i línies';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Fluxos entre nodes';
+
+  @override
+  String get diagramKindBlock => 'Blocs';
+
+  @override
+  String get diagramHintBlock => 'Blocs en una quadrícula';
+
+  @override
+  String get diagramKindPacket => 'Paquet';
+
+  @override
+  String get diagramHintPacket => 'Camps segons els bits';
+
+  @override
+  String get diagramKindRadar => 'Radar';
+
+  @override
+  String get diagramHintRadar => 'Corbes sobre eixos';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Un arbre com a àrees';
+
+  @override
+  String get diagramKindArchitecture => 'Arquitectura';
+
+  @override
+  String get diagramHintArchitecture => 'Serveis i enllaços';
 
   @override
   String get commandExpandSelection => 'Amplia la selecció';
@@ -5150,4 +5301,330 @@ final class CatalanStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Lectura de llibres i PDF';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Nou diagrama de flux';
+  @override
+  String get diagramBuilderTitleSequence => 'Nou diagrama de seqüència';
+  @override
+  String get diagramBuilderTitlePie => 'Nou gràfic circular';
+  @override
+  String get diagramBuilderClose => 'Tanca';
+  @override
+  String get diagramBuilderInsert => 'Insereix';
+  @override
+  String get diagramBuilderDiscardTitle => 'Vols descartar aquest diagrama?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'El que has fet aquí encara no és a la nota.';
+  @override
+  String get diagramBuilderDiscard => 'Descarta';
+  @override
+  String get diagramBuilderKeepEditing => 'Continua editant';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Dibuixat per Niman, tal com es veurà a la nota';
+  @override
+  String get diagramBuilderMermaidText => 'Text Mermaid';
+  @override
+  String get diagramBuilderFit => 'Ajusta a la vista';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Diagrama de flux. Passos: $steps. Fletxes: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Diagrama de seqüència. Participants: $participants. Missatges i notes: '
+      '$items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Gràfic circular. Porcions: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Afegeix un pas per veure el diagrama de flux.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Afegeix un participant per veure el diagrama.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Afegeix una porció amb un valor superior a zero per veure el gràfic.';
+  @override
+  String get diagramBuilderCannotDraw => 'Això encara no es pot dibuixar.';
+  @override
+  String get diagramBuilderMore => 'Més accions';
+  @override
+  String get diagramBuilderDragHandle => 'Arrossega per reordenar';
+  @override
+  String get diagramBuilderLabel => 'Etiqueta';
+  @override
+  String get diagramBuilderText => 'Text';
+  @override
+  String get diagramBuilderFrom => 'Origen';
+  @override
+  String get diagramBuilderTo => 'Destí';
+  @override
+  String get diagramBuilderTitle => 'Títol';
+  @override
+  String get diagramBuilderShowValues => 'Mostra els valors';
+  @override
+  String get diagramBuilderSlices => 'Porcions';
+  @override
+  String diagramBuilderTotal(String total) => '$total en total';
+  @override
+  String get diagramBuilderAddSlice => 'Porció';
+  @override
+  String get diagramBuilderValue => 'Valor';
+  @override
+  String get diagramBuilderValueDown => 'Redueix el valor';
+  @override
+  String get diagramBuilderValueUp => 'Augmenta el valor';
+  @override
+  String get diagramBuilderValueInvalid =>
+      'Introdueix un nombre superior a zero';
+  @override
+  String get diagramBuilderDirection => 'Direcció';
+  @override
+  String get diagramBuilderDirectionDown => 'Avall';
+  @override
+  String get diagramBuilderDirectionRight => 'Dreta';
+  @override
+  String get diagramBuilderDirectionUp => 'Amunt';
+  @override
+  String get diagramBuilderDirectionLeft => 'Esquerra';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Passos $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Fletxes $count';
+  @override
+  String get diagramBuilderAddStep => 'Pas';
+  @override
+  String get diagramBuilderAddChoice => 'Decisió';
+  @override
+  String get diagramBuilderAddArrow => 'Fletxa';
+  @override
+  String get diagramBuilderShape => 'Forma';
+  @override
+  String get diagramBuilderShapeBox => 'Caixa';
+  @override
+  String get diagramBuilderShapeRounded => 'Caixa arrodonida';
+  @override
+  String get diagramBuilderShapePill => 'Píndola';
+  @override
+  String get diagramBuilderShapeChoice => 'Decisió';
+  @override
+  String get diagramBuilderShapeCircle => 'Cercle';
+  @override
+  String get diagramBuilderNoSteps =>
+      'Encara no hi ha cap pas. Afegeix-ne un a sota.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Encara no hi ha cap fletxa. Uneix dos passos amb Fletxa.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Vols esborrar aquest pas?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'En esborrar-lo, també s’esborren les fletxes que el toquen: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Edita';
+  @override
+  String get diagramBuilderNewArrow => 'Fletxa nova';
+  @override
+  String get diagramBuilderEditArrow => 'Edita la fletxa';
+  @override
+  String get diagramBuilderSwap => 'Intercanvia origen i destí';
+  @override
+  String get diagramBuilderLine => 'Línia';
+  @override
+  String get diagramBuilderLineSolid => 'Contínua';
+  @override
+  String get diagramBuilderLineDotted => 'Puntejada';
+  @override
+  String get diagramBuilderLineThick => 'Gruixuda';
+  @override
+  String get diagramBuilderLineHidden => 'Oculta';
+  @override
+  String get diagramBuilderEnds => 'Extrems';
+  @override
+  String get diagramBuilderEndsArrow => 'Fletxa';
+  @override
+  String get diagramBuilderEndsBoth => 'En tots dos sentits';
+  @override
+  String get diagramBuilderEndsNone => 'Cap';
+  @override
+  String get diagramBuilderEndsCircle => 'Cercle';
+  @override
+  String get diagramBuilderEndsCross => 'Creu';
+  @override
+  String get diagramBuilderArrowAdd => 'Afegeix la fletxa';
+  @override
+  String get diagramBuilderArrowSave => 'Guarda';
+  @override
+  String get diagramBuilderAddAfter => 'Afegeix un pas després d’aquest';
+  @override
+  String get diagramBuilderAddBeside => 'Afegeix un pas al costat d’aquest';
+  @override
+  String get diagramBuilderParticipants => 'Qui hi participa';
+  @override
+  String get diagramBuilderParticipant => 'Participant';
+  @override
+  String get diagramBuilderActor => 'Actor';
+  @override
+  String get diagramBuilderName => 'Nom';
+  @override
+  String get diagramBuilderMoveLeft => 'Mou a l’esquerra';
+  @override
+  String get diagramBuilderMoveRight => 'Mou a la dreta';
+  @override
+  String get diagramBuilderRemoveParticipantTitle =>
+      'Vols treure aquest participant?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'En treure’l, també es treuen els missatges i les notes que el nomenen: '
+      '$count.';
+  @override
+  String get diagramBuilderRemove => 'Treu';
+  @override
+  String get diagramBuilderMessages => 'Missatges, per ordre';
+  @override
+  String get diagramBuilderNoMessages => 'Encara no hi ha cap missatge.';
+  @override
+  String get diagramBuilderAddMessage => 'Missatge';
+  @override
+  String get diagramBuilderAddNote => 'Nota';
+  @override
+  String get diagramBuilderReply => 'Resposta';
+  @override
+  String get diagramBuilderMessageKind => 'Estil de la fletxa';
+  @override
+  String get diagramBuilderMsgRequest => 'Petició';
+  @override
+  String get diagramBuilderMsgLine => 'Línia';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Línia discontínua';
+  @override
+  String get diagramBuilderMsgCross => 'Creu';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Creu discontínua';
+  @override
+  String get diagramBuilderMsgAsync => 'Asíncron';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Asíncron discontinu';
+  @override
+  String get diagramBuilderNotePlacement => 'On';
+  @override
+  String get diagramBuilderNoteLeft => 'A l’esquerra de';
+  @override
+  String get diagramBuilderNoteRight => 'A la dreta de';
+  @override
+  String get diagramBuilderNoteOver => 'Sobre';
+  @override
+  String get diagramBuilderNoteAcross => 'Fins a';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Només un';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Edició del diagrama de flux';
+  @override
+  String get diagramBuilderEditTitleSequence =>
+      'Edició del diagrama de seqüència';
+  @override
+  String get diagramBuilderEditTitlePie => 'Edició del gràfic circular';
+  @override
+  String get diagramBuilderSave => 'Guarda';
+  @override
+  String get diagramEdit => 'Edita el diagrama';
+  @override
+  String get diagramEditAsText => 'Edita com a text';
+  @override
+  String get diagramRefusedTitle => 'Aquest diagrama no es pot editar aquí';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Línia $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Aquest diagrama té massa files per editar-lo còmodament aquí. Edita’l '
+      'com a text.';
+  @override
+  String get diagramRefusedNested =>
+      'Aquest diagrama és dins d’una cita o d’una llista, on l’editor no hi '
+      'pot arribar. Edita’l com a text.';
+  @override
+  String get diagramChangedTitle => 'El diagrama ha canviat';
+  @override
+  String get diagramChangedBody =>
+      'El diagrama de la nota no és el que has obert: s’ha canviat '
+      'mentrestant. Guardar-lo sobreescriuria aquest canvi.';
+  @override
+  String get diagramChangedAddBelow => 'Afegeix a sota com a diagrama nou';
+  @override
+  String get diagramIssueComment =>
+      'Té un comentari (una línia que comença per %%).';
+  @override
+  String get diagramIssueDirective => 'Té una directiva %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter => 'Té un bloc de front matter (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Té estils (style, classDef, class, linkStyle o :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Fa que un pas es pugui clicar (click o link).';
+  @override
+  String get diagramIssueSubgraph => 'Té un subgraph o una línia de direcció.';
+  @override
+  String get diagramIssueBlock => 'Té un bloc com alt, loop, opt o par.';
+  @override
+  String get diagramIssueGroup =>
+      'Agrupa participants o missatges amb rect o box.';
+  @override
+  String get diagramIssueActivation =>
+      'Té una activació (activate, deactivate, destroy, + o -).';
+  @override
+  String get diagramIssueAutonumber => 'Numera els missatges (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Té un títol, enllaços o text d’accessibilitat que l’editor no conserva.';
+  @override
+  String get diagramIssueShape =>
+      'Un pas té una forma que l’editor no ofereix.';
+  @override
+  String get diagramIssueEdge =>
+      'Una fletxa està escrita en un estil que l’editor no ofereix.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Diversos passos comparteixen una fletxa (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Diverses instruccions comparteixen una línia (separades per ;).';
+  @override
+  String get diagramIssueRepeatedDefinition =>
+      'Alguna cosa està definida dues vegades.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Un missatge fa servir una fletxa que l’editor no ofereix.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Una nota és sobre participants d’una manera que l’editor no ofereix.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Un identificador no es pot conservar tal com és (és una paraula clau o '
+      'té un guió).';
+  @override
+  String get diagramIssueValue =>
+      'Una porció té un valor que no és superior a zero.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'L’editor no coneix aquesta instrucció.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid no pot llegir aquesta línia.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Això no és un gràfic circular, un diagrama de flux ni un diagrama de '
+      'seqüència.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'L’editor no ha pogut tornar a escriure aquest diagrama exactament com '
+      'està dibuixat.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Cal el cursor en un diagrama circular, un diagrama de flux o un '
+      'diagrama de seqüència';
 }

@@ -180,6 +180,7 @@ final class LeafView extends StatelessWidget {
           source: content,
           theme: theme,
           fullScreen: !printed,
+          fenceLine: leaf.node.line,
         );
       }
     }

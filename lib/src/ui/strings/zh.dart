@@ -406,6 +406,10 @@ final class ChineseStrings extends Strings {
   String get epubProgressShowTime => '显示剩余时间';
   @override
   String get epubProgressShowChapter => '显示本章进度';
+  @override
+  String get epubMoreTooltip => '本书的更多操作';
+  @override
+  String get epubShowControlsHint => '显示控制栏';
 
   // Books: read aloud (#1276).
   @override
@@ -3143,7 +3147,154 @@ final class ChineseStrings extends Strings {
   @override
   String get fullScreen => '全屏';
   @override
-  String get commandInsertDiagram => '插入图表（Mermaid）';
+  String get commandInsertDiagram => '插入图表…';
+
+  @override
+  String get toolbarDiagram => '图表';
+
+  @override
+  String diagramAllKinds(int count) => '全部 $count 种';
+
+  @override
+  String get diagramCommonKinds => '常用类型';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind，打开构建器';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind，插入起始模板';
+
+  @override
+  String get diagramKindFlowchart => '流程图';
+
+  @override
+  String get diagramHintFlowchart => '步骤与分支';
+
+  @override
+  String get diagramKindSequence => '时序图';
+
+  @override
+  String get diagramHintSequence => '消息按先后顺序';
+
+  @override
+  String get diagramKindPie => '饼图';
+
+  @override
+  String get diagramHintPie => '整体的占比';
+
+  @override
+  String get diagramKindGantt => '甘特图';
+
+  @override
+  String get diagramHintGantt => '按日期安排任务';
+
+  @override
+  String get diagramKindMindMap => '思维导图';
+
+  @override
+  String get diagramHintMindMap => '围绕中心的想法';
+
+  @override
+  String get diagramKindTimeline => '时间线';
+
+  @override
+  String get diagramHintTimeline => '按顺序排列事件';
+
+  @override
+  String get diagramKindClass => '类图';
+
+  @override
+  String get diagramHintClass => '类型与关系';
+
+  @override
+  String get diagramKindState => '状态图';
+
+  @override
+  String get diagramHintState => '状态与转换';
+
+  @override
+  String get diagramKindEr => '实体关系图';
+
+  @override
+  String get diagramHintEr => '实体与关系';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => '人员与系统';
+
+  @override
+  String get diagramKindRequirement => '需求图';
+
+  @override
+  String get diagramHintRequirement => '需求及其满足方式';
+
+  @override
+  String get diagramKindJourney => '用户旅程';
+
+  @override
+  String get diagramHintJourney => '任务如何进行';
+
+  @override
+  String get diagramKindGitGraph => 'Git 图';
+
+  @override
+  String get diagramHintGitGraph => '分支与提交';
+
+  @override
+  String get diagramKindKanban => '看板';
+
+  @override
+  String get diagramHintKanban => '列中的卡片';
+
+  @override
+  String get diagramKindQuadrant => '象限图';
+
+  @override
+  String get diagramHintQuadrant => '两轴上的点';
+
+  @override
+  String get diagramKindXyChart => 'XY 图';
+
+  @override
+  String get diagramHintXyChart => '柱形与折线';
+
+  @override
+  String get diagramKindSankey => '桑基图';
+
+  @override
+  String get diagramHintSankey => '节点间的流向';
+
+  @override
+  String get diagramKindBlock => '块图';
+
+  @override
+  String get diagramHintBlock => '网格中的块';
+
+  @override
+  String get diagramKindPacket => '数据包图';
+
+  @override
+  String get diagramHintPacket => '按位划分字段';
+
+  @override
+  String get diagramKindRadar => '雷达图';
+
+  @override
+  String get diagramHintRadar => '各轴上的曲线';
+
+  @override
+  String get diagramKindTreemap => '矩形树图';
+
+  @override
+  String get diagramHintTreemap => '用面积表示树';
+
+  @override
+  String get diagramKindArchitecture => '架构图';
+
+  @override
+  String get diagramHintArchitecture => '服务与连接';
 
   @override
   String get commandExpandSelection => '扩大选区';
@@ -4573,4 +4724,290 @@ final class ChineseStrings extends Strings {
 
   @override
   String get shortcutReaderSection => '阅读图书和 PDF';
+
+  @override
+  String get diagramBuilderTitleFlowchart => '新建流程图';
+  @override
+  String get diagramBuilderTitleSequence => '新建时序图';
+  @override
+  String get diagramBuilderTitlePie => '新建饼图';
+  @override
+  String get diagramBuilderClose => '关闭';
+  @override
+  String get diagramBuilderInsert => '插入';
+  @override
+  String get diagramBuilderDiscardTitle => '放弃这个图表？';
+  @override
+  String get diagramBuilderDiscardBody => '你在这里做的内容还没有进入笔记。';
+  @override
+  String get diagramBuilderDiscard => '放弃';
+  @override
+  String get diagramBuilderKeepEditing => '继续编辑';
+  @override
+  String get diagramBuilderPreviewCaption => '由 Niman 绘制，与在笔记中的显示一致';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid 文本';
+  @override
+  String get diagramBuilderFit => '适应视图';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      '流程图。步骤：$steps。箭头：$arrows。';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      '时序图。参与者：$participants。消息和备注：$items。';
+  @override
+  String diagramBuilderSummaryPie(int slices) => '饼图。扇区：$slices。';
+  @override
+  String get diagramBuilderEmptyFlowchart => '添加一个步骤即可看到流程图。';
+  @override
+  String get diagramBuilderEmptySequence => '添加一个参与者即可看到图表。';
+  @override
+  String get diagramBuilderEmptyPie => '添加一个数值大于零的扇区即可看到饼图。';
+  @override
+  String get diagramBuilderCannotDraw => '暂时无法绘制。';
+  @override
+  String get diagramBuilderMore => '更多操作';
+  @override
+  String get diagramBuilderDragHandle => '拖动以重新排序';
+  @override
+  String get diagramBuilderLabel => '标签';
+  @override
+  String get diagramBuilderText => '文本';
+  @override
+  String get diagramBuilderFrom => '从';
+  @override
+  String get diagramBuilderTo => '到';
+  @override
+  String get diagramBuilderTitle => '标题';
+  @override
+  String get diagramBuilderShowValues => '显示数值';
+  @override
+  String get diagramBuilderSlices => '扇区';
+  @override
+  String diagramBuilderTotal(String total) => '共 $total';
+  @override
+  String get diagramBuilderAddSlice => '扇区';
+  @override
+  String get diagramBuilderValue => '数值';
+  @override
+  String get diagramBuilderValueDown => '减小数值';
+  @override
+  String get diagramBuilderValueUp => '增大数值';
+  @override
+  String get diagramBuilderValueInvalid => '请输入大于零的数字';
+  @override
+  String get diagramBuilderDirection => '方向';
+  @override
+  String get diagramBuilderDirectionDown => '向下';
+  @override
+  String get diagramBuilderDirectionRight => '向右';
+  @override
+  String get diagramBuilderDirectionUp => '向上';
+  @override
+  String get diagramBuilderDirectionLeft => '向左';
+  @override
+  String diagramBuilderStepsTab(int count) => '步骤 $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => '箭头 $count';
+  @override
+  String get diagramBuilderAddStep => '步骤';
+  @override
+  String get diagramBuilderAddChoice => '判断';
+  @override
+  String get diagramBuilderAddArrow => '箭头';
+  @override
+  String get diagramBuilderShape => '形状';
+  @override
+  String get diagramBuilderShapeBox => '方框';
+  @override
+  String get diagramBuilderShapeRounded => '圆角框';
+  @override
+  String get diagramBuilderShapePill => '胶囊形';
+  @override
+  String get diagramBuilderShapeChoice => '判断';
+  @override
+  String get diagramBuilderShapeCircle => '圆形';
+  @override
+  String get diagramBuilderNoSteps => '还没有步骤。请在下方添加。';
+  @override
+  String get diagramBuilderNoArrows => '还没有箭头。用箭头连接两个步骤。';
+  @override
+  String get diagramBuilderDeleteStepTitle => '删除这个步骤？';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      '删除后，与它相连的箭头也会一并删除：$arrows。';
+  @override
+  String get diagramBuilderEdit => '编辑';
+  @override
+  String get diagramBuilderNewArrow => '新建箭头';
+  @override
+  String get diagramBuilderEditArrow => '编辑箭头';
+  @override
+  String get diagramBuilderSwap => '交换起点和终点';
+  @override
+  String get diagramBuilderLine => '线条';
+  @override
+  String get diagramBuilderLineSolid => '实线';
+  @override
+  String get diagramBuilderLineDotted => '点线';
+  @override
+  String get diagramBuilderLineThick => '粗线';
+  @override
+  String get diagramBuilderLineHidden => '隐藏';
+  @override
+  String get diagramBuilderEnds => '端点';
+  @override
+  String get diagramBuilderEndsArrow => '箭头';
+  @override
+  String get diagramBuilderEndsBoth => '双向';
+  @override
+  String get diagramBuilderEndsNone => '无';
+  @override
+  String get diagramBuilderEndsCircle => '圆点';
+  @override
+  String get diagramBuilderEndsCross => '叉号';
+  @override
+  String get diagramBuilderArrowAdd => '添加箭头';
+  @override
+  String get diagramBuilderArrowSave => '保存';
+  @override
+  String get diagramBuilderAddAfter => '在此步骤之后添加步骤';
+  @override
+  String get diagramBuilderAddBeside => '在此步骤旁添加步骤';
+  @override
+  String get diagramBuilderParticipants => '参与者';
+  @override
+  String get diagramBuilderParticipant => '参与者';
+  @override
+  String get diagramBuilderActor => '角色';
+  @override
+  String get diagramBuilderName => '名称';
+  @override
+  String get diagramBuilderMoveLeft => '左移';
+  @override
+  String get diagramBuilderMoveRight => '右移';
+  @override
+  String get diagramBuilderRemoveParticipantTitle => '移除这个参与者？';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      '移除后，提到它的消息和备注也会一并移除：$count。';
+  @override
+  String get diagramBuilderRemove => '移除';
+  @override
+  String get diagramBuilderMessages => '消息（按顺序）';
+  @override
+  String get diagramBuilderNoMessages => '还没有消息。';
+  @override
+  String get diagramBuilderAddMessage => '消息';
+  @override
+  String get diagramBuilderAddNote => '备注';
+  @override
+  String get diagramBuilderReply => '回复';
+  @override
+  String get diagramBuilderMessageKind => '箭头样式';
+  @override
+  String get diagramBuilderMsgRequest => '请求';
+  @override
+  String get diagramBuilderMsgLine => '实线';
+  @override
+  String get diagramBuilderMsgDashedLine => '虚线';
+  @override
+  String get diagramBuilderMsgCross => '叉号';
+  @override
+  String get diagramBuilderMsgDashedCross => '虚线叉号';
+  @override
+  String get diagramBuilderMsgAsync => '异步';
+  @override
+  String get diagramBuilderMsgDashedAsync => '虚线异步';
+  @override
+  String get diagramBuilderNotePlacement => '位置';
+  @override
+  String get diagramBuilderNoteLeft => '在左侧';
+  @override
+  String get diagramBuilderNoteRight => '在右侧';
+  @override
+  String get diagramBuilderNoteOver => '覆盖';
+  @override
+  String get diagramBuilderNoteAcross => '跨越到';
+  @override
+  String get diagramBuilderNoteAcrossNone => '仅一个';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => '编辑流程图';
+  @override
+  String get diagramBuilderEditTitleSequence => '编辑时序图';
+  @override
+  String get diagramBuilderEditTitlePie => '编辑饼图';
+  @override
+  String get diagramBuilderSave => '保存';
+  @override
+  String get diagramEdit => '编辑图表';
+  @override
+  String get diagramEditAsText => '以文本形式编辑';
+  @override
+  String get diagramRefusedTitle => '此图表无法在此编辑';
+  @override
+  String diagramRefusedLine(int line, String reason) => '第 $line 行：$reason';
+  @override
+  String get diagramRefusedTooLarge => '此图表行数过多，无法在此方便地编辑。请以文本形式编辑。';
+  @override
+  String get diagramRefusedNested => '此图表位于引用或列表中，可视化编辑器无法处理。请以文本形式编辑。';
+  @override
+  String get diagramChangedTitle => '图表已更改';
+  @override
+  String get diagramChangedBody => '笔记中的图表与您打开的不是同一个：它在此期间已被修改。保存会覆盖该修改。';
+  @override
+  String get diagramChangedAddBelow => '作为新图表添加到下方';
+  @override
+  String get diagramIssueComment => '包含注释（以 %% 开头的一行）。';
+  @override
+  String get diagramIssueDirective => '包含 %%{ }%% 指令。';
+  @override
+  String get diagramIssueFrontMatter => '包含 front matter 块（---）。';
+  @override
+  String get diagramIssueStyling =>
+      '包含样式（style、classDef、class、linkStyle 或 :::）。';
+  @override
+  String get diagramIssueInteraction => '使方框可点击（click 或 link）。';
+  @override
+  String get diagramIssueSubgraph => '包含 subgraph 或方向行。';
+  @override
+  String get diagramIssueBlock => '包含 alt、loop、opt 或 par 等块。';
+  @override
+  String get diagramIssueGroup => '使用 rect 或 box 对参与者或消息分组。';
+  @override
+  String get diagramIssueActivation =>
+      '包含激活（activate、deactivate、destroy、+ 或 -）。';
+  @override
+  String get diagramIssueAutonumber => '为消息编号（autonumber）。';
+  @override
+  String get diagramIssueMetadata => '包含可视化编辑器不会保留的标题、链接或无障碍文本。';
+  @override
+  String get diagramIssueShape => '某个步骤的形状是可视化编辑器不提供的。';
+  @override
+  String get diagramIssueEdge => '某个箭头的写法是可视化编辑器不提供的。';
+  @override
+  String get diagramIssueMultiTarget => '多个步骤共用一个箭头（A & B --> C）。';
+  @override
+  String get diagramIssueStatements => '一行中有多条语句（以 ; 分隔）。';
+  @override
+  String get diagramIssueRepeatedDefinition => '某项被定义了两次。';
+  @override
+  String get diagramIssueMessageArrow => '某条消息使用了可视化编辑器不提供的箭头。';
+  @override
+  String get diagramIssueNotePlacement => '某个备注以可视化编辑器不提供的方式放置在参与者上。';
+  @override
+  String get diagramIssueIdentifier => '某个 id 无法原样保留（它是关键字，或含有连字符）。';
+  @override
+  String get diagramIssueValue => '某个扇区的数值不大于零。';
+  @override
+  String get diagramIssueUnknownStatement => '可视化编辑器不认识此语句。';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid 无法读取此行。';
+  @override
+  String get diagramIssueWrongKind => '这不是饼图、流程图或时序图。';
+  @override
+  String get diagramIssueNotEquivalent => '可视化编辑器无法将此图表按绘制的样子原样写回。';
+  @override
+  String get commandNeedDiagramAtCaret => '需要光标位于饼图、流程图或时序图中';
 }

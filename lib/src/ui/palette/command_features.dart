@@ -71,6 +71,7 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.foldAll ||
   AppCommand.unfoldAll ||
   AppCommand.insertDiagram ||
+  AppCommand.editDiagram ||
   AppCommand.insertMindMap ||
   AppCommand.insertColumns ||
   AppCommand.insertEisenhower ||

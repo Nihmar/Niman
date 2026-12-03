@@ -436,6 +436,10 @@ final class LatvianStrings extends Strings {
   String get epubProgressShowTime => 'Rādīt atlikušo laiku';
   @override
   String get epubProgressShowChapter => 'Rādīt progresu nodaļā';
+  @override
+  String get epubMoreTooltip => 'Vairāk šai grāmatai';
+  @override
+  String get epubShowControlsHint => 'Rādīt vadīklas';
 
   // Books: read aloud (#1276).
   @override
@@ -3537,7 +3541,154 @@ final class LatvianStrings extends Strings {
   @override
   String get fullScreen => 'Pilnekrāns';
   @override
-  String get commandInsertDiagram => 'Ievietot diagrammu (Mermaid)';
+  String get commandInsertDiagram => 'Ievietot diagrammu…';
+
+  @override
+  String get toolbarDiagram => 'Diagramma';
+
+  @override
+  String diagramAllKinds(int count) => 'Visi veidi ($count)';
+
+  @override
+  String get diagramCommonKinds => 'Biežākie veidi';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, atver veidotāju';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, ievieto sākuma paraugu';
+
+  @override
+  String get diagramKindFlowchart => 'Blokshēma';
+
+  @override
+  String get diagramHintFlowchart => 'Soļi un izvēles';
+
+  @override
+  String get diagramKindSequence => 'Secības diagramma';
+
+  @override
+  String get diagramHintSequence => 'Ziņojumi pēc kārtas';
+
+  @override
+  String get diagramKindPie => 'Sektoru diagramma';
+
+  @override
+  String get diagramHintPie => 'Daļas no veseluma';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Uzdevumi pa datumiem';
+
+  @override
+  String get diagramKindMindMap => 'Prāta karte';
+
+  @override
+  String get diagramHintMindMap => 'Idejas ap sakni';
+
+  @override
+  String get diagramKindTimeline => 'Laika josla';
+
+  @override
+  String get diagramHintTimeline => 'Notikumi pēc kārtas';
+
+  @override
+  String get diagramKindClass => 'Klašu diagramma';
+
+  @override
+  String get diagramHintClass => 'Tipi un saites';
+
+  @override
+  String get diagramKindState => 'Stāvokļu diagramma';
+
+  @override
+  String get diagramHintState => 'Stāvokļi un pārejas';
+
+  @override
+  String get diagramKindEr => 'Entītiju attiecības';
+
+  @override
+  String get diagramHintEr => 'Entītijas un saites';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Cilvēki un sistēmas';
+
+  @override
+  String get diagramKindRequirement => 'Prasības';
+
+  @override
+  String get diagramHintRequirement => 'Vajadzības un atbilstība';
+
+  @override
+  String get diagramKindJourney => 'Lietotāja ceļojums';
+
+  @override
+  String get diagramHintJourney => 'Kā noritēja uzdevums';
+
+  @override
+  String get diagramKindGitGraph => 'Git grafs';
+
+  @override
+  String get diagramHintGitGraph => 'Zari un commit';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Kartes kolonnās';
+
+  @override
+  String get diagramKindQuadrant => 'Kvadranti';
+
+  @override
+  String get diagramHintQuadrant => 'Punkti uz divām asīm';
+
+  @override
+  String get diagramKindXyChart => 'XY diagramma';
+
+  @override
+  String get diagramHintXyChart => 'Joslas un līnijas';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Plūsmas starp mezgliem';
+
+  @override
+  String get diagramKindBlock => 'Bloki';
+
+  @override
+  String get diagramHintBlock => 'Bloki režģī';
+
+  @override
+  String get diagramKindPacket => 'Pakete';
+
+  @override
+  String get diagramHintPacket => 'Lauki pa bitiem';
+
+  @override
+  String get diagramKindRadar => 'Radars';
+
+  @override
+  String get diagramHintRadar => 'Līknes pa asīm';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Koks kā laukumi';
+
+  @override
+  String get diagramKindArchitecture => 'Arhitektūra';
+
+  @override
+  String get diagramHintArchitecture => 'Pakalpojumi un saites';
 
   @override
   String get commandExpandSelection => 'Izvērst atlasi';
@@ -5077,4 +5228,326 @@ final class LatvianStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Grāmatu un PDF lasīšana';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Jauna blokshēma';
+  @override
+  String get diagramBuilderTitleSequence => 'Jauna secības diagramma';
+  @override
+  String get diagramBuilderTitlePie => 'Jauna sektoru diagramma';
+  @override
+  String get diagramBuilderClose => 'Aizvērt';
+  @override
+  String get diagramBuilderInsert => 'Ievietot';
+  @override
+  String get diagramBuilderDiscardTitle => 'Atmest šo diagrammu?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'Tas, ko šeit izveidojāt, vēl nav piezīmē.';
+  @override
+  String get diagramBuilderDiscard => 'Atmest';
+  @override
+  String get diagramBuilderKeepEditing => 'Turpināt rediģēt';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Zīmējusi Niman, tāda, kāda tā būs piezīmē';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid teksts';
+  @override
+  String get diagramBuilderFit => 'Ietilpināt skatā';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Blokshēma. Soļi: $steps. Bultas: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Secības diagramma. Dalībnieki: $participants. Ziņojumi un piezīmes: '
+      '$items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Sektoru diagramma. Sektori: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Pievienojiet soli, lai redzētu blokshēmu.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Pievienojiet dalībnieku, lai redzētu diagrammu.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Pievienojiet sektoru ar vērtību virs nulles, lai redzētu diagrammu.';
+  @override
+  String get diagramBuilderCannotDraw => 'Šo vēl nevar uzzīmēt.';
+  @override
+  String get diagramBuilderMore => 'Citas darbības';
+  @override
+  String get diagramBuilderDragHandle => 'Velciet, lai mainītu secību';
+  @override
+  String get diagramBuilderLabel => 'Etiķete';
+  @override
+  String get diagramBuilderText => 'Teksts';
+  @override
+  String get diagramBuilderFrom => 'No';
+  @override
+  String get diagramBuilderTo => 'Uz';
+  @override
+  String get diagramBuilderTitle => 'Virsraksts';
+  @override
+  String get diagramBuilderShowValues => 'Rādīt vērtības';
+  @override
+  String get diagramBuilderSlices => 'Sektori';
+  @override
+  String diagramBuilderTotal(String total) => 'Kopā: $total';
+  @override
+  String get diagramBuilderAddSlice => 'Sektors';
+  @override
+  String get diagramBuilderValue => 'Vērtība';
+  @override
+  String get diagramBuilderValueDown => 'Samazināt vērtību';
+  @override
+  String get diagramBuilderValueUp => 'Palielināt vērtību';
+  @override
+  String get diagramBuilderValueInvalid =>
+      'Ievadiet skaitli, kas lielāks par nulli';
+  @override
+  String get diagramBuilderDirection => 'Virziens';
+  @override
+  String get diagramBuilderDirectionDown => 'Uz leju';
+  @override
+  String get diagramBuilderDirectionRight => 'Pa labi';
+  @override
+  String get diagramBuilderDirectionUp => 'Uz augšu';
+  @override
+  String get diagramBuilderDirectionLeft => 'Pa kreisi';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Soļi $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Bultas $count';
+  @override
+  String get diagramBuilderAddStep => 'Solis';
+  @override
+  String get diagramBuilderAddChoice => 'Izvēle';
+  @override
+  String get diagramBuilderAddArrow => 'Bulta';
+  @override
+  String get diagramBuilderShape => 'Forma';
+  @override
+  String get diagramBuilderShapeBox => 'Taisnstūris';
+  @override
+  String get diagramBuilderShapeRounded => 'Noapaļots taisnstūris';
+  @override
+  String get diagramBuilderShapePill => 'Tablete';
+  @override
+  String get diagramBuilderShapeChoice => 'Izvēle';
+  @override
+  String get diagramBuilderShapeCircle => 'Aplis';
+  @override
+  String get diagramBuilderNoSteps => 'Soļu vēl nav. Pievienojiet vienu zemāk.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Bultu vēl nav. Savienojiet divus soļus ar Bulta.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Dzēst šo soli?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Tiks dzēstas arī bultas, kas to skar: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Rediģēt';
+  @override
+  String get diagramBuilderNewArrow => 'Jauna bulta';
+  @override
+  String get diagramBuilderEditArrow => 'Rediģēt bultu';
+  @override
+  String get diagramBuilderSwap => 'Apmainīt no un uz';
+  @override
+  String get diagramBuilderLine => 'Līnija';
+  @override
+  String get diagramBuilderLineSolid => 'Nepārtraukta';
+  @override
+  String get diagramBuilderLineDotted => 'Punktēta';
+  @override
+  String get diagramBuilderLineThick => 'Bieza';
+  @override
+  String get diagramBuilderLineHidden => 'Paslēpta';
+  @override
+  String get diagramBuilderEnds => 'Gali';
+  @override
+  String get diagramBuilderEndsArrow => 'Bulta';
+  @override
+  String get diagramBuilderEndsBoth => 'Abos virzienos';
+  @override
+  String get diagramBuilderEndsNone => 'Nav';
+  @override
+  String get diagramBuilderEndsCircle => 'Aplis';
+  @override
+  String get diagramBuilderEndsCross => 'Krustiņš';
+  @override
+  String get diagramBuilderArrowAdd => 'Pievienot bultu';
+  @override
+  String get diagramBuilderArrowSave => 'Saglabāt';
+  @override
+  String get diagramBuilderAddAfter => 'Pievienot soli pēc šī';
+  @override
+  String get diagramBuilderAddBeside => 'Pievienot soli blakus šim';
+  @override
+  String get diagramBuilderParticipants => 'Kas piedalās';
+  @override
+  String get diagramBuilderParticipant => 'Dalībnieks';
+  @override
+  String get diagramBuilderActor => 'Aktieris';
+  @override
+  String get diagramBuilderName => 'Nosaukums';
+  @override
+  String get diagramBuilderMoveLeft => 'Pārvietot pa kreisi';
+  @override
+  String get diagramBuilderMoveRight => 'Pārvietot pa labi';
+  @override
+  String get diagramBuilderRemoveParticipantTitle => 'Noņemt šo dalībnieku?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Tiks noņemti arī ziņojumi un piezīmes, kas to min: $count.';
+  @override
+  String get diagramBuilderRemove => 'Noņemt';
+  @override
+  String get diagramBuilderMessages => 'Ziņojumi secībā';
+  @override
+  String get diagramBuilderNoMessages => 'Ziņojumu vēl nav.';
+  @override
+  String get diagramBuilderAddMessage => 'Ziņojums';
+  @override
+  String get diagramBuilderAddNote => 'Piezīme';
+  @override
+  String get diagramBuilderReply => 'Atbilde';
+  @override
+  String get diagramBuilderMessageKind => 'Bultas stils';
+  @override
+  String get diagramBuilderMsgRequest => 'Pieprasījums';
+  @override
+  String get diagramBuilderMsgLine => 'Līnija';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Raustīta līnija';
+  @override
+  String get diagramBuilderMsgCross => 'Krustiņš';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Raustīts krustiņš';
+  @override
+  String get diagramBuilderMsgAsync => 'Asinhrons';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Raustīts asinhrons';
+  @override
+  String get diagramBuilderNotePlacement => 'Kur';
+  @override
+  String get diagramBuilderNoteLeft => 'Pa kreisi no';
+  @override
+  String get diagramBuilderNoteRight => 'Pa labi no';
+  @override
+  String get diagramBuilderNoteOver => 'Virs';
+  @override
+  String get diagramBuilderNoteAcross => 'Līdz';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Tikai viens';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Rediģēt blokshēmu';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Rediģēt secības diagrammu';
+  @override
+  String get diagramBuilderEditTitlePie => 'Rediģēt sektoru diagrammu';
+  @override
+  String get diagramBuilderSave => 'Saglabāt';
+  @override
+  String get diagramEdit => 'Rediģēt diagrammu';
+  @override
+  String get diagramEditAsText => 'Rediģēt kā tekstu';
+  @override
+  String get diagramRefusedTitle => 'Šo diagrammu šeit nevar rediģēt';
+  @override
+  String diagramRefusedLine(int line, String reason) => '$line. rinda: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Šajā diagrammā ir pārāk daudz rindu, lai to ērti rediģētu šeit. '
+      'Rediģējiet to kā tekstu.';
+  @override
+  String get diagramRefusedNested =>
+      'Šī diagramma atrodas citātā vai sarakstā, kam vizuālais redaktors nevar '
+      'piekļūt. Rediģējiet to kā tekstu.';
+  @override
+  String get diagramChangedTitle => 'Diagramma ir mainīta';
+  @override
+  String get diagramChangedBody =>
+      'Piezīmē esošā diagramma nav tā, ko atvērāt: tā tikmēr tika mainīta. '
+      'Saglabājot šīs izmaiņas tiktu pārrakstītas.';
+  @override
+  String get diagramChangedAddBelow => 'Pievienot zemāk kā jaunu diagrammu';
+  @override
+  String get diagramIssueComment =>
+      'Tajā ir komentārs (rinda, kas sākas ar %%).';
+  @override
+  String get diagramIssueDirective => 'Tajā ir %%{ }%% direktīva.';
+  @override
+  String get diagramIssueFrontMatter => 'Tajā ir front matter bloks (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Tajā ir stils (style, classDef, class, linkStyle vai :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Tā padara lodziņu noklikšķināmu (click vai link).';
+  @override
+  String get diagramIssueSubgraph => 'Tajā ir subgraph vai virziena rinda.';
+  @override
+  String get diagramIssueBlock =>
+      'Tajā ir bloks, piemēram, alt, loop, opt vai par.';
+  @override
+  String get diagramIssueGroup =>
+      'Tā grupē dalībniekus vai ziņojumus ar rect vai box.';
+  @override
+  String get diagramIssueActivation =>
+      'Tajā ir aktivizēšana (activate, deactivate, destroy, + vai -).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Tā numurē savus ziņojumus (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Tajā ir virsraksts, saites vai pieejamības teksts, ko vizuālais '
+      'redaktors neglabā.';
+  @override
+  String get diagramIssueShape =>
+      'Solim ir forma, ko vizuālais redaktors nepiedāvā.';
+  @override
+  String get diagramIssueEdge =>
+      'Bulta ir uzrakstīta stilā, ko vizuālais redaktors nepiedāvā.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Vairāki soļi koplieto vienu bultu (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Vairākas komandas atrodas vienā rindā (atdalītas ar ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Kaut kas ir definēts divreiz.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Ziņojumā izmantota bulta, ko vizuālais redaktors nepiedāvā.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Piezīme novietota pie dalībniekiem tādā veidā, ko vizuālais redaktors '
+      'nepiedāvā.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Identifikatoru nevar saglabāt tādu, kāds tas ir (tas ir atslēgvārds vai '
+      'satur defisi).';
+  @override
+  String get diagramIssueValue => 'Sektora vērtība nav lielāka par nulli.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Vizuālais redaktors šo komandu nepazīst.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid nevar nolasīt šo rindu.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Šī nav ne sektoru diagramma, ne blokshēma, ne secības diagramma.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Vizuālais redaktors nevarēja ierakstīt šo diagrammu atpakaļ tieši tādu, '
+      'kāda tā ir uzzīmēta.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Nepieciešams kursors sektoru diagrammā, blokshēmā vai secības diagrammā';
 }

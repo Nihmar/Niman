@@ -6,7 +6,7 @@ import 'package:niman/src/core/host_platform.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
-import 'package:niman/src/editor/diagram_templates.dart';
+import 'package:niman/src/editor/diagram_starters.dart';
 import 'package:niman/src/import/html/html_file.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
@@ -282,6 +282,7 @@ final class ShellCommands {
     CommandNeed.plainNote => noteActions.plainNote,
     CommandNeed.editorOpen =>
       shown.path != null && !shown.isAttachment && !shown.preview,
+    CommandNeed.diagramAtCaret => shown.handle?.caretInDiagram ?? false,
     CommandNeed.ocrFile =>
       ocrFlow() != null &&
           shown.isAttachment &&
@@ -355,8 +356,8 @@ final class ShellCommands {
       AppCommand.previousHeading: () => shown.handle?.stepHeading(-1),
       for (final MapEntry(key: command, value: fold) in foldCommandOf.entries)
         command: () => shown.handle?.runFoldCommand(fold),
-      AppCommand.insertDiagram: () =>
-          shown.handle?.insertAtCaret(mermaidDiagramTemplate),
+      AppCommand.insertDiagram: () => shown.handle?.insertDiagram(),
+      AppCommand.editDiagram: () => shown.handle?.editDiagram(),
       AppCommand.insertMindMap: () =>
           shown.handle?.insertAtCaret(mermaidMindMapTemplate),
       AppCommand.insertColumns: () => shown.handle?.insertColumns(),

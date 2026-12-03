@@ -6,6 +6,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/editor/diagram_kind.dart';
+import 'package:niman/src/editor/diagram_starters.dart';
 import 'package:niman/src/editor/editor_context_menu.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
@@ -579,6 +581,43 @@ void main() {
         '::: column\nRight column\n:::\n::::',
       );
       expect(state.selectedText, 'Left column');
+    }, variant: _desktop);
+
+    both('Insert › Diagram asks the kind and writes its starter (#1415)', (
+      tester,
+      mode,
+    ) async {
+      final state = await open(tester, mode, 'riga', caret: 4);
+      await tester.tap(find.byKey(const Key('menu-insert')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('menu-diagram')));
+      await tester.pumpAndSettle();
+      // A kind with no builder: its starter goes in as it is.
+      await tester.tap(find.byKey(const Key('diagram-kind-gantt')));
+      await tester.pumpAndSettle();
+      expect(
+        state.widget.buffer.text,
+        'riga\n\n```mermaid\n${DiagramKind.gantt.starter}\n```',
+      );
+      expect(state.selectedText, DiagramKind.gantt.firstLabel);
+    }, variant: _desktop);
+
+    both('Insert › Diagram opens the builder of a kind that has one (#1415)', (
+      tester,
+      mode,
+    ) async {
+      final state = await open(tester, mode, 'riga', caret: 4);
+      await tester.tap(find.byKey(const Key('menu-insert')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('menu-diagram')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('diagram-kind-pie')));
+      await tester.pumpAndSettle();
+      expect(find.text('New pie chart'), findsOneWidget);
+      expect(state.widget.buffer.text, 'riga');
+      await tester.tap(find.byKey(const Key('builder-insert')));
+      await tester.pumpAndSettle();
+      expect(state.widget.buffer.text, startsWith('riga\n\n```mermaid\npie'));
     }, variant: _desktop);
 
     both('Insert › Eisenhower matrix writes the grid (#1139)', (

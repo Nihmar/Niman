@@ -46,13 +46,14 @@ enum FormatPanelTab {
     ],
   ),
 
-  /// What is put in the note: ten tiles, four to a row.
+  /// What is put in the note: eleven tiles, four to a row.
   insert(4, [
     ToolbarItem.link,
     ToolbarItem.image,
     ToolbarItem.embedNote,
     ToolbarItem.table,
     ToolbarItem.columns,
+    ToolbarItem.diagram,
     ToolbarItem.eisenhower,
     ToolbarItem.code,
     ToolbarItem.mathBlock,

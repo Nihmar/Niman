@@ -145,10 +145,14 @@ are known only for the part built so far.
 hint what a tap shows next) cycling `EpubProgressView` chapter → book →
 time; a tooltip has the three at once. The pane follows the view's top
 anchor into a `ValueNotifier` on every scroll, and the book's end once the
-view can go no further, so only the line rebuilds. `EpubBar` puts it over
-the row below 600 logical pixels and beside the book's name from there
-(`AttachmentBar.beside`, flexible, two thirds of the room the actions
-leave). The view is the books' look's `progress` (`epubProgress`), shown
+view can go no further, so only the line rebuilds. `EpubBar` lays it out
+in one of its `EpubProgressShape`s: `compact` (label over track, filling
+the phone's row between its buttons) below 600 logical pixels, `inline`
+beside the book's name from there (flexible, two thirds of the room the
+actions leave), and `hairline` while the controls are hidden (see
+[The book's row and its controls](#the-books-row-and-its-controls)). In
+the chapter's view the title and the percentage are two texts, so the
+title gives way first. The view is the books' look's `progress` (`epubProgress`), shown
 on every open book at once through `EpubLooks` and kept through
 `EpubPane.onProgressView` → `keepEpubProgressView`.
 
@@ -333,6 +337,62 @@ Tests: `test/unit/epub_convert_test.dart`,
 `test/unit/epub_convert_plan_test.dart`, `test/unit/epub_picture_type_test.dart`,
 `test/widget/epub_convert_dialog_test.dart`,
 `test/widget/epub_convert_flow_test.dart`.
+
+## The book's row and its controls
+
+The row used to be two lines on a phone: the progress line over it, then
+the file's name and eight buttons of equal weight. Most of them are rare
+while reading (converting, the default app, the link — which the
+selection's menu also has, as it has annotating), and the name repeats the
+app bar's. Four directions were drawn (a menu on the row, a chrome that a
+tap hides, a top bar for the book, one row); the one taken is one row
+ordered by use, with a tap that hides the controls and a full screen in
+two levels.
+
+`lib/src/ui/epub_bar.dart` — `EpubBar`. Below 600 logical pixels one row
+a thumb high: contents, the `compact` progress, full screen, more. From
+600: the name, the `inline` progress, contents, look, read aloud, annotate,
+link, full screen, more. More opens `showEpubBookSheet`
+(`epub_book_sheet.dart`) through `showActionSheet`: a sheet naming the
+book on touch, a menu at the button on a pointer, with whatever the row
+does not carry; an entry that cannot run is greyed, not left out.
+
+The controls are two switches (`epub_controls.dart`, `EpubControls`):
+shown or hidden, and the screen the shell holds in a
+`ValueNotifier<BookScreen?>` (`full_screen.dart`) — the pane in place
+(null), over the shell with the system's bars kept (`immersive: false`),
+or over everything (`immersive: true`). A tap on the text comes from
+`MarkdownReadView.onTapText` (`markdown/render/read_text_tap.dart`): a
+recognizer on each block, inside the `SelectionArea` and the scroll view,
+so the arena gives it only the taps no link, mark or picture (deeper) and
+no selection (shallower) takes, and the scrollable's own `IgnorePointer`
+keeps from it the tap that stops a fling. It declines a mouse, a second
+finger, and any pointer while a selection is held.
+
+- 0 → 1: a tap moves the pane into the root overlay, `immersive: false`:
+  the app bar and the tabs go, the system's status bar stays. The bottom
+  is the `hairline` progress, a button that brings the controls back.
+- 0 → 2: the button, `immersive: true`, the controls hidden; a tap or the
+  hairline floats the row over the book's bottom (`EpubChrome`, a
+  `Material` in a `Stack`, nothing resized), the next tap or a drag of the
+  page hides it, and a pointer shows it from the bottom band.
+- Back, Esc and the row's button give the screen back, the controls shown.
+  Only a change of `immersive` calls `applyFullScreen`, so reading never
+  touches the window or Android's bars.
+
+`epub_line_keeper.dart` — `EpubLineKeeper` notes the view's global top
+before the pane moves and, after the frame, scrolls by the move, so the
+line read stays where it was on screen; it keeps listening to the
+platform's metrics while the pane is held, for bars that come frames
+later. Where the width changes too (a desktop pane going over the whole
+window), it shows the top anchor again instead.
+
+While the voice reads, its player (`epub_read_aloud_bar.dart`, two rows,
+the chapter's track along its top edge) stays at the bottom in every
+state.
+
+Tests: `test/widget/epub_bar_test.dart`, `test/widget/epub_controls_test.dart`,
+`test/widget/read_text_tap_test.dart`, `test/widget/epub_pane_test.dart`.
 
 ## Later, maybe
 

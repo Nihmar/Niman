@@ -244,7 +244,9 @@ void main() {
       await launch(tester, book.path);
       await read(tester);
 
-      await tester.tap(find.byKey(const Key('epub-convert-button')));
+      await tester.tap(find.byKey(const Key('epub-more-button')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('epub-book-convert')));
       await settle(tester);
       expect(reading, findsNothing);
       expect(dialog, findsOne);
@@ -273,13 +275,17 @@ void main() {
       await read(tester);
       expect(reading, findsOne);
       expect(needsLibrary, findsNothing);
+      await tester.tap(find.byKey(const Key('epub-more-button')));
+      await settle(tester);
       expect(
         tester
-            .widget<IconButton>(find.byKey(const Key('epub-convert-button')))
-            .onPressed,
-        isNull,
+            .widget<ListTile>(find.byKey(const Key('epub-book-convert')))
+            .enabled,
+        isFalse,
         reason: 'no library to convert into',
       );
+      await tester.tapAt(const Offset(10, 10));
+      await settle(tester);
       expect(addToLibrary, findsNothing, reason: 'none to add it to');
       await tester.tap(
         find.descendant(of: reading, matching: find.byType(BackButton)),
@@ -304,13 +310,17 @@ void main() {
       await read(tester);
       expect(reading, findsOne);
       expect(dialog, findsNothing);
+      await tester.tap(find.byKey(const Key('epub-more-button')));
+      await settle(tester);
       expect(
         tester
-            .widget<IconButton>(find.byKey(const Key('epub-convert-button')))
-            .onPressed,
-        isNotNull,
+            .widget<ListTile>(find.byKey(const Key('epub-book-convert')))
+            .enabled,
+        isTrue,
         reason: 'a library to convert into',
       );
+      await tester.tapAt(const Offset(10, 10));
+      await settle(tester);
     });
 
     testWidgets('a book another app opened Niman with, and no library: read '
@@ -346,7 +356,9 @@ void main() {
       requests.openBook((path: copy.path, name: 'Dune.epub', consume: true));
       await settle(tester);
       await read(tester);
-      await tester.tap(find.byKey(const Key('epub-convert-button')));
+      await tester.tap(find.byKey(const Key('epub-more-button')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('epub-book-convert')));
       await settle(tester);
       expect(dialog, findsOne);
       expect(copy.existsSync(), isTrue, reason: 'the dialog reads it');
