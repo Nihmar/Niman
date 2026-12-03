@@ -8,6 +8,25 @@ import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
+/// Hands the file at [path] to the application the system opens it with,
+/// through [launcher], and says so in a snackbar when it cannot.
+Future<void> openOutside(
+  BuildContext context, {
+  required String path,
+  required OsLauncher launcher,
+}) async {
+  final outcome = await runTreeContextAction(
+    path,
+    TreeContextAction.openInDefaultApp,
+    launcher: launcher,
+  );
+  if (!context.mounted || outcome == TreeContextOutcome.opened) return;
+  final text = outcome == TreeContextOutcome.missing
+      ? AppStrings.attachmentMissing
+      : AppStrings.attachmentOpenFailed;
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+}
+
 /// The row under an attachment: its name, the attachment's own [actions],
 /// and where the platform has one, the way to the system's own application
 /// for it.
@@ -21,7 +40,6 @@ final class AttachmentBar extends StatelessWidget {
     required this.path,
     required this.launcher,
     this.actions = const <Widget>[],
-    this.beside,
     super.key,
   });
 
@@ -31,26 +49,8 @@ final class AttachmentBar extends StatelessWidget {
   /// The OS seam behind the button to the system's application.
   final OsLauncher launcher;
 
-  /// What this kind of attachment adds to the row: a book's contents.
+  /// What this kind of attachment adds to the row: a PDF's contents.
   final List<Widget> actions;
-
-  /// What sits beside the name, taking its room before the [actions]: a
-  /// book's progress line on a wide pane. It gets up to two thirds of the
-  /// room the actions leave, and shrinks to what it gets.
-  final Widget? beside;
-
-  Future<void> _openOutside(BuildContext context) async {
-    final outcome = await runTreeContextAction(
-      path,
-      TreeContextAction.openInDefaultApp,
-      launcher: launcher,
-    );
-    if (!context.mounted || outcome == TreeContextOutcome.opened) return;
-    final text = outcome == TreeContextOutcome.missing
-        ? AppStrings.attachmentMissing
-        : AppStrings.attachmentOpenFailed;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -71,10 +71,6 @@ final class AttachmentBar extends StatelessWidget {
                 ),
               ),
             ),
-            if (beside case final beside?)
-              // Before the name in its claim on the room, and shrunk to
-              // it rather than pushing the actions off the row.
-              Flexible(flex: 2, child: beside),
             ...actions,
             if (supportsOpenInDefaultApp)
               IconButton(
@@ -82,7 +78,9 @@ final class AttachmentBar extends StatelessWidget {
                 tooltip: AppStrings.openInDefaultApp,
                 icon: const Icon(Icons.open_in_new),
                 visualDensity: VisualDensity.compact,
-                onPressed: () => unawaited(_openOutside(context)),
+                onPressed: () => unawaited(
+                  openOutside(context, path: path, launcher: launcher),
+                ),
               ),
           ],
         ),

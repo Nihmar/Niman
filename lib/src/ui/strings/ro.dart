@@ -448,6 +448,8 @@ final class RomanianStrings extends Strings {
   String get epubProgressShowTime => 'Arată timpul rămas';
   @override
   String get epubProgressShowChapter => 'Arată progresul în capitol';
+  @override
+  String get epubMoreTooltip => 'Mai multe pentru această carte';
 
   // Books: read aloud (#1276).
   @override

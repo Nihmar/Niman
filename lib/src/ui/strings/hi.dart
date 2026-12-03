@@ -430,6 +430,8 @@ final class HindiStrings extends Strings {
   String get epubProgressShowTime => 'बचा हुआ समय दिखाएँ';
   @override
   String get epubProgressShowChapter => 'अध्याय में प्रगति दिखाएँ';
+  @override
+  String get epubMoreTooltip => 'इस पुस्तक के लिए और';
 
   // Books: read aloud (#1276).
   @override

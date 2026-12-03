@@ -442,6 +442,8 @@ final class SerbianStrings extends Strings {
   String get epubProgressShowTime => 'Прикажи преостало време';
   @override
   String get epubProgressShowChapter => 'Прикажи напредак у поглављу';
+  @override
+  String get epubMoreTooltip => 'Више за ову књигу';
 
   // Books: read aloud (#1276).
   @override

@@ -3,9 +3,10 @@
 ///
 /// One button, labelled with what it shows and, as its hint, what a tap
 /// shows next, so TalkBack and a keyboard reach it as any other. On a
-/// phone it is a line over the book's row, as wide as the pane; on a
-/// tablet and a desktop it sits in the row, beside the book's name, and a
-/// pointer resting on it shows the three measures at once.
+/// phone it fills the room the book's row leaves between its buttons, its
+/// label over a thin track; on a tablet and a desktop it sits in the row,
+/// beside the book's name, and a pointer resting on it shows the three
+/// measures at once.
 library;
 
 import 'package:flutter/foundation.dart';
@@ -54,6 +55,17 @@ Future<void> keepEpubProgressView(
 void showEpubProgressView(EpubProgressView view) =>
     EpubLooks.preview(EpubLooks.look.copyWith(progress: view));
 
+/// How the progress line is laid out.
+enum EpubProgressShape {
+  /// Two lines, the label over the track, as high as the row it sits in: a
+  /// phone's.
+  compact,
+
+  /// One line, the label, the track and the three dots, as a tablet's and
+  /// a desktop's row has room for.
+  inline,
+}
+
 /// The progress line of a book.
 final class EpubProgressLine extends StatelessWidget {
   /// The line over [progress], following [here].
@@ -62,7 +74,7 @@ final class EpubProgressLine extends StatelessWidget {
     required this.here,
     required this.view,
     this.onView,
-    this.inline = false,
+    this.shape = EpubProgressShape.inline,
     super.key,
   });
 
@@ -78,12 +90,11 @@ final class EpubProgressLine extends StatelessWidget {
   /// Moves to another view; null leaves the line as it is.
   final ValueChanged<EpubProgressView>? onView;
 
-  /// Whether the line sits in the book's row, as on a tablet and a desktop,
-  /// rather than over it, as on a phone.
-  final bool inline;
+  /// How the line is laid out.
+  final EpubProgressShape shape;
 
-  /// The height of the line over the row, a thumb's.
-  static const double height = 44;
+  /// The height of the compact line, a thumb's.
+  static const double height = kMinInteractiveDimension;
 
   /// The width of the track in the row.
   static const double trackWidth = 96;
@@ -92,7 +103,7 @@ final class EpubProgressLine extends StatelessWidget {
   static String label(EpubProgressHere here, EpubProgressView view) {
     final at = here.at;
     return switch (view) {
-      EpubProgressView.chapter => '${here.title} · ${_percent(at.inChapter)}%',
+      EpubProgressView.chapter => '${here.title}${_chapterPercent(at)}',
       EpubProgressView.book => AppStrings.epubProgressBook(
         _percent(at.inBook),
         at.chapter,
@@ -104,6 +115,11 @@ final class EpubProgressLine extends StatelessWidget {
       ),
     };
   }
+
+  /// How far into the chapter, after its title: what the line never
+  /// shortens.
+  static String _chapterPercent(EpubProgressAt at) =>
+      ' · ${_percent(at.inChapter)}%';
 
   /// A fraction as a whole percentage, 100 only at the very end.
   static int _percent(double fraction) =>
@@ -141,9 +157,10 @@ final class EpubProgressLine extends StatelessWidget {
           key: const Key('epub-progress'),
           borderRadius: BorderRadius.circular(8),
           onTap: onView == null ? null : () => onView(view.next),
-          child: inline
-              ? _inline(context, text, fill, ticks)
-              : _over(context, text, fill, ticks),
+          child: switch (shape) {
+            EpubProgressShape.compact => _compact(context, here, fill, ticks),
+            EpubProgressShape.inline => _inline(context, here, fill, ticks),
+          },
         ),
       );
       return Tooltip(
@@ -155,21 +172,21 @@ final class EpubProgressLine extends StatelessWidget {
     },
   );
 
-  Widget _over(
+  Widget _compact(
     BuildContext context,
-    String text,
+    EpubProgressHere here,
     double fill,
     List<double> ticks,
   ) => SizedBox(
     height: height,
     child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Row(
             children: [
-              Expanded(child: _text(context, text)),
+              Expanded(child: _text(context, here)),
               const SizedBox(width: 8),
               _dots(context),
             ],
@@ -183,7 +200,7 @@ final class EpubProgressLine extends StatelessWidget {
 
   Widget _inline(
     BuildContext context,
-    String text,
+    EpubProgressHere here,
     double fill,
     List<double> ticks,
   ) => Padding(
@@ -191,7 +208,7 @@ final class EpubProgressLine extends StatelessWidget {
     child: Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Flexible(child: _text(context, text)),
+        Flexible(child: _text(context, here)),
         const SizedBox(width: 10),
         SizedBox(width: trackWidth, child: _track(context, fill, ticks)),
         const SizedBox(width: 8),
@@ -200,15 +217,39 @@ final class EpubProgressLine extends StatelessWidget {
     ),
   );
 
-  Widget _text(BuildContext context, String text) {
+  /// What [view] says at [here], on one line. In the chapter's view the
+  /// title gives way to the room and the percentage does not: two texts.
+  Widget _text(BuildContext context, EpubProgressHere here) {
     final theme = Theme.of(context);
-    return Text(
-      text,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-      style: theme.textTheme.labelMedium?.copyWith(
-        color: theme.colorScheme.onSurface,
-      ),
+    final style = theme.textTheme.labelMedium?.copyWith(
+      color: theme.colorScheme.onSurface,
+    );
+    if (view != EpubProgressView.chapter) {
+      return Text(
+        label(here, view),
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: style,
+      );
+    }
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(
+          child: Text(
+            here.title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: style,
+          ),
+        ),
+        Text(
+          _chapterPercent(here.at),
+          maxLines: 1,
+          softWrap: false,
+          style: style,
+        ),
+      ],
     );
   }
 

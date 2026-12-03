@@ -451,6 +451,8 @@ final class GreekStrings extends Strings {
   String get epubProgressShowTime => 'Εμφάνιση χρόνου που απομένει';
   @override
   String get epubProgressShowChapter => 'Εμφάνιση προόδου στο κεφάλαιο';
+  @override
+  String get epubMoreTooltip => 'Περισσότερα για αυτό το βιβλίο';
 
   // Books: read aloud (#1276).
   @override

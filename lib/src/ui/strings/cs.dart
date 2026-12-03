@@ -439,6 +439,8 @@ final class CzechStrings extends Strings {
   String get epubProgressShowTime => 'Zobrazit zbývající čas';
   @override
   String get epubProgressShowChapter => 'Zobrazit postup v kapitole';
+  @override
+  String get epubMoreTooltip => 'Další akce pro tuto knihu';
 
   // Books: read aloud (#1276).
   @override

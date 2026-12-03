@@ -441,6 +441,8 @@ final class DanishStrings extends Strings {
   String get epubProgressShowTime => 'Vis resterende tid';
   @override
   String get epubProgressShowChapter => 'Vis fremskridt i kapitlet';
+  @override
+  String get epubMoreTooltip => 'Mere til denne bog';
 
   // Books: read aloud (#1276).
   @override

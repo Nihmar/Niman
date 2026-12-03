@@ -446,6 +446,8 @@ final class CatalanStrings extends Strings {
   String get epubProgressShowTime => 'Mostra el temps que queda';
   @override
   String get epubProgressShowChapter => 'Mostra el progrés al capítol';
+  @override
+  String get epubMoreTooltip => 'Més per a aquest llibre';
 
   // Books: read aloud (#1276).
   @override

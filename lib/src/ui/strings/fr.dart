@@ -452,6 +452,8 @@ final class FrenchStrings extends Strings {
   @override
   String get epubProgressShowChapter =>
       'Afficher la progression dans le chapitre';
+  @override
+  String get epubMoreTooltip => 'Plus pour ce livre';
 
   // Books: read aloud (#1276).
   @override

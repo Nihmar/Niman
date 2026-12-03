@@ -447,6 +447,8 @@ final class GermanStrings extends Strings {
   String get epubProgressShowTime => 'Verbleibende Zeit zeigen';
   @override
   String get epubProgressShowChapter => 'Fortschritt im Kapitel zeigen';
+  @override
+  String get epubMoreTooltip => 'Mehr zu diesem Buch';
 
   // Books: read aloud (#1276).
   @override

@@ -440,6 +440,8 @@ final class BasqueStrings extends Strings {
   String get epubProgressShowTime => 'Erakutsi geratzen den denbora';
   @override
   String get epubProgressShowChapter => 'Erakutsi kapituluko aurrerapena';
+  @override
+  String get epubMoreTooltip => 'Liburu honetarako gehiago';
 
   // Books: read aloud (#1276).
   @override

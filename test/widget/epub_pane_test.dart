@@ -276,21 +276,29 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('the convert button waits for the book, then converts it', (
+  testWidgets('the convert entry waits for the book, then converts it', (
     tester,
   ) async {
     final path = twoChapters();
     var converted = 0;
-    // Before the book is read, the button is there and does nothing.
+    // Before the book is read, the entry is there and does nothing.
     await tester.pumpWidget(pane(path, onConvert: () => converted++));
+    await tester.tap(find.byKey(const Key('epub-more-button')));
+    // The book's spinner never settles: the sheet's own time is pumped.
+    await tester.pump(const Duration(seconds: 1));
     expect(
       tester
-          .widget<IconButton>(find.byKey(const Key('epub-convert-button')))
-          .onPressed,
-      isNull,
+          .widget<ListTile>(find.byKey(const Key('epub-book-convert')))
+          .enabled,
+      isFalse,
     );
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pump(const Duration(seconds: 1));
     await pump(tester, path, onConvert: () => converted++);
-    await tester.tap(find.byKey(const Key('epub-convert-button')));
+    await tester.tap(find.byKey(const Key('epub-more-button')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('epub-book-convert')));
+    await tester.pumpAndSettle();
     expect(converted, 1);
     await tester.pumpWidget(const SizedBox());
   });

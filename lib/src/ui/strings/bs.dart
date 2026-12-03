@@ -444,6 +444,8 @@ final class BosnianStrings extends Strings {
   String get epubProgressShowTime => 'Prikaži preostalo vrijeme';
   @override
   String get epubProgressShowChapter => 'Prikaži napredak u poglavlju';
+  @override
+  String get epubMoreTooltip => 'Više za ovu knjigu';
 
   // Books: read aloud (#1276).
   @override

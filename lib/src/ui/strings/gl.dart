@@ -445,6 +445,8 @@ final class GalicianStrings extends Strings {
   String get epubProgressShowTime => 'Amosar o tempo restante';
   @override
   String get epubProgressShowChapter => 'Amosar o progreso no capítulo';
+  @override
+  String get epubMoreTooltip => 'Máis para este libro';
 
   // Books: read aloud (#1276).
   @override

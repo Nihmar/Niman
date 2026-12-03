@@ -278,12 +278,16 @@ void main() {
     testWidgets('is offered only when the opener gives a way', (tester) async {
       await pumpHome(tester);
       await open(tester, book('a.epub', 'Words.'));
+      await tester.tap(find.byKey(const Key('epub-more-button')));
+      await tester.pumpAndSettle();
       expect(
         tester
-            .widget<IconButton>(find.byKey(const Key('epub-convert-button')))
-            .onPressed,
-        isNull,
+            .widget<ListTile>(find.byKey(const Key('epub-book-convert')))
+            .enabled,
+        isFalse,
       );
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
       await back(tester);
     });
 
@@ -294,7 +298,9 @@ void main() {
       final copy = book('copy.epub', 'Shared.');
       final asked = <String>[];
       await open(tester, copy, consume: true, onConvert: asked.add);
-      await tester.tap(find.byKey(const Key('epub-convert-button')));
+      await tester.tap(find.byKey(const Key('epub-more-button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('epub-book-convert')));
       await tester.pumpAndSettle();
       expect(find.text('home'), findsOneWidget);
       expect(asked, [copy]);

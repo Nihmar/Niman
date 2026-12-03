@@ -436,6 +436,8 @@ final class LatvianStrings extends Strings {
   String get epubProgressShowTime => 'Rādīt atlikušo laiku';
   @override
   String get epubProgressShowChapter => 'Rādīt progresu nodaļā';
+  @override
+  String get epubMoreTooltip => 'Vairāk šai grāmatai';
 
   // Books: read aloud (#1276).
   @override
