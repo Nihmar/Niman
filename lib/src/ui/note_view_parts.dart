@@ -31,6 +31,7 @@ import 'package:niman/src/ui/dead_link_watcher.dart';
 import 'package:niman/src/ui/link_preview/note_link_preview.dart';
 import 'package:niman/src/ui/note_clipboard.dart';
 import 'package:niman/src/ui/note_dead_links.dart';
+import 'package:niman/src/ui/note_diagram_insert.dart';
 import 'package:niman/src/ui/note_disk.dart';
 import 'package:niman/src/ui/note_edit_commands.dart';
 import 'package:niman/src/ui/note_find_keys.dart';
@@ -289,6 +290,15 @@ final class NoteViewParts {
     sourceView: () => sourceViewKey.currentState,
   );
 
+  /// The Diagram command: the toolbar's, the menu's and the palette's.
+  late final NoteDiagramInsert diagramInsert = NoteDiagramInsert(
+    surface: () => session.surface,
+    canInsert: () => canInsert,
+    context: context,
+    mounted: mounted,
+    focus: refocus,
+  );
+
   /// The spelling review: the dock's pane and the phone's sheet.
   late final NoteSpelling spelling = NoteSpelling(
     surface: () => session.surface,
@@ -347,6 +357,7 @@ final class NoteViewParts {
       refreshPreview();
     },
     mindMap: mindMap,
+    diagram: diagramInsert,
     lookUpAction: lookUp.menuAction,
     pastesPlain: clipboard.convertsHtml,
   );

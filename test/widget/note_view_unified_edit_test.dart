@@ -7,6 +7,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/editor/diagram_kind.dart';
+import 'package:niman/src/editor/diagram_starters.dart';
 import 'package:niman/src/editor/toolbar.dart';
 import 'package:niman/src/markdown/edit/cursor_keys.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
@@ -454,6 +456,36 @@ void main() {
       const table = '|    |    |\n| --- | --- |\n|    |    |';
       expect(surface.widget.buffer.text, 'una riga\n\n$table\n');
       expect(surface.selection.extent, 'una riga\n\n'.length + 2);
+      expect(surface.undo(), isTrue);
+      expect(surface.widget.buffer.text, 'una riga\n');
+    });
+  }
+
+  for (final live in <bool>[false, true]) {
+    testWidgets('the diagram button asks the kind and writes its starter, '
+        'one undo step (${live ? 'live' : 'source'})', (tester) async {
+      // #1415: the picker's choice lands at the caret on lines of its own,
+      // the starter's first label selected.
+      final writes = <String>[];
+      await _pump(
+        tester,
+        _view(
+          readNote: (_) async => 'una riga\n',
+          writes: writes,
+          showWysiwyg: live,
+        ),
+      );
+      final surface = _surface(tester)..placeCaret(8);
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('toolbar-diagram')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('diagram-kind-flowchart')));
+      await tester.pumpAndSettle();
+      final fence = '```mermaid\n${DiagramKind.flowchart.starter}\n```';
+      expect(surface.widget.buffer.text, 'una riga\n\n$fence\n');
+      const start = 'una riga\n\n```mermaid\nflowchart TD\n  A['.length;
+      expect(surface.selection.start, start);
+      expect(surface.selection.end, start + 'Start'.length);
       expect(surface.undo(), isTrue);
       expect(surface.widget.buffer.text, 'una riga\n');
     });

@@ -1009,8 +1009,8 @@ Obsidian's is:
 - **Format ›** — bold, italic, strikethrough, highlight, underline, superscript,
   subscript, code — **Paragraph ›** — headings 1 to 6, **Body** (the
   heading taken off), bulleted, numbered and checkbox lists, quote — and
-  **Insert ›** — footnote, table, Eisenhower matrix, columns, horizontal
-  rule, code block, math block, image;
+  **Insert ›** — footnote, table, Eisenhower matrix, columns, diagram,
+  horizontal rule, code block, math block, image;
 - the clipboard last: Cut, Copy, Paste, Select all. What cannot run now
   (Cut with nothing selected) stays in its place, greyed out, so nothing
   moves under the pointer.
@@ -1355,9 +1355,20 @@ it, and outside Niman the block stays standard Mermaid.
 The engine is Niman's own, written in Dart and drawn on every platform;
 there is no browser and no script inside the app.
 
-**Insert diagram (Mermaid)**, in the command palette, drops a small
-`mermaid` fence at the caret: a flowchart with one edge, `Start` to `End`,
-to edit from there.
+**Diagram** asks which kind to make and drops a small `mermaid` fence of
+it at the caret, on lines of its own, with its first label selected so
+typing replaces it. It is the **Diagram** toolbar button, **Insert ›
+Diagram** in the editor's menu (the Insert sheet on a phone) and **Insert
+diagram…** in the command palette, in the source editor and in live mode
+alike.
+
+The picker lists the common kinds first, each with a line on what it is
+for — flowchart, sequence, pie, Gantt, mind map, timeline, class and
+state — and **All 22 kinds** shows every one the section above lists. It
+is a sheet from the bottom on a phone and a dialog on the desktop. Each
+kind starts from a few lines that show its shape (a flowchart with a
+choice, a sequence with a reply), small enough to rewrite; a test holds
+every one of them to parse and be drawn. The insert is one undo step.
 
 ### Mind map
 

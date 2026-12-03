@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/editor/outline_steps.dart';
 import 'package:niman/src/markdown/edit/line_command.dart';
@@ -72,6 +74,9 @@ mixin NoteEditorHandle implements NoteViewHandle {
 
   @override
   void insertColumns() => editorParts.commands.insertColumnsAtCaret();
+
+  @override
+  void insertDiagram() => unawaited(editorParts.diagramInsert.open());
 
   @override
   void insertEisenhower() =>

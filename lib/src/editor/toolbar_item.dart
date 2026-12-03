@@ -46,6 +46,9 @@ enum ToolbarItem {
   /// Two columns at the caret, on lines of their own (#729).
   columns('columns', 'toolbar-columns', Icons.view_column_outlined),
 
+  /// The diagram picker: a starter fence at the caret (#1415).
+  diagram('diagram', 'toolbar-diagram', Icons.schema_outlined),
+
   /// The heading-level dialog.
   heading('heading', 'toolbar-heading', Icons.title),
 
@@ -106,6 +109,7 @@ enum ToolbarItem {
     ToolbarItem.image => AppStrings.toolbarImage,
     ToolbarItem.table => AppStrings.toolbarTable,
     ToolbarItem.columns => AppStrings.toolbarColumns,
+    ToolbarItem.diagram => AppStrings.toolbarDiagram,
     ToolbarItem.heading => AppStrings.toolbarHeading,
     ToolbarItem.list => AppStrings.toolbarList,
     ToolbarItem.orderedList => AppStrings.toolbarOrderedList,
@@ -138,6 +142,7 @@ enum ToolbarItem {
     ToolbarItem.image ||
     ToolbarItem.table ||
     ToolbarItem.columns ||
+    ToolbarItem.diagram ||
     ToolbarItem.tools => ToolbarGroup.insert,
   };
 

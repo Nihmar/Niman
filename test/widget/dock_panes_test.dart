@@ -86,6 +86,9 @@ final class _Note implements NoteViewHandle {
   void insertColumns() {}
 
   @override
+  void insertDiagram() {}
+
+  @override
   void insertEisenhower() {}
 
   @override

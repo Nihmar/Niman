@@ -9,6 +9,7 @@ import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/editor/toolbar_layout.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
+import 'package:niman/src/ui/note_diagram_insert.dart';
 import 'package:niman/src/ui/note_edit_commands.dart';
 import 'package:niman/src/ui/note_mind_map.dart';
 import 'package:niman/src/ui/note_task_items.dart';
@@ -51,6 +52,13 @@ NoteEditCommands _commands(
     context: context,
     focus: () {},
     sourceView: () => null,
+  ),
+  diagram: NoteDiagramInsert(
+    surface: () => surface,
+    canInsert: () => true,
+    context: context,
+    mounted: () => true,
+    focus: () {},
   ),
 );
 

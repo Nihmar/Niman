@@ -133,6 +133,10 @@ abstract interface class NoteViewHandle {
   /// the first column's text selected (#729).
   void insertColumns();
 
+  /// Opens the Diagram picker and drops the kind chosen at the caret, one
+  /// undo step, its first label selected (#1415).
+  void insertDiagram();
+
   /// Puts an Eisenhower matrix at the caret, on lines of its own, one undo
   /// step, the caret in its first quadrant (#1139).
   void insertEisenhower();

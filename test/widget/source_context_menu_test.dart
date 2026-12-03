@@ -6,6 +6,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/editor/diagram_kind.dart';
+import 'package:niman/src/editor/diagram_starters.dart';
 import 'package:niman/src/editor/editor_context_menu.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
@@ -579,6 +581,24 @@ void main() {
         '::: column\nRight column\n:::\n::::',
       );
       expect(state.selectedText, 'Left column');
+    }, variant: _desktop);
+
+    both('Insert › Diagram asks the kind and writes its starter (#1415)', (
+      tester,
+      mode,
+    ) async {
+      final state = await open(tester, mode, 'riga', caret: 4);
+      await tester.tap(find.byKey(const Key('menu-insert')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('menu-diagram')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('diagram-kind-pie')));
+      await tester.pumpAndSettle();
+      expect(
+        state.widget.buffer.text,
+        'riga\n\n```mermaid\n${DiagramKind.pie.starter}\n```',
+      );
+      expect(state.selectedText, 'Pets');
     }, variant: _desktop);
 
     both('Insert › Eisenhower matrix writes the grid (#1139)', (
