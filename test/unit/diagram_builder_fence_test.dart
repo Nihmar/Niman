@@ -58,7 +58,9 @@ void main() {
 
   group('mermaidFenceAround', () {
     final note = _note(
-      '```python\nx\n```\n\n```mermaid\npie\n  "A" : 1\n```\n\ntail\n```\nz\n```',
+      '```python\nx\n```\n\n'
+      '```mermaid\npie\n  "A" : 1\n```\n\n'
+      'tail\n```\nz\n```',
     );
     int? around(int line) => mermaidFenceAround(note.at, note.count, line);
 
