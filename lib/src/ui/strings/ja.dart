@@ -3235,7 +3235,154 @@ final class JapaneseStrings extends Strings {
   @override
   String get fullScreen => '全画面';
   @override
-  String get commandInsertDiagram => '図を挿入（Mermaid）';
+  String get commandInsertDiagram => '図を挿入…';
+
+  @override
+  String get toolbarDiagram => '図';
+
+  @override
+  String diagramAllKinds(int count) => '全$count種類';
+
+  @override
+  String get diagramCommonKinds => 'よく使う種類';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind、ビルダーを開く';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind、ひな形を挿入';
+
+  @override
+  String get diagramKindFlowchart => 'フローチャート';
+
+  @override
+  String get diagramHintFlowchart => '手順と分岐';
+
+  @override
+  String get diagramKindSequence => 'シーケンス図';
+
+  @override
+  String get diagramHintSequence => 'やり取りを順に';
+
+  @override
+  String get diagramKindPie => '円グラフ';
+
+  @override
+  String get diagramHintPie => '全体に占める割合';
+
+  @override
+  String get diagramKindGantt => 'ガントチャート';
+
+  @override
+  String get diagramHintGantt => '日付ごとのタスク';
+
+  @override
+  String get diagramKindMindMap => 'マインドマップ';
+
+  @override
+  String get diagramHintMindMap => '中心から広がる考え';
+
+  @override
+  String get diagramKindTimeline => 'タイムライン';
+
+  @override
+  String get diagramHintTimeline => '出来事を順に';
+
+  @override
+  String get diagramKindClass => 'クラス図';
+
+  @override
+  String get diagramHintClass => '型と関係';
+
+  @override
+  String get diagramKindState => '状態遷移図';
+
+  @override
+  String get diagramHintState => '状態と遷移';
+
+  @override
+  String get diagramKindEr => 'ER図';
+
+  @override
+  String get diagramHintEr => 'エンティティと関係';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => '人とシステム';
+
+  @override
+  String get diagramKindRequirement => '要件図';
+
+  @override
+  String get diagramHintRequirement => '要件とその充足';
+
+  @override
+  String get diagramKindJourney => 'ユーザージャーニー';
+
+  @override
+  String get diagramHintJourney => '作業の流れと満足度';
+
+  @override
+  String get diagramKindGitGraph => 'Gitグラフ';
+
+  @override
+  String get diagramHintGitGraph => 'ブランチとコミット';
+
+  @override
+  String get diagramKindKanban => 'かんばん';
+
+  @override
+  String get diagramHintKanban => '列に並ぶカード';
+
+  @override
+  String get diagramKindQuadrant => '象限図';
+
+  @override
+  String get diagramHintQuadrant => '2軸上の点';
+
+  @override
+  String get diagramKindXyChart => 'XYチャート';
+
+  @override
+  String get diagramHintXyChart => '棒と折れ線';
+
+  @override
+  String get diagramKindSankey => 'サンキー図';
+
+  @override
+  String get diagramHintSankey => 'ノード間の流れ';
+
+  @override
+  String get diagramKindBlock => 'ブロック図';
+
+  @override
+  String get diagramHintBlock => 'グリッド上のブロック';
+
+  @override
+  String get diagramKindPacket => 'パケット図';
+
+  @override
+  String get diagramHintPacket => 'ビット単位のフィールド';
+
+  @override
+  String get diagramKindRadar => 'レーダーチャート';
+
+  @override
+  String get diagramHintRadar => '軸上の曲線';
+
+  @override
+  String get diagramKindTreemap => 'ツリーマップ';
+
+  @override
+  String get diagramHintTreemap => '木構造を面積で';
+
+  @override
+  String get diagramKindArchitecture => 'アーキテクチャ図';
+
+  @override
+  String get diagramHintArchitecture => 'サービスとつながり';
 
   @override
   String get commandExpandSelection => '選択範囲を拡大';
@@ -4678,4 +4825,295 @@ final class JapaneseStrings extends Strings {
 
   @override
   String get shortcutReaderSection => '書籍とPDFの閲覧';
+
+  @override
+  String get diagramBuilderTitleFlowchart => '新しいフローチャート';
+  @override
+  String get diagramBuilderTitleSequence => '新しいシーケンス図';
+  @override
+  String get diagramBuilderTitlePie => '新しい円グラフ';
+  @override
+  String get diagramBuilderClose => '閉じる';
+  @override
+  String get diagramBuilderInsert => '挿入';
+  @override
+  String get diagramBuilderDiscardTitle => 'この図を破棄しますか？';
+  @override
+  String get diagramBuilderDiscardBody => 'ここで作成した内容はまだノートに入っていません。';
+  @override
+  String get diagramBuilderDiscard => '破棄';
+  @override
+  String get diagramBuilderKeepEditing => '編集を続ける';
+  @override
+  String get diagramBuilderPreviewCaption => 'Nimanによる描画（ノートでの表示イメージ）';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaidテキスト';
+  @override
+  String get diagramBuilderFit => '表示に合わせる';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'フローチャート。ステップ：$steps。矢印：$arrows。';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'シーケンス図。参加者：$participants。メッセージとメモ：$items。';
+  @override
+  String diagramBuilderSummaryPie(int slices) => '円グラフ。項目：$slices。';
+  @override
+  String get diagramBuilderEmptyFlowchart => 'ステップを追加するとフローチャートが表示されます。';
+  @override
+  String get diagramBuilderEmptySequence => '参加者を追加すると図が表示されます。';
+  @override
+  String get diagramBuilderEmptyPie => '0より大きい値の項目を追加すると円グラフが表示されます。';
+  @override
+  String get diagramBuilderCannotDraw => 'まだ描画できません。';
+  @override
+  String get diagramBuilderMore => 'その他の操作';
+  @override
+  String get diagramBuilderDragHandle => 'ドラッグして並べ替え';
+  @override
+  String get diagramBuilderLabel => 'ラベル';
+  @override
+  String get diagramBuilderText => 'テキスト';
+  @override
+  String get diagramBuilderFrom => '開始';
+  @override
+  String get diagramBuilderTo => '終了';
+  @override
+  String get diagramBuilderTitle => 'タイトル';
+  @override
+  String get diagramBuilderShowValues => '値を表示';
+  @override
+  String get diagramBuilderSlices => '項目';
+  @override
+  String diagramBuilderTotal(String total) => '合計 $total';
+  @override
+  String get diagramBuilderAddSlice => '項目';
+  @override
+  String get diagramBuilderValue => '値';
+  @override
+  String get diagramBuilderValueDown => '値を減らす';
+  @override
+  String get diagramBuilderValueUp => '値を増やす';
+  @override
+  String get diagramBuilderValueInvalid => '0より大きい数値を入力してください';
+  @override
+  String get diagramBuilderDirection => '方向';
+  @override
+  String get diagramBuilderDirectionDown => '下';
+  @override
+  String get diagramBuilderDirectionRight => '右';
+  @override
+  String get diagramBuilderDirectionUp => '上';
+  @override
+  String get diagramBuilderDirectionLeft => '左';
+  @override
+  String diagramBuilderStepsTab(int count) => 'ステップ $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => '矢印 $count';
+  @override
+  String get diagramBuilderAddStep => 'ステップ';
+  @override
+  String get diagramBuilderAddChoice => '分岐';
+  @override
+  String get diagramBuilderAddArrow => '矢印';
+  @override
+  String get diagramBuilderShape => '形';
+  @override
+  String get diagramBuilderShapeBox => '四角';
+  @override
+  String get diagramBuilderShapeRounded => '角丸四角';
+  @override
+  String get diagramBuilderShapePill => '丸薬型';
+  @override
+  String get diagramBuilderShapeChoice => '分岐';
+  @override
+  String get diagramBuilderShapeCircle => '円';
+  @override
+  String get diagramBuilderNoSteps => 'ステップがまだありません。下から追加してください。';
+  @override
+  String get diagramBuilderNoArrows => '矢印がまだありません。「矢印」で2つのステップをつなぎます。';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'このステップを削除しますか？';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'このステップにつながる矢印も削除されます：$arrows。';
+  @override
+  String get diagramBuilderEdit => '編集';
+  @override
+  String get diagramBuilderNewArrow => '新しい矢印';
+  @override
+  String get diagramBuilderEditArrow => '矢印を編集';
+  @override
+  String get diagramBuilderSwap => '開始と終了を入れ替え';
+  @override
+  String get diagramBuilderLine => '線';
+  @override
+  String get diagramBuilderLineSolid => '実線';
+  @override
+  String get diagramBuilderLineDotted => '点線';
+  @override
+  String get diagramBuilderLineThick => '太線';
+  @override
+  String get diagramBuilderLineHidden => '非表示';
+  @override
+  String get diagramBuilderEnds => '端';
+  @override
+  String get diagramBuilderEndsArrow => '矢印';
+  @override
+  String get diagramBuilderEndsBoth => '両方向';
+  @override
+  String get diagramBuilderEndsNone => 'なし';
+  @override
+  String get diagramBuilderEndsCircle => '円';
+  @override
+  String get diagramBuilderEndsCross => 'バツ';
+  @override
+  String get diagramBuilderArrowAdd => '矢印を追加';
+  @override
+  String get diagramBuilderArrowSave => '保存';
+  @override
+  String get diagramBuilderAddAfter => 'この後にステップを追加';
+  @override
+  String get diagramBuilderAddBeside => 'この横にステップを追加';
+  @override
+  String get diagramBuilderParticipants => '参加者';
+  @override
+  String get diagramBuilderParticipant => '参加者';
+  @override
+  String get diagramBuilderActor => 'アクター';
+  @override
+  String get diagramBuilderName => '名前';
+  @override
+  String get diagramBuilderMoveLeft => '左へ移動';
+  @override
+  String get diagramBuilderMoveRight => '右へ移動';
+  @override
+  String get diagramBuilderRemoveParticipantTitle => 'この参加者を削除しますか？';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'この参加者を指定しているメッセージとメモも削除されます：$count。';
+  @override
+  String get diagramBuilderRemove => '削除';
+  @override
+  String get diagramBuilderMessages => 'メッセージ（順番どおり）';
+  @override
+  String get diagramBuilderNoMessages => 'メッセージがまだありません。';
+  @override
+  String get diagramBuilderAddMessage => 'メッセージ';
+  @override
+  String get diagramBuilderAddNote => 'メモ';
+  @override
+  String get diagramBuilderReply => '返信';
+  @override
+  String get diagramBuilderMessageKind => '矢印のスタイル';
+  @override
+  String get diagramBuilderMsgRequest => 'リクエスト';
+  @override
+  String get diagramBuilderMsgLine => '線';
+  @override
+  String get diagramBuilderMsgDashedLine => '破線';
+  @override
+  String get diagramBuilderMsgCross => 'バツ';
+  @override
+  String get diagramBuilderMsgDashedCross => '破線のバツ';
+  @override
+  String get diagramBuilderMsgAsync => '非同期';
+  @override
+  String get diagramBuilderMsgDashedAsync => '破線の非同期';
+  @override
+  String get diagramBuilderNotePlacement => '位置';
+  @override
+  String get diagramBuilderNoteLeft => '左側';
+  @override
+  String get diagramBuilderNoteRight => '右側';
+  @override
+  String get diagramBuilderNoteOver => '上';
+  @override
+  String get diagramBuilderNoteAcross => '範囲の終点';
+  @override
+  String get diagramBuilderNoteAcrossNone => '1つだけ';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'フローチャートを編集';
+  @override
+  String get diagramBuilderEditTitleSequence => 'シーケンス図を編集';
+  @override
+  String get diagramBuilderEditTitlePie => '円グラフを編集';
+  @override
+  String get diagramBuilderSave => '保存';
+  @override
+  String get diagramEdit => '図を編集';
+  @override
+  String get diagramEditAsText => 'テキストとして編集';
+  @override
+  String get diagramRefusedTitle => 'この図はここでは編集できません';
+  @override
+  String diagramRefusedLine(int line, String reason) => '$line行目: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'この図は行数が多すぎて、ここでは快適に編集できません。テキストとして編集してください。';
+  @override
+  String get diagramRefusedNested =>
+      'この図は引用またはリストの中にあり、ビジュアルエディタでは扱えません。テキストとして編集してください。';
+  @override
+  String get diagramChangedTitle => '図が変更されました';
+  @override
+  String get diagramChangedBody =>
+      'ノート内の図は、開いたときのものではありません。その間に変更されています。保存するとその変更を上書きします。';
+  @override
+  String get diagramChangedAddBelow => '新しい図として下に追加';
+  @override
+  String get diagramIssueComment => 'コメント(%%で始まる行)があります。';
+  @override
+  String get diagramIssueDirective => '%%{ }%% ディレクティブがあります。';
+  @override
+  String get diagramIssueFrontMatter => 'フロントマターのブロック(---)があります。';
+  @override
+  String get diagramIssueStyling =>
+      'スタイル(style、classDef、class、linkStyle、:::)があります。';
+  @override
+  String get diagramIssueInteraction => 'ボックスをクリック可能にしています(click または link)。';
+  @override
+  String get diagramIssueSubgraph => 'subgraph または方向指定の行があります。';
+  @override
+  String get diagramIssueBlock => 'alt、loop、opt、par などのブロックがあります。';
+  @override
+  String get diagramIssueGroup => 'rect または box で参加者やメッセージをグループ化しています。';
+  @override
+  String get diagramIssueActivation =>
+      'アクティベーション(activate、deactivate、destroy、+、-)があります。';
+  @override
+  String get diagramIssueAutonumber => 'メッセージに番号を付けています(autonumber)。';
+  @override
+  String get diagramIssueMetadata =>
+      'ビジュアルエディタが保持しないタイトル、リンク、アクセシビリティ用テキストがあります。';
+  @override
+  String get diagramIssueShape => 'ビジュアルエディタにない形のステップがあります。';
+  @override
+  String get diagramIssueEdge => 'ビジュアルエディタにない書き方の矢印があります。';
+  @override
+  String get diagramIssueMultiTarget => '複数のステップが1本の矢印を共有しています(A & B --> C)。';
+  @override
+  String get diagramIssueStatements => '1行に複数の文があります(;で区切られています)。';
+  @override
+  String get diagramIssueRepeatedDefinition => '同じものが2回定義されています。';
+  @override
+  String get diagramIssueMessageArrow => 'ビジュアルエディタにない矢印をメッセージが使っています。';
+  @override
+  String get diagramIssueNotePlacement => 'ビジュアルエディタにない形でメモが参加者に付いています。';
+  @override
+  String get diagramIssueIdentifier => 'IDをそのまま保持できません(キーワードであるか、ダッシュを含んでいます)。';
+  @override
+  String get diagramIssueValue => '項目の値が0より大きくありません。';
+  @override
+  String get diagramIssueUnknownStatement => 'ビジュアルエディタが認識できない文です。';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid はこの行を読み取れません。';
+  @override
+  String get diagramIssueWrongKind => '円グラフ、フローチャート、シーケンス図のいずれでもありません。';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'ビジュアルエディタは、この図を描かれているとおりに書き戻せませんでした。';
+  @override
+  String get commandNeedDiagramAtCaret => '円グラフ、フローチャート、シーケンス図の中にカーソルが必要です';
 }

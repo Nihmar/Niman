@@ -54,6 +54,7 @@ final class ShellDetailPane extends StatelessWidget {
     this.onMemento,
     this.onLoaded,
     this.onEditedNoteClosed,
+    this.onShowEditor,
     this.header,
     this.shellFocus,
     this.onTabKind,
@@ -112,6 +113,10 @@ final class ShellDetailPane extends StatelessWidget {
   /// it, since the note closed is not always the tab's current one — a
   /// link followed in a tab closes the note it left.
   final void Function(String path)? onEditedNoteClosed;
+
+  /// Leaves the preview of the note at the library-relative path for its
+  /// editor ([NoteView.onShowEditor]).
+  final void Function(String path)? onShowEditor;
 
   /// How the library's settings say the note is edited (#1257).
   final NoteEditorOptions options;
@@ -277,6 +282,7 @@ final class ShellDetailPane extends StatelessWidget {
         ? null
         : (_, length) => onLoaded!(tab.path, length),
     onEditedNoteClosed: onEditedNoteClosed,
+    onShowEditor: onShowEditor == null ? null : () => onShowEditor!(tab.path),
     options: options,
     barActions: barActions,
     caretRequest: tab.path == caretPath ? caretRequest : 0,

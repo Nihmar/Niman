@@ -1,0 +1,107 @@
+/// An arrow of the flowchart the builder edits (#1415): which steps it
+/// joins and how it is drawn.
+library;
+
+import 'package:flutter/foundation.dart';
+
+/// How an arrow's line is drawn.
+enum ArrowLine {
+  /// A plain line.
+  solid,
+
+  /// A dotted line.
+  dotted,
+
+  /// A thick line.
+  thick,
+
+  /// A link that places its steps and draws nothing, `~~~`.
+  invisible,
+}
+
+/// What an arrow ends in.
+enum ArrowEnds {
+  /// An arrowhead at the target: `-->`.
+  arrow,
+
+  /// A line with no head: `---`.
+  none,
+
+  /// An arrowhead at each end: `<-->`.
+  both,
+
+  /// A circle at the target: `--o`.
+  circle,
+
+  /// A cross at the target: `--x`.
+  cross,
+}
+
+/// One arrow: from a step to a step, with an optional label.
+@immutable
+final class ArrowDraft {
+  /// Creates an arrow.
+  const new({
+    required this.from,
+    required this.to,
+    this.label,
+    this.line = ArrowLine.solid,
+    this.ends = ArrowEnds.arrow,
+  });
+
+  /// The id of the step it leaves.
+  final String from;
+
+  /// The id of the step it reaches.
+  final String to;
+
+  /// The text on the arrow; null or empty is none.
+  final String? label;
+
+  /// How the line is drawn.
+  final ArrowLine line;
+
+  /// What the line ends in; an invisible link has none.
+  final ArrowEnds ends;
+
+  /// This arrow with its label, line, ends or steps changed. [label] null
+  /// keeps the label; [clearLabel] drops it.
+  ArrowDraft copyWith({
+    String? from,
+    String? to,
+    String? label,
+    bool clearLabel = false,
+    ArrowLine? line,
+    ArrowEnds? ends,
+  }) => ArrowDraft(
+    from: from ?? this.from,
+    to: to ?? this.to,
+    label: clearLabel ? null : label ?? this.label,
+    line: line ?? this.line,
+    ends: ends ?? this.ends,
+  );
+
+  /// This arrow's label as Mermaid draws it: null when there is none.
+  String? get effectiveLabel =>
+      (label == null || label!.isEmpty) ? null : label;
+
+  /// This arrow's ends as Mermaid reads them: an invisible link has none.
+  ArrowEnds get effectiveEnds =>
+      line == ArrowLine.invisible ? ArrowEnds.none : ends;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ArrowDraft &&
+      other.from == from &&
+      other.to == to &&
+      other.effectiveLabel == effectiveLabel &&
+      other.line == line &&
+      other.effectiveEnds == effectiveEnds;
+
+  @override
+  int get hashCode =>
+      Object.hash(from, to, effectiveLabel, line, effectiveEnds);
+
+  @override
+  String toString() => 'ArrowDraft($from $line/$ends $to, $label)';
+}

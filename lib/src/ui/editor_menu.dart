@@ -14,10 +14,11 @@ typedef MenuCommand = MarkdownEdit Function(String text, TextSelection sel);
 
 /// The menu's structure for a caret whose formats are [active] and whose
 /// line is a heading of [headingLevel] (0 for none). [run] applies a
-/// command, its `context` lines either side given to it; the image and
-/// the footnote go through their own callbacks. [onPasteMarkdown], when
-/// there is one, opens the menu: Paste as Markdown (#531), which a phone
-/// shows right after the clipboard's Paste — as Paste as text with
+/// command, its `context` lines either side given to it; the image, the
+/// footnote and the diagram go through their own callbacks.
+/// [onPasteMarkdown], when there is one, opens the menu: Paste as Markdown
+/// (#531), which a phone shows right after the clipboard's Paste — as Paste
+/// as text with
 /// [pastesPlain], the library converting HTML on every paste (#1397).
 /// [onMoveToTasks], when there is
 /// one, offers Move to tasks (#1152) first, on the checkbox items [moves]
@@ -25,12 +26,16 @@ typedef MenuCommand = MarkdownEdit Function(String text, TextSelection sel);
 /// sub-items, and left out where there are none. [lookUp], when there is
 /// one, is Look up (#1385), which the menu draws with the spelling's
 /// entries (its [ContextMenuAction.word]).
+/// [onEditDiagram], when there is one, is Edit diagram (#1415), offered while
+/// the caret is in a diagram the builder can reopen.
 ContextMenuPart editorMenu({
   required Set<ToolbarItem> active,
   required int headingLevel,
   required void Function(MenuCommand command, {int context}) run,
   required VoidCallback onImage,
   required VoidCallback onFootnote,
+  required VoidCallback onDiagram,
+  VoidCallback? onEditDiagram,
   VoidCallback? onPasteMarkdown,
   bool pastesPlain = false,
   VoidCallback? onMoveToTasks,
@@ -85,6 +90,16 @@ ContextMenuPart editorMenu({
 
   return [
     if (lookUp != null) [lookUp],
+    if (onEditDiagram != null)
+      [
+        ContextMenuAction(
+          id: 'menu-edit-diagram',
+          label: AppStrings.diagramEdit,
+          icon: Icons.edit_outlined,
+          leads: true,
+          onPressed: onEditDiagram,
+        ),
+      ],
     if (onMoveToTasks != null && moves != MoveAvailability.none)
       [
         ContextMenuAction(
@@ -303,6 +318,12 @@ ContextMenuPart editorMenu({
                 right: AppStrings.columnsRight,
               ),
               context: 1,
+            ),
+            ContextMenuAction(
+              id: 'menu-diagram',
+              label: AppStrings.toolbarDiagram,
+              icon: ToolbarItem.diagram.icon,
+              onPressed: onDiagram,
             ),
             command(
               'rule',

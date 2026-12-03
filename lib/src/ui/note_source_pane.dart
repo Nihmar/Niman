@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/text_scale.dart';
 import 'package:niman/src/editor/plain_text.dart';
+import 'package:niman/src/markdown/render/diagram_edit_scope.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/todo_block_scope.dart';
 import 'package:niman/src/markdown/surface.dart';
@@ -116,7 +117,10 @@ final class NoteSourcePane extends StatelessWidget {
         },
       ),
     );
-    final note = TodoBlockScope(builder: parts.todoBlocks, child: live);
+    final note = DiagramEditScope(
+      onEdit: parts.diagramEdit.requestFromEditor,
+      child: TodoBlockScope(builder: parts.todoBlocks, child: live),
+    );
     // A row of the tree let go on the note writes a link to its file
     // where the pointer let it go (#704).
     final dropping = TreeLinkDrop(

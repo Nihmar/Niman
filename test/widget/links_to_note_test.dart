@@ -81,6 +81,15 @@ final class _Note implements NoteViewHandle {
   void insertColumns() {}
 
   @override
+  void insertDiagram() {}
+
+  @override
+  bool get caretInDiagram => false;
+
+  @override
+  void editDiagram() {}
+
+  @override
   void insertEisenhower() {}
 
   @override

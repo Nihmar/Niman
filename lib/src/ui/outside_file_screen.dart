@@ -237,6 +237,7 @@ final class _OutsideFileScreenState extends ConsumerState<OutsideFileScreen> {
       ),
       kindMode: false,
       showPreview: view.preview,
+      onShowEditor: () => setState(() => view.preview = false),
       showWysiwyg: view.wysiwyg,
       onEditorKindChanged: (kind) =>
           setState(() => view.wysiwyg = kind == EditorKind.wysiwyg),

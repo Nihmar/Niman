@@ -3581,7 +3581,154 @@ final class LithuanianStrings extends Strings {
   @override
   String get fullScreen => 'Visas ekranas';
   @override
-  String get commandInsertDiagram => 'Įterpti diagramą (Mermaid)';
+  String get commandInsertDiagram => 'Įterpti diagramą…';
+
+  @override
+  String get toolbarDiagram => 'Diagrama';
+
+  @override
+  String diagramAllKinds(int count) => 'Visi tipai ($count)';
+
+  @override
+  String get diagramCommonKinds => 'Dažni tipai';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, atidaro kūrimo įrankį';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, įterpia pradinį šabloną';
+
+  @override
+  String get diagramKindFlowchart => 'Srautų diagrama';
+
+  @override
+  String get diagramHintFlowchart => 'Žingsniai ir sprendimai';
+
+  @override
+  String get diagramKindSequence => 'Sekų diagrama';
+
+  @override
+  String get diagramHintSequence => 'Žinutės iš eilės';
+
+  @override
+  String get diagramKindPie => 'Skritulinė diagrama';
+
+  @override
+  String get diagramHintPie => 'Visumos dalys';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Užduotys pagal datas';
+
+  @override
+  String get diagramKindMindMap => 'Minčių žemėlapis';
+
+  @override
+  String get diagramHintMindMap => 'Idėjos aplink šaknį';
+
+  @override
+  String get diagramKindTimeline => 'Laiko juosta';
+
+  @override
+  String get diagramHintTimeline => 'Įvykiai iš eilės';
+
+  @override
+  String get diagramKindClass => 'Klasių diagrama';
+
+  @override
+  String get diagramHintClass => 'Tipai ir ryšiai';
+
+  @override
+  String get diagramKindState => 'Būsenų diagrama';
+
+  @override
+  String get diagramHintState => 'Būsenos ir perėjimai';
+
+  @override
+  String get diagramKindEr => 'Esybių ryšių';
+
+  @override
+  String get diagramHintEr => 'Esybės ir ryšiai';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Žmonės ir sistemos';
+
+  @override
+  String get diagramKindRequirement => 'Reikalavimai';
+
+  @override
+  String get diagramHintRequirement => 'Poreikiai ir jų atitiktis';
+
+  @override
+  String get diagramKindJourney => 'Vartotojo kelionė';
+
+  @override
+  String get diagramHintJourney => 'Kaip vyko užduotis';
+
+  @override
+  String get diagramKindGitGraph => 'Git grafas';
+
+  @override
+  String get diagramHintGitGraph => "Šakos ir commit'ai";
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Kortelės stulpeliuose';
+
+  @override
+  String get diagramKindQuadrant => 'Kvadrantai';
+
+  @override
+  String get diagramHintQuadrant => 'Taškai ant dviejų ašių';
+
+  @override
+  String get diagramKindXyChart => 'XY diagrama';
+
+  @override
+  String get diagramHintXyChart => 'Stulpeliai ir linijos';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Srautai tarp mazgų';
+
+  @override
+  String get diagramKindBlock => 'Blokai';
+
+  @override
+  String get diagramHintBlock => 'Blokai tinklelyje';
+
+  @override
+  String get diagramKindPacket => 'Paketas';
+
+  @override
+  String get diagramHintPacket => 'Laukai pagal bitus';
+
+  @override
+  String get diagramKindRadar => 'Radaras';
+
+  @override
+  String get diagramHintRadar => 'Kreivės virš ašių';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Medis kaip plotai';
+
+  @override
+  String get diagramKindArchitecture => 'Architektūra';
+
+  @override
+  String get diagramHintArchitecture => 'Paslaugos ir ryšiai';
 
   @override
   String get commandExpandSelection => 'Išplėsti pasirinkimą';
@@ -5133,4 +5280,329 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get shortcutReaderSection => 'Knygų ir PDF skaitymas';
+
+  @override
+  String get diagramBuilderTitleFlowchart => 'Nauja srautų diagrama';
+  @override
+  String get diagramBuilderTitleSequence => 'Nauja sekų diagrama';
+  @override
+  String get diagramBuilderTitlePie => 'Nauja skritulinė diagrama';
+  @override
+  String get diagramBuilderClose => 'Uždaryti';
+  @override
+  String get diagramBuilderInsert => 'Įterpti';
+  @override
+  String get diagramBuilderDiscardTitle => 'Atmesti šią diagramą?';
+  @override
+  String get diagramBuilderDiscardBody =>
+      'To, ką čia sukūrėte, dar nėra pastaboje.';
+  @override
+  String get diagramBuilderDiscard => 'Atmesti';
+  @override
+  String get diagramBuilderKeepEditing => 'Redaguoti toliau';
+  @override
+  String get diagramBuilderPreviewCaption =>
+      'Nupiešė Niman, kaip bus rodoma užrašuose';
+  @override
+  String get diagramBuilderMermaidText => 'Mermaid tekstas';
+  @override
+  String get diagramBuilderFit => 'Priderinti prie vaizdo';
+  @override
+  String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      'Srautų diagrama. Žingsniai: $steps. Rodyklės: $arrows.';
+  @override
+  String diagramBuilderSummarySequence(int participants, int items) =>
+      'Sekų diagrama. Dalyviai: $participants. Žinutės ir pastabos: $items.';
+  @override
+  String diagramBuilderSummaryPie(int slices) =>
+      'Skritulinė diagrama. Sektoriai: $slices.';
+  @override
+  String get diagramBuilderEmptyFlowchart =>
+      'Pridėkite žingsnį, kad pamatytumėte srautų diagramą.';
+  @override
+  String get diagramBuilderEmptySequence =>
+      'Pridėkite dalyvį, kad pamatytumėte diagramą.';
+  @override
+  String get diagramBuilderEmptyPie =>
+      'Pridėkite sektorių, kurio reikšmė didesnė už nulį, kad pamatytumėte '
+      'diagramą.';
+  @override
+  String get diagramBuilderCannotDraw => 'Kol kas to nepavyksta nupiešti.';
+  @override
+  String get diagramBuilderMore => 'Daugiau veiksmų';
+  @override
+  String get diagramBuilderDragHandle => 'Vilkite, kad pakeistumėte tvarką';
+  @override
+  String get diagramBuilderLabel => 'Etiketė';
+  @override
+  String get diagramBuilderText => 'Tekstas';
+  @override
+  String get diagramBuilderFrom => 'Iš';
+  @override
+  String get diagramBuilderTo => 'Į';
+  @override
+  String get diagramBuilderTitle => 'Pavadinimas';
+  @override
+  String get diagramBuilderShowValues => 'Rodyti reikšmes';
+  @override
+  String get diagramBuilderSlices => 'Sektoriai';
+  @override
+  String diagramBuilderTotal(String total) => 'Iš viso: $total';
+  @override
+  String get diagramBuilderAddSlice => 'Sektorius';
+  @override
+  String get diagramBuilderValue => 'Reikšmė';
+  @override
+  String get diagramBuilderValueDown => 'Sumažinti reikšmę';
+  @override
+  String get diagramBuilderValueUp => 'Padidinti reikšmę';
+  @override
+  String get diagramBuilderValueInvalid => 'Įveskite skaičių, didesnį už nulį';
+  @override
+  String get diagramBuilderDirection => 'Kryptis';
+  @override
+  String get diagramBuilderDirectionDown => 'Žemyn';
+  @override
+  String get diagramBuilderDirectionRight => 'Dešinėn';
+  @override
+  String get diagramBuilderDirectionUp => 'Aukštyn';
+  @override
+  String get diagramBuilderDirectionLeft => 'Kairėn';
+  @override
+  String diagramBuilderStepsTab(int count) => 'Žingsniai $count';
+  @override
+  String diagramBuilderArrowsTab(int count) => 'Rodyklės $count';
+  @override
+  String get diagramBuilderAddStep => 'Žingsnis';
+  @override
+  String get diagramBuilderAddChoice => 'Sprendimas';
+  @override
+  String get diagramBuilderAddArrow => 'Rodyklė';
+  @override
+  String get diagramBuilderShape => 'Forma';
+  @override
+  String get diagramBuilderShapeBox => 'Stačiakampis';
+  @override
+  String get diagramBuilderShapeRounded => 'Suapvalintas stačiakampis';
+  @override
+  String get diagramBuilderShapePill => 'Tabletė';
+  @override
+  String get diagramBuilderShapeChoice => 'Sprendimas';
+  @override
+  String get diagramBuilderShapeCircle => 'Apskritimas';
+  @override
+  String get diagramBuilderNoSteps =>
+      'Žingsnių dar nėra. Pridėkite vieną žemiau.';
+  @override
+  String get diagramBuilderNoArrows =>
+      'Rodyklių dar nėra. Sujunkite du žingsnius rodykle.';
+  @override
+  String get diagramBuilderDeleteStepTitle => 'Ištrinti šį žingsnį?';
+  @override
+  String diagramBuilderDeleteStepBody(int arrows) =>
+      'Kartu bus ištrintos ir su juo susijusios rodyklės: $arrows.';
+  @override
+  String get diagramBuilderEdit => 'Redaguoti';
+  @override
+  String get diagramBuilderNewArrow => 'Nauja rodyklė';
+  @override
+  String get diagramBuilderEditArrow => 'Redaguoti rodyklę';
+  @override
+  String get diagramBuilderSwap => 'Sukeisti iš ir į';
+  @override
+  String get diagramBuilderLine => 'Linija';
+  @override
+  String get diagramBuilderLineSolid => 'Ištisinė';
+  @override
+  String get diagramBuilderLineDotted => 'Punktyrinė';
+  @override
+  String get diagramBuilderLineThick => 'Stora';
+  @override
+  String get diagramBuilderLineHidden => 'Paslėpta';
+  @override
+  String get diagramBuilderEnds => 'Galai';
+  @override
+  String get diagramBuilderEndsArrow => 'Rodyklė';
+  @override
+  String get diagramBuilderEndsBoth => 'Į abi puses';
+  @override
+  String get diagramBuilderEndsNone => 'Nėra';
+  @override
+  String get diagramBuilderEndsCircle => 'Apskritimas';
+  @override
+  String get diagramBuilderEndsCross => 'Kryžiukas';
+  @override
+  String get diagramBuilderArrowAdd => 'Pridėti rodyklę';
+  @override
+  String get diagramBuilderArrowSave => 'Išsaugoti';
+  @override
+  String get diagramBuilderAddAfter => 'Pridėti žingsnį po šio';
+  @override
+  String get diagramBuilderAddBeside => 'Pridėti žingsnį šalia šio';
+  @override
+  String get diagramBuilderParticipants => 'Kas dalyvauja';
+  @override
+  String get diagramBuilderParticipant => 'Dalyvis';
+  @override
+  String get diagramBuilderActor => 'Veikėjas';
+  @override
+  String get diagramBuilderName => 'Pavadinimas';
+  @override
+  String get diagramBuilderMoveLeft => 'Perkelti į kairę';
+  @override
+  String get diagramBuilderMoveRight => 'Perkelti į dešinę';
+  @override
+  String get diagramBuilderRemoveParticipantTitle => 'Pašalinti šį dalyvį?';
+  @override
+  String diagramBuilderRemoveParticipantBody(int count) =>
+      'Kartu bus pašalintos ir jį mininčios žinutės bei pastabos: $count.';
+  @override
+  String get diagramBuilderRemove => 'Pašalinti';
+  @override
+  String get diagramBuilderMessages => 'Žinutės pagal eiliškumą';
+  @override
+  String get diagramBuilderNoMessages => 'Žinučių dar nėra.';
+  @override
+  String get diagramBuilderAddMessage => 'Žinutė';
+  @override
+  String get diagramBuilderAddNote => 'Pastaba';
+  @override
+  String get diagramBuilderReply => 'Atsakymas';
+  @override
+  String get diagramBuilderMessageKind => 'Rodyklės stilius';
+  @override
+  String get diagramBuilderMsgRequest => 'Užklausa';
+  @override
+  String get diagramBuilderMsgLine => 'Linija';
+  @override
+  String get diagramBuilderMsgDashedLine => 'Brūkšninė linija';
+  @override
+  String get diagramBuilderMsgCross => 'Kryžiukas';
+  @override
+  String get diagramBuilderMsgDashedCross => 'Brūkšninis kryžiukas';
+  @override
+  String get diagramBuilderMsgAsync => 'Asinchroninė';
+  @override
+  String get diagramBuilderMsgDashedAsync => 'Brūkšninė asinchroninė';
+  @override
+  String get diagramBuilderNotePlacement => 'Kur';
+  @override
+  String get diagramBuilderNoteLeft => 'Kairėje nuo';
+  @override
+  String get diagramBuilderNoteRight => 'Dešinėje nuo';
+  @override
+  String get diagramBuilderNoteOver => 'Virš';
+  @override
+  String get diagramBuilderNoteAcross => 'Iki';
+  @override
+  String get diagramBuilderNoteAcrossNone => 'Tik vienas';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Redaguoti srautų diagramą';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Redaguoti sekų diagramą';
+  @override
+  String get diagramBuilderEditTitlePie => 'Redaguoti skritulinę diagramą';
+  @override
+  String get diagramBuilderSave => 'Išsaugoti';
+  @override
+  String get diagramEdit => 'Redaguoti diagramą';
+  @override
+  String get diagramEditAsText => 'Redaguoti kaip tekstą';
+  @override
+  String get diagramRefusedTitle => 'Šios diagramos čia redaguoti negalima';
+  @override
+  String diagramRefusedLine(int line, String reason) => '$line eilutė: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Šioje diagramoje per daug eilučių, kad ją būtų patogu redaguoti čia. '
+      'Redaguokite ją kaip tekstą.';
+  @override
+  String get diagramRefusedNested =>
+      'Ši diagrama yra citatoje arba sąraše, kurio vaizdinis redaktorius '
+      'pasiekti negali. Redaguokite ją kaip tekstą.';
+  @override
+  String get diagramChangedTitle => 'Diagrama pasikeitė';
+  @override
+  String get diagramChangedBody =>
+      'Pastaboje esanti diagrama nėra ta, kurią atidarėte: ji buvo pakeista '
+      'per tą laiką. Išsaugojus tas pakeitimas būtų perrašytas.';
+  @override
+  String get diagramChangedAddBelow => 'Pridėti žemiau kaip naują diagramą';
+  @override
+  String get diagramIssueComment =>
+      'Joje yra komentaras (eilutė, prasidedanti %%).';
+  @override
+  String get diagramIssueDirective => 'Joje yra %%{ }%% direktyva.';
+  @override
+  String get diagramIssueFrontMatter => 'Joje yra front matter blokas (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Joje yra stilius (style, classDef, class, linkStyle arba :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Ji daro langelį spustelėjamą (click arba link).';
+  @override
+  String get diagramIssueSubgraph => 'Joje yra subgraph arba krypties eilutė.';
+  @override
+  String get diagramIssueBlock =>
+      'Joje yra blokas, pavyzdžiui, alt, loop, opt arba par.';
+  @override
+  String get diagramIssueGroup =>
+      'Ji grupuoja dalyvius ar žinutes naudodama rect arba box.';
+  @override
+  String get diagramIssueActivation =>
+      'Joje yra aktyvinimas (activate, deactivate, destroy, + arba -).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Ji numeruoja savo žinutes (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Joje yra pavadinimas, nuorodos arba prieigos tekstas, kurių vaizdinis '
+      'redaktorius nesaugo.';
+  @override
+  String get diagramIssueShape =>
+      'Žingsnis turi formą, kurios vaizdinis redaktorius nesiūlo.';
+  @override
+  String get diagramIssueEdge =>
+      'Rodyklė parašyta stiliumi, kurio vaizdinis redaktorius nesiūlo.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Keli žingsniai dalijasi viena rodykle (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Kelios komandos yra vienoje eilutėje (atskirtos ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Kažkas apibrėžta du kartus.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Žinutė naudoja rodyklę, kurios vaizdinis redaktorius nesiūlo.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Pastaba pritvirtinta prie dalyvių taip, kaip vaizdinis redaktorius '
+      'nesiūlo.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Identifikatoriaus negalima palikti tokio, koks yra (tai raktažodis arba '
+      'jame yra brūkšnelis).';
+  @override
+  String get diagramIssueValue => 'Sektoriaus reikšmė nėra didesnė už nulį.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Vaizdinis redaktorius nepažįsta šios komandos.';
+  @override
+  String get diagramIssueSyntaxError =>
+      'Mermaid negali perskaityti šios eilutės.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Tai nėra nei skritulinė diagrama, nei srautų diagrama, nei sekų '
+      'diagrama.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Vaizdinis redaktorius negalėjo užrašyti šios diagramos atgal tiksliai '
+      'taip, kaip ji nupiešta.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Reikalingas žymeklis skritulinėje diagramoje, srautų diagramoje arba '
+      'sekų diagramoje';
 }

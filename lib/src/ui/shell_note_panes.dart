@@ -274,6 +274,7 @@ final class ShellNotePanes {
             if (root != null) workspace.remember(relPath(path, root), memento);
           },
           onEditedNoteClosed: noteActions.tidyClosed,
+          onShowEditor: shown.showEditor,
           // No typewriter switch in the phone's status row: it has no room
           // left for one. Settings and the Search tab's commands reach it.
           options: settings.editor.noteOptions,
@@ -449,6 +450,7 @@ final class ShellNotePanes {
                     onToggleTypewriter: settings.toggleTypewriter,
                     onLoaded: workspace.noteLoaded,
                     onEditedNoteClosed: noteActions.tidyClosed,
+                    onShowEditor: shown.showEditorOf,
                     // The kind toggles and ⋮ sit at the end of the note's
                     // one row of chrome (#173); there is no header above.
                     // Where the panes head their own tab row, the dock's

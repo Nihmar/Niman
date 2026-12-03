@@ -681,6 +681,57 @@ final class AppStrings {
   static String get diagramTitle => _s.diagramTitle;
   static String get fullScreen => _s.fullScreen;
   static String get commandInsertDiagram => _s.commandInsertDiagram;
+  static String get toolbarDiagram => _s.toolbarDiagram;
+  static String diagramAllKinds(int count) => _s.diagramAllKinds(count);
+  static String get diagramCommonKinds => _s.diagramCommonKinds;
+  static String diagramOpensBuilder(String kind) =>
+      _s.diagramOpensBuilder(kind);
+  static String diagramInsertsStarter(String kind) =>
+      _s.diagramInsertsStarter(kind);
+  static String get diagramKindFlowchart => _s.diagramKindFlowchart;
+  static String get diagramHintFlowchart => _s.diagramHintFlowchart;
+  static String get diagramKindSequence => _s.diagramKindSequence;
+  static String get diagramHintSequence => _s.diagramHintSequence;
+  static String get diagramKindPie => _s.diagramKindPie;
+  static String get diagramHintPie => _s.diagramHintPie;
+  static String get diagramKindGantt => _s.diagramKindGantt;
+  static String get diagramHintGantt => _s.diagramHintGantt;
+  static String get diagramKindMindMap => _s.diagramKindMindMap;
+  static String get diagramHintMindMap => _s.diagramHintMindMap;
+  static String get diagramKindTimeline => _s.diagramKindTimeline;
+  static String get diagramHintTimeline => _s.diagramHintTimeline;
+  static String get diagramKindClass => _s.diagramKindClass;
+  static String get diagramHintClass => _s.diagramHintClass;
+  static String get diagramKindState => _s.diagramKindState;
+  static String get diagramHintState => _s.diagramHintState;
+  static String get diagramKindEr => _s.diagramKindEr;
+  static String get diagramHintEr => _s.diagramHintEr;
+  static String get diagramKindC4 => _s.diagramKindC4;
+  static String get diagramHintC4 => _s.diagramHintC4;
+  static String get diagramKindRequirement => _s.diagramKindRequirement;
+  static String get diagramHintRequirement => _s.diagramHintRequirement;
+  static String get diagramKindJourney => _s.diagramKindJourney;
+  static String get diagramHintJourney => _s.diagramHintJourney;
+  static String get diagramKindGitGraph => _s.diagramKindGitGraph;
+  static String get diagramHintGitGraph => _s.diagramHintGitGraph;
+  static String get diagramKindKanban => _s.diagramKindKanban;
+  static String get diagramHintKanban => _s.diagramHintKanban;
+  static String get diagramKindQuadrant => _s.diagramKindQuadrant;
+  static String get diagramHintQuadrant => _s.diagramHintQuadrant;
+  static String get diagramKindXyChart => _s.diagramKindXyChart;
+  static String get diagramHintXyChart => _s.diagramHintXyChart;
+  static String get diagramKindSankey => _s.diagramKindSankey;
+  static String get diagramHintSankey => _s.diagramHintSankey;
+  static String get diagramKindBlock => _s.diagramKindBlock;
+  static String get diagramHintBlock => _s.diagramHintBlock;
+  static String get diagramKindPacket => _s.diagramKindPacket;
+  static String get diagramHintPacket => _s.diagramHintPacket;
+  static String get diagramKindRadar => _s.diagramKindRadar;
+  static String get diagramHintRadar => _s.diagramHintRadar;
+  static String get diagramKindTreemap => _s.diagramKindTreemap;
+  static String get diagramHintTreemap => _s.diagramHintTreemap;
+  static String get diagramKindArchitecture => _s.diagramKindArchitecture;
+  static String get diagramHintArchitecture => _s.diagramHintArchitecture;
   static String get commandExpandSelection => _s.commandExpandSelection;
   static String get commandShrinkSelection => _s.commandShrinkSelection;
   static String get commandGoToHeading => _s.commandGoToHeading;
@@ -2552,4 +2603,173 @@ final class AppStrings {
   static String get lookUpOpenSettings => _s.lookUpOpenSettings;
   static Map<String, String> get lookUpGrammar => _s.lookUpGrammar;
   static String get shortcutReaderSection => _s.shortcutReaderSection;
+
+  static String get diagramBuilderTitleFlowchart =>
+      _s.diagramBuilderTitleFlowchart;
+  static String get diagramBuilderTitleSequence =>
+      _s.diagramBuilderTitleSequence;
+  static String get diagramBuilderTitlePie => _s.diagramBuilderTitlePie;
+  static String get diagramBuilderClose => _s.diagramBuilderClose;
+  static String get diagramBuilderInsert => _s.diagramBuilderInsert;
+  static String get diagramBuilderDiscardTitle => _s.diagramBuilderDiscardTitle;
+  static String get diagramBuilderDiscardBody => _s.diagramBuilderDiscardBody;
+  static String get diagramBuilderDiscard => _s.diagramBuilderDiscard;
+  static String get diagramBuilderKeepEditing => _s.diagramBuilderKeepEditing;
+  static String get diagramBuilderPreviewCaption =>
+      _s.diagramBuilderPreviewCaption;
+  static String get diagramBuilderMermaidText => _s.diagramBuilderMermaidText;
+  static String get diagramBuilderFit => _s.diagramBuilderFit;
+  static String diagramBuilderSummaryFlowchart(int steps, int arrows) =>
+      _s.diagramBuilderSummaryFlowchart(steps, arrows);
+  static String diagramBuilderSummarySequence(int participants, int items) =>
+      _s.diagramBuilderSummarySequence(participants, items);
+  static String diagramBuilderSummaryPie(int slices) =>
+      _s.diagramBuilderSummaryPie(slices);
+  static String get diagramBuilderEmptyFlowchart =>
+      _s.diagramBuilderEmptyFlowchart;
+  static String get diagramBuilderEmptySequence =>
+      _s.diagramBuilderEmptySequence;
+  static String get diagramBuilderEmptyPie => _s.diagramBuilderEmptyPie;
+  static String get diagramBuilderCannotDraw => _s.diagramBuilderCannotDraw;
+  static String get diagramBuilderMore => _s.diagramBuilderMore;
+  static String get diagramBuilderDragHandle => _s.diagramBuilderDragHandle;
+  static String get diagramBuilderLabel => _s.diagramBuilderLabel;
+  static String get diagramBuilderText => _s.diagramBuilderText;
+  static String get diagramBuilderFrom => _s.diagramBuilderFrom;
+  static String get diagramBuilderTo => _s.diagramBuilderTo;
+  static String get diagramBuilderTitle => _s.diagramBuilderTitle;
+  static String get diagramBuilderShowValues => _s.diagramBuilderShowValues;
+  static String get diagramBuilderSlices => _s.diagramBuilderSlices;
+  static String diagramBuilderTotal(String total) =>
+      _s.diagramBuilderTotal(total);
+  static String get diagramBuilderAddSlice => _s.diagramBuilderAddSlice;
+  static String get diagramBuilderValue => _s.diagramBuilderValue;
+  static String get diagramBuilderValueDown => _s.diagramBuilderValueDown;
+  static String get diagramBuilderValueUp => _s.diagramBuilderValueUp;
+  static String get diagramBuilderValueInvalid => _s.diagramBuilderValueInvalid;
+  static String get diagramBuilderDirection => _s.diagramBuilderDirection;
+  static String get diagramBuilderDirectionDown =>
+      _s.diagramBuilderDirectionDown;
+  static String get diagramBuilderDirectionRight =>
+      _s.diagramBuilderDirectionRight;
+  static String get diagramBuilderDirectionUp => _s.diagramBuilderDirectionUp;
+  static String get diagramBuilderDirectionLeft =>
+      _s.diagramBuilderDirectionLeft;
+  static String diagramBuilderStepsTab(int count) =>
+      _s.diagramBuilderStepsTab(count);
+  static String diagramBuilderArrowsTab(int count) =>
+      _s.diagramBuilderArrowsTab(count);
+  static String get diagramBuilderAddStep => _s.diagramBuilderAddStep;
+  static String get diagramBuilderAddChoice => _s.diagramBuilderAddChoice;
+  static String get diagramBuilderAddArrow => _s.diagramBuilderAddArrow;
+  static String get diagramBuilderShape => _s.diagramBuilderShape;
+  static String get diagramBuilderShapeBox => _s.diagramBuilderShapeBox;
+  static String get diagramBuilderShapeRounded => _s.diagramBuilderShapeRounded;
+  static String get diagramBuilderShapePill => _s.diagramBuilderShapePill;
+  static String get diagramBuilderShapeChoice => _s.diagramBuilderShapeChoice;
+  static String get diagramBuilderShapeCircle => _s.diagramBuilderShapeCircle;
+  static String get diagramBuilderNoSteps => _s.diagramBuilderNoSteps;
+  static String get diagramBuilderNoArrows => _s.diagramBuilderNoArrows;
+  static String get diagramBuilderDeleteStepTitle =>
+      _s.diagramBuilderDeleteStepTitle;
+  static String diagramBuilderDeleteStepBody(int arrows) =>
+      _s.diagramBuilderDeleteStepBody(arrows);
+  static String get diagramBuilderEdit => _s.diagramBuilderEdit;
+  static String get diagramBuilderNewArrow => _s.diagramBuilderNewArrow;
+  static String get diagramBuilderEditArrow => _s.diagramBuilderEditArrow;
+  static String get diagramBuilderSwap => _s.diagramBuilderSwap;
+  static String get diagramBuilderLine => _s.diagramBuilderLine;
+  static String get diagramBuilderLineSolid => _s.diagramBuilderLineSolid;
+  static String get diagramBuilderLineDotted => _s.diagramBuilderLineDotted;
+  static String get diagramBuilderLineThick => _s.diagramBuilderLineThick;
+  static String get diagramBuilderLineHidden => _s.diagramBuilderLineHidden;
+  static String get diagramBuilderEnds => _s.diagramBuilderEnds;
+  static String get diagramBuilderEndsArrow => _s.diagramBuilderEndsArrow;
+  static String get diagramBuilderEndsBoth => _s.diagramBuilderEndsBoth;
+  static String get diagramBuilderEndsNone => _s.diagramBuilderEndsNone;
+  static String get diagramBuilderEndsCircle => _s.diagramBuilderEndsCircle;
+  static String get diagramBuilderEndsCross => _s.diagramBuilderEndsCross;
+  static String get diagramBuilderArrowAdd => _s.diagramBuilderArrowAdd;
+  static String get diagramBuilderArrowSave => _s.diagramBuilderArrowSave;
+  static String get diagramBuilderAddAfter => _s.diagramBuilderAddAfter;
+  static String get diagramBuilderAddBeside => _s.diagramBuilderAddBeside;
+  static String get diagramBuilderParticipants => _s.diagramBuilderParticipants;
+  static String get diagramBuilderParticipant => _s.diagramBuilderParticipant;
+  static String get diagramBuilderActor => _s.diagramBuilderActor;
+  static String get diagramBuilderName => _s.diagramBuilderName;
+  static String get diagramBuilderMoveLeft => _s.diagramBuilderMoveLeft;
+  static String get diagramBuilderMoveRight => _s.diagramBuilderMoveRight;
+  static String get diagramBuilderRemoveParticipantTitle =>
+      _s.diagramBuilderRemoveParticipantTitle;
+  static String diagramBuilderRemoveParticipantBody(int count) =>
+      _s.diagramBuilderRemoveParticipantBody(count);
+  static String get diagramBuilderRemove => _s.diagramBuilderRemove;
+  static String get diagramBuilderMessages => _s.diagramBuilderMessages;
+  static String get diagramBuilderNoMessages => _s.diagramBuilderNoMessages;
+  static String get diagramBuilderAddMessage => _s.diagramBuilderAddMessage;
+  static String get diagramBuilderAddNote => _s.diagramBuilderAddNote;
+  static String get diagramBuilderReply => _s.diagramBuilderReply;
+  static String get diagramBuilderMessageKind => _s.diagramBuilderMessageKind;
+  static String get diagramBuilderMsgRequest => _s.diagramBuilderMsgRequest;
+  static String get diagramBuilderMsgLine => _s.diagramBuilderMsgLine;
+  static String get diagramBuilderMsgDashedLine =>
+      _s.diagramBuilderMsgDashedLine;
+  static String get diagramBuilderMsgCross => _s.diagramBuilderMsgCross;
+  static String get diagramBuilderMsgDashedCross =>
+      _s.diagramBuilderMsgDashedCross;
+  static String get diagramBuilderMsgAsync => _s.diagramBuilderMsgAsync;
+  static String get diagramBuilderMsgDashedAsync =>
+      _s.diagramBuilderMsgDashedAsync;
+  static String get diagramBuilderNotePlacement =>
+      _s.diagramBuilderNotePlacement;
+  static String get diagramBuilderNoteLeft => _s.diagramBuilderNoteLeft;
+  static String get diagramBuilderNoteRight => _s.diagramBuilderNoteRight;
+  static String get diagramBuilderNoteOver => _s.diagramBuilderNoteOver;
+  static String get diagramBuilderNoteAcross => _s.diagramBuilderNoteAcross;
+  static String get diagramBuilderNoteAcrossNone =>
+      _s.diagramBuilderNoteAcrossNone;
+
+  static String get diagramBuilderEditTitleFlowchart =>
+      _s.diagramBuilderEditTitleFlowchart;
+  static String get diagramBuilderEditTitleSequence =>
+      _s.diagramBuilderEditTitleSequence;
+  static String get diagramBuilderEditTitlePie => _s.diagramBuilderEditTitlePie;
+  static String get diagramBuilderSave => _s.diagramBuilderSave;
+  static String get diagramEdit => _s.diagramEdit;
+  static String get diagramEditAsText => _s.diagramEditAsText;
+  static String get diagramRefusedTitle => _s.diagramRefusedTitle;
+  static String diagramRefusedLine(int line, String reason) =>
+      _s.diagramRefusedLine(line, reason);
+  static String get diagramRefusedTooLarge => _s.diagramRefusedTooLarge;
+  static String get diagramRefusedNested => _s.diagramRefusedNested;
+  static String get diagramChangedTitle => _s.diagramChangedTitle;
+  static String get diagramChangedBody => _s.diagramChangedBody;
+  static String get diagramChangedAddBelow => _s.diagramChangedAddBelow;
+  static String get diagramIssueComment => _s.diagramIssueComment;
+  static String get diagramIssueDirective => _s.diagramIssueDirective;
+  static String get diagramIssueFrontMatter => _s.diagramIssueFrontMatter;
+  static String get diagramIssueStyling => _s.diagramIssueStyling;
+  static String get diagramIssueInteraction => _s.diagramIssueInteraction;
+  static String get diagramIssueSubgraph => _s.diagramIssueSubgraph;
+  static String get diagramIssueBlock => _s.diagramIssueBlock;
+  static String get diagramIssueGroup => _s.diagramIssueGroup;
+  static String get diagramIssueActivation => _s.diagramIssueActivation;
+  static String get diagramIssueAutonumber => _s.diagramIssueAutonumber;
+  static String get diagramIssueMetadata => _s.diagramIssueMetadata;
+  static String get diagramIssueShape => _s.diagramIssueShape;
+  static String get diagramIssueEdge => _s.diagramIssueEdge;
+  static String get diagramIssueMultiTarget => _s.diagramIssueMultiTarget;
+  static String get diagramIssueStatements => _s.diagramIssueStatements;
+  static String get diagramIssueRepeatedDefinition =>
+      _s.diagramIssueRepeatedDefinition;
+  static String get diagramIssueMessageArrow => _s.diagramIssueMessageArrow;
+  static String get diagramIssueNotePlacement => _s.diagramIssueNotePlacement;
+  static String get diagramIssueIdentifier => _s.diagramIssueIdentifier;
+  static String get diagramIssueValue => _s.diagramIssueValue;
+  static String get diagramIssueUnknownStatement =>
+      _s.diagramIssueUnknownStatement;
+  static String get diagramIssueSyntaxError => _s.diagramIssueSyntaxError;
+  static String get diagramIssueWrongKind => _s.diagramIssueWrongKind;
+  static String get diagramIssueNotEquivalent => _s.diagramIssueNotEquivalent;
+  static String get commandNeedDiagramAtCaret => _s.commandNeedDiagramAtCaret;
 }
