@@ -46,6 +46,7 @@ import 'package:niman/src/markdown/render/read_entries.dart';
 import 'package:niman/src/markdown/render/read_jumps.dart';
 import 'package:niman/src/markdown/render/read_selection.dart';
 import 'package:niman/src/markdown/render/read_slivers.dart';
+import 'package:niman/src/markdown/render/read_text_tap.dart';
 import 'package:niman/src/markdown/render/read_view_keys.dart';
 import 'package:niman/src/markdown/render/scroll_anchor.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
@@ -72,6 +73,7 @@ final class MarkdownReadView extends StatefulWidget {
     this.marks = const [],
     this.onTapMark,
     this.selectionActions,
+    this.onTapText,
     super.key,
   });
 
@@ -87,6 +89,13 @@ final class MarkdownReadView extends StatefulWidget {
   /// What the menu of a selection offers beside Copy and Select all; null
   /// leaves the text unselectable (#283).
   final List<ReadSelectionAction>? selectionActions;
+
+  /// Called when the text is tapped and nothing else takes the tap: not a
+  /// link, a mark or a picture, not a selection to clear, not a press, a
+  /// drag, a pinch or the tap that stops a page still moving, and not a
+  /// mouse, whose click belongs to the selection. Null leaves taps to
+  /// whatever else is under them.
+  final VoidCallback? onTapText;
 
   /// Called with a task item's line, in [buffer], when its checkbox is
   /// tapped: the pane reads a copy of the note, so ticking it is the note
@@ -675,10 +684,8 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
     );
   }
 
-  /// Draws block [index], parsing it for the first time if need be.
-  ///
-  /// How tall it comes out is the sliver's business: a `RenderSliver` lays its
-  /// own children out, and this one records what it measures (#251).
+  /// Draws block [index] and, when the view answers a tap on its text
+  /// ([MarkdownReadView.onTapText]), lets it hear one.
   ///
   /// [outerItems] is how many list items the sliver drawing it already
   /// stands in: a column of a `columns` block opened in an item.
@@ -688,6 +695,22 @@ final class MarkdownReadViewState extends State<MarkdownReadView> {
     double availableWidth, {
     int outerItems = 0,
   }) {
+    final block = _drawBlock(index, availableWidth, outerItems);
+    return switch (widget.onTapText) {
+      final onTap? => ReadTextTap(
+        onTap: onTap,
+        selection: _selection,
+        child: block,
+      ),
+      null => block,
+    };
+  }
+
+  /// Draws block [index], parsing it for the first time if need be.
+  ///
+  /// How tall it comes out is the sliver's business: a `RenderSliver` lays its
+  /// own children out, and this one records what it measures (#251).
+  Widget _drawBlock(int index, double availableWidth, int outerItems) {
     final entries = _entries;
     final block = entries.blocks[index];
     entries.built++;

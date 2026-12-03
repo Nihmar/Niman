@@ -446,6 +446,10 @@ final class DutchStrings extends Strings {
   String get epubProgressShowTime => 'Resterende tijd tonen';
   @override
   String get epubProgressShowChapter => 'Voortgang in het hoofdstuk tonen';
+  @override
+  String get epubMoreTooltip => 'Meer voor dit boek';
+  @override
+  String get epubShowControlsHint => 'Bediening tonen';
 
   // Books: read aloud (#1276).
   @override

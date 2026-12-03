@@ -22,6 +22,7 @@ import 'package:niman/src/ui/attachment_bar.dart';
 import 'package:niman/src/ui/attachment_picture.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
+import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/ocr/ocr_file_controls.dart';
 import 'package:niman/src/ui/ocr/ocr_scan_text.dart';
@@ -129,7 +130,7 @@ final class AttachmentView extends StatelessWidget {
   final OcrFileActions? ocr;
 
   /// Which book is read in full screen ([EpubPane.fullScreen]).
-  final ValueNotifier<Object?>? fullScreen;
+  final ValueNotifier<BookScreen?>? fullScreen;
 
   bool get _isPdf => p.extension(path).toLowerCase() == '.pdf';
 

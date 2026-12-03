@@ -439,6 +439,10 @@ final class NorwegianStrings extends Strings {
   String get epubProgressShowTime => 'Vis gjenstående tid';
   @override
   String get epubProgressShowChapter => 'Vis framdrift i kapittelet';
+  @override
+  String get epubMoreTooltip => 'Mer for denne boken';
+  @override
+  String get epubShowControlsHint => 'Vis kontrollene';
 
   // Books: read aloud (#1276).
   @override

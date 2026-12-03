@@ -439,6 +439,10 @@ final class BelarusianStrings extends Strings {
   String get epubProgressShowTime => 'Паказаць час, які застаўся';
   @override
   String get epubProgressShowChapter => 'Паказаць прагрэс у раздзеле';
+  @override
+  String get epubMoreTooltip => 'Яшчэ для гэтай кнігі';
+  @override
+  String get epubShowControlsHint => 'Паказаць элементы кіравання';
 
   // Books: read aloud (#1276).
   @override

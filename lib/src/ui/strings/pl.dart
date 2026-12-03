@@ -445,6 +445,10 @@ final class PolishStrings extends Strings {
   String get epubProgressShowTime => 'Pokaż pozostały czas';
   @override
   String get epubProgressShowChapter => 'Pokaż postęp w rozdziale';
+  @override
+  String get epubMoreTooltip => 'Więcej dla tej książki';
+  @override
+  String get epubShowControlsHint => 'Pokaż elementy sterujące';
 
   // Books: read aloud (#1276).
   @override

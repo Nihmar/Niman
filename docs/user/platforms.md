@@ -689,7 +689,8 @@ The mouse's side buttons do it on Linux and Windows; on Android a mouse's back b
 keeps its meaning — closing the note, leaving a screen. On a phone that
 is the note's page, a screen opened from the navigation, the folder the
 grid is in; on a tablet's wide layout it takes the topmost thing off the
-screen, one step at a time: a book out of full screen, a pinned Home or
+screen, one step at a time: a book out of full screen (or back from
+its controls hidden), a pinned Home or
 Todo, the search in the sidebar, the open note (the focused tab), and
 last the grid's folder. With none of them left Back leaves the app.
 
@@ -870,7 +871,8 @@ the lock screen's controls — see
 [organization](organization.md#files-that-are-not-notes). iOS and macOS
 (AVSpeechSynthesizer), Windows (the system's speech API) and Linux
 (speech-dispatcher) all have an engine of their own and may get read
-aloud **later**; until then the button is not on the book's row there.
+aloud **later**; until then *Read aloud* is not on the book's row or in
+its sheet there.
 
 ## Where an export's dialog opens
 

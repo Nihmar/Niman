@@ -448,6 +448,10 @@ final class BulgarianStrings extends Strings {
   String get epubProgressShowTime => 'Покажи оставащото време';
   @override
   String get epubProgressShowChapter => 'Покажи напредъка в главата';
+  @override
+  String get epubMoreTooltip => 'Още за тази книга';
+  @override
+  String get epubShowControlsHint => 'Покажи контролите';
 
   // Books: read aloud (#1276).
   @override

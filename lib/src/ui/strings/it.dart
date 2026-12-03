@@ -449,6 +449,10 @@ final class ItalianStrings extends Strings {
   String get epubProgressShowTime => 'Mostra il tempo che resta';
   @override
   String get epubProgressShowChapter => 'Mostra l’avanzamento nel capitolo';
+  @override
+  String get epubMoreTooltip => 'Altro sul libro';
+  @override
+  String get epubShowControlsHint => 'Mostra i comandi';
 
   // Books: read aloud (#1276).
   @override

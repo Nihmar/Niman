@@ -410,6 +410,10 @@ final class JapaneseStrings extends Strings {
   String get epubProgressShowTime => '残り時間を表示';
   @override
   String get epubProgressShowChapter => '章の進み具合を表示';
+  @override
+  String get epubMoreTooltip => 'この本のその他の操作';
+  @override
+  String get epubShowControlsHint => 'コントロールを表示';
 
   // Books: read aloud (#1276).
   @override

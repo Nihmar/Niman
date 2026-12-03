@@ -505,7 +505,9 @@ library.
   pinch or the mouse wheel and dragged around; a PDF page after page,
   zoomed the same way. The row under them names the file and, on
   the desktops and Android, offers **Open in default app**.
-- The row under a PDF or a book has a **link** button: it copies a link
+- The row under a PDF has a **link** button, and a book has *Copy the
+  link to this place* (on its row on a tablet and a desktop, in its **⋯**
+  sheet on a phone): it copies a link
   to the place being read, to paste into a note (see
   [links](links.md#links-into-a-pdf-or-a-book)).
 - **A PDF or a book opens where you left it**: its page, or its chapter
@@ -529,12 +531,14 @@ library.
 - **EPUB books** open in the note pane too, on every platform, and read
   like a note, in the note column. The book's own styles are not used —
   its headings, emphasis, lists, quotes, tables and pictures are, in
-  Niman's typography. The **Outline** button on the row below lists the
+  Niman's typography. The **Outline** button at the start of the book's
+  row lists the
   book's table of contents, the chapter being read marked, and jumps to
   the entry picked; a link inside the book jumps within it, a web link
   opens in the browser.
-- Books have **a look of their own**, apart from the notes: the **Aa**
-  button on the book's row opens it, and so does Settings → Appearance →
+- Books have **a look of their own**, apart from the notes: **Aa** (on
+  the book's row on a tablet and a desktop, in its **⋯** sheet on a
+  phone) opens it, and so does Settings → Appearance →
   **Book appearance**, on the same values. **Theme** is any of the app's
   themes, your own included, or *Same as the app*; **Brightness** is
   light, dark, the system's, or the app's; the **font** is Literata (a
@@ -554,34 +558,62 @@ library.
   and *Reset zoom* do the same while a book is on screen. The size is
   kept like a pick in the sheet, and stays between 80% and 250%; a note's
   own text size is left alone, and still stops at 180%.
-- **How far you have read**: a line by the book's row says it, in one of
+- **The book's row**, under it, carries what is used while reading, in
+  that order. On a phone it is one row, a thumb high: **Outline**, how far
+  you have read, **full screen**, and **⋯**, which opens a sheet naming
+  the book — *Read aloud* (Android), *Annotate* and the look (**Aa**),
+  then *Copy the link to this place*, *Convert to Markdown…* and *Open in
+  default app*. The book's name is in the bar above. On a tablet and a
+  desktop the row names the book, shows how far you have read beside the
+  name, and has buttons for Outline, Aa, read aloud, annotate, the link
+  and full screen; **⋯** keeps converting and the default app. An entry
+  that cannot run yet (the book still opening, a book outside a library)
+  is greyed, not left out, so nothing moves under a thumb.
+- **How far you have read**: a line in the book's row says it, in one of
   three views a tap (or `Enter` on it) moves between — the dots beside
   it say which: the **chapter** and how far into it (`Chapter I · 62%`),
   the **book** and which chapter of how many (`38% of the book · chapter
   4 of 38`, its track ticked where every chapter starts), or the **time
   left** to the chapter's end and to the book's (`Chapter ≈ 11 min ·
-  Book ≈ 5 h 40 min`). On a phone it is a line of its own over the row;
-  on a tablet and a desktop it sits in the row beside the book's name,
+  Book ≈ 5 h 40 min`). On a phone it fills the row between Outline and
+  full screen, the words over a thin track, and a long chapter title is
+  shortened before the percentage is; on a tablet and a desktop it sits
+  in the row beside the book's name,
   and a pointer resting on it shows the three at once. It follows the
   reading as the book scrolls, and moves at once on a jump — the
   contents, a link. It is measured in characters, from the top of the
   view, so a long paragraph weighs what it holds; the time is the words
   left at about 250 a minute. The view picked is kept per library with
   the books' look, so the next book opens on it.
+- **Hiding the controls**: on a phone or a tablet, a tap on the book's
+  text — not on a link, a mark or a picture, and not one that clears a
+  selection or stops the page moving — hides Niman's bars: the book takes
+  the whole window, the phone's own status bar (its time and battery)
+  stays, and a thin line at the bottom says how far you have read. A tap
+  on the text or on that line, or **Back**, brings the bars back. The
+  line you are reading stays where it was on the screen.
 - **Full screen**: the full-screen button on the book's row reads it over
-  the whole screen, its row still under it — the window goes full screen
-  on the desktop, and the system bars step aside on Android. The same
-  button, **Esc** on the desktop or **Back** on Android leaves it, the
-  book still where you were reading.
+  the whole screen — the window goes full screen on the desktop, and the
+  system bars step aside on Android — with the controls hidden: only the
+  book and the thin line. A tap on the text or the line shows the row
+  over the bottom of the book, without moving the text; the next tap, or
+  scrolling, hides it again. With a mouse, the row shows while the
+  pointer is at the bottom of the screen; with the keyboard, `Tab`
+  reaches the line and `Enter` shows the row. The row's full-screen
+  button, **Esc** on the desktop or **Back** on Android leaves full
+  screen, the book still where you were reading.
 - **Reading a book aloud** (Android, for now — see
-  [platforms](platforms.md#reading-a-book-aloud)): the speaker on the
-  book's row reads from the paragraph at the top of the view, and
+  [platforms](platforms.md#reading-a-book-aloud)): *Read aloud* (in the
+  book's **⋯** sheet on a phone, a speaker on its row on a tablet) reads
+  from the paragraph at the top of the view, and
   *Read aloud from here*, in the menu of a passage selected, from that
   paragraph. The voice is the device's own text-to-speech, in the book's
   language (the device's when the book names none); with no voice
   installed for it, Niman says so and offers the system's settings to
   install one, or the default voice. While it reads, a player takes the
-  row's place: stop, the paragraph before and after, play and pause, the
+  row's place, and stays on screen when the controls are hidden: where
+  the voice is, how far into the chapter along its top edge, then stop,
+  the paragraph before and after, play and pause, the
   speed (0.5× to 2×, a tap moves to the next) and a sheet for the voice,
   each with a sample. The sentence spoken is marked and the book follows
   it; scroll away by hand and the voice goes on, **Back to the voice**
@@ -612,9 +644,9 @@ note**, without leaving the file:
   handles on a phone; drag with the mouse on desktop, where a double
   click selects a word and a triple click a paragraph — and pick
   **Annotate** in its menu; the same menu copies the text, or a link to
-  the passage (on a phone, behind ⋮). The **annotate** button on the
-  book's row annotates the passage selected, or the paragraph at the top
-  of the view when nothing is.
+  the passage (on a phone, behind ⋮). **Annotate** on the book's row
+  (in its **⋯** sheet on a phone) annotates the passage selected, or
+  the paragraph at the top of the view when nothing is.
 - In a PDF, **select a passage** and pick **Annotate** in its menu. The
   **annotate** button on the PDF's row annotates the passage selected,
   or the page being read when nothing is — a scanned PDF has no text to
@@ -917,15 +949,15 @@ Android, are
   it is; a copy Android made for the opening is deleted, as it is when the
   screen closes. If the copy fails (no space, a folder that cannot be
   written), a message says so and the screen stays as it was.
-- **Convert to Markdown…**, on the book's row, is there when a library is
+- **Convert to Markdown…**, in the book's **⋯** sheet, is there when a library is
   open: the screen closes and [the question](#converting-a-book-into-notes)
-  is asked. With no library open the button is greyed.
+  is asked. With no library open the entry is greyed.
 
 ## Converting a book into notes
 
 A book in EPUB is read in the note pane like a note, and it can also
 become notes of the library: editable, searchable, linkable, and exportable to another tool.
-**Convert to Markdown…** is on the book's own row in the reader, in the
+**Convert to Markdown…** is in the book's own **⋯** sheet in the reader, in the
 tree's menu on an `.epub` row, in the palette (*Library: Convert EPUB to
 Markdown…*, which converts the book on screen or the one selected, and
 otherwise asks for a file), in *Settings → Maintenance* (a book outside

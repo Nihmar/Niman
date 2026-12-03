@@ -441,6 +441,10 @@ final class CroatianStrings extends Strings {
   String get epubProgressShowTime => 'Prikaži preostalo vrijeme';
   @override
   String get epubProgressShowChapter => 'Prikaži napredak u poglavlju';
+  @override
+  String get epubMoreTooltip => 'Više za ovu knjigu';
+  @override
+  String get epubShowControlsHint => 'Prikaži kontrole';
 
   // Books: read aloud (#1276).
   @override

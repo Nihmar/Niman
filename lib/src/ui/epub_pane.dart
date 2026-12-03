@@ -30,6 +30,7 @@ import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/epub_pane_state.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
+import 'package:niman/src/ui/full_screen.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -123,10 +124,11 @@ final class EpubPane extends StatefulWidget {
   /// marks nothing.
   final AnnotationMarkSource? marks;
 
-  /// Which pane reads its book over the whole screen (#621): its state, or
-  /// null. The shell holds it, to take the window there and to leave on
-  /// Back; null offers no full screen.
-  final ValueNotifier<Object?>? fullScreen;
+  /// What holds the screen (#621): a book's pane, over the shell with the
+  /// system's bars or without them, or null. The shell holds it, to take the
+  /// window there and to leave on Back; null offers no full screen, and a
+  /// tap on the text only shows and hides the row, in place.
+  final ValueNotifier<BookScreen?>? fullScreen;
 
   /// The engine the book is read aloud with (#1276); null for the
   /// platform's, which only Android has for now — elsewhere there is no

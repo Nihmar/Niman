@@ -47,54 +47,51 @@ final class EpubReadAloudBar extends StatelessWidget {
       final next =
           EpubReadAloud.rates[(EpubReadAloud.rates.indexOf(reading.rate) + 1) %
               EpubReadAloud.rates.length];
+      // Two rows, where the voice is over the controls; how far into the
+      // chapter is the bar's top edge, not a row of its own.
       return SafeArea(
         top: false,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.surfaceContainerLow,
-            border: Border(top: BorderSide(color: colors.outlineVariant)),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
-            child: Semantics(
-              container: true,
-              label: AppStrings.readAloud,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            where,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: theme.textTheme.labelMedium,
-                          ),
+        child: ColoredBox(
+          color: colors.surfaceContainerLow,
+          child: Semantics(
+            container: true,
+            label: AppStrings.readAloud,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                LinearProgressIndicator(
+                  key: const Key('read-aloud-track'),
+                  value: fill,
+                  minHeight: 3,
+                  backgroundColor: colors.outlineVariant,
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          where,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelMedium,
                         ),
-                        const SizedBox(width: 8),
-                        Text(
-                          reading.playing
-                              ? voiceName
-                              : AppStrings.readAloudPaused,
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: colors.onSurfaceVariant,
-                          ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        reading.playing
+                            ? voiceName
+                            : AppStrings.readAloudPaused,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: colors.onSurfaceVariant,
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 8, 8, 4),
-                    child: LinearProgressIndicator(
-                      value: fill,
-                      minHeight: 4,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                  Row(
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 2, 8, 4),
+                  child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       IconButton(
@@ -159,8 +156,8 @@ final class EpubReadAloudBar extends StatelessWidget {
                       ),
                     ],
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         ),

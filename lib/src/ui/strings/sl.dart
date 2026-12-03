@@ -445,6 +445,10 @@ final class SlovenianStrings extends Strings {
   String get epubProgressShowTime => 'Pokaži preostali čas';
   @override
   String get epubProgressShowChapter => 'Pokaži napredek v poglavju';
+  @override
+  String get epubMoreTooltip => 'Več za to knjigo';
+  @override
+  String get epubShowControlsHint => 'Pokaži kontrole';
 
   // Books: read aloud (#1276).
   @override

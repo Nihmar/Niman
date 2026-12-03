@@ -331,8 +331,9 @@ Wikilinks and Markdown links alike:
   [organization](organization.md#highlighting-a-pdf-or-a-book)); following
   it goes to the place as any other does.
 
-You rarely write one by hand: the **link** button on the row under a PDF
-or a book copies a link to the place you are reading — the page, or the
+You rarely write one by hand: the **link** button on the row under a PDF,
+or *Copy the link to this place* on a book's row or in its **⋯** sheet,
+copies a link to the place you are reading — the page, or the
 chapter's line at the top of the view — as the library writes links
 (`[[Books/Dune.pdf#page=34|Dune, p. 34]]`, or
 `[Dune, p. 34](Books/Dune.pdf#page=34)` with Markdown links), ready to

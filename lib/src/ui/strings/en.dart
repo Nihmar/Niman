@@ -439,6 +439,10 @@ final class EnglishStrings extends Strings {
   String get epubProgressShowTime => 'Show the time left';
   @override
   String get epubProgressShowChapter => 'Show progress in the chapter';
+  @override
+  String get epubMoreTooltip => 'More for this book';
+  @override
+  String get epubShowControlsHint => 'Show the controls';
 
   // Books: read aloud (#1276).
   @override
