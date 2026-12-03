@@ -5,6 +5,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/dock/dock_handle_reach.dart';
 import 'package:niman/src/ui/dock/dock_overlay.dart';
 import 'package:niman/src/ui/dock/dock_toggles.dart';
 import 'package:niman/src/ui/format_panel_presence.dart';
@@ -379,10 +380,10 @@ final class ShellWideBody {
               key: const Key('panes-island'),
               floating: !zen,
               // A thumb's handle for the dock reaches over the panes' edge
-              // (#849): what stands at that edge, the format panel's
-              // button or the scrollbar, is moved clear of it (#1413).
-              child: Padding(
-                padding: EdgeInsets.only(right: dockHandleReach),
+              // (#849): the toolbar's format panel button stands clear of it
+              // (#1413), the panes keep the width they have.
+              child: DockHandleReach(
+                reach: dockHandleReach,
                 child: Column(
                   children: [
                     // Without a title bar of the app's own (an Android

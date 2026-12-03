@@ -15,6 +15,7 @@ import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/editor/toolbar_layout.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/dock/dock_handle_reach.dart';
 import 'package:niman/src/ui/format_panel_button.dart';
 import 'package:niman/src/ui/format_panel_popover.dart';
 import 'package:niman/src/ui/format_panel_tabs.dart';
@@ -434,22 +435,27 @@ final class NoteToolbarBar extends StatelessWidget {
     final popover = this.popover;
     return TourTarget(
       id: TourTargets.toolbar,
-      child: EditorToolbar(
-        dense: dense,
-        fill: panel == null || !panel.isOpen
-            ? null
-            : FormatPanelTabs(current: panel.tab, onSelected: panel.select),
-        pinned: popover != null
-            ? FormatPanelPopover(
-                state: popover,
-                actions: actions,
-                menus: menus,
-                active: active,
-              )
-            : panel == null
-            ? null
-            : FormatPanelButton(open: panel.isOpen, onPressed: panel.toggle),
-        buttons: _buttons(),
+      // The dock's handle reaches over the row's end: the pinned button
+      // stands clear of it.
+      child: Padding(
+        padding: EdgeInsets.only(right: DockHandleReach.of(context)),
+        child: EditorToolbar(
+          dense: dense,
+          fill: panel == null || !panel.isOpen
+              ? null
+              : FormatPanelTabs(current: panel.tab, onSelected: panel.select),
+          pinned: popover != null
+              ? FormatPanelPopover(
+                  state: popover,
+                  actions: actions,
+                  menus: menus,
+                  active: active,
+                )
+              : panel == null
+              ? null
+              : FormatPanelButton(open: panel.isOpen, onPressed: panel.toggle),
+          buttons: _buttons(),
+        ),
       ),
     );
   }
