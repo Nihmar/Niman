@@ -974,6 +974,10 @@ final class CatalanStrings extends Strings {
   @override
   String get toolbarTools => 'Eines';
   @override
+  String get formatPanelOpen => 'Tauler de format';
+  @override
+  String get formatPanelBack => 'Torna al teclat';
+  @override
   String get editorToolsTitle => "Eines de l'editor";
   @override
   String get toolCountListTitle => 'Compta una llista';

@@ -989,6 +989,10 @@ final class GreekStrings extends Strings {
   @override
   String get toolbarTools => 'Εργαλεία';
   @override
+  String get formatPanelOpen => 'Πίνακας μορφοποίησης';
+  @override
+  String get formatPanelBack => 'Επιστροφή στο πληκτρολόγιο';
+  @override
   String get editorToolsTitle => 'Εργαλεία επεξεργαστή';
   @override
   String get toolCountListTitle => 'Μέτρηση λίστας';

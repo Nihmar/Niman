@@ -34,6 +34,7 @@ import 'package:niman/src/ui/note_dead_links.dart';
 import 'package:niman/src/ui/note_disk.dart';
 import 'package:niman/src/ui/note_edit_commands.dart';
 import 'package:niman/src/ui/note_find_keys.dart';
+import 'package:niman/src/ui/note_format_panel_state.dart';
 import 'package:niman/src/ui/note_frontmatter_panel.dart';
 import 'package:niman/src/ui/note_history_keeper.dart';
 import 'package:niman/src/ui/note_inserts.dart';
@@ -760,6 +761,14 @@ final class NoteViewParts {
   /// keyboard is up (it is the keyboard's row, and in preview there is
   /// nothing to format), so it rides this focus.
   bool get keyboardUp => focus.hasFocus;
+
+  /// The format panel (#1413): the soft keyboard put away, the editor's
+  /// connection kept.
+  late final NoteFormatPanelState formatPanel = NoteFormatPanelState(
+    focus: focus,
+    hideKeyboard: () => sourceViewKey.currentState?.hideKeyboard(),
+    showKeyboard: () => sourceViewKey.currentState?.requestKeyboard(),
+  );
 
   /// The editor's log.
   static const AppLogger log = AppLogger(name: 'editor');

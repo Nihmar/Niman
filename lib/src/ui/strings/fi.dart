@@ -971,6 +971,10 @@ final class FinnishStrings extends Strings {
   @override
   String get toolbarTools => 'Työkalut';
   @override
+  String get formatPanelOpen => 'Muotoilupaneeli';
+  @override
+  String get formatPanelBack => 'Takaisin näppäimistöön';
+  @override
   String get editorToolsTitle => 'Editorin työkalut';
   @override
   String get toolCountListTitle => 'Laske lista';

@@ -974,6 +974,10 @@ final class DutchStrings extends Strings {
   @override
   String get toolbarTools => 'Gereedschap';
   @override
+  String get formatPanelOpen => 'Opmaakpaneel';
+  @override
+  String get formatPanelBack => 'Terug naar het toetsenbord';
+  @override
   String get editorToolsTitle => 'Editorgereedschap';
   @override
   String get toolCountListTitle => 'Lijst tellen';

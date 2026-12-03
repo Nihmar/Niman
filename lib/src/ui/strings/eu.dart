@@ -966,6 +966,10 @@ final class BasqueStrings extends Strings {
   @override
   String get toolbarTools => 'Tresnak';
   @override
+  String get formatPanelOpen => 'Formatu-panela';
+  @override
+  String get formatPanelBack => 'Itzuli teklatura';
+  @override
   String get editorToolsTitle => 'Editorearen tresnak';
   @override
   String get toolCountListTitle => 'Zerrenda zenbatu';

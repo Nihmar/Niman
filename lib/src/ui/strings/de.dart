@@ -976,6 +976,10 @@ final class GermanStrings extends Strings {
   @override
   String get toolbarTools => 'Werkzeuge';
   @override
+  String get formatPanelOpen => 'Format-Panel';
+  @override
+  String get formatPanelBack => 'Zurück zur Tastatur';
+  @override
   String get editorToolsTitle => 'Editor-Werkzeuge';
   @override
   String get toolCountListTitle => 'Liste zählen';

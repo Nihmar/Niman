@@ -985,6 +985,10 @@ final class FrenchStrings extends Strings {
   @override
   String get toolbarTools => 'Outils';
   @override
+  String get formatPanelOpen => 'Panneau de format';
+  @override
+  String get formatPanelBack => 'Retour au clavier';
+  @override
   String get editorToolsTitle => "Outils de l'éditeur";
   @override
   String get toolCountListTitle => 'Compter une liste';

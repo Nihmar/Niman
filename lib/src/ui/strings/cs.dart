@@ -968,6 +968,10 @@ final class CzechStrings extends Strings {
   @override
   String get toolbarTools => 'Nástroje';
   @override
+  String get formatPanelOpen => 'Panel formátování';
+  @override
+  String get formatPanelBack => 'Zpět na klávesnici';
+  @override
   String get editorToolsTitle => 'Nástroje editoru';
   @override
   String get toolCountListTitle => 'Spočítat seznam';

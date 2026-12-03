@@ -971,6 +971,10 @@ final class BosnianStrings extends Strings {
   @override
   String get toolbarTools => 'Alati';
   @override
+  String get formatPanelOpen => 'Panel za formatiranje';
+  @override
+  String get formatPanelBack => 'Nazad na tastaturu';
+  @override
   String get editorToolsTitle => 'Alati uređivača';
   @override
   String get toolCountListTitle => 'Prebroj listu';

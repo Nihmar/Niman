@@ -36,6 +36,14 @@ mixin NoteEditorHandle implements NoteViewHandle {
   );
 
   @override
+  bool handleBack() {
+    final panel = editorParts.formatPanel;
+    if (!panel.isOpen) return false;
+    panel.close();
+    return true;
+  }
+
+  @override
   List<OutlineEntry> get headings => _navigation.headings;
 
   @override

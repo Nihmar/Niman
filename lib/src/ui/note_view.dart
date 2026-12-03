@@ -16,6 +16,7 @@ import 'package:niman/src/ui/hidden_slot.dart';
 import 'package:niman/src/ui/note_editor_handle.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
 import 'package:niman/src/ui/note_footer.dart';
+import 'package:niman/src/ui/note_format_panel.dart';
 import 'package:niman/src/ui/note_links.dart';
 import 'package:niman/src/ui/note_load_error.dart';
 import 'package:niman/src/ui/note_place.dart';
@@ -585,6 +586,7 @@ final class _NoteViewState extends State<NoteView>
     _parts.preview.dispose();
     _parts.activeFormats.dispose();
     _parts.formatKeys.detach();
+    _parts.formatPanel.dispose();
     _parts.focus.dispose();
     _parts.previewScroll.removeListener(_parts.frontmatter.scrolled);
     _parts.sourceScroll.removeListener(_parts.frontmatter.scrolled);
@@ -850,6 +852,11 @@ final class _NoteViewState extends State<NoteView>
             toolbarBelow: !_formatAbove && !_parts.session.loading,
             showToolbar: showToolbar,
             toolbar: _toolbar,
+            panel: NoteFormatPanel(
+              state: _parts.formatPanel,
+              commands: _parts.commands,
+              activeFormats: _parts.activeFormats,
+            ),
           ),
       ],
     );
@@ -862,6 +869,7 @@ final class _NoteViewState extends State<NoteView>
     activeFormats: _parts.activeFormats,
     layout: widget.options.toolbarLayout,
     refocus: _parts.refocus,
+    panel: dense ? null : _parts.formatPanel,
     dense: dense,
   );
 }

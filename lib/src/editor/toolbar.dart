@@ -68,10 +68,24 @@ const double editorToolbarHeight = 32;
 /// commands (editor/md_editing.dart) through the controller.
 final class EditorToolbar extends StatelessWidget {
   /// Creates the toolbar; [buttons] scroll horizontally when they overflow.
-  const new({required this.buttons, this.dense = false, super.key});
+  const new({
+    required this.buttons,
+    this.dense = false,
+    this.after,
+    this.pinned,
+    super.key,
+  });
 
   /// The toolbar buttons, in display order.
   final List<EditorToolbarButton> buttons;
+
+  /// What follows the buttons, in the part that scrolls with them: the
+  /// format panel's tabs (#1413).
+  final Widget? after;
+
+  /// What sits at the row's end, outside the part that scrolls, behind a
+  /// divider: the format panel's button (#1413). The phone's row only.
+  final Widget? pinned;
 
   /// The desktop's toolbar (#173): smaller targets than a thumb needs,
   /// and a divider between kinds of button. The phone's stays full size
@@ -113,25 +127,40 @@ final class EditorToolbar extends StatelessWidget {
   Widget build(BuildContext context) {
     final pad = dense ? 6.0 : 8.0;
     final iconSize = dense ? 18.0 : 20.0;
+    final body = LayoutBuilder(
+      builder: (context, constraints) {
+        final fit = _fitCount(constraints.maxWidth);
+        if (fit == buttons.length) return _row(context, pad, iconSize);
+        // A pointer's toolbar puts what does not fit behind an overflow
+        // menu (#712), where a swipe would hide it; a phone keeps the
+        // horizontal scroll.
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (fit > 0)
+              Flexible(child: _row(context, pad, iconSize, take: fit)),
+            _overflow(context, pad, iconSize, from: fit),
+          ],
+        );
+      },
+    );
+    final pinned = this.pinned;
     return SizedBox(
       height: editorToolbarHeight,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final fit = _fitCount(constraints.maxWidth);
-          if (fit == buttons.length) return _row(context, pad, iconSize);
-          // A pointer's toolbar puts what does not fit behind an overflow
-          // menu (#712), where a swipe would hide it; a phone keeps the
-          // horizontal scroll.
-          return Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (fit > 0)
-                Flexible(child: _row(context, pad, iconSize, take: fit)),
-              _overflow(context, pad, iconSize, from: fit),
-            ],
-          );
-        },
-      ),
+      child: pinned == null
+          ? body
+          : Row(
+              children: [
+                Expanded(child: body),
+                Container(
+                  width: 1,
+                  height: 16,
+                  margin: const EdgeInsets.symmetric(horizontal: 5),
+                  color: Theme.of(context).dividerColor,
+                ),
+                pinned,
+              ],
+            ),
     );
   }
 
@@ -190,6 +219,7 @@ final class EditorToolbar extends StatelessWidget {
               ),
             ),
           ],
+          ?after,
         ],
       ),
     );

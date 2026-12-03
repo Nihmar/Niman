@@ -970,6 +970,10 @@ final class HungarianStrings extends Strings {
   @override
   String get toolbarTools => 'Eszközök';
   @override
+  String get formatPanelOpen => 'Formázási panel';
+  @override
+  String get formatPanelBack => 'Vissza a billentyűzethez';
+  @override
   String get editorToolsTitle => 'Szerkesztő eszközei';
   @override
   String get toolCountListTitle => 'Lista megszámlálása';

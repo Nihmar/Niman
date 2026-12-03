@@ -182,6 +182,11 @@ abstract interface class NoteViewHandle {
   /// the one that left (#1074).
   void takeFocus();
 
+  /// Back, asked of the note first: it closes what it holds over the note —
+  /// the format panel (#1413) — and answers whether there was one, in which
+  /// case Back has been taken and nothing else should leave.
+  bool handleBack();
+
   /// The path of the note on screen, as the shell gave it.
   String get notePath;
 

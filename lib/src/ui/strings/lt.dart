@@ -968,6 +968,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get toolbarTools => 'Įrankiai';
   @override
+  String get formatPanelOpen => 'Formatavimo skydelis';
+  @override
+  String get formatPanelBack => 'Atgal į klaviatūrą';
+  @override
   String get editorToolsTitle => 'Redaktoriaus įrankiai';
   @override
   String get toolCountListTitle => 'Suskaičiuoti sąrašą';

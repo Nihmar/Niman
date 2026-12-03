@@ -972,6 +972,10 @@ final class SpanishStrings extends Strings {
   @override
   String get toolbarTools => 'Herramientas';
   @override
+  String get formatPanelOpen => 'Panel de formato';
+  @override
+  String get formatPanelBack => 'Volver al teclado';
+  @override
   String get editorToolsTitle => 'Herramientas del editor';
   @override
   String get toolCountListTitle => 'Contar una lista';

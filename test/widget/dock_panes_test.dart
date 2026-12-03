@@ -125,6 +125,9 @@ final class _Note implements NoteViewHandle {
   void takeFocus() {}
 
   @override
+  bool handleBack() => false;
+
+  @override
   String get notePath => 'Celestia.md';
 
   @override

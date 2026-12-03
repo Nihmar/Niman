@@ -15,7 +15,10 @@ import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/editor/toolbar_layout.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/format_panel_button.dart';
+import 'package:niman/src/ui/format_panel_tabs.dart';
 import 'package:niman/src/ui/key_map.dart';
+import 'package:niman/src/ui/note_format_panel_state.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tour/tour_steps.dart';
 import 'package:niman/src/ui/tour/tour_targets.dart';
@@ -387,9 +390,16 @@ final class NoteToolbarBar extends StatelessWidget {
     required this.layout,
     this.menus = const {},
     this.history,
+    this.panel,
     this.dense = false,
     super.key,
   });
+
+  /// The format panel the row opens (#1413): its button ends the row, and
+  /// while the panel is open the row keeps undo and redo and gives its
+  /// buttons way to the panel's tabs. Null on the desktop's dense bar, which
+  /// has no soft keyboard to take the place of.
+  final NoteFormatPanelState? panel;
 
   /// Undo and redo, the bar's first two buttons (#1336): what each does, or
   /// null when there is nothing to undo or redo — the button is greyed and
@@ -412,32 +422,48 @@ final class NoteToolbarBar extends StatelessWidget {
   final ToolbarLayout layout;
 
   @override
-  Widget build(BuildContext context) => TourTarget(
-    id: TourTargets.toolbar,
-    child: EditorToolbar(
-      dense: dense,
-      buttons: [
-        if (history case final history?) ...[
-          EditorToolbarButton(
-            key: const Key('toolbar-undo'),
-            icon: Icons.undo,
-            tooltip: tooltipWithKeys(AppStrings.shortcutUndo, _undoKeys()),
-            group: _historyGroup,
-            enabled: history.undo != null,
-            onPressed: history.undo ?? () {},
+  Widget build(BuildContext context) {
+    final panel = this.panel;
+    return TourTarget(
+      id: TourTargets.toolbar,
+      child: EditorToolbar(
+        dense: dense,
+        after: panel == null || !panel.isOpen
+            ? null
+            : FormatPanelTabs(current: panel.tab, onSelected: panel.select),
+        pinned: panel == null
+            ? null
+            : FormatPanelButton(open: panel.isOpen, onPressed: panel.toggle),
+        buttons: _buttons(),
+      ),
+    );
+  }
+
+  List<EditorToolbarButton> _buttons() {
+    return [
+      if (history case final history?) ...[
+        EditorToolbarButton(
+          key: const Key('toolbar-undo'),
+          icon: Icons.undo,
+          tooltip: tooltipWithKeys(AppStrings.shortcutUndo, _undoKeys()),
+          group: _historyGroup,
+          enabled: history.undo != null,
+          onPressed: history.undo ?? () {},
+        ),
+        EditorToolbarButton(
+          key: const Key('toolbar-redo'),
+          icon: Icons.redo,
+          tooltip: tooltipWithKeys(
+            AppStrings.shortcutRedo,
+            _undoKeys(shift: true),
           ),
-          EditorToolbarButton(
-            key: const Key('toolbar-redo'),
-            icon: Icons.redo,
-            tooltip: tooltipWithKeys(
-              AppStrings.shortcutRedo,
-              _undoKeys(shift: true),
-            ),
-            group: _historyGroup,
-            enabled: history.redo != null,
-            onPressed: history.redo ?? () {},
-          ),
-        ],
+          group: _historyGroup,
+          enabled: history.redo != null,
+          onPressed: history.redo ?? () {},
+        ),
+      ],
+      // The panel has them all: the row gives way to its tabs.
+      if (panel?.isOpen != true)
         for (final item in layout.visible)
           EditorToolbarButton(
             key: item.widgetKey,
@@ -451,9 +477,8 @@ final class NoteToolbarBar extends StatelessWidget {
             onPressed: actions[item]!,
             onPressedAt: menus[item],
           ),
-      ],
-    ),
-  );
+    ];
+  }
 }
 
 /// The group of the undo and redo buttons: the dense toolbar divides them

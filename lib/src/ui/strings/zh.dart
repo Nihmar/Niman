@@ -907,6 +907,10 @@ final class ChineseStrings extends Strings {
   @override
   String get toolbarTools => '工具';
   @override
+  String get formatPanelOpen => '格式面板';
+  @override
+  String get formatPanelBack => '返回键盘';
+  @override
   String get editorToolsTitle => '编辑器工具';
   @override
   String get toolCountListTitle => '统计列表';

@@ -120,6 +120,9 @@ final class _Note implements NoteViewHandle {
   void takeFocus() {}
 
   @override
+  bool handleBack() => false;
+
+  @override
   Future<String?> resolveEmbed(String target) async => null;
 }
 

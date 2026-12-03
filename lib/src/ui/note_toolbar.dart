@@ -3,6 +3,7 @@ import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/editor/toolbar_layout.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
 import 'package:niman/src/ui/note_edit_commands.dart';
+import 'package:niman/src/ui/note_format_panel_state.dart';
 import 'package:niman/src/ui/note_view_chrome.dart';
 
 /// The formatting toolbar of an open note (T-UI-08): pure markdown commands
@@ -21,9 +22,13 @@ final class NoteToolbar extends StatelessWidget {
     required this.activeFormats,
     required this.layout,
     required this.refocus,
+    this.panel,
     this.dense = false,
     super.key,
   });
+
+  /// The format panel the row opens (#1413); null on the desktop's bar.
+  final NoteFormatPanelState? panel;
 
   /// What each button does.
   final NoteEditCommands commands;
@@ -52,9 +57,11 @@ final class NoteToolbar extends StatelessWidget {
       listenable: Listenable.merge([
         activeFormats,
         ?surface?.history.availability,
+        ?panel,
       ]),
       builder: (context, _) => NoteToolbarBar(
         dense: dense,
+        panel: panel,
         actions: actions,
         menus: menus,
         active: activeFormats.value,

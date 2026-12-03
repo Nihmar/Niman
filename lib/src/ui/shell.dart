@@ -1649,6 +1649,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
           : null,
       wideBackAvailable: _wideLayout.backAvailable,
       onWideBack: _wideLayout.back,
+      noteTakesBack: _shown.takesBack,
       buildWideSlots: () => _wideLayout.slots(controller),
       zen: _inZen,
       zenTitle: p.basename(_workspace.value.activePath ?? ''),

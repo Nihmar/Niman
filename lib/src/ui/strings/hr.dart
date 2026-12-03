@@ -967,6 +967,10 @@ final class CroatianStrings extends Strings {
   @override
   String get toolbarTools => 'Alati';
   @override
+  String get formatPanelOpen => 'Ploča za oblikovanje';
+  @override
+  String get formatPanelBack => 'Natrag na tipkovnicu';
+  @override
   String get editorToolsTitle => 'Alati uređivača';
   @override
   String get toolCountListTitle => 'Prebroji popis';

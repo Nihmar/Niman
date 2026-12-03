@@ -954,6 +954,10 @@ final class HindiStrings extends Strings {
   @override
   String get toolbarTools => 'उपकरण';
   @override
+  String get formatPanelOpen => 'फ़ॉर्मेट पैनल';
+  @override
+  String get formatPanelBack => 'कीबोर्ड पर वापस';
+  @override
   String get editorToolsTitle => 'संपादक उपकरण';
   @override
   String get toolCountListTitle => 'सूची गिनें';
