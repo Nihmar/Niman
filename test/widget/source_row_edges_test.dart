@@ -91,15 +91,19 @@ Future<void> _place(
 /// in global coordinates. The rows depend on where the caret stands, `live`
 /// drawing the markers of the word it is in.
 List<(int, int, double)> _rows(WidgetTester tester, int length) {
-  final paragraph = tester.renderObject<RenderParagraph>(
-    find
-        .descendant(
+  // The first line's own paragraph, not the first one drawn: a list item of
+  // two lines has a fold arrow before it, an icon drawn as a paragraph too.
+  final paragraph = tester
+      .renderObjectList<RenderParagraph>(
+        find.descendant(
           of: find.byType(MarkdownSourceView),
           matching: find.byType(RichText),
-        )
-        .first,
-  );
-  expect(paragraph.text.toPlainText().length, length);
+        ),
+      )
+      .firstWhere(
+        (paragraph) => paragraph.text.toPlainText().length == length,
+        orElse: () => throw TestFailure('no paragraph of $length characters'),
+      );
   final shift = paragraph.localToGlobal(Offset.zero).dy;
   final rows = <(int, int, double)>[];
   double? bottom;
