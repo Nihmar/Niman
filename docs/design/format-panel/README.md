@@ -85,12 +85,6 @@ annotation, not part of the UI. Active tiles are filled and carry
 
 ## Open questions
 
-- **Desktop: D-1 popover or D-2 docked?** The popover keeps the page whole
-  and closes on a click away, but hides part of it; the dock keeps every
-  control one click from the note and stays open while you type, but takes
-  150 px of the pane's height. Either way the desktop's toolbar row already
-  shows most inline formats, so the panel's own share there is the heading
-  row, the lists and the inserts.
 - **Desktop shortcut:** does the panel get a key of its own? None is drawn.
 - **Where do Columns and the Eisenhower matrix go?** They are toolbar items
   and Insert › entries today but are not in this issue's list.
@@ -122,3 +116,8 @@ annotation, not part of the UI. Active tiles are filled and carry
   case or on DeX the row shows whenever the note has focus, as it does
   today, and the panel opens at a default height since there is no soft
   keyboard to measure.
+- **The desktop gets the popover (D-1).** The ¶ button ends the dense
+  toolbar row and opens B's three tabs in a popover anchored under it,
+  about 380 px wide, with dense 32 px items; a click away or Esc closes
+  it, and it never covers the caret line. D-2, the docked panel, was
+  drawn and set aside.
