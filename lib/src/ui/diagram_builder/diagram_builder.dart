@@ -33,16 +33,21 @@ bool diagramKindHasBuilder(DiagramKind kind) =>
 /// Opens the builder for [kind] over the note: a full-screen page on a
 /// phone, a dialog on the desktop. The Mermaid text to put in the fence
 /// when the person chose Insert, or null when they left.
+///
+/// With [initial] it opens that draft, a block read back from the note, and
+/// its primary button is Save rather than Insert.
 Future<String?> showDiagramBuilder(
   BuildContext context, {
   required DiagramKind kind,
+  DiagramDraft? initial,
 }) {
   assert(diagramKindHasBuilder(kind), '$kind has no builder');
   if (isPhone(context)) {
     return Navigator.of(context).push<String>(
       MaterialPageRoute<String>(
         fullscreenDialog: true,
-        builder: (_) => DiagramBuilder(kind: kind, dialog: false),
+        builder: (_) =>
+            DiagramBuilder(kind: kind, dialog: false, initial: initial),
       ),
     );
   }
@@ -51,7 +56,7 @@ Future<String?> showDiagramBuilder(
     builder: (_) => Dialog(
       key: const Key('diagram-builder-dialog'),
       insetPadding: const EdgeInsets.all(24),
-      child: DiagramBuilder(kind: kind, dialog: true),
+      child: DiagramBuilder(kind: kind, dialog: true, initial: initial),
     ),
   );
 }
@@ -72,7 +77,12 @@ DiagramDraft starterDraft(DiagramKind kind) {
 /// draw and, on the desktop, the Mermaid text written.
 final class DiagramBuilder extends StatefulWidget {
   /// A builder for [kind]; [dialog] when it is the desktop's dialog.
-  const new({required this.kind, required this.dialog, super.key});
+  const new({
+    required this.kind,
+    required this.dialog,
+    this.initial,
+    super.key,
+  });
 
   /// The kind being made.
   final DiagramKind kind;
@@ -80,13 +90,16 @@ final class DiagramBuilder extends StatefulWidget {
   /// Whether it sits in a dialog rather than on a page of its own.
   final bool dialog;
 
+  /// The draft of a block being reopened, or null for a new diagram.
+  final DiagramDraft? initial;
+
   @override
   State<DiagramBuilder> createState() => _DiagramBuilderState();
 }
 
 final class _DiagramBuilderState extends State<DiagramBuilder> {
   late final DiagramBuilderController _controller = DiagramBuilderController(
-    starterDraft(widget.kind),
+    widget.initial ?? starterDraft(widget.kind),
   );
 
   @override
@@ -95,10 +108,21 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
     super.dispose();
   }
 
+  bool get _editing => widget.initial != null;
+
   String get _title => switch (widget.kind) {
-    DiagramKind.pie => AppStrings.diagramBuilderTitlePie,
-    DiagramKind.sequence => AppStrings.diagramBuilderTitleSequence,
-    _ => AppStrings.diagramBuilderTitleFlowchart,
+    DiagramKind.pie =>
+      _editing
+          ? AppStrings.diagramBuilderEditTitlePie
+          : AppStrings.diagramBuilderTitlePie,
+    DiagramKind.sequence =>
+      _editing
+          ? AppStrings.diagramBuilderEditTitleSequence
+          : AppStrings.diagramBuilderTitleSequence,
+    _ =>
+      _editing
+          ? AppStrings.diagramBuilderEditTitleFlowchart
+          : AppStrings.diagramBuilderTitleFlowchart,
   };
 
   DiagramStyle _style(BuildContext context) {
@@ -156,7 +180,11 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
     builder: (context, _) => FilledButton(
       key: const Key('builder-insert'),
       onPressed: _controller.draft.isComplete ? _insert : null,
-      child: Text(AppStrings.diagramBuilderInsert),
+      child: Text(
+        _editing
+            ? AppStrings.diagramBuilderSave
+            : AppStrings.diagramBuilderInsert,
+      ),
     ),
   );
 
@@ -283,3 +311,10 @@ final class _DiagramBuilderState extends State<DiagramBuilder> {
     );
   }
 }
+
+/// The kind of diagram [draft] is.
+DiagramKind diagramKindOfDraft(DiagramDraft draft) => switch (draft) {
+  PieDraft() => DiagramKind.pie,
+  SequenceDraft() => DiagramKind.sequence,
+  _ => DiagramKind.flowchart,
+};

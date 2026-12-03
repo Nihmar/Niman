@@ -5505,4 +5505,114 @@ final class PolishStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Do';
   @override
   String get diagramBuilderNoteAcrossNone => 'Tylko jeden';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Edytuj schemat blokowy';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Edytuj diagram sekwencji';
+  @override
+  String get diagramBuilderEditTitlePie => 'Edytuj wykres kołowy';
+  @override
+  String get diagramBuilderSave => 'Zapisz';
+  @override
+  String get diagramEdit => 'Edytuj diagram';
+  @override
+  String get diagramEditAsText => 'Edytuj jako tekst';
+  @override
+  String get diagramRefusedTitle => 'Tego diagramu nie można tu edytować';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Wiersz $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Ten diagram ma zbyt wiele wierszy, by wygodnie edytować go tutaj. '
+      'Edytuj go jako tekst.';
+  @override
+  String get diagramRefusedNested =>
+      'Ten diagram znajduje się w cytacie lub na liście, do których edytor '
+      'wizualny nie sięga. Edytuj go jako tekst.';
+  @override
+  String get diagramChangedTitle => 'Diagram się zmienił';
+  @override
+  String get diagramChangedBody =>
+      'Diagram w notatce to nie ten, który otwarto: w międzyczasie został '
+      'zmieniony. Zapisanie nadpisałoby tę zmianę.';
+  @override
+  String get diagramChangedAddBelow => 'Dodaj poniżej jako nowy diagram';
+  @override
+  String get diagramIssueComment =>
+      'Zawiera komentarz (wiersz zaczynający się od %%).';
+  @override
+  String get diagramIssueDirective => 'Zawiera dyrektywę %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter => 'Zawiera blok front matter (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Zawiera stylowanie (style, classDef, class, linkStyle lub :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Sprawia, że pole można kliknąć (click lub link).';
+  @override
+  String get diagramIssueSubgraph => 'Zawiera subgraph lub wiersz kierunku.';
+  @override
+  String get diagramIssueBlock =>
+      'Zawiera blok, taki jak alt, loop, opt lub par.';
+  @override
+  String get diagramIssueGroup =>
+      'Grupuje uczestników lub wiadomości za pomocą rect lub box.';
+  @override
+  String get diagramIssueActivation =>
+      'Zawiera aktywację (activate, deactivate, destroy, + lub -).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Numeruje swoje wiadomości (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Zawiera tytuł, linki lub tekst dostępności, których edytor wizualny nie '
+      'zachowuje.';
+  @override
+  String get diagramIssueShape =>
+      'Krok ma kształt, którego edytor wizualny nie oferuje.';
+  @override
+  String get diagramIssueEdge =>
+      'Strzałka jest zapisana w stylu, którego edytor wizualny nie oferuje.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Kilka kroków dzieli jedną strzałkę (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Kilka instrukcji dzieli jeden wiersz (oddzielonych znakiem ;).';
+  @override
+  String get diagramIssueRepeatedDefinition =>
+      'Coś jest zdefiniowane dwa razy.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Wiadomość używa strzałki, której edytor wizualny nie oferuje.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Notatka jest umieszczona przy uczestnikach w sposób, którego edytor '
+      'wizualny nie oferuje.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Identyfikatora nie można zachować w obecnej postaci (jest słowem '
+      'kluczowym lub zawiera myślnik).';
+  @override
+  String get diagramIssueValue => 'Wycinek ma wartość nie większą niż zero.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Edytor wizualny nie zna tej instrukcji.';
+  @override
+  String get diagramIssueSyntaxError =>
+      'Mermaid nie może odczytać tego wiersza.';
+  @override
+  String get diagramIssueWrongKind =>
+      'To nie jest ani wykres kołowy, ani schemat blokowy, ani diagram '
+      'sekwencji.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Edytor wizualny nie mógł zapisać tego diagramu z powrotem dokładnie '
+      'tak, jak jest narysowany.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Wymaga kursora w wykresie kołowym, schemacie blokowym lub diagramie '
+      'sekwencji';
 }

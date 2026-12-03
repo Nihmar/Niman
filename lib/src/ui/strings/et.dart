@@ -5370,4 +5370,109 @@ final class EstonianStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Kuni';
   @override
   String get diagramBuilderNoteAcrossNone => 'Ainult üks';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Muuda vooskeemi';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Muuda jadadiagrammi';
+  @override
+  String get diagramBuilderEditTitlePie => 'Muuda sektordiagrammi';
+  @override
+  String get diagramBuilderSave => 'Salvesta';
+  @override
+  String get diagramEdit => 'Muuda diagrammi';
+  @override
+  String get diagramEditAsText => 'Muuda tekstina';
+  @override
+  String get diagramRefusedTitle => 'Seda diagrammi ei saa siin muuta';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Rida $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Selles diagrammis on liiga palju ridu, et seda siin mugavalt muuta. '
+      'Muuda seda tekstina.';
+  @override
+  String get diagramRefusedNested =>
+      'See diagramm asub tsitaadis või loendis, kuhu redaktor ei ulatu. Muuda '
+      'seda tekstina.';
+  @override
+  String get diagramChangedTitle => 'Diagramm muutus';
+  @override
+  String get diagramChangedBody =>
+      'Märkmes olev diagramm pole see, mille avasid: seda muudeti vahepeal. '
+      'Salvestamine kirjutaks selle muudatuse üle.';
+  @override
+  String get diagramChangedAddBelow => 'Lisa allpool uue diagrammina';
+  @override
+  String get diagramIssueComment =>
+      'Selles on kommentaar (rida, mis algab märkidega %%).';
+  @override
+  String get diagramIssueDirective => 'Selles on direktiiv %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter => 'Selles on päiseplokk (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Selles on stiilid (style, classDef, class, linkStyle või :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'See muudab kasti klõpsatavaks (click või link).';
+  @override
+  String get diagramIssueSubgraph => 'Selles on subgraph või suunarida.';
+  @override
+  String get diagramIssueBlock =>
+      'Selles on plokk, näiteks alt, loop, opt või par.';
+  @override
+  String get diagramIssueGroup =>
+      'Selles on osalejad või sõnumid rühmitatud märksõnadega rect või box.';
+  @override
+  String get diagramIssueActivation =>
+      'Selles on aktiveerimine (activate, deactivate, destroy, + või -).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Selles on sõnumid nummerdatud (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Selles on pealkiri, lingid või ligipääsetavuse tekst, mida redaktor ei '
+      'säilita.';
+  @override
+  String get diagramIssueShape =>
+      'Mõnel sammul on kuju, mida redaktor ei paku.';
+  @override
+  String get diagramIssueEdge =>
+      'Nool on kirjutatud stiilis, mida redaktor ei paku.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Mitu sammu jagavad üht noolt (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Mitu lauset on ühel real (eraldatud märgiga ;).';
+  @override
+  String get diagramIssueRepeatedDefinition =>
+      'Midagi on defineeritud kaks korda.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Sõnum kasutab noolt, mida redaktor ei paku.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Märkus asub osalejate juures viisil, mida redaktor ei paku.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Tunnust ei saa sellisena säilitada (see on märksõna või sisaldab '
+      'sidekriipsu).';
+  @override
+  String get diagramIssueValue => 'Sektori väärtus pole üle nulli.';
+  @override
+  String get diagramIssueUnknownStatement => 'Redaktor ei tunne seda lauset.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid ei saa sellest reast aru.';
+  @override
+  String get diagramIssueWrongKind =>
+      'See pole sektordiagramm, vooskeem ega jadadiagramm.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Redaktor ei suutnud seda diagrammi täpselt sellisena tagasi kirjutada, '
+      'nagu see on joonistatud.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Nõuab kursorit sektordiagrammis, vooskeemis või jadadiagrammis';
 }

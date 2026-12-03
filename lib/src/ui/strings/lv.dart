@@ -5436,4 +5436,110 @@ final class LatvianStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Līdz';
   @override
   String get diagramBuilderNoteAcrossNone => 'Tikai viens';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Rediģēt blokshēmu';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Rediģēt secības diagrammu';
+  @override
+  String get diagramBuilderEditTitlePie => 'Rediģēt sektoru diagrammu';
+  @override
+  String get diagramBuilderSave => 'Saglabāt';
+  @override
+  String get diagramEdit => 'Rediģēt diagrammu';
+  @override
+  String get diagramEditAsText => 'Rediģēt kā tekstu';
+  @override
+  String get diagramRefusedTitle => 'Šo diagrammu šeit nevar rediģēt';
+  @override
+  String diagramRefusedLine(int line, String reason) => '$line. rinda: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Šajā diagrammā ir pārāk daudz rindu, lai to ērti rediģētu šeit. '
+      'Rediģējiet to kā tekstu.';
+  @override
+  String get diagramRefusedNested =>
+      'Šī diagramma atrodas citātā vai sarakstā, kam vizuālais redaktors nevar '
+      'piekļūt. Rediģējiet to kā tekstu.';
+  @override
+  String get diagramChangedTitle => 'Diagramma ir mainīta';
+  @override
+  String get diagramChangedBody =>
+      'Piezīmē esošā diagramma nav tā, ko atvērāt: tā tikmēr tika mainīta. '
+      'Saglabājot šīs izmaiņas tiktu pārrakstītas.';
+  @override
+  String get diagramChangedAddBelow => 'Pievienot zemāk kā jaunu diagrammu';
+  @override
+  String get diagramIssueComment =>
+      'Tajā ir komentārs (rinda, kas sākas ar %%).';
+  @override
+  String get diagramIssueDirective => 'Tajā ir %%{ }%% direktīva.';
+  @override
+  String get diagramIssueFrontMatter => 'Tajā ir front matter bloks (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Tajā ir stils (style, classDef, class, linkStyle vai :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Tā padara lodziņu noklikšķināmu (click vai link).';
+  @override
+  String get diagramIssueSubgraph => 'Tajā ir subgraph vai virziena rinda.';
+  @override
+  String get diagramIssueBlock =>
+      'Tajā ir bloks, piemēram, alt, loop, opt vai par.';
+  @override
+  String get diagramIssueGroup =>
+      'Tā grupē dalībniekus vai ziņojumus ar rect vai box.';
+  @override
+  String get diagramIssueActivation =>
+      'Tajā ir aktivizēšana (activate, deactivate, destroy, + vai -).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Tā numurē savus ziņojumus (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Tajā ir virsraksts, saites vai pieejamības teksts, ko vizuālais '
+      'redaktors neglabā.';
+  @override
+  String get diagramIssueShape =>
+      'Solim ir forma, ko vizuālais redaktors nepiedāvā.';
+  @override
+  String get diagramIssueEdge =>
+      'Bulta ir uzrakstīta stilā, ko vizuālais redaktors nepiedāvā.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Vairāki soļi koplieto vienu bultu (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Vairākas komandas atrodas vienā rindā (atdalītas ar ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Kaut kas ir definēts divreiz.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Ziņojumā izmantota bulta, ko vizuālais redaktors nepiedāvā.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Piezīme novietota pie dalībniekiem tādā veidā, ko vizuālais redaktors '
+      'nepiedāvā.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Identifikatoru nevar saglabāt tādu, kāds tas ir (tas ir atslēgvārds vai '
+      'satur defisi).';
+  @override
+  String get diagramIssueValue => 'Sektora vērtība nav lielāka par nulli.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Vizuālais redaktors šo komandu nepazīst.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid nevar nolasīt šo rindu.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Šī nav ne sektoru diagramma, ne blokshēma, ne secības diagramma.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Vizuālais redaktors nevarēja ierakstīt šo diagrammu atpakaļ tieši tādu, '
+      'kāda tā ir uzzīmēta.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Nepieciešams kursors sektoru diagrammā, blokshēmā vai secības diagrammā';
 }

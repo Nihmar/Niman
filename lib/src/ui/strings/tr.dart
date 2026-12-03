@@ -5389,4 +5389,112 @@ final class TurkishStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Şuraya kadar';
   @override
   String get diagramBuilderNoteAcrossNone => 'Yalnızca biri';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Akış şemasını düzenle';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Sekans diyagramını düzenle';
+  @override
+  String get diagramBuilderEditTitlePie => 'Pasta grafiğini düzenle';
+  @override
+  String get diagramBuilderSave => 'Kaydet';
+  @override
+  String get diagramEdit => 'Diyagramı düzenle';
+  @override
+  String get diagramEditAsText => 'Metin olarak düzenle';
+  @override
+  String get diagramRefusedTitle => 'Bu diyagram burada düzenlenemez';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Satır $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Bu diyagramın satır sayısı burada rahatça düzenlemek için çok fazla. '
+      'Metin olarak düzenleyin.';
+  @override
+  String get diagramRefusedNested =>
+      'Bu diyagram, görsel düzenleyicinin ulaşamadığı bir alıntının ya da '
+      'listenin içinde. Metin olarak düzenleyin.';
+  @override
+  String get diagramChangedTitle => 'Diyagram değişti';
+  @override
+  String get diagramChangedBody =>
+      'Nottaki diyagram, açtığınız diyagram değil: bu arada değiştirilmiş. '
+      'Kaydederseniz bu değişikliğin üzerine yazılır.';
+  @override
+  String get diagramChangedAddBelow => 'Aşağıya yeni diyagram olarak ekle';
+  @override
+  String get diagramIssueComment =>
+      'Bir yorum içeriyor (%% ile başlayan bir satır).';
+  @override
+  String get diagramIssueDirective => 'Bir %%{ }%% yönergesi içeriyor.';
+  @override
+  String get diagramIssueFrontMatter =>
+      'Bir front matter bloğu içeriyor (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Biçimlendirme içeriyor (style, classDef, class, linkStyle veya :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Bir kutuyu tıklanabilir yapıyor (click veya link).';
+  @override
+  String get diagramIssueSubgraph => 'Bir subgraph ya da yön satırı içeriyor.';
+  @override
+  String get diagramIssueBlock =>
+      'alt, loop, opt veya par gibi bir blok içeriyor.';
+  @override
+  String get diagramIssueGroup =>
+      'Katılımcıları veya mesajları rect ya da box ile grupluyor.';
+  @override
+  String get diagramIssueActivation =>
+      'Bir etkinleştirme içeriyor (activate, deactivate, destroy, + veya -).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Mesajlarını numaralandırıyor (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Görsel düzenleyicinin korumadığı bir başlık, bağlantı veya '
+      'erişilebilirlik metni içeriyor.';
+  @override
+  String get diagramIssueShape =>
+      'Bir adımın şekli görsel düzenleyicide sunulmuyor.';
+  @override
+  String get diagramIssueEdge =>
+      'Bir ok, görsel düzenleyicinin sunmadığı bir biçimde yazılmış.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Birkaç adım tek bir oku paylaşıyor (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Birkaç ifade tek satırda (; ile ayrılmış).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Bir şey iki kez tanımlanmış.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Bir mesaj, görsel düzenleyicinin sunmadığı bir ok kullanıyor.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Bir not, katılımcıların üzerinde görsel düzenleyicinin sunmadığı bir '
+      'biçimde duruyor.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Bir kimlik olduğu gibi korunamıyor (anahtar sözcük ya da tire '
+      'içeriyor).';
+  @override
+  String get diagramIssueValue => 'Bir dilimin değeri sıfırdan büyük değil.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Görsel düzenleyici bu ifadeyi tanımıyor.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid bu satırı okuyamıyor.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Bu bir pasta grafiği, akış şeması veya sekans diyagramı değil.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Görsel düzenleyici bu diyagramı çizildiği gibi tam olarak geri '
+      'yazamadı.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'İmlecin bir pasta grafiğinde, akış şemasında veya sekans diyagramında '
+      'olmasını gerektirir';
 }

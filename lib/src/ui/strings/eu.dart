@@ -5493,4 +5493,115 @@ final class BasqueStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Honaino';
   @override
   String get diagramBuilderNoteAcrossNone => 'Bakarra';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Editatu fluxu-diagrama';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Editatu sekuentzia-diagrama';
+  @override
+  String get diagramBuilderEditTitlePie => 'Editatu sektore-diagrama';
+  @override
+  String get diagramBuilderSave => 'Gorde';
+  @override
+  String get diagramEdit => 'Editatu diagrama';
+  @override
+  String get diagramEditAsText => 'Editatu testu gisa';
+  @override
+  String get diagramRefusedTitle => 'Diagrama hau ezin da hemen editatu';
+  @override
+  String diagramRefusedLine(int line, String reason) =>
+      '$line. lerroa: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Diagrama honek errenkada gehiegi ditu hemen erosoki editatzeko. Editatu '
+      'testu gisa.';
+  @override
+  String get diagramRefusedNested =>
+      'Diagrama hau aipu baten edo zerrenda baten barruan dago, eta editoreak '
+      'ezin du bertara iritsi. Editatu testu gisa.';
+  @override
+  String get diagramChangedTitle => 'Diagrama aldatu da';
+  @override
+  String get diagramChangedBody =>
+      'Oharreko diagrama ez da zuk ireki duzuna: bitartean aldatu da. '
+      'Gordetzeak aldaketa hori gainidatziko luke.';
+  @override
+  String get diagramChangedAddBelow => 'Gehitu behean diagrama berri gisa';
+  @override
+  String get diagramIssueComment =>
+      'Iruzkin bat du (%% zeinuekin hasten den lerro bat).';
+  @override
+  String get diagramIssueDirective => '%%{ }%% zuzentarau bat du.';
+  @override
+  String get diagramIssueFrontMatter => 'Goiburu-bloke bat du (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Estiloak ditu (style, classDef, class, linkStyle edo :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Kaxa bat klikagarri egiten du (click edo link).';
+  @override
+  String get diagramIssueSubgraph => 'subgraph bat edo norabide-lerro bat du.';
+  @override
+  String get diagramIssueBlock =>
+      'alt, loop, opt edo par bezalako bloke bat du.';
+  @override
+  String get diagramIssueGroup =>
+      'Parte-hartzaileak edo mezuak rect edo box bidez taldekatzen ditu.';
+  @override
+  String get diagramIssueActivation =>
+      'Aktibazio bat du (activate, deactivate, destroy, + edo -).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Bere mezuak zenbakitzen ditu (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Izenburu bat, estekak edo eskuragarritasun-testua du, editoreak '
+      'gordetzen ez dituenak.';
+  @override
+  String get diagramIssueShape =>
+      'Urrats batek editoreak eskaintzen ez duen forma du.';
+  @override
+  String get diagramIssueEdge =>
+      'Gezi bat editoreak eskaintzen ez duen estilo batean idatzita dago.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Hainbat urratsek gezi bat partekatzen dute (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Hainbat esaldik lerro bat partekatzen dute (; bidez bereizita).';
+  @override
+  String get diagramIssueRepeatedDefinition =>
+      'Zerbait birritan definituta dago.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Mezu batek editoreak eskaintzen ez duen gezi bat erabiltzen du.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Ohar bat parte-hartzaileen gainean editoreak eskaintzen ez duen moduan '
+      'dago jarrita.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Identifikatzaile bat ezin da dagoen bezala gorde (gako-hitza da, edo '
+      'marratxoa du).';
+  @override
+  String get diagramIssueValue =>
+      'Sektore baten balioa ez da zero baino handiagoa.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Editoreak ez du ezagutzen instrukzio hau.';
+  @override
+  String get diagramIssueSyntaxError =>
+      'Mermaid-ek ezin du lerro hau irakurri.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Hau ez da sektore-diagrama, fluxu-diagrama edo sekuentzia-diagrama bat.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Editoreak ezin izan du diagrama hau marraztuta dagoen bezala berriro '
+      'idatzi.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Kurtsorea sektore-diagrama, fluxu-diagrama edo sekuentzia-diagrama '
+      'batean behar du';
 }

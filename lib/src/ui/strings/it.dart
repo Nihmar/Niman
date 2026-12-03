@@ -5473,4 +5473,117 @@ final class ItalianStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Fino a';
   @override
   String get diagramBuilderNoteAcrossNone => 'Solo uno';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Modifica diagramma di flusso';
+  @override
+  String get diagramBuilderEditTitleSequence =>
+      'Modifica diagramma di sequenza';
+  @override
+  String get diagramBuilderEditTitlePie => 'Modifica grafico a torta';
+  @override
+  String get diagramBuilderSave => 'Salva';
+  @override
+  String get diagramEdit => 'Modifica diagramma';
+  @override
+  String get diagramEditAsText => 'Modifica come testo';
+  @override
+  String get diagramRefusedTitle =>
+      'Questo diagramma non si può modificare qui';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Riga $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Questo diagramma ha troppe righe per essere modificato comodamente qui. '
+      'Modificalo come testo.';
+  @override
+  String get diagramRefusedNested =>
+      'Questo diagramma si trova dentro una citazione o un elenco, dove '
+      "l'editor visuale non può raggiungerlo. Modificalo come testo.";
+  @override
+  String get diagramChangedTitle => 'Il diagramma è cambiato';
+  @override
+  String get diagramChangedBody =>
+      'Il diagramma nella nota non è quello che hai aperto: nel frattempo è '
+      'stato modificato. Salvando sovrascriveresti quella modifica.';
+  @override
+  String get diagramChangedAddBelow => 'Aggiungi sotto come nuovo diagramma';
+  @override
+  String get diagramIssueComment =>
+      'Contiene un commento (una riga che inizia con %%).';
+  @override
+  String get diagramIssueDirective => 'Contiene una direttiva %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter =>
+      'Contiene un blocco front matter (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Contiene uno stile (style, classDef, class, linkStyle o :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Rende cliccabile un riquadro (click o link).';
+  @override
+  String get diagramIssueSubgraph =>
+      'Contiene un subgraph o una riga di direzione.';
+  @override
+  String get diagramIssueBlock =>
+      'Contiene un blocco come alt, loop, opt o par.';
+  @override
+  String get diagramIssueGroup =>
+      'Raggruppa partecipanti o messaggi con rect o box.';
+  @override
+  String get diagramIssueActivation =>
+      "Contiene un'attivazione (activate, deactivate, destroy, + o -).";
+  @override
+  String get diagramIssueAutonumber => 'Numera i suoi messaggi (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      "Contiene un titolo, collegamenti o testo di accessibilità che l'editor "
+      'visuale non conserva.';
+  @override
+  String get diagramIssueShape =>
+      "Un passo ha una forma che l'editor visuale non offre.";
+  @override
+  String get diagramIssueEdge =>
+      "Una freccia è scritta in uno stile che l'editor visuale non offre.";
+  @override
+  String get diagramIssueMultiTarget =>
+      'Più passi condividono una freccia (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Più istruzioni condividono una riga (separate da ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Qualcosa è definito due volte.';
+  @override
+  String get diagramIssueMessageArrow =>
+      "Un messaggio usa una freccia che l'editor visuale non offre.";
+  @override
+  String get diagramIssueNotePlacement =>
+      "Una nota è posta sui partecipanti in un modo che l'editor visuale non "
+      'offre.';
+  @override
+  String get diagramIssueIdentifier =>
+      "Un id non può essere mantenuto così com'è (è una parola chiave o "
+      'contiene un trattino).';
+  @override
+  String get diagramIssueValue =>
+      'Una fetta ha un valore non maggiore di zero.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      "L'editor visuale non conosce questa istruzione.";
+  @override
+  String get diagramIssueSyntaxError =>
+      'Mermaid non riesce a leggere questa riga.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Non è un grafico a torta, un diagramma di flusso né un diagramma di '
+      'sequenza.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      "L'editor visuale non è riuscito a riscrivere questo diagramma "
+      'esattamente come è disegnato.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Richiede il cursore in un grafico a torta, un diagramma di flusso o un '
+      'diagramma di sequenza';
 }

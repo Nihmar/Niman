@@ -2728,4 +2728,48 @@ final class AppStrings {
   static String get diagramBuilderNoteAcross => _s.diagramBuilderNoteAcross;
   static String get diagramBuilderNoteAcrossNone =>
       _s.diagramBuilderNoteAcrossNone;
+
+  static String get diagramBuilderEditTitleFlowchart =>
+      _s.diagramBuilderEditTitleFlowchart;
+  static String get diagramBuilderEditTitleSequence =>
+      _s.diagramBuilderEditTitleSequence;
+  static String get diagramBuilderEditTitlePie => _s.diagramBuilderEditTitlePie;
+  static String get diagramBuilderSave => _s.diagramBuilderSave;
+  static String get diagramEdit => _s.diagramEdit;
+  static String get diagramEditAsText => _s.diagramEditAsText;
+  static String get diagramRefusedTitle => _s.diagramRefusedTitle;
+  static String diagramRefusedLine(int line, String reason) =>
+      _s.diagramRefusedLine(line, reason);
+  static String get diagramRefusedTooLarge => _s.diagramRefusedTooLarge;
+  static String get diagramRefusedNested => _s.diagramRefusedNested;
+  static String get diagramChangedTitle => _s.diagramChangedTitle;
+  static String get diagramChangedBody => _s.diagramChangedBody;
+  static String get diagramChangedAddBelow => _s.diagramChangedAddBelow;
+  static String get diagramIssueComment => _s.diagramIssueComment;
+  static String get diagramIssueDirective => _s.diagramIssueDirective;
+  static String get diagramIssueFrontMatter => _s.diagramIssueFrontMatter;
+  static String get diagramIssueStyling => _s.diagramIssueStyling;
+  static String get diagramIssueInteraction => _s.diagramIssueInteraction;
+  static String get diagramIssueSubgraph => _s.diagramIssueSubgraph;
+  static String get diagramIssueBlock => _s.diagramIssueBlock;
+  static String get diagramIssueGroup => _s.diagramIssueGroup;
+  static String get diagramIssueActivation => _s.diagramIssueActivation;
+  static String get diagramIssueAutonumber => _s.diagramIssueAutonumber;
+  static String get diagramIssueMetadata => _s.diagramIssueMetadata;
+  static String get diagramIssueShape => _s.diagramIssueShape;
+  static String get diagramIssueEdge => _s.diagramIssueEdge;
+  static String get diagramIssueMultiTarget => _s.diagramIssueMultiTarget;
+  static String get diagramIssueStatements => _s.diagramIssueStatements;
+  static String get diagramIssueRepeatedDefinition =>
+      _s.diagramIssueRepeatedDefinition;
+  static String get diagramIssueMessageArrow => _s.diagramIssueMessageArrow;
+  static String get diagramIssueNotePlacement => _s.diagramIssueNotePlacement;
+  static String get diagramIssueIdentifier => _s.diagramIssueIdentifier;
+  static String get diagramIssueValue => _s.diagramIssueValue;
+  static String get diagramIssueUnknownStatement =>
+      _s.diagramIssueUnknownStatement;
+  static String get diagramIssueSyntaxError => _s.diagramIssueSyntaxError;
+  static String get diagramIssueWrongKind => _s.diagramIssueWrongKind;
+  static String get diagramIssueNotEquivalent => _s.diagramIssueNotEquivalent;
+  static String get commandNeedDiagramAtCaret => _s.commandNeedDiagramAtCaret;
 }

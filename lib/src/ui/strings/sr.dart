@@ -5452,4 +5452,108 @@ final class SerbianStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Преко до';
   @override
   String get diagramBuilderNoteAcrossNone => 'Само један';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Уреди дијаграм тока';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Уреди секвенцни дијаграм';
+  @override
+  String get diagramBuilderEditTitlePie => 'Уреди кружни дијаграм';
+  @override
+  String get diagramBuilderSave => 'Сачувај';
+  @override
+  String get diagramEdit => 'Уреди дијаграм';
+  @override
+  String get diagramEditAsText => 'Уреди као текст';
+  @override
+  String get diagramRefusedTitle => 'Овај дијаграм овде не може да се уреди';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Ред $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Овај дијаграм има превише редова за удобно уређивање овде. Уредите га '
+      'као текст.';
+  @override
+  String get diagramRefusedNested =>
+      'Овај дијаграм се налази унутар цитата или листе, где му визуелни '
+      'уређивач не може приступити. Уредите га као текст.';
+  @override
+  String get diagramChangedTitle => 'Дијаграм је измењен';
+  @override
+  String get diagramChangedBody =>
+      'Дијаграм у белешци није онај који сте отворили: у међувремену је '
+      'измењен. Чување би преписало ту измену.';
+  @override
+  String get diagramChangedAddBelow => 'Додај испод као нови дијаграм';
+  @override
+  String get diagramIssueComment => 'Садржи коментар (ред који почиње са %%).';
+  @override
+  String get diagramIssueDirective => 'Садржи директиву %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter => 'Садржи блок front matter (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Садржи стилизовање (style, classDef, class, linkStyle или :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Чини корак кликабилним (click или link).';
+  @override
+  String get diagramIssueSubgraph => 'Садржи subgraph или ред са смером.';
+  @override
+  String get diagramIssueBlock =>
+      'Садржи блок као што су alt, loop, opt или par.';
+  @override
+  String get diagramIssueGroup =>
+      'Групише учеснике или поруке помоћу rect или box.';
+  @override
+  String get diagramIssueActivation =>
+      'Садржи активацију (activate, deactivate, destroy, + или -).';
+  @override
+  String get diagramIssueAutonumber => 'Нумерише своје поруке (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Садржи наслов, везе или текст за приступачност које визуелни уређивач '
+      'не чува.';
+  @override
+  String get diagramIssueShape =>
+      'Корак има облик који визуелни уређивач не нуди.';
+  @override
+  String get diagramIssueEdge =>
+      'Стрелица је написана у стилу који визуелни уређивач не нуди.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Више корака дели једну стрелицу (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Више наредби је у једном реду (раздвојених са ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Нешто је дефинисано двапут.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Порука користи стрелицу коју визуелни уређивач не нуди.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Белешка је постављена уз учеснике на начин који визуелни уређивач не '
+      'нуди.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Ид не може да се задржи какав јесте (кључна је реч или садржи цртицу).';
+  @override
+  String get diagramIssueValue => 'Исечак има вредност која није изнад нуле.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Визуелни уређивач не препознаје ову наредбу.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid не може да прочита овај ред.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Ово није кружни дијаграм, дијаграм тока ни секвенцни дијаграм.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Визуелни уређивач није могао да упише овај дијаграм назад тачно онако '
+      'како је нацртан.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Захтева курсор у кружном дијаграму, дијаграму тока или дијаграму '
+      'секвенце';
 }

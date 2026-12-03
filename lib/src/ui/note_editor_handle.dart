@@ -79,6 +79,12 @@ mixin NoteEditorHandle implements NoteViewHandle {
   void insertDiagram() => unawaited(editorParts.diagramInsert.open());
 
   @override
+  bool get caretInDiagram => editorParts.diagramEdit.caretInDiagram;
+
+  @override
+  void editDiagram() => unawaited(editorParts.diagramEdit.editAtCaret());
+
+  @override
   void insertEisenhower() =>
       editorParts.commands.insertEisenhowerMatrixAtCaret();
 }

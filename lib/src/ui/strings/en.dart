@@ -5367,4 +5367,106 @@ final class EnglishStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Across to';
   @override
   String get diagramBuilderNoteAcrossNone => 'Just one';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Edit flowchart';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Edit sequence diagram';
+  @override
+  String get diagramBuilderEditTitlePie => 'Edit pie chart';
+  @override
+  String get diagramBuilderSave => 'Save';
+  @override
+  String get diagramEdit => 'Edit diagram';
+  @override
+  String get diagramEditAsText => 'Edit as text';
+  @override
+  String get diagramRefusedTitle => 'This diagram cannot be edited here';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Line $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'This diagram has too many rows to edit comfortably here. Edit it as '
+      'text.';
+  @override
+  String get diagramRefusedNested =>
+      'This diagram sits inside a quote or a list, where the builder cannot '
+      'reach it. Edit it as text.';
+  @override
+  String get diagramChangedTitle => 'The diagram changed';
+  @override
+  String get diagramChangedBody =>
+      'The diagram in the note is not the one you opened: it was changed in '
+      'the meantime. Saving would overwrite that change.';
+  @override
+  String get diagramChangedAddBelow => 'Add below as a new diagram';
+  @override
+  String get diagramIssueComment =>
+      'It has a comment (a line that starts with %%).';
+  @override
+  String get diagramIssueDirective => 'It has a %%{ }%% directive.';
+  @override
+  String get diagramIssueFrontMatter => 'It has a front matter block (---).';
+  @override
+  String get diagramIssueStyling =>
+      'It has styling (style, classDef, class, linkStyle or :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'It makes a box clickable (click or link).';
+  @override
+  String get diagramIssueSubgraph => 'It has a subgraph or a direction line.';
+  @override
+  String get diagramIssueBlock =>
+      'It has a block such as alt, loop, opt or par.';
+  @override
+  String get diagramIssueGroup =>
+      'It groups participants or messages with rect or box.';
+  @override
+  String get diagramIssueActivation =>
+      'It has an activation (activate, deactivate, destroy, + or -).';
+  @override
+  String get diagramIssueAutonumber => 'It numbers its messages (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'It has a title, links or accessibility text that the builder does not '
+      'keep.';
+  @override
+  String get diagramIssueShape =>
+      'A step has a shape the builder does not offer.';
+  @override
+  String get diagramIssueEdge =>
+      'An arrow is written in a style the builder does not offer.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Several steps share one arrow (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Several statements share one line (separated by ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Something is defined twice.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'A message uses an arrow the builder does not offer.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'A note sits on participants in a way the builder does not offer.';
+  @override
+  String get diagramIssueIdentifier =>
+      'An id cannot be kept as it is (it is a keyword, or it has a dash).';
+  @override
+  String get diagramIssueValue => 'A slice has a value that is not above zero.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'The builder does not know this statement.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid cannot read this line.';
+  @override
+  String get diagramIssueWrongKind =>
+      'This is not a pie chart, a flowchart or a sequence diagram.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'The builder could not write this diagram back exactly as it is drawn.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Needs the caret in a pie chart, flowchart or sequence diagram';
 }

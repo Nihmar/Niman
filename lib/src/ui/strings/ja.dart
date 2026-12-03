@@ -5032,4 +5032,88 @@ final class JapaneseStrings extends Strings {
   String get diagramBuilderNoteAcross => '範囲の終点';
   @override
   String get diagramBuilderNoteAcrossNone => '1つだけ';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'フローチャートを編集';
+  @override
+  String get diagramBuilderEditTitleSequence => 'シーケンス図を編集';
+  @override
+  String get diagramBuilderEditTitlePie => '円グラフを編集';
+  @override
+  String get diagramBuilderSave => '保存';
+  @override
+  String get diagramEdit => '図を編集';
+  @override
+  String get diagramEditAsText => 'テキストとして編集';
+  @override
+  String get diagramRefusedTitle => 'この図はここでは編集できません';
+  @override
+  String diagramRefusedLine(int line, String reason) => '$line行目: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'この図は行数が多すぎて、ここでは快適に編集できません。テキストとして編集してください。';
+  @override
+  String get diagramRefusedNested =>
+      'この図は引用またはリストの中にあり、ビジュアルエディタでは扱えません。テキストとして編集してください。';
+  @override
+  String get diagramChangedTitle => '図が変更されました';
+  @override
+  String get diagramChangedBody =>
+      'ノート内の図は、開いたときのものではありません。その間に変更されています。保存するとその変更を上書きします。';
+  @override
+  String get diagramChangedAddBelow => '新しい図として下に追加';
+  @override
+  String get diagramIssueComment => 'コメント(%%で始まる行)があります。';
+  @override
+  String get diagramIssueDirective => '%%{ }%% ディレクティブがあります。';
+  @override
+  String get diagramIssueFrontMatter => 'フロントマターのブロック(---)があります。';
+  @override
+  String get diagramIssueStyling =>
+      'スタイル(style、classDef、class、linkStyle、:::)があります。';
+  @override
+  String get diagramIssueInteraction => 'ボックスをクリック可能にしています(click または link)。';
+  @override
+  String get diagramIssueSubgraph => 'subgraph または方向指定の行があります。';
+  @override
+  String get diagramIssueBlock => 'alt、loop、opt、par などのブロックがあります。';
+  @override
+  String get diagramIssueGroup => 'rect または box で参加者やメッセージをグループ化しています。';
+  @override
+  String get diagramIssueActivation =>
+      'アクティベーション(activate、deactivate、destroy、+、-)があります。';
+  @override
+  String get diagramIssueAutonumber => 'メッセージに番号を付けています(autonumber)。';
+  @override
+  String get diagramIssueMetadata =>
+      'ビジュアルエディタが保持しないタイトル、リンク、アクセシビリティ用テキストがあります。';
+  @override
+  String get diagramIssueShape => 'ビジュアルエディタにない形のステップがあります。';
+  @override
+  String get diagramIssueEdge => 'ビジュアルエディタにない書き方の矢印があります。';
+  @override
+  String get diagramIssueMultiTarget => '複数のステップが1本の矢印を共有しています(A & B --> C)。';
+  @override
+  String get diagramIssueStatements => '1行に複数の文があります(;で区切られています)。';
+  @override
+  String get diagramIssueRepeatedDefinition => '同じものが2回定義されています。';
+  @override
+  String get diagramIssueMessageArrow => 'ビジュアルエディタにない矢印をメッセージが使っています。';
+  @override
+  String get diagramIssueNotePlacement => 'ビジュアルエディタにない形でメモが参加者に付いています。';
+  @override
+  String get diagramIssueIdentifier => 'IDをそのまま保持できません(キーワードであるか、ダッシュを含んでいます)。';
+  @override
+  String get diagramIssueValue => '項目の値が0より大きくありません。';
+  @override
+  String get diagramIssueUnknownStatement => 'ビジュアルエディタが認識できない文です。';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid はこの行を読み取れません。';
+  @override
+  String get diagramIssueWrongKind => '円グラフ、フローチャート、シーケンス図のいずれでもありません。';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'ビジュアルエディタは、この図を描かれているとおりに書き戻せませんでした。';
+  @override
+  String get commandNeedDiagramAtCaret => '円グラフ、フローチャート、シーケンス図の中にカーソルが必要です';
 }

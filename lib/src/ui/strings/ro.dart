@@ -5510,6 +5510,115 @@ final class RomanianStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Peste, până la';
   @override
   String get diagramBuilderNoteAcrossNone => 'Doar unul';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Editează diagrama de flux';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Editează diagrama de secvență';
+  @override
+  String get diagramBuilderEditTitlePie => 'Editează diagrama circulară';
+  @override
+  String get diagramBuilderSave => 'Salvează';
+  @override
+  String get diagramEdit => 'Editează diagrama';
+  @override
+  String get diagramEditAsText => 'Editează ca text';
+  @override
+  String get diagramRefusedTitle => 'Această diagramă nu poate fi editată aici';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Linia $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Această diagramă are prea multe rânduri pentru a fi editată comod aici. '
+      'Editeaz-o ca text.';
+  @override
+  String get diagramRefusedNested =>
+      'Această diagramă se află într-un citat sau într-o listă, unde editorul '
+      'vizual nu o poate atinge. Editeaz-o ca text.';
+  @override
+  String get diagramChangedTitle => 'Diagrama s-a schimbat';
+  @override
+  String get diagramChangedBody =>
+      'Diagrama din notă nu este cea pe care ai deschis-o: a fost modificată '
+      'între timp. Salvarea ar suprascrie acea modificare.';
+  @override
+  String get diagramChangedAddBelow => 'Adaugă dedesubt ca diagramă nouă';
+  @override
+  String get diagramIssueComment =>
+      'Conține un comentariu (o linie care începe cu %%).';
+  @override
+  String get diagramIssueDirective => 'Conține o directivă %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter => 'Conține un bloc front matter (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Conține stilizare (style, classDef, class, linkStyle sau :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Face o casetă clicabilă (click sau link).';
+  @override
+  String get diagramIssueSubgraph =>
+      'Conține un subgraph sau o linie de direcție.';
+  @override
+  String get diagramIssueBlock =>
+      'Conține un bloc precum alt, loop, opt sau par.';
+  @override
+  String get diagramIssueGroup =>
+      'Grupează participanți sau mesaje cu rect sau box.';
+  @override
+  String get diagramIssueActivation =>
+      'Conține o activare (activate, deactivate, destroy, + sau -).';
+  @override
+  String get diagramIssueAutonumber => 'Își numerotează mesajele (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Conține un titlu, linkuri sau text de accesibilitate pe care editorul '
+      'vizual nu le păstrează.';
+  @override
+  String get diagramIssueShape =>
+      'Un pas are o formă pe care editorul vizual nu o oferă.';
+  @override
+  String get diagramIssueEdge =>
+      'O săgeată este scrisă într-un stil pe care editorul vizual nu îl oferă.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Mai mulți pași au o singură săgeată comună (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Mai multe instrucțiuni se află pe aceeași linie (separate prin ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Ceva este definit de două ori.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Un mesaj folosește o săgeată pe care editorul vizual nu o oferă.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'O notă este plasată pe participanți într-un mod pe care editorul vizual '
+      'nu îl oferă.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Un id nu poate fi păstrat ca atare (este un cuvânt cheie sau conține o '
+      'liniuță).';
+  @override
+  String get diagramIssueValue =>
+      'O felie are o valoare care nu este peste zero.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Editorul vizual nu cunoaște această instrucțiune.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid nu poate citi această linie.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Aceasta nu este o diagramă circulară, o diagramă de flux sau o diagramă '
+      'de secvență.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Editorul vizual nu a putut scrie diagrama înapoi exact așa cum este '
+      'desenată.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Necesită cursorul într-o diagramă circulară, o diagramă de flux sau o '
+      'diagramă de secvență';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

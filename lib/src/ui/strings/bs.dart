@@ -5460,4 +5460,106 @@ final class BosnianStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Sve do';
   @override
   String get diagramBuilderNoteAcrossNone => 'Samo jedan';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Uređivanje dijagrama toka';
+  @override
+  String get diagramBuilderEditTitleSequence =>
+      'Uređivanje sekvencijskog dijagrama';
+  @override
+  String get diagramBuilderEditTitlePie => 'Uređivanje kružnog dijagrama';
+  @override
+  String get diagramBuilderSave => 'Spremi';
+  @override
+  String get diagramEdit => 'Uredi dijagram';
+  @override
+  String get diagramEditAsText => 'Uredi kao tekst';
+  @override
+  String get diagramRefusedTitle => 'Ovaj dijagram se ne može urediti ovdje';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Red $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Ovaj dijagram ima previše redova za udobno uređivanje ovdje. Uredi ga '
+      'kao tekst.';
+  @override
+  String get diagramRefusedNested =>
+      'Ovaj dijagram se nalazi unutar citata ili liste, gdje ga uređivač ne '
+      'može dohvatiti. Uredi ga kao tekst.';
+  @override
+  String get diagramChangedTitle => 'Dijagram je promijenjen';
+  @override
+  String get diagramChangedBody =>
+      'Dijagram u bilješci nije onaj koji si otvorio: u međuvremenu je '
+      'promijenjen. Spremanjem bi se prepisala ta promjena.';
+  @override
+  String get diagramChangedAddBelow => 'Dodaj ispod kao novi dijagram';
+  @override
+  String get diagramIssueComment => 'Ima komentar (red koji počinje sa %%).';
+  @override
+  String get diagramIssueDirective => 'Ima direktivu %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter => 'Ima front matter blok (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Ima stilove (style, classDef, class, linkStyle ili :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Čini korak klikabilnim (click ili link).';
+  @override
+  String get diagramIssueSubgraph => 'Ima subgraph ili red sa smjerom.';
+  @override
+  String get diagramIssueBlock => 'Ima blok kao što je alt, loop, opt ili par.';
+  @override
+  String get diagramIssueGroup =>
+      'Grupiše učesnike ili poruke pomoću rect ili box.';
+  @override
+  String get diagramIssueActivation =>
+      'Ima aktivaciju (activate, deactivate, destroy, + ili -).';
+  @override
+  String get diagramIssueAutonumber => 'Numeriše svoje poruke (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Ima naslov, veze ili tekst za pristupačnost koje uređivač ne čuva.';
+  @override
+  String get diagramIssueShape => 'Korak ima oblik koji uređivač ne nudi.';
+  @override
+  String get diagramIssueEdge =>
+      'Strelica je napisana u stilu koji uređivač ne nudi.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Više koraka dijeli jednu strelicu (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Više naredbi dijeli jedan red (odvojeno sa ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Nešto je definisano dvaput.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Poruka koristi strelicu koju uređivač ne nudi.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Bilješka je postavljena na učesnike na način koji uređivač ne nudi.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Identifikator se ne može zadržati onakav kakav je (ključna je riječ ili '
+      'ima crticu).';
+  @override
+  String get diagramIssueValue =>
+      'Isječak ima vrijednost koja nije veća od nule.';
+  @override
+  String get diagramIssueUnknownStatement => 'Uređivač ne poznaje ovu naredbu.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid ne može pročitati ovaj red.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Ovo nije kružni dijagram, dijagram toka ni sekvencijski dijagram.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Uređivač nije mogao zapisati ovaj dijagram nazad tačno onako kako je '
+      'nacrtan.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Zahtijeva kursor u kružnom dijagramu, dijagramu toka ili dijagramu '
+      'sekvence';
 }

@@ -5451,4 +5451,118 @@ final class SwedishStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Över till';
   @override
   String get diagramBuilderNoteAcrossNone => 'Bara en';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Redigera flödesschema';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Redigera sekvensdiagram';
+  @override
+  String get diagramBuilderEditTitlePie => 'Redigera cirkeldiagram';
+  @override
+  String get diagramBuilderSave => 'Spara';
+  @override
+  String get diagramEdit => 'Redigera diagram';
+  @override
+  String get diagramEditAsText => 'Redigera som text';
+  @override
+  String get diagramRefusedTitle => 'Det här diagrammet kan inte redigeras här';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Rad $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Det här diagrammet har för många rader för att redigeras bekvämt här. '
+      'Redigera det som text.';
+  @override
+  String get diagramRefusedNested =>
+      'Det här diagrammet ligger i ett citat eller en lista, dit den visuella '
+      'redigeraren inte når. Redigera det som text.';
+  @override
+  String get diagramChangedTitle => 'Diagrammet har ändrats';
+  @override
+  String get diagramChangedBody =>
+      'Diagrammet i anteckningen är inte det du öppnade: det har ändrats under '
+      'tiden. Om du sparar skriver du över den ändringen.';
+  @override
+  String get diagramChangedAddBelow =>
+      'Lägg till nedanför som ett nytt diagram';
+  @override
+  String get diagramIssueComment =>
+      'Det innehåller en kommentar (en rad som börjar med %%).';
+  @override
+  String get diagramIssueDirective => 'Det innehåller ett %%{ }%%-direktiv.';
+  @override
+  String get diagramIssueFrontMatter =>
+      'Det innehåller ett front matter-block (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Det innehåller formatering (style, classDef, class, linkStyle eller '
+      ':::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Det gör en ruta klickbar (click eller link).';
+  @override
+  String get diagramIssueSubgraph =>
+      'Det innehåller en subgraph eller en riktningsrad.';
+  @override
+  String get diagramIssueBlock =>
+      'Det innehåller ett block som alt, loop, opt eller par.';
+  @override
+  String get diagramIssueGroup =>
+      'Det grupperar deltagare eller meddelanden med rect eller box.';
+  @override
+  String get diagramIssueActivation =>
+      'Det innehåller en aktivering (activate, deactivate, destroy, + eller '
+      '-).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Det numrerar sina meddelanden (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Det innehåller en titel, länkar eller tillgänglighetstext som den '
+      'visuella redigeraren inte behåller.';
+  @override
+  String get diagramIssueShape =>
+      'Ett steg har en form som den visuella redigeraren inte erbjuder.';
+  @override
+  String get diagramIssueEdge =>
+      'En pil är skriven i en stil som den visuella redigeraren inte erbjuder.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Flera steg delar en pil (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Flera satser står på en rad (avgränsade med ;).';
+  @override
+  String get diagramIssueRepeatedDefinition =>
+      'Något är definierat två gånger.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Ett meddelande använder en pil som den visuella redigeraren inte '
+      'erbjuder.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'En anteckning sitter på deltagare på ett sätt som den visuella '
+      'redigeraren inte erbjuder.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Ett id kan inte behållas som det är (det är ett nyckelord eller har ett '
+      'bindestreck).';
+  @override
+  String get diagramIssueValue =>
+      'Ett segment har ett värde som inte är över noll.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Den visuella redigeraren känner inte igen den här satsen.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid kan inte läsa den här raden.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Det här är inget cirkeldiagram, flödesschema eller sekvensdiagram.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Den visuella redigeraren kunde inte skriva tillbaka diagrammet exakt '
+      'som det är ritat.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Kräver markören i ett cirkeldiagram, flödesschema eller sekvensdiagram';
 }

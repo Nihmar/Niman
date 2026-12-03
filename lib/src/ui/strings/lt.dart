@@ -5496,4 +5496,113 @@ final class LithuanianStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Iki';
   @override
   String get diagramBuilderNoteAcrossNone => 'Tik vienas';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Redaguoti srautų diagramą';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Redaguoti sekų diagramą';
+  @override
+  String get diagramBuilderEditTitlePie => 'Redaguoti skritulinę diagramą';
+  @override
+  String get diagramBuilderSave => 'Išsaugoti';
+  @override
+  String get diagramEdit => 'Redaguoti diagramą';
+  @override
+  String get diagramEditAsText => 'Redaguoti kaip tekstą';
+  @override
+  String get diagramRefusedTitle => 'Šios diagramos čia redaguoti negalima';
+  @override
+  String diagramRefusedLine(int line, String reason) => '$line eilutė: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Šioje diagramoje per daug eilučių, kad ją būtų patogu redaguoti čia. '
+      'Redaguokite ją kaip tekstą.';
+  @override
+  String get diagramRefusedNested =>
+      'Ši diagrama yra citatoje arba sąraše, kurio vaizdinis redaktorius '
+      'pasiekti negali. Redaguokite ją kaip tekstą.';
+  @override
+  String get diagramChangedTitle => 'Diagrama pasikeitė';
+  @override
+  String get diagramChangedBody =>
+      'Pastaboje esanti diagrama nėra ta, kurią atidarėte: ji buvo pakeista '
+      'per tą laiką. Išsaugojus tas pakeitimas būtų perrašytas.';
+  @override
+  String get diagramChangedAddBelow => 'Pridėti žemiau kaip naują diagramą';
+  @override
+  String get diagramIssueComment =>
+      'Joje yra komentaras (eilutė, prasidedanti %%).';
+  @override
+  String get diagramIssueDirective => 'Joje yra %%{ }%% direktyva.';
+  @override
+  String get diagramIssueFrontMatter => 'Joje yra front matter blokas (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Joje yra stilius (style, classDef, class, linkStyle arba :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Ji daro langelį spustelėjamą (click arba link).';
+  @override
+  String get diagramIssueSubgraph => 'Joje yra subgraph arba krypties eilutė.';
+  @override
+  String get diagramIssueBlock =>
+      'Joje yra blokas, pavyzdžiui, alt, loop, opt arba par.';
+  @override
+  String get diagramIssueGroup =>
+      'Ji grupuoja dalyvius ar žinutes naudodama rect arba box.';
+  @override
+  String get diagramIssueActivation =>
+      'Joje yra aktyvinimas (activate, deactivate, destroy, + arba -).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Ji numeruoja savo žinutes (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Joje yra pavadinimas, nuorodos arba prieigos tekstas, kurių vaizdinis '
+      'redaktorius nesaugo.';
+  @override
+  String get diagramIssueShape =>
+      'Žingsnis turi formą, kurios vaizdinis redaktorius nesiūlo.';
+  @override
+  String get diagramIssueEdge =>
+      'Rodyklė parašyta stiliumi, kurio vaizdinis redaktorius nesiūlo.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Keli žingsniai dalijasi viena rodykle (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Kelios komandos yra vienoje eilutėje (atskirtos ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Kažkas apibrėžta du kartus.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Žinutė naudoja rodyklę, kurios vaizdinis redaktorius nesiūlo.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Pastaba pritvirtinta prie dalyvių taip, kaip vaizdinis redaktorius '
+      'nesiūlo.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Identifikatoriaus negalima palikti tokio, koks yra (tai raktažodis arba '
+      'jame yra brūkšnelis).';
+  @override
+  String get diagramIssueValue => 'Sektoriaus reikšmė nėra didesnė už nulį.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Vaizdinis redaktorius nepažįsta šios komandos.';
+  @override
+  String get diagramIssueSyntaxError =>
+      'Mermaid negali perskaityti šios eilutės.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Tai nėra nei skritulinė diagrama, nei srautų diagrama, nei sekų '
+      'diagrama.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Vaizdinis redaktorius negalėjo užrašyti šios diagramos atgal tiksliai '
+      'taip, kaip ji nupiešta.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Reikalingas žymeklis skritulinėje diagramoje, srautų diagramoje arba '
+      'sekų diagramoje';
 }

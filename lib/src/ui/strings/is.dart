@@ -5426,4 +5426,111 @@ final class IcelandicStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Þvert að';
   @override
   String get diagramBuilderNoteAcrossNone => 'Bara einn';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Breyta flæðiriti';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Breyta runuriti';
+  @override
+  String get diagramBuilderEditTitlePie => 'Breyta skífuriti';
+  @override
+  String get diagramBuilderSave => 'Vista';
+  @override
+  String get diagramEdit => 'Breyta riti';
+  @override
+  String get diagramEditAsText => 'Breyta sem texta';
+  @override
+  String get diagramRefusedTitle => 'Ekki er hægt að breyta þessu riti hér';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Lína $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Þetta rit hefur of margar raðir til að hægt sé að breyta því þægilega '
+      'hér. Breyttu því sem texta.';
+  @override
+  String get diagramRefusedNested =>
+      'Þetta rit er inni í tilvitnun eða lista þar sem ritillinn nær ekki til '
+      'þess. Breyttu því sem texta.';
+  @override
+  String get diagramChangedTitle => 'Ritinu var breytt';
+  @override
+  String get diagramChangedBody =>
+      'Ritið í minnispunktinum er ekki það sem þú opnaðir: því var breytt á '
+      'meðan. Ef þú vistar yfirskrifast sú breyting.';
+  @override
+  String get diagramChangedAddBelow => 'Bæta við neðan við sem nýju riti';
+  @override
+  String get diagramIssueComment =>
+      'Það inniheldur athugasemd (lína sem byrjar á %%).';
+  @override
+  String get diagramIssueDirective => 'Það inniheldur tilskipun %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter => 'Það inniheldur haus-reit (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Það inniheldur stíla (style, classDef, class, linkStyle eða :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Það gerir kassa smellanlegan (click eða link).';
+  @override
+  String get diagramIssueSubgraph => 'Það inniheldur subgraph eða stefnulínu.';
+  @override
+  String get diagramIssueBlock =>
+      'Það inniheldur blokk á borð við alt, loop, opt eða par.';
+  @override
+  String get diagramIssueGroup =>
+      'Það hópar þátttakendum eða skilaboðum með rect eða box.';
+  @override
+  String get diagramIssueActivation =>
+      'Það inniheldur virkjun (activate, deactivate, destroy, + eða -).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Það númerar skilaboðin sín (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Það inniheldur titil, tengla eða aðgengistexta sem ritillinn geymir '
+      'ekki.';
+  @override
+  String get diagramIssueShape =>
+      'Skref hefur lögun sem ritillinn býður ekki upp á.';
+  @override
+  String get diagramIssueEdge =>
+      'Ör er skrifuð í stíl sem ritillinn býður ekki upp á.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Mörg skref deila einni ör (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Margar skipanir deila einni línu (aðskildar með ;).';
+  @override
+  String get diagramIssueRepeatedDefinition =>
+      'Eitthvað er skilgreint tvisvar.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Skilaboð nota ör sem ritillinn býður ekki upp á.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Athugasemd er sett á þátttakendur á hátt sem ritillinn býður ekki upp '
+      'á.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Ekki er hægt að halda auðkenni eins og það er (það er lykilorð eða '
+      'hefur bandstrik).';
+  @override
+  String get diagramIssueValue => 'Sneið hefur gildi sem er ekki yfir núlli.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Ritillinn þekkir ekki þessa skipun.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid getur ekki lesið þessa línu.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Þetta er hvorki skífurit, flæðirit né runurit.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Ritillinn gat ekki skrifað þetta rit til baka nákvæmlega eins og það er '
+      'teiknað.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Krefst bendils í skífuriti, flæðiriti eða runuriti';
 }

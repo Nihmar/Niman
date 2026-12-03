@@ -26,6 +26,8 @@ typedef MenuCommand = MarkdownEdit Function(String text, TextSelection sel);
 /// sub-items, and left out where there are none. [lookUp], when there is
 /// one, is Look up (#1385), which the menu draws with the spelling's
 /// entries (its [ContextMenuAction.word]).
+/// [onEditDiagram], when there is one, is Edit diagram (#1415), offered while
+/// the caret is in a diagram the builder can reopen.
 ContextMenuPart editorMenu({
   required Set<ToolbarItem> active,
   required int headingLevel,
@@ -33,6 +35,7 @@ ContextMenuPart editorMenu({
   required VoidCallback onImage,
   required VoidCallback onFootnote,
   required VoidCallback onDiagram,
+  VoidCallback? onEditDiagram,
   VoidCallback? onPasteMarkdown,
   bool pastesPlain = false,
   VoidCallback? onMoveToTasks,
@@ -87,6 +90,16 @@ ContextMenuPart editorMenu({
 
   return [
     if (lookUp != null) [lookUp],
+    if (onEditDiagram != null)
+      [
+        ContextMenuAction(
+          id: 'menu-edit-diagram',
+          label: AppStrings.diagramEdit,
+          icon: Icons.edit_outlined,
+          leads: true,
+          onPressed: onEditDiagram,
+        ),
+      ],
     if (onMoveToTasks != null && moves != MoveAvailability.none)
       [
         ContextMenuAction(

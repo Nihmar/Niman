@@ -5403,4 +5403,111 @@ final class DanishStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Hen til';
   @override
   String get diagramBuilderNoteAcrossNone => 'Kun én';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Rediger rutediagram';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Rediger sekvensdiagram';
+  @override
+  String get diagramBuilderEditTitlePie => 'Rediger cirkeldiagram';
+  @override
+  String get diagramBuilderSave => 'Gem';
+  @override
+  String get diagramEdit => 'Rediger diagram';
+  @override
+  String get diagramEditAsText => 'Rediger som tekst';
+  @override
+  String get diagramRefusedTitle => 'Dette diagram kan ikke redigeres her';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Linje $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Dette diagram har for mange rækker til at redigere komfortabelt her. '
+      'Rediger det som tekst.';
+  @override
+  String get diagramRefusedNested =>
+      'Dette diagram ligger i et citat eller en liste, hvor editoren ikke kan '
+      'nå det. Rediger det som tekst.';
+  @override
+  String get diagramChangedTitle => 'Diagrammet er ændret';
+  @override
+  String get diagramChangedBody =>
+      'Diagrammet i noten er ikke det, du åbnede: det er blevet ændret i '
+      'mellemtiden. Hvis du gemmer, overskrives den ændring.';
+  @override
+  String get diagramChangedAddBelow => 'Tilføj nedenfor som nyt diagram';
+  @override
+  String get diagramIssueComment =>
+      'Det har en kommentar (en linje, der starter med %%).';
+  @override
+  String get diagramIssueDirective => 'Det har et %%{ }%%-direktiv.';
+  @override
+  String get diagramIssueFrontMatter => 'Det har en front matter-blok (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Det har styling (style, classDef, class, linkStyle eller :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Det gør et trin klikbart (click eller link).';
+  @override
+  String get diagramIssueSubgraph =>
+      'Det har en subgraph eller en retningslinje.';
+  @override
+  String get diagramIssueBlock =>
+      'Det har en blok som alt, loop, opt eller par.';
+  @override
+  String get diagramIssueGroup =>
+      'Det grupperer deltagere eller beskeder med rect eller box.';
+  @override
+  String get diagramIssueActivation =>
+      'Det har en aktivering (activate, deactivate, destroy, + eller -).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Det nummererer sine beskeder (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Det har en titel, links eller tilgængelighedstekst, som editoren ikke '
+      'beholder.';
+  @override
+  String get diagramIssueShape =>
+      'Et trin har en form, som editoren ikke tilbyder.';
+  @override
+  String get diagramIssueEdge =>
+      'En pil er skrevet i en stil, som editoren ikke tilbyder.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Flere trin deler én pil (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Flere sætninger deler én linje (adskilt af ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Noget er defineret to gange.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'En besked bruger en pil, som editoren ikke tilbyder.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'En note sidder på deltagere på en måde, som editoren ikke tilbyder.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Et id kan ikke beholdes, som det er (det er et nøgleord, eller det har '
+      'en bindestreg).';
+  @override
+  String get diagramIssueValue =>
+      'Et stykke har en værdi, der ikke er over nul.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Editoren kender ikke denne sætning.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid kan ikke læse denne linje.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Dette er ikke et cirkeldiagram, et rutediagram eller et sekvensdiagram.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Editoren kunne ikke skrive dette diagram tilbage præcis, som det er '
+      'tegnet.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Kræver markøren i et cirkeldiagram, rutediagram eller sekvensdiagram';
 }

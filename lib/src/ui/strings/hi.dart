@@ -5371,4 +5371,107 @@ final class HindiStrings extends Strings {
   String get diagramBuilderNoteAcross => 'तक';
   @override
   String get diagramBuilderNoteAcrossNone => 'सिर्फ़ एक';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'फ़्लोचार्ट संपादित करें';
+  @override
+  String get diagramBuilderEditTitleSequence => 'अनुक्रम आरेख संपादित करें';
+  @override
+  String get diagramBuilderEditTitlePie => 'पाई चार्ट संपादित करें';
+  @override
+  String get diagramBuilderSave => 'सहेजें';
+  @override
+  String get diagramEdit => 'आरेख संपादित करें';
+  @override
+  String get diagramEditAsText => 'टेक्स्ट के रूप में संपादित करें';
+  @override
+  String get diagramRefusedTitle => 'इस आरेख को यहाँ संपादित नहीं किया जा सकता';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'पंक्ति $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'इस आरेख में इतनी ज़्यादा पंक्तियाँ हैं कि इसे यहाँ आराम से संपादित नहीं '
+      'किया जा सकता। इसे टेक्स्ट के रूप में संपादित करें।';
+  @override
+  String get diagramRefusedNested =>
+      'यह आरेख किसी उद्धरण या सूची के अंदर है, जहाँ संपादक नहीं पहुँच सकता। '
+      'इसे टेक्स्ट के रूप में संपादित करें।';
+  @override
+  String get diagramChangedTitle => 'आरेख बदल गया';
+  @override
+  String get diagramChangedBody =>
+      'नोट में मौजूद आरेख वह नहीं है जो आपने खोला था: इस बीच उसे बदल दिया गया। '
+      'सहेजने पर वह बदलाव मिट जाएगा।';
+  @override
+  String get diagramChangedAddBelow => 'नए आरेख के रूप में नीचे जोड़ें';
+  @override
+  String get diagramIssueComment =>
+      'इसमें एक टिप्पणी है (%% से शुरू होने वाली पंक्ति)।';
+  @override
+  String get diagramIssueDirective => 'इसमें %%{ }%% निर्देश है।';
+  @override
+  String get diagramIssueFrontMatter => 'इसमें फ़्रंट मैटर ब्लॉक है (---)।';
+  @override
+  String get diagramIssueStyling =>
+      'इसमें स्टाइलिंग है (style, classDef, class, linkStyle या :::)।';
+  @override
+  String get diagramIssueInteraction =>
+      'यह किसी बॉक्स को क्लिक करने योग्य बनाता है (click या link)।';
+  @override
+  String get diagramIssueSubgraph => 'इसमें subgraph या दिशा वाली पंक्ति है।';
+  @override
+  String get diagramIssueBlock => 'इसमें alt, loop, opt या par जैसा ब्लॉक है।';
+  @override
+  String get diagramIssueGroup =>
+      'यह प्रतिभागियों या संदेशों को rect या box से समूहित करता है।';
+  @override
+  String get diagramIssueActivation =>
+      'इसमें सक्रियण है (activate, deactivate, destroy, + या -)।';
+  @override
+  String get diagramIssueAutonumber =>
+      'यह अपने संदेशों को क्रमांकित करता है (autonumber)।';
+  @override
+  String get diagramIssueMetadata =>
+      'इसमें शीर्षक, लिंक या एक्सेसिबिलिटी टेक्स्ट है, जिसे संपादक सहेजकर नहीं '
+      'रखता।';
+  @override
+  String get diagramIssueShape =>
+      'किसी चरण का आकार ऐसा है जो संपादक में उपलब्ध नहीं है।';
+  @override
+  String get diagramIssueEdge =>
+      'किसी तीर को ऐसी शैली में लिखा गया है जो संपादक में उपलब्ध नहीं है।';
+  @override
+  String get diagramIssueMultiTarget =>
+      'कई चरण एक ही तीर साझा करते हैं (A & B --> C)।';
+  @override
+  String get diagramIssueStatements =>
+      'कई कथन एक ही पंक्ति में हैं (; से अलग किए हुए)।';
+  @override
+  String get diagramIssueRepeatedDefinition => 'कोई चीज़ दो बार परिभाषित है।';
+  @override
+  String get diagramIssueMessageArrow =>
+      'कोई संदेश ऐसे तीर का उपयोग करता है जो संपादक में उपलब्ध नहीं है।';
+  @override
+  String get diagramIssueNotePlacement =>
+      'कोई नोट प्रतिभागियों पर ऐसे ढंग से रखा है जो संपादक में उपलब्ध नहीं है।';
+  @override
+  String get diagramIssueIdentifier =>
+      'किसी आईडी को वैसा का वैसा नहीं रखा जा सकता (वह कीवर्ड है, या उसमें डैश '
+      'है)।';
+  @override
+  String get diagramIssueValue =>
+      'किसी हिस्से का मान शून्य से ज़्यादा नहीं है।';
+  @override
+  String get diagramIssueUnknownStatement => 'संपादक इस कथन को नहीं पहचानता।';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid इस पंक्ति को पढ़ नहीं सकता।';
+  @override
+  String get diagramIssueWrongKind =>
+      'यह न पाई चार्ट है, न फ़्लोचार्ट, न अनुक्रम आरेख।';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'संपादक इस आरेख को ठीक वैसा ही वापस नहीं लिख सका जैसा वह बना है।';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'पाई चार्ट, फ़्लोचार्ट या अनुक्रम आरेख में कर्सर आवश्यक है';
 }

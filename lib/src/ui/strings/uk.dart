@@ -5485,4 +5485,112 @@ final class UkrainianStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Через до';
   @override
   String get diagramBuilderNoteAcrossNone => 'Лише один';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Редагувати блок-схему';
+  @override
+  String get diagramBuilderEditTitleSequence =>
+      'Редагувати діаграму послідовності';
+  @override
+  String get diagramBuilderEditTitlePie => 'Редагувати кругову діаграму';
+  @override
+  String get diagramBuilderSave => 'Зберегти';
+  @override
+  String get diagramEdit => 'Редагувати діаграму';
+  @override
+  String get diagramEditAsText => 'Редагувати як текст';
+  @override
+  String get diagramRefusedTitle => 'Цю діаграму тут не можна редагувати';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Рядок $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'У цій діаграмі забагато рядків, щоб зручно редагувати її тут. '
+      'Відредагуйте її як текст.';
+  @override
+  String get diagramRefusedNested =>
+      'Ця діаграма розташована всередині цитати або списку, куди візуальний '
+      'редактор не може дістатися. Відредагуйте її як текст.';
+  @override
+  String get diagramChangedTitle => 'Діаграму змінено';
+  @override
+  String get diagramChangedBody =>
+      'Діаграма в нотатці не та, яку ви відкрили: її змінили за цей час. '
+      'Збереження перезапише цю зміну.';
+  @override
+  String get diagramChangedAddBelow => 'Додати нижче як нову діаграму';
+  @override
+  String get diagramIssueComment =>
+      'Містить коментар (рядок, що починається з %%).';
+  @override
+  String get diagramIssueDirective => 'Містить директиву %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter => 'Містить блок front matter (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Містить стилізацію (style, classDef, class, linkStyle або :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Робить блок клікабельним (click або link).';
+  @override
+  String get diagramIssueSubgraph => 'Містить subgraph або рядок напрямку.';
+  @override
+  String get diagramIssueBlock => 'Містить блок, як-от alt, loop, opt або par.';
+  @override
+  String get diagramIssueGroup =>
+      'Групує учасників або повідомлення за допомогою rect або box.';
+  @override
+  String get diagramIssueActivation =>
+      'Містить активацію (activate, deactivate, destroy, + або -).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Нумерує свої повідомлення (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Містить заголовок, посилання або текст для доступності, які візуальний '
+      'редактор не зберігає.';
+  @override
+  String get diagramIssueShape =>
+      'Крок має форму, якої візуальний редактор не пропонує.';
+  @override
+  String get diagramIssueEdge =>
+      'Стрілку записано в стилі, якого візуальний редактор не пропонує.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Кілька кроків ділять одну стрілку (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Кілька операторів стоять в одному рядку (розділених символом ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Щось визначено двічі.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Повідомлення використовує стрілку, якої візуальний редактор не '
+      'пропонує.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Нотатку розміщено біля учасників так, як візуальний редактор не '
+      'пропонує.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Ідентифікатор не можна зберегти як є (це ключове слово або він містить '
+      'дефіс).';
+  @override
+  String get diagramIssueValue => 'Сектор має значення, яке не більше нуля.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Візуальний редактор не знає цього оператора.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid не може прочитати цей рядок.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Це не кругова діаграма, не блок-схема й не діаграма послідовності.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Візуальний редактор не зміг записати цю діаграму назад точно такою, як '
+      'її намальовано.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Потрібен курсор у круговій діаграмі, блок-схемі або діаграмі '
+      'послідовності';
 }

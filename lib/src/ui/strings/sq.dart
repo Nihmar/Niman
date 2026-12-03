@@ -5470,4 +5470,114 @@ final class AlbanianStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Përtej deri te';
   @override
   String get diagramBuilderNoteAcrossNone => 'Vetëm një';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Redakto diagramën e rrjedhës';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Redakto diagramën e sekuencës';
+  @override
+  String get diagramBuilderEditTitlePie => 'Redakto grafikun qarkor';
+  @override
+  String get diagramBuilderSave => 'Ruaj';
+  @override
+  String get diagramEdit => 'Redakto diagramën';
+  @override
+  String get diagramEditAsText => 'Redakto si tekst';
+  @override
+  String get diagramRefusedTitle => 'Kjo diagramë nuk mund të redaktohet këtu';
+  @override
+  String diagramRefusedLine(int line, String reason) =>
+      'Rreshti $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      "Kjo diagramë ka shumë rreshta për t'u redaktuar rehat këtu. Redakto si "
+      'tekst.';
+  @override
+  String get diagramRefusedNested =>
+      'Kjo diagramë ndodhet brenda një citimi ose liste, ku redaktuesi vizual '
+      'nuk mund ta arrijë. Redakto si tekst.';
+  @override
+  String get diagramChangedTitle => 'Diagrama ka ndryshuar';
+  @override
+  String get diagramChangedBody =>
+      'Diagrama në shënim nuk është ajo që ke hapur: ka ndryshuar ndërkohë. '
+      'Ruajtja do ta mbishkruante atë ndryshim.';
+  @override
+  String get diagramChangedAddBelow => 'Shto më poshtë si diagramë të re';
+  @override
+  String get diagramIssueComment =>
+      'Ka një koment (një rresht që fillon me %%).';
+  @override
+  String get diagramIssueDirective => 'Ka një direktivë %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter => 'Ka një bllok front matter (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Ka stilizim (style, classDef, class, linkStyle ose :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'E bën një kuti të klikueshme (click ose link).';
+  @override
+  String get diagramIssueSubgraph => 'Ka një subgraph ose një rresht drejtimi.';
+  @override
+  String get diagramIssueBlock => 'Ka një bllok si alt, loop, opt ose par.';
+  @override
+  String get diagramIssueGroup =>
+      'Grupon pjesëmarrës ose mesazhe me rect ose box.';
+  @override
+  String get diagramIssueActivation =>
+      'Ka një aktivizim (activate, deactivate, destroy, + ose -).';
+  @override
+  String get diagramIssueAutonumber => 'Numëron mesazhet e veta (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Ka një titull, lidhje ose tekst aksesueshmërie që redaktuesi vizual nuk '
+      'i ruan.';
+  @override
+  String get diagramIssueShape =>
+      'Një hap ka një formë që redaktuesi vizual nuk e ofron.';
+  @override
+  String get diagramIssueEdge =>
+      'Një shigjetë është shkruar në një stil që redaktuesi vizual nuk e '
+      'ofron.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Disa hapa ndajnë një shigjetë të vetme (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Disa deklarata ndodhen në një rresht (të ndara me ;).';
+  @override
+  String get diagramIssueRepeatedDefinition =>
+      'Diçka është përcaktuar dy herë.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Një mesazh përdor një shigjetë që redaktuesi vizual nuk e ofron.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Një shënim është vendosur te pjesëmarrësit në një mënyrë që redaktuesi '
+      'vizual nuk e ofron.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Një id nuk mund të ruhet siç është (është fjalë kyçe ose ka vijë '
+      'ndarëse).';
+  @override
+  String get diagramIssueValue =>
+      'Një fetë ka një vlerë që nuk është mbi zero.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Redaktuesi vizual nuk e njeh këtë deklaratë.';
+  @override
+  String get diagramIssueSyntaxError =>
+      'Mermaid nuk mund ta lexojë këtë rresht.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Ky nuk është grafik qarkor, diagramë rrjedhe apo diagramë sekuence.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Redaktuesi vizual nuk mundi ta shkruante diagramën përsëri saktësisht '
+      'siç është vizatuar.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Kërkon kursorin në një grafik qarkor, një diagramë rrjedhe ose një '
+      'diagramë sekuence';
 }

@@ -5457,4 +5457,113 @@ final class HungarianStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Eddig';
   @override
   String get diagramBuilderNoteAcrossNone => 'Csak egy';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Folyamatábra szerkesztése';
+  @override
+  String get diagramBuilderEditTitleSequence =>
+      'Szekvenciadiagram szerkesztése';
+  @override
+  String get diagramBuilderEditTitlePie => 'Kördiagram szerkesztése';
+  @override
+  String get diagramBuilderSave => 'Mentés';
+  @override
+  String get diagramEdit => 'Diagram szerkesztése';
+  @override
+  String get diagramEditAsText => 'Szerkesztés szövegként';
+  @override
+  String get diagramRefusedTitle => 'Ez a diagram itt nem szerkeszthető';
+  @override
+  String diagramRefusedLine(int line, String reason) => '$line. sor: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Ez a diagram túl sok sort tartalmaz ahhoz, hogy kényelmesen lehessen '
+      'itt szerkeszteni. Szerkeszd szövegként.';
+  @override
+  String get diagramRefusedNested =>
+      'Ez a diagram idézetben vagy listában van, ahová a szerkesztő nem ér el. '
+      'Szerkeszd szövegként.';
+  @override
+  String get diagramChangedTitle => 'A diagram megváltozott';
+  @override
+  String get diagramChangedBody =>
+      'A jegyzetben lévő diagram nem az, amelyet megnyitottál: időközben '
+      'módosították. A mentés felülírná ezt a módosítást.';
+  @override
+  String get diagramChangedAddBelow => 'Hozzáadás alá új diagramként';
+  @override
+  String get diagramIssueComment =>
+      'Megjegyzést tartalmaz (%% jellel kezdődő sor).';
+  @override
+  String get diagramIssueDirective => '%%{ }%% direktívát tartalmaz.';
+  @override
+  String get diagramIssueFrontMatter => 'Fejlécblokkot tartalmaz (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Stílusokat tartalmaz (style, classDef, class, linkStyle vagy :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Kattinthatóvá tesz egy dobozt (click vagy link).';
+  @override
+  String get diagramIssueSubgraph =>
+      'subgraph-ot vagy irányító sort tartalmaz.';
+  @override
+  String get diagramIssueBlock =>
+      'Blokkot tartalmaz, például alt, loop, opt vagy par.';
+  @override
+  String get diagramIssueGroup =>
+      'Résztvevőket vagy üzeneteket csoportosít rect vagy box segítségével.';
+  @override
+  String get diagramIssueActivation =>
+      'Aktiválást tartalmaz (activate, deactivate, destroy, + vagy -).';
+  @override
+  String get diagramIssueAutonumber => 'Megszámozza az üzeneteit (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Címet, hivatkozásokat vagy akadálymentesítési szöveget tartalmaz, '
+      'amelyeket a szerkesztő nem őriz meg.';
+  @override
+  String get diagramIssueShape =>
+      'Egy lépés olyan alakú, amelyet a szerkesztő nem kínál.';
+  @override
+  String get diagramIssueEdge =>
+      'Egy nyíl olyan stílusban van megírva, amelyet a szerkesztő nem kínál.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Több lépés osztozik egy nyílon (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Több utasítás osztozik egy soron (;-vel elválasztva).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Valami kétszer van definiálva.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Egy üzenet olyan nyilat használ, amelyet a szerkesztő nem kínál.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Egy megjegyzés olyan módon áll a résztvevőknél, amelyet a szerkesztő '
+      'nem kínál.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Egy azonosítót nem lehet úgy megtartani, ahogy van (kulcsszó, vagy '
+      'kötőjel van benne).';
+  @override
+  String get diagramIssueValue => 'Egy szelet értéke nem nagyobb nullánál.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'A szerkesztő nem ismeri ezt az utasítást.';
+  @override
+  String get diagramIssueSyntaxError =>
+      'A Mermaid nem tudja elolvasni ezt a sort.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Ez nem kördiagram, folyamatábra vagy szekvenciadiagram.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'A szerkesztő nem tudta pontosan úgy visszaírni ezt a diagramot, ahogy '
+      'ki van rajzolva.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'A kurzor kördiagramban, folyamatábrában vagy szekvenciadiagramban '
+      'szükséges';
 }

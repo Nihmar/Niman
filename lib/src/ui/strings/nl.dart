@@ -5491,4 +5491,114 @@ final class DutchStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Tot en met';
   @override
   String get diagramBuilderNoteAcrossNone => 'Slechts één';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Stroomdiagram bewerken';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Sequentiediagram bewerken';
+  @override
+  String get diagramBuilderEditTitlePie => 'Taartdiagram bewerken';
+  @override
+  String get diagramBuilderSave => 'Opslaan';
+  @override
+  String get diagramEdit => 'Diagram bewerken';
+  @override
+  String get diagramEditAsText => 'Als tekst bewerken';
+  @override
+  String get diagramRefusedTitle => 'Dit diagram kan hier niet worden bewerkt';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Regel $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Dit diagram heeft te veel regels om hier prettig te bewerken. Bewerk '
+      'het als tekst.';
+  @override
+  String get diagramRefusedNested =>
+      'Dit diagram staat in een citaat of een lijst, waar de visuele editor '
+      'niet bij kan. Bewerk het als tekst.';
+  @override
+  String get diagramChangedTitle => 'Het diagram is gewijzigd';
+  @override
+  String get diagramChangedBody =>
+      'Het diagram in de notitie is niet het diagram dat je hebt geopend: het '
+      'is intussen gewijzigd. Opslaan zou die wijziging overschrijven.';
+  @override
+  String get diagramChangedAddBelow => 'Eronder toevoegen als nieuw diagram';
+  @override
+  String get diagramIssueComment =>
+      'Het bevat een opmerking (een regel die begint met %%).';
+  @override
+  String get diagramIssueDirective => 'Het bevat een %%{ }%%-directive.';
+  @override
+  String get diagramIssueFrontMatter =>
+      'Het bevat een front matter-blok (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Het bevat opmaak (style, classDef, class, linkStyle of :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Het maakt een vak klikbaar (click of link).';
+  @override
+  String get diagramIssueSubgraph =>
+      'Het bevat een subgraph of een richtingsregel.';
+  @override
+  String get diagramIssueBlock =>
+      'Het bevat een blok zoals alt, loop, opt of par.';
+  @override
+  String get diagramIssueGroup =>
+      'Het groepeert deelnemers of berichten met rect of box.';
+  @override
+  String get diagramIssueActivation =>
+      'Het bevat een activering (activate, deactivate, destroy, + of -).';
+  @override
+  String get diagramIssueAutonumber => 'Het nummert de berichten (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Het bevat een titel, links of toegankelijkheidstekst die de visuele '
+      'editor niet bewaart.';
+  @override
+  String get diagramIssueShape =>
+      'Een stap heeft een vorm die de visuele editor niet biedt.';
+  @override
+  String get diagramIssueEdge =>
+      'Een pijl is geschreven in een stijl die de visuele editor niet biedt.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Meerdere stappen delen één pijl (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Meerdere instructies delen één regel (gescheiden door ;).';
+  @override
+  String get diagramIssueRepeatedDefinition =>
+      'Iets is twee keer gedefinieerd.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Een bericht gebruikt een pijl die de visuele editor niet biedt.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Een notitie staat op deelnemers op een manier die de visuele editor '
+      'niet biedt.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Een id kan niet blijven zoals het is (het is een sleutelwoord, of bevat '
+      'een streepje).';
+  @override
+  String get diagramIssueValue =>
+      'Een taartpunt heeft een waarde die niet boven nul ligt.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'De visuele editor kent deze instructie niet.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid kan deze regel niet lezen.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Dit is geen taartdiagram, stroomdiagram of sequentiediagram.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'De visuele editor kon dit diagram niet precies terugschrijven zoals het '
+      'getekend is.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Vereist de cursor in een taartdiagram, stroomdiagram of '
+      'sequentiediagram';
 }

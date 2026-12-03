@@ -5481,4 +5481,111 @@ final class SlovenianStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Čez do';
   @override
   String get diagramBuilderNoteAcrossNone => 'Samo eden';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Uredi diagram poteka';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Uredi diagram zaporedja';
+  @override
+  String get diagramBuilderEditTitlePie => 'Uredi tortni diagram';
+  @override
+  String get diagramBuilderSave => 'Shrani';
+  @override
+  String get diagramEdit => 'Uredi diagram';
+  @override
+  String get diagramEditAsText => 'Uredi kot besedilo';
+  @override
+  String get diagramRefusedTitle => 'Tega diagrama tu ni mogoče urejati';
+  @override
+  String diagramRefusedLine(int line, String reason) =>
+      'Vrstica $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Ta diagram ima preveč vrstic za udobno urejanje tukaj. Uredi ga kot '
+      'besedilo.';
+  @override
+  String get diagramRefusedNested =>
+      'Ta diagram je znotraj citata ali seznama, kamor ga vizualni urejevalnik '
+      'ne doseže. Uredi ga kot besedilo.';
+  @override
+  String get diagramChangedTitle => 'Diagram se je spremenil';
+  @override
+  String get diagramChangedBody =>
+      'Diagram v opombi ni tisti, ki si ga odprl: medtem se je spremenil. Če '
+      'ga shraniš, boš prepisal to spremembo.';
+  @override
+  String get diagramChangedAddBelow => 'Dodaj spodaj kot nov diagram';
+  @override
+  String get diagramIssueComment =>
+      'Vsebuje komentar (vrstico, ki se začne z %%).';
+  @override
+  String get diagramIssueDirective => 'Vsebuje direktivo %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter => 'Vsebuje blok front matter (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Vsebuje oblikovanje (style, classDef, class, linkStyle ali :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Naredi korak klikljiv (click ali link).';
+  @override
+  String get diagramIssueSubgraph => 'Vsebuje subgraph ali vrstico s smerjo.';
+  @override
+  String get diagramIssueBlock =>
+      'Vsebuje blok, kot so alt, loop, opt ali par.';
+  @override
+  String get diagramIssueGroup =>
+      'Združuje udeležence ali sporočila z rect ali box.';
+  @override
+  String get diagramIssueActivation =>
+      'Vsebuje aktivacijo (activate, deactivate, destroy, + ali -).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Oštevilči svoja sporočila (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Vsebuje naslov, povezave ali besedilo za dostopnost, ki jih vizualni '
+      'urejevalnik ne ohrani.';
+  @override
+  String get diagramIssueShape =>
+      'Korak ima obliko, ki je vizualni urejevalnik ne ponuja.';
+  @override
+  String get diagramIssueEdge =>
+      'Puščica je zapisana v slogu, ki ga vizualni urejevalnik ne ponuja.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Več korakov deli eno puščico (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Več ukazov je v eni vrstici (ločenih z ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Nekaj je definirano dvakrat.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Sporočilo uporablja puščico, ki je vizualni urejevalnik ne ponuja.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Opomba je pri udeležencih postavljena na način, ki ga vizualni '
+      'urejevalnik ne ponuja.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Id-ja ni mogoče ohraniti, kot je (je ključna beseda ali vsebuje vezaj).';
+  @override
+  String get diagramIssueValue => 'Izsek ima vrednost, ki ni nad nič.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Vizualni urejevalnik tega ukaza ne pozna.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid te vrstice ne more prebrati.';
+  @override
+  String get diagramIssueWrongKind =>
+      'To ni tortni diagram, diagram poteka ali diagram zaporedja.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Vizualni urejevalnik tega diagrama ni mogel zapisati nazaj natanko '
+      'tako, kot je narisan.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Zahteva kazalec v tortnem diagramu, diagramu poteka ali diagramu '
+      'zaporedja';
 }

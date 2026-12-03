@@ -5,7 +5,6 @@ import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/features.dart';
-import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/editor/editor_shortcuts.dart';
 import 'package:niman/src/editor/plain_text.dart';
@@ -31,6 +30,7 @@ import 'package:niman/src/ui/dead_link_watcher.dart';
 import 'package:niman/src/ui/link_preview/note_link_preview.dart';
 import 'package:niman/src/ui/note_clipboard.dart';
 import 'package:niman/src/ui/note_dead_links.dart';
+import 'package:niman/src/ui/note_diagram_edit.dart';
 import 'package:niman/src/ui/note_diagram_insert.dart';
 import 'package:niman/src/ui/note_disk.dart';
 import 'package:niman/src/ui/note_edit_commands.dart';
@@ -299,6 +299,15 @@ final class NoteViewParts {
     focus: refocus,
   );
 
+  /// The Edit diagram command: the Edit button's, the menu's and the
+  /// palette's (#1415).
+  late final NoteDiagramEdit diagramEdit = NoteDiagramEdit(
+    insert: diagramInsert,
+    snapshot: readSnapshot.current,
+    showEditor: null,
+    onEdited: refreshPreview,
+  );
+
   /// The spelling review: the dock's pane and the phone's sheet.
   late final NoteSpelling spelling = NoteSpelling(
     surface: () => session.surface,
@@ -358,6 +367,7 @@ final class NoteViewParts {
     },
     mindMap: mindMap,
     diagram: diagramInsert,
+    diagramEdit: diagramEdit,
     lookUpAction: lookUp.menuAction,
     pastesPlain: clipboard.convertsHtml,
   );
@@ -638,14 +648,8 @@ final class NoteViewParts {
   /// What draws the note's `todo` fences as lists of tasks (#1152), or null
   /// where there is no list to draw them from: the Todo feature is off, or the
   /// note is outside a library. The fence is the code it is on disk then.
-  TodoBlockBuilder? get todoBlocks {
-    final tasks = view.services.tasks;
-    final path = libraryPath;
-    if (tasks == null || path == null || !features.isOn(LibraryFeature.todo)) {
-      return null;
-    }
-    return NoteTodoBlocks(host: tasks, notePath: path);
-  }
+  TodoBlockBuilder? get todoBlocks =>
+      NoteTodoBlocks.forNote(view.services.tasks, libraryPath, features);
 
   /// The read pane's task items, ticked through the editor's own door.
   late final NoteReadTasks readTasks = NoteReadTasks(

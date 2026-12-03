@@ -282,6 +282,7 @@ final class ShellCommands {
     CommandNeed.plainNote => noteActions.plainNote,
     CommandNeed.editorOpen =>
       shown.path != null && !shown.isAttachment && !shown.preview,
+    CommandNeed.diagramAtCaret => shown.handle?.caretInDiagram ?? false,
     CommandNeed.ocrFile =>
       ocrFlow() != null &&
           shown.isAttachment &&
@@ -355,6 +356,7 @@ final class ShellCommands {
       for (final MapEntry(key: command, value: fold) in foldCommandOf.entries)
         command: () => shown.handle?.runFoldCommand(fold),
       AppCommand.insertDiagram: () => shown.handle?.insertDiagram(),
+      AppCommand.editDiagram: () => shown.handle?.editDiagram(),
       AppCommand.insertMindMap: () =>
           shown.handle?.insertAtCaret(mermaidMindMapTemplate),
       AppCommand.insertColumns: () => shown.handle?.insertColumns(),

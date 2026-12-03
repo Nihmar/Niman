@@ -5466,4 +5466,109 @@ final class FinnishStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Asti';
   @override
   String get diagramBuilderNoteAcrossNone => 'Vain yksi';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Muokkaa vuokaaviota';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Muokkaa sekvenssikaaviota';
+  @override
+  String get diagramBuilderEditTitlePie => 'Muokkaa ympyräkaaviota';
+  @override
+  String get diagramBuilderSave => 'Tallenna';
+  @override
+  String get diagramEdit => 'Muokkaa kaaviota';
+  @override
+  String get diagramEditAsText => 'Muokkaa tekstinä';
+  @override
+  String get diagramRefusedTitle => 'Tätä kaaviota ei voi muokata tässä';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Rivi $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Tässä kaaviossa on liian monta riviä, jotta sitä voisi muokata tässä '
+      'sujuvasti. Muokkaa sitä tekstinä.';
+  @override
+  String get diagramRefusedNested =>
+      'Tämä kaavio on lainauksen tai luettelon sisällä, johon muokkain ei '
+      'yllä. Muokkaa sitä tekstinä.';
+  @override
+  String get diagramChangedTitle => 'Kaavio on muuttunut';
+  @override
+  String get diagramChangedBody =>
+      'Muistiinpanon kaavio ei ole se, jonka avasit: sitä muutettiin välissä. '
+      'Tallennus ylikirjoittaisi muutoksen.';
+  @override
+  String get diagramChangedAddBelow => 'Lisää alle uutena kaaviona';
+  @override
+  String get diagramIssueComment =>
+      'Siinä on kommentti (rivi, joka alkaa merkeillä %%).';
+  @override
+  String get diagramIssueDirective => 'Siinä on %%{ }%%-direktiivi.';
+  @override
+  String get diagramIssueFrontMatter => 'Siinä on front matter -lohko (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Siinä on tyylejä (style, classDef, class, linkStyle tai :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Se tekee laatikosta napsautettavan (click tai link).';
+  @override
+  String get diagramIssueSubgraph => 'Siinä on subgraph tai suuntarivi.';
+  @override
+  String get diagramIssueBlock =>
+      'Siinä on lohko, kuten alt, loop, opt tai par.';
+  @override
+  String get diagramIssueGroup =>
+      'Siinä on osallistujia tai viestejä ryhmiteltynä avainsanalla rect tai '
+      'box.';
+  @override
+  String get diagramIssueActivation =>
+      'Siinä on aktivointi (activate, deactivate, destroy, + tai -).';
+  @override
+  String get diagramIssueAutonumber =>
+      'Siinä viestit on numeroitu (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Siinä on otsikko, linkkejä tai saavutettavuusteksti, joita muokkain ei '
+      'säilytä.';
+  @override
+  String get diagramIssueShape =>
+      'Vaiheella on muoto, jota muokkain ei tarjoa.';
+  @override
+  String get diagramIssueEdge =>
+      'Nuoli on kirjoitettu tyylillä, jota muokkain ei tarjoa.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Useat vaiheet jakavat yhden nuolen (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Useita lauseita on samalla rivillä (erotettu merkillä ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Jokin on määritelty kahdesti.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Viesti käyttää nuolta, jota muokkain ei tarjoa.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Huomautus on osallistujien kohdalla tavalla, jota muokkain ei tarjoa.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Tunnusta ei voi säilyttää sellaisenaan (se on avainsana tai siinä on '
+      'yhdysmerkki).';
+  @override
+  String get diagramIssueValue => 'Sektorin arvo ei ole nollaa suurempi.';
+  @override
+  String get diagramIssueUnknownStatement => 'Muokkain ei tunne tätä lausetta.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid ei osaa lukea tätä riviä.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Tämä ei ole ympyräkaavio, vuokaavio eikä sekvenssikaavio.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Muokkain ei pystynyt kirjoittamaan tätä kaaviota takaisin täsmälleen '
+      'sellaisena kuin se on piirretty.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Vaatii kohdistimen ympyräkaaviossa, vuokaaviossa tai sekvenssikaaviossa';
 }

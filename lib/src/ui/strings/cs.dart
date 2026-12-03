@@ -5436,4 +5436,106 @@ final class CzechStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Až po';
   @override
   String get diagramBuilderNoteAcrossNone => 'Jen jeden';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => 'Úprava vývojového diagramu';
+  @override
+  String get diagramBuilderEditTitleSequence => 'Úprava sekvenčního diagramu';
+  @override
+  String get diagramBuilderEditTitlePie => 'Úprava koláčového grafu';
+  @override
+  String get diagramBuilderSave => 'Uložit';
+  @override
+  String get diagramEdit => 'Upravit diagram';
+  @override
+  String get diagramEditAsText => 'Upravit jako text';
+  @override
+  String get diagramRefusedTitle => 'Tento diagram zde nelze upravit';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Řádek $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Tento diagram má příliš mnoho řádků na pohodlnou úpravu zde. Upravte ho '
+      'jako text.';
+  @override
+  String get diagramRefusedNested =>
+      'Tento diagram je uvnitř citace nebo seznamu, kam se editor nedostane. '
+      'Upravte ho jako text.';
+  @override
+  String get diagramChangedTitle => 'Diagram se změnil';
+  @override
+  String get diagramChangedBody =>
+      'Diagram v poznámce není ten, který jste otevřeli: mezitím se změnil. '
+      'Uložením byste tuto změnu přepsali.';
+  @override
+  String get diagramChangedAddBelow => 'Přidat níže jako nový diagram';
+  @override
+  String get diagramIssueComment => 'Obsahuje komentář (řádek začínající %%).';
+  @override
+  String get diagramIssueDirective => 'Obsahuje direktivu %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter => 'Obsahuje blok front matter (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Obsahuje styly (style, classDef, class, linkStyle nebo :::).';
+  @override
+  String get diagramIssueInteraction => 'Dělá krok klikacím (click nebo link).';
+  @override
+  String get diagramIssueSubgraph => 'Obsahuje subgraph nebo řádek se směrem.';
+  @override
+  String get diagramIssueBlock =>
+      'Obsahuje blok, například alt, loop, opt nebo par.';
+  @override
+  String get diagramIssueGroup =>
+      'Seskupuje účastníky nebo zprávy pomocí rect nebo box.';
+  @override
+  String get diagramIssueActivation =>
+      'Obsahuje aktivaci (activate, deactivate, destroy, + nebo -).';
+  @override
+  String get diagramIssueAutonumber => 'Čísluje své zprávy (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Obsahuje název, odkazy nebo text pro přístupnost, které editor '
+      'neuchovává.';
+  @override
+  String get diagramIssueShape => 'Krok má tvar, který editor nenabízí.';
+  @override
+  String get diagramIssueEdge =>
+      'Šipka je zapsána ve stylu, který editor nenabízí.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Několik kroků sdílí jednu šipku (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Několik příkazů sdílí jeden řádek (oddělených ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Něco je definováno dvakrát.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Zpráva používá šipku, kterou editor nenabízí.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Poznámka je umístěna na účastnících způsobem, který editor nenabízí.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Identifikátor nelze zachovat tak, jak je (je to klíčové slovo nebo '
+      'obsahuje pomlčku).';
+  @override
+  String get diagramIssueValue =>
+      'Výseč má hodnotu, která není větší než nula.';
+  @override
+  String get diagramIssueUnknownStatement => 'Editor tento příkaz nezná.';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid nedokáže přečíst tento řádek.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Toto není koláčový graf, vývojový diagram ani sekvenční diagram.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Editor nedokázal tento diagram zapsat zpět přesně tak, jak je '
+      'nakreslen.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Vyžaduje kurzor v koláčovém diagramu, vývojovém diagramu nebo '
+      'sekvenčním diagramu';
 }

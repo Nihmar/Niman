@@ -137,6 +137,9 @@ enum AppCommand {
   /// Insert a Mermaid diagram fence at the caret (#530).
   insertDiagram,
 
+  /// Reopen the diagram the caret is in, in its builder (#1415).
+  editDiagram,
+
   /// Insert a mind map fence at the caret (#530).
   insertMindMap,
 
@@ -669,6 +672,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.foldAll => AppStrings.commandFoldAll,
   AppCommand.unfoldAll => AppStrings.commandUnfoldAll,
   AppCommand.insertDiagram => AppStrings.commandInsertDiagram,
+  AppCommand.editDiagram => AppStrings.diagramEdit,
   AppCommand.insertMindMap => AppStrings.commandInsertMindMap,
   AppCommand.insertColumns => AppStrings.commandInsertColumns,
   AppCommand.insertEisenhower => AppStrings.commandInsertEisenhower,

@@ -4923,4 +4923,83 @@ final class ChineseStrings extends Strings {
   String get diagramBuilderNoteAcross => '跨越到';
   @override
   String get diagramBuilderNoteAcrossNone => '仅一个';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart => '编辑流程图';
+  @override
+  String get diagramBuilderEditTitleSequence => '编辑时序图';
+  @override
+  String get diagramBuilderEditTitlePie => '编辑饼图';
+  @override
+  String get diagramBuilderSave => '保存';
+  @override
+  String get diagramEdit => '编辑图表';
+  @override
+  String get diagramEditAsText => '以文本形式编辑';
+  @override
+  String get diagramRefusedTitle => '此图表无法在此编辑';
+  @override
+  String diagramRefusedLine(int line, String reason) => '第 $line 行：$reason';
+  @override
+  String get diagramRefusedTooLarge => '此图表行数过多，无法在此方便地编辑。请以文本形式编辑。';
+  @override
+  String get diagramRefusedNested => '此图表位于引用或列表中，可视化编辑器无法处理。请以文本形式编辑。';
+  @override
+  String get diagramChangedTitle => '图表已更改';
+  @override
+  String get diagramChangedBody => '笔记中的图表与您打开的不是同一个：它在此期间已被修改。保存会覆盖该修改。';
+  @override
+  String get diagramChangedAddBelow => '作为新图表添加到下方';
+  @override
+  String get diagramIssueComment => '包含注释（以 %% 开头的一行）。';
+  @override
+  String get diagramIssueDirective => '包含 %%{ }%% 指令。';
+  @override
+  String get diagramIssueFrontMatter => '包含 front matter 块（---）。';
+  @override
+  String get diagramIssueStyling =>
+      '包含样式（style、classDef、class、linkStyle 或 :::）。';
+  @override
+  String get diagramIssueInteraction => '使方框可点击（click 或 link）。';
+  @override
+  String get diagramIssueSubgraph => '包含 subgraph 或方向行。';
+  @override
+  String get diagramIssueBlock => '包含 alt、loop、opt 或 par 等块。';
+  @override
+  String get diagramIssueGroup => '使用 rect 或 box 对参与者或消息分组。';
+  @override
+  String get diagramIssueActivation =>
+      '包含激活（activate、deactivate、destroy、+ 或 -）。';
+  @override
+  String get diagramIssueAutonumber => '为消息编号（autonumber）。';
+  @override
+  String get diagramIssueMetadata => '包含可视化编辑器不会保留的标题、链接或无障碍文本。';
+  @override
+  String get diagramIssueShape => '某个步骤的形状是可视化编辑器不提供的。';
+  @override
+  String get diagramIssueEdge => '某个箭头的写法是可视化编辑器不提供的。';
+  @override
+  String get diagramIssueMultiTarget => '多个步骤共用一个箭头（A & B --> C）。';
+  @override
+  String get diagramIssueStatements => '一行中有多条语句（以 ; 分隔）。';
+  @override
+  String get diagramIssueRepeatedDefinition => '某项被定义了两次。';
+  @override
+  String get diagramIssueMessageArrow => '某条消息使用了可视化编辑器不提供的箭头。';
+  @override
+  String get diagramIssueNotePlacement => '某个备注以可视化编辑器不提供的方式放置在参与者上。';
+  @override
+  String get diagramIssueIdentifier => '某个 id 无法原样保留（它是关键字，或含有连字符）。';
+  @override
+  String get diagramIssueValue => '某个扇区的数值不大于零。';
+  @override
+  String get diagramIssueUnknownStatement => '可视化编辑器不认识此语句。';
+  @override
+  String get diagramIssueSyntaxError => 'Mermaid 无法读取此行。';
+  @override
+  String get diagramIssueWrongKind => '这不是饼图、流程图或时序图。';
+  @override
+  String get diagramIssueNotEquivalent => '可视化编辑器无法将此图表按绘制的样子原样写回。';
+  @override
+  String get commandNeedDiagramAtCaret => '需要光标位于饼图、流程图或时序图中';
 }

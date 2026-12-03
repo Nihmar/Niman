@@ -5592,4 +5592,115 @@ final class GreekStrings extends Strings {
   String get diagramBuilderNoteAcross => 'Μέχρι';
   @override
   String get diagramBuilderNoteAcrossNone => 'Μόνο ένας';
+
+  @override
+  String get diagramBuilderEditTitleFlowchart =>
+      'Επεξεργασία διαγράμματος ροής';
+  @override
+  String get diagramBuilderEditTitleSequence =>
+      'Επεξεργασία διαγράμματος ακολουθίας';
+  @override
+  String get diagramBuilderEditTitlePie => 'Επεξεργασία διαγράμματος πίτας';
+  @override
+  String get diagramBuilderSave => 'Αποθήκευση';
+  @override
+  String get diagramEdit => 'Επεξεργασία διαγράμματος';
+  @override
+  String get diagramEditAsText => 'Επεξεργασία ως κείμενο';
+  @override
+  String get diagramRefusedTitle =>
+      'Αυτό το διάγραμμα δεν μπορεί να επεξεργαστεί εδώ';
+  @override
+  String diagramRefusedLine(int line, String reason) => 'Γραμμή $line: $reason';
+  @override
+  String get diagramRefusedTooLarge =>
+      'Αυτό το διάγραμμα έχει πάρα πολλές γραμμές για να επεξεργαστεί άνετα '
+      'εδώ. Επεξεργαστείτε το ως κείμενο.';
+  @override
+  String get diagramRefusedNested =>
+      'Αυτό το διάγραμμα βρίσκεται μέσα σε παράθεση ή λίστα, όπου ο '
+      'επεξεργαστής δεν φτάνει. Επεξεργαστείτε το ως κείμενο.';
+  @override
+  String get diagramChangedTitle => 'Το διάγραμμα άλλαξε';
+  @override
+  String get diagramChangedBody =>
+      'Το διάγραμμα στη σημείωση δεν είναι αυτό που ανοίξατε: άλλαξε στο '
+      'μεταξύ. Η αποθήκευση θα αντικαθιστούσε αυτή την αλλαγή.';
+  @override
+  String get diagramChangedAddBelow => 'Προσθήκη από κάτω ως νέο διάγραμμα';
+  @override
+  String get diagramIssueComment =>
+      'Περιέχει σχόλιο (μια γραμμή που ξεκινά με %%).';
+  @override
+  String get diagramIssueDirective => 'Περιέχει οδηγία %%{ }%%.';
+  @override
+  String get diagramIssueFrontMatter => 'Περιέχει μπλοκ front matter (---).';
+  @override
+  String get diagramIssueStyling =>
+      'Περιέχει μορφοποίηση (style, classDef, class, linkStyle ή :::).';
+  @override
+  String get diagramIssueInteraction =>
+      'Κάνει ένα βήμα επιλέξιμο με κλικ (click ή link).';
+  @override
+  String get diagramIssueSubgraph => 'Περιέχει subgraph ή γραμμή κατεύθυνσης.';
+  @override
+  String get diagramIssueBlock => 'Περιέχει μπλοκ όπως alt, loop, opt ή par.';
+  @override
+  String get diagramIssueGroup =>
+      'Ομαδοποιεί συμμετέχοντες ή μηνύματα με rect ή box.';
+  @override
+  String get diagramIssueActivation =>
+      'Περιέχει ενεργοποίηση (activate, deactivate, destroy, + ή -).';
+  @override
+  String get diagramIssueAutonumber => 'Αριθμεί τα μηνύματά του (autonumber).';
+  @override
+  String get diagramIssueMetadata =>
+      'Περιέχει τίτλο, συνδέσμους ή κείμενο προσβασιμότητας που ο επεξεργαστής '
+      'δεν διατηρεί.';
+  @override
+  String get diagramIssueShape =>
+      'Ένα βήμα έχει σχήμα που ο επεξεργαστής δεν προσφέρει.';
+  @override
+  String get diagramIssueEdge =>
+      'Ένα βέλος είναι γραμμένο σε στυλ που ο επεξεργαστής δεν προσφέρει.';
+  @override
+  String get diagramIssueMultiTarget =>
+      'Πολλά βήματα μοιράζονται ένα βέλος (A & B --> C).';
+  @override
+  String get diagramIssueStatements =>
+      'Πολλές εντολές μοιράζονται μία γραμμή (χωρισμένες με ;).';
+  @override
+  String get diagramIssueRepeatedDefinition => 'Κάτι ορίζεται δύο φορές.';
+  @override
+  String get diagramIssueMessageArrow =>
+      'Ένα μήνυμα χρησιμοποιεί βέλος που ο επεξεργαστής δεν προσφέρει.';
+  @override
+  String get diagramIssueNotePlacement =>
+      'Μια σημείωση βρίσκεται πάνω σε συμμετέχοντες με τρόπο που ο '
+      'επεξεργαστής δεν προσφέρει.';
+  @override
+  String get diagramIssueIdentifier =>
+      'Ένα αναγνωριστικό δεν μπορεί να διατηρηθεί όπως είναι (είναι '
+      'λέξη-κλειδί ή έχει παύλα).';
+  @override
+  String get diagramIssueValue =>
+      'Μια φέτα έχει τιμή που δεν είναι μεγαλύτερη από το μηδέν.';
+  @override
+  String get diagramIssueUnknownStatement =>
+      'Ο επεξεργαστής δεν γνωρίζει αυτή την εντολή.';
+  @override
+  String get diagramIssueSyntaxError =>
+      'Το Mermaid δεν μπορεί να διαβάσει αυτή τη γραμμή.';
+  @override
+  String get diagramIssueWrongKind =>
+      'Αυτό δεν είναι διάγραμμα πίτας, διάγραμμα ροής ούτε διάγραμμα '
+      'ακολουθίας.';
+  @override
+  String get diagramIssueNotEquivalent =>
+      'Ο επεξεργαστής δεν μπόρεσε να γράψει ξανά αυτό το διάγραμμα ακριβώς '
+      'όπως είναι σχεδιασμένο.';
+  @override
+  String get commandNeedDiagramAtCaret =>
+      'Απαιτεί τον κέρσορα σε διάγραμμα πίτας, διάγραμμα ροής ή διάγραμμα '
+      'ακολουθίας';
 }
