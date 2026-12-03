@@ -8,6 +8,8 @@ and info). Update it in the release commit, before the tag.
 
 ## [0.4.0] - 2026-12-04
 
+The format panel, the editor gaps and the diagram builder.
+
 The editor closes the gap with Obsidian and Visual Studio Code, the
 toolbar trades the keyboard for a format panel, and a Mermaid diagram is
 made by filling a form. A book opened from outside Niman is read without a
