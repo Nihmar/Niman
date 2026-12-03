@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/builder/sequence_item_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
-import 'package:niman/src/ui/diagram_builder/builder_parts.dart';
+import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
+import 'package:niman/src/ui/diagram_builder/row_action.dart';
+import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
+import 'package:niman/src/ui/diagram_builder/row_frame.dart';
+import 'package:niman/src/ui/diagram_builder/row_menu.dart';
 import 'package:niman/src/ui/diagram_builder/sequence_message_row.dart';
 import 'package:niman/src/ui/strings.dart';
 

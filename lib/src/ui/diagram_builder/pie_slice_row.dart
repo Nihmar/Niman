@@ -2,7 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/diagrams/builder/slice_draft.dart';
 import 'package:niman/src/diagrams/builder/slice_value.dart';
-import 'package:niman/src/ui/diagram_builder/builder_parts.dart';
+import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
+import 'package:niman/src/ui/diagram_builder/row_action.dart';
+import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
+import 'package:niman/src/ui/diagram_builder/row_frame.dart';
+import 'package:niman/src/ui/diagram_builder/row_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// One slice of a pie (#1415): its colour as drawn, its label, its value

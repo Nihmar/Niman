@@ -4,7 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/builder/sequence_draft.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
-import 'package:niman/src/ui/diagram_builder/builder_parts.dart';
+import 'package:niman/src/ui/diagram_builder/builder_heading.dart';
+import 'package:niman/src/ui/diagram_builder/confirm_builder_dialog.dart';
+import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
+import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Who takes part in a sequence (#1415): a chip for each participant, and,

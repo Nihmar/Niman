@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/builder/arrow_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
-import 'package:niman/src/ui/diagram_builder/builder_parts.dart';
 import 'package:niman/src/ui/diagram_builder/flowchart_arrow_sheet.dart';
+import 'package:niman/src/ui/diagram_builder/row_action.dart';
+import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
+import 'package:niman/src/ui/diagram_builder/row_frame.dart';
+import 'package:niman/src/ui/diagram_builder/row_menu.dart';
 
 /// One arrow of a flowchart (#1415): a handle, the two steps it joins, its
 /// label and how it is drawn. A tap opens its sheet.
