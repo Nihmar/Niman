@@ -970,6 +970,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get formatPanelOpen => 'Formatavimo skydelis';
   @override
+  String get toolbarInlineMath => 'Formulė eilutėje';
+  @override
+  String get toolbarEmbedNote => 'Įterpti užrašą';
+  @override
   String get formatPanelBack => 'Atgal į klaviatūrą';
   @override
   String get editorToolsTitle => 'Redaktoriaus įrankiai';

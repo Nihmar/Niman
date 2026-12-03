@@ -61,14 +61,21 @@ Future<void> _pump(
   Widget? bottomBar,
   NoteView? view,
   VisualDensity density = VisualDensity.standard,
+  Size size = _phone,
+  double textScale = 1,
 }) async {
-  tester.view.physicalSize = _phone;
+  tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   tester.view.viewInsets = FakeViewPadding(bottom: inset);
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     MaterialApp(
       theme: ThemeData(visualDensity: density),
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(textScale)),
+        child: child!,
+      ),
       home: Scaffold(body: view ?? _view(), bottomNavigationBar: bottomBar),
     ),
   );
@@ -85,6 +92,16 @@ NoteFormatPanelState _panel(WidgetTester tester) =>
 Future<void> _focus(WidgetTester tester) async {
   _surface(tester).focusNode.requestFocus();
   await tester.pumpAndSettle();
+}
+
+/// The panel open on the note's first word, the keyboard gone.
+Future<void> _openPanel(WidgetTester tester) async {
+  await _focus(tester);
+  _surface(tester).select(const SelectionModel(anchor: 0, extent: 3));
+  await tester.pump();
+  await tester.tap(_button);
+  await tester.pump();
+  await _setInset(tester, 0);
 }
 
 Future<void> _setInset(WidgetTester tester, double inset) async {
@@ -375,13 +392,206 @@ void main() {
     expect(find.byKey(const Key('format-panel-bold')), findsOne);
   });
 
-  test('the tabs hold every item of the catalogue, once', () {
-    // A fenced block is an insert.
-    expect(FormatPanelTab.insert.items, contains(ToolbarItem.code));
+  test('the tabs hold the catalogue but the dialog and the tools', () {
+    expect(FormatPanelTab.format.items, [
+      ToolbarItem.bold,
+      ToolbarItem.italic,
+      ToolbarItem.strikethrough,
+      ToolbarItem.underline,
+      ToolbarItem.highlight,
+      ToolbarItem.inlineCode,
+      ToolbarItem.superscript,
+      ToolbarItem.subscript,
+      ToolbarItem.inlineMath,
+    ]);
+    expect(FormatPanelTab.paragraph.strip, [
+      ToolbarItem.body,
+      for (var level = 1; level <= 6; level++) ToolbarItem.headingOf(level)!,
+    ]);
+    expect(FormatPanelTab.paragraph.items, [
+      ToolbarItem.list,
+      ToolbarItem.orderedList,
+      ToolbarItem.checklist,
+      ToolbarItem.quote,
+      ToolbarItem.outdent,
+      ToolbarItem.indent,
+    ]);
+    expect(FormatPanelTab.insert.items, [
+      ToolbarItem.link,
+      ToolbarItem.image,
+      ToolbarItem.embedNote,
+      ToolbarItem.table,
+      ToolbarItem.columns,
+      ToolbarItem.eisenhower,
+      ToolbarItem.code,
+      ToolbarItem.mathBlock,
+      ToolbarItem.footnote,
+      ToolbarItem.rule,
+    ]);
+    // A fenced block is an insert, inline code a format.
     expect(FormatPanelTab.format.items, isNot(contains(ToolbarItem.code)));
-    final items = [for (final tab in FormatPanelTab.values) ...tab.items];
-    expect(items.toSet(), ToolbarItem.values.toSet());
-    expect(items.length, ToolbarItem.values.length);
+    final controls = [for (final tab in FormatPanelTab.values) ...tab.controls];
+    expect(controls.toSet(), {
+      for (final item in ToolbarItem.values)
+        if (item != ToolbarItem.heading && item != ToolbarItem.tools) item,
+    });
+    expect(controls.length, controls.toSet().length, reason: 'once each');
+  });
+
+  testWidgets('a tile of the Format tab wraps the selection, and so does '
+      'embed a note', (tester) async {
+    _recordTextInput();
+    await _pump(tester, inset: 300);
+    await _openPanel(tester);
+
+    await tester.tap(find.byKey(const Key('format-panel-inline_math')));
+    await tester.pump();
+    expect(
+      _surface(tester).widget.buffer.text,
+      r'$one$ two three'
+      '\n',
+    );
+
+    _surface(tester).select(const SelectionModel(anchor: 6, extent: 9));
+    await tester.tap(find.byKey(const Key('format-panel-subscript')));
+    await tester.pump();
+    expect(
+      _surface(tester).widget.buffer.text,
+      r'$one$ <sub>two</sub> three'
+      '\n',
+    );
+
+    _panel(tester).select(FormatPanelTab.insert);
+    await tester.pump();
+    _surface(tester).select(const SelectionModel(anchor: 0, extent: 0));
+    await tester.tap(find.byKey(const Key('format-panel-embed_note')));
+    await tester.pump();
+    expect(
+      _surface(tester).widget.buffer.text,
+      startsWith('![[]]'),
+      reason: 'the caret inside the pair, as the link button leaves it',
+    );
+    expect(_surface(tester).selection.extent, 3);
+  });
+
+  testWidgets('the Insert tab holds its ten tiles, and a block insert runs', (
+    tester,
+  ) async {
+    _recordTextInput();
+    await _pump(tester, inset: 300);
+    await _openPanel(tester);
+    _panel(tester).select(FormatPanelTab.insert);
+    await tester.pump();
+    for (final item in FormatPanelTab.insert.items) {
+      expect(
+        find.byKey(Key('format-panel-${item.id}')),
+        findsOne,
+        reason: item.id,
+      );
+    }
+
+    await tester.tap(find.byKey(const Key('format-panel-rule')));
+    await tester.pump();
+
+    expect(_surface(tester).widget.buffer.text, contains('---'));
+    expect(_panel(tester).isOpen, isTrue);
+  });
+
+  testWidgets("the heading strip lights the caret's level, and a tap sets "
+      'it', (tester) async {
+    final handle = tester.ensureSemantics();
+    _recordTextInput();
+    await _pump(tester, inset: 300);
+    await _openPanel(tester);
+    _panel(tester).select(FormatPanelTab.paragraph);
+    await tester.pump();
+    Tristate toggled(ToolbarItem item) => tester
+        .getSemantics(find.byKey(Key('format-panel-${item.id}')))
+        .getSemanticsData()
+        .flagsCollection
+        .isToggled;
+    // Body and the six levels, in one row.
+    final strip = [
+      for (final item in FormatPanelTab.paragraph.strip)
+        tester.getTopLeft(find.byKey(Key('format-panel-${item.id}'))).dy,
+    ];
+    expect(strip.toSet(), hasLength(1));
+    expect(find.text('H1'), findsOne);
+    expect(find.text('H6'), findsOne);
+    expect(
+      tester.getSize(find.byKey(const Key('format-panel-body'))).width,
+      greaterThan(
+        tester.getSize(find.byKey(const Key('format-panel-heading_1'))).width,
+      ),
+    );
+    expect(toggled(ToolbarItem.body), Tristate.isTrue);
+    expect(toggled(ToolbarItem.heading2), Tristate.isFalse);
+
+    await tester.tap(find.byKey(const Key('format-panel-heading_2')));
+    await tester.pump();
+
+    expect(_surface(tester).widget.buffer.text, '## one two three\n');
+    expect(toggled(ToolbarItem.heading2), Tristate.isTrue);
+    expect(toggled(ToolbarItem.body), Tristate.isFalse);
+    expect(_surface(tester).focusNode.hasFocus, isTrue);
+
+    await tester.tap(find.byKey(const Key('format-panel-heading_3')));
+    await tester.pump();
+    expect(_surface(tester).widget.buffer.text, '### one two three\n');
+    expect(toggled(ToolbarItem.heading3), Tristate.isTrue);
+    expect(toggled(ToolbarItem.heading2), Tristate.isFalse);
+
+    await tester.tap(find.byKey(const Key('format-panel-body')));
+    await tester.pump();
+    expect(_surface(tester).widget.buffer.text, 'one two three\n');
+    expect(toggled(ToolbarItem.body), Tristate.isTrue);
+    handle.dispose();
+  });
+
+  testWidgets('every tab fits a 412 x 915 phone with a 300 dp panel without '
+      'scrolling', (tester) async {
+    _recordTextInput();
+    await _pump(tester, inset: 300, size: const Size(412, 915));
+    await _openPanel(tester);
+    expect(_panel(tester).height, 300);
+    for (final tab in FormatPanelTab.values) {
+      _panel(tester).select(tab);
+      await tester.pump();
+      final scrollable = tester.state<ScrollableState>(
+        find.descendant(
+          of: find.byKey(const Key('format-panel')),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      expect(scrollable.position.maxScrollExtent, 0, reason: tab.name);
+      for (final item in tab.controls) {
+        expect(
+          tester.getRect(find.byKey(Key('format-panel-${item.id}'))).bottom,
+          lessThanOrEqualTo(
+            tester.getRect(find.byKey(const Key('format-panel'))).bottom,
+          ),
+          reason: item.id,
+        );
+      }
+    }
+  });
+
+  testWidgets('at a large text size a tab scrolls instead of clipping', (
+    tester,
+  ) async {
+    _recordTextInput();
+    await _pump(tester, inset: 300, textScale: 2, size: const Size(412, 915));
+    await _openPanel(tester);
+    _panel(tester).select(FormatPanelTab.insert);
+    await tester.pump();
+    final scrollable = tester.state<ScrollableState>(
+      find.descendant(
+        of: find.byKey(const Key('format-panel')),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    expect(scrollable.position.maxScrollExtent, greaterThan(0));
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a desktop has no panel button', (tester) async {

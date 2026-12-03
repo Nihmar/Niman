@@ -976,6 +976,10 @@ final class DutchStrings extends Strings {
   @override
   String get formatPanelOpen => 'Opmaakpaneel';
   @override
+  String get toolbarInlineMath => 'Formule in de regel';
+  @override
+  String get toolbarEmbedNote => 'Notitie insluiten';
+  @override
   String get formatPanelBack => 'Terug naar het toetsenbord';
   @override
   String get editorToolsTitle => 'Editorgereedschap';

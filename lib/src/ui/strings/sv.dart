@@ -973,6 +973,10 @@ final class SwedishStrings extends Strings {
   @override
   String get formatPanelOpen => 'Formateringspanel';
   @override
+  String get toolbarInlineMath => 'Formel i texten';
+  @override
+  String get toolbarEmbedNote => 'Bädda in en anteckning';
+  @override
   String get formatPanelBack => 'Tillbaka till tangentbordet';
   @override
   String get editorToolsTitle => 'Redigerarverktyg';

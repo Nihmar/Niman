@@ -971,6 +971,10 @@ final class SlovakStrings extends Strings {
   @override
   String get formatPanelOpen => 'Panel formátovania';
   @override
+  String get toolbarInlineMath => 'Vzorec v riadku';
+  @override
+  String get toolbarEmbedNote => 'Vložiť poznámku';
+  @override
   String get formatPanelBack => 'Späť na klávesnicu';
   @override
   String get editorToolsTitle => 'Nástroje editora';

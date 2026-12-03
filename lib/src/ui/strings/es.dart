@@ -974,6 +974,10 @@ final class SpanishStrings extends Strings {
   @override
   String get formatPanelOpen => 'Panel de formato';
   @override
+  String get toolbarInlineMath => 'Fórmula en línea';
+  @override
+  String get toolbarEmbedNote => 'Incrustar una nota';
+  @override
   String get formatPanelBack => 'Volver al teclado';
   @override
   String get editorToolsTitle => 'Herramientas del editor';

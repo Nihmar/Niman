@@ -964,6 +964,10 @@ final class DanishStrings extends Strings {
   @override
   String get formatPanelOpen => 'Formateringspanel';
   @override
+  String get toolbarInlineMath => 'Formel i teksten';
+  @override
+  String get toolbarEmbedNote => 'Indlejr en note';
+  @override
   String get formatPanelBack => 'Tilbage til tastaturet';
   @override
   String get editorToolsTitle => 'Editorværktøjer';

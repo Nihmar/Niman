@@ -11,7 +11,7 @@ import 'package:niman/src/markdown/source_styler.dart';
 /// The formats on at [column] of [line] in [note], read through the real
 /// styler: the tokens under test are the ones the colours are drawn from, not
 /// a fixture's idea of them.
-Set<ToolbarItem> _activeAt(String note, int line, int column) {
+Set<ToolbarItem> _rawActiveAt(String note, int line, int column) {
   final buffer = SourceBuffer.fromText(note);
   final text = buffer.lineAt(line);
   return activeFormatsOf(
@@ -21,17 +21,43 @@ Set<ToolbarItem> _activeAt(String note, int line, int column) {
   );
 }
 
+/// What the line is, as the heading strip lights it, and nothing else.
+const Set<ToolbarItem> _levels = {
+  ToolbarItem.body,
+  ToolbarItem.heading1,
+  ToolbarItem.heading2,
+  ToolbarItem.heading3,
+  ToolbarItem.heading4,
+  ToolbarItem.heading5,
+  ToolbarItem.heading6,
+};
+
+/// [_rawActiveAt] without the heading strip's: every line is body text or a
+/// heading of some level, which the tests of the formats do not ask about.
+Set<ToolbarItem> _activeAt(String note, int line, int column) =>
+    _rawActiveAt(note, line, column).difference(_levels);
+
 void main() {
   test('an inline format is on while the caret is in its own text', () {
     expect(_activeAt('**bold**\n', 0, 3), {ToolbarItem.bold});
     expect(_activeAt('*italic*\n', 0, 2), {ToolbarItem.italic});
     expect(_activeAt('~~strike~~\n', 0, 3), {ToolbarItem.strikethrough});
-    expect(_activeAt('`code`\n', 0, 2), {ToolbarItem.code});
+    expect(_activeAt('`code`\n', 0, 2), {ToolbarItem.inlineCode});
     expect(_activeAt('[text](u)\n', 0, 2), {ToolbarItem.link});
     expect(_activeAt('[[wiki]]\n', 0, 3), {ToolbarItem.link});
     // The two the toolbar writes as HTML.
     expect(_activeAt('<u>under</u>\n', 0, 5), {ToolbarItem.underline});
     expect(_activeAt('x<sup>2</sup>\n', 0, 6), {ToolbarItem.superscript});
+    expect(_activeAt('x<sub>2</sub>\n', 0, 6), {ToolbarItem.subscript});
+    expect(
+      _activeAt(
+        r'a $x^2$ b'
+        '\n',
+        0,
+        4,
+      ),
+      {ToolbarItem.inlineMath},
+    );
   });
 
   test('formats inside one another are all on', () {
@@ -57,7 +83,7 @@ void main() {
       ToolbarItem.bold,
     }, reason: 'the closing pair belongs to the word it closes');
     expect(_activeAt('a [[wiki]] e `code`\n', 0, 15), {
-      ToolbarItem.code,
+      ToolbarItem.inlineCode,
     }, reason: 'the second run, not the first');
   });
 
@@ -85,11 +111,41 @@ void main() {
     expect(_activeAt('```\ncode here\n```\n', 1, 2), {ToolbarItem.code});
   });
 
+  test('inline code and a code block are two formats', () {
+    expect(_activeAt('`code`\n', 0, 2), isNot(contains(ToolbarItem.code)));
+    expect(
+      _activeAt('```\ncode here\n```\n', 1, 2),
+      isNot(contains(ToolbarItem.inlineCode)),
+    );
+  });
+
+  test('a heading lights its own level, any other line is body text', () {
+    for (var level = 1; level <= 6; level++) {
+      expect(_rawActiveAt('${'#' * level} Titolo\n', 0, 3 + level), {
+        ToolbarItem.heading,
+        ToolbarItem.headingOf(level)!,
+      });
+    }
+    expect(_rawActiveAt('plain text\n', 0, 4), {ToolbarItem.body});
+    expect(_rawActiveAt('- item\n', 0, 4), {
+      ToolbarItem.list,
+      ToolbarItem.body,
+    });
+    // A closing run of hashes is not a level of its own.
+    expect(_rawActiveAt('## Titolo ##\n', 0, 5), {
+      ToolbarItem.heading,
+      ToolbarItem.heading2,
+    });
+    // `#tag` is a tag, and a line of body text.
+    expect(_rawActiveAt('#tag\n', 0, 2), {ToolbarItem.body});
+  });
+
   test('a quote holding a heading is both', () {
     expect(_activeAt('> # Titolo\n', 0, 6), {
       ToolbarItem.quote,
       ToolbarItem.heading,
     });
+    expect(_rawActiveAt('> ## Titolo\n', 0, 6), contains(ToolbarItem.heading2));
   });
 
   test('what the tokenizer cannot see stays dark', () {

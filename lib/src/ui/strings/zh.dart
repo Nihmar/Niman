@@ -909,6 +909,10 @@ final class ChineseStrings extends Strings {
   @override
   String get formatPanelOpen => '格式面板';
   @override
+  String get toolbarInlineMath => '行内公式';
+  @override
+  String get toolbarEmbedNote => '嵌入笔记';
+  @override
   String get formatPanelBack => '返回键盘';
   @override
   String get editorToolsTitle => '编辑器工具';

@@ -991,6 +991,10 @@ final class GreekStrings extends Strings {
   @override
   String get formatPanelOpen => 'Πίνακας μορφοποίησης';
   @override
+  String get toolbarInlineMath => 'Μαθηματικός τύπος σε γραμμή';
+  @override
+  String get toolbarEmbedNote => 'Ενσωμάτωση σημείωσης';
+  @override
   String get formatPanelBack => 'Επιστροφή στο πληκτρολόγιο';
   @override
   String get editorToolsTitle => 'Εργαλεία επεξεργαστή';

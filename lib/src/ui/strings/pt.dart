@@ -970,6 +970,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get formatPanelOpen => 'Painel de formatação';
   @override
+  String get toolbarInlineMath => 'Fórmula em linha';
+  @override
+  String get toolbarEmbedNote => 'Incorporar uma nota';
+  @override
   String get formatPanelBack => 'Voltar ao teclado';
   @override
   String get editorToolsTitle => 'Ferramentas do editor';

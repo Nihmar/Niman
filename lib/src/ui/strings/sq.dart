@@ -967,6 +967,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get formatPanelOpen => 'Paneli i formatimit';
   @override
+  String get toolbarInlineMath => 'Formulë brenda rreshtit';
+  @override
+  String get toolbarEmbedNote => 'Fut një shënim';
+  @override
   String get formatPanelBack => 'Kthehu te tastiera';
   @override
   String get editorToolsTitle => 'Mjetet e redaktuesit';

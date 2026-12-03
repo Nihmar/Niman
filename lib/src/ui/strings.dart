@@ -661,6 +661,8 @@ final class AppStrings {
   static String get toolbarQuote => _s.toolbarQuote;
   static String get toolbarIndent => _s.toolbarIndent;
   static String get toolbarOutdent => _s.toolbarOutdent;
+  static String get toolbarInlineMath => _s.toolbarInlineMath;
+  static String get toolbarEmbedNote => _s.toolbarEmbedNote;
 
   // Editor tools (#136).
   static String get toolbarTools => _s.toolbarTools;

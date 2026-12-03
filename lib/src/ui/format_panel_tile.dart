@@ -11,6 +11,7 @@ final class FormatPanelTile extends StatelessWidget {
     required this.active,
     required this.toggle,
     required this.onPressed,
+    this.minHeight = defaultHeight,
     super.key,
   });
 
@@ -30,8 +31,12 @@ final class FormatPanelTile extends StatelessWidget {
   /// What a tap does.
   final ValueChanged<BuildContext> onPressed;
 
-  /// The least height of a tile: a thumb's target.
-  static const double minHeight = 56;
+  /// The least height a tile may have: a thumb's target.
+  static const double defaultHeight = 56;
+
+  /// The least height of this tile: what its row leaves it, when the panel
+  /// has room to spare.
+  final double minHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +57,7 @@ final class FormatPanelTile extends StatelessWidget {
           canRequestFocus: false,
           onTap: () => onPressed(context),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: minHeight),
+            constraints: BoxConstraints(minHeight: minHeight),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
               child: Column(

@@ -171,8 +171,13 @@ final class NoteEditCommands {
       ToolbarItem.highlight: () => _wrapSelection(left: '==', right: '=='),
       ToolbarItem.superscript: () =>
           _wrapSelection(left: '<sup>', right: '</sup>'),
+      ToolbarItem.subscript: () =>
+          _wrapSelection(left: '<sub>', right: '</sub>'),
       ToolbarItem.underline: () => _wrapSelection(left: '<u>', right: '</u>'),
+      ToolbarItem.inlineCode: () => _wrapSelection(left: '`', right: '`'),
+      ToolbarItem.inlineMath: () => _wrapSelection(left: r'$', right: r'$'),
       ToolbarItem.link: _insertLink,
+      ToolbarItem.embedNote: () => _wrapSelection(left: '![[', right: ']]'),
       ToolbarItem.code: _insertCodeBlock,
       ToolbarItem.image: insertImage,
       ToolbarItem.table: () => run(
@@ -181,7 +186,21 @@ final class NoteEditCommands {
         context: 1,
       ),
       ToolbarItem.columns: insertColumnsAtCaret,
+      ToolbarItem.eisenhower: insertEisenhowerMatrixAtCaret,
+      ToolbarItem.mathBlock: () =>
+          _insertBlockAt(const [r'$$', '', r'$$'], caret: (line: 1, column: 0)),
+      ToolbarItem.footnote: _insertFootnote,
+      ToolbarItem.rule: () => _insertBlockAt(const ['---']),
       ToolbarItem.heading: _showHeadingDialog,
+      ToolbarItem.body: () => run(
+        (text, selection) => removeHeading(text: text, selection: selection),
+      ),
+      for (final item in ToolbarItem.values)
+        if (item.headingLevel case final level?)
+          item: () => run(
+            (text, selection) =>
+                setHeading(text: text, selection: selection, level: level),
+          ),
       ToolbarItem.list: () => run(
         (text, selection) => toggleBulletList(text: text, selection: selection),
       ),
@@ -544,6 +563,20 @@ final class NoteEditCommands {
         left: left,
         right: right,
       ),
+    );
+  }
+
+  /// [block] on lines of its own at the caret, which lands at [caret] in it
+  /// or after it.
+  void _insertBlockAt(List<String> block, {({int line, int column})? caret}) {
+    run(
+      (text, selection) => insertBlock(
+        text: text,
+        selection: selection,
+        block: block,
+        caret: caret,
+      ),
+      context: 1,
     );
   }
 

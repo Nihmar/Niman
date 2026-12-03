@@ -36,7 +36,7 @@ import 'package:niman/src/ui/window_controller.dart';
 /// The toolbar without its image button.
 const ToolbarLayout _outsideToolbar = ToolbarLayout(
   order: ToolbarItem.values,
-  hidden: {ToolbarItem.image},
+  hidden: {...ToolbarItem.startHidden, ToolbarItem.image},
 );
 
 /// The outside files, a tab each.

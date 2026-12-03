@@ -979,6 +979,10 @@ final class ItalianStrings extends Strings {
   @override
   String get formatPanelOpen => 'Pannello formato';
   @override
+  String get toolbarInlineMath => 'Formula in linea';
+  @override
+  String get toolbarEmbedNote => 'Incorpora una nota';
+  @override
   String get formatPanelBack => 'Torna alla tastiera';
   @override
   String get editorToolsTitle => "Strumenti dell'editor";

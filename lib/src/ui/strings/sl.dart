@@ -976,6 +976,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get formatPanelOpen => 'Plošča za oblikovanje';
   @override
+  String get toolbarInlineMath => 'Formula v vrstici';
+  @override
+  String get toolbarEmbedNote => 'Vdelaj zapisek';
+  @override
   String get formatPanelBack => 'Nazaj na tipkovnico';
   @override
   String get editorToolsTitle => 'Orodja urejevalnika';

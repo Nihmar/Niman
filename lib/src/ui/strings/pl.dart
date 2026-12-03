@@ -979,6 +979,10 @@ final class PolishStrings extends Strings {
   @override
   String get formatPanelOpen => 'Panel formatowania';
   @override
+  String get toolbarInlineMath => 'Wzór w wierszu';
+  @override
+  String get toolbarEmbedNote => 'Osadź notatkę';
+  @override
   String get formatPanelBack => 'Wróć do klawiatury';
   @override
   String get editorToolsTitle => 'Narzędzia edytora';

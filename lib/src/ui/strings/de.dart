@@ -978,6 +978,10 @@ final class GermanStrings extends Strings {
   @override
   String get formatPanelOpen => 'Format-Panel';
   @override
+  String get toolbarInlineMath => 'Formel im Text';
+  @override
+  String get toolbarEmbedNote => 'Notiz einbetten';
+  @override
   String get formatPanelBack => 'Zurück zur Tastatur';
   @override
   String get editorToolsTitle => 'Editor-Werkzeuge';

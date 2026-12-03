@@ -182,6 +182,7 @@ ContextMenuPart editorMenu({
               Icons.subscript,
               '<sub>',
               '</sub>',
+              item: ToolbarItem.subscript,
             ),
           ],
           [
@@ -191,7 +192,7 @@ ContextMenuPart editorMenu({
               Icons.code,
               '`',
               '`',
-              item: ToolbarItem.code,
+              item: ToolbarItem.inlineCode,
             ),
           ],
         ],
@@ -322,6 +323,7 @@ ContextMenuPart editorMenu({
               AppStrings.insertCodeBlock,
               Icons.data_object,
               (text, selection) => codeBlock(text: text, selection: selection),
+              on: active.contains(ToolbarItem.code),
             ),
             command(
               'math-block',
