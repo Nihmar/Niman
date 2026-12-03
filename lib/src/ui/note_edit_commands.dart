@@ -132,7 +132,8 @@ final class NoteEditCommands {
   /// leaves it out.
   final VoidCallback? Function() moveToTasks;
 
-  /// The library root images are imported into; null disables insert.
+  /// The library root images are imported into; null disables insert and
+  /// leaves the Image command out of [toolbarActions].
   final String? Function() libraryRoot;
 
   /// Picks an image file, or null when the pick was cancelled.
@@ -182,10 +183,16 @@ final class NoteEditCommands {
       ToolbarItem.highlight: () => _wrapSelection(left: '==', right: '=='),
       ToolbarItem.superscript: () =>
           _wrapSelection(left: '<sup>', right: '</sup>'),
+      ToolbarItem.subscript: () =>
+          _wrapSelection(left: '<sub>', right: '</sub>'),
       ToolbarItem.underline: () => _wrapSelection(left: '<u>', right: '</u>'),
+      ToolbarItem.inlineCode: () => _wrapSelection(left: '`', right: '`'),
+      ToolbarItem.inlineMath: () => _wrapSelection(left: r'$', right: r'$'),
       ToolbarItem.link: _insertLink,
+      ToolbarItem.embedNote: () => _wrapSelection(left: '![[', right: ']]'),
       ToolbarItem.code: _insertCodeBlock,
-      ToolbarItem.image: insertImage,
+      // Without a library to copy into the command is not offered at all.
+      if (libraryRoot() != null) ToolbarItem.image: insertImage,
       ToolbarItem.table: () => run(
         (text, selection) => insertTable(text: text, selection: selection),
         // The lines either side: the table keeps a blank line from them.
@@ -193,7 +200,21 @@ final class NoteEditCommands {
       ),
       ToolbarItem.columns: insertColumnsAtCaret,
       ToolbarItem.diagram: () => unawaited(diagram.open()),
+      ToolbarItem.eisenhower: insertEisenhowerMatrixAtCaret,
+      ToolbarItem.mathBlock: () =>
+          _insertBlockAt(const [r'$$', '', r'$$'], caret: (line: 1, column: 0)),
+      ToolbarItem.footnote: _insertFootnote,
+      ToolbarItem.rule: () => _insertBlockAt(const ['---']),
       ToolbarItem.heading: _showHeadingDialog,
+      ToolbarItem.body: () => run(
+        (text, selection) => removeHeading(text: text, selection: selection),
+      ),
+      for (final item in ToolbarItem.values)
+        if (item.headingLevel case final level?)
+          item: () => run(
+            (text, selection) =>
+                setHeading(text: text, selection: selection, level: level),
+          ),
       ToolbarItem.list: () => run(
         (text, selection) => toggleBulletList(text: text, selection: selection),
       ),
@@ -318,7 +339,7 @@ final class NoteEditCommands {
       active: activeFormats.value,
       headingLevel: level,
       run: run,
-      onImage: insertImage,
+      onImage: libraryRoot() == null ? null : insertImage,
       onFootnote: _insertFootnote,
       onDiagram: () => unawaited(diagram.open()),
       onEditDiagram: diagramEdit.caretInDiagram
@@ -560,6 +581,20 @@ final class NoteEditCommands {
         left: left,
         right: right,
       ),
+    );
+  }
+
+  /// [block] on lines of its own at the caret, which lands at [caret] in it
+  /// or after it.
+  void _insertBlockAt(List<String> block, {({int line, int column})? caret}) {
+    run(
+      (text, selection) => insertBlock(
+        text: text,
+        selection: selection,
+        block: block,
+        caret: caret,
+      ),
+      context: 1,
     );
   }
 

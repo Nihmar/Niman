@@ -663,9 +663,13 @@ final class AppStrings {
   static String get toolbarQuote => _s.toolbarQuote;
   static String get toolbarIndent => _s.toolbarIndent;
   static String get toolbarOutdent => _s.toolbarOutdent;
+  static String get toolbarInlineMath => _s.toolbarInlineMath;
+  static String get toolbarEmbedNote => _s.toolbarEmbedNote;
 
   // Editor tools (#136).
   static String get toolbarTools => _s.toolbarTools;
+  static String get formatPanelOpen => _s.formatPanelOpen;
+  static String get formatPanelBack => _s.formatPanelBack;
   static String get editorToolsTitle => _s.editorToolsTitle;
   static String get toolCountListTitle => _s.toolCountListTitle;
   static String get toolCountListSubtitle => _s.toolCountListSubtitle;

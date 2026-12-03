@@ -962,6 +962,14 @@ final class TurkishStrings extends Strings {
   @override
   String get toolbarTools => 'Araçlar';
   @override
+  String get formatPanelOpen => 'Biçim paneli';
+  @override
+  String get toolbarInlineMath => 'Satır içi formül';
+  @override
+  String get toolbarEmbedNote => 'Not göm';
+  @override
+  String get formatPanelBack => 'Klavyeye dön';
+  @override
   String get editorToolsTitle => 'Düzenleyici araçları';
   @override
   String get toolCountListTitle => 'Listeyi say';

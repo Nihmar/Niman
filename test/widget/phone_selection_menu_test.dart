@@ -53,8 +53,9 @@ void main() {
     await tester.pumpWidget(_app(400));
     await tester.pumpAndSettle();
 
-    // Well below the menu, which sits by the selection at the top.
-    await tester.tapAt(tester.getTopLeft(editor) + const Offset(60, 320));
+    // Well below the menu, which sits by the selection at the top, and
+    // above the toolbar under the editor, whose taps leave the menu be.
+    await tester.tapAt(tester.getBottomLeft(editor) + const Offset(60, -20));
     await tester.pumpAndSettle();
     expect(menu, findsNothing);
   });

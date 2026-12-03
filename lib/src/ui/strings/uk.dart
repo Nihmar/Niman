@@ -972,6 +972,14 @@ final class UkrainianStrings extends Strings {
   @override
   String get toolbarTools => 'Інструменти';
   @override
+  String get formatPanelOpen => 'Панель форматування';
+  @override
+  String get toolbarInlineMath => 'Формула в рядку';
+  @override
+  String get toolbarEmbedNote => 'Вбудувати нотатку';
+  @override
+  String get formatPanelBack => 'Назад до клавіатури';
+  @override
   String get editorToolsTitle => 'Інструменти редактора';
   @override
   String get toolCountListTitle => 'Порахувати список';

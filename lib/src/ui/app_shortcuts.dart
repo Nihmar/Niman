@@ -106,6 +106,10 @@ enum AppCommand {
   /// Tidy the note's Markdown (#227).
   formatNote,
 
+  /// Open or close the format panel (#1413): the desktop's popover, or the
+  /// phone's panel in the keyboard's place.
+  formatPanel,
+
   /// Select one step more of the note at the caret: the word, what it is
   /// in, up to the note (#1398).
   expandSelection,
@@ -547,6 +551,13 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
     AppCommand.zoomReset,
     SingleActivator(LogicalKeyboardKey.digit0, control: true),
   ),
+  // Control and the period, on a Mac too: its Command-period is the
+  // system's cancel (#1413).
+  AppShortcut(
+    AppCommand.formatPanel,
+    SingleActivator(LogicalKeyboardKey.period, control: true),
+    apple: SingleActivator(LogicalKeyboardKey.period, control: true),
+  ),
   // VS Code's smart select. On a Mac ⌥⇧← and ⌥⇧→ select by words, so the
   // keys there carry ⌃⌘ too (#1398).
   AppShortcut(
@@ -662,6 +673,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.zoomOut => AppStrings.zoomOut,
   AppCommand.zoomReset => AppStrings.zoomReset,
   AppCommand.formatNote => AppStrings.formatNoteTitle,
+  AppCommand.formatPanel => AppStrings.formatPanelOpen,
   AppCommand.expandSelection => AppStrings.commandExpandSelection,
   AppCommand.shrinkSelection => AppStrings.commandShrinkSelection,
   AppCommand.goToHeading => AppStrings.commandGoToHeading,

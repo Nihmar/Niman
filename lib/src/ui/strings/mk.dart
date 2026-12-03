@@ -980,6 +980,14 @@ final class MacedonianStrings extends Strings {
   @override
   String get toolbarTools => 'Алатки';
   @override
+  String get formatPanelOpen => 'Панел за форматирање';
+  @override
+  String get toolbarInlineMath => 'Формула во ред';
+  @override
+  String get toolbarEmbedNote => 'Вгради белешка';
+  @override
+  String get formatPanelBack => 'Назад на тастатурата';
+  @override
   String get editorToolsTitle => 'Алатки на уредувачот';
   @override
   String get toolCountListTitle => 'Изброј список';

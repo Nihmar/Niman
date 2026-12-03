@@ -15,7 +15,9 @@ typedef MenuCommand = MarkdownEdit Function(String text, TextSelection sel);
 /// The menu's structure for a caret whose formats are [active] and whose
 /// line is a heading of [headingLevel] (0 for none). [run] applies a
 /// command, its `context` lines either side given to it; the image, the
-/// footnote and the diagram go through their own callbacks.
+/// footnote and the diagram go through their own callbacks, the image's null
+/// where the note cannot import one (outside a library): its entry is left
+/// out, as the toolbar's is.
 /// [onPasteMarkdown], when there is one, opens the menu: Paste as Markdown
 /// (#531), which a phone shows right after the clipboard's Paste — as Paste
 /// as text with
@@ -32,9 +34,9 @@ ContextMenuPart editorMenu({
   required Set<ToolbarItem> active,
   required int headingLevel,
   required void Function(MenuCommand command, {int context}) run,
-  required VoidCallback onImage,
   required VoidCallback onFootnote,
   required VoidCallback onDiagram,
+  VoidCallback? onImage,
   VoidCallback? onEditDiagram,
   VoidCallback? onPasteMarkdown,
   bool pastesPlain = false,
@@ -197,6 +199,7 @@ ContextMenuPart editorMenu({
               Icons.subscript,
               '<sub>',
               '</sub>',
+              item: ToolbarItem.subscript,
             ),
           ],
           [
@@ -206,7 +209,7 @@ ContextMenuPart editorMenu({
               Icons.code,
               '`',
               '`',
-              item: ToolbarItem.code,
+              item: ToolbarItem.inlineCode,
             ),
           ],
         ],
@@ -343,6 +346,7 @@ ContextMenuPart editorMenu({
               AppStrings.insertCodeBlock,
               Icons.data_object,
               (text, selection) => codeBlock(text: text, selection: selection),
+              on: active.contains(ToolbarItem.code),
             ),
             command(
               'math-block',
@@ -357,14 +361,15 @@ ContextMenuPart editorMenu({
               context: 1,
             ),
           ],
-          [
-            ContextMenuAction(
-              id: 'menu-image',
-              label: AppStrings.toolbarImage,
-              icon: Icons.add_photo_alternate_outlined,
-              onPressed: onImage,
-            ),
-          ],
+          if (onImage != null)
+            [
+              ContextMenuAction(
+                id: 'menu-image',
+                label: AppStrings.toolbarImage,
+                icon: Icons.add_photo_alternate_outlined,
+                onPressed: onImage,
+              ),
+            ],
         ],
       ),
     ],

@@ -10,7 +10,8 @@ import 'package:niman/src/editor/toolbar_item.dart';
 /// Stored as `bold,italic,-strike,…`, a `-` prefix meaning hidden. A
 /// stored value from another build still yields a usable toolbar: ids
 /// this build does not know are dropped, and items the value never
-/// mentions are appended, visible. That is what makes adding a button
+/// mentions are added, shown unless the item starts hidden
+/// ([ToolbarItem.shownByDefault]). That is what makes adding a button
 /// later a non-event.
 final class ToolbarLayout {
   /// Creates a layout from an explicit order and hidden set.
@@ -33,7 +34,9 @@ final class ToolbarLayout {
     }
     if (order.isEmpty) return defaults;
     // Buttons this build has and the stored value does not: a newer
-    // build's additions, shown rather than silently missing. One whose
+    // build's additions, shown rather than silently missing — or hidden,
+    // for the ones that start so, which would otherwise crowd a toolbar
+    // the user had arranged. One whose
     // neighbours in the catalogue were both stored is a button added
     // between them — a checkbox list among the lists — and goes beside
     // the one before it; any other goes at the end.
@@ -42,6 +45,7 @@ final class ToolbarLayout {
     for (var at = 0; at < catalogue.length; at++) {
       final item = catalogue[at];
       if (order.contains(item)) continue;
+      if (!item.shownByDefault) hidden.add(item);
       final between =
           at > 0 &&
           at < catalogue.length - 1 &&
@@ -56,11 +60,11 @@ final class ToolbarLayout {
     return ToolbarLayout(order: order, hidden: hidden);
   }
 
-  /// The toolbar as it ships: every button, in the catalogue's order,
-  /// nothing hidden.
+  /// The toolbar as it ships: every button, in the catalogue's order, the
+  /// ones that start hidden ([ToolbarItem.shownByDefault]) hidden.
   static const ToolbarLayout defaults = ToolbarLayout(
     order: ToolbarItem.values,
-    hidden: <ToolbarItem>{},
+    hidden: ToolbarItem.startHidden,
   );
 
   /// Every known button, in the order the user put them in.

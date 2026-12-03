@@ -41,12 +41,21 @@ final class NoteServices {
     this.readClipboardHtml,
     this.onOpenNote,
     this.keepFindOptions,
+    this.importsImages = true,
   });
 
   /// The library root (T-M2-09): relative image links in the preview
   /// resolve under it, and inserted images are copied into
   /// `<root>/assets/`. Null (tests without a library) disables insert.
   final String? libraryRoot;
+
+  /// Whether the Image command can run: it copies the picked file into a
+  /// library. A file open on its own has none, though its [libraryRoot] is
+  /// the folder its images are read from.
+  final bool importsImages;
+
+  /// The folder the Image command copies into, or null where it cannot run.
+  String? get imageRoot => importsImages ? libraryRoot : null;
 
   /// The link-resolution source (wiki targets + markdown hrefs against the
   /// open index); null (tests without a session) disables link navigation.

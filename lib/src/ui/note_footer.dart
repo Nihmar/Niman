@@ -19,6 +19,7 @@ final class NoteFooter extends StatelessWidget {
     required this.toolbarBelow,
     required this.showToolbar,
     required this.toolbar,
+    this.panel,
     super.key,
   });
 
@@ -46,6 +47,11 @@ final class NoteFooter extends StatelessWidget {
 
   /// Builds the toolbar.
   final WidgetBuilder toolbar;
+
+  /// The format panel (#1413), under the toolbar and out of its
+  /// `AnimatedSize`: its height follows the keyboard's insets frame by frame.
+  /// Phone only, like the toolbar it belongs to.
+  final Widget? panel;
 
   @override
   Widget build(BuildContext context) => SafeArea(
@@ -80,6 +86,7 @@ final class NoteFooter extends StatelessWidget {
                 ? NoteColumnPadding(column: column, child: toolbar(context))
                 : const SizedBox(width: double.infinity),
           ),
+        if (toolbarBelow) ?panel,
       ],
     ),
   );

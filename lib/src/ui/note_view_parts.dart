@@ -27,6 +27,7 @@ import 'package:niman/src/markdown/surface_controller.dart';
 import 'package:niman/src/preview/math_cache.dart';
 import 'package:niman/src/templates/check_state.dart';
 import 'package:niman/src/ui/dead_link_watcher.dart';
+import 'package:niman/src/ui/format_popover_state.dart';
 import 'package:niman/src/ui/link_preview/note_link_preview.dart';
 import 'package:niman/src/ui/note_clipboard.dart';
 import 'package:niman/src/ui/note_dead_links.dart';
@@ -35,6 +36,7 @@ import 'package:niman/src/ui/note_diagram_insert.dart';
 import 'package:niman/src/ui/note_disk.dart';
 import 'package:niman/src/ui/note_edit_commands.dart';
 import 'package:niman/src/ui/note_find_keys.dart';
+import 'package:niman/src/ui/note_format_panel_state.dart';
 import 'package:niman/src/ui/note_frontmatter_panel.dart';
 import 'package:niman/src/ui/note_history_keeper.dart';
 import 'package:niman/src/ui/note_inserts.dart';
@@ -50,6 +52,7 @@ import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/note_session.dart';
 import 'package:niman/src/ui/note_spelling.dart';
 import 'package:niman/src/ui/note_stats.dart';
+import 'package:niman/src/ui/note_status_word.dart';
 import 'package:niman/src/ui/note_tags.dart';
 import 'package:niman/src/ui/note_task_items.dart';
 import 'package:niman/src/ui/note_text_cache.dart';
@@ -351,7 +354,7 @@ final class NoteViewParts {
       final move? => () => move(handle()),
       null => null,
     },
-    libraryRoot: () => view.services.libraryRoot,
+    libraryRoot: () => view.services.imageRoot,
     pickImage: () =>
         view.services.pickImagePath?.call() ?? NoteEditCommands.pickImageFile(),
     importImage: (root, source) =>
@@ -705,18 +708,7 @@ final class NoteViewParts {
   );
 
   /// The status row's word on the note: loading, saving, unsaved, saved.
-  String get status {
-    if (session.error != null) return AppStrings.noteStatusError;
-    if (session.loading) return AppStrings.noteStatusLoading;
-    if (saves.failure.value case final failure? when !saves.saving) {
-      return failure.error is NoteGoneException
-          ? AppStrings.noteStatusGone
-          : AppStrings.noteStatusSaveFailed;
-    }
-    if (saves.saving) return AppStrings.noteStatusSaving;
-    if (saves.dirty) return AppStrings.noteStatusUnsaved;
-    return AppStrings.noteStatusSaved;
-  }
+  String get status => noteStatusWord(session, saves);
 
   /// The note's tags, for the kind GUIs and the shell.
   Future<List<String>> currentTags() {
@@ -775,6 +767,18 @@ final class NoteViewParts {
   /// keyboard is up (it is the keyboard's row, and in preview there is
   /// nothing to format), so it rides this focus.
   bool get keyboardUp => focus.hasFocus;
+
+  /// The format panel (#1413): the soft keyboard put away, the editor's
+  /// connection kept.
+  late final NoteFormatPanelState formatPanel = NoteFormatPanelState(
+    focus: focus,
+    hideKeyboard: () => sourceViewKey.currentState?.hideKeyboard(),
+    showKeyboard: () => sourceViewKey.currentState?.requestKeyboard(),
+  );
+
+  /// The desktop's format panel, a popover under the toolbar's button
+  /// (#1413).
+  final FormatPopoverState formatPopover = FormatPopoverState();
 
   /// The editor's log.
   static const AppLogger log = AppLogger(name: 'editor');

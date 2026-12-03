@@ -964,7 +964,8 @@ fields above the first line of the note as well, in both editors and in
 the read view: closed to one row until you open it, and away while the
 note is scrolled past its head (see [frontmatter](organization.md)).
 
-On a phone the toolbar keeps its size and rides the keyboard, and the ⋮
+On a phone the toolbar rides the keyboard — 48 dp tall, with a **¶** button at
+its end that opens the [format panel](#the-format-panel) — and the ⋮
 in the note's bar offers the same actions. A tablet does the same
 (#1266): the row above the note keeps the note's own controls — its
 **Edit | Read** pair and its ⋮ — and the toolbar comes under the note
@@ -1088,6 +1089,64 @@ product and a quote is just a quote. The brackets `()`, `[]` and `{}`
 still pair there, as everywhere else: code and formulas are written
 with them. A code span counts once both of its backticks are written;
 while only the opening one is, the text after it is not code yet.
+
+### The format panel
+
+Every formatting command is one tap away in the **format panel** (#1413), so
+a heading, a list or a table does not go through a dialog or a menu.
+
+On a phone or a tablet the toolbar ends with a **¶** button that swaps the
+soft keyboard for the panel. The panel is as tall as the keyboard was, so
+the note does not move when one takes the other's place, and the note keeps
+its focus, its caret and its selection the whole time: the keyboard is put
+away, not closed. With a keyboard that has no height to copy — a floating or
+split one, a hardware keyboard — the panel opens at a default height, about
+four tenths of the window. On a tablet the tree stays out of the way while the
+panel is up, as it does with the keyboard.
+
+The panel has three tabs, which follow the groups of the context menu:
+
+- **Format** — bold, italic, strikethrough, underline, highlight, inline code,
+  superscript, subscript and inline math (`$…$`);
+- **Paragraph** — Body and the six heading levels in a row of their own, then
+  the bulleted, numbered and checkbox lists, the quote, outdent and indent;
+- **Insert** — link, image, **embed a note** (`![[…]]`), table, columns, the
+  diagram picker, Eisenhower matrix, code block, math block, footnote and
+  horizontal rule: every insert the context menu has. A file open outside a
+  library has no Image, in the panel, the toolbar and the context menu alike:
+  there is nowhere to copy the picture to.
+
+What is on at the caret is filled, as on the toolbar: the bold word's tile,
+the line's heading level. A tile works on the selection, or the caret, as the
+toolbar button does, and never takes the focus from the note. While the panel
+is open the toolbar row above it keeps **Undo** and **Redo**, shows the three
+tabs where its buttons were, and ends with the same button drawn as a
+keyboard on a filled pill: it brings the keyboard back, and so does a tap in
+the note. **Back** closes the panel first and leaves the note on the next
+press. At a large text size the panel never clips: the heading strip wraps
+(Body on a row, H1 to H6 in two rows of three) where its labels no longer
+fit one row, and a page that is taller than the panel scrolls.
+
+The toolbar row is 48 dp tall on a phone and a tablet, in every state. Its
+quick actions are the ones you pick: **Settings → Editor → Editor toolbar**
+puts them in order and shows or hides each, and the list now holds every
+command of the panel too — each heading level and Body, subscript, inline code,
+inline math, embed a note, Eisenhower matrix, math block, footnote and
+horizontal rule. These start hidden, so the row reads as it did until you show
+one, and a saved arrangement keeps working. The panel itself always holds
+every command, shown on the row or not. Each button of the row and each tile
+carries its name for a screen reader, and says on or off where it is a toggle;
+an indent or an insert has no state to say.
+
+On the desktop, which has no soft keyboard to give way, the **¶** button ends
+the toolbar row and opens the same three tabs as a **popover** under it, about
+380 px wide, its controls in a dense form: an icon and its name, two to a row.
+A press runs on the note without taking its focus. A click outside or `Esc`
+closes it, and `Ctrl+.` (`⌃.` on a Mac, where `⌘.` is the system's cancel)
+opens and closes it from the keyboard; the key can be changed in Settings →
+Keyboard shortcuts (see [shortcuts](shortcuts.md)), and **Format panel** is in
+the command palette. The same key opens the panel on a phone or a tablet with
+a keyboard.
 
 ### Tables in live mode
 

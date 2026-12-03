@@ -985,6 +985,14 @@ final class RomanianStrings extends Strings {
   @override
   String get toolbarTools => 'Instrumente';
   @override
+  String get formatPanelOpen => 'Panou de formatare';
+  @override
+  String get toolbarInlineMath => 'Formulă în linie';
+  @override
+  String get toolbarEmbedNote => 'Încorporează o notă';
+  @override
+  String get formatPanelBack => 'Înapoi la tastatură';
+  @override
   String get editorToolsTitle => 'Instrumentele editorului';
   @override
   String get toolCountListTitle => 'Numără o listă';

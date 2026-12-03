@@ -126,6 +126,11 @@ abstract interface class NoteViewHandle {
   /// (#1398). Nothing happens where the note's text is not on screen.
   void expandSelection();
 
+  /// Opens or closes the format panel (#1413): the desktop's popover, or the
+  /// phone's panel in the keyboard's place. Nothing where the toolbar that
+  /// holds its button is not on screen.
+  void toggleFormatPanel();
+
   /// Takes back the last [expandSelection].
   void shrinkSelection();
 
@@ -192,6 +197,11 @@ abstract interface class NoteViewHandle {
   /// deck asks it of the note that comes on stage when the keyboard was in
   /// the one that left (#1074).
   void takeFocus();
+
+  /// Back, asked of the note first: it closes what it holds over the note —
+  /// the format panel (#1413) — and answers whether there was one, in which
+  /// case Back has been taken and nothing else should leave.
+  bool handleBack();
 
   /// The path of the note on screen, as the shell gave it.
   String get notePath;

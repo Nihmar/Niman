@@ -972,6 +972,14 @@ final class GalicianStrings extends Strings {
   @override
   String get toolbarTools => 'Ferramentas';
   @override
+  String get formatPanelOpen => 'Panel de formato';
+  @override
+  String get toolbarInlineMath => 'Fórmula en liña';
+  @override
+  String get toolbarEmbedNote => 'Incrustar unha nota';
+  @override
+  String get formatPanelBack => 'Volver ao teclado';
+  @override
   String get editorToolsTitle => 'Ferramentas do editor';
   @override
   String get toolCountListTitle => 'Contar unha lista';

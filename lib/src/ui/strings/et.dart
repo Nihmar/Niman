@@ -963,6 +963,14 @@ final class EstonianStrings extends Strings {
   @override
   String get toolbarTools => 'Tööriistad';
   @override
+  String get formatPanelOpen => 'Vormindamise paneel';
+  @override
+  String get toolbarInlineMath => 'Valem real';
+  @override
+  String get toolbarEmbedNote => 'Põimi märge';
+  @override
+  String get formatPanelBack => 'Tagasi klaviatuurile';
+  @override
   String get editorToolsTitle => 'Redaktori tööriistad';
   @override
   String get toolCountListTitle => 'Loenda loend';

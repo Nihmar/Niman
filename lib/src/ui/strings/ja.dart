@@ -921,6 +921,14 @@ final class JapaneseStrings extends Strings {
   @override
   String get toolbarTools => 'ツール';
   @override
+  String get formatPanelOpen => '書式パネル';
+  @override
+  String get toolbarInlineMath => 'インライン数式';
+  @override
+  String get toolbarEmbedNote => 'ノートを埋め込む';
+  @override
+  String get formatPanelBack => 'キーボードに戻る';
+  @override
   String get editorToolsTitle => 'エディタのツール';
   @override
   String get toolCountListTitle => 'リストを集計';

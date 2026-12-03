@@ -973,6 +973,14 @@ final class SerbianStrings extends Strings {
   @override
   String get toolbarTools => 'Алати';
   @override
+  String get formatPanelOpen => 'Панел за форматирање';
+  @override
+  String get toolbarInlineMath => 'Формула у реду';
+  @override
+  String get toolbarEmbedNote => 'Угради белешку';
+  @override
+  String get formatPanelBack => 'Назад на тастатуру';
+  @override
   String get editorToolsTitle => 'Алати уређивача';
   @override
   String get toolCountListTitle => 'Преброј листу';

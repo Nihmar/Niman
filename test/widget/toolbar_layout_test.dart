@@ -26,6 +26,7 @@ Future<void> _pumpEditor(
   ToolbarLayout layout, {
   bool toolbarTop = false,
   bool showPreview = false,
+  bool library = true,
 }) async {
   await tester.pumpWidget(
     _app(
@@ -41,6 +42,7 @@ Future<void> _pumpEditor(
         toolbarTop: toolbarTop,
         showPreview: showPreview,
         services: NoteServices(
+          libraryRoot: library ? '/notes' : null,
           readNote: (_) async => _doc,
           writeNote: (path, content) async {},
         ),
@@ -60,13 +62,26 @@ List<Key?> _renderedKeys(WidgetTester tester) {
 }
 
 void main() {
-  testWidgets('the editor renders every button by default', (tester) async {
+  testWidgets('the editor renders every button that starts shown', (
+    tester,
+  ) async {
     await _pumpEditor(tester, ToolbarLayout.defaults);
-    // Undo and redo lead the bar, fixed (#1336); the layout's items follow.
+    // Undo and redo lead the bar, fixed (#1336); the layout's items follow,
+    // without the ones added for the format panel, which start hidden.
     expect(_renderedKeys(tester), [
       ..._history,
-      for (final item in ToolbarItem.values) item.widgetKey,
+      for (final item in ToolbarItem.values)
+        if (item.shownByDefault) item.widgetKey,
     ]);
+    expect(find.byKey(ToolbarItem.heading1.widgetKey), findsNothing);
+  });
+
+  testWidgets('without a library to copy into there is no image button', (
+    tester,
+  ) async {
+    await _pumpEditor(tester, ToolbarLayout.defaults, library: false);
+    expect(find.byKey(ToolbarItem.bold.widgetKey), findsOne);
+    expect(find.byKey(ToolbarItem.image.widgetKey), findsNothing);
   });
 
   testWidgets('default: the toolbar sits below the editor (phone)', (
@@ -157,9 +172,9 @@ void main() {
     }
 
     testWidgets('lists every button, in order, with its name', (tester) async {
-      // Tall enough for all fourteen rows: the list is lazy, so a short
-      // surface would simply not build the last ones.
-      tester.view.physicalSize = const Size(800, 1600);
+      // Tall enough for every row: the list is lazy, so a short surface
+      // would simply not build the last ones.
+      tester.view.physicalSize = const Size(800, 3600);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await pump(tester);

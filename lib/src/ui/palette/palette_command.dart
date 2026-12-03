@@ -64,6 +64,7 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.switchEditor ||
   AppCommand.typewriterMode ||
   AppCommand.formatNote ||
+  AppCommand.formatPanel ||
   AppCommand.expandSelection ||
   AppCommand.shrinkSelection ||
   AppCommand.goToHeading ||

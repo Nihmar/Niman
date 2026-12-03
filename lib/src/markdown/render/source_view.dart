@@ -39,12 +39,15 @@ import 'package:niman/src/markdown/edit/edit_history.dart';
 import 'package:niman/src/markdown/edit/edit_step.dart';
 import 'package:niman/src/markdown/edit/line_command.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/markdown/edit/soft_keyboard.dart';
 import 'package:niman/src/markdown/fold_anchor.dart';
 import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/markdown/render/fold_command.dart';
 import 'package:niman/src/markdown/render/scroll_anchor.dart';
 import 'package:niman/src/markdown/render/source_caret_motion.dart';
 import 'package:niman/src/markdown/render/source_editor.dart';
+import 'package:niman/src/markdown/render/source_editor_controls.dart'
+    show SourceEditorControls;
 import 'package:niman/src/markdown/render/source_editor_layout.dart';
 import 'package:niman/src/markdown/render/source_fold_commands.dart';
 import 'package:niman/src/markdown/render/source_typing.dart';
@@ -271,6 +274,14 @@ final class MarkdownSourceViewState extends State<MarkdownSourceView> {
 
   /// Whether the platform is attached to this surface (the keyboard is up).
   bool get isKeyboardAttached => _editor.input.isAttached;
+
+  /// Puts the soft keyboard away and keeps the connection: the focus, the
+  /// caret and the IME session stay ([SoftKeyboard.hide]).
+  Future<void> hideKeyboard() => SoftKeyboard.hide();
+
+  /// Asks for the keyboard again, the way a tap in the note does
+  /// ([SourceEditorControls.requestKeyboard]).
+  void requestKeyboard() => _editor.controls.requestKeyboard();
 
   /// How many updates arrived as deltas, and how many of those arrived with an
   /// `oldText` that disagreed with the buffer.

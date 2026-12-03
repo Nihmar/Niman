@@ -981,6 +981,14 @@ final class ItalianStrings extends Strings {
   @override
   String get toolbarTools => 'Strumenti';
   @override
+  String get formatPanelOpen => 'Pannello formato';
+  @override
+  String get toolbarInlineMath => 'Formula in linea';
+  @override
+  String get toolbarEmbedNote => 'Incorpora una nota';
+  @override
+  String get formatPanelBack => 'Torna alla tastiera';
+  @override
   String get editorToolsTitle => "Strumenti dell'editor";
   @override
   String get toolCountListTitle => 'Conta una lista';

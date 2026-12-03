@@ -970,6 +970,14 @@ final class IcelandicStrings extends Strings {
   @override
   String get toolbarTools => 'Verkfæri';
   @override
+  String get formatPanelOpen => 'Sniðspjald';
+  @override
+  String get toolbarInlineMath => 'Stærðfræði í línu';
+  @override
+  String get toolbarEmbedNote => 'Fella inn minnismiða';
+  @override
+  String get formatPanelBack => 'Aftur í lyklaborðið';
+  @override
   String get editorToolsTitle => 'Verkfæri ritils';
   @override
   String get toolCountListTitle => 'Telja lista';

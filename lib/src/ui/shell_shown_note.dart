@@ -117,6 +117,9 @@ final class ShellShownNote {
     return state is NoteViewHandle ? state : null;
   }
 
+  /// Back, offered to the note on screen first: whether it took it (#1413).
+  bool takesBack() => handle?.handleBack() ?? false;
+
   /// Changes the showing tab's own way of showing its note (#23).
   void updateTab(NoteMemento Function(NoteMemento memento) change) {
     final path = workspace.value.activePath;

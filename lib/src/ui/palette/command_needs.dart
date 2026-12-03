@@ -123,6 +123,7 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
     CommandNeed.textNote,
     CommandNeed.plainNote,
   },
+  AppCommand.formatPanel ||
   AppCommand.goToLine ||
   AppCommand.nextHeading ||
   AppCommand.previousHeading ||

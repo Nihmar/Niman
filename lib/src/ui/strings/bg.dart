@@ -975,6 +975,14 @@ final class BulgarianStrings extends Strings {
   @override
   String get toolbarTools => 'Инструменти';
   @override
+  String get formatPanelOpen => 'Панел за форматиране';
+  @override
+  String get toolbarInlineMath => 'Формула в реда';
+  @override
+  String get toolbarEmbedNote => 'Вграждане на бележка';
+  @override
+  String get formatPanelBack => 'Обратно към клавиатурата';
+  @override
   String get editorToolsTitle => 'Инструменти на редактора';
   @override
   String get toolCountListTitle => 'Преброй списък';

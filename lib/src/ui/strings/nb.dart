@@ -967,6 +967,14 @@ final class NorwegianStrings extends Strings {
   @override
   String get toolbarTools => 'Verktøy';
   @override
+  String get formatPanelOpen => 'Formateringspanel';
+  @override
+  String get toolbarInlineMath => 'Formel i teksten';
+  @override
+  String get toolbarEmbedNote => 'Bygg inn et notat';
+  @override
+  String get formatPanelBack => 'Tilbake til tastaturet';
+  @override
   String get editorToolsTitle => 'Redigeringsverktøy';
   @override
   String get toolCountListTitle => 'Tell en liste';

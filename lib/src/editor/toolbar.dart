@@ -11,6 +11,8 @@ final class EditorToolbarButton {
     required this.tooltip,
     required this.onPressed,
     this.onPressedAt,
+    this.label,
+    this.toggles = false,
     this.active = false,
     this.enabled = true,
     this.group,
@@ -25,6 +27,15 @@ final class EditorToolbarButton {
   /// The button's long-press tooltip.
   final String tooltip;
 
+  /// What a screen reader calls the button: its name without the keys the
+  /// tooltip adds. Null reads the [tooltip].
+  final String? label;
+
+  /// Whether the button is an on/off one, and says so to a screen reader:
+  /// pressed while [active]. A button that only runs — an indent, an
+  /// insert — has no state to report (#1413).
+  final bool toggles;
+
   /// The button's action.
   final VoidCallback onPressed;
 
@@ -32,6 +43,18 @@ final class EditorToolbarButton {
   /// the place on screen it was pressed in — the button, or the overflow
   /// button holding it — for a pointer's menu to grow from (#780).
   final ValueChanged<Rect?>? onPressedAt;
+
+  /// The button as a screen reader meets it: named, a button, and on or off
+  /// where it toggles. [child] is drawn; what it holds is left out.
+  Widget semantics({required Widget child, VoidCallback? onTap}) => Semantics(
+    button: true,
+    enabled: enabled,
+    toggled: toggles ? active : null,
+    label: label ?? tooltip,
+    onTap: onTap,
+    excludeSemantics: true,
+    child: child,
+  );
 
   /// Runs the button's action as pressed in [context]'s widget.
   void pressIn(BuildContext context) => switch (onPressedAt) {
@@ -54,12 +77,18 @@ final class EditorToolbarButton {
   final Object? group;
 }
 
-/// The toolbar's height: icon 20 px with 6 px padding above and below.
+/// The dense (desktop) toolbar's height: icon 18 px with 7 px padding above
+/// and below.
 ///
 /// Shared with the pinned section's heading, whose row matches it so the
 /// two top bars line up across panes (user, 2026-09-09). Pinned here
 /// (rather than derived) so a padding tweak cannot silently misalign them.
 const double editorToolbarHeight = 32;
+
+/// The touch toolbar's height, in every state — keyboard up or format panel
+/// open (#1413): Material's 48 dp, a real target for a thumb. The icons stay
+/// 20 px.
+const double touchToolbarHeight = kMinInteractiveDimension;
 
 /// The editor formatting toolbar (T-UI-08): a horizontally scrollable row
 /// of buttons at the bottom (no scrollbar). The buttons are non-focusable
@@ -68,18 +97,51 @@ const double editorToolbarHeight = 32;
 /// commands (editor/md_editing.dart) through the controller.
 final class EditorToolbar extends StatelessWidget {
   /// Creates the toolbar; [buttons] scroll horizontally when they overflow.
-  const new({required this.buttons, this.dense = false, super.key});
+  const new({
+    required this.buttons,
+    this.dense = false,
+    this.fill,
+    this.pinned,
+    super.key,
+  });
 
   /// The toolbar buttons, in display order.
   final List<EditorToolbarButton> buttons;
+
+  /// What takes the room between the buttons and the pinned end, behind a
+  /// divider: the format panel's tabs (#1413). It is given a width, never
+  /// scrolled.
+  final Widget? fill;
+
+  /// What sits at the row's end, outside the part that scrolls, behind a
+  /// divider: the format panel's button (#1413).
+  final Widget? pinned;
 
   /// The desktop's toolbar (#173): smaller targets than a thumb needs,
   /// and a divider between kinds of button. The phone's stays full size
   /// — it rides the keyboard, under a finger.
   final bool dense;
 
-  /// The width one button takes: its padding and its icon.
-  double get _itemWidth => (dense ? 6.0 : 8.0) * 2 + (dense ? 18.0 : 20.0);
+  /// The row's height: [editorToolbarHeight], or a thumb's.
+  double get _height => dense ? editorToolbarHeight : touchToolbarHeight;
+
+  /// The icons' size.
+  double get _iconSize => dense ? 18.0 : 20.0;
+
+  /// The space around a button's pill: none on a dense bar, where the pill
+  /// is the button; on a touch bar the button is the whole 48 dp row and the
+  /// pill sits inside it.
+  EdgeInsets get _margin => dense
+      ? EdgeInsets.zero
+      : const EdgeInsets.symmetric(horizontal: 2, vertical: 6);
+
+  /// The padding between a button's pill and its icon.
+  EdgeInsets get _pad => dense
+      ? const EdgeInsets.symmetric(horizontal: 6, vertical: 7)
+      : const EdgeInsets.symmetric(horizontal: 10, vertical: 8);
+
+  /// The width one button takes: its margin, padding and icon.
+  double get _itemWidth => _margin.horizontal + _pad.horizontal + _iconSize;
 
   /// The width a divider takes: a line and the margin on either side.
   static const double _dividerWidth = 1 + 5 * 2;
@@ -111,32 +173,53 @@ final class EditorToolbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final pad = dense ? 6.0 : 8.0;
-    final iconSize = dense ? 18.0 : 20.0;
+    final body = LayoutBuilder(
+      builder: (context, constraints) {
+        final fit = _fitCount(constraints.maxWidth);
+        if (fit == buttons.length) return _row(context);
+        // A pointer's toolbar puts what does not fit behind an overflow
+        // menu (#712), where a swipe would hide it; a phone keeps the
+        // horizontal scroll.
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (fit > 0) Flexible(child: _row(context, take: fit)),
+            _overflow(context, from: fit),
+          ],
+        );
+      },
+    );
+    final fill = this.fill;
+    final pinned = this.pinned;
     return SizedBox(
-      height: editorToolbarHeight,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final fit = _fitCount(constraints.maxWidth);
-          if (fit == buttons.length) return _row(context, pad, iconSize);
-          // A pointer's toolbar puts what does not fit behind an overflow
-          // menu (#712), where a swipe would hide it; a phone keeps the
-          // horizontal scroll.
-          return Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (fit > 0)
-                Flexible(child: _row(context, pad, iconSize, take: fit)),
-              _overflow(context, pad, iconSize, from: fit),
-            ],
-          );
-        },
-      ),
+      height: _height,
+      child: fill == null && pinned == null
+          ? body
+          : Row(
+              children: [
+                if (fill == null)
+                  Expanded(child: body)
+                else ...[
+                  Flexible(child: body),
+                  _divider(context),
+                  Expanded(child: fill),
+                ],
+                if (pinned != null) ...[_divider(context), pinned],
+              ],
+            ),
     );
   }
 
+  /// The line that sets a kind of button off from its neighbour.
+  Widget _divider(BuildContext context) => Container(
+    width: 1,
+    height: 16,
+    margin: const EdgeInsets.symmetric(horizontal: 5),
+    color: Theme.of(context).dividerColor,
+  );
+
   /// The buttons' row, all of them or the first [take].
-  Widget _row(BuildContext context, double pad, double iconSize, {int? take}) {
+  Widget _row(BuildContext context, {int? take}) {
     final theme = Theme.of(context);
     final shown = take == null ? buttons : buttons.take(take).toList();
     return SingleChildScrollView(
@@ -150,40 +233,40 @@ final class EditorToolbar extends StatelessWidget {
                 button.group != null &&
                 shown[i - 1].group != null &&
                 button.group != shown[i - 1].group)
-              Container(
-                width: 1,
-                height: 16,
-                margin: const EdgeInsets.symmetric(horizontal: 5),
-                color: theme.dividerColor,
-              ),
+              _divider(context),
             Tooltip(
               message: button.tooltip,
               child: Builder(
-                builder: (context) => InkWell(
-                  key: button.key,
+                builder: (context) => button.semantics(
                   onTap: button.enabled ? () => button.pressIn(context) : null,
-                  canRequestFocus: false,
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: pad,
-                      vertical: (editorToolbarHeight - iconSize) / 2,
-                    ),
-                    decoration: button.active
-                        ? BoxDecoration(
-                            color: Theme.of(context)
-                                .colorScheme
-                                .primaryContainer,
-                            borderRadius: BorderRadius.circular(6),
-                          )
+                  child: InkWell(
+                    key: button.key,
+                    onTap: button.enabled
+                        ? () => button.pressIn(context)
                         : null,
-                    child: Icon(
-                      button.icon,
-                      size: iconSize,
-                      color: !button.enabled
-                          ? theme.disabledColor
-                          : button.active
-                          ? Theme.of(context).colorScheme.onPrimaryContainer
-                          : null,
+                    canRequestFocus: false,
+                    child: Padding(
+                      padding: _margin,
+                      child: Container(
+                        padding: _pad,
+                        decoration: button.active
+                            ? BoxDecoration(
+                                color: theme.colorScheme.primaryContainer,
+                                borderRadius: BorderRadius.circular(
+                                  dense ? 6 : 10,
+                                ),
+                              )
+                            : null,
+                        child: Icon(
+                          button.icon,
+                          size: _iconSize,
+                          color: !button.enabled
+                              ? theme.disabledColor
+                              : button.active
+                              ? theme.colorScheme.onPrimaryContainer
+                              : null,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -197,49 +280,39 @@ final class EditorToolbar extends StatelessWidget {
 
   /// The trailing button holding [from] on: a menu of the buttons that
   /// did not fit, with their tooltips as labels.
-  Widget _overflow(
-    BuildContext context,
-    double pad,
-    double iconSize, {
-    required int from,
-  }) {
+  Widget _overflow(BuildContext context, {required int from}) {
     final theme = Theme.of(context);
     // The overflow button's own context: a menu one of its entries opens
     // grows from it, the button that was pressed.
-    return Builder(
-      builder: (anchor) => _overflowMenu(anchor, theme, pad, iconSize, from),
-    );
+    return Builder(builder: (anchor) => _overflowMenu(anchor, theme, from));
   }
 
-  Widget _overflowMenu(
-    BuildContext anchor,
-    ThemeData theme,
-    double pad,
-    double iconSize,
-    int from,
-  ) {
+  Widget _overflowMenu(BuildContext anchor, ThemeData theme, int from) {
     return MenuAnchor(
       key: const Key('editor-toolbar-overflow'),
       menuChildren: [
         for (final button in buttons.skip(from))
-          MenuItemButton(
-            key: button.key,
-            onPressed: button.enabled ? () => button.pressIn(anchor) : null,
-            // A format on at the caret reads as on here too (#788), as the
-            // pressed button does in the row: the same tint, and a check
-            // a menu row says "on" with.
-            style: button.active
-                ? MenuItemButton.styleFrom(
-                    backgroundColor: theme.colorScheme.primaryContainer,
-                    foregroundColor: theme.colorScheme.onPrimaryContainer,
-                    iconColor: theme.colorScheme.onPrimaryContainer,
-                  )
-                : null,
-            leadingIcon: Icon(button.icon, size: theme.menuIconSize),
-            trailingIcon: button.active
-                ? Icon(Icons.check, size: theme.menuIconSize)
-                : null,
-            child: Text(button.tooltip),
+          Semantics(
+            toggled: button.toggles ? button.active : null,
+            child: MenuItemButton(
+              key: button.key,
+              onPressed: button.enabled ? () => button.pressIn(anchor) : null,
+              // A format on at the caret reads as on here too (#788), as the
+              // pressed button does in the row: the same tint, and a check
+              // a menu row says "on" with.
+              style: button.active
+                  ? MenuItemButton.styleFrom(
+                      backgroundColor: theme.colorScheme.primaryContainer,
+                      foregroundColor: theme.colorScheme.onPrimaryContainer,
+                      iconColor: theme.colorScheme.onPrimaryContainer,
+                    )
+                  : null,
+              leadingIcon: Icon(button.icon, size: theme.menuIconSize),
+              trailingIcon: button.active
+                  ? Icon(Icons.check, size: theme.menuIconSize)
+                  : null,
+              child: Text(button.tooltip),
+            ),
           ),
       ],
       builder: (context, controller, _) => Tooltip(
@@ -247,15 +320,15 @@ final class EditorToolbar extends StatelessWidget {
         child: InkWell(
           onTap: () => controller.open(),
           canRequestFocus: false,
-          child: Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: pad,
-              vertical: (editorToolbarHeight - iconSize) / 2,
-            ),
-            child: Icon(
-              Icons.more_horiz,
-              size: iconSize,
-              color: theme.colorScheme.onSurfaceVariant,
+          child: Padding(
+            padding: _margin,
+            child: Container(
+              padding: _pad,
+              child: Icon(
+                Icons.more_horiz,
+                size: _iconSize,
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         ),

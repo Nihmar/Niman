@@ -964,6 +964,14 @@ final class EnglishStrings extends Strings {
   @override
   String get toolbarTools => 'Tools';
   @override
+  String get formatPanelOpen => 'Format panel';
+  @override
+  String get toolbarInlineMath => 'Inline math';
+  @override
+  String get toolbarEmbedNote => 'Embed a note';
+  @override
+  String get formatPanelBack => 'Back to the keyboard';
+  @override
   String get editorToolsTitle => 'Editor tools';
   @override
   String get toolCountListTitle => 'Count a list';

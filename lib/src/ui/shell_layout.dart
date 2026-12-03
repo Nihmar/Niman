@@ -59,6 +59,7 @@ final class ShellLayoutProps {
     required this.buildWideSlots,
     this.wideBackAvailable = false,
     this.onWideBack,
+    this.noteTakesBack,
     this.onOpenPalette,
     this.buildTabs,
     this.tabsStart = 0,
@@ -181,6 +182,10 @@ final class ShellLayoutProps {
   /// Takes that step.
   final VoidCallback? onWideBack;
 
+  /// Back, offered to the open note before the shell takes it: true when the
+  /// note had something of its own to close (the format panel, #1413).
+  final bool Function()? noteTakesBack;
+
   /// The wide layout's stacked tab slots, in tab order.
   final List<Widget> Function() buildWideSlots;
 
@@ -267,6 +272,7 @@ final class NarrowShellLayout extends StatelessWidget {
         onPopInvokedWithResult: (didPop, _) {
           if (didPop) return;
           if (fullNote) {
+            if (props.noteTakesBack?.call() ?? false) return;
             props.onCloseFullScreenNote();
           } else if (props.hiddenTab) {
             props.onLeaveHiddenTab();
@@ -352,7 +358,8 @@ final class WideShellLayout extends StatelessWidget {
     return PopScope(
       canPop: !props.wideBackAvailable,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) props.onWideBack?.call();
+        if (didPop || (props.noteTakesBack?.call() ?? false)) return;
+        props.onWideBack?.call();
       },
       child: _scaffold(context),
     );

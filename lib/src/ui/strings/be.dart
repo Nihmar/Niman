@@ -971,6 +971,14 @@ final class BelarusianStrings extends Strings {
   @override
   String get toolbarTools => 'Інструменты';
   @override
+  String get formatPanelOpen => 'Панэль фарматавання';
+  @override
+  String get toolbarInlineMath => 'Формула ў радку';
+  @override
+  String get toolbarEmbedNote => 'Убудаваць нататку';
+  @override
+  String get formatPanelBack => 'Назад да клавіятуры';
+  @override
   String get editorToolsTitle => 'Інструменты рэдактара';
   @override
   String get toolCountListTitle => 'Падлічыць спіс';

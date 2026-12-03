@@ -511,10 +511,15 @@ abstract base class Strings {
   String get toolbarQuote;
   String get toolbarIndent;
   String get toolbarOutdent;
+  String get toolbarInlineMath;
+  String get toolbarEmbedNote;
 
   // Editor tools (#136): the Tools button, the sheet it opens, and
   // the list count that is the first tool in it.
   String get toolbarTools;
+  // The format panel's button: closed, and open (#1413).
+  String get formatPanelOpen;
+  String get formatPanelBack;
   String get editorToolsTitle;
   String get toolCountListTitle;
   String get toolCountListSubtitle;

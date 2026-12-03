@@ -28,13 +28,25 @@ enum ToolbarItem {
   /// `<sup>superscript</sup>`.
   superscript('superscript', 'toolbar-sup', Icons.superscript),
 
+  /// `<sub>subscript</sub>`.
+  subscript('subscript', 'toolbar-sub', Icons.subscript),
+
   /// `<u>underline</u>`.
   underline('underline', 'toolbar-underline', Icons.format_underline),
+
+  /// `` `inline code` ``.
+  inlineCode('inline_code', 'toolbar-inline-code', Icons.code),
+
+  /// `$inline math$`.
+  inlineMath('inline_math', 'toolbar-inline-math', Icons.calculate_outlined),
 
   /// A link in the configured format.
   link('link', 'toolbar-link', Icons.link),
 
-  /// A fenced code block.
+  /// `![[note]]`, another note shown in this one.
+  embedNote('embed_note', 'toolbar-embed-note', Icons.sticky_note_2_outlined),
+
+  /// A fenced code block (the inline code is [inlineCode]).
   code('code', 'toolbar-code', Icons.code),
 
   /// Pick an image, copy it into the library, link it.
@@ -49,8 +61,41 @@ enum ToolbarItem {
   /// The diagram picker: a starter fence at the caret (#1415).
   diagram('diagram', 'toolbar-diagram', Icons.schema_outlined),
 
+  /// An Eisenhower matrix at the caret (#1139).
+  eisenhower('eisenhower', 'toolbar-eisenhower', Icons.grid_view_outlined),
+
+  /// A `$$` math block.
+  mathBlock('math_block', 'toolbar-math-block', Icons.functions),
+
+  /// A footnote cited at the caret.
+  footnote('footnote', 'toolbar-footnote', Icons.short_text),
+
+  /// A horizontal rule.
+  rule('rule', 'toolbar-rule', Icons.horizontal_rule),
+
   /// The heading-level dialog.
   heading('heading', 'toolbar-heading', Icons.title),
+
+  /// The line as body text: its heading level taken off.
+  body('body', 'toolbar-body', Icons.notes),
+
+  /// The line as a level 1 heading, in one tap.
+  heading1('heading_1', 'toolbar-heading-1', Icons.looks_one_outlined),
+
+  /// The line as a level 2 heading.
+  heading2('heading_2', 'toolbar-heading-2', Icons.looks_two_outlined),
+
+  /// The line as a level 3 heading.
+  heading3('heading_3', 'toolbar-heading-3', Icons.looks_3_outlined),
+
+  /// The line as a level 4 heading.
+  heading4('heading_4', 'toolbar-heading-4', Icons.looks_4_outlined),
+
+  /// The line as a level 5 heading.
+  heading5('heading_5', 'toolbar-heading-5', Icons.looks_5_outlined),
+
+  /// The line as a level 6 heading.
+  heading6('heading_6', 'toolbar-heading-6', Icons.looks_6_outlined),
 
   /// A bulleted list.
   list('list', 'toolbar-list', Icons.format_list_bulleted),
@@ -84,6 +129,48 @@ enum ToolbarItem {
   /// The persisted id.
   final String id;
 
+  /// The buttons added for the format panel (#1413): in the catalogue — in
+  /// Settings, and in the panel — but hidden from the toolbar until the user
+  /// shows them, so a toolbar row looks as it did.
+  static const Set<ToolbarItem> startHidden = {
+    ToolbarItem.subscript,
+    ToolbarItem.inlineCode,
+    ToolbarItem.inlineMath,
+    ToolbarItem.embedNote,
+    ToolbarItem.eisenhower,
+    ToolbarItem.mathBlock,
+    ToolbarItem.footnote,
+    ToolbarItem.rule,
+    ToolbarItem.body,
+    ToolbarItem.heading1,
+    ToolbarItem.heading2,
+    ToolbarItem.heading3,
+    ToolbarItem.heading4,
+    ToolbarItem.heading5,
+    ToolbarItem.heading6,
+  };
+
+  /// Whether the button is on the toolbar before the user chooses.
+  bool get shownByDefault => !startHidden.contains(this);
+
+  /// Whether the button is an on/off one, and says so to a screen reader
+  /// (#1413). The others run and leave nothing lit: an indent, an insert.
+  bool get toggles => !_plain.contains(this);
+
+  static const Set<ToolbarItem> _plain = {
+    ToolbarItem.outdent,
+    ToolbarItem.indent,
+    ToolbarItem.image,
+    ToolbarItem.embedNote,
+    ToolbarItem.table,
+    ToolbarItem.columns,
+    ToolbarItem.diagram,
+    ToolbarItem.eisenhower,
+    ToolbarItem.mathBlock,
+    ToolbarItem.footnote,
+    ToolbarItem.rule,
+  };
+
   final String _key;
 
   /// The button's icon, in the toolbar and in the settings list.
@@ -103,14 +190,29 @@ enum ToolbarItem {
     ToolbarItem.strikethrough => AppStrings.toolbarStrikethrough,
     ToolbarItem.highlight => AppStrings.toolbarHighlight,
     ToolbarItem.superscript => AppStrings.toolbarSuperscript,
+    ToolbarItem.subscript => AppStrings.formatSubscript,
     ToolbarItem.underline => AppStrings.toolbarUnderline,
+    ToolbarItem.inlineCode => AppStrings.formatInlineCode,
+    ToolbarItem.inlineMath => AppStrings.toolbarInlineMath,
     ToolbarItem.link => AppStrings.toolbarLink,
+    ToolbarItem.embedNote => AppStrings.toolbarEmbedNote,
     ToolbarItem.code => AppStrings.toolbarCode,
     ToolbarItem.image => AppStrings.toolbarImage,
     ToolbarItem.table => AppStrings.toolbarTable,
     ToolbarItem.columns => AppStrings.toolbarColumns,
     ToolbarItem.diagram => AppStrings.toolbarDiagram,
+    ToolbarItem.eisenhower => AppStrings.eisenhowerMatrix,
+    ToolbarItem.mathBlock => AppStrings.insertMathBlock,
+    ToolbarItem.footnote => AppStrings.insertFootnote,
+    ToolbarItem.rule => AppStrings.insertRule,
     ToolbarItem.heading => AppStrings.toolbarHeading,
+    ToolbarItem.body => AppStrings.menuBody,
+    ToolbarItem.heading1 => '${AppStrings.menuHeadingWord} 1',
+    ToolbarItem.heading2 => '${AppStrings.menuHeadingWord} 2',
+    ToolbarItem.heading3 => '${AppStrings.menuHeadingWord} 3',
+    ToolbarItem.heading4 => '${AppStrings.menuHeadingWord} 4',
+    ToolbarItem.heading5 => '${AppStrings.menuHeadingWord} 5',
+    ToolbarItem.heading6 => '${AppStrings.menuHeadingWord} 6',
     ToolbarItem.list => AppStrings.toolbarList,
     ToolbarItem.orderedList => AppStrings.toolbarOrderedList,
     ToolbarItem.checklist => AppStrings.toolbarChecklist,
@@ -129,8 +231,18 @@ enum ToolbarItem {
     ToolbarItem.strikethrough ||
     ToolbarItem.highlight ||
     ToolbarItem.superscript ||
-    ToolbarItem.underline => ToolbarGroup.text,
+    ToolbarItem.subscript ||
+    ToolbarItem.underline ||
+    ToolbarItem.inlineCode ||
+    ToolbarItem.inlineMath => ToolbarGroup.text,
     ToolbarItem.heading ||
+    ToolbarItem.body ||
+    ToolbarItem.heading1 ||
+    ToolbarItem.heading2 ||
+    ToolbarItem.heading3 ||
+    ToolbarItem.heading4 ||
+    ToolbarItem.heading5 ||
+    ToolbarItem.heading6 ||
     ToolbarItem.list ||
     ToolbarItem.orderedList ||
     ToolbarItem.checklist ||
@@ -138,12 +250,39 @@ enum ToolbarItem {
     ToolbarItem.outdent ||
     ToolbarItem.indent => ToolbarGroup.block,
     ToolbarItem.link ||
+    ToolbarItem.embedNote ||
     ToolbarItem.code ||
     ToolbarItem.image ||
     ToolbarItem.table ||
     ToolbarItem.columns ||
     ToolbarItem.diagram ||
+    ToolbarItem.eisenhower ||
+    ToolbarItem.mathBlock ||
+    ToolbarItem.footnote ||
+    ToolbarItem.rule ||
     ToolbarItem.tools => ToolbarGroup.insert,
+  };
+
+  /// The heading button of [level] (1 to 6), or null.
+  static ToolbarItem? headingOf(int level) => switch (level) {
+    1 => ToolbarItem.heading1,
+    2 => ToolbarItem.heading2,
+    3 => ToolbarItem.heading3,
+    4 => ToolbarItem.heading4,
+    5 => ToolbarItem.heading5,
+    6 => ToolbarItem.heading6,
+    _ => null,
+  };
+
+  /// The heading level the button sets (1 to 6), or null for any other.
+  int? get headingLevel => switch (this) {
+    ToolbarItem.heading1 => 1,
+    ToolbarItem.heading2 => 2,
+    ToolbarItem.heading3 => 3,
+    ToolbarItem.heading4 => 4,
+    ToolbarItem.heading5 => 5,
+    ToolbarItem.heading6 => 6,
+    _ => null,
   };
 
   /// The item with this [id], or null when the build does not know it.

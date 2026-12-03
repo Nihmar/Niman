@@ -72,6 +72,9 @@ final class _Note implements NoteViewHandle {
   void runFoldCommand(FoldCommand command) {}
 
   @override
+  void toggleFormatPanel() {}
+
+  @override
   void expandSelection() {}
 
   @override
@@ -127,6 +130,9 @@ final class _Note implements NoteViewHandle {
 
   @override
   void takeFocus() {}
+
+  @override
+  bool handleBack() => false;
 
   @override
   Future<String?> resolveEmbed(String target) async => null;

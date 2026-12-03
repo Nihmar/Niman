@@ -967,6 +967,14 @@ final class LatvianStrings extends Strings {
   @override
   String get toolbarTools => 'Rīki';
   @override
+  String get formatPanelOpen => 'Formatēšanas panelis';
+  @override
+  String get toolbarInlineMath => 'Formula rindā';
+  @override
+  String get toolbarEmbedNote => 'Iegult piezīmi';
+  @override
+  String get formatPanelBack => 'Atpakaļ uz tastatūru';
+  @override
   String get editorToolsTitle => 'Redaktora rīki';
   @override
   String get toolCountListTitle => 'Saskaitīt sarakstu';

@@ -89,6 +89,14 @@ Formatting, in both editors, on the note's selection:
   the item above it, see [editing](editing.md))
 - highlight (`==…==`) has no key of its own as shipped: give it one in
   Settings → Keyboard shortcuts → **Formatting**
+- `Ctrl+.` — open or close the [format panel](editing.md#the-format-panel):
+  the popover under the toolbar's **¶** button on a desktop, the panel in the
+  keyboard's place on a phone or a tablet with a keyboard. It is `⌃.` on a
+  Mac, where `⌘.` is the system's cancel. Like the line commands' keys it is
+  the note's, so it does nothing while a text field outside the note has the
+  keyboard; **Format panel** is in the command palette, and the key can be
+  changed in Settings → Keyboard shortcuts (see
+  [Changing a shortcut](#changing-a-shortcut))
 
 These do exactly what the toolbar's buttons do, and they are
 changeable like the rest (Settings → Keyboard shortcuts →
