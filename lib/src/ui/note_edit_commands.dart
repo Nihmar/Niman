@@ -27,6 +27,7 @@ import 'package:niman/src/ui/editor_menu.dart';
 import 'package:niman/src/ui/editor_tools_sheet.dart';
 import 'package:niman/src/ui/heading_level_sheet.dart';
 import 'package:niman/src/ui/list_tally_sheet.dart';
+import 'package:niman/src/ui/note_clipboard_link.dart';
 import 'package:niman/src/ui/note_mind_map.dart';
 import 'package:niman/src/ui/note_task_items.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -72,7 +73,10 @@ final class NoteEditCommands {
     required this.onInserted,
     required this.mindMap,
     this.lookUpAction,
+    this.pastesPlain = _never,
   });
+
+  static bool _never() => false;
 
   /// The note on the editor surface, or null before one is open.
   final MarkdownSurfaceController? Function() surface;
@@ -145,6 +149,17 @@ final class NoteEditCommands {
   /// The list-to-mind-map conversion, which the Tools sheet offers.
   final NoteMindMap mindMap;
 
+  /// Whether the library converts HTML on every paste, which makes the
+  /// menu's Paste as Markdown paste the plain text (#1397).
+  final bool Function() pastesPlain;
+
+  /// The link button over a line of text with a URL on the clipboard.
+  late final NoteClipboardLink clipboardLink = NoteClipboardLink(
+    surface: surface,
+    canInsert: canInsert,
+    activeFormats: activeFormats,
+  );
+
   /// What each toolbar button does. The catalogue and the order live in
   /// `editor/toolbar_item.dart`; the commands stay here, with the
   /// controller they act on.
@@ -192,6 +207,23 @@ final class NoteEditCommands {
           insertSnippet(text: text, selection: selection, snippet: markdown),
       context: 1,
     );
+  }
+
+  /// One step more of the note selected, in either editor (#1398): the
+  /// palette's Expand selection and its key.
+  void expandSelection() {
+    final view = sourceView();
+    if (view == null) return;
+    view.expandSelection();
+    focus();
+  }
+
+  /// The last Expand selection taken back (#1398).
+  void shrinkSelection() {
+    final view = sourceView();
+    if (view == null) return;
+    view.shrinkSelection();
+    focus();
   }
 
   /// Two columns at the caret, on lines of their own, the first column's
@@ -277,6 +309,7 @@ final class NoteEditCommands {
       onImage: insertImage,
       onFootnote: _insertFootnote,
       onPasteMarkdown: pasteAsMarkdown(),
+      pastesPlain: pastesPlain(),
       onMoveToTasks: moveToTasks(),
       moves: moveToTasks() == null
           ? MoveAvailability.none
@@ -520,7 +553,27 @@ final class NoteEditCommands {
 
   /// Inserts a link in the format chosen in settings (wikilink `[[…]]`
   /// or markdown `[…](…)`).
+  ///
+  /// A line of text selected with a URL on the clipboard becomes a link to
+  /// it, in the Markdown format whatever the setting (#1397).
   void _insertLink() {
+    if (clipboardLink.offered) {
+      unawaited(_linkFromClipboard());
+    } else {
+      _wrapLink();
+    }
+  }
+
+  Future<void> _linkFromClipboard() async {
+    if (await clipboardLink.insert()) {
+      focus();
+      onInserted();
+    } else {
+      _wrapLink();
+    }
+  }
+
+  void _wrapLink() {
     final markdown = linkType() == LinkType.markdown;
     run(
       (text, selection) => wrapSelection(

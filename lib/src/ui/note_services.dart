@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/capture/paste/clipboard_html.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/library/attachment_store.dart';
 import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
+import 'package:niman/src/markdown/edit/closed_note_histories.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/note_save_pipeline.dart';
 import 'package:niman/src/ui/note_tasks_host.dart';
@@ -24,6 +26,7 @@ final class NoteServices {
     this.tasks,
     this.features,
     this.unsavedTracker,
+    this.closedHistories,
     this.spellCheck,
     this.saveNote,
     this.saveNoteStream,
@@ -35,7 +38,9 @@ final class NoteServices {
     this.pickImagePath,
     this.importImage,
     this.readClipboardFiles,
+    this.readClipboardHtml,
     this.onOpenNote,
+    this.keepFindOptions,
   });
 
   /// The library root (T-M2-09): relative image links in the preview
@@ -66,6 +71,11 @@ final class NoteServices {
   /// (most widget tests). The view reports its note's live revision pair,
   /// so the tracker never holds a copy of the text.
   final UnsavedTracker? unsavedTracker;
+
+  /// Where a closed note's undo history is kept for the session (#1406), so
+  /// that opening it again with the same text brings it back; null keeps
+  /// none.
+  final ClosedNoteHistories? closedHistories;
 
   /// The editor's spelling state (T-PP-09): underlines misspelled prose.
   /// Null (most widget tests, and a platform without hunspell) draws none.
@@ -119,7 +129,16 @@ final class NoteServices {
   /// (#1249); the default is the platform's reader. Tests inject a seam.
   final Future<List<String>> Function()? readClipboardFiles;
 
+  /// Reads the clipboard's HTML, which a paste converts to Markdown when the
+  /// library asks for it (#1397); the default is the platform's reader.
+  /// Tests inject a seam.
+  final Future<ClipboardHtml?> Function()? readClipboardHtml;
+
   /// Opens a note by library-relative path, then (optionally) jumps to a
   /// heading; the shell implements it (T-M3-07).
   final void Function(String path, String? anchor)? onOpenNote;
+
+  /// Keeps the find bar's toggles for this device (#1394); null keeps them
+  /// for the note only.
+  final void Function(String options)? keepFindOptions;
 }

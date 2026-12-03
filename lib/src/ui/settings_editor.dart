@@ -57,6 +57,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
   bool _cascadeChecklist = false;
   bool _linkPreview = true;
   bool _frontmatterPanel = true;
+  bool _convertHtmlOnPaste = false;
   bool _tidyOnClose = true;
   Set<String> _lintRulesOff = LintRule.offByDefaultIds;
   bool? _autofocusEditor;
@@ -83,6 +84,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
     final cascadeChecklist = await settings.cascadeChecklist;
     final linkPreview = await settings.linkPreview;
     final frontmatterPanel = await settings.frontmatterPanel;
+    final convertHtmlOnPaste = await settings.convertHtmlOnPaste;
     final tidyOnClose = await settings.tidyOnClose;
     final lintRulesOff = await settings.lintRulesOff;
     final autofocus = await settings.editorAutofocusEnabled;
@@ -103,6 +105,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
       _cascadeChecklist = cascadeChecklist;
       _linkPreview = linkPreview;
       _frontmatterPanel = frontmatterPanel;
+      _convertHtmlOnPaste = convertHtmlOnPaste;
       _tidyOnClose = tidyOnClose;
       _lintRulesOff = lintRulesOff;
       _autofocusEditor = autofocus;
@@ -175,6 +178,15 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
     await controller.librarySettings.setFrontmatterPanel(enabled: value);
     controller.notify();
     if (mounted) setState(() => _frontmatterPanel = value);
+  }
+
+  /// Persists converting HTML on paste (#1397); an open note takes it on the
+  /// spot, through the shell's refresh.
+  Future<void> _toggleConvertHtmlOnPaste(bool value) async {
+    final controller = widget.controller;
+    await controller.librarySettings.setConvertHtmlOnPaste(enabled: value);
+    controller.notify();
+    if (mounted) setState(() => _convertHtmlOnPaste = value);
   }
 
   /// Persists tidy-on-close; the shell picks it up through its refresh,
@@ -353,6 +365,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
             cascadeChecklist: _cascadeChecklist,
             linkPreview: _linkPreview,
             frontmatterPanel: _frontmatterPanel,
+            convertHtmlOnPaste: _convertHtmlOnPaste,
             autofocusEditor: _autofocusEditor,
             onTypewriter: (value) => unawaited(_toggleTypewriter(value)),
             onCascadeChecklist: (value) =>
@@ -360,6 +373,8 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
             onLinkPreview: (value) => unawaited(_toggleLinkPreview(value)),
             onFrontmatterPanel: (value) =>
                 unawaited(_toggleFrontmatterPanel(value)),
+            onConvertHtmlOnPaste: (value) =>
+                unawaited(_toggleConvertHtmlOnPaste(value)),
             onAutofocusEditor: _toggleAutofocusEditor,
           ),
           SettingsEditorLinks(

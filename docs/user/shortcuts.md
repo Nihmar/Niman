@@ -52,6 +52,10 @@ The Mac's menu bar holds the same commands, each with its key:
 - While studying: `Space` shows the answer, then grades Good; `1`–`4`
   grade Again, Hard, Good, Easy; `Ctrl/⌘+Z` takes the last grade back;
   `Esc` ends the session (see [flashcards](flashcards.md#studying))
+- `Shift+Alt+→` / `Shift+Alt+←` — expand / shrink the selection: the word,
+  what it is in, the sentence, the line, the block, the section, the note
+  (`⌃⇧⌘→` / `⌃⇧⌘←` on a Mac, where `⌥⇧→` selects by word; see
+  [editing](editing.md#expand-and-shrink-the-selection))
 - `Ctrl/⌘+Shift+T` — typewriter mode on or off: the line being written
   stays in the middle (see [editing](editing.md#typewriter-mode))
 - `Ctrl/⌘+=` / `Ctrl/⌘+-` — zoom the note's text in and out, `Ctrl/⌘+0`
@@ -77,7 +81,8 @@ Formatting, in both editors, on the note's selection:
 
 - `Ctrl/⌘+B` — bold, `Ctrl/⌘+I` — italic, `Ctrl/⌘+U` — underline
 - `Ctrl/⌘+Shift+S` — strikethrough, `Ctrl/⌘+Shift+E` — code block
-- `Ctrl/⌘+K` — link, `Ctrl/⌘+Shift+H` — heading level
+- `Ctrl/⌘+K` — link (with a URL on the clipboard and a line of text selected, the
+  link to it), `Ctrl/⌘+Shift+H` — heading level
 - `Ctrl/⌘+Shift+L` — bulleted list, `Ctrl/⌘+Shift+D` — numbered list
 - `Ctrl/⌘+Shift+Q` — quote
 - `Ctrl/⌘+M` / `Ctrl/⌘+Shift+M` — indent / outdent (a list item nests under
@@ -92,12 +97,58 @@ own commands keep off them, so a combination means one thing: `Ctrl/⌘+B`
 is bold inside an editor and the side panel outside one, the one overlap
 the two have always shared.
 
-Moving and selecting in the source editor, on Windows and Linux:
+Lines, in the editor, source or live (see [editing](editing.md#line-commands)):
 
-- `←` / `→` — one character; on a selection, without `Shift`, they close it
-  to its left or right edge (select a word, press `→`, and the caret is
-  right after it)
-- `↑` / `↓` (and `PageUp` / `PageDown`) — one row, or a page; the caret
+- `Alt+↑` / `Alt+↓` — move the line, or the selected lines, up and down; a
+  folded heading moves with its section
+- `Shift+Alt+↑` / `Shift+Alt+↓` — copy the lines above or below
+- `Ctrl+Shift+K` — delete the lines
+- `Ctrl+Enter` / `Ctrl+Shift+Enter` — open a line below or above, carrying the
+  list or quote marks as Enter does (in a table in live mode they leave the
+  table)
+- `Ctrl+L` — select the line, with its line break; again, one more line
+- `Ctrl+Shift+\` — go to the bracket that pairs with the one next to the caret
+  (see [editing](editing.md#matching-bracket)); where the backslash needs
+  `AltGr`, give it another key in Settings → Keyboard shortcuts
+- `Ctrl+/` — comment the selection or the line (`<!-- … -->`), or take the
+  comment off; `Ctrl+J` — join the lines with one space. Upper case, lower
+  case, title case and Sort lines have no key as shipped: give them one in
+  Settings → Keyboard shortcuts (see [editing](editing.md#line-transforms));
+  Format table, which pads a table's columns, has none either
+  (see [editing](editing.md#tables-in-the-source-editor))
+
+On a Mac, where `⌥↑` and `⌥↓` go to the line's ends, move is `⌃⌥↑` / `⌃⌥↓` and
+copy `⇧⌃⌥↑` / `⇧⌃⌥↓`, and the others are `⇧⌘K`, `⌘↩`, `⇧⌘↩`, `⌘L`, `⇧⌘\`, `⌘/` and
+`⌘J`. These commands are in the palette, changeable in Settings → Keyboard
+shortcuts, and a key does nothing while a text field outside the note has the
+keyboard.
+
+Going to a place in the note, in the editor, source or live (see
+[editing](editing.md#go-to-heading-go-to-line)):
+
+- `Ctrl+G` — go to a line, or a `line:column`; `Ctrl+Shift+G` — the palette on
+  the note's headings, to go to the one picked
+- `Ctrl+PageDown` / `Ctrl+PageUp` — the next and the previous heading
+
+On a Mac Go to line is `⌃G`, Go to heading `⌃⇧G`, and the next and previous
+heading `⌃⌘↓` and `⌃⌘↑`. A key does nothing while a text field outside the note
+has the keyboard.
+
+Folding, in the editor, source or live (see [editing](editing.md#folding)):
+
+- `Ctrl+Shift+[` — fold the range at the caret, or unfold it (`⌥⌘[` on a Mac).
+  *Fold all* and *Unfold all* have no key as shipped: give them one in
+  Settings → Keyboard shortcuts, or use the command palette
+
+Moving and selecting in the source and the WYSIWYG editors, on Windows and
+Linux. These are the keys Niman ships; all but the plain arrows, `Backspace`,
+`Delete`, `Enter` and `Tab` can be changed in Settings → Keyboard shortcuts →
+**Cursor and selection** (see [Changing a shortcut](#changing-a-shortcut)):
+
+- `←` / `→` — one character (not changeable); on a selection, without
+  `Shift`, they close it to its left or right edge (select a word, press
+  `→`, and the caret is right after it)
+- `↑` / `↓` — one row; `PageUp` / `PageDown` — a page; the caret
   keeps its column through a shorter or an empty line and comes back to it
   on a longer one, until another key, a click or an edit moves it
 - `Ctrl+←` / `Ctrl+→` — jump a word; at the head of a line `Ctrl+←` goes to
@@ -109,20 +160,34 @@ Moving and selecting in the source editor, on Windows and Linux:
   letter outside the Basic Multilingual Plane are all part of their word,
   in the keys, in a double click and in a long press; a character with
   many marks on it (or a long joined emoji sequence) is one step, however
-  long
-- `Home` / `End` — start and end of the line, `Shift` to select; `Home` stops
-  first where the text starts, past the indentation and any list marker,
-  task box, quote mark or heading hashes, and a second press goes to the
-  very start of the line; with the caret already before the text (among
-  the hashes, in the indentation) a single press goes to the start of the
-  line, never rightwards; in a code block, a math block, HTML or the
-  frontmatter a `#`, `-` or `>` is text, so only the indentation is skipped
-  — there and for `Ctrl+←` / `Ctrl+→` alike
+  long. Text written without spaces — Chinese, Japanese, Thai, Lao, Khmer,
+  Myanmar — is cut into words where the platform can tell
+  ([platforms](platforms.md#words-in-chinese-japanese-and-thai)), by the
+  keys, a double click, a long press, a drag by word, *Delete word* and
+  *Expand selection* alike
+- `Home` / `End` — start and end of the row the caret is on, `Shift` to
+  select. A paragraph that wraps is one line drawn over several rows: on its
+  second row `Home` goes to where the row starts and `End` to where it ends,
+  the caret drawn there (at the end of the row, not at the start of the
+  next); pressed again at that edge they go to the line's own start and end.
+  On a line's first row `Home` stops first where the text starts, past the
+  indentation and any list marker, task box, quote mark or heading hashes,
+  and a second press goes to the very start of the line; with the caret
+  already before the text (among the hashes, in the indentation) a single
+  press goes to the start of the line, never rightwards; in a code block, a
+  math block, HTML or the frontmatter a `#`, `-` or `>` is text, so only the
+  indentation is skipped — there and for `Ctrl+←` / `Ctrl+→` alike. A line
+  that does not wrap, and a table's row in live mode, keep the line's ends
+- `Ctrl+↑` / `Ctrl+↓` — to the start of the paragraph the caret is in (or,
+  at its start, of the one before), and to the start of the next one; with
+  `Shift`, select. A paragraph is a run of lines that are not blank, the way
+  prose is written; on a Mac `⌥↑` / `⌥↓` go to the ends of the line
 - `Ctrl+Home` / `Ctrl+End` — start and end of the note
 - `Tab` / `Shift+Tab` — indent and outdent the line (a list item nests under
   the item above it and back, see [editing](editing.md); on any other line the
   two undo each other, and in code, maths or the frontmatter they only add and
-  take spaces); in a table in live mode, the next and the previous cell instead
+  take spaces); in a table, in source or live mode, the next and the previous
+  cell instead
 
 On a Mac, and on an iPad or iPhone with a hardware keyboard, the source
 editor takes the chords the system's own text fields take, since `Ctrl+←` is
@@ -130,15 +195,23 @@ Mission Control there:
 
 - `⌥←` / `⌥→` — jump a word; `⌥↑` / `⌥↓` — to the start and end of the line;
   with `Shift`, select
-- `⌘←` / `⌘→` — to the start (past the indentation and any list marker, as
-  `Home`) and the end of the line; `⌘↑` / `⌘↓` — to the start and end of the
-  note; with `Shift`, select
+- `⌘←` / `⌘→` — to the start (past the indentation and any list marker) and
+  the end of the row, and then of the line, as `Home` and `End`; `⌘↑` / `⌘↓` —
+  to the start and end of the note; with `Shift`, select
 - `⌥⌫` / `⌥⌦` — delete a word before and after the caret; `⌘⌫` / `⌘⌦` — delete
   to the start and to the end of the line
 
 The same motions and deletions come from the system's own text commands
 (`moveToBeginningOfLine:`, `deleteWordBackward:` and the rest of what a Mac's
-key bindings can send), for a chord that is not bound here.
+key bindings can send), for a chord that is not bound here — which includes
+one you have moved or removed in **Cursor and selection**, whose old chord
+the Mac's text system may then answer on its own.
+
+Also in both editors, the source and the WYSIWYG one, which share their keys:
+`Ctrl+Backspace` / `Ctrl+Delete` (`⌥⌫` / `⌥⌦` on a Mac; `Alt+Backspace` /
+`Alt+Delete` also work on Windows and Linux) delete the word before and after
+the caret, `Ctrl+Z` undoes, and `Ctrl+Shift+Z` or `Ctrl+Y` redoes (`⌘Z` and
+`⇧⌘Z` on a Mac, where `⌃Z`, `⇧⌃Z` and `⌃Y` also answer).
 
 Reading a note in the read view (Markdown notes, with the unified
 engine), which takes the keyboard when you switch to it or click it:
@@ -187,6 +260,10 @@ Editor find/replace follows the familiar bindings:
 - `Enter` / `Shift+Enter` — next / previous result (`Enter` in the
   replacement field replaces the match instead)
 - `Tab` / `Shift+Tab` — between the query and the replacement fields
+- While the bar has the focus, the find options (also buttons on the bar):
+  `Alt+C` match case, `Alt+W` whole word, `Alt+R` regular expression,
+  `Alt+L` in selection, `Alt+P` preserve case (`⌥⌘` instead of `Alt` on a Mac
+  and an iPad's keyboard, where `⌥` alone types a letter)
 
 - `Ctrl/⌘+D` — look up the selection, or the word at the caret, in a panel
   under it (see [organization](organization.md#looking-up-a-word)). It is the
@@ -197,7 +274,12 @@ Editor find/replace follows the familiar bindings:
 Links: `Ctrl+click` a link in the source editor to follow it.
 
 Selecting with the mouse: drag over the text, or `Shift+click` to select
-from the caret to the click (a drag after it goes on extending).
+from the caret to the click (a drag after it goes on extending). A double
+click takes the word and a triple click the line, and a drag after either
+extends by words or lines; a drag held past the top or bottom of the note
+scrolls it. Drag selected text to move it, with `Ctrl` (`⌥` on a Mac)
+held to copy it; `Esc` calls the drag off
+([editing](editing.md#selecting-with-the-mouse)).
 
 ## Changing a shortcut
 
@@ -234,17 +316,40 @@ there.
   combination shipped on two commands (`F5` presents slides and studies a
   deck) names both, and moving it leaves both without.
 - **Keys the text fields and the editors use.** Copy, paste, cut, select
-  all, undo, redo, find, replace and the formatting keys may be taken,
-  after a plain warning: your command takes them there too, outside an
-  editor.
+  all, find, replace and the formatting keys may be taken, after a plain
+  warning: your command takes them there too, outside an editor. Undo and
+  redo, with the editor's other cursor keys, are asked about as in the group
+  below.
+- **The Cursor and selection group** lists the editor's own motions and
+  deletions, the same in the source editor and in the WYSIWYG one (`live`),
+  and reaches an editor that is open at once:
+  a word to the left and right; the start and end of the row, of the line
+  (the Mac's `⌥↑` / `⌥↓`) and of the note; the previous and next paragraph;
+  a page up and down — each with a *Select:* twin that extends the
+  selection — then delete the word before and after the caret, delete to the
+  start and end of the line (the Mac's `⌘⌫` / `⌘⌦`), undo and redo. Each
+  starts from the keys listed above for the platform; a motion the platform
+  ships no key for (the line's ends and deleting to them on Windows and
+  Linux, the paragraph on a Mac) shows *No shortcut* until you give it one.
+  Some answer to more than one key as shipped (`Ctrl+Backspace` and
+  `Alt+Backspace`, `Ctrl+Shift+Z` and `Ctrl+Y`, `Home` and `⌘←` on a Mac):
+  the screen shows the first, and a key of your own replaces all of them;
+  **↺** brings them back. A combination another cursor key, a formatting
+  key or an app command already has is named, and moving it leaves the
+  other without a shortcut; the same goes for an app command or a
+  formatting key taken onto a cursor key. Copy, cut, paste and select all
+  are asked about as for a command. What is **not** in the group stays as it
+  is: the plain arrows and `Shift`+arrows, `Backspace`, `Delete`, `Enter`,
+  `Tab` and the clipboard keys.
 - **The Formatting group** changes the same way, with its own conflicts:
   a formatting key collides with another formatting key, not with an app
   command, since the two apply in different places. A formatting key you
   moved stops working on its old combination in both editors. A key you
   give an app command wins over the formatting that has it, inside the
   editors too — your word is the last one.
-- **Remove and restore.** **×** removes a command's shortcut. A command
-  with none is still one `Ctrl+Shift+P` away in the command palette.
+- **Remove and restore.** **×** removes a command's shortcut (or a cursor
+  key's, which then does nothing). A command with none is still one
+  `Ctrl+Shift+P` away in the command palette.
   **↺** puts back the key Niman ships, and **Restore defaults** puts back
   every one.
 

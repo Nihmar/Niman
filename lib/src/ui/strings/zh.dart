@@ -641,6 +641,42 @@ final class ChineseStrings extends Strings {
   @override
   String get shortcutFormatSection => '格式';
   @override
+  String get shortcutCursorSection => '光标与选择';
+  @override
+  String get cursorWordLeft => '向左移动一个词';
+  @override
+  String get cursorWordRight => '向右移动一个词';
+  @override
+  String get cursorRowStart => '显示行的开头';
+  @override
+  String get cursorRowEnd => '显示行的末尾';
+  @override
+  String get cursorLineStart => '行首';
+  @override
+  String get cursorLineEnd => '行尾';
+  @override
+  String get cursorNoteStart => '笔记开头';
+  @override
+  String get cursorNoteEnd => '笔记末尾';
+  @override
+  String get cursorParagraphUp => '上一段';
+  @override
+  String get cursorParagraphDown => '下一段';
+  @override
+  String get cursorPageUp => '向上翻页';
+  @override
+  String get cursorPageDown => '向下翻页';
+  @override
+  String get cursorDeleteWordBefore => '删除前一个词';
+  @override
+  String get cursorDeleteWordAfter => '删除后一个词';
+  @override
+  String get cursorDeleteToLineStart => '删除到行首';
+  @override
+  String get cursorDeleteToLineEnd => '删除到行尾';
+  @override
+  String cursorSelect(String what) => '选择：$what';
+  @override
   String get shortcutFind => '查找';
   @override
   String get shortcutReplace => '查找并替换';
@@ -988,6 +1024,16 @@ final class ChineseStrings extends Strings {
   String get editorReplaceHint => '替换';
   @override
   String get editorFindCaseTooltip => '区分大小写';
+  @override
+  String get editorFindWholeWordTooltip => '全字匹配';
+  @override
+  String get editorFindRegexTooltip => '正则表达式';
+  @override
+  String get editorFindInSelectionTooltip => '在选区内';
+  @override
+  String get editorFindPreserveCaseTooltip => '保留大小写';
+  @override
+  String get editorFindInvalidPattern => '无效的模式';
   @override
   String get editorFindPreviousTooltip => '上一个匹配';
   @override
@@ -1527,6 +1573,13 @@ final class ChineseStrings extends Strings {
   String get frontmatterPanelTitle => '属性面板';
   @override
   String get frontmatterPanelSubtitle => '在笔记上方显示其属性。未打开前保持折叠，滚动时自动收起。';
+
+  @override
+  String get convertHtmlOnPasteTitle => '粘贴时转换 HTML';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      '从网页复制的文本会以 Markdown 形式粘贴。此时“粘贴为 Markdown”命令将粘贴纯文本。';
   @override
   String get frontmatterShowRaw => '原始 YAML';
   @override
@@ -2079,6 +2132,9 @@ final class ChineseStrings extends Strings {
   @override
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys 在文本框和编辑器中也是“$what”。在那里将由你的命令接管。';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys 在文本框和编辑器中也是“$what”。在那里将由这个光标键接管。';
   @override
   String get openFileMissing => '这篇笔记的文件不在磁盘上';
   @override
@@ -3075,6 +3131,37 @@ final class ChineseStrings extends Strings {
   String get commandInsertDiagram => '插入图表（Mermaid）';
 
   @override
+  String get commandExpandSelection => '扩大选区';
+
+  @override
+  String get commandShrinkSelection => '缩小选区';
+
+  @override
+  String get commandGoToHeading => '转到标题';
+
+  @override
+  String get commandGoToLine => '转到行';
+
+  @override
+  String get commandNextHeading => '下一个标题';
+
+  @override
+  String get commandPreviousHeading => '上一个标题';
+
+  @override
+  String get commandToggleFold => '切换折叠';
+
+  @override
+  String get commandFoldAll => '全部折叠';
+
+  @override
+  String get commandUnfoldAll => '全部展开';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      '第 $line 行，共 $lines 行。输入行号，或 行:列。';
+
+  @override
   String get commandInsertColumns => '插入分栏';
 
   @override
@@ -3088,6 +3175,41 @@ final class ChineseStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => '将列表转换为思维导图';
+  @override
+  String get commandMoveLineUp => '上移行';
+  @override
+  String get commandMoveLineDown => '下移行';
+  @override
+  String get commandDuplicateLineUp => '向上复制行';
+  @override
+  String get commandDuplicateLineDown => '向下复制行';
+  @override
+  String get commandDeleteLine => '删除行';
+  @override
+  String get commandInsertLineBelow => '在下方插入行';
+  @override
+  String get commandInsertLineAbove => '在上方插入行';
+  @override
+  String get commandSelectLine => '选择行';
+
+  @override
+  String get commandFormatTable => '格式化表格';
+  @override
+  String get commandGoToMatchingBracket => '转到匹配的括号';
+  @override
+  String get commandToggleComment => '切换注释';
+  @override
+  String get commandJoinLines => '合并行';
+  @override
+  String get commandUpperCase => '转换为大写';
+  @override
+  String get commandLowerCase => '转换为小写';
+  @override
+  String get commandTitleCase => '转换为标题大小写';
+  @override
+  String get commandSortLinesAscending => '升序排序行';
+  @override
+  String get commandSortLinesDescending => '降序排序行';
   @override
   String get toolMindMapSubtitle => '将光标处的列表替换为思维导图';
 
@@ -3454,6 +3576,9 @@ final class ChineseStrings extends Strings {
 
   @override
   String get pastedAsTable => '已粘贴为表格';
+
+  @override
+  String get pastedAsLink => '已粘贴为链接';
 
   @override
   String get pasteAsText => '粘贴为文本';
@@ -4056,6 +4181,8 @@ final class ChineseStrings extends Strings {
   String get makeFlashcardsNone => '此笔记没有可制作卡片的表格、:: 行或高亮。';
   @override
   String get commandNeedPlainNote => '需要打开一个没有类型的笔记';
+  @override
+  String get commandNeedEditorOpen => '需要在编辑器中打开的笔记';
   @override
   String get studyNothingToday => '今天没有要学习的内容';
   @override

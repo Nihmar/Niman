@@ -24,6 +24,7 @@ final class SourceRows {
     required this._folds,
     required this._hosts,
     required this._sectionEnd,
+    required this._changedLines,
     required this._em,
     required this._rowHeight,
     required this._gap,
@@ -49,6 +50,11 @@ final class SourceRows {
 
   /// Where the section under a heading ends, for the folds an edit moves.
   final int? Function(int line) _sectionEnd;
+
+  /// The stretches of lines the scan read again since the last edit, or null
+  /// when that is not known: where a fold's range may have changed beyond
+  /// the edit's own lines.
+  final List<(int, int)>? Function() _changedLines;
 
   /// An em of the note's text, as drawn.
   final double Function() _em;
@@ -146,7 +152,9 @@ final class SourceRows {
     if (!_folds.isEmpty) {
       // The folds follow the edit; when what they hide changed shape, the
       // rows are measured again rather than spliced.
-      final reshaped = edit == null || _folds.edited(edit, lines, _sectionEnd);
+      final reshaped =
+          edit == null ||
+          _folds.edited(edit, lines, _sectionEnd, changed: _changedLines());
       if (edit == null) _folds.clear();
       if (reshaped) {
         _heights = _map();

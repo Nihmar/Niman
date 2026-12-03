@@ -390,6 +390,29 @@ final class OpenLibraryPreferences implements LibraryPreferences {
     await _settings.edit((c) => c.copyWith(editorToolbar: layout));
   }
 
+  /// The find bar's toggles that are on.
+  @override
+  Future<String> get findOptions async => (await _settings.config).findOptions;
+
+  /// Sets (and persists) the find bar's toggles.
+  @override
+  Future<void> setFindOptions(String options) async {
+    _log.info('find options set to "$options"');
+    await _settings.edit((c) => c.copyWith(findOptions: options));
+  }
+
+  /// Whether a plain paste of a web page's HTML goes in as Markdown.
+  @override
+  Future<bool> get convertHtmlOnPaste async =>
+      (await _settings.config).convertHtmlOnPaste;
+
+  /// Sets (and persists) the convert-HTML-on-paste toggle.
+  @override
+  Future<void> setConvertHtmlOnPaste({required bool enabled}) async {
+    _log.info('convert HTML on paste set to $enabled');
+    await _settings.edit((c) => c.copyWith(convertHtmlOnPaste: enabled));
+  }
+
   /// The interface text size.
   @override
   Future<double> get uiTextScale async => (await _settings.config).uiTextScale;

@@ -682,6 +682,42 @@ final class EstonianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Vormindus';
   @override
+  String get shortcutCursorSection => 'Kursor ja valik';
+  @override
+  String get cursorWordLeft => 'Sõna vasakule';
+  @override
+  String get cursorWordRight => 'Sõna paremale';
+  @override
+  String get cursorRowStart => 'Kuvatud rea algus';
+  @override
+  String get cursorRowEnd => 'Kuvatud rea lõpp';
+  @override
+  String get cursorLineStart => 'Rea algus';
+  @override
+  String get cursorLineEnd => 'Rea lõpp';
+  @override
+  String get cursorNoteStart => 'Märkme algus';
+  @override
+  String get cursorNoteEnd => 'Märkme lõpp';
+  @override
+  String get cursorParagraphUp => 'Eelmine lõik';
+  @override
+  String get cursorParagraphDown => 'Järgmine lõik';
+  @override
+  String get cursorPageUp => 'Leht üles';
+  @override
+  String get cursorPageDown => 'Leht alla';
+  @override
+  String get cursorDeleteWordBefore => 'Kustuta eelnev sõna';
+  @override
+  String get cursorDeleteWordAfter => 'Kustuta järgmine sõna';
+  @override
+  String get cursorDeleteToLineStart => 'Kustuta rea alguseni';
+  @override
+  String get cursorDeleteToLineEnd => 'Kustuta rea lõpuni';
+  @override
+  String cursorSelect(String what) => 'Vali: $what';
+  @override
   String get shortcutFind => 'Otsing';
   @override
   String get shortcutReplace => 'Otsi ja asenda';
@@ -1047,6 +1083,16 @@ final class EstonianStrings extends Strings {
   String get editorReplaceHint => 'Asenda';
   @override
   String get editorFindCaseTooltip => 'Suur- ja väiketundlik';
+  @override
+  String get editorFindWholeWordTooltip => 'Terved sõnad';
+  @override
+  String get editorFindRegexTooltip => 'Regulaaravaldis';
+  @override
+  String get editorFindInSelectionTooltip => 'Valikus';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Säilita suurtähed';
+  @override
+  String get editorFindInvalidPattern => 'Kehtetu muster';
   @override
   String get editorFindPreviousTooltip => 'Eelmine tulemus';
   @override
@@ -1644,6 +1690,15 @@ final class EstonianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Näitab märkme omadusi selle kohal. Suletud, kuni selle avad, '
       'ja taandub kerimisel.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Teisenda HTML kleepimisel';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Veebilehelt kopeeritud tekst kleebitakse Markdownina. Käsk „Kleebi'
+      ' '
+      'Markdownina“ kleebib siis lihttekstina.';
   @override
   String get frontmatterShowRaw => 'Töötlemata YAML';
   @override
@@ -2250,6 +2305,10 @@ final class EstonianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys on tekstiväljades ja redaktoris ka $what. Seal võtab selle üle '
       'sinu käsk.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys on tekstiväljades ja redaktoris ka $what. Seal võtab selle üle '
+      'see kursoriklahv.';
   @override
   String get openFileMissing => 'Selle märkme faili kettal ei ole';
   @override
@@ -3423,6 +3482,37 @@ final class EstonianStrings extends Strings {
   String get commandInsertDiagram => 'Lisa diagramm (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Laienda valikut';
+
+  @override
+  String get commandShrinkSelection => 'Ahenda valikut';
+
+  @override
+  String get commandGoToHeading => 'Mine pealkirjale';
+
+  @override
+  String get commandGoToLine => 'Mine reale';
+
+  @override
+  String get commandNextHeading => 'Järgmine pealkiri';
+
+  @override
+  String get commandPreviousHeading => 'Eelmine pealkiri';
+
+  @override
+  String get commandToggleFold => 'Voldi või laienda';
+
+  @override
+  String get commandFoldAll => 'Voldi kõik kokku';
+
+  @override
+  String get commandUnfoldAll => 'Laienda kõik';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Rida $line / $lines. Sisesta reanumber või rida:veerg.';
+
+  @override
   String get commandInsertColumns => 'Lisa veerud';
 
   @override
@@ -3436,6 +3526,41 @@ final class EstonianStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Teisenda loend mõttemapiks';
+  @override
+  String get commandMoveLineUp => 'Teisalda rida üles';
+  @override
+  String get commandMoveLineDown => 'Teisalda rida alla';
+  @override
+  String get commandDuplicateLineUp => 'Dubleeri rida üles';
+  @override
+  String get commandDuplicateLineDown => 'Dubleeri rida alla';
+  @override
+  String get commandDeleteLine => 'Kustuta rida';
+  @override
+  String get commandInsertLineBelow => 'Lisa rida allapoole';
+  @override
+  String get commandInsertLineAbove => 'Lisa rida ülespoole';
+  @override
+  String get commandSelectLine => 'Vali rida';
+
+  @override
+  String get commandFormatTable => 'Vorminda tabel';
+  @override
+  String get commandGoToMatchingBracket => 'Mine vastavale sulule';
+  @override
+  String get commandToggleComment => 'Lülita kommentaar sisse/välja';
+  @override
+  String get commandJoinLines => 'Ühenda read';
+  @override
+  String get commandUpperCase => 'Muuda suurtähtedeks';
+  @override
+  String get commandLowerCase => 'Muuda väiketähtedeks';
+  @override
+  String get commandTitleCase => 'Muuda pealkirjakujuks';
+  @override
+  String get commandSortLinesAscending => 'Sorteeri read kasvavalt';
+  @override
+  String get commandSortLinesDescending => 'Sorteeri read kahanevalt';
   @override
   String get toolMindMapSubtitle => 'Asendab kursoril oleva loendi mõttemapiga';
 
@@ -3822,6 +3947,9 @@ final class EstonianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Kleebiti tabelina';
+
+  @override
+  String get pastedAsLink => 'Kleebiti viitena';
 
   @override
   String get pasteAsText => 'Kleebi tekstina';
@@ -4472,6 +4600,8 @@ final class EstonianStrings extends Strings {
       'teha.';
   @override
   String get commandNeedPlainNote => 'Vajab avatud tüübita märget';
+  @override
+  String get commandNeedEditorOpen => 'Nõuab redaktoris avatud märget';
   @override
   String get studyNothingToday => 'Täna pole midagi õppida';
   @override

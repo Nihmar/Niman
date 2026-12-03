@@ -172,6 +172,29 @@ final class BlockScanner {
     return taken;
   }
 
+  /// The lines of the blocks the splices since [reader] last asked replaced,
+  /// as `[start, end)` stretches in the lines as they are now, or null when
+  /// they are not known: [reader] never asked, the changes overflowed, or the
+  /// scan is owed ([settled]), so what follows may change again.
+  List<(int, int)>? changedLines(Object reader) {
+    final known = _changes.containsKey(reader);
+    final stretches = takeChanges(reader).stretches;
+    if (!known || stretches == null || !settled) return null;
+    final out = <(int, int)>[];
+    for (final stretch in stretches) {
+      if (stretch.start >= _blocks.length) {
+        out.add((buffer.lineCount, buffer.lineCount));
+        continue;
+      }
+      final start = _blocks[stretch.start].startLine;
+      final end = stretch.inserted > 0
+          ? _blocks[stretch.start + stretch.inserted - 1].endLine
+          : start;
+      out.add((start, end));
+    }
+    return out;
+  }
+
   /// The reader [takeChanges] answers when none is named.
   static final Object _handOver = Object();
 
@@ -193,6 +216,18 @@ final class BlockScanner {
       revision: buffer.revision,
     );
   }
+
+  /// The first block of [kind] that starts at or after [line] and [test]
+  /// accepts, off the blocks as they stand and without scanning on: the answer
+  /// holds where the scan is current ([settled]) (#1396).
+  Block? firstFrom(int line, BlockKind kind, bool Function(Block) test) =>
+      _blocks.firstFrom(line, kind, test);
+
+  /// The last block of [kind] that starts at or before [line] and [test]
+  /// accepts, off the blocks as they stand; it holds for a [line] the scan has
+  /// been asked up to ([blockAt]), which every block before is.
+  Block? lastUpTo(int line, BlockKind kind, bool Function(Block) test) =>
+      _blocks.lastUpTo(line, kind, test);
 
   /// The fence lines of the note's fenced divs (#729), in order, as the
   /// list has them: current when [settled]. O(chunks) for a note with none.

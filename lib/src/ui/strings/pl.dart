@@ -694,6 +694,42 @@ final class PolishStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatowanie';
   @override
+  String get shortcutCursorSection => 'Kursor i zaznaczenie';
+  @override
+  String get cursorWordLeft => 'Słowo w lewo';
+  @override
+  String get cursorWordRight => 'Słowo w prawo';
+  @override
+  String get cursorRowStart => 'Początek wiersza na ekranie';
+  @override
+  String get cursorRowEnd => 'Koniec wiersza na ekranie';
+  @override
+  String get cursorLineStart => 'Początek wiersza';
+  @override
+  String get cursorLineEnd => 'Koniec wiersza';
+  @override
+  String get cursorNoteStart => 'Początek notatki';
+  @override
+  String get cursorNoteEnd => 'Koniec notatki';
+  @override
+  String get cursorParagraphUp => 'Poprzedni akapit';
+  @override
+  String get cursorParagraphDown => 'Następny akapit';
+  @override
+  String get cursorPageUp => 'Strona w górę';
+  @override
+  String get cursorPageDown => 'Strona w dół';
+  @override
+  String get cursorDeleteWordBefore => 'Usuń słowo przed kursorem';
+  @override
+  String get cursorDeleteWordAfter => 'Usuń słowo za kursorem';
+  @override
+  String get cursorDeleteToLineStart => 'Usuń do początku wiersza';
+  @override
+  String get cursorDeleteToLineEnd => 'Usuń do końca wiersza';
+  @override
+  String cursorSelect(String what) => 'Zaznacz: $what';
+  @override
   String get shortcutFind => 'Znajdź';
   @override
   String get shortcutReplace => 'Znajdź i zamień';
@@ -1064,6 +1100,16 @@ final class PolishStrings extends Strings {
   String get editorReplaceHint => 'Zamień';
   @override
   String get editorFindCaseTooltip => 'Uwzględnij wielkość liter';
+  @override
+  String get editorFindWholeWordTooltip => 'Całe wyrazy';
+  @override
+  String get editorFindRegexTooltip => 'Wyrażenie regularne';
+  @override
+  String get editorFindInSelectionTooltip => 'W zaznaczeniu';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Zachowaj wielkość liter';
+  @override
+  String get editorFindInvalidPattern => 'Nieprawidłowy wzorzec';
   @override
   String get editorFindPreviousTooltip => 'Poprzednie dopasowanie';
   @override
@@ -1683,6 +1729,15 @@ final class PolishStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Pokazuje właściwości notatki nad nią. Zamknięty, dopóki go '
       'nie otworzysz, i ustępuje przy przewijaniu.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Konwertuj HTML przy wklejaniu';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Tekst skopiowany ze strony internetowej jest wklejany jako '
+      'Markdown. Polecenie „Wklej jako Markdown” wkleja wtedy zwykły '
+      'tekst.';
   @override
   String get frontmatterShowRaw => 'Surowy YAML';
   @override
@@ -2301,6 +2356,10 @@ final class PolishStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys to także $what w polach tekstowych i edytorze. Tam przejmie go '
       'Twoje polecenie.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys to także $what w polach tekstowych i edytorze. Tam przejmie go '
+      'ten klawisz kursora.';
   @override
   String get openFileMissing => 'Pliku tej notatki nie ma na dysku';
   @override
@@ -3528,6 +3587,37 @@ final class PolishStrings extends Strings {
   String get commandInsertDiagram => 'Wstaw diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Rozszerz zaznaczenie';
+
+  @override
+  String get commandShrinkSelection => 'Zawęź zaznaczenie';
+
+  @override
+  String get commandGoToHeading => 'Przejdź do nagłówka';
+
+  @override
+  String get commandGoToLine => 'Przejdź do wiersza';
+
+  @override
+  String get commandNextHeading => 'Następny nagłówek';
+
+  @override
+  String get commandPreviousHeading => 'Poprzedni nagłówek';
+
+  @override
+  String get commandToggleFold => 'Zwiń lub rozwiń';
+
+  @override
+  String get commandFoldAll => 'Zwiń wszystko';
+
+  @override
+  String get commandUnfoldAll => 'Rozwiń wszystko';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Wiersz $line z $lines. Wpisz numer wiersza lub wiersz:kolumna.';
+
+  @override
   String get commandInsertColumns => 'Wstaw kolumny';
 
   @override
@@ -3541,6 +3631,41 @@ final class PolishStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Przekształć listę w mapę myśli';
+  @override
+  String get commandMoveLineUp => 'Przenieś wiersz w górę';
+  @override
+  String get commandMoveLineDown => 'Przenieś wiersz w dół';
+  @override
+  String get commandDuplicateLineUp => 'Powiel wiersz w górę';
+  @override
+  String get commandDuplicateLineDown => 'Powiel wiersz w dół';
+  @override
+  String get commandDeleteLine => 'Usuń wiersz';
+  @override
+  String get commandInsertLineBelow => 'Wstaw wiersz poniżej';
+  @override
+  String get commandInsertLineAbove => 'Wstaw wiersz powyżej';
+  @override
+  String get commandSelectLine => 'Zaznacz wiersz';
+
+  @override
+  String get commandFormatTable => 'Formatuj tabelę';
+  @override
+  String get commandGoToMatchingBracket => 'Przejdź do pasującego nawiasu';
+  @override
+  String get commandToggleComment => 'Przełącz komentarz';
+  @override
+  String get commandJoinLines => 'Połącz wiersze';
+  @override
+  String get commandUpperCase => 'Zamień na wielkie litery';
+  @override
+  String get commandLowerCase => 'Zamień na małe litery';
+  @override
+  String get commandTitleCase => 'Zamień na wielkie litery w wyrazach';
+  @override
+  String get commandSortLinesAscending => 'Sortuj wiersze rosnąco';
+  @override
+  String get commandSortLinesDescending => 'Sortuj wiersze malejąco';
   @override
   String get toolMindMapSubtitle => 'Zastępuje listę pod kursorem mapą myśli';
 
@@ -3931,6 +4056,9 @@ final class PolishStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Wklejono jako tabelę';
+
+  @override
+  String get pastedAsLink => 'Wklejono jako link';
 
   @override
   String get pasteAsText => 'Wklej jako tekst';
@@ -4585,6 +4713,8 @@ final class PolishStrings extends Strings {
       'powstałyby fiszki.';
   @override
   String get commandNeedPlainNote => 'Wymaga otwartej notatki bez typu';
+  @override
+  String get commandNeedEditorOpen => 'Wymaga notatki otwartej w edytorze';
   @override
   String get studyNothingToday => 'Dziś nie ma nic do nauki';
   @override

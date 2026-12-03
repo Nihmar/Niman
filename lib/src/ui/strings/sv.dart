@@ -691,6 +691,42 @@ final class SwedishStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatering';
   @override
+  String get shortcutCursorSection => 'Markör och markering';
+  @override
+  String get cursorWordLeft => 'Ord åt vänster';
+  @override
+  String get cursorWordRight => 'Ord åt höger';
+  @override
+  String get cursorRowStart => 'Radens början';
+  @override
+  String get cursorRowEnd => 'Radens slut';
+  @override
+  String get cursorLineStart => 'Linjens början';
+  @override
+  String get cursorLineEnd => 'Linjens slut';
+  @override
+  String get cursorNoteStart => 'Anteckningens början';
+  @override
+  String get cursorNoteEnd => 'Anteckningens slut';
+  @override
+  String get cursorParagraphUp => 'Föregående stycke';
+  @override
+  String get cursorParagraphDown => 'Nästa stycke';
+  @override
+  String get cursorPageUp => 'Sida upp';
+  @override
+  String get cursorPageDown => 'Sida ned';
+  @override
+  String get cursorDeleteWordBefore => 'Ta bort ordet före';
+  @override
+  String get cursorDeleteWordAfter => 'Ta bort ordet efter';
+  @override
+  String get cursorDeleteToLineStart => 'Ta bort till linjens början';
+  @override
+  String get cursorDeleteToLineEnd => 'Ta bort till linjens slut';
+  @override
+  String cursorSelect(String what) => 'Markera: $what';
+  @override
   String get shortcutFind => 'Sök';
   @override
   String get shortcutReplace => 'Sök och ersätt';
@@ -1058,6 +1094,16 @@ final class SwedishStrings extends Strings {
   String get editorReplaceHint => 'Ersätt';
   @override
   String get editorFindCaseTooltip => 'Skiftlägeskänsligt';
+  @override
+  String get editorFindWholeWordTooltip => 'Hela ord';
+  @override
+  String get editorFindRegexTooltip => 'Reguljärt uttryck';
+  @override
+  String get editorFindInSelectionTooltip => 'I markeringen';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Behåll skiftläge';
+  @override
+  String get editorFindInvalidPattern => 'Ogiltigt mönster';
   @override
   String get editorFindPreviousTooltip => 'Föregående träff';
   @override
@@ -1671,6 +1717,15 @@ final class SwedishStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Visar anteckningens egenskaper ovanför den. Stängt tills du '
       'öppnar det, och viker undan när du rullar.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Konvertera HTML vid inklistring';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Text som kopierats från en webbsida klistras in som Markdown. '
+      'Kommandot ”Klistra in som Markdown” klistrar då in oformaterad '
+      'text.';
   @override
   String get frontmatterShowRaw => 'Rå YAML';
   @override
@@ -2283,6 +2338,10 @@ final class SwedishStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys är även $what i textfält och redigeraren. Där tar ditt kommando '
       'det.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys är även $what i textfält och redigeraren. Där tar denna '
+      'markörtangent den.';
   @override
   String get openFileMissing =>
       'Den här anteckningens fil finns inte på disken';
@@ -3485,6 +3544,37 @@ final class SwedishStrings extends Strings {
   String get commandInsertDiagram => 'Infoga diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Utöka markeringen';
+
+  @override
+  String get commandShrinkSelection => 'Krymp markeringen';
+
+  @override
+  String get commandGoToHeading => 'Gå till rubrik';
+
+  @override
+  String get commandGoToLine => 'Gå till rad';
+
+  @override
+  String get commandNextHeading => 'Nästa rubrik';
+
+  @override
+  String get commandPreviousHeading => 'Föregående rubrik';
+
+  @override
+  String get commandToggleFold => 'Fäll ihop eller ut';
+
+  @override
+  String get commandFoldAll => 'Fäll ihop alla';
+
+  @override
+  String get commandUnfoldAll => 'Fäll ut alla';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Rad $line av $lines. Skriv ett radnummer, eller rad:kolumn.';
+
+  @override
   String get commandInsertColumns => 'Infoga kolumner';
 
   @override
@@ -3498,6 +3588,41 @@ final class SwedishStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Omvandla lista till tankekarta';
+  @override
+  String get commandMoveLineUp => 'Flytta rad uppåt';
+  @override
+  String get commandMoveLineDown => 'Flytta rad nedåt';
+  @override
+  String get commandDuplicateLineUp => 'Duplicera rad uppåt';
+  @override
+  String get commandDuplicateLineDown => 'Duplicera rad nedåt';
+  @override
+  String get commandDeleteLine => 'Ta bort rad';
+  @override
+  String get commandInsertLineBelow => 'Infoga rad nedanför';
+  @override
+  String get commandInsertLineAbove => 'Infoga rad ovanför';
+  @override
+  String get commandSelectLine => 'Markera rad';
+
+  @override
+  String get commandFormatTable => 'Formatera tabell';
+  @override
+  String get commandGoToMatchingBracket => 'Gå till matchande parentes';
+  @override
+  String get commandToggleComment => 'Växla kommentar';
+  @override
+  String get commandJoinLines => 'Sammanfoga rader';
+  @override
+  String get commandUpperCase => 'Konvertera till versaler';
+  @override
+  String get commandLowerCase => 'Konvertera till gemener';
+  @override
+  String get commandTitleCase => 'Konvertera till titelformat';
+  @override
+  String get commandSortLinesAscending => 'Sortera rader stigande';
+  @override
+  String get commandSortLinesDescending => 'Sortera rader fallande';
   @override
   String get toolMindMapSubtitle =>
       'Ersätter listan vid markören med en tankekarta';
@@ -3892,6 +4017,9 @@ final class SwedishStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Inklistrat som tabell';
+
+  @override
+  String get pastedAsLink => 'Inklistrat som länk';
 
   @override
   String get pasteAsText => 'Klistra in som text';
@@ -4543,6 +4671,9 @@ final class SwedishStrings extends Strings {
       'kort av.';
   @override
   String get commandNeedPlainNote => 'Kräver en öppen anteckning utan typ';
+  @override
+  String get commandNeedEditorOpen =>
+      'Kräver en anteckning öppen i redigeraren';
   @override
   String get studyNothingToday => 'Inget att studera i dag';
   @override

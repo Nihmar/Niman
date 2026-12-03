@@ -698,6 +698,42 @@ final class RomanianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatare';
   @override
+  String get shortcutCursorSection => 'Cursor și selecție';
+  @override
+  String get cursorWordLeft => 'Cuvânt la stânga';
+  @override
+  String get cursorWordRight => 'Cuvânt la dreapta';
+  @override
+  String get cursorRowStart => 'Începutul rândului afișat';
+  @override
+  String get cursorRowEnd => 'Sfârșitul rândului afișat';
+  @override
+  String get cursorLineStart => 'Începutul liniei';
+  @override
+  String get cursorLineEnd => 'Sfârșitul liniei';
+  @override
+  String get cursorNoteStart => 'Începutul notei';
+  @override
+  String get cursorNoteEnd => 'Sfârșitul notei';
+  @override
+  String get cursorParagraphUp => 'Paragraful anterior';
+  @override
+  String get cursorParagraphDown => 'Paragraful următor';
+  @override
+  String get cursorPageUp => 'Pagină în sus';
+  @override
+  String get cursorPageDown => 'Pagină în jos';
+  @override
+  String get cursorDeleteWordBefore => 'Șterge cuvântul dinainte';
+  @override
+  String get cursorDeleteWordAfter => 'Șterge cuvântul de după';
+  @override
+  String get cursorDeleteToLineStart => 'Șterge până la începutul liniei';
+  @override
+  String get cursorDeleteToLineEnd => 'Șterge până la sfârșitul liniei';
+  @override
+  String cursorSelect(String what) => 'Selectează: $what';
+  @override
   String get shortcutFind => 'Caută';
   @override
   String get shortcutReplace => 'Caută și înlocuiește';
@@ -1069,6 +1105,16 @@ final class RomanianStrings extends Strings {
   String get editorReplaceHint => 'Înlocuiește';
   @override
   String get editorFindCaseTooltip => 'Distinge majusculele de minuscule';
+  @override
+  String get editorFindWholeWordTooltip => 'Cuvinte întregi';
+  @override
+  String get editorFindRegexTooltip => 'Expresie regulată';
+  @override
+  String get editorFindInSelectionTooltip => 'În selecție';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Păstrează majusculele';
+  @override
+  String get editorFindInvalidPattern => 'Model nevalid';
   @override
   String get editorFindPreviousTooltip => 'Potrivirea anterioară';
   @override
@@ -1680,6 +1726,14 @@ final class RomanianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Arată proprietățile notei deasupra ei. Închis până îl '
       'deschizi, și se retrage când derulezi.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Convertește HTML la lipire';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Textul copiat dintr-o pagină web este lipit ca Markdown. Comanda '
+      '„Lipește ca Markdown” lipește atunci textul simplu.';
   @override
   String get frontmatterShowRaw => 'YAML brut';
   @override
@@ -2298,6 +2352,10 @@ final class RomanianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys este și $what în câmpurile de text și în editor. Acolo o va '
       'prelua comanda ta.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys este și $what în câmpurile de text și în editor. Acolo o va '
+      'prelua această tastă a cursorului.';
   @override
   String get openFileMissing => 'Fișierul acestei note nu este pe disc';
   @override
@@ -3536,6 +3594,38 @@ final class RomanianStrings extends Strings {
   String get commandInsertDiagram => 'Inserează diagramă (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Extinde selecția';
+
+  @override
+  String get commandShrinkSelection => 'Restrânge selecția';
+
+  @override
+  String get commandGoToHeading => 'Mergi la titlu';
+
+  @override
+  String get commandGoToLine => 'Mergi la linia';
+
+  @override
+  String get commandNextHeading => 'Titlul următor';
+
+  @override
+  String get commandPreviousHeading => 'Titlul anterior';
+
+  @override
+  String get commandToggleFold => 'Restrânge sau extinde';
+
+  @override
+  String get commandFoldAll => 'Restrânge tot';
+
+  @override
+  String get commandUnfoldAll => 'Extinde tot';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Linia $line din $lines. '
+      'Introduceți un număr de linie sau linie:coloană.';
+
+  @override
   String get commandInsertColumns => 'Inserează coloane';
 
   @override
@@ -3549,6 +3639,42 @@ final class RomanianStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Transformă lista în hartă mentală';
+  @override
+  String get commandMoveLineUp => 'Mută linia în sus';
+  @override
+  String get commandMoveLineDown => 'Mută linia în jos';
+  @override
+  String get commandDuplicateLineUp => 'Duplică linia în sus';
+  @override
+  String get commandDuplicateLineDown => 'Duplică linia în jos';
+  @override
+  String get commandDeleteLine => 'Șterge linia';
+  @override
+  String get commandInsertLineBelow => 'Inserează o linie dedesubt';
+  @override
+  String get commandInsertLineAbove => 'Inserează o linie deasupra';
+  @override
+  String get commandSelectLine => 'Selectează linia';
+
+  @override
+  String get commandFormatTable => 'Formatează tabelul';
+  @override
+  String get commandGoToMatchingBracket => 'Salt la paranteza corespunzătoare';
+  @override
+  String get commandToggleComment => 'Comută comentariul';
+  @override
+  String get commandJoinLines => 'Îmbină liniile';
+  @override
+  String get commandUpperCase => 'Transformă în majuscule';
+  @override
+  String get commandLowerCase => 'Transformă în minuscule';
+  @override
+  String get commandTitleCase =>
+      'Transformă în majuscule la începutul cuvintelor';
+  @override
+  String get commandSortLinesAscending => 'Sortează liniile crescător';
+  @override
+  String get commandSortLinesDescending => 'Sortează liniile descrescător';
   @override
   String get toolMindMapSubtitle =>
       'Înlocuiește lista de la cursor cu o hartă mentală';
@@ -3944,6 +4070,9 @@ final class RomanianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Lipit ca tabel';
+
+  @override
+  String get pastedAsLink => 'Lipit ca link';
 
   @override
   String get pasteAsText => 'Lipește ca text';
@@ -4601,6 +4730,8 @@ final class RomanianStrings extends Strings {
       'carduri.';
   @override
   String get commandNeedPlainNote => 'Necesită o notă deschisă fără tip';
+  @override
+  String get commandNeedEditorOpen => 'Necesită o notă deschisă în editor';
   @override
   String get studyNothingToday => 'Nimic de studiat azi';
   @override

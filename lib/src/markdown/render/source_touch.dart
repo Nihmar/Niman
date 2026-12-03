@@ -1,11 +1,13 @@
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/editor/context_menu_items.dart';
 import 'package:niman/src/editor/editor_context_menu.dart';
 import 'package:niman/src/markdown/edit/caret_motion.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/edit/touch_selection.dart';
+import 'package:niman/src/markdown/render/source_magnifier.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 
 /// The source view's selection by touch (#291): the handles of a range a
@@ -30,6 +32,7 @@ final class SourceTouchSelection extends ChangeNotifier {
     required this._formats,
     required this._structure,
     required this._table,
+    required this._magnifier,
   });
 
   /// The note the view draws.
@@ -70,6 +73,9 @@ final class SourceTouchSelection extends ChangeNotifier {
 
   /// What can be done to the table the caret is in, or null outside one.
   final ContextMenuPart? Function() _table;
+
+  /// The magnifier a finger dragging a handle, or the caret, is shown.
+  final SourceMagnifier _magnifier;
 
   /// The overlay the handles and the toolbar are drawn in.
   final OverlayPortalController overlay = OverlayPortalController();
@@ -114,6 +120,7 @@ final class SourceTouchSelection extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _magnifier.dispose();
     tick.dispose();
     super.dispose();
   }
@@ -145,6 +152,7 @@ final class SourceTouchSelection extends ChangeNotifier {
       onHandleDrag: _dragHandle,
       onHandleDragEnd: () {
         _dragFixed = null;
+        _magnifier.hide();
         show(toolbar: true);
       },
     );
@@ -183,6 +191,7 @@ final class SourceTouchSelection extends ChangeNotifier {
 
   /// Takes the handles and toolbar away.
   void hide() {
+    _magnifier.hide();
     if (!_handles && !_toolbar) return;
     _handles = false;
     _toolbar = false;
@@ -218,6 +227,7 @@ final class SourceTouchSelection extends ChangeNotifier {
   void longPressAt(Offset global, {required bool start}) {
     final offset = _offsetAt(global);
     if (offset == null) return;
+    _magnifier.follow(global, offset);
     final buffer = _buffer();
     final line = buffer.lineOf(offset);
     final lineStart = buffer.offsetOfLine(line);
@@ -241,11 +251,26 @@ final class SourceTouchSelection extends ChangeNotifier {
     show(toolbar: false);
   }
 
+  /// The finger of a long press was lifted: the magnifier goes and the
+  /// toolbar comes up.
+  void longPressEnd() {
+    _magnifier.hide();
+    show(toolbar: true);
+  }
+
+  /// Takes the magnifier away, leaving the selection as it is.
+  void hideMagnifier() => _magnifier.hide();
+
   /// A handle dragged to [point]: that end of the selection follows the
   /// finger, through the same hit test a tap uses.
-  void _dragHandle(SelectionHandle handle, Offset point) {
+  void _dragHandle(
+    SelectionHandle handle,
+    Offset point,
+    PointerDeviceKind kind,
+  ) {
     final offset = _offsetAt(point);
     if (offset == null) return;
+    if (kind != PointerDeviceKind.mouse) _magnifier.follow(point, offset);
     final selection = _selection();
     final fixed = _dragFixed ??= handle == SelectionHandle.start
         ? selection.end

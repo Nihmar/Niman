@@ -122,7 +122,8 @@ keyboard has them there and nowhere else.
   the HTML a browser copies but not the page it came from, so the paste
   is not linked to its page, and links written relative to it stay as
   the page wrote them (see
-  [web capture](web-capture.md#paste-as-markdown)).
+  [web capture](web-capture.md#paste-as-markdown)). **Convert HTML on
+  paste** reads it the same way.
 
 ## Linux
 
@@ -210,7 +211,8 @@ keyboard has them there and nowhere else.
 - **Paste as Markdown:** the clipboard's HTML is read through GTK, on X11
   and Wayland alike; the page it came from is the one Chromium-family
   browsers and Firefox name beside it (see
-  [web capture](web-capture.md#paste-as-markdown)).
+  [web capture](web-capture.md#paste-as-markdown)). **Convert HTML on
+  paste** reads it the same way.
 
 ## Windows
 
@@ -288,7 +290,8 @@ keyboard has them there and nowhere else.
   with a throwaway profile (see [web capture](web-capture.md)).
 - **Paste as Markdown:** the clipboard's `HTML Format`, which the
   browsers write with the page it came from (see
-  [web capture](web-capture.md#paste-as-markdown)).
+  [web capture](web-capture.md#paste-as-markdown)). **Convert HTML on
+  paste** reads it the same way.
 
 ## macOS
 
@@ -328,8 +331,16 @@ list at the end says what else it still lacks.
 - **Spell check** is the system's own (the one TextEdit and Mail use),
   in the languages the Mac has; the per-library personal dictionary
   applies on top.
+- **Line keys in the editor** (move, copy, delete, open and select lines,
+  comment and join, see [editing](editing.md#line-commands)) cannot be `⌥↑` and `⌥↓`, which go to
+  the line's ends there: move is `⌃⌥↑` / `⌃⌥↓` and copy `⇧⌃⌥↑` / `⇧⌃⌥↓`; a
+  menu item shows no key for them, the note takes it first.
 - **Text keys in the editor** are the Mac's: `⌥` for a word, `⌘` for the
-  line's and the note's ends, `⌥⌫` and `⌘⌫` to delete, and the system's own
+  row's (and then the line's) and the note's ends, `⌥↑` and `⌥↓` to the
+  ends of the line where Windows and Linux have `Ctrl+↑` and `Ctrl+↓` for
+  a paragraph, `⌃⇧⌘→` and `⌃⇧⌘←` to expand and shrink the selection (where
+  Windows and Linux have `Shift+Alt+→` and `←`), `⌥⌫` and `⌘⌫` to delete,
+  and the system's own
   text commands (what a key bindings file maps to `moveWordLeft:` and the
   like) do what the same chord does. They are checked by key-binding tests,
   not yet on a Mac with a keyboard in hand (see [shortcuts](shortcuts.md)).
@@ -365,7 +376,7 @@ list at the end says what else it still lacks.
   icon.
 - **Paste as Markdown** reads the clipboard's HTML the browsers write:
   Safari, Chrome, Edge and Firefox, with the page it came from except from
-  Firefox.
+  Firefox; so does **Convert HTML on paste**.
 - **Slides** keep the screen on while they are presented.
 - **Date created** is the file's own creation time, kept across saves
   (see [Date created](#date-created)).
@@ -432,7 +443,7 @@ page says of Android's screens holds there.
   and the other formats iOS plays.
 - **Link preview** is a long press in the read view, as on Android.
 - **Paste as Markdown** reads the HTML Safari and the other browsers put
-  on the clipboard.
+  on the clipboard; so does **Convert HTML on paste**.
 - **Slides** keep the screen on while they are presented.
 - **A hardware keyboard** gets the keys with `⌘`, as on a Mac (see
   [shortcuts](shortcuts.md)), the editor's word and line motions among
@@ -588,6 +599,59 @@ phone shows the tree or the note, never both, so it has nothing to drop
 onto: there the link is written from the note, with the link button or
 by typing `[[` and picking from the panel. A decision, not an omission.
 
+## Words in Chinese, Japanese and Thai
+
+Where a word ends in text written without spaces (Chinese, Japanese, Thai,
+Lao, Khmer, Myanmar) is the platform's ICU word break iterator's to say,
+through one service in the editor that the word keys, double click, long
+press, drag by word, *Delete word*, *Expand selection* and the find bar's
+*Whole word* all read ([editing](editing.md#selecting-with-the-mouse)), over
+the run of that script around the caret only (at most 2 000 units either
+side), so a very long line costs nothing more.
+
+- **Windows** (10 1903 and later; 1703 through `icuuc.dll`): the system's
+  ICU, called directly (`icu.dll`); an answer is immediate. Windows is the
+  platform this was tried on, with `我们今天去北京` cut as
+  `我们 | 今天 | 去 | 北京`.
+- **macOS** and **iOS**: CoreFoundation's `CFStringTokenizer` (word
+  boundary unit), a public API called through `dart:ffi`; ICU itself is not
+  public there and is not used. An answer is immediate.
+- **Linux**: the distribution's `libicuuc.so.NN`, whose functions carry the
+  version as a suffix and so are probed (NN from 90 down to 44). A system
+  without it keeps the fallback.
+- **Android**: ICU is reachable from Java only, so the first look at a run
+  is asked of `android.icu.text.BreakIterator` through a channel and the
+  answer is kept for the next key press; until it arrives the fallback
+  rule answers.
+- **Without a segmenter** (or until it answers): a Chinese character is a
+  word of its own, a run of hiragana or of katakana is one word (`ー`
+  with the kana before it), and a run of Thai, Lao, Khmer or Myanmar is one
+  word, as it was before.
+
+macOS, iOS, Linux and Android are written to the same service but have not
+been run on a device (macOS and iOS in particular: the tokenizer's calls are
+unverified); the Windows build is the one that is tested against the
+real ICU.
+
+## Selecting with the mouse
+
+Dragging a selection by words or lines, scrolling the note while a drag is
+held past its edge, and moving or copying a selection by dragging it
+([editing](editing.md#selecting-with-the-mouse)) are the mouse's, on Linux,
+Windows, macOS and an iPad with a mouse or a trackpad. A finger on a phone
+or a tablet keeps the selection handles and a long press, and its drag
+scrolls the note: a decision, not an omission.
+
+## Moving the caret by touch
+
+The **magnifier** over a handle, or a long press, being dragged is the
+platform's own: Material's loupe on Android, Cupertino's on iOS. Linux,
+Windows and macOS draw none, and a mouse never asks for one. The **floating
+caret** of the space bar held down is iOS's keyboard; Android's keyboard
+moves the caret with a swipe along its space bar, which needs nothing of its
+own. Neither has been tried on a device yet: the tests drive the same events
+the platform sends.
+
 ## Open notes
 
 On Linux and Windows the open notes are **tabs** in the title bar, and
@@ -654,10 +718,45 @@ ones used lately. The pin on a command's row pins and unpins it, and
 like the shortcuts, and a pinned command still shows only where it can
 run.
 
+**Line commands** (move, copy, delete, open and select lines) and the line
+transforms (comment, join, case, sort) and Go to matching bracket are keys and
+palette entries on every platform, and the palette is the way to them on a
+phone or a tablet without a keyboard (see
+[editing](editing.md#line-commands) and
+[line transforms](editing.md#line-transforms)); the boxes around the bracket
+the caret is next to show on all of them too, and
+[matching bracket](editing.md#matching-bracket) says how. **Format table**,
+and Tab between the cells of a table in the source editor, are the same on
+every platform; Tab needs a keyboard, and without one Format table is in the
+palette and the live table's context menu (see
+[tables in the source editor](editing.md#tables-in-the-source-editor)).
+
+**The overview ruler** along the editor's scrollbar (see
+[editing](editing.md#overview-ruler)) is for the desktops — Linux, Windows and
+macOS — where the editor has a scrollbar. A phone or a tablet scrolls by touch
+and shows no bar, so it has no ruler; the outline and the find bar's counter
+say there what the marks say here.
+
+**Go to heading, Go to line and the next and previous heading** (see
+[editing](editing.md#go-to-heading-go-to-line)) are keys and palette entries on
+every platform. On a phone or a tablet without a keyboard the palette is the way
+to them; the Mac and iPad keys are `⌃G`, `⌃⇧G`, `⌃⌘↓` and `⌃⌘↑`, since `⌘L` is
+Select line and the Windows and Linux keys take `Ctrl` with `PageDown` and
+`PageUp`.
+
+**Folding** (see [editing](editing.md#folding)) — the arrows, *Toggle fold*,
+*Fold all* and *Unfold all*, and the folds kept with the note — is on every
+platform; on a phone or a tablet without a keyboard the arrows and the palette
+are the way to it. The folds are kept on the device, beside the caret and the
+scroll, and do not travel with the library.
+
 **Keyboard shortcuts** can be changed wherever there is a keyboard: on
 Linux, Windows and macOS, and on Android, iPadOS and iOS with a hardware
-keyboard attached, the same screen under Settings. Without a keyboard the
-screen says so instead of opening.
+keyboard attached, the same screen under Settings — the editor's motions
+and deletions too (**Cursor and selection**, see
+[shortcuts](shortcuts.md#changing-a-shortcut)), each platform starting from
+its own keys: `Ctrl` chords on Windows, Linux and Android, `⌥` and `⌘` on a
+Mac and an iPad. Without a keyboard the screen says so instead of opening.
 
 **Zen mode** (`F11`, `⌃⌘F` on a Mac, see
 [editing](editing.md#zen-mode)) is for the desktops: Linux, Windows and

@@ -11,8 +11,11 @@ import 'package:niman/src/markdown/render/live_blocks.dart';
 import 'package:niman/src/markdown/render/source_caret_blink.dart';
 import 'package:niman/src/markdown/render/source_code_copies.dart';
 import 'package:niman/src/markdown/render/source_context_menu.dart';
+import 'package:niman/src/markdown/render/source_drag_drop.dart';
 import 'package:niman/src/markdown/render/source_editor.dart';
+import 'package:niman/src/markdown/render/source_floating_cursor.dart';
 import 'package:niman/src/markdown/render/source_live_lines.dart';
+import 'package:niman/src/markdown/render/source_magnifier.dart';
 import 'package:niman/src/markdown/render/source_menu_keys.dart';
 import 'package:niman/src/markdown/render/source_pointer.dart';
 import 'package:niman/src/markdown/render/source_table_hover.dart';
@@ -50,6 +53,29 @@ final class SourceEditorControls {
     focused: () => focus.hasFocus,
   );
 
+  /// The platform's magnifier over the line a finger is dragging a handle or
+  /// the caret on (#1399).
+  late final SourceMagnifier magnifier = SourceMagnifier(
+    context: editor.context,
+    buffer: () => editor.buffer,
+    noteBox: () => editor.layout.noteBox,
+    caretRectAt: editor.layout.caretRectAt,
+  );
+
+  /// The iOS floating cursor, the space bar held down as a trackpad (#1399):
+  /// the caret it draws and the real one it moves.
+  late final SourceFloatingCursor floating = SourceFloatingCursor(
+    selection: () => editor.selection,
+    caretRectAt: editor.layout.caretRectAt,
+    noteBox: () => editor.layout.noteBox,
+    scrollOffset: () =>
+        editor.layout.scroll.hasClients ? editor.layout.scroll.offset : 0,
+    offsetAt: editor.layout.offsetAt,
+    placeCaret: (offset) =>
+        editor.placeCaret(editor.layout.motion.inCell(offset, 0)),
+    holdSync: ({required hold}) => editor.input.holdSync = hold,
+  );
+
   /// The selection by touch (#291): its handles, its toolbar, and the
   /// gestures that bring them. Listened to from [start]: the note rebuilds
   /// when they come or go.
@@ -67,6 +93,27 @@ final class SourceEditorControls {
     formats: _menuFormats,
     structure: () => editor.actions.editorMenu?.call(),
     table: () => tableKeys.commands()?.menu(),
+    magnifier: magnifier,
+  );
+
+  /// Moving the selection by dragging it with the mouse (#1393): the drop
+  /// caret and the edit a drop makes.
+  late final SourceDragDrop drop = SourceDragDrop(
+    buffer: () => editor.buffer,
+    selection: () => editor.selection,
+    caretRectAt: editor.layout.caretRectAt,
+    noteBox: () => editor.layout.noteBox,
+    replace: (start, end, text, caret, hunks) => editor.replaceRange(
+      start,
+      end,
+      text,
+      caret: caret,
+      verbatim: true,
+      follow: false,
+      alone: true,
+      hunks: hunks,
+    ),
+    placeCaret: editor.placeCaret,
   );
 
   /// The mouse's press, drag and hover over the note, the taps a click
@@ -94,6 +141,9 @@ final class SourceEditorControls {
     select: editor.selectRange,
     inCell: (offset) => editor.layout.motion.inCell(offset, 0),
     holdSync: ({required hold}) => editor.input.holdSync = hold,
+    drop: drop,
+    scroll: () => editor.layout.scroll,
+    viewBox: () => editor.layout.noteBox,
   );
 
   /// The desktop context menu, and the clipboard's and the spelling's
@@ -249,6 +299,7 @@ final class SourceEditorControls {
     suggest: suggest,
     selection: () => editor.selection,
     placeCaret: editor.placeCaret,
+    cancelDrop: () => pointer.cancelDrop(),
     tableExit: () => tableKeys.exit(),
   );
 
@@ -295,6 +346,8 @@ final class SourceEditorControls {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!editor.mounted) return;
       handles.overlay.show();
+      drop.overlay.show();
+      floating.overlay.show();
       hints.overlay.show();
       // The copy buttons ride the note's paint: off stage the pane hides,
       // and they go with it rather than drawing over the pane that is on.
@@ -322,6 +375,8 @@ final class SourceEditorControls {
   void dispose() {
     handles.dispose();
     pointer.dispose();
+    drop.dispose();
+    floating.dispose();
     _unlisten(editor.services);
     hints.dispose();
     suggest
@@ -383,6 +438,7 @@ final class SourceEditorControls {
     if (!identical(old.spellCheck, services.spellCheck)) {
       old.spellCheck?.removeListener(_onSpellingChanged);
       services.spellCheck?.addListener(_onSpellingChanged);
+      editor.rulerScans.watch(services.spellCheck);
     }
     if (!identical(old.templateCheck, services.templateCheck)) {
       old.templateCheck?.removeListener(_onSpellingChanged);

@@ -33,7 +33,12 @@ same Markdown either way, and only how it is drawn differs. The read view
   indent and outdent** (the note keeps the focus; on a list item they nest
   and un-nest it, see *Indenting a list item* below), PageUp/PageDown page, and
   on a phone a **long press selects a word**, with handles to adjust it and a
-  toolbar to cut, copy, paste or select all. Both have the find and replace
+  toolbar to cut, copy, paste or select all; a **magnifier** follows the
+  finger while it drags a handle, or a long press on to more words, so the
+  character under it can be seen (Android and iOS); on an iPhone, holding
+  the space bar turns the keyboard into a trackpad, with a **floating
+  caret** that moves the caret over the text, and Android's keyboard moves
+  the caret the same way with a swipe on its space bar. Both have the find and replace
   bar, the spelling underline and its panel, the context menu, Ctrl+click on
   links, folding, typewriter mode and Zen.
 - **WYSIWYG editor** (called *live* elsewhere in this guide, as in *live
@@ -223,8 +228,9 @@ last used on this device (`editorKind`); **Settings → Editor** has a
 switch for **Markdown source** and one for **WYSIWYG**, to offer both or
 only one (the last one on cannot be switched off). The last few tabs you looked at keep everything
 behind them, undo included. Older ones come back to where you left them
-(caret, selection, scroll) but start a fresh undo history. A very long
-note keeps its editor only while it is on screen.
+(caret, selection, scroll), and their undo history comes back too as long
+as the note is the same as when you left it (see *Undo and redo*). A very
+long note keeps its editor only while it is on screen.
 
 **On a phone** (upright or turned: one note on one screen, never panes or
 tabs) the notes you open stay open after you go back to the
@@ -354,6 +360,50 @@ the other, and entering or leaving Zen leaves typewriter mode as it
 was. In Zen the status row is hidden, so the key and the palette are
 the way to it.
 
+### Expand and shrink the selection
+
+*Expand selection* (`Shift+Alt+→`; `⌃⇧⌘→` on a Mac) selects one step more
+of the note around the caret or the selection, and *Shrink selection*
+(`Shift+Alt+←`; `⌃⇧⌘←`) takes the last step back. Each press goes to the
+smallest of these that holds what is selected and is more than it:
+
+1. the word;
+2. the text of an emphasis, a link or a code span, then the whole
+   construct, markers included (inside `**bold *it* more**`: `it`,
+   `*it*`, `bold *it* more`, `**bold *it* more**`);
+3. in a table, the cell;
+4. the sentence;
+5. the line's text, past its list marker, quote mark or heading hashes, and
+   the whole line;
+6. the block: a paragraph, a list item, a quote, a table; in a fenced code
+   block, the code between the fences, then the block with them;
+7. the list item with its sub-items, the item it is in, up to the whole
+   list; the quote it is in, up to the outermost one;
+8. the heading section the block is in, then the section of the heading
+   above it, and so on up;
+9. the whole note.
+
+A step that selects what is selected already, or less, is skipped, so a
+paragraph of one line goes from the line to the section at once. Shrink
+walks back through the steps Expand took, to the caret or the selection
+it began with; it does nothing once the selection was moved by anything
+else, or the note changed.
+
+A sentence ends at `.`, `!`, `?` or `…` — and at the Chinese and Japanese
+full stops — when a space or the end of the line follows, closing quotes and
+brackets included (`He said "no."`). A stop inside a number (`3.14`) or a
+name (`file.md`) ends nothing. An abbreviation (`e.g. this`) is not told
+from the end of a sentence: it ends one, and the next press goes on to
+the line. A sentence is looked for within its line.
+
+The steps are read from the note's blocks the pane already holds, so a long
+note costs only the line, list, quote or section being measured. Both
+commands are in the command palette (*Expand selection*, *Shrink
+selection*), which is how a phone or tablet without a keyboard reaches them,
+and their keys can be changed under Settings → Keyboard shortcuts. They work
+in both editors, the source editor and the WYSIWYG one (`live`), on every
+platform; a note a kind's own view shows instead of its text takes neither.
+
 ### Find and replace
 
 The find bar searches the note a line at a time, without making a copy of
@@ -368,10 +418,89 @@ always those of the query in the bar: pressing Next, Replace or Replace all
 right after changing the query, on a note long enough that its matches arrive
 a moment late, searches again first rather than acting on the old ones.
 
-What the bar does and does not do: the query and the replacement are plain
-text, one line each — a line break cannot be typed or pasted into either, so a
-query never spans lines — matched letter by letter, ignoring case unless the
-case button is on. There is no regular expression and no whole-word option.
+What the bar does and does not do: the query and the replacement are one line
+each — a line break cannot be typed or pasted into either, so a query never
+spans lines. A query is matched letter by letter, ignoring case, unless one of
+the options beside it says otherwise. On a phone the options have a row of
+their own under the query.
+
+**Options.** Each is a button on the bar and a key while the bar has the focus
+(`Alt+…`, `⌥⌘…` on a Mac). Match case, whole word, regular expression and
+preserve case are remembered on the device, per library, as the writer left
+them; *in selection* is not, as it is a range of one note.
+
+- **Match case** (`Alt+C`): `a` and `A` are different letters.
+- **Whole word** (`Alt+W`): a match is not part of a longer word — a word is a
+  run of letters, digits and `_`, with their accents, as the caret's word
+  motions read it (and, in Chinese, Japanese or Thai, as the platform cuts
+  it into words). `cat` is not found in `concat` or `cats`, and is in `(cat)`.
+  A match that itself begins or ends with something that is not a word
+  character (`(cat)`, `-x`) is not held to the side it does so on. It
+  combines with a regular expression.
+- **Regular expression** (`Alt+R`): the query is a Dart regular expression
+  (`\d+`, `(?<year>\d{4})`, `^`, `\p{L}+`), read one line at a time — the
+  note is never joined, so `^` and `$` are those of each line, and a pattern
+  cannot match across a line break. Case follows *match case*. A pattern that
+  is not valid colours the query and says *Invalid pattern* in place of the
+  count (the tooltip on it says why); nothing is found and nothing is
+  replaced. A pattern that matches nothing (`^`, `$`, `a*`) is a match
+  too, so replacing `^` with `> ` quotes every line. The replacement may name
+  the match's groups: `$1`…`$99`, `$<name>`, `$0` or `$&` for the whole match,
+  and `$$` for a dollar sign; one that names nothing is written as it stands.
+  Without the option the replacement is plain text, `$` included. A very long
+  note is searched in turns, so the app stays usable, but a pattern that backtracks
+  badly (`(a+)+b`) can still make one line slow: a regular expression cannot be
+  interrupted while it runs.
+- **In selection** (`Alt+L`): the search is held to a range of the note. With
+  several lines selected as the bar opens, that selection is the range; with
+  the bar open, select some text and turn the option on. The range is shown
+  behind the matches, and follows the edits made in the note — the
+  replacements included: text written at either edge of it is inside it. A match
+  has to lie wholly inside; the lines after the last one are not touched even by
+  `^`. Turning the option off, or closing the bar, lets go of the range. With
+  nothing selected the option stays off.
+- **Preserve case** (`Alt+P`, on the replacement row): a replacement takes the
+  case of the match it replaces — all capitals gives all capitals, all lower
+  case gives all lower case, a capital first letter gives a capital first
+  letter (`Word` → `Replacement`, `WORD` → `REPLACEMENT`, `word` →
+  `replacement`). A mixed match (`wORD`) leaves the replacement as written.
+  With a regular expression, the groups are put in first.
+
+### Overview ruler
+
+On a desktop the editor's scrollbar carries an overview ruler: thin marks along
+its track, so that what is not on screen can be seen from the scrollbar. Three
+lanes side by side — the **headings** on the left, the **find bar's matches**
+in the middle (the one the bar is on is stronger and taller), the **spelling
+errors** on the right — and the line the **caret** is on across all three. A
+click on the track scrolls as it always did; the marks take no click of their
+own.
+
+A mark stands where scrolling to its line would put the scrollbar's thumb: the
+line's top over the height of the whole note, the same heights the scroll view
+makes its extent of, so tall headings and long wrapped paragraphs are placed
+as they are drawn. A section folded away takes no room on the ruler and marks
+its heading's place. The ruler is drawn again only when something it marks
+changes, and what it draws is the track's height in pixel rows, however many
+matches, errors or lines the note has, so it costs a huge note nothing.
+
+The headings and the spelling are read a moment after you stop typing, not on
+every keystroke, and with no limit on the note's size or the number of marks.
+The headings come from the outline the editor already holds. The spelling is
+read by a pass over every line of the note, in the background, a few hundred
+lines between two frames, and begun again from the top after the next edit; the
+marks of the last complete pass stay until the new one is through. It keeps the
+lines it flags in a fixed-size map, so a note full of errors costs no more than
+one with a single error. On a very long note the pass takes a while, so the
+spelling marks arrive after the headings and the matches.
+
+There is no ruler on a phone or a tablet, which have no scrollbar to carry
+it, and none while the note fits the pane.
+
+**There is no minimap.** VS Code's minimap draws the note's text in miniature
+down the side; on prose that is an unreadable texture of wrapped paragraphs,
+and a note is navigated by its headings, which the ruler marks and the outline
+lists. So the ruler's heading marks are the map, and no minimap is added.
 
 ### Copy and paste
 
@@ -398,6 +527,25 @@ that) stay text; the text is refused as a table at the first line that is not
 shaped like one, so a long article costs a paste nothing extra. On every
 platform.
 
+A URL — `http(s)`, `ftp`, `mailto:`, `tel:`, `file:` and the like — pasted
+over a **line of selected text** makes the text a link to it:
+`[the docs](https://example.com)`, one undo step. A snackbar says so, and
+its **Paste as text** puts the URL there instead, as `Ctrl/⌘+V` always did.
+The link is always the Markdown one, whatever the library's link format:
+a wikilink has no place for an address. Brackets that nothing balances in
+the text are escaped, and an address with a space or an unbalanced
+parenthesis is written between `<…>`. Nothing changes in code, with no
+selection, over several lines, over text that is a URL itself, over text
+that holds a link already, or for a clipboard that is more than one URL.
+`Ctrl/⌘+K` over the same selection, with a URL on the clipboard, writes the
+link directly rather than leaving `(...)` to fill in; so does the toolbar's
+link button. On every platform.
+
+With **Settings → Editor → Convert HTML on paste** on (off by default), a
+plain paste of text copied from a web page goes in as Markdown, with a
+snackbar whose **Undo** puts the plain text back, and `Ctrl/⌘+Shift+V`
+pastes the plain text (see [web capture](web-capture.md#convert-html-on-paste)).
+
 Files copied in a file manager — Finder, Explorer, Nautilus, Dolphin, the
 Files app — and pasted into a note are **attached**: each is copied into
 the library's [attachments folder](settings.md) and linked where the
@@ -416,6 +564,43 @@ pasted (`pasted-image-2026-11-03-170509.png`). Only when the clipboard
 holds no text beside it: cells copied from a spreadsheet come with a
 picture of themselves, and they paste as the table above. On every
 platform.
+
+### Selecting with the mouse
+
+With the mouse, a drag over the text selects it, and a `Shift+click`
+extends the selection from where it began. A **double click** takes the
+word under it and a **triple click** the line, and dragging on from either
+one extends the selection by whole words or whole lines: the end that moves
+snaps to the word or line under the pointer, in the direction of the drag,
+and the first word or line stays selected.
+
+Chinese, Japanese, Thai, Lao, Khmer and Myanmar are written without spaces,
+and a word there is cut by the platform's dictionary, only over the run of
+that script around the caret: `我们今天去北京` is walked as `我们`, `今天`,
+`去`, `北京` by `Ctrl+←` / `Ctrl+→`, selected by a double click or a long
+press, and deleted by *Delete word*. Where the platform has no dictionary
+(or has not answered yet) a Chinese character is a word of its own, a run of
+hiragana or of katakana is one, and the other scripts are one word as they
+always were. Latin, Cyrillic, Hangul and every other script that spaces its
+words are unchanged, and so is a Latin word typed against Chinese: `abc我`
+is two words (see [platforms](platforms.md#words-in-chinese-japanese-and-thai)).
+
+A drag held above or below the note scrolls it, faster the further the
+pointer is out, and the selection follows, so text beyond the screen can
+be reached without letting go. It stops when the pointer comes back
+inside or the button is released. A drag that began on the scrollbar is the
+scrollbar's, and a finger's drag scrolls the note instead of selecting.
+
+A selection moves by dragging it: press on the selected text, drag, and a
+caret shows where it would land; letting go there moves the text, as one
+step of undo. Hold `Ctrl` (`⌥` on a Mac) as you let go to copy it
+instead. Letting go on the selection itself does nothing, `Esc` calls the
+drag off, and a click on the selection that does not move places the caret
+as any click does. The same in source and in live mode, and the note
+scrolls at its edges as it does for a selecting drag.
+
+On Linux, Windows and macOS, and on an iPad with a mouse or a trackpad.
+Touch keeps its handles.
 
 ### Undo and redo
 
@@ -459,6 +644,16 @@ stays. A change over a long stretch of the note keeps only what it changed:
 Replace All one piece per match, Tidy the lines that differ, a format command
 the words it touched rather than their line, and a long deletion — the whole
 note selected and deleted — the note's own text where it stands, not a copy.
+
+A note you close keeps its undo history for the rest of the session, in memory
+only and never written anywhere: close its tab, let it fall out of the tabs the
+app keeps open, or switch library, and open it again, and Undo goes back past
+the reopen. It comes back only when the note is exactly the text you left, so
+a note changed on disk in the meantime (by another program, or a sync)
+starts with an empty history. Renaming or moving the note, or its folder,
+carries the history to its new place; deleting it drops it. All the closed
+notes together keep up to about 64 MB of undo text, the one closed longest ago
+going first; quitting the app forgets it all.
 
 A note undone back to the text on the disk is the saved text: it is not marked
 unsaved and is not written again, and an outside change to it is adopted as it
@@ -912,7 +1107,8 @@ table (as Obsidian does):
   column right, deleting the only column.
 - **Tab** goes to the next cell and Shift+Tab to the one before, the
   cell's text selected so what you type replaces it; Tab past the last
-  cell adds a row. Outside a table Tab indents, as ever.
+  cell adds a row. Outside a table Tab indents, as ever. The source editor
+  does the same in a table (see *Tables in the source editor* below).
 - **Enter** goes to the end of the cell below, in the same column; on the
   last row it leaves the table, to the line after it. **Shift+Enter** or
   **Ctrl+Enter** leave it from any row, and **Down** on the last row does
@@ -1233,6 +1429,209 @@ for `- ` or `- [ ] `.
   or at the start of each selected line — and nothing is nested or renumbered.
   The same holds for a selection that reaches into code from the lines above.
 
+### Line commands
+
+The editor has the commands every code editor has for working on whole
+lines. Each is one undo step, is in the command palette (**Editor**), and has a
+key that can be changed in Settings → Keyboard shortcuts; on a phone the
+palette is the way to them. They work on the lines the selection touches, and a
+selection that ends at the very start of a line does not touch that line, as for
+the other commands on lines.
+
+- **Move line up / down** (`Alt+↑` / `Alt+↓`) moves the lines one place, the
+  selection staying on them. A folded heading moves with its section, and a
+  line that meets a folded section goes past all of it; the fold stays on the
+  heading. The last line of a note that does not end with a line break is still
+  the last one afterwards, and a note keeps its own line endings, CRLF
+  included.
+- **Duplicate line up / down** (`Shift+Alt+↑` / `Shift+Alt+↓`) copies the lines
+  above or below them; the selection goes to the lower copy for *down* and stays
+  on the upper one for *up*, so pressing it again goes on from there. A copy of a
+  folded heading is folded too.
+- **Delete line** (`Ctrl+Shift+K`) deletes the lines with their line breaks,
+  and a folded heading with its section. The caret goes to the line that took
+  their place, in the column it was in.
+- **Insert line below / above** (`Ctrl+Enter` / `Ctrl+Shift+Enter`) opens a new
+  line, the way Enter at the end of the line does: a list item or a quote line
+  starts the next one with its marker or its marks — also an empty item, which
+  Enter would end the list on — and a numbered list is numbered on (above the
+  item, the new item takes its number and the following ones are one up). Below a
+  folded heading is below its section, and in code, maths or the frontmatter the
+  new line is empty. In a table in live mode these two keys keep leaving the
+  table, as they always did.
+- **Select line** (`Ctrl+L`) selects the lines with their line breaks; pressed
+  again, it takes one line more.
+
+On a Mac `⌥↑` and `⌥↓` already go to the start and end of the line, so move is
+`⌃⌥↑` / `⌃⌥↓` and duplicate `⇧⌃⌥↑` / `⇧⌃⌥↓`; the others are `Ctrl` with `⌘`
+instead: `⇧⌘K`, `⌘↩`, `⇧⌘↩`, `⌘L`. A key does nothing while a text field outside
+the note — the search box, a rename — has the keyboard, so it stays what that
+field means by it; the palette and the menus run the commands whatever has the
+focus. The commands work in the editor, in Source and in Live mode alike: the
+palette offers them, and the keys answer, while the note is open in an editor —
+not while it is shown only as its preview.
+
+### Line transforms
+
+More commands work on the selection or the lines it touches. Like the line
+commands they are one undo step each, in the command palette (**Editor**),
+changeable in Settings → Keyboard shortcuts, and offered while the note is open
+in an editor. Toggle comment and Join lines ship with a key; the case and sort
+commands ship with none, as in VS Code.
+
+- **Toggle comment** (`Ctrl/⌘+/`) wraps the selection — or, with a caret, the
+  line, from its first character to its last — in `<!-- … -->`, the comment
+  every Markdown renderer hides (Obsidian's `%%` is not Markdown). With the
+  caret or the selection inside a comment, or on a line that is one, it takes
+  the markers off instead, with the space either side and the lines the markers
+  stood alone on; a comment of several lines comes off whole. Comments do not
+  nest, so text that holds a `-->` is left as it is. On an empty line it opens
+  an empty comment with the caret inside.
+- **Join lines** (`Ctrl/⌘+J`) joins the selected lines — or the caret's line and
+  the next — with one space. What opens each line after the first is left out:
+  its quote marks, its list marker and its task box; a line with nothing after
+  them adds nothing. The caret goes to the join.
+- **Transform to upper case, lower case, title case** change the selection, or
+  the word at the caret, which stays where it was. A word is what the caret
+  moves by (letters, digits and underscores, an accent staying with its
+  letter), and in a title an apostrophe between two letters belongs to it:
+  `don't` is `Don't`.
+- **Sort lines ascending, descending** sorts the selected lines the way a
+  table's column is sorted: numbers as numbers, the rest without regard to
+  case, equal lines in the order they had. The last line of a note that does
+  not end with a line break is still the last one afterwards.
+
+### Matching bracket
+
+With the caret right after or right before a `(`, `[` or `{` or its closer, the
+bracket and the one it pairs with are boxed, in Source mode and in the code of
+Live mode; a bracket with no pair is boxed in the error colour instead. The
+bracket before the caret is the one looked at first. Nothing is boxed while
+something is selected.
+
+The pair is found when the caret moves, not as the note is drawn, and the
+search is bounded so it costs nothing on a huge note: it reads at most 10 000
+characters from the bracket, and never goes out of the block the caret is in
+— a paragraph, a list item, a code block — so a `(` and a `)` in two paragraphs
+are no pair. Each kind is counted on its own, so the `[` and `{` between a `(`
+and its `)` are not looked at. In prose the brackets inside a code span are
+left out; in a code block everything in the block is counted, as code is
+written with brackets that nothing else says anything about. An escaped
+bracket counts like any other, and in a table that Live mode draws as a grid
+nothing is boxed, as there is no source to box.
+
+**Go to matching bracket** (`Ctrl+Shift+\`, `⇧⌘\` on a Mac) puts the caret on
+the other bracket of the pair: after a closer, before an opener, so that
+pressing it again comes back. It is in the command palette (**Editor**), is
+changeable in Settings → Keyboard shortcuts, and is offered while the note is
+open in an editor. Where the backslash needs `AltGr`, as on an Italian or a
+German keyboard, give the command another key there.
+
+### Tables in the source editor
+
+A table is text there, and the keys that move through one in live mode work on
+it too (#1407):
+
+- **Tab** goes to the next cell and **Shift+Tab** to the one before, the cell's
+  text selected (with nothing in it, the caret between its pipes), going on
+  over the rows; **Tab past the last cell adds a row**, one undo step. With
+  several lines selected Tab still indents them, and outside a table it indents
+  as ever.
+- **Format table** (in the command palette, and in the live table's context
+  menu; it has no key as shipped, so give it one in Settings → Keyboard
+  shortcuts) pads every column to its widest cell so the pipes stand under one
+  another, in the source editor and in live mode alike, as one undo step with
+  the caret at its place in the text of its cell. The delimiter row is dashed
+  to match and keeps each column's alignment: `:--` left, `:-:` centred and
+  `--:` right, the cells' text aligned the same way. Width is measured in
+  grapheme clusters, a Chinese, Japanese or Korean character, a fullwidth form
+  or an emoji counting for two columns and an accent written as a combining
+  mark for none, so a table of such cells lines up in a monospaced face. A
+  row that is short is filled in and one that is long widens the table; the
+  outer pipes are written if the table had none. The cells' text, trimmed, is
+  never changed, and a table that is padded already is left and leaves no undo
+  step. Nothing happens with the caret outside a table.
+
+Tab needs a keyboard, and a phone's has none; on a phone Format table is in the
+command palette, and in the live table's context menu.
+
+### Go to heading, Go to line
+
+Two modes of the command palette move through a long note, and two commands
+step through its headings. All four are in the palette (**Editor**) and have a
+key that can be changed in Settings → Keyboard shortcuts.
+
+- **Go to heading…** (`Ctrl+Shift+G`) lists the note's headings, indented by
+  level, with the one the caret is under selected. Typing filters them, every
+  word typed having to be in the heading, the best match first; `Enter` goes
+  there, with the caret at the start of the heading's text and the heading at
+  the top of the view. A heading inside a folded section unfolds it. It reads the
+  outline the editor already holds, so it works on a note of any length, and it
+  works while the note is shown only as its preview too.
+- **Go to line…** (`Ctrl+G`) asks for a `line`, or a `line:column`, counted from
+  1: `120` goes to line 120, `120:8` to its eighth character. A number past the
+  note goes to its last line, one past the line's end to the line's end, and the
+  row under the field says where the number lands before `Enter` goes there. The
+  caret goes to the middle of the view.
+- **Next heading** (`Ctrl+PageDown`) and **Previous heading** (`Ctrl+PageUp`) go
+  to the first heading below the caret's line, or the last one above it, the same
+  way; nothing happens past the first or the last.
+
+On a Mac Go to line is `⌃G` — `⌘L` is Select line — and Go to heading `⌃⇧G`;
+the next and the previous heading are `⌃⌘↓` and `⌃⌘↑`. The keys do nothing
+while a text field outside the note has the keyboard; the palette runs the
+commands whatever has the focus. Go to line and the two steps work while the
+note is open in an editor, source or live; Go to heading also in the preview.
+
+### Folding
+
+A fold arrow stands in the gutter beside the first line of what can be folded;
+a click folds it to that line, and the arrow turns to say it is folded. What
+folds:
+
+- a **heading**, with the section under it up to the next heading of its level
+  or above (when it has two lines or more under it);
+- a **list item** with something under it: its sub-items and the lines that
+  continue it, up to the next item of its own level;
+- a **fenced code block** or a **math block**, folded to its opening line;
+- a **quote** or a **callout** of more than one line, folded to its first line;
+- a `columns` block, folded to its opener (see [Columns](#columns)).
+
+Folds nest: a folded item inside an unfolded section is still folded when the
+section is opened. Folding works in the editor, source and live alike, on a note
+of any length: where a range ends is read off the note's blocks, which the
+editor already holds, so folding a section of a 300 000-line note costs what its
+blocks do and no line of the note is read to find it.
+
+The arrows stand in the gutter, between the line numbers and the text. With the
+line numbers off (Settings → Editor) they stand alone in the margin to the left
+of the text, which does not move: an open arrow fainter, a folded one in full.
+The three commands below do not need the gutter at all.
+
+Three commands work on the folds: **Toggle fold**, **Fold all** and **Unfold
+all**, in the command palette (**Editor**) and changeable in Settings →
+Keyboard shortcuts. *Toggle fold* (`Ctrl+Shift+[`, `⌥⌘[` on a Mac) folds the
+range the caret's line opens, or unfolds it when it is folded; on a line that
+opens none it folds the innermost range around the caret — the code block or the
+callout it is in, the list item, the heading's section — and puts the caret on
+the line the fold leaves. *Fold all* folds every heading, item, code block and
+quote of the note (not what stands in a side-by-side column); *Unfold all* opens
+every fold. Those two have no key as shipped, as in VS Code, where they are
+chords; `[` needs a key of its own, so on a keyboard that types it with `AltGr`
+the key is to be changed in Settings.
+
+The caret, a find, Go to heading and the next and previous heading open a fold
+they land in, as a heading's has always been opened.
+
+**Folds are kept with the note on this device**, as the caret and the scroll
+are: closing the note and opening it again, or restarting the app, puts them
+back. Each is kept as its line and a hash of what the line says (its first 80
+characters), a few bytes a fold, so every fold of a note is kept, however many.
+A note changed outside the app — by sync, or another editor — gets each fold on
+the nearest line, within 60 lines of where it was, that still says the same,
+and one whose line is gone, or no longer opens anything, is let go; folds that
+all moved by the same number of lines are put back a line each.
+
 ### Move to tasks
 
 Turns the checkbox items under the cursor or the selection into tasks of the
@@ -1330,7 +1729,7 @@ pane at its top, however differently the two draw what is above it.
 The rendered note shows Markdown, math, diagrams, and fenced code
 coloured by the language its fence names.
 
-Extras: word count, heading outline, heading folding.
+Extras: word count, heading outline, [folding](#folding).
 
 The word count is of your words, not of the Markdown around them. The
 marks at the head of a line — a heading's `#`, a list's `-` or `1.` and

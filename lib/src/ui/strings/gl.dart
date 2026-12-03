@@ -691,6 +691,42 @@ final class GalicianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formato';
   @override
+  String get shortcutCursorSection => 'Cursor e selección';
+  @override
+  String get cursorWordLeft => 'Palabra á esquerda';
+  @override
+  String get cursorWordRight => 'Palabra á dereita';
+  @override
+  String get cursorRowStart => 'Inicio da fila';
+  @override
+  String get cursorRowEnd => 'Fin da fila';
+  @override
+  String get cursorLineStart => 'Inicio da liña';
+  @override
+  String get cursorLineEnd => 'Fin da liña';
+  @override
+  String get cursorNoteStart => 'Inicio da nota';
+  @override
+  String get cursorNoteEnd => 'Fin da nota';
+  @override
+  String get cursorParagraphUp => 'Parágrafo anterior';
+  @override
+  String get cursorParagraphDown => 'Parágrafo seguinte';
+  @override
+  String get cursorPageUp => 'Páxina arriba';
+  @override
+  String get cursorPageDown => 'Páxina abaixo';
+  @override
+  String get cursorDeleteWordBefore => 'Borrar a palabra anterior';
+  @override
+  String get cursorDeleteWordAfter => 'Borrar a palabra seguinte';
+  @override
+  String get cursorDeleteToLineStart => 'Borrar ata o inicio da liña';
+  @override
+  String get cursorDeleteToLineEnd => 'Borrar ata o fin da liña';
+  @override
+  String cursorSelect(String what) => 'Seleccionar: $what';
+  @override
   String get shortcutFind => 'Buscar';
   @override
   String get shortcutReplace => 'Buscar e substituír';
@@ -1056,6 +1092,16 @@ final class GalicianStrings extends Strings {
   String get editorReplaceHint => 'Substituír';
   @override
   String get editorFindCaseTooltip => 'Sensibilidade a maiúsculas/minúsculas';
+  @override
+  String get editorFindWholeWordTooltip => 'Palabra completa';
+  @override
+  String get editorFindRegexTooltip => 'Expresión regular';
+  @override
+  String get editorFindInSelectionTooltip => 'Na selección';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Conservar maiúsculas';
+  @override
+  String get editorFindInvalidPattern => 'Patrón non válido';
   @override
   String get editorFindPreviousTooltip => 'Coincidencia anterior';
   @override
@@ -1674,6 +1720,14 @@ final class GalicianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Amosa as propiedades da nota enriba. Pechado ata que o abras, '
       'e retírase ao desprazarte.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Converter o HTML ao pegar';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'O texto copiado dunha páxina web pégase como Markdown. O comando '
+      '«Pegar como Markdown» pega entón o texto sen formato.';
   @override
   String get frontmatterShowRaw => 'YAML en bruto';
   @override
@@ -2291,6 +2345,10 @@ final class GalicianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys tamén é $what nos campos de texto e no editor. Alí collerao a '
       'túa orde.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys tamén é $what nos campos de texto e no editor. Alí collerao esta '
+      'tecla do cursor.';
   @override
   String get openFileMissing => 'O ficheiro desta nota non está no disco';
   @override
@@ -3496,6 +3554,37 @@ final class GalicianStrings extends Strings {
   String get commandInsertDiagram => 'Inserir diagrama (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Ampliar a selección';
+
+  @override
+  String get commandShrinkSelection => 'Reducir a selección';
+
+  @override
+  String get commandGoToHeading => 'Ir ao título';
+
+  @override
+  String get commandGoToLine => 'Ir á liña';
+
+  @override
+  String get commandNextHeading => 'Título seguinte';
+
+  @override
+  String get commandPreviousHeading => 'Título anterior';
+
+  @override
+  String get commandToggleFold => 'Alternar pregado';
+
+  @override
+  String get commandFoldAll => 'Pregar todo';
+
+  @override
+  String get commandUnfoldAll => 'Despregar todo';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Liña $line de $lines. Escribe un número de liña ou liña:columna.';
+
+  @override
   String get commandInsertColumns => 'Inserir columnas';
 
   @override
@@ -3509,6 +3598,41 @@ final class GalicianStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Converter lista en mapa mental';
+  @override
+  String get commandMoveLineUp => 'Mover a liña cara arriba';
+  @override
+  String get commandMoveLineDown => 'Mover a liña cara abaixo';
+  @override
+  String get commandDuplicateLineUp => 'Duplicar a liña cara arriba';
+  @override
+  String get commandDuplicateLineDown => 'Duplicar a liña cara abaixo';
+  @override
+  String get commandDeleteLine => 'Eliminar a liña';
+  @override
+  String get commandInsertLineBelow => 'Inserir liña debaixo';
+  @override
+  String get commandInsertLineAbove => 'Inserir liña enriba';
+  @override
+  String get commandSelectLine => 'Seleccionar a liña';
+
+  @override
+  String get commandFormatTable => 'Dar formato á táboa';
+  @override
+  String get commandGoToMatchingBracket => 'Ir ao corchete correspondente';
+  @override
+  String get commandToggleComment => 'Alternar comentario';
+  @override
+  String get commandJoinLines => 'Unir liñas';
+  @override
+  String get commandUpperCase => 'Transformar en maiúsculas';
+  @override
+  String get commandLowerCase => 'Transformar en minúsculas';
+  @override
+  String get commandTitleCase => 'Transformar en formato de título';
+  @override
+  String get commandSortLinesAscending => 'Ordenar liñas de forma ascendente';
+  @override
+  String get commandSortLinesDescending => 'Ordenar liñas de forma descendente';
   @override
   String get toolMindMapSubtitle =>
       'Substitúe a lista no cursor por un mapa mental';
@@ -3905,6 +4029,9 @@ final class GalicianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Pegado como táboa';
+
+  @override
+  String get pastedAsLink => 'Pegado como ligazón';
 
   @override
   String get pasteAsText => 'Pegar como texto';
@@ -4564,6 +4691,8 @@ final class GalicianStrings extends Strings {
       'tarxetas.';
   @override
   String get commandNeedPlainNote => 'Require unha nota aberta sen tipo';
+  @override
+  String get commandNeedEditorOpen => 'Require unha nota aberta no editor';
   @override
   String get studyNothingToday => 'Hoxe non hai nada que estudar';
   @override

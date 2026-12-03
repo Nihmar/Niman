@@ -690,6 +690,42 @@ final class SerbianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Обликовање';
   @override
+  String get shortcutCursorSection => 'Курсор и избор';
+  @override
+  String get cursorWordLeft => 'Реч улево';
+  @override
+  String get cursorWordRight => 'Реч удесно';
+  @override
+  String get cursorRowStart => 'Почетак приказаног реда';
+  @override
+  String get cursorRowEnd => 'Крај приказаног реда';
+  @override
+  String get cursorLineStart => 'Почетак реда';
+  @override
+  String get cursorLineEnd => 'Крај реда';
+  @override
+  String get cursorNoteStart => 'Почетак белешке';
+  @override
+  String get cursorNoteEnd => 'Крај белешке';
+  @override
+  String get cursorParagraphUp => 'Претходни пасус';
+  @override
+  String get cursorParagraphDown => 'Следећи пасус';
+  @override
+  String get cursorPageUp => 'Страна горе';
+  @override
+  String get cursorPageDown => 'Страна доле';
+  @override
+  String get cursorDeleteWordBefore => 'Обриши реч испред';
+  @override
+  String get cursorDeleteWordAfter => 'Обриши реч иза';
+  @override
+  String get cursorDeleteToLineStart => 'Обриши до почетка реда';
+  @override
+  String get cursorDeleteToLineEnd => 'Обриши до краја реда';
+  @override
+  String cursorSelect(String what) => 'Изабери: $what';
+  @override
   String get shortcutFind => 'Претрага';
   @override
   String get shortcutReplace => 'Пронађи и замени';
@@ -1056,6 +1092,16 @@ final class SerbianStrings extends Strings {
   String get editorReplaceHint => 'Замени';
   @override
   String get editorFindCaseTooltip => 'Разликуј величину слова';
+  @override
+  String get editorFindWholeWordTooltip => 'Целе речи';
+  @override
+  String get editorFindRegexTooltip => 'Регуларни израз';
+  @override
+  String get editorFindInSelectionTooltip => 'У избору';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Сачувај величину слова';
+  @override
+  String get editorFindInvalidPattern => 'Неисправан образац';
   @override
   String get editorFindPreviousTooltip => 'Претходно поклапање';
   @override
@@ -1665,6 +1711,14 @@ final class SerbianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Приказује својства белешке изнад ње. Затворен док га не '
       'отворите, и склања се при померању.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Претвори HTML при налепљивању';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Текст копиран са веб-странице налепљује се као Markdown. Наредба '
+      '„Налепи као Markdown“ тада налепљује обичан текст.';
   @override
   String get frontmatterShowRaw => 'Сирови YAML';
   @override
@@ -2273,6 +2327,10 @@ final class SerbianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys је и „$what“ у текстуалним пољима и уређивачу. Тамо ће је '
       'преузети ваша команда.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys је и „$what“ у текстуалним пољима и уређивачу. Тамо ће је '
+      'преузети ова типка курсора.';
   @override
   String get openFileMissing => 'Датотека ове белешке није на диску';
   @override
@@ -3496,6 +3554,37 @@ final class SerbianStrings extends Strings {
   String get commandInsertDiagram => 'Убаци дијаграм (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Прошири избор';
+
+  @override
+  String get commandShrinkSelection => 'Сузи избор';
+
+  @override
+  String get commandGoToHeading => 'Иди на наслов';
+
+  @override
+  String get commandGoToLine => 'Иди на ред';
+
+  @override
+  String get commandNextHeading => 'Следећи наслов';
+
+  @override
+  String get commandPreviousHeading => 'Претходни наслов';
+
+  @override
+  String get commandToggleFold => 'Скупи или прошири';
+
+  @override
+  String get commandFoldAll => 'Скупи све';
+
+  @override
+  String get commandUnfoldAll => 'Прошири све';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Ред $line од $lines. Унесите број реда или ред:колона.';
+
+  @override
   String get commandInsertColumns => 'Убаци колоне';
 
   @override
@@ -3509,6 +3598,41 @@ final class SerbianStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Претвори листу у мапу ума';
+  @override
+  String get commandMoveLineUp => 'Помери ред горе';
+  @override
+  String get commandMoveLineDown => 'Помери ред доле';
+  @override
+  String get commandDuplicateLineUp => 'Дуплирај ред нагоре';
+  @override
+  String get commandDuplicateLineDown => 'Дуплирај ред надоле';
+  @override
+  String get commandDeleteLine => 'Обриши ред';
+  @override
+  String get commandInsertLineBelow => 'Уметни ред испод';
+  @override
+  String get commandInsertLineAbove => 'Уметни ред изнад';
+  @override
+  String get commandSelectLine => 'Изабери ред';
+
+  @override
+  String get commandFormatTable => 'Форматирај табелу';
+  @override
+  String get commandGoToMatchingBracket => 'Иди на одговарајућу заграду';
+  @override
+  String get commandToggleComment => 'Укључи/искључи коментар';
+  @override
+  String get commandJoinLines => 'Споји редове';
+  @override
+  String get commandUpperCase => 'Претвори у велика слова';
+  @override
+  String get commandLowerCase => 'Претвори у мала слова';
+  @override
+  String get commandTitleCase => 'Претвори у велика почетна слова';
+  @override
+  String get commandSortLinesAscending => 'Сортирај редове узлазно';
+  @override
+  String get commandSortLinesDescending => 'Сортирај редове силазно';
   @override
   String get toolMindMapSubtitle => 'Замењује листу на курзору мапом ума';
 
@@ -3894,6 +4018,9 @@ final class SerbianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Налепљено као табела';
+
+  @override
+  String get pastedAsLink => 'Налепљено као веза';
 
   @override
   String get pasteAsText => 'Налепи као текст';
@@ -4541,6 +4668,8 @@ final class SerbianStrings extends Strings {
       'картице.';
   @override
   String get commandNeedPlainNote => 'Захтева отворену белешку без врсте';
+  @override
+  String get commandNeedEditorOpen => 'Захтева белешку отворену у уређивачу';
   @override
   String get studyNothingToday => 'Данас нема ничега за учење';
   @override

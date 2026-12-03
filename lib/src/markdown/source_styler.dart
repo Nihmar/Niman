@@ -366,6 +366,48 @@ final class SourceStyler implements Reclaimable {
   List<OutlineEntry>? get headings =>
       _scanner.settled ? outlineOfBlocks(_scanner.index, buffer.lineAt) : null;
 
+  /// The first ATX heading of a level of [maxLevel] or above that starts at or
+  /// after [line] — where the section of a lower heading ends — or null when
+  /// there is none or the scan cannot say ([settled] is false, or the buffer
+  /// moved on): the caller reads the blocks on then.
+  ///
+  /// Read off the chunks' kind column: the blocks between cost no object and
+  /// the lines none at all (#1396).
+  ({Block? block})? headingFrom(int line, int maxLevel) {
+    if (revision != buffer.revision || !_scanner.settled) return null;
+    return (
+      block: _scanner.firstFrom(
+        line,
+        BlockKind.heading,
+        (block) => block.isAtxHeading && block.headingLevel <= maxLevel,
+      ),
+    );
+  }
+
+  /// The last ATX heading that starts at or before [line] and is of a level
+  /// below [belowLevel], or null: the section a line is in, and its parents
+  /// (#1396). The line's own block is asked for first, so the scan is read up
+  /// to it.
+  Block? headingBefore(int line, int belowLevel) {
+    if (line < 0) return null;
+    _scanner.blockAt(line);
+    return _scanner.lastUpTo(
+      line,
+      BlockKind.heading,
+      (block) => block.isAtxHeading && block.headingLevel < belowLevel,
+    );
+  }
+
+  /// The stretches of lines whose blocks the scan replaced since [reader]
+  /// last asked, as `[start, end)` — or null when that is not known: the first
+  /// ask, a scan still owed, or an edit all over the note (#1396).
+  ///
+  /// What a reader that keeps a range per block — the folds — must look at
+  /// again after an edit, beyond the lines the edit wrote: a fence opened
+  /// above changes every block below it.
+  List<(int, int)>? changedLines(Object reader) =>
+      _scanner.changedLines(reader);
+
   /// Whether every line's block is current. An edit that changes the rest of
   /// the note — a `$$` opened, a fence — scans a budget of lines past itself
   /// and leaves the rest to [advance] (`BlockScanner.edited`).
@@ -489,6 +531,16 @@ final class SourceStyler implements Reclaimable {
       if (start >= link.start && start <= link.end) return link.href;
     }
     return null;
+  }
+
+  /// The delimited constructs on line [line] that lie within it — emphasis,
+  /// a link, a code span — in the line's columns, innermost last.
+  List<LineSpan> spansOf(int line) {
+    final block = _scanner.blockAt(line);
+    if (block == null) return const <LineSpan>[];
+    final parsed = _parsedOf(block);
+    if (parsed == null) return const <LineSpan>[];
+    return parsed.inlines.spansOn(line - block.startLine);
   }
 
   /// Line [line]'s tokens, disjoint and sorted.

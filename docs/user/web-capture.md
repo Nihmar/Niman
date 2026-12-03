@@ -158,6 +158,21 @@ is kept in the shape Niman writes it in:
   text.
 - **Phone**: **Paste as Markdown** in the editor's menu, under Paste.
 
+### Convert HTML on paste
+
+**Settings → Editor → Convert HTML on paste** (off by default, kept on
+this device) makes every plain paste do this: when the clipboard carries
+HTML that says more than its text does — a page's headings, emphasis,
+links, lists — `Ctrl/⌘+V` pastes it as Markdown, in one undo step, and a
+snackbar offers **Undo**, which puts the plain text there instead. HTML
+that comes to the same text (what most code editors copy) is pasted as the
+text it is, and so are spreadsheet cells, which are a table
+([editing](editing.md#copy-and-paste)). With the setting on, `Ctrl/⌘+Shift+V`
+and **Paste as Markdown** turn round: they paste the plain text. It reads
+the clipboard's HTML as Paste as Markdown does, so it works on every
+platform that does, and goes with the library's web capture: with
+[web capture](features.md) off, a paste is plain.
+
 It goes where the cursor is, in place of the selection, as a paste does.
 When the browser said which page it was copied from, the paste ends in a
 line linking to it — the page's title when the copy carries one, its

@@ -694,6 +694,42 @@ final class BulgarianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Форматиране';
   @override
+  String get shortcutCursorSection => 'Курсор и избор';
+  @override
+  String get cursorWordLeft => 'Дума наляво';
+  @override
+  String get cursorWordRight => 'Дума надясно';
+  @override
+  String get cursorRowStart => 'Начало на показания ред';
+  @override
+  String get cursorRowEnd => 'Край на показания ред';
+  @override
+  String get cursorLineStart => 'Начало на реда';
+  @override
+  String get cursorLineEnd => 'Край на реда';
+  @override
+  String get cursorNoteStart => 'Начало на бележката';
+  @override
+  String get cursorNoteEnd => 'Край на бележката';
+  @override
+  String get cursorParagraphUp => 'Предишен параграф';
+  @override
+  String get cursorParagraphDown => 'Следващ параграф';
+  @override
+  String get cursorPageUp => 'Страница нагоре';
+  @override
+  String get cursorPageDown => 'Страница надолу';
+  @override
+  String get cursorDeleteWordBefore => 'Изтриване на думата преди';
+  @override
+  String get cursorDeleteWordAfter => 'Изтриване на думата след';
+  @override
+  String get cursorDeleteToLineStart => 'Изтриване до началото на реда';
+  @override
+  String get cursorDeleteToLineEnd => 'Изтриване до края на реда';
+  @override
+  String cursorSelect(String what) => 'Избери: $what';
+  @override
   String get shortcutFind => 'Търси';
   @override
   String get shortcutReplace => 'Намери и замени';
@@ -1058,6 +1094,16 @@ final class BulgarianStrings extends Strings {
   String get editorReplaceHint => 'Замени';
   @override
   String get editorFindCaseTooltip => 'Различава главни и малки букви';
+  @override
+  String get editorFindWholeWordTooltip => 'Цели думи';
+  @override
+  String get editorFindRegexTooltip => 'Регулярен израз';
+  @override
+  String get editorFindInSelectionTooltip => 'В избраното';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Запазване на регистъра';
+  @override
+  String get editorFindInvalidPattern => 'Невалиден шаблон';
   @override
   String get editorFindPreviousTooltip => 'Предишен резултат';
   @override
@@ -1675,6 +1721,15 @@ final class BulgarianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Показва свойствата на бележката над нея. Затворен, докато не '
       'го отворите, и се отдръпва при превъртане.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Преобразуване на HTML при поставяне';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Текст, копиран от уеб страница, се поставя като Markdown. '
+      'Командата „Поставяне като Markdown“ тогава поставя обикновен '
+      'текст.';
   @override
   String get frontmatterShowRaw => 'Суров YAML';
   @override
@@ -2295,6 +2350,10 @@ final class BulgarianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys е и „$what“ в текстовите полета и редактора. Там ще я поеме '
       'вашата команда.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys е и „$what“ в текстовите полета и редактора. Там ще я поеме този '
+      'клавиш за курсора.';
   @override
   String get openFileMissing => 'Файлът на тази бележка не е на диска';
   @override
@@ -3490,6 +3549,37 @@ final class BulgarianStrings extends Strings {
   String get commandInsertDiagram => 'Вмъкни диаграма (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Разшири избора';
+
+  @override
+  String get commandShrinkSelection => 'Стесни избора';
+
+  @override
+  String get commandGoToHeading => 'Към заглавие';
+
+  @override
+  String get commandGoToLine => 'Към ред';
+
+  @override
+  String get commandNextHeading => 'Следващо заглавие';
+
+  @override
+  String get commandPreviousHeading => 'Предишно заглавие';
+
+  @override
+  String get commandToggleFold => 'Свиване или разгъване';
+
+  @override
+  String get commandFoldAll => 'Свий всичко';
+
+  @override
+  String get commandUnfoldAll => 'Разгъни всичко';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Ред $line от $lines. Въведете номер на ред или ред:колона.';
+
+  @override
   String get commandInsertColumns => 'Вмъкни колони';
 
   @override
@@ -3504,6 +3594,42 @@ final class BulgarianStrings extends Strings {
   @override
   String get commandConvertListToMindMap =>
       'Превърни списъка в интелектуална карта';
+  @override
+  String get commandMoveLineUp => 'Премести реда нагоре';
+  @override
+  String get commandMoveLineDown => 'Премести реда надолу';
+  @override
+  String get commandDuplicateLineUp => 'Дублирай реда нагоре';
+  @override
+  String get commandDuplicateLineDown => 'Дублирай реда надолу';
+  @override
+  String get commandDeleteLine => 'Изтрий реда';
+  @override
+  String get commandInsertLineBelow => 'Вмъкни ред отдолу';
+  @override
+  String get commandInsertLineAbove => 'Вмъкни ред отгоре';
+  @override
+  String get commandSelectLine => 'Избери реда';
+
+  @override
+  String get commandFormatTable => 'Форматиране на таблицата';
+  @override
+  String get commandGoToMatchingBracket => 'Към съответната скоба';
+  @override
+  String get commandToggleComment => 'Превключване на коментар';
+  @override
+  String get commandJoinLines => 'Обединяване на редове';
+  @override
+  String get commandUpperCase => 'Преобразуване в главни букви';
+  @override
+  String get commandLowerCase => 'Преобразуване в малки букви';
+  @override
+  String get commandTitleCase => 'Преобразуване в заглавни начални букви';
+  @override
+  String get commandSortLinesAscending =>
+      'Сортиране на редове във възходящ ред';
+  @override
+  String get commandSortLinesDescending => 'Сортиране на редове в низходящ ред';
   @override
   String get toolMindMapSubtitle =>
       'Заменя списъка при курсора с интелектуална карта';
@@ -3896,6 +4022,9 @@ final class BulgarianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Поставено като таблица';
+
+  @override
+  String get pastedAsLink => 'Поставено като връзка';
 
   @override
   String get pasteAsText => 'Постави като текст';
@@ -4555,6 +4684,8 @@ final class BulgarianStrings extends Strings {
       'карти.';
   @override
   String get commandNeedPlainNote => 'Изисква отворена бележка без тип';
+  @override
+  String get commandNeedEditorOpen => 'Изисква бележка, отворена в редактора';
   @override
   String get studyNothingToday => 'Днес няма нищо за учене';
   @override

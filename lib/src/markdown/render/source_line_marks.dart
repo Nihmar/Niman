@@ -3,15 +3,16 @@ import 'package:flutter/services.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/links/dead_links.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
-import 'package:niman/src/markdown/edit/source_find.dart';
+import 'package:niman/src/markdown/edit/source_matches.dart';
 import 'package:niman/src/markdown/render/dead_link_ranges.dart';
+import 'package:niman/src/markdown/render/source_brackets.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 
 /// What the source view marks on a line beyond its colours, as offsets
 /// local to the line: the selection and the IME's composing range, the
-/// words the spelling flags, the links that name nothing, and the find
-/// bar's matches.
+/// words the spelling flags, the links that name nothing, the find
+/// bar's matches, and the caret's bracket with its pair.
 ///
 /// Read as each line is built, off the view's own state through the narrow
 /// callbacks it is handed.
@@ -26,6 +27,7 @@ final class SourceLineMarks {
     required this._deadLinks,
     required this._linkHrefAt,
     required this._findMatches,
+    required this._brackets,
   });
 
   /// The note the view draws.
@@ -51,6 +53,9 @@ final class SourceLineMarks {
 
   /// The find bar's matches, or null.
   final SourceMatches? Function() _findMatches;
+
+  /// The caret's bracket and its pair.
+  final SourceBrackets Function() _brackets;
 
   /// The part of the selection that falls inside line [index], as offsets
   /// local to that line, or null when none of it does.
@@ -116,6 +121,24 @@ final class SourceLineMarks {
     final buffer = _buffer();
     final start = buffer.offsetOfLine(index);
     return matches.within(start, start + buffer.lineLengthAt(index)).toList();
+  }
+
+  /// The range the find bar holds the search to — find in selection, #1394 —
+  /// on line [index], as offsets local to it, or null.
+  (int, int)? scopeIn(int index) {
+    final matches = _findMatches();
+    if (matches == null) return null;
+    final buffer = _buffer();
+    final start = buffer.offsetOfLine(index);
+    return matches.scopeWithin(start, start + buffer.lineLengthAt(index));
+  }
+
+  /// The caret's bracket and its pair on line [index] (#1405), as offsets
+  /// local to it, each with whether it has its pair.
+  List<(int, bool)> bracketsIn(int index) {
+    final buffer = _buffer();
+    final start = buffer.offsetOfLine(index);
+    return _brackets().within(start, start + buffer.lineLengthAt(index));
   }
 
   /// `[from, to)` of the note, as offsets local to line [index], or null.

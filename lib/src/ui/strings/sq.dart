@@ -688,6 +688,42 @@ final class AlbanianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatimi';
   @override
+  String get shortcutCursorSection => 'Kursori dhe përzgjedhja';
+  @override
+  String get cursorWordLeft => 'Fjala majtas';
+  @override
+  String get cursorWordRight => 'Fjala djathtas';
+  @override
+  String get cursorRowStart => 'Fillimi i rreshtit të shfaqur';
+  @override
+  String get cursorRowEnd => 'Fundi i rreshtit të shfaqur';
+  @override
+  String get cursorLineStart => 'Fillimi i rreshtit';
+  @override
+  String get cursorLineEnd => 'Fundi i rreshtit';
+  @override
+  String get cursorNoteStart => 'Fillimi i shënimit';
+  @override
+  String get cursorNoteEnd => 'Fundi i shënimit';
+  @override
+  String get cursorParagraphUp => 'Paragrafi i mëparshëm';
+  @override
+  String get cursorParagraphDown => 'Paragrafi tjetër';
+  @override
+  String get cursorPageUp => 'Faqja lart';
+  @override
+  String get cursorPageDown => 'Faqja poshtë';
+  @override
+  String get cursorDeleteWordBefore => 'Fshi fjalën para';
+  @override
+  String get cursorDeleteWordAfter => 'Fshi fjalën pas';
+  @override
+  String get cursorDeleteToLineStart => 'Fshi deri në fillim të rreshtit';
+  @override
+  String get cursorDeleteToLineEnd => 'Fshi deri në fund të rreshtit';
+  @override
+  String cursorSelect(String what) => 'Përzgjidh: $what';
+  @override
   String get shortcutFind => 'Kërko';
   @override
   String get shortcutReplace => 'Gjej dhe zëvendëso';
@@ -1054,6 +1090,16 @@ final class AlbanianStrings extends Strings {
   String get editorReplaceHint => 'Zëvendëso';
   @override
   String get editorFindCaseTooltip => 'Përputhje e shkrimit';
+  @override
+  String get editorFindWholeWordTooltip => 'Fjalë të plota';
+  @override
+  String get editorFindRegexTooltip => 'Shprehje e rregullt';
+  @override
+  String get editorFindInSelectionTooltip => 'Në përzgjedhje';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Ruaj shkronjat e mëdha/të vogla';
+  @override
+  String get editorFindInvalidPattern => 'Model i pavlefshëm';
   @override
   String get editorFindPreviousTooltip => 'Përputhja e mëparshme';
   @override
@@ -1676,6 +1722,14 @@ final class AlbanianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Shfaq vetitë e shënimit sipër tij. I mbyllur derisa ta '
       'hapësh, dhe tërhiqet kur lëviz.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Konverto HTML gjatë ngjitjes';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Teksti i kopjuar nga një faqe uebi ngjitet si Markdown. Komanda '
+      '«Ngjit si Markdown» atëherë ngjit tekstin e thjeshtë.';
   @override
   String get frontmatterShowRaw => 'YAML i papërpunuar';
   @override
@@ -2293,6 +2347,10 @@ final class AlbanianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys është edhe $what në fushat e tekstit dhe në redaktor. Atje do '
       'ta marrë komanda jote.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys është edhe $what në fushat e tekstit dhe në redaktor. Atje do ta '
+      'marrë ky tast i kursorit.';
   @override
   String get openFileMissing => 'Skedari i këtij shënimi nuk ndodhet në disk';
   @override
@@ -3501,6 +3559,38 @@ final class AlbanianStrings extends Strings {
   String get commandInsertDiagram => 'Fut diagramë (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Zgjero përzgjedhjen';
+
+  @override
+  String get commandShrinkSelection => 'Ngushto përzgjedhjen';
+
+  @override
+  String get commandGoToHeading => 'Shko te titulli';
+
+  @override
+  String get commandGoToLine => 'Shko te rreshti';
+
+  @override
+  String get commandNextHeading => 'Titulli tjetër';
+
+  @override
+  String get commandPreviousHeading => 'Titulli i mëparshëm';
+
+  @override
+  String get commandToggleFold => 'Palos ose hap';
+
+  @override
+  String get commandFoldAll => 'Palos të gjitha';
+
+  @override
+  String get commandUnfoldAll => 'Hap të gjitha';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Rreshti $line nga $lines. '
+      'Shkruani një numër rreshti ose rreshti:kolona.';
+
+  @override
   String get commandInsertColumns => 'Fut kolona';
 
   @override
@@ -3514,6 +3604,41 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Shndërro listën në hartë mendore';
+  @override
+  String get commandMoveLineUp => 'Zhvendos rreshtin lart';
+  @override
+  String get commandMoveLineDown => 'Zhvendos rreshtin poshtë';
+  @override
+  String get commandDuplicateLineUp => 'Dyfisho rreshtin lart';
+  @override
+  String get commandDuplicateLineDown => 'Dyfisho rreshtin poshtë';
+  @override
+  String get commandDeleteLine => 'Fshi rreshtin';
+  @override
+  String get commandInsertLineBelow => 'Fut një rresht poshtë';
+  @override
+  String get commandInsertLineAbove => 'Fut një rresht sipër';
+  @override
+  String get commandSelectLine => 'Zgjidh rreshtin';
+
+  @override
+  String get commandFormatTable => 'Formato tabelën';
+  @override
+  String get commandGoToMatchingBracket => 'Shko te kllapa përkatëse';
+  @override
+  String get commandToggleComment => 'Ndërro komentin';
+  @override
+  String get commandJoinLines => 'Bashko rreshtat';
+  @override
+  String get commandUpperCase => 'Shndërro në shkronja të mëdha';
+  @override
+  String get commandLowerCase => 'Shndërro në shkronja të vogla';
+  @override
+  String get commandTitleCase => 'Shndërro në shkronja titulli';
+  @override
+  String get commandSortLinesAscending => 'Rendit rreshtat në rritje';
+  @override
+  String get commandSortLinesDescending => 'Rendit rreshtat në zbritje';
   @override
   String get toolMindMapSubtitle =>
       'Zëvendëson listën te kursori me një hartë mendore';
@@ -3907,6 +4032,9 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'U ngjit si tabelë';
+
+  @override
+  String get pastedAsLink => 'U ngjit si lidhje';
 
   @override
   String get pasteAsText => 'Ngjite si tekst';
@@ -4561,6 +4689,8 @@ final class AlbanianStrings extends Strings {
       'Ky shënim nuk ka tabelë, rresht :: ose theksim nga të krijohen kartela.';
   @override
   String get commandNeedPlainNote => 'Kërkon një shënim të hapur pa lloj';
+  @override
+  String get commandNeedEditorOpen => 'Kërkon një shënim të hapur në redaktues';
   @override
   String get studyNothingToday => 'Asgjë për të studiuar sot';
   @override

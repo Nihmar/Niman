@@ -694,6 +694,42 @@ final class GermanStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatierung';
   @override
+  String get shortcutCursorSection => 'Cursor und Auswahl';
+  @override
+  String get cursorWordLeft => 'Wort links';
+  @override
+  String get cursorWordRight => 'Wort rechts';
+  @override
+  String get cursorRowStart => 'Anfang der Zeile (Anzeige)';
+  @override
+  String get cursorRowEnd => 'Ende der Zeile (Anzeige)';
+  @override
+  String get cursorLineStart => 'Anfang der Zeile';
+  @override
+  String get cursorLineEnd => 'Ende der Zeile';
+  @override
+  String get cursorNoteStart => 'Anfang der Notiz';
+  @override
+  String get cursorNoteEnd => 'Ende der Notiz';
+  @override
+  String get cursorParagraphUp => 'Vorheriger Absatz';
+  @override
+  String get cursorParagraphDown => 'Nächster Absatz';
+  @override
+  String get cursorPageUp => 'Seite hoch';
+  @override
+  String get cursorPageDown => 'Seite runter';
+  @override
+  String get cursorDeleteWordBefore => 'Wort davor löschen';
+  @override
+  String get cursorDeleteWordAfter => 'Wort danach löschen';
+  @override
+  String get cursorDeleteToLineStart => 'Bis Zeilenanfang löschen';
+  @override
+  String get cursorDeleteToLineEnd => 'Bis Zeilenende löschen';
+  @override
+  String cursorSelect(String what) => 'Auswählen: $what';
+  @override
   String get shortcutFind => 'Suchen';
   @override
   String get shortcutReplace => 'Suchen und ersetzen';
@@ -1064,6 +1100,16 @@ final class GermanStrings extends Strings {
   String get editorReplaceHint => 'Ersetzen';
   @override
   String get editorFindCaseTooltip => 'Groß-/Kleinschreibung beachten';
+  @override
+  String get editorFindWholeWordTooltip => 'Ganzes Wort';
+  @override
+  String get editorFindRegexTooltip => 'Regulärer Ausdruck';
+  @override
+  String get editorFindInSelectionTooltip => 'In Auswahl';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Schreibung beibehalten';
+  @override
+  String get editorFindInvalidPattern => 'Ungültiges Muster';
   @override
   String get editorFindPreviousTooltip => 'Vorheriger Treffer';
   @override
@@ -1691,6 +1737,15 @@ final class GermanStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Zeigt die Eigenschaften der Notiz darüber. Geschlossen, bis '
       'du sie öffnest, und tritt beim Scrollen beiseite.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'HTML beim Einfügen umwandeln';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Von einer Webseite kopierter Text wird als Markdown eingefügt. Der'
+      ' '
+      'Befehl „Als Markdown einfügen“ fügt dann den reinen Text ein.';
   @override
   String get frontmatterShowRaw => 'Rohes YAML';
   @override
@@ -2319,6 +2374,10 @@ final class GermanStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys ist in Textfeldern und im Editor auch $what. Dort übernimmt Ihr '
       'Befehl sie.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys ist in Textfeldern und im Editor auch $what. Dort übernimmt diese '
+      'Cursor-Taste sie.';
   @override
   String get openFileMissing =>
       'Die Datei dieser Notiz liegt nicht auf dem Datenträger';
@@ -3557,6 +3616,37 @@ final class GermanStrings extends Strings {
   String get commandInsertDiagram => 'Diagramm einfügen (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Auswahl erweitern';
+
+  @override
+  String get commandShrinkSelection => 'Auswahl verkleinern';
+
+  @override
+  String get commandGoToHeading => 'Gehe zu Überschrift';
+
+  @override
+  String get commandGoToLine => 'Gehe zu Zeile';
+
+  @override
+  String get commandNextHeading => 'Nächste Überschrift';
+
+  @override
+  String get commandPreviousHeading => 'Vorherige Überschrift';
+
+  @override
+  String get commandToggleFold => 'Auf-/Zuklappen';
+
+  @override
+  String get commandFoldAll => 'Alle zuklappen';
+
+  @override
+  String get commandUnfoldAll => 'Alle aufklappen';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Zeile $line von $lines. Gib eine Zeilennummer ein oder Zeile:Spalte.';
+
+  @override
   String get commandInsertColumns => 'Spalten einfügen';
 
   @override
@@ -3570,6 +3660,41 @@ final class GermanStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Liste in Mindmap umwandeln';
+  @override
+  String get commandMoveLineUp => 'Zeile nach oben verschieben';
+  @override
+  String get commandMoveLineDown => 'Zeile nach unten verschieben';
+  @override
+  String get commandDuplicateLineUp => 'Zeile nach oben duplizieren';
+  @override
+  String get commandDuplicateLineDown => 'Zeile nach unten duplizieren';
+  @override
+  String get commandDeleteLine => 'Zeile löschen';
+  @override
+  String get commandInsertLineBelow => 'Zeile darunter einfügen';
+  @override
+  String get commandInsertLineAbove => 'Zeile darüber einfügen';
+  @override
+  String get commandSelectLine => 'Zeile auswählen';
+
+  @override
+  String get commandFormatTable => 'Tabelle formatieren';
+  @override
+  String get commandGoToMatchingBracket => 'Zur passenden Klammer springen';
+  @override
+  String get commandToggleComment => 'Kommentar umschalten';
+  @override
+  String get commandJoinLines => 'Zeilen verbinden';
+  @override
+  String get commandUpperCase => 'In Großbuchstaben umwandeln';
+  @override
+  String get commandLowerCase => 'In Kleinbuchstaben umwandeln';
+  @override
+  String get commandTitleCase => 'In Titelschreibweise umwandeln';
+  @override
+  String get commandSortLinesAscending => 'Zeilen aufsteigend sortieren';
+  @override
+  String get commandSortLinesDescending => 'Zeilen absteigend sortieren';
   @override
   String get toolMindMapSubtitle =>
       'Ersetzt die Liste am Cursor durch eine Mindmap';
@@ -3968,6 +4093,9 @@ final class GermanStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Als Tabelle eingefügt';
+
+  @override
+  String get pastedAsLink => 'Als Link eingefügt';
 
   @override
   String get pasteAsText => 'Als Text einfügen';
@@ -4627,6 +4755,9 @@ final class GermanStrings extends Strings {
       'aus der Karten werden könnten.';
   @override
   String get commandNeedPlainNote => 'Benötigt eine geöffnete Notiz ohne Typ';
+  @override
+  String get commandNeedEditorOpen =>
+      'Erfordert eine im Editor geöffnete Notiz';
   @override
   String get studyNothingToday => 'Heute nichts zu lernen';
   @override

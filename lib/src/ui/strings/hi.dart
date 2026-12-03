@@ -678,6 +678,42 @@ final class HindiStrings extends Strings {
   @override
   String get shortcutFormatSection => 'फ़ॉर्मैटिंग';
   @override
+  String get shortcutCursorSection => 'कर्सर और चयन';
+  @override
+  String get cursorWordLeft => 'शब्द बाएँ';
+  @override
+  String get cursorWordRight => 'शब्द दाएँ';
+  @override
+  String get cursorRowStart => 'दिखाई गई पंक्ति की शुरुआत';
+  @override
+  String get cursorRowEnd => 'दिखाई गई पंक्ति का अंत';
+  @override
+  String get cursorLineStart => 'पंक्ति की शुरुआत';
+  @override
+  String get cursorLineEnd => 'पंक्ति का अंत';
+  @override
+  String get cursorNoteStart => 'नोट की शुरुआत';
+  @override
+  String get cursorNoteEnd => 'नोट का अंत';
+  @override
+  String get cursorParagraphUp => 'पिछला अनुच्छेद';
+  @override
+  String get cursorParagraphDown => 'अगला अनुच्छेद';
+  @override
+  String get cursorPageUp => 'पेज ऊपर';
+  @override
+  String get cursorPageDown => 'पेज नीचे';
+  @override
+  String get cursorDeleteWordBefore => 'पिछला शब्द हटाएँ';
+  @override
+  String get cursorDeleteWordAfter => 'अगला शब्द हटाएँ';
+  @override
+  String get cursorDeleteToLineStart => 'पंक्ति की शुरुआत तक हटाएँ';
+  @override
+  String get cursorDeleteToLineEnd => 'पंक्ति के अंत तक हटाएँ';
+  @override
+  String cursorSelect(String what) => 'चुनें: $what';
+  @override
   String get shortcutFind => 'ढूँढें';
   @override
   String get shortcutReplace => 'ढूँढें और बदलें';
@@ -1042,6 +1078,16 @@ final class HindiStrings extends Strings {
   String get editorReplaceHint => 'बदलें';
   @override
   String get editorFindCaseTooltip => 'केस-सांवेदनशील';
+  @override
+  String get editorFindWholeWordTooltip => 'पूरा शब्द';
+  @override
+  String get editorFindRegexTooltip => 'रेगुलर एक्सप्रेशन';
+  @override
+  String get editorFindInSelectionTooltip => 'चयन में';
+  @override
+  String get editorFindPreserveCaseTooltip => 'केस बनाए रखें';
+  @override
+  String get editorFindInvalidPattern => 'अमान्य पैटर्न';
   @override
   String get editorFindPreviousTooltip => 'पिछला मेल';
   @override
@@ -1638,6 +1684,14 @@ final class HindiStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'नोट के गुण उसके ऊपर दिखाता है। जब तक आप इसे न खोलें बंद रहता '
       'है, और स्क्रॉल करने पर हट जाता है।';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'चिपकाते समय HTML बदलें';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'वेब पेज से कॉपी किया गया पाठ Markdown के रूप में चिपकाया जाता है। '
+      'तब «Markdown के रूप में चिपकाएँ» आदेश सादा पाठ चिपकाता है।';
   @override
   String get frontmatterShowRaw => 'कच्चा YAML';
   @override
@@ -2246,6 +2300,10 @@ final class HindiStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys टेक्स्ट फ़ील्ड और एडिटर में $what भी है। वहाँ आपका कमांड इसे ले '
       'लेगा।';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys टेक्स्ट फ़ील्ड और एडिटर में $what भी है। वहाँ कर्सर की यह कुंजी '
+      'इसे ले लेगी।';
   @override
   String get openFileMissing => 'इस नोट की फ़ाइल डिस्क पर नहीं है';
   @override
@@ -3426,6 +3484,37 @@ final class HindiStrings extends Strings {
   String get commandInsertDiagram => 'आरेख डालें (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'चयन विस्तृत करें';
+
+  @override
+  String get commandShrinkSelection => 'चयन संकुचित करें';
+
+  @override
+  String get commandGoToHeading => 'हेडिंग पर जाएँ';
+
+  @override
+  String get commandGoToLine => 'पंक्ति पर जाएँ';
+
+  @override
+  String get commandNextHeading => 'अगली हेडिंग';
+
+  @override
+  String get commandPreviousHeading => 'पिछली हेडिंग';
+
+  @override
+  String get commandToggleFold => 'फ़ोल्ड टॉगल करें';
+
+  @override
+  String get commandFoldAll => 'सभी फ़ोल्ड करें';
+
+  @override
+  String get commandUnfoldAll => 'सभी अनफ़ोल्ड करें';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'पंक्ति $line / $lines. पंक्ति संख्या लिखें, या पंक्ति:स्तंभ।';
+
+  @override
   String get commandInsertColumns => 'स्तंभ डालें';
 
   @override
@@ -3439,6 +3528,41 @@ final class HindiStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'सूची को माइंड मैप में बदलें';
+  @override
+  String get commandMoveLineUp => 'पंक्ति ऊपर ले जाएँ';
+  @override
+  String get commandMoveLineDown => 'पंक्ति नीचे ले जाएँ';
+  @override
+  String get commandDuplicateLineUp => 'पंक्ति ऊपर दोहराएँ';
+  @override
+  String get commandDuplicateLineDown => 'पंक्ति नीचे दोहराएँ';
+  @override
+  String get commandDeleteLine => 'पंक्ति हटाएँ';
+  @override
+  String get commandInsertLineBelow => 'नीचे पंक्ति जोड़ें';
+  @override
+  String get commandInsertLineAbove => 'ऊपर पंक्ति जोड़ें';
+  @override
+  String get commandSelectLine => 'पंक्ति चुनें';
+
+  @override
+  String get commandFormatTable => 'तालिका को प्रारूपित करें';
+  @override
+  String get commandGoToMatchingBracket => 'मिलते ब्रैकेट पर जाएँ';
+  @override
+  String get commandToggleComment => 'टिप्पणी टॉगल करें';
+  @override
+  String get commandJoinLines => 'पंक्तियाँ जोड़ें';
+  @override
+  String get commandUpperCase => 'अपरकेस में बदलें';
+  @override
+  String get commandLowerCase => 'लोअरकेस में बदलें';
+  @override
+  String get commandTitleCase => 'टाइटल केस में बदलें';
+  @override
+  String get commandSortLinesAscending => 'पंक्तियों को आरोही क्रम में लगाएँ';
+  @override
+  String get commandSortLinesDescending => 'पंक्तियों को अवरोही क्रम में लगाएँ';
   @override
   String get toolMindMapSubtitle => 'कर्सर पर सूची को माइंड मैप से बदलता है';
 
@@ -3828,6 +3952,9 @@ final class HindiStrings extends Strings {
 
   @override
   String get pastedAsTable => 'तालिका के रूप में चिपकाया गया';
+
+  @override
+  String get pastedAsLink => 'लिंक के रूप में चिपकाया गया';
 
   @override
   String get pasteAsText => 'पाठ के रूप में चिपकाएँ';
@@ -4475,6 +4602,8 @@ final class HindiStrings extends Strings {
       'इस नोट में कार्ड बनाने के लिए कोई तालिका, :: पंक्ति या हाइलाइट नहीं है।';
   @override
   String get commandNeedPlainNote => 'बिना प्रकार का एक खुला नोट चाहिए';
+  @override
+  String get commandNeedEditorOpen => 'संपादक में खुला नोट आवश्यक है';
   @override
   String get studyNothingToday => 'आज पढ़ने के लिए कुछ नहीं';
   @override

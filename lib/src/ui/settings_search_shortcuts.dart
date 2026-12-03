@@ -1,5 +1,7 @@
 import 'package:niman/src/editor/toolbar_item.dart';
+import 'package:niman/src/markdown/edit/cursor_keys.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/cursor_key_labels.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/keyboard_shortcuts.dart';
 import 'package:niman/src/ui/settings_areas.dart';
@@ -71,5 +73,23 @@ List<SettingsSearchEntry> shortcutSearchEntries(
               editorShortcutRowKey(item),
             ),
           ),
+    // The cursor's keys (#1404), the same way.
+    if (keyboardAttached)
+      for (final key in CursorKey.values)
+        SettingsSearchEntry(
+          title: cursorKeyLabel(key),
+          area: AppStrings.keyboardShortcutsTitle,
+          rowKey: cursorShortcutRowKey(key),
+          areaId: SettingsAreaId.shortcuts,
+          value: () async =>
+              switch (AppKeyMap.current.value.cursorBindingOf(key)) {
+                final keys? => describeActivator(keys),
+                null => AppStrings.shortcutNone,
+              },
+          open: () => scope.openArea(
+            SettingsAreaId.shortcuts,
+            cursorShortcutRowKey(key),
+          ),
+        ),
   ];
 }

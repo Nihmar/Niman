@@ -17,7 +17,9 @@ typedef MenuCommand = MarkdownEdit Function(String text, TextSelection sel);
 /// command, its `context` lines either side given to it; the image and
 /// the footnote go through their own callbacks. [onPasteMarkdown], when
 /// there is one, opens the menu: Paste as Markdown (#531), which a phone
-/// shows right after the clipboard's Paste. [onMoveToTasks], when there is
+/// shows right after the clipboard's Paste — as Paste as text with
+/// [pastesPlain], the library converting HTML on every paste (#1397).
+/// [onMoveToTasks], when there is
 /// one, offers Move to tasks (#1152) first, on the checkbox items [moves]
 /// finds under the selection: greyed with its reason where they all have
 /// sub-items, and left out where there are none. [lookUp], when there is
@@ -30,6 +32,7 @@ ContextMenuPart editorMenu({
   required VoidCallback onImage,
   required VoidCallback onFootnote,
   VoidCallback? onPasteMarkdown,
+  bool pastesPlain = false,
   VoidCallback? onMoveToTasks,
   MoveAvailability moves = MoveAvailability.none,
   ContextMenuAction? lookUp,
@@ -99,7 +102,9 @@ ContextMenuPart editorMenu({
       [
         ContextMenuAction(
           id: 'menu-paste-markdown',
-          label: AppStrings.pasteAsMarkdown,
+          label: pastesPlain
+              ? AppStrings.pasteAsText
+              : AppStrings.pasteAsMarkdown,
           icon: Icons.content_paste_go_outlined,
           onPressed: onPasteMarkdown,
         ),

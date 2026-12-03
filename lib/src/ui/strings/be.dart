@@ -686,6 +686,42 @@ final class BelarusianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Фарматаванне';
   @override
+  String get shortcutCursorSection => 'Курсор і вылучэнне';
+  @override
+  String get cursorWordLeft => 'Слова налева';
+  @override
+  String get cursorWordRight => 'Слова направа';
+  @override
+  String get cursorRowStart => 'Пачатак радка на экране';
+  @override
+  String get cursorRowEnd => 'Канец радка на экране';
+  @override
+  String get cursorLineStart => 'Пачатак радка';
+  @override
+  String get cursorLineEnd => 'Канец радка';
+  @override
+  String get cursorNoteStart => 'Пачатак нататкі';
+  @override
+  String get cursorNoteEnd => 'Канец нататкі';
+  @override
+  String get cursorParagraphUp => 'Папярэдні абзац';
+  @override
+  String get cursorParagraphDown => 'Наступны абзац';
+  @override
+  String get cursorPageUp => 'Старонка ўверх';
+  @override
+  String get cursorPageDown => 'Старонка ўніз';
+  @override
+  String get cursorDeleteWordBefore => 'Выдаліць слова перад курсорам';
+  @override
+  String get cursorDeleteWordAfter => 'Выдаліць слова пасля курсора';
+  @override
+  String get cursorDeleteToLineStart => 'Выдаліць да пачатку радка';
+  @override
+  String get cursorDeleteToLineEnd => 'Выдаліць да канца радка';
+  @override
+  String cursorSelect(String what) => 'Вылучыць: $what';
+  @override
   String get shortcutFind => 'Шукаць';
   @override
   String get shortcutReplace => 'Знайсці і замяніць';
@@ -1053,6 +1089,16 @@ final class BelarusianStrings extends Strings {
   String get editorReplaceHint => 'Замяніць';
   @override
   String get editorFindCaseTooltip => 'Адрозніваць вялікія і малыя літары';
+  @override
+  String get editorFindWholeWordTooltip => 'Слова цалкам';
+  @override
+  String get editorFindRegexTooltip => 'Рэгулярны выраз';
+  @override
+  String get editorFindInSelectionTooltip => 'У вылучаным';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Захоўваць рэгістр';
+  @override
+  String get editorFindInvalidPattern => 'Няправільны шаблон';
   @override
   String get editorFindPreviousTooltip => 'Папярэдні вынік';
   @override
@@ -1662,6 +1708,14 @@ final class BelarusianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Паказвае ўласцівасці нататкі над ёй. Згорнуты, пакуль вы яго '
       'не адкрыеце, і сыходзіць, калі пракруціць.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Пераўтвараць HTML пры ўстаўцы';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Тэкст, скапіяваны з вэб-старонкі, уставіцца як Markdown. Каманда '
+      '«Уставіць як Markdown» тады ўстаўляе звычайны тэкст.';
   @override
   String get frontmatterShowRaw => 'Чысты YAML';
   @override
@@ -2277,6 +2331,10 @@ final class BelarusianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys таксама $what у тэкставых палях і рэдактары. Там яго возьме '
       'ваша каманда.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys таксама $what у тэкставых палях і рэдактары. Там яго возьме гэты '
+      'клавіш курсора.';
   @override
   String get openFileMissing => 'Файла гэтай заўвагі няма на дыску';
   @override
@@ -3514,6 +3572,37 @@ final class BelarusianStrings extends Strings {
   String get commandInsertDiagram => 'Уставіць дыяграму (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Пашырыць вылучэнне';
+
+  @override
+  String get commandShrinkSelection => 'Звузіць вылучэнне';
+
+  @override
+  String get commandGoToHeading => 'Перайсці да загалоўка';
+
+  @override
+  String get commandGoToLine => 'Перайсці да радка';
+
+  @override
+  String get commandNextHeading => 'Наступны загаловак';
+
+  @override
+  String get commandPreviousHeading => 'Папярэдні загаловак';
+
+  @override
+  String get commandToggleFold => 'Згарнуць або разгарнуць';
+
+  @override
+  String get commandFoldAll => 'Згарнуць усё';
+
+  @override
+  String get commandUnfoldAll => 'Разгарнуць усё';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Радок $line з $lines. Увядзіце нумар радка або радок:слупок.';
+
+  @override
   String get commandInsertColumns => 'Уставіць слупкі';
 
   @override
@@ -3527,6 +3616,41 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Пераўтварыць спіс у карту думак';
+  @override
+  String get commandMoveLineUp => 'Перамясціць радок уверх';
+  @override
+  String get commandMoveLineDown => 'Перамясціць радок уніз';
+  @override
+  String get commandDuplicateLineUp => 'Дубліраваць радок уверх';
+  @override
+  String get commandDuplicateLineDown => 'Дубліраваць радок уніз';
+  @override
+  String get commandDeleteLine => 'Выдаліць радок';
+  @override
+  String get commandInsertLineBelow => 'Уставіць радок ніжэй';
+  @override
+  String get commandInsertLineAbove => 'Уставіць радок вышэй';
+  @override
+  String get commandSelectLine => 'Вылучыць радок';
+
+  @override
+  String get commandFormatTable => 'Адфарматаваць табліцу';
+  @override
+  String get commandGoToMatchingBracket => 'Перайсці да парнай дужкі';
+  @override
+  String get commandToggleComment => 'Пераключыць каментарый';
+  @override
+  String get commandJoinLines => 'Аб’яднаць радкі';
+  @override
+  String get commandUpperCase => 'Пераўтварыць у вялікія літары';
+  @override
+  String get commandLowerCase => 'Пераўтварыць у малыя літары';
+  @override
+  String get commandTitleCase => 'Пераўтварыць у вялікія першыя літары';
+  @override
+  String get commandSortLinesAscending => 'Сартаваць радкі па ўзрастанні';
+  @override
+  String get commandSortLinesDescending => 'Сартаваць радкі па змяншэнні';
   @override
   String get toolMindMapSubtitle => 'Замяняе спіс пад курсорам на карту думак';
 
@@ -3917,6 +4041,9 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Устаўлена як табліца';
+
+  @override
+  String get pastedAsLink => 'Устаўлена як спасылка';
 
   @override
   String get pasteAsText => 'Уставіць як тэкст';
@@ -4566,6 +4693,8 @@ final class BelarusianStrings extends Strings {
       'У гэтай нататцы няма табліцы, радка :: або вылучэння для картачак.';
   @override
   String get commandNeedPlainNote => 'Патрэбна адкрытая нататка без тыпу';
+  @override
+  String get commandNeedEditorOpen => 'Патрэбная нататка, адкрытая ў рэдактары';
   @override
   String get studyNothingToday => 'Сёння няма чаго вучыць';
   @override

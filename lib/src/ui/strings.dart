@@ -531,6 +531,24 @@ final class AppStrings {
   static String get shortcutNoteForward => _s.shortcutNoteForward;
   static String get shortcutEditorSection => _s.shortcutEditorSection;
   static String get shortcutFormatSection => _s.shortcutFormatSection;
+  static String get shortcutCursorSection => _s.shortcutCursorSection;
+  static String get cursorWordLeft => _s.cursorWordLeft;
+  static String get cursorWordRight => _s.cursorWordRight;
+  static String get cursorRowStart => _s.cursorRowStart;
+  static String get cursorRowEnd => _s.cursorRowEnd;
+  static String get cursorLineStart => _s.cursorLineStart;
+  static String get cursorLineEnd => _s.cursorLineEnd;
+  static String get cursorNoteStart => _s.cursorNoteStart;
+  static String get cursorNoteEnd => _s.cursorNoteEnd;
+  static String get cursorParagraphUp => _s.cursorParagraphUp;
+  static String get cursorParagraphDown => _s.cursorParagraphDown;
+  static String get cursorPageUp => _s.cursorPageUp;
+  static String get cursorPageDown => _s.cursorPageDown;
+  static String get cursorDeleteWordBefore => _s.cursorDeleteWordBefore;
+  static String get cursorDeleteWordAfter => _s.cursorDeleteWordAfter;
+  static String get cursorDeleteToLineStart => _s.cursorDeleteToLineStart;
+  static String get cursorDeleteToLineEnd => _s.cursorDeleteToLineEnd;
+  static String cursorSelect(String what) => _s.cursorSelect(what);
   static String get shortcutFind => _s.shortcutFind;
   static String get shortcutReplace => _s.shortcutReplace;
   static String get shortcutSavingNote => _s.shortcutSavingNote;
@@ -661,12 +679,40 @@ final class AppStrings {
   static String get diagramTitle => _s.diagramTitle;
   static String get fullScreen => _s.fullScreen;
   static String get commandInsertDiagram => _s.commandInsertDiagram;
+  static String get commandExpandSelection => _s.commandExpandSelection;
+  static String get commandShrinkSelection => _s.commandShrinkSelection;
+  static String get commandGoToHeading => _s.commandGoToHeading;
+  static String get commandGoToLine => _s.commandGoToLine;
+  static String get commandNextHeading => _s.commandNextHeading;
+  static String get commandPreviousHeading => _s.commandPreviousHeading;
+  static String get commandToggleFold => _s.commandToggleFold;
+  static String get commandFoldAll => _s.commandFoldAll;
+  static String get commandUnfoldAll => _s.commandUnfoldAll;
+  static String goToLineHint(int line, int lines) =>
+      _s.goToLineHint(line, lines);
   static String get commandInsertColumns => _s.commandInsertColumns;
   static String get commandInsertEisenhower => _s.commandInsertEisenhower;
   static String get eisenhowerMatrix => _s.eisenhowerMatrix;
   static String get commandInsertMindMap => _s.commandInsertMindMap;
   static String get commandConvertListToMindMap =>
       _s.commandConvertListToMindMap;
+  static String get commandMoveLineUp => _s.commandMoveLineUp;
+  static String get commandMoveLineDown => _s.commandMoveLineDown;
+  static String get commandDuplicateLineUp => _s.commandDuplicateLineUp;
+  static String get commandDuplicateLineDown => _s.commandDuplicateLineDown;
+  static String get commandDeleteLine => _s.commandDeleteLine;
+  static String get commandInsertLineBelow => _s.commandInsertLineBelow;
+  static String get commandInsertLineAbove => _s.commandInsertLineAbove;
+  static String get commandSelectLine => _s.commandSelectLine;
+  static String get commandGoToMatchingBracket => _s.commandGoToMatchingBracket;
+  static String get commandFormatTable => _s.commandFormatTable;
+  static String get commandToggleComment => _s.commandToggleComment;
+  static String get commandJoinLines => _s.commandJoinLines;
+  static String get commandUpperCase => _s.commandUpperCase;
+  static String get commandLowerCase => _s.commandLowerCase;
+  static String get commandTitleCase => _s.commandTitleCase;
+  static String get commandSortLinesAscending => _s.commandSortLinesAscending;
+  static String get commandSortLinesDescending => _s.commandSortLinesDescending;
   static String get tallySourceLabel => _s.tallySourceLabel;
   static String get tallyCutLabel => _s.tallyCutLabel;
   static String get tallyCutDash => _s.tallyCutDash;
@@ -732,6 +778,13 @@ final class AppStrings {
   static String get editorFindHint => _s.editorFindHint;
   static String get editorReplaceHint => _s.editorReplaceHint;
   static String get editorFindCaseTooltip => _s.editorFindCaseTooltip;
+  static String get editorFindWholeWordTooltip => _s.editorFindWholeWordTooltip;
+  static String get editorFindRegexTooltip => _s.editorFindRegexTooltip;
+  static String get editorFindInSelectionTooltip =>
+      _s.editorFindInSelectionTooltip;
+  static String get editorFindPreserveCaseTooltip =>
+      _s.editorFindPreserveCaseTooltip;
+  static String get editorFindInvalidPattern => _s.editorFindInvalidPattern;
   static String get editorFindPreviousTooltip => _s.editorFindPreviousTooltip;
   static String get editorFindNextTooltip => _s.editorFindNextTooltip;
   static String get editorFindCloseTooltip => _s.editorFindCloseTooltip;
@@ -1112,6 +1165,8 @@ final class AppStrings {
   static String get frontmatterTitle => _s.frontmatterTitle;
   static String get frontmatterPanelTitle => _s.frontmatterPanelTitle;
   static String get frontmatterPanelSubtitle => _s.frontmatterPanelSubtitle;
+  static String get convertHtmlOnPasteTitle => _s.convertHtmlOnPasteTitle;
+  static String get convertHtmlOnPasteSubtitle => _s.convertHtmlOnPasteSubtitle;
   static String get frontmatterShowRaw => _s.frontmatterShowRaw;
   static String get frontmatterShowFields => _s.frontmatterShowFields;
   static String get frontmatterAddField => _s.frontmatterAddField;
@@ -1423,6 +1478,8 @@ final class AppStrings {
       _s.shortcutConflict(keys, other);
   static String shortcutTakesEditorKey(String keys, String what) =>
       _s.shortcutTakesEditorKey(keys, what);
+  static String shortcutCursorTakesEditorKey(String keys, String what) =>
+      _s.shortcutCursorTakesEditorKey(keys, what);
   static String get openFileMissing => _s.openFileMissing;
   static String get openFileFailed => _s.openFileFailed;
   static String get attachmentUnreadable => _s.attachmentUnreadable;
@@ -2068,6 +2125,7 @@ final class AppStrings {
   static String get pasteAsMarkdown => _s.pasteAsMarkdown;
   static String get pastedAsMarkdown => _s.pastedAsMarkdown;
   static String get pastedAsTable => _s.pastedAsTable;
+  static String get pastedAsLink => _s.pastedAsLink;
   static String get pasteAsText => _s.pasteAsText;
   static String attachFailed(String name) => _s.attachFailed(name);
   static String pastedAsMarkdownWithLink(String host) =>
@@ -2328,6 +2386,7 @@ final class AppStrings {
       _s.makeFlashcardsAction(count);
   static String get makeFlashcardsNone => _s.makeFlashcardsNone;
   static String get commandNeedPlainNote => _s.commandNeedPlainNote;
+  static String get commandNeedEditorOpen => _s.commandNeedEditorOpen;
   static String get studyNothingToday => _s.studyNothingToday;
   static String get featureNameKanban => _s.featureNameKanban;
   static String get newKanbanHere => _s.newKanbanHere;

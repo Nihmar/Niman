@@ -687,6 +687,42 @@ final class DanishStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatering';
   @override
+  String get shortcutCursorSection => 'Markør og markering';
+  @override
+  String get cursorWordLeft => 'Ord til venstre';
+  @override
+  String get cursorWordRight => 'Ord til højre';
+  @override
+  String get cursorRowStart => 'Starten af rækken';
+  @override
+  String get cursorRowEnd => 'Slutningen af rækken';
+  @override
+  String get cursorLineStart => 'Starten af linjen';
+  @override
+  String get cursorLineEnd => 'Slutningen af linjen';
+  @override
+  String get cursorNoteStart => 'Starten af noten';
+  @override
+  String get cursorNoteEnd => 'Slutningen af noten';
+  @override
+  String get cursorParagraphUp => 'Forrige afsnit';
+  @override
+  String get cursorParagraphDown => 'Næste afsnit';
+  @override
+  String get cursorPageUp => 'Side op';
+  @override
+  String get cursorPageDown => 'Side ned';
+  @override
+  String get cursorDeleteWordBefore => 'Slet ordet før';
+  @override
+  String get cursorDeleteWordAfter => 'Slet ordet efter';
+  @override
+  String get cursorDeleteToLineStart => 'Slet til starten af linjen';
+  @override
+  String get cursorDeleteToLineEnd => 'Slet til slutningen af linjen';
+  @override
+  String cursorSelect(String what) => 'Markér: $what';
+  @override
   String get shortcutFind => 'Find';
   @override
   String get shortcutReplace => 'Find og erstat';
@@ -1049,6 +1085,16 @@ final class DanishStrings extends Strings {
   String get editorReplaceHint => 'Erstat';
   @override
   String get editorFindCaseTooltip => 'Store/små bogstaver';
+  @override
+  String get editorFindWholeWordTooltip => 'Hele ord';
+  @override
+  String get editorFindRegexTooltip => 'Regulært udtryk';
+  @override
+  String get editorFindInSelectionTooltip => 'I markeringen';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Bevar store/små bogstaver';
+  @override
+  String get editorFindInvalidPattern => 'Ugyldigt mønster';
   @override
   String get editorFindPreviousTooltip => 'Forrige match';
   @override
@@ -1657,6 +1703,14 @@ final class DanishStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Viser notens egenskaber over den. Lukket indtil du åbner det, '
       'og væk når du ruller.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Konvertér HTML ved indsættelse';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Tekst kopieret fra en webside indsættes som Markdown. Kommandoen '
+      '»Indsæt som Markdown« indsætter så ren tekst.';
   @override
   String get frontmatterShowRaw => 'Rå YAML';
   @override
@@ -2264,6 +2318,10 @@ final class DanishStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys er også $what i tekstfelter og editoren. Dér tager din kommando '
       'den.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys er også $what i tekstfelter og editoren. Dér tager denne '
+      'markørtast den.';
   @override
   String get openFileMissing => 'Denne notes fil findes ikke på disken';
   @override
@@ -3452,6 +3510,37 @@ final class DanishStrings extends Strings {
   String get commandInsertDiagram => 'Indsæt diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Udvid markering';
+
+  @override
+  String get commandShrinkSelection => 'Formindsk markering';
+
+  @override
+  String get commandGoToHeading => 'Gå til overskrift';
+
+  @override
+  String get commandGoToLine => 'Gå til linje';
+
+  @override
+  String get commandNextHeading => 'Næste overskrift';
+
+  @override
+  String get commandPreviousHeading => 'Forrige overskrift';
+
+  @override
+  String get commandToggleFold => 'Fold sammen eller ud';
+
+  @override
+  String get commandFoldAll => 'Fold alle sammen';
+
+  @override
+  String get commandUnfoldAll => 'Fold alle ud';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Linje $line af $lines. Skriv et linjenummer eller linje:kolonne.';
+
+  @override
   String get commandInsertColumns => 'Indsæt kolonner';
 
   @override
@@ -3465,6 +3554,41 @@ final class DanishStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Konverter liste til mindmap';
+  @override
+  String get commandMoveLineUp => 'Flyt linje op';
+  @override
+  String get commandMoveLineDown => 'Flyt linje ned';
+  @override
+  String get commandDuplicateLineUp => 'Duplikér linje opad';
+  @override
+  String get commandDuplicateLineDown => 'Duplikér linje nedad';
+  @override
+  String get commandDeleteLine => 'Slet linje';
+  @override
+  String get commandInsertLineBelow => 'Indsæt linje nedenunder';
+  @override
+  String get commandInsertLineAbove => 'Indsæt linje ovenover';
+  @override
+  String get commandSelectLine => 'Markér linje';
+
+  @override
+  String get commandFormatTable => 'Formatér tabel';
+  @override
+  String get commandGoToMatchingBracket => 'Gå til tilsvarende parentes';
+  @override
+  String get commandToggleComment => 'Skift kommentar';
+  @override
+  String get commandJoinLines => 'Saml linjer';
+  @override
+  String get commandUpperCase => 'Konvertér til store bogstaver';
+  @override
+  String get commandLowerCase => 'Konvertér til små bogstaver';
+  @override
+  String get commandTitleCase => 'Konvertér til titelformat';
+  @override
+  String get commandSortLinesAscending => 'Sortér linjer stigende';
+  @override
+  String get commandSortLinesDescending => 'Sortér linjer faldende';
   @override
   String get toolMindMapSubtitle =>
       'Erstatter listen ved markøren med et mindmap';
@@ -3856,6 +3980,9 @@ final class DanishStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Indsat som tabel';
+
+  @override
+  String get pastedAsLink => 'Indsat som link';
 
   @override
   String get pasteAsText => 'Indsæt som tekst';
@@ -4504,6 +4631,8 @@ final class DanishStrings extends Strings {
       'Denne note har ingen tabel, :: linje eller fremhævning at lave kort af.';
   @override
   String get commandNeedPlainNote => 'Kræver en åben note uden type';
+  @override
+  String get commandNeedEditorOpen => 'Kræver en note åbnet i editoren';
   @override
   String get studyNothingToday => 'Intet at studere i dag';
   @override

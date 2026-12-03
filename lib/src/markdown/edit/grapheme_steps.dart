@@ -17,6 +17,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:niman/src/markdown/edit/word_breaker.dart';
+import 'package:niman/src/markdown/edit/word_script.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 
 /// A way to read `[start, end)` of some text.
@@ -129,9 +131,95 @@ final class GraphemeSteps {
     return unit >= 0xDC00 && unit <= 0xDFFF ? offset - 1 : offset;
   }
 
+  /// How far either side of an offset a run of unspaced script is read to
+  /// find its words (#1403): a line of it that long costs no more.
+  static const int _wordReach = 2000;
+
   /// The end of the run of clusters from [from] whose being a word character
   /// ([isWordChar]) is [word].
+  ///
+  /// A word run also ends where a script that spaces its words meets one that
+  /// does not (Chinese, Japanese, Thai, ...), and inside the unspaced one at
+  /// the next word boundary after [from] ([WordBreaker]), so a sentence
+  /// written without spaces is not one word (#1403).
   int runForward(int from, {required bool word}) {
+    if (!word) return _scanForward(from, _isSeparator);
+    if (from >= length) return length;
+    final first = slice(from, next(from));
+    if (!isWordChar(first)) return from;
+    if (wordScriptOf(first) == WordScript.spaced) {
+      return _scanForward(from, _isSpacedWordChar);
+    }
+    return _unspacedStop(from, forward: true);
+  }
+
+  /// The start of the run of clusters before [from] whose being a word
+  /// character is [word]; for a word, see [runForward].
+  int runBackward(int from, {required bool word}) {
+    if (!word) return _scanBackward(from, _isSeparator);
+    if (from <= 0) return 0;
+    final last = slice(previous(from), from);
+    if (!isWordChar(last)) return from;
+    if (wordScriptOf(last) == WordScript.spaced) {
+      return _scanBackward(from, _isSpacedWordChar);
+    }
+    return _unspacedStop(from, forward: false);
+  }
+
+  /// Whether [at] is where one word ends and another begins, both being
+  /// words: the two clusters around it are word characters and a script
+  /// change or a word boundary of unspaced script is between them.
+  bool isWordBoundary(int at) {
+    if (at <= 0 || at >= length) return false;
+    final before = previous(at);
+    final left = slice(before, at);
+    final right = slice(at, next(at));
+    if (!isWordChar(left) || !isWordChar(right)) return false;
+    final leftUnspaced = wordScriptOf(left).isUnspaced;
+    final rightUnspaced = wordScriptOf(right).isUnspaced;
+    if (!leftUnspaced && !rightUnspaced) return false;
+    if (!leftUnspaced || !rightUnspaced) return true;
+    return _unspacedStop(before, forward: true) == at;
+  }
+
+  static bool _isSeparator(String cluster) => !isWordChar(cluster);
+
+  static bool _isSpacedWordChar(String cluster) =>
+      isWordChar(cluster) && wordScriptOf(cluster) == WordScript.spaced;
+
+  static bool _isUnspacedWordChar(String cluster) =>
+      isWordChar(cluster) && wordScriptOf(cluster).isUnspaced;
+
+  /// The word boundary after (or before) [from] in the run of unspaced script
+  /// that holds the clusters either side of it, read at most [_wordReach]
+  /// units out; the run's own end when there is none.
+  int _unspacedStop(int from, {required bool forward}) {
+    final start = _scanBackward(
+      from,
+      _isUnspacedWordChar,
+      limit: from - _wordReach,
+    );
+    final end = _scanForward(
+      from,
+      _isUnspacedWordChar,
+      limit: from + _wordReach,
+    );
+    final breaks = WordBreaker.current.breaks(slice(start, end));
+    if (forward) {
+      for (final at in breaks) {
+        if (start + at > from) return start + at;
+      }
+      return end;
+    }
+    for (var index = breaks.length - 1; index >= 0; index--) {
+      if (start + breaks[index] < from) return start + breaks[index];
+    }
+    return start;
+  }
+
+  /// The end of the run of clusters from [from] that [keep] accepts, stopping
+  /// at the first boundary at or after [limit].
+  int _scanForward(int from, bool Function(String) keep, {int? limit}) {
     var index = from;
     var reach = _chunk;
     while (index < length) {
@@ -141,8 +229,9 @@ final class GraphemeSteps {
         // The last cluster of a window short of the text's end may be cut by
         // it; the next window starts there.
         if (to < length && position + cluster.length + 2 > to) break;
-        if (isWordChar(cluster) != word) return position;
+        if (!keep(cluster)) return position;
         position += cluster.length;
+        if (limit != null && position >= limit) return position;
       }
       if (position == index) {
         reach *= 2;
@@ -153,9 +242,9 @@ final class GraphemeSteps {
     return length;
   }
 
-  /// The start of the run of clusters before [from] whose being a word
-  /// character is [word].
-  int runBackward(int from, {required bool word}) {
+  /// The start of the run of clusters before [from] that [keep] accepts,
+  /// stopping at the first boundary at or before [limit].
+  int _scanBackward(int from, bool Function(String) keep, {int limit = 0}) {
     var index = from;
     var reach = _chunk;
     while (index > 0) {
@@ -170,8 +259,9 @@ final class GraphemeSteps {
       }
       var end = index;
       for (var at = clusters.length - 1; at >= trusted; at--) {
-        if (isWordChar(clusters[at]) != word) return end;
+        if (!keep(clusters[at])) return end;
         end -= clusters[at].length;
+        if (end <= limit) return end;
       }
       index = end;
     }

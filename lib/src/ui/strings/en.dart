@@ -685,6 +685,42 @@ final class EnglishStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatting';
   @override
+  String get shortcutCursorSection => 'Cursor and selection';
+  @override
+  String get cursorWordLeft => 'Word left';
+  @override
+  String get cursorWordRight => 'Word right';
+  @override
+  String get cursorRowStart => 'Start of the row';
+  @override
+  String get cursorRowEnd => 'End of the row';
+  @override
+  String get cursorLineStart => 'Start of the line';
+  @override
+  String get cursorLineEnd => 'End of the line';
+  @override
+  String get cursorNoteStart => 'Start of the note';
+  @override
+  String get cursorNoteEnd => 'End of the note';
+  @override
+  String get cursorParagraphUp => 'Previous paragraph';
+  @override
+  String get cursorParagraphDown => 'Next paragraph';
+  @override
+  String get cursorPageUp => 'Page up';
+  @override
+  String get cursorPageDown => 'Page down';
+  @override
+  String get cursorDeleteWordBefore => 'Delete word before';
+  @override
+  String get cursorDeleteWordAfter => 'Delete word after';
+  @override
+  String get cursorDeleteToLineStart => 'Delete to start of line';
+  @override
+  String get cursorDeleteToLineEnd => 'Delete to end of line';
+  @override
+  String cursorSelect(String what) => 'Select: $what';
+  @override
   String get shortcutFind => 'Find';
   @override
   String get shortcutReplace => 'Find and replace';
@@ -1046,6 +1082,16 @@ final class EnglishStrings extends Strings {
   String get editorReplaceHint => 'Replace';
   @override
   String get editorFindCaseTooltip => 'Match case';
+  @override
+  String get editorFindWholeWordTooltip => 'Whole word';
+  @override
+  String get editorFindRegexTooltip => 'Regular expression';
+  @override
+  String get editorFindInSelectionTooltip => 'In selection';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Preserve case';
+  @override
+  String get editorFindInvalidPattern => 'Invalid pattern';
   @override
   String get editorFindPreviousTooltip => 'Previous match';
   @override
@@ -1651,6 +1697,14 @@ final class EnglishStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Shows a note’s fields above it: closed until you open it, and out of '
       'the way once you scroll.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Convert HTML on paste';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Text copied from a web page is pasted as Markdown. The Paste as '
+      'Markdown command then pastes plain text.';
   @override
   String get frontmatterShowRaw => 'Raw YAML';
   @override
@@ -2251,6 +2305,10 @@ final class EnglishStrings extends Strings {
   @override
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys is also $what in text fields and the editor. Your command will '
+      'take it there.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys is also $what in text fields and the editor. This cursor key will '
       'take it there.';
   @override
   String get openFileMissing => 'This note’s file is not on disk';
@@ -3426,6 +3484,37 @@ final class EnglishStrings extends Strings {
   String get commandInsertDiagram => 'Insert diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Expand selection';
+
+  @override
+  String get commandShrinkSelection => 'Shrink selection';
+
+  @override
+  String get commandGoToHeading => 'Go to heading';
+
+  @override
+  String get commandGoToLine => 'Go to line';
+
+  @override
+  String get commandNextHeading => 'Next heading';
+
+  @override
+  String get commandPreviousHeading => 'Previous heading';
+
+  @override
+  String get commandToggleFold => 'Toggle fold';
+
+  @override
+  String get commandFoldAll => 'Fold all';
+
+  @override
+  String get commandUnfoldAll => 'Unfold all';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Line $line of $lines. Type a line number, or line:column.';
+
+  @override
   String get commandInsertColumns => 'Insert columns';
 
   @override
@@ -3439,6 +3528,41 @@ final class EnglishStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Convert list to mind map';
+  @override
+  String get commandMoveLineUp => 'Move line up';
+  @override
+  String get commandMoveLineDown => 'Move line down';
+  @override
+  String get commandDuplicateLineUp => 'Duplicate line up';
+  @override
+  String get commandDuplicateLineDown => 'Duplicate line down';
+  @override
+  String get commandDeleteLine => 'Delete line';
+  @override
+  String get commandInsertLineBelow => 'Insert line below';
+  @override
+  String get commandInsertLineAbove => 'Insert line above';
+  @override
+  String get commandSelectLine => 'Select line';
+
+  @override
+  String get commandFormatTable => 'Format table';
+  @override
+  String get commandGoToMatchingBracket => 'Go to matching bracket';
+  @override
+  String get commandToggleComment => 'Toggle comment';
+  @override
+  String get commandJoinLines => 'Join lines';
+  @override
+  String get commandUpperCase => 'Transform to upper case';
+  @override
+  String get commandLowerCase => 'Transform to lower case';
+  @override
+  String get commandTitleCase => 'Transform to title case';
+  @override
+  String get commandSortLinesAscending => 'Sort lines ascending';
+  @override
+  String get commandSortLinesDescending => 'Sort lines descending';
   @override
   String get toolMindMapSubtitle =>
       'Replace the list at the cursor with a mind map';
@@ -3829,6 +3953,9 @@ final class EnglishStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Pasted as a table';
+
+  @override
+  String get pastedAsLink => 'Pasted as a link';
 
   @override
   String get pasteAsText => 'Paste as text';
@@ -4471,6 +4598,8 @@ final class EnglishStrings extends Strings {
       'This note has no table, :: line or highlight to make cards from.';
   @override
   String get commandNeedPlainNote => 'Needs an open note of no particular type';
+  @override
+  String get commandNeedEditorOpen => 'Needs a note open in the editor';
   @override
   String get studyNothingToday => 'Nothing to study today';
   @override

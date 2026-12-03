@@ -694,6 +694,42 @@ final class SpanishStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formato';
   @override
+  String get shortcutCursorSection => 'Cursor y selección';
+  @override
+  String get cursorWordLeft => 'Palabra a la izquierda';
+  @override
+  String get cursorWordRight => 'Palabra a la derecha';
+  @override
+  String get cursorRowStart => 'Inicio de la fila';
+  @override
+  String get cursorRowEnd => 'Fin de la fila';
+  @override
+  String get cursorLineStart => 'Inicio de la línea';
+  @override
+  String get cursorLineEnd => 'Fin de la línea';
+  @override
+  String get cursorNoteStart => 'Inicio de la nota';
+  @override
+  String get cursorNoteEnd => 'Fin de la nota';
+  @override
+  String get cursorParagraphUp => 'Párrafo anterior';
+  @override
+  String get cursorParagraphDown => 'Párrafo siguiente';
+  @override
+  String get cursorPageUp => 'Página arriba';
+  @override
+  String get cursorPageDown => 'Página abajo';
+  @override
+  String get cursorDeleteWordBefore => 'Borrar la palabra anterior';
+  @override
+  String get cursorDeleteWordAfter => 'Borrar la palabra siguiente';
+  @override
+  String get cursorDeleteToLineStart => 'Borrar hasta el inicio de la línea';
+  @override
+  String get cursorDeleteToLineEnd => 'Borrar hasta el fin de la línea';
+  @override
+  String cursorSelect(String what) => 'Seleccionar: $what';
+  @override
   String get shortcutFind => 'Buscar';
   @override
   String get shortcutReplace => 'Buscar y reemplazar';
@@ -1061,6 +1097,16 @@ final class SpanishStrings extends Strings {
   String get editorReplaceHint => 'Reemplazar';
   @override
   String get editorFindCaseTooltip => 'Distinguir mayúsculas';
+  @override
+  String get editorFindWholeWordTooltip => 'Palabra completa';
+  @override
+  String get editorFindRegexTooltip => 'Expresión regular';
+  @override
+  String get editorFindInSelectionTooltip => 'En la selección';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Conservar mayúsculas';
+  @override
+  String get editorFindInvalidPattern => 'Patrón no válido';
   @override
   String get editorFindPreviousTooltip => 'Coincidencia anterior';
   @override
@@ -1689,6 +1735,14 @@ final class SpanishStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Muestra las propiedades de la nota encima. Cerrado hasta que '
       'lo abras, y se aparta al desplazarte.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Convertir HTML al pegar';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'El texto copiado de una página web se pega como Markdown. El '
+      'comando «Pegar como Markdown» pega entonces el texto sin formato.';
   @override
   String get frontmatterShowRaw => 'YAML sin procesar';
   @override
@@ -2310,6 +2364,10 @@ final class SpanishStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys también es $what en los campos de texto y el editor. Allí lo '
       'tomará tu comando.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys también es $what en los campos de texto y el editor. Allí lo '
+      'tomará esta tecla del cursor.';
   @override
   String get openFileMissing => 'El archivo de esta nota no está en el disco';
   @override
@@ -3525,6 +3583,37 @@ final class SpanishStrings extends Strings {
   String get commandInsertDiagram => 'Insertar diagrama (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Ampliar selección';
+
+  @override
+  String get commandShrinkSelection => 'Reducir selección';
+
+  @override
+  String get commandGoToHeading => 'Ir al título';
+
+  @override
+  String get commandGoToLine => 'Ir a la línea';
+
+  @override
+  String get commandNextHeading => 'Título siguiente';
+
+  @override
+  String get commandPreviousHeading => 'Título anterior';
+
+  @override
+  String get commandToggleFold => 'Alternar plegado';
+
+  @override
+  String get commandFoldAll => 'Plegar todo';
+
+  @override
+  String get commandUnfoldAll => 'Desplegar todo';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Línea $line de $lines. Escribe un número de línea, o línea:columna.';
+
+  @override
   String get commandInsertColumns => 'Insertar columnas';
 
   @override
@@ -3538,6 +3627,42 @@ final class SpanishStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Convertir la lista en mapa mental';
+  @override
+  String get commandMoveLineUp => 'Mover línea hacia arriba';
+  @override
+  String get commandMoveLineDown => 'Mover línea hacia abajo';
+  @override
+  String get commandDuplicateLineUp => 'Duplicar línea hacia arriba';
+  @override
+  String get commandDuplicateLineDown => 'Duplicar línea hacia abajo';
+  @override
+  String get commandDeleteLine => 'Eliminar línea';
+  @override
+  String get commandInsertLineBelow => 'Insertar línea debajo';
+  @override
+  String get commandInsertLineAbove => 'Insertar línea encima';
+  @override
+  String get commandSelectLine => 'Seleccionar línea';
+
+  @override
+  String get commandFormatTable => 'Dar formato a la tabla';
+  @override
+  String get commandGoToMatchingBracket => 'Ir al corchete correspondiente';
+  @override
+  String get commandToggleComment => 'Alternar comentario';
+  @override
+  String get commandJoinLines => 'Unir líneas';
+  @override
+  String get commandUpperCase => 'Transformar en mayúsculas';
+  @override
+  String get commandLowerCase => 'Transformar en minúsculas';
+  @override
+  String get commandTitleCase => 'Transformar en tipo título';
+  @override
+  String get commandSortLinesAscending => 'Ordenar líneas de forma ascendente';
+  @override
+  String get commandSortLinesDescending =>
+      'Ordenar líneas de forma descendente';
   @override
   String get toolMindMapSubtitle =>
       'Reemplaza la lista del cursor por un mapa mental';
@@ -3936,6 +4061,9 @@ final class SpanishStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Pegado como tabla';
+
+  @override
+  String get pastedAsLink => 'Pegado como enlace';
 
   @override
   String get pasteAsText => 'Pegar como texto';
@@ -4598,6 +4726,8 @@ final class SpanishStrings extends Strings {
       'tarjetas.';
   @override
   String get commandNeedPlainNote => 'Requiere una nota abierta sin tipo';
+  @override
+  String get commandNeedEditorOpen => 'Requiere una nota abierta en el editor';
   @override
   String get studyNothingToday => 'Nada que estudiar hoy';
   @override

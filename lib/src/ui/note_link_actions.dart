@@ -11,6 +11,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/editor/outline.dart';
+import 'package:niman/src/editor/outline_steps.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/links/block_anchors.dart';
 import 'package:niman/src/links/embed_path.dart';
@@ -224,9 +225,18 @@ final class NoteLinkActions {
   /// When the preview is visible (phone switch mode) the editor caret is
   /// off-screen — the preview is brought to the heading's block as well,
   /// so the jump is visible in every layout.
-  void jumpToHeading(int line) {
+  ///
+  /// The caret goes to the start of the line, or with [atText] to the start of
+  /// the heading's text, past its `#`s (#1395).
+  void jumpToHeading(int line, {bool atText = false}) {
     const AppLogger(name: 'links').debug('jump to source line $line');
-    surface()?.jumpToLine(line);
+    final surface = this.surface();
+    if (surface != null && line >= 0 && line < surface.buffer.lineCount) {
+      surface.jumpToLine(
+        line,
+        offset: atText ? headingTextOffset(surface.buffer, line) : null,
+      );
+    }
     _syncPreviewToLine(line);
   }
 

@@ -394,6 +394,22 @@ final class EditorSpellCheck extends ChangeNotifier implements Reclaimable {
     return ranges;
   }
 
+  /// Whether [line] holds a word the engine flags outside [skip] (#1402):
+  /// the question the overview ruler asks of every line of the note.
+  ///
+  /// It shares the word verdicts with the underlines but keeps no answer per
+  /// line, so reading a whole note through it does not push the lines on
+  /// screen out of [CheckedLines]. False while the engine is not there.
+  bool lineHasMisspelling(String line, {required List<TextRange> skip}) {
+    final checker = _checker;
+    if (!_enabled || checker == null || !checker.available) return false;
+    for (final match in _word.allMatches(line)) {
+      if (_covered(match.start, match.end, skip)) continue;
+      if (_misspelled(checker, match.group(0)!)) return true;
+    }
+    return false;
+  }
+
   /// Starts the panel's whole-note pass over [lineCount] lines, read one
   /// at a time through [lineAt] as the pass reaches them (#61).
   ///

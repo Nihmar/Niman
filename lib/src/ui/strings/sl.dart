@@ -692,6 +692,42 @@ final class SlovenianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Oblikovanje';
   @override
+  String get shortcutCursorSection => 'Kazalec in izbor';
+  @override
+  String get cursorWordLeft => 'Beseda levo';
+  @override
+  String get cursorWordRight => 'Beseda desno';
+  @override
+  String get cursorRowStart => 'Začetek vrstice na zaslonu';
+  @override
+  String get cursorRowEnd => 'Konec vrstice na zaslonu';
+  @override
+  String get cursorLineStart => 'Začetek vrstice';
+  @override
+  String get cursorLineEnd => 'Konec vrstice';
+  @override
+  String get cursorNoteStart => 'Začetek zapiska';
+  @override
+  String get cursorNoteEnd => 'Konec zapiska';
+  @override
+  String get cursorParagraphUp => 'Prejšnji odstavek';
+  @override
+  String get cursorParagraphDown => 'Naslednji odstavek';
+  @override
+  String get cursorPageUp => 'Stran navzgor';
+  @override
+  String get cursorPageDown => 'Stran navzdol';
+  @override
+  String get cursorDeleteWordBefore => 'Izbriši besedo pred';
+  @override
+  String get cursorDeleteWordAfter => 'Izbriši besedo za';
+  @override
+  String get cursorDeleteToLineStart => 'Izbriši do začetka vrstice';
+  @override
+  String get cursorDeleteToLineEnd => 'Izbriši do konca vrstice';
+  @override
+  String cursorSelect(String what) => 'Izberi: $what';
+  @override
   String get shortcutFind => 'Iskanje';
   @override
   String get shortcutReplace => 'Iskanje in zamenjava';
@@ -1060,6 +1096,16 @@ final class SlovenianStrings extends Strings {
   String get editorReplaceHint => 'Zamenjava';
   @override
   String get editorFindCaseTooltip => 'Razlikuj velike in male črke';
+  @override
+  String get editorFindWholeWordTooltip => 'Cele besede';
+  @override
+  String get editorFindRegexTooltip => 'Regularni izraz';
+  @override
+  String get editorFindInSelectionTooltip => 'V izboru';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Ohrani velikost črk';
+  @override
+  String get editorFindInvalidPattern => 'Neveljaven vzorec';
   @override
   String get editorFindPreviousTooltip => 'Prejšnji zadetek';
   @override
@@ -1661,6 +1707,15 @@ final class SlovenianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Prikaže lastnosti zapiska nad njim. Zaprta, dokler je ne '
       'odprete, in se umakne ob drsenju.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Pretvori HTML pri lepljenju';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Besedilo, kopirano s spletne strani, se prilepi kot Markdown. Ukaz'
+      ' '
+      '»Prilepi kot Markdown« nato prilepi navadno besedilo.';
   @override
   String get frontmatterShowRaw => 'Surovi YAML';
   @override
@@ -2269,6 +2324,10 @@ final class SlovenianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys je v besedilnih poljih in urejevalniku tudi $what. Tam jo bo '
       'prevzel vaš ukaz.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys je v besedilnih poljih in urejevalniku tudi $what. Tam jo bo '
+      'prevzela ta tipka kazalca.';
   @override
   String get openFileMissing => 'Datoteke te opombe ni na disku';
   @override
@@ -3496,6 +3555,37 @@ final class SlovenianStrings extends Strings {
   String get commandInsertDiagram => 'Vstavi diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Razširi izbor';
+
+  @override
+  String get commandShrinkSelection => 'Skrči izbor';
+
+  @override
+  String get commandGoToHeading => 'Pojdi na naslov';
+
+  @override
+  String get commandGoToLine => 'Pojdi na vrstico';
+
+  @override
+  String get commandNextHeading => 'Naslednji naslov';
+
+  @override
+  String get commandPreviousHeading => 'Prejšnji naslov';
+
+  @override
+  String get commandToggleFold => 'Skrči ali razširi';
+
+  @override
+  String get commandFoldAll => 'Skrči vse';
+
+  @override
+  String get commandUnfoldAll => 'Razširi vse';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Vrstica $line od $lines. Vnesite številko vrstice ali vrstica:stolpec.';
+
+  @override
   String get commandInsertColumns => 'Vstavi stolpce';
 
   @override
@@ -3509,6 +3599,41 @@ final class SlovenianStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Pretvori seznam v miselni vzorec';
+  @override
+  String get commandMoveLineUp => 'Premakni vrstico navzgor';
+  @override
+  String get commandMoveLineDown => 'Premakni vrstico navzdol';
+  @override
+  String get commandDuplicateLineUp => 'Podvoji vrstico navzgor';
+  @override
+  String get commandDuplicateLineDown => 'Podvoji vrstico navzdol';
+  @override
+  String get commandDeleteLine => 'Izbriši vrstico';
+  @override
+  String get commandInsertLineBelow => 'Vstavi vrstico spodaj';
+  @override
+  String get commandInsertLineAbove => 'Vstavi vrstico zgoraj';
+  @override
+  String get commandSelectLine => 'Izberi vrstico';
+
+  @override
+  String get commandFormatTable => 'Oblikuj tabelo';
+  @override
+  String get commandGoToMatchingBracket => 'Pojdi na ustrezni oklepaj';
+  @override
+  String get commandToggleComment => 'Preklopi komentar';
+  @override
+  String get commandJoinLines => 'Združi vrstice';
+  @override
+  String get commandUpperCase => 'Pretvori v velike črke';
+  @override
+  String get commandLowerCase => 'Pretvori v male črke';
+  @override
+  String get commandTitleCase => 'Pretvori v velike začetnice';
+  @override
+  String get commandSortLinesAscending => 'Razvrsti vrstice naraščajoče';
+  @override
+  String get commandSortLinesDescending => 'Razvrsti vrstice padajoče';
   @override
   String get toolMindMapSubtitle =>
       'Zamenja seznam pri kazalki z miselnim vzorcem';
@@ -3899,6 +4024,9 @@ final class SlovenianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Prilepljeno kot tabela';
+
+  @override
+  String get pastedAsLink => 'Prilepljeno kot povezava';
 
   @override
   String get pasteAsText => 'Prilepi kot besedilo';
@@ -4546,6 +4674,8 @@ final class SlovenianStrings extends Strings {
       'kartice.';
   @override
   String get commandNeedPlainNote => 'Zahteva odprt zapisek brez vrste';
+  @override
+  String get commandNeedEditorOpen => 'Zahteva zapisek, odprt v urejevalniku';
   @override
   String get studyNothingToday => 'Danes ni ničesar za učenje';
   @override

@@ -704,6 +704,42 @@ final class FrenchStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Mise en forme';
   @override
+  String get shortcutCursorSection => 'Curseur et sélection';
+  @override
+  String get cursorWordLeft => 'Mot à gauche';
+  @override
+  String get cursorWordRight => 'Mot à droite';
+  @override
+  String get cursorRowStart => 'Début de la ligne affichée';
+  @override
+  String get cursorRowEnd => 'Fin de la ligne affichée';
+  @override
+  String get cursorLineStart => 'Début de la ligne';
+  @override
+  String get cursorLineEnd => 'Fin de la ligne';
+  @override
+  String get cursorNoteStart => 'Début de la note';
+  @override
+  String get cursorNoteEnd => 'Fin de la note';
+  @override
+  String get cursorParagraphUp => 'Paragraphe précédent';
+  @override
+  String get cursorParagraphDown => 'Paragraphe suivant';
+  @override
+  String get cursorPageUp => 'Page précédente';
+  @override
+  String get cursorPageDown => 'Page suivante';
+  @override
+  String get cursorDeleteWordBefore => 'Supprimer le mot avant';
+  @override
+  String get cursorDeleteWordAfter => 'Supprimer le mot après';
+  @override
+  String get cursorDeleteToLineStart => 'Supprimer jusqu’au début de la ligne';
+  @override
+  String get cursorDeleteToLineEnd => 'Supprimer jusqu’à la fin de la ligne';
+  @override
+  String cursorSelect(String what) => 'Sélectionner : $what';
+  @override
   String get shortcutFind => 'Rechercher';
   @override
   String get shortcutReplace => 'Rechercher et remplacer';
@@ -1073,6 +1109,16 @@ final class FrenchStrings extends Strings {
   String get editorReplaceHint => 'Remplacer';
   @override
   String get editorFindCaseTooltip => 'Respecter la casse';
+  @override
+  String get editorFindWholeWordTooltip => 'Mot entier';
+  @override
+  String get editorFindRegexTooltip => 'Expression régulière';
+  @override
+  String get editorFindInSelectionTooltip => 'Dans la sélection';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Conserver la casse';
+  @override
+  String get editorFindInvalidPattern => 'Motif non valide';
   @override
   String get editorFindPreviousTooltip => 'Correspondance précédente';
   @override
@@ -1707,6 +1753,14 @@ final class FrenchStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Affiche les propriétés de la note au-dessus. Fermé jusqu’à '
       'son ouverture, et s’efface au défilement.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Convertir le HTML au collage';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Le texte copié depuis une page web est collé en Markdown. La '
+      'commande « Coller en Markdown » colle alors le texte brut.';
   @override
   String get frontmatterShowRaw => 'YAML brut';
   @override
@@ -2337,6 +2391,10 @@ final class FrenchStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys est aussi $what dans les champs de texte et l’éditeur. Votre '
       'commande le prendra là aussi.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys est aussi $what dans les champs de texte et l’éditeur. Cette '
+      'touche du curseur le prendra là aussi.';
   @override
   String get openFileMissing =>
       'Le fichier de cette note est introuvable sur le disque';
@@ -3585,6 +3643,37 @@ final class FrenchStrings extends Strings {
   String get commandInsertDiagram => 'Insérer un diagramme (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Étendre la sélection';
+
+  @override
+  String get commandShrinkSelection => 'Réduire la sélection';
+
+  @override
+  String get commandGoToHeading => 'Aller au titre';
+
+  @override
+  String get commandGoToLine => 'Aller à la ligne';
+
+  @override
+  String get commandNextHeading => 'Titre suivant';
+
+  @override
+  String get commandPreviousHeading => 'Titre précédent';
+
+  @override
+  String get commandToggleFold => 'Basculer le pliage';
+
+  @override
+  String get commandFoldAll => 'Tout replier';
+
+  @override
+  String get commandUnfoldAll => 'Tout déplier';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Ligne $line sur $lines. Saisissez un numéro de ligne, ou ligne:colonne.';
+
+  @override
   String get commandInsertColumns => 'Insérer des colonnes';
 
   @override
@@ -3599,6 +3688,44 @@ final class FrenchStrings extends Strings {
   @override
   String get commandConvertListToMindMap =>
       'Convertir la liste en carte mentale';
+  @override
+  String get commandMoveLineUp => 'Déplacer la ligne vers le haut';
+  @override
+  String get commandMoveLineDown => 'Déplacer la ligne vers le bas';
+  @override
+  String get commandDuplicateLineUp => 'Dupliquer la ligne vers le haut';
+  @override
+  String get commandDuplicateLineDown => 'Dupliquer la ligne vers le bas';
+  @override
+  String get commandDeleteLine => 'Supprimer la ligne';
+  @override
+  String get commandInsertLineBelow => 'Insérer une ligne dessous';
+  @override
+  String get commandInsertLineAbove => 'Insérer une ligne dessus';
+  @override
+  String get commandSelectLine => 'Sélectionner la ligne';
+
+  @override
+  String get commandFormatTable => 'Mettre en forme le tableau';
+  @override
+  String get commandGoToMatchingBracket =>
+      'Aller à la parenthèse correspondante';
+  @override
+  String get commandToggleComment => 'Basculer le commentaire';
+  @override
+  String get commandJoinLines => 'Joindre les lignes';
+  @override
+  String get commandUpperCase => 'Convertir en majuscules';
+  @override
+  String get commandLowerCase => 'Convertir en minuscules';
+  @override
+  String get commandTitleCase => 'Convertir en casse de titre';
+  @override
+  String get commandSortLinesAscending =>
+      'Trier les lignes par ordre croissant';
+  @override
+  String get commandSortLinesDescending =>
+      'Trier les lignes par ordre décroissant';
   @override
   String get toolMindMapSubtitle =>
       'Remplace la liste au curseur par une carte mentale';
@@ -3998,6 +4125,9 @@ final class FrenchStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Collé sous forme de tableau';
+
+  @override
+  String get pastedAsLink => 'Collé sous forme de lien';
 
   @override
   String get pasteAsText => 'Coller comme texte';
@@ -4662,6 +4792,9 @@ final class FrenchStrings extends Strings {
       'cartes.';
   @override
   String get commandNeedPlainNote => 'Nécessite une note ouverte sans type';
+  @override
+  String get commandNeedEditorOpen =>
+      'Nécessite une note ouverte dans l’éditeur';
   @override
   String get studyNothingToday => 'Rien à réviser aujourd’hui';
   @override

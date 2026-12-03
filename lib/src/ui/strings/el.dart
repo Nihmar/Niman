@@ -705,6 +705,42 @@ final class GreekStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Μορφοποίηση';
   @override
+  String get shortcutCursorSection => 'Κέρσορας και επιλογή';
+  @override
+  String get cursorWordLeft => 'Λέξη αριστερά';
+  @override
+  String get cursorWordRight => 'Λέξη δεξιά';
+  @override
+  String get cursorRowStart => 'Αρχή της γραμμής στην οθόνη';
+  @override
+  String get cursorRowEnd => 'Τέλος της γραμμής στην οθόνη';
+  @override
+  String get cursorLineStart => 'Αρχή της γραμμής';
+  @override
+  String get cursorLineEnd => 'Τέλος της γραμμής';
+  @override
+  String get cursorNoteStart => 'Αρχή της σημείωσης';
+  @override
+  String get cursorNoteEnd => 'Τέλος της σημείωσης';
+  @override
+  String get cursorParagraphUp => 'Προηγούμενη παράγραφος';
+  @override
+  String get cursorParagraphDown => 'Επόμενη παράγραφος';
+  @override
+  String get cursorPageUp => 'Σελίδα επάνω';
+  @override
+  String get cursorPageDown => 'Σελίδα κάτω';
+  @override
+  String get cursorDeleteWordBefore => 'Διαγραφή της προηγούμενης λέξης';
+  @override
+  String get cursorDeleteWordAfter => 'Διαγραφή της επόμενης λέξης';
+  @override
+  String get cursorDeleteToLineStart => 'Διαγραφή έως την αρχή της γραμμής';
+  @override
+  String get cursorDeleteToLineEnd => 'Διαγραφή έως το τέλος της γραμμής';
+  @override
+  String cursorSelect(String what) => 'Επιλογή: $what';
+  @override
   String get shortcutFind => 'Εύρεση';
   @override
   String get shortcutReplace => 'Εύρεση και αντικατάσταση';
@@ -1080,6 +1116,16 @@ final class GreekStrings extends Strings {
   String get editorReplaceHint => 'Αντικατάσταση';
   @override
   String get editorFindCaseTooltip => 'Ταύτιση πεζών/κεφαλαίων';
+  @override
+  String get editorFindWholeWordTooltip => 'Ολόκληρες λέξεις';
+  @override
+  String get editorFindRegexTooltip => 'Κανονική έκφραση';
+  @override
+  String get editorFindInSelectionTooltip => 'Στην επιλογή';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Διατήρηση πεζών/κεφαλαίων';
+  @override
+  String get editorFindInvalidPattern => 'Μη έγκυρο μοτίβο';
   @override
   String get editorFindPreviousTooltip => 'Προηγούμενο ταύτιμα';
   @override
@@ -1718,6 +1764,15 @@ final class GreekStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Δείχνει τις ιδιότητες της σημείωσης από πάνω. Κλειστός μέχρι '
       'να τον ανοίξετε, και αποσύρεται με την κύλιση.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Μετατροπή HTML κατά την επικόλληση';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Το κείμενο που αντιγράφεται από μια ιστοσελίδα επικολλάται ως '
+      'Markdown. Η εντολή «Επικόλληση ως Markdown» επικολλά τότε απλό '
+      'κείμενο.';
   @override
   String get frontmatterShowRaw => 'Ακατέργαστο YAML';
   @override
@@ -2353,6 +2408,10 @@ final class GreekStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       'Το $keys είναι επίσης «$what» στα πεδία κειμένου και στον '
       'επεξεργαστή. Εκεί θα το πάρει η εντολή σας.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      'Το $keys είναι επίσης «$what» στα πεδία κειμένου και στον επεξεργαστή. '
+      'Εκεί θα το πάρει αυτό το πλήκτρο του κέρσορα.';
   @override
   String get openFileMissing =>
       'Το αρχείο αυτής της σημείωσης δεν βρίσκεται στον δίσκο';
@@ -3594,6 +3653,37 @@ final class GreekStrings extends Strings {
   String get commandInsertDiagram => 'Εισαγωγή διαγράμματος (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Επέκταση επιλογής';
+
+  @override
+  String get commandShrinkSelection => 'Συρρίκνωση επιλογής';
+
+  @override
+  String get commandGoToHeading => 'Μετάβαση σε τίτλο';
+
+  @override
+  String get commandGoToLine => 'Μετάβαση σε γραμμή';
+
+  @override
+  String get commandNextHeading => 'Επόμενος τίτλος';
+
+  @override
+  String get commandPreviousHeading => 'Προηγούμενος τίτλος';
+
+  @override
+  String get commandToggleFold => 'Αναδίπλωση/Ξεδίπλωση';
+
+  @override
+  String get commandFoldAll => 'Αναδίπλωση όλων';
+
+  @override
+  String get commandUnfoldAll => 'Ξεδίπλωση όλων';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Γραμμή $line από $lines. Πληκτρολογήστε αριθμό γραμμής ή γραμμή:στήλη.';
+
+  @override
   String get commandInsertColumns => 'Εισαγωγή στηλών';
 
   @override
@@ -3607,6 +3697,42 @@ final class GreekStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Μετατροπή λίστας σε νοητικό χάρτη';
+  @override
+  String get commandMoveLineUp => 'Μετακίνηση γραμμής προς τα πάνω';
+  @override
+  String get commandMoveLineDown => 'Μετακίνηση γραμμής προς τα κάτω';
+  @override
+  String get commandDuplicateLineUp => 'Αντιγραφή γραμμής προς τα πάνω';
+  @override
+  String get commandDuplicateLineDown => 'Αντιγραφή γραμμής προς τα κάτω';
+  @override
+  String get commandDeleteLine => 'Διαγραφή γραμμής';
+  @override
+  String get commandInsertLineBelow => 'Εισαγωγή γραμμής από κάτω';
+  @override
+  String get commandInsertLineAbove => 'Εισαγωγή γραμμής από πάνω';
+  @override
+  String get commandSelectLine => 'Επιλογή γραμμής';
+
+  @override
+  String get commandFormatTable => 'Μορφοποίηση πίνακα';
+  @override
+  String get commandGoToMatchingBracket => 'Μετάβαση στην αντίστοιχη παρένθεση';
+  @override
+  String get commandToggleComment => 'Εναλλαγή σχολίου';
+  @override
+  String get commandJoinLines => 'Συγχώνευση γραμμών';
+  @override
+  String get commandUpperCase => 'Μετατροπή σε κεφαλαία';
+  @override
+  String get commandLowerCase => 'Μετατροπή σε πεζά';
+  @override
+  String get commandTitleCase => 'Μετατροπή σε κεφαλαίο αρχικό γράμμα';
+  @override
+  String get commandSortLinesAscending => 'Ταξινόμηση γραμμών σε αύξουσα σειρά';
+  @override
+  String get commandSortLinesDescending =>
+      'Ταξινόμηση γραμμών σε φθίνουσα σειρά';
   @override
   String get toolMindMapSubtitle =>
       'Αντικαθιστά τη λίστα στον δείκτη με νοητικό χάρτη';
@@ -4009,6 +4135,9 @@ final class GreekStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Επικολλήθηκε ως πίνακας';
+
+  @override
+  String get pastedAsLink => 'Επικολλήθηκε ως σύνδεσμος';
 
   @override
   String get pasteAsText => 'Επικόλληση ως κείμενο';
@@ -4674,6 +4803,9 @@ final class GreekStrings extends Strings {
       'Αυτή η σημείωση δεν έχει πίνακα, γραμμή :: ή επισήμανση για κάρτες.';
   @override
   String get commandNeedPlainNote => 'Απαιτεί ανοιχτή σημείωση χωρίς τύπο';
+  @override
+  String get commandNeedEditorOpen =>
+      'Απαιτεί σημείωση ανοιχτή στον επεξεργαστή';
   @override
   String get studyNothingToday => 'Τίποτα για μελέτη σήμερα';
   @override

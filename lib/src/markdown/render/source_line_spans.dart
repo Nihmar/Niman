@@ -28,6 +28,7 @@ typedef _Ink = ({
   (int, int)? selected,
   (int, int)? composing,
   List<(int, int, bool)> found,
+  (int, int)? scope,
 });
 
 /// The colour a selected run is painted with.
@@ -37,6 +38,13 @@ const Color _selectionColor = Color(0x553B82F6);
 /// one the bar is on.
 const Color _matchColor = Color(0x55FFB300);
 const Color _currentMatchColor = Color(0xAAFF8F00);
+
+/// How opaque the box around a bracket is: the theme's dim colour behind a
+/// pair, the error colour behind a bracket with none (#1405).
+const double _bracketAlpha = 0.4;
+
+/// The range a search in the selection is held to, behind the matches.
+const Color _scopeColor = Color(0x22FFB300);
 
 /// The line's runs, as the paragraph draws them.
 extension SourceLineSpans on SourceLine {
@@ -75,6 +83,7 @@ extension SourceLineSpans on SourceLine {
               match.$3,
             ),
       ],
+      scope: _clipTo(scope, start, end),
     );
     var at = start;
     for (final token in styled.tokens) {
@@ -258,11 +267,17 @@ extension SourceLineSpans on SourceLine {
     final chosen = ink == null ? selected : ink.selected;
     final written = ink == null ? composing : ink.composing;
     final matches = ink == null ? found : ink.found;
+    final held = ink == null ? scope : ink.scope;
+    // A table row's pieces box no bracket: the rows `live` lays out in
+    // columns are not drawn as source.
+    final boxes = ink == null ? brackets : const <(int, bool)>[];
     final cuts = <int>{start, end};
     for (final range in <(int, int)?>[
       chosen,
       written,
+      held,
       for (final match in matches) (match.$1, match.$2),
+      for (final box in boxes) (box.$1, box.$1 + 1),
       for (final hidden in concealed) (hidden.$1, hidden.$2),
     ]) {
       if (range == null) continue;
@@ -285,6 +300,11 @@ extension SourceLineSpans on SourceLine {
           whole = hidden.whole;
         }
       }
+      if (inside(held)) {
+        piece = (piece ?? const TextStyle()).copyWith(
+          background: Paint()..color = _scopeColor,
+        );
+      }
       if (inside(chosen)) {
         piece = (piece ?? const TextStyle()).copyWith(
           background: Paint()..color = _selectionColor,
@@ -297,6 +317,17 @@ extension SourceLineSpans on SourceLine {
           piece = (piece ?? const TextStyle()).copyWith(
             background: Paint()
               ..color = match.$3 ? _currentMatchColor : _matchColor,
+          );
+        }
+      }
+      // The caret's bracket and its pair; one with none is told apart.
+      for (final box in boxes) {
+        if (from >= box.$1 && to <= box.$1 + 1) {
+          piece = (piece ?? const TextStyle()).copyWith(
+            background: Paint()
+              ..color = box.$2
+                  ? theme.markerDim.withValues(alpha: _bracketAlpha)
+                  : misspelledColor.withValues(alpha: _bracketAlpha),
           );
         }
       }

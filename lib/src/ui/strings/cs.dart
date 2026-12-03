@@ -687,6 +687,42 @@ final class CzechStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formátování';
   @override
+  String get shortcutCursorSection => 'Kurzor a výběr';
+  @override
+  String get cursorWordLeft => 'Slovo doleva';
+  @override
+  String get cursorWordRight => 'Slovo doprava';
+  @override
+  String get cursorRowStart => 'Začátek zobrazeného řádku';
+  @override
+  String get cursorRowEnd => 'Konec zobrazeného řádku';
+  @override
+  String get cursorLineStart => 'Začátek řádku';
+  @override
+  String get cursorLineEnd => 'Konec řádku';
+  @override
+  String get cursorNoteStart => 'Začátek poznámky';
+  @override
+  String get cursorNoteEnd => 'Konec poznámky';
+  @override
+  String get cursorParagraphUp => 'Předchozí odstavec';
+  @override
+  String get cursorParagraphDown => 'Další odstavec';
+  @override
+  String get cursorPageUp => 'Stránka nahoru';
+  @override
+  String get cursorPageDown => 'Stránka dolů';
+  @override
+  String get cursorDeleteWordBefore => 'Smazat slovo před';
+  @override
+  String get cursorDeleteWordAfter => 'Smazat slovo za';
+  @override
+  String get cursorDeleteToLineStart => 'Smazat do začátku řádku';
+  @override
+  String get cursorDeleteToLineEnd => 'Smazat do konce řádku';
+  @override
+  String cursorSelect(String what) => 'Vybrat: $what';
+  @override
   String get shortcutFind => 'Hledat';
   @override
   String get shortcutReplace => 'Najít a nahradit';
@@ -1054,6 +1090,16 @@ final class CzechStrings extends Strings {
   String get editorReplaceHint => 'Nahradit';
   @override
   String get editorFindCaseTooltip => 'Rozlišovat velká a malá písmena';
+  @override
+  String get editorFindWholeWordTooltip => 'Celá slova';
+  @override
+  String get editorFindRegexTooltip => 'Regulární výraz';
+  @override
+  String get editorFindInSelectionTooltip => 'Ve výběru';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Zachovat velikost písmen';
+  @override
+  String get editorFindInvalidPattern => 'Neplatný vzor';
   @override
   String get editorFindPreviousTooltip => 'Předchozí shoda';
   @override
@@ -1657,6 +1703,14 @@ final class CzechStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Zobrazuje vlastnosti poznámky nad ní. Zavřený, dokud ho '
       'neotevřete, a ustoupí při posouvání.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Převádět HTML při vkládání';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Text zkopírovaný z webové stránky se vloží jako Markdown. Příkaz '
+      '„Vložit jako Markdown“ pak vloží prostý text.';
   @override
   String get frontmatterShowRaw => 'Surové YAML';
   @override
@@ -2265,6 +2319,10 @@ final class CzechStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys je také $what v textových polích a editoru. Tam ji převezme váš '
       'příkaz.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys je také $what v textových polích a editoru. Tam ji převezme tato '
+      'klávesa kurzoru.';
   @override
   String get openFileMissing => 'Soubor této poznámky na disku není';
   @override
@@ -3473,6 +3531,37 @@ final class CzechStrings extends Strings {
   String get commandInsertDiagram => 'Vložit diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Rozšířit výběr';
+
+  @override
+  String get commandShrinkSelection => 'Zúžit výběr';
+
+  @override
+  String get commandGoToHeading => 'Přejít na nadpis';
+
+  @override
+  String get commandGoToLine => 'Přejít na řádek';
+
+  @override
+  String get commandNextHeading => 'Další nadpis';
+
+  @override
+  String get commandPreviousHeading => 'Předchozí nadpis';
+
+  @override
+  String get commandToggleFold => 'Sbalit nebo rozbalit';
+
+  @override
+  String get commandFoldAll => 'Sbalit vše';
+
+  @override
+  String get commandUnfoldAll => 'Rozbalit vše';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Řádek $line z $lines. Zadejte číslo řádku nebo řádek:sloupec.';
+
+  @override
   String get commandInsertColumns => 'Vložit sloupce';
 
   @override
@@ -3487,6 +3576,41 @@ final class CzechStrings extends Strings {
   @override
   String get commandConvertListToMindMap =>
       'Převést seznam na myšlenkovou mapu';
+  @override
+  String get commandMoveLineUp => 'Přesunout řádek nahoru';
+  @override
+  String get commandMoveLineDown => 'Přesunout řádek dolů';
+  @override
+  String get commandDuplicateLineUp => 'Duplikovat řádek nahoru';
+  @override
+  String get commandDuplicateLineDown => 'Duplikovat řádek dolů';
+  @override
+  String get commandDeleteLine => 'Smazat řádek';
+  @override
+  String get commandInsertLineBelow => 'Vložit řádek pod';
+  @override
+  String get commandInsertLineAbove => 'Vložit řádek nad';
+  @override
+  String get commandSelectLine => 'Vybrat řádek';
+
+  @override
+  String get commandFormatTable => 'Formátovat tabulku';
+  @override
+  String get commandGoToMatchingBracket => 'Přejít na odpovídající závorku';
+  @override
+  String get commandToggleComment => 'Přepnout komentář';
+  @override
+  String get commandJoinLines => 'Spojit řádky';
+  @override
+  String get commandUpperCase => 'Převést na velká písmena';
+  @override
+  String get commandLowerCase => 'Převést na malá písmena';
+  @override
+  String get commandTitleCase => 'Převést na velká počáteční písmena';
+  @override
+  String get commandSortLinesAscending => 'Seřadit řádky vzestupně';
+  @override
+  String get commandSortLinesDescending => 'Seřadit řádky sestupně';
   @override
   String get toolMindMapSubtitle =>
       'Nahradí seznam na kurzoru myšlenkovou mapou';
@@ -3875,6 +3999,9 @@ final class CzechStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Vloženo jako tabulka';
+
+  @override
+  String get pastedAsLink => 'Vloženo jako odkaz';
 
   @override
   String get pasteAsText => 'Vložit jako text';
@@ -4519,6 +4646,8 @@ final class CzechStrings extends Strings {
       'vznikly kartičky.';
   @override
   String get commandNeedPlainNote => 'Vyžaduje otevřenou poznámku bez typu';
+  @override
+  String get commandNeedEditorOpen => 'Vyžaduje poznámku otevřenou v editoru';
   @override
   String get studyNothingToday => 'Dnes není co studovat';
   @override

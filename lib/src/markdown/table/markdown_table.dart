@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/markdown/table/cell_width.dart';
 
 /// How a column's cells are aligned, as its delimiter cell says.
 enum TableAlign {
@@ -131,6 +132,19 @@ final class MarkdownTable {
     delimiters: dropDelimiters ? null : delimiters ?? this.delimiters,
     spaced: spaced,
     delimiterSpaced: delimiterSpaced,
+  );
+
+  /// This table written as Format table writes it (#1407): every column as
+  /// wide as its widest cell and the pipes under one another, the
+  /// delimiter row dashed to match and keeping each column's alignment, a
+  /// space round each cell, the outer pipes on. What the cells say, trimmed,
+  /// is not touched, and writing it again changes nothing.
+  MarkdownTable formatted() => MarkdownTable(
+    header: header,
+    rows: rows,
+    aligns: aligns,
+    padded: true,
+    indent: indent,
   );
 
   /// The table's lines: header, delimiter row, body.
@@ -293,6 +307,7 @@ final class MarkdownTable {
     return true;
   }
 
-  /// How many columns [text] takes: its characters, not its UTF-16 units.
-  static int _widthOf(String text) => text.runes.length;
+  /// How many columns [text] takes in a monospaced face: its grapheme
+  /// clusters, a wide one for two ([cellWidth]).
+  static int _widthOf(String text) => cellWidth(text);
 }

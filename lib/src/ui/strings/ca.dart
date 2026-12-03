@@ -695,6 +695,42 @@ final class CatalanStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Format';
   @override
+  String get shortcutCursorSection => 'Cursor i selecció';
+  @override
+  String get cursorWordLeft => 'Paraula a l’esquerra';
+  @override
+  String get cursorWordRight => 'Paraula a la dreta';
+  @override
+  String get cursorRowStart => 'Inici de la fila';
+  @override
+  String get cursorRowEnd => 'Final de la fila';
+  @override
+  String get cursorLineStart => 'Inici de la línia';
+  @override
+  String get cursorLineEnd => 'Final de la línia';
+  @override
+  String get cursorNoteStart => 'Inici de la nota';
+  @override
+  String get cursorNoteEnd => 'Final de la nota';
+  @override
+  String get cursorParagraphUp => 'Paràgraf anterior';
+  @override
+  String get cursorParagraphDown => 'Paràgraf següent';
+  @override
+  String get cursorPageUp => 'Pàgina amunt';
+  @override
+  String get cursorPageDown => 'Pàgina avall';
+  @override
+  String get cursorDeleteWordBefore => 'Esborra la paraula anterior';
+  @override
+  String get cursorDeleteWordAfter => 'Esborra la paraula següent';
+  @override
+  String get cursorDeleteToLineStart => 'Esborra fins a l’inici de la línia';
+  @override
+  String get cursorDeleteToLineEnd => 'Esborra fins al final de la línia';
+  @override
+  String cursorSelect(String what) => 'Selecciona: $what';
+  @override
   String get shortcutFind => 'Cerca';
   @override
   String get shortcutReplace => 'Cerca i reemplaça';
@@ -1063,6 +1099,16 @@ final class CatalanStrings extends Strings {
   String get editorReplaceHint => 'Reemplaça';
   @override
   String get editorFindCaseTooltip => 'Sensibilitat a majúscules i minúscules';
+  @override
+  String get editorFindWholeWordTooltip => 'Paraula sencera';
+  @override
+  String get editorFindRegexTooltip => 'Expressió regular';
+  @override
+  String get editorFindInSelectionTooltip => 'A la selecció';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Conserva les majúscules';
+  @override
+  String get editorFindInvalidPattern => 'Patró no vàlid';
   @override
   String get editorFindPreviousTooltip => 'Coincidència anterior';
   @override
@@ -1694,6 +1740,14 @@ final class CatalanStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Mostra les propietats de la nota a sobre. Tancat fins que '
       'l’obriu, i s’aparta en desplaçar-vos.';
+
+  @override
+  String get convertHtmlOnPasteTitle => "Converteix l'HTML en enganxar";
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      "El text copiat d'una pàgina web s'enganxa com a Markdown. L'ordre "
+      '«Enganxa com a Markdown» enganxa llavors el text net.';
   @override
   String get frontmatterShowRaw => 'YAML en brut';
   @override
@@ -2314,6 +2368,10 @@ final class CatalanStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys també és $what als camps de text i a l’editor. Allà l’agafarà '
       'la vostra ordre.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys també és $what als camps de text i a l’editor. Allà l’agafarà '
+      'aquesta tecla del cursor.';
   @override
   String get openFileMissing => 'El fitxer d’aquesta nota no és al disc';
   @override
@@ -3532,6 +3590,37 @@ final class CatalanStrings extends Strings {
   String get commandInsertDiagram => 'Insereix diagrama (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Amplia la selecció';
+
+  @override
+  String get commandShrinkSelection => 'Redueix la selecció';
+
+  @override
+  String get commandGoToHeading => 'Ves al títol';
+
+  @override
+  String get commandGoToLine => 'Ves a la línia';
+
+  @override
+  String get commandNextHeading => 'Títol següent';
+
+  @override
+  String get commandPreviousHeading => 'Títol anterior';
+
+  @override
+  String get commandToggleFold => 'Alterna el plegament';
+
+  @override
+  String get commandFoldAll => 'Plega-ho tot';
+
+  @override
+  String get commandUnfoldAll => 'Desplega-ho tot';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Línia $line de $lines. Escriviu un número de línia o línia:columna.';
+
+  @override
   String get commandInsertColumns => 'Insereix columnes';
 
   @override
@@ -3546,6 +3635,43 @@ final class CatalanStrings extends Strings {
   @override
   String get commandConvertListToMindMap =>
       'Converteix la llista en mapa mental';
+  @override
+  String get commandMoveLineUp => 'Mou la línia amunt';
+  @override
+  String get commandMoveLineDown => 'Mou la línia avall';
+  @override
+  String get commandDuplicateLineUp => 'Duplica la línia amunt';
+  @override
+  String get commandDuplicateLineDown => 'Duplica la línia avall';
+  @override
+  String get commandDeleteLine => 'Elimina la línia';
+  @override
+  String get commandInsertLineBelow => 'Insereix una línia a sota';
+  @override
+  String get commandInsertLineAbove => 'Insereix una línia a sobre';
+  @override
+  String get commandSelectLine => 'Selecciona la línia';
+
+  @override
+  String get commandFormatTable => 'Formata la taula';
+  @override
+  String get commandGoToMatchingBracket => 'Vés al claudàtor corresponent';
+  @override
+  String get commandToggleComment => 'Alterna el comentari';
+  @override
+  String get commandJoinLines => 'Uneix les línies';
+  @override
+  String get commandUpperCase => 'Transforma en majúscules';
+  @override
+  String get commandLowerCase => 'Transforma en minúscules';
+  @override
+  String get commandTitleCase => 'Transforma en format de títol';
+  @override
+  String get commandSortLinesAscending =>
+      'Ordena les línies de manera ascendent';
+  @override
+  String get commandSortLinesDescending =>
+      'Ordena les línies de manera descendent';
   @override
   String get toolMindMapSubtitle =>
       'Reemplaça la llista del cursor per un mapa mental';
@@ -3947,6 +4073,9 @@ final class CatalanStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Enganxat com a taula';
+
+  @override
+  String get pastedAsLink => 'Enganxat com a enllaç';
 
   @override
   String get pasteAsText => 'Enganxa com a text';
@@ -4607,6 +4736,8 @@ final class CatalanStrings extends Strings {
       'targetes.';
   @override
   String get commandNeedPlainNote => 'Cal una nota oberta sense tipus';
+  @override
+  String get commandNeedEditorOpen => 'Cal una nota oberta a l’editor';
   @override
   String get studyNothingToday => 'Avui no hi ha res per estudiar';
   @override

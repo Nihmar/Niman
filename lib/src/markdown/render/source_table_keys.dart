@@ -4,9 +4,10 @@ import 'package:niman/src/markdown/render/live_table_commands.dart';
 import 'package:niman/src/markdown/render/live_tables.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 
-/// The source view's keys in a table `live` draws (#261): Tab to the next
-/// cell, Enter to the one below, Shift+Enter out of the table — and the
-/// commands on the table the caret is in, which its menus offer.
+/// The source view's keys in a table (#261): Tab to the next cell, which
+/// `source` has too (#1407), Enter to the one below and Shift+Enter out of
+/// the table, which `live` draws — and the commands on the table the caret is
+/// in, which its menus offer, and Format table.
 ///
 /// The view owns it and calls it from its keys; it moves the caret and
 /// edits the note through the narrow callbacks it is handed.
@@ -49,8 +50,11 @@ final class SourceTableKeys {
   /// The table the caret is in and what can be done to it, in `live`; null
   /// anywhere else (#261). A menu reads it as it opens, so it is the
   /// caret's cell now.
-  LiveTableCommands? commands() {
-    if (!_live()) return null;
+  LiveTableCommands? commands() => _live() ? _tableAtCaret() : null;
+
+  /// The table the caret is in, in either editor: what Tab and Format table
+  /// work on, where a table is text as much as a grid.
+  LiveTableCommands? _tableAtCaret() {
     final buffer = _buffer();
     final offset = _selection().extent.clamp(0, buffer.length);
     return LiveTableCommands.at(
@@ -62,13 +66,14 @@ final class SourceTableKeys {
     );
   }
 
-  /// Tab and Shift+Tab: the next cell or the one before in a table in
-  /// `live`, its text selected so what is typed replaces it; past the last
-  /// cell a new row, as a spreadsheet goes on. Anywhere else the line's
-  /// indent, as before.
+  /// Tab and Shift+Tab: the next cell or the one before in a table, its
+  /// text selected so what is typed replaces it; past the last cell a new
+  /// row, as a spreadsheet goes on. The same in `source` as in `live`
+  /// (#1407), except with several lines selected, which are indented there.
+  /// Anywhere else the line's indent, as before.
   void tab({required bool forward}) {
-    final commands = this.commands();
-    if (commands == null) {
+    final commands = _tableAtCaret();
+    if (commands == null || (!_live() && _spansLines())) {
       _indent(outdent: !forward);
       return;
     }
@@ -96,6 +101,24 @@ final class SourceTableKeys {
     final (start, end) = cells[column.clamp(0, cells.length - 1)];
     final lineStart = buffer.offsetOfLine(rows[row]);
     _select(SelectionModel(anchor: lineStart + start, extent: lineStart + end));
+  }
+
+  /// Whether the selection is on more than one line.
+  bool _spansLines() {
+    final selection = _selection();
+    final buffer = _buffer();
+    return buffer.lineOf(selection.start.clamp(0, buffer.length)) !=
+        buffer.lineOf(selection.end.clamp(0, buffer.length));
+  }
+
+  /// Format table (#1407): the table the caret is in, in either editor,
+  /// padded so its pipes stand under one another, one edit. Answers whether
+  /// the caret was in one.
+  bool format() {
+    final commands = _tableAtCaret();
+    if (commands == null) return false;
+    commands.format();
+    return true;
   }
 
   /// The lines of table [block] that are rows: all of them but the

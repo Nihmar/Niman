@@ -13,6 +13,7 @@ import 'package:niman/src/editor/task_items_edit.dart';
 import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
+import 'package:niman/src/ui/note_editor_handle.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
 import 'package:niman/src/ui/note_footer.dart';
 import 'package:niman/src/ui/note_links.dart';
@@ -257,7 +258,7 @@ final class NoteView extends StatefulWidget {
 }
 
 final class _NoteViewState extends State<NoteView>
-    with WidgetsBindingObserver
+    with WidgetsBindingObserver, NoteEditorHandle
     implements NoteViewHandle {
   /// The note view's collaborators and how they are wired (#1257).
   late final NoteViewParts _parts = NoteViewParts(
@@ -296,6 +297,9 @@ final class _NoteViewState extends State<NoteView>
       _parts.links.resolveEmbed(target);
 
   @override
+  NoteViewParts get editorParts => _parts;
+
+  @override
   void jumpToHeading(int line) => _parts.links.jumpToHeading(line);
 
   @override
@@ -305,18 +309,8 @@ final class _NoteViewState extends State<NoteView>
   void applyKindEdit(String newText) => _parts.applyKindEdit(newText);
 
   @override
-  void insertAtCaret(String markdown) =>
-      _parts.commands.insertSnippetAtCaret(markdown);
-
-  @override
-  void insertColumns() => _parts.commands.insertColumnsAtCaret();
-
-  @override
-  void insertEisenhower() => _parts.commands.insertEisenhowerMatrixAtCaret();
-
-  @override
   Future<bool> attachFiles(List<String> paths) =>
-      canInsert ? _parts.attach.attach(paths) : Future.value(false);
+      canInsert ? _parts.clipboard.attach.attach(paths) : Future.value(false);
 
   @override
   PastedText? pasteText(String text) => _parts.inserts.pasteText(text);
@@ -490,7 +484,13 @@ final class _NoteViewState extends State<NoteView>
       _parts.place.hand(oldWidget.path);
       // Persist the outgoing note under its own path before the buffer is
       // replaced by the incoming one: the _load below resets it.
-      _closed(oldWidget.path, _parts.saves.saveOutgoing(oldWidget.path));
+      _closed(
+        oldWidget.path,
+        _parts.closing(
+          oldWidget.path,
+          () => _parts.saves.saveOutgoing(oldWidget.path),
+        ),
+      );
       // The tracker now sees the incoming path (the adapter reads it
       // live) — re-read the dirty set so the guard does not act on the
       // outgoing note.
@@ -569,7 +569,7 @@ final class _NoteViewState extends State<NoteView>
     _parts.saves.cancel();
     _parts.previewTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
-    _closed(widget.path, _parts.saves.close());
+    _closed(widget.path, _parts.closing(widget.path, _parts.saves.close));
     _parts.session
       ..removeListener(_parts.onSession)
       ..dispose();

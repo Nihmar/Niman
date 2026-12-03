@@ -3,6 +3,9 @@
 // note has a tab, and the library loading with a note the index no longer
 // holds (#372).
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/markdown/edit/closed_note_histories.dart';
+import 'package:niman/src/markdown/edit/edit_history.dart';
+import 'package:niman/src/markdown/note_fingerprint.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/workspace/note_memento.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -33,6 +36,47 @@ void main() {
       expect(session.workspacesByRoot.containsKey(null), isFalse);
     },
   );
+
+  // #1406: what the app kept of a closed note's undo follows the note when it
+  // is renamed or moved, and goes with it when it is deleted.
+  group('the undo of a closed note follows its note', () {
+    const root = '/lib/undo';
+    late ShellWorkspace workspace;
+
+    Future<void> keepUndoOf(String path) async {
+      final history = EditHistory()
+        ..record(const EditRecord(start: 0, inserted: 'x'));
+      ClosedNoteHistories.shared.park(
+        root,
+        path,
+        history,
+        Future<NoteFingerprint?>.value(const NoteFingerprint(1, 1)),
+      );
+    }
+
+    setUp(() async {
+      ClosedNoteHistories.shared.clear();
+      final session = FakeLibrarySession();
+      addTearDown(session.dispose);
+      await session.open(root, create: false);
+      workspace = ShellWorkspace(session);
+      addTearDown(workspace.dispose);
+    });
+    tearDown(ClosedNoteHistories.shared.clear);
+
+    test('a rename carries it', () async {
+      await keepUndoOf('a.md');
+      workspace.moved('a.md', 'b.md');
+      expect(ClosedNoteHistories.shared.has(root, 'a.md'), isFalse);
+      expect(ClosedNoteHistories.shared.has(root, 'b.md'), isTrue);
+    });
+
+    test('a delete drops it', () async {
+      await keepUndoOf('a.md');
+      workspace.deleted('a.md');
+      expect(ClosedNoteHistories.shared.has(root, 'a.md'), isFalse);
+    });
+  });
 
   // #1082: a phone keeps every note it opened, and nothing closed them.
   group('the phone’s open notes are capped', () {

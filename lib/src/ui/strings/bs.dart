@@ -692,6 +692,42 @@ final class BosnianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatiranje';
   @override
+  String get shortcutCursorSection => 'Kursor i odabir';
+  @override
+  String get cursorWordLeft => 'Riječ ulijevo';
+  @override
+  String get cursorWordRight => 'Riječ udesno';
+  @override
+  String get cursorRowStart => 'Početak prikazanog reda';
+  @override
+  String get cursorRowEnd => 'Kraj prikazanog reda';
+  @override
+  String get cursorLineStart => 'Početak reda';
+  @override
+  String get cursorLineEnd => 'Kraj reda';
+  @override
+  String get cursorNoteStart => 'Početak bilješke';
+  @override
+  String get cursorNoteEnd => 'Kraj bilješke';
+  @override
+  String get cursorParagraphUp => 'Prethodni odlomak';
+  @override
+  String get cursorParagraphDown => 'Sljedeći odlomak';
+  @override
+  String get cursorPageUp => 'Stranica gore';
+  @override
+  String get cursorPageDown => 'Stranica dolje';
+  @override
+  String get cursorDeleteWordBefore => 'Izbriši riječ prije';
+  @override
+  String get cursorDeleteWordAfter => 'Izbriši riječ poslije';
+  @override
+  String get cursorDeleteToLineStart => 'Izbriši do početka reda';
+  @override
+  String get cursorDeleteToLineEnd => 'Izbriši do kraja reda';
+  @override
+  String cursorSelect(String what) => 'Odaberi: $what';
+  @override
   String get shortcutFind => 'Pretraga';
   @override
   String get shortcutReplace => 'Pronađi i zamijeni';
@@ -1058,6 +1094,16 @@ final class BosnianStrings extends Strings {
   String get editorReplaceHint => 'Zamijeni';
   @override
   String get editorFindCaseTooltip => 'Razlikuj veličinu slova';
+  @override
+  String get editorFindWholeWordTooltip => 'Cijele riječi';
+  @override
+  String get editorFindRegexTooltip => 'Regularni izraz';
+  @override
+  String get editorFindInSelectionTooltip => 'U odabiru';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Sačuvaj velika i mala slova';
+  @override
+  String get editorFindInvalidPattern => 'Neispravan obrazac';
   @override
   String get editorFindPreviousTooltip => 'Prethodno podudaranje';
   @override
@@ -1665,6 +1711,14 @@ final class BosnianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Prikazuje svojstva bilješke iznad nje. Zatvoren dok ga ne '
       'otvorite, a sklanja se kad skrolujete.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Pretvori HTML pri lijepljenju';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Tekst kopiran s web stranice zalijepi se kao Markdown. Naredba '
+      '„Zalijepi kao Markdown“ tada lijepi običan tekst.';
   @override
   String get frontmatterShowRaw => 'Sirovi YAML';
   @override
@@ -2275,6 +2329,10 @@ final class BosnianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys je i $what u tekstualnim poljima i uređivaču. Tamo će je '
       'preuzeti vaša naredba.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys je i $what u tekstualnim poljima i uređivaču. Tamo će je preuzeti '
+      'ovaj taster kursora.';
   @override
   String get openFileMissing => 'Datoteka ove bilješke nije na disku';
   @override
@@ -3502,6 +3560,37 @@ final class BosnianStrings extends Strings {
   String get commandInsertDiagram => 'Umetni dijagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Proširi odabir';
+
+  @override
+  String get commandShrinkSelection => 'Suzi odabir';
+
+  @override
+  String get commandGoToHeading => 'Idi na naslov';
+
+  @override
+  String get commandGoToLine => 'Idi na red';
+
+  @override
+  String get commandNextHeading => 'Sljedeći naslov';
+
+  @override
+  String get commandPreviousHeading => 'Prethodni naslov';
+
+  @override
+  String get commandToggleFold => 'Sažmi ili proširi';
+
+  @override
+  String get commandFoldAll => 'Sažmi sve';
+
+  @override
+  String get commandUnfoldAll => 'Proširi sve';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Red $line od $lines. Upišite broj reda ili red:kolona.';
+
+  @override
   String get commandInsertColumns => 'Umetni kolone';
 
   @override
@@ -3515,6 +3604,41 @@ final class BosnianStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Pretvori listu u mentalnu mapu';
+  @override
+  String get commandMoveLineUp => 'Pomjeri red gore';
+  @override
+  String get commandMoveLineDown => 'Pomjeri red dolje';
+  @override
+  String get commandDuplicateLineUp => 'Dupliraj red prema gore';
+  @override
+  String get commandDuplicateLineDown => 'Dupliraj red prema dolje';
+  @override
+  String get commandDeleteLine => 'Izbriši red';
+  @override
+  String get commandInsertLineBelow => 'Umetni red ispod';
+  @override
+  String get commandInsertLineAbove => 'Umetni red iznad';
+  @override
+  String get commandSelectLine => 'Odaberi red';
+
+  @override
+  String get commandFormatTable => 'Formatiraj tabelu';
+  @override
+  String get commandGoToMatchingBracket => 'Idi na odgovarajuću zagradu';
+  @override
+  String get commandToggleComment => 'Uključi/isključi komentar';
+  @override
+  String get commandJoinLines => 'Spoji redove';
+  @override
+  String get commandUpperCase => 'Pretvori u velika slova';
+  @override
+  String get commandLowerCase => 'Pretvori u mala slova';
+  @override
+  String get commandTitleCase => 'Pretvori u velika početna slova';
+  @override
+  String get commandSortLinesAscending => 'Sortiraj redove uzlazno';
+  @override
+  String get commandSortLinesDescending => 'Sortiraj redove silazno';
   @override
   String get toolMindMapSubtitle =>
       'Zamjenjuje listu na kursoru mentalnom mapom';
@@ -3902,6 +4026,9 @@ final class BosnianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Zalijepljeno kao tabela';
+
+  @override
+  String get pastedAsLink => 'Zalijepljeno kao veza';
 
   @override
   String get pasteAsText => 'Zalijepi kao tekst';
@@ -4549,6 +4676,8 @@ final class BosnianStrings extends Strings {
       'kartice.';
   @override
   String get commandNeedPlainNote => 'Zahtijeva otvorenu bilješku bez tipa';
+  @override
+  String get commandNeedEditorOpen => 'Zahtijeva bilješku otvorenu u uređivaču';
   @override
   String get studyNothingToday => 'Danas nema ništa za učenje';
   @override

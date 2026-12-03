@@ -20,6 +20,9 @@ final class SourceEdit {
     required this.removedLines,
     required this.insertedLines,
     required this.revision,
+    this.start = -1,
+    this.removedLength = 0,
+    this.insertedLength = 0,
   });
 
   /// The line the edit began on, in the coordinates *before* it was applied.
@@ -35,6 +38,17 @@ final class SourceEdit {
 
   /// The buffer revision the edit produced.
   final int revision;
+
+  /// The offset the edit began at, in the coordinates *before* it was applied
+  /// (what a find range follows an edit by, #1394); negative when the edit
+  /// does not say.
+  final int start;
+
+  /// How many code units the edit took out, from [start].
+  final int removedLength;
+
+  /// How many code units it put in, from [start].
+  final int insertedLength;
 
   /// How many lines the document gained: negative when it lost some.
   int get lineDelta => insertedLines - removedLines;

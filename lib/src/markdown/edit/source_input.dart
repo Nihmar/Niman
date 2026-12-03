@@ -56,6 +56,7 @@ final class SourceInput implements DeltaTextInputClient {
     this.onNewline,
     this.onTyped,
     this.onSelector,
+    this.onFloatingCursor,
     this.reach,
   });
 
@@ -94,6 +95,10 @@ final class SourceInput implements DeltaTextInputClient {
   /// Asked for what macOS and iOS ask of a text field by name — the text
   /// system's `moveToBeginningOfLine:`, `deleteWordBackward:` (#1351).
   final void Function(String selector)? onSelector;
+
+  /// Given what iOS reports of the floating cursor — the space bar held down
+  /// as a trackpad: where the finger is, from its start to its end (#1399).
+  final void Function(RawFloatingCursorPoint point)? onFloatingCursor;
 
   /// Where the caret is now.
   final SelectionModel Function() selection;
@@ -819,7 +824,8 @@ final class SourceInput implements DeltaTextInputClient {
   void performPrivateCommand(String action, Map<String, dynamic> data) {}
 
   @override
-  void updateFloatingCursor(RawFloatingCursorPoint point) {}
+  void updateFloatingCursor(RawFloatingCursorPoint point) =>
+      onFloatingCursor?.call(point);
 
   @override
   void showAutocorrectionPromptRect(int start, int end) {}

@@ -64,6 +64,15 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.switchEditor ||
   AppCommand.typewriterMode ||
   AppCommand.formatNote ||
+  AppCommand.expandSelection ||
+  AppCommand.shrinkSelection ||
+  AppCommand.goToHeading ||
+  AppCommand.goToLine ||
+  AppCommand.nextHeading ||
+  AppCommand.previousHeading ||
+  AppCommand.toggleFold ||
+  AppCommand.foldAll ||
+  AppCommand.unfoldAll ||
   AppCommand.insertDiagram ||
   AppCommand.insertMindMap ||
   AppCommand.insertColumns ||
@@ -71,6 +80,23 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.convertListToMindMap ||
   AppCommand.moveToTasks ||
   AppCommand.pasteAsMarkdown ||
+  AppCommand.moveLineUp ||
+  AppCommand.moveLineDown ||
+  AppCommand.duplicateLineUp ||
+  AppCommand.duplicateLineDown ||
+  AppCommand.deleteLine ||
+  AppCommand.insertLineBelow ||
+  AppCommand.insertLineAbove ||
+  AppCommand.selectLine ||
+  AppCommand.goToMatchingBracket ||
+  AppCommand.formatTable ||
+  AppCommand.toggleComment ||
+  AppCommand.joinLines ||
+  AppCommand.changeToUpperCase ||
+  AppCommand.changeToLowerCase ||
+  AppCommand.changeToTitleCase ||
+  AppCommand.sortLinesAscending ||
+  AppCommand.sortLinesDescending ||
   AppCommand.markdownCheatsheet => PaletteGroup.editor,
   AppCommand.toggleSidebar ||
   AppCommand.toggleDock ||
@@ -129,6 +155,8 @@ bool paletteAsks(AppCommand command) => switch (command) {
   AppCommand.convertEpub ||
   AppCommand.convertHtml ||
   AppCommand.openFile ||
+  AppCommand.goToHeading ||
+  AppCommand.goToLine ||
   AppCommand.switchLibrary => true,
   _ => false,
 };

@@ -36,20 +36,41 @@ final pasteServicesProvider = Provider<PasteServices>(
 
 /// Pastes the clipboard into [note] as Markdown, and says so with Undo;
 /// with no HTML on the clipboard, pastes its plain text and says nothing.
+///
+/// With [plainOnly], the library having HTML converted on every paste
+/// (#1397), it is the other way: the clipboard's plain text, as it is.
 Future<void> pasteAsMarkdown(
   BuildContext context,
   NoteViewHandle note,
-  PasteServices services,
-) async {
+  PasteServices services, {
+  bool plainOnly = false,
+}) async {
   if (!note.canInsert) return;
-  final clip = await services.html.read();
+  final clip = plainOnly ? null : await services.html.read();
   final plain = await services.plainText();
   final choice = choosePaste(clip: clip, plain: plain);
   if (choice == null || !context.mounted) return;
   final pasted = note.pasteText(choice.text);
   if (pasted == null || !choice.markdown) return;
+  offerPlainText(
+    ScaffoldMessenger.maybeOf(context),
+    choice,
+    plain,
+    () => note.replacePasted(pasted, plain ?? ''),
+  );
+}
+
+/// Says that [choice], the clipboard's HTML as Markdown, was pasted, with an
+/// Undo that runs [undo] — which puts [plain], the clipboard's text, in its
+/// place — when there is a plain text to put.
+void offerPlainText(
+  ScaffoldMessengerState? messenger,
+  PasteChoice choice,
+  String? plain,
+  VoidCallback undo,
+) {
   final link = choice.link;
-  ScaffoldMessenger.maybeOf(context)
+  messenger
     ?..hideCurrentSnackBar()
     ..showSnackBar(
       SnackBar(
@@ -63,10 +84,7 @@ Future<void> pasteAsMarkdown(
         ),
         action: plain == null || plain.isEmpty
             ? null
-            : SnackBarAction(
-                label: AppStrings.actionUndo,
-                onPressed: () => note.replacePasted(pasted, plain),
-              ),
+            : SnackBarAction(label: AppStrings.actionUndo, onPressed: undo),
       ),
     );
 }

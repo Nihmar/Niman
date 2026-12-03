@@ -682,6 +682,42 @@ final class LatvianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatējums';
   @override
+  String get shortcutCursorSection => 'Kursors un atlase';
+  @override
+  String get cursorWordLeft => 'Vārds pa kreisi';
+  @override
+  String get cursorWordRight => 'Vārds pa labi';
+  @override
+  String get cursorRowStart => 'Parādītās rindas sākums';
+  @override
+  String get cursorRowEnd => 'Parādītās rindas beigas';
+  @override
+  String get cursorLineStart => 'Rindas sākums';
+  @override
+  String get cursorLineEnd => 'Rindas beigas';
+  @override
+  String get cursorNoteStart => 'Piezīmes sākums';
+  @override
+  String get cursorNoteEnd => 'Piezīmes beigas';
+  @override
+  String get cursorParagraphUp => 'Iepriekšējā rindkopa';
+  @override
+  String get cursorParagraphDown => 'Nākamā rindkopa';
+  @override
+  String get cursorPageUp => 'Lapa uz augšu';
+  @override
+  String get cursorPageDown => 'Lapa uz leju';
+  @override
+  String get cursorDeleteWordBefore => 'Dzēst vārdu pirms';
+  @override
+  String get cursorDeleteWordAfter => 'Dzēst vārdu pēc';
+  @override
+  String get cursorDeleteToLineStart => 'Dzēst līdz rindas sākumam';
+  @override
+  String get cursorDeleteToLineEnd => 'Dzēst līdz rindas beigām';
+  @override
+  String cursorSelect(String what) => 'Atlasīt: $what';
+  @override
   String get shortcutFind => 'Meklēt';
   @override
   String get shortcutReplace => 'Meklēt un aizstāt';
@@ -1050,6 +1086,16 @@ final class LatvianStrings extends Strings {
   String get editorReplaceHint => 'Aizstāt';
   @override
   String get editorFindCaseTooltip => 'Atšķirt lielos un mazos burtus';
+  @override
+  String get editorFindWholeWordTooltip => 'Veseli vārdi';
+  @override
+  String get editorFindRegexTooltip => 'Regulārā izteiksme';
+  @override
+  String get editorFindInSelectionTooltip => 'Atlasē';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Saglabāt burtu reģistru';
+  @override
+  String get editorFindInvalidPattern => 'Nederīgs šablons';
   @override
   String get editorFindPreviousTooltip => 'Iepriekšējais rezultāts';
   @override
@@ -1657,6 +1703,14 @@ final class LatvianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Rāda piezīmes rekvizītus virs tās. Aizvērts, līdz to atverat, '
       'un aiziet, kad ritina.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Pārvērst HTML ielīmējot';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'No tīmekļa lapas nokopēts teksts tiek ielīmēts kā Markdown. '
+      'Komanda “Ielīmēt kā Markdown” tad ielīmē vienkāršu tekstu.';
   @override
   String get frontmatterShowRaw => 'Neapstrādāts YAML';
   @override
@@ -2266,6 +2320,10 @@ final class LatvianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys teksta laukos un redaktorā ir arī $what. Tur to pārņems jūsu '
       'komanda.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys teksta laukos un redaktorā ir arī $what. Tur to pārņems šis '
+      'kursora taustiņš.';
   @override
   String get openFileMissing => 'Šīs piezīmes faila diskā nav';
   @override
@@ -3466,6 +3524,37 @@ final class LatvianStrings extends Strings {
   String get commandInsertDiagram => 'Ievietot diagrammu (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Izvērst atlasi';
+
+  @override
+  String get commandShrinkSelection => 'Sašaurināt atlasi';
+
+  @override
+  String get commandGoToHeading => 'Pāriet uz virsrakstu';
+
+  @override
+  String get commandGoToLine => 'Pāriet uz rindu';
+
+  @override
+  String get commandNextHeading => 'Nākamais virsraksts';
+
+  @override
+  String get commandPreviousHeading => 'Iepriekšējais virsraksts';
+
+  @override
+  String get commandToggleFold => 'Pārslēgt sakļaušanu';
+
+  @override
+  String get commandFoldAll => 'Sakļaut visu';
+
+  @override
+  String get commandUnfoldAll => 'Izvērst visu';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Rinda $line no $lines. Ievadiet rindas numuru vai rinda:kolonna.';
+
+  @override
   String get commandInsertColumns => 'Ievietot kolonnas';
 
   @override
@@ -3479,6 +3568,41 @@ final class LatvianStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Pārvērst sarakstu prāta kartē';
+  @override
+  String get commandMoveLineUp => 'Pārvietot rindu uz augšu';
+  @override
+  String get commandMoveLineDown => 'Pārvietot rindu uz leju';
+  @override
+  String get commandDuplicateLineUp => 'Dublēt rindu uz augšu';
+  @override
+  String get commandDuplicateLineDown => 'Dublēt rindu uz leju';
+  @override
+  String get commandDeleteLine => 'Dzēst rindu';
+  @override
+  String get commandInsertLineBelow => 'Ievietot rindu zemāk';
+  @override
+  String get commandInsertLineAbove => 'Ievietot rindu augstāk';
+  @override
+  String get commandSelectLine => 'Atlasīt rindu';
+
+  @override
+  String get commandFormatTable => 'Formatēt tabulu';
+  @override
+  String get commandGoToMatchingBracket => 'Pāriet uz atbilstošo iekavu';
+  @override
+  String get commandToggleComment => 'Pārslēgt komentāru';
+  @override
+  String get commandJoinLines => 'Apvienot rindas';
+  @override
+  String get commandUpperCase => 'Pārveidot par lielajiem burtiem';
+  @override
+  String get commandLowerCase => 'Pārveidot par mazajiem burtiem';
+  @override
+  String get commandTitleCase => 'Pārveidot uz virsraksta burtiem';
+  @override
+  String get commandSortLinesAscending => 'Kārtot rindas augošā secībā';
+  @override
+  String get commandSortLinesDescending => 'Kārtot rindas dilstošā secībā';
   @override
   String get toolMindMapSubtitle =>
       'Aizstāj sarakstu pie kursora ar prāta karti';
@@ -3867,6 +3991,9 @@ final class LatvianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Ielīmēts kā tabula';
+
+  @override
+  String get pastedAsLink => 'Ielīmēts kā saite';
 
   @override
   String get pasteAsText => 'Ielīmēt kā tekstu';
@@ -4516,6 +4643,9 @@ final class LatvianStrings extends Strings {
       'kartītes.';
   @override
   String get commandNeedPlainNote => 'Nepieciešama atvērta piezīme bez veida';
+  @override
+  String get commandNeedEditorOpen =>
+      'Nepieciešama piezīme, kas atvērta redaktorā';
   @override
   String get studyNothingToday => 'Šodien nav ko mācīties';
   @override

@@ -685,6 +685,42 @@ final class IcelandicStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Snið';
   @override
+  String get shortcutCursorSection => 'Bendill og val';
+  @override
+  String get cursorWordLeft => 'Orð til vinstri';
+  @override
+  String get cursorWordRight => 'Orð til hægri';
+  @override
+  String get cursorRowStart => 'Upphaf línunnar á skjánum';
+  @override
+  String get cursorRowEnd => 'Endir línunnar á skjánum';
+  @override
+  String get cursorLineStart => 'Upphaf línunnar';
+  @override
+  String get cursorLineEnd => 'Endir línunnar';
+  @override
+  String get cursorNoteStart => 'Upphaf minnisblaðsins';
+  @override
+  String get cursorNoteEnd => 'Endir minnisblaðsins';
+  @override
+  String get cursorParagraphUp => 'Fyrri málsgrein';
+  @override
+  String get cursorParagraphDown => 'Næsta málsgrein';
+  @override
+  String get cursorPageUp => 'Síða upp';
+  @override
+  String get cursorPageDown => 'Síða niður';
+  @override
+  String get cursorDeleteWordBefore => 'Eyða orðinu á undan';
+  @override
+  String get cursorDeleteWordAfter => 'Eyða orðinu á eftir';
+  @override
+  String get cursorDeleteToLineStart => 'Eyða að upphafi línu';
+  @override
+  String get cursorDeleteToLineEnd => 'Eyða að enda línu';
+  @override
+  String cursorSelect(String what) => 'Velja: $what';
+  @override
   String get shortcutFind => 'Leita';
   @override
   String get shortcutReplace => 'Finna og skipta út';
@@ -1054,6 +1090,16 @@ final class IcelandicStrings extends Strings {
   String get editorReplaceHint => 'Skipta út';
   @override
   String get editorFindCaseTooltip => 'Há/lágstafir';
+  @override
+  String get editorFindWholeWordTooltip => 'Heil orð';
+  @override
+  String get editorFindRegexTooltip => 'Regluleg segð';
+  @override
+  String get editorFindInSelectionTooltip => 'Í vali';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Halda há-/lágstöfum';
+  @override
+  String get editorFindInvalidPattern => 'Ógilt mynstur';
   @override
   String get editorFindPreviousTooltip => 'Fyrri samanburður';
   @override
@@ -1663,6 +1709,15 @@ final class IcelandicStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Sýnir eiginleika skjalsins fyrir ofan það. Lokað þar til þú '
       'opnar það, og víkur þegar skrollað er.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Umbreyta HTML við límingu';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Texti sem er afritaður af vefsíðu er límdur sem Markdown. Skipunin'
+      ' '
+      '„Líma sem Markdown“ límir þá hreinan texta.';
   @override
   String get frontmatterShowRaw => 'Hrátt YAML';
   @override
@@ -2271,6 +2326,10 @@ final class IcelandicStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys er líka $what í textareitum og ritlinum. Þar tekur skipunin þín '
       'hann.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys er líka $what í textareitum og ritlinum. Þar tekur þessi '
+      'bendilslykill hann.';
   @override
   String get openFileMissing => 'Skrá þessa minnisblaðs er ekki á disknum';
   @override
@@ -3470,6 +3529,37 @@ final class IcelandicStrings extends Strings {
   String get commandInsertDiagram => 'Setja inn skýringarmynd (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Víkka val';
+
+  @override
+  String get commandShrinkSelection => 'Þrengja val';
+
+  @override
+  String get commandGoToHeading => 'Fara í titil';
+
+  @override
+  String get commandGoToLine => 'Fara í línu';
+
+  @override
+  String get commandNextHeading => 'Næsti titill';
+
+  @override
+  String get commandPreviousHeading => 'Fyrri titill';
+
+  @override
+  String get commandToggleFold => 'Fella saman eða opna';
+
+  @override
+  String get commandFoldAll => 'Fella allt saman';
+
+  @override
+  String get commandUnfoldAll => 'Opna allt';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Lína $line af $lines. Sláðu inn línunúmer, eða lína:dálkur.';
+
+  @override
   String get commandInsertColumns => 'Setja inn dálka';
 
   @override
@@ -3483,6 +3573,41 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Breyta lista í hugarkort';
+  @override
+  String get commandMoveLineUp => 'Færa línu upp';
+  @override
+  String get commandMoveLineDown => 'Færa línu niður';
+  @override
+  String get commandDuplicateLineUp => 'Afrita línu upp';
+  @override
+  String get commandDuplicateLineDown => 'Afrita línu niður';
+  @override
+  String get commandDeleteLine => 'Eyða línu';
+  @override
+  String get commandInsertLineBelow => 'Setja inn línu fyrir neðan';
+  @override
+  String get commandInsertLineAbove => 'Setja inn línu fyrir ofan';
+  @override
+  String get commandSelectLine => 'Velja línu';
+
+  @override
+  String get commandFormatTable => 'Forsníða töflu';
+  @override
+  String get commandGoToMatchingBracket => 'Fara í samsvarandi sviga';
+  @override
+  String get commandToggleComment => 'Víxla athugasemd';
+  @override
+  String get commandJoinLines => 'Sameina línur';
+  @override
+  String get commandUpperCase => 'Breyta í há stafi';
+  @override
+  String get commandLowerCase => 'Breyta í lágstafi';
+  @override
+  String get commandTitleCase => 'Breyta í titilritun';
+  @override
+  String get commandSortLinesAscending => 'Raða línum í hækkandi röð';
+  @override
+  String get commandSortLinesDescending => 'Raða línum í lækkandi röð';
   @override
   String get toolMindMapSubtitle =>
       'Skiptir listanum við bendilinn út fyrir hugarkort';
@@ -3872,6 +3997,9 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Límt sem tafla';
+
+  @override
+  String get pastedAsLink => 'Límt sem tengill';
 
   @override
   String get pasteAsText => 'Líma sem texta';
@@ -4525,6 +4653,8 @@ final class IcelandicStrings extends Strings {
       'spjöld úr.';
   @override
   String get commandNeedPlainNote => 'Krefst opinnar glósu án tegundar';
+  @override
+  String get commandNeedEditorOpen => 'Krefst minnisblaðs opins í ritlinum';
   @override
   String get studyNothingToday => 'Ekkert að læra í dag';
   @override

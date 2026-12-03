@@ -1,4 +1,5 @@
-/// Where the editor's scrollbar takes the mouse (#1106).
+/// Where the editor's scrollbar takes the mouse (#1106), and where its track
+/// runs, for the overview ruler laid along it (#1402).
 ///
 /// The bar is Flutter's own, built by the surrounding `ScrollBehavior`: on a
 /// desktop platform a Material `Scrollbar`, on a phone none at all, and a
@@ -26,23 +27,43 @@ bool pointerOnScrollbar({
   required ScrollMetrics? metrics,
   required Offset global,
 }) {
-  if (scrollView == null || metrics == null) return false;
+  final bar = _bar(scrollView, metrics);
+  if (bar == null) return false;
+  return bar.track.contains(bar.paint.globalToLocal(global));
+}
+
+/// The scrollbar's track, in the coordinates of the paint box that draws the
+/// bar — which wraps the scroll view, so they are the scroll view's — or null
+/// when there is no bar (#1402): what an overview ruler is laid along.
+///
+/// The rectangle the bar itself paints and hit-tests, read off its painter
+/// as [pointerOnScrollbar] reads it; null under the same conditions.
+Rect? scrollbarTrackOf({
+  required RenderObject? scrollView,
+  required ScrollMetrics? metrics,
+}) => _bar(scrollView, metrics)?.track;
+
+({RenderCustomPaint paint, Rect track})? _bar(
+  RenderObject? scrollView,
+  ScrollMetrics? metrics,
+) {
+  if (scrollView == null || metrics == null) return null;
   // The painter's own test for "there is something to scroll".
   if (metrics.maxScrollExtent - metrics.minScrollExtent <=
       precisionErrorTolerance) {
-    return false;
+    return null;
   }
   final paint = _barPaint(scrollView);
-  if (paint == null || !paint.hasSize) return false;
+  if (paint == null || !paint.hasSize) return null;
   final painter = paint.foregroundPainter! as ScrollbarPainter;
-  if (painter.ignorePointer) return false;
+  if (painter.ignorePointer) return null;
   final side =
       painter.scrollbarOrientation ??
       (painter.textDirection == TextDirection.rtl
           ? ScrollbarOrientation.left
           : ScrollbarOrientation.right);
   if (side != ScrollbarOrientation.left && side != ScrollbarOrientation.right) {
-    return false;
+    return null;
   }
   final inset = painter.padding.resolve(painter.textDirection);
   final size = paint.size;
@@ -63,7 +84,7 @@ bool pointerOnScrollbar({
           inset.left + width,
           size.height - inset.bottom,
         );
-  return track.contains(paint.globalToLocal(global));
+  return (paint: paint, track: track);
 }
 
 /// The scrollbar's paint box under [root], or null when there is none.

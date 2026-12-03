@@ -225,9 +225,7 @@ final class SourceTableHover {
     if (first == null || last == null) return null;
     final pad = _theme().tableCellPadding;
     final wrapped = row.wrapped.isNotEmpty;
-    final top = first.localToGlobal(
-      Offset(-firstPiece.x, -(wrapped ? firstPiece.y : pad.top)),
-    );
+    final top = first.localToGlobal(Offset(-firstPiece.x, -firstPiece.y));
     final bottom = wrapped
         ? last.localToGlobal(Offset(-lastPiece.x, -lastPiece.y)).dy +
               _drawnHeightOf(lastLine) +

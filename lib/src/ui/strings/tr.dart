@@ -681,6 +681,42 @@ final class TurkishStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Biçimlendirme';
   @override
+  String get shortcutCursorSection => 'İmleç ve seçim';
+  @override
+  String get cursorWordLeft => 'Sözcük sola';
+  @override
+  String get cursorWordRight => 'Sözcük sağa';
+  @override
+  String get cursorRowStart => 'Görünen satırın başı';
+  @override
+  String get cursorRowEnd => 'Görünen satırın sonu';
+  @override
+  String get cursorLineStart => 'Satırın başı';
+  @override
+  String get cursorLineEnd => 'Satırın sonu';
+  @override
+  String get cursorNoteStart => 'Notun başı';
+  @override
+  String get cursorNoteEnd => 'Notun sonu';
+  @override
+  String get cursorParagraphUp => 'Önceki paragraf';
+  @override
+  String get cursorParagraphDown => 'Sonraki paragraf';
+  @override
+  String get cursorPageUp => 'Sayfa yukarı';
+  @override
+  String get cursorPageDown => 'Sayfa aşağı';
+  @override
+  String get cursorDeleteWordBefore => 'Öndeki sözcüğü sil';
+  @override
+  String get cursorDeleteWordAfter => 'Sondaki sözcüğü sil';
+  @override
+  String get cursorDeleteToLineStart => 'Satır başına kadar sil';
+  @override
+  String get cursorDeleteToLineEnd => 'Satır sonuna kadar sil';
+  @override
+  String cursorSelect(String what) => 'Seç: $what';
+  @override
   String get shortcutFind => 'Bul';
   @override
   String get shortcutReplace => 'Bul ve değiştir';
@@ -1045,6 +1081,16 @@ final class TurkishStrings extends Strings {
   String get editorReplaceHint => 'Değiştir';
   @override
   String get editorFindCaseTooltip => 'Büyük/küçük harf eşleşmesi';
+  @override
+  String get editorFindWholeWordTooltip => 'Tam sözcük';
+  @override
+  String get editorFindRegexTooltip => 'Düzenli ifade';
+  @override
+  String get editorFindInSelectionTooltip => 'Seçimde';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Harf büyüklüğünü koru';
+  @override
+  String get editorFindInvalidPattern => 'Geçersiz desen';
   @override
   String get editorFindPreviousTooltip => 'Önceki eşleşme';
   @override
@@ -1648,6 +1694,15 @@ final class TurkishStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Notun özelliklerini üstünde gösterir. Siz açana kadar '
       'kapalıdır ve kaydırınca çekilir.';
+
+  @override
+  String get convertHtmlOnPasteTitle => "Yapıştırırken HTML'yi dönüştür";
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Bir web sayfasından kopyalanan metin Markdown olarak yapıştırılır.'
+      ' '
+      '“Markdown olarak yapıştır” komutu bu durumda düz metni yapıştırır.';
   @override
   String get frontmatterShowRaw => 'Ham YAML';
   @override
@@ -2257,6 +2312,10 @@ final class TurkishStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys metin alanlarında ve düzenleyicide $what da demek. Orada '
       'komutunuz onu alacak.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys metin alanlarında ve düzenleyicide $what da demek. Orada bu imleç '
+      'tuşu onu alacak.';
   @override
   String get openFileMissing => 'Bu notun dosyası diskte yok';
   @override
@@ -3430,6 +3489,37 @@ final class TurkishStrings extends Strings {
   String get commandInsertDiagram => 'Diyagram ekle (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Seçimi genişlet';
+
+  @override
+  String get commandShrinkSelection => 'Seçimi daralt';
+
+  @override
+  String get commandGoToHeading => 'Başlığa git';
+
+  @override
+  String get commandGoToLine => 'Satıra git';
+
+  @override
+  String get commandNextHeading => 'Sonraki başlık';
+
+  @override
+  String get commandPreviousHeading => 'Önceki başlık';
+
+  @override
+  String get commandToggleFold => 'Katla veya aç';
+
+  @override
+  String get commandFoldAll => 'Tümünü katla';
+
+  @override
+  String get commandUnfoldAll => 'Tümünü aç';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Satır $line / $lines. Bir satır numarası veya satır:sütun yazın.';
+
+  @override
   String get commandInsertColumns => 'Sütun ekle';
 
   @override
@@ -3443,6 +3533,41 @@ final class TurkishStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Listeyi zihin haritasına dönüştür';
+  @override
+  String get commandMoveLineUp => 'Satırı yukarı taşı';
+  @override
+  String get commandMoveLineDown => 'Satırı aşağı taşı';
+  @override
+  String get commandDuplicateLineUp => 'Satırı yukarı çoğalt';
+  @override
+  String get commandDuplicateLineDown => 'Satırı aşağı çoğalt';
+  @override
+  String get commandDeleteLine => 'Satırı sil';
+  @override
+  String get commandInsertLineBelow => 'Altına satır ekle';
+  @override
+  String get commandInsertLineAbove => 'Üstüne satır ekle';
+  @override
+  String get commandSelectLine => 'Satırı seç';
+
+  @override
+  String get commandFormatTable => 'Tabloyu biçimlendir';
+  @override
+  String get commandGoToMatchingBracket => 'Eşleşen ayraca git';
+  @override
+  String get commandToggleComment => 'Yorumu aç/kapat';
+  @override
+  String get commandJoinLines => 'Satırları birleştir';
+  @override
+  String get commandUpperCase => 'Büyük harfe dönüştür';
+  @override
+  String get commandLowerCase => 'Küçük harfe dönüştür';
+  @override
+  String get commandTitleCase => 'Başlık biçimine dönüştür';
+  @override
+  String get commandSortLinesAscending => 'Satırları artan sırala';
+  @override
+  String get commandSortLinesDescending => 'Satırları azalan sırala';
   @override
   String get toolMindMapSubtitle =>
       'İmleçteki listeyi zihin haritasıyla değiştirir';
@@ -3836,6 +3961,9 @@ final class TurkishStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Tablo olarak yapıştırıldı';
+
+  @override
+  String get pastedAsLink => 'Bağlantı olarak yapıştırıldı';
 
   @override
   String get pasteAsText => 'Metin olarak yapıştır';
@@ -4488,6 +4616,8 @@ final class TurkishStrings extends Strings {
       'Bu notta kart yapılacak bir tablo, :: satırı veya vurgu yok.';
   @override
   String get commandNeedPlainNote => 'Türü olmayan açık bir not gerektirir';
+  @override
+  String get commandNeedEditorOpen => 'Düzenleyicide açık bir not gerekir';
   @override
   String get studyNothingToday => 'Bugün çalışılacak bir şey yok';
   @override

@@ -1,14 +1,14 @@
-import 'dart:math' as math;
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/editor/highlighting.dart';
-import 'package:niman/src/markdown/edit/caret_motion.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/markdown/render/source_drag_drop.dart';
+import 'package:niman/src/markdown/render/source_drag_select.dart';
 import 'package:niman/src/markdown/render/source_touch.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
+import 'package:niman/src/ui/edge_scroll.dart';
 
 /// A link the pointer is on with the opening modifier held (#846): its kind
 /// (a wikilink or a Markdown link), as written (`[[…]]`, `[…](…)`), the target
@@ -52,6 +52,9 @@ final class SourcePointer {
     required this._select,
     required this._inCell,
     required this._holdSync,
+    required this._drop,
+    required this._scroll,
+    required this._viewBox,
   });
 
   /// The note the view draws.
@@ -126,6 +129,15 @@ final class SourcePointer {
   /// it go.
   final void Function({required bool hold}) _holdSync;
 
+  /// Moving the selection by dragging it.
+  final SourceDragDrop _drop;
+
+  /// The note's scroll, which a drag held past its edge moves.
+  final ScrollController Function() _scroll;
+
+  /// The box the note is drawn in, whose edges a held drag scrolls at.
+  final RenderBox? Function() _viewBox;
+
   /// The pointer over the note: the text's, or the hand's over a task box a
   /// click ticks (#505). A notifier, not state, so crossing a box repaints the
   /// pointer alone and never rebuilds the note.
@@ -163,6 +175,22 @@ final class SourcePointer {
 
   /// The offset a mouse drag started from, or null when no drag is running.
   int? _dragAnchor;
+
+  /// What the running drag extends by, from the press that began it.
+  late final SourceDragSelection _drag = SourceDragSelection(_buffer);
+
+  /// Scrolls the note while a drag is held past its top or bottom (#1393).
+  late final EdgeScroller _edge = EdgeScroller(
+    controller: _scroll,
+    velocity: _edgeVelocity,
+    onScrolled: _followScroll,
+  );
+
+  /// Where the mouse last was during a drag, which the scroll re-asks.
+  Offset _dragAt = Offset.zero;
+
+  /// Whether a re-ask of [_dragAt] is already waiting for the frame.
+  bool _followQueued = false;
 
   /// Where a mouse press put the caret, for the click it ends as to keep:
   /// typewriter mode scrolls the caret's row to the middle as the button
@@ -252,7 +280,6 @@ final class SourcePointer {
     _clicks = followsLastClick(position, now) ? _clicks + 1 : 1;
     _lastClick = now;
     _lastClickAt = position;
-    final buffer = _buffer();
     switch (_clicks) {
       case 1:
         // A Shift+click extended the selection as it went down.
@@ -260,22 +287,12 @@ final class SourcePointer {
         // A click on a table's room puts the caret in the nearer cell.
         _placeCaret(_inCell(offset));
       case 2:
-        // A word never crosses a line: the line's text, not the note's.
-        final line = buffer.lineOf(offset);
-        final lineStart = buffer.offsetOfLine(line);
-        final text = buffer.lineAt(line);
-        final (start, end) = wordRangeAt(text, offset - lineStart);
-        _select(
-          lineStart + math.min(start, text.length),
-          lineStart + math.min(end, text.length),
-        );
+        final (start, end) = _drag.rangeAt(offset, DragUnit.word);
+        _select(start, end);
         if (finger) _touch.show(toolbar: true);
       default:
-        final line = buffer.lineOf(offset);
-        _select(
-          buffer.offsetOfLine(line),
-          buffer.offsetOfLine(line) + buffer.lineLengthAt(line),
-        );
+        final (start, end) = _drag.rangeAt(offset, DragUnit.line);
+        _select(start, end);
         _clicks = 0;
         if (finger) _touch.show(toolbar: true);
     }
@@ -291,8 +308,11 @@ final class SourcePointer {
   /// A finger's long press let go: the toolbar comes up.
   void longPressEnd() {
     if (_lastPointerKind == PointerDeviceKind.mouse) return;
-    _touch.show(toolbar: true);
+    _touch.longPressEnd();
   }
+
+  /// A finger's long press was called off: the magnifier goes with it.
+  void longPressCancel() => _touch.hideMagnifier();
 
   /// The mouse left the note: the table's handles go, the cursor is the
   /// text's again, and no link is hovered.
@@ -373,13 +393,33 @@ final class SourcePointer {
       }
       // Shift+click extends the selection from its anchor to the click, and
       // a drag from there goes on extending it (#546).
+      final clicks = followsLastClick(event.position, DateTime.now())
+          ? _clicks + 1
+          : 1;
       if (HardwareKeyboard.instance.isShiftPressed) {
         _dragAnchor = _selection().anchor;
+        _drag.beginAt(_dragAnchor!);
         _extendTo(offset);
+      } else if (clicks >= 2) {
+        // The second press of a double click takes the word, the third the
+        // line, and the drag it starts extends by them (#1393).
+        final (start, end) = _drag.begin(
+          offset,
+          clicks == 2 ? DragUnit.word : DragUnit.line,
+        );
+        _dragAnchor = start;
+        _select(start, end);
+      } else if (_drop.arm(offset, event.position)) {
+        // A press in the selection may be a click or the start of moving
+        // it: neither is known until the mouse moves or is let go.
+        _dragAt = event.position;
+        return;
       } else {
         _dragAnchor = offset;
+        _drag.beginAt(offset);
         _placeCaret(offset);
       }
+      _dragAt = event.position;
       // The platform needs the selection the drag ends with, not every one on
       // the way: a whole note per mouse move is what a drag must not cost.
       _holdSync(hold: true);
@@ -387,12 +427,17 @@ final class SourcePointer {
     onPointerMove: (event) {
       if (_pressOnScrollbar) return;
       _trackMouse(event);
-      final anchor = _dragAnchor;
-      if (anchor == null) return;
       if (event.kind != PointerDeviceKind.mouse) return;
-      final offset = _offsetAt(event.position);
-      if (offset == null) return;
-      _select(anchor, offset);
+      if (_drop.armed) {
+        _dragAt = event.position;
+        _drop.move(event.position, _offsetAt(_inView(event.position)));
+        _edge.update();
+        return;
+      }
+      if (_dragAnchor == null) return;
+      _dragAt = event.position;
+      _dragTo(event.position);
+      _edge.update();
     },
     onPointerUp: (event) {
       if (_pressOnScrollbar) {
@@ -400,10 +445,12 @@ final class SourcePointer {
         return;
       }
       _trackMouse(event);
+      if (_drop.armed) _drop.release(_offsetAt(_inView(event.position)));
       _endDrag();
     },
     onPointerCancel: (_) {
       _pressOnScrollbar = false;
+      _drop.cancel();
       _endDrag();
     },
     child: child,
@@ -432,7 +479,67 @@ final class SourcePointer {
 
   void _endDrag() {
     _dragAnchor = null;
+    _edge.stop();
     _holdSync(hold: false);
+  }
+
+  /// Calls off the drag of the selection a press in it began (Escape): the
+  /// selection stays, and the rest of the gesture does nothing. Whether
+  /// there was one.
+  bool cancelDrop() {
+    if (!_drop.armed) return false;
+    _drop.cancel();
+    _edge.stop();
+    return true;
+  }
+
+  /// [global] kept within the note's box vertically: a drag held above or
+  /// below it selects up to the edge row, and the scroll takes it further.
+  Offset _inView(Offset global) {
+    final box = _viewBox();
+    if (box == null || !box.attached) return global;
+    final top = box.localToGlobal(Offset.zero).dy;
+    return Offset(global.dx, global.dy.clamp(top, top + box.size.height - 1));
+  }
+
+  /// The selection drag, with the mouse at [global].
+  void _dragTo(Offset global) {
+    if (_dragAnchor == null) return;
+    final offset = _offsetAt(_inView(global));
+    if (offset == null) return;
+    final (from, to) = _drag.extend(offset);
+    final current = _selection();
+    if (current.anchor == from && current.extent == to) return;
+    _select(from, to);
+  }
+
+  /// Pixels per second the held drag scrolls the note: only a mouse drag the
+  /// note owns, and only past the top or bottom of the box.
+  double _edgeVelocity() {
+    if (_dragAnchor == null && !_drop.dragging) return 0;
+    final box = _viewBox();
+    if (box == null || !box.attached) return 0;
+    return edgeScrollVelocity(
+      y: box.globalToLocal(_dragAt).dy,
+      height: box.size.height,
+      edge: 0,
+    );
+  }
+
+  /// The note scrolled under a held drag: once the frame has laid it out, the
+  /// pointer is over other text, and the selection follows.
+  void _followScroll() {
+    if (_followQueued) return;
+    _followQueued = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _followQueued = false;
+      if (!_mounted()) return;
+      if (_drop.armed) {
+        _drop.move(_dragAt, _offsetAt(_inView(_dragAt)));
+      } else {
+        _dragTo(_dragAt);
+      }
+    });
   }
 
   /// A pointer went down on a diagram `live` draws (#530). A mouse's
@@ -513,5 +620,8 @@ final class SourcePointer {
   }
 
   /// Lets the cursor go.
-  void dispose() => cursor.dispose();
+  void dispose() {
+    _edge.stop();
+    cursor.dispose();
+  }
 }

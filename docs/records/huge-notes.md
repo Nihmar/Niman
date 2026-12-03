@@ -550,6 +550,22 @@ APK builds regenerates `GeneratedPluginRegistrant.java` with the dev-only
 `integration_test` plugin, and the release APK then fails to compile. Build
 them one after the other.
 
+## Folds (#1396)
+
+*Fold all* on a 300 000-line note makes 19 000 folds, and an edit moves every
+one of them that is below it. They are kept in two treaps with a lazy shift
+(`render/fold_tree.dart`): the folds, and the merged ranges they hide, weighted
+by length, which the line ↔ row mapping is read off. An edit costs a split, a
+mark and a merge — O(log folds) — plus the folds it touched, where a list
+rebuilt on every edit cost 77 ms. The folds an edit can have changed without
+touching are those on and ending at the lines it wrote and at the stretches the
+block scan read again (`BlockScanner.changedLines`); with the scan owed or the
+changes unknown every fold is asked, as before. The flat lists are the oracle
+(`test/support/naive_folds.dart`) the tree is property-tested against, and
+`test/widget/source_fold_large_note_test.dart` counts the entries an edit
+touches (about 50 to 140 at 19 000 folds) and times the folds' share (about
+0.1 ms).
+
 ## How it was measured
 
 - CPU: a profile build launched with `FLUTTER_ENGINE_SWITCHES` (VM service on

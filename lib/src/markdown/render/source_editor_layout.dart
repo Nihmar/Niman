@@ -3,6 +3,9 @@ import 'package:flutter/widgets.dart';
 import 'package:niman/src/editor/typewriter_scroll.dart';
 import 'package:niman/src/markdown/block.dart';
 import 'package:niman/src/markdown/edit/caret_motion.dart';
+import 'package:niman/src/markdown/edit/selection_expansion.dart';
+import 'package:niman/src/markdown/edit/selection_ladder.dart';
+import 'package:niman/src/markdown/live_inlines.dart' show LineSpan;
 import 'package:niman/src/markdown/read_parser.dart';
 import 'package:niman/src/markdown/render/block_height_map.dart';
 import 'package:niman/src/markdown/render/fence_band_painter.dart';
@@ -48,6 +51,10 @@ final class SourceEditorLayout {
   /// The scroll view's key: the box a global point is measured against.
   final GlobalKey scrollKey = GlobalKey();
 
+  /// Counts the times the scroll view's extent or viewport changed, which
+  /// moves where the overview ruler's marks stand (#1402).
+  final ValueNotifier<int> extentChanged = ValueNotifier<int>(0);
+
   /// Takes the caller's scroll position, when it changed.
   void useController(ScrollController? controller) {
     if (_ownsScroll ? controller == null : identical(controller, scroll)) {
@@ -68,6 +75,7 @@ final class SourceEditorLayout {
     folds: editor.folds,
     hosts: hosts,
     sectionEnd: editor.sections.endOf,
+    changedLines: () => editor.styler?.changedLines(editor.folds),
     em: () => metrics.em,
     rowHeight: () => metrics.rowHeight,
     gap: () => metrics.gap,
@@ -149,6 +157,7 @@ final class SourceEditorLayout {
     deadLinks: () => editor.services.deadLinks,
     linkHrefAt: (index, start) => editor.styler?.linkHrefAt(index, start),
     findMatches: () => editor.services.findMatches,
+    brackets: () => editor.matchingBrackets,
   );
 
   /// The caret as the lines and the toolbar are told it: its spot, its
@@ -203,6 +212,7 @@ final class SourceEditorLayout {
     gap: () => metrics.gap,
     rowHeight: () => metrics.rowHeight,
     verbatimQuotes: editor.verbatimQuotes,
+    upstream: () => caret.upstream,
     apply: editor.applySelection,
   );
 
@@ -214,6 +224,33 @@ final class SourceEditorLayout {
   /// horizontal place ([SourceCaretMotion.moveVertically]).
   void moveCaretVertically(int rows, {bool extend = false}) =>
       motion.moveVertically(rows, extend: extend);
+
+  /// The climb of Expand selection and Shrink selection (#1398), over the
+  /// blocks and constructs the view holds.
+  late final SelectionExpansion expansion = SelectionExpansion(
+    () => SelectionLadder(
+      editor.buffer,
+      blockOf: (line) => editor.styler?.blockOf(line),
+      spansOf: (line) => editor.styler?.spansOf(line) ?? const <LineSpan>[],
+    ),
+    () => editor.buffer.revision,
+  );
+
+  /// Selects one step more of the note: the word, what it is in, up to the
+  /// note; false when it is the note's whole.
+  bool expandSelection() {
+    final next = expansion.expand(editor.selection);
+    if (next != null) editor.select(next);
+    return next != null;
+  }
+
+  /// Takes back the last Expand selection; false when there is none to take
+  /// back.
+  bool shrinkSelection() {
+    final next = expansion.shrink(editor.selection);
+    if (next != null) editor.select(next);
+    return next != null;
+  }
 
   /// A quote's content read again as blocks, so `live` draws a quote's lines
   /// as the blocks they are inside it, as the read view does.
@@ -240,6 +277,7 @@ final class SourceEditorLayout {
   void dispose() {
     _typewriter.dispose();
     semanticsTick.dispose();
+    extentChanged.dispose();
     caret.dispose();
     footnoteMath.dispose();
     if (_ownsScroll) scroll.dispose();
@@ -317,17 +355,34 @@ final class SourceEditorLayout {
     global: global,
   );
 
-  /// Scrolls so [line] is at the top, as far as the map knows.
-  void jumpToLine(int line) {
+  /// The scrollbar's track in the scroll view's coordinates, or null when
+  /// there is no bar (#1402): the overview ruler is laid along it.
+  Rect? scrollbarTrack() => scrollbarTrackOf(
+    scrollView: scrollKey.currentContext?.findRenderObject(),
+    metrics: scroll.hasClients ? scroll.position : null,
+  );
+
+  /// How tall the note is on the scrollbar's scale: what the thumb is a
+  /// fraction of, the scroll extent and one viewport.
+  double scrollExtent() => scroll.hasClients
+      ? scroll.position.maxScrollExtent + scroll.position.viewportDimension
+      : 1;
+
+  /// Scrolls so [line] is at the top, or in the middle with [centered], as
+  /// far as the map knows.
+  void jumpToLine(int line, {bool centered = false}) {
     if (line < 0 || line >= editor.buffer.lineCount || !scroll.hasClients) {
       return;
     }
-    rows.reshape(() => editor.folds.reveal(line));
+    if (editor.folds.isHidden(line)) {
+      rows.reshape(() => editor.folds.reveal(line));
+    }
+    final box = geometry.lineBox(line);
+    final above = centered
+        ? (scroll.position.viewportDimension - box.height) / 2
+        : editor.look.padding.top;
     scroll.jumpTo(
-      (geometry.lineBox(line).top - editor.look.padding.top).clamp(
-        0.0,
-        scroll.position.maxScrollExtent,
-      ),
+      (box.top - above).clamp(0.0, scroll.position.maxScrollExtent),
     );
     scheduleCaret();
   }

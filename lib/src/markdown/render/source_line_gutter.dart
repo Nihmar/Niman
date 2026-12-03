@@ -1,7 +1,11 @@
 /// A source line's gutter (split out of `source_line.dart` for #100): its
 /// number, dimmed, and the fold arrow in the gap between the numbers and
-/// the text — on a fenced div's band, as tall as the band.
+/// the text — on a fenced div's band, as tall as the band. With the line
+/// numbers off the arrow has the margin to itself (#1396): the room the text's
+/// inset leaves left of it, which the numbers do not take.
 library;
+
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/markdown/edit/caret_spot.dart';
@@ -19,13 +23,13 @@ extension SourceLineGutter on SourceLine {
     width: gutterWidth,
     child: MouseRegion(
       cursor: SystemMouseCursors.basic,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Expanded(
-            child: number == null
-                ? const SizedBox.shrink()
-                : ValueListenableBuilder<CaretSpot>(
+      child: number == null
+          ? _foldArrow(context) ?? const SizedBox.shrink()
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Expanded(
+                  child: ValueListenableBuilder<CaretSpot>(
                     valueListenable: spot,
                     builder: (context, at, _) =>
                         _takesNoRoom(at) ||
@@ -36,10 +40,10 @@ extension SourceLineGutter on SourceLine {
                         ? const SizedBox.shrink()
                         : _number()!,
                   ),
-          ),
-          SizedBox(width: _gutterGap, child: _foldArrow(context)),
-        ],
-      ),
+                ),
+                SizedBox(width: _gutterGap, child: _foldArrow(context)),
+              ],
+            ),
     ),
   );
 
@@ -119,6 +123,10 @@ extension SourceLineGutter on SourceLine {
   Widget? _foldArrow(BuildContext context) {
     if (fold == SourceFoldMark.none) return null;
     final row = MediaQuery.textScalerOf(context).scale(theme.lineHeight);
+    // With no numbers the arrow fills the margin, as large as it fits, and an
+    // open one is fainter than a folded one, which has hidden lines to say.
+    final margin = number == null;
+    final faint = margin && fold == SourceFoldMark.open;
     return Listener(
       onPointerDown: (_) => onFoldDown(),
       child: MouseRegion(
@@ -134,8 +142,12 @@ extension SourceLineGutter on SourceLine {
                 fold == SourceFoldMark.closed
                     ? Icons.chevron_right
                     : Icons.expand_more,
-                size: foldArrowSize,
-                color: theme.markerDim,
+                size: margin
+                    ? math.min(foldArrowSize, gutterWidth)
+                    : foldArrowSize,
+                color: faint
+                    ? theme.markerDim.withValues(alpha: 0.5)
+                    : theme.markerDim,
               ),
             ),
           ),

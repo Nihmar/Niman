@@ -28,6 +28,20 @@ void _type(SourceFindController find, String query) {
 }
 
 void main() {
+  test('the matches starting in a range, and the current one, by search', () {
+    final (find, _) = _find('ab\ncd ab\nef\nab');
+    find.open();
+    _type(find, 'ab');
+    expect(find.matchCount, 3);
+    expect(find.startingWithin(0, 3), (any: true, current: true));
+    expect(find.startingWithin(3, 6), (any: false, current: false));
+    expect(find.startingWithin(3, 9), (any: true, current: false));
+    expect(find.startingWithin(9, 99), (any: true, current: false));
+    expect(find.startingWithin(4, 4), (any: false, current: false));
+    find.close();
+    expect(find.startingWithin(0, 99), (any: false, current: false));
+  });
+
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('finds every match, whatever the case, and selects the first', () {

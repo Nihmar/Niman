@@ -686,6 +686,42 @@ final class NorwegianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatering';
   @override
+  String get shortcutCursorSection => 'Markør og utvalg';
+  @override
+  String get cursorWordLeft => 'Ord til venstre';
+  @override
+  String get cursorWordRight => 'Ord til høyre';
+  @override
+  String get cursorRowStart => 'Starten av raden';
+  @override
+  String get cursorRowEnd => 'Slutten av raden';
+  @override
+  String get cursorLineStart => 'Starten av linjen';
+  @override
+  String get cursorLineEnd => 'Slutten av linjen';
+  @override
+  String get cursorNoteStart => 'Starten av notatet';
+  @override
+  String get cursorNoteEnd => 'Slutten av notatet';
+  @override
+  String get cursorParagraphUp => 'Forrige avsnitt';
+  @override
+  String get cursorParagraphDown => 'Neste avsnitt';
+  @override
+  String get cursorPageUp => 'Side opp';
+  @override
+  String get cursorPageDown => 'Side ned';
+  @override
+  String get cursorDeleteWordBefore => 'Slett ordet før';
+  @override
+  String get cursorDeleteWordAfter => 'Slett ordet etter';
+  @override
+  String get cursorDeleteToLineStart => 'Slett til starten av linjen';
+  @override
+  String get cursorDeleteToLineEnd => 'Slett til slutten av linjen';
+  @override
+  String cursorSelect(String what) => 'Marker: $what';
+  @override
   String get shortcutFind => 'Søk';
   @override
   String get shortcutReplace => 'Finn og erstat';
@@ -1049,6 +1085,16 @@ final class NorwegianStrings extends Strings {
   String get editorReplaceHint => 'Erstatt';
   @override
   String get editorFindCaseTooltip => 'Skiller store og små bokstaver';
+  @override
+  String get editorFindWholeWordTooltip => 'Hele ord';
+  @override
+  String get editorFindRegexTooltip => 'Regulært uttrykk';
+  @override
+  String get editorFindInSelectionTooltip => 'I markeringen';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Behold store/små bokstaver';
+  @override
+  String get editorFindInvalidPattern => 'Ugyldig mønster';
   @override
   String get editorFindPreviousTooltip => 'Forrige treff';
   @override
@@ -1657,6 +1703,14 @@ final class NorwegianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Viser notatets egenskaper over det. Lukket til du åpner det, '
       'og viker unna når du ruller.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Konverter HTML ved innliming';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Tekst kopiert fra en nettside limes inn som Markdown. Kommandoen '
+      '«Lim inn som Markdown» limer da inn ren tekst.';
   @override
   String get frontmatterShowRaw => 'Rå YAML';
   @override
@@ -2261,6 +2315,10 @@ final class NorwegianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys er også $what i tekstfelt og redigeringen. Der tar kommandoen '
       'din den.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys er også $what i tekstfelt og redigeringen. Der tar denne '
+      'markørtasten den.';
   @override
   String get openFileMissing => 'Filen til dette notatet finnes ikke på disken';
   @override
@@ -3459,6 +3517,37 @@ final class NorwegianStrings extends Strings {
   String get commandInsertDiagram => 'Sett inn diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Utvid markering';
+
+  @override
+  String get commandShrinkSelection => 'Krymp markering';
+
+  @override
+  String get commandGoToHeading => 'Gå til overskrift';
+
+  @override
+  String get commandGoToLine => 'Gå til linje';
+
+  @override
+  String get commandNextHeading => 'Neste overskrift';
+
+  @override
+  String get commandPreviousHeading => 'Forrige overskrift';
+
+  @override
+  String get commandToggleFold => 'Fold sammen eller ut';
+
+  @override
+  String get commandFoldAll => 'Fold sammen alt';
+
+  @override
+  String get commandUnfoldAll => 'Fold ut alt';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Linje $line av $lines. Skriv et linjenummer eller linje:kolonne.';
+
+  @override
   String get commandInsertColumns => 'Sett inn kolonner';
 
   @override
@@ -3472,6 +3561,41 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Gjør listen om til tankekart';
+  @override
+  String get commandMoveLineUp => 'Flytt linje opp';
+  @override
+  String get commandMoveLineDown => 'Flytt linje ned';
+  @override
+  String get commandDuplicateLineUp => 'Dupliser linje opp';
+  @override
+  String get commandDuplicateLineDown => 'Dupliser linje ned';
+  @override
+  String get commandDeleteLine => 'Slett linje';
+  @override
+  String get commandInsertLineBelow => 'Sett inn linje under';
+  @override
+  String get commandInsertLineAbove => 'Sett inn linje over';
+  @override
+  String get commandSelectLine => 'Merk linje';
+
+  @override
+  String get commandFormatTable => 'Formater tabell';
+  @override
+  String get commandGoToMatchingBracket => 'Gå til tilsvarende parentes';
+  @override
+  String get commandToggleComment => 'Veksle kommentar';
+  @override
+  String get commandJoinLines => 'Slå sammen linjer';
+  @override
+  String get commandUpperCase => 'Konverter til store bokstaver';
+  @override
+  String get commandLowerCase => 'Konverter til små bokstaver';
+  @override
+  String get commandTitleCase => 'Konverter til tittelformat';
+  @override
+  String get commandSortLinesAscending => 'Sorter linjer stigende';
+  @override
+  String get commandSortLinesDescending => 'Sorter linjer synkende';
   @override
   String get toolMindMapSubtitle =>
       'Erstatter listen ved markøren med et tankekart';
@@ -3865,6 +3989,9 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Limt inn som tabell';
+
+  @override
+  String get pastedAsLink => 'Limt inn som lenke';
 
   @override
   String get pasteAsText => 'Lim inn som tekst';
@@ -4511,6 +4638,8 @@ final class NorwegianStrings extends Strings {
       'Dette notatet har ingen tabell, :: linje eller utheving å lage kort av.';
   @override
   String get commandNeedPlainNote => 'Krever et åpent notat uten type';
+  @override
+  String get commandNeedEditorOpen => 'Krever et notat åpnet i editoren';
   @override
   String get studyNothingToday => 'Ingenting å studere i dag';
   @override

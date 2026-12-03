@@ -15,10 +15,12 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/editor/note_column.dart';
+import 'package:niman/src/markdown/edit/cursor_keys.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
+import 'package:niman/src/ui/key_map.dart';
 
 /// The monospace theme the source mode is set in.
 const MarkdownTheme _theme = MarkdownTheme(
@@ -1701,4 +1703,49 @@ void main() {
       expect(tester.testTextInput.hasAnyClients, isTrue);
     }, variant: TargetPlatformVariant.only(platform));
   }
+
+  testWidgets('a cursor key rebound in Settings answers in an open editor at '
+      'once (#1404)', (tester) async {
+    addTearDown(() => AppKeyMap.current.value = KeyMap.defaults);
+    final state = await pump(tester, 'one two three');
+    await tester.tap(find.byType(MarkdownSourceView));
+    await tester.pump();
+    state.placeCaret(13);
+    await tester.pump();
+    Future<void> press(
+      LogicalKeyboardKey key, {
+      bool control = false,
+      bool alt = false,
+    }) async {
+      if (control) await tester.sendKeyDownEvent(LogicalKeyboardKey.control);
+      if (alt) await tester.sendKeyDownEvent(LogicalKeyboardKey.alt);
+      await tester.sendKeyEvent(key);
+      if (alt) await tester.sendKeyUpEvent(LogicalKeyboardKey.alt);
+      if (control) await tester.sendKeyUpEvent(LogicalKeyboardKey.control);
+      await tester.pump();
+    }
+
+    // Shipped: Ctrl+Left is a word to the left, Alt+J nothing.
+    await press(LogicalKeyboardKey.arrowLeft, control: true);
+    expect(state.selection.extent, 8);
+    state.placeCaret(13);
+    await press(LogicalKeyboardKey.keyJ, alt: true);
+    expect(state.selection.extent, 13);
+    // The user moves the key: no rebuild of the editor, no new focus.
+    AppKeyMap.current.value = KeyMap.defaults.withCursorBinding(
+      CursorKey.wordLeft,
+      const SingleActivator(LogicalKeyboardKey.keyJ, alt: true),
+    );
+    await tester.pump();
+    await press(LogicalKeyboardKey.keyJ, alt: true);
+    expect(state.selection.extent, 8);
+    state.placeCaret(13);
+    await press(LogicalKeyboardKey.arrowLeft, control: true);
+    expect(state.selection.extent, 13, reason: 'the old key is free');
+    // Restored, it is the shipped one again.
+    AppKeyMap.current.value = KeyMap.defaults;
+    await tester.pump();
+    await press(LogicalKeyboardKey.arrowLeft, control: true);
+    expect(state.selection.extent, 8);
+  });
 }

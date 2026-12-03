@@ -2,14 +2,26 @@
 // caret motion and a fold need no frame, and the core answers them alone.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/word_segmenter/word_segmenter.dart';
 import 'package:niman/src/markdown/edit/caret_motion.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/markdown/edit/word_breaker.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/source_editor.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
 import 'package:niman/src/markdown/render/source_view_config.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/source_edit.dart';
+
+/// A segmenter that knows some runs by heart.
+final class _Dictionary implements WordSegmenter {
+  new(this.runs);
+
+  final Map<String, List<int>> runs;
+
+  @override
+  List<int>? segment(String run) => runs[run];
+}
 
 const MarkdownTheme _theme = MarkdownTheme(
   body: TextStyle(fontSize: 14, height: 1.5, fontFamily: 'monospace'),
@@ -101,6 +113,21 @@ void main() {
       editor.deleteBackward(word: true);
       expect(editor.buffer.text, 'one ');
       expect(editor.selection, const SelectionModel.at(4));
+    });
+
+    test('Delete word takes a word of unspaced script, either way (#1403)', () {
+      addTearDown(() => WordBreaker.install(null));
+      WordBreaker.install(
+        _Dictionary({
+          '我们今天去北京': [2, 4, 5],
+        }),
+      );
+      final back = _editor('我们今天去北京', at: const SelectionModel.at(7))
+        ..deleteBackward(word: true);
+      expect(back.buffer.text, '我们今天去');
+      final forward = _editor('我们今天去北京', at: const SelectionModel.at(2))
+        ..deleteForward(word: true);
+      expect(forward.buffer.text, '我们去北京');
     });
 
     test('Tab on a plain line puts the indent at the caret', () {
@@ -221,7 +248,7 @@ void main() {
       expect(editor.folds.isFolded(0), isFalse);
     });
 
-    test('a note without line numbers offers no fold', () {
+    test('a note without line numbers still folds, in the margin (#1396)', () {
       final editor = SourceEditor(
         buffer: SourceBuffer.fromText(note),
         look: const SourceLook(theme: _theme, showLineNumbers: false),
@@ -229,7 +256,9 @@ void main() {
       )..start();
       addTearDown(editor.dispose);
 
-      expect(editor.foldMarkOf(0), SourceFoldMark.none);
+      expect(editor.foldMarkOf(0), SourceFoldMark.open);
+      editor.toggleFold(0);
+      expect(editor.foldMarkOf(0), SourceFoldMark.closed);
     });
   });
 }

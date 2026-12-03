@@ -687,6 +687,42 @@ final class BasqueStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatua';
   @override
+  String get shortcutCursorSection => 'Kurtsorea eta hautapena';
+  @override
+  String get cursorWordLeft => 'Hitza ezkerrera';
+  @override
+  String get cursorWordRight => 'Hitza eskuinera';
+  @override
+  String get cursorRowStart => 'Errenkadaren hasiera';
+  @override
+  String get cursorRowEnd => 'Errenkadaren amaiera';
+  @override
+  String get cursorLineStart => 'Lerroaren hasiera';
+  @override
+  String get cursorLineEnd => 'Lerroaren amaiera';
+  @override
+  String get cursorNoteStart => 'Oharraren hasiera';
+  @override
+  String get cursorNoteEnd => 'Oharraren amaiera';
+  @override
+  String get cursorParagraphUp => 'Aurreko paragrafoa';
+  @override
+  String get cursorParagraphDown => 'Hurrengo paragrafoa';
+  @override
+  String get cursorPageUp => 'Orria gora';
+  @override
+  String get cursorPageDown => 'Orria behera';
+  @override
+  String get cursorDeleteWordBefore => 'Ezabatu aurreko hitza';
+  @override
+  String get cursorDeleteWordAfter => 'Ezabatu hurrengo hitza';
+  @override
+  String get cursorDeleteToLineStart => 'Ezabatu lerroaren hasierara arte';
+  @override
+  String get cursorDeleteToLineEnd => 'Ezabatu lerroaren amaierara arte';
+  @override
+  String cursorSelect(String what) => 'Hautatu: $what';
+  @override
   String get shortcutFind => 'Bilatu';
   @override
   String get shortcutReplace => 'Bilatu eta ordezkatu';
@@ -1055,6 +1091,16 @@ final class BasqueStrings extends Strings {
   String get editorReplaceHint => 'Ordezkatu';
   @override
   String get editorFindCaseTooltip => 'Maiuskula/minuszkula';
+  @override
+  String get editorFindWholeWordTooltip => 'Hitz osoa';
+  @override
+  String get editorFindRegexTooltip => 'Adierazpen erregularra';
+  @override
+  String get editorFindInSelectionTooltip => 'Hautapenean';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Mantendu maiuskulak/minuskulak';
+  @override
+  String get editorFindInvalidPattern => 'Eredu baliogabea';
   @override
   String get editorFindPreviousTooltip => 'Aurreko emaitza';
   @override
@@ -1673,6 +1719,14 @@ final class BasqueStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Oharraren propietateak gainean erakusten ditu. Itxita egoten '
       'da ireki arte, eta baztertu egiten da korritzean.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Bihurtu HTMLa itsasterakoan';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Web-orri batetik kopiatutako testua Markdown gisa itsasten da. '
+      'Orduan «Itsatsi Markdown gisa» komandoak testu soila itsasten du.';
   @override
   String get frontmatterShowRaw => 'YAML gordina';
   @override
@@ -2290,6 +2344,10 @@ final class BasqueStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys ere $what da testu-eremuetan eta editorean. Han zure komandoak '
       'hartuko du.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys ere $what da testu-eremuetan eta editorean. Han kurtsorearen '
+      'tekla honek hartuko du.';
   @override
   String get openFileMissing => 'Ohar honen fitxategia ez dago diskoan';
   @override
@@ -3511,6 +3569,37 @@ final class BasqueStrings extends Strings {
   String get commandInsertDiagram => 'Txertatu diagrama (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Zabaldu hautapena';
+
+  @override
+  String get commandShrinkSelection => 'Murriztu hautapena';
+
+  @override
+  String get commandGoToHeading => 'Joan izenburura';
+
+  @override
+  String get commandGoToLine => 'Joan lerrora';
+
+  @override
+  String get commandNextHeading => 'Hurrengo izenburua';
+
+  @override
+  String get commandPreviousHeading => 'Aurreko izenburua';
+
+  @override
+  String get commandToggleFold => 'Txandakatu tolestura';
+
+  @override
+  String get commandFoldAll => 'Tolestu dena';
+
+  @override
+  String get commandUnfoldAll => 'Zabaldu dena';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Lerroa: $line / $lines. Idatzi lerro-zenbaki bat, edo lerroa:zutabea.';
+
+  @override
   String get commandInsertColumns => 'Txertatu zutabeak';
 
   @override
@@ -3524,6 +3613,41 @@ final class BasqueStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Bihurtu zerrenda mapa mental';
+  @override
+  String get commandMoveLineUp => 'Eraman lerroa gora';
+  @override
+  String get commandMoveLineDown => 'Eraman lerroa behera';
+  @override
+  String get commandDuplicateLineUp => 'Bikoiztu lerroa gorantz';
+  @override
+  String get commandDuplicateLineDown => 'Bikoiztu lerroa beherantz';
+  @override
+  String get commandDeleteLine => 'Ezabatu lerroa';
+  @override
+  String get commandInsertLineBelow => 'Txertatu lerroa azpian';
+  @override
+  String get commandInsertLineAbove => 'Txertatu lerroa gainean';
+  @override
+  String get commandSelectLine => 'Hautatu lerroa';
+
+  @override
+  String get commandFormatTable => 'Formatu taula';
+  @override
+  String get commandGoToMatchingBracket => 'Joan parekatutako parentesira';
+  @override
+  String get commandToggleComment => 'Txandakatu iruzkina';
+  @override
+  String get commandJoinLines => 'Elkartu lerroak';
+  @override
+  String get commandUpperCase => 'Bihurtu maiuskula';
+  @override
+  String get commandLowerCase => 'Bihurtu minuskula';
+  @override
+  String get commandTitleCase => 'Bihurtu izenburu-formatura';
+  @override
+  String get commandSortLinesAscending => 'Ordenatu lerroak gorantz';
+  @override
+  String get commandSortLinesDescending => 'Ordenatu lerroak beherantz';
   @override
   String get toolMindMapSubtitle =>
       'Kurtsorean dagoen zerrenda mapa mental batekin ordezkatzen du';
@@ -3919,6 +4043,9 @@ final class BasqueStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Taula gisa itsatsi da';
+
+  @override
+  String get pastedAsLink => 'Esteka gisa itsatsi da';
 
   @override
   String get pasteAsText => 'Itsatsi testu gisa';
@@ -4585,6 +4712,8 @@ final class BasqueStrings extends Strings {
       'sortzeko.';
   @override
   String get commandNeedPlainNote => 'Motarik gabeko ohar ireki bat behar du';
+  @override
+  String get commandNeedEditorOpen => 'Editorean irekitako ohar bat behar du';
   @override
   String get studyNothingToday => 'Gaur ez dago ezer ikasteko';
   @override

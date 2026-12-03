@@ -36,7 +36,7 @@ import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/markdown/buffer_block_anchors.dart';
 import 'package:niman/src/markdown/edit/edit_history.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
-import 'package:niman/src/markdown/edit/source_find.dart';
+import 'package:niman/src/markdown/edit/source_matches.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/markdown/source_buffer.dart';

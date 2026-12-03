@@ -41,7 +41,9 @@ void main() {
   });
 
   test('a letter outside the BMP is part of its word', () {
-    const text = '\u{20BB7}野家 x';
+    // A Deseret letter: outside the BMP, and written with spaces. A Han
+    // ideograph outside it is a word of its own now (#1403).
+    const text = '\u{10437}ab x';
     expect(wordRangeAt(text, 2), (0, 4));
     expect(wordRangeAt(text, 1), (0, 4), reason: 'from the middle of a pair');
     expect(_moved(text, 0, CaretMotion.wordRight), 4);

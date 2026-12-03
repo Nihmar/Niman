@@ -694,6 +694,42 @@ final class MacedonianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Форматирање';
   @override
+  String get shortcutCursorSection => 'Курсор и избор';
+  @override
+  String get cursorWordLeft => 'Збор налево';
+  @override
+  String get cursorWordRight => 'Збор надесно';
+  @override
+  String get cursorRowStart => 'Почеток на прикажаниот ред';
+  @override
+  String get cursorRowEnd => 'Крај на прикажаниот ред';
+  @override
+  String get cursorLineStart => 'Почеток на редот';
+  @override
+  String get cursorLineEnd => 'Крај на редот';
+  @override
+  String get cursorNoteStart => 'Почеток на белешката';
+  @override
+  String get cursorNoteEnd => 'Крај на белешката';
+  @override
+  String get cursorParagraphUp => 'Претходен пасус';
+  @override
+  String get cursorParagraphDown => 'Следен пасус';
+  @override
+  String get cursorPageUp => 'Страница нагоре';
+  @override
+  String get cursorPageDown => 'Страница надолу';
+  @override
+  String get cursorDeleteWordBefore => 'Избриши го зборот пред';
+  @override
+  String get cursorDeleteWordAfter => 'Избриши го зборот по';
+  @override
+  String get cursorDeleteToLineStart => 'Избриши до почетокот на редот';
+  @override
+  String get cursorDeleteToLineEnd => 'Избриши до крајот на редот';
+  @override
+  String cursorSelect(String what) => 'Избери: $what';
+  @override
   String get shortcutFind => 'Барај';
   @override
   String get shortcutReplace => 'Најди и замени';
@@ -1063,6 +1099,16 @@ final class MacedonianStrings extends Strings {
   String get editorReplaceHint => 'Замени';
   @override
   String get editorFindCaseTooltip => 'Совпаѓање големина на букви';
+  @override
+  String get editorFindWholeWordTooltip => 'Цели зборови';
+  @override
+  String get editorFindRegexTooltip => 'Регуларен израз';
+  @override
+  String get editorFindInSelectionTooltip => 'Во изборот';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Зачувај големина на букви';
+  @override
+  String get editorFindInvalidPattern => 'Неважечки шаблон';
   @override
   String get editorFindPreviousTooltip => 'Претходно совпаѓање';
   @override
@@ -1677,6 +1723,14 @@ final class MacedonianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Ги прикажува својствата на белешката над неа. Затворен додека '
       'не го отворите, и се повлекува при лизгање.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Претвори го HTML при залепување';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Текстот копиран од веб-страница се залепува како Markdown. '
+      'Командата „Залепи како Markdown“ тогаш залепува обичен текст.';
   @override
   String get frontmatterShowRaw => 'Суров YAML';
   @override
@@ -2293,6 +2347,10 @@ final class MacedonianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys е и „$what“ во текстуалните полиња и уредувачот. Таму ќе ја '
       'преземе вашата команда.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys е и „$what“ во текстуалните полиња и уредувачот. Таму ќе ја '
+      'преземе ова копче на курсорот.';
   @override
   String get openFileMissing => 'Датотеката на оваа белешка не е на дискот';
   @override
@@ -3503,6 +3561,37 @@ final class MacedonianStrings extends Strings {
   String get commandInsertDiagram => 'Вметни дијаграм (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Прошири избор';
+
+  @override
+  String get commandShrinkSelection => 'Намали избор';
+
+  @override
+  String get commandGoToHeading => 'Оди до наслов';
+
+  @override
+  String get commandGoToLine => 'Оди до ред';
+
+  @override
+  String get commandNextHeading => 'Следен наслов';
+
+  @override
+  String get commandPreviousHeading => 'Претходен наслов';
+
+  @override
+  String get commandToggleFold => 'Собери или рашири';
+
+  @override
+  String get commandFoldAll => 'Собери сè';
+
+  @override
+  String get commandUnfoldAll => 'Рашири сè';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Ред $line од $lines. Внесете број на ред или ред:колона.';
+
+  @override
   String get commandInsertColumns => 'Вметни колони';
 
   @override
@@ -3516,6 +3605,41 @@ final class MacedonianStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Претвори листа во ментална мапа';
+  @override
+  String get commandMoveLineUp => 'Премести ред нагоре';
+  @override
+  String get commandMoveLineDown => 'Премести ред надолу';
+  @override
+  String get commandDuplicateLineUp => 'Дуплирај ред нагоре';
+  @override
+  String get commandDuplicateLineDown => 'Дуплирај ред надолу';
+  @override
+  String get commandDeleteLine => 'Избриши ред';
+  @override
+  String get commandInsertLineBelow => 'Вметни ред подолу';
+  @override
+  String get commandInsertLineAbove => 'Вметни ред погоре';
+  @override
+  String get commandSelectLine => 'Избери ред';
+
+  @override
+  String get commandFormatTable => 'Форматирај ја табелата';
+  @override
+  String get commandGoToMatchingBracket => 'Оди до соодветната заграда';
+  @override
+  String get commandToggleComment => 'Вклучи/исклучи коментар';
+  @override
+  String get commandJoinLines => 'Спој ги редовите';
+  @override
+  String get commandUpperCase => 'Претвори во големи букви';
+  @override
+  String get commandLowerCase => 'Претвори во мали букви';
+  @override
+  String get commandTitleCase => 'Претвори во големи почетни букви';
+  @override
+  String get commandSortLinesAscending => 'Подреди ги редовите растечки';
+  @override
+  String get commandSortLinesDescending => 'Подреди ги редовите опаѓачки';
   @override
   String get toolMindMapSubtitle =>
       'Ја заменува листата на курсорот со ментална мапа';
@@ -3908,6 +4032,9 @@ final class MacedonianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Залепено како табела';
+
+  @override
+  String get pastedAsLink => 'Залепено како врска';
 
   @override
   String get pasteAsText => 'Залепи како текст';
@@ -4561,6 +4688,8 @@ final class MacedonianStrings extends Strings {
       'направиле картички.';
   @override
   String get commandNeedPlainNote => 'Бара отворена белешка без тип';
+  @override
+  String get commandNeedEditorOpen => 'Бара белешка отворена во уредникот';
   @override
   String get studyNothingToday => 'Денес нема ништо за учење';
   @override

@@ -689,6 +689,42 @@ final class SlovakStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formátovanie';
   @override
+  String get shortcutCursorSection => 'Kurzor a výber';
+  @override
+  String get cursorWordLeft => 'Slovo doľava';
+  @override
+  String get cursorWordRight => 'Slovo doprava';
+  @override
+  String get cursorRowStart => 'Začiatok zobrazeného riadka';
+  @override
+  String get cursorRowEnd => 'Koniec zobrazeného riadka';
+  @override
+  String get cursorLineStart => 'Začiatok riadka';
+  @override
+  String get cursorLineEnd => 'Koniec riadka';
+  @override
+  String get cursorNoteStart => 'Začiatok poznámky';
+  @override
+  String get cursorNoteEnd => 'Koniec poznámky';
+  @override
+  String get cursorParagraphUp => 'Predchádzajúci odsek';
+  @override
+  String get cursorParagraphDown => 'Ďalší odsek';
+  @override
+  String get cursorPageUp => 'Strana nahor';
+  @override
+  String get cursorPageDown => 'Strana nadol';
+  @override
+  String get cursorDeleteWordBefore => 'Zmazať slovo pred';
+  @override
+  String get cursorDeleteWordAfter => 'Zmazať slovo za';
+  @override
+  String get cursorDeleteToLineStart => 'Zmazať do začiatku riadka';
+  @override
+  String get cursorDeleteToLineEnd => 'Zmazať do konca riadka';
+  @override
+  String cursorSelect(String what) => 'Vybrať: $what';
+  @override
   String get shortcutFind => 'Hľadať';
   @override
   String get shortcutReplace => 'Hľadať a nahradiť';
@@ -1056,6 +1092,16 @@ final class SlovakStrings extends Strings {
   String get editorReplaceHint => 'Nahradiť';
   @override
   String get editorFindCaseTooltip => 'Rozlišovať veľké a malé písmená';
+  @override
+  String get editorFindWholeWordTooltip => 'Celé slová';
+  @override
+  String get editorFindRegexTooltip => 'Regulárny výraz';
+  @override
+  String get editorFindInSelectionTooltip => 'Vo výbere';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Zachovať veľkosť písmen';
+  @override
+  String get editorFindInvalidPattern => 'Neplatný vzor';
   @override
   String get editorFindPreviousTooltip => 'Predchádzajúci výsledok';
   @override
@@ -1661,6 +1707,14 @@ final class SlovakStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Zobrazuje vlastnosti poznámky nad ňou. Zatvorený, kým ho '
       'neotvoríte, a ustúpi pri posúvaní.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Previesť HTML pri vkladaní';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Text skopírovaný z webovej stránky sa vloží ako Markdown. Príkaz '
+      '„Vložiť ako Markdown“ potom vloží obyčajný text.';
   @override
   String get frontmatterShowRaw => 'Surové YAML';
   @override
@@ -2272,6 +2326,10 @@ final class SlovakStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys je aj $what v textových poliach a editore. Tam ju prevezme váš '
       'príkaz.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys je aj $what v textových poliach a editore. Tam ju prevezme táto '
+      'klávesa kurzora.';
   @override
   String get openFileMissing => 'Súbor tejto poznámky na disku nie je';
   @override
@@ -3484,6 +3542,37 @@ final class SlovakStrings extends Strings {
   String get commandInsertDiagram => 'Vložiť diagram (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Rozšíriť výber';
+
+  @override
+  String get commandShrinkSelection => 'Zúžiť výber';
+
+  @override
+  String get commandGoToHeading => 'Prejsť na nadpis';
+
+  @override
+  String get commandGoToLine => 'Prejsť na riadok';
+
+  @override
+  String get commandNextHeading => 'Ďalší nadpis';
+
+  @override
+  String get commandPreviousHeading => 'Predchádzajúci nadpis';
+
+  @override
+  String get commandToggleFold => 'Zbaliť alebo rozbaliť';
+
+  @override
+  String get commandFoldAll => 'Zbaliť všetko';
+
+  @override
+  String get commandUnfoldAll => 'Rozbaliť všetko';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Riadok $line z $lines. Zadajte číslo riadka alebo riadok:stĺpec.';
+
+  @override
   String get commandInsertColumns => 'Vložiť stĺpce';
 
   @override
@@ -3498,6 +3587,41 @@ final class SlovakStrings extends Strings {
   @override
   String get commandConvertListToMindMap =>
       'Previesť zoznam na myšlienkovú mapu';
+  @override
+  String get commandMoveLineUp => 'Presunúť riadok nahor';
+  @override
+  String get commandMoveLineDown => 'Presunúť riadok nadol';
+  @override
+  String get commandDuplicateLineUp => 'Duplikovať riadok nahor';
+  @override
+  String get commandDuplicateLineDown => 'Duplikovať riadok nadol';
+  @override
+  String get commandDeleteLine => 'Odstrániť riadok';
+  @override
+  String get commandInsertLineBelow => 'Vložiť riadok pod';
+  @override
+  String get commandInsertLineAbove => 'Vložiť riadok nad';
+  @override
+  String get commandSelectLine => 'Vybrať riadok';
+
+  @override
+  String get commandFormatTable => 'Formátovať tabuľku';
+  @override
+  String get commandGoToMatchingBracket => 'Prejsť na zodpovedajúcu zátvorku';
+  @override
+  String get commandToggleComment => 'Prepnúť komentár';
+  @override
+  String get commandJoinLines => 'Spojiť riadky';
+  @override
+  String get commandUpperCase => 'Previesť na veľké písmená';
+  @override
+  String get commandLowerCase => 'Previesť na malé písmená';
+  @override
+  String get commandTitleCase => 'Previesť na veľké začiatočné písmená';
+  @override
+  String get commandSortLinesAscending => 'Zoradiť riadky vzostupne';
+  @override
+  String get commandSortLinesDescending => 'Zoradiť riadky zostupne';
   @override
   String get toolMindMapSubtitle =>
       'Nahradí zoznam na kurzore myšlienkovou mapou';
@@ -3888,6 +4012,9 @@ final class SlovakStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Vložené ako tabuľka';
+
+  @override
+  String get pastedAsLink => 'Vložené ako odkaz';
 
   @override
   String get pasteAsText => 'Vložiť ako text';
@@ -4533,6 +4660,8 @@ final class SlovakStrings extends Strings {
       'vznikli kartičky.';
   @override
   String get commandNeedPlainNote => 'Vyžaduje otvorenú poznámku bez typu';
+  @override
+  String get commandNeedEditorOpen => 'Vyžaduje poznámku otvorenú v editore';
   @override
   String get studyNothingToday => 'Dnes nie je čo študovať';
   @override

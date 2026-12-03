@@ -14,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/keyboard_presence.dart';
+import 'package:niman/src/ui/navigation_shortcuts.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// A command the shell can run from the keyboard.
@@ -105,6 +106,34 @@ enum AppCommand {
   /// Tidy the note's Markdown (#227).
   formatNote,
 
+  /// Select one step more of the note at the caret: the word, what it is
+  /// in, up to the note (#1398).
+  expandSelection,
+
+  /// Take back the last Expand selection (#1398).
+  shrinkSelection,
+
+  /// The palette on the note's headings: go to the one picked (#1395).
+  goToHeading,
+
+  /// Ask for a line, or a line and a column, and go there (#1395).
+  goToLine,
+
+  /// Go to the next heading below the caret (#1395).
+  nextHeading,
+
+  /// Go to the previous heading above the caret (#1395).
+  previousHeading,
+
+  /// Fold the range the caret is in, or unfold it (#1396).
+  toggleFold,
+
+  /// Fold every range of the note that can be folded (#1396).
+  foldAll,
+
+  /// Unfold every fold of the note (#1396).
+  unfoldAll,
+
   /// Insert a Mermaid diagram fence at the caret (#530).
   insertDiagram,
 
@@ -126,6 +155,61 @@ enum AppCommand {
 
   /// Paste the clipboard's HTML as Markdown at the caret (#531).
   pasteAsMarkdown,
+
+  /// Move the lines the selection touches one place up (#1391).
+  moveLineUp,
+
+  /// Move them one place down (#1391).
+  moveLineDown,
+
+  /// Copy them above (#1391).
+  duplicateLineUp,
+
+  /// Copy them below (#1391).
+  duplicateLineDown,
+
+  /// Delete them (#1391).
+  deleteLine,
+
+  /// Open a line below, as Enter at the end of the line does (#1391).
+  insertLineBelow,
+
+  /// Open a line above (#1391).
+  insertLineAbove,
+
+  /// Select the lines, line breaks included (#1391).
+  selectLine,
+
+  /// Put the caret on the bracket that pairs with the one it stands next to
+  /// (#1405).
+  goToMatchingBracket,
+
+  /// Pad the table at the caret so its pipes stand under one another
+  /// (#1407).
+  formatTable,
+
+  /// Wrap the selection, or the caret's line, in an HTML comment, or take
+  /// the comment off (#1392).
+  toggleComment,
+
+  /// Join the lines the selection touches with one space (#1392).
+  joinLines,
+
+  /// Capitals for the selection or the word at the caret (#1392).
+  changeToUpperCase,
+
+  /// Small letters for the selection or the word at the caret (#1392).
+  changeToLowerCase,
+
+  /// A capital to every word of the selection or the word at the caret
+  /// (#1392).
+  changeToTitleCase,
+
+  /// Sort the lines the selection touches A to Z (#1392).
+  sortLinesAscending,
+
+  /// Sort the lines the selection touches Z to A (#1392).
+  sortLinesDescending,
 
   /// Write the note on screen out as a file (#24).
   exportNote,
@@ -352,6 +436,78 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
     AppCommand.pasteAsMarkdown,
     SingleActivator(LogicalKeyboardKey.keyV, control: true, shift: true),
   ),
+  // The line commands, VS Code's keys (#1391). On a Mac Option+Up and
+  // Option+Down go to the line's ends, so move and duplicate take Control
+  // too; the rest follow the usual swap of Ctrl for Command.
+  AppShortcut(
+    AppCommand.moveLineUp,
+    SingleActivator(LogicalKeyboardKey.arrowUp, alt: true),
+    apple: SingleActivator(
+      LogicalKeyboardKey.arrowUp,
+      control: true,
+      alt: true,
+    ),
+  ),
+  AppShortcut(
+    AppCommand.moveLineDown,
+    SingleActivator(LogicalKeyboardKey.arrowDown, alt: true),
+    apple: SingleActivator(
+      LogicalKeyboardKey.arrowDown,
+      control: true,
+      alt: true,
+    ),
+  ),
+  AppShortcut(
+    AppCommand.duplicateLineUp,
+    SingleActivator(LogicalKeyboardKey.arrowUp, alt: true, shift: true),
+    apple: SingleActivator(
+      LogicalKeyboardKey.arrowUp,
+      control: true,
+      alt: true,
+      shift: true,
+    ),
+  ),
+  AppShortcut(
+    AppCommand.duplicateLineDown,
+    SingleActivator(LogicalKeyboardKey.arrowDown, alt: true, shift: true),
+    apple: SingleActivator(
+      LogicalKeyboardKey.arrowDown,
+      control: true,
+      alt: true,
+      shift: true,
+    ),
+  ),
+  AppShortcut(
+    AppCommand.deleteLine,
+    SingleActivator(LogicalKeyboardKey.keyK, control: true, shift: true),
+  ),
+  AppShortcut(
+    AppCommand.insertLineBelow,
+    SingleActivator(LogicalKeyboardKey.enter, control: true),
+  ),
+  AppShortcut(
+    AppCommand.insertLineAbove,
+    SingleActivator(LogicalKeyboardKey.enter, control: true, shift: true),
+  ),
+  AppShortcut(
+    AppCommand.selectLine,
+    SingleActivator(LogicalKeyboardKey.keyL, control: true),
+  ),
+  // VS Code's Go to Bracket (#1405).
+  AppShortcut(
+    AppCommand.goToMatchingBracket,
+    SingleActivator(LogicalKeyboardKey.backslash, control: true, shift: true),
+  ),
+  // VS Code's comment and join keys (#1392); the case and the sorts ship
+  // with none, as there.
+  AppShortcut(
+    AppCommand.toggleComment,
+    SingleActivator(LogicalKeyboardKey.slash, control: true),
+  ),
+  AppShortcut(
+    AppCommand.joinLines,
+    SingleActivator(LogicalKeyboardKey.keyJ, control: true),
+  ),
   // F11, the key that means fullscreen elsewhere: the issue's
   // Ctrl+Shift+Z is redo in both editors.
   // F11 shows the desktop on a Mac; ⌃⌘F is its full screen.
@@ -388,6 +544,29 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
     AppCommand.zoomReset,
     SingleActivator(LogicalKeyboardKey.digit0, control: true),
   ),
+  // VS Code's smart select. On a Mac ⌥⇧← and ⌥⇧→ select by words, so the
+  // keys there carry ⌃⌘ too (#1398).
+  AppShortcut(
+    AppCommand.expandSelection,
+    SingleActivator(LogicalKeyboardKey.arrowRight, shift: true, alt: true),
+    apple: SingleActivator(
+      LogicalKeyboardKey.arrowRight,
+      control: true,
+      shift: true,
+      meta: true,
+    ),
+  ),
+  AppShortcut(
+    AppCommand.shrinkSelection,
+    SingleActivator(LogicalKeyboardKey.arrowLeft, shift: true, alt: true),
+    apple: SingleActivator(
+      LogicalKeyboardKey.arrowLeft,
+      control: true,
+      shift: true,
+      meta: true,
+    ),
+  ),
+  ...navigationShortcuts,
   AppShortcut(
     AppCommand.openPalette,
     SingleActivator(LogicalKeyboardKey.keyP, control: true, shift: true),
@@ -480,6 +659,15 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.zoomOut => AppStrings.zoomOut,
   AppCommand.zoomReset => AppStrings.zoomReset,
   AppCommand.formatNote => AppStrings.formatNoteTitle,
+  AppCommand.expandSelection => AppStrings.commandExpandSelection,
+  AppCommand.shrinkSelection => AppStrings.commandShrinkSelection,
+  AppCommand.goToHeading => AppStrings.commandGoToHeading,
+  AppCommand.goToLine => AppStrings.commandGoToLine,
+  AppCommand.nextHeading => AppStrings.commandNextHeading,
+  AppCommand.previousHeading => AppStrings.commandPreviousHeading,
+  AppCommand.toggleFold => AppStrings.commandToggleFold,
+  AppCommand.foldAll => AppStrings.commandFoldAll,
+  AppCommand.unfoldAll => AppStrings.commandUnfoldAll,
   AppCommand.insertDiagram => AppStrings.commandInsertDiagram,
   AppCommand.insertMindMap => AppStrings.commandInsertMindMap,
   AppCommand.insertColumns => AppStrings.commandInsertColumns,
@@ -487,6 +675,23 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.convertListToMindMap => AppStrings.commandConvertListToMindMap,
   AppCommand.moveToTasks => AppStrings.moveToTasks,
   AppCommand.pasteAsMarkdown => AppStrings.pasteAsMarkdown,
+  AppCommand.moveLineUp => AppStrings.commandMoveLineUp,
+  AppCommand.moveLineDown => AppStrings.commandMoveLineDown,
+  AppCommand.duplicateLineUp => AppStrings.commandDuplicateLineUp,
+  AppCommand.duplicateLineDown => AppStrings.commandDuplicateLineDown,
+  AppCommand.deleteLine => AppStrings.commandDeleteLine,
+  AppCommand.insertLineBelow => AppStrings.commandInsertLineBelow,
+  AppCommand.insertLineAbove => AppStrings.commandInsertLineAbove,
+  AppCommand.selectLine => AppStrings.commandSelectLine,
+  AppCommand.goToMatchingBracket => AppStrings.commandGoToMatchingBracket,
+  AppCommand.formatTable => AppStrings.commandFormatTable,
+  AppCommand.toggleComment => AppStrings.commandToggleComment,
+  AppCommand.joinLines => AppStrings.commandJoinLines,
+  AppCommand.changeToUpperCase => AppStrings.commandUpperCase,
+  AppCommand.changeToLowerCase => AppStrings.commandLowerCase,
+  AppCommand.changeToTitleCase => AppStrings.commandTitleCase,
+  AppCommand.sortLinesAscending => AppStrings.commandSortLinesAscending,
+  AppCommand.sortLinesDescending => AppStrings.commandSortLinesDescending,
   AppCommand.exportNote => AppStrings.exportTitle,
   AppCommand.recognizeText => AppStrings.ocrRecognizeAction,
   AppCommand.exportLibrary => AppStrings.exportLibraryTitle,
@@ -635,6 +840,18 @@ const Map<AppCommand, List<SingleActivator>> _alsoShipped = {
   ],
   AppCommand.zoomOut: [
     SingleActivator(LogicalKeyboardKey.numpadSubtract, control: true),
+  ],
+  // The slash is Shift+7 on an Italian or a German keyboard, and the
+  // numpad has its own (#1392).
+  AppCommand.toggleComment: [
+    SingleActivator(LogicalKeyboardKey.slash, control: true, shift: true),
+    SingleActivator(LogicalKeyboardKey.numpadDivide, control: true),
+  ],
+  AppCommand.insertLineBelow: [
+    SingleActivator(LogicalKeyboardKey.numpadEnter, control: true),
+  ],
+  AppCommand.insertLineAbove: [
+    SingleActivator(LogicalKeyboardKey.numpadEnter, control: true, shift: true),
   ],
 };
 

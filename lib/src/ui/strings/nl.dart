@@ -694,6 +694,42 @@ final class DutchStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Opmaak';
   @override
+  String get shortcutCursorSection => 'Cursor en selectie';
+  @override
+  String get cursorWordLeft => 'Woord links';
+  @override
+  String get cursorWordRight => 'Woord rechts';
+  @override
+  String get cursorRowStart => 'Begin van de weergegeven regel';
+  @override
+  String get cursorRowEnd => 'Einde van de weergegeven regel';
+  @override
+  String get cursorLineStart => 'Begin van de regel';
+  @override
+  String get cursorLineEnd => 'Einde van de regel';
+  @override
+  String get cursorNoteStart => 'Begin van de notitie';
+  @override
+  String get cursorNoteEnd => 'Einde van de notitie';
+  @override
+  String get cursorParagraphUp => 'Vorige alinea';
+  @override
+  String get cursorParagraphDown => 'Volgende alinea';
+  @override
+  String get cursorPageUp => 'Pagina omhoog';
+  @override
+  String get cursorPageDown => 'Pagina omlaag';
+  @override
+  String get cursorDeleteWordBefore => 'Woord ervoor verwijderen';
+  @override
+  String get cursorDeleteWordAfter => 'Woord erna verwijderen';
+  @override
+  String get cursorDeleteToLineStart => 'Verwijderen tot begin van regel';
+  @override
+  String get cursorDeleteToLineEnd => 'Verwijderen tot einde van regel';
+  @override
+  String cursorSelect(String what) => 'Selecteren: $what';
+  @override
   String get shortcutFind => 'Zoeken';
   @override
   String get shortcutReplace => 'Vinden en vervangen';
@@ -1062,6 +1098,16 @@ final class DutchStrings extends Strings {
   String get editorReplaceHint => 'Vervangen';
   @override
   String get editorFindCaseTooltip => 'Hoofdlettergevoelig';
+  @override
+  String get editorFindWholeWordTooltip => 'Hele woorden';
+  @override
+  String get editorFindRegexTooltip => 'Reguliere expressie';
+  @override
+  String get editorFindInSelectionTooltip => 'In selectie';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Hoofdletters behouden';
+  @override
+  String get editorFindInvalidPattern => 'Ongeldig patroon';
   @override
   String get editorFindPreviousTooltip => 'Vorige match';
   @override
@@ -1681,6 +1727,15 @@ final class DutchStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Toont de eigenschappen van de notitie erboven. Gesloten tot '
       'je het opent, en het wijkt bij scrollen.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'HTML omzetten bij plakken';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Tekst die van een webpagina is gekopieerd, wordt als Markdown '
+      'geplakt. Het commando ‘Plakken als Markdown’ plakt dan platte '
+      'tekst.';
   @override
   String get frontmatterShowRaw => 'Ruwe YAML';
   @override
@@ -2303,6 +2358,10 @@ final class DutchStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys is ook $what in tekstvelden en de editor. Daar neemt je '
       'opdracht hem over.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys is ook $what in tekstvelden en de editor. Daar neemt deze '
+      'cursortoets hem over.';
   @override
   String get openFileMissing =>
       'Het bestand van deze notitie staat niet op de schijf';
@@ -3518,6 +3577,37 @@ final class DutchStrings extends Strings {
   String get commandInsertDiagram => 'Diagram invoegen (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Selectie uitbreiden';
+
+  @override
+  String get commandShrinkSelection => 'Selectie verkleinen';
+
+  @override
+  String get commandGoToHeading => 'Ga naar kop';
+
+  @override
+  String get commandGoToLine => 'Ga naar regel';
+
+  @override
+  String get commandNextHeading => 'Volgende kop';
+
+  @override
+  String get commandPreviousHeading => 'Vorige kop';
+
+  @override
+  String get commandToggleFold => 'In-/uitvouwen';
+
+  @override
+  String get commandFoldAll => 'Alles invouwen';
+
+  @override
+  String get commandUnfoldAll => 'Alles uitvouwen';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Regel $line van $lines. Typ een regelnummer, of regel:kolom.';
+
+  @override
   String get commandInsertColumns => 'Kolommen invoegen';
 
   @override
@@ -3531,6 +3621,41 @@ final class DutchStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Lijst omzetten in mindmap';
+  @override
+  String get commandMoveLineUp => 'Regel omhoog verplaatsen';
+  @override
+  String get commandMoveLineDown => 'Regel omlaag verplaatsen';
+  @override
+  String get commandDuplicateLineUp => 'Regel omhoog dupliceren';
+  @override
+  String get commandDuplicateLineDown => 'Regel omlaag dupliceren';
+  @override
+  String get commandDeleteLine => 'Regel verwijderen';
+  @override
+  String get commandInsertLineBelow => 'Regel eronder invoegen';
+  @override
+  String get commandInsertLineAbove => 'Regel erboven invoegen';
+  @override
+  String get commandSelectLine => 'Regel selecteren';
+
+  @override
+  String get commandFormatTable => 'Tabel opmaken';
+  @override
+  String get commandGoToMatchingBracket => 'Ga naar het bijbehorende haakje';
+  @override
+  String get commandToggleComment => 'Commentaar in-/uitschakelen';
+  @override
+  String get commandJoinLines => 'Regels samenvoegen';
+  @override
+  String get commandUpperCase => 'Omzetten naar hoofdletters';
+  @override
+  String get commandLowerCase => 'Omzetten naar kleine letters';
+  @override
+  String get commandTitleCase => 'Omzetten naar titelnotatie';
+  @override
+  String get commandSortLinesAscending => 'Regels oplopend sorteren';
+  @override
+  String get commandSortLinesDescending => 'Regels aflopend sorteren';
   @override
   String get toolMindMapSubtitle =>
       'Vervangt de lijst bij de cursor door een mindmap';
@@ -3926,6 +4051,9 @@ final class DutchStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Geplakt als tabel';
+
+  @override
+  String get pastedAsLink => 'Geplakt als link';
 
   @override
   String get pasteAsText => 'Plakken als tekst';
@@ -4582,6 +4710,9 @@ final class DutchStrings extends Strings {
       'maken.';
   @override
   String get commandNeedPlainNote => 'Vereist een geopende notitie zonder type';
+  @override
+  String get commandNeedEditorOpen =>
+      'Vereist een notitie die in de editor is geopend';
   @override
   String get studyNothingToday => 'Vandaag niets te studeren';
   @override

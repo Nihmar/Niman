@@ -16,6 +16,7 @@ import 'package:niman/src/ui/epub_convert_flow.dart';
 import 'package:niman/src/ui/html_convert_flow.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
+import 'package:niman/src/ui/line_command_map.dart';
 import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/outside_files.dart';
 import 'package:niman/src/ui/palette/command_features.dart';
@@ -279,6 +280,8 @@ final class ShellCommands {
     CommandNeed.slidesNote => kind.shown == 'slides',
     CommandNeed.flashcardNote => kind.showsDeck,
     CommandNeed.plainNote => noteActions.plainNote,
+    CommandNeed.editorOpen =>
+      shown.path != null && !shown.isAttachment && !shown.preview,
     CommandNeed.ocrFile =>
       ocrFlow() != null &&
           shown.isAttachment &&
@@ -335,6 +338,22 @@ final class ShellCommands {
       AppCommand.zoomOut: () => unawaited(noteActions.zoom(-1)),
       AppCommand.zoomReset: () => unawaited(noteActions.zoom(0)),
       AppCommand.formatNote: () => unawaited(noteActions.format()),
+      AppCommand.expandSelection: () => shown.handle?.expandSelection(),
+      AppCommand.shrinkSelection: () => shown.handle?.shrinkSelection(),
+      AppCommand.goToHeading: () {
+        if (shown.handle case final note?) {
+          unawaited(palette().goToHeading(context(), note));
+        }
+      },
+      AppCommand.goToLine: () {
+        if (shown.handle case final note?) {
+          unawaited(palette().goToLine(context(), note));
+        }
+      },
+      AppCommand.nextHeading: () => shown.handle?.stepHeading(1),
+      AppCommand.previousHeading: () => shown.handle?.stepHeading(-1),
+      for (final MapEntry(key: command, value: fold) in foldCommandOf.entries)
+        command: () => shown.handle?.runFoldCommand(fold),
       AppCommand.insertDiagram: () =>
           shown.handle?.insertAtCaret(mermaidDiagramTemplate),
       AppCommand.insertMindMap: () =>
@@ -349,6 +368,8 @@ final class ShellCommands {
       AppCommand.pasteAsMarkdown: () {
         if (shown.handle case final note?) noteActions.pasteMarkdown(note);
       },
+      for (final MapEntry(key: command, value: line) in lineCommandOf.entries)
+        command: () => shown.handle?.runLineCommand(line),
       AppCommand.exportNote: () =>
           unawaited(exportFlow.runShownNoteExport(context())),
       AppCommand.recognizeText: () {
@@ -431,7 +452,20 @@ final class ShellCommands {
   /// The app accelerators (T-PP-10), built from the shared registry so the
   /// installed keys and the in-app reference cannot drift.
   Map<ShortcutActivator, VoidCallback> shortcutBindings() =>
-      appShortcutBindings(handlers());
+      appShortcutBindings(keyHandlers());
+
+  /// [handlers] as the keys run them: the editor's own keys — the line
+  /// commands' (#1391), the moves by heading and line (#1395) — do nothing
+  /// while a text field has the focus, which keeps them for what it is typing;
+  /// the palette and the menus run the commands as they are.
+  Map<AppCommand, VoidCallback> keyHandlers() => {
+    for (final MapEntry(key: command, value: handler) in handlers().entries)
+      command: noteKeyedCommands.contains(command)
+          ? () {
+              if (!textFieldHasFocus()) handler();
+            }
+          : handler,
+  };
 
   /// Ctrl+W: closes the tab the focused pane shows (#1078) — the pinned chip
   /// when it covers the notes, else the note's tab.

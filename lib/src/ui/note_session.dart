@@ -9,6 +9,7 @@ import 'package:niman/src/markdown/note_read_failure.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
 import 'package:niman/src/ui/note_disk.dart';
+import 'package:niman/src/ui/note_history_keeper.dart';
 import 'package:niman/src/ui/note_save_pipeline.dart';
 import 'package:niman/src/ui/note_stats.dart';
 import 'package:niman/src/ui/note_text_cache.dart';
@@ -54,6 +55,7 @@ final class NoteSession extends ChangeNotifier {
     this.writesSettled,
     this.landings,
     this.restored,
+    this.keeper,
   });
 
   static const AppLogger _log = AppLogger(name: 'editor');
@@ -91,6 +93,11 @@ final class NoteSession extends ChangeNotifier {
   /// (`UnsavedTracker.takeRestored`): the file is then what the editor shows
   /// even where it holds edits, which a reload otherwise keeps (#1361).
   final bool Function(String path)? restored;
+
+  /// Gives a note back the undo history it had when it was last closed in
+  /// this session, when it is opened with the text that history ends at
+  /// (#1406); null keeps none.
+  final NoteHistoryKeeper? keeper;
 
   /// Whether the view is still up.
   final bool Function() alive;
@@ -176,8 +183,14 @@ final class NoteSession extends ChangeNotifier {
     _kind = null;
     _notify(NoteEvent.loading);
     try {
-      final opened = await _read(path);
+      // Only a note that has a history kept is fingerprinted as it loads.
+      final kept = keeper?.holds(path) ?? false;
+      final opened = await _read(path, fingerprint: kept);
       final ready = opened.ready;
+      if (!alive() || generation != _generation) return;
+      final history = kept
+          ? await keeper!.restore(path, ready?.fingerprint)
+          : null;
       if (!alive() || generation != _generation) return;
       // The buffer uses LF: normalize line endings on load.
       final onDisk = ready?.text ?? normalizedLineEndings(opened.content);
@@ -197,6 +210,9 @@ final class NoteSession extends ChangeNotifier {
         caret.clamp(0, body.length),
       );
       adoptWords(surface);
+      // Not over text the app still owed the note: that is not the text the
+      // history ends at.
+      if (history != null && !restored) surface.adoptHistory(history);
       _surface = surface;
       disk.adoptOpened(opened);
       text.text = body;
@@ -232,14 +248,16 @@ final class NoteSession extends ChangeNotifier {
   /// the held writes of an earlier visit to it are waited for first, and a
   /// read that one of them landed during is made again (#1360). What is still
   /// owed after that is [takeOver]'s.
-  Future<NoteOpened> _read(String path) async {
+  Future<NoteOpened> _read(String path, {bool fingerprint = false}) async {
     final settled = writesSettled;
     final landed = landings;
-    if (settled == null || landed == null) return await disk.open(path);
+    if (settled == null || landed == null) {
+      return await disk.open(path, fingerprint: fingerprint);
+    }
     while (true) {
       await settled(path);
       final before = landed(path);
-      final opened = await disk.open(path);
+      final opened = await disk.open(path, fingerprint: fingerprint);
       if (landed(path) == before) return opened;
     }
   }

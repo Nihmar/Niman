@@ -116,6 +116,30 @@ void main() {
     expect(offered(tester), contains(AppCommand.renameNote));
   });
 
+  testWidgets('Go to line is offered, Go to heading opens its palette', (
+    tester,
+  ) async {
+    await pumpAt(tester, const Size(1400, 900));
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+    // Offered by name, with the ellipsis of a prompt.
+    await keys(tester, LogicalKeyboardKey.keyP, shift: true);
+    await type(tester, 'go to line');
+    expect(offered(tester), contains(AppCommand.goToLine));
+    expect(find.textContaining('Go to line…'), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await settle(tester);
+
+    await keys(tester, LogicalKeyboardKey.keyP, shift: true);
+    await type(tester, 'go to heading');
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await settle(tester);
+    expect(find.byKey(const Key('heading-palette-field')), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await settle(tester);
+    expect(find.byKey(const Key('heading-palette-field')), findsNothing);
+  });
+
   // #207: the palette and the Commands page read one table. Whatever the
   // page says a command needs, the palette offers it exactly when that
   // holds: every command has a handler, and none shows early.
@@ -162,6 +186,8 @@ void main() {
         CommandNeed.proseNote,
         // Of no type: it can be made a deck (#533).
         CommandNeed.plainNote,
+        // In an editor, which the line commands (#1391) work in.
+        CommandNeed.editorOpen,
       }),
     );
   });

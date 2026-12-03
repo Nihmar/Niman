@@ -649,6 +649,42 @@ final class JapaneseStrings extends Strings {
   @override
   String get shortcutFormatSection => '書式';
   @override
+  String get shortcutCursorSection => 'カーソルと選択';
+  @override
+  String get cursorWordLeft => '単語の左へ';
+  @override
+  String get cursorWordRight => '単語の右へ';
+  @override
+  String get cursorRowStart => '表示行の先頭';
+  @override
+  String get cursorRowEnd => '表示行の末尾';
+  @override
+  String get cursorLineStart => '行の先頭';
+  @override
+  String get cursorLineEnd => '行の末尾';
+  @override
+  String get cursorNoteStart => 'ノートの先頭';
+  @override
+  String get cursorNoteEnd => 'ノートの末尾';
+  @override
+  String get cursorParagraphUp => '前の段落';
+  @override
+  String get cursorParagraphDown => '次の段落';
+  @override
+  String get cursorPageUp => 'ページアップ';
+  @override
+  String get cursorPageDown => 'ページダウン';
+  @override
+  String get cursorDeleteWordBefore => '前の単語を削除';
+  @override
+  String get cursorDeleteWordAfter => '次の単語を削除';
+  @override
+  String get cursorDeleteToLineStart => '行頭まで削除';
+  @override
+  String get cursorDeleteToLineEnd => '行末まで削除';
+  @override
+  String cursorSelect(String what) => '選択: $what';
+  @override
   String get shortcutFind => '検索';
   @override
   String get shortcutReplace => '検索して置換';
@@ -998,6 +1034,16 @@ final class JapaneseStrings extends Strings {
   String get editorReplaceHint => '置換';
   @override
   String get editorFindCaseTooltip => '大文字 / 小文字を区別';
+  @override
+  String get editorFindWholeWordTooltip => '単語単位';
+  @override
+  String get editorFindRegexTooltip => '正規表現';
+  @override
+  String get editorFindInSelectionTooltip => '選択範囲内';
+  @override
+  String get editorFindPreserveCaseTooltip => '大文字 / 小文字を保持';
+  @override
+  String get editorFindInvalidPattern => '無効なパターン';
   @override
   String get editorFindPreviousTooltip => '前の一致';
   @override
@@ -1564,6 +1610,14 @@ final class JapaneseStrings extends Strings {
   @override
   String get frontmatterPanelSubtitle =>
       'ノートのプロパティを上に表示します。開くまで閉じており、スクロールすると引っ込みます。';
+
+  @override
+  String get convertHtmlOnPasteTitle => '貼り付け時に HTML を変換';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Web ページからコピーしたテキストを Markdown として貼り付けます。このとき「Markdown '
+      'として貼り付け」コマンドはプレーンテキストを貼り付けます。';
   @override
   String get frontmatterShowRaw => '生の YAML';
   @override
@@ -2130,6 +2184,9 @@ final class JapaneseStrings extends Strings {
   @override
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys はテキスト欄とエディタでは「$what」でもあります。そこでもあなたのコマンドが優先されます。';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys はテキスト欄とエディタでは「$what」でもあります。そこでもこのカーソルキーが優先されます。';
   @override
   String get openFileMissing => 'このノートのファイルがディスクにありません';
   @override
@@ -3170,6 +3227,37 @@ final class JapaneseStrings extends Strings {
   String get commandInsertDiagram => '図を挿入（Mermaid）';
 
   @override
+  String get commandExpandSelection => '選択範囲を拡大';
+
+  @override
+  String get commandShrinkSelection => '選択範囲を縮小';
+
+  @override
+  String get commandGoToHeading => '見出しへ移動';
+
+  @override
+  String get commandGoToLine => '行へ移動';
+
+  @override
+  String get commandNextHeading => '次の見出し';
+
+  @override
+  String get commandPreviousHeading => '前の見出し';
+
+  @override
+  String get commandToggleFold => '折りたたみを切り替え';
+
+  @override
+  String get commandFoldAll => 'すべて折りたたむ';
+
+  @override
+  String get commandUnfoldAll => 'すべて展開';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      '$line / $lines 行目。行番号、または 行:桁 を入力します。';
+
+  @override
   String get commandInsertColumns => '段組みを挿入';
 
   @override
@@ -3183,6 +3271,41 @@ final class JapaneseStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'リストをマインドマップに変換';
+  @override
+  String get commandMoveLineUp => '行を上へ移動';
+  @override
+  String get commandMoveLineDown => '行を下へ移動';
+  @override
+  String get commandDuplicateLineUp => '行を上に複製';
+  @override
+  String get commandDuplicateLineDown => '行を下に複製';
+  @override
+  String get commandDeleteLine => '行を削除';
+  @override
+  String get commandInsertLineBelow => '下に行を挿入';
+  @override
+  String get commandInsertLineAbove => '上に行を挿入';
+  @override
+  String get commandSelectLine => '行を選択';
+
+  @override
+  String get commandFormatTable => '表を整形';
+  @override
+  String get commandGoToMatchingBracket => '対応する括弧へ移動';
+  @override
+  String get commandToggleComment => 'コメントを切り替え';
+  @override
+  String get commandJoinLines => '行を結合';
+  @override
+  String get commandUpperCase => '大文字に変換';
+  @override
+  String get commandLowerCase => '小文字に変換';
+  @override
+  String get commandTitleCase => 'タイトルケースに変換';
+  @override
+  String get commandSortLinesAscending => '行を昇順に並べ替え';
+  @override
+  String get commandSortLinesDescending => '行を降順に並べ替え';
   @override
   String get toolMindMapSubtitle => 'カーソル位置のリストをマインドマップに置き換えます';
 
@@ -3553,6 +3676,9 @@ final class JapaneseStrings extends Strings {
 
   @override
   String get pastedAsTable => '表として貼り付けました';
+
+  @override
+  String get pastedAsLink => 'リンクとして貼り付けました';
 
   @override
   String get pasteAsText => 'テキストとして貼り付け';
@@ -4159,6 +4285,8 @@ final class JapaneseStrings extends Strings {
   String get makeFlashcardsNone => 'このノートには、カードにできる表、:: の行、ハイライトがありません。';
   @override
   String get commandNeedPlainNote => '種類のない開いているノートが必要です';
+  @override
+  String get commandNeedEditorOpen => 'エディターで開いているノートが必要です';
   @override
   String get studyNothingToday => '今日の学習はありません';
   @override

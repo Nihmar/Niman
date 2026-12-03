@@ -92,7 +92,11 @@ void main() {
 
   testWidgets('a key can be cleared: none is a valid state', (tester) async {
     await pump(tester);
-    await tester.tap(find.byKey(const Key('shortcut-clear-toggleSidebar')));
+    // The list grows with every command: the row is scrolled to, not hoped for.
+    final clear = find.byKey(const Key('shortcut-clear-toggleSidebar'));
+    await tester.ensureVisible(clear);
+    await tester.pumpAndSettle();
+    await tester.tap(clear);
     await tester.pumpAndSettle();
     expect(AppKeyMap.current.value.bindingOf(AppCommand.toggleSidebar), isNull);
     expect(session.keyMapJson, contains('"toggleSidebar":null'));

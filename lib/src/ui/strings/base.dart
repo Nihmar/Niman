@@ -371,6 +371,24 @@ abstract base class Strings {
   String get shortcutNoteForward;
   String get shortcutEditorSection;
   String get shortcutFormatSection;
+  String get shortcutCursorSection;
+  String get cursorWordLeft;
+  String get cursorWordRight;
+  String get cursorRowStart;
+  String get cursorRowEnd;
+  String get cursorLineStart;
+  String get cursorLineEnd;
+  String get cursorNoteStart;
+  String get cursorNoteEnd;
+  String get cursorParagraphUp;
+  String get cursorParagraphDown;
+  String get cursorPageUp;
+  String get cursorPageDown;
+  String get cursorDeleteWordBefore;
+  String get cursorDeleteWordAfter;
+  String get cursorDeleteToLineStart;
+  String get cursorDeleteToLineEnd;
+  String cursorSelect(String what);
   String get shortcutFind;
   String get shortcutReplace;
   String get shortcutSavingNote;
@@ -519,6 +537,39 @@ abstract base class Strings {
   String get fullScreen;
   String get commandInsertDiagram;
 
+  /// The palette's Expand selection (#1398): one step more of the note
+  /// selected.
+  String get commandExpandSelection;
+
+  /// The palette's Shrink selection (#1398): the last Expand taken back.
+  String get commandShrinkSelection;
+
+  /// The palette's Go to heading (#1395), and the hint of its field.
+  String get commandGoToHeading;
+
+  /// The palette's Go to line (#1395), and the hint of its field.
+  String get commandGoToLine;
+
+  /// The palette's Next heading (#1395).
+  String get commandNextHeading;
+
+  /// The palette's Previous heading (#1395).
+  String get commandPreviousHeading;
+
+  /// The palette's Toggle fold (#1396): the range at the caret folded, or
+  /// unfolded.
+  String get commandToggleFold;
+
+  /// The palette's Fold all (#1396).
+  String get commandFoldAll;
+
+  /// The palette's Unfold all (#1396).
+  String get commandUnfoldAll;
+
+  /// Under Go to line's field (#1395): the caret is on [line] of [lines], and
+  /// what can be typed.
+  String goToLineHint(int line, int lines);
+
   /// The palette's Insert columns (#729).
   String get commandInsertColumns;
 
@@ -530,6 +581,58 @@ abstract base class Strings {
   String get eisenhowerMatrix;
   String get commandInsertMindMap;
   String get commandConvertListToMindMap;
+
+  /// The palette's Move line up (#1391).
+  String get commandMoveLineUp;
+
+  /// The palette's Move line down.
+  String get commandMoveLineDown;
+
+  /// The palette's Duplicate line up.
+  String get commandDuplicateLineUp;
+
+  /// The palette's Duplicate line down.
+  String get commandDuplicateLineDown;
+
+  /// The palette's Delete line.
+  String get commandDeleteLine;
+
+  /// The palette's Insert line below.
+  String get commandInsertLineBelow;
+
+  /// The palette's Insert line above.
+  String get commandInsertLineAbove;
+
+  /// The palette's Select line.
+  String get commandSelectLine;
+
+  /// The palette's Go to matching bracket (#1405).
+  String get commandGoToMatchingBracket;
+
+  /// Format table: pad the table at the caret so its pipes stand under one
+  /// another (issue #1407).
+  String get commandFormatTable;
+
+  /// The palette's Toggle comment (#1392).
+  String get commandToggleComment;
+
+  /// The palette's Join lines.
+  String get commandJoinLines;
+
+  /// The palette's Transform to upper case.
+  String get commandUpperCase;
+
+  /// The palette's Transform to lower case.
+  String get commandLowerCase;
+
+  /// The palette's Transform to title case.
+  String get commandTitleCase;
+
+  /// The palette's Sort lines ascending.
+  String get commandSortLinesAscending;
+
+  /// The palette's Sort lines descending.
+  String get commandSortLinesDescending;
   String get tallySourceLabel;
   String get tallyCutLabel;
   String get tallyCutDash;
@@ -602,6 +705,11 @@ abstract base class Strings {
   String get editorFindHint;
   String get editorReplaceHint;
   String get editorFindCaseTooltip;
+  String get editorFindWholeWordTooltip;
+  String get editorFindRegexTooltip;
+  String get editorFindInSelectionTooltip;
+  String get editorFindPreserveCaseTooltip;
+  String get editorFindInvalidPattern;
   String get editorFindPreviousTooltip;
   String get editorFindNextTooltip;
   String get editorFindCloseTooltip;
@@ -901,6 +1009,14 @@ abstract base class Strings {
   String get frontmatterTitle;
   String get frontmatterPanelTitle;
   String get frontmatterPanelSubtitle;
+
+  /// The Editor row that converts a web page's HTML to Markdown on paste
+  /// (issue #1397).
+  String get convertHtmlOnPasteTitle;
+
+  /// Says what converting HTML on paste does, and what Paste as Markdown
+  /// does then.
+  String get convertHtmlOnPasteSubtitle;
   String get frontmatterShowRaw;
   String get frontmatterShowFields;
   String get frontmatterAddField;
@@ -1206,6 +1322,7 @@ abstract base class Strings {
   String shortcutCaptureTitle(String command);
   String shortcutConflict(String keys, String other);
   String shortcutTakesEditorKey(String keys, String what);
+  String shortcutCursorTakesEditorKey(String keys, String what);
   String get openFileMissing;
   String get openFileFailed;
   String get attachmentUnreadable;
@@ -2158,6 +2275,9 @@ abstract base class Strings {
   /// (issue #1248).
   String get pastedAsTable;
 
+  /// A URL pasted over a line of text, which became a link to it (issue #1397).
+  String get pastedAsLink;
+
   /// The action that puts the clipboard's text back in place of the table.
   String get pasteAsText;
 
@@ -2420,6 +2540,10 @@ abstract base class Strings {
   String makeFlashcardsAction(int count);
   String get makeFlashcardsNone;
   String get commandNeedPlainNote;
+
+  /// What the line commands wait on (#1391): the note is open in an editor,
+  /// not shown only as its preview.
+  String get commandNeedEditorOpen;
   String get studyNothingToday;
   // Kanban boards (#1166).
   String get featureNameKanban;

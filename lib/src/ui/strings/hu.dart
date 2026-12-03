@@ -690,6 +690,42 @@ final class HungarianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formázás';
   @override
+  String get shortcutCursorSection => 'Kurzor és kijelölés';
+  @override
+  String get cursorWordLeft => 'Szó balra';
+  @override
+  String get cursorWordRight => 'Szó jobbra';
+  @override
+  String get cursorRowStart => 'A megjelenített sor eleje';
+  @override
+  String get cursorRowEnd => 'A megjelenített sor vége';
+  @override
+  String get cursorLineStart => 'A sor eleje';
+  @override
+  String get cursorLineEnd => 'A sor vége';
+  @override
+  String get cursorNoteStart => 'A jegyzet eleje';
+  @override
+  String get cursorNoteEnd => 'A jegyzet vége';
+  @override
+  String get cursorParagraphUp => 'Előző bekezdés';
+  @override
+  String get cursorParagraphDown => 'Következő bekezdés';
+  @override
+  String get cursorPageUp => 'Oldal fel';
+  @override
+  String get cursorPageDown => 'Oldal le';
+  @override
+  String get cursorDeleteWordBefore => 'Előző szó törlése';
+  @override
+  String get cursorDeleteWordAfter => 'Következő szó törlése';
+  @override
+  String get cursorDeleteToLineStart => 'Törlés a sor elejéig';
+  @override
+  String get cursorDeleteToLineEnd => 'Törlés a sor végéig';
+  @override
+  String cursorSelect(String what) => 'Kijelölés: $what';
+  @override
   String get shortcutFind => 'Keresés';
   @override
   String get shortcutReplace => 'Keresés és csere';
@@ -1059,6 +1095,16 @@ final class HungarianStrings extends Strings {
   String get editorReplaceHint => 'Csere';
   @override
   String get editorFindCaseTooltip => 'Nagy és kisbetűk megkülönböztetése';
+  @override
+  String get editorFindWholeWordTooltip => 'Egész szó';
+  @override
+  String get editorFindRegexTooltip => 'Reguláris kifejezés';
+  @override
+  String get editorFindInSelectionTooltip => 'A kijelölésben';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Kis- és nagybetűk megőrzése';
+  @override
+  String get editorFindInvalidPattern => 'Érvénytelen minta';
   @override
   String get editorFindPreviousTooltip => 'Előző találat';
   @override
@@ -1674,6 +1720,15 @@ final class HungarianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'A jegyzet tulajdonságait mutatja felette. Csukva, amíg ki nem '
       'nyitod, és elhúzódik görgetéskor.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'HTML átalakítása beillesztéskor';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'A weboldalról másolt szöveg Markdownként kerül beillesztésre. A '
+      '„Beillesztés Markdownként” parancs ilyenkor egyszerű szöveget '
+      'illeszt be.';
   @override
   String get frontmatterShowRaw => 'Nyers YAML';
   @override
@@ -2290,6 +2345,10 @@ final class HungarianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       'A(z) $keys a szövegmezőkben és a szerkesztőben $what is. Ott a '
       'parancsod veszi át.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      'A(z) $keys a szövegmezőkben és a szerkesztőben $what is. Ott ez a '
+      'kurzorbillentyű veszi át.';
   @override
   String get openFileMissing => 'Ennek a jegyzetnek a fájlja nincs a lemezen';
   @override
@@ -3486,6 +3545,37 @@ final class HungarianStrings extends Strings {
   String get commandInsertDiagram => 'Diagram beszúrása (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Kijelölés bővítése';
+
+  @override
+  String get commandShrinkSelection => 'Kijelölés szűkítése';
+
+  @override
+  String get commandGoToHeading => 'Ugrás a címsorra';
+
+  @override
+  String get commandGoToLine => 'Ugrás a sorra';
+
+  @override
+  String get commandNextHeading => 'Következő címsor';
+
+  @override
+  String get commandPreviousHeading => 'Előző címsor';
+
+  @override
+  String get commandToggleFold => 'Összecsukás/kibontás';
+
+  @override
+  String get commandFoldAll => 'Az összes összecsukása';
+
+  @override
+  String get commandUnfoldAll => 'Az összes kibontása';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Sor: $line / $lines. Írjon be egy sorszámot, vagy sor:oszlop alakot.';
+
+  @override
   String get commandInsertColumns => 'Hasábok beszúrása';
 
   @override
@@ -3499,6 +3589,42 @@ final class HungarianStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Lista átalakítása elmetérképpé';
+  @override
+  String get commandMoveLineUp => 'Sor mozgatása felfelé';
+  @override
+  String get commandMoveLineDown => 'Sor mozgatása lefelé';
+  @override
+  String get commandDuplicateLineUp => 'Sor másolása felfelé';
+  @override
+  String get commandDuplicateLineDown => 'Sor másolása lefelé';
+  @override
+  String get commandDeleteLine => 'Sor törlése';
+  @override
+  String get commandInsertLineBelow => 'Sor beszúrása alá';
+  @override
+  String get commandInsertLineAbove => 'Sor beszúrása fölé';
+  @override
+  String get commandSelectLine => 'Sor kijelölése';
+
+  @override
+  String get commandFormatTable => 'Táblázat formázása';
+  @override
+  String get commandGoToMatchingBracket => 'Ugrás a megfelelő zárójelre';
+  @override
+  String get commandToggleComment => 'Megjegyzés be/ki';
+  @override
+  String get commandJoinLines => 'Sorok egyesítése';
+  @override
+  String get commandUpperCase => 'Átalakítás nagybetűssé';
+  @override
+  String get commandLowerCase => 'Átalakítás kisbetűssé';
+  @override
+  String get commandTitleCase => 'Átalakítás címszerű írásmóddá';
+  @override
+  String get commandSortLinesAscending => 'Sorok rendezése növekvő sorrendben';
+  @override
+  String get commandSortLinesDescending =>
+      'Sorok rendezése csökkenő sorrendben';
   @override
   String get toolMindMapSubtitle =>
       'A kurzornál lévő listát elmetérképre cseréli';
@@ -3892,6 +4018,9 @@ final class HungarianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Táblázatként beillesztve';
+
+  @override
+  String get pastedAsLink => 'Hivatkozásként beillesztve';
 
   @override
   String get pasteAsText => 'Beillesztés szövegként';
@@ -4550,6 +4679,9 @@ final class HungarianStrings extends Strings {
   @override
   String get commandNeedPlainNote =>
       'Típus nélküli megnyitott jegyzetet igényel';
+  @override
+  String get commandNeedEditorOpen =>
+      'A szerkesztőben megnyitott jegyzet szükséges';
   @override
   String get studyNothingToday => 'Ma nincs mit tanulni';
   @override

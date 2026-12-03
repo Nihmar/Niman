@@ -24,6 +24,7 @@ import 'package:niman/src/editor/word_count_index.dart';
 import 'package:niman/src/markdown/edit/edit_history.dart';
 import 'package:niman/src/markdown/edit/edit_step.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/markdown/fold_anchor.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/source_edit.dart';
@@ -37,7 +38,7 @@ final class MarkdownSurfaceController {
   /// built it off the UI isolate; without it the count is empty and
   /// [buildWords] fills it in.
   new(this.buffer, {int caret = 0, EditHistory? history, WordCount? words})
-    : history = history ?? EditHistory(),
+    : _history = history ?? EditHistory(),
       words = words ?? WordCount(),
       _pending = SelectionModel.at(caret.clamp(0, buffer.length));
 
@@ -45,7 +46,17 @@ final class MarkdownSurfaceController {
   final SourceBuffer buffer;
 
   /// Its undo history — the shell's, so it survives the view.
-  final EditHistory history;
+  EditHistory get history => _history;
+  EditHistory _history;
+
+  /// Takes [kept] as the note's undo history: the one it had when it was
+  /// last closed, for a note opened again with the text that history ends at
+  /// (#1406). Before the note is shown, and only over a history with nothing
+  /// in it.
+  void adoptHistory(EditHistory kept) {
+    if (_history.canUndo || _history.canRedo) return;
+    _history = kept;
+  }
 
   /// The note's word count, kept current by its edits: no pass over the text
   /// when a reader asks, and none after a pause in the typing
@@ -140,7 +151,42 @@ final class MarkdownSurfaceController {
   void detachView(MarkdownSourceViewState view) {
     if (!identical(_view, view)) return;
     _pending = view.selection;
+    // The folds go on waiting for the next view, as the caret does.
+    _folds = view.foldAnchors;
     _view = null;
+  }
+
+  /// Told when the view folded or unfolded something (#1396): the shell keeps
+  /// the folds with the place the note was left at.
+  VoidCallback? onFoldsChanged;
+
+  /// Called by the view when its folds changed; not for the shell.
+  void foldsChanged() => onFoldsChanged?.call();
+
+  /// The folds waiting for a view to put them back on: what a tab
+  /// remembered, or what the view that went had.
+  List<FoldAnchor>? _folds;
+
+  /// The note's folds as they are: the view's, or those waiting for one; null
+  /// when none is known, which is not the same as none (#1396).
+  List<FoldAnchor>? get folds => _view?.foldAnchors ?? _folds;
+
+  /// Folds the note again as [anchors] say it was: now, when a view is up,
+  /// else when the next one mounts (#1396).
+  void restoreFolds(List<FoldAnchor> anchors) {
+    final view = _view;
+    if (view != null) {
+      view.restoreFolds(anchors);
+    } else {
+      _folds = anchors;
+    }
+  }
+
+  /// The folds a mounting view should put back, once.
+  List<FoldAnchor>? takePendingFolds() {
+    final folds = _folds;
+    _folds = null;
+    return folds;
   }
 
   /// The scroll offset a mounting view should restore, once.
@@ -535,10 +581,11 @@ final class MarkdownSurfaceController {
     }
   }
 
-  /// Brings line [line] to the top of the view, caret at its start.
-  void jumpToLine(int line) {
+  /// Brings line [line] to the top of the view, or to its middle with
+  /// [centered], the caret at its start or at [offset].
+  void jumpToLine(int line, {int? offset, bool centered = false}) {
     if (line < 0 || line >= buffer.lineCount) return;
-    placeCaret(buffer.offsetOfLine(line));
-    _view?.jumpToLine(line);
+    placeCaret(offset ?? buffer.offsetOfLine(line));
+    _view?.jumpToLine(line, centered: centered);
   }
 }

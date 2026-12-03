@@ -687,6 +687,42 @@ final class UkrainianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Форматування';
   @override
+  String get shortcutCursorSection => 'Курсор і виділення';
+  @override
+  String get cursorWordLeft => 'Слово ліворуч';
+  @override
+  String get cursorWordRight => 'Слово праворуч';
+  @override
+  String get cursorRowStart => 'Початок рядка на екрані';
+  @override
+  String get cursorRowEnd => 'Кінець рядка на екрані';
+  @override
+  String get cursorLineStart => 'Початок рядка';
+  @override
+  String get cursorLineEnd => 'Кінець рядка';
+  @override
+  String get cursorNoteStart => 'Початок нотатки';
+  @override
+  String get cursorNoteEnd => 'Кінець нотатки';
+  @override
+  String get cursorParagraphUp => 'Попередній абзац';
+  @override
+  String get cursorParagraphDown => 'Наступний абзац';
+  @override
+  String get cursorPageUp => 'Сторінка вгору';
+  @override
+  String get cursorPageDown => 'Сторінка вниз';
+  @override
+  String get cursorDeleteWordBefore => 'Видалити слово перед курсором';
+  @override
+  String get cursorDeleteWordAfter => 'Видалити слово після курсора';
+  @override
+  String get cursorDeleteToLineStart => 'Видалити до початку рядка';
+  @override
+  String get cursorDeleteToLineEnd => 'Видалити до кінця рядка';
+  @override
+  String cursorSelect(String what) => 'Виділити: $what';
+  @override
   String get shortcutFind => 'Шукати';
   @override
   String get shortcutReplace => 'Знайти і замінити';
@@ -1055,6 +1091,16 @@ final class UkrainianStrings extends Strings {
   String get editorReplaceHint => 'Замінити';
   @override
   String get editorFindCaseTooltip => 'Відмінювати великі та малі літери';
+  @override
+  String get editorFindWholeWordTooltip => 'Цілі слова';
+  @override
+  String get editorFindRegexTooltip => 'Регулярний вираз';
+  @override
+  String get editorFindInSelectionTooltip => 'У виділеному';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Зберігати регістр';
+  @override
+  String get editorFindInvalidPattern => 'Недійсний шаблон';
   @override
   String get editorFindPreviousTooltip => 'Попередній результат';
   @override
@@ -1665,6 +1711,14 @@ final class UkrainianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Показує властивості нотатки над нею. Закрито, доки ви його не '
       'відкриєте, і він відступає під час прокручування.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Перетворювати HTML під час вставлення';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Текст, скопійований з вебсторінки, вставляється як Markdown. '
+      'Команда «Вставити як Markdown» тоді вставляє звичайний текст.';
   @override
   String get frontmatterShowRaw => 'Необроблений YAML';
   @override
@@ -2278,6 +2332,10 @@ final class UkrainianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys також «$what» у текстових полях і редакторі. Там його візьме '
       'ваша команда.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys також «$what» у текстових полях і редакторі. Там його візьме ця '
+      'клавіша курсора.';
   @override
   String get openFileMissing => 'Файлу цієї нотатки немає на диску';
   @override
@@ -3515,6 +3573,37 @@ final class UkrainianStrings extends Strings {
   String get commandInsertDiagram => 'Вставити діаграму (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Розширити виділення';
+
+  @override
+  String get commandShrinkSelection => 'Звузити виділення';
+
+  @override
+  String get commandGoToHeading => 'Перейти до заголовка';
+
+  @override
+  String get commandGoToLine => 'Перейти до рядка';
+
+  @override
+  String get commandNextHeading => 'Наступний заголовок';
+
+  @override
+  String get commandPreviousHeading => 'Попередній заголовок';
+
+  @override
+  String get commandToggleFold => 'Згорнути або розгорнути';
+
+  @override
+  String get commandFoldAll => 'Згорнути все';
+
+  @override
+  String get commandUnfoldAll => 'Розгорнути все';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Рядок $line з $lines. Введіть номер рядка або рядок:стовпець.';
+
+  @override
   String get commandInsertColumns => 'Вставити стовпці';
 
   @override
@@ -3528,6 +3617,41 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Перетворити список на карту думок';
+  @override
+  String get commandMoveLineUp => 'Перемістити рядок угору';
+  @override
+  String get commandMoveLineDown => 'Перемістити рядок униз';
+  @override
+  String get commandDuplicateLineUp => 'Дублювати рядок угору';
+  @override
+  String get commandDuplicateLineDown => 'Дублювати рядок униз';
+  @override
+  String get commandDeleteLine => 'Видалити рядок';
+  @override
+  String get commandInsertLineBelow => 'Вставити рядок нижче';
+  @override
+  String get commandInsertLineAbove => 'Вставити рядок вище';
+  @override
+  String get commandSelectLine => 'Виділити рядок';
+
+  @override
+  String get commandFormatTable => 'Форматувати таблицю';
+  @override
+  String get commandGoToMatchingBracket => 'Перейти до парної дужки';
+  @override
+  String get commandToggleComment => 'Перемкнути коментар';
+  @override
+  String get commandJoinLines => 'Об’єднати рядки';
+  @override
+  String get commandUpperCase => 'Перетворити на великі літери';
+  @override
+  String get commandLowerCase => 'Перетворити на малі літери';
+  @override
+  String get commandTitleCase => 'Перетворити на великі початкові літери';
+  @override
+  String get commandSortLinesAscending => 'Сортувати рядки за зростанням';
+  @override
+  String get commandSortLinesDescending => 'Сортувати рядки за спаданням';
   @override
   String get toolMindMapSubtitle =>
       'Замінює список під курсором на карту думок';
@@ -3917,6 +4041,9 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Вставлено як таблицю';
+
+  @override
+  String get pastedAsLink => 'Вставлено як посилання';
 
   @override
   String get pasteAsText => 'Вставити як текст';
@@ -4563,6 +4690,8 @@ final class UkrainianStrings extends Strings {
       'зробити картки.';
   @override
   String get commandNeedPlainNote => 'Потрібна відкрита нотатка без типу';
+  @override
+  String get commandNeedEditorOpen => 'Потрібна нотатка, відкрита в редакторі';
   @override
   String get studyNothingToday => 'Сьогодні нічого вчити';
   @override

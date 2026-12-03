@@ -686,6 +686,42 @@ final class LithuanianStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Formatavimas';
   @override
+  String get shortcutCursorSection => 'Žymeklis ir pasirinkimas';
+  @override
+  String get cursorWordLeft => 'Žodis kairėn';
+  @override
+  String get cursorWordRight => 'Žodis dešinėn';
+  @override
+  String get cursorRowStart => 'Rodomos eilutės pradžia';
+  @override
+  String get cursorRowEnd => 'Rodomos eilutės pabaiga';
+  @override
+  String get cursorLineStart => 'Eilutės pradžia';
+  @override
+  String get cursorLineEnd => 'Eilutės pabaiga';
+  @override
+  String get cursorNoteStart => 'Užrašo pradžia';
+  @override
+  String get cursorNoteEnd => 'Užrašo pabaiga';
+  @override
+  String get cursorParagraphUp => 'Ankstesnė pastraipa';
+  @override
+  String get cursorParagraphDown => 'Kita pastraipa';
+  @override
+  String get cursorPageUp => 'Puslapis aukštyn';
+  @override
+  String get cursorPageDown => 'Puslapis žemyn';
+  @override
+  String get cursorDeleteWordBefore => 'Ištrinti žodį prieš';
+  @override
+  String get cursorDeleteWordAfter => 'Ištrinti žodį po';
+  @override
+  String get cursorDeleteToLineStart => 'Ištrinti iki eilutės pradžios';
+  @override
+  String get cursorDeleteToLineEnd => 'Ištrinti iki eilutės pabaigos';
+  @override
+  String cursorSelect(String what) => 'Pasirinkti: $what';
+  @override
   String get shortcutFind => 'Ieškoti';
   @override
   String get shortcutReplace => 'Ieškoti ir pakeisti';
@@ -1056,6 +1092,16 @@ final class LithuanianStrings extends Strings {
   String get editorReplaceHint => 'Pakeisti';
   @override
   String get editorFindCaseTooltip => 'Skirti didžiąsias ir mažąsias raides';
+  @override
+  String get editorFindWholeWordTooltip => 'Ištisi žodžiai';
+  @override
+  String get editorFindRegexTooltip => 'Reguliarioji išraiška';
+  @override
+  String get editorFindInSelectionTooltip => 'Pažymėtame';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Išlaikyti raidžių dydį';
+  @override
+  String get editorFindInvalidPattern => 'Netinkamas šablonas';
   @override
   String get editorFindPreviousTooltip => 'Ankstesnis rezultatas';
   @override
@@ -1663,6 +1709,15 @@ final class LithuanianStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Rodo užrašo savybes virš jo. Uždarytas, kol atversite, ir '
       'pasitraukia slenkant.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Konvertuoti HTML įklijuojant';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Iš interneto puslapio nukopijuotas tekstas įklijuojamas kaip '
+      'Markdown. Tuomet komanda „Įklijuoti kaip Markdown“ įklijuoja '
+      'paprastą tekstą.';
   @override
   String get frontmatterShowRaw => 'Neapdorotas YAML';
   @override
@@ -2273,6 +2328,10 @@ final class LithuanianStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys teksto laukuose ir redaktoriuje taip pat yra $what. Ten jį '
       'perims jūsų komanda.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys teksto laukuose ir redaktoriuje taip pat yra $what. Ten jį perims '
+      'šis žymeklio klavišas.';
   @override
   String get openFileMissing => 'Šios pastabos failo diske nėra';
   @override
@@ -3513,6 +3572,37 @@ final class LithuanianStrings extends Strings {
   String get commandInsertDiagram => 'Įterpti diagramą (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Išplėsti pasirinkimą';
+
+  @override
+  String get commandShrinkSelection => 'Susiaurinti pasirinkimą';
+
+  @override
+  String get commandGoToHeading => 'Eiti į antraštę';
+
+  @override
+  String get commandGoToLine => 'Eiti į eilutę';
+
+  @override
+  String get commandNextHeading => 'Kita antraštė';
+
+  @override
+  String get commandPreviousHeading => 'Ankstesnė antraštė';
+
+  @override
+  String get commandToggleFold => 'Perjungti sutraukimą';
+
+  @override
+  String get commandFoldAll => 'Sutraukti viską';
+
+  @override
+  String get commandUnfoldAll => 'Išskleisti viską';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Eilutė $line iš $lines. Įveskite eilutės numerį arba eilutė:stulpelis.';
+
+  @override
   String get commandInsertColumns => 'Įterpti stulpelius';
 
   @override
@@ -3527,6 +3617,41 @@ final class LithuanianStrings extends Strings {
   @override
   String get commandConvertListToMindMap =>
       'Konvertuoti sąrašą į minčių žemėlapį';
+  @override
+  String get commandMoveLineUp => 'Perkelti eilutę aukštyn';
+  @override
+  String get commandMoveLineDown => 'Perkelti eilutę žemyn';
+  @override
+  String get commandDuplicateLineUp => 'Dubliuoti eilutę aukštyn';
+  @override
+  String get commandDuplicateLineDown => 'Dubliuoti eilutę žemyn';
+  @override
+  String get commandDeleteLine => 'Ištrinti eilutę';
+  @override
+  String get commandInsertLineBelow => 'Įterpti eilutę žemiau';
+  @override
+  String get commandInsertLineAbove => 'Įterpti eilutę aukščiau';
+  @override
+  String get commandSelectLine => 'Pasirinkti eilutę';
+
+  @override
+  String get commandFormatTable => 'Formatuoti lentelę';
+  @override
+  String get commandGoToMatchingBracket => 'Eiti prie atitinkamo skliaustelio';
+  @override
+  String get commandToggleComment => 'Perjungti komentarą';
+  @override
+  String get commandJoinLines => 'Sujungti eilutes';
+  @override
+  String get commandUpperCase => 'Konvertuoti į didžiąsias raides';
+  @override
+  String get commandLowerCase => 'Konvertuoti į mažąsias raides';
+  @override
+  String get commandTitleCase => 'Konvertuoti į antraštės raides';
+  @override
+  String get commandSortLinesAscending => 'Rikiuoti eilutes didėjimo tvarka';
+  @override
+  String get commandSortLinesDescending => 'Rikiuoti eilutes mažėjimo tvarka';
   @override
   String get toolMindMapSubtitle =>
       'Pakeičia sąrašą prie žymeklio minčių žemėlapiu';
@@ -3918,6 +4043,9 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Įklijuota kaip lentelė';
+
+  @override
+  String get pastedAsLink => 'Įklijuota kaip nuoroda';
 
   @override
   String get pasteAsText => 'Įklijuoti kaip tekstą';
@@ -4565,6 +4693,9 @@ final class LithuanianStrings extends Strings {
       'sukurti.';
   @override
   String get commandNeedPlainNote => 'Reikia atidaryto užrašo be tipo';
+  @override
+  String get commandNeedEditorOpen =>
+      'Reikalinga redaktoriuje atidaryta pastaba';
   @override
   String get studyNothingToday => 'Šiandien nėra ką mokytis';
   @override

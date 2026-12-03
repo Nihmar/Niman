@@ -162,6 +162,23 @@ final class ShellSettings extends ChangeNotifier {
     controller.notify();
   }
 
+  /// Keeps the find bar's toggles (#1394) for this device: shown to the notes
+  /// opened next at once, then written.
+  void setFindOptions(String options) {
+    if (options == _editor.findOptions) return;
+    _set(_editor.copyWith(findOptions: options));
+    unawaited(() async {
+      try {
+        await controller.librarySettings.setFindOptions(options);
+      } on Object catch (error) {
+        const AppLogger(name: 'shell')
+            .debug('find options write failed: $error');
+        return;
+      }
+      controller.notify();
+    }());
+  }
+
   /// The tree's width while its divider is dragged (T-PP-21).
   void setTreeWidth(double width) => _set(
     _editor.copyWith(treeWidth: width.clamp(minTreeWidth, maxTreeWidth)),

@@ -59,6 +59,10 @@ enum CommandNeed {
   /// The note on screen is plain text of no `type`: it can become a deck
   /// (#533).
   plainNote,
+
+  /// The note on screen is open in an editor, source or live, where the line
+  /// commands work (#1391): not shown only as its preview.
+  editorOpen,
 }
 
 /// What [command] waits on; empty for one that can always run.
@@ -75,6 +79,9 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.moveNote ||
   AppCommand.deleteNote => const {CommandNeed.openNote},
   AppCommand.formatNote => const {CommandNeed.textNote, CommandNeed.proseNote},
+  AppCommand.expandSelection ||
+  AppCommand.shrinkSelection ||
+  AppCommand.goToHeading ||
   AppCommand.insertDiagram ||
   AppCommand.insertMindMap ||
   AppCommand.insertColumns ||
@@ -111,6 +118,32 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.makeFlashcards => const {
     CommandNeed.textNote,
     CommandNeed.plainNote,
+  },
+  AppCommand.goToLine ||
+  AppCommand.nextHeading ||
+  AppCommand.previousHeading ||
+  AppCommand.toggleFold ||
+  AppCommand.foldAll ||
+  AppCommand.unfoldAll ||
+  AppCommand.moveLineUp ||
+  AppCommand.moveLineDown ||
+  AppCommand.duplicateLineUp ||
+  AppCommand.duplicateLineDown ||
+  AppCommand.deleteLine ||
+  AppCommand.insertLineBelow ||
+  AppCommand.insertLineAbove ||
+  AppCommand.selectLine ||
+  AppCommand.goToMatchingBracket ||
+  AppCommand.formatTable ||
+  AppCommand.toggleComment ||
+  AppCommand.joinLines ||
+  AppCommand.changeToUpperCase ||
+  AppCommand.changeToLowerCase ||
+  AppCommand.changeToTitleCase ||
+  AppCommand.sortLinesAscending ||
+  AppCommand.sortLinesDescending => const {
+    CommandNeed.textNote,
+    CommandNeed.editorOpen,
   },
   AppCommand.openFile => const {CommandNeed.desktop},
   AppCommand.openPalette ||
@@ -170,4 +203,5 @@ String commandNeedLabel(CommandNeed need) => switch (need) {
   CommandNeed.slidesNote => AppStrings.commandNeedSlidesNote,
   CommandNeed.flashcardNote => AppStrings.commandNeedFlashcardNote,
   CommandNeed.plainNote => AppStrings.commandNeedPlainNote,
+  CommandNeed.editorOpen => AppStrings.commandNeedEditorOpen,
 };

@@ -688,6 +688,42 @@ final class FinnishStrings extends Strings {
   @override
   String get shortcutFormatSection => 'Muotoilu';
   @override
+  String get shortcutCursorSection => 'Kohdistin ja valinta';
+  @override
+  String get cursorWordLeft => 'Sana vasemmalle';
+  @override
+  String get cursorWordRight => 'Sana oikealle';
+  @override
+  String get cursorRowStart => 'Rivin alku';
+  @override
+  String get cursorRowEnd => 'Rivin loppu';
+  @override
+  String get cursorLineStart => 'Lähderivin alku';
+  @override
+  String get cursorLineEnd => 'Lähderivin loppu';
+  @override
+  String get cursorNoteStart => 'Muistiinpanon alku';
+  @override
+  String get cursorNoteEnd => 'Muistiinpanon loppu';
+  @override
+  String get cursorParagraphUp => 'Edellinen kappale';
+  @override
+  String get cursorParagraphDown => 'Seuraava kappale';
+  @override
+  String get cursorPageUp => 'Sivu ylös';
+  @override
+  String get cursorPageDown => 'Sivu alas';
+  @override
+  String get cursorDeleteWordBefore => 'Poista edellinen sana';
+  @override
+  String get cursorDeleteWordAfter => 'Poista seuraava sana';
+  @override
+  String get cursorDeleteToLineStart => 'Poista lähderivin alkuun asti';
+  @override
+  String get cursorDeleteToLineEnd => 'Poista lähderivin loppuun asti';
+  @override
+  String cursorSelect(String what) => 'Valitse: $what';
+  @override
   String get shortcutFind => 'Etsi';
   @override
   String get shortcutReplace => 'Etsi ja korvaa';
@@ -1060,6 +1096,16 @@ final class FinnishStrings extends Strings {
   String get editorReplaceHint => 'Korvaa';
   @override
   String get editorFindCaseTooltip => 'Havaitse isot ja pienet kirjaimet';
+  @override
+  String get editorFindWholeWordTooltip => 'Kokonaiset sanat';
+  @override
+  String get editorFindRegexTooltip => 'Säännöllinen lauseke';
+  @override
+  String get editorFindInSelectionTooltip => 'Valinnassa';
+  @override
+  String get editorFindPreserveCaseTooltip => 'Säilytä kirjainkoko';
+  @override
+  String get editorFindInvalidPattern => 'Virheellinen lauseke';
   @override
   String get editorFindPreviousTooltip => 'Edellinen osuma';
   @override
@@ -1678,6 +1724,14 @@ final class FinnishStrings extends Strings {
   String get frontmatterPanelSubtitle =>
       'Näyttää muistiinpanon ominaisuudet sen yläpuolella. Kiinni, '
       'kunnes avaat sen, ja väistyy vieritettäessä.';
+
+  @override
+  String get convertHtmlOnPasteTitle => 'Muunna HTML liitettäessä';
+
+  @override
+  String get convertHtmlOnPasteSubtitle =>
+      'Verkkosivulta kopioitu teksti liitetään Markdownina. Komento '
+      '”Liitä Markdownina” liittää silloin pelkän tekstin.';
   @override
   String get frontmatterShowRaw => 'Raaka YAML';
   @override
@@ -2293,6 +2347,10 @@ final class FinnishStrings extends Strings {
   String shortcutTakesEditorKey(String keys, String what) =>
       '$keys on myös $what tekstikentissä ja editorissa. Siellä komentosi '
       'ottaa sen.';
+  @override
+  String shortcutCursorTakesEditorKey(String keys, String what) =>
+      '$keys on myös $what tekstikentissä ja editorissa. Siellä tämä '
+      'kohdistimen näppäin ottaa sen.';
   @override
   String get openFileMissing => 'Tämän muistiinpanon tiedostoa ei ole levyllä';
   @override
@@ -3499,6 +3557,37 @@ final class FinnishStrings extends Strings {
   String get commandInsertDiagram => 'Lisää kaavio (Mermaid)';
 
   @override
+  String get commandExpandSelection => 'Laajenna valintaa';
+
+  @override
+  String get commandShrinkSelection => 'Supista valintaa';
+
+  @override
+  String get commandGoToHeading => 'Siirry otsikkoon';
+
+  @override
+  String get commandGoToLine => 'Siirry riville';
+
+  @override
+  String get commandNextHeading => 'Seuraava otsikko';
+
+  @override
+  String get commandPreviousHeading => 'Edellinen otsikko';
+
+  @override
+  String get commandToggleFold => 'Tiivistä tai laajenna';
+
+  @override
+  String get commandFoldAll => 'Tiivistä kaikki';
+
+  @override
+  String get commandUnfoldAll => 'Laajenna kaikki';
+
+  @override
+  String goToLineHint(int line, int lines) =>
+      'Rivi $line / $lines. Kirjoita rivin numero tai rivi:sarake.';
+
+  @override
   String get commandInsertColumns => 'Lisää sarakkeet';
 
   @override
@@ -3512,6 +3601,41 @@ final class FinnishStrings extends Strings {
 
   @override
   String get commandConvertListToMindMap => 'Muunna luettelo miellekartaksi';
+  @override
+  String get commandMoveLineUp => 'Siirrä rivi ylös';
+  @override
+  String get commandMoveLineDown => 'Siirrä rivi alas';
+  @override
+  String get commandDuplicateLineUp => 'Kopioi rivi ylös';
+  @override
+  String get commandDuplicateLineDown => 'Kopioi rivi alas';
+  @override
+  String get commandDeleteLine => 'Poista rivi';
+  @override
+  String get commandInsertLineBelow => 'Lisää rivi alle';
+  @override
+  String get commandInsertLineAbove => 'Lisää rivi ylle';
+  @override
+  String get commandSelectLine => 'Valitse rivi';
+
+  @override
+  String get commandFormatTable => 'Muotoile taulukko';
+  @override
+  String get commandGoToMatchingBracket => 'Siirry vastaavaan sulkuun';
+  @override
+  String get commandToggleComment => 'Vaihda kommentti';
+  @override
+  String get commandJoinLines => 'Yhdistä rivit';
+  @override
+  String get commandUpperCase => 'Muunna isoiksi kirjaimiksi';
+  @override
+  String get commandLowerCase => 'Muunna pieniksi kirjaimiksi';
+  @override
+  String get commandTitleCase => 'Muunna otsikkomuotoon';
+  @override
+  String get commandSortLinesAscending => 'Lajittele rivit nousevasti';
+  @override
+  String get commandSortLinesDescending => 'Lajittele rivit laskevasti';
   @override
   String get toolMindMapSubtitle =>
       'Korvaa kohdistimen luettelon miellekartalla';
@@ -3905,6 +4029,9 @@ final class FinnishStrings extends Strings {
 
   @override
   String get pastedAsTable => 'Liitetty taulukkona';
+
+  @override
+  String get pastedAsLink => 'Liitetty linkkinä';
 
   @override
   String get pasteAsText => 'Liitä tekstinä';
@@ -4561,6 +4688,8 @@ final class FinnishStrings extends Strings {
       'korteiksi.';
   @override
   String get commandNeedPlainNote => 'Vaatii avoimen tyypittömän muistiinpanon';
+  @override
+  String get commandNeedEditorOpen => 'Vaatii editorissa avatun muistiinpanon';
   @override
   String get studyNothingToday => 'Tänään ei ole opiskeltavaa';
   @override

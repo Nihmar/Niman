@@ -16,11 +16,16 @@ import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/edit/source_input.dart';
 import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/markdown/render/link_run.dart';
+import 'package:niman/src/markdown/render/ruler_scans.dart';
+import 'package:niman/src/markdown/render/source_brackets.dart';
 import 'package:niman/src/markdown/render/source_editor_controls.dart';
 import 'package:niman/src/markdown/render/source_editor_layout.dart';
+import 'package:niman/src/markdown/render/source_fold_commands.dart';
 import 'package:niman/src/markdown/render/source_folds.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
+import 'package:niman/src/markdown/render/source_line_commands.dart';
 import 'package:niman/src/markdown/render/source_rows.dart';
+import 'package:niman/src/markdown/render/source_ruler.dart';
 import 'package:niman/src/markdown/render/source_sections.dart';
 import 'package:niman/src/markdown/render/source_styling.dart';
 import 'package:niman/src/markdown/render/source_typing.dart';
@@ -99,6 +104,10 @@ final class SourceEditor extends ChangeNotifier {
   /// Told after every edit; see `MarkdownSourceView.onChanged`.
   ValueChanged<SourceEdit>? onChanged;
 
+  /// Told when the writer or a command folded or unfolded something, so a
+  /// tab can keep the folds as part of where the note was left (#1396).
+  VoidCallback? onFoldsChanged;
+
   bool _disposed = false;
 
   /// Whether the editor is still in use: false once its view let it go.
@@ -117,6 +126,10 @@ final class SourceEditor extends ChangeNotifier {
     readsInBackground: readsInBackground,
     progressiveLines: () => progressiveLines,
     landed: () {
+      // What is code, for the bracket's pair, is read again, and so are the
+      // headings the ruler marks.
+      matchingBrackets.invalidate();
+      rulerScans.refresh();
       rebuild();
       // The colours landing is also the formats landing: until they are
       // read, the caret's line has no tokens and the toolbar would show
@@ -128,6 +141,8 @@ final class SourceEditor extends ChangeNotifier {
       // for the caret to be measured again.
       layout.measureCaretAfterFrame();
     },
+    // The folds follow the scan's changes from the styler's first moment.
+    created: (styler) => styler.changedLines(folds),
     settled: () {
       // A layout that found the scan owed drew the `columns` blocks
       // stacked (#729): settled, it lays them out side by side.
@@ -143,11 +158,13 @@ final class SourceEditor extends ChangeNotifier {
   final SourceFolds folds = SourceFolds();
 
   /// Where the sections those folds hide end, kept for the buffer's
-  /// revision: the tokenizer's question, as far as it has been asked.
+  /// revision: read off the note's blocks, as far as it has been asked.
   late final SourceSections sections = SourceSections(
     buffer: () => buffer,
     blockOf: (line) => blockAt?.call(line),
-    tokensOf: (line) => lineAt(line).tokens,
+    headingFrom: (line, maxLevel) => styler?.headingFrom(line, maxLevel),
+    headingBefore: (line, belowLevel) =>
+        styler?.headingBefore(line, belowLevel),
   );
 
   /// The keyboard, wired to the buffer this editor holds.
@@ -214,6 +231,9 @@ final class SourceEditor extends ChangeNotifier {
     layout.rows.rebuild();
     input = _makeInput();
     controls.start();
+    rulerScans
+      ..watch(services.spellCheck)
+      ..refresh();
     layout.scheduleCaret();
   }
 
@@ -284,6 +304,7 @@ final class SourceEditor extends ChangeNotifier {
     _ownSelection = initial;
     input = _makeInput();
     typing.brackets.clear();
+    rulerScans.refresh();
     _resync();
     // Another note to check: the first answer is read off it, not off the
     // one it replaced.
@@ -300,6 +321,7 @@ final class SourceEditor extends ChangeNotifier {
   /// read from the text that went, so the panel goes with them (#494).
   void _editedBehind() {
     controls.suggest.dropInUpdate();
+    rulerScans.refresh();
     _resync();
     controls.hints.schedule();
     // And the platform's copy is now of a note that is not there any more.
@@ -324,6 +346,7 @@ final class SourceEditor extends ChangeNotifier {
     // The keyboard's connection goes before the focus it was opened for.
     input.detach();
     controls.dispose();
+    rulerScans.dispose();
     styling.dispose();
     layout.dispose();
     super.dispose();
@@ -338,6 +361,7 @@ final class SourceEditor extends ChangeNotifier {
     onTyped: typing.typed,
     onSelector: (selector) =>
         performAppleSelector(selector, controls.keyActions),
+    onFloatingCursor: (point) => controls.floating.update(point),
     onTokenizer: (edit, buffer) {
       // The edit path's clock: opened here and closed by `onEdited`, the
       // two ends of the same `_replace` (#316) — and only when a profiling
@@ -631,6 +655,7 @@ final class SourceEditor extends ChangeNotifier {
     // A template's problems are read off the text again, once the writer
     // pauses: the keystroke that led here pays for the timer alone (#316).
     controls.hints.schedule();
+    rulerScans.refresh();
     onChanged?.call(edit);
   }
 
@@ -662,6 +687,110 @@ final class SourceEditor extends ChangeNotifier {
     onPaste: () => actions.onPaste,
   );
 
+  /// The caret's bracket and its pair, boxed in the lines (#1405).
+  late final SourceBrackets matchingBrackets = SourceBrackets(
+    buffer: () => buffer,
+    selection: () => selection,
+    blockOf: (line) => styler?.blockOf(line),
+    inCode: typing.inCodeAt,
+    live: () => look.hideMarkers,
+  );
+
+  /// The headings and the spelling's lines, read a moment after the writer
+  /// stops, for the overview ruler (#1402).
+  late final RulerScans rulerScans = RulerScans(
+    buffer: () => buffer,
+    headings: () => headings,
+    tokensAt: tokensAt,
+    mounted: () => mounted,
+  );
+
+  /// What the overview ruler along the scrollbar marks (#1402).
+  late final SourceRuler ruler = SourceRuler(
+    buffer: () => buffer,
+    selection: () => selection,
+    folds: () => folds,
+    headings: () => rulerScans.headingLines,
+    matches: () => services.findMatches,
+    spelling: () => rulerScans.spelling,
+    heights: () => layout.heights,
+  );
+
+  /// The line commands: move, duplicate, delete, insert and select lines
+  /// (#1391).
+  late final SourceLineCommands lineCommands = SourceLineCommands(
+    buffer: () => buffer,
+    selection: () => selection,
+    folds: () => folds,
+    indentWidth: () => behaviour.indentWidth,
+    isPlainLine: typing.isPlainLine,
+    tableExit: () => controls.tableKeys.exit(),
+    formatTable: () => controls.tableKeys.format(),
+    select: (next) => applySelection(next, rebuild: true, reveal: true),
+    bracketTarget: () => matchingBrackets.jumpTarget,
+    // A step of its own, as every command the shell asks for.
+    replace: (start, end, text, {caret, verbatim = false}) => replaceRange(
+      start,
+      end,
+      text,
+      caret: caret,
+      verbatim: verbatim,
+      alone: true,
+    ),
+    restoreFolds: _restoreFolds,
+  );
+
+  /// The folding commands (#1396): toggle, fold all, unfold all, and the
+  /// folds a tab remembers.
+  late final SourceFoldCommands foldCommands = SourceFoldCommands(
+    buffer: () => buffer,
+    selection: () => selection.extent,
+    folds: () => folds,
+    sections: () => sections,
+    blocks: _settledBlocks,
+    blockAt: (line) => blockAt?.call(line),
+    reshape: layout.rows.reshape,
+    placeCaret: placeCaret,
+    revealCaret: revealCaret,
+    changed: _foldsChanged,
+  );
+
+  /// The folds changed — by a command, a toggle, a restore — and were made
+  /// from the blocks as they are: what the scan did up to now is no change to
+  /// them, so the record of it starts again, and the view and the place are
+  /// told.
+  void _foldsChanged() {
+    styler?.changedLines(folds);
+    rebuild();
+    onFoldsChanged?.call();
+  }
+
+  /// The note's blocks, the scan carried on to the end of the note when an
+  /// edit left part of it owed: Fold all is the writer's call for the whole
+  /// note, which no frame is waiting on. Null while there is no scan.
+  List<Block>? _settledBlocks() {
+    final styler = this.styler;
+    if (styler == null) return null;
+    while (!styler.settled) {
+      styler.advance();
+    }
+    return styler.blocks;
+  }
+
+  /// Folds the sections an edit unfolded because it touched their lines, at
+  /// the lines they moved to.
+  void _restoreFolds(List<(int, int)> restored) {
+    layout.rows.reshape(() {
+      for (final (line, end) in restored) {
+        if (line < buffer.lineCount && end <= buffer.lineCount) {
+          folds.fold(line, end);
+        }
+      }
+      return true;
+    });
+    _foldsChanged();
+  }
+
   /// Deletes the selection, or what is before the caret: one character, or a
   /// word with [word] ([SourceTyping.delete]).
   void deleteBackward({bool word = false}) =>
@@ -685,13 +814,16 @@ final class SourceEditor extends ChangeNotifier {
   /// moved.
   ///
   /// [reveal] scrolls the caret into view. [suggest] lets the wikilink panel
-  /// follow the caret — or close behind it.
+  /// follow the caret — or close behind it. [upstream] draws a caret at a
+  /// soft wrap at the end of the row before it rather than at the start of
+  /// the row after (End, #1390).
   void applySelection(
     SelectionModel next, {
     bool rebuild = false,
     bool reveal = false,
     bool suggest = true,
     bool endStep = true,
+    bool upstream = false,
   }) {
     final clamped = next.clampTo(buffer.length);
     // A caret the writer moved ends the typing step: what is typed next is
@@ -700,7 +832,10 @@ final class SourceEditor extends ChangeNotifier {
     if (endStep) _history.seal();
     final wasRange = !selection.isCollapsed;
     _ownSelection = clamped;
-    if (rebuild || !clamped.isCollapsed || wasRange) this.rebuild();
+    layout.caret.upstreamAt = upstream ? clamped.extent : null;
+    // A caret that moved among brackets changes what is boxed.
+    final boxed = matchingBrackets.refresh();
+    if (rebuild || !clamped.isCollapsed || wasRange || boxed) this.rebuild();
     layout.caret.spot.value = layout.caret.spotOf(clamped.extent);
     if (suggest) controls.suggest.refresh();
     onSelection?.call(clamped);
@@ -728,15 +863,6 @@ final class SourceEditor extends ChangeNotifier {
   /// Selects everything.
   void selectAll() => selectRange(0, buffer.length);
 
-  /// Notes longer than this fold nothing: finding where a section ends walks
-  /// the lines after its heading, and the legacy editor drew no fold arrows
-  /// past the same size either.
-  static const int _foldLineLimit = 20000;
-
-  /// Whether the gutter offers fold arrows.
-  bool get _foldingEnabled =>
-      look.showLineNumbers && buffer.lineCount <= _foldLineLimit;
-
   /// Folds the section under the heading on [line], or unfolds it.
   ///
   /// A caret inside the section goes to the heading's end: the caret is never
@@ -761,7 +887,7 @@ final class SourceEditor extends ChangeNotifier {
         placeCaret(buffer.offsetOfLine(line) + buffer.lineLengthAt(line));
       }
     }
-    rebuild();
+    _foldsChanged();
   }
 
   /// Unfolds what hides the caret, when an edit, a find or a motion took it
@@ -769,6 +895,9 @@ final class SourceEditor extends ChangeNotifier {
   void revealCaret() {
     if (folds.isEmpty) return;
     final line = buffer.lineOf(selection.extent.clamp(0, buffer.length));
+    // The caret is on a line the folds hide, or nothing changes: the rows are
+    // not measured again for a caret that moves in the open.
+    if (!folds.isHidden(line)) return;
     var revealed = false;
     layout.rows.reshape(() => revealed = folds.reveal(line));
     if (revealed && mounted) rebuild();
@@ -776,10 +905,7 @@ final class SourceEditor extends ChangeNotifier {
 
   /// What the gutter shows beside line [line].
   SourceFoldMark foldMarkOf(int line) {
-    if (!_foldingEnabled) return SourceFoldMark.none;
     if (folds.isFolded(line)) return SourceFoldMark.closed;
-    return sections.foldableEnd(line) == null
-        ? SourceFoldMark.none
-        : SourceFoldMark.open;
+    return sections.canFold(line) ? SourceFoldMark.open : SourceFoldMark.none;
   }
 }

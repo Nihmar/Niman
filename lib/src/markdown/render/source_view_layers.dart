@@ -8,12 +8,14 @@ import 'package:niman/src/markdown/live_inlines.dart';
 import 'package:niman/src/markdown/render/content_clamp_physics.dart';
 import 'package:niman/src/markdown/render/footnote_list.dart';
 import 'package:niman/src/markdown/render/live_decorations.dart';
+import 'package:niman/src/markdown/render/ruler_painter.dart';
 import 'package:niman/src/markdown/render/source_editor.dart';
 import 'package:niman/src/markdown/render/source_line.dart';
 import 'package:niman/src/markdown/render/source_live_lines.dart';
 import 'package:niman/src/markdown/render/source_overlays.dart';
 import 'package:niman/src/markdown/render/source_row_slivers.dart';
 import 'package:niman/src/markdown/render/source_semantics.dart';
+import 'package:niman/src/ui/key_map.dart';
 
 /// The source editor laid out (#1261), in its layers: the note's rows in
 /// their scroll view, under the pointer's gestures and the keys' focus;
@@ -57,6 +59,8 @@ final class SourceViewLayers {
       hints: controls.hints,
       suggest: controls.suggest,
       codeCopies: controls.codeCopies,
+      drop: controls.drop,
+      floating: controls.floating,
       child: note,
     );
   }
@@ -69,14 +73,23 @@ final class SourceViewLayers {
   /// fires.
   Widget _keys(Widget child) {
     final controls = editor.controls;
-    return CallbackShortcuts(
-      bindings: sourceShortcuts(controls.keyActions),
+    // The cursor's keys are the user's (#1404): a change on the keyboard
+    // screen reaches an open editor at once, the focus untouched.
+    return ValueListenableBuilder<KeyMap>(
+      valueListenable: AppKeyMap.current,
       child: Focus(
         focusNode: controls.focus,
         autofocus: editor.behaviour.autofocus,
         onKeyEvent: controls.menuKeys.handle,
         onFocusChange: (hasFocus) => controls.focusChanged(hasFocus: hasFocus),
         child: child,
+      ),
+      builder: (context, map, focus) => CallbackShortcuts(
+        bindings: sourceShortcuts(
+          controls.keyActions,
+          keys: map.cursorBindings(),
+        ),
+        child: focus!,
       ),
     );
   }
@@ -108,6 +121,7 @@ final class SourceViewLayers {
           onLongPressMoveUpdate: (details) =>
               pointer.longPressAt(details.globalPosition, start: false),
           onLongPressEnd: (_) => pointer.longPressEnd(),
+          onLongPressCancel: pointer.longPressCancel,
           // The text's own pointer over the note; the gutter keeps the
           // arrow (`_Line`), and a drawn task box the hand (#505).
           child: ValueListenableBuilder<MouseCursor>(
@@ -121,7 +135,7 @@ final class SourceViewLayers {
               onNotification: layout.reveal.onScrollMetrics,
               child: NotificationListener<ScrollNotification>(
                 onNotification: layout.reveal.onScroll,
-                child: _scrollView(constraints.maxHeight),
+                child: _ruled(context, _scrollView(constraints.maxHeight)),
               ),
             ),
           ),
@@ -129,6 +143,51 @@ final class SourceViewLayers {
       );
     },
   );
+
+  /// [view], the scroll view, with the overview ruler (#1402) laid over its
+  /// scrollbar's track: marks that take no pointer, so a click on the track
+  /// is the scrollbar's as it always was.
+  Widget _ruled(BuildContext context, Widget view) {
+    final layout = editor.layout;
+    final colors = Theme.of(context).colorScheme;
+    return Stack(
+      fit: StackFit.expand,
+      children: <Widget>[
+        NotificationListener<ScrollMetricsNotification>(
+          onNotification: (_) {
+            layout.extentChanged.value++;
+            return false;
+          },
+          child: view,
+        ),
+        Positioned.fill(
+          child: IgnorePointer(
+            child: CustomPaint(
+              painter: RulerPainter(
+                ruler: editor.ruler,
+                track: layout.scrollbarTrack,
+                extent: layout.scrollExtent,
+                colors: (
+                  heading: editor.look.theme.markerDim,
+                  spelling: colors.error,
+                  find: const Color(0xFFFFB300),
+                  currentFind: const Color(0xFFFF8F00),
+                  caret: colors.primary,
+                ),
+                repaint: Listenable.merge(<Listenable?>[
+                  editor,
+                  layout.caret.spot,
+                  layout.extentChanged,
+                  editor.rulerScans,
+                  editor.services.findMatches,
+                ]),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
   /// The note's rows in their scroll view, and the footnotes `live` ends
   /// it with, in a pane [height] tall.
@@ -281,6 +340,8 @@ final class SourceViewLayers {
       misspelled: marks.misspelledIn(index),
       deadLinks: marks.deadLinksIn(index, styled),
       found: marks.foundIn(index),
+      scope: marks.scopeIn(index),
+      brackets: marks.bracketsIn(index),
       templateProblems: controls.hints.problemsIn(index),
       misspelledColor: Theme.of(context).colorScheme.error,
       width: width,

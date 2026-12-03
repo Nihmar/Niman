@@ -177,6 +177,8 @@ leave the file at its next write.
 | `typewriter` | false | Keep the line being written in the middle of the editor |
 | `editorAutofocus` | false | Raise the keyboard on note open |
 | `editorToolbar` | "" (= shipped) | Arranged toolbar layout |
+| `convertHtmlOnPaste` | false | Whether a plain paste whose clipboard carries a web page's HTML goes in as Markdown (**Settings → Editor → Convert HTML on paste**, #1397); `Ctrl/⌘+Shift+V` then pastes the plain text (see [web capture](web-capture.md#convert-html-on-paste)) |
+| `findOptions` | "" (none on) | The note find bar's options that are on, comma separated: `case`, `regex`, `word`, `preserve` (#1394); flipped on the bar itself |
 | `uiTextScale` | 1.0 | Interface text size (0.8–1.8) |
 | `noteTextScale` | 1.0 | Note text size, editor + preview (0.8–1.8); the list and quote columns, the spacing, the bullets, checkboxes and numbers grow with it; also set by the zoom keys (`Ctrl+=`, `Ctrl+-`, `Ctrl+0`) and commands, in steps of 0.1 |
 | `sourceFont` | `monospace` | The source pane's face (**Settings → Editor → Source editor font**): `monospace`, `sansSerif` or `serif`; the preview and `live` keep the note's own face |

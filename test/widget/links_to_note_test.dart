@@ -6,9 +6,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/editor/outline.dart';
+import 'package:niman/src/editor/outline_steps.dart';
 import 'package:niman/src/editor/task_items.dart';
 import 'package:niman/src/editor/task_items_edit.dart';
 import 'package:niman/src/links/mentions.dart';
+import 'package:niman/src/markdown/edit/line_command.dart';
+import 'package:niman/src/markdown/render/fold_command.dart';
 import 'package:niman/src/ui/dock/links_dock_pane.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
 
@@ -48,10 +51,40 @@ final class _Note implements NoteViewHandle {
   void insertAtCaret(String markdown) {}
 
   @override
+  List<OutlineEntry> get headings => outline.value;
+
+  @override
+  void goToHeading(int line) {}
+
+  @override
+  void stepHeading(int direction) {}
+
+  @override
+  ({int line, int column, int lines})? get caretPlace => null;
+
+  @override
+  LineTarget clampLineTarget(LineTarget target) => target;
+
+  @override
+  void goToLine(LineTarget target) {}
+
+  @override
+  void runFoldCommand(FoldCommand command) {}
+
+  @override
+  void expandSelection() {}
+
+  @override
+  void shrinkSelection() {}
+
+  @override
   void insertColumns() {}
 
   @override
   void insertEisenhower() {}
+
+  @override
+  void runLineCommand(LineCommand command) {}
 
   @override
   void convertListToMindMap() {}

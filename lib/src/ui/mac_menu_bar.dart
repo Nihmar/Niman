@@ -16,6 +16,7 @@ import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/ui/app_menu.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/key_map.dart';
+import 'package:niman/src/ui/line_command_map.dart';
 import 'package:niman/src/ui/palette/palette_command.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -117,6 +118,10 @@ final class _MacMenuBarState extends State<MacMenuBar> {
     final binding = keys.bindingOf(command);
     if (binding == null) return null;
     if (keys.editorItemOn(binding) != null) return null;
+    if (keys.cursorKeyOn(binding) != null) return null;
+    // The line commands' and the moves' keys are the note's, as its text
+    // keys are.
+    if (noteKeyedCommands.contains(command)) return null;
     if (_textKeys.any((text) => KeyMap.sameKeys(text, binding))) return null;
     return binding;
   }

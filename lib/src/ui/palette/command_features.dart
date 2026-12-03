@@ -60,11 +60,37 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.zoomOut ||
   AppCommand.zoomReset ||
   AppCommand.formatNote ||
+  AppCommand.expandSelection ||
+  AppCommand.shrinkSelection ||
+  AppCommand.goToHeading ||
+  AppCommand.goToLine ||
+  AppCommand.nextHeading ||
+  AppCommand.previousHeading ||
+  AppCommand.toggleFold ||
+  AppCommand.foldAll ||
+  AppCommand.unfoldAll ||
   AppCommand.insertDiagram ||
   AppCommand.insertMindMap ||
   AppCommand.insertColumns ||
   AppCommand.insertEisenhower ||
   AppCommand.convertListToMindMap ||
+  AppCommand.moveLineUp ||
+  AppCommand.moveLineDown ||
+  AppCommand.duplicateLineUp ||
+  AppCommand.duplicateLineDown ||
+  AppCommand.deleteLine ||
+  AppCommand.insertLineBelow ||
+  AppCommand.insertLineAbove ||
+  AppCommand.selectLine ||
+  AppCommand.goToMatchingBracket ||
+  AppCommand.formatTable ||
+  AppCommand.toggleComment ||
+  AppCommand.joinLines ||
+  AppCommand.changeToUpperCase ||
+  AppCommand.changeToLowerCase ||
+  AppCommand.changeToTitleCase ||
+  AppCommand.sortLinesAscending ||
+  AppCommand.sortLinesDescending ||
   AppCommand.exportNote ||
   AppCommand.exportLibrary ||
   AppCommand.convertEpub ||

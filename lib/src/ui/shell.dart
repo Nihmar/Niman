@@ -1771,7 +1771,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// The keys the user chose, winning in both editors too (#159); not
   /// under a dialog or another screen.
   late final ChosenKeys _chosenKeys = ChosenKeys(
-    handlers: _commands.handlers,
+    handlers: _commands.keyHandlers,
     active: () => mounted && (ModalRoute.of(context)?.isCurrent ?? true),
   );
 

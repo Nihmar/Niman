@@ -100,6 +100,13 @@ final class _CountedReads implements LibrarySession, LibraryPreferences {
       _read(_inner.librarySettings.editorToolbar);
 
   @override
+  Future<String> get findOptions => _read(_inner.librarySettings.findOptions);
+
+  @override
+  Future<bool> get convertHtmlOnPaste =>
+      _read(_inner.librarySettings.convertHtmlOnPaste);
+
+  @override
   Future<bool> get tidyOnClose => _read(_inner.librarySettings.tidyOnClose);
 
   @override
@@ -215,6 +222,32 @@ void main() {
     },
   );
 
+  test(
+    'the read picks up the find bar toggles from the device (#1394)',
+    () async {
+      final session = FakeLibrarySession();
+      expect((await ShellEditorSettings.read(session)).findOptions, '');
+      await session.setFindOptions('case,regex');
+      final read = await ShellEditorSettings.read(session);
+      expect(read.findOptions, 'case,regex');
+      expect(read.noteOptions.findOptions, 'case,regex');
+      expect(read.copyWith(findOptions: 'word').findOptions, 'word');
+      expect(read.copyWith(findOptions: 'word'), isNot(read));
+    },
+  );
+
+  test('the read picks up converting HTML on paste (#1397)', () async {
+    final session = FakeLibrarySession();
+    final off = await ShellEditorSettings.read(session);
+    expect(off.convertHtmlOnPaste, isFalse, reason: 'off until asked for');
+    expect(off.noteOptions.convertHtmlOnPaste, isFalse);
+    await session.setConvertHtmlOnPaste(enabled: true);
+    final read = await ShellEditorSettings.read(session);
+    expect(read.convertHtmlOnPaste, isTrue);
+    expect(read.noteOptions.convertHtmlOnPaste, isTrue);
+    expect(read, isNot(off));
+  });
+
   test('the read asks for the settings together (#362)', () async {
     final session = _CountedReads(FakeLibrarySession());
 
@@ -223,7 +256,7 @@ void main() {
     expect(settings, ShellEditorSettings.defaults);
     expect(
       session.reads,
-      21,
+      23,
       reason: 'every setting the session answers; the two folders ride on ops',
     );
     expect(
