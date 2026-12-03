@@ -154,7 +154,7 @@ void main() {
       const extra = MessageDraft(from: 'C', to: 'A', text: 'new');
       expect(sequence.insertItem(1, extra).items[1], extra);
       expect(sequence.moveItem(0, 3).items.last, sequence.items.first);
-      expect((sequence.updateItem(0, extra)).items.first, extra);
+      expect(sequence.updateItem(0, extra).items.first, extra);
       expect(sequence.removeItem(0).items, hasLength(3));
       expect(sequence.moveParticipant(2, 0).participants.map((p) => p.id), [
         'C',
@@ -173,7 +173,7 @@ void main() {
 
   group('pie', () {
     final pie = const PieDraft()
-        .addSlice(label: 'a', value: 1)
+        .addSlice(label: 'a')
         .addSlice(label: 'b', value: 2)
         .addSlice(label: 'c', value: 3);
 

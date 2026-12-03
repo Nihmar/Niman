@@ -3,10 +3,10 @@
 /// as a keyword.
 library;
 
-/// The words, in lower case, a flowchart or a sequence diagram reads as a
-/// statement when one starts a line; an id that spells one would turn its
-/// line into something else (`end --> B`).
-const Set<String> reservedDraftIds = {
+/// The words, in lower case, a flowchart reads as a statement when one
+/// starts a line; an id that spells one would turn its line into something
+/// else (`end --> B`).
+const Set<String> reservedFlowchartIds = {
   'end',
   'graph',
   'flowchart',
@@ -18,6 +18,10 @@ const Set<String> reservedDraftIds = {
   'linkstyle',
   'click',
   'default',
+};
+
+/// The same for a sequence diagram.
+const Set<String> reservedSequenceIds = {
   'sequencediagram',
   'participant',
   'actor',
@@ -36,6 +40,7 @@ const Set<String> reservedDraftIds = {
   'critical',
   'option',
   'break',
+  'end',
   'rect',
   'box',
   'title',
@@ -45,15 +50,26 @@ const Set<String> reservedDraftIds = {
   'links',
   'properties',
   'details',
-  'pie',
-  'showdata',
 };
 
-/// Whether [id] can be written as it is in a flowchart and a sequence
-/// diagram: letters, digits, `_` and anything past ASCII, and not a
-/// keyword.
-bool isDraftId(String id) {
-  if (id.isEmpty || reservedDraftIds.contains(id.toLowerCase())) return false;
+/// Every word either kind reserves: the ids the builder never makes.
+final Set<String> reservedDraftIds = {
+  ...reservedFlowchartIds,
+  ...reservedSequenceIds,
+};
+
+/// Whether [id] can be written as it is in a flowchart: letters, digits,
+/// `_` and anything past ASCII, and not a keyword.
+bool isFlowchartId(String id) => _isId(id, reservedFlowchartIds);
+
+/// Whether [id] can be written as it is in a sequence diagram.
+bool isSequenceId(String id) => _isId(id, reservedSequenceIds);
+
+/// Whether [id] is safe in both: what the builder makes.
+bool isDraftId(String id) => _isId(id, reservedDraftIds);
+
+bool _isId(String id, Set<String> reserved) {
+  if (id.isEmpty || reserved.contains(id.toLowerCase())) return false;
   for (var i = 0; i < id.length; i++) {
     final ch = id.codeUnitAt(i);
     final ok =
