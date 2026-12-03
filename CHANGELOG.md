@@ -6,6 +6,84 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Diagnostics
 and info). Update it in the release commit, before the tag.
 
+## [0.4.0] - 2026-12-04
+
+The editor closes the gap with Obsidian and Visual Studio Code, the
+toolbar trades the keyboard for a format panel, and a Mermaid diagram is
+made by filling a form. A book opened from outside Niman is read without a
+library, the EPUB reader's chrome is one row, and every export asks where
+its file goes.
+
+The **format panel** takes the soft keyboard's place: the ¶ button at the
+end of the toolbar hides the keyboard with the editor's connection kept,
+so the note does not move, its caret and selection stay, and the same
+button, a tap in the note or Back brings the keyboard back. Three tabs
+follow the context menu — Format, Paragraph and Insert — and every one of
+their commands is also a quick action of the toolbar row, ordered and
+hidden in Settings. On the desktop the same tabs open as a popover under
+the button, and `Ctrl+.` (`⌃.` on a Mac) opens and closes either.
+
+**Moving, folding and finding**: Home and End stop at the wrapped row's
+edge first, *Expand selection* climbs from the word to the note, and
+folding, matching brackets, an overview ruler, Go to heading and Go to line
+make a long note navigable. The line commands move, duplicate, delete and
+transform lines; the find bar takes a regular expression; a table in source
+mode is edited with Tab; a URL pasted over a selection becomes a link.
+Every motion and deletion key can be rebound.
+
+A Mermaid **diagram builder** asks the kind and writes its standard fence:
+pie, flowchart and sequence are built from rows and a live preview drawn
+by Niman's own engine, and a drawn diagram is reopened by its Edit button
+— or refused, naming the line, when it holds what a draft cannot. The
+**EPUB reader** gives its phone chrome one row and a book sheet, and a tap
+on the text hides the controls, with full screen in two levels. An `.epub`
+opened from outside is read on a screen of its own, its place kept on the
+device. Exporting a note, a folder or the library asks whether the result
+goes outside the app or into the library, and a web page converts to EPUB
+or PDF as well as to Markdown.
+
+### Added
+- **Format panel** (#1413):
+  - the toolbar's ¶ button puts it in the keyboard's place, keeping the editor's focus, caret and selection, and a tap in the note brings the keyboard back;
+  - three tabs — Format (bold, italic, strikethrough, underline, highlight, inline code, superscript, subscript, inline math), Paragraph (Body and H1–H6 in one tap, lists, quote, outdent, indent) and Insert (link, image, embed a note, table, columns, diagram, Eisenhower matrix, code and math blocks, footnote, rule);
+  - one catalogue with the toolbar, so every command is a quick action that Settings orders and hides, the 15 new ones starting hidden;
+  - a 48 dp touch row in every state, the desktop's dense bar staying 32 px;
+  - on the desktop the same tabs as a popover, and `Ctrl+.` (`⌃.`) in the palette and rebindable;
+  - labels for a screen reader, on or off where a control toggles, and a panel that wraps and scrolls at large text instead of clipping;
+  - no Image outside a library, in the panel, the toolbar and the menu alike.
+- **Editor, against Obsidian and VS Code** (#1389):
+  - *moving and selecting*: Home/End to the wrapped row's edge, Ctrl+↑/↓ by paragraph, Expand/Shrink selection, and word boundaries in Chinese, Japanese, Thai and other unspaced scripts (#1390, #1398, #1403);
+  - *mouse and touch*: edge autoscroll, word and line drags and drag-and-drop of the selection, the platform magnifier and the iOS floating cursor (#1393, #1399);
+  - *line commands*: move, duplicate, delete, insert above and below, select the line, and toggle comment, join lines, change case and sort lines (#1391, #1392);
+  - *find*: regular expression, whole word, in the selection and preserve case (#1394);
+  - *navigating*: Go to heading, Go to line, next and previous heading, the matching bracket and Go to matching bracket (#1395, #1405);
+  - *folding*: list items, code and math blocks, callouts and quotes, Toggle fold / Fold all / Unfold all, remembered per note, and an edit that costs O(log folds) (#1396);
+  - *an overview ruler* on the scrollbar with find matches, spelling errors, headings and the caret's line (#1402);
+  - *tables in source mode*: Tab and Shift+Tab between cells, Tab past the last cell adds a row, and Format table pads the columns by display width (#1407);
+  - *paste*: a URL over a selection becomes a link, and Convert HTML on paste is a setting (#1397);
+  - *undo*: a closed note keeps its history for the session and gets it back when its file is unchanged (#1406);
+  - *keys*: every motion, deletion and undo/redo key rebindable in Settings → Keyboard shortcuts (#1404).
+- **Diagram builder** (#1415):
+  - a Diagram command — Insert › Diagram, a toolbar button, Insert diagram… in the palette — opens the 22 kinds; a kind with a builder opens it, the others drop their starter with its first label selected;
+  - the pie, flowchart and sequence builders edit rows, reorder them and draw a live preview from the text they write, on a phone page and in a desktop dialog that also shows the Mermaid;
+  - Insert writes the fence as one undo step; a drawn diagram's Edit button, Edit diagram in the menu and the palette reopen it;
+  - a diagram the draft cannot hold is refused with the line named and Edit as text offered, and Save never overwrites a fence that changed underneath — it offers to add the result below.
+- **Books outside a library** (#1408): an `.epub` opened from Niman reads on its own screen — contents, progress, full screen, zoom, the Aa look, read aloud and Look up — with its position kept on the device, not synced; **Add to library** copies it in, carrying the position. On Android *Open with* reads and *Share* still converts.
+- **Export destination** (#1388): a note, a folder and the library are exported either outside the app or into a folder of the open library, written whole under a hidden name and renamed; a web page converts to EPUB or PDF as well as to Markdown.
+- **Settings → Export** starts **Export note…** and **Export library…**, and says a folder is exported from its row menu, alongside the PDF paper setting (#1411).
+
+### Changed
+- **EPUB reader**: the phone's bottom chrome is one row — Outline, progress, full screen, ⋯ — with the rest in a book sheet; a tap on the text hides the controls, and full screen keeps the system's bars out while the hairline and the read-aloud player stay reachable (#1414).
+- **Toolbar**: a 48 dp touch row in every state, the desktop's dense bar unchanged at 32 px (#1413).
+- **Palette**: Insert diagram… replaces the direct flowchart insert, and opens the kind picker (#1415).
+
+### Fixed
+- **Editor**: the caret in a live table cell stood a cell padding above its text (#1409).
+- **Export**:
+  - the banner no longer shows the folder in a library that is no longer open (#1388);
+  - a progress dialog first built after a quick job has ended no longer listens to a disposed notifier (#1388);
+  - the format choosers close their own dialog when started under the desktop settings window's nested navigator (#1412).
+
 ## [0.3.9] - 2026-11-30
 
 Select a word while you read and see what it means. The dictionaries are
