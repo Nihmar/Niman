@@ -1,7 +1,12 @@
 // Shared by the diagram builder's note-level tests (#1415): a note on the
 // editor surface in source or live mode, with the Diagram commands over it.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/markdown/read_parser.dart';
+import 'package:niman/src/markdown/render/diagram_edit_scope.dart';
+import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/surface.dart';
@@ -67,16 +72,20 @@ final class NoteRig {
 }
 
 /// Shows [note] in [mode] with the caret at [caret], and the commands over
-/// it.
+/// it. With [read] the note is shown in a read view instead, over the same
+/// buffer, as the read pane shows it; either way a diagram's Edit button is
+/// wired to the commands as the note's panes wire it.
 Future<NoteRig> pumpNote(
   WidgetTester tester,
   MarkdownSurfaceMode mode, {
   String note = 'Intro\n\nOutro\n',
   int caret = 5,
+  bool read = false,
 }) async {
   tester.view.physicalSize = const Size(1200, 900);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  late final NoteRig rig;
   final buffer = SourceBuffer.fromText(note);
   final surface = MarkdownSurfaceController(buffer, caret: caret);
   late BuildContext noteContext;
@@ -92,13 +101,24 @@ Future<NoteRig> pumpNote(
               },
             ),
             Expanded(
-              child: MarkdownSurface(
-                buffer: buffer,
-                mode: mode,
-                theme: noteTheme,
-                showLineNumbers: false,
-                mathCache: MathCache(),
-                surface: surface,
+              child: DiagramEditScope(
+                onEdit: read
+                    ? (line) => unawaited(rig.edit.editFromRead(line))
+                    : (line) => unawaited(rig.edit.editFromEditor(line)),
+                child: read
+                    ? MarkdownReadView(
+                        buffer: buffer,
+                        parser: ReadParser(),
+                        mathCache: MathCache(),
+                      )
+                    : MarkdownSurface(
+                        buffer: buffer,
+                        mode: mode,
+                        theme: noteTheme,
+                        showLineNumbers: false,
+                        mathCache: MathCache(),
+                        surface: surface,
+                      ),
               ),
             ),
           ],
@@ -107,7 +127,6 @@ Future<NoteRig> pumpNote(
     ),
   );
   await tester.pump();
-  late final NoteRig rig;
   final insert = NoteDiagramInsert(
     surface: () => surface,
     canInsert: () => true,

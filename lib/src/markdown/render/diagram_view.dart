@@ -9,12 +9,14 @@ library;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/diagrams/builder/diagram_header.dart';
 import 'package:niman/src/diagrams/diagram_cache.dart';
 import 'package:niman/src/diagrams/diagram_drawing.dart';
 import 'package:niman/src/diagrams/diagram_painter.dart';
 import 'package:niman/src/diagrams/diagram_result.dart';
 import 'package:niman/src/diagrams/diagram_style.dart';
 import 'package:niman/src/diagrams/mermaid_error.dart';
+import 'package:niman/src/markdown/render/diagram_edit_scope.dart';
 import 'package:niman/src/markdown/render/diagram_full_screen.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/ui/strings.dart' show AppStrings;
@@ -27,6 +29,7 @@ final class BlockDiagramView extends StatelessWidget {
     required this.theme,
     this.onTapSource,
     this.fullScreen = true,
+    this.fenceLine,
     super.key,
   });
 
@@ -44,6 +47,11 @@ final class BlockDiagramView extends StatelessWidget {
   /// Whether the diagram carries the button that opens it alone; an export
   /// draws it without.
   final bool fullScreen;
+
+  /// The 0-based line of the note this block's fence opens on, or null when
+  /// it is not known: with it, and a `DiagramEditScope` above, a pie, a
+  /// flowchart or a sequence carries an Edit button (#1415).
+  final int? fenceLine;
 
   /// The style the diagram is drawn with, from the note's theme.
   DiagramStyle styleFor(BuildContext context) => DiagramStyle(
@@ -93,18 +101,42 @@ final class BlockDiagramView extends StatelessWidget {
           if (fullScreen)
             Align(
               alignment: Alignment.topRight,
-              child: IconButton(
-                key: const Key('diagram-full-screen'),
-                tooltip: AppStrings.fullScreen,
-                iconSize: 20,
-                visualDensity: VisualDensity.compact,
-                icon: const Icon(Icons.fullscreen),
-                onPressed: () => _openFullScreen(context, drawing, style),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (_edit(context) case final edit?)
+                    IconButton(
+                      key: const Key('diagram-edit'),
+                      tooltip: AppStrings.diagramEdit,
+                      iconSize: 20,
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(Icons.edit_outlined),
+                      onPressed: edit,
+                    ),
+                  IconButton(
+                    key: const Key('diagram-full-screen'),
+                    tooltip: AppStrings.fullScreen,
+                    iconSize: 20,
+                    visualDensity: VisualDensity.compact,
+                    icon: const Icon(Icons.fullscreen),
+                    onPressed: () => _openFullScreen(context, drawing, style),
+                  ),
+                ],
               ),
             ),
         ],
       ),
     );
+  }
+
+  /// What the Edit button does, or null when there is none: the note offers
+  /// editing, the fence's line is known, and the diagram is one of the three
+  /// kinds with a builder (the first word of its source says, no more).
+  VoidCallback? _edit(BuildContext context) {
+    final line = fenceLine;
+    final edit = DiagramEditScope.of(context);
+    if (line == null || edit == null || !sourceHasBuilder(source)) return null;
+    return () => edit(line);
   }
 
   Widget _error(BuildContext context, MermaidParseException error) {

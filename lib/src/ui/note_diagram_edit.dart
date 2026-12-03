@@ -102,6 +102,13 @@ final class NoteDiagramEdit {
   /// line number of an older snapshot is not this note's.
   Future<void> editFromRead(int open) => _edit(open, fromRead: true);
 
+  /// [editFromEditor] for a callback that cannot wait on it: a stable
+  /// tear-off, so what is built on it is not told to draw again.
+  void requestFromEditor(int open) => unawaited(editFromEditor(open));
+
+  /// [editFromRead] for a callback that cannot wait on it.
+  void requestFromRead(int open) => unawaited(editFromRead(open));
+
   Future<void> _edit(int open, {required bool fromRead}) async {
     final surface = this.surface();
     if (surface == null || !canEdit()) return;

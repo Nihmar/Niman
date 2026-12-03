@@ -133,6 +133,18 @@ final class ShellShownNote {
     updateTab((m) => m.copyWith(preview: show));
   }
 
+  /// Leaves the preview of the note on screen for its editor; nothing when
+  /// it is in its editor already.
+  void showEditor() {
+    if (preview) togglePreview();
+  }
+
+  /// [showEditor] for the tab showing [path], wherever it is.
+  void showEditorOf(String path) {
+    final tab = workspace.value.tabs.where((t) => t.path == path).firstOrNull;
+    if (tab != null && (tab.memento.preview ?? false)) togglePreviewOf(path);
+  }
+
   /// Flips the preview of the tab showing [path], wherever it is.
   void togglePreviewOf(String path) {
     final tab = workspace.value.tabs.where((t) => t.path == path).firstOrNull;

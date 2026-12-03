@@ -1415,7 +1415,45 @@ the diagram shows at once.
 
 The note keeps nothing but that fence: no sidecar, no hidden comment. Mermaid
 has no coordinates, so the layout is Mermaid's, and there is no dragging of
-boxes. The builder is for new diagrams; to change one, edit its text.
+boxes.
+
+##### Reopening a diagram
+
+A pie, a flowchart or a sequence already in the note opens in its builder
+again: with the **Edit** button beside the diagram's full-screen button, in
+live mode and in the read view, or with **Edit diagram** — in the editor's
+menu and in the command palette — while the caret is in the fence, in the
+source editor or in live mode. The builder opens on the diagram as it is,
+titled **Edit flowchart** (or sequence, or pie) with **Save** in place of
+Insert.
+
+- **What it refuses.** The builder keeps exactly what it shows and nothing
+  else, so a block that holds anything it cannot represent is not opened:
+  a comment or a directive, a front matter, a style or class, a click, a
+  subgraph, a sequence block (`alt`, `loop`, `opt`, `par`…), a `rect` or
+  `box`, an activation, `autonumber`, a title or link list it does not
+  keep, a step in a shape it does not offer, an arrow in a spelling it does
+  not offer, several steps on one side of an arrow, several statements on
+  one line, something defined twice, an id it cannot write back, a slice
+  that is not above zero, or a line Mermaid itself does not read. A dialog
+  names the line of the note and says in words what is there; **Edit as
+  text** puts the caret on that line (from the read view it switches to the
+  editor first), and Cancel leaves everything as it was. Nothing is ever
+  dropped or rewritten to make a block fit.
+- **Too big.** A block of more than 300 rows (slices, steps and arrows, or
+  participants and messages) is refused the same way. It is not a matter of
+  speed: such a diagram cannot be read in the preview, and a form of
+  hundreds of rows is a poor way to work on it. The text is the better
+  tool. A fence inside a quote or a list is refused too, since the builder
+  does not reach into other blocks.
+- **Save.** Save replaces the fence's body, as one undo step, with the
+  diagram in the builder's own form (indentation, `graph` written as
+  `flowchart`, one statement to a line) and puts the caret on the line after
+  the fence. If nothing was changed, nothing is written. Before it writes,
+  Niman checks that the fence in the note still says exactly what was read
+  when the builder opened — sync or another window may have changed it — and
+  if it does not, it does not overwrite it: it says so, and offers to add
+  the result below the block as a new diagram, or to discard it.
 
 ### Mind map
 

@@ -304,7 +304,7 @@ final class NoteViewParts {
   late final NoteDiagramEdit diagramEdit = NoteDiagramEdit(
     insert: diagramInsert,
     snapshot: readSnapshot.current,
-    showEditor: null,
+    showEditor: view.onShowEditor,
     onEdited: refreshPreview,
   );
 

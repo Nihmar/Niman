@@ -73,6 +73,7 @@ final class NoteView extends StatefulWidget {
     this.movedFrom,
     this.onMemento,
     this.onEditedNoteClosed,
+    this.onShowEditor,
     this.onLoaded,
     this.kindMode = true,
     this.outlineInDock = false,
@@ -177,6 +178,11 @@ final class NoteView extends StatefulWidget {
   /// its last edit is on disk: where the library tidies it
   /// (`LibraryConfig.tidyOnClose`). A note only read is never reported.
   final void Function(String path)? onEditedNoteClosed;
+
+  /// Leaves the read pane for the editor, for what a block in the read pane
+  /// can only be fixed in: a diagram the builder cannot open is edited as
+  /// text (#1415). Null where the view has no editor to go to.
+  final VoidCallback? onShowEditor;
 
   /// Told the note's length once it is loaded: the tabs keep a note this
   /// large alive behind others only up to a point (#23).
