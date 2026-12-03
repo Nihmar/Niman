@@ -7,6 +7,7 @@ import 'package:niman/src/ui/diagram_builder/row_action.dart';
 import 'package:niman/src/ui/diagram_builder/row_drag_handle.dart';
 import 'package:niman/src/ui/diagram_builder/row_frame.dart';
 import 'package:niman/src/ui/diagram_builder/row_menu.dart';
+import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/strings.dart';
 
 String _placementLabel(NotePlacement placement) => switch (placement) {
@@ -84,25 +85,19 @@ final class SequenceNoteRow extends StatelessWidget {
               Icon(Icons.sticky_note_2_outlined, color: scheme.primary),
               const SizedBox(width: 8),
               Expanded(
-                child: DropdownButtonFormField<NotePlacement>(
+                child: MenuChoiceButton<NotePlacement>(
                   key: ValueKey('note-placement-$index-${note.placement}'),
-                  initialValue: note.placement,
-                  isExpanded: true,
+                  value: note.placement,
                   decoration: InputDecoration(
                     labelText: AppStrings.diagramBuilderNotePlacement,
                     isDense: true,
                     border: const OutlineInputBorder(),
                   ),
-                  items: [
+                  options: [
                     for (final placement in NotePlacement.values)
-                      DropdownMenuItem(
-                        value: placement,
-                        child: Text(_placementLabel(placement)),
-                      ),
+                      (placement, _placementLabel(placement)),
                   ],
-                  onChanged: (placement) {
-                    if (placement != null) _placement(placement);
-                  },
+                  onChanged: _placement,
                 ),
               ),
               RowMenu(

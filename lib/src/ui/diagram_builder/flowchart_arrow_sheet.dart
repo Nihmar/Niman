@@ -3,6 +3,7 @@ import 'package:niman/src/diagrams/builder/arrow_draft.dart';
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/diagram_builder/draft_text_field.dart';
+import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The name a person knows an arrow's [line] by.
@@ -115,25 +116,18 @@ final class _ArrowEditorState extends State<ArrowEditor> {
   }
 
   Widget _picker(String name, String id, ValueChanged<String> onChanged) =>
-      DropdownButtonFormField<String>(
+      MenuChoiceButton<String>(
         key: ValueKey('$name-$id'),
-        initialValue: id,
-        isExpanded: true,
+        value: id,
         decoration: InputDecoration(
           labelText: name,
           isDense: true,
           border: const OutlineInputBorder(),
         ),
-        items: [
-          for (final step in widget.chart.steps)
-            DropdownMenuItem(
-              value: step.id,
-              child: Text(step.shownLabel, overflow: TextOverflow.ellipsis),
-            ),
+        options: [
+          for (final step in widget.chart.steps) (step.id, step.shownLabel),
         ],
-        onChanged: (value) {
-          if (value != null) onChanged(value);
-        },
+        onChanged: onChanged,
       );
 
   void _done() => widget.onDone(

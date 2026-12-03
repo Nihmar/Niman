@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/builder/sequence_participant_draft.dart';
+import 'package:niman/src/ui/menu_choice_button.dart';
 
 /// A dropdown of the sequence's participants, by their text, choosing one
 /// by id; [none] adds an entry for no participant.
@@ -35,23 +36,17 @@ final class ParticipantPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final known = participants.any((p) => p.id == value);
-    return DropdownButtonFormField<String?>(
+    return MenuChoiceButton<String?>(
       key: fieldKey ?? ValueKey('$label-$value'),
-      initialValue: known ? value : null,
-      isExpanded: true,
+      value: value,
       decoration: InputDecoration(
         labelText: label,
         isDense: true,
         border: const OutlineInputBorder(),
       ),
-      items: [
-        if (none != null) DropdownMenuItem<String?>(child: Text(none!)),
-        for (final p in participants)
-          DropdownMenuItem<String?>(
-            value: p.id,
-            child: Text(p.shownLabel, overflow: TextOverflow.ellipsis),
-          ),
+      options: [
+        if (none != null) (null, none!),
+        for (final p in participants) (p.id, p.shownLabel),
       ],
       onChanged: onChanged,
     );
