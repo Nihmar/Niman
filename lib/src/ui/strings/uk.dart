@@ -3582,7 +3582,154 @@ final class UkrainianStrings extends Strings {
   @override
   String get fullScreen => 'Повний екран';
   @override
-  String get commandInsertDiagram => 'Вставити діаграму (Mermaid)';
+  String get commandInsertDiagram => 'Вставити діаграму…';
+
+  @override
+  String get toolbarDiagram => 'Діаграма';
+
+  @override
+  String diagramAllKinds(int count) => 'Усі $count видів';
+
+  @override
+  String get diagramCommonKinds => 'Поширені види';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, відкриває конструктор';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, вставляє заготовку';
+
+  @override
+  String get diagramKindFlowchart => 'Блок-схема';
+
+  @override
+  String get diagramHintFlowchart => 'Кроки й рішення';
+
+  @override
+  String get diagramKindSequence => 'Послідовність';
+
+  @override
+  String get diagramHintSequence => 'Повідомлення по черзі';
+
+  @override
+  String get diagramKindPie => 'Кругова';
+
+  @override
+  String get diagramHintPie => 'Частки цілого';
+
+  @override
+  String get diagramKindGantt => 'Діаграма Ганта';
+
+  @override
+  String get diagramHintGantt => 'Завдання за датами';
+
+  @override
+  String get diagramKindMindMap => 'Карта думок';
+
+  @override
+  String get diagramHintMindMap => 'Ідеї навколо теми';
+
+  @override
+  String get diagramKindTimeline => 'Часова шкала';
+
+  @override
+  String get diagramHintTimeline => 'Події по порядку';
+
+  @override
+  String get diagramKindClass => 'Класи';
+
+  @override
+  String get diagramHintClass => "Типи та зв'язки";
+
+  @override
+  String get diagramKindState => 'Стани';
+
+  @override
+  String get diagramHintState => 'Стани й переходи';
+
+  @override
+  String get diagramKindEr => "Сутність-зв'язок";
+
+  @override
+  String get diagramHintEr => "Сутності та зв'язки";
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Люди та системи';
+
+  @override
+  String get diagramKindRequirement => 'Вимоги';
+
+  @override
+  String get diagramHintRequirement => 'Потреби й виконання';
+
+  @override
+  String get diagramKindJourney => 'Шлях користувача';
+
+  @override
+  String get diagramHintJourney => 'Як минуло завдання';
+
+  @override
+  String get diagramKindGitGraph => 'Git-граф';
+
+  @override
+  String get diagramHintGitGraph => 'Гілки та коміти';
+
+  @override
+  String get diagramKindKanban => 'Канбан';
+
+  @override
+  String get diagramHintKanban => 'Картки в стовпцях';
+
+  @override
+  String get diagramKindQuadrant => 'Квадрант';
+
+  @override
+  String get diagramHintQuadrant => 'Точки на двох осях';
+
+  @override
+  String get diagramKindXyChart => 'Графік XY';
+
+  @override
+  String get diagramHintXyChart => 'Стовпці та лінії';
+
+  @override
+  String get diagramKindSankey => 'Санкей';
+
+  @override
+  String get diagramHintSankey => 'Потоки між вузлами';
+
+  @override
+  String get diagramKindBlock => 'Блок';
+
+  @override
+  String get diagramHintBlock => 'Блоки на сітці';
+
+  @override
+  String get diagramKindPacket => 'Пакет';
+
+  @override
+  String get diagramHintPacket => 'Поля за бітами';
+
+  @override
+  String get diagramKindRadar => 'Радар';
+
+  @override
+  String get diagramHintRadar => 'Криві на осях';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Дерево як площі';
+
+  @override
+  String get diagramKindArchitecture => 'Архітектура';
+
+  @override
+  String get diagramHintArchitecture => "Сервіси та зв'язки";
 
   @override
   String get commandExpandSelection => 'Розширити виділення';

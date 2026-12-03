@@ -3599,7 +3599,154 @@ final class CatalanStrings extends Strings {
   @override
   String get fullScreen => 'Pantalla completa';
   @override
-  String get commandInsertDiagram => 'Insereix diagrama (Mermaid)';
+  String get commandInsertDiagram => 'Insereix diagrama…';
+
+  @override
+  String get toolbarDiagram => 'Diagrama';
+
+  @override
+  String diagramAllKinds(int count) => 'Els $count tipus';
+
+  @override
+  String get diagramCommonKinds => 'Tipus habituals';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, obre el constructor';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, insereix una plantilla';
+
+  @override
+  String get diagramKindFlowchart => 'Diagrama de flux';
+
+  @override
+  String get diagramHintFlowchart => 'Passos i decisions';
+
+  @override
+  String get diagramKindSequence => 'Seqüència';
+
+  @override
+  String get diagramHintSequence => 'Missatges per ordre';
+
+  @override
+  String get diagramKindPie => 'Circular';
+
+  @override
+  String get diagramHintPie => 'Parts d’un tot';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Tasques amb dates';
+
+  @override
+  String get diagramKindMindMap => 'Mapa mental';
+
+  @override
+  String get diagramHintMindMap => 'Idees entorn d’una arrel';
+
+  @override
+  String get diagramKindTimeline => 'Cronologia';
+
+  @override
+  String get diagramHintTimeline => 'Fets per ordre';
+
+  @override
+  String get diagramKindClass => 'Classes';
+
+  @override
+  String get diagramHintClass => 'Tipus i relacions';
+
+  @override
+  String get diagramKindState => 'Estats';
+
+  @override
+  String get diagramHintState => 'Estats i transicions';
+
+  @override
+  String get diagramKindEr => 'Entitat-relació';
+
+  @override
+  String get diagramHintEr => 'Entitats i relacions';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Persones i sistemes';
+
+  @override
+  String get diagramKindRequirement => 'Requisits';
+
+  @override
+  String get diagramHintRequirement => 'Necessitats i compliment';
+
+  @override
+  String get diagramKindJourney => 'Recorregut de l’usuari';
+
+  @override
+  String get diagramHintJourney => 'Com ha anat una tasca';
+
+  @override
+  String get diagramKindGitGraph => 'Graf de Git';
+
+  @override
+  String get diagramHintGitGraph => 'Branques i commits';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Fitxes en columnes';
+
+  @override
+  String get diagramKindQuadrant => 'Quadrant';
+
+  @override
+  String get diagramHintQuadrant => 'Punts en dos eixos';
+
+  @override
+  String get diagramKindXyChart => 'Gràfic XY';
+
+  @override
+  String get diagramHintXyChart => 'Barres i línies';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Fluxos entre nodes';
+
+  @override
+  String get diagramKindBlock => 'Blocs';
+
+  @override
+  String get diagramHintBlock => 'Blocs en una quadrícula';
+
+  @override
+  String get diagramKindPacket => 'Paquet';
+
+  @override
+  String get diagramHintPacket => 'Camps segons els bits';
+
+  @override
+  String get diagramKindRadar => 'Radar';
+
+  @override
+  String get diagramHintRadar => 'Corbes sobre eixos';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Un arbre com a àrees';
+
+  @override
+  String get diagramKindArchitecture => 'Arquitectura';
+
+  @override
+  String get diagramHintArchitecture => 'Serveis i enllaços';
 
   @override
   String get commandExpandSelection => 'Amplia la selecció';

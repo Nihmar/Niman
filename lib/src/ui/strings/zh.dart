@@ -3139,7 +3139,154 @@ final class ChineseStrings extends Strings {
   @override
   String get fullScreen => '全屏';
   @override
-  String get commandInsertDiagram => '插入图表（Mermaid）';
+  String get commandInsertDiagram => '插入图表…';
+
+  @override
+  String get toolbarDiagram => '图表';
+
+  @override
+  String diagramAllKinds(int count) => '全部 $count 种';
+
+  @override
+  String get diagramCommonKinds => '常用类型';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind，打开构建器';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind，插入起始模板';
+
+  @override
+  String get diagramKindFlowchart => '流程图';
+
+  @override
+  String get diagramHintFlowchart => '步骤与分支';
+
+  @override
+  String get diagramKindSequence => '时序图';
+
+  @override
+  String get diagramHintSequence => '消息按先后顺序';
+
+  @override
+  String get diagramKindPie => '饼图';
+
+  @override
+  String get diagramHintPie => '整体的占比';
+
+  @override
+  String get diagramKindGantt => '甘特图';
+
+  @override
+  String get diagramHintGantt => '按日期安排任务';
+
+  @override
+  String get diagramKindMindMap => '思维导图';
+
+  @override
+  String get diagramHintMindMap => '围绕中心的想法';
+
+  @override
+  String get diagramKindTimeline => '时间线';
+
+  @override
+  String get diagramHintTimeline => '按顺序排列事件';
+
+  @override
+  String get diagramKindClass => '类图';
+
+  @override
+  String get diagramHintClass => '类型与关系';
+
+  @override
+  String get diagramKindState => '状态图';
+
+  @override
+  String get diagramHintState => '状态与转换';
+
+  @override
+  String get diagramKindEr => '实体关系图';
+
+  @override
+  String get diagramHintEr => '实体与关系';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => '人员与系统';
+
+  @override
+  String get diagramKindRequirement => '需求图';
+
+  @override
+  String get diagramHintRequirement => '需求及其满足方式';
+
+  @override
+  String get diagramKindJourney => '用户旅程';
+
+  @override
+  String get diagramHintJourney => '任务如何进行';
+
+  @override
+  String get diagramKindGitGraph => 'Git 图';
+
+  @override
+  String get diagramHintGitGraph => '分支与提交';
+
+  @override
+  String get diagramKindKanban => '看板';
+
+  @override
+  String get diagramHintKanban => '列中的卡片';
+
+  @override
+  String get diagramKindQuadrant => '象限图';
+
+  @override
+  String get diagramHintQuadrant => '两轴上的点';
+
+  @override
+  String get diagramKindXyChart => 'XY 图';
+
+  @override
+  String get diagramHintXyChart => '柱形与折线';
+
+  @override
+  String get diagramKindSankey => '桑基图';
+
+  @override
+  String get diagramHintSankey => '节点间的流向';
+
+  @override
+  String get diagramKindBlock => '块图';
+
+  @override
+  String get diagramHintBlock => '网格中的块';
+
+  @override
+  String get diagramKindPacket => '数据包图';
+
+  @override
+  String get diagramHintPacket => '按位划分字段';
+
+  @override
+  String get diagramKindRadar => '雷达图';
+
+  @override
+  String get diagramHintRadar => '各轴上的曲线';
+
+  @override
+  String get diagramKindTreemap => '矩形树图';
+
+  @override
+  String get diagramHintTreemap => '用面积表示树';
+
+  @override
+  String get diagramKindArchitecture => '架构图';
+
+  @override
+  String get diagramHintArchitecture => '服务与连接';
 
   @override
   String get commandExpandSelection => '扩大选区';

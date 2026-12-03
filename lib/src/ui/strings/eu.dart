@@ -3578,7 +3578,155 @@ final class BasqueStrings extends Strings {
   @override
   String get fullScreen => 'Pantaila osoa';
   @override
-  String get commandInsertDiagram => 'Txertatu diagrama (Mermaid)';
+  String get commandInsertDiagram => 'Txertatu diagrama…';
+
+  @override
+  String get toolbarDiagram => 'Diagrama';
+
+  @override
+  String diagramAllKinds(int count) => '$count motak guztiak';
+
+  @override
+  String get diagramCommonKinds => 'Mota arruntak';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, sortzailea irekitzen du';
+
+  @override
+  String diagramInsertsStarter(String kind) =>
+      '$kind, oinarrizko eredua txertatzen du';
+
+  @override
+  String get diagramKindFlowchart => 'Fluxu-diagrama';
+
+  @override
+  String get diagramHintFlowchart => 'Urratsak eta aukerak';
+
+  @override
+  String get diagramKindSequence => 'Sekuentzia';
+
+  @override
+  String get diagramHintSequence => 'Mezuak ordenan';
+
+  @override
+  String get diagramKindPie => 'Sektore-diagrama';
+
+  @override
+  String get diagramHintPie => 'Osoaren zatiak';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Zereginak datetan';
+
+  @override
+  String get diagramKindMindMap => 'Mapa mentala';
+
+  @override
+  String get diagramHintMindMap => 'Ideiak erro baten inguruan';
+
+  @override
+  String get diagramKindTimeline => 'Denbora-lerroa';
+
+  @override
+  String get diagramHintTimeline => 'Gertaerak ordenan';
+
+  @override
+  String get diagramKindClass => 'Klase-diagrama';
+
+  @override
+  String get diagramHintClass => 'Motak eta erlazioak';
+
+  @override
+  String get diagramKindState => 'Egoera-diagrama';
+
+  @override
+  String get diagramHintState => 'Egoerak eta aldaketak';
+
+  @override
+  String get diagramKindEr => 'Entitate-erlazioa';
+
+  @override
+  String get diagramHintEr => 'Entitateak eta erlazioak';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Pertsonak eta sistemak';
+
+  @override
+  String get diagramKindRequirement => 'Eskakizunak';
+
+  @override
+  String get diagramHintRequirement => 'Beharrak eta erantzunak';
+
+  @override
+  String get diagramKindJourney => 'Erabiltzaile-bidaia';
+
+  @override
+  String get diagramHintJourney => 'Zeregin baten nondik norakoa';
+
+  @override
+  String get diagramKindGitGraph => 'Git grafoa';
+
+  @override
+  String get diagramHintGitGraph => 'Adarrak eta commit-ak';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Txartelak zutabeetan';
+
+  @override
+  String get diagramKindQuadrant => 'Koadrantea';
+
+  @override
+  String get diagramHintQuadrant => 'Puntuak bi ardatzetan';
+
+  @override
+  String get diagramKindXyChart => 'XY grafikoa';
+
+  @override
+  String get diagramHintXyChart => 'Barrak eta lerroak';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Nodoen arteko fluxuak';
+
+  @override
+  String get diagramKindBlock => 'Bloke-diagrama';
+
+  @override
+  String get diagramHintBlock => 'Blokeak sareta batean';
+
+  @override
+  String get diagramKindPacket => 'Paketea';
+
+  @override
+  String get diagramHintPacket => 'Eremuak bitka';
+
+  @override
+  String get diagramKindRadar => 'Radarra';
+
+  @override
+  String get diagramHintRadar => 'Kurbak ardatzen gainean';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Zuhaitza eremu gisa';
+
+  @override
+  String get diagramKindArchitecture => 'Arkitektura';
+
+  @override
+  String get diagramHintArchitecture => 'Zerbitzuak eta loturak';
 
   @override
   String get commandExpandSelection => 'Zabaldu hautapena';

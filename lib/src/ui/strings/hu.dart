@@ -3554,7 +3554,154 @@ final class HungarianStrings extends Strings {
   @override
   String get fullScreen => 'Teljes képernyő';
   @override
-  String get commandInsertDiagram => 'Diagram beszúrása (Mermaid)';
+  String get commandInsertDiagram => 'Diagram beszúrása…';
+
+  @override
+  String get toolbarDiagram => 'Diagram';
+
+  @override
+  String diagramAllKinds(int count) => 'Összes típus ($count)';
+
+  @override
+  String get diagramCommonKinds => 'Gyakori típusok';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, megnyitja a szerkesztőt';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, kezdősablont szúr be';
+
+  @override
+  String get diagramKindFlowchart => 'Folyamatábra';
+
+  @override
+  String get diagramHintFlowchart => 'Lépések és döntések';
+
+  @override
+  String get diagramKindSequence => 'Szekvencia';
+
+  @override
+  String get diagramHintSequence => 'Üzenetek sorban';
+
+  @override
+  String get diagramKindPie => 'Kördiagram';
+
+  @override
+  String get diagramHintPie => 'Az egész részei';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Feladatok dátumokon';
+
+  @override
+  String get diagramKindMindMap => 'Elmetérkép';
+
+  @override
+  String get diagramHintMindMap => 'Ötletek a gyökér körül';
+
+  @override
+  String get diagramKindTimeline => 'Idővonal';
+
+  @override
+  String get diagramHintTimeline => 'Események sorrendben';
+
+  @override
+  String get diagramKindClass => 'Osztály';
+
+  @override
+  String get diagramHintClass => 'Típusok és kapcsolatok';
+
+  @override
+  String get diagramKindState => 'Állapot';
+
+  @override
+  String get diagramHintState => 'Állapotok és átmenetek';
+
+  @override
+  String get diagramKindEr => 'Egyed-kapcsolat';
+
+  @override
+  String get diagramHintEr => 'Egyedek és kapcsolatok';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Emberek és rendszerek';
+
+  @override
+  String get diagramKindRequirement => 'Követelmények';
+
+  @override
+  String get diagramHintRequirement => 'Igények és teljesítésük';
+
+  @override
+  String get diagramKindJourney => 'Felhasználói út';
+
+  @override
+  String get diagramHintJourney => 'Egy feladat menete';
+
+  @override
+  String get diagramKindGitGraph => 'Git-gráf';
+
+  @override
+  String get diagramHintGitGraph => 'Ágak és commitok';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Kártyák oszlopokban';
+
+  @override
+  String get diagramKindQuadrant => 'Kvadráns';
+
+  @override
+  String get diagramHintQuadrant => 'Pontok két tengelyen';
+
+  @override
+  String get diagramKindXyChart => 'XY-diagram';
+
+  @override
+  String get diagramHintXyChart => 'Oszlopok és vonalak';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Folyamok csomópontok közt';
+
+  @override
+  String get diagramKindBlock => 'Blokk';
+
+  @override
+  String get diagramHintBlock => 'Blokkok rácson';
+
+  @override
+  String get diagramKindPacket => 'Csomag';
+
+  @override
+  String get diagramHintPacket => 'Mezők bitek szerint';
+
+  @override
+  String get diagramKindRadar => 'Radar';
+
+  @override
+  String get diagramHintRadar => 'Görbék a tengelyeken';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Fa területekként';
+
+  @override
+  String get diagramKindArchitecture => 'Architektúra';
+
+  @override
+  String get diagramHintArchitecture => 'Szolgáltatások, kapcsolatok';
 
   @override
   String get commandExpandSelection => 'Kijelölés bővítése';

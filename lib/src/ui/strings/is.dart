@@ -3538,7 +3538,154 @@ final class IcelandicStrings extends Strings {
   @override
   String get fullScreen => 'Skjár í fullri stærð';
   @override
-  String get commandInsertDiagram => 'Setja inn skýringarmynd (Mermaid)';
+  String get commandInsertDiagram => 'Setja inn skýringarmynd…';
+
+  @override
+  String get toolbarDiagram => 'Skýringarmynd';
+
+  @override
+  String diagramAllKinds(int count) => 'Allar $count gerðirnar';
+
+  @override
+  String get diagramCommonKinds => 'Algengar gerðir';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, opnar smiðinn';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, setur inn sniðmát';
+
+  @override
+  String get diagramKindFlowchart => 'Flæðirit';
+
+  @override
+  String get diagramHintFlowchart => 'Skref og val';
+
+  @override
+  String get diagramKindSequence => 'Runurit';
+
+  @override
+  String get diagramHintSequence => 'Skilaboð í röð';
+
+  @override
+  String get diagramKindPie => 'Skífurit';
+
+  @override
+  String get diagramHintPie => 'Hlutar af heild';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Verkefni á dagsetningum';
+
+  @override
+  String get diagramKindMindMap => 'Hugarkort';
+
+  @override
+  String get diagramHintMindMap => 'Hugmyndir kringum rót';
+
+  @override
+  String get diagramKindTimeline => 'Tímalína';
+
+  @override
+  String get diagramHintTimeline => 'Atburðir í röð';
+
+  @override
+  String get diagramKindClass => 'Klasarit';
+
+  @override
+  String get diagramHintClass => 'Gerðir og tengsl';
+
+  @override
+  String get diagramKindState => 'Stöðurit';
+
+  @override
+  String get diagramHintState => 'Stöður og skipti';
+
+  @override
+  String get diagramKindEr => 'Einingatengslarit';
+
+  @override
+  String get diagramHintEr => 'Einingar og tengsl';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Fólk og kerfi';
+
+  @override
+  String get diagramKindRequirement => 'Kröfur';
+
+  @override
+  String get diagramHintRequirement => 'Þarfir og efndir';
+
+  @override
+  String get diagramKindJourney => 'Notendaferð';
+
+  @override
+  String get diagramHintJourney => 'Hvernig verk gekk';
+
+  @override
+  String get diagramKindGitGraph => 'Git-graf';
+
+  @override
+  String get diagramHintGitGraph => 'Greinar og commit';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Spjöld í dálkum';
+
+  @override
+  String get diagramKindQuadrant => 'Fjórðungsrit';
+
+  @override
+  String get diagramHintQuadrant => 'Punktar á tveimur ásum';
+
+  @override
+  String get diagramKindXyChart => 'XY-rit';
+
+  @override
+  String get diagramHintXyChart => 'Súlur og línur';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Flæði milli hnúta';
+
+  @override
+  String get diagramKindBlock => 'Kubbar';
+
+  @override
+  String get diagramHintBlock => 'Kubbar á rist';
+
+  @override
+  String get diagramKindPacket => 'Gagnapakki';
+
+  @override
+  String get diagramHintPacket => 'Reitir eftir bitum';
+
+  @override
+  String get diagramKindRadar => 'Ratsjárrit';
+
+  @override
+  String get diagramHintRadar => 'Ferlar yfir ása';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Tré sem fletir';
+
+  @override
+  String get diagramKindArchitecture => 'Arkitektúr';
+
+  @override
+  String get diagramHintArchitecture => 'Þjónustur og tengingar';
 
   @override
   String get commandExpandSelection => 'Víkka val';

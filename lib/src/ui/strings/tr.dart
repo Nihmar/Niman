@@ -3498,7 +3498,154 @@ final class TurkishStrings extends Strings {
   @override
   String get fullScreen => 'Tam ekran';
   @override
-  String get commandInsertDiagram => 'Diyagram ekle (Mermaid)';
+  String get commandInsertDiagram => 'Diyagram ekle…';
+
+  @override
+  String get toolbarDiagram => 'Diyagram';
+
+  @override
+  String diagramAllKinds(int count) => 'Tüm $count tür';
+
+  @override
+  String get diagramCommonKinds => 'Yaygın türler';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, oluşturucuyu açar';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, başlangıç şablonu ekler';
+
+  @override
+  String get diagramKindFlowchart => 'Akış şeması';
+
+  @override
+  String get diagramHintFlowchart => 'Adımlar ve seçimler';
+
+  @override
+  String get diagramKindSequence => 'Sekans';
+
+  @override
+  String get diagramHintSequence => 'Sıralı mesajlar';
+
+  @override
+  String get diagramKindPie => 'Pasta';
+
+  @override
+  String get diagramHintPie => 'Bütünün payları';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Tarihli görevler';
+
+  @override
+  String get diagramKindMindMap => 'Zihin haritası';
+
+  @override
+  String get diagramHintMindMap => 'Kökten dağılan fikirler';
+
+  @override
+  String get diagramKindTimeline => 'Zaman çizelgesi';
+
+  @override
+  String get diagramHintTimeline => 'Sıralı olaylar';
+
+  @override
+  String get diagramKindClass => 'Sınıf';
+
+  @override
+  String get diagramHintClass => 'Türler ve ilişkiler';
+
+  @override
+  String get diagramKindState => 'Durum';
+
+  @override
+  String get diagramHintState => 'Durumlar ve geçişler';
+
+  @override
+  String get diagramKindEr => 'Varlık-ilişki';
+
+  @override
+  String get diagramHintEr => 'Varlıklar ve ilişkiler';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Kişiler ve sistemler';
+
+  @override
+  String get diagramKindRequirement => 'Gereksinimler';
+
+  @override
+  String get diagramHintRequirement => 'İhtiyaçlar ve karşılayanlar';
+
+  @override
+  String get diagramKindJourney => 'Kullanıcı yolculuğu';
+
+  @override
+  String get diagramHintJourney => 'Bir görev nasıl geçti';
+
+  @override
+  String get diagramKindGitGraph => 'Git grafiği';
+
+  @override
+  String get diagramHintGitGraph => "Dallar ve commit'ler";
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Sütunlarda kartlar';
+
+  @override
+  String get diagramKindQuadrant => 'Kadran';
+
+  @override
+  String get diagramHintQuadrant => 'İki eksende noktalar';
+
+  @override
+  String get diagramKindXyChart => 'XY grafiği';
+
+  @override
+  String get diagramHintXyChart => 'Çubuklar ve çizgiler';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Düğümler arası akışlar';
+
+  @override
+  String get diagramKindBlock => 'Blok';
+
+  @override
+  String get diagramHintBlock => 'Izgarada bloklar';
+
+  @override
+  String get diagramKindPacket => 'Paket';
+
+  @override
+  String get diagramHintPacket => 'Bitlere göre alanlar';
+
+  @override
+  String get diagramKindRadar => 'Radar';
+
+  @override
+  String get diagramHintRadar => 'Eksenler üzerinde eğriler';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Ağaç, alanlar olarak';
+
+  @override
+  String get diagramKindArchitecture => 'Mimari';
+
+  @override
+  String get diagramHintArchitecture => 'Servisler ve bağlantılar';
 
   @override
   String get commandExpandSelection => 'Seçimi genişlet';

@@ -3235,7 +3235,154 @@ final class JapaneseStrings extends Strings {
   @override
   String get fullScreen => '全画面';
   @override
-  String get commandInsertDiagram => '図を挿入（Mermaid）';
+  String get commandInsertDiagram => '図を挿入…';
+
+  @override
+  String get toolbarDiagram => '図';
+
+  @override
+  String diagramAllKinds(int count) => '全$count種類';
+
+  @override
+  String get diagramCommonKinds => 'よく使う種類';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind、ビルダーを開く';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind、ひな形を挿入';
+
+  @override
+  String get diagramKindFlowchart => 'フローチャート';
+
+  @override
+  String get diagramHintFlowchart => '手順と分岐';
+
+  @override
+  String get diagramKindSequence => 'シーケンス図';
+
+  @override
+  String get diagramHintSequence => 'やり取りを順に';
+
+  @override
+  String get diagramKindPie => '円グラフ';
+
+  @override
+  String get diagramHintPie => '全体に占める割合';
+
+  @override
+  String get diagramKindGantt => 'ガントチャート';
+
+  @override
+  String get diagramHintGantt => '日付ごとのタスク';
+
+  @override
+  String get diagramKindMindMap => 'マインドマップ';
+
+  @override
+  String get diagramHintMindMap => '中心から広がる考え';
+
+  @override
+  String get diagramKindTimeline => 'タイムライン';
+
+  @override
+  String get diagramHintTimeline => '出来事を順に';
+
+  @override
+  String get diagramKindClass => 'クラス図';
+
+  @override
+  String get diagramHintClass => '型と関係';
+
+  @override
+  String get diagramKindState => '状態遷移図';
+
+  @override
+  String get diagramHintState => '状態と遷移';
+
+  @override
+  String get diagramKindEr => 'ER図';
+
+  @override
+  String get diagramHintEr => 'エンティティと関係';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => '人とシステム';
+
+  @override
+  String get diagramKindRequirement => '要件図';
+
+  @override
+  String get diagramHintRequirement => '要件とその充足';
+
+  @override
+  String get diagramKindJourney => 'ユーザージャーニー';
+
+  @override
+  String get diagramHintJourney => '作業の流れと満足度';
+
+  @override
+  String get diagramKindGitGraph => 'Gitグラフ';
+
+  @override
+  String get diagramHintGitGraph => 'ブランチとコミット';
+
+  @override
+  String get diagramKindKanban => 'かんばん';
+
+  @override
+  String get diagramHintKanban => '列に並ぶカード';
+
+  @override
+  String get diagramKindQuadrant => '象限図';
+
+  @override
+  String get diagramHintQuadrant => '2軸上の点';
+
+  @override
+  String get diagramKindXyChart => 'XYチャート';
+
+  @override
+  String get diagramHintXyChart => '棒と折れ線';
+
+  @override
+  String get diagramKindSankey => 'サンキー図';
+
+  @override
+  String get diagramHintSankey => 'ノード間の流れ';
+
+  @override
+  String get diagramKindBlock => 'ブロック図';
+
+  @override
+  String get diagramHintBlock => 'グリッド上のブロック';
+
+  @override
+  String get diagramKindPacket => 'パケット図';
+
+  @override
+  String get diagramHintPacket => 'ビット単位のフィールド';
+
+  @override
+  String get diagramKindRadar => 'レーダーチャート';
+
+  @override
+  String get diagramHintRadar => '軸上の曲線';
+
+  @override
+  String get diagramKindTreemap => 'ツリーマップ';
+
+  @override
+  String get diagramHintTreemap => '木構造を面積で';
+
+  @override
+  String get diagramKindArchitecture => 'アーキテクチャ図';
+
+  @override
+  String get diagramHintArchitecture => 'サービスとつながり';
 
   @override
   String get commandExpandSelection => '選択範囲を拡大';

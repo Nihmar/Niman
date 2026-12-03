@@ -3603,7 +3603,154 @@ final class RomanianStrings extends Strings {
   @override
   String get fullScreen => 'Ecran complet';
   @override
-  String get commandInsertDiagram => 'Inserează diagramă (Mermaid)';
+  String get commandInsertDiagram => 'Inserează diagramă…';
+
+  @override
+  String get toolbarDiagram => 'Diagramă';
+
+  @override
+  String diagramAllKinds(int count) => 'Toate cele $count tipuri';
+
+  @override
+  String get diagramCommonKinds => 'Tipuri frecvente';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, deschide generatorul';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, inserează un model';
+
+  @override
+  String get diagramKindFlowchart => 'Diagramă de flux';
+
+  @override
+  String get diagramHintFlowchart => 'Pași și decizii';
+
+  @override
+  String get diagramKindSequence => 'Secvență';
+
+  @override
+  String get diagramHintSequence => 'Mesaje pe rând';
+
+  @override
+  String get diagramKindPie => 'Diagramă circulară';
+
+  @override
+  String get diagramHintPie => 'Părți dintr-un întreg';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Sarcini pe date';
+
+  @override
+  String get diagramKindMindMap => 'Hartă mentală';
+
+  @override
+  String get diagramHintMindMap => 'Idei în jurul unei teme';
+
+  @override
+  String get diagramKindTimeline => 'Cronologie';
+
+  @override
+  String get diagramHintTimeline => 'Evenimente în ordine';
+
+  @override
+  String get diagramKindClass => 'Clase';
+
+  @override
+  String get diagramHintClass => 'Tipuri și relații';
+
+  @override
+  String get diagramKindState => 'Stări';
+
+  @override
+  String get diagramHintState => 'Stări și tranziții';
+
+  @override
+  String get diagramKindEr => 'Entitate-relație';
+
+  @override
+  String get diagramHintEr => 'Entități și relații';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Oameni și sisteme';
+
+  @override
+  String get diagramKindRequirement => 'Cerințe';
+
+  @override
+  String get diagramHintRequirement => 'Nevoi și ce le acoperă';
+
+  @override
+  String get diagramKindJourney => 'Parcurs utilizator';
+
+  @override
+  String get diagramHintJourney => 'Cum a decurs o sarcină';
+
+  @override
+  String get diagramKindGitGraph => 'Graf Git';
+
+  @override
+  String get diagramHintGitGraph => 'Ramuri și commituri';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Carduri pe coloane';
+
+  @override
+  String get diagramKindQuadrant => 'Cadran';
+
+  @override
+  String get diagramHintQuadrant => 'Puncte pe două axe';
+
+  @override
+  String get diagramKindXyChart => 'Grafic XY';
+
+  @override
+  String get diagramHintXyChart => 'Bare și linii';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Fluxuri între noduri';
+
+  @override
+  String get diagramKindBlock => 'Bloc';
+
+  @override
+  String get diagramHintBlock => 'Blocuri pe o grilă';
+
+  @override
+  String get diagramKindPacket => 'Pachet';
+
+  @override
+  String get diagramHintPacket => 'Câmpuri pe biți';
+
+  @override
+  String get diagramKindRadar => 'Radar';
+
+  @override
+  String get diagramHintRadar => 'Curbe pe axe';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Un arbore ca suprafețe';
+
+  @override
+  String get diagramKindArchitecture => 'Arhitectură';
+
+  @override
+  String get diagramHintArchitecture => 'Servicii și legături';
 
   @override
   String get commandExpandSelection => 'Extinde selecția';

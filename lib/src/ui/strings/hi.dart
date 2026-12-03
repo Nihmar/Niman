@@ -3493,7 +3493,154 @@ final class HindiStrings extends Strings {
   @override
   String get fullScreen => 'पूर्ण स्क्रीन';
   @override
-  String get commandInsertDiagram => 'आरेख डालें (Mermaid)';
+  String get commandInsertDiagram => 'आरेख डालें…';
+
+  @override
+  String get toolbarDiagram => 'आरेख';
+
+  @override
+  String diagramAllKinds(int count) => 'सभी $count प्रकार';
+
+  @override
+  String get diagramCommonKinds => 'सामान्य प्रकार';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, बिल्डर खोलता है';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, शुरुआती ढाँचा डालता है';
+
+  @override
+  String get diagramKindFlowchart => 'फ़्लोचार्ट';
+
+  @override
+  String get diagramHintFlowchart => 'चरण और विकल्प';
+
+  @override
+  String get diagramKindSequence => 'अनुक्रम';
+
+  @override
+  String get diagramHintSequence => 'संदेश क्रम से';
+
+  @override
+  String get diagramKindPie => 'पाई चार्ट';
+
+  @override
+  String get diagramHintPie => 'पूरे के हिस्से';
+
+  @override
+  String get diagramKindGantt => 'गैंट चार्ट';
+
+  @override
+  String get diagramHintGantt => 'तारीख़ों पर कार्य';
+
+  @override
+  String get diagramKindMindMap => 'माइंड मैप';
+
+  @override
+  String get diagramHintMindMap => 'मूल के चारों ओर विचार';
+
+  @override
+  String get diagramKindTimeline => 'समयरेखा';
+
+  @override
+  String get diagramHintTimeline => 'घटनाएँ क्रम से';
+
+  @override
+  String get diagramKindClass => 'क्लास';
+
+  @override
+  String get diagramHintClass => 'प्रकार और संबंध';
+
+  @override
+  String get diagramKindState => 'अवस्था';
+
+  @override
+  String get diagramHintState => 'अवस्थाएँ और बदलाव';
+
+  @override
+  String get diagramKindEr => 'इकाई-संबंध';
+
+  @override
+  String get diagramHintEr => 'इकाइयाँ और संबंध';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'लोग और सिस्टम';
+
+  @override
+  String get diagramKindRequirement => 'आवश्यकताएँ';
+
+  @override
+  String get diagramHintRequirement => 'ज़रूरतें और उनकी पूर्ति';
+
+  @override
+  String get diagramKindJourney => 'यूज़र जर्नी';
+
+  @override
+  String get diagramHintJourney => 'कार्य कैसे हुआ';
+
+  @override
+  String get diagramKindGitGraph => 'Git ग्राफ़';
+
+  @override
+  String get diagramHintGitGraph => 'ब्रांच और कमिट';
+
+  @override
+  String get diagramKindKanban => 'कानबन';
+
+  @override
+  String get diagramHintKanban => 'कॉलम में कार्ड';
+
+  @override
+  String get diagramKindQuadrant => 'चतुर्थांश';
+
+  @override
+  String get diagramHintQuadrant => 'दो अक्षों पर बिंदु';
+
+  @override
+  String get diagramKindXyChart => 'XY चार्ट';
+
+  @override
+  String get diagramHintXyChart => 'बार और रेखाएँ';
+
+  @override
+  String get diagramKindSankey => 'सैंकी';
+
+  @override
+  String get diagramHintSankey => 'नोड के बीच प्रवाह';
+
+  @override
+  String get diagramKindBlock => 'ब्लॉक';
+
+  @override
+  String get diagramHintBlock => 'ग्रिड पर ब्लॉक';
+
+  @override
+  String get diagramKindPacket => 'पैकेट';
+
+  @override
+  String get diagramHintPacket => 'फ़ील्ड, बिट के अनुसार';
+
+  @override
+  String get diagramKindRadar => 'रडार';
+
+  @override
+  String get diagramHintRadar => 'अक्षों पर वक्र';
+
+  @override
+  String get diagramKindTreemap => 'ट्रीमैप';
+
+  @override
+  String get diagramHintTreemap => 'वृक्ष क्षेत्रफल के रूप में';
+
+  @override
+  String get diagramKindArchitecture => 'आर्किटेक्चर';
+
+  @override
+  String get diagramHintArchitecture => 'सेवाएँ और कड़ियाँ';
 
   @override
   String get commandExpandSelection => 'चयन विस्तृत करें';

@@ -3553,7 +3553,154 @@ final class SwedishStrings extends Strings {
   @override
   String get fullScreen => 'Helskärm';
   @override
-  String get commandInsertDiagram => 'Infoga diagram (Mermaid)';
+  String get commandInsertDiagram => 'Infoga diagram…';
+
+  @override
+  String get toolbarDiagram => 'Diagram';
+
+  @override
+  String diagramAllKinds(int count) => 'Alla $count typer';
+
+  @override
+  String get diagramCommonKinds => 'Vanliga typer';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, öppnar byggaren';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, infogar en startmall';
+
+  @override
+  String get diagramKindFlowchart => 'Flödesschema';
+
+  @override
+  String get diagramHintFlowchart => 'Steg och val';
+
+  @override
+  String get diagramKindSequence => 'Sekvens';
+
+  @override
+  String get diagramHintSequence => 'Meddelanden i tur';
+
+  @override
+  String get diagramKindPie => 'Cirkeldiagram';
+
+  @override
+  String get diagramHintPie => 'Andelar av en helhet';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Uppgifter på datum';
+
+  @override
+  String get diagramKindMindMap => 'Tankekarta';
+
+  @override
+  String get diagramHintMindMap => 'Idéer kring ett ämne';
+
+  @override
+  String get diagramKindTimeline => 'Tidslinje';
+
+  @override
+  String get diagramHintTimeline => 'Händelser i ordning';
+
+  @override
+  String get diagramKindClass => 'Klass';
+
+  @override
+  String get diagramHintClass => 'Typer och relationer';
+
+  @override
+  String get diagramKindState => 'Tillstånd';
+
+  @override
+  String get diagramHintState => 'Tillstånd och övergångar';
+
+  @override
+  String get diagramKindEr => 'Entitet-relation';
+
+  @override
+  String get diagramHintEr => 'Entiteter och relationer';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Personer och system';
+
+  @override
+  String get diagramKindRequirement => 'Krav';
+
+  @override
+  String get diagramHintRequirement => 'Behov och det som möter dem';
+
+  @override
+  String get diagramKindJourney => 'Användarresa';
+
+  @override
+  String get diagramHintJourney => 'Hur en uppgift gick';
+
+  @override
+  String get diagramKindGitGraph => 'Git-graf';
+
+  @override
+  String get diagramHintGitGraph => 'Grenar och commits';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Kort i kolumner';
+
+  @override
+  String get diagramKindQuadrant => 'Kvadrant';
+
+  @override
+  String get diagramHintQuadrant => 'Punkter på två axlar';
+
+  @override
+  String get diagramKindXyChart => 'XY-diagram';
+
+  @override
+  String get diagramHintXyChart => 'Staplar och linjer';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Flöden mellan noder';
+
+  @override
+  String get diagramKindBlock => 'Block';
+
+  @override
+  String get diagramHintBlock => 'Block i ett rutnät';
+
+  @override
+  String get diagramKindPacket => 'Paket';
+
+  @override
+  String get diagramHintPacket => 'Fält efter bitar';
+
+  @override
+  String get diagramKindRadar => 'Radar';
+
+  @override
+  String get diagramHintRadar => 'Kurvor över axlar';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Ett träd som ytor';
+
+  @override
+  String get diagramKindArchitecture => 'Arkitektur';
+
+  @override
+  String get diagramHintArchitecture => 'Tjänster och länkar';
 
   @override
   String get commandExpandSelection => 'Utöka markeringen';

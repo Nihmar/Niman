@@ -3652,7 +3652,154 @@ final class FrenchStrings extends Strings {
   @override
   String get fullScreen => 'Plein écran';
   @override
-  String get commandInsertDiagram => 'Insérer un diagramme (Mermaid)';
+  String get commandInsertDiagram => 'Insérer un diagramme…';
+
+  @override
+  String get toolbarDiagram => 'Diagramme';
+
+  @override
+  String diagramAllKinds(int count) => 'Les $count types';
+
+  @override
+  String get diagramCommonKinds => 'Types courants';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, ouvre l’assistant';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, insère un modèle';
+
+  @override
+  String get diagramKindFlowchart => 'Logigramme';
+
+  @override
+  String get diagramHintFlowchart => 'Étapes et choix';
+
+  @override
+  String get diagramKindSequence => 'Séquence';
+
+  @override
+  String get diagramHintSequence => 'Messages dans l’ordre';
+
+  @override
+  String get diagramKindPie => 'Camembert';
+
+  @override
+  String get diagramHintPie => 'Parts d’un tout';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Tâches sur des dates';
+
+  @override
+  String get diagramKindMindMap => 'Carte mentale';
+
+  @override
+  String get diagramHintMindMap => 'Idées autour d’une racine';
+
+  @override
+  String get diagramKindTimeline => 'Chronologie';
+
+  @override
+  String get diagramHintTimeline => 'Événements dans l’ordre';
+
+  @override
+  String get diagramKindClass => 'Classes';
+
+  @override
+  String get diagramHintClass => 'Types et relations';
+
+  @override
+  String get diagramKindState => 'États';
+
+  @override
+  String get diagramHintState => 'États et transitions';
+
+  @override
+  String get diagramKindEr => 'Entité-relation';
+
+  @override
+  String get diagramHintEr => 'Entités et relations';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Personnes et systèmes';
+
+  @override
+  String get diagramKindRequirement => 'Exigences';
+
+  @override
+  String get diagramHintRequirement => 'Besoins et réponses';
+
+  @override
+  String get diagramKindJourney => 'Parcours utilisateur';
+
+  @override
+  String get diagramHintJourney => 'Déroulé d’une tâche';
+
+  @override
+  String get diagramKindGitGraph => 'Graphe Git';
+
+  @override
+  String get diagramHintGitGraph => 'Branches et commits';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Cartes en colonnes';
+
+  @override
+  String get diagramKindQuadrant => 'Quadrant';
+
+  @override
+  String get diagramHintQuadrant => 'Points sur deux axes';
+
+  @override
+  String get diagramKindXyChart => 'Graphique XY';
+
+  @override
+  String get diagramHintXyChart => 'Barres et lignes';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Flux entre nœuds';
+
+  @override
+  String get diagramKindBlock => 'Blocs';
+
+  @override
+  String get diagramHintBlock => 'Blocs sur une grille';
+
+  @override
+  String get diagramKindPacket => 'Paquet';
+
+  @override
+  String get diagramHintPacket => 'Champs par leurs bits';
+
+  @override
+  String get diagramKindRadar => 'Radar';
+
+  @override
+  String get diagramHintRadar => 'Courbes sur des axes';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Un arbre en surfaces';
+
+  @override
+  String get diagramKindArchitecture => 'Architecture';
+
+  @override
+  String get diagramHintArchitecture => 'Services et liens';
 
   @override
   String get commandExpandSelection => 'Étendre la sélection';

@@ -3519,7 +3519,154 @@ final class DanishStrings extends Strings {
   @override
   String get fullScreen => 'Fuld skærm';
   @override
-  String get commandInsertDiagram => 'Indsæt diagram (Mermaid)';
+  String get commandInsertDiagram => 'Indsæt diagram…';
+
+  @override
+  String get toolbarDiagram => 'Diagram';
+
+  @override
+  String diagramAllKinds(int count) => 'Alle $count typer';
+
+  @override
+  String get diagramCommonKinds => 'Almindelige typer';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, åbner byggeren';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, indsætter en skabelon';
+
+  @override
+  String get diagramKindFlowchart => 'Rutediagram';
+
+  @override
+  String get diagramHintFlowchart => 'Trin og valg';
+
+  @override
+  String get diagramKindSequence => 'Sekvens';
+
+  @override
+  String get diagramHintSequence => 'Beskeder efter tur';
+
+  @override
+  String get diagramKindPie => 'Cirkel';
+
+  @override
+  String get diagramHintPie => 'Andele af en helhed';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Opgaver på datoer';
+
+  @override
+  String get diagramKindMindMap => 'Mindmap';
+
+  @override
+  String get diagramHintMindMap => 'Idéer omkring en rod';
+
+  @override
+  String get diagramKindTimeline => 'Tidslinje';
+
+  @override
+  String get diagramHintTimeline => 'Hændelser i rækkefølge';
+
+  @override
+  String get diagramKindClass => 'Klasse';
+
+  @override
+  String get diagramHintClass => 'Typer og relationer';
+
+  @override
+  String get diagramKindState => 'Tilstand';
+
+  @override
+  String get diagramHintState => 'Tilstande og skift';
+
+  @override
+  String get diagramKindEr => 'Entitet-relation';
+
+  @override
+  String get diagramHintEr => 'Entiteter og relationer';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Personer og systemer';
+
+  @override
+  String get diagramKindRequirement => 'Krav';
+
+  @override
+  String get diagramHintRequirement => 'Behov og opfyldelse';
+
+  @override
+  String get diagramKindJourney => 'Brugerrejse';
+
+  @override
+  String get diagramHintJourney => 'Hvordan en opgave gik';
+
+  @override
+  String get diagramKindGitGraph => 'Git-graf';
+
+  @override
+  String get diagramHintGitGraph => 'Grene og commits';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Kort i kolonner';
+
+  @override
+  String get diagramKindQuadrant => 'Kvadrant';
+
+  @override
+  String get diagramHintQuadrant => 'Punkter på to akser';
+
+  @override
+  String get diagramKindXyChart => 'XY-diagram';
+
+  @override
+  String get diagramHintXyChart => 'Søjler og linjer';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Strømme mellem noder';
+
+  @override
+  String get diagramKindBlock => 'Blok';
+
+  @override
+  String get diagramHintBlock => 'Blokke i et gitter';
+
+  @override
+  String get diagramKindPacket => 'Pakke';
+
+  @override
+  String get diagramHintPacket => 'Felter efter bits';
+
+  @override
+  String get diagramKindRadar => 'Radar';
+
+  @override
+  String get diagramHintRadar => 'Kurver over akser';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Et træ som arealer';
+
+  @override
+  String get diagramKindArchitecture => 'Arkitektur';
+
+  @override
+  String get diagramHintArchitecture => 'Tjenester og forbindelser';
 
   @override
   String get commandExpandSelection => 'Udvid markering';

@@ -3662,7 +3662,154 @@ final class GreekStrings extends Strings {
   @override
   String get fullScreen => 'Πλήρης οθόνη';
   @override
-  String get commandInsertDiagram => 'Εισαγωγή διαγράμματος (Mermaid)';
+  String get commandInsertDiagram => 'Εισαγωγή διαγράμματος…';
+
+  @override
+  String get toolbarDiagram => 'Διάγραμμα';
+
+  @override
+  String diagramAllKinds(int count) => 'Όλοι οι $count τύποι';
+
+  @override
+  String get diagramCommonKinds => 'Συχνοί τύποι';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, ανοίγει τον δημιουργό';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, εισάγει πρότυπο';
+
+  @override
+  String get diagramKindFlowchart => 'Διάγραμμα ροής';
+
+  @override
+  String get diagramHintFlowchart => 'Βήματα και επιλογές';
+
+  @override
+  String get diagramKindSequence => 'Ακολουθία';
+
+  @override
+  String get diagramHintSequence => 'Μηνύματα με τη σειρά';
+
+  @override
+  String get diagramKindPie => 'Πίτα';
+
+  @override
+  String get diagramHintPie => 'Μερίδια ενός συνόλου';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Εργασίες σε ημερομηνίες';
+
+  @override
+  String get diagramKindMindMap => 'Νοητικός χάρτης';
+
+  @override
+  String get diagramHintMindMap => 'Ιδέες γύρω από μια ρίζα';
+
+  @override
+  String get diagramKindTimeline => 'Χρονολόγιο';
+
+  @override
+  String get diagramHintTimeline => 'Γεγονότα με σειρά';
+
+  @override
+  String get diagramKindClass => 'Κλάσεις';
+
+  @override
+  String get diagramHintClass => 'Τύποι και σχέσεις';
+
+  @override
+  String get diagramKindState => 'Καταστάσεις';
+
+  @override
+  String get diagramHintState => 'Καταστάσεις και μεταβάσεις';
+
+  @override
+  String get diagramKindEr => 'Οντότητες-σχέσεις';
+
+  @override
+  String get diagramHintEr => 'Οντότητες και σχέσεις';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Άνθρωποι και συστήματα';
+
+  @override
+  String get diagramKindRequirement => 'Απαιτήσεις';
+
+  @override
+  String get diagramHintRequirement => 'Ανάγκες και κάλυψή τους';
+
+  @override
+  String get diagramKindJourney => 'Διαδρομή χρήστη';
+
+  @override
+  String get diagramHintJourney => 'Πώς πήγε μια εργασία';
+
+  @override
+  String get diagramKindGitGraph => 'Γράφος Git';
+
+  @override
+  String get diagramHintGitGraph => 'Κλάδοι και commits';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Κάρτες σε στήλες';
+
+  @override
+  String get diagramKindQuadrant => 'Τεταρτημόριο';
+
+  @override
+  String get diagramHintQuadrant => 'Σημεία σε δύο άξονες';
+
+  @override
+  String get diagramKindXyChart => 'Διάγραμμα XY';
+
+  @override
+  String get diagramHintXyChart => 'Ράβδοι και γραμμές';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Ροές μεταξύ κόμβων';
+
+  @override
+  String get diagramKindBlock => 'Μπλοκ';
+
+  @override
+  String get diagramHintBlock => 'Μπλοκ σε πλέγμα';
+
+  @override
+  String get diagramKindPacket => 'Πακέτο';
+
+  @override
+  String get diagramHintPacket => 'Πεδία ανά bit';
+
+  @override
+  String get diagramKindRadar => 'Ραντάρ';
+
+  @override
+  String get diagramHintRadar => 'Καμπύλες σε άξονες';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Δέντρο ως εμβαδά';
+
+  @override
+  String get diagramKindArchitecture => 'Αρχιτεκτονική';
+
+  @override
+  String get diagramHintArchitecture => 'Υπηρεσίες και συνδέσεις';
 
   @override
   String get commandExpandSelection => 'Επέκταση επιλογής';

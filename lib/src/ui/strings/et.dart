@@ -3490,7 +3490,154 @@ final class EstonianStrings extends Strings {
   @override
   String get fullScreen => 'Täisekraan';
   @override
-  String get commandInsertDiagram => 'Lisa diagramm (Mermaid)';
+  String get commandInsertDiagram => 'Lisa diagramm…';
+
+  @override
+  String get toolbarDiagram => 'Diagramm';
+
+  @override
+  String diagramAllKinds(int count) => 'Kõik $count liiki';
+
+  @override
+  String get diagramCommonKinds => 'Levinumad liigid';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, avab koostaja';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, lisab näidise';
+
+  @override
+  String get diagramKindFlowchart => 'Vooskeem';
+
+  @override
+  String get diagramHintFlowchart => 'Sammud ja valikud';
+
+  @override
+  String get diagramKindSequence => 'Jadadiagramm';
+
+  @override
+  String get diagramHintSequence => 'Sõnumid järjest';
+
+  @override
+  String get diagramKindPie => 'Sektordiagramm';
+
+  @override
+  String get diagramHintPie => 'Osad tervikust';
+
+  @override
+  String get diagramKindGantt => 'Gantti diagramm';
+
+  @override
+  String get diagramHintGantt => 'Ülesanded kuupäevadel';
+
+  @override
+  String get diagramKindMindMap => 'Mõttemap';
+
+  @override
+  String get diagramHintMindMap => 'Ideed juure ümber';
+
+  @override
+  String get diagramKindTimeline => 'Ajajoon';
+
+  @override
+  String get diagramHintTimeline => 'Sündmused järjest';
+
+  @override
+  String get diagramKindClass => 'Klassidiagramm';
+
+  @override
+  String get diagramHintClass => 'Tüübid ja seosed';
+
+  @override
+  String get diagramKindState => 'Olekudiagramm';
+
+  @override
+  String get diagramHintState => 'Olekud ja üleminekud';
+
+  @override
+  String get diagramKindEr => 'Olemi-suhte diagramm';
+
+  @override
+  String get diagramHintEr => 'Olemid ja seosed';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Inimesed ja süsteemid';
+
+  @override
+  String get diagramKindRequirement => 'Nõuded';
+
+  @override
+  String get diagramHintRequirement => 'Vajadused ja täitjad';
+
+  @override
+  String get diagramKindJourney => 'Kasutajateekond';
+
+  @override
+  String get diagramHintJourney => 'Ülesande käik';
+
+  @override
+  String get diagramKindGitGraph => 'Giti graaf';
+
+  @override
+  String get diagramHintGitGraph => 'Harud ja kommitid';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Kaardid veergudes';
+
+  @override
+  String get diagramKindQuadrant => 'Kvadrant';
+
+  @override
+  String get diagramHintQuadrant => 'Punktid kahel teljel';
+
+  @override
+  String get diagramKindXyChart => 'XY-diagramm';
+
+  @override
+  String get diagramHintXyChart => 'Tulbad ja jooned';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Voogud sõlmede vahel';
+
+  @override
+  String get diagramKindBlock => 'Plokkskeem';
+
+  @override
+  String get diagramHintBlock => 'Plokid ruudustikul';
+
+  @override
+  String get diagramKindPacket => 'Pakett';
+
+  @override
+  String get diagramHintPacket => 'Väljad bittide kaupa';
+
+  @override
+  String get diagramKindRadar => 'Radardiagramm';
+
+  @override
+  String get diagramHintRadar => 'Kõverad telgedel';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Puu pindaladena';
+
+  @override
+  String get diagramKindArchitecture => 'Arhitektuur';
+
+  @override
+  String get diagramHintArchitecture => 'Teenused ja seosed';
 
   @override
   String get commandExpandSelection => 'Laienda valikut';

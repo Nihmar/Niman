@@ -3551,7 +3551,154 @@ final class SlovakStrings extends Strings {
   @override
   String get fullScreen => 'Celá obrazovka';
   @override
-  String get commandInsertDiagram => 'Vložiť diagram (Mermaid)';
+  String get commandInsertDiagram => 'Vložiť diagram…';
+
+  @override
+  String get toolbarDiagram => 'Diagram';
+
+  @override
+  String diagramAllKinds(int count) => 'Všetkých $count druhov';
+
+  @override
+  String get diagramCommonKinds => 'Bežné druhy';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, otvorí návrhár';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, vloží šablónu';
+
+  @override
+  String get diagramKindFlowchart => 'Vývojový diagram';
+
+  @override
+  String get diagramHintFlowchart => 'Kroky a rozhodnutia';
+
+  @override
+  String get diagramKindSequence => 'Sekvencia';
+
+  @override
+  String get diagramHintSequence => 'Správy za sebou';
+
+  @override
+  String get diagramKindPie => 'Koláčový';
+
+  @override
+  String get diagramHintPie => 'Podiely celku';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Úlohy podľa dátumov';
+
+  @override
+  String get diagramKindMindMap => 'Myšlienková mapa';
+
+  @override
+  String get diagramHintMindMap => 'Nápady okolo témy';
+
+  @override
+  String get diagramKindTimeline => 'Časová os';
+
+  @override
+  String get diagramHintTimeline => 'Udalosti v poradí';
+
+  @override
+  String get diagramKindClass => 'Triedy';
+
+  @override
+  String get diagramHintClass => 'Typy a vzťahy';
+
+  @override
+  String get diagramKindState => 'Stavy';
+
+  @override
+  String get diagramHintState => 'Stavy a prechody';
+
+  @override
+  String get diagramKindEr => 'Entity a vzťahy';
+
+  @override
+  String get diagramHintEr => 'Entity a ich vzťahy';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Ľudia a systémy';
+
+  @override
+  String get diagramKindRequirement => 'Požiadavky';
+
+  @override
+  String get diagramHintRequirement => 'Potreby a ich splnenie';
+
+  @override
+  String get diagramKindJourney => 'Cesta používateľa';
+
+  @override
+  String get diagramHintJourney => 'Ako prebehla úloha';
+
+  @override
+  String get diagramKindGitGraph => 'Graf Gitu';
+
+  @override
+  String get diagramHintGitGraph => 'Vetvy a commity';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Karty v stĺpcoch';
+
+  @override
+  String get diagramKindQuadrant => 'Kvadrant';
+
+  @override
+  String get diagramHintQuadrant => 'Body na dvoch osiach';
+
+  @override
+  String get diagramKindXyChart => 'Graf XY';
+
+  @override
+  String get diagramHintXyChart => 'Stĺpce a čiary';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Toky medzi uzlami';
+
+  @override
+  String get diagramKindBlock => 'Blokový';
+
+  @override
+  String get diagramHintBlock => 'Bloky v mriežke';
+
+  @override
+  String get diagramKindPacket => 'Paket';
+
+  @override
+  String get diagramHintPacket => 'Polia podľa bitov';
+
+  @override
+  String get diagramKindRadar => 'Radar';
+
+  @override
+  String get diagramHintRadar => 'Krivky na osiach';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Strom ako plochy';
+
+  @override
+  String get diagramKindArchitecture => 'Architektúra';
+
+  @override
+  String get diagramHintArchitecture => 'Služby a prepojenia';
 
   @override
   String get commandExpandSelection => 'Rozšíriť výber';

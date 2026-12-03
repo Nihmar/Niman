@@ -3586,7 +3586,155 @@ final class DutchStrings extends Strings {
   @override
   String get fullScreen => 'Volledig scherm';
   @override
-  String get commandInsertDiagram => 'Diagram invoegen (Mermaid)';
+  String get commandInsertDiagram => 'Diagram invoegen…';
+
+  @override
+  String get toolbarDiagram => 'Diagram';
+
+  @override
+  String diagramAllKinds(int count) => 'Alle $count soorten';
+
+  @override
+  String get diagramCommonKinds => 'Veelgebruikte soorten';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, opent de bouwer';
+
+  @override
+  String diagramInsertsStarter(String kind) =>
+      '$kind, voegt een startvoorbeeld in';
+
+  @override
+  String get diagramKindFlowchart => 'Stroomdiagram';
+
+  @override
+  String get diagramHintFlowchart => 'Stappen en keuzes';
+
+  @override
+  String get diagramKindSequence => 'Sequentiediagram';
+
+  @override
+  String get diagramHintSequence => 'Berichten op volgorde';
+
+  @override
+  String get diagramKindPie => 'Taartdiagram';
+
+  @override
+  String get diagramHintPie => 'Delen van een geheel';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Taken op datums';
+
+  @override
+  String get diagramKindMindMap => 'Mindmap';
+
+  @override
+  String get diagramHintMindMap => 'Ideeën rond een kern';
+
+  @override
+  String get diagramKindTimeline => 'Tijdlijn';
+
+  @override
+  String get diagramHintTimeline => 'Gebeurtenissen op volgorde';
+
+  @override
+  String get diagramKindClass => 'Klassediagram';
+
+  @override
+  String get diagramHintClass => 'Typen en relaties';
+
+  @override
+  String get diagramKindState => 'Toestandsdiagram';
+
+  @override
+  String get diagramHintState => 'Toestanden en overgangen';
+
+  @override
+  String get diagramKindEr => 'Entiteit-relatie';
+
+  @override
+  String get diagramHintEr => 'Entiteiten en relaties';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Mensen en systemen';
+
+  @override
+  String get diagramKindRequirement => 'Vereisten';
+
+  @override
+  String get diagramHintRequirement => 'Eisen en wat ze dekt';
+
+  @override
+  String get diagramKindJourney => 'Gebruikersreis';
+
+  @override
+  String get diagramHintJourney => 'Hoe een taak verliep';
+
+  @override
+  String get diagramKindGitGraph => 'Git-graaf';
+
+  @override
+  String get diagramHintGitGraph => 'Branches en commits';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Kaarten in kolommen';
+
+  @override
+  String get diagramKindQuadrant => 'Kwadrant';
+
+  @override
+  String get diagramHintQuadrant => 'Punten op twee assen';
+
+  @override
+  String get diagramKindXyChart => 'XY-diagram';
+
+  @override
+  String get diagramHintXyChart => 'Balken en lijnen';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Stromen tussen knooppunten';
+
+  @override
+  String get diagramKindBlock => 'Blok';
+
+  @override
+  String get diagramHintBlock => 'Blokken op een raster';
+
+  @override
+  String get diagramKindPacket => 'Pakket';
+
+  @override
+  String get diagramHintPacket => 'Velden per bit';
+
+  @override
+  String get diagramKindRadar => 'Radar';
+
+  @override
+  String get diagramHintRadar => 'Krommen over assen';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Een boom als vlakken';
+
+  @override
+  String get diagramKindArchitecture => 'Architectuur';
+
+  @override
+  String get diagramHintArchitecture => 'Diensten en koppelingen';
 
   @override
   String get commandExpandSelection => 'Selectie uitbreiden';

@@ -3568,7 +3568,154 @@ final class AlbanianStrings extends Strings {
   @override
   String get fullScreen => 'Ekran i plotë';
   @override
-  String get commandInsertDiagram => 'Fut diagramë (Mermaid)';
+  String get commandInsertDiagram => 'Fut diagramë…';
+
+  @override
+  String get toolbarDiagram => 'Diagramë';
+
+  @override
+  String diagramAllKinds(int count) => 'Të $count llojet';
+
+  @override
+  String get diagramCommonKinds => 'Llojet e zakonshme';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, hap ndërtuesin';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, fut një model';
+
+  @override
+  String get diagramKindFlowchart => 'Diagramë rrjedhe';
+
+  @override
+  String get diagramHintFlowchart => 'Hapa dhe zgjedhje';
+
+  @override
+  String get diagramKindSequence => 'Sekuencë';
+
+  @override
+  String get diagramHintSequence => 'Mesazhe me radhë';
+
+  @override
+  String get diagramKindPie => 'Grafik qarkor';
+
+  @override
+  String get diagramHintPie => 'Pjesë të një tërësie';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Detyra me data';
+
+  @override
+  String get diagramKindMindMap => 'Hartë mendore';
+
+  @override
+  String get diagramHintMindMap => 'Ide rreth një teme';
+
+  @override
+  String get diagramKindTimeline => 'Vijë kohore';
+
+  @override
+  String get diagramHintTimeline => 'Ngjarje me radhë';
+
+  @override
+  String get diagramKindClass => 'Klasa';
+
+  @override
+  String get diagramHintClass => 'Tipe dhe lidhje';
+
+  @override
+  String get diagramKindState => 'Gjendje';
+
+  @override
+  String get diagramHintState => 'Gjendje dhe kalime';
+
+  @override
+  String get diagramKindEr => 'Entitet-lidhje';
+
+  @override
+  String get diagramHintEr => 'Entitete dhe lidhje';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Njerëz dhe sisteme';
+
+  @override
+  String get diagramKindRequirement => 'Kërkesa';
+
+  @override
+  String get diagramHintRequirement => 'Nevoja dhe plotësimi';
+
+  @override
+  String get diagramKindJourney => 'Udhëtimi i përdoruesit';
+
+  @override
+  String get diagramHintJourney => 'Si ecën një detyrë';
+
+  @override
+  String get diagramKindGitGraph => 'Grafi Git';
+
+  @override
+  String get diagramHintGitGraph => 'Degë dhe commit-e';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Karta në kolona';
+
+  @override
+  String get diagramKindQuadrant => 'Kuadrant';
+
+  @override
+  String get diagramHintQuadrant => 'Pika në dy akse';
+
+  @override
+  String get diagramKindXyChart => 'Grafik XY';
+
+  @override
+  String get diagramHintXyChart => 'Shtylla dhe vija';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Rrjedha mes nyjeve';
+
+  @override
+  String get diagramKindBlock => 'Bllok';
+
+  @override
+  String get diagramHintBlock => 'Blloqe në rrjetë';
+
+  @override
+  String get diagramKindPacket => 'Paketë';
+
+  @override
+  String get diagramHintPacket => 'Fusha sipas biteve';
+
+  @override
+  String get diagramKindRadar => 'Radar';
+
+  @override
+  String get diagramHintRadar => 'Kurba mbi akse';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Një pemë si sipërfaqe';
+
+  @override
+  String get diagramKindArchitecture => 'Arkitekturë';
+
+  @override
+  String get diagramHintArchitecture => 'Shërbime dhe lidhje';
 
   @override
   String get commandExpandSelection => 'Zgjero përzgjedhjen';

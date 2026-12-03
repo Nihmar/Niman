@@ -3566,7 +3566,154 @@ final class FinnishStrings extends Strings {
   @override
   String get fullScreen => 'Koko näyttö';
   @override
-  String get commandInsertDiagram => 'Lisää kaavio (Mermaid)';
+  String get commandInsertDiagram => 'Lisää kaavio…';
+
+  @override
+  String get toolbarDiagram => 'Kaavio';
+
+  @override
+  String diagramAllKinds(int count) => 'Kaikki $count tyyppiä';
+
+  @override
+  String get diagramCommonKinds => 'Yleiset tyypit';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, avaa rakentimen';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, lisää pohjan';
+
+  @override
+  String get diagramKindFlowchart => 'Vuokaavio';
+
+  @override
+  String get diagramHintFlowchart => 'Vaiheet ja valinnat';
+
+  @override
+  String get diagramKindSequence => 'Sekvenssikaavio';
+
+  @override
+  String get diagramHintSequence => 'Viestit järjestyksessä';
+
+  @override
+  String get diagramKindPie => 'Ympyräkaavio';
+
+  @override
+  String get diagramHintPie => 'Osuudet kokonaisuudesta';
+
+  @override
+  String get diagramKindGantt => 'Gantt-kaavio';
+
+  @override
+  String get diagramHintGantt => 'Tehtävät päivämäärillä';
+
+  @override
+  String get diagramKindMindMap => 'Miellekartta';
+
+  @override
+  String get diagramHintMindMap => 'Ideat juuren ympärillä';
+
+  @override
+  String get diagramKindTimeline => 'Aikajana';
+
+  @override
+  String get diagramHintTimeline => 'Tapahtumat järjestyksessä';
+
+  @override
+  String get diagramKindClass => 'Luokkakaavio';
+
+  @override
+  String get diagramHintClass => 'Tyypit ja suhteet';
+
+  @override
+  String get diagramKindState => 'Tilakaavio';
+
+  @override
+  String get diagramHintState => 'Tilat ja siirtymät';
+
+  @override
+  String get diagramKindEr => 'ER-kaavio';
+
+  @override
+  String get diagramHintEr => 'Entiteetit ja suhteet';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Ihmiset ja järjestelmät';
+
+  @override
+  String get diagramKindRequirement => 'Vaatimukset';
+
+  @override
+  String get diagramHintRequirement => 'Tarpeet ja niiden täyttö';
+
+  @override
+  String get diagramKindJourney => 'Käyttäjäpolku';
+
+  @override
+  String get diagramHintJourney => 'Tehtävän kulku';
+
+  @override
+  String get diagramKindGitGraph => 'Git-kaavio';
+
+  @override
+  String get diagramHintGitGraph => 'Haarat ja commitit';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Kortit sarakkeissa';
+
+  @override
+  String get diagramKindQuadrant => 'Kvadrantti';
+
+  @override
+  String get diagramHintQuadrant => 'Pisteet kahdella akselilla';
+
+  @override
+  String get diagramKindXyChart => 'XY-kaavio';
+
+  @override
+  String get diagramHintXyChart => 'Pylväät ja viivat';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Virrat solmujen välillä';
+
+  @override
+  String get diagramKindBlock => 'Lohkokaavio';
+
+  @override
+  String get diagramHintBlock => 'Lohkot ruudukossa';
+
+  @override
+  String get diagramKindPacket => 'Paketti';
+
+  @override
+  String get diagramHintPacket => 'Kentät bitteinä';
+
+  @override
+  String get diagramKindRadar => 'Tutkakaavio';
+
+  @override
+  String get diagramHintRadar => 'Käyrät akseleilla';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Puu pinta-aloina';
+
+  @override
+  String get diagramKindArchitecture => 'Arkkitehtuuri';
+
+  @override
+  String get diagramHintArchitecture => 'Palvelut ja yhteydet';
 
   @override
   String get commandExpandSelection => 'Laajenna valintaa';

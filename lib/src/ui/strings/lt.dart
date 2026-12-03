@@ -3581,7 +3581,154 @@ final class LithuanianStrings extends Strings {
   @override
   String get fullScreen => 'Visas ekranas';
   @override
-  String get commandInsertDiagram => 'Įterpti diagramą (Mermaid)';
+  String get commandInsertDiagram => 'Įterpti diagramą…';
+
+  @override
+  String get toolbarDiagram => 'Diagrama';
+
+  @override
+  String diagramAllKinds(int count) => 'Visi tipai ($count)';
+
+  @override
+  String get diagramCommonKinds => 'Dažni tipai';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, atidaro kūrimo įrankį';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, įterpia pradinį šabloną';
+
+  @override
+  String get diagramKindFlowchart => 'Srautų diagrama';
+
+  @override
+  String get diagramHintFlowchart => 'Žingsniai ir sprendimai';
+
+  @override
+  String get diagramKindSequence => 'Sekų diagrama';
+
+  @override
+  String get diagramHintSequence => 'Žinutės iš eilės';
+
+  @override
+  String get diagramKindPie => 'Skritulinė diagrama';
+
+  @override
+  String get diagramHintPie => 'Visumos dalys';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Užduotys pagal datas';
+
+  @override
+  String get diagramKindMindMap => 'Minčių žemėlapis';
+
+  @override
+  String get diagramHintMindMap => 'Idėjos aplink šaknį';
+
+  @override
+  String get diagramKindTimeline => 'Laiko juosta';
+
+  @override
+  String get diagramHintTimeline => 'Įvykiai iš eilės';
+
+  @override
+  String get diagramKindClass => 'Klasių diagrama';
+
+  @override
+  String get diagramHintClass => 'Tipai ir ryšiai';
+
+  @override
+  String get diagramKindState => 'Būsenų diagrama';
+
+  @override
+  String get diagramHintState => 'Būsenos ir perėjimai';
+
+  @override
+  String get diagramKindEr => 'Esybių ryšių';
+
+  @override
+  String get diagramHintEr => 'Esybės ir ryšiai';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Žmonės ir sistemos';
+
+  @override
+  String get diagramKindRequirement => 'Reikalavimai';
+
+  @override
+  String get diagramHintRequirement => 'Poreikiai ir jų atitiktis';
+
+  @override
+  String get diagramKindJourney => 'Vartotojo kelionė';
+
+  @override
+  String get diagramHintJourney => 'Kaip vyko užduotis';
+
+  @override
+  String get diagramKindGitGraph => 'Git grafas';
+
+  @override
+  String get diagramHintGitGraph => "Šakos ir commit'ai";
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Kortelės stulpeliuose';
+
+  @override
+  String get diagramKindQuadrant => 'Kvadrantai';
+
+  @override
+  String get diagramHintQuadrant => 'Taškai ant dviejų ašių';
+
+  @override
+  String get diagramKindXyChart => 'XY diagrama';
+
+  @override
+  String get diagramHintXyChart => 'Stulpeliai ir linijos';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Srautai tarp mazgų';
+
+  @override
+  String get diagramKindBlock => 'Blokai';
+
+  @override
+  String get diagramHintBlock => 'Blokai tinklelyje';
+
+  @override
+  String get diagramKindPacket => 'Paketas';
+
+  @override
+  String get diagramHintPacket => 'Laukai pagal bitus';
+
+  @override
+  String get diagramKindRadar => 'Radaras';
+
+  @override
+  String get diagramHintRadar => 'Kreivės virš ašių';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Medis kaip plotai';
+
+  @override
+  String get diagramKindArchitecture => 'Architektūra';
+
+  @override
+  String get diagramHintArchitecture => 'Paslaugos ir ryšiai';
 
   @override
   String get commandExpandSelection => 'Išplėsti pasirinkimą';

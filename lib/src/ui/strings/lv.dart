@@ -3533,7 +3533,154 @@ final class LatvianStrings extends Strings {
   @override
   String get fullScreen => 'Pilnekrāns';
   @override
-  String get commandInsertDiagram => 'Ievietot diagrammu (Mermaid)';
+  String get commandInsertDiagram => 'Ievietot diagrammu…';
+
+  @override
+  String get toolbarDiagram => 'Diagramma';
+
+  @override
+  String diagramAllKinds(int count) => 'Visi veidi ($count)';
+
+  @override
+  String get diagramCommonKinds => 'Biežākie veidi';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, atver veidotāju';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, ievieto sākuma paraugu';
+
+  @override
+  String get diagramKindFlowchart => 'Blokshēma';
+
+  @override
+  String get diagramHintFlowchart => 'Soļi un izvēles';
+
+  @override
+  String get diagramKindSequence => 'Secības diagramma';
+
+  @override
+  String get diagramHintSequence => 'Ziņojumi pēc kārtas';
+
+  @override
+  String get diagramKindPie => 'Sektoru diagramma';
+
+  @override
+  String get diagramHintPie => 'Daļas no veseluma';
+
+  @override
+  String get diagramKindGantt => 'Gantt';
+
+  @override
+  String get diagramHintGantt => 'Uzdevumi pa datumiem';
+
+  @override
+  String get diagramKindMindMap => 'Prāta karte';
+
+  @override
+  String get diagramHintMindMap => 'Idejas ap sakni';
+
+  @override
+  String get diagramKindTimeline => 'Laika josla';
+
+  @override
+  String get diagramHintTimeline => 'Notikumi pēc kārtas';
+
+  @override
+  String get diagramKindClass => 'Klašu diagramma';
+
+  @override
+  String get diagramHintClass => 'Tipi un saites';
+
+  @override
+  String get diagramKindState => 'Stāvokļu diagramma';
+
+  @override
+  String get diagramHintState => 'Stāvokļi un pārejas';
+
+  @override
+  String get diagramKindEr => 'Entītiju attiecības';
+
+  @override
+  String get diagramHintEr => 'Entītijas un saites';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Cilvēki un sistēmas';
+
+  @override
+  String get diagramKindRequirement => 'Prasības';
+
+  @override
+  String get diagramHintRequirement => 'Vajadzības un atbilstība';
+
+  @override
+  String get diagramKindJourney => 'Lietotāja ceļojums';
+
+  @override
+  String get diagramHintJourney => 'Kā noritēja uzdevums';
+
+  @override
+  String get diagramKindGitGraph => 'Git grafs';
+
+  @override
+  String get diagramHintGitGraph => 'Zari un commit';
+
+  @override
+  String get diagramKindKanban => 'Kanban';
+
+  @override
+  String get diagramHintKanban => 'Kartes kolonnās';
+
+  @override
+  String get diagramKindQuadrant => 'Kvadranti';
+
+  @override
+  String get diagramHintQuadrant => 'Punkti uz divām asīm';
+
+  @override
+  String get diagramKindXyChart => 'XY diagramma';
+
+  @override
+  String get diagramHintXyChart => 'Joslas un līnijas';
+
+  @override
+  String get diagramKindSankey => 'Sankey';
+
+  @override
+  String get diagramHintSankey => 'Plūsmas starp mezgliem';
+
+  @override
+  String get diagramKindBlock => 'Bloki';
+
+  @override
+  String get diagramHintBlock => 'Bloki režģī';
+
+  @override
+  String get diagramKindPacket => 'Pakete';
+
+  @override
+  String get diagramHintPacket => 'Lauki pa bitiem';
+
+  @override
+  String get diagramKindRadar => 'Radars';
+
+  @override
+  String get diagramHintRadar => 'Līknes pa asīm';
+
+  @override
+  String get diagramKindTreemap => 'Treemap';
+
+  @override
+  String get diagramHintTreemap => 'Koks kā laukumi';
+
+  @override
+  String get diagramKindArchitecture => 'Arhitektūra';
+
+  @override
+  String get diagramHintArchitecture => 'Pakalpojumi un saites';
 
   @override
   String get commandExpandSelection => 'Izvērst atlasi';

@@ -3570,7 +3570,154 @@ final class MacedonianStrings extends Strings {
   @override
   String get fullScreen => 'Целосен екран';
   @override
-  String get commandInsertDiagram => 'Вметни дијаграм (Mermaid)';
+  String get commandInsertDiagram => 'Вметни дијаграм…';
+
+  @override
+  String get toolbarDiagram => 'Дијаграм';
+
+  @override
+  String diagramAllKinds(int count) => 'Сите видови ($count)';
+
+  @override
+  String get diagramCommonKinds => 'Вообичаени видови';
+
+  @override
+  String diagramOpensBuilder(String kind) => '$kind, отвора помошник';
+
+  @override
+  String diagramInsertsStarter(String kind) => '$kind, вметнува почетен пример';
+
+  @override
+  String get diagramKindFlowchart => 'Дијаграм на тек';
+
+  @override
+  String get diagramHintFlowchart => 'Чекори и одлуки';
+
+  @override
+  String get diagramKindSequence => 'Секвенца';
+
+  @override
+  String get diagramHintSequence => 'Пораки по ред';
+
+  @override
+  String get diagramKindPie => 'Кружен дијаграм';
+
+  @override
+  String get diagramHintPie => 'Делови од целина';
+
+  @override
+  String get diagramKindGantt => 'Гант';
+
+  @override
+  String get diagramHintGantt => 'Задачи по датуми';
+
+  @override
+  String get diagramKindMindMap => 'Ментална мапа';
+
+  @override
+  String get diagramHintMindMap => 'Идеи околу корен';
+
+  @override
+  String get diagramKindTimeline => 'Временска линија';
+
+  @override
+  String get diagramHintTimeline => 'Настани по ред';
+
+  @override
+  String get diagramKindClass => 'Класи';
+
+  @override
+  String get diagramHintClass => 'Типови и односи';
+
+  @override
+  String get diagramKindState => 'Состојби';
+
+  @override
+  String get diagramHintState => 'Состојби и премини';
+
+  @override
+  String get diagramKindEr => 'Ентитет-врска';
+
+  @override
+  String get diagramHintEr => 'Ентитети и врски';
+
+  @override
+  String get diagramKindC4 => 'C4';
+
+  @override
+  String get diagramHintC4 => 'Луѓе и системи';
+
+  @override
+  String get diagramKindRequirement => 'Барања';
+
+  @override
+  String get diagramHintRequirement => 'Потреби и исполнување';
+
+  @override
+  String get diagramKindJourney => 'Кориснички пат';
+
+  @override
+  String get diagramHintJourney => 'Како помина задачата';
+
+  @override
+  String get diagramKindGitGraph => 'Git график';
+
+  @override
+  String get diagramHintGitGraph => 'Гранки и комити';
+
+  @override
+  String get diagramKindKanban => 'Канбан';
+
+  @override
+  String get diagramHintKanban => 'Картички во колони';
+
+  @override
+  String get diagramKindQuadrant => 'Квадрант';
+
+  @override
+  String get diagramHintQuadrant => 'Точки на две оски';
+
+  @override
+  String get diagramKindXyChart => 'XY дијаграм';
+
+  @override
+  String get diagramHintXyChart => 'Столбови и линии';
+
+  @override
+  String get diagramKindSankey => 'Санки';
+
+  @override
+  String get diagramHintSankey => 'Текови меѓу јазли';
+
+  @override
+  String get diagramKindBlock => 'Блокови';
+
+  @override
+  String get diagramHintBlock => 'Блокови на мрежа';
+
+  @override
+  String get diagramKindPacket => 'Пакет';
+
+  @override
+  String get diagramHintPacket => 'Полиња по битови';
+
+  @override
+  String get diagramKindRadar => 'Радар';
+
+  @override
+  String get diagramHintRadar => 'Криви по оски';
+
+  @override
+  String get diagramKindTreemap => 'Дрвовидна мапа';
+
+  @override
+  String get diagramHintTreemap => 'Дрво како површини';
+
+  @override
+  String get diagramKindArchitecture => 'Архитектура';
+
+  @override
+  String get diagramHintArchitecture => 'Услуги и врски';
 
   @override
   String get commandExpandSelection => 'Прошири избор';
