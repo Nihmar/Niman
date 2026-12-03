@@ -10,7 +10,7 @@ import 'package:niman/src/diagrams/builder/slice_value.dart';
 import 'package:niman/src/diagrams/diagram_result.dart';
 import 'package:niman/src/diagrams/diagram_style.dart';
 import 'package:niman/src/editor/diagram_starters.dart';
-import 'package:niman/src/ui/diagram_builder/preview_overlay.dart';
+import 'package:niman/src/ui/diagram_builder/handle_centers.dart';
 import 'package:niman/src/ui/diagram_builder/row_keys.dart';
 
 DiagramReady _drawn(String source) =>

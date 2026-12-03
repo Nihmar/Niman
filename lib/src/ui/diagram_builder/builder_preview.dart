@@ -10,7 +10,10 @@ import 'package:niman/src/diagrams/diagram_result.dart';
 import 'package:niman/src/diagrams/diagram_style.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
 import 'package:niman/src/ui/diagram_builder/draft_summary.dart';
-import 'package:niman/src/ui/diagram_builder/preview_overlay.dart';
+import 'package:niman/src/ui/diagram_builder/handle_centers.dart';
+import 'package:niman/src/ui/diagram_builder/plus_handle.dart';
+import 'package:niman/src/ui/diagram_builder/preview_handles.dart';
+import 'package:niman/src/ui/diagram_builder/selection_outline_painter.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// How long the preview waits after an edit before it draws again.

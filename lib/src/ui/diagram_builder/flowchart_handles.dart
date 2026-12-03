@@ -1,6 +1,6 @@
 import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
-import 'package:niman/src/ui/diagram_builder/preview_overlay.dart';
+import 'package:niman/src/ui/diagram_builder/preview_handles.dart';
 
 /// The **+** handles of a flowchart's selected step (#1415).
 ///
