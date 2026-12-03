@@ -42,7 +42,6 @@ import 'package:niman/src/ui/dock/close_overlay_action.dart';
 import 'package:niman/src/ui/epub_convert_flow.dart';
 import 'package:niman/src/ui/expanded_folders.dart';
 import 'package:niman/src/ui/feature_off.dart';
-import 'package:niman/src/ui/features/features_host.dart';
 import 'package:niman/src/ui/features_link.dart';
 import 'package:niman/src/ui/history/history_flow.dart';
 import 'package:niman/src/ui/html_convert_flow.dart';
@@ -55,6 +54,7 @@ import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/outside_files.dart';
 import 'package:niman/src/ui/pinned_tab_chip.dart';
+import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_commands.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
@@ -589,7 +589,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     linkSource: () => _settings.linkSource,
     todoBlocks: _tasks.exportBlocks,
     wide: () => _wide,
-    shownNote: () => _shown.path,
+    shownNote: () => _shown.isAttachment ? null : _shown.path,
     reveal: _selection.revealFolder,
   );
 
@@ -704,12 +704,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     onHistory: _openHistory,
     onExport: (path, anchor) =>
         _exportFlow.runNoteExport(context, path, anchor: anchor),
-    onExportFolder: (path, anchor) => _exportFlow.runFolderExport(
-      context,
-      path,
-      library: false,
-      anchor: anchor,
-    ),
+    onExportFolder: (path, anchor) =>
+        _exportFlow.runRowFolderExport(context, path, anchor),
     onRecognize: _ocr.recognize,
     onConvertFile: (path) {
       if (widget.controller.root case final root?) {
@@ -764,11 +760,11 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     mounted: () => mounted,
   );
 
-  /// What Settings → Features asks of this shell (#1109): how many
-  /// reminders a switch cancelled, from the todo controller that follows
-  /// the switches.
-  late final FeaturesHost _featuresHost = FeaturesHost(
+  /// What the settings ask of this shell: how many reminders a Features
+  /// switch cancelled (#1109), the exports Settings → Export starts (#1411).
+  late final SettingsHost _settingsHost = SettingsHost(
     featureReconcile: () => _tasks.todo.featureReconcile,
+    exports: _exportFlow.settingsExports,
   );
 
   /// The open notes' kinds as their views report them, and the raw editor
@@ -954,7 +950,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     treeMenus: _treeMenus,
     syncActions: _syncActions,
     windows: _windows,
-    featuresHost: _featuresHost,
+    host: _settingsHost,
     unsaved: widget.unsavedTracker,
     reminders: widget.reminders,
     spellCheck: widget.spellCheck,
@@ -1836,7 +1832,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     ocr: widget.ocr,
     unsaved: widget.unsavedTracker,
     wide: () => _wide,
-    featuresHost: _featuresHost,
+    host: _settingsHost,
   );
 
   /// The command palette (#155).

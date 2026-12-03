@@ -2175,6 +2175,14 @@ final class BelarusianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Экспарт бібліятэкі…';
   @override
+  String get exportNoteTitle => 'Экспарт заўвагі…';
+  @override
+  String get exportNoteOpenOne => 'Адкрыйце заўвагу, каб яе экспартаваць';
+  @override
+  String exportFolderHint(String action) =>
+      'Каб экспартаваць папку, адкрыйце меню на яе радку ў дрэве і абярыце '
+      '«$action».';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

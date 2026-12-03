@@ -2190,6 +2190,14 @@ final class BasqueStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Esportatu liburutegia…';
   @override
+  String get exportNoteTitle => 'Esportatu oharra…';
+  @override
+  String get exportNoteOpenOne => 'Ireki ohar bat esportatzeko';
+  @override
+  String exportFolderHint(String action) =>
+      'Karpeta bat esportatzeko, ireki haren errenkadako menua zuhaitzean eta '
+      'aukeratu “$action”.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

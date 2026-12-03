@@ -2166,6 +2166,14 @@ final class CzechStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Exportovat knihovnu…';
   @override
+  String get exportNoteTitle => 'Exportovat poznámku…';
+  @override
+  String get exportNoteOpenOne =>
+      'Otevřete poznámku, abyste ji mohli exportovat';
+  @override
+  String exportFolderHint(String action) =>
+      'Složku exportujete z nabídky na jejím řádku ve stromu: „$action“.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

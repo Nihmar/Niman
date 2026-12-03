@@ -2173,6 +2173,14 @@ final class IcelandicStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Flytja safnið út…';
   @override
+  String get exportNoteTitle => 'Flytja minnisblað út…';
+  @override
+  String get exportNoteOpenOne => 'Opnaðu minnisblað til að flytja það út';
+  @override
+  String exportFolderHint(String action) =>
+      'Til að flytja möppu út skaltu opna valmyndina á línu hennar í trénu og '
+      'velja „$action“.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

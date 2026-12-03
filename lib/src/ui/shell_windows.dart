@@ -11,11 +11,11 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
-import 'package:niman/src/ui/features/features_host.dart';
 import 'package:niman/src/ui/features/settings_features.dart';
 import 'package:niman/src/ui/features_link.dart';
 import 'package:niman/src/ui/library_window.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_window.dart';
 import 'package:niman/src/ui/switch_library_screen.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
@@ -30,7 +30,7 @@ final class ShellWindows {
     required this.ocr,
     required this.unsaved,
     required this.wide,
-    this.featuresHost = const FeaturesHost(),
+    this.host = const SettingsHost(),
   });
 
   /// The open library's session.
@@ -53,7 +53,7 @@ final class ShellWindows {
   final bool Function() wide;
 
   /// What Settings → Features asks of the shell (#1109).
-  final FeaturesHost featuresHost;
+  final SettingsHost host;
 
   /// The floating window up over the shell, if any: its key does not open
   /// a second, and a library that closes from inside it takes it down.
@@ -82,7 +82,7 @@ final class ShellWindows {
           transcription: transcription,
           ocr: ocr,
           target: target,
-          featuresHost: featuresHost,
+          host: host,
         ),
       );
 
@@ -96,7 +96,7 @@ final class ShellWindows {
     BuildContext context,
     FeaturesIntroduction introduction,
   ) {
-    final host = featuresHost.withIntroduction(introduction);
+    final introduced = host.withIntroduction(introduction);
     if (wide()) {
       return show(
         context,
@@ -107,7 +107,7 @@ final class ShellWindows {
           transcription: transcription,
           ocr: ocr,
           target: featuresTarget,
-          featuresHost: host,
+          host: introduced,
         ),
       );
     }
@@ -115,7 +115,7 @@ final class ShellWindows {
       context,
       MaterialPageRoute<void>(
         builder: (context) =>
-            SettingsFeaturesScreen(controller: controller, host: host),
+            SettingsFeaturesScreen(controller: controller, host: introduced),
       ),
     );
   }

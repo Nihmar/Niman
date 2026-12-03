@@ -2043,6 +2043,13 @@ final class JapaneseStrings extends Strings {
   @override
   String get exportLibraryTitle => 'ライブラリをエクスポート…';
   @override
+  String get exportNoteTitle => 'ノートをエクスポート…';
+  @override
+  String get exportNoteOpenOne => 'ノートを開くとエクスポートできます';
+  @override
+  String exportFolderHint(String action) =>
+      'フォルダーをエクスポートするには、ツリーでその行のメニューを開いて「$action」を選びます。';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

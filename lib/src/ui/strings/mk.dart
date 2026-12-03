@@ -2193,6 +2193,14 @@ final class MacedonianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Извези библиотека…';
   @override
+  String get exportNoteTitle => 'Извези белешка…';
+  @override
+  String get exportNoteOpenOne => 'Отворете белешка за да ја извезете';
+  @override
+  String exportFolderHint(String action) =>
+      'За да извезете папка, отворете го менито на нејзиниот ред во дрвото и '
+      'изберете „$action“.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

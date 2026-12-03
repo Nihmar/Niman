@@ -190,6 +190,16 @@ void main() {
     await settle(tester);
   }
 
+  /// Opens Settings → Export from the shell's Settings tab (#1411).
+  Future<void> openExportArea(WidgetTester tester) async {
+    await tester.tap(find.byKey(const Key('rail-settings')));
+    await settle(tester);
+    final area = find.byKey(const Key('settings-area-export'));
+    await tester.ensureVisible(area);
+    await tester.tap(area);
+    await settle(tester);
+  }
+
   group('written to disk', () {
     late Directory root;
 
@@ -403,6 +413,38 @@ void main() {
         'Docs.zip',
       ]);
       expect(names(''), ['Docs']);
+    });
+
+    testWidgets('Settings → Export writes the library zip (#1411)', (
+      tester,
+    ) async {
+      await pumpLibrary(tester);
+      await seedDocs(tester);
+      final outside = Directory.systemTemp.createTempSync('niman-outside-');
+      addTearDown(() => outside.deleteSync(recursive: true));
+      pickedFolder = outside.path;
+
+      await openExportArea(tester);
+      await tester.tap(find.byKey(const Key('export-library-setting')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('export-tree-markdown')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('export-destination-start')));
+      await tester.pump();
+      await untilBanner(tester);
+
+      final zips = [
+        for (final e in outside.listSync())
+          if (p.extension(e.path) == '.zip') e,
+      ];
+      expect(zips, hasLength(1));
+      final entries = [
+        for (final file in ZipDecoder().decodeBytes(
+          File(zips.single.path).readAsBytesSync(),
+        ))
+          file.name,
+      ];
+      expect(entries.where((name) => name.endsWith('a.md')), hasLength(1));
     });
 
     testWidgets('Cancel on a folder export writes nothing', (tester) async {
@@ -897,6 +939,68 @@ void main() {
     await tester.tap(find.byKey(const Key('export-destination-start')));
     await settle(tester);
     expect(pickedTitle, AppStrings.exportTitle);
+  });
+
+  testWidgets('Settings → Export exports the library (#1411)', (tester) async {
+    pickedFolder = null;
+    await pumpShell(tester);
+    await openExportArea(tester);
+    await tester.tap(find.byKey(const Key('export-library-setting')));
+    await settle(tester);
+
+    // The same chooser the palette's command opens, titled for the library.
+    expect(find.byKey(const Key('export-tree-dialog')), findsOne);
+    expect(find.text(AppStrings.exportLibraryTitle), findsWidgets);
+    await tester.tap(find.byKey(const Key('export-tree-markdown')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('export-destination-start')));
+    await settle(tester);
+    expect(pickedTitle, AppStrings.exportTitle);
+  });
+
+  testWidgets('Settings → Export exports the note on screen (#1411)', (
+    tester,
+  ) async {
+    place = '/out/note.md';
+    await pumpShell(tester);
+    await openExportArea(tester);
+    final row = find.byKey(const Key('export-note-setting'));
+    expect(
+      find.descendant(of: row, matching: find.text('note')),
+      findsOneWidget,
+    );
+    await tester.tap(row);
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('export-format-markdown')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('export-destination-start')));
+    await settle(tester);
+
+    expect(saved?.name, 'note.md');
+    expect(utf8.decode(saved!.bytes), '# Note\n');
+  });
+
+  testWidgets('Settings → Export has no note to export on a picture', (
+    tester,
+  ) async {
+    await pumpShell(tester);
+    await controller.seedFile('photo.png');
+    await settle(tester);
+    await tester.tap(noteRow('photo.png'));
+    await settle(tester);
+    await openExportArea(tester);
+    final row = find.byKey(const Key('export-note-setting'));
+    // As the palette's Export: a picture shown is not a note to export.
+    expect(
+      find.descendant(
+        of: row,
+        matching: find.text(AppStrings.exportNoteOpenOne),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(row);
+    await settle(tester);
+    expect(find.byKey(const Key('export-dialog')), findsNothing);
   });
 }
 

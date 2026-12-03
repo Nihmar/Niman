@@ -2249,6 +2249,14 @@ final class GreekStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Εξαγωγή βιβλιοθήκης…';
   @override
+  String get exportNoteTitle => 'Εξαγωγή σημείωσης…';
+  @override
+  String get exportNoteOpenOne => 'Ανοίξτε μια σημείωση για να την εξαγάγετε';
+  @override
+  String exportFolderHint(String action) =>
+      'Για να εξαγάγετε έναν φάκελο, ανοίξτε το μενού στη γραμμή του στο '
+      'δέντρο και επιλέξτε «$action».';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

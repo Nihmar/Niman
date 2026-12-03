@@ -1997,6 +1997,13 @@ final class ChineseStrings extends Strings {
   @override
   String get exportLibraryTitle => '导出库…';
   @override
+  String get exportNoteTitle => '导出笔记…';
+  @override
+  String get exportNoteOpenOne => '打开笔记后即可导出';
+  @override
+  String exportFolderHint(String action) =>
+      '要导出文件夹，请在文件树中打开其所在行的菜单，然后选择“$action”。';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

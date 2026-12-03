@@ -2144,6 +2144,14 @@ final class HindiStrings extends Strings {
   @override
   String get exportLibraryTitle => 'लाइब्रेरी निर्यात करें…';
   @override
+  String get exportNoteTitle => 'नोट निर्यात करें…';
+  @override
+  String get exportNoteOpenOne => 'नोट निर्यात करने के लिए उसे खोलें';
+  @override
+  String exportFolderHint(String action) =>
+      'फ़ोल्डर निर्यात करने के लिए, ट्री में उसकी पंक्ति का मेनू खोलें और '
+      '“$action” चुनें।';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

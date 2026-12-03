@@ -2214,6 +2214,14 @@ final class CatalanStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Exporta la biblioteca…';
   @override
+  String get exportNoteTitle => 'Exporta la nota…';
+  @override
+  String get exportNoteOpenOne => 'Obre una nota per exportar-la';
+  @override
+  String exportFolderHint(String action) =>
+      'Per exportar una carpeta, obre el menú de la seva fila a l’arbre i '
+      'tria «$action».';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

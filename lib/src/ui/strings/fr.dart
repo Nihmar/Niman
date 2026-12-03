@@ -2235,6 +2235,14 @@ final class FrenchStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Exporter la bibliothèque…';
   @override
+  String get exportNoteTitle => 'Exporter la note…';
+  @override
+  String get exportNoteOpenOne => 'Ouvrez une note pour l’exporter';
+  @override
+  String exportFolderHint(String action) =>
+      'Pour exporter un dossier, ouvrez le menu de sa ligne dans '
+      'l’arborescence et choisissez « $action ».';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

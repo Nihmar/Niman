@@ -2176,6 +2176,14 @@ final class UkrainianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Експортувати бібліотеку…';
   @override
+  String get exportNoteTitle => 'Експортувати нотатку…';
+  @override
+  String get exportNoteOpenOne => 'Відкрийте нотатку, щоб її експортувати';
+  @override
+  String exportFolderHint(String action) =>
+      'Щоб експортувати теку, відкрийте меню на її рядку в дереві й виберіть '
+      '«$action».';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

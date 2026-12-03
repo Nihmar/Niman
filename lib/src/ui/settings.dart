@@ -6,11 +6,11 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
-import 'package:niman/src/ui/features/features_host.dart';
 import 'package:niman/src/ui/keyboard_presence.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_area_rows.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_maintenance.dart';
 import 'package:niman/src/ui/settings_navigation.dart';
 import 'package:niman/src/ui/settings_rows.dart';
@@ -38,7 +38,7 @@ final class SettingsBody extends StatefulWidget {
     this.navigation,
     this.libraryRows = true,
     this.target,
-    this.featuresHost = const FeaturesHost(),
+    this.host = const SettingsHost(),
     super.key,
   });
 
@@ -78,7 +78,7 @@ final class SettingsBody extends StatefulWidget {
   final SettingsTarget? target;
 
   /// What the Features area asks of the shell (#1109).
-  final FeaturesHost featuresHost;
+  final SettingsHost host;
 
   @override
   State<SettingsBody> createState() => _SettingsBodyState();
@@ -181,6 +181,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
         openArea: _openArea,
         keyboardAttached: _keyboard.attached,
         libraryRows: widget.libraryRows,
+        exports: widget.host.exports,
       ),
       query,
     );
@@ -227,7 +228,7 @@ final class _SettingsBodyState extends State<SettingsBody> {
     ocr: widget.ocr,
     keyboardAttached: _keyboard.attached,
     version: _version,
-    featuresHost: widget.featuresHost,
+    host: widget.host,
     openArea: _openArea,
   );
 

@@ -28,6 +28,8 @@ abstract final class SettingsKeys {
   static const epubLook = Key('epub-look-setting');
   // Export (#1285).
   static const pdfPaper = Key('pdf-paper-setting');
+  static const exportNote = Key('export-note-setting');
+  static const exportLibrary = Key('export-library-setting');
 
   // Themes (issue #269).
   static const brightness = Key('theme-brightness-setting');

@@ -2194,6 +2194,14 @@ final class AlbanianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Eksporto bibliotekën…';
   @override
+  String get exportNoteTitle => 'Eksporto shënimin…';
+  @override
+  String get exportNoteOpenOne => 'Hap një shënim për ta eksportuar';
+  @override
+  String exportFolderHint(String action) =>
+      'Për të eksportuar një dosje, hap menunë në rreshtin e saj në pemë dhe '
+      'zgjidh “$action”.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

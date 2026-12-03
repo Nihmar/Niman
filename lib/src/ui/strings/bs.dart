@@ -2178,6 +2178,14 @@ final class BosnianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Izvezi biblioteku…';
   @override
+  String get exportNoteTitle => 'Izvezi bilješku…';
+  @override
+  String get exportNoteOpenOne => 'Otvorite bilješku da biste je izvezli';
+  @override
+  String exportFolderHint(String action) =>
+      'Da izvezete fasciklu, otvorite meni na njenom redu u stablu i '
+      'odaberite „$action“.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

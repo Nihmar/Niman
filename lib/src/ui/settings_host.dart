@@ -1,15 +1,19 @@
 import 'package:niman/src/core/settings/features_introduction.dart';
 import 'package:niman/src/todo/reminder_cancellation.dart';
+import 'package:niman/src/ui/settings_exports.dart';
 
-/// What the Features screen asks of the shell around it (#1109), given down
-/// through the settings the way the transcription models and the spell
-/// checker are.
-final class FeaturesHost {
-  /// A host with the [featureReconcile] of the shell's todo controller, and
-  /// the [introduction] the screen opens with.
+/// What the settings ask of the shell around them, given down through the
+/// settings the way the transcription models and the spell checker are:
+/// the Features screen's reconcile and introduction (#1109), the exports
+/// the Export area starts (#1411).
+final class SettingsHost {
+  /// A host with the [featureReconcile] of the shell's todo controller, the
+  /// [introduction] the Features screen opens with, and the [exports] the
+  /// Export area starts.
   const new({
     this.featureReconcile,
     this.introduction = FeaturesIntroduction.none,
+    this.exports,
   });
 
   /// The answer to *how many reminders did that cancel*, once the
@@ -24,10 +28,16 @@ final class FeaturesHost {
   /// that it was seen.
   final FeaturesIntroduction introduction;
 
+  /// The exports the Export area starts: the note on screen and the
+  /// library. Null where no shell is wired (a test of the settings alone):
+  /// the area then holds the paper alone.
+  final SettingsExports? exports;
+
   /// This host with [introduction] set.
-  FeaturesHost withIntroduction(FeaturesIntroduction introduction) =>
-      FeaturesHost(
+  SettingsHost withIntroduction(FeaturesIntroduction introduction) =>
+      SettingsHost(
         featureReconcile: featureReconcile,
         introduction: introduction,
+        exports: exports,
       );
 }

@@ -2198,6 +2198,14 @@ final class RomanianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Exportă biblioteca…';
   @override
+  String get exportNoteTitle => 'Exportă nota…';
+  @override
+  String get exportNoteOpenOne => 'Deschide o notă ca s-o exporți';
+  @override
+  String exportFolderHint(String action) =>
+      'Pentru a exporta un folder, deschide meniul rândului său din arbore și '
+      'alege „$action”.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

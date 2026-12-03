@@ -2167,6 +2167,14 @@ final class LatvianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Eksportēt bibliotēku…';
   @override
+  String get exportNoteTitle => 'Eksportēt piezīmi…';
+  @override
+  String get exportNoteOpenOne => 'Atveriet piezīmi, lai to eksportētu';
+  @override
+  String exportFolderHint(String action) =>
+      'Lai eksportētu mapi, kokā atveriet tās rindas izvēlni un izvēlieties '
+      '„$action“.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

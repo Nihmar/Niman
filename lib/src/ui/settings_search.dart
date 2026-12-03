@@ -5,6 +5,7 @@ import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
 import 'package:niman/src/ui/settings_areas.dart';
+import 'package:niman/src/ui/settings_exports.dart';
 import 'package:niman/src/ui/settings_search_appearance.dart';
 import 'package:niman/src/ui/settings_search_diagnostics.dart';
 import 'package:niman/src/ui/settings_search_dictionaries.dart';
@@ -35,6 +36,7 @@ List<SettingsSearchEntry> settingsSearchEntries({
   bool keyboardAttached = true,
   bool libraryRows = true,
   OcrInstallation? ocr,
+  SettingsExports? exports,
 }) {
   void push(Widget screen) =>
       Navigator.of(context)
@@ -51,7 +53,7 @@ List<SettingsSearchEntry> settingsSearchEntries({
     ...appearanceSearchEntries(scope),
     ...editorSearchEntries(scope),
     ...librarySearchEntries(scope),
-    ...exportSearchEntries(scope),
+    ...exportSearchEntries(scope, exports: exports),
     ...diagnosticsSearchEntries(scope),
     ...serviceSearchEntries(scope, ocr: ocr, transcription: transcription),
     ...dictionarySearchEntries(scope),

@@ -32,6 +32,7 @@ import 'package:niman/src/ui/export_destination.dart';
 import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/note_export_builder.dart';
+import 'package:niman/src/ui/settings_exports.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree.dart';
 import 'package:path/path.dart' as p;
@@ -95,7 +96,8 @@ final class ShellExportFlow {
   /// Whether the window is wide: a dialog asks there, a sheet on a phone.
   final bool Function() wide;
 
-  /// The note on screen, or null.
+  /// The text note on screen, or null: a picture, a PDF or a book shown
+  /// instead has nothing to export.
   final String? Function() shownNote;
 
   /// Shows a folder of the library in the tree, by library-relative path.
@@ -222,13 +224,31 @@ final class ShellExportFlow {
     await runNoteExport(context, path);
   }
 
+  /// Exports the folder of a tree row, from its menu, with the chooser
+  /// anchored at [anchor].
+  Future<void> runRowFolderExport(
+    BuildContext context,
+    String dir,
+    Rect? anchor,
+  ) => runFolderExport(context, dir, library: false, anchor: anchor);
+
+  /// The exports Settings → Export starts (#1411): the note showing and
+  /// the library.
+  SettingsExports get settingsExports => SettingsExports(
+    shownNote: shownNote,
+    exportNote: runShownNoteExport,
+    exportLibrary: (context) => runFolderExport(context, '', library: true),
+  );
+
   /// Asks which format to export in: the wide window's dialog, the phone's
   /// sheet — a pointer's menu, from [anchor], in a narrow window.
   Future<ExportFormat?> _chooseExportFormat(
     BuildContext context, {
     Rect? anchor,
   }) {
-    final formats = <Widget>[
+    // The rows close the route they sit in: the caller's own navigator may
+    // be a nested one (the settings window's), not the dialog's.
+    List<Widget> formats(BuildContext context) => [
       for (final format in ExportFormat.values)
         ListTile(
           key: Key('export-format-${format.name}'),
@@ -242,7 +262,10 @@ final class ShellExportFlow {
         builder: (context) => AlertDialog(
           key: const Key('export-dialog'),
           title: Text(AppStrings.exportTitle),
-          content: Column(mainAxisSize: MainAxisSize.min, children: formats),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: formats(context),
+          ),
         ),
       );
     }
@@ -251,7 +274,7 @@ final class ShellExportFlow {
       title: AppStrings.exportTitle,
       sheetKey: const Key('export-sheet'),
       anchor: anchor,
-      items: (context) => formats,
+      items: formats,
     );
   }
 
@@ -422,7 +445,8 @@ final class ShellExportFlow {
     final title = library
         ? AppStrings.exportLibraryTitle
         : AppStrings.exportFolderTitle;
-    final formats = <Widget>[
+    // The rows close the route they sit in, as the note's chooser does.
+    List<Widget> formats(BuildContext context) => [
       for (final format in ExportTreeFormat.values)
         if (format != ExportTreeFormat.pdf || pdfAvailable)
           ListTile(
@@ -437,7 +461,10 @@ final class ShellExportFlow {
         builder: (context) => AlertDialog(
           key: const Key('export-tree-dialog'),
           title: Text(title),
-          content: Column(mainAxisSize: MainAxisSize.min, children: formats),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: formats(context),
+          ),
         ),
       );
     }
@@ -446,7 +473,7 @@ final class ShellExportFlow {
       title: title,
       sheetKey: const Key('export-tree-sheet'),
       anchor: anchor,
-      items: (context) => formats,
+      items: formats,
     );
   }
 

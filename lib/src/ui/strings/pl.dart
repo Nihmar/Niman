@@ -2200,6 +2200,14 @@ final class PolishStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Eksportuj bibliotekę…';
   @override
+  String get exportNoteTitle => 'Eksportuj notatkę…';
+  @override
+  String get exportNoteOpenOne => 'Otwórz notatkę, aby ją wyeksportować';
+  @override
+  String exportFolderHint(String action) =>
+      'Aby wyeksportować folder, otwórz menu jego wiersza w drzewie i wybierz '
+      '„$action”.';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

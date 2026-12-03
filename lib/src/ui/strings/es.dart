@@ -2210,6 +2210,14 @@ final class SpanishStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Exportar biblioteca…';
   @override
+  String get exportNoteTitle => 'Exportar nota…';
+  @override
+  String get exportNoteOpenOne => 'Abre una nota para exportarla';
+  @override
+  String exportFolderHint(String action) =>
+      'Para exportar una carpeta, abre el menú de su fila en el árbol y elige '
+      '«$action».';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override

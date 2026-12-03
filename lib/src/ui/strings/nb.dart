@@ -2163,6 +2163,14 @@ final class NorwegianStrings extends Strings {
   @override
   String get exportLibraryTitle => 'Eksporter bibliotek…';
   @override
+  String get exportNoteTitle => 'Eksporter notat…';
+  @override
+  String get exportNoteOpenOne => 'Åpne et notat for å eksportere det';
+  @override
+  String exportFolderHint(String action) =>
+      'For å eksportere en mappe åpner du menyen på raden i treet og velger '
+      '«$action».';
+  @override
   String get exportFormatPdf => 'PDF';
 
   @override
