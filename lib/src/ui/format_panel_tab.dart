@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show VoidCallback;
 import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -73,6 +74,20 @@ enum FormatPanelTab {
 
   /// Every control of the tab, the strip first.
   Iterable<ToolbarItem> get controls => [...strip, ...items];
+
+  /// The tiles the note can run: those with an action in [actions]. The one
+  /// place a command the note cannot run — Image, in a file open on its own —
+  /// is left out of the panel and the popover.
+  List<ToolbarItem> itemsIn(Map<ToolbarItem, VoidCallback> actions) => [
+    for (final item in items)
+      if (actions.containsKey(item)) item,
+  ];
+
+  /// The strip's controls the note can run, as [itemsIn].
+  List<ToolbarItem> stripIn(Map<ToolbarItem, VoidCallback> actions) => [
+    for (final item in strip)
+      if (actions.containsKey(item)) item,
+  ];
 
   /// The tab's name: the context menu's own.
   String get label => switch (this) {

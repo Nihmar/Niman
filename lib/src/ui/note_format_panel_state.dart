@@ -48,6 +48,11 @@ final class NoteFormatPanelState extends ChangeNotifier {
   /// An inset that moves by less than this has not moved.
   static const double _epsilon = 0.5;
 
+  /// Whether a panel widget is on screen to draw this state: a phone's, a
+  /// tablet's. A desktop has none — its panel is the popover — and the panel's
+  /// key does nothing here.
+  bool hosted = false;
+
   /// Whether the panel is open: wanted by the user, not yet dismissed.
   bool get isOpen => _open;
   bool _open = false;

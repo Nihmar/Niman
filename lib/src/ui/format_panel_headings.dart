@@ -13,6 +13,7 @@ final class FormatPanelHeadings extends StatelessWidget {
     required this.items,
     required this.actions,
     required this.active,
+    this.dense = false,
     super.key,
   });
 
@@ -25,15 +26,21 @@ final class FormatPanelHeadings extends StatelessWidget {
   /// The formats on at the caret.
   final Set<ToolbarItem> active;
 
+  /// Whether the strip is the popover's: 32 px tall, for a pointer.
+  final bool dense;
+
   /// The strip's height: a thumb's target.
   static const double height = 52;
+
+  /// The strip's height in the desktop's popover.
+  static const double denseHeight = 32;
 
   static const double _gap = 4;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: height,
+      height: dense ? denseHeight : height,
       child: Row(
         children: [
           for (final (index, item) in items.indexed) ...[
@@ -64,7 +71,7 @@ final class FormatPanelHeadings extends StatelessWidget {
       child: Material(
         color: on ? scheme.primaryContainer : scheme.surface,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(dense ? 9 : 12),
           side: BorderSide(
             color: on ? scheme.primaryContainer : scheme.outlineVariant,
           ),

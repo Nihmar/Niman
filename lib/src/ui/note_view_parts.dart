@@ -28,6 +28,7 @@ import 'package:niman/src/markdown/surface_controller.dart';
 import 'package:niman/src/preview/math_cache.dart';
 import 'package:niman/src/templates/check_state.dart';
 import 'package:niman/src/ui/dead_link_watcher.dart';
+import 'package:niman/src/ui/format_popover_state.dart';
 import 'package:niman/src/ui/link_preview/note_link_preview.dart';
 import 'package:niman/src/ui/note_clipboard.dart';
 import 'package:niman/src/ui/note_dead_links.dart';
@@ -333,7 +334,7 @@ final class NoteViewParts {
       final move? => () => move(handle()),
       null => null,
     },
-    libraryRoot: () => view.services.libraryRoot,
+    libraryRoot: () => view.services.imageRoot,
     pickImage: () =>
         view.services.pickImagePath?.call() ?? NoteEditCommands.pickImageFile(),
     importImage: (root, source) =>
@@ -769,6 +770,10 @@ final class NoteViewParts {
     hideKeyboard: () => sourceViewKey.currentState?.hideKeyboard(),
     showKeyboard: () => sourceViewKey.currentState?.requestKeyboard(),
   );
+
+  /// The desktop's format panel, a popover under the toolbar's button
+  /// (#1413).
+  final FormatPopoverState formatPopover = FormatPopoverState();
 
   /// The editor's log.
   static const AppLogger log = AppLogger(name: 'editor');

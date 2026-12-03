@@ -587,6 +587,7 @@ final class _NoteViewState extends State<NoteView>
     _parts.activeFormats.dispose();
     _parts.formatKeys.detach();
     _parts.formatPanel.dispose();
+    _parts.formatPopover.dispose();
     _parts.focus.dispose();
     _parts.previewScroll.removeListener(_parts.frontmatter.scrolled);
     _parts.sourceScroll.removeListener(_parts.frontmatter.scrolled);
@@ -870,6 +871,7 @@ final class _NoteViewState extends State<NoteView>
     layout: widget.options.toolbarLayout,
     refocus: _parts.refocus,
     panel: dense ? null : _parts.formatPanel,
+    popover: dense ? _parts.formatPopover : null,
     dense: dense,
   );
 }

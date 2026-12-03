@@ -46,6 +46,7 @@ const Map<AppCommand, FoldCommand> foldCommandOf = {
 final Set<AppCommand> noteKeyedCommands = {
   ...lineCommandOf.keys,
   ...foldCommandOf.keys,
+  AppCommand.formatPanel,
   AppCommand.goToHeading,
   AppCommand.goToLine,
   AppCommand.nextHeading,

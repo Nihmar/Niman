@@ -17,6 +17,7 @@ final class FormatPanelGrid extends StatelessWidget {
     required this.actions,
     required this.menus,
     required this.active,
+    this.dense = false,
     super.key,
   });
 
@@ -31,6 +32,10 @@ final class FormatPanelGrid extends StatelessWidget {
 
   /// The formats on at the caret.
   final Set<ToolbarItem> active;
+
+  /// Whether the grid is the desktop's popover: two columns of 32 px items,
+  /// the heading strip as short, and no scrolling.
+  final bool dense;
 
   /// The controls that are not on or off: they run, and leave nothing lit.
   static const Set<ToolbarItem> _plain = {
@@ -50,13 +55,24 @@ final class FormatPanelGrid extends StatelessWidget {
   static const double _gap = 8;
   static const double _maxWidth = 560;
   static const double _tallest = 96;
+  static const double _denseGap = 4;
+  static const double _denseItem = 32;
+  static const int _denseColumns = 2;
+
+  /// What the note can run of the tab's tiles and strip.
+  List<ToolbarItem> get _items => tab.itemsIn(actions);
+  List<ToolbarItem> get _strip => tab.stripIn(actions);
+
+  int get _columns => dense ? _denseColumns : tab.columns;
+  double get _spacing => dense ? _denseGap : _gap;
 
   @override
   Widget build(BuildContext context) {
+    if (dense) return _popover();
     return LayoutBuilder(
       builder: (context, constraints) {
-        final rows = (tab.items.length / tab.columns).ceil();
-        final stripped = tab.strip.isNotEmpty;
+        final rows = (_items.length / tab.columns).ceil();
+        final stripped = _strip.isNotEmpty;
         // What the rows share: the panel's height less its padding, the
         // strip and the gaps. Never less than a thumb's target, and past
         // that the page scrolls.
@@ -79,7 +95,7 @@ final class FormatPanelGrid extends StatelessWidget {
                 children: [
                   if (stripped) ...[
                     FormatPanelHeadings(
-                      items: tab.strip,
+                      items: _strip,
                       actions: actions,
                       active: active,
                     ),
@@ -98,18 +114,41 @@ final class FormatPanelGrid extends StatelessWidget {
     );
   }
 
+  /// The popover's page: the strip, then the items two to a row.
+  Widget _popover() {
+    final rows = (_items.length / _columns).ceil();
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (_strip.isNotEmpty) ...[
+          FormatPanelHeadings(
+            items: _strip,
+            actions: actions,
+            active: active,
+            dense: true,
+          ),
+          const SizedBox(height: _gap),
+        ],
+        for (var row = 0; row < rows; row++) ...[
+          if (row > 0) const SizedBox(height: _denseGap),
+          _row(row, _denseItem),
+        ],
+      ],
+    );
+  }
+
   /// The tiles of one row, as tall as the tallest of them.
   Widget _row(int row, double height) {
-    final columns = tab.columns;
+    final columns = _columns;
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (var column = 0; column < columns; column++) ...[
-            if (column > 0) const SizedBox(width: _gap),
+            if (column > 0) SizedBox(width: _spacing),
             Expanded(
-              child: row * columns + column < tab.items.length
-                  ? _tile(tab.items[row * columns + column], height)
+              child: row * columns + column < _items.length
+                  ? _tile(_items[row * columns + column], height)
                   : const SizedBox.shrink(),
             ),
           ],
@@ -126,6 +165,7 @@ final class FormatPanelGrid extends StatelessWidget {
       active: active.contains(item),
       toggle: !_plain.contains(item),
       minHeight: height,
+      dense: dense,
       onPressed: (tile) => _press(item, tile),
     );
   }

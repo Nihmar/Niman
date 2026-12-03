@@ -17,8 +17,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/editor/editor_only.dart';
-import 'package:niman/src/editor/toolbar_item.dart';
-import 'package:niman/src/editor/toolbar_layout.dart';
 import 'package:niman/src/spellcheck/spell_check_provider.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/device_shape.dart';
@@ -32,12 +30,6 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/title_bar.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/window_controller.dart';
-
-/// The toolbar without its image button.
-const ToolbarLayout _outsideToolbar = ToolbarLayout(
-  order: ToolbarItem.values,
-  hidden: {...ToolbarItem.startHidden, ToolbarItem.image},
-);
 
 /// The outside files, a tab each.
 final class OutsideFileScreen extends ConsumerStatefulWidget {
@@ -135,10 +127,17 @@ final class _OutsideFileScreenState extends ConsumerState<OutsideFileScreen> {
   /// The editor hears Ctrl+F only with the caret in it; a file open on its
   /// own takes no focus into the editor by itself, so the screen binds the
   /// key over the file showing.
-  void _openFind({bool replace = false}) {
+  void _openFind({bool replace = false}) =>
+      _activeNote()?.openFind(replace: replace);
+
+  /// Opens or closes the format panel of the file showing (#1413), for the
+  /// same reason.
+  void _toggleFormatPanel() => _activeNote()?.toggleFormatPanel();
+
+  NoteViewHandle? _activeNote() {
     final path = widget.files.active?.filePath;
     final Object? state = path == null ? null : _views[path]?.key.currentState;
-    if (state is NoteViewHandle) state.openFind(replace: replace);
+    return state is NoteViewHandle ? state : null;
   }
 
   void _closeActive() {
@@ -158,6 +157,7 @@ final class _OutsideFileScreenState extends ConsumerState<OutsideFileScreen> {
         AppCommand.nextTab: () => widget.files.cycle(1),
         AppCommand.previousTab: () => widget.files.cycle(-1),
         AppCommand.openFile: () => unawaited(_openAnother()),
+        AppCommand.formatPanel: _toggleFormatPanel,
       }),
       // The editor's own keys, bound here too: with the focus outside the
       // editor the note's own handler never hears them. The chords are the
@@ -220,7 +220,6 @@ final class _OutsideFileScreenState extends ConsumerState<OutsideFileScreen> {
       options: const NoteEditorOptions(
         showLineNumbers: true,
         autofocusEditor: false,
-        toolbarLayout: _outsideToolbar,
         // A file outside a library links the way the rest of the world
         // does.
         linkType: LinkType.markdown,
@@ -229,6 +228,8 @@ final class _OutsideFileScreenState extends ConsumerState<OutsideFileScreen> {
       services: NoteServices(
         // Its images sit beside it, not under a library root.
         libraryRoot: document.folder,
+        // There is no library to copy a picked image into.
+        importsImages: false,
         // No reader and no writer of its own: the file is read and written
         // as a library note is — by its bytes, with its framing and its
         // stamp (#1334).

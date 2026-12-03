@@ -77,6 +77,9 @@ final class _Note implements NoteViewHandle {
   void runFoldCommand(FoldCommand command) {}
 
   @override
+  void toggleFormatPanel() {}
+
+  @override
   void expandSelection() {}
 
   @override

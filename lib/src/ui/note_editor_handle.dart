@@ -44,6 +44,16 @@ mixin NoteEditorHandle implements NoteViewHandle {
   }
 
   @override
+  void toggleFormatPanel() {
+    final parts = editorParts;
+    if (parts.formatPopover.hosted) {
+      parts.formatPopover.toggle();
+    } else if (parts.formatPanel.hosted) {
+      parts.formatPanel.toggle();
+    }
+  }
+
+  @override
   List<OutlineEntry> get headings => _navigation.headings;
 
   @override

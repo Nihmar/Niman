@@ -16,7 +16,9 @@ import 'package:niman/src/editor/toolbar_layout.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/format_panel_button.dart';
+import 'package:niman/src/ui/format_panel_popover.dart';
 import 'package:niman/src/ui/format_panel_tabs.dart';
+import 'package:niman/src/ui/format_popover_state.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/note_format_panel_state.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -391,6 +393,7 @@ final class NoteToolbarBar extends StatelessWidget {
     this.menus = const {},
     this.history,
     this.panel,
+    this.popover,
     this.dense = false,
     super.key,
   });
@@ -400,6 +403,10 @@ final class NoteToolbarBar extends StatelessWidget {
   /// buttons way to the panel's tabs. Null on the desktop's dense bar, which
   /// has no soft keyboard to take the place of.
   final NoteFormatPanelState? panel;
+
+  /// The desktop's panel (#1413): a popover under the button that ends the
+  /// dense bar. Null on the phone's row.
+  final FormatPopoverState? popover;
 
   /// Undo and redo, the bar's first two buttons (#1336): what each does, or
   /// null when there is nothing to undo or redo — the button is greyed and
@@ -424,14 +431,22 @@ final class NoteToolbarBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final panel = this.panel;
+    final popover = this.popover;
     return TourTarget(
       id: TourTargets.toolbar,
       child: EditorToolbar(
         dense: dense,
-        after: panel == null || !panel.isOpen
+        fill: panel == null || !panel.isOpen
             ? null
             : FormatPanelTabs(current: panel.tab, onSelected: panel.select),
-        pinned: panel == null
+        pinned: popover != null
+            ? FormatPanelPopover(
+                state: popover,
+                actions: actions,
+                menus: menus,
+                active: active,
+              )
+            : panel == null
             ? null
             : FormatPanelButton(open: panel.isOpen, onPressed: panel.toggle),
         buttons: _buttons(),
@@ -465,18 +480,20 @@ final class NoteToolbarBar extends StatelessWidget {
       // The panel has them all: the row gives way to its tabs.
       if (panel?.isOpen != true)
         for (final item in layout.visible)
-          EditorToolbarButton(
-            key: item.widgetKey,
-            icon: item.icon,
-            tooltip: tooltipWithKeys(
-              item.label,
-              AppKeyMap.current.value.editorBindingOf(item),
+          // A command the note cannot run is not a button.
+          if (actions[item] case final action?)
+            EditorToolbarButton(
+              key: item.widgetKey,
+              icon: item.icon,
+              tooltip: tooltipWithKeys(
+                item.label,
+                AppKeyMap.current.value.editorBindingOf(item),
+              ),
+              active: active.contains(item),
+              group: item.group,
+              onPressed: action,
+              onPressedAt: menus[item],
             ),
-            active: active.contains(item),
-            group: item.group,
-            onPressed: actions[item]!,
-            onPressedAt: menus[item],
-          ),
     ];
   }
 }

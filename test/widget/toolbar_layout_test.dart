@@ -26,6 +26,7 @@ Future<void> _pumpEditor(
   ToolbarLayout layout, {
   bool toolbarTop = false,
   bool showPreview = false,
+  bool library = true,
 }) async {
   await tester.pumpWidget(
     _app(
@@ -41,6 +42,7 @@ Future<void> _pumpEditor(
         toolbarTop: toolbarTop,
         showPreview: showPreview,
         services: NoteServices(
+          libraryRoot: library ? '/notes' : null,
           readNote: (_) async => _doc,
           writeNote: (path, content) async {},
         ),
@@ -72,6 +74,14 @@ void main() {
         if (item.shownByDefault) item.widgetKey,
     ]);
     expect(find.byKey(ToolbarItem.heading1.widgetKey), findsNothing);
+  });
+
+  testWidgets('without a library to copy into there is no image button', (
+    tester,
+  ) async {
+    await _pumpEditor(tester, ToolbarLayout.defaults, library: false);
+    expect(find.byKey(ToolbarItem.bold.widgetKey), findsOne);
+    expect(find.byKey(ToolbarItem.image.widgetKey), findsNothing);
   });
 
   testWidgets('default: the toolbar sits below the editor (phone)', (

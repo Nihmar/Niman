@@ -352,4 +352,61 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('open')), findsOne);
   });
+
+  testWidgets('the format panel is there: its button and its key open the '
+      'popover with the focus anywhere (#1413)', (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pump(tester, text('draft.md', 'alpha beta'));
+    final popover = find.byKey(const Key('format-popover'));
+    final button = find.byKey(const Key('format-panel-button'));
+    expect(button, findsOne);
+
+    await tester.tap(button);
+    await tester.pump();
+    expect(popover, findsOne);
+    await tester.tap(button);
+    await tester.pump();
+    expect(popover, findsNothing);
+
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.period);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await tester.pump();
+    expect(popover, findsOne);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+  testWidgets('the Insert tab of the phone panel has no Image tile, there is '
+      'no library to copy it into (#1413)', (tester) async {
+    await pump(tester, text('draft.md', 'alpha beta'));
+    surface(tester).focusNode.requestFocus();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('format-panel-button')));
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('format-panel-tab-insert')));
+    await tester.pump();
+
+    expect(find.byKey(const Key('format-panel-link')), findsOne);
+    expect(find.byKey(const Key('format-panel-table')), findsOne);
+    expect(find.byKey(const Key('format-panel-image')), findsNothing);
+  });
+
+  testWidgets('the Insert tab of the desktop popover has no Image tile '
+      'either', (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await pump(tester, text('draft.md', 'alpha beta'));
+    await tester.tap(find.byKey(const Key('format-panel-button')));
+    await tester.pump();
+
+    await tester.tap(find.byKey(const Key('format-panel-tab-insert')));
+    await tester.pump();
+
+    expect(find.byKey(const Key('format-panel-link')), findsOne);
+    expect(find.byKey(const Key('format-panel-table')), findsOne);
+    expect(find.byKey(const Key('format-panel-image')), findsNothing);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 }

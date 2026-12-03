@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/editor/toolbar_layout.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
+import 'package:niman/src/ui/format_popover_state.dart';
 import 'package:niman/src/ui/note_edit_commands.dart';
 import 'package:niman/src/ui/note_format_panel_state.dart';
 import 'package:niman/src/ui/note_view_chrome.dart';
@@ -23,12 +24,17 @@ final class NoteToolbar extends StatelessWidget {
     required this.layout,
     required this.refocus,
     this.panel,
+    this.popover,
     this.dense = false,
     super.key,
   });
 
   /// The format panel the row opens (#1413); null on the desktop's bar.
   final NoteFormatPanelState? panel;
+
+  /// The desktop's panel, a popover under the bar's last button (#1413);
+  /// null on the phone's row.
+  final FormatPopoverState? popover;
 
   /// What each button does.
   final NoteEditCommands commands;
@@ -58,10 +64,12 @@ final class NoteToolbar extends StatelessWidget {
         activeFormats,
         ?surface?.history.availability,
         ?panel,
+        ?popover,
       ]),
       builder: (context, _) => NoteToolbarBar(
         dense: dense,
         panel: panel,
+        popover: popover,
         actions: actions,
         menus: menus,
         active: activeFormats.value,

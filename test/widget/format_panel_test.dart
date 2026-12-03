@@ -5,6 +5,8 @@ import 'dart:ui' show Tristate;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/language.dart';
+import 'package:niman/src/editor/toolbar.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/editor/toolbar_layout.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
@@ -15,6 +17,7 @@ import 'package:niman/src/ui/note_format_panel.dart';
 import 'package:niman/src/ui/note_format_panel_state.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/note_view.dart';
+import 'package:niman/src/ui/note_view_handle.dart';
 
 const String _note = 'one two three\n';
 
@@ -33,6 +36,8 @@ NoteView _view({
   ),
   toolbarTop: toolbarTop,
   services: NoteServices(
+    // A library to copy images into: the Image tile is there.
+    libraryRoot: '/notes',
     readNote: (_) async => _note,
     writeNote: (_, _) async {},
   ),
@@ -114,6 +119,13 @@ Future<void> _settle(WidgetTester tester) =>
     tester.pump(NoteFormatPanelState.settleDelay * 2);
 
 final Finder _button = find.byKey(const Key('format-panel-button'));
+
+/// Taps [tab] in the row, as a thumb does.
+Future<void> _tab(WidgetTester tester, FormatPanelTab tab) async {
+  await tester.tap(find.byKey(Key('format-panel-tab-${tab.name}')));
+  await tester.pump();
+  expect(_panel(tester).tab, tab);
+}
 
 /// Where the toolbar row is: what must not move.
 double _rowTop(WidgetTester tester) =>
@@ -461,8 +473,7 @@ void main() {
       '\n',
     );
 
-    _panel(tester).select(FormatPanelTab.insert);
-    await tester.pump();
+    await _tab(tester, FormatPanelTab.insert);
     _surface(tester).select(const SelectionModel(anchor: 0, extent: 0));
     await tester.tap(find.byKey(const Key('format-panel-embed_note')));
     await tester.pump();
@@ -480,8 +491,7 @@ void main() {
     _recordTextInput();
     await _pump(tester, inset: 300);
     await _openPanel(tester);
-    _panel(tester).select(FormatPanelTab.insert);
-    await tester.pump();
+    await _tab(tester, FormatPanelTab.insert);
     for (final item in FormatPanelTab.insert.items) {
       expect(
         find.byKey(Key('format-panel-${item.id}')),
@@ -503,8 +513,7 @@ void main() {
     _recordTextInput();
     await _pump(tester, inset: 300);
     await _openPanel(tester);
-    _panel(tester).select(FormatPanelTab.paragraph);
-    await tester.pump();
+    await _tab(tester, FormatPanelTab.paragraph);
     Tristate toggled(ToolbarItem item) => tester
         .getSemantics(find.byKey(Key('format-panel-${item.id}')))
         .getSemanticsData()
@@ -555,8 +564,7 @@ void main() {
     await _openPanel(tester);
     expect(_panel(tester).height, 300);
     for (final tab in FormatPanelTab.values) {
-      _panel(tester).select(tab);
-      await tester.pump();
+      await _tab(tester, tab);
       final scrollable = tester.state<ScrollableState>(
         find.descendant(
           of: find.byKey(const Key('format-panel')),
@@ -582,8 +590,7 @@ void main() {
     _recordTextInput();
     await _pump(tester, inset: 300, textScale: 2, size: const Size(412, 915));
     await _openPanel(tester);
-    _panel(tester).select(FormatPanelTab.insert);
-    await tester.pump();
+    await _tab(tester, FormatPanelTab.insert);
     final scrollable = tester.state<ScrollableState>(
       find.descendant(
         of: find.byKey(const Key('format-panel')),
@@ -594,13 +601,98 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a desktop has no panel button', (tester) async {
-    await _pump(
-      tester,
-      view: _view(toolbarTop: true),
-      density: VisualDensity.compact,
+  testWidgets('the touch row is 48 dp tall with the keyboard up and with the '
+      'panel open, and its icons stay 20', (tester) async {
+    _recordTextInput();
+    await _pump(tester, inset: 300);
+    await _focus(tester);
+    final bar = find.byType(EditorToolbar);
+    expect(tester.getSize(bar).height, kMinInteractiveDimension);
+    expect(
+      tester.getSize(find.byKey(const Key('toolbar-bold'))).height,
+      kMinInteractiveDimension,
+      reason: 'a button is the whole row',
     );
-    expect(find.byKey(const Key('toolbar-undo')), findsOne);
-    expect(_button, findsNothing);
-  }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+    expect(
+      tester
+          .getSize(
+            find.descendant(
+              of: find.byKey(const Key('toolbar-bold')),
+              matching: find.byType(Icon),
+            ),
+          )
+          .height,
+      20,
+    );
+
+    await tester.tap(_button);
+    await tester.pump();
+    await _setInset(tester, 0);
+
+    expect(tester.getSize(bar).height, kMinInteractiveDimension);
+    expect(
+      tester.getSize(find.byKey(const Key('format-panel-button'))).height,
+      kMinInteractiveDimension,
+    );
+    for (final tab in FormatPanelTab.values) {
+      expect(
+        tester.getSize(find.byKey(Key('format-panel-tab-${tab.name}'))).height,
+        kMinInteractiveDimension,
+        reason: tab.name,
+      );
+    }
+  });
+
+  testWidgets('the tabs share the room between undo and the panel button, '
+      'a long language included, and every one can be tapped', (tester) async {
+    AppLanguages.choice = AppLanguage.italian;
+    addTearDown(() => AppLanguages.choice = AppLanguage.system);
+    _recordTextInput();
+    await _pump(tester, inset: 300, size: const Size(360, 780));
+    await _openPanel(tester);
+    // Formato, Paragrafo, Inserisci.
+    expect(find.text('Paragrafo'), findsOne);
+
+    final rects = {
+      for (final tab in FormatPanelTab.values)
+        tab: tester.getRect(find.byKey(Key('format-panel-tab-${tab.name}'))),
+    };
+    final redo = tester.getRect(find.byKey(const Key('toolbar-redo')));
+    final button = tester.getRect(find.byKey(const Key('format-panel-button')));
+    expect(rects[FormatPanelTab.format]!.left, greaterThan(redo.right));
+    expect(rects[FormatPanelTab.insert]!.right, lessThanOrEqualTo(button.left));
+    final widths = {for (final rect in rects.values) rect.width.round()};
+    expect(widths, hasLength(1), reason: 'equal shares');
+    expect(
+      tester.getRect(find.text('Paragrafo')).width,
+      lessThanOrEqualTo(rects[FormatPanelTab.paragraph]!.width),
+      reason: 'the label is scaled to its share',
+    );
+
+    for (final tab in FormatPanelTab.values.reversed) {
+      await _tab(tester, tab);
+    }
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets("the panel's key opens and closes it with the editor focused, "
+      'and does nothing without', (tester) async {
+    _recordTextInput();
+    await _pump(tester, inset: 300);
+    void toggle() => (tester.state(find.byType(NoteView)) as NoteViewHandle)
+        .toggleFormatPanel();
+
+    toggle();
+    await tester.pump();
+    expect(_panel(tester).isOpen, isFalse, reason: 'no focus, no panel');
+
+    await _focus(tester);
+    toggle();
+    await tester.pump();
+    expect(_panel(tester).isOpen, isTrue);
+
+    toggle();
+    await tester.pump();
+    expect(_panel(tester).isOpen, isFalse);
+  });
 }

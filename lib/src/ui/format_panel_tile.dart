@@ -12,6 +12,7 @@ final class FormatPanelTile extends StatelessWidget {
     required this.toggle,
     required this.onPressed,
     this.minHeight = defaultHeight,
+    this.dense = false,
     super.key,
   });
 
@@ -38,9 +39,14 @@ final class FormatPanelTile extends StatelessWidget {
   /// has room to spare.
   final double minHeight;
 
+  /// Whether the tile is the popover's: the icon beside its label in a
+  /// 32 px row, for a pointer, not above it for a thumb.
+  final bool dense;
+
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final color = active ? scheme.onPrimaryContainer : scheme.onSurface;
     return Semantics(
       button: true,
@@ -49,8 +55,21 @@ final class FormatPanelTile extends StatelessWidget {
       onTap: () => onPressed(context),
       excludeSemantics: true,
       child: Material(
-        color: active ? scheme.primaryContainer : Colors.transparent,
-        borderRadius: BorderRadius.circular(12),
+        color: active
+            ? scheme.primaryContainer
+            : dense
+            ? scheme.surface
+            : Colors.transparent,
+        shape: dense
+            ? RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(9),
+                side: BorderSide(
+                  color: active
+                      ? scheme.primaryContainer
+                      : scheme.outlineVariant,
+                ),
+              )
+            : RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           // A tap never takes the focus from the editor.
@@ -58,27 +77,48 @@ final class FormatPanelTile extends StatelessWidget {
           onTap: () => onPressed(context),
           child: ConstrainedBox(
             constraints: BoxConstraints(minHeight: minHeight),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(icon, size: 22, color: color),
-                  const SizedBox(height: 2),
-                  Text(
-                    label,
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.labelSmall
-                        ?.copyWith(color: color),
-                  ),
-                ],
-              ),
-            ),
+            child: dense ? _row(theme, color) : _column(theme, color),
           ),
         ),
       ),
     );
   }
+
+  /// The thumb's tile: the icon over its label.
+  Widget _column(ThemeData theme, Color color) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(icon, size: 22, color: color),
+        const SizedBox(height: 2),
+        Text(
+          label,
+          maxLines: 2,
+          textAlign: TextAlign.center,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.labelSmall?.copyWith(color: color),
+        ),
+      ],
+    ),
+  );
+
+  /// The popover's item: the icon, then its label, on one line.
+  Widget _row(ThemeData theme, Color color) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 10),
+    child: Row(
+      children: [
+        Icon(icon, size: 18, color: color),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodyMedium?.copyWith(color: color),
+          ),
+        ),
+      ],
+    ),
+  );
 }

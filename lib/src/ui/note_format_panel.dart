@@ -50,6 +50,7 @@ final class _NoteFormatPanelState extends State<NoteFormatPanel>
   @override
   void initState() {
     super.initState();
+    widget.state.hosted = true;
     WidgetsBinding.instance.addObserver(this);
   }
 
@@ -66,6 +67,7 @@ final class _NoteFormatPanelState extends State<NoteFormatPanel>
 
   @override
   void dispose() {
+    widget.state.hosted = false;
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }

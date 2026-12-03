@@ -128,7 +128,8 @@ final class NoteEditCommands {
   /// leaves it out.
   final VoidCallback? Function() moveToTasks;
 
-  /// The library root images are imported into; null disables insert.
+  /// The library root images are imported into; null disables insert and
+  /// leaves the Image command out of [toolbarActions].
   final String? Function() libraryRoot;
 
   /// Picks an image file, or null when the pick was cancelled.
@@ -179,7 +180,8 @@ final class NoteEditCommands {
       ToolbarItem.link: _insertLink,
       ToolbarItem.embedNote: () => _wrapSelection(left: '![[', right: ']]'),
       ToolbarItem.code: _insertCodeBlock,
-      ToolbarItem.image: insertImage,
+      // Without a library to copy into the command is not offered at all.
+      if (libraryRoot() != null) ToolbarItem.image: insertImage,
       ToolbarItem.table: () => run(
         (text, selection) => insertTable(text: text, selection: selection),
         // The lines either side: the table keeps a blank line from them.

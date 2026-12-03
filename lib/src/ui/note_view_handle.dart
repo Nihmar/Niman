@@ -126,6 +126,11 @@ abstract interface class NoteViewHandle {
   /// (#1398). Nothing happens where the note's text is not on screen.
   void expandSelection();
 
+  /// Opens or closes the format panel (#1413): the desktop's popover, or the
+  /// phone's panel in the keyboard's place. Nothing where the toolbar that
+  /// holds its button is not on screen.
+  void toggleFormatPanel();
+
   /// Takes back the last [expandSelection].
   void shrinkSelection();
 
