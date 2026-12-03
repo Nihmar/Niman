@@ -441,6 +441,8 @@ final class AlbanianStrings extends Strings {
   String get epubProgressShowChapter => 'Shfaq përparimin në kapitull';
   @override
   String get epubMoreTooltip => 'Më shumë për këtë libër';
+  @override
+  String get epubShowControlsHint => 'Shfaq kontrollet';
 
   // Books: read aloud (#1276).
   @override

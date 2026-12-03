@@ -29,6 +29,7 @@ import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/file_marks.dart';
+import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -51,7 +52,7 @@ void main() {
     int reloadToken = 0,
     void Function(Annotation annotation)? onAnnotate,
     AnnotationMarkSource? marks,
-    ValueNotifier<Object?>? fullScreen,
+    ValueNotifier<BookScreen?>? fullScreen,
     VoidCallback? onConvert,
   }) => MaterialApp(
     home: Scaffold(
@@ -81,7 +82,7 @@ void main() {
     String? anchor,
     void Function(Annotation annotation)? onAnnotate,
     AnnotationMarkSource? marks,
-    ValueNotifier<Object?>? fullScreen,
+    ValueNotifier<BookScreen?>? fullScreen,
     VoidCallback? onConvert,
   }) async {
     // Real time: the book is read on an isolate, which fake time never
@@ -182,8 +183,8 @@ void main() {
   });
 
   group('full screen (#621)', () {
-    late ValueNotifier<Object?> fullScreen;
-    setUp(() => fullScreen = ValueNotifier<Object?>(null));
+    late ValueNotifier<BookScreen?> fullScreen;
+    setUp(() => fullScreen = ValueNotifier<BookScreen?>(null));
     tearDown(() => fullScreen.dispose());
 
     Rect book(WidgetTester tester) =>
@@ -200,7 +201,8 @@ void main() {
       await tester.tap(find.byKey(const Key('epub-full-screen-button')));
       await tester.pumpAndSettle();
       final state = tester.state<EpubPaneState>(find.byType(EpubPane));
-      expect(fullScreen.value, same(state), reason: 'the shell is told');
+      expect(fullScreen.value?.owner, same(state), reason: 'the shell is told');
+      expect(fullScreen.value?.immersive, isTrue);
       expect(state.fullScreen, isTrue);
       expect(book(tester).top, 0, reason: 'over the app bar');
       expect(
@@ -218,6 +220,9 @@ void main() {
     testWidgets('its sheets open over the book, not under it', (tester) async {
       await pump(tester, twoChapters(), fullScreen: fullScreen);
       await tester.tap(find.byKey(const Key('epub-full-screen-button')));
+      await tester.pumpAndSettle();
+      // The controls start hidden in full screen; the hairline brings them.
+      await tester.tap(find.byKey(const Key('epub-progress')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('epub-contents-button')));
       await tester.pumpAndSettle();

@@ -341,6 +341,7 @@ final class AppStrings {
   static String get epubProgressShowTime => _s.epubProgressShowTime;
   static String get epubProgressShowChapter => _s.epubProgressShowChapter;
   static String get epubMoreTooltip => _s.epubMoreTooltip;
+  static String get epubShowControlsHint => _s.epubShowControlsHint;
 
   // Books: read aloud (#1276).
   static String get readAloud => _s.readAloud;

@@ -443,6 +443,8 @@ final class HungarianStrings extends Strings {
   String get epubProgressShowChapter => 'A fejezetbeli haladás mutatása';
   @override
   String get epubMoreTooltip => 'Továbbiak ehhez a könyvhöz';
+  @override
+  String get epubShowControlsHint => 'A vezérlők megjelenítése';
 
   // Books: read aloud (#1276).
   @override

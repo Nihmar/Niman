@@ -4,6 +4,7 @@
 // setState.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/shell_zen.dart';
 
 import '../fakes/fake_window_controller.dart';
@@ -30,7 +31,7 @@ void main() {
         ),
       ),
     );
-    immersive.fullScreen.value = book;
+    immersive.fullScreen.value = BookScreen(book, immersive: true);
     await tester.pump();
     expect(window.fullScreen, isTrue);
 
@@ -38,6 +39,22 @@ void main() {
     showBook.value = false;
     await tester.pump();
     expect(tester.takeException(), isNull);
+    expect(window.fullScreen, isFalse);
+  });
+
+  test('a book that only covers the shell leaves the window as it is', () {
+    final window = FakeWindowController();
+    final immersive = ShellImmersive(window: window, possible: () => true);
+    addTearDown(immersive.dispose);
+    final book = Object();
+
+    immersive.fullScreen.value = BookScreen(book, immersive: false);
+    expect(window.fullScreen, isFalse, reason: 'reading: the bars stay');
+    immersive.fullScreen.value = BookScreen(book, immersive: true);
+    expect(window.fullScreen, isTrue);
+    immersive.fullScreen.value = BookScreen(book, immersive: false);
+    expect(window.fullScreen, isFalse, reason: 'back to reading');
+    immersive.fullScreen.value = null;
     expect(window.fullScreen, isFalse);
   });
 }
@@ -80,7 +97,7 @@ class _ShellState extends State<_Shell> {
 class _Book extends StatefulWidget {
   const new({required this.owner, required this.book});
 
-  final ValueNotifier<Object?> owner;
+  final ValueNotifier<BookScreen?> owner;
   final Object book;
 
   @override
@@ -90,7 +107,7 @@ class _Book extends StatefulWidget {
 class _BookState extends State<_Book> {
   @override
   void dispose() {
-    if (widget.owner.value == widget.book) widget.owner.value = null;
+    if (widget.owner.value?.owner == widget.book) widget.owner.value = null;
     super.dispose();
   }
 

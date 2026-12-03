@@ -440,6 +440,8 @@ final class FinnishStrings extends Strings {
   String get epubProgressShowChapter => 'Näytä edistyminen luvussa';
   @override
   String get epubMoreTooltip => 'Lisää tälle kirjalle';
+  @override
+  String get epubShowControlsHint => 'Näytä hallintapainikkeet';
 
   // Books: read aloud (#1276).
   @override

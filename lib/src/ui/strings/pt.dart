@@ -445,6 +445,8 @@ final class PortugueseStrings extends Strings {
   String get epubProgressShowChapter => 'Mostrar o progresso no capítulo';
   @override
   String get epubMoreTooltip => 'Mais para este livro';
+  @override
+  String get epubShowControlsHint => 'Mostrar os controles';
 
   // Books: read aloud (#1276).
   @override

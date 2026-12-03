@@ -446,6 +446,8 @@ final class MacedonianStrings extends Strings {
   String get epubProgressShowChapter => 'Прикажи го напредокот во поглавјето';
   @override
   String get epubMoreTooltip => 'Повеќе за оваа книга';
+  @override
+  String get epubShowControlsHint => 'Прикажи ги контролите';
 
   // Books: read aloud (#1276).
   @override

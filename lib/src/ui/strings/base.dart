@@ -238,6 +238,7 @@ abstract base class Strings {
   String get epubProgressShowTime;
   String get epubProgressShowChapter;
   String get epubMoreTooltip;
+  String get epubShowControlsHint;
 
   // Books: read aloud (#1276).
   String get readAloud;

@@ -446,6 +446,8 @@ final class SwedishStrings extends Strings {
   String get epubProgressShowChapter => 'Visa förlopp i kapitlet';
   @override
   String get epubMoreTooltip => 'Mer för den här boken';
+  @override
+  String get epubShowControlsHint => 'Visa kontrollerna';
 
   // Books: read aloud (#1276).
   @override

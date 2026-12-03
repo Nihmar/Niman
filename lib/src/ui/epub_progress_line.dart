@@ -6,7 +6,8 @@
 /// phone it fills the room the book's row leaves between its buttons, its
 /// label over a thin track; on a tablet and a desktop it sits in the row,
 /// beside the book's name, and a pointer resting on it shows the three
-/// measures at once.
+/// measures at once. While the row is hidden it is a hairline at the
+/// bottom of the book, and a tap on it brings the row back.
 library;
 
 import 'package:flutter/foundation.dart';
@@ -64,6 +65,11 @@ enum EpubProgressShape {
   /// One line, the label, the track and the three dots, as a tablet's and
   /// a desktop's row has room for.
   inline,
+
+  /// The book's row hidden: a small centred label over a thin track, as
+  /// high as little as it can be. A tap shows the controls, not the next
+  /// view.
+  hairline,
 }
 
 /// The progress line of a book.
@@ -74,6 +80,7 @@ final class EpubProgressLine extends StatelessWidget {
     required this.here,
     required this.view,
     this.onView,
+    this.onControls,
     this.shape = EpubProgressShape.inline,
     super.key,
   });
@@ -90,11 +97,18 @@ final class EpubProgressLine extends StatelessWidget {
   /// Moves to another view; null leaves the line as it is.
   final ValueChanged<EpubProgressView>? onView;
 
+  /// Shows the controls, which a tap on the hairline does; null leaves it
+  /// inert. The other shapes move to another view instead.
+  final VoidCallback? onControls;
+
   /// How the line is laid out.
   final EpubProgressShape shape;
 
   /// The height of the compact line, a thumb's.
   static const double height = kMinInteractiveDimension;
+
+  /// The height of the track under the hairline's label.
+  static const double hairlineTrack = 2;
 
   /// The width of the track in the row.
   static const double trackWidth = 96;
@@ -145,24 +159,33 @@ final class EpubProgressLine extends StatelessWidget {
       final ticks = view == EpubProgressView.book
           ? progress.chapterTicks
           : const <double>[];
+      final hairline = shape == EpubProgressShape.hairline;
       final onView = this.onView;
+      final onTap = hairline
+          ? onControls
+          : onView == null
+          ? null
+          : () => onView(view.next);
       final line = Semantics(
         container: true,
         button: true,
         label: text,
-        hint: _hint(view),
+        hint: hairline ? AppStrings.epubShowControlsHint : _hint(view),
         excludeSemantics: true,
-        onTap: onView == null ? null : () => onView(view.next),
+        onTap: onTap,
         child: InkWell(
           key: const Key('epub-progress'),
-          borderRadius: BorderRadius.circular(8),
-          onTap: onView == null ? null : () => onView(view.next),
+          borderRadius: hairline ? null : BorderRadius.circular(8),
+          onTap: onTap,
           child: switch (shape) {
             EpubProgressShape.compact => _compact(context, here, fill, ticks),
             EpubProgressShape.inline => _inline(context, here, fill, ticks),
+            EpubProgressShape.hairline => _hairline(context, here, fill, ticks),
           },
         ),
       );
+      // The hairline is the way back to the controls: no tooltip over it.
+      if (hairline) return line;
       return Tooltip(
         message: [for (final view in EpubProgressView.values) label(here, view)]
             .join('\n'),
@@ -198,6 +221,30 @@ final class EpubProgressLine extends StatelessWidget {
     ),
   );
 
+  Widget _hairline(
+    BuildContext context,
+    EpubProgressHere here,
+    double fill,
+    List<double> ticks,
+  ) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 2),
+        child: Center(
+          child: _text(
+            context,
+            here,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ),
+      _track(context, fill, ticks, height: hairlineTrack),
+    ],
+  );
+
   Widget _inline(
     BuildContext context,
     EpubProgressHere here,
@@ -219,9 +266,13 @@ final class EpubProgressLine extends StatelessWidget {
 
   /// What [view] says at [here], on one line. In the chapter's view the
   /// title gives way to the room and the percentage does not: two texts.
-  Widget _text(BuildContext context, EpubProgressHere here) {
+  Widget _text(
+    BuildContext context,
+    EpubProgressHere here, {
+    TextStyle? style,
+  }) {
     final theme = Theme.of(context);
-    final style = theme.textTheme.labelMedium?.copyWith(
+    style ??= theme.textTheme.labelMedium?.copyWith(
       color: theme.colorScheme.onSurface,
     );
     if (view != EpubProgressView.chapter) {
@@ -274,12 +325,17 @@ final class EpubProgressLine extends StatelessWidget {
   }
 
   /// How far, a tick at every chapter's start on the book's.
-  Widget _track(BuildContext context, double fill, List<double> ticks) {
+  Widget _track(
+    BuildContext context,
+    double fill,
+    List<double> ticks, {
+    double height = 4,
+  }) {
     final colors = Theme.of(context).colorScheme;
     return ClipRRect(
       borderRadius: BorderRadius.circular(2),
       child: SizedBox(
-        height: 4,
+        height: height,
         child: LayoutBuilder(
           builder: (context, box) => Stack(
             children: [

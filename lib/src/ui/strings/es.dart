@@ -450,6 +450,8 @@ final class SpanishStrings extends Strings {
   String get epubProgressShowChapter => 'Mostrar el progreso en el capítulo';
   @override
   String get epubMoreTooltip => 'Más para este libro';
+  @override
+  String get epubShowControlsHint => 'Mostrar los controles';
 
   // Books: read aloud (#1276).
   @override

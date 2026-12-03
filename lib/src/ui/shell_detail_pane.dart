@@ -11,6 +11,7 @@ import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/detail_deck.dart';
+import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/note_view.dart';
@@ -88,7 +89,7 @@ final class ShellDetailPane extends StatelessWidget {
   final ValueChanged<EpubProgressView>? onEpubProgressView;
 
   /// Which book is read in full screen (#621).
-  final ValueNotifier<Object?>? epubFullScreen;
+  final ValueNotifier<BookScreen?>? epubFullScreen;
 
   /// What the open library lends the note (#1257).
   final NoteServices services;

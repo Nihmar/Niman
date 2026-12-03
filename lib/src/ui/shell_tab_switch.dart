@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
+import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_fab.dart';
@@ -61,7 +62,7 @@ final class ShellTabSwitch {
   final ShellFab fab;
 
   /// A book read in full screen (#621): Back steps out of it first.
-  final ValueNotifier<Object?> fullScreen;
+  final ValueNotifier<BookScreen?> fullScreen;
 
   /// Where the app's accelerators are caught when nothing else has focus.
   final FocusNode shellFocus;

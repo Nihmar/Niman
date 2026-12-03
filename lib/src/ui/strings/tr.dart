@@ -434,6 +434,8 @@ final class TurkishStrings extends Strings {
   String get epubProgressShowChapter => 'Bölümdeki ilerlemeyi göster';
   @override
   String get epubMoreTooltip => 'Bu kitap için daha fazlası';
+  @override
+  String get epubShowControlsHint => 'Denetimleri göster';
 
   // Books: read aloud (#1276).
   @override
