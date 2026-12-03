@@ -19,6 +19,7 @@ Three directions were drawn; **B** was chosen (2026-12-03).
 | **A** — Groups: the panel replaces the keyboard; one scrolling sheet of labelled sections, each a grid of tiles | [A-1-Panel](html/A-1-Panel.html) |
 | **B** — Tabs: the panel replaces the keyboard; the toolbar row turns into three tabs that mirror the context menu's Format › / Paragraph › / Insert › | [B-1-Format](html/B-1-Format.html) |
 | **C** — Grow: the keyboard stays; the toolbar grows upward into a grid above it | [C-1-Grown](html/C-1-Grown.html) |
+| **D** — Desktop: B's tabs as a popover under the panel button, or docked under the note | [D-1-Popover](html/D-1-Popover.html) |
 
 ## Today
 
@@ -39,16 +40,28 @@ Three directions were drawn; **B** was chosen (2026-12-03).
 
 | Screen | Mockup |
 |---|---|
-| Keyboard up: the toolbar row as today, Undo, Redo and the user's quick actions, the panel button at its end | [B-0-Keyboard](html/B-0-Keyboard.html) |
-| Panel open, **Format** tab: the toolbar row keeps Undo and Redo, its buttons give way to the three tabs, and it ends with the way back to the keyboard; the panel below takes the whole keyboard height. Bold, italic, strikethrough, underline, highlight, code, superscript, subscript, inline math, a 3 × 3 grid, nothing to scroll | [B-1-Format](html/B-1-Format.html) |
+| Keyboard up: the toolbar row as today (48 dp), Undo, Redo and the quick actions, the panel button (¶) at its end | [B-0-Keyboard](html/B-0-Keyboard.html) |
+| Panel open, **Format** tab: the toolbar row keeps Undo and Redo, its buttons give way to the three tabs (the filled pill is the current one), and it ends with the keyboard-glyph button; the panel takes the keyboard's 300 dp. Bold, italic, strikethrough, underline, highlight, code, superscript, subscript, inline math, a 3 × 3 grid, nothing to scroll | [B-1-Format](html/B-1-Format.html) |
 | **Paragraph** tab: the whole heading row (Body, 1–6) in one tap each, then bulleted, numbered, task, quote, outdent, indent | [B-2-Paragraph](html/B-2-Paragraph.html) |
 | **Insert** tab: link, image, embed a note, table, code block, math block, footnote, horizontal rule — big 4 × 2 buttons | [B-3-Insert](html/B-3-Insert.html) |
+| Large text (1.6×), Paragraph tab, scrolled partway: Body takes a row, H1–H6 wrap into two rows of three, the other tiles go to two columns with full labels; the tab labels scale to 17 px; a thumb and a fade say the panel scrolls | [B-4-LargeText](html/B-4-LargeText.html) |
 
 ## Direction C — Grow
 
 | Screen | Mockup |
 |---|---|
 | The toolbar grown into three rows of eight icon cells (48 dp) above the keyboard: headings and quote, text formats, lists/indent/link/image/table; the toolbar row keeps Undo, Redo, the inserts that did not fit, and the toggle | [C-1-Grown](html/C-1-Grown.html) |
+
+## Desktop
+
+There is no soft keyboard, so the panel button (¶) sits at the end of the dense toolbar row and keeps its glyph; the filled pill says the panel is open. The note column is flush left so the popover rests over empty page, clear of the caret line.
+
+| Screen | Mockup |
+|---|---|
+| **Popover** under the ¶ button, 380 px wide: B's three tabs as a small segmented control, the **Paragraph** tab below in dense form — the heading strip Body/H1–H6, then 32 px items with icon and label in two columns; Body and Bulleted list lit | [D-1-Popover](html/D-1-Popover.html) |
+| **Docked**: the panel takes the foot of the note pane, 150 px tall and as wide as the pane, with the tabs as a strip down its left edge; the **Format** tab's nine controls in five columns; the note's text area shrinks above it | [D-2-Docked](html/D-2-Docked.html) |
+| D-1 in the Night palette | [D-3-Dark](html/D-3-Dark.html) |
+
 
 ## The toggle, in every screen
 
@@ -61,8 +74,9 @@ Three directions were drawn; **B** was chosen (2026-12-03).
 - **State:** outline icon on a bare button when closed; the filled pill
   (`#D2D9F0` / `#23347A`, as in the tablet mockups) while the panel is open,
   with `aria-pressed`.
-- On the phone screens the toolbar row is 44 px, up from today's 32 px, so
-  the toggle is a real target; the other buttons keep their 20 px icons.
+- On the phone screens the toolbar row is 48 dp (Flutter's
+  `kMinInteractiveDimension`), up from today's 32 px, so every button is a
+  real target; the icons stay 20 px.
 
 Mockup conventions: the small **NEW** tag on *Inline math* and *Embed a
 note* marks the two controls that do not exist as commands yet — it is an
@@ -71,17 +85,15 @@ annotation, not part of the UI. Active tiles are filled and carry
 
 ## Open questions
 
-- **Toolbar height:** 32 px today, 44 px here. Does the row grow for every
-  state, or only when the panel button shows?
+- **Desktop: D-1 popover or D-2 docked?** The popover keeps the page whole
+  and closes on a click away, but hides part of it; the dock keeps every
+  control one click from the note and stays open while you type, but takes
+  150 px of the pane's height. Either way the desktop's toolbar row already
+  shows most inline formats, so the panel's own share there is the heading
+  row, the lists and the inserts.
+- **Desktop shortcut:** does the panel get a key of its own? None is drawn.
 - **Where do Columns and the Eisenhower matrix go?** They are toolbar items
   and Insert › entries today but are not in this issue's list.
-- **Tablet:** the phone panel at the keyboard's height, or the desktop
-  popover on a DeX or hardware keyboard? Not drawn.
-- **Desktop:** B is drawn for the phone only. The desktop's toolbar row
-  already shows most commands; is its shape the popover of A-2 with B's
-  tabs, a fuller toolbar, or both? Does the panel get a keyboard shortcut?
-- **Large text in B:** A-4 shows A scrolling at 1.6×; B's pages would
-  scroll too. Not drawn.
 
 ## Decided with them
 
@@ -102,3 +114,11 @@ annotation, not part of the UI. Active tiles are filled and carry
   keyboard glyph on the filled pill while the panel is open. Its label
   ("Format panel" / "Back to the keyboard") is in the tooltip and the
   semantics.
+- **The phone toolbar row is 48 dp**, Flutter's `kMinInteractiveDimension`
+  and the size of the note chrome's own touch buttons
+  (`note_view_chrome.dart`), in every state: today's 32 px row grows, it
+  does not change height when the panel opens.
+- **A hardware keyboard keeps the toolbar.** On a tablet with a keyboard
+  case or on DeX the row shows whenever the note has focus, as it does
+  today, and the panel opens at a default height since there is no soft
+  keyboard to measure.
