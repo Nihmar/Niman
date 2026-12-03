@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/builder/pie_draft.dart';
 import 'package:niman/src/diagrams/builder/slice_value.dart';
 import 'package:niman/src/diagrams/diagram_style.dart';
+import 'package:niman/src/ui/app_switch_list_tile.dart';
 import 'package:niman/src/ui/diagram_builder/add_button.dart';
 import 'package:niman/src/ui/diagram_builder/builder_action_bar.dart';
 import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
@@ -115,7 +116,7 @@ final class _PieFormState extends State<PieForm> {
             onChanged: (title) => _set(_pie.withTitle(title)),
           ),
         ),
-        SwitchListTile(
+        AppSwitchListTile(
           key: const Key('pie-show-values'),
           title: Text(AppStrings.diagramBuilderShowValues),
           value: pie.showData,
