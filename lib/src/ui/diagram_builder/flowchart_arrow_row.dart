@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+import 'package:niman/src/diagrams/builder/arrow_draft.dart';
+import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/ui/diagram_builder/builder_parts.dart';
+import 'package:niman/src/ui/diagram_builder/flowchart_arrow_sheet.dart';
+
+/// One arrow of a flowchart (#1415): a handle, the two steps it joins, its
+/// label and how it is drawn. A tap opens its sheet.
+final class FlowchartArrowRow extends StatelessWidget {
+  /// The row for [arrow] at [index] of [chart]'s arrows.
+  const new({
+    required this.index,
+    required this.arrow,
+    required this.chart,
+    required this.onEdit,
+    required this.onDelete,
+    super.key,
+  });
+
+  /// Where the arrow stands in the list.
+  final int index;
+
+  /// The arrow.
+  final ArrowDraft arrow;
+
+  /// The chart, to name the steps by their text.
+  final FlowchartDraft chart;
+
+  /// Called to open the arrow's sheet.
+  final VoidCallback onEdit;
+
+  /// Called to delete the arrow.
+  final VoidCallback onDelete;
+
+  String _name(String id) => chart.step(id)?.shownLabel ?? id;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    final muted = Theme.of(context).colorScheme.onSurfaceVariant;
+    final detail = [
+      if (arrow.effectiveLabel != null) arrow.effectiveLabel!,
+      arrowLineLabel(arrow.line),
+    ].join(' · ');
+    return RowFrame(
+      onTap: onEdit,
+      child: Row(
+        children: [
+          RowDragHandle(index: index),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Semantics(
+                button: true,
+                onTap: onEdit,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${_name(arrow.from)} → ${_name(arrow.to)}',
+                      style: text.bodyLarge,
+                    ),
+                    Text(detail, style: text.bodySmall?.copyWith(color: muted)),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          RowMenu(
+            actions: const [RowAction.edit, RowAction.delete],
+            onAction: (action) =>
+                action == RowAction.edit ? onEdit() : onDelete(),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -1,0 +1,285 @@
+import 'dart:async';
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:niman/src/diagrams/builder/diagram_draft.dart';
+import 'package:niman/src/diagrams/builder/draft_read.dart';
+import 'package:niman/src/diagrams/builder/draft_reader.dart';
+import 'package:niman/src/diagrams/builder/draft_writer.dart';
+import 'package:niman/src/diagrams/builder/flowchart_draft.dart';
+import 'package:niman/src/diagrams/builder/pie_draft.dart';
+import 'package:niman/src/diagrams/builder/sequence_draft.dart';
+import 'package:niman/src/diagrams/diagram_style.dart';
+import 'package:niman/src/editor/diagram_kind.dart';
+import 'package:niman/src/editor/diagram_starters.dart';
+import 'package:niman/src/markdown/render/markdown_theme.dart';
+import 'package:niman/src/ui/device_shape.dart';
+import 'package:niman/src/ui/diagram_builder/builder_controller.dart';
+import 'package:niman/src/ui/diagram_builder/builder_preview.dart';
+import 'package:niman/src/ui/diagram_builder/builder_text_view.dart';
+import 'package:niman/src/ui/diagram_builder/flowchart_form.dart';
+import 'package:niman/src/ui/diagram_builder/flowchart_handles.dart';
+import 'package:niman/src/ui/diagram_builder/pie_form.dart';
+import 'package:niman/src/ui/diagram_builder/sequence_form.dart';
+import 'package:niman/src/ui/strings.dart';
+
+/// Whether [kind] has a builder: pie, flowchart and sequence (#1415).
+bool diagramKindHasBuilder(DiagramKind kind) =>
+    kind == DiagramKind.pie ||
+    kind == DiagramKind.flowchart ||
+    kind == DiagramKind.sequence;
+
+/// Opens the builder for [kind] over the note: a full-screen page on a
+/// phone, a dialog on the desktop. The Mermaid text to put in the fence
+/// when the person chose Insert, or null when they left.
+Future<String?> showDiagramBuilder(
+  BuildContext context, {
+  required DiagramKind kind,
+}) {
+  assert(diagramKindHasBuilder(kind), '$kind has no builder');
+  if (isPhone(context)) {
+    return Navigator.of(context).push<String>(
+      MaterialPageRoute<String>(
+        fullscreenDialog: true,
+        builder: (_) => DiagramBuilder(kind: kind, dialog: false),
+      ),
+    );
+  }
+  return showDialog<String>(
+    context: context,
+    builder: (_) => Dialog(
+      key: const Key('diagram-builder-dialog'),
+      insetPadding: const EdgeInsets.all(24),
+      child: DiagramBuilder(kind: kind, dialog: true),
+    ),
+  );
+}
+
+/// The draft a builder for [kind] starts from: the kind's starter read
+/// back, a small example to edit.
+DiagramDraft starterDraft(DiagramKind kind) {
+  final read = readDraft(kind.starter);
+  if (read is DraftOk) return read.draft;
+  return switch (kind) {
+    DiagramKind.pie => const PieDraft(),
+    DiagramKind.sequence => const SequenceDraft(),
+    _ => const FlowchartDraft(),
+  };
+}
+
+/// The builder: a form for the diagram's parts, the preview of what they
+/// draw and, on the desktop, the Mermaid text written.
+final class DiagramBuilder extends StatefulWidget {
+  /// A builder for [kind]; [dialog] when it is the desktop's dialog.
+  const new({required this.kind, required this.dialog, super.key});
+
+  /// The kind being made.
+  final DiagramKind kind;
+
+  /// Whether it sits in a dialog rather than on a page of its own.
+  final bool dialog;
+
+  @override
+  State<DiagramBuilder> createState() => _DiagramBuilderState();
+}
+
+final class _DiagramBuilderState extends State<DiagramBuilder> {
+  late final DiagramBuilderController _controller = DiagramBuilderController(
+    starterDraft(widget.kind),
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  String get _title => switch (widget.kind) {
+    DiagramKind.pie => AppStrings.diagramBuilderTitlePie,
+    DiagramKind.sequence => AppStrings.diagramBuilderTitleSequence,
+    _ => AppStrings.diagramBuilderTitleFlowchart,
+  };
+
+  DiagramStyle _style(BuildContext context) {
+    final theme = markdownThemeOf(context);
+    return DiagramStyle(
+      fontSize: theme.body.fontSize ?? 14,
+      fontFamily: theme.body.fontFamily,
+      palette: DiagramPalette.of(Theme.of(context).brightness),
+    );
+  }
+
+  void _insert() {
+    if (!_controller.draft.isComplete) return;
+    Navigator.of(context).pop(writeDraft(_controller.draft));
+  }
+
+  Future<void> _askDiscard() async {
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(AppStrings.diagramBuilderDiscardTitle),
+        content: Text(AppStrings.diagramBuilderDiscardBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: Text(AppStrings.diagramBuilderKeepEditing),
+          ),
+          TextButton(
+            key: const Key('builder-discard'),
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(AppStrings.diagramBuilderDiscard),
+          ),
+        ],
+      ),
+    );
+    if (discard == true && mounted) Navigator.of(context).pop();
+  }
+
+  Widget _form() => switch (widget.kind) {
+    DiagramKind.pie => PieForm(controller: _controller),
+    DiagramKind.sequence => SequenceForm(controller: _controller),
+    _ => FlowchartForm(controller: _controller),
+  };
+
+  Widget _preview(BuildContext context) => DiagramBuilderPreview(
+    controller: _controller,
+    style: _style(context),
+    handlesFor: widget.kind == DiagramKind.flowchart
+        ? (draft) => flowchartHandles(_controller)
+        : null,
+  );
+
+  Widget _insertButton() => ListenableBuilder(
+    listenable: _controller,
+    builder: (context, _) => FilledButton(
+      key: const Key('builder-insert'),
+      onPressed: _controller.draft.isComplete ? _insert : null,
+      child: Text(AppStrings.diagramBuilderInsert),
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final body = widget.dialog ? _dialogBody(context) : _pageBody(context);
+    return ListenableBuilder(
+      listenable: _controller,
+      builder: (context, child) => PopScope<Object?>(
+        canPop: !_controller.isDirty,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) unawaited(_askDiscard());
+        },
+        child: child!,
+      ),
+      child: CallbackShortcuts(
+        bindings: {
+          const SingleActivator(LogicalKeyboardKey.enter, control: true):
+              _insert,
+          const SingleActivator(LogicalKeyboardKey.enter, meta: true): _insert,
+        },
+        child: body,
+      ),
+    );
+  }
+
+  Widget _pageBody(BuildContext context) {
+    final height = MediaQuery.sizeOf(context).height;
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          key: const Key('builder-close'),
+          tooltip: AppStrings.diagramBuilderClose,
+          icon: const Icon(Icons.close),
+          onPressed: () => Navigator.of(context).maybePop(),
+        ),
+        title: Text(_title),
+        actions: [_insertButton(), const SizedBox(width: 12)],
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+            child: SizedBox(
+              height: (height * 0.34).clamp(140.0, 320.0),
+              child: _preview(context),
+            ),
+          ),
+          Expanded(child: _form()),
+        ],
+      ),
+    );
+  }
+
+  Widget _dialogBody(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final theme = Theme.of(context);
+    return SizedBox(
+      key: const Key('diagram-builder-body'),
+      width: math.min(960, size.width - 48),
+      height: math.min(640, size.height - 48),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 8, 16, 4),
+            child: Row(
+              children: [
+                IconButton(
+                  key: const Key('builder-close'),
+                  tooltip: AppStrings.diagramBuilderClose,
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Navigator.of(context).maybePop(),
+                ),
+                Expanded(
+                  child: Semantics(
+                    header: true,
+                    child: Text(_title, style: theme.textTheme.titleLarge),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Divider(height: 1),
+          Expanded(
+            child: Row(
+              children: [
+                Expanded(child: _form()),
+                const VerticalDivider(width: 1),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      children: [
+                        Expanded(child: _preview(context)),
+                        const SizedBox(height: 8),
+                        SizedBox(
+                          height: 140,
+                          child: BuilderTextView(controller: _controller),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Divider(height: 1),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  child: Text(AppStrings.actionCancel),
+                ),
+                const SizedBox(width: 8),
+                _insertButton(),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
