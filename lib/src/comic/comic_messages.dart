@@ -30,6 +30,18 @@ final class ComicPageRequest extends ComicRequest {
   final int index;
 }
 
+/// The pages the reader is on, which the worker serves first.
+final class ComicFocusRequest extends ComicRequest {
+  /// The reader is on pages [first] to [last], from 0.
+  const new(this.first, this.last);
+
+  /// The first page in view.
+  final int first;
+
+  /// The last page in view.
+  final int last;
+}
+
 /// Close the archive and end.
 final class ComicCloseRequest extends ComicRequest {
   /// Asks the worker to end.

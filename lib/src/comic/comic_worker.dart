@@ -2,7 +2,9 @@
 ///
 /// The UI isolate never touches the archive: it asks, and the worker answers.
 /// The worker serves a page the moment it is asked for — a request goes
-/// ahead of the pass — and between requests it makes the pass:
+/// ahead of the pass — and between requests it makes the pass. Of the
+/// requests waiting it serves first the ones for the pages the reader is
+/// on, then the newest (`comic_request_order.dart`):
 ///
 ///  * a cheap archive (zip, tar, RAR by file) has each page's size read from
 ///    the first 64 KiB of the page, in reading order;
@@ -28,6 +30,7 @@ import 'package:niman/src/comic/comic_key.dart';
 import 'package:niman/src/comic/comic_manifest.dart';
 import 'package:niman/src/comic/comic_messages.dart';
 import 'package:niman/src/comic/comic_refused.dart';
+import 'package:niman/src/comic/comic_request_order.dart';
 import 'package:niman/src/comic/picture_size.dart';
 
 /// What a page's size is read from: enough for any header but a JPEG with a
@@ -92,6 +95,7 @@ final class ComicWorker {
   ComicArchive? _archive;
   Completer<void>? _wake;
   Timer? _heartbeat;
+  ({int first, int last})? _focus;
   DateTime _posted = DateTime.now();
   bool _closing = false;
   bool _settled = false;
@@ -124,6 +128,8 @@ final class ComicWorker {
     switch (message) {
       case final ComicPageRequest request:
         _waiting.add(request);
+      case final ComicFocusRequest focus:
+        _focus = (first: focus.first, last: focus.last);
       case ComicCloseRequest():
         _closing = true;
     }
@@ -200,7 +206,7 @@ final class ComicWorker {
   Future<void> _loop() async {
     while (!_closing) {
       if (_waiting.isNotEmpty) {
-        await _serve(_waiting.removeFirst());
+        await _serve(takeNextComicRequest(_waiting, _focus));
       } else if (_pending.isNotEmpty) {
         await _step();
         if (_waiting.isEmpty && !_closing) await _sleep(_start.passDelay);

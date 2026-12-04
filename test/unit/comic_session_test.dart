@@ -281,6 +281,45 @@ void main() {
     );
   });
 
+  group('the page the reader is on', () {
+    test('is served ahead of the pages asked for before it', () async {
+      // A page that takes a while to unpack holds the worker while the rest
+      // are asked for, so they wait together.
+      final session = await open(
+        writeTestComic(p.join(dir.path, 'f.cbz'), {
+          'p000.bin': Uint8List(40 << 20),
+          for (var i = 1; i < 30; i++)
+            'p${i.toString().padLeft(3, '0')}.png': testPng(10 + i, 20),
+        }).path,
+      );
+      final done = <int>[];
+      Future<void> ask(int index) =>
+          session.page(index).then<void>((_) => done.add(index));
+      final all = [for (var i = 0; i <= 20; i++) ask(i)];
+      // Neither the first asked nor the last: first in first out would serve
+      // it late, and so would last in first out.
+      session.focus(10, 11);
+      await Future.wait(all);
+      expect(done, hasLength(21));
+      expect(done.indexOf(10), lessThan(done.indexOf(1)));
+      expect(done.indexOf(10), lessThan(done.indexOf(20)));
+      expect(done.indexOf(11), lessThan(done.indexOf(19)));
+    });
+
+    test(
+      'is told to a session that is open, and to none that is closed',
+      () async {
+        final session = await open(zip(5).path);
+        session
+          ..focus(0, 1)
+          ..focus(3, 3);
+        expect(await session.page(3), testPng(13, 20));
+        await session.close();
+        session.focus(0, 0);
+      },
+    );
+  });
+
   group('the cache of a cheap archive', () {
     test('holds the manifest once the pass is done, and no page', () async {
       final file = zip(6);

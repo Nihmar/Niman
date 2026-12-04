@@ -66,7 +66,11 @@ Hence two kinds of archive (`lib/src/comic/comic_costly.dart`):
   `TransferableTypedData` (no copy); a page asked for goes ahead of the
   background pass that measures the pages' sizes (`picture_size.dart`:
   JPEG, PNG, GIF, WebP, BMP headers, no decode), which arrive in `sizes`.
-  A page the reader cannot read, or that makes the reader
+  Of the pages waiting, the worker serves first those in `ComicSession.focus`
+  (the pages the pane tells it the reader is on, nearest the first one
+  first), else the newest asked for (`comic_request_order.dart`), so after
+  a fast run of turns the page the reader lands on does not queue behind
+  the ones skipped. A page the reader cannot read, or that makes the reader
   throw where nothing awaits it (a zip entry with an unsupported method),
   fails alone: the pass goes on and the comic stays open. Closing the comic
   kills the isolate.

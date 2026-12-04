@@ -188,6 +188,7 @@ final class ComicPaneState extends State<ComicPane> {
         _fraction = place.fraction;
         _here.value = (first: _page, last: _page);
       });
+      session.focus(_page, _page);
       _anchorTaken = widget.anchor;
       _annotating.areas.flash(place);
       tracker.placed(place);
@@ -212,6 +213,7 @@ final class ComicPaneState extends State<ComicPane> {
     _page = place.page.clamp(1, session.pageCount) - 1;
     _fraction = comicFractionOf(place);
     _here.value = (first: _page, last: _page);
+    session.focus(_page, _page);
     _annotating.areas.flash(place);
     void show() => _readerKey.currentState?.jumpTo(_page, fraction: _fraction);
     if (afterBuild) {
@@ -270,6 +272,7 @@ final class ComicPaneState extends State<ComicPane> {
     _page = place.first;
     _fraction = place.fraction;
     _here.value = (first: place.first, last: place.last);
+    _session?.focus(place.first, place.last);
     _tracker.moved(PdfLocation(page: _page + 1, fraction: _fraction));
   }
 

@@ -4,8 +4,9 @@
 /// nothing here touches a file: `open` starts it and waits until the comic
 /// is open, `page` asks it for a page, and the sizes of the pages arrive in
 /// `sizes` as its pass measures them. A page asked for is served before the
-/// pass goes on. `close` lets the worker close the archive; on Windows a
-/// file left open cannot be deleted, so a session is always closed.
+/// pass goes on, those the reader is on (`focus`) before the others. `close`
+/// lets the worker close the archive; on Windows a file left open cannot be
+/// deleted, so a session is always closed.
 library;
 
 import 'dart:async';
@@ -152,6 +153,15 @@ final class ComicSession {
     _waiting[id] = completer;
     _requests.send(ComicPageRequest(id, index));
     return completer.future;
+  }
+
+  /// Tells the worker the reader is on pages [first] to [last] (from 0): of
+  /// the pages asked for and not yet served, those are served first, and
+  /// after them the newest asked for, so a page the reader has moved past
+  /// does not hold up the one they have reached.
+  void focus(int first, int last) {
+    if (isClosed || !_opened.isCompleted) return;
+    _requests.send(ComicFocusRequest(first, last));
   }
 
   /// Closes the comic: the worker closes the archive and ends, and this
