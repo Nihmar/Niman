@@ -434,6 +434,10 @@ final class HindiStrings extends Strings {
   String get epubMoreTooltip => 'इस पुस्तक के लिए और';
   @override
   String get epubShowControlsHint => 'नियंत्रण दिखाएँ';
+  @override
+  String get epubStatusClockTitle => 'पूर्ण स्क्रीन में समय';
+  @override
+  String get epubStatusBatteryTitle => 'पूर्ण स्क्रीन में बैटरी';
 
   // Books: read aloud (#1276).
   @override

@@ -161,6 +161,13 @@ final class _SettingsAppearanceScreenState
     if (mounted) setState(() => _closeToTray = enabled);
   }
 
+  /// Keeps [look] as the books' look: the switches under the look's row
+  /// (#1414), which an open book follows at once.
+  Future<void> _setEpubLook(EpubLook look) async {
+    await widget.controller.librarySettings.setEpubLook(look);
+    if (mounted) setState(() => _epubLook = look);
+  }
+
   @override
   Widget build(BuildContext context) {
     return SettingsAreaShell(
@@ -219,6 +226,26 @@ final class _SettingsAppearanceScreenState
                 value: epubLookSummary(_epubLook),
                 onTap: () => unawaited(_editEpubLook(menuAnchorOf(row))),
               ),
+            ),
+          ),
+          // Full screen has no system status bar (#1414): the reader asks
+          // here for the clock and the battery on the book instead.
+          HighlightRow(
+            key: SettingsKeys.epubStatusClock,
+            child: SettingsSwitchRow(
+              title: AppStrings.epubStatusClockTitle,
+              value: _epubLook.showClock,
+              onChanged: (on) =>
+                  unawaited(_setEpubLook(_epubLook.copyWith(showClock: on))),
+            ),
+          ),
+          HighlightRow(
+            key: SettingsKeys.epubStatusBattery,
+            child: SettingsSwitchRow(
+              title: AppStrings.epubStatusBatteryTitle,
+              value: _epubLook.showBattery,
+              onChanged: (on) =>
+                  unawaited(_setEpubLook(_epubLook.copyWith(showBattery: on))),
             ),
           ),
           // The window's × (#209): the desktops only, where there is a

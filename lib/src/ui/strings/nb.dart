@@ -443,6 +443,10 @@ final class NorwegianStrings extends Strings {
   String get epubMoreTooltip => 'Mer for denne boken';
   @override
   String get epubShowControlsHint => 'Vis kontrollene';
+  @override
+  String get epubStatusClockTitle => 'Klokke i fullskjerm';
+  @override
+  String get epubStatusBatteryTitle => 'Batteri i fullskjerm';
 
   // Books: read aloud (#1276).
   @override

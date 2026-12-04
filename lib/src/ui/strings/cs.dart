@@ -443,6 +443,10 @@ final class CzechStrings extends Strings {
   String get epubMoreTooltip => 'Další akce pro tuto knihu';
   @override
   String get epubShowControlsHint => 'Zobrazit ovládací prvky';
+  @override
+  String get epubStatusClockTitle => 'Čas na celé obrazovce';
+  @override
+  String get epubStatusBatteryTitle => 'Baterie na celé obrazovce';
 
   // Books: read aloud (#1276).
   @override

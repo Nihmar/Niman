@@ -240,6 +240,10 @@ abstract base class Strings {
   String get epubMoreTooltip;
   String get epubShowControlsHint;
 
+  // Books: the clock and the battery in full screen (#1414).
+  String get epubStatusClockTitle;
+  String get epubStatusBatteryTitle;
+
   // Books: read aloud (#1276).
   String get readAloud;
   String get readAloudFromHere;

@@ -410,6 +410,10 @@ final class ChineseStrings extends Strings {
   String get epubMoreTooltip => '本书的更多操作';
   @override
   String get epubShowControlsHint => '显示控制栏';
+  @override
+  String get epubStatusClockTitle => '全屏时间';
+  @override
+  String get epubStatusBatteryTitle => '全屏电池';
 
   // Books: read aloud (#1276).
   @override

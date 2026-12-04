@@ -452,6 +452,10 @@ final class SpanishStrings extends Strings {
   String get epubMoreTooltip => 'Más para este libro';
   @override
   String get epubShowControlsHint => 'Mostrar los controles';
+  @override
+  String get epubStatusClockTitle => 'Hora a pantalla completa';
+  @override
+  String get epubStatusBatteryTitle => 'Batería a pantalla completa';
 
   // Books: read aloud (#1276).
   @override

@@ -87,9 +87,11 @@ Read the EPUB with what the app has, draw it with the app's read view.
   `EpubLooks.revision`.
 - The books' look — `lib/src/epub/epub_look.dart`: `EpubLook` (theme id
   or null for the app's, `AppBrightness` or null for the app's,
-  `EpubFont`, text scale), four device keys of the library's settings
-  (`epubTheme`, `epubBrightness`, `epubFont`, `epubTextScale`), part of
-  `LibraryConfig` as `epubLook`. `LibrarySession.librarySettings`'
+  `EpubFont`, text scale, what the progress line shows, and whether full
+  screen keeps the clock and the battery), every key a device key of the
+  library's settings (`epubTheme`, `epubBrightness`, `epubFont`,
+  `epubTextScale`, `epubProgress`, `epubShowClock`, `epubShowBattery`),
+  part of `LibraryConfig` as `epubLook`. `LibrarySession.librarySettings`'
   `epubLook` / `setEpubLook` read and keep it; the session publishes it, with the
   theme it names resolved (a custom theme from the app database, none
   when it is gone), to the global `EpubLooks` (`epub_looks.dart`) when
@@ -106,11 +108,14 @@ Read the EPUB with what the app has, draw it with the app's read view.
 - `lib/src/ui/epub_look_sheet.dart` — `showEpubLookSheet` /
   `EpubLookPanel`: theme and brightness dropdowns, a chip per face (each
   named in itself), a text-size slider that publishes to `EpubLooks`
-  while it moves and keeps the size when let go. The book's **Aa**
+  while it moves and keeps the size when let go, and a switch each for
+  the clock and the battery in full screen (#1414). The book's **Aa**
   button opens it (`EpubPane.onEditLook`, from the shell through
   `ShellDetailPane` / `AttachmentView`), and so does Settings →
   Appearance → *Book appearance* (`SettingsKeys.epubLook`, in the
-  settings search too), whose value is `epubLookSummary`.
+  settings search too), whose value is `epubLookSummary`; the two status
+  switches are rows of their own under it (`SettingsKeys.epubStatusClock`,
+  `SettingsKeys.epubStatusBattery`, in the search too).
 - `lib/src/ui/attachment_bar.dart` — `AttachmentBar`, the row under
   every attachment, with an `actions` slot left of *Open in default
   app*. The book puts its **Aa** and **Outline** buttons there (Outline
@@ -375,10 +380,24 @@ finger, and any pointer while a selection is held.
 - 0 → 2: the button, `immersive: true`, the controls hidden; a tap or the
   hairline floats the row over the book's bottom (`EpubChrome`, a
   `Material` in a `Stack`, nothing resized), the next tap or a drag of the
-  page hides it, and a pointer shows it from the bottom band.
+  page hides it, and a pointer shows it from the bottom band. The clock and
+  the battery, when the look asks for them, sit above the hairline
+  (`EpubStatusLine`, below).
 - Back, Esc and the row's button give the screen back, the controls shown.
   Only a change of `immersive` calls `applyFullScreen`, so reading never
   touches the window or Android's bars.
+
+`epub_status_line.dart` — `EpubStatusLine` is what full screen wears in the
+system status bar's place when the look asks for it (#1414): a row over the
+hairline, the clock at one end, in the device's 12 or 24 hour reading
+(`MaterialLocalizations.formatTimeOfDay`), the battery at the other — the
+nearest bar and `73%`, from `battery_plus`. A timer set for the next minute
+moves the clock and reads the level again; a device that cannot report one
+(a desktop without a battery) leaves the battery out. The pane builds the
+line only in full screen (`EpubControls.immersive`) and hands it to
+`EpubChrome` as `status`, laid above the hairline; the switches reach it
+through `EpubLooks.revision` as the rest of the look does, and both readings
+can be handed in, so a test needs neither a clock nor a battery.
 
 `epub_line_keeper.dart` — `EpubLineKeeper` notes the view's global top
 before the pane moves and, after the frame, scrolls by the move, so the
@@ -392,7 +411,8 @@ the chapter's track along its top edge) stays at the bottom in every
 state.
 
 Tests: `test/widget/epub_bar_test.dart`, `test/widget/epub_controls_test.dart`,
-`test/widget/read_text_tap_test.dart`, `test/widget/epub_pane_test.dart`.
+`test/widget/read_text_tap_test.dart`, `test/widget/epub_pane_test.dart`,
+`test/widget/epub_status_line_test.dart`.
 
 ## Later, maybe
 

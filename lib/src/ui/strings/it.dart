@@ -453,6 +453,10 @@ final class ItalianStrings extends Strings {
   String get epubMoreTooltip => 'Altro sul libro';
   @override
   String get epubShowControlsHint => 'Mostra i comandi';
+  @override
+  String get epubStatusClockTitle => 'Ora a schermo intero';
+  @override
+  String get epubStatusBatteryTitle => 'Batteria a schermo intero';
 
   // Books: read aloud (#1276).
   @override

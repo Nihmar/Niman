@@ -450,6 +450,10 @@ final class CatalanStrings extends Strings {
   String get epubMoreTooltip => 'Més per a aquest llibre';
   @override
   String get epubShowControlsHint => 'Mostra els controls';
+  @override
+  String get epubStatusClockTitle => 'Hora a pantalla completa';
+  @override
+  String get epubStatusBatteryTitle => 'Bateria a pantalla completa';
 
   // Books: read aloud (#1276).
   @override

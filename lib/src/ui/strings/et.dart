@@ -440,6 +440,10 @@ final class EstonianStrings extends Strings {
   String get epubMoreTooltip => 'Veel selle raamatu jaoks';
   @override
   String get epubShowControlsHint => 'Näita juhtnuppe';
+  @override
+  String get epubStatusClockTitle => 'Kell täisekraanil';
+  @override
+  String get epubStatusBatteryTitle => 'Aku täisekraanil';
 
   // Books: read aloud (#1276).
   @override

@@ -444,6 +444,10 @@ final class LithuanianStrings extends Strings {
   String get epubMoreTooltip => 'Daugiau šiai knygai';
   @override
   String get epubShowControlsHint => 'Rodyti valdiklius';
+  @override
+  String get epubStatusClockTitle => 'Laikas visame ekrane';
+  @override
+  String get epubStatusBatteryTitle => 'Baterija visame ekrane';
 
   // Books: read aloud (#1276).
   @override

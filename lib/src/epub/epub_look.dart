@@ -1,6 +1,7 @@
 /// How the library's books look (#280): their own theme, brightness, font
-/// and text size, apart from the notes', and which view their progress
-/// line shows (#1275).
+/// and text size, apart from the notes', which view their progress line
+/// shows (#1275), and whether full screen keeps the clock and the battery
+/// in view.
 ///
 /// Device settings of the library, kept per library as the note text size
 /// is: a size picked on a phone means nothing on a desktop, and a custom
@@ -47,6 +48,8 @@ final class EpubLook {
     this.font = EpubFont.literata,
     this.textScale = defaultTextScale,
     this.progress = EpubProgressView.chapter,
+    this.showClock = false,
+    this.showBattery = false,
   });
 
   /// Reads the keys out of the library's settings. A value that is
@@ -63,6 +66,8 @@ final class EpubLook {
       font: EpubFont.fromName(json[fontKey]),
       textScale: normalizeBookTextScale(json[textScaleKey]),
       progress: EpubProgressView.fromName(json[progressKey]),
+      showClock: json[showClockKey] == true,
+      showBattery: json[showBatteryKey] == true,
     );
   }
 
@@ -81,6 +86,12 @@ final class EpubLook {
   /// See [themeKey].
   static const String progressKey = 'epubProgress';
 
+  /// See [themeKey].
+  static const String showClockKey = 'epubShowClock';
+
+  /// See [themeKey].
+  static const String showBatteryKey = 'epubShowBattery';
+
   /// Every key, for the settings' known and device key lists.
   static const Set<String> keys = {
     themeKey,
@@ -88,6 +99,8 @@ final class EpubLook {
     fontKey,
     textScaleKey,
     progressKey,
+    showClockKey,
+    showBatteryKey,
   };
 
   /// The id of the theme the books wear (`AppTheme.id`), or null for the
@@ -107,6 +120,15 @@ final class EpubLook {
   /// picked.
   final EpubProgressView progress;
 
+  /// Whether full screen shows the time of day over the book: the system
+  /// status bar is gone there, and with it the clock.
+  final bool showClock;
+
+  /// Whether full screen shows the battery over the book, beside the
+  /// clock; a device without one, or one that cannot read it, leaves it
+  /// out.
+  final bool showBattery;
+
   /// A copy with the given fields replaced; [clearTheme] and
   /// [clearBrightness] put those back to the app's.
   EpubLook copyWith({
@@ -117,12 +139,16 @@ final class EpubLook {
     EpubFont? font,
     double? textScale,
     EpubProgressView? progress,
+    bool? showClock,
+    bool? showBattery,
   }) => EpubLook(
     theme: clearTheme ? null : theme ?? this.theme,
     brightness: clearBrightness ? null : brightness ?? this.brightness,
     font: font ?? this.font,
     textScale: textScale ?? this.textScale,
     progress: progress ?? this.progress,
+    showClock: showClock ?? this.showClock,
+    showBattery: showBattery ?? this.showBattery,
   );
 
   /// The keys as the settings hold them; the app's theme and brightness
@@ -133,6 +159,8 @@ final class EpubLook {
     fontKey: font.name,
     textScaleKey: textScale,
     progressKey: progress.name,
+    showClockKey: showClock,
+    showBatteryKey: showBattery,
   };
 
   @override
@@ -142,8 +170,18 @@ final class EpubLook {
       other.brightness == brightness &&
       other.font == font &&
       other.textScale == textScale &&
-      other.progress == progress;
+      other.progress == progress &&
+      other.showClock == showClock &&
+      other.showBattery == showBattery;
 
   @override
-  int get hashCode => Object.hash(theme, brightness, font, textScale, progress);
+  int get hashCode => Object.hash(
+    theme,
+    brightness,
+    font,
+    textScale,
+    progress,
+    showClock,
+    showBattery,
+  );
 }

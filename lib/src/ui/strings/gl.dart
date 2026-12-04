@@ -449,6 +449,10 @@ final class GalicianStrings extends Strings {
   String get epubMoreTooltip => 'Máis para este libro';
   @override
   String get epubShowControlsHint => 'Amosar os controis';
+  @override
+  String get epubStatusClockTitle => 'Hora a pantalla completa';
+  @override
+  String get epubStatusBatteryTitle => 'Batería a pantalla completa';
 
   // Books: read aloud (#1276).
   @override

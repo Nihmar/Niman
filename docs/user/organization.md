@@ -595,13 +595,22 @@ library.
 - **Full screen**: the full-screen button on the book's row reads it over
   the whole screen — the window goes full screen on the desktop, and the
   system bars step aside on Android — with the controls hidden: only the
-  book and the thin line. A tap on the text or the line shows the row
+  book and the thin line, plus the clock and the battery when they are on
+  (next). A tap on the text or the line shows the row
   over the bottom of the book, without moving the text; the next tap, or
   scrolling, hides it again. With a mouse, the row shows while the
   pointer is at the bottom of the screen; with the keyboard, `Tab`
   reaches the line and `Enter` shows the row. The row's full-screen
   button, **Esc** on the desktop or **Back** on Android leaves full
   screen, the book still where you were reading.
+- **The clock and the battery**: full screen has no system status bar, so
+  the book can carry the time of day and the battery level in its place.
+  Each has its own switch — **Time in full screen** and **Battery in full
+  screen** — in **Settings → Appearance** under the books' look, and in
+  the **Aa** sheet while a book is open, so the change shows at once. The
+  two sit in a small line above the progress hairline, the clock at one
+  end and the battery at the other, and keep up as the book is read. A
+  device without a battery, or one that cannot read it, shows none.
 - **Reading a book aloud** (Android, for now — see
   [platforms](platforms.md#reading-a-book-aloud)): *Read aloud* (in the
   book's **⋯** sheet on a phone, a speaker on its row on a tablet) reads

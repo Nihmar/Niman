@@ -51,4 +51,35 @@ void main() {
     expect(find.byKey(const Key('epub-look-sheet')), findsNothing);
     expect(find.text('Monospace · 100%'), findsOneWidget);
   });
+
+  testWidgets('the clock and the battery have a switch each (#1414)', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 2000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: SettingsBody(controller: controller)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('settings-area-appearance')));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.byKey(SettingsKeys.epubStatusClock));
+    await tester.tap(find.byKey(SettingsKeys.epubStatusClock));
+    await tester.pumpAndSettle();
+    expect((await controller.epubLook).showClock, isTrue);
+    expect((await controller.epubLook).showBattery, isFalse);
+
+    await tester.tap(find.byKey(SettingsKeys.epubStatusBattery));
+    await tester.pumpAndSettle();
+    expect((await controller.epubLook).showBattery, isTrue);
+
+    await tester.tap(find.byKey(SettingsKeys.epubStatusClock));
+    await tester.pumpAndSettle();
+    expect((await controller.epubLook).showClock, isFalse);
+    expect((await controller.epubLook).showBattery, isTrue);
+  });
 }

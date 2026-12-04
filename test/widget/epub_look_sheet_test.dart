@@ -113,6 +113,28 @@ void main() {
     expect(slider.divisions, 34, reason: 'steps of 5%');
   });
 
+  testWidgets('the clock and the battery are picked on the book (#1414)', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.ensureVisible(find.byKey(const Key('epub-look-clock')));
+    await tester.tap(find.byKey(const Key('epub-look-clock')));
+    await tester.pumpAndSettle();
+    expect((await session.epubLook).showClock, isTrue);
+    expect(EpubLooks.look.showClock, isTrue);
+
+    await tester.ensureVisible(find.byKey(const Key('epub-look-battery')));
+    await tester.tap(find.byKey(const Key('epub-look-battery')));
+    await tester.pumpAndSettle();
+    expect((await session.epubLook).showBattery, isTrue);
+
+    // Each goes off on its own, the other staying.
+    await tester.tap(find.byKey(const Key('epub-look-clock')));
+    await tester.pumpAndSettle();
+    expect((await session.epubLook).showClock, isFalse);
+    expect((await session.epubLook).showBattery, isTrue);
+  });
+
   testWidgets("a custom theme gone since it was picked reads as the app's", (
     tester,
   ) async {

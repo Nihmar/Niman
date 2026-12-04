@@ -441,6 +441,10 @@ final class IcelandicStrings extends Strings {
   String get epubMoreTooltip => 'Meira fyrir þessa bók';
   @override
   String get epubShowControlsHint => 'Sýna stjórntækin';
+  @override
+  String get epubStatusClockTitle => 'Klukka á fullum skjá';
+  @override
+  String get epubStatusBatteryTitle => 'Hleðsla á fullum skjá';
 
   // Books: read aloud (#1276).
   @override

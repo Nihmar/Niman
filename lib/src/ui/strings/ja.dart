@@ -414,6 +414,10 @@ final class JapaneseStrings extends Strings {
   String get epubMoreTooltip => 'この本のその他の操作';
   @override
   String get epubShowControlsHint => 'コントロールを表示';
+  @override
+  String get epubStatusClockTitle => '全画面の時刻';
+  @override
+  String get epubStatusBatteryTitle => '全画面のバッテリー';
 
   // Books: read aloud (#1276).
   @override

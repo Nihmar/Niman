@@ -443,6 +443,10 @@ final class EnglishStrings extends Strings {
   String get epubMoreTooltip => 'More for this book';
   @override
   String get epubShowControlsHint => 'Show the controls';
+  @override
+  String get epubStatusClockTitle => 'Time in full screen';
+  @override
+  String get epubStatusBatteryTitle => 'Battery in full screen';
 
   // Books: read aloud (#1276).
   @override
