@@ -6,8 +6,8 @@ import 'package:niman/src/comic/comic_info.dart';
 import 'package:niman/src/comic/comic_manga.dart';
 import 'package:niman/src/comic/picture_size.dart';
 
-/// How many of the first known page sizes the shape of a strip is judged
-/// from: the cover and a credits page may not be tall, the rest is.
+/// How many of the first pages the shape of a strip is judged from: the cover
+/// and a credits page may not be tall, the rest is.
 const int _sampled = 10;
 
 /// How many times its width a page is tall to be a slice of a strip.
@@ -35,7 +35,11 @@ enum ComicRecognised {
 /// ComicRack writes `Yes` for a manga, and `No` is what most tools write for
 /// a comic that did not say, so it asks for nothing. A `Format` that names a
 /// webtoon or a web comic says a strip; failing that, a strip is what pages
-/// mostly taller than two and a half times their width are.
+/// mostly taller than two and a half times their width are. That is judged
+/// from the comic's first ten pages (fewer when it has fewer), by their
+/// place and not by the order their sizes arrive in, and only once all of
+/// them are measured: until then it says nothing, so a hint does not flip
+/// as the sizes come in.
 Set<ComicRecognised> comicRecognisedOf(
   ComicInfo? info,
   List<PictureSize?> sizes,
@@ -56,7 +60,9 @@ Set<ComicRecognised> comicRecognisedOf(
 }
 
 bool _tallPages(List<PictureSize?> sizes) {
-  final known = sizes.whereType<PictureSize>().take(_sampled).toList();
+  final sampled = sizes.take(_sampled).toList();
+  final known = sampled.whereType<PictureSize>().toList();
+  if (known.length < sampled.length) return false;
   final tall = known.where((s) => s.height > s.width * _tallRatio).length;
   return tall >= _fewestTall && tall * 2 > known.length;
 }

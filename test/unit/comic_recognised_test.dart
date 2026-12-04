@@ -42,6 +42,43 @@ void main() {
     });
   });
 
+  test('strips are judged from the first ten pages, once all are known', () {
+    const tall = (width: 100, height: 400);
+    const wide = (width: 400, height: 100);
+    // Ten pages measured, the later ones not yet: enough to judge.
+    expect(comicRecognisedOf(null, [...List.filled(10, tall), null, null]), {
+      ComicRecognised.strips,
+    });
+    // A page of the ten not measured yet: no hint, whatever the others say.
+    expect(
+      comicRecognisedOf(null, [
+        tall,
+        tall,
+        tall,
+        null,
+        ...List.filled(8, tall),
+      ]),
+      isEmpty,
+    );
+    expect(
+      comicRecognisedOf(null, [tall, tall, tall, tall, null, wide, wide]),
+      isEmpty,
+    );
+    // Sizes known out of order, beyond the first ten: they do not count.
+    expect(
+      comicRecognisedOf(null, [
+        ...List.filled(10, wide),
+        ...List.filled(5, tall),
+      ]),
+      isEmpty,
+    );
+    // A comic of fewer pages is judged from all of them.
+    expect(comicRecognisedOf(null, [wide, tall, tall, tall]), {
+      ComicRecognised.strips,
+    });
+    expect(comicRecognisedOf(null, [wide, tall, tall, wide]), isEmpty);
+  });
+
   test('a manga that is a webtoon is both', () {
     expect(
       comicRecognisedOf(

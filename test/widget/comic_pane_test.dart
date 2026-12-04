@@ -19,6 +19,7 @@ import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/comic/comic_options.dart';
 import 'package:niman/src/comic/comic_recognised.dart';
+import 'package:niman/src/comic/picture_size.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/theme.dart';
@@ -691,6 +692,29 @@ void main() {
       // 400 wide: page 1 is 1200 high, pages 2 and on 600: page 3 starts at
       // 1800.
       expect(scrolled(tester).dy, closeTo(1800, 1));
+    });
+
+    comicTest('a batch of sizes that makes the comic a stream keeps the page '
+        'read to, not the one the pane last built with', (tester) async {
+      look();
+      final state = await pump(tester, comic(12), measured: true);
+      expect(find.byType(ComicStreamView), findsNothing);
+      tester.state<ComicReadingState>(find.byType(ComicReading)).jumpTo(7);
+      await tester.pumpAndSettle();
+      expect(state.page, 8);
+      // The pane was built with the first page, and follows the reader
+      // without rebuilding. Ten tall pages are what a strip is; the pass is
+      // done, so the batch is made here.
+      (state.session!.sizes as ValueNotifier<List<PictureSize?>>).value =
+          List.filled(12, (width: 40, height: 200));
+      await tester.pumpAndSettle();
+      expect(find.byType(ComicStreamView), findsOneWidget);
+      final view = tester.state<ComicStreamViewState>(
+        find.byType(ComicStreamView),
+      );
+      expect(view.place.page, 7);
+      expect(state.page, 8);
+      expect(pictureOf(7), findsOneWidget);
     });
   });
 

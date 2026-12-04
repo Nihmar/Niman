@@ -112,7 +112,16 @@ void main() {
 
     test('pages that are mostly tall are a stream', () {
       expect(comicHintsOf(null, _tall(3)).stream, isTrue);
-      expect(comicHintsOf(null, [null, ..._tall(5)]).stream, isTrue);
+      // Pages past the tenth are not looked at, measured or not.
+      expect(comicHintsOf(null, [..._tall(10), null]).stream, isTrue);
+    });
+
+    test('a page of the first ten not measured yet holds the hint back', () {
+      expect(comicHintsOf(null, [null, ..._tall(5)]).stream, isNull);
+      expect(
+        comicHintsOf(null, [..._tall(5), null, ..._tall(5)]).stream,
+        isNull,
+      );
     });
 
     test('pages that are not tall enough, too few or in the minority are '
@@ -127,7 +136,7 @@ void main() {
       expect(comicHintsOf(null, const []).stream, isNull);
     });
 
-    test('only the first ten known sizes are looked at', () {
+    test('only the first ten pages are looked at', () {
       const upright = (width: 800, height: 1200);
       final sizes = [..._tall(3), ...List.filled(7, upright), ..._tall(50)];
       expect(comicHintsOf(null, sizes).stream, isNull);

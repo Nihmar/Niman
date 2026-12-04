@@ -57,10 +57,12 @@ final class ComicReading extends StatefulWidget {
   /// The note column a stream is set in.
   final NoteColumn column;
 
-  /// The page the view opens on, counted from 0.
+  /// The page the reading begins on, counted from 0. Only the first is
+  /// used: from then on the reading keeps its own place, so a rebuild that
+  /// hands a place the reader has left does not take them back to it.
   final int initialPage;
 
-  /// How far down [initialPage] the view opens, in a stream.
+  /// How far down [initialPage] the reading begins, in a stream.
   final double initialFraction;
 
   /// The reader moved.
@@ -86,6 +88,13 @@ final class ComicReadingState extends State<ComicReading> {
   final GlobalKey<ComicStreamViewState> _stream =
       GlobalKey<ComicStreamViewState>();
 
+  /// Where the reading is: the widget's place to begin with, then what the
+  /// views report and what [jumpTo] shows. The widget's own is the pane's
+  /// as of its last build, and the reader has moved since; a view made when
+  /// the layout's mode changes opens here.
+  late int _page = widget.initialPage;
+  late double _fraction = widget.initialFraction;
+
   bool get _isStream => widget.layout.mode == ComicMode.stream;
 
   /// The paged view, while the comic is read in pages.
@@ -97,6 +106,8 @@ final class ComicReadingState extends State<ComicReading> {
   /// Shows the page [page] (from 0), [fraction] of the way down it in a
   /// stream.
   void jumpTo(int page, {double fraction = 0}) {
+    _page = page;
+    _fraction = fraction;
     if (_isStream) {
       stream?.showPlace((page: page, fraction: fraction));
     } else {
@@ -124,6 +135,12 @@ final class ComicReadingState extends State<ComicReading> {
     } else {
       paged?.showPage(0);
     }
+  }
+
+  void _placed(ComicReadingPlace place) {
+    _page = place.first;
+    _fraction = place.fraction;
+    widget.onPlace(place);
   }
 
   Map<ShortcutActivator, VoidCallback> _bindings() {
@@ -195,8 +212,8 @@ final class ComicReadingState extends State<ComicReading> {
         key: _stream,
         session: widget.session,
         column: widget.column,
-        initial: (page: widget.initialPage, fraction: widget.initialFraction),
-        onPlace: (place) => widget.onPlace((
+        initial: (page: _page, fraction: _fraction),
+        onPlace: (place) => _placed((
           first: place.page,
           last: place.page,
           fraction: place.fraction,
@@ -210,11 +227,11 @@ final class ComicReadingState extends State<ComicReading> {
       key: _paged,
       session: widget.session,
       views: widget.views,
-      initialPage: widget.initialPage,
+      initialPage: _page,
       // A stream scrolls up and down whatever the axis says.
       horizontal: layout.axis == ComicAxis.horizontal,
       rightToLeft: layout.rightToLeft,
-      onView: (view) => widget.onPlace((
+      onView: (view) => _placed((
         first: view.first,
         last: view.second ?? view.first,
         fraction: 0,
