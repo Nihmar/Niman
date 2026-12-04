@@ -436,6 +436,10 @@ final class TurkishStrings extends Strings {
   String get epubMoreTooltip => 'Bu kitap için daha fazlası';
   @override
   String get epubShowControlsHint => 'Denetimleri göster';
+  @override
+  String get epubStatusClockTitle => 'Tam ekranda saat';
+  @override
+  String get epubStatusBatteryTitle => 'Tam ekranda pil';
 
   // Books: read aloud (#1276).
   @override

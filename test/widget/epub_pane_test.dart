@@ -258,6 +258,37 @@ void main() {
       expect(button.onPressed, isNull);
       await tester.pumpWidget(const SizedBox());
     });
+
+    testWidgets('the clock rides over the book in full screen when asked '
+        '(#1414)', (tester) async {
+      EpubLooks.apply(const EpubLook(showClock: true));
+      await pump(tester, twoChapters(), fullScreen: fullScreen);
+      expect(
+        find.byKey(const Key('epub-status-line')),
+        findsNothing,
+        reason: 'the system status bar is still there',
+      );
+      await tester.tap(find.byKey(const Key('epub-full-screen-button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('epub-status-line')), findsOneWidget);
+      expect(find.byKey(const Key('epub-status-clock')), findsOneWidget);
+      expect(
+        find.byKey(const Key('epub-status-battery')),
+        findsNothing,
+        reason: 'the battery was not asked for',
+      );
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('neither is drawn when the look says no (#1414)', (
+      tester,
+    ) async {
+      await pump(tester, twoChapters(), fullScreen: fullScreen);
+      await tester.tap(find.byKey(const Key('epub-full-screen-button')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('epub-status-line')), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
   });
 
   testWidgets('the contents sheet jumps to the entry picked', (tester) async {

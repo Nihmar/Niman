@@ -1,6 +1,7 @@
 /// The book and what is laid around it (#621): the row, or in its place the
 /// hairline of the progress, or the player of a book read aloud — and, in
-/// full screen, the row floating over the text.
+/// full screen, the row floating over the text, with the clock and the
+/// battery over the hairline when the reader asked for them (#1414).
 ///
 /// Where the screen is not whole the row takes a row of its own under the
 /// book, and the hairline the same, smaller. In full screen the book keeps
@@ -25,6 +26,7 @@ final class EpubChrome extends StatelessWidget {
     required this.inOverlay,
     required this.onScroll,
     required this.onPointer,
+    this.status,
     super.key,
   });
 
@@ -41,6 +43,10 @@ final class EpubChrome extends StatelessWidget {
   /// The progress as a hairline; null while the book is read, or when it
   /// has no text, and the row stays.
   final Widget? hairline;
+
+  /// The clock and battery over the book in full screen (#1414), above the
+  /// hairline; null where the reader did not ask for them.
+  final Widget? status;
 
   /// The player of a book read aloud, while the voice reads: it is the
   /// control of something under way, and takes the place of the row and of
@@ -67,7 +73,20 @@ final class EpubChrome extends StatelessWidget {
   Widget build(BuildContext context) {
     // Without a hairline the row is all there is to bring the controls.
     final withRow = player == null && (shown || hairline == null);
-    final bottom = player ?? (withRow && !floating ? row : hairline);
+    final statusLine = status;
+    final Widget? bottom;
+    if (player != null) {
+      bottom = player;
+    } else if (withRow && !floating) {
+      bottom = row;
+    } else if (statusLine != null) {
+      bottom = Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [statusLine, ?hairline],
+      );
+    } else {
+      bottom = hairline;
+    }
     final page = NotificationListener<ScrollStartNotification>(
       onNotification: (start) {
         if (start.dragDetails != null) onScroll();

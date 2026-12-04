@@ -189,6 +189,8 @@ leave the file at its next write.
 | `epubFont` | `literata` | The books' face: `literata`, `serif`, `sans` or `mono` |
 | `epubProgress` | `chapter` | What the books' progress line shows: `chapter`, `book` or `time` (the time left); also set by a tap on the line |
 | `epubTextScale` | 1.0 | The books' text size (0.8–2.5, wider than the note's); also set by a pinch over a book and, with a book on screen, by the zoom keys and commands |
+| `epubShowClock` | false | Full screen shows the time of day over the book, in a small line above the progress hairline (**Settings → Appearance**, or the **Aa** sheet while reading, #1414) |
+| `epubShowBattery` | false | Full screen shows the battery level beside the clock, on its own switch; a device without a battery, or one that cannot read it, shows none |
 | `deviceNavigation` | none (= the library's `navigation`) | This device's own navigation, same shape as `navigation`, set by **Only on this device**; while there, it wins |
 | `deviceHome` | none (= the library's Home) | This device's own Home, the object `.niman/home.json` would hold, set by **Only on this device**; while there, it wins |
 

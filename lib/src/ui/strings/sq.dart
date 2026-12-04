@@ -443,6 +443,10 @@ final class AlbanianStrings extends Strings {
   String get epubMoreTooltip => 'Më shumë për këtë libër';
   @override
   String get epubShowControlsHint => 'Shfaq kontrollet';
+  @override
+  String get epubStatusClockTitle => 'Ora në ekran të plotë';
+  @override
+  String get epubStatusBatteryTitle => 'Bateria në ekran të plotë';
 
   // Books: read aloud (#1276).
   @override

@@ -34,6 +34,7 @@ import 'package:niman/src/ui/epub_places.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/epub_read_aloud_host.dart';
+import 'package:niman/src/ui/epub_status_line.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/epub_theme.dart';
 import 'package:niman/src/ui/file_marks.dart';
@@ -496,6 +497,10 @@ final class EpubPaneState extends State<EpubPane> {
   Widget _pane(BuildContext context) {
     final document = _document;
     final buffer = _buffer;
+    final look = EpubLooks.look;
+    final status = _controls.immersive && (look.showClock || look.showBattery)
+        ? EpubStatusLine(clock: look.showClock, battery: look.showBattery)
+        : null;
     return ColoredBox(
       color: Theme.of(context).colorScheme.surface,
       child: EpubChrome(
@@ -539,6 +544,7 @@ final class EpubPaneState extends State<EpubPane> {
         },
         shown: _controls.shown,
         floating: _controls.floating,
+        status: status,
         inOverlay: _controls.holdsScreen,
         onScroll: _controls.scrolled,
         onPointer: _controls.pointer,

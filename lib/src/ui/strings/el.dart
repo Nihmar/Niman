@@ -455,6 +455,10 @@ final class GreekStrings extends Strings {
   String get epubMoreTooltip => 'Περισσότερα για αυτό το βιβλίο';
   @override
   String get epubShowControlsHint => 'Εμφάνιση των χειριστηρίων';
+  @override
+  String get epubStatusClockTitle => 'Ώρα σε πλήρη οθόνη';
+  @override
+  String get epubStatusBatteryTitle => 'Μπαταρία σε πλήρη οθόνη';
 
   // Books: read aloud (#1276).
   @override

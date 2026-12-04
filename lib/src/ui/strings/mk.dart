@@ -448,6 +448,10 @@ final class MacedonianStrings extends Strings {
   String get epubMoreTooltip => 'Повеќе за оваа книга';
   @override
   String get epubShowControlsHint => 'Прикажи ги контролите';
+  @override
+  String get epubStatusClockTitle => 'Време на целосен екран';
+  @override
+  String get epubStatusBatteryTitle => 'Батерија на целосен екран';
 
   // Books: read aloud (#1276).
   @override

@@ -456,6 +456,10 @@ final class FrenchStrings extends Strings {
   String get epubMoreTooltip => 'Plus pour ce livre';
   @override
   String get epubShowControlsHint => 'Afficher les commandes';
+  @override
+  String get epubStatusClockTitle => 'Heure en plein écran';
+  @override
+  String get epubStatusBatteryTitle => 'Batterie en plein écran';
 
   // Books: read aloud (#1276).
   @override

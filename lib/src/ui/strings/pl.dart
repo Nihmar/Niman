@@ -449,6 +449,10 @@ final class PolishStrings extends Strings {
   String get epubMoreTooltip => 'Więcej dla tej książki';
   @override
   String get epubShowControlsHint => 'Pokaż elementy sterujące';
+  @override
+  String get epubStatusClockTitle => 'Godzina na pełnym ekranie';
+  @override
+  String get epubStatusBatteryTitle => 'Bateria na pełnym ekranie';
 
   // Books: read aloud (#1276).
   @override

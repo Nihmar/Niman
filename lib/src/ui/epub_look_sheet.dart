@@ -15,6 +15,7 @@ import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/library/session_epub_look.dart';
 import 'package:niman/src/ui/action_sheet.dart';
+import 'package:niman/src/ui/app_switch_list_tile.dart';
 import 'package:niman/src/ui/epub_theme.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -158,6 +159,22 @@ final class _EpubLookPanelState extends State<EpubLookPanel> {
         ),
         _fonts(look),
         _size(look),
+        // The system status bar is gone in full screen (#1414): the clock
+        // and the battery come from the book's own line instead.
+        AppSwitchListTile(
+          key: const Key('epub-look-clock'),
+          title: Text(AppStrings.epubStatusClockTitle),
+          value: look.showClock,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+          onChanged: (on) => unawaited(_set(look.copyWith(showClock: on))),
+        ),
+        AppSwitchListTile(
+          key: const Key('epub-look-battery'),
+          title: Text(AppStrings.epubStatusBatteryTitle),
+          value: look.showBattery,
+          contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+          onChanged: (on) => unawaited(_set(look.copyWith(showBattery: on))),
+        ),
         const SizedBox(height: 8),
       ],
     );

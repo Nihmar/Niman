@@ -25,6 +25,8 @@ void main() {
       font: EpubFont.serif,
       textScale: 1.25,
       progress: EpubProgressView.time,
+      showClock: true,
+      showBattery: true,
     );
     expect(look.toJson(), {
       EpubLook.themeKey: 'custom:abc',
@@ -32,10 +34,32 @@ void main() {
       EpubLook.fontKey: 'serif',
       EpubLook.textScaleKey: 1.25,
       EpubLook.progressKey: 'time',
+      EpubLook.showClockKey: true,
+      EpubLook.showBatteryKey: true,
     });
     expect(EpubLook.fromJson(look.toJson()), look);
     final config = LibraryConfig.defaults.copyWith(epubLook: look);
     expect(LibraryConfig.fromJsonMap(config.toJsonMap()), config);
+  });
+
+  test('a fresh look keeps the clock and the battery off (#1414)', () {
+    const look = EpubLook();
+    expect(look.showClock, isFalse);
+    expect(look.showBattery, isFalse);
+    // A hand-edited file: only a real true turns one on.
+    expect(
+      EpubLook.fromJson(const {EpubLook.showClockKey: 'yes'}).showClock,
+      isFalse,
+    );
+    expect(
+      EpubLook.fromJson(const {EpubLook.showBatteryKey: 1}).showBattery,
+      isFalse,
+    );
+    expect(
+      EpubLook.fromJson(const {EpubLook.showClockKey: true}).showClock,
+      isTrue,
+    );
+    expect(look.copyWith(showClock: true).showBattery, isFalse);
   });
 
   test('the app theme and brightness are left out of the settings', () {

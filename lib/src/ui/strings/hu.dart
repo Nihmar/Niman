@@ -445,6 +445,10 @@ final class HungarianStrings extends Strings {
   String get epubMoreTooltip => 'Továbbiak ehhez a könyvhöz';
   @override
   String get epubShowControlsHint => 'A vezérlők megjelenítése';
+  @override
+  String get epubStatusClockTitle => 'Idő teljes képernyőn';
+  @override
+  String get epubStatusBatteryTitle => 'Akkumulátor teljes képernyőn';
 
   // Books: read aloud (#1276).
   @override

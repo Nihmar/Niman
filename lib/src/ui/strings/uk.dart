@@ -444,6 +444,10 @@ final class UkrainianStrings extends Strings {
   String get epubMoreTooltip => 'Більше для цієї книги';
   @override
   String get epubShowControlsHint => 'Показати елементи керування';
+  @override
+  String get epubStatusClockTitle => 'Час на весь екран';
+  @override
+  String get epubStatusBatteryTitle => 'Батарея на весь екран';
 
   // Books: read aloud (#1276).
   @override

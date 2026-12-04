@@ -443,6 +443,10 @@ final class BelarusianStrings extends Strings {
   String get epubMoreTooltip => 'Яшчэ для гэтай кнігі';
   @override
   String get epubShowControlsHint => 'Паказаць элементы кіравання';
+  @override
+  String get epubStatusClockTitle => 'Час на ўвесь экран';
+  @override
+  String get epubStatusBatteryTitle => 'Батарэя на ўвесь экран';
 
   // Books: read aloud (#1276).
   @override

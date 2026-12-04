@@ -448,6 +448,10 @@ final class SwedishStrings extends Strings {
   String get epubMoreTooltip => 'Mer för den här boken';
   @override
   String get epubShowControlsHint => 'Visa kontrollerna';
+  @override
+  String get epubStatusClockTitle => 'Klocka i helskärm';
+  @override
+  String get epubStatusBatteryTitle => 'Batteri i helskärm';
 
   // Books: read aloud (#1276).
   @override

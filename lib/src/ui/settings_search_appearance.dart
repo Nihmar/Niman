@@ -77,6 +77,26 @@ List<SettingsSearchEntry> appearanceSearchEntries(SettingsSearchScope scope) {
       areaId: SettingsAreaId.appearance,
       open: () => pushAppearance(SettingsKeys.epubLook),
     ),
+    SettingsSearchEntry(
+      title: AppStrings.epubStatusClockTitle,
+      area: appearance,
+      rowKey: SettingsKeys.epubStatusClock,
+      value: () async => scope.onOff(
+        on: (await controller.librarySettings.epubLook).showClock,
+      ),
+      areaId: SettingsAreaId.appearance,
+      open: () => pushAppearance(SettingsKeys.epubStatusClock),
+    ),
+    SettingsSearchEntry(
+      title: AppStrings.epubStatusBatteryTitle,
+      area: appearance,
+      rowKey: SettingsKeys.epubStatusBattery,
+      value: () async => scope.onOff(
+        on: (await controller.librarySettings.epubLook).showBattery,
+      ),
+      areaId: SettingsAreaId.appearance,
+      open: () => pushAppearance(SettingsKeys.epubStatusBattery),
+    ),
     // The desktops only (#209): elsewhere there is no tray to close into.
     if (Platform.isLinux || Platform.isWindows)
       SettingsSearchEntry(

@@ -445,6 +445,10 @@ final class DanishStrings extends Strings {
   String get epubMoreTooltip => 'Mere til denne bog';
   @override
   String get epubShowControlsHint => 'Vis betjeningen';
+  @override
+  String get epubStatusClockTitle => 'Klokkeslæt i fuld skærm';
+  @override
+  String get epubStatusBatteryTitle => 'Batteri i fuld skærm';
 
   // Books: read aloud (#1276).
   @override

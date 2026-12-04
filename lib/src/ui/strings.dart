@@ -343,6 +343,10 @@ final class AppStrings {
   static String get epubMoreTooltip => _s.epubMoreTooltip;
   static String get epubShowControlsHint => _s.epubShowControlsHint;
 
+  /// The clock and the battery in full screen (#1414).
+  static String get epubStatusClockTitle => _s.epubStatusClockTitle;
+  static String get epubStatusBatteryTitle => _s.epubStatusBatteryTitle;
+
   // Books: read aloud (#1276).
   static String get readAloud => _s.readAloud;
   static String get readAloudFromHere => _s.readAloudFromHere;

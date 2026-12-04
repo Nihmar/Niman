@@ -18,6 +18,10 @@ dependencies:
   archive: ^4.3.0
   audioplayers: ^6.8.1
 
+  # The battery level on the book read in full screen (#1414): Android,
+  # iOS, macOS, Windows and Linux alike.
+  battery_plus: ^7.1.2
+
   # nativeapi's C layer, pinned to the version nativeapi resolves: its tray
   # draws a template image on a Mac (the menu bar's own black or white),
   # which nativeapi 0.2.4 does not expose to Dart.

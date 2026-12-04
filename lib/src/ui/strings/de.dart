@@ -451,6 +451,10 @@ final class GermanStrings extends Strings {
   String get epubMoreTooltip => 'Mehr zu diesem Buch';
   @override
   String get epubShowControlsHint => 'Bedienelemente zeigen';
+  @override
+  String get epubStatusClockTitle => 'Uhrzeit im Vollbild';
+  @override
+  String get epubStatusBatteryTitle => 'Akkustand im Vollbild';
 
   // Books: read aloud (#1276).
   @override

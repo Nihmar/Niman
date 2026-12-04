@@ -450,6 +450,10 @@ final class DutchStrings extends Strings {
   String get epubMoreTooltip => 'Meer voor dit boek';
   @override
   String get epubShowControlsHint => 'Bediening tonen';
+  @override
+  String get epubStatusClockTitle => 'Tijd op volledig scherm';
+  @override
+  String get epubStatusBatteryTitle => 'Batterij op volledig scherm';
 
   // Books: read aloud (#1276).
   @override
