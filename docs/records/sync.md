@@ -631,7 +631,12 @@ one runs joins it and gets the same report, saying that it joined.
      changed it; `reading.json` (#281) merges book by book like
      `settings.json`, except that a book both sides moved in keeps the
      later reading by the entries' own `at`, not the newer file — the file
-     is written for every book read, so its date says nothing of any one;
+     is written for every book read, so its date says nothing of any one,
+     apart from a PDF's `language` (the winning entry keeps its own, else
+     the other side's) and a comic's `comic` choice (#1420), which has an
+     `at` of its own inside it: the later of the two sides' wins whichever
+     place does, and a choice cleared is a choice with only that time, so
+     it outdates an older one; one with no time is the epoch;
      `review.json` (#533) merges the same way card by card (a deck's cards
      are the entries inside its note's), the later review of a card
      winning by its own `at`.

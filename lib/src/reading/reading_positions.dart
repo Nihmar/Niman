@@ -28,7 +28,10 @@
 /// A comic's entry (#1420) may hold the `comic` choice made for it, the mode,
 /// direction and the rest, kept as the language is: it is the file's, a
 /// position written later keeps it, and an entry holding only a choice reads
-/// as no place.
+/// as no place. The choice has a time of its own, `at`, inside it: the sync
+/// keeps the later one whichever place wins, and a choice cleared is kept as
+/// a dated empty one, so the other device's older choice cannot bring it
+/// back.
 library;
 
 import 'package:niman/src/comic/comic_choice.dart';
@@ -116,35 +119,34 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
   Future<ComicChoice> comicChoice(String path) async =>
       ComicChoice.fromJson(_comicOf((await _state.read([path]))[path]));
 
-  /// Keeps [choice] for the comic at [path], library-relative; an empty one
-  /// takes it away, and with it an entry that held nothing else. The place
-  /// and its time are left as they are: choosing is not reading, and must
-  /// not outdate the place another device wrote.
+  /// Keeps [choice] for the comic at [path], library-relative, dated now; an
+  /// empty one is kept as a dated empty choice, not taken away, so the sync
+  /// can tell it from a choice never made. The place and its time are left
+  /// as they are: choosing is not reading, and must not outdate the place
+  /// another device wrote.
   @override
   Future<void> setComicChoice(String path, ComicChoice choice) {
-    final json = choice.isEmpty ? null : choice.toJson();
     return _state.update((entries) {
       final entry = entries[path];
-      if (ComicChoice.fromJson(_comicOf(entry)) == ComicChoice.fromJson(json)) {
-        return false;
-      }
-      final kept = {if (entry is Map) ...entry.cast<String, Object?>()}
-        ..remove(comicKey);
-      if (json != null) kept[comicKey] = json;
-      if (kept.isEmpty) {
-        entries.remove(path);
-      } else {
-        entries[path] = kept;
-      }
+      if (ComicChoice.fromJson(_comicOf(entry)) == choice) return false;
+      entries[path] = {
+        if (entry is Map) ...entry.cast<String, Object?>(),
+        comicKey: {
+          ...choice.toJson(),
+          atKey: DateTime.now().toUtc().toIso8601String(),
+        },
+      };
       return true;
     });
   }
 
-  /// The choice an entry holds, as it reads back; null when none, or when
-  /// none of it reads.
+  /// The choice an entry holds as it is written, its time included; null
+  /// when it has none.
   static Map<String, Object?>? _comicOf(Object? entry) {
-    final json = ComicChoice.fromJson(entry is Map ? entry[comicKey] : null);
-    return json.isEmpty ? null : json.toJson();
+    final comic = entry is Map ? entry[comicKey] : null;
+    return comic is Map && comic.isNotEmpty
+        ? comic.cast<String, Object?>()
+        : null;
   }
 
   static String? _languageOf(Object? entry) {

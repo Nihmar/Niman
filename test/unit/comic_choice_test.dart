@@ -53,6 +53,20 @@ void main() {
       expect(ComicChoice.fromJson(chosen.toJson()).hashCode, chosen.hashCode);
     });
 
+    test('ignores the time a store keeps beside it', () {
+      expect(
+        ComicChoice.fromJson({
+          ...chosen.toJson(),
+          'at': '2026-12-01T10:00:00Z',
+        }),
+        chosen,
+      );
+      expect(
+        ComicChoice.fromJson(const {'at': '2026-12-01T10:00:00Z'}).isEmpty,
+        isTrue,
+      );
+    });
+
     test('what cannot be read is not chosen', () {
       expect(
         ComicChoice.fromJson(const {
@@ -120,7 +134,11 @@ void main() {
     test('is kept, and read back', () async {
       await positions.setComicChoice('Saga/1.cbz', chosen);
       expect(await positions.comicChoice('Saga/1.cbz'), chosen);
-      expect(onDisk()['Saga/1.cbz'], {'comic': chosen.toJson()});
+      final comic = onDisk()['Saga/1.cbz']! as Map<String, Object?>;
+      expect(comic.keys, ['comic']);
+      final held = comic['comic']! as Map<String, Object?>;
+      expect({...held}..remove('at'), chosen.toJson());
+      expect(DateTime.parse(held['at']! as String).isUtc, isTrue);
       expect(
         (await positions.comicChoice('other.cbz')).isEmpty,
         isTrue,
@@ -152,35 +170,56 @@ void main() {
       final entry = onDisk()['a.cbz']! as Map<String, Object?>;
       expect(entry['at'], '2026-11-03T00:00:00.000Z');
       expect(entry['page'], 4);
-      expect(entry['comic'], spread.toJson());
+      expect(entry['comic'], {...spread.toJson(), 'at': isA<String>()});
       expect(await positions.read('a.cbz'), const PdfLocation(page: 4));
     });
+
+    test(
+      'has a time of its own, which a place keeps and the choice reads',
+      () async {
+        await positions.setComicChoice('a.cbz', chosen);
+        final first = (onDisk()['a.cbz']! as Map)['comic']! as Map;
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+        await positions.write('a.cbz', const PdfLocation(page: 3));
+        expect((onDisk()['a.cbz']! as Map)['comic'], first);
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+        await positions.setComicChoice('a.cbz', spread);
+        final later = (onDisk()['a.cbz']! as Map)['comic']! as Map;
+        expect(
+          DateTime.parse(later['at']! as String)
+              .isAfter(DateTime.parse(first['at']! as String)),
+          isTrue,
+        );
+        expect(await positions.comicChoice('a.cbz'), spread);
+      },
+    );
 
     test('alone in an entry, reads as no place', () async {
       await positions.setComicChoice('a.cbz', chosen);
       expect(await positions.read('a.cbz'), isNull);
     });
 
-    test('an empty choice takes it away, the place stays', () async {
+    test('an empty choice is kept dated, the place stays', () async {
       await positions.write('a.cbz', const PdfLocation(page: 4));
       await positions.setComicChoice('a.cbz', chosen);
       await positions.setComicChoice('a.cbz', const ComicChoice());
       expect((await positions.comicChoice('a.cbz')).isEmpty, isTrue);
       expect(await positions.read('a.cbz'), const PdfLocation(page: 4));
-      expect((onDisk()['a.cbz']! as Map).containsKey('comic'), isFalse);
+      expect((onDisk()['a.cbz']! as Map)['comic'], {'at': isA<String>()});
     });
 
-    test(
-      'an empty choice takes away an entry that held nothing else',
-      () async {
-        await positions.setComicChoice('a.cbz', chosen);
-        await positions.setComicChoice('a.cbz', const ComicChoice());
-        expect(onDisk(), isEmpty);
-        // And one that never was leaves no entry.
-        await positions.setComicChoice('b.cbz', const ComicChoice());
-        expect(onDisk(), isEmpty);
-      },
-    );
+    test('an empty choice alone in an entry reads as no place', () async {
+      await positions.setComicChoice('a.cbz', chosen);
+      await positions.setComicChoice('a.cbz', const ComicChoice());
+      expect(await positions.read('a.cbz'), isNull);
+      expect((await positions.comicChoice('a.cbz')).isEmpty, isTrue);
+      expect(onDisk()['a.cbz'], {
+        'comic': {'at': isA<String>()},
+      });
+      // One that never was leaves no entry.
+      await positions.setComicChoice('b.cbz', const ComicChoice());
+      expect(onDisk().containsKey('b.cbz'), isFalse);
+    });
 
     test('keeps the language when it goes', () async {
       await positions.setLanguage('a.cbz', 'ja');
@@ -376,6 +415,115 @@ void main() {
       expect(parsed(merged)['a.cbz'], {
         ...entry(4, '2026-11-25T10:00:00Z', chosen),
         'language': 'ja',
+      });
+    });
+
+    group("by the choice's own time", () {
+      Map<String, Object?> dated(
+        int? page,
+        String? at,
+        ComicChoice? choice,
+        String? choiceAt,
+      ) => {
+        'page': ?page,
+        'at': ?at,
+        if (choice != null) 'comic': {...choice.toJson(), 'at': ?choiceAt},
+      };
+
+      test('a choice cleared wins over an older one, and is kept', () {
+        final cleared = dated(
+          3,
+          '2026-11-24T10:00:00Z',
+          const ComicChoice(),
+          '2026-11-26T10:00:00Z',
+        );
+        final old = dated(
+          9,
+          '2026-11-25T10:00:00Z',
+          chosen,
+          '2026-11-25T10:00:00Z',
+        );
+        // The place that wins is the other device's, the cleared choice
+        // still outdates the old one, from either side.
+        for (final (local, remote) in [(cleared, old), (old, cleared)]) {
+          final merged = mergeReadingJson(
+            base: json({}),
+            local: json({'a.cbz': local}),
+            remote: json({'a.cbz': remote}),
+          );
+          expect(
+            parsed(merged)['a.cbz'],
+            dated(
+              9,
+              '2026-11-25T10:00:00Z',
+              const ComicChoice(),
+              '2026-11-26T10:00:00Z',
+            ),
+          );
+        }
+      });
+
+      test('the newer choice wins whichever place wins', () {
+        final newer = dated(
+          3,
+          '2026-11-24T10:00:00Z',
+          spread,
+          '2026-11-26T10:00:00Z',
+        );
+        final read = dated(
+          9,
+          '2026-11-25T10:00:00Z',
+          chosen,
+          '2026-11-25T09:00:00Z',
+        );
+        for (final (local, remote) in [(newer, read), (read, newer)]) {
+          final merged = mergeReadingJson(
+            base: json({}),
+            local: json({'a.cbz': local}),
+            remote: json({'a.cbz': remote}),
+          );
+          expect(
+            parsed(merged)['a.cbz'],
+            dated(9, '2026-11-25T10:00:00Z', spread, '2026-11-26T10:00:00Z'),
+          );
+        }
+      });
+
+      test('a choice with no time is the epoch: any dated one is later', () {
+        final merged = mergeReadingJson(
+          base: json({}),
+          local: json({
+            'a.cbz': dated(9, '2026-11-25T10:00:00Z', chosen, null),
+          }),
+          remote: json({
+            'a.cbz': dated(
+              3,
+              '2026-11-24T10:00:00Z',
+              spread,
+              '2026-11-20T10:00:00Z',
+            ),
+          }),
+        );
+        expect(
+          parsed(merged)['a.cbz'],
+          dated(9, '2026-11-25T10:00:00Z', spread, '2026-11-20T10:00:00Z'),
+        );
+      });
+
+      test("two choices with no time keep the later reading's", () {
+        final merged = mergeReadingJson(
+          base: json({}),
+          local: json({
+            'a.cbz': dated(3, '2026-11-24T10:00:00Z', chosen, null),
+          }),
+          remote: json({
+            'a.cbz': dated(9, '2026-11-25T10:00:00Z', spread, null),
+          }),
+        );
+        expect(
+          parsed(merged)['a.cbz'],
+          dated(9, '2026-11-25T10:00:00Z', spread, null),
+        );
       });
     });
 

@@ -21,7 +21,8 @@ final class ComicChoice {
   });
 
   /// Reads a choice out of [json]. What is missing or cannot be read is not
-  /// chosen; anything that is not an object is no choice at all.
+  /// chosen; anything that is not an object is no choice at all. The time a
+  /// store keeps beside the fields (`at`) is the store's, and is ignored.
   factory fromJson(Object? json) {
     if (json is! Map) return const ComicChoice();
     final coverAlone = json[coverAloneKey];

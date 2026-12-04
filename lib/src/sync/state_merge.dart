@@ -54,8 +54,13 @@ String? mergeSettingsJson({
 /// not a place and has no time of its own, so it does not follow the later
 /// reading: the entry that wins keeps its own, and takes the other side's
 /// when it has none. A language chosen on one device and a page turned on
-/// the other both land. The `comic` choice made for a comic (#1420) is kept
-/// the same way.
+/// the other both land.
+///
+/// The `comic` choice made for a comic (#1420) has a time of its own, `at`
+/// inside it, and does not follow the later reading either: the later choice
+/// of the two sides wins, whichever side's place does. A choice cleared is a
+/// choice with only that time, so it outdates an older one on the other side;
+/// a choice with no time, written before there was one, is the epoch.
 ///
 /// Returns null when a side does not parse as a JSON object.
 String? mergeReadingJson({
@@ -83,37 +88,40 @@ String? mergeReadingJson({
   return _encode(merged);
 }
 
-/// [entry] with the `language` and the `comic` choice the first of [others]
-/// that has one holds, when it has none itself.
+/// [entry] with the `language` the first of [others] that has one holds,
+/// when it has none itself, and the later `comic` choice of [entry] and
+/// [others].
 Object? _withKept(Object? entry, List<Object?> others) {
   if (entry is! Map) return entry;
   var kept = entry;
-  for (final key in _keptKeys) {
-    if (_keptOf(entry, key) != null) continue;
+  if (_languageOf(entry) == null) {
     for (final other in others) {
-      if (_keptOf(other, key) case final value?) {
-        kept = {...kept, key: value};
+      if (_languageOf(other) case final language?) {
+        kept = {...kept, 'language': language};
         break;
       }
     }
   }
-  return kept;
+  Map<Object?, Object?>? latest;
+  for (final side in [entry, ...others]) {
+    final comic = side is Map ? side['comic'] : null;
+    if (comic is! Map || comic.isEmpty) continue;
+    if (latest == null || _choiceAt(comic).isAfter(_choiceAt(latest))) {
+      latest = comic;
+    }
+  }
+  return latest == null ? kept : {...kept, 'comic': latest};
 }
 
-/// What a reading entry keeps of its own, apart from the place: the keys
-/// the later reading does not outdate.
-const List<String> _keptKeys = ['language', 'comic'];
-
-/// What [entry] holds under [key], a language or a choice; null when it is
-/// empty or absent.
-Object? _keptOf(Object? entry, String key) {
-  final value = entry is Map ? entry[key] : null;
-  return switch (value) {
-    String() when value.isNotEmpty => value,
-    Map() when value.isNotEmpty => value,
-    _ => null,
-  };
+/// The language [entry] holds; null when it has none.
+String? _languageOf(Object? entry) {
+  final value = entry is Map ? entry['language'] : null;
+  return value is String && value.isNotEmpty ? value : null;
 }
+
+/// When a comic choice was made; the epoch for one that does not say.
+DateTime _choiceAt(Map<Object?, Object?> choice) =>
+    DateTime.tryParse('${choice['at']}') ?? DateTime.utc(1970);
 
 /// When a reading entry was written; the epoch for one that does not say.
 DateTime _readAt(Object? entry) =>

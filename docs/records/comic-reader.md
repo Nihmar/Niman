@@ -84,8 +84,22 @@ how far down the page the view's top is. It is kept like a PDF's — in
 `.niman/reading.json` for a comic of a library, synced; in `OutsideBooks`
 on the device for one from outside, by its key — and the comic's own
 choices are kept beside it, under a `comic` key of the entry, carried
-through a write and merged by the sync as a book's `language` is
-(`lib/src/sync/state_merge.dart`).
+through a write of the place.
+
+The choice has a time of its own, `at`, inside it
+(`comic: {"mode": ..., "at": "<iso>"}`), written by
+`ReadingPositions.setComicChoice`, which leaves the place and its time
+alone. Clearing it (*Use the library's look*) writes a dated empty choice,
+`{"at": ...}`, not nothing: an entry holding only that reads as no place and
+no choice. The sync (`mergeReadingJson`, `lib/src/sync/state_merge.dart`)
+keeps the `comic` with the later own time of the two sides, whichever side's
+place wins, so a choice changed or cleared on one device is not undone by
+the other's older one, and one changed without reading does not lose to the
+device that read last. A `comic` with no time is the epoch (data written
+before there was one); `ComicChoice.fromJson` ignores the time. The
+`language` is still kept as it was: the winning entry's, else the other
+side's. `OutsideBooks` is device-only and not synced, so its choice has no
+time of its own and is removed when cleared, as before.
 
 ## The look, the comic's hints, and the choice per comic
 
