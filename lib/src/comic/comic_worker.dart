@@ -91,6 +91,7 @@ final class ComicWorker {
   Set<int> _cached = {};
   ComicArchive? _archive;
   Completer<void>? _wake;
+  Timer? _heartbeat;
   DateTime _posted = DateTime.now();
   bool _closing = false;
   bool _settled = false;
@@ -105,6 +106,10 @@ final class ComicWorker {
     try {
       if (await _open()) await _loop();
     } finally {
+      if (_heartbeat != null) {
+        _heartbeat!.cancel();
+        endComicFolderBeat(_folder);
+      }
       try {
         await _archive?.close();
       } on Object {
@@ -150,6 +155,10 @@ final class ComicWorker {
       _manifestKept = known;
       _sizes = List<PictureSize?>.of(manifest.sizes);
       await keepComicFolder(_start.cacheDir, _folder);
+      _heartbeat = Timer.periodic(
+        comicHeartbeatEvery,
+        (_) => beatComicFolder(_folder),
+      );
       if (manifest.costly) _cached = await cachedPages(_folder);
       await _plan(known);
       _settled = _pending.isEmpty;

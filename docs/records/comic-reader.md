@@ -75,7 +75,12 @@ Hence two kinds of archive (`lib/src/comic/comic_costly.dart`):
   manifest (names, sizes, what the hints need), so a second opening needs
   no pass, and for a costly archive its pages. Pruned as the EPUB pictures
   are, with their helpers: the least recently used past 1 GiB or 100
-  comics, never the one open.
+  comics, never the one open. "Open" is told by a heartbeat file (`.open`)
+  each worker writes in its folder when it opens the comic and every
+  minute while it runs, and deletes on close; pruning, which another
+  comic's isolate or another app process may run, spares a folder whose
+  heartbeat is under 3 minutes old, so a crashed worker's folder is
+  prunable again.
 - `comic_key.dart` — a comic outside any library is known by a `sha256:`
   of its pages' paths, sizes and CRCs: never the file's bytes, which can
   be 500 MB.

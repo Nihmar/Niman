@@ -8,6 +8,12 @@
 /// costly archive the pages themselves, one file each, flat so that pruning
 /// counts them.
 ///
+/// A comic is read by an isolate of its own, and an app may run twice, so a
+/// folder in use is told by a heartbeat file the reader keeps fresh while
+/// it runs, not by anything in memory: pruning spares a folder whose
+/// heartbeat is recent, and one a crashed reader left becomes prunable
+/// again.
+///
 /// For the isolate that reads the comic (`comic_worker.dart`): the writes
 /// and the pruning it calls are synchronous file work.
 library;
@@ -26,7 +32,14 @@ const int comicCacheMaxBytes = 1 << 30;
 /// The most folders (comics) the cache keeps.
 const int comicCacheMaxFolders = 100;
 
+/// How often a reader refreshes its folder's heartbeat.
+const Duration comicHeartbeatEvery = Duration(minutes: 1);
+
+/// How old a heartbeat may be for its folder to count as in use.
+const Duration comicHeartbeatMaxAge = Duration(minutes: 3);
+
 const String _manifestName = 'manifest.json';
+const String _heartbeatName = '.open';
 const String _pagePrefix = 'page-';
 
 /// The folder of [cacheDir] for the comic at [path], of [size] bytes and
@@ -45,27 +58,58 @@ String comicFolderOf(
 File cachedPageFile(String folder, int index) =>
     File(p.join(folder, '$_pagePrefix$index'));
 
-/// Makes [folder] if it is not there, marks it used now and keeps the
-/// cache within its bounds, [folder] never among the ones taken.
+/// Makes [folder] if it is not there, marks it used and open now, and keeps
+/// the cache within its bounds, [folder] never among the ones taken.
 Future<void> keepComicFolder(String cacheDir, String folder) async {
   await Directory(folder).create(recursive: true);
   markEpubFolderUsed(folder);
+  beatComicFolder(folder);
   dropStaleTemps(folder);
-  pruneEpubCache(
-    cacheDir,
-    keep: folder,
-    maxBytes: comicCacheMaxBytes,
-    maxFolders: comicCacheMaxFolders,
-  );
+  pruneComicCache(cacheDir, folder);
 }
 
-/// Keeps the cache within its bounds after [folder] has grown.
+/// Keeps the cache within its bounds after [folder] has grown; the folders
+/// of other comics that are open are spared.
 void pruneComicCache(String cacheDir, String folder) => pruneEpubCache(
   cacheDir,
   keep: folder,
   maxBytes: comicCacheMaxBytes,
   maxFolders: comicCacheMaxFolders,
+  isInUse: comicFolderInUse,
 );
+
+/// Tells that a reader has [folder] open, as of now.
+void beatComicFolder(String folder) {
+  try {
+    final beat = File(p.join(folder, _heartbeatName));
+    if (beat.existsSync()) {
+      beat.setLastModifiedSync(DateTime.now());
+    } else {
+      beat.writeAsBytesSync(const []);
+    }
+  } on FileSystemException {
+    // No folder, or no room: the folder is only the more prunable.
+  }
+}
+
+/// Tells that the reader of [folder] is done with it.
+void endComicFolderBeat(String folder) {
+  try {
+    File(p.join(folder, _heartbeatName)).deleteSync();
+  } on FileSystemException {
+    // Already gone.
+  }
+}
+
+/// Whether a reader had [folder] open within [comicHeartbeatMaxAge].
+bool comicFolderInUse(String folder) {
+  try {
+    final modified = File(p.join(folder, _heartbeatName)).statSync().modified;
+    return DateTime.now().difference(modified) < comicHeartbeatMaxAge;
+  } on FileSystemException {
+    return false;
+  }
+}
 
 /// Writes page [index]'s [bytes] under [folder], whole or not at all.
 void writeCachedPage(String folder, int index, List<int> bytes) =>

@@ -289,7 +289,8 @@ void main() {
       final folder = Directory(folderOf(file));
       final names = [for (final e in folder.listSync()) p.basename(e.path)]
         ..sort();
-      expect(names, ['.used', 'manifest.json']);
+      // The heartbeat of an open comic is there beside them.
+      expect(names, ['.open', '.used', 'manifest.json']);
     });
 
     test('a second open needs no pass and no archive', () async {
@@ -498,6 +499,47 @@ void main() {
         // The oldest went, the newest stayed.
         expect(left, isNot(contains('old0')));
         expect(left, contains('old${comicCacheMaxFolders + 4}'));
+      },
+    );
+
+    test(
+      'marks the folder of an open comic, and unmarks it on close',
+      () async {
+        final file = zip(3);
+        final session = await open(file.path);
+        await settles(session);
+        expect(comicFolderInUse(folderOf(file)), isTrue);
+        await session.close();
+        expect(comicFolderInUse(folderOf(file)), isFalse);
+        expect(Directory(folderOf(file)).existsSync(), isTrue);
+      },
+    );
+
+    test(
+      'spares the folder of a comic open elsewhere when it prunes',
+      () async {
+        Directory(cache).createSync(recursive: true);
+        final first = zip(3);
+        final other = zip(2, name: 'b.cbz');
+        final mine = await open(first.path);
+        await settles(mine);
+        // The one open is the oldest of the cache, and the cache is over its
+        // number: it is the one that would go.
+        File(p.join(folderOf(first), '.used')).setLastModifiedSync(
+          DateTime.now().subtract(const Duration(days: 900)),
+        );
+        final now = DateTime.now();
+        for (var i = 0; i < comicCacheMaxFolders; i++) {
+          final folder = Directory(p.join(cache, 'old$i'))..createSync();
+          File(p.join(folder.path, '.used'))
+            ..writeAsBytesSync(const [])
+            ..setLastModifiedSync(now.subtract(Duration(hours: 1000 - i)));
+        }
+        final session = await open(other.path);
+        await settles(session);
+        expect(Directory(folderOf(first)).existsSync(), isTrue);
+        expect(Directory(folderOf(other)).existsSync(), isTrue);
+        expect(Directory(p.join(cache, 'old0')).existsSync(), isFalse);
       },
     );
   });
