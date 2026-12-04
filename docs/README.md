@@ -14,7 +14,7 @@ Four folders, by what each holds:
 - **`records/`** — the design, research and measurement records behind
   the features, kept as they were written (not kept current): the unified
   Markdown surface and its parity and huge-note measurements, the rejected
-  editor alternatives, the workspace, the EPUB reader, annotations, the
+  editor alternatives, the workspace, the EPUB and comic readers, annotations, the
   note history and WebDAV sync, the index scan, transcription, text
   recognition, web capture, `calendar.txt`, the dictionary, and the
   block-parser plans the block tree superseded. See

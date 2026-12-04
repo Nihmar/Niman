@@ -635,12 +635,88 @@ library.
   a call, another app's audio or headphones unplugged pause it, and it
   does not resume by itself. The place kept is the one spoken. Closing
   the book, or swiping Niman away, stops it.
-- **Anything else** (an audio clip, an archive) does not go
+- **Anything else** (an audio clip, an archive that is not a comic) does not go
   in the editor: the pane says the file is not a text note, and on
   the desktops and Android offers **Open in default app** right there.
-- **With the readers off** ([Features](features.md)), a PDF or a book is
-  not shown either: the pane names the file and offers **Open in default
-  app**, on every platform. Pictures are still shown.
+- **With the readers off** ([Features](features.md)), a PDF, a book or a
+  [comic](#comics) is not shown either: the pane names the file and offers
+  **Open in default app**, on every platform. Pictures are still shown.
+
+### Comics
+
+A comic archive — **`.cbz`** (ZIP), **`.cbr`** (RAR), **`.cb7`** (7z) or
+**`.cbt`** (TAR) — opens in the note pane on every platform, its pages
+shown as pictures. The format is told by what the file holds, not by its
+name: a `.cbr` that is really a ZIP opens all the same. The pages are the
+archive's pictures (JPEG, PNG, GIF, WebP, BMP), in the order of their
+names with numbers counted as numbers (`p2` before `p10`); a
+`ComicInfo.xml` in the archive is read for what it says about the comic.
+A protected (password) archive, one with no pictures, or one too large to
+read safely is refused with a message.
+
+- **Two ways to read**: **one page at a time**, turned sideways or up and
+  down, or a **continuous stream**, the pages one under the other at the
+  note column's width, as a webtoon is read. Pages turned sideways go
+  **left to right** or **right to left**, as a manga is read.
+- **Turning pages**: swipe, or tap the side thirds of the page — the
+  forward third is the right one left to right and the left one right to
+  left; up and down, the top third goes back and the bottom one forward.
+  The middle third shows and hides the controls, as a book's text does.
+  The arrow keys (they follow the direction), `Page Up`/`Page Down`,
+  `Space` and `Shift+Space`, `Home` and `End` turn them too, and so does
+  the mouse wheel.
+- **Zooming a page**: pinch it, double-tap where to zoom (again to come
+  back), or turn the wheel with `Ctrl` held. A zoomed page is dragged
+  around and turns only once its edge is reached; the next page opens
+  whole. In the stream the zoom is the whole stream's.
+- **Two pages side by side**: on a wide window (wider than tall) the pages
+  can be shown in pairs, as a printed comic is opened — mirrored right to
+  left. The cover stands alone, and so does a page drawn across two (one
+  wider than tall, or marked as a double page in `ComicInfo.xml`), the
+  pairing starting again after it.
+- **The comic's row**, under it: on a phone the **pages** grid, how far you
+  have read, **full screen** and **⋯** (the look, the link, *Open in
+  default app*); on a tablet and a desktop the comic's name, how far you
+  have read, and buttons for the pages, the look, annotating, the link and
+  full screen. **How far** reads `Page 12 of 48 · 25%` (`Pages 12–13 of
+  180 · 7%` for a pair), and its track is the comic's scrubber: tap or
+  drag along it to go to a page. Right to left it fills from the right.
+- **The pages grid** shows every page small, the one being read outlined;
+  tap one to go there.
+- **Full screen** and **hiding the controls** work as for a book, on a
+  black ground, with the clock and the battery when they are switched on.
+- **A comic opens where you left it**: its page — in the stream, how far
+  down the page — kept for the library in `.niman/reading.json` like a
+  book's, and synced with it.
+- **The comics' look** is their own, apart from the books': the look
+  button on the comic's row (in its **⋯** sheet on a phone) opens it, and
+  so does Settings → Appearance → **Comic appearance**. At the top,
+  **Applies to** says what a change touches:
+  - **All comics in this library**: theme and brightness, how the pages
+    are read (one at a time or the stream), how they turn (sideways or up
+    and down), the direction, two pages side by side (never, on a wide
+    window, always), the cover alone, and the clock and the battery in
+    full screen. A fresh library reads one page at a time, sideways, left
+    to right, in pairs on a wide window.
+  - **This comic**: the same reading choices for this comic only — a
+    manga read right to left, a webtoon in the stream, in a library whose
+    other comics are read otherwise. They are kept with the comic's place
+    and synced with it. **Use the library's look** forgets them.
+  A control that does not apply stays in its place, greyed: the direction
+  when the pages turn up and down or in the stream, the pairs in the
+  stream.
+- **What a comic says of itself** is followed when you have chosen nothing
+  for it: a `ComicInfo.xml` that calls it a manga reads it right to left,
+  one that calls it a webtoon reads it in the stream, and so does a comic
+  whose pages are long strips (much taller than wide). The look sheet says
+  when it did so. A choice of yours for the comic comes first, then what
+  the comic says, then the library's look.
+- **Large archives** open without being read whole. A ZIP or a TAR reads
+  each page when it is shown. A 7z archive, and a RAR packed as one
+  "solid" block, can only be read from the start: the first opening reads
+  it through once, in the background, and keeps its pages in Niman's
+  cache, so later pages and later openings are quick. Such an archive over
+  1 GB is refused. The cache keeps the 100 comics last read, up to 1 GB.
 
 ### Annotating a PDF or a book
 
@@ -961,6 +1037,21 @@ Android, are
 - **Convert to Markdown…**, in the book's **⋯** sheet, is there when a library is
   open: the screen closes and [the question](#converting-a-book-into-notes)
   is asked. With no library open the entry is greyed.
+
+### A comic opened from outside a library
+
+A comic is opened from outside the same way — *Open with*, *Open in*,
+`niman <comic>`, a comic dropped on the window — and read the same way:
+inside the open library in the note pane, any other on a screen of its
+own, with no library needed. It is never offered for conversion, since
+its pages are pictures; a comic dropped while a library is open is read
+too. Where you left it, and the reading choices made for it (**This
+comic** in the look sheet), are kept on this device and told by the
+comic's pages, not its path, so another copy opens at the same page. The
+look's **All comics** there means the comics read this way, on this
+device. There are no annotations or links to a page until **Add to
+library** copies it in — under its own name and extension — taking its
+place and its choices with it.
 
 ## Converting a book into notes
 

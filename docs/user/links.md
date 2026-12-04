@@ -322,7 +322,9 @@ Wikilinks and Markdown links alike:
   chapter of a book, the chapter named by its file inside the EPUB (its
   name alone is enough, `chapter=ch5.xhtml`). Niman's own form: there is
   no common one for books, and Obsidian opens the book, ignoring it.
-- `&chars=3-40` after either names a passage: its characters in the PDF
+- `[[Orion 01.cbz#page=12]]` — page 12 of a
+  [comic](organization.md#comics), counted as the comic's pages are read.
+- `&chars=3-40` after a PDF's or a book's names a passage: its characters in the PDF
   page's text, or in the text of the book's paragraph on that line. An
   annotation's link carries it, for the file to mark just the passage;
   following it goes to the page or the paragraph.
@@ -331,7 +333,8 @@ Wikilinks and Markdown links alike:
   [organization](organization.md#highlighting-a-pdf-or-a-book)); following
   it goes to the place as any other does.
 
-You rarely write one by hand: the **link** button on the row under a PDF,
+You rarely write one by hand: the **link** button on the row under a PDF
+or a comic (in a comic's **⋯** sheet on a phone),
 or *Copy the link to this place* on a book's row or in its **⋯** sheet,
 copies a link to the place you are reading — the page, or the
 chapter's line at the top of the view — as the library writes links

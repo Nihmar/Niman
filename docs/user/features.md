@@ -50,7 +50,7 @@ library and per device, and off until a server is connected.
 | | Slides | The same as the other kinds |
 | | Flashcards and Study | The same; there is no Study |
 | | Kanban boards | The same as the other kinds |
-| Reading | PDF and EPUB readers | A PDF or a book opens in the system's app |
+| Reading | PDF and EPUB readers | A PDF, a book or a comic opens in the system's app |
 | | Annotations | No annotating or highlighting; the companion notes stay. Needs the readers |
 | | Text recognition | No scanning; the text already read stays. Does not need the readers |
 | Around the app | Home | No Home |
@@ -105,7 +105,8 @@ a preset and selected when they match none.
   that names the file and offers **Open in default app**, on Linux,
   Windows, macOS and Android alike. On Android the file is handed over
   through a read-only grant for that one start. Pictures are shown
-  whatever the readers say. A book opened from outside any library, on
+  whatever the readers say. A comic archive is a reader's file too, and
+  follows the same switch. A book opened from outside any library, on
   [its own screen](organization.md#a-book-opened-from-outside-a-library), is
   read whatever the readers say: it is in no library, so there is no switch
   to ask; but it is not offered to a library whose readers are off
