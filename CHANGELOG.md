@@ -6,6 +6,49 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Diagnostics
 and info). Update it in the release commit, before the tag.
 
+## [0.4.1] - 2026-12-04
+
+The comic reader.
+
+Comic archives — `.cbz`, `.cbr`, `.cb7` and `.cbt` — open in the note pane
+the way a book does, with their own look, their place kept and synced, and
+annotations on a page or on an area of it. A book in full screen can show
+the time and the battery.
+
+A **comic** is read one page at a time, turned sideways or downwards, left
+to right or right to left, with two-page spreads; or as one continuous
+stream at the note column's width, for webtoons and long strips. Each comic
+takes the reader's own choice first, then what the comic says of itself
+(a manga reads right to left, a webtoon as a stream), then the library's
+look for comics. The progress line is a scrubber, a grid shows every page,
+and full screen keeps a clock and the battery. A 7z or a solid RAR is read
+once into a page cache on the device, so its pages turn as fast as a ZIP's.
+
+**Annotations** work on comics too: the row annotates the page in view, and
+a long press and drag (or a mouse drag) draws an area to annotate or link
+to. The area's picture goes into the attachments folder and into the
+comic's companion note, and an `area=` link outlines the area it points at.
+A comic opened from outside Niman is read on a screen of its own, and *Add
+to library* keeps its place and its look.
+
+### Added
+- **Comic reader** (#1420):
+  - `.cbz` (ZIP), `.cbr` (RAR4 and RAR5), `.cb7` (7z) and `.cbt` (TAR), with `ComicInfo.xml` read, on every platform;
+  - paged reading, horizontal or vertical, left to right or right to left, with two-page spreads (the cover alone, wide pages alone), or a continuous vertical stream;
+  - zoom by pinch, double tap or Ctrl + wheel; turning by side-third taps, keys and the wheel; a scrubber on the progress line, a pages grid, and full screen with clock and battery;
+  - a look of its own per library, a per-comic choice that syncs, and the comic's own hints (manga, webtoon, long strips); *Comic appearance* in Settings → Appearance;
+  - the place kept like a PDF's (`page=`) and synced; the link suggester offers `page=` for a comic;
+  - a 7z or a solid RAR read once into a disk page cache, pruned at 1 GiB or 100 comics; such an archive over 1 GiB, a protected archive or an empty one is refused;
+  - annotations of a page or of an area of it, with the area's picture embedded in the companion note, marks drawn on the pages, and `area=` links that outline their area;
+  - *Open with*, drops and shares from outside a library, read on the outside screen, and *Add to library* carrying the place and the choice.
+- **EPUB reader**: Time in full screen and Battery in full screen, two switches of the books' look, put the clock and the battery above the progress hairline while a book is in full screen (#1418).
+
+### Changed
+- **Settings**: the readers switch is now "PDF, EPUB and comic readers", and turns the comic reader on and off with the others (#1420).
+
+### Fixed
+- **EPUB reader**: a Linux machine without a battery no longer shows an empty one in full screen (#1419).
+
 ## [0.4.0] - 2026-12-04
 
 The format panel, the editor gaps and the diagram builder.
