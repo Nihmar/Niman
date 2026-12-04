@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lettore di fumetti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: a design review sheet, plain and exact.
+   IDEA: a contact sheet of the reader's screens, each one live.
+   PICTURE: the mockups themselves, at their real size, scaled to fit.
+   COLOUR and TYPE: Niman's own light palette, Inter; dark ground at night.
+   LAYOUT: one column of screens, each with what it shows beside its title. */
+:root{color-scheme:light dark;--bg:light-dark(#F4F5F7,#141518);--ink:light-dark(#1F1F1F,#E8E9EB);--mute:light-dark(#5F6368,#A6AAB0);--card:light-dark(#FFFFFF,#1E2024);--line:light-dark(#E3E4E6,#2E3036);--accent:light-dark(#1A5FB4,#8AB4F8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{padding:clamp(24px,4vw,48px) max(4vw,16px) 8px;max-width:1360px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+header p{margin:0;color:var(--mute);max-width:70ch}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:16px max(4vw,16px);max-width:1360px;margin:0 auto}
+nav a{font-size:14px;color:var(--accent);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:6px 12px}
+nav a:hover{border-color:var(--accent)}
+section{max-width:1360px;margin:0 auto;padding:16px max(4vw,16px) 32px}
+h2{font-size:20px;margin:0 0 4px}
+section>p{margin:0 0 12px;color:var(--mute);max-width:80ch;font-size:15px}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;position:relative}
+.frame iframe{border:0;display:block;transform-origin:0 0;position:absolute;left:0;top:0;background:#F4F5F7}
+footer{max-width:1360px;margin:0 auto;padding:8px max(4vw,16px) 48px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Il lettore di fumetti di Niman</h1>
+  <p>I mockup su cui decidere, prima del codice: <code>.cbz</code>, <code>.cbr</code>, <code>.cb7</code> e <code>.cbt</code> letti nel riquadro delle note, come gli EPUB. Ogni schermata funziona: si tocca, si sfoglia, si cambia modalità. Le pagine del fumetto sono finte, disegnate dal mockup.</p>
+</header>
+<nav id="nav"></nav>
+<div id="screens"></div>
+<footer>Palette chiara semplice, non uno dei temi dell'app: dove il mockup e l'app non coincidono, vale l'app.</footer>
+<script>
+{
+  const screens = [
+    {id: 'lettura', file: 'Phone-1-Reading.html', w: 780, h: 880, title: 'Smartphone: leggere',
+     text: 'La riga degli EPUB: Pagine, avanzamento, schermo intero, altro. A destra del telefono si cambia la modalità: una pagina alla volta (orizzontale da sinistra a destra, orizzontale da destra a sinistra, verticale) o flusso continuo. I terzi laterali sfogliano, quello centrale fa ciò che fa negli EPUB.'},
+    {id: 'aspetto', file: 'Phone-2-Look.html', w: 790, h: 880, title: 'Smartphone: l’aspetto',
+     text: 'Il foglio dell’aspetto, per questo fumetto o per tutti quelli della libreria: lettura, verso delle pagine, direzione, pagine affiancate, copertina da sola; per la libreria anche tema, luminosità, ora e batteria.'},
+    {id: 'schermo-intero', file: 'Phone-3-FullScreen.html', w: 780, h: 880, title: 'Smartphone: schermo intero',
+     text: 'Il secondo livello degli EPUB: la pagina sul nero, la linea sottile dell’avanzamento, ora e batteria. Un tocco sulla pagina fa galleggiare la riga.'},
+    {id: 'pagine', file: 'Phone-4-Pages.html', w: 430, h: 880, title: 'Smartphone: le pagine',
+     text: 'La griglia delle miniature, il posto dell’indice degli EPUB: la pagina corrente evidenziata, un tocco ci va.'},
+    {id: 'annotare', file: 'Phone-5-Annotate.html', w: 800, h: 880, title: 'Smartphone: annotare un’area',
+     text: 'Un’area segnata con una pressione lunga, poi il foglio delle annotazioni di EPUB e PDF; accanto, cosa finisce nella nota compagna.'},
+    {id: 'desktop', file: 'Desktop-1-Reading.html', w: 1320, h: 920, title: 'Desktop: flusso continuo',
+     text: 'Il riquadro della nota con un fumetto in flusso continuo, la nuova icona nell’albero, la riga larga degli EPUB.'},
+    {id: 'affiancate', file: 'Desktop-2-Spread.html', w: 1320, h: 920, title: 'Desktop: pagine affiancate e annotazioni',
+     text: 'Un manga da destra a sinistra a due pagine: un’area annotata col suo segno, e un’area che si sta segnando col menu Annota / Copia il link.'},
+  ];
+  const nav = document.getElementById('nav');
+  const host = document.getElementById('screens');
+  nav.innerHTML = screens.map(s => `<a href="#${s.id}">${s.title}</a>`).join('');
+  host.innerHTML = screens.map(s => `<section id="${s.id}"><h2>${s.title}</h2><p>${s.text}</p>
+    <div class="frame" data-w="${s.w}" data-h="${s.h}"><iframe src="${s.file}" title="${s.title}" width="${s.w}" height="${s.h}" loading="lazy"></iframe></div></section>`).join('');
+  const fit = () => {
+    for (const f of document.querySelectorAll('.frame')) {
+      const w = +f.dataset.w, h = +f.dataset.h;
+      const scale = Math.min(1, f.parentElement.clientWidth / w);
+      f.style.width = (w * scale) + 'px';
+      f.style.height = (h * scale) + 'px';
+      f.firstElementChild.style.transform = `scale(${scale})`;
+    }
+  };
+  const resizer = new ResizeObserver(fit);
+  resizer.observe(document.body);
+  fit();
+}
+</script>
+</body>
+</html>
