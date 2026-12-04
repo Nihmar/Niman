@@ -4,7 +4,7 @@
 /// It is made when the reader asks to annotate, so that the sheet can show
 /// it; it is written into the library's attachments folder only when the
 /// annotation is saved (`storeAnnotationPicture`), and the note embeds it from
-/// there.
+/// there, written as every other embed of the library is (`attachmentEmbed`).
 library;
 
 import 'dart:typed_data';
@@ -12,8 +12,7 @@ import 'dart:typed_data';
 import 'package:meta/meta.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/library/attachment_store.dart';
-import 'package:niman/src/links/place_link.dart';
-import 'package:path/path.dart' as p;
+import 'package:niman/src/links/attachment_embed.dart';
 
 /// A JPEG that goes with an annotation, and where it is once stored.
 @immutable
@@ -35,16 +34,20 @@ final class AnnotationPicture {
   AnnotationPicture storedAt(String path) =>
       AnnotationPicture(bytes: bytes, name: name, path: path);
 
-  /// The line that embeds the stored picture in a note, as [linkType] writes
-  /// an embed: `![[Saga - p12 - 4f3a.jpg]]` for wikilinks, `![](path)` with
-  /// the library-relative path for Markdown links; null while the picture is
-  /// not stored.
-  String? embed(LinkType linkType) {
+  /// The line that embeds the stored picture in the note at library-relative
+  /// [note], as [linkType] writes an embed (`attachmentEmbed`):
+  /// `![[Attachments/Saga - p12 - 4f3a.jpg]]` for wikilinks,
+  /// `![](../Attachments/Saga%20-%20p12%20-%204f3a.jpg)` for Markdown links,
+  /// written from the note's folder; null while the picture is not stored.
+  String? embed(LinkType linkType, {required String note}) {
     final stored = path;
     if (stored == null) return null;
-    return linkType == LinkType.markdown
-        ? '![](${markdownHref(stored)})'
-        : '![[${p.posix.basename(stored)}]]';
+    return attachmentEmbed(
+      relativePath: stored,
+      label: '',
+      linkType: linkType,
+      note: note,
+    );
   }
 }
 

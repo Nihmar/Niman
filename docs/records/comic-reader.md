@@ -199,11 +199,15 @@ its parts (what lies over a page), and, without widgets,
   reader of the folder and the note to tell. A picture that cannot be made
   or written leaves the annotation without it, and a snackbar says so.
 - **The note.** `Annotation.picture` (`AnnotationPicture`) adds a line above
-  the link back: `![[<file name>]]` for wikilinks (the bare name, which the
-  read view resolves through the index, as a pasted picture's is),
-  `![](<library-relative path>)` with the path percent-encoded for Markdown
-  links (the read view tries the library root first). The heading is the
-  label `Page 12`; there is no quote.
+  the link back, written by `attachmentEmbed` as every other embed is
+  (#56, #1282): `![[<library-relative path>]]` for wikilinks, and for
+  Markdown links `![](<path from the note's folder>)`, percent-encoded
+  (`../Attachments/…` from a note in the annotations folder), so other
+  Markdown tools and the exports resolve it. `CompanionNotes.write` decides
+  which note the text goes into before it builds it (the file's first
+  companion, or the new one in the annotations folder), since the embed
+  depends on its folder. The embed has no alt text; the heading is the
+  label `Page 12`, and there is no quote.
 - **Marks.** `FileMarks` follows the comic's marks as it does a book's;
   `ComicPageMarks` draws, for each page, an area as a dashed outline in the
   highlighter's yellow, and a badge in the page's top corner counting its

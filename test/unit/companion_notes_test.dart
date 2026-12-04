@@ -2,11 +2,13 @@
 // names, wherever they are; made in the annotations folder when the file
 // has none; appended to after.
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
+import 'package:niman/src/annotations/annotation_picture.dart';
 import 'package:niman/src/annotations/companion_notes.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
@@ -269,6 +271,90 @@ void main() {
         expect(shown.substring(written.offset), startsWith('## p. 9'));
       },
     );
+  });
+
+  group('a comic annotation with its picture (#1420)', () {
+    final stored = AnnotationPicture(
+      bytes: Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xD9]),
+      name: 'Saga - p12',
+    ).storedAt('Attachments/Saga - p12 - 4f3a.jpg');
+    final comic = Annotation(
+      path: 'Books/Dune.pdf',
+      place: const PdfLocation(page: 12),
+      label: 'Page 12',
+      picture: stored,
+    );
+
+    Future<WrittenAnnotation> writeAs(
+      Annotation annotation,
+      LinkType linkType, {
+      String folder = 'Annotations',
+    }) => companions.write(
+      annotation,
+      folder: folder,
+      suffix: 'Annotation',
+      linkType: linkType,
+    );
+
+    test('is embedded by its path from the root as a wikilink', () async {
+      final written = await writeAs(comic, LinkType.wikilink);
+      expect(
+        read(written.path),
+        contains('\n![[Attachments/Saga - p12 - 4f3a.jpg]]\n'),
+      );
+    });
+
+    test("a Markdown embed is written from the new note's folder", () async {
+      final written = await writeAs(comic, LinkType.markdown);
+      expect(written.path, 'Annotations/Dune - Annotation.md');
+      expect(
+        read(written.path),
+        contains('\n![](../Attachments/Saga%20-%20p12%20-%204f3a.jpg)\n'),
+      );
+    });
+
+    test('and from the root when the note is made there', () async {
+      final written = await writeAs(comic, LinkType.markdown, folder: '');
+      expect(written.path, 'Dune - Annotation.md');
+      expect(
+        read(written.path),
+        contains('\n![](Attachments/Saga%20-%20p12%20-%204f3a.jpg)\n'),
+      );
+    });
+
+    test("and from the folder of an existing companion's own", () async {
+      await ops.createNote(
+        parentPath: '',
+        name: 'Reading',
+        content: '---\nannotates: "[[Dune.pdf]]"\n---\n',
+      );
+      await ops.createFolder(parentPath: '', name: 'Notes');
+      await ops.createNote(
+        parentPath: 'Notes',
+        name: 'Deep',
+        content: '---\nannotates: "[[Emma.epub]]"\n---\n',
+      );
+      final first = await writeAs(comic, LinkType.markdown);
+      expect(first.path, 'Reading.md');
+      expect(
+        read('Reading.md'),
+        contains('\n![](Attachments/Saga%20-%20p12%20-%204f3a.jpg)\n'),
+      );
+      final deep = await writeAs(
+        Annotation(
+          path: 'Books/Emma.epub',
+          place: const PdfLocation(page: 1),
+          label: 'Page 1',
+          picture: stored,
+        ),
+        LinkType.markdown,
+      );
+      expect(deep.path, 'Notes/Deep.md');
+      expect(
+        read('Notes/Deep.md'),
+        contains('\n![](../Attachments/Saga%20-%20p12%20-%204f3a.jpg)\n'),
+      );
+    });
   });
 
   group('highlights (#626)', () {

@@ -136,7 +136,7 @@ void main() {
         of(picture: stored).toMarkdown(linkType: LinkType.wikilink),
         '## Page 12\n'
         '\n'
-        '![[Saga - p12 - 4f3a.jpg]]\n'
+        '![[Attachments/Saga - p12 - 4f3a.jpg]]\n'
         '\n'
         '[[Comics/Saga.cbz#page=12&area=52,27,96,50|Page 12]]\n'
         '\n'
@@ -144,16 +144,33 @@ void main() {
       );
     });
 
-    test('and as the path of a Markdown link, its spaces escaped', () {
+    test("and as the path of a Markdown link from the note's folder, its "
+        'spaces escaped', () {
       expect(
-        of(picture: stored).toMarkdown(linkType: LinkType.markdown),
+        of(picture: stored).toMarkdown(
+          linkType: LinkType.markdown,
+          note: 'Annotations/Saga - Annotation.md',
+        ),
         '## Page 12\n'
         '\n'
-        '![](Attachments/Saga%20-%20p12%20-%204f3a.jpg)\n'
+        '![](../Attachments/Saga%20-%20p12%20-%204f3a.jpg)\n'
         '\n'
         '[Page 12](Comics/Saga.cbz#page=12&area=52,27,96,50)\n'
         '\n'
         'Look at this.\n',
+      );
+    });
+
+    test('a Markdown embed with no note is written from the root', () {
+      expect(
+        of(picture: stored).toMarkdown(linkType: LinkType.markdown),
+        contains('\n![](Attachments/Saga%20-%20p12%20-%204f3a.jpg)\n'),
+      );
+      expect(
+        of(
+          picture: stored,
+        ).toMarkdown(linkType: LinkType.markdown, note: 'Saga - Annotation.md'),
+        contains('\n![](Attachments/Saga%20-%20p12%20-%204f3a.jpg)\n'),
       );
     });
 
@@ -172,7 +189,7 @@ void main() {
 
     test('a picture not stored yet, or not storable, is not embedded', () {
       final waiting = AnnotationPicture(bytes: jpeg, name: 'Saga - p12');
-      expect(waiting.embed(LinkType.wikilink), isNull);
+      expect(waiting.embed(LinkType.wikilink, note: 'n.md'), isNull);
       expect(
         of(picture: waiting).toMarkdown(linkType: LinkType.wikilink),
         isNot(contains('![')),

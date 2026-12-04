@@ -301,20 +301,29 @@ final class CompanionNotes {
     required String suffix,
     required LinkType linkType,
   }) async {
-    final text = annotation.toMarkdown(linkType: linkType);
     final companions = await of(annotation.path);
     final String path;
+    final String text;
     if (companions.isNotEmpty) {
       path = companions.first;
+      text = annotation.toMarkdown(linkType: linkType, note: path);
       await ops.appendToNote(path, text);
     } else {
       // The folder as the library spells it (#904).
       final parent = folder.isEmpty
           ? folder
           : (await ops.ensureFolder(folder)).path;
+      final name =
+          '${p.url.basenameWithoutExtension(annotation.path)} - $suffix';
+      // The note's folder is what a Markdown embed is written from; its
+      // name is not, and a taken one only gets a number.
+      text = annotation.toMarkdown(
+        linkType: linkType,
+        note: parent.isEmpty ? '$name.md' : '$parent/$name.md',
+      );
       final note = await ops.createNote(
         parentPath: parent,
-        name: '${p.url.basenameWithoutExtension(annotation.path)} - $suffix',
+        name: name,
         content: '${companionHead(annotation.path)}\n$text',
       );
       path = note.path;

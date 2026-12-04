@@ -26,12 +26,14 @@
 /// ```
 ///
 /// An annotation of a comic (#1420) may carry a picture, the page or the area
-/// of it that was annotated, which the note embeds above the link back:
+/// of it that was annotated, which the note embeds above the link back, as
+/// any attachment is embedded (`attachmentEmbed`): by its library-relative
+/// path for a wikilink, by a path from the note's folder for a Markdown link.
 ///
 /// ```markdown
 /// ## Page 12
 ///
-/// ![[Saga - p12 - 4f3a.jpg]]
+/// ![[Attachments/Saga - p12 - 4f3a.jpg]]
 ///
 /// [[Comics/Saga.cbz#page=12&area=52,27,96,50|Page 12]]
 /// ```
@@ -115,8 +117,10 @@ final class Annotation {
   /// The annotation as its note holds it, links written as [linkType]
   /// says, ending in a newline. The `— ` line back is the shape
   /// `annotationLinksIn` reads and the tidying keeps on a line of its own
-  /// (#1183).
-  String toMarkdown({required LinkType linkType}) {
+  /// (#1183). The picture's embed is written for the note at library-relative
+  /// [note] (a Markdown link is written from its folder); with none, from
+  /// the library's root, as the editor writes an embed in a note with no path.
+  String toMarkdown({required LinkType linkType, String note = ''}) {
     final link = placeLink(
       path: path,
       place: place,
@@ -131,7 +135,7 @@ final class Annotation {
           : '> ${escapeMarkdownText(passage)}\n> — $link\n';
     }
     final out = StringBuffer('## ${_oneLine(label)}\n\n');
-    final embed = picture?.embed(linkType);
+    final embed = picture?.embed(linkType, note: note);
     if (embed != null) out.write('$embed\n\n');
     if (passage.isEmpty) {
       out.write('$link\n');

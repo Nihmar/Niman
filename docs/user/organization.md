@@ -790,16 +790,18 @@ page (`area=` — see [links](links.md#links-into-a-pdf-or-a-book)):
 ```markdown
 ## Page 12
 
-![[Orion 01 - p12 - 4f3a.jpg]]
+![[Attachments/Orion 01 - p12 - 4f3a.jpg]]
 
 [[Comics/Orion 01.cbz#page=12&area=52,27,96,50|Page 12]]
 
 Remember this.
 ```
 
-A library that writes Markdown links gets `![](Attachments/Orion%2001%20-%20p12%20-%204f3a.jpg)`
-and a Markdown link back. If the picture cannot be made or saved, the
-annotation is saved without it, and the message says so.
+A library that writes Markdown links gets `![](../Attachments/Orion%2001%20-%20p12%20-%204f3a.jpg)`,
+written from the note's folder like any other attached picture, and a
+Markdown link back. If the picture cannot be made or saved, the annotation
+is saved without it, and the message says so; if the note cannot be written,
+the picture is removed again.
 
 The file shows where it was annotated. In a comic, an annotated area has a
 dashed yellow outline over the page, and a page with annotations a small

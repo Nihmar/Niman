@@ -241,7 +241,7 @@ void main() {
         contains(
           '## Page 12\n'
           '\n'
-          '![[${files.single}]]\n'
+          '![[${await session.attachmentsFolder}/${files.single}]]\n'
           '\n'
           '[[Comics/Saga.cbz#page=12&area=52,27,96,50|Page 12]]\n'
           '\n'
