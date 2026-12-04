@@ -5620,4 +5620,18 @@ final class SpanishStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Requiere el cursor en un gráfico circular, un diagrama de flujo o un '
       'diagrama de secuencia';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Página $page de $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Páginas $first–$last de $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Aspecto de los cómics';
+  @override
+  String get comicMoreTooltip => 'Más para este cómic';
+  @override
+  String get comicProgressHint => 'Toca o arrastra para ir a una página';
 }

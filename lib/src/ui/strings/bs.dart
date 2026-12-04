@@ -5574,4 +5574,19 @@ final class BosnianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Zahtijeva kursor u kružnom dijagramu, dijagramu toka ili dijagramu '
       'sekvence';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Stranica $page od $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Stranice $first–$last od $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Izgled stripova';
+  @override
+  String get comicMoreTooltip => 'Više za ovaj strip';
+  @override
+  String get comicProgressHint =>
+      'Dodirnite ili prevucite da idete na stranicu';
 }

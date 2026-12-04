@@ -5014,4 +5014,18 @@ final class ChineseStrings extends Strings {
   String get diagramIssueNotEquivalent => '可视化编辑器无法将此图表按绘制的样子原样写回。';
   @override
   String get commandNeedDiagramAtCaret => '需要光标位于饼图、流程图或时序图中';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      '第 $page 页，共 $pages 页 · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      '第 $first–$last 页，共 $pages 页 · $percent%';
+  @override
+  String get comicLookTitle => '漫画外观';
+  @override
+  String get comicMoreTooltip => '此漫画的更多操作';
+  @override
+  String get comicProgressHint => '点按或拖动以跳转到某页';
 }

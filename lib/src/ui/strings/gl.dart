@@ -5584,4 +5584,18 @@ final class GalicianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Require o cursor nun gráfico circular, un fluxograma ou un diagrama de '
       'secuencia';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Páxina $page de $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Páxinas $first–$last de $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Aspecto dos cómics';
+  @override
+  String get comicMoreTooltip => 'Máis para este cómic';
+  @override
+  String get comicProgressHint => 'Toca ou arrastra para ir a unha páxina';
 }

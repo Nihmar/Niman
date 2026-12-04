@@ -5554,4 +5554,19 @@ final class LatvianStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Nepieciešams kursors sektoru diagrammā, blokshēmā vai secības diagrammā';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      '$page. lapa no $pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      '$first.–$last. lapa no $pages · $percent%';
+  @override
+  String get comicLookTitle => 'Komiksu izskats';
+  @override
+  String get comicMoreTooltip => 'Vairāk šim komiksam';
+  @override
+  String get comicProgressHint =>
+      'Pieskarieties vai velciet, lai pārietu uz lapu';
 }

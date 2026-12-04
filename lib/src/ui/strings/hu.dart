@@ -5578,4 +5578,19 @@ final class HungarianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'A kurzor kördiagramban, folyamatábrában vagy szekvenciadiagramban '
       'szükséges';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      '$page. oldal / $pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      '$first–$last. oldal / $pages · $percent%';
+  @override
+  String get comicLookTitle => 'Képregények megjelenése';
+  @override
+  String get comicMoreTooltip => 'Továbbiak ehhez a képregényhez';
+  @override
+  String get comicProgressHint =>
+      'Koppintson vagy húzza, hogy egy oldalra ugorjon';
 }

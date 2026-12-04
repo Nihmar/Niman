@@ -2780,4 +2780,11 @@ final class AppStrings {
   static String get diagramIssueWrongKind => _s.diagramIssueWrongKind;
   static String get diagramIssueNotEquivalent => _s.diagramIssueNotEquivalent;
   static String get commandNeedDiagramAtCaret => _s.commandNeedDiagramAtCaret;
+  static String comicPageOf(int page, int pages, int percent) =>
+      _s.comicPageOf(page, pages, percent);
+  static String comicPagesOf(int first, int last, int pages, int percent) =>
+      _s.comicPagesOf(first, last, pages, percent);
+  static String get comicLookTitle => _s.comicLookTitle;
+  static String get comicMoreTooltip => _s.comicMoreTooltip;
+  static String get comicProgressHint => _s.comicProgressHint;
 }

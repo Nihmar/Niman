@@ -5627,4 +5627,19 @@ final class PolishStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Wymaga kursora w wykresie kołowym, schemacie blokowym lub diagramie '
       'sekwencji';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Strona $page z $pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Strony $first–$last z $pages · $percent%';
+  @override
+  String get comicLookTitle => 'Wygląd komiksów';
+  @override
+  String get comicMoreTooltip => 'Więcej dla tego komiksu';
+  @override
+  String get comicProgressHint =>
+      'Dotknij lub przeciągnij, aby przejść do strony';
 }

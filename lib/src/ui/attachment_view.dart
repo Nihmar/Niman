@@ -1,9 +1,10 @@
 /// An attachment, shown in the note pane rather than handed to another
-/// application: a picture, zoomed and panned, a PDF, page by page, or an
-/// EPUB, read like a note ([EpubPane]).
+/// application: a picture, zoomed and panned, a PDF, page by page, an
+/// EPUB, read like a note ([EpubPane]), or a comic archive, its pages
+/// turned ([ComicPane]).
 ///
-/// The tree lists every file of a library, and a picture, a PDF or a book
-/// picked there opened as a note that is not text — a message, and on a
+/// The tree lists every file of a library, and a picture, a PDF, a book or
+/// a comic picked there opened as a note that is not text — a message, and on a
 /// desktop a button to the system's application, with nothing at all on a
 /// phone. The common ones are shown here instead, on every platform; the
 /// rest still get the message and the button.
@@ -12,6 +13,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_mark_source.dart';
+import 'package:niman/src/comic/comic_files.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
@@ -20,6 +22,7 @@ import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
 import 'package:niman/src/ui/attachment_picture.dart';
+import 'package:niman/src/ui/comic_pane.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/full_screen.dart';
@@ -41,15 +44,18 @@ const Set<String> pictureExtensions = {
 };
 
 /// Whether the file at [path] is an attachment the pane shows: a picture
-/// ([pictureExtensions]), a PDF or an EPUB.
+/// ([pictureExtensions]), a PDF, an EPUB or a comic archive.
 ///
-/// With the readers off under [features] (#1109) a PDF and an EPUB are not:
-/// they take the path of any file the pane does not show — the message that
-/// it is not a text note and, where the platform has one, the hand-off to
-/// the system's application. A picture is shown whatever the readers say.
+/// With the readers off under [features] (#1109) a PDF, an EPUB and a comic
+/// are not: they take the path of any file the pane does not show — the
+/// message that it is not a text note and, where the platform has one, the
+/// hand-off to the system's application. A picture is shown whatever the
+/// readers say.
 bool isShownAttachment(String path, [Features features = const Features()]) {
   final extension = p.extension(path).toLowerCase();
-  if (extension == '.pdf' || extension == '.epub') {
+  if (extension == '.pdf' ||
+      extension == '.epub' ||
+      comicExtensions.contains(extension)) {
     return features.isOn(LibraryFeature.readers);
   }
   return pictureExtensions.contains(extension);
@@ -66,6 +72,7 @@ final class AttachmentView extends StatelessWidget {
     this.launcher = const OsLauncher(),
     this.column = NoteColumn.off,
     this.onEditEpubLook,
+    this.onEditComicLook,
     this.onEpubTextScale,
     this.onEpubProgressView,
     this.positions,
@@ -91,6 +98,10 @@ final class AttachmentView extends StatelessWidget {
 
   /// Opens the sheet that sets how the books look ([EpubPane.onEditLook]).
   final ValueChanged<Rect?>? onEditEpubLook;
+
+  /// Opens the sheet that sets how the comics look and read
+  /// ([ComicPane.onEditLook]).
+  final ValueChanged<Rect?>? onEditComicLook;
 
   /// Keeps the books' text size a pinch or a zoom key reached
   /// ([EpubPane.onTextScale]).
@@ -129,7 +140,8 @@ final class AttachmentView extends StatelessWidget {
   /// Recognizes a PDF's or a picture's text (#594); null offers none.
   final OcrFileActions? ocr;
 
-  /// Which book is read in full screen ([EpubPane.fullScreen]).
+  /// Which book or comic is read in full screen ([EpubPane.fullScreen],
+  /// [ComicPane.fullScreen]).
   final ValueNotifier<BookScreen?>? fullScreen;
 
   bool get _isPdf => p.extension(path).toLowerCase() == '.pdf';
@@ -155,6 +167,20 @@ final class AttachmentView extends StatelessWidget {
           null => null,
         },
         marks: marks,
+        fullScreen: fullScreen,
+      );
+    }
+    // A comic reads on its own ground, and brings its own row.
+    if (isComicFile(path)) {
+      return ComicPane(
+        path: path,
+        launcher: launcher,
+        column: column,
+        onEditLook: onEditComicLook,
+        positions: positions,
+        anchor: anchor,
+        reloadToken: reloadToken,
+        linkType: linkType,
         fullScreen: fullScreen,
       );
     }

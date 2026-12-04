@@ -1,0 +1,192 @@
+/// A comic being read (#1420): its pages in the layout it is read in, and the
+/// keys that move through it.
+///
+/// A comic read in pages turns them (`comic_paged_view.dart`), one read as a
+/// stream scrolls them (`comic_stream_view.dart`); this is what the pane
+/// deals with, whichever it is. The keys are the same in both, and follow the
+/// direction the comic is read in: the arrow that points forward is the right
+/// one for a comic read left to right, the left one for one read right to
+/// left.
+library;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:niman/src/comic/comic_layout.dart';
+import 'package:niman/src/comic/comic_options.dart';
+import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/comic/comic_view.dart';
+import 'package:niman/src/editor/note_column.dart';
+import 'package:niman/src/ui/comic_paged_view.dart';
+import 'package:niman/src/ui/comic_stream_view.dart';
+
+/// Where the reader is: the pages in view (from 0) and, in a stream, how far
+/// down the first the top of the view is.
+typedef ComicReadingPlace = ({int first, int last, double fraction});
+
+/// The comic [session] read in [layout].
+final class ComicReading extends StatefulWidget {
+  /// Shows [session] in [layout], on the page [initialPage] (from 0) and
+  /// [initialFraction] of the way down it.
+  const new({
+    required this.session,
+    required this.layout,
+    required this.views,
+    required this.column,
+    required this.initialPage,
+    required this.initialFraction,
+    required this.onPlace,
+    required this.onTap,
+    required this.focusNode,
+    super.key,
+  });
+
+  /// The comic.
+  final ComicSession session;
+
+  /// How it is read.
+  final ComicLayout layout;
+
+  /// The views of the comic in [layout]; they only matter in pages.
+  final List<ComicView> views;
+
+  /// The note column a stream is set in.
+  final NoteColumn column;
+
+  /// The page the view opens on, counted from 0.
+  final int initialPage;
+
+  /// How far down [initialPage] the view opens, in a stream.
+  final double initialFraction;
+
+  /// The reader moved.
+  final ValueChanged<ComicReadingPlace> onPlace;
+
+  /// The reader tapped where nothing turns the page: the controls' tap.
+  final VoidCallback onTap;
+
+  /// What holds the keyboard while the comic is read.
+  final FocusNode focusNode;
+
+  @override
+  State<ComicReading> createState() => ComicReadingState();
+}
+
+/// The state of a comic being read: what the pane asks of it.
+final class ComicReadingState extends State<ComicReading> {
+  final GlobalKey<ComicPagedViewState> _paged =
+      GlobalKey<ComicPagedViewState>();
+  final GlobalKey<ComicStreamViewState> _stream =
+      GlobalKey<ComicStreamViewState>();
+
+  bool get _isStream => widget.layout.mode == ComicMode.stream;
+
+  /// The paged view, while the comic is read in pages.
+  ComicPagedViewState? get paged => _paged.currentState;
+
+  /// The stream, while the comic is read as one.
+  ComicStreamViewState? get stream => _stream.currentState;
+
+  /// Shows the page [page] (from 0), [fraction] of the way down it in a
+  /// stream.
+  void jumpTo(int page, {double fraction = 0}) {
+    if (_isStream) {
+      stream?.showPlace((page: page, fraction: fraction));
+    } else {
+      paged?.showPage(page);
+    }
+  }
+
+  /// Moves a view or a screen forward, or back when [direction] is negative;
+  /// [whole] a screen of a stream where false is a few lines of it.
+  void step(int direction, {bool whole = true}) {
+    if (!_isStream) {
+      paged?.turn(direction);
+    } else if (whole) {
+      stream?.scrollPage(direction);
+    } else {
+      stream?.scrollLine(direction);
+    }
+  }
+
+  void _edge({required bool end}) {
+    if (_isStream) {
+      stream?.scrollToEdge(end: end);
+    } else if (end) {
+      paged?.showPage(widget.session.pageCount - 1);
+    } else {
+      paged?.showPage(0);
+    }
+  }
+
+  Map<ShortcutActivator, VoidCallback> _bindings() {
+    final rightToLeft = widget.layout.rightToLeft;
+    return {
+      if (!_isStream) ...{
+        const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
+            step(rightToLeft ? -1 : 1),
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
+            step(rightToLeft ? 1 : -1),
+      },
+      const SingleActivator(LogicalKeyboardKey.arrowDown): () =>
+          step(1, whole: false),
+      const SingleActivator(LogicalKeyboardKey.arrowUp): () =>
+          step(-1, whole: false),
+      const SingleActivator(LogicalKeyboardKey.pageDown): () => step(1),
+      const SingleActivator(LogicalKeyboardKey.pageUp): () => step(-1),
+      const SingleActivator(LogicalKeyboardKey.space): () => step(1),
+      const SingleActivator(LogicalKeyboardKey.space, shift: true): () =>
+          step(-1),
+      const SingleActivator(LogicalKeyboardKey.home): () => _edge(end: false),
+      const SingleActivator(LogicalKeyboardKey.end): () => _edge(end: true),
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final layout = widget.layout;
+    return CallbackShortcuts(
+      bindings: _bindings(),
+      child: Focus(
+        focusNode: widget.focusNode,
+        autofocus: true,
+        // A tap anywhere in the comic gives it the keyboard, as a click on
+        // a note's text does.
+        child: Listener(
+          behavior: HitTestBehavior.translucent,
+          onPointerDown: (_) => widget.focusNode.requestFocus(),
+          child: _isStream
+              ? ComicStreamView(
+                  key: _stream,
+                  session: widget.session,
+                  column: widget.column,
+                  initial: (
+                    page: widget.initialPage,
+                    fraction: widget.initialFraction,
+                  ),
+                  onPlace: (place) => widget.onPlace((
+                    first: place.page,
+                    last: place.page,
+                    fraction: place.fraction,
+                  )),
+                  onTap: widget.onTap,
+                )
+              : ComicPagedView(
+                  key: _paged,
+                  session: widget.session,
+                  views: widget.views,
+                  initialPage: widget.initialPage,
+                  // A stream scrolls up and down whatever the axis says.
+                  horizontal: layout.axis == ComicAxis.horizontal,
+                  rightToLeft: layout.rightToLeft,
+                  onView: (view) => widget.onPlace((
+                    first: view.first,
+                    last: view.second ?? view.first,
+                    fraction: 0,
+                  )),
+                  onCenterTap: widget.onTap,
+                ),
+        ),
+      ),
+    );
+  }
+}

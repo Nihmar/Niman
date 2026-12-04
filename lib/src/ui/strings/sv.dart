@@ -5577,4 +5577,18 @@ final class SwedishStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Kräver markören i ett cirkeldiagram, flödesschema eller sekvensdiagram';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Sida $page av $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Sidorna $first–$last av $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Seriernas utseende';
+  @override
+  String get comicMoreTooltip => 'Mer för den här serien';
+  @override
+  String get comicProgressHint => 'Tryck eller dra för att gå till en sida';
 }

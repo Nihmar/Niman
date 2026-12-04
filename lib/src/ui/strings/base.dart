@@ -2886,4 +2886,10 @@ abstract base class Strings {
   String get diagramIssueWrongKind;
   String get diagramIssueNotEquivalent;
   String get commandNeedDiagramAtCaret;
+
+  String comicPageOf(int page, int pages, int percent);
+  String comicPagesOf(int first, int last, int pages, int percent);
+  String get comicLookTitle;
+  String get comicMoreTooltip;
+  String get comicProgressHint;
 }

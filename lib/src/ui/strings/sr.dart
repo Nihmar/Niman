@@ -5568,4 +5568,19 @@ final class SerbianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Захтева курсор у кружном дијаграму, дијаграму тока или дијаграму '
       'секвенце';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Страница $page од $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Странице $first–$last од $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Изглед стрипова';
+  @override
+  String get comicMoreTooltip => 'Више за овај стрип';
+  @override
+  String get comicProgressHint =>
+      'Додирните или превуците да бисте отишли на страницу';
 }

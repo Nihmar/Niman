@@ -5486,4 +5486,19 @@ final class HindiStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'पाई चार्ट, फ़्लोचार्ट या अनुक्रम आरेख में कर्सर आवश्यक है';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'पन्ना $page/$pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'पन्ने $first–$last/$pages · $percent%';
+  @override
+  String get comicLookTitle => 'कॉमिक्स का रूप';
+  @override
+  String get comicMoreTooltip => 'इस कॉमिक के लिए और';
+  @override
+  String get comicProgressHint =>
+      'किसी पन्ने पर जाने के लिए टैप करें या खींचें';
 }

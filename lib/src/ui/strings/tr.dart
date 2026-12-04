@@ -5509,4 +5509,19 @@ final class TurkishStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'İmlecin bir pasta grafiğinde, akış şemasında veya sekans diyagramında '
       'olmasını gerektirir';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Sayfa $page/$pages · %$percent';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Sayfalar $first–$last/$pages · %$percent';
+  @override
+  String get comicLookTitle => 'Çizgi romanların görünümü';
+  @override
+  String get comicMoreTooltip => 'Bu çizgi roman için daha fazlası';
+  @override
+  String get comicProgressHint =>
+      'Bir sayfaya gitmek için dokunun veya sürükleyin';
 }

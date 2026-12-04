@@ -5128,4 +5128,18 @@ final class JapaneseStrings extends Strings {
       'ビジュアルエディタは、この図を描かれているとおりに書き戻せませんでした。';
   @override
   String get commandNeedDiagramAtCaret => '円グラフ、フローチャート、シーケンス図の中にカーソルが必要です';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      '$page / $pages ページ · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      '$first–$last / $pages ページ · $percent%';
+  @override
+  String get comicLookTitle => 'コミックの表示';
+  @override
+  String get comicMoreTooltip => 'このコミックのその他の操作';
+  @override
+  String get comicProgressHint => 'タップまたはドラッグしてページへ移動';
 }

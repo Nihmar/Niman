@@ -5605,4 +5605,19 @@ final class UkrainianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Потрібен курсор у круговій діаграмі, блок-схемі або діаграмі '
       'послідовності';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Сторінка $page з $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Сторінки $first–$last з $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Вигляд коміксів';
+  @override
+  String get comicMoreTooltip => 'Більше для цього коміксу';
+  @override
+  String get comicProgressHint =>
+      'Торкніться або проведіть, щоб перейти до сторінки';
 }

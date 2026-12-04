@@ -5700,4 +5700,19 @@ final class FrenchStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Nécessite le curseur dans un camembert, un logigramme ou un diagramme '
       'de séquence';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Page $page sur $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Pages $first–$last sur $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Apparence des bandes dessinées';
+  @override
+  String get comicMoreTooltip => 'Plus pour cette bande dessinée';
+  @override
+  String get comicProgressHint =>
+      'Touchez ou faites glisser pour aller à une page';
 }

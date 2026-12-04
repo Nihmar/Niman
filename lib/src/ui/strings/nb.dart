@@ -5531,4 +5531,18 @@ final class NorwegianStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Krever markøren i et kakediagram, flytdiagram eller sekvensdiagram';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Side $page av $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Side $first–$last av $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Tegneserienes utseende';
+  @override
+  String get comicMoreTooltip => 'Mer for denne tegneserien';
+  @override
+  String get comicProgressHint => 'Trykk eller dra for å gå til en side';
 }

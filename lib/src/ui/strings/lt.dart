@@ -5617,4 +5617,19 @@ final class LithuanianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Reikalingas žymeklis skritulinėje diagramoje, srautų diagramoje arba '
       'sekų diagramoje';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Puslapis $page iš $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Puslapiai $first–$last iš $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Komiksų išvaizda';
+  @override
+  String get comicMoreTooltip => 'Daugiau šiam komiksui';
+  @override
+  String get comicProgressHint =>
+      'Bakstelėkite arba vilkite, kad pereitumėte į puslapį';
 }

@@ -5600,4 +5600,18 @@ final class SlovenianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Zahteva kazalec v tortnem diagramu, diagramu poteka ali diagramu '
       'zaporedja';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Stran $page od $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Strani $first–$last od $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Videz stripov';
+  @override
+  String get comicMoreTooltip => 'Več za ta strip';
+  @override
+  String get comicProgressHint => 'Tapnite ali povlecite, da skočite na stran';
 }

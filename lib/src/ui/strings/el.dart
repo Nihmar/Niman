@@ -5715,4 +5715,19 @@ final class GreekStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Απαιτεί τον κέρσορα σε διάγραμμα πίτας, διάγραμμα ροής ή διάγραμμα '
       'ακολουθίας';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Σελίδα $page από $pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Σελίδες $first–$last από $pages · $percent%';
+  @override
+  String get comicLookTitle => 'Εμφάνιση κόμικς';
+  @override
+  String get comicMoreTooltip => 'Περισσότερα για αυτό το κόμικ';
+  @override
+  String get comicProgressHint =>
+      'Πατήστε ή σύρετε για να μεταβείτε σε μια σελίδα';
 }

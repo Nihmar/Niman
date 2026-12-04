@@ -5613,4 +5613,18 @@ final class DutchStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Vereist de cursor in een taartdiagram, stroomdiagram of '
       'sequentiediagram';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Pagina $page van $pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      "Pagina's $first–$last van $pages · $percent%";
+  @override
+  String get comicLookTitle => 'Uiterlijk van strips';
+  @override
+  String get comicMoreTooltip => 'Meer voor deze strip';
+  @override
+  String get comicProgressHint => 'Tik of sleep om naar een pagina te gaan';
 }

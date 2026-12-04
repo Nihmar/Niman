@@ -1,0 +1,218 @@
+/// A comic's row, under it in the note pane (#1420): its pages, how far it
+/// has been read, how comics look and read, a link to the page being read,
+/// full screen and, in a sheet, the rest.
+///
+/// A phone's row is one line, a thumb high, with the progress between the
+/// pages and full screen; a wider pane's names the comic and carries more
+/// buttons. What the row has no room for is in the comic sheet
+/// (`comic_more_sheet.dart`) from its "more" button.
+library;
+
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
+import 'package:niman/src/ui/action_sheet.dart';
+import 'package:niman/src/ui/attachment_bar.dart';
+import 'package:niman/src/ui/comic_more_sheet.dart';
+import 'package:niman/src/ui/epub_progress_line.dart' show EpubProgressShape;
+import 'package:niman/src/ui/file_tree_context.dart';
+import 'package:niman/src/ui/place_link_button.dart';
+import 'package:niman/src/ui/strings.dart';
+import 'package:path/path.dart' as p;
+
+/// The row of the comic at [path].
+///
+/// Every button keeps its place while the comic is read, and while it is
+/// opened: a null callback disables it, so the row does not move under a
+/// thumb.
+final class ComicBar extends StatelessWidget {
+  /// The row of the comic at [path], an absolute path.
+  const new({
+    required this.path,
+    required this.launcher,
+    required this.linkType,
+    this.onEditLook,
+    this.onPages,
+    this.here,
+    this.fullScreen = false,
+    this.onFullScreen,
+    this.progress,
+    super.key,
+  });
+
+  /// Below this width the row is a phone's: the comic's name is left to the
+  /// app bar, and the progress takes the room between the buttons. From it
+  /// the row names the comic and the progress sits beside the name.
+  static const double inlineProgressWidth = 600;
+
+  /// The comic's absolute path.
+  final String path;
+
+  /// The OS seam behind the button to the system's application.
+  final OsLauncher launcher;
+
+  /// How the library writes links.
+  final LinkType linkType;
+
+  /// Opens the sheet that sets how the comics look; a pointer's menu grows
+  /// from the button's place, handed over. Null leaves the button on the
+  /// row, disabled.
+  final ValueChanged<Rect?>? onEditLook;
+
+  /// Opens the grid of the comic's pages, from the button's place; null
+  /// while the comic is opened.
+  final ValueChanged<Rect?>? onPages;
+
+  /// The place being read, for the link to it.
+  final PlaceToLink? Function()? here;
+
+  /// Whether the comic is read in full screen.
+  final bool fullScreen;
+
+  /// Enters full screen, or leaves it.
+  final VoidCallback? onFullScreen;
+
+  /// The comic's progress line in the shape the row has room for; null while
+  /// the comic is opened.
+  final Widget Function({required EpubProgressShape shape})? progress;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) =>
+        box.maxWidth < inlineProgressWidth ? _narrow(context) : _wide(context),
+  );
+
+  /// The phone's row: the pages, the progress, full screen, more.
+  Widget _narrow(BuildContext context) => SafeArea(
+    top: false,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: SizedBox(
+        height: kMinInteractiveDimension,
+        child: Row(
+          children: [
+            _pages(),
+            Expanded(
+              child:
+                  progress?.call(shape: EpubProgressShape.compact) ??
+                  const SizedBox.shrink(),
+            ),
+            _fullScreen(),
+            _more(narrow: true),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  /// The wider pane's row: the name, the progress, then the actions by how
+  /// often they are used.
+  Widget _wide(BuildContext context) {
+    final theme = Theme.of(context);
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                p.basename(path),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+            if (progress?.call(shape: EpubProgressShape.inline)
+                case final progress?)
+              // Before the name in its claim on the room, and shrunk to it
+              // rather than pushing the actions off the row.
+              Flexible(flex: 2, child: progress),
+            _pages(density: VisualDensity.compact),
+            Builder(
+              builder: (context) => IconButton(
+                key: const Key('comic-look-button'),
+                tooltip: AppStrings.comicLookTitle,
+                icon: const Icon(Icons.tune),
+                visualDensity: VisualDensity.compact,
+                onPressed: switch (onEditLook) {
+                  final edit? => () => edit(menuAnchorOf(context)),
+                  null => null,
+                },
+              ),
+            ),
+            PlaceLinkButton(here: here, linkType: linkType),
+            _fullScreen(density: VisualDensity.compact),
+            if (supportsOpenInDefaultApp)
+              _more(narrow: false, density: VisualDensity.compact),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _pages({VisualDensity? density}) => Builder(
+    builder: (context) => IconButton(
+      key: const Key('comic-pages-button'),
+      tooltip: AppStrings.ocrPagesTitle,
+      icon: const Icon(Icons.grid_view_outlined),
+      visualDensity: density,
+      onPressed: switch (onPages) {
+        final open? => () => open(menuAnchorOf(context)),
+        null => null,
+      },
+    ),
+  );
+
+  Widget _fullScreen({VisualDensity? density}) => IconButton(
+    key: const Key('comic-full-screen-button'),
+    tooltip: AppStrings.fullScreen,
+    isSelected: fullScreen,
+    icon: const Icon(Icons.fullscreen),
+    selectedIcon: const Icon(Icons.fullscreen_exit),
+    visualDensity: density,
+    onPressed: onFullScreen,
+  );
+
+  /// The button to the comic sheet: everything the row does not carry.
+  Widget _more({required bool narrow, VisualDensity? density}) => Builder(
+    builder: (context) => IconButton(
+      key: const Key('comic-more-button'),
+      tooltip: AppStrings.comicMoreTooltip,
+      icon: const Icon(Icons.more_horiz),
+      visualDensity: density,
+      onPressed: () => unawaited(_openSheet(context, narrow: narrow)),
+    ),
+  );
+
+  Future<void> _openSheet(BuildContext context, {required bool narrow}) async {
+    final anchor = menuAnchorOf(context);
+    final action = await showComicSheet(
+      context,
+      path: path,
+      listed: {
+        if (narrow) ...[ComicAction.look, ComicAction.copyLink],
+        if (supportsOpenInDefaultApp) ComicAction.openOutside,
+      },
+      enabled: {
+        if (onEditLook != null) ComicAction.look,
+        if (here != null) ComicAction.copyLink,
+        ComicAction.openOutside,
+      },
+      anchor: anchor,
+    );
+    if (action == null || !context.mounted) return;
+    switch (action) {
+      case ComicAction.look:
+        onEditLook?.call(anchor);
+      case ComicAction.copyLink:
+        final at = here?.call();
+        if (at != null) unawaited(copyPlaceLink(context, at, linkType));
+      case ComicAction.openOutside:
+        unawaited(openOutside(context, path: path, launcher: launcher));
+    }
+  }
+}

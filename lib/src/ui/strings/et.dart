@@ -5487,4 +5487,18 @@ final class EstonianStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Nõuab kursorit sektordiagrammis, vooskeemis või jadadiagrammis';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Leht $page/$pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Lehed $first–$last/$pages · $percent%';
+  @override
+  String get comicLookTitle => 'Koomiksite välimus';
+  @override
+  String get comicMoreTooltip => 'Veel selle koomiksi jaoks';
+  @override
+  String get comicProgressHint => 'Puudutage või lohistage, et minna lehele';
 }

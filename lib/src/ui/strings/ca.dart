@@ -5631,4 +5631,18 @@ final class CatalanStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Cal el cursor en un diagrama circular, un diagrama de flux o un '
       'diagrama de seqüència';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Pàgina $page de $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Pàgines $first–$last de $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Aspecte dels còmics';
+  @override
+  String get comicMoreTooltip => 'Més per a aquest còmic';
+  @override
+  String get comicProgressHint => 'Toqueu o arrossegueu per anar a una pàgina';
 }

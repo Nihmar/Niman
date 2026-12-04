@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/annotations/annotation.dart';
+import 'package:niman/src/comic/comic_files.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/text_scale.dart';
@@ -325,6 +326,10 @@ final class ShellNotePanes {
     keepFindOptions: settings.setFindOptions,
   );
 
+  /// Whether the file at [path] zooms by itself: a book its text, a comic its
+  /// pages, so a pinch over it is not the note text's.
+  bool _zoomsItself(String path) => isBook(path) || isComicFile(path);
+
   /// [note] with its text zoomed by a pinch (#538): each step shown at
   /// once, and the size kept for the library when the fingers lift. Off
   /// while [enabled] is false: over a book, which zooms its own text.
@@ -414,7 +419,9 @@ final class ShellNotePanes {
         isSplit: workspace.value.isSplit,
         onDrop: (drag, kind) => tabRows.dropOnPane(drag, pane, kind),
         child: _pinchToZoom(
-          enabled: !isBook(workspace.value.panes[pane].activeTab?.path ?? ''),
+          enabled: !_zoomsItself(
+            workspace.value.panes[pane].activeTab?.path ?? '',
+          ),
           // A pinned content tab (#712) paints over the deck, which stays
           // mounted and laid out behind it: the notes keep their undo and
           // their place for the way back.

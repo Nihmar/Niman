@@ -5579,4 +5579,19 @@ final class SlovakStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Vyžaduje kurzor v koláčovom diagrame, vývojovom diagrame alebo diagrame '
       'sekvencie';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Strana $page z $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Strany $first–$last z $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Vzhľad komiksov';
+  @override
+  String get comicMoreTooltip => 'Ďalšie pre tento komiks';
+  @override
+  String get comicProgressHint =>
+      'Ťuknutím alebo potiahnutím prejdete na stranu';
 }

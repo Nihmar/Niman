@@ -5522,4 +5522,18 @@ final class DanishStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Kræver markøren i et cirkeldiagram, rutediagram eller sekvensdiagram';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Side $page af $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Side $first–$last af $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Tegneseriernes udseende';
+  @override
+  String get comicMoreTooltip => 'Mere til denne tegneserie';
+  @override
+  String get comicProgressHint => 'Tryk eller træk for at gå til en side';
 }

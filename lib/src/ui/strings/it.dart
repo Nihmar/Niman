@@ -5598,4 +5598,18 @@ final class ItalianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Richiede il cursore in un grafico a torta, un diagramma di flusso o un '
       'diagramma di sequenza';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Pagina $page di $pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Pagine $first–$last di $pages · $percent%';
+  @override
+  String get comicLookTitle => 'Aspetto dei fumetti';
+  @override
+  String get comicMoreTooltip => 'Altro sul fumetto';
+  @override
+  String get comicProgressHint => 'Tocca o trascina per andare a una pagina';
 }

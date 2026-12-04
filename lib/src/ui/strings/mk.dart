@@ -5586,4 +5586,19 @@ final class MacedonianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Бара курсор во кружен дијаграм, дијаграм на тек или дијаграм на '
       'секвенца';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Страница $page од $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Страници $first–$last од $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Изглед на стриповите';
+  @override
+  String get comicMoreTooltip => 'Повеќе за овој стрип';
+  @override
+  String get comicProgressHint =>
+      'Допрете или повлечете за да одите на страница';
 }

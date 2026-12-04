@@ -5550,4 +5550,18 @@ final class CzechStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Vyžaduje kurzor v koláčovém diagramu, vývojovém diagramu nebo '
       'sekvenčním diagramu';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Strana $page z $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Strany $first–$last z $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Vzhled komiksů';
+  @override
+  String get comicMoreTooltip => 'Další akce pro tento komiks';
+  @override
+  String get comicProgressHint => 'Klepnutím nebo tažením přejdete na stranu';
 }

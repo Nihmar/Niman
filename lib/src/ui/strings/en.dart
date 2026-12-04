@@ -5481,4 +5481,18 @@ final class EnglishStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Needs the caret in a pie chart, flowchart or sequence diagram';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Page $page of $pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Pages $first–$last of $pages · $percent%';
+  @override
+  String get comicLookTitle => 'Comic appearance';
+  @override
+  String get comicMoreTooltip => 'More for this comic';
+  @override
+  String get comicProgressHint => 'Tap or drag to go to a page';
 }

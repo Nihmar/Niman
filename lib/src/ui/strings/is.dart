@@ -5545,4 +5545,18 @@ final class IcelandicStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Krefst bendils í skífuriti, flæðiriti eða runuriti';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Síða $page af $pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Síður $first–$last af $pages · $percent%';
+  @override
+  String get comicLookTitle => 'Útlit teiknimyndasagna';
+  @override
+  String get comicMoreTooltip => 'Meira fyrir þessa teiknimyndasögu';
+  @override
+  String get comicProgressHint => 'Pikkaðu eða dragðu til að fara á síðu';
 }

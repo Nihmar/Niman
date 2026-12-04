@@ -5576,4 +5576,19 @@ final class BulgarianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Изисква курсор в кръгова диаграма, блок-схема или диаграма на '
       'последователност';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Страница $page от $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Страници $first–$last от $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Облик на комиксите';
+  @override
+  String get comicMoreTooltip => 'Още за този комикс';
+  @override
+  String get comicProgressHint =>
+      'Докоснете или плъзнете, за да отидете на страница';
 }

@@ -5616,4 +5616,18 @@ final class BasqueStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Kurtsorea sektore-diagrama, fluxu-diagrama edo sekuentzia-diagrama '
       'batean behar du';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      '$page. orria, $pages guztira · %$percent';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      '$first.–$last. orriak, $pages guztira · %$percent';
+  @override
+  String get comicLookTitle => 'Komikien itxura';
+  @override
+  String get comicMoreTooltip => 'Komiki honetarako gehiago';
+  @override
+  String get comicProgressHint => 'Sakatu edo arrastatu orri batera joateko';
 }

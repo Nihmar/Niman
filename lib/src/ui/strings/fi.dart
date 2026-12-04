@@ -5583,4 +5583,18 @@ final class FinnishStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Vaatii kohdistimen ympyräkaaviossa, vuokaaviossa tai sekvenssikaaviossa';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Sivu $page/$pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Sivut $first–$last/$pages · $percent %';
+  @override
+  String get comicLookTitle => 'Sarjakuvien ulkoasu';
+  @override
+  String get comicMoreTooltip => 'Lisää tälle sarjakuvalle';
+  @override
+  String get comicProgressHint => 'Napauta tai vedä siirtyäksesi sivulle';
 }

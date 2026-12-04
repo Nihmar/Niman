@@ -5662,4 +5662,19 @@ final class GermanStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Erfordert den Cursor in einem Kreisdiagramm, Flussdiagramm oder '
       'Sequenzdiagramm';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Seite $page von $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Seiten $first–$last von $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Aussehen der Comics';
+  @override
+  String get comicMoreTooltip => 'Mehr zu diesem Comic';
+  @override
+  String get comicProgressHint =>
+      'Tippen oder ziehen, um zu einer Seite zu springen';
 }

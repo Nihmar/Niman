@@ -5592,4 +5592,19 @@ final class AlbanianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Kërkon kursorin në një grafik qarkor, një diagramë rrjedhe ose një '
       'diagramë sekuence';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Faqja $page nga $pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Faqet $first–$last nga $pages · $percent%';
+  @override
+  String get comicLookTitle => 'Pamja e komikseve';
+  @override
+  String get comicMoreTooltip => 'Më shumë për këtë komik';
+  @override
+  String get comicProgressHint =>
+      'Prekni ose tërhiqni për të shkuar te një faqe';
 }

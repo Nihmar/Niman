@@ -5612,4 +5612,19 @@ final class BelarusianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Патрэбны курсор у кругавой дыяграме, блок-схеме або дыяграме '
       'паслядоўнасці';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Старонка $page з $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Старонкі $first–$last з $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Выгляд коміксаў';
+  @override
+  String get comicMoreTooltip => 'Яшчэ для гэтага коміксу';
+  @override
+  String get comicProgressHint =>
+      'Дакраніцеся або правядзіце, каб перайсці да старонкі';
 }

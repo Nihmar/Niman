@@ -5631,6 +5631,21 @@ final class RomanianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Necesită cursorul într-o diagramă circulară, o diagramă de flux sau o '
       'diagramă de secvență';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Pagina $page din $pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Paginile $first–$last din $pages · $percent%';
+  @override
+  String get comicLookTitle => 'Aspectul benzilor desenate';
+  @override
+  String get comicMoreTooltip => 'Mai multe pentru această bandă desenată';
+  @override
+  String get comicProgressHint =>
+      'Atingeți sau trageți pentru a merge la o pagină';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:
