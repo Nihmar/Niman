@@ -134,14 +134,19 @@ void main() {
     });
     tearDown(() => dir.delete(recursive: true));
 
-    Future<String> store(List<int> bytes, {String name = 'Saga - p12'}) =>
-        storeNamedAttachmentBytes(
-          libraryRoot: dir.path,
-          bytes: bytes,
-          name: name,
-          extension: '.jpg',
-          attachmentsFolder: 'Attachments',
-        );
+    Future<({String path, bool created})> storeWhole(
+      List<int> bytes, {
+      String name = 'Saga - p12',
+    }) => storeNamedAttachmentBytes(
+      libraryRoot: dir.path,
+      bytes: bytes,
+      name: name,
+      extension: '.jpg',
+      attachmentsFolder: 'Attachments',
+    );
+
+    Future<String> store(List<int> bytes, {String name = 'Saga - p12'}) async =>
+        (await storeWhole(bytes, name: name)).path;
 
     test(
       'is named for the comic, the page and a few characters of its hash',
@@ -165,6 +170,14 @@ void main() {
         Directory(p.join(dir.path, 'Attachments')).listSync(),
         hasLength(1),
       );
+    });
+
+    test('says whether it made the file or found it there', () async {
+      final first = await storeWhole(const [1, 2, 3, 4]);
+      final again = await storeWhole(const [1, 2, 3, 4]);
+      expect(first.created, isTrue);
+      expect(again.created, isFalse);
+      expect(again.path, first.path);
     });
 
     test('another picture is its own file', () async {

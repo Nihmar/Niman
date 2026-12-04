@@ -207,7 +207,9 @@ its parts (what lies over a page), and, without widgets,
   which note the text goes into before it builds it (the file's first
   companion, or the new one in the annotations folder), since the embed
   depends on its folder. The embed has no alt text; the heading is the
-  label `Page 12`, and there is no quote.
+  label `Page 12`, and there is no quote. When the note cannot be written, the picture
+  this save made is deleted again (a same-hash file that was already there
+  stays): `storeNamedAttachmentBytes` says whether it made the file.
 - **Marks.** `FileMarks` follows the comic's marks as it does a book's;
   `ComicPageMarks` draws, for each page, an area as a dashed outline in the
   highlighter's yellow, and a badge in the page's top corner counting its

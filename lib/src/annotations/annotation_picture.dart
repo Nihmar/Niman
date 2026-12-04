@@ -51,20 +51,26 @@ final class AnnotationPicture {
   }
 }
 
+/// A picture written by `storeAnnotationPicture`: where it is, and whether
+/// that save made the file, as against finding the same picture already
+/// there (a file this save did not make is not this save's to remove).
+typedef StoredAnnotationPicture = ({AnnotationPicture picture, bool created});
+
 /// Writes [picture] into the attachments [folder] of the library at
 /// [libraryRoot] and gives it back with its path: a name from the comic and
 /// the page, and a few characters of the picture's own hash (the same crop
 /// is one file).
-Future<AnnotationPicture> storeAnnotationPicture(
+Future<StoredAnnotationPicture> storeAnnotationPicture(
   AnnotationPicture picture, {
   required String libraryRoot,
   required String folder,
-}) async => picture.storedAt(
-  await storeNamedAttachmentBytes(
+}) async {
+  final stored = await storeNamedAttachmentBytes(
     libraryRoot: libraryRoot,
     bytes: picture.bytes,
     name: picture.name,
     extension: '.jpg',
     attachmentsFolder: folder,
-  ),
-);
+  );
+  return (picture: picture.storedAt(stored.path), created: stored.created);
+}

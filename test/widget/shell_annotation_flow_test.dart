@@ -203,10 +203,16 @@ void main() {
       ),
     );
 
-    /// Opens the library at [root], and annotates [comic] with [comment].
-    Future<void> annotateAt(WidgetTester tester, String root) async {
+    /// Opens the library at [root], and annotates [comic] with [comment]; the
+    /// note cannot be written when [fails].
+    Future<void> annotateAt(
+      WidgetTester tester,
+      String root, {
+      bool fails = false,
+    }) async {
       await session.close();
       await session.open(root, create: true);
+      if (fails) session.createNoteError = Exception('disk full');
       await start(tester, toAnnotate: comic);
       expect(find.byKey(const Key('annotation-picture')), findsOneWidget);
       await tester.enterText(
@@ -215,13 +221,21 @@ void main() {
       );
       await tester.tap(find.byKey(const Key('annotation-save')));
       // The picture is written on an isolate, which fake time never lets run.
-      await tester.runAsync(() async {
-        for (var i = 0; i < 100 && written == 0; i++) {
-          await Future<void>.delayed(const Duration(milliseconds: 20));
-        }
-      });
+      final failed = find.text(AppStrings.annotationFailed);
+      for (var i = 0; i < 100; i++) {
+        if (written > 0 || failed.evaluate().isNotEmpty) break;
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 20)),
+        );
+        await tester.pump();
+      }
       await tester.pumpAndSettle();
     }
+
+    List<String> pictures() => [
+      for (final f in Directory(p.join(dir.path, 'assets')).listSync())
+        p.basename(f.path),
+    ];
 
     testWidgets('is written into the attachments folder and embedded above '
         'the link', (tester) async {
@@ -266,6 +280,32 @@ void main() {
         find.textContaining(AppStrings.annotationPictureFailed),
         findsOneWidget,
       );
+    });
+
+    testWidgets('is removed again when its note cannot be written, as nothing '
+        'links to it', (tester) async {
+      await annotateAt(tester, dir.path, fails: true);
+      expect(find.text(AppStrings.annotationFailed), findsOneWidget);
+      expect(session.contentOf('Annotations/Saga - Annotation.md'), isNull);
+      expect(pictures(), isEmpty);
+    });
+
+    testWidgets('a file that was there before is kept when the note cannot '
+        'be written', (tester) async {
+      await session.close();
+      await session.open(dir.path, create: true);
+      final folder = await session.attachmentsFolder;
+      final before = await tester.runAsync(
+        () => storeAnnotationPicture(
+          comic.picture!,
+          libraryRoot: dir.path,
+          folder: folder,
+        ),
+      );
+      expect(before!.created, isTrue);
+      await annotateAt(tester, dir.path, fails: true);
+      expect(find.text(AppStrings.annotationFailed), findsOneWidget);
+      expect(pictures(), [p.basename(before.picture.path!)]);
     });
 
     testWidgets('cancelled, no picture is written', (tester) async {
