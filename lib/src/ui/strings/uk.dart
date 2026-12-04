@@ -4281,7 +4281,7 @@ final class UkrainianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Картки й навчання';
   @override
-  String get featureNameReaders => 'Читачі PDF та EPUB';
+  String get featureNameReaders => 'Читачі PDF, EPUB та коміксів';
   @override
   String get featureNameAnnotations => 'Анотації';
   @override

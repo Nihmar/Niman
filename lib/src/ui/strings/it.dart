@@ -4277,7 +4277,7 @@ final class ItalianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Flashcard e Studio';
   @override
-  String get featureNameReaders => 'Lettori PDF ed EPUB';
+  String get featureNameReaders => 'Lettori PDF, EPUB e fumetti';
   @override
   String get featureNameAnnotations => 'Annotazioni';
   @override

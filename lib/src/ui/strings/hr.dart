@@ -4265,7 +4265,7 @@ final class CroatianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Kartice i učenje';
   @override
-  String get featureNameReaders => 'PDF i EPUB čitači';
+  String get featureNameReaders => 'Čitači PDF-a, EPUB-a i stripova';
   @override
   String get featureNameAnnotations => 'Anotacije';
   @override

@@ -4269,7 +4269,7 @@ final class PortugueseStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Cartões e estudo';
   @override
-  String get featureNameReaders => 'Leitores de PDF e EPUB';
+  String get featureNameReaders => 'Leitores de PDF, EPUB e banda desenhada';
   @override
   String get featureNameAnnotations => 'Anotações';
   @override

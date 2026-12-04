@@ -4258,7 +4258,7 @@ final class HungarianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Kártyák és tanulás';
   @override
-  String get featureNameReaders => 'PDF- és EPUB-olvasók';
+  String get featureNameReaders => 'PDF-, EPUB- és képregényolvasók';
   @override
   String get featureNameAnnotations => 'Megjegyzések';
   @override

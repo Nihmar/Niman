@@ -4186,7 +4186,7 @@ final class EstonianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Kaardid ja õppimine';
   @override
-  String get featureNameReaders => 'PDF- ja EPUB-lugejad';
+  String get featureNameReaders => 'PDF-, EPUB- ja koomiksilugejad';
   @override
   String get featureNameAnnotations => 'Märkused';
   @override

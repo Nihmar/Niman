@@ -4231,7 +4231,7 @@ final class LatvianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Kartītes un mācības';
   @override
-  String get featureNameReaders => 'PDF un EPUB lasītāji';
+  String get featureNameReaders => 'PDF, EPUB un komiksu lasītāji';
   @override
   String get featureNameAnnotations => 'Anotācijas';
   @override

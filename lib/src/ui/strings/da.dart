@@ -4220,7 +4220,7 @@ final class DanishStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Flashcards og studie';
   @override
-  String get featureNameReaders => 'PDF- og EPUB-læsere';
+  String get featureNameReaders => 'PDF-, EPUB- og tegneserielæsere';
   @override
   String get featureNameAnnotations => 'Annotationer';
   @override

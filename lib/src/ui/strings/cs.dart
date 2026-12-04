@@ -4239,7 +4239,7 @@ final class CzechStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Kartičky a studium';
   @override
-  String get featureNameReaders => 'Čtečky PDF a EPUB';
+  String get featureNameReaders => 'Čtečky PDF, EPUB a komiksů';
   @override
   String get featureNameAnnotations => 'Anotace';
   @override

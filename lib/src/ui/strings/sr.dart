@@ -4258,7 +4258,7 @@ final class SerbianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Картице и учење';
   @override
-  String get featureNameReaders => 'PDF и EPUB читачи';
+  String get featureNameReaders => 'Читачи PDF-а, EPUB-а и стрипова';
   @override
   String get featureNameAnnotations => 'Анотације';
   @override

@@ -4262,7 +4262,7 @@ final class BulgarianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Карти и учене';
   @override
-  String get featureNameReaders => 'Четци за PDF и EPUB';
+  String get featureNameReaders => 'Четци за PDF, EPUB и комикси';
   @override
   String get featureNameAnnotations => 'Анотации';
   @override

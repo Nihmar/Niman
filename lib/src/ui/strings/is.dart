@@ -4237,7 +4237,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Minniskort og nám';
   @override
-  String get featureNameReaders => 'PDF- og EPUB-lesarar';
+  String get featureNameReaders => 'PDF-, EPUB- og myndasögulesarar';
   @override
   String get featureNameAnnotations => 'Athugasemdir';
   @override

@@ -12,8 +12,8 @@ import java.io.File
 /**
  * Hands a library file to another app (#1109).
  *
- * With the PDF and EPUB readers off, a PDF or a book opens in whatever the
- * system opens it with, as on a desktop. The library sits in shared storage
+ * With the PDF, EPUB and comic readers off, a PDF, a book or a comic opens
+ * in whatever the system opens it with, as on a desktop. The library sits in shared storage
  * (Niman holds All files access), but another app is not given a path: it is
  * given a `content://` URI from FileProvider, with read access granted for
  * that one start (see `file_provider_paths.xml`).

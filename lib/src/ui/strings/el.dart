@@ -4375,7 +4375,7 @@ final class GreekStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Κάρτες και μελέτη';
   @override
-  String get featureNameReaders => 'Αναγνώστες PDF και EPUB';
+  String get featureNameReaders => 'Αναγνώστες PDF, EPUB και κόμικ';
   @override
   String get featureNameAnnotations => 'Σχολιασμοί';
   @override

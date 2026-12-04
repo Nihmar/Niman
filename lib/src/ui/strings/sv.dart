@@ -4257,7 +4257,7 @@ final class SwedishStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Flashcards och studier';
   @override
-  String get featureNameReaders => 'PDF- och EPUB-läsare';
+  String get featureNameReaders => 'PDF-, EPUB- och serieläsare';
   @override
   String get featureNameAnnotations => 'Annoteringar';
   @override

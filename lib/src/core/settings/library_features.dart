@@ -51,7 +51,7 @@ enum LibraryFeature {
   /// Note kinds: Kanban boards.
   kindKanban('kinds.kanban'),
 
-  /// Reading: the PDF and EPUB readers.
+  /// Reading: the PDF, EPUB and comic readers.
   readers('readers'),
 
   /// Reading: annotating and highlighting in a reader.

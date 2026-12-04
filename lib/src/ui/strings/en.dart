@@ -4193,7 +4193,7 @@ final class EnglishStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Flashcards and Study';
   @override
-  String get featureNameReaders => 'PDF and EPUB readers';
+  String get featureNameReaders => 'PDF, EPUB and comic readers';
   @override
   String get featureNameAnnotations => 'Annotations';
   @override

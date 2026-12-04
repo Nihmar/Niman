@@ -4333,7 +4333,7 @@ final class GermanStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Karteikarten und Lernen';
   @override
-  String get featureNameReaders => 'PDF- und EPUB-Leser';
+  String get featureNameReaders => 'PDF-, EPUB- und Comic-Leser';
   @override
   String get featureNameAnnotations => 'Anmerkungen';
   @override

@@ -4284,7 +4284,7 @@ final class BasqueStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Fitxak eta ikasketa';
   @override
-  String get featureNameReaders => 'PDF eta EPUB irakurgailuak';
+  String get featureNameReaders => 'PDF, EPUB eta komiki irakurgailuak';
   @override
   String get featureNameAnnotations => 'Oharpenak';
   @override

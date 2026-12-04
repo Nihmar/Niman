@@ -4229,7 +4229,7 @@ final class NorwegianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Flashcards og studier';
   @override
-  String get featureNameReaders => 'PDF- og EPUB-lesere';
+  String get featureNameReaders => 'PDF-, EPUB- og tegneserielesere';
   @override
   String get featureNameAnnotations => 'Merknader';
   @override

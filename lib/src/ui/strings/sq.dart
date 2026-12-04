@@ -4272,7 +4272,7 @@ final class AlbanianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Kartela dhe studim';
   @override
-  String get featureNameReaders => 'Lexuesit e PDF dhe EPUB';
+  String get featureNameReaders => 'Lexuesit e PDF, EPUB dhe komikeve';
   @override
   String get featureNameAnnotations => 'Anotimet';
   @override

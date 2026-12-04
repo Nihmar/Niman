@@ -4264,7 +4264,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Kartice in učenje';
   @override
-  String get featureNameReaders => 'Bralniki PDF in EPUB';
+  String get featureNameReaders => 'Bralniki PDF, EPUB in stripov';
   @override
   String get featureNameAnnotations => 'Opombe';
   @override

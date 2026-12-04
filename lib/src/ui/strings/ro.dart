@@ -4310,7 +4310,7 @@ final class RomanianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Carduri și studiu';
   @override
-  String get featureNameReaders => 'Cititoare PDF și EPUB';
+  String get featureNameReaders => 'Cititoare PDF, EPUB și benzi desenate';
   @override
   String get featureNameAnnotations => 'Adnotări';
   @override

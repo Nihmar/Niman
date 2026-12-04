@@ -4192,7 +4192,7 @@ final class HindiStrings extends Strings {
   @override
   String get featureNameFlashcards => 'फ़्लैशकार्ड और अध्ययन';
   @override
-  String get featureNameReaders => 'PDF और EPUB रीडर';
+  String get featureNameReaders => 'PDF, EPUB और कॉमिक रीडर';
   @override
   String get featureNameAnnotations => 'एनोटेशन';
   @override

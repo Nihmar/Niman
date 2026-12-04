@@ -4301,7 +4301,7 @@ final class SpanishStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Tarjetas y estudio';
   @override
-  String get featureNameReaders => 'Lectores de PDF y EPUB';
+  String get featureNameReaders => 'Lectores de PDF, EPUB y cómics';
   @override
   String get featureNameAnnotations => 'Anotaciones';
   @override

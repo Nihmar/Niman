@@ -4313,7 +4313,7 @@ final class CatalanStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Targetes i estudi';
   @override
-  String get featureNameReaders => 'Lectors de PDF i EPUB';
+  String get featureNameReaders => 'Lectors de PDF, EPUB i còmics';
   @override
   String get featureNameAnnotations => 'Anotacions';
   @override

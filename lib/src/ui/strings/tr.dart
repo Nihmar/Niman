@@ -4201,7 +4201,7 @@ final class TurkishStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Bilgi kartları ve çalışma';
   @override
-  String get featureNameReaders => 'PDF ve EPUB okuyucuları';
+  String get featureNameReaders => 'PDF, EPUB ve çizgi roman okuyucuları';
   @override
   String get featureNameAnnotations => 'Açıklamalar';
   @override

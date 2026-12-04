@@ -4272,7 +4272,7 @@ final class MacedonianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Картички и учење';
   @override
-  String get featureNameReaders => 'Читачи за PDF и EPUB';
+  String get featureNameReaders => 'Читачи за PDF, EPUB и стрипови';
   @override
   String get featureNameAnnotations => 'Анотации';
   @override

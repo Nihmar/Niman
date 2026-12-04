@@ -4252,7 +4252,7 @@ final class SlovakStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Kartičky a štúdium';
   @override
-  String get featureNameReaders => 'Čítačky PDF a EPUB';
+  String get featureNameReaders => 'Čítačky PDF, EPUB a komiksov';
   @override
   String get featureNameAnnotations => 'Anotácie';
   @override

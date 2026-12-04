@@ -4292,7 +4292,7 @@ final class DutchStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Flashcards en studeren';
   @override
-  String get featureNameReaders => 'PDF- en EPUB-lezers';
+  String get featureNameReaders => 'PDF-, EPUB- en striplezers';
   @override
   String get featureNameAnnotations => 'Aantekeningen';
   @override

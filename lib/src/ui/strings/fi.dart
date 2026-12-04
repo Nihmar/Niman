@@ -4269,7 +4269,7 @@ final class FinnishStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Muistikortit ja opiskelu';
   @override
-  String get featureNameReaders => 'PDF- ja EPUB-lukimet';
+  String get featureNameReaders => 'PDF-, EPUB- ja sarjakuvalukimet';
   @override
   String get featureNameAnnotations => 'Merkinnät';
   @override

@@ -4283,7 +4283,7 @@ final class LithuanianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Kortelės ir mokymasis';
   @override
-  String get featureNameReaders => 'PDF ir EPUB skaitytuvai';
+  String get featureNameReaders => 'PDF, EPUB ir komiksų skaitytuvai';
   @override
   String get featureNameAnnotations => 'Anotacijos';
   @override

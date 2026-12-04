@@ -4365,7 +4365,7 @@ final class FrenchStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Cartes mémoire et révision';
   @override
-  String get featureNameReaders => 'Lecteurs PDF et EPUB';
+  String get featureNameReaders => 'Lecteurs PDF, EPUB et BD';
   @override
   String get featureNameAnnotations => 'Annotations';
   @override

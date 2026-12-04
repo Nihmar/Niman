@@ -3912,7 +3912,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get featureNameFlashcards => 'フラッシュカードと学習';
   @override
-  String get featureNameReaders => 'PDF・EPUBリーダー';
+  String get featureNameReaders => 'PDF・EPUB・コミックリーダー';
   @override
   String get featureNameAnnotations => '注釈';
   @override

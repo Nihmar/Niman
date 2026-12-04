@@ -4281,7 +4281,7 @@ final class BelarusianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Картачкі і вывучэнне';
   @override
-  String get featureNameReaders => 'Чытальнікі PDF і EPUB';
+  String get featureNameReaders => 'Чытальнікі PDF, EPUB і коміксаў';
   @override
   String get featureNameAnnotations => 'Анатацыі';
   @override

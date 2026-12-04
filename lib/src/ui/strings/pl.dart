@@ -4297,7 +4297,7 @@ final class PolishStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Fiszki i nauka';
   @override
-  String get featureNameReaders => 'Czytniki PDF i EPUB';
+  String get featureNameReaders => 'Czytniki PDF, EPUB i komiksów';
   @override
   String get featureNameAnnotations => 'Adnotacje';
   @override

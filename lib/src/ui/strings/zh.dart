@@ -3811,7 +3811,7 @@ final class ChineseStrings extends Strings {
   @override
   String get featureNameFlashcards => '闪卡与学习';
   @override
-  String get featureNameReaders => 'PDF 和 EPUB 阅读器';
+  String get featureNameReaders => 'PDF、EPUB 和漫画阅读器';
   @override
   String get featureNameAnnotations => '批注';
   @override

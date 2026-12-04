@@ -4269,7 +4269,7 @@ final class GalicianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Tarxetas e estudo';
   @override
-  String get featureNameReaders => 'Lectores de PDF e EPUB';
+  String get featureNameReaders => 'Lectores de PDF, EPUB e cómics';
   @override
   String get featureNameAnnotations => 'Anotacións';
   @override
