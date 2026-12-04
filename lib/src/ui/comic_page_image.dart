@@ -13,6 +13,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/ui/comic_page_key.dart';
 
 /// The most pixels a decoded page holds, whatever it is zoomed to: a page of
 /// a webtoon at the width of a desktop is a strip of about 20 million.
@@ -37,39 +38,6 @@ const int maxPagePixels = 32 * 1000 * 1000;
     width: math.max(1, (width * scale).round()),
     height: math.max(1, (height * scale).round()),
   );
-}
-
-/// What names a decoded page in the image cache.
-@immutable
-final class ComicPageKey {
-  /// The page [index] of the session [session], decoded inside the box.
-  const new(this.session, this.index, this.width, this.height);
-
-  /// The session's id (`ComicSession.id`).
-  final int session;
-
-  /// The page, counted from 0.
-  final int index;
-
-  /// The box's width in physical pixels; 0 for none.
-  final int width;
-
-  /// The box's height in physical pixels; 0 for none.
-  final int height;
-
-  @override
-  bool operator ==(Object other) =>
-      other is ComicPageKey &&
-      other.session == session &&
-      other.index == index &&
-      other.width == width &&
-      other.height == height;
-
-  @override
-  int get hashCode => Object.hash(session, index, width, height);
-
-  @override
-  String toString() => 'ComicPageKey($session, $index, $width x $height)';
 }
 
 /// The page [index] of [session], as an image.

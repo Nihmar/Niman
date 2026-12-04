@@ -18,6 +18,7 @@ import 'package:niman/src/comic/comic_spreads.dart';
 import 'package:niman/src/comic/comic_view.dart';
 import 'package:niman/src/ui/comic_areas.dart';
 import 'package:niman/src/ui/comic_picture.dart';
+import 'package:niman/src/ui/comic_view_pictures.dart';
 import 'package:niman/src/ui/comic_zoom.dart';
 
 /// How long a turn by tap or key takes.
