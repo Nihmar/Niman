@@ -675,8 +675,8 @@ read safely is refused with a message.
   wider than tall, or marked as a double page in `ComicInfo.xml`), the
   pairing starting again after it.
 - **The comic's row**, under it: on a phone the **pages** grid, how far you
-  have read, **full screen** and **⋯** (the look, the link, *Open in
-  default app*); on a tablet and a desktop the comic's name, how far you
+  have read, **full screen** and **⋯** (*Annotate*, the look, the link,
+  *Open in default app*); on a tablet and a desktop the comic's name, how far you
   have read, and buttons for the pages, the look, annotating, the link and
   full screen. **How far** reads `Page 12 of 48 · 25%` (`Pages 12–13 of
   180 · 7%` for a pair), and its track is the comic's scrubber: tap or
