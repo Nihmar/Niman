@@ -67,6 +67,9 @@ dependencies:
   # The EPUB reader's chapters and navigation document: XHTML as a
   # browser parses it, forgiving of the markup real books ship.
   html: ^0.15.7
+  # The comic reader's annotation pictures (#1420): a page, or an area of it,
+  # cropped and encoded as a JPEG on an isolate. The major pdfrx brings in.
+  image: ^4.10.1
   # The version flutter_localizations pins: its date symbols (#566).
   intl: any
 
@@ -75,6 +78,10 @@ dependencies:
   # is 8-12k lines for a start, and these render the geometry note right.
   katex: ^1.0.0
   katex_dart: ^0.1.1
+
+  # The comic reader (lib/src/comic/): CBZ, CBR, CB7 and CBT, pure Dart,
+  # MIT, RAR read clean-room (no unRAR code, whose licence is not free).
+  koni_archive: ^0.9.0
 
   # Filesystem location for the library root.
   meta: ^1.19.0

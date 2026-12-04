@@ -103,7 +103,7 @@ for the keyboard.
   (see [widgets](widgets.md)). The *Home-screen widgets* switch in
   [Features](features.md) is shown on every platform, tagged *Android*: it
   travels with the library and acts where widgets exist.
-- **PDF and EPUB with the readers off:** the file goes to the system's app
+- **PDF, EPUB and comics with the readers off:** the file goes to the system's app
   through a read-only `content://` grant for that one start, as the desktops
   hand over a path (see [features](features.md)).
 - **PDF export:** through the system WebView's print adapter, in-process:
@@ -176,6 +176,10 @@ for the keyboard.
   [converted into notes](organization.md#converting-a-book-into-notes).
   The book itself is left where it is. A book dropped on the window is
   offered for conversion while a library is open, and read with none.
+- **Comics (`.cbz`, `.cbr`, `.cb7`, `.cbt`) open in Niman too**, declared
+  as `application/vnd.comicbook+zip`, `application/vnd.comicbook-rar` and
+  the `application/x-cb*` types, and are [read as a book is](organization.md#a-comic-opened-from-outside-a-library), never
+  converted, dropped on the window as well.
 - **The `niman` command** is the package's, not the AppImage's. The Arch
   package installs it at `/usr/bin/niman`, so it is on `PATH`. The
   `.tar.gz` ships a `niman` launcher at its root beside the bundle: put
@@ -274,6 +278,9 @@ for the keyboard.
   [converted into notes](organization.md#converting-a-book-into-notes).
   The book itself is left where it is. A book dropped on the window is
   offered for conversion while a library is open, and read with none.
+- A third checkbox offers Niman for **comics** (`.cbz`, `.cbr`, `.cb7`,
+  `.cbt`), the same way, on by default. A comic opened that way is
+  [read as a book is](organization.md#a-comic-opened-from-outside-a-library), never converted, dropped on the window as well.
 - **The `niman` command** is the `niman.exe` in the install folder
   (`%LOCALAPPDATA%\Programs\Niman` for the per-user install). The
   installer puts nothing on `PATH`, so call it by path or add that folder
@@ -387,6 +394,9 @@ list at the end says what else it still lacks.
   [converted into notes](organization.md#converting-a-book-into-notes).
   The book itself is left where it is. A book dropped on the window is
   offered for conversion while a library is open, and read with none.
+- **Comics (`.cbz`, `.cbr`, `.cb7`, `.cbt`)** are in the *Open With* menu
+  the same way, and are [read as a book is](organization.md#a-comic-opened-from-outside-a-library), never
+  converted, dropped on the window as well.
 - **The Dock icon's menu** holds the same quick actions as the menu bar's
   icon.
 - **Paste as Markdown** reads the clipboard's HTML the browsers write:
@@ -441,6 +451,9 @@ page says of Android's screens holds there.
   [converted into notes](organization.md#converting-a-book-into-notes). The
   book itself is left where it is. This takes the way a `.md` arrives
   and is untried on a device, as everything on iOS is not yet released.
+- **Comics (`.cbz`, `.cbr`, `.cb7`, `.cbt`)** arrive the same way from
+  Files and *Open in*, and are [read as a book is](organization.md#a-comic-opened-from-outside-a-library),
+  never converted. Untried on a device too.
 - **Spell check** is the system's own, in the languages the keyboards
   have; the per-library personal dictionary applies on top.
 - **PDF export** goes through WebKit: paginated A4 with real, selectable
@@ -863,7 +876,10 @@ the book has been added to the library or converted, which are made from
 that copy. A file manager that reports the book only as
 `application/octet-stream` is still offered Niman for it, matched by the
 `.epub` in its name; a share is told by its name, or by how the file
-begins when the sender gave none.
+begins when the sender gave none. A comic (`.cbz`, `.cbr`, `.cb7`, `.cbt`)
+opened with Niman is [read the same way](organization.md#a-comic-opened-from-outside-a-library), from the
+same kind of copy; one a file manager hands over without its name gets the
+extension of the type it reports.
 
 The **side panel** (outline, the spelling review, tags, the notes that
 link here, the tasks that link it, history beside the note, and the

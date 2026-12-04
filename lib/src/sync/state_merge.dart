@@ -56,6 +56,12 @@ String? mergeSettingsJson({
 /// when it has none. A language chosen on one device and a page turned on
 /// the other both land.
 ///
+/// The `comic` choice made for a comic (#1420) has a time of its own, `at`
+/// inside it, and does not follow the later reading either: the later choice
+/// of the two sides wins, whichever side's place does. A choice cleared is a
+/// choice with only that time, so it outdates an older one on the other side;
+/// a choice with no time, written before there was one, is the epoch.
+///
 /// Returns null when a side does not parse as a JSON object.
 String? mergeReadingJson({
   required String? base,
@@ -76,28 +82,46 @@ String? mergeReadingJson({
       localNewer: !_readAt(r[key]).isAfter(_readAt(l[key])),
     );
     if (pick.present) {
-      merged[key] = _withLanguage(pick.value, [l[key], r[key]]);
+      merged[key] = _withKept(pick.value, [l[key], r[key]]);
     }
   }
   return _encode(merged);
 }
 
 /// [entry] with the `language` the first of [others] that has one holds,
-/// when it has none itself.
-Object? _withLanguage(Object? entry, List<Object?> others) {
-  if (entry is! Map || _languageOf(entry) != null) return entry;
-  for (final other in others) {
-    if (_languageOf(other) case final language?) {
-      return {...entry, 'language': language};
+/// when it has none itself, and the later `comic` choice of [entry] and
+/// [others].
+Object? _withKept(Object? entry, List<Object?> others) {
+  if (entry is! Map) return entry;
+  var kept = entry;
+  if (_languageOf(entry) == null) {
+    for (final other in others) {
+      if (_languageOf(other) case final language?) {
+        kept = {...kept, 'language': language};
+        break;
+      }
     }
   }
-  return entry;
+  Map<Object?, Object?>? latest;
+  for (final side in [entry, ...others]) {
+    final comic = side is Map ? side['comic'] : null;
+    if (comic is! Map || comic.isEmpty) continue;
+    if (latest == null || _choiceAt(comic).isAfter(_choiceAt(latest))) {
+      latest = comic;
+    }
+  }
+  return latest == null ? kept : {...kept, 'comic': latest};
 }
 
+/// The language [entry] holds; null when it has none.
 String? _languageOf(Object? entry) {
-  final language = entry is Map ? entry['language'] : null;
-  return language is String && language.isNotEmpty ? language : null;
+  final value = entry is Map ? entry['language'] : null;
+  return value is String && value.isNotEmpty ? value : null;
 }
+
+/// When a comic choice was made; the epoch for one that does not say.
+DateTime _choiceAt(Map<Object?, Object?> choice) =>
+    DateTime.tryParse('${choice['at']}') ?? DateTime.utc(1970);
 
 /// When a reading entry was written; the epoch for one that does not say.
 DateTime _readAt(Object? entry) =>

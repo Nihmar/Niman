@@ -1,18 +1,20 @@
-/// Adding a book opened from outside any library to the library that is open
-/// (#281): what gives it annotations, marks and links to a place, which a
-/// book outside one cannot have.
+/// Adding a book or a comic opened from outside any library to the library
+/// that is open (#281, #1420): what gives it annotations, marks and links to a
+/// place, which one outside a library cannot have.
 ///
 /// It asks the folder the file goes in (the library's own folder picker, on
 /// the attachments folder to start with), copies the file there under its
 /// name, writes the place the book was left at into the library's
-/// `reading.json` — so it opens where it was being read — and, once the
-/// outside screen is closed, opens it in the library's pane. The library
+/// `reading.json` — so it opens where it was being read, and, for a comic,
+/// as it was chosen to be read — and, once the outside screen is closed, opens
+/// it in the library's pane. The library
 /// finds the new file as it finds any file put in its folders.
 library;
 
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/comic/comic_choice_store.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/library_settings.dart'
     show defaultAttachmentsFolder;
@@ -130,8 +132,9 @@ final class OutsideBookAdd {
 
   /// Writes where the book was left outside the library as its place in the
   /// library, read now: the reader has had the folder question to rest in,
-  /// so what the pane keeps as they move is on the device by now. A place
-  /// that cannot be carried costs the place, not the book.
+  /// so what the pane keeps as they move is on the device by now. A comic
+  /// takes the choice made for it too. What cannot be carried costs the place
+  /// or the choice, not the book.
   Future<void> _carryPlace(
     String libraryRoot,
     String path,
@@ -139,9 +142,14 @@ final class OutsideBookAdd {
   ) async {
     if (place == null) return;
     try {
+      final positions = ReadingPositions(libraryRoot);
       final location = await place.store.read(place.key);
-      if (location == null) return;
-      await ReadingPositions(libraryRoot).write(path, location);
+      if (location != null) await positions.write(path, location);
+      // Only a comic has a choice to carry.
+      final Object store = place.store;
+      if (store is! ComicChoiceStore) return;
+      final choice = await store.comicChoice(place.key);
+      if (!choice.isEmpty) await positions.setComicChoice(path, choice);
     } on Object catch (error) {
       _log.warning('the place of $path was not carried: $error');
     }

@@ -126,4 +126,112 @@ void main() {
     );
     expect(Directory(p.join(dir.path, 'assets')).listSync(), hasLength(1));
   });
+
+  group('a named picture (#1420)', () {
+    late Directory dir;
+    setUp(() async {
+      dir = await Directory.systemTemp.createTemp('niman_named_');
+    });
+    tearDown(() => dir.delete(recursive: true));
+
+    Future<({String path, bool created})> storeWhole(
+      List<int> bytes, {
+      String name = 'Saga - p12',
+    }) => storeNamedAttachmentBytes(
+      libraryRoot: dir.path,
+      bytes: bytes,
+      name: name,
+      extension: '.jpg',
+      attachmentsFolder: 'Attachments',
+    );
+
+    Future<String> store(List<int> bytes, {String name = 'Saga - p12'}) async =>
+        (await storeWhole(bytes, name: name)).path;
+
+    test(
+      'is named for the comic, the page and a few characters of its hash',
+      () async {
+        const bytes = [1, 2, 3, 4];
+        final relative = await store(bytes);
+        final digest = sha256.convert(bytes).toString();
+        expect(
+          relative,
+          'Attachments/Saga - p12 - ${digest.substring(0, 4)}.jpg',
+        );
+        expect(File(p.join(dir.path, relative)).readAsBytesSync(), bytes);
+      },
+    );
+
+    test('the same picture is one file', () async {
+      final first = await store(const [1, 2, 3, 4]);
+      final again = await store(const [1, 2, 3, 4]);
+      expect(again, first);
+      expect(
+        Directory(p.join(dir.path, 'Attachments')).listSync(),
+        hasLength(1),
+      );
+    });
+
+    test('says whether it made the file or found it there', () async {
+      final first = await storeWhole(const [1, 2, 3, 4]);
+      final again = await storeWhole(const [1, 2, 3, 4]);
+      expect(first.created, isTrue);
+      expect(again.created, isFalse);
+      expect(again.path, first.path);
+    });
+
+    test('another picture is its own file', () async {
+      final first = await store(const [1, 2, 3, 4]);
+      final second = await store(const [9, 9, 9]);
+      expect(second, isNot(first));
+      expect(
+        Directory(p.join(dir.path, 'Attachments')).listSync(),
+        hasLength(2),
+      );
+    });
+
+    test('a name taken by other bytes is never reused for these', () async {
+      const bytes = [7, 7, 7];
+      final digest = sha256.convert(bytes).toString();
+      final taken =
+          File(
+              p.join(
+                dir.path,
+                'Attachments',
+                'Saga - p12 - ${digest.substring(0, 4)}.jpg',
+              ),
+            )
+            ..createSync(recursive: true)
+            ..writeAsBytesSync(const [0, 0]);
+      final relative = await store(bytes);
+      expect(
+        relative,
+        'Attachments/Saga - p12 - ${digest.substring(0, 6)}.jpg',
+      );
+      expect(File(p.join(dir.path, relative)).readAsBytesSync(), bytes);
+      expect(taken.readAsBytesSync(), const [0, 0]);
+    });
+
+    test(
+      'what a wikilink or a path cannot hold is left out of the name',
+      () async {
+        final relative = await store(const [5], name: 'A [1] #2 / b|c: d?');
+        final file = p.url.basename(relative);
+        expect(file, startsWith('A 1 2 b c d - '));
+        expect(File(p.join(dir.path, relative)).existsSync(), isTrue);
+      },
+    );
+
+    test('the same picture stored at once is written once', () async {
+      final stored = await Future.wait([
+        for (var i = 0; i < 3; i++)
+          store(List<int>.generate(2048, (i) => i % 200)),
+      ]);
+      expect(stored.toSet(), hasLength(1));
+      expect(
+        Directory(p.join(dir.path, 'Attachments')).listSync(),
+        hasLength(1),
+      );
+    });
+  });
 }

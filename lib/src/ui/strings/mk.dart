@@ -4272,7 +4272,7 @@ final class MacedonianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Картички и учење';
   @override
-  String get featureNameReaders => 'Читачи за PDF и EPUB';
+  String get featureNameReaders => 'Читачи за PDF, EPUB и стрипови';
   @override
   String get featureNameAnnotations => 'Анотации';
   @override
@@ -5586,4 +5586,93 @@ final class MacedonianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Бара курсор во кружен дијаграм, дијаграм на тек или дијаграм на '
       'секвенца';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Страница $page од $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Страници $first–$last од $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Изглед на стриповите';
+  @override
+  String get comicMoreTooltip => 'Повеќе за овој стрип';
+  @override
+  String get comicProgressHint =>
+      'Допрете или повлечете за да одите на страница';
+  @override
+  String get comicAppliesTo => 'Важи за';
+  @override
+  String get comicScopeThis => 'Овој стрип';
+  @override
+  String get comicScopeLibrary => 'Сите стрипови во оваа библиотека';
+  @override
+  String get comicScopeDevice => 'Сите стрипови отворени однадвор';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: овие избори важат само тука.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Почетната точка на секој стрип во оваа библиотека.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Почетната точка на секој стрип отворен надвор од библиотека, на овој '
+      'уред.';
+  @override
+  String get comicModeTitle => 'Читање';
+  @override
+  String get comicModePages => 'Една страница по една';
+  @override
+  String get comicModeStream => 'Непрекинат тек';
+  @override
+  String get comicAxisTitle => 'Страниците се листаат';
+  @override
+  String get comicAxisHorizontal => 'Хоризонтално';
+  @override
+  String get comicAxisVertical => 'Вертикално';
+  @override
+  String get comicDirectionTitle => 'Насока';
+  @override
+  String get comicDirectionLtr => 'Од лево на десно';
+  @override
+  String get comicDirectionRtl => 'Од десно на лево';
+  @override
+  String get comicSpreadsTitle => 'Двојни страници';
+  @override
+  String get comicSpreadsNever => 'Никогаш';
+  @override
+  String get comicSpreadsWide => 'На широк екран';
+  @override
+  String get comicSpreadsAlways => 'Секогаш';
+  @override
+  String get comicCoverAloneTitle => 'Корицата сама';
+  @override
+  String get comicCoverAloneHint =>
+      'Ги поместува паровите за една страница ако двојните страници не се '
+      'поклопуваат.';
+  @override
+  String get comicRecognisedManga => 'Препознаен како манга според ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Препознаен како webtoon';
+  @override
+  String get comicRecognisedStrips => 'Неговите страници се долги ленти';
+  @override
+  String get comicUseLibraryLook => 'Користи го изгледот на библиотеката';
+  @override
+  String get comicUseDeviceLook =>
+      'Користи го изгледот на стриповите отворени однадвор';
+  @override
+  String get comicLookSubtitle => 'Страници или тек, насока, тема';
+  @override
+  String comicPageLabel(int page) => 'Страница $page';
+  @override
+  String get comicCopyAreaLink => 'Копирај врска до оваа област';
+  @override
+  String get annotationPictureHint =>
+      'Сликата оди во белешката, зачувана во папката со '
+      'прилози, со врска назад кон ова место.';
+  @override
+  String get annotationPictureFailed =>
+      'Не можеше да се создаде слика за оваа анотација.';
 }

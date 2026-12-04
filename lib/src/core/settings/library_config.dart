@@ -1,4 +1,5 @@
 import 'package:meta/meta.dart';
+import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/settings/device_settings_store.dart';
 import 'package:niman/src/core/settings/features.dart';
@@ -104,6 +105,7 @@ final class LibraryConfig {
     this.enabledEditors = const {EditorKind.source, EditorKind.wysiwyg},
     this.journal = const JournalSettings(),
     this.epubLook = const EpubLook(),
+    this.comicLook = const ComicLook(),
     this.navigation,
     this.deviceNavigation,
     this.deviceHome,
@@ -349,6 +351,9 @@ final class LibraryConfig {
   /// How the library's books look (#280).
   final EpubLook epubLook;
 
+  /// How the library's comics look and read (#1420).
+  final ComicLook comicLook;
+
   /// The navigation's order and hidden destinations (#536), as the
   /// library keeps them for every device; null is the defaults.
   final NavigationLayout? navigation;
@@ -423,6 +428,7 @@ final class LibraryConfig {
     Set<EditorKind>? enabledEditors,
     JournalSettings? journal,
     EpubLook? epubLook,
+    ComicLook? comicLook,
     NavigationLayout? navigation,
     NavigationLayout? deviceNavigation,
     bool clearDeviceNavigation = false,
@@ -483,6 +489,7 @@ final class LibraryConfig {
       enabledEditors: enabledEditors ?? this.enabledEditors,
       journal: journal ?? this.journal,
       epubLook: epubLook ?? this.epubLook,
+      comicLook: comicLook ?? this.comicLook,
       navigation: navigation ?? this.navigation,
       deviceNavigation: clearDeviceNavigation
           ? null
@@ -543,6 +550,7 @@ final class LibraryConfig {
     'deviceNavigation',
     'deviceHome',
     ...EpubLook.keys,
+    ...ComicLook.keys,
   };
 
   /// The device keys for the two editor settings, as the file spells
@@ -640,6 +648,7 @@ final class LibraryConfig {
         enabledEditors.containsAll(other.enabledEditors) &&
         journal == other.journal &&
         epubLook == other.epubLook &&
+        comicLook == other.comicLook &&
         navigation == other.navigation &&
         deviceNavigation == other.deviceNavigation &&
         jsonDeepEquals(deviceHome, other.deviceHome) &&

@@ -1,5 +1,5 @@
-/// A book brought into the library from outside it (#281): copied, under the
-/// name it has, into a folder of the library.
+/// A book or a comic brought into the library from outside it (#281, #1420):
+/// copied, under the name it has, into a folder of the library.
 ///
 /// Unlike a picture (`attachment_store.dart`), a book keeps its name: it is
 /// a file to read and to find in the tree, not one a note's link points
@@ -13,23 +13,31 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
+import 'package:niman/src/comic/comic_files.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/library/note_writer.dart' show swapFileIn;
 import 'package:path/path.dart' as p;
 
 /// The file name a book is given in the library: the name it came with when
 /// it has one (a share's own, whatever its copy in the cache is called),
-/// else its file's, always ending in `.epub`.
+/// else its file's, ending in `.epub`, or in the comic archive's own
+/// extension, lower-cased (`.cbz`, `.cbr`, `.cb7`, `.cbt`): a comic is read by
+/// its content, but the library finds it by its extension.
 String bookFileName(String source, String? name) {
   final named = name == null || name.trim().isEmpty ? source : name;
   final shown = p.basename(named.replaceAll(r'\', '/'));
-  final stem = shown.toLowerCase().endsWith(_extension)
-      ? shown.substring(0, shown.length - _extension.length)
+  final extension = _extensionOf(shown);
+  final stem = shown.toLowerCase().endsWith(extension)
+      ? shown.substring(0, shown.length - extension.length)
       : shown;
-  return '${sanitizeName(stem, fallback: 'Book')}$_extension';
+  return '${sanitizeName(stem, fallback: 'Book')}$extension';
 }
 
-const String _extension = '.epub';
+/// The extension [name] is kept under: a comic's own, else `.epub`.
+String _extensionOf(String name) {
+  final extension = p.extension(name).toLowerCase();
+  return comicExtensions.contains(extension) ? extension : '.epub';
+}
 
 /// Where a book went in the library: its library-relative path,
 /// slash-separated, and whether the file was already there, the same book, so

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/features_introduction.dart';
 import 'package:niman/src/core/settings/library_config.dart';
@@ -298,4 +299,11 @@ abstract interface class LibraryPreferences {
 
   /// Sets (and persists) how the books look, and puts it on screen.
   Future<void> setEpubLook(EpubLook look);
+
+  /// How the library's comics look and read (#1420): their theme,
+  /// brightness, mode, direction and spreads.
+  Future<ComicLook> get comicLook;
+
+  /// Sets (and persists) how the comics look, and puts it on screen.
+  Future<void> setComicLook(ComicLook look);
 }

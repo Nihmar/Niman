@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Fumetto — lettura su desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:16px;background:#F4F5F7;font-family:Inter,system-ui,sans-serif}
+.ic{width:32px;height:32px;border:0;background:transparent;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#3C4043;padding:0;cursor:pointer;flex-shrink:0}
+.ic:hover{background:#EDEEF0}
+.row{display:flex;align-items:center;gap:8px;height:28px;padding:0 10px;font-size:13px;color:#2B2D31;border-radius:6px}
+.row.sel{background:#DCE6F5;color:#123F78;font-weight:500}
+.tab{height:34px;display:flex;align-items:center;padding:0 14px;font-size:13px;border-right:1px solid #E3E4E6;color:#5F6368}
+.tab.on{background:#fff;color:#1F1F1F;font-weight:500}
+</style>
+</head>
+<body>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; display: flex; background: #FFFFFF; color: #1F1F1F; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.12)">
+  <aside style="width:260px;flex-shrink:0;border-right:1px solid #E3E4E6;background:#FAFAFB;padding:12px 8px">
+    <div style="font-size:13px;font-weight:600;padding:4px 10px 10px">Biblioteca</div>
+    <div class="row">▾ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h7l2 2h9v10H3z"/></svg> Fumetti</div>
+    <div class="row" style="padding-left:30px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg> Rotta per Orione 01.cbz</div>
+    <div class="row sel" style="padding-left:30px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg> Rotta per Orione 02.cbr</div>
+    <div class="row" style="padding-left:30px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg> Il giardino di sale.cbz</div>
+    <div class="row">▸ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h7l2 2h9v10H3z"/></svg> Libri</div>
+    <div class="row">▸ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h7l2 2h9v10H3z"/></svg> Note</div>
+    <div style="font-size:11px;color:#5F6368;padding:16px 10px;line-height:1.5">Nuova icona per <code>.cbz</code> / <code>.cbr</code> (due pagine aperte): un fumetto si riconosce dall'albero come un PDF.</div>
+  </aside>
+  <section style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <div style="display:flex;background:#F1F2F4;border-bottom:1px solid #E3E4E6"><div class="tab">Lista della spesa.md</div><div class="tab on">Rotta per Orione 02.cbr</div></div>
+    <div id="view" style="flex:1;min-height:0;overflow-y:auto;background:#1B1C1E"><div id="col" style="width:640px;margin:0 auto"></div></div>
+    <div style="height:44px;flex-shrink:0;display:flex;align-items:center;gap:6px;border-top:1px solid #E3E4E6;padding:0 8px 0 14px">
+      <div style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px">Rotta per Orione 02.cbr</div>
+      <div style="flex:1;display:flex;align-items:center;gap:10px;padding:0 12px;min-width:0">
+        <span id="label" style="font-size:12px;color:#2B2D31;white-space:nowrap">Pagina 1 di 52 · 2%</span>
+        <span style="flex:1;height:4px;border-radius:2px;background:#E3E4E6;position:relative;max-width:360px"><span id="fill" style="position:absolute;left:0;top:0;bottom:0;width:2%;background:#1A5FB4;border-radius:2px"></span></span>
+      </div>
+      <button class="ic" title="Pagine"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg></button>
+      <button class="ic" title="Aspetto dei fumetti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+      <button class="ic" title="Copia il link a questa pagina"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+      <button class="ic" title="Schermo intero"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="ic" title="Altro"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></button>
+    </div>
+  </section>
+</div>
+<p style="font-size:13px;color:#5F6368;width:1280px;line-height:1.5">Qui l'aspetto è il <b>flusso continuo</b>: le pagine nella colonna della nota (la larghezza che il riquadro dà alle note), una sotto l'altra; la rotella scorre, Ctrl + rotella ingrandisce. Con <b>una pagina alla volta</b> la pagina sta intera nel riquadro, e i tasti ← → (o ↑ ↓, PagSu/PagGiù, spazio) sfogliano nella direzione scelta; Home e Fine vanno alla prima e all'ultima. La riga è quella degli EPUB, senza indice, lettura ad alta voce né annotazioni.</p>
+<script src="comic-page.js"></script>
+<script>
+let html = '';
+for (let i = 1; i <= 52; i++) html += `<div style="width:100%;aspect-ratio:2/3">${comicPage(i)}</div>`;
+document.getElementById('col').innerHTML = html;
+const view = document.getElementById('view');
+view.addEventListener('scroll', () => {
+  const page = Math.min(52, Math.floor(view.scrollTop / 960) + 1);
+  const pct = Math.round(page / 52 * 100);
+  document.getElementById('label').textContent = `Pagina ${page} di 52 · ${pct}%`;
+  document.getElementById('fill').style.width = pct + '%';
+});
+</script>
+</body>
+</html>

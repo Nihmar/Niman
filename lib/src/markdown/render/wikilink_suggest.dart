@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:niman/src/comic/comic_files.dart';
 import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/links/block_anchors.dart';
 import 'package:niman/src/links/parser.dart';
@@ -416,7 +417,9 @@ final class WikilinkSuggestController extends ChangeNotifier {
       return query.embed ? WikilinkPanelKind.embeds : WikilinkPanelKind.notes;
     }
     final target = query.target.toLowerCase();
-    if (target.endsWith('.pdf') || target.endsWith('.epub')) {
+    if (target.endsWith('.pdf') ||
+        target.endsWith('.epub') ||
+        isComicFile(target)) {
       return WikilinkPanelKind.book;
     }
     if (query.target.isEmpty && query.heading.startsWith('#')) {

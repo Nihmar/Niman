@@ -233,6 +233,25 @@ void main() {
     ], reason: 'a `[[…]]` link names a note or a book; an image is an embed');
   });
 
+  test('a comic is listed with the books, whatever its archive', () async {
+    await addNote('Saga.cbz', stems: ['saga.cbz']);
+    await addNote('Akira.CBR', stems: ['akira.cbr']);
+    await addNote('Berserk.cb7', stems: ['berserk.cb7']);
+    await addNote('Claymore.cbt', stems: ['claymore.cbt']);
+    await addNote('Export.zip', stems: ['export.zip']);
+    await addNote('Old.rar', stems: ['old.rar']);
+    final suggester = suggesterOver();
+
+    final rows = await suggester.notes('');
+
+    expect(rows.map((r) => r.name), [
+      'Akira.CBR',
+      'Berserk.cb7',
+      'Claymore.cbt',
+      'Saga.cbz',
+    ], reason: 'a comic is a book to link to; an archive is not');
+  });
+
   test('a directory is never a row', () async {
     await db
         .into(db.notes)
@@ -410,6 +429,19 @@ void main() {
       'chapter=',
     ]);
     expect(await suggester.bookPlaces('Notes'), isEmpty);
+  });
+
+  test('a comic offers a page, as a PDF does (#1420)', () async {
+    await addNote('Saga.cbz', stems: ['saga.cbz']);
+    await addNote('Akira.CBR', stems: ['akira.cbr']);
+    final suggester = suggesterOver();
+
+    for (final target in ['Saga.cbz', 'Akira.CBR', 'x.cb7', 'x.cbt']) {
+      expect((await suggester.bookPlaces(target)).map((p) => p.form), [
+        'page=',
+      ], reason: target);
+    }
+    expect(await suggester.bookPlaces('Export.zip'), isEmpty);
   });
 
   test('a query that is not on disk is matched literally', () async {

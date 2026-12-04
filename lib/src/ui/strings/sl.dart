@@ -4264,7 +4264,7 @@ final class SlovenianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Kartice in učenje';
   @override
-  String get featureNameReaders => 'Bralniki PDF in EPUB';
+  String get featureNameReaders => 'Bralniki PDF, EPUB in stripov';
   @override
   String get featureNameAnnotations => 'Opombe';
   @override
@@ -5600,4 +5600,88 @@ final class SlovenianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Zahteva kazalec v tortnem diagramu, diagramu poteka ali diagramu '
       'zaporedja';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Stran $page od $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Strani $first–$last od $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Videz stripov';
+  @override
+  String get comicMoreTooltip => 'Več za ta strip';
+  @override
+  String get comicProgressHint => 'Tapnite ali povlecite, da skočite na stran';
+  @override
+  String get comicAppliesTo => 'Velja za';
+  @override
+  String get comicScopeThis => 'Ta strip';
+  @override
+  String get comicScopeLibrary => 'Vsi stripi v tej knjižnici';
+  @override
+  String get comicScopeDevice => 'Vsi od zunaj odprti stripi';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: te izbire veljajo samo tukaj.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Izhodišče vsakega stripa v tej knjižnici.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Izhodišče vsakega stripa, odprtega zunaj knjižnice, na tej napravi.';
+  @override
+  String get comicModeTitle => 'Branje';
+  @override
+  String get comicModePages => 'Ena stran naenkrat';
+  @override
+  String get comicModeStream => 'Neprekinjen tok';
+  @override
+  String get comicAxisTitle => 'Strani se obračajo';
+  @override
+  String get comicAxisHorizontal => 'Vodoravno';
+  @override
+  String get comicAxisVertical => 'Navpično';
+  @override
+  String get comicDirectionTitle => 'Smer';
+  @override
+  String get comicDirectionLtr => 'Z leve proti desni';
+  @override
+  String get comicDirectionRtl => 'Z desne proti levi';
+  @override
+  String get comicSpreadsTitle => 'Dvostranski prikaz';
+  @override
+  String get comicSpreadsNever => 'Nikoli';
+  @override
+  String get comicSpreadsWide => 'Na širokem zaslonu';
+  @override
+  String get comicSpreadsAlways => 'Vedno';
+  @override
+  String get comicCoverAloneTitle => 'Naslovnica sama';
+  @override
+  String get comicCoverAloneHint =>
+      'Premakne pare za eno stran, če se dvojne strani ne ujemajo.';
+  @override
+  String get comicRecognisedManga => 'Prepoznan kot manga po ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Prepoznan kot webtoon';
+  @override
+  String get comicRecognisedStrips => 'Njegove strani so dolgi trakovi';
+  @override
+  String get comicUseLibraryLook => 'Uporabi videz knjižnice';
+  @override
+  String get comicUseDeviceLook => 'Uporabi videz od zunaj odprtih stripov';
+  @override
+  String get comicLookSubtitle => 'Strani ali tok, smer, tema';
+  @override
+  String comicPageLabel(int page) => 'Stran $page';
+  @override
+  String get comicCopyAreaLink => 'Kopiraj povezavo do tega območja';
+  @override
+  String get annotationPictureHint =>
+      'Slika gre v zapisek, shranjena v mapo prilog, s povezavo nazaj sem.';
+  @override
+  String get annotationPictureFailed =>
+      'Za to opombo ni bilo mogoče ustvariti slike.';
 }

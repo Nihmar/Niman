@@ -29,6 +29,7 @@ block-parser plans followed on 2026-11-26.
 | [tree-window.md](tree-window.md) | The note tree bounded by what is on screen: a model of the visible rows from counts, pages around the viewport, the flows that read the whole list, measured over a million rows (#1200) |
 | [workspace.md](workspace.md) | The open-note model — tabs and panes (#23) |
 | [epub-reader.md](epub-reader.md) | Reading an EPUB into Markdown (#280) |
+| [comic-reader.md](comic-reader.md) | Reading comic archives (CBZ, CBR, CB7, CBT): RAR in pure Dart, the costly archives and their cache, the look, the hints and the choice per comic, spreads (#1420) |
 | [annotations.md](annotations.md) | Annotating a PDF or a book in a companion note (#284) |
 | [dictionary.md](dictionary.md) | Looking up a selected word's meaning in packs built from Wiktionary, downloaded per language: the sources weighed, the owner's decisions, the 35 packs, the engine, the pipeline, the phases (#1379) |
 | [sync.md](sync.md) | Note history and WebDAV sync: the decisions, settled before the code |

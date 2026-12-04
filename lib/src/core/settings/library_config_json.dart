@@ -4,6 +4,7 @@
 /// legacy keys.
 library;
 
+import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/settings/library_settings.dart'
@@ -181,6 +182,7 @@ const Set<String> _knownKeys = {
   'featuresReviewed',
   ...JournalSettings.keys,
   ...EpubLook.keys,
+  ...ComicLook.keys,
 };
 
 /// Parses the raw `settings.json` object into a config: the body of
@@ -311,6 +313,7 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
     enabledEditors: _enabledEditorsFrom(json['enabledEditors']),
     journal: JournalSettings.fromJson(json),
     epubLook: EpubLook.fromJson(json),
+    comicLook: ComicLook.fromJson(json),
     navigation: json['navigation'] == null
         ? null
         : NavigationLayout.fromJson(json['navigation']),
@@ -385,6 +388,7 @@ Map<String, Object?> libraryConfigToJsonMap(LibraryConfig config) {
     ],
     ...config.journal.toJson(),
     ...config.epubLook.toJson(),
+    ...config.comicLook.toJson(),
   };
   if (config.quickNotePath != null) {
     json['quickNotePath'] = config.quickNotePath;

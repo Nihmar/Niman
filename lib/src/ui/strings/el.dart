@@ -4375,7 +4375,7 @@ final class GreekStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Κάρτες και μελέτη';
   @override
-  String get featureNameReaders => 'Αναγνώστες PDF και EPUB';
+  String get featureNameReaders => 'Αναγνώστες PDF, EPUB και κόμικ';
   @override
   String get featureNameAnnotations => 'Σχολιασμοί';
   @override
@@ -5715,4 +5715,93 @@ final class GreekStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Απαιτεί τον κέρσορα σε διάγραμμα πίτας, διάγραμμα ροής ή διάγραμμα '
       'ακολουθίας';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Σελίδα $page από $pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Σελίδες $first–$last από $pages · $percent%';
+  @override
+  String get comicLookTitle => 'Εμφάνιση κόμικς';
+  @override
+  String get comicMoreTooltip => 'Περισσότερα για αυτό το κόμικ';
+  @override
+  String get comicProgressHint =>
+      'Πατήστε ή σύρετε για να μεταβείτε σε μια σελίδα';
+  @override
+  String get comicAppliesTo => 'Ισχύει για';
+  @override
+  String get comicScopeThis => 'Αυτό το κόμικ';
+  @override
+  String get comicScopeLibrary => 'Όλα τα κόμικς αυτής της βιβλιοθήκης';
+  @override
+  String get comicScopeDevice => 'Όλα τα κόμικς που ανοίγονται εξωτερικά';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: αυτές οι επιλογές ισχύουν μόνο εδώ.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Το σημείο εκκίνησης κάθε κόμικ αυτής της βιβλιοθήκης.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Το σημείο εκκίνησης κάθε κόμικ που ανοίγεται εκτός βιβλιοθήκης, σε αυτή '
+      'τη συσκευή.';
+  @override
+  String get comicModeTitle => 'Ανάγνωση';
+  @override
+  String get comicModePages => 'Μία σελίδα τη φορά';
+  @override
+  String get comicModeStream => 'Συνεχής ροή';
+  @override
+  String get comicAxisTitle => 'Οι σελίδες γυρίζουν';
+  @override
+  String get comicAxisHorizontal => 'Οριζόντια';
+  @override
+  String get comicAxisVertical => 'Κατακόρυφα';
+  @override
+  String get comicDirectionTitle => 'Κατεύθυνση';
+  @override
+  String get comicDirectionLtr => 'Από αριστερά προς τα δεξιά';
+  @override
+  String get comicDirectionRtl => 'Από δεξιά προς τα αριστερά';
+  @override
+  String get comicSpreadsTitle => 'Διπλές σελίδες';
+  @override
+  String get comicSpreadsNever => 'Ποτέ';
+  @override
+  String get comicSpreadsWide => 'Σε ευρεία οθόνη';
+  @override
+  String get comicSpreadsAlways => 'Πάντα';
+  @override
+  String get comicCoverAloneTitle => 'Το εξώφυλλο μόνο του';
+  @override
+  String get comicCoverAloneHint =>
+      'Μετατοπίζει τα ζεύγη κατά μία σελίδα, αν οι διπλές σελίδες δεν '
+      'ταιριάζουν.';
+  @override
+  String get comicRecognisedManga => 'Αναγνωρίστηκε ως manga από το ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Αναγνωρίστηκε ως webtoon';
+  @override
+  String get comicRecognisedStrips => 'Οι σελίδες του είναι μακριές λωρίδες';
+  @override
+  String get comicUseLibraryLook => 'Χρήση της εμφάνισης της βιβλιοθήκης';
+  @override
+  String get comicUseDeviceLook =>
+      'Χρήση της εμφάνισης των κόμικς που ανοίγονται εξωτερικά';
+  @override
+  String get comicLookSubtitle => 'Σελίδες ή ροή, κατεύθυνση, θέμα';
+  @override
+  String comicPageLabel(int page) => 'Σελίδα $page';
+  @override
+  String get comicCopyAreaLink => 'Αντιγραφή συνδέσμου σε αυτήν την περιοχή';
+  @override
+  String get annotationPictureHint =>
+      'Η εικόνα μπαίνει στη σημείωση, αποθηκευμένη στον φάκελο '
+      'συνημμένων, με τον σύνδεσμο επιστροφής εδώ.';
+  @override
+  String get annotationPictureFailed =>
+      'Δεν ήταν δυνατή η δημιουργία εικόνας για αυτό το σχόλιο.';
 }

@@ -3811,7 +3811,7 @@ final class ChineseStrings extends Strings {
   @override
   String get featureNameFlashcards => '闪卡与学习';
   @override
-  String get featureNameReaders => 'PDF 和 EPUB 阅读器';
+  String get featureNameReaders => 'PDF、EPUB 和漫画阅读器';
   @override
   String get featureNameAnnotations => '批注';
   @override
@@ -5014,4 +5014,82 @@ final class ChineseStrings extends Strings {
   String get diagramIssueNotEquivalent => '可视化编辑器无法将此图表按绘制的样子原样写回。';
   @override
   String get commandNeedDiagramAtCaret => '需要光标位于饼图、流程图或时序图中';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      '第 $page 页，共 $pages 页 · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      '第 $first–$last 页，共 $pages 页 · $percent%';
+  @override
+  String get comicLookTitle => '漫画外观';
+  @override
+  String get comicMoreTooltip => '此漫画的更多操作';
+  @override
+  String get comicProgressHint => '点按或拖动以跳转到某页';
+  @override
+  String get comicAppliesTo => '适用于';
+  @override
+  String get comicScopeThis => '此漫画';
+  @override
+  String get comicScopeLibrary => '此文库中的所有漫画';
+  @override
+  String get comicScopeDevice => '从外部打开的所有漫画';
+  @override
+  String comicScopeThisHint(String name) => '$name：这些选择仅在此处有效。';
+  @override
+  String get comicScopeLibraryHint => '此文库中每部漫画的起点。';
+  @override
+  String get comicScopeDeviceHint => '此设备上从文库外部打开的每部漫画的起点。';
+  @override
+  String get comicModeTitle => '阅读';
+  @override
+  String get comicModePages => '一次一页';
+  @override
+  String get comicModeStream => '连续滚动';
+  @override
+  String get comicAxisTitle => '翻页方向';
+  @override
+  String get comicAxisHorizontal => '水平';
+  @override
+  String get comicAxisVertical => '垂直';
+  @override
+  String get comicDirectionTitle => '阅读方向';
+  @override
+  String get comicDirectionLtr => '从左到右';
+  @override
+  String get comicDirectionRtl => '从右到左';
+  @override
+  String get comicSpreadsTitle => '双页展开';
+  @override
+  String get comicSpreadsNever => '从不';
+  @override
+  String get comicSpreadsWide => '在宽屏上';
+  @override
+  String get comicSpreadsAlways => '始终';
+  @override
+  String get comicCoverAloneTitle => '封面单独显示';
+  @override
+  String get comicCoverAloneHint => '如果双页对不上，则将配对错开一页。';
+  @override
+  String get comicRecognisedManga => '根据 ComicInfo 识别为 manga';
+  @override
+  String get comicRecognisedWebtoon => '识别为 webtoon';
+  @override
+  String get comicRecognisedStrips => '其页面为长条图';
+  @override
+  String get comicUseLibraryLook => '使用文库的外观';
+  @override
+  String get comicUseDeviceLook => '使用从外部打开的漫画的外观';
+  @override
+  String get comicLookSubtitle => '分页或连续、方向、主题';
+  @override
+  String comicPageLabel(int page) => '第 $page 页';
+  @override
+  String get comicCopyAreaLink => '复制此区域的链接';
+  @override
+  String get annotationPictureHint => '图片会存入笔记,保存在附件文件夹中,并附带返回此处的链接。';
+  @override
+  String get annotationPictureFailed => '无法为此批注生成图片。';
 }

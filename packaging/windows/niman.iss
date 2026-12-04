@@ -31,8 +31,8 @@ UninstallDisplayName=Niman
 DisableProgramGroupPage=yes
 SetupIconFile=..\..\windows\runner\resources\app_icon.ico
 UninstallDisplayIcon={app}\niman.exe
-; The .md and .epub associations below (#41, #1318): Explorer re-reads them
-; on install and uninstall.
+; The .md, .epub and comic (.cbz, .cbr, .cb7, .cbt) associations below (#41,
+; #1318, #1420): Explorer re-reads them on install and uninstall.
 ChangesAssociations=yes
 
 [Languages]
@@ -43,6 +43,7 @@ Name: "italian"; MessagesFile: "compiler:Languages\Italian.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
 Name: "mdassoc"; Description: "{cm:AssocFileExtension,Niman,.md}"
 Name: "epubassoc"; Description: "{cm:AssocFileExtension,Niman,.epub}"
+Name: "comicassoc"; Description: "{cm:AssocFileExtension,Niman,.cbz/.cbr/.cb7/.cbt}"
 
 [Files]
 Source: "..\..\build\windows\x64\runner\Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -68,6 +69,21 @@ Root: HKCU; Subkey: "Software\Classes\Niman.Book\DefaultIcon"; ValueType: string
 Root: HKCU; Subkey: "Software\Classes\Niman.Book\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\niman.exe"" ""%1"""; Tasks: epubassoc
 Root: HKCU; Subkey: "Software\Classes\.epub\OpenWithProgids"; ValueType: string; ValueName: "Niman.Book"; ValueData: ""; Flags: uninsdeletevalue; Tasks: epubassoc
 Root: HKCU; Subkey: "Software\Classes\Applications\niman.exe\SupportedTypes"; ValueType: string; ValueName: ".epub"; ValueData: ""; Flags: uninsdeletevalue; Tasks: epubassoc
+
+; And for a comic archive (#1420): the same registrations for its four
+; extensions, one class, under the one consent. A comic opened that way is
+; read; the file is left where it is.
+Root: HKCU; Subkey: "Software\Classes\Niman.Comic"; ValueType: string; ValueName: ""; ValueData: "Comic book archive"; Flags: uninsdeletekey; Tasks: comicassoc
+Root: HKCU; Subkey: "Software\Classes\Niman.Comic\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\niman.exe,0"; Tasks: comicassoc
+Root: HKCU; Subkey: "Software\Classes\Niman.Comic\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\niman.exe"" ""%1"""; Tasks: comicassoc
+Root: HKCU; Subkey: "Software\Classes\.cbz\OpenWithProgids"; ValueType: string; ValueName: "Niman.Comic"; ValueData: ""; Flags: uninsdeletevalue; Tasks: comicassoc
+Root: HKCU; Subkey: "Software\Classes\.cbr\OpenWithProgids"; ValueType: string; ValueName: "Niman.Comic"; ValueData: ""; Flags: uninsdeletevalue; Tasks: comicassoc
+Root: HKCU; Subkey: "Software\Classes\.cb7\OpenWithProgids"; ValueType: string; ValueName: "Niman.Comic"; ValueData: ""; Flags: uninsdeletevalue; Tasks: comicassoc
+Root: HKCU; Subkey: "Software\Classes\.cbt\OpenWithProgids"; ValueType: string; ValueName: "Niman.Comic"; ValueData: ""; Flags: uninsdeletevalue; Tasks: comicassoc
+Root: HKCU; Subkey: "Software\Classes\Applications\niman.exe\SupportedTypes"; ValueType: string; ValueName: ".cbz"; ValueData: ""; Flags: uninsdeletevalue; Tasks: comicassoc
+Root: HKCU; Subkey: "Software\Classes\Applications\niman.exe\SupportedTypes"; ValueType: string; ValueName: ".cbr"; ValueData: ""; Flags: uninsdeletevalue; Tasks: comicassoc
+Root: HKCU; Subkey: "Software\Classes\Applications\niman.exe\SupportedTypes"; ValueType: string; ValueName: ".cb7"; ValueData: ""; Flags: uninsdeletevalue; Tasks: comicassoc
+Root: HKCU; Subkey: "Software\Classes\Applications\niman.exe\SupportedTypes"; ValueType: string; ValueName: ".cbt"; ValueData: ""; Flags: uninsdeletevalue; Tasks: comicassoc
 
 [Icons]
 Name: "{autoprograms}\Niman"; Filename: "{app}\niman.exe"

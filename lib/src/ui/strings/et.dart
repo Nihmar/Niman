@@ -4186,7 +4186,7 @@ final class EstonianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Kaardid ja õppimine';
   @override
-  String get featureNameReaders => 'PDF- ja EPUB-lugejad';
+  String get featureNameReaders => 'PDF-, EPUB- ja koomiksilugejad';
   @override
   String get featureNameAnnotations => 'Märkused';
   @override
@@ -5487,4 +5487,89 @@ final class EstonianStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Nõuab kursorit sektordiagrammis, vooskeemis või jadadiagrammis';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Leht $page/$pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Lehed $first–$last/$pages · $percent%';
+  @override
+  String get comicLookTitle => 'Koomiksite välimus';
+  @override
+  String get comicMoreTooltip => 'Veel selle koomiksi jaoks';
+  @override
+  String get comicProgressHint => 'Puudutage või lohistage, et minna lehele';
+  @override
+  String get comicAppliesTo => 'Kehtib';
+  @override
+  String get comicScopeThis => 'See koomiks';
+  @override
+  String get comicScopeLibrary => 'Kõik selle kogu koomiksid';
+  @override
+  String get comicScopeDevice => 'Kõik väljastpoolt avatud koomiksid';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: need valikud kehtivad ainult siin.';
+  @override
+  String get comicScopeLibraryHint => 'Selle kogu iga koomiksi lähtepunkt.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Väljaspool kogu avatud iga koomiksi lähtepunkt sellel seadmel.';
+  @override
+  String get comicModeTitle => 'Lugemine';
+  @override
+  String get comicModePages => 'Üks lehekülg korraga';
+  @override
+  String get comicModeStream => 'Pidev voog';
+  @override
+  String get comicAxisTitle => 'Lehekülgi pööratakse';
+  @override
+  String get comicAxisHorizontal => 'Horisontaalselt';
+  @override
+  String get comicAxisVertical => 'Vertikaalselt';
+  @override
+  String get comicDirectionTitle => 'Suund';
+  @override
+  String get comicDirectionLtr => 'Vasakult paremale';
+  @override
+  String get comicDirectionRtl => 'Paremalt vasakule';
+  @override
+  String get comicSpreadsTitle => 'Kahe lehekülje vaated';
+  @override
+  String get comicSpreadsNever => 'Mitte kunagi';
+  @override
+  String get comicSpreadsWide => 'Laial ekraanil';
+  @override
+  String get comicSpreadsAlways => 'Alati';
+  @override
+  String get comicCoverAloneTitle => 'Kaas eraldi';
+  @override
+  String get comicCoverAloneHint =>
+      'Nihutab paare ühe lehekülje võrra, kui topeltlehed ei klapi.';
+  @override
+  String get comicRecognisedManga => 'Tuvastatud mangana ComicInfo järgi';
+  @override
+  String get comicRecognisedWebtoon => 'Tuvastatud webtoonina';
+  @override
+  String get comicRecognisedStrips => 'Selle leheküljed on pikad ribad';
+  @override
+  String get comicUseLibraryLook => 'Kasuta kogu välimust';
+  @override
+  String get comicUseDeviceLook =>
+      'Kasuta väljastpoolt avatud koomiksite välimust';
+  @override
+  String get comicLookSubtitle => 'Leheküljed või voog, suund, teema';
+  @override
+  String comicPageLabel(int page) => 'Lehekülg $page';
+  @override
+  String get comicCopyAreaLink => 'Kopeeri link sellele alale';
+  @override
+  String get annotationPictureHint =>
+      'Pilt läheb märkmesse, salvestatuna manuste '
+      'kausta, koos lingiga siia tagasi.';
+  @override
+  String get annotationPictureFailed =>
+      'Selle märkuse jaoks ei õnnestunud pilti luua.';
 }

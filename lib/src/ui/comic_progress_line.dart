@@ -1,0 +1,279 @@
+/// A comic's progress line (#1420): "Page 12 of 48 · 25%", over a track that
+/// is the comic's scrubber, a tap or a drag on it going to that page.
+///
+/// It takes the shapes of a book's (`EpubProgressShape`): two lines on a
+/// phone, one on a wider pane, and, with the row hidden, a hairline at the
+/// bottom whose tap brings the row back. The track fills from the right when
+/// the comic is read from right to left, and a tap on it counts from there.
+library;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:niman/src/ui/epub_progress_line.dart' show EpubProgressShape;
+import 'package:niman/src/ui/strings.dart';
+
+/// The pages in view, counted from 0: one, or the two of a spread.
+typedef ComicHere = ({int first, int last});
+
+/// The progress line of a comic.
+final class ComicProgressLine extends StatefulWidget {
+  /// The line over a comic of [pageCount] pages, following [here].
+  const new({
+    required this.pageCount,
+    required this.here,
+    required this.rightToLeft,
+    this.onJump,
+    this.onControls,
+    this.shape = EpubProgressShape.inline,
+    super.key,
+  });
+
+  /// The height of the track a finger is given to scrub on.
+  static const double scrubHeight = 20;
+
+  /// The width of the track in the row.
+  static const double trackWidth = 112;
+
+  /// The height of the track under the hairline's label.
+  static const double hairlineTrack = 2;
+
+  /// How many pages the comic has.
+  final int pageCount;
+
+  /// The pages in view, as the reader turns.
+  final ValueListenable<ComicHere> here;
+
+  /// Whether the comic is read from right to left, which fills the track
+  /// from the right.
+  final bool rightToLeft;
+
+  /// Goes to a page (from 0) a tap or a drag on the track chose; null leaves
+  /// the track as it is.
+  final ValueChanged<int>? onJump;
+
+  /// Shows the controls, which a tap on the hairline does; null leaves it
+  /// inert.
+  final VoidCallback? onControls;
+
+  /// How the line is laid out.
+  final EpubProgressShape shape;
+
+  /// What the line says for [here] in a comic of [pageCount] pages.
+  static String label(ComicHere here, int pageCount) {
+    final percent = percentOf(here.last, pageCount);
+    return here.first == here.last
+        ? AppStrings.comicPageOf(here.first + 1, pageCount, percent)
+        : AppStrings.comicPagesOf(
+            here.first + 1,
+            here.last + 1,
+            pageCount,
+            percent,
+          );
+  }
+
+  /// How far the reader is, as a whole percentage: the last page in view
+  /// over all of them, so that 100 is the last page.
+  static int percentOf(int last, int pageCount) =>
+      pageCount <= 0 ? 0 : ((last + 1) / pageCount * 100).round().clamp(0, 100);
+
+  /// The page (from 0) a point [dx] along a track [width] wide stands for.
+  static int pageAt(
+    double dx,
+    double width,
+    int pageCount, {
+    required bool rightToLeft,
+  }) {
+    if (pageCount <= 1 || width <= 0) return 0;
+    final along = (dx / width).clamp(0, 1).toDouble();
+    return ((rightToLeft ? 1 - along : along) * (pageCount - 1)).round();
+  }
+
+  @override
+  State<ComicProgressLine> createState() => _ComicProgressLineState();
+}
+
+final class _ComicProgressLineState extends State<ComicProgressLine> {
+  /// The page the finger is over while it drags along the track, which is
+  /// what the line shows until it lets go.
+  int? _scrubbing;
+
+  void _scrub(double dx, double width) => setState(
+    () => _scrubbing = ComicProgressLine.pageAt(
+      dx,
+      width,
+      widget.pageCount,
+      rightToLeft: widget.rightToLeft,
+    ),
+  );
+
+  void _release() {
+    final page = _scrubbing;
+    setState(() => _scrubbing = null);
+    if (page != null) widget.onJump?.call(page);
+  }
+
+  void _cancel() => setState(() => _scrubbing = null);
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: widget.here,
+    builder: (context, here, _) {
+      final shown = _scrubbing == null
+          ? here
+          : (first: _scrubbing!, last: _scrubbing!);
+      final text = ComicProgressLine.label(shown, widget.pageCount);
+      final fill = widget.pageCount <= 0
+          ? 0.0
+          : (shown.last + 1) / widget.pageCount;
+      final hairline = widget.shape == EpubProgressShape.hairline;
+      final onTap = hairline ? widget.onControls : null;
+      final line = Semantics(
+        container: true,
+        label: text,
+        hint: hairline
+            ? AppStrings.epubShowControlsHint
+            : AppStrings.comicProgressHint,
+        excludeSemantics: true,
+        onTap: onTap,
+        child: switch (widget.shape) {
+          EpubProgressShape.compact => _compact(context, text, fill),
+          EpubProgressShape.inline => _inline(context, text, fill),
+          EpubProgressShape.hairline => InkWell(
+            key: const Key('comic-progress'),
+            onTap: onTap,
+            child: _hairline(context, text, fill),
+          ),
+        },
+      );
+      if (hairline) return line;
+      return KeyedSubtree(key: const Key('comic-progress'), child: line);
+    },
+  );
+
+  Widget _compact(BuildContext context, String text, double fill) => SizedBox(
+    height: kMinInteractiveDimension,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: _text(context, text),
+          ),
+          const SizedBox(height: 2),
+          _scrubber(fill),
+        ],
+      ),
+    ),
+  );
+
+  Widget _inline(BuildContext context, String text, double fill) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 8),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Flexible(child: _text(context, text)),
+        const SizedBox(width: 10),
+        SizedBox(width: ComicProgressLine.trackWidth, child: _scrubber(fill)),
+      ],
+    ),
+  );
+
+  Widget _hairline(BuildContext context, String text, double fill) {
+    final theme = Theme.of(context);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 2),
+          child: Center(
+            child: _text(
+              context,
+              text,
+              style: theme.textTheme.labelSmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+        ),
+        _track(context, fill, height: ComicProgressLine.hairlineTrack),
+      ],
+    );
+  }
+
+  Widget _text(BuildContext context, String text, {TextStyle? style}) {
+    final theme = Theme.of(context);
+    return Text(
+      text,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style:
+          style ??
+          theme.textTheme.labelMedium?.copyWith(
+            color: theme.colorScheme.onSurface,
+          ),
+    );
+  }
+
+  /// The track with a finger's height around it: a tap on it goes to the page
+  /// it stands for, and a drag along it shows the pages as it passes them.
+  Widget _scrubber(double fill) => LayoutBuilder(
+    builder: (context, box) => GestureDetector(
+      key: const Key('comic-scrubber'),
+      behavior: HitTestBehavior.opaque,
+      onTapUp: widget.onJump == null
+          ? null
+          : (details) => widget.onJump?.call(
+              ComicProgressLine.pageAt(
+                details.localPosition.dx,
+                box.maxWidth,
+                widget.pageCount,
+                rightToLeft: widget.rightToLeft,
+              ),
+            ),
+      onHorizontalDragStart: widget.onJump == null
+          ? null
+          : (details) => _scrub(details.localPosition.dx, box.maxWidth),
+      onHorizontalDragUpdate: widget.onJump == null
+          ? null
+          : (details) => _scrub(details.localPosition.dx, box.maxWidth),
+      onHorizontalDragEnd: widget.onJump == null ? null : (_) => _release(),
+      onHorizontalDragCancel: widget.onJump == null ? null : _cancel,
+      child: SizedBox(
+        height: ComicProgressLine.scrubHeight,
+        child: Center(child: _track(context, fill)),
+      ),
+    ),
+  );
+
+  Widget _track(BuildContext context, double fill, {double height = 4}) {
+    final colors = Theme.of(context).colorScheme;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(2),
+      child: SizedBox(
+        key: const Key('comic-progress-track'),
+        height: height,
+        width: double.infinity,
+        child: LayoutBuilder(
+          builder: (context, box) => Stack(
+            children: [
+              Positioned.fill(
+                child: ColoredBox(color: colors.surfaceContainerHighest),
+              ),
+              Positioned(
+                key: const Key('comic-progress-fill'),
+                left: widget.rightToLeft ? null : 0,
+                right: widget.rightToLeft ? 0 : null,
+                top: 0,
+                bottom: 0,
+                width: box.maxWidth * fill.clamp(0, 1),
+                child: ColoredBox(color: colors.primary),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

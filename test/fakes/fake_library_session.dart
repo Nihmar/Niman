@@ -3,6 +3,8 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:meta/meta.dart';
+import 'package:niman/src/comic/comic_look.dart';
+import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/core/app_theme.dart';
 import 'package:niman/src/core/custom_theme.dart';
 import 'package:niman/src/core/files.dart';
@@ -248,6 +250,7 @@ final class FakeLibrarySession
     AppTextScales.reset();
     AppWeekStart.choice = WeekStart.system;
     EpubLooks.reset();
+    ComicLooks.reset();
     _bump();
   }
 
@@ -825,6 +828,23 @@ final class FakeLibrarySession
     final customId = id == null ? null : AppTheme.customIdIn(id);
     final custom = customId == null ? null : await customTheme(customId);
     EpubLooks.apply(
+      look,
+      theme: id == null || (customId != null && custom == null)
+          ? null
+          : themeFromId(id, custom: custom),
+    );
+  }
+
+  @override
+  Future<ComicLook> get comicLook async => _config.comicLook;
+
+  @override
+  Future<void> setComicLook(ComicLook look) async {
+    _config = _config.copyWith(comicLook: look);
+    final id = look.theme;
+    final customId = id == null ? null : AppTheme.customIdIn(id);
+    final custom = customId == null ? null : await customTheme(customId);
+    ComicLooks.apply(
       look,
       theme: id == null || (customId != null && custom == null)
           ? null
@@ -2523,6 +2543,10 @@ final class _FakeWikilinkSuggester implements WikilinkSuggester {
       case '.epub':
         return const <BookSuggestion>[
           BookSuggestion(form: 'chapter=', hint: 'name a file in the book'),
+        ];
+      case '.cbz' || '.cbr' || '.cb7' || '.cbt':
+        return const <BookSuggestion>[
+          BookSuggestion(form: 'page=', hint: 'type a number'),
         ];
       default:
         return const <BookSuggestion>[];

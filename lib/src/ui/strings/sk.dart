@@ -4252,7 +4252,7 @@ final class SlovakStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Kartičky a štúdium';
   @override
-  String get featureNameReaders => 'Čítačky PDF a EPUB';
+  String get featureNameReaders => 'Čítačky PDF, EPUB a komiksov';
   @override
   String get featureNameAnnotations => 'Anotácie';
   @override
@@ -5579,4 +5579,90 @@ final class SlovakStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Vyžaduje kurzor v koláčovom diagrame, vývojovom diagrame alebo diagrame '
       'sekvencie';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Strana $page z $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Strany $first–$last z $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Vzhľad komiksov';
+  @override
+  String get comicMoreTooltip => 'Ďalšie pre tento komiks';
+  @override
+  String get comicProgressHint =>
+      'Ťuknutím alebo potiahnutím prejdete na stranu';
+  @override
+  String get comicAppliesTo => 'Platí pre';
+  @override
+  String get comicScopeThis => 'Tento komiks';
+  @override
+  String get comicScopeLibrary => 'Všetky komiksy v tejto knižnici';
+  @override
+  String get comicScopeDevice => 'Všetky komiksy otvorené zvonka';
+  @override
+  String comicScopeThisHint(String name) => '$name: tieto voľby platia len tu.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Východiskový bod každého komiksu v tejto knižnici.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Východiskový bod každého komiksu otvoreného mimo knižnice na tomto '
+      'zariadení.';
+  @override
+  String get comicModeTitle => 'Čítanie';
+  @override
+  String get comicModePages => 'Jedna strana naraz';
+  @override
+  String get comicModeStream => 'Súvislý tok';
+  @override
+  String get comicAxisTitle => 'Strany sa otáčajú';
+  @override
+  String get comicAxisHorizontal => 'Vodorovne';
+  @override
+  String get comicAxisVertical => 'Zvisle';
+  @override
+  String get comicDirectionTitle => 'Smer';
+  @override
+  String get comicDirectionLtr => 'Zľava doprava';
+  @override
+  String get comicDirectionRtl => 'Sprava doľava';
+  @override
+  String get comicSpreadsTitle => 'Dvojstrany';
+  @override
+  String get comicSpreadsNever => 'Nikdy';
+  @override
+  String get comicSpreadsWide => 'Na širokej obrazovke';
+  @override
+  String get comicSpreadsAlways => 'Vždy';
+  @override
+  String get comicCoverAloneTitle => 'Obálka samostatne';
+  @override
+  String get comicCoverAloneHint =>
+      'Posunie dvojice o stranu, ak dvojstrany nesedia.';
+  @override
+  String get comicRecognisedManga => 'Rozpoznané ako manga podľa ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Rozpoznané ako webtoon';
+  @override
+  String get comicRecognisedStrips => 'Jeho strany sú dlhé pásy';
+  @override
+  String get comicUseLibraryLook => 'Použiť vzhľad knižnice';
+  @override
+  String get comicUseDeviceLook => 'Použiť vzhľad komiksov otvorených zvonka';
+  @override
+  String get comicLookSubtitle => 'Strany alebo tok, smer, motív';
+  @override
+  String comicPageLabel(int page) => 'Strana $page';
+  @override
+  String get comicCopyAreaLink => 'Kopírovať odkaz na túto oblasť';
+  @override
+  String get annotationPictureHint =>
+      'Obrázok sa vloží do poznámky, uložený v '
+      'priečinku príloh, s odkazom späť sem.';
+  @override
+  String get annotationPictureFailed =>
+      'Pre túto anotáciu sa nepodarilo vytvoriť obrázok.';
 }

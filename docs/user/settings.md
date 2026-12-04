@@ -53,8 +53,8 @@ the value at its end and kept when you let go; in a dialog on a phone.
 
 **Settings → Library → Features**, the group's first row, switches the
 macro features of the open library on and off: search, quick note,
-templates, web capture, todo, journal, calendar, the note kinds, the PDF
-and EPUB readers, annotations, text recognition, Home and the Android
+templates, web capture, todo, journal, calendar, the note kinds, the PDF,
+EPUB and comic readers, annotations, text recognition, Home and the Android
 widgets. Four presets (Everything, Writing, Notes only, Tasks & journal)
 set the switches in one tap. An area of a feature that is off is not listed
 here, nor found by the search at the top (Reminders goes only when Todo
@@ -191,6 +191,15 @@ leave the file at its next write.
 | `epubTextScale` | 1.0 | The books' text size (0.8–2.5, wider than the note's); also set by a pinch over a book and, with a book on screen, by the zoom keys and commands |
 | `epubShowClock` | false | Full screen shows the time of day over the book, in a small line above the progress hairline (**Settings → Appearance**, or the **Aa** sheet while reading, #1414) |
 | `epubShowBattery` | false | Full screen shows the battery level beside the clock, on its own switch; a device without a battery, or one that cannot read it, shows none |
+| `comicTheme` | none (= the app's) | The theme the comics wear (#1420): a theme id, a shipped one or `custom:…` |
+| `comicBrightness` | none (= the app's) | The comics' brightness: `system`, `day` or `night` |
+| `comicMode` | `pages` | How the comics are read: `pages` (one at a time) or `stream` (a continuous vertical strip) |
+| `comicAxis` | `horizontal` | How the pages turn: `horizontal` or `vertical` |
+| `comicDirection` | `leftToRight` | Which way they turn sideways: `leftToRight` or `rightToLeft` |
+| `comicSpreads` | `wide` | Two pages side by side: `never`, `wide` (on a window wider than tall) or `always` |
+| `comicCoverAlone` | true | The cover stands alone, so the pairs start on page 2 |
+| `comicShowClock` | false | Full screen shows the time of day over the comic |
+| `comicShowBattery` | false | Full screen shows the battery level beside the clock |
 | `deviceNavigation` | none (= the library's `navigation`) | This device's own navigation, same shape as `navigation`, set by **Only on this device**; while there, it wins |
 | `deviceHome` | none (= the library's Home) | This device's own Home, the object `.niman/home.json` would hold, set by **Only on this device**; while there, it wins |
 

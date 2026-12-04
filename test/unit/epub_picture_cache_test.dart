@@ -67,6 +67,21 @@ void main() {
       expect(left(), ['b0', 'b3']);
     });
 
+    test('a folder another reader has open stays, and still counts', () {
+      final now = DateTime.now();
+      for (var i = 0; i < 4; i++) {
+        folder('b$i', 10, Duration(hours: 5 - i), now);
+      }
+      pruneEpubCache(
+        cache,
+        keep: p.join(cache, 'b3'),
+        maxBytes: 20,
+        isInUse: (path) => p.basename(path) == 'b0',
+      );
+      // b0 is spared; b1 and b2 go to bring 40 bytes down to 20.
+      expect(left(), ['b0', 'b3']);
+    });
+
     test('the folders past the count go, oldest first', () {
       final now = DateTime.now();
       for (var i = 0; i < 6; i++) {

@@ -1,8 +1,12 @@
 // What the reader says about a place of a PDF or a book (#284), asked
 // over the file: a sheet on a phone, a dialog on a wide window.
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:niman/src/ui/annotation_sheet.dart';
+import 'package:niman/src/ui/strings.dart';
 
 void main() {
   /// What the sheet answers, once it closes.
@@ -13,6 +17,7 @@ void main() {
     required Size size,
     String quote = 'The spice must flow.',
     String comment = '',
+    Uint8List? picture,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -27,6 +32,7 @@ void main() {
                 label: 'Dune, p. 34',
                 quote: quote,
                 comment: comment,
+                picture: picture,
               ),
               child: const Text('go'),
             ),
@@ -91,5 +97,26 @@ void main() {
     await tester.tap(find.byKey(const Key('annotation-save')));
     await tester.pumpAndSettle();
     expect(await answer, '');
+  });
+
+  testWidgets('a comic page or area (#1420) shows the picture that goes into '
+      'the note, and what becomes of it', (tester) async {
+    await open(
+      tester,
+      size: const Size(400, 800),
+      quote: '',
+      picture: img.encodeJpg(img.Image(width: 30, height: 20)),
+    );
+    expect(find.byKey(const Key('annotation-picture')), findsOneWidget);
+    expect(find.text(AppStrings.annotationPictureHint), findsOneWidget);
+    await tester.tap(find.byKey(const Key('annotation-save')));
+    await tester.pumpAndSettle();
+    expect(await answer, '');
+  });
+
+  testWidgets('a passage has no picture', (tester) async {
+    await open(tester, size: const Size(400, 800));
+    expect(find.byKey(const Key('annotation-picture')), findsNothing);
+    expect(find.text(AppStrings.annotationPictureHint), findsNothing);
   });
 }

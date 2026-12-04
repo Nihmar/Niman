@@ -4257,7 +4257,7 @@ final class SwedishStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Flashcards och studier';
   @override
-  String get featureNameReaders => 'PDF- och EPUB-läsare';
+  String get featureNameReaders => 'PDF-, EPUB- och serieläsare';
   @override
   String get featureNameAnnotations => 'Annoteringar';
   @override
@@ -5577,4 +5577,91 @@ final class SwedishStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Kräver markören i ett cirkeldiagram, flödesschema eller sekvensdiagram';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Sida $page av $pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Sidorna $first–$last av $pages · $percent %';
+  @override
+  String get comicLookTitle => 'Seriernas utseende';
+  @override
+  String get comicMoreTooltip => 'Mer för den här serien';
+  @override
+  String get comicProgressHint => 'Tryck eller dra för att gå till en sida';
+  @override
+  String get comicAppliesTo => 'Gäller för';
+  @override
+  String get comicScopeThis => 'Den här serien';
+  @override
+  String get comicScopeLibrary => 'Alla serier i det här biblioteket';
+  @override
+  String get comicScopeDevice => 'Alla serier som öppnats utifrån';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: de här valen gäller bara här.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Utgångspunkten för varje serie i det här biblioteket.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Utgångspunkten för varje serie som öppnas utanför ett bibliotek, på den '
+      'här enheten.';
+  @override
+  String get comicModeTitle => 'Läsning';
+  @override
+  String get comicModePages => 'En sida i taget';
+  @override
+  String get comicModeStream => 'Kontinuerligt flöde';
+  @override
+  String get comicAxisTitle => 'Sidorna bläddras';
+  @override
+  String get comicAxisHorizontal => 'Vågrätt';
+  @override
+  String get comicAxisVertical => 'Lodrätt';
+  @override
+  String get comicDirectionTitle => 'Riktning';
+  @override
+  String get comicDirectionLtr => 'Från vänster till höger';
+  @override
+  String get comicDirectionRtl => 'Från höger till vänster';
+  @override
+  String get comicSpreadsTitle => 'Uppslag med två sidor';
+  @override
+  String get comicSpreadsNever => 'Aldrig';
+  @override
+  String get comicSpreadsWide => 'På bred skärm';
+  @override
+  String get comicSpreadsAlways => 'Alltid';
+  @override
+  String get comicCoverAloneTitle => 'Omslaget för sig';
+  @override
+  String get comicCoverAloneHint =>
+      'Flyttar paren en sida om uppslagen inte stämmer.';
+  @override
+  String get comicRecognisedManga => 'Identifierad som manga utifrån ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Identifierad som webtoon';
+  @override
+  String get comicRecognisedStrips => 'Sidorna är långa remsor';
+  @override
+  String get comicUseLibraryLook => 'Använd bibliotekets utseende';
+  @override
+  String get comicUseDeviceLook =>
+      'Använd utseendet för serier som öppnats utifrån';
+  @override
+  String get comicLookSubtitle => 'Sidor eller flöde, riktning, tema';
+  @override
+  String comicPageLabel(int page) => 'Sida $page';
+  @override
+  String get comicCopyAreaLink => 'Kopiera länk till det här området';
+  @override
+  String get annotationPictureHint =>
+      'Bilden hamnar i anteckningen, sparad i '
+      'bilagemappen, med länken tillbaka hit.';
+  @override
+  String get annotationPictureFailed =>
+      'Ingen bild kunde skapas för den här anteckningen.';
 }

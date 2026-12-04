@@ -8,7 +8,9 @@
 /// opens the
 /// way Open file opens one (#77): as its note inside the open library, on
 /// its own anywhere else. A folder is offered for import into the library,
-/// or, with no library open, opens as one. Anything else — a PDF, a
+/// or, with no library open, opens as one. A comic (`.cbz`, `.cbr`, `.cb7`,
+/// `.cbt`, #1420) is read, as a launch reads it: it has no conversion into
+/// notes to offer. Anything else — a PDF, a
 /// picture — is attached to the note on screen (#1250), or, with no note
 /// to take it, named and left alone.
 ///
@@ -23,6 +25,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/comic/comic_files.dart';
 import 'package:niman/src/core/drop_in.dart';
 import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/core/logging.dart';
@@ -31,9 +34,9 @@ import 'package:niman/src/import/html/html_file.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
-/// What a drop holds, sorted by what each can become: the Markdown to open,
-/// the folders, Notion exports and books to import, the web pages to ask
-/// about (#1293), and what is left over.
+/// What a drop holds, sorted by what each can become: the Markdown to open
+/// and the comics to read, the folders, Notion exports and books to import,
+/// the web pages to ask about (#1293), and what is left over.
 typedef SortedDrop = ({
   List<String> files,
   List<String> folders,
@@ -74,6 +77,10 @@ SortedDrop sortDrop(
     if (isFolder(path)) {
       folders.add(path);
     } else if (editorOnlyExtensions.contains(extension)) {
+      files.add(path);
+    } else if (isComicFile(path)) {
+      // Read, never converted: the launch requests send it to the reader,
+      // as they do a comic a launch carries (#1420).
       files.add(path);
     } else if (extension == 'zip' || extension == 'epub') {
       // A Notion export, offered for import (#25), or a book, offered for

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Fumetto — lettura su smartphone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;display:flex;gap:32px;align-items:flex-start;padding:16px;background:#F4F5F7;font-family:Inter,system-ui,sans-serif}
+.ic{width:40px;height:40px;border:0;background:transparent;border-radius:20px;display:flex;align-items:center;justify-content:center;color:#3C4043;padding:0;cursor:pointer;flex-shrink:0}
+.ic:hover{background:#EDEEF0}
+.prog{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:6px;height:48px;padding:0 8px;flex:1;min-width:0}
+.prog:hover{background:#F1F2F4}
+.zone{position:absolute;top:0;bottom:0;cursor:pointer}
+.demo{font-size:13px;color:#2B2D31;width:300px}
+.demo h3{font-size:14px;margin:0 0 8px}
+.demo label{display:block;margin:6px 0}
+.demo p{color:#5F6368;line-height:1.5}
+#stage{transition:transform .18s ease-out}
+</style>
+</head>
+<body>
+<div id="phone" style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFFFF; color: #1F1F1F; overflow: hidden; position: relative; box-shadow: 0 2px 12px rgba(0,0,0,.12)">
+  <header id="appbar" style="height: 56px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; padding: 0 4px; border-bottom: 1px solid #E3E4E6">
+    <button class="ic" aria-label="Indietro"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div style="flex: 1; min-width: 0; font-size: 17px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Rotta per Orione 01.cbz</div>
+  </header>
+  <main id="main" style="flex: 1; min-height: 0; overflow: hidden; position: relative; background: #1B1C1E">
+    <div id="stage" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"></div>
+    <div id="scroll" style="position:absolute;inset:0;overflow-y:auto;display:none"></div>
+    <div id="zones" style="position:absolute;inset:0">
+      <div class="zone" id="zl" style="left:0;width:33%"></div>
+      <div class="zone" id="zc" style="left:33%;width:34%"></div>
+      <div class="zone" id="zr" style="left:67%;width:33%"></div>
+    </div>
+  </main>
+  <div id="row" style="flex-shrink: 0; height: 48px; display: flex; align-items: center; border-top: 1px solid #E3E4E6; background: #FFFFFF; padding: 0 4px">
+    <button class="ic" aria-label="Pagine" title="Pagine"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg></button>
+    <button class="prog" id="progress" aria-label="Avanzamento">
+      <span id="label" style="font-size: 13px; font-weight: 500; color: #2B2D31; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"></span>
+      <span id="track" style="position: relative; display: block; height: 4px; width: 100%; border-radius: 2px; background: #E3E4E6; overflow: hidden"><span id="fill" style="position:absolute;top:0;bottom:0;background:#1A5FB4;border-radius:2px"></span></span>
+    </button>
+    <button class="ic" aria-label="Schermo intero" title="Schermo intero"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="ic" aria-label="Altro"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></button>
+  </div>
+</div>
+
+<div class="demo">
+  <h3>Solo nel mockup: l'aspetto scelto</h3>
+  <label><input type="radio" name="m" value="h-ltr" checked> Una pagina alla volta, orizzontale, da sinistra a destra</label>
+  <label><input type="radio" name="m" value="h-rtl"> Una pagina alla volta, orizzontale, da destra a sinistra (manga)</label>
+  <label><input type="radio" name="m" value="v"> Una pagina alla volta, verticale</label>
+  <label><input type="radio" name="m" value="c"> Flusso continuo verticale</label>
+  <p>Una pagina alla volta: un tocco sul terzo che punta avanti va alla pagina dopo, sul terzo opposto a quella prima; il terzo centrale fa quello che fa negli EPUB (schermo intero, poi indietro). Si sfoglia anche col dito, nella direzione scelta; un pizzico o un doppio tocco ingrandisce, e da ingrandita il dito sposta la pagina finché non arriva al bordo.</p>
+  <p>Flusso continuo: le pagine una sotto l'altra, senza spazi, a tutta larghezza; si scorre come una nota. Il tocco al centro resta quello degli EPUB.</p>
+  <p>In modalità da destra a sinistra la barra di avanzamento si riempie da destra.</p>
+</div>
+
+<script src="comic-page.js"></script>
+<script>
+const PAGES = 48;
+let page = 12, mode = 'h-ltr';
+function draw() {
+  const continuous = mode === 'c';
+  document.getElementById('stage').style.display = continuous ? 'none' : 'flex';
+  document.getElementById('zones').style.display = continuous ? 'none' : 'block';
+  document.getElementById('scroll').style.display = continuous ? 'block' : 'none';
+  if (!continuous) {
+    document.getElementById('stage').innerHTML = `<div style="height:100%;aspect-ratio:2/3;max-width:100%">${comicPage(page)}</div>`;
+  }
+  const pct = Math.round(page / PAGES * 100);
+  document.getElementById('label').textContent = `Pagina ${page} di ${PAGES} · ${pct}%`;
+  const fill = document.getElementById('fill');
+  fill.style.width = pct + '%';
+  if (mode === 'h-rtl') { fill.style.right = '0'; fill.style.left = ''; } else { fill.style.left = '0'; fill.style.right = ''; }
+}
+function turn(delta) {
+  const next = Math.min(PAGES, Math.max(1, page + delta));
+  if (next === page) return;
+  const stage = document.getElementById('stage');
+  const axis = mode === 'v' ? 'Y' : 'X';
+  const sign = mode === 'h-rtl' ? delta : -delta;
+  stage.style.transform = `translate${axis}(${sign * 30}%)`;
+  setTimeout(() => { page = next; draw(); stage.style.transition = 'none'; stage.style.transform = `translate${axis}(${-sign * 30}%)`;
+    requestAnimationFrame(() => { stage.style.transition = ''; stage.style.transform = 'none'; }); }, 120);
+}
+let chromeShown = true;
+document.getElementById('zl').onclick = () => turn(mode === 'h-rtl' ? 1 : -1);
+document.getElementById('zr').onclick = () => turn(mode === 'h-rtl' ? -1 : 1);
+document.getElementById('zc').onclick = () => {
+  chromeShown = !chromeShown;
+  document.getElementById('appbar').style.display = chromeShown ? 'flex' : 'none';
+  document.getElementById('row').style.display = chromeShown ? 'flex' : 'none';
+};
+const scroll = document.getElementById('scroll');
+let html = '';
+for (let i = 1; i <= PAGES; i++) html += `<div style="width:100%;aspect-ratio:2/3">${comicPage(i)}</div>`;
+scroll.innerHTML = html;
+scroll.addEventListener('scroll', () => {
+  const h = scroll.clientWidth * 1.5;
+  page = Math.min(PAGES, Math.floor(scroll.scrollTop / h) + 1); draw();
+});
+document.querySelectorAll('input[name=m]').forEach(r => r.onchange = () => {
+  mode = r.value; draw();
+  if (mode === 'c') scroll.scrollTop = (page - 1) * scroll.clientWidth * 1.5;
+});
+draw();
+</script>
+</body>
+</html>

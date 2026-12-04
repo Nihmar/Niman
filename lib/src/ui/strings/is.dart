@@ -4237,7 +4237,7 @@ final class IcelandicStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Minniskort og nám';
   @override
-  String get featureNameReaders => 'PDF- og EPUB-lesarar';
+  String get featureNameReaders => 'PDF-, EPUB- og myndasögulesarar';
   @override
   String get featureNameAnnotations => 'Athugasemdir';
   @override
@@ -5545,4 +5545,91 @@ final class IcelandicStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Krefst bendils í skífuriti, flæðiriti eða runuriti';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Síða $page af $pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Síður $first–$last af $pages · $percent%';
+  @override
+  String get comicLookTitle => 'Útlit teiknimyndasagna';
+  @override
+  String get comicMoreTooltip => 'Meira fyrir þessa teiknimyndasögu';
+  @override
+  String get comicProgressHint => 'Pikkaðu eða dragðu til að fara á síðu';
+  @override
+  String get comicAppliesTo => 'Gildir um';
+  @override
+  String get comicScopeThis => 'Þessa teiknimyndasögu';
+  @override
+  String get comicScopeLibrary => 'Allar teiknimyndasögur í þessu bókasafni';
+  @override
+  String get comicScopeDevice => 'Allar teiknimyndasögur opnaðar utan frá';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: þessi val gilda aðeins hér.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Upphafspunktur hverrar teiknimyndasögu í þessu bókasafni.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Upphafspunktur hverrar teiknimyndasögu sem er opnuð utan bókasafns, á '
+      'þessu tæki.';
+  @override
+  String get comicModeTitle => 'Lestur';
+  @override
+  String get comicModePages => 'Ein síða í einu';
+  @override
+  String get comicModeStream => 'Samfellt flæði';
+  @override
+  String get comicAxisTitle => 'Síðum er flett';
+  @override
+  String get comicAxisHorizontal => 'Lárétt';
+  @override
+  String get comicAxisVertical => 'Lóðrétt';
+  @override
+  String get comicDirectionTitle => 'Stefna';
+  @override
+  String get comicDirectionLtr => 'Frá vinstri til hægri';
+  @override
+  String get comicDirectionRtl => 'Frá hægri til vinstri';
+  @override
+  String get comicSpreadsTitle => 'Opnur með tveimur síðum';
+  @override
+  String get comicSpreadsNever => 'Aldrei';
+  @override
+  String get comicSpreadsWide => 'Á breiðum skjá';
+  @override
+  String get comicSpreadsAlways => 'Alltaf';
+  @override
+  String get comicCoverAloneTitle => 'Kápan ein og sér';
+  @override
+  String get comicCoverAloneHint =>
+      'Færir pörin um eina síðu ef tvöföldu síðurnar passa ekki saman.';
+  @override
+  String get comicRecognisedManga => 'Greind sem manga út frá ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Greind sem webtoon';
+  @override
+  String get comicRecognisedStrips => 'Síðurnar eru langar ræmur';
+  @override
+  String get comicUseLibraryLook => 'Nota útlit bókasafnsins';
+  @override
+  String get comicUseDeviceLook =>
+      'Nota útlit teiknimyndasagna sem opnaðar eru utan frá';
+  @override
+  String get comicLookSubtitle => 'Síður eða flæði, stefna, þema';
+  @override
+  String comicPageLabel(int page) => 'Blaðsíða $page';
+  @override
+  String get comicCopyAreaLink => 'Afrita tengil á þetta svæði';
+  @override
+  String get annotationPictureHint =>
+      'Myndin fer í minnismiðann, vistuð í möppu fyrir '
+      'viðhengi, með tengli aftur hingað.';
+  @override
+  String get annotationPictureFailed =>
+      'Ekki tókst að búa til mynd fyrir þessa athugasemd.';
 }

@@ -29,6 +29,25 @@ void main() {
     expect(drop.rejected, ['/a/pic.png']);
   });
 
+  test('a comic is read like a launch’s, not offered for conversion '
+      '(#1420)', () {
+    final drop = sortDrop([
+      '/a/Saga.cbz',
+      '/a/Saga 2.CBR',
+      '/a/Akira.cb7',
+      '/a/Akira 2.cbt',
+      '/a/Dune.epub',
+    ], isFolder: (_) => false);
+    expect(drop.files, [
+      '/a/Saga.cbz',
+      '/a/Saga 2.CBR',
+      '/a/Akira.cb7',
+      '/a/Akira 2.cbt',
+    ]);
+    expect(drop.folders, ['/a/Dune.epub'], reason: 'a book is still offered');
+    expect(drop.rejected, isEmpty);
+  });
+
   test('a web page is asked about, whatever its extension in any case', () {
     final drop = sortDrop([
       '/a/Dune.html',

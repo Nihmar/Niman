@@ -1,22 +1,28 @@
-/// The screen of the book opened from outside any library (#281).
+/// The screen of the book or the comic opened from outside any library
+/// (#281, #1420).
 ///
 /// The book is read by the pane a library's books are, in the look kept on
-/// this device (`OutsideEpubLook`), and it keeps its place there too
-/// (`OutsideBooks`). What goes is everything that needs a library: no links
-/// to a place, no annotations, no marks. It can be read in full screen, and
-/// Back leaves that first. With a library open the screen's bar offers *Add
-/// to library*, which is how a book gets them.
+/// this device (`OutsideEpubLook`, `OutsideComicLook` for a comic), and it
+/// keeps its place there too (`OutsideBooks`), and the choice made for a
+/// comic. What goes is everything that needs a library: no links to a place,
+/// no annotations, no marks. It can be read in full screen, and Back leaves
+/// that first. With a library open the screen's bar offers *Add to library*,
+/// which is how a book gets them.
 library;
 
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:niman/src/comic/comic_files.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/reading/outside_book_key.dart';
+import 'package:niman/src/reading/outside_comic_look.dart';
 import 'package:niman/src/reading/outside_epub_look.dart';
 import 'package:niman/src/reading/outside_place.dart';
+import 'package:niman/src/ui/comic_look_sheet.dart';
+import 'package:niman/src/ui/comic_pane.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/full_screen.dart';
@@ -41,6 +47,7 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
   late final OutsideBook _book;
   late final WindowController _window;
   late final OutsideEpubLook _look;
+  late final OutsideComicLook _comicLook;
 
   /// What holds the screen: the book's pane, and whether the system's bars
   /// are gone with it, or null.
@@ -62,10 +69,9 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
     super.initState();
     _book = ref.read(outsideBookProvider);
     _window = ref.read(windowControllerProvider);
-    _look = OutsideEpubLook(
-      _book.places,
-      ref.read(librarySessionProvider).appSettings,
-    );
+    final themes = ref.read(librarySessionProvider).appSettings;
+    _look = OutsideEpubLook(_book.places, themes);
+    _comicLook = OutsideComicLook(_book.places, themes);
     _fullScreen.addListener(_onFullScreen);
     _book.addListener(_onBook);
     unawaited(_showLook());
@@ -81,7 +87,10 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
     if (_taken) applyFullScreen(_window, on: false);
     // After the frame: the books under this screen listen to the look, and
     // the tree is locked while it is taken down.
-    WidgetsBinding.instance.addPostFrameCallback((_) => _look.hide());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _look.hide();
+      _comicLook.hide();
+    });
     super.dispose();
   }
 
@@ -98,7 +107,9 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
   }
 
   Future<void> _showLook() async {
-    await _look.show();
+    // Both are over their library's while the screen is up: the book on it
+    // may be asked for again as the other kind.
+    await Future.wait([_look.show(), _comicLook.show()]);
     if (mounted) setState(() => _lookShown = true);
   }
 
@@ -229,6 +240,7 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
 
   Widget _pane(OutsideBookRequest request) {
     final key = _key;
+    if (isComicFile(request.path)) return _comicPane(request, key);
     return EpubPane(
       // A book asked for after another is a pane of its own: the old one
       // flushes its place as it goes.
@@ -245,4 +257,23 @@ final class _OutsideBookScreenState extends ConsumerState<OutsideBookScreen> {
       onConvert: request.onConvert == null ? null : _convert,
     );
   }
+
+  /// The comic, read with no library: its place and its choices are the
+  /// device's, and the look sheet sets the look of the comics opened this
+  /// way.
+  Widget _comicPane(OutsideBookRequest request, String? key) => ComicPane(
+    key: ObjectKey(request),
+    path: request.path,
+    cacheDir: _book.comicCache,
+    outside: key == null ? null : OutsidePlace(_book.places, key),
+    onEditLook: (anchor, comic) => unawaited(
+      showComicLookSheet(
+        context,
+        source: _comicLook,
+        target: comic,
+        anchor: anchor,
+      ),
+    ),
+    fullScreen: _fullScreen,
+  );
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/features_introduction.dart';
@@ -18,12 +19,13 @@ import 'package:niman/src/library/open_library_settings.dart';
 /// What a setting puts on screen goes with the write: the text sizes, the
 /// first day of the week and the books' look.
 final class OpenLibraryPreferences implements LibraryPreferences {
-  /// Settings kept in [_settings]; [_publishEpubLook] puts a books' look
-  /// on screen once it is written.
-  new(this._settings, this._publishEpubLook);
+  /// Settings kept in [_settings]; [_publishEpubLook] and [_publishComicLook]
+  /// put the books' and the comics' look on screen once it is written.
+  new(this._settings, this._publishEpubLook, this._publishComicLook);
 
   final OpenLibrarySettings _settings;
   final Future<void> Function(EpubLook) _publishEpubLook;
+  final Future<void> Function(ComicLook) _publishComicLook;
 
   static const _log = AppLogger(name: 'session');
 
@@ -478,5 +480,21 @@ final class OpenLibraryPreferences implements LibraryPreferences {
     );
     await _settings.edit((c) => c.copyWith(epubLook: look));
     await _publishEpubLook(look);
+  }
+
+  /// How the library's comics look and read (#1420).
+  @override
+  Future<ComicLook> get comicLook async => (await _settings.config).comicLook;
+
+  /// Sets (and persists) how the comics look, and puts it on screen.
+  @override
+  Future<void> setComicLook(ComicLook look) async {
+    _log.info(
+      'comics set to ${look.theme ?? 'the app theme'}, '
+      '${look.brightness?.id ?? 'the app brightness'}, '
+      '${look.mode.name}, ${look.direction.name}',
+    );
+    await _settings.edit((c) => c.copyWith(comicLook: look));
+    await _publishComicLook(look);
   }
 }

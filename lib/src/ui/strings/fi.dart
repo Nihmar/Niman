@@ -4269,7 +4269,7 @@ final class FinnishStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Muistikortit ja opiskelu';
   @override
-  String get featureNameReaders => 'PDF- ja EPUB-lukimet';
+  String get featureNameReaders => 'PDF-, EPUB- ja sarjakuvalukimet';
   @override
   String get featureNameAnnotations => 'Merkinnät';
   @override
@@ -5583,4 +5583,92 @@ final class FinnishStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Vaatii kohdistimen ympyräkaaviossa, vuokaaviossa tai sekvenssikaaviossa';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Sivu $page/$pages · $percent %';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Sivut $first–$last/$pages · $percent %';
+  @override
+  String get comicLookTitle => 'Sarjakuvien ulkoasu';
+  @override
+  String get comicMoreTooltip => 'Lisää tälle sarjakuvalle';
+  @override
+  String get comicProgressHint => 'Napauta tai vedä siirtyäksesi sivulle';
+  @override
+  String get comicAppliesTo => 'Koskee';
+  @override
+  String get comicScopeThis => 'Tätä sarjakuvaa';
+  @override
+  String get comicScopeLibrary => 'Kaikkia tämän kirjaston sarjakuvia';
+  @override
+  String get comicScopeDevice => 'Kaikkia ulkopuolelta avattuja sarjakuvia';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: nämä valinnat koskevat vain tätä.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Lähtökohta jokaiselle tämän kirjaston sarjakuvalle.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Lähtökohta jokaiselle kirjaston ulkopuolelta avatulle sarjakuvalle '
+      'tällä laitteella.';
+  @override
+  String get comicModeTitle => 'Lukeminen';
+  @override
+  String get comicModePages => 'Yksi sivu kerrallaan';
+  @override
+  String get comicModeStream => 'Jatkuva virta';
+  @override
+  String get comicAxisTitle => 'Sivut vaihtuvat';
+  @override
+  String get comicAxisHorizontal => 'Vaakasuunnassa';
+  @override
+  String get comicAxisVertical => 'Pystysuunnassa';
+  @override
+  String get comicDirectionTitle => 'Suunta';
+  @override
+  String get comicDirectionLtr => 'Vasemmalta oikealle';
+  @override
+  String get comicDirectionRtl => 'Oikealta vasemmalle';
+  @override
+  String get comicSpreadsTitle => 'Aukeamat';
+  @override
+  String get comicSpreadsNever => 'Ei koskaan';
+  @override
+  String get comicSpreadsWide => 'Leveällä näytöllä';
+  @override
+  String get comicSpreadsAlways => 'Aina';
+  @override
+  String get comicCoverAloneTitle => 'Kansi yksin';
+  @override
+  String get comicCoverAloneHint =>
+      'Siirtää pareja yhdellä sivulla, jos kaksoissivut eivät osu kohdalleen.';
+  @override
+  String get comicRecognisedManga =>
+      'Tunnistettu mangaksi ComicInfon perusteella';
+  @override
+  String get comicRecognisedWebtoon => 'Tunnistettu webtooniksi';
+  @override
+  String get comicRecognisedStrips => 'Sen sivut ovat pitkiä kaistaleita';
+  @override
+  String get comicUseLibraryLook => 'Käytä kirjaston ulkoasua';
+  @override
+  String get comicUseDeviceLook =>
+      'Käytä ulkopuolelta avattujen sarjakuvien ulkoasua';
+  @override
+  String get comicLookSubtitle => 'Sivut tai virta, suunta, teema';
+  @override
+  String comicPageLabel(int page) => 'Sivu $page';
+  @override
+  String get comicCopyAreaLink => 'Kopioi linkki tähän alueeseen';
+  @override
+  String get annotationPictureHint =>
+      'Kuva tulee muistiinpanoon, tallennettuna liitteiden '
+      'kansioon, ja linkki palaa takaisin tänne.';
+  @override
+  String get annotationPictureFailed =>
+      'Tälle merkinnälle ei voitu luoda kuvaa.';
 }

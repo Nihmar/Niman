@@ -3912,7 +3912,7 @@ final class JapaneseStrings extends Strings {
   @override
   String get featureNameFlashcards => 'フラッシュカードと学習';
   @override
-  String get featureNameReaders => 'PDF・EPUBリーダー';
+  String get featureNameReaders => 'PDF・EPUB・コミックリーダー';
   @override
   String get featureNameAnnotations => '注釈';
   @override
@@ -5128,4 +5128,83 @@ final class JapaneseStrings extends Strings {
       'ビジュアルエディタは、この図を描かれているとおりに書き戻せませんでした。';
   @override
   String get commandNeedDiagramAtCaret => '円グラフ、フローチャート、シーケンス図の中にカーソルが必要です';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      '$page / $pages ページ · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      '$first–$last / $pages ページ · $percent%';
+  @override
+  String get comicLookTitle => 'コミックの表示';
+  @override
+  String get comicMoreTooltip => 'このコミックのその他の操作';
+  @override
+  String get comicProgressHint => 'タップまたはドラッグしてページへ移動';
+  @override
+  String get comicAppliesTo => '適用対象';
+  @override
+  String get comicScopeThis => 'このコミック';
+  @override
+  String get comicScopeLibrary => 'このライブラリのすべてのコミック';
+  @override
+  String get comicScopeDevice => '外部から開いたすべてのコミック';
+  @override
+  String comicScopeThisHint(String name) => '$name：この選択はここだけに適用されます。';
+  @override
+  String get comicScopeLibraryHint => 'このライブラリの各コミックの出発点です。';
+  @override
+  String get comicScopeDeviceHint => 'ライブラリの外から開いた各コミックの、このデバイスでの出発点です。';
+  @override
+  String get comicModeTitle => '読み方';
+  @override
+  String get comicModePages => '1ページずつ';
+  @override
+  String get comicModeStream => '連続スクロール';
+  @override
+  String get comicAxisTitle => 'ページのめくり方';
+  @override
+  String get comicAxisHorizontal => '横方向';
+  @override
+  String get comicAxisVertical => '縦方向';
+  @override
+  String get comicDirectionTitle => '読む方向';
+  @override
+  String get comicDirectionLtr => '左から右';
+  @override
+  String get comicDirectionRtl => '右から左';
+  @override
+  String get comicSpreadsTitle => '見開き';
+  @override
+  String get comicSpreadsNever => 'しない';
+  @override
+  String get comicSpreadsWide => '横長の画面で';
+  @override
+  String get comicSpreadsAlways => '常に';
+  @override
+  String get comicCoverAloneTitle => '表紙を単独にする';
+  @override
+  String get comicCoverAloneHint => '見開きのページが合わない場合、ペアを1ページずらします。';
+  @override
+  String get comicRecognisedManga => 'ComicInfoからマンガとして認識されました';
+  @override
+  String get comicRecognisedWebtoon => 'ウェブトゥーンとして認識されました';
+  @override
+  String get comicRecognisedStrips => 'ページは縦長のストリップです';
+  @override
+  String get comicUseLibraryLook => 'ライブラリの表示を使う';
+  @override
+  String get comicUseDeviceLook => '外部から開いたコミックの表示を使う';
+  @override
+  String get comicLookSubtitle => 'ページまたは連続、方向、テーマ';
+  @override
+  String comicPageLabel(int page) => '$pageページ';
+  @override
+  String get comicCopyAreaLink => 'この範囲へのリンクをコピー';
+  @override
+  String get annotationPictureHint =>
+      '画像は添付ファイルフォルダに保存され、ここへ戻るリンクとともにノートに入ります。';
+  @override
+  String get annotationPictureFailed => 'この注釈の画像を作成できませんでした。';
 }

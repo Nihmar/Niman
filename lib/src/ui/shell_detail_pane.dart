@@ -10,6 +10,7 @@ import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/attachment_view.dart';
+import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/detail_deck.dart';
 import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
@@ -59,6 +60,7 @@ final class ShellDetailPane extends StatelessWidget {
     this.shellFocus,
     this.onTabKind,
     this.onEditEpubLook,
+    this.onEditComicLook,
     this.onEpubTextScale,
     this.onEpubProgressView,
     this.epubFullScreen,
@@ -83,13 +85,17 @@ final class ShellDetailPane extends StatelessWidget {
   /// button's place.
   final ValueChanged<Rect?>? onEditEpubLook;
 
+  /// Opens the sheet that sets how the comics look and read (#1420), from
+  /// the button's place.
+  final ComicLookRequest? onEditComicLook;
+
   /// Keeps the books' text size a pinch or a zoom key reached (#538).
   final ValueChanged<double>? onEpubTextScale;
 
   /// Keeps the view of the books' progress line (#1275).
   final ValueChanged<EpubProgressView>? onEpubProgressView;
 
-  /// Which book is read in full screen (#621).
+  /// Which book or comic is read in full screen (#621).
   final ValueNotifier<BookScreen?>? epubFullScreen;
 
   /// What the open library lends the note (#1257).
@@ -253,6 +259,7 @@ final class ShellDetailPane extends StatelessWidget {
           path: p.join(root, tab.path),
           column: options.noteColumn,
           onEditEpubLook: onEditEpubLook,
+          onEditComicLook: onEditComicLook,
           onEpubTextScale: onEpubTextScale,
           onEpubProgressView: onEpubProgressView,
           positions: ReadingPositions(root),

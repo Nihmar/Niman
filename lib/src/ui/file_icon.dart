@@ -20,6 +20,9 @@ IconData fileIconFor(String name) {
     'heic' ||
     'avif' => Icons.image_outlined,
     'pdf' => Icons.picture_as_pdf_outlined,
+    'epub' => Icons.menu_book_outlined,
+    // The comic archives (`comicExtensions`, #1420).
+    'cbz' || 'cbr' || 'cb7' || 'cbt' => Icons.auto_stories_outlined,
     'mp3' || 'wav' || 'm4a' || 'ogg' || 'flac' => Icons.audiotrack_outlined,
     'mp4' || 'mov' || 'mkv' || 'webm' || 'avi' => Icons.movie_outlined,
     'zip' || 'gz' || 'tar' || '7z' || 'rar' => Icons.folder_zip_outlined,

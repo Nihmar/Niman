@@ -67,6 +67,44 @@ void main() {
     await requests.dispose();
   });
 
+  test('a comic is a book to read, whatever its archive and its case '
+      '(#1420)', () {
+    for (final name in ['a.cbz', 'a.CBR', 'a.cb7', 'a.Cbt']) {
+      expect(isReadableBook('/c/$name'), isTrue, reason: name);
+      expect(isEpubFile('/c/$name'), isFalse, reason: 'not an EPUB: $name');
+    }
+    expect(isReadableBook('/c/Dune.epub'), isTrue);
+    for (final name in ['a.md', 'a.zip', 'a.rar', 'a.cbz.bak', 'cbz']) {
+      expect(isReadableBook('/c/$name'), isFalse, reason: name);
+    }
+  });
+
+  test('a comic the app started with is not a text file to open (#1420)', () {
+    final requests = LaunchRequests(file: '/a/Saga.CBZ');
+    expect(requests.consumeFile(), isNull);
+    expect(requests.consumeBook()?.path, '/a/Saga.CBZ');
+    expect(requests.consumeBook(), isNull);
+  });
+
+  test('a comic, a launch’s or a drop’s, is one to read, never a file '
+      '(#1420)', () async {
+    final later = Stream.fromIterable(const [
+      LaunchArgs(openPath: '/b/Saga.cbr'),
+      LaunchArgs(openPath: '/b/notes.md'),
+    ]);
+    final requests = LaunchRequests(later: later);
+    final files = <String>[];
+    final books = <LaunchedBook>[];
+    requests.files.listen(files.add);
+    requests.books.listen(books.add);
+    await pumpEventQueue();
+    requests.openFile('/d/Akira.cb7');
+    await pumpEventQueue();
+    expect(books.map((book) => book.path), ['/b/Saga.cbr', '/d/Akira.cb7']);
+    expect(files, ['/b/notes.md']);
+    await requests.dispose();
+  });
+
   test('a book kept is the one the app started with, once (#281)', () {
     final requests = LaunchRequests()
       ..keepBook((path: '/c/Dune.epub', name: 'Dune.epub', consume: true));

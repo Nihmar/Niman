@@ -13,6 +13,7 @@
 /// library to fill the panel.
 library;
 
+import 'package:niman/src/comic/comic_files.dart';
 import 'package:niman/src/db/anchor_index.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/links/anchor_suggestions.dart';
@@ -70,7 +71,7 @@ abstract interface class WikilinkSuggester {
   Future<List<BlockIdSuggestion>> blocksAcross(String query);
 
   /// The place forms the book named by [target] offers, or none when the
-  /// target is not a PDF or an EPUB.
+  /// target is not a PDF, an EPUB or a comic.
   Future<List<BookSuggestion>> bookPlaces(String target);
 }
 
@@ -157,6 +158,11 @@ final class IndexWikilinkSuggester implements WikilinkSuggester {
             form: 'chapter=',
             hint: AppStrings.suggesterChapterHint,
           ),
+        ];
+      case final extension when comicExtensions.contains(extension):
+        // A comic's place is a page, as a PDF's is (#1420).
+        return <BookSuggestion>[
+          BookSuggestion(form: 'page=', hint: AppStrings.suggesterPageHint),
         ];
       default:
         return const <BookSuggestion>[];

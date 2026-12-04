@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/theme.dart';
+import 'package:niman/src/ui/comic_labels.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_keys.dart';
@@ -96,6 +97,15 @@ List<SettingsSearchEntry> appearanceSearchEntries(SettingsSearchScope scope) {
       ),
       areaId: SettingsAreaId.appearance,
       open: () => pushAppearance(SettingsKeys.epubStatusBattery),
+    ),
+    SettingsSearchEntry(
+      title: AppStrings.comicLookTitle,
+      area: appearance,
+      rowKey: SettingsKeys.comicLook,
+      value: () async =>
+          comicLookSummary(await controller.librarySettings.comicLook),
+      areaId: SettingsAreaId.appearance,
+      open: () => pushAppearance(SettingsKeys.comicLook),
     ),
     // The desktops only (#209): elsewhere there is no tray to close into.
     if (Platform.isLinux || Platform.isWindows)

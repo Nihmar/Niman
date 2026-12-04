@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Fumetto — pagine affiancate e annotazioni su desktop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:16px;background:#F4F5F7;font-family:Inter,system-ui,sans-serif}
+.ic{width:32px;height:32px;border:0;background:transparent;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#3C4043;padding:0;cursor:pointer;flex-shrink:0}
+.ic:hover{background:#EDEEF0}
+.tab{height:34px;display:flex;align-items:center;padding:0 14px;font-size:13px;border-right:1px solid #E3E4E6;color:#5F6368}
+.tab.on{background:#fff;color:#1F1F1F;font-weight:500}
+.pg{position:relative;height:100%;aspect-ratio:2/3}
+.mark{position:absolute;border:2px dashed #F2B705;border-radius:3px;cursor:pointer}
+.mark:hover{background:rgba(242,183,5,.12)}
+.badge{position:absolute;top:8px;width:22px;height:22px;border-radius:11px;background:#F2B705;color:#3a2a00;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.sel{position:absolute;border:2px solid #1A5FB4;background:rgba(26,95,180,.12)}
+.h{position:absolute;width:10px;height:10px;background:#fff;border:2px solid #1A5FB4;border-radius:5px}
+.menu{position:absolute;background:#fff;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;padding:4px}
+.menu button{all:unset;cursor:pointer;font-size:13px;padding:8px 12px;border-radius:6px;color:#1F1F1F}
+.menu button:hover{background:#F1F2F4}
+</style>
+</head>
+<body>
+<div style="width: 1280px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFFFF; color: #1F1F1F; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.12)">
+  <div style="display:flex;background:#F1F2F4;border-bottom:1px solid #E3E4E6"><div class="tab">Lista della spesa.md</div><div class="tab on">Il giardino di sale 03.cbz</div><div class="tab">Il giardino di sale - annotazioni.md</div></div>
+  <div style="flex:1;min-height:0;background:#1B1C1E;display:flex;align-items:center;justify-content:center;padding:16px 0;box-sizing:border-box">
+    <div style="height:100%;display:flex;gap:2px">
+      <div class="pg" id="left">
+        <div class="sel" style="left:12%;top:38%;width:50%;height:26%"></div>
+        <div class="h" style="left:calc(12% - 6px);top:calc(38% - 6px)"></div><div class="h" style="left:calc(62% - 6px);top:calc(38% - 6px)"></div>
+        <div class="h" style="left:calc(12% - 6px);top:calc(64% - 6px)"></div><div class="h" style="left:calc(62% - 6px);top:calc(64% - 6px)"></div>
+        <div class="menu" style="left:12%;top:calc(64% + 10px)"><button>Annota</button><button>Copia il link a quest'area</button></div>
+      </div>
+      <div class="pg" id="right">
+        <div class="mark" style="left:4%;top:3%;width:92%;height:30%" title="Annotato in: Il giardino di sale - annotazioni"></div>
+        <div class="badge" style="right:8px">1</div>
+      </div>
+    </div>
+  </div>
+  <div style="height:44px;flex-shrink:0;display:flex;align-items:center;gap:6px;border-top:1px solid #E3E4E6;padding:0 8px 0 14px">
+    <div style="font-size:13px;font-weight:500;white-space:nowrap;max-width:240px">Il giardino di sale 03.cbz</div>
+    <div style="flex:1;display:flex;align-items:center;gap:10px;padding:0 12px;min-width:0">
+      <span style="font-size:12px;color:#2B2D31;white-space:nowrap">Pagine 12–13 di 180 · 7%</span>
+      <span style="flex:1;height:4px;border-radius:2px;background:#E3E4E6;position:relative;max-width:360px"><span style="position:absolute;right:0;top:0;bottom:0;width:7%;background:#1A5FB4;border-radius:2px"></span></span>
+    </div>
+    <button class="ic" title="Pagine"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg></button>
+    <button class="ic" title="Aspetto dei fumetti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    <button class="ic" title="Annota la pagina"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></svg></button>
+    <button class="ic" title="Copia il link a questa pagina"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+    <button class="ic" title="Schermo intero"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="ic" title="Altro"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></button>
+  </div>
+</div>
+<p style="font-size:13px;color:#5F6368;width:1280px;line-height:1.5">Un manga, da destra a sinistra, a pagine affiancate: la 12 è a destra, la 13 a sinistra, e la barra si riempie da destra. <b>A destra</b>: un'area già annotata, col bordo tratteggiato e il contatore della pagina; un clic apre l'annotazione nella nota compagna, come i segni degli EPUB. <b>A sinistra</b>: un'area che si sta segnando, trascinando col mouse (sul telefono: pressione lunga e trascinamento), con le maniglie per aggiustarla e il menu <i>Annota</i> / <i>Copia il link a quest'area</i>. Il pulsante Annota della riga annota la pagina intera (con due pagine, chiede quale).</p>
+<script src="comic-page.js"></script>
+<script>
+document.getElementById('left').insertAdjacentHTML('afterbegin', comicPage(13));
+document.getElementById('right').insertAdjacentHTML('afterbegin', comicPage(12));
+</script>
+</body>
+</html>

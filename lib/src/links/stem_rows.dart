@@ -28,11 +28,13 @@ final class StemRows {
   /// code point (U+10FFFF) bounds the prefix range from above.
   static const String _afterPrefix = '\u{10FFFF}';
 
-  /// A note, a PDF or an EPUB: the files a `[[…]]` link names, and the
-  /// books the `#` half serves. Other attachments are left to embeds.
+  /// A note, a PDF, an EPUB or a comic (`comicExtensions`, #1420): the files
+  /// a `[[…]]` link names, and the books the `#` half serves. Other
+  /// attachments are left to embeds.
   static const String linkable =
       "(lower(substr(n.name, -3)) = '.md' "
-      "OR lower(substr(n.name, -4)) = '.pdf' "
+      'OR lower(substr(n.name, -4)) '
+      "IN ('.pdf', '.cbz', '.cbr', '.cb7', '.cbt') "
       "OR lower(substr(n.name, -5)) = '.epub')";
 
   /// Every file, whatever its kind: what Go to note finds (#1043).

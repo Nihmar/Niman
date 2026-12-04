@@ -28,6 +28,7 @@ abstract final class SettingsKeys {
   static const epubLook = Key('epub-look-setting');
   static const epubStatusClock = Key('epub-status-clock-setting');
   static const epubStatusBattery = Key('epub-status-battery-setting');
+  static const comicLook = Key('comic-look-setting');
   // Export (#1285).
   static const pdfPaper = Key('pdf-paper-setting');
   static const exportNote = Key('export-note-setting');

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
@@ -534,6 +535,7 @@ final class LibraryController implements LibrarySession {
     AppTextScales.apply(ui: settings.uiTextScale, note: settings.noteTextScale);
     AppWeekStart.choice = settings.weekStart;
     await _themes.publishEpubLook(settings.epubLook);
+    await _themes.publishComicLook(settings.comicLook);
     _phase = LibraryPhase.ready;
     currentRootPath = abs;
     // Warm the tree's first query while the caller still shows its
@@ -767,6 +769,7 @@ final class LibraryController implements LibrarySession {
   late final LibraryPreferences librarySettings = OpenLibraryPreferences(
     _settings,
     _themes.publishEpubLook,
+    _themes.publishComicLook,
   );
 
   @override
@@ -777,11 +780,12 @@ final class LibraryController implements LibrarySession {
         : StoredWorkspaceSlot(appDatabase, root);
   }
 
-  /// Publishes the books' look again: a custom theme it may name was
-  /// changed or deleted.
+  /// Publishes the books' and the comics' look again: a custom theme one may
+  /// name was changed or deleted.
   Future<void> _republishEpubLook() async {
     if (_phase != LibraryPhase.ready) return;
     await _themes.publishEpubLook(await librarySettings.epubLook);
+    await _themes.publishComicLook(await librarySettings.comicLook);
   }
 
   /// Notifies listeners that state changed without an index mutation
@@ -853,6 +857,7 @@ final class LibraryController implements LibrarySession {
     AppTextScales.reset();
     AppWeekStart.choice = WeekStart.system;
     EpubLooks.reset();
+    ComicLooks.reset();
     // Nulled before the awaits: a caller that races us must not find a
     // half-closed database.
     final searchDb = _sources.releaseSearch();

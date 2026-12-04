@@ -15,10 +15,13 @@
 /// recoloured, removed or annotated (#626).
 library;
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/annotations/annotation_mark_source.dart';
+import 'package:niman/src/annotations/annotation_picture.dart';
 import 'package:niman/src/annotations/companion_notes.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
@@ -27,6 +30,7 @@ import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/ui/annotation_sheet.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
+import 'package:path/path.dart' as p;
 
 /// The shell's side of annotating a file.
 final class ShellAnnotationFlow implements AnnotationMarkSource {
@@ -128,6 +132,47 @@ final class ShellAnnotationFlow implements AnnotationMarkSource {
     onWritten();
   }
 
+  /// [annotation] with its picture written into the attachments folder
+  /// (#1420); with none when it cannot be, the annotation going on without
+  /// it. `made` is the picture's library-relative path when this call made
+  /// the file, and null when there is none or it was already there.
+  Future<({Annotation annotation, String? made})> _storePicture(
+    Annotation annotation,
+    NoteOperations ops,
+  ) async {
+    final picture = annotation.picture;
+    final root = controller.root;
+    if (picture == null || root == null) {
+      return (annotation: annotation, made: null);
+    }
+    try {
+      final stored = await storeAnnotationPicture(
+        picture,
+        libraryRoot: root,
+        folder: await ops.attachmentsFolder,
+      );
+      return (
+        annotation: annotation.withPicture(stored.picture),
+        made: stored.created ? stored.picture.path : null,
+      );
+    } on Object catch (error) {
+      _log.warning('could not store the picture of ${annotation.path}: $error');
+      return (annotation: annotation, made: null);
+    }
+  }
+
+  /// Removes the picture at library-relative [path], written for an
+  /// annotation whose note was not: nothing links to it.
+  Future<void> _discardPicture(String path) async {
+    final root = controller.root;
+    if (root == null) return;
+    try {
+      await File(p.join(root, path)).delete();
+    } on Object catch (error) {
+      _log.warning('could not remove the unlinked picture $path: $error');
+    }
+  }
+
   /// Asks for the comment on [annotation], and writes it.
   Future<void> annotate(BuildContext context, Annotation annotation) async {
     final comment = await showAnnotationSheet(
@@ -136,6 +181,7 @@ final class ShellAnnotationFlow implements AnnotationMarkSource {
       quote: annotation.quote,
       // A passage annotated with a definition opens with it written in.
       comment: annotation.comment,
+      picture: annotation.picture?.bytes,
     );
     if (comment == null || !context.mounted) return;
     final messenger = ScaffoldMessenger.of(context);
@@ -147,20 +193,36 @@ final class ShellAnnotationFlow implements AnnotationMarkSource {
         throw StateError('no library is open');
       }
       await unsaved.saveAll();
-      final written =
-          await CompanionNotes(fields: fields, links: links, ops: ops).write(
-            annotation.withComment(comment),
-            folder: await ops.annotationsFolder,
-            suffix: AppStrings.annotationNoteSuffix,
-            linkType: linkType(),
-          );
+      final said = annotation.withComment(comment);
+      final stored = await _storePicture(said, ops);
+      final WrittenAnnotation written;
+      try {
+        written = await CompanionNotes(fields: fields, links: links, ops: ops)
+            .write(
+              stored.annotation,
+              folder: await ops.annotationsFolder,
+              suffix: AppStrings.annotationNoteSuffix,
+              linkType: linkType(),
+            );
+      } on Object {
+        final made = stored.made;
+        if (made != null) await _discardPicture(made);
+        rethrow;
+      }
       _log.info('annotated ${annotation.path} in ${written.path}');
       onWritten();
+      final lost =
+          said.picture != null && stored.annotation.picture?.path == null;
       messenger.showSnackBar(
         SnackBar(
           // An action would keep it up until it is dismissed by hand (#508).
           persist: false,
-          content: Text(AppStrings.annotationSaved),
+          content: Text(
+            lost
+                ? '${AppStrings.annotationSaved} · '
+                      '${AppStrings.annotationPictureFailed}'
+                : AppStrings.annotationSaved,
+          ),
           action: SnackBarAction(
             label: AppStrings.annotationOpenNote,
             onPressed: () => onOpen(written.path, written.offset),

@@ -212,7 +212,7 @@ final class _LibraryHomeState extends ConsumerState<LibraryHome> {
     // folder, and is read on its own (#281).
     _launchFolders = requests.folders.listen((path) {
       final session = ref.read(librarySessionProvider);
-      if (isEpubFile(path)) {
+      if (isReadableBook(path)) {
         if (mounted && !_libraryReady) _readOutside(path);
         return;
       }

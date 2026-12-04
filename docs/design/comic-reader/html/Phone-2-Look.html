@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Fumetto — aspetto su smartphone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:16px;background:#F4F5F7;font-family:Inter,system-ui,sans-serif;display:flex;gap:32px;align-items:flex-start}
+.lbl{font-size:13px;font-weight:600;color:#2B2D31;margin:16px 0 8px}
+.seg{display:flex;border:1px solid #C4C7CC;border-radius:20px;overflow:hidden}
+.seg button{all:unset;box-sizing:border-box;flex:1;height:40px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:#2B2D31;cursor:pointer;border-left:1px solid #C4C7CC;text-align:center;padding:0 6px;line-height:1.2}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:#DCE6F5;color:#123F78;font-weight:600}
+.seg.off{opacity:.38;pointer-events:none}
+.dd{display:flex;align-items:center;justify-content:space-between;height:44px;border:1px solid #C4C7CC;border-radius:8px;padding:0 12px;font-size:14px}
+.sw{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:14px;gap:12px}
+.sw.off{opacity:.38;pointer-events:none}
+.tog{flex-shrink:0;width:36px;height:20px;border-radius:10px;background:#C4C7CC;position:relative;cursor:pointer}
+.tog::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:8px;background:#fff;transition:left .15s}
+.tog.on{background:#1A5FB4}.tog.on::after{left:18px}
+.hint{font-size:12px;color:#5F6368;margin-top:6px;line-height:1.4}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#123F78;background:#EEF3FA;border-radius:12px;padding:4px 10px;margin-top:8px}
+.demo{font-size:13px;color:#2B2D31;width:320px;line-height:1.5}
+.demo p{color:#5F6368}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1B1C1E; overflow: hidden; position: relative; box-shadow: 0 2px 12px rgba(0,0,0,.12); color: #1F1F1F">
+  <div style="position:absolute;inset:0;background:rgba(0,0,0,.45)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;top:64px;background:#fff;border-radius:16px 16px 0 0;display:flex;flex-direction:column">
+    <div style="width:32px;height:4px;border-radius:2px;background:#C4C7CC;margin:12px auto 8px;flex-shrink:0"></div>
+    <div style="overflow-y:auto;padding:0 20px 20px">
+      <div style="font-size:17px;font-weight:600">Aspetto dei fumetti</div>
+      <div class="lbl">Vale per</div>
+      <div class="seg" id="scope">
+        <button aria-pressed="true" data-v="one">Questo fumetto</button>
+        <button aria-pressed="false" data-v="all">Tutti i fumetti della libreria</button>
+      </div>
+      <div class="hint" id="scopehint"></div>
+      <span class="chip" id="detected">Riconosciuto come manga dal suo ComicInfo</span>
+
+      <div class="lbl">Lettura</div>
+      <div class="seg" id="mode">
+        <button aria-pressed="true" data-v="page">Una pagina alla volta</button>
+        <button aria-pressed="false" data-v="stream">Flusso continuo</button>
+      </div>
+      <div class="lbl">Le pagine scorrono</div>
+      <div class="seg" id="axis">
+        <button aria-pressed="true" data-v="h">↔ In orizzontale</button>
+        <button aria-pressed="false" data-v="v">↕ In verticale</button>
+      </div>
+      <div class="lbl">Direzione</div>
+      <div class="seg" id="dir">
+        <button aria-pressed="false" data-v="ltr">Da sinistra a destra</button>
+        <button aria-pressed="true" data-v="rtl">Da destra a sinistra</button>
+      </div>
+      <div class="lbl">Pagine affiancate</div>
+      <div class="seg" id="spread">
+        <button aria-pressed="false" data-v="never">Mai</button>
+        <button aria-pressed="true" data-v="wide">Su schermo largo</button>
+        <button aria-pressed="false" data-v="always">Sempre</button>
+      </div>
+      <div class="sw" id="cover"><span>La copertina da sola<br><span class="hint" style="margin:0">Sposta le coppie di una pagina, se le doppie pagine non combaciano</span></span><span class="tog on"></span></div>
+
+      <div id="allonly">
+        <div class="lbl">Tema</div>
+        <div class="dd"><span>Come l'app</span><span>▾</span></div>
+        <div class="lbl">Luminosità</div>
+        <div class="dd"><span>Scura</span><span>▾</span></div>
+        <div class="lbl">A schermo intero</div>
+        <div class="sw"><span>Mostra l'ora</span><span class="tog on"></span></div>
+        <div class="sw"><span>Mostra la batteria</span><span class="tog"></span></div>
+      </div>
+      <button id="reset" style="all:unset;cursor:pointer;margin-top:16px;font-size:14px;color:#1A5FB4;font-weight:500">Usa l'aspetto della libreria</button>
+    </div>
+  </div>
+</div>
+<div class="demo">
+  <b>Il foglio dell'aspetto</b>
+  <p>In cima si sceglie a cosa si applica: <b>questo fumetto</b> o <b>tutti i fumetti della libreria</b>. Il fumetto parte dall'aspetto della libreria, salvo quello che il suo <code>ComicInfo.xml</code> dice (manga → da destra a sinistra; webtoon → flusso continuo) o che le sue pagine mostrano (strisce molto alte → flusso continuo). Quello che si sceglie per il fumetto vince su tutto e viaggia con la sua posizione.</p>
+  <p>Tema, luminosità, ora e batteria valgono per tutta la libreria: nella vista "Questo fumetto" non compaiono.</p>
+  <p>Le pagine affiancate valgono solo con una pagina alla volta: una doppia pagina già intera nell'immagine (più larga che alta) sta da sola.</p>
+</div>
+<script>
+function seg(id, onChange) {
+  const el = document.getElementById(id);
+  el.querySelectorAll('button').forEach(b => b.onclick = () => {
+    el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    onChange && onChange(b.dataset.v);
+  });
+}
+function val(id) { return document.querySelector(`#${id} button[aria-pressed=true]`).dataset.v; }
+function sync() {
+  const page = val('mode') === 'page';
+  const one = val('scope') === 'one';
+  document.getElementById('axis').classList.toggle('off', !page);
+  document.getElementById('dir').classList.toggle('off', !page || val('axis') !== 'h');
+  document.getElementById('spread').classList.toggle('off', !page);
+  document.getElementById('cover').classList.toggle('off', !page || val('spread') === 'never');
+  document.getElementById('allonly').style.display = one ? 'none' : 'block';
+  document.getElementById('detected').style.display = one ? 'inline-flex' : 'none';
+  document.getElementById('reset').style.display = one ? 'block' : 'none';
+  document.getElementById('scopehint').textContent = one
+    ? 'Rotta per Orione 01.cbz: queste scelte valgono solo qui.'
+    : 'Il punto di partenza di ogni fumetto di questa libreria.';
+}
+['scope', 'mode', 'axis', 'dir', 'spread'].forEach(id => seg(id, sync));
+document.querySelectorAll('.tog').forEach(t => t.onclick = () => t.classList.toggle('on'));
+sync();
+</script>
+</body>
+</html>

@@ -4277,7 +4277,7 @@ final class ItalianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Flashcard e Studio';
   @override
-  String get featureNameReaders => 'Lettori PDF ed EPUB';
+  String get featureNameReaders => 'Lettori PDF, EPUB e fumetti';
   @override
   String get featureNameAnnotations => 'Annotazioni';
   @override
@@ -5598,4 +5598,92 @@ final class ItalianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Richiede il cursore in un grafico a torta, un diagramma di flusso o un '
       'diagramma di sequenza';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Pagina $page di $pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Pagine $first–$last di $pages · $percent%';
+  @override
+  String get comicLookTitle => 'Aspetto dei fumetti';
+  @override
+  String get comicMoreTooltip => 'Altro sul fumetto';
+  @override
+  String get comicProgressHint => 'Tocca o trascina per andare a una pagina';
+  @override
+  String get comicAppliesTo => 'Vale per';
+  @override
+  String get comicScopeThis => 'Questo fumetto';
+  @override
+  String get comicScopeLibrary => 'Tutti i fumetti della libreria';
+  @override
+  String get comicScopeDevice => "Tutti i fumetti aperti dall'esterno";
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: queste scelte valgono solo qui.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Il punto di partenza di ogni fumetto di questa libreria.';
+  @override
+  String get comicScopeDeviceHint =>
+      "Il punto di partenza di ogni fumetto aperto dall'esterno di una "
+      'libreria, su questo dispositivo.';
+  @override
+  String get comicModeTitle => 'Lettura';
+  @override
+  String get comicModePages => 'Una pagina alla volta';
+  @override
+  String get comicModeStream => 'Flusso continuo';
+  @override
+  String get comicAxisTitle => 'Le pagine scorrono';
+  @override
+  String get comicAxisHorizontal => 'In orizzontale';
+  @override
+  String get comicAxisVertical => 'In verticale';
+  @override
+  String get comicDirectionTitle => 'Direzione';
+  @override
+  String get comicDirectionLtr => 'Da sinistra a destra';
+  @override
+  String get comicDirectionRtl => 'Da destra a sinistra';
+  @override
+  String get comicSpreadsTitle => 'Pagine affiancate';
+  @override
+  String get comicSpreadsNever => 'Mai';
+  @override
+  String get comicSpreadsWide => 'Su schermo largo';
+  @override
+  String get comicSpreadsAlways => 'Sempre';
+  @override
+  String get comicCoverAloneTitle => 'La copertina da sola';
+  @override
+  String get comicCoverAloneHint =>
+      'Sposta le coppie di una pagina, se le doppie pagine non combaciano.';
+  @override
+  String get comicRecognisedManga =>
+      'Riconosciuto come manga dal suo ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Riconosciuto come webtoon';
+  @override
+  String get comicRecognisedStrips => 'Le sue pagine sono strisce lunghe';
+  @override
+  String get comicUseLibraryLook => "Usa l'aspetto della libreria";
+  @override
+  String get comicUseDeviceLook =>
+      "Usa l'aspetto dei fumetti aperti dall'esterno";
+  @override
+  String get comicLookSubtitle => 'Pagine o flusso, direzione, tema';
+  @override
+  String comicPageLabel(int page) => 'Pagina $page';
+  @override
+  String get comicCopyAreaLink => "Copia il link a quest'area";
+  @override
+  String get annotationPictureHint =>
+      "L'immagine va nella nota, salvata nella cartella "
+      'degli allegati, con il link che riporta qui.';
+  @override
+  String get annotationPictureFailed =>
+      "Non è stato possibile creare l'immagine per questa annotazione.";
 }

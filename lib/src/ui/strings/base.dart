@@ -2886,4 +2886,51 @@ abstract base class Strings {
   String get diagramIssueWrongKind;
   String get diagramIssueNotEquivalent;
   String get commandNeedDiagramAtCaret;
+
+  String comicPageOf(int page, int pages, int percent);
+  String comicPagesOf(int first, int last, int pages, int percent);
+  String get comicLookTitle;
+  String get comicMoreTooltip;
+  String get comicProgressHint;
+  String get comicAppliesTo;
+  String get comicScopeThis;
+  String get comicScopeLibrary;
+  String get comicScopeDevice;
+  String comicScopeThisHint(String name);
+  String get comicScopeLibraryHint;
+  String get comicScopeDeviceHint;
+  String get comicModeTitle;
+  String get comicModePages;
+  String get comicModeStream;
+  String get comicAxisTitle;
+  String get comicAxisHorizontal;
+  String get comicAxisVertical;
+  String get comicDirectionTitle;
+  String get comicDirectionLtr;
+  String get comicDirectionRtl;
+  String get comicSpreadsTitle;
+  String get comicSpreadsNever;
+  String get comicSpreadsWide;
+  String get comicSpreadsAlways;
+  String get comicCoverAloneTitle;
+  String get comicCoverAloneHint;
+  String get comicRecognisedManga;
+  String get comicRecognisedWebtoon;
+  String get comicRecognisedStrips;
+  String get comicUseLibraryLook;
+  String get comicUseDeviceLook;
+  String get comicLookSubtitle;
+
+  /// A comic's page named for a heading or a menu: `Page 12`.
+  String comicPageLabel(int page);
+
+  /// Copies a link to the area drawn on a comic's page.
+  String get comicCopyAreaLink;
+
+  /// Under the picture the annotation sheet shows for a comic's page or area.
+  String get annotationPictureHint;
+
+  /// Said when an annotation of a comic has no picture, because none could be
+  /// made or stored.
+  String get annotationPictureFailed;
 }

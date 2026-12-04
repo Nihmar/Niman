@@ -79,7 +79,10 @@ void markEpubFolderUsed(String dir) {
 
 /// Deletes the least recently used book folders of [cacheDir] until the
 /// rest take at most [maxBytes] and number at most [maxFolders]; the
-/// folder [keep] is the book in use and stays whatever its size.
+/// folder [keep] is the book in use and stays whatever its size, and so
+/// does a folder [isInUse] says is: another reader, in another isolate or
+/// process, has it open, which [keep] cannot say. Neither is deleted, both
+/// still count toward the bounds.
 ///
 /// A folder's use is its marker's time ([markEpubFolderUsed]), its own
 /// modification time for one that has none. A folder that cannot be
@@ -90,6 +93,7 @@ void pruneEpubCache(
   required String keep,
   int maxBytes = epubCacheMaxBytes,
   int maxFolders = epubCacheMaxFolders,
+  bool Function(String folder)? isInUse,
 }) {
   final root = Directory(cacheDir);
   if (!root.existsSync()) return;
@@ -108,6 +112,7 @@ void pruneEpubCache(
   for (final folder in folders) {
     if (bytes <= maxBytes && count <= maxFolders) break;
     if (p.equals(folder.path, keep)) continue;
+    if (isInUse != null && isInUse(folder.path)) continue;
     try {
       Directory(folder.path).deleteSync(recursive: true);
     } on FileSystemException {

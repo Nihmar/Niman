@@ -670,6 +670,22 @@ void main() {
     expect(buffer.text, '[[Dune.pdf#page=');
   });
 
+  testWidgets('a comic target is a book too: its place forms are listed', (
+    tester,
+  ) async {
+    final buffer = SourceBuffer.fromText('');
+    final suggester = FakeWikilinkSuggester(
+      places: const <BookSuggestion>[
+        BookSuggestion(form: 'page=', hint: 'type a number'),
+      ],
+    );
+    await pump(tester, buffer, suggester);
+
+    await type(tester, '[[Saga.CBZ#');
+
+    expect(panel(tester).kind, WikilinkPanelKind.book);
+  });
+
   testWidgets('the number typed after a book form is not overwritten', (
     tester,
   ) async {

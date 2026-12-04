@@ -4201,7 +4201,7 @@ final class TurkishStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Bilgi kartları ve çalışma';
   @override
-  String get featureNameReaders => 'PDF ve EPUB okuyucuları';
+  String get featureNameReaders => 'PDF, EPUB ve çizgi roman okuyucuları';
   @override
   String get featureNameAnnotations => 'Açıklamalar';
   @override
@@ -5509,4 +5509,92 @@ final class TurkishStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'İmlecin bir pasta grafiğinde, akış şemasında veya sekans diyagramında '
       'olmasını gerektirir';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Sayfa $page/$pages · %$percent';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Sayfalar $first–$last/$pages · %$percent';
+  @override
+  String get comicLookTitle => 'Çizgi romanların görünümü';
+  @override
+  String get comicMoreTooltip => 'Bu çizgi roman için daha fazlası';
+  @override
+  String get comicProgressHint =>
+      'Bir sayfaya gitmek için dokunun veya sürükleyin';
+  @override
+  String get comicAppliesTo => 'Şuna uygulanır';
+  @override
+  String get comicScopeThis => 'Bu çizgi roman';
+  @override
+  String get comicScopeLibrary => 'Bu kütüphanedeki tüm çizgi romanlar';
+  @override
+  String get comicScopeDevice => 'Dışarıdan açılan tüm çizgi romanlar';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: bu seçimler yalnızca burada geçerlidir.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Bu kütüphanedeki her çizgi romanın başlangıç noktası.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Bir kütüphane dışından açılan her çizgi romanın bu cihazdaki başlangıç '
+      'noktası.';
+  @override
+  String get comicModeTitle => 'Okuma';
+  @override
+  String get comicModePages => 'Her seferinde bir sayfa';
+  @override
+  String get comicModeStream => 'Sürekli akış';
+  @override
+  String get comicAxisTitle => 'Sayfalar çevrilir';
+  @override
+  String get comicAxisHorizontal => 'Yatay';
+  @override
+  String get comicAxisVertical => 'Dikey';
+  @override
+  String get comicDirectionTitle => 'Yön';
+  @override
+  String get comicDirectionLtr => 'Soldan sağa';
+  @override
+  String get comicDirectionRtl => 'Sağdan sola';
+  @override
+  String get comicSpreadsTitle => 'Çift sayfa görünümü';
+  @override
+  String get comicSpreadsNever => 'Hiçbir zaman';
+  @override
+  String get comicSpreadsWide => 'Geniş ekranda';
+  @override
+  String get comicSpreadsAlways => 'Her zaman';
+  @override
+  String get comicCoverAloneTitle => 'Kapak tek başına';
+  @override
+  String get comicCoverAloneHint =>
+      'Çift sayfalar hizalanmıyorsa çiftleri bir sayfa kaydırır.';
+  @override
+  String get comicRecognisedManga => "ComicInfo'dan manga olarak tanındı";
+  @override
+  String get comicRecognisedWebtoon => 'Webtoon olarak tanındı';
+  @override
+  String get comicRecognisedStrips => 'Sayfaları uzun şeritlerdir';
+  @override
+  String get comicUseLibraryLook => 'Kütüphanenin görünümünü kullan';
+  @override
+  String get comicUseDeviceLook =>
+      'Dışarıdan açılan çizgi romanların görünümünü kullan';
+  @override
+  String get comicLookSubtitle => 'Sayfalar veya akış, yön, tema';
+  @override
+  String comicPageLabel(int page) => 'Sayfa $page';
+  @override
+  String get comicCopyAreaLink => 'Bu alanın bağlantısını kopyala';
+  @override
+  String get annotationPictureHint =>
+      'Resim nota girer, ekler klasörüne kaydedilir ve '
+      'buraya dönen bağlantıyla birlikte gelir.';
+  @override
+  String get annotationPictureFailed =>
+      'Bu açıklama için resim oluşturulamadı.';
 }

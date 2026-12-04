@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Fumetto — annotare un'area su smartphone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:16px;background:#F4F5F7;font-family:Inter,system-ui,sans-serif;display:flex;gap:32px;align-items:flex-start}
+.demo{font-size:13px;color:#2B2D31;width:340px;line-height:1.5}
+.demo p{color:#5F6368}
+pre{background:#fff;border:1px solid #E3E4E6;border-radius:8px;padding:10px;font-size:11.5px;white-space:pre-wrap;color:#2B2D31}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #1B1C1E; overflow: hidden; position: relative; box-shadow: 0 2px 12px rgba(0,0,0,.12); color: #1F1F1F">
+  <div style="position:absolute;left:0;right:0;top:0;height:470px;display:flex;justify-content:center;padding-top:16px;box-sizing:border-box">
+    <div id="pg" style="position:relative;height:100%;aspect-ratio:2/3">
+      <div style="position:absolute;left:52%;top:27%;width:44%;height:23%;border:2px solid #1A5FB4;background:rgba(26,95,180,.12)"></div>
+    </div>
+  </div>
+  <div style="position:absolute;inset:0;background:rgba(0,0,0,.35)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:8px 20px 20px">
+    <div style="width:32px;height:4px;border-radius:2px;background:#C4C7CC;margin:4px auto 12px"></div>
+    <div style="font-size:17px;font-weight:600">Annota · Pagina 12, un'area</div>
+    <div style="display:flex;gap:12px;margin:14px 0">
+      <div id="crop" style="width:120px;height:66px;border-radius:6px;overflow:hidden;border:1px solid #E3E4E6;flex-shrink:0;position:relative"></div>
+      <div style="font-size:12px;color:#5F6368;line-height:1.45">L'area va nella nota come immagine, salvata nella cartella degli allegati, con il link che riporta qui.</div>
+    </div>
+    <div style="border:1px solid #1A5FB4;border-radius:8px;height:96px;padding:10px 12px;font-size:15px;color:#5F6368;box-sizing:border-box">Il tuo commento…</div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+      <button style="all:unset;cursor:pointer;padding:10px 16px;font-size:14px;color:#1A5FB4;font-weight:500">Annulla</button>
+      <button style="all:unset;cursor:pointer;padding:10px 18px;font-size:14px;color:#fff;background:#1A5FB4;border-radius:20px;font-weight:500">Salva</button>
+    </div>
+  </div>
+</div>
+<div class="demo">
+  <b>Annotare</b>
+  <p>Una pressione lunga sulla pagina comincia un'area, il dito la allarga, le maniglie la aggiustano; poi <i>Annota</i>. Il pulsante Annota della riga (nel menu ⋯ su telefono, come negli EPUB) annota la pagina intera.</p>
+  <p>Il foglio è quello delle annotazioni di EPUB e PDF. Nella nota compagna finisce:</p>
+<pre>---
+annotates: "[[Fumetti/Rotta per Orione 01.cbz]]"
+---
+
+## Pagina 12
+
+![[Rotta per Orione 01 - p12 - 4f3a.png]]
+> — [[Fumetti/Rotta per Orione 01.cbz#page=12&amp;area=52,27,96,50|Pagina 12]]
+
+Il tuo commento…</pre>
+  <p><code>area=</code> è il riquadro in percentuali della pagina (sinistra, alto, destra, basso): il link riapre il fumetto lì, con l'area evidenziata, e il fumetto segna dove è stato annotato.</p>
+</div>
+<script src="comic-page.js"></script>
+<script>
+document.getElementById('pg').insertAdjacentHTML('afterbegin', comicPage(12));
+const crop = document.getElementById('crop');
+crop.innerHTML = `<div style="position:absolute;width:${120/0.44}px;height:${66/0.23}px;left:${-0.52*120/0.44}px;top:${-0.27*66/0.23}px">${comicPage(12)}</div>`;
+</script>
+</body>
+</html>

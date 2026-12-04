@@ -4310,7 +4310,7 @@ final class RomanianStrings extends Strings {
   @override
   String get featureNameFlashcards => 'Carduri și studiu';
   @override
-  String get featureNameReaders => 'Cititoare PDF și EPUB';
+  String get featureNameReaders => 'Cititoare PDF, EPUB și benzi desenate';
   @override
   String get featureNameAnnotations => 'Adnotări';
   @override
@@ -5631,6 +5631,95 @@ final class RomanianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Necesită cursorul într-o diagramă circulară, o diagramă de flux sau o '
       'diagramă de secvență';
+
+  // Comics (#1420).
+  @override
+  String comicPageOf(int page, int pages, int percent) =>
+      'Pagina $page din $pages · $percent%';
+  @override
+  String comicPagesOf(int first, int last, int pages, int percent) =>
+      'Paginile $first–$last din $pages · $percent%';
+  @override
+  String get comicLookTitle => 'Aspectul benzilor desenate';
+  @override
+  String get comicMoreTooltip => 'Mai multe pentru această bandă desenată';
+  @override
+  String get comicProgressHint =>
+      'Atingeți sau trageți pentru a merge la o pagină';
+  @override
+  String get comicAppliesTo => 'Se aplică la';
+  @override
+  String get comicScopeThis => 'Această bandă desenată';
+  @override
+  String get comicScopeLibrary =>
+      'Toate benzile desenate din această bibliotecă';
+  @override
+  String get comicScopeDevice => 'Toate benzile desenate deschise din exterior';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: aceste alegeri se aplică doar aici.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Punctul de pornire al fiecărei benzi desenate din această bibliotecă.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Punctul de pornire al fiecărei benzi desenate deschise din afara unei '
+      'biblioteci, pe acest dispozitiv.';
+  @override
+  String get comicModeTitle => 'Citire';
+  @override
+  String get comicModePages => 'O pagină pe rând';
+  @override
+  String get comicModeStream => 'Flux continuu';
+  @override
+  String get comicAxisTitle => 'Paginile se întorc';
+  @override
+  String get comicAxisHorizontal => 'Orizontal';
+  @override
+  String get comicAxisVertical => 'Vertical';
+  @override
+  String get comicDirectionTitle => 'Direcție';
+  @override
+  String get comicDirectionLtr => 'De la stânga la dreapta';
+  @override
+  String get comicDirectionRtl => 'De la dreapta la stânga';
+  @override
+  String get comicSpreadsTitle => 'Pagini alăturate';
+  @override
+  String get comicSpreadsNever => 'Niciodată';
+  @override
+  String get comicSpreadsWide => 'Pe ecran lat';
+  @override
+  String get comicSpreadsAlways => 'Întotdeauna';
+  @override
+  String get comicCoverAloneTitle => 'Coperta singură';
+  @override
+  String get comicCoverAloneHint =>
+      'Mută perechile cu o pagină, dacă paginile duble nu se potrivesc.';
+  @override
+  String get comicRecognisedManga => 'Recunoscută ca manga după ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Recunoscută ca webtoon';
+  @override
+  String get comicRecognisedStrips => 'Paginile sale sunt benzi lungi';
+  @override
+  String get comicUseLibraryLook => 'Folosește aspectul bibliotecii';
+  @override
+  String get comicUseDeviceLook =>
+      'Folosește aspectul benzilor desenate deschise din exterior';
+  @override
+  String get comicLookSubtitle => 'Pagini sau flux, direcție, temă';
+  @override
+  String comicPageLabel(int page) => 'Pagina $page';
+  @override
+  String get comicCopyAreaLink => 'Copiază linkul către această zonă';
+  @override
+  String get annotationPictureHint =>
+      'Imaginea intră în notă, salvată în dosarul de '
+      'atașamente, cu linkul înapoi aici.';
+  @override
+  String get annotationPictureFailed =>
+      'Nu s-a putut crea o imagine pentru această adnotare.';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

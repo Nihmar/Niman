@@ -20,6 +20,8 @@ import 'package:path/path.dart' as p;
 const Map<String, String> _offTheUiIsolate = {
   'annotations/companion_notes.dart': "the listing in freshIn's Isolate.run",
   'calendar/calendar_store.dart': 'the reads its Isolate.run calls',
+  'comic/comic_cache.dart':
+      "a comic folder's heartbeat, in the comic worker's isolate",
   'core/download/download_files.dart': 'the scan and deletes it Isolate.runs',
   'core/download/file_download.dart': "the download's spawned isolate",
   'core/disk_stamp.dart':
