@@ -118,6 +118,9 @@ dependencies:
   # Consequence to remember: the first build on a machine needs network.
   sqlite3: ^3.5.2
   timezone: ^0.11.1
+  # The battery on Linux, read from UPower so that a machine without one
+  # shows none (battery_plus reads its display device as 0%).
+  upower: ^0.7.0
   url_launcher: ^6.3.2
 
   # On-device speech-to-text (whisper.cpp) for the audio notes'

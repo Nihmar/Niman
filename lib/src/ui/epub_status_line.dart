@@ -11,8 +11,8 @@ library;
 
 import 'dart:async';
 
-import 'package:battery_plus/battery_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/device_battery.dart';
 
 /// The battery level, 0 to 100, or null where the device has none to
 /// report.
@@ -47,9 +47,6 @@ final class EpubStatusLine extends StatefulWidget {
 }
 
 final class _EpubStatusLineState extends State<EpubStatusLine> {
-  /// The device's own battery, made once.
-  static final Battery _deviceBattery = Battery();
-
   DateTime _now = DateTime.now();
   int? _level;
   Timer? _timer;
@@ -80,10 +77,10 @@ final class _EpubStatusLineState extends State<EpubStatusLine> {
 
   /// Reads the level, or leaves the battery out when the device cannot say.
   Future<void> _read() async {
-    final read = widget.readBattery;
+    final read = widget.readBattery ?? readDeviceBattery;
     int? level;
     try {
-      level = read == null ? await _deviceBattery.batteryLevel : await read();
+      level = await read();
     } on Object {
       level = null;
     }
