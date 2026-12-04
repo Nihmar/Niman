@@ -66,7 +66,10 @@ Hence two kinds of archive (`lib/src/comic/comic_costly.dart`):
   `TransferableTypedData` (no copy); a page asked for goes ahead of the
   background pass that measures the pages' sizes (`picture_size.dart`:
   JPEG, PNG, GIF, WebP, BMP headers, no decode), which arrive in `sizes`.
-  Closing the comic kills the isolate.
+  A page the reader cannot read, or that makes the reader
+  throw where nothing awaits it (a zip entry with an unsupported method),
+  fails alone: the pass goes on and the comic stays open. Closing the comic
+  kills the isolate.
 - `comic_cache.dart` / `comic_manifest.dart` — a folder per comic in the
   app's cache, named by the comic's path, size and modification time: the
   manifest (names, sizes, what the hints need), so a second opening needs

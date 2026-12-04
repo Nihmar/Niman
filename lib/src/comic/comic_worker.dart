@@ -52,6 +52,28 @@ typedef ComicWorkerStart = ({
 Future<void> comicWorkerMain(ComicWorkerStart start) =>
     ComicWorker(start).run();
 
+/// What [body] gives, or the error it throws, or the one the reader throws
+/// where no one awaits it: a zip entry with an unsupported method does, from
+/// the stream of its page, which then never ends. Left alone it ends the
+/// isolate, and the whole comic with it, for one page that cannot be read.
+Future<T> _guarded<T>(Future<T> Function() body) {
+  final done = Completer<T>();
+  void fail(Object error, StackTrace stack) {
+    if (!done.isCompleted) done.completeError(error, stack);
+  }
+
+  unawaited(
+    runZonedGuarded(() async {
+      try {
+        done.complete(await body());
+      } on Object catch (error, stack) {
+        fail(error, stack);
+      }
+    }, fail),
+  );
+  return done.future;
+}
+
 /// A comic's archive, its cache and its pass, behind the port a session
 /// talks to.
 final class ComicWorker {
@@ -85,7 +107,7 @@ final class ComicWorker {
     } finally {
       try {
         await _archive?.close();
-      } on Exception {
+      } on Object {
         // Closing what is already gone.
       }
       _post(const ComicClosed());
@@ -196,7 +218,7 @@ final class ComicWorker {
 
   Future<void> _serve(ComicPageRequest request) async {
     try {
-      final bytes = await _pageBytes(request.index);
+      final bytes = await _guarded(() => _pageBytes(request.index));
       _post(ComicPageSent(request.id, TransferableTypedData.fromList([bytes])));
     } on Object catch (error) {
       _post(ComicPageFailed(request.id, '$error'));
@@ -249,16 +271,22 @@ final class ComicWorker {
   Future<void> _step() async {
     final index = _pending.removeFirst();
     try {
-      if (_cached.contains(index)) {
-        _learn(index, await _cachedSize(index));
-      } else if (_manifest.costly) {
-        _keep(index, await (await _openMatching()).pageBytes(index));
-      } else {
-        final head = await (await _openMatching()).pageHead(index, _headLength);
-        _learn(index, pictureSizeOf(head));
-      }
-    } on Exception {
-      // The page is corrupt; the others are not the worse for it.
+      await _guarded(() async {
+        if (_cached.contains(index)) {
+          _learn(index, await _cachedSize(index));
+        } else if (_manifest.costly) {
+          _keep(index, await (await _openMatching()).pageBytes(index));
+        } else {
+          final head = await (await _openMatching()).pageHead(
+            index,
+            _headLength,
+          );
+          _learn(index, pictureSizeOf(head));
+        }
+      });
+    } on Object {
+      // The page is corrupt, or the reader fails on it; the others are not
+      // the worse for it.
     }
     _flushIfDue();
   }

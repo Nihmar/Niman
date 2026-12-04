@@ -567,5 +567,29 @@ void main() {
       ]);
       expect(await session.page(1), cut);
     });
+
+    test('a page the reader fails on keeps the comic open', () async {
+      // The first page says it is packed by a method no reader has: the
+      // reader throws where nothing awaits it, which must not end the worker.
+      final file = zip(3);
+      final bytes = file.readAsBytesSync();
+      for (var i = 0; i + 4 < bytes.length; i++) {
+        if (bytes[i] == 0x50 &&
+            bytes[i + 1] == 0x4B &&
+            bytes[i + 2] == 1 &&
+            bytes[i + 3] == 2) {
+          bytes[i + 10] = 0x88;
+          break;
+        }
+      }
+      bytes[8] = 0x88;
+      file.writeAsBytesSync(bytes);
+      final session = await open(file.path);
+      await settles(session);
+      expect(session.isClosed, isFalse);
+      expect(session.sizes.value, [null, ...shapes(3).skip(1)]);
+      await expectLater(session.page(0), throwsA(isA<FormatException>()));
+      expect(await session.page(2), testPng(12, 20));
+    });
   });
 }
