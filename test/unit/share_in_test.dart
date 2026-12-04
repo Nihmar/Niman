@@ -221,6 +221,27 @@ void main() {
       },
     );
 
+    test('a comic that is opened goes to be read, told by its name', () async {
+      // Not a book by its bytes: a comic is told by its name alone, which
+      // the platform side gives the extension its type says (#1420).
+      for (final name in ['Saga.cbz', 'Saga.CBR', 'Akira.cb7', 'Akira.cbt']) {
+        final path = p.join(dir.path, '1-$name');
+        File(path).writeAsBytesSync([0x50, 0x4b, 3, 4]);
+        books.clear();
+        await arrives(file(path, name, opened: true));
+        expect(books, [(path: path, name: name, consume: true)], reason: name);
+        expect(shared, isEmpty);
+      }
+    });
+
+    test('a comic that is sent is a share, as ever', () async {
+      final path = p.join(dir.path, '1-Saga.cbz');
+      File(path).writeAsBytesSync([0x50, 0x4b, 3, 4]);
+      await arrives(file(path, 'Saga.cbz'));
+      expect(books, isEmpty);
+      expect((shared.single as SharedFile).path, path);
+    });
+
     test('one that is sent is a share, to be converted', () async {
       final path = book('1-Dune.epub');
       await arrives(file(path, 'Dune.epub'));

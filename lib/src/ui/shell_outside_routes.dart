@@ -6,6 +6,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
+import 'package:niman/src/comic/comic_files.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/core/logging.dart';
@@ -174,12 +175,12 @@ final class ShellOutsideRoutes {
     await imports.share(context, request);
   }
 
-  /// A book a launch carried (#281): read. One inside the open library
-  /// opens in the library's own pane, as a click on it in the tree does; any
-  /// other on a screen of its own, where it can be converted into notes
-  /// (#1318) or added to the library, and is left where it is (it is the
-  /// user's own file; a share's cache copy goes with the screen). The
-  /// Features introduction waits for it.
+  /// A book or a comic a launch carried (#281, #1420): read. One inside the
+  /// open library opens in the library's own pane, as a click on it in the
+  /// tree does; any other on a screen of its own, where it can be added to
+  /// the library and, an EPUB only, converted into notes (#1318), and is left
+  /// where it is (it is the user's own file; a share's cache copy goes with
+  /// the screen). The Features introduction waits for it.
   Future<void> readLaunchedBook(BuildContext context, LaunchedBook book) async {
     featuresIntro.requested();
     if (!context.mounted) return;
@@ -200,18 +201,21 @@ final class ShellOutsideRoutes {
           session.librarySettings.features.value.isOn(LibraryFeature.readers)
           ? OutsideBookAdd.forSession(session, open: openNote).add
           : null,
-      // The copy of a share is the conversion's to delete from here on.
-      onConvert: (path) {
-        if (!context.mounted) return;
-        unawaited(
-          imports.epubConvert.run(
-            context,
-            path,
-            name: book.name,
-            consume: book.consume,
-          ),
-        );
-      },
+      // A comic has no conversion. The copy of a share is the conversion's
+      // to delete from here on.
+      onConvert: isComicFile(book.path)
+          ? null
+          : (path) {
+              if (!context.mounted) return;
+              unawaited(
+                imports.epubConvert.run(
+                  context,
+                  path,
+                  name: book.name,
+                  consume: book.consume,
+                ),
+              );
+            },
     );
   }
 

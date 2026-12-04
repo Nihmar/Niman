@@ -2544,6 +2544,10 @@ final class _FakeWikilinkSuggester implements WikilinkSuggester {
         return const <BookSuggestion>[
           BookSuggestion(form: 'chapter=', hint: 'name a file in the book'),
         ];
+      case '.cbz' || '.cbr' || '.cb7' || '.cbt':
+        return const <BookSuggestion>[
+          BookSuggestion(form: 'page=', hint: 'type a number'),
+        ];
       default:
         return const <BookSuggestion>[];
     }

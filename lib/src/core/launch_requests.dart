@@ -5,23 +5,29 @@
 /// Files are opened by whoever is on screen to open them: the library's
 /// shell, or, with no library, the screen that opens one. Folders the
 /// same. The quick actions a later launch carries go the way the launch
-/// flags always went, through the shortcut service. A book (`.epub`) a
-/// launch carries is not a text file to open: it is read (#281), in the
-/// library's own pane when it is inside the open library, else on a screen
-/// of its own over whatever shows, and there it can be converted into notes
-/// (#1318). A dropped one is offered for conversion while a library is open,
-/// and read on its own with none.
+/// flags always went, through the shortcut service. A book (`.epub`) or a
+/// comic (`.cbz`, `.cbr`, `.cb7`, `.cbt`, #1420) a launch carries is not a
+/// text file to open: it is read (#281), in the library's own pane when it is
+/// inside the open library, else on a screen of its own over whatever shows,
+/// and there an EPUB can be converted into notes (#1318). A dropped EPUB is
+/// offered for conversion while a library is open, and read on its own with
+/// none; a comic has no conversion, so a dropped one is read either way.
 library;
 
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:niman/src/comic/comic_files.dart';
 import 'package:niman/src/core/launch_args.dart';
 import 'package:path/path.dart' as p;
 
-/// Whether [path] names a book, which a launch reads rather than opens as
-/// a text file.
+/// Whether [path] names an EPUB, which a launch reads rather than opens as
+/// a text file, and which can be converted into notes.
 bool isEpubFile(String path) => p.extension(path).toLowerCase() == '.epub';
+
+/// Whether [path] names a book a launch reads rather than opens as a text
+/// file: an EPUB or a comic archive (#1420).
+bool isReadableBook(String path) => isEpubFile(path) || isComicFile(path);
 
 /// A book to read (#281): the file at `path` (absolute), called `name` when
 /// its file is not (the name a share came with), and a copy the app made for
@@ -34,8 +40,8 @@ final class LaunchRequests {
   /// Requests for an app that started with `file` (null for none) and is
   /// handed [later] launches afterwards.
   new({String? file, Stream<LaunchArgs> later = const Stream.empty()})
-    : _file = file != null && isEpubFile(file) ? null : file,
-      _book = file != null && isEpubFile(file)
+    : _file = file != null && isReadableBook(file) ? null : file,
+      _book = file != null && isReadableBook(file)
           ? (path: file, name: null, consume: false)
           : null,
       _later = later.asBroadcastStream() {
@@ -93,10 +99,10 @@ final class LaunchRequests {
   /// where it landed.
   Stream<void> get arrivals => _later.map((_) {});
 
-  /// Asks for the file at [path] (absolute) to be opened: a book, to be
-  /// read instead (#281).
+  /// Asks for the file at [path] (absolute) to be opened: a book or a comic,
+  /// to be read instead (#281).
   void openFile(String path) {
-    if (isEpubFile(path)) {
+    if (isReadableBook(path)) {
       openBook((path: path, name: null, consume: false));
     } else {
       _files.add(path);

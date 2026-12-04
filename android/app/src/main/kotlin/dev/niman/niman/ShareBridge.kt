@@ -242,7 +242,13 @@ class ShareBridge(private val activity: Activity) :
      * [opened] says it came from "Open with" rather than the share sheet.
      */
     private fun filePayload(uri: Uri, opened: Boolean): Map<String, String>? {
-        val (name, reported) = metadataOf(uri)
+        val (provided, reported) = metadataOf(uri)
+        // A comic a provider names without its extension is given it from
+        // the type it reports, which Dart tells a comic by (#1420).
+        val name = OpenFileMime.nameFor(
+            provided,
+            runCatching { activity.contentResolver.getType(uri) }.getOrNull(),
+        )
         // A provider that reports the size answers the cap without a byte
         // read; the copy is the limit that holds, reported size or not.
         if (reported != null && reported > ShareCopy.MAX_BYTES) return null

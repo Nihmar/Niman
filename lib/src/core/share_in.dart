@@ -205,13 +205,17 @@ final class PlatformShareInService implements ShareInService {
         : request;
   }
 
-  /// Hands [file] to the launch requests when it is a book opened with
-  /// Niman, and says whether it did. Its copy in the cache is the book's to
-  /// delete once it is let go.
+  /// Hands [file] to the launch requests when it is a book or a comic opened
+  /// with Niman, and says whether it did. Its copy in the cache is the
+  /// book's to delete once it is let go. An EPUB is also told by how the
+  /// file begins; a comic only by its name, which the platform side gives
+  /// the extension its type says.
   Future<bool> _readsOpened(SharedFile file) async {
     final launches = this.launches;
     if (launches == null || !file.opened) return false;
-    if (!isEpubFile(file.name) && !await looksLikeEpub(file.path)) return false;
+    if (!isReadableBook(file.name) && !await looksLikeEpub(file.path)) {
+      return false;
+    }
     launches.openBook((path: file.path, name: file.name, consume: true));
     return true;
   }

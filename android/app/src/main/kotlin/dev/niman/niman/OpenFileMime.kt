@@ -15,6 +15,10 @@ object OpenFileMime {
     private val byExtension = mapOf(
         "pdf" to "application/pdf",
         "epub" to "application/epub+zip",
+        "cbz" to "application/vnd.comicbook+zip",
+        "cbr" to "application/vnd.comicbook-rar",
+        "cb7" to "application/x-cb7",
+        "cbt" to "application/x-cbt",
         "md" to "text/markdown",
         "markdown" to "text/markdown",
         "txt" to "text/plain",
@@ -32,6 +36,31 @@ object OpenFileMime {
         "mp4" to "video/mp4",
         "zip" to "application/zip",
     )
+
+    /** The comic extension each comic type stands for (#1420), old names too. */
+    private val comicByMime = mapOf(
+        "application/vnd.comicbook+zip" to "cbz",
+        "application/x-cbz" to "cbz",
+        "application/vnd.comicbook-rar" to "cbr",
+        "application/x-cbr" to "cbr",
+        "application/x-cb7" to "cb7",
+        "application/x-cbt" to "cbt",
+    )
+
+    /**
+     * What a file handed over as [mime] is called: [name], with the
+     * extension its comic type stands for added when it does not end in
+     * one (#1420). Dart tells a comic by its name, and a provider may name
+     * it without the extension; any other type leaves [name] alone.
+     */
+    fun nameFor(name: String, mime: String?): String {
+        val type = mime?.lowercase() ?: return name
+        val extension = comicByMime[type] ?: return name
+        if (comicByMime.containsValue(name.substringAfterLast('.', "").lowercase())) {
+            return name
+        }
+        return "$name.$extension"
+    }
 
     /** The type for a file called [name], by its extension, any case. */
     fun forName(name: String): String {

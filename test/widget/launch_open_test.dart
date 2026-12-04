@@ -135,6 +135,7 @@ void main() {
 
     late Directory dir;
     late LaunchRequests requests;
+    late OutsideBook outsideBook;
     setUp(() => dir = Directory.systemTemp.createTempSync('niman_launch_book'));
     tearDown(() => dir.deleteSync(recursive: true));
 
@@ -158,6 +159,10 @@ void main() {
 
     Future<void> pumpBooks(WidgetTester tester, {String? startedWith}) async {
       requests = LaunchRequests(file: startedWith, later: later.stream);
+      outsideBook = OutsideBook(
+        places: OutsideBooks(() async => dir.path),
+        cacheDir: () async => p.join(dir.path, 'cache'),
+      );
       setSurfaceSize(tester, const Size(1400, 900));
       await tester.pumpWidget(
         ProviderScope(
@@ -168,12 +173,7 @@ void main() {
             ),
             windowControllerProvider.overrideWithValue(window),
             launchRequestsProvider.overrideWithValue(requests),
-            outsideBookProvider.overrideWithValue(
-              OutsideBook(
-                places: OutsideBooks(() async => dir.path),
-                cacheDir: () async => p.join(dir.path, 'cache'),
-              ),
-            ),
+            outsideBookProvider.overrideWithValue(outsideBook),
           ],
           child: const NimanApp(),
         ),
@@ -396,6 +396,102 @@ void main() {
       await read(tester);
       expect(reading, findsOne);
       expect(needsLibrary, findsNothing);
+    });
+  });
+
+  // The routing only: the outside screen's own pane for a comic is another
+  // phase's (#1420), so what is asked of it is what these look at.
+  group('a comic (#1420)', () {
+    late Directory dir;
+    late LaunchRequests requests;
+    late OutsideBook outsideBook;
+    setUp(
+      () => dir = Directory.systemTemp.createTempSync('niman_launch_comic'),
+    );
+    tearDown(() => dir.deleteSync(recursive: true));
+
+    String comic([String name = 'Saga.cbz']) {
+      final file = File(p.join(dir.path, name))..writeAsBytesSync([0x50, 0x4b]);
+      return file.path;
+    }
+
+    Future<void> pumpComics(WidgetTester tester, {String? startedWith}) async {
+      requests = LaunchRequests(file: startedWith, later: later.stream);
+      outsideBook = OutsideBook(
+        places: OutsideBooks(() async => dir.path),
+        cacheDir: () async => p.join(dir.path, 'cache'),
+      );
+      setSurfaceSize(tester, const Size(1400, 900));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            librarySessionProvider.overrideWithValue(controller),
+            todoSourceFactoryProvider.overrideWithValue(
+              (_) => FakeTodoSource(),
+            ),
+            windowControllerProvider.overrideWithValue(window),
+            launchRequestsProvider.overrideWithValue(requests),
+            outsideBookProvider.overrideWithValue(outsideBook),
+          ],
+          child: const NimanApp(),
+        ),
+      );
+      await settle(tester);
+    }
+
+    final dialog = find.byKey(const Key('epub-convert-dialog'));
+
+    testWidgets('with no library, a later launch’s comic is read on its '
+        'own, with nothing to convert it into or add it to', (tester) async {
+      await pumpComics(tester);
+      final path = comic();
+
+      later.add(LaunchArgs(openPath: path));
+      await settle(tester);
+
+      expect(outsideBook.current?.path, path);
+      expect(outsideBook.current?.onConvert, isNull);
+      expect(outsideBook.current?.onAddToLibrary, isNull);
+      expect(find.byKey(const Key('open-outside-file')), findsNothing);
+      expect(File(path).existsSync(), isTrue, reason: 'the user’s own file');
+    });
+
+    testWidgets('with a library open, a comic outside it is read, and may be '
+        'added to the library, but never converted', (tester) async {
+      await pumpComics(tester);
+      await openLibrary(tester, filePicker);
+      final path = comic('Saga.CBR');
+
+      later.add(LaunchArgs(openPath: path));
+      await settle(tester);
+
+      expect(outsideBook.current?.path, path);
+      expect(outsideBook.current?.onConvert, isNull);
+      expect(outsideBook.current?.onAddToLibrary, isNotNull);
+      expect(dialog, findsNothing);
+      expect(window.showCalls, 1);
+    });
+
+    testWidgets('one dropped on an open library is read, not offered for '
+        'conversion', (tester) async {
+      await pumpComics(tester);
+      await openLibrary(tester, filePicker);
+      final path = comic('Akira.cb7');
+
+      // What a drop does with it (`sortDrop` puts it with the files).
+      requests.openFile(path);
+      await settle(tester);
+
+      expect(outsideBook.current?.path, path);
+      expect(outsideBook.current?.onConvert, isNull);
+      expect(dialog, findsNothing);
+    });
+
+    testWidgets('started with a comic and no library to resume, it is read '
+        'on its own', (tester) async {
+      await pumpComics(tester, startedWith: comic('Saga.cbt'));
+      expect(outsideBook.current?.path, endsWith('Saga.cbt'));
+      expect(outsideBook.current?.onAddToLibrary, isNull);
     });
   });
 }
