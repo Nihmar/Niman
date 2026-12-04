@@ -2815,4 +2815,8 @@ final class AppStrings {
   static String get comicUseLibraryLook => _s.comicUseLibraryLook;
   static String get comicUseDeviceLook => _s.comicUseDeviceLook;
   static String get comicLookSubtitle => _s.comicLookSubtitle;
+  static String comicPageLabel(int page) => _s.comicPageLabel(page);
+  static String get comicCopyAreaLink => _s.comicCopyAreaLink;
+  static String get annotationPictureHint => _s.annotationPictureHint;
+  static String get annotationPictureFailed => _s.annotationPictureFailed;
 }

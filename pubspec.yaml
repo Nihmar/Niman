@@ -67,6 +67,9 @@ dependencies:
   # The EPUB reader's chapters and navigation document: XHTML as a
   # browser parses it, forgiving of the markup real books ship.
   html: ^0.15.7
+  # The comic reader's annotation pictures (#1420): a page, or an area of it,
+  # cropped and encoded as a JPEG on an isolate. The major pdfrx brings in.
+  image: ^4.10.1
   # The version flutter_localizations pins: its date symbols (#566).
   intl: any
 

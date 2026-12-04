@@ -5709,6 +5709,17 @@ final class RomanianStrings extends Strings {
       'Folosește aspectul benzilor desenate deschise din exterior';
   @override
   String get comicLookSubtitle => 'Pagini sau flux, direcție, temă';
+  @override
+  String comicPageLabel(int page) => 'Pagina $page';
+  @override
+  String get comicCopyAreaLink => 'Copiază linkul către această zonă';
+  @override
+  String get annotationPictureHint =>
+      'Imaginea intră în notă, salvată în dosarul de '
+      'atașamente, cu linkul înapoi aici.';
+  @override
+  String get annotationPictureFailed =>
+      'Nu s-a putut crea o imagine pentru această adnotare.';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

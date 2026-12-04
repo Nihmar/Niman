@@ -28,16 +28,22 @@ ComicPageImage comicPageImage(
   height: box.height.isFinite ? decodeBound(box.height * scale, ratio) : 0,
 );
 
+/// What is drawn over the page [page] (from 0), which sits in its box
+/// [alignment] says: its marks, and the area being drawn on it (#1420).
+typedef ComicLayerBuilder = Widget Function(int page, Alignment alignment);
+
 /// One page, fitted inside the box it is given.
 final class ComicPicture extends StatelessWidget {
   /// The page [page] (from 0) of [session], inside a box of [box] logical
-  /// pixels, held to [alignment] when the page does not fill it.
+  /// pixels, held to [alignment] when the page does not fill it, with the
+  /// [layer] over it.
   const new({
     required this.session,
     required this.page,
     required this.box,
     this.scale = 1,
     this.alignment = Alignment.center,
+    this.layer,
     super.key,
   });
 
@@ -54,30 +60,41 @@ final class ComicPicture extends StatelessWidget {
   final int scale;
 
   /// Where the page sits in the box when it does not fill it.
-  final AlignmentGeometry alignment;
+  final Alignment alignment;
+
+  /// What is drawn over the page, in the same box; null for nothing.
+  final ComicLayerBuilder? layer;
 
   @override
-  Widget build(BuildContext context) => Image(
-    image: comicPageImage(
-      session,
-      page,
-      box,
-      MediaQuery.devicePixelRatioOf(context),
-      scale: scale,
-    ),
-    fit: BoxFit.contain,
-    alignment: alignment,
-    // A deeper decode keeps the frame it has until the sharper one lands.
-    gaplessPlayback: true,
-    frameBuilder: (context, child, frame, synchronous) =>
-        synchronous || frame != null ? child : const SizedBox.expand(),
-    errorBuilder: (context, error, stack) => Center(
-      child: Icon(
-        Icons.broken_image_outlined,
-        color: Theme.of(context).colorScheme.onSurfaceVariant,
+  Widget build(BuildContext context) {
+    final picture = Image(
+      image: comicPageImage(
+        session,
+        page,
+        box,
+        MediaQuery.devicePixelRatioOf(context),
+        scale: scale,
       ),
-    ),
-  );
+      fit: BoxFit.contain,
+      alignment: alignment,
+      // A deeper decode keeps the frame it has until the sharper one lands.
+      gaplessPlayback: true,
+      frameBuilder: (context, child, frame, synchronous) =>
+          synchronous || frame != null ? child : const SizedBox.expand(),
+      errorBuilder: (context, error, stack) => Center(
+        child: Icon(
+          Icons.broken_image_outlined,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+    );
+    final over = layer;
+    if (over == null) return picture;
+    return Stack(
+      fit: StackFit.expand,
+      children: [picture, over(page, alignment)],
+    );
+  }
 }
 
 /// A view of a comic: its page, or its two pages side by side, the first of
@@ -89,6 +106,7 @@ final class ComicViewPictures extends StatelessWidget {
     required this.view,
     required this.rightToLeft,
     this.scale = 1,
+    this.layer,
     super.key,
   });
 
@@ -97,6 +115,9 @@ final class ComicViewPictures extends StatelessWidget {
 
   /// The pages to draw.
   final ComicView view;
+
+  /// What is drawn over each page; null for nothing.
+  final ComicLayerBuilder? layer;
 
   /// Whether the comic is read from right to left, which mirrors a pair.
   final bool rightToLeft;
@@ -115,6 +136,7 @@ final class ComicViewPictures extends StatelessWidget {
           page: view.first,
           box: box,
           scale: scale,
+          layer: layer,
         );
       }
       final half = Size(box.width / 2, box.height);
@@ -132,6 +154,7 @@ final class ComicViewPictures extends StatelessWidget {
               box: half,
               scale: scale,
               alignment: Alignment.centerRight,
+              layer: layer,
             ),
           ),
           Expanded(
@@ -141,6 +164,7 @@ final class ComicViewPictures extends StatelessWidget {
               box: half,
               scale: scale,
               alignment: Alignment.centerLeft,
+              layer: layer,
             ),
           ),
         ],

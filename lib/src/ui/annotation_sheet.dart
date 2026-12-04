@@ -7,6 +7,8 @@
 /// an annotation already.
 library;
 
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -14,14 +16,21 @@ import 'package:niman/src/ui/strings.dart';
 /// Asks for the comment on the place [label] names, [quote] its passage;
 /// the comment, or null when the reader cancels. The field opens with
 /// [comment] written in it (a definition looked up, #1383), to be kept or
-/// changed.
+/// changed. A comic's page or area comes with the [picture] that goes into
+/// the note (#1420), shown under the title.
 Future<String?> showAnnotationSheet(
   BuildContext context, {
   required String label,
   String quote = '',
   String comment = '',
+  Uint8List? picture,
 }) {
-  final body = _AnnotationForm(label: label, quote: quote, comment: comment);
+  final body = _AnnotationForm(
+    label: label,
+    quote: quote,
+    comment: comment,
+    picture: picture,
+  );
   if (isWideShell(context)) {
     return showDialog<String>(
       context: context,
@@ -47,11 +56,17 @@ Future<String?> showAnnotationSheet(
 /// The form: what is annotated, the comment, Cancel and Save. Owns the
 /// [TextEditingController], so it lives as long as the route.
 final class _AnnotationForm extends StatefulWidget {
-  const new({required this.label, required this.quote, required this.comment});
+  const new({
+    required this.label,
+    required this.quote,
+    required this.comment,
+    required this.picture,
+  });
 
   final String label;
   final String quote;
   final String comment;
+  final Uint8List? picture;
 
   @override
   State<_AnnotationForm> createState() => _AnnotationFormState();
@@ -100,6 +115,10 @@ final class _AnnotationFormState extends State<_AnnotationForm> {
               ),
             ),
           ],
+          if (widget.picture case final picture?) ...[
+            const SizedBox(height: 12),
+            _PicturePreview(picture: picture),
+          ],
           const SizedBox(height: 12),
           TextField(
             key: const Key('annotation-comment'),
@@ -132,6 +151,52 @@ final class _AnnotationFormState extends State<_AnnotationForm> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// The picture that goes into the note, small, with what becomes of it.
+final class _PicturePreview extends StatelessWidget {
+  const new({required this.picture});
+
+  final Uint8List picture;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(6),
+          child: Container(
+            key: const Key('annotation-picture'),
+            width: 120,
+            height: 72,
+            decoration: BoxDecoration(
+              border: Border.all(color: theme.colorScheme.outlineVariant),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Image.memory(
+              picture,
+              fit: BoxFit.contain,
+              // The sheet shows a thumbnail of a picture that may be 1600
+              // pixels across.
+              cacheWidth: 240,
+              errorBuilder: (context, error, stack) =>
+                  const Icon(Icons.broken_image_outlined),
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            AppStrings.annotationPictureHint,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

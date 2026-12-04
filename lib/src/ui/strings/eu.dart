@@ -5692,4 +5692,15 @@ final class BasqueStrings extends Strings {
   String get comicUseDeviceLook => 'Erabili kanpotik irekitako komikien itxura';
   @override
   String get comicLookSubtitle => 'Orriak edo jarioa, norabidea, gaia';
+  @override
+  String comicPageLabel(int page) => '$page. orrialdea';
+  @override
+  String get comicCopyAreaLink => 'Kopiatu eremu honetarako esteka';
+  @override
+  String get annotationPictureHint =>
+      'Irudia oharrean sartzen da, eranskinen biltegian '
+      'gordeta, hona itzultzeko estekarekin.';
+  @override
+  String get annotationPictureFailed =>
+      'Ezin izan da irudirik sortu ohar honetarako.';
 }

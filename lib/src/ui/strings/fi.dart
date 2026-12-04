@@ -5660,4 +5660,15 @@ final class FinnishStrings extends Strings {
       'Käytä ulkopuolelta avattujen sarjakuvien ulkoasua';
   @override
   String get comicLookSubtitle => 'Sivut tai virta, suunta, teema';
+  @override
+  String comicPageLabel(int page) => 'Sivu $page';
+  @override
+  String get comicCopyAreaLink => 'Kopioi linkki tähän alueeseen';
+  @override
+  String get annotationPictureHint =>
+      'Kuva tulee muistiinpanoon, tallennettuna liitteiden '
+      'kansioon, ja linkki palaa takaisin tänne.';
+  @override
+  String get annotationPictureFailed =>
+      'Tälle merkinnälle ei voitu luoda kuvaa.';
 }

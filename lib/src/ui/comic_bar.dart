@@ -34,6 +34,7 @@ final class ComicBar extends StatelessWidget {
     required this.linkType,
     this.onEditLook,
     this.onPages,
+    this.onAnnotate,
     this.here,
     this.fullScreen = false,
     this.onFullScreen,
@@ -63,6 +64,12 @@ final class ComicBar extends StatelessWidget {
   /// Opens the grid of the comic's pages, from the button's place; null
   /// while the comic is opened.
   final ValueChanged<Rect?>? onPages;
+
+  /// Annotates the page being read (#1420); with a pair on screen it asks
+  /// which, from a menu at the button's place, handed over. Null leaves the
+  /// button on the row, disabled: a comic outside a library has no note to
+  /// annotate in.
+  final ValueChanged<Rect?>? onAnnotate;
 
   /// The place being read, for the link to it.
   final PlaceToLink? Function()? here;
@@ -144,6 +151,18 @@ final class ComicBar extends StatelessWidget {
                 },
               ),
             ),
+            Builder(
+              builder: (context) => IconButton(
+                key: const Key('comic-annotate-button'),
+                tooltip: AppStrings.annotateAction,
+                icon: const Icon(Icons.edit_note),
+                visualDensity: VisualDensity.compact,
+                onPressed: switch (onAnnotate) {
+                  final annotate? => () => annotate(menuAnchorOf(context)),
+                  null => null,
+                },
+              ),
+            ),
             PlaceLinkButton(here: here, linkType: linkType),
             _fullScreen(density: VisualDensity.compact),
             if (supportsOpenInDefaultApp)
@@ -194,10 +213,15 @@ final class ComicBar extends StatelessWidget {
       context,
       path: path,
       listed: {
-        if (narrow) ...[ComicAction.look, ComicAction.copyLink],
+        if (narrow) ...[
+          ComicAction.annotate,
+          ComicAction.look,
+          ComicAction.copyLink,
+        ],
         if (supportsOpenInDefaultApp) ComicAction.openOutside,
       },
       enabled: {
+        if (onAnnotate != null) ComicAction.annotate,
         if (onEditLook != null) ComicAction.look,
         if (here != null) ComicAction.copyLink,
         ComicAction.openOutside,
@@ -206,6 +230,8 @@ final class ComicBar extends StatelessWidget {
     );
     if (action == null || !context.mounted) return;
     switch (action) {
+      case ComicAction.annotate:
+        onAnnotate?.call(anchor);
       case ComicAction.look:
         onEditLook?.call(anchor);
       case ComicAction.copyLink:

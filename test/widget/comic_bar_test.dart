@@ -38,6 +38,7 @@ void main() {
     bool full = true,
     ValueChanged<Rect?>? onEditLook,
     ValueChanged<Rect?>? onPages,
+    ValueChanged<Rect?>? onAnnotate,
     PlaceToLink? Function()? here,
     ValueNotifier<ComicHere>? at,
     int pageCount = 48,
@@ -61,6 +62,7 @@ void main() {
               linkType: LinkType.wikilink,
               onEditLook: full ? (anchor) => onEditLook?.call(anchor) : null,
               onPages: full ? (anchor) => onPages?.call(anchor) : null,
+              onAnnotate: onAnnotate,
               here: full ? here ?? () => null : null,
               onFullScreen: onFullScreen,
               progress: ({required shape}) => ComicProgressLine(
@@ -127,6 +129,34 @@ void main() {
       expect(looked, isNot(Rect.zero));
     });
 
+    testWidgets('annotates from the sheet from more (#1420), greyed when the '
+        'comic cannot be annotated', (tester) async {
+      Rect? annotated = Rect.zero;
+      await pumpBar(
+        tester,
+        width: 400,
+        onAnnotate: (anchor) => annotated = anchor,
+      );
+      expect(find.byKey(const Key('comic-annotate-button')), findsNothing);
+      await tester.tap(find.byKey(moreKey));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('comic-annotate')), findsOneWidget);
+      expect(find.text(AppStrings.annotateAction), findsOneWidget);
+      await tester.tap(find.byKey(const Key('comic-annotate')));
+      await tester.pumpAndSettle();
+      expect(annotated, isNot(Rect.zero));
+
+      await pumpBar(tester, width: 400);
+      await tester.tap(find.byKey(moreKey));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<ListTile>(find.byKey(const Key('comic-annotate')))
+            .enabled,
+        isFalse,
+      );
+    });
+
     testWidgets('keeps every button in its place, disabled, until the comic '
         'is open', (tester) async {
       await pumpBar(tester, width: 400, full: false);
@@ -177,6 +207,44 @@ void main() {
       await tester.tap(find.byKey(pagesKey));
       await tester.tap(find.byKey(fullKey));
       expect([looked, paged, full], [1, 1, 1]);
+    });
+
+    testWidgets('has the annotate button between the look and the link '
+        '(#1420)', (tester) async {
+      var annotated = 0;
+      await pumpBar(tester, width: 900, onAnnotate: (_) => annotated++);
+      const key = Key('comic-annotate-button');
+      expect(
+        tester.getCenter(find.byKey(lookKey)).dx,
+        lessThan(tester.getCenter(find.byKey(key)).dx),
+      );
+      expect(
+        tester.getCenter(find.byKey(key)).dx,
+        lessThan(
+          tester.getCenter(find.byKey(const Key('place-link-button'))).dx,
+        ),
+      );
+      expect(
+        tester
+            .widget<Icon>(
+              find.descendant(of: find.byKey(key), matching: find.byType(Icon)),
+            )
+            .icon,
+        Icons.edit_note,
+      );
+      await tester.tap(find.byKey(key));
+      expect(annotated, 1);
+    });
+
+    testWidgets('keeps the annotate button, disabled, where the comic cannot '
+        'be annotated', (tester) async {
+      await pumpBar(tester, width: 900);
+      expect(
+        tester
+            .widget<IconButton>(find.byKey(const Key('comic-annotate-button')))
+            .onPressed,
+        isNull,
+      );
     });
 
     testWidgets('keeps the look button, disabled, with no sheet to open', (

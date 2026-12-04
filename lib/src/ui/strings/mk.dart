@@ -5664,4 +5664,15 @@ final class MacedonianStrings extends Strings {
       'Користи го изгледот на стриповите отворени однадвор';
   @override
   String get comicLookSubtitle => 'Страници или тек, насока, тема';
+  @override
+  String comicPageLabel(int page) => 'Страница $page';
+  @override
+  String get comicCopyAreaLink => 'Копирај врска до оваа област';
+  @override
+  String get annotationPictureHint =>
+      'Сликата оди во белешката, зачувана во папката со '
+      'прилози, со врска назад кон ова место.';
+  @override
+  String get annotationPictureFailed =>
+      'Не можеше да се создаде слика за оваа анотација.';
 }

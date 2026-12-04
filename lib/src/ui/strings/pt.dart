@@ -5660,4 +5660,15 @@ final class PortugueseStrings extends Strings {
       'Usar o aspeto das bandas desenhadas abertas do exterior';
   @override
   String get comicLookSubtitle => 'Páginas ou fluxo, direção, tema';
+  @override
+  String comicPageLabel(int page) => 'Página $page';
+  @override
+  String get comicCopyAreaLink => 'Copiar link para esta área';
+  @override
+  String get annotationPictureHint =>
+      'A imagem vai para a nota, guardada na pasta de '
+      'anexos, com o link de volta aqui.';
+  @override
+  String get annotationPictureFailed =>
+      'Não foi possível criar uma imagem para esta anotação.';
 }

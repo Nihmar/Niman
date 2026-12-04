@@ -15,6 +15,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/attachment_unreadable.dart';
+import 'package:niman/src/ui/comic_annotating.dart';
 import 'package:niman/src/ui/comic_bar.dart';
 import 'package:niman/src/ui/comic_body.dart';
 import 'package:niman/src/ui/comic_choice_home.dart';
@@ -48,6 +49,9 @@ final class ComicPaneState extends State<ComicPane> {
   int _opens = 0;
 
   late ReadingTracker _tracker;
+
+  /// What annotates the comic: the area drawn, the marks.
+  late final ComicAnnotating _annotating = ComicAnnotating(this);
   ComicChoice _choice = const ComicChoice();
 
   /// The page at the top of the view, counted from 0, and how far down it
@@ -151,6 +155,7 @@ final class ComicPaneState extends State<ComicPane> {
     _tracker.flush();
     _dropSession();
     _here.dispose();
+    _annotating.dispose();
     super.dispose();
   }
 
@@ -162,6 +167,7 @@ final class ComicPaneState extends State<ComicPane> {
 
   Future<void> _open() async {
     final open = ++_opens;
+    _annotating.follow();
     final tracker = _tracker = widget.readingTracker();
     ComicSession? session;
     try {
@@ -183,6 +189,7 @@ final class ComicPaneState extends State<ComicPane> {
         _here.value = (first: _page, last: _page);
       });
       _anchorTaken = widget.anchor;
+      _annotating.areas.flash(place);
       tracker.placed(place);
     } on Object catch (error) {
       _log.warning('could not read ${widget.path}: $error');
@@ -203,8 +210,9 @@ final class ComicPaneState extends State<ComicPane> {
   /// is done when [afterBuild], as a widget that is updated asks.
   void _go(ComicSession session, PdfLocation place, {bool afterBuild = false}) {
     _page = place.page.clamp(1, session.pageCount) - 1;
-    _fraction = place.fraction;
+    _fraction = comicFractionOf(place);
     _here.value = (first: _page, last: _page);
+    _annotating.areas.flash(place);
     void show() => _readerKey.currentState?.jumpTo(_page, fraction: _fraction);
     if (afterBuild) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -357,6 +365,7 @@ final class ComicPaneState extends State<ComicPane> {
                 onTap: _tap,
                 focusNode: _focus,
                 readerKey: _readerKey,
+                annotating: _annotating,
               ),
         row: ComicBar(
           path: widget.path,
@@ -364,6 +373,11 @@ final class ComicPaneState extends State<ComicPane> {
           linkType: widget.linkType,
           onEditLook: widget.onEditLook == null ? null : _editLook,
           onPages: session == null ? null : (_) => unawaited(_showPages()),
+          onAnnotate: session == null || !_annotating.enabled
+              ? null
+              : (anchor) => unawaited(
+                  _annotating.annotatePage(session, _here.value, anchor),
+                ),
           here: session == null || widget.positions == null
               ? null
               : () => comicPlaceLink(widget.path, widget.positions, _page + 1),

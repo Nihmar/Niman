@@ -116,6 +116,15 @@ final class ComicSession {
   /// not measured yet. A new list each time a batch arrives.
   ValueListenable<List<PictureSize?>> get sizes => _sizes;
 
+  /// Notes the size of page [index], as its picture reports it when it is
+  /// decoded, where the worker has not measured it yet: a page on screen is
+  /// laid out, and drawn on, without waiting for the pass to reach it.
+  void learnSize(int index, PictureSize size) {
+    final known = _sizes.value;
+    if (index < 0 || index >= known.length || known[index] != null) return;
+    _sizes.value = List<PictureSize?>.of(known)..[index] = size;
+  }
+
   /// Completes when the worker has measured every page (and cached every
   /// page of a costly archive), at once for a comic opened from the cache;
   /// also when the session ends.

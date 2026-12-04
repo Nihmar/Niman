@@ -151,4 +151,28 @@ void main() {
       expect(link.highlight, isNull);
     });
   });
+
+  test('a comic annotation with its picture: the link and area, at its '
+      'heading (#1420)', () {
+    const comic =
+        '## Page 12\n'
+        '\n'
+        '![[Saga - p12 - 4f3a.jpg]]\n'
+        '\n'
+        '[[Comics/Saga.cbz#page=12&area=52,27,96,50|Page 12]]\n'
+        '\n'
+        'Look.\n';
+    final links = annotationLinksIn(comic);
+    expect(links, hasLength(1));
+    expect(links.single.target, 'Comics/Saga.cbz');
+    expect(links.single.title, 'Page 12');
+    expect(links.single.offset, 0);
+    expect(
+      links.single.place,
+      const PdfLocation(
+        page: 12,
+        area: (left: 52.0, top: 27.0, right: 96.0, bottom: 50.0),
+      ),
+    );
+  });
 }

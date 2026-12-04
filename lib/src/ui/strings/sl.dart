@@ -5674,4 +5674,14 @@ final class SlovenianStrings extends Strings {
   String get comicUseDeviceLook => 'Uporabi videz od zunaj odprtih stripov';
   @override
   String get comicLookSubtitle => 'Strani ali tok, smer, tema';
+  @override
+  String comicPageLabel(int page) => 'Stran $page';
+  @override
+  String get comicCopyAreaLink => 'Kopiraj povezavo do tega območja';
+  @override
+  String get annotationPictureHint =>
+      'Slika gre v zapisek, shranjena v mapo prilog, s povezavo nazaj sem.';
+  @override
+  String get annotationPictureFailed =>
+      'Za to opombo ni bilo mogoče ustvariti slike.';
 }

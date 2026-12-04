@@ -5793,4 +5793,15 @@ final class GreekStrings extends Strings {
       'Χρήση της εμφάνισης των κόμικς που ανοίγονται εξωτερικά';
   @override
   String get comicLookSubtitle => 'Σελίδες ή ροή, κατεύθυνση, θέμα';
+  @override
+  String comicPageLabel(int page) => 'Σελίδα $page';
+  @override
+  String get comicCopyAreaLink => 'Αντιγραφή συνδέσμου σε αυτήν την περιοχή';
+  @override
+  String get annotationPictureHint =>
+      'Η εικόνα μπαίνει στη σημείωση, αποθηκευμένη στον φάκελο '
+      'συνημμένων, με τον σύνδεσμο επιστροφής εδώ.';
+  @override
+  String get annotationPictureFailed =>
+      'Δεν ήταν δυνατή η δημιουργία εικόνας για αυτό το σχόλιο.';
 }

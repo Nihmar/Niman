@@ -5669,4 +5669,15 @@ final class AlbanianStrings extends Strings {
       'Përdor pamjen e komiksave të hapur nga jashtë';
   @override
   String get comicLookSubtitle => 'Faqe ose rrjedhë, drejtimi, tema';
+  @override
+  String comicPageLabel(int page) => 'Faqja $page';
+  @override
+  String get comicCopyAreaLink => 'Kopjo lidhjen për këtë zonë';
+  @override
+  String get annotationPictureHint =>
+      'Imazhi shkon në shënim, i ruajtur në tresën e '
+      'bashkëngjitjeve, me lidhjen që kthen këtu.';
+  @override
+  String get annotationPictureFailed =>
+      'Për këtë shënim nuk u krijua dot imazh.';
 }

@@ -5681,4 +5681,15 @@ final class UkrainianStrings extends Strings {
       'Використовувати вигляд коміксів, відкритих ззовні';
   @override
   String get comicLookSubtitle => 'Сторінки або стрічка, напрямок, тема';
+  @override
+  String comicPageLabel(int page) => 'Сторінка $page';
+  @override
+  String get comicCopyAreaLink => 'Копіювати посилання на цю ділянку';
+  @override
+  String get annotationPictureHint =>
+      'Зображення потрапляє в нотатку, збережене в папці '
+      'вкладень, з посиланням назад сюди.';
+  @override
+  String get annotationPictureFailed =>
+      'Для цієї анотації не вдалося створити зображення.';
 }

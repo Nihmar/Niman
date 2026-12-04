@@ -5653,4 +5653,15 @@ final class SwedishStrings extends Strings {
       'Använd utseendet för serier som öppnats utifrån';
   @override
   String get comicLookSubtitle => 'Sidor eller flöde, riktning, tema';
+  @override
+  String comicPageLabel(int page) => 'Sida $page';
+  @override
+  String get comicCopyAreaLink => 'Kopiera länk till det här området';
+  @override
+  String get annotationPictureHint =>
+      'Bilden hamnar i anteckningen, sparad i '
+      'bilagemappen, med länken tillbaka hit.';
+  @override
+  String get annotationPictureFailed =>
+      'Ingen bild kunde skapas för den här anteckningen.';
 }

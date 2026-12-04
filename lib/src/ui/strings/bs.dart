@@ -5651,4 +5651,14 @@ final class BosnianStrings extends Strings {
   String get comicUseDeviceLook => 'Koristi izgled stripova otvorenih izvana';
   @override
   String get comicLookSubtitle => 'Stranice ili tok, smjer, tema';
+  @override
+  String comicPageLabel(int page) => 'Stranica $page';
+  @override
+  String get comicCopyAreaLink => 'Kopiraj vezu na ovo područje';
+  @override
+  String get annotationPictureHint =>
+      'Slika ide u bilješku, spremljena u mapu priloga, s vezom nazad ovamo.';
+  @override
+  String get annotationPictureFailed =>
+      'Za ovu anotaciju nije bilo moguće napraviti sliku.';
 }

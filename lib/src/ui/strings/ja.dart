@@ -5198,4 +5198,13 @@ final class JapaneseStrings extends Strings {
   String get comicUseDeviceLook => '外部から開いたコミックの表示を使う';
   @override
   String get comicLookSubtitle => 'ページまたは連続、方向、テーマ';
+  @override
+  String comicPageLabel(int page) => '$pageページ';
+  @override
+  String get comicCopyAreaLink => 'この範囲へのリンクをコピー';
+  @override
+  String get annotationPictureHint =>
+      '画像は添付ファイルフォルダに保存され、ここへ戻るリンクとともにノートに入ります。';
+  @override
+  String get annotationPictureFailed => 'この注釈の画像を作成できませんでした。';
 }

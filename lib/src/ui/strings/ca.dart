@@ -5707,4 +5707,15 @@ final class CatalanStrings extends Strings {
       "Usa l'aspecte dels còmics oberts des de fora";
   @override
   String get comicLookSubtitle => 'Pàgines o flux, direcció, tema';
+  @override
+  String comicPageLabel(int page) => 'Pàgina $page';
+  @override
+  String get comicCopyAreaLink => "Copia l'enllaç a aquesta àrea";
+  @override
+  String get annotationPictureHint =>
+      'La imatge va a la nota, desada a la carpeta '
+      "d'adjunts, amb l'enllaç de tornada aquí.";
+  @override
+  String get annotationPictureFailed =>
+      "No s'ha pogut crear cap imatge per a aquesta anotació.";
 }

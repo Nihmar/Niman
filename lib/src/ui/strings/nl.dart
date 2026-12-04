@@ -5690,4 +5690,15 @@ final class DutchStrings extends Strings {
       'Gebruik het uiterlijk van de van buitenaf geopende strips';
   @override
   String get comicLookSubtitle => "Pagina's of stroom, richting, thema";
+  @override
+  String comicPageLabel(int page) => 'Pagina $page';
+  @override
+  String get comicCopyAreaLink => 'Link naar dit gebied kopiëren';
+  @override
+  String get annotationPictureHint =>
+      'De afbeelding komt in de notitie, opgeslagen in de '
+      'bijlagenmap, met de link terug hierheen.';
+  @override
+  String get annotationPictureFailed =>
+      'Er kon geen afbeelding voor deze aantekening worden gemaakt.';
 }

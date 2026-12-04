@@ -5781,4 +5781,15 @@ final class FrenchStrings extends Strings {
       "Utiliser l'apparence des bandes dessinées ouvertes de l'extérieur";
   @override
   String get comicLookSubtitle => 'Pages ou défilement, sens, thème';
+  @override
+  String comicPageLabel(int page) => 'Page $page';
+  @override
+  String get comicCopyAreaLink => 'Copier le lien vers cette zone';
+  @override
+  String get annotationPictureHint =>
+      "L'image va dans la note, enregistrée dans le dossier des "
+      'pièces jointes, avec le lien de retour ici.';
+  @override
+  String get annotationPictureFailed =>
+      "Aucune image n'a pu être créée pour cette annotation.";
 }

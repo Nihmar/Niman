@@ -5653,4 +5653,15 @@ final class BulgarianStrings extends Strings {
       'Използвай облика на комиксите, отворени отвън';
   @override
   String get comicLookSubtitle => 'Страници или поток, посока, тема';
+  @override
+  String comicPageLabel(int page) => 'Страница $page';
+  @override
+  String get comicCopyAreaLink => 'Копирай връзка към тази област';
+  @override
+  String get annotationPictureHint =>
+      'Изображението отива в бележката, запазено в папката за '
+      'прикачени файлове, с връзка обратно тук.';
+  @override
+  String get annotationPictureFailed =>
+      'Не можа да се създаде изображение за тази анотация.';
 }

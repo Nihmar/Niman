@@ -11,6 +11,7 @@ import 'package:niman/src/comic/comic_session.dart';
 import 'package:niman/src/comic/comic_spreads.dart';
 import 'package:niman/src/comic/picture_size.dart';
 import 'package:niman/src/editor/note_column.dart';
+import 'package:niman/src/ui/comic_annotating.dart';
 import 'package:niman/src/ui/comic_on_black.dart';
 import 'package:niman/src/ui/comic_reading.dart';
 
@@ -41,6 +42,7 @@ final class ComicBody extends StatelessWidget {
     required this.onTap,
     required this.focusNode,
     required this.readerKey,
+    required this.annotating,
     super.key,
   });
 
@@ -74,6 +76,9 @@ final class ComicBody extends StatelessWidget {
   /// The key of the reading, so the pane can ask it to go to a page.
   final GlobalKey<ComicReadingState> readerKey;
 
+  /// What annotates the comic: the area drawn on its pages, the marks.
+  final ComicAnnotating annotating;
+
   @override
   Widget build(BuildContext context) => ValueListenableBuilder(
     valueListenable: session.sizes,
@@ -100,6 +105,7 @@ final class ComicBody extends StatelessWidget {
             onPlace: onPlace,
             onTap: onTap,
             focusNode: focusNode,
+            annotating: annotating,
           ),
         ),
       );

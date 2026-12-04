@@ -111,6 +111,10 @@ final class ComicPageImage extends ImageProvider<ComicPageKey> {
     return await decode(
       buffer,
       getTargetSize: (intrinsicWidth, intrinsicHeight) {
+        session.learnSize(index, (
+          width: intrinsicWidth,
+          height: intrinsicHeight,
+        ));
         final size = pageDecodeSize(
           intrinsicWidth,
           intrinsicHeight,

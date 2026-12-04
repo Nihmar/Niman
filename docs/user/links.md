@@ -324,6 +324,13 @@ Wikilinks and Markdown links alike:
   no common one for books, and Obsidian opens the book, ignoring it.
 - `[[Orion 01.cbz#page=12]]` — page 12 of a
   [comic](organization.md#comics), counted as the comic's pages are read.
+- `[[Orion 01.cbz#page=12&area=52,27,96,50]]` — an **area** of that page:
+  its left, top, right and bottom edges, in percent of the page's width and
+  height. Following the link opens the page and outlines the area for a few
+  seconds (in a comic read as a stream, it scrolls the area into view). Draw
+  an area on a comic and pick *Copy link to this area* to get one; the link
+  an annotation of an area carries has it too, for the comic to mark where
+  it was annotated.
 - `&chars=3-40` after a PDF's or a book's names a passage: its characters in the PDF
   page's text, or in the text of the book's paragraph on that line. An
   annotation's link carries it, for the file to mark just the passage;

@@ -53,6 +53,25 @@ Matrix4 comicZoomedAt(Matrix4 current, Offset focal, double scale, Size size) {
   return comicZoomMatrix(target, focal - point * target, size);
 }
 
+/// How far the zoomable view around a context is zoomed, for what is drawn on
+/// a page and has to keep its size on screen: 1 where no view zooms.
+final class ComicZoomLevel extends InheritedNotifier<ValueNotifier<double>> {
+  /// Gives [child] the zoom [level] holds.
+  const new({
+    required ValueNotifier<double> level,
+    required super.child,
+    super.key,
+  }) : super(notifier: level);
+
+  /// The zoom of the view [context] is in, and what rebuilds it as it moves.
+  static double of(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<ComicZoomLevel>()
+          ?.notifier
+          ?.value ??
+      1;
+}
+
 /// Builds what is zoomed, given how many times deeper than the room it asks
 /// to be decoded (`zoomDecodeScale`).
 typedef ComicZoomBuilder = Widget Function(BuildContext context, int scale);
@@ -97,6 +116,7 @@ final class ComicZoom extends StatefulWidget {
 /// The state of a zoomable view, so a test can ask how far it is zoomed.
 final class ComicZoomState extends State<ComicZoom> {
   final TransformationController _transform = TransformationController();
+  final ValueNotifier<double> _level = ValueNotifier(1);
   Size _size = Size.zero;
   bool _zoomed = false;
   int _decode = 1;
@@ -130,6 +150,7 @@ final class ComicZoomState extends State<ComicZoom> {
     _transform
       ..removeListener(_onTransformed)
       ..dispose();
+    _level.dispose();
     super.dispose();
   }
 
@@ -138,6 +159,7 @@ final class ComicZoomState extends State<ComicZoom> {
 
   void _onTransformed() {
     final scale = this.scale;
+    _level.value = scale;
     final zoomed = scale > _zoomedAbove;
     final decode = zoomDecodeScale(scale);
     final changed = zoomed != _zoomed;
@@ -253,7 +275,10 @@ final class ComicZoomState extends State<ComicZoom> {
           child: Listener(
             behavior: HitTestBehavior.opaque,
             onPointerSignal: _signal,
-            child: widget.builder(context, _decode),
+            child: ComicZoomLevel(
+              level: _level,
+              child: widget.builder(context, _decode),
+            ),
           ),
         ),
       );

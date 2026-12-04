@@ -20,6 +20,7 @@ import 'package:flutter/widgets.dart';
 import 'package:niman/src/comic/comic_session.dart';
 import 'package:niman/src/comic/picture_size.dart';
 import 'package:niman/src/editor/note_column.dart';
+import 'package:niman/src/ui/comic_areas.dart';
 import 'package:niman/src/ui/comic_picture.dart';
 import 'package:niman/src/ui/comic_stream_geometry.dart';
 
@@ -38,6 +39,8 @@ final class ComicStreamView extends StatefulWidget {
     required this.initial,
     required this.onPlace,
     required this.onTap,
+    required this.areas,
+    required this.layer,
     super.key,
   });
 
@@ -56,6 +59,12 @@ final class ComicStreamView extends StatefulWidget {
 
   /// The view was tapped.
   final VoidCallback onTap;
+
+  /// The area drawn on a page (#1420), which a tap elsewhere puts away.
+  final ComicAreas areas;
+
+  /// What is drawn over each page: its marks and the area.
+  final ComicLayerBuilder layer;
 
   @override
   State<ComicStreamView> createState() => ComicStreamViewState();
@@ -230,7 +239,10 @@ final class ComicStreamViewState extends State<ComicStreamView> {
       onPointerUp: (_) => _pointer(down: false),
       onPointerCancel: (_) => _pointer(down: false),
       child: GestureDetector(
-        onTap: widget.onTap,
+        onTap: () {
+          // A tap away from the area drawn only drops it.
+          if (!widget.areas.clear()) widget.onTap();
+        },
         onScaleStart: (_) => _zoomAtStart = _zoom,
         onScaleUpdate: (details) {
           if (details.pointerCount >= 2) {
@@ -268,6 +280,7 @@ final class ComicStreamViewState extends State<ComicStreamView> {
                       // Bounded by the width alone: the strip's own height
                       // is what is being found out.
                       box: Size(width, double.infinity),
+                      layer: widget.layer,
                     ),
                   ),
                 ),

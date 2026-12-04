@@ -24,9 +24,21 @@
 /// > The passage, as the file has it.
 /// > — [[Books/Dune.pdf#page=34&chars=120-180&highlight=green|Dune, p. 34]]
 /// ```
+///
+/// An annotation of a comic (#1420) may carry a picture, the page or the area
+/// of it that was annotated, which the note embeds above the link back:
+///
+/// ```markdown
+/// ## Page 12
+///
+/// ![[Saga - p12 - 4f3a.jpg]]
+///
+/// [[Comics/Saga.cbz#page=12&area=52,27,96,50|Page 12]]
+/// ```
 library;
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/annotations/annotation_picture.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/links/place_link.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
@@ -44,6 +56,7 @@ final class Annotation {
     this.quote = '',
     this.comment = '',
     this.highlight,
+    this.picture,
   });
 
   /// The annotated file, library-relative.
@@ -64,6 +77,10 @@ final class Annotation {
   /// The colour of a highlight; null for an annotation.
   final HighlightColour? highlight;
 
+  /// The picture of a comic's page or area; null for none. The note embeds
+  /// it once it is stored (`AnnotationPicture.path`).
+  final AnnotationPicture? picture;
+
   /// The annotation of this place, saying [comment]: a highlight
   /// annotated is a highlight no more.
   Annotation withComment(String comment) => Annotation(
@@ -72,6 +89,18 @@ final class Annotation {
     label: label,
     quote: quote,
     comment: comment,
+    picture: picture,
+  );
+
+  /// This annotation with [picture], stored; or with none, when it could not
+  /// be.
+  Annotation withPicture(AnnotationPicture? picture) => Annotation(
+    path: path,
+    place: place,
+    label: label,
+    quote: quote,
+    comment: comment,
+    picture: picture,
   );
 
   /// This place highlighted in [colour].
@@ -102,6 +131,8 @@ final class Annotation {
           : '> ${escapeMarkdownText(passage)}\n> — $link\n';
     }
     final out = StringBuffer('## ${_oneLine(label)}\n\n');
+    final embed = picture?.embed(linkType);
+    if (embed != null) out.write('$embed\n\n');
     if (passage.isEmpty) {
       out.write('$link\n');
     } else {

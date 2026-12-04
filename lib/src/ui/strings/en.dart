@@ -5557,4 +5557,15 @@ final class EnglishStrings extends Strings {
       'Use the look of the comics opened from outside';
   @override
   String get comicLookSubtitle => 'Pages or stream, direction, theme';
+  @override
+  String comicPageLabel(int page) => 'Page $page';
+  @override
+  String get comicCopyAreaLink => 'Copy link to this area';
+  @override
+  String get annotationPictureHint =>
+      'The picture goes into the note, saved in the '
+      'attachments folder, with the link back here.';
+  @override
+  String get annotationPictureFailed =>
+      'No picture could be made for this annotation.';
 }

@@ -5561,4 +5561,15 @@ final class EstonianStrings extends Strings {
       'Kasuta väljastpoolt avatud koomiksite välimust';
   @override
   String get comicLookSubtitle => 'Leheküljed või voog, suund, teema';
+  @override
+  String comicPageLabel(int page) => 'Lehekülg $page';
+  @override
+  String get comicCopyAreaLink => 'Kopeeri link sellele alale';
+  @override
+  String get annotationPictureHint =>
+      'Pilt läheb märkmesse, salvestatuna manuste '
+      'kausta, koos lingiga siia tagasi.';
+  @override
+  String get annotationPictureFailed =>
+      'Selle märkuse jaoks ei õnnestunud pilti luua.';
 }

@@ -5562,4 +5562,15 @@ final class HindiStrings extends Strings {
       'बाहर से खोले गए कॉमिक्स का रूप इस्तेमाल करें';
   @override
   String get comicLookSubtitle => 'पृष्ठ या स्ट्रीम, दिशा, थीम';
+  @override
+  String comicPageLabel(int page) => 'पृष्ठ $page';
+  @override
+  String get comicCopyAreaLink => 'इस क्षेत्र का लिंक कॉपी करें';
+  @override
+  String get annotationPictureHint =>
+      'चित्र नोट में जाता है, अनुलग्नक फ़ोल्डर में सहेजा '
+      'जाता है, और यहाँ लौटने वाले लिंक के साथ।';
+  @override
+  String get annotationPictureFailed =>
+      'इस एनोटेशन के लिए चित्र नहीं बनाया जा सका।';
 }

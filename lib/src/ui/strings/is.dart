@@ -5621,4 +5621,15 @@ final class IcelandicStrings extends Strings {
       'Nota útlit teiknimyndasagna sem opnaðar eru utan frá';
   @override
   String get comicLookSubtitle => 'Síður eða flæði, stefna, þema';
+  @override
+  String comicPageLabel(int page) => 'Blaðsíða $page';
+  @override
+  String get comicCopyAreaLink => 'Afrita tengil á þetta svæði';
+  @override
+  String get annotationPictureHint =>
+      'Myndin fer í minnismiðann, vistuð í möppu fyrir '
+      'viðhengi, með tengli aftur hingað.';
+  @override
+  String get annotationPictureFailed =>
+      'Ekki tókst að búa til mynd fyrir þessa athugasemd.';
 }

@@ -8,6 +8,17 @@ import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
+/// How far down its page a stream is set to show [place] (#1420): where the
+/// place says, or, for a place that names an area, a little above the area.
+double comicFractionOf(PdfLocation place) {
+  final area = place.area;
+  if (area == null || place.fraction > 0) return place.fraction;
+  return ((area.top - _areaMargin) / 100).clamp(0, 1).toDouble();
+}
+
+/// What a stream shows above an area it is brought to, in percent of a page.
+const double _areaMargin = 3;
+
 /// Where a comic of [pageCount] pages opens: the [linked] page, else where it
 /// was [saved], else its first, held to the comic's pages.
 PdfLocation comicStartOf(
@@ -19,7 +30,8 @@ PdfLocation comicStartOf(
   if (place == null) return const PdfLocation(page: 1);
   return PdfLocation(
     page: place.page.clamp(1, pageCount),
-    fraction: place.fraction.clamp(0, 1).toDouble(),
+    fraction: comicFractionOf(place).clamp(0, 1).toDouble(),
+    area: place.area,
   );
 }
 

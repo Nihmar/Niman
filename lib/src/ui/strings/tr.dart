@@ -5586,4 +5586,15 @@ final class TurkishStrings extends Strings {
       'Dışarıdan açılan çizgi romanların görünümünü kullan';
   @override
   String get comicLookSubtitle => 'Sayfalar veya akış, yön, tema';
+  @override
+  String comicPageLabel(int page) => 'Sayfa $page';
+  @override
+  String get comicCopyAreaLink => 'Bu alanın bağlantısını kopyala';
+  @override
+  String get annotationPictureHint =>
+      'Resim nota girer, ekler klasörüne kaydedilir ve '
+      'buraya dönen bağlantıyla birlikte gelir.';
+  @override
+  String get annotationPictureFailed =>
+      'Bu açıklama için resim oluşturulamadı.';
 }

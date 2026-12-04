@@ -29,15 +29,18 @@ String placeLink({
       : '${place.toFragment()}&highlight=${highlight.id}';
   if (linkType == LinkType.markdown) {
     final text = label.replaceAll('[', '(').replaceAll(']', ')');
-    final href = path.replaceAllMapped(
-      _unsafeInHref,
-      (m) => '%${m[0]!.codeUnitAt(0).toRadixString(16).toUpperCase()}',
-    );
-    return '[$text]($href#$fragment)';
+    return '[$text](${markdownHref(path)}#$fragment)';
   }
   final alias = label.replaceAll('|', '-').replaceAll(']', ')');
   return '[[$path#$fragment|$alias]]';
 }
+
+/// The library-relative [path] as a Markdown href: what would end it or read
+/// as an escape percent-encoded, as Obsidian writes one.
+String markdownHref(String path) => path.replaceAllMapped(
+  _unsafeInHref,
+  (m) => '%${m[0]!.codeUnitAt(0).toRadixString(16).toUpperCase()}',
+);
 
 /// What a Markdown href cannot hold as written: a space or a bracket ends
 /// it, a `#` begins its fragment, a `%` would read as an escape.

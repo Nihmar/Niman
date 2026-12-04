@@ -5607,4 +5607,15 @@ final class NorwegianStrings extends Strings {
       'Bruk utseendet for tegneserier åpnet utenfra';
   @override
   String get comicLookSubtitle => 'Sider eller strøm, retning, tema';
+  @override
+  String comicPageLabel(int page) => 'Side $page';
+  @override
+  String get comicCopyAreaLink => 'Kopier lenke til dette området';
+  @override
+  String get annotationPictureHint =>
+      'Bildet legges i notatet, lagret i '
+      'vedleggsmappen, med lenken tilbake hit.';
+  @override
+  String get annotationPictureFailed =>
+      'Det kunne ikke lages noe bilde til denne merknaden.';
 }

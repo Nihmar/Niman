@@ -5654,4 +5654,15 @@ final class SlovakStrings extends Strings {
   String get comicUseDeviceLook => 'Použiť vzhľad komiksov otvorených zvonka';
   @override
   String get comicLookSubtitle => 'Strany alebo tok, smer, motív';
+  @override
+  String comicPageLabel(int page) => 'Strana $page';
+  @override
+  String get comicCopyAreaLink => 'Kopírovať odkaz na túto oblasť';
+  @override
+  String get annotationPictureHint =>
+      'Obrázok sa vloží do poznámky, uložený v '
+      'priečinku príloh, s odkazom späť sem.';
+  @override
+  String get annotationPictureFailed =>
+      'Pre túto anotáciu sa nepodarilo vytvoriť obrázok.';
 }

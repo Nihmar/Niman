@@ -10,6 +10,9 @@ import 'package:path/path.dart' as p;
 
 /// One verb of the comic sheet, in the order the sheet lists them.
 enum ComicAction {
+  /// Annotates the page in view (#1420).
+  annotate(Icons.edit_note, 0),
+
   /// Opens the sheet that sets how the comics look and read.
   look(Icons.tune, 0),
 
@@ -29,6 +32,7 @@ enum ComicAction {
 
   /// The verb's name.
   String get label => switch (this) {
+    ComicAction.annotate => AppStrings.annotateAction,
     ComicAction.look => AppStrings.comicLookTitle,
     ComicAction.copyLink => AppStrings.copyPlaceLink,
     ComicAction.openOutside => AppStrings.openInDefaultApp,

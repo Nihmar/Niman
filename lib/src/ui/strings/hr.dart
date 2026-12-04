@@ -5650,4 +5650,15 @@ final class CroatianStrings extends Strings {
   String get comicUseDeviceLook => 'Koristi izgled stripova otvorenih izvana';
   @override
   String get comicLookSubtitle => 'Stranice ili tok, smjer, tema';
+  @override
+  String comicPageLabel(int page) => 'Stranica $page';
+  @override
+  String get comicCopyAreaLink => 'Kopiraj poveznicu na ovo područje';
+  @override
+  String get annotationPictureHint =>
+      'Slika ide u bilješku, spremljena u direktorij '
+      'privitaka, s poveznicom natrag ovamo.';
+  @override
+  String get annotationPictureFailed =>
+      'Za ovu anotaciju nije bilo moguće izraditi sliku.';
 }

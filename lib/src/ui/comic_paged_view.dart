@@ -16,6 +16,7 @@ import 'package:flutter/widgets.dart';
 import 'package:niman/src/comic/comic_session.dart';
 import 'package:niman/src/comic/comic_spreads.dart';
 import 'package:niman/src/comic/comic_view.dart';
+import 'package:niman/src/ui/comic_areas.dart';
 import 'package:niman/src/ui/comic_picture.dart';
 import 'package:niman/src/ui/comic_zoom.dart';
 
@@ -34,6 +35,8 @@ final class ComicPagedView extends StatefulWidget {
     required this.rightToLeft,
     required this.onView,
     required this.onCenterTap,
+    required this.areas,
+    required this.layer,
     super.key,
   });
 
@@ -58,6 +61,13 @@ final class ComicPagedView extends StatefulWidget {
 
   /// The middle third of the view was tapped.
   final VoidCallback onCenterTap;
+
+  /// The area drawn on a page, which a tap elsewhere puts away and a new
+  /// view leaves behind (#1420).
+  final ComicAreas areas;
+
+  /// What is drawn over each page: its marks and the area.
+  final ComicLayerBuilder layer;
 
   @override
   State<ComicPagedView> createState() => ComicPagedViewState();
@@ -156,6 +166,7 @@ final class ComicPagedViewState extends State<ComicPagedView> {
       _index = index;
       _zoomed = false;
     });
+    widget.areas.clear();
     widget.onView(widget.views[index]);
     _prefetch();
   }
@@ -168,6 +179,8 @@ final class ComicPagedViewState extends State<ComicPagedView> {
   }
 
   void _onTap(Offset position, Size size) {
+    // A tap away from the area drawn only drops it.
+    if (widget.areas.clear()) return;
     final at = widget.horizontal
         ? position.dx / size.width
         : position.dy / size.height;
@@ -228,9 +241,17 @@ final class ComicPagedViewState extends State<ComicPagedView> {
           onPointerCancel: (_) => _pointer(down: false),
           child: ScrollConfiguration(
             behavior: ScrollConfiguration.of(context).copyWith(
-              // A mouse drags the pages as a finger does, and no scrollbar
-              // runs beside them.
-              dragDevices: PointerDeviceKind.values.toSet(),
+              // A finger, a pen or a trackpad drags the pages. A mouse does
+              // not: its drag draws an area (#1420), and it turns them by
+              // the wheel, the keys, a click on a side and the scrubber. No
+              // scrollbar runs beside them.
+              dragDevices: const {
+                PointerDeviceKind.touch,
+                PointerDeviceKind.stylus,
+                PointerDeviceKind.invertedStylus,
+                PointerDeviceKind.trackpad,
+                PointerDeviceKind.unknown,
+              },
               scrollbars: false,
             ),
             child: PageView.builder(
@@ -259,6 +280,7 @@ final class ComicPagedViewState extends State<ComicPagedView> {
                   view: widget.views[at],
                   rightToLeft: widget.rightToLeft,
                   scale: scale,
+                  layer: widget.layer,
                 ),
               ),
             ),

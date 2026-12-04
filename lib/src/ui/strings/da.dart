@@ -5597,4 +5597,15 @@ final class DanishStrings extends Strings {
       'Brug udseendet for tegneserier åbnet udefra';
   @override
   String get comicLookSubtitle => 'Sider eller strøm, retning, tema';
+  @override
+  String comicPageLabel(int page) => 'Side $page';
+  @override
+  String get comicCopyAreaLink => 'Kopiér link til dette område';
+  @override
+  String get annotationPictureHint =>
+      'Billedet kommer i noten, gemt i mappen til '
+      'vedhæftninger, med linket tilbage hertil.';
+  @override
+  String get annotationPictureFailed =>
+      'Der kunne ikke laves et billede til denne annotering.';
 }

@@ -5642,4 +5642,15 @@ final class SerbianStrings extends Strings {
   String get comicUseDeviceLook => 'Користи изглед стрипова отворених споља';
   @override
   String get comicLookSubtitle => 'Странице или ток, смер, тема';
+  @override
+  String comicPageLabel(int page) => 'Страница $page';
+  @override
+  String get comicCopyAreaLink => 'Копирај везу до ове области';
+  @override
+  String get annotationPictureHint =>
+      'Слика иде у белешку, сачувана у фасцикли '
+      'прилога, са везом назад овамо.';
+  @override
+  String get annotationPictureFailed =>
+      'За ову анотацију није било могуће направити слику.';
 }

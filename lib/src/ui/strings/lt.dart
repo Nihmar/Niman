@@ -5694,4 +5694,15 @@ final class LithuanianStrings extends Strings {
       'Naudoti iš išorės atidarytų komiksų išvaizdą';
   @override
   String get comicLookSubtitle => 'Puslapiai ar srautas, kryptis, tema';
+  @override
+  String comicPageLabel(int page) => '$page puslapis';
+  @override
+  String get comicCopyAreaLink => 'Kopijuoti nuorodą į šią sritį';
+  @override
+  String get annotationPictureHint =>
+      'Paveikslėlis patenka į užrašą, išsaugotas '
+      'priedų kataloge, su nuoroda atgal čia.';
+  @override
+  String get annotationPictureFailed =>
+      'Šiai anotacijai paveikslėlio sukurti nepavyko.';
 }

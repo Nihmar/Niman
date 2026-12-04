@@ -5630,4 +5630,15 @@ final class LatvianStrings extends Strings {
       'Izmantot no ārpuses atvērto komiksu izskatu';
   @override
   String get comicLookSubtitle => 'Lappuses vai plūsma, virziens, motīvs';
+  @override
+  String comicPageLabel(int page) => '$page. lappuse';
+  @override
+  String get comicCopyAreaLink => 'Kopēt saiti uz šo apgabalu';
+  @override
+  String get annotationPictureHint =>
+      'Attēls nonāk piezīmē, saglabāts pielikumu '
+      'katalogā, ar saiti atpakaļ uz šejieni.';
+  @override
+  String get annotationPictureFailed =>
+      'Šai anotācijai neizdevās izveidot attēlu.';
 }

@@ -140,6 +140,87 @@ full-screen levels), `EpubChrome`, `EpubStatusLine` (clock, battery),
 - A pinch over a comic is the comic's, not the note text's
   (`shell_note_panes.dart`), as over a book.
 
+## Annotations and areas
+
+A comic is annotated like a PDF (`docs/records/annotations.md`): a companion
+note, the file's marks read back from it, the sheet and the flow shared
+(`ShellAnnotationFlow`). What is new is the picture, the area, and the way
+an area is drawn. The code is in `lib/src/ui/comic_annotating.dart` (what the
+pane wires in), `comic_areas.dart` (the state), `comic_page_layer.dart` and
+its parts (what lies over a page), and, without widgets,
+`lib/src/comic/comic_area.dart` and `comic_crop.dart`.
+
+- **The place** is a `PdfLocation` with an `area`: `page=12&area=52,27,96,50`,
+  the left, top, right and bottom edges in percent of the page, one decimal.
+  While it is drawn an area is a `Rect` of fractions of the page, so it stays
+  on the page at any size; it is rounded to percents (`pageAreaOf`) only
+  when it is kept. It is never in the saved position.
+- **Drawing.** `ComicPageLayer` is laid over each page's picture
+  (`ComicPicture.layer`), in the rectangle the page really fills inside its
+  box (`applyBoxFit` of the page's size), so it works for a single page, the
+  halves of a pair and a stream page alike. The page's size comes from the
+  worker's pass, or, sooner, from the picture's own decode
+  (`ComicSession.learnSize`), so a page opened far from the start can be drawn
+  on at once. A touch draws from a **long press** and a drag
+  (`LongPressGestureRecognizer`, touch and stylus only); a mouse by a **drag**
+  (`PanGestureRecognizer`, mouse only, `Shift` when the page is zoomed, since
+  a plain drag then moves it). The recognizers are the layer's, nested in
+  the page's own, so they win the arena for the drag.
+- **The mouse no longer drags the pages.** Phase 2a let a mouse drag turn
+  pages (`dragDevices` were all the pointer kinds); the page view's drag
+  devices are now touch, stylus, trackpad and unknown, so the mouse's drag
+  is free to draw. A mouse turns pages by the wheel, the keys, a click on a
+  side third and the scrubber. In the stream a mouse drag draws too (it
+  scrolls by the wheel and its scrollbar).
+- **Adjusting and the menu.** A drawn area has a handle at each corner
+  (`ComicAreaSelection`; a handle holds the corner across and moves its own,
+  from where the finger came down) and a menu, **Annotate** / **Copy link to
+  this area** (`ComicAreaMenu`). The menu hangs from the area by a
+  `LayerLink` in the reading's `Stack`, outside the page's zoom, so its
+  buttons keep their size; the handles, the strokes and the badge are
+  divided by the zoom (`ComicZoomLevel`) for the same reason. A tap
+  elsewhere, `Esc` and turning the page drop the area.
+- **The picture.** `cropPage` decodes the page's bytes (from
+  `ComicSession.page`) with the `image` package on an isolate, cuts the
+  area, scales it to at most **1600 px** on its long side and encodes a
+  JPEG, quality 85, transparency laid on white. The whole page is the crop
+  for the row's button. The crop is made when the reader asks, so the sheet
+  can show it; nothing is written yet.
+- **Where it is written and how it is named.** When the sheet is saved,
+  `ShellAnnotationFlow` writes the picture with `storeNamedAttachmentBytes`
+  (`lib/src/library/attachment_store.dart`) into the library's **attachments
+  folder** (the library's setting), on an isolate, under the folder's write
+  queue as the other attachments are. The name is
+  `<comic name> - p<page> - <first 4 hex of the SHA-256>.jpg` (as in the
+  mockup): the same crop is the same file; a name that is taken by other
+  bytes takes more of the hash, so one is never reused for different
+  content; characters a wikilink or a path cannot hold become spaces. The
+  app's other attachments are named by their whole hash; this one is for a
+  reader of the folder and the note to tell. A picture that cannot be made
+  or written leaves the annotation without it, and a snackbar says so.
+- **The note.** `Annotation.picture` (`AnnotationPicture`) adds a line above
+  the link back: `![[<file name>]]` for wikilinks (the bare name, which the
+  read view resolves through the index, as a pasted picture's is),
+  `![](<library-relative path>)` with the path percent-encoded for Markdown
+  links (the read view tries the library root first). The heading is the
+  label `Page 12`; there is no quote.
+- **Marks.** `FileMarks` follows the comic's marks as it does a book's;
+  `ComicPageMarks` draws, for each page, an area as a dashed outline in the
+  highlighter's yellow, and a badge in the page's top corner counting its
+  annotations. A tap opens them through `openAnnotationMarks` (one opens its
+  note, several ask which). A tap on a mark waits for the double-tap
+  timeout, like every tap on a page. Marks follow the zoom and pan.
+- **Links.** A link with an area opens its page and outlines the area for 4
+  seconds (`ComicAreas.flash`); in the stream the view is set a little above
+  the area (`comicFractionOf`).
+
+Tests: `comic_area_test.dart`, `comic_crop_test.dart` (maths, the 1600 px cap,
+the isolate), `comic_annotate_test.dart` (the gestures with a finger and a
+mouse, the menu, the marks, the links), the `#1420` groups of
+`annotation_test.dart`, `annotation_mark_test.dart`,
+`attachment_store_test.dart`, `annotation_sheet_test.dart` and
+`shell_annotation_flow_test.dart`.
+
 ## Later, maybe
 
 - libarchive over FFI, if koni fails on real archives.

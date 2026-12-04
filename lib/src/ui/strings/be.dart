@@ -5689,4 +5689,15 @@ final class BelarusianStrings extends Strings {
       'Выкарыстоўваць выгляд коміксаў, адкрытых звонку';
   @override
   String get comicLookSubtitle => 'Старонкі або стужка, кірунак, тэма';
+  @override
+  String comicPageLabel(int page) => 'Старонка $page';
+  @override
+  String get comicCopyAreaLink => 'Скапіраваць спасылку на гэтую вобласць';
+  @override
+  String get annotationPictureHint =>
+      'Малюнак трапляе ў нататку, захаваны ў папцы '
+      'ўкладанняў, са спасылкай назад сюды.';
+  @override
+  String get annotationPictureFailed =>
+      'Для гэтай анатацыі не ўдалося стварыць малюнак.';
 }

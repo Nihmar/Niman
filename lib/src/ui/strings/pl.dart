@@ -5704,4 +5704,15 @@ final class PolishStrings extends Strings {
   String get comicUseDeviceLook => 'Użyj wyglądu komiksów otwartych z zewnątrz';
   @override
   String get comicLookSubtitle => 'Strony lub strumień, kierunek, motyw';
+  @override
+  String comicPageLabel(int page) => 'Strona $page';
+  @override
+  String get comicCopyAreaLink => 'Kopiuj link do tego obszaru';
+  @override
+  String get annotationPictureHint =>
+      'Obraz trafia do notatki, zapisany w katalogu '
+      'załączników, z linkiem powrotnym tutaj.';
+  @override
+  String get annotationPictureFailed =>
+      'Nie udało się utworzyć obrazu dla tej adnotacji.';
 }

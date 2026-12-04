@@ -209,6 +209,29 @@ void main() {
       expect(before, [null, null, null, null]);
     });
 
+    test('a size a decoded page reports is kept, until the pass has its own '
+        '(#1420)', () async {
+      final session = await open(
+        zip(3).path,
+        passDelay: const Duration(milliseconds: 300),
+      );
+      expect(session.sizes.value, [null, null, null]);
+      var heard = 0;
+      session.sizes.addListener(() => heard++);
+      session.learnSize(2, (width: 12, height: 20));
+      expect(session.sizes.value, [null, null, (width: 12, height: 20)]);
+      expect(heard, 1);
+      // A size known is not replaced, and a page that is not one is none.
+      session
+        ..learnSize(2, (width: 99, height: 99))
+        ..learnSize(7, (width: 1, height: 1))
+        ..learnSize(-1, (width: 1, height: 1));
+      expect(session.sizes.value, [null, null, (width: 12, height: 20)]);
+      expect(heard, 1);
+      await settles(session);
+      expect(session.sizes.value, shapes(3));
+    });
+
     test('a page that is not a picture has none, and the others do', () async {
       final session = await open(
         writeTestComic(p.join(dir.path, 'm.cbz'), {

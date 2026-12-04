@@ -5660,4 +5660,15 @@ final class GalicianStrings extends Strings {
       'Usar o aspecto dos cómics abertos desde fóra';
   @override
   String get comicLookSubtitle => 'Páxinas ou fluxo, dirección, tema';
+  @override
+  String comicPageLabel(int page) => 'Páxina $page';
+  @override
+  String get comicCopyAreaLink => 'Copiar a ligazón a esta área';
+  @override
+  String get annotationPictureHint =>
+      'A imaxe vai á nota, gardada no cartafol de '
+      'anexos, coa ligazón de volta aquí.';
+  @override
+  String get annotationPictureFailed =>
+      'Non se puido crear unha imaxe para esta anotación.';
 }

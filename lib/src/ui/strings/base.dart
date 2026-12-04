@@ -2920,4 +2920,17 @@ abstract base class Strings {
   String get comicUseLibraryLook;
   String get comicUseDeviceLook;
   String get comicLookSubtitle;
+
+  /// A comic's page named for a heading or a menu: `Page 12`.
+  String comicPageLabel(int page);
+
+  /// Copies a link to the area drawn on a comic's page.
+  String get comicCopyAreaLink;
+
+  /// Under the picture the annotation sheet shows for a comic's page or area.
+  String get annotationPictureHint;
+
+  /// Said when an annotation of a comic has no picture, because none could be
+  /// made or stored.
+  String get annotationPictureFailed;
 }

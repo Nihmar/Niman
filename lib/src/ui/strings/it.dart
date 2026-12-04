@@ -5675,4 +5675,15 @@ final class ItalianStrings extends Strings {
       "Usa l'aspetto dei fumetti aperti dall'esterno";
   @override
   String get comicLookSubtitle => 'Pagine o flusso, direzione, tema';
+  @override
+  String comicPageLabel(int page) => 'Pagina $page';
+  @override
+  String get comicCopyAreaLink => "Copia il link a quest'area";
+  @override
+  String get annotationPictureHint =>
+      "L'immagine va nella nota, salvata nella cartella "
+      'degli allegati, con il link che riporta qui.';
+  @override
+  String get annotationPictureFailed =>
+      "Non è stato possibile creare l'immagine per questa annotazione.";
 }

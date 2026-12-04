@@ -9,6 +9,8 @@
 /// left.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/comic/comic_layout.dart';
@@ -16,6 +18,8 @@ import 'package:niman/src/comic/comic_options.dart';
 import 'package:niman/src/comic/comic_session.dart';
 import 'package:niman/src/comic/comic_view.dart';
 import 'package:niman/src/editor/note_column.dart';
+import 'package:niman/src/ui/comic_annotating.dart';
+import 'package:niman/src/ui/comic_area_menu.dart';
 import 'package:niman/src/ui/comic_paged_view.dart';
 import 'package:niman/src/ui/comic_stream_view.dart';
 
@@ -37,6 +41,7 @@ final class ComicReading extends StatefulWidget {
     required this.onPlace,
     required this.onTap,
     required this.focusNode,
+    required this.annotating,
     super.key,
   });
 
@@ -66,6 +71,9 @@ final class ComicReading extends StatefulWidget {
 
   /// What holds the keyboard while the comic is read.
   final FocusNode focusNode;
+
+  /// What annotates the comic: the area drawn on its pages, the marks.
+  final ComicAnnotating annotating;
 
   @override
   State<ComicReading> createState() => ComicReadingState();
@@ -144,49 +152,76 @@ final class ComicReadingState extends State<ComicReading> {
   @override
   Widget build(BuildContext context) {
     final layout = widget.layout;
+    final annotating = widget.annotating;
     return CallbackShortcuts(
       bindings: _bindings(),
       child: Focus(
         focusNode: widget.focusNode,
         autofocus: true,
+        // Esc drops the area drawn; with none, it is the pane's own.
+        onKeyEvent: (node, event) =>
+            event is KeyDownEvent &&
+                event.logicalKey == LogicalKeyboardKey.escape &&
+                annotating.areas.clear()
+            ? KeyEventResult.handled
+            : KeyEventResult.ignored,
         // A tap anywhere in the comic gives it the keyboard, as a click on
         // a note's text does.
         child: Listener(
           behavior: HitTestBehavior.translucent,
           onPointerDown: (_) => widget.focusNode.requestFocus(),
-          child: _isStream
-              ? ComicStreamView(
-                  key: _stream,
-                  session: widget.session,
-                  column: widget.column,
-                  initial: (
-                    page: widget.initialPage,
-                    fraction: widget.initialFraction,
-                  ),
-                  onPlace: (place) => widget.onPlace((
-                    first: place.page,
-                    last: place.page,
-                    fraction: place.fraction,
-                  )),
-                  onTap: widget.onTap,
-                )
-              : ComicPagedView(
-                  key: _paged,
-                  session: widget.session,
-                  views: widget.views,
-                  initialPage: widget.initialPage,
-                  // A stream scrolls up and down whatever the axis says.
-                  horizontal: layout.axis == ComicAxis.horizontal,
-                  rightToLeft: layout.rightToLeft,
-                  onView: (view) => widget.onPlace((
-                    first: view.first,
-                    last: view.second ?? view.first,
-                    fraction: 0,
-                  )),
-                  onCenterTap: widget.onTap,
-                ),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Positioned.fill(child: _view(layout)),
+              ComicAreaMenu(
+                areas: annotating.areas,
+                onAnnotate: () =>
+                    unawaited(annotating.annotateArea(widget.session)),
+                onCopyLink: () => unawaited(annotating.copyAreaLink()),
+              ),
+            ],
+          ),
         ),
       ),
+    );
+  }
+
+  Widget _view(ComicLayout layout) {
+    final annotating = widget.annotating;
+    final layer = annotating.layerFor(widget.session);
+    if (_isStream) {
+      return ComicStreamView(
+        key: _stream,
+        session: widget.session,
+        column: widget.column,
+        initial: (page: widget.initialPage, fraction: widget.initialFraction),
+        onPlace: (place) => widget.onPlace((
+          first: place.page,
+          last: place.page,
+          fraction: place.fraction,
+        )),
+        onTap: widget.onTap,
+        areas: annotating.areas,
+        layer: layer,
+      );
+    }
+    return ComicPagedView(
+      key: _paged,
+      session: widget.session,
+      views: widget.views,
+      initialPage: widget.initialPage,
+      // A stream scrolls up and down whatever the axis says.
+      horizontal: layout.axis == ComicAxis.horizontal,
+      rightToLeft: layout.rightToLeft,
+      onView: (view) => widget.onPlace((
+        first: view.first,
+        last: view.second ?? view.first,
+        fraction: 0,
+      )),
+      onCenterTap: widget.onTap,
+      areas: annotating.areas,
+      layer: layer,
     );
   }
 }

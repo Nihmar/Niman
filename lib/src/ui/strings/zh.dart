@@ -5084,4 +5084,12 @@ final class ChineseStrings extends Strings {
   String get comicUseDeviceLook => '使用从外部打开的漫画的外观';
   @override
   String get comicLookSubtitle => '分页或连续、方向、主题';
+  @override
+  String comicPageLabel(int page) => '第 $page 页';
+  @override
+  String get comicCopyAreaLink => '复制此区域的链接';
+  @override
+  String get annotationPictureHint => '图片会存入笔记,保存在附件文件夹中,并附带返回此处的链接。';
+  @override
+  String get annotationPictureFailed => '无法为此批注生成图片。';
 }

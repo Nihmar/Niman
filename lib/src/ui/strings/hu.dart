@@ -5655,4 +5655,15 @@ final class HungarianStrings extends Strings {
       'A kívülről megnyitott képregények megjelenésének használata';
   @override
   String get comicLookSubtitle => 'Oldalak vagy görgetés, irány, téma';
+  @override
+  String comicPageLabel(int page) => '$page. oldal';
+  @override
+  String get comicCopyAreaLink => 'Hivatkozás másolása erre a területre';
+  @override
+  String get annotationPictureHint =>
+      'A kép a jegyzetbe kerül, a mellékletmappába '
+      'mentve, az ide visszavezető hivatkozással.';
+  @override
+  String get annotationPictureFailed =>
+      'Ehhez a kommenthez nem sikerült képet készíteni.';
 }

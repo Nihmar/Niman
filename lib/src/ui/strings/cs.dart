@@ -5623,4 +5623,15 @@ final class CzechStrings extends Strings {
   String get comicUseDeviceLook => 'Použít vzhled komiksů otevřených zvenčí';
   @override
   String get comicLookSubtitle => 'Stránky nebo proud, směr, motiv';
+  @override
+  String comicPageLabel(int page) => 'Strana $page';
+  @override
+  String get comicCopyAreaLink => 'Kopírovat odkaz na tuto oblast';
+  @override
+  String get annotationPictureHint =>
+      'Obrázek se vloží do poznámky, uložený ve '
+      'složce příloh, s odkazem zpět sem.';
+  @override
+  String get annotationPictureFailed =>
+      'Pro tuto anotaci se nepodařilo vytvořit obrázek.';
 }

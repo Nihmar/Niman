@@ -4,8 +4,11 @@
 //
 // A link is written in pieces, which run on without spaces.
 // ignore_for_file: missing_whitespace_between_adjacent_strings
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/annotations/annotation.dart';
+import 'package:niman/src/annotations/annotation_picture.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/reading/book_location.dart';
@@ -109,6 +112,88 @@ void main() {
         highlight.withComment('').highlighted(HighlightColour.pink).highlight,
         HighlightColour.pink,
       );
+    });
+  });
+
+  group('a comic page or area (#1420)', () {
+    final jpeg = Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xD9]);
+    const area = (left: 52.0, top: 27.0, right: 96.0, bottom: 50.0);
+    Annotation of({AnnotationPicture? picture, PdfLocation? place}) =>
+        Annotation(
+          path: 'Comics/Saga.cbz',
+          place: place ?? const PdfLocation(page: 12, area: area),
+          label: 'Page 12',
+          comment: 'Look at this.',
+          picture: picture,
+        );
+    final stored = AnnotationPicture(
+      bytes: jpeg,
+      name: 'Saga - p12',
+    ).storedAt('Attachments/Saga - p12 - 4f3a.jpg');
+
+    test('the picture is embedded above the link back, as a wikilink', () {
+      expect(
+        of(picture: stored).toMarkdown(linkType: LinkType.wikilink),
+        '## Page 12\n'
+        '\n'
+        '![[Saga - p12 - 4f3a.jpg]]\n'
+        '\n'
+        '[[Comics/Saga.cbz#page=12&area=52,27,96,50|Page 12]]\n'
+        '\n'
+        'Look at this.\n',
+      );
+    });
+
+    test('and as the path of a Markdown link, its spaces escaped', () {
+      expect(
+        of(picture: stored).toMarkdown(linkType: LinkType.markdown),
+        '## Page 12\n'
+        '\n'
+        '![](Attachments/Saga%20-%20p12%20-%204f3a.jpg)\n'
+        '\n'
+        '[Page 12](Comics/Saga.cbz#page=12&area=52,27,96,50)\n'
+        '\n'
+        'Look at this.\n',
+      );
+    });
+
+    test('with no picture, the note is a place and a comment as before', () {
+      final text = of().toMarkdown(linkType: LinkType.wikilink);
+      expect(text, isNot(contains('![')));
+      expect(
+        text,
+        '## Page 12\n'
+        '\n'
+        '[[Comics/Saga.cbz#page=12&area=52,27,96,50|Page 12]]\n'
+        '\n'
+        'Look at this.\n',
+      );
+    });
+
+    test('a picture not stored yet, or not storable, is not embedded', () {
+      final waiting = AnnotationPicture(bytes: jpeg, name: 'Saga - p12');
+      expect(waiting.embed(LinkType.wikilink), isNull);
+      expect(
+        of(picture: waiting).toMarkdown(linkType: LinkType.wikilink),
+        isNot(contains('![')),
+      );
+    });
+
+    test('a whole page has its link without an area', () {
+      expect(
+        of(
+          picture: stored,
+          place: const PdfLocation(page: 12),
+        ).toMarkdown(linkType: LinkType.wikilink),
+        contains('\n[[Comics/Saga.cbz#page=12|Page 12]]\n'),
+      );
+    });
+
+    test('the comment given later keeps the picture', () {
+      final said = of(picture: stored).withComment('Else.');
+      expect(said.picture?.path, 'Attachments/Saga - p12 - 4f3a.jpg');
+      expect(said.comment, 'Else.');
+      expect(said.withPicture(null).picture, isNull);
     });
   });
 }

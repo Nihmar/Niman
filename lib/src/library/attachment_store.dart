@@ -84,6 +84,74 @@ Future<String> storeAttachmentBytes({
   });
 }
 
+/// Writes [bytes] into `<libraryRoot>/<attachmentsFolder>/` under a name a
+/// reader can tell — [name], the first characters of the content's SHA-256,
+/// [extension] — and returns the library-relative path (#1420): `Saga - p12 -
+/// 4f3a.jpg`. The same content is the same file; another one that comes by
+/// the same few characters takes more of its hash, so a name is never reused
+/// for different bytes. The write runs on an isolate of its own, off the UI
+/// one.
+Future<String> storeNamedAttachmentBytes({
+  required String libraryRoot,
+  required List<int> bytes,
+  required String name,
+  required String extension,
+  String attachmentsFolder = defaultAttachmentsFolder,
+}) async {
+  final folder = p.join(libraryRoot, attachmentsFolder);
+  final stem = _fileStem(name);
+  final file = await _inTurn(
+    folder,
+    () => Isolate.run(() => _writeNamed(folder, stem, extension, bytes)),
+  );
+  return '$attachmentsFolder/$file';
+}
+
+/// [name] as the stem of a file name: what a wikilink or a path cannot hold,
+/// and what no file system takes, turned into a space.
+String _fileStem(String name) {
+  final stem = name
+      .replaceAll(RegExp(r'[\x00-\x1F\\/:*?"<>|#^\[\]]'), ' ')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
+  return stem.isEmpty ? 'picture' : stem;
+}
+
+/// Writes [bytes] into [folder] as the first of `<stem> - <hash><extension>`
+/// that is free, or that already holds them; returns the file's name.
+Future<String> _writeNamed(
+  String folder,
+  String stem,
+  String extension,
+  List<int> bytes,
+) async {
+  final digest = sha256.convert(bytes).toString();
+  await Directory(folder).create(recursive: true);
+  for (var length = 4; length <= digest.length; length += 2) {
+    final file = '$stem - ${digest.substring(0, length)}$extension';
+    final target = File(p.join(folder, file));
+    if (await target.exists()) {
+      if (await _holds(target, bytes)) return file;
+      continue;
+    }
+    final temp = File(_tempName(folder, digest, extension));
+    await temp.writeAsBytes(bytes, flush: true);
+    await swapFileIn(target.path, temp.path);
+    return file;
+  }
+  throw StateError('no free name for a picture in $folder');
+}
+
+/// Whether [file] holds exactly [bytes].
+Future<bool> _holds(File file, List<int> bytes) async {
+  if (await file.length() != bytes.length) return false;
+  final there = await file.readAsBytes();
+  for (var i = 0; i < bytes.length; i++) {
+    if (there[i] != bytes[i]) return false;
+  }
+  return true;
+}
+
 /// The last write queued into each attachments folder, by its path.
 final Map<String, Future<void>> _queued = {};
 

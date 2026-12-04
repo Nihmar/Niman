@@ -8,10 +8,14 @@
 /// (`ComicLooks`) under what the comic says of itself and what the reader
 /// chose for it. It opens where it was left ([ReadingPositions]), or where
 /// the link it was opened by points (`BookLocation.fromFragment`), and can be
-/// read over the whole screen as a book can (#621).
+/// read over the whole screen as a book can (#621). A page, or an area drawn
+/// on it, is annotated in a library (`ComicAnnotating`), and the places that
+/// were are marked.
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/annotations/annotation.dart';
+import 'package:niman/src/annotations/annotation_mark_source.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/reading/outside_place.dart';
@@ -44,6 +48,8 @@ final class ComicPane extends StatefulWidget {
     this.anchor,
     this.reloadToken = 0,
     this.linkType = LinkType.wikilink,
+    this.onAnnotate,
+    this.marks,
     this.fullScreen,
     super.key,
   });
@@ -87,6 +93,14 @@ final class ComicPane extends StatefulWidget {
 
   /// How the library writes links, for the one to the page being read.
   final LinkType linkType;
+
+  /// Annotates a page of the comic, or an area of it, in its companion note
+  /// (#284); null offers no annotating.
+  final void Function(Annotation annotation)? onAnnotate;
+
+  /// Where the library's files were annotated (#285): the comic's pages and
+  /// areas that were are marked; null marks nothing.
+  final AnnotationMarkSource? marks;
 
   /// What holds the screen (#621): a comic's pane, over the shell with the
   /// system's bars or without them, or null. The shell holds it, to take the

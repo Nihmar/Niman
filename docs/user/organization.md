@@ -683,6 +683,12 @@ read safely is refused with a message.
   drag along it to go to a page. Right to left it fills from the right.
 - **The pages grid** shows every page small, the one being read outlined;
   tap one to go there.
+- **Annotating** a page, or an area drawn on it, works as for a book; the
+  note gets a picture of what you annotated — see
+  [annotating a comic](#annotating-a-pdf-a-book-or-a-comic). With a mouse,
+  a drag on a page therefore draws an area rather than turning it: the
+  mouse turns pages by the wheel, the keys, a click on a side and the
+  scrubber.
 - **Full screen** and **hiding the controls** work as for a book, on a
   black ground, with the clock and the battery when they are switched on.
 - **A comic opens where you left it**: its page — in the stream, how far
@@ -718,7 +724,7 @@ read safely is refused with a message.
   cache, so later pages and later openings are quick. Such an archive over
   1 GB is refused. The cache keeps the 100 comics last read, up to 1 GB.
 
-### Annotating a PDF or a book
+### Annotating a PDF, a book or a comic
 
 Annotations are one of the [Features](features.md), and need the readers: switched off, there is no annotating or highlighting, and the companion notes stay.
 
@@ -737,8 +743,19 @@ note**, without leaving the file:
   or the page being read when nothing is — a scanned PDF has no text to
   select.
 
+- In a comic, the **annotate** button on its row (in its **⋯** sheet on a
+  phone) annotates the page being read; with two pages on screen it asks
+  which. To annotate **just a part** of a page, draw an area on it: on a
+  touchscreen, **press and hold** on the page, then drag to size the area;
+  with a mouse, **drag** on the page (when the page is zoomed a plain drag
+  moves it, so hold `Shift` to draw). The area shows with a handle at each
+  corner to adjust it, and a small menu: **Annotate**, or **Copy link to
+  this area**. Tap away from it, or press `Esc`, to drop it. It works the
+  same in the stream.
+
 A sheet (a dialog on a wide window) shows the place and the passage and
-takes your comment, which may stay empty. **Save** writes it and leaves
+takes your comment, which may stay empty. A comic's sheet shows the
+picture that goes into the note instead of a passage. **Save** writes it and leaves
 you where you were; the message that says so offers **Open note**, which
 opens the companion at the annotation.
 
@@ -761,7 +778,34 @@ The link goes back to the passage (see [links](links.md#links-into-a-pdf-or-a-bo
 so you can go back and forth between the file and the note. The note's
 outline is the list of its annotations.
 
-The file shows where it was annotated: in a book, the annotated
+A comic's annotation has no passage: it is headed `Page 12`, and carries
+a **picture** instead — the area you drew cropped from the page's own
+pixels, or the whole page for the row's button, at most 1600 pixels on its
+long side. The picture is saved as a JPEG in the library's attachments
+folder, named for the comic, the page and a few characters of its hash
+(`Orion 01 - p12 - 4f3a.jpg`; the same picture is one file), and the note
+embeds it above the link back, which carries the area as percents of the
+page (`area=` — see [links](links.md#links-into-a-pdf-or-a-book)):
+
+```markdown
+## Page 12
+
+![[Orion 01 - p12 - 4f3a.jpg]]
+
+[[Comics/Orion 01.cbz#page=12&area=52,27,96,50|Page 12]]
+
+Remember this.
+```
+
+A library that writes Markdown links gets `![](Attachments/Orion%2001%20-%20p12%20-%204f3a.jpg)`
+and a Markdown link back. If the picture cannot be made or saved, the
+annotation is saved without it, and the message says so.
+
+The file shows where it was annotated. In a comic, an annotated area has a
+dashed yellow outline over the page, and a page with annotations a small
+yellow badge counting them in its top corner; tap either to open the
+annotation (a sheet asks which when several share it). The marks follow
+the zoom. In a book, the annotated
 paragraph is tinted as a highlighter marks it, with a dotted underline —
 a note is behind it; in a PDF, the passage is, and a page annotated as a
 whole wears a note button at its top right corner. **Tap a mark** to open

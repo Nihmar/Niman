@@ -5740,4 +5740,15 @@ final class GermanStrings extends Strings {
       'Aussehen der von außen geöffneten Comics verwenden';
   @override
   String get comicLookSubtitle => 'Seiten oder Strom, Richtung, Farben';
+  @override
+  String comicPageLabel(int page) => 'Seite $page';
+  @override
+  String get comicCopyAreaLink => 'Link zu diesem Bereich kopieren';
+  @override
+  String get annotationPictureHint =>
+      'Das Bild kommt in die Notiz, gespeichert im '
+      'Anhänge-Ordner, mit dem Link zurück hierher.';
+  @override
+  String get annotationPictureFailed =>
+      'Für diese Anmerkung konnte kein Bild erstellt werden.';
 }
