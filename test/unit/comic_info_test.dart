@@ -1,0 +1,136 @@
+// What a comic's ComicInfo.xml says, and what the reader takes from it and
+// from the shape of the pages (the hints).
+// ignore_for_file: missing_whitespace_between_adjacent_strings
+import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/comic/comic_detect.dart';
+import 'package:niman/src/comic/comic_hints.dart';
+import 'package:niman/src/comic/comic_info.dart';
+import 'package:niman/src/comic/comic_manga.dart';
+import 'package:niman/src/comic/picture_size.dart';
+
+import '../fakes/comic_builder.dart';
+
+ComicInfo _info(String body) => ComicInfo.parse(testComicInfo(body))!;
+
+List<PictureSize?> _tall(int count) =>
+    List.filled(count, (width: 800, height: 3000));
+
+void main() {
+  group('ComicInfo.xml', () {
+    test('reads the fields and the marked pages', () {
+      final info = _info(
+        '<Title> Ch. 1 </Title><Series>Saga</Series><Number>12.5</Number>'
+        '<Manga>YesAndRightToLeft</Manga><Format>Digital</Format>'
+        '<Pages>'
+        '<Page Image="0" Type="FrontCover"/>'
+        '<Page Image="1"/>'
+        '<Page Image="4" DoublePage="True"/>'
+        '<Page Image="7" DoublePage="false" Type="Story"/>'
+        '<Page Image="x" DoublePage="True"/>'
+        '</Pages>',
+      );
+      expect(info.title, 'Ch. 1');
+      expect(info.series, 'Saga');
+      expect(info.number, '12.5');
+      expect(info.manga, ComicManga.yesAndRightToLeft);
+      expect(info.format, 'Digital');
+      expect(info.doublePages, {4});
+      expect(info.frontCovers, {0});
+    });
+
+    test('a field that is empty or missing is null', () {
+      final info = _info('<Title>  </Title><Series/>');
+      expect(info.title, isNull);
+      expect(info.series, isNull);
+      expect(info.number, isNull);
+      expect(info.format, isNull);
+      expect(info.manga, ComicManga.unknown);
+      expect(info.doublePages, isEmpty);
+    });
+
+    test('Manga is read in any case and anything else is unknown', () {
+      expect(_info('<Manga>Yes</Manga>').manga, ComicManga.yes);
+      expect(_info('<Manga>yes</Manga>').manga, ComicManga.yes);
+      expect(_info('<Manga>No</Manga>').manga, ComicManga.no);
+      expect(_info('<Manga>Unknown</Manga>').manga, ComicManga.unknown);
+      expect(_info('<Manga>Sometimes</Manga>').manga, ComicManga.unknown);
+    });
+
+    test('text that is not a ComicInfo document is null', () {
+      expect(ComicInfo.parse('not xml at all <'), isNull);
+      expect(ComicInfo.parse('<Other><Title>x</Title></Other>'), isNull);
+      expect(ComicInfo.parse(''), isNull);
+    });
+
+    test('keeps what it has through JSON', () {
+      final info = _info(
+        '<Title>T</Title><Manga>Yes</Manga><Format>Web</Format>'
+        '<Pages><Page Image="2" DoublePage="True" Type="FrontCover"/></Pages>',
+      );
+      expect(ComicInfo.fromJson(info.toJson()), info);
+      expect(ComicInfo.fromJson(const ComicInfo().toJson()), const ComicInfo());
+      expect(ComicInfo.fromJson('nope'), isNull);
+    });
+  });
+
+  group('hints', () {
+    test('Manga right to left asks for right to left, and so does Yes', () {
+      expect(
+        comicHintsOf(_info('<Manga>YesAndRightToLeft</Manga>'), const []),
+        const ComicHints(rightToLeft: true),
+      );
+      expect(
+        comicHintsOf(_info('<Manga>Yes</Manga>'), const []),
+        const ComicHints(rightToLeft: true),
+      );
+    });
+
+    test('Manga No, Unknown and nothing ask for nothing', () {
+      for (final info in [_info('<Manga>No</Manga>'), _info(''), null]) {
+        expect(comicHintsOf(info, const []), const ComicHints());
+      }
+    });
+
+    test('a webtoon or a web comic by its format is a stream', () {
+      for (final format in [
+        'Webtoon',
+        'my WEBTOON',
+        'Web Comic',
+        'web comic',
+      ]) {
+        expect(
+          comicHintsOf(_info('<Format>$format</Format>'), const []).stream,
+          isTrue,
+          reason: format,
+        );
+      }
+      expect(
+        comicHintsOf(_info('<Format>Web</Format>'), const []).stream,
+        isNull,
+      );
+    });
+
+    test('pages that are mostly tall are a stream', () {
+      expect(comicHintsOf(null, _tall(3)).stream, isTrue);
+      expect(comicHintsOf(null, [null, ..._tall(5)]).stream, isTrue);
+    });
+
+    test('pages that are not tall enough, too few or in the minority are '
+        'not', () {
+      expect(comicHintsOf(null, _tall(2)).stream, isNull);
+      const upright = (width: 800, height: 1200);
+      expect(
+        comicHintsOf(null, [..._tall(3), ...List.filled(4, upright)]).stream,
+        isNull,
+      );
+      expect(comicHintsOf(null, const [null, null, null]).stream, isNull);
+      expect(comicHintsOf(null, const []).stream, isNull);
+    });
+
+    test('only the first ten known sizes are looked at', () {
+      const upright = (width: 800, height: 1200);
+      final sizes = [..._tall(3), ...List.filled(7, upright), ..._tall(50)];
+      expect(comicHintsOf(null, sizes).stream, isNull);
+    });
+  });
+}
