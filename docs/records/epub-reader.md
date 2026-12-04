@@ -391,9 +391,14 @@ finger, and any pointer while a selection is held.
 system status bar's place when the look asks for it (#1414): a row over the
 hairline, the clock at one end, in the device's 12 or 24 hour reading
 (`MaterialLocalizations.formatTimeOfDay`), the battery at the other — the
-nearest bar and `73%`, from `battery_plus`. A timer set for the next minute
-moves the clock and reads the level again; a device that cannot report one
-(a desktop without a battery) leaves the battery out. The pane builds the
+nearest bar and `73%`, from `core/device_battery.dart`. A timer set for the
+next minute moves the clock and reads the level again; a device that cannot
+report one (a desktop without a battery) leaves the battery out.
+`readDeviceBattery` asks `battery_plus`, which reports a missing battery as
+an error on Android, iOS, macOS and Windows; on Linux it hands back UPower's
+display device as it is, at 0% on a machine without a battery, so Linux is
+read from `upower` directly and a display device that is not present
+(`IsPresent`) is no battery. The pane builds the
 line only in full screen (`EpubControls.immersive`) and hands it to
 `EpubChrome` as `status`, laid above the hairline; the switches reach it
 through `EpubLooks.revision` as the rest of the look does, and both readings
