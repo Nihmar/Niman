@@ -54,7 +54,8 @@ String? mergeSettingsJson({
 /// not a place and has no time of its own, so it does not follow the later
 /// reading: the entry that wins keeps its own, and takes the other side's
 /// when it has none. A language chosen on one device and a page turned on
-/// the other both land.
+/// the other both land. The `comic` choice made for a comic (#1420) is kept
+/// the same way.
 ///
 /// Returns null when a side does not parse as a JSON object.
 String? mergeReadingJson({
@@ -76,27 +77,42 @@ String? mergeReadingJson({
       localNewer: !_readAt(r[key]).isAfter(_readAt(l[key])),
     );
     if (pick.present) {
-      merged[key] = _withLanguage(pick.value, [l[key], r[key]]);
+      merged[key] = _withKept(pick.value, [l[key], r[key]]);
     }
   }
   return _encode(merged);
 }
 
-/// [entry] with the `language` the first of [others] that has one holds,
-/// when it has none itself.
-Object? _withLanguage(Object? entry, List<Object?> others) {
-  if (entry is! Map || _languageOf(entry) != null) return entry;
-  for (final other in others) {
-    if (_languageOf(other) case final language?) {
-      return {...entry, 'language': language};
+/// [entry] with the `language` and the `comic` choice the first of [others]
+/// that has one holds, when it has none itself.
+Object? _withKept(Object? entry, List<Object?> others) {
+  if (entry is! Map) return entry;
+  var kept = entry;
+  for (final key in _keptKeys) {
+    if (_keptOf(entry, key) != null) continue;
+    for (final other in others) {
+      if (_keptOf(other, key) case final value?) {
+        kept = {...kept, key: value};
+        break;
+      }
     }
   }
-  return entry;
+  return kept;
 }
 
-String? _languageOf(Object? entry) {
-  final language = entry is Map ? entry['language'] : null;
-  return language is String && language.isNotEmpty ? language : null;
+/// What a reading entry keeps of its own, apart from the place: the keys
+/// the later reading does not outdate.
+const List<String> _keptKeys = ['language', 'comic'];
+
+/// What [entry] holds under [key], a language or a choice; null when it is
+/// empty or absent.
+Object? _keptOf(Object? entry, String key) {
+  final value = entry is Map ? entry[key] : null;
+  return switch (value) {
+    String() when value.isNotEmpty => value,
+    Map() when value.isNotEmpty => value,
+    _ => null,
+  };
 }
 
 /// When a reading entry was written; the epoch for one that does not say.

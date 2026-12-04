@@ -24,8 +24,15 @@
 /// follows it when it is moved or deleted, and syncs with it. A position
 /// written later keeps it, and an entry holding only a language (a PDF
 /// never moved) reads as no place.
+///
+/// A comic's entry (#1420) may hold the `comic` choice made for it, the mode,
+/// direction and the rest, kept as the language is: it is the file's, a
+/// position written later keeps it, and an entry holding only a choice reads
+/// as no place.
 library;
 
+import 'package:niman/src/comic/comic_choice.dart';
+import 'package:niman/src/comic/comic_choice_store.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/library_state_file.dart';
 import 'package:niman/src/reading/book_location.dart';
@@ -33,7 +40,7 @@ import 'package:niman/src/reading/position_store.dart';
 import 'package:path/path.dart' as p;
 
 /// The reading positions of the library at [root].
-final class ReadingPositions implements PositionStore {
+final class ReadingPositions implements PositionStore, ComicChoiceStore {
   /// The positions of the library whose absolute path is [root].
   const new(this.root);
 
@@ -48,6 +55,9 @@ final class ReadingPositions implements PositionStore {
 
   /// The key a file's look-up language is kept under, in its entry.
   static const String languageKey = 'language';
+
+  /// The key the choice made for a comic is kept under, in its entry.
+  static const String comicKey = 'comic';
 
   LibraryStateFile get _state => LibraryStateFile(root, filePath);
 
@@ -71,9 +81,10 @@ final class ReadingPositions implements PositionStore {
       atKey: (at ?? DateTime.now()).toUtc().toIso8601String(),
     };
     return _state.update((entries) {
-      // The language chosen for the file is not a place: it stays.
+      // The language and the comic's choice are not a place: they stay.
       final language = _languageOf(entries[path]);
-      entries[path] = {...entry, languageKey: ?language};
+      final comic = _comicOf(entries[path]);
+      entries[path] = {...entry, languageKey: ?language, comicKey: ?comic};
       return true;
     });
   }
@@ -97,6 +108,43 @@ final class ReadingPositions implements PositionStore {
       };
       return true;
     });
+  }
+
+  /// What was chosen for the comic at [path], library-relative; an empty
+  /// choice when nothing was.
+  @override
+  Future<ComicChoice> comicChoice(String path) async =>
+      ComicChoice.fromJson(_comicOf((await _state.read([path]))[path]));
+
+  /// Keeps [choice] for the comic at [path], library-relative; an empty one
+  /// takes it away, and with it an entry that held nothing else. The place
+  /// and its time are left as they are: choosing is not reading, and must
+  /// not outdate the place another device wrote.
+  @override
+  Future<void> setComicChoice(String path, ComicChoice choice) {
+    final json = choice.isEmpty ? null : choice.toJson();
+    return _state.update((entries) {
+      final entry = entries[path];
+      if (ComicChoice.fromJson(_comicOf(entry)) == ComicChoice.fromJson(json)) {
+        return false;
+      }
+      final kept = {if (entry is Map) ...entry.cast<String, Object?>()}
+        ..remove(comicKey);
+      if (json != null) kept[comicKey] = json;
+      if (kept.isEmpty) {
+        entries.remove(path);
+      } else {
+        entries[path] = kept;
+      }
+      return true;
+    });
+  }
+
+  /// The choice an entry holds, as it reads back; null when none, or when
+  /// none of it reads.
+  static Map<String, Object?>? _comicOf(Object? entry) {
+    final json = ComicChoice.fromJson(entry is Map ? entry[comicKey] : null);
+    return json.isEmpty ? null : json.toJson();
   }
 
   static String? _languageOf(Object? entry) {

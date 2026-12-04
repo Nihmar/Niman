@@ -1,3 +1,6 @@
+import 'package:niman/src/comic/comic_look.dart';
+import 'package:niman/src/comic/comic_look_theme.dart';
+import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/core/app_theme.dart';
 import 'package:niman/src/core/custom_theme.dart';
 import 'package:niman/src/core/logging.dart';
@@ -93,5 +96,14 @@ final class SessionThemes {
       (id) async => await CustomThemeRepo(await appDatabase()).byId(id),
     );
     EpubLooks.apply(look, theme: theme);
+  }
+
+  /// Puts [look] on screen with the theme it names, as the books' is.
+  Future<void> publishComicLook(ComicLook look) async {
+    final theme = await resolveComicTheme(
+      look,
+      (id) async => await CustomThemeRepo(await appDatabase()).byId(id),
+    );
+    ComicLooks.apply(look, theme: theme);
   }
 }

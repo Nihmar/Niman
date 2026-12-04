@@ -14,10 +14,19 @@
 /// EPUB, and an EPUB CFI addresses the XHTML the reader does not keep).
 /// Keys a place does not know are passed over: `#page=3&height=400`, an
 /// Obsidian embed's, is page 3.
+///
+/// A page of a comic (#1420) may name an area of it,
+/// `page=12&area=52,27,96,50`: the left, top, right and bottom edges, in
+/// percent of the page. An area is something a link or a mark points at,
+/// never a place a reader is left at, so it is not in the JSON.
 library;
 
 import 'package:meta/meta.dart';
 import 'package:niman/src/core/percent.dart';
+
+/// An area of a page, in percent of its width and height (0 to 100, at most
+/// one decimal), the left and top edges before the right and bottom ones.
+typedef PageArea = ({double left, double top, double right, double bottom});
 
 /// Where a reader is in a document.
 @immutable
@@ -56,7 +65,11 @@ sealed class BookLocation {
     if (page != null) {
       return page < 1
           ? null
-          : PdfLocation(page: page, chars: _range(values['chars']));
+          : PdfLocation(
+              page: page,
+              chars: _range(values['chars']),
+              area: _area(values['area']),
+            );
     }
     final chapter = values['chapter'];
     if (chapter == null || chapter.isEmpty) return null;
@@ -75,6 +88,31 @@ sealed class BookLocation {
     final start = int.parse(match[1]!);
     final end = int.parse(match[2]!);
     return end < start ? null : (start: start, end: end);
+  }
+
+  /// The area `area=52,27,96,50` spells, or null: four numbers from 0 to
+  /// 100, the right edge past the left and the bottom past the top, kept to
+  /// one decimal.
+  static PageArea? _area(String? value) {
+    final parts = (value ?? '').split(',');
+    if (parts.length != 4) return null;
+    final edges = <double>[];
+    for (final part in parts) {
+      final edge = double.tryParse(part.trim());
+      if (edge == null || !edge.isFinite || edge < 0 || edge > 100) return null;
+      edges.add((edge * 10).round() / 10);
+    }
+    if (edges[2] <= edges[0] || edges[3] <= edges[1]) return null;
+    return (left: edges[0], top: edges[1], right: edges[2], bottom: edges[3]);
+  }
+
+  /// [area] as `52,27,96,50`: each edge to one decimal, left off when whole.
+  static String _areaText(PageArea area) =>
+      [area.left, area.top, area.right, area.bottom].map(_percent).join(',');
+
+  static String _percent(double edge) {
+    final text = edge.toStringAsFixed(1);
+    return text.endsWith('.0') ? text.substring(0, text.length - 2) : text;
   }
 
   /// The place as a link's fragment (without its `#`), which
@@ -103,11 +141,12 @@ sealed class BookLocation {
 }
 
 /// A place in a PDF: its page, and how far down it the view's top is; or,
-/// for a passage (#284), its characters in the page's text.
+/// for a passage (#284), its characters in the page's text. A comic's page
+/// is a place of the same kind (#1420), and may name an [area] of itself.
 final class PdfLocation extends BookLocation {
   /// The place [fraction] of the way down [page], counted from 1, or the
-  /// passage [chars] of it.
-  const new({required this.page, this.fraction = 0, this.chars});
+  /// passage [chars] of it, or the [area] of it.
+  const new({required this.page, this.fraction = 0, this.chars, this.area});
 
   /// The page, the first being 1.
   final int page;
@@ -119,14 +158,24 @@ final class PdfLocation extends BookLocation {
   /// excluded; null for the page, or a place on it.
   final ({int start, int end})? chars;
 
+  /// An area of the page, for a link or a mark to point at; null for the
+  /// page, or a place on it. Never kept as a position, so not in
+  /// [toJson].
+  final PageArea? area;
+
   @override
   Map<String, Object?> toJson() => {'page': page, 'fraction': fraction};
 
   @override
-  String toFragment() => switch (chars) {
-    (:final start, :final end) => 'page=$page&chars=$start-$end',
-    null => 'page=$page',
-  };
+  String toFragment() {
+    final place = switch (chars) {
+      (:final start, :final end) => 'page=$page&chars=$start-$end',
+      null => 'page=$page',
+    };
+    return area == null
+        ? place
+        : '$place&area=${BookLocation._areaText(area!)}';
+  }
 
   @override
   bool isNear(BookLocation? other) =>
@@ -139,13 +188,14 @@ final class PdfLocation extends BookLocation {
       other is PdfLocation &&
       other.page == page &&
       other.fraction == fraction &&
-      other.chars == chars;
+      other.chars == chars &&
+      other.area == area;
 
   @override
-  int get hashCode => Object.hash(page, fraction, chars);
+  int get hashCode => Object.hash(page, fraction, chars, area);
 
   @override
-  String toString() => 'PdfLocation($page, $fraction, $chars)';
+  String toString() => 'PdfLocation($page, $fraction, $chars, $area)';
 }
 
 /// A place in an EPUB: a chapter, a line of the chapter's text, and how far
