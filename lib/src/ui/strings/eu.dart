@@ -5630,4 +5630,66 @@ final class BasqueStrings extends Strings {
   String get comicMoreTooltip => 'Komiki honetarako gehiago';
   @override
   String get comicProgressHint => 'Sakatu edo arrastatu orri batera joateko';
+  @override
+  String get comicAppliesTo => 'Hauei aplikatzen zaie';
+  @override
+  String get comicScopeThis => 'Komiki hau';
+  @override
+  String get comicScopeLibrary => 'Liburutegi honetako komiki guztiak';
+  @override
+  String get comicScopeDevice => 'Kanpotik irekitako komiki guztiak';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: aukera hauek hemen bakarrik balio dute.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Liburutegi honetako komiki bakoitzaren abiapuntua.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Liburutegi batetik kanpo irekitako komiki bakoitzaren abiapuntua, gailu '
+      'honetan.';
+  @override
+  String get comicModeTitle => 'Irakurketa';
+  @override
+  String get comicModePages => 'Orri bat aldiz';
+  @override
+  String get comicModeStream => 'Jario jarraitua';
+  @override
+  String get comicAxisTitle => 'Orriak pasatzen dira';
+  @override
+  String get comicAxisHorizontal => 'Horizontalki';
+  @override
+  String get comicAxisVertical => 'Bertikalki';
+  @override
+  String get comicDirectionTitle => 'Norabidea';
+  @override
+  String get comicDirectionLtr => 'Ezkerretik eskuinera';
+  @override
+  String get comicDirectionRtl => 'Eskuinetik ezkerrera';
+  @override
+  String get comicSpreadsTitle => 'Orri bikoitzak';
+  @override
+  String get comicSpreadsNever => 'Inoiz ez';
+  @override
+  String get comicSpreadsWide => 'Pantaila zabalean';
+  @override
+  String get comicSpreadsAlways => 'Beti';
+  @override
+  String get comicCoverAloneTitle => 'Azala bakarrik';
+  @override
+  String get comicCoverAloneHint =>
+      'Bikoteak orri bat lekuz aldatzen ditu, orri bikoitzak bat etortzen ez '
+      'badira.';
+  @override
+  String get comicRecognisedManga => 'ComicInfo-tik manga gisa ezagutua';
+  @override
+  String get comicRecognisedWebtoon => 'Webtoon gisa ezagutua';
+  @override
+  String get comicRecognisedStrips => 'Bere orriak zerrenda luzeak dira';
+  @override
+  String get comicUseLibraryLook => 'Erabili liburutegiaren itxura';
+  @override
+  String get comicUseDeviceLook => 'Erabili kanpotik irekitako komikien itxura';
+  @override
+  String get comicLookSubtitle => 'Orriak edo jarioa, norabidea, gaia';
 }

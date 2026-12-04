@@ -5627,4 +5627,67 @@ final class DutchStrings extends Strings {
   String get comicMoreTooltip => 'Meer voor deze strip';
   @override
   String get comicProgressHint => 'Tik of sleep om naar een pagina te gaan';
+  @override
+  String get comicAppliesTo => 'Geldt voor';
+  @override
+  String get comicScopeThis => 'Deze strip';
+  @override
+  String get comicScopeLibrary => 'Alle strips in deze bibliotheek';
+  @override
+  String get comicScopeDevice => 'Alle van buitenaf geopende strips';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: deze keuzes gelden alleen hier.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Het uitgangspunt van elke strip in deze bibliotheek.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Het uitgangspunt van elke strip die van buiten een bibliotheek wordt '
+      'geopend, op dit apparaat.';
+  @override
+  String get comicModeTitle => 'Lezen';
+  @override
+  String get comicModePages => 'Eén pagina tegelijk';
+  @override
+  String get comicModeStream => 'Doorlopende stroom';
+  @override
+  String get comicAxisTitle => "Pagina's bladeren";
+  @override
+  String get comicAxisHorizontal => 'Horizontaal';
+  @override
+  String get comicAxisVertical => 'Verticaal';
+  @override
+  String get comicDirectionTitle => 'Richting';
+  @override
+  String get comicDirectionLtr => 'Van links naar rechts';
+  @override
+  String get comicDirectionRtl => 'Van rechts naar links';
+  @override
+  String get comicSpreadsTitle => "Dubbele pagina's";
+  @override
+  String get comicSpreadsNever => 'Nooit';
+  @override
+  String get comicSpreadsWide => 'Op een breed scherm';
+  @override
+  String get comicSpreadsAlways => 'Altijd';
+  @override
+  String get comicCoverAloneTitle => 'De omslag apart';
+  @override
+  String get comicCoverAloneHint =>
+      "Verschuift de paren met één pagina als de dubbele pagina's niet "
+      'kloppen.';
+  @override
+  String get comicRecognisedManga => 'Herkend als manga via de ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Herkend als webtoon';
+  @override
+  String get comicRecognisedStrips => "De pagina's zijn lange stroken";
+  @override
+  String get comicUseLibraryLook => 'Gebruik het uiterlijk van de bibliotheek';
+  @override
+  String get comicUseDeviceLook =>
+      'Gebruik het uiterlijk van de van buitenaf geopende strips';
+  @override
+  String get comicLookSubtitle => "Pagina's of stroom, richting, thema";
 }

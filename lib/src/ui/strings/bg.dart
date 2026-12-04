@@ -5591,4 +5591,66 @@ final class BulgarianStrings extends Strings {
   @override
   String get comicProgressHint =>
       'Докоснете или плъзнете, за да отидете на страница';
+  @override
+  String get comicAppliesTo => 'Важи за';
+  @override
+  String get comicScopeThis => 'Този комикс';
+  @override
+  String get comicScopeLibrary => 'Всички комикси в тази библиотека';
+  @override
+  String get comicScopeDevice => 'Всички комикси, отворени отвън';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: тези избори важат само тук.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Отправната точка на всеки комикс в тази библиотека.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Отправната точка на всеки комикс, отворен извън библиотека, на това '
+      'устройство.';
+  @override
+  String get comicModeTitle => 'Четене';
+  @override
+  String get comicModePages => 'По една страница';
+  @override
+  String get comicModeStream => 'Непрекъснат поток';
+  @override
+  String get comicAxisTitle => 'Страниците се обръщат';
+  @override
+  String get comicAxisHorizontal => 'Хоризонтално';
+  @override
+  String get comicAxisVertical => 'Вертикално';
+  @override
+  String get comicDirectionTitle => 'Посока';
+  @override
+  String get comicDirectionLtr => 'Отляво надясно';
+  @override
+  String get comicDirectionRtl => 'Отдясно наляво';
+  @override
+  String get comicSpreadsTitle => 'Двойни страници';
+  @override
+  String get comicSpreadsNever => 'Никога';
+  @override
+  String get comicSpreadsWide => 'На широк екран';
+  @override
+  String get comicSpreadsAlways => 'Винаги';
+  @override
+  String get comicCoverAloneTitle => 'Корицата отделно';
+  @override
+  String get comicCoverAloneHint =>
+      'Измества двойките с една страница, ако двойните страници не съвпадат.';
+  @override
+  String get comicRecognisedManga => 'Разпознат като манга по ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Разпознат като уебтуун';
+  @override
+  String get comicRecognisedStrips => 'Страниците му са дълги ленти';
+  @override
+  String get comicUseLibraryLook => 'Използвай облика на библиотеката';
+  @override
+  String get comicUseDeviceLook =>
+      'Използвай облика на комиксите, отворени отвън';
+  @override
+  String get comicLookSubtitle => 'Страници или поток, посока, тема';
 }

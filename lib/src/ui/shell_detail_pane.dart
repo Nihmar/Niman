@@ -10,6 +10,7 @@ import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/attachment_view.dart';
+import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/detail_deck.dart';
 import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/note_editor_options.dart';
@@ -86,7 +87,7 @@ final class ShellDetailPane extends StatelessWidget {
 
   /// Opens the sheet that sets how the comics look and read (#1420), from
   /// the button's place.
-  final ValueChanged<Rect?>? onEditComicLook;
+  final ComicLookRequest? onEditComicLook;
 
   /// Keeps the books' text size a pinch or a zoom key reached (#538).
   final ValueChanged<double>? onEpubTextScale;

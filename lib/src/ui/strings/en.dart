@@ -5495,4 +5495,66 @@ final class EnglishStrings extends Strings {
   String get comicMoreTooltip => 'More for this comic';
   @override
   String get comicProgressHint => 'Tap or drag to go to a page';
+  @override
+  String get comicAppliesTo => 'Applies to';
+  @override
+  String get comicScopeThis => 'This comic';
+  @override
+  String get comicScopeLibrary => 'All comics in this library';
+  @override
+  String get comicScopeDevice => 'All comics opened from outside';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: these choices apply only here.';
+  @override
+  String get comicScopeLibraryHint =>
+      'The starting point of every comic in this library.';
+  @override
+  String get comicScopeDeviceHint =>
+      'The starting point of every comic opened from outside a library, on '
+      'this device.';
+  @override
+  String get comicModeTitle => 'Reading';
+  @override
+  String get comicModePages => 'One page at a time';
+  @override
+  String get comicModeStream => 'Continuous stream';
+  @override
+  String get comicAxisTitle => 'Pages turn';
+  @override
+  String get comicAxisHorizontal => 'Horizontally';
+  @override
+  String get comicAxisVertical => 'Vertically';
+  @override
+  String get comicDirectionTitle => 'Direction';
+  @override
+  String get comicDirectionLtr => 'Left to right';
+  @override
+  String get comicDirectionRtl => 'Right to left';
+  @override
+  String get comicSpreadsTitle => 'Two-page spreads';
+  @override
+  String get comicSpreadsNever => 'Never';
+  @override
+  String get comicSpreadsWide => 'On a wide screen';
+  @override
+  String get comicSpreadsAlways => 'Always';
+  @override
+  String get comicCoverAloneTitle => 'The cover alone';
+  @override
+  String get comicCoverAloneHint =>
+      'Shifts the pairs by a page, if the double pages do not line up.';
+  @override
+  String get comicRecognisedManga => 'Recognised as a manga from its ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Recognised as a webtoon';
+  @override
+  String get comicRecognisedStrips => 'Its pages are long strips';
+  @override
+  String get comicUseLibraryLook => "Use the library's look";
+  @override
+  String get comicUseDeviceLook =>
+      'Use the look of the comics opened from outside';
+  @override
+  String get comicLookSubtitle => 'Pages or stream, direction, theme';
 }

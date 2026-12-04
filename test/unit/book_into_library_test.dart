@@ -43,6 +43,15 @@ void main() {
       expect(bookFileName('/cache/x', 'Dune v1.2'), 'Dune v1.2.epub');
     });
 
+    test('keeps a comic’s own extension, lower-cased (#1420)', () {
+      expect(bookFileName('/cache/x', 'Orion 01.CBZ'), 'Orion 01.cbz');
+      expect(bookFileName('/cache/x', 'a.cbr'), 'a.cbr');
+      expect(bookFileName('/cache/17-b.cb7', null), '17-b.cb7');
+      expect(bookFileName(r'C:\comics\c.cbt', null), 'c.cbt');
+      expect(bookFileName('/cache/x', 'msf:12.cbz'), 'msf12.cbz');
+      expect(bookFileName('/cache/x', '???.cbz'), 'Book.cbz');
+    });
+
     test('is a name the library can hold', () {
       expect(bookFileName('/cache/x', r'a/b\c?.epub'), 'c.epub');
       expect(bookFileName('/cache/x', '???.epub'), 'Book.epub');
@@ -57,6 +66,27 @@ void main() {
       expect(copy.readAsStringSync(), 'the book');
       expect(source.existsSync(), isTrue, reason: 'the source is not moved');
     });
+
+    test(
+      'keeps a comic under its extension, free names and reuse alike',
+      () async {
+        final comic = File(p.join(dir.path, 'cache', '9-Orion.cbz'))
+          ..writeAsStringSync('the comic');
+        Future<BookAdded> addComic() => addBookToLibrary(
+          libraryRoot: library.path,
+          folder: 'Comics',
+          source: comic.path,
+          fileName: bookFileName(comic.path, 'Orion 01.CBZ'),
+        );
+        expect(await addComic(), (path: 'Comics/Orion 01.cbz', reused: false));
+        expect(await addComic(), (path: 'Comics/Orion 01.cbz', reused: true));
+        expect(
+          File(p.join(library.path, 'Comics', 'Orion 01.cbz'))
+              .readAsStringSync(),
+          'the comic',
+        );
+      },
+    );
 
     test('puts it at the top for the empty folder', () async {
       expect(await add(''), (path: 'Dune.epub', reused: false));

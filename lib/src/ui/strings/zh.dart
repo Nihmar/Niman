@@ -5028,4 +5028,60 @@ final class ChineseStrings extends Strings {
   String get comicMoreTooltip => '此漫画的更多操作';
   @override
   String get comicProgressHint => '点按或拖动以跳转到某页';
+  @override
+  String get comicAppliesTo => '适用于';
+  @override
+  String get comicScopeThis => '此漫画';
+  @override
+  String get comicScopeLibrary => '此文库中的所有漫画';
+  @override
+  String get comicScopeDevice => '从外部打开的所有漫画';
+  @override
+  String comicScopeThisHint(String name) => '$name：这些选择仅在此处有效。';
+  @override
+  String get comicScopeLibraryHint => '此文库中每部漫画的起点。';
+  @override
+  String get comicScopeDeviceHint => '此设备上从文库外部打开的每部漫画的起点。';
+  @override
+  String get comicModeTitle => '阅读';
+  @override
+  String get comicModePages => '一次一页';
+  @override
+  String get comicModeStream => '连续滚动';
+  @override
+  String get comicAxisTitle => '翻页方向';
+  @override
+  String get comicAxisHorizontal => '水平';
+  @override
+  String get comicAxisVertical => '垂直';
+  @override
+  String get comicDirectionTitle => '阅读方向';
+  @override
+  String get comicDirectionLtr => '从左到右';
+  @override
+  String get comicDirectionRtl => '从右到左';
+  @override
+  String get comicSpreadsTitle => '双页展开';
+  @override
+  String get comicSpreadsNever => '从不';
+  @override
+  String get comicSpreadsWide => '在宽屏上';
+  @override
+  String get comicSpreadsAlways => '始终';
+  @override
+  String get comicCoverAloneTitle => '封面单独显示';
+  @override
+  String get comicCoverAloneHint => '如果双页对不上，则将配对错开一页。';
+  @override
+  String get comicRecognisedManga => '根据 ComicInfo 识别为 manga';
+  @override
+  String get comicRecognisedWebtoon => '识别为 webtoon';
+  @override
+  String get comicRecognisedStrips => '其页面为长条图';
+  @override
+  String get comicUseLibraryLook => '使用文库的外观';
+  @override
+  String get comicUseDeviceLook => '使用从外部打开的漫画的外观';
+  @override
+  String get comicLookSubtitle => '分页或连续、方向、主题';
 }

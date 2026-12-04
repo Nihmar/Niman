@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/week_start.dart';
@@ -9,6 +10,8 @@ import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/close_to_tray.dart';
+import 'package:niman/src/ui/comic_labels.dart';
+import 'package:niman/src/ui/comic_look_sheet.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/settings_area.dart';
@@ -18,7 +21,8 @@ import 'package:niman/src/ui/settings_slider_row.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The Appearance area of the settings home (issue #104): the app's own
-/// look — language, the interface text size, the books' own look (#280)
+/// look — language, the interface text size, the books' own look (#280), the
+/// comics' (#1420)
 /// and, on the desktops, what the window's × does. The colors have their
 /// own area (issue #269).
 final class SettingsAppearanceScreen extends StatefulWidget {
@@ -42,6 +46,7 @@ final class _SettingsAppearanceScreenState
   WeekStart _weekStart = WeekStart.system;
   double _uiTextScale = defaultTextScale;
   EpubLook _epubLook = const EpubLook();
+  ComicLook _comicLook = const ComicLook();
   bool _closeToTray = true;
 
   /// The tray is the desktops': elsewhere there is nothing to close into.
@@ -64,6 +69,7 @@ final class _SettingsAppearanceScreenState
     final weekStart = await controller.librarySettings.weekStart;
     final uiTextScale = await controller.librarySettings.uiTextScale;
     final epubLook = await controller.librarySettings.epubLook;
+    final comicLook = await controller.librarySettings.comicLook;
     final closeToTray = await controller.appSettings.closeToTray;
     if (!mounted) return;
     setState(() {
@@ -71,6 +77,7 @@ final class _SettingsAppearanceScreenState
       _weekStart = weekStart;
       _uiTextScale = uiTextScale;
       _epubLook = epubLook;
+      _comicLook = comicLook;
       _closeToTray = closeToTray;
     });
   }
@@ -155,6 +162,15 @@ final class _SettingsAppearanceScreenState
     if (mounted) setState(() => _epubLook = look);
   }
 
+  /// The sheet the comic's look button opens, over all the comics: there is
+  /// no comic here to set. A pointer's menu grows from the row, [anchor].
+  Future<void> _editComicLook(Rect? anchor) async {
+    final controller = widget.controller;
+    await showComicLookSheet(context, session: controller, anchor: anchor);
+    final look = await controller.librarySettings.comicLook;
+    if (mounted) setState(() => _comicLook = look);
+  }
+
   Future<void> _setCloseToTray({required bool enabled}) async {
     await widget.controller.appSettings.setCloseToTray(enabled: enabled);
     CloseToTray.enabled.value = enabled;
@@ -225,6 +241,19 @@ final class _SettingsAppearanceScreenState
                 subtitle: AppStrings.epubLookSubtitle,
                 value: epubLookSummary(_epubLook),
                 onTap: () => unawaited(_editEpubLook(menuAnchorOf(row))),
+              ),
+            ),
+          ),
+          // The comics' own look (#1420): the sheet holds the clock and the
+          // battery too, which the books have rows of their own for.
+          HighlightRow(
+            key: SettingsKeys.comicLook,
+            child: Builder(
+              builder: (row) => SettingsValueRow(
+                title: AppStrings.comicLookTitle,
+                subtitle: AppStrings.comicLookSubtitle,
+                value: comicLookSummary(_comicLook),
+                onTap: () => unawaited(_editComicLook(menuAnchorOf(row))),
               ),
             ),
           ),

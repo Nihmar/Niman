@@ -5607,4 +5607,66 @@ final class AlbanianStrings extends Strings {
   @override
   String get comicProgressHint =>
       'Prekni ose tërhiqni për të shkuar te një faqe';
+  @override
+  String get comicAppliesTo => 'Vlen për';
+  @override
+  String get comicScopeThis => 'Këtë komik';
+  @override
+  String get comicScopeLibrary => 'Të gjithë komiksat e kësaj biblioteke';
+  @override
+  String get comicScopeDevice => 'Të gjithë komiksat e hapur nga jashtë';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: këto zgjedhje vlejnë vetëm këtu.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Pika e nisjes e çdo komiku të kësaj biblioteke.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Pika e nisjes e çdo komiku të hapur jashtë një biblioteke, në këtë '
+      'pajisje.';
+  @override
+  String get comicModeTitle => 'Leximi';
+  @override
+  String get comicModePages => 'Një faqe në herë';
+  @override
+  String get comicModeStream => 'Rrjedhë e vazhdueshme';
+  @override
+  String get comicAxisTitle => 'Faqet kthehen';
+  @override
+  String get comicAxisHorizontal => 'Horizontalisht';
+  @override
+  String get comicAxisVertical => 'Vertikalisht';
+  @override
+  String get comicDirectionTitle => 'Drejtimi';
+  @override
+  String get comicDirectionLtr => 'Nga e majta në të djathtë';
+  @override
+  String get comicDirectionRtl => 'Nga e djathta në të majtë';
+  @override
+  String get comicSpreadsTitle => 'Dy faqe krah për krah';
+  @override
+  String get comicSpreadsNever => 'Kurrë';
+  @override
+  String get comicSpreadsWide => 'Në ekran të gjerë';
+  @override
+  String get comicSpreadsAlways => 'Gjithmonë';
+  @override
+  String get comicCoverAloneTitle => 'Kopertina vetëm';
+  @override
+  String get comicCoverAloneHint =>
+      'I zhvendos çiftet me një faqe, nëse faqet e dyfishta nuk përputhen.';
+  @override
+  String get comicRecognisedManga => 'Njohur si manga nga ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Njohur si webtoon';
+  @override
+  String get comicRecognisedStrips => 'Faqet e tij janë shirita të gjatë';
+  @override
+  String get comicUseLibraryLook => 'Përdor pamjen e bibliotekës';
+  @override
+  String get comicUseDeviceLook =>
+      'Përdor pamjen e komiksave të hapur nga jashtë';
+  @override
+  String get comicLookSubtitle => 'Faqe ose rrjedhë, drejtimi, tema';
 }

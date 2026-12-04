@@ -10,9 +10,11 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/comic/comic_refused.dart';
 import 'package:niman/src/reading/outside_book_key.dart';
 import 'package:path/path.dart' as p;
 
+import '../fakes/comic_builder.dart';
 import '../fakes/epub_builder.dart';
 
 void main() {
@@ -116,5 +118,42 @@ void main() {
       chapters: [(path: 'one.xhtml', body: '<p>Another book.</p>')],
     ).path;
     expect(await outsideBookKey(one), isNot(await outsideBookKey(two)));
+  });
+
+  group('of a comic (#1420)', () {
+    String comic(String name, Map<String, Object> pages) =>
+        writeTestComic(p.join(dir.path, name), pages).path;
+
+    final pages = {'p1.png': testPng(4, 6), 'p2.png': testPng(5, 6)};
+
+    test('is the hash of its pages, not of its file', () async {
+      final key = await outsideBookKey(comic('a.cbz', pages));
+      expect(key, matches(RegExp(r'^sha256:[0-9a-f]{64}$')));
+      final file = File(p.join(dir.path, 'a.cbz')).readAsBytesSync();
+      expect(key, isNot('sha256:${sha256.convert(file)}'));
+    });
+
+    test('is the same for the same pages at another path and name', () async {
+      final first = await outsideBookKey(comic('a.cbz', pages));
+      final copy = await outsideBookKey(comic('cache-7731.cbz', pages));
+      expect(copy, first);
+    });
+
+    test('differs when a page differs', () async {
+      final first = await outsideBookKey(comic('a.cbz', pages));
+      final other = await outsideBookKey(
+        comic('b.cbz', {...pages, 'p2.png': testPng(7, 6)}),
+      );
+      expect(other, isNot(first));
+    });
+
+    test('is refused for a file that is no comic', () async {
+      final file = File(p.join(dir.path, 'not.cbz'))
+        ..writeAsStringSync('plain text');
+      await expectLater(
+        outsideBookKey(file.path),
+        throwsA(isA<ComicRefused>()),
+      );
+    });
   });
 }

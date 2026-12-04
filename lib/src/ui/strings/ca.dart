@@ -5645,4 +5645,66 @@ final class CatalanStrings extends Strings {
   String get comicMoreTooltip => 'Més per a aquest còmic';
   @override
   String get comicProgressHint => 'Toqueu o arrossegueu per anar a una pàgina';
+  @override
+  String get comicAppliesTo => "S'aplica a";
+  @override
+  String get comicScopeThis => 'Aquest còmic';
+  @override
+  String get comicScopeLibrary => "Tots els còmics d'aquesta biblioteca";
+  @override
+  String get comicScopeDevice => 'Tots els còmics oberts des de fora';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: aquestes opcions només valen aquí.';
+  @override
+  String get comicScopeLibraryHint =>
+      "El punt de partida de cada còmic d'aquesta biblioteca.";
+  @override
+  String get comicScopeDeviceHint =>
+      "El punt de partida de cada còmic obert des de fora d'una biblioteca, en "
+      'aquest dispositiu.';
+  @override
+  String get comicModeTitle => 'Lectura';
+  @override
+  String get comicModePages => 'Una pàgina cada cop';
+  @override
+  String get comicModeStream => 'Flux continu';
+  @override
+  String get comicAxisTitle => 'Les pàgines passen';
+  @override
+  String get comicAxisHorizontal => 'Horitzontalment';
+  @override
+  String get comicAxisVertical => 'Verticalment';
+  @override
+  String get comicDirectionTitle => 'Direcció';
+  @override
+  String get comicDirectionLtr => "D'esquerra a dreta";
+  @override
+  String get comicDirectionRtl => 'De dreta a esquerra';
+  @override
+  String get comicSpreadsTitle => 'Pàgines dobles';
+  @override
+  String get comicSpreadsNever => 'Mai';
+  @override
+  String get comicSpreadsWide => 'En pantalla ampla';
+  @override
+  String get comicSpreadsAlways => 'Sempre';
+  @override
+  String get comicCoverAloneTitle => 'La coberta sola';
+  @override
+  String get comicCoverAloneHint =>
+      'Desplaça les parelles una pàgina, si les pàgines dobles no quadren.';
+  @override
+  String get comicRecognisedManga => 'Reconegut com a manga pel seu ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Reconegut com a webtoon';
+  @override
+  String get comicRecognisedStrips => 'Les seves pàgines són tires llargues';
+  @override
+  String get comicUseLibraryLook => "Usa l'aspecte de la biblioteca";
+  @override
+  String get comicUseDeviceLook =>
+      "Usa l'aspecte dels còmics oberts des de fora";
+  @override
+  String get comicLookSubtitle => 'Pàgines o flux, direcció, tema';
 }

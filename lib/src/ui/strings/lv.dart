@@ -5569,4 +5569,65 @@ final class LatvianStrings extends Strings {
   @override
   String get comicProgressHint =>
       'Pieskarieties vai velciet, lai pārietu uz lapu';
+  @override
+  String get comicAppliesTo => 'Attiecas uz';
+  @override
+  String get comicScopeThis => 'Šo komiksu';
+  @override
+  String get comicScopeLibrary => 'Visiem šīs bibliotēkas komiksiem';
+  @override
+  String get comicScopeDevice => 'Visiem no ārpuses atvērtajiem komiksiem';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: šīs izvēles attiecas tikai uz šo komiksu.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Katra šīs bibliotēkas komiksa sākuma punkts.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Katra ārpus bibliotēkas atvērta komiksa sākuma punkts šajā ierīcē.';
+  @override
+  String get comicModeTitle => 'Lasīšana';
+  @override
+  String get comicModePages => 'Viena lappuse vienlaikus';
+  @override
+  String get comicModeStream => 'Nepārtraukta plūsma';
+  @override
+  String get comicAxisTitle => 'Lappuses šķir';
+  @override
+  String get comicAxisHorizontal => 'Horizontāli';
+  @override
+  String get comicAxisVertical => 'Vertikāli';
+  @override
+  String get comicDirectionTitle => 'Virziens';
+  @override
+  String get comicDirectionLtr => 'No kreisās uz labo';
+  @override
+  String get comicDirectionRtl => 'No labās uz kreiso';
+  @override
+  String get comicSpreadsTitle => 'Divu lappušu izvērsumi';
+  @override
+  String get comicSpreadsNever => 'Nekad';
+  @override
+  String get comicSpreadsWide => 'Platā ekrānā';
+  @override
+  String get comicSpreadsAlways => 'Vienmēr';
+  @override
+  String get comicCoverAloneTitle => 'Vāks atsevišķi';
+  @override
+  String get comicCoverAloneHint =>
+      'Pārbīda pārus par vienu lappusi, ja dubultlappuses nesakrīt.';
+  @override
+  String get comicRecognisedManga => 'Atpazīts kā manga pēc ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Atpazīts kā webtoon';
+  @override
+  String get comicRecognisedStrips => 'Tā lappuses ir garas sloksnes';
+  @override
+  String get comicUseLibraryLook => 'Izmantot bibliotēkas izskatu';
+  @override
+  String get comicUseDeviceLook =>
+      'Izmantot no ārpuses atvērto komiksu izskatu';
+  @override
+  String get comicLookSubtitle => 'Lappuses vai plūsma, virziens, motīvs';
 }

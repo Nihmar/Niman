@@ -5589,4 +5589,66 @@ final class BosnianStrings extends Strings {
   @override
   String get comicProgressHint =>
       'Dodirnite ili prevucite da idete na stranicu';
+  @override
+  String get comicAppliesTo => 'Vrijedi za';
+  @override
+  String get comicScopeThis => 'Ovaj strip';
+  @override
+  String get comicScopeLibrary => 'Svi stripovi u ovoj biblioteci';
+  @override
+  String get comicScopeDevice => 'Svi stripovi otvoreni izvana';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: ovi izbori vrijede samo ovdje.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Polazna tačka svakog stripa u ovoj biblioteci.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Polazna tačka svakog stripa otvorenog izvan biblioteke, na ovom '
+      'uređaju.';
+  @override
+  String get comicModeTitle => 'Čitanje';
+  @override
+  String get comicModePages => 'Jedna stranica odjednom';
+  @override
+  String get comicModeStream => 'Neprekidan tok';
+  @override
+  String get comicAxisTitle => 'Stranice se okreću';
+  @override
+  String get comicAxisHorizontal => 'Horizontalno';
+  @override
+  String get comicAxisVertical => 'Vertikalno';
+  @override
+  String get comicDirectionTitle => 'Smjer';
+  @override
+  String get comicDirectionLtr => 'S lijeva na desno';
+  @override
+  String get comicDirectionRtl => 'S desna na lijevo';
+  @override
+  String get comicSpreadsTitle => 'Dvostrani prikaz';
+  @override
+  String get comicSpreadsNever => 'Nikad';
+  @override
+  String get comicSpreadsWide => 'Na širokom ekranu';
+  @override
+  String get comicSpreadsAlways => 'Uvijek';
+  @override
+  String get comicCoverAloneTitle => 'Naslovnica sama';
+  @override
+  String get comicCoverAloneHint =>
+      'Pomjera parove za jednu stranicu ako se dvostrane stranice ne '
+      'poklapaju.';
+  @override
+  String get comicRecognisedManga => 'Prepoznat kao manga prema ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Prepoznat kao webtoon';
+  @override
+  String get comicRecognisedStrips => 'Njegove stranice su dugačke trake';
+  @override
+  String get comicUseLibraryLook => 'Koristi izgled biblioteke';
+  @override
+  String get comicUseDeviceLook => 'Koristi izgled stripova otvorenih izvana';
+  @override
+  String get comicLookSubtitle => 'Stranice ili tok, smjer, tema';
 }

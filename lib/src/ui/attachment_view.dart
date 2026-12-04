@@ -22,6 +22,7 @@ import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
 import 'package:niman/src/ui/attachment_picture.dart';
+import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/comic_pane.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
@@ -101,7 +102,7 @@ final class AttachmentView extends StatelessWidget {
 
   /// Opens the sheet that sets how the comics look and read
   /// ([ComicPane.onEditLook]).
-  final ValueChanged<Rect?>? onEditComicLook;
+  final ComicLookRequest? onEditComicLook;
 
   /// Keeps the books' text size a pinch or a zoom key reached
   /// ([EpubPane.onTextScale]).

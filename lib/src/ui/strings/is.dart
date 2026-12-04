@@ -5559,4 +5559,66 @@ final class IcelandicStrings extends Strings {
   String get comicMoreTooltip => 'Meira fyrir þessa teiknimyndasögu';
   @override
   String get comicProgressHint => 'Pikkaðu eða dragðu til að fara á síðu';
+  @override
+  String get comicAppliesTo => 'Gildir um';
+  @override
+  String get comicScopeThis => 'Þessa teiknimyndasögu';
+  @override
+  String get comicScopeLibrary => 'Allar teiknimyndasögur í þessu bókasafni';
+  @override
+  String get comicScopeDevice => 'Allar teiknimyndasögur opnaðar utan frá';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: þessi val gilda aðeins hér.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Upphafspunktur hverrar teiknimyndasögu í þessu bókasafni.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Upphafspunktur hverrar teiknimyndasögu sem er opnuð utan bókasafns, á '
+      'þessu tæki.';
+  @override
+  String get comicModeTitle => 'Lestur';
+  @override
+  String get comicModePages => 'Ein síða í einu';
+  @override
+  String get comicModeStream => 'Samfellt flæði';
+  @override
+  String get comicAxisTitle => 'Síðum er flett';
+  @override
+  String get comicAxisHorizontal => 'Lárétt';
+  @override
+  String get comicAxisVertical => 'Lóðrétt';
+  @override
+  String get comicDirectionTitle => 'Stefna';
+  @override
+  String get comicDirectionLtr => 'Frá vinstri til hægri';
+  @override
+  String get comicDirectionRtl => 'Frá hægri til vinstri';
+  @override
+  String get comicSpreadsTitle => 'Opnur með tveimur síðum';
+  @override
+  String get comicSpreadsNever => 'Aldrei';
+  @override
+  String get comicSpreadsWide => 'Á breiðum skjá';
+  @override
+  String get comicSpreadsAlways => 'Alltaf';
+  @override
+  String get comicCoverAloneTitle => 'Kápan ein og sér';
+  @override
+  String get comicCoverAloneHint =>
+      'Færir pörin um eina síðu ef tvöföldu síðurnar passa ekki saman.';
+  @override
+  String get comicRecognisedManga => 'Greind sem manga út frá ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Greind sem webtoon';
+  @override
+  String get comicRecognisedStrips => 'Síðurnar eru langar ræmur';
+  @override
+  String get comicUseLibraryLook => 'Nota útlit bókasafnsins';
+  @override
+  String get comicUseDeviceLook =>
+      'Nota útlit teiknimyndasagna sem opnaðar eru utan frá';
+  @override
+  String get comicLookSubtitle => 'Síður eða flæði, stefna, þema';
 }

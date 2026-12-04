@@ -17,6 +17,7 @@ import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
+import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/comic_pane_state.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/full_screen.dart';
@@ -62,8 +63,9 @@ final class ComicPane extends StatefulWidget {
 
   /// Opens the sheet that sets how the comics look; null leaves its button
   /// on the row, disabled. It is handed the button's place on screen, for a
-  /// pointer's menu to grow from.
-  final ValueChanged<Rect?>? onEditLook;
+  /// pointer's menu to grow from, and the comic, whose own choices the sheet
+  /// sets.
+  final ComicLookRequest? onEditLook;
 
   /// Where the library keeps its reading positions, and the choice made for
   /// each comic; null keeps none, and the comic opens at its first page.

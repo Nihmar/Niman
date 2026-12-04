@@ -5564,4 +5564,63 @@ final class CzechStrings extends Strings {
   String get comicMoreTooltip => 'Další akce pro tento komiks';
   @override
   String get comicProgressHint => 'Klepnutím nebo tažením přejdete na stranu';
+  @override
+  String get comicAppliesTo => 'Platí pro';
+  @override
+  String get comicScopeThis => 'Tento komiks';
+  @override
+  String get comicScopeLibrary => 'Všechny komiksy v této knihovně';
+  @override
+  String get comicScopeDevice => 'Všechny komiksy otevřené zvenčí';
+  @override
+  String comicScopeThisHint(String name) => '$name: tyto volby platí jen tady.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Výchozí bod každého komiksu v této knihovně.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Výchozí bod každého komiksu otevřeného mimo knihovnu na tomto zařízení.';
+  @override
+  String get comicModeTitle => 'Čtení';
+  @override
+  String get comicModePages => 'Jedna stránka po druhé';
+  @override
+  String get comicModeStream => 'Souvislý proud';
+  @override
+  String get comicAxisTitle => 'Stránky se otáčejí';
+  @override
+  String get comicAxisHorizontal => 'Vodorovně';
+  @override
+  String get comicAxisVertical => 'Svisle';
+  @override
+  String get comicDirectionTitle => 'Směr';
+  @override
+  String get comicDirectionLtr => 'Zleva doprava';
+  @override
+  String get comicDirectionRtl => 'Zprava doleva';
+  @override
+  String get comicSpreadsTitle => 'Dvoustrany';
+  @override
+  String get comicSpreadsNever => 'Nikdy';
+  @override
+  String get comicSpreadsWide => 'Na širokém displeji';
+  @override
+  String get comicSpreadsAlways => 'Vždy';
+  @override
+  String get comicCoverAloneTitle => 'Obálka samostatně';
+  @override
+  String get comicCoverAloneHint =>
+      'Posune dvojice o stránku, pokud dvojstránky nesedí.';
+  @override
+  String get comicRecognisedManga => 'Rozpoznáno jako manga podle ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Rozpoznáno jako webtoon';
+  @override
+  String get comicRecognisedStrips => 'Jeho stránky jsou dlouhé pásy';
+  @override
+  String get comicUseLibraryLook => 'Použít vzhled knihovny';
+  @override
+  String get comicUseDeviceLook => 'Použít vzhled komiksů otevřených zvenčí';
+  @override
+  String get comicLookSubtitle => 'Stránky nebo proud, směr, motiv';
 }

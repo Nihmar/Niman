@@ -5627,4 +5627,66 @@ final class BelarusianStrings extends Strings {
   @override
   String get comicProgressHint =>
       'Дакраніцеся або правядзіце, каб перайсці да старонкі';
+  @override
+  String get comicAppliesTo => 'Ужываецца да';
+  @override
+  String get comicScopeThis => 'Гэты комікс';
+  @override
+  String get comicScopeLibrary => 'Усе коміксы гэтай бібліятэкі';
+  @override
+  String get comicScopeDevice => 'Усе коміксы, адкрытыя звонку';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: гэты выбар дзейнічае толькі тут.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Пачатковая кропка кожнага коміксу гэтай бібліятэкі.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Пачатковая кропка кожнага коміксу, адкрытага па-за бібліятэкай, на '
+      'гэтай прыладзе.';
+  @override
+  String get comicModeTitle => 'Чытанне';
+  @override
+  String get comicModePages => 'Па адной старонцы';
+  @override
+  String get comicModeStream => 'Бесперапынная стужка';
+  @override
+  String get comicAxisTitle => 'Старонкі гартаюцца';
+  @override
+  String get comicAxisHorizontal => 'Гарызантальна';
+  @override
+  String get comicAxisVertical => 'Вертыкальна';
+  @override
+  String get comicDirectionTitle => 'Кірунак';
+  @override
+  String get comicDirectionLtr => 'Злева направа';
+  @override
+  String get comicDirectionRtl => 'Справа налева';
+  @override
+  String get comicSpreadsTitle => 'Развароты';
+  @override
+  String get comicSpreadsNever => 'Ніколі';
+  @override
+  String get comicSpreadsWide => 'На шырокім экране';
+  @override
+  String get comicSpreadsAlways => 'Заўсёды';
+  @override
+  String get comicCoverAloneTitle => 'Вокладка асобна';
+  @override
+  String get comicCoverAloneHint =>
+      'Зрушвае пары на адну старонку, калі развароты не супадаюць.';
+  @override
+  String get comicRecognisedManga => 'Распазнана як манга паводле ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Распазнана як вэбтун';
+  @override
+  String get comicRecognisedStrips => 'Яго старонкі — доўгія палосы';
+  @override
+  String get comicUseLibraryLook => 'Выкарыстоўваць выгляд бібліятэкі';
+  @override
+  String get comicUseDeviceLook =>
+      'Выкарыстоўваць выгляд коміксаў, адкрытых звонку';
+  @override
+  String get comicLookSubtitle => 'Старонкі або стужка, кірунак, тэма';
 }

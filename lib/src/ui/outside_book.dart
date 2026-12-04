@@ -1,10 +1,10 @@
 /// The book opened from outside any library (#281), and the way in.
 ///
-/// An EPUB another app hands over, or one Niman is launched with, is read
-/// without joining a library: it has a screen of its own (`OutsideBookScreen`)
-/// pushed over whatever was showing, as the files open outside any library
-/// have (#77). One book is on it at a time; asking for another replaces the
-/// one showing.
+/// An EPUB or a comic another app hands over, or one Niman is launched with,
+/// is read without joining a library: it has a screen of its own
+/// (`OutsideBookScreen`) pushed over whatever was showing, as the files open
+/// outside any library have (#77). One book is on it at a time; asking for
+/// another replaces the one showing.
 library;
 
 import 'dart:async';
@@ -15,6 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/reading/outside_books.dart';
 import 'package:niman/src/reading/outside_place.dart';
+import 'package:niman/src/ui/comic_pane.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/outside_book_screen.dart';
@@ -71,11 +72,13 @@ final class OutsideBookRequest {
 /// The book on the outside screen, and what keeps it there.
 final class OutsideBook extends ChangeNotifier {
   /// The screen's state: [places] is where the books keep their place on
-  /// this device, [cacheDir] where their pictures go, [readAloud] the
-  /// engine they are read aloud with; the tests hand in their own.
+  /// this device, [cacheDir] where their pictures go, [comicCache] where a
+  /// comic's pages go, [readAloud] the engine they are read aloud with; the
+  /// tests hand in their own.
   new({
     this.places = const OutsideBooks.device(),
     this.cacheDir = epubCacheDir,
+    this.comicCache = comicCacheDir,
     this.readAloud,
   });
 
@@ -84,6 +87,9 @@ final class OutsideBook extends ChangeNotifier {
 
   /// Where the books' pictures are extracted.
   final Future<String> Function() cacheDir;
+
+  /// Where the comics' manifests and pages are kept.
+  final Future<String> Function() comicCache;
 
   /// The engine the books are read aloud with; null for the platform's.
   final ReadAloudEngine? readAloud;

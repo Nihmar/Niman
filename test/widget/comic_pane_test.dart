@@ -18,6 +18,7 @@ import 'package:niman/src/comic/comic_choice_store.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/comic/comic_options.dart';
+import 'package:niman/src/comic/comic_recognised.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/theme.dart';
@@ -26,6 +27,7 @@ import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/position_store.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/attachment_view.dart';
+import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/comic_page_image.dart';
 import 'package:niman/src/ui/comic_pane.dart';
 import 'package:niman/src/ui/comic_reading.dart';
@@ -117,7 +119,7 @@ void main() {
 
   Widget pane(
     String path, {
-    ValueChanged<Rect?>? onEditLook,
+    ComicLookRequest? onEditLook,
     OutsidePlace? outside,
     String? anchor,
     int reloadToken = 0,
@@ -140,7 +142,7 @@ void main() {
   Future<ComicPaneState> pump(
     WidgetTester tester,
     String path, {
-    ValueChanged<Rect?>? onEditLook,
+    ComicLookRequest? onEditLook,
     OutsidePlace? outside,
     String? anchor,
     ValueNotifier<BookScreen?>? fullScreen,
@@ -994,11 +996,25 @@ void main() {
     ) async {
       look();
       Rect? asked;
-      await pump(tester, comic(5), onEditLook: (anchor) => asked = anchor);
+      ComicLookTarget? target;
+      await pump(
+        tester,
+        comic(5, info: '<ComicInfo><Manga>Yes</Manga></ComicInfo>'),
+        onEditLook: (anchor, comic) {
+          asked = anchor;
+          target = comic;
+        },
+      );
       final look0 = find.byKey(const Key('comic-look-button'));
       expect(look0, findsOneWidget);
       await tester.tap(look0);
       expect(asked, isNotNull);
+      // The sheet is handed the comic: its name, what it says of itself and
+      // what was chosen, and a way to keep a new choice.
+      expect(target?.name, 'story.cbz');
+      expect(target?.hints.rightToLeft, isTrue);
+      expect(target?.recognised, {ComicRecognised.manga});
+      expect(target?.choice.isEmpty, isTrue);
     }, size: const Size(900, 800));
 
     comicTest('keeps the look button, disabled, with no sheet to open', (

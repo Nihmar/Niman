@@ -7,7 +7,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/comic/comic_choice.dart';
+import 'package:niman/src/comic/comic_detect.dart';
 import 'package:niman/src/comic/comic_looks.dart';
+import 'package:niman/src/comic/comic_recognised.dart';
 import 'package:niman/src/comic/comic_session.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/reading/book_location.dart';
@@ -16,6 +18,7 @@ import 'package:niman/src/ui/attachment_unreadable.dart';
 import 'package:niman/src/ui/comic_bar.dart';
 import 'package:niman/src/ui/comic_body.dart';
 import 'package:niman/src/ui/comic_choice_home.dart';
+import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/comic_on_black.dart';
 import 'package:niman/src/ui/comic_pages_sheet.dart';
 import 'package:niman/src/ui/comic_pane.dart';
@@ -27,6 +30,7 @@ import 'package:niman/src/ui/epub_chrome.dart';
 import 'package:niman/src/ui/epub_controls.dart';
 import 'package:niman/src/ui/epub_progress_line.dart' show EpubProgressShape;
 import 'package:niman/src/ui/epub_status_line.dart';
+import 'package:path/path.dart' as p;
 
 /// The pane's state, so a test can ask what it shows.
 final class ComicPaneState extends State<ComicPane> {
@@ -234,6 +238,25 @@ final class ComicPaneState extends State<ComicPane> {
     await _choiceHome()?.keep(choice);
   }
 
+  /// The sheet that sets how the comics look is asked for: it is handed this
+  /// comic, with what it says of itself as far as its pages are measured.
+  void _editLook(Rect? anchor) {
+    final session = _session;
+    final open = widget.onEditLook;
+    if (session == null || open == null) return;
+    final sizes = session.sizes.value;
+    open(
+      anchor,
+      ComicLookTarget(
+        name: p.basename(widget.path),
+        choice: _choice,
+        hints: comicHintsOf(session.info, sizes),
+        recognised: comicRecognisedOf(session.info, sizes),
+        onChoice: setChoice,
+      ),
+    );
+  }
+
   /// The reader moved: [place] is what is in view now.
   void _onPlace(ComicReadingPlace place) {
     _page = place.first;
@@ -339,7 +362,7 @@ final class ComicPaneState extends State<ComicPane> {
           path: widget.path,
           launcher: widget.launcher,
           linkType: widget.linkType,
-          onEditLook: widget.onEditLook,
+          onEditLook: widget.onEditLook == null ? null : _editLook,
           onPages: session == null ? null : (_) => unawaited(_showPages()),
           here: session == null || widget.positions == null
               ? null

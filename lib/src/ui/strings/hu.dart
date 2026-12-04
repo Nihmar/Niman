@@ -5593,4 +5593,66 @@ final class HungarianStrings extends Strings {
   @override
   String get comicProgressHint =>
       'Koppintson vagy húzza, hogy egy oldalra ugorjon';
+  @override
+  String get comicAppliesTo => 'Erre vonatkozik';
+  @override
+  String get comicScopeThis => 'Ez a képregény';
+  @override
+  String get comicScopeLibrary => 'A könyvtár összes képregénye';
+  @override
+  String get comicScopeDevice => 'Az összes kívülről megnyitott képregény';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: ezek a beállítások csak itt érvényesek.';
+  @override
+  String get comicScopeLibraryHint =>
+      'A könyvtár minden képregényének kiindulópontja.';
+  @override
+  String get comicScopeDeviceHint =>
+      'A könyvtáron kívülről megnyitott minden képregény kiindulópontja ezen '
+      'az eszközön.';
+  @override
+  String get comicModeTitle => 'Olvasás';
+  @override
+  String get comicModePages => 'Egyszerre egy oldal';
+  @override
+  String get comicModeStream => 'Folyamatos görgetés';
+  @override
+  String get comicAxisTitle => 'Lapozás';
+  @override
+  String get comicAxisHorizontal => 'Vízszintesen';
+  @override
+  String get comicAxisVertical => 'Függőlegesen';
+  @override
+  String get comicDirectionTitle => 'Irány';
+  @override
+  String get comicDirectionLtr => 'Balról jobbra';
+  @override
+  String get comicDirectionRtl => 'Jobbról balra';
+  @override
+  String get comicSpreadsTitle => 'Kétoldalas nézet';
+  @override
+  String get comicSpreadsNever => 'Soha';
+  @override
+  String get comicSpreadsWide => 'Széles képernyőn';
+  @override
+  String get comicSpreadsAlways => 'Mindig';
+  @override
+  String get comicCoverAloneTitle => 'A borító egyedül';
+  @override
+  String get comicCoverAloneHint =>
+      'Egy oldallal eltolja a párokat, ha a dupla oldalak nem illeszkednek.';
+  @override
+  String get comicRecognisedManga => 'A ComicInfo alapján mangaként felismerve';
+  @override
+  String get comicRecognisedWebtoon => 'Webtoonként felismerve';
+  @override
+  String get comicRecognisedStrips => 'Oldalai hosszú csíkok';
+  @override
+  String get comicUseLibraryLook => 'A könyvtár megjelenésének használata';
+  @override
+  String get comicUseDeviceLook =>
+      'A kívülről megnyitott képregények megjelenésének használata';
+  @override
+  String get comicLookSubtitle => 'Oldalak vagy görgetés, irány, téma';
 }

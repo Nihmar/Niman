@@ -5524,4 +5524,66 @@ final class TurkishStrings extends Strings {
   @override
   String get comicProgressHint =>
       'Bir sayfaya gitmek için dokunun veya sürükleyin';
+  @override
+  String get comicAppliesTo => 'Şuna uygulanır';
+  @override
+  String get comicScopeThis => 'Bu çizgi roman';
+  @override
+  String get comicScopeLibrary => 'Bu kütüphanedeki tüm çizgi romanlar';
+  @override
+  String get comicScopeDevice => 'Dışarıdan açılan tüm çizgi romanlar';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: bu seçimler yalnızca burada geçerlidir.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Bu kütüphanedeki her çizgi romanın başlangıç noktası.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Bir kütüphane dışından açılan her çizgi romanın bu cihazdaki başlangıç '
+      'noktası.';
+  @override
+  String get comicModeTitle => 'Okuma';
+  @override
+  String get comicModePages => 'Her seferinde bir sayfa';
+  @override
+  String get comicModeStream => 'Sürekli akış';
+  @override
+  String get comicAxisTitle => 'Sayfalar çevrilir';
+  @override
+  String get comicAxisHorizontal => 'Yatay';
+  @override
+  String get comicAxisVertical => 'Dikey';
+  @override
+  String get comicDirectionTitle => 'Yön';
+  @override
+  String get comicDirectionLtr => 'Soldan sağa';
+  @override
+  String get comicDirectionRtl => 'Sağdan sola';
+  @override
+  String get comicSpreadsTitle => 'Çift sayfa görünümü';
+  @override
+  String get comicSpreadsNever => 'Hiçbir zaman';
+  @override
+  String get comicSpreadsWide => 'Geniş ekranda';
+  @override
+  String get comicSpreadsAlways => 'Her zaman';
+  @override
+  String get comicCoverAloneTitle => 'Kapak tek başına';
+  @override
+  String get comicCoverAloneHint =>
+      'Çift sayfalar hizalanmıyorsa çiftleri bir sayfa kaydırır.';
+  @override
+  String get comicRecognisedManga => "ComicInfo'dan manga olarak tanındı";
+  @override
+  String get comicRecognisedWebtoon => 'Webtoon olarak tanındı';
+  @override
+  String get comicRecognisedStrips => 'Sayfaları uzun şeritlerdir';
+  @override
+  String get comicUseLibraryLook => 'Kütüphanenin görünümünü kullan';
+  @override
+  String get comicUseDeviceLook =>
+      'Dışarıdan açılan çizgi romanların görünümünü kullan';
+  @override
+  String get comicLookSubtitle => 'Sayfalar veya akış, yön, tema';
 }

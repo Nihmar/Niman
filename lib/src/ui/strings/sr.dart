@@ -5583,4 +5583,63 @@ final class SerbianStrings extends Strings {
   @override
   String get comicProgressHint =>
       'Додирните или превуците да бисте отишли на страницу';
+  @override
+  String get comicAppliesTo => 'Важи за';
+  @override
+  String get comicScopeThis => 'Овај стрип';
+  @override
+  String get comicScopeLibrary => 'Сви стрипови у овој библиотеци';
+  @override
+  String get comicScopeDevice => 'Сви стрипови отворени споља';
+  @override
+  String comicScopeThisHint(String name) => '$name: ови избори важе само овде.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Полазна тачка сваког стрипа у овој библиотеци.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Полазна тачка сваког стрипа отвореног ван библиотеке, на овом уређају.';
+  @override
+  String get comicModeTitle => 'Читање';
+  @override
+  String get comicModePages => 'Једна страница одједном';
+  @override
+  String get comicModeStream => 'Непрекидан ток';
+  @override
+  String get comicAxisTitle => 'Странице се окрећу';
+  @override
+  String get comicAxisHorizontal => 'Хоризонтално';
+  @override
+  String get comicAxisVertical => 'Вертикално';
+  @override
+  String get comicDirectionTitle => 'Смер';
+  @override
+  String get comicDirectionLtr => 'С лева на десно';
+  @override
+  String get comicDirectionRtl => 'С десна на лево';
+  @override
+  String get comicSpreadsTitle => 'Дупле странице';
+  @override
+  String get comicSpreadsNever => 'Никада';
+  @override
+  String get comicSpreadsWide => 'На широком екрану';
+  @override
+  String get comicSpreadsAlways => 'Увек';
+  @override
+  String get comicCoverAloneTitle => 'Насловна страна сама';
+  @override
+  String get comicCoverAloneHint =>
+      'Помера парове за једну страницу ако се дупле странице не поклапају.';
+  @override
+  String get comicRecognisedManga => 'Препознат као манга према ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Препознат као webtoon';
+  @override
+  String get comicRecognisedStrips => 'Његове странице су дугачке траке';
+  @override
+  String get comicUseLibraryLook => 'Користи изглед библиотеке';
+  @override
+  String get comicUseDeviceLook => 'Користи изглед стрипова отворених споља';
+  @override
+  String get comicLookSubtitle => 'Странице или ток, смер, тема';
 }

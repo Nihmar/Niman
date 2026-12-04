@@ -5545,4 +5545,66 @@ final class NorwegianStrings extends Strings {
   String get comicMoreTooltip => 'Mer for denne tegneserien';
   @override
   String get comicProgressHint => 'Trykk eller dra for å gå til en side';
+  @override
+  String get comicAppliesTo => 'Gjelder for';
+  @override
+  String get comicScopeThis => 'Denne tegneserien';
+  @override
+  String get comicScopeLibrary => 'Alle tegneserier i dette biblioteket';
+  @override
+  String get comicScopeDevice => 'Alle tegneserier åpnet utenfra';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: disse valgene gjelder bare her.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Utgangspunktet for hver tegneserie i dette biblioteket.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Utgangspunktet for hver tegneserie som åpnes utenfor et bibliotek, på '
+      'denne enheten.';
+  @override
+  String get comicModeTitle => 'Lesing';
+  @override
+  String get comicModePages => 'Én side om gangen';
+  @override
+  String get comicModeStream => 'Kontinuerlig strøm';
+  @override
+  String get comicAxisTitle => 'Sidene vendes';
+  @override
+  String get comicAxisHorizontal => 'Vannrett';
+  @override
+  String get comicAxisVertical => 'Loddrett';
+  @override
+  String get comicDirectionTitle => 'Retning';
+  @override
+  String get comicDirectionLtr => 'Fra venstre mot høyre';
+  @override
+  String get comicDirectionRtl => 'Fra høyre mot venstre';
+  @override
+  String get comicSpreadsTitle => 'Oppslag med to sider';
+  @override
+  String get comicSpreadsNever => 'Aldri';
+  @override
+  String get comicSpreadsWide => 'På bred skjerm';
+  @override
+  String get comicSpreadsAlways => 'Alltid';
+  @override
+  String get comicCoverAloneTitle => 'Omslaget alene';
+  @override
+  String get comicCoverAloneHint =>
+      'Flytter parene én side hvis dobbeltsidene ikke passer sammen.';
+  @override
+  String get comicRecognisedManga => 'Gjenkjent som manga fra ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Gjenkjent som webtoon';
+  @override
+  String get comicRecognisedStrips => 'Sidene er lange strimler';
+  @override
+  String get comicUseLibraryLook => 'Bruk bibliotekets utseende';
+  @override
+  String get comicUseDeviceLook =>
+      'Bruk utseendet for tegneserier åpnet utenfra';
+  @override
+  String get comicLookSubtitle => 'Sider eller strøm, retning, tema';
 }

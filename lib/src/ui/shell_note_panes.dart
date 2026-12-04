@@ -12,6 +12,8 @@ import 'package:niman/src/ocr/ocr_queue.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/attachment_view.dart';
+import 'package:niman/src/ui/comic_look_sheet.dart';
+import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
@@ -239,6 +241,8 @@ final class ShellNotePanes {
           path: p.join(controller.root ?? '', selectedPath),
           column: settings.editor.noteColumn,
           onEditEpubLook: (anchor) => _editEpubLook(controller, anchor),
+          onEditComicLook: (anchor, comic) =>
+              _editComicLook(controller, anchor, comic),
           onEpubTextScale: (scale) =>
               unawaited(keepEpubTextScale(controller, scale)),
           onEpubProgressView: (view) =>
@@ -497,6 +501,8 @@ final class ShellNotePanes {
                     header: (path) => journalUi.header(context(), path),
                     onEditEpubLook: (anchor) =>
                         _editEpubLook(controller, anchor),
+                    onEditComicLook: (anchor, comic) =>
+                        _editComicLook(controller, anchor, comic),
                     onEpubTextScale: (scale) =>
                         unawaited(keepEpubTextScale(controller, scale)),
                     onEpubProgressView: (view) =>
@@ -550,6 +556,21 @@ final class ShellNotePanes {
   /// grows from [anchor], the book's Aa button.
   void _editEpubLook(LibrarySession controller, Rect? anchor) => unawaited(
     showEpubLookSheet(context(), session: controller, anchor: anchor),
+  );
+
+  /// Opens the sheet that sets how the comics look (#1420), on [comic]'s own
+  /// choices; a pointer's menu grows from [anchor], the look button.
+  void _editComicLook(
+    LibrarySession controller,
+    Rect? anchor,
+    ComicLookTarget comic,
+  ) => unawaited(
+    showComicLookSheet(
+      context(),
+      session: controller,
+      target: comic,
+      anchor: anchor,
+    ),
   );
 
   /// The notes whose editor is mounted (#23): the showing tab and the

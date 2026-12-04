@@ -5632,4 +5632,66 @@ final class LithuanianStrings extends Strings {
   @override
   String get comicProgressHint =>
       'Bakstelėkite arba vilkite, kad pereitumėte į puslapį';
+  @override
+  String get comicAppliesTo => 'Taikoma';
+  @override
+  String get comicScopeThis => 'Šis komiksas';
+  @override
+  String get comicScopeLibrary => 'Visi šios bibliotekos komiksai';
+  @override
+  String get comicScopeDevice => 'Visi iš išorės atidaryti komiksai';
+  @override
+  String comicScopeThisHint(String name) =>
+      '$name: šie pasirinkimai galioja tik čia.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Kiekvieno šios bibliotekos komikso pradinė reikšmė.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Kiekvieno ne iš bibliotekos atidaryto komikso pradinė reikšmė šiame '
+      'įrenginyje.';
+  @override
+  String get comicModeTitle => 'Skaitymas';
+  @override
+  String get comicModePages => 'Vienas puslapis vienu metu';
+  @override
+  String get comicModeStream => 'Ištisinis srautas';
+  @override
+  String get comicAxisTitle => 'Puslapiai verčiami';
+  @override
+  String get comicAxisHorizontal => 'Horizontaliai';
+  @override
+  String get comicAxisVertical => 'Vertikaliai';
+  @override
+  String get comicDirectionTitle => 'Kryptis';
+  @override
+  String get comicDirectionLtr => 'Iš kairės į dešinę';
+  @override
+  String get comicDirectionRtl => 'Iš dešinės į kairę';
+  @override
+  String get comicSpreadsTitle => 'Dviejų puslapių skleidimas';
+  @override
+  String get comicSpreadsNever => 'Niekada';
+  @override
+  String get comicSpreadsWide => 'Plačiame ekrane';
+  @override
+  String get comicSpreadsAlways => 'Visada';
+  @override
+  String get comicCoverAloneTitle => 'Viršelis atskirai';
+  @override
+  String get comicCoverAloneHint =>
+      'Pastumia poras vienu puslapiu, jei dvigubi puslapiai nesutampa.';
+  @override
+  String get comicRecognisedManga => 'Atpažintas kaip manga pagal ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Atpažintas kaip webtoon';
+  @override
+  String get comicRecognisedStrips => 'Jo puslapiai yra ilgos juostos';
+  @override
+  String get comicUseLibraryLook => 'Naudoti bibliotekos išvaizdą';
+  @override
+  String get comicUseDeviceLook =>
+      'Naudoti iš išorės atidarytų komiksų išvaizdą';
+  @override
+  String get comicLookSubtitle => 'Puslapiai ar srautas, kryptis, tema';
 }

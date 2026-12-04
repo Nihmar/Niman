@@ -5594,4 +5594,64 @@ final class SlovakStrings extends Strings {
   @override
   String get comicProgressHint =>
       'Ťuknutím alebo potiahnutím prejdete na stranu';
+  @override
+  String get comicAppliesTo => 'Platí pre';
+  @override
+  String get comicScopeThis => 'Tento komiks';
+  @override
+  String get comicScopeLibrary => 'Všetky komiksy v tejto knižnici';
+  @override
+  String get comicScopeDevice => 'Všetky komiksy otvorené zvonka';
+  @override
+  String comicScopeThisHint(String name) => '$name: tieto voľby platia len tu.';
+  @override
+  String get comicScopeLibraryHint =>
+      'Východiskový bod každého komiksu v tejto knižnici.';
+  @override
+  String get comicScopeDeviceHint =>
+      'Východiskový bod každého komiksu otvoreného mimo knižnice na tomto '
+      'zariadení.';
+  @override
+  String get comicModeTitle => 'Čítanie';
+  @override
+  String get comicModePages => 'Jedna strana naraz';
+  @override
+  String get comicModeStream => 'Súvislý tok';
+  @override
+  String get comicAxisTitle => 'Strany sa otáčajú';
+  @override
+  String get comicAxisHorizontal => 'Vodorovne';
+  @override
+  String get comicAxisVertical => 'Zvisle';
+  @override
+  String get comicDirectionTitle => 'Smer';
+  @override
+  String get comicDirectionLtr => 'Zľava doprava';
+  @override
+  String get comicDirectionRtl => 'Sprava doľava';
+  @override
+  String get comicSpreadsTitle => 'Dvojstrany';
+  @override
+  String get comicSpreadsNever => 'Nikdy';
+  @override
+  String get comicSpreadsWide => 'Na širokej obrazovke';
+  @override
+  String get comicSpreadsAlways => 'Vždy';
+  @override
+  String get comicCoverAloneTitle => 'Obálka samostatne';
+  @override
+  String get comicCoverAloneHint =>
+      'Posunie dvojice o stranu, ak dvojstrany nesedia.';
+  @override
+  String get comicRecognisedManga => 'Rozpoznané ako manga podľa ComicInfo';
+  @override
+  String get comicRecognisedWebtoon => 'Rozpoznané ako webtoon';
+  @override
+  String get comicRecognisedStrips => 'Jeho strany sú dlhé pásy';
+  @override
+  String get comicUseLibraryLook => 'Použiť vzhľad knižnice';
+  @override
+  String get comicUseDeviceLook => 'Použiť vzhľad komiksov otvorených zvonka';
+  @override
+  String get comicLookSubtitle => 'Strany alebo tok, smer, motív';
 }
