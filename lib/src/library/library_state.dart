@@ -220,7 +220,7 @@ final class LibraryController implements LibrarySession {
   NoteOps? _ops;
   LibrarySyncService? _sync;
 
-  /// The open library's watch: the OS's changes, one batch at a time.
+  /// The open library's watch: the OS's changes and the app's own writes.
   LibraryWatch? _watch;
 
   /// What each of those batches does to the index, the editors and the sync.
@@ -679,6 +679,12 @@ final class LibraryController implements LibrarySession {
     _log.info('manual rescan requested');
     return _rescans!.run();
   }
+
+  @override
+  Future<void> wrote({
+    List<String> files = const [],
+    List<String> folders = const [],
+  }) => _watch?.wrote(files: files, folders: folders) ?? Future<void>.value();
 
   /// Rebuilds the open library's index from disk (#368).
   ///

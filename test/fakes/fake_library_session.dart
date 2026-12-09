@@ -388,6 +388,20 @@ final class FakeLibrarySession
   /// How many times the library was re-read on request.
   int rescans = 0;
 
+  @override
+  Future<void> wrote({
+    List<String> files = const [],
+    List<String> folders = const [],
+  }) async {
+    if (_root == null) return;
+    writtenFiles.addAll(files);
+    writtenFolders.addAll(folders);
+  }
+
+  /// The files and the folders the app told the index it wrote, absolute.
+  final List<String> writtenFiles = [];
+  final List<String> writtenFolders = [];
+
   /// Whether the shell last said the app is on screen.
   bool visible = true;
 

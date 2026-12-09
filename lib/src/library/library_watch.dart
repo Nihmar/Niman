@@ -1,5 +1,6 @@
 /// The open library's watch: the changes the OS reports under its folder,
-/// run through one queue to the index (#1062).
+/// and the ones the app itself made there behind the ops' back
+/// (`LibrarySession.wrote`), run through one queue to the index (#1062).
 library;
 
 import 'dart:async';
@@ -32,6 +33,18 @@ final class LibraryWatch {
   Future<void> start() async {
     _watcher.events.listen((batch) => unawaited(_batches.add(batch)));
     await _watcher.start();
+  }
+
+  /// Hands the index the [files] and the [folders] the app wrote, absolute
+  /// paths, as the watcher would have: a folder the index has no row for is
+  /// read whole by its resync. Completes once the batch they joined is
+  /// applied.
+  Future<void> wrote({
+    List<String> files = const [],
+    List<String> folders = const [],
+  }) {
+    if (files.isEmpty && folders.isEmpty) return Future<void>.value();
+    return _batches.add(WatchBatch(paths: files, resyncDirs: folders));
   }
 
   /// Drops what is waiting, takes no more, and stops the OS's watch: an
