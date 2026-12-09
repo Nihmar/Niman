@@ -5496,6 +5496,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Redakto si tekst';
   @override
+  String get diagramSaveImage => 'Ruaje si imazh';
+  @override
   String get diagramRefusedTitle => 'Kjo diagramë nuk mund të redaktohet këtu';
   @override
   String diagramRefusedLine(int line, String reason) =>

@@ -5519,6 +5519,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Рэдагаваць як тэкст';
   @override
+  String get diagramSaveImage => 'Захаваць як выяву';
+  @override
   String get diagramRefusedTitle => 'Гэту дыяграму нельга рэдагаваць тут';
   @override
   String diagramRefusedLine(int line, String reason) => 'Радок $line: $reason';

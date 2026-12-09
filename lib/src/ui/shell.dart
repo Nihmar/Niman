@@ -924,6 +924,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     openNote: _openNoteFromLink,
     tabBodyFor: _bodies.bodyFor,
     wide: () => _wide,
+    exports: _exportFlow.seams,
     context: () => context,
     mounted: () => mounted,
   );

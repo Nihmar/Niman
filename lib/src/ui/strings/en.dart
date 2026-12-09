@@ -5393,6 +5393,8 @@ final class EnglishStrings extends Strings {
   @override
   String get diagramEditAsText => 'Edit as text';
   @override
+  String get diagramSaveImage => 'Save as image';
+  @override
   String get diagramRefusedTitle => 'This diagram cannot be edited here';
   @override
   String diagramRefusedLine(int line, String reason) => 'Line $line: $reason';

@@ -5058,6 +5058,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get diagramEditAsText => 'テキストとして編集';
   @override
+  String get diagramSaveImage => '画像として保存';
+  @override
   String get diagramRefusedTitle => 'この図はここでは編集できません';
   @override
   String diagramRefusedLine(int line, String reason) => '$line行目: $reason';

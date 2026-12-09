@@ -5452,6 +5452,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get diagramEditAsText => 'Breyta sem texta';
   @override
+  String get diagramSaveImage => 'Vista sem mynd';
+  @override
   String get diagramRefusedTitle => 'Ekki er hægt að breyta þessu riti hér';
   @override
   String diagramRefusedLine(int line, String reason) => 'Lína $line: $reason';

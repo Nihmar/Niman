@@ -6,6 +6,7 @@ import 'package:niman/src/comic/comic_files.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/text_scale.dart';
+import 'package:niman/src/export/export_folder.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/markdown/edit/closed_note_histories.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
@@ -14,10 +15,13 @@ import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/comic_look_sheet.dart';
 import 'package:niman/src/ui/comic_look_target.dart';
+import 'package:niman/src/ui/diagram_export_flow.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
+import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/hidden_slot.dart';
+import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/note_services.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
@@ -47,6 +51,7 @@ import 'package:niman/src/ui/shell_tasks.dart';
 import 'package:niman/src/ui/shell_template_flow.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/shell_zen.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tab_drag.dart';
 import 'package:niman/src/ui/text_zoom_pinch.dart';
 import 'package:niman/src/ui/tour/tour_steps.dart';
@@ -98,6 +103,7 @@ final class ShellNotePanes {
     required this.openNote,
     required this.tabBodyFor,
     required this.wide,
+    required this.exports,
     required this.context,
     required this.mounted,
   });
@@ -203,6 +209,9 @@ final class ShellNotePanes {
 
   /// Whether the shell is the wide one.
   final bool Function() wide;
+
+  /// What an exported file goes through: a diagram saved as an image too.
+  final ExportSeams exports;
 
   /// Where the sheets open.
   final BuildContext Function() context;
@@ -328,6 +337,22 @@ final class ShellNotePanes {
     createNoteStream: noteStreamSaverFor(controller),
     createMissingNote: missingNoteCreatorFor(controller),
     keepFindOptions: settings.setFindOptions,
+    saveDiagram: _diagrams.save,
+  );
+
+  /// A note's diagrams saved as images.
+  late final DiagramExportFlow _diagrams = DiagramExportFlow(
+    root: () => controller.root,
+    seams: exports,
+    reveal: selection.revealFolder,
+    pickFolder: (context, current) => pickLibraryFolder(
+      context,
+      controller,
+      current: current,
+      title: AppStrings.convertInto,
+    ),
+    startFolder: (root) async =>
+        exportStartFolder(await controller.librarySettings.exportFolder, root),
   );
 
   /// Whether the file at [path] zooms by itself: a book its text, a comic its

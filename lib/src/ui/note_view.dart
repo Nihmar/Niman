@@ -310,10 +310,10 @@ final class _NoteViewState extends State<NoteView>
   void jumpToHeading(int line) => _parts.links.jumpToHeading(line);
 
   @override
-  void setNoteKind(String? type) => _parts.setNoteKind(type);
+  void setNoteKind(String? type) => _parts.kindEdits.setNoteKind(type);
 
   @override
-  void applyKindEdit(String newText) => _parts.applyKindEdit(newText);
+  void applyKindEdit(String newText) => _parts.kindEdits.apply(newText);
 
   @override
   Future<bool> attachFiles(List<String> paths) =>
@@ -403,7 +403,7 @@ final class _NoteViewState extends State<NoteView>
     _parts.formatKeys.attach();
     _kindHost = NoteKindHostAdapter(
       noteText: () => _parts.text.text,
-      applyNoteEdit: _parts.applyKindEdit,
+      applyNoteEdit: _parts.kindEdits.apply,
       noteFilePath: () => widget.path,
       rootDirectory: () => widget.services.libraryRoot,
       attachmentsFolderOf: () => widget.options.attachmentsFolder,

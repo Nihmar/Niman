@@ -5500,6 +5500,8 @@ final class ItalianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Modifica come testo';
   @override
+  String get diagramSaveImage => 'Salva come immagine';
+  @override
   String get diagramRefusedTitle =>
       'Questo diagramma non si può modificare qui';
   @override

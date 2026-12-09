@@ -5563,6 +5563,8 @@ final class GermanStrings extends Strings {
   @override
   String get diagramEditAsText => 'Als Text bearbeiten';
   @override
+  String get diagramSaveImage => 'Als Bild speichern';
+  @override
   String get diagramRefusedTitle =>
       'Dieses Diagramm lässt sich hier nicht bearbeiten';
   @override

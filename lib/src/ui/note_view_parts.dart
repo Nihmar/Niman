@@ -9,7 +9,6 @@ import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/editor/editor_shortcuts.dart';
 import 'package:niman/src/editor/plain_text.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
-import 'package:niman/src/frontmatter/edit.dart';
 import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/library/attachment_store.dart';
 import 'package:niman/src/library/note_gone.dart';
@@ -33,6 +32,7 @@ import 'package:niman/src/ui/note_clipboard.dart';
 import 'package:niman/src/ui/note_dead_links.dart';
 import 'package:niman/src/ui/note_diagram_edit.dart';
 import 'package:niman/src/ui/note_diagram_insert.dart';
+import 'package:niman/src/ui/note_diagram_save.dart';
 import 'package:niman/src/ui/note_disk.dart';
 import 'package:niman/src/ui/note_edit_commands.dart';
 import 'package:niman/src/ui/note_find_keys.dart';
@@ -40,6 +40,7 @@ import 'package:niman/src/ui/note_format_panel_state.dart';
 import 'package:niman/src/ui/note_frontmatter_panel.dart';
 import 'package:niman/src/ui/note_history_keeper.dart';
 import 'package:niman/src/ui/note_inserts.dart';
+import 'package:niman/src/ui/note_kind_edits.dart';
 import 'package:niman/src/ui/note_link_actions.dart';
 import 'package:niman/src/ui/note_links.dart';
 import 'package:niman/src/ui/note_look_up.dart';
@@ -309,6 +310,15 @@ final class NoteViewParts {
     snapshot: readSnapshot.current,
     showEditor: view.onShowEditor,
     onEdited: refreshPreview,
+  );
+
+  /// Save as image, on a diagram of the read pane and of `live`.
+  late final NoteDiagramSave diagramSave = NoteDiagramSave(
+    saver: () => view.services.saveDiagram,
+    notePath: () => view.path,
+    context: context,
+    readBuffer: () => readSnapshot.buffer,
+    editorBuffer: () => session.surface?.buffer,
   );
 
   /// The spelling review: the dock's pane and the phone's sheet.
@@ -722,38 +732,12 @@ final class NoteViewParts {
     );
   }
 
-  /// Sets the note's kind (the frontmatter `type`), or removes it.
-  void setNoteKind(String? type) {
-    // Once: a long note's text is joined for each ask (see [NoteTextCache]).
-    final current = text.text;
-    final next = type == null
-        ? removeFrontmatterKey(current, 'type')
-        : setFrontmatterKey(current, 'type', type);
-    if (next == current) return;
-    applyKindEdit(next);
-  }
-
-  /// A kind GUI's byte-stable edit: the buffer takes the new text (the
-  /// highlighter, stats and preview follow it as with any edit) and the
-  /// note is saved immediately.
-  void applyKindEdit(String newText) {
-    final surface = session.surface;
-    if (surface != null && newText != text.text) {
-      // The kind GUI stands in front of the surface, so there may be no view:
-      // the controller edits the buffer itself, and it is that buffer the save
-      // below writes.
-      surface.applyEdit(
-        newText,
-        TextSelection.collapsed(
-          offset: surface.selection.extent.clamp(0, newText.length),
-        ),
-      );
-    }
-    // An edit that changes the note's `type` (Make flashcards, #533) turns
-    // the view to the kind it names, as a note opened with it would be.
-    session.kindEdited(newText);
-    saves.saveInBackground();
-  }
+  /// The note's kind edits: its `type`, and a kind GUI's rewrite.
+  late final NoteKindEdits kindEdits = NoteKindEdits(
+    session: session,
+    text: text,
+    save: saves.saveInBackground,
+  );
 
   /// The formatting keys (#205), applied through the toolbar's own
   /// actions for whichever surface is showing.

@@ -18,6 +18,8 @@ import 'package:niman/src/diagrams/diagram_style.dart';
 import 'package:niman/src/diagrams/mermaid_error.dart';
 import 'package:niman/src/markdown/render/diagram_edit_scope.dart';
 import 'package:niman/src/markdown/render/diagram_full_screen.dart';
+import 'package:niman/src/markdown/render/diagram_save_button.dart';
+import 'package:niman/src/markdown/render/diagram_save_scope.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/ui/strings.dart' show AppStrings;
 
@@ -44,8 +46,9 @@ final class BlockDiagramView extends StatelessWidget {
   /// error.
   final void Function(int line)? onTapSource;
 
-  /// Whether the diagram carries the button that opens it alone; an export
-  /// draws it without.
+  /// Whether the diagram carries its buttons — the one that opens it alone,
+  /// and Edit and Save as image where the note offers them; an export draws
+  /// it without.
   final bool fullScreen;
 
   /// The 0-based line of the note this block's fence opens on, or null when
@@ -101,6 +104,8 @@ final class BlockDiagramView extends StatelessWidget {
           if (fullScreen)
             Align(
               alignment: Alignment.topRight,
+              // Edit, the button only some kinds carry, is on the side the
+              // row grows from: Save and Full screen keep their places.
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -112,6 +117,14 @@ final class BlockDiagramView extends StatelessWidget {
                       visualDensity: VisualDensity.compact,
                       icon: const Icon(Icons.edit_outlined),
                       onPressed: edit,
+                    ),
+                  if (DiagramSaveScope.of(context) case final save?)
+                    DiagramSaveButton(
+                      drawing: drawing,
+                      style: style,
+                      source: source,
+                      fenceLine: fenceLine,
+                      onSave: save,
                     ),
                   IconButton(
                     key: const Key('diagram-full-screen'),

@@ -5484,6 +5484,8 @@ final class HungarianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Szerkesztés szövegként';
   @override
+  String get diagramSaveImage => 'Mentés képként';
+  @override
   String get diagramRefusedTitle => 'Ez a diagram itt nem szerkeszthető';
   @override
   String diagramRefusedLine(int line, String reason) => '$line. sor: $reason';

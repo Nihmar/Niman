@@ -5602,6 +5602,8 @@ final class FrenchStrings extends Strings {
   @override
   String get diagramEditAsText => 'Modifier en texte';
   @override
+  String get diagramSaveImage => 'Enregistrer comme image';
+  @override
   String get diagramRefusedTitle => 'Ce diagramme ne peut pas être modifié ici';
   @override
   String diagramRefusedLine(int line, String reason) => 'Ligne $line : $reason';

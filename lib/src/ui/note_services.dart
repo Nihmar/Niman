@@ -6,6 +6,7 @@ import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/markdown/edit/closed_note_histories.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
+import 'package:niman/src/ui/diagram_export_flow.dart';
 import 'package:niman/src/ui/note_save_pipeline.dart';
 import 'package:niman/src/ui/note_tasks_host.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
@@ -41,6 +42,7 @@ final class NoteServices {
     this.readClipboardHtml,
     this.onOpenNote,
     this.keepFindOptions,
+    this.saveDiagram,
     this.importsImages = true,
   });
 
@@ -150,4 +152,8 @@ final class NoteServices {
   /// Keeps the find bar's toggles for this device (#1394); null keeps them
   /// for the note only.
   final void Function(String options)? keepFindOptions;
+
+  /// Saves one of the note's diagrams as an image, into the library or
+  /// outside it; null — no library — offers no Save as image button.
+  final DiagramSaver? saveDiagram;
 }

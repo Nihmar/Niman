@@ -5493,6 +5493,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Уреди како текст';
   @override
+  String get diagramSaveImage => 'Зачувај како слика';
+  @override
   String get diagramRefusedTitle => 'Овој дијаграм не може да се уредува тука';
   @override
   String diagramRefusedLine(int line, String reason) => 'Ред $line: $reason';

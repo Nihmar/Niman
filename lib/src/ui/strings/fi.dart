@@ -5492,6 +5492,8 @@ final class FinnishStrings extends Strings {
   @override
   String get diagramEditAsText => 'Muokkaa tekstinä';
   @override
+  String get diagramSaveImage => 'Tallenna kuvana';
+  @override
   String get diagramRefusedTitle => 'Tätä kaaviota ei voi muokata tässä';
   @override
   String diagramRefusedLine(int line, String reason) => 'Rivi $line: $reason';

@@ -5397,6 +5397,8 @@ final class HindiStrings extends Strings {
   @override
   String get diagramEditAsText => 'टेक्स्ट के रूप में संपादित करें';
   @override
+  String get diagramSaveImage => 'छवि के रूप में सहेजें';
+  @override
   String get diagramRefusedTitle => 'इस आरेख को यहाँ संपादित नहीं किया जा सकता';
   @override
   String diagramRefusedLine(int line, String reason) => 'पंक्ति $line: $reason';

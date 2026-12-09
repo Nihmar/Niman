@@ -5539,6 +5539,8 @@ final class CatalanStrings extends Strings {
   @override
   String get diagramEditAsText => 'Edita com a text';
   @override
+  String get diagramSaveImage => 'Desa com a imatge';
+  @override
   String get diagramRefusedTitle => 'Aquest diagrama no es pot editar aquí';
   @override
   String diagramRefusedLine(int line, String reason) => 'Línia $line: $reason';

@@ -5485,6 +5485,8 @@ final class CroatianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Uredi kao tekst';
   @override
+  String get diagramSaveImage => 'Spremi kao sliku';
+  @override
   String get diagramRefusedTitle => 'Ovaj se dijagram ne može ovdje urediti';
   @override
   String diagramRefusedLine(int line, String reason) => 'Redak $line: $reason';

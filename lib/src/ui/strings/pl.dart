@@ -5531,6 +5531,8 @@ final class PolishStrings extends Strings {
   @override
   String get diagramEditAsText => 'Edytuj jako tekst';
   @override
+  String get diagramSaveImage => 'Zapisz jako obraz';
+  @override
   String get diagramRefusedTitle => 'Tego diagramu nie można tu edytować';
   @override
   String diagramRefusedLine(int line, String reason) => 'Wiersz $line: $reason';
