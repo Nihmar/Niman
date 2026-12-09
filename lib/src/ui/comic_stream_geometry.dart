@@ -72,6 +72,24 @@ final class ComicStreamGeometry {
     return (page: low, fraction: fraction.clamp(0, 1).toDouble());
   }
 
+  /// The last page that starts above [offset], counted from the top of the
+  /// column: the page [offset] falls in, or the one that ends right at it.
+  /// The first page at or above the top, the last below the end.
+  int lastStartingBefore(double offset) {
+    if (pageCount == 0 || offset <= 0) return 0;
+    var low = 0;
+    var high = pageCount - 1;
+    while (low < high) {
+      final middle = (low + high + 1) ~/ 2;
+      if (_starts[middle] < offset) {
+        low = middle;
+      } else {
+        high = middle - 1;
+      }
+    }
+    return low;
+  }
+
   /// The offset of [place] from the top of the column.
   double offsetOf(ComicStreamPlace place) {
     final page = place.page.clamp(0, pageCount - 1);

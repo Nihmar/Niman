@@ -23,6 +23,7 @@ import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/ui/comic_areas.dart';
 import 'package:niman/src/ui/comic_picture.dart';
 import 'package:niman/src/ui/comic_stream_geometry.dart';
+import 'package:niman/src/ui/comic_stream_list.dart';
 
 /// The most the column widens to, as a multiple of its own width.
 const double comicStreamMaxZoom = 4;
@@ -258,15 +259,13 @@ final class ComicStreamViewState extends State<ComicStreamView> {
           child: SizedBox(
             width: math.max(box.maxWidth, width),
             height: box.maxHeight,
-            child: ListView.builder(
+            child: ComicStreamList(
               controller: _scroll,
               physics: _pointers >= 2
                   ? const NeverScrollableScrollPhysics()
                   : null,
-              itemCount: geometry.pageCount,
-              itemExtentBuilder: (page, _) => geometry.extentOf(page),
+              stream: geometry,
               scrollCacheExtent: ScrollCacheExtent.pixels(box.maxHeight * 1.5),
-              addAutomaticKeepAlives: false,
               itemBuilder: (context, page) => Listener(
                 behavior: HitTestBehavior.opaque,
                 onPointerSignal: _signal,
