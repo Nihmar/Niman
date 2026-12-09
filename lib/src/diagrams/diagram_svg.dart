@@ -6,6 +6,8 @@
 /// code block.
 library;
 
+import 'dart:ui' show Color;
+
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/diagrams/architecture_renderer.dart';
 import 'package:niman/src/diagrams/block_renderer.dart';
@@ -43,12 +45,22 @@ String? diagramSvg(String source, DiagramStyle style) {
   }
 }
 
-/// A laid-out [drawing] as a standalone `<svg>` document.
-String drawingSvg(DiagramDrawing drawing, DiagramStyle style) {
+/// A laid-out [drawing] as a standalone `<svg>` document, with [margin]
+/// round it over [background] when one is given (a diagram saved alone),
+/// its labels in [fontFamily] when given, [style]'s typeface when not.
+String drawingSvg(
+  DiagramDrawing drawing,
+  DiagramStyle style, {
+  double margin = 0,
+  Color? background,
+  String? fontFamily,
+}) {
   final target = SvgDiagramTarget(
     width: drawing.size.width,
     height: drawing.size.height,
-    fontFamily: style.fontFamily,
+    fontFamily: fontFamily ?? style.fontFamily,
+    margin: margin,
+    background: background,
   );
   switch (drawing) {
     case FlowDrawing(:final layout):

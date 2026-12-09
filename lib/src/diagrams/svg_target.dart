@@ -13,13 +13,31 @@ final RegExp _notXml = RegExp('[\x00-\x08\x0B\x0C\x0E-\x1F]');
 
 /// Writes a diagram as an SVG string.
 final class SvgDiagramTarget implements DiagramTarget {
-  /// Creates a target for a drawing of [width] by [height].
-  new({required this.width, required this.height, this.fontFamily}) {
+  /// Creates a target for a drawing of [width] by [height], with [margin]
+  /// round it on every side, over [background] when there is one: an
+  /// export's page has its own, a file saved alone has none but this.
+  new({
+    required this.width,
+    required this.height,
+    this.fontFamily,
+    double margin = 0,
+    Color? background,
+  }) {
+    final w = width + 2 * margin;
+    final h = height + 2 * margin;
+    // `0 - margin`, not `-margin`: no margin is written `0`, never `-0`.
+    final origin = _n(0 - margin);
     _buffer.write(
       '<svg xmlns="http://www.w3.org/2000/svg" '
-      'width="${_n(width)}" height="${_n(height)}" '
-      'viewBox="0 0 ${_n(width)} ${_n(height)}">',
+      'width="${_n(w)}" height="${_n(h)}" '
+      'viewBox="$origin $origin ${_n(w)} ${_n(h)}">',
     );
+    if (background != null) {
+      _buffer.write(
+        '<rect x="$origin" y="$origin" '
+        'width="${_n(w)}" height="${_n(h)}" fill="${_color(background)}"/>',
+      );
+    }
   }
 
   /// The drawing's width.
