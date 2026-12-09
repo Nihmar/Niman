@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_convert_job.dart';
 import 'package:niman/src/ui/epub_convert_flow.dart';
+import 'package:path/path.dart' as p;
 
 import '../fakes/fake_library_session.dart';
 
@@ -84,7 +85,14 @@ void main() {
     await ends(tester, result: _folder);
     expect(revealed, ['Books/Dune']);
     expect(opened, ['Books/Dune/index.md']);
-    expect(session.rescans, 0, reason: 'the watcher finds what moved in');
+    expect(session.rescans, 0, reason: 'no walk of the whole library');
+    expect(
+      session.writtenFolders,
+      [p.join('/library', 'Books', 'Dune'), p.join('/library', 'assets')],
+      reason:
+          'the folder moved in is told to the index, not left to the '
+          'watcher',
+    );
     expect(find.textContaining('Books/Dune'), findsOneWidget);
   });
 
@@ -101,6 +109,10 @@ void main() {
     );
     expect(revealed, ['Books']);
     expect(opened, ['Books/Dune.md']);
+    expect(session.writtenFiles, [p.join('/library', 'Books', 'Dune.md')]);
+    expect(session.writtenFolders, [
+      p.join('/library', 'assets'),
+    ], reason: 'where its pictures went');
   });
 
   testWidgets('a library closed meanwhile is not shown, nor does it throw', (
@@ -108,6 +120,7 @@ void main() {
   ) async {
     await openLibrary();
     await ends(tester, result: _folder, meanwhile: session.close);
+    expect(session.writtenFolders, isEmpty);
     expect(revealed, isEmpty);
     expect(opened, isEmpty);
     expect(tester.takeException(), isNull);

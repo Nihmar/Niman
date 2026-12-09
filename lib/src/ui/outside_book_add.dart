@@ -25,6 +25,7 @@ import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/library_folder_tile.dart';
 import 'package:niman/src/ui/outside_book.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:path/path.dart' as p;
 
 /// Copies a book into a library folder: [addBookToLibrary], or a test's own.
 typedef BookCopier = Future<BookAdded> Function({
@@ -38,12 +39,14 @@ typedef BookCopier = Future<BookAdded> Function({
 final class OutsideBookAdd {
   /// Adds into the library [root] gives (null: none is open), starting the
   /// question on the folder [defaultFolder] gives and asking it through
-  /// [pickFolder]; [open] opens a book by its library-relative path.
+  /// [pickFolder]; [open] opens a book by its library-relative path, and
+  /// [wrote] tells the library's index of the file copied in.
   const new({
     required this.root,
     required this.defaultFolder,
     required this.pickFolder,
     required this.open,
+    this.wrote,
     this.copy = addBookToLibrary,
   });
 
@@ -62,6 +65,7 @@ final class OutsideBookAdd {
           title: AppStrings.convertInto,
         ),
         open: open,
+        wrote: (path) => session.wrote(files: [path]),
       );
 
   /// The open library's absolute path, or null.
@@ -77,6 +81,12 @@ final class OutsideBookAdd {
 
   /// Opens the book at a library-relative path.
   final void Function(String path) open;
+
+  /// Tells the open library's index of the book copied in, by absolute
+  /// path: it is copied behind the ops' back, and the watcher alone may not
+  /// see it (Android's shared storage), which left it out of the tree until
+  /// a re-index. Null tells nothing.
+  final Future<void> Function(String path)? wrote;
 
   /// What copies the file.
   final BookCopier copy;
@@ -124,6 +134,9 @@ final class OutsideBookAdd {
           ? 'added $fileName: already in the library at ${added.path}'
           : 'added $fileName to the library at ${added.path}',
     );
+    if (!added.reused && root() == libraryRoot) {
+      await wrote?.call(p.joinAll([libraryRoot, ...added.path.split('/')]));
+    }
     await _carryPlace(libraryRoot, added.path, place);
     return () {
       if (root() == libraryRoot) open(added.path);

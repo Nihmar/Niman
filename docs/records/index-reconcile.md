@@ -115,3 +115,20 @@ tree diff; an unchanged rescan pays the walk and no reads.
   finishes; a kill between pages leaves rows the next scan flushes. The
   index is a cache, so a schema bump wipes and rescans it anyway
   (`schemaVersion` 5).
+- **What the app writes behind the ops' back is told to the index.** A
+  conversion (an EPUB's or a page's notes, an imported folder), an export
+  into the library and a book added from outside write with `dart:io` —
+  often a folder built aside and moved in whole — and were left to the
+  watcher. It saw a folder moved in whole as the folder alone, and on
+  Android's shared storage could see nothing, so the notes stayed out of
+  the tree and the search until the next full walk or a re-index by hand.
+  Each flow now ends with `LibrarySession.wrote(files:, folders:)`, which
+  puts them on the watcher's own queue (`WatchBatchQueue`): `applyEvents`
+  for the files, `resync` for the folders — a folder the index has no row
+  for is read whole — then the open editors and the sync, as a watched
+  change would. `indexLibraryWritten` (`library/library_written.dart`)
+  is the conversions' and the folder import's ending; the export's is
+  `ExportDelivery.wrote`, for a file in the library open now, the save
+  dialog's pick included. Not a full walk, which kept the user waiting and
+  threw when the library had closed meanwhile (#382). The Notion import
+  still walks the library whole after it writes.

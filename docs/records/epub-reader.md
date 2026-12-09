@@ -304,8 +304,9 @@ with `pickLibraryFolder`, on the attachments folder (what the library
 already does with the files it is handed that are not notes), copies the
 file with `addBookToLibrary` — on an isolate, under its name made free by
 `uniqueFileName`, written under a hidden name and renamed in, as an export
-into the library is, so the watcher indexes it like any file put in the
-library's folders — or reuses the file when the same bytes are already under
+into the library is, and told to the index (`LibrarySession.wrote`) rather
+than left to the watcher, which Android's shared storage may leave blind —
+or reuses the file when the same bytes are already under
 the name or one of its numbered successors, and writes the place read from
 `OutsideBooks` into `ReadingPositions` before the book opens. The screen
 closes first and the book opens afterwards (`OutsideBook.added`): a phone's

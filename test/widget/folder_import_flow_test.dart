@@ -122,6 +122,10 @@ void main() {
     ) async {
       await ends(tester, result: _made);
       expect(revealed, ['Site']);
+      expect(session.writtenFolders, [
+        p.join(library, 'Site'),
+        p.join(library, 'assets'),
+      ], reason: 'the folder and the pictures, told to the index');
       expect(find.text(AppStrings.importFolderDone('Site')), findsOne);
     });
 

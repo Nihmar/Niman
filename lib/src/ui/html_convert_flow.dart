@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/import/html/html_conversion.dart';
 import 'package:niman/src/import/html/html_file.dart';
+import 'package:niman/src/library/library_written.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/convert_progress_dialog.dart';
 import 'package:niman/src/ui/convert_words.dart';
@@ -176,8 +177,8 @@ final class HtmlConvertFlow {
   /// and — when it wrote — shows what it made; false when it was cancelled,
   /// which the pages after it are not converted after.
   ///
-  /// The tree is not asked to re-read the library: the note is moved in
-  /// whole and the watcher finds it, as it does a converted book's. The
+  /// What it made is told to the index ([indexLibraryWritten]), as a converted
+  /// book's is, rather than left to the watcher. The
   /// note's folder is shown and the note opened only if the library the
   /// conversion wrote into ([root]) is still the one open, and the screen
   /// still there: a conversion takes a while, and the user may have
@@ -208,6 +209,12 @@ final class HtmlConvertFlow {
     _log.info(
       'convert "$shown" -> "${converted.made}": '
       '${converted.notes} note(s), ${converted.pictures} picture(s)',
+    );
+    await indexLibraryWritten(
+      session,
+      root: root,
+      made: converted.made,
+      note: converted.open == converted.made,
     );
     if (context.mounted && session.root == root) {
       // A book a note a chapter made a folder, to show whole; a note, the
