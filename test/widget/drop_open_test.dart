@@ -59,6 +59,21 @@ void main() {
 
   final outside = find.byKey(const Key('outside-file-bar'));
 
+  /// Drops [folder], from outside the library, and waits for the offer to
+  /// import it: the folder is scanned on a background isolate first, real
+  /// disk work that a loaded runner takes its time over.
+  Future<void> dropOutsideFolder(WidgetTester tester, String folder) async {
+    final offer = find.byKey(const Key('import-folder'));
+    drop(tester, [folder], dirs: {folder});
+    for (var i = 0; i < 250 && offer.evaluate().isEmpty; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    await settle(tester);
+  }
+
   testWidgets('a Markdown file opens on its own; the rest is named', (
     tester,
   ) async {
@@ -120,11 +135,7 @@ void main() {
     await pumpApp(tester);
     await openLibrary(tester, filePicker, parent: tmp.path);
 
-    await tester.runAsync(() async {
-      drop(tester, [drafts.path], dirs: {drafts.path});
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-    });
-    await settle(tester);
+    await dropOutsideFolder(tester, drafts.path);
     expect(find.byKey(const Key('import-folder')), findsOne);
 
     await tester.tap(find.byKey(const Key('import-folder-yes')));
@@ -135,7 +146,7 @@ void main() {
     // Until the notice is up, not only the file: the copy's last write
     // lands before the isolate answers, and a loaded runner saw the file
     // with the answer still on its way.
-    for (var i = 0; i < 100 && notice.evaluate().isEmpty; i++) {
+    for (var i = 0; i < 250 && notice.evaluate().isEmpty; i++) {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 20)),
       );
@@ -156,11 +167,7 @@ void main() {
     File(p.join(drafts.path, 'one.md')).writeAsStringSync('# One');
     await pumpApp(tester);
     await openLibrary(tester, filePicker, parent: tmp.path);
-    await tester.runAsync(() async {
-      drop(tester, [drafts.path], dirs: {drafts.path});
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-    });
-    await settle(tester);
+    await dropOutsideFolder(tester, drafts.path);
     await tester.tap(find.text('Cancel'));
     await settle(tester);
     expect(Directory(p.join(controller.root!, 'Drafts')).existsSync(), isFalse);
