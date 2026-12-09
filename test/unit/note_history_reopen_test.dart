@@ -278,7 +278,8 @@ void main() {
     expect(store.has(root, 'a.md'), isFalse);
   });
 
-  test('a clean note changed from outside is not the buffer', () async {
+  /// Closes a clean note after another program wrote to its file.
+  Future<void> closeChangedFromOutside() async {
     File(file('a.md')).writeAsStringSync('one');
     final first = editor('a.md');
     await first.open();
@@ -294,11 +295,34 @@ void main() {
       Future<void>.value(),
       unchanged: stamp,
     );
-    await pumpEventQueue();
-
-    expect(store.has(root, 'a.md'), isFalse);
     first.saves.cancel();
     first.session.dispose();
+  }
+
+  /// Whether the note [name], read as its file is now, is given a history
+  /// back. It waits for the keeper's verdict on the file, as a reopen does:
+  /// until that verdict lands the note is still in the store, so
+  /// [ClosedNoteHistories.has] cannot tell a kept history from a pending one.
+  Future<bool> givenBack(String name) async =>
+      await store.take(root, name, await NoteFingerprint.ofFile(file(name))) !=
+      null;
+
+  test('a clean note changed from outside is not the buffer', () async {
+    await closeChangedFromOutside();
+
+    expect(await givenBack('a.md'), isFalse);
+  });
+
+  test('a clean note changed from outside is not the buffer, however late '
+      'the file system answers', () async {
+    // The verdict is a stat of the file, answered on another thread: on a
+    // loaded machine it lands after any number of event-loop turns.
+    await IOOverrides.runZoned(() async {
+      await closeChangedFromOutside();
+
+      expect(store.has(root, 'a.md'), isTrue, reason: 'the stat is pending');
+      expect(await givenBack('a.md'), isFalse);
+    }, stat: _lateStat);
   });
 
   group('a note with a library outside', () {
@@ -367,4 +391,10 @@ Future<void> _until(bool Function() done) async {
   for (var i = 0; i < 200 && !done(); i++) {
     await Future<void>.delayed(const Duration(milliseconds: 10));
   }
+}
+
+/// A stat that answers late, as a busy machine's can.
+Future<FileStat> _lateStat(String path) async {
+  await Future<void>.delayed(const Duration(milliseconds: 50));
+  return FileStat.statSync(path);
 }
