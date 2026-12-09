@@ -161,8 +161,22 @@ title gives way first. The view is the books' look's `progress` (`epubProgress`)
 on every open book at once through `EpubLooks` and kept through
 `EpubPane.onProgressView` → `keepEpubProgressView`.
 
+The track is a scrubber: a horizontal drag along it — the row's track in a
+finger-high band (`EpubProgressLine.scrubHeight`), or the whole hairline —
+goes through the text as the finger passes, the track filled to the finger
+until it lets go. The drag maps to a place by the inverse of the measure:
+`EpubProgress.placeInChapter` in the chapter's and the time's views, into
+the chapter the drag started in and short of the next one's opening, and
+`placeInBook` in the book's, both through `EpubCounts.placeOf` (a binary
+search over the characters before each line). The pane hands the place to
+`MarkdownReadViewState.showAnchor`, whose later moves supersede the earlier
+ones, so the jumps of one drag never pile up. Only a drag: a tap stays the
+next view (the hairline's, the controls), since a tap that jumped would
+lose the reader's place too easily.
+
 Tests: `test/unit/epub_progress_test.dart`,
-`test/widget/epub_progress_line_test.dart`. The mockups and what was
+`test/widget/epub_progress_line_test.dart`,
+`test/widget/epub_controls_test.dart` (the hairline's drag). The mockups and what was
 decided with them: [docs/design/book-progress](../design/book-progress/README.md).
 
 ## Read aloud (#1276)

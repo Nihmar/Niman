@@ -585,6 +585,12 @@ library.
   view, so a long paragraph weighs what it holds; the time is the words
   left at about 250 a minute. The view picked is kept per library with
   the books' look, so the next book opens on it.
+- **Moving fast through a chapter**: drag along the line's track — in the
+  row, or along the thin line at the bottom while the controls are
+  hidden — and the book follows the finger through the chapter, from its
+  start to its end (never into the next one). In the book's view the drag
+  goes through the whole book instead. A tap still does what it did: the
+  next view, or the controls.
 - **Hiding the controls**: on a phone or a tablet, a tap on the book's
   text — not on a link, a mark or a picture, and not one that clears a
   selection or stops the page moving — hides Niman's bars: the book takes

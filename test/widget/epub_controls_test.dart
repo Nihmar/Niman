@@ -296,6 +296,26 @@ void main() {
       },
     );
 
+    testWidgets('a drag along the hairline goes through the chapter, the '
+        'row left hidden', (tester) async {
+      await pump(tester);
+      await fullScreenOn(tester);
+      expect(hairline, findsOneWidget);
+      final line = tester.getRect(hairline);
+      final top = tester.state<MarkdownReadViewState>(view).topAnchor!;
+      await tester.dragFrom(
+        line.centerLeft + const Offset(1, 0),
+        Offset(line.width * 0.5, 0),
+      );
+      await tester.pumpAndSettle();
+      final now = tester.state<MarkdownReadViewState>(view).topAnchor;
+      expect(now!.line, greaterThan(top.line));
+      expect(row, findsNothing, reason: 'a drag is not the tap that shows it');
+      expect(hairline, findsOneWidget);
+      expectFullScreen(tester);
+      await close(tester);
+    });
+
     testWidgets('the clock coming over the book keeps the line read where '
         'it is (#1414)', (tester) async {
       await pump(tester);

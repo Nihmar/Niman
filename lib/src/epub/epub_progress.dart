@@ -100,6 +100,33 @@ final class EpubCounts {
   double wordsAt(int line, [double fraction = 0]) =>
       _at(_words, line, fraction) / 2;
 
+  /// The place [chars] characters into the book: the line they fall in,
+  /// and how far into it — the inverse of [charsAt]. Lines without a
+  /// character of their own are passed over for the one that has it.
+  ({int line, double fraction}) placeOf(double chars) {
+    if (lines == 0 || chars <= 0) return (line: 0, fraction: 0.0);
+    // The last line that opens at or before [chars].
+    var low = 0;
+    var high = lines - 1;
+    while (low < high) {
+      final mid = (low + high + 1) >> 1;
+      if (_chars[mid] <= chars) {
+        low = mid;
+      } else {
+        high = mid - 1;
+      }
+    }
+    // Past the text, on the empty lines that close the book: its last line
+    // with any.
+    while (low > 0 && _chars[low + 1] == _chars[low]) {
+      low--;
+    }
+    final before = _chars[low];
+    final length = _chars[low + 1] - before;
+    final into = length == 0 ? 0.0 : (chars - before) / length;
+    return (line: low, fraction: into.clamp(0.0, 1.0));
+  }
+
   double _at(Int32List counts, int line, double fraction) {
     if (line < 0) return 0;
     if (line >= lines) return counts[lines].toDouble();
@@ -168,6 +195,28 @@ final class EpubProgress {
       bookMinutes: _minutes(counts.wordsAt(counts.lines) - words),
     );
   }
+
+  /// The place [fraction] of the way into the [chapter]th chapter (from
+  /// 1): what a drag along the chapter's track goes to. Its end is the
+  /// chapter's last character, never the next chapter's opening.
+  ({int line, double fraction}) placeInChapter(int chapter, double fraction) {
+    final index = (chapter - 1).clamp(0, _starts.length - 1);
+    final startLine = _starts[index];
+    if (fraction <= 0) return (line: startLine, fraction: 0.0);
+    final endLine = index + 1 < _starts.length
+        ? _starts[index + 1]
+        : counts.lines;
+    final start = counts.charsAt(startLine);
+    final end = counts.charsAt(endLine);
+    if (end <= start) return (line: startLine, fraction: 0.0);
+    final chars = start + (end - start) * fraction.clamp(0.0, 1.0);
+    return counts.placeOf(chars.clamp(start, end - 0.5));
+  }
+
+  /// The place [fraction] of the way into the whole book: what a drag
+  /// along the book's track goes to.
+  ({int line, double fraction}) placeInBook(double fraction) =>
+      counts.placeOf(counts.chars * fraction.clamp(0.0, 1.0));
 
   /// The chapter [line] is in: the last opening at or above it, the first
   /// for a line above them all.
