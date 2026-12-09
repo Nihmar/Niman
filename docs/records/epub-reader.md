@@ -381,15 +381,16 @@ finger, and any pointer while a selection is held.
   hairline floats the row over the book's bottom (`EpubChrome`, a
   `Material` in a `Stack`, nothing resized), the next tap or a drag of the
   page hides it, and a pointer shows it from the bottom band. The clock and
-  the battery, when the look asks for them, sit above the hairline
-  (`EpubStatusLine`, below).
+  the battery, when the look asks for them, take a line at the top, where
+  the status bar was (`EpubStatusLine`, below), and the bottom is the
+  hairline's alone.
 - Back, Esc and the row's button give the screen back, the controls shown.
   Only a change of `immersive` calls `applyFullScreen`, so reading never
   touches the window or Android's bars.
 
 `epub_status_line.dart` — `EpubStatusLine` is what full screen wears in the
-system status bar's place when the look asks for it (#1414): a row over the
-hairline, the clock at one end, in the device's 12 or 24 hour reading
+system status bar's place when the look asks for it (#1414): a row at the
+top, above the book, the clock at one end, in the device's 12 or 24 hour reading
 (`MaterialLocalizations.formatTimeOfDay`), the battery at the other — the
 nearest bar and `73%`, from `core/device_battery.dart`. A timer set for the
 next minute moves the clock and reads the level again; a device that cannot
@@ -400,9 +401,15 @@ display device as it is, at 0% on a machine without a battery, so Linux is
 read from `upower` directly and a display device that is not present
 (`IsPresent`) is no battery. The pane builds the
 line only in full screen (`EpubControls.immersive`) and hands it to
-`EpubChrome` as `status`, laid above the hairline; the switches reach it
-through `EpubLooks.revision` as the rest of the look does, and both readings
-can be handed in, so a test needs neither a clock nor a battery.
+`EpubChrome` as `status`, laid above the book (it was first above the
+hairline, which left the reader looking for the time at the foot of the
+page and the bottom crowded); the switches reach it through
+`EpubLooks.revision` as the rest of the look does, and both readings can be
+handed in, so a test needs neither a clock nor a battery. Above the book it
+moves the text as it comes and goes, so the pane hands the move to
+`EpubLineKeeper` — with the screen's own move, and on a look's change in
+full screen (`EpubPaneState._onLook`) — and the line read stays still. The
+comic's pane wears the same chrome, so its clock is at the top too.
 
 `epub_line_keeper.dart` — `EpubLineKeeper` notes the view's global top
 before the pane moves and, after the frame, scrolls by the move, so the

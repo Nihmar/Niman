@@ -8,6 +8,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/ui/epub_bar.dart';
@@ -294,6 +295,24 @@ void main() {
         await close(tester);
       },
     );
+
+    testWidgets('the clock coming over the book keeps the line read where '
+        'it is (#1414)', (tester) async {
+      await pump(tester);
+      await scrollIn(tester);
+      await fullScreenOn(tester);
+      final text = paragraphText(tester);
+      final at = tester.getTopLeft(find.text(text)).dy;
+      EpubLooks.apply(const EpubLook(showClock: true));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('epub-status-line')), findsOneWidget);
+      expect(tester.getTopLeft(find.text(text)).dy, moreOrLessEquals(at));
+      EpubLooks.apply(const EpubLook());
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('epub-status-line')), findsNothing);
+      expect(tester.getTopLeft(find.text(text)).dy, moreOrLessEquals(at));
+      await close(tester);
+    });
 
     testWidgets('a drag of the page hides it', (tester) async {
       await pump(tester);

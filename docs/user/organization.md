@@ -608,9 +608,11 @@ library.
   Each has its own switch — **Time in full screen** and **Battery in full
   screen** — in **Settings → Appearance** under the books' look, and in
   the **Aa** sheet while a book is open, so the change shows at once. The
-  two sit in a small line above the progress hairline, the clock at one
-  end and the battery at the other, and keep up as the book is read. A
-  device without a battery, or one that cannot read it, shows none.
+  two sit in a small line at the top, where the status bar was, the clock
+  at one end and the battery at the other, and keep up as the book is
+  read; the bottom is left to the progress line alone. The text you are
+  reading stays where it was as the line comes or goes. A device without
+  a battery, or one that cannot read it, shows none.
 - **Reading a book aloud** (Android, for now — see
   [platforms](platforms.md#reading-a-book-aloud)): *Read aloud* (in the
   book's **⋯** sheet on a phone, a speaker on its row on a tablet) reads

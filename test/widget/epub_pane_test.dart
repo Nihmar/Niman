@@ -271,6 +271,11 @@ void main() {
       await tester.tap(find.byKey(const Key('epub-full-screen-button')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('epub-status-line')), findsOneWidget);
+      expect(
+        tester.getBottomLeft(find.byKey(const Key('epub-status-line'))).dy,
+        lessThanOrEqualTo(tester.getTopLeft(find.byType(MarkdownReadView)).dy),
+        reason: 'where the status bar was, over the book, not at its foot',
+      );
       expect(find.byKey(const Key('epub-status-clock')), findsOneWidget);
       expect(
         find.byKey(const Key('epub-status-battery')),

@@ -104,6 +104,10 @@ final class EpubPaneState extends State<EpubPane> {
   );
   bool _held = false;
 
+  /// Whether the clock's line is over the book (#1414): it takes room at
+  /// the book's top, so coming or going it moves the text.
+  bool _status = false;
+
   /// What the pane does with the controls and the screen, so a test can ask.
   EpubControls get controls => _controls;
 
@@ -117,6 +121,8 @@ final class EpubPaneState extends State<EpubPane> {
     _controls
       ..follow(widget.fullScreen)
       ..addListener(_onControls);
+    EpubLooks.revision.addListener(_onLook);
+    _status = _withStatus;
     _keeper.attach();
     unawaited(_open());
   }
@@ -126,8 +132,10 @@ final class EpubPaneState extends State<EpubPane> {
   void _onControls() {
     final held = _controls.holdsScreen;
     final moves = held != _held;
-    if (moves) {
+    final status = _withStatus;
+    if (moves || status != _status) {
       _held = held;
+      _status = status;
       _keeper.moved(held: held);
     }
     setState(() {
@@ -138,6 +146,21 @@ final class EpubPaneState extends State<EpubPane> {
         if (mounted && _held) _fullScreenFocus.requestFocus();
       });
     }
+  }
+
+  /// Whether full screen shows the clock's line, as the look asks.
+  bool get _withStatus {
+    final look = EpubLooks.look;
+    return _controls.immersive && (look.showClock || look.showBattery);
+  }
+
+  /// The look changed: a clock switched on or off in full screen moves the
+  /// book, and the line read stays where it is.
+  void _onLook() {
+    final status = _withStatus;
+    if (status == _status) return;
+    _status = status;
+    _keeper.moved(held: _held);
   }
 
   @override
@@ -174,6 +197,7 @@ final class EpubPaneState extends State<EpubPane> {
   @override
   void dispose() {
     _keeper.detach();
+    EpubLooks.revision.removeListener(_onLook);
     _controls.removeListener(_onControls);
     // A book closed in full screen takes the window out with it.
     _controls
@@ -498,7 +522,7 @@ final class EpubPaneState extends State<EpubPane> {
     final document = _document;
     final buffer = _buffer;
     final look = EpubLooks.look;
-    final status = _controls.immersive && (look.showClock || look.showBattery)
+    final status = _withStatus
         ? EpubStatusLine(clock: look.showClock, battery: look.showBattery)
         : null;
     return ColoredBox(
