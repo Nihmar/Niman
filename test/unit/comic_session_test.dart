@@ -292,6 +292,10 @@ void main() {
             'p${i.toString().padLeft(3, '0')}.png': testPng(10 + i, 20),
         }).path,
       );
+      // The pass first: a step of it in flight when the requests come lets
+      // them all in before the focus, and the newest is then served first,
+      // as it should be. A worker at rest takes page 0 the moment it comes.
+      await settles(session);
       final done = <int>[];
       Future<void> ask(int index) =>
           session.page(index).then<void>((_) => done.add(index));
