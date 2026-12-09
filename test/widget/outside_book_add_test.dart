@@ -43,6 +43,7 @@ void main() {
   late String? chosen;
   late List<String> startedOn;
   late List<({String path, bool stacked})> opened;
+  late List<String> indexed;
 
   final add = find.byKey(const Key('outside-book-add'));
   const location = EpubLocation(chapter: 'one.xhtml', line: 3, fraction: 0.5);
@@ -54,6 +55,7 @@ void main() {
     chosen = 'Books';
     startedOn = [];
     opened = [];
+    indexed = [];
   });
   tearDown(() {
     EpubLooks.clearOverride();
@@ -124,6 +126,7 @@ void main() {
     },
     open: (path) =>
         opened.add((path: path, stacked: Navigator.of(home).canPop())),
+    wrote: (path) async => indexed.add(path),
     copy: copy,
   ).add;
 
@@ -291,6 +294,9 @@ void main() {
       true,
     );
     expect(opened.map((o) => o.path), ['Books/Dune_1.epub']);
+    expect(indexed, [
+      p.join(library.path, 'Books', 'Dune_1.epub'),
+    ], reason: 'told to the index, not left to the watcher');
   });
 
   testWidgets('the same book already at that name is used, not copied again', (
@@ -310,6 +316,7 @@ void main() {
         p.basename(file.path),
     ];
     expect(names, ['Dune.epub'], reason: 'no second copy, no leftover');
+    expect(indexed, isEmpty, reason: 'nothing new to index');
     expect(
       File(p.join(library.path, 'Books', 'Dune.epub')).statSync().modified,
       before.modified,

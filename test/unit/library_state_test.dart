@@ -82,6 +82,51 @@ void main() {
     }
   }
 
+  test(
+    'what the app wrote behind the ops is indexed without the watcher',
+    () async {
+      final silent = StreamController<WatchChange>();
+      addTearDown(silent.close);
+      final controller = LibraryController(
+        appDb,
+        indexDbFactory: indexDb,
+        rescanInterval: const Duration(hours: 1),
+        watchSource: (_) => silent.stream,
+      );
+      await controller.open(root.path, create: false);
+      // A converted book: a folder built aside and moved in whole, as
+      // `EpubConversion` does, and a note written on its own.
+      final staging = Directory(p.join(tmp.path, 'staging'))..createSync();
+      File(p.join(staging.path, 'index.md')).writeAsStringSync('# Book');
+      Directory(p.join(staging.path, 'chapters')).createSync();
+      File(p.join(staging.path, 'chapters', 'one.md'))
+          .writeAsStringSync('# One');
+      final book = p.join(root.path, 'Book');
+      staging.renameSync(book);
+      final single = p.join(root.path, 'single.md');
+      File(single).writeAsStringSync('# Single');
+      expect(await names(controller), ['a.md'], reason: 'nothing watched');
+
+      await controller.wrote(files: [single], folders: [book]);
+      expect(
+        await names(controller),
+        unorderedEquals(['a.md', 'Book', 'single.md']),
+      );
+      Future<List<String>> inside(int folder) async => [
+        for (final kid in await controller.tree.children(folder)) kid.name,
+      ];
+      Future<int> idOf(int folder, String name) async =>
+          (await controller.tree.children(folder))
+              .firstWhere((kid) => kid.name == name)
+              .id;
+      final bookId = await idOf(0, 'Book');
+      expect(await inside(bookId), unorderedEquals(['chapters', 'index.md']));
+      expect(await inside(await idOf(bookId, 'chapters')), ['one.md']);
+      await controller.close();
+      await controller.dispose();
+    },
+  );
+
   test('an open on an empty index is ready with its tree', () async {
     final controller = makeController();
     await controller.open(root.path, create: false);

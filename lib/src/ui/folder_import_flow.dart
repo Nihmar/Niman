@@ -15,6 +15,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart' show relPath;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/import/folder/folder_import.dart';
+import 'package:niman/src/library/library_written.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/convert_progress_dialog.dart';
 import 'package:niman/src/ui/library_picker.dart';
@@ -183,8 +184,15 @@ final class FolderImportFlow {
       '${imported.pages} page(s), ${imported.pictures} picture(s), '
       '${imported.skipped} left out',
     );
-    // The watcher finds what landed on its own: a rescan here would only
-    // block the frame the reveal is drawn in (#382).
+    // Told to the index rather than left to the watcher, which sees the
+    // folder moved in whole as the folder alone; not a walk of the whole
+    // library, which only blocked the frame the reveal is drawn in (#382).
+    await indexLibraryWritten(
+      session,
+      root: root,
+      made: imported.folder,
+      note: false,
+    );
     if (session.root == root) reveal(imported.folder);
     messenger?.showSnackBar(
       SnackBar(

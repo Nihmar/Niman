@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/epub/epub_conversion.dart';
 import 'package:niman/src/epub/epub_convert_job.dart';
+import 'package:niman/src/library/library_written.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/convert_progress_dialog.dart';
 import 'package:niman/src/ui/epub_convert_dialog.dart';
@@ -149,14 +150,16 @@ final class EpubConvertFlow {
   /// Tells, on [messenger], how the conversion that [done] answers for ended,
   /// and — when it wrote — shows what it made.
   ///
-  /// The tree is not asked to re-read the library: the new folder is moved
-  /// in whole and the watcher finds it, as it does an imported folder
-  /// (#382). A full rescan walked the whole library with the user waiting
-  /// and no dialog on screen, and threw when the library had been closed
-  /// meanwhile. The folder is shown and its note opened only if the library
-  /// the conversion wrote into ([root]) is still the one open, and the
-  /// screen still there: a conversion takes a while, and the user may have
-  /// switched library, or closed it, in the meantime.
+  /// What it made is told to the index ([indexLibraryWritten]) — the new
+  /// folder, or the note and its pictures — rather than left to the
+  /// watcher, which sees a folder moved in whole as the folder alone, and
+  /// on Android's shared storage may see nothing; nor is the library walked
+  /// whole, which kept the user waiting with no dialog on screen and threw
+  /// when the library had been closed meanwhile (#382). The folder is
+  /// shown and its note opened only if the library the conversion wrote
+  /// into ([root]) is still the one open, and the screen still there: a
+  /// conversion takes a while, and the user may have switched library, or
+  /// closed it, in the meantime.
   @visibleForTesting
   Future<void> settle(
     BuildContext context, {
@@ -183,6 +186,12 @@ final class EpubConvertFlow {
     _log.info(
       'convert "$shown" -> "${converted.made}": '
       '${converted.notes} note(s), ${converted.pictures} picture(s)',
+    );
+    await indexLibraryWritten(
+      session,
+      root: root,
+      made: converted.made,
+      note: converted.open == converted.made,
     );
     if (context.mounted && session.root == root) {
       final folder = converted.made.endsWith('.md')

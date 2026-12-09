@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/import/html/html_conversion.dart';
 import 'package:niman/src/ui/html_convert_flow.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:path/path.dart' as p;
 
 import '../fakes/fake_export_seams.dart';
 import '../fakes/fake_library_session.dart';
@@ -89,7 +90,8 @@ void main() {
     expect(await ends(tester, result: _note), isTrue);
     expect(revealed, ['Web']);
     expect(opened, ['Web/Dune.md']);
-    expect(session.rescans, 0, reason: 'the watcher finds what moved in');
+    expect(session.rescans, 0, reason: 'no walk of the whole library');
+    expect(session.writtenFiles, [p.join('/library', 'Web', 'Dune.md')]);
     expect(find.textContaining('Web/Dune.md'), findsOneWidget);
   });
 

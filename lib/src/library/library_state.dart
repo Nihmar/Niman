@@ -30,6 +30,7 @@ import 'package:niman/src/library/library_records.dart';
 import 'package:niman/src/library/library_registry.dart';
 import 'package:niman/src/library/library_sources.dart';
 import 'package:niman/src/library/library_tree.dart';
+import 'package:niman/src/library/library_watch.dart';
 import 'package:niman/src/library/library_widgets.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/library/open_library_preferences.dart';
@@ -41,7 +42,6 @@ import 'package:niman/src/library/session_themes.dart';
 import 'package:niman/src/library/session_update_checks.dart';
 import 'package:niman/src/library/stored_app_preferences.dart';
 import 'package:niman/src/library/watch_batch_applier.dart';
-import 'package:niman/src/library/watch_batch_queue.dart';
 import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/reading/reading_positions.dart';
@@ -219,10 +219,9 @@ final class LibraryController implements LibrarySession {
   Indexer? _indexer;
   NoteOps? _ops;
   LibrarySyncService? _sync;
-  FileWatcher? _watcher;
 
-  /// The watcher's batches of the open library, run one at a time.
-  WatchBatchQueue? _batches;
+  /// The open library's watch: the OS's changes and the app's own writes.
+  LibraryWatch? _watch;
 
   /// What each of those batches does to the index, the editors and the sync.
   late final WatchBatchApplier _watchBatches = WatchBatchApplier(
@@ -480,25 +479,18 @@ final class LibraryController implements LibrarySession {
     // delayed reconciliation. On an index that has rows this is one query and
     // writes nothing.
     final contentOwed = await indexer.indexTreeFirst(abs);
-    final watcher = FileWatcher(
-      abs,
+    final watch = _watch = LibraryWatch(
+      root: abs,
       debounce: watcherDebounce,
+      apply: _watchBatches.apply,
       source: watchSource,
     );
-    // One batch in flight, the ones that arrive meanwhile merged (#1062).
-    final batches = WatchBatchQueue(_watchBatches.apply);
-    _batches = batches;
-    watcher.events.listen((batch) => unawaited(batches.add(batch)));
-    await watcher.start();
-    // Held so [_teardown] can stop it: an unheld watcher keeps its
-    // recursive watch (and its event handling) alive for the whole
-    // process, and every reopen adds another one.
-    _watcher = watcher;
+    await watch.start();
     _log.info('open: watcher started for $abs');
     final rescans = RescanScheduler(
       scan: () => indexer.fullScan(abs),
       minInterval: rescanInterval,
-      watcherHealthy: () => watcher.healthy,
+      watcherHealthy: () => watch.healthy,
       onPeriodicError: (error, _) => unawaited(_onRescanFailed(abs, error)),
     )..setForeground(foreground: _foreground);
     _rescans = rescans;
@@ -688,6 +680,12 @@ final class LibraryController implements LibrarySession {
     return _rescans!.run();
   }
 
+  @override
+  Future<void> wrote({
+    List<String> files = const [],
+    List<String> folders = const [],
+  }) => _watch?.wrote(files: files, folders: folders) ?? Future<void>.value();
+
   /// Rebuilds the open library's index from disk (#368).
   ///
   /// The documented repair of an index (`AGENTS.md`): the file is deleted,
@@ -835,13 +833,11 @@ final class LibraryController implements LibrarySession {
     IndexingStatus.contentOwed.value = false;
     _rescans?.stop();
     _rescans = null;
-    _batches?.close();
-    _batches = null;
     _reconcileTimer?.cancel();
     _reconcileTimer = null;
-    final watcher = _watcher;
-    _watcher = null;
-    await watcher?.stop();
+    final watch = _watch;
+    _watch = null;
+    await watch?.stop();
     _indexer = null;
     _ops?.history.dispose();
     _ops = null;

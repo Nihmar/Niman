@@ -500,6 +500,21 @@ abstract interface class LibrarySession {
   /// running is not doubled: the call completes with the one that follows it.
   Future<void> rescanNow();
 
+  /// Tells the index of what the app wrote into the library behind the
+  /// ops' back — a book converted, a file exported into it: the [files]
+  /// written and the [folders] made or moved in whole, absolute paths.
+  ///
+  /// They go the watcher's way — its queue, then the index, the open
+  /// editors and the sync — without waiting for the watcher to see them: a
+  /// folder moved in whole tells it of the folder alone, and Android's
+  /// shared storage may tell it nothing, which left them out of the index
+  /// until the next full walk, or a re-index by hand. Completes once they
+  /// are in it; does nothing while no library is open.
+  Future<void> wrote({
+    List<String> files = const [],
+    List<String> folders = const [],
+  });
+
   /// Tells the session whether the app is on screen (resumed, or merely
   /// unfocused) or in the background or hidden (#1067). A hidden app runs no
   /// periodic full walk; coming back runs the one that fell due.

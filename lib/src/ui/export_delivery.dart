@@ -52,13 +52,14 @@ final class ExportDelivery {
   /// whether the window is wide, as the banner's close button needs, and
   /// [reveal] shows a folder of the library in the tree — when [openRoot],
   /// the root of the library open now, is still the one the file was
-  /// written into.
+  /// written into — and [wrote] tells that library's index of the file.
   const new({
     required this.saveExportFile,
     required this.pickExportFolder,
     required this.wide,
     required this.reveal,
     required this.openRoot,
+    required this.wrote,
   });
 
   /// Saves one exported file where the user picks.
@@ -76,11 +77,29 @@ final class ExportDelivery {
   /// The root of the library open now, or null when there is none.
   final String? Function() openRoot;
 
+  /// Tells the open library's index of a file an export wrote into it, by
+  /// absolute path (`LibrarySession.wrote`): the file is written behind the
+  /// ops' back, and waiting for the watcher to see it left it out of the
+  /// tree and the search until a re-index.
+  final Future<void> Function(String path) wrote;
+
+  /// Tells the index of [path] when it is in the library open now — the
+  /// one written into, or a place the save dialog picked inside it.
+  Future<void> _indexIfInLibrary(String path) async {
+    final root = openRoot();
+    if (root == null || !p.isWithin(root, path)) return;
+    try {
+      await wrote(path);
+    } on Object {
+      // The watcher, or the next walk, is still there to find it.
+    }
+  }
+
   /// Writes the note [built] where [destination] says: outside the app
   /// ([saveNote]) or into the library's folder under [root] — a name no file
   /// there holds ([uniqueFileName]: `note_1.pdf`), written whole under a
-  /// hidden name and renamed, so the watcher sees one complete file — and
-  /// says where it went.
+  /// hidden name and renamed, then told to the index — and says where it
+  /// went.
   Future<void> deliverNote(
     BuildContext context,
     BuiltNoteExport built,
@@ -119,6 +138,7 @@ final class ExportDelivery {
       if (context.mounted) showFailed(context, error);
       return;
     }
+    await _indexIfInLibrary(p.join(dir.path, name));
     if (!context.mounted) return;
     showLanded(
       context,
@@ -180,13 +200,16 @@ final class ExportDelivery {
   /// landed. Outside the app it is already where it goes; in the library
   /// the staged file is given a name no file there holds ([uniqueFileName]:
   /// `Docs_1.zip`) under [root] — and when that fails nothing is left
-  /// behind, the error rethrown.
+  /// behind, the error rethrown. Either way, a file in the library open now
+  /// is told to its index.
   Future<ExportLanding> publishTree(
     TreeExportTarget target, {
     required String root,
   }) async {
     final folder = target.folder;
     if (folder == null) {
+      // The system's picker may have chosen a folder of the library.
+      await _indexIfInLibrary(target.path);
       return (place: target.path, path: null, folder: null, root: null);
     }
     final directory = folder.isEmpty ? root : p.join(root, folder);
@@ -197,6 +220,7 @@ final class ExportDelivery {
         target.extension!,
       );
       await File(target.path).rename(p.join(directory, name));
+      await _indexIfInLibrary(p.join(directory, name));
       return (
         place: folder.isEmpty ? name : '$folder/$name',
         path: p.join(directory, name),
@@ -240,7 +264,10 @@ final class ExportDelivery {
       if (context.mounted) showFailed(context, error);
       return;
     }
-    if (place == null || !context.mounted) return;
+    if (place == null) return;
+    // The save dialog may have been pointed inside the library.
+    await _indexIfInLibrary(place);
+    if (!context.mounted) return;
     showDone(
       context,
       place,
