@@ -114,6 +114,41 @@ void main() {
     });
   });
 
+  group('the place a drag goes to', () {
+    // Two chapters of two lines, 500 words each line.
+    final text = '${List.filled(4, words(500)).join('\n')}\n';
+    final progress = EpubProgress(EpubCounts.of(text), const [0, 2]);
+
+    test('is the inverse of the measure, in the chapter and the book', () {
+      final inChapter = progress.placeInChapter(2, 0.75);
+      expect(inChapter.line, 3);
+      expect(inChapter.fraction, closeTo(0.5, 1e-9));
+      expect(progress.at(inChapter.line, inChapter.fraction).inChapter, 0.75);
+      final inBook = progress.placeInBook(0.375);
+      expect(inBook.line, 1);
+      expect(inBook.fraction, closeTo(0.5, 1e-9));
+    });
+
+    test("a chapter's start is its opening line", () {
+      expect(progress.placeInChapter(2, 0), (line: 2, fraction: 0.0));
+      expect(progress.placeInChapter(1, -1), (line: 0, fraction: 0.0));
+    });
+
+    test("a chapter's end stays in it, never the next one's start", () {
+      final end = progress.placeInChapter(1, 1);
+      expect(end.line, 1);
+      expect(progress.at(end.line, end.fraction).chapter, 1);
+      expect(progress.at(end.line, end.fraction).inChapter, greaterThan(0.99));
+    });
+
+    test('a line with no characters is passed over', () {
+      final counts = EpubCounts.of('aaaa\n\nbbbb\n');
+      expect(counts.placeOf(4), (line: 2, fraction: 0.0));
+      expect(counts.placeOf(6), (line: 2, fraction: 0.5));
+      expect(counts.placeOf(99), (line: 2, fraction: 1.0));
+    });
+  });
+
   group('the views', () {
     test('a tap cycles chapter, book, time and back', () {
       expect(EpubProgressView.chapter.next, EpubProgressView.book);

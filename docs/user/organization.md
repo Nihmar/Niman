@@ -585,6 +585,12 @@ library.
   view, so a long paragraph weighs what it holds; the time is the words
   left at about 250 a minute. The view picked is kept per library with
   the books' look, so the next book opens on it.
+- **Moving fast through a chapter**: drag along the line's track — in the
+  row, or along the thin line at the bottom while the controls are
+  hidden — and the book follows the finger through the chapter, from its
+  start to its end (never into the next one). In the book's view the drag
+  goes through the whole book instead. A tap still does what it did: the
+  next view, or the controls.
 - **Hiding the controls**: on a phone or a tablet, a tap on the book's
   text — not on a link, a mark or a picture, and not one that clears a
   selection or stops the page moving — hides Niman's bars: the book takes
@@ -608,9 +614,11 @@ library.
   Each has its own switch — **Time in full screen** and **Battery in full
   screen** — in **Settings → Appearance** under the books' look, and in
   the **Aa** sheet while a book is open, so the change shows at once. The
-  two sit in a small line above the progress hairline, the clock at one
-  end and the battery at the other, and keep up as the book is read. A
-  device without a battery, or one that cannot read it, shows none.
+  two sit in a small line at the top, where the status bar was, the clock
+  at one end and the battery at the other, and keep up as the book is
+  read; the bottom is left to the progress line alone. The text you are
+  reading stays where it was as the line comes or goes. A device without
+  a battery, or one that cannot read it, shows none.
 - **Reading a book aloud** (Android, for now — see
   [platforms](platforms.md#reading-a-book-aloud)): *Read aloud* (in the
   book's **⋯** sheet on a phone, a speaker on its row on a tablet) reads

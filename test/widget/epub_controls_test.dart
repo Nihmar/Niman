@@ -8,6 +8,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/ui/epub_bar.dart';
@@ -294,6 +295,44 @@ void main() {
         await close(tester);
       },
     );
+
+    testWidgets('a drag along the hairline goes through the chapter, the '
+        'row left hidden', (tester) async {
+      await pump(tester);
+      await fullScreenOn(tester);
+      expect(hairline, findsOneWidget);
+      final line = tester.getRect(hairline);
+      final top = tester.state<MarkdownReadViewState>(view).topAnchor!;
+      await tester.dragFrom(
+        line.centerLeft + const Offset(1, 0),
+        Offset(line.width * 0.5, 0),
+      );
+      await tester.pumpAndSettle();
+      final now = tester.state<MarkdownReadViewState>(view).topAnchor;
+      expect(now!.line, greaterThan(top.line));
+      expect(row, findsNothing, reason: 'a drag is not the tap that shows it');
+      expect(hairline, findsOneWidget);
+      expectFullScreen(tester);
+      await close(tester);
+    });
+
+    testWidgets('the clock coming over the book keeps the line read where '
+        'it is (#1414)', (tester) async {
+      await pump(tester);
+      await scrollIn(tester);
+      await fullScreenOn(tester);
+      final text = paragraphText(tester);
+      final at = tester.getTopLeft(find.text(text)).dy;
+      EpubLooks.apply(const EpubLook(showClock: true));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('epub-status-line')), findsOneWidget);
+      expect(tester.getTopLeft(find.text(text)).dy, moreOrLessEquals(at));
+      EpubLooks.apply(const EpubLook());
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('epub-status-line')), findsNothing);
+      expect(tester.getTopLeft(find.text(text)).dy, moreOrLessEquals(at));
+      await close(tester);
+    });
 
     testWidgets('a drag of the page hides it', (tester) async {
       await pump(tester);

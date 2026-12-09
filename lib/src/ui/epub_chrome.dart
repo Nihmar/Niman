@@ -1,7 +1,8 @@
 /// The book and what is laid around it (#621): the row, or in its place the
 /// hairline of the progress, or the player of a book read aloud — and, in
-/// full screen, the row floating over the text, with the clock and the
-/// battery over the hairline when the reader asked for them (#1414).
+/// full screen, the row floating over the text, and the clock and the
+/// battery over the book's top when the reader asked for them (#1414), where
+/// the system's status bar was.
 ///
 /// Where the screen is not whole the row takes a row of its own under the
 /// book, and the hairline the same, smaller. In full screen the book keeps
@@ -44,8 +45,8 @@ final class EpubChrome extends StatelessWidget {
   /// has no text, and the row stays.
   final Widget? hairline;
 
-  /// The clock and battery over the book in full screen (#1414), above the
-  /// hairline; null where the reader did not ask for them.
+  /// The clock and battery in full screen (#1414), a line of its own over
+  /// the book; null where the reader did not ask for them.
   final Widget? status;
 
   /// The player of a book read aloud, while the voice reads: it is the
@@ -73,17 +74,11 @@ final class EpubChrome extends StatelessWidget {
   Widget build(BuildContext context) {
     // Without a hairline the row is all there is to bring the controls.
     final withRow = player == null && (shown || hairline == null);
-    final statusLine = status;
     final Widget? bottom;
     if (player != null) {
       bottom = player;
     } else if (withRow && !floating) {
       bottom = row;
-    } else if (statusLine != null) {
-      bottom = Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [statusLine, ?hairline],
-      );
     } else {
       bottom = hairline;
     }
@@ -94,6 +89,7 @@ final class EpubChrome extends StatelessWidget {
       },
       child: Column(
         children: [
+          ?status,
           Expanded(child: book),
           ?bottom,
         ],

@@ -113,6 +113,39 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('a drag along the track goes through the chapter, and no '
+      'further than its end', (tester) async {
+    await pump(tester, twoChapters());
+    final track = find.byKey(const Key('epub-progress-scrubber'));
+    expect(track, findsOneWidget);
+    final box = tester.getRect(track);
+    // From just inside the track, to past its end.
+    await tester.dragFrom(
+      box.centerLeft + const Offset(1, 0),
+      Offset(box.width, 0),
+    );
+    await tester.pumpAndSettle();
+    expect(said(tester), startsWith('One · '), reason: 'the drag began in it');
+    expect(said(tester), isNot('One · 0%'));
+    expect(kept, isEmpty, reason: 'a drag is not a tap');
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets("in the book's view the drag goes through the whole book", (
+    tester,
+  ) async {
+    EpubLooks.apply(const EpubLook(progress: EpubProgressView.book));
+    await pump(tester, twoChapters());
+    final box = tester.getRect(find.byKey(const Key('epub-progress-scrubber')));
+    await tester.dragFrom(
+      box.centerLeft + const Offset(1, 0),
+      Offset(box.width * 0.6, 0),
+    );
+    await tester.pumpAndSettle();
+    expect(said(tester), contains('chapter 2 of 2'));
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('a book opens on the view last kept', (tester) async {
     EpubLooks.apply(const EpubLook(progress: EpubProgressView.book));
     await pump(tester, twoChapters());

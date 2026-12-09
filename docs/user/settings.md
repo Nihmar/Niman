@@ -189,7 +189,7 @@ leave the file at its next write.
 | `epubFont` | `literata` | The books' face: `literata`, `serif`, `sans` or `mono` |
 | `epubProgress` | `chapter` | What the books' progress line shows: `chapter`, `book` or `time` (the time left); also set by a tap on the line |
 | `epubTextScale` | 1.0 | The books' text size (0.8–2.5, wider than the note's); also set by a pinch over a book and, with a book on screen, by the zoom keys and commands |
-| `epubShowClock` | false | Full screen shows the time of day over the book, in a small line above the progress hairline (**Settings → Appearance**, or the **Aa** sheet while reading, #1414) |
+| `epubShowClock` | false | Full screen shows the time of day over the book, in a small line at the top, where the status bar was (**Settings → Appearance**, or the **Aa** sheet while reading, #1414) |
 | `epubShowBattery` | false | Full screen shows the battery level beside the clock, on its own switch; a device without a battery, or one that cannot read it, shows none |
 | `comicTheme` | none (= the app's) | The theme the comics wear (#1420): a theme id, a shipped one or `custom:…` |
 | `comicBrightness` | none (= the app's) | The comics' brightness: `system`, `day` or `night` |

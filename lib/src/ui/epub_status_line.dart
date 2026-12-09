@@ -2,8 +2,9 @@
 /// where the system's status bar is gone, and the reader asked for them on
 /// the book's own look (`EpubLook.showClock`, `EpubLook.showBattery`).
 ///
-/// A small line above the hairline of the progress, the clock at one end
-/// and the battery at the other, so it never sits over the text. It reads
+/// A small line at the top, where the status bar was, the clock at one end
+/// and the battery at the other: a line of its own, which never sits over
+/// the text, and leaves the bottom to the progress alone. It reads
 /// the device's clock and battery, and follows both: a minute passing
 /// moves the clock, and a level that cannot be read — a desktop without a
 /// battery — leaves the battery out instead of a zero.
@@ -116,7 +117,7 @@ final class _EpubStatusLineState extends State<EpubStatusLine> {
     final level = _level;
     return Padding(
       key: const Key('epub-status-line'),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 2),
       child: Row(
         children: [
           if (widget.clock)

@@ -8,6 +8,12 @@
 /// beside the book's name, and a pointer resting on it shows the three
 /// measures at once. While the row is hidden it is a hairline at the
 /// bottom of the book, and a tap on it brings the row back.
+///
+/// The track is a scrubber: a drag along it goes through the chapter — or
+/// the book, in the book's view — the text following the finger. The
+/// chapter is the one the drag started in, so its end is never the next
+/// one's start. A tap stays what it was, the next view or the controls: a
+/// tap that lost the reader's place would be too easy to make.
 library;
 
 import 'package:flutter/foundation.dart';
@@ -72,8 +78,12 @@ enum EpubProgressShape {
   hairline,
 }
 
+/// A place in the book a drag on the track goes to: a line, and how far
+/// into it.
+typedef EpubProgressPlace = ({int line, double fraction});
+
 /// The progress line of a book.
-final class EpubProgressLine extends StatelessWidget {
+final class EpubProgressLine extends StatefulWidget {
   /// The line over [progress], following [here].
   const new({
     required this.progress,
@@ -81,6 +91,7 @@ final class EpubProgressLine extends StatelessWidget {
     required this.view,
     this.onView,
     this.onControls,
+    this.onSeek,
     this.shape = EpubProgressShape.inline,
     super.key,
   });
@@ -101,6 +112,10 @@ final class EpubProgressLine extends StatelessWidget {
   /// inert. The other shapes move to another view instead.
   final VoidCallback? onControls;
 
+  /// Goes to a place a drag along the track chose; null leaves the track
+  /// as it is.
+  final ValueChanged<EpubProgressPlace>? onSeek;
+
   /// How the line is laid out.
   final EpubProgressShape shape;
 
@@ -112,6 +127,9 @@ final class EpubProgressLine extends StatelessWidget {
 
   /// The width of the track in the row.
   static const double trackWidth = 96;
+
+  /// The height of the track a finger is given to scrub on, in the row.
+  static const double scrubHeight = 20;
 
   /// What [view] says at [here].
   static String label(EpubProgressHere here, EpubProgressView view) {
@@ -150,19 +168,75 @@ final class EpubProgressLine extends StatelessWidget {
   };
 
   @override
+  State<EpubProgressLine> createState() => _EpubProgressLineState();
+}
+
+final class _EpubProgressLineState extends State<EpubProgressLine> {
+  /// How far along the track the finger is while it drags, which is what
+  /// the track fills to until it lets go.
+  double? _scrubbing;
+
+  /// The chapter (from 1) the drag started in.
+  int _chapter = 1;
+
+  EpubProgress get progress => widget.progress;
+  EpubProgressView get view => widget.view;
+  EpubProgressShape get shape => widget.shape;
+
+  /// The place [along] the track stands for: into the drag's chapter, or
+  /// into the book in the book's view.
+  EpubProgressPlace _placeAt(double along) => view == EpubProgressView.book
+      ? progress.placeInBook(along)
+      : progress.placeInChapter(_chapter, along);
+
+  void _start(double dx, double width) {
+    _chapter = widget.here.value.at.chapter;
+    _scrub(dx, width);
+  }
+
+  void _scrub(double dx, double width) {
+    final along = width <= 0 ? 0.0 : (dx / width).clamp(0.0, 1.0);
+    setState(() => _scrubbing = along);
+    widget.onSeek?.call(_placeAt(along));
+  }
+
+  void _release() => setState(() => _scrubbing = null);
+
+  /// [child] taking a drag along it as a drag along the track, its width
+  /// the track's.
+  Widget _scrubbable(Widget child) {
+    if (widget.onSeek == null) return child;
+    return LayoutBuilder(
+      builder: (context, box) => GestureDetector(
+        key: const Key('epub-progress-scrubber'),
+        behavior: HitTestBehavior.opaque,
+        onHorizontalDragStart: (details) =>
+            _start(details.localPosition.dx, box.maxWidth),
+        onHorizontalDragUpdate: (details) =>
+            _scrub(details.localPosition.dx, box.maxWidth),
+        onHorizontalDragEnd: (_) => _release(),
+        onHorizontalDragCancel: _release,
+        child: child,
+      ),
+    );
+  }
+
+  @override
   Widget build(BuildContext context) => ValueListenableBuilder(
-    valueListenable: here,
+    valueListenable: widget.here,
     builder: (context, here, _) {
-      final text = label(here, view);
+      final text = EpubProgressLine.label(here, view);
       final at = here.at;
-      final fill = view == EpubProgressView.book ? at.inBook : at.inChapter;
+      final fill =
+          _scrubbing ??
+          (view == EpubProgressView.book ? at.inBook : at.inChapter);
       final ticks = view == EpubProgressView.book
           ? progress.chapterTicks
           : const <double>[];
       final hairline = shape == EpubProgressShape.hairline;
-      final onView = this.onView;
+      final onView = widget.onView;
       final onTap = hairline
-          ? onControls
+          ? widget.onControls
           : onView == null
           ? null
           : () => onView(view.next);
@@ -170,7 +244,9 @@ final class EpubProgressLine extends StatelessWidget {
         container: true,
         button: true,
         label: text,
-        hint: hairline ? AppStrings.epubShowControlsHint : _hint(view),
+        hint: hairline
+            ? AppStrings.epubShowControlsHint
+            : EpubProgressLine._hint(view),
         excludeSemantics: true,
         onTap: onTap,
         child: InkWell(
@@ -187,8 +263,10 @@ final class EpubProgressLine extends StatelessWidget {
       // The hairline is the way back to the controls: no tooltip over it.
       if (hairline) return line;
       return Tooltip(
-        message: [for (final view in EpubProgressView.values) label(here, view)]
-            .join('\n'),
+        message: [
+          for (final view in EpubProgressView.values)
+            EpubProgressLine.label(here, view),
+        ].join('\n'),
         excludeFromSemantics: true,
         child: line,
       );
@@ -201,7 +279,7 @@ final class EpubProgressLine extends StatelessWidget {
     double fill,
     List<double> ticks,
   ) => SizedBox(
-    height: height,
+    height: EpubProgressLine.height,
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Column(
@@ -214,8 +292,8 @@ final class EpubProgressLine extends StatelessWidget {
               _dots(context),
             ],
           ),
-          const SizedBox(height: 6),
-          _track(context, fill, ticks),
+          const SizedBox(height: 2),
+          _scrubber(context, fill, ticks),
         ],
       ),
     ),
@@ -226,23 +304,25 @@ final class EpubProgressLine extends StatelessWidget {
     EpubProgressHere here,
     double fill,
     List<double> ticks,
-  ) => Column(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Padding(
-        padding: const EdgeInsets.fromLTRB(16, 4, 16, 2),
-        child: Center(
-          child: _text(
-            context,
-            here,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+  ) => _scrubbable(
+    Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 2),
+          child: Center(
+            child: _text(
+              context,
+              here,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
         ),
-      ),
-      _track(context, fill, ticks, height: hairlineTrack),
-    ],
+        _track(context, fill, ticks, height: EpubProgressLine.hairlineTrack),
+      ],
+    ),
   );
 
   Widget _inline(
@@ -257,7 +337,10 @@ final class EpubProgressLine extends StatelessWidget {
       children: [
         Flexible(child: _text(context, here)),
         const SizedBox(width: 10),
-        SizedBox(width: trackWidth, child: _track(context, fill, ticks)),
+        SizedBox(
+          width: EpubProgressLine.trackWidth,
+          child: _scrubber(context, fill, ticks),
+        ),
         const SizedBox(width: 8),
         _dots(context),
       ],
@@ -277,7 +360,7 @@ final class EpubProgressLine extends StatelessWidget {
     );
     if (view != EpubProgressView.chapter) {
       return Text(
-        label(here, view),
+        EpubProgressLine.label(here, view),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: style,
@@ -295,7 +378,7 @@ final class EpubProgressLine extends StatelessWidget {
           ),
         ),
         Text(
-          _chapterPercent(here.at),
+          EpubProgressLine._chapterPercent(here.at),
           maxLines: 1,
           softWrap: false,
           style: style,
@@ -323,6 +406,16 @@ final class EpubProgressLine extends StatelessWidget {
       ],
     );
   }
+
+  /// The track with a finger's height around it, in the row: a drag along
+  /// it goes through the text as it passes.
+  Widget _scrubber(BuildContext context, double fill, List<double> ticks) =>
+      _scrubbable(
+        SizedBox(
+          height: EpubProgressLine.scrubHeight,
+          child: Center(child: _track(context, fill, ticks)),
+        ),
+      );
 
   /// How far, a tick at every chapter's start on the book's.
   Widget _track(
