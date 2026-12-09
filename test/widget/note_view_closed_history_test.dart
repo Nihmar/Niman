@@ -84,5 +84,13 @@ void main() {
     expect(store.has(dir.path, 'a.md'), isFalse, reason: 'the note has it');
     source(tester).undo();
     expect(source(tester).widget.buffer.text, 'first');
+
+    // The undone text is written as the tab closes: the folder goes only
+    // once that write has landed, or the delete meets its file.
+    await tester.pumpWidget(app(null));
+    await until(
+      tester,
+      () => File(p.join(dir.path, 'a.md')).readAsStringSync() == 'first',
+    );
   });
 }
