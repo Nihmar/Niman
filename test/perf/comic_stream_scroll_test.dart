@@ -34,7 +34,7 @@ const int _budget = 2000;
 /// The pages, a short one and a tall one in turn, 400 wide.
 final ComicStreamGeometry _column = ComicStreamGeometry.of(_pages, [
   for (var i = 0; i < _pages; i++)
-    i.isEven ? (width: 40, height: 50) : (width: 40, height: 300),
+    if (i.isEven) (width: 40, height: 50) else (width: 40, height: 300),
 ], 400);
 
 Widget _page(BuildContext context, int page) =>
