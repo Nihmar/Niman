@@ -5429,6 +5429,8 @@ final class DanishStrings extends Strings {
   @override
   String get diagramEditAsText => 'Rediger som tekst';
   @override
+  String get diagramSaveImage => 'Gem som billede';
+  @override
   String get diagramRefusedTitle => 'Dette diagram kan ikke redigeres her';
   @override
   String diagramRefusedLine(int line, String reason) => 'Linje $line: $reason';

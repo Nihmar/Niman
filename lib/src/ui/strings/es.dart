@@ -5526,6 +5526,8 @@ final class SpanishStrings extends Strings {
   @override
   String get diagramEditAsText => 'Editar como texto';
   @override
+  String get diagramSaveImage => 'Guardar como imagen';
+  @override
   String get diagramRefusedTitle => 'Este diagrama no se puede editar aquí';
   @override
   String diagramRefusedLine(int line, String reason) => 'Línea $line: $reason';

@@ -5488,6 +5488,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get diagramEditAsText => 'Editar como texto';
   @override
+  String get diagramSaveImage => 'Guardar como imagem';
+  @override
   String get diagramRefusedTitle => 'Este diagrama não pode ser editado aqui';
   @override
   String diagramRefusedLine(int line, String reason) => 'Linha $line: $reason';

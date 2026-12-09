@@ -32,6 +32,7 @@ import 'package:niman/src/ui/note_clipboard.dart';
 import 'package:niman/src/ui/note_dead_links.dart';
 import 'package:niman/src/ui/note_diagram_edit.dart';
 import 'package:niman/src/ui/note_diagram_insert.dart';
+import 'package:niman/src/ui/note_diagram_save.dart';
 import 'package:niman/src/ui/note_disk.dart';
 import 'package:niman/src/ui/note_edit_commands.dart';
 import 'package:niman/src/ui/note_find_keys.dart';
@@ -309,6 +310,15 @@ final class NoteViewParts {
     snapshot: readSnapshot.current,
     showEditor: view.onShowEditor,
     onEdited: refreshPreview,
+  );
+
+  /// Save as image, on a diagram of the read pane and of `live`.
+  late final NoteDiagramSave diagramSave = NoteDiagramSave(
+    saver: () => view.services.saveDiagram,
+    notePath: () => view.path,
+    context: context,
+    readBuffer: () => readSnapshot.buffer,
+    editorBuffer: () => session.surface?.buffer,
   );
 
   /// The spelling review: the dock's pane and the phone's sheet.

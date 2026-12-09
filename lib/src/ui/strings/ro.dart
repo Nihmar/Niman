@@ -5536,6 +5536,8 @@ final class RomanianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Editează ca text';
   @override
+  String get diagramSaveImage => 'Salvează ca imagine';
+  @override
   String get diagramRefusedTitle => 'Această diagramă nu poate fi editată aici';
   @override
   String diagramRefusedLine(int line, String reason) => 'Linia $line: $reason';

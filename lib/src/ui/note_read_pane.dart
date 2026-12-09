@@ -5,6 +5,7 @@ import 'package:niman/src/core/text_scale.dart';
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/markdown/render/diagram_edit_scope.dart';
+import 'package:niman/src/markdown/render/diagram_save_scope.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/markdown/render/todo_block_scope.dart';
 import 'package:niman/src/ui/note_links.dart';
@@ -46,33 +47,38 @@ final class NoteReadPane extends StatelessWidget {
   /// (docs/records/unified-surface.md).
   Widget _read(BuildContext context) => DiagramEditScope(
     onEdit: parts.diagramEdit.requestFromRead,
-    child: TodoBlockScope(
-      builder: parts.todoBlocks,
-      child: MediaQuery(
-        data: MediaQuery.of(context)
-            .copyWith(textScaler: noteTextScalerOf(context)),
-        child: MarkdownReadView(
-          key: parts.readViewKey,
-          buffer: parts.readSnapshot.buffer,
-          parser: parts.unifiedParser,
-          mathCache: parts.mathCache,
-          controller: parts.previewScroll,
-          onTapLink: (text, href) =>
-              unawaited(openHref(context, href ?? '', parts.links.targets())),
-          onTapWikiLink: (inner) => unawaited(
-            // The same rule the parser and the preview use, so a wikilink
-            // means one thing however it is drawn. `inner` is the `[[…]]`
-            // content, and `parseWikiRef` reads it (#477 needs the target it
-            // names).
-            openWiki(context, parseWikiRef(inner), parts.links.targets()),
+    child: DiagramSaveScope(
+      onSave: parts.diagramSave.offered
+          ? parts.diagramSave.requestFromRead
+          : null,
+      child: TodoBlockScope(
+        builder: parts.todoBlocks,
+        child: MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: noteTextScalerOf(context)),
+          child: MarkdownReadView(
+            key: parts.readViewKey,
+            buffer: parts.readSnapshot.buffer,
+            parser: parts.unifiedParser,
+            mathCache: parts.mathCache,
+            controller: parts.previewScroll,
+            onTapLink: (text, href) =>
+                unawaited(openHref(context, href ?? '', parts.links.targets())),
+            onTapWikiLink: (inner) => unawaited(
+              // The same rule the parser and the preview use, so a wikilink
+              // means one thing however it is drawn. `inner` is the `[[…]]`
+              // content, and `parseWikiRef` reads it (#477 needs the target it
+              // names).
+              openWiki(context, parseWikiRef(inner), parts.links.targets()),
+            ),
+            embedResolver: parts.links.resolveEmbed,
+            deadLinks: parts.deadLinks,
+            linkPreview: parts.preview.hooks(context),
+            column: parts.view.options.noteColumn,
+            knownScan: parts.editorScanOf,
+            sharedScan: parts.editorScanLater,
+            onToggleTask: parts.readTasks.toggle,
           ),
-          embedResolver: parts.links.resolveEmbed,
-          deadLinks: parts.deadLinks,
-          linkPreview: parts.preview.hooks(context),
-          column: parts.view.options.noteColumn,
-          knownScan: parts.editorScanOf,
-          sharedScan: parts.editorScanLater,
-          onToggleTask: parts.readTasks.toggle,
         ),
       ),
     ),

@@ -5522,6 +5522,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Redaguoti kaip tekstą';
   @override
+  String get diagramSaveImage => 'Įrašyti kaip paveikslėlį';
+  @override
   String get diagramRefusedTitle => 'Šios diagramos čia redaguoti negalima';
   @override
   String diagramRefusedLine(int line, String reason) => '$line eilutė: $reason';

@@ -5462,6 +5462,8 @@ final class CzechStrings extends Strings {
   @override
   String get diagramEditAsText => 'Upravit jako text';
   @override
+  String get diagramSaveImage => 'Uložit jako obrázek';
+  @override
   String get diagramRefusedTitle => 'Tento diagram zde nelze upravit';
   @override
   String diagramRefusedLine(int line, String reason) => 'Řádek $line: $reason';

@@ -5478,6 +5478,8 @@ final class SerbianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Уреди као текст';
   @override
+  String get diagramSaveImage => 'Сачувај као слику';
+  @override
   String get diagramRefusedTitle => 'Овај дијаграм овде не може да се уреди';
   @override
   String diagramRefusedLine(int line, String reason) => 'Ред $line: $reason';

@@ -5490,6 +5490,8 @@ final class GalicianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Editar como texto';
   @override
+  String get diagramSaveImage => 'Gardar como imaxe';
+  @override
   String get diagramRefusedTitle => 'Este diagrama non se pode editar aquí';
   @override
   String diagramRefusedLine(int line, String reason) => 'Liña $line: $reason';

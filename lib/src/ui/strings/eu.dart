@@ -5519,6 +5519,8 @@ final class BasqueStrings extends Strings {
   @override
   String get diagramEditAsText => 'Editatu testu gisa';
   @override
+  String get diagramSaveImage => 'Gorde irudi gisa';
+  @override
   String get diagramRefusedTitle => 'Diagrama hau ezin da hemen editatu';
   @override
   String diagramRefusedLine(int line, String reason) =>

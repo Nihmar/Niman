@@ -5487,6 +5487,8 @@ final class BosnianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Uredi kao tekst';
   @override
+  String get diagramSaveImage => 'Sačuvaj kao sliku';
+  @override
   String get diagramRefusedTitle => 'Ovaj dijagram se ne može urediti ovdje';
   @override
   String diagramRefusedLine(int line, String reason) => 'Red $line: $reason';

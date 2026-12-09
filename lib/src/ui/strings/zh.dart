@@ -4949,6 +4949,8 @@ final class ChineseStrings extends Strings {
   @override
   String get diagramEditAsText => '以文本形式编辑';
   @override
+  String get diagramSaveImage => '保存为图片';
+  @override
   String get diagramRefusedTitle => '此图表无法在此编辑';
   @override
   String diagramRefusedLine(int line, String reason) => '第 $line 行：$reason';

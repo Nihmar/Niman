@@ -5415,6 +5415,8 @@ final class TurkishStrings extends Strings {
   @override
   String get diagramEditAsText => 'Metin olarak düzenle';
   @override
+  String get diagramSaveImage => 'Görüntü olarak kaydet';
+  @override
   String get diagramRefusedTitle => 'Bu diyagram burada düzenlenemez';
   @override
   String diagramRefusedLine(int line, String reason) => 'Satır $line: $reason';

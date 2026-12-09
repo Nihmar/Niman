@@ -5462,6 +5462,8 @@ final class LatvianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Rediģēt kā tekstu';
   @override
+  String get diagramSaveImage => 'Saglabāt kā attēlu';
+  @override
   String get diagramRefusedTitle => 'Šo diagrammu šeit nevar rediģēt';
   @override
   String diagramRefusedLine(int line, String reason) => '$line. rinda: $reason';

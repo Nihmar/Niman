@@ -5485,6 +5485,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Редактирай като текст';
   @override
+  String get diagramSaveImage => 'Запази като изображение';
+  @override
   String get diagramRefusedTitle => 'Тази диаграма не може да се редактира тук';
   @override
   String diagramRefusedLine(int line, String reason) => 'Ред $line: $reason';

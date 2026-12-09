@@ -5477,6 +5477,8 @@ final class SwedishStrings extends Strings {
   @override
   String get diagramEditAsText => 'Redigera som text';
   @override
+  String get diagramSaveImage => 'Spara som bild';
+  @override
   String get diagramRefusedTitle => 'Det här diagrammet kan inte redigeras här';
   @override
   String diagramRefusedLine(int line, String reason) => 'Rad $line: $reason';

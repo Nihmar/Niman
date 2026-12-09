@@ -5512,6 +5512,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Редагувати як текст';
   @override
+  String get diagramSaveImage => 'Зберегти як зображення';
+  @override
   String get diagramRefusedTitle => 'Цю діаграму тут не можна редагувати';
   @override
   String diagramRefusedLine(int line, String reason) => 'Рядок $line: $reason';

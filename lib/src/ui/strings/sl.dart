@@ -5507,6 +5507,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Uredi kot besedilo';
   @override
+  String get diagramSaveImage => 'Shrani kot sliko';
+  @override
   String get diagramRefusedTitle => 'Tega diagrama tu ni mogoče urejati';
   @override
   String diagramRefusedLine(int line, String reason) =>

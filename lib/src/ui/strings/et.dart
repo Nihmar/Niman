@@ -5396,6 +5396,8 @@ final class EstonianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Muuda tekstina';
   @override
+  String get diagramSaveImage => 'Salvesta pildina';
+  @override
   String get diagramRefusedTitle => 'Seda diagrammi ei saa siin muuta';
   @override
   String diagramRefusedLine(int line, String reason) => 'Rida $line: $reason';

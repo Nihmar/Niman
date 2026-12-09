@@ -2854,6 +2854,7 @@ abstract base class Strings {
   String get diagramBuilderSave;
   String get diagramEdit;
   String get diagramEditAsText;
+  String get diagramSaveImage;
   String get diagramRefusedTitle;
   String diagramRefusedLine(int line, String reason);
   String get diagramRefusedTooLarge;

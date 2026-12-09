@@ -5620,6 +5620,8 @@ final class GreekStrings extends Strings {
   @override
   String get diagramEditAsText => 'Επεξεργασία ως κείμενο';
   @override
+  String get diagramSaveImage => 'Αποθήκευση ως εικόνα';
+  @override
   String get diagramRefusedTitle =>
       'Αυτό το διάγραμμα δεν μπορεί να επεξεργαστεί εδώ';
   @override

@@ -5484,6 +5484,8 @@ final class SlovakStrings extends Strings {
   @override
   String get diagramEditAsText => 'Upraviť ako text';
   @override
+  String get diagramSaveImage => 'Uložiť ako obrázok';
+  @override
   String get diagramRefusedTitle => 'Tento diagram sa tu nedá upraviť';
   @override
   String diagramRefusedLine(int line, String reason) => 'Riadok $line: $reason';

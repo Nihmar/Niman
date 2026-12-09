@@ -2745,6 +2745,7 @@ final class AppStrings {
   static String get diagramBuilderSave => _s.diagramBuilderSave;
   static String get diagramEdit => _s.diagramEdit;
   static String get diagramEditAsText => _s.diagramEditAsText;
+  static String get diagramSaveImage => _s.diagramSaveImage;
   static String get diagramRefusedTitle => _s.diagramRefusedTitle;
   static String diagramRefusedLine(int line, String reason) =>
       _s.diagramRefusedLine(line, reason);

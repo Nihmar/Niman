@@ -5437,6 +5437,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get diagramEditAsText => 'Rediger som tekst';
   @override
+  String get diagramSaveImage => 'Lagre som bilde';
+  @override
   String get diagramRefusedTitle => 'Dette diagrammet kan ikke redigeres her';
   @override
   String diagramRefusedLine(int line, String reason) => 'Linje $line: $reason';

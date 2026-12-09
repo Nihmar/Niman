@@ -5517,6 +5517,8 @@ final class DutchStrings extends Strings {
   @override
   String get diagramEditAsText => 'Als tekst bewerken';
   @override
+  String get diagramSaveImage => 'Opslaan als afbeelding';
+  @override
   String get diagramRefusedTitle => 'Dit diagram kan hier niet worden bewerkt';
   @override
   String diagramRefusedLine(int line, String reason) => 'Regel $line: $reason';
