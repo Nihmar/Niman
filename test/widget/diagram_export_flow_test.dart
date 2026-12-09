@@ -59,12 +59,14 @@ void main() {
   late Directory root;
   late List<_Asked> asked;
   late List<String> revealed;
+  late List<String> told;
 
   setUp(() {
     root = Directory.systemTemp.createTempSync('niman-diagram-');
     Directory(p.join(root.path, 'Plans')).createSync();
     asked = [];
     revealed = [];
+    told = [];
   });
 
   tearDown(() => root.deleteSync(recursive: true));
@@ -93,6 +95,7 @@ void main() {
       reveal: revealed.add,
       pickFolder: (context, current) async => current,
       startFolder: (root) async => root,
+      wrote: (path) async => told.add(path),
     );
     await tester.pumpWidget(
       MaterialApp(
@@ -140,6 +143,7 @@ void main() {
       find.text(AppStrings.exportDone('/picked/Week - Diagram 2.png')),
       findsOneWidget,
     );
+    expect(told, isEmpty);
   });
 
   testWidgets('into the library: the file beside its note', (tester) async {
@@ -153,6 +157,7 @@ void main() {
     expect(asked, isEmpty);
     expect(file.readAsStringSync(), startsWith('<svg '));
     expect(revealed, ['Plans']);
+    expect(told, [file.path]);
     expect(
       find.text(AppStrings.exportDone('Plans/Week - Diagram 2.svg')),
       findsOneWidget,

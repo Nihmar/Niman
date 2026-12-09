@@ -30,14 +30,16 @@ typedef DiagramSaver = Future<void> Function(
 final class DiagramExportFlow {
   /// Saves into the library whose absolute root [root] answers, through
   /// [seams]; [reveal] shows a folder in the tree, [pickFolder] asks for
-  /// one of the library's, and [startFolder] says where the system's save
-  /// dialog opens for a library at a root.
+  /// one of the library's, [startFolder] says where the system's save
+  /// dialog opens for a library at a root, and [wrote] tells the library's
+  /// index of the file made there.
   const new({
     required this.root,
     required this.seams,
     required this.reveal,
     required this.pickFolder,
     required this.startFolder,
+    required this.wrote,
   });
 
   /// The open library's absolute root, or null when there is none.
@@ -57,6 +59,12 @@ final class DiagramExportFlow {
   /// Where the system's save dialog opens for the library at an absolute
   /// root; null leaves it to the system.
   final Future<String?> Function(String root) startFolder;
+
+  /// Tells the open library's index of a file the flow wrote into it, by
+  /// absolute path (`LibrarySession.wrote`): the file is written behind the
+  /// ops' back, and waiting for the watcher to see it left it out of the
+  /// tree and the search until a re-index.
+  final Future<void> Function(String path) wrote;
 
   /// Asks where the diagram goes, makes its file and writes it there; a
   /// dismissed question writes nothing.
@@ -84,6 +92,7 @@ final class DiagramExportFlow {
       wide: seams.wide,
       reveal: reveal,
       openRoot: this.root,
+      wrote: wrote,
     );
     final bytes = await _bytes(context, request, delivery);
     if (bytes == null || !context.mounted) return;

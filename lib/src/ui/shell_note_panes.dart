@@ -353,6 +353,7 @@ final class ShellNotePanes {
     ),
     startFolder: (root) async =>
         exportStartFolder(await controller.librarySettings.exportFolder, root),
+    wrote: (path) => controller.wrote(files: [path]),
   );
 
   /// Whether the file at [path] zooms by itself: a book its text, a comic its
