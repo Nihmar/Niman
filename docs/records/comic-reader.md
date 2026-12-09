@@ -158,7 +158,10 @@ full-screen levels), `EpubChrome`, `EpubStatusLine` (clock, battery),
   one shows and hides the controls; keys and the plain wheel turn too.
 - **The stream**: a lazy list of every page at the note column's width,
   each page's height from its size (unknown: the last known ratio, else
-  2:3), the page in view kept in place when a size above it arrives.
+  2:3), the page in view kept in place when a size above it arrives. The
+  list places its pages where the stream's geometry says they start
+  (`ComicStreamList`, `ComicStreamSliver`), not by Flutter's list of varied
+  extents: see *Scrolling a long stream*.
 - **The progress line** is the scrubber: `Page 12 of 48 · 25%`, filled
   from the right when reading right to left, a tap or drag on it going to
   that page. The **pages grid** shows small thumbnails, the current page
@@ -252,6 +255,40 @@ mouse, the menu, the marks, the links), the `#1420` groups of
 `annotation_test.dart`, `annotation_mark_test.dart`,
 `attachment_store_test.dart`, `annotation_sheet_test.dart` and
 `shell_annotation_flow_test.dart`.
+
+## Scrolling a long stream
+
+A 500 MB webtoon `.cbz` scrolled jerkily on Android where Mihon scrolls it
+smoothly. What the stream did on every frame of a scroll was Flutter's
+`ListView.builder` with an `itemExtentBuilder` (`RenderSliverVariedExtentList`):
+
+- **Every frame summed the pages above the view.** To place each page it
+  lays out, and to find the first and last page in reach, it adds up the
+  heights of every page from the first; to find its length, of every page.
+  A frame cost more the further down the comic the reader was:
+  `test/perf/comic_stream_scroll_test.dart` times Flutter's list at 2 ms a
+  frame at page 4 of 20,000 and 5 ms at page 19,980 on the development
+  host, the stream's own list the same at both.
+- **Its length was a guess.** It took the mean height of the pages it held
+  at the moment times the pages left: for a stream of pages of two heights
+  it said 1,199,200 px of a column 534,200 px high, and changed three times
+  in one fling, whenever a page of another height came into reach. The
+  scrollbar jumped with it, and the End key went to the guess
+  (`test/widget/comic_stream_length_test.dart`). A fling is not slowed by
+  it: its positions frame by frame were measured the same either way.
+
+`ComicStreamSliver` keeps Flutter's layout and answers those questions from
+`ComicStreamGeometry`, which holds where every page starts: a binary search
+for the pages in reach, the column's height for the length.
+
+What could not be measured without the device and the file: the pages'
+pictures. Each page is decoded whole at the column's width (bounded by
+`maxPagePixels`) and drawn as one texture; a strip of a webtoon is a tall
+texture to decode, upload and keep, where Mihon decodes only the tiles in
+view (`SubsamplingScaleImageView`). Flutter has no decode of a region, so
+tiles would take a decoder of our own. A profile build on the phone
+(`scripts/niman.bat apk frames`, #1144) splits the frames into build and
+raster and says whether that is where the time goes.
 
 ## Later, maybe
 

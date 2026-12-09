@@ -65,6 +65,19 @@ void main() {
       expect(geometry.placeAt(10000).page, 2);
     });
 
+    test('finds the last page that starts above an offset', () {
+      // Pages at 0, 150 and 300, each 150 high.
+      final geometry = ComicStreamGeometry.of(3, const [], 100);
+      expect(geometry.lastStartingBefore(-5), 0);
+      expect(geometry.lastStartingBefore(0), 0);
+      expect(geometry.lastStartingBefore(1), 0);
+      // The page that ends right at the offset, as a list lays it out.
+      expect(geometry.lastStartingBefore(150), 0);
+      expect(geometry.lastStartingBefore(151), 1);
+      expect(geometry.lastStartingBefore(450), 2);
+      expect(geometry.lastStartingBefore(10000), 2);
+    });
+
     test('is the inverse of finding the place', () {
       final geometry = ComicStreamGeometry.of(4, const [
         (width: 10, height: 30),
