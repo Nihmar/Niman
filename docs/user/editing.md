@@ -1411,6 +1411,20 @@ and a second one shows it whole again. Turning the device fits it again.
 An export carries the diagram as SVG: the HTML, the PDF and the EPUB show
 it, and outside Niman the block stays standard Mermaid.
 
+Beside it, **Save as image** (the download icon) saves the diagram alone,
+as **SVG**, **PNG** or **JPG**: pick the format from its menu, then where
+the file goes, as for a note's export — outside the app through the
+system's save dialog, or into a folder of the library (the note's own, to
+start with). The file is the diagram as the note shows it, in the theme's
+colours over the note's background, with a small margin round it: an SVG
+stays sharp at any size and keeps its text as text; a PNG or a JPG is drawn
+at three times its size, and a very large diagram is drawn smaller, to
+4096 pixels on its longest side, where its SVG keeps it whole. The file is
+named after the note and the diagram: its title when it has one (a pie's,
+a Gantt chart's), otherwise its number in the note — `Week - Diagram 2.png`.
+The button is in live mode and in the preview, where the diagram is drawn,
+on every platform; the source mode shows the text.
+
 The engine is Niman's own, written in Dart and drawn on every platform;
 there is no browser and no script inside the app.
 
