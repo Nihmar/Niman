@@ -124,6 +124,7 @@ void main() {
     expect(parseMermaid(_energy), isA<MermaidSankey>());
     final svg = diagramSvg(_energy, _style)!;
     expect(svg, contains('Industry, heavy'));
-    expect(svg, contains('rgba('));
+    expect(svg, isNot(contains('rgba(')));
+    expect(svg, contains('fill-opacity='));
   });
 }

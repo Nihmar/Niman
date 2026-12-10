@@ -17,6 +17,10 @@ All three live in `lib/src/diagrams/diagram_image.dart`
 
 ## Decisions
 
+- **SVG colours are SVG 1.1's.** `#rrggbb`, and `fill-opacity` /
+  `stroke-opacity` for what is not opaque (#1433): the radar, treemap and
+  sankey fills are translucent, and a viewer outside the app does not read
+  `rgba()` in an attribute.
 - **The diagram as the note shows it.** The palette is the theme's (the
   dark one in a dark theme), drawn over `colorScheme.surface` — the surface
   the palette is chosen for, as the full screen view draws it on. A file
