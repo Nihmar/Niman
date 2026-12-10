@@ -1,6 +1,8 @@
 // A book's row (#280): one line, a thumb high, on a narrow pane — the
-// contents, the progress, full screen, more — and the actions by how often
-// they are used on a wide one, the rest in the book sheet from "more".
+// contents, the progress, full screen, more — and three zones on a wide one:
+// the book's title over the progress, the track across the room left, the
+// actions by how often they are used in groups at the end. The rest is in
+// the book sheet from "more".
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -12,6 +14,7 @@ import 'package:niman/src/ui/epub_bar.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
+import 'package:niman/src/ui/row_group_divider.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -43,8 +46,13 @@ void main() {
   const moreKey = Key('epub-more-button');
   const progressKey = Key('epub-progress');
 
-  Widget progress({required EpubProgressShape shape}) =>
-      SizedBox(key: progressKey, height: 20, width: 40, child: Text('$shape'));
+  Widget progress({required EpubProgressShape shape, String? heading}) =>
+      SizedBox(
+        key: progressKey,
+        height: 20,
+        width: 40,
+        child: Text(heading == null ? '$shape' : '$shape · $heading'),
+      );
 
   PlaceToLink? place() => (
     path: 'novel.epub',
@@ -63,6 +71,7 @@ void main() {
     VoidCallback? onReadAloud,
     ValueChanged<Rect?>? onEditLook,
     bool withProgress = true,
+    String? title,
   }) async {
     tester.view.physicalSize = Size(width, 800);
     tester.view.devicePixelRatio = 1;
@@ -77,6 +86,7 @@ void main() {
               path: path,
               launcher: launcher,
               linkType: LinkType.wikilink,
+              title: title,
               onEditLook: full ? (anchor) => onEditLook?.call(anchor) : null,
               onContents: full ? (_) {} : null,
               onConvert: full ? () => onConvert?.call() : null,
@@ -186,30 +196,50 @@ void main() {
   });
 
   group('a wide pane', () {
-    testWidgets('the name, the progress, then the actions by use', (
-      tester,
-    ) async {
+    const actions = [
+      Key('epub-contents-button'),
+      Key('epub-look-button'),
+      Key('read-aloud-button'),
+      Key('annotate-button'),
+      Key('place-link-button'),
+      Key('epub-full-screen-button'),
+      moreKey,
+    ];
+
+    List<Rect> rects(WidgetTester tester) => [
+      for (final key in actions) tester.getRect(find.byKey(key)),
+    ];
+
+    testWidgets('three zones: the progress, naming the book, across the room '
+        'the actions leave at the end', (tester) async {
       await pump(tester, width: 1000);
-      final name = tester.getRect(find.text('novel.epub'));
-      final order = [
-        tester.getRect(find.byKey(progressKey)),
-        for (final key in const [
-          Key('epub-contents-button'),
-          Key('epub-look-button'),
-          Key('read-aloud-button'),
-          Key('annotate-button'),
-          Key('place-link-button'),
-          Key('epub-full-screen-button'),
-          moreKey,
-        ])
-          tester.getRect(find.byKey(key)),
-      ];
-      expect(find.text('${EpubProgressShape.inline}'), findsOneWidget);
-      var after = name.right - 1;
+      expect(tester.getSize(find.byType(EpubBar)).height, EpubBar.wideHeight);
+      expect(
+        find.text('${EpubProgressShape.inline} · novel'),
+        findsOneWidget,
+        reason: 'the progress line names the book, without its extension',
+      );
+      expect(find.text('novel.epub'), findsNothing);
+      final order = [tester.getRect(find.byKey(progressKey)), ...rects(tester)];
+      var after = 0.0;
       for (final rect in order) {
-        expect(rect.left, greaterThanOrEqualTo(after));
-        after = rect.right - 1;
+        expect(rect.left, greaterThanOrEqualTo(after - 1));
+        after = rect.right;
       }
+      final zone = tester.getRect(
+        find.ancestor(
+          of: find.byKey(progressKey),
+          matching: find.byType(Expanded),
+        ),
+      );
+      final contents = order[1];
+      expect(zone.left, 12, reason: 'the row starts with the progress');
+      expect(
+        zone.right,
+        closeTo(contents.left - EpubBar.wideGap, 1),
+        reason: 'and it takes every pixel the actions leave',
+      );
+      expect(order.last.right, closeTo(1000 - 12, 1), reason: 'at the end');
       expect(find.byType(IconButton), findsNWidgets(7));
       expect(
         find.byKey(const Key('epub-convert-button')),
@@ -219,12 +249,49 @@ void main() {
       expect(find.byKey(const Key('attachment-open-outside')), findsNothing);
     });
 
+    testWidgets('the actions in three groups: reading, marking, the screen', (
+      tester,
+    ) async {
+      await pump(tester, width: 1000);
+      final lines = [
+        for (final element in find.byType(RowGroupDivider).evaluate())
+          tester.getRect(find.byWidget(element.widget)),
+      ]..sort((a, b) => a.left.compareTo(b.left));
+      expect(lines, hasLength(2));
+      final at = rects(tester);
+      // Read aloud ends the reading group; the link ends the marking one.
+      expect(lines[0].left, greaterThanOrEqualTo(at[2].right - 1));
+      expect(lines[0].right, lessThanOrEqualTo(at[3].left + 1));
+      expect(lines[1].left, greaterThanOrEqualTo(at[4].right - 1));
+      expect(lines[1].right, lessThanOrEqualTo(at[5].left + 1));
+    });
+
+    testWidgets("the book's own title, where it gives one", (tester) async {
+      await pump(tester, width: 1000, title: "A Champion's New Hope");
+      expect(
+        find.text("${EpubProgressShape.inline} · A Champion's New Hope"),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('with no progress the name stands alone, and the actions '
+        'keep their place', (tester) async {
+      await pump(tester, width: 1000);
+      final before = rects(tester);
+      await pump(tester, width: 1000, withProgress: false);
+      expect(find.byKey(progressKey), findsNothing);
+      expect(find.byKey(const Key('epub-bar-heading')), findsOneWidget);
+      expect(find.text('novel'), findsOneWidget);
+      expect(rects(tester), before);
+    });
+
     testWidgets('reading aloud is on the row only where the platform does', (
       tester,
     ) async {
       await pump(tester, width: 1000, readsAloud: false);
       expect(find.byKey(const Key('read-aloud-button')), findsNothing);
       expect(find.byType(IconButton), findsNWidgets(6));
+      expect(find.byType(RowGroupDivider), findsNWidgets(2));
     });
   });
 

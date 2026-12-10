@@ -336,7 +336,8 @@ final class ComicPaneState extends State<ComicPane> {
     final layout = session == null
         ? null
         : comicLayoutOf(session, session.sizes.value, _choice);
-    Widget? line({required EpubProgressShape shape}) => session == null
+    Widget? line({required EpubProgressShape shape, String? heading}) =>
+        session == null
         ? null
         : ComicProgressLine(
             pageCount: session.pageCount,
@@ -346,6 +347,7 @@ final class ComicPaneState extends State<ComicPane> {
             onScrub: (active) => _controls.scrub(active: active),
             onControls: _controls.tap,
             shape: shape,
+            heading: heading,
           );
     final hairline = line(shape: EpubProgressShape.hairline);
     final status = immersive && (look.showClock || look.showBattery)
@@ -391,7 +393,8 @@ final class ComicPaneState extends State<ComicPane> {
               : null,
           progress: session == null
               ? null
-              : ({required shape}) => line(shape: shape)!,
+              : ({required shape, heading}) =>
+                    line(shape: shape, heading: heading)!,
         ),
         hairline: hairline == null || !immersive
             ? hairline

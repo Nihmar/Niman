@@ -1,7 +1,7 @@
 // A book's progress line (#1275): the chapter's percentage, the book's and
 // the time left, a tap moving to the next view and keeping it; between the
-// buttons of the book's one row on a narrow pane, beside its name on a
-// wide one.
+// buttons of the book's one row on a narrow pane, under the book's title and
+// across the row on a wide one.
 //
 // XHTML is written in pieces, and a space between two would be a word
 // of the book: its literals run on without one.
@@ -15,6 +15,7 @@ import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/markdown/render/markdown_read_view.dart';
+import 'package:niman/src/ui/epub_bar.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:path/path.dart' as p;
@@ -75,11 +76,12 @@ void main() {
 
   Finder line() => find.byKey(const Key('epub-progress'));
 
-  /// What the line says now.
+  /// What the line says now: its label, not the book's title over it.
   String said(WidgetTester tester) => tester
       .widgetList<Text>(
         find.descendant(of: line(), matching: find.byType(Text)),
       )
+      .where((text) => text.key != const Key('epub-progress-heading'))
       .map((text) => text.data!)
       .join();
 
@@ -342,14 +344,58 @@ void main() {
       },
     );
 
-    testWidgets("in the book's row, beside its name, on a wide one", (
-      tester,
-    ) async {
+    testWidgets("on a wide one, under the book's title, its track across "
+        'the room the buttons leave', (tester) async {
       await sized(tester, const Size(1000, 700));
-      final rect = tester.getRect(line());
-      final name = tester.getRect(find.text('novel.epub'));
-      expect(rect.left, greaterThan(name.right - 1));
-      expect((rect.center.dy - name.center.dy).abs(), lessThan(4));
+      final heading = find.descendant(
+        of: line(),
+        matching: find.byKey(const Key('epub-progress-heading')),
+      );
+      expect(tester.widget<Text>(heading).data, 'A Test Book');
+      expect(find.text('novel.epub'), findsNothing);
+      final label = find.descendant(of: line(), matching: find.text(' · 0%'));
+      expect(
+        tester.getRect(heading).bottom,
+        lessThanOrEqualTo(tester.getRect(label).top),
+        reason: 'the title over the label',
+      );
+      final track = tester.getRect(
+        find.byKey(const Key('epub-progress-scrubber')),
+      );
+      final contents = tester.getRect(
+        find.byKey(const Key('epub-contents-button')),
+      );
+      expect(track.left, greaterThan(tester.getRect(heading).left));
+      expect(
+        track.right,
+        lessThan(contents.left - EpubBar.wideGap),
+        reason: 'the dots end the line',
+      );
+      expect(
+        track.width,
+        greaterThan(EpubProgressLine.headingWidth),
+        reason: 'the track has the room, not the words',
+      );
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('just past the breakpoint the words give way before the '
+        'track', (tester) async {
+      await sized(tester, const Size(640, 700));
+      final inner = tester.getRect(line()).width - 16;
+      final heading = find.byKey(const Key('epub-progress-heading'));
+      expect(
+        tester.getRect(heading).width,
+        lessThanOrEqualTo(EpubProgressLine.headingWidthIn(inner) + 0.01),
+      );
+      expect(
+        EpubProgressLine.headingWidthIn(inner),
+        lessThan(EpubProgressLine.headingWidth),
+      );
+      final track = tester.getRect(
+        find.byKey(const Key('epub-progress-scrubber')),
+      );
+      expect(track.width, greaterThan(60));
       await tester.pumpWidget(const SizedBox());
     });
   });

@@ -153,8 +153,9 @@ anchor into a `ValueNotifier` on every scroll, and the book's end once the
 view can go no further, so only the line rebuilds. `EpubBar` lays it out
 in one of its `EpubProgressShape`s: `compact` (label over track, filling
 the phone's row between its buttons) below 600 logical pixels, `inline`
-beside the book's name from there (flexible, two thirds of the room the
-actions leave), and `hairline` while the controls are hidden (see
+from there (the book's title over the label, then the track across the
+room the actions leave — see the row below), and `hairline` while the
+controls are hidden (see
 [The book's row and its controls](#the-books-row-and-its-controls)). In
 the chapter's view the title and the percentage are two texts, so the
 title gives way first. The view is the books' look's `progress` (`epubProgress`), shown
@@ -382,8 +383,30 @@ two levels.
 
 `lib/src/ui/epub_bar.dart` — `EpubBar`. Below 600 logical pixels one row
 a thumb high: contents, the `compact` progress, full screen, more. From
-600: the name, the `inline` progress, contents, look, read aloud, annotate,
-link, full screen, more. More opens `showEpubBookSheet`
+600 the row is three zones, 56 pixels high (`EpubBar.wideHeight`):
+
+- the book's title (`EpubDocument.title`, its own metadata, the file's
+  name without its extension when it gives none) over the progress label,
+  at most 260 pixels (`EpubProgressLine.headingWidth`) and at most two
+  fifths of the line, so the words give way before the track;
+- the track, taking every pixel the zone left, the three dots at its end;
+- after a 24-pixel gap (`EpubBar.wideGap`) the actions in three groups
+  split by a thin line (`RowGroupDivider`, `row_group_divider.dart`):
+  reading (contents, look, read aloud), marking (annotate, link) and the
+  screen (full screen, more), so they end the row on its right edge.
+
+The progress line draws the first two zones, the title handed to it by the
+row through `EpubProgressBuilder`'s `heading`; with no line (the book
+opening, a book with no text) the title stands alone in its place and the
+actions do not move. The title is part of the line's button, so a tap on it
+moves to the next view as a tap on the label does, and it is left out of
+what a screen reader says of the line (the tab and the app bar name the
+book). It replaced (December 2026) a row that showed the file's name, kept
+the track at 96 pixels and packed everything to the left, leaving the
+right of a wide window empty; three layouts were drawn — these three
+zones, a track along the row's whole top edge, a centred reading column —
+and the first taken, as the one that changes least of the row's height and
+model. More opens `showEpubBookSheet`
 (`epub_book_sheet.dart`) through `showActionSheet`: a sheet naming the
 book on touch, a menu at the button on a pointer, with whatever the row
 does not carry; an entry that cannot run is greyed, not left out.
@@ -452,7 +475,8 @@ While the voice reads, its player (`epub_read_aloud_bar.dart`, two rows,
 the chapter's track along its top edge) stays at the bottom in every
 state.
 
-Tests: `test/widget/epub_bar_test.dart`, `test/widget/epub_controls_test.dart`,
+Tests: `test/widget/epub_bar_test.dart` (the zones, the groups, the
+actions' place with no progress), `test/widget/epub_controls_test.dart`,
 `test/widget/read_text_tap_test.dart`, `test/widget/epub_pane_test.dart`,
 `test/widget/epub_status_line_test.dart`.
 

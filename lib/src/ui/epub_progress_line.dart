@@ -4,8 +4,9 @@
 /// One button, labelled with what it shows and, as its hint, what a tap
 /// shows next, so TalkBack and a keyboard reach it as any other. On a
 /// phone it fills the room the book's row leaves between its buttons, its
-/// label over a thin track; on a tablet and a desktop it sits in the row,
-/// beside the book's name, and a pointer resting on it shows the three
+/// label over a thin track; on a tablet and a desktop it is the row's first
+/// two zones — the book's name over the label, then the track across the
+/// room the buttons leave — and a pointer resting on it shows the three
 /// measures at once. While the row is hidden it is a hairline at the
 /// bottom of the book, and a tap on it brings the row back.
 ///
@@ -22,6 +23,7 @@
 library;
 
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -69,14 +71,22 @@ Future<void> keepEpubProgressView(
 void showEpubProgressView(EpubProgressView view) =>
     EpubLooks.preview(EpubLooks.look.copyWith(progress: view));
 
+/// A book's or a comic's progress line in [shape], naming the book with
+/// [heading] where the shape has room for it: what a row asks the pane for.
+typedef EpubProgressBuilder = Widget Function({
+  required EpubProgressShape shape,
+  String? heading,
+});
+
 /// How the progress line is laid out.
 enum EpubProgressShape {
   /// Two lines, the label over the track, as high as the row it sits in: a
   /// phone's.
   compact,
 
-  /// One line, the label, the track and the three dots, as a tablet's and
-  /// a desktop's row has room for.
+  /// One row across a tablet's or a desktop's pane: the book's name over
+  /// the label, then the track taking the room left, the three dots at its
+  /// end.
   inline,
 
   /// The book's row hidden: a small centred label over a thin track, as
@@ -101,6 +111,7 @@ final class EpubProgressLine extends StatefulWidget {
     this.onSeek,
     this.onScrub,
     this.shape = EpubProgressShape.inline,
+    this.heading,
     super.key,
   });
 
@@ -131,14 +142,25 @@ final class EpubProgressLine extends StatefulWidget {
   /// How the line is laid out.
   final EpubProgressShape shape;
 
+  /// The book's name, over the label in the [EpubProgressShape.inline]
+  /// shape; the other shapes leave it to the app bar.
+  final String? heading;
+
   /// The height of the compact line, a thumb's.
   static const double height = kMinInteractiveDimension;
 
   /// The height of the track under the hairline's label.
   static const double hairlineTrack = 2;
 
-  /// The width of the track in the row.
-  static const double trackWidth = 96;
+  /// The most the name and the label take of a wide row: the track has the
+  /// rest.
+  static const double headingWidth = 260;
+
+  /// The width the name and the label take of a wide line [width] across:
+  /// [headingWidth], or two fifths of a narrower one, so the track never
+  /// shrinks to nothing.
+  static double headingWidthIn(double width) =>
+      math.min(headingWidth, width * 2 / 5);
 
   /// The height of the track a finger is given to scrub on, in the row.
   static const double scrubHeight = 20;
@@ -382,22 +404,48 @@ final class _EpubProgressLineState extends State<EpubProgressLine> {
     EpubProgressHere here,
     double fill,
     List<double> ticks,
-  ) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Flexible(child: _text(context, here)),
-        const SizedBox(width: 10),
-        SizedBox(
-          width: EpubProgressLine.trackWidth,
-          child: _scrubber(context, fill, ticks),
+  ) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      child: LayoutBuilder(
+        builder: (context, box) => Row(
+          children: [
+            SizedBox(
+              width: EpubProgressLine.headingWidthIn(box.maxWidth),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (widget.heading case final heading?)
+                    Text(
+                      heading,
+                      key: const Key('epub-progress-heading'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.onSurface,
+                      ),
+                    ),
+                  _text(
+                    context,
+                    here,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 24),
+            Expanded(child: _scrubber(context, fill, ticks)),
+            const SizedBox(width: 12),
+            _dots(context),
+          ],
         ),
-        const SizedBox(width: 8),
-        _dots(context),
-      ],
-    ),
-  );
+      ),
+    );
+  }
 
   /// What [view] says at [here], on one line. In the chapter's view the
   /// title gives way to the room and the percentage does not: two texts.

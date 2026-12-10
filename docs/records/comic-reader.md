@@ -165,7 +165,11 @@ full-screen levels), `EpubChrome`, `EpubStatusLine` (clock, battery),
 - **The progress line** is the scrubber: `Page 12 of 48 · 25%`, filled
   from the right when reading right to left, a tap or drag on it going to
   that page; as in a book, the floating row stays through a scrub that
-  drifts off it and hides on release if the pointer is outside (#1437). The
+  drifts off it and hides on release if the pointer is outside (#1437). On
+  a wide pane the row (`ComicBar`) takes a book's three zones: the comic's
+  name (its file's, without the extension) over the page, the track across
+  the room left, and the buttons in groups — pages and look, annotate and
+  link, full screen and more. The
   **pages grid** shows small thumbnails, the current page
   outlined.
   To a screen reader the line is adjustable (#1440): it says its value as a

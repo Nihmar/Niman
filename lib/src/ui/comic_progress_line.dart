@@ -2,9 +2,11 @@
 /// is the comic's scrubber, a tap or a drag on it going to that page.
 ///
 /// It takes the shapes of a book's (`EpubProgressShape`): two lines on a
-/// phone, one on a wider pane, and, with the row hidden, a hairline at the
-/// bottom whose tap brings the row back. The track fills from the right when
-/// the comic is read from right to left, and a tap on it counts from there.
+/// phone; on a wider pane the comic's name over the label, and the track
+/// across the room the row's buttons leave; and, with the row hidden, a
+/// hairline at the bottom whose tap brings the row back. The track fills
+/// from the right when the comic is read from right to left, and a tap on
+/// it counts from there.
 ///
 /// To a screen reader the line is adjustable (#1440): it says how far in a
 /// percentage, and increase and decrease turn forward and back by
@@ -15,7 +17,8 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:niman/src/ui/epub_progress_line.dart' show EpubProgressShape;
+import 'package:niman/src/ui/epub_progress_line.dart'
+    show EpubProgressLine, EpubProgressShape;
 import 'package:niman/src/ui/strings.dart';
 
 /// The pages in view, counted from 0: one, or the two of a spread.
@@ -32,14 +35,12 @@ final class ComicProgressLine extends StatefulWidget {
     this.onScrub,
     this.onControls,
     this.shape = EpubProgressShape.inline,
+    this.heading,
     super.key,
   });
 
   /// The height of the track a finger is given to scrub on.
   static const double scrubHeight = 20;
-
-  /// The width of the track in the row.
-  static const double trackWidth = 112;
 
   /// The height of the track under the hairline's label.
   static const double hairlineTrack = 2;
@@ -68,6 +69,10 @@ final class ComicProgressLine extends StatefulWidget {
 
   /// How the line is laid out.
   final EpubProgressShape shape;
+
+  /// The comic's name, over the label in the [EpubProgressShape.inline]
+  /// shape; the other shapes leave it to the app bar.
+  final String? heading;
 
   /// The most pages a comic has for an increase or a decrease to turn one.
   static const int pageStepPages = 50;
@@ -234,17 +239,46 @@ final class _ComicProgressLineState extends State<ComicProgressLine> {
     ),
   );
 
-  Widget _inline(BuildContext context, String text, double fill) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 8),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Flexible(child: _text(context, text)),
-        const SizedBox(width: 10),
-        SizedBox(width: ComicProgressLine.trackWidth, child: _scrubber(fill)),
-      ],
-    ),
-  );
+  Widget _inline(BuildContext context, String text, double fill) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      child: LayoutBuilder(
+        builder: (context, box) => Row(
+          children: [
+            SizedBox(
+              width: EpubProgressLine.headingWidthIn(box.maxWidth),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (widget.heading case final heading?)
+                    Text(
+                      heading,
+                      key: const Key('comic-progress-heading'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.onSurface,
+                      ),
+                    ),
+                  _text(
+                    context,
+                    text,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 24),
+            Expanded(child: _scrubber(fill)),
+          ],
+        ),
+      ),
+    );
+  }
 
   Widget _hairline(BuildContext context, String text, double fill) {
     final theme = Theme.of(context);

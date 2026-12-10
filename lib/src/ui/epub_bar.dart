@@ -5,7 +5,9 @@
 ///
 /// The actions run in the order they are used while reading. A phone's row
 /// is one line, a thumb high, with the progress between the contents and
-/// full screen; a wider pane's names the book and carries more buttons.
+/// full screen. A wider pane's is three zones: the book's title over how far
+/// it has been read, the progress track across the room left, and the
+/// buttons at the end, in three groups — reading, marking, the screen.
 /// What the row has no room for is in the book sheet (`epub_book_sheet.dart`)
 /// from its "more" button: converting the book into notes (#1138), and on
 /// the platforms that have one, the system's application.
@@ -21,6 +23,7 @@ import 'package:niman/src/ui/epub_book_sheet.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
+import 'package:niman/src/ui/row_group_divider.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -35,6 +38,7 @@ final class EpubBar extends StatelessWidget {
     required this.path,
     required this.launcher,
     required this.linkType,
+    this.title,
     this.onEditLook,
     this.onContents,
     this.onConvert,
@@ -50,11 +54,20 @@ final class EpubBar extends StatelessWidget {
 
   /// Below this width the row is a phone's: the book's name is left to the
   /// app bar, and the progress takes the room between the buttons. From it
-  /// the row names the book and the progress sits beside the name.
+  /// the row names the book over the progress, its track across the row.
   static const double inlineProgressWidth = 600;
+
+  /// The height of a wider pane's row: the name over the label.
+  static const double wideHeight = 56;
+
+  /// The room between the progress and the buttons on a wider pane.
+  static const double wideGap = 24;
 
   /// The book's absolute path.
   final String path;
+
+  /// The book's title, as it gives it; null names it by its file.
+  final String? title;
 
   /// The OS seam behind the button to the system's application.
   final OsLauncher launcher;
@@ -88,7 +101,7 @@ final class EpubBar extends StatelessWidget {
 
   /// The book's progress line in the shape the row has room for; null
   /// while the book is read, or when it has no text.
-  final Widget Function({required EpubProgressShape shape})? progress;
+  final EpubProgressBuilder? progress;
 
   /// Whether the platform reads books aloud (#1276): Android, for now; the
   /// verb is not offered elsewhere.
@@ -127,63 +140,83 @@ final class EpubBar extends StatelessWidget {
     ),
   );
 
-  /// The wider pane's row: the name, the progress, then the actions by how
-  /// often they are used.
+  /// The wider pane's row: the name over the progress, its track across the
+  /// room left, then the actions by how often they are used, in groups.
   Widget _wide(BuildContext context) {
-    final theme = Theme.of(context);
+    final name = title ?? p.basenameWithoutExtension(path);
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                p.basename(path),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: SizedBox(
+          height: wideHeight,
+          child: Row(
+            children: [
+              Expanded(
+                child:
+                    progress?.call(
+                      shape: EpubProgressShape.inline,
+                      heading: name,
+                    ) ??
+                    _heading(context, name),
+              ),
+              const SizedBox(width: wideGap),
+              _contents(density: VisualDensity.compact),
+              Builder(
+                builder: (context) => IconButton(
+                  key: const Key('epub-look-button'),
+                  tooltip: AppStrings.epubLookTitle,
+                  icon: const Icon(Icons.format_size),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: switch (onEditLook) {
+                    final edit? => () => edit(menuAnchorOf(context)),
+                    null => null,
+                  },
                 ),
               ),
-            ),
-            if (progress?.call(shape: EpubProgressShape.inline)
-                case final progress?)
-              // Before the name in its claim on the room, and shrunk to it
-              // rather than pushing the actions off the row.
-              Flexible(flex: 2, child: progress),
-            _contents(density: VisualDensity.compact),
-            Builder(
-              builder: (context) => IconButton(
-                key: const Key('epub-look-button'),
-                tooltip: AppStrings.epubLookTitle,
-                icon: const Icon(Icons.format_size),
-                visualDensity: VisualDensity.compact,
-                onPressed: switch (onEditLook) {
-                  final edit? => () => edit(menuAnchorOf(context)),
-                  null => null,
-                },
-              ),
-            ),
-            if (readsAloud)
+              if (readsAloud)
+                IconButton(
+                  key: const Key('read-aloud-button'),
+                  tooltip: AppStrings.readAloud,
+                  icon: const Icon(Icons.record_voice_over_outlined),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: onReadAloud,
+                ),
+              const RowGroupDivider(),
               IconButton(
-                key: const Key('read-aloud-button'),
-                tooltip: AppStrings.readAloud,
-                icon: const Icon(Icons.record_voice_over_outlined),
+                key: const Key('annotate-button'),
+                tooltip: AppStrings.annotateAction,
+                icon: const Icon(Icons.edit_note),
                 visualDensity: VisualDensity.compact,
-                onPressed: onReadAloud,
+                onPressed: onAnnotate,
               ),
-            IconButton(
-              key: const Key('annotate-button'),
-              tooltip: AppStrings.annotateAction,
-              icon: const Icon(Icons.edit_note),
-              visualDensity: VisualDensity.compact,
-              onPressed: onAnnotate,
-            ),
-            PlaceLinkButton(here: here, linkType: linkType),
-            _fullScreen(density: VisualDensity.compact),
-            _more(narrow: false, density: VisualDensity.compact),
-          ],
+              PlaceLinkButton(here: here, linkType: linkType),
+              const RowGroupDivider(),
+              _fullScreen(density: VisualDensity.compact),
+              _more(narrow: false, density: VisualDensity.compact),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// The book's name alone, where the progress line would carry it: while
+  /// the book is read, or when it has no text.
+  Widget _heading(BuildContext context, String name) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: Text(
+          name,
+          key: const Key('epub-bar-heading'),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.labelLarge?.copyWith(
+            color: theme.colorScheme.onSurface,
+          ),
         ),
       ),
     );
