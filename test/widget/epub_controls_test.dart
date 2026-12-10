@@ -235,6 +235,41 @@ void main() {
       await close(tester);
     });
 
+    testWidgets("the clock and the battery take the status bar's band "
+        '(#1414)', (tester) async {
+      const band = 32.0;
+      // The view's padding is in physical pixels.
+      final top = band * tester.view.devicePixelRatio;
+      tester.view.padding = FakeViewPadding(top: top);
+      tester.view.viewPadding = FakeViewPadding(top: top);
+      addTearDown(tester.view.resetPadding);
+      addTearDown(tester.view.resetViewPadding);
+      EpubLooks.apply(const EpubLook(showClock: true));
+      await pump(tester);
+      await fullScreenOn(tester);
+      final line = tester.getRect(find.byKey(const Key('epub-status-line')));
+      expect(line.top, greaterThanOrEqualTo(0));
+      expect(
+        line.bottom,
+        lessThanOrEqualTo(band),
+        reason: 'in the band the bar left, not under the room it kept',
+      );
+      final clock = tester.getCenter(
+        find.byKey(const Key('epub-status-clock')),
+      );
+      expect(
+        clock.dy,
+        closeTo(band / 2, 3),
+        reason: "where the bar's icons were",
+      );
+      expect(
+        tester.getRect(view).top,
+        moreOrLessEquals(band),
+        reason: 'the book starts below the bar, the line taking no row',
+      );
+      await close(tester);
+    });
+
     testWidgets('Back and Esc give it back, the row shown', (tester) async {
       await pump(tester);
       await fullScreenOn(tester);

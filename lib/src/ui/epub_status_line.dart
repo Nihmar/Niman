@@ -2,9 +2,10 @@
 /// where the system's status bar is gone, and the reader asked for them on
 /// the book's own look (`EpubLook.showClock`, `EpubLook.showBattery`).
 ///
-/// A small line at the top, where the status bar was, the clock at one end
-/// and the battery at the other: a line of its own, which never sits over
-/// the text, and leaves the bottom to the progress alone. It reads
+/// A small line at the screen's top, in the band the system's status bar
+/// leaves, the clock at one end and the battery at the other: a line of its
+/// own, which never sits over the text, and leaves the bottom to the
+/// progress alone. It reads
 /// the device's clock and battery, and follows both: a minute passing
 /// moves the clock, and a level that cannot be read — a desktop without a
 /// battery — leaves the battery out instead of a zero.

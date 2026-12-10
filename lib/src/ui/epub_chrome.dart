@@ -1,8 +1,8 @@
 /// The book and what is laid around it (#621): the row, or in its place the
 /// hairline of the progress, or the player of a book read aloud — and, in
 /// full screen, the row floating over the text, and the clock and the
-/// battery over the book's top when the reader asked for them (#1414), where
-/// the system's status bar was.
+/// battery where the system's status bar was when the reader asked for them
+/// (#1414): in the band the bar leaves, at the screen's top.
 ///
 /// Where the screen is not whole the row takes a row of its own under the
 /// book, and the hairline the same, smaller. In full screen the book keeps
@@ -45,8 +45,8 @@ final class EpubChrome extends StatelessWidget {
   /// has no text, and the row stays.
   final Widget? hairline;
 
-  /// The clock and battery in full screen (#1414), a line of its own over
-  /// the book; null where the reader did not ask for them.
+  /// The clock and battery in full screen (#1414), in the band the system's
+  /// status bar leaves; null where the reader did not ask for them.
   final Widget? status;
 
   /// The player of a book read aloud, while the voice reads: it is the
@@ -70,6 +70,23 @@ final class EpubChrome extends StatelessWidget {
   /// A pointer came over the band, or left the row: whether it is over.
   final void Function({required bool over}) onPointer;
 
+  /// The line in the band the system's status bar leaves (#1414): the bar
+  /// is gone in full screen, and the clock and the battery take its place,
+  /// at its ends, rather than sit under the room it kept.
+  Widget? _statusBar(BuildContext context) {
+    final line = status;
+    if (line == null) return null;
+    final band = MediaQuery.paddingOf(context).top;
+    // A bar the platform does not reserve room for: the line is all there
+    // is, and keeps its own height.
+    if (band <= 0) return line;
+    return ConstrainedBox(
+      constraints: BoxConstraints(minHeight: band),
+      // A line taller than the band — a large text size — is kept whole.
+      child: Align(heightFactor: 1, child: line),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     // Without a hairline the row is all there is to bring the controls.
@@ -89,13 +106,17 @@ final class EpubChrome extends StatelessWidget {
       },
       child: Column(
         children: [
-          ?status,
+          ?_statusBar(context),
           Expanded(child: book),
           ?bottom,
         ],
       ),
     );
-    final kept = inOverlay ? SafeArea(bottom: false, child: page) : page;
+    // The line takes the room the safe area would keep for the bar, not a
+    // row of its own under it: the text stays where it is either way.
+    final kept = inOverlay
+        ? SafeArea(top: status == null, bottom: false, child: page)
+        : page;
     if (!floating || player != null) return kept;
     return Stack(
       children: [
