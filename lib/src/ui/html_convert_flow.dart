@@ -152,34 +152,60 @@ final class HtmlConvertFlow {
         await conversion.cancel();
         return;
       }
+      final finished = indexed(
+        conversion.done,
+        root: root,
+        attachments: attachments,
+      );
       ConvertProgressDialog.show(
         context,
         progress: conversion.progress,
-        done: conversion.done,
+        done: finished,
         cancel: conversion.cancel,
         reading: AppStrings.htmlConvertReading,
         key: const Key('html-convert-progress'),
         cancelKey: const Key('html-convert-cancel-progress'),
       );
-      final finished = await settle(
+      final goOn = await settle(
         context,
-        done: conversion.done,
+        done: finished,
         source: source,
         root: root,
         messenger: messenger,
         name: sources.length == 1 ? name : null,
       );
-      if (!finished) return;
+      if (!goOn) return;
     }
   }
 
-  /// Tells, on [messenger], how the conversion that [done] answers for ended,
-  /// and — when it wrote — shows what it made; false when it was cancelled,
-  /// which the pages after it are not converted after.
+  /// [done] once what the conversion made, in the library at [root], is told
+  /// to the index ([indexLibraryWritten]), as a converted book's is — with
+  /// the library's [attachments] folder when pictures went there — rather
+  /// than left to the watcher. The progress dialog follows this future
+  /// rather than the conversion's, so it stays up while the index catches
+  /// up, and the result is shown only once it is in the tree (#1429).
+  @visibleForTesting
+  Future<HtmlConverted> indexed(
+    Future<HtmlConverted> done, {
+    required String root,
+    required String attachments,
+  }) => indexedAfter(
+    done,
+    (converted) => indexLibraryWritten(
+      session,
+      root: root,
+      made: converted.made,
+      note: converted.open == converted.made,
+      attachments: converted.inAttachments ? attachments : null,
+    ),
+  );
+
+  /// Tells, on [messenger], how the conversion that [done] answers for ended
+  /// — [done] being [indexed]'s — and, when it wrote, shows what it made;
+  /// false when it was cancelled, which the pages after it are not
+  /// converted after.
   ///
-  /// What it made is told to the index ([indexLibraryWritten]), as a converted
-  /// book's is, rather than left to the watcher. The
-  /// note's folder is shown and the note opened only if the library the
+  /// The note's folder is shown and the note opened only if the library the
   /// conversion wrote into ([root]) is still the one open, and the screen
   /// still there: a conversion takes a while, and the user may have
   /// switched library, or closed it, in the meantime.
@@ -209,12 +235,6 @@ final class HtmlConvertFlow {
     _log.info(
       'convert "$shown" -> "${converted.made}": '
       '${converted.notes} note(s), ${converted.pictures} picture(s)',
-    );
-    await indexLibraryWritten(
-      session,
-      root: root,
-      made: converted.made,
-      note: converted.open == converted.made,
     );
     if (context.mounted && session.root == root) {
       // A book a note a chapter made a folder, to show whole; a note, the

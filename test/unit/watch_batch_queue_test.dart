@@ -89,4 +89,47 @@ void main() {
       expect(seen, hasLength(1));
     });
   });
+
+  test('a caller waits for its own batch, not for the queue to fall idle', () {
+    fakeAsync((async) {
+      final queue = WatchBatchQueue((b) async {
+        await Future<void>.delayed(const Duration(seconds: 10));
+      });
+
+      final done = <String>[];
+      unawaited(queue.add(batch(['first'])).then((_) => done.add('first')));
+      unawaited(queue.add(batch(['second'])).then((_) => done.add('second')));
+      async.elapse(const Duration(seconds: 10));
+      expect(done, ['first'], reason: 'the first batch is processed');
+
+      // A third arrives while the second runs: it is a batch of its own.
+      unawaited(queue.add(batch(['third'])).then((_) => done.add('third')));
+      async.elapse(const Duration(seconds: 10));
+      expect(done, [
+        'first',
+        'second',
+      ], reason: 'the second does not wait for the third');
+
+      async.elapse(const Duration(seconds: 10));
+      expect(done, ['first', 'second', 'third']);
+    });
+  });
+
+  test('closing lets go of the callers waiting, running or not', () {
+    fakeAsync((async) {
+      final queue = WatchBatchQueue((b) async {
+        await Future<void>.delayed(const Duration(seconds: 10));
+      });
+
+      var released = 0;
+      unawaited(queue.add(batch(['one'])).then((_) => released++));
+      unawaited(queue.add(batch(['two'])).then((_) => released++));
+      unawaited(queue.add(batch(['three'])).then((_) => released++));
+      queue.close();
+      async.flushMicrotasks();
+
+      expect(released, 3);
+      expect(queue.processed, 1, reason: 'the waiting batch was dropped');
+    });
+  });
 }

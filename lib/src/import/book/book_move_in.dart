@@ -39,15 +39,16 @@ String moveFolderIn({
 /// The note staged at [note] (relative to [staging]) moved into the folder
 /// [parent] of [libraryRoot] under a name free there, and the pictures staged
 /// in [attachments] into the library's own; answers the note's
-/// library-relative path.
-Future<String> moveNoteIn({
+/// library-relative path, and whether a picture went into the library's
+/// attachments folder (the index reads that folder again only then, #1430).
+Future<({String made, bool pictures})> moveNoteIn({
   required String libraryRoot,
   required String parent,
   required String staging,
   required String attachments,
   required String note,
 }) async {
-  moveStagedPictures(
+  final pictures = moveStagedPictures(
     libraryRoot: libraryRoot,
     staging: staging,
     attachments: attachments,
@@ -57,23 +58,29 @@ Future<String> moveNoteIn({
   final stem = p.posix.basenameWithoutExtension(note);
   final name = await uniqueFileName(folder, stem, '.md');
   File(p.join(staging, note)).renameSync(p.join(folder.path, name));
-  return parent.isEmpty ? name : '$parent/$name';
+  return (made: parent.isEmpty ? name : '$parent/$name', pictures: pictures);
 }
 
 /// The pictures staged in [attachments] under [staging] moved into the
 /// library's own attachments folder, each kept once: they are named by their
-/// content, so one already there is the same one.
-void moveStagedPictures({
+/// content, so one already there is the same one. Answers whether the
+/// library's folder gained a picture.
+bool moveStagedPictures({
   required String libraryRoot,
   required String staging,
   required String attachments,
 }) {
   final assets = Directory(p.join(staging, attachments));
-  if (!assets.existsSync()) return;
+  if (!assets.existsSync()) return false;
   final into = Directory(p.join(libraryRoot, attachments))
     ..createSync(recursive: true);
+  var moved = false;
   for (final picture in assets.listSync().whereType<File>()) {
     final target = File(p.join(into.path, p.basename(picture.path)));
-    if (!target.existsSync()) picture.renameSync(target.path);
+    if (!target.existsSync()) {
+      picture.renameSync(target.path);
+      moved = true;
+    }
   }
+  return moved;
 }

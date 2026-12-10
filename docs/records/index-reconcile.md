@@ -122,13 +122,37 @@ tree diff; an unchanged rescan pays the walk and no reads.
   watcher. It saw a folder moved in whole as the folder alone, and on
   Android's shared storage could see nothing, so the notes stayed out of
   the tree and the search until the next full walk or a re-index by hand.
-  Each flow now ends with `LibrarySession.wrote(files:, folders:)`, which
-  puts them on the watcher's own queue (`WatchBatchQueue`): `applyEvents`
+  Each flow now ends with `LibrarySession.wrote(root:, files:, folders:)`,
+  which does nothing unless the library open now is the one at `root`, so a
+  library switched while a flow awaited never receives the paths of the
+  first (they would be reported through `externalChanged` and to the sync,
+  and with nested libraries the wrong files would be indexed, #1432); no
+  caller re-checks after an await. It puts them on the watcher's own queue (`WatchBatchQueue`): `applyEvents`
   for the files, `resync` for the folders — a folder the index has no row
   for is read whole — then the open editors and the sync, as a watched
   change would. `indexLibraryWritten` (`library/library_written.dart`)
   is the conversions' and the folder import's ending; the export's is
   `ExportDelivery.wrote`, for a file in the library open now, the save
-  dialog's pick included. Not a full walk, which kept the user waiting and
+  dialog's pick included; a book added from outside is told whether it
+  was copied now or found already there, since the watcher may have missed
+  the first copy (#1431). Not a full walk, which kept the user waiting and
   threw when the library had closed meanwhile (#382). The Notion import
   still walks the library whole after it writes.
+- **A caller waits for its own batch, not for the queue.**
+  `WatchBatchQueue.add` completes when the batch it ended up in — its own,
+  or the pending one it merged into — has been processed; batches that
+  arrive later are another batch's and do not delay it, and `close`
+  completes everyone waiting. The conversions and the folder import hand
+  their progress dialog the future of `indexLibraryWritten` too
+  (`indexedAfter`), so the dialog stays up while the index reads what was
+  written and the result is shown once it is in the tree: the user is
+  never left with neither a dialog nor a message (#1429).
+- **The attachments folder is read again only when pictures went into
+  it.** A book or a page converted as one note, and a folder import, put
+  their pictures in the library's attachments folder; a book made a folder
+  keeps them in its own. The jobs say which (`inAttachments` in
+  `EpubConverted`, `HtmlConverted` and `FolderImported`, true when a picture
+  was moved in that was not there already), and `indexLibraryWritten` takes
+  the folder to read as an argument rather than adding it to every call —
+  a listing of a big attachments folder, on Android a FUSE round trip per
+  entry, held the indexer's lock for nothing (#1430).

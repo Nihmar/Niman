@@ -75,7 +75,7 @@ final class HtmlExportFlow {
       wide: seams.wide,
       reveal: reveal,
       openRoot: () => session.root,
-      wrote: (path) => session.wrote(files: [path]),
+      wrote: (root, path) => session.wrote(root: root, files: [path]),
     );
     final builder = NoteExportBuilder(
       pdfPrinter: seams.pdfPrinter,

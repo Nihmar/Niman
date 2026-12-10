@@ -77,11 +77,11 @@ final class ExportDelivery {
   /// The root of the library open now, or null when there is none.
   final String? Function() openRoot;
 
-  /// Tells the open library's index of a file an export wrote into it, by
-  /// absolute path (`LibrarySession.wrote`): the file is written behind the
-  /// ops' back, and waiting for the watcher to see it left it out of the
-  /// tree and the search until a re-index.
-  final Future<void> Function(String path) wrote;
+  /// Tells the index of the library at the given root of a file an export
+  /// wrote into it, by absolute path (`LibrarySession.wrote`): the file is
+  /// written behind the ops' back, and waiting for the watcher to see it
+  /// left it out of the tree and the search until a re-index.
+  final Future<void> Function(String root, String path) wrote;
 
   /// Tells the index of [path] when it is in the library open now — the
   /// one written into, or a place the save dialog picked inside it.
@@ -89,7 +89,7 @@ final class ExportDelivery {
     final root = openRoot();
     if (root == null || !p.isWithin(root, path)) return;
     try {
-      await wrote(path);
+      await wrote(root, path);
     } on Object {
       // The watcher, or the next walk, is still there to find it.
     }

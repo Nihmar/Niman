@@ -130,10 +130,11 @@ final class FolderImportFlow {
       await import.cancel();
       return;
     }
+    final finished = indexed(import.done, root: root, attachments: attachments);
     ConvertProgressDialog.show(
       context,
       progress: import.progress,
-      done: import.done,
+      done: finished,
       cancel: import.cancel,
       reading: AppStrings.importFolderReading,
       title: AppStrings.importFolderAction,
@@ -142,17 +143,42 @@ final class FolderImportFlow {
     );
     await settle(
       context,
-      done: import.done,
+      done: finished,
       name: name,
       root: root,
       messenger: messenger,
     );
   }
 
-  /// Tells, on [messenger], how the import that [done] answers for ended,
-  /// and — when it wrote — shows the folder it made, if the library it wrote
-  /// into ([root]) is still the one open and the screen still there: an
-  /// import takes a while, and the user may have switched library meanwhile.
+  /// [done] once the folder the import made, in the library at [root], is
+  /// told to the index — with the library's [attachments] folder when
+  /// pictures went there — rather than left to the watcher, which sees the
+  /// folder moved in whole as the folder alone; not a walk of the whole
+  /// library, which only blocked the frame the reveal is drawn in (#382).
+  /// The progress dialog follows this future rather than the import's, so it
+  /// stays up while the index reads the folder, and the result is shown
+  /// only once it is in the tree (#1429).
+  @visibleForTesting
+  Future<FolderImported?> indexed(
+    Future<FolderImported?> done, {
+    required String root,
+    required String attachments,
+  }) => indexedAfter(done, (imported) async {
+    if (imported == null) return;
+    await indexLibraryWritten(
+      session,
+      root: root,
+      made: imported.folder,
+      note: false,
+      attachments: imported.inAttachments ? attachments : null,
+    );
+  });
+
+  /// Tells, on [messenger], how the import that [done] answers for ended —
+  /// [done] being [indexed]'s — and, when it wrote, shows the folder it
+  /// made, if the library it wrote into ([root]) is still the one open and
+  /// the screen still there: an import takes a while, and the user may have
+  /// switched library meanwhile.
   Future<void> settle(
     BuildContext context, {
     required Future<FolderImported?> done,
@@ -183,15 +209,6 @@ final class FolderImportFlow {
       'import "$name" -> "${imported.folder}": ${imported.notes} note(s), '
       '${imported.pages} page(s), ${imported.pictures} picture(s), '
       '${imported.skipped} left out',
-    );
-    // Told to the index rather than left to the watcher, which sees the
-    // folder moved in whole as the folder alone; not a walk of the whole
-    // library, which only blocked the frame the reveal is drawn in (#382).
-    await indexLibraryWritten(
-      session,
-      root: root,
-      made: imported.folder,
-      note: false,
     );
     if (session.root == root) reveal(imported.folder);
     messenger?.showSnackBar(

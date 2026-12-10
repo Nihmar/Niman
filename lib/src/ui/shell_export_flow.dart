@@ -123,7 +123,7 @@ final class ShellExportFlow {
     wide: wide,
     reveal: reveal,
     openRoot: () => controller.root,
-    wrote: (path) => controller.wrote(files: [path]),
+    wrote: (root, path) => controller.wrote(root: root, files: [path]),
   );
 
   /// Whether the Kanban feature is on (#1170): a board is exported as one.

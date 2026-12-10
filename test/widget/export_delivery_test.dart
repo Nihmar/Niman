@@ -34,7 +34,7 @@ void main() {
       wide: () => true,
       reveal: revealed.add,
       openRoot: () => open,
-      wrote: (_) async {},
+      wrote: (_, _) async {},
     );
     await tester.pumpWidget(
       MaterialApp(
@@ -106,7 +106,7 @@ void main() {
           wide: () => true,
           reveal: (_) {},
           openRoot: () => open,
-          wrote: (path) async => told.add(path),
+          wrote: (root, path) async => told.add(path),
         );
 
     test("a folder's export published in the library", () async {

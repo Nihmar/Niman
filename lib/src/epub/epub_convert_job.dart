@@ -61,8 +61,16 @@ typedef EpubConvertRequest = ({
 });
 
 /// What a conversion wrote: the folder (or the note) it made, the note to
-/// open, and how many notes and pictures.
-typedef EpubConverted = ({String made, String open, int notes, int pictures});
+/// open, how many notes and pictures, and whether a picture went into the
+/// library's own attachments folder (`inAttachments`): a book made a folder
+/// keeps its pictures in its own.
+typedef EpubConverted = ({
+  String made,
+  String open,
+  int notes,
+  int pictures,
+  bool inAttachments,
+});
 
 /// What a book would make, for the dialog to say before anything is
 /// written.
@@ -225,7 +233,13 @@ EpubConverted _moveFolderIn(
     staging: request.staging,
     title: title,
   );
-  return (made: made, open: '$made/index.md', notes: notes, pictures: pictures);
+  return (
+    made: made,
+    open: '$made/index.md',
+    notes: notes,
+    pictures: pictures,
+    inAttachments: false,
+  );
 }
 
 /// The one note moved in beside the folder's others, and its pictures into
@@ -235,14 +249,20 @@ Future<EpubConverted> _moveNoteIn(
   EpubPlannedNote note,
   int pictures,
 ) async {
-  final made = await moveNoteIn(
+  final moved = await moveNoteIn(
     libraryRoot: request.libraryRoot,
     parent: request.parent,
     staging: request.staging,
     attachments: request.attachments,
     note: note.path,
   );
-  return (made: made, open: made, notes: 1, pictures: pictures);
+  return (
+    made: moved.made,
+    open: moved.made,
+    notes: 1,
+    pictures: pictures,
+    inAttachments: moved.pictures,
+  );
 }
 
 /// Opens the book at [source] and hands it to [work], closing the file
@@ -365,6 +385,7 @@ Future<void> convertEpubEntry(
       converted.open,
       converted.notes,
       converted.pictures,
+      converted.inAttachments,
     ));
   } on EpubConvertStopped {
     events.send(('stopped',));

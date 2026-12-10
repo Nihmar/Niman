@@ -125,6 +125,7 @@ void main() {
       expect(converted.notes, 1);
       // a.png once (two srcs), b.jpg, the gif and the web one: four.
       expect(converted.pictures, 4);
+      expect(converted.inAttachments, isTrue);
       expect(fetched, hasLength(2));
 
       final text = read(converted.made);
@@ -233,11 +234,12 @@ void main() {
     });
 
     test('with no pictures makes no attachments folder', () async {
-      await convertHtml(
+      final converted = await convertHtml(
         request(page('p.html', '<title>T</title><p>Words.</p>')),
         fetch: noFetch,
       );
       expect(tree(), ['T.md']);
+      expect(converted.inAttachments, isFalse);
     });
   });
 

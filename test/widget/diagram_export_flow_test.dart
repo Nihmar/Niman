@@ -95,7 +95,7 @@ void main() {
       reveal: revealed.add,
       pickFolder: (context, current) async => current,
       startFolder: (root) async => root,
-      wrote: (path) async => told.add(path),
+      wrote: (root, path) async => told.add(path),
     );
     await tester.pumpWidget(
       MaterialApp(
