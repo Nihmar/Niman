@@ -316,7 +316,9 @@ void main() {
         p.basename(file.path),
     ];
     expect(names, ['Dune.epub'], reason: 'no second copy, no leftover');
-    expect(indexed, isEmpty, reason: 'nothing new to index');
+    expect(indexed, [
+      p.join(library.path, 'Books', 'Dune.epub'),
+    ], reason: 'a first copy the watcher missed is found now (#1431)');
     expect(
       File(p.join(library.path, 'Books', 'Dune.epub')).statSync().modified,
       before.modified,

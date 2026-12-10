@@ -85,7 +85,9 @@ final class OutsideBookAdd {
   /// Tells the open library's index of the book copied in, by absolute
   /// path: it is copied behind the ops' back, and the watcher alone may not
   /// see it (Android's shared storage), which left it out of the tree until
-  /// a re-index. Null tells nothing.
+  /// a re-index. Told of a book found already in the library too: the first
+  /// copy may have been missed, and the book would stay out of the tree
+  /// (#1431); a book the index has costs it one stat. Null tells nothing.
   final Future<void> Function(String path)? wrote;
 
   /// What copies the file.
@@ -134,7 +136,7 @@ final class OutsideBookAdd {
           ? 'added $fileName: already in the library at ${added.path}'
           : 'added $fileName to the library at ${added.path}',
     );
-    if (!added.reused && root() == libraryRoot) {
+    if (root() == libraryRoot) {
       await wrote?.call(p.joinAll([libraryRoot, ...added.path.split('/')]));
     }
     await _carryPlace(libraryRoot, added.path, place);

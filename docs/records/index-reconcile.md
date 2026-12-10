@@ -129,7 +129,9 @@ tree diff; an unchanged rescan pays the walk and no reads.
   change would. `indexLibraryWritten` (`library/library_written.dart`)
   is the conversions' and the folder import's ending; the export's is
   `ExportDelivery.wrote`, for a file in the library open now, the save
-  dialog's pick included. Not a full walk, which kept the user waiting and
+  dialog's pick included; a book added from outside is told whether it
+  was copied now or found already there, since the watcher may have missed
+  the first copy (#1431). Not a full walk, which kept the user waiting and
   threw when the library had closed meanwhile (#382). The Notion import
   still walks the library whole after it writes.
 - **A caller waits for its own batch, not for the queue.**
