@@ -283,6 +283,15 @@ smoothly. What the stream did on every frame of a scroll was Flutter's
 `ComicStreamGeometry`, which holds where every page starts: a binary search
 for the pages in reach, the column's height for the length.
 
+A column with no height — a pane collapsed to no width, every page then 0
+high — has every page start at 0, and "the last page starting above the
+view's end" was the last page: the sliver laid all of them out, thousands of
+pictures (the varied-extent list did the same). The geometry says it is flat
+(`isFlat`) and finds page 0 and no other, in `lastStartingBefore` and in
+`placeAt`, whose answer for the place the reader is at was the last page too
+(`test/unit/comic_page_geometry_test.dart`,
+`test/widget/comic_stream_list_test.dart`, #1439).
+
 What could not be measured without the device and the file: the pages'
 pictures. Each page is decoded whole at the column's width (bounded by
 `maxPagePixels`) and drawn as one texture; a strip of a webtoon is a tall

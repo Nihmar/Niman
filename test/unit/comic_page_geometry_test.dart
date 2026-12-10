@@ -78,6 +78,17 @@ void main() {
       expect(geometry.lastStartingBefore(10000), 2);
     });
 
+    test('of a zero-width column has no extent, so it finds the first page '
+        'and no more (#1439)', () {
+      final geometry = ComicStreamGeometry.of(5000, const [], 0);
+      expect(geometry.total, 0);
+      expect(geometry.placeAt(0), (page: 0, fraction: 0.0));
+      expect(geometry.placeAt(800), (page: 0, fraction: 0.0));
+      expect(geometry.lastStartingBefore(0), 0);
+      expect(geometry.lastStartingBefore(800), 0);
+      expect(geometry.offsetOf((page: 0, fraction: 0.5)), 0);
+    });
+
     test('is the inverse of finding the place', () {
       final geometry = ComicStreamGeometry.of(4, const [
         (width: 10, height: 30),
