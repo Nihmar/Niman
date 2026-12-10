@@ -15,6 +15,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 import 'package:image/image.dart' as img;
+import 'package:meta/meta.dart';
 import 'package:niman/src/diagrams/diagram_drawing.dart';
 import 'package:niman/src/diagrams/diagram_painter.dart';
 import 'package:niman/src/diagrams/diagram_style.dart';
@@ -83,20 +84,33 @@ Future<Uint8List> diagramImageBytes(
         image.dispose();
       }
     case DiagramImageFormat.jpg:
-      final image = await _raster(drawing, style, background);
-      final int width;
-      final int height;
-      final Uint8List rgba;
-      try {
-        width = image.width;
-        height = image.height;
-        final data = await image.toByteData();
-        rgba = data!.buffer.asUint8List();
-      } finally {
-        image.dispose();
-      }
+      final raster = await _rasterBytes(
+        await _raster(drawing, style, background),
+      );
       // A large picture takes a while to compress: not on the UI isolate.
-      return await Isolate.run(() => _jpg(rgba, width, height));
+      return await Isolate.run(
+        () => jpgOfRgba(raster.rgba, raster.width, raster.height),
+      );
+  }
+}
+
+/// [image]'s pixels, ready to hand to another isolate, and [image] let go.
+///
+/// A 4096-pixel picture is 64 MB of RGBA: it is copied once, into the
+/// transferable, which the isolate takes over as it is, and nothing in this
+/// function outlives the call to hold the first copy.
+Future<({TransferableTypedData rgba, int width, int height})> _rasterBytes(
+  ui.Image image,
+) async {
+  try {
+    final data = await image.toByteData();
+    return (
+      rgba: TransferableTypedData.fromList([data!.buffer.asUint8List()]),
+      width: image.width,
+      height: image.height,
+    );
+  } finally {
+    image.dispose();
   }
 }
 
@@ -140,12 +154,25 @@ Future<ui.Image> _raster(
   }
 }
 
-Uint8List _jpg(Uint8List rgba, int width, int height) {
-  final image = img.Image.fromBytes(
-    width: width,
-    height: height,
-    bytes: rgba.buffer,
-    numChannels: 4,
-  );
-  return img.encodeJpg(image, quality: _jpgQuality);
+/// The JPG of the [width] by [height] picture whose RGBA pixels [rgba] holds,
+/// taken over (it can be read once): run in an isolate of its own.
+///
+/// One buffer at a time (#1436): the pixels are copied to the encoder's
+/// three-channel image — the alpha is of no use to a JPG — and let go before
+/// the encoder starts, where `Image.fromBytes` kept them and made a copy of
+/// all four channels beside.
+@visibleForTesting
+Uint8List jpgOfRgba(TransferableTypedData rgba, int width, int height) =>
+    img.encodeJpg(_rgbImage(rgba, width, height), quality: _jpgQuality);
+
+img.Image _rgbImage(TransferableTypedData rgba, int width, int height) {
+  final source = rgba.materialize().asUint8List();
+  final image = img.Image(width: width, height: height);
+  final target = image.toUint8List();
+  for (var from = 0, to = 0; from < source.length; from += 4) {
+    target[to++] = source[from];
+    target[to++] = source[from + 1];
+    target[to++] = source[from + 2];
+  }
+  return image;
 }

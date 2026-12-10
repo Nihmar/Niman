@@ -15,8 +15,20 @@ image**, which writes that one diagram to a file of its own.
 All three live in `lib/src/diagrams/diagram_image.dart`
 (`diagramImageBytes`).
 
+The JPG is the format that costs memory: at the 4096-pixel cap the raster's
+RGBA is 64 MB. It is handed to the isolate as a `TransferableTypedData`
+(moved, not copied into the closure), turned there into the encoder's
+three-channel image — a JPG has no use for the alpha — and let go before
+the encoder starts, so one buffer is alive at a time (#1436). Peak of the
+whole process for a 4096 by 4096 picture, measured: about 130 MB above the
+source pixels before, about 65 MB after.
+
 ## Decisions
 
+- **SVG colours are SVG 1.1's.** `#rrggbb`, and `fill-opacity` /
+  `stroke-opacity` for what is not opaque (#1433): the radar, treemap and
+  sankey fills are translucent, and a viewer outside the app does not read
+  `rgba()` in an attribute.
 - **The diagram as the note shows it.** The palette is the theme's (the
   dark one in a dark theme), drawn over `colorScheme.surface` — the surface
   the palette is chosen for, as the full screen view draws it on. A file
@@ -42,10 +54,22 @@ All three live in `lib/src/diagrams/diagram_image.dart`
   by `ExportDelivery.deliverNote`, so the banner, the unique name in the
   library (`name_1.png`) and the hidden-name-then-rename write are the
   export's.
+- **The save outlives the tab.** The flow asks and says what happened on
+  the shell's context, not the note tab's: closing the tab while the
+  picture is drawn does not drop the save. Every failure once the place is
+  chosen — the picture, the write — is said with the failed-export banner,
+  never lost; a folder the system's dialog cannot be told to open at leaves
+  it at the system's own, as a hint is no reason to drop the save.
 - **The name** is the note's, then the diagram's title from its parsed
   model (a pie's, a Gantt chart's, an xy chart's, …), or else its number
-  among the note's `mermaid` fences — a fence inside a longer fence is text
-  and is not counted; one in a quote or a list item is drawn, and is.
+  among the note's diagrams (#1434): exactly the fences the read view draws
+  as one (`ReadLeaf.drawsDiagram`, which the view itself asks), found by
+  reading the scanner's blocks up to the fence as the view reads them
+  (`lib/src/markdown/diagram_fences.dart`), not by a line pattern of its
+  own. A fence inside a longer fence or an indented code block is text, an
+  empty fence is code, a fence an item's marker line opens is code too; one
+  in a quote or on the lines after an item's marker is drawn, and is
+  counted. Only the lines up to the fence are scanned.
 - **The button's place.** The row is Edit, Save, Full screen, aligned to
   the right. Edit shows on three kinds only, so it is on the side the row
   grows from: Save and Full screen never move.
@@ -59,7 +83,8 @@ All three live in `lib/src/diagrams/diagram_image.dart`
 ## Code
 
 - `lib/src/diagrams/diagram_image.dart` — formats and bytes.
-- `lib/src/diagrams/diagram_file_name.dart` — title, number, file name.
+- `lib/src/diagrams/diagram_file_name.dart` — title, file name;
+  `lib/src/markdown/diagram_fences.dart` — the number.
 - `lib/src/markdown/render/diagram_save_scope.dart`,
   `diagram_save_button.dart` — the scope and the button with its menu.
 - `lib/src/ui/note_diagram_save.dart` — the note's side: names the file

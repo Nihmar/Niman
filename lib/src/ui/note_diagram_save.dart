@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
 import 'package:niman/src/diagrams/diagram_file_name.dart';
+import 'package:niman/src/markdown/diagram_fences.dart';
 import 'package:niman/src/markdown/render/diagram_save_scope.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/ui/diagram_export_flow.dart';
@@ -16,12 +16,11 @@ import 'package:path/path.dart' as p;
 /// was asked from draws — and handed to the library's [saver].
 final class NoteDiagramSave {
   /// Saves the diagrams of the note at the absolute [notePath] through
-  /// [saver], from the note view's [context]; [readBuffer] is the buffer the
-  /// read pane draws, [editorBuffer] the editor's, null before it is open.
+  /// [saver]; [readBuffer] is the buffer the read pane draws, [editorBuffer]
+  /// the editor's, null before it is open.
   const new({
     required this.saver,
     required this.notePath,
-    required this.context,
     required this.readBuffer,
     required this.editorBuffer,
   });
@@ -31,9 +30,6 @@ final class NoteDiagramSave {
 
   /// The note's absolute path.
   final String Function() notePath;
-
-  /// The note view's context: it outlives a diagram the editor scrolls away.
-  final BuildContext Function() context;
 
   /// The read pane's buffer.
   final SourceBuffer Function() readBuffer;
@@ -58,7 +54,6 @@ final class NoteDiagramSave {
     if (saver == null) return;
     final path = notePath();
     await saver(
-      context(),
       notePath: path,
       stem: stemFor(request, p.basenameWithoutExtension(path), buffer),
       request: request,
@@ -80,7 +75,7 @@ final class NoteDiagramSave {
       title: title,
       number: title != null || line == null || buffer == null
           ? null
-          : mermaidNumberAt(buffer.lineAt, buffer.lineCount, line),
+          : mermaidNumberAt(buffer, line),
     );
   }
 }

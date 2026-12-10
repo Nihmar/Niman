@@ -132,6 +132,17 @@ final class ReadLeaf {
 
   /// What it is.
   BlockKind get kind => node.kind;
+
+  /// Whether the read view draws the leaf as a Mermaid diagram: a fence
+  /// whose language is `mermaid`, opened here, with code that is not blank.
+  /// Anything else — an empty fence, the lines of one an item's marker line
+  /// opened — is code. The one rule, for the view and for whatever counts
+  /// the note's diagrams.
+  bool get drawsDiagram =>
+      kind == BlockKind.fencedCode &&
+      node.fenceInfo?.toLowerCase() == 'mermaid' &&
+      !continued &&
+      code.join('\n').trim().isNotEmpty;
 }
 
 /// One block, read.
@@ -194,6 +205,27 @@ final class ReadBlock {
           for (final row in read.rows) {
             row.forEach(visit);
           }
+      }
+    }
+
+    walk(node);
+  }
+
+  /// Calls [visit] with each leaf the block has, in order.
+  void forEachLeaf(void Function(ReadLeaf leaf) visit) {
+    void walk(BlockNode node) {
+      switch (node) {
+        case QuoteNode(:final children) ||
+            ItemNode(:final children) ||
+            FootnoteNode(:final children) ||
+            ColumnNode(:final children):
+          children.forEach(walk);
+        case ListNode(:final items):
+          items.forEach(walk);
+        case ColumnsNode(:final columns):
+          columns.forEach(walk);
+        case LeafNode():
+          visit(leaf(node));
       }
     }
 

@@ -37,16 +37,15 @@ Future<List<_Saved>> _pump(
   MarkdownSurfaceMode mode = MarkdownSurfaceMode.live,
   bool read = false,
   bool saving = true,
+  String note = _note,
 }) async {
   tester.view.physicalSize = const Size(1200, 2400);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final saved = <_Saved>[];
-  final buffer = SourceBuffer.fromText(_note);
+  final buffer = SourceBuffer.fromText(note);
   final surface = MarkdownSurfaceController(buffer);
-  late BuildContext noteContext;
-  Future<void> saver(
-    BuildContext context, {
+  Future<void> saver({
     required String notePath,
     required String stem,
     required DiagramSaveRequest request,
@@ -57,7 +56,6 @@ Future<List<_Saved>> _pump(
   final save = NoteDiagramSave(
     saver: () => saving ? saver : null,
     notePath: () => '/library/Plans/Week.md',
-    context: () => noteContext,
     readBuffer: () => buffer,
     editorBuffer: () => surface.buffer,
   );
@@ -66,7 +64,6 @@ Future<List<_Saved>> _pump(
       home: Scaffold(
         body: Builder(
           builder: (context) {
-            noteContext = context;
             return DiagramSaveScope(
               onSave: !save.offered
                   ? null
@@ -137,6 +134,25 @@ void main() {
         await _pick(tester, 2, 'svg');
         expect(saved.single.stem, 'Week - Pets');
         expect(saved.single.request.format, DiagramImageFormat.svg);
+      });
+
+      testWidgets('numbered as the view draws them, code fences left out', (
+        tester,
+      ) async {
+        // A fence in indented code and an empty one are code to the view.
+        const note =
+            '    ```mermaid\n    flowchart TD\n\n'
+            '```mermaid\n```\n\n'
+            '```mermaid\nflowchart TD\n  A --> B\n```\n\n'
+            '```mermaid\nsequenceDiagram\n  A->>B: hi\n```\n';
+        final saved = await _pump(tester, read: read, note: note);
+        expect(_key('diagram-save'), findsNWidgets(2));
+        await _pick(tester, 0, 'svg');
+        await _pick(tester, 1, 'svg');
+        expect(
+          [for (final call in saved) call.stem],
+          ['Week - Diagram 1', 'Week - Diagram 2'],
+        );
       });
 
       testWidgets('no way to save, no button', (tester) async {

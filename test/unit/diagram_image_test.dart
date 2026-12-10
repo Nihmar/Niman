@@ -2,6 +2,7 @@
 // background it is shown on, with a margin round it.
 
 import 'dart:convert';
+import 'dart:isolate';
 import 'dart:typed_data';
 import 'dart:ui';
 
@@ -74,6 +75,63 @@ void main() {
     expect(corner.g, closeTo(0x20, 4));
     expect(corner.b, closeTo(0x30, 4));
   });
+
+  test("the JPG of RGBA pixels is the encoder's own, one buffer at a time", () {
+    // Pixels with a gradient and a hard edge: what a lossy encoder shows.
+    const width = 200;
+    const height = 120;
+    final rgba = Uint8List(width * height * 4);
+    for (var y = 0; y < height; y++) {
+      for (var x = 0; x < width; x++) {
+        final at = (y * width + x) * 4;
+        rgba[at] = x < 100 ? x * 2 : 255 - x;
+        rgba[at + 1] = y * 2;
+        rgba[at + 2] = (x * y) & 0xFF;
+        rgba[at + 3] = 255;
+      }
+    }
+    final expected = img.encodeJpg(
+      img.Image.fromBytes(
+        width: width,
+        height: height,
+        bytes: rgba.buffer,
+        numChannels: 4,
+      ),
+      quality: 92,
+    );
+    final data = TransferableTypedData.fromList([rgba]);
+    expect(jpgOfRgba(data, width, height), expected);
+    // The pixels were handed over: they can be taken once.
+    expect(data.materialize, throwsA(isA<ArgumentError>()));
+  });
+
+  test(
+    "a picture at the cap is the cap wide, its JPG the PNG's size",
+    () async {
+      // A chain of nodes far wider than 4096 / 3 units: drawn at the ratio the
+      // cap leaves, and as large as a picture is allowed to be across.
+      final source = StringBuffer('flowchart LR\n');
+      for (var i = 0; i < 40; i++) {
+        source.writeln('  N$i["A node of some width"] --> N${i + 1}');
+      }
+      final drawing =
+          (resolveDiagram(source.toString(), _style) as DiagramReady).drawing;
+      expect(
+        drawing.size.width + 2 * diagramImageMargin,
+        greaterThan(diagramImageMaxSide / diagramImagePixelRatio),
+      );
+      Future<Uint8List> bytes(DiagramImageFormat format) => diagramImageBytes(
+        drawing,
+        _style,
+        format: format,
+        background: _background,
+      );
+      final png = img.decodePng(await bytes(DiagramImageFormat.png))!;
+      final jpg = img.decodeJpg(await bytes(DiagramImageFormat.jpg))!;
+      expect(png.width, diagramImageMaxSide);
+      expect([jpg.width, jpg.height], [png.width, png.height]);
+    },
+  );
 
   test('a picture is capped on its longest side, its SVG is not', () {
     expect(diagramImageRatio(1000), diagramImagePixelRatio);

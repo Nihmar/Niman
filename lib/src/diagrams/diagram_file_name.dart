@@ -32,49 +32,6 @@ String? mermaidTitle(String source) {
   return trimmed == null || trimmed.isEmpty ? null : trimmed;
 }
 
-/// A fence marker, wherever a container puts it: after a quote's `>`s and
-/// a list item's marker, as the read view draws a diagram there too.
-final RegExp _fence = RegExp(
-  r'^[ \t>]*(?:(?:[-+*]|\d{1,9}[.)])[ \t]+)?[ \t>]*(`{3,}|~{3,})(.*)$',
-);
-
-/// Which of the note's `mermaid` fences — 1 for the first — opens on line
-/// [open] (0-based) of a note of [lineCount] lines read by [lineAt]; null
-/// when none opens there.
-///
-/// Every fence's body is stepped over, whatever its language: a `mermaid`
-/// fence written inside a longer Markdown fence is text, not a diagram.
-int? mermaidNumberAt(
-  String Function(int line) lineAt,
-  int lineCount,
-  int open,
-) {
-  var number = 0;
-  ({String char, int length})? inside;
-  final last = open < lineCount ? open : lineCount - 1;
-  for (var line = 0; line <= last; line++) {
-    final match = _fence.firstMatch(lineAt(line));
-    if (match == null) continue;
-    final run = match.group(1)!;
-    final info = match.group(2)!.trim();
-    final opened = inside;
-    if (opened != null) {
-      final closes =
-          run[0] == opened.char && run.length >= opened.length && info.isEmpty;
-      if (closes) inside = null;
-      continue;
-    }
-    // A backtick fence's info string cannot hold a backtick.
-    if (run[0] == '`' && info.contains('`')) continue;
-    inside = (char: run[0], length: run.length);
-    final language = info.split(RegExp(r'\s')).first.toLowerCase();
-    if (language != 'mermaid') continue;
-    number++;
-    if (line == open) return number;
-  }
-  return null;
-}
-
 /// The file name, without its extension, of a diagram of the note named
 /// [note]: `Note - Title` when the diagram has a [title], `Note - Diagram 2`
 /// when it is the note's [number]th, `Note - Diagram` when neither is

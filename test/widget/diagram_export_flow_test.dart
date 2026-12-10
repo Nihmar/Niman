@@ -71,9 +71,18 @@ void main() {
 
   tearDown(() => root.deleteSync(recursive: true));
 
-  Future<void> start(WidgetTester tester, DiagramImageFormat format) async {
+  // The shell's context, and whether the tab the button is on is open.
+  late BuildContext shell;
+  late ValueNotifier<bool> tabOpen;
+
+  Future<void> start(
+    WidgetTester tester,
+    DiagramImageFormat format, {
+    Future<String?> Function(String root)? startFolder,
+  }) async {
     final flow = DiagramExportFlow(
       root: () => root.path,
+      context: () => shell,
       seams: fakeExportSeams(
         save:
             ({
@@ -94,25 +103,33 @@ void main() {
       ),
       reveal: revealed.add,
       pickFolder: (context, current) async => current,
-      startFolder: (root) async => root,
+      startFolder: startFolder ?? (root) async => root,
       wrote: (root, path) async => told.add(path),
     );
+    tabOpen = ValueNotifier(true);
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
           body: Builder(
-            builder: (context) => TextButton(
-              key: const Key('save'),
-              onPressed: () => unawaited(
-                flow.save(
-                  context,
-                  notePath: p.join(root.path, 'Plans', 'Week.md'),
-                  stem: 'Week - Diagram 2',
-                  request: _request(format),
-                ),
-              ),
-              child: const Text('save'),
-            ),
+            builder: (context) {
+              shell = context;
+              return ValueListenableBuilder<bool>(
+                valueListenable: tabOpen,
+                builder: (context, open, _) => open
+                    ? TextButton(
+                        key: const Key('save'),
+                        onPressed: () => unawaited(
+                          flow.save(
+                            notePath: p.join(root.path, 'Plans', 'Week.md'),
+                            stem: 'Week - Diagram 2',
+                            request: _request(format),
+                          ),
+                        ),
+                        child: const Text('save'),
+                      )
+                    : const SizedBox(),
+              );
+            },
           ),
         ),
       ),
@@ -171,5 +188,38 @@ void main() {
 
     expect(asked, isEmpty);
     expect(Directory(p.join(root.path, 'Plans')).listSync(), isEmpty);
+  });
+
+  testWidgets("a folder the dialog cannot open at: the system dialog's own", (
+    tester,
+  ) async {
+    await start(
+      tester,
+      DiagramImageFormat.png,
+      startFolder: (root) async => throw StateError('no folder'),
+    );
+    await tester.tap(_key('export-destination-start'));
+    await tester.pump();
+    await _settleUntil(tester, () => asked.isNotEmpty);
+
+    expect(asked.single.name, 'Week - Diagram 2.png');
+    expect(asked.single.initialDirectory, isNull);
+  });
+
+  testWidgets('the tab closed once the place is chosen: still saved', (
+    tester,
+  ) async {
+    await start(tester, DiagramImageFormat.png);
+    await tester.tap(_key('export-destination-start'));
+    await tester.pump();
+    tabOpen.value = false;
+    await tester.pump();
+    await _settleUntil(tester, () => asked.isNotEmpty);
+
+    expect(asked.single.name, 'Week - Diagram 2.png');
+    expect(
+      find.text(AppStrings.exportDone('/picked/Week - Diagram 2.png')),
+      findsOneWidget,
+    );
   });
 }

@@ -35,7 +35,7 @@ final class SvgDiagramTarget implements DiagramTarget {
     if (background != null) {
       _buffer.write(
         '<rect x="$origin" y="$origin" '
-        'width="${_n(w)}" height="${_n(h)}" fill="${_color(background)}"/>',
+        'width="${_n(w)}" height="${_n(h)}"${_paint('fill', background)}/>',
       );
     }
   }
@@ -68,10 +68,10 @@ final class SvgDiagramTarget implements DiagramTarget {
     final data = points.map((p) => '${_n(p.dx)},${_n(p.dy)}').join(' ');
     _buffer
       ..write('<polygon points="$data"')
-      ..write(' fill="${fill == null ? 'none' : _color(fill)}"');
+      ..write(fill == null ? ' fill="none"' : _paint('fill', fill));
     if (stroke != null) {
       _buffer
-        ..write(' stroke="${_color(stroke)}"')
+        ..write(_paint('stroke', stroke))
         ..write(' stroke-width="${_n(strokeWidth)}"')
         ..write(' stroke-linejoin="round"');
     }
@@ -149,7 +149,7 @@ final class SvgDiagramTarget implements DiagramTarget {
       ..write(' text-anchor="$anchor"')
       ..write(' font-size="${_n(fontSize)}"')
       ..write(' font-weight="${weight.value}"')
-      ..write(' fill="${_color(color)}"');
+      ..write(_paint('fill', color));
     if (fontFamily != null) {
       _buffer.write(' font-family="${_escape(fontFamily!)}"');
     }
@@ -170,24 +170,23 @@ final class SvgDiagramTarget implements DiagramTarget {
   void _stroke(String path, Color color, double width, bool dashed) {
     _buffer
       ..write('<path d="$path" fill="none"')
-      ..write(' stroke="${_color(color)}"')
+      ..write(_paint('stroke', color))
       ..write(' stroke-width="${_n(width)}"')
       ..write(' stroke-linecap="round"');
     if (dashed) _buffer.write(' stroke-dasharray="6 4"');
     _buffer.write('/>');
   }
 
-  static String _color(Color color) {
+  /// ` [attribute]="#rrggbb"`, then ` [attribute]-opacity` for a colour that
+  /// is not opaque (a transparent one included): SVG 1.1 has no `rgba()`,
+  /// which Inkscape, Office and gallery apps do not read in an attribute.
+  static String _paint(String attribute, Color color) {
     final argb = color.toARGB32();
-    final r = (argb >> 16) & 0xFF;
-    final g = (argb >> 8) & 0xFF;
-    final b = argb & 0xFF;
-    final a = (argb >> 24) & 0xFF;
-    if (a == 0xFF) {
-      final hex = (argb & 0xFFFFFF).toRadixString(16).padLeft(6, '0');
-      return '#$hex';
-    }
-    return 'rgba($r,$g,$b,${_n(a / 255)})';
+    final hex = (argb & 0xFFFFFF).toRadixString(16).padLeft(6, '0');
+    final alpha = (argb >> 24) & 0xFF;
+    final paint = ' $attribute="#$hex"';
+    if (alpha == 0xFF) return paint;
+    return '$paint $attribute-opacity="${_n(alpha / 255)}"';
   }
 
   static String _n(double value) {

@@ -316,7 +316,6 @@ final class NoteViewParts {
   late final NoteDiagramSave diagramSave = NoteDiagramSave(
     saver: () => view.services.saveDiagram,
     notePath: () => view.path,
-    context: context,
     readBuffer: () => readSnapshot.buffer,
     editorBuffer: () => session.surface?.buffer,
   );

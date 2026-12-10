@@ -1421,7 +1421,9 @@ stays sharp at any size and keeps its text as text; a PNG or a JPG is drawn
 at three times its size, and a very large diagram is drawn smaller, to
 4096 pixels on its longest side, where its SVG keeps it whole. The file is
 named after the note and the diagram: its title when it has one (a pie's,
-a Gantt chart's), otherwise its number in the note — `Week - Diagram 2.png`.
+a Gantt chart's), otherwise its number among the note's diagrams — the ones
+drawn, so an empty `mermaid` block or one inside a code block is not
+counted — `Week - Diagram 2.png`.
 The button is in live mode and in the preview, where the diagram is drawn,
 on every platform; the source mode shows the text.
 
