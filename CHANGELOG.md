@@ -6,6 +6,32 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Diagnostics
 and info). Update it in the release commit, before the tag.
 
+## [0.4.2] - 2026-12-10
+
+Diagrams saved as pictures, and a roomier reader row.
+
+A drawn Mermaid diagram can be saved as an SVG, PNG or JPG, outside the
+app or into the library. On a tablet or a desktop, the row of a book or a
+comic now shows the book's title, a progress track that spans the width,
+and its buttons in groups. In full screen the clock sits at the top, and a
+drag along the progress line moves through the chapter. Files the app
+writes into the library show in the tree and the search at once.
+
+### Added
+- **Diagrams**: *Save as image*, beside Edit and Full screen, saves a drawn diagram as SVG, PNG or JPG, through the system's save dialog or into a library folder, named after the note and the diagram's number (#1426).
+- **EPUB reader**: a horizontal drag along the progress line, or along the hairline while the controls are hidden, moves through the chapter it starts in (the whole book in the book's view) (#1423).
+
+### Changed
+- **EPUB and comic readers**: at 600 px and wider, the row has three zones. On the left, the book's title (from its metadata) over the progress. In the middle, a track as wide as the row allows, ending in the view dots. On the right, the buttons, grouped as reading, marking and the screen (#1448).
+- **EPUB and comic readers**: in full screen the clock and the battery sit on a line at the top, and the text the reader is on stays where it is as that line comes and goes (#1423).
+- **EPUB and comic readers**: a screen reader can adjust the progress line, and the comic's stream reports its page count (#1440).
+
+### Fixed
+- **Library**: a book or a web page converted into notes, an imported folder, an export into the library and a book added from outside show in the tree and the search at once, rather than at the next full scan. Their progress dialog stays up until they are indexed (#1424, #1429, #1430, #1431, #1432).
+- **Comic reader**: the continuous stream no longer gets slower to scroll the further down a long comic the reader is (#1422). A stream in a pane collapsed to no width no longer lays out every page at once (#1439).
+- **EPUB reader**: a mouse drag along the progress track in full screen no longer hides the row when the pointer drifts off it (#1437).
+- **Diagrams**: a saved SVG keeps translucent colours (#1433). A saved picture is numbered as the note counts its diagrams (#1434). A save that fails says so, also when its tab was closed in the meantime (#1435). A large JPG no longer doubles its memory while it is encoded (#1436).
+
 ## [0.4.1] - 2026-12-04
 
 The comic reader.
