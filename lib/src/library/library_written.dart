@@ -33,8 +33,9 @@ Future<R> indexedAfter<R>(
 /// a null [attachments] leaves it alone, as a book kept in a folder of its
 /// own has put nothing there (#1430).
 ///
-/// Nothing is told when another library is open now: the one written into
-/// reconciles with its disk when it opens again.
+/// Nothing is told when another library is open now (`LibrarySession.wrote`
+/// sees to it, whenever the call is made): the one written into reconciles
+/// with its disk when it opens again.
 Future<void> indexLibraryWritten(
   LibrarySession session, {
   required String root,
@@ -42,11 +43,11 @@ Future<void> indexLibraryWritten(
   required bool note,
   String? attachments,
 }) async {
-  if (session.root != root) return;
   String inLibrary(String relative) =>
       p.joinAll([root, ...relative.split('/')]);
   try {
     await session.wrote(
+      root: root,
       files: [if (note) inLibrary(made)],
       folders: [
         if (!note) inLibrary(made),

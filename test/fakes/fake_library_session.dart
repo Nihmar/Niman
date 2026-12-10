@@ -390,10 +390,11 @@ final class FakeLibrarySession
 
   @override
   Future<void> wrote({
+    required String root,
     List<String> files = const [],
     List<String> folders = const [],
   }) async {
-    if (_root == null) return;
+    if (_root == null || _root != root) return;
     writtenFiles.addAll(files);
     writtenFolders.addAll(folders);
     await wroteGate?.future;

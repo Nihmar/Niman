@@ -156,6 +156,8 @@ void main() {
       result: _folder,
       meanwhile: () => session.switchTo('/other'),
     );
+    expect(session.writtenFolders, isEmpty, reason: 'told to no library');
+    expect(session.writtenFiles, isEmpty);
     expect(revealed, isEmpty);
     expect(opened, isEmpty);
     expect(session.rescans, 0);

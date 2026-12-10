@@ -126,7 +126,7 @@ void main() {
     },
     open: (path) =>
         opened.add((path: path, stacked: Navigator.of(home).canPop())),
-    wrote: (path) async => indexed.add(path),
+    wrote: (root, path) async => indexed.add(path),
     copy: copy,
   ).add;
 

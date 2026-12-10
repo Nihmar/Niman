@@ -122,8 +122,12 @@ tree diff; an unchanged rescan pays the walk and no reads.
   watcher. It saw a folder moved in whole as the folder alone, and on
   Android's shared storage could see nothing, so the notes stayed out of
   the tree and the search until the next full walk or a re-index by hand.
-  Each flow now ends with `LibrarySession.wrote(files:, folders:)`, which
-  puts them on the watcher's own queue (`WatchBatchQueue`): `applyEvents`
+  Each flow now ends with `LibrarySession.wrote(root:, files:, folders:)`,
+  which does nothing unless the library open now is the one at `root`, so a
+  library switched while a flow awaited never receives the paths of the
+  first (they would be reported through `externalChanged` and to the sync,
+  and with nested libraries the wrong files would be indexed, #1432); no
+  caller re-checks after an await. It puts them on the watcher's own queue (`WatchBatchQueue`): `applyEvents`
   for the files, `resync` for the folders — a folder the index has no row
   for is read whole — then the open editors and the sync, as a watched
   change would. `indexLibraryWritten` (`library/library_written.dart`)

@@ -682,9 +682,14 @@ final class LibraryController implements LibrarySession {
 
   @override
   Future<void> wrote({
+    required String root,
     List<String> files = const [],
     List<String> folders = const [],
-  }) => _watch?.wrote(files: files, folders: folders) ?? Future<void>.value();
+  }) {
+    if (_root != root) return Future<void>.value();
+    return _watch?.wrote(files: files, folders: folders) ??
+        Future<void>.value();
+  }
 
   /// Rebuilds the open library's index from disk (#368).
   ///
