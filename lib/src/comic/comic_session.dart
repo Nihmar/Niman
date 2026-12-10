@@ -29,10 +29,30 @@ const Duration _closeGrace = Duration(seconds: 10);
 
 int _nextId = 0;
 
+/// The sessions asked to close whose worker has not ended yet.
+final Set<ComicSession> _closingSessions = {};
+
+/// What [ComicSession.closed] hands out until [_closingSessions] empties.
+Completer<void>? _allClosed;
+
 /// A comic that is open, and the isolate that reads it.
 final class ComicSession {
   new _(this.path, this._events) : id = _nextId++ {
     _events.listen(_receive);
+  }
+
+  /// Completes once every session asked to close has ended. A widget test
+  /// awaits it outside its fake clock once a pane is gone, rather than a
+  /// span of real time that a loaded runner can outlast (#1446): until the
+  /// worker ends, [close]'s grace timer is pending in the test's clock.
+  ///
+  /// Its completer is made here, in the zone of the one waiting, and not
+  /// the session's: a session made under the fake clock would complete its
+  /// own futures through microtasks that clock runs only when pumped.
+  @visibleForTesting
+  static Future<void> closed() {
+    if (_closingSessions.isEmpty) return Future<void>.value();
+    return (_allClosed ??= Completer<void>()).future;
   }
 
   /// Opens the comic at [path], its pages and manifest kept under
@@ -169,6 +189,7 @@ final class ComicSession {
   Future<void> close() async {
     if (!_closing) {
       _closing = true;
+      if (!_ended_) _closingSessions.add(this);
       if (!_ended_ && _opened.isCompleted) {
         _requests.send(const ComicCloseRequest());
       }
@@ -223,6 +244,10 @@ final class ComicSession {
     if (_ended_) return;
     _ended_ = true;
     _closing = true;
+    if (_closingSessions.remove(this) && _closingSessions.isEmpty) {
+      _allClosed?.complete();
+      _allClosed = null;
+    }
     _holdsArchive = false;
     for (final waiting in _waiting.values) {
       waiting.completeError(StateError('the comic is closed'));

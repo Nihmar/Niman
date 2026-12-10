@@ -15,6 +15,7 @@ import 'package:niman/src/comic/comic_choice.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/comic/comic_options.dart';
+import 'package:niman/src/comic/comic_session.dart';
 import 'package:niman/src/library/book_into_library.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/reading/book_location.dart';
@@ -169,14 +170,13 @@ void main() {
   }
 
   /// A test that lets its screen go at its end, and the comic's worker with
-  /// it: the worker lets go of the archive a moment after its pane is gone.
+  /// it: the test waits until the worker has let go of the archive.
   void comicTest(String name, Future<void> Function(WidgetTester tester) body) {
     testWidgets(name, (tester) async {
       await body(tester);
       await tester.pumpWidget(const SizedBox());
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 300)),
-      );
+      await tester.runAsync(ComicSession.closed);
+      await tester.pump();
     });
   }
 
