@@ -174,9 +174,20 @@ ones, so the jumps of one drag never pile up. Only a drag: a tap stays the
 next view (the hairline's, the controls), since a tap that jumped would
 lose the reader's place too easily.
 
+To a screen reader the line is adjustable (#1440): besides its label and the
+tap, it says its value as a percentage of what the track covers (the
+chapter, the book in the book's view), with the value an increase and a
+decrease would give, and `onIncrease` / `onDecrease` move a tenth of the
+track (`EpubProgressLine.adjustStep`) forward or back from where the reader
+is, through the same `_placeAt` and `onSeek` a drag goes through. Without
+`onSeek` the line is only the button it was. Both bounds hold as for a drag:
+the end of the chapter is its last character, never the next chapter's
+opening.
+
 Tests: `test/unit/epub_progress_test.dart`,
 `test/widget/epub_progress_line_test.dart`,
-`test/widget/epub_controls_test.dart` (the hairline's drag). The mockups and what was
+`test/widget/epub_controls_test.dart` (the hairline's drag), and in the
+progress line's test the screen reader's increase and decrease. The mockups and what was
 decided with them: [docs/design/book-progress](../design/book-progress/README.md).
 
 ## Read aloud (#1276)
@@ -395,7 +406,11 @@ finger, and any pointer while a selection is held.
 - 0 → 2: the button, `immersive: true`, the controls hidden; a tap or the
   hairline floats the row over the book's bottom (`EpubChrome`, a
   `Material` in a `Stack`, nothing resized), the next tap or a drag of the
-  page hides it, and a pointer shows it from the bottom band. The clock and
+  page hides it, and a pointer shows it from the bottom band and hides it
+  on leaving the row — not in the middle of a scrub of the progress track
+  (#1437): the line reports the drag's start and end (`onScrub`), and
+  `EpubControls.scrub` holds the pointer's word until the button is let go.
+  The clock and
   the battery, when the look asks for them, take a line at the top, where
   the status bar was (`EpubStatusLine`, below), and the bottom is the
   hairline's alone.

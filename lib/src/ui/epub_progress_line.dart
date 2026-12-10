@@ -14,7 +14,14 @@
 /// chapter is the one the drag started in, so its end is never the next
 /// one's start. A tap stays what it was, the next view or the controls: a
 /// tap that lost the reader's place would be too easy to make.
+///
+/// To a screen reader the line is adjustable (#1440), as the track is
+/// scrubbable to a finger: it says how far in a percentage, and increase and
+/// decrease go forward and back by [EpubProgressLine.adjustStep] of what the
+/// track covers, by the way a drag goes.
 library;
+
+import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -92,6 +99,7 @@ final class EpubProgressLine extends StatefulWidget {
     this.onView,
     this.onControls,
     this.onSeek,
+    this.onScrub,
     this.shape = EpubProgressShape.inline,
     super.key,
   });
@@ -116,6 +124,10 @@ final class EpubProgressLine extends StatefulWidget {
   /// as it is.
   final ValueChanged<EpubProgressPlace>? onSeek;
 
+  /// Hears a drag along the track begin (true) and end (false), so that what
+  /// holds the line shown keeps it so until the finger lets go (#1437).
+  final ValueChanged<bool>? onScrub;
+
   /// How the line is laid out.
   final EpubProgressShape shape;
 
@@ -130,6 +142,10 @@ final class EpubProgressLine extends StatefulWidget {
 
   /// The height of the track a finger is given to scrub on, in the row.
   static const double scrubHeight = 20;
+
+  /// How far along the track an increase or a decrease of a screen reader
+  /// goes: a tenth.
+  static const double adjustStep = 0.1;
 
   /// What [view] says at [here].
   static String label(EpubProgressHere here, EpubProgressView view) {
@@ -191,6 +207,7 @@ final class _EpubProgressLineState extends State<EpubProgressLine> {
 
   void _start(double dx, double width) {
     _chapter = widget.here.value.at.chapter;
+    widget.onScrub?.call(true);
     _scrub(dx, width);
   }
 
@@ -200,7 +217,33 @@ final class _EpubProgressLineState extends State<EpubProgressLine> {
     widget.onSeek?.call(_placeAt(along));
   }
 
-  void _release() => setState(() => _scrubbing = null);
+  /// A screen reader's increase or decrease: a step along the track from
+  /// where the reader is, to the place a drag there would go to.
+  void _adjust(int direction) {
+    final at = widget.here.value.at;
+    _chapter = at.chapter;
+    final along = (_along(at) + direction * EpubProgressLine.adjustStep).clamp(
+      0.0,
+      1.0,
+    );
+    widget.onSeek?.call(_placeAt(along));
+  }
+
+  /// How far along the track the reader is.
+  double _along(EpubProgressAt at) =>
+      view == EpubProgressView.book ? at.inBook : at.inChapter;
+
+  void _release() {
+    setState(() => _scrubbing = null);
+    widget.onScrub?.call(false);
+  }
+
+  @override
+  void dispose() {
+    // A line that goes in the middle of a drag ends it: nothing else will.
+    if (_scrubbing != null) widget.onScrub?.call(false);
+    super.dispose();
+  }
 
   /// [child] taking a drag along it as a drag along the track, its width
   /// the track's.
@@ -227,9 +270,7 @@ final class _EpubProgressLineState extends State<EpubProgressLine> {
     builder: (context, here, _) {
       final text = EpubProgressLine.label(here, view);
       final at = here.at;
-      final fill =
-          _scrubbing ??
-          (view == EpubProgressView.book ? at.inBook : at.inChapter);
+      final fill = _scrubbing ?? _along(at);
       final ticks = view == EpubProgressView.book
           ? progress.chapterTicks
           : const <double>[];
@@ -240,6 +281,12 @@ final class _EpubProgressLineState extends State<EpubProgressLine> {
           : onView == null
           ? null
           : () => onView(view.next);
+      final adjustable = widget.onSeek != null;
+      String percentAt(int direction) {
+        final along = _along(at) + direction * EpubProgressLine.adjustStep;
+        return '${EpubProgressLine._percent(along)}%';
+      }
+
       final line = Semantics(
         container: true,
         button: true,
@@ -247,6 +294,11 @@ final class _EpubProgressLineState extends State<EpubProgressLine> {
         hint: hairline
             ? AppStrings.epubShowControlsHint
             : EpubProgressLine._hint(view),
+        value: adjustable ? percentAt(0) : null,
+        increasedValue: adjustable ? percentAt(1) : null,
+        decreasedValue: adjustable ? percentAt(-1) : null,
+        onIncrease: adjustable ? () => _adjust(1) : null,
+        onDecrease: adjustable ? () => _adjust(-1) : null,
         excludeSemantics: true,
         onTap: onTap,
         child: InkWell(

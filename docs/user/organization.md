@@ -590,7 +590,9 @@ library.
   hidden — and the book follows the finger through the chapter, from its
   start to its end (never into the next one). In the book's view the drag
   goes through the whole book instead. A tap still does what it did: the
-  next view, or the controls.
+  next view, or the controls. A screen reader finds the line adjustable: it
+  says how far in a percentage, and its increase and decrease actions go a
+  tenth of the chapter (or of the book, in the book's view) forward or back.
 - **Hiding the controls**: on a phone or a tablet, a tap on the book's
   text — not on a link, a mark or a picture, and not one that clears a
   selection or stops the page moving — hides Niman's bars: the book takes

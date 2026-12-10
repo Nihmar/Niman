@@ -8,11 +8,20 @@
 // and a frame costs the same wherever the view is.
 //
 // Both are timed, near the top of 20,000 pages and near their end; Flutter's
-// is printed as the reference. Every run holds the stream's frame near the
-// end to [_ratio] times its frame near the top, which no runner's speed
-// moves, and a run with `NIMAN_PERF=1` holds it to [_budget].
+// is printed as the reference. A shared runner's pause or noisy neighbour
+// moves a window of frames by far more than the difference between the two
+// lists, so a single mean of one window at each place cannot be gated
+// (#1438). Each place is timed in [_windows] windows, taken in turn with the
+// other place's, and the best (the least disturbed) of each is the figure.
+// Every run holds the stream's best frame near the end to [_backstop] times
+// its best near the top: Flutter's list reads about 2.5 there, and the
+// stream's about 1, so only a list that sums the pages above the view gets
+// near it, and to reach it for the stream a runner would have to disturb
+// every window at the end and none at the top. A run with `NIMAN_PERF=1`
+// holds it to the tight [_ratio] and to [_budget] as well.
 // ignore_for_file: avoid_print
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,10 +31,17 @@ import 'package:niman/src/ui/comic_stream_list.dart';
 /// How many pages the comic has: as many as a comic may (`comicMaxPages`).
 const int _pages = 20000;
 
-/// How many scroll frames each place is timed over.
+/// How many scroll frames each window is timed over.
 const int _frames = 40;
 
-/// How much more a frame near the end may cost than one near the top.
+/// How many windows each place is timed in.
+const int _windows = 5;
+
+/// How much more the best frame near the end may cost than the best near the
+/// top, on every run.
+const double _backstop = 2;
+
+/// How much more it may cost where the design's bar is asked for.
 const double _ratio = 1.5;
 
 /// What a frame near the end may cost, in microseconds, on this host.
@@ -88,25 +104,33 @@ void main() {
     addTearDown(tester.view.reset);
     const deep = _pages - 20;
     Future<({double top, double deep})> time({required bool flutters}) async {
-      // Each place timed twice, the first to warm the code up.
+      // One window of each first, to warm the code up and not to count.
       await frameAt(tester, 4, flutters: flutters);
       await frameAt(tester, deep, flutters: flutters);
-      return (
-        top: await frameAt(tester, 4, flutters: flutters),
-        deep: await frameAt(tester, deep, flutters: flutters),
-      );
+      var top = double.infinity;
+      var bottom = double.infinity;
+      for (var i = 0; i < _windows; i++) {
+        top = min(top, await frameAt(tester, 4, flutters: flutters));
+        bottom = min(bottom, await frameAt(tester, deep, flutters: flutters));
+      }
+      return (top: top, deep: bottom);
     }
 
     final flutter = await time(flutters: true);
     final stream = await time(flutters: false);
     String line(String name, ({double top, double deep}) frame) =>
-        '$name: a scroll frame at page 4 ${frame.top.round()} us, '
+        '$name: best scroll frame at page 4 ${frame.top.round()} us, '
         'at page $deep ${frame.deep.round()} us '
         '(${(frame.deep / frame.top).toStringAsFixed(1)}x)';
     print(line("Flutter's list", flutter));
-    print('${line('the stream', stream)}; held to ${_ratio}x');
-    expect(stream.deep, lessThan(stream.top * _ratio));
-    if (Platform.environment['NIMAN_PERF'] == '1') {
+    final perf = Platform.environment['NIMAN_PERF'] == '1';
+    print(
+      '${line('the stream', stream)}; held to ${_backstop}x'
+      '${perf ? ', and to ${_ratio}x and $_budget us (NIMAN_PERF)' : ''}',
+    );
+    expect(stream.deep, lessThan(stream.top * _backstop));
+    if (perf) {
+      expect(stream.deep, lessThan(stream.top * _ratio));
       expect(stream.deep, lessThan(_budget));
     }
   });

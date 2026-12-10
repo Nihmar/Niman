@@ -164,8 +164,19 @@ full-screen levels), `EpubChrome`, `EpubStatusLine` (clock, battery),
   extents: see *Scrolling a long stream*.
 - **The progress line** is the scrubber: `Page 12 of 48 · 25%`, filled
   from the right when reading right to left, a tap or drag on it going to
-  that page. The **pages grid** shows small thumbnails, the current page
+  that page; as in a book, the floating row stays through a scrub that
+  drifts off it and hides on release if the pointer is outside (#1437). The
+  **pages grid** shows small thumbnails, the current page
   outlined.
+  To a screen reader the line is adjustable (#1440): it says its value as a
+  percentage with the values an increase and a decrease give, and they turn
+  `ComicProgressLine.adjustStep` pages through `onJump`, the jump a drag ends
+  in: one page, as a reader of a comic turns them, and a tenth of the comic
+  once it has over 50 pages, where a page at a time would take hundreds of
+  gestures to cross a strip. Increase goes toward the comic's end whichever
+  way it is read, from the last page in view, and decrease back from the
+  first. The line keeps `excludeSemantics`: the one node carries the label,
+  the hint, the value and the actions (`test/widget/comic_bar_test.dart`).
 - A pinch over a comic is the comic's, not the note text's
   (`shell_note_panes.dart`), as over a book.
 
@@ -269,6 +280,10 @@ smoothly. What the stream did on every frame of a scroll was Flutter's
   `test/perf/comic_stream_scroll_test.dart` times Flutter's list at 2 ms a
   frame at page 4 of 20,000 and 5 ms at page 19,980 on the development
   host, the stream's own list the same at both.
+  Every run holds the best of five windows of frames at the end to 2 times
+  the best at the top (Flutter's list reads 2.5 to 3, the stream's 1, and a
+  single window's mean was a coin a runner's pause could flip, #1438); the
+  tight 1.5 and the 2 ms budget are asked for with `NIMAN_PERF=1`.
 - **Its length was a guess.** It took the mean height of the pages it held
   at the moment times the pages left: for a stream of pages of two heights
   it said 1,199,200 px of a column 534,200 px high, and changed three times
@@ -280,6 +295,21 @@ smoothly. What the stream did on every frame of a scroll was Flutter's
 `ComicStreamSliver` keeps Flutter's layout and answers those questions from
 `ComicStreamGeometry`, which holds where every page starts: a binary search
 for the pages in reach, the column's height for the length.
+
+`ComicStreamList` gives a screen reader the page count
+(`semanticChildCount`, as `ListView.builder` does from its `itemCount`), and
+its delegate keeps the semantic index of every page, so that the scroll
+announcements say "page x of y" (`test/widget/comic_stream_list_test.dart`,
+#1440).
+
+A column with no height — a pane collapsed to no width, every page then 0
+high — has every page start at 0, and "the last page starting above the
+view's end" was the last page: the sliver laid all of them out, thousands of
+pictures (the varied-extent list did the same). The geometry says it is flat
+(`isFlat`) and finds page 0 and no other, in `lastStartingBefore` and in
+`placeAt`, whose answer for the place the reader is at was the last page too
+(`test/unit/comic_page_geometry_test.dart`,
+`test/widget/comic_stream_list_test.dart`, #1439).
 
 What could not be measured without the device and the file: the pages'
 pictures. Each page is decoded whole at the column's width (bounded by

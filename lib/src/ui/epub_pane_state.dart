@@ -342,6 +342,7 @@ final class EpubPaneState extends State<EpubPane> {
       onView: widget.onProgressView == null ? null : _onProgressView,
       onControls: _controls.tap,
       onSeek: (place) => _readKey.currentState?.showAnchor(place),
+      onScrub: (active) => _controls.scrub(active: active),
       shape: shape,
     );
   }

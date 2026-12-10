@@ -183,6 +183,99 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  group('to a screen reader', () {
+    /// The node a screen reader adjusts.
+    final adjustable = find.semantics.byAction(SemanticsAction.increase);
+
+    /// The percentage the book's view says.
+    int percent(WidgetTester tester) =>
+        int.parse(RegExp(r'^(\d+)% of').firstMatch(said(tester))!.group(1)!);
+
+    testWidgets('the line is adjustable, and says how far in a percentage '
+        '(#1440)', (tester) async {
+      final semantics = tester.ensureSemantics();
+      EpubLooks.apply(const EpubLook(progress: EpubProgressView.book));
+      await pump(tester, twoChapters());
+      expect(
+        tester.getSemantics(line()),
+        isSemantics(
+          isButton: true,
+          hasTapAction: true,
+          hasIncreaseAction: true,
+          hasDecreaseAction: true,
+          value: '0%',
+          increasedValue: '10%',
+          decreasedValue: '0%',
+        ),
+      );
+      semantics.dispose();
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('an increase goes a tenth of the book on, and a decrease '
+        'goes back', (tester) async {
+      final semantics = tester.ensureSemantics();
+      EpubLooks.apply(const EpubLook(progress: EpubProgressView.book));
+      await pump(tester, twoChapters());
+      expect(percent(tester), 0);
+
+      tester.semantics.increase(adjustable);
+      await tester.pumpAndSettle();
+      expect(percent(tester), closeTo(10, 3));
+      expect(said(tester), contains('chapter 2 of 2'));
+
+      tester.semantics.increase(adjustable);
+      await tester.pumpAndSettle();
+      expect(percent(tester), closeTo(20, 3));
+      expect(
+        tester.getSemantics(line()).value,
+        matches(RegExp(r'^(1[6-9]|2\d)%$')),
+      );
+
+      tester.semantics.decrease(adjustable);
+      await tester.pumpAndSettle();
+      expect(percent(tester), closeTo(10, 3));
+      semantics.dispose();
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    /// A chapter of 80 paragraphs, more than a screen.
+    String long(String title) =>
+        '<h1>$title</h1>${List.filled(80, '<p>A long paragraph.</p>').join()}';
+
+    testWidgets("in the chapter's view an increase goes through the chapter "
+        'and stops at its end, short of the next', (tester) async {
+      final semantics = tester.ensureSemantics();
+      final path = writeTestEpub(
+        p.join(dir.path, 'long.epub'),
+        chapters: [
+          (path: 'one.xhtml', body: long('Chapter one')),
+          (path: 'two.xhtml', body: long('Chapter two')),
+        ],
+        nav:
+            '<ol><li><a href="one.xhtml">One</a></li>'
+            '<li><a href="two.xhtml">Two</a></li></ol>',
+      ).path;
+      await pump(tester, path);
+      expect(said(tester), 'One · 0%');
+
+      tester.semantics.increase(adjustable);
+      await tester.pumpAndSettle();
+      expect(said(tester), startsWith('One · '));
+      expect(said(tester), isNot('One · 0%'));
+      for (var i = 0; i < 14; i++) {
+        tester.semantics.increase(adjustable);
+        await tester.pumpAndSettle();
+      }
+      expect(said(tester), startsWith('One · '), reason: 'not the next one');
+      tester.semantics.decrease(adjustable);
+      await tester.pumpAndSettle();
+      expect(said(tester), isNot('One · 100%'));
+      semantics.dispose();
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
+
   group('its place', () {
     Future<void> sized(WidgetTester tester, Size size) async {
       tester.view.physicalSize = size;

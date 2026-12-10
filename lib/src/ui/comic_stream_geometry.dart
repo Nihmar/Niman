@@ -47,6 +47,11 @@ final class ComicStreamGeometry {
   /// The height of the whole column.
   double get total => _starts.last;
 
+  /// Whether the column has no height — a pane with no width — so that every
+  /// page starts at 0 and none is further down than another: the first is
+  /// the one in view, the rest are nowhere (#1439).
+  bool get isFlat => total <= 0;
+
   /// Where page [page] starts, counted from the top of the column.
   double startOf(int page) => _starts[page];
 
@@ -56,7 +61,7 @@ final class ComicStreamGeometry {
   /// The page at [offset] from the top of the column, and how far down it
   /// that is: the first page above 0, the last below the end.
   ComicStreamPlace placeAt(double offset) {
-    if (pageCount == 0) return (page: 0, fraction: 0);
+    if (pageCount == 0 || isFlat) return (page: 0, fraction: 0);
     var low = 0;
     var high = pageCount - 1;
     while (low < high) {
@@ -76,7 +81,7 @@ final class ComicStreamGeometry {
   /// column: the page [offset] falls in, or the one that ends right at it.
   /// The first page at or above the top, the last below the end.
   int lastStartingBefore(double offset) {
-    if (pageCount == 0 || offset <= 0) return 0;
+    if (pageCount == 0 || isFlat || offset <= 0) return 0;
     var low = 0;
     var high = pageCount - 1;
     while (low < high) {

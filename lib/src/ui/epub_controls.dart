@@ -18,8 +18,11 @@
 ///   text, or a drag of the page, hides it again.
 ///
 /// A pointer reaches the last one without a tap: the row shows while it is
-/// over the screen's bottom band, and hides when it leaves. With no shell to
-/// hold the screen, a tap only shows and hides the row, in its place.
+/// over the screen's bottom band, and hides when it leaves — but not in the
+/// middle of a scrub of the progress track (#1437): a drag that drifts off the
+/// row goes on, and the row hides when the button is let go, if the pointer is
+/// outside it. With no shell to hold the screen, a tap only shows and hides
+/// the row, in its place.
 library;
 
 import 'package:flutter/foundation.dart';
@@ -35,6 +38,11 @@ final class EpubControls extends ChangeNotifier {
 
   ValueNotifier<BookScreen?>? _screen;
   bool _shown = true;
+  bool _scrubbing = false;
+  bool _disposed = false;
+
+  // Where the pointer went while a scrub held the row: heard, not acted on.
+  bool? _overDuringScrub;
 
   /// Follows the shell's word on the screen: [screen], or null where there
   /// is no shell to hold it.
@@ -116,9 +124,23 @@ final class EpubControls extends ChangeNotifier {
 
   /// A pointer came over the bottom band, or left the row.
   void pointer({required bool over}) {
+    if (_scrubbing) {
+      _overDuringScrub = over;
+      return;
+    }
     if (!floating || over == _shown) return;
     _shown = over;
     notifyListeners();
+  }
+
+  /// A scrub of the progress track began or ended. The row stays through it
+  /// whatever the pointer does; when it ends, the pointer's last word counts.
+  void scrub({required bool active}) {
+    if (_scrubbing == active || _disposed) return;
+    _scrubbing = active;
+    final over = _overDuringScrub;
+    _overDuringScrub = null;
+    if (!active && over != null) pointer(over: over);
   }
 
   /// Gives the screen back as the pane goes, unless it was given already.
@@ -129,6 +151,7 @@ final class EpubControls extends ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
     _screen?.removeListener(_onScreen);
     super.dispose();
   }
