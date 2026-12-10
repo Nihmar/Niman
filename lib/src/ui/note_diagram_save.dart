@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:niman/src/diagrams/diagram_file_name.dart';
+import 'package:niman/src/markdown/diagram_fences.dart';
 import 'package:niman/src/markdown/render/diagram_save_scope.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/ui/diagram_export_flow.dart';
@@ -74,7 +75,7 @@ final class NoteDiagramSave {
       title: title,
       number: title != null || line == null || buffer == null
           ? null
-          : mermaidNumberAt(buffer.lineAt, buffer.lineCount, line),
+          : mermaidNumberAt(buffer, line),
     );
   }
 }

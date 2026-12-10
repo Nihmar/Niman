@@ -53,8 +53,14 @@ All three live in `lib/src/diagrams/diagram_image.dart`
   said with the failed-export banner, never lost.
 - **The name** is the note's, then the diagram's title from its parsed
   model (a pie's, a Gantt chart's, an xy chart's, …), or else its number
-  among the note's `mermaid` fences — a fence inside a longer fence is text
-  and is not counted; one in a quote or a list item is drawn, and is.
+  among the note's diagrams (#1434): exactly the fences the read view draws
+  as one (`ReadLeaf.drawsDiagram`, which the view itself asks), found by
+  reading the scanner's blocks up to the fence as the view reads them
+  (`lib/src/markdown/diagram_fences.dart`), not by a line pattern of its
+  own. A fence inside a longer fence or an indented code block is text, an
+  empty fence is code, a fence an item's marker line opens is code too; one
+  in a quote or on the lines after an item's marker is drawn, and is
+  counted. Only the lines up to the fence are scanned.
 - **The button's place.** The row is Edit, Save, Full screen, aligned to
   the right. Edit shows on three kinds only, so it is on the side the row
   grows from: Save and Full screen never move.
@@ -68,7 +74,8 @@ All three live in `lib/src/diagrams/diagram_image.dart`
 ## Code
 
 - `lib/src/diagrams/diagram_image.dart` — formats and bytes.
-- `lib/src/diagrams/diagram_file_name.dart` — title, number, file name.
+- `lib/src/diagrams/diagram_file_name.dart` — title, file name;
+  `lib/src/markdown/diagram_fences.dart` — the number.
 - `lib/src/markdown/render/diagram_save_scope.dart`,
   `diagram_save_button.dart` — the scope and the button with its menu.
 - `lib/src/ui/note_diagram_save.dart` — the note's side: names the file

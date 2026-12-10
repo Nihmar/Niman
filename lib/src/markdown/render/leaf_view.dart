@@ -169,20 +169,15 @@ final class LeafView extends StatelessWidget {
           ?.build(context, source: leaf.code.join('\n'), theme: theme);
       if (list != null) return list;
     }
-    if (language != null &&
-        language.toLowerCase() == 'mermaid' &&
-        !leaf.continued) {
-      final content = leaf.code.join('\n');
-      if (content.trim().isNotEmpty) {
-        // A tap reads the diagram, and leaves the read view where it is:
-        // only `live`, where the source is, shows it on a tap.
-        return BlockDiagramView(
-          source: content,
-          theme: theme,
-          fullScreen: !printed,
-          fenceLine: leaf.node.line,
-        );
-      }
+    if (leaf.drawsDiagram) {
+      // A tap reads the diagram, and leaves the read view where it is:
+      // only `live`, where the source is, shows it on a tap.
+      return BlockDiagramView(
+        source: leaf.code.join('\n'),
+        theme: theme,
+        fullScreen: !printed,
+        fenceLine: leaf.node.line,
+      );
     }
     return _code(context, language);
   }
