@@ -174,9 +174,20 @@ ones, so the jumps of one drag never pile up. Only a drag: a tap stays the
 next view (the hairline's, the controls), since a tap that jumped would
 lose the reader's place too easily.
 
+To a screen reader the line is adjustable (#1440): besides its label and the
+tap, it says its value as a percentage of what the track covers (the
+chapter, the book in the book's view), with the value an increase and a
+decrease would give, and `onIncrease` / `onDecrease` move a tenth of the
+track (`EpubProgressLine.adjustStep`) forward or back from where the reader
+is, through the same `_placeAt` and `onSeek` a drag goes through. Without
+`onSeek` the line is only the button it was. Both bounds hold as for a drag:
+the end of the chapter is its last character, never the next chapter's
+opening.
+
 Tests: `test/unit/epub_progress_test.dart`,
 `test/widget/epub_progress_line_test.dart`,
-`test/widget/epub_controls_test.dart` (the hairline's drag). The mockups and what was
+`test/widget/epub_controls_test.dart` (the hairline's drag), and in the
+progress line's test the screen reader's increase and decrease. The mockups and what was
 decided with them: [docs/design/book-progress](../design/book-progress/README.md).
 
 ## Read aloud (#1276)

@@ -1,6 +1,7 @@
 // The scrolling list of a comic read as a stream (#1420): the pages it builds
 // where the stream's geometry puts them.
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/comic_stream_geometry.dart';
 import 'package:niman/src/ui/comic_stream_list.dart';
@@ -34,6 +35,13 @@ void main() {
     return seen;
   }
 
+  /// What the scrolling node says to a screen reader.
+  SemanticsData scrollData() => find.semantics
+      .byAction(SemanticsAction.scrollUp)
+      .evaluate()
+      .single
+      .getSemanticsData();
+
   group('a column with no width', () {
     testWidgets('lays out one page at most, not every page (#1439)', (
       tester,
@@ -51,6 +59,33 @@ void main() {
       scroll.jumpTo(scroll.offset + 10);
       await tester.pump();
       expect(seen.length, lessThanOrEqualTo(1));
+    });
+  });
+
+  group('to a screen reader', () {
+    testWidgets('the list says how many pages there are, and which is first '
+        'in view (#1440)', (tester) async {
+      final handle = tester.ensureSemantics();
+      await built(tester, 12, 400);
+      final data = scrollData();
+      expect(data.scrollChildCount, 12);
+      expect(data.scrollIndex, 0);
+      handle.dispose();
+    });
+
+    testWidgets('each page has its index, so "page 3 of 12" can be said', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await built(tester, 12, 400);
+      final indexes = find.byType(IndexedSemantics);
+      expect(indexes, findsWidgets);
+      expect(
+        tester.widget<IndexedSemantics>(indexes.first).index,
+        0,
+        reason: 'the first page built is the first',
+      );
+      handle.dispose();
     });
   });
 

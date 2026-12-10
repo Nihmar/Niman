@@ -287,6 +287,12 @@ smoothly. What the stream did on every frame of a scroll was Flutter's
 `ComicStreamGeometry`, which holds where every page starts: a binary search
 for the pages in reach, the column's height for the length.
 
+`ComicStreamList` gives a screen reader the page count
+(`semanticChildCount`, as `ListView.builder` does from its `itemCount`), and
+its delegate keeps the semantic index of every page, so that the scroll
+announcements say "page x of y" (`test/widget/comic_stream_list_test.dart`,
+#1440).
+
 A column with no height — a pane collapsed to no width, every page then 0
 high — has every page start at 0, and "the last page starting above the
 view's end" was the last page: the sliver laid all of them out, thousands of
