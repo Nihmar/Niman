@@ -103,7 +103,7 @@ void main() {
       final done = Completer<FolderImported?>();
       final settling = flow.settle(
         context,
-        done: done.future,
+        done: flow.indexed(done.future, root: root ?? library),
         name: 'Site',
         root: root ?? library,
         messenger: ScaffoldMessenger.of(context),
@@ -268,6 +268,37 @@ void main() {
         '[a](a.md)\n',
       );
       // The progress dialog closed itself.
+      expect(find.byKey(const Key('import-folder-progress')), findsNothing);
+    });
+
+    testWidgets('the progress dialog stays up until the index has the folder', (
+      tester,
+    ) async {
+      put('a.md', '# A\n');
+      final flow = await pumpFlow(tester);
+      final gate = session.wroteGate = Completer<void>();
+      unawaited(flow.run(context, site));
+      await letRun(
+        tester,
+        () => find.byKey(const Key('import-folder')).evaluate().isNotEmpty,
+      );
+      await tester.tap(find.byKey(const Key('import-folder-yes')));
+      await letRun(tester, () => session.writtenFolders.isNotEmpty);
+      expect(session.writtenFolders, contains(p.join(library, 'Site')));
+      expect(
+        find.byKey(const Key('import-folder-progress')),
+        findsOne,
+        reason: 'the import is over but the index is still reading it',
+      );
+      expect(find.byType(SnackBar), findsNothing);
+      expect(revealed, isEmpty);
+
+      gate.complete();
+      final notice = find.text(AppStrings.importFolderDone('Site'));
+      await letRun(tester, () => notice.evaluate().isNotEmpty);
+      await tester.pump();
+      expect(notice, findsOne);
+      expect(revealed, ['Site']);
       expect(find.byKey(const Key('import-folder-progress')), findsNothing);
     });
 

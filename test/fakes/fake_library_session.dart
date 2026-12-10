@@ -396,11 +396,16 @@ final class FakeLibrarySession
     if (_root == null) return;
     writtenFiles.addAll(files);
     writtenFolders.addAll(folders);
+    await wroteGate?.future;
   }
 
   /// The files and the folders the app told the index it wrote, absolute.
   final List<String> writtenFiles = [];
   final List<String> writtenFolders = [];
+
+  /// While set, [wrote] answers only once it completes: the index catching
+  /// up on what was written.
+  Completer<void>? wroteGate;
 
   /// Whether the shell last said the app is on screen.
   bool visible = true;

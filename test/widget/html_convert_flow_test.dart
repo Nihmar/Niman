@@ -58,20 +58,20 @@ void main() {
       ),
     );
     final done = Completer<HtmlConverted>();
-    final settling =
-        HtmlConvertFlow(
-          session: session,
-          reveal: revealed.add,
-          open: opened.add,
-          exports: fakeExportSeams(),
-        ).settle(
-          context,
-          done: done.future,
-          source: '/cache/1-Dune.html',
-          name: 'Dune.html',
-          root: '/library',
-          messenger: ScaffoldMessenger.maybeOf(context),
-        );
+    final flow = HtmlConvertFlow(
+      session: session,
+      reveal: revealed.add,
+      open: opened.add,
+      exports: fakeExportSeams(),
+    );
+    final settling = flow.settle(
+      context,
+      done: flow.indexed(done.future, root: '/library'),
+      source: '/cache/1-Dune.html',
+      name: 'Dune.html',
+      root: '/library',
+      messenger: ScaffoldMessenger.maybeOf(context),
+    );
     await meanwhile?.call();
     if (error != null) {
       done.completeError(error);
@@ -124,6 +124,32 @@ void main() {
     );
     expect(revealed, ['']);
     expect(opened, ['Dune.md']);
+  });
+
+  testWidgets('the result is answered only once the index has it', (
+    tester,
+  ) async {
+    await openLibrary();
+    final gate = session.wroteGate = Completer<void>();
+    final flow = HtmlConvertFlow(
+      session: session,
+      reveal: revealed.add,
+      open: opened.add,
+      exports: fakeExportSeams(),
+    );
+    var answered = false;
+    unawaited(
+      flow
+          .indexed(Future.value(_note), root: '/library')
+          .then((_) => answered = true),
+    );
+    await tester.pump();
+    expect(session.writtenFiles, isNotEmpty, reason: 'the index was told');
+    expect(answered, isFalse, reason: 'its dialog stays up meanwhile');
+
+    gate.complete();
+    await tester.pump();
+    expect(answered, isTrue);
   });
 
   testWidgets('a library closed meanwhile is not shown, nor does it throw', (

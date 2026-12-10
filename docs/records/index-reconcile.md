@@ -132,3 +132,12 @@ tree diff; an unchanged rescan pays the walk and no reads.
   dialog's pick included. Not a full walk, which kept the user waiting and
   threw when the library had closed meanwhile (#382). The Notion import
   still walks the library whole after it writes.
+- **A caller waits for its own batch, not for the queue.**
+  `WatchBatchQueue.add` completes when the batch it ended up in — its own,
+  or the pending one it merged into — has been processed; batches that
+  arrive later are another batch's and do not delay it, and `close`
+  completes everyone waiting. The conversions and the folder import hand
+  their progress dialog the future of `indexLibraryWritten` too
+  (`indexedAfter`), so the dialog stays up while the index reads what was
+  written and the result is shown once it is in the tree: the user is
+  never left with neither a dialog nor a message (#1429).
