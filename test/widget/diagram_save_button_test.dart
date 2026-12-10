@@ -44,9 +44,7 @@ Future<List<_Saved>> _pump(
   final saved = <_Saved>[];
   final buffer = SourceBuffer.fromText(_note);
   final surface = MarkdownSurfaceController(buffer);
-  late BuildContext noteContext;
-  Future<void> saver(
-    BuildContext context, {
+  Future<void> saver({
     required String notePath,
     required String stem,
     required DiagramSaveRequest request,
@@ -57,7 +55,6 @@ Future<List<_Saved>> _pump(
   final save = NoteDiagramSave(
     saver: () => saving ? saver : null,
     notePath: () => '/library/Plans/Week.md',
-    context: () => noteContext,
     readBuffer: () => buffer,
     editorBuffer: () => surface.buffer,
   );
@@ -66,7 +63,6 @@ Future<List<_Saved>> _pump(
       home: Scaffold(
         body: Builder(
           builder: (context) {
-            noteContext = context;
             return DiagramSaveScope(
               onSave: !save.offered
                   ? null

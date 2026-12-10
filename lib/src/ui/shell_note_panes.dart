@@ -343,6 +343,7 @@ final class ShellNotePanes {
   /// A note's diagrams saved as images.
   late final DiagramExportFlow _diagrams = DiagramExportFlow(
     root: () => controller.root,
+    context: context,
     seams: exports,
     reveal: selection.revealFolder,
     pickFolder: (context, current) => pickLibraryFolder(

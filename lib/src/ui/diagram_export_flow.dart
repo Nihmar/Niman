@@ -5,8 +5,6 @@
 /// library.
 library;
 
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:niman/src/diagrams/diagram_image.dart';
 import 'package:niman/src/markdown/render/diagram_save_scope.dart';
@@ -18,9 +16,9 @@ import 'package:path/path.dart' as p;
 
 /// Saves the diagram [request] asks for, of the note at the absolute
 /// [notePath], as a file named [stem] — the extension the format's; what a
-/// note view is lent to save its diagrams with.
-typedef DiagramSaver = Future<void> Function(
-  BuildContext context, {
+/// note view is lent to save its diagrams with. It does not depend on the
+/// note's tab staying open, and does not throw: a failure is said.
+typedef DiagramSaver = Future<void> Function({
   required String notePath,
   required String stem,
   required DiagramSaveRequest request,
@@ -29,12 +27,14 @@ typedef DiagramSaver = Future<void> Function(
 /// The saving of diagrams as images, for one library.
 final class DiagramExportFlow {
   /// Saves into the library whose absolute root [root] answers, through
-  /// [seams]; [reveal] shows a folder in the tree, [pickFolder] asks for
-  /// one of the library's, [startFolder] says where the system's save
-  /// dialog opens for a library at a root, and [wrote] tells the library's
-  /// index of the file made there.
+  /// [seams]; [context] is the shell's, which asks and says what happened
+  /// whatever becomes of the note's tab, [reveal] shows a folder in the
+  /// tree, [pickFolder] asks for one of the library's, [startFolder] says
+  /// where the system's save dialog opens for a library at a root, and
+  /// [wrote] tells the library's index of the file made there.
   const new({
     required this.root,
+    required this.context,
     required this.seams,
     required this.reveal,
     required this.pickFolder,
@@ -44,6 +44,11 @@ final class DiagramExportFlow {
 
   /// The open library's absolute root, or null when there is none.
   final String? Function() root;
+
+  /// The shell's context, which outlives a note's tab: the question is put
+  /// on it and the outcome said on it, so closing the tab the diagram was
+  /// saved from while the picture is drawn does not drop the save.
+  final BuildContext Function() context;
 
   /// The dialogs the file goes through.
   final ExportSeams seams;
@@ -67,25 +72,26 @@ final class DiagramExportFlow {
   final Future<void> Function(String path) wrote;
 
   /// Asks where the diagram goes, makes its file and writes it there; a
-  /// dismissed question writes nothing.
-  Future<void> save(
-    BuildContext context, {
+  /// dismissed question writes nothing, and a failure after it — the
+  /// picture, the folder the dialog opens at, the write — is said, as a
+  /// failed export is.
+  Future<void> save({
     required String notePath,
     required String stem,
     required DiagramSaveRequest request,
   }) async {
     final root = this.root();
-    if (root == null) return;
+    if (root == null || !context().mounted) return;
     final format = request.format;
     final name = '$stem.${format.extension}';
     final destination = await showExportDestinationDialog(
-      context,
+      context(),
       what: AppStrings.exportDestinationWhat(format.label, name),
       // The note's own folder: the picture beside the note it is from.
       folder: _folderOf(notePath, root),
-      pickFolder: (current) => pickFolder(context, current),
+      pickFolder: (current) => pickFolder(context(), current),
     );
-    if (destination == null || !context.mounted) return;
+    if (destination == null) return;
     final delivery = ExportDelivery(
       saveExportFile: seams.saveExportFile,
       pickExportFolder: seams.pickExportFolder,
@@ -94,40 +100,28 @@ final class DiagramExportFlow {
       openRoot: this.root,
       wrote: wrote,
     );
-    final bytes = await _bytes(context, request, delivery);
-    if (bytes == null || !context.mounted) return;
-    final start = await startFolder(root);
-    if (!context.mounted) return;
-    await delivery.deliverNote(
-      context,
-      (
-        payload: (name: name, bytes: bytes, mimeType: format.mimeType),
-        selectable: true,
-        engineFailure: null,
-      ),
-      destination,
-      root: root,
-      initialDirectory: start,
-    );
-  }
-
-  /// The file's bytes, or null when they could not be made — which is
-  /// said, as a failed export is.
-  Future<Uint8List?> _bytes(
-    BuildContext context,
-    DiagramSaveRequest request,
-    ExportDelivery delivery,
-  ) async {
     try {
-      return await diagramImageBytes(
+      final bytes = await diagramImageBytes(
         request.drawing,
         request.style,
         format: request.format,
         background: request.background,
       );
+      final start = await startFolder(root);
+      if (!context().mounted) return;
+      await delivery.deliverNote(
+        context(),
+        (
+          payload: (name: name, bytes: bytes, mimeType: format.mimeType),
+          selectable: true,
+          engineFailure: null,
+        ),
+        destination,
+        root: root,
+        initialDirectory: start,
+      );
     } on Object catch (error) {
-      if (context.mounted) delivery.showFailed(context, error);
-      return null;
+      if (context().mounted) delivery.showFailed(context(), error);
     }
   }
 

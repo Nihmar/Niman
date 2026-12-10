@@ -46,6 +46,11 @@ All three live in `lib/src/diagrams/diagram_image.dart`
   by `ExportDelivery.deliverNote`, so the banner, the unique name in the
   library (`name_1.png`) and the hidden-name-then-rename write are the
   export's.
+- **The save outlives the tab.** The flow asks and says what happened on
+  the shell's context, not the note tab's: closing the tab while the
+  picture is drawn does not drop the save. Every failure once the place is
+  chosen — the picture, the folder the dialog opens at, the write — is
+  said with the failed-export banner, never lost.
 - **The name** is the note's, then the diagram's title from its parsed
   model (a pie's, a Gantt chart's, an xy chart's, …), or else its number
   among the note's `mermaid` fences — a fence inside a longer fence is text
