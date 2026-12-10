@@ -1,6 +1,8 @@
 // A comic's row (#1420): one line, a thumb high, on a narrow pane — the
-// pages, the progress, full screen, more — and the comic's name, the look
-// and the link besides on a wide one, the rest in the sheet from "more".
+// pages, the progress, full screen, more — and on a wide one a book's three
+// zones: the comic's name over the page, the track across the room left, the
+// pages, the look, the link and full screen in groups at the end. The rest is
+// in the sheet from "more".
 // Its progress line says the page, and the track is the comic's scrubber.
 import 'dart:io';
 
@@ -11,9 +13,11 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/ui/comic_bar.dart';
 import 'package:niman/src/ui/comic_progress_line.dart';
+import 'package:niman/src/ui/epub_bar.dart';
 import 'package:niman/src/ui/epub_progress_line.dart' show EpubProgressShape;
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
+import 'package:niman/src/ui/row_group_divider.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -66,12 +70,13 @@ void main() {
               onAnnotate: onAnnotate,
               here: full ? here ?? () => null : null,
               onFullScreen: onFullScreen,
-              progress: ({required shape}) => ComicProgressLine(
+              progress: ({required shape, heading}) => ComicProgressLine(
                 pageCount: pageCount,
                 here: here0,
                 rightToLeft: rightToLeft,
                 onJump: onJump,
                 shape: shape,
+                heading: heading,
               ),
             ),
           ),
@@ -171,8 +176,22 @@ void main() {
     testWidgets('names the comic, shows the progress beside it and carries '
         'the pages, the look, the link and full screen', (tester) async {
       await pumpBar(tester, width: 900);
-      expect(find.text(p.basename(path)), findsOneWidget);
+      final name = find.byKey(const Key('comic-progress-heading'));
+      expect(tester.widget<Text>(name).data, p.basenameWithoutExtension(path));
       expect(find.byKey(progressKey), findsOneWidget);
+      final label = find.text(AppStrings.comicPageOf(12, 48, 25));
+      expect(
+        tester.getRect(name).bottom,
+        lessThanOrEqualTo(tester.getRect(label).top),
+        reason: 'the name over the page',
+      );
+      final track = tester.getRect(find.byKey(const Key('comic-scrubber')));
+      expect(
+        track.right,
+        closeTo(tester.getRect(find.byKey(pagesKey)).left - EpubBar.wideGap, 9),
+        reason: 'the track runs up to the buttons',
+      );
+      expect(find.byType(RowGroupDivider), findsNWidgets(2));
       expect(find.byKey(pagesKey), findsOneWidget);
       expect(find.byKey(lookKey), findsOneWidget);
       expect(find.byKey(const Key('place-link-button')), findsOneWidget);

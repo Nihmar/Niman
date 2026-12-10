@@ -3,9 +3,10 @@
 /// full screen and, in a sheet, the rest.
 ///
 /// A phone's row is one line, a thumb high, with the progress between the
-/// pages and full screen; a wider pane's names the comic and carries more
-/// buttons. What the row has no room for is in the comic sheet
-/// (`comic_more_sheet.dart`) from its "more" button.
+/// pages and full screen. A wider pane's is a book's (`epub_bar.dart`): the
+/// comic's name over the page, the track across the room left, and the
+/// buttons at the end in groups. What the row has no room for is in the
+/// comic sheet (`comic_more_sheet.dart`) from its "more" button.
 library;
 
 import 'dart:async';
@@ -15,9 +16,12 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
 import 'package:niman/src/ui/comic_more_sheet.dart';
-import 'package:niman/src/ui/epub_progress_line.dart' show EpubProgressShape;
+import 'package:niman/src/ui/epub_bar.dart';
+import 'package:niman/src/ui/epub_progress_line.dart'
+    show EpubProgressBuilder, EpubProgressShape;
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
+import 'package:niman/src/ui/row_group_divider.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -44,7 +48,7 @@ final class ComicBar extends StatelessWidget {
 
   /// Below this width the row is a phone's: the comic's name is left to the
   /// app bar, and the progress takes the room between the buttons. From it
-  /// the row names the comic and the progress sits beside the name.
+  /// the row names the comic over the progress, its track across the row.
   static const double inlineProgressWidth = 600;
 
   /// The comic's absolute path.
@@ -82,7 +86,7 @@ final class ComicBar extends StatelessWidget {
 
   /// The comic's progress line in the shape the row has room for; null while
   /// the comic is opened.
-  final Widget Function({required EpubProgressShape shape})? progress;
+  final EpubProgressBuilder? progress;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -113,61 +117,75 @@ final class ComicBar extends StatelessWidget {
     ),
   );
 
-  /// The wider pane's row: the name, the progress, then the actions by how
-  /// often they are used.
+  /// The wider pane's row: the name over the progress, its track across the
+  /// room left, then the actions by how often they are used, in groups.
   Widget _wide(BuildContext context) {
+    final name = p.basenameWithoutExtension(path);
     final theme = Theme.of(context);
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                p.basename(path),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.labelSmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: SizedBox(
+          height: EpubBar.wideHeight,
+          child: Row(
+            children: [
+              Expanded(
+                child:
+                    progress?.call(
+                      shape: EpubProgressShape.inline,
+                      heading: name,
+                    ) ??
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          name,
+                          key: const Key('comic-bar-heading'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: theme.colorScheme.onSurface,
+                          ),
+                        ),
+                      ),
+                    ),
+              ),
+              const SizedBox(width: EpubBar.wideGap),
+              _pages(density: VisualDensity.compact),
+              Builder(
+                builder: (context) => IconButton(
+                  key: const Key('comic-look-button'),
+                  tooltip: AppStrings.comicLookTitle,
+                  icon: const Icon(Icons.tune),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: switch (onEditLook) {
+                    final edit? => () => edit(menuAnchorOf(context)),
+                    null => null,
+                  },
                 ),
               ),
-            ),
-            if (progress?.call(shape: EpubProgressShape.inline)
-                case final progress?)
-              // Before the name in its claim on the room, and shrunk to it
-              // rather than pushing the actions off the row.
-              Flexible(flex: 2, child: progress),
-            _pages(density: VisualDensity.compact),
-            Builder(
-              builder: (context) => IconButton(
-                key: const Key('comic-look-button'),
-                tooltip: AppStrings.comicLookTitle,
-                icon: const Icon(Icons.tune),
-                visualDensity: VisualDensity.compact,
-                onPressed: switch (onEditLook) {
-                  final edit? => () => edit(menuAnchorOf(context)),
-                  null => null,
-                },
+              const RowGroupDivider(),
+              Builder(
+                builder: (context) => IconButton(
+                  key: const Key('comic-annotate-button'),
+                  tooltip: AppStrings.annotateAction,
+                  icon: const Icon(Icons.edit_note),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: switch (onAnnotate) {
+                    final annotate? => () => annotate(menuAnchorOf(context)),
+                    null => null,
+                  },
+                ),
               ),
-            ),
-            Builder(
-              builder: (context) => IconButton(
-                key: const Key('comic-annotate-button'),
-                tooltip: AppStrings.annotateAction,
-                icon: const Icon(Icons.edit_note),
-                visualDensity: VisualDensity.compact,
-                onPressed: switch (onAnnotate) {
-                  final annotate? => () => annotate(menuAnchorOf(context)),
-                  null => null,
-                },
-              ),
-            ),
-            PlaceLinkButton(here: here, linkType: linkType),
-            _fullScreen(density: VisualDensity.compact),
-            if (supportsOpenInDefaultApp)
-              _more(narrow: false, density: VisualDensity.compact),
-          ],
+              PlaceLinkButton(here: here, linkType: linkType),
+              const RowGroupDivider(),
+              _fullScreen(density: VisualDensity.compact),
+              if (supportsOpenInDefaultApp)
+                _more(narrow: false, density: VisualDensity.compact),
+            ],
+          ),
         ),
       ),
     );

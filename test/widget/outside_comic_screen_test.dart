@@ -186,8 +186,10 @@ void main() {
     await pumpHome(tester);
     await open(tester, comic('story.cbz'));
     expect(find.byType(ComicPane), findsOneWidget);
-    expect(find.byKey(const Key('outside-book-title')), findsOneWidget);
-    expect(find.text('story'), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('outside-book-title'))).data,
+      'story',
+    );
     expect(find.byKey(const Key('comic-look-button')), findsOneWidget);
     expect(find.byKey(const Key('outside-book-add')), findsNothing);
     await back(tester);

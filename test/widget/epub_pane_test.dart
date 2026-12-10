@@ -154,14 +154,15 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('a book is read like a note, its name on the row below', (
+  testWidgets('a book is read like a note, its title on the row below', (
     tester,
   ) async {
     await pump(tester, twoChapters());
     expect(find.byType(MarkdownReadView), findsOneWidget);
     expect(find.text('Chapter one'), findsOneWidget);
     expect(find.text('It begins.'), findsOneWidget);
-    expect(find.text('novel.epub'), findsOneWidget);
+    expect(find.text('A Test Book'), findsOneWidget);
+    expect(find.text('novel.epub'), findsNothing, reason: 'not its file');
     await tester.pumpWidget(const SizedBox());
   });
 

@@ -331,11 +331,11 @@ final class EpubPaneState extends State<EpubPane> {
   }
 
   /// The book's progress line, once the book is read and has text.
-  Widget Function({required EpubProgressShape shape})? get _progressLine {
+  EpubProgressBuilder? get _progressLine {
     final progress = _progress;
     final here = _here;
     if (progress == null || here == null || progress.isEmpty) return null;
-    return ({required shape}) => EpubProgressLine(
+    return ({required shape, heading}) => EpubProgressLine(
       progress: progress,
       here: here,
       view: EpubLooks.look.progress,
@@ -344,6 +344,7 @@ final class EpubPaneState extends State<EpubPane> {
       onSeek: (place) => _readKey.currentState?.showAnchor(place),
       onScrub: (active) => _controls.scrub(active: active),
       shape: shape,
+      heading: heading,
     );
   }
 
@@ -539,6 +540,7 @@ final class EpubPaneState extends State<EpubPane> {
           path: widget.path,
           launcher: widget.launcher,
           linkType: widget.linkType,
+          title: document?.title,
           onEditLook: widget.onEditLook,
           onContents: document == null || document.contents.isEmpty
               ? null

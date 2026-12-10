@@ -564,9 +564,11 @@ library.
   the book — *Read aloud* (Android), *Annotate* and the look (**Aa**),
   then *Copy the link to this place*, *Convert to Markdown…* and *Open in
   default app*. The book's name is in the bar above. On a tablet and a
-  desktop the row names the book, shows how far you have read beside the
-  name, and has buttons for Outline, Aa, read aloud, annotate, the link
-  and full screen; **⋯** keeps converting and the default app. An entry
+  desktop the row has three parts: the book's title (as the book gives it,
+  else its file's name) over how far you have read; the progress track,
+  across all the room the buttons leave; and the buttons, at the right end
+  in three groups — Outline, Aa and read aloud; annotate and the link;
+  full screen and **⋯**, which keeps converting and the default app. An entry
   that cannot run yet (the book still opening, a book outside a library)
   is greyed, not left out, so nothing moves under a thumb.
 - **How far you have read**: a line in the book's row says it, in one of
@@ -578,8 +580,9 @@ library.
   Book ≈ 5 h 40 min`). On a phone it fills the row between Outline and
   full screen, the words over a thin track, and a long chapter title is
   shortened before the percentage is; on a tablet and a desktop it sits
-  in the row beside the book's name,
-  and a pointer resting on it shows the three at once. It follows the
+  under the book's title with its track across the row (a narrow window
+  shortens the title first), and a pointer resting on it shows the three
+  at once. It follows the
   reading as the book scrolls, and moves at once on a jump — the
   contents, a link. It is measured in characters, from the top of the
   view, so a long paragraph weighs what it holds; the time is the words
@@ -686,9 +689,9 @@ read safely is refused with a message.
   pairing starting again after it.
 - **The comic's row**, under it: on a phone the **pages** grid, how far you
   have read, **full screen** and **⋯** (*Annotate*, the look, the link,
-  *Open in default app*); on a tablet and a desktop the comic's name, how far you
-  have read, and buttons for the pages, the look, annotating, the link and
-  full screen. **How far** reads `Page 12 of 48 · 25%` (`Pages 12–13 of
+  *Open in default app*); on a tablet and a desktop the comic's name over
+  how far you have read, the track across the row, and at its end buttons
+  for the pages, the look, annotating, the link and full screen. **How far** reads `Page 12 of 48 · 25%` (`Pages 12–13 of
   180 · 7%` for a pair), and its track is the comic's scrubber: tap or
   drag along it to go to a page. Right to left it fills from the right.
 - **The pages grid** shows every page small, the one being read outlined;
