@@ -24,6 +24,7 @@ const FolderImported _made = (
   pages: 3,
   pictures: 2,
   skipped: 0,
+  inAttachments: true,
 );
 
 void main() {
@@ -103,7 +104,11 @@ void main() {
       final done = Completer<FolderImported?>();
       final settling = flow.settle(
         context,
-        done: flow.indexed(done.future, root: root ?? library),
+        done: flow.indexed(
+          done.future,
+          root: root ?? library,
+          attachments: 'assets',
+        ),
         name: 'Site',
         root: root ?? library,
         messenger: ScaffoldMessenger.of(context),
@@ -132,9 +137,19 @@ void main() {
     testWidgets('says what it left out', (tester) async {
       await ends(
         tester,
-        result: (folder: 'Site 2', notes: 4, pages: 2, pictures: 0, skipped: 3),
+        result: (
+          folder: 'Site 2',
+          notes: 4,
+          pages: 2,
+          pictures: 0,
+          skipped: 3,
+          inAttachments: false,
+        ),
       );
       expect(revealed, ['Site 2']);
+      expect(session.writtenFolders, [
+        p.join(library, 'Site 2'),
+      ], reason: 'no picture went to the attachments folder (#1430)');
       expect(find.text(AppStrings.importFolderSkipped('Site 2', 3)), findsOne);
     });
 

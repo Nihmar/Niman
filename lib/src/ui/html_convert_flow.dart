@@ -152,7 +152,11 @@ final class HtmlConvertFlow {
         await conversion.cancel();
         return;
       }
-      final finished = indexed(conversion.done, root: root);
+      final finished = indexed(
+        conversion.done,
+        root: root,
+        attachments: attachments,
+      );
       ConvertProgressDialog.show(
         context,
         progress: conversion.progress,
@@ -175,7 +179,8 @@ final class HtmlConvertFlow {
   }
 
   /// [done] once what the conversion made, in the library at [root], is told
-  /// to the index ([indexLibraryWritten]), as a converted book's is, rather
+  /// to the index ([indexLibraryWritten]), as a converted book's is — with
+  /// the library's [attachments] folder when pictures went there — rather
   /// than left to the watcher. The progress dialog follows this future
   /// rather than the conversion's, so it stays up while the index catches
   /// up, and the result is shown only once it is in the tree (#1429).
@@ -183,6 +188,7 @@ final class HtmlConvertFlow {
   Future<HtmlConverted> indexed(
     Future<HtmlConverted> done, {
     required String root,
+    required String attachments,
   }) => indexedAfter(
     done,
     (converted) => indexLibraryWritten(
@@ -190,6 +196,7 @@ final class HtmlConvertFlow {
       root: root,
       made: converted.made,
       note: converted.open == converted.made,
+      attachments: converted.inAttachments ? attachments : null,
     ),
   );
 

@@ -119,6 +119,11 @@ void main() {
         expect(converted.made, 'Dune');
         expect(converted.open, 'Dune/index.md');
         expect(converted.notes, 2);
+        expect(
+          converted.inAttachments,
+          isFalse,
+          reason: "the pictures are in the book's own folder (#1430)",
+        );
         final files = tree('Dune');
         expect(files.where((f) => f.endsWith('.md')), [
           '01 Arrakis.md',
@@ -177,6 +182,7 @@ void main() {
     test('one note is the whole book, its pictures in the library', () async {
       final converted = await convert(source, oneNote: true, parent: 'Books');
       expect(converted.made, 'Books/Dune.md');
+      expect(converted.inAttachments, isTrue);
       final note = read('Books/Dune.md');
       expect(note, contains('# Arrakis'));
       expect(note, contains('# Muad'));
@@ -185,6 +191,10 @@ void main() {
       expect(note, isNot(contains('](assets/')));
       expect(note, contains('](<#The%20Storm>)'));
       expect(Directory(p.join(library, 'assets')).listSync(), hasLength(1));
+      // The same book again: its pictures are there already, so the
+      // library's folder gained nothing.
+      final again = await convert(source, oneNote: true, parent: 'Books');
+      expect(again.inAttachments, isFalse);
     });
 
     test("one note's pictures resolve from the folder it is in", () async {

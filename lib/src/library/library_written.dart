@@ -28,8 +28,10 @@ Future<R> indexedAfter<R>(
 
 /// Tells [session]'s index what a conversion or an import made in the
 /// library at [root]: [made], library-relative, is a folder, read whole,
-/// or — when [note] — one note; with the attachments folder the pictures
-/// went into, which is read again too.
+/// or — when [note] — one note; with the library's [attachments] folder
+/// (library-relative) when pictures went into it, which is read again too:
+/// a null [attachments] leaves it alone, as a book kept in a folder of its
+/// own has put nothing there (#1430).
 ///
 /// Nothing is told when another library is open now: the one written into
 /// reconciles with its disk when it opens again.
@@ -38,12 +40,12 @@ Future<void> indexLibraryWritten(
   required String root,
   required String made,
   required bool note,
+  String? attachments,
 }) async {
   if (session.root != root) return;
   String inLibrary(String relative) =>
       p.joinAll([root, ...relative.split('/')]);
   try {
-    final attachments = await session.ops?.attachmentsFolder;
     await session.wrote(
       files: [if (note) inLibrary(made)],
       folders: [

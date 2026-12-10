@@ -106,20 +106,25 @@ final class EpubConvertFlow {
         },
       );
       if (choice == null || !context.mounted) return;
+      final attachments = await ops.attachmentsFolder;
       final conversion = await EpubConversion.start(
         source: source,
         name: name,
         libraryRoot: root,
         parent: choice.parent,
         oneNote: choice.oneNote,
-        attachments: await ops.attachmentsFolder,
+        attachments: attachments,
         words: epubConvertWords(),
       );
       if (!context.mounted) {
         await conversion.cancel();
         return;
       }
-      final finished = indexed(conversion.done, root: root);
+      final finished = indexed(
+        conversion.done,
+        root: root,
+        attachments: attachments,
+      );
       ConvertProgressDialog.show(
         context,
         progress: conversion.progress,
@@ -150,11 +155,11 @@ final class EpubConvertFlow {
 
   /// [done] once what the conversion made, in the library at [root], is told
   /// to the index ([indexLibraryWritten]) — the new folder, or the note and
-  /// its pictures — rather than left to the watcher, which sees a folder
-  /// moved in whole as the folder alone, and on Android's shared storage may
-  /// see nothing; nor is the library walked whole, which kept the user
-  /// waiting with no dialog on screen and threw when the library had been
-  /// closed meanwhile (#382).
+  /// the library's [attachments] folder when its pictures went there —
+  /// rather than left to the watcher, which sees a folder moved in whole as
+  /// the folder alone, and on Android's shared storage may see nothing; nor
+  /// is the library walked whole, which kept the user waiting with no dialog
+  /// on screen and threw when the library had been closed meanwhile (#382).
   ///
   /// The progress dialog follows this future rather than the conversion's,
   /// so it stays up while the index catches up, and the result is shown
@@ -164,6 +169,7 @@ final class EpubConvertFlow {
   Future<EpubConverted> indexed(
     Future<EpubConverted> done, {
     required String root,
+    required String attachments,
   }) => indexedAfter(
     done,
     (converted) => indexLibraryWritten(
@@ -171,6 +177,7 @@ final class EpubConvertFlow {
       root: root,
       made: converted.made,
       note: converted.open == converted.made,
+      attachments: converted.inAttachments ? attachments : null,
     ),
   );
 

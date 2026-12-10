@@ -43,12 +43,14 @@ typedef FolderImportRequest = ({
 
 /// What an import wrote: the new folder (library-relative), how many notes
 /// it holds — the Markdown copied and the pages converted — how many of those
-/// were pages, how many pictures were kept, and how many files were left out
-/// because they could not be read or converted.
+/// were pages, how many pictures were kept, how many files were left out
+/// because they could not be read or converted, and whether a picture went
+/// into the library's own attachments folder (`inAttachments`).
 typedef FolderImported = ({
   String folder,
   int notes,
   int pages,
   int pictures,
   int skipped,
+  bool inAttachments,
 });

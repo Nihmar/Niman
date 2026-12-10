@@ -130,10 +130,17 @@ final class HtmlConversion {
           final String open,
           final int notes,
           final int pictures,
+          final bool inAttachments,
         ):
           _settle(
             gauge,
-            value: (made: made, open: open, notes: notes, pictures: pictures),
+            value: (
+              made: made,
+              open: open,
+              notes: notes,
+              pictures: pictures,
+              inAttachments: inAttachments,
+            ),
           );
         case ('refused', final String reason, final String detail):
           _settle(

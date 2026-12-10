@@ -130,7 +130,7 @@ final class FolderImportFlow {
       await import.cancel();
       return;
     }
-    final finished = indexed(import.done, root: root);
+    final finished = indexed(import.done, root: root, attachments: attachments);
     ConvertProgressDialog.show(
       context,
       progress: import.progress,
@@ -151,7 +151,8 @@ final class FolderImportFlow {
   }
 
   /// [done] once the folder the import made, in the library at [root], is
-  /// told to the index rather than left to the watcher, which sees the
+  /// told to the index — with the library's [attachments] folder when
+  /// pictures went there — rather than left to the watcher, which sees the
   /// folder moved in whole as the folder alone; not a walk of the whole
   /// library, which only blocked the frame the reveal is drawn in (#382).
   /// The progress dialog follows this future rather than the import's, so it
@@ -161,6 +162,7 @@ final class FolderImportFlow {
   Future<FolderImported?> indexed(
     Future<FolderImported?> done, {
     required String root,
+    required String attachments,
   }) => indexedAfter(done, (imported) async {
     if (imported == null) return;
     await indexLibraryWritten(
@@ -168,6 +170,7 @@ final class FolderImportFlow {
       root: root,
       made: imported.folder,
       note: false,
+      attachments: imported.inAttachments ? attachments : null,
     );
   });
 

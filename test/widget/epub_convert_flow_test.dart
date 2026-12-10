@@ -17,6 +17,7 @@ const EpubConverted _folder = (
   open: 'Books/Dune/index.md',
   notes: 12,
   pictures: 2,
+  inAttachments: false,
 );
 
 void main() {
@@ -62,7 +63,7 @@ void main() {
     );
     final settling = flow.settle(
       context,
-      done: flow.indexed(done.future, root: '/library'),
+      done: flow.indexed(done.future, root: '/library', attachments: 'assets'),
       source: '/cache/1-Dune.epub',
       name: 'Dune.epub',
       root: '/library',
@@ -88,10 +89,11 @@ void main() {
     expect(session.rescans, 0, reason: 'no walk of the whole library');
     expect(
       session.writtenFolders,
-      [p.join('/library', 'Books', 'Dune'), p.join('/library', 'assets')],
+      [p.join('/library', 'Books', 'Dune')],
       reason:
           'the folder moved in is told to the index, not left to the '
-          'watcher',
+          'watcher; its pictures are in its own folder, so the '
+          "library's attachments folder is not listed again (#1430)",
     );
     expect(find.textContaining('Books/Dune'), findsOneWidget);
   });
@@ -104,7 +106,8 @@ void main() {
         made: 'Books/Dune.md',
         open: 'Books/Dune.md',
         notes: 1,
-        pictures: 0,
+        pictures: 2,
+        inAttachments: true,
       ),
     );
     expect(revealed, ['Books']);
@@ -113,6 +116,24 @@ void main() {
     expect(session.writtenFolders, [
       p.join('/library', 'assets'),
     ], reason: 'where its pictures went');
+  });
+
+  testWidgets('a note with no picture lists no folder but its own file', (
+    tester,
+  ) async {
+    await openLibrary();
+    await ends(
+      tester,
+      result: (
+        made: 'Books/Dune.md',
+        open: 'Books/Dune.md',
+        notes: 1,
+        pictures: 0,
+        inAttachments: false,
+      ),
+    );
+    expect(session.writtenFiles, [p.join('/library', 'Books', 'Dune.md')]);
+    expect(session.writtenFolders, isEmpty, reason: 'nothing in assets');
   });
 
   testWidgets('a library closed meanwhile is not shown, nor does it throw', (
@@ -167,7 +188,11 @@ void main() {
     var answered = false;
     unawaited(
       flow
-          .indexed(Future.value(_folder), root: '/library')
+          .indexed(
+            Future.value(_folder),
+            root: '/library',
+            attachments: 'assets',
+          )
           .then((_) => answered = true),
     );
     await tester.pump();

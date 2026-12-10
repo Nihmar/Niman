@@ -141,3 +141,12 @@ tree diff; an unchanged rescan pays the walk and no reads.
   (`indexedAfter`), so the dialog stays up while the index reads what was
   written and the result is shown once it is in the tree: the user is
   never left with neither a dialog nor a message (#1429).
+- **The attachments folder is read again only when pictures went into
+  it.** A book or a page converted as one note, and a folder import, put
+  their pictures in the library's attachments folder; a book made a folder
+  keeps them in its own. The jobs say which (`inAttachments` in
+  `EpubConverted`, `HtmlConverted` and `FolderImported`, true when a picture
+  was moved in that was not there already), and `indexLibraryWritten` takes
+  the folder to read as an argument rather than adding it to every call —
+  a listing of a big attachments folder, on Android a FUSE round trip per
+  entry, held the indexer's lock for nothing (#1430).

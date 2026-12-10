@@ -111,6 +111,7 @@ void main() {
         open: 'Placeholder Title/index.md',
         notes: 3,
         pictures: 0,
+        inAttachments: false,
       ));
       expect(tree(), [
         'Placeholder Title',
@@ -245,6 +246,7 @@ void main() {
       open: 'Placeholder Title.md',
       notes: 1,
       pictures: 0,
+      inAttachments: false,
     ));
     expect(tree(), ['Placeholder Title.md']);
     final note = read('Placeholder Title.md');
@@ -335,6 +337,7 @@ void main() {
           open: '$folder/index.md',
           notes: 4,
           pictures: 1,
+          inAttachments: false,
         ));
         expect(tree(), [
           'Books',
@@ -403,6 +406,7 @@ void main() {
         fetch: noFetch,
       );
       expect(converted.made, 'Books/The Novel.md');
+      expect(converted.inAttachments, isTrue, reason: 'pictures went there');
       expect(tree(), [
         'Books',
         'Books/The Novel.md',
@@ -538,6 +542,7 @@ void main() {
       open: 'Books/Placeholder Title/index.md',
       notes: 3,
       pictures: 0,
+      inAttachments: false,
     ));
     expect(
       read('Books/Placeholder Title/index.md'),

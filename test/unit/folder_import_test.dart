@@ -306,6 +306,7 @@ void main() {
       // The logo twice (once on each page that has it) and the gif: the
       // same picture is one file.
       expect(imported.pictures, 2);
+      expect(imported.inAttachments, isTrue);
       expect(
         tree(),
         [
@@ -403,6 +404,7 @@ void main() {
       Directory(p.join(library, 'Site')).createSync();
       final imported = await importFolder(request(), fetch: noFetch);
       expect(imported?.folder, 'Site 2');
+      expect(imported?.inAttachments, isFalse, reason: 'no picture (#1430)');
       expect(File(p.join(library, 'Site 2', 'one.md')).existsSync(), isTrue);
     });
 

@@ -19,6 +19,7 @@ const HtmlConverted _note = (
   open: 'Web/Dune.md',
   notes: 1,
   pictures: 2,
+  inAttachments: true,
 );
 
 void main() {
@@ -66,7 +67,7 @@ void main() {
     );
     final settling = flow.settle(
       context,
-      done: flow.indexed(done.future, root: '/library'),
+      done: flow.indexed(done.future, root: '/library', attachments: 'assets'),
       source: '/cache/1-Dune.html',
       name: 'Dune.html',
       root: '/library',
@@ -92,6 +93,9 @@ void main() {
     expect(opened, ['Web/Dune.md']);
     expect(session.rescans, 0, reason: 'no walk of the whole library');
     expect(session.writtenFiles, [p.join('/library', 'Web', 'Dune.md')]);
+    expect(session.writtenFolders, [
+      p.join('/library', 'assets'),
+    ], reason: 'where its pictures went');
     expect(find.textContaining('Web/Dune.md'), findsOneWidget);
   });
 
@@ -106,11 +110,15 @@ void main() {
           made: 'Web/The Novel',
           open: 'Web/The Novel/index.md',
           notes: 24,
-          pictures: 0,
+          pictures: 3,
+          inAttachments: false,
         ),
       ),
       isTrue,
     );
+    expect(session.writtenFolders, [
+      p.join('/library', 'Web', 'The Novel'),
+    ], reason: 'its pictures are in its own folder (#1430)');
     expect(revealed, ['Web/The Novel']);
     expect(opened, ['Web/The Novel/index.md']);
     expect(find.textContaining('Web/The Novel'), findsOneWidget);
@@ -120,7 +128,13 @@ void main() {
     await openLibrary();
     await ends(
       tester,
-      result: (made: 'Dune.md', open: 'Dune.md', notes: 1, pictures: 0),
+      result: (
+        made: 'Dune.md',
+        open: 'Dune.md',
+        notes: 1,
+        pictures: 0,
+        inAttachments: false,
+      ),
     );
     expect(revealed, ['']);
     expect(opened, ['Dune.md']);
@@ -140,7 +154,7 @@ void main() {
     var answered = false;
     unawaited(
       flow
-          .indexed(Future.value(_note), root: '/library')
+          .indexed(Future.value(_note), root: '/library', attachments: 'assets')
           .then((_) => answered = true),
     );
     await tester.pump();
