@@ -104,7 +104,7 @@ void main() {
       reveal: revealed.add,
       pickFolder: (context, current) async => current,
       startFolder: startFolder ?? (root) async => root,
-      wrote: (path) async => told.add(path),
+      wrote: (root, path) async => told.add(path),
     );
     tabOpen = ValueNotifier(true);
     await tester.pumpWidget(

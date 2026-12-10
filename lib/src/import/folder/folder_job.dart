@@ -178,7 +178,7 @@ Future<FolderImported?> importFolder(
     final notes = written + copied;
     if (notes == 0) return null;
     if (!(await mayFinish?.call() ?? true)) throw const HtmlConvertStopped();
-    moveStagedPictures(
+    final inAttachments = moveStagedPictures(
       libraryRoot: request.libraryRoot,
       staging: request.staging,
       attachments: request.attachments,
@@ -193,6 +193,7 @@ Future<FolderImported?> importFolder(
       pages: written,
       pictures: pages.pictures,
       skipped: skipped,
+      inAttachments: inAttachments,
     );
   } finally {
     client?.close(force: true);
@@ -257,6 +258,7 @@ Future<void> importFolderEntry(
       imported?.pages ?? 0,
       imported?.pictures ?? 0,
       imported?.skipped ?? 0,
+      imported?.inAttachments ?? false,
     ));
   } on HtmlConvertStopped {
     events.send(('stopped',));

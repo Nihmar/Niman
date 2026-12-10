@@ -73,8 +73,16 @@ typedef HtmlConvertRequest = ({
 });
 
 /// What a conversion wrote: the note or the folder (`made`,
-/// library-relative), the note to open, and how many notes and pictures.
-typedef HtmlConverted = ({String made, String open, int notes, int pictures});
+/// library-relative), the note to open, how many notes and pictures, and
+/// whether a picture went into the library's own attachments folder
+/// (`inAttachments`): a book made a folder keeps its pictures in its own.
+typedef HtmlConverted = ({
+  String made,
+  String open,
+  int notes,
+  int pictures,
+  bool inAttachments,
+});
 
 /// Where a conversion has got to: `done` of `total` steps (pictures, then
 /// the notes), and the name of the one being written.

@@ -68,11 +68,11 @@ final class DiagramExportFlow {
   /// root; null leaves it to the system.
   final Future<String?> Function(String root) startFolder;
 
-  /// Tells the open library's index of a file the flow wrote into it, by
-  /// absolute path (`LibrarySession.wrote`): the file is written behind the
-  /// ops' back, and waiting for the watcher to see it left it out of the
-  /// tree and the search until a re-index.
-  final Future<void> Function(String path) wrote;
+  /// Tells the index of the library at the given root of a file the flow
+  /// wrote into it, by absolute path (`LibrarySession.wrote`): the file is
+  /// written behind the ops' back, and waiting for the watcher to see it
+  /// left it out of the tree and the search until a re-index.
+  final Future<void> Function(String root, String path) wrote;
 
   /// Asks where the diagram goes, makes its file and writes it there; a
   /// dismissed question writes nothing, and a failure after it — the

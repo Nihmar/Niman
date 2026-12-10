@@ -169,14 +169,20 @@ Future<HtmlConverted> convertHtmlBook(
     await step();
     if (!(await mayFinish?.call() ?? true)) throw const HtmlConvertStopped();
     if (oneNote) {
-      final made = await moveNoteIn(
+      final moved = await moveNoteIn(
         libraryRoot: request.libraryRoot,
         parent: request.parent,
         staging: request.staging,
         attachments: request.attachments,
         note: plan.notes.single.path,
       );
-      return (made: made, open: made, notes: 1, pictures: store.length);
+      return (
+        made: moved.made,
+        open: moved.made,
+        notes: 1,
+        pictures: store.length,
+        inAttachments: moved.pictures,
+      );
     }
     final made = moveFolderIn(
       libraryRoot: request.libraryRoot,
@@ -189,6 +195,7 @@ Future<HtmlConverted> convertHtmlBook(
       open: '$made/index.md',
       notes: written.length,
       pictures: store.length,
+      inAttachments: false,
     );
   } finally {
     client?.close(force: true);

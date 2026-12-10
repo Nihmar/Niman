@@ -29,37 +29,37 @@ final class WatchBatchQueue {
   bool get running => _running;
 
   /// Hands [batch] over. Completes when the batch it ends up in has been
-  /// processed — this one, or the merged one it joined.
+  /// processed — this one, or the merged one it joined — and not when the
+  /// queue falls idle: a batch that arrives later is another one's, and
+  /// does not make this wait (#1429).
   Future<void> add(WatchBatch batch) {
     if (_closed) return Future<void>.value();
     final waiting = _pending;
     _pending = waiting == null ? batch : waiting.mergedWith(batch);
-    if (_running) return _idle().future;
-    return _drain();
+    final done = _pendingDone ??= Completer<void>();
+    if (!_running) unawaited(_drain());
+    return done.future;
   }
 
-  /// Drops what is waiting and takes no more. A batch already running
-  /// finishes.
+  /// Drops what is waiting and takes no more; everyone waiting is let go. A
+  /// batch already running finishes.
   void close() {
     _closed = true;
     _pending = null;
-    _complete();
+    _release(_pendingDone);
+    _pendingDone = null;
+    _release(_runningDone);
   }
 
-  final List<Completer<void>> _waiters = [];
+  /// Completes when [_pending] has been processed: every caller whose batch
+  /// merged into it waits on this one.
+  Completer<void>? _pendingDone;
 
-  Completer<void> _idle() {
-    final waiter = Completer<void>();
-    _waiters.add(waiter);
-    return waiter;
-  }
+  /// The completer of the batch being processed now.
+  Completer<void>? _runningDone;
 
-  void _complete() {
-    final waiters = List.of(_waiters);
-    _waiters.clear();
-    for (final waiter in waiters) {
-      if (!waiter.isCompleted) waiter.complete();
-    }
+  void _release(Completer<void>? done) {
+    if (done != null && !done.isCompleted) done.complete();
   }
 
   Future<void> _drain() async {
@@ -68,7 +68,9 @@ final class WatchBatchQueue {
       while (!_closed) {
         final next = _pending;
         if (next == null) break;
+        final done = _runningDone = _pendingDone;
         _pending = null;
+        _pendingDone = null;
         processed++;
         // A batch that fails is the next rescan's to repair; the queue
         // goes on with the one behind it.
@@ -77,10 +79,12 @@ final class WatchBatchQueue {
         } on Object {
           // The processor logs its own failures.
         }
+        _release(done);
+        _runningDone = null;
       }
     } finally {
       _running = false;
-      _complete();
+      _runningDone = null;
     }
   }
 }

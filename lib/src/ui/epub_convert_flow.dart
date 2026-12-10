@@ -106,23 +106,29 @@ final class EpubConvertFlow {
         },
       );
       if (choice == null || !context.mounted) return;
+      final attachments = await ops.attachmentsFolder;
       final conversion = await EpubConversion.start(
         source: source,
         name: name,
         libraryRoot: root,
         parent: choice.parent,
         oneNote: choice.oneNote,
-        attachments: await ops.attachmentsFolder,
+        attachments: attachments,
         words: epubConvertWords(),
       );
       if (!context.mounted) {
         await conversion.cancel();
         return;
       }
+      final finished = indexed(
+        conversion.done,
+        root: root,
+        attachments: attachments,
+      );
       ConvertProgressDialog.show(
         context,
         progress: conversion.progress,
-        done: conversion.done,
+        done: finished,
         cancel: conversion.cancel,
         reading: AppStrings.epubConvertReading,
         key: const Key('epub-convert-progress'),
@@ -130,7 +136,7 @@ final class EpubConvertFlow {
       );
       await settle(
         context,
-        done: conversion.done,
+        done: finished,
         source: source,
         root: root,
         messenger: messenger,
@@ -147,19 +153,41 @@ final class EpubConvertFlow {
     }
   }
 
-  /// Tells, on [messenger], how the conversion that [done] answers for ended,
-  /// and — when it wrote — shows what it made.
+  /// [done] once what the conversion made, in the library at [root], is told
+  /// to the index ([indexLibraryWritten]) — the new folder, or the note and
+  /// the library's [attachments] folder when its pictures went there —
+  /// rather than left to the watcher, which sees a folder moved in whole as
+  /// the folder alone, and on Android's shared storage may see nothing; nor
+  /// is the library walked whole, which kept the user waiting with no dialog
+  /// on screen and threw when the library had been closed meanwhile (#382).
   ///
-  /// What it made is told to the index ([indexLibraryWritten]) — the new
-  /// folder, or the note and its pictures — rather than left to the
-  /// watcher, which sees a folder moved in whole as the folder alone, and
-  /// on Android's shared storage may see nothing; nor is the library walked
-  /// whole, which kept the user waiting with no dialog on screen and threw
-  /// when the library had been closed meanwhile (#382). The folder is
-  /// shown and its note opened only if the library the conversion wrote
-  /// into ([root]) is still the one open, and the screen still there: a
-  /// conversion takes a while, and the user may have switched library, or
-  /// closed it, in the meantime.
+  /// The progress dialog follows this future rather than the conversion's,
+  /// so it stays up while the index catches up, and the result is shown
+  /// only once it is in the tree: the user is never left with neither a
+  /// dialog nor a message (#1429).
+  @visibleForTesting
+  Future<EpubConverted> indexed(
+    Future<EpubConverted> done, {
+    required String root,
+    required String attachments,
+  }) => indexedAfter(
+    done,
+    (converted) => indexLibraryWritten(
+      session,
+      root: root,
+      made: converted.made,
+      note: converted.open == converted.made,
+      attachments: converted.inAttachments ? attachments : null,
+    ),
+  );
+
+  /// Tells, on [messenger], how the conversion that [done] answers for ended
+  /// — [done] being [indexed]'s — and, when it wrote, shows what it made.
+  ///
+  /// The folder is shown and its note opened only if the library the
+  /// conversion wrote into ([root]) is still the one open, and the screen
+  /// still there: a conversion takes a while, and the user may have
+  /// switched library, or closed it, in the meantime.
   @visibleForTesting
   Future<void> settle(
     BuildContext context, {
@@ -186,12 +214,6 @@ final class EpubConvertFlow {
     _log.info(
       'convert "$shown" -> "${converted.made}": '
       '${converted.notes} note(s), ${converted.pictures} picture(s)',
-    );
-    await indexLibraryWritten(
-      session,
-      root: root,
-      made: converted.made,
-      note: converted.open == converted.made,
     );
     if (context.mounted && session.root == root) {
       final folder = converted.made.endsWith('.md')

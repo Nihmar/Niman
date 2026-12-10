@@ -124,6 +124,7 @@ final class FolderImport {
           final int pages,
           final int pictures,
           final int skipped,
+          final bool inAttachments,
         ):
           _settle(
             gauge,
@@ -135,6 +136,7 @@ final class FolderImport {
                     pages: pages,
                     pictures: pictures,
                     skipped: skipped,
+                    inAttachments: inAttachments,
                   ),
           );
         case ('failed', final String error):

@@ -500,17 +500,24 @@ abstract interface class LibrarySession {
   /// running is not doubled: the call completes with the one that follows it.
   Future<void> rescanNow();
 
-  /// Tells the index of what the app wrote into the library behind the
-  /// ops' back — a book converted, a file exported into it: the [files]
-  /// written and the [folders] made or moved in whole, absolute paths.
+  /// Tells the index of what the app wrote into the library at [root]
+  /// behind the ops' back — a book converted, a file exported into it: the
+  /// [files] written and the [folders] made or moved in whole, absolute
+  /// paths.
   ///
   /// They go the watcher's way — its queue, then the index, the open
   /// editors and the sync — without waiting for the watcher to see them: a
   /// folder moved in whole tells it of the folder alone, and Android's
   /// shared storage may tell it nothing, which left them out of the index
-  /// until the next full walk, or a re-index by hand. Completes once they
-  /// are in it; does nothing while no library is open.
+  /// until the next full walk, or a re-index by hand. Completes once the
+  /// batch they joined is applied.
+  ///
+  /// Does nothing unless the library open now is the one at [root]: a flow
+  /// awaits a good deal between writing and telling, and the user may have
+  /// opened another library meanwhile, whose watch the paths of the first
+  /// must not reach (#1432). No caller re-checks after its awaits.
   Future<void> wrote({
+    required String root,
     List<String> files = const [],
     List<String> folders = const [],
   });

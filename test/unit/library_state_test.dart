@@ -107,7 +107,7 @@ void main() {
       File(single).writeAsStringSync('# Single');
       expect(await names(controller), ['a.md'], reason: 'nothing watched');
 
-      await controller.wrote(files: [single], folders: [book]);
+      await controller.wrote(root: root.path, files: [single], folders: [book]);
       expect(
         await names(controller),
         unorderedEquals(['a.md', 'Book', 'single.md']),
@@ -122,6 +122,38 @@ void main() {
       final bookId = await idOf(0, 'Book');
       expect(await inside(bookId), unorderedEquals(['chapters', 'index.md']));
       expect(await inside(await idOf(bookId, 'chapters')), ['one.md']);
+      await controller.close();
+      await controller.dispose();
+    },
+  );
+
+  test(
+    'what was written into another library is not told to this one',
+    () async {
+      final silent = StreamController<WatchChange>();
+      addTearDown(silent.close);
+      final controller = LibraryController(
+        appDb,
+        indexDbFactory: indexDb,
+        rescanInterval: const Duration(hours: 1),
+        watchSource: (_) => silent.stream,
+      );
+      await controller.open(root.path, create: false);
+      final stray = p.join(root.path, 'stray.md');
+      File(stray).writeAsStringSync('# Stray');
+      final changes = <Set<String>>[];
+      final listening = controller.externalChanges.listen(changes.add);
+      addTearDown(listening.cancel);
+
+      // The library the file was written into is not the one open now (it
+      // was switched while the flow awaited): the path must not reach this
+      // one's watch, which would index it and tell the editors and the sync.
+      await controller.wrote(root: p.join(tmp.path, 'other'), files: [stray]);
+      expect(await names(controller), ['a.md']);
+      expect(changes, isEmpty);
+
+      await controller.wrote(root: root.path, files: [stray]);
+      expect(await names(controller), unorderedEquals(['a.md', 'stray.md']));
       await controller.close();
       await controller.dispose();
     },

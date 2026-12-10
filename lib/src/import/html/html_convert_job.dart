@@ -122,6 +122,7 @@ Future<HtmlConverted> _moveIn(
   String stem,
   int pictures,
 ) async {
+  var inAttachments = false;
   final assets = Directory(p.join(request.staging, request.attachments));
   if (assets.existsSync()) {
     final into = Directory(p.join(request.libraryRoot, request.attachments))
@@ -131,6 +132,7 @@ Future<HtmlConverted> _moveIn(
       // Named by its content: one already there is this one.
       if (!target.existsSync()) {
         await swapFileIn(target.path, picture.path);
+        inAttachments = true;
       }
     }
   }
@@ -140,7 +142,13 @@ Future<HtmlConverted> _moveIn(
   final name = await uniqueFileName(parent, stem, '.md');
   await swapFileIn(p.join(parent.path, name), note.path);
   final made = request.parent.isEmpty ? name : '${request.parent}/$name';
-  return (made: made, open: made, notes: 1, pictures: pictures);
+  return (
+    made: made,
+    open: made,
+    notes: 1,
+    pictures: pictures,
+    inAttachments: inAttachments,
+  );
 }
 
 /// The entry of the conversion's isolate: [convertHtml], its progress and
@@ -185,6 +193,7 @@ Future<void> convertHtmlEntry(
       converted.open,
       converted.notes,
       converted.pictures,
+      converted.inAttachments,
     ));
   } on HtmlConvertStopped {
     events.send(('stopped',));

@@ -65,7 +65,7 @@ final class OutsideBookAdd {
           title: AppStrings.convertInto,
         ),
         open: open,
-        wrote: (path) => session.wrote(files: [path]),
+        wrote: (root, path) => session.wrote(root: root, files: [path]),
       );
 
   /// The open library's absolute path, or null.
@@ -82,11 +82,14 @@ final class OutsideBookAdd {
   /// Opens the book at a library-relative path.
   final void Function(String path) open;
 
-  /// Tells the open library's index of the book copied in, by absolute
-  /// path: it is copied behind the ops' back, and the watcher alone may not
-  /// see it (Android's shared storage), which left it out of the tree until
-  /// a re-index. Null tells nothing.
-  final Future<void> Function(String path)? wrote;
+  /// Tells the index of the library at the given root of the book copied
+  /// in, by absolute path: it is copied behind the ops' back, and the
+  /// watcher alone may not see it (Android's shared storage), which left it
+  /// out of the tree until a re-index. Told of a book found already in the
+  /// library too: the first copy may have been missed, and the book would
+  /// stay out of the tree (#1431); a book the index has costs it one stat.
+  /// Null tells nothing.
+  final Future<void> Function(String root, String path)? wrote;
 
   /// What copies the file.
   final BookCopier copy;
@@ -134,9 +137,10 @@ final class OutsideBookAdd {
           ? 'added $fileName: already in the library at ${added.path}'
           : 'added $fileName to the library at ${added.path}',
     );
-    if (!added.reused && root() == libraryRoot) {
-      await wrote?.call(p.joinAll([libraryRoot, ...added.path.split('/')]));
-    }
+    await wrote?.call(
+      libraryRoot,
+      p.joinAll([libraryRoot, ...added.path.split('/')]),
+    );
     await _carryPlace(libraryRoot, added.path, place);
     return () {
       if (root() == libraryRoot) open(added.path);
