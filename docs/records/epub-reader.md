@@ -395,7 +395,11 @@ finger, and any pointer while a selection is held.
 - 0 → 2: the button, `immersive: true`, the controls hidden; a tap or the
   hairline floats the row over the book's bottom (`EpubChrome`, a
   `Material` in a `Stack`, nothing resized), the next tap or a drag of the
-  page hides it, and a pointer shows it from the bottom band. The clock and
+  page hides it, and a pointer shows it from the bottom band and hides it
+  on leaving the row — not in the middle of a scrub of the progress track
+  (#1437): the line reports the drag's start and end (`onScrub`), and
+  `EpubControls.scrub` holds the pointer's word until the button is let go.
+  The clock and
   the battery, when the look asks for them, take a line at the top, where
   the status bar was (`EpubStatusLine`, below), and the bottom is the
   hairline's alone.

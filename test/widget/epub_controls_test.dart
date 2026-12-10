@@ -532,6 +532,63 @@ void main() {
       await close(tester);
     });
 
+    testWidgets('a scrub that drifts off the row keeps it, and it hides on '
+        'release (#1437)', (tester) async {
+      await pump(tester);
+      await fullScreenOn(tester);
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(mouse.removePointer);
+      await mouse.addPointer(location: const Offset(400, 200));
+      await mouse.moveTo(const Offset(400, 590));
+      await tester.pump();
+      expect(row, findsOneWidget);
+
+      final track = find.descendant(
+        of: row,
+        matching: find.byKey(const Key('epub-progress-scrubber')),
+      );
+      final box = tester.getRect(track);
+      await mouse.moveTo(box.center);
+      await mouse.down(box.center);
+      await mouse.moveBy(const Offset(10, 0));
+      await tester.pump();
+      await mouse.moveTo(Offset(box.center.dx + 20, 200));
+      await tester.pump();
+      expect(row, findsOneWidget, reason: 'the scrub goes on out of the row');
+      await mouse.moveTo(Offset(box.center.dx + 30, 120));
+      await tester.pump();
+      expect(row, findsOneWidget);
+
+      await mouse.up();
+      await tester.pump();
+      expect(row, findsNothing, reason: 'let go outside the row');
+      expectFullScreen(tester);
+      await close(tester);
+    });
+
+    testWidgets('a scrub let go on the row leaves it shown', (tester) async {
+      await pump(tester);
+      await fullScreenOn(tester);
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(mouse.removePointer);
+      await mouse.addPointer(location: const Offset(400, 200));
+      await mouse.moveTo(const Offset(400, 590));
+      await tester.pump();
+      final box = tester.getRect(
+        find.descendant(
+          of: row,
+          matching: find.byKey(const Key('epub-progress-scrubber')),
+        ),
+      );
+      await mouse.moveTo(box.center);
+      await mouse.down(box.center);
+      await mouse.moveBy(const Offset(15, 0));
+      await mouse.up();
+      await tester.pump();
+      expect(row, findsOneWidget);
+      await close(tester);
+    });
+
     testWidgets('the band leaves a tap on the hairline its own', (
       tester,
     ) async {

@@ -7,6 +7,8 @@
 /// the comic is read from right to left, and a tap on it counts from there.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/epub_progress_line.dart' show EpubProgressShape;
@@ -23,6 +25,7 @@ final class ComicProgressLine extends StatefulWidget {
     required this.here,
     required this.rightToLeft,
     this.onJump,
+    this.onScrub,
     this.onControls,
     this.shape = EpubProgressShape.inline,
     super.key,
@@ -50,6 +53,10 @@ final class ComicProgressLine extends StatefulWidget {
   /// Goes to a page (from 0) a tap or a drag on the track chose; null leaves
   /// the track as it is.
   final ValueChanged<int>? onJump;
+
+  /// Hears a drag along the track begin (true) and end (false), so that what
+  /// holds the line shown keeps it so until the finger lets go (#1437).
+  final ValueChanged<bool>? onScrub;
 
   /// Shows the controls, which a tap on the hairline does; null leaves it
   /// inert.
@@ -97,22 +104,40 @@ final class _ComicProgressLineState extends State<ComicProgressLine> {
   /// what the line shows until it lets go.
   int? _scrubbing;
 
-  void _scrub(double dx, double width) => setState(
-    () => _scrubbing = ComicProgressLine.pageAt(
-      dx,
-      width,
-      widget.pageCount,
-      rightToLeft: widget.rightToLeft,
-    ),
-  );
+  void _scrub(double dx, double width) {
+    if (_scrubbing == null) widget.onScrub?.call(true);
+    setState(
+      () => _scrubbing = ComicProgressLine.pageAt(
+        dx,
+        width,
+        widget.pageCount,
+        rightToLeft: widget.rightToLeft,
+      ),
+    );
+  }
 
   void _release() {
     final page = _scrubbing;
     setState(() => _scrubbing = null);
+    widget.onScrub?.call(false);
     if (page != null) widget.onJump?.call(page);
   }
 
-  void _cancel() => setState(() => _scrubbing = null);
+  void _cancel() {
+    setState(() => _scrubbing = null);
+    widget.onScrub?.call(false);
+  }
+
+  @override
+  void dispose() {
+    // A line that goes in the middle of a drag ends it: nothing else will,
+    // and not while the tree is being torn down.
+    final onScrub = widget.onScrub;
+    if (_scrubbing != null && onScrub != null) {
+      scheduleMicrotask(() => onScrub(false));
+    }
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder(

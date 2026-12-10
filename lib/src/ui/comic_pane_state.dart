@@ -343,6 +343,7 @@ final class ComicPaneState extends State<ComicPane> {
             here: _here,
             rightToLeft: layout?.rightToLeft ?? false,
             onJump: _jump,
+            onScrub: (active) => _controls.scrub(active: active),
             onControls: _controls.tap,
             shape: shape,
           );

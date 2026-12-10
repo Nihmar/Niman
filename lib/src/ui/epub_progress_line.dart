@@ -16,6 +16,8 @@
 /// tap that lost the reader's place would be too easy to make.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/epub/epub_document.dart';
@@ -92,6 +94,7 @@ final class EpubProgressLine extends StatefulWidget {
     this.onView,
     this.onControls,
     this.onSeek,
+    this.onScrub,
     this.shape = EpubProgressShape.inline,
     super.key,
   });
@@ -115,6 +118,10 @@ final class EpubProgressLine extends StatefulWidget {
   /// Goes to a place a drag along the track chose; null leaves the track
   /// as it is.
   final ValueChanged<EpubProgressPlace>? onSeek;
+
+  /// Hears a drag along the track begin (true) and end (false), so that what
+  /// holds the line shown keeps it so until the finger lets go (#1437).
+  final ValueChanged<bool>? onScrub;
 
   /// How the line is laid out.
   final EpubProgressShape shape;
@@ -191,6 +198,7 @@ final class _EpubProgressLineState extends State<EpubProgressLine> {
 
   void _start(double dx, double width) {
     _chapter = widget.here.value.at.chapter;
+    widget.onScrub?.call(true);
     _scrub(dx, width);
   }
 
@@ -200,7 +208,17 @@ final class _EpubProgressLineState extends State<EpubProgressLine> {
     widget.onSeek?.call(_placeAt(along));
   }
 
-  void _release() => setState(() => _scrubbing = null);
+  void _release() {
+    setState(() => _scrubbing = null);
+    widget.onScrub?.call(false);
+  }
+
+  @override
+  void dispose() {
+    // A line that goes in the middle of a drag ends it: nothing else will.
+    if (_scrubbing != null) widget.onScrub?.call(false);
+    super.dispose();
+  }
 
   /// [child] taking a drag along it as a drag along the track, its width
   /// the track's.

@@ -164,7 +164,9 @@ full-screen levels), `EpubChrome`, `EpubStatusLine` (clock, battery),
   extents: see *Scrolling a long stream*.
 - **The progress line** is the scrubber: `Page 12 of 48 · 25%`, filled
   from the right when reading right to left, a tap or drag on it going to
-  that page. The **pages grid** shows small thumbnails, the current page
+  that page; as in a book, the floating row stays through a scrub that
+  drifts off it and hides on release if the pointer is outside (#1437). The
+  **pages grid** shows small thumbnails, the current page
   outlined.
 - A pinch over a comic is the comic's, not the note text's
   (`shell_note_panes.dart`), as over a book.

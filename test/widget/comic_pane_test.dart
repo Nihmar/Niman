@@ -968,6 +968,34 @@ void main() {
       expect(find.byKey(const Key('comic-more-button')), findsNothing);
     });
 
+    comicTest('a scrub of the track that drifts off the floating row keeps it, '
+        'and it hides on release (#1437)', (tester) async {
+      look();
+      await pump(tester, comic(5), fullScreen: screen);
+      await tester.tap(find.byKey(const Key('comic-full-screen-button')));
+      await tester.pumpAndSettle();
+      final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+      addTearDown(mouse.removePointer);
+      await mouse.addPointer(location: inPage(tester, 0.5, 0.5));
+      await mouse.moveTo(const Offset(200, 790));
+      await tester.pump();
+      final more = find.byKey(const Key('comic-more-button'));
+      expect(more, findsOneWidget);
+
+      final box = tester.getRect(find.byKey(const Key('comic-scrubber')));
+      await mouse.moveTo(box.center);
+      await mouse.down(box.center);
+      await mouse.moveBy(const Offset(10, 0));
+      await tester.pump();
+      await mouse.moveTo(Offset(box.center.dx + 20, 100));
+      await tester.pump();
+      expect(more, findsOneWidget, reason: 'the scrub goes on out of the row');
+
+      await mouse.up();
+      await tester.pump();
+      expect(more, findsNothing, reason: 'let go outside the row');
+    });
+
     comicTest('the clock rides over the page when the look asks for it', (
       tester,
     ) async {
