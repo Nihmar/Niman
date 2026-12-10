@@ -21,6 +21,7 @@ import 'package:niman/src/annotations/annotation_mark_source.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/comic/comic_options.dart';
+import 'package:niman/src/comic/comic_session.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
@@ -105,9 +106,8 @@ void main() {
       addTearDown(tester.view.reset);
       await body(tester);
       await tester.pumpWidget(const SizedBox());
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 200)),
-      );
+      await tester.runAsync(ComicSession.closed);
+      await tester.pump();
     });
   }
 

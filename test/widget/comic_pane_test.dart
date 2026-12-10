@@ -19,6 +19,7 @@ import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/comic/comic_options.dart';
 import 'package:niman/src/comic/comic_recognised.dart';
+import 'package:niman/src/comic/comic_session.dart';
 import 'package:niman/src/comic/picture_size.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_features.dart';
@@ -112,9 +113,8 @@ void main() {
       addTearDown(tester.view.reset);
       await body(tester);
       await tester.pumpWidget(const SizedBox());
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 200)),
-      );
+      await tester.runAsync(ComicSession.closed);
+      await tester.pump();
     });
   }
 

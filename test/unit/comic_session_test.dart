@@ -2,6 +2,7 @@
 // page the moment it is asked for, measures the pages in the background,
 // keeps a costly archive's pages in the cache and closes it, and a comic
 // opened again does not read its archive for what the cache already says.
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -595,6 +596,20 @@ void main() {
       await session.close();
       expect(session.isClosed, isTrue);
       // On Windows an archive left open could not be deleted.
+      file.deleteSync();
+    });
+
+    test('closed completes once the worker of a closing session has ended '
+        '(#1446)', () async {
+      final file = zip(5);
+      final session = await open(file.path);
+      await session.page(0);
+      // As a pane does on dispose: the close is not awaited.
+      unawaited(session.close());
+      await ComicSession.closed();
+      // The worker has ended, so closing again has nothing to wait for: it
+      // completes before a timer of no length fires.
+      await session.close().timeout(Duration.zero);
       file.deleteSync();
     });
 
