@@ -6,6 +6,18 @@ This file ships inside the build and feeds the in-app changelog (the
 launch dialog after an update and the screen under Settings → Diagnostics
 and info). Update it in the release commit, before the tag.
 
+## [0.4.3] - 2026-12-10
+
+The clock and the battery in the status bar's band.
+
+In full screen the reader's clock and battery take the band the system's
+status bar leaves — at the screen's top, where its icons were — rather
+than sit in a line under it. The book starts below the band either way,
+so showing or hiding them no longer moves the text.
+
+### Fixed
+- **EPUB and comic readers**: in full screen, the clock and the battery sit in the band the system's status bar leaves, at the screen's top, instead of under the room it kept; the book's text no longer moves when they are shown or hidden (#1414).
+
 ## [0.4.2] - 2026-12-10
 
 Diagrams saved as pictures, and a roomier reader row.
