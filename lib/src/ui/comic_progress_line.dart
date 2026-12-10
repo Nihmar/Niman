@@ -5,6 +5,10 @@
 /// phone, one on a wider pane, and, with the row hidden, a hairline at the
 /// bottom whose tap brings the row back. The track fills from the right when
 /// the comic is read from right to left, and a tap on it counts from there.
+///
+/// To a screen reader the line is adjustable (#1440): it says how far in a
+/// percentage, and increase and decrease turn forward and back by
+/// [ComicProgressLine.adjustStep] pages, through the same jump a drag ends in.
 library;
 
 import 'dart:async';
@@ -65,6 +69,16 @@ final class ComicProgressLine extends StatefulWidget {
   /// How the line is laid out.
   final EpubProgressShape shape;
 
+  /// The most pages a comic has for an increase or a decrease to turn one.
+  static const int pageStepPages = 50;
+
+  /// How many pages an increase or a decrease of a screen reader turns in a
+  /// comic of [pageCount] pages: one, as a reader of a comic turns them —
+  /// until the comic is a long strip, where one page at a time would take
+  /// hundreds of gestures to cross it, and a tenth of it is turned instead.
+  static int adjustStep(int pageCount) =>
+      pageCount <= pageStepPages ? 1 : pageCount ~/ 10;
+
   /// What the line says for [here] in a comic of [pageCount] pages.
   static String label(ComicHere here, int pageCount) {
     final percent = percentOf(here.last, pageCount);
@@ -103,6 +117,20 @@ final class _ComicProgressLineState extends State<ComicProgressLine> {
   /// The page the finger is over while it drags along the track, which is
   /// what the line shows until it lets go.
   int? _scrubbing;
+
+  /// A screen reader's increase or decrease: the pages in view moved by a
+  /// step, to the page a drag there would end on. Forward is toward the
+  /// comic's end, whichever way it is read.
+  int _stepFrom(ComicHere here, int direction) {
+    final step = ComicProgressLine.adjustStep(widget.pageCount);
+    final from = direction > 0 ? here.last : here.first;
+    return (from + direction * step).clamp(0, widget.pageCount - 1);
+  }
+
+  void _adjust(int direction) {
+    if (widget.pageCount <= 0) return;
+    widget.onJump?.call(_stepFrom(widget.here.value, direction));
+  }
 
   void _scrub(double dx, double width) {
     if (_scrubbing == null) widget.onScrub?.call(true);
@@ -152,12 +180,25 @@ final class _ComicProgressLineState extends State<ComicProgressLine> {
           : (shown.last + 1) / widget.pageCount;
       final hairline = widget.shape == EpubProgressShape.hairline;
       final onTap = hairline ? widget.onControls : null;
+      final adjustable = widget.onJump != null && widget.pageCount > 0;
+      String percentAt(int direction) {
+        final page = _stepFrom(shown, direction);
+        return '${ComicProgressLine.percentOf(page, widget.pageCount)}%';
+      }
+
       final line = Semantics(
         container: true,
         label: text,
         hint: hairline
             ? AppStrings.epubShowControlsHint
             : AppStrings.comicProgressHint,
+        value: adjustable
+            ? '${ComicProgressLine.percentOf(shown.last, widget.pageCount)}%'
+            : null,
+        increasedValue: adjustable ? percentAt(1) : null,
+        decreasedValue: adjustable ? percentAt(-1) : null,
+        onIncrease: adjustable ? () => _adjust(1) : null,
+        onDecrease: adjustable ? () => _adjust(-1) : null,
         excludeSemantics: true,
         onTap: onTap,
         child: switch (widget.shape) {

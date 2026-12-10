@@ -5,6 +5,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/reading/book_location.dart';
@@ -347,6 +348,93 @@ void main() {
       await tester.pump();
       expect(jumps, hasLength(1));
       expect(jumps.single, inInclusiveRange(4, 6));
+    });
+
+    group('to a screen reader (#1440)', () {
+      final adjustable = find.semantics.byAction(SemanticsAction.increase);
+
+      testWidgets('is adjustable: it says how far, and an increase and a '
+          'decrease turn a page', (tester) async {
+        final semantics = tester.ensureSemantics();
+        final jumps = <int>[];
+        await pumpBar(tester, width: 400, onJump: jumps.add);
+        expect(
+          tester.getSemantics(find.byKey(progressKey)),
+          isSemantics(
+            hasIncreaseAction: true,
+            hasDecreaseAction: true,
+            value: '25%',
+            increasedValue: '27%',
+            decreasedValue: '23%',
+          ),
+        );
+        tester.semantics.increase(adjustable);
+        tester.semantics.decrease(adjustable);
+        expect(jumps, [12, 10]);
+        semantics.dispose();
+      });
+
+      testWidgets('turns on from the last page of a spread, and back from '
+          'its first', (tester) async {
+        final semantics = tester.ensureSemantics();
+        final jumps = <int>[];
+        await pumpBar(
+          tester,
+          width: 400,
+          onJump: jumps.add,
+          at: ValueNotifier<ComicHere>((first: 11, last: 12)),
+        );
+        tester.semantics.increase(adjustable);
+        tester.semantics.decrease(adjustable);
+        expect(jumps, [13, 10]);
+        semantics.dispose();
+      });
+
+      testWidgets('goes forward toward the end when the comic is read from '
+          'right to left', (tester) async {
+        final semantics = tester.ensureSemantics();
+        final jumps = <int>[];
+        await pumpBar(tester, width: 400, rightToLeft: true, onJump: jumps.add);
+        tester.semantics.increase(adjustable);
+        expect(jumps, [12]);
+        semantics.dispose();
+      });
+
+      testWidgets('turns a tenth of a long strip, and stops at its ends', (
+        tester,
+      ) async {
+        final semantics = tester.ensureSemantics();
+        final jumps = <int>[];
+        final at = ValueNotifier<ComicHere>((first: 100, last: 100));
+        await pumpBar(
+          tester,
+          width: 400,
+          pageCount: 200,
+          onJump: jumps.add,
+          at: at,
+        );
+        tester.semantics.increase(adjustable);
+        tester.semantics.decrease(adjustable);
+        expect(jumps, [120, 80]);
+        at.value = (first: 195, last: 195);
+        await tester.pump();
+        tester.semantics.increase(adjustable);
+        expect(jumps.last, 199);
+        at.value = (first: 3, last: 3);
+        await tester.pump();
+        tester.semantics.decrease(adjustable);
+        expect(jumps.last, 0);
+        semantics.dispose();
+      });
+
+      testWidgets('is only a label where nothing goes to a page', (
+        tester,
+      ) async {
+        final semantics = tester.ensureSemantics();
+        await pumpBar(tester, width: 400);
+        expect(adjustable, findsNothing);
+        semantics.dispose();
+      });
     });
 
     testWidgets('as a hairline shows the controls when it is tapped', (

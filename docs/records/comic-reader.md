@@ -168,6 +168,15 @@ full-screen levels), `EpubChrome`, `EpubStatusLine` (clock, battery),
   drifts off it and hides on release if the pointer is outside (#1437). The
   **pages grid** shows small thumbnails, the current page
   outlined.
+  To a screen reader the line is adjustable (#1440): it says its value as a
+  percentage with the values an increase and a decrease give, and they turn
+  `ComicProgressLine.adjustStep` pages through `onJump`, the jump a drag ends
+  in: one page, as a reader of a comic turns them, and a tenth of the comic
+  once it has over 50 pages, where a page at a time would take hundreds of
+  gestures to cross a strip. Increase goes toward the comic's end whichever
+  way it is read, from the last page in view, and decrease back from the
+  first. The line keeps `excludeSemantics`: the one node carries the label,
+  the hint, the value and the actions (`test/widget/comic_bar_test.dart`).
 - A pinch over a comic is the comic's, not the note text's
   (`shell_note_panes.dart`), as over a book.
 
