@@ -271,6 +271,10 @@ smoothly. What the stream did on every frame of a scroll was Flutter's
   `test/perf/comic_stream_scroll_test.dart` times Flutter's list at 2 ms a
   frame at page 4 of 20,000 and 5 ms at page 19,980 on the development
   host, the stream's own list the same at both.
+  Every run holds the best of five windows of frames at the end to 2 times
+  the best at the top (Flutter's list reads 2.5 to 3, the stream's 1, and a
+  single window's mean was a coin a runner's pause could flip, #1438); the
+  tight 1.5 and the 2 ms budget are asked for with `NIMAN_PERF=1`.
 - **Its length was a guess.** It took the mean height of the pages it held
   at the moment times the pages left: for a stream of pages of two heights
   it said 1,199,200 px of a column 534,200 px high, and changed three times
