@@ -57,8 +57,9 @@ source pixels before, about 65 MB after.
 - **The save outlives the tab.** The flow asks and says what happened on
   the shell's context, not the note tab's: closing the tab while the
   picture is drawn does not drop the save. Every failure once the place is
-  chosen — the picture, the folder the dialog opens at, the write — is
-  said with the failed-export banner, never lost.
+  chosen — the picture, the write — is said with the failed-export banner,
+  never lost; a folder the system's dialog cannot be told to open at leaves
+  it at the system's own, as a hint is no reason to drop the save.
 - **The name** is the note's, then the diagram's title from its parsed
   model (a pie's, a Gantt chart's, an xy chart's, …), or else its number
   among the note's diagrams (#1434): exactly the fences the read view draws

@@ -6,6 +6,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/diagrams/diagram_image.dart';
 import 'package:niman/src/markdown/render/diagram_save_scope.dart';
 import 'package:niman/src/ui/export_delivery.dart';
@@ -13,6 +14,8 @@ import 'package:niman/src/ui/export_destination.dart';
 import 'package:niman/src/ui/export_seams.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
+
+const AppLogger _log = AppLogger(name: 'diagram-export');
 
 /// Saves the diagram [request] asks for, of the note at the absolute
 /// [notePath], as a file named [stem] — the extension the format's; what a
@@ -107,7 +110,7 @@ final class DiagramExportFlow {
         format: request.format,
         background: request.background,
       );
-      final start = await startFolder(root);
+      final start = await _startFolder(root);
       if (!context().mounted) return;
       await delivery.deliverNote(
         context(),
@@ -122,6 +125,18 @@ final class DiagramExportFlow {
       );
     } on Object catch (error) {
       if (context().mounted) delivery.showFailed(context(), error);
+    }
+  }
+
+  /// Where the system's save dialog opens for the library at [root]; null,
+  /// the system's own folder, when that cannot be said: a hint is no reason
+  /// to drop the save.
+  Future<String?> _startFolder(String root) async {
+    try {
+      return await startFolder(root);
+    } on Object catch (error) {
+      _log.warning('no start folder for a diagram save: $error');
+      return null;
     }
   }
 

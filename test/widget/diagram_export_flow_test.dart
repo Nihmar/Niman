@@ -190,7 +190,7 @@ void main() {
     expect(Directory(p.join(root.path, 'Plans')).listSync(), isEmpty);
   });
 
-  testWidgets('a folder the dialog cannot open at is said, not lost', (
+  testWidgets("a folder the dialog cannot open at: the system dialog's own", (
     tester,
   ) async {
     await start(
@@ -200,16 +200,10 @@ void main() {
     );
     await tester.tap(_key('export-destination-start'));
     await tester.pump();
-    final failure = AppStrings.exportFailed(StateError('no folder'));
-    for (var i = 0; i < 300 && find.text(failure).evaluate().isEmpty; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 10)),
-      );
-      await tester.pump();
-    }
+    await _settleUntil(tester, () => asked.isNotEmpty);
 
-    expect(find.text(failure), findsOneWidget);
-    expect(asked, isEmpty);
+    expect(asked.single.name, 'Week - Diagram 2.png');
+    expect(asked.single.initialDirectory, isNull);
   });
 
   testWidgets('the tab closed once the place is chosen: still saved', (
