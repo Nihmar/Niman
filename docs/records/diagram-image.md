@@ -15,6 +15,14 @@ image**, which writes that one diagram to a file of its own.
 All three live in `lib/src/diagrams/diagram_image.dart`
 (`diagramImageBytes`).
 
+The JPG is the format that costs memory: at the 4096-pixel cap the raster's
+RGBA is 64 MB. It is handed to the isolate as a `TransferableTypedData`
+(moved, not copied into the closure), turned there into the encoder's
+three-channel image — a JPG has no use for the alpha — and let go before
+the encoder starts, so one buffer is alive at a time (#1436). Peak of the
+whole process for a 4096 by 4096 picture, measured: about 130 MB above the
+source pixels before, about 65 MB after.
+
 ## Decisions
 
 - **SVG colours are SVG 1.1's.** `#rrggbb`, and `fill-opacity` /
