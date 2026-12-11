@@ -3970,11 +3970,6 @@ final class NorwegianStrings extends Strings {
   @override
   String get ocrAreaAction => 'Tekst fra et område';
   @override
-  String get ocrAreaNotReady =>
-      'Tekstgjenkjenning er ikke satt opp ennå. Gjenkjenn en fil én gang, '
-      'eller åpne Innstillinger, Tekstgjenkjenning, for å laste ned '
-      'motoren og et språk.';
-  @override
   String get ocrAreaNothing => 'Fant ingen tekst.';
 
   @override

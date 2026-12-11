@@ -3993,11 +3993,6 @@ final class SlovakStrings extends Strings {
   @override
   String get ocrAreaAction => 'Text oblasti';
   @override
-  String get ocrAreaNotReady =>
-      'Rozpoznávanie textu ešte nie je pripravené. Raz rozpoznajte súbor '
-      'alebo otvorte Nastavenia, Rozpoznávanie textu, a stiahnite modul a '
-      'jazyk.';
-  @override
   String get ocrAreaNothing => 'Nebol nájdený žiadny text.';
 
   @override

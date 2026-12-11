@@ -7,20 +7,31 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/download/downloadable.dart';
 import 'package:niman/src/ocr/ocr_area.dart';
+import 'package:niman/src/ocr/ocr_language.dart';
 import 'package:niman/src/ocr/ocr_page_source.dart';
 import 'package:niman/src/ui/ocr/ocr_area_dialog.dart';
+import 'package:niman/src/ui/strings.dart';
 
 final class _Reader implements OcrTextReader {
   new(this.answer);
 
   final Future<String> Function() answer;
   Rect? asked;
+  final List<List<Downloadable>> downloads = [];
+  Future<void> Function(List<Downloadable> missing)? onDownload;
 
   @override
   Future<String> read(OcrPixels pixels, {Rect? area}) {
     asked = area;
     return answer();
+  }
+
+  @override
+  Future<void> download(List<Downloadable> missing) async {
+    downloads.add(missing);
+    await onDownload?.call(missing);
   }
 }
 
@@ -131,13 +142,54 @@ void main() {
     expect(find.byKey(const Key('ocr-area-copy')), findsNothing);
   });
 
-  testWidgets('says what to do when the engine is not there', (tester) async {
-    await open(
-      tester,
-      _Reader(() async => throw const OcrNotReady(['engine'])),
-    );
+  final italian = ocrLanguageByCode('ita')!.file(OcrQuality.fast)!;
+
+  testWidgets('offers the download in place, with its size, and reads again '
+      'once it is there (#1479)', (tester) async {
+    var there = false;
+    final reader = _Reader(() async {
+      if (!there) throw OcrNotReady([italian]);
+      return 'Now read.';
+    })..onDownload = (_) async => there = true;
+    await open(tester, reader);
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('ocr-area-not-ready')), findsOneWidget);
+    expect(find.byKey(const Key('ocr-area-download')), findsOneWidget);
+    expect(
+      find.textContaining(AppStrings.byteSize(italian.bytes)),
+      findsWidgets,
+    );
+    expect(reader.downloads, isEmpty, reason: 'nothing is fetched unasked');
+
+    await tester.tap(find.byKey(const Key('ocr-area-download-button')));
+    await tester.pumpAndSettle();
+    expect(reader.downloads.single, [italian]);
+    expect(find.text('Now read.'), findsOneWidget);
+  });
+
+  testWidgets('shows the download under way, and says when it failed', (
+    tester,
+  ) async {
+    final done = Completer<void>();
+    final reader = _Reader(() async => throw OcrNotReady([italian]))
+      ..onDownload = (_) => done.future;
+    await open(tester, reader);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('ocr-area-download-button')));
+    await tester.pump();
+    expect(find.byKey(const Key('ocr-area-downloading')), findsOneWidget);
+    expect(find.byKey(const Key('ocr-area-download-button')), findsNothing);
+    done.completeError(StateError('offline'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('ocr-area-failed')), findsOneWidget);
+  });
+
+  testWidgets('says so when this platform has no engine to download', (
+    tester,
+  ) async {
+    await open(tester, _Reader(() async => throw const OcrNotReady([])));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('ocr-area-unavailable')), findsOneWidget);
+    expect(find.byKey(const Key('ocr-area-download-button')), findsNothing);
   });
 
   testWidgets('says when reading failed', (tester) async {

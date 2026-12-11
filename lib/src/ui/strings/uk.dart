@@ -4022,11 +4022,6 @@ final class UkrainianStrings extends Strings {
   @override
   String get ocrAreaAction => 'Текст ділянки';
   @override
-  String get ocrAreaNotReady =>
-      'Розпізнавання тексту ще не налаштоване. Розпізнайте файл один раз '
-      'або відкрийте Налаштування, Розпізнавання тексту, щоб завантажити '
-      'рушій і мову.';
-  @override
   String get ocrAreaNothing => 'Текст не знайдено.';
 
   @override

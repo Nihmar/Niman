@@ -4049,11 +4049,6 @@ final class RomanianStrings extends Strings {
   @override
   String get ocrAreaAction => 'Textul unei zone';
   @override
-  String get ocrAreaNotReady =>
-      'Recunoașterea textului nu este încă pregătită. Recunoaște un '
-      'fișier o dată sau deschide Setări, Recunoașterea textului, pentru '
-      'a descărca motorul și o limbă.';
-  @override
   String get ocrAreaNothing => 'Nu s-a găsit text.';
 
   @override

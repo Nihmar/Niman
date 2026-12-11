@@ -4015,11 +4015,6 @@ final class ItalianStrings extends Strings {
   @override
   String get ocrAreaAction => "Testo di un'area";
   @override
-  String get ocrAreaNotReady =>
-      'Il riconoscimento del testo non è ancora pronto. Riconosci un file '
-      'una volta, oppure apri Impostazioni, Riconoscimento del testo, per '
-      'scaricare il motore e una lingua.';
-  @override
   String get ocrAreaNothing => 'Nessun testo trovato.';
 
   @override

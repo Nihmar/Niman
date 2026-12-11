@@ -4030,11 +4030,6 @@ final class DutchStrings extends Strings {
   @override
   String get ocrAreaAction => 'Tekst van een gebied';
   @override
-  String get ocrAreaNotReady =>
-      'Tekstherkenning is nog niet ingesteld. Herken één keer een '
-      'bestand, of open Instellingen, Tekstherkenning, om de engine en '
-      'een taal te downloaden.';
-  @override
   String get ocrAreaNothing => 'Geen tekst gevonden.';
 
   @override

@@ -4109,11 +4109,6 @@ final class GreekStrings extends Strings {
   @override
   String get ocrAreaAction => 'Κείμενο περιοχής';
   @override
-  String get ocrAreaNotReady =>
-      'Η αναγνώριση κειμένου δεν έχει ρυθμιστεί ακόμη. Αναγνωρίστε ένα '
-      'αρχείο μία φορά ή ανοίξτε Ρυθμίσεις, Αναγνώριση κειμένου, για να '
-      'κατεβάσετε τη μηχανή και μια γλώσσα.';
-  @override
   String get ocrAreaNothing => 'Δεν βρέθηκε κείμενο.';
 
   @override

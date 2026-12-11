@@ -3940,11 +3940,6 @@ final class TurkishStrings extends Strings {
   @override
   String get ocrAreaAction => 'Bir alanın metni';
   @override
-  String get ocrAreaNotReady =>
-      'Metin tanıma henüz kurulmadı. Bir dosyayı bir kez tanıyın veya '
-      'motoru ve bir dili indirmek için Ayarlar, Metin tanıma bölümünü '
-      'açın.';
-  @override
   String get ocrAreaNothing => 'Metin bulunamadı.';
 
   @override

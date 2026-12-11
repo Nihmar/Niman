@@ -3962,11 +3962,6 @@ final class DanishStrings extends Strings {
   @override
   String get ocrAreaAction => 'Tekst fra et område';
   @override
-  String get ocrAreaNotReady =>
-      'Genkendelse af tekst er ikke sat op endnu. Genkend en fil én gang, '
-      'eller åbn Indstillinger, Tekstgenkendelse, for at hente motoren og '
-      'et sprog.';
-  @override
   String get ocrAreaNothing => 'Ingen tekst fundet.';
 
   @override

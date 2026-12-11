@@ -4001,11 +4001,6 @@ final class BulgarianStrings extends Strings {
   @override
   String get ocrAreaAction => 'Текст от област';
   @override
-  String get ocrAreaNotReady =>
-      'Разпознаването на текст още не е настроено. Разпознайте файл '
-      'веднъж или отворете Настройки, Разпознаване на текст, за да '
-      'изтеглите машината и език.';
-  @override
   String get ocrAreaNothing => 'Не е намерен текст.';
 
   @override

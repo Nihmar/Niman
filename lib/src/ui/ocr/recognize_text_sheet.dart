@@ -6,13 +6,12 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/core/download/downloadable.dart';
-import 'package:niman/src/ocr/ocr_engine_build.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/ocr/ocr_language.dart';
 import 'package:niman/src/ocr/ocr_sidecar.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/menu_choice_button.dart';
+import 'package:niman/src/ui/ocr/ocr_download_notice.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -255,7 +254,7 @@ final class _RecognizeFormState extends State<_RecognizeForm> {
           ),
           if (missing.isNotEmpty) ...[
             const SizedBox(height: 16),
-            _Download(missing: missing),
+            OcrDownloadNotice(missing: missing),
           ],
           const SizedBox(height: 12),
           Row(
@@ -302,59 +301,6 @@ final class _HasText extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(child: Text(text, style: theme.textTheme.bodyMedium)),
       ],
-    );
-  }
-}
-
-/// What a first recognition downloads: the total, and each piece.
-final class _Download extends StatelessWidget {
-  const new({required this.missing});
-
-  final List<Downloadable> missing;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final total = missing.fold(0, (sum, item) => sum + item.bytes);
-    final pieces = [
-      for (final item in missing)
-        '${switch (item) {
-          OcrLanguageFile(:final language) => language.native,
-          OcrEngineBuild() => AppStrings.ocrEngineTitle,
-          _ => item.id,
-        }} ${AppStrings.byteSize(item.bytes)}',
-    ].join(' · ');
-    return DecoratedBox(
-      key: const Key('recognize-download'),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(Icons.download_outlined, color: theme.colorScheme.tertiary),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(AppStrings.ocrNeedsDownload(AppStrings.byteSize(total))),
-                  const SizedBox(height: 2),
-                  Text(
-                    '$pieces. ${AppStrings.ocrNeedsDownloadHint}',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

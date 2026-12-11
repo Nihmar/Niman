@@ -4010,11 +4010,6 @@ final class FinnishStrings extends Strings {
   @override
   String get ocrAreaAction => 'Alueen teksti';
   @override
-  String get ocrAreaNotReady =>
-      'Tekstintunnistusta ei ole vielä otettu käyttöön. Tunnista tiedosto '
-      'kerran tai avaa Asetukset, Tekstintunnistus, ja lataa moottori ja '
-      'kieli.';
-  @override
   String get ocrAreaNothing => 'Tekstiä ei löytynyt.';
 
   @override

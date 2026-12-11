@@ -4012,11 +4012,6 @@ final class AlbanianStrings extends Strings {
   @override
   String get ocrAreaAction => 'Teksti i një zone';
   @override
-  String get ocrAreaNotReady =>
-      'Njohja e tekstit nuk është ngritur ende. Njih një skedar një herë, '
-      'ose hap Cilësimet, Njohja e tekstit, për të shkarkuar motorin dhe '
-      'një gjuhë.';
-  @override
   String get ocrAreaNothing => 'Nuk u gjet tekst.';
 
   @override

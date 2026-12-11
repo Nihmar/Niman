@@ -3978,10 +3978,6 @@ final class IcelandicStrings extends Strings {
   @override
   String get ocrAreaAction => 'Texti svæðis';
   @override
-  String get ocrAreaNotReady =>
-      'Textagreining er ekki uppsett enn. Greindu skrá einu sinni eða '
-      'opnaðu Stillingar, Textagreining, til að sækja vélina og tungumál.';
-  @override
   String get ocrAreaNothing => 'Enginn texti fannst.';
 
   @override

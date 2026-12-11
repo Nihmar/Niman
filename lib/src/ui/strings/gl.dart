@@ -4007,11 +4007,6 @@ final class GalicianStrings extends Strings {
   @override
   String get ocrAreaAction => 'Texto dunha área';
   @override
-  String get ocrAreaNotReady =>
-      'O recoñecemento de texto aínda non está listo. Recoñece un '
-      'ficheiro unha vez, ou abre Axustes, Recoñecemento de texto, para '
-      'descargar o motor e un idioma.';
-  @override
   String get ocrAreaNothing => 'Non se atopou texto.';
 
   @override

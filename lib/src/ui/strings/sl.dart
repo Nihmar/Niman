@@ -4005,11 +4005,6 @@ final class SlovenianStrings extends Strings {
   @override
   String get ocrAreaAction => 'Besedilo območja';
   @override
-  String get ocrAreaNotReady =>
-      'Prepoznavanje besedila še ni nastavljeno. Enkrat prepoznajte '
-      'datoteko ali odprite Nastavitve, Prepoznavanje besedila, in '
-      'prenesite motor in jezik.';
-  @override
   String get ocrAreaNothing => 'Besedila ni bilo mogoče najti.';
 
   @override

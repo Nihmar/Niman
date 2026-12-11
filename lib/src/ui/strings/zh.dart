@@ -3569,8 +3569,6 @@ final class ChineseStrings extends Strings {
   @override
   String get ocrAreaAction => '区域文字';
   @override
-  String get ocrAreaNotReady => '文字识别尚未设置。请先识别一次文件，或在设置的文字识别中下载引擎和语言。';
-  @override
   String get ocrAreaNothing => '未找到文字。';
 
   @override

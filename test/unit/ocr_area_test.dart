@@ -162,6 +162,44 @@ void main() {
       },
     );
 
+    test(
+      'says what is missing, as what a download would fetch (#1479)',
+      () async {
+        final reader = OcrAreaReader(installation: installation);
+        try {
+          await reader.read(_picture());
+          fail('the languages are not there');
+        } on OcrNotReady catch (lack) {
+          final names = [for (final item in lack.missing) item.id];
+          expect(names, [
+            for (final language in reader.languages)
+              language.file(OcrQuality.fast)!.id,
+          ]);
+          expect(lack.missing.every((item) => item.bytes > 0), isTrue);
+        }
+      },
+    );
+
+    test(
+      'a download of nothing is done, and of what does not come fails',
+      () async {
+        installLanguages();
+        await installation.rescan();
+        final reader = OcrAreaReader(installation: installation);
+        await reader.download(const []);
+        // A language file taken away is still missing: the reader says so.
+        final file = File(
+          p.join(
+            dir.path,
+            reader.languages.first.file(OcrQuality.fast)!.fileName,
+          ),
+        )..deleteSync();
+        expect(file.existsSync(), isFalse);
+        await installation.rescan();
+        await expectLater(reader.download(const []), throwsStateError);
+      },
+    );
+
     test('says what is missing, and starts nothing', () async {
       var started = false;
       final reader = OcrAreaReader(
@@ -172,7 +210,16 @@ void main() {
               throw StateError('no');
             },
       );
-      await expectLater(reader.read(_picture()), throwsA(isA<OcrNotReady>()));
+      await expectLater(
+        reader.read(_picture()),
+        throwsA(
+          isA<OcrNotReady>().having(
+            (lack) => lack.missing,
+            'missing',
+            isNotEmpty,
+          ),
+        ),
+      );
       expect(started, isFalse);
     });
   });

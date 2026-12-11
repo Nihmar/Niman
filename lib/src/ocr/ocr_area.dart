@@ -5,23 +5,25 @@ library;
 
 import 'dart:ui';
 
+import 'package:niman/src/core/download/downloadable.dart';
 import 'package:niman/src/ocr/ocr_installation.dart';
 import 'package:niman/src/ocr/ocr_language.dart';
 import 'package:niman/src/ocr/ocr_line.dart';
 import 'package:niman/src/ocr/ocr_page_source.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
 
-/// Said when the engine or a language is not on the device: reading an area
-/// downloads nothing, the settings and recognizing a file do.
+/// Said when the engine or a language is not on the device. Reading an area
+/// downloads nothing by itself: the caller says what is missing, and asks
+/// before it is fetched ([OcrTextReader.download]).
 final class OcrNotReady implements Exception {
-  /// What is missing: the engine, or the languages' names.
+  /// What is missing: the engine, and the languages' files.
   const new(this.missing);
 
-  /// The names of what is missing.
-  final List<String> missing;
+  /// What is missing, with its size.
+  final List<Downloadable> missing;
 
   @override
-  String toString() => 'OcrNotReady($missing)';
+  String toString() => 'OcrNotReady(${[for (final m in missing) m.id]})';
 }
 
 /// The text of [lines], a paragraph to a block: the lines of a paragraph
@@ -58,6 +60,10 @@ abstract interface class OcrTextReader {
   /// The text of [pixels], [area] of them (fractions of their width and
   /// height) when given.
   Future<String> read(OcrPixels pixels, {Rect? area});
+
+  /// Downloads what an [OcrNotReady] said is missing; throws when it could
+  /// not be had.
+  Future<void> download(List<Downloadable> missing);
 }
 
 /// Reads images with the installation's engine and languages.
@@ -90,11 +96,13 @@ final class OcrAreaReader implements OcrTextReader {
     final langs = languages;
     final missing = installation.missingFor(langs);
     if (missing.isNotEmpty) {
-      throw OcrNotReady([for (final item in missing) item.id]);
+      throw OcrNotReady(missing);
     }
     final engine = installation.engine;
     final datapath = installation.datapath(installation.settings.quality);
-    if (engine == null || datapath == null) throw const OcrNotReady(['engine']);
+    if (engine == null || datapath == null) {
+      throw OcrNotReady(installation.missingFor(langs));
+    }
     final wanted = area == null ? pixels : await cropOcrPixels(pixels, area);
     final recognizer = await _start(
       engine: engine.name,
@@ -105,6 +113,15 @@ final class OcrAreaReader implements OcrTextReader {
       return ocrLinesText(await recognizer.recognize(wanted));
     } finally {
       recognizer.close();
+    }
+  }
+
+  @override
+  Future<void> download(List<Downloadable> missing) async {
+    await installation.downloadAll(missing);
+    // What did not come is not there to read with.
+    if (installation.missingFor(languages).isNotEmpty) {
+      throw StateError('the download did not complete');
     }
   }
 }

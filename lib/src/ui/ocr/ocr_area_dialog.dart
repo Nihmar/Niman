@@ -7,11 +7,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:niman/src/core/download/downloadable.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/ocr/ocr_area.dart';
 import 'package:niman/src/ocr/ocr_installation_provider.dart';
 import 'package:niman/src/ocr/ocr_page_source.dart';
 import 'package:niman/src/ui/dictionary_lookup_flow.dart';
+import 'package:niman/src/ui/ocr/ocr_download_notice.dart';
 import 'package:niman/src/ui/strings.dart';
 
 const AppLogger _log = AppLogger(name: 'ocr');
@@ -33,19 +35,28 @@ Future<void> showOcrAreaText(
   return showDialog<void>(
     context: context,
     builder: (context) => _OcrAreaDialog(
-      text: () async => await read.read(await pixels(), area: area),
+      reader: read,
+      pixels: pixels,
+      area: area,
       onAnnotate: onAnnotate,
     ),
   );
 }
 
 /// What the dialog is showing.
-enum _Stage { reading, text, nothing, notReady, failed }
+enum _Stage { reading, download, downloading, text, nothing, failed }
 
 final class _OcrAreaDialog extends StatefulWidget {
-  const new({required this.text, this.onAnnotate});
+  const new({
+    required this.reader,
+    required this.pixels,
+    required this.area,
+    this.onAnnotate,
+  });
 
-  final Future<String> Function() text;
+  final OcrTextReader reader;
+  final Future<OcrPixels> Function() pixels;
+  final Rect? area;
   final void Function(String text)? onAnnotate;
 
   @override
@@ -57,6 +68,9 @@ final class _OcrAreaDialogState extends State<_OcrAreaDialog> {
   String _text = '';
   String _selected = '';
 
+  /// What the engine or the languages still lack, when they do.
+  List<Downloadable> _missing = const [];
+
   @override
   void initState() {
     super.initState();
@@ -65,18 +79,42 @@ final class _OcrAreaDialogState extends State<_OcrAreaDialog> {
 
   Future<void> _read() async {
     try {
-      final text = await widget.text();
+      final text = await widget.reader.read(
+        await widget.pixels(),
+        area: widget.area,
+      );
       if (!mounted) return;
       setState(() {
         _text = text.trim();
         _stage = _text.isEmpty ? _Stage.nothing : _Stage.text;
       });
-    } on OcrNotReady {
-      if (mounted) setState(() => _stage = _Stage.notReady);
+    } on OcrNotReady catch (lack) {
+      // Said in place, with its size, as the Recognize text sheet says it:
+      // the reader decides whether to fetch it (#1479).
+      if (!mounted) return;
+      setState(() {
+        _missing = lack.missing;
+        _stage = _Stage.download;
+      });
     } on Object catch (error) {
       _log.warning('the area could not be read: $error');
       if (mounted) setState(() => _stage = _Stage.failed);
     }
+  }
+
+  /// Downloads what was missing, then reads the area again.
+  Future<void> _download() async {
+    setState(() => _stage = _Stage.downloading);
+    try {
+      await widget.reader.download(_missing);
+    } on Object catch (error) {
+      _log.warning('the download did not complete: $error');
+      if (mounted) setState(() => _stage = _Stage.failed);
+      return;
+    }
+    if (!mounted) return;
+    setState(() => _stage = _Stage.reading);
+    await _read();
   }
 
   /// What a look-up or a copy takes: the words selected, else the whole.
@@ -113,9 +151,23 @@ final class _OcrAreaDialogState extends State<_OcrAreaDialog> {
             AppStrings.ocrAreaNothing,
             key: const Key('ocr-area-nothing'),
           ),
-          _Stage.notReady => Text(
-            AppStrings.ocrAreaNotReady,
-            key: const Key('ocr-area-not-ready'),
+          _Stage.download when _missing.isEmpty => Text(
+            AppStrings.ocrEngineUnavailable,
+            key: const Key('ocr-area-unavailable'),
+          ),
+          _Stage.download => OcrDownloadNotice(
+            key: const Key('ocr-area-download'),
+            missing: _missing,
+          ),
+          _Stage.downloading => Column(
+            key: const Key('ocr-area-downloading'),
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(AppStrings.ocrPreparing),
+              const SizedBox(height: 12),
+              const LinearProgressIndicator(),
+            ],
           ),
           _Stage.failed => Text(
             AppStrings.ocrFailed,
@@ -125,6 +177,12 @@ final class _OcrAreaDialogState extends State<_OcrAreaDialog> {
         },
       ),
       actions: [
+        if (_stage == _Stage.download && _missing.isNotEmpty)
+          FilledButton(
+            key: const Key('ocr-area-download-button'),
+            onPressed: () => unawaited(_download()),
+            child: Text(AppStrings.ocrDownloadAndRecognize),
+          ),
         if (_stage == _Stage.text) ...[
           TextButton(
             key: const Key('ocr-area-copy'),

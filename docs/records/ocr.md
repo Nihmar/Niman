@@ -274,10 +274,13 @@ pixels (a picture's, a PDF page's, a comic page's bytes through
 (`cropOcrPixels`), a worker is started the queue's way (`startOcrWorker`) and
 closed after, and the lines come back as text (`ocrLinesText`: a paragraph's
 lines joined by a space, a word broken at the line's end joined whole, the
-paragraphs by a blank line). It does not download: an engine or a language
-missing is an `OcrNotReady`, which the dialog (`ui/ocr/ocr_area_dialog.dart`)
-turns into the sentence that says where to get them - a download needs the
-size and the languages chosen, which the Recognize text sheet asks. The
+paragraphs by a blank line). It does not download by itself: an engine or a language
+missing is an `OcrNotReady` carrying what is missing, which the dialog
+(`ui/ocr/ocr_area_dialog.dart`) shows in place with its size
+(`OcrDownloadNotice`, the notice of the Recognize text sheet) and a
+*Download and recognize* button; the reader's `download` fetches it with the
+installation's own downloader and the dialog reads the area again. A platform
+that has no engine to download says so instead. The
 picture and the PDF page are framed in `ui/ocr/ocr_area_flows.dart` with the
 crop frame of the picture editor (`picture_crop_overlay.dart`); a comic's area
 is the one already drawn for annotating, and the pair-asking menu is the

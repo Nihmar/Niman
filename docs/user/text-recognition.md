@@ -60,9 +60,12 @@ text** in the menu of an area you drew on a page (see
 reads just that area. In a library the dialog also offers **Annotate**: the
 annotation of the page or the area quotes the text, with the picture.
 
-This uses the engine and the language that **Recognize text** and Settings
-download: with none on the device the dialog says so, and nothing is
-downloaded for it. The same engine and languages read it, on every platform.
+This uses the engine and the languages that **Recognize text** and Settings
+download. With them not yet on the device the dialog says what is missing and
+how big it is — the same notice as the Recognize text sheet — and nothing is
+fetched until you press **Download and recognize**; the area is then read as
+soon as it has come. The same engine and languages read it, on every
+platform.
 
 ## The scan and its text
 

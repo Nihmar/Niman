@@ -4020,11 +4020,6 @@ final class BelarusianStrings extends Strings {
   @override
   String get ocrAreaAction => 'Тэкст вобласці';
   @override
-  String get ocrAreaNotReady =>
-      'Распазнаванне тэксту яшчэ не гатова. Распазнайце файл адзін раз '
-      'або адкрыйце Налады, Распазнаванне тэксту, каб спампаваць рухавік '
-      'і мову.';
-  @override
   String get ocrAreaNothing => 'Тэкст не знойдзены.';
 
   @override

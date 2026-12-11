@@ -2163,9 +2163,6 @@ abstract base class Strings {
   /// Reads the text of a part of the picture, page or comic page.
   String get ocrAreaAction;
 
-  /// Said when the engine or a language is not on the device.
-  String get ocrAreaNotReady;
-
   /// Said when the area held no text.
   String get ocrAreaNothing;
 

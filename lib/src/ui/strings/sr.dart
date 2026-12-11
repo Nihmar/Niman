@@ -4002,11 +4002,6 @@ final class SerbianStrings extends Strings {
   @override
   String get ocrAreaAction => 'Текст области';
   @override
-  String get ocrAreaNotReady =>
-      'Препознавање текста још није подешено. Препознајте датотеку једном '
-      'или отворите Подешавања, Препознавање текста, да преузмете '
-      'механизам и језик.';
-  @override
   String get ocrAreaNothing => 'Текст није пронађен.';
 
   @override

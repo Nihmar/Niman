@@ -3934,10 +3934,6 @@ final class HindiStrings extends Strings {
   @override
   String get ocrAreaAction => 'क्षेत्र का पाठ';
   @override
-  String get ocrAreaNotReady =>
-      'पाठ पहचान अभी तैयार नहीं है। एक बार कोई फ़ाइल पहचानें, या इंजन और '
-      'भाषा डाउनलोड करने के लिए सेटिंग्स, पाठ पहचान खोलें।';
-  @override
   String get ocrAreaNothing => 'कोई पाठ नहीं मिला।';
 
   @override

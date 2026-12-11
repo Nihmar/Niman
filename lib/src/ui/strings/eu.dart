@@ -4022,11 +4022,6 @@ final class BasqueStrings extends Strings {
   @override
   String get ocrAreaAction => 'Eremu baten testua';
   @override
-  String get ocrAreaNotReady =>
-      'Testu-ezagutza ez dago oraindik prest. Ezagutu fitxategi bat '
-      'behin, edo ireki Ezarpenak, Testu-ezagutza, motorra eta hizkuntza '
-      'bat deskargatzeko.';
-  @override
   String get ocrAreaNothing => 'Ez da testurik aurkitu.';
 
   @override

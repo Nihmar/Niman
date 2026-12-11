@@ -3998,11 +3998,6 @@ final class HungarianStrings extends Strings {
   @override
   String get ocrAreaAction => 'Egy terület szövege';
   @override
-  String get ocrAreaNotReady =>
-      'A szövegfelismerés még nincs beállítva. Ismerj fel egyszer egy '
-      'fájlt, vagy nyisd meg a Beállítások, Szövegfelismerés részt a '
-      'motor és egy nyelv letöltéséhez.';
-  @override
   String get ocrAreaNothing => 'Nem található szöveg.';
 
   @override
