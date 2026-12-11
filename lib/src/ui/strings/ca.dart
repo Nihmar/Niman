@@ -691,6 +691,8 @@ final class CatalanStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Tanca la nota actual';
   @override
+  String get shortcutReopenTab => 'Reobre la pestanya tancada';
+  @override
   String get shortcutNextTab => 'Nota oberta següent';
   @override
   String get shortcutPreviousTab => 'Nota oberta anterior';

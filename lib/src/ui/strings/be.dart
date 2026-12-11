@@ -682,6 +682,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Закрыць бягучую нататку';
   @override
+  String get shortcutReopenTab => 'Аднавіць закрытую ўкладку';
+  @override
   String get shortcutNextTab => 'Наступная адкрытая нататка';
   @override
   String get shortcutPreviousTab => 'Папярэдняя адкрытая нататка';

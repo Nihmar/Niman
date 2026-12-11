@@ -145,6 +145,56 @@ void main() {
     expect(find.byType(NoteView), findsNothing);
   });
 
+  // #1452: the tab closed by mistake comes back, from the tab menu and from
+  // the palette, where the note was left; a note gone since is skipped.
+  testWidgets('Reopen closed tab brings the last closed back (#1452)', (
+    tester,
+  ) async {
+    await pumpShell(tester);
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+    await ctrlClick(tester, noteRow('beta.md'));
+    await ctrlClick(tester, noteRow('gamma.md'));
+    await tester.tap(find.byKey(const Key('note-tab-close-2')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('note-tab-close-1')));
+    await settle(tester);
+    expect(tabs(), ['alpha.md']);
+
+    Future<void> menuReopen() async {
+      await tester.tap(
+        find.byKey(const Key('note-tab-0')),
+        buttons: kSecondaryButton,
+      );
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('tab-menu-reopenClosed')));
+      await settle(tester);
+    }
+
+    await menuReopen();
+    expect(tabs(), ['alpha.md', 'beta.md']);
+    expect(controller.workspace.activePath, 'beta.md');
+
+    // The palette runs the same command; gamma is gone from the library.
+    await controller.delete('gamma.md');
+    await settle(tester);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyP);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await settle(tester);
+    await tester.enterText(
+      find.byKey(const Key('palette-field')),
+      'reopen closed',
+    );
+    await settle(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await settle(tester);
+    expect(tabs(), ['alpha.md', 'beta.md'], reason: 'nothing left to reopen');
+    expect(controller.workspace.closedTabs.isEmpty, isTrue);
+  });
+
   testWidgets('Ctrl+Tab and Ctrl+Shift+Tab go round the tabs', (tester) async {
     await pumpShell(tester);
     await tester.tap(noteRow('alpha.md'));

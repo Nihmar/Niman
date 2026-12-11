@@ -678,6 +678,8 @@ final class EstonianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Sulge praegune märge';
   @override
+  String get shortcutReopenTab => 'Ava suletud vahekaart uuesti';
+  @override
   String get shortcutNextTab => 'Järgmine avatud märge';
   @override
   String get shortcutPreviousTab => 'Eelmine avatud märge';

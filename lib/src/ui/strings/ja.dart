@@ -645,6 +645,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get shortcutCloseTab => '現在のノートを閉じる';
   @override
+  String get shortcutReopenTab => '閉じたタブを開き直す';
+  @override
   String get shortcutNextTab => '次の開いているノート';
   @override
   String get shortcutPreviousTab => '前の開いているノート';

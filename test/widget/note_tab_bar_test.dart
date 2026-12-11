@@ -234,6 +234,22 @@ void main() {
     closed.clear();
     await menu('tab-menu-close-all');
     expect(closed, [2, 1, 0]);
+    // Nothing was closed before: the entry is there, and disabled (#1452).
+    await tester.tap(
+      find.byKey(const Key('note-tab-0')),
+      buttons: kSecondaryButton,
+    );
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<PopupMenuItem<String>>(
+            find.byKey(const Key('tab-menu-reopenClosed')),
+          )
+          .enabled,
+      isFalse,
+    );
+    await tester.tapAt(const Offset(2, 2));
+    await tester.pumpAndSettle();
     await menu('tab-menu-copyPath', tab: 2);
     await menu('tab-menu-copyWikilink', tab: 2);
     await menu('tab-menu-history', tab: 1);

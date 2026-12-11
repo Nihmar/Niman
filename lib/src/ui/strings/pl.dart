@@ -690,6 +690,8 @@ final class PolishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zamknij bieżącą notatkę';
   @override
+  String get shortcutReopenTab => 'Otwórz ponownie zamkniętą kartę';
+  @override
   String get shortcutNextTab => 'Następna otwarta notatka';
   @override
   String get shortcutPreviousTab => 'Poprzednia otwarta notatka';

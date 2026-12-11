@@ -683,6 +683,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Закрити поточну нотатку';
   @override
+  String get shortcutReopenTab => 'Відкрити закриту вкладку знову';
+  @override
   String get shortcutNextTab => 'Наступна відкрита нотатка';
   @override
   String get shortcutPreviousTab => 'Попередня відкрита нотатка';

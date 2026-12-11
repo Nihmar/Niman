@@ -683,6 +683,8 @@ final class BasqueStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Itxi uneko oharra';
   @override
+  String get shortcutReopenTab => 'Berrireki itxitako fitxa';
+  @override
   String get shortcutNextTab => 'Hurrengo ohar irekia';
   @override
   String get shortcutPreviousTab => 'Aurreko ohar irekia';

@@ -67,6 +67,10 @@ enum AppCommand {
   /// Close the note showing, its tab with it (#23).
   closeTab,
 
+  /// Bring back the tab closed last (#1452). No key by default:
+  /// `Ctrl+Shift+T`, the browsers' own, is typewriter mode here.
+  reopenClosedTab,
+
   /// Show the next open note's tab.
   nextTab,
 
@@ -660,6 +664,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.journalCalendar => AppStrings.journalShowCalendar,
   AppCommand.toggleSidebar => AppStrings.shortcutToggleSidebar,
   AppCommand.closeTab => AppStrings.shortcutCloseTab,
+  AppCommand.reopenClosedTab => AppStrings.shortcutReopenTab,
   AppCommand.nextTab => AppStrings.shortcutNextTab,
   AppCommand.previousTab => AppStrings.shortcutPreviousTab,
   AppCommand.noteBack => AppStrings.shortcutNoteBack,

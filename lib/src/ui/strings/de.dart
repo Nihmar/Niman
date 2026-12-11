@@ -690,6 +690,8 @@ final class GermanStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Aktuelle Notiz schließen';
   @override
+  String get shortcutReopenTab => 'Geschlossenen Tab wieder öffnen';
+  @override
   String get shortcutNextTab => 'Nächste offene Notiz';
   @override
   String get shortcutPreviousTab => 'Vorherige offene Notiz';

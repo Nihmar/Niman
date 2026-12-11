@@ -683,6 +683,8 @@ final class CzechStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zavřít aktuální poznámku';
   @override
+  String get shortcutReopenTab => 'Znovu otevřít zavřenou kartu';
+  @override
   String get shortcutNextTab => 'Další otevřená poznámka';
   @override
   String get shortcutPreviousTab => 'Předchozí otevřená poznámka';

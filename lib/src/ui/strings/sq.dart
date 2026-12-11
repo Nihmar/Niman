@@ -684,6 +684,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Mbyll shënimin aktual';
   @override
+  String get shortcutReopenTab => 'Rihap skedën e mbyllur';
+  @override
   String get shortcutNextTab => 'Shënimi i hapur pasues';
   @override
   String get shortcutPreviousTab => 'Shënimi i hapur paraardhës';

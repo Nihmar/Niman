@@ -531,6 +531,7 @@ final class AppStrings {
   static String get shortcutNewAudio => _s.shortcutNewAudio;
   static String get shortcutToggleSidebar => _s.shortcutToggleSidebar;
   static String get shortcutCloseTab => _s.shortcutCloseTab;
+  static String get shortcutReopenTab => _s.shortcutReopenTab;
   static String get shortcutNextTab => _s.shortcutNextTab;
   static String get shortcutPreviousTab => _s.shortcutPreviousTab;
   static String get shortcutNoteBack => _s.shortcutNoteBack;

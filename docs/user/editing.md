@@ -148,6 +148,17 @@ motion keeps the ellipsis instead.
 - **Closing** is by the tab's **×**, a middle click, or `Ctrl+W`. The tab
   to the right takes its place. A tab's right-click menu also closes the
   **others**, those **to the right**, or **all** of the pane's.
+- **Reopening.** A tab closed by mistake comes back: **Reopen closed tab**
+  in the tab's menu and in the command palette brings back the last one
+  closed, in the pane it was in and where the note was left (caret and
+  scroll), and each further use the one before it. The last twenty are
+  kept, and survive a restart. A note that is gone from disk since is
+  skipped, and so is one open again by another way. A tab closed because
+  its note was deleted is not kept, nor one the phone closed to stay
+  within its open notes. The command has no key by default, because
+  `Ctrl/⌘+Shift+T`, the browsers' key for it, is typewriter mode here;
+  Settings → Keyboard shortcuts can give it one. On a phone, where the
+  tabs are the open-notes switcher, the palette's command does the same.
 - **The tab's note.** The same menu has **Reveal in tree**, **Copy path**
   (the library path), **Copy as wikilink** (`[[Name]]`, in the shortest
   form that names the note alone, as the `[[` suggester writes it),

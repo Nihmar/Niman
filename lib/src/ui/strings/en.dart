@@ -681,6 +681,8 @@ final class EnglishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Close the current note';
   @override
+  String get shortcutReopenTab => 'Reopen closed tab';
+  @override
   String get shortcutNextTab => 'Next open note';
   @override
   String get shortcutPreviousTab => 'Previous open note';

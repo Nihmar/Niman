@@ -687,6 +687,8 @@ final class SwedishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Stäng den aktuella anteckningen';
   @override
+  String get shortcutReopenTab => 'Öppna stängd flik igen';
+  @override
   String get shortcutNextTab => 'Nästa öppna anteckning';
   @override
   String get shortcutPreviousTab => 'Föregående öppna anteckning';

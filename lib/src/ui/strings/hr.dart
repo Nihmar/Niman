@@ -685,6 +685,8 @@ final class CroatianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zatvori trenutačnu bilješku';
   @override
+  String get shortcutReopenTab => 'Ponovno otvori zatvorenu karticu';
+  @override
   String get shortcutNextTab => 'Sljedeća otvorena bilješka';
   @override
   String get shortcutPreviousTab => 'Prethodna otvorena bilješka';

@@ -682,6 +682,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Uždaryti dabartinį užrašą';
   @override
+  String get shortcutReopenTab => 'Atkurti uždarytą kortelę';
+  @override
   String get shortcutNextTab => 'Kitas atvertas užrašas';
   @override
   String get shortcutPreviousTab => 'Ankstesnis atvertas užrašas';

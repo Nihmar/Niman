@@ -678,6 +678,8 @@ final class LatvianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Aizvērt pašreizējo piezīmi';
   @override
+  String get shortcutReopenTab => 'Atvērt aizvērto cilni vēlreiz';
+  @override
   String get shortcutNextTab => 'Nākamā atvērtā piezīme';
   @override
   String get shortcutPreviousTab => 'Iepriekšējā atvērtā piezīme';

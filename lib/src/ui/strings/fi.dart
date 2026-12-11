@@ -684,6 +684,8 @@ final class FinnishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Sulje nykyinen muistiinpano';
   @override
+  String get shortcutReopenTab => 'Avaa suljettu välilehti uudelleen';
+  @override
   String get shortcutNextTab => 'Seuraava avoin muistiinpano';
   @override
   String get shortcutPreviousTab => 'Edellinen avoin muistiinpano';

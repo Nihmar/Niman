@@ -687,6 +687,8 @@ final class GalicianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Pechar a nota actual';
   @override
+  String get shortcutReopenTab => 'Reabrir a lapela pechada';
+  @override
   String get shortcutNextTab => 'Seguinte nota aberta';
   @override
   String get shortcutPreviousTab => 'Nota aberta anterior';

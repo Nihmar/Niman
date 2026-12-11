@@ -686,6 +686,8 @@ final class HungarianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Az aktuális jegyzet bezárása';
   @override
+  String get shortcutReopenTab => 'Bezárt lap újranyitása';
+  @override
   String get shortcutNextTab => 'Következő megnyitott jegyzet';
   @override
   String get shortcutPreviousTab => 'Előző megnyitott jegyzet';

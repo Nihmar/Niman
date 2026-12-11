@@ -165,6 +165,7 @@ final class ShellTabRows {
           ? (index) => workspace.moveToOtherPane(pane, index)
           : null,
       pane: pane,
+      canReopenClosed: !w.closedTabs.isEmpty,
       onDrop: (drag, at) => _dropTab(drag, pane, at),
       filler: filler,
       onTabAction: (index, action, anchor) =>

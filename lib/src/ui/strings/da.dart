@@ -683,6 +683,8 @@ final class DanishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Luk den aktuelle note';
   @override
+  String get shortcutReopenTab => 'Genåbn lukket fane';
+  @override
   String get shortcutNextTab => 'Næste åbne note';
   @override
   String get shortcutPreviousTab => 'Forrige åbne note';

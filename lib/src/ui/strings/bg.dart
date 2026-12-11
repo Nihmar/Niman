@@ -690,6 +690,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Затвори текущата бележка';
   @override
+  String get shortcutReopenTab => 'Отвори отново затворения раздел';
+  @override
   String get shortcutNextTab => 'Следваща отворена бележка';
   @override
   String get shortcutPreviousTab => 'Предишна отворена бележка';

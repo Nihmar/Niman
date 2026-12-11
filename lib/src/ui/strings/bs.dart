@@ -688,6 +688,8 @@ final class BosnianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zatvori trenutnu bilješku';
   @override
+  String get shortcutReopenTab => 'Ponovo otvori zatvorenu karticu';
+  @override
   String get shortcutNextTab => 'Sljedeća otvorena bilješka';
   @override
   String get shortcutPreviousTab => 'Prethodna otvorena bilješka';

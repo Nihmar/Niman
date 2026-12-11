@@ -694,6 +694,8 @@ final class RomanianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Închide nota curentă';
   @override
+  String get shortcutReopenTab => 'Redeschide fila închisă';
+  @override
   String get shortcutNextTab => 'Nota deschisă următoare';
   @override
   String get shortcutPreviousTab => 'Nota deschisă anterioară';

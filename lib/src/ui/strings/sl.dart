@@ -688,6 +688,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zapri trenutni zapisek';
   @override
+  String get shortcutReopenTab => 'Znova odpri zaprt zavihek';
+  @override
   String get shortcutNextTab => 'Naslednji odprti zapisek';
   @override
   String get shortcutPreviousTab => 'Prejšnji odprti zapisek';

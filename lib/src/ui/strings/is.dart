@@ -681,6 +681,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Loka núverandi minnispunkti';
   @override
+  String get shortcutReopenTab => 'Opna lokaðan flipa aftur';
+  @override
   String get shortcutNextTab => 'Næsti opni minnispunktur';
   @override
   String get shortcutPreviousTab => 'Fyrri opni minnispunktur';

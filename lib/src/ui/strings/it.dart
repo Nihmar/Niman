@@ -694,6 +694,8 @@ final class ItalianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Chiudi la nota corrente';
   @override
+  String get shortcutReopenTab => 'Riapri la scheda chiusa';
+  @override
   String get shortcutNextTab => 'Nota aperta successiva';
   @override
   String get shortcutPreviousTab => 'Nota aperta precedente';

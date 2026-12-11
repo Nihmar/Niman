@@ -690,6 +690,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Затвори ја тековната белешка';
   @override
+  String get shortcutReopenTab => 'Повторно отвори го затворениот јазичок';
+  @override
   String get shortcutNextTab => 'Следна отворена белешка';
   @override
   String get shortcutPreviousTab => 'Претходна отворена белешка';

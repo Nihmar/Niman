@@ -371,6 +371,7 @@ abstract base class Strings {
   String get shortcutNewAudio;
   String get shortcutToggleSidebar;
   String get shortcutCloseTab;
+  String get shortcutReopenTab;
   String get shortcutNextTab;
   String get shortcutPreviousTab;
   String get shortcutNoteBack;

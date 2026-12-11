@@ -690,6 +690,8 @@ final class SpanishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Cerrar la nota actual';
   @override
+  String get shortcutReopenTab => 'Reabrir la pestaña cerrada';
+  @override
   String get shortcutNextTab => 'Siguiente nota abierta';
   @override
   String get shortcutPreviousTab => 'Nota abierta anterior';

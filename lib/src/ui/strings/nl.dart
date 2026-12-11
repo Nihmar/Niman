@@ -690,6 +690,8 @@ final class DutchStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Huidige notitie sluiten';
   @override
+  String get shortcutReopenTab => 'Gesloten tabblad heropenen';
+  @override
   String get shortcutNextTab => 'Volgende open notitie';
   @override
   String get shortcutPreviousTab => 'Vorige open notitie';

@@ -15,6 +15,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/ui/marquee_text.dart';
+import 'package:niman/src/ui/note_tab_menu.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -44,6 +45,10 @@ enum NoteTabAction {
   /// Copies the note as a `[[wikilink]]` (#1451).
   copyWikilink,
 
+  /// Brings back the tab closed last (#1452): not about the tab it is
+  /// chosen on.
+  reopenClosed,
+
   /// Renames the note.
   rename,
 
@@ -71,8 +76,13 @@ final class NoteTabBar extends StatefulWidget {
     this.pane = 0,
     this.onDrop,
     this.onTabAction,
+    this.canReopenClosed = false,
     super.key,
   });
+
+  /// Whether a closed tab can be brought back: the menu's *Reopen closed
+  /// tab* is enabled (#1452).
+  final bool canReopenClosed;
 
   /// Runs a tab menu's note action on the tab at the index (#712); null
   /// leaves the menu to the tabs themselves.
@@ -332,24 +342,12 @@ final class _NoteTabBarState extends State<NoteTabBar> {
           value: 'all',
           child: Text(AppStrings.closeAllNotes),
         ),
-        if (widget.onTabAction != null && !widget.tabs[index].isBlank) ...[
-          menuDivider(context),
-          for (final (action, label) in [
-            (NoteTabAction.reveal, AppStrings.revealInTree),
-            (NoteTabAction.copyPath, AppStrings.copyPathAction),
-            if (isMarkdownNote(widget.tabs[index].path))
-              (NoteTabAction.copyWikilink, AppStrings.copyAsWikilinkAction),
-            (NoteTabAction.rename, '${AppStrings.actionRename}…'),
-            (NoteTabAction.history, AppStrings.noteHistoryTitle),
-            (NoteTabAction.export, '${AppStrings.exportTitle}…'),
-          ])
-            menuItem(
-              context,
-              key: Key('tab-menu-${action.name}'),
-              value: action.name,
-              child: Text(label),
-            ),
-        ],
+        if (widget.onTabAction != null)
+          ...noteTabMenuItems(
+            context,
+            widget.tabs[index],
+            canReopen: widget.canReopenClosed,
+          ),
       ],
     );
     final count = widget.tabs.length;

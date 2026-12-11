@@ -700,6 +700,8 @@ final class FrenchStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Fermer la note actuelle';
   @override
+  String get shortcutReopenTab => "Rouvrir l'onglet fermé";
+  @override
   String get shortcutNextTab => 'Note ouverte suivante';
   @override
   String get shortcutPreviousTab => 'Note ouverte précédente';

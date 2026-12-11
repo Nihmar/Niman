@@ -701,6 +701,8 @@ final class GreekStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Κλείσιμο της τρέχουσας σημείωσης';
   @override
+  String get shortcutReopenTab => 'Επαναφορά κλειστής καρτέλας';
+  @override
   String get shortcutNextTab => 'Επόμενη ανοιχτή σημείωση';
   @override
   String get shortcutPreviousTab => 'Προηγούμενη ανοιχτή σημείωση';

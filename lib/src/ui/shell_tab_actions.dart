@@ -17,6 +17,7 @@ final class ShellTabActions {
     required this.rename,
     required this.history,
     required this.export,
+    required this.reopenClosed,
   });
 
   /// The open library.
@@ -35,6 +36,9 @@ final class ShellTabActions {
   final Future<void> Function(BuildContext context, String path, Rect anchor)
   export;
 
+  /// Brings back the tab closed last (#1452).
+  final void Function() reopenClosed;
+
   /// Runs [action] on the note at [path].
   Future<void> run(
     BuildContext context,
@@ -43,6 +47,8 @@ final class ShellTabActions {
     Rect anchor,
   ) async {
     switch (action) {
+      case NoteTabAction.reopenClosed:
+        reopenClosed();
       case NoteTabAction.reveal:
         reveal(path);
       case NoteTabAction.copyPath:

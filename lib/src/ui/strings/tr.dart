@@ -677,6 +677,8 @@ final class TurkishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Geçerli notu kapat';
   @override
+  String get shortcutReopenTab => 'Kapatılan sekmeyi yeniden aç';
+  @override
   String get shortcutNextTab => 'Sonraki açık not';
   @override
   String get shortcutPreviousTab => 'Önceki açık not';

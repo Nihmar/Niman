@@ -674,6 +674,8 @@ final class HindiStrings extends Strings {
   @override
   String get shortcutCloseTab => 'मौजूदा नोट बंद करें';
   @override
+  String get shortcutReopenTab => 'बंद टैब फिर से खोलें';
+  @override
   String get shortcutNextTab => 'अगला खुला नोट';
   @override
   String get shortcutPreviousTab => 'पिछला खुला नोट';

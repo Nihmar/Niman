@@ -686,6 +686,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Fechar a nota atual';
   @override
+  String get shortcutReopenTab => 'Reabrir o separador fechado';
+  @override
   String get shortcutNextTab => 'Nota aberta seguinte';
   @override
   String get shortcutPreviousTab => 'Nota aberta anterior';

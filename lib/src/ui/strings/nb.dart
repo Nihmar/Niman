@@ -682,6 +682,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Lukk det gjeldende notatet';
   @override
+  String get shortcutReopenTab => 'Åpne lukket fane på nytt';
+  @override
   String get shortcutNextTab => 'Neste åpne notat';
   @override
   String get shortcutPreviousTab => 'Forrige åpne notat';

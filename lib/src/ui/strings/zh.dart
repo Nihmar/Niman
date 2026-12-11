@@ -637,6 +637,8 @@ final class ChineseStrings extends Strings {
   @override
   String get shortcutCloseTab => '关闭当前笔记';
   @override
+  String get shortcutReopenTab => '重新打开已关闭的标签页';
+  @override
   String get shortcutNextTab => '下一个打开的笔记';
   @override
   String get shortcutPreviousTab => '上一个打开的笔记';

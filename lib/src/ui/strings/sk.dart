@@ -685,6 +685,8 @@ final class SlovakStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zavrieť aktuálnu poznámku';
   @override
+  String get shortcutReopenTab => 'Znova otvoriť zatvorenú kartu';
+  @override
   String get shortcutNextTab => 'Ďalšia otvorená poznámka';
   @override
   String get shortcutPreviousTab => 'Predchádzajúca otvorená poznámka';

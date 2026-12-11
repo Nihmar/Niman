@@ -686,6 +686,8 @@ final class SerbianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Затвори тренутну белешку';
   @override
+  String get shortcutReopenTab => 'Поново отвори затворену картицу';
+  @override
   String get shortcutNextTab => 'Следећа отворена белешка';
   @override
   String get shortcutPreviousTab => 'Претходна отворена белешка';

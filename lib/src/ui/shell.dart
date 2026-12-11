@@ -1183,6 +1183,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     history: _openHistory,
     export: (context, path, anchor) =>
         _exportFlow.runNoteExport(context, path, anchor: anchor),
+    reopenClosed: () => unawaited(_workspace.reopenClosed()),
   );
 
   /// The pinned content tab's chip (#712), at the end of [pane]'s row: the
