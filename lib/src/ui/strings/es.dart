@@ -690,6 +690,8 @@ final class SpanishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Cerrar la nota actual';
   @override
+  String get shortcutReopenTab => 'Reabrir la pestaña cerrada';
+  @override
   String get shortcutNextTab => 'Siguiente nota abierta';
   @override
   String get shortcutPreviousTab => 'Nota abierta anterior';
@@ -1104,6 +1106,24 @@ final class SpanishStrings extends Strings {
   String get replaceUnavailable =>
       'El reemplazo no está disponible ahora mismo';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'se reemplaza cada aparición del texto, también dentro de palabras';
+  @override
+  String get replaceRegexHint =>
+      r'la expresión se lee línea a línea; $1 inserta un grupo';
+  @override
+  String replaceRegexInvalid(String message) => 'Expresión no válida: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'La expresión puede no coincidir con ningún texto y reemplazaría en '
+      'todas partes: haz que coincida con algún texto';
+  @override
+  String replaceScopeCapped(int count) =>
+      'en las primeras $count notas encontradas: la vista previa se detiene '
+      'ahí, el reemplazo alcanza todas las notas';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Buscar en la nota';
@@ -1153,6 +1173,51 @@ final class SpanishStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Solo se listan las primeras $limit — busca la etiqueta para '
       'restringir';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Renombrar etiqueta';
+  @override
+  String get tagRenameField => 'Nuevo nombre';
+  @override
+  String tagRenameCount(int notes) => 'Se reescribirán $notes nota(s)';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag ya existe: las dos etiquetas se fusionarán';
+  @override
+  String get tagRenameMergeAction => 'Fusionar';
+  @override
+  String get tagRenameInvalid =>
+      'Una etiqueta se compone de letras, dígitos, _ y -, con / entre sus partes';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Renombrada a #$tag en $notes nota(s)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed no se pudieron escribir)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'El encabezado "$from" ahora es "$to": ¿actualizar los enlaces en '
+      '$notes nota(s)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Se renombraron $headings encabezados: ¿actualizar los enlaces en '
+      '$notes nota(s)?';
+  @override
+  String get headingLinksUpdate => 'Actualizar enlaces';
+  @override
+  String headingLinksDone(int notes) =>
+      'Enlaces actualizados en $notes nota(s)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Menciones sin enlace';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ninguna otra nota nombra esta sin enlazarla';
+  @override
+  String get unlinkedMentionsLink => 'Enlazar';
 
   // Link navigation (T-M3-07).
   @override
@@ -1869,6 +1934,8 @@ final class SpanishStrings extends Strings {
   @override
   String get copyPathAction => 'Copiar ruta';
   @override
+  String get copyAsWikilinkAction => 'Copiar como wikilink';
+  @override
   String get sidePanelTooltip => 'Mostrar u ocultar el panel lateral';
   @override
   String get historyAllVersions => 'Todas las versiones';
@@ -2260,6 +2327,8 @@ final class SpanishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportar carpeta…';
   @override
+  String get exportSelectionName => 'Selección';
+  @override
   String get exportLibraryTitle => 'Exportar biblioteca…';
   @override
   String get exportNoteTitle => 'Exportar nota…';
@@ -2536,6 +2605,10 @@ final class SpanishStrings extends Strings {
   @override
   String get trashEmpty => 'La papelera está vacía';
   @override
+  String get trashFilterHint => 'Filtrar por nombre';
+  @override
+  String get trashNoMatches => 'Sin coincidencias';
+  @override
   String get trashEmptyAction => 'Vaciar la papelera';
   @override
   String get trashEmptyConfirm =>
@@ -2745,6 +2818,25 @@ final class SpanishStrings extends Strings {
   String get historyOff =>
       'El historial está desactivado en esta biblioteca '
       '(Ajustes, Papelera y cronología).';
+  @override
+  String get historyKeepAction => 'Conservar esta versión…';
+  @override
+  String get historyKeepTitle => 'Conservar esta versión como';
+  @override
+  String historyKeptDone(String name) => 'Conservada como "$name"';
+  @override
+  String get historyReasonKept => 'conservada a mano';
+  @override
+  String get historyKeptRelease => 'Dejar de conservar';
+  @override
+  String get historyCompareTooltip => 'Comparar dos versiones';
+  @override
+  String get historyCompareAction => 'Comparar';
+  @override
+  String get historyComparePick => 'Elige dos versiones para comparar';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Qué cambió de la versión más antigua a la más reciente';
   @override
   String get historyLoadFailed => 'No se pudo leer el historial';
   @override

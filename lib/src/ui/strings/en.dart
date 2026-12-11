@@ -681,6 +681,8 @@ final class EnglishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Close the current note';
   @override
+  String get shortcutReopenTab => 'Reopen closed tab';
+  @override
   String get shortcutNextTab => 'Next open note';
   @override
   String get shortcutPreviousTab => 'Previous open note';
@@ -1089,6 +1091,25 @@ final class EnglishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Replace is unavailable right now';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'every occurrence of the text is replaced, inside words too';
+  @override
+  String get replaceRegexHint =>
+      r'the expression is read one line at a time; $1 puts a group in';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Not a valid expression: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'The expression can match no text at all, so it would replace '
+      'everywhere: make it match some text';
+  @override
+  String replaceScopeCapped(int count) =>
+      'in the first $count notes found: the preview stops there, the replace '
+      'reaches every note';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Find in note';
@@ -1135,6 +1156,49 @@ final class EnglishStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Only the first $limit are listed — search the tag to narrow it down';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Rename tag';
+  @override
+  String get tagRenameField => 'New name';
+  @override
+  String tagRenameCount(int notes) => '$notes note(s) will be rewritten';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag already exists: the two tags will be merged';
+  @override
+  String get tagRenameMergeAction => 'Merge';
+  @override
+  String get tagRenameInvalid =>
+      'A tag is made of letters, digits, _ and -, with / between its parts';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Renamed to #$tag in $notes note(s)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed could not be written)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Heading "$from" is now "$to": update the links to it in $notes note(s)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings headings were renamed: update the links to them in $notes '
+      'note(s)?';
+  @override
+  String get headingLinksUpdate => 'Update links';
+  @override
+  String headingLinksDone(int notes) => 'Links updated in $notes note(s)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Unlinked mentions';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'No other note names this one without linking it';
+  @override
+  String get unlinkedMentionsLink => 'Link it';
 
   // Link navigation (T-M3-07).
   @override
@@ -1827,6 +1891,8 @@ final class EnglishStrings extends Strings {
   @override
   String get copyPathAction => 'Copy path';
   @override
+  String get copyAsWikilinkAction => 'Copy as wikilink';
+  @override
   String get sidePanelTooltip => 'Show or hide the side panel';
   @override
   String get historyAllVersions => 'All versions';
@@ -2204,6 +2270,8 @@ final class EnglishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Export folder…';
   @override
+  String get exportSelectionName => 'Selection';
+  @override
   String get exportLibraryTitle => 'Export library…';
   @override
   String get exportNoteTitle => 'Export note…';
@@ -2477,6 +2545,10 @@ final class EnglishStrings extends Strings {
   @override
   String get trashEmpty => 'Trash is empty';
   @override
+  String get trashFilterHint => 'Filter by name';
+  @override
+  String get trashNoMatches => 'No matches';
+  @override
   String get trashEmptyAction => 'Empty trash';
   @override
   String get trashEmptyConfirm =>
@@ -2677,6 +2749,25 @@ final class EnglishStrings extends Strings {
   @override
   String get historyOff =>
       'History is off for this library (Settings, Trash and history).';
+  @override
+  String get historyKeepAction => 'Keep this version…';
+  @override
+  String get historyKeepTitle => 'Keep this version as';
+  @override
+  String historyKeptDone(String name) => 'Kept as "$name"';
+  @override
+  String get historyReasonKept => 'kept by hand';
+  @override
+  String get historyKeptRelease => 'Stop keeping';
+  @override
+  String get historyCompareTooltip => 'Compare two versions';
+  @override
+  String get historyCompareAction => 'Compare';
+  @override
+  String get historyComparePick => 'Pick two versions to compare';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'What changed from the older version to the newer';
   @override
   String get historyLoadFailed => 'Could not read the history';
   @override

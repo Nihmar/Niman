@@ -694,6 +694,8 @@ final class RomanianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Închide nota curentă';
   @override
+  String get shortcutReopenTab => 'Redeschide fila închisă';
+  @override
   String get shortcutNextTab => 'Nota deschisă următoare';
   @override
   String get shortcutPreviousTab => 'Nota deschisă anterioară';
@@ -1112,6 +1114,25 @@ final class RomanianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Înlocuirea nu este disponibilă acum';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'se înlocuiește fiecare apariție a textului, chiar și în interiorul '
+      'cuvintelor';
+  @override
+  String get replaceRegexHint =>
+      r'expresia este citită rând cu rând; $1 inserează un grup';
+  @override
+  String replaceRegexInvalid(String message) => 'Expresie nevalidă: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Expresia poate să nu se potrivească cu niciun text și ar înlocui peste '
+      'tot: fă-o să se potrivească cu un text';
+  @override
+  String replaceScopeCapped(int count) =>
+      'în primele $count note găsite: previzualizarea se oprește acolo, '
+      'înlocuirea ajunge la fiecare notă';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Caută în notă';
@@ -1160,6 +1181,51 @@ final class RomanianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Se afișează doar primele $limit — caută eticheta pentru a limita';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Redenumește eticheta';
+  @override
+  String get tagRenameField => 'Nume nou';
+  @override
+  String tagRenameCount(int notes) => 'Vor fi rescrise $notes notă/note';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag există deja: cele două etichete vor fi îmbinate';
+  @override
+  String get tagRenameMergeAction => 'Îmbină';
+  @override
+  String get tagRenameInvalid =>
+      'O etichetă este făcută din litere, cifre, _ și -, cu / între părți';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Redenumită în #$tag în $notes notă/note';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed nu au putut fi scrise)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Titlul "$from" este acum "$to": actualizezi linkurile în $notes '
+      'notă/note?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings titluri au fost redenumite: actualizezi linkurile în $notes '
+      'notă/note?';
+  @override
+  String get headingLinksUpdate => 'Actualizează linkurile';
+  @override
+  String headingLinksDone(int notes) =>
+      'Linkuri actualizate în $notes notă/note';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Mențiuni fără link';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Nicio altă notă nu o menționează pe aceasta fără link';
+  @override
+  String get unlinkedMentionsLink => 'Leagă';
 
   // Link navigation (T-M3-07).
   @override
@@ -1859,6 +1925,8 @@ final class RomanianStrings extends Strings {
   @override
   String get copyPathAction => 'Copiază calea';
   @override
+  String get copyAsWikilinkAction => 'Copiază ca link wiki';
+  @override
   String get sidePanelTooltip => 'Afișează sau ascunde panoul lateral';
   @override
   String get historyAllVersions => 'Toate versiunile';
@@ -2248,6 +2316,8 @@ final class RomanianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportă folderul…';
   @override
+  String get exportSelectionName => 'Selecție';
+  @override
   String get exportLibraryTitle => 'Exportă biblioteca…';
   @override
   String get exportNoteTitle => 'Exportă nota…';
@@ -2524,6 +2594,10 @@ final class RomanianStrings extends Strings {
   @override
   String get trashEmpty => 'Coșul este gol';
   @override
+  String get trashFilterHint => 'Filtrează după nume';
+  @override
+  String get trashNoMatches => 'Niciun rezultat';
+  @override
   String get trashEmptyAction => 'Golește coșul';
   @override
   String get trashEmptyConfirm =>
@@ -2742,6 +2816,25 @@ final class RomanianStrings extends Strings {
   String get historyOff =>
       'Istoricul este dezactivat pentru această bibliotecă '
       '(Setări, Coș și cronologie).';
+  @override
+  String get historyKeepAction => 'Păstrează această versiune…';
+  @override
+  String get historyKeepTitle => 'Păstrează versiunea ca';
+  @override
+  String historyKeptDone(String name) => 'Păstrată ca "$name"';
+  @override
+  String get historyReasonKept => 'păstrată manual';
+  @override
+  String get historyKeptRelease => 'Nu mai păstra';
+  @override
+  String get historyCompareTooltip => 'Compară două versiuni';
+  @override
+  String get historyCompareAction => 'Compară';
+  @override
+  String get historyComparePick => 'Alege două versiuni de comparat';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Ce s-a schimbat de la versiunea mai veche la cea mai nouă';
   @override
   String get historyLoadFailed => 'Istoricul nu a putut fi citit';
   @override

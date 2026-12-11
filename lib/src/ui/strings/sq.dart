@@ -684,6 +684,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Mbyll shënimin aktual';
   @override
+  String get shortcutReopenTab => 'Rihap skedën e mbyllur';
+  @override
   String get shortcutNextTab => 'Shënimi i hapur pasues';
   @override
   String get shortcutPreviousTab => 'Shënimi i hapur paraardhës';
@@ -1096,6 +1098,25 @@ final class AlbanianStrings extends Strings {
   String get replaceUnavailable =>
       "Zëvendësimi aktualisht s'është i disponueshëm";
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'zëvendësohet çdo shfaqje e tekstit, edhe brenda fjalëve';
+  @override
+  String get replaceRegexHint =>
+      r'shprehja lexohet rresht pas rreshti; $1 fut një grup';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Shprehje e pavlefshme: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Shprehja mund të mos përputhet me asnjë tekst dhe do të zëvendësonte '
+      'kudo: bëje të përputhet me ndonjë tekst';
+  @override
+  String replaceScopeCapped(int count) =>
+      'në $count shënimet e para të gjetura: pamja paraprake ndalon aty, '
+      'zëvendësimi arrin çdo shënim';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override
@@ -1144,6 +1165,51 @@ final class AlbanianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Shfaqen vetëm $limit të parat — kërkoni etiketën për ta ngjerrë';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Riemërto etiketën';
+  @override
+  String get tagRenameField => 'Emri i ri';
+  @override
+  String tagRenameCount(int notes) => 'Do të rishkruhen $notes shënime';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag ekziston tashmë: të dyja etiketat do të bashkohen';
+  @override
+  String get tagRenameMergeAction => 'Bashko';
+  @override
+  String get tagRenameInvalid =>
+      'Një etiketë përbëhet nga shkronja, shifra, _ dhe -, me / mes pjesëve';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'U riemërtua në #$tag në $notes shënime';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed nuk u shkruan dot)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Titulli "$from" tani është "$to": të përditësohen lidhjet në $notes '
+      'shënime?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'U riemërtuan $headings tituj: të përditësohen lidhjet në $notes '
+      'shënime?';
+  @override
+  String get headingLinksUpdate => 'Përditëso lidhjet';
+  @override
+  String headingLinksDone(int notes) =>
+      'Lidhjet u përditësuan në $notes shënime';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Përmendje pa lidhje';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Asnjë shënim tjetër nuk e përmend këtë pa lidhje';
+  @override
+  String get unlinkedMentionsLink => 'Lidhe';
 
   // Link navigation (T-M3-07).
   @override
@@ -1854,6 +1920,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopjo shtegun';
   @override
+  String get copyAsWikilinkAction => 'Kopjo si wikilink';
+  @override
   String get sidePanelTooltip => 'Shfaq ose fshih panelin anësor';
   @override
   String get historyAllVersions => 'Të gjitha versionet';
@@ -2245,6 +2313,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksporto dosjen…';
   @override
+  String get exportSelectionName => 'Përzgjedhja';
+  @override
   String get exportLibraryTitle => 'Eksporto bibliotekën…';
   @override
   String get exportNoteTitle => 'Eksporto shënimin…';
@@ -2519,6 +2589,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get trashEmpty => 'Koshi është bosh';
   @override
+  String get trashFilterHint => 'Filtro sipas emrit';
+  @override
+  String get trashNoMatches => 'Nuk ka përputhje';
+  @override
   String get trashEmptyAction => 'Boshatis koshin';
   @override
   String get trashEmptyConfirm =>
@@ -2728,6 +2802,25 @@ final class AlbanianStrings extends Strings {
   String get historyOff =>
       'Historiku është i çaktivizuar për këtë bibliotekë '
       '(Vendosjet, Koshi e kronologjia).';
+  @override
+  String get historyKeepAction => 'Ruaje këtë version…';
+  @override
+  String get historyKeepTitle => 'Ruaje versionin si';
+  @override
+  String historyKeptDone(String name) => 'U ruajt si "$name"';
+  @override
+  String get historyReasonKept => 'e ruajtur me dorë';
+  @override
+  String get historyKeptRelease => 'Mos e ruaj më';
+  @override
+  String get historyCompareTooltip => 'Krahaso dy versione';
+  @override
+  String get historyCompareAction => 'Krahaso';
+  @override
+  String get historyComparePick => "Zgjidh dy versione për t'u krahasuar";
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Çfarë ndryshoi nga versioni më i vjetër te më i riu';
   @override
   String get historyLoadFailed => 'Historiku nuk u lexua';
   @override

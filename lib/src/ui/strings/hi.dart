@@ -674,6 +674,8 @@ final class HindiStrings extends Strings {
   @override
   String get shortcutCloseTab => 'मौजूदा नोट बंद करें';
   @override
+  String get shortcutReopenTab => 'बंद टैब फिर से खोलें';
+  @override
   String get shortcutNextTab => 'अगला खुला नोट';
   @override
   String get shortcutPreviousTab => 'पिछला खुला नोट';
@@ -1085,6 +1087,24 @@ final class HindiStrings extends Strings {
   @override
   String get replaceUnavailable => 'अभी बदलना उपलब्ध नहीं है';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'पाठ की हर उपस्थिति बदली जाती है, शब्दों के भीतर भी';
+  @override
+  String get replaceRegexHint =>
+      r'व्यंजक एक-एक पंक्ति में पढ़ा जाता है; $1 एक समूह डालता है';
+  @override
+  String replaceRegexInvalid(String message) => 'मान्य व्यंजक नहीं: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'व्यंजक किसी भी पाठ से मेल न खाए तो हर जगह बदलाव करेगा: इसे किसी पाठ से '
+      'मेल खाने वाला बनाएँ';
+  @override
+  String replaceScopeCapped(int count) =>
+      'मिले पहले $count नोट में: पूर्वावलोकन वहीं रुकता है, बदलाव हर नोट तक '
+      'पहुँचता है';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'नोट में खोजें';
@@ -1131,6 +1151,48 @@ final class HindiStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'सिर्फ़ पहले $limit सूचीबद्ध हैं — संकुचित करने के लिए टैग खोजें';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'टैग का नाम बदलें';
+  @override
+  String get tagRenameField => 'नया नाम';
+  @override
+  String tagRenameCount(int notes) => '$notes नोट फिर से लिखे जाएँगे';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag पहले से मौजूद है: दोनों टैग मिला दिए जाएँगे';
+  @override
+  String get tagRenameMergeAction => 'मिलाएँ';
+  @override
+  String get tagRenameInvalid =>
+      'टैग अक्षरों, अंकों, _ और - से बनता है, हिस्सों के बीच /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      '$notes नोट में नाम बदलकर #$tag किया गया';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed नहीं लिखे जा सके)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'शीर्षक "$from" अब "$to" है: $notes नोट में लिंक अपडेट करें?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings शीर्षकों के नाम बदले गए: $notes नोट में लिंक अपडेट करें?';
+  @override
+  String get headingLinksUpdate => 'लिंक अपडेट करें';
+  @override
+  String headingLinksDone(int notes) => '$notes नोट में लिंक अपडेट हुए';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'बिना लिंक के उल्लेख';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'कोई अन्य नोट इसे बिना लिंक के नहीं बताता';
+  @override
+  String get unlinkedMentionsLink => 'लिंक करें';
 
   // Link navigation (T-M3-07).
   @override
@@ -1814,6 +1876,8 @@ final class HindiStrings extends Strings {
   @override
   String get copyPathAction => 'पथ कॉपी करें';
   @override
+  String get copyAsWikilinkAction => 'विकिलिंक के रूप में कॉपी करें';
+  @override
   String get sidePanelTooltip => 'साइड पैनल दिखाएँ या छिपाएँ';
   @override
   String get historyAllVersions => 'सभी संस्करण';
@@ -2194,6 +2258,8 @@ final class HindiStrings extends Strings {
   @override
   String get exportFolderTitle => 'फ़ोल्डर निर्यात करें…';
   @override
+  String get exportSelectionName => 'चयन';
+  @override
   String get exportLibraryTitle => 'लाइब्रेरी निर्यात करें…';
   @override
   String get exportNoteTitle => 'नोट निर्यात करें…';
@@ -2469,6 +2535,10 @@ final class HindiStrings extends Strings {
   @override
   String get trashEmpty => 'ट्रैश खाली है';
   @override
+  String get trashFilterHint => 'नाम से फ़िल्टर करें';
+  @override
+  String get trashNoMatches => 'कोई मिलान नहीं';
+  @override
   String get trashEmptyAction => 'ट्रैश खाली करें';
   @override
   String get trashEmptyConfirm =>
@@ -2672,6 +2742,25 @@ final class HindiStrings extends Strings {
   @override
   String get historyOff =>
       'इस लाइब्रेरी के लिए इतिहास बंद है (सेटिंग, ट्रैश और क्रोनोलॉजी)।';
+  @override
+  String get historyKeepAction => 'यह संस्करण सहेजें…';
+  @override
+  String get historyKeepTitle => 'संस्करण को इस नाम से सहेजें';
+  @override
+  String historyKeptDone(String name) => '"$name" के रूप में सहेजा गया';
+  @override
+  String get historyReasonKept => 'हाथ से सहेजा';
+  @override
+  String get historyKeptRelease => 'सहेजना बंद करें';
+  @override
+  String get historyCompareTooltip => 'दो संस्करणों की तुलना करें';
+  @override
+  String get historyCompareAction => 'तुलना करें';
+  @override
+  String get historyComparePick => 'तुलना के लिए दो संस्करण चुनें';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'पुराने संस्करण से नए संस्करण में क्या बदला';
   @override
   String get historyLoadFailed => 'इतिहास नहीं पढ़ा जा सका';
   @override

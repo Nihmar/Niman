@@ -682,6 +682,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Закрыць бягучую нататку';
   @override
+  String get shortcutReopenTab => 'Аднавіць закрытую ўкладку';
+  @override
   String get shortcutNextTab => 'Наступная адкрытая нататка';
   @override
   String get shortcutPreviousTab => 'Папярэдняя адкрытая нататка';
@@ -1096,6 +1098,24 @@ final class BelarusianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Замена пакуль недаступная';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'замяняецца кожнае ўваходжанне тэксту, нават унутры слоў';
+  @override
+  String get replaceRegexHint =>
+      r'выраз чытаецца радок за радком; $1 уставіць групу';
+  @override
+  String replaceRegexInvalid(String message) => 'Няправільны выраз: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Выраз можа не супадаць ні з якім тэкстам і замяняў бы ўсюды: хай ён '
+      'супадае з нейкім тэкстам';
+  @override
+  String replaceScopeCapped(int count) =>
+      'у першых $count знойдзеных нататках: папярэдні прагляд там спыняецца, '
+      'замена ахоплівае кожную нататку';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Шукаць у заўвазе';
@@ -1143,6 +1163,49 @@ final class BelarusianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Паказаны толькі першыя $limit — пошукайце па метцы, каб звузіць';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Перайменаваць тэг';
+  @override
+  String get tagRenameField => 'Новая назва';
+  @override
+  String tagRenameCount(int notes) => 'Будзе перапісана нататак: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag ужо існуе: абодва тэгі будуць аб’яднаны';
+  @override
+  String get tagRenameMergeAction => 'Аб’яднаць';
+  @override
+  String get tagRenameInvalid =>
+      'Тэг складаецца з літар, лічбаў, _ і -, з / паміж часткамі';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Перайменавана ў #$tag у нататках: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (не ўдалося запісаць: $failed)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Загаловак "$from" цяпер "$to": абнавіць спасылкі ў нататках: $notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Перайменавана загалоўкаў: $headings. Абнавіць спасылкі ў нататках: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Абнавіць спасылкі';
+  @override
+  String headingLinksDone(int notes) => 'Спасылкі абноўлены ў нататках: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Згадкі без спасылкі';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ніводная іншая нататка не згадвае гэту без спасылкі';
+  @override
+  String get unlinkedMentionsLink => 'Дадаць спасылку';
 
   // Link navigation (T-M3-07).
   @override
@@ -1841,6 +1904,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get copyPathAction => 'Скапіраваць шлях';
   @override
+  String get copyAsWikilinkAction => 'Скапіраваць як вікіспасылку';
+  @override
   String get sidePanelTooltip => 'Паказаць або схаваць бакавую панэль';
   @override
   String get historyAllVersions => 'Усе версіі';
@@ -2225,6 +2290,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Экспарт папкі…';
   @override
+  String get exportSelectionName => 'Выбранае';
+  @override
   String get exportLibraryTitle => 'Экспарт бібліятэкі…';
   @override
   String get exportNoteTitle => 'Экспарт заўвагі…';
@@ -2501,6 +2568,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get trashEmpty => 'Кошык пусты';
   @override
+  String get trashFilterHint => 'Фільтр па назве';
+  @override
+  String get trashNoMatches => 'Нічога не знойдзена';
+  @override
   String get trashEmptyAction => 'Ачысціць кошык';
   @override
   String get trashEmptyConfirm =>
@@ -2711,6 +2782,25 @@ final class BelarusianStrings extends Strings {
   @override
   String get historyOff =>
       'Гісторыя выключаная для гэтай бібліятэкі (Налады, Кошык і гісторыя).';
+  @override
+  String get historyKeepAction => 'Захаваць гэту версію…';
+  @override
+  String get historyKeepTitle => 'Захаваць версію як';
+  @override
+  String historyKeptDone(String name) => 'Захавана як "$name"';
+  @override
+  String get historyReasonKept => 'захавана ўручную';
+  @override
+  String get historyKeptRelease => 'Больш не захоўваць';
+  @override
+  String get historyCompareTooltip => 'Параўнаць дзве версіі';
+  @override
+  String get historyCompareAction => 'Параўнаць';
+  @override
+  String get historyComparePick => 'Выберыце дзве версіі для параўнання';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Што змянілася ад старэйшай да навейшай версіі';
   @override
   String get historyLoadFailed => 'Не ўдалося прачытаць гісторыю';
   @override

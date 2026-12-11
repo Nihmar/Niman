@@ -677,6 +677,8 @@ final class TurkishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Geçerli notu kapat';
   @override
+  String get shortcutReopenTab => 'Kapatılan sekmeyi yeniden aç';
+  @override
   String get shortcutNextTab => 'Sonraki açık not';
   @override
   String get shortcutPreviousTab => 'Önceki açık not';
@@ -1087,6 +1089,25 @@ final class TurkishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Değiştirme şu an kullanılamıyor';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'metnin her geçişi değiştirilir, sözcüklerin içinde de';
+  @override
+  String get replaceRegexHint =>
+      r'ifade satır satır okunur; $1 bir grubu ekler';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Geçerli bir ifade değil: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'İfade hiçbir metinle eşleşmeyebilir ve her yeri değiştirirdi: bir '
+      'metinle eşleşecek şekilde düzenleyin';
+  @override
+  String replaceScopeCapped(int count) =>
+      'bulunan ilk $count notta: önizleme orada durur, değiştirme her nota '
+      'ulaşır';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override
@@ -1135,6 +1156,49 @@ final class TurkishStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Sadece ilk $limit gösteriliyor — daraltmak için etiketi arayın';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Etiketi yeniden adlandır';
+  @override
+  String get tagRenameField => 'Yeni ad';
+  @override
+  String tagRenameCount(int notes) => '$notes not yeniden yazılacak';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag zaten var: iki etiket birleştirilecek';
+  @override
+  String get tagRenameMergeAction => 'Birleştir';
+  @override
+  String get tagRenameInvalid =>
+      'Etiket harflerden, rakamlardan, _ ve - işaretlerinden oluşur; bölümler arasında / bulunur';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      '$notes notta #$tag olarak yeniden adlandırıldı';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed yazılamadı)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      '"$from" başlığı artık "$to": bağlantılar $notes notta güncellensin mi?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings başlık yeniden adlandırıldı: bağlantılar $notes notta '
+      'güncellensin mi?';
+  @override
+  String get headingLinksUpdate => 'Bağlantıları güncelle';
+  @override
+  String headingLinksDone(int notes) => 'Bağlantılar $notes notta güncellendi';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Bağlantısız anmalar';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Başka hiçbir not bunu bağlantısız anmıyor';
+  @override
+  String get unlinkedMentionsLink => 'Bağla';
 
   // Link navigation (T-M3-07).
   @override
@@ -1825,6 +1889,8 @@ final class TurkishStrings extends Strings {
   @override
   String get copyPathAction => 'Yolu kopyala';
   @override
+  String get copyAsWikilinkAction => 'Wikilink olarak kopyala';
+  @override
   String get sidePanelTooltip => 'Yan paneli göster veya gizle';
   @override
   String get historyAllVersions => 'Tüm sürümler';
@@ -2209,6 +2275,8 @@ final class TurkishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Klasörü dışa aktar…';
   @override
+  String get exportSelectionName => 'Seçim';
+  @override
   String get exportLibraryTitle => 'Kitaplığı dışa aktar…';
   @override
   String get exportNoteTitle => 'Notu dışa aktar…';
@@ -2481,6 +2549,10 @@ final class TurkishStrings extends Strings {
   @override
   String get trashEmpty => 'Çöp kutusu boş';
   @override
+  String get trashFilterHint => 'Ada göre süz';
+  @override
+  String get trashNoMatches => 'Eşleşme yok';
+  @override
   String get trashEmptyAction => 'Çöp kutusunu boşalt';
   @override
   String get trashEmptyConfirm =>
@@ -2683,6 +2755,25 @@ final class TurkishStrings extends Strings {
   @override
   String get historyOff =>
       'Bu kütüphanede geçmiş kapalı (Ayarlar, Çöp kutusu ve kronoloji).';
+  @override
+  String get historyKeepAction => 'Bu sürümü sakla…';
+  @override
+  String get historyKeepTitle => 'Sürümü şu adla sakla';
+  @override
+  String historyKeptDone(String name) => '"$name" olarak saklandı';
+  @override
+  String get historyReasonKept => 'elle saklandı';
+  @override
+  String get historyKeptRelease => 'Saklamayı bırak';
+  @override
+  String get historyCompareTooltip => 'İki sürümü karşılaştır';
+  @override
+  String get historyCompareAction => 'Karşılaştır';
+  @override
+  String get historyComparePick => 'Karşılaştırmak için iki sürüm seçin';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Eski sürümden yeni sürüme neyin değiştiği';
   @override
   String get historyLoadFailed => 'Geçmiş okunamadı';
   @override

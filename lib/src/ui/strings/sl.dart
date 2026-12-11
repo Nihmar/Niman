@@ -688,6 +688,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zapri trenutni zapisek';
   @override
+  String get shortcutReopenTab => 'Znova odpri zaprt zavihek';
+  @override
   String get shortcutNextTab => 'Naslednji odprti zapisek';
   @override
   String get shortcutPreviousTab => 'Prejšnji odprti zapisek';
@@ -1103,6 +1105,24 @@ final class SlovenianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Zamenjava trenutno ni na voljo';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'zamenja se vsaka pojavitev besedila, tudi znotraj besed';
+  @override
+  String get replaceRegexHint =>
+      r'izraz se bere vrstico za vrstico; $1 vstavi skupino';
+  @override
+  String replaceRegexInvalid(String message) => 'Neveljaven izraz: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Izraz se lahko ujema z nobenim besedilom in bi zamenjeval povsod: naj '
+      'se ujema z nekim besedilom';
+  @override
+  String replaceScopeCapped(int count) =>
+      'v prvih $count najdenih zapiskih: predogled se tam konča, zamenjava '
+      'zajame vsak zapisek';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Iskanje po opombi';
@@ -1150,6 +1170,50 @@ final class SlovenianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Prikazani so samo prvi $limit — poiščite oznako za omejitev';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Preimenuj oznako';
+  @override
+  String get tagRenameField => 'Novo ime';
+  @override
+  String tagRenameCount(int notes) => 'Prepisanih bo zapiskov: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag že obstaja: oznaki bosta združeni';
+  @override
+  String get tagRenameMergeAction => 'Združi';
+  @override
+  String get tagRenameInvalid =>
+      'Oznaka je sestavljena iz črk, števk, _ in -, med deli pa je /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Preimenovano v #$tag v zapiskih: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (ni bilo mogoče zapisati: $failed)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Naslov "$from" je zdaj "$to": posodobim povezave v zapiskih: $notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Preimenovani naslovi ($headings): posodobim povezave v zapiskih: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Posodobi povezave';
+  @override
+  String headingLinksDone(int notes) =>
+      'Povezave posodobljene v zapiskih: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Omembe brez povezave';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Noben drug zapisek te ne omenja brez povezave';
+  @override
+  String get unlinkedMentionsLink => 'Poveži';
 
   // Link navigation (T-M3-07).
   @override
@@ -1840,6 +1904,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiraj pot';
   @override
+  String get copyAsWikilinkAction => 'Kopiraj kot wiki povezavo';
+  @override
   String get sidePanelTooltip => 'Pokaži ali skrij stransko ploščo';
   @override
   String get historyAllVersions => 'Vse različice';
@@ -2222,6 +2288,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Izvozi mapo…';
   @override
+  String get exportSelectionName => 'Izbor';
+  @override
   String get exportLibraryTitle => 'Izvozi knjižnico…';
   @override
   String get exportNoteTitle => 'Izvozi opombo…';
@@ -2495,6 +2563,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get trashEmpty => 'Koš je prazen';
   @override
+  String get trashFilterHint => 'Filtriraj po imenu';
+  @override
+  String get trashNoMatches => 'Ni zadetkov';
+  @override
   String get trashEmptyAction => 'Prazni koš';
   @override
   String get trashEmptyConfirm =>
@@ -2698,6 +2770,25 @@ final class SlovenianStrings extends Strings {
   String get historyOff =>
       'Zgodovina je za to knjižnico izklopljena '
       '(Nastavitve, Koš in kronologija).';
+  @override
+  String get historyKeepAction => 'Ohrani to različico…';
+  @override
+  String get historyKeepTitle => 'Ohrani različico kot';
+  @override
+  String historyKeptDone(String name) => 'Ohranjeno kot "$name"';
+  @override
+  String get historyReasonKept => 'ohranjeno ročno';
+  @override
+  String get historyKeptRelease => 'Ne ohranjaj več';
+  @override
+  String get historyCompareTooltip => 'Primerjaj dve različici';
+  @override
+  String get historyCompareAction => 'Primerjaj';
+  @override
+  String get historyComparePick => 'Izberite dve različici za primerjavo';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Kaj se je spremenilo od starejše do novejše različice';
   @override
   String get historyLoadFailed => 'Zgodovine ni bilo mogoče prebrati';
   @override

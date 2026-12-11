@@ -78,6 +78,9 @@ enum NoteMenuAction {
   /// Browse and restore past versions.
   history,
 
+  /// Keep the note as it is now under a name (#1467).
+  keepVersion,
+
   /// Recognize a PDF's or a picture's text into a note beside it (#594).
   recognizeText,
 
@@ -313,6 +316,12 @@ final class NoteMenuButton extends StatelessWidget {
             Icons.history,
             AppStrings.noteHistoryTitle,
           ),
+          _item(
+            context,
+            NoteMenuAction.keepVersion,
+            Icons.bookmark_border,
+            AppStrings.historyKeepAction,
+          ),
         ],
         if (recognize)
           _item(
@@ -395,6 +404,12 @@ final class NoteMenuButton extends StatelessWidget {
       NoteMenuAction.history,
       Icons.history,
       AppStrings.noteHistoryTitle,
+    ),
+    _item(
+      context,
+      NoteMenuAction.keepVersion,
+      Icons.bookmark_border,
+      AppStrings.historyKeepAction,
     ),
     _item(
       context,

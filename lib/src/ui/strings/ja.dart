@@ -645,6 +645,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get shortcutCloseTab => '現在のノートを閉じる';
   @override
+  String get shortcutReopenTab => '閉じたタブを開き直す';
+  @override
   String get shortcutNextTab => '次の開いているノート';
   @override
   String get shortcutPreviousTab => '前の開いているノート';
@@ -1041,6 +1043,20 @@ final class JapaneseStrings extends Strings {
   @override
   String get replaceUnavailable => '現在置換は利用できません';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint => 'テキストのすべての出現を置換します（単語の途中も含む）';
+  @override
+  String get replaceRegexHint => r'式は 1 行ずつ読まれます。$1 でグループを挿入します';
+  @override
+  String replaceRegexInvalid(String message) => '正しい式ではありません: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      '式が空の文字列にもマッチし得るため、あらゆる場所を置換してしまいます。何らかの文字列にマッチする式にしてください';
+  @override
+  String replaceScopeCapped(int count) =>
+      '見つかった最初の $count 件のノートで: プレビューはここで止まりますが、置換はすべてのノートに及びます';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'ノート内で検索';
@@ -1086,6 +1102,44 @@ final class JapaneseStrings extends Strings {
   String get tagsNotesEmpty => 'このタグのノートはありません';
   @override
   String tagsNotesCapped(int limit) => '最初の $limit 件のみ表示 — タグを検索して絞り込みしてください';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'タグ名を変更';
+  @override
+  String get tagRenameField => '新しい名前';
+  @override
+  String tagRenameCount(int notes) => '$notes 件のノートが書き換えられます';
+  @override
+  String tagRenameMerge(String tag) => '#$tag は既にあります。2 つのタグが統合されます';
+  @override
+  String get tagRenameMergeAction => '統合';
+  @override
+  String get tagRenameInvalid => 'タグは文字、数字、_、- で構成し、階層は / で区切ります';
+  @override
+  String tagRenameDone(String tag, int notes) => '$notes 件のノートで #$tag に変更しました';
+  @override
+  String tagRenameFailed(int failed) => '（$failed 件は書き込めませんでした）';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      '見出し「$from」は「$to」になりました。$notes 件のノートのリンクを更新しますか？';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings 件の見出しが変更されました。$notes 件のノートのリンクを更新しますか？';
+  @override
+  String get headingLinksUpdate => 'リンクを更新';
+  @override
+  String headingLinksDone(int notes) => '$notes 件のノートのリンクを更新しました';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'リンクのない言及';
+  @override
+  String get unlinkedMentionsEmpty => 'リンクなしでこのノートの名前を書いている他のノートはありません';
+  @override
+  String get unlinkedMentionsLink => 'リンクする';
 
   // Link navigation (T-M3-07).
   @override
@@ -1737,6 +1791,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get copyPathAction => 'パスをコピー';
   @override
+  String get copyAsWikilinkAction => 'ウィキリンクとしてコピー';
+  @override
   String get sidePanelTooltip => 'サイドパネルの表示・非表示';
   @override
   String get historyAllVersions => 'すべてのバージョン';
@@ -2092,6 +2148,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get exportFolderTitle => 'フォルダーをエクスポート…';
   @override
+  String get exportSelectionName => '選択';
+  @override
   String get exportLibraryTitle => 'ライブラリをエクスポート…';
   @override
   String get exportNoteTitle => 'ノートをエクスポート…';
@@ -2347,6 +2405,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get trashEmpty => 'ごみ箱は空です';
   @override
+  String get trashFilterHint => '名前で絞り込む';
+  @override
+  String get trashNoMatches => '一致するものはありません';
+  @override
   String get trashEmptyAction => 'ごみ箱を空にする';
   @override
   String get trashEmptyConfirm =>
@@ -2533,6 +2595,24 @@ final class JapaneseStrings extends Strings {
   String get historyBaseKept => '同期ベースは上限を超えても保持されます。';
   @override
   String get historyOff => 'このライブラリでは履歴がオフです（設定、ごみ箱と履歴）。';
+  @override
+  String get historyKeepAction => 'このバージョンを保持…';
+  @override
+  String get historyKeepTitle => 'このバージョンの名前';
+  @override
+  String historyKeptDone(String name) => '「$name」として保持しました';
+  @override
+  String get historyReasonKept => '手動で保持';
+  @override
+  String get historyKeptRelease => '保持をやめる';
+  @override
+  String get historyCompareTooltip => '2 つのバージョンを比較';
+  @override
+  String get historyCompareAction => '比較';
+  @override
+  String get historyComparePick => '比較する 2 つのバージョンを選んでください';
+  @override
+  String get historyCompareVersionsSubtitle => '古いバージョンから新しいバージョンへの変更点';
   @override
   String get historyLoadFailed => '履歴を読み込めませんでした';
   @override

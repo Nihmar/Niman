@@ -18,6 +18,7 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.searchNextHit ||
   AppCommand.searchPreviousHit ||
   AppCommand.focusSearch ||
+  AppCommand.renameTag ||
   AppCommand.tabSearch => LibraryFeature.search,
   AppCommand.quickNote || AppCommand.tabQuickNote => LibraryFeature.quickNote,
   AppCommand.captureWebPage ||
@@ -114,6 +115,7 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.switchLibrary ||
   AppCommand.tabFiles ||
   AppCommand.tabSettings ||
+  AppCommand.reopenClosedTab ||
   AppCommand.revealInTree => null,
 };
 

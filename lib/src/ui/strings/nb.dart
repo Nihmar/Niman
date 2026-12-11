@@ -682,6 +682,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Lukk det gjeldende notatet';
   @override
+  String get shortcutReopenTab => 'Åpne lukket fane på nytt';
+  @override
   String get shortcutNextTab => 'Neste åpne notat';
   @override
   String get shortcutPreviousTab => 'Forrige åpne notat';
@@ -1092,6 +1094,25 @@ final class NorwegianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Erstatting er ikke tilgjengelig nå';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'hver forekomst av teksten erstattes, også inni ord';
+  @override
+  String get replaceRegexHint =>
+      r'uttrykket leses linje for linje; $1 setter inn en gruppe';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Ikke et gyldig uttrykk: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Uttrykket kan matche ingen tekst og ville erstatte overalt: la det '
+      'matche noe tekst';
+  @override
+  String replaceScopeCapped(int count) =>
+      'i de første $count funnede notatene: forhåndsvisningen stopper der, '
+      'erstatningen når alle notater';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Finn i notat';
@@ -1139,6 +1160,49 @@ final class NorwegianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Kun de første $limit vises — søk taggen for å innskrenke';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Gi nytt navn til tagg';
+  @override
+  String get tagRenameField => 'Nytt navn';
+  @override
+  String tagRenameCount(int notes) => '$notes notat(er) skrives om';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag finnes allerede: de to taggene slås sammen';
+  @override
+  String get tagRenameMergeAction => 'Slå sammen';
+  @override
+  String get tagRenameInvalid =>
+      'En tagg består av bokstaver, sifre, _ og -, med / mellom delene';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Omdøpt til #$tag i $notes notat(er)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed kunne ikke skrives)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Overskriften "$from" heter nå "$to": oppdatere lenkene i $notes '
+      'notat(er)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings overskrifter er omdøpt: oppdatere lenkene i $notes notat(er)?';
+  @override
+  String get headingLinksUpdate => 'Oppdater lenker';
+  @override
+  String headingLinksDone(int notes) => 'Lenker oppdatert i $notes notat(er)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Omtaler uten lenke';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ingen andre notater nevner dette uten lenke';
+  @override
+  String get unlinkedMentionsLink => 'Lenk';
 
   // Link navigation (T-M3-07).
   @override
@@ -1833,6 +1897,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopier sti';
   @override
+  String get copyAsWikilinkAction => 'Kopier som wikilenke';
+  @override
   String get sidePanelTooltip => 'Vis eller skjul sidepanelet';
   @override
   String get historyAllVersions => 'Alle versjoner';
@@ -2213,6 +2279,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksporter mappe…';
   @override
+  String get exportSelectionName => 'Utvalg';
+  @override
   String get exportLibraryTitle => 'Eksporter bibliotek…';
   @override
   String get exportNoteTitle => 'Eksporter notat…';
@@ -2486,6 +2554,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get trashEmpty => 'Papirkorgen er tom';
   @override
+  String get trashFilterHint => 'Filtrer etter navn';
+  @override
+  String get trashNoMatches => 'Ingen treff';
+  @override
   String get trashEmptyAction => 'Tøm papirkorgen';
   @override
   String get trashEmptyConfirm =>
@@ -2693,6 +2765,25 @@ final class NorwegianStrings extends Strings {
   String get historyOff =>
       'Historikk er slått av for dette biblioteket '
       '(Innstillinger, Papirkorg og historikk).';
+  @override
+  String get historyKeepAction => 'Behold denne versjonen…';
+  @override
+  String get historyKeepTitle => 'Behold versjonen som';
+  @override
+  String historyKeptDone(String name) => 'Beholdt som "$name"';
+  @override
+  String get historyReasonKept => 'beholdt manuelt';
+  @override
+  String get historyKeptRelease => 'Ikke behold lenger';
+  @override
+  String get historyCompareTooltip => 'Sammenlign to versjoner';
+  @override
+  String get historyCompareAction => 'Sammenlign';
+  @override
+  String get historyComparePick => 'Velg to versjoner å sammenligne';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Hva som er endret fra den eldre til den nyere versjonen';
   @override
   String get historyLoadFailed => 'Kunne ikke lese historikken';
   @override

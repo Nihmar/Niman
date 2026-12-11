@@ -690,6 +690,8 @@ final class DutchStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Huidige notitie sluiten';
   @override
+  String get shortcutReopenTab => 'Gesloten tabblad heropenen';
+  @override
   String get shortcutNextTab => 'Volgende open notitie';
   @override
   String get shortcutPreviousTab => 'Vorige open notitie';
@@ -1105,6 +1107,25 @@ final class DutchStrings extends Strings {
   @override
   String get replaceUnavailable => 'Vervangen is nu niet beschikbaar';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'elke voorkomen van de tekst wordt vervangen, ook binnen woorden';
+  @override
+  String get replaceRegexHint =>
+      r'de expressie wordt regel voor regel gelezen; $1 voegt een groep in';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Geen geldige expressie: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'De expressie kan met geen enkele tekst overeenkomen en zou overal '
+      'vervangen: laat haar tekst matchen';
+  @override
+  String replaceScopeCapped(int count) =>
+      'in de eerste $count gevonden notities: het voorbeeld stopt daar, het '
+      'vervangen bereikt elke notitie';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'In notitie zoeken';
@@ -1153,6 +1174,51 @@ final class DutchStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Alleen de eerste $limit worden getoond — zoek op de tag om '
       'in te zoomen';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Tag hernoemen';
+  @override
+  String get tagRenameField => 'Nieuwe naam';
+  @override
+  String tagRenameCount(int notes) => '$notes notitie(s) worden herschreven';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag bestaat al: de twee tags worden samengevoegd';
+  @override
+  String get tagRenameMergeAction => 'Samenvoegen';
+  @override
+  String get tagRenameInvalid =>
+      'Een tag bestaat uit letters, cijfers, _ en -, met / tussen de delen';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Hernoemd naar #$tag in $notes notitie(s)';
+  @override
+  String tagRenameFailed(int failed) =>
+      ' ($failed konden niet worden geschreven)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Kop "$from" heet nu "$to": de links ernaar bijwerken in $notes '
+      'notitie(s)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings koppen zijn hernoemd: de links ernaar bijwerken in $notes '
+      'notitie(s)?';
+  @override
+  String get headingLinksUpdate => 'Links bijwerken';
+  @override
+  String headingLinksDone(int notes) => 'Links bijgewerkt in $notes notitie(s)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Vermeldingen zonder link';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Geen andere notitie noemt deze zonder link';
+  @override
+  String get unlinkedMentionsLink => 'Koppelen';
 
   // Link navigation (T-M3-07).
   @override
@@ -1860,6 +1926,8 @@ final class DutchStrings extends Strings {
   @override
   String get copyPathAction => 'Pad kopiëren';
   @override
+  String get copyAsWikilinkAction => 'Kopiëren als wikilink';
+  @override
   String get sidePanelTooltip => 'Zijpaneel tonen of verbergen';
   @override
   String get historyAllVersions => 'Alle versies';
@@ -2253,6 +2321,8 @@ final class DutchStrings extends Strings {
   @override
   String get exportFolderTitle => 'Map exporteren…';
   @override
+  String get exportSelectionName => 'Selectie';
+  @override
   String get exportLibraryTitle => 'Bibliotheek exporteren…';
   @override
   String get exportNoteTitle => 'Notitie exporteren…';
@@ -2532,6 +2602,10 @@ final class DutchStrings extends Strings {
   @override
   String get trashEmpty => 'De prullenbak is leeg';
   @override
+  String get trashFilterHint => 'Filteren op naam';
+  @override
+  String get trashNoMatches => 'Geen resultaten';
+  @override
   String get trashEmptyAction => 'Prullenbak legen';
   @override
   String get trashEmptyConfirm =>
@@ -2739,6 +2813,25 @@ final class DutchStrings extends Strings {
   String get historyOff =>
       'Geschiedenis staat uit voor deze bibliotheek '
       '(Instellingen, Prullenbak en chronologie).';
+  @override
+  String get historyKeepAction => 'Deze versie bewaren…';
+  @override
+  String get historyKeepTitle => 'Deze versie bewaren als';
+  @override
+  String historyKeptDone(String name) => 'Bewaard als "$name"';
+  @override
+  String get historyReasonKept => 'met de hand bewaard';
+  @override
+  String get historyKeptRelease => 'Niet meer bewaren';
+  @override
+  String get historyCompareTooltip => 'Twee versies vergelijken';
+  @override
+  String get historyCompareAction => 'Vergelijken';
+  @override
+  String get historyComparePick => 'Kies twee versies om te vergelijken';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Wat er van de oudere naar de nieuwere versie is veranderd';
   @override
   String get historyLoadFailed => 'Kon de geschiedenis niet lezen';
   @override

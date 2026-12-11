@@ -684,6 +684,8 @@ final class FinnishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Sulje nykyinen muistiinpano';
   @override
+  String get shortcutReopenTab => 'Avaa suljettu välilehti uudelleen';
+  @override
   String get shortcutNextTab => 'Seuraava avoin muistiinpano';
   @override
   String get shortcutPreviousTab => 'Edellinen avoin muistiinpano';
@@ -1103,6 +1105,25 @@ final class FinnishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Korvaus ei nyt ole käytettävissä';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'jokainen tekstin esiintymä korvataan, myös sanojen sisällä';
+  @override
+  String get replaceRegexHint =>
+      r'lauseke luetaan rivi kerrallaan; $1 lisää ryhmän';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Ei kelvollinen lauseke: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Lauseke voi täsmätä ilman tekstiä ja korvaisi kaikkialla: tee siitä '
+      'sellainen, joka täsmää tekstiin';
+  @override
+  String replaceScopeCapped(int count) =>
+      'ensimmäisessä $count löydetyssä muistiinpanossa: esikatselu päättyy '
+      'siihen, korvaus koskee jokaista muistiinpanoa';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Etsi muistiinpanosta';
@@ -1151,6 +1172,52 @@ final class FinnishStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Näytetään vain ensimmäiset $limit — etsi tunnistetta rajaksi';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Nimeä tunniste uudelleen';
+  @override
+  String get tagRenameField => 'Uusi nimi';
+  @override
+  String tagRenameCount(int notes) =>
+      '$notes muistiinpanoa kirjoitetaan uudelleen';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag on jo olemassa: tunnisteet yhdistetään';
+  @override
+  String get tagRenameMergeAction => 'Yhdistä';
+  @override
+  String get tagRenameInvalid =>
+      'Tunniste koostuu kirjaimista, numeroista, _ ja -, osien välissä /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Nimetty uudelleen #$tag: $notes muistiinpanossa';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed ei voitu kirjoittaa)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Otsikko "$from" on nyt "$to": päivitetäänkö linkit $notes '
+      'muistiinpanossa?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings otsikkoa nimettiin uudelleen: päivitetäänkö linkit $notes '
+      'muistiinpanossa?';
+  @override
+  String get headingLinksUpdate => 'Päivitä linkit';
+  @override
+  String headingLinksDone(int notes) =>
+      'Linkit päivitetty $notes muistiinpanossa';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Maininnat ilman linkkiä';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Mikään muu muistiinpano ei mainitse tätä ilman linkkiä';
+  @override
+  String get unlinkedMentionsLink => 'Linkitä';
 
   // Link navigation (T-M3-07).
   @override
@@ -1859,6 +1926,8 @@ final class FinnishStrings extends Strings {
   @override
   String get copyPathAction => 'Kopioi polku';
   @override
+  String get copyAsWikilinkAction => 'Kopioi wikilinkkinä';
+  @override
   String get sidePanelTooltip => 'Näytä tai piilota sivupaneeli';
   @override
   String get historyAllVersions => 'Kaikki versiot';
@@ -2245,6 +2314,8 @@ final class FinnishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Vie kansio…';
   @override
+  String get exportSelectionName => 'Valinta';
+  @override
   String get exportLibraryTitle => 'Vie kirjasto…';
   @override
   String get exportNoteTitle => 'Vie muistiinpano…';
@@ -2519,6 +2590,10 @@ final class FinnishStrings extends Strings {
   @override
   String get trashEmpty => 'Korisi on tyhjä';
   @override
+  String get trashFilterHint => 'Suodata nimellä';
+  @override
+  String get trashNoMatches => 'Ei osumia';
+  @override
   String get trashEmptyAction => 'Tyhjennä kori';
   @override
   String get trashEmptyConfirm =>
@@ -2726,6 +2801,25 @@ final class FinnishStrings extends Strings {
   String get historyOff =>
       'Historia on pois päältä tässä kirjastossa '
       '(Asetukset, Roskakori ja kronologia).';
+  @override
+  String get historyKeepAction => 'Säilytä tämä versio…';
+  @override
+  String get historyKeepTitle => 'Säilytä versio nimellä';
+  @override
+  String historyKeptDone(String name) => 'Säilytetty nimellä "$name"';
+  @override
+  String get historyReasonKept => 'säilytetty käsin';
+  @override
+  String get historyKeptRelease => 'Lopeta säilytys';
+  @override
+  String get historyCompareTooltip => 'Vertaa kahta versiota';
+  @override
+  String get historyCompareAction => 'Vertaa';
+  @override
+  String get historyComparePick => 'Valitse kaksi vertailtavaa versiota';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Mikä muuttui vanhemmasta uudempaan versioon';
   @override
   String get historyLoadFailed => 'Historiaa ei voitu lukea';
   @override

@@ -2,10 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart' show pathInLibrary;
+import 'package:niman/src/library/session.dart' show NoteOperations;
 import 'package:niman/src/links/mention_reader.dart';
+import 'package:niman/src/links/unlinked_mention_reader.dart';
 import 'package:niman/src/ui/links_to_note_controller.dart';
 import 'package:niman/src/ui/links_to_note_list.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
+import 'package:niman/src/ui/unlinked_mentions_section.dart';
 
 /// The dock's "Links to this note" (#842), and the phone's sheet of the same:
 /// the notes that link to the note shown beside, each with the line it says
@@ -18,6 +21,9 @@ final class LinksDockPane extends StatefulWidget {
     required this.links,
     required this.libraryRoot,
     required this.onOpenNote,
+    this.ops,
+    this.saveOpen,
+    this.onRewritten,
     super.key,
   });
 
@@ -32,6 +38,16 @@ final class LinksDockPane extends StatefulWidget {
 
   /// Opens one of the notes that link here, by its library-relative path.
   final ValueChanged<String> onOpenNote;
+
+  /// Writes a link where a note only names this one (#1461); null offers
+  /// none.
+  final NoteOperations? ops;
+
+  /// Saves the open notes' unsaved edits to disk before one is rewritten.
+  final Future<void> Function()? saveOpen;
+
+  /// The notes were rewritten on disk: the open ones re-read their file.
+  final VoidCallback? onRewritten;
 
   @override
   State<LinksDockPane> createState() => _LinksDockPaneState();
@@ -78,10 +94,28 @@ final class _LinksDockPaneState extends State<LinksDockPane> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.note == null) return const SizedBox.shrink();
+    final note = widget.note;
+    if (note == null) return const SizedBox.shrink();
+    final path = pathInLibrary(widget.libraryRoot, note.notePath);
+    // The library's links read both: a source of the notes that link here
+    // that cannot find the ones that only name it offers none.
+    final unlinked = switch (_source) {
+      final UnlinkedMentionSource source => source,
+      _ => null,
+    };
     return LinksToNoteList(
       controller: _controller,
       onOpenNote: widget.onOpenNote,
+      footer: path == null || unlinked == null
+          ? null
+          : UnlinkedMentionsSection(
+              source: unlinked,
+              path: path,
+              onOpenNote: widget.onOpenNote,
+              ops: widget.ops,
+              saveOpen: widget.saveOpen,
+              onRewritten: widget.onRewritten,
+            ),
     );
   }
 }

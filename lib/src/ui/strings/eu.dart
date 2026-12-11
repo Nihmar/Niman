@@ -683,6 +683,8 @@ final class BasqueStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Itxi uneko oharra';
   @override
+  String get shortcutReopenTab => 'Berrireki itxitako fitxa';
+  @override
   String get shortcutNextTab => 'Hurrengo ohar irekia';
   @override
   String get shortcutPreviousTab => 'Aurreko ohar irekia';
@@ -1098,6 +1100,25 @@ final class BasqueStrings extends Strings {
   @override
   String get replaceUnavailable => 'Ordezkapena ez dago orain eskuragarri';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'testuaren agerraldi guztiak ordezkatzen dira, hitzen barruan ere';
+  @override
+  String get replaceRegexHint =>
+      r'adierazpena lerroz lerro irakurtzen da; $1 talde bat txertatzen du';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Adierazpen baliogabea: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Adierazpena testurik gabekoarekin bat etor daiteke eta toki guztietan '
+      'ordezkatuko luke: egin ezazu testu batekin bat etor dadin';
+  @override
+  String replaceScopeCapped(int count) =>
+      'aurkitutako lehen $count oharretan: aurrebistak hor gelditzen da, '
+      'ordezkapenak ohar guztietara iristen da';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Bilatu oharrean';
@@ -1147,6 +1168,50 @@ final class BasqueStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Lehenengo $limit bakarrik daude ikusgai — bilatu etiketa '
       'mugatzeko';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Aldatu etiketaren izena';
+  @override
+  String get tagRenameField => 'Izen berria';
+  @override
+  String tagRenameCount(int notes) => '$notes ohar berridatziko dira';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag badago jada: bi etiketak batuko dira';
+  @override
+  String get tagRenameMergeAction => 'Batu';
+  @override
+  String get tagRenameInvalid =>
+      'Etiketa letrek, zifrek, _ eta - ikurrek osatzen dute, atalen artean /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      '#$tag izenez aldatu da $notes oharretan';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed ezin izan dira idatzi)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      '"$from" izenburua orain "$to" da: eguneratu estekak $notes oharretan?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings izenburuk izena aldatu dute: eguneratu estekak $notes '
+      'oharretan?';
+  @override
+  String get headingLinksUpdate => 'Eguneratu estekak';
+  @override
+  String headingLinksDone(int notes) =>
+      'Estekak eguneratu dira $notes oharretan';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Estekarik gabeko aipamenak';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Beste oharrik ez du hau aipatzen estekarik gabe';
+  @override
+  String get unlinkedMentionsLink => 'Estekatu';
 
   // Link navigation (T-M3-07).
   @override
@@ -1853,6 +1918,8 @@ final class BasqueStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiatu bidea';
   @override
+  String get copyAsWikilinkAction => 'Kopiatu wiki-esteka gisa';
+  @override
   String get sidePanelTooltip => 'Erakutsi edo ezkutatu alboko panela';
   @override
   String get historyAllVersions => 'Bertsio guztiak';
@@ -2241,6 +2308,8 @@ final class BasqueStrings extends Strings {
   @override
   String get exportFolderTitle => 'Esportatu karpeta…';
   @override
+  String get exportSelectionName => 'Hautapena';
+  @override
   String get exportLibraryTitle => 'Esportatu liburutegia…';
   @override
   String get exportNoteTitle => 'Esportatu oharra…';
@@ -2516,6 +2585,10 @@ final class BasqueStrings extends Strings {
   @override
   String get trashEmpty => 'Zakarrontzia hutsik dago';
   @override
+  String get trashFilterHint => 'Iragazi izenez';
+  @override
+  String get trashNoMatches => 'Ez dago emaitzarik';
+  @override
   String get trashEmptyAction => 'Hustu zakarrontzia';
   @override
   String get trashEmptyConfirm =>
@@ -2726,6 +2799,25 @@ final class BasqueStrings extends Strings {
   String get historyOff =>
       'Historia desaktibatuta dago biblioteka honetan '
       '(Ezarpenak, Zakarrontzia eta kronologia).';
+  @override
+  String get historyKeepAction => 'Gorde bertsio hau…';
+  @override
+  String get historyKeepTitle => 'Gorde bertsioa izen honekin';
+  @override
+  String historyKeptDone(String name) => '"$name" izenez gorde da';
+  @override
+  String get historyReasonKept => 'eskuz gordeta';
+  @override
+  String get historyKeptRelease => 'Utzi gordetzeari';
+  @override
+  String get historyCompareTooltip => 'Konparatu bi bertsio';
+  @override
+  String get historyCompareAction => 'Konparatu';
+  @override
+  String get historyComparePick => 'Aukeratu konparatzeko bi bertsio';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Zer aldatu den bertsio zaharretik berrira';
   @override
   String get historyLoadFailed => 'Ezin izan da historia irakurri';
   @override

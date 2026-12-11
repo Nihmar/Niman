@@ -45,6 +45,7 @@ import 'package:niman/src/ui/shell_windows.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/shell_zen.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/tag_rename_flow.dart';
 import 'package:niman/src/ui/tour/tour_host.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/welcome/welcome_gate.dart';
@@ -384,6 +385,13 @@ final class ShellCommands {
       AppCommand.highlightCards: () => unawaited(_highlightCards()),
       AppCommand.exportLibrary: () =>
           unawaited(exportFlow.runFolderExport(context(), '', library: true)),
+      AppCommand.renameTag: () => unawaited(
+        TagRenameFlow(
+          session: controller,
+          saveOpen: rows.saveOpen,
+          onRewritten: () => rows.unsaved?.notifyDiskChanged(const {}),
+        ).runPicked(context()),
+      ),
       AppCommand.markdownCheatsheet: () =>
           unawaited(noteActions.openCheatsheet()),
       AppCommand.welcomeTour: () => unawaited(resumeTour(context(), ref)),
@@ -391,6 +399,7 @@ final class ShellCommands {
       AppCommand.toggleSidebar: selection.toggleSidebar,
       // The tabs are the wide layout's (#23); a phone has one note.
       AppCommand.closeTab: _closeShownTab,
+      AppCommand.reopenClosedTab: () => unawaited(workspace.reopenClosed()),
       AppCommand.nextTab: () => _cycleTab(1),
       AppCommand.previousTab: () => _cycleTab(-1),
       AppCommand.noteBack: () => unawaited(noteHistory.back()),

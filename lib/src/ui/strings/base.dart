@@ -371,6 +371,7 @@ abstract base class Strings {
   String get shortcutNewAudio;
   String get shortcutToggleSidebar;
   String get shortcutCloseTab;
+  String get shortcutReopenTab;
   String get shortcutNextTab;
   String get shortcutPreviousTab;
   String get shortcutNoteBack;
@@ -759,6 +760,13 @@ abstract base class Strings {
   String get replaceCancel;
   String get replaceUnavailable;
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  String get replaceContainsHint;
+  String get replaceRegexHint;
+  String replaceRegexInvalid(String message);
+
+  String get replaceRegexEmpty;
+  String replaceScopeCapped(int count);
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   String get findInNoteTooltip;
@@ -787,6 +795,27 @@ abstract base class Strings {
   /// The last row of a tag's note list when the tag has more notes than
   /// the list shows (T-M6-01).
   String tagsNotesCapped(int limit);
+
+  // Renaming and merging a tag (#1459).
+  String get tagRenameTitle;
+  String get tagRenameField;
+  String tagRenameCount(int notes);
+  String tagRenameMerge(String tag);
+  String get tagRenameMergeAction;
+  String get tagRenameInvalid;
+  String tagRenameDone(String tag, int notes);
+  String tagRenameFailed(int failed);
+
+  // Following a renamed heading in the links to it (#1460).
+  String headingLinksOffer(String from, String to, int notes);
+  String headingLinksOfferMany(int headings, int notes);
+  String get headingLinksUpdate;
+  String headingLinksDone(int notes);
+
+  // Unlinked mentions of a note (#1461).
+  String get unlinkedMentionsTitle;
+  String get unlinkedMentionsEmpty;
+  String get unlinkedMentionsLink;
 
   // Link navigation (T-M3-07).
   String get unresolvedLinkTitle;
@@ -1132,6 +1161,7 @@ abstract base class Strings {
   String get tabCloseOthers;
   String get tabCloseToRight;
   String get copyPathAction;
+  String get copyAsWikilinkAction;
   String get sidePanelTooltip;
   String get historyAllVersions;
   String get commandPaletteTitle;
@@ -1312,6 +1342,7 @@ abstract base class Strings {
   String get exportFormatMarkdown;
   String get exportFormatHtml;
   String get exportFolderTitle;
+  String get exportSelectionName;
   String get exportLibraryTitle;
   String get exportNoteTitle;
   String get exportNoteOpenOne;
@@ -1472,6 +1503,8 @@ abstract base class Strings {
 
   // Trash (M1).
   String get trashEmpty;
+  String get trashFilterHint;
+  String get trashNoMatches;
   String get trashEmptyAction;
   String get trashEmptyConfirm;
   String trashDeleteConfirm(String name);
@@ -1590,6 +1623,15 @@ abstract base class Strings {
   String historyKept(int kept, int limit);
   String get historyBaseKept;
   String get historyOff;
+  String get historyKeepAction;
+  String get historyKeepTitle;
+  String historyKeptDone(String name);
+  String get historyReasonKept;
+  String get historyKeptRelease;
+  String get historyCompareTooltip;
+  String get historyCompareAction;
+  String get historyComparePick;
+  String get historyCompareVersionsSubtitle;
   String get historyLoadFailed;
   String get historyCompareSubtitle;
   String get historyTabChanges;

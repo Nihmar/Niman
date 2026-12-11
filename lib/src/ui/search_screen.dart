@@ -13,9 +13,11 @@ import 'package:niman/src/search/search_excerpt.dart' show wordTermsOf;
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/task_events.dart';
 import 'package:niman/src/ui/indexing_notice.dart';
+import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/search_field_pager.dart';
 import 'package:niman/src/ui/search_hint.dart';
+import 'package:niman/src/ui/search_hit_actions.dart';
 import 'package:niman/src/ui/search_hit_menu.dart';
 import 'package:niman/src/ui/search_hit_row.dart';
 import 'package:niman/src/ui/search_pages.dart';
@@ -32,13 +34,7 @@ import 'package:niman/src/ui/search_sources.dart';
 import 'package:niman/src/ui/search_task_events.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 
-/// The other ways a hit opens, where the shell has them (#712): in a new
-/// tab, in the other pane, and as a row of the tree.
-typedef SearchHitOpens = ({
-  void Function(String path) newTab,
-  void Function(String path) beside,
-  void Function(String path) reveal,
-});
+export 'package:niman/src/ui/search_hit_actions.dart' show SearchHitOpens;
 
 /// The Search tab/screen (T-M3-05/T-M3-08 toggle, T-M3-10 replace).
 ///
@@ -48,9 +44,10 @@ typedef SearchHitOpens = ({
 /// query are dropped by the source's invocation id; an empty (or too
 /// short) query shows a hint instead of results.
 ///
-/// Words mode also offers the optional Replace action: an exact
-/// whole-word replace of the query term across every matching note (or, by
-/// long-press, in one result's note). Contains mode never replaces. In
+/// A results list also offers the optional Replace action: a replace of the
+/// query term across every matching note (or, by long-press, in one
+/// result's note) — whole words, any occurrence in Contains mode, or a
+/// regular expression (#1463). In
 /// replace mode an inline panel appears under the query box with the
 /// replacement text and a live per-note preview of the matches; the
 /// confirm button rewrites the notes.
@@ -75,6 +72,7 @@ final class SearchScreen extends StatefulWidget {
     this.onOpenTaskEvent,
     this.eventTimesClock = false,
     this.hitOpens,
+    this.noteMenu,
     this.unsavedTracker,
     super.key,
   });
@@ -131,6 +129,10 @@ final class SearchScreen extends StatefulWidget {
   /// phone, with one screen at a time — offers the hit's own open alone.
   final SearchHitOpens? hitOpens;
 
+  /// The note actions the tree row's menu has too (#1454), in a hit's menu;
+  /// null leaves a hit's menu to the search's own entries.
+  final NoteMenuSource? noteMenu;
+
   /// The open notes' unsaved edits (#1042): a Replace all saves them first,
   /// so the run rewrites what is on screen, and tells the editors afterwards
   /// to adopt the rewritten files. Null — a test — runs the replace alone.
@@ -170,6 +172,7 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// preview replace the results list while active.
   late final SearchReplaceFlow _replace = SearchReplaceFlow(
     term: () => _query.text.trim(),
+    contains: () => _contains,
     replaceSource: () => widget.replaceSource,
     session: () => widget.controller,
     unsavedTracker: () => widget.unsavedTracker,
@@ -638,7 +641,7 @@ final class _SearchScreenState extends State<SearchScreen> {
               dense: dense,
               contains: _contains,
               fieldMode: _inFieldMode,
-              canReplace: !_contains && !_inFieldMode && _hits.isNotEmpty,
+              canReplace: !_inFieldMode && _hits.isNotEmpty,
               onSubmitted: _openMarkedOrFirst,
               onClear: _clearQuery,
               onContainsChanged: _setContains,
@@ -647,17 +650,8 @@ final class _SearchScreenState extends State<SearchScreen> {
               panel: !_replace.active
                   ? null
                   : SearchReplacePanel(
+                      flow: _replace,
                       term: _query.text.trim(),
-                      onlyPath: _replace.onlyPath,
-                      notes: _replace.preview,
-                      busy: _replace.busy,
-                      replacement: _replace.replacement,
-                      caseSensitive: _replace.caseSensitive,
-                      onCaseChanged: (value) async {
-                        await _replace.setCaseSensitive(value: value);
-                      },
-                      onClose: _replace.leave,
-                      onConfirm: _replace.run,
                     ),
             ),
             if (_scan case final scan? when !_replace.active)
@@ -789,31 +783,32 @@ final class _SearchScreenState extends State<SearchScreen> {
     if (!mounted) return;
     final hit = _hits[at];
     final opens = widget.hitOpens;
-    final action = await showSearchHitMenu(
+    final menu = widget.noteMenu;
+    final groups = await menu?.groups(hit.path) ?? const [];
+    if (!mounted) return;
+    final choice = await showSearchHitMenu(
       context,
       opens: opens != null,
+      groups: groups,
       anchor: anchor,
     );
-    if (!mounted || action == null) return;
+    if (!mounted || choice == null) return;
     // The list may have changed under the menu: the hit is found again.
     final now = _hits.indexWhere((h) => h.path == hit.path);
-    if (now >= 0 &&
-        action != SearchHitAction.reveal &&
-        action != SearchHitAction.replace) {
+    if (now >= 0 && choice is SearchHitOwn && choice.action.marksHit) {
       _markHit(now);
     }
-    switch (action) {
-      case SearchHitAction.open:
-        _open(hit.path);
-      case SearchHitAction.newtab:
-        opens?.newTab(hit.path);
-      case SearchHitAction.beside:
-        opens?.beside(hit.path);
-      case SearchHitAction.reveal:
-        opens?.reveal(hit.path);
-      case SearchHitAction.replace:
-        await _replace.enter(onlyPath: hit.path);
-    }
+    await runSearchHitChoice(
+      choice,
+      hit.path,
+      opens: opens,
+      open: _open,
+      replace: (path) => _replace.enter(onlyPath: path),
+      noteAction: (value) async {
+        if (!mounted) return;
+        await menu?.run(context, hit.path, value, anchor ?? Rect.zero);
+      },
+    );
   }
 
   /// The header Replace action: replace across every matching note.

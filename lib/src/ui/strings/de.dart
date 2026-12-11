@@ -690,6 +690,8 @@ final class GermanStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Aktuelle Notiz schließen';
   @override
+  String get shortcutReopenTab => 'Geschlossenen Tab wieder öffnen';
+  @override
   String get shortcutNextTab => 'Nächste offene Notiz';
   @override
   String get shortcutPreviousTab => 'Vorherige offene Notiz';
@@ -1107,6 +1109,25 @@ final class GermanStrings extends Strings {
   @override
   String get replaceUnavailable => 'Ersetzen ist gerade nicht verfügbar';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'jedes Vorkommen des Textes wird ersetzt, auch in Wörtern';
+  @override
+  String get replaceRegexHint =>
+      r'der Ausdruck wird zeilenweise gelesen; $1 setzt eine Gruppe ein';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Kein gültiger Ausdruck: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Der Ausdruck kann auf keinen Text passen und würde daher überall '
+      'ersetzen: Er muss etwas Text treffen';
+  @override
+  String replaceScopeCapped(int count) =>
+      'in den ersten $count gefundenen Notizen: die Vorschau endet dort, das '
+      'Ersetzen erreicht jede Notiz';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'In Notiz suchen';
@@ -1155,6 +1176,52 @@ final class GermanStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Nur die ersten $limit sind aufgelistet — suche den Tag, um zu '
       'filtern';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Tag umbenennen';
+  @override
+  String get tagRenameField => 'Neuer Name';
+  @override
+  String tagRenameCount(int notes) => '$notes Notiz(en) werden umgeschrieben';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag gibt es schon: die beiden Tags werden zusammengeführt';
+  @override
+  String get tagRenameMergeAction => 'Zusammenführen';
+  @override
+  String get tagRenameInvalid =>
+      'Ein Tag besteht aus Buchstaben, Ziffern, _ und -, mit / zwischen den Teilen';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'In $notes Notiz(en) in #$tag umbenannt';
+  @override
+  String tagRenameFailed(int failed) =>
+      ' ($failed konnten nicht geschrieben werden)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Überschrift "$from" heißt jetzt "$to": Links darauf in $notes '
+      'Notiz(en) aktualisieren?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings Überschriften wurden umbenannt: Links darauf in $notes '
+      'Notiz(en) aktualisieren?';
+  @override
+  String get headingLinksUpdate => 'Links aktualisieren';
+  @override
+  String headingLinksDone(int notes) =>
+      'Links in $notes Notiz(en) aktualisiert';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Erwähnungen ohne Link';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Keine andere Notiz nennt diese ohne Link';
+  @override
+  String get unlinkedMentionsLink => 'Verlinken';
 
   // Link navigation (T-M3-07).
   @override
@@ -1873,6 +1940,8 @@ final class GermanStrings extends Strings {
   @override
   String get copyPathAction => 'Pfad kopieren';
   @override
+  String get copyAsWikilinkAction => 'Als Wikilink kopieren';
+  @override
   String get sidePanelTooltip => 'Seitenleiste ein- oder ausblenden';
   @override
   String get historyAllVersions => 'Alle Versionen';
@@ -2266,6 +2335,8 @@ final class GermanStrings extends Strings {
   @override
   String get exportFolderTitle => 'Ordner exportieren…';
   @override
+  String get exportSelectionName => 'Auswahl';
+  @override
   String get exportLibraryTitle => 'Bibliothek exportieren…';
   @override
   String get exportNoteTitle => 'Notiz exportieren…';
@@ -2552,6 +2623,10 @@ final class GermanStrings extends Strings {
   @override
   String get trashEmpty => 'Der Papierkorb ist leer';
   @override
+  String get trashFilterHint => 'Nach Name filtern';
+  @override
+  String get trashNoMatches => 'Keine Treffer';
+  @override
   String get trashEmptyAction => 'Papierkorb leeren';
   @override
   String get trashEmptyConfirm =>
@@ -2765,6 +2840,25 @@ final class GermanStrings extends Strings {
   String get historyOff =>
       'Der Verlauf ist für diese Bibliothek ausgeschaltet '
       '(Einstellungen, Papierkorb und Verlauf).';
+  @override
+  String get historyKeepAction => 'Diese Version behalten…';
+  @override
+  String get historyKeepTitle => 'Diese Version behalten als';
+  @override
+  String historyKeptDone(String name) => 'Als "$name" behalten';
+  @override
+  String get historyReasonKept => 'von Hand behalten';
+  @override
+  String get historyKeptRelease => 'Nicht mehr behalten';
+  @override
+  String get historyCompareTooltip => 'Zwei Versionen vergleichen';
+  @override
+  String get historyCompareAction => 'Vergleichen';
+  @override
+  String get historyComparePick => 'Zwei Versionen zum Vergleichen wählen';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Was sich von der älteren zur neueren Version geändert hat';
   @override
   String get historyLoadFailed => 'Verlauf konnte nicht gelesen werden';
   @override

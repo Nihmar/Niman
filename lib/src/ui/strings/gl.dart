@@ -687,6 +687,8 @@ final class GalicianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Pechar a nota actual';
   @override
+  String get shortcutReopenTab => 'Reabrir a lapela pechada';
+  @override
   String get shortcutNextTab => 'Seguinte nota aberta';
   @override
   String get shortcutPreviousTab => 'Nota aberta anterior';
@@ -1099,6 +1101,25 @@ final class GalicianStrings extends Strings {
   @override
   String get replaceUnavailable => 'A substitución non está dispoñible agora';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'substitúese cada aparición do texto, tamén dentro das palabras';
+  @override
+  String get replaceRegexHint =>
+      r'a expresión lese liña a liña; $1 insire un grupo';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Expresión non válida: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'A expresión pode non coincidir con ningún texto e substituiría en '
+      'todas partes: fai que coincida con algún texto';
+  @override
+  String replaceScopeCapped(int count) =>
+      'nas primeiras $count notas atopadas: a vista previa detense aí, a '
+      'substitución chega a todas as notas';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Buscar na nota';
@@ -1147,6 +1168,51 @@ final class GalicianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Só se mostran as primeiras $limit — busca a etiqueta para limitar';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Renomear etiqueta';
+  @override
+  String get tagRenameField => 'Nome novo';
+  @override
+  String tagRenameCount(int notes) => 'Reescribiranse $notes nota(s)';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag xa existe: as dúas etiquetas fusionaranse';
+  @override
+  String get tagRenameMergeAction => 'Fusionar';
+  @override
+  String get tagRenameInvalid =>
+      'Unha etiqueta compónse de letras, díxitos, _ e -, con / entre as partes';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Renomeada a #$tag en $notes nota(s)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed non se puideron escribir)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'O título "$from" agora é "$to": actualizar as ligazóns en $notes '
+      'nota(s)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Renomeáronse $headings títulos: actualizar as ligazóns en $notes '
+      'nota(s)?';
+  @override
+  String get headingLinksUpdate => 'Actualizar ligazóns';
+  @override
+  String headingLinksDone(int notes) =>
+      'Ligazóns actualizadas en $notes nota(s)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Mencións sen ligazón';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ningunha outra nota menciona esta sen ligazón';
+  @override
+  String get unlinkedMentionsLink => 'Ligar';
 
   // Link navigation (T-M3-07).
   @override
@@ -1852,6 +1918,8 @@ final class GalicianStrings extends Strings {
   @override
   String get copyPathAction => 'Copiar ruta';
   @override
+  String get copyAsWikilinkAction => 'Copiar como enlace wiki';
+  @override
   String get sidePanelTooltip => 'Amosar ou agochar o panel lateral';
   @override
   String get historyAllVersions => 'Todas as versións';
@@ -2242,6 +2310,8 @@ final class GalicianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportar o cartafol…';
   @override
+  String get exportSelectionName => 'Selección';
+  @override
   String get exportLibraryTitle => 'Exportar a biblioteca…';
   @override
   String get exportNoteTitle => 'Exportar a nota…';
@@ -2516,6 +2586,10 @@ final class GalicianStrings extends Strings {
   @override
   String get trashEmpty => 'O paperilleiro está baleiro';
   @override
+  String get trashFilterHint => 'Filtrar por nome';
+  @override
+  String get trashNoMatches => 'Sen coincidencias';
+  @override
   String get trashEmptyAction => 'Baleirar o paperilleiro';
   @override
   String get trashEmptyConfirm =>
@@ -2726,6 +2800,25 @@ final class GalicianStrings extends Strings {
   String get historyOff =>
       'O historial está desactivado nesta biblioteca '
       '(Configuración, Paperilleiro e cronoloxía).';
+  @override
+  String get historyKeepAction => 'Conservar esta versión…';
+  @override
+  String get historyKeepTitle => 'Conservar a versión como';
+  @override
+  String historyKeptDone(String name) => 'Conservada como "$name"';
+  @override
+  String get historyReasonKept => 'conservada manualmente';
+  @override
+  String get historyKeptRelease => 'Deixar de conservar';
+  @override
+  String get historyCompareTooltip => 'Comparar dúas versións';
+  @override
+  String get historyCompareAction => 'Comparar';
+  @override
+  String get historyComparePick => 'Escolle dúas versións para comparar';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Que cambiou da versión máis antiga á máis recente';
   @override
   String get historyLoadFailed => 'Non se puido ler o historial';
   @override

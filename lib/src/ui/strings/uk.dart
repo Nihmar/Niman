@@ -683,6 +683,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Закрити поточну нотатку';
   @override
+  String get shortcutReopenTab => 'Відкрити закриту вкладку знову';
+  @override
   String get shortcutNextTab => 'Наступна відкрита нотатка';
   @override
   String get shortcutPreviousTab => 'Попередня відкрита нотатка';
@@ -1098,6 +1100,24 @@ final class UkrainianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Заміна зараз недоступна';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'замінюється кожне входження тексту, зокрема всередині слів';
+  @override
+  String get replaceRegexHint =>
+      r'вираз читається рядок за рядком; $1 вставляє групу';
+  @override
+  String replaceRegexInvalid(String message) => 'Недійсний вираз: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Вираз може не збігатися з жодним текстом і замінював би скрізь: нехай '
+      'він збігається з якимось текстом';
+  @override
+  String replaceScopeCapped(int count) =>
+      'у перших $count знайдених нотатках: попередній перегляд там '
+      'зупиняється, заміна охоплює кожну нотатку';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Шукати в нотатці';
@@ -1145,6 +1165,49 @@ final class UkrainianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Показано лише перші $limit — пошукайте за міткою, щоб звузити';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Перейменувати тег';
+  @override
+  String get tagRenameField => 'Нова назва';
+  @override
+  String tagRenameCount(int notes) => 'Буде переписано нотаток: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag уже існує: обидва теги буде об’єднано';
+  @override
+  String get tagRenameMergeAction => 'Об’єднати';
+  @override
+  String get tagRenameInvalid =>
+      'Тег складається з літер, цифр, _ і -, із / між частинами';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Перейменовано на #$tag у нотатках: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (не вдалося записати: $failed)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Заголовок "$from" тепер "$to": оновити посилання в нотатках: $notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Перейменовано заголовків: $headings. Оновити посилання в нотатках: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Оновити посилання';
+  @override
+  String headingLinksDone(int notes) => 'Посилання оновлено в нотатках: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Згадки без посилання';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Жодна інша нотатка не згадує цю без посилання';
+  @override
+  String get unlinkedMentionsLink => 'Додати посилання';
 
   // Link navigation (T-M3-07).
   @override
@@ -1844,6 +1907,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get copyPathAction => 'Копіювати шлях';
   @override
+  String get copyAsWikilinkAction => 'Копіювати як вікіпосилання';
+  @override
   String get sidePanelTooltip => 'Показати або сховати бічну панель';
   @override
   String get historyAllVersions => 'Усі версії';
@@ -2226,6 +2291,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Експортувати теку…';
   @override
+  String get exportSelectionName => 'Вибране';
+  @override
   String get exportLibraryTitle => 'Експортувати бібліотеку…';
   @override
   String get exportNoteTitle => 'Експортувати нотатку…';
@@ -2502,6 +2569,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get trashEmpty => 'Кошик порожній';
   @override
+  String get trashFilterHint => 'Фільтр за назвою';
+  @override
+  String get trashNoMatches => 'Нічого не знайдено';
+  @override
   String get trashEmptyAction => 'Очистити кошик';
   @override
   String get trashEmptyConfirm =>
@@ -2713,6 +2784,25 @@ final class UkrainianStrings extends Strings {
   String get historyOff =>
       'Історію вимкнено для цієї бібліотеки '
       '(Налаштування, Кошик і хронологія).';
+  @override
+  String get historyKeepAction => 'Зберегти цю версію…';
+  @override
+  String get historyKeepTitle => 'Зберегти версію як';
+  @override
+  String historyKeptDone(String name) => 'Збережено як "$name"';
+  @override
+  String get historyReasonKept => 'збережено вручну';
+  @override
+  String get historyKeptRelease => 'Більше не зберігати';
+  @override
+  String get historyCompareTooltip => 'Порівняти дві версії';
+  @override
+  String get historyCompareAction => 'Порівняти';
+  @override
+  String get historyComparePick => 'Виберіть дві версії для порівняння';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Що змінилося від старішої до новішої версії';
   @override
   String get historyLoadFailed => 'Не вдалося прочитати історію';
   @override

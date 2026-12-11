@@ -113,6 +113,12 @@ for the keyboard.
 - **PDF, EPUB and comics with the readers off:** the file goes to the system's app
   through a read-only `content://` grant for that one start, as the desktops
   hand over a path (see [features](features.md)).
+- **No folder entries in the tree's menu:** *Show in file manager* and
+  *Open in default app* are offered on a folder on the desktops only. A
+  folder cannot be handed to another app as a file is: the FileProvider
+  grant is a `content://` URI for one file and the app that opens its
+  type, no file manager is promised to read one as a folder, and a `file:`
+  URI is barred since Android 7. This is a decision (#1453), not a gap.
 - **PDF export:** through the system WebView's print adapter, in-process:
   no browser is installed or run, and the PDF's text stays selectable.
   A folder's PDF zip prints each note the same way, one PDF per note.

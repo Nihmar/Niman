@@ -683,6 +683,8 @@ final class CzechStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zavřít aktuální poznámku';
   @override
+  String get shortcutReopenTab => 'Znovu otevřít zavřenou kartu';
+  @override
   String get shortcutNextTab => 'Další otevřená poznámka';
   @override
   String get shortcutPreviousTab => 'Předchozí otevřená poznámka';
@@ -1097,6 +1099,24 @@ final class CzechStrings extends Strings {
   @override
   String get replaceUnavailable => 'Nahrazování není nyní k dispozici';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'nahrazuje se každý výskyt textu, i uvnitř slov';
+  @override
+  String get replaceRegexHint =>
+      r'výraz se čte řádek po řádku; $1 vloží skupinu';
+  @override
+  String replaceRegexInvalid(String message) => 'Neplatný výraz: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Výraz se může shodovat s prázdným textem a nahrazoval by všude: '
+      'upravte jej, aby odpovídal nějakému textu';
+  @override
+  String replaceScopeCapped(int count) =>
+      'v prvních $count nalezených poznámkách: náhled tam končí, nahrazení '
+      'zasáhne každou poznámku';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Hledat v poznámce';
@@ -1144,6 +1164,50 @@ final class CzechStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Zobrazují se pouze první $limit — vyhledejte štítek pro omezení';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Přejmenovat štítek';
+  @override
+  String get tagRenameField => 'Nový název';
+  @override
+  String tagRenameCount(int notes) => 'Bude přepsáno poznámek: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag už existuje: oba štítky budou sloučeny';
+  @override
+  String get tagRenameMergeAction => 'Sloučit';
+  @override
+  String get tagRenameInvalid =>
+      'Štítek tvoří písmena, číslice, _ a -, mezi částmi /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Přejmenováno na #$tag v poznámkách: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (nepodařilo se zapsat: $failed)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Nadpis "$from" je nyní "$to": aktualizovat odkazy v poznámkách: $notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Přejmenované nadpisy ($headings): aktualizovat odkazy v poznámkách: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Aktualizovat odkazy';
+  @override
+  String headingLinksDone(int notes) =>
+      'Odkazy aktualizovány v poznámkách: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Zmínky bez odkazu';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Žádná jiná poznámka tuto nezmiňuje bez odkazu';
+  @override
+  String get unlinkedMentionsLink => 'Odkázat';
 
   // Link navigation (T-M3-07).
   @override
@@ -1834,6 +1898,8 @@ final class CzechStrings extends Strings {
   @override
   String get copyPathAction => 'Kopírovat cestu';
   @override
+  String get copyAsWikilinkAction => 'Kopírovat jako wiki odkaz';
+  @override
   String get sidePanelTooltip => 'Zobrazit nebo skrýt boční panel';
   @override
   String get historyAllVersions => 'Všechny verze';
@@ -2216,6 +2282,8 @@ final class CzechStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportovat složku…';
   @override
+  String get exportSelectionName => 'Výběr';
+  @override
   String get exportLibraryTitle => 'Exportovat knihovnu…';
   @override
   String get exportNoteTitle => 'Exportovat poznámku…';
@@ -2488,6 +2556,10 @@ final class CzechStrings extends Strings {
   @override
   String get trashEmpty => 'Koš je prázdný';
   @override
+  String get trashFilterHint => 'Filtrovat podle názvu';
+  @override
+  String get trashNoMatches => 'Nic nenalezeno';
+  @override
   String get trashEmptyAction => 'Vyprázdnit koš';
   @override
   String get trashEmptyConfirm =>
@@ -2695,6 +2767,25 @@ final class CzechStrings extends Strings {
   @override
   String get historyOff =>
       'Historie je pro tuto knihovnu vypnutá (Nastavení, Koš a historie).';
+  @override
+  String get historyKeepAction => 'Ponechat tuto verzi…';
+  @override
+  String get historyKeepTitle => 'Ponechat verzi jako';
+  @override
+  String historyKeptDone(String name) => 'Ponecháno jako "$name"';
+  @override
+  String get historyReasonKept => 'ponecháno ručně';
+  @override
+  String get historyKeptRelease => 'Přestat ponechávat';
+  @override
+  String get historyCompareTooltip => 'Porovnat dvě verze';
+  @override
+  String get historyCompareAction => 'Porovnat';
+  @override
+  String get historyComparePick => 'Vyberte dvě verze k porovnání';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Co se změnilo od starší verze k novější';
   @override
   String get historyLoadFailed => 'Historii se nepodařilo načíst';
   @override

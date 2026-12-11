@@ -17,13 +17,22 @@ import 'package:path/path.dart' as p;
 /// the note that holds the link; past the last page, "Show more" reads on.
 final class LinksToNoteList extends StatelessWidget {
   /// The rows of [controller]; [onOpenNote] opens the note at a path.
-  const new({required this.controller, required this.onOpenNote, super.key});
+  const new({
+    required this.controller,
+    required this.onOpenNote,
+    this.footer,
+    super.key,
+  });
 
   /// Who links to the note.
   final LinksToNoteController controller;
 
   /// Opens the note at a library-relative path.
   final ValueChanged<String> onOpenNote;
+
+  /// What follows the rows, in the same scroll: the unlinked mentions
+  /// (#1461).
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -40,14 +49,19 @@ final class LinksToNoteList extends StatelessWidget {
           return const LinearProgressIndicator(minHeight: 2);
         }
         if (referrers.items.isEmpty) {
-          return Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              AppStrings.linksToNoteEmpty,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+          return ListView(
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  AppStrings.linksToNoteEmpty,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
               ),
-            ),
+              ?footer,
+            ],
           );
         }
         final path = controller.path!;
@@ -55,9 +69,16 @@ final class LinksToNoteList extends StatelessWidget {
         return ListView.builder(
           key: const Key('links-to-note'),
           padding: const EdgeInsets.symmetric(vertical: 4),
-          itemCount: referrers.items.length + (referrers.truncated ? 1 : 0),
+          itemCount:
+              referrers.items.length +
+              (referrers.truncated ? 1 : 0) +
+              (footer == null ? 0 : 1),
           itemBuilder: (context, index) {
-            if (index == referrers.items.length) {
+            final rows = referrers.items.length;
+            if (index == rows + (referrers.truncated ? 1 : 0)) {
+              return footer;
+            }
+            if (index == rows) {
               return Align(
                 alignment: AlignmentDirectional.centerStart,
                 child: TextButton(

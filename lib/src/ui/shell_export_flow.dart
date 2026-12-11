@@ -354,19 +354,102 @@ final class ShellExportFlow {
       ),
     );
     if (target == null || !context.mounted) return;
+    await _runTreeExport(
+      context,
+      root: root,
+      target: target,
+      dir: dir.isEmpty ? root : p.join(root, dir),
+      format: format,
+      engine: engine,
+      // A book with no identifier of its own is named by where it is in
+      // the library (#1307).
+      libraryPath: dir.isEmpty ? name : dir,
+    );
+  }
+
+  /// Exports the marked rows of the tree (#1455): the library-relative
+  /// [paths], notes and folders, in one zip through the same settings as a
+  /// folder's — the format asked (a book is not on offer: a selection has no
+  /// order of its own to read in), where it goes, the progress dialog.
+  Future<void> runSelectionExport(
+    BuildContext context,
+    List<String> paths, {
+    Rect? anchor,
+  }) async {
+    final root = controller.root;
+    if (root == null || paths.isEmpty) return;
+    await guard(saveOpen);
+    final engine = systemWebViewPrints ? null : await pdfEngineLookup();
+    if (!context.mounted) return;
+    final format = await _chooseExportTreeFormat(
+      context,
+      library: false,
+      selection: true,
+      pdfAvailable: systemWebViewPrints || engine != null,
+      anchor: anchor,
+    );
+    if (format == null || !context.mounted) return;
+    final name = AppStrings.exportSelectionName;
+    final destination = await showExportDestinationDialog(
+      context,
+      what: AppStrings.exportDestinationWhat(_treeFormatName(format), name),
+      // Beside the first of them.
+      folder: _parentOf(paths.first),
+      pickFolder: (current) => pickLibraryFolder(
+        context,
+        controller,
+        current: current,
+        title: AppStrings.convertInto,
+      ),
+    );
+    if (destination == null || !context.mounted) return;
+    final target = await _delivery.treeTarget(
+      destination,
+      name: name,
+      extension: 'zip',
+      root: root,
+      initialDirectory: exportStartFolder(
+        await controller.librarySettings.exportFolder,
+        root,
+      ),
+    );
+    if (target == null || !context.mounted) return;
+    await _runTreeExport(
+      context,
+      root: root,
+      target: target,
+      dir: root,
+      format: format,
+      engine: engine,
+      libraryPath: name,
+      paths: paths,
+    );
+  }
+
+  /// Runs the export into [target] behind its progress dialog, and says where
+  /// the file landed: a folder's, the library's or a selection's [paths].
+  Future<void> _runTreeExport(
+    BuildContext context, {
+    required String root,
+    required TreeExportTarget target,
+    required String dir,
+    required ExportTreeFormat format,
+    required String? engine,
+    required String libraryPath,
+    List<String>? paths,
+  }) async {
     final TreeExport export;
     try {
       export = await TreeExport.start(
-        dir: dir.isEmpty ? root : p.join(root, dir),
+        dir: dir,
         zipPath: target.path,
         format: format,
         language: AppLanguages.resolved.id,
         engine: engine,
         kanban: _kanban,
         paper: await controller.appSettings.pdfPaper,
-        // A book with no identifier of its own is named by where it is in
-        // the library (#1307).
-        libraryPath: dir.isEmpty ? name : dir,
+        libraryPath: libraryPath,
+        paths: paths,
       );
     } on Object catch (error) {
       if (context.mounted) _delivery.showFailed(context, error);
@@ -441,15 +524,19 @@ final class ShellExportFlow {
     BuildContext context, {
     required bool library,
     required bool pdfAvailable,
+    bool selection = false,
     Rect? anchor,
   }) {
-    final title = library
+    final title = selection
+        ? AppStrings.exportTitle
+        : library
         ? AppStrings.exportLibraryTitle
         : AppStrings.exportFolderTitle;
     // The rows close the route they sit in, as the note's chooser does.
     List<Widget> formats(BuildContext context) => [
       for (final format in ExportTreeFormat.values)
-        if (format != ExportTreeFormat.pdf || pdfAvailable)
+        if ((format != ExportTreeFormat.pdf || pdfAvailable) &&
+            !(selection && format == ExportTreeFormat.epub))
           ListTile(
             key: Key('export-tree-${format.name}'),
             title: Text(_treeFormatName(format)),
