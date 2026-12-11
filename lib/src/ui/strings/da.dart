@@ -4126,6 +4126,17 @@ final class DanishStrings extends Strings {
 
   @override
   String get highlightMark => 'Fremhævning';
+  @override
+  String get gatherHighlightsAction => 'Saml markeringer';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Intet er markeret eller kommenteret endnu.';
+  @override
+  String get gatherHighlightsKeep => 'Behold i anmærkningsnoten';
+  @override
+  String get gatherHighlightsKept => 'Gemt i anmærkningsnoten.';
+  @override
+  String get gatherHighlightsHeading => 'Markeringer';
 
   @override
   String get highlightRemove => 'Fjern fremhævning';

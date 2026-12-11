@@ -2306,6 +2306,21 @@ abstract base class Strings {
   /// A highlight, among the marks a tap asks between.
   String get highlightMark;
 
+  /// Gathers a file's highlights and annotations (#1474).
+  String get gatherHighlightsAction;
+
+  /// What gathering says with nothing to gather.
+  String get gatherHighlightsEmpty;
+
+  /// Keeps the gathering in the file's companion note.
+  String get gatherHighlightsKeep;
+
+  /// Said once it is kept.
+  String get gatherHighlightsKept;
+
+  /// The heading of the gathered section in a note.
+  String get gatherHighlightsHeading;
+
   /// A highlight's action: takes it out of its note.
   String get highlightRemove;
 

@@ -4092,6 +4092,17 @@ final class EstonianStrings extends Strings {
 
   @override
   String get highlightMark => 'Esiletõst';
+  @override
+  String get gatherHighlightsAction => 'Kogu esiletõstud';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Midagi pole veel esile tõstetud ega märkustega varustatud.';
+  @override
+  String get gatherHighlightsKeep => 'Hoia märkmete märkuses';
+  @override
+  String get gatherHighlightsKept => 'Salvestatud märkmete märkusesse.';
+  @override
+  String get gatherHighlightsHeading => 'Esiletõstud';
 
   @override
   String get highlightRemove => 'Eemalda esiletõst';

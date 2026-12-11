@@ -4145,6 +4145,17 @@ final class CzechStrings extends Strings {
 
   @override
   String get highlightMark => 'Zvýraznění';
+  @override
+  String get gatherHighlightsAction => 'Shromáždit zvýraznění';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Zatím není nic zvýrazněno ani opatřeno poznámkou.';
+  @override
+  String get gatherHighlightsKeep => 'Uložit do poznámky s anotacemi';
+  @override
+  String get gatherHighlightsKept => 'Uloženo do poznámky s anotacemi.';
+  @override
+  String get gatherHighlightsHeading => 'Zvýraznění';
 
   @override
   String get highlightRemove => 'Odebrat zvýraznění';

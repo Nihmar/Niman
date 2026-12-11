@@ -4203,6 +4203,17 @@ final class PolishStrings extends Strings {
 
   @override
   String get highlightMark => 'Zaznaczenie';
+  @override
+  String get gatherHighlightsAction => 'Zbierz wyróżnienia';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Nic jeszcze nie zostało wyróżnione ani opatrzone notatką.';
+  @override
+  String get gatherHighlightsKeep => 'Zachowaj w notatce z adnotacjami';
+  @override
+  String get gatherHighlightsKept => 'Zachowano w notatce z adnotacjami.';
+  @override
+  String get gatherHighlightsHeading => 'Wyróżnienia';
 
   @override
   String get highlightRemove => 'Usuń zaznaczenie';

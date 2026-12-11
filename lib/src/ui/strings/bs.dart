@@ -4172,6 +4172,17 @@ final class BosnianStrings extends Strings {
 
   @override
   String get highlightMark => 'Isticanje';
+  @override
+  String get gatherHighlightsAction => 'Prikupi istaknuto';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Još ništa nije istaknuto ni komentarisano.';
+  @override
+  String get gatherHighlightsKeep => 'Zadrži u bilješci s komentarima';
+  @override
+  String get gatherHighlightsKept => 'Zadržano u bilješci s komentarima.';
+  @override
+  String get gatherHighlightsHeading => 'Istaknuto';
 
   @override
   String get highlightRemove => 'Ukloni isticanje';

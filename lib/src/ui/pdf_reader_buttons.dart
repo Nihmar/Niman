@@ -17,6 +17,7 @@ final class PdfReaderButtons extends StatelessWidget {
     required this.onFind,
     required this.onContents,
     required this.onPages,
+    this.onGather,
     this.finding = false,
     super.key,
   });
@@ -30,6 +31,10 @@ final class PdfReaderButtons extends StatelessWidget {
 
   /// Opens the pages.
   final VoidCallback? onPages;
+
+  /// Gathers the PDF's highlights and annotations (#1474); null where the
+  /// PDF is outside a library, or not laid out.
+  final VoidCallback? onGather;
 
   /// Whether the find bar is open: the button takes the accent colour.
   final bool finding;
@@ -63,6 +68,13 @@ final class PdfReaderButtons extends StatelessWidget {
         icon: const Icon(Icons.grid_view_outlined),
         visualDensity: VisualDensity.compact,
         onPressed: onPages,
+      ),
+      IconButton(
+        key: const Key('pdf-gather-button'),
+        tooltip: AppStrings.gatherHighlightsAction,
+        icon: const Icon(Icons.format_quote_outlined),
+        visualDensity: VisualDensity.compact,
+        onPressed: onGather,
       ),
     ],
   );

@@ -4135,6 +4135,17 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get highlightMark => 'Utheving';
+  @override
+  String get gatherHighlightsAction => 'Samle markeringer';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Ingenting er markert eller kommentert ennå.';
+  @override
+  String get gatherHighlightsKeep => 'Behold i merknadsnotatet';
+  @override
+  String get gatherHighlightsKept => 'Beholdt i merknadsnotatet.';
+  @override
+  String get gatherHighlightsHeading => 'Markeringer';
 
   @override
   String get highlightRemove => 'Fjern utheving';

@@ -4178,6 +4178,17 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get highlightMark => 'Theksim';
+  @override
+  String get gatherHighlightsAction => 'Mblidh theksimet';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Ende nuk ka asgjë të theksuar ose me shënime.';
+  @override
+  String get gatherHighlightsKeep => 'Ruaje te shënimi i shënimeve';
+  @override
+  String get gatherHighlightsKept => 'U ruajt te shënimi i shënimeve.';
+  @override
+  String get gatherHighlightsHeading => 'Theksime';
 
   @override
   String get highlightRemove => 'Hiq theksimin';

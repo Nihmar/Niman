@@ -4163,6 +4163,17 @@ final class SwedishStrings extends Strings {
 
   @override
   String get highlightMark => 'Markering';
+  @override
+  String get gatherHighlightsAction => 'Samla markeringar';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Inget är markerat eller kommenterat ännu.';
+  @override
+  String get gatherHighlightsKeep => 'Behåll i anteckningsanteckningen';
+  @override
+  String get gatherHighlightsKept => 'Behållen i anteckningsanteckningen.';
+  @override
+  String get gatherHighlightsHeading => 'Markeringar';
 
   @override
   String get highlightRemove => 'Ta bort markering';

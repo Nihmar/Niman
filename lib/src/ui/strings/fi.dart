@@ -4175,6 +4175,17 @@ final class FinnishStrings extends Strings {
 
   @override
   String get highlightMark => 'Korostus';
+  @override
+  String get gatherHighlightsAction => 'Kokoa korostukset';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Mitään ei ole vielä korostettu tai kommentoitu.';
+  @override
+  String get gatherHighlightsKeep => 'Säilytä merkintämuistiinpanossa';
+  @override
+  String get gatherHighlightsKept => 'Tallennettu merkintämuistiinpanoon.';
+  @override
+  String get gatherHighlightsHeading => 'Korostukset';
 
   @override
   String get highlightRemove => 'Poista korostus';

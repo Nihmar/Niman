@@ -4158,6 +4158,17 @@ final class SlovakStrings extends Strings {
 
   @override
   String get highlightMark => 'Zvýraznenie';
+  @override
+  String get gatherHighlightsAction => 'Zhromaždiť zvýraznenia';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Zatiaľ nie je nič zvýraznené ani okomentované.';
+  @override
+  String get gatherHighlightsKeep => 'Uložiť do poznámky s anotáciami';
+  @override
+  String get gatherHighlightsKept => 'Uložené do poznámky s anotáciami.';
+  @override
+  String get gatherHighlightsHeading => 'Zvýraznenia';
 
   @override
   String get highlightRemove => 'Odstrániť zvýraznenie';

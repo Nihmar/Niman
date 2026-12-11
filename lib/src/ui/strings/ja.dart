@@ -3821,6 +3821,16 @@ final class JapaneseStrings extends Strings {
 
   @override
   String get highlightMark => 'ハイライト';
+  @override
+  String get gatherHighlightsAction => 'ハイライトをまとめる';
+  @override
+  String get gatherHighlightsEmpty => 'ハイライトや注釈はまだありません。';
+  @override
+  String get gatherHighlightsKeep => '注釈ノートに保存';
+  @override
+  String get gatherHighlightsKept => '注釈ノートに保存しました。';
+  @override
+  String get gatherHighlightsHeading => 'ハイライト';
 
   @override
   String get highlightRemove => 'ハイライトを削除';

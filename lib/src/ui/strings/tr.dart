@@ -4107,6 +4107,17 @@ final class TurkishStrings extends Strings {
 
   @override
   String get highlightMark => 'Vurgu';
+  @override
+  String get gatherHighlightsAction => 'Vurguları topla';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Henüz vurgulanmış veya not alınmış bir şey yok.';
+  @override
+  String get gatherHighlightsKeep => 'Not notunda sakla';
+  @override
+  String get gatherHighlightsKept => 'Not notunda saklandı.';
+  @override
+  String get gatherHighlightsHeading => 'Vurgular';
 
   @override
   String get highlightRemove => 'Vurguyu kaldır';

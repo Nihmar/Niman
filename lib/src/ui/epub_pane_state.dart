@@ -41,6 +41,8 @@ import 'package:niman/src/ui/epub_status_line.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/epub_theme.dart';
 import 'package:niman/src/ui/file_marks.dart';
+import 'package:niman/src/ui/gather_groups.dart';
+import 'package:niman/src/ui/gather_highlights.dart';
 import 'package:niman/src/ui/highlight_menu.dart';
 import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/reader_find_bar.dart';
@@ -322,6 +324,20 @@ final class EpubPaneState extends State<EpubPane> {
     _readKey.currentState?.focus();
   }
 
+  /// Gathers the book's highlights and annotations (#1474).
+  Future<void> _gather(EpubDocument document) async {
+    final source = widget.marks;
+    final key = widget.positions?.keyOf(widget.path);
+    if (source == null || key == null) return;
+    await showGatheredMarks(
+      context,
+      source: source,
+      path: key,
+      linkType: widget.linkType,
+      groupOf: (place) => epubGatherGroup(document, place),
+    );
+  }
+
   Future<void> _showFindResults() async {
     final find = _find;
     if (find == null) return;
@@ -599,6 +615,12 @@ final class EpubPaneState extends State<EpubPane> {
               ? null
               : (anchor) => unawaited(_showContents(anchor)),
           onConvert: document == null ? null : widget.onConvert,
+          onGather:
+              document == null ||
+                  widget.positions == null ||
+                  widget.marks == null
+              ? null
+              : () => unawaited(_gather(document)),
           here: document == null || widget.positions == null
               ? null
               : () => _places.here(),

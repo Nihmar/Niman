@@ -4187,6 +4187,17 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get highlightMark => 'Вылучэнне';
+  @override
+  String get gatherHighlightsAction => 'Сабраць вылучэнні';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Яшчэ нічога не вылучана і не пракамэнтавана.';
+  @override
+  String get gatherHighlightsKeep => 'Захаваць у нататцы з анатацыямі';
+  @override
+  String get gatherHighlightsKept => 'Захавана ў нататцы з анатацыямі.';
+  @override
+  String get gatherHighlightsHeading => 'Вылучэнні';
 
   @override
   String get highlightRemove => 'Прыбраць вылучэнне';

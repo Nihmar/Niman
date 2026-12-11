@@ -4164,6 +4164,17 @@ final class HungarianStrings extends Strings {
 
   @override
   String get highlightMark => 'Kiemelés';
+  @override
+  String get gatherHighlightsAction => 'Kiemelések összegyűjtése';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Még nincs semmi kiemelve vagy megjegyzéssel ellátva.';
+  @override
+  String get gatherHighlightsKeep => 'Megtartás a jegyzetek jegyzetében';
+  @override
+  String get gatherHighlightsKept => 'Megtartva a jegyzetek jegyzetében.';
+  @override
+  String get gatherHighlightsHeading => 'Kiemelések';
 
   @override
   String get highlightRemove => 'Kiemelés eltávolítása';

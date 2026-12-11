@@ -4143,6 +4143,17 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get highlightMark => 'Áherslumerking';
+  @override
+  String get gatherHighlightsAction => 'Safna áherslum';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Ekkert hefur enn verið auðkennt eða skýrt.';
+  @override
+  String get gatherHighlightsKeep => 'Geyma í athugasemdaglósunni';
+  @override
+  String get gatherHighlightsKept => 'Vistað í athugasemdaglósunni.';
+  @override
+  String get gatherHighlightsHeading => 'Áherslur';
 
   @override
   String get highlightRemove => 'Fjarlægja áherslumerkingu';

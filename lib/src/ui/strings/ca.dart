@@ -4219,6 +4219,17 @@ final class CatalanStrings extends Strings {
 
   @override
   String get highlightMark => 'Ressaltat';
+  @override
+  String get gatherHighlightsAction => 'Reuneix els subratllats';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Encara no hi ha res subratllat ni anotat.';
+  @override
+  String get gatherHighlightsKeep => "Desa a la nota d'anotacions";
+  @override
+  String get gatherHighlightsKept => "Desat a la nota d'anotacions.";
+  @override
+  String get gatherHighlightsHeading => 'Subratllats';
 
   @override
   String get highlightRemove => 'Treu el ressaltat';

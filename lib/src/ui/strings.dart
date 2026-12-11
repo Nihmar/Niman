@@ -2180,6 +2180,11 @@ final class AppStrings {
       _s.captureDownloadPicturesTo(folder);
   static String get highlightAction => _s.highlightAction;
   static String get highlightMark => _s.highlightMark;
+  static String get gatherHighlightsAction => _s.gatherHighlightsAction;
+  static String get gatherHighlightsEmpty => _s.gatherHighlightsEmpty;
+  static String get gatherHighlightsKeep => _s.gatherHighlightsKeep;
+  static String get gatherHighlightsKept => _s.gatherHighlightsKept;
+  static String get gatherHighlightsHeading => _s.gatherHighlightsHeading;
   static String get highlightRemove => _s.highlightRemove;
   static String get highlightFailed => _s.highlightFailed;
   static String get highlightYellow => _s.highlightYellow;

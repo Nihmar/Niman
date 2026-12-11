@@ -887,6 +887,19 @@ comment, its colour in the link —
 highlight from the file. The colour last chosen is the library's
 `highlightColour` setting (see [settings](settings.md)).
 
+**Gather highlights** (#1474) puts a file's highlights and annotations in one
+list: the button on a PDF's row (a quotation mark), *Gather highlights* in a
+book's **⋯** sheet. A dialog shows them as Markdown — one heading for each
+chapter of the book's contents or entry of the PDF's outline (a page of its
+own where a PDF has none), under it every passage in the order of the file,
+with its link back and the comment of an annotation. **Copy** takes it to
+the clipboard; **Keep in the annotation note** writes it as a section of the
+companion note, between two `<!-- niman:gathered -->` comments, and writes
+it again in the same place when you gather again — what you wrote around it
+is left alone. Its links go back to marks that are already in the note, so
+the file is not marked twice for them. A file with no companion gets one.
+To export it, export the companion note ([export](export.md)).
+
 A companion is a plain note that names its file in its frontmatter,
 `annotates: "[[Books/Dune.pdf]]"` — not by its name or its folder: it can
 live anywhere and be renamed, and you can write one by hand. The first

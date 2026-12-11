@@ -4189,6 +4189,17 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get highlightMark => 'Paryškinimas';
+  @override
+  String get gatherHighlightsAction => 'Surinkti paryškinimus';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Dar nieko neparyškinta ir nepakomentuota.';
+  @override
+  String get gatherHighlightsKeep => 'Išsaugoti anotacijų užrašuose';
+  @override
+  String get gatherHighlightsKept => 'Išsaugota anotacijų užrašuose.';
+  @override
+  String get gatherHighlightsHeading => 'Paryškinimai';
 
   @override
   String get highlightRemove => 'Pašalinti paryškinimą';

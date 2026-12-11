@@ -4098,6 +4098,17 @@ final class HindiStrings extends Strings {
 
   @override
   String get highlightMark => 'हाइलाइट';
+  @override
+  String get gatherHighlightsAction => 'हाइलाइट एकत्र करें';
+  @override
+  String get gatherHighlightsEmpty =>
+      'अभी तक कुछ भी हाइलाइट या टिप्पणी नहीं किया गया है।';
+  @override
+  String get gatherHighlightsKeep => 'टिप्पणी नोट में रखें';
+  @override
+  String get gatherHighlightsKept => 'टिप्पणी नोट में रख दिया गया।';
+  @override
+  String get gatherHighlightsHeading => 'हाइलाइट';
 
   @override
   String get highlightRemove => 'हाइलाइट हटाएँ';

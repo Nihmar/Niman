@@ -4271,6 +4271,16 @@ final class FrenchStrings extends Strings {
 
   @override
   String get highlightMark => 'Surlignage';
+  @override
+  String get gatherHighlightsAction => 'Rassembler les surlignages';
+  @override
+  String get gatherHighlightsEmpty => "Rien n'est encore surligné ni annoté.";
+  @override
+  String get gatherHighlightsKeep => "Garder dans la note d'annotations";
+  @override
+  String get gatherHighlightsKept => "Gardé dans la note d'annotations.";
+  @override
+  String get gatherHighlightsHeading => 'Surlignages';
 
   @override
   String get highlightRemove => 'Retirer le surlignage';

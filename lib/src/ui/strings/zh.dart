@@ -3721,6 +3721,16 @@ final class ChineseStrings extends Strings {
 
   @override
   String get highlightMark => '高亮';
+  @override
+  String get gatherHighlightsAction => '汇总高亮';
+  @override
+  String get gatherHighlightsEmpty => '尚无高亮或批注。';
+  @override
+  String get gatherHighlightsKeep => '保存到批注笔记';
+  @override
+  String get gatherHighlightsKept => '已保存到批注笔记。';
+  @override
+  String get gatherHighlightsHeading => '高亮';
 
   @override
   String get highlightRemove => '移除高亮';

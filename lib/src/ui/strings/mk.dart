@@ -4178,6 +4178,17 @@ final class MacedonianStrings extends Strings {
 
   @override
   String get highlightMark => 'Истакнување';
+  @override
+  String get gatherHighlightsAction => 'Собери ги истакнатите делови';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Сè уште ништо не е истакнато или коментирано.';
+  @override
+  String get gatherHighlightsKeep => 'Задржи во белешката со анотации';
+  @override
+  String get gatherHighlightsKept => 'Зачувано во белешката со анотации.';
+  @override
+  String get gatherHighlightsHeading => 'Истакнати делови';
 
   @override
   String get highlightRemove => 'Отстрани истакнување';

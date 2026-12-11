@@ -4281,6 +4281,17 @@ final class GreekStrings extends Strings {
 
   @override
   String get highlightMark => 'Επισήμανση';
+  @override
+  String get gatherHighlightsAction => 'Συγκέντρωση επισημάνσεων';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Δεν υπάρχει ακόμη τίποτα επισημασμένο ή σχολιασμένο.';
+  @override
+  String get gatherHighlightsKeep => 'Διατήρηση στη σημείωση σχολίων';
+  @override
+  String get gatherHighlightsKept => 'Αποθηκεύτηκε στη σημείωση σχολίων.';
+  @override
+  String get gatherHighlightsHeading => 'Επισημάνσεις';
 
   @override
   String get highlightRemove => 'Αφαίρεση επισήμανσης';

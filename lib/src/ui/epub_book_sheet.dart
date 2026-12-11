@@ -25,6 +25,9 @@ enum EpubBookAction {
   /// Copies a link to the place being read (#282).
   copyLink(Icons.link, 1),
 
+  /// Gathers the book's highlights and annotations (#1474).
+  gather(Icons.format_quote_outlined, 1),
+
   /// Converts the book into notes (#1138).
   convert(Icons.note_add_outlined, 1),
 
@@ -46,6 +49,7 @@ enum EpubBookAction {
     EpubBookAction.annotate => AppStrings.annotateAction,
     EpubBookAction.look => AppStrings.epubLookTitle,
     EpubBookAction.copyLink => AppStrings.copyPlaceLink,
+    EpubBookAction.gather => AppStrings.gatherHighlightsAction,
     EpubBookAction.convert => AppStrings.convertAction,
     EpubBookAction.openOutside => AppStrings.openInDefaultApp,
   };

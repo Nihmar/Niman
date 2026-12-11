@@ -4175,6 +4175,17 @@ final class PortugueseStrings extends Strings {
 
   @override
   String get highlightMark => 'Destaque';
+  @override
+  String get gatherHighlightsAction => 'Reunir os destaques';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Ainda não há nada destacado nem anotado.';
+  @override
+  String get gatherHighlightsKeep => 'Guardar na nota de anotações';
+  @override
+  String get gatherHighlightsKept => 'Guardado na nota de anotações.';
+  @override
+  String get gatherHighlightsHeading => 'Destaques';
 
   @override
   String get highlightRemove => 'Remover destaque';

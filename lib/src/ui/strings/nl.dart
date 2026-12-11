@@ -4198,6 +4198,17 @@ final class DutchStrings extends Strings {
 
   @override
   String get highlightMark => 'Markering';
+  @override
+  String get gatherHighlightsAction => 'Markeringen verzamelen';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Nog niets gemarkeerd of van commentaar voorzien.';
+  @override
+  String get gatherHighlightsKeep => 'Bewaren in de aantekeningennotitie';
+  @override
+  String get gatherHighlightsKept => 'Bewaard in de aantekeningennotitie.';
+  @override
+  String get gatherHighlightsHeading => 'Markeringen';
 
   @override
   String get highlightRemove => 'Markering verwijderen';

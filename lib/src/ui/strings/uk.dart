@@ -4187,6 +4187,17 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get highlightMark => 'Виділення';
+  @override
+  String get gatherHighlightsAction => 'Зібрати виділення';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Ще нічого не виділено й не прокоментовано.';
+  @override
+  String get gatherHighlightsKeep => 'Зберегти в нотатці з анотаціями';
+  @override
+  String get gatherHighlightsKept => 'Збережено в нотатці з анотаціями.';
+  @override
+  String get gatherHighlightsHeading => 'Виділення';
 
   @override
   String get highlightRemove => 'Прибрати виділення';

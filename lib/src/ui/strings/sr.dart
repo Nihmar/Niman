@@ -4164,6 +4164,17 @@ final class SerbianStrings extends Strings {
 
   @override
   String get highlightMark => 'Истицање';
+  @override
+  String get gatherHighlightsAction => 'Прикупи истакнуто';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Још ништа није истакнуто ни коментарисано.';
+  @override
+  String get gatherHighlightsKeep => 'Задржи у белешци са анотацијама';
+  @override
+  String get gatherHighlightsKept => 'Задржано у белешци са анотацијама.';
+  @override
+  String get gatherHighlightsHeading => 'Истакнуто';
 
   @override
   String get highlightRemove => 'Уклони истицање';

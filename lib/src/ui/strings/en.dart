@@ -4099,6 +4099,16 @@ final class EnglishStrings extends Strings {
 
   @override
   String get highlightMark => 'Highlight';
+  @override
+  String get gatherHighlightsAction => 'Gather highlights';
+  @override
+  String get gatherHighlightsEmpty => 'Nothing highlighted or annotated yet.';
+  @override
+  String get gatherHighlightsKeep => 'Keep in the annotation note';
+  @override
+  String get gatherHighlightsKept => 'Kept in the annotation note.';
+  @override
+  String get gatherHighlightsHeading => 'Highlights';
 
   @override
   String get highlightRemove => 'Remove highlight';

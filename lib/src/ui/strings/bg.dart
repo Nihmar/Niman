@@ -4168,6 +4168,16 @@ final class BulgarianStrings extends Strings {
 
   @override
   String get highlightMark => 'Маркиране';
+  @override
+  String get gatherHighlightsAction => 'Събери откроеното';
+  @override
+  String get gatherHighlightsEmpty => 'Още няма нищо открито или анотирано.';
+  @override
+  String get gatherHighlightsKeep => 'Запази в бележката с анотациите';
+  @override
+  String get gatherHighlightsKept => 'Запазено в бележката с анотациите.';
+  @override
+  String get gatherHighlightsHeading => 'Откроено';
 
   @override
   String get highlightRemove => 'Премахни маркирането';

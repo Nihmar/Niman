@@ -103,6 +103,20 @@ final class ShellAnnotationFlow implements AnnotationMarkSource {
       });
 
   @override
+  Future<String> keepGathered(String path, String section) async {
+    var note = '';
+    await _write((companions) async {
+      note = await companions.keepGathered(
+        path,
+        section,
+        folder: await controller.ops!.annotationsFolder,
+        suffix: AppStrings.annotationNoteSuffix,
+      );
+    });
+    return note;
+  }
+
+  @override
   Future<void> removeHighlight(AnnotationMark mark) =>
       _write((companions) => companions.removeHighlight(mark));
 

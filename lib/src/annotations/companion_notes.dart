@@ -23,6 +23,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:niman/src/annotations/annotation.dart';
+import 'package:niman/src/annotations/annotation_gather.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/core/files.dart' show toStoredSecond;
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
@@ -169,11 +170,45 @@ final class CompanionNotes {
             end: link.end,
             quote: link.quote,
             label: link.label,
+            passage: link.passage,
+            comment: link.comment,
           ),
         );
       }
     }
     return out;
+  }
+
+  /// Keeps [section], the gathering of the file at [path]'s marks
+  /// (`gatherMarks`), in its companion note: in place of the gathering it
+  /// already holds, else at the note's end; the companion is made in
+  /// [folder] when the file has none. Resolves to the note's path.
+  Future<String> keepGathered(
+    String path,
+    String section, {
+    required String folder,
+    required String suffix,
+  }) async {
+    final companions = await of(path);
+    if (companions.isNotEmpty) {
+      final note = companions.first;
+      final raw = await ops.readNote(note);
+      final changed = withGatheredSection(normalizedLineEndings(raw), section);
+      await ops.saveNote(
+        note,
+        raw.contains('\r\n') ? changed.replaceAll('\n', '\r\n') : changed,
+      );
+      return note;
+    }
+    final parent = folder.isEmpty
+        ? folder
+        : (await ops.ensureFolder(folder)).path;
+    final created = await ops.createNote(
+      parentPath: parent,
+      name: '${p.url.basenameWithoutExtension(path)} - $suffix',
+      content: '${companionHead(path)}\n$section\n',
+    );
+    return created.path;
   }
 
   /// Takes the highlight [mark] out of its note (#626): its quote, and the

@@ -1186,4 +1186,12 @@ final class _FakeMarks implements AnnotationMarkSource {
   @override
   Future<void> annotateHighlight(AnnotationMark mark, String comment) async =>
       annotated.add((mark, comment));
+
+  final List<(String, String)> kept = [];
+
+  @override
+  Future<String> keepGathered(String path, String section) async {
+    kept.add((path, section));
+    return 'Annotations/note.md';
+  }
 }

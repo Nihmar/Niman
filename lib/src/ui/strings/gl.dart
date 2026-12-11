@@ -4175,6 +4175,17 @@ final class GalicianStrings extends Strings {
 
   @override
   String get highlightMark => 'Destacado';
+  @override
+  String get gatherHighlightsAction => 'Reunir os resaltados';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Aínda non hai nada resaltado nin anotado.';
+  @override
+  String get gatherHighlightsKeep => 'Gardar na nota de anotacións';
+  @override
+  String get gatherHighlightsKept => 'Gardado na nota de anotacións.';
+  @override
+  String get gatherHighlightsHeading => 'Resaltados';
 
   @override
   String get highlightRemove => 'Quitar o destacado';

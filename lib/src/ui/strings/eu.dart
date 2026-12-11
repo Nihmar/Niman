@@ -4190,6 +4190,17 @@ final class BasqueStrings extends Strings {
 
   @override
   String get highlightMark => 'Nabarmentzea';
+  @override
+  String get gatherHighlightsAction => 'Bildu nabarmenduak';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Oraindik ez dago ezer nabarmenduta edo oharrekin.';
+  @override
+  String get gatherHighlightsKeep => 'Gorde oharren oharrean';
+  @override
+  String get gatherHighlightsKept => 'Oharren oharrean gorde da.';
+  @override
+  String get gatherHighlightsHeading => 'Nabarmenduak';
 
   @override
   String get highlightRemove => 'Kendu nabarmentzea';

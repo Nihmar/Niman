@@ -4183,6 +4183,16 @@ final class ItalianStrings extends Strings {
 
   @override
   String get highlightMark => 'Evidenziazione';
+  @override
+  String get gatherHighlightsAction => 'Raccogli le evidenziazioni';
+  @override
+  String get gatherHighlightsEmpty => 'Ancora nulla di evidenziato o annotato.';
+  @override
+  String get gatherHighlightsKeep => 'Tieni nella nota delle annotazioni';
+  @override
+  String get gatherHighlightsKept => 'Salvato nella nota delle annotazioni.';
+  @override
+  String get gatherHighlightsHeading => 'Evidenziazioni';
 
   @override
   String get highlightRemove => 'Rimuovi evidenziazione';

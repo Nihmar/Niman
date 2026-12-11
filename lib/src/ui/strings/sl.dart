@@ -4170,6 +4170,16 @@ final class SlovenianStrings extends Strings {
 
   @override
   String get highlightMark => 'Oznaka';
+  @override
+  String get gatherHighlightsAction => 'Zberi označbe';
+  @override
+  String get gatherHighlightsEmpty => 'Še ni nič označeno ali opomnjeno.';
+  @override
+  String get gatherHighlightsKeep => 'Shrani v zapisek z opombami';
+  @override
+  String get gatherHighlightsKept => 'Shranjeno v zapisek z opombami.';
+  @override
+  String get gatherHighlightsHeading => 'Označbe';
 
   @override
   String get highlightRemove => 'Odstrani oznako';

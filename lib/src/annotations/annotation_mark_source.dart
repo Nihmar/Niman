@@ -28,6 +28,11 @@ abstract interface class AnnotationMarkSource {
   /// Takes the highlight [mark] out of its note.
   Future<void> removeHighlight(AnnotationMark mark);
 
+  /// Keeps `section`, a file's marks gathered (`gatherMarks`), in the companion
+  /// note of the file at `path`, library-relative (#1474); resolves to the
+  /// note's path.
+  Future<String> keepGathered(String path, String section);
+
   /// Turns the highlight [mark] into an annotation saying [comment].
   Future<void> annotateHighlight(AnnotationMark mark, String comment);
 }

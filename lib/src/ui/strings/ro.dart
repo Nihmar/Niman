@@ -4216,6 +4216,16 @@ final class RomanianStrings extends Strings {
 
   @override
   String get highlightMark => 'Evidențiere';
+  @override
+  String get gatherHighlightsAction => 'Adună evidențierile';
+  @override
+  String get gatherHighlightsEmpty => 'Încă nu e nimic evidențiat sau adnotat.';
+  @override
+  String get gatherHighlightsKeep => 'Păstrează în nota cu adnotări';
+  @override
+  String get gatherHighlightsKept => 'Păstrat în nota cu adnotări.';
+  @override
+  String get gatherHighlightsHeading => 'Evidențieri';
 
   @override
   String get highlightRemove => 'Elimină evidențierea';

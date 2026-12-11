@@ -4238,6 +4238,16 @@ final class GermanStrings extends Strings {
 
   @override
   String get highlightMark => 'Markierung';
+  @override
+  String get gatherHighlightsAction => 'Markierungen sammeln';
+  @override
+  String get gatherHighlightsEmpty => 'Noch nichts markiert oder kommentiert.';
+  @override
+  String get gatherHighlightsKeep => 'In der Anmerkungsnotiz behalten';
+  @override
+  String get gatherHighlightsKept => 'In der Anmerkungsnotiz gespeichert.';
+  @override
+  String get gatherHighlightsHeading => 'Markierungen';
 
   @override
   String get highlightRemove => 'Markierung entfernen';

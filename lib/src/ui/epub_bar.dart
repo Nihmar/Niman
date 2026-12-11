@@ -43,6 +43,7 @@ final class EpubBar extends StatelessWidget {
     this.onFind,
     this.onContents,
     this.onConvert,
+    this.onGather,
     this.here,
     this.onAnnotate,
     this.fullScreen = false,
@@ -90,6 +91,10 @@ final class EpubBar extends StatelessWidget {
   /// Converts the book into notes (#1138); null while it is read, or
   /// where there is no library to convert it into.
   final VoidCallback? onConvert;
+
+  /// Gathers the book's highlights and annotations (#1474); null while it is
+  /// read, or outside a library.
+  final VoidCallback? onGather;
 
   /// The place being read, for the link to it.
   final PlaceToLink? Function()? here;
@@ -282,6 +287,7 @@ final class EpubBar extends StatelessWidget {
           EpubBookAction.look,
           EpubBookAction.copyLink,
         ],
+        EpubBookAction.gather,
         EpubBookAction.convert,
         if (supportsOpenInDefaultApp) EpubBookAction.openOutside,
       },
@@ -291,6 +297,7 @@ final class EpubBar extends StatelessWidget {
         if (onAnnotate != null) EpubBookAction.annotate,
         if (onEditLook != null) EpubBookAction.look,
         if (here != null) EpubBookAction.copyLink,
+        if (onGather != null) EpubBookAction.gather,
         if (onConvert != null) EpubBookAction.convert,
         EpubBookAction.openOutside,
       },
@@ -309,6 +316,8 @@ final class EpubBar extends StatelessWidget {
       case EpubBookAction.copyLink:
         final at = here?.call();
         if (at != null) unawaited(copyPlaceLink(context, at, linkType));
+      case EpubBookAction.gather:
+        onGather?.call();
       case EpubBookAction.convert:
         onConvert?.call();
       case EpubBookAction.openOutside:

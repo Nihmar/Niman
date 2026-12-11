@@ -13,6 +13,8 @@ import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
 import 'package:niman/src/ui/attachment_unreadable.dart';
 import 'package:niman/src/ui/file_marks.dart';
+import 'package:niman/src/ui/gather_groups.dart';
+import 'package:niman/src/ui/gather_highlights.dart';
 import 'package:niman/src/ui/highlight_menu.dart';
 import 'package:niman/src/ui/ocr/ocr_file_controls.dart';
 import 'package:niman/src/ui/ocr/ocr_line_layer.dart';
@@ -297,6 +299,20 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     if (page != null && mounted) _goToPage(page);
   }
 
+  /// Gathers the PDF's highlights and annotations (#1474).
+  Future<void> _gather() async {
+    final source = widget.marks;
+    final key = widget.positions?.keyOf(widget.path);
+    if (source == null || key == null) return;
+    await showGatheredMarks(
+      context,
+      source: source,
+      path: key,
+      linkType: widget.linkType,
+      groupOf: (place) => pdfGatherGroup(_contents, place),
+    );
+  }
+
   Future<void> _showPages() async {
     final page = await showPdfPages(
       context,
@@ -490,6 +506,9 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
             onFind: _ready ? _toggleFind : null,
             onContents: _contents.isEmpty ? null : _showContents,
             onPages: _ready ? _showPages : null,
+            onGather: _ready && _annotates && widget.marks != null
+                ? () => unawaited(_gather())
+                : null,
           ),
           PlaceLinkButton(
             here: _ready && widget.positions != null ? _here : null,

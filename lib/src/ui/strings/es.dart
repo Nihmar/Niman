@@ -4207,6 +4207,16 @@ final class SpanishStrings extends Strings {
 
   @override
   String get highlightMark => 'Resaltado';
+  @override
+  String get gatherHighlightsAction => 'Reunir los resaltados';
+  @override
+  String get gatherHighlightsEmpty => 'Aún no hay nada resaltado ni anotado.';
+  @override
+  String get gatherHighlightsKeep => 'Guardar en la nota de anotaciones';
+  @override
+  String get gatherHighlightsKept => 'Guardado en la nota de anotaciones.';
+  @override
+  String get gatherHighlightsHeading => 'Resaltados';
 
   @override
   String get highlightRemove => 'Quitar resaltado';

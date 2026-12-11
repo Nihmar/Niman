@@ -310,6 +310,7 @@ void main() {
         'annotate',
         'look',
         'copyLink',
+        'gather',
         'convert',
         ...opens,
       ]);
@@ -343,6 +344,7 @@ void main() {
         'annotate',
         'look',
         'copyLink',
+        'gather',
         'convert',
         ...opens,
       ]);
@@ -351,7 +353,7 @@ void main() {
     testWidgets('wide: only what the row does not carry', (tester) async {
       await pump(tester, width: 1000);
       await openSheet(tester);
-      expect(entries(tester), ['convert', ...opens]);
+      expect(entries(tester), ['gather', 'convert', ...opens]);
     });
 
     testWidgets('a pointer gets the menu at the button, without a header', (
@@ -363,7 +365,7 @@ void main() {
         theme: ThemeData(visualDensity: VisualDensity.compact),
       );
       await openSheet(tester);
-      expect(entries(tester), ['convert', ...opens]);
+      expect(entries(tester), ['gather', 'convert', ...opens]);
       expect(find.byKey(const Key('epub-book-sheet-header')), findsNothing);
       expect(find.byType(BottomSheet), findsNothing);
     });
@@ -379,6 +381,7 @@ void main() {
         'annotate',
         'look',
         'copyLink',
+        'gather',
         'convert',
         ...opens,
       ]);
@@ -388,6 +391,7 @@ void main() {
         'annotate',
         'look',
         'copyLink',
+        'gather',
         'convert',
       ]) {
         expect(enabled(tester, entry), isFalse, reason: entry);

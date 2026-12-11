@@ -4137,6 +4137,16 @@ final class LatvianStrings extends Strings {
 
   @override
   String get highlightMark => 'Izcēlums';
+  @override
+  String get gatherHighlightsAction => 'Savākt izceltos fragmentus';
+  @override
+  String get gatherHighlightsEmpty => 'Vēl nekas nav izcelts vai komentēts.';
+  @override
+  String get gatherHighlightsKeep => 'Saglabāt anotāciju piezīmē';
+  @override
+  String get gatherHighlightsKept => 'Saglabāts anotāciju piezīmē.';
+  @override
+  String get gatherHighlightsHeading => 'Izceltie fragmenti';
 
   @override
   String get highlightRemove => 'Noņemt izcēlumu';
