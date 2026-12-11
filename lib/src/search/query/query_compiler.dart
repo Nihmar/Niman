@@ -20,20 +20,37 @@ typedef QueryStatement = ({String sql, List<Object?> args});
 /// matches.
 const int shortPrefixLength = 4;
 
+/// [text] as a quoted full-text phrase, the quotes in it doubled, so that no
+/// character of it is syntax; with [prefix] the words it starts too.
+String wordExpression(String text, {bool prefix = false}) =>
+    '"${text.replaceAll('"', '""')}"${prefix ? '*' : ''}';
+
 /// Compiles [query] into the statements that answer it.
 ///
 /// [folders] maps the folders typed in `in:` to the paths they name in the
 /// library, in whatever case (`resolveFolders`); a folder it does not list is
 /// taken as typed.
+///
+/// [wordsExpression] stands in for the words: a full-text expression the
+/// engine has already built, joined as it is to the filters and to what the
+/// query leaves out, and ranked like the words of a search (a Contains piece
+/// answered from the index's terms, `vocab/contains_expander.dart`). It is
+/// never made from typed text: the terms in it are quoted by whoever built
+/// it. A query that has words of its own ignores its words then.
 CompiledQuery compileQuery(
   SearchQuery query, {
   Map<String, List<String>> folders = const {},
-}) => CompiledQuery._(query, folders);
+  String? wordsExpression,
+}) => CompiledQuery._(query, folders, wordsExpression);
 
 /// A query ready to run: the full-text expression and the statements built
 /// over it.
 final class CompiledQuery {
-  new _(this.query, this._folders) : match = _match(query);
+  new _(this.query, this._folders, String? words)
+    : _raw = words != null,
+      match = _match(query, words);
+
+  final bool _raw;
 
   final Map<String, List<String>> _folders;
 
@@ -48,6 +65,8 @@ final class CompiledQuery {
   /// characters: the case whose matches are most of the library, which the
   /// ranking cuts (#1039).
   bool get endsInShortPrefix {
+    // An expression from the engine is a bounded list of whole terms.
+    if (_raw) return false;
     for (final branch in query.branches) {
       for (final word in branch) {
         if (word.prefix &&
@@ -172,7 +191,11 @@ final class CompiledQuery {
     return [for (final condition in conditions) ' AND $condition'].join();
   }
 
-  static String? _match(SearchQuery query) {
+  static String? _match(SearchQuery query, String? words) {
+    if (words != null) {
+      if (query.excluded.isEmpty) return words;
+      return '($words) NOT (${_alternatives(query.excluded)})';
+    }
     if (query.branches.isEmpty) return null;
     final single = query.branches.length == 1;
     final positive = query.branches
@@ -190,8 +213,6 @@ final class CompiledQuery {
 
   /// A word or phrase as a quoted full-text phrase: in quotes, the quotes in
   /// it doubled, and `*` after the closing one for the word still growing.
-  static String _term(QueryWord word) {
-    final quoted = '"${word.text.replaceAll('"', '""')}"';
-    return word.prefix && !word.phrase ? '$quoted*' : quoted;
-  }
+  static String _term(QueryWord word) =>
+      wordExpression(word.text, prefix: word.prefix && !word.phrase);
 }

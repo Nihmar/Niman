@@ -1158,6 +1158,17 @@ final class ItalianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Corrispondenze più avanti';
   @override
+  String get searchLookingInIndex => "Cerco tra le parole dell'indice…";
+  @override
+  String get searchInsideWords =>
+      'Nessuna parola intera trovata — mostro le '
+      'corrispondenze dentro le parole';
+  @override
+  String get searchNoWholeWords => 'Nessuna parola intera trovata';
+  @override
+  String get searchInsideWordsScan =>
+      'Cerca dentro le parole (legge tutte le note)';
+  @override
   String searchGoal(String scope) => 'Obiettivo $scope';
 
   // Replace (T-M3-10).

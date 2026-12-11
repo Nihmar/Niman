@@ -799,6 +799,21 @@ abstract base class Strings {
   /// was read, so there is no number to give.
   String get searchMatchesFurther;
 
+  /// The scan bar's wording while the index's words are looked through,
+  /// before any note is read (Contains, #1504).
+  String get searchLookingInIndex;
+
+  /// The line over results a word search that found no whole word gave when
+  /// run again inside words by itself (#1504).
+  String get searchInsideWords;
+
+  /// The line over a word search that found no whole word, when the index
+  /// could not look inside words and the notes would have to be read (#1504).
+  String get searchNoWholeWords;
+
+  /// The button next to it: it switches Contains on and reads every note.
+  String get searchInsideWordsScan;
+
   /// What a goal's row covers, [scope] being `Week 42`, `October`,
   /// `2026` (`Week 42 goal`).
   String searchGoal(String scope);

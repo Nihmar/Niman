@@ -14,6 +14,11 @@ typedef PassageHits = ({List<PassageHit> hits, bool cut});
 /// A letter or a digit, as the index's tokenizer sees one.
 const String _wordChar = r'[\p{L}\p{N}]';
 
+/// What may stand between two words that follow one another.
+const String _gap = r'[^\p{L}\p{N}]+';
+
+final RegExp _spaces = RegExp(r'\s+');
+
 /// The needles of a search, ready to be run over folded text
 /// ([foldForSearch]): the same folding as [containsFinder] uses.
 final class PassageMatcher {
@@ -65,8 +70,11 @@ final class PassageMatcher {
 
 RegExp? _patternOf(PassageNeedle needle) {
   if (needle.mode == PassageMode.contains) {
-    final wanted = foldForSearch(needle.text);
-    return wanted.isEmpty ? null : RegExp(RegExp.escape(wanted));
+    final parts = [
+      for (final part in foldForSearch(needle.text).split(_spaces))
+        if (part.isNotEmpty) RegExp.escape(part),
+    ];
+    return parts.isEmpty ? null : RegExp(parts.join(_gap), unicode: true);
   }
   final words = [
     for (final word in wordTermsOf(needle.text))
@@ -79,8 +87,5 @@ RegExp? _patternOf(PassageNeedle needle) {
   final last = needle.mode == PassageMode.prefix
       ? '$_wordChar*'
       : '(?!$_wordChar)';
-  return RegExp(
-    '(?<!$_wordChar)${words.join(r'[^\p{L}\p{N}]+')}$last',
-    unicode: true,
-  );
+  return RegExp('(?<!$_wordChar)${words.join(_gap)}$last', unicode: true);
 }

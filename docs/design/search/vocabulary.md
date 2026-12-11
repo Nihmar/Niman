@@ -3,8 +3,9 @@
 The engine half of two issues of the search rework (#1511): **Contains**
 answered from the terms the word index holds (#1504) and **"Did you mean…"**
 (#1503). It is the code under `lib/src/search/vocab/`; the query compiler and
-the search UI call it, and are wired to it on another branch. Nothing here
-changes the index: no new table, no schema bump.
+the search UI call it (wired in #1504, see
+`docs/records/search-rework.md`). Nothing here changes the index: no new
+table, no schema bump.
 
 ## The vocabulary
 

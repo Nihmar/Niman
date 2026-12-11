@@ -1157,6 +1157,17 @@ final class CatalanStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Coincidències més endavant';
   @override
+  String get searchLookingInIndex => "Cercant entre les paraules de l'índex…";
+  @override
+  String get searchInsideWords =>
+      "No s'han trobat paraules senceres: es mostren coincidències "
+      'dins de paraules';
+  @override
+  String get searchNoWholeWords => "No s'han trobat paraules senceres";
+  @override
+  String get searchInsideWordsScan =>
+      'Cerca dins de paraules (llegeix totes les notes)';
+  @override
   String searchGoal(String scope) => 'Objectiu $scope';
 
   // Replace (T-M3-10).

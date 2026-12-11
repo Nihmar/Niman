@@ -98,6 +98,10 @@ final class FakeSearchSource implements SearchSource {
   /// its time, which a test steps by hand.
   StreamController<ContainsProgress>? containsEvents;
 
+  /// How many contains streams — the scan, or the index's answer to Contains —
+  /// have been started.
+  int containsStreams = 0;
+
   @override
   Stream<ContainsProgress> searchContainsStream(
     String pattern, {
@@ -105,6 +109,7 @@ final class FakeSearchSource implements SearchSource {
     int limit = 200,
     SearchQuery? within,
   }) async* {
+    containsStreams++;
     final events = containsEvents;
     if (events != null) {
       queries.add(pattern);
@@ -131,6 +136,25 @@ final class FakeSearchSource implements SearchSource {
 
   @override
   Stream<void> get changes => changesController.stream;
+
+  /// While set, the retry inside words (#1504) is answered from it, a step at
+  /// a time; else it finds nothing at once.
+  StreamController<ContainsProgress>? insideWordsEvents;
+
+  @override
+  Stream<ContainsProgress> searchInsideWords(
+    SearchQuery query, {
+    required int id,
+    int limit = 200,
+  }) async* {
+    queries.add(query.containsText);
+    final events = insideWordsEvents;
+    if (events != null) {
+      yield* events.stream;
+      return;
+    }
+    yield const ContainsProgress(hits: [], scanned: 0, total: 0, done: true);
+  }
 
   /// The passages a result's row reads, by path; none by default.
   final Map<String, PassageSet> passageSets = {};

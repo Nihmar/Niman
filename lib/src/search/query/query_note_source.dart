@@ -3,8 +3,8 @@ library;
 
 import 'package:drift/drift.dart' show QueryRow, Variable;
 import 'package:niman/src/db/index_database.dart';
-import 'package:niman/src/search/index_fold.dart';
 import 'package:niman/src/search/note_scan.dart';
+import 'package:niman/src/search/query/folder_index.dart';
 import 'package:niman/src/search/query/query_compiler.dart';
 import 'package:niman/src/search/query/search_query.dart';
 
@@ -27,40 +27,25 @@ Future<List<QueryRow>> runQueryStatement(
     .get();
 
 /// The folders typed in the `in:` filters of [query], as the library has
-/// them: any case of a folder's name finds it (`Projects`, `projects`,
-/// `Été`, `ete`), folded as the word index folds, over the folder rows alone
-/// — `is_dir = 1` through `notes_dir_path`, a few thousand rows at a million
-/// notes. A folder the library has no row for maps to none.
+/// them (`FolderIndex`), read afresh.
 Future<Map<String, List<String>>> resolveFolders(
   IndexDatabase db,
   SearchQuery query,
-) async {
-  final typed = {
-    for (final filter in query.filters)
-      if (filter.kind == FilterKind.folder) filter.value,
-  };
-  if (typed.isEmpty) return const {};
-  final byFold = <String, List<String>>{};
-  for (final name in typed) {
-    byFold.putIfAbsent(foldForIndex(name), () => []).add(name);
-  }
-  final folders = {for (final name in typed) name: <String>[]};
-  final rows = await runQueryStatement(db, (
-    sql: 'SELECT path FROM notes WHERE is_dir = 1',
-    args: const [],
-  ));
-  for (final row in rows) {
-    final path = row.read<String>('path');
-    for (final name in byFold[foldForIndex(path)] ?? const <String>[]) {
-      folders[name]!.add(path);
-    }
-  }
-  return folders;
-}
+) => FolderIndex(db).resolve(query);
 
-/// [query] compiled for the library of [db]: its folders resolved first.
-Future<CompiledQuery> compileFor(IndexDatabase db, SearchQuery query) async =>
-    compileQuery(query, folders: await resolveFolders(db, query));
+/// [query] compiled for the library of [db]: its folders resolved first, from
+/// [folders] when it is given (kept between queries), and its words standing
+/// for [wordsExpression] when that is (`compileQuery`).
+Future<CompiledQuery> compileFor(
+  IndexDatabase db,
+  SearchQuery query, {
+  FolderIndex? folders,
+  String? wordsExpression,
+}) async => compileQuery(
+  query,
+  folders: await (folders ?? FolderIndex(db)).resolve(query),
+  wordsExpression: wordsExpression,
+);
 
 /// The Markdown notes a query without words names, in path order, a page at
 /// a time off the index: what a Contains search or a replace reads when

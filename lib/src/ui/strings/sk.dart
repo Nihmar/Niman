@@ -1144,6 +1144,16 @@ final class SlovakStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Zhody ďalej';
   @override
+  String get searchLookingInIndex => 'Hľadanie v slovách indexu…';
+  @override
+  String get searchInsideWords =>
+      'Nenašli sa celé slová — zobrazené sú zhody vo vnútri slov';
+  @override
+  String get searchNoWholeWords => 'Nenašli sa celé slová';
+  @override
+  String get searchInsideWordsScan =>
+      'Hľadať vo vnútri slov (číta všetky poznámky)';
+  @override
   String searchGoal(String scope) => 'Cieľ: $scope';
 
   // Replace (T-M3-10).

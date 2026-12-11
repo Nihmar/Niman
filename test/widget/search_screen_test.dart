@@ -402,7 +402,8 @@ void main() {
     await tester.enterText(find.byKey(const Key('search-query')), 'en');
     await tester.pump(const Duration(milliseconds: 200));
     await tester.pump();
-    expect(source.queries, ['"en"*']);
+    // The word search found nothing, so the same words ran inside words.
+    expect(source.queries, ['"en"*', 'en']);
     expect(find.text('Type at least 2 characters'), findsNothing);
   });
 
@@ -1248,6 +1249,15 @@ final class _SlowSource implements SearchSource {
 
   @override
   Stream<void> get changes => const Stream<void>.empty();
+
+  @override
+  Stream<ContainsProgress> searchInsideWords(
+    SearchQuery query, {
+    required int id,
+    int limit = 200,
+  }) => Stream.value(
+    const ContainsProgress(hits: [], scanned: 0, total: 0, done: true),
+  );
 }
 
 /// A source whose queries stay pending until [complete] — for the
@@ -1321,4 +1331,13 @@ final class _HangingSource implements SearchSource {
 
   @override
   Stream<void> get changes => const Stream<void>.empty();
+
+  @override
+  Stream<ContainsProgress> searchInsideWords(
+    SearchQuery query, {
+    required int id,
+    int limit = 200,
+  }) => Stream.value(
+    const ContainsProgress(hits: [], scanned: 0, total: 0, done: true),
+  );
 }

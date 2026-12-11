@@ -1151,6 +1151,16 @@ final class FinnishStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Osumia myöhemmin';
   @override
+  String get searchLookingInIndex => 'Haetaan hakemiston sanoista…';
+  @override
+  String get searchInsideWords =>
+      'Kokonaisia sanoja ei löytynyt — näytetään osumat sanojen sisältä';
+  @override
+  String get searchNoWholeWords => 'Kokonaisia sanoja ei löytynyt';
+  @override
+  String get searchInsideWordsScan =>
+      'Hae sanojen sisältä (lukee kaikki muistiinpanot)';
+  @override
   String searchGoal(String scope) => 'Tavoite: $scope';
 
   // Replace (T-M3-10).

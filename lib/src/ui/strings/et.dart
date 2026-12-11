@@ -1137,6 +1137,15 @@ final class EstonianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Vasteid edasi';
   @override
+  String get searchLookingInIndex => 'Otsin indeksi sõnadest…';
+  @override
+  String get searchInsideWords =>
+      'Terveid sõnu ei leitud — näitan vasteid sõnade seest';
+  @override
+  String get searchNoWholeWords => 'Terveid sõnu ei leitud';
+  @override
+  String get searchInsideWordsScan => 'Otsi sõnade seest (loeb kõiki märkmeid)';
+  @override
   String searchGoal(String scope) => 'Eesmärk: $scope';
 
   // Replace (T-M3-10).

@@ -1,5 +1,6 @@
 // #1502: the compiled query against a real index — which notes come back for
 // the filters and the words, alone and combined.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:drift/drift.dart' show Variable;
@@ -50,6 +51,7 @@ void main() {
   late Directory root;
   late IndexDatabase db;
   late SearchRepo search;
+  late StreamController<void> changes;
 
   Future<int> idOf(String path) async =>
       (await db
@@ -143,7 +145,10 @@ void main() {
     addTearDown(() => root.deleteSync(recursive: true));
     db = IndexDatabase(NativeDatabase.memory());
     addTearDown(db.close);
-    search = SearchRepo(db, root: root.path);
+    changes = StreamController<void>.broadcast();
+    addTearDown(changes.close);
+    search = SearchRepo(db, root: root.path, changes: changes.stream);
+    addTearDown(search.close);
     await index(
       _note(
         'work/plan.md',
@@ -386,6 +391,9 @@ void main() {
       expect(await found('budget -in:WORK'), ['archive/old.md']);
       // Two folders that differ by case are both found.
       await index(_note('Work/other.md', 'Other', 'budget'));
+      // The folders are kept between queries until the index says it changed.
+      changes.add(null);
+      await Future<void>.delayed(Duration.zero);
       expect(await find('in:work'), [
         'Work/other.md',
         'work/done.md',

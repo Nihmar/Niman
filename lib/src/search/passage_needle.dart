@@ -24,7 +24,9 @@ enum PassageMode {
 /// do not matter — and a phrase of several words is found where they follow
 /// one another with only what is not a letter or a digit between them
 /// (`new york` is found in `New-York`). Under [PassageMode.contains] the
-/// text is looked for as it is, letters folded.
+/// text is looked for inside words too, letters folded; where it has a space
+/// anything but a letter or a digit may stand, as the index finds it
+/// (`lo wor` is found in `hello,` and `world` on the next line).
 final class PassageNeedle {
   /// Creates the needle for [text].
   const new(this.text, {this.mode = PassageMode.word});

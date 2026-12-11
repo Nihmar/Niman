@@ -856,6 +856,10 @@ final class AppStrings {
   static String searchMatchesAtLeast(int count) =>
       _s.searchMatchesAtLeast(count);
   static String get searchMatchesFurther => _s.searchMatchesFurther;
+  static String get searchLookingInIndex => _s.searchLookingInIndex;
+  static String get searchInsideWords => _s.searchInsideWords;
+  static String get searchNoWholeWords => _s.searchNoWholeWords;
+  static String get searchInsideWordsScan => _s.searchInsideWordsScan;
   static String searchGoal(String scope) => _s.searchGoal(scope);
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

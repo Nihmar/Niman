@@ -1146,6 +1146,16 @@ final class BulgarianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Съвпадения по-нататък';
   @override
+  String get searchLookingInIndex => 'Търсене в думите на индекса…';
+  @override
+  String get searchInsideWords =>
+      'Няма цели думи — показани са съвпадения вътре в думите';
+  @override
+  String get searchNoWholeWords => 'Няма цели думи';
+  @override
+  String get searchInsideWordsScan =>
+      'Търсене вътре в думите (чете всички бележки)';
+  @override
   String searchGoal(String scope) => 'Цел: $scope';
 
   // Replace (T-M3-10).

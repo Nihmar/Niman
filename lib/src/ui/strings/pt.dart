@@ -1149,6 +1149,17 @@ final class PortugueseStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Ocorrências mais adiante';
   @override
+  String get searchLookingInIndex => 'A procurar nas palavras do índice…';
+  @override
+  String get searchInsideWords =>
+      'Nenhuma palavra inteira encontrada — a mostrar '
+      'correspondências dentro de palavras';
+  @override
+  String get searchNoWholeWords => 'Nenhuma palavra inteira encontrada';
+  @override
+  String get searchInsideWordsScan =>
+      'Procurar dentro de palavras (lê todas as notas)';
+  @override
   String searchGoal(String scope) => 'Objetivo $scope';
 
   // Replace (T-M3-10).

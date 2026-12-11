@@ -1142,6 +1142,15 @@ final class AlbanianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Përputhje më tej';
   @override
+  String get searchLookingInIndex => 'Po kërkohet te fjalët e indeksit…';
+  @override
+  String get searchInsideWords =>
+      'Nuk u gjetën fjalë të plota — po shfaqen përputhje brenda fjalëve';
+  @override
+  String get searchNoWholeWords => 'Nuk u gjetën fjalë të plota';
+  @override
+  String get searchInsideWordsScan => 'Kërko brenda fjalëve (lexon çdo shënim)';
+  @override
   String searchGoal(String scope) => 'Objektivi: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

@@ -1086,6 +1086,14 @@ final class JapaneseStrings extends Strings {
   @override
   String get searchMatchesFurther => 'この先にも一致あり';
   @override
+  String get searchLookingInIndex => 'インデックスの語を検索中…';
+  @override
+  String get searchInsideWords => '完全一致する語がないため、語の内部での一致を表示しています';
+  @override
+  String get searchNoWholeWords => '完全一致する語がありません';
+  @override
+  String get searchInsideWordsScan => '語の内部を検索（すべてのノートを読み込みます）';
+  @override
   String searchGoal(String scope) => '$scopeの目標';
 
   // Replace (T-M3-10).

@@ -1145,6 +1145,15 @@ final class IcelandicStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Niðurstöður neðar';
   @override
+  String get searchLookingInIndex => 'Leita í orðum skrárinnar…';
+  @override
+  String get searchInsideWords =>
+      'Engin heil orð fundust — sýni samsvörun innan orða';
+  @override
+  String get searchNoWholeWords => 'Engin heil orð fundust';
+  @override
+  String get searchInsideWordsScan => 'Leita innan orða (les allar glósur)';
+  @override
   String searchGoal(String scope) => 'Markmið: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

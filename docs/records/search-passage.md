@@ -45,7 +45,8 @@ change under it (#1502). Each is compiled to one regular expression over the
 folded text (`foldForSearch`: case and diacritics, one character for one,
 so offsets are the note's own): words are runs of letters and digits, a
 phrase joins its words with any run of other characters, only its last word
-may be a prefix, contains is a literal. The word search feeds every word as a
+may be a prefix, contains is a literal but for its spaces, which any run of
+other characters answers. The word search feeds every word as a
 prefix, as `wordFinder` did.
 
 Every occurrence is a hit with its needle. A **window** is a hit and the hits
@@ -74,8 +75,9 @@ needle has more than 50 000 occurrences (kept, the rest not looked at); no
 number at all when the first match is past the part read (above).
 
 Contains needles go through the same reader: the typed text is a literal
-(regular-expression characters are text, spaces are as typed), looked for
-inside words, case and accents folded; the passage and the marks are the
+(regular-expression characters are text), looked for inside words, case and
+accents folded, and where it has a space any run of characters that are not
+letters or digits may stand, as the index finds a piece across words; the passage and the marks are the
 note's own text. They count, and compete for the best window, like words.
 
 ## API and what is left to wire

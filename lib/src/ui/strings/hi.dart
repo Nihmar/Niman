@@ -1132,6 +1132,15 @@ final class HindiStrings extends Strings {
   @override
   String get searchMatchesFurther => 'आगे और मिलान';
   @override
+  String get searchLookingInIndex => 'इंडेक्स के शब्दों में खोज रहे हैं…';
+  @override
+  String get searchInsideWords =>
+      'कोई पूरा शब्द नहीं मिला — शब्दों के अंदर के मिलान दिखाए जा रहे हैं';
+  @override
+  String get searchNoWholeWords => 'कोई पूरा शब्द नहीं मिला';
+  @override
+  String get searchInsideWordsScan => 'शब्दों के अंदर खोजें (सभी नोट पढ़ता है)';
+  @override
   String searchGoal(String scope) => '$scope का लक्ष्य';
 
   // Replace (T-M3-10).

@@ -1136,6 +1136,16 @@ final class TurkishStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Eşleşmeler daha ileride';
   @override
+  String get searchLookingInIndex => 'Dizindeki sözcükler aranıyor…';
+  @override
+  String get searchInsideWords =>
+      'Tam sözcük bulunamadı — sözcüklerin içindeki eşleşmeler gösteriliyor';
+  @override
+  String get searchNoWholeWords => 'Tam sözcük bulunamadı';
+  @override
+  String get searchInsideWordsScan =>
+      'Sözcüklerin içinde ara (tüm notları okur)';
+  @override
   String searchGoal(String scope) => '$scope hedefi';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

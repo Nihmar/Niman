@@ -1166,6 +1166,16 @@ final class FrenchStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Occurrences plus loin';
   @override
+  String get searchLookingInIndex => "Recherche dans les mots de l'index…";
+  @override
+  String get searchInsideWords =>
+      "Aucun mot entier trouvé — résultats à l'intérieur des mots";
+  @override
+  String get searchNoWholeWords => 'Aucun mot entier trouvé';
+  @override
+  String get searchInsideWordsScan =>
+      "Chercher à l'intérieur des mots (lit toutes les notes)";
+  @override
   String searchGoal(String scope) => 'Objectif $scope';
 
   // Replace (T-M3-10).

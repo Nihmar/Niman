@@ -1152,6 +1152,17 @@ final class MacedonianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Совпаѓања натаму';
   @override
+  String get searchLookingInIndex => 'Пребарување меѓу зборовите на индексот…';
+  @override
+  String get searchInsideWords =>
+      'Не се најдени цели зборови — се прикажуваат '
+      'совпаѓања во рамки на зборови';
+  @override
+  String get searchNoWholeWords => 'Не се најдени цели зборови';
+  @override
+  String get searchInsideWordsScan =>
+      'Барај во рамки на зборови (ги чита сите белешки)';
+  @override
   String searchGoal(String scope) => 'Цел: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

@@ -12,6 +12,16 @@ void main() {
   bool contains(String text) =>
       canSearchQuery(parseQuery(text), contains: true);
 
+  test('a word search with nothing is retried inside words only for one run '
+      'of words that Contains would run', () {
+    bool retried(String text) => retriesInsideWords(parseQuery(text));
+    expect(retried('recieve'), isTrue);
+    expect(retried('lo wor #tag'), isTrue);
+    expect(retried('a OR b'), isFalse, reason: 'alternatives');
+    expect(retried('x'), isFalse, reason: 'too short for Contains');
+    expect(retried('#tag'), isFalse, reason: 'no words');
+  });
+
   group('Words', () {
     test('two characters, the word being typed too', () {
       expect(words(''), isFalse);

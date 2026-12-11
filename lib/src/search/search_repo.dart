@@ -18,14 +18,20 @@ import 'dart:isolate';
 import 'package:drift/drift.dart' show QueryRow;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/search/contains_lookups.dart';
 import 'package:niman/src/search/note_scan.dart';
 import 'package:niman/src/search/passage_needle.dart';
 import 'package:niman/src/search/passage_reader.dart';
 import 'package:niman/src/search/passage_set.dart';
+import 'package:niman/src/search/query/folder_index.dart';
 import 'package:niman/src/search/query/query_compiler.dart';
+import 'package:niman/src/search/query/query_needles.dart';
 import 'package:niman/src/search/query/query_note_source.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/search_excerpt.dart';
+import 'package:niman/src/search/vocab/contains_expander.dart';
+import 'package:niman/src/search/vocab/contains_plan.dart';
+import 'package:niman/src/search/vocab/vocabulary_runner.dart';
 import 'package:path/path.dart' as p;
 
 /// One ranked search hit.
@@ -62,6 +68,8 @@ final class ContainsProgress {
     required this.scanned,
     required this.total,
     this.done = false,
+    this.looking = false,
+    this.needsScan = false,
   });
 
   /// Every hit found so far, in path order.
@@ -75,6 +83,15 @@ final class ContainsProgress {
 
   /// Whether the scan is over: it found enough hits, or read every note.
   final bool done;
+
+  /// Whether the index's terms are still being looked up, before any note is
+  /// read (#1504): the answer is the index's, or else the scan starts.
+  final bool looking;
+
+  /// Whether the index could not answer, and nothing was read: only a scan of
+  /// the notes can (`SearchSource.searchInsideWords`, #1504). Always with
+  /// [done] and no hits.
+  final bool needsScan;
 }
 
 /// The search data source the UI talks to: FTS word search and the
@@ -133,6 +150,23 @@ abstract interface class SearchSource {
     SearchQuery? within,
   });
 
+  /// A word search that found nothing, run again inside words from the index
+  /// alone (#1504): each positive word of [query] is looked up as its own
+  /// piece among the index's terms, the notes holding all of them are ranked
+  /// like a word search's, and the filters and exclusions narrow them. A word
+  /// inside too many terms to list is looked for as typed beside the others. It
+  /// never
+  /// reads a note: when the index cannot answer for a word (punctuation, a
+  /// piece too short, an unreadable vocabulary…) the one event is
+  /// [ContainsProgress.needsScan], and the scan is the user's to ask for.
+  /// Ends without one when [id] is superseded — by a new query, or by
+  /// `begin()` as Stop — which also drops the lookup on.
+  Stream<ContainsProgress> searchInsideWords(
+    SearchQuery query, {
+    required int id,
+    int limit = 200,
+  });
+
   /// The best passage of [hit] for [needles], and how many matches it holds
   /// (#1505): read from the note when a row asks for it, so a search answers
   /// with its list and reads only the notes whose rows are shown. Null when
@@ -155,18 +189,34 @@ final class SearchRepo implements SearchSource {
   /// Creates the repo over [IndexDatabase], for the library at [root] — the
   /// notes the excerpts and the contains scan are read from.
   ///
-  /// The index's [changes] are announced on [SearchSource.changes].
+  /// With a [vocabulary] a Contains search is answered from the terms the
+  /// index holds, and reads the notes only when that cannot (#1504); without
+  /// one it always reads them. The index's [changes] drop what is kept of
+  /// the index (the terms, the folders): [close] stops listening. They are
+  /// announced on [SearchSource.changes] too.
   new(
     this._db, {
     required this.root,
     this.rankedMatches = 20000,
+    VocabularyRunner? vocabulary,
     Stream<void>? changes,
-  }) : changes = changes ?? const Stream<void>.empty();
+  }) : changes = changes ?? const Stream<void>.empty(),
+       _lookups = vocabulary == null
+           ? null
+           : ContainsLookups(ContainsExpander(vocabulary)) {
+    _changes = changes?.listen((_) {
+      _folders.invalidate();
+      _lookups?.invalidate();
+    });
+  }
 
   @override
   final Stream<void> changes;
 
   final IndexDatabase _db;
+  final ContainsLookups? _lookups;
+  late final FolderIndex _folders = FolderIndex(_db, cached: true);
+  StreamSubscription<void>? _changes;
 
   /// Absolute path of the library root.
   final String root;
@@ -186,8 +236,18 @@ final class SearchRepo implements SearchSource {
   /// [_turn]).
   Future<void> _line = Future<void>.value();
 
+  /// Stops listening to the index's changes and drops a lookup still on.
+  Future<void> close() async {
+    _lookups?.cancel();
+    await _changes?.cancel();
+  }
+
   @override
-  int begin() => ++_invocation;
+  int begin() {
+    // A new query is the end of the lookup of the one before.
+    _lookups?.cancel();
+    return ++_invocation;
+  }
 
   /// Runs [run] in its turn: after every query before it has finished, and
   /// only if [id] is still the one wanted by then (#1039). The connection
@@ -224,7 +284,7 @@ final class SearchRepo implements SearchSource {
     List<QueryRow>? rows;
     try {
       rows = await _turn<List<QueryRow>?>(id, null, () async {
-        final compiled = await compileFor(_db, query);
+        final compiled = await compileFor(_db, query, folders: _folders);
         return compiled.match == null
             ? await runQueryStatement(
                 _db,
@@ -261,7 +321,7 @@ final class SearchRepo implements SearchSource {
     if (query.isEmpty) return 0;
     try {
       final rows = await _turn<List<QueryRow>?>(id, null, () async {
-        final compiled = await compileFor(_db, query);
+        final compiled = await compileFor(_db, query, folders: _folders);
         return await runQueryStatement(_db, compiled.count());
       });
       if (rows == null || (id != null && !isCurrent(id))) return null;
@@ -363,6 +423,45 @@ final class SearchRepo implements SearchSource {
     }
     const log = AppLogger(name: 'search');
     final clock = Stopwatch()..start();
+    if (_lookups != null) {
+      // The index's terms first: they name the notes in one statement.
+      yield const ContainsProgress(
+        hits: [],
+        scanned: 0,
+        total: 0,
+        looking: true,
+      );
+      final plan = await _lookups.plan(pattern);
+      if (!isCurrent(id)) return;
+      switch (plan) {
+        // The piece is not wanted any more: the notes are not read for it.
+        case ContainsFallback(reason: ContainsFallbackReason.cancelled):
+          return;
+        case ContainsExpansion():
+          final expression = plan.expression;
+          final found = expression == null
+              ? const <SearchHit>[]
+              : await _expansionHits(expression, within, id, limit);
+          if (!isCurrent(id)) return;
+          if (found != null) {
+            log.debug(
+              'contains "$pattern" from the index -> ${found.length} hit(s) '
+              'in ${clock.elapsedMilliseconds} ms',
+            );
+            yield ContainsProgress(
+              hits: found,
+              scanned: found.length,
+              total: found.length,
+              done: true,
+            );
+            return;
+          }
+        case ContainsFallback():
+          break;
+      }
+      // Read the notes: the scan's own first sign.
+      yield const ContainsProgress(hits: [], scanned: 0, total: 0);
+    }
     final hits = <SearchHit>[];
     var read = 0;
     var total = 0;
@@ -371,7 +470,10 @@ final class SearchRepo implements SearchSource {
         // Every note, or those the filters name.
         within == null || !within.hasRestrictions
             ? IndexNoteSource(_db)
-            : QueryNoteSource(_db, await compileFor(_db, within.withoutWords)),
+            : QueryNoteSource(
+                _db,
+                await compileFor(_db, within.withoutWords, folders: _folders),
+              ),
         // Every note only up to its first match, on an isolate.
         read: (rows) => _containsExcerpts([
           for (final row in rows) p.join(root, row.path),
@@ -415,6 +517,105 @@ final class SearchRepo implements SearchSource {
       total: total,
       done: true,
     );
+  }
+
+  /// The notes [expression] names, ranked like a word search, narrowed by the
+  /// filters and exclusions of [within]; null when the statement failed.
+  Future<List<SearchHit>?> _expansionHits(
+    String expression,
+    SearchQuery? within,
+    int id,
+    int limit,
+  ) async {
+    try {
+      final rows = await _turn<List<QueryRow>?>(id, null, () async {
+        final compiled = await compileFor(
+          _db,
+          (within ?? SearchQuery.none).withoutWords,
+          folders: _folders,
+          wordsExpression: expression,
+        );
+        return await _ranked(compiled, limit);
+      });
+      if (rows == null) return const [];
+      return [for (final row in rows) _hitOf(row, snippet: '')];
+    } on Object catch (e) {
+      const AppLogger(name: 'search').warning('contains from the index: $e');
+      return null;
+    }
+  }
+
+  @override
+  Stream<ContainsProgress> searchInsideWords(
+    SearchQuery query, {
+    required int id,
+    int limit = 200,
+  }) async* {
+    const unanswered = ContainsProgress(
+      hits: [],
+      scanned: 0,
+      total: 0,
+      done: true,
+      needsScan: true,
+    );
+    final lookups = _lookups;
+    final pieces = insideWordsOf(query);
+    yield const ContainsProgress(hits: [], scanned: 0, total: 0, looking: true);
+    if (lookups == null || pieces.isEmpty) {
+      yield unanswered;
+      return;
+    }
+    // One piece at a time: each is a lookup of its own among the terms, and
+    // the one on is dropped by a new query.
+    final expressions = <String>[];
+    // Words inside too many terms to list (`di`, `the`), looked for as typed.
+    final broad = <String>[];
+    for (final piece in pieces) {
+      final plan = await lookups.plan(piece);
+      if (!isCurrent(id)) return;
+      switch (plan) {
+        case ContainsFallback(reason: ContainsFallbackReason.cancelled):
+          return;
+        case ContainsFallback(reason: ContainsFallbackReason.tooManyTerms):
+          broad.add(piece);
+        case ContainsFallback():
+          yield unanswered;
+          return;
+        case ContainsExpansion(expression: null):
+          // No term holds the word: no note does.
+          yield const ContainsProgress(
+            hits: [],
+            scanned: 0,
+            total: 0,
+            done: true,
+          );
+          return;
+        case ContainsExpansion(:final expression?):
+          expressions.add(expression);
+      }
+    }
+    if (expressions.isEmpty) {
+      yield unanswered;
+      return;
+    }
+    final found = await _expansionHits(
+      [
+        for (final expression in expressions) '($expression)',
+        for (final piece in broad) wordExpression(piece),
+      ].join(' AND '),
+      query,
+      id,
+      limit,
+    );
+    if (!isCurrent(id)) return;
+    yield found == null || (found.isEmpty && broad.isNotEmpty)
+        ? unanswered
+        : ContainsProgress(
+            hits: found,
+            scanned: found.length,
+            total: found.length,
+            done: true,
+          );
   }
 
   static SearchHit _hitOf(QueryRow row, {required String snippet}) => _hit(

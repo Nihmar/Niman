@@ -1149,6 +1149,17 @@ final class GalicianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Coincidencias máis adiante';
   @override
+  String get searchLookingInIndex => 'Buscando nas palabras do índice…';
+  @override
+  String get searchInsideWords =>
+      'Non se atoparon palabras completas: móstranse '
+      'coincidencias dentro de palabras';
+  @override
+  String get searchNoWholeWords => 'Non se atoparon palabras completas';
+  @override
+  String get searchInsideWordsScan =>
+      'Buscar dentro de palabras (le todas as notas)';
+  @override
   String searchGoal(String scope) => 'Obxectivo $scope';
 
   // Replace (T-M3-10).

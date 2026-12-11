@@ -200,12 +200,52 @@ out because nothing measured needs it.
   keep it; the old word excerpt (`SearchSource.excerpt`, `wordFinder`) is
   gone.
 
+- **Contains from the index (#1504).** `SearchRepo.searchContainsStream`
+  asks the vocabulary first (`ContainsLookups` over `ContainsExpander`, on an
+  `IsolateVocabulary` made where the repo is: `LibrarySources`, from the
+  index file's path; without a file — a test with an index in memory — there
+  is no vocabulary and Contains reads the notes). An expansion is the word
+  part of one statement: `compileQuery(…, wordsExpression:)` joins the
+  engine-built expression to the filters and exclusions and ranks it by bm25,
+  as a word search is; it is never built from typed text. A fallback reads
+  the notes as before; `cancelled` ends the stream with nothing, so a
+  dropped lookup never starts the disk scan. `begin()` — a new query, or Stop
+  — cancels the lookup that is on, and a keystroke calls it while a scan is
+  on, so the walk stops within a slice. The index's change signal
+  (`indexChanges`) invalidates the terms kept and the folder list. The stream's
+  first event says the terms are being looked up (`ContainsProgress.looking`),
+  and the bar's wording follows it. A piece across words lists notes where
+  the words are adjacent whatever lies between them, and so does the passage
+  of a hit: the matcher takes anything but a letter or a digit for the
+  piece's space. One needle for each word would count every `to` and `do` of
+  a note for the piece `to do`.
+- **The retry on zero (owner decision).** A word search of one run of words
+  that lands with no result and no Tasks-and-events rows is looked for inside
+  words by `SearchSource.searchInsideWords` (`retriesInsideWords`): each
+  positive word is its own piece, looked up through `ContainsLookups` one
+  after the other, their expressions joined with `AND` in one statement with
+  the filters and exclusions, ranked like a word search. It is the index's
+  answer only. When any word falls back (punctuation, spacing, too many words
+  or terms, an unreadable vocabulary, none at all) the one event is
+  `ContainsProgress.needsScan`, no note is read, and the screen shows *No whole
+  words found* with a button that switches Contains on — the disk scan is the
+  user's to ask for, since at a million notes it is minutes of reading every
+  file. A word inside more than 500 terms (`di`, `the`) does not stop the
+  others: it is looked for as typed, as a whole word, beside them; only when
+  every word is that broad, or nothing is found so, has the index not
+  answered. The line and the bar are up before the source says anything; Stop, a
+  keystroke or a retry that ends with nothing clears them. Replace is off while
+  the line is up. The Contains toggle is unchanged: its text is one piece.
+  The passages of those hits look for each word (`insideWordsNeedlesOf`, one
+  Contains needle per word), and opening one goes to the first of them.
+- **`in:` reads the folders once** (`FolderIndex`, cached in the repo and
+  dropped on the index's changes, as the field keys are refreshed): the
+  folder rows are not read again for every query.
+
 ## Open
 
 - #1462 on this grammar: the folder scope, the order of a list, recent and
   saved searches.
-- The retry of an empty word search inside words (the owner's Contains
-  decision), "Did you mean…" (#1503), the passage and match count (#1505),
-  richer ranking (#1506): phase 1's other four, on a branch of their own.
+- "Did you mean…" (#1503) and richer ranking (#1506): phase 1's other two.
 - Nothing has been tried on a device: the chips, the Filters menu and the
   phone's field with its extra buttons are checked by widget tests only.

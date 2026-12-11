@@ -1148,6 +1148,16 @@ final class SlovenianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Ujemanja naprej';
   @override
+  String get searchLookingInIndex => 'Iskanje po besedah kazala…';
+  @override
+  String get searchInsideWords =>
+      'Ni celih besed — prikazana so ujemanja znotraj besed';
+  @override
+  String get searchNoWholeWords => 'Ni celih besed';
+  @override
+  String get searchInsideWordsScan =>
+      'Išči znotraj besed (prebere vse zapiske)';
+  @override
   String searchGoal(String scope) => 'Cilj: $scope';
 
   // Replace (T-M3-10).

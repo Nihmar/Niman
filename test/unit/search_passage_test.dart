@@ -230,15 +230,16 @@ void main() {
     );
   });
 
-  test('contains: what is typed is a literal, spaces as typed', () async {
-    const text = 'f(x) and axb, a.b and a.b; foo bar, foo  bar';
+  test('contains: what is typed is a literal, a space any break', () async {
+    const text = 'f(x) and axb, a.b and a.b; foo bar, foo,\nbar foobar';
     Future<PassageSet?> look(String piece) =>
         _read(text, [PassageNeedle(piece, mode: PassageMode.contains)]);
     expect((await look('(x)'))!.count, 1);
     final dot = await look('a.b');
     expect(dot!.count, 2);
     expect(dot.best, isNot(contains('<mark>axb')));
-    expect((await look('foo bar'))!.count, 1);
+    // As the index finds a piece across words, and never without a break.
+    expect((await look('foo bar'))!.count, 2);
     expect(await look('   '), isNull);
   });
 

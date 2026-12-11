@@ -26,3 +26,9 @@ bool canSearchQuery(SearchQuery query, {required bool contains}) {
 /// something to look for.
 bool scansNotes(SearchQuery query, {required bool contains}) =>
     contains && query.containsText.isNotEmpty;
+
+/// Whether a word search of [query] that found nothing is run again inside
+/// words by itself (#1504): one run of words (alternatives have no single
+/// piece of text to look for) that Contains would run too.
+bool retriesInsideWords(SearchQuery query) =>
+    query.branches.length == 1 && canSearchQuery(query, contains: true);

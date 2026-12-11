@@ -1144,6 +1144,16 @@ final class UkrainianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Збіги далі';
   @override
+  String get searchLookingInIndex => 'Пошук у словах індексу…';
+  @override
+  String get searchInsideWords =>
+      'Цілих слів не знайдено — показано збіги всередині слів';
+  @override
+  String get searchNoWholeWords => 'Цілих слів не знайдено';
+  @override
+  String get searchInsideWordsScan =>
+      'Шукати всередині слів (читає всі нотатки)';
+  @override
   String searchGoal(String scope) => 'Мета: $scope';
 
   // Replace (T-M3-10).

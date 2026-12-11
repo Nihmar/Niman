@@ -21,6 +21,7 @@ import 'package:niman/src/ui/search_hit_actions.dart';
 import 'package:niman/src/ui/search_hit_cursor.dart';
 import 'package:niman/src/ui/search_hit_menu.dart';
 import 'package:niman/src/ui/search_hit_row.dart';
+import 'package:niman/src/ui/search_inside_words_notice.dart';
 import 'package:niman/src/ui/search_keys.dart';
 import 'package:niman/src/ui/search_pages.dart';
 import 'package:niman/src/ui/search_passage_reads.dart';
@@ -33,6 +34,7 @@ import 'package:niman/src/ui/search_replace_preview.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/search_results_list.dart';
 import 'package:niman/src/ui/search_row_reveal.dart';
+import 'package:niman/src/ui/search_runner.dart';
 import 'package:niman/src/ui/search_scan_bar.dart';
 import 'package:niman/src/ui/search_sources.dart';
 import 'package:niman/src/ui/search_task_events.dart';
@@ -204,6 +206,11 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// scan is running.
   ContainsProgress? _scan;
 
+  /// Whether the results are those of a word search that found no whole word
+  /// and was run again inside words by itself, or the offer to do it when the
+  /// index could not (#1504).
+  InsideWords _insideWords = InsideWords.off;
+
   /// The words the hits on screen matched: what a hit opens at (#1045).
   List<String> _hitTerms = const [];
 
@@ -338,6 +345,9 @@ final class _SearchScreenState extends State<SearchScreen> {
   void _onQueryChanged() {
     _debounceTimer?.cancel();
     _cursor.openWhenFresh = false;
+    // A keystroke ends a scan or a lookup that is on, at once: the results
+    // of the query being typed replace its.
+    if (_scan != null) _source?.begin();
     final text = _query.text.trim();
     if (text.isEmpty || !_canSearch()) {
       // Nothing will be (re)searched: clear the results and supersede any
@@ -346,9 +356,7 @@ final class _SearchScreenState extends State<SearchScreen> {
       setState(() {
         _stale = false;
         _scan = null;
-        _searched = false;
-        _pages.clear();
-        _taskEventToken = null;
+        _clearResults();
       });
       return;
     }
@@ -372,11 +380,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     if (text.isEmpty) return;
     if (!_canSearch()) {
       _source?.begin();
-      setState(() {
-        _searched = false;
-        _pages.clear();
-        _taskEventToken = null;
-      });
+      setState(_clearResults);
       return;
     }
     unawaited(_runSearch());
@@ -384,11 +388,15 @@ final class _SearchScreenState extends State<SearchScreen> {
 
   void _clearQuery() {
     _query.clear();
-    setState(() {
-      _searched = false;
-      _pages.clear();
-      _taskEventToken = null;
-    });
+    setState(_clearResults);
+  }
+
+  /// Back to the hint: no results, and no line about them.
+  void _clearResults() {
+    _searched = false;
+    _insideWords = InsideWords.off;
+    _pages.clear();
+    _taskEventToken = null;
   }
 
   Future<void> _runSearch() async {
@@ -404,56 +412,32 @@ final class _SearchScreenState extends State<SearchScreen> {
       }
       setState(() => _source = source);
     }
-    final id = source.begin();
-    final query = _parsed;
-    final scan = scansNotes(query, contains: _contains);
-    final mode = scan
-        ? 'contains'
-        : query.hasWords
-        ? 'words'
-        : 'filters';
-    const AppLogger(name: 'search.ui').debug('issue id $id ($mode) "$text"');
-    final clock = Stopwatch()..start();
-    if (scan) {
-      // A scan of the notes themselves: hits and progress are shown as the
-      // batches come in, and Stop ends it with what it has (#1038). The
-      // filters narrow the notes it reads.
-      await for (final progress in source.searchContainsStream(
-        query.containsText,
-        id: id,
-        within: query,
-      )) {
-        if (!source.isCurrent(id) || !mounted) return;
-        _land(
-          id: id,
-          mode: mode,
-          query: query,
-          results: progress.hits,
-          scan: progress.done ? null : progress,
-          clock: clock,
-        );
-      }
-      return;
-    }
-    // A query of filters is read a page at a time (#1037).
-    final pager = query.hasWords ? null : QueryPager(source, query);
-    final results = pager != null
-        ? await pager.first(id: id)
-        : await source.search(query, id: id);
-    if (!source.isCurrent(id)) return; // a newer query superseded this one
-    if (!mounted) return;
-    _land(
-      id: id,
-      mode: mode,
-      query: query,
-      results: results,
-      pager: pager,
-      clock: clock,
-    );
-    if (pager != null && await pager.loadTotal() && mounted) {
-      if (identical(pager, _pages.pager)) setState(() {});
-    }
+    await _runner.run(source, _parsed, contains: _contains);
   }
+
+  /// What runs a query and brings its results here.
+  late final SearchRunner _runner = SearchRunner(
+    land: _land,
+    alive: () => mounted,
+    rebuild: () => setState(() {}),
+    isShown: (pager) => identical(pager, _pages.pager),
+    groupRows: () => _taskEventRows().length,
+    // The line and the bar are up from the start, not at the source's first
+    // word.
+    retrying: () => setState(() {
+      _insideWords = InsideWords.retry;
+      _scan = const ContainsProgress(
+        hits: [],
+        scanned: 0,
+        total: 0,
+        looking: true,
+      );
+    }),
+    abandoned: () => setState(() {
+      _insideWords = InsideWords.off;
+      _scan = null;
+    }),
+  );
 
   /// Puts [results] on screen for [query] issued as [id]; with [scan] set,
   /// more are still to come (#1038).
@@ -465,6 +449,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     required Stopwatch clock,
     QueryPager? pager,
     ContainsProgress? scan,
+    InsideWords insideWords = InsideWords.off,
   }) {
     final text = query.text.trim();
     final contains = mode == 'contains';
@@ -486,6 +471,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     setState(() {
       _stale = false;
       _scan = scan;
+      _insideWords = insideWords;
       // A new result set starts at its top, with nothing marked: the old
       // offset and mark belong to rows that are gone (#1044).
       if (fresh) {
@@ -495,6 +481,8 @@ final class _SearchScreenState extends State<SearchScreen> {
       _searched = true;
       _hitTerms = filters
           ? const []
+          : insideWords != InsideWords.off
+          ? insideWordsOf(query)
           : contains
           ? [query.containsText]
           : wordTermsOf(query.wordsText);
@@ -502,6 +490,8 @@ final class _SearchScreenState extends State<SearchScreen> {
       _passages.landed(
         filters
             ? const []
+            : insideWords != InsideWords.off
+            ? insideWordsNeedlesOf(query)
             : contains
             ? containsNeedlesOf(query.containsText)
             : passageNeedlesOf(query),
@@ -611,7 +601,10 @@ final class _SearchScreenState extends State<SearchScreen> {
               filters: _parsed.filters,
               onAddFilter: _box.add,
               onRemoveFilter: _box.remove,
-              canReplace: _replaceTerm != null && _hits.isNotEmpty,
+              canReplace:
+                  _replaceTerm != null &&
+                  _hits.isNotEmpty &&
+                  _insideWords == InsideWords.off,
               onSubmitted: _cursor.openMarkedOrFirst,
               onClear: _clearQuery,
               onContainsChanged: _setContains,
@@ -624,6 +617,15 @@ final class _SearchScreenState extends State<SearchScreen> {
                       term: _replaceTerm ?? '',
                     ),
             ),
+            if (_insideWords != InsideWords.off &&
+                !_replace.active &&
+                (_scan != null ||
+                    _hits.isNotEmpty ||
+                    _insideWords == InsideWords.offer))
+              SearchInsideWordsNotice(
+                offer: _insideWords == InsideWords.offer,
+                onSearch: () => _setContains(true),
+              ),
             if (_scan case final scan? when !_replace.active)
               SearchScanBar(scan: scan, onStop: _stopScan),
             if (_stale && !_replace.active)
@@ -680,7 +682,11 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// source is told the query is over, and its stream ends.
   void _stopScan() {
     _source?.begin();
-    setState(() => _scan = null);
+    setState(() {
+      _scan = null;
+      // A retry stopped has no line to show over nothing.
+      _insideWords = InsideWords.off;
+    });
   }
 
   Widget _results() {

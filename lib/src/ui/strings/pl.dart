@@ -1152,6 +1152,16 @@ final class PolishStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Dopasowania dalej';
   @override
+  String get searchLookingInIndex => 'Szukanie wśród słów indeksu…';
+  @override
+  String get searchInsideWords =>
+      'Nie znaleziono całych słów — pokazano trafienia wewnątrz słów';
+  @override
+  String get searchNoWholeWords => 'Nie znaleziono całych słów';
+  @override
+  String get searchInsideWordsScan =>
+      'Szukaj wewnątrz słów (czyta wszystkie notatki)';
+  @override
   String searchGoal(String scope) => 'Cel: $scope';
 
   // Replace (T-M3-10).

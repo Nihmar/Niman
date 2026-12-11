@@ -1139,6 +1139,15 @@ final class DanishStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Matches længere nede';
   @override
+  String get searchLookingInIndex => 'Søger i indeksets ord…';
+  @override
+  String get searchInsideWords =>
+      'Ingen hele ord fundet — viser forekomster inde i ord';
+  @override
+  String get searchNoWholeWords => 'Ingen hele ord fundet';
+  @override
+  String get searchInsideWordsScan => 'Søg inde i ord (læser alle noter)';
+  @override
   String searchGoal(String scope) => 'Mål: $scope';
 
   // Replace (T-M3-10).

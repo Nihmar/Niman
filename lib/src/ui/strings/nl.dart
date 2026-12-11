@@ -1154,6 +1154,16 @@ final class DutchStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Overeenkomsten verderop';
   @override
+  String get searchLookingInIndex => 'Zoeken in de woorden van de index…';
+  @override
+  String get searchInsideWords =>
+      'Geen hele woorden gevonden — treffers binnen woorden getoond';
+  @override
+  String get searchNoWholeWords => 'Geen hele woorden gevonden';
+  @override
+  String get searchInsideWordsScan =>
+      'Zoeken binnen woorden (leest elke notitie)';
+  @override
   String searchGoal(String scope) => 'Doel: $scope';
 
   // Replace (T-M3-10).

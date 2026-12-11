@@ -1075,6 +1075,14 @@ final class ChineseStrings extends Strings {
   @override
   String get searchMatchesFurther => '后面还有匹配';
   @override
+  String get searchLookingInIndex => '正在查找索引中的词…';
+  @override
+  String get searchInsideWords => '没有找到完整的词——显示词内的匹配项';
+  @override
+  String get searchNoWholeWords => '没有找到完整的词';
+  @override
+  String get searchInsideWordsScan => '在词内搜索（会读取每条笔记）';
+  @override
   String searchGoal(String scope) => '$scope 的目标';
 
   // Replace (T-M3-10).

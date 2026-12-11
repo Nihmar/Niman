@@ -1137,6 +1137,15 @@ final class EnglishStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Matches further on';
   @override
+  String get searchLookingInIndex => "Looking through the index's words…";
+  @override
+  String get searchInsideWords =>
+      'No whole words found — showing matches inside words';
+  @override
+  String get searchNoWholeWords => 'No whole words found';
+  @override
+  String get searchInsideWordsScan => 'Search inside words (reads every note)';
+  @override
   String searchGoal(String scope) => '$scope goal';
 
   // Replace (T-M3-10).

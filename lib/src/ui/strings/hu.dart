@@ -1148,6 +1148,16 @@ final class HungarianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Találatok lejjebb';
   @override
+  String get searchLookingInIndex => 'Keresés az index szavai között…';
+  @override
+  String get searchInsideWords =>
+      'Nincs egész szó — a szavakon belüli találatok láthatók';
+  @override
+  String get searchNoWholeWords => 'Nincs egész szó';
+  @override
+  String get searchInsideWordsScan =>
+      'Keresés szavakon belül (minden jegyzetet beolvas)';
+  @override
   String searchGoal(String scope) => '$scope cél';
 
   // Replace (T-M3-10).

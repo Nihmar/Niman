@@ -1142,6 +1142,16 @@ final class CzechStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Shody dále';
   @override
+  String get searchLookingInIndex => 'Hledání ve slovech indexu…';
+  @override
+  String get searchInsideWords =>
+      'Nenalezena žádná celá slova — zobrazeny shody uvnitř slov';
+  @override
+  String get searchNoWholeWords => 'Nenalezena žádná celá slova';
+  @override
+  String get searchInsideWordsScan =>
+      'Hledat uvnitř slov (čte všechny poznámky)';
+  @override
   String searchGoal(String scope) => 'Cíl: $scope';
 
   // Replace (T-M3-10).

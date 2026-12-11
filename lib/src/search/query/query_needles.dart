@@ -29,3 +29,20 @@ List<PassageNeedle> passageNeedlesOf(SearchQuery query) {
 List<PassageNeedle> containsNeedlesOf(String piece) => piece.trim().isEmpty
     ? const []
     : [PassageNeedle(piece, mode: PassageMode.contains)];
+
+/// The pieces a word search that found nothing is looked for inside words
+/// by (#1504): each positive word of its one run of words, as typed.
+List<String> insideWordsOf(SearchQuery query) {
+  if (query.branches.length != 1) return const [];
+  final seen = <String>{};
+  return [
+    for (final word in query.branches.single)
+      if (word.text.trim().isNotEmpty && seen.add(word.text)) word.text,
+  ];
+}
+
+/// The needles of that retry: each of those words, inside words too.
+List<PassageNeedle> insideWordsNeedlesOf(SearchQuery query) => [
+  for (final word in insideWordsOf(query))
+    PassageNeedle(word, mode: PassageMode.contains),
+];

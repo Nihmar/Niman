@@ -234,11 +234,43 @@ clear button appears to its left once something is typed, so the switch
 never moves under the pointer.
 
 **Contains** finds any piece of text, inside words too (`ell` finds
-`hello`), ignoring case and accents. It reads the notes themselves, in
-path order, each only as far as its first match — so it is slower than a
-word search, and slower the larger the library. While it runs, a bar shows
-how many notes it has read, hits appear as they are found, and **Stop** ends
-it with what it has. Typing again stops the search in progress too.
+`hello`), ignoring case and accents. It asks the index first: the index
+knows every word the notes hold, so the words that contain `ell` are found
+among them and the notes that have any of those come back ranked like a
+word search, with their best passage and match count — with no note read.
+A piece across two words (`lo wor`) works the same, and also finds the words
+when a comma or a line break stands between them. Up to a few hundred words
+can hold the piece; a rarer piece takes a pass over all the words of the
+library, a fraction of a second on a thousand notes and some seconds on a
+million, while a bar says *Looking through the index's words* and **Stop**
+ends it.
+
+When the index cannot say — a piece with punctuation the index does not keep
+(`C++`, `a.b`), spaces at its ends or twice in a row, more than four words,
+a piece so short that thousands of words hold it (`e`), or an index that
+cannot be read — Contains reads the notes themselves instead, in path order,
+each only as far as its first match: slower, and slower the larger the
+library. While it runs, a bar shows how many notes it has read, hits appear
+as they are found, and **Stop** ends it with what it has. Typing again stops
+the search in progress too, whichever of the two it is.
+
+**No whole word found.** A word search that finds nothing is run again
+inside words by itself, from the index alone, and says so in a line over the
+results: *No whole words found — showing matches inside words*. Each word of
+the query is looked for inside words on its own — `ricett panet` finds the
+notes that have a word with `ricett` in it and a word with `panet` in it,
+wherever they stand — and the filters and exclusions still apply. A short
+word that hundreds of words hold, such as `di` or `the`, is looked for as a
+whole word beside the others. A bar and
+**Stop** show while the words are looked through, and the next key you type
+ends it. It never reads the notes by itself: when the index cannot say for one
+of the words (it has punctuation the index does not keep, such as `C++`) the
+line reads *No whole words found* with a button,
+**Search inside words (reads every note)**, which switches Contains on and
+runs it — slow on a large library, so it is yours to ask for. The Contains
+switch itself keeps the text as one piece. The retry is not run for a query of
+alternatives (`a OR b`), and Replace stays off while the line is there: a
+replace of whole words would not be the notes on screen.
 
 Contains applies to the words of the box. The filters and exclusions are
 still filters: `#work ell` reads only the notes tagged *work* for `ell`, and

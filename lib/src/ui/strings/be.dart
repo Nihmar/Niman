@@ -1143,6 +1143,15 @@ final class BelarusianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Супадзенні далей';
   @override
+  String get searchLookingInIndex => 'Пошук па словах індэкса…';
+  @override
+  String get searchInsideWords =>
+      'Цэлых слоў не знойдзена — паказаны супадзенні ўнутры слоў';
+  @override
+  String get searchNoWholeWords => 'Цэлых слоў не знойдзена';
+  @override
+  String get searchInsideWordsScan => 'Шукаць унутры слоў (чытае ўсе нататкі)';
+  @override
   String searchGoal(String scope) => 'Мэта: $scope';
 
   // Replace (T-M3-10).

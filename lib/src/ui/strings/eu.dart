@@ -1147,6 +1147,16 @@ final class BasqueStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Bat-etortzeak aurrerago';
   @override
+  String get searchLookingInIndex => 'Aurkibideko hitzetan bilatzen…';
+  @override
+  String get searchInsideWords =>
+      'Ez da hitz osorik aurkitu — hitzen barruko bat-etortzeak erakusten dira';
+  @override
+  String get searchNoWholeWords => 'Ez da hitz osorik aurkitu';
+  @override
+  String get searchInsideWordsScan =>
+      'Bilatu hitzen barruan (ohar guztiak irakurtzen ditu)';
+  @override
   String searchGoal(String scope) => 'Helburua: $scope';
 
   // Replace (T-M3-10).

@@ -1154,6 +1154,15 @@ final class GermanStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Treffer weiter hinten';
   @override
+  String get searchLookingInIndex => 'Durchsuche die Wörter des Index…';
+  @override
+  String get searchInsideWords =>
+      'Keine ganzen Wörter gefunden — Treffer innerhalb von Wörtern';
+  @override
+  String get searchNoWholeWords => 'Keine ganzen Wörter gefunden';
+  @override
+  String get searchInsideWordsScan => 'In Wörtern suchen (liest alle Notizen)';
+  @override
   String searchGoal(String scope) => 'Ziel: $scope';
 
   // Replace (T-M3-10).

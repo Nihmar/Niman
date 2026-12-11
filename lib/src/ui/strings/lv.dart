@@ -1138,6 +1138,16 @@ final class LatvianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Atbilstības tālāk';
   @override
+  String get searchLookingInIndex => 'Meklē indeksa vārdos…';
+  @override
+  String get searchInsideWords =>
+      'Veselu vārdu nav — rāda sakritības vārdu iekšpusē';
+  @override
+  String get searchNoWholeWords => 'Veselu vārdu nav';
+  @override
+  String get searchInsideWordsScan =>
+      'Meklēt vārdu iekšpusē (nolasa visas piezīmes)';
+  @override
   String searchGoal(String scope) => 'Mērķis: $scope';
 
   // Replace (T-M3-10).

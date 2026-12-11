@@ -1145,6 +1145,15 @@ final class BosnianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Podudaranja dalje';
   @override
+  String get searchLookingInIndex => 'Pretraga riječi u indeksu…';
+  @override
+  String get searchInsideWords =>
+      'Nema cijelih riječi — prikazana su podudaranja unutar riječi';
+  @override
+  String get searchNoWholeWords => 'Nema cijelih riječi';
+  @override
+  String get searchInsideWordsScan => 'Traži unutar riječi (čita sve bilješke)';
+  @override
   String searchGoal(String scope) => 'Cilj: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

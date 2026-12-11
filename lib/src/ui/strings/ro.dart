@@ -1162,6 +1162,17 @@ final class RomanianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Potriviri mai departe';
   @override
+  String get searchLookingInIndex => 'Se caută în cuvintele indexului…';
+  @override
+  String get searchInsideWords =>
+      'Nu s-au găsit cuvinte întregi — se afișează '
+      'potriviri din interiorul cuvintelor';
+  @override
+  String get searchNoWholeWords => 'Nu s-au găsit cuvinte întregi';
+  @override
+  String get searchInsideWordsScan =>
+      'Caută în interiorul cuvintelor (citește toate notițele)';
+  @override
   String searchGoal(String scope) => 'Obiectiv $scope';
 
   // Replace (T-M3-10).

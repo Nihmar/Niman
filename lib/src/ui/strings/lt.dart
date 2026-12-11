@@ -1146,6 +1146,16 @@ final class LithuanianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Atitikmenys toliau';
   @override
+  String get searchLookingInIndex => 'Ieškoma indekso žodžiuose…';
+  @override
+  String get searchInsideWords =>
+      'Sveikų žodžių nerasta — rodomi atitikmenys žodžių viduje';
+  @override
+  String get searchNoWholeWords => 'Sveikų žodžių nerasta';
+  @override
+  String get searchInsideWordsScan =>
+      'Ieškoti žodžių viduje (perskaito visas pastabas)';
+  @override
   String searchGoal(String scope) => 'Tikslas: $scope';
 
   // Replace (T-M3-10).

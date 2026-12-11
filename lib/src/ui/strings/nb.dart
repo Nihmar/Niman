@@ -1142,6 +1142,15 @@ final class NorwegianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Treff lenger ned';
   @override
+  String get searchLookingInIndex => 'Søker i indeksens ord…';
+  @override
+  String get searchInsideWords =>
+      'Fant ingen hele ord — viser treff inne i ord';
+  @override
+  String get searchNoWholeWords => 'Fant ingen hele ord';
+  @override
+  String get searchInsideWordsScan => 'Søk inne i ord (leser alle notater)';
+  @override
   String searchGoal(String scope) => 'Mål: $scope';
 
   // Replace (T-M3-10).

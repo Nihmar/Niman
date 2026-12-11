@@ -1172,6 +1172,17 @@ final class GreekStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Αντιστοιχίες παρακάτω';
   @override
+  String get searchLookingInIndex => 'Αναζήτηση στις λέξεις του ευρετηρίου…';
+  @override
+  String get searchInsideWords =>
+      'Δεν βρέθηκαν ολόκληρες λέξεις — εμφανίζονται '
+      'αντιστοιχίες μέσα σε λέξεις';
+  @override
+  String get searchNoWholeWords => 'Δεν βρέθηκαν ολόκληρες λέξεις';
+  @override
+  String get searchInsideWordsScan =>
+      'Αναζήτηση μέσα σε λέξεις (διαβάζει όλες τις σημειώσεις)';
+  @override
   String searchGoal(String scope) => 'Στόχος: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

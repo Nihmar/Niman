@@ -1151,6 +1151,15 @@ final class SwedishStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Träffar längre fram';
   @override
+  String get searchLookingInIndex => 'Söker bland indexets ord…';
+  @override
+  String get searchInsideWords =>
+      'Inga hela ord hittades — visar träffar inuti ord';
+  @override
+  String get searchNoWholeWords => 'Inga hela ord hittades';
+  @override
+  String get searchInsideWordsScan => 'Sök inuti ord (läser alla anteckningar)';
+  @override
   String searchGoal(String scope) => 'Mål: $scope';
 
   // Replace (T-M3-10).

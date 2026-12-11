@@ -1153,6 +1153,17 @@ final class SpanishStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Coincidencias más adelante';
   @override
+  String get searchLookingInIndex => 'Buscando en las palabras del índice…';
+  @override
+  String get searchInsideWords =>
+      'No se encontraron palabras completas: se muestran '
+      'coincidencias dentro de palabras';
+  @override
+  String get searchNoWholeWords => 'No se encontraron palabras completas';
+  @override
+  String get searchInsideWordsScan =>
+      'Buscar dentro de palabras (lee todas las notas)';
+  @override
   String searchGoal(String scope) => 'Objetivo $scope';
 
   // Replace (T-M3-10).

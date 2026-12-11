@@ -1143,6 +1143,15 @@ final class SerbianStrings extends Strings {
   @override
   String get searchMatchesFurther => 'Подударања даље';
   @override
+  String get searchLookingInIndex => 'Претрага речи у индексу…';
+  @override
+  String get searchInsideWords =>
+      'Нема целих речи — приказана су поклапања унутар речи';
+  @override
+  String get searchNoWholeWords => 'Нема целих речи';
+  @override
+  String get searchInsideWordsScan => 'Тражи унутар речи (чита све белешке)';
+  @override
   String searchGoal(String scope) => 'Циљ: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.
