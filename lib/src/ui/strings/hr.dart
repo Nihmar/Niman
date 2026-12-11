@@ -2187,6 +2187,8 @@ final class CroatianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Izvezi mapu…';
   @override
+  String get exportSelectionName => 'Odabir';
+  @override
   String get exportLibraryTitle => 'Izvezi knjižnicu…';
   @override
   String get exportNoteTitle => 'Izvezi bilješku…';

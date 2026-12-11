@@ -2184,6 +2184,8 @@ final class CzechStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportovat složku…';
   @override
+  String get exportSelectionName => 'Výběr';
+  @override
   String get exportLibraryTitle => 'Exportovat knihovnu…';
   @override
   String get exportNoteTitle => 'Exportovat poznámku…';

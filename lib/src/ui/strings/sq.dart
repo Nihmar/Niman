@@ -2212,6 +2212,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksporto dosjen…';
   @override
+  String get exportSelectionName => 'Përzgjedhja';
+  @override
   String get exportLibraryTitle => 'Eksporto bibliotekën…';
   @override
   String get exportNoteTitle => 'Eksporto shënimin…';

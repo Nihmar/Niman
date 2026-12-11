@@ -2194,6 +2194,8 @@ final class SerbianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Извези фасциклу…';
   @override
+  String get exportSelectionName => 'Избор';
+  @override
   String get exportLibraryTitle => 'Извези библиотеку…';
   @override
   String get exportNoteTitle => 'Извези белешку…';

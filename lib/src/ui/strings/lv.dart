@@ -2185,6 +2185,8 @@ final class LatvianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksportēt mapi…';
   @override
+  String get exportSelectionName => 'Atlase';
+  @override
   String get exportLibraryTitle => 'Eksportēt bibliotēku…';
   @override
   String get exportNoteTitle => 'Eksportēt piezīmi…';

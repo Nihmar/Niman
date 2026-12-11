@@ -2177,6 +2177,8 @@ final class TurkishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Klasörü dışa aktar…';
   @override
+  String get exportSelectionName => 'Seçim';
+  @override
   String get exportLibraryTitle => 'Kitaplığı dışa aktar…';
   @override
   String get exportNoteTitle => 'Notu dışa aktar…';

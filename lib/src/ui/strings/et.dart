@@ -2171,6 +2171,8 @@ final class EstonianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Ekspordi kaust…';
   @override
+  String get exportSelectionName => 'Valik';
+  @override
   String get exportLibraryTitle => 'Ekspordi teek…';
   @override
   String get exportNoteTitle => 'Ekspordi märge…';

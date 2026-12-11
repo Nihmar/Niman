@@ -2267,6 +2267,8 @@ final class GreekStrings extends Strings {
   @override
   String get exportFolderTitle => 'Εξαγωγή φακέλου…';
   @override
+  String get exportSelectionName => 'Επιλογή';
+  @override
   String get exportLibraryTitle => 'Εξαγωγή βιβλιοθήκης…';
   @override
   String get exportNoteTitle => 'Εξαγωγή σημείωσης…';

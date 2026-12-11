@@ -2061,6 +2061,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get exportFolderTitle => 'フォルダーをエクスポート…';
   @override
+  String get exportSelectionName => '選択';
+  @override
   String get exportLibraryTitle => 'ライブラリをエクスポート…';
   @override
   String get exportNoteTitle => 'ノートをエクスポート…';

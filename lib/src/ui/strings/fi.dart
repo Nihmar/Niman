@@ -2212,6 +2212,8 @@ final class FinnishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Vie kansio…';
   @override
+  String get exportSelectionName => 'Valinta';
+  @override
   String get exportLibraryTitle => 'Vie kirjasto…';
   @override
   String get exportNoteTitle => 'Vie muistiinpano…';

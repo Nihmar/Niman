@@ -2196,6 +2196,8 @@ final class BosnianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Izvezi fasciklu…';
   @override
+  String get exportSelectionName => 'Odabrano';
+  @override
   String get exportLibraryTitle => 'Izvezi biblioteku…';
   @override
   String get exportNoteTitle => 'Izvezi bilješku…';

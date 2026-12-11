@@ -2228,6 +2228,8 @@ final class SpanishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportar carpeta…';
   @override
+  String get exportSelectionName => 'Selección';
+  @override
   String get exportLibraryTitle => 'Exportar biblioteca…';
   @override
   String get exportNoteTitle => 'Exportar nota…';

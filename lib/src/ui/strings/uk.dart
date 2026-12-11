@@ -2194,6 +2194,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Експортувати теку…';
   @override
+  String get exportSelectionName => 'Вибране';
+  @override
   String get exportLibraryTitle => 'Експортувати бібліотеку…';
   @override
   String get exportNoteTitle => 'Експортувати нотатку…';

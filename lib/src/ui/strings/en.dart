@@ -2172,6 +2172,8 @@ final class EnglishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Export folder…';
   @override
+  String get exportSelectionName => 'Selection';
+  @override
   String get exportLibraryTitle => 'Export library…';
   @override
   String get exportNoteTitle => 'Export note…';

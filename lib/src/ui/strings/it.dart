@@ -2221,6 +2221,8 @@ final class ItalianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Esporta cartella…';
   @override
+  String get exportSelectionName => 'Selezione';
+  @override
   String get exportLibraryTitle => 'Esporta libreria…';
   @override
   String get exportNoteTitle => 'Esporta nota…';

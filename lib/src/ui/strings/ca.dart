@@ -2232,6 +2232,8 @@ final class CatalanStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exporta la carpeta…';
   @override
+  String get exportSelectionName => 'Selecció';
+  @override
   String get exportLibraryTitle => 'Exporta la biblioteca…';
   @override
   String get exportNoteTitle => 'Exporta la nota…';

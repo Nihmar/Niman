@@ -1297,6 +1297,7 @@ abstract base class Strings {
   String get exportFormatMarkdown;
   String get exportFormatHtml;
   String get exportFolderTitle;
+  String get exportSelectionName;
   String get exportLibraryTitle;
   String get exportNoteTitle;
   String get exportNoteOpenOne;

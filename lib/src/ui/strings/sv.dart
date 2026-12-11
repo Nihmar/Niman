@@ -2204,6 +2204,8 @@ final class SwedishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportera mapp…';
   @override
+  String get exportSelectionName => 'Markering';
+  @override
   String get exportLibraryTitle => 'Exportera bibliotek…';
   @override
   String get exportNoteTitle => 'Exportera anteckning…';

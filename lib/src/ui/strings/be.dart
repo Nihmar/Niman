@@ -2193,6 +2193,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Экспарт папкі…';
   @override
+  String get exportSelectionName => 'Выбранае';
+  @override
   String get exportLibraryTitle => 'Экспарт бібліятэкі…';
   @override
   String get exportNoteTitle => 'Экспарт заўвагі…';

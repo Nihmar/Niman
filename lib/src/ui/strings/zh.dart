@@ -2015,6 +2015,8 @@ final class ChineseStrings extends Strings {
   @override
   String get exportFolderTitle => '导出文件夹…';
   @override
+  String get exportSelectionName => '所选内容';
+  @override
   String get exportLibraryTitle => '导出库…';
   @override
   String get exportNoteTitle => '导出笔记…';

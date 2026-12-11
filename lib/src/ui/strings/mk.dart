@@ -2211,6 +2211,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Извези папка…';
   @override
+  String get exportSelectionName => 'Избор';
+  @override
   String get exportLibraryTitle => 'Извези библиотека…';
   @override
   String get exportNoteTitle => 'Извези белешка…';

@@ -2233,6 +2233,8 @@ final class GermanStrings extends Strings {
   @override
   String get exportFolderTitle => 'Ordner exportieren…';
   @override
+  String get exportSelectionName => 'Auswahl';
+  @override
   String get exportLibraryTitle => 'Bibliothek exportieren…';
   @override
   String get exportNoteTitle => 'Notiz exportieren…';

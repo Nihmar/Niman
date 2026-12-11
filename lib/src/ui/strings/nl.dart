@@ -2220,6 +2220,8 @@ final class DutchStrings extends Strings {
   @override
   String get exportFolderTitle => 'Map exporteren…';
   @override
+  String get exportSelectionName => 'Selectie';
+  @override
   String get exportLibraryTitle => 'Bibliotheek exporteren…';
   @override
   String get exportNoteTitle => 'Notitie exporteren…';

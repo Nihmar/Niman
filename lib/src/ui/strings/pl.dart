@@ -2218,6 +2218,8 @@ final class PolishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksportuj folder…';
   @override
+  String get exportSelectionName => 'Zaznaczenie';
+  @override
   String get exportLibraryTitle => 'Eksportuj bibliotekę…';
   @override
   String get exportNoteTitle => 'Eksportuj notatkę…';

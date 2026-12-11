@@ -2192,6 +2192,8 @@ final class SlovakStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportovať priečinok…';
   @override
+  String get exportSelectionName => 'Výber';
+  @override
   String get exportLibraryTitle => 'Exportovať knižnicu…';
   @override
   String get exportNoteTitle => 'Exportovať poznámku…';

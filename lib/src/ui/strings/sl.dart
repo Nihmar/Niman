@@ -2189,6 +2189,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Izvozi mapo…';
   @override
+  String get exportSelectionName => 'Izbor';
+  @override
   String get exportLibraryTitle => 'Izvozi knjižnico…';
   @override
   String get exportNoteTitle => 'Izvozi opombo…';

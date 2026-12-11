@@ -2162,6 +2162,8 @@ final class HindiStrings extends Strings {
   @override
   String get exportFolderTitle => 'फ़ोल्डर निर्यात करें…';
   @override
+  String get exportSelectionName => 'चयन';
+  @override
   String get exportLibraryTitle => 'लाइब्रेरी निर्यात करें…';
   @override
   String get exportNoteTitle => 'नोट निर्यात करें…';

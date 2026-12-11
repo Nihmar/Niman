@@ -2210,6 +2210,8 @@ final class GalicianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportar o cartafol…';
   @override
+  String get exportSelectionName => 'Selección';
+  @override
   String get exportLibraryTitle => 'Exportar a biblioteca…';
   @override
   String get exportNoteTitle => 'Exportar a nota…';

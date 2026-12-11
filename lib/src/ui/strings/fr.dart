@@ -2253,6 +2253,8 @@ final class FrenchStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exporter le dossier…';
   @override
+  String get exportSelectionName => 'Sélection';
+  @override
   String get exportLibraryTitle => 'Exporter la bibliothèque…';
   @override
   String get exportNoteTitle => 'Exporter la note…';

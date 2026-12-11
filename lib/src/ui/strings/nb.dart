@@ -2181,6 +2181,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksporter mappe…';
   @override
+  String get exportSelectionName => 'Utvalg';
+  @override
   String get exportLibraryTitle => 'Eksporter bibliotek…';
   @override
   String get exportNoteTitle => 'Eksporter notat…';

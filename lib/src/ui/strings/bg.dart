@@ -2214,6 +2214,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Изнасяне на папка…';
   @override
+  String get exportSelectionName => 'Избрани';
+  @override
   String get exportLibraryTitle => 'Изнасяне на библиотеката…';
   @override
   String get exportNoteTitle => 'Изнасяне на бележката…';

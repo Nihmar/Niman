@@ -2191,6 +2191,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksportuoti aplanką…';
   @override
+  String get exportSelectionName => 'Pasirinkimas';
+  @override
   String get exportLibraryTitle => 'Eksportuoti biblioteką…';
   @override
   String get exportNoteTitle => 'Eksportuoti pastabą…';

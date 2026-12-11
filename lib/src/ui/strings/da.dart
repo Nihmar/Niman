@@ -2183,6 +2183,8 @@ final class DanishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksportér mappe…';
   @override
+  String get exportSelectionName => 'Markering';
+  @override
   String get exportLibraryTitle => 'Eksportér bibliotek…';
   @override
   String get exportNoteTitle => 'Eksportér note…';

@@ -2208,6 +2208,8 @@ final class BasqueStrings extends Strings {
   @override
   String get exportFolderTitle => 'Esportatu karpeta…';
   @override
+  String get exportSelectionName => 'Hautapena';
+  @override
   String get exportLibraryTitle => 'Esportatu liburutegia…';
   @override
   String get exportNoteTitle => 'Esportatu oharra…';

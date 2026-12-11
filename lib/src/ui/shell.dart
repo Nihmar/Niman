@@ -71,6 +71,7 @@ import 'package:niman/src/ui/shell_journal_ui.dart';
 import 'package:niman/src/ui/shell_layout.dart';
 import 'package:niman/src/ui/shell_lifecycle.dart';
 import 'package:niman/src/ui/shell_marked_actions.dart';
+import 'package:niman/src/ui/shell_marked_batch.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_note_actions.dart';
@@ -636,6 +637,11 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// What several marked tree rows do together (#712).
   late final ShellMarkedActions _markedActions = ShellMarkedActions(
     _rowActions,
+    ShellMarkedBatch(
+      rows: _rowActions,
+      exportSelection: (context, paths, anchor) =>
+          _exportFlow.runSelectionExport(context, paths, anchor: anchor),
+    ),
   );
 
   /// The tree's and the grid's menus: a row's, the empty space's, and the

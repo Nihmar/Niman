@@ -2206,6 +2206,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportar pasta…';
   @override
+  String get exportSelectionName => 'Seleção';
+  @override
   String get exportLibraryTitle => 'Exportar biblioteca…';
   @override
   String get exportNoteTitle => 'Exportar nota…';

@@ -1469,6 +1469,7 @@ final class AppStrings {
   static String get exportFormatMarkdown => _s.exportFormatMarkdown;
   static String get exportFormatHtml => _s.exportFormatHtml;
   static String get exportFolderTitle => _s.exportFolderTitle;
+  static String get exportSelectionName => _s.exportSelectionName;
   static String get exportLibraryTitle => _s.exportLibraryTitle;
   static String get exportNoteTitle => _s.exportNoteTitle;
   static String get exportNoteOpenOne => _s.exportNoteOpenOne;

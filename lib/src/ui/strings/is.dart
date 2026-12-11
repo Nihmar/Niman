@@ -2191,6 +2191,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get exportFolderTitle => 'Flytja möppu út…';
   @override
+  String get exportSelectionName => 'Val';
+  @override
   String get exportLibraryTitle => 'Flytja safnið út…';
   @override
   String get exportNoteTitle => 'Flytja minnisblað út…';

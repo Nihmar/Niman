@@ -2216,6 +2216,8 @@ final class RomanianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportă folderul…';
   @override
+  String get exportSelectionName => 'Selecție';
+  @override
   String get exportLibraryTitle => 'Exportă biblioteca…';
   @override
   String get exportNoteTitle => 'Exportă nota…';

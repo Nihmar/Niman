@@ -298,12 +298,17 @@ starts with it. **Several rows at once:** `Shift`+click marks the rows from
 the cursor's to the one clicked, `Shift`+`↑`/`↓` marks on from the
 keyboard, `Space` marks or unmarks the cursor's row, and `Esc` or a plain
 click lets them go — as does a row leaving the tree. A right click on a
-marked row opens their menu — *Selected: N*, **Move…** into one folder,
-**Delete** — and `Delete` with the cursor on a marked row deletes them all;
-on any other row it deletes that row alone, and the marks let go. Into the
-trash, one **Undo** brings them all back. (A file's own
-notes stay where they are in that case: the question about them is asked
-for one file at a time.) **Reveal in tree**, in the palette and the View
+marked row opens their menu — *Selected: N*, **Pin** (the marked
+Markdown notes; **Unpin** when they all are), **Export…** (the notes and
+folders marked, in one zip, through the same format, destination and
+settings as a folder's — a note beside a folder, from anywhere in the
+tree, each under the folder that holds them all; there is no book of a
+selection), **Move…** into one folder, **Duplicate** (the marked files,
+each beside itself; a folder is not copied), **Delete** — and `Delete`
+with the cursor on a marked row deletes them all; on any other row it
+deletes that row alone, and the marks let go. Into the trash, one **Undo**
+brings them all back. (A file's own notes stay where they are in that case:
+the question about them is asked for one file at a time.) **Reveal in tree**, in the palette and the View
 menu, shows the note on screen as the tree's row and gives the tree the
 keyboard; its key is `Ctrl`+`Shift`+`R` (`⇧⌘R` on a Mac) — `Ctrl`+`Shift`+`E`,
 the usual one, is the editor's inline code — and Settings → Keyboard

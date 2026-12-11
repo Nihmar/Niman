@@ -2208,6 +2208,8 @@ final class HungarianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Mappa exportálása…';
   @override
+  String get exportSelectionName => 'Kijelölés';
+  @override
   String get exportLibraryTitle => 'Könyvtár exportálása…';
   @override
   String get exportNoteTitle => 'Jegyzet exportálása…';

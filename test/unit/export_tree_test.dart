@@ -120,6 +120,66 @@ void main() {
     expect(files['a.md'], contains('[[b]]'));
   });
 
+  // #1455: the marked rows, notes and folders from several places, in one
+  // zip, named by where they are under the folder that holds them all.
+  test('a selection of notes and folders is one zip (#1455)', () async {
+    await TreeExport.run(
+      dir: lib.path,
+      zipPath: zip,
+      format: ExportTreeFormat.markdown,
+      language: 'en',
+      paths: ['Notes/sub', 'Notes/a.md', 'Top.md'],
+    );
+    final files = await contents();
+    expect(files.keys.toSet(), {
+      'Notes/a.md',
+      'Notes/sub/c.md',
+      'Top.md',
+    }, reason: 'b.md and the picture were not marked');
+  });
+
+  test('a selection is named under the folder that holds it all', () async {
+    await TreeExport.run(
+      dir: lib.path,
+      zipPath: zip,
+      format: ExportTreeFormat.markdown,
+      language: 'en',
+      paths: ['Notes/b.md', 'Notes/sub'],
+    );
+    final files = await contents();
+    expect(files.keys.toSet(), {'b.md', 'sub/c.md'});
+  });
+
+  test(
+    'a selection in HTML links its notes, and leaves the rest as text',
+    () async {
+      await TreeExport.run(
+        dir: lib.path,
+        zipPath: zip,
+        format: ExportTreeFormat.html,
+        language: 'en',
+        paths: ['Notes/a.md', 'Notes/b.md'],
+      );
+      final files = await contents();
+      expect(files.keys.toSet(), {'a.html', 'b.html'});
+      // [[b]] is in the export, [[sub/c]] is not.
+      expect(files['a.html'], contains('href="b.html"'));
+      expect(files['a.html'], isNot(contains('c.html')));
+    },
+  );
+
+  test('what is gone, or hidden, is left out of a selection', () async {
+    await TreeExport.run(
+      dir: lib.path,
+      zipPath: zip,
+      format: ExportTreeFormat.markdown,
+      language: 'en',
+      paths: ['Notes/b.md', 'Gone.md', '.niman'],
+    );
+    final files = await contents();
+    expect(files.keys.toSet(), {'b.md'});
+  });
+
   test('the HTML zip makes a page a note, and copies the rest', () async {
     await TreeExport.run(
       dir: notes,
