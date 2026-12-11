@@ -61,7 +61,7 @@ final class OcrQueue extends ChangeNotifier {
     OcrRecognizerStarter? startRecognizer,
     DateTime Function()? now,
   }) : _openPages = openPages ?? openOcrPages,
-       _startRecognizer = startRecognizer ?? _startWorker,
+       _startRecognizer = startRecognizer ?? startOcrWorker,
        _now = now ?? DateTime.now;
 
   /// The engine, languages and settings the jobs use.
@@ -339,7 +339,9 @@ Future<OcrPages> openOcrPages(String path) async {
   return (count: 1, render: (_) => decodeOcrImage(path), close: () async {});
 }
 
-Future<OcrRecognizer> _startWorker({
+/// Starts the worker isolate that reads pages, the queue's own and the one
+/// an area is read with (#1479).
+Future<OcrRecognizer> startOcrWorker({
   required String engine,
   required String datapath,
   required String languages,

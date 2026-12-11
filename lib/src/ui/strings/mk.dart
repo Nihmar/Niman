@@ -4003,6 +4003,17 @@ final class MacedonianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Копирај';
+  @override
+  String get ocrAreaTitle => 'Препознаен текст';
+  @override
+  String get ocrAreaAction => 'Текст од област';
+  @override
+  String get ocrAreaNotReady =>
+      'Препознавањето текст сè уште не е подготвено. Препознајте датотека '
+      'еднаш или отворете Поставки, Препознавање текст, за да ги '
+      'преземете моторот и јазик.';
+  @override
+  String get ocrAreaNothing => 'Не е пронајден текст.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

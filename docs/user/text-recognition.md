@@ -44,6 +44,26 @@ effect at the end of the page being read, and writes nothing; while the
 engine or a language is still downloading it takes effect at once, and
 stops those downloads (not one you started in Settings).
 
+## The text of an area, or of a comic page
+
+Not every text is worth a note (#1479). **Text of an area** (the frame button
+on a picture's or a PDF's row) shows the picture, or the page being read, with
+a frame over it: drag the corners to put it round the words, **Recognize text**
+reads what is inside. The text opens in a dialog to read, **Copy** (the words
+selected, else all of it) or **Look up**; nothing is written.
+
+A **comic** has no file of its own for a page, so it is read where it is: the
+**Recognize text** entry of the comic's row — its **⋯** sheet on a phone —
+reads the page being read (it asks which of two on screen), and **Recognize
+text** in the menu of an area you drew on a page (see
+[annotating a comic](organization.md#annotating-a-pdf-a-book-or-a-comic))
+reads just that area. In a library the dialog also offers **Annotate**: the
+annotation of the page or the area quotes the text, with the picture.
+
+This uses the engine and the language that **Recognize text** and Settings
+download: with none on the device the dialog says so, and nothing is
+downloaded for it. The same engine and languages read it, on every platform.
+
 ## The scan and its text
 
 A file with a recognized text shows it with the scan:

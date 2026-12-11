@@ -4000,6 +4000,17 @@ final class PortugueseStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Copiar';
+  @override
+  String get ocrAreaTitle => 'Texto reconhecido';
+  @override
+  String get ocrAreaAction => 'Texto de uma área';
+  @override
+  String get ocrAreaNotReady =>
+      'O reconhecimento de texto ainda não está preparado. Reconheça um '
+      'ficheiro uma vez, ou abra Definições, Reconhecimento de texto, '
+      'para transferir o motor e um idioma.';
+  @override
+  String get ocrAreaNothing => 'Nenhum texto encontrado.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

@@ -3967,6 +3967,17 @@ final class LatvianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopēt';
+  @override
+  String get ocrAreaTitle => 'Atpazītais teksts';
+  @override
+  String get ocrAreaAction => 'Apgabala teksts';
+  @override
+  String get ocrAreaNotReady =>
+      'Teksta atpazīšana vēl nav sagatavota. Vienreiz atpazīstiet failu '
+      'vai atveriet Iestatījumi, Teksta atpazīšana, lai lejupielādētu '
+      'dzinēju un valodu.';
+  @override
+  String get ocrAreaNothing => 'Teksts nav atrasts.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

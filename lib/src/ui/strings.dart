@@ -2120,6 +2120,10 @@ final class AppStrings {
   static String get ocrShowText => _s.ocrShowText;
   static String get ocrHideText => _s.ocrHideText;
   static String get ocrCopyText => _s.ocrCopyText;
+  static String get ocrAreaTitle => _s.ocrAreaTitle;
+  static String get ocrAreaAction => _s.ocrAreaAction;
+  static String get ocrAreaNotReady => _s.ocrAreaNotReady;
+  static String get ocrAreaNothing => _s.ocrAreaNothing;
 
   // Recognized lines on the scan (#596).
 

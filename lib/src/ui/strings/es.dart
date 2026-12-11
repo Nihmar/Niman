@@ -4031,6 +4031,17 @@ final class SpanishStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Copiar';
+  @override
+  String get ocrAreaTitle => 'Texto reconocido';
+  @override
+  String get ocrAreaAction => 'Texto de un área';
+  @override
+  String get ocrAreaNotReady =>
+      'El reconocimiento de texto aún no está preparado. Reconoce un '
+      'archivo una vez, o abre Ajustes, Reconocimiento de texto, para '
+      'descargar el motor y un idioma.';
+  @override
+  String get ocrAreaNothing => 'No se encontró texto.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

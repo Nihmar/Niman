@@ -266,6 +266,23 @@ start and model load included; a picture **109 ms**.
   and a picture has no annotation place); the pages already read are not
   tinted on the scan while a job runs.
 
+## Reading an area, a comic page (#1479)
+
+`OcrAreaReader` (`ocr_area.dart`) reads one image and writes nothing: the
+pixels (a picture's, a PDF page's, a comic page's bytes through
+`decodeOcrBytes`) are cut to the area, as fractions of the page, on an isolate
+(`cropOcrPixels`), a worker is started the queue's way (`startOcrWorker`) and
+closed after, and the lines come back as text (`ocrLinesText`: a paragraph's
+lines joined by a space, a word broken at the line's end joined whole, the
+paragraphs by a blank line). It does not download: an engine or a language
+missing is an `OcrNotReady`, which the dialog (`ui/ocr/ocr_area_dialog.dart`)
+turns into the sentence that says where to get them - a download needs the
+size and the languages chosen, which the Recognize text sheet asks. The
+picture and the PDF page are framed in `ui/ocr/ocr_area_flows.dart` with the
+crop frame of the picture editor (`picture_crop_overlay.dart`); a comic's area
+is the one already drawn for annotating, and the pair-asking menu is the
+annotating page's.
+
 ## Build impact
 
 Measured on the beta builds of this host, before (`cfc7d0a0`) and after

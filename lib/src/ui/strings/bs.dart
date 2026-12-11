@@ -4002,6 +4002,17 @@ final class BosnianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopiraj';
+  @override
+  String get ocrAreaTitle => 'Prepoznati tekst';
+  @override
+  String get ocrAreaAction => 'Tekst područja';
+  @override
+  String get ocrAreaNotReady =>
+      'Prepoznavanje teksta još nije postavljeno. Prepoznajte datoteku '
+      'jednom ili otvorite Postavke, Prepoznavanje teksta, da preuzmete '
+      'mehanizam i jezik.';
+  @override
+  String get ocrAreaNothing => 'Tekst nije pronađen.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

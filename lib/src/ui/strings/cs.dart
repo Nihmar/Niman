@@ -3976,6 +3976,17 @@ final class CzechStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopírovat';
+  @override
+  String get ocrAreaTitle => 'Rozpoznaný text';
+  @override
+  String get ocrAreaAction => 'Text oblasti';
+  @override
+  String get ocrAreaNotReady =>
+      'Rozpoznávání textu ještě není připraveno. Rozpoznejte jednou '
+      'soubor, nebo otevřete Nastavení, Rozpoznávání textu, a stáhněte '
+      'modul a jazyk.';
+  @override
+  String get ocrAreaNothing => 'Nebyl nalezen žádný text.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

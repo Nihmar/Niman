@@ -3923,6 +3923,16 @@ final class EstonianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopeeri';
+  @override
+  String get ocrAreaTitle => 'Tuvastatud tekst';
+  @override
+  String get ocrAreaAction => 'Ala tekst';
+  @override
+  String get ocrAreaNotReady =>
+      'Tekstituvastus pole veel seadistatud. Tuvasta üks fail või ava '
+      'Seaded, Tekstituvastus, et laadida alla mootor ja keel.';
+  @override
+  String get ocrAreaNothing => 'Teksti ei leitud.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

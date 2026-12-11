@@ -3990,6 +3990,17 @@ final class SwedishStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopiera';
+  @override
+  String get ocrAreaTitle => 'Igenkänd text';
+  @override
+  String get ocrAreaAction => 'Text från ett område';
+  @override
+  String get ocrAreaNotReady =>
+      'Textigenkänning är inte konfigurerad ännu. Känn igen en fil en '
+      'gång, eller öppna Inställningar, Textigenkänning, för att hämta '
+      'motorn och ett språk.';
+  @override
+  String get ocrAreaNothing => 'Ingen text hittades.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

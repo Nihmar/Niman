@@ -3926,6 +3926,16 @@ final class EnglishStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Copy';
+  @override
+  String get ocrAreaTitle => 'Recognized text';
+  @override
+  String get ocrAreaAction => 'Text of an area';
+  @override
+  String get ocrAreaNotReady =>
+      'Text recognition is not set up yet. Recognize a file once, or open '
+      'Settings, Text recognition, to download the engine and a language.';
+  @override
+  String get ocrAreaNothing => 'No text found.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

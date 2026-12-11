@@ -16,6 +16,7 @@ import 'package:niman/src/ui/file_marks.dart';
 import 'package:niman/src/ui/gather_groups.dart';
 import 'package:niman/src/ui/gather_highlights.dart';
 import 'package:niman/src/ui/highlight_menu.dart';
+import 'package:niman/src/ui/ocr/ocr_area_flows.dart';
 import 'package:niman/src/ui/ocr/ocr_file_controls.dart';
 import 'package:niman/src/ui/ocr/ocr_line_layer.dart';
 import 'package:niman/src/ui/pdf_contents.dart';
@@ -522,7 +523,20 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
             onPressed: _ready && _annotates ? _annotateHere : null,
           ),
           if (widget.ocr case final ocr?)
-            OcrFileControls(actions: ocr, path: widget.path, pages: _pages),
+            OcrFileControls(
+              actions: ocr,
+              path: widget.path,
+              pages: _pages,
+              onArea: _ready
+                  ? () => unawaited(
+                      recognizePdfArea(
+                        context,
+                        widget.path,
+                        _pages()?.page ?? 1,
+                      ),
+                    )
+                  : null,
+            ),
         ],
       ),
     ],

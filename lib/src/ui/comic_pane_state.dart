@@ -394,6 +394,11 @@ final class ComicPaneState extends State<ComicPane> {
               : (anchor) => unawaited(
                   _annotating.annotatePage(session, _here.value, anchor),
                 ),
+          onRecognize: session == null || !_annotating.recognizes
+              ? null
+              : (anchor) => unawaited(
+                  _annotating.recognizePage(session, _here.value, anchor),
+                ),
           here: session == null || widget.positions == null
               ? null
               : () => comicPlaceLink(widget.path, widget.positions, _page + 1),

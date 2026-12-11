@@ -4030,6 +4030,17 @@ final class PolishStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopiuj';
+  @override
+  String get ocrAreaTitle => 'Rozpoznany tekst';
+  @override
+  String get ocrAreaAction => 'Tekst obszaru';
+  @override
+  String get ocrAreaNotReady =>
+      'Rozpoznawanie tekstu nie jest jeszcze skonfigurowane. Rozpoznaj '
+      'raz plik albo otwórz Ustawienia, Rozpoznawanie tekstu, aby pobrać '
+      'silnik i język.';
+  @override
+  String get ocrAreaNothing => 'Nie znaleziono tekstu.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

@@ -3660,6 +3660,15 @@ final class JapaneseStrings extends Strings {
 
   @override
   String get ocrCopyText => 'コピー';
+  @override
+  String get ocrAreaTitle => '認識されたテキスト';
+  @override
+  String get ocrAreaAction => '範囲のテキスト';
+  @override
+  String get ocrAreaNotReady =>
+      'テキスト認識はまだ準備されていません。一度ファイルを認識するか、設定のテキスト認識を開いてエンジンと言語をダウンロードしてください。';
+  @override
+  String get ocrAreaNothing => 'テキストが見つかりませんでした。';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

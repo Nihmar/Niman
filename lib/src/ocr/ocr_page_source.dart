@@ -1,4 +1,5 @@
 import 'dart:isolate';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:pdfrx/pdfrx.dart';
@@ -77,8 +78,15 @@ final class OcrPdfPages {
 
 /// The picture at [path] (absolute), decoded by the engine's codecs off
 /// the UI thread, its longest side at most [ocrMaxSide].
-Future<OcrPixels> decodeOcrImage(String path) async {
-  final buffer = await ui.ImmutableBuffer.fromFilePath(path);
+Future<OcrPixels> decodeOcrImage(String path) async =>
+    await _decode(await ui.ImmutableBuffer.fromFilePath(path), path);
+
+/// A picture's [bytes] (a comic's page), decoded as [decodeOcrImage] does
+/// (#1479).
+Future<OcrPixels> decodeOcrBytes(Uint8List bytes) async =>
+    await _decode(await ui.ImmutableBuffer.fromUint8List(bytes), 'the picture');
+
+Future<OcrPixels> _decode(ui.ImmutableBuffer buffer, String name) async {
   final descriptor = await ui.ImageDescriptor.encoded(buffer);
   final longest = descriptor.width > descriptor.height
       ? descriptor.width
@@ -92,7 +100,7 @@ Future<OcrPixels> decodeOcrImage(String path) async {
   final image = frame.image;
   try {
     final bytes = await image.toByteData();
-    if (bytes == null) throw StateError('$path did not decode');
+    if (bytes == null) throw StateError('$name did not decode');
     return (
       data: TransferableTypedData.fromList([bytes]),
       width: image.width,
@@ -106,4 +114,34 @@ Future<OcrPixels> decodeOcrImage(String path) async {
     descriptor.dispose();
     buffer.dispose();
   }
+}
+
+/// The part of [page] that [area] names, fractions of its width and height,
+/// on an isolate: a page is tens of megabytes, and a crop copies rows of
+/// it (#1479).
+Future<OcrPixels> cropOcrPixels(OcrPixels page, ui.Rect area) =>
+    Isolate.run(() => cropPixelsHere(page, area));
+
+/// [cropOcrPixels], here.
+OcrPixels cropPixelsHere(OcrPixels page, ui.Rect area) {
+  final left = (area.left.clamp(0.0, 1.0) * page.width).floor();
+  final top = (area.top.clamp(0.0, 1.0) * page.height).floor();
+  final right = (area.right.clamp(0.0, 1.0) * page.width).ceil();
+  final bottom = (area.bottom.clamp(0.0, 1.0) * page.height).ceil();
+  final width = right - left;
+  final height = bottom - top;
+  if (width < 1 || height < 1) throw RangeError('nothing in the area');
+  final source = page.data.materialize().asUint8List();
+  final out = Uint8List(width * height * 4);
+  for (var row = 0; row < height; row++) {
+    final from = ((top + row) * page.width + left) * 4;
+    out.setRange(row * width * 4, (row + 1) * width * 4, source, from);
+  }
+  return (
+    data: TransferableTypedData.fromList([out]),
+    width: width,
+    height: height,
+    bgra: page.bgra,
+    ppi: page.ppi,
+  );
 }

@@ -3986,6 +3986,17 @@ final class SlovakStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopírovať';
+  @override
+  String get ocrAreaTitle => 'Rozpoznaný text';
+  @override
+  String get ocrAreaAction => 'Text oblasti';
+  @override
+  String get ocrAreaNotReady =>
+      'Rozpoznávanie textu ešte nie je pripravené. Raz rozpoznajte súbor '
+      'alebo otvorte Nastavenia, Rozpoznávanie textu, a stiahnite modul a '
+      'jazyk.';
+  @override
+  String get ocrAreaNothing => 'Nebol nájdený žiadny text.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

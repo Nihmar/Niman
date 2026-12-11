@@ -2154,6 +2154,18 @@ abstract base class Strings {
   /// Copies the recognized text.
   String get ocrCopyText;
 
+  /// The title of the text read from an area (#1479).
+  String get ocrAreaTitle;
+
+  /// Reads the text of a part of the picture, page or comic page.
+  String get ocrAreaAction;
+
+  /// Said when the engine or a language is not on the device.
+  String get ocrAreaNotReady;
+
+  /// Said when the area held no text.
+  String get ocrAreaNothing;
+
   // Recognized lines on the scan (#596).
 
   /// Lines a hand edit left without their place on the scan (#596).

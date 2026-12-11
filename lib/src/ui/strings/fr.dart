@@ -4096,6 +4096,17 @@ final class FrenchStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Copier';
+  @override
+  String get ocrAreaTitle => 'Texte reconnu';
+  @override
+  String get ocrAreaAction => "Texte d'une zone";
+  @override
+  String get ocrAreaNotReady =>
+      "La reconnaissance de texte n'est pas encore prête. Reconnaissez "
+      'un fichier une fois, ou ouvrez Réglages, Reconnaissance de '
+      'texte, pour télécharger le moteur et une langue.';
+  @override
+  String get ocrAreaNothing => 'Aucun texte trouvé.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

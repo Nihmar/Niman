@@ -4017,6 +4017,17 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopijuoti';
+  @override
+  String get ocrAreaTitle => 'Atpažintas tekstas';
+  @override
+  String get ocrAreaAction => 'Srities tekstas';
+  @override
+  String get ocrAreaNotReady =>
+      'Teksto atpažinimas dar nepasiruošęs. Vieną kartą atpažinkite failą '
+      'arba atidarykite Nustatymai, Teksto atpažinimas, ir atsisiųskite '
+      'variklį ir kalbą.';
+  @override
+  String get ocrAreaNothing => 'Teksto nerasta.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

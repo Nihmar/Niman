@@ -4062,6 +4062,17 @@ final class GermanStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopieren';
+  @override
+  String get ocrAreaTitle => 'Erkannter Text';
+  @override
+  String get ocrAreaAction => 'Text eines Bereichs';
+  @override
+  String get ocrAreaNotReady =>
+      'Die Texterkennung ist noch nicht eingerichtet. Erkenne einmal eine '
+      'Datei oder lade in Einstellungen, Texterkennung, die Engine und '
+      'eine Sprache herunter.';
+  @override
+  String get ocrAreaNothing => 'Kein Text gefunden.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>

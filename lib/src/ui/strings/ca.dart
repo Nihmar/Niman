@@ -4041,6 +4041,17 @@ final class CatalanStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Copia';
+  @override
+  String get ocrAreaTitle => 'Text reconegut';
+  @override
+  String get ocrAreaAction => "Text d'una àrea";
+  @override
+  String get ocrAreaNotReady =>
+      'El reconeixement de text encara no està preparat. Reconeix un '
+      'fitxer una vegada, o obre Configuració, Reconeixement de text, per '
+      'baixar el motor i una llengua.';
+  @override
+  String get ocrAreaNothing => "No s'ha trobat cap text.";
 
   @override
   String ocrLostPlaces(int page, int lines) =>

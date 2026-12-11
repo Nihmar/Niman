@@ -13,6 +13,9 @@ enum ComicAction {
   /// Annotates the page in view (#1420).
   annotate(Icons.edit_note, 0),
 
+  /// Reads the text of the page being read (#1479).
+  recognize(Icons.document_scanner_outlined, 0),
+
   /// Opens the sheet that sets how the comics look and read.
   look(Icons.tune, 0),
 
@@ -33,6 +36,7 @@ enum ComicAction {
   /// The verb's name.
   String get label => switch (this) {
     ComicAction.annotate => AppStrings.annotateAction,
+    ComicAction.recognize => AppStrings.ocrRecognizeAction,
     ComicAction.look => AppStrings.comicLookTitle,
     ComicAction.copyLink => AppStrings.copyPlaceLink,
     ComicAction.openOutside => AppStrings.openInDefaultApp,

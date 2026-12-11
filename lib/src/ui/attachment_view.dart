@@ -182,6 +182,7 @@ final class AttachmentView extends StatelessWidget {
         linkType: linkType,
         onAnnotate: onAnnotate,
         marks: marks,
+        ocr: ocr,
         fullScreen: fullScreen,
       );
     }

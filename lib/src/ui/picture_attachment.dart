@@ -11,6 +11,7 @@ import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
 import 'package:niman/src/ui/attachment_picture.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
+import 'package:niman/src/ui/ocr/ocr_area_flows.dart';
 import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/ocr/ocr_file_controls.dart';
 import 'package:niman/src/ui/picture_edit.dart';
@@ -113,7 +114,12 @@ final class _PictureAttachmentState extends State<PictureAttachment> {
                 onPressed: () => unawaited(_edit()),
               ),
             if (widget.ocr case final ocr?)
-              OcrFileControls(actions: ocr, path: widget.path),
+              OcrFileControls(
+                actions: ocr,
+                path: widget.path,
+                onArea: () =>
+                    unawaited(recognizePictureArea(context, widget.path)),
+              ),
           ],
         ),
       ],
