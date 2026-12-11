@@ -4398,6 +4398,8 @@ final class HindiStrings extends Strings {
 
   @override
   String get homeTileRecent => 'हाल में बदले गए';
+  @override
+  String get homeTileContinueReading => 'पढ़ना जारी रखें';
 
   @override
   String get homeTilePinned => 'पिन किए गए';
@@ -4429,6 +4431,9 @@ final class HindiStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'अभी कोई नोट नहीं।';
+  @override
+  String get homeReadingEmpty =>
+      'अभी तक कोई किताब, कॉमिक या PDF शुरू नहीं की गई।';
 
   @override
   String get homePinnedEmpty => 'कोई नोट पिन करें और वह यहाँ दिखेगा।';

@@ -2455,6 +2455,9 @@ abstract base class Strings {
   String get homeTileJournalToday;
   String get homeTileTasksDue;
   String get homeTileRecent;
+
+  /// The Home's Continue reading tile (#1473).
+  String get homeTileContinueReading;
   String get homeTilePinned;
   String get homeTileJournalCalendar;
   String get homeTileTopTags;
@@ -2470,6 +2473,9 @@ abstract base class Strings {
   /// What the events tile says on a day with nothing on it.
   String get homeEventsEmpty;
   String get homeNotesEmpty;
+
+  /// What Continue reading says with no file started (#1473).
+  String get homeReadingEmpty;
   String get homePinnedEmpty;
   String get homeTagsEmpty;
   String get homeSearchEmpty;

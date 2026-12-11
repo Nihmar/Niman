@@ -4479,6 +4479,8 @@ final class FinnishStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Viimeksi muokatut';
+  @override
+  String get homeTileContinueReading => 'Jatka lukemista';
 
   @override
   String get homeTilePinned => 'Kiinnitetyt';
@@ -4510,6 +4512,9 @@ final class FinnishStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Ei vielä muistiinpanoja.';
+  @override
+  String get homeReadingEmpty =>
+      'Yhtään kirjaa, sarjakuvaa tai PDF:ää ei ole vielä aloitettu.';
 
   @override
   String get homePinnedEmpty => 'Kiinnitä muistiinpano, niin se näkyy tässä.';

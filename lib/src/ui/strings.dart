@@ -2299,6 +2299,7 @@ final class AppStrings {
   static String get homeTileJournalToday => _s.homeTileJournalToday;
   static String get homeTileTasksDue => _s.homeTileTasksDue;
   static String get homeTileRecent => _s.homeTileRecent;
+  static String get homeTileContinueReading => _s.homeTileContinueReading;
   static String get homeTilePinned => _s.homeTilePinned;
   static String get homeTileJournalCalendar => _s.homeTileJournalCalendar;
   static String get homeTileTopTags => _s.homeTileTopTags;
@@ -2310,6 +2311,7 @@ final class AppStrings {
   static String get homeTileEventsToday => _s.homeTileEventsToday;
   static String get homeEventsEmpty => _s.homeEventsEmpty;
   static String get homeNotesEmpty => _s.homeNotesEmpty;
+  static String get homeReadingEmpty => _s.homeReadingEmpty;
   static String get homePinnedEmpty => _s.homePinnedEmpty;
   static String get homeTagsEmpty => _s.homeTagsEmpty;
   static String get homeSearchEmpty => _s.homeSearchEmpty;

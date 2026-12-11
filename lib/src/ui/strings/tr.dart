@@ -4409,6 +4409,8 @@ final class TurkishStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Son değiştirilenler';
+  @override
+  String get homeTileContinueReading => 'Okumaya devam et';
 
   @override
   String get homeTilePinned => 'Sabitlenenler';
@@ -4440,6 +4442,9 @@ final class TurkishStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Henüz not yok.';
+  @override
+  String get homeReadingEmpty =>
+      'Henüz başlanmış kitap, çizgi roman veya PDF yok.';
 
   @override
   String get homePinnedEmpty => 'Bir notu sabitleyin, burada görünsün.';

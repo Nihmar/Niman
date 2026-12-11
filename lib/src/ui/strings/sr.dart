@@ -4464,6 +4464,8 @@ final class SerbianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Недавно измењено';
+  @override
+  String get homeTileContinueReading => 'Настави читање';
 
   @override
   String get homeTilePinned => 'Закачено';
@@ -4495,6 +4497,9 @@ final class SerbianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Још нема белешки.';
+  @override
+  String get homeReadingEmpty =>
+      'Још није започета ниједна књига, стрип или PDF.';
 
   @override
   String get homePinnedEmpty => 'Закачи белешку и појавиће се овде.';

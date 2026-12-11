@@ -4484,6 +4484,8 @@ final class MacedonianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Неодамна изменети';
+  @override
+  String get homeTileContinueReading => 'Продолжи со читање';
 
   @override
   String get homeTilePinned => 'Закачени';
@@ -4515,6 +4517,8 @@ final class MacedonianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Сè уште нема белешки.';
+  @override
+  String get homeReadingEmpty => 'Сè уште не е започната книга, стрип или PDF.';
 
   @override
   String get homePinnedEmpty => 'Закачете белешка и ќе се појави тука.';

@@ -42,6 +42,10 @@ import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/position_store.dart';
 import 'package:path/path.dart' as p;
 
+/// A file read in the library: where it is, when it was left, and how far
+/// through it the reader was (0 to 1) when it said (#1473).
+typedef ReadingEntry = ({String path, DateTime at, double? progress});
+
 /// The reading positions of the library at [root].
 final class ReadingPositions implements PositionStore, ComicChoiceStore {
   /// The positions of the library whose absolute path is [root].
@@ -55,6 +59,9 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
 
   /// The key an entry's time is kept under, beside its location's fields.
   static const String atKey = 'at';
+
+  /// The key how far through the file the reader was is kept under (#1473).
+  static const String progressKey = 'progress';
 
   /// The key a file's look-up language is kept under, in its entry.
   static const String languageKey = 'language';
@@ -76,12 +83,18 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
       BookLocation.fromJson((await _state.read([path]))[path]);
 
   /// Records that the file at [path], library-relative, was left at
-  /// [location], now or [at].
+  /// [location], now or [at], [progress] of the way through it (#1473).
   @override
-  Future<void> write(String path, BookLocation location, {DateTime? at}) {
+  Future<void> write(
+    String path,
+    BookLocation location, {
+    DateTime? at,
+    double? progress,
+  }) {
     final entry = {
       ...location.toJson(),
       atKey: (at ?? DateTime.now()).toUtc().toIso8601String(),
+      ...progressJson(progress),
     };
     return _state.update((entries) {
       // The language and the comic's choice are not a place: they stay.
@@ -91,6 +104,37 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
       return true;
     });
   }
+
+  /// Every file read in the library, the latest first: its path, when it was
+  /// left and how far through it the reader was, when it said (#1473). An
+  /// entry that is no place (it holds only a language or a choice) is left
+  /// out.
+  Future<List<ReadingEntry>> entries() async {
+    final all = await _state.readAll();
+    final out = <ReadingEntry>[];
+    for (final MapEntry(:key, :value) in all.entries) {
+      if (BookLocation.fromJson(value) == null || value is! Map) continue;
+      final at = DateTime.tryParse('${value[atKey]}');
+      if (at == null) continue;
+      out.add((path: key, at: at, progress: progressOf(value)));
+    }
+    return out..sort((a, b) => b.at.compareTo(a.at));
+  }
+
+  /// How far through the file an entry says the reader was, 0 to 1; null
+  /// when it does not say.
+  static double? progressOf(Object? entry) {
+    final value = entry is Map ? entry[progressKey] : null;
+    return value is num && value.isFinite
+        ? value.toDouble().clamp(0.0, 1.0)
+        : null;
+  }
+
+  /// The entry fields for [progress]: none when the reader does not know.
+  static Map<String, Object?> progressJson(double? progress) => {
+    if (progress != null && progress.isFinite)
+      progressKey: (progress.clamp(0.0, 1.0) * 1000).round() / 1000,
+  };
 
   /// The language the file at [path], library-relative, is looked up in,
   /// as it was chosen; null when none was.

@@ -80,6 +80,7 @@ IconData homeTileIcon(HomeTileKind kind) => switch (kind) {
   HomeTileKind.randomNote => Icons.casino_outlined,
   HomeTileKind.search => Icons.saved_search,
   HomeTileKind.study => Icons.style_outlined,
+  HomeTileKind.continueReading => Icons.menu_book_outlined,
 };
 
 /// The name of a tile of [kind].
@@ -95,6 +96,7 @@ String homeTileName(HomeTileKind kind) => switch (kind) {
   HomeTileKind.randomNote => AppStrings.homeTileRandomNote,
   HomeTileKind.search => AppStrings.homeTileSearch,
   HomeTileKind.study => AppStrings.tabStudy,
+  HomeTileKind.continueReading => AppStrings.homeTileContinueReading,
 };
 
 /// [tile]'s title: a search tile's own name, else its kind's.

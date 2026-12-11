@@ -4481,6 +4481,8 @@ final class GalicianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Modificadas recentemente';
+  @override
+  String get homeTileContinueReading => 'Continuar lendo';
 
   @override
   String get homeTilePinned => 'Fixadas';
@@ -4512,6 +4514,9 @@ final class GalicianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Aínda non hai notas.';
+  @override
+  String get homeReadingEmpty =>
+      'Aínda non comezaches ningún libro, cómic ou PDF.';
 
   @override
   String get homePinnedEmpty => 'Fixa unha nota e aparecerá aquí.';

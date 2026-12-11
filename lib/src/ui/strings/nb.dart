@@ -4432,6 +4432,8 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nylig endret';
+  @override
+  String get homeTileContinueReading => 'Fortsett å lese';
 
   @override
   String get homeTilePinned => 'Festet';
@@ -4463,6 +4465,9 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Ingen notater ennå.';
+  @override
+  String get homeReadingEmpty =>
+      'Ingen bok, tegneserie eller PDF er påbegynt ennå.';
 
   @override
   String get homePinnedEmpty => 'Fest et notat, så vises det her.';

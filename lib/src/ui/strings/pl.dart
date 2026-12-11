@@ -4508,6 +4508,8 @@ final class PolishStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Ostatnio zmienione';
+  @override
+  String get homeTileContinueReading => 'Kontynuuj czytanie';
 
   @override
   String get homeTilePinned => 'Przypięte';
@@ -4539,6 +4541,9 @@ final class PolishStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Brak notatek.';
+  @override
+  String get homeReadingEmpty =>
+      'Nie rozpoczęto jeszcze żadnej książki, komiksu ani PDF-a.';
 
   @override
   String get homePinnedEmpty => 'Przypnij notatkę, a pojawi się tutaj.';

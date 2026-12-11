@@ -4479,6 +4479,8 @@ final class PortugueseStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Modificadas recentemente';
+  @override
+  String get homeTileContinueReading => 'Continuar a ler';
 
   @override
   String get homeTilePinned => 'Fixadas';
@@ -4510,6 +4512,9 @@ final class PortugueseStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Ainda não há notas.';
+  @override
+  String get homeReadingEmpty =>
+      'Ainda não começou nenhum livro, banda desenhada ou PDF.';
 
   @override
   String get homePinnedEmpty => 'Fixe uma nota e ela aparece aqui.';

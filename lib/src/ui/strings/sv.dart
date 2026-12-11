@@ -4462,6 +4462,8 @@ final class SwedishStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nyligen ändrade';
+  @override
+  String get homeTileContinueReading => 'Fortsätt läsa';
 
   @override
   String get homeTilePinned => 'Fästa';
@@ -4493,6 +4495,8 @@ final class SwedishStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Inga anteckningar än.';
+  @override
+  String get homeReadingEmpty => 'Ingen bok, serie eller PDF är påbörjad ännu.';
 
   @override
   String get homePinnedEmpty => 'Fäst en anteckning så visas den här.';

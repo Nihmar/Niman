@@ -4459,6 +4459,8 @@ final class SlovakStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nedávno upravené';
+  @override
+  String get homeTileContinueReading => 'Pokračovať v čítaní';
 
   @override
   String get homeTilePinned => 'Pripnuté';
@@ -4490,6 +4492,9 @@ final class SlovakStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Zatiaľ žiadne poznámky.';
+  @override
+  String get homeReadingEmpty =>
+      'Zatiaľ nebola začatá žiadna kniha, komiks ani PDF.';
 
   @override
   String get homePinnedEmpty => 'Pripnite poznámku a zobrazí sa tu.';

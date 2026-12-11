@@ -4470,6 +4470,8 @@ final class HungarianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nemrég módosított';
+  @override
+  String get homeTileContinueReading => 'Olvasás folytatása';
 
   @override
   String get homeTilePinned => 'Kitűzött';
@@ -4501,6 +4503,9 @@ final class HungarianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Még nincsenek jegyzetek.';
+  @override
+  String get homeReadingEmpty =>
+      'Még nem kezdtél el könyvet, képregényt vagy PDF-et.';
 
   @override
   String get homePinnedEmpty => 'Tűzz ki egy jegyzetet, és itt jelenik meg.';

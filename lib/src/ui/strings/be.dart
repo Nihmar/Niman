@@ -4492,6 +4492,8 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Нядаўна змененыя';
+  @override
+  String get homeTileContinueReading => 'Працягнуць чытанне';
 
   @override
   String get homeTilePinned => 'Замацаваныя';
@@ -4523,6 +4525,8 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Нататак пакуль няма.';
+  @override
+  String get homeReadingEmpty => 'Яшчэ няма пачатых кніг, коміксаў і PDF.';
 
   @override
   String get homePinnedEmpty => "Замацуйце нататку, і яна з'явіцца тут.";

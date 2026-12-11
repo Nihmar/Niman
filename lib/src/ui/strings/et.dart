@@ -4392,6 +4392,8 @@ final class EstonianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Hiljuti muudetud';
+  @override
+  String get homeTileContinueReading => 'Jätka lugemist';
 
   @override
   String get homeTilePinned => 'Kinnitatud';
@@ -4423,6 +4425,9 @@ final class EstonianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Märkmeid veel pole.';
+  @override
+  String get homeReadingEmpty =>
+      'Ühtegi raamatut, koomiksit ega PDF-i pole veel alustatud.';
 
   @override
   String get homePinnedEmpty => 'Kinnita märge ja see ilmub siia.';

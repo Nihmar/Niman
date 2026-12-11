@@ -4526,6 +4526,8 @@ final class CatalanStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Modificades fa poc';
+  @override
+  String get homeTileContinueReading => 'Continua llegint';
 
   @override
   String get homeTilePinned => 'Fixades';
@@ -4557,6 +4559,8 @@ final class CatalanStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Encara no hi ha notes.';
+  @override
+  String get homeReadingEmpty => 'Cap llibre, còmic o PDF començat encara.';
 
   @override
   String get homePinnedEmpty => 'Fixa una nota i apareixerà aquí.';

@@ -408,7 +408,9 @@ final class EpubPaneState extends State<EpubPane> {
     final here = anchor == null
         ? null
         : _document?.locationAt(anchor.line, anchor.fraction);
-    if (here != null) _reading.moved(here);
+    if (here != null) {
+      _reading.moved(here, progress: _here?.value.at.inBook);
+    }
   }
 
   Future<void> _showContents(Rect? anchor) async {

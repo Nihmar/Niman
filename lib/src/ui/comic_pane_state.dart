@@ -273,7 +273,17 @@ final class ComicPaneState extends State<ComicPane> {
     _fraction = place.fraction;
     _here.value = (first: place.first, last: place.last);
     _session?.focus(place.first, place.last);
-    _tracker.moved(PdfLocation(page: _page + 1, fraction: _fraction));
+    _tracker.moved(
+      PdfLocation(page: _page + 1, fraction: _fraction),
+      progress: _progress(_page),
+    );
+  }
+
+  /// How far through the comic [page] (from 0) is: the last page is the
+  /// whole of it.
+  double? _progress(int page) {
+    final count = _session?.pageCount ?? 0;
+    return count == 0 ? null : (page + 1) / count;
   }
 
   /// A tap on the track: the page it stands for.
@@ -281,7 +291,7 @@ final class ComicPaneState extends State<ComicPane> {
     final session = _session;
     if (session == null) return;
     _go(session, PdfLocation(page: target + 1));
-    _tracker.moved(PdfLocation(page: target + 1));
+    _tracker.moved(PdfLocation(page: target + 1), progress: _progress(target));
   }
 
   /// A tap on the page where nothing turns it: the controls and the screen

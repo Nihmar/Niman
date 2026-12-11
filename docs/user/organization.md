@@ -531,6 +531,13 @@ library.
   stays where you took it instead of jumping to where you left it, and the
   page is not pulled back from under your finger, the wheel or the keys.
   A tap or a click that does not scroll it moves nothing.
+- **How far you have read** (#1473) is kept with the place, and shown on the
+  file's row in the tree: a small ring filled to how far, a check once the
+  file is read through, nothing for a file never read. A PDF and a comic count
+  the page reached over their pages; a book counts its text, as its
+  progress line does. A file read before this was kept shows no ring until
+  it is read again. The Home's *Continue reading* tile lists the latest
+  ([home](home.md)). The folder grid does not show it.
 - **A PDF on screen can be renamed, moved or deleted** like any other
   file, on every platform — Windows included, which refuses to move a
   file a program still has open. The PDF lets go of its file first (the

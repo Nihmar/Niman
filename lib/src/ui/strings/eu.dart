@@ -4503,6 +4503,8 @@ final class BasqueStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Duela gutxi aldatuak';
+  @override
+  String get homeTileContinueReading => 'Jarraitu irakurtzen';
 
   @override
   String get homeTilePinned => 'Finkatuak';
@@ -4534,6 +4536,9 @@ final class BasqueStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Ez dago oharrik oraindik.';
+  @override
+  String get homeReadingEmpty =>
+      'Oraindik ez da hasi liburu, komiki edo PDFrik.';
 
   @override
   String get homePinnedEmpty => 'Finkatu ohar bat eta hemen agertuko da.';

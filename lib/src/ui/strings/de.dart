@@ -4543,6 +4543,8 @@ final class GermanStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Zuletzt geändert';
+  @override
+  String get homeTileContinueReading => 'Weiterlesen';
 
   @override
   String get homeTilePinned => 'Angeheftet';
@@ -4574,6 +4576,8 @@ final class GermanStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Noch keine Notizen.';
+  @override
+  String get homeReadingEmpty => 'Noch kein Buch, Comic oder PDF begonnen.';
 
   @override
   String get homePinnedEmpty => 'Hefte eine Notiz an, dann erscheint sie hier.';

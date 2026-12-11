@@ -7,6 +7,7 @@ import 'package:niman/src/ui/file_icon.dart';
 import 'package:niman/src/ui/marquee_text.dart';
 import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/ocr/ocr_tree_ring.dart';
+import 'package:niman/src/ui/reading_progress_scope.dart';
 import 'package:niman/src/ui/tree_drag.dart';
 import 'package:niman/src/ui/tree_rename_field.dart';
 import 'package:niman/src/ui/tree_row_metrics.dart';
@@ -199,6 +200,7 @@ final class TreeRowTile extends StatelessWidget {
             if (ocrQueue case final queue?
                 when !note.isDir && isRecognizableFile(note.name))
               OcrTreeRing(queue: queue, path: note.path),
+            if (!note.isDir) ReadingProgressMark(path: note.path),
             if (note.date case final DateTime date)
               Padding(
                 padding: const EdgeInsets.only(left: 8, right: 12),

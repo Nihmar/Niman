@@ -53,6 +53,11 @@ the tiles use the width.
 - **Study** — the flashcard decks with cards to study today, the most
   cards first, and the day's due and new cards over them; a row opens its
   deck, **Study** reviews the first. With nothing due it says so.
+- **Continue reading** (#1473) — the books, comics and PDFs read last, the
+  latest first, each with how far you got (`42%`); a row opens the file where
+  you left it. A file read through, or deleted since, is not listed. It is
+  not on a Home that never edited its own: add it with *Add a tile*. It
+  needs the readers on ([features](features.md)).
 
 The tiles read the library's index and the task list: they store
 nothing. While the Home is on screen, a change in the library shows in

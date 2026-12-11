@@ -4491,6 +4491,8 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Neseniai keisti';
+  @override
+  String get homeTileContinueReading => 'Tęsti skaitymą';
 
   @override
   String get homeTilePinned => 'Prisegti';
@@ -4522,6 +4524,9 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Užrašų dar nėra.';
+  @override
+  String get homeReadingEmpty =>
+      'Dar nepradėta nė viena knyga, komiksas ar PDF.';
 
   @override
   String get homePinnedEmpty => 'Prisekite užrašą ir jis bus rodomas čia.';

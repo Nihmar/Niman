@@ -4498,6 +4498,8 @@ final class DutchStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Recent gewijzigd';
+  @override
+  String get homeTileContinueReading => 'Verder lezen';
 
   @override
   String get homeTilePinned => 'Vastgezet';
@@ -4529,6 +4531,8 @@ final class DutchStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Nog geen notities.';
+  @override
+  String get homeReadingEmpty => 'Nog geen boek, strip of PDF begonnen.';
 
   @override
   String get homePinnedEmpty => 'Zet een notitie vast en die verschijnt hier.';

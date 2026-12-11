@@ -4589,6 +4589,8 @@ final class GreekStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Πρόσφατες αλλαγές';
+  @override
+  String get homeTileContinueReading => 'Συνέχεια ανάγνωσης';
 
   @override
   String get homeTilePinned => 'Καρφιτσωμένες';
@@ -4620,6 +4622,9 @@ final class GreekStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Δεν υπάρχουν σημειώσεις ακόμη.';
+  @override
+  String get homeReadingEmpty =>
+      'Δεν έχει ξεκινήσει ακόμη κανένα βιβλίο, κόμικ ή PDF.';
 
   @override
   String get homePinnedEmpty =>

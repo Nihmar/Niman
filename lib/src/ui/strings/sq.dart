@@ -4481,6 +4481,8 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Ndryshuar së fundmi';
+  @override
+  String get homeTileContinueReading => 'Vazhdo leximin';
 
   @override
   String get homeTilePinned => 'Të fiksuara';
@@ -4512,6 +4514,9 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Ende nuk ka shënime.';
+  @override
+  String get homeReadingEmpty =>
+      'Ende nuk është nisur asnjë libër, strip apo PDF.';
 
   @override
   String get homePinnedEmpty => 'Fikso një shënim dhe do të shfaqet këtu.';

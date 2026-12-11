@@ -4472,6 +4472,8 @@ final class SlovenianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nedavno spremenjeno';
+  @override
+  String get homeTileContinueReading => 'Nadaljuj z branjem';
 
   @override
   String get homeTilePinned => 'Pripeto';
@@ -4503,6 +4505,9 @@ final class SlovenianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Še ni zapiskov.';
+  @override
+  String get homeReadingEmpty =>
+      'Še ni začete nobene knjige, stripa ali PDF-ja.';
 
   @override
   String get homePinnedEmpty => 'Pripnite zapisek in prikazal se bo tukaj.';

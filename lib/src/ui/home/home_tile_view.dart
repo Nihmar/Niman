@@ -10,6 +10,7 @@ import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_icons.dart';
 import 'package:niman/src/ui/home/home_tile_frame.dart';
 import 'package:niman/src/ui/home/tiles/actions_tile.dart';
+import 'package:niman/src/ui/home/tiles/continue_reading_tile.dart';
 import 'package:niman/src/ui/home/tiles/events_today_tile.dart';
 import 'package:niman/src/ui/home/tiles/journal_calendar_tile.dart';
 import 'package:niman/src/ui/home/tiles/journal_today_tile.dart';
@@ -94,5 +95,9 @@ final class HomeTileView extends StatelessWidget {
       query: tile.query,
     ),
     HomeTileKind.study => StudyTile(host: host),
+    HomeTileKind.continueReading => ContinueReadingTile(
+      host: host,
+      revision: revision,
+    ),
   };
 }

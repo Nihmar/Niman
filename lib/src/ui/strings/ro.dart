@@ -4521,6 +4521,8 @@ final class RomanianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Modificate recent';
+  @override
+  String get homeTileContinueReading => 'Continuă lectura';
 
   @override
   String get homeTilePinned => 'Fixate';
@@ -4552,6 +4554,9 @@ final class RomanianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Încă nu există notițe.';
+  @override
+  String get homeReadingEmpty =>
+      'Nicio carte, benzi desenate sau PDF început încă.';
 
   @override
   String get homePinnedEmpty => 'Fixează o notiță și va apărea aici.';

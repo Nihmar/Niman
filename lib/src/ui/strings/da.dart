@@ -4424,6 +4424,8 @@ final class DanishStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Senest ændret';
+  @override
+  String get homeTileContinueReading => 'Fortsæt med at læse';
 
   @override
   String get homeTilePinned => 'Fastgjort';
@@ -4455,6 +4457,9 @@ final class DanishStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Ingen noter endnu.';
+  @override
+  String get homeReadingEmpty =>
+      'Ingen bog, tegneserie eller PDF er begyndt endnu.';
 
   @override
   String get homePinnedEmpty => 'Fastgør en note, så vises den her.';

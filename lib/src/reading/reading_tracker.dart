@@ -12,6 +12,7 @@ import 'dart:async';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/position_store.dart';
 import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/reading/reading_progress.dart';
 
 /// The reading position of the document at one path.
 final class ReadingTracker {
@@ -40,6 +41,9 @@ final class ReadingTracker {
 
   /// Where the reader moved to, not yet written down.
   BookLocation? _unsaved;
+
+  /// How far through the document the reader was at [_unsaved], when known.
+  double? _unsavedProgress;
   Timer? _timer;
 
   /// Where the document was left, or null.
@@ -58,7 +62,7 @@ final class ReadingTracker {
   }
 
   /// The reader is at [here].
-  void moved(BookLocation here) {
+  void moved(BookLocation here, {double? progress}) {
     if (!_placed || _key == null) return;
     _timer?.cancel();
     if (here.isNear(_saved)) {
@@ -66,6 +70,7 @@ final class ReadingTracker {
       return;
     }
     _unsaved = here;
+    _unsavedProgress = progress;
     _timer = Timer(restDelay, flush);
   }
 
@@ -74,11 +79,17 @@ final class ReadingTracker {
   void flush() {
     _timer?.cancel();
     final here = _unsaved;
+    final progress = _unsavedProgress;
     final store = _store;
     final key = _key;
     _unsaved = null;
+    _unsavedProgress = null;
     if (here == null || store == null || key == null) return;
     _saved = here;
-    unawaited(store.write(key, here));
+    unawaited(
+      store
+          .write(key, here, progress: progress)
+          .then((_) => ReadingProgress.written.value++),
+    );
   }
 }

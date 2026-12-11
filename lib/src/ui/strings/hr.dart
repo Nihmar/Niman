@@ -4473,6 +4473,8 @@ final class CroatianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nedavno izmijenjeno';
+  @override
+  String get homeTileContinueReading => 'Nastavi čitati';
 
   @override
   String get homeTilePinned => 'Prikvačeno';
@@ -4504,6 +4506,9 @@ final class CroatianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Još nema bilješki.';
+  @override
+  String get homeReadingEmpty =>
+      'Još nije započeta nijedna knjiga, strip ili PDF.';
 
   @override
   String get homePinnedEmpty => 'Prikvači bilješku i pojavit će se ovdje.';

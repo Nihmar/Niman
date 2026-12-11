@@ -240,7 +240,10 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
       _controller.layout.pageLayouts,
       _controller.visibleRect.top,
     );
-    if (here != null) _reading.moved(here);
+    if (here != null) {
+      // The page reached over the pages: the last page is the whole of it.
+      _reading.moved(here, progress: here.page / _controller.pageCount);
+    }
   }
 
   /// The page being read, for a link to it.

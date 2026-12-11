@@ -4440,6 +4440,8 @@ final class LatvianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nesen mainītas';
+  @override
+  String get homeTileContinueReading => 'Turpināt lasīt';
 
   @override
   String get homeTilePinned => 'Piespraustās';
@@ -4471,6 +4473,9 @@ final class LatvianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Piezīmju vēl nav.';
+  @override
+  String get homeReadingEmpty =>
+      'Vēl nav sākta neviena grāmata, komikss vai PDF.';
 
   @override
   String get homePinnedEmpty => 'Piespraud piezīmi, un tā parādīsies šeit.';

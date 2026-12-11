@@ -4475,6 +4475,8 @@ final class BulgarianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Наскоро променени';
+  @override
+  String get homeTileContinueReading => 'Продължи четенето';
 
   @override
   String get homeTilePinned => 'Закачени';
@@ -4506,6 +4508,8 @@ final class BulgarianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Все още няма бележки.';
+  @override
+  String get homeReadingEmpty => 'Още няма започната книга, комикс или PDF.';
 
   @override
   String get homePinnedEmpty => 'Закачете бележка и тя ще се появи тук.';

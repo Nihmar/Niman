@@ -4491,6 +4491,8 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Нещодавно змінені';
+  @override
+  String get homeTileContinueReading => 'Продовжити читання';
 
   @override
   String get homeTilePinned => 'Закріплені';
@@ -4522,6 +4524,9 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Нотаток ще немає.';
+  @override
+  String get homeReadingEmpty =>
+      'Ще не розпочато жодної книги, коміксу чи PDF.';
 
   @override
   String get homePinnedEmpty => "Закріпіть нотатку, і вона з'явиться тут.";

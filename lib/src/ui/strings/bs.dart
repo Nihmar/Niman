@@ -4472,6 +4472,8 @@ final class BosnianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nedavno izmijenjeno';
+  @override
+  String get homeTileContinueReading => 'Nastavi čitanje';
 
   @override
   String get homeTilePinned => 'Zakačeno';
@@ -4503,6 +4505,9 @@ final class BosnianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Još nema bilješki.';
+  @override
+  String get homeReadingEmpty =>
+      'Još nije započeta nijedna knjiga, strip ili PDF.';
 
   @override
   String get homePinnedEmpty => 'Zakači bilješku i pojavit će se ovdje.';

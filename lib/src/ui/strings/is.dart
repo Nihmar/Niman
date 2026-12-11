@@ -4445,6 +4445,8 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nýlega breytt';
+  @override
+  String get homeTileContinueReading => 'Halda áfram að lesa';
 
   @override
   String get homeTilePinned => 'Fest';
@@ -4476,6 +4478,9 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Engar glósur enn.';
+  @override
+  String get homeReadingEmpty =>
+      'Engin bók, myndasaga eða PDF hefur verið opnuð enn.';
 
   @override
   String get homePinnedEmpty => 'Festu glósu og hún birtist hér.';

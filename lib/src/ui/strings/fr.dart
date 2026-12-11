@@ -4578,6 +4578,8 @@ final class FrenchStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Modifiées récemment';
+  @override
+  String get homeTileContinueReading => 'Reprendre la lecture';
 
   @override
   String get homeTilePinned => 'Épinglées';
@@ -4609,6 +4611,8 @@ final class FrenchStrings extends Strings {
 
   @override
   String get homeNotesEmpty => "Aucune note pour l'instant.";
+  @override
+  String get homeReadingEmpty => 'Aucun livre, bande dessinée ou PDF commencé.';
 
   @override
   String get homePinnedEmpty => "Épinglez une note et elle s'affichera ici.";

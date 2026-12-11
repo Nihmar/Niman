@@ -4392,6 +4392,8 @@ final class EnglishStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Recently modified';
+  @override
+  String get homeTileContinueReading => 'Continue reading';
 
   @override
   String get homeTilePinned => 'Pinned';
@@ -4423,6 +4425,8 @@ final class EnglishStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'No notes yet.';
+  @override
+  String get homeReadingEmpty => 'No book, comic or PDF started yet.';
 
   @override
   String get homePinnedEmpty => 'Pin a note and it shows here.';

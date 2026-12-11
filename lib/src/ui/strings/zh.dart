@@ -3998,6 +3998,8 @@ final class ChineseStrings extends Strings {
 
   @override
   String get homeTileRecent => '最近修改';
+  @override
+  String get homeTileContinueReading => '继续阅读';
 
   @override
   String get homeTilePinned => '已置顶';
@@ -4029,6 +4031,8 @@ final class ChineseStrings extends Strings {
 
   @override
   String get homeNotesEmpty => '还没有笔记。';
+  @override
+  String get homeReadingEmpty => '尚未开始阅读任何书籍、漫画或 PDF。';
 
   @override
   String get homePinnedEmpty => '置顶一条笔记，它就会显示在这里。';

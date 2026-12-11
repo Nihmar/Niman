@@ -4100,6 +4100,8 @@ final class JapaneseStrings extends Strings {
 
   @override
   String get homeTileRecent => '最近変更';
+  @override
+  String get homeTileContinueReading => '続きを読む';
 
   @override
   String get homeTilePinned => 'ピン留め';
@@ -4131,6 +4133,8 @@ final class JapaneseStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'まだノートがありません。';
+  @override
+  String get homeReadingEmpty => 'まだ読み始めた本、コミック、PDFはありません。';
 
   @override
   String get homePinnedEmpty => 'ノートをピン留めするとここに表示されます。';

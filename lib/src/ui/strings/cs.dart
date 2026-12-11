@@ -4444,6 +4444,8 @@ final class CzechStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nedávno upravené';
+  @override
+  String get homeTileContinueReading => 'Pokračovat ve čtení';
 
   @override
   String get homeTilePinned => 'Připnuté';
@@ -4475,6 +4477,9 @@ final class CzechStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Zatím žádné poznámky.';
+  @override
+  String get homeReadingEmpty =>
+      'Zatím nebyla načata žádná kniha, komiks ani PDF.';
 
   @override
   String get homePinnedEmpty => 'Připněte poznámku a objeví se zde.';
