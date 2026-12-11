@@ -10,6 +10,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/opds/opds_credentials.dart';
 import 'package:niman/src/opds/opds_failure.dart';
 import 'package:niman/src/opds/opds_response.dart';
+import 'package:niman/src/opds/opds_stream.dart';
 
 /// GETs from one catalog over one `HttpClient`: Basic authentication after
 /// the server asks for it, redirects followed under the sync's origin
@@ -66,6 +67,9 @@ final class OpdsTransport {
   bool _authorized = false;
 
   static const int _maxRedirects = 5;
+  static const String _feedAccept =
+      'application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, '
+      '*/*;q=0.5';
   static const AppLogger _log = AppLogger(name: 'opds');
 
   /// Closes the connections (only those of a transport that made them).
@@ -75,6 +79,52 @@ final class OpdsTransport {
 
   /// The body of [url].
   Future<OpdsResponse> get(Uri url) async {
+    final opened = await _open(url, accept: _feedAccept);
+    final bytes = await _read(opened.url, opened.response);
+    return OpdsResponse(
+      bytes: bytes,
+      url: opened.url,
+      contentType: opened.response.headers.contentType?.mimeType,
+    );
+  }
+
+  /// The body of [url] as it arrives, for a file too large to hold: the
+  /// same authentication, redirects and certificate rules as [get].
+  ///
+  /// The answer comes as soon as the headers do. The body is the caller's to
+  /// listen to once: a chunk gap longer than [timeout] and a body past
+  /// [maxBytes] end it with an [OpdsFailure]; cancelling the subscription
+  /// closes the connection. A caller that does not listen must cancel, or the
+  /// connection stays busy.
+  ///
+  /// The answer is asked for uncompressed, so a length that the server gives
+  /// is the length of what arrives. [accept] is the `Accept` header; any
+  /// type by default.
+  Future<OpdsStream> stream(Uri url, {String accept = '*/*'}) async {
+    final opened = await _open(url, accept: accept, identity: true);
+    final response = opened.response;
+    if (response.contentLength > maxBytes) {
+      await _drain(response);
+      throw OpdsProtocolFailure(
+        'GET ${opened.url.host}: the answer is larger than $maxBytes bytes',
+        status: response.statusCode,
+      );
+    }
+    return OpdsStream(
+      url: opened.url,
+      contentType: response.headers.contentType?.mimeType,
+      contentLength: response.contentLength < 0 ? null : response.contentLength,
+      body: _limited(opened.url, response),
+    );
+  }
+
+  /// Sends the request for [url] and follows it to a 2xx answer, whose body
+  /// is not read yet. Anything else is thrown as an [OpdsFailure].
+  Future<({HttpClientResponse response, Uri url})> _open(
+    Uri url, {
+    required String accept,
+    bool identity = false,
+  }) async {
     var uri = url;
     var sendAuth = _authorized && _sameOrigin(uri, catalog);
     var challenged = false;
@@ -84,11 +134,10 @@ final class OpdsTransport {
         _trust.forgetRefused();
         final request = await _http.openUrl('GET', uri).timeout(timeout);
         request.followRedirects = false;
-        request.headers.set(
-          HttpHeaders.acceptHeader,
-          'application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, '
-          '*/*;q=0.5',
-        );
+        request.headers.set(HttpHeaders.acceptHeader, accept);
+        if (identity) {
+          request.headers.set(HttpHeaders.acceptEncodingHeader, 'identity');
+        }
         final account = credentials;
         if (sendAuth && account != null) {
           request.headers.set(
@@ -124,13 +173,8 @@ final class OpdsTransport {
         continue;
       }
       if (status >= 200 && status < 300) {
-        final bytes = await _read(uri, response);
         if (sendAuth) _authorized = true;
-        return OpdsResponse(
-          bytes: bytes,
-          url: uri,
-          contentType: response.headers.contentType?.mimeType,
-        );
+        return (response: response, url: uri);
       }
       await _drain(response);
       throw _statusFailure(uri, status, sendAuth: sendAuth);
@@ -213,6 +257,28 @@ final class OpdsTransport {
       throw _failure(uri, e);
     }
     return body.takeBytes();
+  }
+
+  /// [response]'s body with the chunk timeout and the size cap, its
+  /// failures as [OpdsFailure]s.
+  Stream<List<int>> _limited(Uri uri, HttpClientResponse response) async* {
+    var received = 0;
+    try {
+      await for (final chunk in response.timeout(timeout)) {
+        received += chunk.length;
+        if (received > maxBytes) {
+          throw OpdsProtocolFailure(
+            'GET ${uri.host}: the answer is larger than $maxBytes bytes',
+            status: response.statusCode,
+          );
+        }
+        yield chunk;
+      }
+    } on OpdsFailure {
+      rethrow;
+    } on Object catch (e) {
+      throw _failure(uri, e);
+    }
   }
 
   static Future<void> _drain(HttpClientResponse response) =>
