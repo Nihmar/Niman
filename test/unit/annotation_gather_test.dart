@@ -175,6 +175,40 @@ void main() {
       expect(gatheredRegions(twice), hasLength(1));
     });
 
+    test('an opening with no closing is no section, and what follows is '
+        'the reader\'s (#1474)', () {
+      const stray =
+          '## Mine\n\n'
+          '$gatheredStart\n\n'
+          'My own text.\n\n'
+          '> Kept.\n'
+          '> — [[Books/Dune.pdf#page=7&chars=1-5|Dune, p. 7]]\n';
+      expect(gatheredRegions(stray), isEmpty);
+      // Another gathering is added at the end; nothing of the text is lost.
+      final again = withGatheredSection(stray, section);
+      expect(again, startsWith(stray.trimRight()));
+      expect(again, endsWith('$section\n'));
+      expect(again, contains('My own text.'));
+      expect(gatheredRegions(again), hasLength(1));
+      // The marks after the stray opening are still marks.
+      expect(annotationLinksIn(again), hasLength(1));
+      // And a second gathering replaces the closed one, not the text.
+      final twice = withGatheredSection(again, section);
+      expect(twice, again);
+    });
+
+    test('a closed section after a stray opening is the only section', () {
+      const text =
+          '$gatheredStart\n\nMine.\n\n'
+          '$gatheredStart\n\nOld.\n\n$gatheredEnd\n\nAfter.\n';
+      final regions = gatheredRegions(text);
+      expect(regions, hasLength(1));
+      final replaced = withGatheredSection(text, section);
+      expect(replaced, contains('Mine.'));
+      expect(replaced, contains('After.'));
+      expect(replaced, isNot(contains('Old.')));
+    });
+
     test('its links are not marks, and its place is not an annotation', () {
       final gathered = gatherMarks(
         path: 'Books/Dune.pdf',

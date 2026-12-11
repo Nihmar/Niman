@@ -22,17 +22,22 @@ const String gatheredStart = '<!-- niman:gathered -->';
 const String gatheredEnd = '<!-- /niman:gathered -->';
 
 /// Where the gathered sections of [text] are: from the start of the
-/// opening comment to the end of the closing one, or to the end of the text
-/// when it was left open.
+/// opening comment to the end of the closing one.
+///
+/// Only a closed pair is a section. An opening with no closing after it is a
+/// stray (the closing comment is easily lost where comments are hidden, as in
+/// the live view): it is not a section, so what follows it, the reader's own
+/// text and the marks, is not taken for one. A closing pairs with the last
+/// opening before it.
 List<({int start, int end})> gatheredRegions(String text) {
   final out = <({int start, int end})>[];
   var from = 0;
   while (true) {
-    final start = text.indexOf(gatheredStart, from);
-    if (start == -1) return out;
-    final close = text.indexOf(gatheredEnd, start + gatheredStart.length);
-    final end = close == -1 ? text.length : close + gatheredEnd.length;
-    out.add((start: start, end: end));
+    final close = text.indexOf(gatheredEnd, from);
+    if (close == -1) return out;
+    final start = text.lastIndexOf(gatheredStart, close);
+    final end = close + gatheredEnd.length;
+    if (start >= from) out.add((start: start, end: end));
     from = end;
   }
 }
