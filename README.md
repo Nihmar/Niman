@@ -77,6 +77,8 @@ Full guides live in [`docs/`](docs/):
   XY, Sankey, block, packet, radar, treemap, architecture diagrams, pie
   charts and mind maps — by an engine of Niman's own in Dart, on every
   platform, and exported as SVG. A list turns into a mind map in one step.
+  A **diagram builder** makes a pie, a flowchart or a sequence diagram from
+  a form, and a drawn diagram can be saved as an SVG, PNG or JPG.
 - **One Markdown surface, three modes.** The source editor, the live
   (WYSIWYG) editor and the read view are one widget of Niman's own: the
   note on disk is the same text whichever you write in, and switching
@@ -91,6 +93,10 @@ Full guides live in [`docs/`](docs/):
 - **Spellcheck** on every platform (system/IME on Android, the system
   checker on Windows, macOS and iOS, hunspell on Linux) with a per-library
   personal dictionary.
+- A **format panel** that takes the soft keyboard's place on a phone (a
+  popover on the desktop), and an editor with find by regular expression,
+  folding, Go to heading, line commands and an overview ruler — see
+  [editing](docs/user/editing.md#the-format-panel).
 - **Tidy the Markdown** in one action — list indentation, heading spacing,
   tight lists, a closed fence where the note forgot one — with each rule
   on or off per library, and the tidy run by itself when a note is closed
@@ -140,15 +146,22 @@ stays plain Markdown.
 
 ### Reading files
 
-- **Pictures, PDFs and EPUB books** open in the note pane on every
-  platform, zoomed and paged where they need it.
-- A **book or PDF opens where you left it**; that place is kept in the
+- **Pictures, PDFs, EPUB books and comics** (`.cbz`, `.cbr`, `.cb7`,
+  `.cbt`) open in the note pane on every platform, zoomed and paged where
+  they need it; a comic reads page by page, sideways or downwards, in
+  spreads, or as one continuous stream.
+- A **book, a comic or a PDF opens where you left it**; that place is kept in the
   library and syncs with it.
-- **Annotate** a passage and it becomes a quoted section in a companion
-  note, linked back to its place; the file marks where it was annotated.
+- **Annotate** a passage — or, in a comic, a page or an area of one — and it
+  becomes a quoted section in a companion note, linked back to its place; the
+  file marks where it was annotated.
 - Books have a **look of their own** — theme, brightness, font and text
   size — apart from the notes, and on Android a book can be **read aloud**
-  with the system's voice.
+  with the system's voice. Comics have a look of their own too.
+- **Look up** a selected word in a book, a PDF, a scan or the editor: its
+  meaning from a dictionary of the word's language, downloaded from
+  *Settings → Dictionaries* and read on the device — see
+  [organization](docs/user/organization.md#looking-up-a-word).
 - **Text recognition (OCR):** the text of a scanned PDF or a picture, read on
   the device into a note beside it that search indexes — see
   [text recognition](docs/user/text-recognition.md).
@@ -240,7 +253,8 @@ another installation.
   asks for; see [tasks](docs/user/tasks.md#links-to-notes).
 - **Calendar events**, recurring ones included, in the journal's calendar and
   the day's card — see [journal](docs/user/journal.md#the-days-events).
-- **Home-screen widgets** on Android: the todo list, and a pinned note.
+- **Home-screen widgets** on Android: the todo list, a pinned note and the
+  flashcards to study.
 
 ### Sync and the desktop
 
