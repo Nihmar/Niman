@@ -437,6 +437,25 @@ void main() {
     );
   }, variant: desktopDensity);
 
+  // The rail takes 40 px of the dock: every pane has to lay out in what is
+  // left of the narrowest dock, without an overflow (which a test run
+  // reports as an error).
+  testWidgets('every pane lays out in the narrowest dock beside the rail', (
+    tester,
+  ) async {
+    await controller.setDockWidth(minDockWidth);
+    await pumpAt(tester, const Size(1400, 900));
+
+    for (final pane in DockPane.values) {
+      final tab = find.byKey(Key('dock-pane-${pane.name}'));
+      if (tab.evaluate().isEmpty) continue;
+      await tester.tap(tab);
+      await settle(tester);
+      expect(controller.workspace.dockPane, pane);
+      expect(tester.takeException(), isNull, reason: pane.name);
+    }
+  }, variant: desktopDensity);
+
   testWidgets('the rail shows the pane showing as selected, the header '
       'names it, and a tab shows another', (tester) async {
     await pumpAt(tester, const Size(1400, 900));

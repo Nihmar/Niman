@@ -36,6 +36,35 @@ void main() {
     expect(months, [DateTime(2026, 10)]);
   });
 
+  testWidgets('a narrow space shrinks the days instead of overflowing '
+      '(#1450)', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              width: 161,
+              child: JournalCalendar(
+                month: DateTime(2026, 9),
+                entries: const {},
+                today: today,
+                onDay: (_) {},
+                onMonth: (_) {},
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.takeException(), isNull);
+    final day = tester.getSize(find.byKey(const Key('journal-day-14')));
+    expect(day.width, lessThanOrEqualTo(161 / 7));
+    final right = tester.getTopRight(find.byKey(const Key('journal-day-12')));
+    expect(right.dx, lessThanOrEqualTo(161));
+  });
+
   testWidgets('the week starts where the language starts it', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
