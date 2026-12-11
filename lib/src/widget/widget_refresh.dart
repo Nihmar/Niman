@@ -111,11 +111,27 @@ Future<void> refreshNoteWidgets({
       };
       final restore = restorePin ?? saveWidgetPin;
       for (final id in placed) {
-        if (known.contains(id)) continue;
-        final choice = await placement?.consumeNoteConfig(id);
-        if (choice != null &&
-            choice.library.isNotEmpty &&
-            choice.note.isNotEmpty) {
+        final consumed = await placement?.consumeNoteConfig(id);
+        final choice =
+            consumed != null &&
+                consumed.library.isNotEmpty &&
+                consumed.note.isNotEmpty
+            ? consumed
+            : null;
+        if (known.contains(id)) {
+          // A choice for an instance already placed is a reconfiguration
+          // (#1487): the library and the note it names replace the old.
+          if (choice != null) {
+            await session.adoptNoteWidget(
+              id,
+              choice.library,
+              choice.note,
+              replace: true,
+            );
+          }
+          continue;
+        }
+        if (choice != null) {
           await session.adoptNoteWidget(id, choice.library, choice.note);
           const AppLogger(name: 'widgets').debug(
             'note refresh: adopted $id -> ${choice.library} / ${choice.note} '

@@ -22,17 +22,20 @@ const AppLogger _log = AppLogger(name: 'widgets');
 /// [placed] lists the instances the launcher has; null (no host) adopts and
 /// prunes nothing. An instance with no config yet takes the library its
 /// config screen chose ([chosenLibrary]), else the open library, and is
-/// stored by [adopt]. When any instance is placed, the rows of the removed
-/// ones are reaped: the native `onDeleted` cannot reach the database (the
-/// engine may be dead), and a stale row pushes on every refresh — and every
-/// push re-broadcasts the update to the instances still placed.
+/// stored by [adopt]. An instance already known whose config screen ran again
+/// (the launcher's reconfigure, #1487) hands its new choice over the same
+/// way, and [adopt] replaces its library. When any instance is placed, the
+/// rows of the removed ones are reaped: the native `onDeleted` cannot reach
+/// the database (the engine may be dead), and a stale row pushes on every
+/// refresh — and every push re-broadcasts the update to the instances still
+/// placed.
 Future<List<int>> reconcilePlacedWidgets({
   required LibrarySession session,
   required String root,
   required WidgetProvider provider,
   required Future<List<int>> Function()? placed,
   required Future<String?> Function(int id) chosenLibrary,
-  required Future<void> Function(int id, String library) adopt,
+  required Future<void> Function(int id, String library, {bool replace}) adopt,
 }) async {
   final ids = await placed?.call() ?? const <int>[];
   _log.debug('${provider.name} refresh: placed=$ids');
@@ -42,8 +45,15 @@ Future<List<int>> reconcilePlacedWidgets({
         config.androidWidgetId,
     };
     for (final id in ids) {
-      if (known.contains(id)) continue;
       final choice = await chosenLibrary(id);
+      if (known.contains(id)) {
+        // A choice for an instance already placed is a reconfiguration.
+        if (choice != null && choice.isNotEmpty) {
+          await adopt(id, choice, replace: true);
+          _log.debug('${provider.name} refresh: reconfigured $id -> $choice');
+        }
+        continue;
+      }
       final library = choice == null || choice.isEmpty ? root : choice;
       await adopt(id, library);
       _log.debug(

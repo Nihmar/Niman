@@ -12,4 +12,5 @@
     android:previewLayout="@layout/widget_study"
     android:configure="dev.niman.niman.StudyWidgetConfig"
     android:resizeMode="horizontal|vertical"
+    android:widgetFeatures="reconfigurable"
     android:widgetCategory="home_screen" />

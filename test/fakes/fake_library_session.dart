@@ -288,21 +288,31 @@ final class FakeLibrarySession
   }
 
   @override
-  Future<void> adoptTodoWidget(int androidWidgetId, String libraryPath) async =>
-      _adopt(androidWidgetId, libraryPath, 'todo');
+  Future<void> adoptTodoWidget(
+    int id,
+    String path, {
+    bool replace = false,
+  }) async => _adopt(id, path, 'todo', replace: replace);
 
   @override
   Future<void> adoptStudyWidget(
+    int id,
+    String path, {
+    bool replace = false,
+  }) async => _adopt(id, path, 'study', replace: replace);
+
+  void _adopt(
     int androidWidgetId,
     String libraryPath,
-  ) async => _adopt(androidWidgetId, libraryPath, 'study');
-
-  void _adopt(int androidWidgetId, String libraryPath, String provider) {
+    String provider, {
+    required bool replace,
+  }) {
     final existing = [
       for (final config in _widgetConfigs)
         if (config.androidWidgetId == androidWidgetId) config,
     ];
-    if (existing.isNotEmpty) return;
+    if (existing.isNotEmpty && !replace) return;
+    _widgetConfigs.removeWhere((c) => c.androidWidgetId == androidWidgetId);
     seedWidgetConfig(
       androidWidgetId: androidWidgetId,
       provider: provider,
@@ -312,20 +322,19 @@ final class FakeLibrarySession
 
   @override
   Future<void> adoptNoteWidget(
-    int androidWidgetId,
-    String libraryPath,
-    String notePath,
-  ) async {
-    final existing = [
-      for (final config in _widgetConfigs)
-        if (config.androidWidgetId == androidWidgetId) config,
-    ];
-    if (existing.isNotEmpty) return;
+    int id,
+    String path,
+    String note, {
+    bool replace = false,
+  }) async {
+    final existing = _widgetConfigs.any((c) => c.androidWidgetId == id);
+    if (existing && !replace) return;
+    _widgetConfigs.removeWhere((c) => c.androidWidgetId == id);
     seedWidgetConfig(
-      androidWidgetId: androidWidgetId,
+      androidWidgetId: id,
       provider: 'note',
-      libraryPath: libraryPath,
-      notePath: notePath,
+      libraryPath: path,
+      notePath: note,
     );
   }
 

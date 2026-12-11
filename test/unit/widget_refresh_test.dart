@@ -346,6 +346,94 @@ void main() {
     });
   });
 
+  group('reconfiguring a placed widget (#1487)', () {
+    test('a note widget takes the note its config screen chose', () async {
+      final host = FakeWidgetHostService();
+      final placement = FakeWidgetPlacementStore();
+      final root = p.join('/fake', 'Work');
+      await session.open(root, create: false);
+      session.seedWidgetConfig(
+        androidWidgetId: 7,
+        provider: 'note',
+        libraryPath: root,
+        notePath: 'Old.md',
+      );
+      host.noteIds = [7];
+      placement.noteConfigs[7] = (library: root, note: 'New.md');
+      final read = <String>[];
+      await refreshNoteWidgets(
+        session: session,
+        updater: recorder(),
+        host: host,
+        placement: placement,
+        readNote: (root, notePath) async {
+          read.add(notePath);
+          return 'body';
+        },
+      );
+
+      final configs = await session.widgetConfigsFor(root);
+      expect(configs.map((c) => c.notePath), ['New.md']);
+      // And it is the new note that is pushed.
+      expect(read, ['New.md']);
+    });
+
+    test('a note widget with no new choice keeps its note', () async {
+      final host = FakeWidgetHostService();
+      final root = p.join('/fake', 'Work');
+      await session.open(root, create: false);
+      session.seedWidgetConfig(
+        androidWidgetId: 7,
+        provider: 'note',
+        libraryPath: root,
+        notePath: 'Old.md',
+      );
+      host.noteIds = [7];
+      await refreshNoteWidgets(
+        session: session,
+        updater: recorder(),
+        host: host,
+        placement: FakeWidgetPlacementStore(),
+        readNote: (root, notePath) async => 'body',
+      );
+      expect((await session.widgetConfigsFor(root)).map((c) => c.notePath), [
+        'Old.md',
+      ]);
+    });
+
+    test(
+      'a todo widget moves to the library its config screen chose',
+      () async {
+        final host = FakeWidgetHostService();
+        final placement = FakeWidgetPlacementStore();
+        final root = p.join('/fake', 'Work');
+        final elsewhere = p.join('/fake', 'Personal');
+        await session.open(root, create: false);
+        session.seedWidgetConfig(
+          androidWidgetId: 7,
+          provider: 'todo',
+          libraryPath: root,
+        );
+        host.todoIds = [7];
+        placement.todoConfigs[7] = (library: elsewhere);
+        await refreshTodoWidgets(
+          session: session,
+          snapshot: snapshot(['task']),
+          updater: recorder(),
+          host: host,
+          placement: placement,
+        );
+
+        expect(await session.widgetConfigsFor(root), isEmpty);
+        expect(
+          (await session.widgetConfigsFor(elsewhere))
+              .map((c) => c.androidWidgetId),
+          [7],
+        );
+      },
+    );
+  });
+
   group('stale configs', () {
     late FakeWidgetHostService host;
 

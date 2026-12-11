@@ -608,30 +608,23 @@ final class LibraryController implements LibrarySession {
   Future<List<WidgetConfig>> widgetConfigsFor(String libraryPath) =>
       _widgets.configsFor(libraryPath);
 
-  /// Records a placed todo widget for [libraryPath] (issue 6).
+  /// Records a placed todo widget for [path] (issue 6).
   @override
-  Future<void> adoptTodoWidget(int androidWidgetId, String libraryPath) =>
-      _widgets.adoptLibraryWidget(
-        androidWidgetId,
-        libraryPath,
-        WidgetProvider.todo,
-      );
+  Future<void> adoptTodoWidget(int id, String path, {bool replace = false}) =>
+      _widgets.adoptLibraryWidget(id, path, .todo, replace: replace);
 
   @override
-  Future<void> adoptStudyWidget(int androidWidgetId, String libraryPath) =>
-      _widgets.adoptLibraryWidget(
-        androidWidgetId,
-        libraryPath,
-        WidgetProvider.study,
-      );
+  Future<void> adoptStudyWidget(int id, String path, {bool replace = false}) =>
+      _widgets.adoptLibraryWidget(id, path, .study, replace: replace);
 
-  /// Records a placed note widget for [notePath] (issue 6).
+  /// Records a placed note widget for [note] (issue 6).
   @override
   Future<void> adoptNoteWidget(
-    int androidWidgetId,
-    String libraryPath,
-    String notePath,
-  ) => _widgets.adoptNoteWidget(androidWidgetId, libraryPath, notePath);
+    int id,
+    String path,
+    String note, {
+    bool replace = false,
+  }) => _widgets.adoptNoteWidget(id, path, note, replace: replace);
 
   /// Drops [libraryPath]'s [provider] widget configurations whose
   /// instance is no longer placed (issue 6).

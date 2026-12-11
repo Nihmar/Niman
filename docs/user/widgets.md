@@ -74,5 +74,11 @@ library open and says so, and the tap opens nothing.
 All three wear the app theme (brightness, palette and, for the Overdue
 heading, the palette's error color) and refresh when
 the app resumes or the files they show change. To point an instance
-at another library or note, remove the widget and place it again —
-there is no in-place reconfiguration yet.
+at another library or note, **reconfigure it in place**: on Android 9
+and later, long-press the widget and choose **Reconfigure** (some
+launchers call it *Widget settings*), which runs the same setup dialog;
+the widget keeps its place and size, and takes the new choice the next
+time the app refreshes the widgets — when you next open it. A widget
+moved to another library shows that library's data once that library is
+open. (There is no reconfiguring on older launchers that do not offer it:
+remove the widget and place it again.)

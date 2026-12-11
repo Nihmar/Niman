@@ -466,22 +466,25 @@ abstract interface class LibrarySession {
   /// The home-screen widget instances reading [libraryPath] (issue 6).
   Future<List<WidgetConfig>> widgetConfigsFor(String libraryPath);
 
-  /// Records a placed todo widget for [libraryPath] (issue 6), keeping an
+  /// Records a placed todo widget for [path] (issue 6), keeping an
   /// existing configuration: a placed widget keeps its library, and only
-  /// an unknown instance adopts the open one.
-  Future<void> adoptTodoWidget(int androidWidgetId, String libraryPath);
+  /// an unknown instance adopts the open one. With [replace] the config
+  /// screen has just chosen the library again for a placed instance (#1487),
+  /// and the choice takes the old one's place.
+  Future<void> adoptTodoWidget(int id, String path, {bool replace = false});
 
-  /// Records a placed Study widget reading [libraryPath] (#533), keeping
+  /// Records a placed Study widget reading [path] (#533), keeping
   /// an existing configuration like [adoptTodoWidget].
-  Future<void> adoptStudyWidget(int androidWidgetId, String libraryPath);
+  Future<void> adoptStudyWidget(int id, String path, {bool replace = false});
 
-  /// Records a placed note widget for [notePath] in [libraryPath]
+  /// Records a placed note widget for [note] in [path]
   /// (issue 6), keeping an existing configuration like [adoptTodoWidget].
   Future<void> adoptNoteWidget(
-    int androidWidgetId,
-    String libraryPath,
-    String notePath,
-  );
+    int id,
+    String path,
+    String note, {
+    bool replace = false,
+  });
 
   /// Drops [libraryPath]'s [provider] widget configurations whose
   /// instance is no longer placed (issue 6).
