@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/">
+  <script xmlns="http://www.w3.org/1999/xhtml" src="https://standardebooks.org/scripts/xslt-polyfill.min.js"/>
+  <id>https://standardebooks.org/feeds/opds</id>
+  <link href="https://standardebooks.org/feeds/opds" rel="self" type="application/atom+xml;profile=opds-catalog;kind=navigation; charset=utf-8"/>
+  <link href="https://standardebooks.org/feeds/opds" rel="start" type="application/atom+xml;profile=opds-catalog;kind=navigation; charset=utf-8"/>
+  <link href="https://standardebooks.org/feeds/opds/all" rel="http://opds-spec.org/crawlable" type="application/atom+xml;profile=opds-catalog;kind=acquisition; charset=utf-8"/>
+  <link href="https://standardebooks.org/opensearch" rel="search" type="application/opensearchdescription+xml" title="Standard Ebooks"/>
+  <title>Standard Ebooks</title>
+  <subtitle>The Standard Ebooks catalog.</subtitle>
+  <icon>https://standardebooks.org/images/logo.png</icon>
+  <updated>2026-12-10T15:30:00Z</updated>
+  <author>
+    <name>Standard Ebooks</name>
+    <uri>https://standardebooks.org</uri>
+  </author>
+  <entry>
+    <title>Newest Standard Ebooks</title>
+    <link href="https://standardebooks.org/feeds/opds/new-releases" rel="http://opds-spec.org/sort/new" type="application/atom+xml;profile=opds-catalog;kind=acquisition; charset=utf-8"/>
+    <updated>2026-12-10T15:30:00Z</updated>
+    <id>https://standardebooks.org/feeds/opds/new-releases</id>
+    <content type="text">The 30 latest Standard Ebooks, most-recently-released first.</content>
+  </entry>
+  <entry>
+    <title>Standard Ebooks by Subject</title>
+    <link href="https://standardebooks.org/feeds/opds/subjects" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation; charset=utf-8"/>
+    <updated>2026-12-10T15:30:00Z</updated>
+    <id>https://standardebooks.org/feeds/opds/subjects</id>
+    <content type="text">Browse Standard Ebooks by subject.</content>
+  </entry>
+  <entry>
+    <title>Standard Ebooks by Collection</title>
+    <link href="https://standardebooks.org/feeds/opds/collections" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation; charset=utf-8"/>
+    <updated>2026-12-10T15:30:00Z</updated>
+    <id>https://standardebooks.org/feeds/opds/collections</id>
+    <content type="text">Browse Standard Ebooks by collection.</content>
+  </entry>
+  <entry>
+    <title>Standard Ebooks by Author</title>
+    <link href="https://standardebooks.org/feeds/opds/authors" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation; charset=utf-8"/>
+    <updated>2026-12-10T15:30:00Z</updated>
+    <id>https://standardebooks.org/feeds/opds/authors</id>
+    <content type="text">Browse Standard Ebooks by author.</content>
+  </entry>
+  <entry>
+    <title>All Standard Ebooks</title>
+    <link href="https://standardebooks.org/feeds/opds/all" rel="http://opds-spec.org/crawlable" type="application/atom+xml;profile=opds-catalog;kind=acquisition; charset=utf-8"/>
+    <updated>2026-12-10T15:30:00Z</updated>
+    <id>https://standardebooks.org/feeds/opds/all</id>
+    <content type="text">All Standard Ebooks, most-recently-updated first. This is a Complete Acquisition Feed as defined in OPDS 1.2 §2.5.</content>
+  </entry>
+</feed>

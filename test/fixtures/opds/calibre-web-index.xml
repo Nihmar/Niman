@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <icon>/static/favicon.ico</icon>
+  <id>urn:uuid:2853dacf-ed79-42f5-8e8a-a7bb3d1ae6a2</id>
+  <updated>2026-12-10T21:14:09.318022+00:00</updated>
+  <link rel="self" href="/opds/" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="start" title="Start" href="/opds/"
+        type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="search"
+      href="/opds/osd"
+      type="application/opensearchdescription+xml"/>
+  <link type="application/atom+xml" rel="search" title="Search" href="/opds/search/{searchTerms}" />
+  <title>Calibre-Web</title>
+  <author>
+    <name>Calibre-Web</name>
+    <uri>https://github.com/janeczku/calibre-web</uri>
+  </author>
+  <entry>
+    <title>Alphabetical Books</title>
+    <link href="/opds/books" type="application/atom+xml;profile=opds-catalog"/>
+    <id>/opds/books</id>
+    <updated>2026-12-10T21:14:09.318022+00:00</updated>
+    <content type="text">Books sorted alphabetically</content>
+  </entry>
+  <entry>
+    <title>Recently added Books</title>
+    <link href="/opds/new" type="application/atom+xml;profile=opds-catalog"/>
+    <id>/opds/new</id>
+    <updated>2026-12-10T21:14:09.318022+00:00</updated>
+    <content type="text">The latest Books</content>
+  </entry>
+  <entry>
+    <title>Authors</title>
+    <link href="/opds/author" type="application/atom+xml;profile=opds-catalog"/>
+    <id>/opds/author</id>
+    <updated>2026-12-10T21:14:09.318022+00:00</updated>
+    <content type="text">Books ordered by Author</content>
+  </entry>
+  <entry>
+    <title>Series</title>
+    <link href="/opds/series" type="application/atom+xml;profile=opds-catalog"/>
+    <id>/opds/series</id>
+    <updated>2026-12-10T21:14:09.318022+00:00</updated>
+    <content type="text">Books ordered by series</content>
+  </entry>
+  <entry>
+    <title>Shelves</title>
+    <link  href="/opds/shelfindex" type="application/atom+xml;profile=opds-catalog"/>
+    <id>/opds/shelfindex</id>
+    <updated>2026-12-10T21:14:09.318022+00:00</updated>
+    <content type="text">Books organized in shelves</content>
+  </entry>
+</feed>
