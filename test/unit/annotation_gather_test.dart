@@ -176,7 +176,7 @@ void main() {
     });
 
     test('an opening with no closing is no section, and what follows is '
-        'the reader\'s (#1474)', () {
+        "the reader's (#1474)", () {
       const stray =
           '## Mine\n\n'
           '$gatheredStart\n\n'

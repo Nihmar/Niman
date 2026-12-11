@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/core/picture_changes.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:path/path.dart' as p;
 
@@ -46,11 +47,13 @@ final class PictureSaver {
   /// Puts [bytes] in the place of the picture at [path] (absolute), a path
   /// inside the library: the old picture goes to the trash under its own
   /// name (a restore brings it back where it was), the new one is written
-  /// whole under the same name, so every link to the picture stays.
+  /// whole under the same name, so every link to the picture stays, and every
+  /// view that was showing the old one draws the new.
   Future<void> replace(String path, Uint8List bytes) async {
     final root = session.root;
     final ops = session.ops;
     if (root == null || ops == null) throw StateError('no library is open');
     await ops.replaceFile(relPath(path, root), bytes);
+    PictureChanges.changed(path);
   }
 }

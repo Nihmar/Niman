@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:niman/src/core/picture_changes.dart';
 import 'package:niman/src/ui/picture_crop_overlay.dart';
 import 'package:niman/src/ui/picture_edit.dart';
 import 'package:niman/src/ui/picture_edit_save.dart';
@@ -282,6 +283,13 @@ void main() {
       expect(await session.find('pic_1.png'), isNull);
       final item = (await session.trashItems()).single;
       expect(item.originalPath, 'pic.png');
+    });
+
+    test('says the picture changed, for the views that show it', () async {
+      final before = PictureChanges.revision.value;
+      await PictureSaver(session)
+          .replace(p.join(dir.path, 'pic.png'), Uint8List.fromList([1]));
+      expect(PictureChanges.revision.value, before + 1);
     });
 
     test('is not offered with no trash to keep the old one in', () async {
