@@ -67,8 +67,8 @@ enum AppCommand {
   /// Close the note showing, its tab with it (#23).
   closeTab,
 
-  /// Bring back the tab closed last (#1452). No key by default:
-  /// `Ctrl+Shift+T`, the browsers' own, is typewriter mode here.
+  /// Bring back the tab closed last (#1452): `Ctrl+Shift+T`, the browsers'
+  /// own.
   reopenClosedTab,
 
   /// Show the next open note's tab.
@@ -96,6 +96,7 @@ enum AppCommand {
   zenMode,
 
   /// Switch typewriter mode (#70): the line being written in the middle.
+  /// `Ctrl+Alt+Y` (`⌘⌥Y`) since `Ctrl+Shift+T` went to [reopenClosedTab].
   typewriterMode,
 
   /// The note's text a step larger (#538), in the editor and the preview.
@@ -409,6 +410,10 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
     SingleActivator(LogicalKeyboardKey.keyW, control: true),
   ),
   AppShortcut(
+    AppCommand.reopenClosedTab,
+    SingleActivator(LogicalKeyboardKey.keyT, control: true, shift: true),
+  ),
+  AppShortcut(
     AppCommand.nextTab,
     SingleActivator(LogicalKeyboardKey.tab, control: true),
     // ⌘Tab switches applications; ⌃Tab is the tabs' key on a Mac too.
@@ -542,11 +547,13 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
   // The same F5 studies a deck (#533): the two commands wait on different
   // notes on screen (`commandNeeds`), so at most one answers.
   AppShortcut(AppCommand.studyDeck, SingleActivator(LogicalKeyboardKey.f5)),
+  // The browsers' keys for the page's zoom, here the note's (#538).
+  // Y with Ctrl and Alt: not the Ctrl+Y of redo, which is another chord (an
+  // activator matches its modifiers exactly).
   AppShortcut(
     AppCommand.typewriterMode,
-    SingleActivator(LogicalKeyboardKey.keyT, control: true, shift: true),
+    SingleActivator(LogicalKeyboardKey.keyY, control: true, alt: true),
   ),
-  // The browsers' keys for the page's zoom, here the note's (#538).
   AppShortcut(
     AppCommand.zoomIn,
     SingleActivator(LogicalKeyboardKey.equal, control: true),
