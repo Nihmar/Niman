@@ -3790,6 +3790,8 @@ final class DutchStrings extends Strings {
       'Regel $line van $lines. Typ een regelnummer, of regel:kolom.';
 
   @override
+  String get commandInsertTemplate => 'Sjabloon invoegen';
+  @override
   String get commandInsertColumns => 'Kolommen invoegen';
 
   @override

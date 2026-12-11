@@ -82,6 +82,7 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.convertListToMindMap ||
   AppCommand.moveToTasks ||
   AppCommand.pasteAsMarkdown ||
+  AppCommand.insertTemplate ||
   AppCommand.moveLineUp ||
   AppCommand.moveLineDown ||
   AppCommand.duplicateLineUp ||

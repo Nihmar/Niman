@@ -3771,6 +3771,8 @@ final class BosnianStrings extends Strings {
       'Red $line od $lines. Upišite broj reda ili red:kolona.';
 
   @override
+  String get commandInsertTemplate => 'Umetni predložak';
+  @override
   String get commandInsertColumns => 'Umetni kolone';
 
   @override

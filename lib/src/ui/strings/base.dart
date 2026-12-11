@@ -634,6 +634,9 @@ abstract base class Strings {
   String goToLineHint(int line, int lines);
 
   /// The palette's Insert columns (#729).
+  /// The command that writes a template at the open note's caret
+  /// (issue #1466).
+  String get commandInsertTemplate;
   String get commandInsertColumns;
 
   /// The palette's Insert Eisenhower matrix (#1139).

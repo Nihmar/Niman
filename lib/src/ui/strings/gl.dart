@@ -3767,6 +3767,8 @@ final class GalicianStrings extends Strings {
       'Liña $line de $lines. Escribe un número de liña ou liña:columna.';
 
   @override
+  String get commandInsertTemplate => 'Inserir unha plantilla';
+  @override
   String get commandInsertColumns => 'Inserir columnas';
 
   @override

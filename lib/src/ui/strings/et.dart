@@ -3694,6 +3694,8 @@ final class EstonianStrings extends Strings {
       'Rida $line / $lines. Sisesta reanumber või rida:veerg.';
 
   @override
+  String get commandInsertTemplate => 'Lisa šabloon';
+  @override
   String get commandInsertColumns => 'Lisa veerud';
 
   @override

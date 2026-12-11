@@ -3340,6 +3340,8 @@ final class ChineseStrings extends Strings {
       '第 $line 行，共 $lines 行。输入行号，或 行:列。';
 
   @override
+  String get commandInsertTemplate => '插入模板';
+  @override
   String get commandInsertColumns => '插入分栏';
 
   @override

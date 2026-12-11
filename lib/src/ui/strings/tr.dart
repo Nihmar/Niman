@@ -3702,6 +3702,8 @@ final class TurkishStrings extends Strings {
       'Satır $line / $lines. Bir satır numarası veya satır:sütun yazın.';
 
   @override
+  String get commandInsertTemplate => 'Şablon ekle';
+  @override
   String get commandInsertColumns => 'Sütun ekle';
 
   @override

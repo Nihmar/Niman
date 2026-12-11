@@ -3729,6 +3729,8 @@ final class NorwegianStrings extends Strings {
       'Linje $line av $lines. Skriv et linjenummer eller linje:kolonne.';
 
   @override
+  String get commandInsertTemplate => 'Sett inn mal';
+  @override
   String get commandInsertColumns => 'Sett inn kolonner';
 
   @override

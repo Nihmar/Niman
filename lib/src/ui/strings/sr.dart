@@ -3766,6 +3766,8 @@ final class SerbianStrings extends Strings {
       'Ред $line од $lines. Унесите број реда или ред:колона.';
 
   @override
+  String get commandInsertTemplate => 'Убаци шаблон';
+  @override
   String get commandInsertColumns => 'Убаци колоне';
 
   @override

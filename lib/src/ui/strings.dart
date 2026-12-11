@@ -753,6 +753,7 @@ final class AppStrings {
   static String get commandUnfoldAll => _s.commandUnfoldAll;
   static String goToLineHint(int line, int lines) =>
       _s.goToLineHint(line, lines);
+  static String get commandInsertTemplate => _s.commandInsertTemplate;
   static String get commandInsertColumns => _s.commandInsertColumns;
   static String get commandInsertEisenhower => _s.commandInsertEisenhower;
   static String get eisenhowerMatrix => _s.eisenhowerMatrix;

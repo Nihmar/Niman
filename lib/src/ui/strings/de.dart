@@ -3828,6 +3828,8 @@ final class GermanStrings extends Strings {
       'Zeile $line von $lines. Gib eine Zeilennummer ein oder Zeile:Spalte.';
 
   @override
+  String get commandInsertTemplate => 'Vorlage einfügen';
+  @override
   String get commandInsertColumns => 'Spalten einfügen';
 
   @override

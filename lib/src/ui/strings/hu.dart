@@ -3757,6 +3757,8 @@ final class HungarianStrings extends Strings {
       'Sor: $line / $lines. Írjon be egy sorszámot, vagy sor:oszlop alakot.';
 
   @override
+  String get commandInsertTemplate => 'Sablon beszúrása';
+  @override
   String get commandInsertColumns => 'Hasábok beszúrása';
 
   @override

@@ -3774,6 +3774,8 @@ final class MacedonianStrings extends Strings {
       'Ред $line од $lines. Внесете број на ред или ред:колона.';
 
   @override
+  String get commandInsertTemplate => 'Вметни шаблон';
+  @override
   String get commandInsertColumns => 'Вметни колони';
 
   @override

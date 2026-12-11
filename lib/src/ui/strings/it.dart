@@ -3775,6 +3775,8 @@ final class ItalianStrings extends Strings {
       'Riga $line di $lines. Scrivi un numero di riga, o riga:colonna.';
 
   @override
+  String get commandInsertTemplate => 'Inserisci modello';
+  @override
   String get commandInsertColumns => 'Inserisci colonne';
 
   @override

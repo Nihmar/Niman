@@ -3741,6 +3741,8 @@ final class IcelandicStrings extends Strings {
       'Lína $line af $lines. Sláðu inn línunúmer, eða lína:dálkur.';
 
   @override
+  String get commandInsertTemplate => 'Setja inn smíð';
+  @override
   String get commandInsertColumns => 'Setja inn dálka';
 
   @override

@@ -3769,6 +3769,8 @@ final class FinnishStrings extends Strings {
       'Rivi $line / $lines. Kirjoita rivin numero tai rivi:sarake.';
 
   @override
+  String get commandInsertTemplate => 'Lisää mallipohja';
+  @override
   String get commandInsertColumns => 'Lisää sarakkeet';
 
   @override

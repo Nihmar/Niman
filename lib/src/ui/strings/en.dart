@@ -3695,6 +3695,8 @@ final class EnglishStrings extends Strings {
       'Line $line of $lines. Type a line number, or line:column.';
 
   @override
+  String get commandInsertTemplate => 'Insert template';
+  @override
   String get commandInsertColumns => 'Insert columns';
 
   @override

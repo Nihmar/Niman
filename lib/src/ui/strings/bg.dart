@@ -3760,6 +3760,8 @@ final class BulgarianStrings extends Strings {
       'Ред $line от $lines. Въведете номер на ред или ред:колона.';
 
   @override
+  String get commandInsertTemplate => 'Вмъкни шаблон';
+  @override
   String get commandInsertColumns => 'Вмъкни колони';
 
   @override

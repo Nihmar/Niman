@@ -3796,6 +3796,8 @@ final class SpanishStrings extends Strings {
       'Línea $line de $lines. Escribe un número de línea, o línea:columna.';
 
   @override
+  String get commandInsertTemplate => 'Insertar plantilla';
+  @override
   String get commandInsertColumns => 'Insertar columnas';
 
   @override

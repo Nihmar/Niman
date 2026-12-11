@@ -3785,6 +3785,8 @@ final class BelarusianStrings extends Strings {
       'Радок $line з $lines. Увядзіце нумар радка або радок:слупок.';
 
   @override
+  String get commandInsertTemplate => 'Уставіць шаблон';
+  @override
   String get commandInsertColumns => 'Уставіць слупкі';
 
   @override

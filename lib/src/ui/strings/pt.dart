@@ -3766,6 +3766,8 @@ final class PortugueseStrings extends Strings {
       'Linha $line de $lines. Digite um número de linha ou linha:coluna.';
 
   @override
+  String get commandInsertTemplate => 'Inserir modelo';
+  @override
   String get commandInsertColumns => 'Inserir colunas';
 
   @override

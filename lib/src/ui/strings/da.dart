@@ -3721,6 +3721,8 @@ final class DanishStrings extends Strings {
       'Linje $line af $lines. Skriv et linjenummer eller linje:kolonne.';
 
   @override
+  String get commandInsertTemplate => 'Indsæt skabelon';
+  @override
   String get commandInsertColumns => 'Indsæt kolonner';
 
   @override

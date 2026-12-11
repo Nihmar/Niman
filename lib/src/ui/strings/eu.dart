@@ -3783,6 +3783,8 @@ final class BasqueStrings extends Strings {
       'Lerroa: $line / $lines. Idatzi lerro-zenbaki bat, edo lerroa:zutabea.';
 
   @override
+  String get commandInsertTemplate => 'Txertatu txantiloia';
+  @override
   String get commandInsertColumns => 'Txertatu zutabeak';
 
   @override

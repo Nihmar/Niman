@@ -3436,6 +3436,8 @@ final class JapaneseStrings extends Strings {
       '$line / $lines 行目。行番号、または 行:桁 を入力します。';
 
   @override
+  String get commandInsertTemplate => 'テンプレートを挿入';
+  @override
   String get commandInsertColumns => '段組みを挿入';
 
   @override

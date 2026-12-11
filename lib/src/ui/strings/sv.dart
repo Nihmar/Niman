@@ -3756,6 +3756,8 @@ final class SwedishStrings extends Strings {
       'Rad $line av $lines. Skriv ett radnummer, eller rad:kolumn.';
 
   @override
+  String get commandInsertTemplate => 'Infoga mall';
+  @override
   String get commandInsertColumns => 'Infoga kolumner';
 
   @override

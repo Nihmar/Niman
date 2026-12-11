@@ -3803,6 +3803,8 @@ final class CatalanStrings extends Strings {
       'Línia $line de $lines. Escriviu un número de línia o línia:columna.';
 
   @override
+  String get commandInsertTemplate => 'Insereix una plantilla';
+  @override
   String get commandInsertColumns => 'Insereix columnes';
 
   @override

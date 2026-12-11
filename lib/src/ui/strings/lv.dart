@@ -3736,6 +3736,8 @@ final class LatvianStrings extends Strings {
       'Rinda $line no $lines. Ievadiet rindas numuru vai rinda:kolonna.';
 
   @override
+  String get commandInsertTemplate => 'Ievietot šablonu';
+  @override
   String get commandInsertColumns => 'Ievietot kolonnas';
 
   @override

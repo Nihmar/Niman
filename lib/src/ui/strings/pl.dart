@@ -3800,6 +3800,8 @@ final class PolishStrings extends Strings {
       'Wiersz $line z $lines. Wpisz numer wiersza lub wiersz:kolumna.';
 
   @override
+  String get commandInsertTemplate => 'Wstaw szablon';
+  @override
   String get commandInsertColumns => 'Wstaw kolumny';
 
   @override

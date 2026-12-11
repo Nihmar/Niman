@@ -3785,6 +3785,8 @@ final class LithuanianStrings extends Strings {
       'Eilutė $line iš $lines. Įveskite eilutės numerį arba eilutė:stulpelis.';
 
   @override
+  String get commandInsertTemplate => 'Įterpti šabloną';
+  @override
   String get commandInsertColumns => 'Įterpti stulpelius';
 
   @override

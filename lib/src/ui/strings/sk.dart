@@ -3753,6 +3753,8 @@ final class SlovakStrings extends Strings {
       'Riadok $line z $lines. Zadajte číslo riadka alebo riadok:stĺpec.';
 
   @override
+  String get commandInsertTemplate => 'Vložiť šablónu';
+  @override
   String get commandInsertColumns => 'Vložiť stĺpce';
 
   @override

@@ -3696,6 +3696,8 @@ final class HindiStrings extends Strings {
       'पंक्ति $line / $lines. पंक्ति संख्या लिखें, या पंक्ति:स्तंभ।';
 
   @override
+  String get commandInsertTemplate => 'टेम्पलेट डालें';
+  @override
   String get commandInsertColumns => 'स्तंभ डालें';
 
   @override

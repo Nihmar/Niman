@@ -3770,6 +3770,8 @@ final class CroatianStrings extends Strings {
       'Redak $line od $lines. Upišite broj retka ili redak:stupac.';
 
   @override
+  String get commandInsertTemplate => 'Umetni predložak';
+  @override
   String get commandInsertColumns => 'Umetni stupce';
 
   @override

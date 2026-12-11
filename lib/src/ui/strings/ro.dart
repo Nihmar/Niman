@@ -3808,6 +3808,8 @@ final class RomanianStrings extends Strings {
       'Introduceți un număr de linie sau linie:coloană.';
 
   @override
+  String get commandInsertTemplate => 'Inserează un șablon';
+  @override
   String get commandInsertColumns => 'Inserează coloane';
 
   @override

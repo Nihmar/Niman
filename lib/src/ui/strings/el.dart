@@ -3866,6 +3866,8 @@ final class GreekStrings extends Strings {
       'Γραμμή $line από $lines. Πληκτρολογήστε αριθμό γραμμής ή γραμμή:στήλη.';
 
   @override
+  String get commandInsertTemplate => 'Εισαγωγή προτύπου';
+  @override
   String get commandInsertColumns => 'Εισαγωγή στηλών';
 
   @override

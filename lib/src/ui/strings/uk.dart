@@ -3785,6 +3785,8 @@ final class UkrainianStrings extends Strings {
       'Рядок $line з $lines. Введіть номер рядка або рядок:стовпець.';
 
   @override
+  String get commandInsertTemplate => 'Вставити шаблон';
+  @override
   String get commandInsertColumns => 'Вставити стовпці';
 
   @override

@@ -3856,6 +3856,8 @@ final class FrenchStrings extends Strings {
       'Ligne $line sur $lines. Saisissez un numéro de ligne, ou ligne:colonne.';
 
   @override
+  String get commandInsertTemplate => 'Insérer un modèle';
+  @override
   String get commandInsertColumns => 'Insérer des colonnes';
 
   @override

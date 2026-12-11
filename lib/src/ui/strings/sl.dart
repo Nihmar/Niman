@@ -3767,6 +3767,8 @@ final class SlovenianStrings extends Strings {
       'Vrstica $line od $lines. Vnesite številko vrstice ali vrstica:stolpec.';
 
   @override
+  String get commandInsertTemplate => 'Vstavi predlogo';
+  @override
   String get commandInsertColumns => 'Vstavi stolpce';
 
   @override

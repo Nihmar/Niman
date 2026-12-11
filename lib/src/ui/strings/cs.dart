@@ -3742,6 +3742,8 @@ final class CzechStrings extends Strings {
       'Řádek $line z $lines. Zadejte číslo řádku nebo řádek:sloupec.';
 
   @override
+  String get commandInsertTemplate => 'Vložit šablonu';
+  @override
   String get commandInsertColumns => 'Vložit sloupce';
 
   @override

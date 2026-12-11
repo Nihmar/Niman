@@ -3773,6 +3773,8 @@ final class AlbanianStrings extends Strings {
       'Shkruani një numër rreshti ose rreshti:kolona.';
 
   @override
+  String get commandInsertTemplate => 'Fut shabllon';
+  @override
   String get commandInsertColumns => 'Fut kolona';
 
   @override

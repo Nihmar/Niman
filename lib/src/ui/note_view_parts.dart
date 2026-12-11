@@ -363,6 +363,10 @@ final class NoteViewParts {
       final move? => () => move(handle()),
       null => null,
     },
+    insertTemplate: () => switch (view.onInsertTemplate) {
+      final insert? => () => insert(handle()),
+      null => null,
+    },
     libraryRoot: () => view.services.imageRoot,
     pickImage: () =>
         view.services.pickImagePath?.call() ?? NoteEditCommands.pickImageFile(),

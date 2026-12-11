@@ -163,6 +163,10 @@ enum AppCommand {
   /// Paste the clipboard's HTML as Markdown at the caret (#531).
   pasteAsMarkdown,
 
+  /// Write one of the library's templates at the caret of the open note
+  /// (#1466).
+  insertTemplate,
+
   /// Move the lines the selection touches one place up (#1391).
   moveLineUp,
 
@@ -691,6 +695,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.convertListToMindMap => AppStrings.commandConvertListToMindMap,
   AppCommand.moveToTasks => AppStrings.moveToTasks,
   AppCommand.pasteAsMarkdown => AppStrings.pasteAsMarkdown,
+  AppCommand.insertTemplate => AppStrings.commandInsertTemplate,
   AppCommand.moveLineUp => AppStrings.commandMoveLineUp,
   AppCommand.moveLineDown => AppStrings.commandMoveLineDown,
   AppCommand.duplicateLineUp => AppStrings.commandDuplicateLineUp,
