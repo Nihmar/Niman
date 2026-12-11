@@ -1077,6 +1077,24 @@ final class ChineseStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) => '只列出前 $limit 条 — 搜索该标签以缩小范围';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => '重命名标签';
+  @override
+  String get tagRenameField => '新名称';
+  @override
+  String tagRenameCount(int notes) => '将改写 $notes 篇笔记';
+  @override
+  String tagRenameMerge(String tag) => '#$tag 已存在：两个标签将被合并';
+  @override
+  String get tagRenameMergeAction => '合并';
+  @override
+  String get tagRenameInvalid => '标签由字母、数字、_ 和 - 组成，层级之间用 / 分隔';
+  @override
+  String tagRenameDone(String tag, int notes) => '已在 $notes 篇笔记中重命名为 #$tag';
+  @override
+  String tagRenameFailed(int failed) => '（$failed 篇无法写入）';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => '未找到链接目标';

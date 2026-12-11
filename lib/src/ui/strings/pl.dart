@@ -1155,6 +1155,27 @@ final class PolishStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Pokażono tylko pierwsze $limit — wyszukaj tag, aby zawęzić';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Zmień nazwę tagu';
+  @override
+  String get tagRenameField => 'Nowa nazwa';
+  @override
+  String tagRenameCount(int notes) => 'Zostanie zmienionych notatek: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag już istnieje: oba tagi zostaną scalone';
+  @override
+  String get tagRenameMergeAction => 'Scal';
+  @override
+  String get tagRenameInvalid =>
+      'Tag składa się z liter, cyfr, _ i -, z / między częściami';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Zmieniono nazwę na #$tag w notatkach: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (nie udało się zapisać: $failed)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Nie znaleziono linku';

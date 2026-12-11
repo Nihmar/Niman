@@ -1145,6 +1145,27 @@ final class CzechStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Zobrazují se pouze první $limit — vyhledejte štítek pro omezení';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Přejmenovat štítek';
+  @override
+  String get tagRenameField => 'Nový název';
+  @override
+  String tagRenameCount(int notes) => 'Bude přepsáno poznámek: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag už existuje: oba štítky budou sloučeny';
+  @override
+  String get tagRenameMergeAction => 'Sloučit';
+  @override
+  String get tagRenameInvalid =>
+      'Štítek tvoří písmena, číslice, _ a -, mezi částmi /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Přejmenováno na #$tag v poznámkách: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (nepodařilo se zapsat: $failed)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Odkaz nebyl nalezen';

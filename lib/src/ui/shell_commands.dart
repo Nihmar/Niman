@@ -44,6 +44,7 @@ import 'package:niman/src/ui/shell_windows.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
 import 'package:niman/src/ui/shell_zen.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/tag_rename_flow.dart';
 import 'package:niman/src/ui/tour/tour_host.dart';
 import 'package:niman/src/ui/welcome/welcome_gate.dart';
 import 'package:niman/src/workspace/workspace.dart';
@@ -381,6 +382,13 @@ final class ShellCommands {
       AppCommand.convertHtml: () => unawaited(_convertHtml()),
       AppCommand.exportLibrary: () =>
           unawaited(exportFlow.runFolderExport(context(), '', library: true)),
+      AppCommand.renameTag: () => unawaited(
+        TagRenameFlow(
+          session: controller,
+          saveOpen: rows.saveOpen,
+          onRewritten: () => rows.unsaved?.notifyDiskChanged(const {}),
+        ).runPicked(context()),
+      ),
       AppCommand.markdownCheatsheet: () =>
           unawaited(noteActions.openCheatsheet()),
       AppCommand.welcomeTour: () => unawaited(resumeTour(context(), ref)),

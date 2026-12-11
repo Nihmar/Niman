@@ -1149,6 +1149,27 @@ final class PortugueseStrings extends Strings {
       'Somente as primeiras $limit estão listadas — busque a tag para '
       'restringir';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Renomear tag';
+  @override
+  String get tagRenameField => 'Novo nome';
+  @override
+  String tagRenameCount(int notes) => '$notes nota(s) serão reescritas';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag já existe: as duas tags serão mescladas';
+  @override
+  String get tagRenameMergeAction => 'Mesclar';
+  @override
+  String get tagRenameInvalid =>
+      'Uma tag é feita de letras, dígitos, _ e -, com / entre as partes';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Renomeada para #$tag em $notes nota(s)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed não puderam ser gravadas)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Link não encontrado';

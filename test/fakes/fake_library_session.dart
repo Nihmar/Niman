@@ -40,6 +40,7 @@ import 'package:niman/src/library/library_tree.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/library/note_relocation.dart';
+import 'package:niman/src/library/note_rewrites.dart';
 import 'package:niman/src/library/note_save_result.dart';
 import 'package:niman/src/library/note_write_stream.dart';
 import 'package:niman/src/library/session.dart';
@@ -1658,6 +1659,30 @@ final class FakeLibrarySession
     );
     row.content = text;
     _bump();
+  }
+
+  /// Every [rewriteNotes] call's paths, in order.
+  final List<List<String>> rewrites = [];
+
+  @override
+  Future<RewriteReport> rewriteNotes(
+    List<String> paths,
+    NoteTextRewrite rewrite, {
+    FlushOpenNotes? flushOpen,
+    LinkRewriteProgress? onProgress,
+  }) async {
+    rewrites.add(paths);
+    var changed = 0;
+    for (final path in paths) {
+      if (flushOpen != null) await flushOpen();
+      final row = _requireRow(path);
+      final next = await rewrite(path, row.content);
+      if (next == null || next == row.content) continue;
+      _saved(path, next);
+      changed++;
+    }
+    onProgress?.call(paths.length, paths.length);
+    return RewriteReport(changed: changed, failed: const []);
   }
 
   @override

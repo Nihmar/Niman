@@ -1144,6 +1144,27 @@ final class BelarusianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Паказаны толькі першыя $limit — пошукайце па метцы, каб звузіць';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Перайменаваць тэг';
+  @override
+  String get tagRenameField => 'Новая назва';
+  @override
+  String tagRenameCount(int notes) => 'Будзе перапісана нататак: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag ужо існуе: абодва тэгі будуць аб’яднаны';
+  @override
+  String get tagRenameMergeAction => 'Аб’яднаць';
+  @override
+  String get tagRenameInvalid =>
+      'Тэг складаецца з літар, лічбаў, _ і -, з / паміж часткамі';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Перайменавана ў #$tag у нататках: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (не ўдалося запісаць: $failed)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Спасылка не знойдзена';

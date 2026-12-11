@@ -1148,6 +1148,27 @@ final class BasqueStrings extends Strings {
       'Lehenengo $limit bakarrik daude ikusgai — bilatu etiketa '
       'mugatzeko';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Aldatu etiketaren izena';
+  @override
+  String get tagRenameField => 'Izen berria';
+  @override
+  String tagRenameCount(int notes) => '$notes ohar berridatziko dira';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag badago jada: bi etiketak batuko dira';
+  @override
+  String get tagRenameMergeAction => 'Batu';
+  @override
+  String get tagRenameInvalid =>
+      'Etiketa letrek, zifrek, _ eta - ikurrek osatzen dute, atalen artean /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      '#$tag izenez aldatu da $notes oharretan';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed ezin izan dira idatzi)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Ez da estekarik aurkitu';

@@ -10,6 +10,8 @@ import 'package:niman/src/search/tag_repo.dart';
 import 'package:niman/src/ui/indexing_notice.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/tag_rename_flow.dart';
+import 'package:niman/src/ui/unsaved_notes.dart';
 
 /// The Tags screen (T-M3-06): the tag list with counts, and per tag the
 /// notes carrying it (path order) that open on tap.
@@ -29,6 +31,7 @@ final class TagsScreen extends StatefulWidget {
     this.sourceOverride,
     this.requests,
     this.tree = false,
+    this.unsavedTracker,
     super.key,
   });
 
@@ -53,6 +56,11 @@ final class TagsScreen extends StatefulWidget {
   /// sidebar's shape. False keeps the two-level drill-down a phone uses.
   final bool tree;
 
+  /// The open notes' unsaved edits (#1459): a rename of a tag saves them
+  /// before it rewrites the files, and tells the open notes of the change.
+  /// Null renames the tag on disk alone.
+  final UnsavedTracker? unsavedTracker;
+
   @override
   State<TagsScreen> createState() => _TagsScreenState();
 }
@@ -74,6 +82,14 @@ final class _TagsScreenState extends State<TagsScreen> {
   /// (the wide sidebar, a kept-alive tab), so what it read goes stale as
   /// notes are tagged, untagged and deleted.
   StreamSubscription<int>? _indexChanges;
+
+  /// Renames a tag across the library (#1459).
+  late final TagRenameFlow _rename = TagRenameFlow(
+    session: widget.controller,
+    sourceOverride: widget.sourceOverride,
+    saveOpen: () => widget.unsavedTracker?.saveAll() ?? Future<void>.value(),
+    onRewritten: () => widget.unsavedTracker?.notifyDiskChanged(const {}),
+  );
 
   /// Whether a [_refresh] is reading, and whether another change came in
   /// meanwhile: changes arriving during a read are answered by one more.
@@ -220,7 +236,11 @@ final class _TagsScreenState extends State<TagsScreen> {
 
   /// The view's header: the way back — to the search view, or to the tag
   /// list — and what the view is.
-  Widget _header(String title, {required VoidCallback onBack}) => Padding(
+  Widget _header(
+    String title, {
+    required VoidCallback onBack,
+    String? renamable,
+  }) => Padding(
     padding: const EdgeInsets.fromLTRB(4, 4, 12, 4),
     child: Row(
       children: [
@@ -238,9 +258,46 @@ final class _TagsScreenState extends State<TagsScreen> {
             overflow: TextOverflow.ellipsis,
           ),
         ),
+        if (renamable != null)
+          IconButton(
+            key: const Key('tag-rename'),
+            tooltip: AppStrings.tagRenameTitle,
+            icon: const Icon(Icons.drive_file_rename_outline),
+            onPressed: () => unawaited(_rename.run(context, renamable)),
+          ),
       ],
     ),
   );
+
+  /// [row], a tag's line, with the rename on a long press or a secondary
+  /// click (#1459): the line's own tap opens the tag.
+  Widget _renamable(String tag, Widget row) {
+    Future<void> menu(Offset at) async {
+      final overlay =
+          Overlay.of(context).context.findRenderObject()! as RenderBox;
+      final chosen = await showMenu<bool>(
+        context: context,
+        position: RelativeRect.fromRect(
+          at & const Size(1, 1),
+          Offset.zero & overlay.size,
+        ),
+        items: [
+          PopupMenuItem<bool>(
+            key: const Key('tag-rename-item'),
+            value: true,
+            child: Text(AppStrings.tagRenameTitle),
+          ),
+        ],
+      );
+      if (chosen == true && mounted) await _rename.run(context, tag);
+    }
+
+    return GestureDetector(
+      onLongPressStart: (details) => unawaited(menu(details.globalPosition)),
+      onSecondaryTapUp: (details) => unawaited(menu(details.globalPosition)),
+      child: row,
+    );
+  }
 
   /// The phone's first level: every tag, most used first.
   Widget _tagList() => Column(
@@ -279,17 +336,20 @@ final class _TagsScreenState extends State<TagsScreen> {
       itemCount: counts.length,
       itemBuilder: (context, index) {
         final tag = counts[index];
-        return ListTile(
-          key: Key('tag-$index'),
-          leading: const Icon(Icons.sell_outlined),
-          title: Text('#${tag.name}'),
-          trailing: Text(
-            '${tag.count}',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+        return _renamable(
+          tag.name,
+          ListTile(
+            key: Key('tag-$index'),
+            leading: const Icon(Icons.sell_outlined),
+            title: Text('#${tag.name}'),
+            trailing: Text(
+              '${tag.count}',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
+            onTap: () => unawaited(_openTag(tag.name)),
           ),
-          onTap: () => unawaited(_openTag(tag.name)),
         );
       },
     );
@@ -401,33 +461,36 @@ final class _TagsScreenState extends State<TagsScreen> {
     bool hasChildren,
   ) {
     final theme = Theme.of(context);
-    return ListTile(
-      key: Key('tag-node-$tag'),
-      dense: true,
-      contentPadding: EdgeInsetsDirectional.only(
-        start: 4 + depth * 14,
-        end: 12,
+    return _renamable(
+      tag,
+      ListTile(
+        key: Key('tag-node-$tag'),
+        dense: true,
+        contentPadding: EdgeInsetsDirectional.only(
+          start: 4 + depth * 14,
+          end: 12,
+        ),
+        leading: Icon(
+          hasChildren
+              ? (open ? Icons.expand_more : Icons.chevron_right)
+              : Icons.sell_outlined,
+          size: 18,
+        ),
+        title: Text(
+          tag.substring(tag.lastIndexOf('/') + 1),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        trailing: count > 0
+            ? Text(
+                '$count',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              )
+            : null,
+        onTap: () => unawaited(_toggleTag(tag)),
       ),
-      leading: Icon(
-        hasChildren
-            ? (open ? Icons.expand_more : Icons.chevron_right)
-            : Icons.sell_outlined,
-        size: 18,
-      ),
-      title: Text(
-        tag.substring(tag.lastIndexOf('/') + 1),
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
-      trailing: count > 0
-          ? Text(
-              '$count',
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            )
-          : null,
-      onTap: () => unawaited(_toggleTag(tag)),
     );
   }
 
@@ -461,7 +524,7 @@ final class _TagsScreenState extends State<TagsScreen> {
 
   Widget _noteList(String tag) => Column(
     children: [
-      _header('#$tag', onBack: _backToTags),
+      _header('#$tag', onBack: _backToTags, renamable: tag),
       Expanded(child: _notesOf(tag)),
     ],
   );

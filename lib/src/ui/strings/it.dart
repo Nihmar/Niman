@@ -1155,6 +1155,27 @@ final class ItalianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Sono elencate solo le prime $limit — cerca il tag per restringere';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Rinomina tag';
+  @override
+  String get tagRenameField => 'Nuovo nome';
+  @override
+  String tagRenameCount(int notes) => '$notes note verranno riscritte';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag esiste già: i due tag verranno uniti';
+  @override
+  String get tagRenameMergeAction => 'Unisci';
+  @override
+  String get tagRenameInvalid =>
+      'Un tag è fatto di lettere, cifre, _ e -, con / tra le sue parti';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Rinominato in #$tag in $notes note';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed non scrivibili)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Link non trovato';

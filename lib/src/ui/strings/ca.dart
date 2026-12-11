@@ -1156,6 +1156,27 @@ final class CatalanStrings extends Strings {
       'Només es mostren les primeres $limit — busca l’etiqueta per '
       'limitar';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => "Canvia el nom de l'etiqueta";
+  @override
+  String get tagRenameField => 'Nom nou';
+  @override
+  String tagRenameCount(int notes) => 'Es reescriuran $notes nota/notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag ja existeix: les dues etiquetes es fusionaran';
+  @override
+  String get tagRenameMergeAction => 'Fusiona';
+  @override
+  String get tagRenameInvalid =>
+      'Una etiqueta es compon de lletres, dígits, _ i -, amb / entre les parts';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Reanomenada a #$tag en $notes nota/notes';
+  @override
+  String tagRenameFailed(int failed) => " ($failed no s'han pogut escriure)";
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'No s’ha trobat l’enllaç';

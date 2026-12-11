@@ -865,6 +865,17 @@ final class AppStrings {
   /// the list shows (T-M6-01).
   static String tagsNotesCapped(int limit) => _s.tagsNotesCapped(limit);
 
+  // Renaming and merging a tag (#1459).
+  static String get tagRenameTitle => _s.tagRenameTitle;
+  static String get tagRenameField => _s.tagRenameField;
+  static String tagRenameCount(int notes) => _s.tagRenameCount(notes);
+  static String tagRenameMerge(String tag) => _s.tagRenameMerge(tag);
+  static String get tagRenameMergeAction => _s.tagRenameMergeAction;
+  static String get tagRenameInvalid => _s.tagRenameInvalid;
+  static String tagRenameDone(String tag, int notes) =>
+      _s.tagRenameDone(tag, notes);
+  static String tagRenameFailed(int failed) => _s.tagRenameFailed(failed);
+
   // Link navigation (T-M3-07).
   static String get unresolvedLinkTitle => _s.unresolvedLinkTitle;
   static String get headingNotFoundTitle => _s.headingNotFoundTitle;

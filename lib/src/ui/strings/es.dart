@@ -1154,6 +1154,27 @@ final class SpanishStrings extends Strings {
       'Solo se listan las primeras $limit — busca la etiqueta para '
       'restringir';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Renombrar etiqueta';
+  @override
+  String get tagRenameField => 'Nuevo nombre';
+  @override
+  String tagRenameCount(int notes) => 'Se reescribirán $notes nota(s)';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag ya existe: las dos etiquetas se fusionarán';
+  @override
+  String get tagRenameMergeAction => 'Fusionar';
+  @override
+  String get tagRenameInvalid =>
+      'Una etiqueta se compone de letras, dígitos, _ y -, con / entre sus partes';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Renombrada a #$tag en $notes nota(s)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed no se pudieron escribir)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Enlace no encontrado';

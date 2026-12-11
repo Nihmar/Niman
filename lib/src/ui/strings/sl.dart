@@ -1151,6 +1151,27 @@ final class SlovenianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Prikazani so samo prvi $limit — poiščite oznako za omejitev';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Preimenuj oznako';
+  @override
+  String get tagRenameField => 'Novo ime';
+  @override
+  String tagRenameCount(int notes) => 'Prepisanih bo zapiskov: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag že obstaja: oznaki bosta združeni';
+  @override
+  String get tagRenameMergeAction => 'Združi';
+  @override
+  String get tagRenameInvalid =>
+      'Oznaka je sestavljena iz črk, števk, _ in -, med deli pa je /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Preimenovano v #$tag v zapiskih: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (ni bilo mogoče zapisati: $failed)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Povezava ni bila najdena';

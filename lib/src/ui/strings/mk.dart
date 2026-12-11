@@ -1155,6 +1155,27 @@ final class MacedonianStrings extends Strings {
       'Се наведуваат само првите $limit — барајте ја ознаката за да '
       'сузите';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Преименувај ознака';
+  @override
+  String get tagRenameField => 'Ново име';
+  @override
+  String tagRenameCount(int notes) => 'Ќе се препишат белешки: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag веќе постои: двете ознаки ќе се спојат';
+  @override
+  String get tagRenameMergeAction => 'Спои';
+  @override
+  String get tagRenameInvalid =>
+      'Ознаката се состои од букви, цифри, _ и -, со / меѓу деловите';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Преименувано во #$tag во белешки: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (не можеше да се запишат: $failed)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Врската не е пронајдена';

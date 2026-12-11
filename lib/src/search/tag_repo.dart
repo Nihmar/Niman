@@ -42,6 +42,11 @@ abstract interface class TagSource {
   /// The first [limit] notes carrying [tag] (normalized — no `#`), in
   /// path order.
   Future<List<Note>> notesWithTag(String tag, {int limit});
+
+  /// The library-relative paths of every note carrying [tag] or a tag
+  /// nested under it (`tag/x`), in path order — what a rename of the tag
+  /// rewrites (#1459). Read off the tag index, never from the notes.
+  Future<List<String>> pathsUnderTag(String tag);
 }
 
 /// The tag side of the search data (T-M3-04/T-M3-06).
@@ -70,6 +75,27 @@ final class TagRepo implements TagSource {
       for (final row in rows)
         TagCount(name: row.read<String>('tag'), count: row.read<int>('c')),
     ];
+  }
+
+  @override
+  Future<List<String>> pathsUnderTag(String tag) async {
+    // `tag` itself, and the range `tag/` .. `tag0` (`0` follows `/`), which
+    // the primary key's leading column serves: no LIKE, no escaping.
+    final rows = await _db
+        .customSelect(
+          'SELECT DISTINCT notes.path FROM note_tags '
+          'JOIN notes ON notes.id = note_tags.note_id '
+          'WHERE note_tags.tag = ?1 '
+          'OR (note_tags.tag >= ?2 AND note_tags.tag < ?3) '
+          'ORDER BY notes.path',
+          variables: [
+            Variable.withString(tag),
+            Variable.withString('$tag/'),
+            Variable.withString('${tag}0'),
+          ],
+        )
+        .get();
+    return [for (final row in rows) row.read<String>('path')];
   }
 
   @override

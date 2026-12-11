@@ -247,6 +247,33 @@ body are read the same way, so the same tag written either way is one tag.
 A `#` inside a web address (`https://example.com/#top`) is part of the
 address, not a tag, and so is a `$` there, not a formula.
 
+### Renaming or merging a tag
+
+A long press (or a right click) on a tag in the tag list offers **Rename
+tag**; the pencil beside a tag's name, once its notes are open, does the same,
+and so does the palette's **Rename tag**, which asks which tag first. The
+dialog asks for the new name and says how many notes will be rewritten before
+anything is touched: the tag's notes come from the tag index, with no scan of
+the library.
+
+The tag and every tag nested under it follow: renaming `work` to `job` takes
+`#work/plans` to `#job/plans`. In each note the frontmatter `tags:` and every
+inline `#tag` are rewritten, and nothing else in the note moves: the list's
+style, its quotes and comments stay, a `#work` inside a code span, a code
+block or a link address is left alone, and the line endings are kept.
+
+When the new name is a tag already, the dialog says so and the button reads
+**Merge**: the notes of both carry the one tag afterwards (a note that had
+both keeps the name twice, which the tag list counts once). A name may hold
+letters, digits, `_` and `-`, with `/` between its parts.
+
+The notes are written the way a rename's rewrite of links writes them: each
+keeps the text it had as a *Replace* version in its [history](#history), so a
+rename is undone note by note, the index and the sync follow, and the notes
+open in an editor have their unsaved edits saved first and show the new text
+afterwards. A note that cannot be written is counted in the message that ends
+the rename and left as it was; the others go on.
+
 ## The tree
 
 The tree — the left column on a wide window, the Files tab on a phone —

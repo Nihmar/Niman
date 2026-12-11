@@ -1147,6 +1147,26 @@ final class LithuanianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Rodomos tik pirmos $limit – ieškokite žymos, kad susiaurintumėte';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Pervadinti žymą';
+  @override
+  String get tagRenameField => 'Naujas pavadinimas';
+  @override
+  String tagRenameCount(int notes) => 'Bus perrašyta užrašų: $notes';
+  @override
+  String tagRenameMerge(String tag) => '#$tag jau yra: abi žymos bus sujungtos';
+  @override
+  String get tagRenameMergeAction => 'Sujungti';
+  @override
+  String get tagRenameInvalid =>
+      'Žymą sudaro raidės, skaitmenys, _ ir -, dalis skiria /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Pervardyta į #$tag užrašuose: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (nepavyko įrašyti: $failed)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Nuoroda nerasta';

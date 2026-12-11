@@ -1149,6 +1149,27 @@ final class BosnianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Navedeno je samo prvih $limit — pretražite oznaku da suzite';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Preimenuj oznaku';
+  @override
+  String get tagRenameField => 'Novo ime';
+  @override
+  String tagRenameCount(int notes) => 'Bit će prepisano bilješki: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag već postoji: obje oznake bit će spojene';
+  @override
+  String get tagRenameMergeAction => 'Spoji';
+  @override
+  String get tagRenameInvalid =>
+      'Oznaka se sastoji od slova, cifara, _ i -, s / između dijelova';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Preimenovano u #$tag u bilješkama: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (nije moguće zapisati: $failed)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Veza nije pronađena';

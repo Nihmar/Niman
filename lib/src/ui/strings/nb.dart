@@ -1140,6 +1140,27 @@ final class NorwegianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Kun de første $limit vises — søk taggen for å innskrenke';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Gi nytt navn til tagg';
+  @override
+  String get tagRenameField => 'Nytt navn';
+  @override
+  String tagRenameCount(int notes) => '$notes notat(er) skrives om';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag finnes allerede: de to taggene slås sammen';
+  @override
+  String get tagRenameMergeAction => 'Slå sammen';
+  @override
+  String get tagRenameInvalid =>
+      'En tagg består av bokstaver, sifre, _ og -, med / mellom delene';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Omdøpt til #$tag i $notes notat(er)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed kunne ikke skrives)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Lenken ble ikke funnet';

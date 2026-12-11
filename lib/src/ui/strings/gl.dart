@@ -1148,6 +1148,27 @@ final class GalicianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Só se mostran as primeiras $limit — busca a etiqueta para limitar';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Renomear etiqueta';
+  @override
+  String get tagRenameField => 'Nome novo';
+  @override
+  String tagRenameCount(int notes) => 'Reescribiranse $notes nota(s)';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag xa existe: as dúas etiquetas fusionaranse';
+  @override
+  String get tagRenameMergeAction => 'Fusionar';
+  @override
+  String get tagRenameInvalid =>
+      'Unha etiqueta compónse de letras, díxitos, _ e -, con / entre as partes';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Renomeada a #$tag en $notes nota(s)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed non se puideron escribir)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Non se encontrou o enlace';

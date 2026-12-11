@@ -1146,6 +1146,27 @@ final class UkrainianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Показано лише перші $limit — пошукайте за міткою, щоб звузити';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Перейменувати тег';
+  @override
+  String get tagRenameField => 'Нова назва';
+  @override
+  String tagRenameCount(int notes) => 'Буде переписано нотаток: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag уже існує: обидва теги буде об’єднано';
+  @override
+  String get tagRenameMergeAction => 'Об’єднати';
+  @override
+  String get tagRenameInvalid =>
+      'Тег складається з літер, цифр, _ і -, із / між частинами';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Перейменовано на #$tag у нотатках: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (не вдалося записати: $failed)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Посилання не знайдено';

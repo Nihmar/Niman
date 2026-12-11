@@ -1145,6 +1145,27 @@ final class AlbanianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Shfaqen vetëm $limit të parat — kërkoni etiketën për ta ngjerrë';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Riemërto etiketën';
+  @override
+  String get tagRenameField => 'Emri i ri';
+  @override
+  String tagRenameCount(int notes) => 'Do të rishkruhen $notes shënime';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag ekziston tashmë: të dyja etiketat do të bashkohen';
+  @override
+  String get tagRenameMergeAction => 'Bashko';
+  @override
+  String get tagRenameInvalid =>
+      'Një etiketë përbëhet nga shkronja, shifra, _ dhe -, me / mes pjesëve';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'U riemërtua në #$tag në $notes shënime';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed nuk u shkruan dot)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => "Lidhja s'u gjet";

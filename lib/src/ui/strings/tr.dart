@@ -1136,6 +1136,27 @@ final class TurkishStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Sadece ilk $limit gösteriliyor — daraltmak için etiketi arayın';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Etiketi yeniden adlandır';
+  @override
+  String get tagRenameField => 'Yeni ad';
+  @override
+  String tagRenameCount(int notes) => '$notes not yeniden yazılacak';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag zaten var: iki etiket birleştirilecek';
+  @override
+  String get tagRenameMergeAction => 'Birleştir';
+  @override
+  String get tagRenameInvalid =>
+      'Etiket harflerden, rakamlardan, _ ve - işaretlerinden oluşur; bölümler arasında / bulunur';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      '$notes notta #$tag olarak yeniden adlandırıldı';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed yazılamadı)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Bağlantı bulunamadı';

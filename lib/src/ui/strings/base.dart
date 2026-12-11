@@ -788,6 +788,16 @@ abstract base class Strings {
   /// the list shows (T-M6-01).
   String tagsNotesCapped(int limit);
 
+  // Renaming and merging a tag (#1459).
+  String get tagRenameTitle;
+  String get tagRenameField;
+  String tagRenameCount(int notes);
+  String tagRenameMerge(String tag);
+  String get tagRenameMergeAction;
+  String get tagRenameInvalid;
+  String tagRenameDone(String tag, int notes);
+  String tagRenameFailed(int failed);
+
   // Link navigation (T-M3-07).
   String get unresolvedLinkTitle;
   String get headingNotFoundTitle;

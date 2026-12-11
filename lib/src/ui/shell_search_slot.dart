@@ -159,6 +159,7 @@ final class _SearchSlotState extends State<SearchSlot> {
                 onOpenNote: widget.onOpenNote,
                 requests: widget.requests,
                 tree: widget.tree,
+                unsavedTracker: widget.unsavedTracker,
                 onBack: () => setState(() => _showTags = false),
               ),
             ),

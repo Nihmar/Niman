@@ -1166,6 +1166,27 @@ final class FrenchStrings extends Strings {
       'Seules les $limit premières sont listées — recherchez l’étiquette '
       'pour restreindre';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Renommer le tag';
+  @override
+  String get tagRenameField => 'Nouveau nom';
+  @override
+  String tagRenameCount(int notes) => '$notes note(s) seront réécrites';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag existe déjà : les deux tags seront fusionnés';
+  @override
+  String get tagRenameMergeAction => 'Fusionner';
+  @override
+  String get tagRenameInvalid =>
+      'Un tag est fait de lettres, chiffres, _ et -, avec / entre ses parties';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Renommé en #$tag dans $notes note(s)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed n’ont pas pu être écrites)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Lien introuvable';

@@ -1138,6 +1138,27 @@ final class EstonianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Kuvatakse ainult esimesed $limit — otsige silti, et kitsendada';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Nimeta silt ümber';
+  @override
+  String get tagRenameField => 'Uus nimi';
+  @override
+  String tagRenameCount(int notes) => 'Ümber kirjutatakse $notes märget';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag on juba olemas: kaks silti liidetakse';
+  @override
+  String get tagRenameMergeAction => 'Liida';
+  @override
+  String get tagRenameInvalid =>
+      'Silt koosneb tähtedest, numbritest, _ ja -, osade vahel /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Nimetatud ümber #$tag: $notes märkmes';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed ei õnnestunud salvestada)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Viidet ei leitud';

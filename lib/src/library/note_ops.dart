@@ -26,6 +26,7 @@ import 'package:niman/src/library/note_pins.dart';
 import 'package:niman/src/library/note_reads.dart';
 import 'package:niman/src/library/note_relocation.dart';
 import 'package:niman/src/library/note_renamer.dart';
+import 'package:niman/src/library/note_rewrites.dart';
 import 'package:niman/src/library/note_save_result.dart';
 import 'package:niman/src/library/note_sync_writes.dart';
 import 'package:niman/src/library/note_trash.dart';
@@ -605,6 +606,27 @@ final class NoteOps implements NoteOperations {
     await writer.save(path, text, forced: HistoryReason.restore);
     _hint(path, SyncOpKind.changed);
   }
+
+  /// The rewrites of many notes at once (#1459).
+  late final NoteRewrites _rewrites = NoteRewrites(
+    writer: writer,
+    readNote: readNote,
+    serialize: _synchronized,
+    hint: _hint,
+  );
+
+  @override
+  Future<RewriteReport> rewriteNotes(
+    List<String> paths,
+    NoteTextRewrite rewrite, {
+    FlushOpenNotes? flushOpen,
+    LinkRewriteProgress? onProgress,
+  }) => _rewrites.apply(
+    paths,
+    rewrite,
+    flushOpen: flushOpen,
+    progress: onProgress,
+  );
 
   /// Deletes [path]: into `.trash/` when the trash toggle is on, hard
   /// delete otherwise.

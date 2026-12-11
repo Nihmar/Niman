@@ -16,6 +16,7 @@ import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/library_tree.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/library/note_relocation.dart';
+import 'package:niman/src/library/note_rewrites.dart';
 import 'package:niman/src/library/note_save_result.dart';
 import 'package:niman/src/library/note_write_stream.dart';
 import 'package:niman/src/links/library_links.dart';
@@ -227,6 +228,21 @@ abstract interface class NoteOperations {
   /// (issue #67), where the text is neither the note's nor the version's
   /// but the two put together.
   Future<void> restoreNoteText(String path, String text);
+
+  /// Rewrites the notes at [paths] with [rewrite], each through the write
+  /// path a rename's rewrite of links takes (#507): read as the disk has it,
+  /// saved — the text it replaces kept as a history version, the index and
+  /// the sync following — a few notes to a turn of the op chain (#1459).
+  ///
+  /// [flushOpen] saves the open notes' unsaved edits before each note is
+  /// read; [onProgress] hears how many notes have been gone through. A note
+  /// that cannot be read or written is in the report, and the rest go on.
+  Future<RewriteReport> rewriteNotes(
+    List<String> paths,
+    NoteTextRewrite rewrite, {
+    FlushOpenNotes? flushOpen,
+    LinkRewriteProgress? onProgress,
+  });
 
   /// Deletes [path] (into `.trash/` while the trash toggle is on).
   Future<void> delete(String path);

@@ -1087,6 +1087,24 @@ final class JapaneseStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) => '最初の $limit 件のみ表示 — タグを検索して絞り込みしてください';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'タグ名を変更';
+  @override
+  String get tagRenameField => '新しい名前';
+  @override
+  String tagRenameCount(int notes) => '$notes 件のノートが書き換えられます';
+  @override
+  String tagRenameMerge(String tag) => '#$tag は既にあります。2 つのタグが統合されます';
+  @override
+  String get tagRenameMergeAction => '統合';
+  @override
+  String get tagRenameInvalid => 'タグは文字、数字、_、- で構成し、階層は / で区切ります';
+  @override
+  String tagRenameDone(String tag, int notes) => '$notes 件のノートで #$tag に変更しました';
+  @override
+  String tagRenameFailed(int failed) => '（$failed 件は書き込めませんでした）';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'リンク先が見つかりません';

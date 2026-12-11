@@ -1156,6 +1156,28 @@ final class GermanStrings extends Strings {
       'Nur die ersten $limit sind aufgelistet — suche den Tag, um zu '
       'filtern';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Tag umbenennen';
+  @override
+  String get tagRenameField => 'Neuer Name';
+  @override
+  String tagRenameCount(int notes) => '$notes Notiz(en) werden umgeschrieben';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag gibt es schon: die beiden Tags werden zusammengeführt';
+  @override
+  String get tagRenameMergeAction => 'Zusammenführen';
+  @override
+  String get tagRenameInvalid =>
+      'Ein Tag besteht aus Buchstaben, Ziffern, _ und -, mit / zwischen den Teilen';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'In $notes Notiz(en) in #$tag umbenannt';
+  @override
+  String tagRenameFailed(int failed) =>
+      ' ($failed konnten nicht geschrieben werden)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Link nicht gefunden';

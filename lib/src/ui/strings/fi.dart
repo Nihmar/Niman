@@ -1152,6 +1152,28 @@ final class FinnishStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Näytetään vain ensimmäiset $limit — etsi tunnistetta rajaksi';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Nimeä tunniste uudelleen';
+  @override
+  String get tagRenameField => 'Uusi nimi';
+  @override
+  String tagRenameCount(int notes) =>
+      '$notes muistiinpanoa kirjoitetaan uudelleen';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag on jo olemassa: tunnisteet yhdistetään';
+  @override
+  String get tagRenameMergeAction => 'Yhdistä';
+  @override
+  String get tagRenameInvalid =>
+      'Tunniste koostuu kirjaimista, numeroista, _ ja -, osien välissä /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Nimetty uudelleen #$tag: $notes muistiinpanossa';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed ei voitu kirjoittaa)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Linkkiä ei löytynyt';

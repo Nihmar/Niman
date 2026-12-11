@@ -1173,6 +1173,27 @@ final class GreekStrings extends Strings {
       'Εμφανίζονται μόνο οι πρώτες $limit — αναζητήστε την ετικέτα για '
       'να περιορίσετε';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Μετονομασία ετικέτας';
+  @override
+  String get tagRenameField => 'Νέο όνομα';
+  @override
+  String tagRenameCount(int notes) => 'Θα ξαναγραφτούν $notes σημείωση(-εις)';
+  @override
+  String tagRenameMerge(String tag) =>
+      'Η #$tag υπάρχει ήδη: οι δύο ετικέτες θα συγχωνευθούν';
+  @override
+  String get tagRenameMergeAction => 'Συγχώνευση';
+  @override
+  String get tagRenameInvalid =>
+      'Μια ετικέτα αποτελείται από γράμματα, ψηφία, _ και -, με / ανάμεσα στα μέρη';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Μετονομάστηκε σε #$tag σε $notes σημείωση(-εις)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed δεν γράφτηκαν)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Ο σύνδεσμος δεν βρέθηκε';

@@ -1149,6 +1149,27 @@ final class SwedishStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Bara de första $limit listas — sök taggen för att begränsa';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Byt namn på tagg';
+  @override
+  String get tagRenameField => 'Nytt namn';
+  @override
+  String tagRenameCount(int notes) => '$notes anteckning(ar) skrivs om';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag finns redan: de två taggarna slås ihop';
+  @override
+  String get tagRenameMergeAction => 'Slå ihop';
+  @override
+  String get tagRenameInvalid =>
+      'En tagg består av bokstäver, siffror, _ och -, med / mellan delarna';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Bytt namn till #$tag i $notes anteckning(ar)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed kunde inte skrivas)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Länken hittades inte';

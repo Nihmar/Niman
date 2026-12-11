@@ -1150,6 +1150,27 @@ final class HungarianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Csak az első $limit jelenik meg — a címkére keress a korlátozáshoz';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Címke átnevezése';
+  @override
+  String get tagRenameField => 'Új név';
+  @override
+  String tagRenameCount(int notes) => '$notes jegyzet lesz átírva';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag már létezik: a két címke egyesítve lesz';
+  @override
+  String get tagRenameMergeAction => 'Egyesítés';
+  @override
+  String get tagRenameInvalid =>
+      'A címke betűkből, számjegyekből, _ és - jelekből áll, a részek között /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Átnevezve #$tag névre $notes jegyzetben';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed nem írható)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'A hivatkozás nem található';

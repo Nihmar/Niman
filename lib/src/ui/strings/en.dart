@@ -1136,6 +1136,27 @@ final class EnglishStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Only the first $limit are listed — search the tag to narrow it down';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Rename tag';
+  @override
+  String get tagRenameField => 'New name';
+  @override
+  String tagRenameCount(int notes) => '$notes note(s) will be rewritten';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag already exists: the two tags will be merged';
+  @override
+  String get tagRenameMergeAction => 'Merge';
+  @override
+  String get tagRenameInvalid =>
+      'A tag is made of letters, digits, _ and -, with / between its parts';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Renamed to #$tag in $notes note(s)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed could not be written)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Link not found';

@@ -1146,6 +1146,27 @@ final class IcelandicStrings extends Strings {
       'Aðeins fyrstu $limit sýndar — leitaðu eftir marki til að '
       'einkavæða';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Endurnefna merki';
+  @override
+  String get tagRenameField => 'Nýtt nafn';
+  @override
+  String tagRenameCount(int notes) => '$notes minnisblöð verða endurskrifuð';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag er þegar til: merkin tvö verða sameinuð';
+  @override
+  String get tagRenameMergeAction => 'Sameina';
+  @override
+  String get tagRenameInvalid =>
+      'Merki er úr bókstöfum, tölustöfum, _ og -, með / milli hluta';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Endurnefnt í #$tag í $notes minnisblöðum';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed tókst ekki að skrifa)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Tengillinn fannst ekki';

@@ -1154,6 +1154,28 @@ final class DutchStrings extends Strings {
       'Alleen de eerste $limit worden getoond — zoek op de tag om '
       'in te zoomen';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Tag hernoemen';
+  @override
+  String get tagRenameField => 'Nieuwe naam';
+  @override
+  String tagRenameCount(int notes) => '$notes notitie(s) worden herschreven';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag bestaat al: de twee tags worden samengevoegd';
+  @override
+  String get tagRenameMergeAction => 'Samenvoegen';
+  @override
+  String get tagRenameInvalid =>
+      'Een tag bestaat uit letters, cijfers, _ en -, met / tussen de delen';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Hernoemd naar #$tag in $notes notitie(s)';
+  @override
+  String tagRenameFailed(int failed) =>
+      ' ($failed konden niet worden geschreven)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Link niet gevonden';

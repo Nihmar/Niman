@@ -194,6 +194,7 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   // palette offering them is cheaper than a need that says so.
   AppCommand.searchNextHit ||
   AppCommand.searchPreviousHit ||
+  AppCommand.renameTag ||
   AppCommand.focusSearch => const {},
 };
 

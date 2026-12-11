@@ -1161,6 +1161,27 @@ final class RomanianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Se afișează doar primele $limit — caută eticheta pentru a limita';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Redenumește eticheta';
+  @override
+  String get tagRenameField => 'Nume nou';
+  @override
+  String tagRenameCount(int notes) => 'Vor fi rescrise $notes notă/note';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag există deja: cele două etichete vor fi îmbinate';
+  @override
+  String get tagRenameMergeAction => 'Îmbină';
+  @override
+  String get tagRenameInvalid =>
+      'O etichetă este făcută din litere, cifre, _ și -, cu / între părți';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Redenumită în #$tag în $notes notă/note';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed nu au putut fi scrise)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Linkul nu a fost găsit';

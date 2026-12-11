@@ -1140,6 +1140,27 @@ final class DanishStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Kun de første $limit vises — søg taggen for at indsnævre';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Omdøb tag';
+  @override
+  String get tagRenameField => 'Nyt navn';
+  @override
+  String tagRenameCount(int notes) => '$notes note(r) omskrives';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag findes allerede: de to tags slås sammen';
+  @override
+  String get tagRenameMergeAction => 'Slå sammen';
+  @override
+  String get tagRenameInvalid =>
+      'Et tag består af bogstaver, cifre, _ og -, med / mellem delene';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Omdøbt til #$tag i $notes note(r)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed kunne ikke skrives)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Linket blev ikke fundet';

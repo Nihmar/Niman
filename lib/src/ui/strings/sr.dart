@@ -1147,6 +1147,27 @@ final class SerbianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Наведено је само првих $limit — претражите ознаку да сузите';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Преименуј ознаку';
+  @override
+  String get tagRenameField => 'Ново име';
+  @override
+  String tagRenameCount(int notes) => 'Биће преписано белешки: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag већ постоји: обе ознаке ће бити спојене';
+  @override
+  String get tagRenameMergeAction => 'Споји';
+  @override
+  String get tagRenameInvalid =>
+      'Ознака се састоји од слова, цифара, _ и -, са / између делова';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Преименовано у #$tag у белешкама: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (није могуће записати: $failed)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Веза није пронађена';

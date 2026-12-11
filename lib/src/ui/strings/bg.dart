@@ -1151,6 +1151,28 @@ final class BulgarianStrings extends Strings {
       'Показват се само първите $limit — потърсете по етикет, за да '
       'стесните';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Преименуване на етикет';
+  @override
+  String get tagRenameField => 'Ново име';
+  @override
+  String tagRenameCount(int notes) => 'Ще бъдат пренаписани бележки: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag вече съществува: двата етикета ще бъдат слети';
+  @override
+  String get tagRenameMergeAction => 'Слей';
+  @override
+  String get tagRenameInvalid =>
+      'Етикетът се състои от букви, цифри, _ и -, с / между частите';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Преименуван на #$tag в бележки: $notes';
+  @override
+  String tagRenameFailed(int failed) =>
+      ' ($failed не можаха да бъдат записани)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Връзката не е намерена';

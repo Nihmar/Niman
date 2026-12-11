@@ -1141,6 +1141,27 @@ final class LatvianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Tiek rādītas tikai pirmās $limit — meklējiet, lai ierobežotu';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Pārdēvēt tagu';
+  @override
+  String get tagRenameField => 'Jaunais nosaukums';
+  @override
+  String tagRenameCount(int notes) => 'Tiks pārrakstītas $notes piezīmes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag jau pastāv: abi tagi tiks apvienoti';
+  @override
+  String get tagRenameMergeAction => 'Apvienot';
+  @override
+  String get tagRenameInvalid =>
+      'Tags sastāv no burtiem, cipariem, _ un -, daļu starpā /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Pārdēvēts par #$tag piezīmēs: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed nevarēja ierakstīt)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Saite netika atrasta';

@@ -1147,6 +1147,27 @@ final class SlovakStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Zobrazujú sa len prvé $limit — vyhľadajte značku na ohraničenie';
 
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Premenovať štítok';
+  @override
+  String get tagRenameField => 'Nový názov';
+  @override
+  String tagRenameCount(int notes) => 'Bude prepísaných poznámok: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag už existuje: oba štítky sa zlúčia';
+  @override
+  String get tagRenameMergeAction => 'Zlúčiť';
+  @override
+  String get tagRenameInvalid =>
+      'Štítok tvoria písmená, číslice, _ a -, medzi časťami /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Premenované na #$tag v poznámkach: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (nepodarilo sa zapísať: $failed)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Odkaz sa nenašiel';
