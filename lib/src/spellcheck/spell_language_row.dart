@@ -3,6 +3,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/spellcheck/spell_language.dart';
+import 'package:niman/src/ui/menu_choice_button.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// What the spelling pane knows of the open note's language and does about
@@ -77,18 +78,13 @@ final class _SpellLanguageRowState extends State<SpellLanguageRow> {
                 builder: (context, snapshot) {
                   final tags = <String>{...?snapshot.data, ?current}.toList()
                     ..sort();
-                  return DropdownButton<String?>(
+                  return MenuChoiceButton<String?>(
                     key: const Key('spell-language'),
                     value: current,
-                    isDense: true,
-                    underline: const SizedBox.shrink(),
                     onChanged: choice.choose,
-                    items: [
-                      DropdownMenuItem<String?>(
-                        child: Text(AppStrings.spellLanguageAuto),
-                      ),
-                      for (final tag in tags)
-                        DropdownMenuItem<String?>(value: tag, child: Text(tag)),
+                    options: [
+                      (null, AppStrings.spellLanguageAuto),
+                      for (final tag in tags) (tag, tag),
                     ],
                   );
                 },
