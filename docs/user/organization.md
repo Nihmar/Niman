@@ -279,9 +279,13 @@ style, its quotes and comments stay, a `#work` inside a code span, a code
 block or a link address is left alone, and the line endings are kept.
 
 When the new name is a tag already, the dialog says so and the button reads
-**Merge**: the notes of both carry the one tag afterwards (a note that had
-both keeps the name twice, which the tag list counts once). A name may hold
-letters, digits, `_` and `-`, with `/` between its parts.
+**Merge**: the notes of both carry the one tag afterwards. In a note's
+frontmatter `tags:` an entry that would repeat a tag the list holds is taken
+out (`[work, job]` merged into `job` is `[job]`; a block list loses the line,
+a flow list the entry and its comma). In the text a `#tag` that becomes one
+the note already writes stays as written (`#job and #job`): prose is not
+edited to remove a repeat, and the tag list counts the tag once. A name may
+hold letters, digits, `_` and `-`, with `/` between its parts.
 
 The notes are written the way a rename's rewrite of links writes them: each
 keeps the text it had as a *Replace* version in its [history](#history), so a

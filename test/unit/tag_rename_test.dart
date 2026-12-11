@@ -78,6 +78,65 @@ void main() {
       );
     });
 
+    test('a merge into a tag the list holds takes the entry out', () {
+      // A flow list: first, last and middle.
+      expect(
+        renameTagInText('---\ntags: [work, job]\n---\n', 'work', 'job'),
+        '---\ntags: [job]\n---\n',
+      );
+      expect(
+        renameTagInText('---\ntags: [job, work]\n---\n', 'work', 'job'),
+        '---\ntags: [job]\n---\n',
+      );
+      expect(
+        renameTagInText('---\ntags: [a, Work, b, job]\n---\n', 'work', 'job'),
+        '---\ntags: [a, b, job]\n---\n',
+      );
+      // A block list: the whole line goes, a comment on it with it.
+      expect(
+        renameTagInText(
+          '---\ntags:\n  - work # old\n  - job\n  - x\n---\n',
+          'work',
+          'job',
+        ),
+        '---\ntags:\n  - job\n  - x\n---\n',
+      );
+      // A comma-separated value.
+      expect(
+        renameTagInText('---\ntags: work, job, x\n---\n', 'work', 'job'),
+        '---\ntags: job, x\n---\n',
+      );
+    });
+
+    test('two entries that become one tag are written once', () {
+      expect(
+        renameTagInText('---\ntags: [work, Work, x]\n---\n', 'work', 'job'),
+        '---\ntags: [job, x]\n---\n',
+      );
+      expect(
+        renameTagInText(
+          '---\ntags:\n  - work\n  - "#work"\n---\n',
+          'work',
+          'job',
+        ),
+        '---\ntags:\n  - job\n---\n',
+      );
+    });
+
+    test('a nested tag that lands on one held is taken out too', () {
+      expect(
+        renameTagInText('---\ntags: [a/x, b/x]\n---\n', 'a', 'b'),
+        '---\ntags: [b/x]\n---\n',
+      );
+    });
+
+    test('inline duplicates are left: the index counts a tag once', () {
+      expect(
+        renameTagInText('#work and #job\n', 'work', 'job'),
+        '#job and #job\n',
+      );
+    });
+
     test('keeps CRLF line endings', () {
       const text = '---\r\ntags:\r\n  - work\r\n---\r\n\r\nA #work\r\n';
       expect(
