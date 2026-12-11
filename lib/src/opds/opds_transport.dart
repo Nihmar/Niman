@@ -1,0 +1,291 @@
+/// The HTTP side of an OPDS client.
+library;
+
+import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:niman/src/core/certificate_trust.dart';
+import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/opds/opds_credentials.dart';
+import 'package:niman/src/opds/opds_failure.dart';
+import 'package:niman/src/opds/opds_response.dart';
+
+/// GETs from one catalog over one `HttpClient`: Basic authentication after
+/// the server asks for it, redirects followed under the sync's origin
+/// rules, the one certificate the user trusted, and every failure as an
+/// [OpdsFailure].
+///
+/// Credentials go to the catalog's own origin and nowhere else, and neither
+/// they nor the addresses (a Kavita key sits in the path) are logged.
+final class OpdsTransport {
+  /// The transport for the catalog at [catalog].
+  ///
+  /// [trustedFingerprint] is the one certificate (SHA-256, hex) accepted
+  /// for the catalog's host when the device cannot verify it. An injected
+  /// [httpClient] is the caller's to close.
+  new({
+    required this.catalog,
+    this.credentials,
+    String? trustedFingerprint,
+    HttpClient? httpClient,
+    this.timeout = const Duration(seconds: 30),
+    this.maxBytes = 32 * 1024 * 1024,
+  }) : _trust = CertificateTrust(
+         host: catalog.host,
+         trustedFingerprint: trustedFingerprint,
+       ),
+       _ownsHttp = httpClient == null,
+       _http = httpClient ?? HttpClient() {
+    _http
+      ..connectionTimeout = timeout
+      ..idleTimeout = const Duration(seconds: 15)
+      ..userAgent = 'Niman'
+      ..badCertificateCallback = _trust.onBadCertificate;
+  }
+
+  /// The catalog's address: the only origin the credentials are for.
+  final Uri catalog;
+
+  /// The account to answer a Basic challenge with, if any.
+  final OpdsCredentials? credentials;
+
+  /// How long to wait for a connection, an answer, and the next chunk of
+  /// a body.
+  final Duration timeout;
+
+  /// The largest body accepted.
+  final int maxBytes;
+
+  final CertificateTrust _trust;
+  final bool _ownsHttp;
+  final HttpClient _http;
+
+  // Once the catalog has accepted the credentials, they go with every
+  // request to its origin, so a page is one round trip, not two.
+  bool _authorized = false;
+
+  static const int _maxRedirects = 5;
+  static const AppLogger _log = AppLogger(name: 'opds');
+
+  /// Closes the connections (only those of a transport that made them).
+  void close() {
+    if (_ownsHttp) _http.close(force: true);
+  }
+
+  /// The body of [url].
+  Future<OpdsResponse> get(Uri url) async {
+    var uri = url;
+    var sendAuth = _authorized && _sameOrigin(uri, catalog);
+    var challenged = false;
+    for (var hop = 0; ; hop++) {
+      final HttpClientResponse response;
+      try {
+        _trust.forgetRefused();
+        final request = await _http.openUrl('GET', uri).timeout(timeout);
+        request.followRedirects = false;
+        request.headers.set(
+          HttpHeaders.acceptHeader,
+          'application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, '
+          '*/*;q=0.5',
+        );
+        final account = credentials;
+        if (sendAuth && account != null) {
+          request.headers.set(
+            HttpHeaders.authorizationHeader,
+            account.basicHeader,
+          );
+        }
+        response = await request.close().timeout(timeout);
+      } on Object catch (e) {
+        throw _failure(uri, e);
+      }
+      final status = response.statusCode;
+      if (status == HttpStatus.unauthorized) {
+        await _drain(response);
+        if (sendAuth) _authorized = false;
+        if (!_mayAnswer(uri, response, sendAuth: sendAuth, again: challenged)) {
+          throw OpdsAuthFailure(
+            sendAuth
+                ? 'GET ${uri.host}: the account was refused'
+                : 'GET ${uri.host}: the catalog needs an account',
+            status: status,
+            credentialsSent: sendAuth,
+          );
+        }
+        sendAuth = true;
+        challenged = true;
+        continue;
+      }
+      if (const {301, 302, 303, 307, 308}.contains(status)) {
+        final next = await _redirect(uri, response, hop);
+        if (!_sameOrigin(next, uri)) sendAuth = false;
+        uri = next;
+        continue;
+      }
+      if (status >= 200 && status < 300) {
+        final bytes = await _read(uri, response);
+        if (sendAuth) _authorized = true;
+        return OpdsResponse(
+          bytes: bytes,
+          url: uri,
+          contentType: response.headers.contentType?.mimeType,
+        );
+      }
+      await _drain(response);
+      throw _statusFailure(uri, status, sendAuth: sendAuth);
+    }
+  }
+
+  /// Whether to answer a 401 at [uri] with the credentials: there are some,
+  /// they have not been tried at this address, the challenge is Basic, and
+  /// [uri] is the catalog's own origin.
+  bool _mayAnswer(
+    Uri uri,
+    HttpClientResponse response, {
+    required bool sendAuth,
+    required bool again,
+  }) {
+    if (credentials == null || sendAuth || again) return false;
+    if (!_sameOrigin(uri, catalog)) return false;
+    final challenges =
+        response.headers[HttpHeaders.wwwAuthenticateHeader] ?? const [];
+    return challenges.any(
+      (c) => c.trimLeft().toLowerCase().startsWith('basic'),
+    );
+  }
+
+  Future<Uri> _redirect(Uri uri, HttpClientResponse response, int hop) async {
+    final location = response.headers.value(HttpHeaders.locationHeader);
+    await _drain(response);
+    if (location == null) {
+      throw OpdsProtocolFailure(
+        'GET ${uri.host}: a redirect without a Location',
+        status: response.statusCode,
+      );
+    }
+    if (hop >= _maxRedirects) {
+      throw OpdsProtocolFailure(
+        'GET ${uri.host}: more than $_maxRedirects redirects',
+        status: response.statusCode,
+      );
+    }
+    final Uri next;
+    try {
+      next = uri.resolve(location);
+    } on FormatException {
+      throw OpdsProtocolFailure(
+        'GET ${uri.host}: an unparsable redirect',
+        status: response.statusCode,
+      );
+    }
+    if (next.scheme != 'http' && next.scheme != 'https') {
+      throw OpdsProtocolFailure(
+        'GET ${uri.host}: a redirect to a ${next.scheme} address',
+        status: response.statusCode,
+      );
+    }
+    return next;
+  }
+
+  Future<Uint8List> _read(Uri uri, HttpClientResponse response) async {
+    if (response.contentLength > maxBytes) {
+      await _drain(response);
+      throw OpdsProtocolFailure(
+        'GET ${uri.host}: the answer is larger than $maxBytes bytes',
+        status: response.statusCode,
+      );
+    }
+    final body = BytesBuilder(copy: false);
+    try {
+      await for (final chunk in response.timeout(timeout)) {
+        body.add(chunk);
+        if (body.length > maxBytes) {
+          throw OpdsProtocolFailure(
+            'GET ${uri.host}: the answer is larger than $maxBytes bytes',
+            status: response.statusCode,
+          );
+        }
+      }
+    } on OpdsFailure {
+      rethrow;
+    } on Object catch (e) {
+      throw _failure(uri, e);
+    }
+    return body.takeBytes();
+  }
+
+  static Future<void> _drain(HttpClientResponse response) =>
+      response.drain<void>().catchError((Object _) {});
+
+  OpdsFailure _statusFailure(Uri uri, int status, {required bool sendAuth}) {
+    final what = 'GET ${uri.host}: status $status';
+    return switch (status) {
+      403 => OpdsAuthFailure(what, status: status, credentialsSent: sendAuth),
+      404 || 410 => OpdsNotFound(what, status: status),
+      >= 500 => OpdsNetworkFailure(what, status: status),
+      _ => OpdsProtocolFailure(what, status: status),
+    };
+  }
+
+  OpdsFailure _failure(Uri at, Object e) {
+    if (e is OpdsFailure) return e;
+    if (e is TimeoutException) {
+      _log.warning('GET ${at.host}: no answer');
+      return OpdsNetworkFailure(
+        'GET ${at.host}: no answer in ${timeout.inSeconds} s',
+      );
+    }
+    if (e is TlsException) return _tlsFailure(at, e);
+    final detail = switch (e) {
+      SocketException(:final osError, :final message) =>
+        osError?.message ?? message,
+      HttpException(:final message) => message,
+      _ => e.runtimeType.toString(),
+    };
+    _log.warning('GET ${at.host}: $detail');
+    return OpdsNetworkFailure('GET ${at.host}: $detail');
+  }
+
+  OpdsFailure _tlsFailure(Uri at, TlsException e) {
+    final refused = _trust.refused;
+    if (refused == null && !CertificateTrust.certificateRefused(e)) {
+      _log.warning('GET ${at.host}: TLS: ${e.message}');
+      return OpdsProtocolFailure('GET ${at.host}: TLS: ${e.message}');
+    }
+    final presenter = refused?.host ?? at.host;
+    if (!_trust.isTrustedHost(presenter)) {
+      // A redirect led to another host: its certificate is not the one the
+      // user can be asked about, so no fingerprint is offered.
+      final port = refused?.port ?? at.port;
+      return OpdsCertificateFailure(
+        'GET ${at.host}: the certificate for $presenter:$port, a redirect '
+        'target, is not trusted',
+        host: presenter,
+      );
+    }
+    final fingerprint =
+        refused?.fingerprint ?? CertificateTrust.fingerprintIn(e);
+    final authority = catalog.hasPort
+        ? '${catalog.host}:${catalog.port}'
+        : catalog.host;
+    final digest = fingerprint == null ? '' : ', fingerprint $fingerprint';
+    return OpdsCertificateFailure(
+      'GET ${catalog.host}: the certificate for $authority is not trusted'
+      '$digest',
+      host: catalog.host,
+      fingerprint: fingerprint,
+    );
+  }
+
+  /// Whether [a] and [b] are one origin for credentials: the same host and
+  /// the same spelled port, and no step down from https to http (the
+  /// credentials would travel in the clear) — the sync's rule.
+  static bool _sameOrigin(Uri a, Uri b) =>
+      a.host == b.host &&
+      _spelledPort(a) == _spelledPort(b) &&
+      !(b.scheme == 'https' && a.scheme == 'http');
+
+  static int? _spelledPort(Uri uri) =>
+      uri.port == (uri.scheme == 'https' ? 443 : 80) ? null : uri.port;
+}
