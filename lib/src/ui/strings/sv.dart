@@ -1185,6 +1185,15 @@ final class SwedishStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Länkar uppdaterade i $notes anteckning(ar)';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Omnämnanden utan länk';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ingen annan anteckning nämner denna utan länk';
+  @override
+  String get unlinkedMentionsLink => 'Länka';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Länken hittades inte';

@@ -1193,6 +1193,15 @@ final class GermanStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Links in $notes Notiz(en) aktualisiert';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Erwähnungen ohne Link';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Keine andere Notiz nennt diese ohne Link';
+  @override
+  String get unlinkedMentionsLink => 'Verlinken';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Link nicht gefunden';

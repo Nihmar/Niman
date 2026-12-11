@@ -1107,6 +1107,14 @@ final class ChineseStrings extends Strings {
   @override
   String headingLinksDone(int notes) => '已更新 $notes 篇笔记中的链接';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => '未链接的提及';
+  @override
+  String get unlinkedMentionsEmpty => '没有其他笔记未加链接地提到本笔记';
+  @override
+  String get unlinkedMentionsLink => '加链接';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => '未找到链接目标';

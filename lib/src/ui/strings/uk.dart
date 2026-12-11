@@ -1180,6 +1180,15 @@ final class UkrainianStrings extends Strings {
   @override
   String headingLinksDone(int notes) => 'Посилання оновлено в нотатках: $notes';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Згадки без посилання';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Жодна інша нотатка не згадує цю без посилання';
+  @override
+  String get unlinkedMentionsLink => 'Додати посилання';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Посилання не знайдено';

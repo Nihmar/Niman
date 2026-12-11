@@ -1178,6 +1178,15 @@ final class BelarusianStrings extends Strings {
   @override
   String headingLinksDone(int notes) => 'Спасылкі абноўлены ў нататках: $notes';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Згадкі без спасылкі';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ніводная іншая нататка не згадвае гэту без спасылкі';
+  @override
+  String get unlinkedMentionsLink => 'Дадаць спасылку';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Спасылка не знойдзена';

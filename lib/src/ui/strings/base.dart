@@ -804,6 +804,11 @@ abstract base class Strings {
   String get headingLinksUpdate;
   String headingLinksDone(int notes);
 
+  // Unlinked mentions of a note (#1461).
+  String get unlinkedMentionsTitle;
+  String get unlinkedMentionsEmpty;
+  String get unlinkedMentionsLink;
+
   // Link navigation (T-M3-07).
   String get unresolvedLinkTitle;
   String get headingNotFoundTitle;

@@ -1188,6 +1188,15 @@ final class BulgarianStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Връзките са обновени в бележки: $notes';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Споменавания без връзка';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Никоя друга бележка не споменава тази без връзка';
+  @override
+  String get unlinkedMentionsLink => 'Свържи';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Връзката не е намерена';

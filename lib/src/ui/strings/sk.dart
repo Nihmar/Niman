@@ -1183,6 +1183,15 @@ final class SlovakStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Odkazy aktualizované v poznámkach: $notes';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Zmienky bez odkazu';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Žiadna iná poznámka túto nezmieňuje bez odkazu';
+  @override
+  String get unlinkedMentionsLink => 'Odkázať';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Odkaz sa nenašiel';

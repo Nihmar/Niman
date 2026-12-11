@@ -1186,6 +1186,15 @@ final class HungarianStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Hivatkozások frissítve $notes jegyzetben';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Hivatkozás nélküli említések';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Nincs másik jegyzet, amely hivatkozás nélkül említi ezt';
+  @override
+  String get unlinkedMentionsLink => 'Hivatkozás';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'A hivatkozás nem található';

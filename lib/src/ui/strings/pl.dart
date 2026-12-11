@@ -1191,6 +1191,15 @@ final class PolishStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Zaktualizowano odnośniki w notatkach: $notes';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Wzmianki bez odnośnika';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Żadna inna notatka nie wspomina o tej bez odnośnika';
+  @override
+  String get unlinkedMentionsLink => 'Dodaj odnośnik';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Nie znaleziono linku';

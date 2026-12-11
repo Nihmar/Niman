@@ -1180,6 +1180,15 @@ final class CzechStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Odkazy aktualizovány v poznámkách: $notes';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Zmínky bez odkazu';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Žádná jiná poznámka tuto nezmiňuje bez odkazu';
+  @override
+  String get unlinkedMentionsLink => 'Odkázat';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Odkaz nebyl nalezen';

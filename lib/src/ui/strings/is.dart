@@ -1182,6 +1182,15 @@ final class IcelandicStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Tenglar uppfærðir í $notes minnisblöðum';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Tilvísanir án tengils';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ekkert annað minnisblað nefnir þetta án tengils';
+  @override
+  String get unlinkedMentionsLink => 'Tengja';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Tengillinn fannst ekki';

@@ -1174,6 +1174,15 @@ final class NorwegianStrings extends Strings {
   @override
   String headingLinksDone(int notes) => 'Lenker oppdatert i $notes notat(er)';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Omtaler uten lenke';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ingen andre notater nevner dette uten lenke';
+  @override
+  String get unlinkedMentionsLink => 'Lenk';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Lenken ble ikke funnet';

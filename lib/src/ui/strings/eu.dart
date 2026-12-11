@@ -1183,6 +1183,15 @@ final class BasqueStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Estekak eguneratu dira $notes oharretan';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Estekarik gabeko aipamenak';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Beste oharrik ez du hau aipatzen estekarik gabe';
+  @override
+  String get unlinkedMentionsLink => 'Estekatu';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Ez da estekarik aurkitu';

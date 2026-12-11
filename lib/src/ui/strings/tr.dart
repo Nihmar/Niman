@@ -1170,6 +1170,15 @@ final class TurkishStrings extends Strings {
   @override
   String headingLinksDone(int notes) => 'Bağlantılar $notes notta güncellendi';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Bağlantısız anmalar';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Başka hiçbir not bunu bağlantısız anmıyor';
+  @override
+  String get unlinkedMentionsLink => 'Bağla';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Bağlantı bulunamadı';

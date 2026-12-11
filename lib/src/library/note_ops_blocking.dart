@@ -6,6 +6,7 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/links/block_anchors.dart';
 import 'package:niman/src/links/note_preview_text.dart';
 import 'package:niman/src/links/preview_limits.dart';
+import 'package:niman/src/links/unlinked_mentions.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:path/path.dart' as p;
 
@@ -79,3 +80,24 @@ NotePreviewText previewTextOfNoteFile(String path) {
     truncated: truncated,
   );
 }
+
+/// The line of the first mention of [names] in the note file at absolute
+/// [path] — written in running text and in no link — or null when it writes
+/// none or is past [unlinkedReadLimit] (#1461): work for a background
+/// isolate.
+String? unlinkedContextOfNoteFile(String path, List<String> names) {
+  final file = File(path);
+  if (file.lengthSync() > unlinkedReadLimit) return null;
+  var text = decodeNoteText(file.readAsBytesSync());
+  if (text.isNotEmpty && text.codeUnitAt(0) == 0xFEFF) {
+    text = text.substring(1);
+  }
+  return firstUnlinkedContext(
+    text.replaceAll('\r\n', '\n').replaceAll('\r', '\n'),
+    names,
+  );
+}
+
+/// The most bytes of a note read to look for the name of another in it: a
+/// novel-length note is not read whole for a list of mentions.
+const int unlinkedReadLimit = 8 * 1024 * 1024;

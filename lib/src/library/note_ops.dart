@@ -514,6 +514,11 @@ final class NoteOps implements NoteOperations {
   /// off the UI isolate.
   Future<NotePreviewText> notePreview(String path) => _reads.notePreview(path);
 
+  /// The line of the first mention of [names] in the note at [path], written
+  /// in running text and in no link (#1461); null when it writes none.
+  Future<String?> unlinkedMentionContext(String path, List<String> names) =>
+      _reads.unlinkedMentionContext(path, names);
+
   /// The links and embeds of the slice of the note at [path] that starts at
   /// [from] (#842, #1040), read off the UI isolate.
   Future<SpotSlice> noteLinkSpotSlice(String path, SpotCursor from) =>

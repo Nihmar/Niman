@@ -261,10 +261,34 @@ costs a slice, and a mention that lies further down than that is not read,
 the row says *Mentioned further down* instead. The list is read again a moment after the library's
 index changes.
 
-**Unlinked mentions** — a note's name written in another note's text without a
-link, which Obsidian's panel lists too — are not shown: finding them is a
-search over the text of the whole library, and turning one into a link is a
-separate feature. Only linked mentions are here.
+### Unlinked mentions
+
+Below the notes that link here, **Unlinked mentions** lists the notes that
+*say* this note's name without linking it. It is closed until you open it,
+because finding them costs reading notes: the full-text index names the
+candidates (the notes whose text holds the name, none of them a note that
+links here already), and each is read, off the main thread, to see whether
+the name stands in running text.
+
+The names are the note's file name, its frontmatter `title:` and its
+`aliases:`, written as whole words in any case (`celestia` is `Celestia`;
+`Planning` is not `plan`). A name under three characters is not looked for:
+a note called `A` would be mentioned by every other. What is running text is
+what the note draws as text: a name inside a link, an embed, a code span, a
+code block, a formula, the frontmatter or a link definition is not a
+mention. The list shows the first 30 notes found, reading at most 200
+candidates and notes up to 8 MB.
+
+Each row is the note, the line it says the name on, and **Link it**, which
+turns the first mention in that note into a wikilink: `[[Celestia]]` when the
+words are the target itself, `[[Celestia|moon base]]` when they are another
+case, an alias or the title, so the sentence reads as it did. The target is
+the shortest name that finds this note alone. A mention in a table row takes
+no alias (its `|` would end the cell) and is left for you. The note is
+written as a rename's rewrite of links writes it — its text before the change
+kept in its [history](organization.md#history), the index and the sync
+following, the notes open in an editor saved first and re-read after — and
+then leaves the list, being a note that links here.
 
 ## Markdown links
 

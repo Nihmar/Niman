@@ -1182,6 +1182,15 @@ final class LithuanianStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Nuorodos atnaujintos užrašuose: $notes';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Paminėjimai be nuorodos';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Joks kitas užrašas šio nemini be nuorodos';
+  @override
+  String get unlinkedMentionsLink => 'Susieti';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Nuoroda nerasta';

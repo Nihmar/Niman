@@ -1182,6 +1182,15 @@ final class BosnianStrings extends Strings {
   @override
   String headingLinksDone(int notes) => 'Veze ažurirane u bilješkama: $notes';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Spominjanja bez veze';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Nijedna druga bilješka ne spominje ovu bez veze';
+  @override
+  String get unlinkedMentionsLink => 'Poveži';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Veza nije pronađena';

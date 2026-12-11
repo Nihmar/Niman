@@ -1170,6 +1170,15 @@ final class EnglishStrings extends Strings {
   @override
   String headingLinksDone(int notes) => 'Links updated in $notes note(s)';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Unlinked mentions';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'No other note names this one without linking it';
+  @override
+  String get unlinkedMentionsLink => 'Link it';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Link not found';

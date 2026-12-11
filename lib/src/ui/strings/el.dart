@@ -1209,6 +1209,15 @@ final class GreekStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Οι σύνδεσμοι ενημερώθηκαν σε $notes σημείωση(-εις)';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Αναφορές χωρίς σύνδεσμο';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Καμία άλλη σημείωση δεν αναφέρει αυτήν χωρίς σύνδεσμο';
+  @override
+  String get unlinkedMentionsLink => 'Σύνδεση';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Ο σύνδεσμος δεν βρέθηκε';

@@ -1201,6 +1201,15 @@ final class FrenchStrings extends Strings {
   @override
   String headingLinksDone(int notes) => 'Liens mis à jour dans $notes note(s)';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Mentions sans lien';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Aucune autre note ne cite celle-ci sans la lier';
+  @override
+  String get unlinkedMentionsLink => 'Lier';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Lien introuvable';

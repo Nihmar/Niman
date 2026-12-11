@@ -1192,6 +1192,15 @@ final class CatalanStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Enllaços actualitzats a $notes nota/notes';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Mencions sense enllaç';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Cap altra nota esmenta aquesta sense enllaçar-la';
+  @override
+  String get unlinkedMentionsLink => 'Enllaça';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'No s’ha trobat l’enllaç';

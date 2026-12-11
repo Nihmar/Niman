@@ -1189,6 +1189,15 @@ final class ItalianStrings extends Strings {
   @override
   String headingLinksDone(int notes) => 'Link aggiornati in $notes note';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Menzioni senza link';
+  @override
+  String get unlinkedMentionsEmpty =>
+      "Nessun'altra nota nomina questa senza collegarla";
+  @override
+  String get unlinkedMentionsLink => 'Collega';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Link non trovato';

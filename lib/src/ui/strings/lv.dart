@@ -1174,6 +1174,15 @@ final class LatvianStrings extends Strings {
   @override
   String headingLinksDone(int notes) => 'Saites atjauninātas $notes piezīmēs';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Pieminējumi bez saites';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Neviena cita piezīme nepiemin šo bez saites';
+  @override
+  String get unlinkedMentionsLink => 'Saistīt';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Saite netika atrasta';

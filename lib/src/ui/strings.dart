@@ -884,6 +884,11 @@ final class AppStrings {
   static String get headingLinksUpdate => _s.headingLinksUpdate;
   static String headingLinksDone(int notes) => _s.headingLinksDone(notes);
 
+  // Unlinked mentions of a note (#1461).
+  static String get unlinkedMentionsTitle => _s.unlinkedMentionsTitle;
+  static String get unlinkedMentionsEmpty => _s.unlinkedMentionsEmpty;
+  static String get unlinkedMentionsLink => _s.unlinkedMentionsLink;
+
   // Link navigation (T-M3-07).
   static String get unresolvedLinkTitle => _s.unresolvedLinkTitle;
   static String get headingNotFoundTitle => _s.headingNotFoundTitle;

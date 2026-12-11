@@ -1180,6 +1180,15 @@ final class SerbianStrings extends Strings {
   @override
   String headingLinksDone(int notes) => 'Везе ажуриране у белешкама: $notes';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Помени без везе';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ниједна друга белешка не помиње ову без везе';
+  @override
+  String get unlinkedMentionsLink => 'Повежи';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Веза није пронађена';

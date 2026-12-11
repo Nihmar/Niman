@@ -6,6 +6,7 @@ import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/link_preview.dart';
 import 'package:niman/src/links/mentions.dart';
 import 'package:niman/src/links/resolver.dart';
+import 'package:niman/src/links/unlinked_mention_reader.dart';
 
 /// In-memory [LinkSource] for widget tests: resolves wiki targets and md
 /// hrefs against a note list, in library-relative paths.
@@ -51,6 +52,20 @@ final class FakeLinkSource implements LibraryLinks {
 
   /// While set, [mentionIn] waits for it: a row still being read.
   Completer<void>? mentionGate;
+
+  /// The notes that name a note without linking it, by the note's path:
+  /// what [unlinkedMentionsOf] answers (none for a note not given).
+  final Map<String, UnlinkedMentions> unlinked = <String, UnlinkedMentions>{};
+
+  /// What [linkTargetOf] answers, by the note's path.
+  final Map<String, String> linkTargets = <String, String>{};
+
+  @override
+  Future<UnlinkedMentions> unlinkedMentionsOf(String path) async =>
+      unlinked[path] ?? UnlinkedMentions.none;
+
+  @override
+  Future<String?> linkTargetOf(String path) async => linkTargets[path];
 
   /// The text of a note, by its library-relative path: what [previewText]
   /// answers (nothing for a note not given).

@@ -1197,6 +1197,15 @@ final class RomanianStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Linkuri actualizate în $notes notă/note';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Mențiuni fără link';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Nicio altă notă nu o menționează pe aceasta fără link';
+  @override
+  String get unlinkedMentionsLink => 'Leagă';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Linkul nu a fost găsit';

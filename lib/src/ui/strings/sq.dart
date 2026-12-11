@@ -1181,6 +1181,15 @@ final class AlbanianStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Lidhjet u përditësuan në $notes shënime';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Përmendje pa lidhje';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Asnjë shënim tjetër nuk e përmend këtë pa lidhje';
+  @override
+  String get unlinkedMentionsLink => 'Lidhe';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => "Lidhja s'u gjet";

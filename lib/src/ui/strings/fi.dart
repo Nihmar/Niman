@@ -1189,6 +1189,15 @@ final class FinnishStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Linkit päivitetty $notes muistiinpanossa';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Maininnat ilman linkkiä';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Mikään muu muistiinpano ei mainitse tätä ilman linkkiä';
+  @override
+  String get unlinkedMentionsLink => 'Linkitä';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Linkkiä ei löytynyt';

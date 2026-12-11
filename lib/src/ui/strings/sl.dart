@@ -1186,6 +1186,15 @@ final class SlovenianStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Povezave posodobljene v zapiskih: $notes';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Omembe brez povezave';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Noben drug zapisek te ne omenja brez povezave';
+  @override
+  String get unlinkedMentionsLink => 'Poveži';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Povezava ni bila najdena';

@@ -1165,6 +1165,15 @@ final class HindiStrings extends Strings {
   @override
   String headingLinksDone(int notes) => '$notes नोट में लिंक अपडेट हुए';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'बिना लिंक के उल्लेख';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'कोई अन्य नोट इसे बिना लिंक के नहीं बताता';
+  @override
+  String get unlinkedMentionsLink => 'लिंक करें';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'लिंक नहीं मिला';

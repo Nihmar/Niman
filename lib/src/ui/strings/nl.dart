@@ -1190,6 +1190,15 @@ final class DutchStrings extends Strings {
   @override
   String headingLinksDone(int notes) => 'Links bijgewerkt in $notes notitie(s)';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Vermeldingen zonder link';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Geen andere notitie noemt deze zonder link';
+  @override
+  String get unlinkedMentionsLink => 'Koppelen';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Link niet gevonden';

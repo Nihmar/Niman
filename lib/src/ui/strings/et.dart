@@ -1171,6 +1171,15 @@ final class EstonianStrings extends Strings {
   @override
   String headingLinksDone(int notes) => 'Lingid uuendatud $notes märkmes';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Mainimised ilma lingita';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ükski teine märge ei maini seda ilma lingita';
+  @override
+  String get unlinkedMentionsLink => 'Lingi';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Viidet ei leitud';

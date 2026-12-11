@@ -1190,6 +1190,15 @@ final class SpanishStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Enlaces actualizados en $notes nota(s)';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Menciones sin enlace';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ninguna otra nota nombra esta sin enlazarla';
+  @override
+  String get unlinkedMentionsLink => 'Enlazar';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Enlace no encontrado';

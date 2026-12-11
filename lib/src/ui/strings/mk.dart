@@ -1191,6 +1191,15 @@ final class MacedonianStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Врските се ажурирани во белешки: $notes';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Спомнувања без врска';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ниедна друга белешка не ја спомнува оваа без врска';
+  @override
+  String get unlinkedMentionsLink => 'Поврзи';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Врската не е пронајдена';

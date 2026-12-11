@@ -1184,6 +1184,15 @@ final class GalicianStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Ligazóns actualizadas en $notes nota(s)';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Mencións sen ligazón';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ningunha outra nota menciona esta sen ligazón';
+  @override
+  String get unlinkedMentionsLink => 'Ligar';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Non se encontrou o enlace';

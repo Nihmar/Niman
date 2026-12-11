@@ -86,6 +86,21 @@ final class NoteReads {
     );
   }
 
+  /// The line of the first mention of [names] in the note at [path] — in
+  /// running text, in no link (#1461) — read and scanned where the note
+  /// lies, off the UI isolate; null when it writes none.
+  Future<String?> unlinkedMentionContext(
+    String path,
+    List<String> names,
+  ) async {
+    await find(path);
+    final abs = _abs(path);
+    return await IsolateGauge.run(
+      () => unlinkedContextOfNoteFile(abs, names),
+      'unlinked mentions "$path"',
+    );
+  }
+
   /// The links and embeds of the slice of the note at [path] that starts at
   /// [from] — what a list of the notes that link to another reads a mention
   /// from (#842) — read, decoded and parsed where the note lies, off the UI

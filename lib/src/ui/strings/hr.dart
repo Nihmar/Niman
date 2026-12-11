@@ -1179,6 +1179,15 @@ final class CroatianStrings extends Strings {
   String headingLinksDone(int notes) =>
       'Poveznice ažurirane u bilješkama: $notes';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Spominjanja bez poveznice';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Nijedna druga bilješka ne spominje ovu bez poveznice';
+  @override
+  String get unlinkedMentionsLink => 'Poveži';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Veza nije pronađena';

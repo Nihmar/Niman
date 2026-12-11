@@ -1117,6 +1117,14 @@ final class JapaneseStrings extends Strings {
   @override
   String headingLinksDone(int notes) => '$notes 件のノートのリンクを更新しました';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'リンクのない言及';
+  @override
+  String get unlinkedMentionsEmpty => 'リンクなしでこのノートの名前を書いている他のノートはありません';
+  @override
+  String get unlinkedMentionsLink => 'リンクする';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'リンク先が見つかりません';

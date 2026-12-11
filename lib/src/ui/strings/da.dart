@@ -1173,6 +1173,14 @@ final class DanishStrings extends Strings {
   @override
   String headingLinksDone(int notes) => 'Links opdateret i $notes note(r)';
 
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Omtaler uden link';
+  @override
+  String get unlinkedMentionsEmpty => 'Ingen anden note nævner denne uden link';
+  @override
+  String get unlinkedMentionsLink => 'Link';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Linket blev ikke fundet';
