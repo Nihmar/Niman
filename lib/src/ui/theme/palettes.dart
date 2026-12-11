@@ -84,12 +84,14 @@ ThemeData buildAppTheme(AppTheme theme, Brightness brightness) {
   );
   // A snackbar over a desktop window is a toast, not a bar across the
   // whole bottom edge (#712): floating and capped where a pointer aims,
-  // the Material bar where a thumb does.
+  // the Material bar where a thumb does. Wide enough that an action as
+  // long as *Show in file manager* leaves its message a line or two
+  // (#1499); `ToastWidthScope` keeps it inside a narrower window.
   if (pointerDense(data)) {
     data = data.copyWith(
       snackBarTheme: const SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        width: 360,
+        width: 520,
       ),
       // Material's M3 defaults pin these controls to the standard density
       // (the theme's own never reaches them), so a mouse is given the
