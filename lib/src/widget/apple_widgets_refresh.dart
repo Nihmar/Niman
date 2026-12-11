@@ -9,6 +9,8 @@
 library;
 
 import 'dart:async';
+import 'dart:convert';
+import 'dart:isolate';
 
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/logging.dart';
@@ -66,6 +68,9 @@ final class AppleWidgetRefresh {
 
   /// Reads a note's text, null when it is gone.
   final ReadNoteFile? readNote;
+
+  /// The payload built for each note and what it was built from.
+  final Map<String, ({String key, String payload})> _built = {};
 
   bool _running = false;
   bool _again = false;
@@ -142,27 +147,85 @@ final class AppleWidgetRefresh {
     );
   }
 
+  /// The notes the Note widget publishes: the pinned and the recent ones,
+  /// for the picker, and the notes the widgets on a screen are set to, which
+  /// may have dropped out of those since they were chosen (#1495).
   Future<List<AppleWidgetNote>> _chosenNotes(
     String root,
     Features features,
     WidgetTheme theme,
   ) async {
     final off = widgetOffFeature(WidgetProvider.note, features);
-    final read = readNote ?? readNoteText;
+    final paths = <String>[
+      ...await (notes ?? _defaultNotes)(),
+      ...await _configuredNotes(root),
+    ];
     final result = <AppleWidgetNote>[];
-    for (final path in await (notes ?? _defaultNotes)()) {
+    for (final path in <String>{...paths}) {
       final payload = off != null
           ? widgetOffPayload(feature: off, libraryPath: root, theme: theme)
-          : await notePayloadFor(
-              root,
-              path,
-              await read(root, path),
-              theme: theme,
-              features: features,
-            );
+          : await _notePayload(root, path, features, theme);
       result.add((path: path, title: noteWidgetTitle(path), payload: payload));
     }
     return result;
+  }
+
+  /// The payload of the note at [path], built again only when the note, the
+  /// theme or the features changed since it was: its row in the index says
+  /// when (modification time and size), so an unchanged note is not read.
+  /// What is read and parsed runs off the UI isolate.
+  Future<String> _notePayload(
+    String root,
+    String path,
+    Features features,
+    WidgetTheme theme,
+  ) async {
+    final row = await session.ops?.find(path);
+    final key = row == null
+        ? null
+        : '${row.modified.microsecondsSinceEpoch}|${row.size}|'
+              '${jsonEncode(widgetThemeToMap(theme))}|'
+              '${jsonEncode(features.toJson())}';
+    final cached = _built[path];
+    if (key != null && cached != null && cached.key == key) {
+      return cached.payload;
+    }
+    final text = await (readNote ?? readNoteText)(root, path);
+    final payload = await Isolate.run(
+      () => notePayloadFor(root, path, text, theme: theme, features: features),
+    );
+    if (key != null && text != null) {
+      _built[path] = (key: key, payload: payload);
+    }
+    return payload;
+  }
+
+  /// The notes the Note widgets on a screen are set to, in this library: the
+  /// extension records them (`configured-notes.json`), as only it can read
+  /// its own configurations, and the list that was last published says which
+  /// path a file is.
+  Future<List<String>> _configuredNotes(String root) async {
+    final store = publisher.store;
+    final raw = await store.read(appleConfiguredNotesFile);
+    if (raw == null) return const [];
+    final dir = appleLibraryDir(root);
+    final published = await store.read('$dir/notes.json');
+    if (published == null) return const [];
+    try {
+      final ids = {
+        for (final id in (jsonDecode(raw) as Map)['notes'] as List<Object?>)
+          if (id is String) id,
+      };
+      return [
+        for (final entry in (jsonDecode(published) as Map)['notes'] as List)
+          if (entry is Map &&
+              entry['path'] is String &&
+              ids.contains('$dir/${entry['file']}'))
+            entry['path']! as String,
+      ];
+    } on Object {
+      return const [];
+    }
   }
 
   /// The pinned notes, then the most recently modified, up to

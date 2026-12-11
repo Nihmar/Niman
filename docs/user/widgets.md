@@ -99,7 +99,9 @@ What differs:
   (touch and hold): a library from the ones Niman has shown a widget the data
   of, the one you have open first; for the Note widget, a note from the
   **pinned** ones and the twenty or so most **recently changed** of the open
-  library. A note that is neither is not on offer: pin it first.
+  library. A note that is neither is not on offer: pin it first. A note a
+  widget is already set to stays on that widget when it drops out of those
+  (it is kept up to date for as long as the widget is set to it).
 - **A tap on a row opens the app**, it does not complete the task, and the
   checklist rows of the Note widget are not buttons. Whether a widget's
   button may run Niman's code in the background on Apple is what a device
@@ -114,8 +116,14 @@ What differs:
   Android's; the headings and the sentence a widget gives when its feature is
   off are written by the app, in its language.
 - **The Mac's app is not sandboxed and its widgets are**: they meet in the App
-  Group's folder (`~/Library/Group Containers/`), so a Mac that is not signed
-  with a developer certificate may ask once to let Niman reach it.
+  Group's folder (`~/Library/Group Containers/`), and in a copy under
+  `~/Library/Application Support/group.dev.niman.niman/widgets/`. **A build
+  signed ad hoc — the unsigned `.dmg` — may reach neither, or may not be shown
+  at all by the Mac**: a sandboxed widget gets an App Group only from a
+  provisioning profile or a team identifier, which needs an Apple Developer
+  account (see [platforms](platforms.md#macos)). The widgets then say *Open
+  Niman to load*. The Note widget's chosen notes cannot be kept published
+  through the copy, as the widget cannot write to it.
 
 The beta app (*Niman (Testing)*) has widgets of its own, reading its own data.
 

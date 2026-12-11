@@ -25,7 +25,10 @@ struct NoteProvider: AppIntentTimelineProvider {
   }
 
   func timeline(for configuration: NoteIntent, in context: Context) async -> Timeline<NoteEntry> {
-    Timeline(entries: [entry(for: configuration)], policy: .never)
+    // Said whenever a widget is set or drawn again: the app keeps the notes
+    // the widgets are set to published (ConfiguredNotes).
+    await ConfiguredNotes.record()
+    return Timeline(entries: [entry(for: configuration)], policy: .never)
   }
 
   private func entry(for configuration: NoteIntent) -> NoteEntry {
@@ -34,6 +37,26 @@ struct NoteProvider: AppIntentTimelineProvider {
     let payload = note.flatMap { WidgetFiles.object("\($0.library.dir)/\($0.file)") }
       .map(NotePayload.init)
     return NoteEntry(date: Date(), note: note, payload: payload)
+  }
+}
+
+/// The notes the Note widgets on a screen are set to.
+///
+/// The app publishes the pinned and the recent notes for the picker; a widget
+/// set to a note that has since dropped out of them would go blank. Only this
+/// extension can read its widgets' configurations (the app cannot decode an
+/// intent that is not its own), so it writes the notes down
+/// (`configured-notes.json`) and the app publishes them too.
+enum ConfiguredNotes {
+  static func record() async {
+    let infos = (try? await WidgetCenter.shared.currentConfigurations()) ?? []
+    var ids: [String] = []
+    for info in infos where info.kind == "NimanNoteWidget" {
+      if let id = info.widgetConfigurationIntent(of: NoteIntent.self)?.note?.id {
+        ids.append(id)
+      }
+    }
+    WidgetFiles.write(["notes": ids], to: "configured-notes.json")
   }
 }
 

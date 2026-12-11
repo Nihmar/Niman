@@ -40,19 +40,36 @@ final class WidgetBridge: NSObject {
     Bundle.main.object(forInfoDictionaryKey: "NimanURLScheme") as? String ?? "niman"
   }
 
-  /// The folder the widgets read, or nil without the group.
-  private static var directory: URL? {
+  /// The folders the widgets read, the first one the App Group's container.
+  ///
+  /// On a Mac the app is not sandboxed and writes by path. That folder is
+  /// the extension's group container only when its signature allows the
+  /// group — a provisioning profile that names it, which an ad hoc build has
+  /// not — so the same files are also written under the app's Application
+  /// Support folder, which the extension has a read exception for
+  /// (apple/NimanWidgets/WidgetFiles.swift picks the one that has them).
+  private static var directories: [URL] {
     #if os(iOS)
-      return FileManager.default
-        .containerURL(forSecurityApplicationGroupIdentifier: groupIdentifier)?
-        .appendingPathComponent("widgets", isDirectory: true)
+      guard
+        let group = FileManager.default
+          .containerURL(forSecurityApplicationGroupIdentifier: groupIdentifier)
+      else { return [] }
+      return [group.appendingPathComponent("widgets", isDirectory: true)]
     #else
-      return FileManager.default.homeDirectoryForCurrentUser
-        .appendingPathComponent("Library/Group Containers", isDirectory: true)
-        .appendingPathComponent(groupIdentifier, isDirectory: true)
-        .appendingPathComponent("widgets", isDirectory: true)
+      let home = FileManager.default.homeDirectoryForCurrentUser
+      return [
+        home.appendingPathComponent("Library/Group Containers", isDirectory: true)
+          .appendingPathComponent(groupIdentifier, isDirectory: true)
+          .appendingPathComponent("widgets", isDirectory: true),
+        home.appendingPathComponent("Library/Application Support", isDirectory: true)
+          .appendingPathComponent(groupIdentifier, isDirectory: true)
+          .appendingPathComponent("widgets", isDirectory: true),
+      ]
     #endif
   }
+
+  /// The folder [read] reads, the first of [directories].
+  private static var directory: URL? { directories.first }
 
   func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
     switch call.method {
@@ -107,16 +124,18 @@ final class WidgetBridge: NSObject {
   /// Writes [files] into the folder, each atomically, so a widget that reads
   /// while the app writes sees a whole file (the old or the new one).
   private static func write(_ files: [String: String]) throws {
-    guard let directory = directory else {
+    guard !directories.isEmpty else {
       throw NSError(
         domain: "niman.widgets", code: 1,
         userInfo: [NSLocalizedDescriptionKey: "no App Group container"])
     }
-    for (path, text) in files where isSafe(path) {
-      let url = directory.appendingPathComponent(path)
-      try FileManager.default.createDirectory(
-        at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-      try text.write(to: url, atomically: true, encoding: .utf8)
+    for directory in directories {
+      for (path, text) in files where isSafe(path) {
+        let url = directory.appendingPathComponent(path)
+        try FileManager.default.createDirectory(
+          at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try text.write(to: url, atomically: true, encoding: .utf8)
+      }
     }
   }
 

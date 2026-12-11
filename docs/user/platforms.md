@@ -414,9 +414,17 @@ says what else it lacks.
 Not tried on a Mac:
 
 - the [home-screen widgets](widgets.md#on-a-mac-and-an-iphone): written, built
-  by the CI, never run. They read what the app writes in the App Group's
-  folder; a Mac that is not signed with a developer certificate may ask once
-  to let Niman reach it, and may not show the widgets at all.
+  by the CI, never run. **On the unsigned `.dmg` (signed ad hoc, as it is
+  until there is an Apple Developer account) they may not reach their data,
+  or may not appear at all.** A widget is sandboxed, and a sandboxed program
+  reaches an App Group's folder only with the group named by a provisioning
+  profile or by the signing team's identifier; an ad hoc signature has
+  neither. Niman also leaves a copy of what the widgets draw in
+  `~/Library/Application Support/group.dev.niman.niman/widgets/` (the
+  widgets have a read exception for that folder), which may work where the
+  group does not; a Mac may also decline to list a widget whose extension is
+  not signed with a certificate. Neither has been tried. Signed with a
+  Developer ID and a profile naming the group, the group is the way.
 
 The formulas' smoother drawing that Linux and Windows get is off on a Mac
 by design: its renderer already smooths their edges.

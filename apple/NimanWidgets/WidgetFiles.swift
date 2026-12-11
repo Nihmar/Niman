@@ -13,7 +13,11 @@ import Foundation
 /// - `<dir>/todo.json` and `<dir>/study.json`: a library's todo and Study
 ///   payloads;
 /// - `<dir>/notes.json`: `{"notes": [{"path", "title", "file"}]}`, the notes
-///   the Note widget can show, and `<dir>/<file>`: one note's payload.
+///   the Note widget can show, and `<dir>/<file>`: one note's payload;
+/// - `configured-notes.json`: `{"notes": ["<dir>/<file>", ...]}`, written by
+///   the extension: the notes its Note widgets on a screen are set to, which
+///   the app keeps published whatever the picker offers (only the extension
+///   can read its own configurations).
 ///
 /// (docs/records/apple-platforms.md, *Widgets*.)
 enum WidgetFiles {
@@ -30,11 +34,60 @@ enum WidgetFiles {
     Bundle.main.object(forInfoDictionaryKey: "NimanURLScheme") as? String ?? "niman"
   }
 
-  /// The folder the app writes to, or nil when the group is not available.
+  /// The folder the app writes to, or nil when it is not available.
+  ///
+  /// The App Group's container. On a Mac that is not enough by itself: a
+  /// sandboxed extension reaches a `group.` container only with a
+  /// provisioning profile that names it, which a build signed ad hoc (no
+  /// Apple Developer account) does not have, so the group may not resolve or
+  /// may be empty. The app also writes the same files under the real home's
+  /// `Library/Application Support/<group>/widgets`, which the extension may
+  /// read (a temporary-exception entitlement, NimanWidgets.entitlements): the
+  /// one that has the app's index is used.
   static var directory: URL? {
-    FileManager.default
+    let group = FileManager.default
       .containerURL(forSecurityApplicationGroupIdentifier: groupIdentifier)?
       .appendingPathComponent("widgets", isDirectory: true)
+    #if os(macOS)
+      if let group = group,
+        FileManager.default.fileExists(atPath: group.appendingPathComponent("index.json").path)
+      {
+        return group
+      }
+      return homeFallback ?? group
+    #else
+      return group
+    #endif
+  }
+
+  #if os(macOS)
+    /// Where the app's copy is, in the real home (the sandbox's `$HOME` is
+    /// the extension's container, so the account's entry is asked for).
+    private static var homeFallback: URL? {
+      guard let entry = getpwuid(getuid()), let home = entry.pointee.pw_dir else { return nil }
+      return URL(fileURLWithPath: String(cString: home), isDirectory: true)
+        .appendingPathComponent("Library/Application Support", isDirectory: true)
+        .appendingPathComponent(groupIdentifier, isDirectory: true)
+        .appendingPathComponent("widgets", isDirectory: true)
+    }
+  #endif
+
+  /// Writes [object] as the JSON of [relativePath], atomically, and false
+  /// when it could not.
+  @discardableResult
+  static func write(_ object: [String: Any], to relativePath: String) -> Bool {
+    guard let directory = directory,
+      let data = try? JSONSerialization.data(withJSONObject: object)
+    else { return false }
+    let url = directory.appendingPathComponent(relativePath)
+    do {
+      try FileManager.default.createDirectory(
+        at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+      try data.write(to: url, options: .atomic)
+      return true
+    } catch {
+      return false
+    }
   }
 
   /// The JSON object in [relativePath], or nil when it is not there or does

@@ -23,9 +23,10 @@ final class _MemoryStore implements AppleWidgetStore {
   Future<Set<String>> placed() async => kinds;
 
   @override
-  Future<void> publish(Map<String, String> next) async {
+  Future<bool> publish(Map<String, String> next) async {
     publishes++;
     files.addAll(next);
+    return true;
   }
 
   @override
@@ -34,6 +35,14 @@ final class _MemoryStore implements AppleWidgetStore {
 
 Map<String, Object?> json(String? text) =>
     jsonDecode(text!) as Map<String, Object?>;
+
+final class _FailingStore extends _MemoryStore {
+  bool works = false;
+
+  @override
+  Future<bool> publish(Map<String, String> next) async =>
+      works && await super.publish(next);
+}
 
 void main() {
   group('appleLibraryDir', () {
@@ -156,6 +165,39 @@ void main() {
       );
     });
 
+    test(
+      'a file that would be written as it is is left, and so is the draw',
+      () async {
+        await publisher.publish(
+          library: '/n/Work',
+          name: 'Work',
+          todo: '{"a":1}',
+        );
+        expect(store.publishes, 1);
+        await publisher.publish(
+          library: '/n/Work',
+          name: 'Work',
+          todo: '{"a":1}',
+        );
+        expect(store.publishes, 1);
+        await publisher.publish(
+          library: '/n/Work',
+          name: 'Work',
+          todo: '{"a":2}',
+        );
+        expect(store.publishes, 2);
+      },
+    );
+
+    test('a write that failed is tried again', () async {
+      final failing = _FailingStore();
+      final again = AppleWidgetPublisher(store: failing);
+      await again.publish(library: '/n/Work', name: 'Work', todo: '{}');
+      failing.works = true;
+      await again.publish(library: '/n/Work', name: 'Work', todo: '{}');
+      expect(failing.files, isNotEmpty);
+    });
+
     test('a library is named by its folder', () {
       expect(AppleWidgetPublisher.nameOf('/n/Work'), 'Work');
       expect(AppleWidgetPublisher.nameOf('/n/Work/'), 'Work');
@@ -167,7 +209,7 @@ void main() {
       final store = createAppleWidgetStore(isApple: false);
       expect(store, isA<NoAppleWidgetStore>());
       expect(await store.placed(), isEmpty);
-      await store.publish({'a': 'b'});
+      expect(await store.publish({'a': 'b'}), isFalse);
       expect(await store.read('a'), isNull);
     });
 
@@ -191,6 +233,8 @@ void main() {
       done: const [],
     );
 
+    final reads = <String>[];
+
     AppleWidgetRefresh refresh({
       TodoSnapshot? todos,
       List<DeckSummary>? decks,
@@ -201,11 +245,14 @@ void main() {
       decks: () async => decks,
       publisher: AppleWidgetPublisher(store: store),
       notes: () async => notes,
-      readNote: (root, path) async =>
-          path == 'gone.md' ? null : '# $path\n\nText\n',
+      readNote: (root, path) async {
+        reads.add(path);
+        return path == 'gone.md' ? null : '# $path\n\nText\n';
+      },
     );
 
     setUp(() async {
+      reads.clear();
       session = FakeLibrarySession();
       store = _MemoryStore();
       await session.open('/n/Work', create: false);
@@ -292,6 +339,99 @@ void main() {
         expect(byTitle['gone']!['kind'], 'missing');
       },
     );
+
+    group('the notes of the Note widget', () {
+      Future<void> configured(String dir, List<String> files) async {
+        store.files[appleConfiguredNotesFile] = jsonEncode({
+          'notes': [for (final f in files) '$dir/$f'],
+        });
+      }
+
+      test('a note a widget is set to stays published when the picker '
+          'no longer offers it', () async {
+        store.kinds = {appleNoteWidgetKind};
+        final dir = appleLibraryDir('/n/Work');
+        // What was published when the widget was set to Old.md.
+        store.files['$dir/notes.json'] = jsonEncode({
+          'notes': [
+            {'path': 'Old.md', 'title': 'Old', 'file': appleNoteFile('Old.md')},
+          ],
+        });
+        await configured(dir, [appleNoteFile('Old.md')]);
+        await refresh(notes: ['Plan.md']).request();
+        final listed =
+            json(store.files['$dir/notes.json'])['notes']! as List<Object?>;
+        expect(
+          [for (final n in listed) (n! as Map)['path']],
+          ['Plan.md', 'Old.md'],
+        );
+        expect(
+          json(store.files['$dir/${appleNoteFile('Old.md')}'])['kind'],
+          'note',
+        );
+      });
+
+      test('a configured note that is also offered is listed once', () async {
+        store.kinds = {appleNoteWidgetKind};
+        final dir = appleLibraryDir('/n/Work');
+        store.files['$dir/notes.json'] = jsonEncode({
+          'notes': [
+            {
+              'path': 'Plan.md',
+              'title': 'Plan',
+              'file': appleNoteFile('Plan.md'),
+            },
+          ],
+        });
+        await configured(dir, [appleNoteFile('Plan.md')]);
+        await refresh(notes: ['Plan.md']).request();
+        final listed =
+            json(store.files['$dir/notes.json'])['notes']! as List<Object?>;
+        expect(listed, hasLength(1));
+      });
+
+      test('a configuration of another library, or one nobody can read, '
+          'adds nothing', () async {
+        store.kinds = {appleNoteWidgetKind};
+        await configured(appleLibraryDir('/n/Other'), ['n-00000000.json']);
+        await refresh(notes: ['Plan.md']).request();
+        store.files[appleConfiguredNotesFile] = 'not json';
+        await refresh(notes: ['Plan.md', 'Other.md']).request();
+        final listed =
+            json(
+                  store.files['${appleLibraryDir('/n/Work')}/notes.json'],
+                )['notes']!
+                as List<Object?>;
+        expect(
+          [for (final n in listed) (n! as Map)['path']],
+          ['Plan.md', 'Other.md'],
+        );
+      });
+
+      test('a note that did not change is not read again', () async {
+        store.kinds = {appleNoteWidgetKind};
+        await session.saveNote('Plan.md', '# Plan\n');
+        await session.saveNote('Other.md', '# Other\n');
+        final r = refresh(notes: ['Plan.md', 'Other.md']);
+        await r.request();
+        expect(reads, ['Plan.md', 'Other.md']);
+        reads.clear();
+        await r.request();
+        expect(reads, isEmpty);
+        // One of them changes on disk: that one alone is read again.
+        session.setNoteMetrics('Plan.md', modified: DateTime.utc(2030));
+        await r.request();
+        expect(reads, ['Plan.md']);
+      });
+
+      test('a note that is gone is looked for again each time', () async {
+        store.kinds = {appleNoteWidgetKind};
+        final r = refresh(notes: ['gone.md']);
+        await r.request();
+        await r.request();
+        expect(reads, ['gone.md', 'gone.md']);
+      });
+    });
 
     test(
       'requests that pile up while one runs make it run once more',

@@ -33,6 +33,11 @@ const String appleNoteWidgetKind = 'NimanNoteWidget';
 /// The kind of the Study widget.
 const String appleStudyWidgetKind = 'NimanStudyWidget';
 
+/// The file the widget extension keeps the notes its Note widgets are set to
+/// in: `{"notes": ["<dir>/<file>", ...]}`. Only the extension can read its
+/// own configurations, so it writes them down for the app to read.
+const String appleConfiguredNotesFile = 'configured-notes.json';
+
 /// The folder of [library]'s files under `widgets/`.
 String appleLibraryDir(String library) {
   var hash = 0x811C9DC5;
@@ -53,8 +58,8 @@ abstract interface class AppleWidgetStore {
   Future<Set<String>> placed();
 
   /// Writes [files] — text by path under `widgets/` — and has the widgets
-  /// drawn again.
-  Future<void> publish(Map<String, String> files);
+  /// drawn again; false when it could not.
+  Future<bool> publish(Map<String, String> files);
 
   /// The text of the file at [path] under `widgets/`, or null.
   Future<String?> read(String path);
@@ -77,7 +82,7 @@ final class NoAppleWidgetStore implements AppleWidgetStore {
   Future<Set<String>> placed() async => const <String>{};
 
   @override
-  Future<void> publish(Map<String, String> files) async {}
+  Future<bool> publish(Map<String, String> files) async => false;
 
   @override
   Future<String?> read(String path) async => null;
@@ -106,13 +111,15 @@ final class PlatformAppleWidgetStore implements AppleWidgetStore {
   }
 
   @override
-  Future<void> publish(Map<String, String> files) async {
+  Future<bool> publish(Map<String, String> files) async {
     try {
       await _widgets.invokeMethod<void>('publish', {'files': files});
+      return true;
     } on MissingPluginException {
-      // No host handler (tests).
+      return false;
     } on PlatformException catch (error) {
       const AppLogger(name: 'widgets').warning('publish failed ($error)');
+      return false;
     }
   }
 
@@ -144,6 +151,11 @@ final class AppleWidgetPublisher {
   final AppleWidgetStore store;
 
   Future<void> _tail = Future<void>.value();
+
+  /// What the files held when this publisher last wrote them: a file that
+  /// would be written as it is stays, and the widgets are not drawn again
+  /// for it.
+  final Map<String, String> _written = {};
 
   /// Writes the todo, Study and note payloads that are not null for the
   /// library at [library] (named [name]), in the app's [language].
@@ -198,7 +210,9 @@ final class AppleWidgetPublisher {
         files['$dir/${appleNoteFile(note.path)}'] = note.payload;
       }
     }
-    await store.publish(files);
+    files.removeWhere((path, text) => _written[path] == text);
+    if (files.isEmpty) return;
+    if (await store.publish(files)) _written.addAll(files);
   }
 
   /// The index with [library] set as the current one.

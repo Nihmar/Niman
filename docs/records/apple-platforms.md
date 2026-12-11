@@ -679,6 +679,18 @@ issue decided where the plan left a choice.
   only those, for the library that is open; the other libraries keep what they
   were last given. A library forgotten in the app stays in the picker until
   the index is rewritten without it (not done).
+- **A note a widget is set to is always published**: the list the picker offers
+  is the pinned and recent ones, so a note chosen once could drop out of it and
+  its widget go blank. The app cannot read the extension's configurations (it
+  cannot decode an intent that is not its own; the plugin would need
+  `NoteIntent`), so the extension writes the notes its Note widgets are set to
+  (`configured-notes.json`, from `WidgetCenter.currentConfigurations()` and
+  `widgetConfigurationIntent(of:)`, each time its timeline runs), and the app
+  reads that file with the other files it reads and publishes those notes too.
+  A note payload is built again only when the note's row in the index changed
+  (modification time and size), the theme or the features; what is read and
+  parsed runs off the UI isolate; a file that would be written as it is, is
+  not, and the widgets are not drawn again for it.
 - **Configuration is an `AppIntentConfiguration`**: Todos and Study take a
   library, Note takes a note — the pinned notes and the most recent twenty of
   the open library, since a widget cannot search a library. The two choices
@@ -696,10 +708,29 @@ issue decided where the plan left a choice.
   `NimanShare`), the nine configurations each, embedded before the scripts
   that thin the app, their version from `Generated.xcconfig` alone. See
   `docs/dev/building.md`. The iOS app got `Runner.entitlements` (the group); the
-  Mac's app got none — **a non-sandboxed app writing a group container it is
-  not a member of may be asked about it by macOS 15** (untried).
+  Mac's app got none.
+- **An ad hoc Mac build may not reach its group** (what Apple documents, to be
+  confirmed on a Mac). A sandboxed process is given an App Group's container
+  by its signature: the macOS-style identifier `<TeamID>.<name>` needs the
+  signing identity's team identifier and no profile; the iOS-style `group.<name>`
+  (the project's, `group.dev.niman.niman`, also the iPhone's) is accepted from
+  macOS 15 only where an embedded provisioning profile names it. An ad hoc
+  signature has no team identifier and no profile, so neither works and
+  `containerURL(forSecurityApplicationGroupIdentifier:)` may be nil in the
+  extension. Nothing makes an App Group work without a developer account. What
+  does, without one: the extension has a temporary-exception read entitlement
+  (`com.apple.security.temporary-exception.files.home-relative-path.read-only`)
+  for `~/Library/Application Support/<group>/`, the unsandboxed app writes a
+  second copy of the files there, and `WidgetFiles.directory` takes the group's
+  folder when it has the index and that one when it does not. A temporary
+  exception is refused by the Mac App Store, which the project does not use
+  (decision 2). The extension cannot write there, so the Note widget's chosen
+  notes (`configured-notes.json`) are not recorded on such a build. Whether a
+  Mac lists a widget extension that is signed ad hoc at all is a separate
+  question the CI cannot answer. `platforms.md` and `widgets.md` say so; the
+  group is the way once there is a Developer ID and a profile naming it.
 - **Not tried**: every widget on every surface, the picker's entities, a tap,
-  the Mac's group folder under macOS 15, the plugin's `placed` call.
+  the Mac's group folder and its copy, the plugin's `placed` call.
 
 ### Share extension (#1496)
 
@@ -714,8 +745,16 @@ issue decided where the plan left a choice.
   shell's web capture takes it from there.
 - **Not sent before Dart asks**: the plugin keeps items until
   `consumeLaunchRequest` has been called once, so one that started the app is
-  not lost to a listener that is not there. An item is taken by removing its
-  `item.json`; the file it names is the importer's to delete.
+  not lost to a listener that is not there. **An item stays in the inbox until
+  Dart acknowledges it**: each is sent with its folder's name as its `id`, and
+  `ack` (sent once the service has the share, or has found it unreadable)
+  removes its `item.json`. One whose hand-off failed — a reply that is an error
+  — or that was never acknowledged is sent again at the next run, and none is
+  sent twice in a run. The file it names is the importer's to delete.
+- **One item, one thing saved**: of the attachments of an item the extension
+  keeps files, else the first address, else the first text, else data — a
+  browser offers a page as its address and as its text, which would be two
+  inbox items.
 - **The Mac has none** (the plan wanted the same extension there); the issue is
   iOS only.
 - **Not tried**: the share sheet offering Niman, the extension's memory limit on

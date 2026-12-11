@@ -152,7 +152,9 @@ Three more pieces belong to them:
   `NimanAppGroup`, by the Swift; `NIMAN_URL_SCHEME` (`niman`, `niman-beta`)
   is the scheme a widget's tap opens the app with. The iOS app carries the
   group in `Runner.entitlements`; the Mac's is not sandboxed and writes the
-  group's folder by its path. **Nothing here has run on a device**: the CI
+  group's folder by its path, and a copy under its Application Support
+  folder, for an ad hoc build whose group may not resolve (see
+  apple-platforms.md). **Nothing here has run on a device**: the CI
   builds both projects, and the iPhone simulator runs the app, which does not
   show a widget or a share sheet.
 
