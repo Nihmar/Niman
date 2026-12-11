@@ -217,6 +217,12 @@ final class ChineseStrings extends Strings {
   @override
   String get spellCheckEmpty => '没有拼写错误。';
   @override
+  String get spellLanguageLabel => '此笔记的语言';
+  @override
+  String get spellLanguageAuto => '资料库的语言';
+  @override
+  String get spellLanguageMissing => '没有这种语言的词典：此笔记不会被检查。';
+  @override
   String get spellCheckUnavailable => '此系统未安装 hunspell。';
   @override
   String get spellCheckNoSuggestions => '没有建议';
@@ -731,6 +737,8 @@ final class ChineseStrings extends Strings {
   String get noteLoadLocked => '另一个程序正在使用此笔记。请稍后再试。';
   @override
   String wordCount(int count) => '$count 词';
+  @override
+  String wordGoalTooltip(int count, int goal) => '字数目标: $count / $goal';
   @override
   String get outlineTooltip => '大纲';
   @override
@@ -1649,6 +1657,12 @@ final class ChineseStrings extends Strings {
   String get convertHtmlOnPasteSubtitle =>
       '从网页复制的文本会以 Markdown 形式粘贴。此时“粘贴为 Markdown”命令将粘贴纯文本。';
   @override
+  String get smartTypographyTitle => '智能排版';
+  @override
+  String get smartTypographySubtitle =>
+      '输入时，直引号会按笔记的语言变成排版引号，-- 变成短破折号，--- 变成长破折号，... '
+      '变成省略号。代码、公式和属性中不会替换。';
+  @override
   String get frontmatterShowRaw => '原始 YAML';
   @override
   String get frontmatterShowFields => '字段';
@@ -2137,6 +2151,10 @@ final class ChineseStrings extends Strings {
   @override
   String get exportPdfNoEngine =>
       '此计算机上未找到浏览器引擎。笔记将绘制为页面图片：文本既不能选择也不能搜索，长笔记需要更长时间。';
+  @override
+  String get lintFixAll => '全部修正';
+  @override
+  String get lintTooLong => '此笔记太长，无法在此检查。';
   @override
   String get formatNoteAlreadyTidy => '这条笔记已经很整齐了。';
   @override
@@ -3457,6 +3475,8 @@ final class ChineseStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       '第 $line 行，共 $lines 行。输入行号，或 行:列。';
 
+  @override
+  String get commandInsertTemplate => '插入模板';
   @override
   String get commandInsertColumns => '插入分栏';
 

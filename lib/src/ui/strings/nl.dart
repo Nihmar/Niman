@@ -242,6 +242,14 @@ final class DutchStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Geen spelfouten.';
   @override
+  String get spellLanguageLabel => 'Taal van de notitie';
+  @override
+  String get spellLanguageAuto => 'Talen van de bibliotheek';
+  @override
+  String get spellLanguageMissing =>
+      'Geen woordenboek voor deze taal: de notitie wordt niet '
+      'gecontroleerd.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell is niet geïnstalleerd op dit systeem.';
   @override
@@ -798,6 +806,8 @@ final class DutchStrings extends Strings {
       'opnieuw.';
   @override
   String wordCount(int count) => count == 1 ? '1 woord' : '$count woorden';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Woorddoel: $count / $goal';
   @override
   String get outlineTooltip => 'Structuur';
   @override
@@ -1819,6 +1829,14 @@ final class DutchStrings extends Strings {
       'geplakt. Het commando ‘Plakken als Markdown’ plakt dan platte '
       'tekst.';
   @override
+  String get smartTypographyTitle => 'Slimme typografie';
+  @override
+  String get smartTypographySubtitle =>
+      'Tijdens het typen worden rechte aanhalingstekens '
+      'typografisch volgens de taal van de notitie, -- een kort '
+      'streepje, --- een lang streepje en ... het beletselteken. '
+      'Nooit in code, formules of eigenschappen.';
+  @override
   String get frontmatterShowRaw => 'Ruwe YAML';
   @override
   String get frontmatterShowFields => 'Velden';
@@ -2369,6 +2387,10 @@ final class DutchStrings extends Strings {
       "wordt getekend als een afbeelding van de pagina's: de tekst "
       'kan niet worden geselecteerd of doorzocht, en een lange '
       'notitie duurt langer.';
+  @override
+  String get lintFixAll => 'Alles corrigeren';
+  @override
+  String get lintTooLong => 'Deze notitie is te lang om hier te controleren.';
   @override
   String get formatNoteAlreadyTidy => 'De notitie was al opgeruimd.';
   @override
@@ -3924,6 +3946,8 @@ final class DutchStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Regel $line van $lines. Typ een regelnummer, of regel:kolom.';
 
+  @override
+  String get commandInsertTemplate => 'Sjabloon invoegen';
   @override
   String get commandInsertColumns => 'Kolommen invoegen';
 

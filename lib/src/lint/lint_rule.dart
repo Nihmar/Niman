@@ -1,11 +1,11 @@
 /// The Markdown rules the corrector applies (#72).
 ///
-/// There is no checker UI: the rules are the tidy's own switches
-/// (`formatMarkdown`), applied when a note is closed with "Tidy the
-/// Markdown on close" on and by the "Tidy the Markdown" command. Each rule
-/// is a
-/// branch in that one pass rather than a pass of its own, so a note is
-/// read and written once however many rules run.
+/// The rules are the tidy's own switches (`formatMarkdown`), applied when a
+/// note is closed with "Tidy the Markdown on close" on, by the "Tidy the
+/// Markdown" command and, a place at a time, by the dock's Markdown check
+/// (`lint_issues.dart`, #1464). Each rule is a branch in that one pass
+/// rather than a pass of its own, so a note is read and written once however
+/// many rules run.
 library;
 
 /// One rule, by the id its setting is stored under.

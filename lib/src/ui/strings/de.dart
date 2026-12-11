@@ -244,6 +244,14 @@ final class GermanStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Keine Rechtschreibfehler.';
   @override
+  String get spellLanguageLabel => 'Sprache der Notiz';
+  @override
+  String get spellLanguageAuto => 'Sprachen der Bibliothek';
+  @override
+  String get spellLanguageMissing =>
+      'Kein Wörterbuch für diese Sprache: Die Notiz wird nicht '
+      'geprüft.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell ist auf diesem System nicht installiert.';
   @override
@@ -800,6 +808,8 @@ final class GermanStrings extends Strings {
       'einmal.';
   @override
   String wordCount(int count) => count == 1 ? '1 Wort' : '$count Wörter';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Wortziel: $count / $goal';
   @override
   String get outlineTooltip => 'Übersicht';
   @override
@@ -1830,6 +1840,14 @@ final class GermanStrings extends Strings {
       ' '
       'Befehl „Als Markdown einfügen“ fügt dann den reinen Text ein.';
   @override
+  String get smartTypographyTitle => 'Intelligente Typografie';
+  @override
+  String get smartTypographySubtitle =>
+      'Beim Tippen werden gerade Anführungszeichen je nach Sprache '
+      'der Notiz typografisch, -- wird zum Halbgeviertstrich, --- '
+      'zum Geviertstrich und ... zum Auslassungszeichen. Nie in '
+      'Code, Formeln oder Eigenschaften.';
+  @override
   String get frontmatterShowRaw => 'Rohes YAML';
   @override
   String get frontmatterShowFields => 'Felder';
@@ -2384,6 +2402,11 @@ final class GermanStrings extends Strings {
       'wird als Bild der Seiten gezeichnet: Der Text lässt sich '
       'weder markieren noch durchsuchen, und eine lange Notiz '
       'dauert länger.';
+  @override
+  String get lintFixAll => 'Alles korrigieren';
+  @override
+  String get lintTooLong =>
+      'Diese Notiz ist zu lang, um hier geprüft zu werden.';
   @override
   String get formatNoteAlreadyTidy => 'Die Notiz war schon aufgeräumt.';
   @override
@@ -3963,6 +3986,8 @@ final class GermanStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Zeile $line von $lines. Gib eine Zeilennummer ein oder Zeile:Spalte.';
 
+  @override
+  String get commandInsertTemplate => 'Vorlage einfügen';
   @override
   String get commandInsertColumns => 'Spalten einfügen';
 

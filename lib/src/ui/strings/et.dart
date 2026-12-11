@@ -237,6 +237,13 @@ final class EstonianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Õigekirjavigade pole.';
   @override
+  String get spellLanguageLabel => 'Märkme keel';
+  @override
+  String get spellLanguageAuto => 'Teegi keeled';
+  @override
+  String get spellLanguageMissing =>
+      'Selle keele sõnastikku pole: märget ei kontrollita.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell pole selles süsteemis installitud.';
   @override
@@ -783,6 +790,9 @@ final class EstonianStrings extends Strings {
       'Teine programm kasutab seda märget. Proovi hetke pärast uuesti.';
   @override
   String wordCount(int count) => '$count sõna';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Sõnade eesmärk: $count / $goal';
   @override
   String get outlineTooltip => 'Struktuur';
   @override
@@ -1778,6 +1788,14 @@ final class EstonianStrings extends Strings {
       ' '
       'Markdownina“ kleebib siis lihttekstina.';
   @override
+  String get smartTypographyTitle => 'Nutikas tüpograafia';
+  @override
+  String get smartTypographySubtitle =>
+      'Kirjutades muutuvad sirged jutumärgid märkme keele järgi '
+      'tüpograafilisteks, -- lühikeseks mõttekriipsuks (en), --- '
+      'pikaks mõttekriipsuks (em) ja ... kolmeks punktiks. Mitte '
+      'kunagi koodis, valemites ega atribuutides.';
+  @override
   String get frontmatterShowRaw => 'Töötlemata YAML';
   @override
   String get frontmatterShowFields => 'Väljad';
@@ -2312,6 +2330,10 @@ final class EstonianStrings extends Strings {
       'Selles arvutis ei leitud brauserit. Märge joonistatakse '
       'lehekülgede pildina: teksti ei saa valida ega otsida ning '
       'pikk märge võtab kauem aega.';
+  @override
+  String get lintFixAll => 'Paranda kõik';
+  @override
+  String get lintTooLong => 'See märge on siin kontrollimiseks liiga pikk.';
   @override
   String get formatNoteAlreadyTidy => 'Märge oli juba korras.';
   @override
@@ -3823,6 +3845,8 @@ final class EstonianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Rida $line / $lines. Sisesta reanumber või rida:veerg.';
 
+  @override
+  String get commandInsertTemplate => 'Lisa šabloon';
   @override
   String get commandInsertColumns => 'Lisa veerud';
 

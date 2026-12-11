@@ -36,6 +36,8 @@ const List<String> _pieces = <String>[
   '# h',
   '- item',
   '1. one',
+  '1. again',
+  '   - nested',
   '2) two',
   '   cont',
   '> quote',

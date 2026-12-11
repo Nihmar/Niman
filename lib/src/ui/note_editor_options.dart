@@ -29,6 +29,7 @@ final class NoteEditorOptions {
     this.linkPreview = true,
     this.findOptions = '',
     this.convertHtmlOnPaste = false,
+    this.smartTypography = false,
   });
 
   /// Whether the editor shows the row-number column (settings toggle).
@@ -92,4 +93,8 @@ final class NoteEditorOptions {
 
   /// Whether a plain paste of a web page's HTML goes in as Markdown (#1397).
   final bool convertHtmlOnPaste;
+
+  /// Whether typing sets quotes, dashes and ellipses typographically
+  /// (#1469).
+  final bool smartTypography;
 }

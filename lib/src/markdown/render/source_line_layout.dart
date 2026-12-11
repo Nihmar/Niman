@@ -91,9 +91,9 @@ extension SourceLineLayout on SourceLine {
   /// out into the field left of the text (#288).
   double textIndent(BuildContext context, {bool revealed = false}) {
     if (!hideMarkers) return 0;
-    final listed = shape.listed
-        ? (shape.listDepth + 1) * theme.listIndentPerLevel
-        : 0.0;
+    final listed =
+        (shape.listed ? (shape.listDepth + 1) : 0) * theme.listIndentPerLevel +
+        shape.itemColumns * theme.listIndentPerLevel;
     final base = math.max<double>(
       0,
       listed +
@@ -130,9 +130,10 @@ extension SourceLineLayout on SourceLine {
               shape.quoteIndent,
             )
           : 0;
+      final start = shape.quoteDepth > 0 ? marks : shape.itemPrefix;
       return shape.codeIndented
-          ? marks + _codeIndentEnd(text.substring(marks))
-          : marks;
+          ? start + _codeIndentEnd(text.substring(start))
+          : start;
     }
     if (!shape.listed && shape.quoteDepth == 0 && !_heading) {
       // A line of a column drawn at its list items' indent already (#729):

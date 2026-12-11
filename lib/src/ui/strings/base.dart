@@ -105,6 +105,16 @@ abstract base class Strings {
   String get spellCheckTooltip;
   String get spellCheckTitle;
   String get spellCheckEmpty;
+
+  /// The spelling pane's choice of the language a note is checked in
+  /// (issue #1470).
+  String get spellLanguageLabel;
+
+  /// The choice that leaves the note to the library's own languages.
+  String get spellLanguageAuto;
+
+  /// Says a note whose language has no dictionary here is not checked.
+  String get spellLanguageMissing;
   String get spellCheckUnavailable;
   String get spellCheckNoSuggestions;
   String spellCheckCount(int count);
@@ -419,6 +429,9 @@ abstract base class Strings {
   String get noteLoadDenied;
   String get noteLoadLocked;
   String wordCount(int count);
+
+  /// The status row's progress towards a note's `goal:` (issue #1471).
+  String wordGoalTooltip(int count, int goal);
   String get outlineTooltip;
   String get outlineNoHeadings;
   String get outlineNoTitle;
@@ -632,6 +645,9 @@ abstract base class Strings {
   String goToLineHint(int line, int lines);
 
   /// The palette's Insert columns (#729).
+  /// The command that writes a template at the open note's caret
+  /// (issue #1466).
+  String get commandInsertTemplate;
   String get commandInsertColumns;
 
   /// The palette's Insert Eisenhower matrix (#1139).
@@ -1106,6 +1122,13 @@ abstract base class Strings {
   /// Says what converting HTML on paste does, and what Paste as Markdown
   /// does then.
   String get convertHtmlOnPasteSubtitle;
+
+  /// The setting that sets quotes, dashes and ellipses typographically
+  /// as they are typed (issue #1469).
+  String get smartTypographyTitle;
+
+  /// Says what smart typography replaces, and where it never does.
+  String get smartTypographySubtitle;
   String get frontmatterShowRaw;
   String get frontmatterShowFields;
   String get frontmatterAddField;
@@ -1325,6 +1348,13 @@ abstract base class Strings {
   String get typewriterTitle;
   String get formatNoteTitle;
   String get formatNoteDone;
+
+  /// The Markdown check's button that fixes every place at once
+  /// (issue #1464).
+  String get lintFixAll;
+
+  /// Says a note is too long for the Markdown check to read.
+  String get lintTooLong;
   String get formatNoteAlreadyTidy;
   String get exportTitle;
 

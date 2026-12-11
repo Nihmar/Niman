@@ -78,6 +78,7 @@ final class NoteEditCommands {
     required this.diagramEdit,
     this.lookUpAction,
     this.pastesPlain = _never,
+    this.insertTemplate = _noTemplate,
   });
 
   static bool _never() => false;
@@ -131,6 +132,11 @@ final class NoteEditCommands {
   /// Move to tasks, for the context menu and the Tools sheet (#1152); null
   /// leaves it out.
   final VoidCallback? Function() moveToTasks;
+
+  /// Insert template, for the context menu (#1466); null leaves it out.
+  final VoidCallback? Function() insertTemplate;
+
+  static VoidCallback? _noTemplate() => null;
 
   /// The library root images are imported into; null disables insert and
   /// leaves the Image command out of [toolbarActions].
@@ -348,6 +354,7 @@ final class NoteEditCommands {
       onPasteMarkdown: pasteAsMarkdown(),
       pastesPlain: pastesPlain(),
       onMoveToTasks: moveToTasks(),
+      onInsertTemplate: insertTemplate(),
       moves: moveToTasks() == null
           ? MoveAvailability.none
           : taskItems.availability(),

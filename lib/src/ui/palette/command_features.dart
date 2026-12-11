@@ -23,6 +23,7 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.quickNote || AppCommand.tabQuickNote => LibraryFeature.quickNote,
   AppCommand.captureWebPage ||
   AppCommand.pasteAsMarkdown => LibraryFeature.capture,
+  AppCommand.insertTemplate => LibraryFeature.templates,
   AppCommand.newTodo ||
   AppCommand.newTaskForNote ||
   AppCommand.moveToTasks ||
@@ -115,6 +116,7 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.switchLibrary ||
   AppCommand.tabFiles ||
   AppCommand.tabSettings ||
+  AppCommand.markdownCheck ||
   AppCommand.reopenClosedTab ||
   AppCommand.revealInTree => null,
 };

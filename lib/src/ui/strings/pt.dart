@@ -240,6 +240,13 @@ final class PortugueseStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Sem erros de ortografia.';
   @override
+  String get spellLanguageLabel => 'Idioma da nota';
+  @override
+  String get spellLanguageAuto => 'Idiomas da biblioteca';
+  @override
+  String get spellLanguageMissing =>
+      'Não há dicionário para este idioma: a nota não é verificada.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell não está instalado neste sistema.';
   @override
@@ -792,6 +799,9 @@ final class PortugueseStrings extends Strings {
       'Outro programa está usando esta nota. Tente novamente em instantes.';
   @override
   String wordCount(int count) => count == 1 ? '1 palavra' : '$count palavras';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Meta de palavras: $count / $goal';
   @override
   String get outlineTooltip => 'Estrutura';
   @override
@@ -1806,6 +1816,13 @@ final class PortugueseStrings extends Strings {
       'O texto copiado de uma página web é colado como Markdown. O '
       'comando «Colar como Markdown» cola então o texto simples.';
   @override
+  String get smartTypographyTitle => 'Tipografia inteligente';
+  @override
+  String get smartTypographySubtitle =>
+      'Ao escrever, as aspas retas tornam-se tipográficas conforme '
+      'o idioma da nota, -- um travessão en, --- um travessão em e '
+      '... reticências. Nunca em código, fórmulas ou propriedades.';
+  @override
   String get frontmatterShowRaw => 'YAML em bruto';
   @override
   String get frontmatterShowFields => 'Campos';
@@ -2349,6 +2366,11 @@ final class PortugueseStrings extends Strings {
       'Não foi encontrado nenhum navegador nesta máquina. A nota é '
       'desenhada como uma imagem das páginas: o texto não pode ser '
       'selecionado nem pesquisado, e uma nota longa demora mais.';
+  @override
+  String get lintFixAll => 'Corrigir tudo';
+  @override
+  String get lintTooLong =>
+      'Esta nota é demasiado longa para ser verificada aqui.';
   @override
   String get formatNoteAlreadyTidy => 'A nota já estava arrumada.';
   @override
@@ -3895,6 +3917,8 @@ final class PortugueseStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Linha $line de $lines. Digite um número de linha ou linha:coluna.';
 
+  @override
+  String get commandInsertTemplate => 'Inserir modelo';
   @override
   String get commandInsertColumns => 'Inserir colunas';
 

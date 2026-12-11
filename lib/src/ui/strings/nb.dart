@@ -239,6 +239,14 @@ final class NorwegianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Ingen stavefeil.';
   @override
+  String get spellLanguageLabel => 'Notatets språk';
+  @override
+  String get spellLanguageAuto => 'Bibliotekets språk';
+  @override
+  String get spellLanguageMissing =>
+      'Ingen ordbok for dette språket: notatet blir ikke '
+      'kontrollert.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell er ikke installert på dette systemet.';
   @override
@@ -787,6 +795,8 @@ final class NorwegianStrings extends Strings {
       'Et annet program bruker notatet. Prøv igjen om et øyeblikk.';
   @override
   String wordCount(int count) => '$count ord';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Ordmål: $count / $goal';
   @override
   String get outlineTooltip => 'Struktur';
   @override
@@ -1792,6 +1802,14 @@ final class NorwegianStrings extends Strings {
       'Tekst kopiert fra en nettside limes inn som Markdown. Kommandoen '
       '«Lim inn som Markdown» limer da inn ren tekst.';
   @override
+  String get smartTypographyTitle => 'Smart typografi';
+  @override
+  String get smartTypographySubtitle =>
+      'Når du skriver, blir rette anførselstegn typografiske etter '
+      'notatets språk, -- en tankestrek (en), --- en lang '
+      'tankestrek (em) og ... tre prikker. Aldri i kode, formler '
+      'eller egenskaper.';
+  @override
   String get frontmatterShowRaw => 'Rå YAML';
   @override
   String get frontmatterShowFields => 'Felter';
@@ -2324,6 +2342,11 @@ final class NorwegianStrings extends Strings {
       'Fant ingen nettleser på denne maskinen. Notatet tegnes som '
       'et bilde av sidene: teksten kan ikke velges eller søkes i, '
       'og et langt notat tar lengre tid.';
+  @override
+  String get lintFixAll => 'Rett alt';
+  @override
+  String get lintTooLong =>
+      'Dette notatet er for langt til å kontrolleres her.';
   @override
   String get formatNoteAlreadyTidy => 'Notatet var allerede ryddig.';
   @override
@@ -3860,6 +3883,8 @@ final class NorwegianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Linje $line av $lines. Skriv et linjenummer eller linje:kolonne.';
 
+  @override
+  String get commandInsertTemplate => 'Sett inn mal';
   @override
   String get commandInsertColumns => 'Sett inn kolonner';
 

@@ -829,6 +829,14 @@ final class FakeLibrarySession
   }
 
   @override
+  Future<bool> get smartTypography async => _config.smartTypography;
+
+  @override
+  Future<void> setSmartTypography({required bool enabled}) async {
+    _config = _config.copyWith(smartTypography: enabled);
+  }
+
+  @override
   Future<double> get uiTextScale async => _config.uiTextScale;
 
   @override

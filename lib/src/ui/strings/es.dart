@@ -244,6 +244,13 @@ final class SpanishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Sin errores de ortografía.';
   @override
+  String get spellLanguageLabel => 'Idioma de la nota';
+  @override
+  String get spellLanguageAuto => 'Idiomas de la biblioteca';
+  @override
+  String get spellLanguageMissing =>
+      'No hay diccionario para este idioma: la nota no se revisa.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell no está instalado en este sistema.';
   @override
@@ -796,6 +803,9 @@ final class SpanishStrings extends Strings {
       'Otro programa está usando esta nota. Inténtalo de nuevo en un momento.';
   @override
   String wordCount(int count) => count == 1 ? '1 palabra' : '$count palabras';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Objetivo de palabras: $count / $goal';
   @override
   String get outlineTooltip => 'Esquema';
   @override
@@ -1825,6 +1835,14 @@ final class SpanishStrings extends Strings {
       'El texto copiado de una página web se pega como Markdown. El '
       'comando «Pegar como Markdown» pega entonces el texto sin formato.';
   @override
+  String get smartTypographyTitle => 'Tipografía inteligente';
+  @override
+  String get smartTypographySubtitle =>
+      'Al escribir, las comillas rectas pasan a ser tipográficas '
+      'según el idioma de la nota, -- una raya en, --- una raya em '
+      'y ... puntos suspensivos. Nunca en código, fórmulas ni '
+      'propiedades.';
+  @override
   String get frontmatterShowRaw => 'YAML sin procesar';
   @override
   String get frontmatterShowFields => 'Campos';
@@ -2375,6 +2393,10 @@ final class SpanishStrings extends Strings {
       'No se encontró ningún navegador en este equipo. La nota se '
       'dibuja como una imagen de las páginas: el texto no se puede '
       'seleccionar ni buscar, y una nota larga tarda más.';
+  @override
+  String get lintFixAll => 'Corregir todo';
+  @override
+  String get lintTooLong => 'Esta nota es demasiado larga para revisarla aquí.';
   @override
   String get formatNoteAlreadyTidy => 'La nota ya estaba ordenada.';
   @override
@@ -3927,6 +3949,8 @@ final class SpanishStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Línea $line de $lines. Escribe un número de línea, o línea:columna.';
 
+  @override
+  String get commandInsertTemplate => 'Insertar plantilla';
   @override
   String get commandInsertColumns => 'Insertar columnas';
 

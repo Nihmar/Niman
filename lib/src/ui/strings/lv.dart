@@ -238,6 +238,13 @@ final class LatvianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nav ortogrāfisko kļūdu.';
   @override
+  String get spellLanguageLabel => 'Piezīmes valoda';
+  @override
+  String get spellLanguageAuto => 'Bibliotēkas valodas';
+  @override
+  String get spellLanguageMissing =>
+      'Šai valodai nav vārdnīcas: piezīme netiek pārbaudīta.';
+  @override
   String get spellCheckUnavailable => 'hunspell nav instalēts šajā sistēmā.';
   @override
   String get spellCheckNoSuggestions => 'Nav ieteikumu';
@@ -787,6 +794,8 @@ final class LatvianStrings extends Strings {
       : count % 10 == 1 && count % 100 != 11
       ? '$count vārds'
       : '$count vārdi';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Vārdu mērķis: $count / $goal';
   @override
   String get outlineTooltip => 'Struktūra';
   @override
@@ -1790,6 +1799,14 @@ final class LatvianStrings extends Strings {
       'No tīmekļa lapas nokopēts teksts tiek ielīmēts kā Markdown. '
       'Komanda “Ielīmēt kā Markdown” tad ielīmē vienkāršu tekstu.';
   @override
+  String get smartTypographyTitle => 'Gudra tipogrāfija';
+  @override
+  String get smartTypographySubtitle =>
+      'Rakstot taisnās pēdiņas pārvēršas tipogrāfiskās pēc piezīmes '
+      'valodas, -- kļūst par īso domuzīmi (en), --- par garo '
+      'domuzīmi (em) un ... par daudzpunkti. Nekad kodā, formulās '
+      'vai rekvizītos.';
+  @override
   String get frontmatterShowRaw => 'Neapstrādāts YAML';
   @override
   String get frontmatterShowFields => 'Lauki';
@@ -2327,6 +2344,10 @@ final class LatvianStrings extends Strings {
       'Šajā datorā netika atrasta pārlūkprogramma. Piezīme tiek '
       'zīmēta kā lappušu attēls: tekstu nevar atlasīt vai meklēt, '
       'un gara piezīme aizņem ilgāku laiku.';
+  @override
+  String get lintFixAll => 'Labot visu';
+  @override
+  String get lintTooLong => 'Šī piezīme ir pārāk gara, lai to pārbaudītu šeit.';
   @override
   String get formatNoteAlreadyTidy => 'Piezīme jau bija kārtībā.';
   @override
@@ -3864,6 +3885,8 @@ final class LatvianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Rinda $line no $lines. Ievadiet rindas numuru vai rinda:kolonna.';
 
+  @override
+  String get commandInsertTemplate => 'Ievietot šablonu';
   @override
   String get commandInsertColumns => 'Ievietot kolonnas';
 

@@ -241,6 +241,13 @@ final class CzechStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Žádné překlepy.';
   @override
+  String get spellLanguageLabel => 'Jazyk poznámky';
+  @override
+  String get spellLanguageAuto => 'Jazyky knihovny';
+  @override
+  String get spellLanguageMissing =>
+      'Pro tento jazyk není slovník: poznámka se nekontroluje.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell není nainstalován na tomto systému.';
   @override
@@ -792,6 +799,8 @@ final class CzechStrings extends Strings {
     >= 2 && <= 4 => '$count slova',
     _ => '$count slov',
   };
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Cíl slov: $count / $goal';
   @override
   String get outlineTooltip => 'Struktura';
   @override
@@ -1792,6 +1801,13 @@ final class CzechStrings extends Strings {
       'Text zkopírovaný z webové stránky se vloží jako Markdown. Příkaz '
       '„Vložit jako Markdown“ pak vloží prostý text.';
   @override
+  String get smartTypographyTitle => 'Chytrá typografie';
+  @override
+  String get smartTypographySubtitle =>
+      'Při psaní se rovné uvozovky mění na typografické podle '
+      'jazyka poznámky, -- na půlčtvrtčárku, --- na pomlčku a ... '
+      'na výpustku. Nikdy v kódu, vzorcích ani vlastnostech.';
+  @override
   String get frontmatterShowRaw => 'Surové YAML';
   @override
   String get frontmatterShowFields => 'Pole';
@@ -2329,6 +2345,11 @@ final class CzechStrings extends Strings {
       'V tomto počítači nebyl nalezen žádný prohlížeč. Poznámka se '
       'vykreslí jako obrázek stránek: text nelze označit ani '
       'vyhledávat a dlouhá poznámka trvá déle.';
+  @override
+  String get lintFixAll => 'Opravit vše';
+  @override
+  String get lintTooLong =>
+      'Tato poznámka je příliš dlouhá, aby se tu dala zkontrolovat.';
   @override
   String get formatNoteAlreadyTidy => 'Poznámka už byla uklizená.';
   @override
@@ -3874,6 +3895,8 @@ final class CzechStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Řádek $line z $lines. Zadejte číslo řádku nebo řádek:sloupec.';
 
+  @override
+  String get commandInsertTemplate => 'Vložit šablonu';
   @override
   String get commandInsertColumns => 'Vložit sloupce';
 

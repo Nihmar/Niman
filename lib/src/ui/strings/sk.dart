@@ -241,6 +241,13 @@ final class SlovakStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Žiadne pravopisné chyby.';
   @override
+  String get spellLanguageLabel => 'Jazyk poznámky';
+  @override
+  String get spellLanguageAuto => 'Jazyky knižnice';
+  @override
+  String get spellLanguageMissing =>
+      'Pre tento jazyk nie je slovník: poznámka sa nekontroluje.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell nie je nainštalovaný na tomto systéme.';
   @override
@@ -793,6 +800,8 @@ final class SlovakStrings extends Strings {
     >= 2 && <= 4 => '$count slová',
     _ => '$count slov',
   };
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Cieľ slov: $count / $goal';
   @override
   String get outlineTooltip => 'Štruktúra';
   @override
@@ -1797,6 +1806,13 @@ final class SlovakStrings extends Strings {
       'Text skopírovaný z webovej stránky sa vloží ako Markdown. Príkaz '
       '„Vložiť ako Markdown“ potom vloží obyčajný text.';
   @override
+  String get smartTypographyTitle => 'Inteligentná typografia';
+  @override
+  String get smartTypographySubtitle =>
+      'Pri písaní sa rovné úvodzovky menia na typografické podľa '
+      'jazyka poznámky, -- na polpomlčku, --- na pomlčku a ... na '
+      'výpustku. Nikdy v kóde, vzorcoch ani vlastnostiach.';
+  @override
   String get frontmatterShowRaw => 'Surové YAML';
   @override
   String get frontmatterShowFields => 'Polia';
@@ -2337,6 +2353,10 @@ final class SlovakStrings extends Strings {
       'V tomto počítači sa nenašiel žiadny prehliadač. Poznámka sa '
       'vykreslí ako obrázok strán: text nie je možné označiť ani '
       'vyhľadávať a dlhá poznámka trvá dlhšie.';
+  @override
+  String get lintFixAll => 'Opraviť všetko';
+  @override
+  String get lintTooLong => 'Táto poznámka je príliš dlhá na kontrolu tu.';
   @override
   String get formatNoteAlreadyTidy => 'Poznámka už bola upratená.';
   @override
@@ -3886,6 +3906,8 @@ final class SlovakStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Riadok $line z $lines. Zadajte číslo riadka alebo riadok:stĺpec.';
 
+  @override
+  String get commandInsertTemplate => 'Vložiť šablónu';
   @override
   String get commandInsertColumns => 'Vložiť stĺpce';
 

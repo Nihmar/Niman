@@ -218,6 +218,9 @@ final class AppStrings {
   static String get spellCheckTooltip => _s.spellCheckTooltip;
   static String get spellCheckTitle => _s.spellCheckTitle;
   static String get spellCheckEmpty => _s.spellCheckEmpty;
+  static String get spellLanguageLabel => _s.spellLanguageLabel;
+  static String get spellLanguageAuto => _s.spellLanguageAuto;
+  static String get spellLanguageMissing => _s.spellLanguageMissing;
   static String get spellCheckUnavailable => _s.spellCheckUnavailable;
   static String get spellCheckNoSuggestions => _s.spellCheckNoSuggestions;
   static String spellCheckCount(int count) => _s.spellCheckCount(count);
@@ -579,6 +582,8 @@ final class AppStrings {
   static String get noteLoadDenied => _s.noteLoadDenied;
   static String get noteLoadLocked => _s.noteLoadLocked;
   static String wordCount(int count) => _s.wordCount(count);
+  static String wordGoalTooltip(int count, int goal) =>
+      _s.wordGoalTooltip(count, goal);
   static String get outlineTooltip => _s.outlineTooltip;
   static String get outlineNoHeadings => _s.outlineNoHeadings;
   static String get outlineNoTitle => _s.outlineNoTitle;
@@ -752,6 +757,7 @@ final class AppStrings {
   static String get commandUnfoldAll => _s.commandUnfoldAll;
   static String goToLineHint(int line, int lines) =>
       _s.goToLineHint(line, lines);
+  static String get commandInsertTemplate => _s.commandInsertTemplate;
   static String get commandInsertColumns => _s.commandInsertColumns;
   static String get commandInsertEisenhower => _s.commandInsertEisenhower;
   static String get eisenhowerMatrix => _s.eisenhowerMatrix;
@@ -1261,6 +1267,8 @@ final class AppStrings {
   static String get frontmatterPanelSubtitle => _s.frontmatterPanelSubtitle;
   static String get convertHtmlOnPasteTitle => _s.convertHtmlOnPasteTitle;
   static String get convertHtmlOnPasteSubtitle => _s.convertHtmlOnPasteSubtitle;
+  static String get smartTypographyTitle => _s.smartTypographyTitle;
+  static String get smartTypographySubtitle => _s.smartTypographySubtitle;
   static String get frontmatterShowRaw => _s.frontmatterShowRaw;
   static String get frontmatterShowFields => _s.frontmatterShowFields;
   static String get frontmatterAddField => _s.frontmatterAddField;
@@ -1477,6 +1485,8 @@ final class AppStrings {
   static String get typewriterTitle => _s.typewriterTitle;
   static String get formatNoteTitle => _s.formatNoteTitle;
   static String get formatNoteDone => _s.formatNoteDone;
+  static String get lintFixAll => _s.lintFixAll;
+  static String get lintTooLong => _s.lintTooLong;
   static String get formatNoteAlreadyTidy => _s.formatNoteAlreadyTidy;
   static String get exportTitle => _s.exportTitle;
   static String get exportDestinationOutside => _s.exportDestinationOutside;

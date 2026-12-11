@@ -242,6 +242,13 @@ final class MacedonianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Нема грешки во правописот.';
   @override
+  String get spellLanguageLabel => 'Јазик на белешката';
+  @override
+  String get spellLanguageAuto => 'Јазици на библиотеката';
+  @override
+  String get spellLanguageMissing =>
+      'Нема речник за овој јазик: белешката не се проверува.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell не е инсталиран на овој систем.';
   @override
@@ -799,6 +806,9 @@ final class MacedonianStrings extends Strings {
   @override
   String wordCount(int count) =>
       count % 10 == 1 && count % 100 != 11 ? '$count збор' : '$count зборови';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Цел за зборови: $count / $goal';
   @override
   String get outlineTooltip => 'Содржина';
   @override
@@ -1813,6 +1823,14 @@ final class MacedonianStrings extends Strings {
       'Текстот копиран од веб-страница се залепува како Markdown. '
       'Командата „Залепи како Markdown“ тогаш залепува обичен текст.';
   @override
+  String get smartTypographyTitle => 'Паметна типографија';
+  @override
+  String get smartTypographySubtitle =>
+      'При пишување, правите наводници стануваат типографски според '
+      'јазикот на белешката, -- станува полуцртичка, --- долга '
+      'цртичка, а ... три точки. Никогаш во код, формули или '
+      'својства.';
+  @override
   String get frontmatterShowRaw => 'Суров YAML';
   @override
   String get frontmatterShowFields => 'Полиња';
@@ -2357,6 +2375,10 @@ final class MacedonianStrings extends Strings {
       'На овој компјутер не е најден прелистувач. Белешката се црта '
       'како слика од страниците: текстот не може да се избере или '
       'пребарува, а долгата белешка трае подолго.';
+  @override
+  String get lintFixAll => 'Исправи сè';
+  @override
+  String get lintTooLong => 'Оваа белешка е предолга за да се провери тука.';
   @override
   String get formatNoteAlreadyTidy => 'Белешката веќе беше средена.';
   @override
@@ -3905,6 +3927,8 @@ final class MacedonianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Ред $line од $lines. Внесете број на ред или ред:колона.';
 
+  @override
+  String get commandInsertTemplate => 'Вметни шаблон';
   @override
   String get commandInsertColumns => 'Вметни колони';
 

@@ -235,6 +235,13 @@ final class TurkishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Yazım hatası yok.';
   @override
+  String get spellLanguageLabel => 'Notun dili';
+  @override
+  String get spellLanguageAuto => 'Kütüphanenin dilleri';
+  @override
+  String get spellLanguageMissing =>
+      'Bu dil için sözlük yok: not denetlenmiyor.';
+  @override
   String get spellCheckUnavailable => 'hunspell bu sistemde kurulu değil.';
   @override
   String get spellCheckNoSuggestions => 'Öneri yok';
@@ -781,6 +788,9 @@ final class TurkishStrings extends Strings {
       'Başka bir program bu notu kullanıyor. Biraz sonra yeniden deneyin.';
   @override
   String wordCount(int count) => '$count kelime';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Sözcük hedefi: $count / $goal';
   @override
   String get outlineTooltip => 'İçerik';
   @override
@@ -1784,6 +1794,14 @@ final class TurkishStrings extends Strings {
       ' '
       '“Markdown olarak yapıştır” komutu bu durumda düz metni yapıştırır.';
   @override
+  String get smartTypographyTitle => 'Akıllı tipografi';
+  @override
+  String get smartTypographySubtitle =>
+      'Yazarken düz tırnaklar notun diline göre tipografik '
+      'tırnaklara, -- kısa çizgiye (en), --- uzun çizgiye (em) ve '
+      '... üç noktaya dönüşür. Kodda, formüllerde ve özelliklerde '
+      'asla.';
+  @override
   String get frontmatterShowRaw => 'Ham YAML';
   @override
   String get frontmatterShowFields => 'Alanlar';
@@ -2321,6 +2339,10 @@ final class TurkishStrings extends Strings {
       'Bu makinede tarayıcı bulunamadı. Not, sayfaların görüntüsü '
       'olarak çizilir: metin ne seçilebilir ne aranabilir ve uzun '
       'bir not daha uzun sürer.';
+  @override
+  String get lintFixAll => 'Tümünü düzelt';
+  @override
+  String get lintTooLong => 'Bu not burada denetlenemeyecek kadar uzun.';
   @override
   String get formatNoteAlreadyTidy => 'Not zaten düzenliydi.';
   @override
@@ -3832,6 +3854,8 @@ final class TurkishStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Satır $line / $lines. Bir satır numarası veya satır:sütun yazın.';
 
+  @override
+  String get commandInsertTemplate => 'Şablon ekle';
   @override
   String get commandInsertColumns => 'Sütun ekle';
 

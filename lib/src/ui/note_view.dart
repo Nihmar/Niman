@@ -93,6 +93,7 @@ final class NoteView extends StatefulWidget {
     this.onKindMarkdown,
     this.onPasteAsMarkdown,
     this.onMoveToTasks,
+    this.onInsertTemplate,
     this.toolbarTop = false,
     this.zen = false,
     this.onToggleTypewriter,
@@ -239,6 +240,10 @@ final class NoteView extends StatefulWidget {
   /// Move to tasks from the editor's menu and Tools sheet (#1152), run by
   /// the shell on this note; null leaves the entry out.
   final ValueChanged<NoteViewHandle>? onMoveToTasks;
+
+  /// Insert template from the editor's menu (#1466), run by the shell on
+  /// this note; null leaves the entry out.
+  final ValueChanged<NoteViewHandle>? onInsertTemplate;
 
   /// Whether the note has its row of chrome above it (the wide layout),
   /// the formatting toolbar in it on a desktop; a phone's toolbar, and a
@@ -837,6 +842,7 @@ final class _NoteViewState extends State<NoteView>
                 canSwitchEditorKind: widget.onEditorKindChanged != null,
                 editorKindLocked: NoteViewParts.plainTextIn(widget),
                 wordCount: _parts.stats.wordCount,
+                wordGoal: _parts.stats.wordGoal,
                 // Only a template is counted; elsewhere the checker
                 // never ran and stays at nothing (T-TPL-09).
                 templateProblems: NoteViewParts.templateIn(widget)

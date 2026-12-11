@@ -243,6 +243,14 @@ final class CatalanStrings extends Strings {
   @override
   String get spellCheckEmpty => 'No hi ha errors d’ortografia.';
   @override
+  String get spellLanguageLabel => 'Llengua de la nota';
+  @override
+  String get spellLanguageAuto => 'Llengües de la biblioteca';
+  @override
+  String get spellLanguageMissing =>
+      'No hi ha diccionari per a aquesta llengua: la nota no es '
+      'revisa.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell no està instal·lat en aquest sistema.';
   @override
@@ -798,6 +806,9 @@ final class CatalanStrings extends Strings {
       'd’aquí a un moment.';
   @override
   String wordCount(int count) => count == 1 ? '1 paraula' : '$count paraules';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Objectiu de paraules: $count / $goal';
   @override
   String get outlineTooltip => 'Estructura';
   @override
@@ -1830,6 +1841,14 @@ final class CatalanStrings extends Strings {
       "El text copiat d'una pàgina web s'enganxa com a Markdown. L'ordre "
       '«Enganxa com a Markdown» enganxa llavors el text net.';
   @override
+  String get smartTypographyTitle => 'Tipografia intel·ligent';
+  @override
+  String get smartTypographySubtitle =>
+      'En escriure, les cometes rectes passen a ser tipogràfiques '
+      'segons la llengua de la nota, -- una ratlla en, --- una '
+      'ratlla em i ... punts suspensius. Mai en codi, fórmules ni '
+      'propietats.';
+  @override
   String get frontmatterShowRaw => 'YAML en brut';
   @override
   String get frontmatterShowFields => 'Camps';
@@ -2379,6 +2398,10 @@ final class CatalanStrings extends Strings {
       "No s'ha trobat cap navegador en aquest ordinador. La nota es "
       'dibuixa com una imatge de les pàgines: el text no es pot '
       'seleccionar ni cercar, i una nota llarga triga més.';
+  @override
+  String get lintFixAll => 'Corregeix-ho tot';
+  @override
+  String get lintTooLong => 'Aquesta nota és massa llarga per revisar-la aquí.';
   @override
   String get formatNoteAlreadyTidy => 'La nota ja estava endreçada.';
   @override
@@ -3935,6 +3958,8 @@ final class CatalanStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Línia $line de $lines. Escriviu un número de línia o línia:columna.';
 
+  @override
+  String get commandInsertTemplate => 'Insereix una plantilla';
   @override
   String get commandInsertColumns => 'Insereix columnes';
 

@@ -243,6 +243,13 @@ final class BosnianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nema grešaka u pravopisu.';
   @override
+  String get spellLanguageLabel => 'Jezik bilješke';
+  @override
+  String get spellLanguageAuto => 'Jezici biblioteke';
+  @override
+  String get spellLanguageMissing =>
+      'Nema rječnika za ovaj jezik: bilješka se ne provjerava.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell nije instaliran na ovom sistemu.';
   @override
@@ -794,6 +801,8 @@ final class BosnianStrings extends Strings {
   @override
   String wordCount(int count) =>
       count % 10 == 1 && count % 100 != 11 ? '$count riječ' : '$count riječi';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Cilj riječi: $count / $goal';
   @override
   String get outlineTooltip => 'Sadržaj';
   @override
@@ -1797,6 +1806,13 @@ final class BosnianStrings extends Strings {
       'Tekst kopiran s web stranice zalijepi se kao Markdown. Naredba '
       '„Zalijepi kao Markdown“ tada lijepi običan tekst.';
   @override
+  String get smartTypographyTitle => 'Pametna tipografija';
+  @override
+  String get smartTypographySubtitle =>
+      'Tokom kucanja ravni navodnici postaju tipografski prema '
+      'jeziku bilješke, -- postaje polucrta, --- crta, a ... tri '
+      'tačke. Nikad u kodu, formulama ili svojstvima.';
+  @override
   String get frontmatterShowRaw => 'Sirovi YAML';
   @override
   String get frontmatterShowFields => 'Polja';
@@ -2337,6 +2353,10 @@ final class BosnianStrings extends Strings {
       'Na ovom računaru nije pronađen pretraživač. Bilješka se crta '
       'kao slika stranica: tekst se ne može označiti ni '
       'pretraživati, a duga bilješka traje duže.';
+  @override
+  String get lintFixAll => 'Ispravi sve';
+  @override
+  String get lintTooLong => 'Ova bilješka je predugačka za provjeru ovdje.';
   @override
   String get formatNoteAlreadyTidy => 'Bilješka je već bila posložena.';
   @override
@@ -3900,6 +3920,8 @@ final class BosnianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Red $line od $lines. Upišite broj reda ili red:kolona.';
 
+  @override
+  String get commandInsertTemplate => 'Umetni predložak';
   @override
   String get commandInsertColumns => 'Umetni kolone';
 

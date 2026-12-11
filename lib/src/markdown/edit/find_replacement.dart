@@ -115,3 +115,12 @@ String preserveCaseOf(String matched, String replacement) {
   }
   return replacement;
 }
+
+final RegExp _lineBreak = RegExp(r'\r?\n');
+
+/// [text] with its line breaks as [eol], the line ending of the note it goes
+/// into: a replacement the writer pasted a line break into is the note's own.
+String withLineEnding(String text, String eol) =>
+    eol == '\n' || !text.contains('\n')
+    ? text
+    : text.replaceAll(_lineBreak, eol);

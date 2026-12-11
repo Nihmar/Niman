@@ -220,6 +220,12 @@ final class JapaneseStrings extends Strings {
   @override
   String get spellCheckEmpty => 'スペルミスはありません。';
   @override
+  String get spellLanguageLabel => 'このノートの言語';
+  @override
+  String get spellLanguageAuto => 'ライブラリの言語';
+  @override
+  String get spellLanguageMissing => 'この言語の辞書がないため、ノートはチェックされません。';
+  @override
   String get spellCheckUnavailable => 'hunspell がこのシステムにインストールされていません。';
   @override
   String get spellCheckNoSuggestions => '候補なし';
@@ -741,6 +747,8 @@ final class JapaneseStrings extends Strings {
   String get noteLoadLocked => '別のプログラムがこのノートを使用しています。少し待ってからもう一度お試しください。';
   @override
   String wordCount(int count) => '$count 語';
+  @override
+  String wordGoalTooltip(int count, int goal) => '語数の目標: $count / $goal';
   @override
   String get outlineTooltip => 'アウトライン';
   @override
@@ -1689,6 +1697,12 @@ final class JapaneseStrings extends Strings {
       'Web ページからコピーしたテキストを Markdown として貼り付けます。このとき「Markdown '
       'として貼り付け」コマンドはプレーンテキストを貼り付けます。';
   @override
+  String get smartTypographyTitle => 'スマートタイポグラフィ';
+  @override
+  String get smartTypographySubtitle =>
+      '入力中に、直線の引用符がノートの言語に合った引用符に、-- がエヌダッシュに、--- がエムダッシュに、... '
+      'が三点リーダーに変わります。コード・数式・プロパティの中では変わりません。';
+  @override
   String get frontmatterShowRaw => '生の YAML';
   @override
   String get frontmatterShowFields => 'フィールド';
@@ -2188,6 +2202,10 @@ final class JapaneseStrings extends Strings {
   String get exportPdfNoEngine =>
       'このマシンにはブラウザーが見つかりませんでした。ノートはページの画像として描画されるため、テキストの選択も検索もできず、'
       '長いノートほど時間がかかります。';
+  @override
+  String get lintFixAll => 'すべて修正';
+  @override
+  String get lintTooLong => 'このノートは長すぎて、ここではチェックできません。';
   @override
   String get formatNoteAlreadyTidy => 'ノートはすでに整っていました。';
   @override
@@ -3556,6 +3574,8 @@ final class JapaneseStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       '$line / $lines 行目。行番号、または 行:桁 を入力します。';
 
+  @override
+  String get commandInsertTemplate => 'テンプレートを挿入';
   @override
   String get commandInsertColumns => '段組みを挿入';
 

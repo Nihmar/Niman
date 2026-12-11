@@ -237,6 +237,13 @@ final class AlbanianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nuk ka gabime shkrimi.';
   @override
+  String get spellLanguageLabel => 'Gjuha e shënimit';
+  @override
+  String get spellLanguageAuto => 'Gjuhët e bibliotekës';
+  @override
+  String get spellLanguageMissing =>
+      'Nuk ka fjalor për këtë gjuhë: shënimi nuk kontrollohet.';
+  @override
   String get spellCheckUnavailable =>
       "hunspell s'është instaluar në këtë sistem.";
   @override
@@ -788,6 +795,9 @@ final class AlbanianStrings extends Strings {
       'Një program tjetër po e përdor këtë shënim. Provo sërish pas pak.';
   @override
   String wordCount(int count) => '$count fjalë';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Synimi i fjalëve: $count / $goal';
   @override
   String get outlineTooltip => 'Përmbajtja';
   @override
@@ -1813,6 +1823,14 @@ final class AlbanianStrings extends Strings {
       'Teksti i kopjuar nga një faqe uebi ngjitet si Markdown. Komanda '
       '«Ngjit si Markdown» atëherë ngjit tekstin e thjeshtë.';
   @override
+  String get smartTypographyTitle => 'Tipografi e zgjuar';
+  @override
+  String get smartTypographySubtitle =>
+      'Gjatë shkrimit, thonjëzat e drejta bëhen tipografike sipas '
+      'gjuhës së shënimit, -- bëhet viza e shkurtër (en), --- viza '
+      'e gjatë (em) dhe ... tre pika. Kurrë në kod, formula ose '
+      'veti.';
+  @override
   String get frontmatterShowRaw => 'YAML i papërpunuar';
   @override
   String get frontmatterShowFields => 'Fushat';
@@ -2359,6 +2377,11 @@ final class AlbanianStrings extends Strings {
       'Në këtë makinë nuk u gjet asnjë shfletues. Shënimi vizatohet '
       'si imazh i faqeve: teksti nuk mund të zgjidhet ose kërkohet, '
       'dhe një shënim i gjatë kërkon më shumë kohë.';
+  @override
+  String get lintFixAll => 'Rregulloji të gjitha';
+  @override
+  String get lintTooLong =>
+      'Ky shënim është shumë i gjatë për t’u kontrolluar këtu.';
   @override
   String get formatNoteAlreadyTidy => 'Shënimi ishte tashmë i rregullt.';
   @override
@@ -3906,6 +3929,8 @@ final class AlbanianStrings extends Strings {
       'Rreshti $line nga $lines. '
       'Shkruani një numër rreshti ose rreshti:kolona.';
 
+  @override
+  String get commandInsertTemplate => 'Fut shabllon';
   @override
   String get commandInsertColumns => 'Fut kolona';
 

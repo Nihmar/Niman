@@ -23,6 +23,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/spellcheck/spell_issue.dart';
+import 'package:niman/src/spellcheck/spell_language_row.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// A bottom sheet over the open note listing its spelling issues, or the
@@ -39,6 +40,7 @@ final class SpellCheckSheet extends StatefulWidget {
     this.addWord,
     this.ignored,
     this.edited,
+    this.language,
     super.key,
   });
 
@@ -77,6 +79,10 @@ final class SpellCheckSheet extends StatefulWidget {
 
   /// Whether hunspell loaded; false shows the platform note.
   final bool available;
+
+  /// The choice of the language the note is checked in (#1470); null leaves
+  /// the row out.
+  final SpellLanguageChoice? language;
 
   @override
   State<SpellCheckSheet> createState() => _SpellCheckSheetState();
@@ -260,6 +266,7 @@ final class _SpellCheckSheetState extends State<SpellCheckSheet> {
       return Column(
         children: [
           _header(context),
+          ?_language(),
           _progress(context),
           Expanded(child: _body(context)),
         ],
@@ -274,6 +281,7 @@ final class _SpellCheckSheetState extends State<SpellCheckSheet> {
           mainAxisSize: MainAxisSize.min,
           children: [
             _header(context),
+            ?_language(),
             _progress(context),
             Flexible(child: _body(context)),
           ],
@@ -281,6 +289,14 @@ final class _SpellCheckSheetState extends State<SpellCheckSheet> {
       ),
     );
   }
+
+  /// The row that chooses the note's language, when the pane has one.
+  Widget? _language() => widget.language == null
+      ? null
+      : SpellLanguageRow(
+          choice: widget.language!,
+          missing: widget.language!.current != null && !widget.available,
+        );
 
   Widget _header(BuildContext context) {
     final theme = Theme.of(context);

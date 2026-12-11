@@ -239,6 +239,14 @@ final class BasqueStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Ez dago ortografia-akatsik.';
   @override
+  String get spellLanguageLabel => 'Oharraren hizkuntza';
+  @override
+  String get spellLanguageAuto => 'Liburutegiaren hizkuntzak';
+  @override
+  String get spellLanguageMissing =>
+      'Hizkuntza honentzat ez dago hiztegirik: oharra ez da '
+      'egiaztatzen.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell ez dago instalatuta sistemako honetan.';
   @override
@@ -790,6 +798,9 @@ final class BasqueStrings extends Strings {
       'batean.';
   @override
   String wordCount(int count) => '$count hitz';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Hitz-helburua: $count / $goal';
   @override
   String get outlineTooltip => 'Egitura';
   @override
@@ -1809,6 +1820,14 @@ final class BasqueStrings extends Strings {
       'Web-orri batetik kopiatutako testua Markdown gisa itsasten da. '
       'Orduan «Itsatsi Markdown gisa» komandoak testu soila itsasten du.';
   @override
+  String get smartTypographyTitle => 'Tipografia adimenduna';
+  @override
+  String get smartTypographySubtitle =>
+      'Idaztean, komatxo zuzenak oharraren hizkuntzaren arabera '
+      'tipografiko bihurtzen dira, -- marratxo (en), --- marra luze '
+      '(em) eta ... elipsi. Inoiz ez kodean, formuletan edo '
+      'propietateetan.';
+  @override
   String get frontmatterShowRaw => 'YAML gordina';
   @override
   String get frontmatterShowFields => 'Eremuak';
@@ -2354,6 +2373,10 @@ final class BasqueStrings extends Strings {
       'Ez da nabigatzailerik aurkitu ordenagailu honetan. Oharra '
       'orrien irudi gisa marrazten da: testua ezin da hautatu edo '
       'bilatu, eta ohar luzeak denbora gehiago behar du.';
+  @override
+  String get lintFixAll => 'Zuzendu dena';
+  @override
+  String get lintTooLong => 'Ohar hau luzeegia da hemen egiaztatzeko.';
   @override
   String get formatNoteAlreadyTidy => 'Oharra txukun zegoen jada.';
   @override
@@ -3915,6 +3938,8 @@ final class BasqueStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Lerroa: $line / $lines. Idatzi lerro-zenbaki bat, edo lerroa:zutabea.';
 
+  @override
+  String get commandInsertTemplate => 'Txertatu txantiloia';
   @override
   String get commandInsertColumns => 'Txertatu zutabeak';
 

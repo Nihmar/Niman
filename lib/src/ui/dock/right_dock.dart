@@ -25,7 +25,8 @@ LibraryFeature? featureOfDockPane(DockPane pane) => switch (pane) {
   DockPane.spelling ||
   DockPane.tags ||
   DockPane.links ||
-  DockPane.history => null,
+  DockPane.history ||
+  DockPane.lint => null,
 };
 
 /// The dock: the pane's name and a close over the pane shown, and a rail of

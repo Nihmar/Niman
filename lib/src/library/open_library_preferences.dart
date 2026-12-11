@@ -427,6 +427,18 @@ final class OpenLibraryPreferences implements LibraryPreferences {
     await _settings.edit((c) => c.copyWith(convertHtmlOnPaste: enabled));
   }
 
+  /// Whether typing sets quotes, dashes and ellipses typographically.
+  @override
+  Future<bool> get smartTypography async =>
+      (await _settings.config).smartTypography;
+
+  /// Sets (and persists) the smart-typography toggle.
+  @override
+  Future<void> setSmartTypography({required bool enabled}) async {
+    _log.info('smart typography set to $enabled');
+    await _settings.edit((c) => c.copyWith(smartTypography: enabled));
+  }
+
   /// The interface text size.
   @override
   Future<double> get uiTextScale async => (await _settings.config).uiTextScale;

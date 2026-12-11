@@ -373,6 +373,11 @@ final class ShellCommands {
       AppCommand.pasteAsMarkdown: () {
         if (shown.handle case final note?) noteActions.pasteMarkdown(note);
       },
+      AppCommand.insertTemplate: () {
+        if (shown.handle case final note?) noteActions.insertTemplate(note);
+      },
+      AppCommand.markdownCheck: () =>
+          unawaited(noteActions.showPanel(DockPane.lint)),
       for (final MapEntry(key: command, value: line) in lineCommandOf.entries)
         command: () => shown.handle?.runLineCommand(line),
       AppCommand.exportNote: () =>

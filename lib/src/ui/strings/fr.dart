@@ -248,6 +248,14 @@ final class FrenchStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Aucune faute d’orthographe.';
   @override
+  String get spellLanguageLabel => 'Langue de la note';
+  @override
+  String get spellLanguageAuto => 'Langues de la bibliothèque';
+  @override
+  String get spellLanguageMissing =>
+      'Aucun dictionnaire pour cette langue : la note n’est pas '
+      'vérifiée.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell n’est pas installé sur ce système.';
   @override
@@ -809,6 +817,9 @@ final class FrenchStrings extends Strings {
       'Un autre programme utilise cette note. Réessayez dans un instant.';
   @override
   String wordCount(int count) => count == 1 ? '1 mot' : '$count mots';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Objectif de mots : $count / $goal';
   @override
   String get outlineTooltip => 'Plan';
   @override
@@ -1843,6 +1854,14 @@ final class FrenchStrings extends Strings {
       'Le texte copié depuis une page web est collé en Markdown. La '
       'commande « Coller en Markdown » colle alors le texte brut.';
   @override
+  String get smartTypographyTitle => 'Typographie intelligente';
+  @override
+  String get smartTypographySubtitle =>
+      'En tapant, les guillemets droits deviennent typographiques '
+      'selon la langue de la note, -- un tiret demi-cadratin, --- '
+      'un tiret cadratin et ... des points de suspension. Jamais '
+      'dans le code, les formules ou les propriétés.';
+  @override
   String get frontmatterShowRaw => 'YAML brut';
   @override
   String get frontmatterShowFields => 'Champs';
@@ -2401,6 +2420,11 @@ final class FrenchStrings extends Strings {
       'est dessinée comme une image des pages : le texte ne peut '
       'être ni sélectionné ni recherché, et une note longue prend '
       'plus de temps.';
+  @override
+  String get lintFixAll => 'Tout corriger';
+  @override
+  String get lintTooLong =>
+      'Cette note est trop longue pour être vérifiée ici.';
   @override
   String get formatNoteAlreadyTidy => 'La note était déjà rangée.';
   @override
@@ -3988,6 +4012,8 @@ final class FrenchStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Ligne $line sur $lines. Saisissez un numéro de ligne, ou ligne:colonne.';
 
+  @override
+  String get commandInsertTemplate => 'Insérer un modèle';
   @override
   String get commandInsertColumns => 'Insérer des colonnes';
 

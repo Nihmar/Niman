@@ -14,11 +14,14 @@
 ///   Replace shifts the matches after it and reads again only its own line;
 ///   Replace all makes one edit over the span of the matches, built from the
 ///   buffer's pieces, as one undo step that keeps one hunk per match (#1359).
-///   The query is one line: the field is a single-line one, so no query holds
-///   a line break and none is searched over the note whole (#1370). A regular
-///   expression cannot be interrupted once it runs, so a long note's scan with
-///   one is cut by time rather than by lines, and an invalid one is an error
-///   state of the bar, not an exception.
+///   A query with a line break in it — pasted into the field, or `\n` in a
+///   regular expression — is read over windows of lines, not a line at a
+///   time (#1468): a few lines joined, a match that reaches the window's end
+///   read again in a longer one (`FindMatcher.scanFrom`). The note is still
+///   never joined whole (#1370). A regular expression cannot be interrupted
+///   once it runs, so a long note's scan with one is cut by time rather than
+///   by lines, and an invalid one is an error state of the bar, not an
+///   exception.
 /// * **The current match is the selection.** Going to a match selects it in
 ///   the note, so Escape leaves it selected and the next keystroke replaces it
 ///   — what every editor does — and the view has one thing to bring into view.
@@ -32,10 +35,12 @@ import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/editor/find_bar.dart';
+import 'package:niman/src/markdown/edit/find_first_term.dart';
 import 'package:niman/src/markdown/edit/find_matcher.dart';
 import 'package:niman/src/markdown/edit/find_options.dart';
 import 'package:niman/src/markdown/edit/find_range.dart';
 import 'package:niman/src/markdown/edit/find_replace_all.dart';
+import 'package:niman/src/markdown/edit/find_replacement.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/edit/sorted_search.dart';
 import 'package:niman/src/markdown/edit/source_matches.dart';
@@ -195,31 +200,7 @@ final class SourceFindController extends ChangeNotifier
   void openFinding(List<String> terms) {
     final surface = _surface();
     if (surface == null) return;
-    // The note is read a line at a time, as every search of it is, up to the
-    // first line that holds any term (#1357): joining it for one regex was a
-    // copy of the whole note on this isolate.
-    final patterns = <(String, RegExp)>[
-      for (final term in terms)
-        if (term.isNotEmpty)
-          (
-            term,
-            RegExp(RegExp.escape(term), caseSensitive: false, unicode: true),
-          ),
-    ];
-    if (patterns.isEmpty) return;
-    final buffer = surface.buffer;
-    String? best;
-    for (var line = 0; line < buffer.lineCount && best == null; line++) {
-      final text = buffer.lineAt(line);
-      var bestAt = -1;
-      for (final (term, pattern) in patterns) {
-        final found = pattern.firstMatch(text);
-        if (found != null && (bestAt < 0 || found.start < bestAt)) {
-          best = term;
-          bestAt = found.start;
-        }
-      }
-    }
+    final best = firstTermIn(surface.buffer, terms);
     if (best == null) return;
     findInput.text = best;
     // What a search result opens is its words as written, wherever they are
@@ -388,19 +369,12 @@ final class SourceFindController extends ChangeNotifier
     final end = _ends[_index];
     final buffer = surface.buffer;
     final matcher = _matcherFor(findInput.text);
-    final String replacement;
-    if (matcher.replacesAlike) {
-      replacement = replaceInput.text;
-    } else {
-      final line = buffer.lineOf(start);
-      final lineStart = buffer.offsetOfLine(line);
-      replacement = matcher.replacementFor(
-        buffer.lineAt(line),
-        start - lineStart,
-        end - lineStart,
-        replaceInput.text,
-      );
-    }
+    final replacement = withLineEnding(
+      matcher.replacesAlike
+          ? replaceInput.text
+          : matcher.replacementIn(buffer, start, end, replaceInput.text),
+      buffer.eol,
+    );
     surface.replaceRange(
       start,
       end,
@@ -408,8 +382,13 @@ final class SourceFindController extends ChangeNotifier
       caret: SelectionModel.at(start + replacement.length),
     );
     _moveScope(buffer, buffer.revision, start, end - start, replacement.length);
-    if (buffer.revision != _revision + 1 || !identical(buffer, _buffer)) {
-      // Not the edit alone (another edit got in): search again.
+    if (buffer.revision != _revision + 1 ||
+        !identical(buffer, _buffer) ||
+        matcher.multiline ||
+        replacement.contains('\n')) {
+      // Not the edit alone (another edit got in), or one that is more than
+      // the line it was on (a match over a line break, or a replacement that
+      // has one): search again.
       _run(reveal: true, from: start + replacement.length);
       return;
     }
@@ -496,18 +475,23 @@ final class SourceFindController extends ChangeNotifier
       starts = <int>[];
       ends = <int>[];
       final scope = _scope?.clampTo(buffer.length);
-      var line = scope == null ? 0 : buffer.lineOf(scope.start);
-      var offset = buffer.offsetOfLine(line);
-      while (line < buffer.lineCount && (scope == null || offset < scope.end)) {
-        offset += matcher.scanLine(
-          buffer,
-          line++,
-          offset,
-          scope,
-          starts,
-          ends,
-          1 << 62,
-        );
+      if (matcher.multiline) {
+        matcher.scanRange(buffer, scope, starts, ends, 1 << 62);
+      } else {
+        var line = scope == null ? 0 : buffer.lineOf(scope.start);
+        var offset = buffer.offsetOfLine(line);
+        while (line < buffer.lineCount &&
+            (scope == null || offset < scope.end)) {
+          offset += matcher.scanLine(
+            buffer,
+            line++,
+            offset,
+            scope,
+            starts,
+            ends,
+            1 << 62,
+          );
+        }
       }
     }
     // The caret stays where the writer had it, moved by the matches before
@@ -634,6 +618,7 @@ final class SourceFindController extends ChangeNotifier
     var line = 0;
     var offset = 0;
     var last = buffer.lineCount;
+    final window = ScanWindow();
     if (scope != null) {
       line = buffer.lineOf(scope.start);
       offset = buffer.offsetOfLine(line);
@@ -645,6 +630,27 @@ final class SourceFindController extends ChangeNotifier
     void slice() {
       if (scan != _scanId || buffer.revision != revision) return;
       slices++;
+      if (matcher.multiline) {
+        // Windows of lines from where the last one left off, for as long as
+        // a frame can wait.
+        offset = matcher.scanRange(
+          buffer,
+          scope,
+          starts,
+          ends,
+          _maxMatches,
+          from: offset,
+          within: sync ? null : _sliceTime,
+          window: window,
+        );
+        if (offset < FindMatcher.rangeEnd(buffer, scope) &&
+            starts.length < _maxMatches) {
+          _slice = Timer(Duration.zero, slice);
+          return;
+        }
+        _finish(buffer, query, starts, ends, scope, reveal: reveal, from: from);
+        return;
+      }
       final timed = matcher.isPattern && !sync;
       final cut = !sync && !timed && buffer.length > _immediateLimit;
       final stop = cut ? min(last, line + _sliceLines) : last;

@@ -230,6 +230,13 @@ final class HindiStrings extends Strings {
   @override
   String get spellCheckEmpty => 'कोई व्याकरण की ग़लती नहीं।';
   @override
+  String get spellLanguageLabel => 'इस नोट की भाषा';
+  @override
+  String get spellLanguageAuto => 'लाइब्रेरी की भाषाएँ';
+  @override
+  String get spellLanguageMissing =>
+      'इस भाषा के लिए कोई शब्दकोश नहीं है: नोट की जाँच नहीं होती।';
+  @override
   String get spellCheckUnavailable => 'hunspell इस सिस्टम पर इंस्टॉल नहीं है।';
   @override
   String get spellCheckNoSuggestions => 'कोई सुझाव नहीं';
@@ -778,6 +785,8 @@ final class HindiStrings extends Strings {
       'करें।';
   @override
   String wordCount(int count) => '$count शब्द';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'शब्द लक्ष्य: $count / $goal';
   @override
   String get outlineTooltip => 'आउटलाइन';
   @override
@@ -1771,6 +1780,14 @@ final class HindiStrings extends Strings {
       'वेब पेज से कॉपी किया गया पाठ Markdown के रूप में चिपकाया जाता है। '
       'तब «Markdown के रूप में चिपकाएँ» आदेश सादा पाठ चिपकाता है।';
   @override
+  String get smartTypographyTitle => 'स्मार्ट टाइपोग्राफ़ी';
+  @override
+  String get smartTypographySubtitle =>
+      'टाइप करते समय सीधे उद्धरण चिह्न नोट की भाषा के अनुसार '
+      'टाइपोग्राफ़िक बन जाते हैं, -- एन डैश, --- एम डैश और ... '
+      'दीर्घवृत्त (एलिप्सिस) बन जाता है। कोड, गणित या गुणों में कभी '
+      'नहीं।';
+  @override
   String get frontmatterShowRaw => 'कच्चा YAML';
   @override
   String get frontmatterShowFields => 'फ़ील्ड';
@@ -2305,6 +2322,10 @@ final class HindiStrings extends Strings {
       'इस मशीन पर कोई ब्राउज़र नहीं मिला। नोट पेजों के चित्र के रूप '
       'में बनाया जाता है: पाठ को न चुना जा सकता है न खोजा जा सकता '
       'है, और लंबे नोट में अधिक समय लगता है।';
+  @override
+  String get lintFixAll => 'सभी सुधारें';
+  @override
+  String get lintTooLong => 'यह नोट यहाँ जाँचने के लिए बहुत लंबा है।';
   @override
   String get formatNoteAlreadyTidy => 'नोट पहले से व्यवस्थित था।';
   @override
@@ -3825,6 +3846,8 @@ final class HindiStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'पंक्ति $line / $lines. पंक्ति संख्या लिखें, या पंक्ति:स्तंभ।';
 
+  @override
+  String get commandInsertTemplate => 'टेम्पलेट डालें';
   @override
   String get commandInsertColumns => 'स्तंभ डालें';
 

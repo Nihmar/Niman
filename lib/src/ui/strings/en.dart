@@ -237,6 +237,13 @@ final class EnglishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'No spelling mistakes.';
   @override
+  String get spellLanguageLabel => 'Language of this note';
+  @override
+  String get spellLanguageAuto => 'Library’s languages';
+  @override
+  String get spellLanguageMissing =>
+      'No dictionary for this language: the note is not checked.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell is not installed on this system.';
   @override
@@ -784,6 +791,8 @@ final class EnglishStrings extends Strings {
       'Another program is using this note. Try again in a moment.';
   @override
   String wordCount(int count) => count == 1 ? '1 word' : '$count words';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Word goal: $count / $goal';
   @override
   String get outlineTooltip => 'Outline';
   @override
@@ -1786,6 +1795,13 @@ final class EnglishStrings extends Strings {
       'Text copied from a web page is pasted as Markdown. The Paste as '
       'Markdown command then pastes plain text.';
   @override
+  String get smartTypographyTitle => 'Smart typography';
+  @override
+  String get smartTypographySubtitle =>
+      'Typing turns straight quotes into typographic ones for the '
+      'note’s language, -- into an en dash, --- into an em dash and '
+      '... into an ellipsis. Never in code, maths or properties.';
+  @override
   String get frontmatterShowRaw => 'Raw YAML';
   @override
   String get frontmatterShowFields => 'Fields';
@@ -2316,6 +2332,10 @@ final class EnglishStrings extends Strings {
       'No browser engine was found on this machine. The note is '
       'drawn as a picture of its pages: the text can be neither '
       'selected nor searched, and a long note takes longer.';
+  @override
+  String get lintFixAll => 'Fix all';
+  @override
+  String get lintTooLong => 'This note is too long to be checked here.';
   @override
   String get formatNoteAlreadyTidy => 'The note was already tidy.';
   @override
@@ -3827,6 +3847,8 @@ final class EnglishStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Line $line of $lines. Type a line number, or line:column.';
 
+  @override
+  String get commandInsertTemplate => 'Insert template';
   @override
   String get commandInsertColumns => 'Insert columns';
 

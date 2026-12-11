@@ -238,6 +238,13 @@ final class HungarianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nincs helyesírási hiba.';
   @override
+  String get spellLanguageLabel => 'A jegyzet nyelve';
+  @override
+  String get spellLanguageAuto => 'A könyvtár nyelvei';
+  @override
+  String get spellLanguageMissing =>
+      'Ehhez a nyelvhez nincs szótár: a jegyzetet nem ellenőrzi.';
+  @override
   String get spellCheckUnavailable =>
       'A hunspell nincs telepítve ezen a rendszeren.';
   @override
@@ -794,6 +801,8 @@ final class HungarianStrings extends Strings {
       'múlva.';
   @override
   String wordCount(int count) => '$count szó';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Szócél: $count / $goal';
   @override
   String get outlineTooltip => 'Struktúra';
   @override
@@ -1812,6 +1821,14 @@ final class HungarianStrings extends Strings {
       '„Beillesztés Markdownként” parancs ilyenkor egyszerű szöveget '
       'illeszt be.';
   @override
+  String get smartTypographyTitle => 'Okos tipográfia';
+  @override
+  String get smartTypographySubtitle =>
+      'Gépelés közben az egyenes idézőjelek a jegyzet nyelve '
+      'szerinti tipográfiai idézőjelekké, a -- nagykötőjellé (en), '
+      'a --- gondolatjellé (em), a ... pedig három ponttá alakul. '
+      'Soha nem kódban, képletben vagy tulajdonságban.';
+  @override
   String get frontmatterShowRaw => 'Nyers YAML';
   @override
   String get frontmatterShowFields => 'Mezők';
@@ -2353,6 +2370,11 @@ final class HungarianStrings extends Strings {
       'Ezen a gépen nem található böngésző. A jegyzet az oldalak '
       'képként rajzolódik ki: a szöveg nem jelölhető ki és nem '
       'kereshető, a hosszú jegyzet pedig tovább tart.';
+  @override
+  String get lintFixAll => 'Összes javítása';
+  @override
+  String get lintTooLong =>
+      'Ez a jegyzet túl hosszú ahhoz, hogy itt ellenőrizzük.';
   @override
   String get formatNoteAlreadyTidy => 'A jegyzet már rendben volt.';
   @override
@@ -3891,6 +3913,8 @@ final class HungarianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Sor: $line / $lines. Írjon be egy sorszámot, vagy sor:oszlop alakot.';
 
+  @override
+  String get commandInsertTemplate => 'Sablon beszúrása';
   @override
   String get commandInsertColumns => 'Hasábok beszúrása';
 

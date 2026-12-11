@@ -241,6 +241,13 @@ final class DanishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Ingen stavefejl.';
   @override
+  String get spellLanguageLabel => 'Notens sprog';
+  @override
+  String get spellLanguageAuto => 'Bibliotekets sprog';
+  @override
+  String get spellLanguageMissing =>
+      'Ingen ordbog til dette sprog: noten kontrolleres ikke.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell er ikke installeret på dette system.';
   @override
@@ -786,6 +793,8 @@ final class DanishStrings extends Strings {
       'Et andet program bruger noten. Prøv igen om et øjeblik.';
   @override
   String wordCount(int count) => '$count ord';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Ordmål: $count / $goal';
   @override
   String get outlineTooltip => 'Oversigt';
   @override
@@ -1790,6 +1799,13 @@ final class DanishStrings extends Strings {
       'Tekst kopieret fra en webside indsættes som Markdown. Kommandoen '
       '»Indsæt som Markdown« indsætter så ren tekst.';
   @override
+  String get smartTypographyTitle => 'Smart typografi';
+  @override
+  String get smartTypographySubtitle =>
+      'Når du skriver, bliver lige citationstegn typografiske efter '
+      'notens sprog, -- en bindestreg (en), --- en tankestreg (em) '
+      'og ... tre prikker. Aldrig i kode, formler eller egenskaber.';
+  @override
   String get frontmatterShowRaw => 'Rå YAML';
   @override
   String get frontmatterShowFields => 'Felter';
@@ -2327,6 +2343,11 @@ final class DanishStrings extends Strings {
       'Der blev ikke fundet nogen browser på denne maskine. Noten '
       'tegnes som et billede af siderne: teksten kan ikke markeres '
       'eller søges, og en lang note tager længere tid.';
+  @override
+  String get lintFixAll => 'Ret alt';
+  @override
+  String get lintTooLong =>
+      'Denne note er for lang til at blive kontrolleret her.';
   @override
   String get formatNoteAlreadyTidy => 'Noten var allerede ryddelig.';
   @override
@@ -3852,6 +3873,8 @@ final class DanishStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Linje $line af $lines. Skriv et linjenummer eller linje:kolonne.';
 
+  @override
+  String get commandInsertTemplate => 'Indsæt skabelon';
   @override
   String get commandInsertColumns => 'Indsæt kolonner';
 

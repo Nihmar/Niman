@@ -22,6 +22,24 @@ A [Home](home.md#actions) action can make notes from a template with
 some of its questions answered in advance: a fixed value named like a
 question answers it, and the form asks only the rest.
 
+## Inserting a template into a note
+
+**Insert template** — in the command palette (**Editor**) and in the editor's
+menu, under **Insert** — writes one of the templates at the caret of the open
+note, in place of the selection if there is one. It picks the template the way
+a new note does, asks the template's questions in the same form, and fills in
+its placeholders and its [includes](#placeholders); one undo step takes it
+back.
+
+What only means something for a new note is left out: the template's
+frontmatter — its tags and fields, and the `niman:` directives (`folder`,
+`filename`, `append`, `open`) — is not written, so the open note keeps its own
+properties. `{{title}}` is the open note's name, `{{folder}}` its folder and
+`{{selection}}` the text the insert replaces; a `{{counter:name}}` hands out its
+next number as it does anywhere, and `{{cursor}}` writes nothing: the caret
+lands there, and after the text when the template has none. The command is there with the Templates feature on,
+and in a note that takes text — not in a kind's own view of it.
+
 ## Commands in the editor
 
 In a note under the template folder, the editor gives every `{{…}}` the

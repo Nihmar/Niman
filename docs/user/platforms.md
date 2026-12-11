@@ -96,6 +96,15 @@ for the keyboard.
   run off the UI isolate (`Isolate.run`); Drift writes stay on main. The
   files allowed a synchronous file call, and the isolate each runs it on,
   are listed in `test/unit/ui_isolate_io_test.dart` (#1143).
+- **A language per note (`lang:`, #1470):** spelling is the system's and the
+  keyboard's here, not an engine of Niman's, so a note's `lang:` has nothing to
+  choose with. The language an underline is checked in is the keyboard's own
+  (the one the keyboard is typing in, or the system's); Niman cannot set it per
+  note, nor read it, and the spelling panel — which needs an engine of its own —
+  and its **Language of this note** menu are not on Android. What `lang:` still
+  does here: the [smart typography](editing.md#smart-typography)'s quotation
+  marks follow it. A decision about what the platform lets an app do, not an
+  omission.
 - **Reminders:** exact alarms fire with the screen off or the process
   killed. Grant notification permission and, in Niman's **App info** page
   (*Informazioni app*), turn on **Allow background usage** (*Consenti
@@ -163,7 +172,9 @@ for the keyboard.
   written and the engine is down before the window goes.
 - Spellcheck via hunspell (`spellDictionaries` in library settings), plus
   a per-library personal dictionary (right-click *Add to dictionary*,
-  `<library>/.niman/dictionary.txt`).
+  `<library>/.niman/dictionary.txt`). A note's `lang:` picks the dictionary
+  for that note among the installed ones (see
+  [editing](editing.md#spellcheck)).
 - **The tray icon**, where the desktop provides one. Its menu has *Open
   Niman* at the top, the quick actions (today's journal entry among
   them), and *Quit*. By default the
@@ -253,7 +264,8 @@ for the keyboard.
   release build fails if they are missing.
 - spellcheck through the system's own checker, not hunspell: it offers
   the languages installed in Windows, named by their tags (`it-IT`, `en-US`) in the same `spellDictionaries`
-  setting, plus the per-library personal dictionary.
+  setting, plus the per-library personal dictionary. A note's `lang:` picks
+  one of those languages for that note (`it` takes `it-IT`).
 - The app draws its own title bar, as on Linux. The window keeps its
   system behaviours — resizing from the edges, Aero Snap, `Win`+Arrow —
   because the frame is still there underneath; the app only paints over
@@ -372,7 +384,8 @@ says what else it lacks.
   permission the first time one is set.
 - **Spell check** is the system's own (the one TextEdit and Mail use),
   in the languages the Mac has; the per-library personal dictionary
-  applies on top.
+  applies on top. A note's `lang:` picks one of those languages for that
+  note.
 - **Line keys in the editor** (move, copy, delete, open and select lines,
   comment and join, see [editing](editing.md#line-commands)) cannot be `⌥↑` and `⌥↓`, which go to
   the line's ends there: move is `⌃⌥↑` / `⌃⌥↓` and copy `⇧⌃⌥↑` / `⇧⌃⌥↓`; a
@@ -501,7 +514,8 @@ page says of Android's screens holds there.
   Files and *Open in*, and are [read as a book is](organization.md#a-comic-opened-from-outside-a-library),
   never converted. Untried on a device too.
 - **Spell check** is the system's own, in the languages the keyboards
-  have; the per-library personal dictionary applies on top.
+  have; the per-library personal dictionary applies on top. A note's `lang:`
+  picks one of those languages for that note.
 - **PDF export** goes through WebKit: paginated A4 with real, selectable
   text, nothing to install. **Web capture** runs a page with too little
   text in WebKit too (see [web capture](web-capture.md)).

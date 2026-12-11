@@ -242,6 +242,14 @@ final class SwedishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Inga stavfel.';
   @override
+  String get spellLanguageLabel => 'Anteckningens språk';
+  @override
+  String get spellLanguageAuto => 'Bibliotekets språk';
+  @override
+  String get spellLanguageMissing =>
+      'Ingen ordbok för det här språket: anteckningen kontrolleras '
+      'inte.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell är inte installerad på det här systemet.';
   @override
@@ -795,6 +803,8 @@ final class SwedishStrings extends Strings {
       'Ett annat program använder anteckningen. Försök igen om en stund.';
   @override
   String wordCount(int count) => '$count ord';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Ordmål: $count / $goal';
   @override
   String get outlineTooltip => 'Struktur';
   @override
@@ -1809,6 +1819,14 @@ final class SwedishStrings extends Strings {
       'Kommandot ”Klistra in som Markdown” klistrar då in oformaterad '
       'text.';
   @override
+  String get smartTypographyTitle => 'Smart typografi';
+  @override
+  String get smartTypographySubtitle =>
+      'När du skriver blir raka citattecken typografiska efter '
+      'anteckningens språk, -- ett tankstreck (en), --- ett långt '
+      'tankstreck (em) och ... tre punkter. Aldrig i kod, formler '
+      'eller egenskaper.';
+  @override
   String get frontmatterShowRaw => 'Rå YAML';
   @override
   String get frontmatterShowFields => 'Fält';
@@ -2351,6 +2369,11 @@ final class SwedishStrings extends Strings {
       'Ingen webbläsare hittades på den här datorn. Anteckningen '
       'ritas som en bild av sidorna: texten kan varken markeras '
       'eller sökas, och en lång anteckning tar längre tid.';
+  @override
+  String get lintFixAll => 'Rätta alla';
+  @override
+  String get lintTooLong =>
+      'Den här anteckningen är för lång för att kontrolleras här.';
   @override
   String get formatNoteAlreadyTidy => 'Anteckningen var redan städad.';
   @override
@@ -3890,6 +3913,8 @@ final class SwedishStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Rad $line av $lines. Skriv ett radnummer, eller rad:kolumn.';
 
+  @override
+  String get commandInsertTemplate => 'Infoga mall';
   @override
   String get commandInsertColumns => 'Infoga kolumner';
 

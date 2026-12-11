@@ -246,6 +246,14 @@ final class RomanianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nicio greșeală de ortografie.';
   @override
+  String get spellLanguageLabel => 'Limba notei';
+  @override
+  String get spellLanguageAuto => 'Limbile bibliotecii';
+  @override
+  String get spellLanguageMissing =>
+      'Nu există dicționar pentru această limbă: nota nu este '
+      'verificată.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell nu este instalat pe acest sistem.';
   @override
@@ -805,6 +813,9 @@ final class RomanianStrings extends Strings {
       : count % 100 >= 20 || count % 100 == 0
       ? '$count de cuvinte'
       : '$count cuvinte';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Obiectiv de cuvinte: $count / $goal';
   @override
   String get outlineTooltip => 'Structură';
   @override
@@ -1817,6 +1828,14 @@ final class RomanianStrings extends Strings {
       'Textul copiat dintr-o pagină web este lipit ca Markdown. Comanda '
       '„Lipește ca Markdown” lipește atunci textul simplu.';
   @override
+  String get smartTypographyTitle => 'Tipografie inteligentă';
+  @override
+  String get smartTypographySubtitle =>
+      'La scriere, ghilimelele drepte devin tipografice după limba '
+      'notei, -- devine cratimă lungă (en), --- linie de dialog '
+      '(em), iar ... puncte de suspensie. Niciodată în cod, formule '
+      'sau proprietăți.';
+  @override
   String get frontmatterShowRaw => 'YAML brut';
   @override
   String get frontmatterShowFields => 'Câmpuri';
@@ -2363,6 +2382,11 @@ final class RomanianStrings extends Strings {
       'Pe acest calculator nu a fost găsit niciun browser. Nota '
       'este desenată ca o imagine a paginilor: textul nu poate fi '
       'selectat sau căutat, iar o notă lungă durează mai mult.';
+  @override
+  String get lintFixAll => 'Corectează tot';
+  @override
+  String get lintTooLong =>
+      'Această notă este prea lungă pentru a fi verificată aici.';
   @override
   String get formatNoteAlreadyTidy => 'Nota era deja aranjată.';
   @override
@@ -3940,6 +3964,8 @@ final class RomanianStrings extends Strings {
       'Linia $line din $lines. '
       'Introduceți un număr de linie sau linie:coloană.';
 
+  @override
+  String get commandInsertTemplate => 'Inserează un șablon';
   @override
   String get commandInsertColumns => 'Inserează coloane';
 

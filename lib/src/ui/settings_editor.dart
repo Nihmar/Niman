@@ -58,6 +58,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
   bool _linkPreview = true;
   bool _frontmatterPanel = true;
   bool _convertHtmlOnPaste = false;
+  bool _smartTypography = false;
   bool _tidyOnClose = true;
   Set<String> _lintRulesOff = LintRule.offByDefaultIds;
   bool? _autofocusEditor;
@@ -85,6 +86,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
     final linkPreview = await settings.linkPreview;
     final frontmatterPanel = await settings.frontmatterPanel;
     final convertHtmlOnPaste = await settings.convertHtmlOnPaste;
+    final smartTypography = await settings.smartTypography;
     final tidyOnClose = await settings.tidyOnClose;
     final lintRulesOff = await settings.lintRulesOff;
     final autofocus = await settings.editorAutofocusEnabled;
@@ -106,6 +108,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
       _linkPreview = linkPreview;
       _frontmatterPanel = frontmatterPanel;
       _convertHtmlOnPaste = convertHtmlOnPaste;
+      _smartTypography = smartTypography;
       _tidyOnClose = tidyOnClose;
       _lintRulesOff = lintRulesOff;
       _autofocusEditor = autofocus;
@@ -187,6 +190,15 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
     await controller.librarySettings.setConvertHtmlOnPaste(enabled: value);
     controller.notify();
     if (mounted) setState(() => _convertHtmlOnPaste = value);
+  }
+
+  /// Persists smart typography (#1469); an open note takes it on the spot,
+  /// through the shell's refresh.
+  Future<void> _toggleSmartTypography(bool value) async {
+    final controller = widget.controller;
+    await controller.librarySettings.setSmartTypography(enabled: value);
+    controller.notify();
+    if (mounted) setState(() => _smartTypography = value);
   }
 
   /// Persists tidy-on-close; the shell picks it up through its refresh,
@@ -366,6 +378,7 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
             linkPreview: _linkPreview,
             frontmatterPanel: _frontmatterPanel,
             convertHtmlOnPaste: _convertHtmlOnPaste,
+            smartTypography: _smartTypography,
             autofocusEditor: _autofocusEditor,
             onTypewriter: (value) => unawaited(_toggleTypewriter(value)),
             onCascadeChecklist: (value) =>
@@ -375,6 +388,8 @@ final class _SettingsEditorScreenState extends State<SettingsEditorScreen> {
                 unawaited(_toggleFrontmatterPanel(value)),
             onConvertHtmlOnPaste: (value) =>
                 unawaited(_toggleConvertHtmlOnPaste(value)),
+            onSmartTypography: (value) =>
+                unawaited(_toggleSmartTypography(value)),
             onAutofocusEditor: _toggleAutofocusEditor,
           ),
           SettingsEditorLinks(

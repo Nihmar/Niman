@@ -238,6 +238,14 @@ final class IcelandicStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Engar stafsetningarvillur.';
   @override
+  String get spellLanguageLabel => 'Tungumál minnismiðans';
+  @override
+  String get spellLanguageAuto => 'Tungumál safnsins';
+  @override
+  String get spellLanguageMissing =>
+      'Engin orðabók fyrir þetta tungumál: minnismiðinn er ekki '
+      'yfirfarinn.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell er ekki sett upp í þessu kerfi.';
   @override
@@ -789,6 +797,8 @@ final class IcelandicStrings extends Strings {
       'Annað forrit notar þennan minnispunkt. Reyndu aftur að vörmu spori.';
   @override
   String wordCount(int count) => '$count orð';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Orðamarkmið: $count / $goal';
   @override
   String get outlineTooltip => 'Efni';
   @override
@@ -1800,6 +1810,14 @@ final class IcelandicStrings extends Strings {
       ' '
       '„Líma sem Markdown“ límir þá hreinan texta.';
   @override
+  String get smartTypographyTitle => 'Snjöll leturgerð';
+  @override
+  String get smartTypographySubtitle =>
+      'Þegar þú skrifar verða bein gæsalappir að leturfræðilegum '
+      'eftir tungumáli minnismiðans, -- að stuttu striki (en), --- '
+      'að löngu striki (em) og ... að úrfellingarpunktum. Aldrei í '
+      'kóða, formúlum eða eigindum.';
+  @override
   String get frontmatterShowRaw => 'Hrátt YAML';
   @override
   String get frontmatterShowFields => 'Reitir';
@@ -2337,6 +2355,11 @@ final class IcelandicStrings extends Strings {
       'Enginn vafri fannst á þessari tölvu. Nótan er teiknuð sem '
       'mynd af síðunum: ekki er hægt að velja eða leita í textanum, '
       'og löng nóta tekur lengri tíma.';
+  @override
+  String get lintFixAll => 'Leiðrétta allt';
+  @override
+  String get lintTooLong =>
+      'Þessi minnismiði er of langur til að yfirfara hér.';
   @override
   String get formatNoteAlreadyTidy => 'Glósan var þegar snyrtileg.';
   @override
@@ -3874,6 +3897,8 @@ final class IcelandicStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Lína $line af $lines. Sláðu inn línunúmer, eða lína:dálkur.';
 
+  @override
+  String get commandInsertTemplate => 'Setja inn smíð';
   @override
   String get commandInsertColumns => 'Setja inn dálka';
 

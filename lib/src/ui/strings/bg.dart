@@ -245,6 +245,13 @@ final class BulgarianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Няма правописни грешки.';
   @override
+  String get spellLanguageLabel => 'Език на бележката';
+  @override
+  String get spellLanguageAuto => 'Езици на библиотеката';
+  @override
+  String get spellLanguageMissing =>
+      'Няма речник за този език: бележката не се проверява.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell не е инсталиран в тази система.';
   @override
@@ -795,6 +802,8 @@ final class BulgarianStrings extends Strings {
       'Друга програма използва тази бележка. Опитайте отново след малко.';
   @override
   String wordCount(int count) => count == 1 ? '1 дума' : '$count думи';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Цел за думи: $count / $goal';
   @override
   String get outlineTooltip => 'Структура';
   @override
@@ -1812,6 +1821,13 @@ final class BulgarianStrings extends Strings {
       'Командата „Поставяне като Markdown“ тогава поставя обикновен '
       'текст.';
   @override
+  String get smartTypographyTitle => 'Умна типография';
+  @override
+  String get smartTypographySubtitle =>
+      'При писане правите кавички стават типографски според езика '
+      'на бележката, -- става средно тире, --- дълго тире, а ... '
+      'многоточие. Никога в код, формули или свойства.';
+  @override
   String get frontmatterShowRaw => 'Суров YAML';
   @override
   String get frontmatterShowFields => 'Полета';
@@ -2359,6 +2375,11 @@ final class BulgarianStrings extends Strings {
       'На тази машина не бе намерен браузър. Бележката се рисува '
       'като изображение на страниците: текстът не може да се '
       'маркира или търси, а дългата бележка отнема повече време.';
+  @override
+  String get lintFixAll => 'Поправи всички';
+  @override
+  String get lintTooLong =>
+      'Тази бележка е твърде дълга, за да се провери тук.';
   @override
   String get formatNoteAlreadyTidy => 'Бележката вече беше подредена.';
   @override
@@ -3893,6 +3914,8 @@ final class BulgarianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Ред $line от $lines. Въведете номер на ред или ред:колона.';
 
+  @override
+  String get commandInsertTemplate => 'Вмъкни шаблон';
   @override
   String get commandInsertColumns => 'Вмъкни колони';
 

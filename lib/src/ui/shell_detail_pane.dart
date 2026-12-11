@@ -41,6 +41,7 @@ final class ShellDetailPane extends StatelessWidget {
     this.caretRequest = 0,
     this.onPasteAsMarkdown,
     this.onMoveToTasks,
+    this.onInsertTemplate,
     this.reloadToken = 0,
     this.linksFollowed = 0,
     this.onAnnotate,
@@ -165,6 +166,9 @@ final class ShellDetailPane extends StatelessWidget {
 
   /// Forwarded to every [NoteView] ([NoteView.onMoveToTasks]).
   final ValueChanged<NoteViewHandle>? onMoveToTasks;
+
+  /// Forwarded to every [NoteView] ([NoteView.onInsertTemplate]).
+  final ValueChanged<NoteViewHandle>? onInsertTemplate;
 
   /// The view controls forwarded into the note's status row (T-PP-22).
   final List<Widget> statusActions;
@@ -320,6 +324,7 @@ final class ShellDetailPane extends StatelessWidget {
     },
     onPasteAsMarkdown: onPasteAsMarkdown,
     onMoveToTasks: onMoveToTasks,
+    onInsertTemplate: onInsertTemplate,
     statusActions: statusActions,
     reloadToken: reloadToken,
   );

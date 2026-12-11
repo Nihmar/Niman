@@ -241,6 +241,13 @@ final class UkrainianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Орфографічних помилок немає.';
   @override
+  String get spellLanguageLabel => 'Мова нотатки';
+  @override
+  String get spellLanguageAuto => 'Мови бібліотеки';
+  @override
+  String get spellLanguageMissing =>
+      'Немає словника для цієї мови: нотатку не перевіряють.';
+  @override
   String get spellCheckUnavailable => 'hunspell не встановлено в цій системі.';
   @override
   String get spellCheckNoSuggestions => 'Немає пропозицій';
@@ -792,6 +799,9 @@ final class UkrainianStrings extends Strings {
         >= 2 && <= 4 => '$count слова',
         _ => '$count слів',
       };
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Мета за словами: $count / $goal';
   @override
   String get outlineTooltip => 'Структура';
   @override
@@ -1799,6 +1809,13 @@ final class UkrainianStrings extends Strings {
       'Текст, скопійований з вебсторінки, вставляється як Markdown. '
       'Команда «Вставити як Markdown» тоді вставляє звичайний текст.';
   @override
+  String get smartTypographyTitle => 'Розумна типографіка';
+  @override
+  String get smartTypographySubtitle =>
+      'Під час введення прямі лапки стають типографськими за мовою '
+      'нотатки, -- стає короткою рискою, --- довгим тире, а ... '
+      'трьома крапками. Ніколи в коді, формулах чи властивостях.';
+  @override
   String get frontmatterShowRaw => 'Необроблений YAML';
   @override
   String get frontmatterShowFields => 'Поля';
@@ -2338,6 +2355,10 @@ final class UkrainianStrings extends Strings {
       'На цій машині не знайдено браузера. Нотатка малюється як '
       'зображення сторінок: текст не можна виділити чи шукати, а '
       'довга нотатка триває довше.';
+  @override
+  String get lintFixAll => 'Виправити все';
+  @override
+  String get lintTooLong => 'Ця нотатка надто довга, щоб перевіряти її тут.';
   @override
   String get formatNoteAlreadyTidy => 'Нотатка вже була впорядкована.';
   @override
@@ -3915,6 +3936,8 @@ final class UkrainianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Рядок $line з $lines. Введіть номер рядка або рядок:стовпець.';
 
+  @override
+  String get commandInsertTemplate => 'Вставити шаблон';
   @override
   String get commandInsertColumns => 'Вставити стовпці';
 

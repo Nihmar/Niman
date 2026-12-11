@@ -242,6 +242,13 @@ final class GalicianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Non hai erros ortográficos.';
   @override
+  String get spellLanguageLabel => 'Lingua da nota';
+  @override
+  String get spellLanguageAuto => 'Linguas da biblioteca';
+  @override
+  String get spellLanguageMissing =>
+      'Non hai dicionario para esta lingua: a nota non se revisa.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell non está instalado neste sistema.';
   @override
@@ -792,6 +799,9 @@ final class GalicianStrings extends Strings {
       'Outro programa está a usar esta nota. Téntao de novo nun momento.';
   @override
   String wordCount(int count) => count == 1 ? '1 palabra' : '$count palabras';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Obxectivo de palabras: $count / $goal';
   @override
   String get outlineTooltip => 'Estrutura';
   @override
@@ -1811,6 +1821,14 @@ final class GalicianStrings extends Strings {
       'O texto copiado dunha páxina web pégase como Markdown. O comando '
       '«Pegar como Markdown» pega entón o texto sen formato.';
   @override
+  String get smartTypographyTitle => 'Tipografía intelixente';
+  @override
+  String get smartTypographySubtitle =>
+      'Ao escribir, as comiñas rectas pasan a ser tipográficas '
+      'segundo a lingua da nota, -- unha raia en, --- unha raia em '
+      'e ... puntos suspensivos. Nunca en código, fórmulas nin '
+      'propiedades.';
+  @override
   String get frontmatterShowRaw => 'YAML en bruto';
   @override
   String get frontmatterShowFields => 'Campos';
@@ -2357,6 +2375,10 @@ final class GalicianStrings extends Strings {
       'Non se atopou ningún navegador nesta máquina. A nota '
       'debúxase como unha imaxe das páxinas: o texto non se pode '
       'seleccionar nin buscar, e unha nota longa tarda máis.';
+  @override
+  String get lintFixAll => 'Corrixilo todo';
+  @override
+  String get lintTooLong => 'Esta nota é demasiado longa para revisala aquí.';
   @override
   String get formatNoteAlreadyTidy => 'A nota xa estaba arranxada.';
   @override
@@ -3899,6 +3921,8 @@ final class GalicianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Liña $line de $lines. Escribe un número de liña ou liña:columna.';
 
+  @override
+  String get commandInsertTemplate => 'Inserir unha plantilla';
   @override
   String get commandInsertColumns => 'Inserir columnas';
 

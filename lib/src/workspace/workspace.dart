@@ -47,6 +47,11 @@ enum DockPane {
 
   /// The journal's calendar (#7): not the note's, the library's.
   journal,
+
+  /// What the tidy rules would change in the note, a place at a time (#1464).
+  /// Last on purpose: the dock's rail lists the panes from the top, so one
+  /// added at the end moves none of the others under a pointer or a thumb.
+  lint,
 }
 
 /// Which way the second pane opens.

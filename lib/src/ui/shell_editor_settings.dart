@@ -49,6 +49,7 @@ final class ShellEditorSettings {
     this.lintRulesOff = LintRule.offByDefaultIds,
     this.findOptions = '',
     this.convertHtmlOnPaste = false,
+    this.smartTypography = false,
   });
 
   /// What the shell shows before the first read lands.
@@ -133,6 +134,10 @@ final class ShellEditorSettings {
   /// Whether a plain paste of a web page's HTML goes in as Markdown (#1397).
   final bool convertHtmlOnPaste;
 
+  /// Whether typing sets quotes, dashes and ellipses typographically
+  /// (#1469).
+  final bool smartTypography;
+
   /// What of these the note views take (#1257).
   NoteEditorOptions get noteOptions => NoteEditorOptions(
     showLineNumbers: lineNumbers,
@@ -151,6 +156,7 @@ final class ShellEditorSettings {
     linkPreview: linkPreview,
     findOptions: findOptions,
     convertHtmlOnPaste: convertHtmlOnPaste,
+    smartTypography: smartTypography,
   );
 
   /// The rules a tidy applies: every rule but the ones turned off.
@@ -190,6 +196,7 @@ final class ShellEditorSettings {
     final preview = settings.linkPreview;
     final findOptions = settings.findOptions;
     final htmlOnPaste = settings.convertHtmlOnPaste;
+    final typography = settings.smartTypography;
     final body = (
       settings.treeSort,
       settings.treeWidth,
@@ -235,6 +242,7 @@ final class ShellEditorSettings {
     final linkPreview = await preview;
     final find = await findOptions;
     final convertHtml = await htmlOnPaste;
+    final smart = await typography;
     final enabled = editorsEnabled.isEmpty
         ? const {EditorKind.source, EditorKind.wysiwyg}
         : editorsEnabled;
@@ -270,6 +278,7 @@ final class ShellEditorSettings {
       lintRulesOff: lintRulesOff,
       findOptions: find,
       convertHtmlOnPaste: convertHtml,
+      smartTypography: smart,
     );
   }
 
@@ -317,6 +326,7 @@ final class ShellEditorSettings {
       lintRulesOff: lintRulesOff ?? this.lintRulesOff,
       findOptions: findOptions ?? this.findOptions,
       convertHtmlOnPaste: convertHtmlOnPaste,
+      smartTypography: smartTypography,
     );
   }
 
@@ -347,6 +357,7 @@ final class ShellEditorSettings {
         setEquals(lintRulesOff, other.lintRulesOff) &&
         findOptions == other.findOptions &&
         convertHtmlOnPaste == other.convertHtmlOnPaste &&
+        smartTypography == other.smartTypography &&
         // The layout compares by what it is written as: two parses of the
         // same string are two objects.
         toolbarLayout.encode() == other.toolbarLayout.encode();
@@ -380,6 +391,7 @@ final class ShellEditorSettings {
       Object.hashAllUnordered(lintRulesOff),
       findOptions,
       convertHtmlOnPaste,
+      smartTypography,
     ),
   );
 }

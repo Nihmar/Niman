@@ -22,6 +22,7 @@ import 'package:niman/src/ui/format_panel_tabs.dart';
 import 'package:niman/src/ui/format_popover_state.dart';
 import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/note_format_panel_state.dart';
+import 'package:niman/src/ui/note_word_count.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tour/tour_steps.dart';
 import 'package:niman/src/ui/tour/tour_targets.dart';
@@ -94,6 +95,7 @@ final class NoteStatusRow extends StatelessWidget {
     this.showOutline = true,
     this.typewriter = false,
     this.templateProblems = 0,
+    this.wordGoal,
     this.related,
     this.onToggleTypewriter,
     this.onStatusTap,
@@ -122,6 +124,10 @@ final class NoteStatusRow extends StatelessWidget {
 
   /// The note's word count, left of the status.
   final int wordCount;
+
+  /// The words the note's `goal:` asks for (#1471), or null: the count then
+  /// shows as progress towards it.
+  final int? wordGoal;
 
   /// How many template-placeholder problems the note has (T-TPL-09), or zero
   /// when it is not a template or is clean. A quiet count, drawn only when
@@ -358,8 +364,9 @@ final class NoteStatusRow extends StatelessWidget {
             const SizedBox(width: 10),
           ],
           ?related,
-          Text(
-            AppStrings.wordCount(wordCount),
+          NoteWordCount(
+            count: wordCount,
+            goal: wordGoal,
             style: labelStyle?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),

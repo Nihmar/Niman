@@ -241,6 +241,13 @@ final class LithuanianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Rašybos klaidų nėra.';
   @override
+  String get spellLanguageLabel => 'Užrašo kalba';
+  @override
+  String get spellLanguageAuto => 'Bibliotekos kalbos';
+  @override
+  String get spellLanguageMissing =>
+      'Šiai kalbai nėra žodyno: užrašas netikrinamas.';
+  @override
   String get spellCheckUnavailable => 'hunspell nėra įdiegtas šioje sistemoje.';
   @override
   String get spellCheckNoSuggestions => 'Pasiūlymų nėra';
@@ -792,6 +799,9 @@ final class LithuanianStrings extends Strings {
           0 => '$count žodžių',
           _ => '$count žodžiai',
         };
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Žodžių tikslas: $count / $goal';
   @override
   String get outlineTooltip => 'Struktūra';
   @override
@@ -1800,6 +1810,14 @@ final class LithuanianStrings extends Strings {
       'Markdown. Tuomet komanda „Įklijuoti kaip Markdown“ įklijuoja '
       'paprastą tekstą.';
   @override
+  String get smartTypographyTitle => 'Išmanioji tipografija';
+  @override
+  String get smartTypographySubtitle =>
+      'Rašant tiesios kabutės pakeičiamos tipografinėmis pagal '
+      'užrašo kalbą, -- tampa trumpu brūkšniu (en), --- ilguoju '
+      'brūkšniu (em), o ... daugtaškiu. Niekada kode, formulėse ar '
+      'ypatybėse.';
+  @override
   String get frontmatterShowRaw => 'Neapdorotas YAML';
   @override
   String get frontmatterShowFields => 'Laukai';
@@ -2338,6 +2356,10 @@ final class LithuanianStrings extends Strings {
       'Šiame kompiuteryje naršyklės nerasta. Pastaba piešiama kaip '
       'puslapių vaizdas: teksto negalima pažymėti ar ieškoti, o '
       'ilga pastaba užima daugiau laiko.';
+  @override
+  String get lintFixAll => 'Taisyti viską';
+  @override
+  String get lintTooLong => 'Šis užrašas per ilgas, kad būtų tikrinamas čia.';
   @override
   String get formatNoteAlreadyTidy => 'Pastaba jau buvo tvarkinga.';
   @override
@@ -3917,6 +3939,8 @@ final class LithuanianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Eilutė $line iš $lines. Įveskite eilutės numerį arba eilutė:stulpelis.';
 
+  @override
+  String get commandInsertTemplate => 'Įterpti šabloną';
   @override
   String get commandInsertColumns => 'Įterpti stulpelius';
 

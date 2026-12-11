@@ -242,6 +242,13 @@ final class SerbianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Нема грешака у правопису.';
   @override
+  String get spellLanguageLabel => 'Језик белешке';
+  @override
+  String get spellLanguageAuto => 'Језици библиотеке';
+  @override
+  String get spellLanguageMissing =>
+      'Нема речника за овај језик: белешка се не проверава.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell није инсталиран на овом систему.';
   @override
@@ -792,6 +799,8 @@ final class SerbianStrings extends Strings {
   @override
   String wordCount(int count) =>
       count % 10 == 1 && count % 100 != 11 ? '$count реч' : '$count речи';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Циљ речи: $count / $goal';
   @override
   String get outlineTooltip => 'Садржај';
   @override
@@ -1797,6 +1806,14 @@ final class SerbianStrings extends Strings {
       'Текст копиран са веб-странице налепљује се као Markdown. Наредба '
       '„Налепи као Markdown“ тада налепљује обичан текст.';
   @override
+  String get smartTypographyTitle => 'Паметна типографија';
+  @override
+  String get smartTypographySubtitle =>
+      'Током куцања равни наводници постају типографски према '
+      'језику белешке, -- постаје полукрата цртица, --- дугачка '
+      'цртица, а ... три тачке. Никад у коду, формулама или '
+      'својствима.';
+  @override
   String get frontmatterShowRaw => 'Сирови YAML';
   @override
   String get frontmatterShowFields => 'Поља';
@@ -2335,6 +2352,10 @@ final class SerbianStrings extends Strings {
       'На овом рачунару није пронађен прегледач. Белешка се црта '
       'као слика страница: текст се не може изабрати ни '
       'претраживати, а дуга белешка траје дуже.';
+  @override
+  String get lintFixAll => 'Исправи све';
+  @override
+  String get lintTooLong => 'Ова белешка је предугачка за проверу овде.';
   @override
   String get formatNoteAlreadyTidy => 'Белешка је већ била сложена.';
   @override
@@ -3894,6 +3915,8 @@ final class SerbianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Ред $line од $lines. Унесите број реда или ред:колона.';
 
+  @override
+  String get commandInsertTemplate => 'Убаци шаблон';
   @override
   String get commandInsertColumns => 'Убаци колоне';
 

@@ -239,6 +239,14 @@ final class FinnishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Ei kirjoitusvirheita.';
   @override
+  String get spellLanguageLabel => 'Muistiinpanon kieli';
+  @override
+  String get spellLanguageAuto => 'Kirjaston kielet';
+  @override
+  String get spellLanguageMissing =>
+      'Tälle kielelle ei ole sanakirjaa: muistiinpanoa ei '
+      'tarkisteta.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell ei ole asennettu tälle järjestelmälle.';
   @override
@@ -795,6 +803,8 @@ final class FinnishStrings extends Strings {
       'uudelleen.';
   @override
   String wordCount(int count) => count == 1 ? '1 sana' : '$count sanaa';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Sanatavoite: $count / $goal';
   @override
   String get outlineTooltip => 'Rakenne';
   @override
@@ -1816,6 +1826,14 @@ final class FinnishStrings extends Strings {
       'Verkkosivulta kopioitu teksti liitetään Markdownina. Komento '
       '”Liitä Markdownina” liittää silloin pelkän tekstin.';
   @override
+  String get smartTypographyTitle => 'Älykäs typografia';
+  @override
+  String get smartTypographySubtitle =>
+      'Kirjoittaessa suorat lainausmerkit muuttuvat muistiinpanon '
+      'kielen mukaisiksi typografisiksi, -- ajatusviivaksi (en), '
+      '--- pitkäksi ajatusviivaksi (em) ja ... kolmeksi pisteeksi. '
+      'Ei koskaan koodissa, kaavoissa tai ominaisuuksissa.';
+  @override
   String get frontmatterShowRaw => 'Raaka YAML';
   @override
   String get frontmatterShowFields => 'Kentät';
@@ -2360,6 +2378,11 @@ final class FinnishStrings extends Strings {
       'Tältä koneelta ei löytynyt selainta. Muistiinpano piirretään '
       'kuvana sivuista: tekstiä ei voi valita tai etsiä, ja pitkä '
       'muistiinpano kestää kauemmin.';
+  @override
+  String get lintFixAll => 'Korjaa kaikki';
+  @override
+  String get lintTooLong =>
+      'Tämä muistiinpano on liian pitkä tarkistettavaksi tässä.';
   @override
   String get formatNoteAlreadyTidy => 'Muistiinpano oli jo siisti.';
   @override
@@ -3904,6 +3927,8 @@ final class FinnishStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Rivi $line / $lines. Kirjoita rivin numero tai rivi:sarake.';
 
+  @override
+  String get commandInsertTemplate => 'Lisää mallipohja';
   @override
   String get commandInsertColumns => 'Lisää sarakkeet';
 

@@ -245,6 +245,13 @@ final class SlovenianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Ni pravopisnih napak.';
   @override
+  String get spellLanguageLabel => 'Jezik zapiska';
+  @override
+  String get spellLanguageAuto => 'Jeziki knjižnice';
+  @override
+  String get spellLanguageMissing =>
+      'Za ta jezik ni slovarja: zapisek se ne preverja.';
+  @override
   String get spellCheckUnavailable => 'hunspell ni nameščen na tem sistemu.';
   @override
   String get spellCheckNoSuggestions => 'Ni predlogov';
@@ -798,6 +805,8 @@ final class SlovenianStrings extends Strings {
     3 || 4 => '$count besede',
     _ => '$count besed',
   };
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Cilj besed: $count / $goal';
   @override
   String get outlineTooltip => 'Struktura';
   @override
@@ -1797,6 +1806,14 @@ final class SlovenianStrings extends Strings {
       ' '
       '»Prilepi kot Markdown« nato prilepi navadno besedilo.';
   @override
+  String get smartTypographyTitle => 'Pametna tipografija';
+  @override
+  String get smartTypographySubtitle =>
+      'Med tipkanjem se ravni narekovaji spremenijo v tipografske '
+      'glede na jezik zapiska, -- v enojni pomišljaj, --- v dolgi '
+      'pomišljaj in ... v tri pike. Nikoli v kodi, formulah ali '
+      'lastnostih.';
+  @override
   String get frontmatterShowRaw => 'Surovi YAML';
   @override
   String get frontmatterShowFields => 'Polja';
@@ -2334,6 +2351,10 @@ final class SlovenianStrings extends Strings {
       'Na tem računalniku ni bilo najdenega brskalnika. Zapis se '
       'nariše kot slika strani: besedila ni mogoče izbrati ali '
       'iskati, dolg zapis pa traja dlje.';
+  @override
+  String get lintFixAll => 'Popravi vse';
+  @override
+  String get lintTooLong => 'Ta zapisek je predolg za preverjanje tukaj.';
   @override
   String get formatNoteAlreadyTidy => 'Zapisek je bil že pospravljen.';
   @override
@@ -3899,6 +3920,8 @@ final class SlovenianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Vrstica $line od $lines. Vnesite številko vrstice ali vrstica:stolpec.';
 
+  @override
+  String get commandInsertTemplate => 'Vstavi predlogo';
   @override
   String get commandInsertColumns => 'Vstavi stolpce';
 

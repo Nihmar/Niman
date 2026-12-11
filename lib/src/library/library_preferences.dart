@@ -268,6 +268,13 @@ abstract interface class LibraryPreferences {
   /// Sets (and persists) the convert-HTML-on-paste toggle.
   Future<void> setConvertHtmlOnPaste({required bool enabled});
 
+  /// Whether typing sets quotes, dashes and ellipses typographically
+  /// (default false, #1469).
+  Future<bool> get smartTypography;
+
+  /// Sets (and persists) the smart-typography toggle.
+  Future<void> setSmartTypography({required bool enabled});
+
   /// The interface text size, as a multiplier of the shipped one
   /// (default 1.0). Applied by the app root, which also multiplies the
   /// platform's own scale.

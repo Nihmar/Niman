@@ -16,6 +16,7 @@ import 'package:niman/src/ui/dock/dock_toggle.dart';
 import 'package:niman/src/ui/dock/dock_toggles.dart';
 import 'package:niman/src/ui/dock/history_dock_pane.dart';
 import 'package:niman/src/ui/dock/links_dock_pane.dart';
+import 'package:niman/src/ui/dock/lint_dock_pane.dart';
 import 'package:niman/src/ui/dock/outline_dock_pane.dart';
 import 'package:niman/src/ui/dock/right_dock.dart';
 import 'package:niman/src/ui/dock/spelling_dock_pane.dart';
@@ -190,6 +191,10 @@ final class ShellDock {
       libraryRoot: controller.root,
     ),
     DockPane.spelling => SpellingDockPane(note: panelNote()),
+    DockPane.lint => LintDockPane(
+      note: panelNote(),
+      settings: controller.librarySettings,
+    ),
     DockPane.history => HistoryDockPane(
       ops: controller.ops,
       path: path,

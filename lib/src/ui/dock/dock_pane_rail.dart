@@ -15,6 +15,7 @@ String dockPaneLabel(DockPane pane) => switch (pane) {
   DockPane.spelling => AppStrings.spellCheckTitle,
   DockPane.history => AppStrings.noteHistoryTitle,
   DockPane.journal => AppStrings.paletteGroupJournal,
+  DockPane.lint => AppStrings.formatNoteTitle,
 };
 
 /// The icon of [pane]: an outline one, filled where it says the pane is the
@@ -29,6 +30,7 @@ IconData dockPaneIcon(DockPane pane, {required bool selected}) =>
       DockPane.history => Icons.history,
       DockPane.journal =>
         selected ? Icons.calendar_today : Icons.calendar_today_outlined,
+      DockPane.lint => Icons.fact_check_outlined,
     };
 
 /// The rail: one icon button per pane, the one showing highlighted.

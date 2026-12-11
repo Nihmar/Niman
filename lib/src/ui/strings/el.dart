@@ -245,6 +245,14 @@ final class GreekStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Δεν υπάρχουν ορθογραφικά λάθη.';
   @override
+  String get spellLanguageLabel => 'Γλώσσα της σημείωσης';
+  @override
+  String get spellLanguageAuto => 'Γλώσσες της βιβλιοθήκης';
+  @override
+  String get spellLanguageMissing =>
+      'Δεν υπάρχει λεξικό γι’ αυτή τη γλώσσα: η σημείωση δεν '
+      'ελέγχεται.';
+  @override
   String get spellCheckUnavailable =>
       'Το hunspell δεν είναι εγκατεστημένο σε αυτό το σύστημα.';
   @override
@@ -812,6 +820,9 @@ final class GreekStrings extends Strings {
       'λίγο.';
   @override
   String wordCount(int count) => count == 1 ? '1 λέξη' : '$count λέξεις';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Στόχος λέξεων: $count / $goal';
   @override
   String get outlineTooltip => 'Περιεχόμενο';
   @override
@@ -1855,6 +1866,14 @@ final class GreekStrings extends Strings {
       'Markdown. Η εντολή «Επικόλληση ως Markdown» επικολλά τότε απλό '
       'κείμενο.';
   @override
+  String get smartTypographyTitle => 'Έξυπνη τυπογραφία';
+  @override
+  String get smartTypographySubtitle =>
+      'Κατά την πληκτρολόγηση, τα ίσια εισαγωγικά γίνονται '
+      'τυπογραφικά ανάλογα με τη γλώσσα της σημείωσης, το -- '
+      'γίνεται ενωτικό (en), το --- πλατιά παύλα (em) και το ... '
+      'αποσιωπητικά. Ποτέ σε κώδικα, τύπους ή ιδιότητες.';
+  @override
   String get frontmatterShowRaw => 'Ακατέργαστο YAML';
   @override
   String get frontmatterShowFields => 'Πεδία';
@@ -2416,6 +2435,10 @@ final class GreekStrings extends Strings {
       'σημείωση σχεδιάζεται ως εικόνα των σελίδων: το κείμενο δεν '
       'μπορεί να επιλεγεί ή να αναζητηθεί, και μια μεγάλη σημείωση '
       'παίρνει περισσότερο χρόνο.';
+  @override
+  String get lintFixAll => 'Διόρθωση όλων';
+  @override
+  String get lintTooLong => 'Αυτή η σημείωση είναι πολύ μεγάλη για έλεγχο εδώ.';
   @override
   String get formatNoteAlreadyTidy => 'Η σημείωση ήταν ήδη τακτοποιημένη.';
   @override
@@ -3998,6 +4021,8 @@ final class GreekStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Γραμμή $line από $lines. Πληκτρολογήστε αριθμό γραμμής ή γραμμή:στήλη.';
 
+  @override
+  String get commandInsertTemplate => 'Εισαγωγή προτύπου';
   @override
   String get commandInsertColumns => 'Εισαγωγή στηλών';
 

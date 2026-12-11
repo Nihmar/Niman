@@ -24,6 +24,7 @@ import 'package:niman/src/markdown/source_edit.dart';
 import 'package:niman/src/markdown/surface.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
 import 'package:niman/src/preview/math_cache.dart';
+import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/templates/check_state.dart';
 import 'package:niman/src/ui/dead_link_watcher.dart';
 import 'package:niman/src/ui/format_popover_state.dart';
@@ -320,11 +321,17 @@ final class NoteViewParts {
     editorBuffer: () => session.surface?.buffer,
   );
 
+  /// The spelling state the note is checked with: the library's, or the one
+  /// for the language the note says it is written in (#1470).
+  EditorSpellCheck? spellCheck() =>
+      view.services.spellCheck?.forLanguage(stats.language);
+
   /// The spelling review: the dock's pane and the phone's sheet.
   late final NoteSpelling spelling = NoteSpelling(
     surface: () => session.surface,
     context: context,
-    spellCheck: () => view.services.spellCheck,
+    spellCheck: spellCheck,
+    language: () => stats.language,
     onSpellChecked: () {
       if (mounted()) update(() {});
     },
@@ -361,6 +368,10 @@ final class NoteViewParts {
     taskItems: taskItems,
     moveToTasks: () => switch (view.onMoveToTasks) {
       final move? => () => move(handle()),
+      null => null,
+    },
+    insertTemplate: () => switch (view.onInsertTemplate) {
+      final insert? => () => insert(handle()),
       null => null,
     },
     libraryRoot: () => view.services.imageRoot,

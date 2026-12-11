@@ -870,6 +870,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// tidy, the zoom, the deck's and the slides' entries (#1256).
   late final ShellNoteActions _noteActions = ShellNoteActions(
     controller: widget.controller,
+    templates: () => _templateFlow,
     shown: _shown,
     kind: _kind,
     settings: _settings,

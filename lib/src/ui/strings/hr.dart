@@ -242,6 +242,13 @@ final class CroatianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nema pravopisnih grešaka.';
   @override
+  String get spellLanguageLabel => 'Jezik bilješke';
+  @override
+  String get spellLanguageAuto => 'Jezici biblioteke';
+  @override
+  String get spellLanguageMissing =>
+      'Nema rječnika za ovaj jezik: bilješka se ne provjerava.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell nije instaliran na ovom sustavu.';
   @override
@@ -791,6 +798,8 @@ final class CroatianStrings extends Strings {
   @override
   String wordCount(int count) =>
       count % 10 == 1 && count % 100 != 11 ? '$count riječ' : '$count riječi';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Cilj riječi: $count / $goal';
   @override
   String get outlineTooltip => 'Struktura';
   @override
@@ -1792,6 +1801,13 @@ final class CroatianStrings extends Strings {
       'Tekst kopiran s web-stranice zalijepi se kao Markdown. Naredba '
       '„Zalijepi kao Markdown“ tada lijepi običan tekst.';
   @override
+  String get smartTypographyTitle => 'Pametna tipografija';
+  @override
+  String get smartTypographySubtitle =>
+      'Tijekom tipkanja ravni navodnici postaju tipografski prema '
+      'jeziku bilješke, -- postaje polucrta, --- crta, a ... tri '
+      'točkice. Nikad u kodu, formulama ili svojstvima.';
+  @override
   String get frontmatterShowRaw => 'Sirovi YAML';
   @override
   String get frontmatterShowFields => 'Polja';
@@ -2332,6 +2348,10 @@ final class CroatianStrings extends Strings {
       'Na ovom računalu nije pronađen preglednik. Bilješka se crta '
       'kao slika stranica: tekst se ne može označiti ni '
       'pretraživati, a duga bilješka traje dulje.';
+  @override
+  String get lintFixAll => 'Ispravi sve';
+  @override
+  String get lintTooLong => 'Ova je bilješka predugačka za provjeru ovdje.';
   @override
   String get formatNoteAlreadyTidy => 'Bilješka je već bila posložena.';
   @override
@@ -3902,6 +3922,8 @@ final class CroatianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Redak $line od $lines. Upišite broj retka ili redak:stupac.';
 
+  @override
+  String get commandInsertTemplate => 'Umetni predložak';
   @override
   String get commandInsertColumns => 'Umetni stupce';
 

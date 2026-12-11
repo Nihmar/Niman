@@ -243,6 +243,13 @@ final class PolishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Brak błędów ortograficznych.';
   @override
+  String get spellLanguageLabel => 'Język notatki';
+  @override
+  String get spellLanguageAuto => 'Języki biblioteki';
+  @override
+  String get spellLanguageMissing =>
+      'Brak słownika dla tego języka: notatka nie jest sprawdzana.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell nie jest zainstalowany w tym systemie.';
   @override
@@ -801,6 +808,8 @@ final class PolishStrings extends Strings {
             !(count % 100 >= 12 && count % 100 <= 14)
       ? '$count słowa'
       : '$count słów';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Cel słów: $count / $goal';
   @override
   String get outlineTooltip => 'Struktura';
   @override
@@ -1821,6 +1830,14 @@ final class PolishStrings extends Strings {
       'Markdown. Polecenie „Wklej jako Markdown” wkleja wtedy zwykły '
       'tekst.';
   @override
+  String get smartTypographyTitle => 'Inteligentna typografia';
+  @override
+  String get smartTypographySubtitle =>
+      'Podczas pisania proste cudzysłowy zamieniają się w '
+      'typograficzne zgodnie z językiem notatki, -- w półpauzę, --- '
+      'w pauzę, a ... w wielokropek. Nigdy w kodzie, wzorach ani '
+      'właściwościach.';
+  @override
   String get frontmatterShowRaw => 'Surowy YAML';
   @override
   String get frontmatterShowFields => 'Pola';
@@ -2367,6 +2384,10 @@ final class PolishStrings extends Strings {
       'Na tym komputerze nie znaleziono przeglądarki. Notatka jest '
       'rysowana jako obraz stron: tekstu nie można zaznaczyć ani '
       'przeszukać, a długa notatka zajmuje więcej czasu.';
+  @override
+  String get lintFixAll => 'Popraw wszystko';
+  @override
+  String get lintTooLong => 'Ta notatka jest zbyt długa, aby ją tu sprawdzić.';
   @override
   String get formatNoteAlreadyTidy => 'Notatka była już uporządkowana.';
   @override
@@ -3934,6 +3955,8 @@ final class PolishStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Wiersz $line z $lines. Wpisz numer wiersza lub wiersz:kolumna.';
 
+  @override
+  String get commandInsertTemplate => 'Wstaw szablon';
   @override
   String get commandInsertColumns => 'Wstaw kolumny';
 

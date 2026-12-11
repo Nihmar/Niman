@@ -245,6 +245,14 @@ final class ItalianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nessun errore di ortografia.';
   @override
+  String get spellLanguageLabel => 'Lingua della nota';
+  @override
+  String get spellLanguageAuto => 'Lingue della libreria';
+  @override
+  String get spellLanguageMissing =>
+      'Nessun dizionario per questa lingua: la nota non viene '
+      'controllata.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell non è installato su questo sistema.';
   @override
@@ -801,6 +809,9 @@ final class ItalianStrings extends Strings {
       'Un altro programma sta usando questa nota. Riprova tra un momento.';
   @override
   String wordCount(int count) => count == 1 ? '1 parola' : '$count parole';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Obiettivo di parole: $count / $goal';
   @override
   String get outlineTooltip => 'Struttura';
   @override
@@ -1821,6 +1832,14 @@ final class ItalianStrings extends Strings {
       'Il comando «Incolla come Markdown» incolla allora il testo '
       'semplice.';
   @override
+  String get smartTypographyTitle => 'Tipografia intelligente';
+  @override
+  String get smartTypographySubtitle =>
+      'Scrivendo, le virgolette dritte diventano tipografiche '
+      'secondo la lingua della nota, -- un trattino en, --- un '
+      'trattino em e ... i puntini di sospensione. Mai nel codice, '
+      'nelle formule o nelle proprietà.';
+  @override
   String get frontmatterShowRaw => 'YAML grezzo';
   @override
   String get frontmatterShowFields => 'Campi';
@@ -2368,6 +2387,11 @@ final class ItalianStrings extends Strings {
       "browser. La nota viene disegnata come un'immagine delle "
       'pagine: il testo non può essere selezionato né cercato, e '
       'una nota lunga richiede più tempo.';
+  @override
+  String get lintFixAll => 'Correggi tutto';
+  @override
+  String get lintTooLong =>
+      'Questa nota è troppo lunga per essere controllata qui.';
   @override
   String get formatNoteAlreadyTidy => 'La nota era già a posto.';
   @override
@@ -3905,6 +3929,8 @@ final class ItalianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Riga $line di $lines. Scrivi un numero di riga, o riga:colonna.';
 
+  @override
+  String get commandInsertTemplate => 'Inserisci modello';
   @override
   String get commandInsertColumns => 'Inserisci colonne';
 

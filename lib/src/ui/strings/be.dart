@@ -241,6 +241,13 @@ final class BelarusianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Арфаграфічных памылак няма.';
   @override
+  String get spellLanguageLabel => 'Мова гэтай нататкі';
+  @override
+  String get spellLanguageAuto => 'Мовы бібліятэкі';
+  @override
+  String get spellLanguageMissing =>
+      'Няма слоўніка для гэтай мовы: нататка не правяраецца.';
+  @override
   String get spellCheckUnavailable => 'hunspell не ўсталяваны ў гэтай сістэме.';
   @override
   String get spellCheckNoSuggestions => 'Няма прапаноў';
@@ -791,6 +798,9 @@ final class BelarusianStrings extends Strings {
         >= 2 && <= 4 => '$count словы',
         _ => '$count слоў',
       };
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Мэта па словах: $count / $goal';
   @override
   String get outlineTooltip => 'Структура';
   @override
@@ -1796,6 +1806,14 @@ final class BelarusianStrings extends Strings {
       'Тэкст, скапіяваны з вэб-старонкі, уставіцца як Markdown. Каманда '
       '«Уставіць як Markdown» тады ўстаўляе звычайны тэкст.';
   @override
+  String get smartTypographyTitle => 'Разумная тыпаграфіка';
+  @override
+  String get smartTypographySubtitle =>
+      'Пры наборы простыя двукоссі становяцца тыпаграфскімі паводле '
+      'мовы нататкі, -- становіцца кароткай рыскай, --- доўгім '
+      'працяжнікам, а ... шматкроп’ем. Ніколі ў кодзе, формулах або '
+      'ўласцівасцях.';
+  @override
   String get frontmatterShowRaw => 'Чысты YAML';
   @override
   String get frontmatterShowFields => 'Палі';
@@ -2337,6 +2355,10 @@ final class BelarusianStrings extends Strings {
       'На гэтай машыне не знойдзены браўзэр. Нататка малюецца як '
       'выява старонак: тэкст нельга выдзеліць ці шукаць, а доўгая '
       'нататка патрабуе больш часу.';
+  @override
+  String get lintFixAll => 'Выправіць усё';
+  @override
+  String get lintTooLong => 'Гэтая нататка занадта доўгая для праверкі тут.';
   @override
   String get formatNoteAlreadyTidy => 'Нататка ўжо была ўпарадкавана.';
   @override
@@ -3914,6 +3936,8 @@ final class BelarusianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Радок $line з $lines. Увядзіце нумар радка або радок:слупок.';
 
+  @override
+  String get commandInsertTemplate => 'Уставіць шаблон';
   @override
   String get commandInsertColumns => 'Уставіць слупкі';
 
