@@ -479,6 +479,7 @@ final class BlockScanner {
     final open = start > 0 && headEnd < _blocks.length
         ? _reopened(_at(headEnd), headEnd, start)
         : null;
+    _holdDepth = -1;
     final builder = BlockBuilder(
       _blockRules,
       open: open,
@@ -651,14 +652,29 @@ final class BlockScanner {
   ) {
     final (index, old, oldEnd) = _hintAt(line, tailStart, headEnd, edit);
     if (old == null || old.kind == BlockKind.blank) return -1;
-    // Nothing inside a list is a place to stop but a top-level item: the item
-    // after one counts on from the one before it, past what the first holds,
-    // and that one may be in the rebuilt part with a number that changed.
-    if (old.listDepth >= 0 &&
-        !(old.kind == BlockKind.listItem &&
-            old.listDepth == 0 &&
-            old.startLine == line)) {
-      return -1;
+    // Inside a list a stop is refused only while the numbers of the items
+    // after it could be wrong: they count on from the item before, past what
+    // it holds, and that one may be in the rebuilt part with another number.
+    final starts = index >= tailStart && old.startLine == line;
+    if (old.listDepth >= 0 && edit != null) {
+      if (_holdDepth >= 0) {
+        // Refused until the list's next item is reached, deeper blocks being
+        // that item's or its sublists' own.
+        if (old.listDepth > _holdDepth) return -1;
+        _holdDepth = -1;
+      }
+      final broken = _brokenDepth(
+        old,
+        index + (starts ? 0 : 1),
+        builder,
+        headEnd,
+        edit,
+        item: starts && old.kind == BlockKind.listItem,
+      );
+      if (broken >= 0) {
+        _holdDepth = broken;
+        return -1;
+      }
     }
     final open = builder.open;
     final goesOn = open != null && _blockRules.mergesInto(open, line);
@@ -807,6 +823,87 @@ final class BlockScanner {
     return _rules.lineText(line - 1).trim().isEmpty &&
         text.trim().isNotEmpty &&
         LineSyntax.listMarker(text) == null;
+  }
+
+  /// The depth of the innermost list around the old block [old] whose next
+  /// item would count from another item than it did — the last item at that
+  /// depth in the rebuilt part is not the one it replaces, or is numbered or
+  /// delimited otherwise — or -1 when none: the items after [upTo] keep the
+  /// numbers they have.
+  ///
+  /// Only the blocks that were read again are looked through, the old ones
+  /// they replace and the new ones: what is before them is the same on both
+  /// sides, so a walk that runs out of them on both says nothing changed, and
+  /// the common edit — a line of text, in an ordered list or in a bullet one —
+  /// costs a block or two whatever the size of the list it is in. An [item]
+  /// that starts the old tail answers for its own depth with its number.
+  int _brokenDepth(
+    Block old,
+    int upTo,
+    BlockBuilder builder,
+    int headEnd,
+    SourceEdit edit, {
+    required bool item,
+  }) {
+    Iterable<Block> replaced() sync* {
+      for (var at = upTo - 1; at >= headEnd; at--) {
+        yield _at(at);
+      }
+    }
+
+    var broken = -1;
+    final top = item ? old.listDepth - 1 : old.listDepth;
+    for (var depth = 0; depth <= top; depth++) {
+      final fresh = BlockRules.siblingWalk(
+        builder.rebuilt,
+        depth,
+        old.quoteDepth,
+        old.footnote,
+        limit: _probeBlocks,
+      );
+      final was = BlockRules.siblingWalk(
+        replaced(),
+        depth,
+        old.quoteDepth,
+        old.footnote,
+        limit: _probeBlocks,
+      );
+      if (fresh.tooLong ||
+          was.tooLong ||
+          (fresh.ended != was.ended) ||
+          (fresh.ended && !_sameChain(was.sibling, fresh.sibling, edit))) {
+        broken = depth;
+      }
+    }
+    return broken;
+  }
+
+  /// How many blocks of what a rescan rebuilt [_brokenDepth] looks through
+  /// before it gives up and says the numbers may be wrong.
+  static const int _probeBlocks = 64;
+
+  /// The depth below which a rescan refuses to stop, until its next block at
+  /// that depth or above, or -1.
+  int _holdDepth = -1;
+
+  /// Whether the items after [fresh] count as they did after [was] (either
+  /// may be null, a list's start): neither is an ordered item, or both are
+  /// with one number and one delimiter.
+  bool _sameChain(Block? was, Block? fresh, SourceEdit edit) {
+    final wasOrdered = was != null && was.listOrdinal > 0;
+    final freshOrdered = fresh != null && fresh.listOrdinal > 0;
+    if (!wasOrdered && !freshOrdered) return true;
+    if (!wasOrdered || !freshOrdered) return false;
+    if (was.listOrdinal != fresh.listOrdinal) return false;
+    // The delimiter the old item had is on a line the edit may have
+    // changed: it is the same when the line is untouched, or the edit is
+    // past its marker.
+    final marker = _blockRules.delimiterOf(fresh);
+    if (marker == null || was.startLine != fresh.startLine) return false;
+    if (was.startLine < edit.firstLine) return true;
+    return was.startLine == edit.firstLine &&
+        edit.start >= 0 &&
+        edit.start >= buffer.offsetOfLine(fresh.startLine) + marker.markerEnd;
   }
 
   /// The blocks before index [end], nearest first: what an item looks back

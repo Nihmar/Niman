@@ -274,24 +274,64 @@ final class BlockRules {
       yield* behind;
     }
 
-    for (final block in blocks()) {
+    return siblingWalk(blocks(), listDepth, quoteDepth, footnote).sibling;
+  }
+
+  /// [siblingBefore]'s walk over [blocks], nearest first, and how it ended:
+  /// at the item before ([SiblingWalk.sibling]), at the list's start
+  /// (`ended` with no sibling), or with the blocks given ([SiblingWalk.ended]
+  /// false) — as far as [limit] blocks, past which it says
+  /// [SiblingWalk.tooLong].
+  ///
+  /// What a rescan asks of the blocks it rebuilt and of the ones they
+  /// replace, to see whether the items after them still count from the same
+  /// item.
+  static SiblingWalk siblingWalk(
+    Iterable<Block> blocks,
+    int listDepth,
+    int quoteDepth,
+    int footnote, {
+    int limit = 1 << 30,
+  }) {
+    var read = 0;
+    for (final block in blocks) {
+      if (++read > limit) return const SiblingWalk(tooLong: true);
       if (block.kind == BlockKind.blank &&
           block.footnote != Block.opensFootnote) {
         continue;
       }
-      if ((block.footnote == 0) != (footnote == 0)) return null;
-      if (block.footnote == Block.opensFootnote) return null;
+      if ((block.footnote == 0) != (footnote == 0)) {
+        return const SiblingWalk(ended: true);
+      }
+      if (block.footnote == Block.opensFootnote) {
+        return const SiblingWalk(ended: true);
+      }
       // A shallower block is the item the list is in, or no list at all.
-      if (block.listDepth < listDepth) return null;
+      if (block.listDepth < listDepth) {
+        return const SiblingWalk(ended: true);
+      }
       // Outside the quote the list is in, it is another list; a quote of its
       // own in the item is content of the item before.
-      if (block.quoteDepth < quoteDepth) return null;
+      if (block.quoteDepth < quoteDepth) {
+        return const SiblingWalk(ended: true);
+      }
       if (block.quoteDepth > quoteDepth) continue;
       if (block.listDepth == listDepth && block.kind == BlockKind.listItem) {
-        return block;
+        return SiblingWalk(sibling: block, ended: true);
       }
     }
-    return null;
+    return const SiblingWalk();
+  }
+
+  /// The delimiter the ordered item [block] is written with (`.` or `)`), and
+  /// where its marker ends on its line, or null for a line that has none.
+  ({String delimiter, int markerEnd})? delimiterOf(Block block) {
+    final text = _itemText(block.startLine, block.footnote);
+    final delimiter = LineSyntax.writtenDelimiter(text);
+    final marker = LineSyntax.listMarker(text);
+    if (delimiter == null || marker == null) return null;
+    final shift = _lines.lineText(block.startLine).length - text.length;
+    return (delimiter: delimiter, markerEnd: shift + marker.$1 + marker.$2);
   }
 
   /// Line [line], an item's, from its marker: an item on a footnote
@@ -312,4 +352,22 @@ final class BlockRules {
     final rest = text.substring(fence.indent + fence.length).trim();
     return rest.isEmpty ? null : rest.split(RegExp(r'\s+')).first;
   }
+}
+
+/// How a walk back through blocks for the item before an item ended
+/// ([BlockRules.siblingWalk]).
+final class SiblingWalk {
+  /// A walk that found [sibling], or [ended] without one, or read as many
+  /// blocks as it was allowed ([tooLong]).
+  const new({this.sibling, this.ended = false, this.tooLong = false});
+
+  /// The item before, or null.
+  final Block? sibling;
+
+  /// Whether the walk came to an answer: the item, or the list's start. False
+  /// when it ran out of the blocks it was given.
+  final bool ended;
+
+  /// Whether it gave up at its limit.
+  final bool tooLong;
 }

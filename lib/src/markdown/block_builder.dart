@@ -43,6 +43,16 @@ final class BlockBuilder {
   /// back through for the item before it in its list, past its content.
   final Iterable<Block> _earlier;
 
+  /// The blocks this builder has made, the open one too, nearest first: the
+  /// part of the note that was read again.
+  Iterable<Block> get rebuilt sync* {
+    final open = _open;
+    if (open != null) yield open;
+    for (var at = _blocks.length - 1; at >= 0; at--) {
+      yield _blocks[at];
+    }
+  }
+
   /// The blocks before the next line, nearest first, the last non-blank one
   /// ([previous]) among them.
   Iterable<Block> get behind sync* {
