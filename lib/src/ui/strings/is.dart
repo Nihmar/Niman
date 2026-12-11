@@ -681,6 +681,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Loka núverandi minnispunkti';
   @override
+  String get shortcutReopenTab => 'Opna lokaðan flipa aftur';
+  @override
   String get shortcutNextTab => 'Næsti opni minnispunktur';
   @override
   String get shortcutPreviousTab => 'Fyrri opni minnispunktur';
@@ -1904,6 +1906,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get copyPathAction => 'Afrita slóð';
   @override
+  String get copyAsWikilinkAction => 'Afrita sem wikilink';
+  @override
   String get sidePanelTooltip => 'Sýna eða fela hliðarspjaldið';
   @override
   String get historyAllVersions => 'Allar útgáfur';
@@ -2250,6 +2254,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get exportFolderTitle => 'Flytja möppu út…';
   @override
+  String get exportSelectionName => 'Val';
+  @override
   String get exportLibraryTitle => 'Flytja safnið út…';
   @override
   String get exportNoteTitle => 'Flytja minnisblað út…';
@@ -2523,6 +2529,10 @@ final class IcelandicStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Korpan er tóm';
+  @override
+  String get trashFilterHint => 'Sía eftir nafni';
+  @override
+  String get trashNoMatches => 'Engar niðurstöður';
   @override
   String get trashEmptyAction => 'Hæla korpu';
   @override
@@ -4962,6 +4972,24 @@ final class IcelandicStrings extends Strings {
   String get kanbanEmptyColumn => 'Engin spjöld í þessum dálki';
   @override
   String get kanbanEditCard => 'Breyta spjaldi';
+  @override
+  String get kanbanSetLimit => 'Setja kortamörk…';
+  @override
+  String get kanbanClearLimit => 'Fjarlægja mörkin';
+  @override
+  String get kanbanLimitHint => 'Hámarksfjöldi korta í dálkinum';
+  @override
+  String get kanbanCollapseColumn => 'Fella dálk saman';
+  @override
+  String get kanbanExpandColumn => 'Opna dálk';
+  @override
+  String get kanbanUnsorted => 'Án dálks';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Bættu lista columns: við frontmatter til að ákveða dálka töflunnar.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Engin minnismiði er enn með merkið #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Opna $path';
   @override

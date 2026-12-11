@@ -683,6 +683,8 @@ final class BasqueStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Itxi uneko oharra';
   @override
+  String get shortcutReopenTab => 'Berrireki itxitako fitxa';
+  @override
   String get shortcutNextTab => 'Hurrengo ohar irekia';
   @override
   String get shortcutPreviousTab => 'Aurreko ohar irekia';
@@ -1916,6 +1918,8 @@ final class BasqueStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiatu bidea';
   @override
+  String get copyAsWikilinkAction => 'Kopiatu wiki-esteka gisa';
+  @override
   String get sidePanelTooltip => 'Erakutsi edo ezkutatu alboko panela';
   @override
   String get historyAllVersions => 'Bertsio guztiak';
@@ -2267,6 +2271,8 @@ final class BasqueStrings extends Strings {
   @override
   String get exportFolderTitle => 'Esportatu karpeta…';
   @override
+  String get exportSelectionName => 'Hautapena';
+  @override
   String get exportLibraryTitle => 'Esportatu liburutegia…';
   @override
   String get exportNoteTitle => 'Esportatu oharra…';
@@ -2541,6 +2547,10 @@ final class BasqueStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Zakarrontzia hutsik dago';
+  @override
+  String get trashFilterHint => 'Iragazi izenez';
+  @override
+  String get trashNoMatches => 'Ez dago emaitzarik';
   @override
   String get trashEmptyAction => 'Hustu zakarrontzia';
   @override
@@ -5022,6 +5032,24 @@ final class BasqueStrings extends Strings {
   String get kanbanEmptyColumn => 'Zutabe honetan ez dago txartelik';
   @override
   String get kanbanEditCard => 'Editatu txartela';
+  @override
+  String get kanbanSetLimit => 'Ezarri txartel-muga…';
+  @override
+  String get kanbanClearLimit => 'Kendu muga';
+  @override
+  String get kanbanLimitHint => 'Txartel kopuru handiena zutabean';
+  @override
+  String get kanbanCollapseColumn => 'Tolestu zutabea';
+  @override
+  String get kanbanExpandColumn => 'Zabaldu zutabea';
+  @override
+  String get kanbanUnsorted => 'Zutaberik gabe';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Gehitu columns: zerrenda frontmatterrean, oholaren zutabeak zehazteko.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Ez dago oraindik #$tag etiketa duen oharrik';
   @override
   String taskLinkOpenTooltip(String path) => 'Ireki $path';
   @override

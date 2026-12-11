@@ -682,6 +682,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Lukk det gjeldende notatet';
   @override
+  String get shortcutReopenTab => 'Åpne lukket fane på nytt';
+  @override
   String get shortcutNextTab => 'Neste åpne notat';
   @override
   String get shortcutPreviousTab => 'Forrige åpne notat';
@@ -1895,6 +1897,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopier sti';
   @override
+  String get copyAsWikilinkAction => 'Kopier som wikilenke';
+  @override
   String get sidePanelTooltip => 'Vis eller skjul sidepanelet';
   @override
   String get historyAllVersions => 'Alle versjoner';
@@ -2239,6 +2243,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksporter mappe…';
   @override
+  String get exportSelectionName => 'Utvalg';
+  @override
   String get exportLibraryTitle => 'Eksporter bibliotek…';
   @override
   String get exportNoteTitle => 'Eksporter notat…';
@@ -2511,6 +2517,10 @@ final class NorwegianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Papirkorgen er tom';
+  @override
+  String get trashFilterHint => 'Filtrer etter navn';
+  @override
+  String get trashNoMatches => 'Ingen treff';
   @override
   String get trashEmptyAction => 'Tøm papirkorgen';
   @override
@@ -4946,6 +4956,23 @@ final class NorwegianStrings extends Strings {
   String get kanbanEmptyColumn => 'Ingen kort i denne kolonnen';
   @override
   String get kanbanEditCard => 'Rediger kort';
+  @override
+  String get kanbanSetLimit => 'Angi kortgrense…';
+  @override
+  String get kanbanClearLimit => 'Fjern grensen';
+  @override
+  String get kanbanLimitHint => 'Høyeste antall kort i kolonnen';
+  @override
+  String get kanbanCollapseColumn => 'Skjul kolonne';
+  @override
+  String get kanbanExpandColumn => 'Vis kolonne';
+  @override
+  String get kanbanUnsorted => 'Uten kolonne';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Legg til en liste columns: i frontmatter for å angi tavlens kolonner.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Ingen notater har ennå merket #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Åpne $path';
   @override

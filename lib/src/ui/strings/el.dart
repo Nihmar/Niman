@@ -701,6 +701,8 @@ final class GreekStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Κλείσιμο της τρέχουσας σημείωσης';
   @override
+  String get shortcutReopenTab => 'Επαναφορά κλειστής καρτέλας';
+  @override
   String get shortcutNextTab => 'Επόμενη ανοιχτή σημείωση';
   @override
   String get shortcutPreviousTab => 'Προηγούμενη ανοιχτή σημείωση';
@@ -1964,6 +1966,8 @@ final class GreekStrings extends Strings {
   @override
   String get copyPathAction => 'Αντιγραφή διαδρομής';
   @override
+  String get copyAsWikilinkAction => 'Αντιγραφή ως wikilink';
+  @override
   String get sidePanelTooltip => 'Εμφάνιση ή απόκρυψη του πλαϊνού πίνακα';
   @override
   String get historyAllVersions => 'Όλες οι εκδόσεις';
@@ -2326,6 +2330,8 @@ final class GreekStrings extends Strings {
   @override
   String get exportFolderTitle => 'Εξαγωγή φακέλου…';
   @override
+  String get exportSelectionName => 'Επιλογή';
+  @override
   String get exportLibraryTitle => 'Εξαγωγή βιβλιοθήκης…';
   @override
   String get exportNoteTitle => 'Εξαγωγή σημείωσης…';
@@ -2608,6 +2614,10 @@ final class GreekStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Η σκουπιδιέρα είναι άδεια';
+  @override
+  String get trashFilterHint => 'Φίλτρο ονόματος';
+  @override
+  String get trashNoMatches => 'Καμία αντιστοιχία';
   @override
   String get trashEmptyAction => 'Εκκένωση σκουπιδιέρας';
   @override
@@ -5114,6 +5124,25 @@ final class GreekStrings extends Strings {
   String get kanbanEmptyColumn => 'Δεν υπάρχουν κάρτες σε αυτή τη στήλη';
   @override
   String get kanbanEditCard => 'Επεξεργασία κάρτας';
+  @override
+  String get kanbanSetLimit => 'Ορισμός ορίου καρτών…';
+  @override
+  String get kanbanClearLimit => 'Αφαίρεση ορίου';
+  @override
+  String get kanbanLimitHint => 'Μέγιστος αριθμός καρτών στη στήλη';
+  @override
+  String get kanbanCollapseColumn => 'Σύμπτυξη στήλης';
+  @override
+  String get kanbanExpandColumn => 'Ανάπτυξη στήλης';
+  @override
+  String get kanbanUnsorted => 'Χωρίς στήλη';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Προσθέστε μια λίστα columns: στο frontmatter για να ορίσετε τις '
+      'στήλες του πίνακα.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Καμία σημείωση δεν έχει ακόμη την ετικέτα #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Άνοιγμα $path';
   @override

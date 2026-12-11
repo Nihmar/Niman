@@ -684,6 +684,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Mbyll shënimin aktual';
   @override
+  String get shortcutReopenTab => 'Rihap skedën e mbyllur';
+  @override
   String get shortcutNextTab => 'Shënimi i hapur pasues';
   @override
   String get shortcutPreviousTab => 'Shënimi i hapur paraardhës';
@@ -1918,6 +1920,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopjo shtegun';
   @override
+  String get copyAsWikilinkAction => 'Kopjo si wikilink';
+  @override
   String get sidePanelTooltip => 'Shfaq ose fshih panelin anësor';
   @override
   String get historyAllVersions => 'Të gjitha versionet';
@@ -2272,6 +2276,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksporto dosjen…';
   @override
+  String get exportSelectionName => 'Përzgjedhja';
+  @override
   String get exportLibraryTitle => 'Eksporto bibliotekën…';
   @override
   String get exportNoteTitle => 'Eksporto shënimin…';
@@ -2545,6 +2551,10 @@ final class AlbanianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Koshi është bosh';
+  @override
+  String get trashFilterHint => 'Filtro sipas emrit';
+  @override
+  String get trashNoMatches => 'Nuk ka përputhje';
   @override
   String get trashEmptyAction => 'Boshatis koshin';
   @override
@@ -4999,6 +5009,25 @@ final class AlbanianStrings extends Strings {
   String get kanbanEmptyColumn => 'Nuk ka karta në këtë kolonë';
   @override
   String get kanbanEditCard => 'Redakto kartën';
+  @override
+  String get kanbanSetLimit => 'Cakto kufirin e kartave…';
+  @override
+  String get kanbanClearLimit => 'Hiq kufirin';
+  @override
+  String get kanbanLimitHint => 'Numri më i lartë i kartave në kolonë';
+  @override
+  String get kanbanCollapseColumn => 'Palos kolonën';
+  @override
+  String get kanbanExpandColumn => 'Zgjero kolonën';
+  @override
+  String get kanbanUnsorted => 'Pa kolonë';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Shtoni një listë columns: te frontmatter për të përcaktuar kolonat e '
+      'tabelës.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Asnjë shënim nuk ka ende etiketën #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Hap $path';
   @override

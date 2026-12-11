@@ -5,7 +5,8 @@
 /// so the same note folder grouping applies everywhere.
 library;
 
-import 'package:drift/drift.dart' show OrderingTerm, Variable;
+import 'package:drift/drift.dart'
+    show BooleanExpressionOperators, OrderingTerm, Variable;
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/tag_counts.dart';
 
@@ -49,8 +50,19 @@ abstract interface class TagSource {
   Future<List<String>> pathsUnderTag(String tag);
 }
 
+/// The notes of a tag with what one frontmatter field holds in each: what a
+/// kanban board over a tag query asks for (#1489).
+abstract interface class TagFieldSource {
+  /// The first [limit] notes carrying [tag] (normalized, no `#`), in path
+  /// order, each with the first value of the frontmatter [field] (any
+  /// case) or null when the note has none; and how many notes carry the tag
+  /// in all, which is more than the list when it was cut.
+  Future<({List<({Note note, String? value})> notes, int total})>
+  notesWithTagField(String tag, String field, {int limit});
+}
+
 /// The tag side of the search data (T-M3-04/T-M3-06).
-final class TagRepo implements TagSource {
+final class TagRepo implements TagSource, TagFieldSource {
   /// Creates the repo over [IndexDatabase].
   new(this._db);
 
@@ -111,5 +123,64 @@ final class TagRepo implements TagSource {
           ..orderBy([(n) => OrderingTerm.asc(n.path)])
           ..limit(limit))
         .get();
+  }
+
+  /// The tag's notes, cut at [limit] *notes* (a list-valued field has several
+  /// rows, which must not eat the limit), then the field's rows of those
+  /// notes alone, by the `(key, value, note_id)` index: the first value (in
+  /// value order) is the one kept. The tag's notes are counted only when the
+  /// list was cut.
+  @override
+  Future<({List<({Note note, String? value})> notes, int total})>
+  notesWithTagField(
+    String tag,
+    String field, {
+    int limit = tagNotesLimit,
+  }) async {
+    final found =
+        await (_db.select(_db.notes)
+              ..where(
+                (n) => n.id.isInQuery(
+                  _db.selectOnly(_db.noteTags)
+                    ..addColumns([_db.noteTags.noteId])
+                    ..where(_db.noteTags.tag.equals(tag)),
+                ),
+              )
+              ..orderBy([(n) => OrderingTerm.asc(n.path)])
+              ..limit(limit + 1))
+            .get();
+    final cut = found.length > limit;
+    final notes = cut ? found.sublist(0, limit) : found;
+    var total = notes.length;
+    if (cut) {
+      final row = await _db
+          .customSelect(
+            'SELECT count(DISTINCT note_id) AS c FROM note_tags WHERE tag = ?',
+            variables: [Variable.withString(tag)],
+            readsFrom: {_db.noteTags},
+          )
+          .getSingle();
+      total = row.read<int>('c');
+    }
+    final values = <int, String>{};
+    if (notes.isNotEmpty) {
+      final fields = _db.frontmatterFields;
+      final rows =
+          await (_db.select(fields)
+                ..where(
+                  (f) =>
+                      f.key.equals(field.trim().toLowerCase()) &
+                      f.noteId.isIn([for (final n in notes) n.id]),
+                )
+                ..orderBy([(f) => OrderingTerm.asc(f.value)]))
+              .get();
+      for (final row in rows) {
+        values.putIfAbsent(row.noteId, () => row.value);
+      }
+    }
+    return (
+      notes: [for (final n in notes) (note: n, value: values[n.id])],
+      total: total,
+    );
   }
 }

@@ -637,6 +637,8 @@ final class ChineseStrings extends Strings {
   @override
   String get shortcutCloseTab => '关闭当前笔记';
   @override
+  String get shortcutReopenTab => '重新打开已关闭的标签页';
+  @override
   String get shortcutNextTab => '下一个打开的笔记';
   @override
   String get shortcutPreviousTab => '上一个打开的笔记';
@@ -1748,6 +1750,8 @@ final class ChineseStrings extends Strings {
   @override
   String get copyPathAction => '复制路径';
   @override
+  String get copyAsWikilinkAction => '复制为维基链接';
+  @override
   String get sidePanelTooltip => '显示或隐藏侧边栏';
   @override
   String get historyAllVersions => '所有版本';
@@ -2061,6 +2065,8 @@ final class ChineseStrings extends Strings {
   @override
   String get exportFolderTitle => '导出文件夹…';
   @override
+  String get exportSelectionName => '所选内容';
+  @override
   String get exportLibraryTitle => '导出库…';
   @override
   String get exportNoteTitle => '导出笔记…';
@@ -2307,6 +2313,10 @@ final class ChineseStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => '回收站是空的';
+  @override
+  String get trashFilterHint => '按名称筛选';
+  @override
+  String get trashNoMatches => '没有匹配项';
   @override
   String get trashEmptyAction => '清空回收站';
   @override
@@ -4475,6 +4485,22 @@ final class ChineseStrings extends Strings {
   String get kanbanEmptyColumn => '此列中没有卡片';
   @override
   String get kanbanEditCard => '编辑卡片';
+  @override
+  String get kanbanSetLimit => '设置卡片上限…';
+  @override
+  String get kanbanClearLimit => '移除上限';
+  @override
+  String get kanbanLimitHint => '列中卡片数量上限';
+  @override
+  String get kanbanCollapseColumn => '折叠列';
+  @override
+  String get kanbanExpandColumn => '展开列';
+  @override
+  String get kanbanUnsorted => '无列';
+  @override
+  String get kanbanQueryNoColumns => '在 frontmatter 中添加 columns: 列表，以设定看板的列。';
+  @override
+  String kanbanQueryEmpty(String tag) => '还没有笔记带有 #$tag 标签';
   @override
   String taskLinkOpenTooltip(String path) => '打开 $path';
   @override

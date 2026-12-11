@@ -685,6 +685,8 @@ final class CroatianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zatvori trenutačnu bilješku';
   @override
+  String get shortcutReopenTab => 'Ponovno otvori zatvorenu karticu';
+  @override
   String get shortcutNextTab => 'Sljedeća otvorena bilješka';
   @override
   String get shortcutPreviousTab => 'Prethodna otvorena bilješka';
@@ -1897,6 +1899,8 @@ final class CroatianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiraj putanju';
   @override
+  String get copyAsWikilinkAction => 'Kopiraj kao wikipovezu';
+  @override
   String get sidePanelTooltip => 'Prikaži ili sakrij bočnu ploču';
   @override
   String get historyAllVersions => 'Sve verzije';
@@ -2245,6 +2249,8 @@ final class CroatianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Izvezi mapu…';
   @override
+  String get exportSelectionName => 'Odabir';
+  @override
   String get exportLibraryTitle => 'Izvezi knjižnicu…';
   @override
   String get exportNoteTitle => 'Izvezi bilješku…';
@@ -2518,6 +2524,10 @@ final class CroatianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Korpa je prazna';
+  @override
+  String get trashFilterHint => 'Filtriraj po imenu';
+  @override
+  String get trashNoMatches => 'Nema podudaranja';
   @override
   String get trashEmptyAction => 'Isprazni korpu';
   @override
@@ -4983,6 +4993,24 @@ final class CroatianStrings extends Strings {
   String get kanbanEmptyColumn => 'Nema kartica u ovom stupcu';
   @override
   String get kanbanEditCard => 'Uredi karticu';
+  @override
+  String get kanbanSetLimit => 'Postavi ograničenje kartica…';
+  @override
+  String get kanbanClearLimit => 'Ukloni ograničenje';
+  @override
+  String get kanbanLimitHint => 'Najviše kartica u stupcu';
+  @override
+  String get kanbanCollapseColumn => 'Sažmi stupac';
+  @override
+  String get kanbanExpandColumn => 'Proširi stupac';
+  @override
+  String get kanbanUnsorted => 'Bez stupca';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Dodajte popis columns: u frontmatter kako biste odredili stupce ploče.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Nijedna bilješka još nema oznaku #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Otvori $path';
   @override

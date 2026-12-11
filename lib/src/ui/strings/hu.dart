@@ -686,6 +686,8 @@ final class HungarianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Az aktuális jegyzet bezárása';
   @override
+  String get shortcutReopenTab => 'Bezárt lap újranyitása';
+  @override
   String get shortcutNextTab => 'Következő megnyitott jegyzet';
   @override
   String get shortcutPreviousTab => 'Előző megnyitott jegyzet';
@@ -1919,6 +1921,8 @@ final class HungarianStrings extends Strings {
   @override
   String get copyPathAction => 'Útvonal másolása';
   @override
+  String get copyAsWikilinkAction => 'Másolás wikihivatkozásként';
+  @override
   String get sidePanelTooltip => 'Oldalsó panel megjelenítése vagy elrejtése';
   @override
   String get historyAllVersions => 'Összes verzió';
@@ -2268,6 +2272,8 @@ final class HungarianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Mappa exportálása…';
   @override
+  String get exportSelectionName => 'Kijelölés';
+  @override
   String get exportLibraryTitle => 'Könyvtár exportálása…';
   @override
   String get exportNoteTitle => 'Jegyzet exportálása…';
@@ -2544,6 +2550,10 @@ final class HungarianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'A kuka üres';
+  @override
+  String get trashFilterHint => 'Szűrés név szerint';
+  @override
+  String get trashNoMatches => 'Nincs találat';
   @override
   String get trashEmptyAction => 'Kuka kiürítése';
   @override
@@ -4991,6 +5001,25 @@ final class HungarianStrings extends Strings {
   String get kanbanEmptyColumn => 'Nincs kártya ebben az oszlopban';
   @override
   String get kanbanEditCard => 'Kártya szerkesztése';
+  @override
+  String get kanbanSetLimit => 'Kártyakorlát beállítása…';
+  @override
+  String get kanbanClearLimit => 'Korlát eltávolítása';
+  @override
+  String get kanbanLimitHint => 'Legfeljebb ennyi kártya az oszlopban';
+  @override
+  String get kanbanCollapseColumn => 'Oszlop összecsukása';
+  @override
+  String get kanbanExpandColumn => 'Oszlop kibontása';
+  @override
+  String get kanbanUnsorted => 'Oszlop nélkül';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Adj hozzá egy columns: listát a frontmatterhez a tábla oszlopainak '
+      'megadásához.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Egyik jegyzetnek sincs még #$tag címkéje';
   @override
   String taskLinkOpenTooltip(String path) => '$path megnyitása';
   @override

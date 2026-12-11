@@ -694,6 +694,8 @@ final class RomanianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Închide nota curentă';
   @override
+  String get shortcutReopenTab => 'Redeschide fila închisă';
+  @override
   String get shortcutNextTab => 'Nota deschisă următoare';
   @override
   String get shortcutPreviousTab => 'Nota deschisă anterioară';
@@ -1923,6 +1925,8 @@ final class RomanianStrings extends Strings {
   @override
   String get copyPathAction => 'Copiază calea';
   @override
+  String get copyAsWikilinkAction => 'Copiază ca link wiki';
+  @override
   String get sidePanelTooltip => 'Afișează sau ascunde panoul lateral';
   @override
   String get historyAllVersions => 'Toate versiunile';
@@ -2276,6 +2280,8 @@ final class RomanianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportă folderul…';
   @override
+  String get exportSelectionName => 'Selecție';
+  @override
   String get exportLibraryTitle => 'Exportă biblioteca…';
   @override
   String get exportNoteTitle => 'Exportă nota…';
@@ -2551,6 +2557,10 @@ final class RomanianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Coșul este gol';
+  @override
+  String get trashFilterHint => 'Filtrează după nume';
+  @override
+  String get trashNoMatches => 'Niciun rezultat';
   @override
   String get trashEmptyAction => 'Golește coșul';
   @override
@@ -5040,6 +5050,25 @@ final class RomanianStrings extends Strings {
   String get kanbanEmptyColumn => 'Niciun card în această coloană';
   @override
   String get kanbanEditCard => 'Editează cardul';
+  @override
+  String get kanbanSetLimit => 'Setează limita de carduri…';
+  @override
+  String get kanbanClearLimit => 'Elimină limita';
+  @override
+  String get kanbanLimitHint => 'Numărul maxim de carduri din coloană';
+  @override
+  String get kanbanCollapseColumn => 'Restrânge coloana';
+  @override
+  String get kanbanExpandColumn => 'Extinde coloana';
+  @override
+  String get kanbanUnsorted => 'Fără coloană';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Adaugă o listă columns: în frontmatter pentru a stabili coloanele '
+      'tablei.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Nicio notă nu are încă eticheta #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Deschide $path';
   @override

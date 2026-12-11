@@ -395,15 +395,25 @@ scheduled — every occurrence of each event in those fourteen days — and work
 that window out again whenever the app runs: at start, on every return to it, when
 a file changes and, on a desktop, each time a reminder is shown. Skipping an
 occurrence cancels its alarm alone, and an event with an `until:` stops
-reminding after it. **Open Niman at least once every two weeks** for a
-repeating event's reminders to go on: on Android and Apple the alarms already
-scheduled still fire with the app closed, but the ones after the window are
-only scheduled when it next runs. The limit is one for all your reminders together (Android 400, iOS 64): when
+reminding after it.
+
+**With the app closed**, a phone tops the window up by itself, twice a day:
+**Android** runs a periodic WorkManager job, and **iOS** asks the system for a
+background app refresh. Each run reads the library's `todo.txt` and
+`calendar.txt` and schedules the days that came into the window, the same way
+the app does when it starts. Both are the system's to run when it sees fit —
+Doze, a battery saver, Low Power Mode or a force-quit app (on iOS) hold them
+back — so for a repeating event's reminders to go on the sure way is still to
+open Niman now and then; an iPhone or iPad especially, where the system grants
+a refresh by how often the app is used, and where this has not been tried on a
+device yet. A desktop needs none of this: its reminders are timers of the
+running app, and open Niman at least once every two weeks.
+
+The limit is one for all your reminders together (Android 400, iOS 64): when
 it is reached — a library with a great many repeating events — Niman schedules
-the soonest alarms of all of them and leaves the later days out. On Android
-and Apple the days left out are only scheduled the next time Niman runs, so
-with that many repeating events the alarms can run out before two weeks are
-over: open Niman more often. On a desktop there is no limit.
+the soonest alarms of all of them and leaves the later days out, and the
+top-up above is what schedules them as the soonest ones fire. On a desktop
+there is no limit.
 
 ## Recurring tasks
 

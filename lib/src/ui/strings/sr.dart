@@ -686,6 +686,8 @@ final class SerbianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Затвори тренутну белешку';
   @override
+  String get shortcutReopenTab => 'Поново отвори затворену картицу';
+  @override
   String get shortcutNextTab => 'Следећа отворена белешка';
   @override
   String get shortcutPreviousTab => 'Претходна отворена белешка';
@@ -1902,6 +1904,8 @@ final class SerbianStrings extends Strings {
   @override
   String get copyPathAction => 'Копирај путању';
   @override
+  String get copyAsWikilinkAction => 'Копирај као wikilink';
+  @override
   String get sidePanelTooltip => 'Прикажи или сакриј бочну таблу';
   @override
   String get historyAllVersions => 'Све верзије';
@@ -2249,6 +2253,8 @@ final class SerbianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Извези фасциклу…';
   @override
+  String get exportSelectionName => 'Избор';
+  @override
   String get exportLibraryTitle => 'Извези библиотеку…';
   @override
   String get exportNoteTitle => 'Извези белешку…';
@@ -2519,6 +2525,10 @@ final class SerbianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Кош је празан';
+  @override
+  String get trashFilterHint => 'Филтрирај по имену';
+  @override
+  String get trashNoMatches => 'Нема подударања';
   @override
   String get trashEmptyAction => 'Очисти кош';
   @override
@@ -4974,6 +4984,24 @@ final class SerbianStrings extends Strings {
   String get kanbanEmptyColumn => 'Нема картица у овој колони';
   @override
   String get kanbanEditCard => 'Уреди картицу';
+  @override
+  String get kanbanSetLimit => 'Постави ограничење картица…';
+  @override
+  String get kanbanClearLimit => 'Уклони ограничење';
+  @override
+  String get kanbanLimitHint => 'Највише картица у колони';
+  @override
+  String get kanbanCollapseColumn => 'Скупи колону';
+  @override
+  String get kanbanExpandColumn => 'Прошири колону';
+  @override
+  String get kanbanUnsorted => 'Без колоне';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Додајте списак columns: у frontmatter да одредите колоне табле.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Ниједна белешка још нема ознаку #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Отвори $path';
   @override

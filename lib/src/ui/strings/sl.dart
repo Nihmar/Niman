@@ -688,6 +688,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zapri trenutni zapisek';
   @override
+  String get shortcutReopenTab => 'Znova odpri zaprt zavihek';
+  @override
   String get shortcutNextTab => 'Naslednji odprti zapisek';
   @override
   String get shortcutPreviousTab => 'Prejšnji odprti zapisek';
@@ -1902,6 +1904,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiraj pot';
   @override
+  String get copyAsWikilinkAction => 'Kopiraj kot wiki povezavo';
+  @override
   String get sidePanelTooltip => 'Pokaži ali skrij stransko ploščo';
   @override
   String get historyAllVersions => 'Vse različice';
@@ -2247,6 +2251,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Izvozi mapo…';
   @override
+  String get exportSelectionName => 'Izbor';
+  @override
   String get exportLibraryTitle => 'Izvozi knjižnico…';
   @override
   String get exportNoteTitle => 'Izvozi opombo…';
@@ -2519,6 +2525,10 @@ final class SlovenianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Koš je prazen';
+  @override
+  String get trashFilterHint => 'Filtriraj po imenu';
+  @override
+  String get trashNoMatches => 'Ni zadetkov';
   @override
   String get trashEmptyAction => 'Prazni koš';
   @override
@@ -4982,6 +4992,23 @@ final class SlovenianStrings extends Strings {
   String get kanbanEmptyColumn => 'V tem stolpcu ni kartic';
   @override
   String get kanbanEditCard => 'Uredi kartico';
+  @override
+  String get kanbanSetLimit => 'Nastavi omejitev kartic…';
+  @override
+  String get kanbanClearLimit => 'Odstrani omejitev';
+  @override
+  String get kanbanLimitHint => 'Največ kartic v stolpcu';
+  @override
+  String get kanbanCollapseColumn => 'Strni stolpec';
+  @override
+  String get kanbanExpandColumn => 'Razširi stolpec';
+  @override
+  String get kanbanUnsorted => 'Brez stolpca';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Dodajte seznam columns: v frontmatter, da določite stolpce table.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Nobena beležka še nima oznake #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Odpri $path';
   @override

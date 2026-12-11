@@ -371,6 +371,7 @@ abstract base class Strings {
   String get shortcutNewAudio;
   String get shortcutToggleSidebar;
   String get shortcutCloseTab;
+  String get shortcutReopenTab;
   String get shortcutNextTab;
   String get shortcutPreviousTab;
   String get shortcutNoteBack;
@@ -1160,6 +1161,7 @@ abstract base class Strings {
   String get tabCloseOthers;
   String get tabCloseToRight;
   String get copyPathAction;
+  String get copyAsWikilinkAction;
   String get sidePanelTooltip;
   String get historyAllVersions;
   String get commandPaletteTitle;
@@ -1323,6 +1325,7 @@ abstract base class Strings {
   String get exportFormatMarkdown;
   String get exportFormatHtml;
   String get exportFolderTitle;
+  String get exportSelectionName;
   String get exportLibraryTitle;
   String get exportNoteTitle;
   String get exportNoteOpenOne;
@@ -1483,6 +1486,8 @@ abstract base class Strings {
 
   // Trash (M1).
   String get trashEmpty;
+  String get trashFilterHint;
+  String get trashNoMatches;
   String get trashEmptyAction;
   String get trashEmptyConfirm;
   String trashDeleteConfirm(String name);
@@ -2673,6 +2678,15 @@ abstract base class Strings {
   String get kanbanLongPressHint;
   String get kanbanEmptyColumn;
   String get kanbanEditCard;
+  // Limits, collapsed columns and a board over a tag query (#1489).
+  String get kanbanSetLimit;
+  String get kanbanClearLimit;
+  String get kanbanLimitHint;
+  String get kanbanCollapseColumn;
+  String get kanbanExpandColumn;
+  String get kanbanUnsorted;
+  String get kanbanQueryNoColumns;
+  String kanbanQueryEmpty(String tag);
 
   String taskLinkOpenTooltip(String path);
   String get tasksForNoteTitle;

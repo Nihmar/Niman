@@ -14,6 +14,7 @@ import 'package:niman/src/ui/search_screen.dart';
 import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_library_session.dart';
+import '../fakes/fake_note_menu.dart';
 import '../fakes/fake_replace_source.dart';
 import '../fakes/fake_search_source.dart';
 import '../fakes/shell_harness.dart';
@@ -109,6 +110,68 @@ void main() {
     );
     await tester.pump();
     expect(asked.last, 'tab a.md');
+  });
+
+  testWidgets('a hit’s menu has the note actions of the tree row’s too '
+      '(#1454)', (tester) async {
+    source.hits = [_hit('Docs/b.md'), _hit('Docs/scan.pdf')];
+    final noteMenu = FakeNoteMenu();
+    tester.view.physicalSize = const Size(900, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SearchScreen(
+            controller: session,
+            onOpenNote: opened.add,
+            source: source,
+            noteMenu: noteMenu,
+          ),
+        ),
+      ),
+    );
+    await tester.enterText(find.byKey(const Key('search-query')), 'note');
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump();
+
+    Future<void> pick(String hit, String action) async {
+      await tester.longPress(find.byKey(Key('search-hit-$hit')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(Key('search-hit-action-$action')));
+      await tester.pumpAndSettle();
+    }
+
+    await pick('Docs/b.md', 'copypath');
+    await pick('Docs/b.md', 'copywikilink');
+    await pick('Docs/b.md', 'history');
+    await pick('Docs/b.md', 'rename');
+    await pick('Docs/b.md', 'export');
+    await pick('Docs/b.md', 'delete');
+    expect(noteMenu.ran, [
+      for (final value in [
+        'copypath',
+        'copywikilink',
+        'history',
+        'rename',
+        'export',
+        'delete',
+      ])
+        ('Docs/b.md', value),
+    ]);
+
+    // A PDF has a path to copy, and no wikilink: it is not a note.
+    await tester.longPress(find.byKey(const Key('search-hit-Docs/scan.pdf')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('search-hit-action-copypath')), findsOne);
+    expect(
+      find.byKey(const Key('search-hit-action-copywikilink')),
+      findsNothing,
+    );
+    // The search's own entry stays with them.
+    expect(find.byKey(const Key('replace-note-action')), findsOne);
+    // And nothing that makes a note beside the hit.
+    expect(find.byKey(const Key('search-hit-action-note')), findsNothing);
   });
 
   testWidgets('the arrows in the field mark a hit, Enter opens it (#712)', (

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- A widget extension is always sandboxed; the App Group is the one place
+	     it reads what the app wrote (docs/records/apple-platforms.md). -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>$(APP_GROUP_IDENTIFIER)</string>
+	</array>
+	<!-- A build signed ad hoc, with no Apple Developer account, has no
+	     provisioning profile naming the group, and a sandboxed process does
+	     not reach a `group.` container without one. The app also writes the
+	     widgets' files here, in the real home, and the extension reads them
+	     (the direct download is not for the Mac App Store, which refuses a
+	     temporary exception). -->
+	<key>com.apple.security.temporary-exception.files.home-relative-path.read-only</key>
+	<array>
+		<string>/Library/Application Support/$(APP_GROUP_IDENTIFIER)/</string>
+	</array>
+</dict>
+</plist>

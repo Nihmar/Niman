@@ -694,6 +694,8 @@ final class ItalianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Chiudi la nota corrente';
   @override
+  String get shortcutReopenTab => 'Riapri la scheda chiusa';
+  @override
   String get shortcutNextTab => 'Nota aperta successiva';
   @override
   String get shortcutPreviousTab => 'Nota aperta precedente';
@@ -1924,6 +1926,8 @@ final class ItalianStrings extends Strings {
   @override
   String get copyPathAction => 'Copia percorso';
   @override
+  String get copyAsWikilinkAction => 'Copia come wikilink';
+  @override
   String get sidePanelTooltip => 'Mostra o nascondi il pannello laterale';
   @override
   String get historyAllVersions => 'Tutte le versioni';
@@ -2279,6 +2283,8 @@ final class ItalianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Esporta cartella…';
   @override
+  String get exportSelectionName => 'Selezione';
+  @override
   String get exportLibraryTitle => 'Esporta libreria…';
   @override
   String get exportNoteTitle => 'Esporta nota…';
@@ -2555,6 +2561,10 @@ final class ItalianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Il cestino è vuoto';
+  @override
+  String get trashFilterHint => 'Filtra per nome';
+  @override
+  String get trashNoMatches => 'Nessuna corrispondenza';
   @override
   String get trashEmptyAction => 'Svuota il cestino';
   @override
@@ -5003,6 +5013,24 @@ final class ItalianStrings extends Strings {
   String get kanbanEmptyColumn => 'Nessuna scheda in questa colonna';
   @override
   String get kanbanEditCard => 'Modifica scheda';
+  @override
+  String get kanbanSetLimit => 'Imposta limite di schede…';
+  @override
+  String get kanbanClearLimit => 'Rimuovi il limite';
+  @override
+  String get kanbanLimitHint => 'Massimo di schede nella colonna';
+  @override
+  String get kanbanCollapseColumn => 'Comprimi colonna';
+  @override
+  String get kanbanExpandColumn => 'Espandi colonna';
+  @override
+  String get kanbanUnsorted => 'Senza colonna';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Aggiungi un elenco columns: al frontmatter per dare le colonne alla '
+      'bacheca.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Nessuna nota ha ancora il tag #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Apri $path';
   @override

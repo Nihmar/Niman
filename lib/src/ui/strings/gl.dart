@@ -687,6 +687,8 @@ final class GalicianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Pechar a nota actual';
   @override
+  String get shortcutReopenTab => 'Reabrir a lapela pechada';
+  @override
   String get shortcutNextTab => 'Seguinte nota aberta';
   @override
   String get shortcutPreviousTab => 'Nota aberta anterior';
@@ -1916,6 +1918,8 @@ final class GalicianStrings extends Strings {
   @override
   String get copyPathAction => 'Copiar ruta';
   @override
+  String get copyAsWikilinkAction => 'Copiar como enlace wiki';
+  @override
   String get sidePanelTooltip => 'Amosar ou agochar o panel lateral';
   @override
   String get historyAllVersions => 'Todas as versións';
@@ -2270,6 +2274,8 @@ final class GalicianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportar o cartafol…';
   @override
+  String get exportSelectionName => 'Selección';
+  @override
   String get exportLibraryTitle => 'Exportar a biblioteca…';
   @override
   String get exportNoteTitle => 'Exportar a nota…';
@@ -2543,6 +2549,10 @@ final class GalicianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'O paperilleiro está baleiro';
+  @override
+  String get trashFilterHint => 'Filtrar por nome';
+  @override
+  String get trashNoMatches => 'Sen coincidencias';
   @override
   String get trashEmptyAction => 'Baleirar o paperilleiro';
   @override
@@ -5001,6 +5011,25 @@ final class GalicianStrings extends Strings {
   String get kanbanEmptyColumn => 'Non hai tarxetas nesta columna';
   @override
   String get kanbanEditCard => 'Editar a tarxeta';
+  @override
+  String get kanbanSetLimit => 'Definir límite de tarxetas…';
+  @override
+  String get kanbanClearLimit => 'Quitar o límite';
+  @override
+  String get kanbanLimitHint => 'Máximo de tarxetas na columna';
+  @override
+  String get kanbanCollapseColumn => 'Contraer a columna';
+  @override
+  String get kanbanExpandColumn => 'Expandir a columna';
+  @override
+  String get kanbanUnsorted => 'Sen columna';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Engade unha lista columns: ao frontmatter para definir as columnas do '
+      'taboleiro.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Ningunha nota ten aínda a etiqueta #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Abrir $path';
   @override

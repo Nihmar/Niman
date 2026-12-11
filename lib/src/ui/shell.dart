@@ -50,7 +50,6 @@ import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
 import 'package:niman/src/ui/link_update_dialog.dart';
 import 'package:niman/src/ui/mac_menu_bar.dart';
-import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/outside_files.dart';
 import 'package:niman/src/ui/pinned_tab_chip.dart';
@@ -72,12 +71,14 @@ import 'package:niman/src/ui/shell_journal_ui.dart';
 import 'package:niman/src/ui/shell_layout.dart';
 import 'package:niman/src/ui/shell_lifecycle.dart';
 import 'package:niman/src/ui/shell_marked_actions.dart';
+import 'package:niman/src/ui/shell_marked_batch.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/shell_navigation_state.dart';
 import 'package:niman/src/ui/shell_note_actions.dart';
 import 'package:niman/src/ui/shell_note_fade.dart';
 import 'package:niman/src/ui/shell_note_history.dart';
 import 'package:niman/src/ui/shell_note_kind.dart';
+import 'package:niman/src/ui/shell_note_menu.dart';
 import 'package:niman/src/ui/shell_note_panes.dart';
 import 'package:niman/src/ui/shell_ocr.dart';
 import 'package:niman/src/ui/shell_ocr_flow.dart';
@@ -93,6 +94,7 @@ import 'package:niman/src/ui/shell_settings.dart';
 import 'package:niman/src/ui/shell_shown_note.dart';
 import 'package:niman/src/ui/shell_study.dart';
 import 'package:niman/src/ui/shell_sync_actions.dart';
+import 'package:niman/src/ui/shell_tab_actions.dart';
 import 'package:niman/src/ui/shell_tab_bodies.dart';
 import 'package:niman/src/ui/shell_tab_rows.dart';
 import 'package:niman/src/ui/shell_tab_switch.dart';
@@ -636,6 +638,11 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// What several marked tree rows do together (#712).
   late final ShellMarkedActions _markedActions = ShellMarkedActions(
     _rowActions,
+    ShellMarkedBatch(
+      rows: _rowActions,
+      exportSelection: (context, paths, anchor) =>
+          _exportFlow.runSelectionExport(context, paths, anchor: anchor),
+    ),
   );
 
   /// The tree's and the grid's menus: a row's, the empty space's, and the
@@ -962,6 +969,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     showNote: _showNote,
     openTodo: _openTodo,
     revealInTree: _revealInTree,
+    noteMenu: _noteMenu,
     setTreeView: _setTreeView,
     wide: () => _wide,
     context: () => context,
@@ -1169,32 +1177,26 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     chips: _pinnedChips,
     activate: _activateTab,
     takePane: _takePane,
-    onTabAction: (path, action, anchor) =>
-        unawaited(_tabAction(path, action, anchor)),
+    onTabAction: (path, action, anchor) => _tabActions.run(path, action),
+    noteMenu: _noteMenu,
     sidebarVisible: () => _wideLayout.treeShown,
     onToggleSidebar: () => _wideLayout.toggleTree(),
     dockToggle: _dockToggle,
   );
 
-  /// Runs a tab menu's note action on the note at [path] (#712).
-  Future<void> _tabAction(
-    String path,
-    NoteTabAction action,
-    Rect anchor,
-  ) async {
-    switch (action) {
-      case NoteTabAction.reveal:
-        _revealInTree(path);
-      case NoteTabAction.copyPath:
-        await Clipboard.setData(ClipboardData(text: path));
-      case NoteTabAction.rename:
-        await _rowActions.rename(context, path);
-      case NoteTabAction.history:
-        await _openHistory(path);
-      case NoteTabAction.export:
-        await _exportFlow.runNoteExport(context, path, anchor: anchor);
-    }
-  }
+  /// A tab menu's own actions (#712).
+  late final ShellTabActions _tabActions = ShellTabActions(
+    reveal: _revealInTree,
+    reopenClosed: () => unawaited(_workspace.reopenClosed()),
+  );
+
+  /// What the tab menu and the search hit's menu do to a note, as the tree
+  /// row's menu does (#1454).
+  late final ShellNoteMenu _noteMenu = ShellNoteMenu(
+    rows: _rowActions,
+    features: () => _features,
+    offersOcr: () => _ocr.offers,
+  );
 
   /// The pinned content tab's chip (#712), at the end of [pane]'s row: the
   /// rectangle the note tabs wear, a click shows it again, the ✕ closes it.

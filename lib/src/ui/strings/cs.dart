@@ -683,6 +683,8 @@ final class CzechStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zavřít aktuální poznámku';
   @override
+  String get shortcutReopenTab => 'Znovu otevřít zavřenou kartu';
+  @override
   String get shortcutNextTab => 'Další otevřená poznámka';
   @override
   String get shortcutPreviousTab => 'Předchozí otevřená poznámka';
@@ -1896,6 +1898,8 @@ final class CzechStrings extends Strings {
   @override
   String get copyPathAction => 'Kopírovat cestu';
   @override
+  String get copyAsWikilinkAction => 'Kopírovat jako wiki odkaz';
+  @override
   String get sidePanelTooltip => 'Zobrazit nebo skrýt boční panel';
   @override
   String get historyAllVersions => 'Všechny verze';
@@ -2242,6 +2246,8 @@ final class CzechStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportovat složku…';
   @override
+  String get exportSelectionName => 'Výběr';
+  @override
   String get exportLibraryTitle => 'Exportovat knihovnu…';
   @override
   String get exportNoteTitle => 'Exportovat poznámku…';
@@ -2513,6 +2519,10 @@ final class CzechStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Koš je prázdný';
+  @override
+  String get trashFilterHint => 'Filtrovat podle názvu';
+  @override
+  String get trashNoMatches => 'Nic nenalezeno';
   @override
   String get trashEmptyAction => 'Vyprázdnit koš';
   @override
@@ -4954,6 +4964,25 @@ final class CzechStrings extends Strings {
   String get kanbanEmptyColumn => 'V tomto sloupci nejsou žádné karty';
   @override
   String get kanbanEditCard => 'Upravit kartu';
+  @override
+  String get kanbanSetLimit => 'Nastavit limit karet…';
+  @override
+  String get kanbanClearLimit => 'Odebrat limit';
+  @override
+  String get kanbanLimitHint => 'Nejvyšší počet karet ve sloupci';
+  @override
+  String get kanbanCollapseColumn => 'Sbalit sloupec';
+  @override
+  String get kanbanExpandColumn => 'Rozbalit sloupec';
+  @override
+  String get kanbanUnsorted => 'Bez sloupce';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Přidejte do frontmatteru seznam columns:, kterým určíte sloupce '
+      'tabule.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Zatím žádná poznámka nemá štítek #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Otevřít $path';
   @override

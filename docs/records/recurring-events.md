@@ -250,8 +250,8 @@ What the code does where the plan left a choice.
   or sees a file change. A library that crosses the cap (about 28 daily events
   on Android, 4 on iOS) therefore runs dry sooner than two weeks after the
   last open: when the soonest alarms have all fired. The user guide says so.
-  Topping the window up from the background (WorkManager on Android, a
-  background refresh on iOS) is not built.
+  Topping the window up from the background was not built then; #1490
+  below built it.
 
 ## As built: review fixes (#1218-#1227, 2026-10-27)
 
@@ -313,3 +313,52 @@ What the review of the first release of the editor changed.
   and a rule that is one of the presets of the old day becomes the same
   preset of the new one (`eventRuleOnDay`); a rule that no preset says is the
   user's own and stays. The open custom editor follows the rule (#1220).
+
+## As built: the background top-up (#1490, 2026-12-11)
+
+The reminders are topped up with the app closed, on the two platforms where
+an OS holds the alarms. A desktop's timers need no job.
+
+- **What runs is the foreground's own reconciliation**, `topUpReminders`
+  (`lib/src/todo/reminder_top_up.dart`): read the library's `settings.json`
+  (the two feature switches and the tokens setting), load `todo.txt` and
+  `calendar.txt` with their stores, work the wanted set out from the clock
+  (`wantedReminders`, `calendarWantedReminders`) and hand it to
+  `createReminderService().reconcile`. A library that is gone, or a file that
+  cannot be read, leaves the alarms as they are: a reconcile with nothing
+  loaded would cancel them all. The app's language is applied first, so the
+  texts of the notifications are the ones the foreground writes.
+- **The job needs to know the library**, which it cannot find out without a
+  session: the controller records it, with the language, after each
+  reconcile that wants at least one reminder (`ReminderTopUpStore`), and
+  forgets it when none is wanted, so a library with no reminders arms nothing
+  and costs nothing. On Android the state is a widget-storage key
+  (`reminders_topup`, the `home_widget` one the other background ops read),
+  on iOS the runner's `UserDefaults` over `niman/topup`.
+- **Android: WorkManager**, `PeriodicWorkRequest` every 12 hours, unique
+  and `KEEP` (armed by `MainActivity` at every start, idempotent), no
+  constraint. `ReminderTopUpWorker` reads the state, builds the
+  `niman://reminders-topup` URI (`ReminderTopUpTarget`, tested on the JVM)
+  and hands it to the **existing** background Dart callback
+  (`widgetToggleCallback`, through `WidgetBackgroundWork`), as the day-change
+  receiver does for the todo widget: one background entry point, one engine
+  start per run, and none when nothing is recorded. WorkManager keeps the job
+  over reboots, and the alarm plugin re-arms its own alarms after one. The
+  app names `androidx.work:work-runtime-ktx` at the version `home_widget`
+  already brings.
+- **iOS: `BGAppRefreshTask`** (`ios/Runner/ReminderTopUp.swift`), the
+  identifier the bundle's own plus `.reminders-topup` (the beta and the
+  official app each have one), permitted in `Info.plist` with the `fetch`
+  background mode. It is asked for (12 hours ahead, best effort — the system
+  decides when, and may never) whenever the app is left and again at the start
+  of each run, and withdrawn when nothing is recorded. A run starts a headless
+  engine at `reminderTopUpMain` (`reminder_top_up_entry.dart`), registers the
+  plugins on it, and ends the task when Dart reports `done` (or when the system
+  expires it).
+- **Decided**: 12 hours (a window of fourteen days needs one run a week; two a
+  day tolerates a skipped run and WorkManager's own deferral); no battery or
+  network constraint (the job reads local files); no exact timing.
+- **Not tried**: either job on a device, and the headless engine's plugins on
+  iOS (`flutter_local_notifications`, the timezone) — the Kotlin target and the
+  Dart reconciliation are tested, the Swift only has to compile in CI. macOS
+  has none: its reminders are timers of the running app.

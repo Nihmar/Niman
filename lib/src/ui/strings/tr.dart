@@ -677,6 +677,8 @@ final class TurkishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Geçerli notu kapat';
   @override
+  String get shortcutReopenTab => 'Kapatılan sekmeyi yeniden aç';
+  @override
   String get shortcutNextTab => 'Sonraki açık not';
   @override
   String get shortcutPreviousTab => 'Önceki açık not';
@@ -1887,6 +1889,8 @@ final class TurkishStrings extends Strings {
   @override
   String get copyPathAction => 'Yolu kopyala';
   @override
+  String get copyAsWikilinkAction => 'Wikilink olarak kopyala';
+  @override
   String get sidePanelTooltip => 'Yan paneli göster veya gizle';
   @override
   String get historyAllVersions => 'Tüm sürümler';
@@ -2235,6 +2239,8 @@ final class TurkishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Klasörü dışa aktar…';
   @override
+  String get exportSelectionName => 'Seçim';
+  @override
   String get exportLibraryTitle => 'Kitaplığı dışa aktar…';
   @override
   String get exportNoteTitle => 'Notu dışa aktar…';
@@ -2506,6 +2512,10 @@ final class TurkishStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Çöp kutusu boş';
+  @override
+  String get trashFilterHint => 'Ada göre süz';
+  @override
+  String get trashNoMatches => 'Eşleşme yok';
   @override
   String get trashEmptyAction => 'Çöp kutusunu boşalt';
   @override
@@ -4924,6 +4934,24 @@ final class TurkishStrings extends Strings {
   String get kanbanEmptyColumn => 'Bu sütunda kart yok';
   @override
   String get kanbanEditCard => 'Kartı düzenle';
+  @override
+  String get kanbanSetLimit => 'Kart sınırını ayarla…';
+  @override
+  String get kanbanClearLimit => 'Sınırı kaldır';
+  @override
+  String get kanbanLimitHint => 'Sütundaki en çok kart sayısı';
+  @override
+  String get kanbanCollapseColumn => 'Sütunu daralt';
+  @override
+  String get kanbanExpandColumn => 'Sütunu genişlet';
+  @override
+  String get kanbanUnsorted => 'Sütunsuz';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Panonun sütunlarını belirlemek için frontmatter içine columns: '
+      'listesi ekleyin.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Henüz hiçbir notta #$tag etiketi yok';
   @override
   String taskLinkOpenTooltip(String path) => '$path dosyasını aç';
   @override

@@ -128,7 +128,7 @@ void main() {
       // Close, Close others, Close to the right, Close all, then the
       // divider: its 9 px, not the phone's 16.
       final gap =
-          tester.getTopLeft(find.byKey(const Key('tab-menu-reveal'))).dy -
+          tester.getTopLeft(find.byKey(const Key('tab-menu-reopenClosed'))).dy -
           tester.getBottomLeft(find.byKey(const Key('tab-menu-close-all'))).dy;
       expect(gap, pointerDenseDividerHeight);
     });

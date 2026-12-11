@@ -16,6 +16,17 @@ everything in `.trash/` for good, after asking. A row at the foot of the
 screen shows the auto-empty wait and opens that setting. You can still
 restore by hand by moving the file back out of `.trash/`.
 
+**Several at once.** A field over the list (*Filter by name*) keeps the
+items whose name, or the folder they were deleted from, has what you type.
+Mark rows to act on them together (#1456): `Ctrl`/`⌘`+click marks or unmarks
+one, `Shift`+click marks the rows from the last marked, and a long press
+marks one — on a phone too, where a tap then marks the next. A bar over the
+list says how many (*Selected: N*) and offers **Restore** and **Delete
+permanently** — which asks once for them all — or lets the marks go. One
+row that fails does not stop the others: it is told at the end. A filter
+that hides a marked row lets it go, so nothing out of sight is acted on;
+**Empty** still empties the whole trash, whatever the filter.
+
 Deleting a file that notes were written about — a PDF's annotations, a
 scan's recognized text — asks about them on the delete's own question:
 **Delete only the file**, or **Also delete the N notes about it**. The
@@ -346,15 +357,21 @@ starts with it. **Several rows at once:** `Shift`+click marks the rows from
 the cursor's to the one clicked, `Shift`+`↑`/`↓` marks on from the
 keyboard, `Space` marks or unmarks the cursor's row, and `Esc` or a plain
 click lets them go — as does a row leaving the tree. A right click on a
-marked row opens their menu — *Selected: N*, **Move…** into one folder,
-**Delete** — and `Delete` with the cursor on a marked row deletes them all;
-on any other row it deletes that row alone, and the marks let go. Into the
-trash, one **Undo** brings them all back. (A file's own
-notes stay where they are in that case: the question about them is asked
-for one file at a time.) **Reveal in tree**, in the palette and the View
+marked row opens their menu — *Selected: N*, **Pin** (the marked
+Markdown notes; **Unpin** when they all are), **Export…** (the notes and
+folders marked, in one zip, through the same format, destination and
+settings as a folder's — a note beside a folder, from anywhere in the
+tree, each under the folder that holds them all; there is no book of a
+selection), **Move…** into one folder, **Duplicate** (the marked files,
+each beside itself; a folder is not copied), **Delete** — and `Delete`
+with the cursor on a marked row deletes them all; on any other row it
+deletes that row alone, and the marks let go. Into the trash, one **Undo**
+brings them all back. (A file's own notes stay where they are in that case:
+the question about them is asked for one file at a time.) **Reveal in tree**, in the palette and the View
 menu, shows the note on screen as the tree's row and gives the tree the
-keyboard; it has no key by default — `Ctrl`+`Shift`+`E` is the editor's
-inline code — and Settings → Keyboard shortcuts can give it one.
+keyboard; its key is `Ctrl`+`Shift`+`R` (`⇧⌘R` on a Mac) — `Ctrl`+`Shift`+`E`,
+the usual one, is the editor's inline code — and Settings → Keyboard
+shortcuts can change it.
 `Ctrl`+click keeps opening a note in a new tab.
 
 ### The grid
@@ -520,6 +537,16 @@ whole rather than being re-encoded; a folder is not offered the action,
 its tree being a copy of its own. The open notes are saved first, so the
 copy holds what is on screen rather than the last autosave.
 
+## Copying a note's path or link
+
+**Copy path** in a row's menu — a file or a folder, in the tree or the
+grid — puts its path in the library (`Projects/Plan.md`) on the clipboard.
+**Copy as wikilink**, on a note, puts the link to it: `[[Plan]]`, or the
+shortest tail of its path that names it alone (`[[Projects/Plan]]`) when
+another note shares the name, as the `[[` suggester would write it. The
+same two are in the menu of a search result (long press, or right-click)
+and, for the wikilink, in a tab's menu. They are on every platform.
+
 ## Opening a note outside Niman
 
 A note is also a file, and sometimes you want it where Niman is not: to
@@ -527,7 +554,8 @@ attach it to a mail, to drag it somewhere, to open it in another editor.
 Long-press a note in the tree (right-click on desktop) and pick:
 
 - **Show in file manager** — opens the note's folder with the note
-  itself selected. On Windows that is Explorer; on macOS it is Finder;
+  itself selected (a folder is shown selected in its own parent, the
+  same way). On Windows that is Explorer; on macOS it is Finder;
   on Linux it is whichever file manager answers the freedesktop
   interface (Nautilus, Dolphin, Nemo, Thunar, …), falling back to just
   opening the folder when none does.
@@ -537,10 +565,15 @@ Long-press a note in the tree (right-click on desktop) and pick:
 
 **Show in file manager** is desktop only (Linux, Windows and macOS):
 Android has no file manager to select a path in. **Open in default app**
-is on the desktops and on Android. Both appear on notes, not on
-folders. Neither changes the note or moves anything: if the file is not
-on disk, or the system refuses to open it, Niman says so and the note
-stays exactly as it was.
+is on the desktops and on Android. **Show in file manager** appears on
+folders as well as on notes. **Open in default app** on a folder, on the
+desktops, opens the folder itself in the file manager, showing what is in
+it, where **Show in file manager** shows it selected in its parent; Android
+has no such entry for a folder (see [platforms](platforms.md#android)).
+Neither
+changes the note or moves anything: if the file is not on disk, or the
+system refuses to open it, Niman says so and the note stays exactly as it
+was.
 
 ### Files that are not notes
 

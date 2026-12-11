@@ -678,6 +678,8 @@ final class LatvianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Aizvērt pašreizējo piezīmi';
   @override
+  String get shortcutReopenTab => 'Atvērt aizvērto cilni vēlreiz';
+  @override
   String get shortcutNextTab => 'Nākamā atvērtā piezīme';
   @override
   String get shortcutPreviousTab => 'Iepriekšējā atvērtā piezīme';
@@ -1894,6 +1896,8 @@ final class LatvianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopēt ceļu';
   @override
+  String get copyAsWikilinkAction => 'Kopēt kā viki saiti';
+  @override
   String get sidePanelTooltip => 'Rādīt vai slēpt sānu paneli';
   @override
   String get historyAllVersions => 'Visas versijas';
@@ -2241,6 +2245,8 @@ final class LatvianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksportēt mapi…';
   @override
+  String get exportSelectionName => 'Atlase';
+  @override
   String get exportLibraryTitle => 'Eksportēt bibliotēku…';
   @override
   String get exportNoteTitle => 'Eksportēt piezīmi…';
@@ -2511,6 +2517,10 @@ final class LatvianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Konteiners ir tukšs';
+  @override
+  String get trashFilterHint => 'Filtrēt pēc nosaukuma';
+  @override
+  String get trashNoMatches => 'Nekas netika atrasts';
   @override
   String get trashEmptyAction => 'Iztukšot konteineru';
   @override
@@ -4950,6 +4960,25 @@ final class LatvianStrings extends Strings {
   String get kanbanEmptyColumn => 'Šajā kolonnā nav karšu';
   @override
   String get kanbanEditCard => 'Rediģēt karti';
+  @override
+  String get kanbanSetLimit => 'Iestatīt kartīšu ierobežojumu…';
+  @override
+  String get kanbanClearLimit => 'Noņemt ierobežojumu';
+  @override
+  String get kanbanLimitHint => 'Lielākais kartīšu skaits kolonnā';
+  @override
+  String get kanbanCollapseColumn => 'Sakļaut kolonnu';
+  @override
+  String get kanbanExpandColumn => 'Izvērst kolonnu';
+  @override
+  String get kanbanUnsorted => 'Bez kolonnas';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Pievienojiet frontmatter sarakstu columns:, lai noteiktu dēļa '
+      'kolonnas.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Nevienai piezīmei vēl nav atzīmes #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Atvērt $path';
   @override

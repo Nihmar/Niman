@@ -3,6 +3,7 @@ import 'package:niman/src/kanban/card_reader.dart';
 import 'package:niman/src/kanban/kanban_board.dart';
 import 'package:niman/src/kanban/kanban_card.dart';
 import 'package:niman/src/kanban/kanban_column.dart';
+import 'package:niman/src/kanban/kanban_settings.dart';
 import 'package:niman/src/kanban/line_ending.dart';
 import 'package:niman/src/kanban/line_facts.dart';
 
@@ -131,6 +132,7 @@ KanbanBoard parseKanban(String text) {
     settingsLine: footer,
     frontmatterEnd: frontmatterEnd,
     lineEnding: lineEndingOf(text),
+    settings: readKanbanSettings(text),
   );
 }
 

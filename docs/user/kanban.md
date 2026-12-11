@@ -97,6 +97,73 @@ phone's sheet. A screen reader reads a card as *Card 2 of 5, column
 Doing*, offers the moves as actions on it, and announces where a card
 went.
 
+## Limits and collapsed columns
+
+A column can have a **card limit**, and a column can be **collapsed**. Both
+are written in the board's own frontmatter, keyed by the column's heading,
+so they travel with the file and read the same wherever it opens:
+
+```markdown
+---
+type: kanban
+limits: {Doing: 3, "To do": 8}
+collapsed: [Done]
+---
+```
+
+- **A limit** is set from the column's ⋮ (**Set card limit…**; **Clear the
+  limit** takes it away). The column's count then reads `3/3`, and goes red
+  once the column holds more than its limit allows. The limit is a warning,
+  not a rule: a card can still be moved in.
+- **Collapsing** (**Collapse column** in the ⋮) folds the column into a
+  narrow lane with its name and count on a wide window, and hides its cards
+  behind **Expand column** on a phone. Opening it again takes the line out.
+- Renaming a column takes its limit and its collapse along; deleting it takes
+  them away. A name no column has is kept in the frontmatter, unread.
+
+Only the `limits` and `collapsed` lines are ever rewritten; every other byte
+of the board keeps its place.
+
+## A board over a tag
+
+A board can show the **notes that carry a tag** instead of cards written in
+it. Its frontmatter says which tag, which field to group by, and the columns:
+
+```markdown
+---
+type: kanban
+query: #work
+group: status
+columns: [To do, Doing, Done]
+---
+```
+
+- **`query: #work`** names the tag; its cards are the notes tagged `#work`
+  (the first 500 by path; a line over the board says *Showing the first 500
+  of N* when the tag has more).
+- **`group: status`** is the frontmatter field of those notes that sets the
+  column (`status` when the line is left out); **`columns:`** lists its
+  values in the order the board shows them. A note whose field is missing, or
+  holds a value the list does not have, sits in a **No column** lane in front,
+  which only shows when there is such a note.
+- **Moving a card** rewrites that field in the card's own note: one line of
+  its frontmatter, through the same save as an edit in the editor, so the
+  note's version history ([editing](editing.md)) keeps what it was. A note
+  that is open with changes you have not saved is saved first, as a
+  [replace](search.md) does, and its editor shows the new field; if it will
+  not save, the card stays where it was and the board says so. The order of
+  the cards in a column is the notes' path order: there is no manual order.
+- **Tapping** a card opens its note. The card's ⋮ lists the columns to move
+  it to; on a wide window a card can also be pressed and held, then dragged
+  onto another lane.
+- Limits and collapsed columns are kept in the board note's frontmatter, as
+  above. Columns are added, renamed and deleted in the frontmatter (**Edit as
+  Markdown**).
+
+The body of the board note is not read. The board follows the notes as the
+index sees them, so a note changed from another app shows up once the library
+has scanned it.
+
 ## Export
 
 HTML, PDF and EPUB draw the board: see [export](export.md#a-note). A
@@ -105,5 +172,7 @@ as many as fit: see [export](export.md#a-note)).
 
 ## Not yet
 
-Several boards in one view, cards that are notes, and a board over a query
-of tags are tracked in #1171.
+Several boards in one view, and cards that are notes of a board written in
+Markdown (rather than tagged notes), are tracked in #1171. A board over a
+query of more than one tag, a manual order inside a column of a tag board and
+new columns made from the board itself are not built.

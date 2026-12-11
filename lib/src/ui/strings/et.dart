@@ -678,6 +678,8 @@ final class EstonianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Sulge praegune märge';
   @override
+  String get shortcutReopenTab => 'Ava suletud vahekaart uuesti';
+  @override
   String get shortcutNextTab => 'Järgmine avatud märge';
   @override
   String get shortcutPreviousTab => 'Eelmine avatud märge';
@@ -1882,6 +1884,8 @@ final class EstonianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopeeri tee';
   @override
+  String get copyAsWikilinkAction => 'Kopeeri viikiviitena';
+  @override
   String get sidePanelTooltip => 'Näita või peida külgpaneel';
   @override
   String get historyAllVersions => 'Kõik versioonid';
@@ -2227,6 +2231,8 @@ final class EstonianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Ekspordi kaust…';
   @override
+  String get exportSelectionName => 'Valik';
+  @override
   String get exportLibraryTitle => 'Ekspordi teek…';
   @override
   String get exportNoteTitle => 'Ekspordi märge…';
@@ -2497,6 +2503,10 @@ final class EstonianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Prügikast on tühi';
+  @override
+  String get trashFilterHint => 'Filtreeri nime järgi';
+  @override
+  String get trashNoMatches => 'Vasteid pole';
   @override
   String get trashEmptyAction => 'Tühjendi prügikasti';
   @override
@@ -4905,6 +4915,23 @@ final class EstonianStrings extends Strings {
   String get kanbanEmptyColumn => 'Selles veerus pole kaarte';
   @override
   String get kanbanEditCard => 'Muuda kaarti';
+  @override
+  String get kanbanSetLimit => 'Määra kaartide piir…';
+  @override
+  String get kanbanClearLimit => 'Eemalda piir';
+  @override
+  String get kanbanLimitHint => 'Kaartide arvu ülempiir veerus';
+  @override
+  String get kanbanCollapseColumn => 'Ahenda veerg';
+  @override
+  String get kanbanExpandColumn => 'Laienda veerg';
+  @override
+  String get kanbanUnsorted => 'Veeruta';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Lisa frontmatterisse loend columns:, et määrata tahvli veerud.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Ühelgi märkmel pole veel silti #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Ava $path';
   @override

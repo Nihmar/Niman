@@ -67,6 +67,10 @@ enum AppCommand {
   /// Close the note showing, its tab with it (#23).
   closeTab,
 
+  /// Bring back the tab closed last (#1452): `Ctrl+Shift+T`, the browsers'
+  /// own.
+  reopenClosedTab,
+
   /// Show the next open note's tab.
   nextTab,
 
@@ -92,6 +96,7 @@ enum AppCommand {
   zenMode,
 
   /// Switch typewriter mode (#70): the line being written in the middle.
+  /// `Ctrl+Shift+Y` (`⌘⇧Y`) since `Ctrl+Shift+T` went to [reopenClosedTab].
   typewriterMode,
 
   /// The note's text a step larger (#538), in the editor and the preview.
@@ -329,8 +334,8 @@ enum AppCommand {
   focusSearch,
 
   /// Show the note on screen as the tree's row, the keyboard on the tree
-  /// (#712). No key of its own by default: `Ctrl+Shift+E`, the usual one,
-  /// is the editor's inline code.
+  /// (#712). `Ctrl+Shift+R` by default (#1458): `Ctrl+Shift+E`, the usual
+  /// one, is the editor's inline code.
   revealInTree,
 }
 
@@ -400,8 +405,16 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
     SingleActivator(LogicalKeyboardKey.keyB, control: true),
   ),
   AppShortcut(
+    AppCommand.revealInTree,
+    SingleActivator(LogicalKeyboardKey.keyR, control: true, shift: true),
+  ),
+  AppShortcut(
     AppCommand.closeTab,
     SingleActivator(LogicalKeyboardKey.keyW, control: true),
+  ),
+  AppShortcut(
+    AppCommand.reopenClosedTab,
+    SingleActivator(LogicalKeyboardKey.keyT, control: true, shift: true),
   ),
   AppShortcut(
     AppCommand.nextTab,
@@ -537,9 +550,11 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
   // The same F5 studies a deck (#533): the two commands wait on different
   // notes on screen (`commandNeeds`), so at most one answers.
   AppShortcut(AppCommand.studyDeck, SingleActivator(LogicalKeyboardKey.f5)),
+  // Y with Shift: not the Ctrl+Y of redo, which is another chord (an
+  // activator matches its modifiers exactly); not Ctrl+Alt (AltGr, above).
   AppShortcut(
     AppCommand.typewriterMode,
-    SingleActivator(LogicalKeyboardKey.keyT, control: true, shift: true),
+    SingleActivator(LogicalKeyboardKey.keyY, control: true, shift: true),
   ),
   // The browsers' keys for the page's zoom, here the note's (#538).
   AppShortcut(
@@ -663,6 +678,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.journalCalendar => AppStrings.journalShowCalendar,
   AppCommand.toggleSidebar => AppStrings.shortcutToggleSidebar,
   AppCommand.closeTab => AppStrings.shortcutCloseTab,
+  AppCommand.reopenClosedTab => AppStrings.shortcutReopenTab,
   AppCommand.nextTab => AppStrings.shortcutNextTab,
   AppCommand.previousTab => AppStrings.shortcutPreviousTab,
   AppCommand.noteBack => AppStrings.shortcutNoteBack,

@@ -148,9 +148,28 @@ motion keeps the ellipsis instead.
 - **Closing** is by the tab's **×**, a middle click, or `Ctrl+W`. The tab
   to the right takes its place. A tab's right-click menu also closes the
   **others**, those **to the right**, or **all** of the pane's.
-- **The tab's note.** The same menu has **Reveal in tree**, **Copy path**
-  (the library path), **Rename…**, **History** and **Export…** for the
-  note in the tab (#712).
+- **Reopening.** A tab closed by mistake comes back: **Reopen closed tab**
+  in the tab's menu and in the command palette brings back the last one
+  closed, in the pane it was in and where the note was left (caret and
+  scroll), and each further use the one before it. The last twenty are
+  kept, and survive a restart. A note that is gone from disk since is
+  skipped, and so is one open again by another way. A tab closed because
+  its note was deleted is not kept, nor one the phone closed to stay
+  within its open notes. Its key is `Ctrl/⌘+Shift+T`, the browsers' own
+  (typewriter mode had it and has `Ctrl/⌘+Shift+Y` now; a key you gave to
+  another command stays yours, and so does the one you gave typewriter
+  mode). On a phone, where the tabs are the
+  open-notes switcher, the palette's command does the same.
+- **The tab's note.** The same menu has **Reveal in tree** and, after it,
+  everything the tree row's menu does to a note, from the same list (#1454):
+  **Pin**, **History**, **Export…**, **Show in file manager**, **Open in
+  default app**, **Copy path** (the library path), **Copy as wikilink**
+  (`[[Name]]`, in the shortest form that names the note alone, as the `[[`
+  suggester writes it), **Rename…**, **Move…**, **Duplicate** and **Delete**,
+  and the others a note of its kind has there (a quick note, a pin to the
+  home screen, the text of a scan). What the tree's menu makes new beside
+  the row, and its *Open in new tab* and *Open to the side*, are not in the
+  tab's: the tab is the open note (#712, #1451).
 - **An orange dot** in place of the **×** means the note has edits not
   written yet. They are written a moment later, as always.
 
@@ -175,10 +194,11 @@ tabs.
 
 **The side panel.** On a wide window a panel on the right shows the note's **Outline**, its **Tags**, its **Links**, its
 **Tasks**, its **Spelling** or its
-**History**, one at a time, switched by the icons at its top. A panel too
-narrow for all of its icons shows them from the end, the first ones cut
-off at the left: the wheel over the row scrolls it, and the mouse drags
-it as a finger does on a tablet.
+**History**, one at a time, switched by a rail of icons on its right edge
+(a tooltip names each pane). The rail shows every pane at once, at any
+width of the panel, and takes about 40 px of it; the panel's header keeps
+the pane's name and the **×**. The panel shown over the note on a narrower
+window, and on a tablet, has the same rail.
 
 - **Outline** lists the headings, and a click takes the caret to one.
 - **Tags** lists the note's tags; a click lists the other notes with
@@ -348,8 +368,9 @@ and changes nothing in the text: it is only a way of scrolling.
   until the note is long enough to move.
 
 It is a setting of the library (**Settings → Editor → Typewriter
-mode**), off unless you turn it on. `Ctrl+Shift+T` or *Editor: Turn
-typewriter mode on* in the command palette switch it from anywhere, and
+mode**), off unless you turn it on. `Ctrl+Shift+Y` (`⇧⌘Y` on a Mac) or *Editor: Turn
+typewriter mode on* in the command palette switch it from anywhere
+(it had `Ctrl/⌘+Shift+T` before the reopened tab took it), and
 on the desktop a button in the note's status row shows it and switches
 it. The phone's status row has no room for one more button: there the
 note's ⋮ menu has *Turn typewriter mode on/off*, as do the setting and

@@ -57,28 +57,93 @@ abstract final class ExportTreePages {
   /// order for every format.
   static ExportTreeWalk walk(String dir) {
     final entries = <ExportTreeEntry>[];
-    void visit(Directory current, String rel) {
-      // No link is followed: a symbolic link inside the folder is listed as
-      // a `Link`, which is neither a `Directory` nor a `File`, so it adds
-      // nothing and is never walked into — content outside the exported
-      // tree stays out, and a link cycle cannot recurse (every other walker
-      // sets this too).
-      for (final (child, name) in _inTreeOrder(
-        current.listSync(followLinks: false),
-      )) {
-        if (name.startsWith('.')) continue;
-        final childRel = rel.isEmpty ? name : '$rel/$name';
-        if (child is Directory) {
-          entries.add((abs: child.path, rel: childRel, isDir: true));
-          visit(child, childRel);
-        } else if (child is File) {
-          entries.add((abs: child.path, rel: childRel, isDir: false));
-        }
+    _visit(Directory(dir), '', entries);
+    return index(dir, entries);
+  }
+
+  /// The subtree of the library-relative [paths] under [root] (#1455): each
+  /// note, and each folder with all it holds, named by where it is under the
+  /// deepest folder that holds them all — a lone folder keeps its own name —
+  /// in the order of its name. What is not on disk, or begins with a dot, is
+  /// left out.
+  static ExportTreeWalk walkSelection(String root, List<String> paths) {
+    final wanted =
+        <(String, FileSystemEntityType)>[
+            for (final path in paths)
+              if (!p.posix.basename(path).startsWith('.'))
+                (
+                  path,
+                  FileSystemEntity.typeSync(
+                    p.join(root, path),
+                    followLinks: false,
+                  ),
+                ),
+          ]
+          ..sort((a, b) => nameSortKey(a.$1).compareTo(nameSortKey(b.$1)))
+          ..removeWhere(
+            (each) =>
+                each.$2 != FileSystemEntityType.directory &&
+                each.$2 != FileSystemEntityType.file,
+          );
+    final base = _commonParent([for (final each in wanted) each.$1]);
+    final entries = <ExportTreeEntry>[];
+    for (final (path, type) in wanted) {
+      final abs = p.join(root, path);
+      final rel = base.isEmpty ? path : path.substring(base.length + 1);
+      entries.add((
+        abs: abs,
+        rel: rel,
+        isDir: type == FileSystemEntityType.directory,
+      ));
+      if (type == FileSystemEntityType.directory) {
+        _visit(Directory(abs), rel, entries);
       }
     }
+    return index(root, entries);
+  }
 
-    visit(Directory(dir), '');
-    return index(dir, entries);
+  /// The deepest folder that holds every one of [paths]: '' when they share
+  /// none, or when one is itself a folder at the top.
+  static String _commonParent(List<String> paths) {
+    if (paths.isEmpty) return '';
+    var common = p.posix.split(p.posix.dirname(paths.first));
+    if (common.length == 1 && common.first == '.') common = [];
+    for (final path in paths.skip(1)) {
+      final parts = p.posix.split(p.posix.dirname(path));
+      var shared = 0;
+      while (shared < common.length &&
+          shared < parts.length &&
+          common[shared] == parts[shared]) {
+        shared++;
+      }
+      common = common.sublist(0, shared);
+    }
+    return common.join('/');
+  }
+
+  /// Adds what is under [current], at [rel], to [entries].
+  static void _visit(
+    Directory current,
+    String rel,
+    List<ExportTreeEntry> entries,
+  ) {
+    // No link is followed: a symbolic link inside the folder is listed as
+    // a `Link`, which is neither a `Directory` nor a `File`, so it adds
+    // nothing and is never walked into — content outside the exported
+    // tree stays out, and a link cycle cannot recurse (every other walker
+    // sets this too).
+    for (final (child, name) in _inTreeOrder(
+      current.listSync(followLinks: false),
+    )) {
+      if (name.startsWith('.')) continue;
+      final childRel = rel.isEmpty ? name : '$rel/$name';
+      if (child is Directory) {
+        entries.add((abs: child.path, rel: childRel, isDir: true));
+        _visit(child, childRel, entries);
+      } else if (child is File) {
+        entries.add((abs: child.path, rel: childRel, isDir: false));
+      }
+    }
   }
 
   /// [children] with their names, by `name_key` then `name` as `notes_tree`

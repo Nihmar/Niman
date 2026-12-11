@@ -682,6 +682,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Закрыць бягучую нататку';
   @override
+  String get shortcutReopenTab => 'Аднавіць закрытую ўкладку';
+  @override
   String get shortcutNextTab => 'Наступная адкрытая нататка';
   @override
   String get shortcutPreviousTab => 'Папярэдняя адкрытая нататка';
@@ -1902,6 +1904,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get copyPathAction => 'Скапіраваць шлях';
   @override
+  String get copyAsWikilinkAction => 'Скапіраваць як вікіспасылку';
+  @override
   String get sidePanelTooltip => 'Паказаць або схаваць бакавую панэль';
   @override
   String get historyAllVersions => 'Усе версіі';
@@ -2250,6 +2254,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Экспарт папкі…';
   @override
+  String get exportSelectionName => 'Выбранае';
+  @override
   String get exportLibraryTitle => 'Экспарт бібліятэкі…';
   @override
   String get exportNoteTitle => 'Экспарт заўвагі…';
@@ -2525,6 +2531,10 @@ final class BelarusianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Кошык пусты';
+  @override
+  String get trashFilterHint => 'Фільтр па назве';
+  @override
+  String get trashNoMatches => 'Нічога не знойдзена';
   @override
   String get trashEmptyAction => 'Ачысціць кошык';
   @override
@@ -5001,6 +5011,24 @@ final class BelarusianStrings extends Strings {
   String get kanbanEmptyColumn => 'У гэтым слупку няма картак';
   @override
   String get kanbanEditCard => 'Змяніць картку';
+  @override
+  String get kanbanSetLimit => 'Задаць ліміт картак…';
+  @override
+  String get kanbanClearLimit => 'Прыбраць ліміт';
+  @override
+  String get kanbanLimitHint => 'Найбольшая колькасць картак у слупку';
+  @override
+  String get kanbanCollapseColumn => 'Згарнуць слупок';
+  @override
+  String get kanbanExpandColumn => 'Разгарнуць слупок';
+  @override
+  String get kanbanUnsorted => 'Без слупка';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Дадайце ў frontmatter спіс columns:, каб задаць слупкі дошкі.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Пакуль ніводная нататка не мае тэга #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Адкрыць $path';
   @override

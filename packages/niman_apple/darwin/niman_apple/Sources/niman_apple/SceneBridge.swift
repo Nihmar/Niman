@@ -15,6 +15,9 @@
     var shortcutChannel: FlutterMethodChannel?
     var appChannel: FlutterMethodChannel?
 
+    /// Where the taps on the home-screen widgets go (WidgetBridge.swift).
+    var widgets: WidgetBridge?
+
     private var launchShortcut: String?
     private var pendingFiles: [String] = []
     private var dartTakesFiles = false
@@ -96,7 +99,10 @@
     /// outside the app's own folders is opened in place: its access is
     /// taken for the app's life, as the editor keeps it open.
     private func open(_ contexts: Set<UIOpenURLContext>) {
-      let paths = contexts.map(\.url).filter(\.isFileURL).map { url -> String in
+      // A tap on a widget (#1495) is a URL of the app's own scheme, not a
+      // file: it goes to the widget bridge, whose target Dart opens.
+      let others = contexts.map(\.url).filter { widgets?.deliver($0) != true }
+      let paths = others.filter(\.isFileURL).map { url -> String in
         _ = url.startAccessingSecurityScopedResource()
         return url.path
       }

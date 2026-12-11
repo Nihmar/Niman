@@ -687,6 +687,8 @@ final class SwedishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Stäng den aktuella anteckningen';
   @override
+  String get shortcutReopenTab => 'Öppna stängd flik igen';
+  @override
   String get shortcutNextTab => 'Nästa öppna anteckning';
   @override
   String get shortcutPreviousTab => 'Föregående öppna anteckning';
@@ -1913,6 +1915,8 @@ final class SwedishStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiera sökväg';
   @override
+  String get copyAsWikilinkAction => 'Kopiera som wikilänk';
+  @override
   String get sidePanelTooltip => 'Visa eller dölj sidopanelen';
   @override
   String get historyAllVersions => 'Alla versioner';
@@ -2264,6 +2268,8 @@ final class SwedishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportera mapp…';
   @override
+  String get exportSelectionName => 'Markering';
+  @override
   String get exportLibraryTitle => 'Exportera bibliotek…';
   @override
   String get exportNoteTitle => 'Exportera anteckning…';
@@ -2538,6 +2544,10 @@ final class SwedishStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Papperskorgen är tom';
+  @override
+  String get trashFilterHint => 'Filtrera på namn';
+  @override
+  String get trashNoMatches => 'Inga träffar';
   @override
   String get trashEmptyAction => 'Töm papperskorgen';
   @override
@@ -4983,6 +4993,25 @@ final class SwedishStrings extends Strings {
   String get kanbanEmptyColumn => 'Inga kort i den här kolumnen';
   @override
   String get kanbanEditCard => 'Redigera kort';
+  @override
+  String get kanbanSetLimit => 'Ange kortgräns…';
+  @override
+  String get kanbanClearLimit => 'Ta bort gränsen';
+  @override
+  String get kanbanLimitHint => 'Högsta antal kort i kolumnen';
+  @override
+  String get kanbanCollapseColumn => 'Fäll ihop kolumn';
+  @override
+  String get kanbanExpandColumn => 'Fäll ut kolumn';
+  @override
+  String get kanbanUnsorted => 'Utan kolumn';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Lägg till en lista columns: i frontmatter för att ange tavlans '
+      'kolumner.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Ingen anteckning har ännu etiketten #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Öppna $path';
   @override

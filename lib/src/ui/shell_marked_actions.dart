@@ -10,38 +10,71 @@ import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/folder_picker.dart';
+import 'package:niman/src/ui/shell_marked_batch.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tree_drag.dart';
 
 /// The marked rows' actions, through the single row's own.
 final class ShellMarkedActions {
-  /// Acts through [rows], the shell's actions on one row.
-  new(this.rows);
+  /// Acts through [rows], the shell's actions on one row; [batch] gives
+  /// them their export, pin and copy (#1455).
+  new(this.rows, this.batch);
 
   /// The actions on one row: their guard, their callbacks, their moves.
   final ShellRowActions rows;
 
+  /// What the marked rows are exported, pinned and duplicated with.
+  final ShellMarkedBatch batch;
+
   /// The drop being carried out, or the last one: the next waits behind it.
   Future<void> _lastMove = Future<void>.value();
 
-  /// The menu of [paths], at [anchor]: how many, then Move… and Delete.
+  /// The menu of [paths], at [anchor]: how many, then what they can be
+  /// given — Pin, Export…, Move…, Duplicate — and Delete.
   Future<void> menu(
     BuildContext context,
     List<String> paths,
     Rect anchor,
   ) async {
+    final facts = await batch.facts(paths);
+    if (!context.mounted) return;
+    final pinnable = facts.pinnable.isNotEmpty;
     final action = await showActionSheet<String>(
       context,
       anchor: anchor,
       title: AppStrings.treeMarkedCount(paths.length),
       items: (context) => [
+        if (pinnable)
+          ListTile(
+            key: const Key('marked-menu-pin'),
+            leading: Icon(
+              facts.unpins ? Icons.push_pin : Icons.push_pin_outlined,
+            ),
+            title: Text(
+              facts.unpins ? AppStrings.actionUnpin : AppStrings.actionPin,
+            ),
+            onTap: () => Navigator.pop(context, 'pin'),
+          ),
+        ListTile(
+          key: const Key('marked-menu-export'),
+          leading: const Icon(Icons.save_alt_outlined),
+          title: Text('${AppStrings.exportTitle}…'),
+          onTap: () => Navigator.pop(context, 'export'),
+        ),
         ListTile(
           key: const Key('marked-menu-move'),
           leading: const Icon(Icons.drive_folder_upload_outlined),
           title: Text('${AppStrings.actionMove}…'),
           onTap: () => Navigator.pop(context, 'move'),
         ),
+        if (facts.files.isNotEmpty)
+          ListTile(
+            key: const Key('marked-menu-duplicate'),
+            leading: const Icon(Icons.copy_all_outlined),
+            title: Text(AppStrings.actionDuplicate),
+            onTap: () => Navigator.pop(context, 'duplicate'),
+          ),
         ListTile(
           key: const Key('marked-menu-delete'),
           leading: Icon(
@@ -55,6 +88,12 @@ final class ShellMarkedActions {
     );
     if (!context.mounted) return;
     switch (action) {
+      case 'pin':
+        await batch.pin(facts, unpin: facts.unpins);
+      case 'export':
+        await batch.export(context, paths, anchor);
+      case 'duplicate':
+        await batch.duplicate(context, facts);
       case 'move':
         await move(context, paths);
       case 'delete':

@@ -674,6 +674,8 @@ final class HindiStrings extends Strings {
   @override
   String get shortcutCloseTab => 'मौजूदा नोट बंद करें';
   @override
+  String get shortcutReopenTab => 'बंद टैब फिर से खोलें';
+  @override
   String get shortcutNextTab => 'अगला खुला नोट';
   @override
   String get shortcutPreviousTab => 'पिछला खुला नोट';
@@ -1874,6 +1876,8 @@ final class HindiStrings extends Strings {
   @override
   String get copyPathAction => 'पथ कॉपी करें';
   @override
+  String get copyAsWikilinkAction => 'विकिलिंक के रूप में कॉपी करें';
+  @override
   String get sidePanelTooltip => 'साइड पैनल दिखाएँ या छिपाएँ';
   @override
   String get historyAllVersions => 'सभी संस्करण';
@@ -2218,6 +2222,8 @@ final class HindiStrings extends Strings {
   @override
   String get exportFolderTitle => 'फ़ोल्डर निर्यात करें…';
   @override
+  String get exportSelectionName => 'चयन';
+  @override
   String get exportLibraryTitle => 'लाइब्रेरी निर्यात करें…';
   @override
   String get exportNoteTitle => 'नोट निर्यात करें…';
@@ -2492,6 +2498,10 @@ final class HindiStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'ट्रैश खाली है';
+  @override
+  String get trashFilterHint => 'नाम से फ़िल्टर करें';
+  @override
+  String get trashNoMatches => 'कोई मिलान नहीं';
   @override
   String get trashEmptyAction => 'ट्रैश खाली करें';
   @override
@@ -4908,6 +4918,23 @@ final class HindiStrings extends Strings {
   String get kanbanEmptyColumn => 'इस कॉलम में कोई कार्ड नहीं है';
   @override
   String get kanbanEditCard => 'कार्ड संपादित करें';
+  @override
+  String get kanbanSetLimit => 'कार्ड सीमा तय करें…';
+  @override
+  String get kanbanClearLimit => 'सीमा हटाएँ';
+  @override
+  String get kanbanLimitHint => 'कॉलम में कार्डों की अधिकतम संख्या';
+  @override
+  String get kanbanCollapseColumn => 'कॉलम समेटें';
+  @override
+  String get kanbanExpandColumn => 'कॉलम फैलाएँ';
+  @override
+  String get kanbanUnsorted => 'कॉलम के बिना';
+  @override
+  String get kanbanQueryNoColumns =>
+      'बोर्ड के कॉलम तय करने के लिए frontmatter में columns: सूची जोड़ें।';
+  @override
+  String kanbanQueryEmpty(String tag) => 'अभी किसी नोट पर #$tag टैग नहीं है';
   @override
   String taskLinkOpenTooltip(String path) => '$path खोलें';
   @override

@@ -690,6 +690,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Затвори текущата бележка';
   @override
+  String get shortcutReopenTab => 'Отвори отново затворения раздел';
+  @override
   String get shortcutNextTab => 'Следваща отворена бележка';
   @override
   String get shortcutPreviousTab => 'Предишна отворена бележка';
@@ -1917,6 +1919,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get copyPathAction => 'Копирай пътя';
   @override
+  String get copyAsWikilinkAction => 'Копирай като вики връзка';
+  @override
   String get sidePanelTooltip => 'Покажи или скрий страничния панел';
   @override
   String get historyAllVersions => 'Всички версии';
@@ -2273,6 +2277,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Изнасяне на папка…';
   @override
+  String get exportSelectionName => 'Избрани';
+  @override
   String get exportLibraryTitle => 'Изнасяне на библиотеката…';
   @override
   String get exportNoteTitle => 'Изнасяне на бележката…';
@@ -2547,6 +2553,10 @@ final class BulgarianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Кошът е празен';
+  @override
+  String get trashFilterHint => 'Филтър по име';
+  @override
+  String get trashNoMatches => 'Няма съвпадения';
   @override
   String get trashEmptyAction => 'Изпразни коша';
   @override
@@ -4994,6 +5004,24 @@ final class BulgarianStrings extends Strings {
   String get kanbanEmptyColumn => 'Няма карти в тази колона';
   @override
   String get kanbanEditCard => 'Редактиране на карта';
+  @override
+  String get kanbanSetLimit => 'Задаване на лимит на картите…';
+  @override
+  String get kanbanClearLimit => 'Премахване на лимита';
+  @override
+  String get kanbanLimitHint => 'Най-много карти в колоната';
+  @override
+  String get kanbanCollapseColumn => 'Свиване на колоната';
+  @override
+  String get kanbanExpandColumn => 'Разгъване на колоната';
+  @override
+  String get kanbanUnsorted => 'Без колона';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Добавете списък columns: във frontmatter, за да зададете колоните на '
+      'таблото.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Още няма бележка с етикет #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Отвори $path';
   @override

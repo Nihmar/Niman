@@ -396,6 +396,7 @@ final class ShellCommands {
       AppCommand.toggleSidebar: selection.toggleSidebar,
       // The tabs are the wide layout's (#23); a phone has one note.
       AppCommand.closeTab: _closeShownTab,
+      AppCommand.reopenClosedTab: () => unawaited(workspace.reopenClosed()),
       AppCommand.nextTab: () => _cycleTab(1),
       AppCommand.previousTab: () => _cycleTab(-1),
       AppCommand.noteBack: () => unawaited(noteHistory.back()),

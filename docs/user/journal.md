@@ -238,8 +238,10 @@ the same time of day (`rem:16:30`) or, for a full `rem:2026-10-20T08:00`, the
 same number of days before or after it. Niman schedules the next two weeks of
 them — every occurrence in that window, with no count per event; only the
 system's cap on alarms, for the whole app, trims the set, soonest first — and
-renews them every time the app runs, so open it at least once every two weeks
-for them to go on. A skipped day (`except:`) has no reminder. How it works is in
+renews them every time the app runs — and, on Android and on an iPhone or
+iPad, in the background too (see [tasks](tasks.md#reminders)) — so on a phone
+the window keeps sliding without opening the app. On a desktop open it at
+least once every two weeks for them to go on. A skipped day (`except:`) has no reminder. How it works is in
 [tasks](tasks.md#reminders).
 
 Another tool that reads `calendar.txt` sees the event only on its first

@@ -684,6 +684,8 @@ final class FinnishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Sulje nykyinen muistiinpano';
   @override
+  String get shortcutReopenTab => 'Avaa suljettu välilehti uudelleen';
+  @override
   String get shortcutNextTab => 'Seuraava avoin muistiinpano';
   @override
   String get shortcutPreviousTab => 'Edellinen avoin muistiinpano';
@@ -1924,6 +1926,8 @@ final class FinnishStrings extends Strings {
   @override
   String get copyPathAction => 'Kopioi polku';
   @override
+  String get copyAsWikilinkAction => 'Kopioi wikilinkkinä';
+  @override
   String get sidePanelTooltip => 'Näytä tai piilota sivupaneeli';
   @override
   String get historyAllVersions => 'Kaikki versiot';
@@ -2273,6 +2277,8 @@ final class FinnishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Vie kansio…';
   @override
+  String get exportSelectionName => 'Valinta';
+  @override
   String get exportLibraryTitle => 'Vie kirjasto…';
   @override
   String get exportNoteTitle => 'Vie muistiinpano…';
@@ -2546,6 +2552,10 @@ final class FinnishStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Korisi on tyhjä';
+  @override
+  String get trashFilterHint => 'Suodata nimellä';
+  @override
+  String get trashNoMatches => 'Ei osumia';
   @override
   String get trashEmptyAction => 'Tyhjennä kori';
   @override
@@ -4999,6 +5009,25 @@ final class FinnishStrings extends Strings {
   String get kanbanEmptyColumn => 'Tässä sarakkeessa ei ole kortteja';
   @override
   String get kanbanEditCard => 'Muokkaa korttia';
+  @override
+  String get kanbanSetLimit => 'Aseta korttiraja…';
+  @override
+  String get kanbanClearLimit => 'Poista raja';
+  @override
+  String get kanbanLimitHint => 'Korttien enimmäismäärä sarakkeessa';
+  @override
+  String get kanbanCollapseColumn => 'Tiivistä sarake';
+  @override
+  String get kanbanExpandColumn => 'Laajenna sarake';
+  @override
+  String get kanbanUnsorted => 'Ei saraketta';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Lisää frontmatteriin columns:-luettelo, jolla määrität taulun '
+      'sarakkeet.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Millään muistiinpanolla ei ole vielä tunnistetta #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Avaa $path';
   @override

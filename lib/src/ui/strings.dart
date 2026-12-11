@@ -531,6 +531,7 @@ final class AppStrings {
   static String get shortcutNewAudio => _s.shortcutNewAudio;
   static String get shortcutToggleSidebar => _s.shortcutToggleSidebar;
   static String get shortcutCloseTab => _s.shortcutCloseTab;
+  static String get shortcutReopenTab => _s.shortcutReopenTab;
   static String get shortcutNextTab => _s.shortcutNextTab;
   static String get shortcutPreviousTab => _s.shortcutPreviousTab;
   static String get shortcutNoteBack => _s.shortcutNoteBack;
@@ -1312,6 +1313,7 @@ final class AppStrings {
   static String get tabCloseOthers => _s.tabCloseOthers;
   static String get tabCloseToRight => _s.tabCloseToRight;
   static String get copyPathAction => _s.copyPathAction;
+  static String get copyAsWikilinkAction => _s.copyAsWikilinkAction;
   static String get sidePanelTooltip => _s.sidePanelTooltip;
   static String get historyAllVersions => _s.historyAllVersions;
   static String get commandPaletteTitle => _s.commandPaletteTitle;
@@ -1499,6 +1501,7 @@ final class AppStrings {
   static String get exportFormatMarkdown => _s.exportFormatMarkdown;
   static String get exportFormatHtml => _s.exportFormatHtml;
   static String get exportFolderTitle => _s.exportFolderTitle;
+  static String get exportSelectionName => _s.exportSelectionName;
   static String get exportLibraryTitle => _s.exportLibraryTitle;
   static String get exportNoteTitle => _s.exportNoteTitle;
   static String get exportNoteOpenOne => _s.exportNoteOpenOne;
@@ -1636,6 +1639,8 @@ final class AppStrings {
 
   // Trash (M1).
   static String get trashEmpty => _s.trashEmpty;
+  static String get trashFilterHint => _s.trashFilterHint;
+  static String get trashNoMatches => _s.trashNoMatches;
   static String get trashEmptyAction => _s.trashEmptyAction;
   static String get trashEmptyConfirm => _s.trashEmptyConfirm;
   static String trashDeleteConfirm(String name) => _s.trashDeleteConfirm(name);
@@ -2521,6 +2526,14 @@ final class AppStrings {
   static String get kanbanLongPressHint => _s.kanbanLongPressHint;
   static String get kanbanEmptyColumn => _s.kanbanEmptyColumn;
   static String get kanbanEditCard => _s.kanbanEditCard;
+  static String get kanbanSetLimit => _s.kanbanSetLimit;
+  static String get kanbanClearLimit => _s.kanbanClearLimit;
+  static String get kanbanLimitHint => _s.kanbanLimitHint;
+  static String get kanbanCollapseColumn => _s.kanbanCollapseColumn;
+  static String get kanbanExpandColumn => _s.kanbanExpandColumn;
+  static String get kanbanUnsorted => _s.kanbanUnsorted;
+  static String get kanbanQueryNoColumns => _s.kanbanQueryNoColumns;
+  static String kanbanQueryEmpty(String tag) => _s.kanbanQueryEmpty(tag);
   static String taskLinkOpenTooltip(String path) =>
       _s.taskLinkOpenTooltip(path);
   static String get tasksForNoteTitle => _s.tasksForNoteTitle;

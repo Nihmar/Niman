@@ -12,7 +12,65 @@ const _ctrlAltN = SingleActivator(
   alt: true,
 );
 
+const _ctrlShiftT = SingleActivator(
+  LogicalKeyboardKey.keyT,
+  control: true,
+  shift: true,
+);
+
 void main() {
+  // #1452: Ctrl+Shift+T moved from typewriter mode to Reopen closed tab.
+  group('the key typewriter mode gave up', () {
+    test('a typewriter key the user chose is kept', () {
+      final stored = KeyMap.defaults
+          .withBinding(AppCommand.typewriterMode, _ctrlAltN)
+          .toJson();
+
+      final map = KeyMap.fromJson(stored);
+
+      expect(
+        KeyMap.sameKeys(map.bindingOf(AppCommand.typewriterMode)!, _ctrlAltN),
+        isTrue,
+      );
+      expect(
+        KeyMap.sameKeys(
+          map.bindingOf(AppCommand.reopenClosedTab)!,
+          _ctrlShiftT,
+        ),
+        isTrue,
+      );
+    });
+
+    test('a key the user put on another command stays theirs', () {
+      // As the settings page wrote it under the old default: the command
+      // moved there, the typewriter mode cleared off it.
+      final stored = const KeyMap({
+        AppCommand.newNote: _ctrlShiftT,
+        AppCommand.typewriterMode: null,
+      }).toJson();
+
+      final map = KeyMap.fromJson(stored);
+
+      expect(
+        KeyMap.sameKeys(map.bindingOf(AppCommand.newNote)!, _ctrlShiftT),
+        isTrue,
+      );
+      expect(map.bindingOf(AppCommand.reopenClosedTab), isNull);
+      expect(map.commandsOn(_ctrlShiftT), [AppCommand.newNote]);
+    });
+
+    test(
+      'a map that does not touch the key leaves it to Reopen closed tab',
+      () {
+        final map = KeyMap.fromJson(
+          KeyMap.defaults.withBinding(AppCommand.newNote, _ctrlAltN).toJson(),
+        );
+
+        expect(map.commandsOn(_ctrlShiftT), [AppCommand.reopenClosedTab]);
+      },
+    );
+  });
+
   test('untouched, every command has its shipped key', () {
     for (final shortcut in nimanAppShortcuts) {
       expect(KeyMap.defaults.bindingOf(shortcut.command), shortcut.activation);

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/library/note_ops.dart';
@@ -11,6 +12,8 @@ import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/settings_keys.dart';
 import 'package:niman/src/ui/settings_trash_history.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/trash_marked_bar.dart';
+import 'package:niman/src/ui/trash_marks.dart';
 import 'package:path/path.dart' as p;
 
 /// Lists trash items and supports restoring / permanent deletion.
@@ -20,6 +23,10 @@ import 'package:path/path.dart' as p;
 /// used to own is where every other screen puts *create* — and the
 /// auto-empty setting rides at the bottom, reachable from the screen
 /// it governs.
+///
+/// Several rows can be marked (#1456) — `Ctrl`/`Shift`+click on a desktop, a
+/// long press on a phone — and restored or deleted together; a field over
+/// the list keeps the rows whose name has what is typed in it.
 final class TrashScreen extends StatefulWidget {
   /// Creates the trash screen.
   const new({required this.controller, this.embedded = false, super.key});
@@ -40,6 +47,21 @@ final class _TrashScreenState extends State<TrashScreen> {
   List<TrashItem>? _items;
   int _autoEmptyDays = 0;
   bool _busy = false;
+  TrashMarks _marks = const TrashMarks();
+  final TextEditingController _filter = TextEditingController();
+
+  /// The height of what is over the list: the filter, or the marked rows'
+  /// bar in its place.
+  static const double _headHeight = 56;
+
+  /// The rows the filter leaves, in the order of the trash.
+  List<TrashItem> get _shown => trashMatching(_items ?? const [], _filter.text);
+
+  @override
+  void dispose() {
+    _filter.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -57,6 +79,7 @@ final class _TrashScreenState extends State<TrashScreen> {
       setState(() {
         _items = items;
         _autoEmptyDays = autoEmptyDays;
+        _marks = _marks.within([for (final item in _shown) item.name]);
       });
     }
   }
@@ -107,6 +130,92 @@ final class _TrashScreenState extends State<TrashScreen> {
     if (confirmed != true) return;
     await _act((item) => ops.deleteTrashPermanently(item.name), item);
   }
+
+  /// Restores every marked row, one after the other: one that fails does
+  /// not stop the others, and the failure is told once at the end.
+  Future<void> _restoreMarked() async {
+    final ops = widget.controller.ops;
+    if (ops == null || _marks.isEmpty) return;
+    await _actMarked(ops.restoreTrash);
+  }
+
+  /// Deletes every marked row for good, once asked.
+  Future<void> _deleteMarked() async {
+    final ops = widget.controller.ops;
+    if (ops == null || _marks.isEmpty) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(AppStrings.trashDeletePermanently),
+        content: Text(AppStrings.treeMarkedCount(_marks.length)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(AppStrings.actionCancel),
+          ),
+          TextButton(
+            key: const Key('trash-marked-delete-confirm'),
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(AppStrings.actionDelete),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await _actMarked(ops.deleteTrashPermanently);
+  }
+
+  Future<void> _actMarked(Future<void> Function(String name) action) async {
+    final names = _marks.names.toList();
+    setState(() => _busy = true);
+    var failed = 0;
+    for (final name in names) {
+      try {
+        await action(name);
+      } on Object catch (error) {
+        const AppLogger(name: 'trash')
+            .error('restore or delete of "$name" failed: $error');
+        failed++;
+      }
+    }
+    try {
+      await _load();
+    } finally {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _marks = const TrashMarks();
+        });
+        if (failed > 0) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(AppStrings.trashActionFailed)));
+        }
+      }
+    }
+  }
+
+  /// A tap on a row: with `Shift` the rows from the last marked, with `Ctrl`
+  /// or `⌘` this one, and — while any is marked — this one alone, as a
+  /// plain click on a checked list does.
+  void _tapRow(TrashItem item) {
+    final keyboard = HardwareKeyboard.instance;
+    if (keyboard.isShiftPressed) {
+      setState(
+        () => _marks = _marks.rangeTo(item.name, [
+          for (final shown in _shown) shown.name,
+        ]),
+      );
+    } else if (keyboard.isControlPressed ||
+        keyboard.isMetaPressed ||
+        !_marks.isEmpty) {
+      setState(() => _marks = _marks.toggled(item.name));
+    }
+  }
+
+  void _filterChanged(String _) => setState(
+    () => _marks = _marks.within([for (final item in _shown) item.name]),
+  );
 
   Future<void> _confirmEmptyTrash() async {
     final ops = widget.controller.ops;
@@ -261,16 +370,64 @@ final class _TrashScreenState extends State<TrashScreen> {
   /// draw, the page under its app bar and the window under its header.
   Widget _content(ThemeData theme, List<TrashItem>? items) {
     if (items == null) return const Center(child: CircularProgressIndicator());
+    final shown = _shown;
     return Column(
       children: [
+        if (items.isNotEmpty)
+          // The marked rows' bar covers the filter, in the room it has: the
+          // list below does not move when the first row is marked.
+          SizedBox(
+            height: _headHeight,
+            child: Stack(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                  child: TextField(
+                    key: const Key('trash-filter'),
+                    controller: _filter,
+                    onChanged: _filterChanged,
+                    decoration: InputDecoration(
+                      isDense: true,
+                      prefixIcon: const Icon(Icons.search),
+                      hintText: AppStrings.trashFilterHint,
+                      suffixIcon: _filter.text.isEmpty
+                          ? null
+                          : IconButton(
+                              key: const Key('trash-filter-clear'),
+                              tooltip: AppStrings.actionClear,
+                              icon: const Icon(Icons.close),
+                              onPressed: () {
+                                _filter.clear();
+                                _filterChanged('');
+                              },
+                            ),
+                    ),
+                  ),
+                ),
+                if (!_marks.isEmpty)
+                  Positioned.fill(
+                    child: TrashMarkedBar(
+                      count: _marks.length,
+                      busy: _busy,
+                      onRestore: _restoreMarked,
+                      onDelete: _deleteMarked,
+                      onClear: () =>
+                          setState(() => _marks = const TrashMarks()),
+                    ),
+                  ),
+              ],
+            ),
+          ),
         Expanded(
           child: items.isEmpty
               ? Center(child: Text(AppStrings.trashEmpty))
+              : shown.isEmpty
+              ? Center(child: Text(AppStrings.trashNoMatches))
               : ListView.separated(
-                  itemCount: items.length,
+                  itemCount: shown.length,
                   separatorBuilder: (context, _) => const Divider(height: 1),
                   itemBuilder: (context, index) {
-                    final item = items[index];
+                    final item = shown[index];
                     // The day, written the way the history screen
                     // writes it (today, yesterday, "12 Sep")
                     // rather than the ISO date the string happened
@@ -279,15 +436,36 @@ final class _TrashScreenState extends State<TrashScreen> {
                       item.deletedAt,
                       DateTime.now(),
                     );
+                    final marked = _marks.contains(item.name);
                     return ListTile(
+                      key: Key('trash-row-${item.name}'),
+                      selected: marked,
                       title: Text(item.name),
                       subtitle: Text(
                         '${_wasAt(item.originalPath)}\n$deletedOn',
                       ),
                       isThreeLine: true,
+                      onTap: () => _tapRow(item),
+                      onLongPress: () => setState(
+                        () => _marks = marked
+                            ? _marks
+                            : _marks.toggled(item.name),
+                      ),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
+                          // The mark's own slot, there whether or not any row
+                          // is marked: the text does not move when one is.
+                          SizedBox(
+                            width: 24,
+                            child: _marks.isEmpty
+                                ? null
+                                : Icon(
+                                    marked
+                                        ? Icons.check_box
+                                        : Icons.check_box_outline_blank,
+                                  ),
+                          ),
                           IconButton(
                             tooltip: AppStrings.actionRestore,
                             icon: const Icon(Icons.restore),

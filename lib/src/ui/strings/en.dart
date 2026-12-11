@@ -681,6 +681,8 @@ final class EnglishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Close the current note';
   @override
+  String get shortcutReopenTab => 'Reopen closed tab';
+  @override
   String get shortcutNextTab => 'Next open note';
   @override
   String get shortcutPreviousTab => 'Previous open note';
@@ -1889,6 +1891,8 @@ final class EnglishStrings extends Strings {
   @override
   String get copyPathAction => 'Copy path';
   @override
+  String get copyAsWikilinkAction => 'Copy as wikilink';
+  @override
   String get sidePanelTooltip => 'Show or hide the side panel';
   @override
   String get historyAllVersions => 'All versions';
@@ -2230,6 +2234,8 @@ final class EnglishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Export folder…';
   @override
+  String get exportSelectionName => 'Selection';
+  @override
   String get exportLibraryTitle => 'Export library…';
   @override
   String get exportNoteTitle => 'Export note…';
@@ -2502,6 +2508,10 @@ final class EnglishStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Trash is empty';
+  @override
+  String get trashFilterHint => 'Filter by name';
+  @override
+  String get trashNoMatches => 'No matches';
   @override
   String get trashEmptyAction => 'Empty trash';
   @override
@@ -4906,6 +4916,23 @@ final class EnglishStrings extends Strings {
   String get kanbanEmptyColumn => 'No cards in this column';
   @override
   String get kanbanEditCard => 'Edit card';
+  @override
+  String get kanbanSetLimit => 'Set card limit…';
+  @override
+  String get kanbanClearLimit => 'Clear the limit';
+  @override
+  String get kanbanLimitHint => 'Most cards in the column';
+  @override
+  String get kanbanCollapseColumn => 'Collapse column';
+  @override
+  String get kanbanExpandColumn => 'Expand column';
+  @override
+  String get kanbanUnsorted => 'No column';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Add a columns: list to the frontmatter to give the board its columns.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'No note has the tag #$tag yet';
   @override
   String taskLinkOpenTooltip(String path) => 'Open $path';
   @override
