@@ -23,12 +23,19 @@ import 'package:niman/src/workspace/workspace_tab.dart';
 
 /// What the right dock shows (#175).
 enum DockPane {
+  /// What the tidy rules would change in the note, a place at a time (#1464).
+  /// First on purpose: the dock's strip is laid out from its end, so a tab
+  /// added at the start moves none of the others under a thumb — the ones
+  /// after it keep their places, and the new one is the first cut off at the
+  /// narrowest dock.
+  lint,
+
   /// The note's headings.
   outline,
 
-  /// The note's misspelled words, with their suggestions (#712). Second:
-  /// the dock's strip shows its last tabs first, and this one sits beside
-  /// the outline wherever the panel can show (#1002).
+  /// The note's misspelled words, with their suggestions (#712). Right after
+  /// the outline: the dock's strip shows its last tabs first, and this one
+  /// sits beside the outline wherever the panel can show (#1002).
   spelling,
 
   /// The note's tags, and the notes that share them.
@@ -43,9 +50,6 @@ enum DockPane {
 
   /// The note's kept versions.
   history,
-
-  /// What the tidy rules would change in the note, a place at a time (#1464).
-  lint,
 
   /// The journal's calendar (#7): not the note's, the library's.
   journal,
