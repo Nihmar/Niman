@@ -1996,6 +1996,16 @@ final class MacedonianStrings extends Strings {
   @override
   String get journalRecent => 'Неодамнешни';
   @override
+  String journalStreak(int days) => 'Серија во денови: $days';
+  @override
+  String get journalOnThisDay => 'На овој ден';
+  @override
+  String get journalWeeklyReview => 'Неделен преглед';
+  @override
+  String get journalTasksDone => 'Завршени задачи';
+  @override
+  String get journalWeekEmpty => 'Ништо оваа недела';
+  @override
   String get journalNoEntry => 'Нема запис за овој ден';
   @override
   String get journalOpenEntry => 'Отвори';
@@ -2094,6 +2104,32 @@ final class MacedonianStrings extends Strings {
   String get notionImportTitle => 'Увези извоз од Notion';
   @override
   String get notionImportFailed => 'Извозот од Notion не можеше да се увезе';
+  @override
+  String get icsImportTitle => 'Увези настани од .ics датотека';
+  @override
+  String get icsExportTitle => 'Извези настани како .ics датотека';
+  @override
+  String icsImported(int count) => 'Увезени настани: $count';
+  @override
+  String icsDuplicates(int count) => 'Веќе во календарот: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Повторливи настани запишани ден по ден: $events, како $lines настани';
+  @override
+  String icsUnsupported(int count) =>
+      'Повторливи настани само на првиот ден: $count';
+  @override
+  String icsSkipped(int count) => 'Испуштени: $count';
+  @override
+  String get icsImportFailed => 'Таа датотека не можеше да се увезе';
+  @override
+  String icsExported(int count) => 'Извезени настани: $count';
+  @override
+  String get icsExportAll => 'Сите настани';
+  @override
+  String get icsExportRange => 'Избери период…';
+  @override
+  String get icsExportQuestion => 'Кои настани да се извезат?';
   @override
   String dropRejected(String names) =>
       'Тука се отвораат само Markdown датотеки, EPUB книги и папки: $names';
@@ -2970,6 +3006,21 @@ final class MacedonianStrings extends Strings {
   String get syncUrlHint =>
       'Папката мора да постои. Копирајте ја адресата како што ја '
       'прикажува серверот.';
+  @override
+  String get syncBackendWebdav => 'WebDAV сервер';
+  @override
+  String get syncBackendFolder => 'Локална папка';
+  @override
+  String get syncFolderLabel => 'Папка';
+  @override
+  String get syncFolderChoose => 'Избери папка…';
+  @override
+  String get syncFolderHint =>
+      'Папка на овој уред што друга алатка ја одржува синхронизирана — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Библиотеката се '
+      'синхронизира со неа како со сервер.';
+  @override
+  String get syncFolderRequired => 'Прво изберете папка';
   @override
   String get syncHttpWarning =>
       'Нешифрирана врска: во ред е преку VPN или во локална '
@@ -4839,6 +4890,36 @@ final class MacedonianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Уреди картичка';
   @override
+  String get highlightCardsAction => 'Направи картичка';
+  @override
+  String get highlightCardsCommand =>
+      'Направи картички од означеното во оваа книга…';
+  @override
+  String get highlightCardsTitle => 'Картички од означеното';
+  @override
+  String get highlightCardsCategory => 'Категорија на шпилот';
+  @override
+  String get highlightCardsExisting => 'Постоечки шпил…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Направени картички: $made · веќе постоеја: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Таа белешка не е шпил со картички';
+  @override
+  String get highlightCardsNone => 'Нема означено за картички';
+  @override
+  String get flashcardsSuspend => 'Суспендирај ја картичката';
+  @override
+  String get flashcardsResume => 'Продолжи ја картичката';
+  @override
+  String get flashcardsBury => 'Одложи до утре';
+  @override
+  String get flashcardsSuspended => 'Суспендирана';
+  @override
+  String get flashcardsBuried => 'Одложена';
+  @override
+  String get flashcardsLeech => 'Пиявица';
+  @override
   String get flashcardsSentence => 'Реченица';
   @override
   String get flashcardsEditNote =>
@@ -4917,6 +4998,19 @@ final class MacedonianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Белешка со type: flashcard е шпил картички.';
   @override
+  String get studyStatsTitle => 'Статистика';
+  @override
+  String get studyStatsForecast => 'За повторување во следните 14 дена';
+  @override
+  String get studyStatsReviewed =>
+      'Картички последен пат повторени во последните 14 дена';
+  @override
+  String studyStatsRetention(int percent) => 'Запомнето: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Серија во денови: $days';
+  @override
+  String get studyStatsToday => 'Денес';
+  @override
   String get studyOfferBody =>
       'Учење ги прикажува вашите шпилови. Да се прикаже во навигацијата?';
   @override
@@ -4926,6 +5020,12 @@ final class MacedonianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'По шпил. 0 не прикажува нови картички.';
+  @override
+  String get settingsSuspendLeeches => 'Суспендирај ги пиявиците';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Картичка заборавена $lapses пати се означува како пиявица; оваа опција '
+      'ја и суспендира.';
   @override
   String get settingsResetAllReviews => 'Ресетирај ги сите повторувања';
   @override

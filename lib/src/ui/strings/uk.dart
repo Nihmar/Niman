@@ -1981,6 +1981,16 @@ final class UkrainianStrings extends Strings {
   @override
   String get journalRecent => 'Нещодавні';
   @override
+  String journalStreak(int days) => 'Серія у днях: $days';
+  @override
+  String get journalOnThisDay => 'У цей день';
+  @override
+  String get journalWeeklyReview => 'Огляд тижня';
+  @override
+  String get journalTasksDone => 'Виконані завдання';
+  @override
+  String get journalWeekEmpty => 'Нічого цього тижня';
+  @override
   String get journalNoEntry => 'Немає запису на цей день';
   @override
   String get journalOpenEntry => 'Відкрити';
@@ -2079,6 +2089,32 @@ final class UkrainianStrings extends Strings {
   String get notionImportTitle => 'Імпорт експорту Notion';
   @override
   String get notionImportFailed => 'Не вдалося імпортувати експорт Notion';
+  @override
+  String get icsImportTitle => 'Імпортувати події з файлу .ics';
+  @override
+  String get icsExportTitle => 'Експортувати події у файл .ics';
+  @override
+  String icsImported(int count) => 'Імпортовано подій: $count';
+  @override
+  String icsDuplicates(int count) => 'Уже в календарі: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Повторювані події, записані по днях: $events, як $lines подій';
+  @override
+  String icsUnsupported(int count) =>
+      'Повторювані події лише в перший день: $count';
+  @override
+  String icsSkipped(int count) => 'Пропущено: $count';
+  @override
+  String get icsImportFailed => 'Не вдалося імпортувати цей файл';
+  @override
+  String icsExported(int count) => 'Експортовано подій: $count';
+  @override
+  String get icsExportAll => 'Усі події';
+  @override
+  String get icsExportRange => 'Вибрати період…';
+  @override
+  String get icsExportQuestion => 'Які події експортувати?';
   @override
   String dropRejected(String names) =>
       'Тут відкриваються лише файли Markdown, книги EPUB і теки: $names';
@@ -2958,6 +2994,21 @@ final class UkrainianStrings extends Strings {
   String get syncUrlHint =>
       'Папка має існувати. Скопіюйте адресу так, як її показує '
       'сервер.';
+  @override
+  String get syncBackendWebdav => 'Сервер WebDAV';
+  @override
+  String get syncBackendFolder => 'Локальна тека';
+  @override
+  String get syncFolderLabel => 'Тека';
+  @override
+  String get syncFolderChoose => 'Вибрати теку…';
+  @override
+  String get syncFolderHint =>
+      'Тека на цьому пристрої, яку синхронізує інший інструмент — Syncthing, '
+      'Dropbox, OneDrive, Google Drive. Бібліотека синхронізується з нею, як '
+      'із сервером.';
+  @override
+  String get syncFolderRequired => 'Спершу виберіть теку';
   @override
   String get syncHttpWarning =>
       'Незашифроване з’єднання: прийнятно через VPN або в '
@@ -4842,6 +4893,35 @@ final class UkrainianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Редагувати картку';
   @override
+  String get highlightCardsAction => 'Створити картку';
+  @override
+  String get highlightCardsCommand => 'Створити картки з виділень цієї книги…';
+  @override
+  String get highlightCardsTitle => 'Картки з виділень';
+  @override
+  String get highlightCardsCategory => 'Категорія колоди';
+  @override
+  String get highlightCardsExisting => 'Наявна колода…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Створено карток: $made · уже були: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ця нотатка не є колодою карток';
+  @override
+  String get highlightCardsNone => 'Немає виділень для карток';
+  @override
+  String get flashcardsSuspend => 'Призупинити картку';
+  @override
+  String get flashcardsResume => 'Відновити картку';
+  @override
+  String get flashcardsBury => 'Відкласти до завтра';
+  @override
+  String get flashcardsSuspended => 'Призупинено';
+  @override
+  String get flashcardsBuried => 'Відкладено';
+  @override
+  String get flashcardsLeech => "П'явка";
+  @override
   String get flashcardsSentence => 'Речення';
   @override
   String get flashcardsEditNote =>
@@ -4919,6 +4999,19 @@ final class UkrainianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Нотатка з type: flashcard — це колода карток.';
   @override
+  String get studyStatsTitle => 'Статистика';
+  @override
+  String get studyStatsForecast => 'До повторення в найближчі 14 днів';
+  @override
+  String get studyStatsReviewed =>
+      'Картки, востаннє повторені за останні 14 днів';
+  @override
+  String studyStatsRetention(int percent) => "Запам'ятано: $percent%";
+  @override
+  String studyStatsStreak(int days) => 'Серія у днях: $days';
+  @override
+  String get studyStatsToday => 'Сьогодні';
+  @override
   String get studyOfferBody =>
       'Навчання показує ваші колоди. Показати його в навігації?';
   @override
@@ -4927,6 +5020,12 @@ final class UkrainianStrings extends Strings {
   String get settingsNewCardsPerDay => 'Нових карток на день';
   @override
   String get settingsNewCardsPerDayHint => 'На колоду. 0 — без нових карток.';
+  @override
+  String get settingsSuspendLeeches => "Призупиняти п'явки";
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      "Картка, забута $lapses разів, позначається як п'явка; цей параметр "
+      'також призупиняє її.';
   @override
   String get settingsResetAllReviews => 'Скинути всі повторення';
   @override

@@ -73,6 +73,27 @@ and the date picker follow the same day.
 The **+** button on the phone's Files tab starts with *Today's journal
 entry*.
 
+## Streak, on this day and the weekly review
+
+Under the calendar the journal says three things of the entries you have,
+and keeps nothing new for them — they are read from the entries, the
+calendar file and `done.txt`:
+
+- **The streak**: the days in a row, ending today, with an entry. While
+  today's entry is not written yet the streak still counts up to
+  yesterday; a day without one ends it. Nothing shows at zero.
+- **On this day**: the entries of the same date in earlier years, newest
+  first (up to five), each with its first words; a tap opens it. A 29th of
+  February finds only the leap years.
+- **Weekly review**: a week at a time — the week of today at first, the
+  arrows moving by weeks, the first day being the library's
+  (**Settings → Appearance → First day of the week**) — with each day's
+  entry (its first words; a tap opens it), its events from
+  [calendar.txt](#the-days-events) and the tasks completed on it
+  (`done.txt`). Days with none of the three are left out; a week with
+  nothing says so. The events and the tasks done appear only while the
+  library has the calendar and the todo list on.
+
 ## The day's events
 
 The **Events** section, event reminders and **Add event** need the Calendar
@@ -123,6 +144,44 @@ read.
 
 The **Events today** tile on the Home shows today's goals over its
 events, and opens the journal on that day.
+
+## Import and export (.ics)
+
+**Settings → Maintenance → Import events from an .ics file** adds the
+events of a calendar file — from Google Calendar, Apple Calendar,
+Outlook, Thunderbird — to `calendar.txt`; **Export events as an .ics
+file** writes them out, all of them or the days of a range you pick (a
+repeating event is in a range when one of its days is).
+
+An import only adds. Every line of `calendar.txt` it does not need to touch
+keeps its bytes, an event already in the file (the same day, time and
+text) is not written twice, so importing the same file again adds nothing,
+and a day with no line gets one in date order. What it reads of an event:
+its day, its time and end, its title (a `.` or `;` that would close the
+event early is dropped from it), the days it skips, and its first alarm
+before the start as `rem:`. The description, the place and the guests are
+not kept.
+
+- **Times**: a time ending in `Z` is converted to this device's clock; a
+  time with a zone name, or none, is read as the clock on the wall there —
+  Niman has no time zone database, so an event in another zone keeps the
+  hour it was written with. An event that ends on another day is written
+  with its start alone; an all-day event of several days is one line a day.
+- **Repeating events** become a `rec:` where the file has one for the rule:
+  every N days, weeks (on listed weekdays), months (on the day it starts
+  on, up to the 28th, or on its second Tuesday, last Friday…) and years,
+  with `UNTIL` or `COUNT` as `until:` and `EXDATE` as `except:`; an
+  occurrence the file changed takes its day out of the series. A rule the
+  file cannot say — a day of the month other than the start's, several of
+  them, the 31st — is **written day by day** over the next year (at most
+  500 days), and the import says how many events that came to. A rule
+  Niman cannot read at all (an hourly one, a position in the set, a week
+  number) is kept on its first day, and the import says so too.
+- **Export**: a time is written as the clock on the line, floating, or UTC
+  when the line says `Z`; `rec:`, `until:` and `except:` are an `RRULE`
+  and `EXDATE`, a `rem:` an alarm. Goals — a week's, a month's, a year's —
+  are not events and are left out; every N business days (`rec:3b`) has no
+  `.ics` rule and is written once.
 
 ## Recurring events
 

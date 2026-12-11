@@ -2002,6 +2002,16 @@ final class DutchStrings extends Strings {
   @override
   String get journalRecent => 'Recent';
   @override
+  String journalStreak(int days) => 'Reeks in dagen: $days';
+  @override
+  String get journalOnThisDay => 'Op deze dag';
+  @override
+  String get journalWeeklyReview => 'Weekoverzicht';
+  @override
+  String get journalTasksDone => 'Voltooide taken';
+  @override
+  String get journalWeekEmpty => 'Niets deze week';
+  @override
   String get journalNoEntry => 'Geen notitie voor deze dag';
   @override
   String get journalOpenEntry => 'Openen';
@@ -2102,6 +2112,33 @@ final class DutchStrings extends Strings {
   String get notionImportTitle => 'Notion-export importeren';
   @override
   String get notionImportFailed => 'Notion-export kon niet worden geïmporteerd';
+  @override
+  String get icsImportTitle => 'Afspraken importeren uit een .ics-bestand';
+  @override
+  String get icsExportTitle => 'Afspraken exporteren als .ics-bestand';
+  @override
+  String icsImported(int count) => 'Geïmporteerde afspraken: $count';
+  @override
+  String icsDuplicates(int count) => 'Al in de agenda: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Terugkerende afspraken dag voor dag geschreven: $events, als $lines '
+      'afspraken';
+  @override
+  String icsUnsupported(int count) =>
+      'Terugkerende afspraken alleen op de eerste dag: $count';
+  @override
+  String icsSkipped(int count) => 'Overgeslagen: $count';
+  @override
+  String get icsImportFailed => 'Dat bestand kon niet worden geïmporteerd';
+  @override
+  String icsExported(int count) => 'Geëxporteerde afspraken: $count';
+  @override
+  String get icsExportAll => 'Alle afspraken';
+  @override
+  String get icsExportRange => 'Kies een periode…';
+  @override
+  String get icsExportQuestion => 'Welke afspraken wil je exporteren?';
   @override
   String dropRejected(String names) =>
       'Hier openen alleen Markdown-bestanden, EPUB-boeken en mappen: $names';
@@ -2985,6 +3022,21 @@ final class DutchStrings extends Strings {
   String get syncUrlHint =>
       'De map moet al bestaan. Kopieer het adres zoals de server '
       'het toont.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-server';
+  @override
+  String get syncBackendFolder => 'Lokale map';
+  @override
+  String get syncFolderLabel => 'Map';
+  @override
+  String get syncFolderChoose => 'Kies een map…';
+  @override
+  String get syncFolderHint =>
+      'Een map op dit apparaat die een ander programma gesynchroniseerd houdt '
+      '— Syncthing, Dropbox, OneDrive, Google Drive. De bibliotheek wordt '
+      'ermee gesynchroniseerd zoals met een server.';
+  @override
+  String get syncFolderRequired => 'Kies eerst een map';
   @override
   String get syncHttpWarning =>
       'Onversleutelde verbinding: prima via een VPN of op je '
@@ -4857,6 +4909,36 @@ final class DutchStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Kaart bewerken';
   @override
+  String get highlightCardsAction => 'Kaart maken';
+  @override
+  String get highlightCardsCommand =>
+      'Kaarten maken van de markeringen van dit boek…';
+  @override
+  String get highlightCardsTitle => 'Kaarten van markeringen';
+  @override
+  String get highlightCardsCategory => 'Categorie van de stapel';
+  @override
+  String get highlightCardsExisting => 'Een bestaande stapel…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Gemaakte kaarten: $made · al aanwezig: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Die notitie is geen kaartenstapel';
+  @override
+  String get highlightCardsNone => 'Geen markering om kaarten van te maken';
+  @override
+  String get flashcardsSuspend => 'Kaart opschorten';
+  @override
+  String get flashcardsResume => 'Kaart hervatten';
+  @override
+  String get flashcardsBury => 'Uitstellen tot morgen';
+  @override
+  String get flashcardsSuspended => 'Opgeschort';
+  @override
+  String get flashcardsBuried => 'Uitgesteld';
+  @override
+  String get flashcardsLeech => 'Bloedzuiger';
+  @override
   String get flashcardsSentence => 'Zin';
   @override
   String get flashcardsEditNote =>
@@ -4940,6 +5022,19 @@ final class DutchStrings extends Strings {
   String get studyEmptyHint =>
       'Een notitie met type: flashcard is een stapel kaarten.';
   @override
+  String get studyStatsTitle => 'Statistieken';
+  @override
+  String get studyStatsForecast => 'Te herhalen in de komende 14 dagen';
+  @override
+  String get studyStatsReviewed =>
+      'Kaarten voor het laatst herhaald in de afgelopen 14 dagen';
+  @override
+  String studyStatsRetention(int percent) => 'Onthouden: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Reeks in dagen: $days';
+  @override
+  String get studyStatsToday => 'Vandaag';
+  @override
   String get studyOfferBody =>
       'Studeren toont je stapels. Tonen in de navigatie?';
   @override
@@ -4949,6 +5044,12 @@ final class DutchStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Per stapel. 0 toont geen nieuwe kaarten.';
+  @override
+  String get settingsSuspendLeeches => 'Bloedzuigers opschorten';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Een kaart die $lapses keer is vergeten, wordt als bloedzuiger '
+      'gemarkeerd; deze optie schort hem ook op.';
   @override
   String get settingsResetAllReviews => 'Alle herhalingen resetten';
   @override

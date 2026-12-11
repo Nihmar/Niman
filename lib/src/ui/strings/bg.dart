@@ -1995,6 +1995,16 @@ final class BulgarianStrings extends Strings {
   @override
   String get journalRecent => 'Скорошни';
   @override
+  String journalStreak(int days) => 'Серия в дни: $days';
+  @override
+  String get journalOnThisDay => 'В този ден';
+  @override
+  String get journalWeeklyReview => 'Преглед на седмицата';
+  @override
+  String get journalTasksDone => 'Изпълнени задачи';
+  @override
+  String get journalWeekEmpty => 'Нищо тази седмица';
+  @override
   String get journalNoEntry => 'Няма запис за този ден';
   @override
   String get journalOpenEntry => 'Отвори';
@@ -2094,6 +2104,32 @@ final class BulgarianStrings extends Strings {
   @override
   String get notionImportFailed =>
       'Експортът от Notion не можа да се импортира';
+  @override
+  String get icsImportTitle => 'Импортиране на събития от .ics файл';
+  @override
+  String get icsExportTitle => 'Експортиране на събития като .ics файл';
+  @override
+  String icsImported(int count) => 'Импортирани събития: $count';
+  @override
+  String icsDuplicates(int count) => 'Вече в календара: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Повтарящи се събития, записани ден по ден: $events, като $lines събития';
+  @override
+  String icsUnsupported(int count) =>
+      'Повтарящи се събития само в първия ден: $count';
+  @override
+  String icsSkipped(int count) => 'Пропуснати: $count';
+  @override
+  String get icsImportFailed => 'Този файл не можа да бъде импортиран';
+  @override
+  String icsExported(int count) => 'Експортирани събития: $count';
+  @override
+  String get icsExportAll => 'Всички събития';
+  @override
+  String get icsExportRange => 'Избор на период…';
+  @override
+  String get icsExportQuestion => 'Кои събития да се експортират?';
   @override
   String dropRejected(String names) =>
       'Тук се отварят само Markdown файлове, EPUB книги и папки: $names';
@@ -2971,6 +3007,21 @@ final class BulgarianStrings extends Strings {
   String get syncUrlHint =>
       'Папката трябва да съществува. Копирайте адреса така, '
       'както го показва сървърът.';
+  @override
+  String get syncBackendWebdav => 'WebDAV сървър';
+  @override
+  String get syncBackendFolder => 'Локална папка';
+  @override
+  String get syncFolderLabel => 'Папка';
+  @override
+  String get syncFolderChoose => 'Избор на папка…';
+  @override
+  String get syncFolderHint =>
+      'Папка на това устройство, която друго приложение държи синхронизирана — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Библиотеката се '
+      'синхронизира с нея като със сървър.';
+  @override
+  String get syncFolderRequired => 'Първо изберете папка';
   @override
   String get syncHttpWarning =>
       'Нешифрована връзка: подходяща през VPN или в локалната ви '
@@ -4834,6 +4885,36 @@ final class BulgarianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Редактиране на карта';
   @override
+  String get highlightCardsAction => 'Създай карта';
+  @override
+  String get highlightCardsCommand =>
+      'Създай карти от маркираното в тази книга…';
+  @override
+  String get highlightCardsTitle => 'Карти от маркираното';
+  @override
+  String get highlightCardsCategory => 'Категория на тестето';
+  @override
+  String get highlightCardsExisting => 'Съществуващо тесте…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Създадени карти: $made · вече налични: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Тази бележка не е тесте с карти';
+  @override
+  String get highlightCardsNone => 'Няма маркирани пасажи за карти';
+  @override
+  String get flashcardsSuspend => 'Спри картата';
+  @override
+  String get flashcardsResume => 'Възобнови картата';
+  @override
+  String get flashcardsBury => 'Отложи до утре';
+  @override
+  String get flashcardsSuspended => 'Спряна';
+  @override
+  String get flashcardsBuried => 'Отложена';
+  @override
+  String get flashcardsLeech => 'Пиявица';
+  @override
   String get flashcardsSentence => 'Изречение';
   @override
   String get flashcardsEditNote =>
@@ -4915,6 +4996,19 @@ final class BulgarianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Бележка с type: flashcard е тесте с карти.';
   @override
+  String get studyStatsTitle => 'Статистика';
+  @override
+  String get studyStatsForecast => 'За преговор през следващите 14 дни';
+  @override
+  String get studyStatsReviewed =>
+      'Карти, последно преговорени през последните 14 дни';
+  @override
+  String studyStatsRetention(int percent) => 'Запомнени: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Серия в дни: $days';
+  @override
+  String get studyStatsToday => 'Днес';
+  @override
   String get studyOfferBody =>
       'Учене показва тестетата ви. Да се покаже ли в навигацията?';
   @override
@@ -4923,6 +5017,12 @@ final class BulgarianStrings extends Strings {
   String get settingsNewCardsPerDay => 'Нови карти на ден';
   @override
   String get settingsNewCardsPerDayHint => 'За тесте. 0 не показва нови карти.';
+  @override
+  String get settingsSuspendLeeches => 'Спиране на пиявиците';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Карта, забравена $lapses пъти, се отбелязва като пиявица; тази опция я '
+      'и спира.';
   @override
   String get settingsResetAllReviews => 'Нулиране на всички прегледи';
   @override

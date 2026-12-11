@@ -1951,6 +1951,16 @@ final class HindiStrings extends Strings {
   @override
   String get journalRecent => 'हाल की';
   @override
+  String journalStreak(int days) => 'दिनों में लगातार क्रम: $days';
+  @override
+  String get journalOnThisDay => 'इस दिन';
+  @override
+  String get journalWeeklyReview => 'साप्ताहिक समीक्षा';
+  @override
+  String get journalTasksDone => 'पूरे किए गए कार्य';
+  @override
+  String get journalWeekEmpty => 'इस सप्ताह कुछ नहीं';
+  @override
   String get journalNoEntry => 'इस दिन की कोई प्रविष्टि नहीं';
   @override
   String get journalOpenEntry => 'खोलें';
@@ -2044,6 +2054,32 @@ final class HindiStrings extends Strings {
   String get notionImportTitle => 'Notion निर्यात आयात करें';
   @override
   String get notionImportFailed => 'Notion निर्यात आयात नहीं हो सका';
+  @override
+  String get icsImportTitle => '.ics फ़ाइल से इवेंट आयात करें';
+  @override
+  String get icsExportTitle => 'इवेंट को .ics फ़ाइल के रूप में निर्यात करें';
+  @override
+  String icsImported(int count) => 'आयात किए गए इवेंट: $count';
+  @override
+  String icsDuplicates(int count) => 'कैलेंडर में पहले से: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'दिन-प्रतिदिन लिखे गए दोहराए जाने वाले इवेंट: $events, कुल $lines इवेंट';
+  @override
+  String icsUnsupported(int count) =>
+      'केवल पहले दिन रखे गए दोहराए जाने वाले इवेंट: $count';
+  @override
+  String icsSkipped(int count) => 'छोड़े गए: $count';
+  @override
+  String get icsImportFailed => 'वह फ़ाइल आयात नहीं की जा सकी';
+  @override
+  String icsExported(int count) => 'निर्यात किए गए इवेंट: $count';
+  @override
+  String get icsExportAll => 'सभी इवेंट';
+  @override
+  String get icsExportRange => 'अवधि चुनें…';
+  @override
+  String get icsExportQuestion => 'कौन-से इवेंट निर्यात करने हैं?';
   @override
   String dropRejected(String names) =>
       'यहाँ केवल Markdown फ़ाइलें, EPUB किताबें और फ़ोल्डर खुलते हैं: $names';
@@ -2911,6 +2947,21 @@ final class HindiStrings extends Strings {
   String get syncUrlHint =>
       'फ़ोल्डर पहले से मौजूद होना चाहिए। पता वैसे ही कॉपी करें '
       'जैसे सर्वर उसे दिखाता है।';
+  @override
+  String get syncBackendWebdav => 'WebDAV सर्वर';
+  @override
+  String get syncBackendFolder => 'स्थानीय फ़ोल्डर';
+  @override
+  String get syncFolderLabel => 'फ़ोल्डर';
+  @override
+  String get syncFolderChoose => 'फ़ोल्डर चुनें…';
+  @override
+  String get syncFolderHint =>
+      'इस डिवाइस का एक फ़ोल्डर जिसे कोई और टूल सिंक में रखता है — Syncthing, '
+      'Dropbox, OneDrive, Google Drive। लाइब्रेरी इसके साथ वैसे ही सिंक होती '
+      'है जैसे सर्वर के साथ।';
+  @override
+  String get syncFolderRequired => 'पहले एक फ़ोल्डर चुनें';
   @override
   String get syncHttpWarning =>
       'बिना एन्क्रिप्शन का कनेक्शन: VPN पर या आपके लोकल नेटवर्क '
@@ -4750,6 +4801,35 @@ final class HindiStrings extends Strings {
   @override
   String get flashcardsEditCard => 'कार्ड संपादित करें';
   @override
+  String get highlightCardsAction => 'कार्ड बनाएँ';
+  @override
+  String get highlightCardsCommand => 'इस पुस्तक की हाइलाइट से कार्ड बनाएँ…';
+  @override
+  String get highlightCardsTitle => 'हाइलाइट से कार्ड';
+  @override
+  String get highlightCardsCategory => 'डेक की श्रेणी';
+  @override
+  String get highlightCardsExisting => 'मौजूदा डेक…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'बनाए गए कार्ड: $made · पहले से मौजूद: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'वह नोट कार्ड का डेक नहीं है';
+  @override
+  String get highlightCardsNone => 'कार्ड बनाने के लिए कोई हाइलाइट नहीं';
+  @override
+  String get flashcardsSuspend => 'कार्ड स्थगित करें';
+  @override
+  String get flashcardsResume => 'कार्ड फिर शुरू करें';
+  @override
+  String get flashcardsBury => 'कल तक के लिए टालें';
+  @override
+  String get flashcardsSuspended => 'स्थगित';
+  @override
+  String get flashcardsBuried => 'टाली गई';
+  @override
+  String get flashcardsLeech => 'अड़ियल कार्ड';
+  @override
   String get flashcardsSentence => 'वाक्य';
   @override
   String get flashcardsEditNote =>
@@ -4830,6 +4910,19 @@ final class HindiStrings extends Strings {
   @override
   String get studyEmptyHint => 'type: flashcard वाला नोट कार्डों का एक डेक है।';
   @override
+  String get studyStatsTitle => 'आँकड़े';
+  @override
+  String get studyStatsForecast => 'अगले 14 दिनों में दोहराने के लिए';
+  @override
+  String get studyStatsReviewed =>
+      'पिछले 14 दिनों में आख़िरी बार दोहराए गए कार्ड';
+  @override
+  String studyStatsRetention(int percent) => 'याद: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'दिनों में लगातार क्रम: $days';
+  @override
+  String get studyStatsToday => 'आज';
+  @override
   String get studyOfferBody =>
       'अध्ययन आपके डेक दिखाता है। क्या इसे नेविगेशन में दिखाएँ?';
   @override
@@ -4839,6 +4932,12 @@ final class HindiStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'प्रति डेक। 0 कोई नया कार्ड नहीं दिखाता।';
+  @override
+  String get settingsSuspendLeeches => 'अड़ियल कार्ड स्थगित करें';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      '$lapses बार भूला गया कार्ड अड़ियल के रूप में चिह्नित होता है; यह विकल्प '
+      'उसे स्थगित भी करता है।';
   @override
   String get settingsResetAllReviews => 'सभी दोहराव रीसेट करें';
   @override

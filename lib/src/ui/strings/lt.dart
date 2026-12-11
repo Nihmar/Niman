@@ -1981,6 +1981,16 @@ final class LithuanianStrings extends Strings {
   @override
   String get journalRecent => 'Naujausi';
   @override
+  String journalStreak(int days) => 'Serija dienomis: $days';
+  @override
+  String get journalOnThisDay => 'Šią dieną';
+  @override
+  String get journalWeeklyReview => 'Savaitės apžvalga';
+  @override
+  String get journalTasksDone => 'Atliktos užduotys';
+  @override
+  String get journalWeekEmpty => 'Šią savaitę nieko';
+  @override
   String get journalNoEntry => 'Šiai dienai įrašo nėra';
   @override
   String get journalOpenEntry => 'Atverti';
@@ -2077,6 +2087,33 @@ final class LithuanianStrings extends Strings {
   String get notionImportTitle => 'Importuoti „Notion“ eksportą';
   @override
   String get notionImportFailed => 'Nepavyko importuoti Notion eksporto';
+  @override
+  String get icsImportTitle => 'Importuoti įvykius iš .ics failo';
+  @override
+  String get icsExportTitle => 'Eksportuoti įvykius į .ics failą';
+  @override
+  String icsImported(int count) => 'Importuota įvykių: $count';
+  @override
+  String icsDuplicates(int count) => 'Jau kalendoriuje: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Pasikartojantys įvykiai, surašyti dieną po dienos: $events, iš viso '
+      '$lines įvykių';
+  @override
+  String icsUnsupported(int count) =>
+      'Pasikartojantys įvykiai tik pirmą dieną: $count';
+  @override
+  String icsSkipped(int count) => 'Praleista: $count';
+  @override
+  String get icsImportFailed => 'Šio failo nepavyko importuoti';
+  @override
+  String icsExported(int count) => 'Eksportuota įvykių: $count';
+  @override
+  String get icsExportAll => 'Visi įvykiai';
+  @override
+  String get icsExportRange => 'Pasirinkti laikotarpį…';
+  @override
+  String get icsExportQuestion => 'Kuriuos įvykius eksportuoti?';
   @override
   String dropRejected(String names) =>
       'Čia atidaromi tik Markdown failai, EPUB knygos ir aplankai: $names';
@@ -2955,6 +2992,21 @@ final class LithuanianStrings extends Strings {
   String get syncUrlHint =>
       'Katalogas turi egzistuoti. Nukopijuokite adresą taip, '
       'kaip jį rodo serveris.';
+  @override
+  String get syncBackendWebdav => 'WebDAV serveris';
+  @override
+  String get syncBackendFolder => 'Vietinis aplankas';
+  @override
+  String get syncFolderLabel => 'Aplankas';
+  @override
+  String get syncFolderChoose => 'Pasirinkti aplanką…';
+  @override
+  String get syncFolderHint =>
+      'Šio įrenginio aplankas, kurį sinchronizuotą laiko kita priemonė — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteka su juo '
+      'sinchronizuojama kaip su serveriu.';
+  @override
+  String get syncFolderRequired => 'Pirmiausia pasirinkite aplanką';
   @override
   String get syncHttpWarning =>
       'Nešifruotas ryšys: tinka per VPN arba vietiniame tinkle.';
@@ -4845,6 +4897,36 @@ final class LithuanianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Redaguoti kortelę';
   @override
+  String get highlightCardsAction => 'Sukurti kortelę';
+  @override
+  String get highlightCardsCommand =>
+      'Sukurti korteles iš šios knygos paryškinimų…';
+  @override
+  String get highlightCardsTitle => 'Kortelės iš paryškinimų';
+  @override
+  String get highlightCardsCategory => 'Kaladės kategorija';
+  @override
+  String get highlightCardsExisting => 'Esama kaladė…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Sukurta kortelių: $made · jau buvo: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ši pastaba nėra kortelių kaladė';
+  @override
+  String get highlightCardsNone => 'Nėra paryškinimų kortelėms';
+  @override
+  String get flashcardsSuspend => 'Sustabdyti kortelę';
+  @override
+  String get flashcardsResume => 'Atnaujinti kortelę';
+  @override
+  String get flashcardsBury => 'Atidėti iki rytoj';
+  @override
+  String get flashcardsSuspended => 'Sustabdyta';
+  @override
+  String get flashcardsBuried => 'Atidėta';
+  @override
+  String get flashcardsLeech => 'Dėlė';
+  @override
   String get flashcardsSentence => 'Sakinys';
   @override
   String get flashcardsEditNote =>
@@ -4923,6 +5005,19 @@ final class LithuanianStrings extends Strings {
   String get studyEmptyHint =>
       'Užrašas su type: flashcard yra kortelių kaladė.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Kartoti per artimiausias 14 dienų';
+  @override
+  String get studyStatsReviewed =>
+      'Kortelės, paskutinį kartą kartotos per pastarąsias 14 dienų';
+  @override
+  String studyStatsRetention(int percent) => 'Įsiminta: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Serija dienomis: $days';
+  @override
+  String get studyStatsToday => 'Šiandien';
+  @override
   String get studyOfferBody =>
       'Mokymasis rodo jūsų kaladės. Rodyti jį naršymo juostoje?';
   @override
@@ -4931,6 +5026,12 @@ final class LithuanianStrings extends Strings {
   String get settingsNewCardsPerDay => 'Naujų kortelių per dieną';
   @override
   String get settingsNewCardsPerDayHint => 'Kaladei. 0 nerodo naujų kortelių.';
+  @override
+  String get settingsSuspendLeeches => 'Sustabdyti dėles';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Kortelė, užmiršta $lapses kartus, pažymima kaip dėlė; ši parinktis ją '
+      'ir sustabdo.';
   @override
   String get settingsResetAllReviews => 'Atstatyti visus kartojimus';
   @override

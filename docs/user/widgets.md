@@ -14,12 +14,20 @@ short setup dialog: pick the library from the ones you have open
 
 ## Niman Todos
 
+- **Filter:** the setup dialog asks, after the library, which tasks the
+  widget shows: the `+project`, `@context` and `#tag` words a task must
+  **all** carry — the list's own token chips, AND-ed — separated by
+  spaces (`+work @desk`). Empty, or **All tasks**, shows every open task.
+  The header's `N open` counts the tasks the filter lets through, and
+  ticking one in the widget keeps the filter. Reconfigure the widget (see
+  below) to change it; the setup dialog shows the filter it has. A saved
+  filter, a due range and a sort are not offered yet.
 - **Sections:** the open tasks are grouped as the Todo tab does when
   sorted by due date — **Overdue**, **Today**, **Next 7 days**,
   **Later**, **No date** — each heading with its count. A section with no
   task is not shown. Within a section the order is the tab's: due date,
   ties broken by priority (`(A)` first). The widget has no Done section
-  (open tasks only), no sort and no filter of its own, and it always
+  (open tasks only) and no sort of its own, and it always
   shows every section open: a heading is not a button, so folding a
   section in the app does not fold it here. The list scrolls and holds up
   to 100 tasks; a section's count is the number of tasks listed under it,
@@ -76,8 +84,14 @@ library open and says so, and the tap opens nothing.
 All three wear the app theme (brightness, palette and, for the Overdue
 heading, the palette's error color) and refresh when
 the app resumes or the files they show change. To point an instance
-at another library or note, remove the widget and place it again —
-there is no in-place reconfiguration yet.
+at another library or note, **reconfigure it in place**: on Android 9
+and later, long-press the widget and choose **Reconfigure** (some
+launchers call it *Widget settings*), which runs the same setup dialog;
+the widget keeps its place and size, and takes the new choice the next
+time the app refreshes the widgets — when you next open it. A widget
+moved to another library shows that library's data once that library is
+open. (There is no reconfiguring on older launchers that do not offer it:
+remove the widget and place it again.)
 
 ## On a Mac and an iPhone
 

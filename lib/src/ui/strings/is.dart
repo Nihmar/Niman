@@ -1982,6 +1982,16 @@ final class IcelandicStrings extends Strings {
   @override
   String get journalRecent => 'Nýlegt';
   @override
+  String journalStreak(int days) => 'Röð í dögum: $days';
+  @override
+  String get journalOnThisDay => 'Á þessum degi';
+  @override
+  String get journalWeeklyReview => 'Vikuyfirlit';
+  @override
+  String get journalTasksDone => 'Lokin verkefni';
+  @override
+  String get journalWeekEmpty => 'Ekkert þessa viku';
+  @override
   String get journalNoEntry => 'Engin færsla fyrir þennan dag';
   @override
   String get journalOpenEntry => 'Opna';
@@ -2078,6 +2088,33 @@ final class IcelandicStrings extends Strings {
   @override
   String get notionImportFailed =>
       'Ekki tókst að flytja inn Notion-útflutninginn';
+  @override
+  String get icsImportTitle => 'Flytja inn viðburði úr .ics skrá';
+  @override
+  String get icsExportTitle => 'Flytja út viðburði sem .ics skrá';
+  @override
+  String icsImported(int count) => 'Innfluttir viðburðir: $count';
+  @override
+  String icsDuplicates(int count) => 'Þegar í dagatalinu: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Endurtekin viðburðir skrifaðir dag fyrir dag: $events, sem $lines '
+      'viðburðir';
+  @override
+  String icsUnsupported(int count) =>
+      'Endurtekin viðburðir aðeins á fyrsta degi: $count';
+  @override
+  String icsSkipped(int count) => 'Sleppt: $count';
+  @override
+  String get icsImportFailed => 'Ekki tókst að flytja þá skrá inn';
+  @override
+  String icsExported(int count) => 'Útfluttir viðburðir: $count';
+  @override
+  String get icsExportAll => 'Allir viðburðir';
+  @override
+  String get icsExportRange => 'Veldu tímabil…';
+  @override
+  String get icsExportQuestion => 'Hvaða viðburði viltu flytja út?';
   @override
   String dropRejected(String names) =>
       'Hér opnast aðeins Markdown-skrár, EPUB-bækur og möppur: $names';
@@ -2943,6 +2980,21 @@ final class IcelandicStrings extends Strings {
   String get syncUrlHint =>
       'Mappan verður að vera til. Afritaðu slóðina eins og '
       'netþjónninn sýnir hana.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-þjónn';
+  @override
+  String get syncBackendFolder => 'Staðbundin mappa';
+  @override
+  String get syncFolderLabel => 'Mappa';
+  @override
+  String get syncFolderChoose => 'Veldu möppu…';
+  @override
+  String get syncFolderHint =>
+      'Mappa á þessu tæki sem annað tól heldur samstilltri — Syncthing, '
+      'Dropbox, OneDrive, Google Drive. Safnið er samstillt við hana eins og '
+      'við þjón.';
+  @override
+  String get syncFolderRequired => 'Veldu fyrst möppu';
   @override
   String get syncHttpWarning =>
       'Ódulkóðuð tenging: í lagi um VPN eða á staðarnetinu þínu.';
@@ -4801,6 +4853,36 @@ final class IcelandicStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Breyta korti';
   @override
+  String get highlightCardsAction => 'Búa til spil';
+  @override
+  String get highlightCardsCommand =>
+      'Búa til spil úr áherslum þessarar bókar…';
+  @override
+  String get highlightCardsTitle => 'Spil úr áherslum';
+  @override
+  String get highlightCardsCategory => 'Flokkur stokksins';
+  @override
+  String get highlightCardsExisting => 'Núverandi stokkur…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Spil búin til: $made · voru þegar til: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Þessi minnismiði er ekki spilastokkur';
+  @override
+  String get highlightCardsNone => 'Engar áherslur til að búa til spil úr';
+  @override
+  String get flashcardsSuspend => 'Setja spil í bið';
+  @override
+  String get flashcardsResume => 'Halda áfram með spil';
+  @override
+  String get flashcardsBury => 'Fresta til morguns';
+  @override
+  String get flashcardsSuspended => 'Í bið';
+  @override
+  String get flashcardsBuried => 'Frestað';
+  @override
+  String get flashcardsLeech => 'Blóðsuga';
+  @override
   String get flashcardsSentence => 'Setning';
   @override
   String get flashcardsEditNote =>
@@ -4883,6 +4965,18 @@ final class IcelandicStrings extends Strings {
   String get studyEmptyHint =>
       'Minnismiði með type: flashcard er spjaldastokkur.';
   @override
+  String get studyStatsTitle => 'Tölfræði';
+  @override
+  String get studyStatsForecast => 'Til upprifjunar næstu 14 daga';
+  @override
+  String get studyStatsReviewed => 'Spil síðast rifjuð upp síðustu 14 daga';
+  @override
+  String studyStatsRetention(int percent) => 'Munað: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Röð í dögum: $days';
+  @override
+  String get studyStatsToday => 'Í dag';
+  @override
   String get studyOfferBody =>
       'Nám sýnir stokkana þína. Sýna það í leiðsögninni?';
   @override
@@ -4891,6 +4985,12 @@ final class IcelandicStrings extends Strings {
   String get settingsNewCardsPerDay => 'Ný spjöld á dag';
   @override
   String get settingsNewCardsPerDayHint => 'Á stokk. 0 sýnir engin ný spjöld.';
+  @override
+  String get settingsSuspendLeeches => 'Setja blóðsugur í bið';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Spil sem gleymist hefur $lapses sinnum er merkt sem blóðsuga; þessi '
+      'valkostur setur það einnig í bið.';
   @override
   String get settingsResetAllReviews => 'Endurstilla alla upprifjun';
   @override

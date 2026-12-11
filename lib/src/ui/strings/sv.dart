@@ -1990,6 +1990,16 @@ final class SwedishStrings extends Strings {
   @override
   String get journalRecent => 'Senaste';
   @override
+  String journalStreak(int days) => 'Svit i dagar: $days';
+  @override
+  String get journalOnThisDay => 'På den här dagen';
+  @override
+  String get journalWeeklyReview => 'Veckoöversikt';
+  @override
+  String get journalTasksDone => 'Slutförda uppgifter';
+  @override
+  String get journalWeekEmpty => 'Inget den här veckan';
+  @override
   String get journalNoEntry => 'Ingen anteckning för den här dagen';
   @override
   String get journalOpenEntry => 'Öppna';
@@ -2088,6 +2098,33 @@ final class SwedishStrings extends Strings {
   String get notionImportTitle => 'Importera Notion-export';
   @override
   String get notionImportFailed => 'Notion-exporten kunde inte importeras';
+  @override
+  String get icsImportTitle => 'Importera händelser från en .ics-fil';
+  @override
+  String get icsExportTitle => 'Exportera händelser som en .ics-fil';
+  @override
+  String icsImported(int count) => 'Importerade händelser: $count';
+  @override
+  String icsDuplicates(int count) => 'Redan i kalendern: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Återkommande händelser skrivna dag för dag: $events, som $lines '
+      'händelser';
+  @override
+  String icsUnsupported(int count) =>
+      'Återkommande händelser bara första dagen: $count';
+  @override
+  String icsSkipped(int count) => 'Utelämnade: $count';
+  @override
+  String get icsImportFailed => 'Filen kunde inte importeras';
+  @override
+  String icsExported(int count) => 'Exporterade händelser: $count';
+  @override
+  String get icsExportAll => 'Alla händelser';
+  @override
+  String get icsExportRange => 'Välj en period…';
+  @override
+  String get icsExportQuestion => 'Vilka händelser vill du exportera?';
   @override
   String dropRejected(String names) =>
       'Här öppnas bara Markdown-filer, EPUB-böcker och mappar: $names';
@@ -2965,6 +3002,21 @@ final class SwedishStrings extends Strings {
   String get syncUrlHint =>
       'Mappen måste finnas. Kopiera adressen så som servern '
       'visar den.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-server';
+  @override
+  String get syncBackendFolder => 'Lokal mapp';
+  @override
+  String get syncFolderLabel => 'Mapp';
+  @override
+  String get syncFolderChoose => 'Välj en mapp…';
+  @override
+  String get syncFolderHint =>
+      'En mapp på den här enheten som ett annat verktyg håller synkroniserad — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteket synkroniseras '
+      'med den som med en server.';
+  @override
+  String get syncFolderRequired => 'Välj en mapp först';
   @override
   String get syncHttpWarning =>
       'Okrypterad anslutning: okej via VPN eller i ditt lokala '
@@ -4819,6 +4871,36 @@ final class SwedishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Redigera kort';
   @override
+  String get highlightCardsAction => 'Skapa ett kort';
+  @override
+  String get highlightCardsCommand =>
+      'Skapa kort av markeringarna i den här boken…';
+  @override
+  String get highlightCardsTitle => 'Kort av markeringar';
+  @override
+  String get highlightCardsCategory => 'Kortlekens kategori';
+  @override
+  String get highlightCardsExisting => 'En befintlig kortlek…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Skapade kort: $made · fanns redan: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Den anteckningen är ingen kortlek';
+  @override
+  String get highlightCardsNone => 'Ingen markering att göra kort av';
+  @override
+  String get flashcardsSuspend => 'Pausa kortet';
+  @override
+  String get flashcardsResume => 'Återuppta kortet';
+  @override
+  String get flashcardsBury => 'Skjut upp till i morgon';
+  @override
+  String get flashcardsSuspended => 'Pausad';
+  @override
+  String get flashcardsBuried => 'Uppskjutet';
+  @override
+  String get flashcardsLeech => 'Igel';
+  @override
   String get flashcardsSentence => 'Mening';
   @override
   String get flashcardsEditNote =>
@@ -4901,6 +4983,19 @@ final class SwedishStrings extends Strings {
   String get studyEmptyHint =>
       'En anteckning med type: flashcard är en kortlek.';
   @override
+  String get studyStatsTitle => 'Statistik';
+  @override
+  String get studyStatsForecast => 'Att repetera de kommande 14 dagarna';
+  @override
+  String get studyStatsReviewed =>
+      'Kort senast repeterade de senaste 14 dagarna';
+  @override
+  String studyStatsRetention(int percent) => 'Ihågkommet: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Svit i dagar: $days';
+  @override
+  String get studyStatsToday => 'Idag';
+  @override
   String get studyOfferBody =>
       'Studera visar dina kortlekar. Visa det i navigeringen?';
   @override
@@ -4910,6 +5005,12 @@ final class SwedishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Per kortlek. 0 visar inga nya kort.';
+  @override
+  String get settingsSuspendLeeches => 'Pausa iglar';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Ett kort som glömts $lapses gånger markeras som igel; det här '
+      'alternativet pausar det också.';
   @override
   String get settingsResetAllReviews => 'Nollställ all repetition';
   @override

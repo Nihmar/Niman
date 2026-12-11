@@ -23,6 +23,7 @@ import 'package:niman/src/widget/widget_day_refresh.dart';
 import 'package:niman/src/widget/widget_note_ops.dart';
 import 'package:niman/src/widget/widget_off.dart';
 import 'package:niman/src/widget/widget_theme.dart';
+import 'package:niman/src/widget/widget_todo_filter.dart';
 import 'package:niman/src/widget/widget_todo_payload.dart';
 import 'package:niman/src/widget/widget_updater.dart';
 
@@ -97,6 +98,7 @@ Future<bool> toggleWidgetTodo(
   Uri? uri, {
   TodoStore Function({required String root})? storeFactory,
   WidgetUpdater? updater,
+  TodoWidgetFilterReader filterOf = readTodoWidgetFilter,
 }) async {
   final target = parseToggleUri(uri);
   if (target == null) {
@@ -110,6 +112,7 @@ Future<bool> toggleWidgetTodo(
     final payload = buildTodoWidgetPayload(
       snapshot,
       libraryPath: target.library,
+      filter: await filterOf(target.id),
       theme: target.theme ?? resolveWidgetTheme(),
     );
     final push = updater ?? WidgetUpdater();

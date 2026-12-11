@@ -2002,6 +2002,16 @@ final class ItalianStrings extends Strings {
   @override
   String get journalRecent => 'Recenti';
   @override
+  String journalStreak(int days) => 'Serie in giorni: $days';
+  @override
+  String get journalOnThisDay => 'In questo giorno';
+  @override
+  String get journalWeeklyReview => 'Revisione settimanale';
+  @override
+  String get journalTasksDone => 'Attività completate';
+  @override
+  String get journalWeekEmpty => 'Niente questa settimana';
+  @override
   String get journalNoEntry => 'Nessuna voce per questo giorno';
   @override
   String get journalOpenEntry => 'Apri';
@@ -2101,6 +2111,32 @@ final class ItalianStrings extends Strings {
   @override
   String get notionImportFailed =>
       'Impossibile importare l’esportazione di Notion';
+  @override
+  String get icsImportTitle => 'Importa eventi da un file .ics';
+  @override
+  String get icsExportTitle => 'Esporta eventi in un file .ics';
+  @override
+  String icsImported(int count) => 'Eventi importati: $count';
+  @override
+  String icsDuplicates(int count) => 'Già nel calendario: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Eventi ripetuti scritti giorno per giorno: $events, come $lines eventi';
+  @override
+  String icsUnsupported(int count) =>
+      'Eventi ripetuti tenuti solo al primo giorno: $count';
+  @override
+  String icsSkipped(int count) => 'Esclusi: $count';
+  @override
+  String get icsImportFailed => 'Non è stato possibile importare quel file';
+  @override
+  String icsExported(int count) => 'Eventi esportati: $count';
+  @override
+  String get icsExportAll => 'Tutti gli eventi';
+  @override
+  String get icsExportRange => 'Scegli un intervallo…';
+  @override
+  String get icsExportQuestion => 'Quali eventi vuoi esportare?';
   @override
   String dropRejected(String names) =>
       'Qui si aprono solo file Markdown, libri EPUB e cartelle: $names';
@@ -2978,6 +3014,21 @@ final class ItalianStrings extends Strings {
   String get syncUrlHint =>
       "La cartella deve esistere. Copia l'indirizzo come lo "
       'mostra il server.';
+  @override
+  String get syncBackendWebdav => 'Server WebDAV';
+  @override
+  String get syncBackendFolder => 'Cartella locale';
+  @override
+  String get syncFolderLabel => 'Cartella';
+  @override
+  String get syncFolderChoose => 'Scegli una cartella…';
+  @override
+  String get syncFolderHint =>
+      'Una cartella di questo dispositivo che un altro strumento tiene '
+      'sincronizzata — Syncthing, Dropbox, OneDrive, Google Drive. La libreria '
+      'si sincronizza con essa come con un server.';
+  @override
+  String get syncFolderRequired => 'Scegli prima una cartella';
   @override
   String get syncHttpWarning =>
       'Connessione non cifrata: va bene in VPN o in rete locale.';
@@ -4841,6 +4892,36 @@ final class ItalianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Modifica carta';
   @override
+  String get highlightCardsAction => 'Crea una carta';
+  @override
+  String get highlightCardsCommand =>
+      'Crea carte dalle evidenziazioni di questo libro…';
+  @override
+  String get highlightCardsTitle => 'Carte dalle evidenziazioni';
+  @override
+  String get highlightCardsCategory => 'Categoria del mazzo';
+  @override
+  String get highlightCardsExisting => 'Un mazzo esistente…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Carte create: $made · già presenti: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Quella nota non è un mazzo di carte';
+  @override
+  String get highlightCardsNone => 'Nessuna evidenziazione da cui creare carte';
+  @override
+  String get flashcardsSuspend => 'Sospendi la carta';
+  @override
+  String get flashcardsResume => 'Riprendi la carta';
+  @override
+  String get flashcardsBury => 'Rimanda a domani';
+  @override
+  String get flashcardsSuspended => 'Sospesa';
+  @override
+  String get flashcardsBuried => 'Rimandata';
+  @override
+  String get flashcardsLeech => 'Sanguisuga';
+  @override
   String get flashcardsSentence => 'Frase';
   @override
   String get flashcardsEditNote =>
@@ -4923,6 +5004,19 @@ final class ItalianStrings extends Strings {
   String get studyEmptyHint =>
       'Una nota con type: flashcard è un mazzo di carte.';
   @override
+  String get studyStatsTitle => 'Statistiche';
+  @override
+  String get studyStatsForecast => 'In scadenza nei prossimi 14 giorni';
+  @override
+  String get studyStatsReviewed =>
+      "Carte riviste per l'ultima volta negli ultimi 14 giorni";
+  @override
+  String studyStatsRetention(int percent) => 'Ricordate: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Serie in giorni: $days';
+  @override
+  String get studyStatsToday => 'Oggi';
+  @override
   String get studyOfferBody =>
       'Studio elenca i tuoi mazzi. Mostrarlo nella navigazione?';
   @override
@@ -4932,6 +5026,12 @@ final class ItalianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Per mazzo. 0 non mostra carte nuove.';
+  @override
+  String get settingsSuspendLeeches => 'Sospendi le sanguisughe';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Una carta dimenticata $lapses volte è segnata come sanguisuga; questa '
+      'opzione la sospende anche.';
   @override
   String get settingsResetAllReviews => 'Azzera tutti i ripassi';
   @override

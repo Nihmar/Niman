@@ -44,6 +44,28 @@ The past of *to tread* is ==trod==.
   as one edit, which Undo takes back. A note with nothing to make cards
   from says so and is left alone.
 
+- **Cards from a book's highlights** (#1485) — what you highlighted in a
+  PDF, an EPUB or a comic is what a card hides. On a highlight's menu,
+  **Make a flashcard** makes the card of that one; the palette's **Make
+  flashcards from this book's highlights…** (the book on screen, or the one
+  selected in the tree) makes one of each highlight, and of each annotation
+  that quotes a passage. The dialog asks where they go: by default a deck
+  note of its own for the book, made beside the book's annotations note and
+  named for the book, under the **Deck category** it shows (*Books*, the
+  `deck:` the Study tree groups by); or **An existing deck…**, picked from the
+  library. A card is a cloze, the passage between `==` marks, with its clue
+  on the line — what you said under the annotation, or else the place,
+  *Dune, p. 34* — and a link back to that place in the book:
+
+  ```markdown
+  ==The spice must flow.== — [[Books/Dune.pdf#page=34&chars=5-25|Dune, p. 34]]
+  ```
+
+  The link is what tells a card apart: a highlight whose link the deck
+  already holds is not made again, so you can make a book's cards as you
+  read, again and again. The cards need flashcards on in
+  [features](features.md); no card is added to a note that is not a deck.
+
 The first deck a library gets offers, once, to show
 [Study](#study-the-decks) in the navigation.
 
@@ -140,6 +162,19 @@ progress.
 - **Phone:** the review takes the screen, the grades in a row where the
   thumb is.
 
+**Suspend and bury.** A card that does not belong in your study can be
+**suspended** — out of every session until you **resume** it — or **buried**
+until tomorrow. During a review they are in the ⋮ beside undo (and Undo takes
+them back); in the deck, a right click on a row on a desktop, or the sheet a
+long press opens on a phone. A suspended or buried card shows *Suspended* or
+*Buried* where its due date would be, counts as neither due nor new, and a
+card you suspend before ever studying it is still new when you resume it.
+
+**Leeches.** A card you forget again and again — graded Again eight times
+after having been remembered — is marked a **leech**, and the deck shows
+*Leech* beside its question. **Settings → Study → Suspend leeches** also
+suspends it as it is marked (off by default); resuming it keeps the mark.
+
 **The end** shows the cards reviewed, the Again grades, the minutes, how
 the grades spread, and when the next cards are due, with **Back to the
 deck** and **Next deck** — the next deck with cards today.
@@ -162,6 +197,16 @@ Every row has its own Study: a category's studies every deck under it as
 one session. A deck opens at a click — beside the tree on a desktop, which
 keeps the tree in its left island as it keeps the search.
 
+**Statistics** (the chart button above the tree) opens the numbers behind
+your study: the **streak** of days in a row, today included or ending
+yesterday, on which you reviewed a card; the share of reviewed cards you
+**remembered** (the last review was not Again); the cards due on each of
+the next 14 days (the first bar is today, with what is overdue); and the
+cards last reviewed on each of the past 14 days. They are counted from
+the review state alone, which keeps each card's last review and not a log:
+a card counts for the day it was last reviewed, so the past days are a
+lower bound. Nothing in your notes changes.
+
 ## Where the progress is kept
 
 When each card comes back is not in the note — every grade would rewrite
@@ -169,13 +214,15 @@ it — but in the library's `.niman/review.json`, beside the reading
 positions. It is the library's, so it [syncs](sync.md), card by card: two
 devices studying different decks never conflict, and a card graded on
 both keeps the later grade. A deck renamed or moved in Niman keeps its
-progress; a deck deleted takes it along. Losing the file loses only the
-dates: the cards are in the notes.
+progress; a deck deleted takes it along. Suspending, burying and the
+leech mark are kept there too, and merged per card, with their own time, so a
+card suspended on one device and graded on another keeps both. Losing the file
+loses only the dates and these marks: the cards are in the notes.
 
 ## Settings, Home and widget
 
 - **Settings → Study:** **New cards per day** (per deck; 0 shows no new
-  cards; 20 by default) and **Reset all reviews**, which asks first (see
+  cards; 20 by default), **Suspend leeches** and **Reset all reviews**, which asks first (see
   [settings](settings.md)).
 - **Home:** the **Study** tile — today's cards and the decks that have
   some, Study on the first (see [home](home.md)).

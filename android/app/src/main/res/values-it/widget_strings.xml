@@ -33,5 +33,9 @@
     <!-- La schermata di posizionamento. -->
     <string name="widget_config_open_app">Apri Niman</string>
     <string name="widget_config_choose_library">Scegli la libreria</string>
+    <string name="widget_config_filter_title">Mostra solo le attività con</string>
+    <string name="widget_config_filter_hint">+progetto @contesto #etichetta</string>
+    <string name="widget_config_filter_show">Mostra</string>
+    <string name="widget_config_filter_all">Tutte le attività</string>
     <string name="widget_config_no_libraries">Nessuna libreria. Apri Niman, apri una libreria, poi ricolloca il widget.</string>
 </resources>

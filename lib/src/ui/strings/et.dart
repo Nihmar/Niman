@@ -1959,6 +1959,16 @@ final class EstonianStrings extends Strings {
   @override
   String get journalRecent => 'Viimased';
   @override
+  String journalStreak(int days) => 'Seeria päevades: $days';
+  @override
+  String get journalOnThisDay => 'Sel päeval';
+  @override
+  String get journalWeeklyReview => 'Nädala ülevaade';
+  @override
+  String get journalTasksDone => 'Tehtud ülesanded';
+  @override
+  String get journalWeekEmpty => 'Sel nädalal pole midagi';
+  @override
   String get journalNoEntry => 'Selle päeva kohta pole sissekannet';
   @override
   String get journalOpenEntry => 'Ava';
@@ -2056,6 +2066,33 @@ final class EstonianStrings extends Strings {
   String get notionImportTitle => 'Impordi Notioni eksport';
   @override
   String get notionImportFailed => 'Notioni eksporti ei õnnestunud importida';
+  @override
+  String get icsImportTitle => 'Impordi sündmused .ics-failist';
+  @override
+  String get icsExportTitle => 'Ekspordi sündmused .ics-failina';
+  @override
+  String icsImported(int count) => 'Imporditud sündmusi: $count';
+  @override
+  String icsDuplicates(int count) => 'Juba kalendris: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Päev-päevalt kirjutatud korduvad sündmused: $events, kokku $lines '
+      'sündmust';
+  @override
+  String icsUnsupported(int count) =>
+      'Korduvad sündmused ainult esimesel päeval: $count';
+  @override
+  String icsSkipped(int count) => 'Välja jäetud: $count';
+  @override
+  String get icsImportFailed => 'Seda faili ei õnnestunud importida';
+  @override
+  String icsExported(int count) => 'Eksporditud sündmusi: $count';
+  @override
+  String get icsExportAll => 'Kõik sündmused';
+  @override
+  String get icsExportRange => 'Vali ajavahemik…';
+  @override
+  String get icsExportQuestion => 'Milliseid sündmusi eksportida?';
   @override
   String dropRejected(String names) =>
       'Siin avanevad ainult Markdowni failid, EPUB-raamatud ja kaustad: $names';
@@ -2914,6 +2951,21 @@ final class EstonianStrings extends Strings {
   String get syncUrlHint =>
       'Kaust peab olemas olema. Kopeeri aadress nii, nagu server '
       'seda näitab.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-server';
+  @override
+  String get syncBackendFolder => 'Kohalik kaust';
+  @override
+  String get syncFolderLabel => 'Kaust';
+  @override
+  String get syncFolderChoose => 'Vali kaust…';
+  @override
+  String get syncFolderHint =>
+      'Selle seadme kaust, mida mõni teine tööriist sünkroonis hoiab — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Teek sünkroonitakse sellega '
+      'nagu serveriga.';
+  @override
+  String get syncFolderRequired => 'Vali esmalt kaust';
   @override
   String get syncHttpWarning =>
       'Krüptimata ühendus: sobib VPN-i kaudu või kohtvõrgus.';
@@ -4745,6 +4797,36 @@ final class EstonianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Muuda kaarti';
   @override
+  String get highlightCardsAction => 'Tee kaart';
+  @override
+  String get highlightCardsCommand =>
+      'Tee kaardid selle raamatu esiletõstetutest…';
+  @override
+  String get highlightCardsTitle => 'Kaardid esiletõstetutest';
+  @override
+  String get highlightCardsCategory => 'Paki kategooria';
+  @override
+  String get highlightCardsExisting => 'Olemasolev pakk…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Tehtud kaarte: $made · juba olemas: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'See märge pole kaardipakk';
+  @override
+  String get highlightCardsNone => 'Pole esiletõstetut, millest kaarte teha';
+  @override
+  String get flashcardsSuspend => 'Peata kaart';
+  @override
+  String get flashcardsResume => 'Jätka kaardiga';
+  @override
+  String get flashcardsBury => 'Lükka homseni edasi';
+  @override
+  String get flashcardsSuspended => 'Peatatud';
+  @override
+  String get flashcardsBuried => 'Edasi lükatud';
+  @override
+  String get flashcardsLeech => 'Probleemne kaart';
+  @override
   String get flashcardsSentence => 'Lause';
   @override
   String get flashcardsEditNote =>
@@ -4826,6 +4908,19 @@ final class EstonianStrings extends Strings {
   String get studyEmptyHint =>
       'Märge, millel on type: flashcard, on kaardipakk.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Kordamisele järgmise 14 päeva jooksul';
+  @override
+  String get studyStatsReviewed =>
+      'Kaardid, mida viimati kordati viimase 14 päeva jooksul';
+  @override
+  String studyStatsRetention(int percent) => 'Meeles: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Seeria päevades: $days';
+  @override
+  String get studyStatsToday => 'Täna';
+  @override
   String get studyOfferBody =>
       'Õppimine näitab su pakke. Kas näidata seda navigeerimises?';
   @override
@@ -4835,6 +4930,12 @@ final class EstonianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Paki kohta. 0 ei näita uusi kaarte.';
+  @override
+  String get settingsSuspendLeeches => 'Peata probleemsed kaardid';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Kaart, mis on unustatud $lapses korda, märgitakse probleemseks; see '
+      'valik peatab selle ka.';
   @override
   String get settingsResetAllReviews => 'Lähtesta kõik kordamised';
   @override

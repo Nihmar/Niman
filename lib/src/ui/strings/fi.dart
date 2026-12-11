@@ -2001,6 +2001,16 @@ final class FinnishStrings extends Strings {
   @override
   String get journalRecent => 'Viimeisimmät';
   @override
+  String journalStreak(int days) => 'Putki päivinä: $days';
+  @override
+  String get journalOnThisDay => 'Tänä päivänä';
+  @override
+  String get journalWeeklyReview => 'Viikkokatsaus';
+  @override
+  String get journalTasksDone => 'Tehdyt tehtävät';
+  @override
+  String get journalWeekEmpty => 'Ei mitään tällä viikolla';
+  @override
   String get journalNoEntry => 'Ei merkintää tälle päivälle';
   @override
   String get journalOpenEntry => 'Avaa';
@@ -2097,6 +2107,33 @@ final class FinnishStrings extends Strings {
   String get notionImportTitle => 'Tuo Notion-vienti';
   @override
   String get notionImportFailed => 'Notion-vientiä ei voitu tuoda';
+  @override
+  String get icsImportTitle => 'Tuo tapahtumat .ics-tiedostosta';
+  @override
+  String get icsExportTitle => 'Vie tapahtumat .ics-tiedostoon';
+  @override
+  String icsImported(int count) => 'Tuodut tapahtumat: $count';
+  @override
+  String icsDuplicates(int count) => 'Jo kalenterissa: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Päivä päivältä kirjoitetut toistuvat tapahtumat: $events, yhteensä '
+      '$lines tapahtumaa';
+  @override
+  String icsUnsupported(int count) =>
+      'Toistuvat tapahtumat vain ensimmäiselle päivälle: $count';
+  @override
+  String icsSkipped(int count) => 'Jätetty pois: $count';
+  @override
+  String get icsImportFailed => 'Tiedostoa ei voitu tuoda';
+  @override
+  String icsExported(int count) => 'Viedyt tapahtumat: $count';
+  @override
+  String get icsExportAll => 'Kaikki tapahtumat';
+  @override
+  String get icsExportRange => 'Valitse aikaväli…';
+  @override
+  String get icsExportQuestion => 'Mitkä tapahtumat viedään?';
   @override
   String dropRejected(String names) =>
       'Täällä avautuvat vain Markdown-tiedostot, EPUB-kirjat ja kansiot: '
@@ -2969,6 +3006,21 @@ final class FinnishStrings extends Strings {
   String get syncUrlHint =>
       'Kansion on oltava olemassa. Kopioi osoite sellaisena kuin '
       'palvelin sen näyttää.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-palvelin';
+  @override
+  String get syncBackendFolder => 'Paikallinen kansio';
+  @override
+  String get syncFolderLabel => 'Kansio';
+  @override
+  String get syncFolderChoose => 'Valitse kansio…';
+  @override
+  String get syncFolderHint =>
+      'Tämän laitteen kansio, jota toinen työkalu pitää synkronoituna — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Kirjasto synkronoidaan sen '
+      'kanssa kuin palvelimen kanssa.';
+  @override
+  String get syncFolderRequired => 'Valitse ensin kansio';
   @override
   String get syncHttpWarning =>
       'Salaamaton yhteys: kelpaa VPN:n kautta tai lähiverkossa.';
@@ -4836,6 +4888,35 @@ final class FinnishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Muokkaa korttia';
   @override
+  String get highlightCardsAction => 'Tee kortti';
+  @override
+  String get highlightCardsCommand => 'Tee kortit tämän kirjan korostuksista…';
+  @override
+  String get highlightCardsTitle => 'Kortit korostuksista';
+  @override
+  String get highlightCardsCategory => 'Pakan luokka';
+  @override
+  String get highlightCardsExisting => 'Olemassa oleva pakka…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Tehtyjä kortteja: $made · jo olemassa: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Tämä muistiinpano ei ole korttipakka';
+  @override
+  String get highlightCardsNone => 'Ei korostuksia, joista tehdä kortteja';
+  @override
+  String get flashcardsSuspend => 'Keskeytä kortti';
+  @override
+  String get flashcardsResume => 'Jatka korttia';
+  @override
+  String get flashcardsBury => 'Siirrä huomiseen';
+  @override
+  String get flashcardsSuspended => 'Keskeytetty';
+  @override
+  String get flashcardsBuried => 'Siirretty';
+  @override
+  String get flashcardsLeech => 'Ongelmakortti';
+  @override
   String get flashcardsSentence => 'Lause';
   @override
   String get flashcardsEditNote =>
@@ -4920,6 +5001,19 @@ final class FinnishStrings extends Strings {
   String get studyEmptyHint =>
       'Muistiinpano, jossa on type: flashcard, on korttipakka.';
   @override
+  String get studyStatsTitle => 'Tilastot';
+  @override
+  String get studyStatsForecast => 'Erääntyy seuraavien 14 päivän aikana';
+  @override
+  String get studyStatsReviewed =>
+      'Viimeksi kertaamat kortit viimeisen 14 päivän ajalta';
+  @override
+  String studyStatsRetention(int percent) => 'Muistissa: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Putki päivinä: $days';
+  @override
+  String get studyStatsToday => 'Tänään';
+  @override
   String get studyOfferBody =>
       'Opiskelu näyttää pakkasi. Näytetäänkö se navigoinnissa?';
   @override
@@ -4929,6 +5023,12 @@ final class FinnishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Pakkaa kohden. 0 ei näytä uusia kortteja.';
+  @override
+  String get settingsSuspendLeeches => 'Keskeytä ongelmakortit';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Kortti, joka on unohdettu $lapses kertaa, merkitään ongelmakortiksi; '
+      'tämä valinta myös keskeyttää sen.';
   @override
   String get settingsResetAllReviews => 'Nollaa kaikki kertaukset';
   @override

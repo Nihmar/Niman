@@ -1994,6 +1994,16 @@ final class BasqueStrings extends Strings {
   @override
   String get journalRecent => 'Azkenak';
   @override
+  String journalStreak(int days) => 'Segida egunetan: $days';
+  @override
+  String get journalOnThisDay => 'Egun honetan';
+  @override
+  String get journalWeeklyReview => 'Asteko berrikuspena';
+  @override
+  String get journalTasksDone => 'Egindako zereginak';
+  @override
+  String get journalWeekEmpty => 'Ezer ez aste honetan';
+  @override
   String get journalNoEntry => 'Ez dago sarrerarik egun honetarako';
   @override
   String get journalOpenEntry => 'Ireki';
@@ -2091,6 +2101,33 @@ final class BasqueStrings extends Strings {
   String get notionImportTitle => 'Inportatu Notion esportazioa';
   @override
   String get notionImportFailed => 'Ezin izan da Notion esportazioa inportatu';
+  @override
+  String get icsImportTitle => 'Inportatu gertaerak .ics fitxategi batetik';
+  @override
+  String get icsExportTitle => 'Esportatu gertaerak .ics fitxategi gisa';
+  @override
+  String icsImported(int count) => 'Inportatutako gertaerak: $count';
+  @override
+  String icsDuplicates(int count) => 'Egutegian badaude: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Egunez egun idatzitako gertaera errepikariak: $events, $lines gertaera '
+      'gisa';
+  @override
+  String icsUnsupported(int count) =>
+      'Lehen egunean soilik gordetako gertaera errepikariak: $count';
+  @override
+  String icsSkipped(int count) => 'Kanpoan utzita: $count';
+  @override
+  String get icsImportFailed => 'Ezin izan da fitxategi hori inportatu';
+  @override
+  String icsExported(int count) => 'Esportatutako gertaerak: $count';
+  @override
+  String get icsExportAll => 'Gertaera guztiak';
+  @override
+  String get icsExportRange => 'Aukeratu tartea…';
+  @override
+  String get icsExportQuestion => 'Zein gertaera esportatu nahi dituzu?';
   @override
   String dropRejected(String names) =>
       'Hemen Markdown fitxategiak, EPUB liburuak eta karpetak soilik '
@@ -2971,6 +3008,21 @@ final class BasqueStrings extends Strings {
   String get syncUrlHint =>
       'Karpetak existitu behar du. Kopiatu helbidea zerbitzariak '
       'erakusten duen bezala.';
+  @override
+  String get syncBackendWebdav => 'WebDAV zerbitzaria';
+  @override
+  String get syncBackendFolder => 'Karpeta lokala';
+  @override
+  String get syncFolderLabel => 'Karpeta';
+  @override
+  String get syncFolderChoose => 'Aukeratu karpeta…';
+  @override
+  String get syncFolderHint =>
+      'Gailu honetako karpeta bat, beste tresna batek sinkronizatuta '
+      'mantentzen duena — Syncthing, Dropbox, OneDrive, Google Drive. '
+      'Liburutegia zerbitzari batekin bezala sinkronizatzen da harekin.';
+  @override
+  String get syncFolderRequired => 'Aukeratu lehenik karpeta bat';
   @override
   String get syncHttpWarning =>
       'Zifratu gabeko konexioa: ondo dago VPN baten bidez edo '
@@ -4860,6 +4912,36 @@ final class BasqueStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editatu fitxa';
   @override
+  String get highlightCardsAction => 'Sortu txartela';
+  @override
+  String get highlightCardsCommand =>
+      'Sortu txartelak liburu honen nabarmenduekin…';
+  @override
+  String get highlightCardsTitle => 'Nabarmenduetatik txartelak';
+  @override
+  String get highlightCardsCategory => 'Mazoaren kategoria';
+  @override
+  String get highlightCardsExisting => 'Lehendik dagoen mazoa…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Sortutako txartelak: $made · lehendik zeudenak: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ohar hori ez da txartel-mazo bat';
+  @override
+  String get highlightCardsNone => 'Ez dago txartelak egiteko nabarmendurik';
+  @override
+  String get flashcardsSuspend => 'Txartela eten';
+  @override
+  String get flashcardsResume => 'Txartela berrekin';
+  @override
+  String get flashcardsBury => 'Biharrera arte atzeratu';
+  @override
+  String get flashcardsSuspended => 'Eten da';
+  @override
+  String get flashcardsBuried => 'Atzeratuta';
+  @override
+  String get flashcardsLeech => 'Txartel arazotsua';
+  @override
   String get flashcardsSentence => 'Esaldia';
   @override
   String get flashcardsEditNote =>
@@ -4942,6 +5024,19 @@ final class BasqueStrings extends Strings {
   String get studyEmptyHint =>
       'type: flashcard duen ohar bat txartel-mazo bat da.';
   @override
+  String get studyStatsTitle => 'Estatistikak';
+  @override
+  String get studyStatsForecast => 'Hurrengo 14 egunetan errepasatzekoak';
+  @override
+  String get studyStatsReviewed =>
+      'Azken 14 egunetan azkenekoz errepasatutako txartelak';
+  @override
+  String studyStatsRetention(int percent) => 'Gogoratuta: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Segida egunetan: $days';
+  @override
+  String get studyStatsToday => 'Gaur';
+  @override
   String get studyOfferBody =>
       'Ikasketak zure mazoak erakusten ditu. Nabigazioan erakutsi?';
   @override
@@ -4951,6 +5046,12 @@ final class BasqueStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Mazo bakoitzeko. 0k ez du txartel berririk erakusten.';
+  @override
+  String get settingsSuspendLeeches => 'Eten txartel arazotsuak';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      '$lapses aldiz ahaztutako txartela arazotsu gisa markatzen da; aukera '
+      'honek eten ere egiten du.';
   @override
   String get settingsResetAllReviews => 'Berrezarri errepaso guztiak';
   @override

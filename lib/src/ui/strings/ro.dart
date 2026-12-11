@@ -2001,6 +2001,16 @@ final class RomanianStrings extends Strings {
   @override
   String get journalRecent => 'Recente';
   @override
+  String journalStreak(int days) => 'Serie în zile: $days';
+  @override
+  String get journalOnThisDay => 'În această zi';
+  @override
+  String get journalWeeklyReview => 'Recapitulare săptămânală';
+  @override
+  String get journalTasksDone => 'Sarcini finalizate';
+  @override
+  String get journalWeekEmpty => 'Nimic în această săptămână';
+  @override
   String get journalNoEntry => 'Nicio intrare pentru această zi';
   @override
   String get journalOpenEntry => 'Deschide';
@@ -2098,6 +2108,32 @@ final class RomanianStrings extends Strings {
   String get notionImportTitle => 'Importă exportul Notion';
   @override
   String get notionImportFailed => 'Exportul din Notion nu a putut fi importat';
+  @override
+  String get icsImportTitle => 'Importă evenimente dintr-un fișier .ics';
+  @override
+  String get icsExportTitle => 'Exportă evenimentele ca fișier .ics';
+  @override
+  String icsImported(int count) => 'Evenimente importate: $count';
+  @override
+  String icsDuplicates(int count) => 'Deja în calendar: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Evenimente repetitive scrise zi cu zi: $events, ca $lines evenimente';
+  @override
+  String icsUnsupported(int count) =>
+      'Evenimente repetitive doar în prima zi: $count';
+  @override
+  String icsSkipped(int count) => 'Omise: $count';
+  @override
+  String get icsImportFailed => 'Fișierul nu a putut fi importat';
+  @override
+  String icsExported(int count) => 'Evenimente exportate: $count';
+  @override
+  String get icsExportAll => 'Toate evenimentele';
+  @override
+  String get icsExportRange => 'Alege un interval…';
+  @override
+  String get icsExportQuestion => 'Ce evenimente vrei să exporți?';
   @override
   String dropRejected(String names) =>
       'Aici se deschid doar fișiere Markdown, cărți EPUB și dosare: $names';
@@ -2992,6 +3028,21 @@ final class RomanianStrings extends Strings {
   String get syncUrlHint =>
       'Dosarul trebuie să existe. Copiază adresa așa cum o arată '
       'serverul.';
+  @override
+  String get syncBackendWebdav => 'Server WebDAV';
+  @override
+  String get syncBackendFolder => 'Dosar local';
+  @override
+  String get syncFolderLabel => 'Dosar';
+  @override
+  String get syncFolderChoose => 'Alege un dosar…';
+  @override
+  String get syncFolderHint =>
+      'Un dosar de pe acest dispozitiv pe care un alt instrument îl ține '
+      'sincronizat — Syncthing, Dropbox, OneDrive, Google Drive. Biblioteca se '
+      'sincronizează cu el ca cu un server.';
+  @override
+  String get syncFolderRequired => 'Alege mai întâi un dosar';
   @override
   String get syncHttpWarning =>
       'Conexiune necriptată: e în regulă prin VPN sau în rețeaua '
@@ -4880,6 +4931,36 @@ final class RomanianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editează cardul';
   @override
+  String get highlightCardsAction => 'Creează un card';
+  @override
+  String get highlightCardsCommand =>
+      'Creează carduri din evidențierile acestei cărți…';
+  @override
+  String get highlightCardsTitle => 'Carduri din evidențieri';
+  @override
+  String get highlightCardsCategory => 'Categoria pachetului';
+  @override
+  String get highlightCardsExisting => 'Un pachet existent…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Carduri create: $made · existau deja: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Nota aceea nu este un pachet de carduri';
+  @override
+  String get highlightCardsNone => 'Nicio evidențiere pentru carduri';
+  @override
+  String get flashcardsSuspend => 'Suspendă cardul';
+  @override
+  String get flashcardsResume => 'Reia cardul';
+  @override
+  String get flashcardsBury => 'Amână până mâine';
+  @override
+  String get flashcardsSuspended => 'Suspendat';
+  @override
+  String get flashcardsBuried => 'Amânat';
+  @override
+  String get flashcardsLeech => 'Lipitoare';
+  @override
   String get flashcardsSentence => 'Propoziție';
   @override
   String get flashcardsEditNote =>
@@ -4961,6 +5042,19 @@ final class RomanianStrings extends Strings {
   String get studyEmptyHint =>
       'O notă cu type: flashcard este un pachet de cărți.';
   @override
+  String get studyStatsTitle => 'Statistici';
+  @override
+  String get studyStatsForecast => 'De repetat în următoarele 14 zile';
+  @override
+  String get studyStatsReviewed =>
+      'Carduri repetate ultima dată în ultimele 14 zile';
+  @override
+  String studyStatsRetention(int percent) => 'Reținute: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Serie în zile: $days';
+  @override
+  String get studyStatsToday => 'Astăzi';
+  @override
   String get studyOfferBody =>
       'Studiu îți arată pachetele. Îl afișezi în navigare?';
   @override
@@ -4969,6 +5063,12 @@ final class RomanianStrings extends Strings {
   String get settingsNewCardsPerDay => 'Cărți noi pe zi';
   @override
   String get settingsNewCardsPerDayHint => 'Pe pachet. 0 nu arată cărți noi.';
+  @override
+  String get settingsSuspendLeeches => 'Suspendă lipitorile';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Un card uitat de $lapses ori este marcat ca lipitoare; această opțiune '
+      'îl și suspendă.';
   @override
   String get settingsResetAllReviews => 'Resetează toate repetările';
   @override

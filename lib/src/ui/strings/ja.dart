@@ -1861,6 +1861,16 @@ final class JapaneseStrings extends Strings {
   @override
   String get journalRecent => '最近';
   @override
+  String journalStreak(int days) => '連続日数: $days';
+  @override
+  String get journalOnThisDay => 'この日';
+  @override
+  String get journalWeeklyReview => '週間レビュー';
+  @override
+  String get journalTasksDone => '完了したタスク';
+  @override
+  String get journalWeekEmpty => '今週は何もありません';
+  @override
   String get journalNoEntry => 'この日のエントリはありません';
   @override
   String get journalOpenEntry => '開く';
@@ -1949,6 +1959,31 @@ final class JapaneseStrings extends Strings {
   String get notionImportTitle => 'Notion エクスポートを読み込む';
   @override
   String get notionImportFailed => 'Notion のエクスポートを読み込めませんでした';
+  @override
+  String get icsImportTitle => '.ics ファイルからイベントを読み込む';
+  @override
+  String get icsExportTitle => 'イベントを .ics ファイルに書き出す';
+  @override
+  String icsImported(int count) => '読み込んだイベント: $count';
+  @override
+  String icsDuplicates(int count) => 'すでにカレンダーにある: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      '日ごとに書き出した繰り返しイベント: $events（$lines 件のイベント）';
+  @override
+  String icsUnsupported(int count) => '最初の日だけ残した繰り返しイベント: $count';
+  @override
+  String icsSkipped(int count) => '除外: $count';
+  @override
+  String get icsImportFailed => 'そのファイルを読み込めませんでした';
+  @override
+  String icsExported(int count) => '書き出したイベント: $count';
+  @override
+  String get icsExportAll => 'すべてのイベント';
+  @override
+  String get icsExportRange => '期間を選ぶ…';
+  @override
+  String get icsExportQuestion => 'どのイベントを書き出しますか?';
   @override
   String dropRejected(String names) =>
       'ここで開けるのは Markdown ファイル、EPUB の本、フォルダーだけです：$names';
@@ -2745,6 +2780,20 @@ final class JapaneseStrings extends Strings {
   String get syncUrlRequired => 'サーバーのアドレスを入力';
   @override
   String get syncUrlHint => 'フォルダは作成済みである必要があります。サーバーに表示されるとおりにアドレスをコピーしてください。';
+  @override
+  String get syncBackendWebdav => 'WebDAV サーバー';
+  @override
+  String get syncBackendFolder => 'ローカルフォルダ';
+  @override
+  String get syncFolderLabel => 'フォルダ';
+  @override
+  String get syncFolderChoose => 'フォルダを選ぶ…';
+  @override
+  String get syncFolderHint =>
+      'このデバイス上のフォルダで、別のツール（Syncthing、Dropbox、OneDrive、Google '
+      'Drive）が同期を保っているもの。ライブラリはサーバーと同じようにこのフォルダと同期します。';
+  @override
+  String get syncFolderRequired => '先にフォルダを選んでください';
   @override
   String get syncHttpWarning => '暗号化されていない接続です。VPN 経由またはローカルネットワーク内なら問題ありません。';
   @override
@@ -4434,6 +4483,35 @@ final class JapaneseStrings extends Strings {
   @override
   String get flashcardsEditCard => 'カードを編集';
   @override
+  String get highlightCardsAction => 'カードを作る';
+  @override
+  String get highlightCardsCommand => 'この本のハイライトからカードを作る…';
+  @override
+  String get highlightCardsTitle => 'ハイライトからのカード';
+  @override
+  String get highlightCardsCategory => 'デッキのカテゴリ';
+  @override
+  String get highlightCardsExisting => '既存のデッキ…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      '作成したカード: $made · 既にあった: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'そのノートはカードのデッキではありません';
+  @override
+  String get highlightCardsNone => 'カードにできるハイライトがありません';
+  @override
+  String get flashcardsSuspend => 'カードを保留する';
+  @override
+  String get flashcardsResume => 'カードを再開する';
+  @override
+  String get flashcardsBury => '明日まで見送る';
+  @override
+  String get flashcardsSuspended => '保留中';
+  @override
+  String get flashcardsBuried => '見送り中';
+  @override
+  String get flashcardsLeech => '苦手カード';
+  @override
   String get flashcardsSentence => '文';
   @override
   String get flashcardsEditNote =>
@@ -4508,6 +4586,18 @@ final class JapaneseStrings extends Strings {
   @override
   String get studyEmptyHint => 'type: flashcard のノートはカードのデッキです。';
   @override
+  String get studyStatsTitle => '統計';
+  @override
+  String get studyStatsForecast => '今後14日間の復習予定';
+  @override
+  String get studyStatsReviewed => '過去14日間に最後に復習したカード';
+  @override
+  String studyStatsRetention(int percent) => '記憶率: $percent%';
+  @override
+  String studyStatsStreak(int days) => '連続日数: $days';
+  @override
+  String get studyStatsToday => '今日';
+  @override
   String get studyOfferBody => '学習にはデッキが一覧表示されます。ナビゲーションに表示しますか？';
   @override
   String get studyOfferAction => '表示';
@@ -4515,6 +4605,11 @@ final class JapaneseStrings extends Strings {
   String get settingsNewCardsPerDay => '1 日の新規カード数';
   @override
   String get settingsNewCardsPerDayHint => 'デッキごと。0 で新規カードを表示しません。';
+  @override
+  String get settingsSuspendLeeches => '苦手カードを保留する';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      '$lapses回忘れたカードは苦手カードとして印が付き、このオプションでは保留にもされます。';
   @override
   String get settingsResetAllReviews => 'すべての学習をリセット';
   @override

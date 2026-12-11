@@ -2004,6 +2004,16 @@ final class PolishStrings extends Strings {
   @override
   String get journalRecent => 'Ostatnie';
   @override
+  String journalStreak(int days) => 'Seria w dniach: $days';
+  @override
+  String get journalOnThisDay => 'W tym dniu';
+  @override
+  String get journalWeeklyReview => 'Przegląd tygodnia';
+  @override
+  String get journalTasksDone => 'Wykonane zadania';
+  @override
+  String get journalWeekEmpty => 'Nic w tym tygodniu';
+  @override
   String get journalNoEntry => 'Brak wpisu na ten dzień';
   @override
   String get journalOpenEntry => 'Otwórz';
@@ -2100,6 +2110,33 @@ final class PolishStrings extends Strings {
   @override
   String get notionImportFailed =>
       'Nie udało się zaimportować eksportu z Notion';
+  @override
+  String get icsImportTitle => 'Importuj wydarzenia z pliku .ics';
+  @override
+  String get icsExportTitle => 'Eksportuj wydarzenia do pliku .ics';
+  @override
+  String icsImported(int count) => 'Zaimportowane wydarzenia: $count';
+  @override
+  String icsDuplicates(int count) => 'Już w kalendarzu: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Powtarzające się wydarzenia zapisane dzień po dniu: $events, jako '
+      '$lines wydarzeń';
+  @override
+  String icsUnsupported(int count) =>
+      'Powtarzające się wydarzenia tylko w pierwszym dniu: $count';
+  @override
+  String icsSkipped(int count) => 'Pominięte: $count';
+  @override
+  String get icsImportFailed => 'Nie udało się zaimportować tego pliku';
+  @override
+  String icsExported(int count) => 'Wyeksportowane wydarzenia: $count';
+  @override
+  String get icsExportAll => 'Wszystkie wydarzenia';
+  @override
+  String get icsExportRange => 'Wybierz zakres…';
+  @override
+  String get icsExportQuestion => 'Które wydarzenia wyeksportować?';
   @override
   String dropRejected(String names) =>
       'Tutaj otwierają się tylko pliki Markdown, książki EPUB i foldery: '
@@ -2982,6 +3019,21 @@ final class PolishStrings extends Strings {
   String get syncUrlHint =>
       'Katalog musi istnieć. Skopiuj adres tak, jak pokazuje go '
       'serwer.';
+  @override
+  String get syncBackendWebdav => 'Serwer WebDAV';
+  @override
+  String get syncBackendFolder => 'Folder lokalny';
+  @override
+  String get syncFolderLabel => 'Folder';
+  @override
+  String get syncFolderChoose => 'Wybierz folder…';
+  @override
+  String get syncFolderHint =>
+      'Folder na tym urządzeniu, który inne narzędzie utrzymuje '
+      'zsynchronizowany — Syncthing, Dropbox, OneDrive, Google Drive. '
+      'Biblioteka synchronizuje się z nim jak z serwerem.';
+  @override
+  String get syncFolderRequired => 'Najpierw wybierz folder';
   @override
   String get syncHttpWarning =>
       'Połączenie nieszyfrowane: w porządku przez VPN lub w '
@@ -4866,6 +4918,36 @@ final class PolishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Edytuj fiszkę';
   @override
+  String get highlightCardsAction => 'Utwórz fiszkę';
+  @override
+  String get highlightCardsCommand =>
+      'Utwórz fiszki z zaznaczeń w tej książce…';
+  @override
+  String get highlightCardsTitle => 'Fiszki z zaznaczeń';
+  @override
+  String get highlightCardsCategory => 'Kategoria talii';
+  @override
+  String get highlightCardsExisting => 'Istniejąca talia…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Utworzone fiszki: $made · już były: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ta notatka nie jest talią fiszek';
+  @override
+  String get highlightCardsNone => 'Brak zaznaczeń do fiszek';
+  @override
+  String get flashcardsSuspend => 'Zawieś fiszkę';
+  @override
+  String get flashcardsResume => 'Wznów fiszkę';
+  @override
+  String get flashcardsBury => 'Odłóż do jutra';
+  @override
+  String get flashcardsSuspended => 'Zawieszona';
+  @override
+  String get flashcardsBuried => 'Odłożona';
+  @override
+  String get flashcardsLeech => 'Pijawka';
+  @override
   String get flashcardsSentence => 'Zdanie';
   @override
   String get flashcardsEditNote =>
@@ -4944,6 +5026,19 @@ final class PolishStrings extends Strings {
   @override
   String get studyEmptyHint => 'Notatka z type: flashcard to talia fiszek.';
   @override
+  String get studyStatsTitle => 'Statystyki';
+  @override
+  String get studyStatsForecast => 'Do powtórki w ciągu najbliższych 14 dni';
+  @override
+  String get studyStatsReviewed =>
+      'Fiszki ostatnio powtórzone w ciągu ostatnich 14 dni';
+  @override
+  String studyStatsRetention(int percent) => 'Zapamiętane: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Seria w dniach: $days';
+  @override
+  String get studyStatsToday => 'Dzisiaj';
+  @override
   String get studyOfferBody =>
       'Nauka pokazuje twoje talie. Pokazać ją w nawigacji?';
   @override
@@ -4953,6 +5048,12 @@ final class PolishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Na talię. 0 nie pokazuje nowych fiszek.';
+  @override
+  String get settingsSuspendLeeches => 'Zawieszaj pijawki';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Fiszka zapomniana $lapses razy jest oznaczana jako pijawka; ta opcja '
+      'dodatkowo ją zawiesza.';
   @override
   String get settingsResetAllReviews => 'Zresetuj całą naukę';
   @override

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/flashcards/card_hold.dart';
 import 'package:niman/src/flashcards/deck_reading.dart';
 import 'package:niman/src/flashcards/flash_card.dart';
 import 'package:niman/src/preview/math_cache.dart';
@@ -20,6 +21,7 @@ final class DeckPhoneView extends StatelessWidget {
     required this.edits,
     required this.mathCache,
     required this.onStudy,
+    required this.onHold,
     super.key,
   });
 
@@ -35,6 +37,9 @@ final class DeckPhoneView extends StatelessWidget {
   /// What **Study** does, or null while it cannot.
   final VoidCallback? onStudy;
 
+  /// Suspends, resumes or buries a card (#1484).
+  final void Function(FlashCard card, CardHold hold) onHold;
+
   Future<void> _edit(BuildContext context, FlashCard card) async {
     final cloze = card.kind == CardKind.cloze;
     // The card as the note holds it now, not as this view read it.
@@ -46,6 +51,7 @@ final class DeckPhoneView extends StatelessWidget {
       answer: draft.answer,
       cloze: cloze,
       answerRequired: card.kind == CardKind.line,
+      suspended: reading.isHeld(card),
     );
     switch (result) {
       case CardSaved(:final question, :final answer):
@@ -56,6 +62,8 @@ final class DeckPhoneView extends StatelessWidget {
         }
       case CardDeleted():
         await edits.delete(card);
+      case CardHeld(:final hold):
+        onHold(card, hold);
       case null:
         break;
     }
@@ -194,6 +202,14 @@ final class DeckPhoneView extends StatelessWidget {
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
                   ),
+                  if (reading.isLeech(card))
+                    Text(
+                      AppStrings.flashcardsLeech,
+                      key: const Key('deck-row-leech'),
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: theme.colorScheme.error,
+                      ),
+                    ),
                   if (reading.isRepeated(card))
                     Text(
                       AppStrings.flashcardsRepeated,

@@ -217,6 +217,12 @@ abstract interface class LibraryPreferences {
   /// Sets (and persists) the new flashcards per deck per day, into range.
   Future<void> setNewCardsPerDay(int count);
 
+  /// Whether a card marked a leech is suspended too (default off, #1484).
+  Future<bool> get suspendLeeches;
+
+  /// Sets (and persists) whether leeches are suspended.
+  Future<void> setSuspendLeeches({required bool enabled});
+
   /// How many days an item waits in `.trash/` before the automatic empty
   /// deletes it for good (default 0 = never).
   Future<int> get trashAutoEmptyDays;

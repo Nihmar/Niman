@@ -1980,6 +1980,16 @@ final class SlovakStrings extends Strings {
   @override
   String get journalRecent => 'Nedávne';
   @override
+  String journalStreak(int days) => 'Séria v dňoch: $days';
+  @override
+  String get journalOnThisDay => 'V tento deň';
+  @override
+  String get journalWeeklyReview => 'Týždenný prehľad';
+  @override
+  String get journalTasksDone => 'Hotové úlohy';
+  @override
+  String get journalWeekEmpty => 'Tento týždeň nič';
+  @override
   String get journalNoEntry => 'Pre tento deň nie je záznam';
   @override
   String get journalOpenEntry => 'Otvoriť';
@@ -2075,6 +2085,32 @@ final class SlovakStrings extends Strings {
   String get notionImportTitle => 'Importovať export z Notion';
   @override
   String get notionImportFailed => 'Export z Notionu sa nepodarilo importovať';
+  @override
+  String get icsImportTitle => 'Importovať udalosti zo súboru .ics';
+  @override
+  String get icsExportTitle => 'Exportovať udalosti do súboru .ics';
+  @override
+  String icsImported(int count) => 'Importované udalosti: $count';
+  @override
+  String icsDuplicates(int count) => 'Už v kalendári: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Opakované udalosti zapísané po dňoch: $events, ako $lines udalostí';
+  @override
+  String icsUnsupported(int count) =>
+      'Opakované udalosti len v prvý deň: $count';
+  @override
+  String icsSkipped(int count) => 'Vynechané: $count';
+  @override
+  String get icsImportFailed => 'Tento súbor sa nepodarilo importovať';
+  @override
+  String icsExported(int count) => 'Exportované udalosti: $count';
+  @override
+  String get icsExportAll => 'Všetky udalosti';
+  @override
+  String get icsExportRange => 'Vybrať obdobie…';
+  @override
+  String get icsExportQuestion => 'Ktoré udalosti exportovať?';
   @override
   String dropRejected(String names) =>
       'Tu sa otvárajú iba súbory Markdown, knihy EPUB a priečinky: $names';
@@ -2946,6 +2982,21 @@ final class SlovakStrings extends Strings {
   String get syncUrlHint =>
       'Priečinok musí existovať. Skopírujte adresu tak, ako ju '
       'zobrazuje server.';
+  @override
+  String get syncBackendWebdav => 'Server WebDAV';
+  @override
+  String get syncBackendFolder => 'Lokálny priečinok';
+  @override
+  String get syncFolderLabel => 'Priečinok';
+  @override
+  String get syncFolderChoose => 'Vybrať priečinok…';
+  @override
+  String get syncFolderHint =>
+      'Priečinok na tomto zariadení, ktorý synchronizuje iný nástroj — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Knižnica sa s ním '
+      'synchronizuje ako so serverom.';
+  @override
+  String get syncFolderRequired => 'Najprv vyberte priečinok';
   @override
   String get syncHttpWarning =>
       'Nešifrované pripojenie: v poriadku cez VPN alebo v '
@@ -4811,6 +4862,36 @@ final class SlovakStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Upraviť kartičku';
   @override
+  String get highlightCardsAction => 'Vytvoriť kartu';
+  @override
+  String get highlightCardsCommand =>
+      'Vytvoriť karty zo zvýraznení v tejto knihe…';
+  @override
+  String get highlightCardsTitle => 'Karty zo zvýraznení';
+  @override
+  String get highlightCardsCategory => 'Kategória balíčka';
+  @override
+  String get highlightCardsExisting => 'Existujúci balíček…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Vytvorené karty: $made · už boli: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Táto poznámka nie je balíček kariet';
+  @override
+  String get highlightCardsNone => 'Žiadne zvýraznenie na karty';
+  @override
+  String get flashcardsSuspend => 'Pozastaviť kartu';
+  @override
+  String get flashcardsResume => 'Obnoviť kartu';
+  @override
+  String get flashcardsBury => 'Odložiť na zajtra';
+  @override
+  String get flashcardsSuspended => 'Pozastavená';
+  @override
+  String get flashcardsBuried => 'Odložená';
+  @override
+  String get flashcardsLeech => 'Pijavica';
+  @override
   String get flashcardsSentence => 'Veta';
   @override
   String get flashcardsEditNote =>
@@ -4889,6 +4970,19 @@ final class SlovakStrings extends Strings {
   @override
   String get studyEmptyHint => 'Poznámka s type: flashcard je balíček kariet.';
   @override
+  String get studyStatsTitle => 'Štatistiky';
+  @override
+  String get studyStatsForecast => 'Na opakovanie v nasledujúcich 14 dňoch';
+  @override
+  String get studyStatsReviewed =>
+      'Karty naposledy opakované za posledných 14 dní';
+  @override
+  String studyStatsRetention(int percent) => 'Zapamätané: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Séria v dňoch: $days';
+  @override
+  String get studyStatsToday => 'Dnes';
+  @override
   String get studyOfferBody =>
       'Štúdium zobrazuje vaše balíčky. Zobraziť ho v navigácii?';
   @override
@@ -4898,6 +4992,12 @@ final class SlovakStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Na balíček. 0 nezobrazí žiadne nové karty.';
+  @override
+  String get settingsSuspendLeeches => 'Pozastavovať pijavice';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Karta zabudnutá $lapses-krát sa označí ako pijavica; táto voľba ju aj '
+      'pozastaví.';
   @override
   String get settingsResetAllReviews => 'Vynulovať všetky opakovania';
   @override

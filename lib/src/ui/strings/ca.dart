@@ -2014,6 +2014,16 @@ final class CatalanStrings extends Strings {
   @override
   String get journalRecent => 'Recents';
   @override
+  String journalStreak(int days) => 'Ratxa en dies: $days';
+  @override
+  String get journalOnThisDay => 'Un dia com avui';
+  @override
+  String get journalWeeklyReview => 'Revisió setmanal';
+  @override
+  String get journalTasksDone => 'Tasques fetes';
+  @override
+  String get journalWeekEmpty => 'Res aquesta setmana';
+  @override
   String get journalNoEntry => 'Cap entrada per a aquest dia';
   @override
   String get journalOpenEntry => 'Obre';
@@ -2113,6 +2123,33 @@ final class CatalanStrings extends Strings {
   @override
   String get notionImportFailed =>
       'No s’ha pogut importar l’exportació de Notion';
+  @override
+  String get icsImportTitle => "Importa esdeveniments d'un fitxer .ics";
+  @override
+  String get icsExportTitle => 'Exporta els esdeveniments com a fitxer .ics';
+  @override
+  String icsImported(int count) => 'Esdeveniments importats: $count';
+  @override
+  String icsDuplicates(int count) => 'Ja són al calendari: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Esdeveniments repetits escrits dia a dia: $events, com a $lines '
+      'esdeveniments';
+  @override
+  String icsUnsupported(int count) =>
+      'Esdeveniments repetits només el primer dia: $count';
+  @override
+  String icsSkipped(int count) => 'Omesos: $count';
+  @override
+  String get icsImportFailed => "No s'ha pogut importar aquest fitxer";
+  @override
+  String icsExported(int count) => 'Esdeveniments exportats: $count';
+  @override
+  String get icsExportAll => 'Tots els esdeveniments';
+  @override
+  String get icsExportRange => 'Tria un interval…';
+  @override
+  String get icsExportQuestion => 'Quins esdeveniments vols exportar?';
   @override
   String dropRejected(String names) =>
       'Aquí només s’obren fitxers Markdown, llibres EPUB i carpetes: $names';
@@ -2996,6 +3033,21 @@ final class CatalanStrings extends Strings {
   String get syncUrlHint =>
       'La carpeta ha d’existir. Copia l’adreça tal com la mostra '
       'el servidor.';
+  @override
+  String get syncBackendWebdav => 'Servidor WebDAV';
+  @override
+  String get syncBackendFolder => 'Carpeta local';
+  @override
+  String get syncFolderLabel => 'Carpeta';
+  @override
+  String get syncFolderChoose => 'Tria una carpeta…';
+  @override
+  String get syncFolderHint =>
+      "Una carpeta d'aquest dispositiu que una altra eina manté sincronitzada "
+      '— Syncthing, Dropbox, OneDrive, Google Drive. La biblioteca es '
+      'sincronitza amb ella com amb un servidor.';
+  @override
+  String get syncFolderRequired => 'Tria primer una carpeta';
   @override
   String get syncHttpWarning =>
       'Connexió sense xifrar: és correcte en una VPN o a la teva '
@@ -4883,6 +4935,37 @@ final class CatalanStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Edita la targeta';
   @override
+  String get highlightCardsAction => 'Fes una targeta';
+  @override
+  String get highlightCardsCommand =>
+      "Fes targetes dels ressaltats d'aquest llibre…";
+  @override
+  String get highlightCardsTitle => 'Targetes dels ressaltats';
+  @override
+  String get highlightCardsCategory => 'Categoria de la baralla';
+  @override
+  String get highlightCardsExisting => 'Una baralla existent…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Targetes fetes: $made · ja hi eren: $already · $deck';
+  @override
+  String get highlightCardsNotDeck =>
+      'Aquesta nota no és una baralla de targetes';
+  @override
+  String get highlightCardsNone => 'Cap ressaltat per fer targetes';
+  @override
+  String get flashcardsSuspend => 'Suspèn la targeta';
+  @override
+  String get flashcardsResume => 'Represa la targeta';
+  @override
+  String get flashcardsBury => 'Ajorna fins demà';
+  @override
+  String get flashcardsSuspended => 'Suspesa';
+  @override
+  String get flashcardsBuried => 'Ajornada';
+  @override
+  String get flashcardsLeech => 'Sangonera';
+  @override
   String get flashcardsSentence => 'Frase';
   @override
   String get flashcardsEditNote =>
@@ -4964,6 +5047,19 @@ final class CatalanStrings extends Strings {
   String get studyEmptyHint =>
       'Una nota amb type: flashcard és una baralla de targetes.';
   @override
+  String get studyStatsTitle => 'Estadístiques';
+  @override
+  String get studyStatsForecast => 'Pendents els propers 14 dies';
+  @override
+  String get studyStatsReviewed =>
+      'Targetes revisades per darrera vegada els últims 14 dies';
+  @override
+  String studyStatsRetention(int percent) => 'Recordades: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Ratxa en dies: $days';
+  @override
+  String get studyStatsToday => 'Avui';
+  @override
   String get studyOfferBody =>
       'Estudi mostra les teves baralles. Vols mostrar-lo a la navegació?';
   @override
@@ -4973,6 +5069,12 @@ final class CatalanStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Per baralla. 0 no mostra cap targeta nova.';
+  @override
+  String get settingsSuspendLeeches => 'Suspèn les sangoneres';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Una targeta oblidada $lapses vegades es marca com a sangonera; aquesta '
+      'opció també la suspèn.';
   @override
   String get settingsResetAllReviews => 'Reinicia totes les revisions';
   @override

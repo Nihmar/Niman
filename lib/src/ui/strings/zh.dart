@@ -1819,6 +1819,16 @@ final class ChineseStrings extends Strings {
   @override
   String get journalRecent => '最近';
   @override
+  String journalStreak(int days) => '连续天数：$days';
+  @override
+  String get journalOnThisDay => '往年今日';
+  @override
+  String get journalWeeklyReview => '每周回顾';
+  @override
+  String get journalTasksDone => '已完成的任务';
+  @override
+  String get journalWeekEmpty => '本周没有内容';
+  @override
   String get journalNoEntry => '这一天没有条目';
   @override
   String get journalOpenEntry => '打开';
@@ -1904,6 +1914,30 @@ final class ChineseStrings extends Strings {
   String get notionImportTitle => '导入 Notion 导出';
   @override
   String get notionImportFailed => '无法导入 Notion 导出';
+  @override
+  String get icsImportTitle => '从 .ics 文件导入事件';
+  @override
+  String get icsExportTitle => '将事件导出为 .ics 文件';
+  @override
+  String icsImported(int count) => '已导入的事件：$count';
+  @override
+  String icsDuplicates(int count) => '日历中已有：$count';
+  @override
+  String icsExpanded(int events, int lines) => '逐日写入的重复事件：$events，共 $lines 个事件';
+  @override
+  String icsUnsupported(int count) => '仅保留首日的重复事件：$count';
+  @override
+  String icsSkipped(int count) => '已略过：$count';
+  @override
+  String get icsImportFailed => '无法导入该文件';
+  @override
+  String icsExported(int count) => '已导出的事件：$count';
+  @override
+  String get icsExportAll => '所有事件';
+  @override
+  String get icsExportRange => '选择范围…';
+  @override
+  String get icsExportQuestion => '要导出哪些事件？';
   @override
   String dropRejected(String names) => '这里只能打开 Markdown 文件、EPUB 图书和文件夹：$names';
   @override
@@ -2679,6 +2713,20 @@ final class ChineseStrings extends Strings {
   String get syncUrlRequired => '输入服务器地址';
   @override
   String get syncUrlHint => '文件夹必须已存在。请按服务器显示的样子复制地址。';
+  @override
+  String get syncBackendWebdav => 'WebDAV 服务器';
+  @override
+  String get syncBackendFolder => '本地文件夹';
+  @override
+  String get syncFolderLabel => '文件夹';
+  @override
+  String get syncFolderChoose => '选择文件夹…';
+  @override
+  String get syncFolderHint =>
+      '此设备上由其他工具保持同步的文件夹——Syncthing、Dropbox、OneDrive、Google '
+      'Drive。资料库会像与服务器那样与它同步。';
+  @override
+  String get syncFolderRequired => '请先选择文件夹';
   @override
   String get syncHttpWarning => '未加密的连接：在 VPN 或本地网络中使用没有问题。';
   @override
@@ -4329,6 +4377,35 @@ final class ChineseStrings extends Strings {
   @override
   String get flashcardsEditCard => '编辑卡片';
   @override
+  String get highlightCardsAction => '制作卡片';
+  @override
+  String get highlightCardsCommand => '用本书的高亮制作卡片…';
+  @override
+  String get highlightCardsTitle => '高亮制成的卡片';
+  @override
+  String get highlightCardsCategory => '牌组类别';
+  @override
+  String get highlightCardsExisting => '现有牌组…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      '已制作的卡片：$made · 已有：$already · $deck';
+  @override
+  String get highlightCardsNotDeck => '该笔记不是卡片牌组';
+  @override
+  String get highlightCardsNone => '没有可制作卡片的高亮';
+  @override
+  String get flashcardsSuspend => '暂停卡片';
+  @override
+  String get flashcardsResume => '恢复卡片';
+  @override
+  String get flashcardsBury => '推迟到明天';
+  @override
+  String get flashcardsSuspended => '已暂停';
+  @override
+  String get flashcardsBuried => '已推迟';
+  @override
+  String get flashcardsLeech => '难记卡片';
+  @override
   String get flashcardsSentence => '句子';
   @override
   String get flashcardsEditNote => '只要问题不变，复习进度就会保留。Niman 会在笔记中改写这张卡片。';
@@ -4402,6 +4479,18 @@ final class ChineseStrings extends Strings {
   @override
   String get studyEmptyHint => '带有 type: flashcard 的笔记就是一个卡片牌组。';
   @override
+  String get studyStatsTitle => '统计';
+  @override
+  String get studyStatsForecast => '未来14天待复习';
+  @override
+  String get studyStatsReviewed => '过去14天最后一次复习的卡片';
+  @override
+  String studyStatsRetention(int percent) => '记住：$percent%';
+  @override
+  String studyStatsStreak(int days) => '连续天数：$days';
+  @override
+  String get studyStatsToday => '今天';
+  @override
   String get studyOfferBody => '学习会列出你的牌组。要在导航中显示吗？';
   @override
   String get studyOfferAction => '显示';
@@ -4409,6 +4498,11 @@ final class ChineseStrings extends Strings {
   String get settingsNewCardsPerDay => '每日新卡片';
   @override
   String get settingsNewCardsPerDayHint => '每个牌组。0 表示不显示新卡片。';
+  @override
+  String get settingsSuspendLeeches => '暂停难记卡片';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      '忘记 $lapses 次的卡片会被标记为难记卡片；此选项还会将其暂停。';
   @override
   String get settingsResetAllReviews => '重置所有复习';
   @override

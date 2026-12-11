@@ -1348,6 +1348,11 @@ final class AppStrings {
   static String get journalDayStartTitle => _s.journalDayStartTitle;
   static String get journalDayStartSubtitle => _s.journalDayStartSubtitle;
   static String get journalRecent => _s.journalRecent;
+  static String journalStreak(int days) => _s.journalStreak(days);
+  static String get journalOnThisDay => _s.journalOnThisDay;
+  static String get journalWeeklyReview => _s.journalWeeklyReview;
+  static String get journalTasksDone => _s.journalTasksDone;
+  static String get journalWeekEmpty => _s.journalWeekEmpty;
   static String get journalNoEntry => _s.journalNoEntry;
   static String get journalOpenEntry => _s.journalOpenEntry;
   static String get journalNewEntry => _s.journalNewEntry;
@@ -1391,6 +1396,19 @@ final class AppStrings {
   static String get importFolderAction => _s.importFolderAction;
   static String get notionImportTitle => _s.notionImportTitle;
   static String get notionImportFailed => _s.notionImportFailed;
+  static String get icsImportTitle => _s.icsImportTitle;
+  static String get icsExportTitle => _s.icsExportTitle;
+  static String icsImported(int count) => _s.icsImported(count);
+  static String icsDuplicates(int count) => _s.icsDuplicates(count);
+  static String icsExpanded(int events, int lines) =>
+      _s.icsExpanded(events, lines);
+  static String icsUnsupported(int count) => _s.icsUnsupported(count);
+  static String icsSkipped(int count) => _s.icsSkipped(count);
+  static String get icsImportFailed => _s.icsImportFailed;
+  static String icsExported(int count) => _s.icsExported(count);
+  static String get icsExportAll => _s.icsExportAll;
+  static String get icsExportRange => _s.icsExportRange;
+  static String get icsExportQuestion => _s.icsExportQuestion;
   static String dropRejected(String names) => _s.dropRejected(names);
   static String importFolderTitle(String name) => _s.importFolderTitle(name);
   static String importFolderBody(int count) => _s.importFolderBody(count);
@@ -1881,6 +1899,12 @@ final class AppStrings {
   static String get syncUrlLabel => _s.syncUrlLabel;
   static String get syncUrlRequired => _s.syncUrlRequired;
   static String get syncUrlHint => _s.syncUrlHint;
+  static String get syncBackendWebdav => _s.syncBackendWebdav;
+  static String get syncBackendFolder => _s.syncBackendFolder;
+  static String get syncFolderLabel => _s.syncFolderLabel;
+  static String get syncFolderChoose => _s.syncFolderChoose;
+  static String get syncFolderHint => _s.syncFolderHint;
+  static String get syncFolderRequired => _s.syncFolderRequired;
   static String get syncHttpWarning => _s.syncHttpWarning;
   static String get syncUserLabel => _s.syncUserLabel;
   static String get syncUserHint => _s.syncUserHint;
@@ -2443,6 +2467,21 @@ final class AppStrings {
   static String get flashcardsRepeatedTip => _s.flashcardsRepeatedTip;
   static String get flashcardsEmpty => _s.flashcardsEmpty;
   static String get flashcardsEditCard => _s.flashcardsEditCard;
+  static String get highlightCardsAction => _s.highlightCardsAction;
+  static String get highlightCardsCommand => _s.highlightCardsCommand;
+  static String get highlightCardsTitle => _s.highlightCardsTitle;
+  static String get highlightCardsCategory => _s.highlightCardsCategory;
+  static String get highlightCardsExisting => _s.highlightCardsExisting;
+  static String highlightCardsDone(int made, int already, String deck) =>
+      _s.highlightCardsDone(made, already, deck);
+  static String get highlightCardsNotDeck => _s.highlightCardsNotDeck;
+  static String get highlightCardsNone => _s.highlightCardsNone;
+  static String get flashcardsSuspend => _s.flashcardsSuspend;
+  static String get flashcardsResume => _s.flashcardsResume;
+  static String get flashcardsBury => _s.flashcardsBury;
+  static String get flashcardsSuspended => _s.flashcardsSuspended;
+  static String get flashcardsBuried => _s.flashcardsBuried;
+  static String get flashcardsLeech => _s.flashcardsLeech;
   static String get flashcardsSentence => _s.flashcardsSentence;
   static String get flashcardsEditNote => _s.flashcardsEditNote;
   static String flashcardsKindRows(int count) => _s.flashcardsKindRows(count);
@@ -2482,10 +2521,20 @@ final class AppStrings {
   static String get tabStudy => _s.tabStudy;
   static String get studyEmpty => _s.studyEmpty;
   static String get studyEmptyHint => _s.studyEmptyHint;
+  static String get studyStatsTitle => _s.studyStatsTitle;
+  static String get studyStatsForecast => _s.studyStatsForecast;
+  static String get studyStatsReviewed => _s.studyStatsReviewed;
+  static String studyStatsRetention(int percent) =>
+      _s.studyStatsRetention(percent);
+  static String studyStatsStreak(int days) => _s.studyStatsStreak(days);
+  static String get studyStatsToday => _s.studyStatsToday;
   static String get studyOfferBody => _s.studyOfferBody;
   static String get studyOfferAction => _s.studyOfferAction;
   static String get settingsNewCardsPerDay => _s.settingsNewCardsPerDay;
   static String get settingsNewCardsPerDayHint => _s.settingsNewCardsPerDayHint;
+  static String get settingsSuspendLeeches => _s.settingsSuspendLeeches;
+  static String settingsSuspendLeechesHint(int lapses) =>
+      _s.settingsSuspendLeechesHint(lapses);
   static String get settingsResetAllReviews => _s.settingsResetAllReviews;
   static String get resetAllReviewsTitle => _s.resetAllReviewsTitle;
   static String get resetAllReviewsBody => _s.resetAllReviewsBody;

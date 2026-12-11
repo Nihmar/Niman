@@ -1972,6 +1972,16 @@ final class DanishStrings extends Strings {
   @override
   String get journalRecent => 'Seneste';
   @override
+  String journalStreak(int days) => 'Stime i dage: $days';
+  @override
+  String get journalOnThisDay => 'På denne dag';
+  @override
+  String get journalWeeklyReview => 'Ugentlig oversigt';
+  @override
+  String get journalTasksDone => 'Udførte opgaver';
+  @override
+  String get journalWeekEmpty => 'Intet i denne uge';
+  @override
   String get journalNoEntry => 'Intet indlæg for denne dag';
   @override
   String get journalOpenEntry => 'Åbn';
@@ -2067,6 +2077,33 @@ final class DanishStrings extends Strings {
   String get notionImportTitle => 'Importer Notion-eksport';
   @override
   String get notionImportFailed => 'Notion-eksporten kunne ikke importeres';
+  @override
+  String get icsImportTitle => 'Importér begivenheder fra en .ics-fil';
+  @override
+  String get icsExportTitle => 'Eksportér begivenheder som en .ics-fil';
+  @override
+  String icsImported(int count) => 'Importerede begivenheder: $count';
+  @override
+  String icsDuplicates(int count) => 'Allerede i kalenderen: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Gentagne begivenheder skrevet dag for dag: $events, som $lines '
+      'begivenheder';
+  @override
+  String icsUnsupported(int count) =>
+      'Gentagne begivenheder kun på første dag: $count';
+  @override
+  String icsSkipped(int count) => 'Udeladt: $count';
+  @override
+  String get icsImportFailed => 'Filen kunne ikke importeres';
+  @override
+  String icsExported(int count) => 'Eksporterede begivenheder: $count';
+  @override
+  String get icsExportAll => 'Alle begivenheder';
+  @override
+  String get icsExportRange => 'Vælg et tidsrum…';
+  @override
+  String get icsExportQuestion => 'Hvilke begivenheder skal eksporteres?';
   @override
   String dropRejected(String names) =>
       'Her åbnes kun Markdown-filer, EPUB-bøger og mapper: $names';
@@ -2932,6 +2969,21 @@ final class DanishStrings extends Strings {
   String get syncUrlHint =>
       'Mappen skal findes. Kopiér adressen, som serveren viser '
       'den.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-server';
+  @override
+  String get syncBackendFolder => 'Lokal mappe';
+  @override
+  String get syncFolderLabel => 'Mappe';
+  @override
+  String get syncFolderChoose => 'Vælg en mappe…';
+  @override
+  String get syncFolderHint =>
+      'En mappe på denne enhed, som et andet værktøj holder synkroniseret — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteket synkroniseres '
+      'med den som med en server.';
+  @override
+  String get syncFolderRequired => 'Vælg først en mappe';
   @override
   String get syncHttpWarning =>
       'Ukrypteret forbindelse: fint over en VPN eller på dit '
@@ -4778,6 +4830,36 @@ final class DanishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Rediger kort';
   @override
+  String get highlightCardsAction => 'Lav et kort';
+  @override
+  String get highlightCardsCommand =>
+      'Lav kort af fremhævningerne i denne bog…';
+  @override
+  String get highlightCardsTitle => 'Kort af fremhævninger';
+  @override
+  String get highlightCardsCategory => 'Kortspillets kategori';
+  @override
+  String get highlightCardsExisting => 'Et eksisterende kortspil…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Kort lavet: $made · fandtes allerede: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Den note er ikke et kortspil';
+  @override
+  String get highlightCardsNone => 'Ingen fremhævninger at lave kort af';
+  @override
+  String get flashcardsSuspend => 'Sæt kortet på pause';
+  @override
+  String get flashcardsResume => 'Genoptag kortet';
+  @override
+  String get flashcardsBury => 'Udskyd til i morgen';
+  @override
+  String get flashcardsSuspended => 'På pause';
+  @override
+  String get flashcardsBuried => 'Udskudt';
+  @override
+  String get flashcardsLeech => 'Igle';
+  @override
   String get flashcardsSentence => 'Sætning';
   @override
   String get flashcardsEditNote =>
@@ -4858,6 +4940,18 @@ final class DanishStrings extends Strings {
   @override
   String get studyEmptyHint => 'En note med type: flashcard er et kortspil.';
   @override
+  String get studyStatsTitle => 'Statistik';
+  @override
+  String get studyStatsForecast => 'Til repetition de næste 14 dage';
+  @override
+  String get studyStatsReviewed => 'Kort sidst repeteret de seneste 14 dage';
+  @override
+  String studyStatsRetention(int percent) => 'Husket: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Stime i dage: $days';
+  @override
+  String get studyStatsToday => 'I dag';
+  @override
   String get studyOfferBody =>
       'Studér viser dine kortspil. Vis det i navigationen?';
   @override
@@ -4867,6 +4961,12 @@ final class DanishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Pr. kortspil. 0 viser ingen nye kort.';
+  @override
+  String get settingsSuspendLeeches => 'Sæt igler på pause';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Et kort, der er glemt $lapses gange, markeres som igle; denne '
+      'indstilling sætter det også på pause.';
   @override
   String get settingsResetAllReviews => 'Nulstil alle repetitioner';
   @override

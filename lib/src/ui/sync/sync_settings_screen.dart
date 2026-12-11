@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/sync/local/local_destination.dart';
 import 'package:niman/src/sync/sync_service.dart';
 import 'package:niman/src/ui/floating_window.dart';
+import 'package:niman/src/ui/library_picker.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/sync/sync_flow.dart';
@@ -57,6 +59,10 @@ final class _SyncSettingsScreenState extends State<SyncSettingsScreen> {
   final _user = TextEditingController();
   final _password = TextEditingController();
   bool _editing = false;
+
+  /// Whether the destination is a folder on this device (#1493): the address
+  /// field then holds its path, and there is no user or password.
+  bool _folderMode = false;
   bool _showPassword = false;
   bool _testing = false;
   bool _saving = false;
@@ -128,11 +134,19 @@ final class _SyncSettingsScreenState extends State<SyncSettingsScreen> {
 
   bool get _formShown => !_configured || _editing;
 
-  ({String url, String user, String password}) get _fields => (
-    url: _url.text.trim(),
-    user: _user.text.trim(),
-    password: _password.text,
-  );
+  ({String url, String user, String password}) get _fields => _folderMode
+      ? (
+          url: _url.text.trim().isEmpty
+              ? ''
+              : '${localFolderUrl(_url.text.trim())}',
+          user: '',
+          password: '',
+        )
+      : (
+          url: _url.text.trim(),
+          user: _user.text.trim(),
+          password: _password.text,
+        );
 
   bool get _canSave {
     final result = _result;
@@ -147,7 +161,10 @@ final class _SyncSettingsScreenState extends State<SyncSettingsScreen> {
     final destination = _sync.status.destination;
     setState(() {
       _editing = true;
-      _url.text = destination?.url ?? '';
+      _folderMode = isLocalFolderUrl(destination?.url ?? '');
+      _url.text = _folderMode
+          ? localFolderPath(destination!.url) ?? ''
+          : destination?.url ?? '';
       _user.text = destination?.username ?? '';
       _password.clear();
       _result = null;
@@ -163,10 +180,47 @@ final class _SyncSettingsScreenState extends State<SyncSettingsScreen> {
   String? get _typedPassword =>
       _configured && _password.text.isEmpty ? null : _password.text;
 
+  /// Switches between a WebDAV server and a folder on this device; what was
+  /// tested is not what is shown any more.
+  void _setFolderMode(bool folder) {
+    if (folder == _folderMode) return;
+    setState(() {
+      _folderMode = folder;
+      _url.clear();
+      _result = null;
+      _tested = null;
+    });
+  }
+
+  /// Asks for the folder. On Android it needs the all-files access a library
+  /// does; on an iPhone only the folders in the app's own storage can be
+  /// reached.
+  Future<void> _chooseFolder() async {
+    final pick = await pickLibraryFolder(context, AppStrings.syncFolderChoose);
+    if (!mounted) return;
+    switch (pick) {
+      case LibraryPicked(:final path):
+        _url.text = path;
+      case LibraryPickNeedsAccess():
+        _snack(AppStrings.storageAccessNeeded);
+      case LibraryPickFailed(:final message):
+        _snack(message);
+      case LibraryPickCancelled():
+        break;
+    }
+  }
+
+  void _snack(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+
   Future<void> _test() async {
     final fields = _fields;
     if (fields.url.isEmpty) {
-      setState(() => _urlError = AppStrings.syncUrlRequired);
+      setState(
+        () => _urlError = _folderMode
+            ? AppStrings.syncFolderRequired
+            : AppStrings.syncUrlRequired,
+      );
       return;
     }
     setState(() {
@@ -332,6 +386,9 @@ final class _SyncSettingsScreenState extends State<SyncSettingsScreen> {
           setState(() => _showPassword = !_showPassword),
       testing: _testing,
       saving: _saving,
+      folderMode: _folderMode,
+      onFolderMode: _setFolderMode,
+      onChooseFolder: () => unawaited(_chooseFolder()),
       onTest: _test,
       onSave: _canSave ? _save : null,
       resultCard: result == null

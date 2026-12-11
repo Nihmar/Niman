@@ -1996,6 +1996,16 @@ final class HungarianStrings extends Strings {
   @override
   String get journalRecent => 'Legutóbbiak';
   @override
+  String journalStreak(int days) => 'Sorozat napokban: $days';
+  @override
+  String get journalOnThisDay => 'Ezen a napon';
+  @override
+  String get journalWeeklyReview => 'Heti áttekintés';
+  @override
+  String get journalTasksDone => 'Elvégzett feladatok';
+  @override
+  String get journalWeekEmpty => 'Ezen a héten nincs semmi';
+  @override
   String get journalNoEntry => 'Erre a napra nincs bejegyzés';
   @override
   String get journalOpenEntry => 'Megnyitás';
@@ -2095,6 +2105,32 @@ final class HungarianStrings extends Strings {
   String get notionImportTitle => 'Notion-exportálás importálása';
   @override
   String get notionImportFailed => 'A Notion-exportot nem sikerült importálni';
+  @override
+  String get icsImportTitle => 'Események importálása .ics fájlból';
+  @override
+  String get icsExportTitle => 'Események exportálása .ics fájlba';
+  @override
+  String icsImported(int count) => 'Importált események: $count';
+  @override
+  String icsDuplicates(int count) => 'Már a naptárban van: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Naponként kiírt ismétlődő események: $events, összesen $lines esemény';
+  @override
+  String icsUnsupported(int count) =>
+      'Csak az első napon megtartott ismétlődő események: $count';
+  @override
+  String icsSkipped(int count) => 'Kihagyva: $count';
+  @override
+  String get icsImportFailed => 'Ezt a fájlt nem sikerült importálni';
+  @override
+  String icsExported(int count) => 'Exportált események: $count';
+  @override
+  String get icsExportAll => 'Minden esemény';
+  @override
+  String get icsExportRange => 'Időszak kiválasztása…';
+  @override
+  String get icsExportQuestion => 'Mely eseményeket exportálja?';
   @override
   String dropRejected(String names) =>
       'Itt csak Markdown-fájlok, EPUB-könyvek és mappák nyílnak meg: $names';
@@ -2970,6 +3006,21 @@ final class HungarianStrings extends Strings {
   String get syncUrlHint =>
       'A mappának léteznie kell. Másold ki a címet úgy, ahogy a '
       'szerver mutatja.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-kiszolgáló';
+  @override
+  String get syncBackendFolder => 'Helyi mappa';
+  @override
+  String get syncFolderLabel => 'Mappa';
+  @override
+  String get syncFolderChoose => 'Mappa kiválasztása…';
+  @override
+  String get syncFolderHint =>
+      'Ezen az eszközön lévő mappa, amelyet egy másik eszköz szinkronban tart '
+      '— Syncthing, Dropbox, OneDrive, Google Drive. A könyvtár ezzel úgy '
+      'szinkronizál, mint egy kiszolgálóval.';
+  @override
+  String get syncFolderRequired => 'Először válasszon mappát';
   @override
   String get syncHttpWarning =>
       'Titkosítatlan kapcsolat: VPN-en vagy helyi hálózaton '
@@ -4829,6 +4880,36 @@ final class HungarianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Kártya szerkesztése';
   @override
+  String get highlightCardsAction => 'Kártya készítése';
+  @override
+  String get highlightCardsCommand =>
+      'Kártyák készítése a könyv kiemeléseiből…';
+  @override
+  String get highlightCardsTitle => 'Kártyák kiemelésekből';
+  @override
+  String get highlightCardsCategory => 'A pakli kategóriája';
+  @override
+  String get highlightCardsExisting => 'Meglévő pakli…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Létrehozott kártyák: $made · már megvolt: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ez a jegyzet nem kártyapakli';
+  @override
+  String get highlightCardsNone => 'Nincs kiemelés, amiből kártya készíthető';
+  @override
+  String get flashcardsSuspend => 'Kártya felfüggesztése';
+  @override
+  String get flashcardsResume => 'Kártya visszaállítása';
+  @override
+  String get flashcardsBury => 'Halasztás holnapig';
+  @override
+  String get flashcardsSuspended => 'Felfüggesztve';
+  @override
+  String get flashcardsBuried => 'Elhalasztva';
+  @override
+  String get flashcardsLeech => 'Pióca';
+  @override
   String get flashcardsSentence => 'Mondat';
   @override
   String get flashcardsEditNote =>
@@ -4910,6 +4991,19 @@ final class HungarianStrings extends Strings {
   String get studyEmptyHint =>
       'A type: flashcard jelölésű jegyzet egy kártyapakli.';
   @override
+  String get studyStatsTitle => 'Statisztika';
+  @override
+  String get studyStatsForecast => 'Esedékes a következő 14 napban';
+  @override
+  String get studyStatsReviewed =>
+      'Utoljára az elmúlt 14 napban átismételt kártyák';
+  @override
+  String studyStatsRetention(int percent) => 'Megjegyzett: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Sorozat napokban: $days';
+  @override
+  String get studyStatsToday => 'Ma';
+  @override
   String get studyOfferBody =>
       'A Tanulás a paklijaidat mutatja. Megjelenjen a navigációban?';
   @override
@@ -4919,6 +5013,12 @@ final class HungarianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Paklinként. 0 esetén nincs új kártya.';
+  @override
+  String get settingsSuspendLeeches => 'Piócák felfüggesztése';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'A $lapses alkalommal elfelejtett kártya piócának lesz jelölve; ez a '
+      'beállítás fel is függeszti.';
   @override
   String get settingsResetAllReviews => 'Minden ismétlés visszaállítása';
   @override

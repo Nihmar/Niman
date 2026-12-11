@@ -1966,6 +1966,16 @@ final class EnglishStrings extends Strings {
   @override
   String get journalRecent => 'Recent';
   @override
+  String journalStreak(int days) => 'Streak in days: $days';
+  @override
+  String get journalOnThisDay => 'On this day';
+  @override
+  String get journalWeeklyReview => 'Weekly review';
+  @override
+  String get journalTasksDone => 'Tasks done';
+  @override
+  String get journalWeekEmpty => 'Nothing this week';
+  @override
   String get journalNoEntry => 'No entry for this day';
   @override
   String get journalOpenEntry => 'Open';
@@ -2057,6 +2067,32 @@ final class EnglishStrings extends Strings {
   String get notionImportTitle => 'Import Notion export';
   @override
   String get notionImportFailed => 'Could not import the Notion export';
+  @override
+  String get icsImportTitle => 'Import events from an .ics file';
+  @override
+  String get icsExportTitle => 'Export events as an .ics file';
+  @override
+  String icsImported(int count) => 'Events imported: $count';
+  @override
+  String icsDuplicates(int count) => 'Already in the calendar: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Repeating events written day by day: $events, as $lines events';
+  @override
+  String icsUnsupported(int count) =>
+      'Repeating events kept on their first day only: $count';
+  @override
+  String icsSkipped(int count) => 'Left out: $count';
+  @override
+  String get icsImportFailed => 'That file could not be imported';
+  @override
+  String icsExported(int count) => 'Events exported: $count';
+  @override
+  String get icsExportAll => 'All events';
+  @override
+  String get icsExportRange => 'Choose a range…';
+  @override
+  String get icsExportQuestion => 'Which events do you want to export?';
   @override
   String dropRejected(String names) =>
       'Only Markdown files, EPUB books and folders open here: $names';
@@ -2918,6 +2954,21 @@ final class EnglishStrings extends Strings {
   String get syncUrlHint =>
       'The folder must exist. Copy the address as the server '
       'shows it.';
+  @override
+  String get syncBackendWebdav => 'WebDAV server';
+  @override
+  String get syncBackendFolder => 'Local folder';
+  @override
+  String get syncFolderLabel => 'Folder';
+  @override
+  String get syncFolderChoose => 'Choose a folder…';
+  @override
+  String get syncFolderHint =>
+      'A folder on this device that another tool keeps in sync — Syncthing, '
+      'Dropbox, OneDrive, Google Drive. The library is synced with it as with '
+      'a server.';
+  @override
+  String get syncFolderRequired => 'Choose a folder first';
   @override
   String get syncHttpWarning =>
       'Unencrypted connection: fine over a VPN or on your local '
@@ -4746,6 +4797,36 @@ final class EnglishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Edit card';
   @override
+  String get highlightCardsAction => 'Make a flashcard';
+  @override
+  String get highlightCardsCommand =>
+      "Make flashcards from this book's highlights…";
+  @override
+  String get highlightCardsTitle => 'Flashcards from highlights';
+  @override
+  String get highlightCardsCategory => 'Deck category';
+  @override
+  String get highlightCardsExisting => 'An existing deck…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Cards made: $made · already there: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'That note is not a flashcard deck';
+  @override
+  String get highlightCardsNone => 'No highlight to make cards from';
+  @override
+  String get flashcardsSuspend => 'Suspend card';
+  @override
+  String get flashcardsResume => 'Resume card';
+  @override
+  String get flashcardsBury => 'Bury until tomorrow';
+  @override
+  String get flashcardsSuspended => 'Suspended';
+  @override
+  String get flashcardsBuried => 'Buried';
+  @override
+  String get flashcardsLeech => 'Leech';
+  @override
   String get flashcardsSentence => 'Sentence';
   @override
   String get flashcardsEditNote =>
@@ -4828,6 +4909,18 @@ final class EnglishStrings extends Strings {
   String get studyEmptyHint =>
       'A note with type: flashcard is a deck of cards.';
   @override
+  String get studyStatsTitle => 'Statistics';
+  @override
+  String get studyStatsForecast => 'Due in the next 14 days';
+  @override
+  String get studyStatsReviewed => 'Cards last reviewed in the past 14 days';
+  @override
+  String studyStatsRetention(int percent) => 'Remembered: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Streak in days: $days';
+  @override
+  String get studyStatsToday => 'Today';
+  @override
   String get studyOfferBody =>
       'Study lists your decks. Show it in the navigation?';
   @override
@@ -4836,6 +4929,12 @@ final class EnglishStrings extends Strings {
   String get settingsNewCardsPerDay => 'New cards per day';
   @override
   String get settingsNewCardsPerDayHint => 'Per deck. 0 shows no new cards.';
+  @override
+  String get settingsSuspendLeeches => 'Suspend leeches';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'A card forgotten $lapses times is marked a leech; this also suspends '
+      'it.';
   @override
   String get settingsResetAllReviews => 'Reset all reviews';
   @override

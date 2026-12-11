@@ -1978,6 +1978,16 @@ final class BelarusianStrings extends Strings {
   @override
   String get journalRecent => 'Нядаўнія';
   @override
+  String journalStreak(int days) => 'Серыя ў днях: $days';
+  @override
+  String get journalOnThisDay => 'У гэты дзень';
+  @override
+  String get journalWeeklyReview => 'Агляд тыдня';
+  @override
+  String get journalTasksDone => 'Выкананыя задачы';
+  @override
+  String get journalWeekEmpty => 'На гэтым тыдні нічога';
+  @override
   String get journalNoEntry => 'Няма запісу на гэты дзень';
   @override
   String get journalOpenEntry => 'Адкрыць';
@@ -2075,6 +2085,32 @@ final class BelarusianStrings extends Strings {
   String get notionImportTitle => 'Імпарт экспарту Notion';
   @override
   String get notionImportFailed => 'Не ўдалося імпартаваць экспарт Notion';
+  @override
+  String get icsImportTitle => 'Імпарт падзей з файла .ics';
+  @override
+  String get icsExportTitle => 'Экспарт падзей у файл .ics';
+  @override
+  String icsImported(int count) => 'Імпартавана падзей: $count';
+  @override
+  String icsDuplicates(int count) => 'Ужо ў календары: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Паўторныя падзеі, запісаныя па днях: $events, усяго падзей: $lines';
+  @override
+  String icsUnsupported(int count) =>
+      'Паўторныя падзеі толькі ў першы дзень: $count';
+  @override
+  String icsSkipped(int count) => 'Прапушчана: $count';
+  @override
+  String get icsImportFailed => 'Не ўдалося імпартаваць гэты файл';
+  @override
+  String icsExported(int count) => 'Экспартавана падзей: $count';
+  @override
+  String get icsExportAll => 'Усе падзеі';
+  @override
+  String get icsExportRange => 'Выбраць перыяд…';
+  @override
+  String get icsExportQuestion => 'Якія падзеі экспартаваць?';
   @override
   String dropRejected(String names) =>
       'Тут адкрываюцца толькі файлы Markdown, кнігі EPUB і папкі: $names';
@@ -2956,6 +2992,21 @@ final class BelarusianStrings extends Strings {
   String get syncUrlHint =>
       'Папка павінна існаваць. Скапіруйце адрас так, як яго '
       'паказвае сервер.';
+  @override
+  String get syncBackendWebdav => 'Сервер WebDAV';
+  @override
+  String get syncBackendFolder => 'Лакальная папка';
+  @override
+  String get syncFolderLabel => 'Папка';
+  @override
+  String get syncFolderChoose => 'Выбраць папку…';
+  @override
+  String get syncFolderHint =>
+      'Папка на гэтай прыладзе, якую сінхранізуе іншая праграма — Syncthing, '
+      'Dropbox, OneDrive, Google Drive. Бібліятэка сінхранізуецца з ёй, як з '
+      'серверам.';
+  @override
+  String get syncFolderRequired => 'Спачатку выберыце папку';
   @override
   String get syncHttpWarning =>
       'Незашыфраванае злучэнне: падыходзіць праз VPN або ў '
@@ -4844,6 +4895,36 @@ final class BelarusianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Рэдагаваць картачку';
   @override
+  String get highlightCardsAction => 'Стварыць картку';
+  @override
+  String get highlightCardsCommand =>
+      'Стварыць карткі з вылучэнняў гэтай кнігі…';
+  @override
+  String get highlightCardsTitle => 'Карткі з вылучэнняў';
+  @override
+  String get highlightCardsCategory => 'Катэгорыя калоды';
+  @override
+  String get highlightCardsExisting => 'Існуючая калода…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Створана картак: $made · ужо былі: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Гэта нататка не калода картак';
+  @override
+  String get highlightCardsNone => 'Няма вылучэнняў для картак';
+  @override
+  String get flashcardsSuspend => 'Прыпыніць картку';
+  @override
+  String get flashcardsResume => 'Аднавіць картку';
+  @override
+  String get flashcardsBury => 'Адкласці да заўтра';
+  @override
+  String get flashcardsSuspended => 'Прыпынена';
+  @override
+  String get flashcardsBuried => 'Адкладзена';
+  @override
+  String get flashcardsLeech => "П'яўка";
+  @override
   String get flashcardsSentence => 'Сказ';
   @override
   String get flashcardsEditNote =>
@@ -4923,6 +5004,18 @@ final class BelarusianStrings extends Strings {
   String get studyEmptyHint =>
       'Нататка з type: flashcard — гэта калода картак.';
   @override
+  String get studyStatsTitle => 'Статыстыка';
+  @override
+  String get studyStatsForecast => 'Да паўтарэння ў бліжэйшыя 14 дзён';
+  @override
+  String get studyStatsReviewed => 'Карткі, апошні раз паўтораныя за 14 дзён';
+  @override
+  String studyStatsRetention(int percent) => 'Запомнена: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Серыя ў днях: $days';
+  @override
+  String get studyStatsToday => 'Сёння';
+  @override
   String get studyOfferBody =>
       'Вывучэнне паказвае вашы калоды. Паказаць яго ў навігацыі?';
   @override
@@ -4931,6 +5024,12 @@ final class BelarusianStrings extends Strings {
   String get settingsNewCardsPerDay => 'Новых картак у дзень';
   @override
   String get settingsNewCardsPerDayHint => 'На калоду. 0 — без новых картак.';
+  @override
+  String get settingsSuspendLeeches => "Прыпыняць п'яўкі";
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      "Картка, забытая $lapses разоў, пазначаецца як п'яўка; тут жа яна "
+      'прыпыняецца.';
   @override
   String get settingsResetAllReviews => 'Скінуць усе паўтарэнні';
   @override

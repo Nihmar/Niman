@@ -1,8 +1,8 @@
 # Sync
 
-Two ways to have the same library on more than one device: copy the
-folder with a tool of your own, or let Niman sync it with a WebDAV
-server.
+Ways to have the same library on more than one device: let Niman sync it
+with a WebDAV server, sync it with a folder that another tool keeps in
+sync, or copy the folder with a tool of your own.
 
 ## WebDAV sync
 
@@ -48,6 +48,15 @@ Once the first sync is done, Niman syncs by itself:
   **every minute while it is open**: a full comparison with the server,
   which brings in what changed on other devices;
 - **as soon as the network comes back** after an outage.
+
+A full comparison asks the server for the files of every folder — unless
+the server says a folder has not changed since the last time. Servers that
+give their folders an ETag which changes with anything under them
+(Nextcloud, ownCloud and the like; Settings → Sync → *Test connection*
+finds out) let Niman skip such a folder, and everything under it, using what
+it listed then; on a big library a quiet run is one request instead of one
+per folder. A server that does not give them is walked folder by folder,
+as before. Transfers go four at a time.
 
 You can also sync by hand at any time: the **sync icon** in the Files bar
 (phone) or at the bottom of the file tree (desktop), or **Sync now** in
@@ -224,6 +233,46 @@ In Settings → Sync → WebDAV:
 
 Forgetting a library disconnects it too, from wherever it is done — the
 home screen, the switch screen or the library window.
+
+## A folder another tool syncs
+
+If you already use Syncthing, Dropbox, OneDrive or Google Drive's desktop
+app, Niman can sync the library with a folder of that tool instead of a
+server: **Settings → Sync**, choose **Local folder** instead of *WebDAV
+server*, pick the folder and test it. The library is synced with it the
+way it is with a server — the same quick and full runs, the same conflict
+screen and merges, the same trash — and the tool carries the folder to your
+other devices, where Niman syncs that device's library with its copy.
+
+- **It is a second copy, not the library.** Give the sync its own folder,
+  empty or with a library's files in it (a folder of Niman's own other
+  device, say), and keep the library itself elsewhere: syncing the library's
+  own folder with another tool as well is the copy below, and the two would
+  fight.
+- **Files are written whole.** An upload goes to a temporary file
+  (`….niman-tmp`) beside its name and is renamed onto it when complete, so
+  the other tool never reads half a note. The temporary files are short-lived
+  and Niman never lists them; if your tool syncs hidden files, they pass
+  through it for a moment.
+- **A change made by the other tool is a change on the server.** When
+  Syncthing or Dropbox brings in another device's edit, the next run takes
+  it — and when both sides changed the same note since, that is a conflict,
+  as with a server. Edits are told apart by the file's size and modification
+  time, so a tool that rewrites a file without touching its time hides the
+  edit; those tools keep it.
+- **Folders are looked at one by one** — there is no folder ETag to skip an
+  unchanged one by — which on a local disk costs little.
+- **The folder is not there** — a drive not connected, a folder moved —
+  is treated like a server that cannot be reached: the run fails quietly,
+  tries again a little later, and works once the folder is back.
+- **Nothing leaves the device through Niman**, and nothing is listening to
+  the network: the folder is served to the sync on the loopback only, behind
+  a password drawn anew each time it starts, for as long as the library is
+  open.
+- **Android** needs the same *All files access* a library does, and the
+  folder is picked the way a library is. **iOS** can reach only the folders
+  in Niman's own storage (*On My iPhone › Niman*), so there the folder has to
+  be one that another app puts files into there; see [platforms](platforms.md#ios).
 
 ## Copying the folder yourself
 

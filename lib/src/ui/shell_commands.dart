@@ -21,6 +21,7 @@ import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/outside_files.dart';
 import 'package:niman/src/ui/palette/command_features.dart';
 import 'package:niman/src/ui/palette/command_needs.dart';
+import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_dock.dart';
@@ -46,6 +47,7 @@ import 'package:niman/src/ui/shell_zen.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tag_rename_flow.dart';
 import 'package:niman/src/ui/tour/tour_host.dart';
+import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/welcome/welcome_gate.dart';
 import 'package:niman/src/workspace/workspace.dart';
 import 'package:path/path.dart' as p;
@@ -380,6 +382,7 @@ final class ShellCommands {
       },
       AppCommand.convertEpub: () => unawaited(_convertEpub()),
       AppCommand.convertHtml: () => unawaited(_convertHtml()),
+      AppCommand.highlightCards: () => unawaited(_highlightCards()),
       AppCommand.exportLibrary: () =>
           unawaited(exportFlow.runFolderExport(context(), '', library: true)),
       AppCommand.renameTag: () => unawaited(
@@ -520,6 +523,21 @@ final class ShellCommands {
       return await epubConvert.run(context(), p.join(root, book));
     }
     await epubConvert.pickAndRun(context());
+  }
+
+  /// The palette's flashcards of the highlights (#1485): of the book on
+  /// screen, else of the one selected in the tree.
+  Future<void> _highlightCards() async {
+    final book = [shown.path, selection.path].nonNulls.firstOrNull;
+    if (book == null || !mounted()) return;
+    final flow = ShellAnnotationFlow(
+      controller: controller,
+      unsaved: ref.read(unsavedTrackerProvider),
+      linkType: () => settings.editor.linkType,
+      onWritten: controller.notify,
+      onOpen: (_, _) {},
+    );
+    await flow.makeBookCards(context(), book);
   }
 
   /// The palette's conversion of a web page (#1293): the one on screen,

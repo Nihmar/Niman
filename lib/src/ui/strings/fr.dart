@@ -2031,6 +2031,16 @@ final class FrenchStrings extends Strings {
   @override
   String get journalRecent => 'Récentes';
   @override
+  String journalStreak(int days) => 'Série en jours : $days';
+  @override
+  String get journalOnThisDay => 'Ce jour-là';
+  @override
+  String get journalWeeklyReview => 'Bilan de la semaine';
+  @override
+  String get journalTasksDone => 'Tâches terminées';
+  @override
+  String get journalWeekEmpty => 'Rien cette semaine';
+  @override
   String get journalNoEntry => 'Aucune entrée pour ce jour';
   @override
   String get journalOpenEntry => 'Ouvrir';
@@ -2131,6 +2141,33 @@ final class FrenchStrings extends Strings {
   String get notionImportTitle => 'Importer une exportation Notion';
   @override
   String get notionImportFailed => 'Impossible d’importer l’export Notion';
+  @override
+  String get icsImportTitle => 'Importer des événements depuis un fichier .ics';
+  @override
+  String get icsExportTitle => 'Exporter les événements dans un fichier .ics';
+  @override
+  String icsImported(int count) => 'Événements importés : $count';
+  @override
+  String icsDuplicates(int count) => 'Déjà dans le calendrier : $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Événements répétés écrits jour par jour : $events, soit $lines '
+      'événements';
+  @override
+  String icsUnsupported(int count) =>
+      'Événements répétés gardés le premier jour seulement : $count';
+  @override
+  String icsSkipped(int count) => 'Ignorés : $count';
+  @override
+  String get icsImportFailed => "Ce fichier n'a pas pu être importé";
+  @override
+  String icsExported(int count) => 'Événements exportés : $count';
+  @override
+  String get icsExportAll => 'Tous les événements';
+  @override
+  String get icsExportRange => 'Choisir une période…';
+  @override
+  String get icsExportQuestion => 'Quels événements exporter ?';
   @override
   String dropRejected(String names) =>
       'Seuls les fichiers Markdown, les livres EPUB et les dossiers s’ouvrent '
@@ -3033,6 +3070,21 @@ final class FrenchStrings extends Strings {
   String get syncUrlHint =>
       'Le dossier doit exister. Copiez l’adresse telle que le '
       'serveur l’affiche.';
+  @override
+  String get syncBackendWebdav => 'Serveur WebDAV';
+  @override
+  String get syncBackendFolder => 'Dossier local';
+  @override
+  String get syncFolderLabel => 'Dossier';
+  @override
+  String get syncFolderChoose => 'Choisir un dossier…';
+  @override
+  String get syncFolderHint =>
+      "Un dossier de cet appareil qu'un autre outil garde synchronisé — "
+      'Syncthing, Dropbox, OneDrive, Google Drive. La bibliothèque se '
+      'synchronise avec lui comme avec un serveur.';
+  @override
+  String get syncFolderRequired => "Choisissez d'abord un dossier";
   @override
   String get syncHttpWarning =>
       'Connexion non chiffrée : acceptable via un VPN ou sur '
@@ -4937,6 +4989,37 @@ final class FrenchStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Modifier la carte';
   @override
+  String get highlightCardsAction => 'Créer une carte';
+  @override
+  String get highlightCardsCommand =>
+      'Créer des cartes à partir des surlignages de ce livre…';
+  @override
+  String get highlightCardsTitle => 'Cartes des surlignages';
+  @override
+  String get highlightCardsCategory => 'Catégorie du paquet';
+  @override
+  String get highlightCardsExisting => 'Un paquet existant…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Cartes créées : $made · déjà là : $already · $deck';
+  @override
+  String get highlightCardsNotDeck =>
+      "Cette note n'est pas un paquet de cartes";
+  @override
+  String get highlightCardsNone => 'Aucun surlignage dont faire des cartes';
+  @override
+  String get flashcardsSuspend => 'Suspendre la carte';
+  @override
+  String get flashcardsResume => 'Reprendre la carte';
+  @override
+  String get flashcardsBury => "Enterrer jusqu'à demain";
+  @override
+  String get flashcardsSuspended => 'Suspendue';
+  @override
+  String get flashcardsBuried => 'Enterrée';
+  @override
+  String get flashcardsLeech => 'Sangsue';
+  @override
   String get flashcardsSentence => 'Phrase';
   @override
   String get flashcardsEditNote =>
@@ -5020,6 +5103,19 @@ final class FrenchStrings extends Strings {
   String get studyEmptyHint =>
       'Une note avec type: flashcard est un paquet de cartes.';
   @override
+  String get studyStatsTitle => 'Statistiques';
+  @override
+  String get studyStatsForecast => 'À réviser dans les 14 prochains jours';
+  @override
+  String get studyStatsReviewed =>
+      'Cartes révisées pour la dernière fois ces 14 derniers jours';
+  @override
+  String studyStatsRetention(int percent) => 'Retenues : $percent %';
+  @override
+  String studyStatsStreak(int days) => 'Série en jours : $days';
+  @override
+  String get studyStatsToday => "Aujourd'hui";
+  @override
   String get studyOfferBody =>
       'Révision liste vos paquets. L’afficher dans la navigation ?';
   @override
@@ -5029,6 +5125,12 @@ final class FrenchStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Par paquet. 0 n’affiche aucune nouvelle carte.';
+  @override
+  String get settingsSuspendLeeches => 'Suspendre les sangsues';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Une carte oubliée $lapses fois est marquée comme sangsue ; cette option '
+      'la suspend aussi.';
   @override
   String get settingsResetAllReviews => 'Réinitialiser toutes les révisions';
   @override

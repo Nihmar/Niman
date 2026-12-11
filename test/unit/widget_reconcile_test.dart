@@ -68,11 +68,39 @@ void main() {
         expect(await reconcile([9]), [9]);
       });
 
-      test('does not ask the choice of an instance it knows', () async {
+      test(
+        'a choice for an instance it knows reconfigures it (#1487)',
+        () async {
+          seed(4);
+          chosen[4] = other;
+          // The widget now reads the other library: not this one's to push to.
+          expect(await reconcile([4]), isEmpty);
+          expect(await session.widgetConfigsFor(root), isEmpty);
+          expect(
+            (await session.widgetConfigsFor(other)).single.androidWidgetId,
+            4,
+          );
+          expect(chosen, isEmpty);
+        },
+      );
+
+      test(
+        'an instance it knows with no new choice is left as it is',
+        () async {
+          seed(4);
+          expect(await reconcile([4]), [4]);
+          expect(
+            (await session.widgetConfigsFor(root)).single.libraryPath,
+            root,
+          );
+        },
+      );
+
+      test('a choice of the same library changes nothing', () async {
         seed(4);
-        chosen[4] = other;
+        chosen[4] = root;
         expect(await reconcile([4]), [4]);
-        expect(chosen, {4: other});
+        expect(await session.widgetConfigsFor(root), hasLength(1));
       });
 
       test('prunes the instances the launcher no longer has', () async {

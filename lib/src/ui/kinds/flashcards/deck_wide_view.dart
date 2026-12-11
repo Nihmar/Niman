@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/flashcards/card_hold.dart';
 import 'package:niman/src/flashcards/deck_reading.dart';
 import 'package:niman/src/flashcards/flash_card.dart';
 import 'package:niman/src/preview/math_cache.dart';
@@ -19,6 +20,7 @@ final class DeckWideView extends StatelessWidget {
     required this.edits,
     required this.mathCache,
     required this.onStudy,
+    required this.onHold,
     this.studying,
     this.studied = false,
     super.key,
@@ -35,6 +37,9 @@ final class DeckWideView extends StatelessWidget {
 
   /// What **Study** does, or null while it cannot.
   final VoidCallback? onStudy;
+
+  /// Suspends, resumes or buries a card (#1484).
+  final void Function(FlashCard card, CardHold hold) onHold;
 
   /// The key of the card the study beside the deck asks, if any.
   final String? studying;
@@ -112,6 +117,9 @@ final class DeckWideView extends StatelessWidget {
                 onSaveSentence: (sentence) =>
                     edits.rewriteSentence(card, sentence),
                 onDelete: () => edits.delete(card),
+                onHold: (hold) => onHold(card, hold),
+                suspended: reading.isHeld(card),
+                leech: reading.isLeech(card),
               );
             },
           ),

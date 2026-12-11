@@ -1964,6 +1964,16 @@ final class TurkishStrings extends Strings {
   @override
   String get journalRecent => 'Son girdiler';
   @override
+  String journalStreak(int days) => 'Gün olarak seri: $days';
+  @override
+  String get journalOnThisDay => 'Bu günde';
+  @override
+  String get journalWeeklyReview => 'Haftalık gözden geçirme';
+  @override
+  String get journalTasksDone => 'Tamamlanan görevler';
+  @override
+  String get journalWeekEmpty => 'Bu hafta hiçbir şey yok';
+  @override
   String get journalNoEntry => 'Bu gün için girdi yok';
   @override
   String get journalOpenEntry => 'Aç';
@@ -2060,6 +2070,32 @@ final class TurkishStrings extends Strings {
   String get notionImportTitle => 'Notion dışa aktarımını içe aktar';
   @override
   String get notionImportFailed => 'Notion dışa aktarımı içe aktarılamadı';
+  @override
+  String get icsImportTitle => 'Olayları bir .ics dosyasından içe aktar';
+  @override
+  String get icsExportTitle => 'Olayları .ics dosyası olarak dışa aktar';
+  @override
+  String icsImported(int count) => 'İçe aktarılan olaylar: $count';
+  @override
+  String icsDuplicates(int count) => 'Takvimde zaten var: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Gün gün yazılan yinelenen olaylar: $events, toplam $lines olay';
+  @override
+  String icsUnsupported(int count) =>
+      'Yalnızca ilk günde tutulan yinelenen olaylar: $count';
+  @override
+  String icsSkipped(int count) => 'Dışarıda bırakılan: $count';
+  @override
+  String get icsImportFailed => 'Bu dosya içe aktarılamadı';
+  @override
+  String icsExported(int count) => 'Dışa aktarılan olaylar: $count';
+  @override
+  String get icsExportAll => 'Tüm olaylar';
+  @override
+  String get icsExportRange => 'Bir aralık seç…';
+  @override
+  String get icsExportQuestion => 'Hangi olaylar dışa aktarılsın?';
   @override
   String dropRejected(String names) =>
       'Burada yalnızca Markdown dosyaları, EPUB kitapları ve klasörler '
@@ -2921,6 +2957,21 @@ final class TurkishStrings extends Strings {
   String get syncUrlHint =>
       'Klasör mevcut olmalı. Adresi sunucunun gösterdiği gibi '
       'kopyalayın.';
+  @override
+  String get syncBackendWebdav => 'WebDAV sunucusu';
+  @override
+  String get syncBackendFolder => 'Yerel klasör';
+  @override
+  String get syncFolderLabel => 'Klasör';
+  @override
+  String get syncFolderChoose => 'Bir klasör seç…';
+  @override
+  String get syncFolderHint =>
+      'Bu cihazdaki, başka bir aracın eşitlenmiş tuttuğu bir klasör — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Kitaplık onunla bir '
+      'sunucuyla olduğu gibi eşitlenir.';
+  @override
+  String get syncFolderRequired => 'Önce bir klasör seçin';
   @override
   String get syncHttpWarning =>
       'Şifrelenmemiş bağlantı: VPN üzerinden veya yerel ağda '
@@ -4765,6 +4816,35 @@ final class TurkishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Kartı düzenle';
   @override
+  String get highlightCardsAction => 'Kart oluştur';
+  @override
+  String get highlightCardsCommand => 'Bu kitabın vurgularından kart oluştur…';
+  @override
+  String get highlightCardsTitle => 'Vurgulardan kartlar';
+  @override
+  String get highlightCardsCategory => 'Destenin kategorisi';
+  @override
+  String get highlightCardsExisting => 'Mevcut bir deste…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Oluşturulan kartlar: $made · zaten vardı: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Bu not bir kart destesi değil';
+  @override
+  String get highlightCardsNone => 'Karta dönüştürülecek vurgu yok';
+  @override
+  String get flashcardsSuspend => 'Kartı askıya al';
+  @override
+  String get flashcardsResume => 'Kartı sürdür';
+  @override
+  String get flashcardsBury => 'Yarına ertele';
+  @override
+  String get flashcardsSuspended => 'Askıda';
+  @override
+  String get flashcardsBuried => 'Ertelendi';
+  @override
+  String get flashcardsLeech => 'Sülük';
+  @override
   String get flashcardsSentence => 'Cümle';
   @override
   String get flashcardsEditNote =>
@@ -4846,6 +4926,18 @@ final class TurkishStrings extends Strings {
   String get studyEmptyHint =>
       'type: flashcard içeren bir not bir kart destesidir.';
   @override
+  String get studyStatsTitle => 'İstatistikler';
+  @override
+  String get studyStatsForecast => 'Önümüzdeki 14 günde tekrarlanacaklar';
+  @override
+  String get studyStatsReviewed => 'Son 14 günde en son tekrarlanan kartlar';
+  @override
+  String studyStatsRetention(int percent) => 'Hatırlanan: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Gün olarak seri: $days';
+  @override
+  String get studyStatsToday => 'Bugün';
+  @override
   String get studyOfferBody =>
       'Çalışma destelerini gösterir. Gezinmede gösterilsin mi?';
   @override
@@ -4855,6 +4947,12 @@ final class TurkishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Deste başına. 0 yeni kart göstermez.';
+  @override
+  String get settingsSuspendLeeches => 'Sülükleri askıya al';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      '$lapses kez unutulan kart sülük olarak işaretlenir; bu seçenek onu '
+      'ayrıca askıya alır.';
   @override
   String get settingsResetAllReviews => 'Tüm tekrarları sıfırla';
   @override

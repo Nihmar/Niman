@@ -1973,6 +1973,16 @@ final class LatvianStrings extends Strings {
   @override
   String get journalRecent => 'Nesenie';
   @override
+  String journalStreak(int days) => 'Sērija dienās: $days';
+  @override
+  String get journalOnThisDay => 'Šajā dienā';
+  @override
+  String get journalWeeklyReview => 'Nedēļas pārskats';
+  @override
+  String get journalTasksDone => 'Paveiktie uzdevumi';
+  @override
+  String get journalWeekEmpty => 'Šonedēļ nekā nav';
+  @override
   String get journalNoEntry => 'Šai dienai nav ieraksta';
   @override
   String get journalOpenEntry => 'Atvērt';
@@ -2069,6 +2079,32 @@ final class LatvianStrings extends Strings {
   String get notionImportTitle => 'Importēt Notion eksportu';
   @override
   String get notionImportFailed => 'Neizdevās importēt Notion eksportu';
+  @override
+  String get icsImportTitle => 'Importēt notikumus no .ics faila';
+  @override
+  String get icsExportTitle => 'Eksportēt notikumus kā .ics failu';
+  @override
+  String icsImported(int count) => 'Importēti notikumi: $count';
+  @override
+  String icsDuplicates(int count) => 'Jau kalendārā: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Atkārtoti notikumi, uzrakstīti pa dienām: $events, kopā $lines notikumi';
+  @override
+  String icsUnsupported(int count) =>
+      'Atkārtoti notikumi tikai pirmajā dienā: $count';
+  @override
+  String icsSkipped(int count) => 'Izlaisti: $count';
+  @override
+  String get icsImportFailed => 'Šo failu neizdevās importēt';
+  @override
+  String icsExported(int count) => 'Eksportēti notikumi: $count';
+  @override
+  String get icsExportAll => 'Visi notikumi';
+  @override
+  String get icsExportRange => 'Izvēlēties periodu…';
+  @override
+  String get icsExportQuestion => 'Kurus notikumus eksportēt?';
   @override
   String dropRejected(String names) =>
       'Šeit atveras tikai Markdown faili, EPUB grāmatas un mapes: $names';
@@ -2938,6 +2974,20 @@ final class LatvianStrings extends Strings {
   String get syncUrlHint =>
       'Katalogam jau jābūt izveidotam. Nokopējiet adresi tā, kā '
       'to rāda serveris.';
+  @override
+  String get syncBackendWebdav => 'WebDAV serveris';
+  @override
+  String get syncBackendFolder => 'Vietējā mape';
+  @override
+  String get syncFolderLabel => 'Mape';
+  @override
+  String get syncFolderChoose => 'Izvēlēties mapi…';
+  @override
+  String get syncFolderHint =>
+      'Šīs ierīces mape, ko sinhronizētu uztur cits rīks — Syncthing, Dropbox, '
+      'OneDrive, Google Drive. Bibliotēka ar to sinhronizējas kā ar serveri.';
+  @override
+  String get syncFolderRequired => 'Vispirms izvēlieties mapi';
   @override
   String get syncHttpWarning =>
       'Nešifrēts savienojums: der caur VPN vai lokālajā tīklā.';
@@ -4791,6 +4841,36 @@ final class LatvianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Rediģēt kartīti';
   @override
+  String get highlightCardsAction => 'Izveidot kartīti';
+  @override
+  String get highlightCardsCommand =>
+      'Izveidot kartītes no šīs grāmatas izcēlumiem…';
+  @override
+  String get highlightCardsTitle => 'Kartītes no izcēlumiem';
+  @override
+  String get highlightCardsCategory => 'Komplekta kategorija';
+  @override
+  String get highlightCardsExisting => 'Esošs komplekts…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Izveidotas kartītes: $made · jau bija: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Šī piezīme nav kartīšu komplekts';
+  @override
+  String get highlightCardsNone => 'Nav izcēlumu, no kuriem veidot kartītes';
+  @override
+  String get flashcardsSuspend => 'Apturēt kartīti';
+  @override
+  String get flashcardsResume => 'Atsākt kartīti';
+  @override
+  String get flashcardsBury => 'Atlikt līdz rītdienai';
+  @override
+  String get flashcardsSuspended => 'Apturēta';
+  @override
+  String get flashcardsBuried => 'Atlikta';
+  @override
+  String get flashcardsLeech => 'Dēle';
+  @override
   String get flashcardsSentence => 'Teikums';
   @override
   String get flashcardsEditNote =>
@@ -4869,6 +4949,19 @@ final class LatvianStrings extends Strings {
   String get studyEmptyHint =>
       'Piezīme ar type: flashcard ir kartīšu komplekts.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Jāatkārto tuvāko 14 dienu laikā';
+  @override
+  String get studyStatsReviewed =>
+      'Kartītes, kas pēdējoreiz atkārtotas pēdējo 14 dienu laikā';
+  @override
+  String studyStatsRetention(int percent) => 'Atcerēts: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Sērija dienās: $days';
+  @override
+  String get studyStatsToday => 'Šodien';
+  @override
   String get studyOfferBody =>
       'Mācības rāda jūsu komplektus. Vai rādīt tās navigācijā?';
   @override
@@ -4878,6 +4971,12 @@ final class LatvianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Katram komplektam. 0 nerāda jaunas kartītes.';
+  @override
+  String get settingsSuspendLeeches => 'Apturēt dēles';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Kartīte, kas aizmirsta $lapses reizes, tiek atzīmēta kā dēle; šī opcija '
+      'to arī aptur.';
   @override
   String get settingsResetAllReviews => 'Atiestatīt visu atkārtošanu';
   @override

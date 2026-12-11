@@ -1995,6 +1995,16 @@ final class AlbanianStrings extends Strings {
   @override
   String get journalRecent => 'Së fundi';
   @override
+  String journalStreak(int days) => 'Seri në ditë: $days';
+  @override
+  String get journalOnThisDay => 'Në këtë ditë';
+  @override
+  String get journalWeeklyReview => 'Rishikimi javor';
+  @override
+  String get journalTasksDone => 'Detyrat e kryera';
+  @override
+  String get journalWeekEmpty => 'Asgjë këtë javë';
+  @override
   String get journalNoEntry => 'Asnjë hyrje për këtë ditë';
   @override
   String get journalOpenEntry => 'Hap';
@@ -2092,6 +2102,33 @@ final class AlbanianStrings extends Strings {
   String get notionImportTitle => 'Importo eksportin e Notion';
   @override
   String get notionImportFailed => 'Eksporti i Notion nuk u importua dot';
+  @override
+  String get icsImportTitle => 'Importo ngjarje nga një skedar .ics';
+  @override
+  String get icsExportTitle => 'Eksporto ngjarjet si skedar .ics';
+  @override
+  String icsImported(int count) => 'Ngjarje të importuara: $count';
+  @override
+  String icsDuplicates(int count) => 'Tashmë në kalendar: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Ngjarje që përsëriten, të shkruara ditë pas dite: $events, si $lines '
+      'ngjarje';
+  @override
+  String icsUnsupported(int count) =>
+      'Ngjarje që përsëriten vetëm ditën e parë: $count';
+  @override
+  String icsSkipped(int count) => 'Të lëna jashtë: $count';
+  @override
+  String get icsImportFailed => 'Ai skedar nuk u importua dot';
+  @override
+  String icsExported(int count) => 'Ngjarje të eksportuara: $count';
+  @override
+  String get icsExportAll => 'Të gjitha ngjarjet';
+  @override
+  String get icsExportRange => 'Zgjidh një periudhë…';
+  @override
+  String get icsExportQuestion => 'Cilat ngjarje dëshironi të eksportoni?';
   @override
   String dropRejected(String names) =>
       'Këtu hapen vetëm skedarë Markdown, libra EPUB dhe dosje: $names';
@@ -2974,6 +3011,21 @@ final class AlbanianStrings extends Strings {
   String get syncUrlHint =>
       'Tresa duhet të ekzistojë. Kopjojeni adresën ashtu siç e '
       'shfaq serveri.';
+  @override
+  String get syncBackendWebdav => 'Server WebDAV';
+  @override
+  String get syncBackendFolder => 'Dosje lokale';
+  @override
+  String get syncFolderLabel => 'Dosja';
+  @override
+  String get syncFolderChoose => 'Zgjidh një dosje…';
+  @override
+  String get syncFolderHint =>
+      'Një dosje në këtë pajisje që një mjet tjetër e mban të sinkronizuar — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteka sinkronizohet me '
+      'të si me një server.';
+  @override
+  String get syncFolderRequired => 'Zgjidh së pari një dosje';
   @override
   String get syncHttpWarning =>
       'Lidhje e pakriptuar: në rregull përmes një VPN ose në '
@@ -4840,6 +4892,36 @@ final class AlbanianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Ndrysho kartelën';
   @override
+  String get highlightCardsAction => 'Krijo një kartë';
+  @override
+  String get highlightCardsCommand =>
+      'Krijo karta nga theksimet e këtij libri…';
+  @override
+  String get highlightCardsTitle => 'Karta nga theksimet';
+  @override
+  String get highlightCardsCategory => 'Kategoria e pakos';
+  @override
+  String get highlightCardsExisting => 'Një pako ekzistuese…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Karta të krijuara: $made · ishin tashmë: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ajo shënim nuk është pako kartash';
+  @override
+  String get highlightCardsNone => 'Asnjë theksim për karta';
+  @override
+  String get flashcardsSuspend => 'Pezullo kartën';
+  @override
+  String get flashcardsResume => 'Rifillo kartën';
+  @override
+  String get flashcardsBury => 'Shtyje deri nesër';
+  @override
+  String get flashcardsSuspended => 'E pezulluar';
+  @override
+  String get flashcardsBuried => 'E shtyrë';
+  @override
+  String get flashcardsLeech => 'Shushunjë';
+  @override
   String get flashcardsSentence => 'Fjali';
   @override
   String get flashcardsEditNote =>
@@ -4921,6 +5003,19 @@ final class AlbanianStrings extends Strings {
   String get studyEmptyHint =>
       'Një shënim me type: flashcard është një pako kartash.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Për përsëritje në 14 ditët e ardhshme';
+  @override
+  String get studyStatsReviewed =>
+      'Kartat e përsëritura së fundmi në 14 ditët e fundit';
+  @override
+  String studyStatsRetention(int percent) => 'Të mbajtura mend: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Seri në ditë: $days';
+  @override
+  String get studyStatsToday => 'Sot';
+  @override
   String get studyOfferBody =>
       'Studimi tregon pakot e tua. Ta shfaq në navigim?';
   @override
@@ -4930,6 +5025,12 @@ final class AlbanianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Për pako. 0 nuk shfaq karta të reja.';
+  @override
+  String get settingsSuspendLeeches => 'Pezullo shushunjat';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Një kartë e harruar $lapses herë shënohet si shushunjë; kjo mundësi e '
+      'pezullon gjithashtu.';
   @override
   String get settingsResetAllReviews => 'Rivendos të gjitha përsëritjet';
   @override

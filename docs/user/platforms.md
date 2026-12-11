@@ -80,6 +80,10 @@ for the keyboard.
   (legacy storage permissions), so it is out of scope for now. Before
   Android 14 the web-capture service runs untyped, so it has no
   three-minute limit.
+- **A sync folder** (the *Local folder* destination of
+  [sync](sync.md#a-folder-another-tool-syncs)) is read by path, as a
+  library is, so it needs the same *All files access*; Niman says so when
+  it is missing.
 - **Devices:** 64-bit ARM (`arm64-v8a`). The released APK carries that
   ABI alone: 32-bit ARM was dropped for size (the native libraries came to
   55 MB), and x86-64 is an emulator's, which runs a debug build from
@@ -268,9 +272,14 @@ for the keyboard.
   most 15 seconds. Ending the session is not a window close, so this is not
   the unsaved-edits dialog: nothing is asked, the notes are saved. On macOS
   a logout or shutdown goes through the quit the close guard already holds
-  and asks (see [macOS](#macos)); on Linux a session end that kills the app
-  without a close request is not handled yet, so the edits of the last
-  pause before it can be lost there — a gap, not a decision.
+  and asks (see [macOS](#macos)). **Linux** does the same (#1494): when
+  logind announces a shutdown or a reboot, the app holds it back with a
+  delay inhibitor, writes the notes and lets it go; a `SIGTERM`, `SIGHUP`
+  or `SIGINT` writes them and quits as a close would. logind's own limit for
+  a delay inhibitor is five seconds by default, so a very slow disk can
+  still lose the end of the last edit; a session with no logind (a
+  container, a desktop without systemd) is covered by the signals only. A
+  `SIGKILL`, a crash or a power cut cannot be caught on any platform.
 - The installer can associate `.md` and `.markdown` files with Niman
   (a checkbox, on by default). Niman joins the files' *Open with* list;
   Windows leaves the choice of default app to you, so it becomes the
@@ -451,7 +460,11 @@ page says of Android's screens holds there.
   iCloud Drive, another app's storage — cannot be a library: iOS gives
   such a folder's files out lazily, which a large library cannot be
   scanned through. This is a decision for now, not an omission. Deleting
-  the app deletes its folder, libraries included.
+  the app deletes its folder, libraries included. The same holds for a
+  [sync folder](sync.md#a-folder-another-tool-syncs): the *Local folder*
+  destination can only be a folder in that storage, which another app can
+  reach on an iPhone only through Files — so on iOS the WebDAV server is the
+  way to sync, and the local folder a decision for now.
 - **Updates** come from the App Store once Niman is there; the app does not
   look for them itself.
 - **Reminders** for `todo.txt` and `calendar.txt` are scheduled with the

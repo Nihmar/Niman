@@ -141,6 +141,11 @@ DateTime _readAt(Object? entry) =>
 /// limit of new cards). A card only one side changed is that side's whole,
 /// `first` included: a deck reset and studied again is new on that day.
 ///
+/// A card suspended or buried (#1484) has its hold apart from its review: of
+/// the two sides that both changed a card, the later review is kept whole
+/// and the hold is the one with the later `held`, so a card suspended on one
+/// device and graded on the other keeps both.
+///
 /// A note is the map of its cards: a note one side lacks is a side with no
 /// cards, so a card present on one side only is kept when the other never
 /// had it (the base lacks it, or there is no base), and dropped when the
@@ -182,7 +187,11 @@ String? mergeReviewJson({
           _changedSince(agreed, key, mine) &&
           _changedSince(agreed, key, theirs);
       cards[key] = both
-          ? _withEarliestFirst(pick.value, mine[key], theirs[key])
+          ? _withLatestHold(
+              _withEarliestFirst(pick.value, mine[key], theirs[key]),
+              mine[key],
+              theirs[key],
+            )
           : pick.value;
     }
     if (cards.isNotEmpty) merged[note] = cards;
@@ -215,6 +224,38 @@ Object? _withEarliestFirst(Object? picked, Object? mine, Object? theirs) {
   if (firsts.isEmpty || picked['first'] == firsts.first) return picked;
   return {...picked, 'first': firsts.first};
 }
+
+/// The keys of a card that say it is suspended or buried (#1484): the hold,
+/// merged apart from the review, by its own time `held`.
+const List<String> _holdKeys = ['suspended', 'buried', 'held'];
+
+/// The card [picked], the later review of the two sides, with the hold of
+/// the side that changed it last: a card suspended on one device and
+/// graded on the other keeps both. A side with no `held` has not held the
+/// card, and is the epoch; a tie leaves the picked card's own.
+Object? _withLatestHold(Object? picked, Object? mine, Object? theirs) {
+  if (picked is! Map || mine is! Map || theirs is! Map) return picked;
+  final local = _heldAt(mine);
+  final remote = _heldAt(theirs);
+  final Map<Object?, Object?> side;
+  if (local.isAfter(remote)) {
+    side = mine;
+  } else if (remote.isAfter(local)) {
+    side = theirs;
+  } else {
+    return picked;
+  }
+  return {
+    for (final entry in picked.entries)
+      if (!_holdKeys.contains(entry.key)) entry.key: entry.value,
+    for (final key in _holdKeys)
+      if (side.containsKey(key)) key: side[key],
+  };
+}
+
+/// When a card's hold last changed; the epoch for one never held.
+DateTime _heldAt(Map<Object?, Object?> card) =>
+    DateTime.tryParse('${card['held']}') ?? DateTime.utc(1970);
 
 /// A note's cards of a review file; none for an entry that is no object.
 Map<String, Object?> _cards(Object? note) => note is Map
