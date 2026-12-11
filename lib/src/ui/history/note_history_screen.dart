@@ -9,6 +9,7 @@ import 'package:niman/src/ui/diff/diff_view.dart';
 import 'package:niman/src/ui/history/history_labels.dart';
 import 'package:niman/src/ui/history/note_version_screen.dart';
 import 'package:niman/src/ui/history/version_picker.dart';
+import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/title_bar.dart';
 import 'package:niman/src/ui/window_controller.dart';
@@ -433,7 +434,8 @@ final class _VersionRow extends StatelessWidget {
                 onSelected: onRelease,
                 itemBuilder: (context) => [
                   for (final name in names)
-                    PopupMenuItem<String>(
+                    menuItem<String>(
+                      context,
                       value: name,
                       child: Text(
                         names.length == 1

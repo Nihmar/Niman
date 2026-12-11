@@ -8,6 +8,7 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/search/tag_repo.dart';
 import 'package:niman/src/ui/indexing_notice.dart';
+import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tag_rename_flow.dart';
@@ -282,7 +283,8 @@ final class _TagsScreenState extends State<TagsScreen> {
           Offset.zero & overlay.size,
         ),
         items: [
-          PopupMenuItem<bool>(
+          menuItem<bool>(
+            context,
             key: const Key('tag-rename-item'),
             value: true,
             child: Text(AppStrings.tagRenameTitle),

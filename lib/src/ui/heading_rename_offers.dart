@@ -124,6 +124,7 @@ final class HeadingRenameOffers {
     final notes = plan.paths.length;
     messenger.showSnackBar(
       SnackBar(
+        persist: false,
         duration: const Duration(seconds: 15),
         content: Text(
           renames.length == 1
