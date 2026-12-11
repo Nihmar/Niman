@@ -76,7 +76,7 @@ final class AudioTrimming implements AudioTrimmer {
         attachmentsFolder: attachmentsFolder,
       );
     } finally {
-      if (temp.existsSync()) await temp.delete();
+      if (await temp.exists()) await temp.delete();
     }
   }
 
