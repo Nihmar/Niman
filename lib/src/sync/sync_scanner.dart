@@ -4,6 +4,8 @@ import 'dart:isolate';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/reconcile.dart';
+import 'package:niman/src/sync/sync_folder_listing.dart';
+import 'package:niman/src/sync/sync_folder_memory.dart';
 import 'package:niman/src/sync/sync_scanner_blocking.dart';
 import 'package:niman/src/sync/sync_sides.dart';
 import 'package:niman/src/sync/sync_step_pool.dart';
@@ -158,24 +160,73 @@ final class SyncScanner {
 
   /// The syncable remote files and the walked folders, from the folder
   /// [from] down (the whole destination by default).
+  ///
+  /// With a [memory] (a full run on a server whose collection ETags change
+  /// with the subtree, #1492) a folder whose ETag is the one remembered is
+  /// not listed: what was listed under it is taken from the memory, and so
+  /// is what is under that. The folder [from] itself is always listed — it
+  /// has no parent listing to give its ETag — and the memory keeps what the
+  /// walk learned only when the walk reached its end.
   Future<({Map<String, WebDavResource> files, Set<String> folders})> scanRemote(
     WebDavClient client, {
     String from = '',
+    SyncFolderMemory? memory,
   }) async {
     final files = <String, WebDavResource>{};
     final folders = <String>{from};
     final queue = [from];
+    // The stamp each queued folder's parent listing gave it.
+    final stamps = <String, String>{};
+    await memory?.load();
+
+    // Takes the folder [path] and what is under it from the memory; false
+    // when any of it is not there, and the folder is walked instead.
+    Future<bool> reuse(String path) async {
+      final taken = <String, FolderListing>{};
+      final pending = [path];
+      while (pending.isNotEmpty) {
+        final next = pending.removeLast();
+        final listing = await memory!.reuse(next);
+        if (listing == null) return false;
+        taken[next] = listing;
+        pending.addAll(listing.folders);
+      }
+      for (final entry in taken.entries) {
+        folders.add(entry.key);
+        for (final file in entry.value.files) {
+          files[file.path] = file;
+        }
+      }
+      memory!.skipped += taken.length;
+      return true;
+    }
+
     while (queue.isNotEmpty) {
       final folder = queue.removeLast();
+      final childFiles = <WebDavResource>[];
+      final childFolders = <String>[];
+      memory?.listed++;
       for (final item in await client.list(folder)) {
         if (item.isCollection) {
-          if (syncDescends(item.path)) {
-            folders.add(item.path);
-            queue.add(item.path);
+          if (!syncDescends(item.path)) continue;
+          folders.add(item.path);
+          childFolders.add(item.path);
+          final stamp = memory?.stamp(item.etag);
+          if (memory != null &&
+              memory.unchanged(item.path, stamp) &&
+              await reuse(item.path)) {
+            continue;
           }
+          if (stamp != null) stamps[item.path] = stamp;
+          queue.add(item.path);
         } else if (isSyncablePath(item.path)) {
           files[item.path] = item;
+          childFiles.add(item);
         }
+      }
+      final stamp = stamps[folder];
+      if (memory != null && stamp != null) {
+        memory.record(folder, stamp, FolderListing(childFiles, childFolders));
       }
     }
     // The library's own files live in a dot folder, and some servers — or
@@ -196,6 +247,8 @@ final class SyncScanner {
         _addFolderChain(folders, _parentOf(path));
       }
     }
+    // The walk reached its end: what it learned is kept.
+    await memory?.save(folders);
     return (files: files, folders: folders);
   }
 

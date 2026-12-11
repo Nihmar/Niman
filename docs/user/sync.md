@@ -49,6 +49,15 @@ Once the first sync is done, Niman syncs by itself:
   which brings in what changed on other devices;
 - **as soon as the network comes back** after an outage.
 
+A full comparison asks the server for the files of every folder — unless
+the server says a folder has not changed since the last time. Servers that
+give their folders an ETag which changes with anything under them
+(Nextcloud, ownCloud and the like; Settings → Sync → *Test connection*
+finds out) let Niman skip such a folder, and everything under it, using what
+it listed then; on a big library a quiet run is one request instead of one
+per folder. A server that does not give them is walked folder by folder,
+as before. Transfers go four at a time.
+
 You can also sync by hand at any time: the **sync icon** in the Files bar
 (phone) or at the bottom of the file tree (desktop), or **Sync now** in
 Settings → Sync → WebDAV. A manual sync shows a progress bar under the

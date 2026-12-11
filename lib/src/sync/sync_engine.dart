@@ -11,6 +11,7 @@ import 'package:niman/src/sync/sync_applier.dart';
 import 'package:niman/src/sync/sync_conflict_merge.dart';
 import 'package:niman/src/sync/sync_download_recovery.dart';
 import 'package:niman/src/sync/sync_failure.dart';
+import 'package:niman/src/sync/sync_folder_memory.dart';
 import 'package:niman/src/sync/sync_report.dart';
 import 'package:niman/src/sync/sync_resolver.dart';
 import 'package:niman/src/sync/sync_run_context.dart';
@@ -212,6 +213,7 @@ final class SyncEngine {
       client: _clientFactory(destination, password),
     );
   }
+
 
   /// The run's bulk transfers: on a worker isolate of their own, unless the
   /// client is over an injected transport, which cannot cross an isolate
@@ -516,7 +518,22 @@ final class SyncEngine {
         scan = await _scanner.scanQuick(client, hints, allRows);
       } else {
         final local = await _scanner.scanLocal();
-        final remoteScan = await _scanner.scanRemote(client);
+        // A server whose collection ETags change with the subtree lets the
+        // walk skip the folders that have not changed (#1492).
+        final memory = capabilities.collectionEtags
+            ? SyncFolderMemory(
+                store: store.folders,
+                root: root,
+                url: destination.url,
+              )
+            : null;
+        final remoteScan = await _scanner.scanRemote(client, memory: memory);
+        if (memory != null) {
+          _log.info(
+            'scan: ${memory.listed} remote folders listed, '
+            '${memory.skipped} skipped (collection ETag unchanged)',
+          );
+        }
         scan = (
           local: local,
           remote: remoteScan.files,

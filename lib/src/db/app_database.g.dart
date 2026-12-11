@@ -4258,6 +4258,331 @@ class SyncPendingDownloadsCompanion
   }
 }
 
+class $SyncFoldersTable extends SyncFolders
+    with TableInfo<$SyncFoldersTable, SyncFolder> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncFoldersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _libraryPathMeta = const VerificationMeta(
+    'libraryPath',
+  );
+  @override
+  late final GeneratedColumn<String> libraryPath = GeneratedColumn<String>(
+    'library_path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _pathMeta = const VerificationMeta('path');
+  @override
+  late final GeneratedColumn<String> path = GeneratedColumn<String>(
+    'path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _etagMeta = const VerificationMeta('etag');
+  @override
+  late final GeneratedColumn<String> etag = GeneratedColumn<String>(
+    'etag',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _listingMeta = const VerificationMeta(
+    'listing',
+  );
+  @override
+  late final GeneratedColumn<String> listing = GeneratedColumn<String>(
+    'listing',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [libraryPath, path, etag, listing];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_folders';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncFolder> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('library_path')) {
+      context.handle(
+        _libraryPathMeta,
+        libraryPath.isAcceptableOrUnknown(
+          data['library_path']!,
+          _libraryPathMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_libraryPathMeta);
+    }
+    if (data.containsKey('path')) {
+      context.handle(
+        _pathMeta,
+        path.isAcceptableOrUnknown(data['path']!, _pathMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pathMeta);
+    }
+    if (data.containsKey('etag')) {
+      context.handle(
+        _etagMeta,
+        etag.isAcceptableOrUnknown(data['etag']!, _etagMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_etagMeta);
+    }
+    if (data.containsKey('listing')) {
+      context.handle(
+        _listingMeta,
+        listing.isAcceptableOrUnknown(data['listing']!, _listingMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_listingMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {libraryPath, path};
+  @override
+  SyncFolder map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncFolder(
+      libraryPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}library_path'],
+      )!,
+      path: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}path'],
+      )!,
+      etag: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}etag'],
+      )!,
+      listing: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}listing'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncFoldersTable createAlias(String alias) {
+    return $SyncFoldersTable(attachedDatabase, alias);
+  }
+}
+
+class SyncFolder extends DataClass implements Insertable<SyncFolder> {
+  /// Absolute, normalized library root.
+  final String libraryPath;
+
+  /// Library-relative, `/`-separated folder path.
+  final String path;
+
+  /// The ETag the server gave the folder, stamped with the destination's
+  /// URL and the scan rules it was made under: another server or another
+  /// rule set never matches it.
+  final String etag;
+
+  /// The folder's syncable files and its folders to walk, as JSON.
+  final String listing;
+  const SyncFolder({
+    required this.libraryPath,
+    required this.path,
+    required this.etag,
+    required this.listing,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['library_path'] = Variable<String>(libraryPath);
+    map['path'] = Variable<String>(path);
+    map['etag'] = Variable<String>(etag);
+    map['listing'] = Variable<String>(listing);
+    return map;
+  }
+
+  SyncFoldersCompanion toCompanion(bool nullToAbsent) {
+    return SyncFoldersCompanion(
+      libraryPath: Value(libraryPath),
+      path: Value(path),
+      etag: Value(etag),
+      listing: Value(listing),
+    );
+  }
+
+  factory SyncFolder.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncFolder(
+      libraryPath: serializer.fromJson<String>(json['libraryPath']),
+      path: serializer.fromJson<String>(json['path']),
+      etag: serializer.fromJson<String>(json['etag']),
+      listing: serializer.fromJson<String>(json['listing']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'libraryPath': serializer.toJson<String>(libraryPath),
+      'path': serializer.toJson<String>(path),
+      'etag': serializer.toJson<String>(etag),
+      'listing': serializer.toJson<String>(listing),
+    };
+  }
+
+  SyncFolder copyWith({
+    String? libraryPath,
+    String? path,
+    String? etag,
+    String? listing,
+  }) => SyncFolder(
+    libraryPath: libraryPath ?? this.libraryPath,
+    path: path ?? this.path,
+    etag: etag ?? this.etag,
+    listing: listing ?? this.listing,
+  );
+  SyncFolder copyWithCompanion(SyncFoldersCompanion data) {
+    return SyncFolder(
+      libraryPath: data.libraryPath.present
+          ? data.libraryPath.value
+          : this.libraryPath,
+      path: data.path.present ? data.path.value : this.path,
+      etag: data.etag.present ? data.etag.value : this.etag,
+      listing: data.listing.present ? data.listing.value : this.listing,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncFolder(')
+          ..write('libraryPath: $libraryPath, ')
+          ..write('path: $path, ')
+          ..write('etag: $etag, ')
+          ..write('listing: $listing')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(libraryPath, path, etag, listing);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncFolder &&
+          other.libraryPath == this.libraryPath &&
+          other.path == this.path &&
+          other.etag == this.etag &&
+          other.listing == this.listing);
+}
+
+class SyncFoldersCompanion extends UpdateCompanion<SyncFolder> {
+  final Value<String> libraryPath;
+  final Value<String> path;
+  final Value<String> etag;
+  final Value<String> listing;
+  final Value<int> rowid;
+  const SyncFoldersCompanion({
+    this.libraryPath = const Value.absent(),
+    this.path = const Value.absent(),
+    this.etag = const Value.absent(),
+    this.listing = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncFoldersCompanion.insert({
+    required String libraryPath,
+    required String path,
+    required String etag,
+    required String listing,
+    this.rowid = const Value.absent(),
+  }) : libraryPath = Value(libraryPath),
+       path = Value(path),
+       etag = Value(etag),
+       listing = Value(listing);
+  static Insertable<SyncFolder> custom({
+    Expression<String>? libraryPath,
+    Expression<String>? path,
+    Expression<String>? etag,
+    Expression<String>? listing,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (libraryPath != null) 'library_path': libraryPath,
+      if (path != null) 'path': path,
+      if (etag != null) 'etag': etag,
+      if (listing != null) 'listing': listing,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncFoldersCompanion copyWith({
+    Value<String>? libraryPath,
+    Value<String>? path,
+    Value<String>? etag,
+    Value<String>? listing,
+    Value<int>? rowid,
+  }) {
+    return SyncFoldersCompanion(
+      libraryPath: libraryPath ?? this.libraryPath,
+      path: path ?? this.path,
+      etag: etag ?? this.etag,
+      listing: listing ?? this.listing,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (libraryPath.present) {
+      map['library_path'] = Variable<String>(libraryPath.value);
+    }
+    if (path.present) {
+      map['path'] = Variable<String>(path.value);
+    }
+    if (etag.present) {
+      map['etag'] = Variable<String>(etag.value);
+    }
+    if (listing.present) {
+      map['listing'] = Variable<String>(listing.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncFoldersCompanion(')
+          ..write('libraryPath: $libraryPath, ')
+          ..write('path: $path, ')
+          ..write('etag: $etag, ')
+          ..write('listing: $listing, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $WorkspacesTable extends Workspaces
     with TableInfo<$WorkspacesTable, WorkspaceRow> {
   @override
@@ -5154,6 +5479,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $SyncOpsTable syncOps = $SyncOpsTable(this);
   late final $SyncPendingDownloadsTable syncPendingDownloads =
       $SyncPendingDownloadsTable(this);
+  late final $SyncFoldersTable syncFolders = $SyncFoldersTable(this);
   late final $WorkspacesTable workspaces = $WorkspacesTable(this);
   late final $LibraryDeviceSettingsTable libraryDeviceSettings =
       $LibraryDeviceSettingsTable(this);
@@ -5170,6 +5496,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     syncItems,
     syncOps,
     syncPendingDownloads,
+    syncFolders,
     workspaces,
     libraryDeviceSettings,
     customThemes,
@@ -7233,6 +7560,198 @@ typedef $$SyncPendingDownloadsTableProcessedTableManager =
       SyncPendingDownload,
       PrefetchHooks Function()
     >;
+typedef $$SyncFoldersTableCreateCompanionBuilder =
+    SyncFoldersCompanion Function({
+      required String libraryPath,
+      required String path,
+      required String etag,
+      required String listing,
+      Value<int> rowid,
+    });
+typedef $$SyncFoldersTableUpdateCompanionBuilder =
+    SyncFoldersCompanion Function({
+      Value<String> libraryPath,
+      Value<String> path,
+      Value<String> etag,
+      Value<String> listing,
+      Value<int> rowid,
+    });
+
+class $$SyncFoldersTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncFoldersTable> {
+  $$SyncFoldersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get libraryPath => $composableBuilder(
+    column: $table.libraryPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get path => $composableBuilder(
+    column: $table.path,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get etag => $composableBuilder(
+    column: $table.etag,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get listing => $composableBuilder(
+    column: $table.listing,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncFoldersTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncFoldersTable> {
+  $$SyncFoldersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get libraryPath => $composableBuilder(
+    column: $table.libraryPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get path => $composableBuilder(
+    column: $table.path,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get etag => $composableBuilder(
+    column: $table.etag,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get listing => $composableBuilder(
+    column: $table.listing,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncFoldersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncFoldersTable> {
+  $$SyncFoldersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get libraryPath => $composableBuilder(
+    column: $table.libraryPath,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get path =>
+      $composableBuilder(column: $table.path, builder: (column) => column);
+
+  GeneratedColumn<String> get etag =>
+      $composableBuilder(column: $table.etag, builder: (column) => column);
+
+  GeneratedColumn<String> get listing =>
+      $composableBuilder(column: $table.listing, builder: (column) => column);
+}
+
+class $$SyncFoldersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncFoldersTable,
+          SyncFolder,
+          $$SyncFoldersTableFilterComposer,
+          $$SyncFoldersTableOrderingComposer,
+          $$SyncFoldersTableAnnotationComposer,
+          $$SyncFoldersTableCreateCompanionBuilder,
+          $$SyncFoldersTableUpdateCompanionBuilder,
+          (
+            SyncFolder,
+            BaseReferences<_$AppDatabase, $SyncFoldersTable, SyncFolder>,
+          ),
+          SyncFolder,
+          PrefetchHooks Function()
+        > {
+  $$SyncFoldersTableTableManager(_$AppDatabase db, $SyncFoldersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncFoldersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncFoldersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncFoldersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> libraryPath = const Value.absent(),
+                Value<String> path = const Value.absent(),
+                Value<String> etag = const Value.absent(),
+                Value<String> listing = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncFoldersCompanion(
+                libraryPath: libraryPath,
+                path: path,
+                etag: etag,
+                listing: listing,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String libraryPath,
+                required String path,
+                required String etag,
+                required String listing,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncFoldersCompanion.insert(
+                libraryPath: libraryPath,
+                path: path,
+                etag: etag,
+                listing: listing,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncFoldersTable, SyncFolder>(table),
+                  BaseReferences<_$AppDatabase, $SyncFoldersTable, SyncFolder>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncFoldersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncFoldersTable,
+      SyncFolder,
+      $$SyncFoldersTableFilterComposer,
+      $$SyncFoldersTableOrderingComposer,
+      $$SyncFoldersTableAnnotationComposer,
+      $$SyncFoldersTableCreateCompanionBuilder,
+      $$SyncFoldersTableUpdateCompanionBuilder,
+      (
+        SyncFolder,
+        BaseReferences<_$AppDatabase, $SyncFoldersTable, SyncFolder>,
+      ),
+      SyncFolder,
+      PrefetchHooks Function()
+    >;
 typedef $$WorkspacesTableCreateCompanionBuilder = WorkspacesCompanion Function({
   required String libraryPath,
   required String state,
@@ -7809,6 +8328,8 @@ class $AppDatabaseManager {
       $$SyncOpsTableTableManager(_db, _db.syncOps);
   $$SyncPendingDownloadsTableTableManager get syncPendingDownloads =>
       $$SyncPendingDownloadsTableTableManager(_db, _db.syncPendingDownloads);
+  $$SyncFoldersTableTableManager get syncFolders =>
+      $$SyncFoldersTableTableManager(_db, _db.syncFolders);
   $$WorkspacesTableTableManager get workspaces =>
       $$WorkspacesTableTableManager(_db, _db.workspaces);
   $$LibraryDeviceSettingsTableTableManager get libraryDeviceSettings =>

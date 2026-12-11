@@ -100,6 +100,7 @@ Future<void> _rewindTo(AppDatabase db, int version) async {
   Future<void> drop(String table, String column) =>
       db.customStatement('ALTER TABLE $table DROP COLUMN $column');
 
+  if (version < 35) await db.customStatement('DROP TABLE sync_folders');
   if (version < 34) await drop('app_settings', 'pdf_paper');
   if (version < 33) {
     await db.customStatement('DROP TABLE sync_pending_downloads');
@@ -869,6 +870,7 @@ void main() {
         'sync_items',
         'sync_ops',
         'sync_pending_downloads',
+        'sync_folders',
         'workspaces',
         'library_device_settings',
         'custom_themes',
@@ -1444,6 +1446,29 @@ void main() {
     });
   });
 
+  group('v34 → v35: what a sync listed of the remote folders (#1492)', () {
+    for (final from in [34, 21]) {
+      test('a v$from install gets the table, empty and writable', () async {
+        {
+          final db = AppDatabase(NativeDatabase(dbFile));
+          await _rewindTo(db, from);
+          await db.close();
+        }
+
+        final db = AppDatabase(NativeDatabase(dbFile));
+        addTearDown(db.close);
+        await SyncStore(db).folders.replace(
+          '/lib',
+          upserts: {'A': (etag: 'e', listing: '{}')},
+          keep: {'A'},
+        );
+        expect(await SyncStore(db).folders.etags('/lib'), {'A': 'e'});
+        // Another library's rows are its own.
+        expect(await SyncStore(db).folders.etags('/other'), isEmpty);
+      });
+    }
+  });
+
   group("v33 → v34: the PDF export's paper (#1285)", () {
     for (final from in [33, 21]) {
       test('a v$from install prints on A4 until another is picked', () async {
@@ -1576,8 +1601,8 @@ void main() {
       ]);
       expect(rows[0], hasLength(1));
       expect(rows[1], hasLength(1));
-      expect(await versionOf(first), 34);
-      expect(await versionOf(second), 34);
+      expect(await versionOf(first), 35);
+      expect(await versionOf(second), 35);
       // The upgrade ran once, and the row that was there is the row it
       // welcomed.
       expect((await AppSettingsRepo(first).firstRun()).deckSeen, isTrue);
@@ -1611,7 +1636,7 @@ void main() {
 
       final db = open();
       expect((await AppSettingsRepo(db).firstRun()).deckSeen, isFalse);
-      expect(await versionOf(db), 34);
+      expect(await versionOf(db), 35);
       await db.close();
     });
 
