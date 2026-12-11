@@ -16,6 +16,7 @@
 library;
 
 import 'package:niman/src/search/index_fold.dart';
+import 'package:niman/src/search/tokens/cjk_bigrams.dart';
 import 'package:niman/src/search/tokens/unicode61_tokens.dart';
 import 'package:niman/src/search/tokens/word_stemmer.dart';
 
@@ -27,13 +28,16 @@ String stemTerm(String word, WordStemmer stemmer) {
 }
 
 /// Calls [onStem] with the stem of each token of [text], in order. A token
-/// of digits only is not a word and goes as it is.
+/// of digits only is not a word and goes as it is; a token with CJK
+/// characters is skipped, since the words of those scripts are the bigrams
+/// of the exact columns (`cjk_bigrams.dart`) and have no stem.
 void forEachStem(
   String text,
   WordStemmer stemmer,
   void Function(String stem) onStem,
 ) {
   forEachRawToken(text, (raw) {
+    if (hasCjk(raw)) return;
     onStem(_isNumber(raw) ? raw : stemTerm(raw, stemmer));
   });
 }

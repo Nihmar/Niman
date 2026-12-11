@@ -67,6 +67,11 @@ void main() {
     expect(stemText('citta\u0345correre', italian), 'citt corr');
   });
 
+  test('CJK words are not stemmed: their terms are the exact bigrams', () {
+    expect(_stems(StemLanguage.english, 'running 今日は天気 cats'), 'run cat');
+    expect(_stems(StemLanguage.italian, 'iPhone15手机 case'), 'cas');
+  });
+
   test('a language is found from a tag, a dictionary name or a code', () {
     expect(StemLanguage.fromTag('it'), StemLanguage.italian);
     expect(StemLanguage.fromTag('en-GB'), StemLanguage.english);
