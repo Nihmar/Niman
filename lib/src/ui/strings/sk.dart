@@ -2816,6 +2816,14 @@ final class SlovakStrings extends Strings {
   @override
   String get audioTranscribe => 'Prepísať';
   @override
+  String get audioTrim => 'Skrátiť';
+  @override
+  String get audioTrimWavOnly => 'Skrátiť sa dajú len klipy WAV';
+  @override
+  String get audioTrimFailed => 'Klip sa nepodarilo skrátiť.';
+  @override
+  String get audioTrimReplaced => 'Nahradené. Pôvodný klip je v koši.';
+  @override
   String get audioTranscribeUnsupported => 'V tomto zariadení len nahrávky WAV';
   @override
   String get transcriptionQueued => 'V poradí';

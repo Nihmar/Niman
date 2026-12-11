@@ -10,6 +10,7 @@ import 'package:niman/src/core/settings/library_settings.dart'
     show LinkType, defaultAttachmentsFolder;
 import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/library/audio_import.dart';
+import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/wav_duration.dart';
 import 'package:niman/src/library/wav_peaks.dart';
 import 'package:niman/src/transcription/open_audio_notes.dart';
@@ -29,6 +30,8 @@ import 'package:niman/src/ui/kinds/audio_prompt_dialog.dart';
 import 'package:niman/src/ui/kinds/audio_recorder.dart';
 import 'package:niman/src/ui/kinds/audio_text_bubble.dart';
 import 'package:niman/src/ui/kinds/audio_transcription_flow.dart';
+import 'package:niman/src/ui/kinds/audio_trim_flow.dart';
+import 'package:niman/src/ui/kinds/audio_trimming.dart';
 import 'package:niman/src/ui/kinds/audioplayers_clip_player.dart';
 import 'package:niman/src/ui/kinds/record_audio_recorder.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -100,6 +103,7 @@ class AudioNoteView extends StatefulWidget {
     this.newRecordPath,
     this.readLengths,
     this.readPeaks,
+    this.trimming,
     this.transcriptionModels,
     this.transcriptionQueue,
     this.openAudioNotes,
@@ -160,6 +164,10 @@ class AudioNoteView extends StatefulWidget {
   final Future<Map<String, List<double>>> Function(List<String> absolutePaths)?
   readPeaks;
 
+  /// What writes a trimmed clip (#1478); the default writes into the open
+  /// library, and a test injects its own.
+  final AudioTrimmer? trimming;
+
   /// The installation's transcription models; with [transcriptionQueue],
   /// enables the clips' Transcribe action (null for both hides it).
   final TranscriptionModels? transcriptionModels;
@@ -192,6 +200,8 @@ class _AudioNoteViewState extends State<AudioNoteView>
   late List<AudioChatRow> _rows = AudioChatRow.rowsOf(widget.text);
   // Clip files whose length was already asked for.
   final Set<String> _probed = {};
+  // Trims the clips: null outside a library, which has no files to write.
+  late final AudioTrimFlow? _trim = _newTrimFlow();
   // One-shot swell for the stop button when the microphone goes live.
   late final AnimationController _pulse = AnimationController(
     vsync: this,
@@ -292,6 +302,35 @@ class _AudioNoteViewState extends State<AudioNoteView>
     );
   }
 
+  AudioTrimFlow? _newTrimFlow() {
+    final root = widget.libraryRoot;
+    if (root == null) return null;
+    return AudioTrimFlow(
+      trimming:
+          widget.trimming ??
+          AudioTrimming(
+            libraryRoot: root,
+            attachmentsFolder: widget.attachmentsFolder,
+            session: () => mounted
+                ? ProviderScope.containerOf(
+                    context,
+                    listen: false,
+                  ).read(librarySessionProvider)
+                : null,
+          ),
+      playback: _playback,
+      context: () => mounted ? context : null,
+      text: () => widget.text,
+      linkType: widget.linkType,
+      onChanged: widget.onChanged,
+      absoluteOf: _absoluteOf,
+      relearn: (absolute) {
+        _probed.remove(absolute);
+        _probeLengths();
+      },
+    );
+  }
+
   void _fail(Object error) {
     const AppLogger(name: 'audio').error('playback failed: $error');
     if (!mounted) return;
@@ -317,6 +356,8 @@ class _AudioNoteViewState extends State<AudioNoteView>
       _fail(error);
     }
   }
+
+  bool _isWav(AudioClip clip) => clip.target.toLowerCase().endsWith('.wav');
 
   Future<void> _deleteClip(AudioChatRow row, AudioClip clip) async {
     if (_playback.activeKey == row.key) await _playback.stop();
@@ -505,6 +546,12 @@ class _AudioNoteViewState extends State<AudioNoteView>
                   transcription.supports(clip) &&
                   transcription.stripFor(clip) == null
               ? () => unawaited(transcription.transcribe(clip))
+              : null,
+          onTrim: _trim != null && _isWav(clip) && !_capture.busy
+              ? () => unawaited(_trim.run(clip))
+              : null,
+          trimHint: _trim != null && !_isWav(clip)
+              ? AppStrings.audioTrimWavOnly
               : null,
           transcription: transcription?.stripFor(clip),
         );

@@ -2841,6 +2841,14 @@ final class BulgarianStrings extends Strings {
   @override
   String get audioTranscribe => 'Транскрибиране';
   @override
+  String get audioTrim => 'Подрязване';
+  @override
+  String get audioTrimWavOnly => 'Могат да се подрязват само WAV клипове';
+  @override
+  String get audioTrimFailed => 'Клипът не можа да бъде подрязан.';
+  @override
+  String get audioTrimReplaced => 'Заменено. Старият клип е в кошчето.';
+  @override
   String get audioTranscribeUnsupported => 'На това устройство само WAV записи';
   @override
   String get transcriptionQueued => 'На опашка';

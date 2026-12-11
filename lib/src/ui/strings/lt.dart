@@ -2826,6 +2826,14 @@ final class LithuanianStrings extends Strings {
   @override
   String get audioTranscribe => 'Transkribuoti';
   @override
+  String get audioTrim => 'Apkarpyti';
+  @override
+  String get audioTrimWavOnly => 'Apkarpyti galima tik WAV įrašus';
+  @override
+  String get audioTrimFailed => 'Nepavyko apkarpyti įrašo.';
+  @override
+  String get audioTrimReplaced => 'Pakeista. Senas įrašas yra šiukšlinėje.';
+  @override
   String get audioTranscribeUnsupported => 'Šiame įrenginyje tik WAV įrašai';
   @override
   String get transcriptionQueued => 'Eilėje';

@@ -2782,6 +2782,14 @@ final class HindiStrings extends Strings {
   @override
   String get audioTranscribe => 'ट्रांसक्राइब करें';
   @override
+  String get audioTrim => 'छोटा करें';
+  @override
+  String get audioTrimWavOnly => 'केवल WAV क्लिप छोटे किए जा सकते हैं';
+  @override
+  String get audioTrimFailed => 'क्लिप छोटी नहीं की जा सकी।';
+  @override
+  String get audioTrimReplaced => 'बदल दिया गया। पुरानी क्लिप कचरे में है।';
+  @override
   String get audioTranscribeUnsupported => 'इस डिवाइस पर केवल WAV रिकॉर्डिंग';
   @override
   String get transcriptionQueued => 'कतार में';

@@ -2808,6 +2808,14 @@ final class CzechStrings extends Strings {
   @override
   String get audioTranscribe => 'Přepsat';
   @override
+  String get audioTrim => 'Zkrátit';
+  @override
+  String get audioTrimWavOnly => 'Zkrátit lze jen klipy WAV';
+  @override
+  String get audioTrimFailed => 'Klip se nepodařilo zkrátit.';
+  @override
+  String get audioTrimReplaced => 'Nahrazeno. Původní klip je v koši.';
+  @override
   String get audioTranscribeUnsupported => 'V tomto zařízení jen nahrávky WAV';
   @override
   String get transcriptionQueued => 'Ve frontě';

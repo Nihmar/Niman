@@ -2880,6 +2880,14 @@ final class GermanStrings extends Strings {
   @override
   String get audioTranscribe => 'Transkribieren';
   @override
+  String get audioTrim => 'Kürzen';
+  @override
+  String get audioTrimWavOnly => 'Nur WAV-Clips lassen sich kürzen';
+  @override
+  String get audioTrimFailed => 'Der Clip konnte nicht gekürzt werden.';
+  @override
+  String get audioTrimReplaced => 'Ersetzt. Der alte Clip liegt im Papierkorb.';
+  @override
   String get audioTranscribeUnsupported => 'Auf diesem Gerät nur WAV-Aufnahmen';
   @override
   String get transcriptionQueued => 'In der Warteschlange';

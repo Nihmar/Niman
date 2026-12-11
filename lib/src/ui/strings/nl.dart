@@ -2854,6 +2854,15 @@ final class DutchStrings extends Strings {
   @override
   String get audioTranscribe => 'Transcriberen';
   @override
+  String get audioTrim => 'Inkorten';
+  @override
+  String get audioTrimWavOnly => 'Alleen WAV-clips kunnen worden ingekort';
+  @override
+  String get audioTrimFailed => 'De clip kon niet worden ingekort.';
+  @override
+  String get audioTrimReplaced =>
+      'Vervangen. De oude clip staat in de prullenbak.';
+  @override
   String get audioTranscribeUnsupported => 'Alleen WAV-opnames op dit apparaat';
   @override
   String get transcriptionQueued => 'In de wachtrij';

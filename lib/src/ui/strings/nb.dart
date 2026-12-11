@@ -2804,6 +2804,15 @@ final class NorwegianStrings extends Strings {
   @override
   String get audioTranscribe => 'Transkriber';
   @override
+  String get audioTrim => 'Beskjær';
+  @override
+  String get audioTrimWavOnly => 'Bare WAV-klipp kan beskjæres';
+  @override
+  String get audioTrimFailed => 'Klippet kunne ikke beskjæres.';
+  @override
+  String get audioTrimReplaced =>
+      'Erstattet. Det gamle klippet ligger i papirkurven.';
+  @override
   String get audioTranscribeUnsupported => 'Bare WAV-opptak på denne enheten';
   @override
   String get transcriptionQueued => 'I kø';

@@ -2632,6 +2632,14 @@ final class JapaneseStrings extends Strings {
   @override
   String get audioTranscribe => '文字起こし';
   @override
+  String get audioTrim => 'トリミング';
+  @override
+  String get audioTrimWavOnly => 'トリミングできるのはWAVクリップだけです';
+  @override
+  String get audioTrimFailed => 'クリップをトリミングできませんでした。';
+  @override
+  String get audioTrimReplaced => '置き換えました。元のクリップはゴミ箱にあります。';
+  @override
   String get audioTranscribeUnsupported => 'このデバイスでは WAV 録音のみ対応';
   @override
   String get transcriptionQueued => '待機中';

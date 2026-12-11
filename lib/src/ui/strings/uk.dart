@@ -2831,6 +2831,14 @@ final class UkrainianStrings extends Strings {
   @override
   String get audioTranscribe => 'Транскрибувати';
   @override
+  String get audioTrim => 'Обрізати';
+  @override
+  String get audioTrimWavOnly => 'Обрізати можна лише WAV-кліпи';
+  @override
+  String get audioTrimFailed => 'Не вдалося обрізати кліп.';
+  @override
+  String get audioTrimReplaced => 'Замінено. Старий кліп у кошику.';
+  @override
   String get audioTranscribeUnsupported => 'На цьому пристрої лише записи WAV';
   @override
   String get transcriptionQueued => 'У черзі';

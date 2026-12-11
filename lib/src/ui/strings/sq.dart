@@ -2842,6 +2842,14 @@ final class AlbanianStrings extends Strings {
   @override
   String get audioTranscribe => 'Transkripto';
   @override
+  String get audioTrim => 'Shkurto';
+  @override
+  String get audioTrimWavOnly => 'Mund të shkurtohen vetëm klipet WAV';
+  @override
+  String get audioTrimFailed => 'Klipi nuk u shkurtua dot.';
+  @override
+  String get audioTrimReplaced => 'U zëvendësua. Klipi i vjetër është në kosh.';
+  @override
   String get audioTranscribeUnsupported =>
       'Vetëm regjistrime WAV në këtë pajisje';
   @override

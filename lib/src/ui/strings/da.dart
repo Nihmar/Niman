@@ -2804,6 +2804,15 @@ final class DanishStrings extends Strings {
   @override
   String get audioTranscribe => 'Transskriber';
   @override
+  String get audioTrim => 'Beskær';
+  @override
+  String get audioTrimWavOnly => 'Kun WAV-klip kan beskæres';
+  @override
+  String get audioTrimFailed => 'Klippet kunne ikke beskæres.';
+  @override
+  String get audioTrimReplaced =>
+      'Erstattet. Det gamle klip ligger i papirkurven.';
+  @override
   String get audioTranscribeUnsupported => 'Kun WAV-optagelser på denne enhed';
   @override
   String get transcriptionQueued => 'I kø';

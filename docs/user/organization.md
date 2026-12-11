@@ -1533,7 +1533,15 @@ else in it that is not Markdown is kept as a file.
   track, for the app has no decoder for them on every platform. The chip at
   the middle of the time row is the **playback speed**: each tap goes to the
   next of 1×, 1.25×, 1.5×, 2×, 0.5×, 0.75×, for every clip of the note, the
-  one playing included, until the note is closed. Its ⋮ menu — also
+  one playing included, until the note is closed. **Trim** (#1478), in the
+  ⋮ menu, cuts a WAV clip to the stretch you pick: two handles over its
+  waveform, then **Save as a copy** adds the trimmed clip to the note right
+  under the original, or **Replace the original** (offered when the library
+  keeps a trash) writes it under the original's name — the clip in the note
+  stays — with the old one in the trash under its own name; the player and the
+  waveform show the new clip. The samples are copied, not re-encoded. Another
+  format has the entry greyed, saying why: the app cuts WAV, the format it
+  records. Its ⋮ menu — also
   opened by a long press or a right click — edits the title and the
   description, copies the description (a transcript or a hand-written
   comment) to the clipboard, renames the audio file (updating its link)

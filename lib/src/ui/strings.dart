@@ -1779,6 +1779,10 @@ final class AppStrings {
   static String downloadPaused(String progress) => _s.downloadPaused(progress);
   static String get actionResume => _s.actionResume;
   static String get audioTranscribe => _s.audioTranscribe;
+  static String get audioTrim => _s.audioTrim;
+  static String get audioTrimWavOnly => _s.audioTrimWavOnly;
+  static String get audioTrimFailed => _s.audioTrimFailed;
+  static String get audioTrimReplaced => _s.audioTrimReplaced;
   static String get audioTranscribeUnsupported => _s.audioTranscribeUnsupported;
   static String get transcriptionQueued => _s.transcriptionQueued;
   static String get transcriptionPreparing => _s.transcriptionPreparing;

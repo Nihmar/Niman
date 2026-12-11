@@ -2793,6 +2793,14 @@ final class TurkishStrings extends Strings {
   @override
   String get audioTranscribe => 'Metne dök';
   @override
+  String get audioTrim => 'Kırp';
+  @override
+  String get audioTrimWavOnly => 'Yalnızca WAV klipleri kırpılabilir';
+  @override
+  String get audioTrimFailed => 'Klip kırpılamadı.';
+  @override
+  String get audioTrimReplaced => 'Değiştirildi. Eski klip çöp kutusunda.';
+  @override
   String get audioTranscribeUnsupported => 'Bu cihazda yalnızca WAV kayıtları';
   @override
   String get transcriptionQueued => 'Sırada';

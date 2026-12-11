@@ -2901,6 +2901,15 @@ final class FrenchStrings extends Strings {
   @override
   String get audioTranscribe => 'Transcrire';
   @override
+  String get audioTrim => 'Rogner';
+  @override
+  String get audioTrimWavOnly => 'Seuls les clips WAV peuvent être rognés';
+  @override
+  String get audioTrimFailed => "Le clip n'a pas pu être rogné.";
+  @override
+  String get audioTrimReplaced =>
+      "Remplacé. L'ancien clip est dans la corbeille.";
+  @override
   String get audioTranscribeUnsupported =>
       'Enregistrements WAV uniquement sur cet appareil';
   @override

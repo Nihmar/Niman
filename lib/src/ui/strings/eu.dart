@@ -2841,6 +2841,15 @@ final class BasqueStrings extends Strings {
   @override
   String get audioTranscribe => 'Transkribatu';
   @override
+  String get audioTrim => 'Moztu';
+  @override
+  String get audioTrimWavOnly => 'WAV klipak bakarrik moztu daitezke';
+  @override
+  String get audioTrimFailed => 'Ezin izan da klipa moztu.';
+  @override
+  String get audioTrimReplaced =>
+      'Ordezkatu da. Klip zaharra zakarrontzian dago.';
+  @override
   String get audioTranscribeUnsupported =>
       'WAV grabazioak soilik gailu honetan';
   @override

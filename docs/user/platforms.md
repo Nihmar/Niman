@@ -900,6 +900,14 @@ its left edge drags to make it wider or narrower, like the tree's edge.
 It stops growing before the note gets narrower than 360 px, and it
 keeps its width for the next launch.
 
+## Trimming a voice clip
+
+On every platform, the same: a **WAV** clip (what the app records) is trimmed
+in the audio note's ⋮ menu. A clip of another format (`.mp3`, `.m4a`, `.ogg`,
+…) cannot be: the app has neither a decoder nor an encoder for them on every
+platform, so the entry is there, greyed, and says so. It is no platform's
+gap alone.
+
 ## Reading a book aloud
 
 A book is read aloud on every platform (#1276, #1475), with the system's own

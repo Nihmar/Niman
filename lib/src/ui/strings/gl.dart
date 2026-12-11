@@ -2837,6 +2837,14 @@ final class GalicianStrings extends Strings {
   @override
   String get audioTranscribe => 'Transcribir';
   @override
+  String get audioTrim => 'Recortar';
+  @override
+  String get audioTrimWavOnly => 'Só se poden recortar os clips WAV';
+  @override
+  String get audioTrimFailed => 'Non se puido recortar o clip.';
+  @override
+  String get audioTrimReplaced => 'Substituído. O clip anterior está no lixo.';
+  @override
   String get audioTranscribeUnsupported =>
       'Só gravacións WAV neste dispositivo';
   @override

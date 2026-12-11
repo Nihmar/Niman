@@ -2814,6 +2814,14 @@ final class IcelandicStrings extends Strings {
   @override
   String get audioTranscribe => 'Umrita';
   @override
+  String get audioTrim => 'Stytta';
+  @override
+  String get audioTrimWavOnly => 'Aðeins er hægt að stytta WAV-bútar';
+  @override
+  String get audioTrimFailed => 'Ekki tókst að stytta bútinn.';
+  @override
+  String get audioTrimReplaced => 'Skipt út. Gamli búturinn er í ruslinu.';
+  @override
   String get audioTranscribeUnsupported => 'Aðeins WAV-upptökur á þessu tæki';
   @override
   String get transcriptionQueued => 'Í biðröð';

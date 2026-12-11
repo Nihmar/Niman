@@ -2569,6 +2569,14 @@ final class ChineseStrings extends Strings {
   @override
   String get audioTranscribe => '转写';
   @override
+  String get audioTrim => '裁剪';
+  @override
+  String get audioTrimWavOnly => '只能裁剪 WAV 剪辑';
+  @override
+  String get audioTrimFailed => '无法裁剪剪辑。';
+  @override
+  String get audioTrimReplaced => '已替换。旧剪辑在回收站中。';
+  @override
   String get audioTranscribeUnsupported => '此设备仅支持 WAV 录音';
   @override
   String get transcriptionQueued => '排队中';

@@ -2860,6 +2860,15 @@ final class RomanianStrings extends Strings {
   @override
   String get audioTranscribe => 'Transcrie';
   @override
+  String get audioTrim => 'Taie';
+  @override
+  String get audioTrimWavOnly => 'Se pot tăia doar clipurile WAV';
+  @override
+  String get audioTrimFailed => 'Clipul nu a putut fi tăiat.';
+  @override
+  String get audioTrimReplaced =>
+      'Înlocuit. Clipul vechi este în coșul de gunoi.';
+  @override
   String get audioTranscribeUnsupported =>
       'Doar înregistrări WAV pe acest dispozitiv';
   @override

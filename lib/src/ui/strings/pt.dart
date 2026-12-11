@@ -2836,6 +2836,14 @@ final class PortugueseStrings extends Strings {
   @override
   String get audioTranscribe => 'Transcrever';
   @override
+  String get audioTrim => 'Cortar';
+  @override
+  String get audioTrimWavOnly => 'Só é possível cortar clipes WAV';
+  @override
+  String get audioTrimFailed => 'Não foi possível cortar o clipe.';
+  @override
+  String get audioTrimReplaced => 'Substituído. O clipe antigo está no lixo.';
+  @override
   String get audioTranscribeUnsupported =>
       'Somente gravações WAV neste dispositivo';
   @override

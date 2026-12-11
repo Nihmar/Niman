@@ -2851,6 +2851,14 @@ final class PolishStrings extends Strings {
   @override
   String get audioTranscribe => 'Transkrybuj';
   @override
+  String get audioTrim => 'Przytnij';
+  @override
+  String get audioTrimWavOnly => 'Przycinać można tylko klipy WAV';
+  @override
+  String get audioTrimFailed => 'Nie udało się przyciąć klipu.';
+  @override
+  String get audioTrimReplaced => 'Zastąpiono. Stary klip jest w koszu.';
+  @override
   String get audioTranscribeUnsupported =>
       'Na tym urządzeniu tylko nagrania WAV';
   @override

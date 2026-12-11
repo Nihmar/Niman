@@ -2848,6 +2848,14 @@ final class ItalianStrings extends Strings {
   @override
   String get audioTranscribe => 'Trascrivi';
   @override
+  String get audioTrim => 'Ritaglia';
+  @override
+  String get audioTrimWavOnly => 'Si possono ritagliare solo le clip WAV';
+  @override
+  String get audioTrimFailed => 'Non è stato possibile ritagliare la clip.';
+  @override
+  String get audioTrimReplaced => 'Sostituita. La vecchia clip è nel cestino.';
+  @override
   String get audioTranscribeUnsupported =>
       'Solo registrazioni WAV su questo dispositivo';
   @override

@@ -2785,6 +2785,14 @@ final class EstonianStrings extends Strings {
   @override
   String get audioTranscribe => 'Transkribeeri';
   @override
+  String get audioTrim => 'Lõika';
+  @override
+  String get audioTrimWavOnly => 'Lõigata saab ainult WAV-klippe';
+  @override
+  String get audioTrimFailed => 'Klippi ei õnnestunud lõigata.';
+  @override
+  String get audioTrimReplaced => 'Asendatud. Vana klipp on prügikastis.';
+  @override
   String get audioTranscribeUnsupported =>
       'Selles seadmes ainult WAV-salvestised';
   @override

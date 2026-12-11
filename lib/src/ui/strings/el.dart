@@ -2914,6 +2914,15 @@ final class GreekStrings extends Strings {
   @override
   String get audioTranscribe => 'Μεταγραφή';
   @override
+  String get audioTrim => 'Περικοπή';
+  @override
+  String get audioTrimWavOnly => 'Μόνο τα κλιπ WAV μπορούν να περικοπούν';
+  @override
+  String get audioTrimFailed => 'Δεν ήταν δυνατή η περικοπή του κλιπ.';
+  @override
+  String get audioTrimReplaced =>
+      'Αντικαταστάθηκε. Το παλιό κλιπ είναι στον κάδο.';
+  @override
   String get audioTranscribeUnsupported =>
       'Μόνο ηχογραφήσεις WAV σε αυτή τη συσκευή';
   @override

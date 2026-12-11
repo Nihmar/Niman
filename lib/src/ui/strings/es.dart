@@ -2858,6 +2858,15 @@ final class SpanishStrings extends Strings {
   @override
   String get audioTranscribe => 'Transcribir';
   @override
+  String get audioTrim => 'Recortar';
+  @override
+  String get audioTrimWavOnly => 'Solo se pueden recortar los clips WAV';
+  @override
+  String get audioTrimFailed => 'No se pudo recortar el clip.';
+  @override
+  String get audioTrimReplaced =>
+      'Reemplazado. El clip anterior está en la papelera.';
+  @override
   String get audioTranscribeUnsupported =>
       'Solo grabaciones WAV en este dispositivo';
   @override

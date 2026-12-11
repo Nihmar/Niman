@@ -60,6 +60,16 @@ final class AudioPlayback extends ChangeNotifier {
   /// waveform; null while it is not known, or the clip is no WAV.
   List<double>? peaksOf(String absolutePath) => _peaks[absolutePath];
 
+  /// Lets go of what is known of the clip at [absolutePath], its length and
+  /// its waveform: the file was written anew (#1478), and both are read
+  /// again. Stops the clip if it is the one loaded.
+  Future<void> forget(String absolutePath) async {
+    if (_activePath == absolutePath) await stop();
+    _lengths.remove(absolutePath);
+    _peaks.remove(absolutePath);
+    notifyListeners();
+  }
+
   /// Takes the waveforms read from the clips' files.
   void learnPeaks(Map<String, List<double>> peaks) {
     if (peaks.isEmpty) return;

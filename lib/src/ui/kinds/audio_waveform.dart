@@ -14,6 +14,7 @@ final class AudioWaveform extends StatelessWidget {
     required this.value,
     required this.active,
     this.onSeek,
+    this.range,
     super.key,
   });
 
@@ -31,6 +32,10 @@ final class AudioWaveform extends StatelessWidget {
 
   /// Seeks to a fraction of the clip; null where it cannot be.
   final ValueChanged<double>? onSeek;
+
+  /// A stretch of the clip, as fractions, drawn in the accent colour with the
+  /// rest dimmed instead of the part played (#1478): what a trim keeps.
+  final ({double start, double end})? range;
 
   @override
   Widget build(BuildContext context) {
@@ -52,6 +57,7 @@ final class AudioWaveform extends StatelessWidget {
               painter: _BarsPainter(
                 peaks: peaks,
                 value: active ? value.clamp(0.0, 1.0) : 0,
+                range: range,
                 played: colors.primary,
                 rest: colors.outline,
               ),
@@ -69,8 +75,10 @@ final class _BarsPainter extends CustomPainter {
     required this.value,
     required this.played,
     required this.rest,
+    required this.range,
   });
 
+  final ({double start, double end})? range;
   final List<double> peaks;
   final double value;
   final Color played;
@@ -88,7 +96,11 @@ final class _BarsPainter extends CustomPainter {
       final x = slot * (index + 0.5);
       // A silent stretch still shows as a dot, not as a gap.
       final half = (peak.clamp(0.0, 1.0) * middle).clamp(1.5, middle);
-      bar.color = x / size.width <= value ? played : rest;
+      final along = x / size.width;
+      final kept = range;
+      bar.color = kept == null
+          ? (along <= value ? played : rest)
+          : (along >= kept.start && along <= kept.end ? played : rest);
       canvas.drawLine(Offset(x, middle - half), Offset(x, middle + half), bar);
     }
   }
@@ -96,6 +108,7 @@ final class _BarsPainter extends CustomPainter {
   @override
   bool shouldRepaint(_BarsPainter old) =>
       old.value != value ||
+      old.range != range ||
       old.peaks != peaks ||
       old.played != played ||
       old.rest != rest;

@@ -2831,6 +2831,15 @@ final class SwedishStrings extends Strings {
   @override
   String get audioTranscribe => 'Transkribera';
   @override
+  String get audioTrim => 'Trimma';
+  @override
+  String get audioTrimWavOnly => 'Bara WAV-klipp kan trimmas';
+  @override
+  String get audioTrimFailed => 'Klippet kunde inte trimmas.';
+  @override
+  String get audioTrimReplaced =>
+      'Ersatt. Det gamla klippet ligger i papperskorgen.';
+  @override
   String get audioTranscribeUnsupported =>
       'Endast WAV-inspelningar på den här enheten';
   @override

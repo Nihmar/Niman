@@ -22,7 +22,9 @@
 /// Pure Dart, no I/O: the view renames the audio file itself.
 library;
 
+import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/frontmatter/parser.dart';
+import 'package:niman/src/links/attachment_embed.dart';
 import 'package:niman/src/ui/kinds/audio_clip.dart';
 import 'package:niman/src/ui/kinds/audio_parser.dart';
 
@@ -267,6 +269,33 @@ String editTextNote(String text, int start, int end, String message) {
     safeEnd,
     clean.isEmpty ? const <String>[] : clean.split('\n'),
   );
+  return lines.join('\n');
+}
+
+/// The note text with [relativePath] as a clip of its own right after
+/// [clip]'s vocal: the embed after the end of its description, a blank line
+/// between (#1478).
+String insertAudioClipAfter(
+  String text,
+  AudioClip clip,
+  String relativePath, {
+  required LinkType linkType,
+}) {
+  final lines = text.split('\n');
+  if (clip.line < 0 || clip.line >= lines.length) {
+    return appendAudioClip(text, relativePath, linkType: linkType);
+  }
+  var end = clip.line + 1;
+  while (end < lines.length && isQuoteLine(lines[end])) {
+    end++;
+  }
+  final embed = attachmentEmbed(
+    relativePath: relativePath,
+    label: '',
+    linkType: linkType,
+    note: '',
+  );
+  lines.insertAll(end, ['', embed]);
   return lines.join('\n');
 }
 

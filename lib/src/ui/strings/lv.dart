@@ -2812,6 +2812,14 @@ final class LatvianStrings extends Strings {
   @override
   String get audioTranscribe => 'Transkribēt';
   @override
+  String get audioTrim => 'Apgriezt';
+  @override
+  String get audioTrimWavOnly => 'Apgriezt var tikai WAV ierakstus';
+  @override
+  String get audioTrimFailed => 'Ierakstu neizdevās apgriezt.';
+  @override
+  String get audioTrimReplaced => 'Aizstāts. Vecais ieraksts ir atkritnē.';
+  @override
   String get audioTranscribeUnsupported => 'Šajā ierīcē tikai WAV ieraksti';
   @override
   String get transcriptionQueued => 'Rindā';

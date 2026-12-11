@@ -2827,6 +2827,14 @@ final class SerbianStrings extends Strings {
   @override
   String get audioTranscribe => 'Транскрибуј';
   @override
+  String get audioTrim => 'Скрати';
+  @override
+  String get audioTrimWavOnly => 'Могу се скратити само WAV клипови';
+  @override
+  String get audioTrimFailed => 'Клип није било могуће скратити.';
+  @override
+  String get audioTrimReplaced => 'Замењено. Стари клип је у смећу.';
+  @override
   String get audioTranscribeUnsupported => 'На овом уређају само WAV снимци';
   @override
   String get transcriptionQueued => 'У реду';

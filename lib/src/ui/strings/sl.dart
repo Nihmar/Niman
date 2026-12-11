@@ -2817,6 +2817,14 @@ final class SlovenianStrings extends Strings {
   @override
   String get audioTranscribe => 'Prepiši';
   @override
+  String get audioTrim => 'Obreži';
+  @override
+  String get audioTrimWavOnly => 'Obrezati je mogoče samo posnetke WAV';
+  @override
+  String get audioTrimFailed => 'Posnetka ni bilo mogoče obrezati.';
+  @override
+  String get audioTrimReplaced => 'Zamenjano. Stari posnetek je v košu.';
+  @override
   String get audioTranscribeUnsupported => 'V tej napravi samo posnetki WAV';
   @override
   String get transcriptionQueued => 'V čakalni vrsti';

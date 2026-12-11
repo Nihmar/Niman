@@ -2828,6 +2828,14 @@ final class BelarusianStrings extends Strings {
   @override
   String get audioTranscribe => 'Транскрыбаваць';
   @override
+  String get audioTrim => 'Абрэзаць';
+  @override
+  String get audioTrimWavOnly => 'Абрэзаць можна толькі WAV-кліпы';
+  @override
+  String get audioTrimFailed => 'Не атрымалася абрэзаць кліп.';
+  @override
+  String get audioTrimReplaced => 'Заменена. Стары кліп у кошыку.';
+  @override
   String get audioTranscribeUnsupported =>
       'На гэтай прыладзе толькі запісы WAV';
   @override

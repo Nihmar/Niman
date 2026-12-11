@@ -1656,6 +1656,18 @@ abstract base class Strings {
   String downloadPaused(String progress);
   String get actionResume;
   String get audioTranscribe;
+
+  /// A clip's menu entry and dialog to trim it (#1478).
+  String get audioTrim;
+
+  /// Why the trim entry is off for a clip that is not a WAV.
+  String get audioTrimWavOnly;
+
+  /// Said when a clip could not be trimmed.
+  String get audioTrimFailed;
+
+  /// Said once the original clip is replaced.
+  String get audioTrimReplaced;
   String get audioTranscribeUnsupported;
   String get transcriptionQueued;
   String get transcriptionPreparing;

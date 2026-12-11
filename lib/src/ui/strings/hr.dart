@@ -2823,6 +2823,14 @@ final class CroatianStrings extends Strings {
   @override
   String get audioTranscribe => 'Transkribiraj';
   @override
+  String get audioTrim => 'Skrati';
+  @override
+  String get audioTrimWavOnly => 'Mogu se skratiti samo WAV isječci';
+  @override
+  String get audioTrimFailed => 'Isječak se nije mogao skratiti.';
+  @override
+  String get audioTrimReplaced => 'Zamijenjeno. Stari isječak je u smeću.';
+  @override
   String get audioTranscribeUnsupported => 'Na ovom uređaju samo WAV snimke';
   @override
   String get transcriptionQueued => 'U redu čekanja';

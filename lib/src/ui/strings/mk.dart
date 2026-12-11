@@ -2840,6 +2840,14 @@ final class MacedonianStrings extends Strings {
   @override
   String get audioTranscribe => 'Транскрибирај';
   @override
+  String get audioTrim => 'Скрати';
+  @override
+  String get audioTrimWavOnly => 'Може да се скратат само WAV клипови';
+  @override
+  String get audioTrimFailed => 'Клипот не можеше да се скрати.';
+  @override
+  String get audioTrimReplaced => 'Заменето. Стариот клип е во ѓубрето.';
+  @override
   String get audioTranscribeUnsupported => 'На овој уред само WAV снимки';
   @override
   String get transcriptionQueued => 'Во редица';

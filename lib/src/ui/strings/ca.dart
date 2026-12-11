@@ -2864,6 +2864,14 @@ final class CatalanStrings extends Strings {
   @override
   String get audioTranscribe => 'Transcriu';
   @override
+  String get audioTrim => 'Retalla';
+  @override
+  String get audioTrimWavOnly => 'Només es poden retallar els clips WAV';
+  @override
+  String get audioTrimFailed => "No s'ha pogut retallar el clip.";
+  @override
+  String get audioTrimReplaced => 'Substituït. El clip antic és a la paperera.';
+  @override
   String get audioTranscribeUnsupported =>
       'Només enregistraments WAV en aquest dispositiu';
   @override

@@ -2837,6 +2837,14 @@ final class FinnishStrings extends Strings {
   @override
   String get audioTranscribe => 'Litteroi';
   @override
+  String get audioTrim => 'Lyhennä';
+  @override
+  String get audioTrimWavOnly => 'Vain WAV-klippejä voi lyhentää';
+  @override
+  String get audioTrimFailed => 'Klippiä ei voitu lyhentää.';
+  @override
+  String get audioTrimReplaced => 'Korvattu. Vanha klippi on roskakorissa.';
+  @override
   String get audioTranscribeUnsupported =>
       'Tällä laitteella vain WAV-tallenteet';
   @override

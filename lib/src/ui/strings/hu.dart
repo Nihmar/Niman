@@ -2836,6 +2836,14 @@ final class HungarianStrings extends Strings {
   @override
   String get audioTranscribe => 'Átírás';
   @override
+  String get audioTrim => 'Vágás';
+  @override
+  String get audioTrimWavOnly => 'Csak a WAV klipek vághatók';
+  @override
+  String get audioTrimFailed => 'A klipet nem sikerült megvágni.';
+  @override
+  String get audioTrimReplaced => 'Lecserélve. A régi klip a kukában van.';
+  @override
   String get audioTranscribeUnsupported =>
       'Ezen az eszközön csak WAV-felvételek';
   @override

@@ -2789,6 +2789,14 @@ final class EnglishStrings extends Strings {
   @override
   String get audioTranscribe => 'Transcribe';
   @override
+  String get audioTrim => 'Trim';
+  @override
+  String get audioTrimWavOnly => 'Only WAV clips can be trimmed';
+  @override
+  String get audioTrimFailed => 'The clip could not be trimmed.';
+  @override
+  String get audioTrimReplaced => 'Replaced. The old clip is in the trash.';
+  @override
   String get audioTranscribeUnsupported => 'Only WAV recordings on this device';
   @override
   String get transcriptionQueued => 'Queued';
