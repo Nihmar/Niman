@@ -479,7 +479,8 @@ attach it to a mail, to drag it somewhere, to open it in another editor.
 Long-press a note in the tree (right-click on desktop) and pick:
 
 - **Show in file manager** — opens the note's folder with the note
-  itself selected. On Windows that is Explorer; on macOS it is Finder;
+  itself selected (a folder is shown selected in its own parent, the
+  same way). On Windows that is Explorer; on macOS it is Finder;
   on Linux it is whichever file manager answers the freedesktop
   interface (Nautilus, Dolphin, Nemo, Thunar, …), falling back to just
   opening the folder when none does.
@@ -489,10 +490,11 @@ Long-press a note in the tree (right-click on desktop) and pick:
 
 **Show in file manager** is desktop only (Linux, Windows and macOS):
 Android has no file manager to select a path in. **Open in default app**
-is on the desktops and on Android. Both appear on notes, not on
-folders. Neither changes the note or moves anything: if the file is not
-on disk, or the system refuses to open it, Niman says so and the note
-stays exactly as it was.
+is on the desktops and on Android. **Show in file manager** appears on
+folders as well as on notes; **Open in default app** on notes only. Neither
+changes the note or moves anything: if the file is not on disk, or the
+system refuses to open it, Niman says so and the note stays exactly as it
+was.
 
 ### Files that are not notes
 

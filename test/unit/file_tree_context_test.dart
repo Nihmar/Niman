@@ -91,6 +91,34 @@ void main() {
     },
   );
 
+  test('a folder is shown in the file manager, not reported missing', () async {
+    final folder = p.join(dir.path, 'Books');
+    await Directory(folder).create();
+    final launcher = _FakeLauncher();
+
+    final outcome = await runTreeContextAction(
+      folder,
+      TreeContextAction.openInFileManager,
+      launcher: launcher,
+    );
+
+    expect(outcome, TreeContextOutcome.opened);
+    expect(launcher.revealed, [folder]);
+  });
+
+  test('a folder gone from disk reports missing', () async {
+    final launcher = _FakeLauncher();
+
+    final outcome = await runTreeContextAction(
+      p.join(dir.path, 'Gone'),
+      TreeContextAction.openInFileManager,
+      launcher: launcher,
+    );
+
+    expect(outcome, TreeContextOutcome.missing);
+    expect(launcher.revealed, isEmpty);
+  });
+
   test('a launcher that refuses the file reports failed', () async {
     final launcher = _FakeLauncher(answer: false);
 

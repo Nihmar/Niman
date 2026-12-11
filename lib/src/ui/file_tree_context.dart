@@ -55,7 +55,9 @@ base class OsLauncher {
   Future<bool> openFile(String path) =>
       Platform.isAndroid ? openFileOnAndroid(path) : launchUrl(Uri.file(path));
 
-  /// Shows [path] in the OS file manager.
+  /// Shows [path], a file or a folder, in the OS file manager, selected in
+  /// its parent: `explorer /select,`, `open -R` and the freedesktop
+  /// `ShowItems` all take a folder as they take a file (#1449).
   Future<bool> revealFile(String path) async {
     if (Platform.isWindows) {
       // `explorer` reports exit code 1 even when it opens the window, so
@@ -158,7 +160,8 @@ bool get supportsTreeContextActions => HostPlatform.isDesktop;
 bool get supportsOpenInDefaultApp =>
     supportsTreeContextActions || Platform.isAndroid;
 
-/// Runs [action] on the file at [absolutePath], through [launcher].
+/// Runs [action] on the file or folder at [absolutePath], through
+/// [launcher].
 ///
 /// Reports rather than throws: every outcome but [TreeContextOutcome.opened]
 /// is something the user is told about, and none of them leaves the note
@@ -175,7 +178,12 @@ Future<TreeContextOutcome> runTreeContextAction(
   if (!supported) return TreeContextOutcome.unsupported;
   // Off the UI isolate like every other stat in the app: the library may
   // sit on a network share, where one `existsSync` is a round trip.
-  final onDisk = await Isolate.run(() => File(absolutePath).existsSync());
+  // A file or a folder: both rows carry the entries (#1449).
+  final onDisk = await Isolate.run(
+    () =>
+        FileSystemEntity.typeSync(absolutePath) !=
+        FileSystemEntityType.notFound,
+  );
   if (!onDisk) return TreeContextOutcome.missing;
   final opened = switch (action) {
     TreeContextAction.openInFileManager => await launcher.revealFile(

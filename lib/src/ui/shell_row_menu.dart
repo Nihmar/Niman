@@ -421,11 +421,11 @@ List<List<RowMenuEntry>> rowMenuGroups(
         value: 'beside',
         destructive: false,
       ),
-    // A note is also a file (issue #76). The file manager is the desktops':
-    // Android has no file manager to select a path in, so that entry stays
-    // off there rather than being shown and then failing. The default app
-    // is on Android too (#1109).
-    if (!note.isDir && supportsTreeContextActions)
+    // A note is also a file (issue #76), and a folder too (#1449). The file
+    // manager is the desktops': Android has no file manager to select a path
+    // in, so that entry stays off there rather than being shown and then
+    // failing. The default app is on Android too (#1109).
+    if (supportsTreeContextActions)
       (
         key: const Key('menu-open-file-manager'),
         icon: Icons.folder_open_outlined,

@@ -197,6 +197,8 @@ void main() {
     expect(find.byKey(const Key('menu-history')), findsNothing);
     // And nothing to duplicate: the action copies one file (#1100).
     expect(find.byKey(const Key('menu-duplicate')), findsNothing);
+    // But it shows in the file manager as a note does (#1449).
+    expect(find.byKey(const Key('menu-open-file-manager')), findsOneWidget);
   });
 
   testWidgets('Duplicate copies the note beside itself', (tester) async {
