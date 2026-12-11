@@ -89,36 +89,57 @@ void main() {
   });
 
   test('lists the notes of the tag in path order with their value', () async {
-    final rows = await repo.notesWithTagField('work', 'status');
+    final found = await repo.notesWithTagField('work', 'status');
     expect(
-      [for (final r in rows) (r.note.path, r.value)],
+      [for (final r in found.notes) (r.note.path, r.value)],
       [('a.md', 'To do'), ('b.md', 'Doing'), ('c.md', null), ('f.md', 'Alpha')],
     );
+    expect(found.total, 4);
   });
 
   test('a note of another tag, or of none, is not listed', () async {
-    final rows = await repo.notesWithTagField('home', 'status');
-    expect([for (final r in rows) r.note.path], ['d.md']);
-    expect(await repo.notesWithTagField('nothing', 'status'), isEmpty);
+    final found = await repo.notesWithTagField('home', 'status');
+    expect([for (final r in found.notes) r.note.path], ['d.md']);
+    expect((await repo.notesWithTagField('nothing', 'status')).notes, isEmpty);
   });
 
   test('the field is read whatever case it is asked in', () async {
-    final rows = await repo.notesWithTagField('work', 'Status');
-    expect(rows.first.value, 'To do');
+    final found = await repo.notesWithTagField('work', 'Status');
+    expect(found.notes.first.value, 'To do');
   });
 
   test('another field reads another value', () async {
-    final rows = await repo.notesWithTagField('work', 'owner');
-    expect([for (final r in rows) r.value], [null, null, null, 'me']);
+    final found = await repo.notesWithTagField('work', 'owner');
+    expect([for (final r in found.notes) r.value], [null, null, null, 'me']);
   });
 
-  test('a list-valued field gives one row per note, the first value', () async {
-    final rows = await repo.notesWithTagField('work', 'status');
-    expect(rows.where((r) => r.note.path == 'f.md').length, 1);
+  test(
+    'a list-valued field gives one card per note, the first value',
+    () async {
+      final found = await repo.notesWithTagField('work', 'status');
+      expect(found.notes.where((r) => r.note.path == 'f.md').length, 1);
+    },
+  );
+
+  test('the limit counts notes, not the rows of a list-valued field', () async {
+    // f.md has two values: read as joined rows it would have taken the
+    // fourth place and left itself out of a limit of four, or kept three.
+    final four = await repo.notesWithTagField('work', 'status', limit: 4);
+    expect(
+      [for (final r in four.notes) r.note.path],
+      ['a.md', 'b.md', 'c.md', 'f.md'],
+    );
+    expect(four.total, 4);
+    final three = await repo.notesWithTagField('work', 'status', limit: 3);
+    expect(
+      [for (final r in three.notes) r.note.path],
+      ['a.md', 'b.md', 'c.md'],
+    );
   });
 
-  test('the limit bounds what is read', () async {
-    final rows = await repo.notesWithTagField('work', 'status', limit: 2);
-    expect([for (final r in rows) r.note.path], ['a.md', 'b.md']);
+  test('a list that was cut says how many notes the tag has in all', () async {
+    final found = await repo.notesWithTagField('work', 'status', limit: 2);
+    expect([for (final r in found.notes) r.note.path], ['a.md', 'b.md']);
+    expect(found.total, 4);
   });
 }

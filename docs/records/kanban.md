@@ -192,17 +192,24 @@ Out of decision 2 and #1171. Decided before the code:
    `columns:` (the values, in the board's order). The `#` after the colon is a
    YAML comment, so the query is read from its line, not from the YAML; a
    quoted `"#work"` reads the same. The body is not read.
-5. **Its cards are the notes carrying the tag** (the first 500, in path order:
-   `tagNotesLimit`), each with the first value of the field, read in one
-   indexed statement (`TagFieldSource.notesWithTagField`, left-joined to
-   `frontmatter_fields`, never an inner join). A note whose field is missing
+5. **Its cards are the notes carrying the tag** (the first 500 *notes*, in
+   path order: `tagNotesLimit`; a list-valued field has several rows per note
+   and must not eat the limit), each with the first value of the field
+   (`TagFieldSource.notesWithTagField`: the notes of the tag, then the field's
+   rows of those notes alone, by the `(key, value, note_id)` index). When the
+   list was cut, the tag's notes are counted and the board says *Showing the
+   first N of M* (`searchShowingFirst`, as the search does). A note whose field is missing
    or not in `columns:` goes to a **No column** lane in front, shown only when
    it holds a note; no card can be moved *into* it.
 6. **Moving a card rewrites the field in the card's note**: `ops.readNote`,
    `setFrontmatterKey`, `ops.saveNote` with an edit session of its own, so the
    text it replaces is kept as a version (the editor's history), the index and
    the sync see an ordinary save. No other route (the pin's head-only write
-   keeps no version). The board shows the card in its new column at once and
+   keeps no version). A note that is open with unsaved edits is saved first
+   (`UnsavedTracker.saveUnder`, as a replace does, #1042), and the open editors
+   are told the file changed (`notifyDiskChanged`), so neither side writes the
+   old field over the other; a save that fails stops the move and the board
+   says so. The board shows the card in its new column at once and
    holds it there until the index has read the note again — told by the row's
    modification time changing, not by a delay.
 7. **No manual order in a tag board**: cards are in path order, as no other

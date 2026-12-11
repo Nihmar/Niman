@@ -11,6 +11,8 @@ import 'package:niman/src/kanban/query_note.dart';
 import 'package:niman/src/kanban/settings_edits.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_kind.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_query_store.dart';
+import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/unsaved_notes.dart' show SaveUnderFailed;
 
 import '../fakes/kanban_harness.dart';
 
@@ -27,10 +29,16 @@ final class _FakeStore implements KanbanQueryStore {
   /// What the index holds.
   List<QueryNote> rows;
 
+  /// How many notes carry the tag in all, when more than [rows].
+  int? total;
+
   /// What the board wrote: path, field, value.
   final List<(String, String, String?)> writes = [];
   final StreamController<void> _changes = StreamController<void>.broadcast();
   bool failing = false;
+
+  /// Thrown by [setField] instead of writing, when set.
+  Exception? failure;
 
   /// The index reading the write: the note takes its new value and time.
   void indexed(String path, String? value) {
@@ -50,7 +58,8 @@ final class _FakeStore implements KanbanQueryStore {
   }
 
   @override
-  Future<List<QueryNote>> notes(KanbanQuery query) async => rows;
+  Future<QueryNotes> notes(KanbanQuery query) async =>
+      (notes: rows, total: total ?? rows.length);
 
   @override
   Stream<void> get changes => _changes.stream;
@@ -58,6 +67,8 @@ final class _FakeStore implements KanbanQueryStore {
   @override
   Future<void> setField(String path, String field, String? value) async {
     if (failing) throw StateError('disk full');
+    final error = failure;
+    if (error != null) throw error;
     writes.add((path, field, value));
   }
 }
@@ -280,6 +291,33 @@ void main() {
       await _show(tester, _FakeStore(const []));
       expect(find.byKey(const Key('kanban-query-empty')), findsOneWidget);
       expect(find.textContaining('#work'), findsOneWidget);
+    });
+
+    testWidgets('a list cut short says how many notes the tag has', (
+      tester,
+    ) async {
+      final fake = _FakeStore(rows)..total = 9;
+      await _show(tester, fake);
+      expect(find.byKey(const Key('kanban-query-capped')), findsOneWidget);
+      expect(find.text('Showing the first 3 of 9'), findsOneWidget);
+    });
+
+    testWidgets('a list that is whole says nothing of the kind', (
+      tester,
+    ) async {
+      await _show(tester, _FakeStore(rows));
+      expect(find.byKey(const Key('kanban-query-capped')), findsNothing);
+    });
+
+    testWidgets('an open note that will not save keeps the card where it was, '
+        'and says so', (tester) async {
+      final fake = _FakeStore(rows)
+        ..failure = SaveUnderFailed('/n/Work/a.md', StateError('disk full'));
+      await _show(tester, fake);
+      final before = tester.getTopLeft(find.text('a')).dx;
+      await _moveFromMenu(tester, 'a.md', 'Done');
+      expect(tester.getTopLeft(find.text('a')).dx, before);
+      expect(find.text(AppStrings.noteSaveFailedSnack), findsOneWidget);
     });
 
     testWidgets('with no library the board is empty, not broken', (

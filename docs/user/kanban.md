@@ -139,7 +139,8 @@ columns: [To do, Doing, Done]
 ```
 
 - **`query: #work`** names the tag; its cards are the notes tagged `#work`
-  (up to 500, in path order).
+  (the first 500 by path; a line over the board says *Showing the first 500
+  of N* when the tag has more).
 - **`group: status`** is the frontmatter field of those notes that sets the
   column (`status` when the line is left out); **`columns:`** lists its
   values in the order the board shows them. A note whose field is missing, or
@@ -147,8 +148,11 @@ columns: [To do, Doing, Done]
   which only shows when there is such a note.
 - **Moving a card** rewrites that field in the card's own note: one line of
   its frontmatter, through the same save as an edit in the editor, so the
-  note's version history ([editing](editing.md)) keeps what it was. The order of the cards in a
-  column is the notes' path order: there is no manual order.
+  note's version history ([editing](editing.md)) keeps what it was. A note
+  that is open with changes you have not saved is saved first, as a
+  [replace](search.md) does, and its editor shows the new field; if it will
+  not save, the card stays where it was and the board says so. The order of
+  the cards in a column is the notes' path order: there is no manual order.
 - **Tapping** a card opens its note. The card's ⋮ lists the columns to move
   it to; on a wide window a card can also be pressed and held, then dragged
   onto another lane.

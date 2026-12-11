@@ -15,6 +15,7 @@ import 'package:niman/src/ui/kinds/kanban/kanban_query_lane.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_query_store.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_query_tabs.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/unsaved_notes.dart' show SaveUnderFailed;
 
 /// A board over a tag query (#1489): the notes carrying the tag, in columns
 /// by the value of one of their frontmatter fields. Moving a card writes the
@@ -51,6 +52,10 @@ final class KanbanQueryView extends ConsumerStatefulWidget {
 
 final class _KanbanQueryViewState extends ConsumerState<KanbanQueryView> {
   List<QueryNote> _notes = const <QueryNote>[];
+
+  /// How many notes carry the tag in all: more than [_notes] when the list
+  /// was cut.
+  int _total = 0;
   bool _loaded = false;
   int _reads = 0;
   StreamSubscription<void>? _changes;
@@ -88,9 +93,10 @@ final class _KanbanQueryViewState extends ConsumerState<KanbanQueryView> {
   Future<void> _load() async {
     final store = _store;
     final at = ++_reads;
-    final notes = store == null
-        ? const <QueryNote>[]
+    final found = store == null
+        ? (notes: const <QueryNote>[], total: 0)
         : await store.notes(widget.query);
+    final notes = found.notes;
     if (!mounted || at != _reads) return;
     _moved.removeWhere((path, move) {
       final now = notes.where((n) => n.path == path).firstOrNull;
@@ -98,6 +104,7 @@ final class _KanbanQueryViewState extends ConsumerState<KanbanQueryView> {
     });
     setState(() {
       _notes = notes;
+      _total = found.total;
       _loaded = true;
     });
   }
@@ -118,9 +125,15 @@ final class _KanbanQueryViewState extends ConsumerState<KanbanQueryView> {
     setState(() => _moved[note.path] = (value: column, was: note.modified));
     try {
       await store.setField(note.path, widget.query.field, column);
-    } on Object {
-      // The note was not written: the board goes back to what it holds.
+    } on Object catch (error) {
+      // The note was not written: the board goes back to what it holds, and
+      // says so when it was an open note that would not save.
       _moved.remove(note.path);
+      if (error is SaveUnderFailed && mounted) {
+        ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+          SnackBar(content: Text(AppStrings.noteSaveFailedSnack)),
+        );
+      }
     }
     if (mounted) unawaited(_load());
   }
@@ -162,6 +175,11 @@ final class _KanbanQueryViewState extends ConsumerState<KanbanQueryView> {
           _Hint(
             key: const Key('kanban-query-empty'),
             text: AppStrings.kanbanQueryEmpty(widget.query.tag),
+          ),
+        if (_loaded && _total > _notes.length)
+          _Hint(
+            key: const Key('kanban-query-capped'),
+            text: AppStrings.searchShowingFirst(_notes.length, _total),
           ),
         Expanded(child: body),
       ],
