@@ -40,6 +40,44 @@ DiagramLayout layoutFlowchart(Flowchart chart, DiagramStyle style) {
   return split.merge(_layOut(split.outer, style, split.sizes));
 }
 
+/// The graph of [chart] laid out, each subgraph's box wide enough for its
+/// title (#1482).
+///
+/// A box is as wide as what it holds, which is known once the layout has
+/// run: where a title is wider, the box grows by the difference on its far
+/// side and the chart is laid out again, until every title fits. A chart
+/// whose titles fit is laid out once.
+FlowLayeredGraph _layOutGraph(
+  Flowchart chart,
+  Map<String, Size> sizes,
+  DiagramStyle style,
+) {
+  final across = !chart.direction.isVertical;
+  final wider = <String, double>{};
+  // A box widened widens the one it is in, so a few rounds; the cap is for a
+  // layout that never settles to cost no more than it does.
+  for (var round = 0; ; round++) {
+    final flow = FlowLayeredGraph(chart, sizes, style, wider: wider);
+    layOutLayered(flow.graph, flow.options);
+    if (round == _titleRounds) return flow;
+    var short = false;
+    for (final sub in chart.subgraphs) {
+      final key = flow.clusters[sub.id];
+      if (key == null) continue;
+      final box = flow.graph.cluster(key)!.box;
+      final width = across ? box.bottom - box.top : box.right - box.left;
+      final needed = subgraphTitleWidth(sub.title, style);
+      if (width >= needed - 0.5) continue;
+      wider[sub.id] = (wider[sub.id] ?? 0) + needed - width;
+      short = true;
+    }
+    if (!short) return flow;
+  }
+}
+
+/// How many times a chart is laid out again for its subgraphs' titles.
+const int _titleRounds = 4;
+
 /// Lays [chart] out in its own direction; [fixed] are the sizes, as drawn,
 /// of the nodes whose size is not their label's.
 DiagramLayout _layOut(
@@ -72,8 +110,7 @@ DiagramLayout _layOut(
         : size;
   }
 
-  final flow = FlowLayeredGraph(chart, sizes, style);
-  layOutLayered(flow.graph, flow.options);
+  final flow = _layOutGraph(chart, sizes, style);
   final rects = flow.nodeRects();
   final subgraphs = flowSubgraphBoxes(flow, style);
 

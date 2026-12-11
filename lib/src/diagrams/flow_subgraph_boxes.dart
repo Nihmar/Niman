@@ -9,6 +9,11 @@ import 'package:niman/src/diagrams/flow_layered_graph.dart';
 import 'package:niman/src/diagrams/flow_model.dart';
 import 'package:niman/src/diagrams/layered_box.dart';
 
+/// How wide a subgraph's box has to be for its [title]: the text, and the
+/// margin it is drawn in from the box's left (8) and as much on the right.
+double subgraphTitleWidth(String title, DiagramStyle style) =>
+    DiagramMetrics.textWidth(title, style.fontSize) + 16;
+
 /// The box of each subgraph of [flow]'s chart that holds a node, once its
 /// graph is laid out, outermost first so a drawing can paint them in order.
 ///
