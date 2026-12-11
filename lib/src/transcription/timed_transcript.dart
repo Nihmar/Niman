@@ -1,5 +1,10 @@
 /// A transcript with the times whisper gave its segments (#1477): one line a
-/// segment, each opening with the time it starts at, `[1:05] Words said.`.
+/// segment, each opening with the time it starts at, `[1:05] Words said.`,
+/// the lines a blank line apart: the description is a block quote of a
+/// Markdown note, and lines one under the other would be read as one
+/// paragraph by the read view, an export or another editor. A transcript
+/// kept without the blank lines reads the same here ([parseTranscriptLine]
+/// takes a line at a time).
 ///
 /// The times are in the text, so they are kept where the transcript is (the
 /// clip's description), synced and exported with it, and read by anything
@@ -63,10 +68,10 @@ String formatTranscriptTime(Duration time) {
       : '$minutes:$rest';
 }
 
-/// The lines of [segments]: each stamped with where it starts, its text
-/// cleaned of bracketed non-speech markers (`[Music]`) and of the whitespace
-/// whisper puts round it; a segment left with nothing is left out. Empty when
-/// none has anything.
+/// The lines of [segments], a blank line apart: each stamped with where it
+/// starts, its text cleaned of bracketed non-speech markers (`[Music]`) and
+/// of the whitespace whisper puts round it; a segment left with nothing is
+/// left out. Empty when none has anything.
 String timedTranscript(Iterable<TranscriptSegment> segments) {
   final lines = <String>[];
   for (final segment in segments) {
@@ -77,7 +82,7 @@ String timedTranscript(Iterable<TranscriptSegment> segments) {
     if (text.isEmpty) continue;
     lines.add('[${formatTranscriptTime(segment.from)}] $text');
   }
-  return lines.join('\n');
+  return lines.join('\n\n');
 }
 
 /// A line of a transcript read back: the time it is stamped with, null for a

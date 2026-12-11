@@ -2,6 +2,7 @@
 // written as, read back, and the line a clip is playing.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/transcription/timed_transcript.dart';
+import 'package:niman/src/ui/kinds/audio_chat.dart';
 
 TranscriptSegment _at(int seconds, String text) => TranscriptSegment(
   from: Duration(seconds: seconds),
@@ -34,7 +35,7 @@ void main() {
           _at(5, '[Music]'),
           _at(70, ' Bye [laughs] now. '),
         ]),
-        '[0:00] Hello there.\n[1:10] Bye now.',
+        '[0:00] Hello there.\n\n[1:10] Bye now.',
       );
     });
 
@@ -94,6 +95,44 @@ void main() {
 
     test('is none where no line has a time', () {
       expect(transcriptLineAt([null, null], const Duration(seconds: 9)), -1);
+    });
+  });
+
+  group('kept in the note', () {
+    const note = '---\ntype: audio\n---\n![](assets/a.wav)\n';
+
+    AudioChatMessage vocal(String text) =>
+        parseAudioChat(text).whereType<AudioChatMessage>().single;
+
+    test('is a block quote of paragraphs, not of one run of lines', () {
+      final written = timedTranscript([_at(2, 'First.'), _at(10, 'Second.')]);
+      final kept = setClipDescription(note, vocal(note).clip, written);
+      expect(
+        kept,
+        '---\ntype: audio\n---\n![](assets/a.wav)\n'
+        '> [0:02] First.\n'
+        '> \n'
+        '> [0:10] Second.\n',
+      );
+      // The blank quote line is what keeps a Markdown reader from joining the
+      // two segments into one paragraph.
+      expect(vocal(kept).description, written);
+    });
+
+    test('is read from a note kept without the blank lines too', () {
+      const old =
+          '---\ntype: audio\n---\n![](assets/a.wav)\n'
+          '> [0:02] First.\n'
+          '> [0:10] Second.';
+      final lines = [
+        for (final line in vocal(old).description.split('\n'))
+          parseTranscriptLine(line),
+      ];
+      expect(lines.map((line) => line.at), [
+        const Duration(seconds: 2),
+        const Duration(seconds: 10),
+      ]);
+      expect(lines.map((line) => line.text), ['First.', 'Second.']);
     });
   });
 }

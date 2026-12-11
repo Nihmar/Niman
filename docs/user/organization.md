@@ -1583,8 +1583,8 @@ open the vocal's ⋮ menu (a long press or a right click) and pick
 vocal's **description** — the `> ` lines right after its embed. An empty
 description is filled; over one already there, you choose first whether to
 **replace** it or **add below**, and the snackbar's **Undo** puts the
-previous description back. The transcript is **one line a segment, each
-stamped with where it starts** (`[1:05] Words said.`, `[1:02:05]` in a long
+previous description back. The transcript is **one line a segment, a blank
+line between them, each stamped with where it starts** (`[1:05] Words said.`, `[1:02:05]` in a long
 clip) (#1477): a tap on a line plays the clip from there (starting it, or
 resuming it), and the line being played is marked while it plays. The times
 are ordinary text in the description, kept and synced with it, so they can be

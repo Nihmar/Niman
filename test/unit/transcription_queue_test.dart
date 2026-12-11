@@ -179,7 +179,7 @@ void main() {
     await until(() => transcriber.pending.length == 1);
     transcriber.pending.single.complete(' Good morning, everyone. Next point.');
     await until(() => job.finished);
-    expect(job.text, '[0:02] Good morning, everyone.\n[1:05] Next point.');
+    expect(job.text, '[0:02] Good morning, everyone.\n\n[1:05] Next point.');
   });
 
   test('clips run one at a time, in order', () async {

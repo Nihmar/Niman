@@ -35,6 +35,22 @@ void main() {
     expect(find.byKey(const Key('audio-line-2')), findsNothing);
   });
 
+  testWidgets('reads the lines a blank line apart as well as the old ones '
+      '(#1477)', (tester) async {
+    final seen = <Duration>[];
+    await pump(
+      tester,
+      description: '[0:02] Good morning.\n\n[0:10] Next point.\n\nMine.',
+      onSeekTo: seen.add,
+    );
+    // The blank lines are not rows of their own.
+    expect(find.byKey(const Key('audio-line-0')), findsOneWidget);
+    expect(find.byKey(const Key('audio-line-2')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('audio-line-2')));
+    expect(seen, [const Duration(seconds: 10)]);
+    expect(find.text('Mine.'), findsOneWidget);
+  });
+
   testWidgets('marks the line being played', (tester) async {
     await pump(tester, onSeekTo: (_) {}, position: const Duration(seconds: 12));
     BoxDecoration? decoration(int line) =>
