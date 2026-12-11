@@ -1101,6 +1101,15 @@ final class BulgarianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Заместването не е налично в момента';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'заменя се всяко срещане на текста, дори вътре в думи';
+  @override
+  String get replaceRegexHint => r'изразът се чете ред по ред; $1 вмъква група';
+  @override
+  String replaceRegexInvalid(String message) => 'Невалиден израз: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Търси в бележката';

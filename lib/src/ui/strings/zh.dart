@@ -1031,6 +1031,14 @@ final class ChineseStrings extends Strings {
   @override
   String get replaceUnavailable => '替换功能当前不可用';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint => '替换文本的每一处出现，包括单词内部';
+  @override
+  String get replaceRegexHint => r'表达式逐行读取；$1 插入一个分组';
+  @override
+  String replaceRegexInvalid(String message) => '不是有效的表达式：$message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => '在笔记中查找';

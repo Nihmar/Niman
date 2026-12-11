@@ -1107,6 +1107,17 @@ final class PolishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Zamiana nie jest teraz dostępna';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'zamieniane jest każde wystąpienie tekstu, także wewnątrz słów';
+  @override
+  String get replaceRegexHint =>
+      r'wyrażenie jest czytane wiersz po wierszu; $1 wstawia grupę';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Nieprawidłowe wyrażenie: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Szukaj w notatce';

@@ -20,6 +20,7 @@ final class SearchReplaceFlow extends ChangeNotifier {
   /// message; [onReplaced] is told the term a run rewrote.
   new({
     required this.term,
+    required this.contains,
     required this.replaceSource,
     required this.session,
     required this.unsavedTracker,
@@ -31,6 +32,10 @@ final class SearchReplaceFlow extends ChangeNotifier {
 
   /// The term being replaced: the query box's text, trimmed.
   final String Function() term;
+
+  /// Whether the search is in Contains mode: the replace then reaches any
+  /// occurrence of the term, inside words too (#1463).
+  final bool Function() contains;
 
   /// The replace-source override, or null to resolve it from [session].
   final ReplaceSource? Function() replaceSource;
@@ -52,6 +57,7 @@ final class SearchReplaceFlow extends ChangeNotifier {
 
   bool _active = false;
   bool _caseSensitive = false;
+  bool _regex = false;
   String? _onlyPath;
   bool _busy = false;
   List<ReplaceMatchNote> _preview = const [];
@@ -62,6 +68,22 @@ final class SearchReplaceFlow extends ChangeNotifier {
 
   /// Whether the replace matches case.
   bool get caseSensitive => _caseSensitive;
+
+  /// Whether the term is a regular expression (#1463).
+  bool get regex => _regex;
+
+  /// How the term is read: as a regular expression when asked, else as the
+  /// search's own mode says — any occurrence in Contains, whole words in
+  /// Words.
+  ReplaceMode get mode => _regex
+      ? ReplaceMode.regex
+      : contains()
+      ? ReplaceMode.contains
+      : ReplaceMode.words;
+
+  /// Why the term is no regular expression, when it is not one; null
+  /// otherwise.
+  String? get error => ReplacePattern(term(), mode: mode).error;
 
   /// The one note the replace is limited to, or null for every match.
   String? get onlyPath => _onlyPath;
@@ -89,6 +111,7 @@ final class SearchReplaceFlow extends ChangeNotifier {
     _active = true;
     _onlyPath = onlyPath;
     _caseSensitive = false;
+    _regex = false;
     replacement.clear();
     _preview = const [];
     _busy = true;
@@ -113,6 +136,14 @@ final class SearchReplaceFlow extends ChangeNotifier {
     await refresh();
   }
 
+  /// Reads the term as a regular expression, or as the search does, and scans
+  /// again (#1463).
+  Future<void> setRegex({required bool value}) async {
+    _regex = value;
+    notifyListeners();
+    await refresh();
+  }
+
   /// (Re)scans the candidate notes for whole-word matches and fills the
   /// preview list.
   Future<void> refresh() async {
@@ -121,6 +152,7 @@ final class SearchReplaceFlow extends ChangeNotifier {
     if (_disposed || !_active || source == null) return;
     final term = this.term();
     final caseSensitive = _caseSensitive;
+    final mode = this.mode;
     final only = _onlyPath;
     _busy = true;
     notifyListeners();
@@ -129,6 +161,7 @@ final class SearchReplaceFlow extends ChangeNotifier {
       notes = await source.previewMatches(
         term,
         caseSensitive: caseSensitive,
+        mode: mode,
         onlyPath: only,
       );
     } on Object catch (e) {
@@ -144,6 +177,7 @@ final class SearchReplaceFlow extends ChangeNotifier {
     if (_disposed || !_active) return;
     if (term != this.term() ||
         caseSensitive != _caseSensitive ||
+        mode != this.mode ||
         only != _onlyPath) {
       return; // The mode moved on; a newer scan owns the preview.
     }
@@ -182,6 +216,7 @@ final class SearchReplaceFlow extends ChangeNotifier {
       term: term,
       replacement: replacement.text,
       caseSensitive: _caseSensitive,
+      mode: mode,
       only: only == null ? null : {only},
     );
     // The open notes the run rewrote adopt their new text (they were saved

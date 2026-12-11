@@ -1103,6 +1103,16 @@ final class SlovenianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Zamenjava trenutno ni na voljo';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'zamenja se vsaka pojavitev besedila, tudi znotraj besed';
+  @override
+  String get replaceRegexHint =>
+      r'izraz se bere vrstico za vrstico; $1 vstavi skupino';
+  @override
+  String replaceRegexInvalid(String message) => 'Neveljaven izraz: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Iskanje po opombi';

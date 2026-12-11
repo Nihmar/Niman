@@ -1098,6 +1098,17 @@ final class BasqueStrings extends Strings {
   @override
   String get replaceUnavailable => 'Ordezkapena ez dago orain eskuragarri';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'testuaren agerraldi guztiak ordezkatzen dira, hitzen barruan ere';
+  @override
+  String get replaceRegexHint =>
+      r'adierazpena lerroz lerro irakurtzen da; $1 talde bat txertatzen du';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Adierazpen baliogabea: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Bilatu oharrean';

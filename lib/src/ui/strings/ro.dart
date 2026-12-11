@@ -1112,6 +1112,17 @@ final class RomanianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Înlocuirea nu este disponibilă acum';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'se înlocuiește fiecare apariție a textului, chiar și în interiorul '
+      'cuvintelor';
+  @override
+  String get replaceRegexHint =>
+      r'expresia este citită rând cu rând; $1 inserează un grup';
+  @override
+  String replaceRegexInvalid(String message) => 'Expresie nevalidă: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Caută în notă';

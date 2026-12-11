@@ -1096,6 +1096,16 @@ final class IcelandicStrings extends Strings {
   @override
   String get replaceUnavailable => 'Umskipti er ekki tiltækt núna';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'öllum tilvikum textans er skipt út, líka inni í orðum';
+  @override
+  String get replaceRegexHint =>
+      r'segðin er lesin línu fyrir línu; $1 setur inn hóp';
+  @override
+  String replaceRegexInvalid(String message) => 'Ógild segð: $message';
+
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

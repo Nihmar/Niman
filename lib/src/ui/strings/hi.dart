@@ -1085,6 +1085,16 @@ final class HindiStrings extends Strings {
   @override
   String get replaceUnavailable => 'अभी बदलना उपलब्ध नहीं है';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'पाठ की हर उपस्थिति बदली जाती है, शब्दों के भीतर भी';
+  @override
+  String get replaceRegexHint =>
+      r'व्यंजक एक-एक पंक्ति में पढ़ा जाता है; $1 एक समूह डालता है';
+  @override
+  String replaceRegexInvalid(String message) => 'मान्य व्यंजक नहीं: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'नोट में खोजें';

@@ -1122,6 +1122,16 @@ final class GreekStrings extends Strings {
   String get replaceUnavailable =>
       'Η αντικατάσταση δεν είναι διαθέσιμη αυτή τη στιγμή';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'αντικαθίσταται κάθε εμφάνιση του κειμένου, ακόμη και μέσα σε λέξεις';
+  @override
+  String get replaceRegexHint =>
+      r'η έκφραση διαβάζεται γραμμή προς γραμμή· το $1 εισάγει μια ομάδα';
+  @override
+  String replaceRegexInvalid(String message) => 'Μη έγκυρη έκφραση: $message';
+
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

@@ -1092,6 +1092,17 @@ final class DanishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Erstatning er ikke tilgængelig lige nu';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'hver forekomst af teksten erstattes, også inde i ord';
+  @override
+  String get replaceRegexHint =>
+      r'udtrykket læses linje for linje; $1 indsætter en gruppe';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Ikke et gyldigt udtryk: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Find i note';

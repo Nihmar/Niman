@@ -1098,6 +1098,15 @@ final class SerbianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Замена тренутно није доступна';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'замењује се свако појављивање текста, и унутар речи';
+  @override
+  String get replaceRegexHint => r'израз се чита ред по ред; $1 умеће групу';
+  @override
+  String replaceRegexInvalid(String message) => 'Неважећи израз: $message';
+
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

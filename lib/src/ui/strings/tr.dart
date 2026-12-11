@@ -1087,6 +1087,17 @@ final class TurkishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Değiştirme şu an kullanılamıyor';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'metnin her geçişi değiştirilir, sözcüklerin içinde de';
+  @override
+  String get replaceRegexHint =>
+      r'ifade satır satır okunur; $1 bir grubu ekler';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Geçerli bir ifade değil: $message';
+
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

@@ -1097,6 +1097,16 @@ final class CzechStrings extends Strings {
   @override
   String get replaceUnavailable => 'Nahrazování není nyní k dispozici';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'nahrazuje se každý výskyt textu, i uvnitř slov';
+  @override
+  String get replaceRegexHint =>
+      r'výraz se čte řádek po řádku; $1 vloží skupinu';
+  @override
+  String replaceRegexInvalid(String message) => 'Neplatný výraz: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Hledat v poznámce';

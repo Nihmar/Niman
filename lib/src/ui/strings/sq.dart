@@ -1096,6 +1096,17 @@ final class AlbanianStrings extends Strings {
   String get replaceUnavailable =>
       "Zëvendësimi aktualisht s'është i disponueshëm";
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'zëvendësohet çdo shfaqje e tekstit, edhe brenda fjalëve';
+  @override
+  String get replaceRegexHint =>
+      r'shprehja lexohet rresht pas rreshti; $1 fut një grup';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Shprehje e pavlefshme: $message';
+
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

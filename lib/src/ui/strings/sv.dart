@@ -1101,6 +1101,17 @@ final class SwedishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Ersätt är inte tillgängligt just nu';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'varje förekomst av texten ersätts, även inuti ord';
+  @override
+  String get replaceRegexHint =>
+      r'uttrycket läses rad för rad; $1 sätter in en grupp';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Inget giltigt uttryck: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Sök i anteckning';

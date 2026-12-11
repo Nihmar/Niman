@@ -1099,6 +1099,17 @@ final class GalicianStrings extends Strings {
   @override
   String get replaceUnavailable => 'A substitución non está dispoñible agora';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'substitúese cada aparición do texto, tamén dentro das palabras';
+  @override
+  String get replaceRegexHint =>
+      r'a expresión lese liña a liña; $1 insire un grupo';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Expresión non válida: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Buscar na nota';

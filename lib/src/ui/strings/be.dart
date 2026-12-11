@@ -1096,6 +1096,16 @@ final class BelarusianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Замена пакуль недаступная';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'замяняецца кожнае ўваходжанне тэксту, нават унутры слоў';
+  @override
+  String get replaceRegexHint =>
+      r'выраз чытаецца радок за радком; $1 уставіць групу';
+  @override
+  String replaceRegexInvalid(String message) => 'Няправільны выраз: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Шукаць у заўвазе';

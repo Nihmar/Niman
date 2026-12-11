@@ -1100,6 +1100,15 @@ final class BosnianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Zamjena trenutno nije dostupna';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'zamjenjuje se svako pojavljivanje teksta, i unutar riječi';
+  @override
+  String get replaceRegexHint => r'izraz se čita red po red; $1 umeće grupu';
+  @override
+  String replaceRegexInvalid(String message) => 'Nevažeći izraz: $message';
+
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

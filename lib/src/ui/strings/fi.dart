@@ -1103,6 +1103,17 @@ final class FinnishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Korvaus ei nyt ole käytettävissä';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'jokainen tekstin esiintymä korvataan, myös sanojen sisällä';
+  @override
+  String get replaceRegexHint =>
+      r'lauseke luetaan rivi kerrallaan; $1 lisää ryhmän';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Ei kelvollinen lauseke: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Etsi muistiinpanosta';

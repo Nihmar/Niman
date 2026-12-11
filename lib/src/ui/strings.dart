@@ -834,6 +834,12 @@ final class AppStrings {
   static String get replaceCancel => _s.replaceCancel;
   static String get replaceUnavailable => _s.replaceUnavailable;
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  static String get replaceContainsHint => _s.replaceContainsHint;
+  static String get replaceRegexHint => _s.replaceRegexHint;
+  static String replaceRegexInvalid(String message) =>
+      _s.replaceRegexInvalid(message);
+
   // Editor find & replace (the in-note bar).
   static String get findInNoteTooltip => _s.findInNoteTooltip;
   static String get editorFindHint => _s.editorFindHint;

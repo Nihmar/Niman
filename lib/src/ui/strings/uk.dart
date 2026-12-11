@@ -1098,6 +1098,16 @@ final class UkrainianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Заміна зараз недоступна';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'замінюється кожне входження тексту, зокрема всередині слів';
+  @override
+  String get replaceRegexHint =>
+      r'вираз читається рядок за рядком; $1 вставляє групу';
+  @override
+  String replaceRegexInvalid(String message) => 'Недійсний вираз: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Шукати в нотатці';

@@ -1090,6 +1090,16 @@ final class EstonianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Asendus hetkel ei ole saadaval';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'asendatakse teksti iga esinemine, ka sõnade sees';
+  @override
+  String get replaceRegexHint =>
+      r'avaldist loetakse rida haaval; $1 lisab rühma';
+  @override
+  String replaceRegexInvalid(String message) => 'Sobimatu avaldis: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Otsi märgisest';

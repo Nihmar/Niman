@@ -1106,6 +1106,16 @@ final class CatalanStrings extends Strings {
   @override
   String get replaceUnavailable => 'La substitució no està disponible ara';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'se substitueix cada aparició del text, també dins de paraules';
+  @override
+  String get replaceRegexHint =>
+      r"l'expressió es llegeix línia a línia; $1 insereix un grup";
+  @override
+  String replaceRegexInvalid(String message) => 'Expressió no vàlida: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Cerca a la nota';

@@ -48,9 +48,10 @@ typedef SearchHitOpens = ({
 /// query are dropped by the source's invocation id; an empty (or too
 /// short) query shows a hint instead of results.
 ///
-/// Words mode also offers the optional Replace action: an exact
-/// whole-word replace of the query term across every matching note (or, by
-/// long-press, in one result's note). Contains mode never replaces. In
+/// A results list also offers the optional Replace action: a replace of the
+/// query term across every matching note (or, by long-press, in one
+/// result's note) — whole words, any occurrence in Contains mode, or a
+/// regular expression (#1463). In
 /// replace mode an inline panel appears under the query box with the
 /// replacement text and a live per-note preview of the matches; the
 /// confirm button rewrites the notes.
@@ -170,6 +171,7 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// preview replace the results list while active.
   late final SearchReplaceFlow _replace = SearchReplaceFlow(
     term: () => _query.text.trim(),
+    contains: () => _contains,
     replaceSource: () => widget.replaceSource,
     session: () => widget.controller,
     unsavedTracker: () => widget.unsavedTracker,
@@ -638,7 +640,7 @@ final class _SearchScreenState extends State<SearchScreen> {
               dense: dense,
               contains: _contains,
               fieldMode: _inFieldMode,
-              canReplace: !_contains && !_inFieldMode && _hits.isNotEmpty,
+              canReplace: !_inFieldMode && _hits.isNotEmpty,
               onSubmitted: _openMarkedOrFirst,
               onClear: _clearQuery,
               onContainsChanged: _setContains,
@@ -647,17 +649,8 @@ final class _SearchScreenState extends State<SearchScreen> {
               panel: !_replace.active
                   ? null
                   : SearchReplacePanel(
+                      flow: _replace,
                       term: _query.text.trim(),
-                      onlyPath: _replace.onlyPath,
-                      notes: _replace.preview,
-                      busy: _replace.busy,
-                      replacement: _replace.replacement,
-                      caseSensitive: _replace.caseSensitive,
-                      onCaseChanged: (value) async {
-                        await _replace.setCaseSensitive(value: value);
-                      },
-                      onClose: _replace.leave,
-                      onConfirm: _replace.run,
                     ),
             ),
             if (_scan case final scan? when !_replace.active)

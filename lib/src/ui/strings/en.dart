@@ -1089,6 +1089,17 @@ final class EnglishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Replace is unavailable right now';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'every occurrence of the text is replaced, inside words too';
+  @override
+  String get replaceRegexHint =>
+      r'the expression is read one line at a time; $1 puts a group in';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Not a valid expression: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Find in note';

@@ -1099,6 +1099,16 @@ final class SlovakStrings extends Strings {
   @override
   String get replaceUnavailable => 'Náhrada momentálne nie je dostupná';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'nahrádza sa každý výskyt textu, aj vo vnútri slov';
+  @override
+  String get replaceRegexHint =>
+      r'výraz sa číta riadok po riadku; $1 vloží skupinu';
+  @override
+  String replaceRegexInvalid(String message) => 'Neplatný výraz: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Hľadať v poznámke';

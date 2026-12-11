@@ -26,6 +26,7 @@ final class _OrderedReplace extends FakeReplaceSource {
     required String term,
     required String replacement,
     required bool caseSensitive,
+    ReplaceMode mode = ReplaceMode.words,
     Set<String>? only,
     Set<String> skip = const {},
   }) {
@@ -34,6 +35,7 @@ final class _OrderedReplace extends FakeReplaceSource {
       term: term,
       replacement: replacement,
       caseSensitive: caseSensitive,
+      mode: mode,
       only: only,
       skip: skip,
     );

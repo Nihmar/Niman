@@ -1105,6 +1105,16 @@ final class MacedonianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Заменувањето моментално не е достапно';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'се заменува секое појавување на текстот, и во рамки на зборови';
+  @override
+  String get replaceRegexHint =>
+      r'изразот се чита ред по ред; $1 вметнува група';
+  @override
+  String replaceRegexInvalid(String message) => 'Неважечки израз: $message';
+
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

@@ -1092,6 +1092,17 @@ final class NorwegianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Erstatting er ikke tilgjengelig nå';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'hver forekomst av teksten erstattes, også inni ord';
+  @override
+  String get replaceRegexHint =>
+      r'uttrykket leses linje for linje; $1 setter inn en gruppe';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Ikke et gyldig uttrykk: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Finn i notat';

@@ -759,6 +759,11 @@ abstract base class Strings {
   String get replaceCancel;
   String get replaceUnavailable;
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  String get replaceContainsHint;
+  String get replaceRegexHint;
+  String replaceRegexInvalid(String message);
+
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   String get findInNoteTooltip;

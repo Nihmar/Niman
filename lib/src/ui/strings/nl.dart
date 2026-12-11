@@ -1105,6 +1105,17 @@ final class DutchStrings extends Strings {
   @override
   String get replaceUnavailable => 'Vervangen is nu niet beschikbaar';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'elke voorkomen van de tekst wordt vervangen, ook binnen woorden';
+  @override
+  String get replaceRegexHint =>
+      r'de expressie wordt regel voor regel gelezen; $1 voegt een groep in';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Geen geldige expressie: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'In notitie zoeken';

@@ -1102,6 +1102,17 @@ final class HungarianStrings extends Strings {
   @override
   String get replaceUnavailable => 'A cserélés most nem érhető el';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'a szöveg minden előfordulása cserélődik, szavakon belül is';
+  @override
+  String get replaceRegexHint =>
+      r'a kifejezést soronként olvassa; az $1 egy csoportot szúr be';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Érvénytelen kifejezés: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Keresés a jegyzetben';

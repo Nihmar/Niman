@@ -1,57 +1,33 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/ui/app_switch.dart';
+import 'package:niman/src/ui/search_replace_flow.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The inline replace panel under the query box (T-M3-10): replacement
-/// text, the case toggle, the scope/occurrence summary, and the confirm
-/// action.
+/// text, the case and regular-expression toggles, the scope/occurrence
+/// summary, and the confirm action.
+///
+/// The state is the [flow]'s; the panel draws it.
 final class SearchReplacePanel extends StatelessWidget {
-  /// Creates the panel for replacing [term] across [notes].
-  const new({
-    required this.term,
-    required this.onlyPath,
-    required this.notes,
-    required this.busy,
-    required this.replacement,
-    required this.caseSensitive,
-    required this.onCaseChanged,
-    required this.onClose,
-    required this.onConfirm,
-    super.key,
-  });
+  /// Creates the panel for replacing [term] as [flow] says.
+  const new({required this.flow, required this.term, super.key});
+
+  /// The mode's state: the replacement field, the toggles, the preview.
+  final SearchReplaceFlow flow;
 
   /// The term being replaced, the replacement field's hint.
   final String term;
 
-  /// The one note the replace is limited to, or null for every match.
-  final String? onlyPath;
-
-  /// The notes the preview found matches in.
-  final List<ReplaceMatchNote> notes;
-
-  /// Whether a scan or the replace itself is running.
-  final bool busy;
-
-  /// The replacement text's field.
-  final TextEditingController replacement;
-
-  /// Whether the replace matches case.
-  final bool caseSensitive;
-
-  /// Called when the case toggle flips.
-  final ValueChanged<bool> onCaseChanged;
-
-  /// Leaves replace mode.
-  final VoidCallback onClose;
-
-  /// Runs the replace.
-  final VoidCallback onConfirm;
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final only = onlyPath;
+    final only = flow.onlyPath;
+    final notes = flow.preview;
+    final busy = flow.busy;
+    final error = flow.regex ? flow.error : null;
     final occurrences = notes.fold<int>(
       0,
       (sum, note) => sum + note.occurrences,
@@ -92,7 +68,7 @@ final class SearchReplacePanel extends StatelessWidget {
               Expanded(
                 child: TextField(
                   key: const Key('replace-with'),
-                  controller: replacement,
+                  controller: flow.replacement,
                   decoration: InputDecoration(
                     labelText: AppStrings.replaceWithLabel,
                     hintText: term,
@@ -105,23 +81,41 @@ final class SearchReplacePanel extends StatelessWidget {
                 key: const Key('replace-close'),
                 tooltip: AppStrings.replaceCancel,
                 icon: const Icon(Icons.close),
-                onPressed: onClose,
+                onPressed: flow.leave,
               ),
             ],
           ),
           const SizedBox(height: 4),
           Row(
             children: [
-              Text(
-                AppStrings.replaceCaseSensitive,
-                style: theme.textTheme.bodySmall,
+              Expanded(
+                child: Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      AppStrings.replaceCaseSensitive,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    AppSwitch(
+                      key: const Key('replace-case'),
+                      value: flow.caseSensitive,
+                      onChanged: (value) =>
+                          unawaited(flow.setCaseSensitive(value: value)),
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      AppStrings.editorFindRegexTooltip,
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    AppSwitch(
+                      key: const Key('replace-regex'),
+                      value: flow.regex,
+                      onChanged: (value) =>
+                          unawaited(flow.setRegex(value: value)),
+                    ),
+                  ],
+                ),
               ),
-              AppSwitch(
-                key: const Key('replace-case'),
-                value: caseSensitive,
-                onChanged: onCaseChanged,
-              ),
-              const Spacer(),
               if (busy)
                 const Padding(
                   padding: EdgeInsets.only(right: 8),
@@ -133,19 +127,31 @@ final class SearchReplacePanel extends StatelessWidget {
                 ),
               FilledButton(
                 key: const Key('replace-confirm'),
-                onPressed: busy || !hasMatches ? null : onConfirm,
+                onPressed: busy || !hasMatches ? null : flow.run,
                 child: Text(confirmLabel),
               ),
             ],
           ),
           Text(
-            '$scope — ${AppStrings.replaceWholeWordsHint}',
+            error == null
+                ? '$scope — ${_hint(flow.mode)}'
+                : AppStrings.replaceRegexInvalid(error),
+            key: const Key('replace-hint'),
             style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+              color: error == null
+                  ? theme.colorScheme.onSurfaceVariant
+                  : theme.colorScheme.error,
             ),
           ),
         ],
       ),
     );
   }
+
+  /// What the mode replaces, said under the panel.
+  static String _hint(ReplaceMode mode) => switch (mode) {
+    ReplaceMode.words => AppStrings.replaceWholeWordsHint,
+    ReplaceMode.contains => AppStrings.replaceContainsHint,
+    ReplaceMode.regex => AppStrings.replaceRegexHint,
+  };
 }

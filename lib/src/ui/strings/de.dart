@@ -1107,6 +1107,17 @@ final class GermanStrings extends Strings {
   @override
   String get replaceUnavailable => 'Ersetzen ist gerade nicht verfügbar';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'jedes Vorkommen des Textes wird ersetzt, auch in Wörtern';
+  @override
+  String get replaceRegexHint =>
+      r'der Ausdruck wird zeilenweise gelesen; $1 setzt eine Gruppe ein';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Kein gültiger Ausdruck: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'In Notiz suchen';

@@ -1041,6 +1041,14 @@ final class JapaneseStrings extends Strings {
   @override
   String get replaceUnavailable => '現在置換は利用できません';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint => 'テキストのすべての出現を置換します（単語の途中も含む）';
+  @override
+  String get replaceRegexHint => r'式は 1 行ずつ読まれます。$1 でグループを挿入します';
+  @override
+  String replaceRegexInvalid(String message) => '正しい式ではありません: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'ノート内で検索';

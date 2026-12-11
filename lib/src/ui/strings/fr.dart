@@ -1116,6 +1116,17 @@ final class FrenchStrings extends Strings {
   String get replaceUnavailable =>
       'Le remplacement n’est pas disponible pour l’instant';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'chaque occurrence du texte est remplacée, y compris dans les mots';
+  @override
+  String get replaceRegexHint =>
+      r"l'expression est lue ligne par ligne ; $1 insère un groupe";
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Expression non valide : $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Rechercher dans la note';

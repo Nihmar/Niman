@@ -1093,6 +1093,16 @@ final class LatvianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Aizstāšana pašlaik nav pieejama';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'tiek aizvietots katrs teksta gadījums, arī vārdu iekšpusē';
+  @override
+  String get replaceRegexHint =>
+      r'izteiksme tiek lasīta rindu pa rindai; $1 ievieto grupu';
+  @override
+  String replaceRegexInvalid(String message) => 'Nederīga izteiksme: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Meklēt piezīmē';

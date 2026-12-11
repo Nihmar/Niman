@@ -1104,6 +1104,16 @@ final class SpanishStrings extends Strings {
   String get replaceUnavailable =>
       'El reemplazo no está disponible ahora mismo';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'se reemplaza cada aparición del texto, también dentro de palabras';
+  @override
+  String get replaceRegexHint =>
+      r'la expresión se lee línea a línea; $1 inserta un grupo';
+  @override
+  String replaceRegexInvalid(String message) => 'Expresión no válida: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Buscar en la nota';

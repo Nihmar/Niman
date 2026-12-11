@@ -1099,6 +1099,17 @@ final class LithuanianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Pakeitimas dabar nepasiekiamas';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'keičiamas kiekvienas teksto atvejis, net žodžių viduje';
+  @override
+  String get replaceRegexHint =>
+      r'reiškinys skaitomas eilutė po eilutės; $1 įterpia grupę';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Netinkamas reiškinys: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Ieškoti pastaboje';

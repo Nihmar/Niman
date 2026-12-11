@@ -1107,6 +1107,17 @@ final class ItalianStrings extends Strings {
   @override
   String get replaceUnavailable => 'La sostituzione non è disponibile ora';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'si sostituisce ogni occorrenza del testo, anche dentro le parole';
+  @override
+  String get replaceRegexHint =>
+      r"l'espressione è letta una riga alla volta; $1 inserisce un gruppo";
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Espressione non valida: $message';
+
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Trova nella nota';
