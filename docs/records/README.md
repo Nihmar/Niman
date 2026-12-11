@@ -50,4 +50,5 @@ block-parser plans followed on 2026-11-26.
 | [note-columns.md](note-columns.md) | Columns of blocks side by side with Pandoc's fenced divs, editable in `live` (#729) |
 | [library-features.md](library-features.md) | A per-library switchboard for the macro features: the model, the gating seam, the introduction, the phases (#1109) — built in 0.2.6 |
 | [apple-platforms.md](apple-platforms.md) | The plan for macOS and iOS: storage grants, the Mac desktop, widgets, signing, CI, phases and the owner's decisions — built in 0.3.0 (preview) |
+| [opds-catalogs.md](opds-catalogs.md) | A library's OPDS catalogs: the list in `settings.json` and its merge, the password and the trusted certificate on the device, the address a user types, the probe (#1520) |
 | [review-v0.1.3.md](review-v0.1.3.md) | Code review of everything merged after v0.1.3: what was fixed, what is open |
