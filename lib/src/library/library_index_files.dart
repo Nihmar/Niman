@@ -94,7 +94,8 @@ final class LibraryIndexFiles {
     }
   }
 
-  /// [IndexDatabase.ensureRecentIndex], [IndexDatabase.ensurePinnedIndex],
+  /// [IndexDatabase.ensureRecentIndex], [IndexDatabase.ensureCreatedIndex],
+  /// [IndexDatabase.ensurePinnedIndex],
   /// [IndexDatabase.ensureTagCounts] and
   /// [IndexDatabase.ensureStemTrigrams],
   /// logged rather than thrown: their readers answer without them, only
@@ -103,6 +104,7 @@ final class LibraryIndexFiles {
     final clock = Stopwatch()..start();
     try {
       await db.ensureRecentIndex();
+      await db.ensureCreatedIndex();
       await db.ensurePinnedIndex();
       await db.ensureTagCounts();
       await db.ensureStemTrigrams();

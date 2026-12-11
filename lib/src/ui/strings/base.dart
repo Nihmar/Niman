@@ -752,6 +752,31 @@ abstract base class Strings {
   String get searchNoMatches;
   String get searchLoadMore;
   String get searchStop;
+
+  // The filters and the grammar of the search box (#1502).
+  String get searchFiltersTooltip;
+  String get searchFilterTag;
+  String get searchFilterFolder;
+  String get searchFilterModifiedSince;
+  String get searchFilterModifiedBefore;
+  String get searchFilterCreatedSince;
+  String get searchFilterCreatedBefore;
+  String get searchFilterHasLinks;
+  String get searchFilterType;
+  String get searchFilterLinksTo;
+  String get searchHelpTitle;
+  String get searchHelpWords;
+  String get searchHelpPhrase;
+  String get searchHelpNot;
+  String get searchHelpOr;
+  String get searchHelpTag;
+  String get searchHelpField;
+  String get searchHelpFolder;
+  String get searchHelpDates;
+  String get searchHelpLinks;
+  String get searchHelpType;
+  String get searchHelpLinksTo;
+  String get searchHelpNotes;
   String searchScanning(int scanned, int total);
   String searchShowingFirst(int shown, int total);
 

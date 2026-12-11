@@ -1059,14 +1059,65 @@ final class TurkishStrings extends Strings {
   String get searchModeContains => 'İçeriyor';
   @override
   String get searchEmptyHint =>
-      'Kütüphanede aramak için yazın veya frontmatter filtresi için '
-      'key = value';
+      'Kitaplıkta aramak için yazın. #etiket, in:klasör veya status:draft gibi '
+      'filtreler ekleyin; ? düğmesi sözdizimini gösterir';
   @override
   String get searchTooShortHint => 'En az 2 karakter yazın';
   @override
   String get searchNoMatches => 'Eşleşme yok';
   @override
   String get searchLoadMore => 'Daha fazla göster';
+  @override
+  String get searchFiltersTooltip => 'Filtreler';
+  @override
+  String get searchFilterTag => 'Etiket';
+  @override
+  String get searchFilterFolder => 'Klasör';
+  @override
+  String get searchFilterModifiedSince => 'Şundan beri değişti';
+  @override
+  String get searchFilterModifiedBefore => 'Şundan önce değişti';
+  @override
+  String get searchFilterCreatedSince => 'Şundan beri oluşturuldu';
+  @override
+  String get searchFilterCreatedBefore => 'Şundan önce oluşturuldu';
+  @override
+  String get searchFilterHasLinks => 'Bağlantıları var';
+  @override
+  String get searchFilterType => 'Not türü';
+  @override
+  String get searchFilterLinksTo => 'Şuna bağlanır';
+  @override
+  String get searchHelpTitle => 'Arama sözdizimi';
+  @override
+  String get searchHelpWords =>
+      'İki sözcük de; sonuncusu sözcük başı olarak da';
+  @override
+  String get searchHelpPhrase => 'Tam ifade';
+  @override
+  String get searchHelpNot => 'Sözcük olmadan';
+  @override
+  String get searchHelpOr => 'Biri ya da öbürü (OR büyük harfle)';
+  @override
+  String get searchHelpTag => 'Etiketi var';
+  @override
+  String get searchHelpField => 'Frontmatter alanı (status = draft da olur)';
+  @override
+  String get searchHelpFolder => 'Klasörün içinde';
+  @override
+  String get searchHelpDates =>
+      'Değiştirilmiş veya oluşturulmuş: yıl, ay veya gün, > < >= <= ile';
+  @override
+  String get searchHelpLinks => 'Başka bir nota bağlantısı var';
+  @override
+  String get searchHelpType => 'Bu türdeki notlar';
+  @override
+  String get searchHelpLinksTo => 'Nota bağlanan notlar';
+  @override
+  String get searchHelpNotes =>
+      'OR iki sözcüğü veya iki filtreyi birleştirir; bir sözcük ile bir filtre '
+      'arasında yalnızca OR sözcüğüdür. has:task henüz yok: dizin görevleri '
+      'bilmiyor.';
   @override
   String get searchStop => 'Durdur';
   @override

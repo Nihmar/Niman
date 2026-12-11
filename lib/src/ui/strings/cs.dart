@@ -1067,14 +1067,63 @@ final class CzechStrings extends Strings {
   String get searchModeContains => 'Obsahuje';
   @override
   String get searchEmptyHint =>
-      'Napište pro hledání v knihovně, nebo klíč = hodnota pro filtrování '
-      'podle frontmatteru';
+      'Pište pro hledání v knihovně. Přidejte filtry, např. #štítek, in:složka '
+      'nebo status:draft; tlačítko ? ukáže syntaxi';
   @override
   String get searchTooShortHint => 'Napište alespoň 2 znaky';
   @override
   String get searchNoMatches => 'Žádná shoda';
   @override
   String get searchLoadMore => 'Zobrazit další';
+  @override
+  String get searchFiltersTooltip => 'Filtry';
+  @override
+  String get searchFilterTag => 'Štítek';
+  @override
+  String get searchFilterFolder => 'Složka';
+  @override
+  String get searchFilterModifiedSince => 'Změněno od';
+  @override
+  String get searchFilterModifiedBefore => 'Změněno před';
+  @override
+  String get searchFilterCreatedSince => 'Vytvořeno od';
+  @override
+  String get searchFilterCreatedBefore => 'Vytvořeno před';
+  @override
+  String get searchFilterHasLinks => 'Má odkazy';
+  @override
+  String get searchFilterType => 'Druh poznámky';
+  @override
+  String get searchFilterLinksTo => 'Odkazuje na';
+  @override
+  String get searchHelpTitle => 'Syntaxe hledání';
+  @override
+  String get searchHelpWords => 'Obě slova; poslední i jako začátek slova';
+  @override
+  String get searchHelpPhrase => 'Přesná fráze';
+  @override
+  String get searchHelpNot => 'Bez slova';
+  @override
+  String get searchHelpOr => 'Jedno nebo druhé (OR velkými písmeny)';
+  @override
+  String get searchHelpTag => 'Má štítek';
+  @override
+  String get searchHelpField => 'Pole frontmatter (platí i status = draft)';
+  @override
+  String get searchHelpFolder => 'Uvnitř složky';
+  @override
+  String get searchHelpDates =>
+      'Změněno nebo vytvořeno: rok, měsíc nebo den, s > < >= <=';
+  @override
+  String get searchHelpLinks => 'Má odkaz na jinou poznámku';
+  @override
+  String get searchHelpType => 'Poznámky tohoto druhu';
+  @override
+  String get searchHelpLinksTo => 'Poznámky odkazující na poznámku';
+  @override
+  String get searchHelpNotes =>
+      'OR spojuje dvě slova nebo dva filtry; mezi slovem a filtrem je to jen '
+      'slovo OR. has:task zatím není k dispozici: index úkoly nezná.';
   @override
   String get searchStop => 'Zastavit';
   @override

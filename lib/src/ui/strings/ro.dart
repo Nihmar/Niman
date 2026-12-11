@@ -1083,14 +1083,65 @@ final class RomanianStrings extends Strings {
   String get searchModeContains => 'Conține';
   @override
   String get searchEmptyHint =>
-      'Scrie pentru a căuta în bibliotecă, sau cheie = valoare pentru a '
-      'filtra după frontmatter';
+      'Scrie pentru a căuta în bibliotecă. Adaugă filtre precum #etichetă, '
+      'in:dosar sau status:draft; butonul ? arată sintaxa';
   @override
   String get searchTooShortHint => 'Scrie cel puțin 2 caractere';
   @override
   String get searchNoMatches => 'Niciun rezultat';
   @override
   String get searchLoadMore => 'Afișează mai multe';
+  @override
+  String get searchFiltersTooltip => 'Filtre';
+  @override
+  String get searchFilterTag => 'Etichetă';
+  @override
+  String get searchFilterFolder => 'Dosar';
+  @override
+  String get searchFilterModifiedSince => 'Modificată de la';
+  @override
+  String get searchFilterModifiedBefore => 'Modificată înainte de';
+  @override
+  String get searchFilterCreatedSince => 'Creată de la';
+  @override
+  String get searchFilterCreatedBefore => 'Creată înainte de';
+  @override
+  String get searchFilterHasLinks => 'Are legături';
+  @override
+  String get searchFilterType => 'Tip de notă';
+  @override
+  String get searchFilterLinksTo => 'Face legătură la';
+  @override
+  String get searchHelpTitle => 'Sintaxa căutării';
+  @override
+  String get searchHelpWords =>
+      'Ambele cuvinte; ultimul și ca început de cuvânt';
+  @override
+  String get searchHelpPhrase => 'Fraza exactă';
+  @override
+  String get searchHelpNot => 'Fără cuvântul';
+  @override
+  String get searchHelpOr => 'Unul sau celălalt (OR cu majuscule)';
+  @override
+  String get searchHelpTag => 'Are eticheta';
+  @override
+  String get searchHelpField => 'Câmp frontmatter (merge și status = draft)';
+  @override
+  String get searchHelpFolder => 'În dosar';
+  @override
+  String get searchHelpDates =>
+      'Modificată sau creată: un an, o lună sau o zi, cu > < >= <=';
+  @override
+  String get searchHelpLinks => 'Are o legătură la altă notă';
+  @override
+  String get searchHelpType => 'Note de acel tip';
+  @override
+  String get searchHelpLinksTo => 'Note care fac legătură la notă';
+  @override
+  String get searchHelpNotes =>
+      'OR leagă două cuvinte sau două filtre; între un cuvânt și un filtru '
+      'este doar cuvântul OR. has:task nu este încă disponibil: indexul nu '
+      'cunoaște sarcinile.';
   @override
   String get searchStop => 'Oprește';
   @override

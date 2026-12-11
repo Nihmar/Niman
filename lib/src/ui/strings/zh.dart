@@ -1002,13 +1002,61 @@ final class ChineseStrings extends Strings {
   @override
   String get searchModeContains => '包含';
   @override
-  String get searchEmptyHint => '输入以在文库中搜索，或输入 键 = 值 按 frontmatter 筛选';
+  String get searchEmptyHint =>
+      '输入以搜索资料库。可添加 #标签、in:文件夹、status:draft 等筛选；点击 ? 按钮查看语法';
   @override
   String get searchTooShortHint => '请至少输入 2 个字符';
   @override
   String get searchNoMatches => '没有匹配结果';
   @override
   String get searchLoadMore => '显示更多';
+  @override
+  String get searchFiltersTooltip => '筛选';
+  @override
+  String get searchFilterTag => '标签';
+  @override
+  String get searchFilterFolder => '文件夹';
+  @override
+  String get searchFilterModifiedSince => '修改于此后';
+  @override
+  String get searchFilterModifiedBefore => '修改于此前';
+  @override
+  String get searchFilterCreatedSince => '创建于此后';
+  @override
+  String get searchFilterCreatedBefore => '创建于此前';
+  @override
+  String get searchFilterHasLinks => '有链接';
+  @override
+  String get searchFilterType => '笔记类型';
+  @override
+  String get searchFilterLinksTo => '链接到';
+  @override
+  String get searchHelpTitle => '搜索语法';
+  @override
+  String get searchHelpWords => '两个词都要有；最后一个词也可作词首';
+  @override
+  String get searchHelpPhrase => '精确短语';
+  @override
+  String get searchHelpNot => '不含该词';
+  @override
+  String get searchHelpOr => '二者之一（OR 须大写）';
+  @override
+  String get searchHelpTag => '带有该标签';
+  @override
+  String get searchHelpField => '前置元数据字段（status = draft 也可以）';
+  @override
+  String get searchHelpFolder => '在文件夹内';
+  @override
+  String get searchHelpDates => '修改或创建时间：年、月或日，可用 > < >= <=';
+  @override
+  String get searchHelpLinks => '含有指向其他笔记的链接';
+  @override
+  String get searchHelpType => '该类型的笔记';
+  @override
+  String get searchHelpLinksTo => '链接到该笔记的笔记';
+  @override
+  String get searchHelpNotes =>
+      'OR 连接两个词或两个筛选；位于词和筛选之间时，它只是单词 OR。has:task 暂不可用：索引中没有任务信息。';
   @override
   String get searchStop => '停止';
   @override

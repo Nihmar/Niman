@@ -1092,14 +1092,66 @@ final class GreekStrings extends Strings {
   String get searchModeContains => 'Περιέχει';
   @override
   String get searchEmptyHint =>
-      'Γράψτε για αναζήτηση στη βιβλιοθήκη ή key = value για φίλτρο '
-      'frontmatter';
+      'Πληκτρολογήστε για αναζήτηση στη βιβλιοθήκη. Προσθέστε φίλτρα όπως '
+      '#ετικέτα, in:φάκελος ή status:draft· το κουμπί ? δείχνει τη σύνταξη';
   @override
   String get searchTooShortHint => 'Γράψτε τουλάχιστον 2 χαρακτήρες';
   @override
   String get searchNoMatches => 'Δεν υπάρχουν ταυτοτήτες';
   @override
   String get searchLoadMore => 'Εμφάνιση περισσότερων';
+  @override
+  String get searchFiltersTooltip => 'Φίλτρα';
+  @override
+  String get searchFilterTag => 'Ετικέτα';
+  @override
+  String get searchFilterFolder => 'Φάκελος';
+  @override
+  String get searchFilterModifiedSince => 'Τροποποιήθηκε από';
+  @override
+  String get searchFilterModifiedBefore => 'Τροποποιήθηκε πριν';
+  @override
+  String get searchFilterCreatedSince => 'Δημιουργήθηκε από';
+  @override
+  String get searchFilterCreatedBefore => 'Δημιουργήθηκε πριν';
+  @override
+  String get searchFilterHasLinks => 'Έχει συνδέσμους';
+  @override
+  String get searchFilterType => 'Είδος σημείωσης';
+  @override
+  String get searchFilterLinksTo => 'Συνδέεται με';
+  @override
+  String get searchHelpTitle => 'Σύνταξη αναζήτησης';
+  @override
+  String get searchHelpWords =>
+      'Και οι δύο λέξεις· η τελευταία και ως αρχή λέξης';
+  @override
+  String get searchHelpPhrase => 'Η ακριβής φράση';
+  @override
+  String get searchHelpNot => 'Χωρίς τη λέξη';
+  @override
+  String get searchHelpOr => 'Το ένα ή το άλλο (OR με κεφαλαία)';
+  @override
+  String get searchHelpTag => 'Έχει την ετικέτα';
+  @override
+  String get searchHelpField =>
+      'Πεδίο frontmatter (ισχύει και το status = draft)';
+  @override
+  String get searchHelpFolder => 'Μέσα στον φάκελο';
+  @override
+  String get searchHelpDates =>
+      'Τροποποιήθηκε ή δημιουργήθηκε: έτος, μήνας ή ημέρα, με > < >= <=';
+  @override
+  String get searchHelpLinks => 'Έχει σύνδεσμο σε άλλη σημείωση';
+  @override
+  String get searchHelpType => 'Σημειώσεις αυτού του είδους';
+  @override
+  String get searchHelpLinksTo => 'Σημειώσεις που συνδέονται με τη σημείωση';
+  @override
+  String get searchHelpNotes =>
+      'Το OR ενώνει δύο λέξεις ή δύο φίλτρα· ανάμεσα σε λέξη και φίλτρο είναι '
+      'απλώς η λέξη OR. Το has:task δεν είναι ακόμη διαθέσιμο: το ευρετήριο '
+      'δεν γνωρίζει εργασίες.';
   @override
   String get searchStop => 'Διακοπή';
   @override

@@ -1073,14 +1073,63 @@ final class SlovenianStrings extends Strings {
   String get searchModeContains => 'Vsebuje';
   @override
   String get searchEmptyHint =>
-      'Vpisajte za iskanje po knjižnici ali ključ = vrednost za filtriranje '
-      'po frontmatterju';
+      'Vtipkajte za iskanje po knjižnici. Dodajte filtre, npr. #oznaka, '
+      'in:mapa ali status:draft; gumb ? prikaže sintakso';
   @override
   String get searchTooShortHint => 'Vpisajte vsaj 2 znaka';
   @override
   String get searchNoMatches => 'Ni zadetkov';
   @override
   String get searchLoadMore => 'Prikaži več';
+  @override
+  String get searchFiltersTooltip => 'Filtri';
+  @override
+  String get searchFilterTag => 'Oznaka';
+  @override
+  String get searchFilterFolder => 'Mapa';
+  @override
+  String get searchFilterModifiedSince => 'Spremenjeno od';
+  @override
+  String get searchFilterModifiedBefore => 'Spremenjeno pred';
+  @override
+  String get searchFilterCreatedSince => 'Ustvarjeno od';
+  @override
+  String get searchFilterCreatedBefore => 'Ustvarjeno pred';
+  @override
+  String get searchFilterHasLinks => 'Ima povezave';
+  @override
+  String get searchFilterType => 'Vrsta zapiska';
+  @override
+  String get searchFilterLinksTo => 'Povezuje na';
+  @override
+  String get searchHelpTitle => 'Sintaksa iskanja';
+  @override
+  String get searchHelpWords => 'Obe besedi; zadnja tudi kot začetek besede';
+  @override
+  String get searchHelpPhrase => 'Natančna fraza';
+  @override
+  String get searchHelpNot => 'Brez besede';
+  @override
+  String get searchHelpOr => 'Ena ali druga (OR z velikimi črkami)';
+  @override
+  String get searchHelpTag => 'Ima oznako';
+  @override
+  String get searchHelpField => 'Polje frontmatter (velja tudi status = draft)';
+  @override
+  String get searchHelpFolder => 'Znotraj mape';
+  @override
+  String get searchHelpDates =>
+      'Spremenjeno ali ustvarjeno: leto, mesec ali dan, z > < >= <=';
+  @override
+  String get searchHelpLinks => 'Ima povezavo na drug zapisek';
+  @override
+  String get searchHelpType => 'Zapiski te vrste';
+  @override
+  String get searchHelpLinksTo => 'Zapiski, ki se povezujejo na zapisek';
+  @override
+  String get searchHelpNotes =>
+      'OR združuje dve besedi ali dva filtra; med besedo in filtrom je samo '
+      'beseda OR. has:task še ni na voljo: kazalo ne pozna opravil.';
   @override
   String get searchStop => 'Ustavi';
   @override

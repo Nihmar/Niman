@@ -1076,14 +1076,64 @@ final class MacedonianStrings extends Strings {
   String get searchModeContains => 'Содержи';
   @override
   String get searchEmptyHint =>
-      'Пишете за да барате во библиотеката, или key = value за '
-      'филтрирање по frontmatter';
+      'Внесете за пребарување на библиотеката. Додајте филтри, на пр. #ознака, '
+      'in:папка или status:draft; копчето ? ја прикажува синтаксата';
   @override
   String get searchTooShortHint => 'Пишете барем 2 знака';
   @override
   String get searchNoMatches => 'Нема совпаѓања';
   @override
   String get searchLoadMore => 'Прикажи повеќе';
+  @override
+  String get searchFiltersTooltip => 'Филтри';
+  @override
+  String get searchFilterTag => 'Ознака';
+  @override
+  String get searchFilterFolder => 'Папка';
+  @override
+  String get searchFilterModifiedSince => 'Изменето од';
+  @override
+  String get searchFilterModifiedBefore => 'Изменето пред';
+  @override
+  String get searchFilterCreatedSince => 'Создадено од';
+  @override
+  String get searchFilterCreatedBefore => 'Создадено пред';
+  @override
+  String get searchFilterHasLinks => 'Има врски';
+  @override
+  String get searchFilterType => 'Вид белешка';
+  @override
+  String get searchFilterLinksTo => 'Се врзува кон';
+  @override
+  String get searchHelpTitle => 'Синтакса на пребарување';
+  @override
+  String get searchHelpWords =>
+      'Двата збора; последниот и како почеток на збор';
+  @override
+  String get searchHelpPhrase => 'Точната фраза';
+  @override
+  String get searchHelpNot => 'Без зборот';
+  @override
+  String get searchHelpOr => 'Едното или другото (OR со големи букви)';
+  @override
+  String get searchHelpTag => 'Ја има ознаката';
+  @override
+  String get searchHelpField => 'Поле frontmatter (важи и status = draft)';
+  @override
+  String get searchHelpFolder => 'Во папката';
+  @override
+  String get searchHelpDates =>
+      'Изменето или создадено: година, месец или ден, со > < >= <=';
+  @override
+  String get searchHelpLinks => 'Има врска кон друга белешка';
+  @override
+  String get searchHelpType => 'Белешки од тој вид';
+  @override
+  String get searchHelpLinksTo => 'Белешки што се врзуваат кон белешката';
+  @override
+  String get searchHelpNotes =>
+      'OR спојува два збора или два филтри; помеѓу збор и филтер е само зборот '
+      'OR. has:task сè уште не е достапен: индексот не познава задачи.';
   @override
   String get searchStop => 'Запри';
   @override

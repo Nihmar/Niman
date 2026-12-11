@@ -1073,14 +1073,66 @@ final class SpanishStrings extends Strings {
   String get searchModeContains => 'Contiene';
   @override
   String get searchEmptyHint =>
-      'Escribe para buscar en la biblioteca, o clave = valor para '
-      'filtrar por frontmatter';
+      'Escribe para buscar en la biblioteca. Añade filtros como #etiqueta, '
+      'in:carpeta o status:draft; el botón ? muestra la sintaxis';
   @override
   String get searchTooShortHint => 'Escribe al menos 2 caracteres';
   @override
   String get searchNoMatches => 'Sin coincidencias';
   @override
   String get searchLoadMore => 'Mostrar más';
+  @override
+  String get searchFiltersTooltip => 'Filtros';
+  @override
+  String get searchFilterTag => 'Etiqueta';
+  @override
+  String get searchFilterFolder => 'Carpeta';
+  @override
+  String get searchFilterModifiedSince => 'Modificada desde';
+  @override
+  String get searchFilterModifiedBefore => 'Modificada antes de';
+  @override
+  String get searchFilterCreatedSince => 'Creada desde';
+  @override
+  String get searchFilterCreatedBefore => 'Creada antes de';
+  @override
+  String get searchFilterHasLinks => 'Tiene enlaces';
+  @override
+  String get searchFilterType => 'Tipo de nota';
+  @override
+  String get searchFilterLinksTo => 'Enlaza a';
+  @override
+  String get searchHelpTitle => 'Sintaxis de búsqueda';
+  @override
+  String get searchHelpWords =>
+      'Las dos palabras; la última también como inicio de palabra';
+  @override
+  String get searchHelpPhrase => 'La frase exacta';
+  @override
+  String get searchHelpNot => 'Sin la palabra';
+  @override
+  String get searchHelpOr => 'Una u otra (OR en mayúsculas)';
+  @override
+  String get searchHelpTag => 'Tiene la etiqueta';
+  @override
+  String get searchHelpField =>
+      'Campo del frontmatter (también vale status = draft)';
+  @override
+  String get searchHelpFolder => 'Dentro de la carpeta';
+  @override
+  String get searchHelpDates =>
+      'Modificada o creada: un año, un mes o un día, con > < >= <=';
+  @override
+  String get searchHelpLinks => 'Tiene un enlace a otra nota';
+  @override
+  String get searchHelpType => 'Notas de ese tipo';
+  @override
+  String get searchHelpLinksTo => 'Notas que enlazan a la nota';
+  @override
+  String get searchHelpNotes =>
+      'OR une dos palabras o dos filtros; entre una palabra y un filtro es '
+      'solo la palabra OR. has:task aún no está disponible: el índice no '
+      'conoce las tareas.';
   @override
   String get searchStop => 'Detener';
   @override

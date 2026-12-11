@@ -1068,14 +1068,63 @@ final class SerbianStrings extends Strings {
   String get searchModeContains => 'Садржи';
   @override
   String get searchEmptyHint =>
-      'Укуцајте за претрагу библиотеке, или key = value за филтрирање '
-      'по frontmatter';
+      'Упишите за претрагу библиотеке. Додајте филтере, нпр. #означење, '
+      'in:фасцикла или status:draft; дугме ? приказује синтаксу';
   @override
   String get searchTooShortHint => 'Укуцајте бар 2 знака';
   @override
   String get searchNoMatches => 'Нема поклапања';
   @override
   String get searchLoadMore => 'Прикажи више';
+  @override
+  String get searchFiltersTooltip => 'Филтери';
+  @override
+  String get searchFilterTag => 'Означење';
+  @override
+  String get searchFilterFolder => 'Фасцикла';
+  @override
+  String get searchFilterModifiedSince => 'Измењено од';
+  @override
+  String get searchFilterModifiedBefore => 'Измењено пре';
+  @override
+  String get searchFilterCreatedSince => 'Направљено од';
+  @override
+  String get searchFilterCreatedBefore => 'Направљено пре';
+  @override
+  String get searchFilterHasLinks => 'Има везе';
+  @override
+  String get searchFilterType => 'Врста белешке';
+  @override
+  String get searchFilterLinksTo => 'Повезује на';
+  @override
+  String get searchHelpTitle => 'Синтакса претраге';
+  @override
+  String get searchHelpWords => 'Обе речи; последња и као почетак речи';
+  @override
+  String get searchHelpPhrase => 'Тачна фраза';
+  @override
+  String get searchHelpNot => 'Без речи';
+  @override
+  String get searchHelpOr => 'Једно или друго (OR великим словима)';
+  @override
+  String get searchHelpTag => 'Има означење';
+  @override
+  String get searchHelpField => 'Поље frontmatter (важи и status = draft)';
+  @override
+  String get searchHelpFolder => 'Унутар фасцикле';
+  @override
+  String get searchHelpDates =>
+      'Измењено или направљено: година, месец или дан, уз > < >= <=';
+  @override
+  String get searchHelpLinks => 'Има везу на другу белешку';
+  @override
+  String get searchHelpType => 'Белешке те врсте';
+  @override
+  String get searchHelpLinksTo => 'Белешке које се повезују на белешку';
+  @override
+  String get searchHelpNotes =>
+      'OR спаја две речи или два филтера; између речи и филтера то је само реч '
+      'OR. has:task још није доступан: индекс не познаје задатке.';
   @override
   String get searchStop => 'Заустави';
   @override

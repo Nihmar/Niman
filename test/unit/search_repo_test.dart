@@ -9,7 +9,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/name_sort_key.dart';
 import 'package:niman/src/db/index_database.dart';
-import 'package:niman/src/search/query.dart';
+import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/tag_repo.dart';
 import 'package:path/path.dart' as p;
@@ -92,7 +92,7 @@ void main() {
 
   test('word search: ranked bm25 with title over body', () async {
     final id = search.begin();
-    final hits = await search.search(buildFtsQuery('zebra'), id: id);
+    final hits = await search.search(parseQuery('zebra'), id: id);
     expect(hits, hasLength(2));
     // "Zebra study" hits the title (weight 10) — it must rank first.
     expect(hits.first.title, 'Zebra study');
@@ -124,7 +124,7 @@ void main() {
       'Un “Perché” detto piano, poi un altro perché ancora',
     );
     final hit = (await search.search(
-      buildFtsQuery('perche'),
+      parseQuery('perche'),
       id: search.begin(),
     )).single;
     expect(hit.path, 'it.md');
@@ -138,9 +138,9 @@ void main() {
   test('superseded queries return no results', () async {
     final early = search.begin();
     final late = search.begin();
-    final hits = await search.search(buildFtsQuery('zebra'), id: early);
+    final hits = await search.search(parseQuery('zebra'), id: early);
     expect(hits, isEmpty);
-    final current = await search.search(buildFtsQuery('zebra'), id: late);
+    final current = await search.search(parseQuery('zebra'), id: late);
     expect(current, isNotEmpty);
   });
 
@@ -165,13 +165,45 @@ void main() {
 
     final answers = <Future<List<SearchHit>>>[];
     for (final text in ['co', 'con', 'conf', 'confi', 'configuration']) {
-      answers.add(repo.search(buildFtsQuery(text), id: repo.begin()));
+      answers.add(repo.search(parseQuery(text), id: repo.begin()));
     }
     final hits = await Future.wait(answers);
 
     expect(hits.take(4).expand((h) => h), isEmpty, reason: 'superseded');
     expect(hits.last.single.path, 'a.md');
     expect(log.matches, ['"configuration"*'], reason: 'only the last ran');
+  });
+
+  // The count of a list of filters waits in the same line: one superseded
+  // there is never run, and one that is superseded while it runs answers
+  // nothing.
+  test('a superseded count is never run', () async {
+    final log = _CountLog();
+    final counted = IndexDatabase(NativeDatabase.memory().interceptWith(log));
+    addTearDown(counted.close);
+    final repo = SearchRepo(counted, root: root.path);
+    await counted.customStatement(
+      'INSERT INTO notes '
+      '(path, parent, name, name_key, is_dir, size, modified, created) '
+      "VALUES ('a.md', 0, 'a.md', 'a.md', 0, 1, 0, 0)",
+    );
+    log.counts = 0;
+
+    final first = parseQuery('in:a');
+    final answers = <Future<int?>>[
+      for (var i = 0; i < 5; i++) repo.count(first, id: repo.begin()),
+    ];
+    final totals = await Future.wait(answers);
+
+    expect(totals.take(4), everyElement(isNull), reason: 'superseded');
+    expect(totals.last, 0);
+    expect(log.counts, 1, reason: 'only the last ran');
+
+    // Superseded while it ran: the answer is dropped.
+    final id = repo.begin();
+    final late = repo.count(first, id: id);
+    repo.begin();
+    expect(await late, isNull);
   });
 
   test('the word index keeps the short prefixes', () async {
@@ -181,7 +213,7 @@ void main() {
     expect(row.read<String>('sql'), contains("prefix = '2 3 4'"));
     // And a two-letter prefix finds the word.
     final id = search.begin();
-    expect(await search.search(buildFtsQuery('ze'), id: id), hasLength(2));
+    expect(await search.search(parseQuery('ze'), id: id), hasLength(2));
   });
 
   test('a full word is ranked over all its matches, past the cap', () async {
@@ -193,13 +225,13 @@ void main() {
     await indexNote('best.md', 'Project plan', 'about the project');
 
     var id = bounded.begin();
-    final hits = await bounded.search(buildFtsQuery('project'), id: id);
+    final hits = await bounded.search(parseQuery('project'), id: id);
     expect(hits.first.path, 'best.md');
     expect(hits, hasLength(4));
 
     // A short prefix of the same word is the case that is bounded.
     id = bounded.begin();
-    final short = await bounded.search(buildFtsQuery('pro'), id: id);
+    final short = await bounded.search(parseQuery('pro'), id: id);
     expect(short, hasLength(2));
   });
 
@@ -207,20 +239,20 @@ void main() {
     final bounded = SearchRepo(db, root: root.path, rankedMatches: 2);
     // `zebra` is in two notes, the cap is two: both are ranked, as ever.
     var id = bounded.begin();
-    expect(await bounded.search(buildFtsQuery('zebra'), id: id), hasLength(2));
+    expect(await bounded.search(parseQuery('zebra'), id: id), hasLength(2));
     // `the` is in four: the cap leaves the rest unranked.
     await indexNote('the-third.md', 'The third', 'the third note');
     id = bounded.begin();
-    final broad = await bounded.search(buildFtsQuery('the'), id: id);
+    final broad = await bounded.search(parseQuery('the'), id: id);
     expect(broad, hasLength(2));
     // The unbounded repo keeps all of them.
     id = search.begin();
-    expect(await search.search(buildFtsQuery('the'), id: id), hasLength(4));
+    expect(await search.search(parseQuery('the'), id: id), hasLength(4));
   });
 
   test('a query token that never appears returns nothing', () async {
     final id = search.begin();
-    final hits = await search.search(buildFtsQuery('missingword'), id: id);
+    final hits = await search.search(parseQuery('missingword'), id: id);
     expect(hits, isEmpty);
   });
 
@@ -229,10 +261,10 @@ void main() {
     () async {
       // 'ell' is inside 'hello' but is never a term; a LIKE %ell% would hit.
       final id = search.begin();
-      final hits = await search.search(buildFtsQuery('ell'), id: id);
+      final hits = await search.search(parseQuery('ell'), id: id);
       expect(hits, isEmpty);
       // A real word behaves: 'plain' finds the deep note.
-      final hits2 = await search.search(buildFtsQuery('plain'), id: id);
+      final hits2 = await search.search(parseQuery('plain'), id: id);
       expect(hits2.map((h) => h.path), ['deep.md']);
     },
   );
@@ -240,7 +272,7 @@ void main() {
   test('punctuation in the query is literal, not FTS syntax', () async {
     final id = search.begin();
     // 'zebra (attacks)' — the parens are quoted; the terms still match.
-    final hits = await search.search(buildFtsQuery('zebra (attacks)'), id: id);
+    final hits = await search.search(parseQuery('zebra (attacks)'), id: id);
     expect(hits, isNotEmpty);
     expect(hits.map((h) => h.path), contains('apple.md'));
   });
@@ -254,9 +286,7 @@ void main() {
   });
 
   test('#tag search: tag mode, notes in path order, never FTS', () async {
-    final t = tagQuery('#Work');
-    expect(t, 'work');
-    final notes = await tags.notesWithTag(t!);
+    final notes = await tags.notesWithTag('work');
     expect(notes.map((n) => n.path).toList(), ['apple.md', 'deep.md']);
   });
 
@@ -323,7 +353,7 @@ void main() {
       final hits = await search.searchContains('ell', id: id);
       expect(hits.map((h) => h.path).toList(), ['deep.md']);
       // Same input in word mode: nothing (ell is not a term).
-      final words = await search.search(buildFtsQuery('ell'), id: id);
+      final words = await search.search(parseQuery('ell'), id: id);
       expect(words, isEmpty);
     });
 
@@ -385,6 +415,21 @@ final class _MatchLog extends QueryInterceptor {
       final first = args.first;
       if (first is String && !matches.contains(first)) matches.add(first);
     }
+    return executor.runSelect(statement, args);
+  }
+}
+
+/// Counts the `count(*)` statements the database is asked.
+final class _CountLog extends QueryInterceptor {
+  int counts = 0;
+
+  @override
+  Future<List<Map<String, Object?>>> runSelect(
+    QueryExecutor executor,
+    String statement,
+    List<Object?> args,
+  ) {
+    if (statement.contains('count(*)')) counts++;
     return executor.runSelect(statement, args);
   }
 }

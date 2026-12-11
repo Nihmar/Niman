@@ -1059,13 +1059,65 @@ final class EnglishStrings extends Strings {
   String get searchModeContains => 'Contains';
   @override
   String get searchEmptyHint =>
-      'Type to search the library, or key = value to filter by frontmatter';
+      'Type to search the library. Add filters such as #tag, in:folder or '
+      'status:draft; the ? button shows the syntax';
   @override
   String get searchTooShortHint => 'Type at least 2 characters';
   @override
   String get searchNoMatches => 'No matches';
   @override
   String get searchLoadMore => 'Show more';
+  @override
+  String get searchFiltersTooltip => 'Filters';
+  @override
+  String get searchFilterTag => 'Tag';
+  @override
+  String get searchFilterFolder => 'Folder';
+  @override
+  String get searchFilterModifiedSince => 'Modified since';
+  @override
+  String get searchFilterModifiedBefore => 'Modified before';
+  @override
+  String get searchFilterCreatedSince => 'Created since';
+  @override
+  String get searchFilterCreatedBefore => 'Created before';
+  @override
+  String get searchFilterHasLinks => 'Has links';
+  @override
+  String get searchFilterType => 'Kind of note';
+  @override
+  String get searchFilterLinksTo => 'Links to';
+  @override
+  String get searchHelpTitle => 'Search syntax';
+  @override
+  String get searchHelpWords =>
+      'Both words; the last one also as the start of a word';
+  @override
+  String get searchHelpPhrase => 'The exact phrase';
+  @override
+  String get searchHelpNot => 'Without the word';
+  @override
+  String get searchHelpOr => 'Either one (OR in capitals)';
+  @override
+  String get searchHelpTag => 'Has the tag';
+  @override
+  String get searchHelpField => 'Frontmatter field (status = draft works too)';
+  @override
+  String get searchHelpFolder => 'Inside the folder';
+  @override
+  String get searchHelpDates =>
+      'Modified or created: a year, a month or a day, with > < >= <=';
+  @override
+  String get searchHelpLinks => 'Has a link to another note';
+  @override
+  String get searchHelpType => 'Notes of that kind';
+  @override
+  String get searchHelpLinksTo => 'Notes that link to the note';
+  @override
+  String get searchHelpNotes =>
+      'OR joins two words or two filters; between a word and a filter it is '
+      'just the word OR. has:task is not available yet: the index does not '
+      'know about tasks.';
   @override
   String get searchStop => 'Stop';
   @override

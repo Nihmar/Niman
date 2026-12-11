@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:niman/src/search/query/query_compiler.dart';
+import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/search_repo.dart';
 
 /// In-memory [SearchSource] for widget tests.
@@ -30,24 +32,52 @@ final class FakeSearchSource implements SearchSource {
   @override
   bool isCurrent(int id) => id == _invocation;
 
+  /// The filters of every query of filters asked for, in order.
+  final List<SearchQuery> filterQueries = [];
+
   @override
   Future<List<SearchHit>> search(
-    String? query, {
+    SearchQuery query, {
     required int? id,
     int limit = 200,
+    String? after,
   }) async {
-    queries.add(query ?? '');
+    // What the index would be asked: the full-text expression of the words,
+    // or the typed text of a query of filters.
+    queries.add(compileQuery(query).match ?? query.text.trim());
+    if (!query.hasWords) filterQueries.add(query);
     await searchGate?.future;
     if (id != null && !isCurrent(id)) return const [];
-    if (query == null || query.trim().isEmpty) return const [];
-    return hits;
+    if (query.isEmpty) return const [];
+    if (query.hasWords) return hits;
+    // A query of filters is paged by path, as the index pages it.
+    final listed = [
+      for (final hit in hits)
+        if (after == null || hit.path.compareTo(after) > 0) hit,
+    ]..sort((a, b) => a.path.compareTo(b.path));
+    pagesRead++;
+    return listed.take(limit).toList();
   }
+
+  /// How many pages of queries of filters have been read.
+  int pagesRead = 0;
+
+  @override
+  Future<int?> count(SearchQuery query, {required int? id}) async =>
+      id != null && !isCurrent(id) ? null : hits.length;
+
+  /// The frontmatter keys the fake says the library has.
+  Set<String> keys = {};
+
+  @override
+  Future<Set<String>> fieldKeys() async => keys;
 
   @override
   Future<List<SearchHit>> searchContains(
     String pattern, {
     required int id,
     int limit = 200,
+    SearchQuery? within,
   }) async {
     queries.add(pattern);
     if (!isCurrent(id)) return const [];
@@ -71,6 +101,7 @@ final class FakeSearchSource implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchQuery? within,
   }) async* {
     final events = containsEvents;
     if (events != null) {
@@ -78,7 +109,12 @@ final class FakeSearchSource implements SearchSource {
       yield* events.stream;
       return;
     }
-    final hits = await searchContains(pattern, id: id, limit: limit);
+    final hits = await searchContains(
+      pattern,
+      id: id,
+      limit: limit,
+      within: within,
+    );
     yield ContainsProgress(
       hits: hits,
       scanned: hits.length,

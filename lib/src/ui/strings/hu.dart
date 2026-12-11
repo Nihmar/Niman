@@ -1071,14 +1071,64 @@ final class HungarianStrings extends Strings {
   String get searchModeContains => 'Tartalmaz';
   @override
   String get searchEmptyHint =>
-      'Írj valamit a könyvtár kereséséhez, vagy kulcs = érték a frontmatter '
-      'szerinti szűréshez';
+      'Írjon a könyvtárban való kereséshez. Adjon hozzá szűrőket, pl. #címke, '
+      'in:mappa vagy status:draft; a ? gomb mutatja a szintaxist';
   @override
   String get searchTooShortHint => 'Írd be legalább 2 jelet';
   @override
   String get searchNoMatches => 'Nincs találat';
   @override
   String get searchLoadMore => 'Több megjelenítése';
+  @override
+  String get searchFiltersTooltip => 'Szűrők';
+  @override
+  String get searchFilterTag => 'Címke';
+  @override
+  String get searchFilterFolder => 'Mappa';
+  @override
+  String get searchFilterModifiedSince => 'Módosítva ettől';
+  @override
+  String get searchFilterModifiedBefore => 'Módosítva eddig';
+  @override
+  String get searchFilterCreatedSince => 'Létrehozva ettől';
+  @override
+  String get searchFilterCreatedBefore => 'Létrehozva eddig';
+  @override
+  String get searchFilterHasLinks => 'Vannak hivatkozásai';
+  @override
+  String get searchFilterType => 'Jegyzet típusa';
+  @override
+  String get searchFilterLinksTo => 'Hivatkozik rá';
+  @override
+  String get searchHelpTitle => 'Keresési szintaxis';
+  @override
+  String get searchHelpWords => 'Mindkét szó; az utolsó szókezdetként is';
+  @override
+  String get searchHelpPhrase => 'A pontos kifejezés';
+  @override
+  String get searchHelpNot => 'A szó nélkül';
+  @override
+  String get searchHelpOr => 'Az egyik vagy a másik (OR nagybetűvel)';
+  @override
+  String get searchHelpTag => 'Megvan a címkéje';
+  @override
+  String get searchHelpField => 'Frontmatter mező (a status = draft is jó)';
+  @override
+  String get searchHelpFolder => 'A mappán belül';
+  @override
+  String get searchHelpDates =>
+      'Módosítva vagy létrehozva: év, hónap vagy nap, > < >= <= jelekkel';
+  @override
+  String get searchHelpLinks => 'Hivatkozik egy másik jegyzetre';
+  @override
+  String get searchHelpType => 'Ilyen típusú jegyzetek';
+  @override
+  String get searchHelpLinksTo =>
+      'Jegyzetek, amelyek erre a jegyzetre hivatkoznak';
+  @override
+  String get searchHelpNotes =>
+      'Az OR két szót vagy két szűrőt kapcsol; szó és szűrő között csak az OR '
+      'szó. A has:task még nem érhető el: az index nem ismeri a feladatokat.';
   @override
   String get searchStop => 'Leállítás';
   @override

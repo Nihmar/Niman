@@ -1,9 +1,10 @@
 /// FTS5 word search over the index's word index, and the contains scan
 /// over the notes themselves (design.md: search/search_repo.dart).
 ///
-/// The query text is built by `buildFtsQuery` — it is never passed to the
-/// engine raw. Ranking is `bm25(notes_fts, 10.0, 1.0)` (title weighted ten
-/// times the body, lower is better).
+/// The query is a parsed `SearchQuery` compiled to SQL (`search/query/`): the
+/// typed text is never passed to the engine raw. Ranking is
+/// `bm25(notes_fts, 10.0, 1.0)` (title weighted ten times the body, lower is
+/// better); a query of filters alone lists its notes in path order.
 ///
 /// The index keeps no copy of the text (`IndexDatabase`), so what is read
 /// out of a note — a word result's excerpt, a contains match — is read from
@@ -14,10 +15,13 @@ library;
 import 'dart:async';
 import 'dart:isolate';
 
-import 'package:drift/drift.dart' show QueryRow, Variable;
+import 'package:drift/drift.dart' show QueryRow;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/search/note_scan.dart';
+import 'package:niman/src/search/query/query_compiler.dart';
+import 'package:niman/src/search/query/query_note_source.dart';
+import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/search_excerpt.dart';
 import 'package:path/path.dart' as p;
 
@@ -82,25 +86,37 @@ abstract interface class SearchSource {
   /// Whether [id] is still the latest query (results are still wanted).
   bool isCurrent(int id);
 
-  /// The ranked word-search hits for an FTS [query] built by
-  /// `buildFtsQuery`; empty for a null/blank query. [id] from [begin];
-  /// superseded queries return no hits. A null [id] is a read outside the
-  /// typed sequence — the Home's search tile (#535) — which supersedes
-  /// nothing and is never superseded.
+  /// The notes [query] names: with words, the best [limit] of them ranked;
+  /// without, the filters' notes in path order, [limit] of them after the
+  /// path [after]. [id] from [begin]; superseded queries return no hits. A
+  /// null [id] is a read outside the typed sequence — the Home's search tile
+  /// (#535) — which supersedes nothing and is never superseded.
   Future<List<SearchHit>> search(
-    String? query, {
+    SearchQuery query, {
     required int? id,
     int limit = 200,
+    String? after,
   });
+
+  /// How many notes a query of filters, without words, names in all; null
+  /// when [id] — from [begin], or null for a read outside the typed sequence
+  /// — is superseded before it runs or while it runs, or it fails.
+  Future<int?> count(SearchQuery query, {required int? id});
+
+  /// The frontmatter keys the notes of the library have, lowercased: the
+  /// names a `name:value` of the query box can be a filter of.
+  Future<Set<String>> fieldKeys();
 
   /// The contains-mode hits: notes whose text contains [pattern]
   /// (case- and accent-insensitive, a literal string), in path order, each
-  /// with an excerpt cut around the first match. [id] from [begin];
-  /// superseded queries return no hits.
+  /// with an excerpt cut around the first match; with [within], only the
+  /// notes its filters and exclusions name. [id] from [begin]; superseded
+  /// queries return no hits.
   Future<List<SearchHit>> searchContains(
     String pattern, {
     required int id,
     int limit = 200,
+    SearchQuery? within,
   });
 
   /// The contains scan as it goes (#1038): an event after each step with the
@@ -111,6 +127,7 @@ abstract interface class SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchQuery? within,
   });
 
   /// The excerpt of word result [hit] for the words typed as [userText]:
@@ -145,14 +162,6 @@ final class SearchRepo implements SearchSource {
   /// for sitting past the cap.
   final int rankedMatches;
 
-  /// Whether the last term of the FTS [query] is a prefix of at most four
-  /// characters: the case the prefix index exists for, and the one whose
-  /// matches are most of the library.
-  static bool _endsInShortPrefix(String query) {
-    final last = RegExp(r'"((?:[^"]|"")*)"\*\s*$').firstMatch(query);
-    return last != null && last.group(1)!.replaceAll('""', '"').length <= 4;
-  }
-
   int _invocation = 0;
 
   /// The end of the line of queries waiting for the connection (see
@@ -186,77 +195,103 @@ final class SearchRepo implements SearchSource {
 
   @override
   Future<List<SearchHit>> search(
-    String? query, {
+    SearchQuery query, {
     required int? id,
     int limit = 200,
+    String? after,
   }) async {
-    if (query == null || query.trim().isEmpty) return const [];
+    if (query.isEmpty) return const [];
     const log = AppLogger(name: 'search');
     final clock = Stopwatch()..start();
     List<QueryRow>? rows;
     try {
-      rows = await _turn<List<QueryRow>?>(
-        id,
-        null,
-        () => _ranked(query, limit),
-      );
+      rows = await _turn<List<QueryRow>?>(id, null, () async {
+        final compiled = await compileFor(_db, query);
+        return compiled.match == null
+            ? await runQueryStatement(
+                _db,
+                compiled.listed(limit: limit, after: after),
+              )
+            : await _ranked(compiled, limit);
+      });
     } on Object catch (e) {
-      log.warning('word search failed for "$query": $e');
+      log.warning('search failed for "${query.text}": $e');
       return const [];
     }
     if (rows == null) {
-      log.debug('word "$query" (id $id): superseded in line — never run');
+      log.debug(
+        'search "${query.text}" (id $id): superseded in line — never run',
+      );
       return const [];
     }
     if (id != null && !isCurrent(id)) {
       log.debug(
-        'word "$query" (id $id): superseded by id $_invocation — dropped',
+        'search "${query.text}" (id $id): superseded by id $_invocation '
+        '— dropped',
       );
       return const [];
     }
     log.debug(
-      'word "$query" -> ${rows.length} hit(s) '
+      'search "${query.text}" -> ${rows.length} hit(s) '
       'in ${clock.elapsedMilliseconds} ms',
     );
     return [for (final row in rows) _hitOf(row, snippet: '')];
   }
 
-  /// The best [limit] matches of the FTS [query] by bm25 (title ten times
-  /// the body); ranked over at most [rankedMatches] of them when the query
-  /// ends in a short prefix, over all of them otherwise.
-  Future<List<QueryRow>> _ranked(String query, int limit) async {
+  @override
+  Future<int?> count(SearchQuery query, {required int? id}) async {
+    if (query.isEmpty) return 0;
+    try {
+      final rows = await _turn<List<QueryRow>?>(id, null, () async {
+        final compiled = await compileFor(_db, query);
+        return await runQueryStatement(_db, compiled.count());
+      });
+      if (rows == null || (id != null && !isCurrent(id))) return null;
+      return rows.single.read<int>('c');
+    } on Object catch (e) {
+      const AppLogger(name: 'search').warning('count failed: $e');
+      return null;
+    }
+  }
+
+  @override
+  Future<Set<String>> fieldKeys() async {
+    // A skip scan of `fields_key_value`: each step asks the index for the
+    // next key past the last, so it reads one entry per key, not one per
+    // field of every note.
+    try {
+      final rows = await _db
+          .customSelect(
+            'WITH RECURSIVE k(key) AS '
+            '(SELECT min(key) FROM frontmatter_fields UNION ALL '
+            'SELECT (SELECT min(key) FROM frontmatter_fields '
+            'WHERE key > k.key) FROM k WHERE k.key IS NOT NULL) '
+            'SELECT key FROM k WHERE key IS NOT NULL',
+          )
+          .get();
+      return {for (final row in rows) row.read<String>('key')};
+    } on Object catch (e) {
+      const AppLogger(name: 'search').warning('field keys failed: $e');
+      return const {};
+    }
+  }
+
+  /// The best [limit] matches of [compiled] by bm25 (title ten times the
+  /// body); ranked over at most [rankedMatches] of them when the query ends
+  /// in a short prefix, over all of them otherwise.
+  Future<List<QueryRow>> _ranked(CompiledQuery compiled, int limit) async {
     // The matches come off the index in rowid order and the first query
     // stops after the cap, so it is cheap however broad the query is. Short
     // of the cap, nothing is left out; at it, the ranking sees the matches
     // up to the cap-th one.
-    final edge = !_endsInShortPrefix(query)
+    final edge = !compiled.endsInShortPrefix
         ? const <QueryRow>[]
-        : await _db
-              .customSelect(
-                'SELECT rowid FROM notes_fts WHERE notes_fts MATCH ?1 '
-                'ORDER BY rowid LIMIT 1 OFFSET ?2',
-                variables: [
-                  Variable<String>(query),
-                  Variable<int>(rankedMatches - 1),
-                ],
-              )
-              .get();
+        : await runQueryStatement(_db, compiled.edge(rankedMatches));
     final bound = edge.isEmpty ? null : edge.single.read<int>('rowid');
-    return await _db
-        .customSelect(
-          'SELECT notes.id, notes.path, notes.name, notes.title '
-          'FROM notes_fts JOIN notes ON notes.id = notes_fts.rowid '
-          'WHERE notes_fts MATCH ?1 '
-          '${bound == null ? '' : 'AND notes_fts.rowid <= ?3 '}'
-          'ORDER BY bm25(notes_fts, 10.0, 1.0) '
-          'LIMIT ?2',
-          variables: [
-            Variable<String>(query),
-            Variable<int>(limit),
-            if (bound != null) Variable<int>(bound),
-          ],
-        )
-        .get();
+    return await runQueryStatement(
+      _db,
+      compiled.ranked(limit: limit, upTo: bound),
+    );
   }
 
   @override
@@ -276,12 +311,14 @@ final class SearchRepo implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchQuery? within,
   }) async {
     var hits = const <SearchHit>[];
     await for (final progress in searchContainsStream(
       pattern,
       id: id,
       limit: limit,
+      within: within,
     )) {
       hits = progress.hits;
     }
@@ -293,6 +330,7 @@ final class SearchRepo implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchQuery? within,
   }) async* {
     // A scan of the notes themselves, in path order: the index keeps no
     // copy of their text to scan instead. The walk — the listing, the
@@ -310,7 +348,10 @@ final class SearchRepo implements SearchSource {
     var total = 0;
     try {
       final steps = scanNotes<String?>(
-        IndexNoteSource(_db),
+        // Every note, or those the filters name.
+        within == null || !within.hasRestrictions
+            ? IndexNoteSource(_db)
+            : QueryNoteSource(_db, await compileFor(_db, within.withoutWords)),
         // Every note only up to its first match, on an isolate.
         read: (rows) => _containsExcerpts([
           for (final row in rows) p.join(root, row.path),

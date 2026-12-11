@@ -1075,14 +1075,65 @@ final class DutchStrings extends Strings {
   String get searchModeContains => 'Bevat';
   @override
   String get searchEmptyHint =>
-      'Typ om in de bibliotheek te zoeken, of sleutel = waarde om te '
-      'filteren op frontmatter';
+      'Typ om de bibliotheek te doorzoeken. Voeg filters toe zoals #tag, '
+      'in:map of status:draft; de knop ? toont de syntaxis';
   @override
   String get searchTooShortHint => 'Typ minstens 2 tekens';
   @override
   String get searchNoMatches => 'Geen overeenkomsten';
   @override
   String get searchLoadMore => 'Meer tonen';
+  @override
+  String get searchFiltersTooltip => 'Filters';
+  @override
+  String get searchFilterTag => 'Tag';
+  @override
+  String get searchFilterFolder => 'Map';
+  @override
+  String get searchFilterModifiedSince => 'Gewijzigd sinds';
+  @override
+  String get searchFilterModifiedBefore => 'Gewijzigd vóór';
+  @override
+  String get searchFilterCreatedSince => 'Gemaakt sinds';
+  @override
+  String get searchFilterCreatedBefore => 'Gemaakt vóór';
+  @override
+  String get searchFilterHasLinks => 'Heeft links';
+  @override
+  String get searchFilterType => 'Soort notitie';
+  @override
+  String get searchFilterLinksTo => 'Linkt naar';
+  @override
+  String get searchHelpTitle => 'Zoeksyntaxis';
+  @override
+  String get searchHelpWords =>
+      'Beide woorden; het laatste ook als begin van een woord';
+  @override
+  String get searchHelpPhrase => 'De exacte zin';
+  @override
+  String get searchHelpNot => 'Zonder het woord';
+  @override
+  String get searchHelpOr => 'Het een of het ander (OR in hoofdletters)';
+  @override
+  String get searchHelpTag => 'Heeft de tag';
+  @override
+  String get searchHelpField => 'Frontmatter-veld (status = draft kan ook)';
+  @override
+  String get searchHelpFolder => 'In de map';
+  @override
+  String get searchHelpDates =>
+      'Gewijzigd of gemaakt: een jaar, maand of dag, met > < >= <=';
+  @override
+  String get searchHelpLinks => 'Heeft een link naar een andere notitie';
+  @override
+  String get searchHelpType => 'Notities van die soort';
+  @override
+  String get searchHelpLinksTo => 'Notities die naar de notitie linken';
+  @override
+  String get searchHelpNotes =>
+      'OR verbindt twee woorden of twee filters; tussen een woord en een '
+      'filter is het gewoon het woord OR. has:task is er nog niet: de index '
+      'kent geen taken.';
   @override
   String get searchStop => 'Stop';
   @override

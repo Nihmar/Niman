@@ -18,7 +18,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
-import 'package:niman/src/search/query.dart';
+import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/tag_repo.dart';
 import 'package:path/path.dart' as p;
@@ -101,7 +101,7 @@ void main() {
       'first', () async {
     final id = search.begin();
     final clock = Stopwatch()..start();
-    final hits = await search.search(buildFtsQuery('unique'), id: id, limit: 5);
+    final hits = await search.search(parseQuery('unique'), id: id, limit: 5);
     final elapsed = clock.elapsedMilliseconds;
     print('word search on the fixture: $elapsed ms (held to ${_bar(2000)} ms)');
     expect(elapsed, lessThan(_bar(2000)), reason: 'search took $elapsed ms');

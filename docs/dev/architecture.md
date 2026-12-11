@@ -148,9 +148,13 @@ lines or when responsibilities mix.
   flight, and warns when one outlives 10 s. A job that hangs otherwise
   logs nothing at all — an exported log then shows a gap and no reason,
   which is what made #103 unreadable until the gauge went in.
-- **Search:** `search/query.dart` builds a safe FTS5 MATCH (tokens quoted,
-  prefix `*` on last token only); `key = value` and `#tag` take the field
-  and tag paths instead. The FTS table is contentless (`content=''`): it
+- **Search:** one grammar (#1502, [design](../design/search/README.md)):
+  `search/query/query_parser.dart` reads the box into words, phrases,
+  exclusions and filters (never throwing; what it does not know is text) and
+  `query_compiler.dart` builds one SQL statement from them — the FTS5 MATCH
+  from the words, each quoted, the last one with a prefix `*`, and `EXISTS`
+  and ranges on the index's own tables for the filters. `search/query.dart`
+  keeps the plain quoted MATCH the wikilink suggester asks for. The FTS table is contentless (`content=''`): it
   holds the word index and no copy of the text, which made the index file
   as large as the notes. A word result's excerpt and the contains scan read
   the note on disk, on an isolate and only up to the first match

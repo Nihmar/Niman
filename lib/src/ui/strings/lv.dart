@@ -1063,14 +1063,63 @@ final class LatvianStrings extends Strings {
   String get searchModeContains => 'Satur';
   @override
   String get searchEmptyHint =>
-      'Rakstiet, lai meklētu bibliotēkā, vai atslēga = vērtība, lai '
-      'filtrētu pēc frontmattera';
+      'Raksti, lai meklētu bibliotēkā. Pievieno filtrus, piemēram, #cilpa, '
+      'in:mape vai status:draft; poga ? parāda sintaksi';
   @override
   String get searchTooShortHint => 'Rakstiet vismaz 2 rakstzīmes';
   @override
   String get searchNoMatches => 'Nav rezultātu';
   @override
   String get searchLoadMore => 'Rādīt vairāk';
+  @override
+  String get searchFiltersTooltip => 'Filtri';
+  @override
+  String get searchFilterTag => 'Cilpa';
+  @override
+  String get searchFilterFolder => 'Mape';
+  @override
+  String get searchFilterModifiedSince => 'Mainīts kopš';
+  @override
+  String get searchFilterModifiedBefore => 'Mainīts pirms';
+  @override
+  String get searchFilterCreatedSince => 'Izveidots kopš';
+  @override
+  String get searchFilterCreatedBefore => 'Izveidots pirms';
+  @override
+  String get searchFilterHasLinks => 'Ir saites';
+  @override
+  String get searchFilterType => 'Piezīmes veids';
+  @override
+  String get searchFilterLinksTo => 'Saistās ar';
+  @override
+  String get searchHelpTitle => 'Meklēšanas sintakse';
+  @override
+  String get searchHelpWords => 'Abi vārdi; pēdējais arī kā vārda sākums';
+  @override
+  String get searchHelpPhrase => 'Precīza frāze';
+  @override
+  String get searchHelpNot => 'Bez vārda';
+  @override
+  String get searchHelpOr => 'Viens vai otrs (OR ar lielajiem burtiem)';
+  @override
+  String get searchHelpTag => 'Ir cilpa';
+  @override
+  String get searchHelpField => 'Frontmatter lauks (der arī status = draft)';
+  @override
+  String get searchHelpFolder => 'Mapes iekšienē';
+  @override
+  String get searchHelpDates =>
+      'Mainīts vai izveidots: gads, mēnesis vai diena, ar > < >= <=';
+  @override
+  String get searchHelpLinks => 'Ir saite uz citu piezīmi';
+  @override
+  String get searchHelpType => 'Šāda veida piezīmes';
+  @override
+  String get searchHelpLinksTo => 'Piezīmes, kas saistās ar piezīmi';
+  @override
+  String get searchHelpNotes =>
+      'OR savieno divus vārdus vai divus filtrus; starp vārdu un filtru tas ir '
+      'tikai vārds OR. has:task vēl nav pieejams: indekss nepazīst uzdevumus.';
   @override
   String get searchStop => 'Apturēt';
   @override

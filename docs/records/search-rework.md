@@ -1,0 +1,194 @@
+# Search rework (#1511, phase 1: #1502)
+
+What the search could not do, what was decided, and what was measured for
+its first phase — one query language with filters that combine. The design
+is [docs/design/search](../design/search/README.md); this is the record
+behind it, written 2026-12-11 with the first phase's code.
+
+## The limits that started it
+
+A review of `lib/src/search` and the index found these, in the order the
+owner's report ranked them:
+
+- four modes that exclude each other: words, Contains, a lone `#tag`, a lone
+  `key = value` — `#work meeting` was a word search for *work* and *meeting*;
+- no phrases, no NOT, no OR: every token was quoted on purpose
+  (`buildFtsQuery`), so FTS5's own operators were out of reach;
+- a syntax nobody discovers: the tag and field searches were two lines in the
+  documentation;
+- Contains reads the disk; no typo tolerance; no word stems; CJK words not
+  found inside sentences; ranking on title and body only; the first match as
+  the excerpt; books and PDFs not searchable from the library.
+
+Phase 1 is the first three (#1502) and the three after it that need no new
+index (#1503–#1506). The rest are phases 2 and 3 of the plan.
+
+## Decisions
+
+The owner's, taken before the design (2026-12-11):
+
+| Question | Decided |
+|---|---|
+| `status:draft` beside `status = draft`? | both, the same filter; chips show `status:draft` |
+| `in:` or `path:`? | `in:`, with `path:` a silent synonym |
+| `OR` only, or `|` too? | uppercase `OR` only; `|` stays text |
+| Contains: a switch, or automatic? | the abc switch stays; Contains applies to the word part of the query. A word search with no result retrying inside words is a later change |
+| #1462 (folder scope, sort, saved searches) | rebuilt on this grammar, later on the same branch: `in:` and *Search in this folder* are one thing, a saved search is the query text |
+| Semantic search | out |
+
+Taken while building it:
+
+- **`OR` is looser than the space** (as FTS5's own), not tighter (as a web
+  search's): `sea hotel OR mountain hut` is two alternatives of two words each.
+  No parentheses: they are text, and a grammar one could not nest is a grammar
+  that cannot be misread.
+- **Filters and exclusions are global.** They apply to the whole query, not
+  to the alternative they sit beside. Filters joined by `OR` are
+  alternatives of each other; an `OR` between a word and a filter means
+  nothing.
+- **A tag is exact**, as the tag search of the Tags screen has always been
+  (`notesWithTag`): `#work` is not `#work/plans`.
+- **`has:task` is deferred.** Nothing in the index says that a note has an
+  open task: the checkboxes are lines of text and the word index drops the
+  punctuation they are written with. A scan of the notes to answer it is what
+  this rework removes, not adds. It is literal text, like any `has:` of an
+  unknown value — the user documentation and the `?` help say it is not
+  available yet — and the only filter of the owner's table that is not here.
+  The owner deferred it to #1529: a task table in the index, which lands with
+  the phase-2 schema bump (an index change, so not a phase-1 one).
+- **`has:link` is a resolved link.** `note_links` has an edge for a link or an
+  embed to a note the library has; an external address and a link to a note
+  that is not there have none. The filter says what the index knows.
+- **`type:` is the `type` frontmatter field.** Every note kind
+  (`lib/src/ui/kinds/`: kanban, flashcard, slides, audio, list,
+  shopping-list) is the `type:` line of the note's frontmatter, which
+  `frontmatter_fields` indexes; `type:` is the one `name:` that is a filter
+  whatever keys the library has.
+- **`name:value` is a field filter only for a key the library has** (review,
+  2026-12-11). Taking every unknown `word:value` for a field turned
+  `error:404`, `re:budget`, `ratio:3`, `TODO:fix` and `c:\temp` into
+  conditions that found nothing. The keys are a skip scan of
+  `fields_key_value` — the next key past the last, one entry per key: 2 ms at
+  a million notes, where `SELECT DISTINCT key` reads every field — read when
+  the search opens and again after the index changes, at most every two
+  seconds. `key = value` stays the explicit form for any key.
+- **An `OR` between a word and a filter is the word `OR`.** A union of the
+  `MATCH` and the filter's rowids is one statement and uses indexes, but the
+  notes that only the filter names have no bm25 to be ranked by, and the
+  ranked query's cap and the paging of a list would each need a second form.
+  It is kept as text, and the `?` says so.
+- **`in:` finds the folder in any case, accents too.** The folder rows
+  (`is_dir = 1`, through `notes_dir_path`: a few thousand at a million notes)
+  are read and compared with the typed folder as the word index folds words
+  (`foldForIndex`), and the range is taken on the real path. `COLLATE NOCASE`
+  was the first form and folds ASCII only: `in:été` did not find `Été`.
+  Case and accents in the middle of a path are told apart as little as at its
+  start.
+- **A word left out is asked of the word index once per statement.** The
+  first form was `NOT EXISTS (… notes_fts MATCH ? AND notes_fts.rowid =
+  notes.id)`, note by note, so that a page reads as far as it fills (the index
+  honours the rowid: `INDEX 0:=M2`); the one before it read the whole list
+  into memory for a Contains scan or a replace. Measured, one page of 500 at a
+  million notes, on the synthetic index:
+
+  | the left-out word is in | note by note | `NOT IN` (a set) |
+  |---|---|---|
+  | a thousandth of the notes (`-word7`) | 16 ms | 2 ms |
+  | 60 % of them (`-context`) | 32 ms | 75 ms |
+  | all of them (`-alpha`) | 30 891 ms | 307 ms |
+
+  Note by note a word in every note reads every note to say that none passes,
+  one lookup each, and holds the index connection — every search and every
+  index write waits — for 31 s. As a set the index gives the word's notes in
+  one pass and each note is a probe of about a microsecond; the cost is
+  the word's notes, once per page, never more than 0.3 s here. A choice per
+  query from the word's note count (`fts5vocab`, a `term = ?` lookup) was
+  built and measured to pick between them; the set is as good within a
+  factor of two where it loses and 100 times better where the other fails, so
+  the choice, and its failure modes, went. The count uses the set as well.
+- **The count is in the line of searches** (`_turn`): a count that a newer
+  query superseded is never run, which at a million notes is up to 665 ms of
+  the one connection.
+- **Dates are the local calendar's.** `created` is the file system's, which on
+  Linux and macOS is the modification time, as the tree's own *date created*
+  order has it (#726).
+- **One index added: `notes_created (is_dir, created)`.** `created` had none.
+  It is made where `notes_recent` is — `CREATE INDEX IF NOT EXISTS` with the
+  schema's other ones, and `ensureCreatedIndex` from `ensureDerived` for a
+  file from before it — so the schema version stays 13 and no library is
+  rescanned.
+- **A phrase and an exclusion go to the index, never to Dart.** The full-text
+  expression is built from the parsed words only, each quoted; the query
+  text itself never reaches the index.
+- **A query of filters is paged by path**, 500 at a time from a cursor, with
+  the count read after the first page is shown — the pager of the `key =
+  value` filter (#1037), made general; before, the count was awaited before the
+  list showed.
+- **The Home's saved search tile** reads the same grammar.
+- **The replace's scope is the query**, not a list of paths: `ReplaceSource`
+  gets the parsed query and asks the index itself, so a library-wide replace
+  of a million-note tag is never a list the screen holds.
+
+## What was measured
+
+`test/perf/search_query_perf_test.dart` builds an index in SQL (the way
+`index_scale_test.dart` does): notes in folders of a thousand, six or seven
+years of dates, a tag on half of them, one on 5 %, one on 0.1 %, a field on
+most, links on a fifth, a prefix that half of the notes start a word with.
+Plans and timings are printed on every run; the plans are asserted on every
+run (no `SCAN notes` without an index; the index each filter should go
+through is named in the plan), and the timings are held to the design's
+ceilings on a run with `NIMAN_PERF=1` and to a backstop three times as wide
+otherwise.
+
+Every statement of every combination went through an index:
+
+| Filter | Index the plan names |
+|---|---|
+| tag | `note_tags` primary key `(tag, note_id)` |
+| field, `type:` | `fields_key_value (key, value, note_id)` |
+| folder | `notes_dir_path (is_dir, path)`, a range |
+| modified | `notes_recent (is_dir, modified)` |
+| created | `notes_created (is_dir, created)` |
+| `has:link` | `note_links` primary key `(from_note, …)` |
+| `linksto:` | `note_stems` primary key, then `links_to (to_note, …)` |
+| words | `notes_fts`, the notes row by its primary key |
+
+Timings of the first page, best of two runs, on the Windows machine of the
+review, the index in memory (`NIMAN_PERF=1`, so the ceilings held):
+
+| | 200 000 notes | 1 000 000 notes |
+|---|---|---|
+| short prefix + a filter (`#rare co`, `status:draft co`, …) | 29–125 ms | 68–459 ms |
+| words + a tag / a folder / a field (`#big context`, …) | 23–86 ms | 115–455 ms |
+| exclusion with words (`-#big context`, `-zebra co`) | 17–91 ms | 47–695 ms |
+| exclusion alone, a page (`-word7`, `-context`, `-alpha`) | 1–20 ms | 0–351 ms |
+| first page of a list of filters | 0–57 ms | 0–80 ms |
+| count of a list of filters | 6–112 ms | 1–927 ms |
+
+The count runs after the first page is on screen. The widest query at a
+million notes, a short prefix with a rare tag, takes about half a second,
+and nothing grows faster than the library: the ceilings are 1.5 s for a
+ranked query and 1 s for a list.
+
+**What was rejected.** Driving a list from the filter's own rows (`notes.id
+IN (SELECT note_id FROM note_tags …)`) instead of walking `notes` in path
+order: SQLite takes it for the narrow filter and the broad one alike, and
+for a tag on half the library that is a sort of half a million ids for a
+page of 500. The path walk stops at the first full page, which a broad
+filter fills at once. What it costs is a rare filter — a tag of a hundred
+notes in a million — reading on until the end: about 60 ms for a thousand
+notes in a million, so linear in the library and bounded. A probe that
+counts the narrowest filter's rows up to a cap and drives from it when it is
+small is the step to take if that is ever measured too slow; it was left
+out because nothing measured needs it.
+
+## Open
+
+- #1462 on this grammar: the folder scope, the order of a list, recent and
+  saved searches.
+- The retry of an empty word search inside words (the owner's Contains
+  decision), "Did you mean…" (#1503), the passage and match count (#1505),
+  richer ranking (#1506): phase 1's other four, on a branch of their own.
+- Nothing has been tried on a device: the chips, the Filters menu and the
+  phone's field with its extra buttons are checked by widget tests only.

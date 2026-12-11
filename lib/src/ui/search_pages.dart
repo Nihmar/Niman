@@ -1,9 +1,9 @@
 import 'package:niman/src/search/search_repo.dart';
-import 'package:niman/src/ui/search_field_pager.dart';
+import 'package:niman/src/ui/search_query_pager.dart';
 
 /// The note hits the Search screen holds and how many of it lists: a
 /// page of [pageSize] at a time, Show more listing the next — and, for a
-/// `key = value` filter, reading the filter's next page once the hits
+/// query of filters, reading the filter's next page once the hits
 /// held run out (#1037).
 ///
 /// A plain holder: the screen changes it inside its own `setState`.
@@ -13,7 +13,7 @@ final class SearchPages {
 
   List<SearchHit> _hits = const [];
   int _shown = 0;
-  FieldPager? _pager;
+  QueryPager? _pager;
   bool _reading = false;
 
   /// The note hits held.
@@ -22,10 +22,10 @@ final class SearchPages {
   /// How many of [hits] are listed.
   int get shown => _shown;
 
-  /// The pages of the `key = value` filter [hits] came from (#1037), or
+  /// The pages of the query of filters [hits] came from (#1037), or
   /// null for a text search: the notes past the page read are in the index
   /// and not in [hits].
-  FieldPager? get pager => _pager;
+  QueryPager? get pager => _pager;
 
   /// Whether the list ends in its Show more row: notes held and not shown,
   /// or a filter with pages left to read.
@@ -37,11 +37,12 @@ final class SearchPages {
     _shown = 0;
   }
 
-  /// Holds [results], read through [pager] for a filter. A [fresh] result
-  /// set lists its first page; one that grows lists at least as much.
+  /// Holds [results], read through [pager] for a query of filters. A
+  /// [fresh] result set lists its first page; one that grows lists at least
+  /// as much.
   void land(
     List<SearchHit> results, {
-    required FieldPager? pager,
+    required QueryPager? pager,
     required bool fresh,
   }) {
     _pager = pager;
@@ -68,7 +69,7 @@ final class SearchPages {
   }
 
   /// Reads the filter's next page and lists it after the notes shown
-  /// (#1037); false when none was read, or when it lands for a filter
+  /// (#1037); false when none was read, or when it lands for a query of filters
   /// since replaced, which drops it.
   Future<bool> readMore() async {
     final pager = _pager;

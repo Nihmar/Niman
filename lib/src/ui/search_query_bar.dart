@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/library/session.dart';
+import 'package:niman/src/search/query/search_query.dart';
+import 'package:niman/src/ui/search_filter_chips.dart';
+import 'package:niman/src/ui/search_filters_button.dart';
+import 'package:niman/src/ui/search_help_dialog.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The top of the Search screen: the query box with its Clear and, where
 /// a pointer aims, its Words/Contains toggle (#712), the row under it
-/// with the segmented mode, Replace and Tags, and the replace panel when
+/// with the segmented mode, the Filters and the help (#1502), Replace and
+/// Tags, the chips of the filters in the box, and the replace panel when
 /// replace mode is on.
 final class SearchQueryBar extends StatelessWidget {
   /// Creates the bar over [query].
@@ -12,7 +18,10 @@ final class SearchQueryBar extends StatelessWidget {
     required this.focusNode,
     required this.dense,
     required this.contains,
-    required this.fieldMode,
+    required this.session,
+    required this.filters,
+    required this.onAddFilter,
+    required this.onRemoveFilter,
     required this.canReplace,
     required this.onSubmitted,
     required this.onClear,
@@ -36,8 +45,18 @@ final class SearchQueryBar extends StatelessWidget {
   /// Whether the search is a contains scan rather than whole words.
   final bool contains;
 
-  /// Whether the box holds a `key = value` filter.
-  final bool fieldMode;
+  /// The open library, for what the Filters menu picks from.
+  final LibrarySession session;
+
+  /// The filters in the box: chips under the row, and the field's icon
+  /// says the box is filtering.
+  final List<QueryFilter> filters;
+
+  /// Adds the text of a filter to the box.
+  final ValueChanged<String> onAddFilter;
+
+  /// Takes a filter out of the box.
+  final void Function(QueryFilter filter) onRemoveFilter;
 
   /// Whether the Replace button shows.
   final bool canReplace;
@@ -62,6 +81,12 @@ final class SearchQueryBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // The Filters menu and the help: in the row after Replace where a pointer
+    // aims, in the field itself on a phone, where the row has no room.
+    final tools = [
+      SearchFiltersButton(session: session, onAdd: onAddFilter),
+      const SearchHelpButton(),
+    ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
       child: Column(
@@ -79,9 +104,9 @@ final class SearchQueryBar extends StatelessWidget {
               // The icon says which of the two the box is doing, so a
               // filter that matched is visible before the results are.
               prefixIcon: Icon(
-                fieldMode ? Icons.filter_alt_outlined : Icons.search,
+                filters.isNotEmpty ? Icons.filter_alt_outlined : Icons.search,
               ),
-              suffixIcon: dense || query.text.isNotEmpty
+              suffixIcon: dense || query.text.isNotEmpty || tools.isNotEmpty
                   ? Row(
                       mainAxisSize: MainAxisSize.min,
                       // The row is anchored at the field's end and
@@ -99,6 +124,9 @@ final class SearchQueryBar extends StatelessWidget {
                             visualDensity: dense ? VisualDensity.compact : null,
                             onPressed: onClear,
                           ),
+                        // On a phone the Filters and the help sit in the field,
+                        // where the row under it has no room left (#1502).
+                        if (!dense) ...tools,
                         if (dense) _modeToggle(),
                       ],
                     )
@@ -147,6 +175,7 @@ final class SearchQueryBar extends StatelessWidget {
                   ),
                   onPressed: onReplace,
                 ),
+              if (dense) ...tools,
               if (onOpenTags != null)
                 IconButton(
                   key: const Key('open-tags'),
@@ -159,6 +188,7 @@ final class SearchQueryBar extends StatelessWidget {
                 ),
             ],
           ),
+          SearchFilterChips(filters: filters, onRemove: onRemoveFilter),
           ?panel,
         ],
       ),

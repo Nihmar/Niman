@@ -1067,14 +1067,65 @@ final class IcelandicStrings extends Strings {
   String get searchModeContains => 'Innifalið';
   @override
   String get searchEmptyHint =>
-      'Skrifa til að leita í bókasafninu, eða key = value til að '
-      'sila að frontmatter';
+      'Skrifaðu til að leita í safninu. Bættu við síum eins og #merki, '
+      'in:mappa eða status:draft; hnappurinn ? sýnir setningafræðina';
   @override
   String get searchTooShortHint => 'Skrifa að minnsta kosti 2 staf';
   @override
   String get searchNoMatches => 'Engar samanburðar';
   @override
   String get searchLoadMore => 'Sýna fleiri';
+  @override
+  String get searchFiltersTooltip => 'Síur';
+  @override
+  String get searchFilterTag => 'Merki';
+  @override
+  String get searchFilterFolder => 'Mappa';
+  @override
+  String get searchFilterModifiedSince => 'Breytt síðan';
+  @override
+  String get searchFilterModifiedBefore => 'Breytt fyrir';
+  @override
+  String get searchFilterCreatedSince => 'Búið til síðan';
+  @override
+  String get searchFilterCreatedBefore => 'Búið til fyrir';
+  @override
+  String get searchFilterHasLinks => 'Er með tengla';
+  @override
+  String get searchFilterType => 'Tegund minnisblaðs';
+  @override
+  String get searchFilterLinksTo => 'Tengir á';
+  @override
+  String get searchHelpTitle => 'Setningafræði leitar';
+  @override
+  String get searchHelpWords =>
+      'Bæði orðin; það síðasta einnig sem upphaf orðs';
+  @override
+  String get searchHelpPhrase => 'Nákvæma setningin';
+  @override
+  String get searchHelpNot => 'Án orðsins';
+  @override
+  String get searchHelpOr => 'Annað hvort (OR með hástöfum)';
+  @override
+  String get searchHelpTag => 'Er með merkið';
+  @override
+  String get searchHelpField =>
+      'Frontmatter-reitur (status = draft virkar líka)';
+  @override
+  String get searchHelpFolder => 'Inni í möppunni';
+  @override
+  String get searchHelpDates =>
+      'Breytt eða búið til: ár, mánuður eða dagur, með > < >= <=';
+  @override
+  String get searchHelpLinks => 'Er með tengil á annað minnisblað';
+  @override
+  String get searchHelpType => 'Minnisblöð af þeirri tegund';
+  @override
+  String get searchHelpLinksTo => 'Minnisblöð sem tengja á minnisblaðið';
+  @override
+  String get searchHelpNotes =>
+      'OR tengir tvö orð eða tvær síur; milli orðs og síu er það bara orðið '
+      'OR. has:task er ekki tiltækt enn: skráin þekkir ekki verkefni.';
   @override
   String get searchStop => 'Stöðva';
   @override

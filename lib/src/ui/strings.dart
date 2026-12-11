@@ -822,6 +822,29 @@ final class AppStrings {
   static String searchShowingFirst(int shown, int total) =>
       _s.searchShowingFirst(shown, total);
   static String get searchStop => _s.searchStop;
+  static String get searchFiltersTooltip => _s.searchFiltersTooltip;
+  static String get searchFilterTag => _s.searchFilterTag;
+  static String get searchFilterFolder => _s.searchFilterFolder;
+  static String get searchFilterModifiedSince => _s.searchFilterModifiedSince;
+  static String get searchFilterModifiedBefore => _s.searchFilterModifiedBefore;
+  static String get searchFilterCreatedSince => _s.searchFilterCreatedSince;
+  static String get searchFilterCreatedBefore => _s.searchFilterCreatedBefore;
+  static String get searchFilterHasLinks => _s.searchFilterHasLinks;
+  static String get searchFilterType => _s.searchFilterType;
+  static String get searchFilterLinksTo => _s.searchFilterLinksTo;
+  static String get searchHelpTitle => _s.searchHelpTitle;
+  static String get searchHelpWords => _s.searchHelpWords;
+  static String get searchHelpPhrase => _s.searchHelpPhrase;
+  static String get searchHelpNot => _s.searchHelpNot;
+  static String get searchHelpOr => _s.searchHelpOr;
+  static String get searchHelpTag => _s.searchHelpTag;
+  static String get searchHelpField => _s.searchHelpField;
+  static String get searchHelpFolder => _s.searchHelpFolder;
+  static String get searchHelpDates => _s.searchHelpDates;
+  static String get searchHelpLinks => _s.searchHelpLinks;
+  static String get searchHelpType => _s.searchHelpType;
+  static String get searchHelpLinksTo => _s.searchHelpLinksTo;
+  static String get searchHelpNotes => _s.searchHelpNotes;
   static String searchScanning(int scanned, int total) =>
       _s.searchScanning(scanned, total);
 

@@ -1,6 +1,6 @@
 # Search
 
-Full-text search across titles, body, and tags, powered by SQLite FTS5.
+Full-text search across titles and bodies, with filters on tags, fields, folders, dates and links that combine with the words, powered by SQLite FTS5.
 
 Search is one of the [Features](features.md). Switched off, there is no search screen or command; the index is still kept, so switching it on again is instant.
 
@@ -40,8 +40,12 @@ rewritten atomically and re-indexed at once, and the text it had is kept in
 its [history](organization.md#history), so a replace is undone note by note.
 *Replace in this note…*, from a result's menu, opens the same panel limited
 to that one note. The button is there once there are results, and not while
-the box holds a `key = value` filter. What the term means depends on the mode
-(the panel says which, under the preview):
+the box holds filters alone or alternatives (`sea OR mountain`): a replace
+needs one text to put its replacement in place of. **A replace goes through the
+notes the search found**: `#work budget` replaces *budget* in the notes tagged
+*work*, `in:Projects budget` in that folder's, and a note the box leaves out
+(`-draft`) is left alone. What the term means depends on the mode (the panel
+says which, under the preview):
 
 - **Words** replaces exact whole words — `art` is not touched inside `part` —
   in every note the search found.
@@ -88,14 +92,99 @@ notes behind it. While it does, the tree's footer counts the notes read
 note* say that what they list may be incomplete. The tree's titles and pins
 fill in as the notes are read.
 
-## Word search
+## The search box
 
-Type words; every token is matched literally (quotes, hyphens, FTS
-operators in your input are text, not syntax). Only the last token gets
-prefix matching, so search grows as you type. Accents do not matter:
-`perche` finds `perché`.
+One box takes words and filters together. Type words and they are looked for;
+add a filter and it narrows them; a filter alone lists the notes it names. The
+**Filters** button under the box (in the box, on a phone) adds a filter
+without the typing, and **?** shows this grammar. Every filter you type
+appears as a **chip** under the box, with a cross that takes it out of the
+text.
 
-A word search asks the index, so it stays fast up to ~1M notes.
+| Type | Finds |
+|---|---|
+| `meeting budget` | notes with both words |
+| `"agenda item"` | the exact phrase |
+| `-draft` or `-"old plan"` | notes without the word or phrase |
+| `sea OR mountain` | notes with either |
+| `#work` | notes with the tag |
+| `status:draft` or `status = draft` | notes whose frontmatter says it |
+| `in:Projects/2026` | notes in that folder or under it |
+| `modified:>2026-11-01`, `created:2026` | notes by date |
+| `has:link` | notes that link to another note |
+| `type:kanban` | notes of that kind |
+| `linksto:[[Note]]` | notes that link to *Note* |
+
+Words, filters, exclusions and phrases go together in any order:
+`#work in:Projects status:draft -old "agenda item" plan`.
+
+**Words.** Every word has to be there, in the title or the text. The last
+word you type also matches the words that start with it, so the search
+grows as you type: `budg` finds *budget*. A word with anything after it is
+complete, and is looked for whole. Accents and case do not matter: `perche`
+finds `Perché`. A phrase in quotes needs its words next to each other, in
+that order. `OR` has to be in capitals and joins the words around it, and
+it is looser than the space: `sea hotel OR mountain hut` finds the notes with
+*sea* and *hotel*, or *mountain* and *hut*. There are no parentheses, and `|`
+is not an operator.
+
+**Tags.** `#work` finds the notes with the tag `work`, in the frontmatter or
+in the text. The tag is exact: `#work` does not find `#work/plans`. A hash
+followed by no letter (`#1502`) is text.
+
+**Fields.** `status:draft` and `status = draft` are the same filter, for any
+key of the frontmatter, the ones you invented as much as the known ones:
+case is ignored, and a value with spaces is quoted (`author:"Ada Lovelace"`
+or `author = "Ada Lovelace"`). `status =` finds every note that has the key,
+with any value. A key is lowercased, and a nested one is dotted
+(`author.name:Ada`). The short form `key:value` is a filter only for a key
+that some note of the library has: `error:404`, `re:budget` or `c:\temp` are
+text, and so is a web address or a time (`12:30`). `key = value` works for
+any key, so a field nobody has used yet is `key = value`. `type:` is the kind of a note — the `type:` line of its frontmatter — and is a
+filter in any library: `type:kanban`, `type:flashcard`.
+
+**Folders.** `in:Projects/2026` finds the notes in that folder and in the
+folders below it; a name with spaces is quoted, `in:"My Notes"`. `path:` is
+the same filter. Capitals and accents do not matter: `in:projects` is `Projects`, `in:ete` is
+`Été`.
+
+**Dates.** `modified:` is when the note last changed, `created:` when it
+was made. A day (`2026-11-03`), a month (`2026-11`) or a year (`2026`) names
+that whole span: `modified:2026-11` is November. In front of it, `>` is
+after the span, `>=` from its start, `<` before its start and `<=` up to its
+end: `modified:>2026-11-01` is from 2 November on, `created:<2025` before
+2025. Two dates make a range: `modified:>=2026-01 modified:<2026-07`.
+`created` is the file's creation time where the system keeps one; on Linux
+and macOS it is the last change.
+
+**Links.** `has:link` finds the notes with a link (or an embed) to another
+note of the library: a link to a web address, or to a note that is not there,
+does not count. `linksto:[[Note]]` finds the notes that link to *Note* — by its name,
+or by its path when it is in a folder (`linksto:[[Projects/Plan]]`) — and
+sees an alias as the note's name.
+
+**Leaving out.** A minus in front of a word, a phrase or a filter leaves its
+notes out: `budget -draft`, `-#archive`, `-in:Archive`, `-has:link`,
+`-status:done`. A search of nothing but exclusions lists the notes that do
+not have them. A left-out word is asked of the index once, so a
+word that nearly every note has costs no more than a rare one, a fraction of
+a second in a million notes.
+
+**Alternatives of filters.** `#work OR #home` finds the notes with either
+tag; `OR` between filters is read like `OR` between words. Between a word and
+a filter it is only the word *or*: `meeting OR #work` finds the notes tagged
+*work* that say *meeting* and *or*.
+
+**What is text.** Anything the box does not recognise is searched as text,
+and a query never gives an error: a date that is not one
+(`modified:2026-13`), `has:` of something else (`has:task` is not available
+yet — it comes with #1529, once the index knows about tasks), a quote that is not closed, `*`, `^`, `NEAR(` and
+`title:` as a column. A word between quotes is always text: `"re:meeting"`
+is not a filter.
+
+A search asks the index, so it stays fast up to ~1M notes. A search of
+filters alone lists 500 notes in path order, says how many there are in all,
+and *Show more* reads the next 500.
 
 ## Tasks and events
 
@@ -121,7 +210,7 @@ type the token and follows the files as they change.
 
 The notes are still searched below — `+thesis` finds the notes that say
 *thesis*, in a **Notes** group of its own. Mixed input (`+thesis extra`),
-a `#tag` and Contains all stay a note search.
+a filter and Contains all stay a note search.
 
 ## Contains
 
@@ -139,31 +228,23 @@ word search, and slower the larger the library. While it runs, a bar shows
 how many notes it has read, hits appear as they are found, and **Stop** ends
 it with what it has. Typing again stops the search in progress too.
 
-## Tag search
-
-A lone `#tag` token searches that tag (`#work`). Mixed input
-(`#work extra`) stays a word search.
-
-## Field search
-
-`key = value` finds notes whose frontmatter declares it:
-
-- `status = draft`, `status=draft`
-- `status =` — every note declaring the key
-- `author = "Ada Lovelace"` — quote values with spaces
-
-Matching is case-insensitive on key and value. Anything that is not
-`key = value` (e.g. `x = y + 1`, a second `=`) is a plain text search.
-The filter applies in **Words** mode only: in **Contains** mode `x = y` is
-the text to find, as typed.
+Contains applies to the words of the box. The filters and exclusions are
+still filters: `#work ell` reads only the notes tagged *work* for `ell`, and
+`in:Projects ell` those of a folder, which makes it faster, since the
+other notes are not read. A phrase in quotes is looked for without its
+quotes, and a text that is not a word or a filter is looked for as typed:
+`"x = y"` finds that text. With no words in the box, Contains lists the
+notes of the filters.
 
 ## Short queries
 
 A query of fewer than 2 characters does not run: the list says *Type at
-least 2 characters*. In **Words** mode the last token — the one still
+least 2 characters*. In **Words** mode the last word — the one still
 growing — has to be 2 characters too, whatever came before it, so a word
-followed by a lone letter waits for the second one. A `key = value` filter
-is exempt: `x = 1` runs.
+followed by a lone letter waits for the second one. A filter alone is
+exempt: `#a` and `x:1` run.
 
-A filter that matches many notes lists 500 of them, in path order, and says
-how many there are in all; *Show more* reads the next 500.
+A word of one to four letters matches a very large part of a big library, so
+the best of its matches are found among the first 20,000 the index gives. A
+longer word, or a word with a filter that narrows it, is ranked over every
+match.

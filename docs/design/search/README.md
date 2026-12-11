@@ -51,7 +51,7 @@ grammar, and one SQL statement per query.
 | `#work` | has the tag (exact: `#work/plans` is another tag) | `note_tags` primary key |
 | `status:draft`, `status = draft` | frontmatter field holds the value, any case; `status:` only where `status` is a key the library has | `fields_key_value` |
 | `status =` | the field is there, with any value | `fields_key_value` |
-| `in:Projects/2026`, `path:…` | under that folder, subfolders too, in any case | `notes_dir_path` to find the folder, then `notes.path` unique index |
+| `in:Projects/2026`, `path:…` | under that folder, subfolders too, in any case, accents too | `notes_dir_path` to find the folder, then `notes.path` unique index |
 | `modified:>2026-11-01`, `created:2026` | dates | `notes_recent`, `notes_created` |
 | `has:link` | holds a link to another note | `note_links` primary key |
 | `type:kanban` | the note kind: its frontmatter `type:`, where every kind is stored | `fields_key_value` |
@@ -120,8 +120,10 @@ literally.
   for nothing else.
 - Case: tags, keys, field values and folder names do not tell it. A folder
   typed in any case is looked up among the folder rows (`is_dir = 1`, a few
-  thousand at a million notes, by `notes_dir_path`, `COLLATE NOCASE`) and
-  the range is taken on the paths found, so `in:projects` is `Projects`; two
+  thousand at a million notes, by `notes_dir_path`), compared as the word
+  index folds words (`foldForIndex`: case and accents, past ASCII too), and
+  the range is taken on the paths found, so `in:projects` is `Projects` and
+  `in:ete` is `Été`; two
   folders that differ only by case are both searched, and one the library
   does not have finds nothing.
 
@@ -175,12 +177,15 @@ ORDER BY bm25(notes_fts, 10.0, 1.0) LIMIT ?6
   after the first page is on screen (#1037). The count waits in the same line
   as the searches (`_turn`), so one a newer query superseded is never run and
   one that is superseded while it runs is dropped. A word left out is asked
-  of the word index for each note a page reads, `NOT EXISTS (SELECT 1 FROM
-  notes_fts WHERE notes_fts MATCH ? AND notes_fts.rowid = notes.id)` — the
-  index honours the rowid, `SCAN notes_fts … INDEX 0:=M2` — so a page reads
-  as far as it fills and no further; the count, which reads every note, asks
-  the word index once instead, `notes.id NOT IN (SELECT rowid FROM notes_fts
-  WHERE notes_fts MATCH ?)`.
+  of the word index once per statement, `notes.id NOT IN (SELECT rowid FROM
+  notes_fts WHERE notes_fts MATCH ?)`, for the page and the count alike. Asked
+  note by note instead (`NOT EXISTS … notes_fts.rowid = notes.id`, which the
+  index honours: `INDEX 0:=M2`) a page costs 16 ms for a rare word and 32 ms
+  for one in 60 % of the notes, but 31 s for one in every note, which holds
+  the index connection — every search and every index write behind it — for
+  as long. As a set a page costs 2, 75 and 307 ms at a million notes, the
+  word being in a thousandth, 60 % and all of them, so there is one form and
+  no choice to make.
 - **A filter** is `EXISTS` on the row of a table whose key leads with the
   note: `note_tags (tag, note_id)`, `frontmatter_fields (key, value,
   note_id)`, `note_links (from_note)`; `linksto:` is an `IN` over the
@@ -208,10 +213,7 @@ until it has found the page or the end. It is an index walk with an index
 lookup per note, measured at 60 ms for the first page of such a tag at a
 million notes, and it grows with the library, not with the matches. A
 probe that picks the narrowest filter and drives from it is the next step
-if that is ever too slow. The same holds for a word left out that nearly every
-note has (`-the`): few notes pass, so the walk reads on to the end of the
-library, one lookup of the word index per note — fast when the notes without
-the word are dense, linear in the library when they are not.
+if that is ever too slow.
 
 ### Contains, with filters
 

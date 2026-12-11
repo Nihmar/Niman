@@ -1054,14 +1054,65 @@ final class HindiStrings extends Strings {
   String get searchModeContains => 'सामिल है';
   @override
   String get searchEmptyHint =>
-      'लाइब्रेरी में खोजने के लिए टाइप करें, या फ़्रंटमैटर से छानने के '
-      'लिए key = value';
+      'लाइब्रेरी में खोजने के लिए लिखें। #टैग, in:फ़ोल्डर या status:draft जैसे '
+      'फ़िल्टर जोड़ें; ? बटन सिंटैक्स दिखाता है';
   @override
   String get searchTooShortHint => 'कम से कम 2 अक्षर टाइप करें';
   @override
   String get searchNoMatches => 'कोई मेल नहीं';
   @override
   String get searchLoadMore => 'और दिखाएँ';
+  @override
+  String get searchFiltersTooltip => 'फ़िल्टर';
+  @override
+  String get searchFilterTag => 'टैग';
+  @override
+  String get searchFilterFolder => 'फ़ोल्डर';
+  @override
+  String get searchFilterModifiedSince => 'इसके बाद बदला गया';
+  @override
+  String get searchFilterModifiedBefore => 'इससे पहले बदला गया';
+  @override
+  String get searchFilterCreatedSince => 'इसके बाद बनाया गया';
+  @override
+  String get searchFilterCreatedBefore => 'इससे पहले बनाया गया';
+  @override
+  String get searchFilterHasLinks => 'लिंक हैं';
+  @override
+  String get searchFilterType => 'नोट का प्रकार';
+  @override
+  String get searchFilterLinksTo => 'इससे लिंक करता है';
+  @override
+  String get searchHelpTitle => 'खोज का सिंटैक्स';
+  @override
+  String get searchHelpWords =>
+      'दोनों शब्द; आख़िरी शब्द की शुरुआत के रूप में भी';
+  @override
+  String get searchHelpPhrase => 'ठीक वही वाक्यांश';
+  @override
+  String get searchHelpNot => 'इस शब्द के बिना';
+  @override
+  String get searchHelpOr => 'इनमें से कोई एक (OR बड़े अक्षरों में)';
+  @override
+  String get searchHelpTag => 'यह टैग है';
+  @override
+  String get searchHelpField => 'फ्रंटमैटर फ़ील्ड (status = draft भी चलता है)';
+  @override
+  String get searchHelpFolder => 'फ़ोल्डर के अंदर';
+  @override
+  String get searchHelpDates =>
+      'बदला या बनाया गया: वर्ष, महीना या दिन, > < >= <= के साथ';
+  @override
+  String get searchHelpLinks => 'दूसरे नोट का लिंक है';
+  @override
+  String get searchHelpType => 'उस प्रकार के नोट';
+  @override
+  String get searchHelpLinksTo => 'इस नोट से लिंक करने वाले नोट';
+  @override
+  String get searchHelpNotes =>
+      'OR दो शब्दों या दो फ़िल्टरों को जोड़ता है; शब्द और फ़िल्टर के बीच यह '
+      'केवल शब्द OR है। has:task अभी उपलब्ध नहीं है: इंडेक्स कार्यों को नहीं '
+      'जानता।';
   @override
   String get searchStop => 'रोकें';
   @override

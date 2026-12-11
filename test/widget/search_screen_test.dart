@@ -7,6 +7,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/search/query/query_parser.dart';
+import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/ui/search_request.dart';
@@ -1180,12 +1182,13 @@ final class _SlowSource implements SearchSource {
 
   @override
   Future<List<SearchHit>> search(
-    String? query, {
+    SearchQuery query, {
     required int? id,
     int limit = 200,
+    String? after,
   }) {
     started++;
-    final queryAtStart = query;
+    final queryAtStart = query.text.trim();
     return Future<List<SearchHit>>.delayed(
       Duration.zero,
       () => id == null || isCurrent(id)
@@ -1200,12 +1203,19 @@ final class _SlowSource implements SearchSource {
   }
 
   @override
+  Future<int?> count(SearchQuery query, {required int? id}) async => 0;
+
+  @override
+  Future<Set<String>> fieldKeys() async => const {};
+
+  @override
   Future<List<SearchHit>> searchContains(
     String pattern, {
     required int id,
     int limit = 200,
+    SearchQuery? within,
   }) {
-    return search(pattern, id: id, limit: limit);
+    return search(parseQuery(pattern), id: id, limit: limit);
   }
 
   @override
@@ -1213,6 +1223,7 @@ final class _SlowSource implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchQuery? within,
   }) async* {
     final hits = await searchContains(pattern, id: id, limit: limit);
     yield ContainsProgress(
@@ -1247,9 +1258,10 @@ final class _HangingSource implements SearchSource {
 
   @override
   Future<List<SearchHit>> search(
-    String? query, {
+    SearchQuery query, {
     required int? id,
     int limit = 200,
+    String? after,
   }) async {
     started++;
     await _gate.future;
@@ -1258,12 +1270,19 @@ final class _HangingSource implements SearchSource {
   }
 
   @override
+  Future<int?> count(SearchQuery query, {required int? id}) async => 0;
+
+  @override
+  Future<Set<String>> fieldKeys() async => const {};
+
+  @override
   Future<List<SearchHit>> searchContains(
     String pattern, {
     required int id,
     int limit = 200,
+    SearchQuery? within,
   }) {
-    return search(pattern, id: id, limit: limit);
+    return search(parseQuery(pattern), id: id, limit: limit);
   }
 
   @override
@@ -1271,6 +1290,7 @@ final class _HangingSource implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchQuery? within,
   }) async* {
     final hits = await searchContains(pattern, id: id, limit: limit);
     yield ContainsProgress(

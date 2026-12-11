@@ -1061,14 +1061,65 @@ final class DanishStrings extends Strings {
   String get searchModeContains => 'Indeholder';
   @override
   String get searchEmptyHint =>
-      'Skriv for at søge i biblioteket, eller nøgle = værdi for at filtrere '
-      'på frontmatter';
+      'Skriv for at søge i biblioteket. Tilføj filtre som #tag, in:mappe eller '
+      'status:draft; knappen ? viser syntaksen';
   @override
   String get searchTooShortHint => 'Skriv mindst 2 tegn';
   @override
   String get searchNoMatches => 'Ingen resultater';
   @override
   String get searchLoadMore => 'Vis mere';
+  @override
+  String get searchFiltersTooltip => 'Filtre';
+  @override
+  String get searchFilterTag => 'Tag';
+  @override
+  String get searchFilterFolder => 'Mappe';
+  @override
+  String get searchFilterModifiedSince => 'Ændret siden';
+  @override
+  String get searchFilterModifiedBefore => 'Ændret før';
+  @override
+  String get searchFilterCreatedSince => 'Oprettet siden';
+  @override
+  String get searchFilterCreatedBefore => 'Oprettet før';
+  @override
+  String get searchFilterHasLinks => 'Har links';
+  @override
+  String get searchFilterType => 'Notetype';
+  @override
+  String get searchFilterLinksTo => 'Linker til';
+  @override
+  String get searchHelpTitle => 'Søgesyntaks';
+  @override
+  String get searchHelpWords =>
+      'Begge ord; det sidste også som begyndelsen på et ord';
+  @override
+  String get searchHelpPhrase => 'Den præcise frase';
+  @override
+  String get searchHelpNot => 'Uden ordet';
+  @override
+  String get searchHelpOr => 'Det ene eller det andet (OR med stort)';
+  @override
+  String get searchHelpTag => 'Har tagget';
+  @override
+  String get searchHelpField => 'Frontmatter-felt (status = draft virker også)';
+  @override
+  String get searchHelpFolder => 'I mappen';
+  @override
+  String get searchHelpDates =>
+      'Ændret eller oprettet: et år, en måned eller en dag, med > < >= <=';
+  @override
+  String get searchHelpLinks => 'Har et link til en anden note';
+  @override
+  String get searchHelpType => 'Noter af den type';
+  @override
+  String get searchHelpLinksTo => 'Noter der linker til noten';
+  @override
+  String get searchHelpNotes =>
+      'OR forbinder to ord eller to filtre; mellem et ord og et filter er det '
+      'bare ordet OR. has:task findes endnu ikke: indekset kender ikke '
+      'opgaver.';
   @override
   String get searchStop => 'Stop';
   @override

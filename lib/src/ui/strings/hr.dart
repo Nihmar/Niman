@@ -1066,14 +1066,63 @@ final class CroatianStrings extends Strings {
   String get searchModeContains => 'Sadrži';
   @override
   String get searchEmptyHint =>
-      'Upiši za pretragu biblioteke, ili ključ = vrijednost za filtriranje '
-      'po frontmatteru';
+      'Upišite za pretraživanje knjižnice. Dodajte filtre, npr. #oznaka, '
+      'in:mapa ili status:draft; gumb ? prikazuje sintaksu';
   @override
   String get searchTooShortHint => 'Upiši najmanje 2 znaka';
   @override
   String get searchNoMatches => 'Nema rezultata';
   @override
   String get searchLoadMore => 'Prikaži više';
+  @override
+  String get searchFiltersTooltip => 'Filtri';
+  @override
+  String get searchFilterTag => 'Oznaka';
+  @override
+  String get searchFilterFolder => 'Mapa';
+  @override
+  String get searchFilterModifiedSince => 'Promijenjeno od';
+  @override
+  String get searchFilterModifiedBefore => 'Promijenjeno prije';
+  @override
+  String get searchFilterCreatedSince => 'Stvoreno od';
+  @override
+  String get searchFilterCreatedBefore => 'Stvoreno prije';
+  @override
+  String get searchFilterHasLinks => 'Ima poveznice';
+  @override
+  String get searchFilterType => 'Vrsta bilješke';
+  @override
+  String get searchFilterLinksTo => 'Povezuje na';
+  @override
+  String get searchHelpTitle => 'Sintaksa pretraživanja';
+  @override
+  String get searchHelpWords => 'Obje riječi; zadnja i kao početak riječi';
+  @override
+  String get searchHelpPhrase => 'Točna fraza';
+  @override
+  String get searchHelpNot => 'Bez riječi';
+  @override
+  String get searchHelpOr => 'Jedno ili drugo (OR velikim slovima)';
+  @override
+  String get searchHelpTag => 'Ima oznaku';
+  @override
+  String get searchHelpField => 'Polje frontmatter (vrijedi i status = draft)';
+  @override
+  String get searchHelpFolder => 'Unutar mape';
+  @override
+  String get searchHelpDates =>
+      'Promijenjeno ili stvoreno: godina, mjesec ili dan, uz > < >= <=';
+  @override
+  String get searchHelpLinks => 'Ima poveznicu na drugu bilješku';
+  @override
+  String get searchHelpType => 'Bilješke te vrste';
+  @override
+  String get searchHelpLinksTo => 'Bilješke koje povezuju na bilješku';
+  @override
+  String get searchHelpNotes =>
+      'OR spaja dvije riječi ili dva filtra; između riječi i filtra to je samo '
+      'riječ OR. has:task još nije dostupan: indeks ne poznaje zadatke.';
   @override
   String get searchStop => 'Zaustavi';
   @override
