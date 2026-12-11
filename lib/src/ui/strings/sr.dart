@@ -4897,6 +4897,24 @@ final class SerbianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Уреди картицу';
   @override
+  String get kanbanSetLimit => 'Постави ограничење картица…';
+  @override
+  String get kanbanClearLimit => 'Уклони ограничење';
+  @override
+  String get kanbanLimitHint => 'Највише картица у колони';
+  @override
+  String get kanbanCollapseColumn => 'Скупи колону';
+  @override
+  String get kanbanExpandColumn => 'Прошири колону';
+  @override
+  String get kanbanUnsorted => 'Без колоне';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Додајте списак columns: у frontmatter да одредите колоне табле.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Ниједна белешка још нема ознаку #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Отвори $path';
   @override
   String get tasksForNoteTitle => 'Задаци за ову белешку';

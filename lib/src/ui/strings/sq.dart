@@ -4917,6 +4917,25 @@ final class AlbanianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Redakto kartën';
   @override
+  String get kanbanSetLimit => 'Cakto kufirin e kartave…';
+  @override
+  String get kanbanClearLimit => 'Hiq kufirin';
+  @override
+  String get kanbanLimitHint => 'Numri më i lartë i kartave në kolonë';
+  @override
+  String get kanbanCollapseColumn => 'Palos kolonën';
+  @override
+  String get kanbanExpandColumn => 'Zgjero kolonën';
+  @override
+  String get kanbanUnsorted => 'Pa kolonë';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Shtoni një listë columns: te frontmatter për të përcaktuar kolonat e '
+      'tabelës.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Asnjë shënim nuk ka ende etiketën #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Hap $path';
   @override
   String get tasksForNoteTitle => 'Detyrat e këtij shënimi';

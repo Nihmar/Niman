@@ -4827,6 +4827,23 @@ final class EstonianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Muuda kaarti';
   @override
+  String get kanbanSetLimit => 'Määra kaartide piir…';
+  @override
+  String get kanbanClearLimit => 'Eemalda piir';
+  @override
+  String get kanbanLimitHint => 'Kaartide arvu ülempiir veerus';
+  @override
+  String get kanbanCollapseColumn => 'Ahenda veerg';
+  @override
+  String get kanbanExpandColumn => 'Laienda veerg';
+  @override
+  String get kanbanUnsorted => 'Veeruta';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Lisa frontmatterisse loend columns:, et määrata tahvli veerud.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Ühelgi märkmel pole veel silti #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Ava $path';
   @override
   String get tasksForNoteTitle => 'Selle märke ülesanded';

@@ -4985,6 +4985,24 @@ final class GermanStrings extends Strings {
   @override
   String get kanbanEditCard => 'Karte bearbeiten';
   @override
+  String get kanbanSetLimit => 'Kartenlimit festlegen…';
+  @override
+  String get kanbanClearLimit => 'Limit entfernen';
+  @override
+  String get kanbanLimitHint => 'Höchstzahl der Karten in der Spalte';
+  @override
+  String get kanbanCollapseColumn => 'Spalte einklappen';
+  @override
+  String get kanbanExpandColumn => 'Spalte ausklappen';
+  @override
+  String get kanbanUnsorted => 'Ohne Spalte';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Füge dem Frontmatter eine Liste columns: hinzu, um die Spalten des '
+      'Boards festzulegen.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Noch keine Notiz mit dem Tag #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => '$path öffnen';
   @override
   String get tasksForNoteTitle => 'Aufgaben zu dieser Notiz';

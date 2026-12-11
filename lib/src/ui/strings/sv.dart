@@ -4901,6 +4901,25 @@ final class SwedishStrings extends Strings {
   @override
   String get kanbanEditCard => 'Redigera kort';
   @override
+  String get kanbanSetLimit => 'Ange kortgräns…';
+  @override
+  String get kanbanClearLimit => 'Ta bort gränsen';
+  @override
+  String get kanbanLimitHint => 'Högsta antal kort i kolumnen';
+  @override
+  String get kanbanCollapseColumn => 'Fäll ihop kolumn';
+  @override
+  String get kanbanExpandColumn => 'Fäll ut kolumn';
+  @override
+  String get kanbanUnsorted => 'Utan kolumn';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Lägg till en lista columns: i frontmatter för att ange tavlans '
+      'kolumner.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Ingen anteckning har ännu etiketten #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Öppna $path';
   @override
   String get tasksForNoteTitle => 'Uppgifter för den här anteckningen';

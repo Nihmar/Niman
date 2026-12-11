@@ -5,7 +5,8 @@
 /// so the same note folder grouping applies everywhere.
 library;
 
-import 'package:drift/drift.dart' show OrderingTerm, Variable;
+import 'package:drift/drift.dart'
+    show BooleanExpressionOperators, OrderingTerm, Variable, leftOuterJoin;
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/tag_counts.dart';
 
@@ -44,8 +45,21 @@ abstract interface class TagSource {
   Future<List<Note>> notesWithTag(String tag, {int limit});
 }
 
+/// The notes of a tag with what one frontmatter field holds in each: what a
+/// kanban board over a tag query asks for (#1489).
+abstract interface class TagFieldSource {
+  /// The first [limit] notes carrying [tag] (normalized, no `#`), in path
+  /// order, each with the first value of the frontmatter [field] (any
+  /// case) or null when the note has none.
+  Future<List<({Note note, String? value})>> notesWithTagField(
+    String tag,
+    String field, {
+    int limit,
+  });
+}
+
 /// The tag side of the search data (T-M3-04/T-M3-06).
-final class TagRepo implements TagSource {
+final class TagRepo implements TagSource, TagFieldSource {
   /// Creates the repo over [IndexDatabase].
   new(this._db);
 
@@ -85,5 +99,48 @@ final class TagRepo implements TagSource {
           ..orderBy([(n) => OrderingTerm.asc(n.path)])
           ..limit(limit))
         .get();
+  }
+
+  /// The tag's notes joined to the field's rows: one statement, the tag's
+  /// notes read through `note_tags` and the field by the `(key, value,
+  /// note_id)` index. A list-valued field gives a row a value; the first
+  /// (in value order) is the one kept.
+  @override
+  Future<List<({Note note, String? value})>> notesWithTagField(
+    String tag,
+    String field, {
+    int limit = tagNotesLimit,
+  }) async {
+    final notes = _db.notes;
+    final fields = _db.frontmatterFields;
+    final query =
+        _db.select(notes).join([
+            leftOuterJoin(
+              fields,
+              fields.noteId.equalsExp(notes.id) &
+                  fields.key.equals(field.trim().toLowerCase()),
+            ),
+          ])
+          ..where(
+            notes.id.isInQuery(
+              _db.selectOnly(_db.noteTags)
+                ..addColumns([_db.noteTags.noteId])
+                ..where(_db.noteTags.tag.equals(tag)),
+            ),
+          )
+          ..orderBy([
+            OrderingTerm.asc(notes.path),
+            OrderingTerm.asc(fields.value),
+          ])
+          ..limit(limit);
+    final seen = <int>{};
+    return [
+      for (final row in await query.get())
+        if (seen.add(row.readTable(notes).id))
+          (
+            note: row.readTable(notes),
+            value: row.readTableOrNull(fields)?.value,
+          ),
+    ];
   }
 }

@@ -5022,6 +5022,25 @@ final class FrenchStrings extends Strings {
   @override
   String get kanbanEditCard => 'Modifier la carte';
   @override
+  String get kanbanSetLimit => 'Définir une limite de cartes…';
+  @override
+  String get kanbanClearLimit => 'Supprimer la limite';
+  @override
+  String get kanbanLimitHint => 'Nombre maximal de cartes dans la colonne';
+  @override
+  String get kanbanCollapseColumn => 'Réduire la colonne';
+  @override
+  String get kanbanExpandColumn => 'Développer la colonne';
+  @override
+  String get kanbanUnsorted => 'Sans colonne';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Ajoutez une liste columns: au frontmatter pour définir les colonnes '
+      'du tableau.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Aucune note n’a encore l’étiquette #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Ouvrir $path';
   @override
   String get tasksForNoteTitle => 'Tâches de cette note';

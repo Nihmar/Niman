@@ -48,8 +48,11 @@ final class KanbanTestHost implements NoteKindHost {
   @override
   void openLink(BuildContext context, String href) {}
 
+  /// The wikilinks the board asked to follow, in order.
+  final List<String> wikiLinks = [];
+
   @override
-  void openWikiLink(BuildContext context, String inner) {}
+  void openWikiLink(BuildContext context, String inner) => wikiLinks.add(inner);
 
   @override
   VoidCallback? get showMarkdown => null;

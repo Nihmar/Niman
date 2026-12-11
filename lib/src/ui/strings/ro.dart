@@ -4958,6 +4958,25 @@ final class RomanianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Editează cardul';
   @override
+  String get kanbanSetLimit => 'Setează limita de carduri…';
+  @override
+  String get kanbanClearLimit => 'Elimină limita';
+  @override
+  String get kanbanLimitHint => 'Numărul maxim de carduri din coloană';
+  @override
+  String get kanbanCollapseColumn => 'Restrânge coloana';
+  @override
+  String get kanbanExpandColumn => 'Extinde coloana';
+  @override
+  String get kanbanUnsorted => 'Fără coloană';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Adaugă o listă columns: în frontmatter pentru a stabili coloanele '
+      'tablei.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Nicio notă nu are încă eticheta #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Deschide $path';
   @override
   String get tasksForNoteTitle => 'Sarcinile acestei note';

@@ -4941,6 +4941,25 @@ final class DutchStrings extends Strings {
   @override
   String get kanbanEditCard => 'Kaart bewerken';
   @override
+  String get kanbanSetLimit => 'Kaartlimiet instellen…';
+  @override
+  String get kanbanClearLimit => 'Limiet verwijderen';
+  @override
+  String get kanbanLimitHint => 'Maximum aantal kaarten in de kolom';
+  @override
+  String get kanbanCollapseColumn => 'Kolom samenvouwen';
+  @override
+  String get kanbanExpandColumn => 'Kolom uitvouwen';
+  @override
+  String get kanbanUnsorted => 'Zonder kolom';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Voeg een lijst columns: toe aan de frontmatter om de kolommen van het '
+      'bord te bepalen.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Nog geen notitie heeft het label #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => '$path openen';
   @override
   String get tasksForNoteTitle => 'Taken voor deze notitie';

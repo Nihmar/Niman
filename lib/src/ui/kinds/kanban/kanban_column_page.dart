@@ -17,6 +17,8 @@ final class KanbanColumnPage extends StatefulWidget {
   const new({
     required this.index,
     required this.column,
+    required this.collapsed,
+    required this.onExpand,
     required this.host,
     required this.mathCache,
     required this.onToggle,
@@ -33,6 +35,13 @@ final class KanbanColumnPage extends StatefulWidget {
 
   /// The column.
   final KanbanColumn column;
+
+  /// Whether the column is collapsed (#1489): its cards are then not shown
+  /// until it is opened again.
+  final bool collapsed;
+
+  /// Opens the column again.
+  final VoidCallback onExpand;
 
   /// The note's window, which follows the links of the titles.
   final NoteKindHost host;
@@ -130,6 +139,16 @@ final class _KanbanColumnPageState extends State<KanbanColumnPage> {
   Widget build(BuildContext context) {
     final column = widget.column;
     final cards = column.cards;
+    if (widget.collapsed) {
+      return Center(
+        child: OutlinedButton.icon(
+          key: const Key('kanban-column-expand'),
+          icon: const Icon(Icons.unfold_more),
+          label: Text(AppStrings.kanbanExpandColumn),
+          onPressed: widget.onExpand,
+        ),
+      );
+    }
     return ListView.builder(
       key: PageStorageKey<int>(widget.index),
       controller: _scroll,

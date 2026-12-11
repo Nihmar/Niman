@@ -4903,6 +4903,24 @@ final class CroatianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Uredi karticu';
   @override
+  String get kanbanSetLimit => 'Postavi ograničenje kartica…';
+  @override
+  String get kanbanClearLimit => 'Ukloni ograničenje';
+  @override
+  String get kanbanLimitHint => 'Najviše kartica u stupcu';
+  @override
+  String get kanbanCollapseColumn => 'Sažmi stupac';
+  @override
+  String get kanbanExpandColumn => 'Proširi stupac';
+  @override
+  String get kanbanUnsorted => 'Bez stupca';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Dodajte popis columns: u frontmatter kako biste odredili stupce ploče.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Nijedna bilješka još nema oznaku #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Otvori $path';
   @override
   String get tasksForNoteTitle => 'Zadaće za ovu napomenu';

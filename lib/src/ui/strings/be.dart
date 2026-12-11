@@ -4922,6 +4922,24 @@ final class BelarusianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Змяніць картку';
   @override
+  String get kanbanSetLimit => 'Задаць ліміт картак…';
+  @override
+  String get kanbanClearLimit => 'Прыбраць ліміт';
+  @override
+  String get kanbanLimitHint => 'Найбольшая колькасць картак у слупку';
+  @override
+  String get kanbanCollapseColumn => 'Згарнуць слупок';
+  @override
+  String get kanbanExpandColumn => 'Разгарнуць слупок';
+  @override
+  String get kanbanUnsorted => 'Без слупка';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Дадайце ў frontmatter спіс columns:, каб задаць слупкі дошкі.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Пакуль ніводная нататка не мае тэга #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Адкрыць $path';
   @override
   String get tasksForNoteTitle => 'Заданні для гэтай нататкі';

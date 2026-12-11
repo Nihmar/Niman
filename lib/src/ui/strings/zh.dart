@@ -4408,6 +4408,22 @@ final class ChineseStrings extends Strings {
   @override
   String get kanbanEditCard => '编辑卡片';
   @override
+  String get kanbanSetLimit => '设置卡片上限…';
+  @override
+  String get kanbanClearLimit => '移除上限';
+  @override
+  String get kanbanLimitHint => '列中卡片数量上限';
+  @override
+  String get kanbanCollapseColumn => '折叠列';
+  @override
+  String get kanbanExpandColumn => '展开列';
+  @override
+  String get kanbanUnsorted => '无列';
+  @override
+  String get kanbanQueryNoColumns => '在 frontmatter 中添加 columns: 列表，以设定看板的列。';
+  @override
+  String kanbanQueryEmpty(String tag) => '还没有笔记带有 #$tag 标签';
+  @override
   String taskLinkOpenTooltip(String path) => '打开 $path';
   @override
   String get tasksForNoteTitle => '本笔记的任务';

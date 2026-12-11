@@ -2479,6 +2479,14 @@ final class AppStrings {
   static String get kanbanLongPressHint => _s.kanbanLongPressHint;
   static String get kanbanEmptyColumn => _s.kanbanEmptyColumn;
   static String get kanbanEditCard => _s.kanbanEditCard;
+  static String get kanbanSetLimit => _s.kanbanSetLimit;
+  static String get kanbanClearLimit => _s.kanbanClearLimit;
+  static String get kanbanLimitHint => _s.kanbanLimitHint;
+  static String get kanbanCollapseColumn => _s.kanbanCollapseColumn;
+  static String get kanbanExpandColumn => _s.kanbanExpandColumn;
+  static String get kanbanUnsorted => _s.kanbanUnsorted;
+  static String get kanbanQueryNoColumns => _s.kanbanQueryNoColumns;
+  static String kanbanQueryEmpty(String tag) => _s.kanbanQueryEmpty(tag);
   static String taskLinkOpenTooltip(String path) =>
       _s.taskLinkOpenTooltip(path);
   static String get tasksForNoteTitle => _s.tasksForNoteTitle;

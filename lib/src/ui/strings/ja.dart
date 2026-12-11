@@ -4512,6 +4512,23 @@ final class JapaneseStrings extends Strings {
   @override
   String get kanbanEditCard => 'カードを編集';
   @override
+  String get kanbanSetLimit => 'カード数の上限を設定…';
+  @override
+  String get kanbanClearLimit => '上限を解除';
+  @override
+  String get kanbanLimitHint => '列のカード数の上限';
+  @override
+  String get kanbanCollapseColumn => '列を折りたたむ';
+  @override
+  String get kanbanExpandColumn => '列を展開';
+  @override
+  String get kanbanUnsorted => '列なし';
+  @override
+  String get kanbanQueryNoColumns =>
+      'ボードの列を決めるには、frontmatter に columns: のリストを追加してください。';
+  @override
+  String kanbanQueryEmpty(String tag) => '#$tag のタグが付いたノートはまだありません';
+  @override
   String taskLinkOpenTooltip(String path) => '$path を開く';
   @override
   String get tasksForNoteTitle => 'このノートのタスク';

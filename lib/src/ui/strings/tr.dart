@@ -4844,6 +4844,24 @@ final class TurkishStrings extends Strings {
   @override
   String get kanbanEditCard => 'Kartı düzenle';
   @override
+  String get kanbanSetLimit => 'Kart sınırını ayarla…';
+  @override
+  String get kanbanClearLimit => 'Sınırı kaldır';
+  @override
+  String get kanbanLimitHint => 'Sütundaki en çok kart sayısı';
+  @override
+  String get kanbanCollapseColumn => 'Sütunu daralt';
+  @override
+  String get kanbanExpandColumn => 'Sütunu genişlet';
+  @override
+  String get kanbanUnsorted => 'Sütunsuz';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Panonun sütunlarını belirlemek için frontmatter içine columns: '
+      'listesi ekleyin.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Henüz hiçbir notta #$tag etiketi yok';
+  @override
   String taskLinkOpenTooltip(String path) => '$path dosyasını aç';
   @override
   String get tasksForNoteTitle => 'Bu notun görevleri';
