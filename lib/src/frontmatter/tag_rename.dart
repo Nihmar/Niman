@@ -66,7 +66,7 @@ typedef _Item = ({YamlScalar scalar, YamlList? list, int start, int end});
 
 /// One tag as written: where it stands in the text and what it becomes.
 final class _Entry {
-  _Entry(this.item, this.start, this.piece);
+  new(this.item, this.start, this.piece);
 
   /// The scalar it is in, by position among the items.
   final int item;

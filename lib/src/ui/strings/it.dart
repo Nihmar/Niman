@@ -1120,7 +1120,7 @@ final class ItalianStrings extends Strings {
 
   @override
   String get replaceRegexEmpty =>
-      'L\'espressione può non corrispondere a nessun testo, quindi '
+      "L'espressione può non corrispondere a nessun testo, quindi "
       'sostituirebbe ovunque: falla corrispondere a del testo';
   // Editor find & replace.
   @override

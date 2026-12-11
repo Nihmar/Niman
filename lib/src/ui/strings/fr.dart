@@ -1129,7 +1129,7 @@ final class FrenchStrings extends Strings {
 
   @override
   String get replaceRegexEmpty =>
-      'L\'expression peut ne correspondre à aucun texte et remplacerait donc '
+      "L'expression peut ne correspondre à aucun texte et remplacerait donc "
       'partout : faites-la correspondre à du texte';
   // Editor find & replace.
   @override

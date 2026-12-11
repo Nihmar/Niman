@@ -487,9 +487,9 @@ final class ShellNotePanes {
                         : null,
                     options: settings.editor.noteOptions,
                     onToggleTypewriter: settings.toggleTypewriter,
-                    onLoaded: (path, length) {
+                    onLoaded: (path, length, text) {
                       workspace.noteLoaded(path, length);
-                      noteActions.headingRenames.loaded(path, length);
+                      noteActions.headingRenames.loaded(path, length, text);
                     },
                     onEditedNoteClosed: noteActions.tidyClosed,
                     onShowEditor: shown.showEditorOf,

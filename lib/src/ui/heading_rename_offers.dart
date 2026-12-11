@@ -58,8 +58,8 @@ final class HeadingRenameOffers {
   static const AppLogger _log = AppLogger(name: 'headings');
 
   /// The headings each open note had when it was loaded, by library-relative
-  /// path.
-  final Map<String, List<OutlineEntry>> _loaded = {};
+  /// path: read off the text the editor loaded, which is asked for no more.
+  final Map<String, Future<List<OutlineEntry>>> _loaded = {};
 
   String? _relative(String path) {
     final root = controller.root;
@@ -69,16 +69,28 @@ final class HeadingRenameOffers {
         : path;
   }
 
-  /// The note at [path] was loaded in an editor, [length] characters long:
-  /// its headings are what a rename is measured against.
-  void loaded(String path, int length) {
+  /// The note at [path] was loaded in an editor, [length] characters long,
+  /// holding the text [text] gives: its headings are what a rename is
+  /// measured against.
+  ///
+  /// They are read off that text — the editor's own, as it was on load — and
+  /// not off the file, which an autosave of the very edit to be measured may
+  /// have written by the time a read of it came back.
+  void loaded(String path, int length, String Function() text) {
     final rel = _relative(path);
     if (rel == null) return;
-    _loaded.remove(rel);
+    _loaded.remove(rel)?.ignore();
     if (length > lengthLimit) return;
-    unawaited(
-      _read(rel).then((outline) => _loaded[rel] = outline, onError: _failed),
-    );
+    _loaded[rel] = _outlineOff(text());
+  }
+
+  /// The note at library-relative [from] is now at [to], or the folder is,
+  /// and what is under it: the headings it was loaded with follow it.
+  void moved(String from, String to) {
+    for (final path in [..._loaded.keys]) {
+      if (path != from && !path.startsWith('$from/')) continue;
+      _loaded[to + path.substring(from.length)] = _loaded.remove(path)!;
+    }
   }
 
   /// The note at [path], edited while it was open, has been closed and its
@@ -87,15 +99,20 @@ final class HeadingRenameOffers {
     final rel = _relative(path);
     final before = rel == null ? null : _loaded.remove(rel);
     if (rel == null || before == null) return;
-    unawaited(_offer(rel, before).catchError(_failed));
+    unawaited(
+      before.then((outline) => _offer(rel, outline)).catchError(_failed),
+    );
   }
 
   void _failed(Object error) => _log.warning('renamed headings: $error');
 
-  Future<List<OutlineEntry>> _read(String rel) async {
-    final text = await controller.ops!.readNote(rel);
-    return await Isolate.run(() => outlineOfText(text));
-  }
+  /// The headings of [text], on a background isolate: the closure carries
+  /// the text alone.
+  static Future<List<OutlineEntry>> _outlineOff(String text) =>
+      Isolate.run(() => outlineOfText(text));
+
+  Future<List<OutlineEntry>> _read(String rel) async =>
+      await _outlineOff(await controller.ops!.readNote(rel));
 
   Future<void> _offer(String rel, List<OutlineEntry> before) async {
     final ops = controller.ops;

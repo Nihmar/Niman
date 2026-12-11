@@ -1718,6 +1718,9 @@ final class FakeLibrarySession
   /// Every [planHeadingLinks] call's path, in order.
   final List<String> headingPlans = [];
 
+  /// The outlines each of those calls compared: before, after.
+  final List<(List<OutlineEntry>, List<OutlineEntry>)> headingOutlines = [];
+
   @override
   Future<HeadingLinkPlan?> planHeadingLinks(
     String path,
@@ -1725,6 +1728,7 @@ final class FakeLibrarySession
     List<OutlineEntry> after,
   ) async {
     headingPlans.add(path);
+    headingOutlines.add((before, after));
     return headingLinkPlan;
   }
 

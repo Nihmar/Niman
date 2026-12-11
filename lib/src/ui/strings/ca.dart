@@ -1118,7 +1118,7 @@ final class CatalanStrings extends Strings {
 
   @override
   String get replaceRegexEmpty =>
-      'L\'expressió pot no coincidir amb cap text i substituiria a tot arreu: '
+      "L'expressió pot no coincidir amb cap text i substituiria a tot arreu: "
       'fes que coincideixi amb algun text';
   // Editor find & replace.
   @override

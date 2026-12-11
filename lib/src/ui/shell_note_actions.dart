@@ -490,16 +490,21 @@ final class ShellNoteActions {
 
   /// Asks about the links to the headings a note renamed, once it is left
   /// (#1460).
-  late final HeadingRenameOffers headingRenames = HeadingRenameOffers(
-    controller: controller,
-    saveOpen: unsaved.saveAll,
-    onRewritten: () {
-      unsaved.notifyDiskChanged(const {});
-      selection.reload();
-    },
-    context: context,
-    mounted: mounted,
-  );
+  late final HeadingRenameOffers headingRenames = () {
+    final offers = HeadingRenameOffers(
+      controller: controller,
+      saveOpen: unsaved.saveAll,
+      onRewritten: () {
+        unsaved.notifyDiskChanged(const {});
+        selection.reload();
+      },
+      context: context,
+      mounted: mounted,
+    );
+    // A note renamed or moved while it is open keeps its place in the line.
+    selection.moveObservers.add(offers.moved);
+    return offers;
+  }();
 
   /// Tidies the note at absolute [path], edited and now closed, when the
   /// library asks for it ([ShellEditorSettings.tidyOnClose]).

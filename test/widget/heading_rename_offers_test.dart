@@ -74,7 +74,7 @@ void main() {
   ) async {
     await pumpApp(tester);
     session.headingLinkPlan = plan();
-    offers.loaded('a.md', 6);
+    offers.loaded('a.md', 6, () => '# Old\n');
     await settle(tester);
     await tester.runAsync(() => session.saveNote('a.md', '# New\n'));
     // Typing and saving does not ask.
@@ -106,7 +106,7 @@ void main() {
     await settle(tester);
     expect(session.headingPlans, isEmpty);
 
-    offers.loaded('a.md', 6);
+    offers.loaded('a.md', 6, () => '# Old\n');
     await settle(tester);
     offers.closed('a.md');
     await settle(tester);
@@ -118,7 +118,7 @@ void main() {
   testWidgets('a note too long to follow is not read', (tester) async {
     await pumpApp(tester);
     session.headingLinkPlan = plan();
-    offers.loaded('a.md', HeadingRenameOffers.lengthLimit + 1);
+    offers.loaded('a.md', HeadingRenameOffers.lengthLimit + 1, () => '');
     await settle(tester);
     offers.closed('a.md');
     await settle(tester);
@@ -128,10 +128,63 @@ void main() {
   testWidgets('a note that is no Markdown is none', (tester) async {
     await pumpApp(tester);
     session.headingLinkPlan = plan();
-    offers.loaded('pic.png', 10);
+    offers.loaded('pic.png', 10, () => '');
     await settle(tester);
     offers.closed('pic.png');
     await settle(tester);
     expect(session.headingPlans, isEmpty);
+  });
+
+  testWidgets('the baseline is the text the editor loaded, not the file', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    session.headingLinkPlan = plan();
+    // An autosave of the rename lands before anything reads the file.
+    await tester.runAsync(() => session.saveNote('a.md', '# New\n'));
+    offers.loaded('a.md', 6, () => '# Old\n');
+    await settle(tester);
+    offers.closed('a.md');
+    await settle(tester);
+    expect(session.headingPlans, ['a.md']);
+    final (before, after) = session.headingOutlines.single;
+    expect([for (final h in before) h.text], ['Old']);
+    expect([for (final h in after) h.text], ['New']);
+  });
+
+  testWidgets('a note renamed while open keeps its baseline', (tester) async {
+    await pumpApp(tester);
+    session.headingLinkPlan = plan();
+    await tester.runAsync(() => session.seedFile('b.md', content: '# New\n'));
+    offers.loaded('a.md', 6, () => '# Old\n');
+    await settle(tester);
+    offers
+      ..moved('a.md', 'b.md')
+      ..closed('b.md');
+    await settle(tester);
+    expect(session.headingPlans, ['b.md']);
+    expect(
+      [for (final h in session.headingOutlines.single.$1) h.text],
+      ['Old'],
+    );
+    // Under its old name there is nothing left.
+    offers.closed('a.md');
+    await settle(tester);
+    expect(session.headingPlans, hasLength(1));
+  });
+
+  testWidgets('a folder moved carries the notes under it', (tester) async {
+    await pumpApp(tester);
+    session.headingLinkPlan = plan();
+    await tester.runAsync(
+      () => session.seedFile('Other/a.md', content: '# New\n'),
+    );
+    offers.loaded('Dir/a.md', 6, () => '# Old\n');
+    await settle(tester);
+    offers
+      ..moved('Dir', 'Other')
+      ..closed('Other/a.md');
+    await settle(tester);
+    expect(session.headingPlans, ['Other/a.md']);
   });
 }

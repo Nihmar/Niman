@@ -140,7 +140,10 @@ headings before and after it are the same, and so is its level), a message
 says *Heading "Old" is now "New": update the links to it in N notes?* with
 **Update links**. Ignoring it changes nothing; a heading added, removed or
 moved is not a rename, and neither is a change that keeps the heading's
-slug (`Details` to `details!`), which still finds its links.
+slug (`Details` to `details!`), which still finds its links. The headings
+it is measured against are the ones in the text the editor loaded — not the
+file, which an autosave may have written already — and they follow the note if
+it is renamed or moved while it is open.
 
 The notes to look at are the ones the links index says link to the note — no
 scan of the library — and the count is of the notes where a link really

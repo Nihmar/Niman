@@ -63,7 +63,7 @@ void main() {
     });
 
     test('an expression that can match no text replaces nothing', () {
-      for (final term in ['x*', '^', r'\b', r'\s*', r'a?', r'$', '(?:)']) {
+      for (final term in ['x*', '^', r'\b', r'\s*', 'a?', r'$', '(?:)']) {
         final pattern = ReplacePattern(term, mode: ReplaceMode.regex);
         expect(pattern.matchesNothing, isTrue, reason: term);
         expect(pattern.isEmpty, isTrue, reason: term);
@@ -74,7 +74,7 @@ void main() {
       // One that matches text is fine, as is a lookahead the probes miss:
       // it never writes at an empty match.
       expect(
-        ReplacePattern(r'x+', mode: ReplaceMode.regex).matchesNothing,
+        ReplacePattern('x+', mode: ReplaceMode.regex).matchesNothing,
         isFalse,
       );
       final look = ReplacePattern('(?=x)', mode: ReplaceMode.regex);

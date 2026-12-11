@@ -307,10 +307,17 @@ final class ShellSelection extends ChangeNotifier {
     _notify(NoteShift.none);
   }
 
+  /// Who is told of every rename or move, with the library-relative paths:
+  /// what keys something on a note's path follows it (#1460).
+  final List<void Function(String from, String to)> moveObservers = [];
+
   /// A rename or a move of [from] to [to]: the folders open under it stay
   /// open under the new name (#1069), and the selection follows only a
   /// rename that is about it — the row itself, or a folder it sits in.
   void moved(String from, String to) {
+    for (final observer in [...moveObservers]) {
+      observer(from, to);
+    }
     expanded.moved(from, to);
     if (_path case final path? when path == from || path.startsWith('$from/')) {
       _path = to + path.substring(from.length);
