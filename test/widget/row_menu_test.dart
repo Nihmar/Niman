@@ -200,6 +200,8 @@ void main() {
     expect(find.byKey(const Key('menu-duplicate')), findsNothing);
     // But it shows in the file manager as a note does (#1449).
     expect(find.byKey(const Key('menu-open-file-manager')), findsOneWidget);
+    // And opens in the file manager itself (#1453).
+    expect(find.byKey(const Key('menu-open-default-app')), findsOneWidget);
   });
 
   testWidgets('Copy path is on a note and a folder, the wikilink on a note '

@@ -433,7 +433,8 @@ List<List<RowMenuEntry>> rowMenuGroups(
         value: 'reveal',
         destructive: false,
       ),
-    if (!note.isDir && supportsOpenInDefaultApp)
+    // A folder opens in the file manager, on the desktops only (#1453).
+    if (note.isDir ? supportsOpenFolder : supportsOpenInDefaultApp)
       (
         key: const Key('menu-open-default-app'),
         icon: Icons.open_in_new,

@@ -17,10 +17,17 @@ final class _FakeLauncher extends OsLauncher {
   final bool answer;
   final List<String> opened = [];
   final List<String> revealed = [];
+  final List<String> folders = [];
 
   @override
   Future<bool> openFile(String path) async {
     opened.add(path);
+    return answer;
+  }
+
+  @override
+  Future<bool> openFolder(String path) async {
+    folders.add(path);
     return answer;
   }
 
@@ -104,6 +111,28 @@ void main() {
 
     expect(outcome, TreeContextOutcome.opened);
     expect(launcher.revealed, [folder]);
+  });
+
+  test('open in default app on a folder opens the folder itself, '
+      'not the file route (#1453)', () async {
+    final folder = p.join(dir.path, 'Books');
+    await Directory(folder).create();
+    final launcher = _FakeLauncher();
+
+    final outcome = await runTreeContextAction(
+      folder,
+      TreeContextAction.openInDefaultApp,
+      launcher: launcher,
+    );
+
+    expect(outcome, TreeContextOutcome.opened);
+    expect(launcher.folders, [folder]);
+    expect(launcher.opened, isEmpty);
+    expect(launcher.revealed, isEmpty);
+  });
+
+  test('a folder is opened outside the app on the desktops only', () {
+    expect(supportsOpenFolder, isTrue, reason: 'the test host is a desktop');
   });
 
   test('a folder gone from disk reports missing', () async {

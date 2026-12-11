@@ -501,7 +501,11 @@ Long-press a note in the tree (right-click on desktop) and pick:
 **Show in file manager** is desktop only (Linux, Windows and macOS):
 Android has no file manager to select a path in. **Open in default app**
 is on the desktops and on Android. **Show in file manager** appears on
-folders as well as on notes; **Open in default app** on notes only. Neither
+folders as well as on notes. **Open in default app** on a folder, on the
+desktops, opens the folder itself in the file manager, showing what is in
+it, where **Show in file manager** shows it selected in its parent; Android
+has no such entry for a folder (see [platforms](platforms.md#android)).
+Neither
 changes the note or moves anything: if the file is not on disk, or the
 system refuses to open it, Niman says so and the note stays exactly as it
 was.

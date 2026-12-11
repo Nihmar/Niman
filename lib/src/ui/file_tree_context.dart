@@ -21,7 +21,9 @@ enum TreeContextAction {
   /// answers the freedesktop interface).
   openInFileManager,
 
-  /// Hands the file to the OS default application for its type.
+  /// Hands the file to the OS default application for its type; for a
+  /// folder, opens the folder itself in the file manager (#1453), where
+  /// [openInFileManager] shows it selected in its parent.
   openInDefaultApp,
 }
 
@@ -54,6 +56,24 @@ base class OsLauncher {
   /// `file:` URI is not one another app may be handed there.
   Future<bool> openFile(String path) =>
       Platform.isAndroid ? openFileOnAndroid(path) : launchUrl(Uri.file(path));
+
+  /// Opens the folder at [path] in the OS file manager, showing what is in
+  /// it (#1453).
+  Future<bool> openFolder(String path) async {
+    final (command, args) = switch (Platform.operatingSystem) {
+      'windows' => ('explorer', [path.replaceAll('/', r'\')]),
+      'macos' => ('open', [path]),
+      _ => ('xdg-open', [path]),
+    };
+    try {
+      final opened = await Process.run(command, args);
+      // `explorer` reports exit code 1 even when it opens the window (see
+      // [revealFile]).
+      return Platform.isWindows || opened.exitCode == 0;
+    } on ProcessException {
+      return false;
+    }
+  }
 
   /// Shows [path], a file or a folder, in the OS file manager, selected in
   /// its parent: `explorer /select,`, `open -R` and the freedesktop
@@ -160,6 +180,13 @@ bool get supportsTreeContextActions => HostPlatform.isDesktop;
 bool get supportsOpenInDefaultApp =>
     supportsTreeContextActions || Platform.isAndroid;
 
+/// Whether this platform can open a folder in a file manager: the desktops.
+///
+/// Android cannot: the FileProvider names a file by a `content://` URI for
+/// the app that opens its type, and no file manager is promised to read one
+/// as a folder (`file:` URIs are barred since Android 7). Decided in #1453.
+bool get supportsOpenFolder => supportsTreeContextActions;
+
 /// Runs [action] on the file or folder at [absolutePath], through
 /// [launcher].
 ///
@@ -179,14 +206,19 @@ Future<TreeContextOutcome> runTreeContextAction(
   // Off the UI isolate like every other stat in the app: the library may
   // sit on a network share, where one `existsSync` is a round trip.
   // A file or a folder: both rows carry the entries (#1449).
-  final onDisk = await Isolate.run(
-    () =>
-        FileSystemEntity.typeSync(absolutePath) !=
-        FileSystemEntityType.notFound,
-  );
-  if (!onDisk) return TreeContextOutcome.missing;
+  final type = await Isolate.run(() => FileSystemEntity.typeSync(absolutePath));
+  if (type == FileSystemEntityType.notFound) return TreeContextOutcome.missing;
+  final folder = type == FileSystemEntityType.directory;
+  if (folder &&
+      action == TreeContextAction.openInDefaultApp &&
+      !supportsOpenFolder) {
+    return TreeContextOutcome.unsupported;
+  }
   final opened = switch (action) {
     TreeContextAction.openInFileManager => await launcher.revealFile(
+      absolutePath,
+    ),
+    TreeContextAction.openInDefaultApp when folder => await launcher.openFolder(
       absolutePath,
     ),
     TreeContextAction.openInDefaultApp => await launcher.openFile(absolutePath),
