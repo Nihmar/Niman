@@ -2969,6 +2969,9 @@ abstract base class Strings {
   String get diagramIssueNotEquivalent;
   String get commandNeedDiagramAtCaret;
 
+  /// Why Read aloud is off where the device has no voice.
+  String get commandNeedReadsAloud;
+
   String comicPageOf(int page, int pages, int percent);
   String comicPagesOf(int first, int last, int pages, int percent);
   String get comicLookTitle;

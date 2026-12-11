@@ -5070,6 +5070,8 @@ final class ChineseStrings extends Strings {
   String get diagramIssueNotEquivalent => '可视化编辑器无法将此图表按绘制的样子原样写回。';
   @override
   String get commandNeedDiagramAtCaret => '需要光标位于饼图、流程图或时序图中';
+  @override
+  String get commandNeedReadsAloud => '需要支持朗读的设备';
 
   // Comics (#1420).
   @override

@@ -5680,6 +5680,9 @@ final class SpanishStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Requiere el cursor en un gráfico circular, un diagrama de flujo o un '
       'diagrama de secuencia';
+  @override
+  String get commandNeedReadsAloud =>
+      'Necesita un dispositivo que pueda leer en voz alta';
 
   // Comics (#1420).
   @override

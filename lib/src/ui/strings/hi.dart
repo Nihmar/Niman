@@ -5545,6 +5545,8 @@ final class HindiStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'पाई चार्ट, फ़्लोचार्ट या अनुक्रम आरेख में कर्सर आवश्यक है';
+  @override
+  String get commandNeedReadsAloud => 'ऐसा डिवाइस चाहिए जो ज़ोर से पढ़ सके';
 
   // Comics (#1420).
   @override

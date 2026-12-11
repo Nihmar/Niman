@@ -5546,6 +5546,8 @@ final class EstonianStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Nõuab kursorit sektordiagrammis, vooskeemis või jadadiagrammis';
+  @override
+  String get commandNeedReadsAloud => 'Vajab seadet, mis oskab ette lugeda';
 
   // Comics (#1420).
   @override

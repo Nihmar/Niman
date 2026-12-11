@@ -56,31 +56,37 @@ final class NoteReadPane extends StatelessWidget {
         child: MediaQuery(
           data: MediaQuery.of(context)
               .copyWith(textScaler: noteTextScalerOf(context)),
-          child: MarkdownReadView(
-            key: parts.readViewKey,
-            buffer: parts.readSnapshot.buffer,
-            parser: parts.unifiedParser,
-            mathCache: parts.mathCache,
-            controller: parts.previewScroll,
-            onTapLink: (text, href) =>
-                unawaited(openHref(context, href ?? '', parts.links.targets())),
-            onTapWikiLink: (inner) => unawaited(
-              // The same rule the parser and the preview use, so a wikilink
-              // means one thing however it is drawn. `inner` is the `[[…]]`
-              // content, and `parseWikiRef` reads it (#477 needs the target it
-              // names).
-              openWiki(context, parseWikiRef(inner), parts.links.targets()),
-            ),
-            embedResolver: parts.links.resolveEmbed,
-            deadLinks: parts.deadLinks,
-            linkPreview: parts.preview.hooks(context),
-            column: parts.view.options.noteColumn,
-            knownScan: parts.editorScanOf,
-            sharedScan: parts.editorScanLater,
-            onToggleTask: parts.readTasks.toggle,
+          child: ListenableBuilder(
+            listenable: parts.readAloud,
+            builder: (context, _) => parts.readAloud.around(_view(context)),
           ),
         ),
       ),
     ),
+  );
+
+  Widget _view(BuildContext context) => MarkdownReadView(
+    key: parts.readViewKey,
+    marks: parts.readAloud.marks,
+    buffer: parts.readSnapshot.buffer,
+    parser: parts.unifiedParser,
+    mathCache: parts.mathCache,
+    controller: parts.previewScroll,
+    onTapLink: (text, href) =>
+        unawaited(openHref(context, href ?? '', parts.links.targets())),
+    onTapWikiLink: (inner) => unawaited(
+      // The same rule the parser and the preview use, so a wikilink
+      // means one thing however it is drawn. `inner` is the `[[…]]`
+      // content, and `parseWikiRef` reads it (#477 needs the target it
+      // names).
+      openWiki(context, parseWikiRef(inner), parts.links.targets()),
+    ),
+    embedResolver: parts.links.resolveEmbed,
+    deadLinks: parts.deadLinks,
+    linkPreview: parts.preview.hooks(context),
+    column: parts.view.options.noteColumn,
+    knownScan: parts.editorScanOf,
+    sharedScan: parts.editorScanLater,
+    onToggleTask: parts.readTasks.toggle,
   );
 }

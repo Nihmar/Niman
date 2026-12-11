@@ -81,6 +81,9 @@ enum NoteMenuAction {
   /// Recognize a PDF's or a picture's text into a note beside it (#594).
   recognizeText,
 
+  /// Read the note aloud (#1476).
+  readAloud,
+
   /// Rename the note.
   rename,
 
@@ -120,8 +123,12 @@ final class NoteMenuButton extends StatelessWidget {
     this.studyEnabled = false,
     this.makeFlashcards = false,
     this.tasks = false,
+    this.readsAloud = false,
     super.key,
   });
+
+  /// Whether the platform reads aloud, so the menu offers it (#1476).
+  final bool readsAloud;
 
   /// Whether the Todo feature is on, so the note has a task list (#1152):
   /// the menu offers *Tasks for this note*.
@@ -263,6 +270,13 @@ final class NoteMenuButton extends StatelessWidget {
               kind == NoteKindSwitch.toShoppingList
                   ? AppStrings.shoppingListName
                   : AppStrings.checklistName,
+            ),
+          if (readsAloud)
+            _item(
+              context,
+              NoteMenuAction.readAloud,
+              Icons.record_voice_over_outlined,
+              AppStrings.readAloud,
             ),
           if (makeFlashcards)
             _item(

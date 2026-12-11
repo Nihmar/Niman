@@ -5669,6 +5669,9 @@ final class BelarusianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Патрэбны курсор у кругавой дыяграме, блок-схеме або дыяграме '
       'паслядоўнасці';
+  @override
+  String get commandNeedReadsAloud =>
+      'Патрэбна прылада, якая можа чытаць услых';
 
   // Comics (#1420).
   @override

@@ -1902,6 +1902,28 @@ coloured by the language its fence names.
 
 Extras: word count, heading outline, [folding](#folding).
 
+### Read aloud
+
+A note is read aloud (#1476) from its ⋮ menu (**Read aloud**) or from the
+palette (*Note: Read aloud*), on every platform that has a voice
+([platforms](platforms.md#reading-a-book-aloud)). In the editor the voice
+starts at the paragraph the caret is in; in the preview, at the paragraph at
+the top of the view. The language is the one the note names in its `lang:`
+property (`lang: it`, `lang: pt-BR`), else the app's; with no voice
+installed for it, Niman says so and offers the default one, as for a book.
+
+The controls are a book's: a player under the note with the place, how far
+into the note along its top edge, stop, the paragraph before and after, play
+and pause, the speed and a sheet for the voice. In the preview the sentence
+spoken is marked and the view follows it; scroll away by hand and the voice
+goes on, **Back to the voice** bringing the view back. In the editor nothing
+is marked and the caret stays where it is. What is read is the text of the
+note — headings, paragraphs, list items, quotes; the frontmatter, code,
+tables and pictures are skipped, a link reads as its words. A change to the
+note stops the reading: the voice was following the lines as they stood.
+A long note is read a part at a time, so it starts at once. Voice notes
+(`type: audio`) have no entry: their body is a list of clips.
+
 The word count is of your words, not of the Markdown around them. The
 marks at the head of a line — a heading's `#`, a list's `-` or `1.` and
 its task box, a quote's `>` — are not counted, so `## Title` is one word

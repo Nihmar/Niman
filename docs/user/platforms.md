@@ -910,7 +910,8 @@ gap alone.
 
 ## Reading a book aloud
 
-A book is read aloud on every platform (#1276, #1475), with the system's own
+A book is read aloud on every platform (#1276, #1475), and a note too
+([editing](editing.md#read-aloud), #1476: the same voices, in the same way), with the system's own
 speech and a voice downloaded by Niman nowhere — see
 [organization](organization.md#files-that-are-not-notes):
 

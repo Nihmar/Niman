@@ -5663,6 +5663,9 @@ final class UkrainianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Потрібен курсор у круговій діаграмі, блок-схемі або діаграмі '
       'послідовності';
+  @override
+  String get commandNeedReadsAloud =>
+      'Потрібен пристрій, який уміє читати вголос';
 
   // Comics (#1420).
   @override

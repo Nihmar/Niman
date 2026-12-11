@@ -258,6 +258,14 @@ mappings over fakes.
   chapters read when reached (two kept), the place told back
   (`onSpoken` → `ReadingTracker.moved`). Pause is a stop that keeps the
   sentence. The pace and the voice last picked are kept for the session.
+- `lib/src/ui/read_aloud_host.dart` — `ReadAloudHost`, what a pane holds of a
+  reading (#1476): the text's parts, its paragraphs, the view followed, the bar
+  and the way back to the voice, over any text; `epub_read_aloud_host.dart`
+  is a book's, over its chapters and the blocks of its read view. A note is
+  read the same way (`ui/note_read_aloud.dart`, `reading/note_read_aloud_text.dart`:
+  the blocks scanned without a view, in parts of about 400 lines; the
+  language from `frontmatter/note_language.dart`). The reading is a snapshot
+  of the note, stopped when its buffer's revision moves.
 - `lib/src/ui/epub_read_aloud_engine.dart` — the engine's seam and the
   `niman/read_aloud` channel; `epub_read_aloud_host.dart` — what the pane
   holds: the no-voice dialog, the mark, following until a drag

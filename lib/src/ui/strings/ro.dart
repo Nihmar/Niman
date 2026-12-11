@@ -5691,6 +5691,9 @@ final class RomanianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Necesită cursorul într-o diagramă circulară, o diagramă de flux sau o '
       'diagramă de secvență';
+  @override
+  String get commandNeedReadsAloud =>
+      'Necesită un dispozitiv care poate citi cu voce tare';
 
   // Comics (#1420).
   @override

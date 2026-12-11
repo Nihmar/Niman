@@ -5637,6 +5637,8 @@ final class SwedishStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Kräver markören i ett cirkeldiagram, flödesschema eller sekvensdiagram';
+  @override
+  String get commandNeedReadsAloud => 'Kräver en enhet som kan läsa upp';
 
   // Comics (#1420).
   @override

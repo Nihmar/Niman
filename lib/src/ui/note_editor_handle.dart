@@ -38,6 +38,9 @@ mixin NoteEditorHandle implements NoteViewHandle {
   );
 
   @override
+  Future<void> readAloud() => editorParts.readAloud.start();
+
+  @override
   bool handleBack() {
     final panel = editorParts.formatPanel;
     if (!panel.isOpen) return false;

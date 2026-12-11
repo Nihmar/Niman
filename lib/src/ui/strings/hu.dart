@@ -5637,6 +5637,9 @@ final class HungarianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'A kurzor kördiagramban, folyamatábrában vagy szekvenciadiagramban '
       'szükséges';
+  @override
+  String get commandNeedReadsAloud =>
+      'Olyan eszköz kell hozzá, amely fel tud olvasni';
 
   // Comics (#1420).
   @override

@@ -5609,6 +5609,9 @@ final class CzechStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Vyžaduje kurzor v koláčovém diagramu, vývojovém diagramu nebo '
       'sekvenčním diagramu';
+  @override
+  String get commandNeedReadsAloud =>
+      'Vyžaduje zařízení, které umí číst nahlas';
 
   // Comics (#1420).
   @override

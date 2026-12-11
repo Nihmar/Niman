@@ -5611,6 +5611,9 @@ final class LatvianStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Nepieciešams kursors sektoru diagrammā, blokshēmā vai secības diagrammā';
+  @override
+  String get commandNeedReadsAloud =>
+      'Nepieciešama ierīce, kas var lasīt skaļi';
 
   // Comics (#1420).
   @override

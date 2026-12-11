@@ -5778,6 +5778,9 @@ final class GreekStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Απαιτεί τον κέρσορα σε διάγραμμα πίτας, διάγραμμα ροής ή διάγραμμα '
       'ακολουθίας';
+  @override
+  String get commandNeedReadsAloud =>
+      'Απαιτεί συσκευή που μπορεί να διαβάζει φωναχτά';
 
   // Comics (#1420).
   @override

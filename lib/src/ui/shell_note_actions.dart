@@ -16,6 +16,7 @@ import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/capture/paste_markdown_flow.dart';
 import 'package:niman/src/ui/cheatsheet/cheatsheet_screen.dart';
+import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_menu_flow.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_review_source.dart';
@@ -236,6 +237,7 @@ final class ShellNoteActions {
     makeFlashcards:
         plainNote && commandFeatureOn(AppCommand.makeFlashcards, features()),
     tasks: features().isOn(LibraryFeature.todo),
+    readsAloud: offersReadAloud,
     // Shopping needs Lists and its own switch: with it off a list has no
     // second view to swap to (#1109).
     kindSwitch: switch (kind.shown) {
@@ -266,6 +268,7 @@ final class ShellNoteActions {
         ),
         NoteMenuAction.cheatsheet => openCheatsheet(),
         NoteMenuAction.history => openHistory(path),
+        NoteMenuAction.readAloud => readAloud(),
         NoteMenuAction.recognizeText => Future<void>.sync(
           () => recognize(path),
         ),
@@ -308,6 +311,20 @@ final class ShellNoteActions {
   /// **Make flashcards** turns into a deck (#533).
   bool get plainNote =>
       shown.path != null && !shown.isAttachment && kind.type == null;
+
+  /// Whether the note on screen can be read aloud (#1476): text, of a kind
+  /// whose body is prose, on a platform with a voice.
+  bool get offersReadAloud =>
+      shown.path != null &&
+      !shown.isAttachment &&
+      kind.type != 'audio' &&
+      ReadAloudEngine.platform != null;
+
+  /// Reads the note on screen aloud (#1476).
+  Future<void> readAloud() async {
+    if (!offersReadAloud) return;
+    await shown.handle?.readAloud();
+  }
 
   /// **Make flashcards** of the note on screen (#533).
   Future<void> flashcardsFromNote() async {

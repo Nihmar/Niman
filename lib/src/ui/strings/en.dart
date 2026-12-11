@@ -5538,6 +5538,8 @@ final class EnglishStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Needs the caret in a pie chart, flowchart or sequence diagram';
+  @override
+  String get commandNeedReadsAloud => 'Needs a device that can read aloud';
 
   // Comics (#1420).
   @override

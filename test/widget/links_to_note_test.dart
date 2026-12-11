@@ -19,6 +19,8 @@ import '../fakes/fake_link_source.dart';
 
 final class _Note implements NoteViewHandle {
   new(this.notePath);
+  @override
+  Future<void> readAloud() async {}
 
   @override
   final String notePath;

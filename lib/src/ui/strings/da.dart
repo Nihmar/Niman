@@ -5583,6 +5583,8 @@ final class DanishStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Kræver markøren i et cirkeldiagram, rutediagram eller sekvensdiagram';
+  @override
+  String get commandNeedReadsAloud => 'Kræver en enhed, der kan læse højt';
 
   // Comics (#1420).
   @override

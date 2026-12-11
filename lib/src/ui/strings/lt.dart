@@ -5675,6 +5675,9 @@ final class LithuanianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Reikalingas žymeklis skritulinėje diagramoje, srautų diagramoje arba '
       'sekų diagramoje';
+  @override
+  String get commandNeedReadsAloud =>
+      'Reikia įrenginio, kuris gali skaityti garsiai';
 
   // Comics (#1420).
   @override

@@ -5657,6 +5657,9 @@ final class ItalianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Richiede il cursore in un grafico a torta, un diagramma di flusso o un '
       'diagramma di sequenza';
+  @override
+  String get commandNeedReadsAloud =>
+      'Serve un dispositivo che sappia leggere ad alta voce';
 
   // Comics (#1420).
   @override

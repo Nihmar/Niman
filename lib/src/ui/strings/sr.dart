@@ -5627,6 +5627,9 @@ final class SerbianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Захтева курсор у кружном дијаграму, дијаграму тока или дијаграму '
       'секвенце';
+  @override
+  String get commandNeedReadsAloud =>
+      'Потребан је уређај који може да чита наглас';
 
   // Comics (#1420).
   @override

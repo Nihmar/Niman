@@ -5644,6 +5644,9 @@ final class MacedonianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Бара курсор во кружен дијаграм, дијаграм на тек или дијаграм на '
       'секвенца';
+  @override
+  String get commandNeedReadsAloud =>
+      'Потребен е уред што може да чита на глас';
 
   // Comics (#1420).
   @override

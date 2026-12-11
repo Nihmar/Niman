@@ -5634,6 +5634,8 @@ final class CroatianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Zahtijeva kursor u kružnom dijagramu, dijagramu toka ili dijagramu '
       'slijeda';
+  @override
+  String get commandNeedReadsAloud => 'Treba uređaj koji može čitati naglas';
 
   // Comics (#1420).
   @override

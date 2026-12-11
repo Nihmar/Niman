@@ -5658,6 +5658,8 @@ final class SlovenianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Zahteva kazalec v tortnem diagramu, diagramu poteka ali diagramu '
       'zaporedja';
+  @override
+  String get commandNeedReadsAloud => 'Potrebuje napravo, ki zna brati na glas';
 
   // Comics (#1420).
   @override

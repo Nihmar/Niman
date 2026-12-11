@@ -5638,6 +5638,9 @@ final class SlovakStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Vyžaduje kurzor v koláčovom diagrame, vývojovom diagrame alebo diagrame '
       'sekvencie';
+  @override
+  String get commandNeedReadsAloud =>
+      'Vyžaduje zariadenie, ktoré vie čítať nahlas';
 
   // Comics (#1420).
   @override

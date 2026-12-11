@@ -53,6 +53,7 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.openFile ||
   AppCommand.exportNote ||
   AppCommand.recognizeText ||
+  AppCommand.readAloud ||
   AppCommand.closeTab => PaletteGroup.note,
   AppCommand.togglePreview ||
   AppCommand.presentSlides ||

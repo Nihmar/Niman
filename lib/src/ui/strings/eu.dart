@@ -5677,6 +5677,8 @@ final class BasqueStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Kurtsorea sektore-diagrama, fluxu-diagrama edo sekuentzia-diagrama '
       'batean behar du';
+  @override
+  String get commandNeedReadsAloud => 'Ozen irakur dezakeen gailu bat behar du';
 
   // Comics (#1420).
   @override

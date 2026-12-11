@@ -5720,6 +5720,8 @@ final class GermanStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Erfordert den Cursor in einem Kreisdiagramm, Flussdiagramm oder '
       'Sequenzdiagramm';
+  @override
+  String get commandNeedReadsAloud => 'Braucht ein Gerät, das vorlesen kann';
 
   // Comics (#1420).
   @override

@@ -5686,6 +5686,9 @@ final class PolishStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Wymaga kursora w wykresie kołowym, schemacie blokowym lub diagramie '
       'sekwencji';
+  @override
+  String get commandNeedReadsAloud =>
+      'Wymaga urządzenia, które potrafi czytać na głos';
 
   // Comics (#1420).
   @override

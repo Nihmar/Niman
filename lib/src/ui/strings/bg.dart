@@ -5633,6 +5633,9 @@ final class BulgarianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Изисква курсор в кръгова диаграма, блок-схема или диаграма на '
       'последователност';
+  @override
+  String get commandNeedReadsAloud =>
+      'Изисква устройство, което може да чете на глас';
 
   // Comics (#1420).
   @override

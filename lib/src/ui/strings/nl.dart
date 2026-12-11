@@ -5674,6 +5674,8 @@ final class DutchStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Vereist de cursor in een taartdiagram, stroomdiagram of '
       'sequentiediagram';
+  @override
+  String get commandNeedReadsAloud => 'Vereist een apparaat dat kan voorlezen';
 
   // Comics (#1420).
   @override

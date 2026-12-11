@@ -5604,6 +5604,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Krefst bendils í skífuriti, flæðiriti eða runuriti';
+  @override
+  String get commandNeedReadsAloud => 'Þarf tæki sem getur lesið upphátt';
 
   // Comics (#1420).
   @override

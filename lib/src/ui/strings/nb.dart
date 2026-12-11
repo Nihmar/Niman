@@ -5592,6 +5592,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Krever markøren i et kakediagram, flytdiagram eller sekvensdiagram';
+  @override
+  String get commandNeedReadsAloud => 'Krever en enhet som kan lese høyt';
 
   // Comics (#1420).
   @override

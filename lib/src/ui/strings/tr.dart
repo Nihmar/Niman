@@ -5568,6 +5568,9 @@ final class TurkishStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'İmlecin bir pasta grafiğinde, akış şemasında veya sekans diyagramında '
       'olmasını gerektirir';
+  @override
+  String get commandNeedReadsAloud =>
+      'Yüksek sesle okuyabilen bir cihaz gerekir';
 
   // Comics (#1420).
   @override

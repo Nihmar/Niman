@@ -10,12 +10,14 @@ import 'package:niman/src/app.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
+import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/palette/command_needs.dart';
 import 'package:niman/src/ui/palette/command_palette.dart';
 import 'package:niman/src/ui/window_controller.dart';
 
 import '../fakes/fake_library_session.dart';
+import '../fakes/fake_read_aloud_engine.dart';
 import '../fakes/fake_todo_source.dart';
 import '../fakes/fake_window_controller.dart';
 import '../fakes/shell_harness.dart';
@@ -27,6 +29,11 @@ void main() {
   setUp(() {
     controller = FakeLibrarySession();
     filePicker = useFakeFilePicker();
+    // The voice is the platform's: a fake one, so the table reads the same
+    // on every host (#1476).
+    final platform = ReadAloudEngine.platform;
+    ReadAloudEngine.platform = FakeReadAloudEngine();
+    addTearDown(() => ReadAloudEngine.platform = platform);
   });
 
   Future<void> pumpAt(WidgetTester tester, Size size) async {
@@ -164,6 +171,7 @@ void main() {
         CommandNeed.notInZen,
         CommandNeed.desktop,
         CommandNeed.proseNote,
+        CommandNeed.readsAloud,
       }),
     );
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
@@ -184,6 +192,7 @@ void main() {
         CommandNeed.previewToggle,
         CommandNeed.twoEditors,
         CommandNeed.proseNote,
+        CommandNeed.readsAloud,
         // Of no type: it can be made a deck (#533).
         CommandNeed.plainNote,
         // In an editor, which the line commands (#1391) work in.
@@ -213,6 +222,7 @@ void main() {
         CommandNeed.zenRoom,
         CommandNeed.twoEditors,
         CommandNeed.proseNote,
+        CommandNeed.readsAloud,
       }),
     );
   });

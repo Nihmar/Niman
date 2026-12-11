@@ -5643,6 +5643,9 @@ final class GalicianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Require o cursor nun gráfico circular, un fluxograma ou un diagrama de '
       'secuencia';
+  @override
+  String get commandNeedReadsAloud =>
+      'Precisa un dispositivo que poida ler en voz alta';
 
   // Comics (#1420).
   @override

@@ -5651,6 +5651,9 @@ final class AlbanianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Kërkon kursorin në një grafik qarkor, një diagramë rrjedhe ose një '
       'diagramë sekuence';
+  @override
+  String get commandNeedReadsAloud =>
+      'Kërkon një pajisje që mund të lexojë me zë';
 
   // Comics (#1420).
   @override

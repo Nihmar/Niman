@@ -5760,6 +5760,9 @@ final class FrenchStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Nécessite le curseur dans un camembert, un logigramme ou un diagramme '
       'de séquence';
+  @override
+  String get commandNeedReadsAloud =>
+      'Nécessite un appareil capable de lire à voix haute';
 
   // Comics (#1420).
   @override

@@ -5642,6 +5642,8 @@ final class FinnishStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Vaatii kohdistimen ympyräkaaviossa, vuokaaviossa tai sekvenssikaaviossa';
+  @override
+  String get commandNeedReadsAloud => 'Vaatii laitteen, joka osaa lukea ääneen';
 
   // Comics (#1420).
   @override

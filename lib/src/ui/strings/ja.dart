@@ -5184,6 +5184,8 @@ final class JapaneseStrings extends Strings {
       'ビジュアルエディタは、この図を描かれているとおりに書き戻せませんでした。';
   @override
   String get commandNeedDiagramAtCaret => '円グラフ、フローチャート、シーケンス図の中にカーソルが必要です';
+  @override
+  String get commandNeedReadsAloud => '読み上げに対応した端末が必要です';
 
   // Comics (#1420).
   @override

@@ -5633,6 +5633,8 @@ final class BosnianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Zahtijeva kursor u kružnom dijagramu, dijagramu toka ili dijagramu '
       'sekvence';
+  @override
+  String get commandNeedReadsAloud => 'Treba uređaj koji može čitati naglas';
 
   // Comics (#1420).
   @override

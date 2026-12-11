@@ -5690,6 +5690,9 @@ final class CatalanStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Cal el cursor en un diagrama circular, un diagrama de flux o un '
       'diagrama de seqüència';
+  @override
+  String get commandNeedReadsAloud =>
+      'Cal un dispositiu que pugui llegir en veu alta';
 
   // Comics (#1420).
   @override
