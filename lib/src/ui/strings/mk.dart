@@ -2915,6 +2915,21 @@ final class MacedonianStrings extends Strings {
       'Папката мора да постои. Копирајте ја адресата како што ја '
       'прикажува серверот.';
   @override
+  String get syncBackendWebdav => 'WebDAV сервер';
+  @override
+  String get syncBackendFolder => 'Локална папка';
+  @override
+  String get syncFolderLabel => 'Папка';
+  @override
+  String get syncFolderChoose => 'Избери папка…';
+  @override
+  String get syncFolderHint =>
+      'Папка на овој уред што друга алатка ја одржува синхронизирана — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Библиотеката се '
+      'синхронизира со неа како со сервер.';
+  @override
+  String get syncFolderRequired => 'Прво изберете папка';
+  @override
   String get syncHttpWarning =>
       'Нешифрирана врска: во ред е преку VPN или во локална '
       'мрежа.';

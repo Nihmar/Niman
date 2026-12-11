@@ -2930,6 +2930,21 @@ final class DutchStrings extends Strings {
       'De map moet al bestaan. Kopieer het adres zoals de server '
       'het toont.';
   @override
+  String get syncBackendWebdav => 'WebDAV-server';
+  @override
+  String get syncBackendFolder => 'Lokale map';
+  @override
+  String get syncFolderLabel => 'Map';
+  @override
+  String get syncFolderChoose => 'Kies een map…';
+  @override
+  String get syncFolderHint =>
+      'Een map op dit apparaat die een ander programma gesynchroniseerd houdt '
+      '— Syncthing, Dropbox, OneDrive, Google Drive. De bibliotheek wordt '
+      'ermee gesynchroniseerd zoals met een server.';
+  @override
+  String get syncFolderRequired => 'Kies eerst een map';
+  @override
   String get syncHttpWarning =>
       'Onversleutelde verbinding: prima via een VPN of op je '
       'lokale netwerk.';

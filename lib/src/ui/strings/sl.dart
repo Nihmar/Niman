@@ -2892,6 +2892,21 @@ final class SlovenianStrings extends Strings {
       'Mapa mora obstajati. Naslov kopirajte tako, kot ga '
       'prikazuje strežnik.';
   @override
+  String get syncBackendWebdav => 'Strežnik WebDAV';
+  @override
+  String get syncBackendFolder => 'Lokalna mapa';
+  @override
+  String get syncFolderLabel => 'Mapa';
+  @override
+  String get syncFolderChoose => 'Izberi mapo…';
+  @override
+  String get syncFolderHint =>
+      'Mapa na tej napravi, ki jo sinhronizirano ohranja drugo orodje — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Knjižnica se z njo '
+      'sinhronizira kot s strežnikom.';
+  @override
+  String get syncFolderRequired => 'Najprej izberite mapo';
+  @override
   String get syncHttpWarning =>
       'Nešifrirana povezava: v redu prek VPN ali v lokalnem '
       'omrežju.';

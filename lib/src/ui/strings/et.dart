@@ -2863,6 +2863,21 @@ final class EstonianStrings extends Strings {
       'Kaust peab olemas olema. Kopeeri aadress nii, nagu server '
       'seda näitab.';
   @override
+  String get syncBackendWebdav => 'WebDAV-server';
+  @override
+  String get syncBackendFolder => 'Kohalik kaust';
+  @override
+  String get syncFolderLabel => 'Kaust';
+  @override
+  String get syncFolderChoose => 'Vali kaust…';
+  @override
+  String get syncFolderHint =>
+      'Selle seadme kaust, mida mõni teine tööriist sünkroonis hoiab — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Teek sünkroonitakse sellega '
+      'nagu serveriga.';
+  @override
+  String get syncFolderRequired => 'Vali esmalt kaust';
+  @override
   String get syncHttpWarning =>
       'Krüptimata ühendus: sobib VPN-i kaudu või kohtvõrgus.';
   @override

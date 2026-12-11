@@ -1,6 +1,7 @@
-// The strings of the flashcards, journal and calendar round (#1483, #1484,
-// #1486, #1491): every language answers each of them, and none answers the
-// English text.
+// The strings of the flashcards, journal, calendar and sync round (#1483,
+// #1484, #1486, #1491, #1493): every language answers each of them, and none
+// answers the English text. (`WebDAV server` is a name, and some languages
+// keep it.)
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -42,6 +43,10 @@ void main() {
     'icsExportAll': () => AppStrings.icsExportAll,
     'icsExportRange': () => AppStrings.icsExportRange,
     'icsExportQuestion': () => AppStrings.icsExportQuestion,
+    'syncBackendFolder': () => AppStrings.syncBackendFolder,
+    'syncFolderChoose': () => AppStrings.syncFolderChoose,
+    'syncFolderHint': () => AppStrings.syncFolderHint,
+    'syncFolderRequired': () => AppStrings.syncFolderRequired,
   };
 
   test('no language answers the English text', () {

@@ -2916,6 +2916,21 @@ final class BulgarianStrings extends Strings {
       'Папката трябва да съществува. Копирайте адреса така, '
       'както го показва сървърът.';
   @override
+  String get syncBackendWebdav => 'WebDAV сървър';
+  @override
+  String get syncBackendFolder => 'Локална папка';
+  @override
+  String get syncFolderLabel => 'Папка';
+  @override
+  String get syncFolderChoose => 'Избор на папка…';
+  @override
+  String get syncFolderHint =>
+      'Папка на това устройство, която друго приложение държи синхронизирана — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Библиотеката се '
+      'синхронизира с нея като със сървър.';
+  @override
+  String get syncFolderRequired => 'Първо изберете папка';
+  @override
   String get syncHttpWarning =>
       'Нешифрована връзка: подходяща през VPN или в локалната ви '
       'мрежа.';

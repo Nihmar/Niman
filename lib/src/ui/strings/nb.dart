@@ -2880,6 +2880,21 @@ final class NorwegianStrings extends Strings {
   String get syncUrlHint =>
       'Mappen må finnes. Kopier adressen slik serveren viser den.';
   @override
+  String get syncBackendWebdav => 'WebDAV-server';
+  @override
+  String get syncBackendFolder => 'Lokal mappe';
+  @override
+  String get syncFolderLabel => 'Mappe';
+  @override
+  String get syncFolderChoose => 'Velg en mappe…';
+  @override
+  String get syncFolderHint =>
+      'En mappe på denne enheten som et annet verktøy holder synkronisert — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteket synkroniseres '
+      'med den som med en server.';
+  @override
+  String get syncFolderRequired => 'Velg en mappe først';
+  @override
   String get syncHttpWarning =>
       'Ukryptert tilkobling: greit over VPN eller på det lokale '
       'nettverket.';

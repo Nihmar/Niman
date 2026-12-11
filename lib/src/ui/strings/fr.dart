@@ -2979,6 +2979,21 @@ final class FrenchStrings extends Strings {
       'Le dossier doit exister. Copiez l’adresse telle que le '
       'serveur l’affiche.';
   @override
+  String get syncBackendWebdav => 'Serveur WebDAV';
+  @override
+  String get syncBackendFolder => 'Dossier local';
+  @override
+  String get syncFolderLabel => 'Dossier';
+  @override
+  String get syncFolderChoose => 'Choisir un dossier…';
+  @override
+  String get syncFolderHint =>
+      "Un dossier de cet appareil qu'un autre outil garde synchronisé — "
+      'Syncthing, Dropbox, OneDrive, Google Drive. La bibliothèque se '
+      'synchronise avec lui comme avec un serveur.';
+  @override
+  String get syncFolderRequired => "Choisissez d'abord un dossier";
+  @override
   String get syncHttpWarning =>
       'Connexion non chiffrée : acceptable via un VPN ou sur '
       'votre réseau local.';

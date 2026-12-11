@@ -2936,6 +2936,21 @@ final class RomanianStrings extends Strings {
       'Dosarul trebuie să existe. Copiază adresa așa cum o arată '
       'serverul.';
   @override
+  String get syncBackendWebdav => 'Server WebDAV';
+  @override
+  String get syncBackendFolder => 'Dosar local';
+  @override
+  String get syncFolderLabel => 'Dosar';
+  @override
+  String get syncFolderChoose => 'Alege un dosar…';
+  @override
+  String get syncFolderHint =>
+      'Un dosar de pe acest dispozitiv pe care un alt instrument îl ține '
+      'sincronizat — Syncthing, Dropbox, OneDrive, Google Drive. Biblioteca se '
+      'sincronizează cu el ca cu un server.';
+  @override
+  String get syncFolderRequired => 'Alege mai întâi un dosar';
+  @override
   String get syncHttpWarning =>
       'Conexiune necriptată: e în regulă prin VPN sau în rețeaua '
       'locală.';

@@ -2864,6 +2864,21 @@ final class EnglishStrings extends Strings {
       'The folder must exist. Copy the address as the server '
       'shows it.';
   @override
+  String get syncBackendWebdav => 'WebDAV server';
+  @override
+  String get syncBackendFolder => 'Local folder';
+  @override
+  String get syncFolderLabel => 'Folder';
+  @override
+  String get syncFolderChoose => 'Choose a folder…';
+  @override
+  String get syncFolderHint =>
+      'A folder on this device that another tool keeps in sync — Syncthing, '
+      'Dropbox, OneDrive, Google Drive. The library is synced with it as with '
+      'a server.';
+  @override
+  String get syncFolderRequired => 'Choose a folder first';
+  @override
   String get syncHttpWarning =>
       'Unencrypted connection: fine over a VPN or on your local '
       'network.';

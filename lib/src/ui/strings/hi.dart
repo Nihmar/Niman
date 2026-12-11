@@ -2859,6 +2859,21 @@ final class HindiStrings extends Strings {
       'फ़ोल्डर पहले से मौजूद होना चाहिए। पता वैसे ही कॉपी करें '
       'जैसे सर्वर उसे दिखाता है।';
   @override
+  String get syncBackendWebdav => 'WebDAV सर्वर';
+  @override
+  String get syncBackendFolder => 'स्थानीय फ़ोल्डर';
+  @override
+  String get syncFolderLabel => 'फ़ोल्डर';
+  @override
+  String get syncFolderChoose => 'फ़ोल्डर चुनें…';
+  @override
+  String get syncFolderHint =>
+      'इस डिवाइस का एक फ़ोल्डर जिसे कोई और टूल सिंक में रखता है — Syncthing, '
+      'Dropbox, OneDrive, Google Drive। लाइब्रेरी इसके साथ वैसे ही सिंक होती '
+      'है जैसे सर्वर के साथ।';
+  @override
+  String get syncFolderRequired => 'पहले एक फ़ोल्डर चुनें';
+  @override
   String get syncHttpWarning =>
       'बिना एन्क्रिप्शन का कनेक्शन: VPN पर या आपके लोकल नेटवर्क '
       'में ठीक है।';

@@ -2913,6 +2913,21 @@ final class GalicianStrings extends Strings {
       'O cartafol debe existir. Copia o enderezo tal como o '
       'mostra o servidor.';
   @override
+  String get syncBackendWebdav => 'Servidor WebDAV';
+  @override
+  String get syncBackendFolder => 'Cartafol local';
+  @override
+  String get syncFolderLabel => 'Cartafol';
+  @override
+  String get syncFolderChoose => 'Escoller un cartafol…';
+  @override
+  String get syncFolderHint =>
+      'Un cartafol deste dispositivo que outra ferramenta mantén sincronizado '
+      '— Syncthing, Dropbox, OneDrive, Google Drive. A biblioteca sincronízase '
+      'con el como cun servidor.';
+  @override
+  String get syncFolderRequired => 'Escolle primeiro un cartafol';
+  @override
   String get syncHttpWarning =>
       'Conexión sen cifrar: vale nunha VPN ou na túa rede local.';
   @override

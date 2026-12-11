@@ -2903,6 +2903,21 @@ final class BelarusianStrings extends Strings {
       'Папка павінна існаваць. Скапіруйце адрас так, як яго '
       'паказвае сервер.';
   @override
+  String get syncBackendWebdav => 'Сервер WebDAV';
+  @override
+  String get syncBackendFolder => 'Лакальная папка';
+  @override
+  String get syncFolderLabel => 'Папка';
+  @override
+  String get syncFolderChoose => 'Выбраць папку…';
+  @override
+  String get syncFolderHint =>
+      'Папка на гэтай прыладзе, якую сінхранізуе іншая праграма — Syncthing, '
+      'Dropbox, OneDrive, Google Drive. Бібліятэка сінхранізуецца з ёй, як з '
+      'серверам.';
+  @override
+  String get syncFolderRequired => 'Спачатку выберыце папку';
+  @override
   String get syncHttpWarning =>
       'Незашыфраванае злучэнне: падыходзіць праз VPN або ў '
       'лакальнай сетцы.';

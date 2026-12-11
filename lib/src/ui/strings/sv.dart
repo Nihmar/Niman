@@ -2910,6 +2910,21 @@ final class SwedishStrings extends Strings {
       'Mappen måste finnas. Kopiera adressen så som servern '
       'visar den.';
   @override
+  String get syncBackendWebdav => 'WebDAV-server';
+  @override
+  String get syncBackendFolder => 'Lokal mapp';
+  @override
+  String get syncFolderLabel => 'Mapp';
+  @override
+  String get syncFolderChoose => 'Välj en mapp…';
+  @override
+  String get syncFolderHint =>
+      'En mapp på den här enheten som ett annat verktyg håller synkroniserad — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteket synkroniseras '
+      'med den som med en server.';
+  @override
+  String get syncFolderRequired => 'Välj en mapp först';
+  @override
   String get syncHttpWarning =>
       'Okrypterad anslutning: okej via VPN eller i ditt lokala '
       'nätverk.';

@@ -2924,6 +2924,21 @@ final class ItalianStrings extends Strings {
       "La cartella deve esistere. Copia l'indirizzo come lo "
       'mostra il server.';
   @override
+  String get syncBackendWebdav => 'Server WebDAV';
+  @override
+  String get syncBackendFolder => 'Cartella locale';
+  @override
+  String get syncFolderLabel => 'Cartella';
+  @override
+  String get syncFolderChoose => 'Scegli una cartella…';
+  @override
+  String get syncFolderHint =>
+      'Una cartella di questo dispositivo che un altro strumento tiene '
+      'sincronizzata — Syncthing, Dropbox, OneDrive, Google Drive. La libreria '
+      'si sincronizza con essa come con un server.';
+  @override
+  String get syncFolderRequired => 'Scegli prima una cartella';
+  @override
   String get syncHttpWarning =>
       'Connessione non cifrata: va bene in VPN o in rete locale.';
   @override

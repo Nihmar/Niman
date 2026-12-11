@@ -2991,6 +2991,21 @@ final class GreekStrings extends Strings {
       'Ο φάκελος πρέπει να υπάρχει. Αντιγράψτε τη διεύθυνση όπως '
       'τη δείχνει ο διακομιστής.';
   @override
+  String get syncBackendWebdav => 'Διακομιστής WebDAV';
+  @override
+  String get syncBackendFolder => 'Τοπικός φάκελος';
+  @override
+  String get syncFolderLabel => 'Φάκελος';
+  @override
+  String get syncFolderChoose => 'Επιλογή φακέλου…';
+  @override
+  String get syncFolderHint =>
+      'Ένας φάκελος σε αυτή τη συσκευή που τον συγχρονίζει άλλο εργαλείο — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Η βιβλιοθήκη συγχρονίζεται '
+      'μαζί του όπως με έναν διακομιστή.';
+  @override
+  String get syncFolderRequired => 'Επιλέξτε πρώτα έναν φάκελο';
+  @override
   String get syncHttpWarning =>
       'Μη κρυπτογραφημένη σύνδεση: εντάξει μέσω VPN ή στο τοπικό '
       'σας δίκτυο.';

@@ -2917,6 +2917,21 @@ final class BasqueStrings extends Strings {
       'Karpetak existitu behar du. Kopiatu helbidea zerbitzariak '
       'erakusten duen bezala.';
   @override
+  String get syncBackendWebdav => 'WebDAV zerbitzaria';
+  @override
+  String get syncBackendFolder => 'Karpeta lokala';
+  @override
+  String get syncFolderLabel => 'Karpeta';
+  @override
+  String get syncFolderChoose => 'Aukeratu karpeta…';
+  @override
+  String get syncFolderHint =>
+      'Gailu honetako karpeta bat, beste tresna batek sinkronizatuta '
+      'mantentzen duena — Syncthing, Dropbox, OneDrive, Google Drive. '
+      'Liburutegia zerbitzari batekin bezala sinkronizatzen da harekin.';
+  @override
+  String get syncFolderRequired => 'Aukeratu lehenik karpeta bat';
+  @override
   String get syncHttpWarning =>
       'Zifratu gabeko konexioa: ondo dago VPN baten bidez edo '
       'sare lokalean.';

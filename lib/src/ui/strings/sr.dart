@@ -2901,6 +2901,21 @@ final class SerbianStrings extends Strings {
       'Фасцикла мора да постоји. Копирајте адресу онако како је '
       'приказује сервер.';
   @override
+  String get syncBackendWebdav => 'WebDAV server';
+  @override
+  String get syncBackendFolder => 'Lokalni folder';
+  @override
+  String get syncFolderLabel => 'Folder';
+  @override
+  String get syncFolderChoose => 'Izaberi folder…';
+  @override
+  String get syncFolderHint =>
+      'Folder na ovom uređaju koji drugi alat drži sinhronizovanim — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteka se sa njim '
+      'sinhronizuje kao sa serverom.';
+  @override
+  String get syncFolderRequired => 'Prvo izaberite folder';
+  @override
   String get syncHttpWarning =>
       'Нешифрована веза: у реду уз VPN или у локалној мрежи.';
   @override

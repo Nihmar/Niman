@@ -2883,6 +2883,21 @@ final class CzechStrings extends Strings {
       'Složka musí existovat. Zkopírujte adresu tak, jak ji '
       'zobrazuje server.';
   @override
+  String get syncBackendWebdav => 'Server WebDAV';
+  @override
+  String get syncBackendFolder => 'Místní složka';
+  @override
+  String get syncFolderLabel => 'Složka';
+  @override
+  String get syncFolderChoose => 'Vybrat složku…';
+  @override
+  String get syncFolderHint =>
+      'Složka na tomto zařízení, kterou synchronizuje jiný nástroj — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Knihovna se s ní '
+      'synchronizuje jako se serverem.';
+  @override
+  String get syncFolderRequired => 'Nejdřív vyberte složku';
+  @override
   String get syncHttpWarning =>
       'Nešifrované připojení: v pořádku přes VPN nebo v místní '
       'síti.';

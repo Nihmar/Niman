@@ -2902,6 +2902,21 @@ final class BosnianStrings extends Strings {
       'Mapa mora postojati. Kopiraj adresu onako kako je server '
       'prikazuje.';
   @override
+  String get syncBackendWebdav => 'WebDAV server';
+  @override
+  String get syncBackendFolder => 'Lokalni folder';
+  @override
+  String get syncFolderLabel => 'Folder';
+  @override
+  String get syncFolderChoose => 'Odaberi folder…';
+  @override
+  String get syncFolderHint =>
+      'Folder na ovom uređaju koji druga aplikacija drži sinhronizovanim — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteka se s njim '
+      'sinhronizuje kao sa serverom.';
+  @override
+  String get syncFolderRequired => 'Prvo odaberite folder';
+  @override
   String get syncHttpWarning =>
       'Nešifrovana veza: u redu preko VPN-a ili u tvojoj '
       'lokalnoj mreži.';

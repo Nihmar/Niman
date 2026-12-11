@@ -2933,6 +2933,21 @@ final class SpanishStrings extends Strings {
       'La carpeta debe existir. Copia la dirección tal como la '
       'muestra el servidor.';
   @override
+  String get syncBackendWebdav => 'Servidor WebDAV';
+  @override
+  String get syncBackendFolder => 'Carpeta local';
+  @override
+  String get syncFolderLabel => 'Carpeta';
+  @override
+  String get syncFolderChoose => 'Elegir una carpeta…';
+  @override
+  String get syncFolderHint =>
+      'Una carpeta de este dispositivo que otra herramienta mantiene '
+      'sincronizada — Syncthing, Dropbox, OneDrive, Google Drive. La '
+      'biblioteca se sincroniza con ella como con un servidor.';
+  @override
+  String get syncFolderRequired => 'Elige primero una carpeta';
+  @override
   String get syncHttpWarning =>
       'Conexión sin cifrar: está bien en una VPN o en tu red '
       'local.';

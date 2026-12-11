@@ -668,6 +668,40 @@ it read and keeps the server's longest `Retry-After` on the report.
 Parallel transfers are built (#1107) and so is skipping unchanged folders
 (#1492, below); not yet: pruning remote folders left empty.
 
+#### A folder on this device as the destination (#1493)
+
+The second backend is a **folder on disk that another tool keeps in sync**
+(Syncthing, Dropbox, OneDrive, Google Drive). It goes behind the engine
+without a second engine: the folder is served as the WebDAV server the engine
+already speaks to, on the loopback, and everything else — the planner, the
+conflict screen and merges, the record merges, the transfers' worker
+isolates, the probe, the queue — runs unchanged. Decided with the user,
+2026-12-11: a local folder first, not S3 or a cloud drive.
+
+- **The address** is a `file:` URL of the folder in the destination row's
+  `url` (`lib/src/sync/local/local_destination.dart`): no column, no table.
+- **The server** (`local_folder_server.dart`) is `dart:io` on an isolate of
+  its own (the disk is not the UI isolate's), bound to `127.0.0.1` with a
+  Basic password drawn at random per server, kept by `LocalFolderHost` for the
+  engine's life and restarted when the folder changes. It answers `OPTIONS`,
+  `PROPFIND` 0/1, `GET`, `PUT`, `MKCOL`, `DELETE` and `MOVE`; `If-Match` and
+  `If-None-Match: *` are honoured; `X-OC-Mtime` sets the file's time.
+- **ETags** of files are size + mtime (microseconds), strong: an edit by
+  the other tool changes them, a tool that rewrites a file without touching
+  its mtime and size does not (the same limit a server with no ETags has, and
+  the same answer: the plan hashes on doubt). Folders have none, so no
+  collection ETags (#1492 does not skip them: a walk of a local disk is
+  cheap).
+- **Writes are whole**: temp file in the folder, `rename` onto the name; the
+  temp (`*.niman-tmp`) is hidden from listings.
+- **Missing folder = unreachable server**: `SyncAbort.offline`, retried with
+  the scheduler's backoff, not `remoteMissing`, which pauses the sync. At
+  connect (`LocalFolderMissing`) and mid-run (a `WebDavNotFound`).
+- **Settings**: Settings → Sync has the choice, the folder picked with the
+  library picker (so Android's all-files access, and iOS's container, apply);
+  *Test* runs the same probe through a temporary server.
+- **Not done**: S3-compatible storage and a cloud drive's own API.
+
 #### Skipping unchanged folders (#1492)
 
 On a server whose collection ETags change with the subtree (the probe's

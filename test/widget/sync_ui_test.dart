@@ -120,6 +120,31 @@ void main() {
       expect(find.byKey(const Key('sync-overview-card')), findsOneWidget);
     });
 
+    testWidgets('a folder on this device replaces the server fields (#1493)', (
+      tester,
+    ) async {
+      await pumpScreen(tester);
+      expect(find.byKey(const Key('sync-url')), findsOneWidget);
+
+      await tester.tap(find.text('Local folder'));
+      await tester.pump();
+      expect(find.byKey(const Key('sync-url')), findsNothing);
+      expect(find.byKey(const Key('sync-user')), findsNothing);
+      expect(find.byKey(const Key('sync-password')), findsNothing);
+      expect(find.byKey(const Key('sync-folder')), findsOneWidget);
+
+      // Nothing chosen: the test says so instead of going out.
+      await tester.tap(find.byKey(const Key('sync-test')));
+      await tester.pump();
+      expect(find.text('Choose a folder first'), findsOneWidget);
+      expect(sync.calls, isEmpty);
+
+      // Back to a server: its fields are there again, empty.
+      await tester.tap(find.text('WebDAV server'));
+      await tester.pump();
+      expect(find.byKey(const Key('sync-url')), findsOneWidget);
+    });
+
     // #1244: the password is what a save can lose (a keychain that refuses
     // it), and a form that swallowed that left "Save" to be pressed over and
     // over with nothing to show for it.

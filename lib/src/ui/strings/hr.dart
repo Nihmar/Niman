@@ -2897,6 +2897,21 @@ final class CroatianStrings extends Strings {
       'Direktorij mora postojati. Kopiraj adresu kako je '
       'prikazuje poslužitelj.';
   @override
+  String get syncBackendWebdav => 'WebDAV poslužitelj';
+  @override
+  String get syncBackendFolder => 'Lokalna mapa';
+  @override
+  String get syncFolderLabel => 'Mapa';
+  @override
+  String get syncFolderChoose => 'Odaberi mapu…';
+  @override
+  String get syncFolderHint =>
+      'Mapa na ovom uređaju koju drugi alat drži sinkroniziranom — Syncthing, '
+      'Dropbox, OneDrive, Google Drive. Biblioteka se s njom sinkronizira kao '
+      's poslužiteljem.';
+  @override
+  String get syncFolderRequired => 'Najprije odaberite mapu';
+  @override
   String get syncHttpWarning =>
       'Nešifrirana veza: u redu preko VPN-a ili u lokalnoj mreži.';
   @override

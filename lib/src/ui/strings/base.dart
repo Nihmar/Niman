@@ -1672,6 +1672,12 @@ abstract base class Strings {
   String get syncUrlLabel;
   String get syncUrlRequired;
   String get syncUrlHint;
+  String get syncBackendWebdav;
+  String get syncBackendFolder;
+  String get syncFolderLabel;
+  String get syncFolderChoose;
+  String get syncFolderHint;
+  String get syncFolderRequired;
   String get syncHttpWarning;
   String get syncUserLabel;
   String get syncUserHint;

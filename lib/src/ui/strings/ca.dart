@@ -2942,6 +2942,21 @@ final class CatalanStrings extends Strings {
       'La carpeta ha d’existir. Copia l’adreça tal com la mostra '
       'el servidor.';
   @override
+  String get syncBackendWebdav => 'Servidor WebDAV';
+  @override
+  String get syncBackendFolder => 'Carpeta local';
+  @override
+  String get syncFolderLabel => 'Carpeta';
+  @override
+  String get syncFolderChoose => 'Tria una carpeta…';
+  @override
+  String get syncFolderHint =>
+      "Una carpeta d'aquest dispositiu que una altra eina manté sincronitzada "
+      '— Syncthing, Dropbox, OneDrive, Google Drive. La biblioteca es '
+      'sincronitza amb ella com amb un servidor.';
+  @override
+  String get syncFolderRequired => 'Tria primer una carpeta';
+  @override
   String get syncHttpWarning =>
       'Connexió sense xifrar: és correcte en una VPN o a la teva '
       'xarxa local.';

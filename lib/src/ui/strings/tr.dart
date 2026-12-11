@@ -2867,6 +2867,21 @@ final class TurkishStrings extends Strings {
       'Klasör mevcut olmalı. Adresi sunucunun gösterdiği gibi '
       'kopyalayın.';
   @override
+  String get syncBackendWebdav => 'WebDAV sunucusu';
+  @override
+  String get syncBackendFolder => 'Yerel klasör';
+  @override
+  String get syncFolderLabel => 'Klasör';
+  @override
+  String get syncFolderChoose => 'Bir klasör seç…';
+  @override
+  String get syncFolderHint =>
+      'Bu cihazdaki, başka bir aracın eşitlenmiş tuttuğu bir klasör — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Kitaplık onunla bir '
+      'sunucuyla olduğu gibi eşitlenir.';
+  @override
+  String get syncFolderRequired => 'Önce bir klasör seçin';
+  @override
   String get syncHttpWarning =>
       'Şifrelenmemiş bağlantı: VPN üzerinden veya yerel ağda '
       'sorun değil.';

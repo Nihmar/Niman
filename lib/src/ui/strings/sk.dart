@@ -2891,6 +2891,21 @@ final class SlovakStrings extends Strings {
       'Priečinok musí existovať. Skopírujte adresu tak, ako ju '
       'zobrazuje server.';
   @override
+  String get syncBackendWebdav => 'Server WebDAV';
+  @override
+  String get syncBackendFolder => 'Lokálny priečinok';
+  @override
+  String get syncFolderLabel => 'Priečinok';
+  @override
+  String get syncFolderChoose => 'Vybrať priečinok…';
+  @override
+  String get syncFolderHint =>
+      'Priečinok na tomto zariadení, ktorý synchronizuje iný nástroj — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Knižnica sa s ním '
+      'synchronizuje ako so serverom.';
+  @override
+  String get syncFolderRequired => 'Najprv vyberte priečinok';
+  @override
   String get syncHttpWarning =>
       'Nešifrované pripojenie: v poriadku cez VPN alebo v '
       'lokálnej sieti.';

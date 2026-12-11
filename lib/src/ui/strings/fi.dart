@@ -2913,6 +2913,21 @@ final class FinnishStrings extends Strings {
       'Kansion on oltava olemassa. Kopioi osoite sellaisena kuin '
       'palvelin sen näyttää.';
   @override
+  String get syncBackendWebdav => 'WebDAV-palvelin';
+  @override
+  String get syncBackendFolder => 'Paikallinen kansio';
+  @override
+  String get syncFolderLabel => 'Kansio';
+  @override
+  String get syncFolderChoose => 'Valitse kansio…';
+  @override
+  String get syncFolderHint =>
+      'Tämän laitteen kansio, jota toinen työkalu pitää synkronoituna — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Kirjasto synkronoidaan sen '
+      'kanssa kuin palvelimen kanssa.';
+  @override
+  String get syncFolderRequired => 'Valitse ensin kansio';
+  @override
   String get syncHttpWarning =>
       'Salaamaton yhteys: kelpaa VPN:n kautta tai lähiverkossa.';
   @override

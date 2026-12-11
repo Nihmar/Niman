@@ -2927,6 +2927,21 @@ final class PolishStrings extends Strings {
       'Katalog musi istnieć. Skopiuj adres tak, jak pokazuje go '
       'serwer.';
   @override
+  String get syncBackendWebdav => 'Serwer WebDAV';
+  @override
+  String get syncBackendFolder => 'Folder lokalny';
+  @override
+  String get syncFolderLabel => 'Folder';
+  @override
+  String get syncFolderChoose => 'Wybierz folder…';
+  @override
+  String get syncFolderHint =>
+      'Folder na tym urządzeniu, który inne narzędzie utrzymuje '
+      'zsynchronizowany — Syncthing, Dropbox, OneDrive, Google Drive. '
+      'Biblioteka synchronizuje się z nim jak z serwerem.';
+  @override
+  String get syncFolderRequired => 'Najpierw wybierz folder';
+  @override
   String get syncHttpWarning =>
       'Połączenie nieszyfrowane: w porządku przez VPN lub w '
       'sieci lokalnej.';

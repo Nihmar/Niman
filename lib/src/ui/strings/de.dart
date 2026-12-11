@@ -2958,6 +2958,21 @@ final class GermanStrings extends Strings {
       'Der Ordner muss existieren. Kopiere die Adresse so, wie '
       'der Server sie anzeigt.';
   @override
+  String get syncBackendWebdav => 'WebDAV-Server';
+  @override
+  String get syncBackendFolder => 'Lokaler Ordner';
+  @override
+  String get syncFolderLabel => 'Ordner';
+  @override
+  String get syncFolderChoose => 'Ordner wählen …';
+  @override
+  String get syncFolderHint =>
+      'Ein Ordner auf diesem Gerät, den ein anderes Programm synchron hält — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Die Bibliothek wird damit '
+      'wie mit einem Server abgeglichen.';
+  @override
+  String get syncFolderRequired => 'Wähle zuerst einen Ordner';
+  @override
   String get syncHttpWarning =>
       'Unverschlüsselte Verbindung: in Ordnung über VPN oder im '
       'lokalen Netzwerk.';

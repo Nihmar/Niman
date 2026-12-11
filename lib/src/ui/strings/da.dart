@@ -2881,6 +2881,21 @@ final class DanishStrings extends Strings {
       'Mappen skal findes. Kopiér adressen, som serveren viser '
       'den.';
   @override
+  String get syncBackendWebdav => 'WebDAV-server';
+  @override
+  String get syncBackendFolder => 'Lokal mappe';
+  @override
+  String get syncFolderLabel => 'Mappe';
+  @override
+  String get syncFolderChoose => 'Vælg en mappe…';
+  @override
+  String get syncFolderHint =>
+      'En mappe på denne enhed, som et andet værktøj holder synkroniseret — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteket synkroniseres '
+      'med den som med en server.';
+  @override
+  String get syncFolderRequired => 'Vælg først en mappe';
+  @override
   String get syncHttpWarning =>
       'Ukrypteret forbindelse: fint over en VPN eller på dit '
       'lokale netværk.';

@@ -1852,6 +1852,12 @@ final class AppStrings {
   static String get syncUrlLabel => _s.syncUrlLabel;
   static String get syncUrlRequired => _s.syncUrlRequired;
   static String get syncUrlHint => _s.syncUrlHint;
+  static String get syncBackendWebdav => _s.syncBackendWebdav;
+  static String get syncBackendFolder => _s.syncBackendFolder;
+  static String get syncFolderLabel => _s.syncFolderLabel;
+  static String get syncFolderChoose => _s.syncFolderChoose;
+  static String get syncFolderHint => _s.syncFolderHint;
+  static String get syncFolderRequired => _s.syncFolderRequired;
   static String get syncHttpWarning => _s.syncHttpWarning;
   static String get syncUserLabel => _s.syncUserLabel;
   static String get syncUserHint => _s.syncUserHint;

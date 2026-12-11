@@ -2919,6 +2919,21 @@ final class AlbanianStrings extends Strings {
       'Tresa duhet të ekzistojë. Kopjojeni adresën ashtu siç e '
       'shfaq serveri.';
   @override
+  String get syncBackendWebdav => 'Server WebDAV';
+  @override
+  String get syncBackendFolder => 'Dosje lokale';
+  @override
+  String get syncFolderLabel => 'Dosja';
+  @override
+  String get syncFolderChoose => 'Zgjidh një dosje…';
+  @override
+  String get syncFolderHint =>
+      'Një dosje në këtë pajisje që një mjet tjetër e mban të sinkronizuar — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteka sinkronizohet me '
+      'të si me një server.';
+  @override
+  String get syncFolderRequired => 'Zgjidh së pari një dosje';
+  @override
   String get syncHttpWarning =>
       'Lidhje e pakriptuar: në rregull përmes një VPN ose në '
       'rrjetin lokal.';

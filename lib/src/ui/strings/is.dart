@@ -2889,6 +2889,21 @@ final class IcelandicStrings extends Strings {
       'Mappan verður að vera til. Afritaðu slóðina eins og '
       'netþjónninn sýnir hana.';
   @override
+  String get syncBackendWebdav => 'WebDAV-þjónn';
+  @override
+  String get syncBackendFolder => 'Staðbundin mappa';
+  @override
+  String get syncFolderLabel => 'Mappa';
+  @override
+  String get syncFolderChoose => 'Veldu möppu…';
+  @override
+  String get syncFolderHint =>
+      'Mappa á þessu tæki sem annað tól heldur samstilltri — Syncthing, '
+      'Dropbox, OneDrive, Google Drive. Safnið er samstillt við hana eins og '
+      'við þjón.';
+  @override
+  String get syncFolderRequired => 'Veldu fyrst möppu';
+  @override
   String get syncHttpWarning =>
       'Ódulkóðuð tenging: í lagi um VPN eða á staðarnetinu þínu.';
   @override

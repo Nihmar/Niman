@@ -2901,6 +2901,21 @@ final class LithuanianStrings extends Strings {
       'Katalogas turi egzistuoti. Nukopijuokite adresą taip, '
       'kaip jį rodo serveris.';
   @override
+  String get syncBackendWebdav => 'WebDAV serveris';
+  @override
+  String get syncBackendFolder => 'Vietinis aplankas';
+  @override
+  String get syncFolderLabel => 'Aplankas';
+  @override
+  String get syncFolderChoose => 'Pasirinkti aplanką…';
+  @override
+  String get syncFolderHint =>
+      'Šio įrenginio aplankas, kurį sinchronizuotą laiko kita priemonė — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteka su juo '
+      'sinchronizuojama kaip su serveriu.';
+  @override
+  String get syncFolderRequired => 'Pirmiausia pasirinkite aplanką';
+  @override
   String get syncHttpWarning =>
       'Nešifruotas ryšys: tinka per VPN arba vietiniame tinkle.';
   @override

@@ -6,6 +6,9 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/sync/conflict_texts.dart';
+import 'package:niman/src/sync/local/local_destination.dart';
+import 'package:niman/src/sync/local/local_folder_host.dart';
+import 'package:niman/src/sync/local/local_folder_server.dart';
 import 'package:niman/src/sync/reconcile.dart';
 import 'package:niman/src/sync/sync_applier.dart';
 import 'package:niman/src/sync/sync_conflict_merge.dart';
@@ -208,12 +211,40 @@ final class SyncEngine {
     if (destination.username.isNotEmpty && password.isEmpty) {
       throw const SyncFailure(SyncAbort.missingPassword, 'no password stored');
     }
+    // A destination that is a folder on this device (#1493) is served to the
+    // engine as the WebDAV server it already speaks to.
+    final folder = localFolderPath(destination.url);
+    if (folder != null) {
+      final LocalFolderServer server;
+      try {
+        server = await _localFolders.serve(folder);
+      } on LocalFolderMissing catch (e) {
+        // Like a server that cannot be reached: a drive that is not
+        // connected comes back, and the run is retried.
+        throw SyncFailure(SyncAbort.offline, '$e');
+      }
+      return (
+        destination: destination,
+        client: _clientFactory(
+          destination.copyWith(
+            url: server.url.toString(),
+            username: localFolderUser,
+          ),
+          server.password,
+        ),
+      );
+    }
     return (
       destination: destination,
       client: _clientFactory(destination, password),
     );
   }
 
+  final LocalFolderHost _localFolders = LocalFolderHost();
+
+  /// Ends what the engine keeps between runs: the server of a folder
+  /// destination.
+  Future<void> close() => _localFolders.close();
 
   /// The run's bulk transfers: on a worker isolate of their own, unless the
   /// client is over an injected transport, which cannot cross an isolate
@@ -330,7 +361,15 @@ final class SyncEngine {
     } on WebDavAuthFailure catch (e) {
       _abort(report, SyncAbort.authentication, e.message);
     } on WebDavNotFound catch (e) {
-      _abort(report, SyncAbort.remoteMissing, e.message);
+      // A folder that went missing mid-run is a drive that is not there,
+      // not a server that lost the folder: it comes back (#1493).
+      _abort(
+        report,
+        isLocalFolderUrl(connection.destination.url)
+            ? SyncAbort.offline
+            : SyncAbort.remoteMissing,
+        e.message,
+      );
     } on WebDavUnsupported catch (e) {
       _abort(report, SyncAbort.unsupported, e.message);
     } on WebDavRetryable catch (e) {

@@ -2886,6 +2886,20 @@ final class LatvianStrings extends Strings {
       'Katalogam jau jābūt izveidotam. Nokopējiet adresi tā, kā '
       'to rāda serveris.';
   @override
+  String get syncBackendWebdav => 'WebDAV serveris';
+  @override
+  String get syncBackendFolder => 'Vietējā mape';
+  @override
+  String get syncFolderLabel => 'Mape';
+  @override
+  String get syncFolderChoose => 'Izvēlēties mapi…';
+  @override
+  String get syncFolderHint =>
+      'Šīs ierīces mape, ko sinhronizētu uztur cits rīks — Syncthing, Dropbox, '
+      'OneDrive, Google Drive. Bibliotēka ar to sinhronizējas kā ar serveri.';
+  @override
+  String get syncFolderRequired => 'Vispirms izvēlieties mapi';
+  @override
   String get syncHttpWarning =>
       'Nešifrēts savienojums: der caur VPN vai lokālajā tīklā.';
   @override

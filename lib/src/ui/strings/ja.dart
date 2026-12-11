@@ -2701,6 +2701,20 @@ final class JapaneseStrings extends Strings {
   @override
   String get syncUrlHint => 'フォルダは作成済みである必要があります。サーバーに表示されるとおりにアドレスをコピーしてください。';
   @override
+  String get syncBackendWebdav => 'WebDAV サーバー';
+  @override
+  String get syncBackendFolder => 'ローカルフォルダ';
+  @override
+  String get syncFolderLabel => 'フォルダ';
+  @override
+  String get syncFolderChoose => 'フォルダを選ぶ…';
+  @override
+  String get syncFolderHint =>
+      'このデバイス上のフォルダで、別のツール（Syncthing、Dropbox、OneDrive、Google '
+      'Drive）が同期を保っているもの。ライブラリはサーバーと同じようにこのフォルダと同期します。';
+  @override
+  String get syncFolderRequired => '先にフォルダを選んでください';
+  @override
   String get syncHttpWarning => '暗号化されていない接続です。VPN 経由またはローカルネットワーク内なら問題ありません。';
   @override
   String get syncUserLabel => 'ユーザー';

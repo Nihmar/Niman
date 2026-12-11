@@ -2911,6 +2911,21 @@ final class PortugueseStrings extends Strings {
       'A pasta precisa existir. Copie o endereço como o servidor '
       'o mostra.';
   @override
+  String get syncBackendWebdav => 'Servidor WebDAV';
+  @override
+  String get syncBackendFolder => 'Pasta local';
+  @override
+  String get syncFolderLabel => 'Pasta';
+  @override
+  String get syncFolderChoose => 'Escolher uma pasta…';
+  @override
+  String get syncFolderHint =>
+      'Uma pasta deste dispositivo que outra ferramenta mantém sincronizada — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. A biblioteca sincroniza-se '
+      'com ela como com um servidor.';
+  @override
+  String get syncFolderRequired => 'Escolha primeiro uma pasta';
+  @override
   String get syncHttpWarning =>
       'Conexão sem criptografia: tudo bem em uma VPN ou na sua '
       'rede local.';

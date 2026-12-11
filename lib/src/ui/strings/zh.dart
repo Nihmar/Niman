@@ -2636,6 +2636,20 @@ final class ChineseStrings extends Strings {
   @override
   String get syncUrlHint => '文件夹必须已存在。请按服务器显示的样子复制地址。';
   @override
+  String get syncBackendWebdav => 'WebDAV 服务器';
+  @override
+  String get syncBackendFolder => '本地文件夹';
+  @override
+  String get syncFolderLabel => '文件夹';
+  @override
+  String get syncFolderChoose => '选择文件夹…';
+  @override
+  String get syncFolderHint =>
+      '此设备上由其他工具保持同步的文件夹——Syncthing、Dropbox、OneDrive、Google '
+      'Drive。资料库会像与服务器那样与它同步。';
+  @override
+  String get syncFolderRequired => '请先选择文件夹';
+  @override
   String get syncHttpWarning => '未加密的连接：在 VPN 或本地网络中使用没有问题。';
   @override
   String get syncUserLabel => '用户';

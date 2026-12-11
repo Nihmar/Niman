@@ -2913,6 +2913,21 @@ final class HungarianStrings extends Strings {
       'A mappának léteznie kell. Másold ki a címet úgy, ahogy a '
       'szerver mutatja.';
   @override
+  String get syncBackendWebdav => 'WebDAV-kiszolgáló';
+  @override
+  String get syncBackendFolder => 'Helyi mappa';
+  @override
+  String get syncFolderLabel => 'Mappa';
+  @override
+  String get syncFolderChoose => 'Mappa kiválasztása…';
+  @override
+  String get syncFolderHint =>
+      'Ezen az eszközön lévő mappa, amelyet egy másik eszköz szinkronban tart '
+      '— Syncthing, Dropbox, OneDrive, Google Drive. A könyvtár ezzel úgy '
+      'szinkronizál, mint egy kiszolgálóval.';
+  @override
+  String get syncFolderRequired => 'Először válasszon mappát';
+  @override
   String get syncHttpWarning =>
       'Titkosítatlan kapcsolat: VPN-en vagy helyi hálózaton '
       'rendben van.';

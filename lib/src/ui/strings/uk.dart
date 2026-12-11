@@ -2905,6 +2905,21 @@ final class UkrainianStrings extends Strings {
       'Папка має існувати. Скопіюйте адресу так, як її показує '
       'сервер.';
   @override
+  String get syncBackendWebdav => 'Сервер WebDAV';
+  @override
+  String get syncBackendFolder => 'Локальна тека';
+  @override
+  String get syncFolderLabel => 'Тека';
+  @override
+  String get syncFolderChoose => 'Вибрати теку…';
+  @override
+  String get syncFolderHint =>
+      'Тека на цьому пристрої, яку синхронізує інший інструмент — Syncthing, '
+      'Dropbox, OneDrive, Google Drive. Бібліотека синхронізується з нею, як '
+      'із сервером.';
+  @override
+  String get syncFolderRequired => 'Спершу виберіть теку';
+  @override
   String get syncHttpWarning =>
       'Незашифроване з’єднання: прийнятно через VPN або в '
       'локальній мережі.';
