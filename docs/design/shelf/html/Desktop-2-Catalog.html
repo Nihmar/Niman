@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Scaffale — catalogo OPDS, desktop</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1A5FB4}a:hover{color:#134a8c}
+.rl{all:unset;box-sizing:border-box;width:56px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:#5F6368;border-radius:10px;cursor:pointer}
+.sd{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:6px;font-size:13px;color:#2B2D31;cursor:pointer}
+.sd:hover{background:#ECEDEF}
+.chip{all:unset;box-sizing:border-box;height:28px;padding:0 12px;border-radius:14px;border:1px solid #D5D7DA;font-size:12px;color:#3C4043;display:flex;align-items:center;gap:6px;cursor:pointer}
+.btn{all:unset;box-sizing:border-box;height:32px;padding:0 14px;border-radius:8px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #1F1F1F; overflow: hidden">
+  <nav aria-label="Destinazioni" style="width: 72px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 12px; background: #F7F7F8; border-right: 1px solid #E3E4E6">
+    <button class="rl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>File</button>
+    <button class="rl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Cerca</button>
+    <button class="rl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg>Home</button>
+    <button class="rl" aria-current="page" style="color: #123F78; font-weight: 600"><span style="display: flex; width: 48px; height: 28px; border-radius: 14px; background: #D6E3F7; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#123F78" stroke="#123F78" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h4v15H4zM10 5h4v15h-4zM15.5 6.2l3.6-1 3.4 13.6-3.6 1z"></path></svg></span>Scaffale</button>
+    <button class="rl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="14" height="12" rx="2"></rect><path d="M7 5h12a2 2 0 012 2v9"></path></svg>Studio</button>
+  </nav>
+  <aside aria-label="Scaffale e cataloghi" style="width: 248px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; padding: 16px 10px; background: #F7F7F8; border-right: 1px solid #E3E4E6">
+    <button class="sd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h4v15H4zM10 5h4v15h-4zM15.5 6.2l3.6-1 3.4 13.6-3.6 1z"></path></svg><span style="flex: 1">Nella libreria</span><span style="font-size: 12px; color: #5F6368">34</span></button>
+    <div style="margin: 18px 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #5F6368">Cataloghi</div>
+    <button class="sd" style="background: #E4ECF8; color: #123F78; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="#123F78" stroke="#123F78" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"></rect><rect x="3" y="13" width="18" height="7" rx="1.5"></rect></svg>Calibre di casa</button>
+    <button class="sd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"></rect><rect x="3" y="13" width="18" height="7" rx="1.5"></rect></svg>Kavita — fumetti</button>
+    <button class="sd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"></rect><rect x="3" y="13" width="18" height="7" rx="1.5"></rect></svg>Jellyfin</button>
+    <button class="sd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg>Project Gutenberg</button>
+    <button class="sd" style="color: #1A5FB4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Aggiungi catalogo</button>
+  </aside>
+  <main style="flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 20px 32px; gap: 16px; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <button class="btn" aria-label="Indietro" style="width: 32px; padding: 0; justify-content: center; color: #3C4043"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <nav aria-label="Percorso" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #5F6368"><a href="#">Calibre di casa</a><span aria-hidden="true">›</span><a href="#">Autori</a><span aria-hidden="true">›</span><span style="color: #1F1F1F; font-weight: 600">Italo Svevo</span></nav>
+      <span style="flex: 1"></span>
+      <label style="display: flex; align-items: center; gap: 8px; width: 300px; height: 34px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D5D7DA; border-radius: 8px; color: #5F6368"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input placeholder="Cerca in Calibre di casa" style="all: unset; flex: 1; font-size: 13px"></label>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center">
+      <span style="font-size: 12px; color: #5F6368; margin-right: 2px">Ordina</span>
+      <button class="chip" style="background: #E4ECF8; border-color: #B7CBEA; color: #123F78; font-weight: 500">Titolo</button>
+      <button class="chip">Più recenti</button>
+      <span style="width: 1px; height: 20px; background: #E3E4E6; margin: 0 6px"></span>
+      <span style="font-size: 12px; color: #5F6368; margin-right: 2px">Lingua</span>
+      <button class="chip">Tutte</button>
+      <button class="chip">Italiano</button>
+      <span style="flex: 1"></span>
+      <span style="font-size: 12px; color: #5F6368">Le voci e i filtri sono quelli che il server offre</span>
+    </div>
+    <ul aria-label="Libri di Italo Svevo" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid #E3E4E6">
+      
+        <li style="display: flex; align-items: center; gap: 16px; padding: 12px 8px; border-bottom: 1px solid #E3E4E6; background: transparent">
+          <span style="width: 54px; height: 80px; flex-shrink: 0; border-radius: 3px; background: #3E5C3A; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 8px; line-height: 1.2; padding: 6px 5px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">La coscienza di Zeno</span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 14px; font-weight: 600">La coscienza di Zeno</span>
+            <span style="font-size: 12px; color: #5F6368">1923 · EPUB, PDF</span>
+            <span style="font-size: 12px; color: #3C4043; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 640px">Zeno Cosini racconta allo psicanalista la propria vita: il fumo, il padre, il matrimonio, gli affari.</span>
+          </span>
+          
+            <span style="font-size: 12px; color: #2E6B3A; display: flex; align-items: center; gap: 6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Nella libreria</span>
+            <button class="btn" style="border: 1px solid #D5D7DA; color: #1F1F1F">Leggi</button>
+          
+          
+          
+          
+        </li>
+      
+        <li style="display: flex; align-items: center; gap: 16px; padding: 12px 8px; border-bottom: 1px solid #E3E4E6; background: #F4F7FC">
+          <span style="width: 54px; height: 80px; flex-shrink: 0; border-radius: 3px; background: #5A4A6B; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 8px; line-height: 1.2; padding: 6px 5px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Senilità</span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 14px; font-weight: 600">Senilità</span>
+            <span style="font-size: 12px; color: #5F6368">1898 · EPUB</span>
+            <span style="font-size: 12px; color: #3C4043; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 640px">Emilio Brentani, impiegato e scrittore mancato, e il suo amore per Angiolina a Trieste.</span>
+          </span>
+          
+          
+            <button class="btn" style="background: #1A5FB4; color: #FFFFFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Scarica</button>
+          
+          
+          
+        </li>
+      
+        <li style="display: flex; align-items: center; gap: 16px; padding: 12px 8px; border-bottom: 1px solid #E3E4E6; background: transparent">
+          <span style="width: 54px; height: 80px; flex-shrink: 0; border-radius: 3px; background: #6B5A2E; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 8px; line-height: 1.2; padding: 6px 5px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Una vita</span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 14px; font-weight: 600">Una vita</span>
+            <span style="font-size: 12px; color: #5F6368">1892 · EPUB</span>
+            <span style="font-size: 12px; color: #3C4043; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 640px">Il primo romanzo: Alfonso Nitti, impiegato di banca, e la sua inettitudine.</span>
+          </span>
+          
+          
+          
+            <span style="display: flex; flex-direction: column; gap: 5px; width: 150px; font-size: 12px; color: #3C4043">Scaricamento · 42%<span style="display: block; height: 4px; border-radius: 2px; background: #E3E4E6"><span style="display: block; height: 4px; width: 42%; border-radius: 2px; background: #1A5FB4"></span></span></span>
+            <button class="btn" style="border: 1px solid #D5D7DA; color: #1F1F1F">Annulla</button>
+          
+          
+        </li>
+      
+        <li style="display: flex; align-items: center; gap: 16px; padding: 12px 8px; border-bottom: 1px solid #E3E4E6; background: transparent">
+          <span style="width: 54px; height: 80px; flex-shrink: 0; border-radius: 3px; background: #4A5560; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 8px; line-height: 1.2; padding: 6px 5px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Racconti e scritti autobiografici</span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 14px; font-weight: 600">Racconti e scritti autobiografici</span>
+            <span style="font-size: 12px; color: #5F6368">Edizione commerciale · EPUB (Adobe DRM)</span>
+            <span style="font-size: 12px; color: #3C4043; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 640px">Una voce che il server offre solo con un formato protetto.</span>
+          </span>
+          
+          
+          
+          
+            <span style="font-size: 12px; color: #5F6368; display: flex; align-items: center; gap: 6px; max-width: 220px; line-height: 1.35"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="flex-shrink: 0"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 018 0v3"></path></svg>Protetto da DRM (Adobe): Niman non lo può aprire</span>
+            <button class="btn" disabled style="background: #ECEDEF; color: #80868B; cursor: default">Scarica</button>
+          
+        </li>
+      
+        <li style="display: flex; align-items: center; gap: 16px; padding: 12px 8px; border-bottom: 1px solid #E3E4E6; background: transparent">
+          <span style="width: 54px; height: 80px; flex-shrink: 0; border-radius: 3px; background: #2E5B6B; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 8px; line-height: 1.2; padding: 6px 5px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Corto viaggio sentimentale</span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-size: 14px; font-weight: 600">Corto viaggio sentimentale</span>
+            <span style="font-size: 12px; color: #5F6368">1949 · EPUB, AZW3</span>
+            <span style="font-size: 12px; color: #3C4043; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 640px">Il racconto lungo rimasto incompiuto, pubblicato postumo.</span>
+          </span>
+          
+          
+            <button class="btn" style="background: #1A5FB4; color: #FFFFFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Scarica</button>
+          
+          
+          
+        </li>
+      
+    </ul>
+    <div style="display: flex; align-items: center; gap: 10px; font-size: 12px; color: #5F6368; padding: 4px 8px">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 109 9"></path></svg>Carico la pagina successiva del catalogo…
+    </div>
+  </main>
+</div>
+</body>
+</html>
