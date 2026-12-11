@@ -320,15 +320,28 @@ void main() {
   });
 
   group('the service factory', () {
-    test('Android gets the platform service, elsewhere the no-op', () async {
-      final android = createShareInService(isAndroid: true);
-      expect(android, isA<PlatformShareInService>());
-      await android.dispose();
-      expect(createShareInService(isAndroid: false), isA<NoopShareInService>());
-      expect(
-        await createShareInService(isAndroid: false).consumeLaunchRequest(),
-        isNull,
-      );
-    });
+    test(
+      'Android and iOS get the platform service, elsewhere the no-op',
+      () async {
+        final android = createShareInService(isAndroid: true, isIOS: false);
+        expect(android, isA<PlatformShareInService>());
+        await android.dispose();
+        // iOS's share extension leaves its items for the same channel (#1496).
+        final ios = createShareInService(isAndroid: false, isIOS: true);
+        expect(ios, isA<PlatformShareInService>());
+        await ios.dispose();
+        expect(
+          createShareInService(isAndroid: false, isIOS: false),
+          isA<NoopShareInService>(),
+        );
+        expect(
+          await createShareInService(
+            isAndroid: false,
+            isIOS: false,
+          ).consumeLaunchRequest(),
+          isNull,
+        );
+      },
+    );
   });
 }

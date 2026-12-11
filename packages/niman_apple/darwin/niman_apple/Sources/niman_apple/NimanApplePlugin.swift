@@ -61,6 +61,11 @@ public class NimanApplePlugin: NSObject, FlutterPlugin {
       sceneBridge.appChannel = app
       sceneBridge.widgets = widgetBridge
       registrar.addSceneDelegate(sceneBridge)
+      // What the share extension left (#1496): Share → Niman, as Android's
+      // share intents are read over the same channel.
+      let share = FlutterMethodChannel(name: "niman/share", binaryMessenger: messenger)
+      share.setMethodCallHandler(shareInbox.handle)
+      shareInbox.channel = share
       // A sync or a capture under way finishes once the app is left.
       let background = FlutterMethodChannel(name: "niman/background", binaryMessenger: messenger)
       background.setMethodCallHandler(backgroundBridge.handle)
@@ -84,6 +89,7 @@ public class NimanApplePlugin: NSObject, FlutterPlugin {
   #if os(iOS)
     private static let sceneBridge = SceneBridge()
     private static let backgroundBridge = BackgroundBridge()
+    private static let shareInbox = ShareInbox()
     private static let dropBridge = DropBridgeIOS()
   #endif
 

@@ -30,6 +30,8 @@
 		FB414743534818D6A9753CE7 /* NoteWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = E20C7EB2357DBC366D8B5748 /* NoteWidget.swift */; };
 		B9ECF9F1F87178B0EA119714 /* NimanWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF124BBACF32BB0E958046FA /* NimanWidgetsBundle.swift */; };
 		4B049B8CAA1BD060F65AC3D1 /* NimanWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4500FE10ED5B1E230C683F7B /* NimanWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		26450CC3B8D7A731BA7E28F1 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5321A12AB6F2E295CA9FCD8 /* ShareViewController.swift */; };
+		8C13CD36FC17D5EE2992E580 /* NimanShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 99644EDE496A35E5696E6568 /* NimanShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -46,6 +48,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = 7FC4032CBF874FD5FE051B0C;
 			remoteInfo = NimanWidgets;
+		};
+		8F7D695A00B04EEC37FB4A29 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 97C146E61CF9000F007C117D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 68B70891A435D40ACDCA24D1;
+			remoteInfo = NimanShare;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -66,6 +75,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
+				8C13CD36FC17D5EE2992E580 /* NimanShare.appex in Embed Foundation Extensions */,
 				4B049B8CAA1BD060F65AC3D1 /* NimanWidgets.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
@@ -127,6 +137,11 @@
 		E578375073578CBBC4433A34 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7F6EAE2DB2631BD616953BA8 /* NimanWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NimanWidgets.entitlements; sourceTree = "<group>"; };
 		8B21D06DD4B90A57F2F84F83 /* Extension.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Extension.xcconfig; sourceTree = "<group>"; };
+		D5321A12AB6F2E295CA9FCD8 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		99644EDE496A35E5696E6568 /* NimanShare.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NimanShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		2AF3DD1EBB85127317CD2F75 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		2B82B966A930E1A5DD18FDEA /* NimanShare.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NimanShare.entitlements; sourceTree = "<group>"; };
+		C6B17A318AFDCDEF86AA23C3 /* Extension.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Extension.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -148,6 +163,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		4627841BDCE756CF48D458F5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC24A414A83F77685AC846B5 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -189,6 +211,7 @@
 		97C146E51CF9000F007C117D = {
 			isa = PBXGroup;
 			children = (
+				4D86721197C76308F97E92FF /* NimanShare */,
 				EED13B98C912145DE4684F13 /* NimanWidgets */,
 				0921855BFD721EA19D9B18C4 /* NimanWidgets Sources */,
 				9740EEB11CF90186004384FC /* Flutter */,
@@ -203,6 +226,7 @@
 		97C146EF1CF9000F007C117D /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				99644EDE496A35E5696E6568 /* NimanShare.appex */,
 				4500FE10ED5B1E230C683F7B /* NimanWidgets.appex */,
 				97C146EE1CF9000F007C117D /* Runner.app */,
 				331C8081294A63A400263BE5 /* RunnerTests.xctest */,
@@ -282,6 +306,17 @@
 			path = NimanWidgets;
 			sourceTree = "<group>";
 		};
+		4D86721197C76308F97E92FF /* NimanShare */ = {
+			isa = PBXGroup;
+			children = (
+				D5321A12AB6F2E295CA9FCD8 /* ShareViewController.swift */,
+				2AF3DD1EBB85127317CD2F75 /* Info.plist */,
+				2B82B966A930E1A5DD18FDEA /* NimanShare.entitlements */,
+				C6B17A318AFDCDEF86AA23C3 /* Extension.xcconfig */,
+			);
+			path = NimanShare;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -322,6 +357,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				5B6AFFCCF6935B6210343832 /* PBXTargetDependency */,
 				CC65F90A6E930E1051184EE0 /* PBXTargetDependency */,
 			);
 			name = Runner;
@@ -349,6 +385,23 @@
 			productReference = 4500FE10ED5B1E230C683F7B /* NimanWidgets.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		68B70891A435D40ACDCA24D1 /* NimanShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 72709D88F2A10AA3C8BB3422 /* Build configuration list for PBXNativeTarget "NimanShare" */;
+			buildPhases = (
+				0B71079FB0C6CC11F0B842D8 /* Sources */,
+				BC24A414A83F77685AC846B5 /* Frameworks */,
+				659FEDF3F0EE65E185C06F95 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NimanShare;
+			productName = NimanShare;
+			productReference = 99644EDE496A35E5696E6568 /* NimanShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -359,6 +412,9 @@
 				LastUpgradeCheck = 1510;
 				ORGANIZATIONNAME = "";
 				TargetAttributes = {
+					68B70891A435D40ACDCA24D1 = {
+						CreatedOnToolsVersion = 15.0;
+					};
 					7FC4032CBF874FD5FE051B0C = {
 						CreatedOnToolsVersion = 15.0;
 					};
@@ -427,6 +483,7 @@
 				97C146ED1CF9000F007C117D /* Runner */,
 				331C8080294A63A400263BE5 /* RunnerTests */,
 				7FC4032CBF874FD5FE051B0C /* NimanWidgets */,
+				68B70891A435D40ACDCA24D1 /* NimanShare */,
 			);
 		};
 /* End PBXProject section */
@@ -452,6 +509,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		D8258CBBA4F44D0692E5EE12 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		659FEDF3F0EE65E185C06F95 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -612,6 +676,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		0B71079FB0C6CC11F0B842D8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				26450CC3B8D7A731BA7E28F1 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -624,6 +696,11 @@
 			isa = PBXTargetDependency;
 			target = 7FC4032CBF874FD5FE051B0C /* NimanWidgets */;
 			targetProxy = 3F0053C1BEE194AD3C9FC093 /* PBXContainerItemProxy */;
+		};
+		5B6AFFCCF6935B6210343832 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 68B70891A435D40ACDCA24D1 /* NimanShare */;
+			targetProxy = 8F7D695A00B04EEC37FB4A29 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1772,6 +1849,255 @@
 			};
 			name = "Release-beta";
 		};
+		29C52FC7FA6E9A9FD31BF701 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C6B17A318AFDCDEF86AA23C3 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = Niman;
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanShare/NimanShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FB58A34CDBC75C545AD32332 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C6B17A318AFDCDEF86AA23C3 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = Niman;
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanShare/NimanShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		AD9BD5B1DED7D1BFF01546EA /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C6B17A318AFDCDEF86AA23C3 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = Niman;
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanShare/NimanShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Profile;
+		};
+		910F6CD1C906D3502898D2EB /* Debug-official */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C6B17A318AFDCDEF86AA23C3 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = Niman;
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanShare/NimanShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = "Debug-official";
+		};
+		317751DF7849F113CB089120 /* Profile-official */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C6B17A318AFDCDEF86AA23C3 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = Niman;
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanShare/NimanShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = "Profile-official";
+		};
+		669AD083C28D2F07F71EC6E1 /* Release-official */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C6B17A318AFDCDEF86AA23C3 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = Niman;
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanShare/NimanShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = "Release-official";
+		};
+		F6EDB17C491BB0816027418F /* Debug-beta */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C6B17A318AFDCDEF86AA23C3 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = "Niman (Testing)";
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman.beta;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanShare/NimanShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman-beta;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.beta.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = "Debug-beta";
+		};
+		B05ABFC25CC3BCA11CA147CF /* Profile-beta */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C6B17A318AFDCDEF86AA23C3 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = "Niman (Testing)";
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman.beta;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanShare/NimanShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman-beta;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.beta.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = "Profile-beta";
+		};
+		8FDA4076370334F05C266360 /* Release-beta */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C6B17A318AFDCDEF86AA23C3 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = "Niman (Testing)";
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman.beta;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanShare/NimanShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman-beta;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.beta.share;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = "Release-beta";
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1835,6 +2161,22 @@
 				FC3D8E9725371E8F714224CF /* Debug-beta */,
 				798EBCD41886FFF3172EA21B /* Profile-beta */,
 				E1F93DB30967B6BDBF402534 /* Release-beta */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		72709D88F2A10AA3C8BB3422 /* Build configuration list for PBXNativeTarget "NimanShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				29C52FC7FA6E9A9FD31BF701 /* Debug */,
+				FB58A34CDBC75C545AD32332 /* Release */,
+				AD9BD5B1DED7D1BFF01546EA /* Profile */,
+				910F6CD1C906D3502898D2EB /* Debug-official */,
+				317751DF7849F113CB089120 /* Profile-official */,
+				669AD083C28D2F07F71EC6E1 /* Release-official */,
+				F6EDB17C491BB0816027418F /* Debug-beta */,
+				B05ABFC25CC3BCA11CA147CF /* Profile-beta */,
+				8FDA4076370334F05C266360 /* Release-beta */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

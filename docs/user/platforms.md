@@ -450,6 +450,15 @@ page says of Android's screens holds there.
   back; built, untried on a device).
 - **Quick actions:** press and hold the icon (see
   [shortcuts](shortcuts.md)).
+- **Share → Niman** is in the share sheet for text, a web page's address and
+  a file (Markdown, a Notion `.zip`, an `.epub`, HTML). The extension only
+  writes what was shared into a folder Niman and it share, and finishes:
+  Niman takes it **the next time it runs** — when you open it, or bring it to
+  the front — and then does what Android does with the same share: a text
+  goes to the quick note, a page's address to the web capture, a file is
+  imported into the library. Nothing is captured while Niman is closed, and
+  a share sent to the beta app (*Niman (Testing)*) waits for the beta, not for
+  the release. Untried on a device.
 - **Opening a `.md` from Files** or another app's *Share* or *Open in*
   opens it in Niman, in place: a note outside a library opens on its own.
 - **Opening an `.epub` from Files** or another app's *Share* or *Open in*
@@ -500,13 +509,13 @@ page says of Android's screens holds there.
 Written but never tried on a device (the CI builds them and runs the app in
 a simulator; no iPhone has run them):
 
+- **Share → Niman** from other apps — text, files and pages — through a share
+  extension (see [web capture](web-capture.md#on-a-phone) and below);
 - the [home-screen widgets](widgets.md#on-a-mac-and-an-iphone): Todos, Note
   and Study.
 
 Still missing on iOS:
 
-- **Share → Niman** from other apps — text, files and pages — which needs a
-  share extension;
 - a release: TestFlight first, then the App Store.
 
 ## Home

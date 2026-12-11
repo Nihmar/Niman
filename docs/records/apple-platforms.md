@@ -648,7 +648,7 @@ And what the plan did not foresee:
 - **An iPhone and an iPad to test on**: the Mac covers the simulator, not
   the share extension, the widgets or the background limits on a device.
 
-## As built: the widgets and the background top-up (2026-12-11)
+## As built: the widgets, the share extension and the background top-up (2026-12-11)
 
 Written on a Windows host, with no Mac and no device: **the CI's builds are the
 only thing that has compiled this Swift, and no device has run it.** What each
@@ -692,14 +692,34 @@ issue decided where the plan left a choice.
 - **Nothing refreshes at midnight**: the sections are bucketed when the app
   writes them. Android re-pushes from a headless Dart callback; an extension
   has none.
-- **The project**: a target in each pbxproj (`NimanWidgets`), the nine
-  configurations, embedded before the scripts that thin the app, its version
-  from `Generated.xcconfig` alone. See
+- **The project**: two targets in each pbxproj (`NimanWidgets`, and on iOS
+  `NimanShare`), the nine configurations each, embedded before the scripts
+  that thin the app, their version from `Generated.xcconfig` alone. See
   `docs/dev/building.md`. The iOS app got `Runner.entitlements` (the group); the
   Mac's app got none — **a non-sandboxed app writing a group container it is
   not a member of may be asked about it by macOS 15** (untried).
 - **Not tried**: every widget on every surface, the picker's entities, a tap,
   the Mac's group folder under macOS 15, the plugin's `placed` call.
+
+### Share extension (#1496)
+
+- **As the plan said**: the extension captures nothing. It writes each thing
+  shared — text with its subject (a browser puts the page's title there), a
+  page's address, a file — as a folder of the App Group's `share-inbox/`,
+  `item.json` last, and finishes. The app takes the items when it runs (the
+  first as `consumeLaunchRequest`, later ones as `share` as the scene comes to
+  the front), in the payloads Android's share intents send, so `share_in.dart`
+  and the shell's routing (quote, page, quick note, import) are the Android's;
+  only the factory gained iOS. A web page shared is a text with its address; the
+  shell's web capture takes it from there.
+- **Not sent before Dart asks**: the plugin keeps items until
+  `consumeLaunchRequest` has been called once, so one that started the app is
+  not lost to a listener that is not there. An item is taken by removing its
+  `item.json`; the file it names is the importer's to delete.
+- **The Mac has none** (the plan wanted the same extension there); the issue is
+  iOS only.
+- **Not tried**: the share sheet offering Niman, the extension's memory limit on
+  a big file (it copies, it does not read), a share while the app is open.
 
 ### The background top-up (#1490)
 

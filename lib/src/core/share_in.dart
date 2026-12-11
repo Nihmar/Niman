@@ -88,7 +88,7 @@ ShareRequest? shareRequestFrom(Object? payload) {
 
 /// What the shell needs from the platform share layer.
 ///
-/// Implemented by [PlatformShareInService] (Android) and
+/// Implemented by [PlatformShareInService] (Android and iOS) and
 /// [NoopShareInService] (elsewhere), plus a fake in widget tests.
 abstract interface class ShareInService {
   /// Shares arriving while the app runs.
@@ -107,18 +107,20 @@ abstract interface class ShareInService {
   Future<void> dispose();
 }
 
-/// Creates the platform service: the Android share bridge, a no-op
-/// elsewhere (no desktop has a system share sheet; files arrive there
-/// through the association and the drop, #41/#75).
+/// Creates the platform service: the Android share bridge, and on iOS the
+/// share extension's inbox (#1496) over the same channel; a no-op elsewhere
+/// (no desktop has a system share sheet; files arrive there through the
+/// association and the drop, #41/#75).
 ///
-/// [isAndroid] overrides the host platform so a plain test can cover the
-/// branch that does not run here. The books opened with Niman go to
+/// [isAndroid] and [isIOS] override the host platform so a plain test can
+/// cover the branches that do not run here. The books opened with Niman go to
 /// [launches].
 ShareInService createShareInService({
   bool? isAndroid,
+  bool? isIOS,
   LaunchRequests? launches,
 }) {
-  if (isAndroid ?? Platform.isAndroid) {
+  if ((isAndroid ?? Platform.isAndroid) || (isIOS ?? Platform.isIOS)) {
     return PlatformShareInService(launches: launches);
   }
   return const NoopShareInService();
@@ -133,7 +135,9 @@ final shareInServiceProvider = Provider<ShareInService>((ref) {
   return service;
 });
 
-/// Android share-in over the `niman/share` method channel.
+/// Share-in over the `niman/share` method channel: Android's share intents,
+/// and the inbox of iOS's share extension (`ShareInbox.swift`), which sends
+/// the same payloads.
 final class PlatformShareInService implements ShareInService {
   /// Creates the service; [channel] is injected in tests. With [launches],
   /// a book opened with Niman is handed to it to be read; without, it is
