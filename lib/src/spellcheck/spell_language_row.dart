@@ -73,21 +73,25 @@ final class _SpellLanguageRowState extends State<SpellLanguageRow> {
                   ),
                 ),
               ),
-              FutureBuilder<List<String>>(
-                future: _choices,
-                builder: (context, snapshot) {
-                  final tags = <String>{...?snapshot.data, ?current}.toList()
-                    ..sort();
-                  return MenuChoiceButton<String?>(
-                    key: const Key('spell-language'),
-                    value: current,
-                    onChanged: choice.choose,
-                    options: [
-                      (null, AppStrings.spellLanguageAuto),
-                      for (final tag in tags) (tag, tag),
-                    ],
-                  );
-                },
+              // Loose: in the narrowest dock the choice gives up width and
+              // shortens its name rather than pushing the row past the pane.
+              Flexible(
+                child: FutureBuilder<List<String>>(
+                  future: _choices,
+                  builder: (context, snapshot) {
+                    final tags = <String>{...?snapshot.data, ?current}.toList()
+                      ..sort();
+                    return MenuChoiceButton<String?>(
+                      key: const Key('spell-language'),
+                      value: current,
+                      onChanged: choice.choose,
+                      options: [
+                        (null, AppStrings.spellLanguageAuto),
+                        for (final tag in tags) (tag, tag),
+                      ],
+                    );
+                  },
+                ),
               ),
             ],
           ),
