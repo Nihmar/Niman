@@ -59,6 +59,11 @@ dependencies:
   flutter_secure_storage: ^11.0.0
 
   flutter_timezone: ^5.1.0
+  # Read aloud on iOS, macOS and Windows (#1475): the system's own speech
+  # (AVSpeechSynthesizer, the Windows speech API) behind the same engine
+  # interface as Android's. Android keeps its own native service; Linux has
+  # no plugin and speaks through speech-dispatcher.
+  flutter_tts: ^4.2.5
   # The code lexer (D2 of docs/records/unified-surface.md): its grammars colour
   # a fence by its language; the drawing is Niman's.
   highlight: ^0.7.0

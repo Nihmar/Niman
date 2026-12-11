@@ -28,6 +28,7 @@ import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/epub_pane.dart';
+import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/file_marks.dart';
 import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -37,10 +38,16 @@ import '../fakes/epub_builder.dart';
 
 void main() {
   late Directory dir;
-  setUp(() => dir = Directory.systemTemp.createTempSync('niman_epub_pane_'));
+  final engine = ReadAloudEngine.platform;
+  setUp(() {
+    dir = Directory.systemTemp.createTempSync('niman_epub_pane_');
+    // These tests are of the reading, not of a platform's voice.
+    ReadAloudEngine.platform = null;
+  });
   tearDown(() {
     dir.deleteSync(recursive: true);
     EpubLooks.reset();
+    ReadAloudEngine.platform = engine;
   });
 
   Widget pane(

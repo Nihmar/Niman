@@ -675,15 +675,15 @@ library.
   read; the bottom is left to the progress line alone. The text you are
   reading stays where it was as the line comes or goes. A device without
   a battery, or one that cannot read it, shows none.
-- **Reading a book aloud** (Android, for now — see
-  [platforms](platforms.md#reading-a-book-aloud)): *Read aloud* (in the
+- **Reading a book aloud** (on every platform, with the system's voices —
+  see [platforms](platforms.md#reading-a-book-aloud)): *Read aloud* (in the
   book's **⋯** sheet on a phone, a speaker on its row on a tablet) reads
   from the paragraph at the top of the view, and
   *Read aloud from here*, in the menu of a passage selected, from that
   paragraph. The voice is the device's own text-to-speech, in the book's
   language (the device's when the book names none); with no voice
-  installed for it, Niman says so and offers the system's settings to
-  install one, or the default voice. While it reads, a player takes the
+  installed for it, Niman says so and, where the system has a settings page
+  for them (Android), offers it to install one, or the default voice. While it reads, a player takes the
   row's place, and stays on screen when the controls are hidden: where
   the voice is, how far into the chapter along its top edge, then stop,
   the paragraph before and after, play and pause, the
@@ -694,11 +694,12 @@ library.
   paragraphs, list items, quotes; pictures, rules, code and footnote
   marks are skipped, a link reads as its words. A pause keeps the
   sentence, and play says it again; a chapter's end goes on into the
-  next, the book's end stops. It goes on with the screen off and Niman in
-  the background, under a notification with the lock screen's controls;
-  a call, another app's audio or headphones unplugged pause it, and it
-  does not resume by itself. The place kept is the one spoken. Closing
-  the book, or swiping Niman away, stops it.
+  next, the book's end stops. On Android it goes on with the screen off and
+  Niman in the background, under a notification with the lock screen's
+  controls; a call, another app's audio or headphones unplugged pause it, and
+  it does not resume by itself. On the other platforms it reads while Niman
+  is in front. The place kept is the one spoken. Closing the book, or
+  swiping Niman away, stops it.
 - **Anything else** (an audio clip, an archive that is not a comic) does not go
   in the editor: the pane says the file is not a text note, and on
   the desktops and Android offers **Open in default app** right there.

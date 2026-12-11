@@ -228,9 +228,21 @@ Code blocks and tables are not searched.
 
 ## Read aloud (#1276)
 
-Android only, for now (`docs/user/platforms.md`): the other platforms have
-no `ReadAloudEngine` (`ReadAloudEngine.platform` is null) and the row has
-no button.
+Every platform has an engine (`ReadAloudEngine.platform`, #1475;
+`docs/user/platforms.md`). Android's is its own service below; iOS, macOS,
+Windows and Linux go through `QueuedReadAloudEngine`
+(`epub_read_aloud_queue.dart`): the queue, the utterance ids and the events
+the reading is written against live in Dart, over a `SpeechBackend` that
+speaks one sentence and says when it is over — `FlutterTtsBackend` on iOS,
+macOS and Windows (`flutter_tts`, `awaitSpeakCompletion`; the speed is
+`0.5 x rate`, the plugin's scale having 0.5 as normal) and
+`SpeechDispatcherBackend` on Linux (`spd-say -w`, stopped by `spd-say -S`,
+the speed `(rate - 1) x 100`). A platform that does not list its voices
+still reads with its default. There is no notification, no remote command
+and no settings page there (`ReadAloudEngine.hasSettings`), so the voice
+sheet leaves those out. None of the three native paths has run on a device
+yet; `test/unit/read_aloud_system_test.dart` runs the queue and the
+mappings over fakes.
 
 - `lib/src/epub/read_aloud_text.dart` — what is spoken, off the blocks the
   read view draws (`MarkdownReadViewState.readBlocks`): a heading's or a

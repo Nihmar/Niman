@@ -21,6 +21,7 @@ import 'package:niman/src/markdown/render/markdown_read_view.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/ui/epub_pane.dart';
+import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -168,6 +169,10 @@ void main() {
 
   testWidgets('with no library there is still Look up, first, and nothing '
       'else', (tester) async {
+    // A platform with no voice: the menu has nothing of reading aloud.
+    final platform = ReadAloudEngine.platform;
+    ReadAloudEngine.platform = null;
+    addTearDown(() => ReadAloudEngine.platform = platform);
     await pump(tester, book());
     expect(labels(tester), [AppStrings.lookUpAction]);
     await tester.pumpWidget(const SizedBox());

@@ -11,6 +11,8 @@ typedef FakeUtterance = ({int id, String text, bool flush, double rate});
 final class FakeReadAloudEngine implements ReadAloudEngine {
   /// An engine whose language has a voice unless [available] is false.
   new({this.available = true, this.voiceNames = const ['a', 'b']});
+  @override
+  bool get hasSettings => true;
 
   /// Whether the book's language has a voice.
   final bool available;
