@@ -242,6 +242,25 @@ out because nothing measured needs it.
   dropped on the index's changes, as the field keys are refreshed): the
   folder rows are not read again for every query.
 
+- **"Did you mean…" (#1503).** `SearchSource.suggest` asks
+  `WordSuggester.check` (the word is a term or, for the word still being
+  typed, the start of one: nothing is suggested, and the near-terms walk is
+  not run; else the nearest terms) on the vocabulary's isolate; `begin()`
+  ends the questions on, as it does the lookups. `SearchSuggestions` is the
+  screen's collaborator: when a word search has landed with fewer than three
+  results (`suggestBelowResults`) — after its retry inside words, if there was
+  one — and 400 ms pass with no keystroke (`suggestSettle`), it asks for each
+  word of the query that is not a phrase, four at most. A word's replacement
+  is placed by the span the parser now gives each `QueryWord`, so the
+  corrected text is the box's own with the words swapped: filters, phrases and
+  spacing stay as typed. Tapping puts it in the box, which runs it like any
+  typed query. The first term is the nearest, then the one most notes hold;
+  with several words wrong, each takes its own nearest.
+- **The screen's run moved out** (`SearchRunner`): the screen was at the
+  600-line ceiling, so the code that runs a query — a word search, a query
+  of filters, Contains, the retry — and the hit cursor went to their own
+  files.
+
 ## Open
 
 - #1462 on this grammar: the folder scope, the order of a list, recent and

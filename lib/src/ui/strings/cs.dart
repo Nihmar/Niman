@@ -1152,6 +1152,8 @@ final class CzechStrings extends Strings {
   String get searchInsideWordsScan =>
       'Hledat uvnitř slov (čte všechny poznámky)';
   @override
+  String searchDidYouMean(String text) => 'Mysleli jste $text?';
+  @override
   String searchGoal(String scope) => 'Cíl: $scope';
 
   // Replace (T-M3-10).

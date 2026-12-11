@@ -1160,6 +1160,8 @@ final class GalicianStrings extends Strings {
   String get searchInsideWordsScan =>
       'Buscar dentro de palabras (le todas as notas)';
   @override
+  String searchDidYouMean(String text) => 'Querías dicir $text?';
+  @override
   String searchGoal(String scope) => 'Obxectivo $scope';
 
   // Replace (T-M3-10).

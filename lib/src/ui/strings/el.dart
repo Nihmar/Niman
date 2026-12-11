@@ -1183,6 +1183,8 @@ final class GreekStrings extends Strings {
   String get searchInsideWordsScan =>
       'Αναζήτηση μέσα σε λέξεις (διαβάζει όλες τις σημειώσεις)';
   @override
+  String searchDidYouMean(String text) => 'Εννοούσατε $text;';
+  @override
   String searchGoal(String scope) => 'Στόχος: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

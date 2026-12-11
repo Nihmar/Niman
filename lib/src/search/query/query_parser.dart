@@ -140,7 +140,11 @@ final class _QueryParser {
       }
       return _TokenEnd.dropped;
     }
-    final queryWord = QueryWord(word, phrase: phrase);
+    final queryWord = QueryWord(
+      word,
+      phrase: phrase,
+      span: (start: start, end: end),
+    );
     final item = negated
         ? _Item.excluded(queryWord, start: start, end: end)
         : _Item.word(queryWord, start: start, end: end);
@@ -204,7 +208,11 @@ final class _QueryParser {
     // is a plain word: one with something after it is finished.
     if (endsInWord && lastWord != null) {
       final branch = branches.last;
-      branch[branch.length - 1] = QueryWord(branch.last.text, prefix: true);
+      branch[branch.length - 1] = QueryWord(
+        branch.last.text,
+        prefix: true,
+        span: branch.last.span,
+      );
     }
     return SearchQuery(
       text: text,

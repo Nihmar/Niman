@@ -1156,6 +1156,8 @@ final class LithuanianStrings extends Strings {
   String get searchInsideWordsScan =>
       'Ieškoti žodžių viduje (perskaito visas pastabas)';
   @override
+  String searchDidYouMean(String text) => 'Ar turėjote omenyje $text?';
+  @override
   String searchGoal(String scope) => 'Tikslas: $scope';
 
   // Replace (T-M3-10).

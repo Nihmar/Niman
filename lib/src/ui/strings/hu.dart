@@ -1158,6 +1158,8 @@ final class HungarianStrings extends Strings {
   String get searchInsideWordsScan =>
       'Keresés szavakon belül (minden jegyzetet beolvas)';
   @override
+  String searchDidYouMean(String text) => 'Erre gondolt: $text?';
+  @override
   String searchGoal(String scope) => '$scope cél';
 
   // Replace (T-M3-10).

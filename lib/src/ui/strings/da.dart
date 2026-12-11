@@ -1148,6 +1148,8 @@ final class DanishStrings extends Strings {
   @override
   String get searchInsideWordsScan => 'Søg inde i ord (læser alle noter)';
   @override
+  String searchDidYouMean(String text) => 'Mente du $text?';
+  @override
   String searchGoal(String scope) => 'Mål: $scope';
 
   // Replace (T-M3-10).

@@ -1169,6 +1169,8 @@ final class ItalianStrings extends Strings {
   String get searchInsideWordsScan =>
       'Cerca dentro le parole (legge tutte le note)';
   @override
+  String searchDidYouMean(String text) => 'Intendevi $text?';
+  @override
   String searchGoal(String scope) => 'Obiettivo $scope';
 
   // Replace (T-M3-10).

@@ -1141,6 +1141,8 @@ final class HindiStrings extends Strings {
   @override
   String get searchInsideWordsScan => 'शब्दों के अंदर खोजें (सभी नोट पढ़ता है)';
   @override
+  String searchDidYouMean(String text) => 'क्या आपका मतलब $text था?';
+  @override
   String searchGoal(String scope) => '$scope का लक्ष्य';
 
   // Replace (T-M3-10).

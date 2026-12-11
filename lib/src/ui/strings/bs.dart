@@ -1154,6 +1154,8 @@ final class BosnianStrings extends Strings {
   @override
   String get searchInsideWordsScan => 'Traži unutar riječi (čita sve bilješke)';
   @override
+  String searchDidYouMean(String text) => 'Jeste li mislili $text?';
+  @override
   String searchGoal(String scope) => 'Cilj: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

@@ -9,7 +9,7 @@ export 'package:niman/src/search/query/query_filter.dart';
 /// One word or phrase of a query.
 final class QueryWord {
   /// A word, or with `phrase` a `"quoted phrase"`, as [text].
-  const new(this.text, {this.phrase = false, this.prefix = false});
+  const new(this.text, {this.phrase = false, this.prefix = false, this.span});
 
   /// What was typed, without the quotes of a phrase.
   final String text;
@@ -20,6 +20,10 @@ final class QueryWord {
   /// Whether it also matches the words that start with it: the last word
   /// typed, which grows as the box is typed in.
   final bool prefix;
+
+  /// Where it stands in the text typed, quotes and sign included; null for
+  /// a word the parser made up.
+  final QuerySpan? span;
 }
 
 /// What a typed search asks, in the shape the compiler reads

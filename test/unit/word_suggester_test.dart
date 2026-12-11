@@ -153,4 +153,35 @@ void main() {
 
     await expectLater(job.result, throwsA(isA<VocabularyCancelled>()));
   });
+
+  group('check: a word the notes hold has no suggestion', () {
+    test('a term is not mistyped, however near another lies', () async {
+      // `receive` is one edit from nothing here, but `cat` is one from `cart`.
+      final cat = await WordSuggester(runner).check('cat').result;
+      expect(cat.known, isTrue);
+      expect(cat.suggestions, isEmpty);
+      final typo = await WordSuggester(runner).check('recieve').result;
+      expect(typo.known, isFalse);
+      expect(typo.suggestions.first.term, 'receive');
+    });
+
+    test('a word still being typed is held by the term it starts', () async {
+      final started = await WordSuggester(runner)
+          .check('recei', prefix: true)
+          .result;
+      expect(started.known, isTrue);
+      expect(started.suggestions, isEmpty);
+      final whole = await WordSuggester(runner).check('recei').result;
+      expect(whole.known, isFalse);
+    });
+
+    test('it folds the word, and asks nothing of a short or odd one', () async {
+      expect((await WordSuggester(runner).check('CAT').result).known, isTrue);
+      for (final typed in ['ca', 're cieve', 'c++']) {
+        final check = await WordSuggester(runner).check(typed).result;
+        expect(check.known, isFalse, reason: typed);
+        expect(check.suggestions, isEmpty, reason: typed);
+      }
+    });
+  });
 }

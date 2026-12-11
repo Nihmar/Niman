@@ -1151,6 +1151,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get searchInsideWordsScan => 'Kërko brenda fjalëve (lexon çdo shënim)';
   @override
+  String searchDidYouMean(String text) => 'A donit të thoni $text?';
+  @override
   String searchGoal(String scope) => 'Objektivi: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

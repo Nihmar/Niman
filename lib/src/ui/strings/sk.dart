@@ -1154,6 +1154,8 @@ final class SlovakStrings extends Strings {
   String get searchInsideWordsScan =>
       'Hľadať vo vnútri slov (číta všetky poznámky)';
   @override
+  String searchDidYouMean(String text) => 'Mali ste na mysli $text?';
+  @override
   String searchGoal(String scope) => 'Cieľ: $scope';
 
   // Replace (T-M3-10).

@@ -1163,6 +1163,8 @@ final class MacedonianStrings extends Strings {
   String get searchInsideWordsScan =>
       'Барај во рамки на зборови (ги чита сите белешки)';
   @override
+  String searchDidYouMean(String text) => 'Дали мислевте $text?';
+  @override
   String searchGoal(String scope) => 'Цел: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

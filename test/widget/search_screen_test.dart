@@ -13,6 +13,7 @@ import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/search_repo.dart';
+import 'package:niman/src/search/vocab/suggestion.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/search_screen.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -1258,6 +1259,10 @@ final class _SlowSource implements SearchSource {
   }) => Stream.value(
     const ContainsProgress(hits: [], scanned: 0, total: 0, done: true),
   );
+
+  @override
+  Future<List<Suggestion>> suggest(String word, {bool prefix = false}) async =>
+      const [];
 }
 
 /// A source whose queries stay pending until [complete] — for the
@@ -1340,4 +1345,8 @@ final class _HangingSource implements SearchSource {
   }) => Stream.value(
     const ContainsProgress(hits: [], scanned: 0, total: 0, done: true),
   );
+
+  @override
+  Future<List<Suggestion>> suggest(String word, {bool prefix = false}) async =>
+      const [];
 }

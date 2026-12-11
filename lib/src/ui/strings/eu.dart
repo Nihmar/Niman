@@ -1157,6 +1157,8 @@ final class BasqueStrings extends Strings {
   String get searchInsideWordsScan =>
       'Bilatu hitzen barruan (ohar guztiak irakurtzen ditu)';
   @override
+  String searchDidYouMean(String text) => '$text esan nahi zenuen?';
+  @override
   String searchGoal(String scope) => 'Helburua: $scope';
 
   // Replace (T-M3-10).

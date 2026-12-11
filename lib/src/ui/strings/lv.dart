@@ -1148,6 +1148,8 @@ final class LatvianStrings extends Strings {
   String get searchInsideWordsScan =>
       'Meklēt vārdu iekšpusē (nolasa visas piezīmes)';
   @override
+  String searchDidYouMean(String text) => 'Vai jūs domājāt $text?';
+  @override
   String searchGoal(String scope) => 'Mērķis: $scope';
 
   // Replace (T-M3-10).

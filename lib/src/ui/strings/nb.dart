@@ -1151,6 +1151,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get searchInsideWordsScan => 'Søk inne i ord (leser alle notater)';
   @override
+  String searchDidYouMean(String text) => 'Mente du $text?';
+  @override
   String searchGoal(String scope) => 'Mål: $scope';
 
   // Replace (T-M3-10).

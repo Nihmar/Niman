@@ -1152,6 +1152,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get searchInsideWordsScan => 'Шукаць унутры слоў (чытае ўсе нататкі)';
   @override
+  String searchDidYouMean(String text) => 'Магчыма, вы мелі на ўвазе $text?';
+  @override
   String searchGoal(String scope) => 'Мэта: $scope';
 
   // Replace (T-M3-10).

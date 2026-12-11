@@ -1152,6 +1152,8 @@ final class SerbianStrings extends Strings {
   @override
   String get searchInsideWordsScan => 'Тражи унутар речи (чита све белешке)';
   @override
+  String searchDidYouMean(String text) => 'Да ли сте мислили $text?';
+  @override
   String searchGoal(String scope) => 'Циљ: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

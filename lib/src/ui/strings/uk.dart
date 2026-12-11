@@ -1154,6 +1154,8 @@ final class UkrainianStrings extends Strings {
   String get searchInsideWordsScan =>
       'Шукати всередині слів (читає всі нотатки)';
   @override
+  String searchDidYouMean(String text) => 'Можливо, ви мали на увазі $text?';
+  @override
   String searchGoal(String scope) => 'Мета: $scope';
 
   // Replace (T-M3-10).

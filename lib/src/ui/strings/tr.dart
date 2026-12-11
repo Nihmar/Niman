@@ -1146,6 +1146,8 @@ final class TurkishStrings extends Strings {
   String get searchInsideWordsScan =>
       'Sözcüklerin içinde ara (tüm notları okur)';
   @override
+  String searchDidYouMean(String text) => 'Bunu mu demek istediniz: $text?';
+  @override
   String searchGoal(String scope) => '$scope hedefi';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

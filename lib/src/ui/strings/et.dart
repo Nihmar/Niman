@@ -1146,6 +1146,8 @@ final class EstonianStrings extends Strings {
   @override
   String get searchInsideWordsScan => 'Otsi sõnade seest (loeb kõiki märkmeid)';
   @override
+  String searchDidYouMean(String text) => 'Kas mõtlesid $text?';
+  @override
   String searchGoal(String scope) => 'Eesmärk: $scope';
 
   // Replace (T-M3-10).

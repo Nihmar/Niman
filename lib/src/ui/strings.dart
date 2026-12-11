@@ -860,6 +860,7 @@ final class AppStrings {
   static String get searchInsideWords => _s.searchInsideWords;
   static String get searchNoWholeWords => _s.searchNoWholeWords;
   static String get searchInsideWordsScan => _s.searchInsideWordsScan;
+  static String searchDidYouMean(String text) => _s.searchDidYouMean(text);
   static String searchGoal(String scope) => _s.searchGoal(scope);
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

@@ -1164,6 +1164,8 @@ final class SpanishStrings extends Strings {
   String get searchInsideWordsScan =>
       'Buscar dentro de palabras (lee todas las notas)';
   @override
+  String searchDidYouMean(String text) => '¿Quisiste decir $text?';
+  @override
   String searchGoal(String scope) => 'Objetivo $scope';
 
   // Replace (T-M3-10).

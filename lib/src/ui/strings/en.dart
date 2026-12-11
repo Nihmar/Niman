@@ -1146,6 +1146,8 @@ final class EnglishStrings extends Strings {
   @override
   String get searchInsideWordsScan => 'Search inside words (reads every note)';
   @override
+  String searchDidYouMean(String text) => 'Did you mean $text?';
+  @override
   String searchGoal(String scope) => '$scope goal';
 
   // Replace (T-M3-10).

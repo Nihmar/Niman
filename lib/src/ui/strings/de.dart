@@ -1163,6 +1163,8 @@ final class GermanStrings extends Strings {
   @override
   String get searchInsideWordsScan => 'In Wörtern suchen (liest alle Notizen)';
   @override
+  String searchDidYouMean(String text) => 'Meinten Sie $text?';
+  @override
   String searchGoal(String scope) => 'Ziel: $scope';
 
   // Replace (T-M3-10).

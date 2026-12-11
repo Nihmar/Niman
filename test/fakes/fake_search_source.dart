@@ -5,6 +5,7 @@ import 'package:niman/src/search/passage_set.dart';
 import 'package:niman/src/search/query/query_compiler.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/search_repo.dart';
+import 'package:niman/src/search/vocab/suggestion.dart';
 
 /// In-memory [SearchSource] for widget tests.
 ///
@@ -154,6 +155,19 @@ final class FakeSearchSource implements SearchSource {
       return;
     }
     yield const ContainsProgress(hits: [], scanned: 0, total: 0, done: true);
+  }
+
+  /// What the vocabulary suggests for a word, by the word as it is asked for;
+  /// nothing by default.
+  final Map<String, List<Suggestion>> suggestions = {};
+
+  /// The words suggestions were asked for, in order.
+  final List<String> suggestAsks = [];
+
+  @override
+  Future<List<Suggestion>> suggest(String word, {bool prefix = false}) async {
+    suggestAsks.add(prefix ? '$word*' : word);
+    return suggestions[word] ?? const [];
   }
 
   /// The passages a result's row reads, by path; none by default.

@@ -13,6 +13,9 @@ import 'package:niman/src/search/vocab/near_terms_request.dart';
 import 'package:niman/src/search/vocab/suggestion.dart';
 import 'package:niman/src/search/vocab/vocabulary_job.dart';
 import 'package:niman/src/search/vocab/vocabulary_runner.dart';
+import 'package:niman/src/search/vocab/word_check_request.dart';
+
+export 'package:niman/src/search/vocab/word_check_request.dart' show WordCheck;
 
 /// The shortest word that is offered suggestions: below it, any two words
 /// are an edit or two apart.
@@ -56,6 +59,24 @@ final class WordSuggester {
     }
     return _runner.start(
       NearTermsRequest(folded, maxDistanceOf(length), minDocs, limit),
+    );
+  }
+
+  /// The same for a word of a query that found little, asked of the notes
+  /// first: a word they hold (when [prefix], one a term starts with — the
+  /// word still being typed) is not mistyped, and has no suggestion, however
+  /// near another term lies.
+  VocabularyJob<WordCheck> check(String word, {bool prefix = false}) {
+    final folded = foldForIndex(word);
+    final length = folded.runes.length;
+    if (!isIndexWord(folded) || maxDistanceOf(length) == 0) {
+      return VocabularyJob<WordCheck>.done(WordCheck.unasked);
+    }
+    return _runner.start(
+      WordCheckRequest(
+        NearTermsRequest(folded, maxDistanceOf(length), minDocs, limit),
+        prefix: prefix,
+      ),
     );
   }
 }

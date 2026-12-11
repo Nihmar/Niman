@@ -1094,6 +1094,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get searchInsideWordsScan => '語の内部を検索（すべてのノートを読み込みます）';
   @override
+  String searchDidYouMean(String text) => '$text のことですか？';
+  @override
   String searchGoal(String scope) => '$scopeの目標';
 
   // Replace (T-M3-10).

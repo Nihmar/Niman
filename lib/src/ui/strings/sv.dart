@@ -1160,6 +1160,8 @@ final class SwedishStrings extends Strings {
   @override
   String get searchInsideWordsScan => 'Sök inuti ord (läser alla anteckningar)';
   @override
+  String searchDidYouMean(String text) => 'Menade du $text?';
+  @override
   String searchGoal(String scope) => 'Mål: $scope';
 
   // Replace (T-M3-10).

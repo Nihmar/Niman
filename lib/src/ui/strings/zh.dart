@@ -1083,6 +1083,8 @@ final class ChineseStrings extends Strings {
   @override
   String get searchInsideWordsScan => '在词内搜索（会读取每条笔记）';
   @override
+  String searchDidYouMean(String text) => '您是不是想找：$text？';
+  @override
   String searchGoal(String scope) => '$scope 的目标';
 
   // Replace (T-M3-10).

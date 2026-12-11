@@ -1156,6 +1156,8 @@ final class BulgarianStrings extends Strings {
   String get searchInsideWordsScan =>
       'Търсене вътре в думите (чете всички бележки)';
   @override
+  String searchDidYouMean(String text) => 'Може би имахте предвид $text?';
+  @override
   String searchGoal(String scope) => 'Цел: $scope';
 
   // Replace (T-M3-10).

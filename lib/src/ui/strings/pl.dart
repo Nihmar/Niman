@@ -1162,6 +1162,8 @@ final class PolishStrings extends Strings {
   String get searchInsideWordsScan =>
       'Szukaj wewnątrz słów (czyta wszystkie notatki)';
   @override
+  String searchDidYouMean(String text) => 'Czy chodziło Ci o $text?';
+  @override
   String searchGoal(String scope) => 'Cel: $scope';
 
   // Replace (T-M3-10).

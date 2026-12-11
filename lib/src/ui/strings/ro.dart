@@ -1173,6 +1173,8 @@ final class RomanianStrings extends Strings {
   String get searchInsideWordsScan =>
       'Caută în interiorul cuvintelor (citește toate notițele)';
   @override
+  String searchDidYouMean(String text) => 'Ați vrut să spuneți $text?';
+  @override
   String searchGoal(String scope) => 'Obiectiv $scope';
 
   // Replace (T-M3-10).

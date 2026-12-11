@@ -16,6 +16,7 @@ import 'package:niman/src/ui/indexing_notice.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/search_box_query.dart';
+import 'package:niman/src/ui/search_did_you_mean.dart';
 import 'package:niman/src/ui/search_hint.dart';
 import 'package:niman/src/ui/search_hit_actions.dart';
 import 'package:niman/src/ui/search_hit_cursor.dart';
@@ -37,6 +38,7 @@ import 'package:niman/src/ui/search_row_reveal.dart';
 import 'package:niman/src/ui/search_runner.dart';
 import 'package:niman/src/ui/search_scan_bar.dart';
 import 'package:niman/src/ui/search_sources.dart';
+import 'package:niman/src/ui/search_suggestions.dart';
 import 'package:niman/src/ui/search_task_events.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 
@@ -275,6 +277,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     _keys.dispose();
     _debounceTimer?.cancel();
     _passages.dispose();
+    _suggestions.dispose();
     _replaceRefresh?.cancel();
     widget.requests?.removeListener(_requested);
     _query.removeListener(_onQueryChanged);
@@ -344,6 +347,7 @@ final class _SearchScreenState extends State<SearchScreen> {
 
   void _onQueryChanged() {
     _debounceTimer?.cancel();
+    _suggestions.cancel();
     _cursor.openWhenFresh = false;
     // A keystroke ends a scan or a lookup that is on, at once: the results
     // of the query being typed replace its.
@@ -402,6 +406,7 @@ final class _SearchScreenState extends State<SearchScreen> {
   Future<void> _runSearch() async {
     final text = _query.text.trim();
     if (text.isEmpty || !_canSearch()) return;
+    _suggestions.cancel();
     if (!_stale) setState(() => _stale = true);
     var source = _source;
     if (source == null) {
@@ -437,7 +442,25 @@ final class _SearchScreenState extends State<SearchScreen> {
       _insideWords = InsideWords.off;
       _scan = null;
     }),
+    settled: (source, id, query) =>
+        _suggestions.consider(source, query, _hits.length),
   );
+
+  /// "Did you mean…": a correction of a query that found little (#1503).
+  late final SearchSuggestions _suggestions = SearchSuggestions(
+    onChanged: () {
+      if (mounted) setState(() {});
+    },
+  );
+
+  /// Puts the correction in the box, which runs it as any typed query.
+  void _useSuggestion(String text) {
+    _query.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    _queryFocus.requestFocus();
+  }
 
   /// Puts [results] on screen for [query] issued as [id]; with [scan] set,
   /// more are still to come (#1038).
@@ -628,6 +651,8 @@ final class _SearchScreenState extends State<SearchScreen> {
               ),
             if (_scan case final scan? when !_replace.active)
               SearchScanBar(scan: scan, onStop: _stopScan),
+            if (_suggestions.current case final mean? when !_replace.active)
+              SearchDidYouMean(mean: mean, onTap: _useSuggestion),
             if (_stale && !_replace.active)
               const LinearProgressIndicator(
                 key: Key('search-busy'),

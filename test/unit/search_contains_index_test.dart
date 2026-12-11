@@ -373,6 +373,42 @@ void main() {
     });
   });
 
+  group('suggestions for a word that found little (#1503)', () {
+    setUp(() async {
+      await lib.addNote('r.md', 'please receive the parcel');
+    });
+
+    test(
+      'the nearest term of the notes, for a word they do not hold',
+      () async {
+        expect((await search.suggest('recieve')).map((s) => s.term), [
+          'receive',
+        ]);
+        // The word still being typed is held by the term it starts.
+        expect(await search.suggest('recei', prefix: true), isEmpty);
+        // A word the notes hold is not corrected.
+        expect(await search.suggest('parcel'), isEmpty);
+      },
+    );
+
+    test('without a vocabulary there is none', () async {
+      final plain = SearchRepo(lib.db, root: lib.root.path);
+      expect(await plain.suggest('recieve'), isEmpty);
+    });
+
+    test('a new query drops the questions on', () async {
+      final hanging = _HangingRunner();
+      final repo = SearchRepo(lib.db, root: lib.root.path, vocabulary: hanging);
+      addTearDown(repo.close);
+      final asked = repo.suggest('recieve');
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(hanging.asked, 1);
+      repo.begin();
+      expect(await asked, isEmpty);
+      expect(hanging.cancelled, 1);
+    });
+  });
+
   group('the compiler takes an expression for the words', () {
     test('it is the match, with what the query leaves out', () {
       const expression = 'body : ("hello" OR "jello")';

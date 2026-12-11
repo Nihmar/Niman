@@ -814,6 +814,11 @@ abstract base class Strings {
   /// The button next to it: it switches Contains on and reads every note.
   String get searchInsideWordsScan;
 
+  /// "Did you mean [text]?" over the results of a word search that found
+  /// little, [text] being the query with its misspelt words corrected
+  /// (#1503); the text sits in the sentence wherever the language puts it.
+  String searchDidYouMean(String text);
+
   /// What a goal's row covers, [scope] being `Week 42`, `October`,
   /// `2026` (`Week 42 goal`).
   String searchGoal(String scope);

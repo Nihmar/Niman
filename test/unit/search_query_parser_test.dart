@@ -22,6 +22,20 @@ List<List<String>> words(SearchQuery q) => [
 List<String> labels(SearchQuery q) => [for (final f in q.filters) f.label];
 
 void main() {
+  test('a word knows where it stands in the text typed', () {
+    const text = 'recieve  "new york" -draft or bet';
+    final q = parse(text);
+    final spans = [
+      for (final branch in q.branches)
+        for (final word in branch)
+          text.substring(word.span!.start, word.span!.end),
+    ];
+    // A phrase keeps its quotes and the last word its prefix: the span is
+    // what a correction replaces.
+    expect(spans, ['recieve', '"new york"', 'or', 'bet']);
+    expect(q.branches.single.last.prefix, isTrue);
+  });
+
   group('words', () {
     test('every word is required, the last one also a prefix', () {
       final q = parse('meeting budget');

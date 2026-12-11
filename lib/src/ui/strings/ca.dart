@@ -1168,6 +1168,8 @@ final class CatalanStrings extends Strings {
   String get searchInsideWordsScan =>
       'Cerca dins de paraules (llegeix totes les notes)';
   @override
+  String searchDidYouMean(String text) => 'Volíeu dir $text?';
+  @override
   String searchGoal(String scope) => 'Objectiu $scope';
 
   // Replace (T-M3-10).

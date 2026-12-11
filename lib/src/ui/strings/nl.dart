@@ -1164,6 +1164,8 @@ final class DutchStrings extends Strings {
   String get searchInsideWordsScan =>
       'Zoeken binnen woorden (leest elke notitie)';
   @override
+  String searchDidYouMean(String text) => 'Bedoelde je $text?';
+  @override
   String searchGoal(String scope) => 'Doel: $scope';
 
   // Replace (T-M3-10).

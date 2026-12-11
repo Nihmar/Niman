@@ -198,6 +198,22 @@ part that was read ends before the note does, and a match that is further on
 than that is still found and shown, as one passage, with *Matches further on*
 in place of a number. A Contains search shows its passages the same way.
 
+**Did you mean.** When a word search ends with fewer than three results and
+you stop typing for a moment, the words of the query are looked up among the
+words your notes hold. A word the notes do not hold, and that is one or two
+letters off one they do (`recieve` for `receive`), is offered in a line over
+the results — *Did you mean receive?* — with the whole query as it would be
+corrected, the replaced words in bold. Tapping it puts that query in the box
+and runs it. Only the words are checked, not the phrases in quotes, the filters
+or the exclusions; a word the notes hold is never corrected, and neither is a
+word of fewer than three letters or one whose first letter is mistyped. The
+suggestion is the word as the index holds it — lowercase and without accents,
+so `résumé` is offered as `resume` — the nearest first and, among equals, the
+one more notes hold. The corrected query still finds the notes that write the
+word with its accents and capitals, because a search folds both the same way;
+only the line shows the folded form. The next key you type takes the line
+away.
+
 ## Tasks and events
 
 A query that is one lone `+project` or `@context` (`+thesis`, `@phone`)

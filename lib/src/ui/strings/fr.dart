@@ -1176,6 +1176,8 @@ final class FrenchStrings extends Strings {
   String get searchInsideWordsScan =>
       "Chercher à l'intérieur des mots (lit toutes les notes)";
   @override
+  String searchDidYouMean(String text) => 'Vouliez-vous dire $text\u00A0?';
+  @override
   String searchGoal(String scope) => 'Objectif $scope';
 
   // Replace (T-M3-10).

@@ -33,6 +33,7 @@ final class SearchRunner {
     required this.groupRows,
     required this.retrying,
     required this.abandoned,
+    required this.settled,
   });
 
   /// Puts results on screen.
@@ -55,6 +56,10 @@ final class SearchRunner {
 
   /// The retry ended with nothing to show: the line and the bar come down.
   final void Function() abandoned;
+
+  /// A word search is over, with whatever its retry found, and `id` is still
+  /// the query wanted (#1503).
+  final void Function(SearchSource source, int id, SearchQuery query) settled;
 
   /// Runs [query] on [source], in Contains mode when [contains].
   Future<void> run(
@@ -100,6 +105,7 @@ final class SearchRunner {
       retrying();
       await _insideWords(source, id, query, clock);
     }
+    if (source.isCurrent(id) && alive()) settled(source, id, query);
   }
 
   /// The retry of a word search that found nothing: the index's answer, or

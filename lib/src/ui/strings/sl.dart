@@ -1158,6 +1158,8 @@ final class SlovenianStrings extends Strings {
   String get searchInsideWordsScan =>
       'Išči znotraj besed (prebere vse zapiske)';
   @override
+  String searchDidYouMean(String text) => 'Ste mislili $text?';
+  @override
   String searchGoal(String scope) => 'Cilj: $scope';
 
   // Replace (T-M3-10).

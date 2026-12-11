@@ -1161,6 +1161,8 @@ final class FinnishStrings extends Strings {
   String get searchInsideWordsScan =>
       'Hae sanojen sisältä (lukee kaikki muistiinpanot)';
   @override
+  String searchDidYouMean(String text) => 'Tarkoititko $text?';
+  @override
   String searchGoal(String scope) => 'Tavoite: $scope';
 
   // Replace (T-M3-10).

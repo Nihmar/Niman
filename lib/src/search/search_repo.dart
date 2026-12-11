@@ -31,7 +31,11 @@ import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/search_excerpt.dart';
 import 'package:niman/src/search/vocab/contains_expander.dart';
 import 'package:niman/src/search/vocab/contains_plan.dart';
+import 'package:niman/src/search/vocab/suggestion.dart';
+import 'package:niman/src/search/vocab/vocabulary_cancelled.dart';
+import 'package:niman/src/search/vocab/vocabulary_job.dart';
 import 'package:niman/src/search/vocab/vocabulary_runner.dart';
+import 'package:niman/src/search/vocab/word_suggester.dart';
 import 'package:path/path.dart' as p;
 
 /// One ranked search hit.
@@ -177,6 +181,13 @@ abstract interface class SearchSource {
   /// Fires when the index changed: notes were written, renamed or deleted.
   /// What was read of the notes for results on screen is old after it.
   Stream<void> get changes;
+
+  /// The terms of the index's vocabulary near [word] (#1503), the nearest
+  /// first, for a query that found little: none when the notes hold the word
+  /// itself — as the start of a term when [prefix], the word still being
+  /// typed — when nothing lies near it, when the vocabulary cannot be read,
+  /// and when the question is dropped: a new `begin()` ends the ones on.
+  Future<List<Suggestion>> suggest(String word, {bool prefix = false});
 }
 
 /// Runs the word search and drops the results of a superseded query.
@@ -203,7 +214,8 @@ final class SearchRepo implements SearchSource {
   }) : changes = changes ?? const Stream<void>.empty(),
        _lookups = vocabulary == null
            ? null
-           : ContainsLookups(ContainsExpander(vocabulary)) {
+           : ContainsLookups(ContainsExpander(vocabulary)),
+       _suggester = vocabulary == null ? null : WordSuggester(vocabulary) {
     _changes = changes?.listen((_) {
       _folders.invalidate();
       _lookups?.invalidate();
@@ -215,6 +227,8 @@ final class SearchRepo implements SearchSource {
 
   final IndexDatabase _db;
   final ContainsLookups? _lookups;
+  final WordSuggester? _suggester;
+  final Set<VocabularyJob<WordCheck>> _suggesting = {};
   late final FolderIndex _folders = FolderIndex(_db, cached: true);
   StreamSubscription<void>? _changes;
 
@@ -238,15 +252,42 @@ final class SearchRepo implements SearchSource {
 
   /// Stops listening to the index's changes and drops a lookup still on.
   Future<void> close() async {
-    _lookups?.cancel();
+    _dropVocabularyQuestions();
     await _changes?.cancel();
   }
 
   @override
   int begin() {
-    // A new query is the end of the lookup of the one before.
-    _lookups?.cancel();
+    // A new query is the end of the questions of the one before.
+    _dropVocabularyQuestions();
     return ++_invocation;
+  }
+
+  void _dropVocabularyQuestions() {
+    _lookups?.cancel();
+    for (final job in [..._suggesting]) {
+      job.cancel();
+    }
+    _suggesting.clear();
+  }
+
+  @override
+  Future<List<Suggestion>> suggest(String word, {bool prefix = false}) async {
+    final suggester = _suggester;
+    if (suggester == null) return const [];
+    final job = suggester.check(word, prefix: prefix);
+    _suggesting.add(job);
+    try {
+      return (await job.result).suggestions;
+    } on Object catch (e) {
+      // Dropped, or the vocabulary could not be read: no suggestion.
+      if (e is! VocabularyCancelled) {
+        const AppLogger(name: 'search').warning('suggestions for "$word": $e');
+      }
+      return const [];
+    } finally {
+      _suggesting.remove(job);
+    }
   }
 
   /// Runs [run] in its turn: after every query before it has finished, and
