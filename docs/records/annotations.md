@@ -163,3 +163,53 @@ place, then by characters, and writes them as Markdown between
 the place of the one it holds (`withGatheredSection`), else at its end. The
 gathered links are not marks: `annotationLinksIn` leaves the links inside a
 gathered region out, or every mark would be drawn twice.
+
+## A file's rating, finish day and review (#1524)
+
+The Shelf (#1518) keeps what the reader made of a book, PDF or comic in the
+file's companion note, as plain Markdown: nothing is stored outside notes, so
+it syncs and survives a rebuilt index.
+
+```markdown
+---
+annotates: "[[Books/Dune.epub]]"
+rating: 4
+finished: 2026-12-02
+---
+
+The review: the body's first block, above the annotations.
+```
+
+- `rating:` is whole stars, 1 to 5; clearing it removes the key.
+  `finished:` is the day, ISO; clearing it removes the key. A value that does
+  not read (`rating: five`, `rating: 7`, `finished: soon`) reads as absent and
+  is never rewritten by a write of another part. Both are ordinary
+  frontmatter keys, so the index already holds them in `frontmatter_fields`
+  and the search's field filters find them: no schema change.
+- The review is the text from the start of the body to the first annotation,
+  highlight or gathered section (`annotations/review_block.dart`: the
+  boundary `annotationLinksIn` finds the marks by). Annotating appends at the
+  end of the note, so the review stays on top. Writing it replaces that block
+  alone, and a review that says what the note says writes nothing. A link to
+  a place of a file inside the review would be a mark, and ends the block.
+- `FileVerdict` (`file_verdict.dart`) is the value; `VerdictNotes`
+  (`verdict_notes.dart`) reads and writes each part through
+  `CompanionNotes.edit`, the one place a companion is found (the first in
+  path order), rewritten with its line endings kept, or made in the
+  annotations folder as annotating makes it. Reading never makes a note;
+  clearing what is not there makes none. The callers save the open editors
+  first, as the annotation flow does.
+- **Read** is `finished:` being set. The reader arriving at the end sets it,
+  once: `ReadingPositions.write` compares the progress it replaces with the
+  one it writes, and announces on `ReadingPositions.arrivals` only the write
+  that crosses `readingFinished` (0.98, the line the Home's *Continue
+  reading* and the tree's check already draw) from below it. A file opened at
+  its end, rested at again, or marked as unread and rested at, announces
+  nothing; going back and arriving again does. A book opened from outside a
+  library keeps its place in `OutsideBooks`, which never announces.
+  `FinishOnArrival` (`finish_on_arrival.dart`), started by the shell's
+  annotation flow, writes today's local date when the note holds none, behind
+  the reader and only while the library annotates.
+
+Tests: `review_block_test.dart`, `file_verdict_test.dart`,
+`verdict_notes_test.dart` and `finish_on_arrival_test.dart`.

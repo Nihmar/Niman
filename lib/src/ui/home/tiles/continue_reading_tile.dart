@@ -5,12 +5,12 @@ library;
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/reading/reading_finished.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_progress.dart';
 import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_tile_loader.dart';
 import 'package:niman/src/ui/home/tiles/home_note_list.dart';
-import 'package:niman/src/ui/reading_progress_scope.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
