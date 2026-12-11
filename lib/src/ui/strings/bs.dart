@@ -1139,6 +1139,12 @@ final class BosnianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Bilješke · $count';
   @override
+  String searchMatches(int count) => 'Podudaranja: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Podudaranja: $count+';
+  @override
+  String get searchMatchesFurther => 'Podudaranja dalje';
+  @override
   String searchGoal(String scope) => 'Cilj: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

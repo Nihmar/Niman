@@ -1136,6 +1136,12 @@ final class CzechStrings extends Strings {
   @override
   String searchNotes(int count) => 'Poznámky · $count';
   @override
+  String searchMatches(int count) => 'Shody: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Shody: $count+';
+  @override
+  String get searchMatchesFurther => 'Shody dále';
+  @override
   String searchGoal(String scope) => 'Cíl: $scope';
 
   // Replace (T-M3-10).

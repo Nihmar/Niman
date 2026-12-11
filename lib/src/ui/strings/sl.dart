@@ -1142,6 +1142,12 @@ final class SlovenianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Zapiski · $count';
   @override
+  String searchMatches(int count) => 'Ujemanja: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Ujemanja: $count+';
+  @override
+  String get searchMatchesFurther => 'Ujemanja naprej';
+  @override
   String searchGoal(String scope) => 'Cilj: $scope';
 
   // Replace (T-M3-10).

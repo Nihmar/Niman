@@ -1136,6 +1136,12 @@ final class AlbanianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Shënime · $count';
   @override
+  String searchMatches(int count) => '$count përputhje';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ përputhje';
+  @override
+  String get searchMatchesFurther => 'Përputhje më tej';
+  @override
   String searchGoal(String scope) => 'Objektivi: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

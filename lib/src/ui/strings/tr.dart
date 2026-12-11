@@ -1130,6 +1130,12 @@ final class TurkishStrings extends Strings {
   @override
   String searchNotes(int count) => 'Notlar · $count';
   @override
+  String searchMatches(int count) => '$count eşleşme';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ eşleşme';
+  @override
+  String get searchMatchesFurther => 'Eşleşmeler daha ileride';
+  @override
   String searchGoal(String scope) => '$scope hedefi';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

@@ -186,6 +186,18 @@ A search asks the index, so it stays fast up to ~1M notes. A search of
 filters alone lists 500 notes in path order, says how many there are in all,
 and *Show more* reads the next 500.
 
+**What a result shows.** Under each note's path is the passage where the
+words you typed are most and closest — the stretch that has the most of the
+different words, then the most occurrences, then the words nearest one
+another — not just the first place one of them appears. At the right end of
+the path is the number of matches the note holds (*7 matches*); when the note
+has several passages, tapping it lists the others, up to 20, in the order they
+are in the note. A note is read for this only as its row comes on screen, and
+only its first 256 KB: a longer note's count reads *300+ matches* where the
+part that was read ends before the note does, and a match that is further on
+than that is still found and shown, as one passage, with *Matches further on*
+in place of a number. A Contains search shows its passages the same way.
+
 ## Tasks and events
 
 A query that is one lone `+project` or `@context` (`+thesis`, `@phone`)

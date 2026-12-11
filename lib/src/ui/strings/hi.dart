@@ -1126,6 +1126,12 @@ final class HindiStrings extends Strings {
   @override
   String searchNotes(int count) => 'नोट्स · $count';
   @override
+  String searchMatches(int count) => '$count मिलान';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ मिलान';
+  @override
+  String get searchMatchesFurther => 'आगे और मिलान';
+  @override
   String searchGoal(String scope) => '$scope का लक्ष्य';
 
   // Replace (T-M3-10).

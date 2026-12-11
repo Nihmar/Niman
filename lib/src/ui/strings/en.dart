@@ -1131,6 +1131,12 @@ final class EnglishStrings extends Strings {
   @override
   String searchNotes(int count) => 'Notes · $count';
   @override
+  String searchMatches(int count) => count == 1 ? '1 match' : '$count matches';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ matches';
+  @override
+  String get searchMatchesFurther => 'Matches further on';
+  @override
   String searchGoal(String scope) => '$scope goal';
 
   // Replace (T-M3-10).

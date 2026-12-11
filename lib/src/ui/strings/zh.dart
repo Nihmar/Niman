@@ -1069,6 +1069,12 @@ final class ChineseStrings extends Strings {
   @override
   String searchNotes(int count) => '笔记 · $count';
   @override
+  String searchMatches(int count) => '$count 处匹配';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ 处匹配';
+  @override
+  String get searchMatchesFurther => '后面还有匹配';
+  @override
   String searchGoal(String scope) => '$scope 的目标';
 
   // Replace (T-M3-10).

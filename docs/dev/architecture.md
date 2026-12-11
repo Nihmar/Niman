@@ -158,7 +158,9 @@ lines or when responsibilities mix.
   holds the word index and no copy of the text, which made the index file
   as large as the notes. A word result's excerpt and the contains scan read
   the note on disk, on an isolate and only up to the first match
-  (`search/search_excerpt.dart`).
+  (`search/search_excerpt.dart`); the passages under a word result — the best
+  window, the others, the match count — are read from the first 256 KB the
+  same way (`search/passage_reader.dart`, [the record](../records/search-passage.md)).
 - **Reminders:** first valid `rem:YYYY-MM-DDTHH:MM` per task schedules an
   exact alarm (Android plugin backend, desktop backend); health/warnings
   surface permission problems.

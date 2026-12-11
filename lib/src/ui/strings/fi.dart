@@ -1145,6 +1145,12 @@ final class FinnishStrings extends Strings {
   @override
   String searchNotes(int count) => 'Muistiinpanot · $count';
   @override
+  String searchMatches(int count) => count == 1 ? '1 osuma' : '$count osumaa';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ osumaa';
+  @override
+  String get searchMatchesFurther => 'Osumia myöhemmin';
+  @override
   String searchGoal(String scope) => 'Tavoite: $scope';
 
   // Replace (T-M3-10).

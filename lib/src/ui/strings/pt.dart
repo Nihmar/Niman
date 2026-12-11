@@ -1142,6 +1142,13 @@ final class PortugueseStrings extends Strings {
   @override
   String searchNotes(int count) => 'Notas · $count';
   @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 ocorrência' : '$count ocorrências';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ ocorrências';
+  @override
+  String get searchMatchesFurther => 'Ocorrências mais adiante';
+  @override
   String searchGoal(String scope) => 'Objetivo $scope';
 
   // Replace (T-M3-10).

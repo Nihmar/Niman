@@ -1142,6 +1142,13 @@ final class GalicianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Notas · $count';
   @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 coincidencia' : '$count coincidencias';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ coincidencias';
+  @override
+  String get searchMatchesFurther => 'Coincidencias máis adiante';
+  @override
   String searchGoal(String scope) => 'Obxectivo $scope';
 
   // Replace (T-M3-10).

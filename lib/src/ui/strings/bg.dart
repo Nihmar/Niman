@@ -1140,6 +1140,12 @@ final class BulgarianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Бележки · $count';
   @override
+  String searchMatches(int count) => 'Съвпадения: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Съвпадения: $count+';
+  @override
+  String get searchMatchesFurther => 'Съвпадения по-нататък';
+  @override
   String searchGoal(String scope) => 'Цел: $scope';
 
   // Replace (T-M3-10).

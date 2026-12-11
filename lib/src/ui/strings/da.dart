@@ -1133,6 +1133,12 @@ final class DanishStrings extends Strings {
   @override
   String searchNotes(int count) => 'Noter · $count';
   @override
+  String searchMatches(int count) => count == 1 ? '1 match' : '$count matches';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ matches';
+  @override
+  String get searchMatchesFurther => 'Matches længere nede';
+  @override
   String searchGoal(String scope) => 'Mål: $scope';
 
   // Replace (T-M3-10).

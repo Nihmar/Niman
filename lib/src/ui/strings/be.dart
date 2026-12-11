@@ -1137,6 +1137,12 @@ final class BelarusianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Нататкі · $count';
   @override
+  String searchMatches(int count) => 'Супадзенні: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Супадзенні: $count+';
+  @override
+  String get searchMatchesFurther => 'Супадзенні далей';
+  @override
   String searchGoal(String scope) => 'Мэта: $scope';
 
   // Replace (T-M3-10).

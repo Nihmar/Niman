@@ -1138,6 +1138,12 @@ final class SlovakStrings extends Strings {
   @override
   String searchNotes(int count) => 'Poznámky · $count';
   @override
+  String searchMatches(int count) => 'Zhody: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Zhody: $count+';
+  @override
+  String get searchMatchesFurther => 'Zhody ďalej';
+  @override
   String searchGoal(String scope) => 'Cieľ: $scope';
 
   // Replace (T-M3-10).

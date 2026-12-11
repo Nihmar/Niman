@@ -1131,6 +1131,12 @@ final class EstonianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Märkmed · $count';
   @override
+  String searchMatches(int count) => count == 1 ? '1 vaste' : '$count vastet';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ vastet';
+  @override
+  String get searchMatchesFurther => 'Vasteid edasi';
+  @override
   String searchGoal(String scope) => 'Eesmärk: $scope';
 
   // Replace (T-M3-10).

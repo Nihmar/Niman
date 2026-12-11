@@ -1080,6 +1080,12 @@ final class JapaneseStrings extends Strings {
   @override
   String searchNotes(int count) => 'ノート · $count';
   @override
+  String searchMatches(int count) => '$count 件の一致';
+  @override
+  String searchMatchesAtLeast(int count) => '$count 件以上の一致';
+  @override
+  String get searchMatchesFurther => 'この先にも一致あり';
+  @override
   String searchGoal(String scope) => '$scopeの目標';
 
   // Replace (T-M3-10).

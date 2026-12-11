@@ -1165,6 +1165,13 @@ final class GreekStrings extends Strings {
   @override
   String searchNotes(int count) => 'Σημειώσεις · $count';
   @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 αντιστοιχία' : '$count αντιστοιχίες';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ αντιστοιχίες';
+  @override
+  String get searchMatchesFurther => 'Αντιστοιχίες παρακάτω';
+  @override
   String searchGoal(String scope) => 'Στόχος: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

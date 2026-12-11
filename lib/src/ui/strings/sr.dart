@@ -1137,6 +1137,12 @@ final class SerbianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Белешке · $count';
   @override
+  String searchMatches(int count) => 'Подударања: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Подударања: $count+';
+  @override
+  String get searchMatchesFurther => 'Подударања даље';
+  @override
   String searchGoal(String scope) => 'Циљ: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.
