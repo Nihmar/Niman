@@ -96,7 +96,7 @@ enum AppCommand {
   zenMode,
 
   /// Switch typewriter mode (#70): the line being written in the middle.
-  /// `Ctrl+Alt+Y` (`⌘⌥Y`) since `Ctrl+Shift+T` went to [reopenClosedTab].
+  /// `Ctrl+Shift+Y` (`⌘⇧Y`) since `Ctrl+Shift+T` went to [reopenClosedTab].
   typewriterMode,
 
   /// The note's text a step larger (#538), in the editor and the preview.
@@ -547,13 +547,13 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
   // The same F5 studies a deck (#533): the two commands wait on different
   // notes on screen (`commandNeeds`), so at most one answers.
   AppShortcut(AppCommand.studyDeck, SingleActivator(LogicalKeyboardKey.f5)),
-  // The browsers' keys for the page's zoom, here the note's (#538).
-  // Y with Ctrl and Alt: not the Ctrl+Y of redo, which is another chord (an
-  // activator matches its modifiers exactly).
+  // Y with Shift: not the Ctrl+Y of redo, which is another chord (an
+  // activator matches its modifiers exactly); not Ctrl+Alt (AltGr, above).
   AppShortcut(
     AppCommand.typewriterMode,
-    SingleActivator(LogicalKeyboardKey.keyY, control: true, alt: true),
+    SingleActivator(LogicalKeyboardKey.keyY, control: true, shift: true),
   ),
+  // The browsers' keys for the page's zoom, here the note's (#538).
   AppShortcut(
     AppCommand.zoomIn,
     SingleActivator(LogicalKeyboardKey.equal, control: true),

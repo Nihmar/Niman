@@ -109,9 +109,9 @@ void main() {
   });
 
   // #1452: the browsers' key for Reopen closed tab, which typewriter mode
-  // gave up for Ctrl/Cmd+Alt+Y.
+  // gave up for Ctrl/Cmd+Shift+Y.
   test(
-    'Reopen closed tab is on Ctrl/Cmd+Shift+T, typewriter on Ctrl+Alt+Y',
+    'Reopen closed tab is on Ctrl/Cmd+Shift+T, typewriter on Ctrl+Shift+Y',
     () {
       for (final platform in [TargetPlatform.windows, TargetPlatform.macOS]) {
         debugDefaultTargetPlatformOverride = platform;
@@ -128,8 +128,8 @@ void main() {
           LogicalKeyboardKey.keyY,
           reason: '$platform',
         );
-        expect(typewriter.alt, isTrue);
-        expect(typewriter.shift, isFalse);
+        expect(typewriter.alt, isFalse);
+        expect(typewriter.shift, isTrue);
         expect(mac ? typewriter.meta : typewriter.control, isTrue);
         expect(KeyMap.defaults.commandsOn(typewriter), [
           AppCommand.typewriterMode,
@@ -138,9 +138,9 @@ void main() {
     },
   );
 
-  // Ctrl+Y is redo in the editors; Ctrl+Alt+Y is a chord of its own, which
+  // Ctrl+Y is redo in the editors; Ctrl+Shift+Y is a chord of its own, which
   // an activator tells apart by its modifiers.
-  testWidgets('Ctrl+Alt+Y switches typewriter mode and does not redo', (
+  testWidgets('Ctrl+Shift+Y switches typewriter mode and does not redo', (
     tester,
   ) async {
     var redone = 0;
@@ -158,17 +158,17 @@ void main() {
     );
     await tester.pump();
 
-    Future<void> chord({required bool alt}) async {
+    Future<void> chord({required bool shift}) async {
       await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-      if (alt) await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
+      if (shift) await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
       await tester.sendKeyEvent(LogicalKeyboardKey.keyY);
-      if (alt) await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
+      if (shift) await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
       await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
     }
 
-    await chord(alt: true);
+    await chord(shift: true);
     expect((redone, typewriter), (0, 1));
-    await chord(alt: false);
+    await chord(shift: false);
     expect((redone, typewriter), (1, 1));
   });
 

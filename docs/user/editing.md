@@ -156,7 +156,7 @@ motion keeps the ellipsis instead.
   skipped, and so is one open again by another way. A tab closed because
   its note was deleted is not kept, nor one the phone closed to stay
   within its open notes. Its key is `Ctrl/⌘+Shift+T`, the browsers' own
-  (typewriter mode had it and has `Ctrl+Alt+Y` now; a key you gave to
+  (typewriter mode had it and has `Ctrl/⌘+Shift+Y` now; a key you gave to
   another command stays yours, and so does the one you gave typewriter
   mode). On a phone, where the tabs are the
   open-notes switcher, the palette's command does the same.
@@ -368,7 +368,7 @@ and changes nothing in the text: it is only a way of scrolling.
   until the note is long enough to move.
 
 It is a setting of the library (**Settings → Editor → Typewriter
-mode**), off unless you turn it on. `Ctrl+Alt+Y` (`⌥⌘Y` on a Mac) or *Editor: Turn
+mode**), off unless you turn it on. `Ctrl+Shift+Y` (`⇧⌘Y` on a Mac) or *Editor: Turn
 typewriter mode on* in the command palette switch it from anywhere
 (it had `Ctrl/⌘+Shift+T` before the reopened tab took it), and
 on the desktop a button in the note's status row shows it and switches

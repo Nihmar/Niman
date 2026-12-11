@@ -60,7 +60,7 @@ The Mac's menu bar holds the same commands, each with its key:
   [editing](editing.md#expand-and-shrink-the-selection))
 - `Ctrl/⌘+Shift+T` — reopen the tab closed last, and each further press
   the one before it (see [editing](editing.md#open-notes-and-tabs))
-- `Ctrl+Alt+Y` (`⌥⌘Y` on a Mac) — typewriter mode on or off: the line
+- `Ctrl+Shift+Y` (`⇧⌘Y` on a Mac) — typewriter mode on or off: the line
   being written stays in the middle (see
   [editing](editing.md#typewriter-mode)); it had `Ctrl/⌘+Shift+T`, now the
   reopened tab's
