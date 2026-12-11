@@ -15,6 +15,8 @@ import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/home/home_file.dart';
 import 'package:niman/src/home/home_tile.dart';
 import 'package:niman/src/home/home_tile_feature.dart';
+import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/reading/reading_progress.dart';
 import 'package:niman/src/templates/engine.dart';
 import 'package:niman/src/ui/home/home_column.dart';
 import 'package:niman/src/ui/home/home_column_editor.dart';
@@ -25,6 +27,7 @@ import 'package:niman/src/ui/home/home_grid_editor.dart';
 import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_scope_switch.dart';
 import 'package:niman/src/ui/home/home_tile_view.dart';
+import 'package:niman/src/ui/home/tiles/continue_reading_tile.dart';
 import 'package:niman/src/ui/shell_navigation.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -63,6 +66,10 @@ final class _HomeScreenState extends State<HomeScreen> {
   /// Whether the library changed while the Home was not on screen.
   bool _stale = false;
 
+  /// Whether there is a book, a comic or a PDF begun and not finished:
+  /// *Continue reading* is drawn only then (#1473).
+  bool _reading = false;
+
   StreamSubscription<int>? _events;
   StreamSubscription<Set<String>>? _synced;
   Timer? _settling;
@@ -78,7 +85,9 @@ final class _HomeScreenState extends State<HomeScreen> {
     });
     widget.tab.addListener(_tabChanged);
     _home?.addListener(_homeChanged);
+    ReadingProgress.written.addListener(_readingWritten);
     unawaited(_home?.load());
+    unawaited(_loadReading());
   }
 
   @override
@@ -92,6 +101,7 @@ final class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    ReadingProgress.written.removeListener(_readingWritten);
     widget.tab.removeListener(_tabChanged);
     _home?.removeListener(_homeChanged);
     _home?.dispose();
@@ -102,6 +112,19 @@ final class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _homeChanged() => setState(() {});
+
+  void _readingWritten() => unawaited(_loadReading());
+
+  /// Asks whether anything is left to continue, off the UI isolate.
+  Future<void> _loadReading() async {
+    final root = widget.host.controller.root;
+    if (root == null) return;
+    final entries = await ReadingPositions(root).entries();
+    final left = await ContinueReadingTile.toContinue(root, entries);
+    if (mounted && _reading != left.isNotEmpty) {
+      setState(() => _reading = left.isNotEmpty);
+    }
+  }
 
   bool get _visible => widget.tab.value == ShellTab.home;
 
@@ -124,6 +147,7 @@ final class _HomeScreenState extends State<HomeScreen> {
   void _reload() {
     if (!mounted) return;
     setState(() => _revision++);
+    unawaited(_loadReading());
     // An edit in progress stays: the read waits for its writes, and one
     // made while reading outdates what was read (#684).
     unawaited(_home?.load());
@@ -147,7 +171,7 @@ final class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _body(HomeEditing home, Features features) {
-    final layout = homeLayoutUnder(home.layout, features);
+    final layout = homeLayoutUnder(home.layout, features, reading: _reading);
     return LayoutBuilder(
       builder: (context, box) {
         final wide = box.maxWidth >= HomeGridMetrics.minWidth;

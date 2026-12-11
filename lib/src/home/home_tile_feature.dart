@@ -57,10 +57,20 @@ bool actionKindIsOn(HomeActionKind? kind, Features features) =>
       null => true,
     };
 
-/// [layout] as the Home draws it: a tile whose feature is off is hidden.
+/// [layout] as the Home draws it: a tile whose feature is off is hidden, and
+/// *Continue reading* until something was [reading] (#1473): a card with
+/// nothing in it is not drawn.
 ///
 /// For drawing only — it is never written, so the file keeps the tile.
-HomeLayout homeLayoutUnder(HomeLayout layout, Features features) => HomeLayout([
+HomeLayout homeLayoutUnder(
+  HomeLayout layout,
+  Features features, {
+  bool reading = true,
+}) => HomeLayout([
   for (final t in layout.tiles)
-    if (tileKindIsOn(t.kind, features)) t else t.copyWith(hidden: true),
+    if (tileKindIsOn(t.kind, features) &&
+        (reading || t.kind != HomeTileKind.continueReading))
+      t
+    else
+      t.copyWith(hidden: true),
 ]);

@@ -11,9 +11,13 @@ import 'package:niman/src/home/home_file.dart';
 import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/home/home_tile.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/reading/reading_progress.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/home/home_screen.dart';
 import 'package:niman/src/ui/note_view.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/todo_tab.dart';
 import 'package:path/path.dart' as p;
 
@@ -66,6 +70,27 @@ void main() {
 
   Finder tile(String id) => find.byKey(Key('home-tile-$id'));
 
+  /// Waits, in real time, for the readers' file to be read and the Home to
+  /// answer it: [present] says when it has.
+  Future<void> readingAnswered(
+    WidgetTester tester, {
+    required bool present,
+    String? text,
+  }) async {
+    for (var i = 0; i < 100; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 30)),
+      );
+      await tester.pump();
+      final here = tile('continueReading').evaluate().isNotEmpty;
+      if (here == present &&
+          (text == null || find.text(text).evaluate().isNotEmpty)) {
+        break;
+      }
+    }
+    await settle(tester);
+  }
+
   testWidgets('phone: Home is in the bar, the default tiles in a column', (
     tester,
   ) async {
@@ -84,6 +109,47 @@ void main() {
       tester.getTopLeft(tile('recent')).dx,
       reason: 'one column',
     );
+  });
+
+  testWidgets('Continue reading is not drawn while nothing was read (#1473)', (
+    tester,
+  ) async {
+    await open(tester, _phone);
+    await goHome(tester);
+    expect(tile('recent'), findsOne);
+    // No empty card, and no text of one.
+    expect(tile('continueReading'), findsNothing);
+    expect(find.text(AppStrings.homeTileContinueReading), findsNothing);
+    expect(find.text(AppStrings.homeReadingEmpty), findsNothing);
+  });
+
+  testWidgets('Continue reading comes once a book is begun, and goes when it '
+      'is finished (#1473)', (tester) async {
+    // A library on disk: the readers' positions are a file of it.
+    final parent = Directory.systemTemp.createTempSync('niman_home_read_');
+    addTearDown(() => parent.deleteSync(recursive: true));
+    await open(tester, _phone, parent: parent.path);
+    await goHome(tester);
+    final root = controller.root!;
+    await tester.runAsync(() async {
+      Directory(root).createSync(recursive: true);
+      File(p.join(root, 'Dune.pdf')).writeAsBytesSync([0]);
+      await ReadingPositions(root)
+          .write('Dune.pdf', const PdfLocation(page: 3), progress: 0.3);
+      ReadingProgress.written.value++;
+    });
+    await readingAnswered(tester, present: true, text: 'Dune');
+    expect(tile('continueReading'), findsOne);
+    expect(find.text('Dune'), findsOne);
+    expect(find.text('30%'), findsOne);
+
+    await tester.runAsync(() async {
+      await ReadingPositions(root)
+          .write('Dune.pdf', const PdfLocation(page: 9), progress: 1);
+      ReadingProgress.written.value++;
+    });
+    await readingAnswered(tester, present: false);
+    expect(tile('continueReading'), findsNothing);
   });
 
   testWidgets('a sync that brings only the Home file shows it (#680)', (
