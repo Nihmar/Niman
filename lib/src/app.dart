@@ -20,6 +20,7 @@ import 'package:niman/src/ui/library_home.dart';
 import 'package:niman/src/ui/pointer_menu_scope.dart';
 import 'package:niman/src/ui/theme/device_colors.dart';
 import 'package:niman/src/ui/theme/palettes.dart';
+import 'package:niman/src/ui/theme/toast_width_scope.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/week_start_localizations.dart';
 import 'package:niman/src/ui/window_controller.dart';
@@ -91,24 +92,27 @@ class _NimanAppState extends State<NimanApp> with WidgetsBindingObserver {
         // the OS accessibility setting still counts; the note text does
         // not come through here — the note pane carries the note scale in
         // a MediaQuery of its own. Every menu is the pointer's compact one
-        // on a desktop, from the theme as the app is drawn with it.
-        builder: (context, child) => PointerMenuScope(
-          child: DeviceShapeScope(
-            child: AppTextScaleScope(
-              child: MediaQuery(
-                data: MediaQuery.of(context).copyWith(
-                  textScaler: ComposedTextScaler(
-                    MediaQuery.textScalerOf(context),
-                    AppTextScales.ui,
+        // on a desktop, from the theme as the app is drawn with it, and a
+        // desktop toast is kept inside the window (#1499).
+        builder: (context, child) => ToastWidthScope(
+          child: PointerMenuScope(
+            child: DeviceShapeScope(
+              child: AppTextScaleScope(
+                child: MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+                    textScaler: ComposedTextScaler(
+                      MediaQuery.textScalerOf(context),
+                      AppTextScales.ui,
+                    ),
                   ),
-                ),
-                // Files and folders dropped anywhere on the window (#75), over
-                // whichever screen is up.
-                child: Consumer(
-                  builder: (context, ref, _) => AppDropTarget(
-                    requests: ref.watch(launchRequestsProvider),
-                    drops: ref.watch(dropTargetServiceProvider),
-                    child: child ?? const SizedBox.shrink(),
+                  // Files and folders dropped anywhere on the window (#75),
+                  // over whichever screen is up.
+                  child: Consumer(
+                    builder: (context, ref, _) => AppDropTarget(
+                      requests: ref.watch(launchRequestsProvider),
+                      drops: ref.watch(dropTargetServiceProvider),
+                      child: child ?? const SizedBox.shrink(),
+                    ),
                   ),
                 ),
               ),
