@@ -110,13 +110,20 @@ abstract interface class WidgetTargetService {
   Future<void> dispose();
 }
 
-/// Creates the platform service: widget taps on Android, a no-op
-/// elsewhere (no other platform hosts these widgets).
+/// Creates the platform service: widget taps on Android and on the Apple
+/// platforms (#1495), a no-op elsewhere (no other platform hosts these
+/// widgets).
 ///
-/// [isAndroid] overrides the host platform so a plain test can cover the
-/// branch that does not run here.
-WidgetTargetService createWidgetTargetService({bool? isAndroid}) {
-  if (isAndroid ?? Platform.isAndroid) return PlatformWidgetTargetService();
+/// [isAndroid] and [isApple] override the host platform so a plain test can
+/// cover the branches that do not run here.
+WidgetTargetService createWidgetTargetService({
+  bool? isAndroid,
+  bool? isApple,
+}) {
+  if ((isAndroid ?? Platform.isAndroid) ||
+      (isApple ?? (Platform.isIOS || Platform.isMacOS))) {
+    return PlatformWidgetTargetService();
+  }
   return const NoopWidgetTargetService();
 }
 
@@ -127,7 +134,8 @@ final widgetTargetServiceProvider = Provider<WidgetTargetService>((ref) {
   return service;
 });
 
-/// Android widget taps over the `niman/widgets` method channel.
+/// Widget taps over the `niman/widgets` method channel: Android's host and
+/// the Apple plugin (`WidgetBridge.swift`) answer the same two calls.
 final class PlatformWidgetTargetService implements WidgetTargetService {
   /// Creates the service; [channel] is injected in tests.
   new({MethodChannel? channel})

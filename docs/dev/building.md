@@ -132,9 +132,28 @@ Three more pieces belong to them:
   limit of its own).
 - `packages/niman_apple` is the plugin with Niman's native Swift for both
   platforms, one source in `darwin/`: audio decoding to WAV, the PDF export,
-  the clipboard's HTML, the offscreen page reader of web capture, and on iOS
-  the screen, quick actions, opened files and background time. The design
+  the clipboard's HTML, the offscreen page reader of web capture, the
+  home-screen widgets' files and taps, and on iOS the screen, quick actions,
+  opened files and background time. The design
   is in [apple-platforms.md](../records/apple-platforms.md).
+- An app extension is a target of the Xcode projects, embedded in the app
+  (`Embed Foundation Extensions`, before the scripts that thin and bundle
+  it): **`NimanWidgets`** (WidgetKit: Todos, Note, Study; iOS and macOS, its
+  Swift in `apple/NimanWidgets/`, its Info.plist, entitlements and version
+  file in `ios/NimanWidgets/` and `macos/NimanWidgets/`). It has the nine
+  configurations of the app (`Debug`, `Release`, `Profile` and their `-official` / `-beta`
+  variants) because `flutter build --flavor` names one; its bundle id is the
+  app's with `.widgets`; its version is the app's, through an
+  `Extension.xcconfig` that includes only `Generated.xcconfig` (not Flutter's
+  `Debug.xcconfig`, which would pull the app's CocoaPods into it). The
+  **App Group** is `group.dev.niman.niman` (`.beta` for the beta) in the
+  build setting `APP_GROUP_IDENTIFIER`, read by the entitlements and, as
+  `NimanAppGroup`, by the Swift; `NIMAN_URL_SCHEME` (`niman`, `niman-beta`)
+  is the scheme a widget's tap opens the app with. The iOS app carries the
+  group in `Runner.entitlements`; the Mac's is not sandboxed and writes the
+  group's folder by its path. **Nothing here has run on a device**: the CI
+  builds both projects, and the iPhone simulator runs the app, which does not
+  show a widget.
 
 `site` (`.github/workflows/site.yml`) builds the documentation site on
 every pull request with the deploy's own steps — the Jekyll build from

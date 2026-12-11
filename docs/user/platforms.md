@@ -319,9 +319,11 @@ for the keyboard.
 **Preview.** The Mac is a desktop: what this page says of the Linux and
 Windows window — the [density](#density), the tabs in the title bar,
 renaming in a tree row, dragging into a note, opening a file outside a
-library, previewing a link on hover — holds there too. It stays a preview
-until the home-screen widgets reach it (they come after iOS's), and the
-list at the end says what else it still lacks.
+library, previewing a link on hover — holds there too. The
+[home-screen widgets](widgets.md#on-a-mac-and-an-iphone) are written
+(Todos, Note and Study, in the Notification Center and on the desktop) but
+have not been tried on a Mac, which keeps it a preview; the list at the end
+says what else it lacks.
 
 - **Getting it:** `niman-<V>-macos.dmg` on the release page — open it and
   drag Niman onto Applications. One app for Apple silicon and Intel Macs.
@@ -409,9 +411,12 @@ list at the end says what else it still lacks.
 - **Date created** is the file's own creation time, kept across saves
   (see [Date created](#date-created)).
 
-Still missing on a Mac:
+Not tried on a Mac:
 
-- the [home-screen widgets](widgets.md).
+- the [home-screen widgets](widgets.md#on-a-mac-and-an-iphone): written, built
+  by the CI, never run. They read what the app writes in the App Group's
+  folder; a Mac that is not signed with a developer certificate may ask once
+  to let Niman reach it, and may not show the widgets at all.
 
 The formulas' smoother drawing that Linux and Windows get is off on a Mac
 by design: its renderer already smooths their edges.
@@ -492,11 +497,16 @@ page says of Android's screens holds there.
 - **Date created** is the file's own creation time, kept across saves
   (see [Date created](#date-created)).
 
+Written but never tried on a device (the CI builds them and runs the app in
+a simulator; no iPhone has run them):
+
+- the [home-screen widgets](widgets.md#on-a-mac-and-an-iphone): Todos, Note
+  and Study.
+
 Still missing on iOS:
 
 - **Share → Niman** from other apps — text, files and pages — which needs a
   share extension;
-- the [home-screen widgets](widgets.md);
 - a release: TestFlight first, then the App Store.
 
 ## Home

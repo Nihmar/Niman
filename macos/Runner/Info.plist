@@ -28,6 +28,26 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<!-- The home-screen widgets (#1495) open the app with a URL of this build's
+	     own scheme (the beta has its own, so a tap reaches the app it came
+	     from), and read what the app shares with them from its App Group. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(NIMAN_URL_SCHEME)</string>
+			</array>
+		</dict>
+	</array>
+	<key>NimanAppGroup</key>
+	<string>$(APP_GROUP_IDENTIFIER)</string>
+	<key>NimanURLScheme</key>
+	<string>$(NIMAN_URL_SCHEME)</string>
 	<!-- Markdown opens with Niman from Finder: in Open With, as an
 	     alternate, never taking the default from the app that has it
 	     (as the Windows installer associates .md). -->

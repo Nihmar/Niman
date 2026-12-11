@@ -1,0 +1,127 @@
+import SwiftUI
+import WidgetKit
+
+/// The Note widget (#1495): a note the person chose, as Android's
+/// `NoteWidgetProvider` draws it — its text for a plain note, its checklist
+/// for a list note, a sentence for a note that has gone. The checklist's rows
+/// are not interactive here, as the Todos widget's are not (see
+/// `TodoWidget.swift`); a tap opens the note in the app.
+struct NoteEntry: TimelineEntry {
+  let date: Date
+  let note: WidgetNote?
+  let payload: NotePayload?
+}
+
+struct NoteProvider: AppIntentTimelineProvider {
+  typealias Entry = NoteEntry
+  typealias Intent = NoteIntent
+
+  func placeholder(in context: Context) -> NoteEntry {
+    NoteEntry(date: Date(), note: nil, payload: nil)
+  }
+
+  func snapshot(for configuration: NoteIntent, in context: Context) async -> NoteEntry {
+    entry(for: configuration)
+  }
+
+  func timeline(for configuration: NoteIntent, in context: Context) async -> Timeline<NoteEntry> {
+    Timeline(entries: [entry(for: configuration)], policy: .never)
+  }
+
+  private func entry(for configuration: NoteIntent) -> NoteEntry {
+    let note =
+      configuration.note.flatMap { WidgetIndex.note(id: $0.id) } ?? WidgetIndex.notes().first
+    let payload = note.flatMap { WidgetFiles.object("\($0.library.dir)/\($0.file)") }
+      .map(NotePayload.init)
+    return NoteEntry(date: Date(), note: note, payload: payload)
+  }
+}
+
+struct NoteWidgetView: View {
+  let entry: NoteEntry
+  @Environment(\.widgetFamily) private var family
+
+  var body: some View {
+    let palette = WidgetPalette(theme: entry.payload?.theme)
+    content(palette)
+      .widgetBackground(palette)
+      .widgetURL(
+        entry.note.flatMap {
+          WidgetLink.url(kind: "note", library: $0.library.path, note: $0.path)
+        })
+  }
+
+  @ViewBuilder
+  private func content(_ palette: WidgetPalette) -> some View {
+    if let note = entry.note, let payload = entry.payload {
+      if let off = payload.off {
+        WidgetOffView(notice: off, library: note.library.path, palette: palette)
+      } else {
+        VStack(alignment: .leading, spacing: 4) {
+          WidgetHeader(
+            title: payload.title.isEmpty ? WidgetText.noteTitleFallback : payload.title,
+            count: payload.kind == "list" ? "\(payload.total)" : "", palette: palette)
+          noteBody(payload, palette: palette)
+        }
+      }
+    } else {
+      VStack(alignment: .leading, spacing: 6) {
+        WidgetHeader(title: WidgetText.noteTitleFallback, count: "", palette: palette)
+        WidgetEmpty(
+          text: WidgetText.noteEmptyLoading, palette: palette)
+      }
+    }
+  }
+
+  @ViewBuilder
+  private func noteBody(_ payload: NotePayload, palette: WidgetPalette) -> some View {
+    switch payload.kind {
+    case "missing":
+      WidgetEmpty(text: WidgetText.noteMissing, palette: palette)
+    case "list":
+      let rows = Array(payload.rows.prefix(widgetRowLimit(family, header: true)))
+      if rows.isEmpty {
+        WidgetEmpty(text: WidgetText.noteEmptyNone, palette: palette)
+      } else {
+        ForEach(rows) { row in
+          HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Image(systemName: row.checked ? "checkmark.circle" : "circle")
+              .font(.caption)
+              .foregroundColor(row.checked ? palette.secondary : palette.accent)
+            Text(row.text)
+              .font(.footnote)
+              .foregroundColor(row.checked ? palette.secondary : palette.primary)
+              .strikethrough(row.checked)
+              .lineLimit(1)
+          }
+          .padding(.leading, CGFloat(min(row.depth, 3)) * 12)
+        }
+        Spacer(minLength: 0)
+      }
+    default:
+      if payload.body.isEmpty {
+        WidgetEmpty(text: WidgetText.noteEmpty, palette: palette)
+      } else {
+        Text(payload.body)
+          .font(.footnote)
+          .foregroundColor(palette.primary)
+          .lineLimit(family == .systemLarge ? 20 : 6)
+        Spacer(minLength: 0)
+      }
+    }
+  }
+}
+
+struct NoteWidget: Widget {
+  let kind = "NimanNoteWidget"
+
+  var body: some WidgetConfiguration {
+    AppIntentConfiguration(kind: kind, intent: NoteIntent.self, provider: NoteProvider()) {
+      entry in
+      NoteWidgetView(entry: entry)
+    }
+    .configurationDisplayName(WidgetText.noteLabel)
+    .description(WidgetText.noteDescription)
+    .supportedFamilies([.systemSmall, .systemMedium, .systemLarge])
+  }
+}

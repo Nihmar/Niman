@@ -1,7 +1,9 @@
 # Home-screen widgets
 
-Android only — on Linux and Windows the **Pin to home widget** row
-just says the widgets are unavailable.
+On Android, and — written, never tried on a device — on iPhone, iPad and
+Mac; see [on a Mac and an iPhone](#on-a-mac-and-an-iphone). On Linux and
+Windows the **Pin to home widget** row just says the widgets are
+unavailable.
 
 A widget whose feature is switched off in [Features](features.md) says so, and tapping it opens Settings → Features.
 
@@ -76,3 +78,44 @@ heading, the palette's error color) and refresh when
 the app resumes or the files they show change. To point an instance
 at another library or note, remove the widget and place it again —
 there is no in-place reconfiguration yet.
+
+## On a Mac and an iPhone
+
+The same three widgets, written in WidgetKit for iOS 17 and macOS 14, and
+**not yet tried on a device or a Mac**: the project's CI builds them, nothing
+more has run them. Add them from the widget gallery (an iPhone's or iPad's
+home screen, a Mac's desktop and Notification Center): **Niman
+Todos**, **Niman Note**, **Niman Study**, in a small, a medium or a large size.
+
+What is the same as on Android: the rows, the sections and their counts, the
+meta line, the app's colours (they follow the app, not the system), the
+sentence a widget gives when its feature is off in [Features](features.md),
+and a tap that opens the app on the library's Todo tab, on Study, on the note
+or on Settings → Features.
+
+What differs:
+
+- **Choosing the library and the note** is the widget's own **Edit Widget**
+  (touch and hold): a library from the ones Niman has shown a widget the data
+  of, the one you have open first; for the Note widget, a note from the
+  **pinned** ones and the twenty or so most **recently changed** of the open
+  library. A note that is neither is not on offer: pin it first.
+- **A tap on a row opens the app**, it does not complete the task, and the
+  checklist rows of the Note widget are not buttons. Whether a widget's
+  button may run Niman's code in the background on Apple is what a device
+  answers first; until then the app opens where Android would have ticked.
+- **The data is written by the app**, so a widget shows what Niman last
+  wrote: open Niman after a change you made elsewhere. The widgets are drawn
+  again each time the app has new data for them, and only the kinds on a
+  screen are written.
+- **Nothing re-reads `todo.txt` at midnight**: the *Overdue* / *Today* split
+  is as of the last time the app wrote it.
+- **Words**: the widgets' own sentences are in English and Italian, as
+  Android's; the headings and the sentence a widget gives when its feature is
+  off are written by the app, in its language.
+- **The Mac's app is not sandboxed and its widgets are**: they meet in the App
+  Group's folder (`~/Library/Group Containers/`), so a Mac that is not signed
+  with a developer certificate may ask once to let Niman reach it.
+
+The beta app (*Niman (Testing)*) has widgets of its own, reading its own data.
+

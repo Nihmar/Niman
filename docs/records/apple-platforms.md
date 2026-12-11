@@ -647,3 +647,63 @@ And what the plan did not foresee:
   it is needed before phase 3 reaches anyone's phone.
 - **An iPhone and an iPad to test on**: the Mac covers the simulator, not
   the share extension, the widgets or the background limits on a device.
+
+## As built: the widgets and the background top-up (2026-12-11)
+
+Written on a Windows host, with no Mac and no device: **the CI's builds are the
+only thing that has compiled this Swift, and no device has run it.** What each
+issue decided where the plan left a choice.
+
+### Widgets (#1495)
+
+- **One extension, three widgets** (`NimanWidgets`, WidgetKit, iOS 17 and
+  macOS 14): Todos, Note and Study. Its Swift is in `apple/NimanWidgets/`, one
+  source for the two Xcode projects (a group at `../apple/NimanWidgets`), with
+  the readers of the payloads (`WidgetPayloads.swift`: the Android
+  `TodoWidgetItems` rules — unknown kinds skipped, a header's count recounted
+  over the rows that follow it, the meta line) and the sentences in English and
+  Italian (`WidgetText.swift`), as Android holds them.
+- **The data is files, not `UserDefaults`**: `widgets/index.json` (the
+  libraries published, the current one first, the app's language),
+  `widgets/<dir>/todo.json`, `study.json`, `notes.json` and one file per note,
+  `<dir>` being `lib-` and the library's path hashed. The payloads are the
+  ones `widget_payload.dart`, `study_widget.dart` and `note_excerpt.dart`
+  build for Android, so the two platforms draw one thing. Files, because the
+  Mac's app is not sandboxed and cannot write a sandboxed extension's
+  `UserDefaults` suite, but can write its group's folder by path; one
+  mechanism for both.
+- **The plan's `known_libraries` mirror is the index.** A widget has no
+  placed-instance ids on Apple, so the Dart side (`AppleWidgetRefresh`, hooked
+  at the three places the shell already pushes from) asks the plugin which
+  kinds are on a screen (`WidgetCenter.getCurrentConfigurations`) and writes
+  only those, for the library that is open; the other libraries keep what they
+  were last given. A library forgotten in the app stays in the picker until
+  the index is rewritten without it (not done).
+- **Configuration is an `AppIntentConfiguration`**: Todos and Study take a
+  library, Note takes a note — the pinned notes and the most recent twenty of
+  the open library, since a widget cannot search a library. The two choices
+  are not dependent on each other for that reason.
+- **Taps open the app**: a `niman://open?kind=&library=&note=` URL (the
+  beta's scheme is `niman-beta`), which the plugin turns into the same
+  `WidgetTarget` Android sends (iOS through the scene's URL contexts, macOS
+  through the `kAEGetURL` Apple event). **The toggle of a row is not built**:
+  the plan said it would be a button only if it ran in the app's process, and
+  that is what a device answers first. Until then a row opens the app.
+- **Nothing refreshes at midnight**: the sections are bucketed when the app
+  writes them. Android re-pushes from a headless Dart callback; an extension
+  has none.
+- **The project**: a target in each pbxproj (`NimanWidgets`), the nine
+  configurations, embedded before the scripts that thin the app, its version
+  from `Generated.xcconfig` alone. See
+  `docs/dev/building.md`. The iOS app got `Runner.entitlements` (the group); the
+  Mac's app got none — **a non-sandboxed app writing a group container it is
+  not a member of may be asked about it by macOS 15** (untried).
+- **Not tried**: every widget on every surface, the picker's entities, a tap,
+  the Mac's group folder under macOS 15, the plugin's `placed` call.
+
+### The background top-up (#1490)
+
+See `recurring-events.md`. iOS: `ios/Runner/ReminderTopUp.swift`, a
+`BGAppRefreshTask`, registered in `didFinishLaunching` and asked for when the
+app is left.
+
