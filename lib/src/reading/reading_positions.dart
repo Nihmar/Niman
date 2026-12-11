@@ -32,7 +32,15 @@
 /// keeps the later one whichever place wins, and a choice cleared is kept as
 /// a dated empty one, so the other device's older choice cannot bring it
 /// back.
+///
+/// Writing a place that is the end of the file, where the one it replaces was
+/// not, is an arrival (#1524): [ReadingPositions.arrivals] says so, once, for
+/// whoever keeps the file's read state. The test is on what the file holds,
+/// not on what a reader pane remembers, so a file opened already at its end,
+/// or rested at again, is none, and neither is one the sync brought there.
 library;
+
+import 'dart:async';
 
 import 'package:niman/src/comic/comic_choice.dart';
 import 'package:niman/src/comic/comic_choice_store.dart';
@@ -40,11 +48,16 @@ import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/library_state_file.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/position_store.dart';
+import 'package:niman/src/reading/reading_finished.dart';
 import 'package:path/path.dart' as p;
 
 /// A file read in the library: where it is, when it was left, and how far
 /// through it the reader was (0 to 1) when it said (#1473).
 typedef ReadingEntry = ({String path, DateTime at, double? progress});
+
+/// A reader moved onto the end of the file at the library-relative `path`, in
+/// the library at `root` (#1524).
+typedef ReadingArrival = ({String root, String path});
 
 /// The reading positions of the library at [root].
 final class ReadingPositions implements PositionStore, ComicChoiceStore {
@@ -69,6 +82,15 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
   /// The key the choice made for a comic is kept under, in its entry.
   static const String comicKey = 'comic';
 
+  static final StreamController<ReadingArrival> _arrived =
+      StreamController<ReadingArrival>.broadcast();
+
+  /// The files a reader moved onto the end of, as they were written down
+  /// (#1524): the progress crossing [readingFinished] from below it. Only a
+  /// library's files are here; a book opened from outside any library keeps
+  /// its place elsewhere (`OutsideBooks`) and never arrives.
+  static Stream<ReadingArrival> get arrivals => _arrived.stream;
+
   LibraryStateFile get _state => LibraryStateFile(root, filePath);
 
   /// The library-relative key of [path], an absolute path; null when it
@@ -90,19 +112,28 @@ final class ReadingPositions implements PositionStore, ComicChoiceStore {
     BookLocation location, {
     DateTime? at,
     double? progress,
-  }) {
+  }) async {
     final entry = {
       ...location.toJson(),
       atKey: (at ?? DateTime.now()).toUtc().toIso8601String(),
       ...progressJson(progress),
     };
-    return _state.update((entries) {
+    // What the file held, asked only when this place could be an arrival: the
+    // write that replaces it is the one that tells it apart.
+    final arriving = (progressOf(entry) ?? 0) >= readingFinished;
+    final before = arriving
+        ? progressOf((await _state.read([path]))[path])
+        : null;
+    final wrote = await _state.update((entries) {
       // The language and the comic's choice are not a place: they stay.
       final language = _languageOf(entries[path]);
       final comic = _comicOf(entries[path]);
       entries[path] = {...entry, languageKey: ?language, comicKey: ?comic};
       return true;
     });
+    if (wrote && arriving && (before ?? 0) < readingFinished) {
+      _arrived.add((root: root, path: path));
+    }
   }
 
   /// Every file read in the library, the latest first: its path, when it was
