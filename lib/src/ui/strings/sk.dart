@@ -4988,6 +4988,24 @@ final class SlovakStrings extends Strings {
   @override
   String get kanbanEditCard => 'Upraviť kartu';
   @override
+  String get kanbanSetLimit => 'Nastaviť limit kariet…';
+  @override
+  String get kanbanClearLimit => 'Odstrániť limit';
+  @override
+  String get kanbanLimitHint => 'Najvyšší počet kariet v stĺpci';
+  @override
+  String get kanbanCollapseColumn => 'Zbaliť stĺpec';
+  @override
+  String get kanbanExpandColumn => 'Rozbaliť stĺpec';
+  @override
+  String get kanbanUnsorted => 'Bez stĺpca';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Pridajte do frontmatteru zoznam columns:, ktorým určíte stĺpce tabule.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Zatiaľ žiadna poznámka nemá štítok #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Otvoriť $path';
   @override
   String get tasksForNoteTitle => 'Úlohy k tejto poznámke';

@@ -88,7 +88,7 @@ ShareRequest? shareRequestFrom(Object? payload) {
 
 /// What the shell needs from the platform share layer.
 ///
-/// Implemented by [PlatformShareInService] (Android) and
+/// Implemented by [PlatformShareInService] (Android and iOS) and
 /// [NoopShareInService] (elsewhere), plus a fake in widget tests.
 abstract interface class ShareInService {
   /// Shares arriving while the app runs.
@@ -107,18 +107,20 @@ abstract interface class ShareInService {
   Future<void> dispose();
 }
 
-/// Creates the platform service: the Android share bridge, a no-op
-/// elsewhere (no desktop has a system share sheet; files arrive there
-/// through the association and the drop, #41/#75).
+/// Creates the platform service: the Android share bridge, and on iOS the
+/// share extension's inbox (#1496) over the same channel; a no-op elsewhere
+/// (no desktop has a system share sheet; files arrive there through the
+/// association and the drop, #41/#75).
 ///
-/// [isAndroid] overrides the host platform so a plain test can cover the
-/// branch that does not run here. The books opened with Niman go to
+/// [isAndroid] and [isIOS] override the host platform so a plain test can
+/// cover the branches that do not run here. The books opened with Niman go to
 /// [launches].
 ShareInService createShareInService({
   bool? isAndroid,
+  bool? isIOS,
   LaunchRequests? launches,
 }) {
-  if (isAndroid ?? Platform.isAndroid) {
+  if ((isAndroid ?? Platform.isAndroid) || (isIOS ?? Platform.isIOS)) {
     return PlatformShareInService(launches: launches);
   }
   return const NoopShareInService();
@@ -133,7 +135,9 @@ final shareInServiceProvider = Provider<ShareInService>((ref) {
   return service;
 });
 
-/// Android share-in over the `niman/share` method channel.
+/// Share-in over the `niman/share` method channel: Android's share intents,
+/// and the inbox of iOS's share extension (`ShareInbox.swift`), which sends
+/// the same payloads.
 final class PlatformShareInService implements ShareInService {
   /// Creates the service; [channel] is injected in tests. With [launches],
   /// a book opened with Niman is handed to it to be read; without, it is
@@ -189,10 +193,9 @@ final class PlatformShareInService implements ShareInService {
   /// handed on to be read and none left to give.
   Future<ShareRequest?> _askLaunch() async {
     final ShareRequest? request;
+    final Object? payload;
     try {
-      final payload = await _channel.invokeMethod<Object?>(
-        'consumeLaunchRequest',
-      );
+      payload = await _channel.invokeMethod<Object?>('consumeLaunchRequest');
       request = shareRequestFrom(payload);
     } on PlatformException catch (error) {
       _log.warning('launch share unavailable ($error)');
@@ -200,9 +203,23 @@ final class PlatformShareInService implements ShareInService {
     } on MissingPluginException {
       return null;
     }
-    return request is SharedFile && await _readsOpened(request)
-        ? null
-        : request;
+    final routed = request is SharedFile && await _readsOpened(request);
+    await _ack(payload);
+    return routed ? null : request;
+  }
+
+  /// Tells the platform side it may let go of a share it sent (iOS's inbox
+  /// keeps an item until then, and sends it again at the next run if the
+  /// hand-off failed): Android's payloads carry no `id` and need none.
+  Future<void> _ack(Object? payload) async {
+    if (payload is! Map || payload['id'] is! String) return;
+    try {
+      await _channel.invokeMethod<void>('ack', payload['id']);
+    } on PlatformException catch (error) {
+      _log.warning('share not acknowledged ($error)');
+    } on MissingPluginException {
+      // No host handler: nothing is kept for it.
+    }
   }
 
   /// Hands [file] to the launch requests when it is a book or a comic opened
@@ -226,15 +243,22 @@ final class PlatformShareInService implements ShareInService {
     final request = shareRequestFrom(call.arguments);
     if (request == null) {
       _log.warning('unusable share ${call.arguments}');
+      // An item that cannot be read would come back at every run.
+      await _ack(call.arguments);
       return;
     }
     _log.debug('shared in: ${request.runtimeType}');
-    if (request is SharedFile && await _readsOpened(request)) return;
+    if (request is SharedFile && await _readsOpened(request)) {
+      await _ack(call.arguments);
+      return;
+    }
     if (_requests.hasListener) {
       _requests.add(request);
     } else {
       _waiting.add(request);
     }
+    // In the service's hands: a listener now, or the queue until one comes.
+    await _ack(call.arguments);
   }
 
   @override

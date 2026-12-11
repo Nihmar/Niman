@@ -16,6 +16,7 @@ library;
 
 import 'package:home_widget/home_widget.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/todo/reminder_top_up.dart';
 import 'package:niman/src/todo/todo_store.dart';
 import 'package:niman/src/widget/widget_configs.dart';
 import 'package:niman/src/widget/widget_day_refresh.dart';
@@ -44,6 +45,11 @@ Future<void> widgetToggleCallback(Uri? uri) async {
       await addWidgetNoteRow(uri);
     case widgetTodoRefreshHost:
       await refreshWidgetTodoForNewDay(uri);
+    case reminderTopUpHost:
+      // The WorkManager job's reminders top-up (#1490): the same callback,
+      // since only one background entry point is registered.
+      final target = parseReminderTopUpUri(uri);
+      if (target != null) await topUpReminders(target);
   }
 }
 

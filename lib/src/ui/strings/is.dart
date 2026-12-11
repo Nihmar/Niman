@@ -4981,6 +4981,24 @@ final class IcelandicStrings extends Strings {
   @override
   String get kanbanEditCard => 'Breyta spjaldi';
   @override
+  String get kanbanSetLimit => 'Setja kortamörk…';
+  @override
+  String get kanbanClearLimit => 'Fjarlægja mörkin';
+  @override
+  String get kanbanLimitHint => 'Hámarksfjöldi korta í dálkinum';
+  @override
+  String get kanbanCollapseColumn => 'Fella dálk saman';
+  @override
+  String get kanbanExpandColumn => 'Opna dálk';
+  @override
+  String get kanbanUnsorted => 'Án dálks';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Bættu lista columns: við frontmatter til að ákveða dálka töflunnar.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Engin minnismiði er enn með merkið #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Opna $path';
   @override
   String get tasksForNoteTitle => 'Verkefni fyrir þennan minnispunkt';

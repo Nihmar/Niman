@@ -5017,6 +5017,23 @@ final class UkrainianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Редагувати картку';
   @override
+  String get kanbanSetLimit => 'Задати ліміт карток…';
+  @override
+  String get kanbanClearLimit => 'Прибрати ліміт';
+  @override
+  String get kanbanLimitHint => 'Найбільша кількість карток у стовпці';
+  @override
+  String get kanbanCollapseColumn => 'Згорнути стовпець';
+  @override
+  String get kanbanExpandColumn => 'Розгорнути стовпець';
+  @override
+  String get kanbanUnsorted => 'Без стовпця';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Додайте до frontmatter список columns:, щоб задати стовпці дошки.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Жодна нотатка ще не має тега #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Відкрити $path';
   @override
   String get tasksForNoteTitle => 'Завдання до цієї нотатки';

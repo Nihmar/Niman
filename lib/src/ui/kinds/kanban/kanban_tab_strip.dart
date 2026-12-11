@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/kanban/kanban_column.dart';
-import 'package:niman/src/ui/kinds/kanban/kanban_palette.dart';
+import 'package:niman/src/kanban/kanban_settings.dart';
+import 'package:niman/src/ui/kinds/kanban/kanban_column_count.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -18,11 +19,27 @@ final class KanbanTabStrip extends StatelessWidget {
     required this.onRename,
     required this.onDeleteColumn,
     required this.onAddColumn,
+    required this.settings,
+    required this.onSetLimit,
+    required this.onClearLimit,
+    required this.onToggleCollapsed,
     super.key,
   });
 
   /// The board's columns.
   final List<KanbanColumn> columns;
+
+  /// The limits and collapsed columns of the board (#1489).
+  final KanbanSettings settings;
+
+  /// Asks for the card limit of the selected column.
+  final VoidCallback onSetLimit;
+
+  /// Takes the selected column's limit away.
+  final VoidCallback onClearLimit;
+
+  /// Collapses the selected column, or opens it again.
+  final VoidCallback onToggleCollapsed;
 
   /// Selects the column; null when the board has none.
   final TabController? controller;
@@ -36,11 +53,15 @@ final class KanbanTabStrip extends StatelessWidget {
   /// Asks for the name of a column to add.
   final VoidCallback onAddColumn;
 
+  /// The selected column, or null on a board with none.
+  KanbanColumn? get _selected {
+    final index = controller?.index;
+    return index == null || index >= columns.length ? null : columns[index];
+  }
+
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final palette = KanbanPalette.of(context);
-    final scheme = theme.colorScheme;
+    final scheme = Theme.of(context).colorScheme;
     final tabs = controller;
     return Material(
       type: MaterialType.transparency,
@@ -72,12 +93,10 @@ final class KanbanTabStrip extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(width: 6),
-                                Text(
-                                  '${columns[i].cards.length}',
-                                  key: Key('kanban-tab-count-$i'),
-                                  style: theme.textTheme.labelMedium?.copyWith(
-                                    color: palette.muted,
-                                  ),
+                                KanbanColumnCount(
+                                  textKey: Key('kanban-tab-count-$i'),
+                                  count: columns[i].cards.length,
+                                  limit: settings.limitOf(columns[i].name),
                                 ),
                               ],
                             ),
@@ -102,6 +121,53 @@ final class KanbanTabStrip extends StatelessWidget {
                     const Icon(Icons.edit_outlined, size: 20),
                     const SizedBox(width: 12),
                     Text(AppStrings.actionRename),
+                  ],
+                ),
+              ),
+              menuItem<VoidCallback>(
+                context,
+                key: const Key('kanban-column-limit'),
+                value: onSetLimit,
+                child: Row(
+                  children: [
+                    const Icon(Icons.speed_outlined, size: 20),
+                    const SizedBox(width: 12),
+                    Text(AppStrings.kanbanSetLimit),
+                  ],
+                ),
+              ),
+              if (_selected != null &&
+                  settings.limitOf(_selected!.name) != null)
+                menuItem<VoidCallback>(
+                  context,
+                  key: const Key('kanban-column-clear-limit'),
+                  value: onClearLimit,
+                  child: Row(
+                    children: [
+                      const Icon(Icons.speed_outlined, size: 20),
+                      const SizedBox(width: 12),
+                      Text(AppStrings.kanbanClearLimit),
+                    ],
+                  ),
+                ),
+              menuItem<VoidCallback>(
+                context,
+                key: const Key('kanban-column-collapse'),
+                value: onToggleCollapsed,
+                child: Row(
+                  children: [
+                    Icon(
+                      _selected != null && settings.isCollapsed(_selected!.name)
+                          ? Icons.unfold_more
+                          : Icons.unfold_less,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      _selected != null && settings.isCollapsed(_selected!.name)
+                          ? AppStrings.kanbanExpandColumn
+                          : AppStrings.kanbanCollapseColumn,
+                    ),
                   ],
                 ),
               ),

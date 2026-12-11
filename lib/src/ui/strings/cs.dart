@@ -4974,6 +4974,25 @@ final class CzechStrings extends Strings {
   @override
   String get kanbanEditCard => 'Upravit kartu';
   @override
+  String get kanbanSetLimit => 'Nastavit limit karet…';
+  @override
+  String get kanbanClearLimit => 'Odebrat limit';
+  @override
+  String get kanbanLimitHint => 'Nejvyšší počet karet ve sloupci';
+  @override
+  String get kanbanCollapseColumn => 'Sbalit sloupec';
+  @override
+  String get kanbanExpandColumn => 'Rozbalit sloupec';
+  @override
+  String get kanbanUnsorted => 'Bez sloupce';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Přidejte do frontmatteru seznam columns:, kterým určíte sloupce '
+      'tabule.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Zatím žádná poznámka nemá štítek #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Otevřít $path';
   @override
   String get tasksForNoteTitle => 'Úkoly k této poznámce';

@@ -5023,6 +5023,24 @@ final class ItalianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Modifica scheda';
   @override
+  String get kanbanSetLimit => 'Imposta limite di schede…';
+  @override
+  String get kanbanClearLimit => 'Rimuovi il limite';
+  @override
+  String get kanbanLimitHint => 'Massimo di schede nella colonna';
+  @override
+  String get kanbanCollapseColumn => 'Comprimi colonna';
+  @override
+  String get kanbanExpandColumn => 'Espandi colonna';
+  @override
+  String get kanbanUnsorted => 'Senza colonna';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Aggiungi un elenco columns: al frontmatter per dare le colonne alla '
+      'bacheca.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Nessuna nota ha ancora il tag #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Apri $path';
   @override
   String get tasksForNoteTitle => 'Attività di questa nota';

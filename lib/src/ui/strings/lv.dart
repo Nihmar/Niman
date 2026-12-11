@@ -4971,6 +4971,25 @@ final class LatvianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Rediģēt karti';
   @override
+  String get kanbanSetLimit => 'Iestatīt kartīšu ierobežojumu…';
+  @override
+  String get kanbanClearLimit => 'Noņemt ierobežojumu';
+  @override
+  String get kanbanLimitHint => 'Lielākais kartīšu skaits kolonnā';
+  @override
+  String get kanbanCollapseColumn => 'Sakļaut kolonnu';
+  @override
+  String get kanbanExpandColumn => 'Izvērst kolonnu';
+  @override
+  String get kanbanUnsorted => 'Bez kolonnas';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Pievienojiet frontmatter sarakstu columns:, lai noteiktu dēļa '
+      'kolonnas.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Nevienai piezīmei vēl nav atzīmes #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Atvērt $path';
   @override
   String get tasksForNoteTitle => 'Šīs piezīmes uzdevumi';

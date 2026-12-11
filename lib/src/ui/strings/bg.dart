@@ -5013,6 +5013,24 @@ final class BulgarianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Редактиране на карта';
   @override
+  String get kanbanSetLimit => 'Задаване на лимит на картите…';
+  @override
+  String get kanbanClearLimit => 'Премахване на лимита';
+  @override
+  String get kanbanLimitHint => 'Най-много карти в колоната';
+  @override
+  String get kanbanCollapseColumn => 'Свиване на колоната';
+  @override
+  String get kanbanExpandColumn => 'Разгъване на колоната';
+  @override
+  String get kanbanUnsorted => 'Без колона';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Добавете списък columns: във frontmatter, за да зададете колоните на '
+      'таблото.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Още няма бележка с етикет #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Отвори $path';
   @override
   String get tasksForNoteTitle => 'Задачи за тази бележка';

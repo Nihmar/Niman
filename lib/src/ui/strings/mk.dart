@@ -5017,6 +5017,25 @@ final class MacedonianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Уреди картичка';
   @override
+  String get kanbanSetLimit => 'Постави ограничување на картички…';
+  @override
+  String get kanbanClearLimit => 'Отстрани го ограничувањето';
+  @override
+  String get kanbanLimitHint => 'Најмногу картички во колоната';
+  @override
+  String get kanbanCollapseColumn => 'Собери ја колоната';
+  @override
+  String get kanbanExpandColumn => 'Рашири ја колоната';
+  @override
+  String get kanbanUnsorted => 'Без колона';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Додајте список columns: во frontmatter за да ги определите колоните '
+      'на таблата.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Сè уште нема белешка со ознаката #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Отвори $path';
   @override
   String get tasksForNoteTitle => 'Задачи за оваа белешка';

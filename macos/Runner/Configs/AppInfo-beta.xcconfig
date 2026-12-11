@@ -6,3 +6,8 @@
 PRODUCT_NAME = Niman (Testing)
 
 PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.beta
+
+// What the app shares with its widgets (#1495): the App Group, and the URL
+// scheme their taps open the app with. The beta has its own of each.
+APP_GROUP_IDENTIFIER = group.dev.niman.niman.beta
+NIMAN_URL_SCHEME = niman-beta

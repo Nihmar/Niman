@@ -27,6 +27,13 @@ public class NimanApplePlugin: NSObject, FlutterPlugin {
       let pdf = FlutterMethodChannel(name: "niman/pdf", binaryMessenger: messenger)
       pdf.setMethodCallHandler(pdfBridge.handle)
     #endif
+    // What the home-screen widgets draw, and the taps on them (#1495).
+    let widgets = FlutterMethodChannel(name: "niman/widgets", binaryMessenger: messenger)
+    widgets.setMethodCallHandler(widgetBridge.handle)
+    widgetBridge.channel = widgets
+    #if os(macOS)
+      widgetBridge.listenForURLs()
+    #endif
     // Script-built pages are run in WebKit, on both (README.md).
     let pageReader = FlutterMethodChannel(name: "niman/page_reader", binaryMessenger: messenger)
     pageReader.setMethodCallHandler(pageReaderBridge.handle)
@@ -52,7 +59,13 @@ public class NimanApplePlugin: NSObject, FlutterPlugin {
       app.setMethodCallHandler(sceneBridge.handleApp)
       sceneBridge.shortcutChannel = shortcuts
       sceneBridge.appChannel = app
+      sceneBridge.widgets = widgetBridge
       registrar.addSceneDelegate(sceneBridge)
+      // What the share extension left (#1496): Share → Niman, as Android's
+      // share intents are read over the same channel.
+      let share = FlutterMethodChannel(name: "niman/share", binaryMessenger: messenger)
+      share.setMethodCallHandler(shareInbox.handle)
+      shareInbox.channel = share
       // A sync or a capture under way finishes once the app is left.
       let background = FlutterMethodChannel(name: "niman/background", binaryMessenger: messenger)
       background.setMethodCallHandler(backgroundBridge.handle)
@@ -72,9 +85,11 @@ public class NimanApplePlugin: NSObject, FlutterPlugin {
     private static let pdfBridge = PdfBridgeIOS()
   #endif
   private static let pageReaderBridge = PageReaderBridge()
+  private static let widgetBridge = WidgetBridge()
   #if os(iOS)
     private static let sceneBridge = SceneBridge()
     private static let backgroundBridge = BackgroundBridge()
+    private static let shareInbox = ShareInbox()
     private static let dropBridge = DropBridgeIOS()
   #endif
 

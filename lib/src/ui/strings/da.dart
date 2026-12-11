@@ -4959,6 +4959,23 @@ final class DanishStrings extends Strings {
   @override
   String get kanbanEditCard => 'Rediger kort';
   @override
+  String get kanbanSetLimit => 'Angiv kortgrænse…';
+  @override
+  String get kanbanClearLimit => 'Fjern grænsen';
+  @override
+  String get kanbanLimitHint => 'Højeste antal kort i kolonnen';
+  @override
+  String get kanbanCollapseColumn => 'Skjul kolonne';
+  @override
+  String get kanbanExpandColumn => 'Vis kolonne';
+  @override
+  String get kanbanUnsorted => 'Uden kolonne';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Tilføj en liste columns: i frontmatter for at angive tavlens kolonner.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Ingen note har endnu mærket #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Åbn $path';
   @override
   String get tasksForNoteTitle => 'Opgaver til denne note';

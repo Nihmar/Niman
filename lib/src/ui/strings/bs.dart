@@ -5004,6 +5004,24 @@ final class BosnianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Uredi karticu';
   @override
+  String get kanbanSetLimit => 'Postavi ograničenje kartica…';
+  @override
+  String get kanbanClearLimit => 'Ukloni ograničenje';
+  @override
+  String get kanbanLimitHint => 'Najviše kartica u koloni';
+  @override
+  String get kanbanCollapseColumn => 'Sažmi kolonu';
+  @override
+  String get kanbanExpandColumn => 'Proširi kolonu';
+  @override
+  String get kanbanUnsorted => 'Bez kolone';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Dodajte popis columns: u frontmatter da odredite kolone ploče.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Nijedna bilješka još nema oznaku #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Otvori $path';
   @override
   String get tasksForNoteTitle => 'Zadaci za ovu bilješku';

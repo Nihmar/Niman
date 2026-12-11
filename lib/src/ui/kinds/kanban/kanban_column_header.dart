@@ -1,12 +1,17 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_board_controller.dart';
+import 'package:niman/src/ui/kinds/kanban/kanban_column_count.dart';
+import 'package:niman/src/ui/kinds/kanban/kanban_limit_sheet.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_palette.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// The head of a column (#1167): its name, how many cards it holds and the
-/// ⋮ menu — rename, delete. Renaming turns the name into a field: `Enter`
+/// The head of a column (#1167): its name, how many cards it holds (against
+/// its limit, when it has one, #1489) and the ⋮ menu — rename, the card
+/// limit, collapse, delete. Renaming turns the name into a field: `Enter`
 /// or leaving it renames, `Esc` keeps the name.
 final class KanbanColumnHeader extends StatefulWidget {
   /// The header of column [column], named [name], holding [count] cards.
@@ -15,6 +20,7 @@ final class KanbanColumnHeader extends StatefulWidget {
     required this.column,
     required this.name,
     required this.count,
+    this.limit,
     super.key,
   });
 
@@ -30,11 +36,14 @@ final class KanbanColumnHeader extends StatefulWidget {
   /// How many cards it holds.
   final int count;
 
+  /// The column's card limit, or null.
+  final int? limit;
+
   @override
   State<KanbanColumnHeader> createState() => _KanbanColumnHeaderState();
 }
 
-enum _Action { rename, delete }
+enum _Action { rename, setLimit, clearLimit, collapse, delete }
 
 final class _KanbanColumnHeaderState extends State<KanbanColumnHeader> {
   final FocusNode _focus = FocusNode(debugLabel: 'kanban-column-name');
@@ -84,10 +93,23 @@ final class _KanbanColumnHeaderState extends State<KanbanColumnHeader> {
     }
   }
 
+  Future<void> _askLimit() async {
+    final edits = widget.controller.edits;
+    final name = widget.name;
+    final limit = await askKanbanLimit(context, current: widget.limit);
+    if (limit != null) edits.setLimit(name, limit);
+  }
+
   void _run(_Action action) {
     switch (action) {
       case _Action.rename:
         _begin();
+      case _Action.setLimit:
+        unawaited(_askLimit());
+      case _Action.clearLimit:
+        widget.controller.edits.setLimit(widget.name, null);
+      case _Action.collapse:
+        widget.controller.edits.setCollapsed(widget.name, collapsed: true);
       case _Action.delete:
         widget.controller.edits.deleteColumn(widget.column);
     }
@@ -134,10 +156,10 @@ final class _KanbanColumnHeaderState extends State<KanbanColumnHeader> {
         children: [
           Expanded(child: title),
           const SizedBox(width: 8),
-          Text(
-            '${widget.count}',
-            key: const Key('kanban-column-count'),
-            style: theme.textTheme.labelMedium?.copyWith(color: palette.muted),
+          KanbanColumnCount(
+            textKey: const Key('kanban-column-count'),
+            count: widget.count,
+            limit: widget.limit,
           ),
           PopupMenuButton<_Action>(
             key: const Key('kanban-column-menu'),
@@ -154,6 +176,43 @@ final class _KanbanColumnHeaderState extends State<KanbanColumnHeader> {
                     const Icon(Icons.edit_outlined, size: 20),
                     const SizedBox(width: 12),
                     Text(AppStrings.actionRename),
+                  ],
+                ),
+              ),
+              menuItem<_Action>(
+                context,
+                key: const Key('kanban-column-limit'),
+                value: _Action.setLimit,
+                child: Row(
+                  children: [
+                    const Icon(Icons.speed_outlined, size: 20),
+                    const SizedBox(width: 12),
+                    Text(AppStrings.kanbanSetLimit),
+                  ],
+                ),
+              ),
+              if (widget.limit != null)
+                menuItem<_Action>(
+                  context,
+                  key: const Key('kanban-column-clear-limit'),
+                  value: _Action.clearLimit,
+                  child: Row(
+                    children: [
+                      const Icon(Icons.speed_outlined, size: 20),
+                      const SizedBox(width: 12),
+                      Text(AppStrings.kanbanClearLimit),
+                    ],
+                  ),
+                ),
+              menuItem<_Action>(
+                context,
+                key: const Key('kanban-column-collapse'),
+                value: _Action.collapse,
+                child: Row(
+                  children: [
+                    const Icon(Icons.unfold_less, size: 20),
+                    const SizedBox(width: 12),
+                    Text(AppStrings.kanbanCollapseColumn),
                   ],
                 ),
               ),

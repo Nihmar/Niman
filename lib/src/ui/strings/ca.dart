@@ -5066,6 +5066,25 @@ final class CatalanStrings extends Strings {
   @override
   String get kanbanEditCard => 'Edita la targeta';
   @override
+  String get kanbanSetLimit => 'Defineix un límit de fitxes…';
+  @override
+  String get kanbanClearLimit => 'Elimina el límit';
+  @override
+  String get kanbanLimitHint => 'Màxim de fitxes a la columna';
+  @override
+  String get kanbanCollapseColumn => 'Replega la columna';
+  @override
+  String get kanbanExpandColumn => 'Desplega la columna';
+  @override
+  String get kanbanUnsorted => 'Sense columna';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Afegiu una llista columns: al frontmatter per definir les columnes '
+      'del tauler.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Encara no hi ha cap nota amb l’etiqueta #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Obre $path';
   @override
   String get tasksForNoteTitle => "Tasques d'aquesta nota";

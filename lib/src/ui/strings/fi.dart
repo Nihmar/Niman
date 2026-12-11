@@ -5016,6 +5016,25 @@ final class FinnishStrings extends Strings {
   @override
   String get kanbanEditCard => 'Muokkaa korttia';
   @override
+  String get kanbanSetLimit => 'Aseta korttiraja…';
+  @override
+  String get kanbanClearLimit => 'Poista raja';
+  @override
+  String get kanbanLimitHint => 'Korttien enimmäismäärä sarakkeessa';
+  @override
+  String get kanbanCollapseColumn => 'Tiivistä sarake';
+  @override
+  String get kanbanExpandColumn => 'Laajenna sarake';
+  @override
+  String get kanbanUnsorted => 'Ei saraketta';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Lisää frontmatteriin columns:-luettelo, jolla määrität taulun '
+      'sarakkeet.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Millään muistiinpanolla ei ole vielä tunnistetta #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Avaa $path';
   @override
   String get tasksForNoteTitle => 'Tämän muistiinpanon tehtävät';

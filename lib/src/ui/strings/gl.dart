@@ -5019,6 +5019,25 @@ final class GalicianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Editar a tarxeta';
   @override
+  String get kanbanSetLimit => 'Definir límite de tarxetas…';
+  @override
+  String get kanbanClearLimit => 'Quitar o límite';
+  @override
+  String get kanbanLimitHint => 'Máximo de tarxetas na columna';
+  @override
+  String get kanbanCollapseColumn => 'Contraer a columna';
+  @override
+  String get kanbanExpandColumn => 'Expandir a columna';
+  @override
+  String get kanbanUnsorted => 'Sen columna';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Engade unha lista columns: ao frontmatter para definir as columnas do '
+      'taboleiro.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Ningunha nota ten aínda a etiqueta #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Abrir $path';
   @override
   String get tasksForNoteTitle => 'Tarefas desta nota';

@@ -5024,6 +5024,25 @@ final class LithuanianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Redaguoti kortelę';
   @override
+  String get kanbanSetLimit => 'Nustatyti kortelių limitą…';
+  @override
+  String get kanbanClearLimit => 'Pašalinti limitą';
+  @override
+  String get kanbanLimitHint => 'Daugiausia kortelių stulpelyje';
+  @override
+  String get kanbanCollapseColumn => 'Suskleisti stulpelį';
+  @override
+  String get kanbanExpandColumn => 'Išskleisti stulpelį';
+  @override
+  String get kanbanUnsorted => 'Be stulpelio';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Pridėkite į frontmatter sąrašą columns:, kad nustatytumėte lentos '
+      'stulpelius.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Nė viena pastaba dar neturi žymos #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Atidaryti $path';
   @override
   String get tasksForNoteTitle => 'Šios pastabos užduotys';

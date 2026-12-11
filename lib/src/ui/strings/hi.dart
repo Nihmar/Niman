@@ -4929,6 +4929,23 @@ final class HindiStrings extends Strings {
   @override
   String get kanbanEditCard => 'कार्ड संपादित करें';
   @override
+  String get kanbanSetLimit => 'कार्ड सीमा तय करें…';
+  @override
+  String get kanbanClearLimit => 'सीमा हटाएँ';
+  @override
+  String get kanbanLimitHint => 'कॉलम में कार्डों की अधिकतम संख्या';
+  @override
+  String get kanbanCollapseColumn => 'कॉलम समेटें';
+  @override
+  String get kanbanExpandColumn => 'कॉलम फैलाएँ';
+  @override
+  String get kanbanUnsorted => 'कॉलम के बिना';
+  @override
+  String get kanbanQueryNoColumns =>
+      'बोर्ड के कॉलम तय करने के लिए frontmatter में columns: सूची जोड़ें।';
+  @override
+  String kanbanQueryEmpty(String tag) => 'अभी किसी नोट पर #$tag टैग नहीं है';
+  @override
   String taskLinkOpenTooltip(String path) => '$path खोलें';
   @override
   String get tasksForNoteTitle => 'इस नोट के कार्य';

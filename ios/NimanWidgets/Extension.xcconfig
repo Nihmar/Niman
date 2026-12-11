@@ -1,0 +1,4 @@
+// The version the app has (FLUTTER_BUILD_NAME, FLUTTER_BUILD_NUMBER): an
+// extension's must be the app's. Not Flutter's Debug/Release.xcconfig, which
+// pull in the app's CocoaPods: an extension links none of them.
+#include "../Flutter/Generated.xcconfig"

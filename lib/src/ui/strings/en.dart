@@ -4925,6 +4925,23 @@ final class EnglishStrings extends Strings {
   @override
   String get kanbanEditCard => 'Edit card';
   @override
+  String get kanbanSetLimit => 'Set card limit…';
+  @override
+  String get kanbanClearLimit => 'Clear the limit';
+  @override
+  String get kanbanLimitHint => 'Most cards in the column';
+  @override
+  String get kanbanCollapseColumn => 'Collapse column';
+  @override
+  String get kanbanExpandColumn => 'Expand column';
+  @override
+  String get kanbanUnsorted => 'No column';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Add a columns: list to the frontmatter to give the board its columns.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'No note has the tag #$tag yet';
+  @override
   String taskLinkOpenTooltip(String path) => 'Open $path';
   @override
   String get tasksForNoteTitle => 'Tasks for this note';

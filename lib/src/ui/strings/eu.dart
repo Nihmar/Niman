@@ -5042,6 +5042,24 @@ final class BasqueStrings extends Strings {
   @override
   String get kanbanEditCard => 'Editatu txartela';
   @override
+  String get kanbanSetLimit => 'Ezarri txartel-muga…';
+  @override
+  String get kanbanClearLimit => 'Kendu muga';
+  @override
+  String get kanbanLimitHint => 'Txartel kopuru handiena zutabean';
+  @override
+  String get kanbanCollapseColumn => 'Tolestu zutabea';
+  @override
+  String get kanbanExpandColumn => 'Zabaldu zutabea';
+  @override
+  String get kanbanUnsorted => 'Zutaberik gabe';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Gehitu columns: zerrenda frontmatterrean, oholaren zutabeak zehazteko.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Ez dago oraindik #$tag etiketa duen oharrik';
+  @override
   String taskLinkOpenTooltip(String path) => 'Ireki $path';
   @override
   String get tasksForNoteTitle => 'Ohar honetako zereginak';
