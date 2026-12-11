@@ -187,6 +187,71 @@ void main() {
     });
   });
 
+  group('hand-written entries the board does not understand', () {
+    const written =
+        '---\n'
+        'type: kanban\n'
+        'limits: {Done: 0, Backlog: none, "To do": 8, Doing: 3}\n'
+        'collapsed: [Review, 7]\n'
+        '---\n'
+        '## To do\n';
+
+    test('are kept when another column gets a limit', () {
+      expect(
+        setColumnLimit(written, 'Doing', 5),
+        written.replaceFirst('Doing: 3', 'Doing: 5'),
+      );
+    });
+
+    test('are kept when a limit is added or taken away', () {
+      expect(
+        setColumnLimit(written, 'Later', 2),
+        written.replaceFirst('Doing: 3}', 'Doing: 3, Later: 2}'),
+      );
+      expect(
+        setColumnLimit(written, 'To do', null),
+        written.replaceFirst(' "To do": 8,', ''),
+      );
+    });
+
+    test('are kept as written when a block mapping is rewritten', () {
+      const block =
+          '---\n'
+          'limits:\n'
+          '  Done: 0\n'
+          '  Doing: 3\n'
+          '---\n';
+      expect(
+        setColumnLimit(block, 'Doing', 4),
+        '---\nlimits: {Done: 0, Doing: 4}\n---\n',
+      );
+    });
+
+    test('stay when the collapsed list changes', () {
+      final out = setColumnCollapsed(written, 'Done', collapsed: true);
+      expect(out, written.replaceFirst('[Review, 7]', '[Review, 7, Done]'));
+      expect(
+        setColumnCollapsed(out, 'Review', collapsed: false),
+        written.replaceFirst('[Review, 7]', '[7, Done]'),
+      );
+    });
+
+    test('stay when a column is renamed or deleted', () {
+      expect(
+        renameColumnSettings(written, 'Doing', 'In progress'),
+        written.replaceFirst('Doing: 3', 'In progress: 3'),
+      );
+      expect(
+        dropColumnSettings(written, 'Doing'),
+        written.replaceFirst(', Doing: 3', ''),
+      );
+    });
+
+    test('are not read as limits', () {
+      expect(readKanbanSettings(written).limits, {'To do': 8, 'Doing': 3});
+    });
+  });
+
   group('a column renamed or deleted', () {
     test('a renamed column keeps its limit and its collapse', () {
       var text = setColumnLimit(issueBoard, 'Doing', 3);
