@@ -181,6 +181,31 @@ void main() {
         expect(buffer.text, '<!-- note -->');
       });
 
+      testWidgets('an unclosed wikilink is as typed', (tester) async {
+        // No closing `]]` and no token: what pairing off, or a paste, leaves.
+        final (buffer, platform) = await _pump(tester, 'see [[my', live: live);
+        await platform.type('--note "x" ...');
+        expect(buffer.text, 'see [[my--note "x" ...');
+      });
+
+      testWidgets('a link address being typed is as typed', (tester) async {
+        final (buffer, platform) = await _pump(
+          tester,
+          '[a](http://x.org/a',
+          live: live,
+        );
+        await platform.type('--b');
+        expect(buffer.text, '[a](http://x.org/a--b');
+      });
+
+      testWidgets('prose after a closed wikilink is smart again', (
+        tester,
+      ) async {
+        final (buffer, platform) = await _pump(tester, '', live: live);
+        await platform.type('[[note]] a -- b');
+        expect(buffer.text, contains('[[note]] a – b'));
+      });
+
       testWidgets('code is as typed', (tester) async {
         final (buffer, platform) = await _pump(
           tester,

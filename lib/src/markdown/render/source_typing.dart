@@ -183,9 +183,16 @@ final class SourceTyping {
   }
 
   /// Whether the character at [local] of line [index] is in a link, an
-  /// image, a wikilink, a tag or a template command: a name or an address,
-  /// where `--` is itself.
+  /// image, a wikilink, a tag or a template command, or after a `[[` or a
+  /// `](` not yet closed: a name or an address, where `--` is itself.
   bool _inSpan(int index, int local) {
+    // A name or an address still being typed has no token yet: after a `[[`
+    // no `]]` has closed, or a `](` no `)`, the text is the target's.
+    final before = _buffer().lineAt(index).substring(0, local);
+    if (before.lastIndexOf('[[') > before.lastIndexOf(']]') ||
+        before.lastIndexOf('](') > before.lastIndexOf(')')) {
+      return true;
+    }
     for (final token in _tokensOf(index)) {
       final kind = token.kind;
       final name =
