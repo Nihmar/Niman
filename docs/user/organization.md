@@ -510,6 +510,17 @@ library.
   sheet on a phone): it copies a link
   to the place being read, to paste into a note (see
   [links](links.md#links-into-a-pdf-or-a-book)).
+- **Finding, contents and pages in a PDF** (#1472): three buttons on the
+  PDF's row. **Find** (`Ctrl+F`, `⌘+F` on a Mac) opens a bar over the pages:
+  type, and every hit in the PDF is marked on its page, the one you are on
+  in a stronger colour, counted as `3 / 12` while the pages are still being
+  searched; **Enter** or the arrows go to the next and the previous hit,
+  and the close button puts the bar and the marks away. **Outline** lists
+  the PDF's own contents, indented by depth, the entry you are reading
+  marked, a tap going to its page; it is off for a PDF without an outline.
+  **Pages** shows every page as a thumbnail, the page you are on outlined
+  (the same grid as a comic's), a tap going to it. A scanned PDF has no
+  text to find until it is [recognized](text-recognition.md).
 - **A PDF or a book opens where you left it**: its page, or its chapter
   and the line in it, is kept for the library in `.niman/reading.json`
   and syncs with it, so a book put down on the phone opens on the
