@@ -2640,6 +2640,12 @@ final class JapaneseStrings extends Strings {
   @override
   String get audioTrimReplaced => '置き換えました。元のクリップはゴミ箱にあります。';
   @override
+  String get audioTranscriptNote => '文字起こしをノートとして保存';
+  @override
+  String audioTranscriptNoteExists(String name) => '$name はすでにあります。置き換えますか？';
+  @override
+  String get audioTranscriptNoteFailed => 'ノートを保存できませんでした。';
+  @override
   String get audioTranscribeUnsupported => 'このデバイスでは WAV 録音のみ対応';
   @override
   String get transcriptionQueued => '待機中';

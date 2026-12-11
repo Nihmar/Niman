@@ -2844,6 +2844,13 @@ final class PortugueseStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Substituído. O clipe antigo está no lixo.';
   @override
+  String get audioTranscriptNote => 'Guardar a transcrição como nota';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name já existe. Substituir?';
+  @override
+  String get audioTranscriptNoteFailed => 'Não foi possível guardar a nota.';
+  @override
   String get audioTranscribeUnsupported =>
       'Somente gravações WAV neste dispositivo';
   @override

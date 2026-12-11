@@ -1600,6 +1600,13 @@ edited or deleted by hand; a description from before, or one with no stamp,
 is shown as the text it is. Transcription runs in a queue, one recording at
 a time, and each bubble shows its progress; closing the note does not stop
 it, and the text lands when a view of the note takes it.
+**Save the transcript as a note** (#1477), in the clip's ⋮ menu, writes
+`<audio note> - Transcript.md` beside the audio note: the clip embedded at
+its top, then the timed lines, each a paragraph of its own. The clip's
+description gains a link to that note. It is a copy — it is not kept in
+step with the description, and playing from its lines is not offered. If the
+note is already there you are asked before it is replaced; it is never
+written over silently.
 
 The first time, Niman asks which **model** to use and downloads it once.
 The models stay in the app's storage on this device — never in the library,

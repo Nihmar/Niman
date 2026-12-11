@@ -2797,6 +2797,13 @@ final class EnglishStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Replaced. The old clip is in the trash.';
   @override
+  String get audioTranscriptNote => 'Save the transcript as a note';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name already exists. Replace it?';
+  @override
+  String get audioTranscriptNoteFailed => 'The note could not be saved.';
+  @override
   String get audioTranscribeUnsupported => 'Only WAV recordings on this device';
   @override
   String get transcriptionQueued => 'Queued';

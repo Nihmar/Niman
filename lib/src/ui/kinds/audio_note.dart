@@ -29,6 +29,7 @@ import 'package:niman/src/ui/kinds/audio_player.dart';
 import 'package:niman/src/ui/kinds/audio_prompt_dialog.dart';
 import 'package:niman/src/ui/kinds/audio_recorder.dart';
 import 'package:niman/src/ui/kinds/audio_text_bubble.dart';
+import 'package:niman/src/ui/kinds/audio_transcript_note.dart';
 import 'package:niman/src/ui/kinds/audio_transcription_flow.dart';
 import 'package:niman/src/ui/kinds/audio_trim_flow.dart';
 import 'package:niman/src/ui/kinds/audio_trimming.dart';
@@ -104,6 +105,7 @@ class AudioNoteView extends StatefulWidget {
     this.readLengths,
     this.readPeaks,
     this.trimming,
+    this.transcriptNotes,
     this.transcriptionModels,
     this.transcriptionQueue,
     this.openAudioNotes,
@@ -168,6 +170,10 @@ class AudioNoteView extends StatefulWidget {
   /// library, and a test injects its own.
   final AudioTrimmer? trimming;
 
+  /// What writes the note a transcript is saved as (#1477); the default
+  /// writes into the open library, and a test injects its own.
+  final TranscriptNotes? transcriptNotes;
+
   /// The installation's transcription models; with [transcriptionQueue],
   /// enables the clips' Transcribe action (null for both hides it).
   final TranscriptionModels? transcriptionModels;
@@ -202,6 +208,8 @@ class _AudioNoteViewState extends State<AudioNoteView>
   final Set<String> _probed = {};
   // Trims the clips: null outside a library, which has no files to write.
   late final AudioTrimFlow? _trim = _newTrimFlow();
+  late final AudioTranscriptNoteFlow? _transcriptNote =
+      _newTranscriptNoteFlow();
   // One-shot swell for the stop button when the microphone goes live.
   late final AnimationController _pulse = AnimationController(
     vsync: this,
@@ -299,6 +307,29 @@ class _AudioNoteViewState extends State<AudioNoteView>
         // A length that cannot be read just stays unknown.
         onError: (Object _) {},
       ),
+    );
+  }
+
+  AudioTranscriptNoteFlow? _newTranscriptNoteFlow() {
+    final root = widget.libraryRoot;
+    if (root == null) return null;
+    return AudioTranscriptNoteFlow(
+      notes:
+          widget.transcriptNotes ??
+          LibraryTranscriptNotes(
+            () => mounted
+                ? ProviderScope.containerOf(
+                    context,
+                    listen: false,
+                  ).read(librarySessionProvider).ops
+                : null,
+          ),
+      libraryRoot: root,
+      notePath: widget.notePath,
+      linkType: widget.linkType,
+      context: () => mounted ? context : null,
+      text: () => widget.text,
+      onChanged: widget.onChanged,
     );
   }
 
@@ -546,6 +577,12 @@ class _AudioNoteViewState extends State<AudioNoteView>
                   transcription.supports(clip) &&
                   transcription.stripFor(clip) == null
               ? () => unawaited(transcription.transcribe(clip))
+              : null,
+          onTranscriptNote:
+              _transcriptNote != null && vocal.description.trim().isNotEmpty
+              ? () => unawaited(
+                  _transcriptNote.run(vocal.clip, vocal.description),
+                )
               : null,
           onTrim: _trim != null && _isWav(clip) && !_capture.busy
               ? () => unawaited(_trim.run(clip))

@@ -2577,6 +2577,12 @@ final class ChineseStrings extends Strings {
   @override
   String get audioTrimReplaced => '已替换。旧剪辑在回收站中。';
   @override
+  String get audioTranscriptNote => '将转录保存为笔记';
+  @override
+  String audioTranscriptNoteExists(String name) => '$name 已存在。要替换吗？';
+  @override
+  String get audioTranscriptNoteFailed => '无法保存笔记。';
+  @override
   String get audioTranscribeUnsupported => '此设备仅支持 WAV 录音';
   @override
   String get transcriptionQueued => '排队中';

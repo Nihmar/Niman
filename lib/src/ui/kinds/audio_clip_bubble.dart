@@ -41,6 +41,7 @@ class AudioClipBubble extends StatefulWidget {
     this.transcribeHint,
     this.onTrim,
     this.trimHint,
+    this.onTranscriptNote,
     this.transcription,
     super.key,
   });
@@ -119,6 +120,9 @@ class AudioClipBubble extends StatefulWidget {
   /// Why it cannot be, under the entry.
   final String? trimHint;
 
+  /// Saves the description as a note (#1477); null leaves the entry off.
+  final VoidCallback? onTranscriptNote;
+
   /// The transcription's progress strip, while one is on its way.
   final Widget? transcription;
 
@@ -195,6 +199,7 @@ class _AudioClipBubbleState extends State<AudioClipBubble> {
                         transcribeHint: widget.transcribeHint,
                         onTrim: widget.onTrim,
                         trimHint: widget.trimHint,
+                        onTranscriptNote: widget.onTranscriptNote,
                       ),
                     ],
                   ),

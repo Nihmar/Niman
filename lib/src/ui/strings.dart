@@ -1783,6 +1783,10 @@ final class AppStrings {
   static String get audioTrimWavOnly => _s.audioTrimWavOnly;
   static String get audioTrimFailed => _s.audioTrimFailed;
   static String get audioTrimReplaced => _s.audioTrimReplaced;
+  static String get audioTranscriptNote => _s.audioTranscriptNote;
+  static String audioTranscriptNoteExists(String name) =>
+      _s.audioTranscriptNoteExists(name);
+  static String get audioTranscriptNoteFailed => _s.audioTranscriptNoteFailed;
   static String get audioTranscribeUnsupported => _s.audioTranscribeUnsupported;
   static String get transcriptionQueued => _s.transcriptionQueued;
   static String get transcriptionPreparing => _s.transcriptionPreparing;

@@ -2850,6 +2850,13 @@ final class AlbanianStrings extends Strings {
   @override
   String get audioTrimReplaced => 'U zëvendësua. Klipi i vjetër është në kosh.';
   @override
+  String get audioTranscriptNote => 'Ruaje transkriptimin si shënim';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name ekziston tashmë. Ta zëvendësoj?';
+  @override
+  String get audioTranscriptNoteFailed => 'Shënimi nuk u ruajt dot.';
+  @override
   String get audioTranscribeUnsupported =>
       'Vetëm regjistrime WAV në këtë pajisje';
   @override

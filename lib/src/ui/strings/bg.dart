@@ -2849,6 +2849,13 @@ final class BulgarianStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Заменено. Старият клип е в кошчето.';
   @override
+  String get audioTranscriptNote => 'Запази транскрипцията като бележка';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name вече съществува. Да се замени ли?';
+  @override
+  String get audioTranscriptNoteFailed => 'Бележката не можа да бъде запазена.';
+  @override
   String get audioTranscribeUnsupported => 'На това устройство само WAV записи';
   @override
   String get transcriptionQueued => 'На опашка';

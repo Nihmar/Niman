@@ -2888,6 +2888,14 @@ final class GermanStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Ersetzt. Der alte Clip liegt im Papierkorb.';
   @override
+  String get audioTranscriptNote => 'Transkript als Notiz speichern';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name gibt es schon. Ersetzen?';
+  @override
+  String get audioTranscriptNoteFailed =>
+      'Die Notiz konnte nicht gespeichert werden.';
+  @override
   String get audioTranscribeUnsupported => 'Auf diesem Gerät nur WAV-Aufnahmen';
   @override
   String get transcriptionQueued => 'In der Warteschlange';

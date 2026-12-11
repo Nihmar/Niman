@@ -2910,6 +2910,14 @@ final class FrenchStrings extends Strings {
   String get audioTrimReplaced =>
       "Remplacé. L'ancien clip est dans la corbeille.";
   @override
+  String get audioTranscriptNote => 'Enregistrer la transcription comme note';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name existe déjà. La remplacer ?';
+  @override
+  String get audioTranscriptNoteFailed =>
+      "La note n'a pas pu être enregistrée.";
+  @override
   String get audioTranscribeUnsupported =>
       'Enregistrements WAV uniquement sur cet appareil';
   @override

@@ -2869,6 +2869,13 @@ final class RomanianStrings extends Strings {
   String get audioTrimReplaced =>
       'Înlocuit. Clipul vechi este în coșul de gunoi.';
   @override
+  String get audioTranscriptNote => 'Salvează transcrierea ca notă';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name există deja. O înlocuiești?';
+  @override
+  String get audioTranscriptNoteFailed => 'Nota nu a putut fi salvată.';
+  @override
   String get audioTranscribeUnsupported =>
       'Doar înregistrări WAV pe acest dispozitiv';
   @override

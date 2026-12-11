@@ -2816,6 +2816,13 @@ final class CzechStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Nahrazeno. Původní klip je v koši.';
   @override
+  String get audioTranscriptNote => 'Uložit přepis jako poznámku';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name už existuje. Nahradit?';
+  @override
+  String get audioTranscriptNoteFailed => 'Poznámku se nepodařilo uložit.';
+  @override
   String get audioTranscribeUnsupported => 'V tomto zařízení jen nahrávky WAV';
   @override
   String get transcriptionQueued => 'Ve frontě';

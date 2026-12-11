@@ -2872,6 +2872,13 @@ final class CatalanStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Substituït. El clip antic és a la paperera.';
   @override
+  String get audioTranscriptNote => 'Desa la transcripció com a nota';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name ja existeix. La substitueixo?';
+  @override
+  String get audioTranscriptNoteFailed => "No s'ha pogut desar la nota.";
+  @override
   String get audioTranscribeUnsupported =>
       'Només enregistraments WAV en aquest dispositiu';
   @override

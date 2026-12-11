@@ -2825,6 +2825,13 @@ final class SlovenianStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Zamenjano. Stari posnetek je v košu.';
   @override
+  String get audioTranscriptNote => 'Shrani prepis kot zapisek';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name že obstaja. Zamenjam?';
+  @override
+  String get audioTranscriptNoteFailed => 'Zapiska ni bilo mogoče shraniti.';
+  @override
   String get audioTranscribeUnsupported => 'V tej napravi samo posnetki WAV';
   @override
   String get transcriptionQueued => 'V čakalni vrsti';

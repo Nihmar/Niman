@@ -2845,6 +2845,13 @@ final class GalicianStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Substituído. O clip anterior está no lixo.';
   @override
+  String get audioTranscriptNote => 'Gardar a transcrición como nota';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name xa existe. Substituíla?';
+  @override
+  String get audioTranscriptNoteFailed => 'Non se puido gardar a nota.';
+  @override
   String get audioTranscribeUnsupported =>
       'Só gravacións WAV neste dispositivo';
   @override

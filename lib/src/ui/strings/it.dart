@@ -2856,6 +2856,14 @@ final class ItalianStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Sostituita. La vecchia clip è nel cestino.';
   @override
+  String get audioTranscriptNote => 'Salva la trascrizione come nota';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name esiste già. Sostituirla?';
+  @override
+  String get audioTranscriptNoteFailed =>
+      'Non è stato possibile salvare la nota.';
+  @override
   String get audioTranscribeUnsupported =>
       'Solo registrazioni WAV su questo dispositivo';
   @override

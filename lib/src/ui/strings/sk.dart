@@ -2824,6 +2824,13 @@ final class SlovakStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Nahradené. Pôvodný klip je v koši.';
   @override
+  String get audioTranscriptNote => 'Uložiť prepis ako poznámku';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name už existuje. Nahradiť?';
+  @override
+  String get audioTranscriptNoteFailed => 'Poznámku sa nepodarilo uložiť.';
+  @override
   String get audioTranscribeUnsupported => 'V tomto zariadení len nahrávky WAV';
   @override
   String get transcriptionQueued => 'V poradí';

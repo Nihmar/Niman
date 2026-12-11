@@ -2813,6 +2813,13 @@ final class NorwegianStrings extends Strings {
   String get audioTrimReplaced =>
       'Erstattet. Det gamle klippet ligger i papirkurven.';
   @override
+  String get audioTranscriptNote => 'Lagre transkripsjonen som et notat';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name finnes allerede. Vil du erstatte det?';
+  @override
+  String get audioTranscriptNoteFailed => 'Notatet kunne ikke lagres.';
+  @override
   String get audioTranscribeUnsupported => 'Bare WAV-opptak på denne enheten';
   @override
   String get transcriptionQueued => 'I kø';

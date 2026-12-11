@@ -2801,6 +2801,13 @@ final class TurkishStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Değiştirildi. Eski klip çöp kutusunda.';
   @override
+  String get audioTranscriptNote => 'Dökümü not olarak kaydet';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name zaten var. Değiştirilsin mi?';
+  @override
+  String get audioTranscriptNoteFailed => 'Not kaydedilemedi.';
+  @override
   String get audioTranscribeUnsupported => 'Bu cihazda yalnızca WAV kayıtları';
   @override
   String get transcriptionQueued => 'Sırada';

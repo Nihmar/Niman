@@ -2813,6 +2813,13 @@ final class DanishStrings extends Strings {
   String get audioTrimReplaced =>
       'Erstattet. Det gamle klip ligger i papirkurven.';
   @override
+  String get audioTranscriptNote => 'Gem transskriptionen som en note';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name findes allerede. Skal den erstattes?';
+  @override
+  String get audioTranscriptNoteFailed => 'Noten kunne ikke gemmes.';
+  @override
   String get audioTranscribeUnsupported => 'Kun WAV-optagelser på denne enhed';
   @override
   String get transcriptionQueued => 'I kø';

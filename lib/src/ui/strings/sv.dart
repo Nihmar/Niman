@@ -2840,6 +2840,13 @@ final class SwedishStrings extends Strings {
   String get audioTrimReplaced =>
       'Ersatt. Det gamla klippet ligger i papperskorgen.';
   @override
+  String get audioTranscriptNote => 'Spara transkriptionen som en anteckning';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name finns redan. Vill du ersätta den?';
+  @override
+  String get audioTranscriptNoteFailed => 'Anteckningen kunde inte sparas.';
+  @override
   String get audioTranscribeUnsupported =>
       'Endast WAV-inspelningar på den här enheten';
   @override

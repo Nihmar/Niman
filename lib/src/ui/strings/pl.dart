@@ -2859,6 +2859,13 @@ final class PolishStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Zastąpiono. Stary klip jest w koszu.';
   @override
+  String get audioTranscriptNote => 'Zapisz transkrypcję jako notatkę';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name już istnieje. Zastąpić?';
+  @override
+  String get audioTranscriptNoteFailed => 'Nie udało się zapisać notatki.';
+  @override
   String get audioTranscribeUnsupported =>
       'Na tym urządzeniu tylko nagrania WAV';
   @override

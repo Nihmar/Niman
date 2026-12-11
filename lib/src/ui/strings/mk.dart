@@ -2848,6 +2848,13 @@ final class MacedonianStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Заменето. Стариот клип е во ѓубрето.';
   @override
+  String get audioTranscriptNote => 'Зачувај го препишаното како белешка';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name веќе постои. Да се замени?';
+  @override
+  String get audioTranscriptNoteFailed => 'Белешката не можеше да се зачува.';
+  @override
   String get audioTranscribeUnsupported => 'На овој уред само WAV снимки';
   @override
   String get transcriptionQueued => 'Во редица';

@@ -2845,6 +2845,13 @@ final class FinnishStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Korvattu. Vanha klippi on roskakorissa.';
   @override
+  String get audioTranscriptNote => 'Tallenna litteraatio muistiinpanona';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name on jo olemassa. Korvataanko?';
+  @override
+  String get audioTranscriptNoteFailed => 'Muistiinpanoa ei voitu tallentaa.';
+  @override
   String get audioTranscribeUnsupported =>
       'Tällä laitteella vain WAV-tallenteet';
   @override

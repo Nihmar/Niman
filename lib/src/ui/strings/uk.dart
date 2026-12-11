@@ -2839,6 +2839,12 @@ final class UkrainianStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Замінено. Старий кліп у кошику.';
   @override
+  String get audioTranscriptNote => 'Зберегти транскрипцію як нотатку';
+  @override
+  String audioTranscriptNoteExists(String name) => '$name уже існує. Замінити?';
+  @override
+  String get audioTranscriptNoteFailed => 'Не вдалося зберегти нотатку.';
+  @override
   String get audioTranscribeUnsupported => 'На цьому пристрої лише записи WAV';
   @override
   String get transcriptionQueued => 'У черзі';

@@ -2850,6 +2850,13 @@ final class BasqueStrings extends Strings {
   String get audioTrimReplaced =>
       'Ordezkatu da. Klip zaharra zakarrontzian dago.';
   @override
+  String get audioTranscriptNote => 'Gorde transkripzioa ohar gisa';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name badago jada. Ordeztu?';
+  @override
+  String get audioTranscriptNoteFailed => 'Ezin izan da oharra gorde.';
+  @override
   String get audioTranscribeUnsupported =>
       'WAV grabazioak soilik gailu honetan';
   @override

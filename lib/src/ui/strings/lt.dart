@@ -2834,6 +2834,12 @@ final class LithuanianStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Pakeista. Senas įrašas yra šiukšlinėje.';
   @override
+  String get audioTranscriptNote => 'Išsaugoti transkripciją kaip užrašą';
+  @override
+  String audioTranscriptNoteExists(String name) => '$name jau yra. Pakeisti?';
+  @override
+  String get audioTranscriptNoteFailed => 'Nepavyko išsaugoti užrašo.';
+  @override
   String get audioTranscribeUnsupported => 'Šiame įrenginyje tik WAV įrašai';
   @override
   String get transcriptionQueued => 'Eilėje';

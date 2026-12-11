@@ -2820,6 +2820,12 @@ final class LatvianStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Aizstāts. Vecais ieraksts ir atkritnē.';
   @override
+  String get audioTranscriptNote => 'Saglabāt transkripciju kā piezīmi';
+  @override
+  String audioTranscriptNoteExists(String name) => '$name jau pastāv. Aizstāt?';
+  @override
+  String get audioTranscriptNoteFailed => 'Piezīmi neizdevās saglabāt.';
+  @override
   String get audioTranscribeUnsupported => 'Šajā ierīcē tikai WAV ieraksti';
   @override
   String get transcriptionQueued => 'Rindā';

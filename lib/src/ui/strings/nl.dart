@@ -2863,6 +2863,14 @@ final class DutchStrings extends Strings {
   String get audioTrimReplaced =>
       'Vervangen. De oude clip staat in de prullenbak.';
   @override
+  String get audioTranscriptNote => 'Transcriptie opslaan als notitie';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name bestaat al. Vervangen?';
+  @override
+  String get audioTranscriptNoteFailed =>
+      'De notitie kon niet worden opgeslagen.';
+  @override
   String get audioTranscribeUnsupported => 'Alleen WAV-opnames op dit apparaat';
   @override
   String get transcriptionQueued => 'In de wachtrij';

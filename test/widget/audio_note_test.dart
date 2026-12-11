@@ -16,6 +16,7 @@ import 'package:niman/src/ui/kinds/audio_note.dart';
 import 'package:niman/src/ui/kinds/audio_player.dart';
 import 'package:niman/src/ui/kinds/audio_progress_bar.dart';
 import 'package:niman/src/ui/kinds/audio_recorder.dart';
+import 'package:niman/src/ui/kinds/audio_transcript_note.dart';
 import 'package:niman/src/ui/kinds/audio_trimming.dart';
 import 'package:niman/src/ui/kinds/audio_waveform.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -138,6 +139,7 @@ Future<void> _pump(
   Map<String, Duration> lengths = const {},
   Map<String, List<double>> peaks = const {},
   AudioTrimmer? trimmer,
+  TranscriptNotes? transcriptNotes,
   List<List<String>>? probes,
 }) async {
   await tester.pumpWidget(
@@ -161,6 +163,7 @@ Future<void> _pump(
             return {for (final path in paths) path: ?lengths[p.basename(path)]};
           },
           trimming: trimmer,
+          transcriptNotes: transcriptNotes,
           readPeaks: (paths) async => {
             for (final path in paths) path: ?peaks[p.basename(path)],
           },
@@ -461,6 +464,111 @@ void main() {
     // Round the six speeds and back to as recorded.
     expect(find.text('1\u00D7'), findsOneWidget);
     expect(player.speeds, [1.25, 1.5, 2, 0.5, 0.75, 1]);
+  });
+
+  group('a transcript saved as a note (#1477)', () {
+    const text =
+        '---\ntype: audio\n---\n![](assets/a.wav)\n'
+        '> [0:02] First.\n> \n> [0:10] Second.\n\n'
+        '![](assets/b.wav)\n';
+
+    Future<void> saveNote(WidgetTester tester) async {
+      await _openClipMenu(tester, 0);
+      await tester.tap(find.byKey(const ValueKey('audio-transcript-note-0')));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('writes `<audio note> - Transcript.md` beside the note, the '
+        'clip at its top and the lines under it, and links it from the '
+        'description', (tester) async {
+      final notes = _Notes();
+      final edits = <String>[];
+      await _pump(tester, text: text, edits: edits, transcriptNotes: notes);
+      await saveNote(tester);
+      expect(notes.written.keys, ['note - Transcript.md']);
+      expect(
+        notes.written['note - Transcript.md'],
+        '![[assets/a.wav]]\n\n[0:02] First.\n\n[0:10] Second.\n',
+      );
+      // The description gains a link to it, once; the rest is as it was.
+      expect(
+        edits.single,
+        '---\ntype: audio\n---\n![](assets/a.wav)\n'
+        '> [0:02] First.\n> \n> [0:10] Second.\n> \n> [[note - Transcript]]\n'
+        '\n![](assets/b.wav)\n',
+      );
+      expect(find.text('Saved as note - Transcript.md'), findsOneWidget);
+    });
+
+    testWidgets('asks before it replaces a note that is there, and writes '
+        'nothing if refused', (tester) async {
+      final notes = _Notes(existing: {'note - Transcript.md'});
+      final edits = <String>[];
+      await _pump(tester, text: text, edits: edits, transcriptNotes: notes);
+      await saveNote(tester);
+      expect(find.byKey(const Key('audio-transcript-replace')), findsOneWidget);
+      expect(
+        find.text(AppStrings.audioTranscriptNoteExists('note - Transcript.md')),
+        findsOneWidget,
+      );
+      await tester.tap(find.text(AppStrings.actionCancel));
+      await tester.pumpAndSettle();
+      expect(notes.written, isEmpty);
+      expect(edits, isEmpty);
+
+      await saveNote(tester);
+      await tester.tap(find.byKey(const Key('audio-transcript-replace-yes')));
+      await tester.pumpAndSettle();
+      expect(notes.replaced, ['note - Transcript.md']);
+      expect(notes.written.keys, ['note - Transcript.md']);
+    });
+
+    testWidgets('does not link twice, nor from the note to itself', (
+      tester,
+    ) async {
+      final notes = _Notes(existing: {'note - Transcript.md'});
+      final edits = <String>[];
+      await _pump(
+        tester,
+        text:
+            '---\ntype: audio\n---\n![](assets/a.wav)\n'
+            '> [0:02] First.\n> \n> [[note - Transcript]]\n',
+        edits: edits,
+        transcriptNotes: notes,
+      );
+      await saveNote(tester);
+      await tester.tap(find.byKey(const Key('audio-transcript-replace-yes')));
+      await tester.pumpAndSettle();
+      expect(
+        notes.written['note - Transcript.md'],
+        '![[assets/a.wav]]\n\n[0:02] First.\n',
+      );
+      expect(edits, isEmpty);
+    });
+
+    testWidgets('is for a clip that has a description, in a library', (
+      tester,
+    ) async {
+      await _pump(tester, text: text, edits: [], transcriptNotes: _Notes());
+      await _openClipMenu(tester, 1);
+      expect(
+        find.byKey(const ValueKey('audio-transcript-note-1')),
+        findsNothing,
+      );
+    });
+
+    testWidgets('says when the note could not be written', (tester) async {
+      final edits = <String>[];
+      await _pump(
+        tester,
+        text: text,
+        edits: edits,
+        transcriptNotes: _Notes(fails: true),
+      );
+      await saveNote(tester);
+      expect(find.text(AppStrings.audioTranscriptNoteFailed), findsOneWidget);
+      expect(edits, isEmpty);
+    });
   });
 
   group('trimming a clip (#1478)', () {
@@ -1289,5 +1397,31 @@ final class _Trimmer implements AudioTrimmer {
   Future<void> replace(String absolute, Duration start, Duration end) async {
     if (fails) throw StateError('no room');
     replaced.add((path: absolute, start: start, end: end));
+  }
+}
+
+/// The notes a transcript is saved as, kept in memory.
+final class _Notes implements TranscriptNotes {
+  new({Set<String> existing = const {}, this.fails = false})
+    : _existing = {...existing};
+
+  final Set<String> _existing;
+  final bool fails;
+  final Map<String, String> written = {};
+  final List<String> replaced = [];
+
+  @override
+  Future<bool> exists(String path) async => _existing.contains(path);
+
+  @override
+  Future<String> write(
+    String path,
+    String content, {
+    required bool replace,
+  }) async {
+    if (fails) throw StateError('read only');
+    if (replace) replaced.add(path);
+    written[path] = content;
+    return path;
   }
 }

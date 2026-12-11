@@ -2835,6 +2835,13 @@ final class SerbianStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Замењено. Стари клип је у смећу.';
   @override
+  String get audioTranscriptNote => 'Сачувај транскрипт као белешку';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name већ постоји. Заменити?';
+  @override
+  String get audioTranscriptNoteFailed => 'Белешку није било могуће сачувати.';
+  @override
   String get audioTranscribeUnsupported => 'На овом уређају само WAV снимци';
   @override
   String get transcriptionQueued => 'У реду';

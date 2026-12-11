@@ -1668,6 +1668,15 @@ abstract base class Strings {
 
   /// Said once the original clip is replaced.
   String get audioTrimReplaced;
+
+  /// A clip's menu entry saving its transcript as a note (#1477).
+  String get audioTranscriptNote;
+
+  /// Asks before the note of a transcript is replaced.
+  String audioTranscriptNoteExists(String name);
+
+  /// Said when a transcript's note could not be written.
+  String get audioTranscriptNoteFailed;
   String get audioTranscribeUnsupported;
   String get transcriptionQueued;
   String get transcriptionPreparing;

@@ -2831,6 +2831,13 @@ final class CroatianStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Zamijenjeno. Stari isječak je u smeću.';
   @override
+  String get audioTranscriptNote => 'Spremi transkript kao bilješku';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name već postoji. Zamijeniti?';
+  @override
+  String get audioTranscriptNoteFailed => 'Bilješka se nije mogla spremiti.';
+  @override
   String get audioTranscribeUnsupported => 'Na ovom uređaju samo WAV snimke';
   @override
   String get transcriptionQueued => 'U redu čekanja';

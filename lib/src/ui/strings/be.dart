@@ -2836,6 +2836,12 @@ final class BelarusianStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Заменена. Стары кліп у кошыку.';
   @override
+  String get audioTranscriptNote => 'Захаваць транскрыпцыю як нататку';
+  @override
+  String audioTranscriptNoteExists(String name) => '$name ужо існуе. Замяніць?';
+  @override
+  String get audioTranscriptNoteFailed => 'Не атрымалася захаваць нататку.';
+  @override
   String get audioTranscribeUnsupported =>
       'На гэтай прыладзе толькі запісы WAV';
   @override

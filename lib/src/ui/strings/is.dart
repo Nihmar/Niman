@@ -2822,6 +2822,13 @@ final class IcelandicStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Skipt út. Gamli búturinn er í ruslinu.';
   @override
+  String get audioTranscriptNote => 'Vista afritið sem glósu';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name er þegar til. Skipta henni út?';
+  @override
+  String get audioTranscriptNoteFailed => 'Ekki tókst að vista glósuna.';
+  @override
   String get audioTranscribeUnsupported => 'Aðeins WAV-upptökur á þessu tæki';
   @override
   String get transcriptionQueued => 'Í biðröð';

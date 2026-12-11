@@ -2844,6 +2844,13 @@ final class HungarianStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Lecserélve. A régi klip a kukában van.';
   @override
+  String get audioTranscriptNote => 'A leirat mentése jegyzetként';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      'A(z) $name már létezik. Lecseréled?';
+  @override
+  String get audioTranscriptNoteFailed => 'A jegyzetet nem sikerült elmenteni.';
+  @override
   String get audioTranscribeUnsupported =>
       'Ezen az eszközön csak WAV-felvételek';
   @override

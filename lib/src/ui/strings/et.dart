@@ -2793,6 +2793,13 @@ final class EstonianStrings extends Strings {
   @override
   String get audioTrimReplaced => 'Asendatud. Vana klipp on prügikastis.';
   @override
+  String get audioTranscriptNote => 'Salvesta transkriptsioon märkmena';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name on juba olemas. Kas asendada?';
+  @override
+  String get audioTranscriptNoteFailed => 'Märkust ei õnnestunud salvestada.';
+  @override
   String get audioTranscribeUnsupported =>
       'Selles seadmes ainult WAV-salvestised';
   @override

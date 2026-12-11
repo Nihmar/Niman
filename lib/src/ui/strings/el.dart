@@ -2923,6 +2923,15 @@ final class GreekStrings extends Strings {
   String get audioTrimReplaced =>
       'Αντικαταστάθηκε. Το παλιό κλιπ είναι στον κάδο.';
   @override
+  String get audioTranscriptNote =>
+      'Αποθήκευση της απομαγνητοφώνησης ως σημείωση';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      'Το $name υπάρχει ήδη. Να αντικατασταθεί;';
+  @override
+  String get audioTranscriptNoteFailed =>
+      'Δεν ήταν δυνατή η αποθήκευση της σημείωσης.';
+  @override
   String get audioTranscribeUnsupported =>
       'Μόνο ηχογραφήσεις WAV σε αυτή τη συσκευή';
   @override

@@ -2790,6 +2790,13 @@ final class HindiStrings extends Strings {
   @override
   String get audioTrimReplaced => 'बदल दिया गया। पुरानी क्लिप कचरे में है।';
   @override
+  String get audioTranscriptNote => 'प्रतिलेख को नोट के रूप में सहेजें';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name पहले से मौजूद है। बदलें?';
+  @override
+  String get audioTranscriptNoteFailed => 'नोट सहेजा नहीं जा सका।';
+  @override
   String get audioTranscribeUnsupported => 'इस डिवाइस पर केवल WAV रिकॉर्डिंग';
   @override
   String get transcriptionQueued => 'कतार में';
