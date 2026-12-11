@@ -102,6 +102,23 @@ void main() {
     });
   });
 
+  group('the apostrophe', () {
+    for (final language in ['en', 'it', 'de', 'fr', 'pl', 'da', 'ja']) {
+      test('is ’ in $language, not a closing single quote', () {
+        final buffer = SourceBuffer.fromText("l'dont");
+        final quote = SmartTypography(language).quote(buffer, 1, "'");
+        expect(quote.mark, '’');
+        expect(quote.opens, isFalse);
+      });
+    }
+
+    test('a single quote that opens is the language’s own mark', () {
+      final buffer = SourceBuffer.fromText(' x');
+      expect(SmartTypography('de').quote(buffer, 1, "'").mark, '‚');
+      expect(SmartTypography('fr').quote(buffer, 1, "'").mark, '‹');
+    });
+  });
+
   for (final live in [false, true]) {
     group(live ? 'live' : 'source', () {
       testWidgets('quotes, apostrophes, dashes and an ellipsis', (

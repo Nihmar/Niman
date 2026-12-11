@@ -33,7 +33,7 @@ final class QuoteMarks {
   /// The mark that opens a quotation inside one, or a single quote.
   final String innerOpen;
 
-  /// The mark that closes a quotation inside one; also the apostrophe.
+  /// The mark that closes a quotation inside one.
   final String innerClose;
 
   /// `“…”` and `‘…’`.
@@ -85,17 +85,21 @@ final class SmartTypography {
 
   /// The typographic mark for the straight [typed] (`"` or `'`) typed at
   /// [start] of [buffer]: an opening one after a space, a line's start or an
-  /// opening bracket, the closing one — which is the apostrophe — anywhere
-  /// else. A single quote after a letter or a digit is an apostrophe.
+  /// opening bracket, the closing one anywhere else. A single quote after a
+  /// letter or a digit is an apostrophe, [apostrophe] in every language.
   SmartQuote quote(SourceBuffer buffer, int start, String typed) {
     final before = start <= 0 ? null : _charBefore(buffer, start);
-    final apostrophe = typed == "'" && before != null && isWordChar(before);
-    final opens = !apostrophe && _opensAfter(before);
+    final word = typed == "'" && before != null && isWordChar(before);
+    final opens = !word && _opensAfter(before);
     if (typed == '"') {
       return (mark: opens ? marks.open : marks.close, opens: opens);
     }
+    if (word) return (mark: SmartTypography.apostrophe, opens: false);
     return (mark: opens ? marks.innerOpen : marks.innerClose, opens: opens);
   }
+
+  /// The apostrophe, whatever the language's single quotation marks are.
+  static const String apostrophe = '’';
 
   /// The replacement typing [typed] at the caret [start] asks for, when the
   /// text before it makes a dash or an ellipsis of it; null otherwise.
