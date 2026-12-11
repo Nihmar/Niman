@@ -14,16 +14,18 @@ you need:
 
 - [Home](docs/user/home.md) — a page of tiles for what you come back to every
   day, and the actions on it.
-- [Editing](docs/user/editing.md) — Markdown, math, Mermaid diagrams, images,
-  spellcheck, the read view.
+- [Editing](docs/user/editing.md) — Markdown, the format panel, math, Mermaid
+  diagrams and their builder, images, spellcheck, the read view.
 - [List notes and shopping lists](docs/user/lists.md) — checklists with
   quantities.
 - [Slide notes](docs/user/slides.md) — a note presented as a deck.
 - [Flashcards](docs/user/flashcards.md) — a note as a deck, studied with
   spaced repetition.
 - [Kanban boards](docs/user/kanban.md) — a note as columns of cards.
-- [Organization](docs/user/organization.md) — trash, history, frontmatter and
-  tags.
+- [Organization](docs/user/organization.md) — the tree, trash, history,
+  frontmatter and tags; PDFs, books and comics, annotating them and looking
+  up a word; voice notes and their transcription; importing HTML, Notion and
+  Obsidian.
 - [Export](docs/user/export.md) — a note, a folder or the library out as
   Markdown, HTML, PDF or EPUB.
 - [Journal](docs/user/journal.md) — one note per day, with a calendar.
@@ -43,8 +45,8 @@ you need:
 - [Settings reference](docs/user/settings.md) — every key, per library.
 - [Shortcuts](docs/user/shortcuts.md) — the keyboard, and what is remappable.
 - [Sync](docs/user/sync.md) — WebDAV to your own server.
-- [Home-screen widgets](docs/user/widgets.md) — the todo list and a pinned
-  note (Android).
+- [Home-screen widgets](docs/user/widgets.md) — the todo list, a pinned note
+  and the flashcards to study (Android).
 - [Platform notes](docs/user/platforms.md) — Android, Linux, Windows, macOS, iOS.
 
 ## Building and changing Niman
