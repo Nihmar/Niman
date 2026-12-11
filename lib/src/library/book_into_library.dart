@@ -71,18 +71,10 @@ Future<BookAdded> _add(
   );
   await directory.create(recursive: true);
   String placed(String name) => folder.isEmpty ? name : '$folder/$name';
+  final held = await _heldCopy(directory, fileName, File(source));
+  if (held != null) return (path: placed(held), reused: true);
   final stem = p.basenameWithoutExtension(fileName);
   final extension = p.extension(fileName);
-  // The names the library would try, in its order: the book already under
-  // one of them is the one wanted, and adding it twice adds it once.
-  for (var i = 0; i < _scanned; i++) {
-    final candidate = i == 0 ? fileName : '${stem}_$i$extension';
-    final held = File(p.join(directory.path, candidate));
-    if (!await held.exists()) break;
-    if (await _sameBytes(held, File(source))) {
-      return (path: placed(candidate), reused: true);
-    }
-  }
   final name = await uniqueFileName(directory, stem, extension);
   final target = File(p.join(directory.path, name));
   final temp = atomicTempPath(target, DateTime.now().microsecondsSinceEpoch);
@@ -98,6 +90,64 @@ Future<BookAdded> _add(
   }
   await swapFileIn(target.path, temp.path);
   return (path: placed(name), reused: false);
+}
+
+/// Puts [temp], a finished book written as a hidden file of [directory] (the
+/// folder [folder] of the library, library-relative, '' for the top), in the
+/// library as [fileName] or the first free name after it, as
+/// [addBookToLibrary] does with a copy: when one of those names already holds
+/// the same book, byte for byte, [temp] is dropped and that file is the
+/// answer. The rename is what makes the book appear, whole.
+///
+/// Thrown failures leave [temp] deleted.
+Future<BookAdded> placeBookFile({
+  required Directory directory,
+  required String folder,
+  required String fileName,
+  required File temp,
+}) async {
+  String placed(String name) => folder.isEmpty ? name : '$folder/$name';
+  try {
+    final held = await _heldCopy(directory, fileName, temp);
+    if (held != null) {
+      await temp.delete();
+      return (path: placed(held), reused: true);
+    }
+    final name = await uniqueFileName(
+      directory,
+      p.basenameWithoutExtension(fileName),
+      p.extension(fileName),
+    );
+    await swapFileIn(p.join(directory.path, name), temp.path);
+    return (path: placed(name), reused: false);
+  } on Object {
+    try {
+      await temp.delete();
+    } on FileSystemException {
+      // Already gone: the failure is what is told.
+    }
+    rethrow;
+  }
+}
+
+/// The name, among those the library would try for [fileName] in [directory]
+/// in its order, that already holds the book [candidate] is: the book already
+/// under one of them is the one wanted, and adding it twice adds it once.
+/// Null when none does.
+Future<String?> _heldCopy(
+  Directory directory,
+  String fileName,
+  File candidate,
+) async {
+  final stem = p.basenameWithoutExtension(fileName);
+  final extension = p.extension(fileName);
+  for (var i = 0; i < _scanned; i++) {
+    final name = i == 0 ? fileName : '${stem}_$i$extension';
+    final held = File(p.join(directory.path, name));
+    if (!await held.exists()) return null;
+    if (await _sameBytes(held, candidate)) return name;
+  }
+  return null;
 }
 
 /// How many names are looked through for the book itself.
