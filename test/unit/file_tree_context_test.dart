@@ -209,6 +209,18 @@ void main() {
     });
   });
 
+  test('a folder is opened by the command of the system (#1453)', () {
+    final linux = folderOpenCommand('linux', '/lib/Books');
+    expect(linux.$1, 'xdg-open');
+    expect(linux.$2, ['/lib/Books']);
+    final mac = folderOpenCommand('macos', '/lib/Books');
+    expect(mac.$1, 'open');
+    expect(mac.$2, ['/lib/Books']);
+    final windows = folderOpenCommand('windows', 'C:/lib/My Books');
+    expect(windows.$1, 'explorer');
+    expect(windows.$2, [r'C:\lib\My Books']);
+  });
+
   test('the Windows switch and path are separate, backslashed arguments', () {
     // `/select,` and the path as one token is quoted whole as soon as the
     // path has a space, and explorer stops reading the switch: the file is

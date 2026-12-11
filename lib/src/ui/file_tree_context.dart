@@ -60,12 +60,15 @@ base class OsLauncher {
   /// Opens the folder at [path] in the OS file manager, showing what is in
   /// it (#1453).
   Future<bool> openFolder(String path) async {
-    final (command, args) = switch (Platform.operatingSystem) {
-      'windows' => ('explorer', [path.replaceAll('/', r'\')]),
-      'macos' => ('open', [path]),
-      _ => ('xdg-open', [path]),
-    };
+    final (command, args) = folderOpenCommand(Platform.operatingSystem, path);
     try {
+      if (Platform.isLinux) {
+        // `xdg-open` may stay up for as long as the file manager does, on
+        // some desktops: it is started on its own, and a process that
+        // started is a folder that opened.
+        await Process.start(command, args, mode: ProcessStartMode.detached);
+        return true;
+      }
       final opened = await Process.run(command, args);
       // `explorer` reports exit code 1 even when it opens the window (see
       // [revealFile]).
@@ -133,6 +136,17 @@ base class OsLauncher {
     }
   }
 }
+
+/// The command that opens the folder at [path] in the file manager on the
+/// operating system named [os] (`Platform.operatingSystem`), and its
+/// arguments (#1453): `explorer` with the path in backslashes, `open`, or
+/// `xdg-open`.
+(String, List<String>) folderOpenCommand(String os, String path) =>
+    switch (os) {
+      'windows' => ('explorer', [path.replaceAll('/', r'\')]),
+      'macos' => ('open', [path]),
+      _ => ('xdg-open', [path]),
+    };
 
 /// The arguments `explorer` is handed to reveal [path]: the switch and the
 /// path as two tokens, the path in backslashes.
