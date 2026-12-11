@@ -5,7 +5,8 @@
 /// What is left out is what only means something for a new note: its
 /// frontmatter (`insertableText`), and with it the file directives — name,
 /// folder, append, open. `{{title}}` is the open note's name, `{{folder}}` its
-/// folder and `{{selection}}` the text the insert replaces.
+/// folder and `{{selection}}` the text the insert replaces, and `{{cursor}}` is where the
+/// caret lands.
 library;
 
 import 'package:flutter/material.dart';
@@ -63,7 +64,7 @@ final class InsertTemplateFlow {
     final around = await templates.surroundingsOf(template, answers);
     final path = note.notePathInLibrary ?? '';
     final inFolder = p.posix.dirname(path) == '.' ? '' : p.posix.dirname(path);
-    String? text;
+    ({String text, int? caret})? text;
     // The counters are reserved as a creation reserves them, and kept: the
     // number a template hands out is used up by the text it wrote.
     await templates.guard(() async {
@@ -84,10 +85,21 @@ final class InsertTemplateFlow {
         counter: reserved?.counter,
       );
       await reserved?.store.save();
-      text = insertableText(rendered.text);
+      text = insertable(rendered.text, caret: rendered.caret);
     });
     final written = text;
-    if (written == null || written.isEmpty || !context.mounted) return;
-    note.insertAtCaret(written);
+    if (written == null || written.text.isEmpty || !context.mounted) return;
+    note.insertAtCaret(written.text);
+    // `{{cursor}}`: the caret goes where the template put it, not after it.
+    final caret = written.caret;
+    final end = note.caretPlace;
+    if (caret == null || caret == written.text.length || end == null) return;
+    final target = caretAfterInsert(
+      written.text,
+      caret,
+      endLine: end.line,
+      endColumn: end.column,
+    );
+    note.goToLine((line: target.line, column: target.column));
   }
 }

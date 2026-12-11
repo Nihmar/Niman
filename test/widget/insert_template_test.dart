@@ -5,6 +5,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/editor/outline_steps.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/templates/insertion.dart';
 import 'package:niman/src/ui/insert_template_flow.dart';
@@ -27,6 +28,19 @@ final class _Note implements NoteViewHandle {
   String? get notePathInLibrary => 'Projects/Plan.md';
 
   final List<String> inserted = <String>[];
+  final List<LineTarget> went = <LineTarget>[];
+
+  /// Where the caret is once the text is in: the end of it, as the editor
+  /// leaves it.
+  @override
+  ({int line, int column, int lines})? caretPlace = (
+    line: 3,
+    column: 9,
+    lines: 9,
+  );
+
+  @override
+  void goToLine(LineTarget target) => went.add(target);
 
   @override
   void insertAtCaret(String markdown) => inserted.add(markdown);
@@ -47,6 +61,33 @@ void main() {
     test('is the text as it stands when there are no properties', () {
       expect(insertableText('\n\nsome text\n\n'), 'some text');
       expect(insertableText('a\r\nb\r\n'), 'a\nb');
+    });
+
+    test('moves the caret by what is left out', () {
+      const template = '---\ntags: [a]\n---\n\n\nabcd\n\n';
+      final at = template.indexOf('ab') + 2;
+      final made = insertable(template, caret: at);
+      expect(made.text, 'abcd');
+      expect(made.caret, 2);
+      expect(insertable('x\r\ny', caret: 3).caret, 2, reason: 'CRLF is one');
+      expect(insertable('text   \n', caret: 8).caret, 4, reason: 'the end');
+      expect(insertable('x', caret: null).caret, isNull);
+    });
+
+    test('has no caret when the cursor stood in the properties', () {
+      const template = '---\ntitle: a\n---\nbody';
+      expect(insertable(template, caret: 6).caret, isNull);
+    });
+
+    test('puts the caret on the line and column it asks for', () {
+      // One line, written in place: back from where the caret was left.
+      var place = caretAfterInsert('abcd', 2, endLine: 3, endColumn: 9);
+      expect(place, (line: 3, column: 7));
+      // Several lines, written on lines of their own.
+      place = caretAfterInsert('one\ntwo\nthree', 5, endLine: 8, endColumn: 6);
+      expect(place, (line: 7, column: 2));
+      place = caretAfterInsert('one\ntwo', 3, endLine: 5, endColumn: 4);
+      expect(place, (line: 4, column: 4));
     });
 
     test('keeps a rule that is not the properties', () {
@@ -107,9 +148,15 @@ void main() {
     );
 
     /// Runs one insert into [note], answering the picker with the template.
-    Future<void> insert(WidgetTester tester, _Note note) async {
+    Future<void> insert(
+      WidgetTester tester,
+      _Note note, {
+      String name = 'Meeting',
+    }) async {
       final source = (await session.templateSource)!;
-      final template = (await source.templates()).single;
+      final template = (await source.templates()).singleWhere(
+        (t) => t.path == 'Templates/$name.md',
+      );
       await tester.runAsync(() async {
         pushes.clear();
         final done = InsertTemplateFlow(templates).run(context, note);
@@ -128,6 +175,30 @@ void main() {
       expect(note.inserted, [
         '## Plan\n\nIn Projects: two words',
       ], reason: 'the open note is the title, its folder the folder');
+    });
+
+    testWidgets('puts the caret where {{cursor}} is', (tester) async {
+      await session.createNote(
+        parentPath: 'Templates',
+        name: 'Caret',
+        content: '- [ ] {{cursor}}\n- [ ] later\n',
+      );
+      await pumpHost(tester);
+      final note = _Note('')
+        // After the two lines are in, the caret is left at the end of them.
+        ..caretPlace = (line: 5, column: 12, lines: 9);
+      await insert(tester, note, name: 'Caret');
+      expect(note.inserted, ['- [ ] \n- [ ] later']);
+      expect(note.went, [(line: 4, column: 7)]);
+    });
+
+    testWidgets('leaves the caret after the text with no {{cursor}}', (
+      tester,
+    ) async {
+      await pumpHost(tester);
+      final note = _Note('');
+      await insert(tester, note);
+      expect(note.went, isEmpty);
     });
 
     testWidgets('writes nothing in a note that takes no text', (tester) async {

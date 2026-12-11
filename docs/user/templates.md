@@ -36,8 +36,8 @@ frontmatter — its tags and fields, and the `niman:` directives (`folder`,
 `filename`, `append`, `open`) — is not written, so the open note keeps its own
 properties. `{{title}}` is the open note's name, `{{folder}}` its folder and
 `{{selection}}` the text the insert replaces; a `{{counter:name}}` hands out its
-next number as it does anywhere, and `{{cursor}}` writes nothing (the caret
-lands after the text). The command is there with the Templates feature on,
+next number as it does anywhere, and `{{cursor}}` writes nothing: the caret
+lands there, and after the text when the template has none. The command is there with the Templates feature on,
 and in a note that takes text — not in a kind's own view of it.
 
 ## Commands in the editor
