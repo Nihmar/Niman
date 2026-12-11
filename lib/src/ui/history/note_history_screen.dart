@@ -8,7 +8,7 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/diff/diff_view.dart';
 import 'package:niman/src/ui/history/history_labels.dart';
 import 'package:niman/src/ui/history/note_version_screen.dart';
-import 'package:niman/src/ui/history/versions_compare_screen.dart';
+import 'package:niman/src/ui/history/version_picker.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/title_bar.dart';
 import 'package:niman/src/ui/window_controller.dart';
@@ -67,15 +67,22 @@ final class _NoteHistoryScreenState extends State<NoteHistoryScreen> {
   /// `(added, removed)` per version number, filled in as they compute.
   final Map<int, (int, int)> _stats = {};
 
-  /// Whether two versions are being picked to compare (#1467), and which
-  /// ones, in the order they were picked.
-  bool _comparing = false;
-  final List<int> _picked = [];
+  /// The two versions being picked to compare (#1467).
+  final VersionPicker _picker = VersionPicker();
 
   @override
   void initState() {
     super.initState();
+    _picker.addListener(_picked);
     unawaited(_load());
+  }
+
+  void _picked() => setState(() {});
+
+  @override
+  void dispose() {
+    _picker.dispose();
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -142,39 +149,15 @@ final class _NoteHistoryScreenState extends State<NoteHistoryScreen> {
     if (restored == true && mounted) Navigator.pop(context, version);
   }
 
-  void _toggleCompare() => setState(() {
-    _comparing = !_comparing;
-    _picked.clear();
-  });
-
-  void _pick(int number) => setState(() {
-    if (!_picked.remove(number)) {
-      // A third pick lets go of the first.
-      if (_picked.length == 2) _picked.removeAt(0);
-      _picked.add(number);
-    }
-  });
-
-  /// Opens the two picked versions against each other, the older first.
-  Future<void> _compare(HistoryManifest manifest) async {
-    final two = [
-      for (final number in _picked..sort()) manifest.version(number)!,
-    ];
-    await Navigator.push<void>(
-      context,
-      MaterialPageRoute(
-        builder: (context) => VersionsCompareScreen(
-          ops: widget.ops,
-          path: widget.path,
-          older: two.first,
-          newer: two.last,
-          window: widget.window,
-          now: widget.now,
-          compute: widget.compute,
-        ),
-      ),
-    );
-  }
+  Future<void> _compare(HistoryManifest manifest) => _picker.compare(
+    context,
+    ops: widget.ops,
+    path: widget.path,
+    manifest: manifest,
+    window: widget.window,
+    now: widget.now,
+    compute: widget.compute,
+  );
 
   /// Lets the version kept under [name] rotate like any other (#1467).
   Future<void> _release(String name) async {
@@ -227,39 +210,6 @@ final class _NoteHistoryScreenState extends State<NoteHistoryScreen> {
     );
   }
 
-  /// The row that starts and runs a comparison of two versions (#1467).
-  Widget _compareBar(HistoryManifest manifest, ThemeData theme) => Padding(
-    key: const Key('history-compare-bar'),
-    padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),
-    child: Row(
-      children: [
-        IconButton(
-          key: const Key('history-compare-toggle'),
-          tooltip: AppStrings.historyCompareTooltip,
-          isSelected: _comparing,
-          icon: const Icon(Icons.compare_arrows),
-          onPressed: _toggleCompare,
-        ),
-        Expanded(
-          child: _comparing
-              ? Text(
-                  AppStrings.historyComparePick,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                )
-              : const SizedBox.shrink(),
-        ),
-        if (_comparing)
-          FilledButton(
-            key: const Key('history-compare-run'),
-            onPressed: _picked.length == 2 ? () => _compare(manifest) : null,
-            child: Text(AppStrings.historyCompareAction),
-          ),
-      ],
-    ),
-  );
-
   Widget _body(BuildContext context) {
     final manifest = _manifest;
     if (_error != null) {
@@ -273,7 +223,8 @@ final class _NoteHistoryScreenState extends State<NoteHistoryScreen> {
     final newestFirst = manifest.versions.reversed.toList();
     final names = manifest.keptNames;
     final children = <Widget>[
-      if (newestFirst.length > 1) _compareBar(manifest, theme),
+      if (newestFirst.length > 1)
+        VersionCompareBar(picker: _picker, onRun: () => _compare(manifest)),
       ListTile(
         key: const Key('history-current'),
         leading: const Icon(Icons.edit_note),
@@ -295,11 +246,11 @@ final class _NoteHistoryScreenState extends State<NoteHistoryScreen> {
           syncBase: manifest.pins[syncBasePin] == version.number,
           names: names[version.number] ?? const [],
           stats: _stats[version.number],
-          selecting: _comparing,
-          selected: _picked.contains(version.number),
+          selecting: _picker.comparing,
+          selected: _picker.isPicked(version.number),
           onRelease: _release,
-          onTap: _comparing
-              ? () => _pick(version.number)
+          onTap: _picker.comparing
+              ? () => _picker.pick(version.number)
               : () => _open(version),
         ),
       );

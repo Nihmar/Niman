@@ -3,8 +3,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/history/history_manifest.dart';
+import 'package:niman/src/ui/dock/history_dock_pane.dart';
 import 'package:niman/src/ui/history/keep_version_flow.dart';
 import 'package:niman/src/ui/history/note_history_screen.dart';
+import 'package:niman/src/ui/history/versions_compare_screen.dart';
 import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -150,5 +152,52 @@ void main() {
     await tester.tap(find.text(AppStrings.actionOk));
     await tester.pumpAndSettle();
     expect(session.keeps, hasLength(1));
+  });
+
+  group('the dock\'s History pane', () {
+    Future<void> pumpDock(WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: HistoryDockPane(
+              ops: session,
+              path: 'Plan.md',
+              onOpenHistory: () {},
+              now: () => now,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('names a kept version', (tester) async {
+      await pumpDock(tester);
+      expect(
+        find.textContaining('kept by hand · Before the rewrite'),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('compares any two versions as the history page does', (
+      tester,
+    ) async {
+      await pumpDock(tester);
+      await tester.tap(find.byKey(const Key('history-compare-toggle')));
+      await tester.pump();
+      // Picking, a tap picks instead of opening.
+      await tester.tap(find.byKey(const Key('dock-history-3')));
+      await tester.tap(find.byKey(const Key('dock-history-1')));
+      await tester.pump();
+      expect(
+        tester.widget<Icon>(find.byKey(const Key('dock-history-pick-1'))).icon,
+        Icons.check_box,
+      );
+      await tester.tap(find.byKey(const Key('history-compare-run')));
+      await tester.pumpAndSettle();
+      expect(find.byType(VersionsCompareScreen), findsOneWidget);
+      expect(find.byKey(const Key('history-versions-diff')), findsOneWidget);
+      expect(find.text('three'), findsOneWidget);
+    });
   });
 }
