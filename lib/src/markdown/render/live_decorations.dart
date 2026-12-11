@@ -84,6 +84,8 @@ final class LineShape {
     this.marker,
     this.listDepth = 0,
     this.continued = false,
+    this.itemColumns = 0,
+    this.itemPrefix = 0,
     this.box,
     this.ordinal,
     this.task,
@@ -165,9 +167,23 @@ final class LineShape {
     final heading = quoted != null && inner!.kind == BlockKind.heading
         ? inner.headingLevel
         : 0;
+    // Any other block of an item, after a blank line — code, a quote, a
+    // table, HTML — stands on the item's column, the item's indent taken off
+    // what is written as it is off a paragraph's.
+    final itemColumns = quoted != null
+        ? (block?.listDepth ?? -1) + 1
+        : marker == null &&
+              !continued &&
+              inner != null &&
+              inner.listDepth >= 0 &&
+              inner.kind != BlockKind.blank &&
+              inner.kind != BlockKind.listItem
+        ? inner.listDepth + 1
+        : 0;
     if (quoteDepth == 0 &&
         marker == null &&
         !continued &&
+        itemColumns == 0 &&
         !rule &&
         code == null &&
         heading == 0) {
@@ -184,6 +200,10 @@ final class LineShape {
           ? 0
           : math.max(0, inner?.listDepth ?? 0),
       continued: continued,
+      itemColumns: itemColumns,
+      itemPrefix: itemColumns > 0 && quoteDepth == 0
+          ? BlockParser.itemPrefixLength(inner!, line.text)
+          : 0,
       box: box,
       ordinal: ordinal,
       task: task,
@@ -220,6 +240,15 @@ final class LineShape {
 
   /// Whether the line's text is an item's: set on the item's column.
   bool get listed => marker != null || continued;
+
+  /// How many list levels a line of another block of an item stands in — its
+  /// code, quote, table or HTML after a blank line — or 0: the block is set
+  /// on the item's column, as the read view sets it.
+  final int itemColumns;
+
+  /// How much of such a line, unquoted, the items it stands in take off: the
+  /// indent that is hidden, the block's own text starting after it.
+  final int itemPrefix;
 
   /// Where the item's task box (`[ ]`) starts, for a task item: its text
   /// starts past the box, and the box is drawn where a bullet would be.
@@ -266,6 +295,8 @@ final class LineShape {
       other.marker == marker &&
       other.listDepth == listDepth &&
       other.continued == continued &&
+      other.itemColumns == itemColumns &&
+      other.itemPrefix == itemPrefix &&
       other.box == box &&
       other.ordinal == ordinal &&
       other.task == task &&
@@ -283,6 +314,8 @@ final class LineShape {
     marker,
     listDepth,
     continued,
+    itemColumns,
+    itemPrefix,
     box,
     ordinal,
     task,
@@ -449,7 +482,9 @@ final class LiveDecorationPainter extends CustomPainter {
     }
     final paint = Paint()..color = theme.quoteBar;
     for (var level = 0; level < shape.quoteDepth; level++) {
-      final left = level * theme.quoteIndentPerLevel;
+      final left =
+          shape.itemColumns * theme.listIndentPerLevel +
+          level * theme.quoteIndentPerLevel;
       canvas.drawRect(
         Rect.fromLTWH(left, 0, theme.quoteBarWidth, size.height),
         level == 0 && callout != null

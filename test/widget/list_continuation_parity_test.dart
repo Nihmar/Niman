@@ -22,19 +22,23 @@ caret
 2. **Second item**, with `code` and a [link](a.md).
 ''';
 
-Future<void> _pump(WidgetTester tester, {required bool read}) async {
+Future<void> _pump(
+  WidgetTester tester, {
+  required bool read,
+  String note = _note,
+}) async {
   await tester.pumpWidget(
     MaterialApp(
       home: Scaffold(
         body: Builder(
           builder: (context) => read
               ? MarkdownReadView(
-                  buffer: SourceBuffer.fromText(_note),
+                  buffer: SourceBuffer.fromText(note),
                   parser: ReadParser(),
                   mathCache: MathCache(),
                 )
               : MarkdownSurface(
-                  buffer: SourceBuffer.fromText(_note),
+                  buffer: SourceBuffer.fromText(note),
                   mode: MarkdownSurfaceMode.live,
                   theme: markdownThemeOf(context),
                   selection: const SelectionModel.at(0),
@@ -110,4 +114,57 @@ void main() {
       expect((span! as TextSpan).style?.fontFamily, 'monospace');
     });
   }
+
+  testWidgets('every block of an item after a blank line stands as in read', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const note = '''
+caret
+
+1. first item
+
+   ```
+   zcode
+   ```
+
+   > zquote
+
+   | zhead | b |
+   |---|---|
+   | zcell | 2 |
+
+   <div>zhtml</div>
+
+   - znested
+
+   zlast paragraph
+2. zsecond
+''';
+    const words = [
+      'first item',
+      'zcode',
+      'zquote',
+      'zhead',
+      'zcell',
+      'zhtml',
+      'znested',
+      'zlast',
+      'zsecond',
+    ];
+    Future<List<Offset>> places({required bool read}) async {
+      await _pump(tester, read: read, note: note);
+      final origin = _glyph(tester, 'caret');
+      return [for (final w in words) _glyph(tester, w) - origin];
+    }
+
+    final live = await places(read: false);
+    final read = await places(read: true);
+    for (var i = 0; i < words.length; i++) {
+      expect(read[i].dx, closeTo(live[i].dx, 0.05), reason: words[i]);
+      expect(read[i].dy, closeTo(live[i].dy, 0.05), reason: words[i]);
+    }
+  });
 }
