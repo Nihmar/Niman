@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/kinds/audio_clip_menu.dart';
+import 'package:niman/src/ui/kinds/audio_description.dart';
 import 'package:niman/src/ui/kinds/audio_progress_bar.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -29,6 +30,7 @@ class AudioClipBubble extends StatefulWidget {
     required this.onEditTitle,
     required this.onEditDescription,
     required this.onDelete,
+    this.onSeekTo,
     this.onCopy,
     this.onRename,
     this.onTranscribe,
@@ -69,6 +71,10 @@ class AudioClipBubble extends StatefulWidget {
 
   /// Seeks the loaded clip to a fraction of its length.
   final ValueChanged<double> onSeek;
+
+  /// Plays the clip from a time: a line of a timed transcript (#1477) was
+  /// tapped. Null leaves the lines as text.
+  final ValueChanged<Duration>? onSeekTo;
 
   /// Opens the title editor.
   final VoidCallback onEditTitle;
@@ -239,9 +245,11 @@ class _AudioClipBubbleState extends State<AudioClipBubble> {
                   if (widget.description.trim().isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(0, 8, 12, 0),
-                      child: Text(
-                        widget.description,
+                      child: AudioDescription(
+                        description: widget.description,
                         style: theme.textTheme.bodyMedium,
+                        onSeekTo: widget.onSeekTo,
+                        position: widget.active ? widget.position : null,
                       ),
                     ),
                   ?widget.transcription,

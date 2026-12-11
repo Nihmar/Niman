@@ -1575,7 +1575,13 @@ open the vocal's ⋮ menu (a long press or a right click) and pick
 vocal's **description** — the `> ` lines right after its embed. An empty
 description is filled; over one already there, you choose first whether to
 **replace** it or **add below**, and the snackbar's **Undo** puts the
-previous description back. Transcription runs in a queue, one recording at
+previous description back. The transcript is **one line a segment, each
+stamped with where it starts** (`[1:05] Words said.`, `[1:02:05]` in a long
+clip) (#1477): a tap on a line plays the clip from there (starting it, or
+resuming it), and the line being played is marked while it plays. The times
+are ordinary text in the description, kept and synced with it, so they can be
+edited or deleted by hand; a description from before, or one with no stamp,
+is shown as the text it is. Transcription runs in a queue, one recording at
 a time, and each bubble shows its progress; closing the note does not stop
 it, and the text lands when a view of the note takes it.
 

@@ -8,6 +8,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/transcription/speech_transcriber.dart';
+import 'package:niman/src/transcription/timed_transcript.dart';
 import 'package:niman/src/transcription/transcription_model.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/transcription/transcription_queue.dart';
@@ -61,7 +62,7 @@ final class _Transcriber implements SpeechTranscriber {
   final List<Completer<String>> pending = [];
 
   @override
-  Future<String> transcribe({
+  Future<TranscriptResult> transcribe({
     required TranscriptionModel model,
     required String audioPath,
     required String language,
@@ -69,7 +70,7 @@ final class _Transcriber implements SpeechTranscriber {
   }) {
     final completer = Completer<String>();
     pending.add(completer);
-    return completer.future;
+    return completer.future.then(TranscriptResult.new);
   }
 
   @override

@@ -291,6 +291,16 @@ class _AudioNoteViewState extends State<AudioNoteView>
     }
   }
 
+  /// Plays the clip from [at]: a line of its transcript was tapped (#1477).
+  Future<void> _playFrom(AudioChatRow row, AudioClip clip, Duration at) async {
+    if (_capture.recording) return;
+    try {
+      await _playback.playFrom(row.key, _absoluteOf(clip.target), at);
+    } on Object catch (error) {
+      _fail(error);
+    }
+  }
+
   Future<void> _deleteClip(AudioChatRow row, AudioClip clip) async {
     if (_playback.activeKey == row.key) await _playback.stop();
     _transcription?.clipDeleted(clip.target);
@@ -461,6 +471,7 @@ class _AudioNoteViewState extends State<AudioNoteView>
           length: _playback.lengthOf(_absoluteOf(vocal.clip.target)),
           onPlay: () => _togglePlay(row, vocal.clip),
           onSeek: _playback.seekTo,
+          onSeekTo: (at) => _playFrom(row, vocal.clip, at),
           onEditTitle: () => _editTitle(vocal),
           onEditDescription: () => _editDescription(vocal),
           onCopy: vocal.description.trim().isEmpty

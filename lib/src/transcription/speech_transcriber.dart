@@ -1,16 +1,19 @@
+import 'package:niman/src/transcription/timed_transcript.dart';
 import 'package:niman/src/transcription/transcription_model.dart';
 import 'package:whisper_ggml/whisper_ggml.dart';
 
 /// Speech to text over a prepared audio file: whisper in the app, a fake
 /// in tests.
 abstract interface class SpeechTranscriber {
-  /// The raw text spoken in [audioPath] (16 kHz mono PCM16 WAV, or any
-  /// format on Android, where the package converts with FFmpeg; the Apple
-  /// platforms decode other formats before, with AVFoundation).
+  /// The speech in [audioPath], as the engine wrote it and, when it says
+  /// where each begins, as the segments it is made of (#1477). The file is a
+  /// 16 kHz mono PCM16 WAV, or any format on Android, where the package
+  /// converts with FFmpeg; the Apple platforms decode other formats before,
+  /// with AVFoundation.
   ///
   /// [language] is an ISO 639-1 code or `auto`; [onProgress] gets coarse
   /// 0–100 steps.
-  Future<String> transcribe({
+  Future<TranscriptResult> transcribe({
     required TranscriptionModel model,
     required String audioPath,
     required String language,
@@ -44,7 +47,7 @@ final class WhisperTranscriber implements SpeechTranscriber {
   final WhisperController _controller = WhisperController();
 
   @override
-  Future<String> transcribe({
+  Future<TranscriptResult> transcribe({
     required TranscriptionModel model,
     required String audioPath,
     required String language,
@@ -56,6 +59,7 @@ final class WhisperTranscriber implements SpeechTranscriber {
       lang: language,
       suppressNonSpeechTokens: true,
       keepModelLoaded: true,
+      withSegments: true,
       onProgress: onProgress,
     );
     // The package swallows the native error and returns null; the reason
@@ -63,7 +67,15 @@ final class WhisperTranscriber implements SpeechTranscriber {
     if (result == null) {
       throw const TranscriptionException('whisper returned no result');
     }
-    return result.transcription.text;
+    final segments = result.transcription.segments;
+    return TranscriptResult(result.transcription.text, [
+      for (final segment in segments ?? const <WhisperTranscribeSegment>[])
+        TranscriptSegment(
+          from: segment.fromTs,
+          to: segment.toTs,
+          text: segment.text,
+        ),
+    ]);
   }
 
   @override

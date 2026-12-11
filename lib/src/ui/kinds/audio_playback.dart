@@ -107,6 +107,15 @@ final class AudioPlayback extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Plays the clip under [key] from [at]: started if it is not the one
+  /// playing, resumed if it is paused, and set there (#1477).
+  Future<void> playFrom(String key, String absolutePath, Duration at) async {
+    if (_activeKey != key || _paused) await toggle(key, absolutePath);
+    _position = at;
+    notifyListeners();
+    await _ensurePlayer().seek(at);
+  }
+
   /// Moves the loaded clip to [fraction] (0..1) of its length.
   Future<void> seekTo(double fraction) async {
     final path = _activePath;
