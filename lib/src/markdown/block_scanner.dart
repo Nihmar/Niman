@@ -483,6 +483,7 @@ final class BlockScanner {
       _blockRules,
       open: open,
       before: _nonBlankBefore(headEnd),
+      earlier: _blocksBefore(headEnd),
     );
     final stopAt = budget == null
         ? buffer.lineCount
@@ -650,6 +651,15 @@ final class BlockScanner {
   ) {
     final (index, old, oldEnd) = _hintAt(line, tailStart, headEnd, edit);
     if (old == null || old.kind == BlockKind.blank) return -1;
+    // Nothing inside a list is a place to stop but a top-level item: the item
+    // after one counts on from the one before it, past what the first holds,
+    // and that one may be in the rebuilt part with a number that changed.
+    if (old.listDepth >= 0 &&
+        !(old.kind == BlockKind.listItem &&
+            old.listDepth == 0 &&
+            old.startLine == line)) {
+      return -1;
+    }
     final open = builder.open;
     final goesOn = open != null && _blockRules.mergesInto(open, line);
     if (index >= tailStart && old.startLine == line) {
@@ -661,6 +671,7 @@ final class BlockScanner {
                 old.quoteDepth,
                 builder.previous,
                 footnote: old.footnote,
+                behind: builder.behind,
               ) !=
               old.listOrdinal) {
         return -1;
@@ -706,7 +717,11 @@ final class BlockScanner {
       return block.cutAt(end);
     }
     return _blockRules
-        .blockStarting(block.startLine, _nonBlankBefore(index))
+        .blockStarting(
+          block.startLine,
+          _nonBlankBefore(index),
+          behind: _blocksBefore(index),
+        )
         .cutAt(end);
   }
 
@@ -792,6 +807,14 @@ final class BlockScanner {
     return _rules.lineText(line - 1).trim().isEmpty &&
         text.trim().isNotEmpty &&
         LineSyntax.listMarker(text) == null;
+  }
+
+  /// The blocks before index [end], nearest first: what an item looks back
+  /// through, past its siblings' content, for the item before it.
+  Iterable<Block> _blocksBefore(int end) sync* {
+    for (var at = end - 1; at >= 0; at--) {
+      yield _at(at);
+    }
   }
 
   /// The last block before index [end] that is not a blank run, or null.

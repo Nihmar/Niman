@@ -21,7 +21,11 @@ final class BlockRules {
   ///
   /// [previous] is the last non-blank block before it, which an ordered item
   /// counts on from.
-  Block blockStarting(int line, Block? previous) {
+  Block blockStarting(
+    int line,
+    Block? previous, {
+    Iterable<Block> behind = const <Block>[],
+  }) {
     final read = _lines.read(line);
     final kind = read.kind;
     final text = _lines.lineText(line);
@@ -48,6 +52,7 @@ final class BlockRules {
               read.quoteDepth,
               previous,
               footnote: read.footnote,
+              behind: behind,
             )
           : 0,
       // An ATX heading's: a setext one starts as its paragraph, and is
@@ -226,27 +231,67 @@ final class BlockRules {
     int quoteDepth,
     Block? previous, {
     int footnote = 0,
+    Iterable<Block> behind = const <Block>[],
   }) {
     final text = _itemText(line, footnote);
     final written = LineSyntax.writtenOrdinal(text);
     // The same list is the same depth in the same quote and the same
     // footnote definition: an item after a quote's list is a list of its
     // own, not the quote's list counted on.
-    if (previous != null &&
-        previous.kind == BlockKind.listItem &&
-        previous.listDepth == listDepth &&
-        previous.quoteDepth == quoteDepth &&
-        (previous.footnote == 0) == (footnote == 0) &&
-        footnote != Block.opensFootnote &&
-        previous.listOrdinal > 0 &&
+    final sibling = footnote == Block.opensFootnote
+        ? null
+        : siblingBefore(previous, behind, listDepth, quoteDepth, footnote);
+    if (sibling != null &&
+        sibling.listOrdinal > 0 &&
         written > 0 &&
         LineSyntax.writtenDelimiter(
-              _itemText(previous.startLine, previous.footnote),
+              _itemText(sibling.startLine, sibling.footnote),
             ) ==
             LineSyntax.writtenDelimiter(text)) {
-      return previous.listOrdinal + 1;
+      return sibling.listOrdinal + 1;
     }
     return written;
+  }
+
+  /// The item an item at [listDepth] follows in its list: the last item at that
+  /// depth, in the same quote and footnote, before it — whatever came between,
+  /// as the item's own paragraphs, code and sublists do — or null when the
+  /// list starts there. [previous] is the block just before; [behind] the ones
+  /// before that, nearest first, read only as far as the previous item.
+  ///
+  /// The count lives with the list, not with the block before the item: a `1.`
+  /// list whose second item has a paragraph after a blank line, or a sublist,
+  /// goes on counting (`1. 1. 1.` is 1, 2, 3 whatever is inside).
+  static Block? siblingBefore(
+    Block? previous,
+    Iterable<Block> behind,
+    int listDepth,
+    int quoteDepth,
+    int footnote,
+  ) {
+    Iterable<Block> blocks() sync* {
+      if (previous != null) yield previous;
+      yield* behind;
+    }
+
+    for (final block in blocks()) {
+      if (block.kind == BlockKind.blank &&
+          block.footnote != Block.opensFootnote) {
+        continue;
+      }
+      if ((block.footnote == 0) != (footnote == 0)) return null;
+      if (block.footnote == Block.opensFootnote) return null;
+      // A shallower block is the item the list is in, or no list at all.
+      if (block.listDepth < listDepth) return null;
+      // Outside the quote the list is in, it is another list; a quote of its
+      // own in the item is content of the item before.
+      if (block.quoteDepth < quoteDepth) return null;
+      if (block.quoteDepth > quoteDepth) continue;
+      if (block.listDepth == listDepth && block.kind == BlockKind.listItem) {
+        return block;
+      }
+    }
+    return null;
   }
 
   /// Line [line], an item's, from its marker: an item on a footnote
