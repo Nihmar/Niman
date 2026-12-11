@@ -789,6 +789,9 @@ final class BasqueStrings extends Strings {
   @override
   String wordCount(int count) => '$count hitz';
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Hitz-helburua: $count / $goal';
+  @override
   String get outlineTooltip => 'Egitura';
   @override
   String get outlineNoHeadings => 'Ez dago izenbururik';

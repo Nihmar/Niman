@@ -794,6 +794,8 @@ final class FinnishStrings extends Strings {
   @override
   String wordCount(int count) => count == 1 ? '1 sana' : '$count sanaa';
   @override
+  String wordGoalTooltip(int count, int goal) => 'Sanatavoite: $count / $goal';
+  @override
   String get outlineTooltip => 'Rakenne';
   @override
   String get outlineNoHeadings => 'Ei otsikoita';

@@ -790,6 +790,9 @@ final class BelarusianStrings extends Strings {
         _ => '$count слоў',
       };
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Мэта па словах: $count / $goal';
+  @override
   String get outlineTooltip => 'Структура';
   @override
   String get outlineNoHeadings => 'Загаловакаў няма';

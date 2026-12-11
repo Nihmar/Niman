@@ -783,6 +783,8 @@ final class EnglishStrings extends Strings {
   @override
   String wordCount(int count) => count == 1 ? '1 word' : '$count words';
   @override
+  String wordGoalTooltip(int count, int goal) => 'Word goal: $count / $goal';
+  @override
   String get outlineTooltip => 'Outline';
   @override
   String get outlineNoHeadings => 'No headings';

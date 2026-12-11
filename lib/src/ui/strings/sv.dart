@@ -794,6 +794,8 @@ final class SwedishStrings extends Strings {
   @override
   String wordCount(int count) => '$count ord';
   @override
+  String wordGoalTooltip(int count, int goal) => 'Ordmål: $count / $goal';
+  @override
   String get outlineTooltip => 'Struktur';
   @override
   String get outlineNoHeadings => 'Inga rubriker';

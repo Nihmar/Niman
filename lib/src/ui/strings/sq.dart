@@ -787,6 +787,9 @@ final class AlbanianStrings extends Strings {
   @override
   String wordCount(int count) => '$count fjalë';
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Synimi i fjalëve: $count / $goal';
+  @override
   String get outlineTooltip => 'Përmbajtja';
   @override
   String get outlineNoHeadings => 'Nuk ka tituj';

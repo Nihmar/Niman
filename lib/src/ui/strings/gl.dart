@@ -791,6 +791,9 @@ final class GalicianStrings extends Strings {
   @override
   String wordCount(int count) => count == 1 ? '1 palabra' : '$count palabras';
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Obxectivo de palabras: $count / $goal';
+  @override
   String get outlineTooltip => 'Estrutura';
   @override
   String get outlineNoHeadings => 'Non hai títulos';

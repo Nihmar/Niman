@@ -1946,6 +1946,14 @@ between a table row's cells and the lines that open and close a code
 fence. The frontmatter at the top of the note, between its two `---`
 lines, is not counted either. The words inside a code block are.
 
+**A word goal.** A note whose properties have a `goal:` — a whole number of
+words, `goal: 1500` — shows its progress in the status row: a thin bar and
+`812 / 1500` where the word count is, a check mark once the goal is reached.
+The tooltip says it in words. It counts as the word count does, a huge note
+included, and follows the edits and the property: change or remove `goal:` in
+the properties panel or in the source and the row follows. A `goal:` that is
+not a positive whole number is ignored, and the count shows as ever.
+
 ## Images
 
 Pasting or inserting an image copies the file into the library — notes

@@ -800,6 +800,9 @@ final class ItalianStrings extends Strings {
   @override
   String wordCount(int count) => count == 1 ? '1 parola' : '$count parole';
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Obiettivo di parole: $count / $goal';
+  @override
   String get outlineTooltip => 'Struttura';
   @override
   String get outlineNoHeadings => 'Nessun titolo';

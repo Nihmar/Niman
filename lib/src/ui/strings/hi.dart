@@ -777,6 +777,8 @@ final class HindiStrings extends Strings {
   @override
   String wordCount(int count) => '$count शब्द';
   @override
+  String wordGoalTooltip(int count, int goal) => 'शब्द लक्ष्य: $count / $goal';
+  @override
   String get outlineTooltip => 'आउटलाइन';
   @override
   String get outlineNoHeadings => 'कोई हेडिंग नहीं';

@@ -799,6 +799,8 @@ final class GermanStrings extends Strings {
   @override
   String wordCount(int count) => count == 1 ? '1 Wort' : '$count Wörter';
   @override
+  String wordGoalTooltip(int count, int goal) => 'Wortziel: $count / $goal';
+  @override
   String get outlineTooltip => 'Übersicht';
   @override
   String get outlineNoHeadings => 'Keine Überschriften';

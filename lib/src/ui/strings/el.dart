@@ -811,6 +811,9 @@ final class GreekStrings extends Strings {
   @override
   String wordCount(int count) => count == 1 ? '1 λέξη' : '$count λέξεις';
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Στόχος λέξεων: $count / $goal';
+  @override
   String get outlineTooltip => 'Περιεχόμενο';
   @override
   String get outlineNoHeadings => 'Δεν υπάρχουν τίτλοι';

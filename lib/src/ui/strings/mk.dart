@@ -798,6 +798,9 @@ final class MacedonianStrings extends Strings {
   String wordCount(int count) =>
       count % 10 == 1 && count % 100 != 11 ? '$count збор' : '$count зборови';
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Цел за зборови: $count / $goal';
+  @override
   String get outlineTooltip => 'Содржина';
   @override
   String get outlineNoHeadings => 'Нема наслови';

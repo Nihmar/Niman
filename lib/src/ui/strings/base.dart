@@ -418,6 +418,9 @@ abstract base class Strings {
   String get noteLoadDenied;
   String get noteLoadLocked;
   String wordCount(int count);
+
+  /// The status row's progress towards a note's `goal:` (issue #1471).
+  String wordGoalTooltip(int count, int goal);
   String get outlineTooltip;
   String get outlineNoHeadings;
   String get outlineNoTitle;

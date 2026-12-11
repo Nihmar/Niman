@@ -795,6 +795,9 @@ final class SpanishStrings extends Strings {
   @override
   String wordCount(int count) => count == 1 ? '1 palabra' : '$count palabras';
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Objetivo de palabras: $count / $goal';
+  @override
   String get outlineTooltip => 'Esquema';
   @override
   String get outlineNoHeadings => 'Sin títulos';

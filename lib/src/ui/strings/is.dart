@@ -788,6 +788,8 @@ final class IcelandicStrings extends Strings {
   @override
   String wordCount(int count) => '$count orð';
   @override
+  String wordGoalTooltip(int count, int goal) => 'Orðamarkmið: $count / $goal';
+  @override
   String get outlineTooltip => 'Efni';
   @override
   String get outlineNoHeadings => 'Engar titlar';

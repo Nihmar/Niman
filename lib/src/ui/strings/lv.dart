@@ -786,6 +786,8 @@ final class LatvianStrings extends Strings {
       ? '$count vārds'
       : '$count vārdi';
   @override
+  String wordGoalTooltip(int count, int goal) => 'Vārdu mērķis: $count / $goal';
+  @override
   String get outlineTooltip => 'Struktūra';
   @override
   String get outlineNoHeadings => 'Nav virsrakstu';

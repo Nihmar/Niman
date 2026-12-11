@@ -780,6 +780,9 @@ final class TurkishStrings extends Strings {
   @override
   String wordCount(int count) => '$count kelime';
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Sözcük hedefi: $count / $goal';
+  @override
   String get outlineTooltip => 'İçerik';
   @override
   String get outlineNoHeadings => 'Başlık yok';

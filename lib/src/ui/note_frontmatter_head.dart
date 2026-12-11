@@ -40,6 +40,20 @@ String? frontmatterHeadOf(SourceBuffer? buffer) {
   return null;
 }
 
+/// The note's word-count goal (#1471): the positive whole number its `goal:`
+/// field holds, or null when it has none or it is not one.
+///
+/// Read from the head alone, as [frontmatterHeadOf] gives it, so a long note
+/// costs its first lines.
+int? wordGoalOf(SourceBuffer? buffer) {
+  final head = frontmatterHeadOf(buffer);
+  if (head == null) return null;
+  final value = parseFrontmatter(head)?.first('goal');
+  if (value == null) return null;
+  final goal = int.tryParse(value.replaceAll(RegExp(r'[\s_,]'), ''));
+  return goal != null && goal > 0 ? goal : null;
+}
+
 /// How many rows the note's head takes in the source pane (#157): one per
 /// terminator in [frontmatterHeadOf], and none without a head.
 int frontmatterHeadRows(SourceBuffer? buffer) {

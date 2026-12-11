@@ -828,6 +828,7 @@ final class _NoteViewState extends State<NoteView>
                 canSwitchEditorKind: widget.onEditorKindChanged != null,
                 editorKindLocked: NoteViewParts.plainTextIn(widget),
                 wordCount: _parts.stats.wordCount,
+                wordGoal: _parts.stats.wordGoal,
                 // Only a template is counted; elsewhere the checker
                 // never ran and stays at nothing (T-TPL-09).
                 templateProblems: NoteViewParts.templateIn(widget)

@@ -791,6 +791,8 @@ final class SerbianStrings extends Strings {
   String wordCount(int count) =>
       count % 10 == 1 && count % 100 != 11 ? '$count реч' : '$count речи';
   @override
+  String wordGoalTooltip(int count, int goal) => 'Циљ речи: $count / $goal';
+  @override
   String get outlineTooltip => 'Садржај';
   @override
   String get outlineNoHeadings => 'Нема наслова';

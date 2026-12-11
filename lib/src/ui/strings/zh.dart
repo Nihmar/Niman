@@ -730,6 +730,8 @@ final class ChineseStrings extends Strings {
   @override
   String wordCount(int count) => '$count 词';
   @override
+  String wordGoalTooltip(int count, int goal) => '字数目标: $count / $goal';
+  @override
   String get outlineTooltip => '大纲';
   @override
   String get outlineNoHeadings => '没有标题';

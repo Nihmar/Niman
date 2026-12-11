@@ -797,6 +797,8 @@ final class SlovenianStrings extends Strings {
     _ => '$count besed',
   };
   @override
+  String wordGoalTooltip(int count, int goal) => 'Cilj besed: $count / $goal';
+  @override
   String get outlineTooltip => 'Struktura';
   @override
   String get outlineNoHeadings => 'Ni naslovov';

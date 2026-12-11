@@ -794,6 +794,8 @@ final class BulgarianStrings extends Strings {
   @override
   String wordCount(int count) => count == 1 ? '1 дума' : '$count думи';
   @override
+  String wordGoalTooltip(int count, int goal) => 'Цел за думи: $count / $goal';
+  @override
   String get outlineTooltip => 'Структура';
   @override
   String get outlineNoHeadings => 'Няма заглавия';

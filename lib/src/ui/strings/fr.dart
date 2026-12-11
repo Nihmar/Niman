@@ -808,6 +808,9 @@ final class FrenchStrings extends Strings {
   @override
   String wordCount(int count) => count == 1 ? '1 mot' : '$count mots';
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Objectif de mots : $count / $goal';
+  @override
   String get outlineTooltip => 'Plan';
   @override
   String get outlineNoHeadings => 'Aucun titre';

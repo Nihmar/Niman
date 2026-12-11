@@ -797,6 +797,9 @@ final class CatalanStrings extends Strings {
   @override
   String wordCount(int count) => count == 1 ? '1 paraula' : '$count paraules';
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Objectiu de paraules: $count / $goal';
+  @override
   String get outlineTooltip => 'Estructura';
   @override
   String get outlineNoHeadings => 'Cap títol';

@@ -792,6 +792,8 @@ final class SlovakStrings extends Strings {
     _ => '$count slov',
   };
   @override
+  String wordGoalTooltip(int count, int goal) => 'Cieľ slov: $count / $goal';
+  @override
   String get outlineTooltip => 'Štruktúra';
   @override
   String get outlineNoHeadings => 'Žiadne nadpisy';

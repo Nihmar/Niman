@@ -740,6 +740,8 @@ final class JapaneseStrings extends Strings {
   @override
   String wordCount(int count) => '$count 語';
   @override
+  String wordGoalTooltip(int count, int goal) => '語数の目標: $count / $goal';
+  @override
   String get outlineTooltip => 'アウトライン';
   @override
   String get outlineNoHeadings => '見出しなし';

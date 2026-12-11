@@ -578,6 +578,8 @@ final class AppStrings {
   static String get noteLoadDenied => _s.noteLoadDenied;
   static String get noteLoadLocked => _s.noteLoadLocked;
   static String wordCount(int count) => _s.wordCount(count);
+  static String wordGoalTooltip(int count, int goal) =>
+      _s.wordGoalTooltip(count, goal);
   static String get outlineTooltip => _s.outlineTooltip;
   static String get outlineNoHeadings => _s.outlineNoHeadings;
   static String get outlineNoTitle => _s.outlineNoTitle;

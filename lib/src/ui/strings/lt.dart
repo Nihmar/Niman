@@ -791,6 +791,9 @@ final class LithuanianStrings extends Strings {
           _ => '$count žodžiai',
         };
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Žodžių tikslas: $count / $goal';
+  @override
   String get outlineTooltip => 'Struktūra';
   @override
   String get outlineNoHeadings => 'Antraščių nėra';

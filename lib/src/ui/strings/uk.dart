@@ -791,6 +791,9 @@ final class UkrainianStrings extends Strings {
         _ => '$count слів',
       };
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Мета за словами: $count / $goal';
+  @override
   String get outlineTooltip => 'Структура';
   @override
   String get outlineNoHeadings => 'Заголовків немає';

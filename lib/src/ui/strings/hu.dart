@@ -793,6 +793,8 @@ final class HungarianStrings extends Strings {
   @override
   String wordCount(int count) => '$count szó';
   @override
+  String wordGoalTooltip(int count, int goal) => 'Szócél: $count / $goal';
+  @override
   String get outlineTooltip => 'Struktúra';
   @override
   String get outlineNoHeadings => 'Nincs címsor';

@@ -782,6 +782,9 @@ final class EstonianStrings extends Strings {
   @override
   String wordCount(int count) => '$count sõna';
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Sõnade eesmärk: $count / $goal';
+  @override
   String get outlineTooltip => 'Struktuur';
   @override
   String get outlineNoHeadings => 'Pealkirju pole';

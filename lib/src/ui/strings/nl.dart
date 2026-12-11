@@ -797,6 +797,8 @@ final class DutchStrings extends Strings {
   @override
   String wordCount(int count) => count == 1 ? '1 woord' : '$count woorden';
   @override
+  String wordGoalTooltip(int count, int goal) => 'Woorddoel: $count / $goal';
+  @override
   String get outlineTooltip => 'Structuur';
   @override
   String get outlineNoHeadings => 'Geen koppen';

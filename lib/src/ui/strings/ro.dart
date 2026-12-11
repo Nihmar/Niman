@@ -804,6 +804,9 @@ final class RomanianStrings extends Strings {
       ? '$count de cuvinte'
       : '$count cuvinte';
   @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Obiectiv de cuvinte: $count / $goal';
+  @override
   String get outlineTooltip => 'Structură';
   @override
   String get outlineNoHeadings => 'Niciun titlu';

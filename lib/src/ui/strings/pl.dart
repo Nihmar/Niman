@@ -800,6 +800,8 @@ final class PolishStrings extends Strings {
       ? '$count słowa'
       : '$count słów';
   @override
+  String wordGoalTooltip(int count, int goal) => 'Cel słów: $count / $goal';
+  @override
   String get outlineTooltip => 'Struktura';
   @override
   String get outlineNoHeadings => 'Brak nagłówków';

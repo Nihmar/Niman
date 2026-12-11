@@ -793,6 +793,8 @@ final class BosnianStrings extends Strings {
   String wordCount(int count) =>
       count % 10 == 1 && count % 100 != 11 ? '$count riječ' : '$count riječi';
   @override
+  String wordGoalTooltip(int count, int goal) => 'Cilj riječi: $count / $goal';
+  @override
   String get outlineTooltip => 'Sadržaj';
   @override
   String get outlineNoHeadings => 'Nema naslova';
