@@ -9,6 +9,7 @@ import 'package:niman/src/ui/kinds/flashcards/grade_button.dart';
 import 'package:niman/src/ui/kinds/flashcards/next_label.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_run.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_summary_view.dart';
+import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// A study (mockups D2–D4, P4–P6): the question, **Show answer**, then the
@@ -173,11 +174,13 @@ final class _ReviewViewState extends State<ReviewView> {
             onSelected: (choice) =>
                 choice == 'bury' ? widget.run.bury() : widget.run.suspend(),
             itemBuilder: (context) => [
-              PopupMenuItem(
+              menuItem(
+                context,
                 value: 'suspend',
                 child: Text(AppStrings.flashcardsSuspend),
               ),
-              PopupMenuItem(
+              menuItem(
+                context,
                 value: 'bury',
                 child: Text(AppStrings.flashcardsBury),
               ),
