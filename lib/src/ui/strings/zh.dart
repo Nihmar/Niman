@@ -1033,6 +1033,18 @@ final class ChineseStrings extends Strings {
   @override
   String get replaceUnavailable => '替换功能当前不可用';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint => '替换文本的每一处出现，包括单词内部';
+  @override
+  String get replaceRegexHint => r'表达式逐行读取；$1 插入一个分组';
+  @override
+  String replaceRegexInvalid(String message) => '不是有效的表达式：$message';
+
+  @override
+  String get replaceRegexEmpty => '该表达式可能不匹配任何文本，会在所有位置替换：请让它匹配一些文本';
+  @override
+  String replaceScopeCapped(int count) => '在找到的前 $count 篇笔记中：预览到此为止，替换会涉及每一篇笔记';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => '在笔记中查找';
@@ -1078,6 +1090,44 @@ final class ChineseStrings extends Strings {
   String get tagsNotesEmpty => '没有带此标签的笔记';
   @override
   String tagsNotesCapped(int limit) => '只列出前 $limit 条 — 搜索该标签以缩小范围';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => '重命名标签';
+  @override
+  String get tagRenameField => '新名称';
+  @override
+  String tagRenameCount(int notes) => '将改写 $notes 篇笔记';
+  @override
+  String tagRenameMerge(String tag) => '#$tag 已存在：两个标签将被合并';
+  @override
+  String get tagRenameMergeAction => '合并';
+  @override
+  String get tagRenameInvalid => '标签由字母、数字、_ 和 - 组成，层级之间用 / 分隔';
+  @override
+  String tagRenameDone(String tag, int notes) => '已在 $notes 篇笔记中重命名为 #$tag';
+  @override
+  String tagRenameFailed(int failed) => '（$failed 篇无法写入）';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      '标题“$from”已改为“$to”：是否更新 $notes 篇笔记中的链接？';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '已重命名 $headings 个标题：是否更新 $notes 篇笔记中的链接？';
+  @override
+  String get headingLinksUpdate => '更新链接';
+  @override
+  String headingLinksDone(int notes) => '已更新 $notes 篇笔记中的链接';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => '未链接的提及';
+  @override
+  String get unlinkedMentionsEmpty => '没有其他笔记未加链接地提到本笔记';
+  @override
+  String get unlinkedMentionsLink => '加链接';
 
   // Link navigation (T-M3-07).
   @override
@@ -2448,6 +2498,24 @@ final class ChineseStrings extends Strings {
   String get historyBaseKept => '同步基准不受上限限制，始终保留。';
   @override
   String get historyOff => '此文库的历史记录已关闭（设置，回收站和版本）。';
+  @override
+  String get historyKeepAction => '保留此版本…';
+  @override
+  String get historyKeepTitle => '将此版本保留为';
+  @override
+  String historyKeptDone(String name) => '已保留为“$name”';
+  @override
+  String get historyReasonKept => '手动保留';
+  @override
+  String get historyKeptRelease => '不再保留';
+  @override
+  String get historyCompareTooltip => '比较两个版本';
+  @override
+  String get historyCompareAction => '比较';
+  @override
+  String get historyComparePick => '请选择要比较的两个版本';
+  @override
+  String get historyCompareVersionsSubtitle => '从较旧版本到较新版本的变化';
   @override
   String get historyLoadFailed => '无法读取历史记录';
   @override

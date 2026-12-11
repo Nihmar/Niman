@@ -1092,6 +1092,24 @@ final class EstonianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Asendus hetkel ei ole saadaval';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'asendatakse teksti iga esinemine, ka sõnade sees';
+  @override
+  String get replaceRegexHint =>
+      r'avaldist loetakse rida haaval; $1 lisab rühma';
+  @override
+  String replaceRegexInvalid(String message) => 'Sobimatu avaldis: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Avaldis võib sobida tühja tekstiga ja asendaks kõikjal: tee see nii, '
+      'et see sobiks mõne tekstiga';
+  @override
+  String replaceScopeCapped(int count) =>
+      'esimeses $count leitud märkmes: eelvaade peatub seal, asendus ulatub '
+      'igasse märkmesse';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Otsi märgisest';
@@ -1139,6 +1157,48 @@ final class EstonianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Kuvatakse ainult esimesed $limit — otsige silti, et kitsendada';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Nimeta silt ümber';
+  @override
+  String get tagRenameField => 'Uus nimi';
+  @override
+  String tagRenameCount(int notes) => 'Ümber kirjutatakse $notes märget';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag on juba olemas: kaks silti liidetakse';
+  @override
+  String get tagRenameMergeAction => 'Liida';
+  @override
+  String get tagRenameInvalid =>
+      'Silt koosneb tähtedest, numbritest, _ ja -, osade vahel /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Nimetatud ümber #$tag: $notes märkmes';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed ei õnnestunud salvestada)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Pealkiri "$from" on nüüd "$to": kas uuendada lingid $notes märkmes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings pealkirja nimetati ümber: kas uuendada lingid $notes märkmes?';
+  @override
+  String get headingLinksUpdate => 'Uuenda lingid';
+  @override
+  String headingLinksDone(int notes) => 'Lingid uuendatud $notes märkmes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Mainimised ilma lingita';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ükski teine märge ei maini seda ilma lingita';
+  @override
+  String get unlinkedMentionsLink => 'Lingi';
 
   // Link navigation (T-M3-07).
   @override
@@ -2648,6 +2708,25 @@ final class EstonianStrings extends Strings {
   @override
   String get historyOff =>
       'Ajalugu on selles kogus välja lülitatud (Seaded, Prügikast ja ajalugu).';
+  @override
+  String get historyKeepAction => 'Säilita see versioon…';
+  @override
+  String get historyKeepTitle => 'Säilita versioon nimega';
+  @override
+  String historyKeptDone(String name) => 'Salvestatud nimega "$name"';
+  @override
+  String get historyReasonKept => 'käsitsi säilitatud';
+  @override
+  String get historyKeptRelease => 'Ära enam säilita';
+  @override
+  String get historyCompareTooltip => 'Võrdle kahte versiooni';
+  @override
+  String get historyCompareAction => 'Võrdle';
+  @override
+  String get historyComparePick => 'Vali võrdlemiseks kaks versiooni';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Mis muutus vanemast versioonist uuemani';
   @override
   String get historyLoadFailed => 'Ajalugu ei õnnestunud lugeda';
   @override

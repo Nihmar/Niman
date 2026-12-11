@@ -835,6 +835,14 @@ final class AppStrings {
   static String get replaceCancel => _s.replaceCancel;
   static String get replaceUnavailable => _s.replaceUnavailable;
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  static String get replaceContainsHint => _s.replaceContainsHint;
+  static String get replaceRegexHint => _s.replaceRegexHint;
+  static String replaceRegexInvalid(String message) =>
+      _s.replaceRegexInvalid(message);
+
+  static String get replaceRegexEmpty => _s.replaceRegexEmpty;
+  static String replaceScopeCapped(int count) => _s.replaceScopeCapped(count);
   // Editor find & replace (the in-note bar).
   static String get findInNoteTooltip => _s.findInNoteTooltip;
   static String get editorFindHint => _s.editorFindHint;
@@ -865,6 +873,30 @@ final class AppStrings {
   /// The last row of a tag's note list when the tag has more notes than
   /// the list shows (T-M6-01).
   static String tagsNotesCapped(int limit) => _s.tagsNotesCapped(limit);
+
+  // Renaming and merging a tag (#1459).
+  static String get tagRenameTitle => _s.tagRenameTitle;
+  static String get tagRenameField => _s.tagRenameField;
+  static String tagRenameCount(int notes) => _s.tagRenameCount(notes);
+  static String tagRenameMerge(String tag) => _s.tagRenameMerge(tag);
+  static String get tagRenameMergeAction => _s.tagRenameMergeAction;
+  static String get tagRenameInvalid => _s.tagRenameInvalid;
+  static String tagRenameDone(String tag, int notes) =>
+      _s.tagRenameDone(tag, notes);
+  static String tagRenameFailed(int failed) => _s.tagRenameFailed(failed);
+
+  // Following a renamed heading in the links to it (#1460).
+  static String headingLinksOffer(String from, String to, int notes) =>
+      _s.headingLinksOffer(from, to, notes);
+  static String headingLinksOfferMany(int headings, int notes) =>
+      _s.headingLinksOfferMany(headings, notes);
+  static String get headingLinksUpdate => _s.headingLinksUpdate;
+  static String headingLinksDone(int notes) => _s.headingLinksDone(notes);
+
+  // Unlinked mentions of a note (#1461).
+  static String get unlinkedMentionsTitle => _s.unlinkedMentionsTitle;
+  static String get unlinkedMentionsEmpty => _s.unlinkedMentionsEmpty;
+  static String get unlinkedMentionsLink => _s.unlinkedMentionsLink;
 
   // Link navigation (T-M3-07).
   static String get unresolvedLinkTitle => _s.unresolvedLinkTitle;
@@ -1708,6 +1740,16 @@ final class AppStrings {
   static String historyKept(int kept, int limit) => _s.historyKept(kept, limit);
   static String get historyBaseKept => _s.historyBaseKept;
   static String get historyOff => _s.historyOff;
+  static String get historyKeepAction => _s.historyKeepAction;
+  static String get historyKeepTitle => _s.historyKeepTitle;
+  static String historyKeptDone(String name) => _s.historyKeptDone(name);
+  static String get historyReasonKept => _s.historyReasonKept;
+  static String get historyKeptRelease => _s.historyKeptRelease;
+  static String get historyCompareTooltip => _s.historyCompareTooltip;
+  static String get historyCompareAction => _s.historyCompareAction;
+  static String get historyComparePick => _s.historyComparePick;
+  static String get historyCompareVersionsSubtitle =>
+      _s.historyCompareVersionsSubtitle;
   static String get historyLoadFailed => _s.historyLoadFailed;
   static String get historyCompareSubtitle => _s.historyCompareSubtitle;
   static String get historyTabChanges => _s.historyTabChanges;

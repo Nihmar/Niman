@@ -33,15 +33,45 @@ in this note…* and those note actions.
 
 **Replace.** The **Replace…** button at the right of the search bar's
 mode row opens a panel under the field: a **Replace with** field, a
-**Case-sensitive** toggle (off by default), a preview of how many notes
-the replace reaches (*in 12 notes*) and a **Replace** button that counts
-the occurrences it will change. Only exact whole-word matches are replaced
-— `art` is not touched inside `part` — in every note the search found.
-Each note is rewritten atomically and re-indexed at once. *Replace in this
-note…*, from a result's menu, opens the same panel limited to that one
-note. The button is there only in **Words** mode, once there are results,
-and not while the box holds a `key = value` filter; **Contains** has no
-library-wide replace.
+**Case-sensitive** toggle (off by default), a **Regular expression** toggle,
+a preview of how many notes the replace reaches (*in 12 notes*) and a
+**Replace** button that counts the occurrences it will change. Each note is
+rewritten atomically and re-indexed at once, and the text it had is kept in
+its [history](organization.md#history), so a replace is undone note by note.
+*Replace in this note…*, from a result's menu, opens the same panel limited
+to that one note. The button is there once there are results, and not while
+the box holds a `key = value` filter. What the term means depends on the mode
+(the panel says which, under the preview):
+
+- **Words** replaces exact whole words — `art` is not touched inside `part` —
+  in every note the search found.
+- **Contains** replaces every occurrence of the text, inside words too (`ell`
+  in `hello`), whatever its case unless **Case-sensitive** is on (accents are
+  told apart: this is a replace, not a search). Which notes hold it is not in
+  the index, so the preview reads the notes — the walk the Contains search
+  takes, off the main thread, a few at a time — and takes longer the larger
+  the library.
+- **Regular expression** (on top of either mode) reads the box as the note's
+  find bar reads its own: Dart's regular expressions, one line at a time (`^`
+  and `$` are the line's), case-insensitive unless **Case-sensitive** is on. The
+  replacement may put the match's groups in: `$1`, `$<name>`, `$&`, and `$$`
+  for a dollar sign. An expression that does not parse says why under the
+  panel and replaces nothing. So does an expression that can match no text at
+  all (`x*`, `^`, `\b`, `\s*`): it would write the replacement between every
+  two characters, so the panel asks for one that matches some text. Like
+  Contains, it reads the notes. The preview's after line shows the replacement
+  as typed, groups not yet put in.
+
+**While the preview is read.** Under the panel the same bar the Contains search
+shows counts the notes read, with **Stop**, which ends the read and keeps what
+it found. Changing the case or the regular-expression toggle, or closing the
+panel, ends the read too: one is running at a time, and a stale one never
+runs on. The preview lists the first 200 notes that match and then stops
+reading; the panel says so (*in the first 200 notes found: the preview stops
+there, the replace reaches every note*) and the count of occurrences gets a
+`+`. **Replace** waits for the read to finish — or to be stopped, and then the
+replace still goes through every note, not only the ones listed. The replace
+itself shows a progress bar as it goes through the notes.
 
 **Replace all and the notes you have open.** A replace saves the notes open
 with unsaved edits first, so it rewrites what you see; if one of them cannot

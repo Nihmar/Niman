@@ -1102,6 +1102,24 @@ final class PortugueseStrings extends Strings {
   @override
   String get replaceUnavailable => 'A substituição não está disponível agora';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'cada ocorrência do texto é substituída, também dentro de palavras';
+  @override
+  String get replaceRegexHint =>
+      r'a expressão é lida linha a linha; $1 insere um grupo';
+  @override
+  String replaceRegexInvalid(String message) => 'Expressão inválida: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'A expressão pode não corresponder a nenhum texto e substituiria em '
+      'todo lugar: faça-a corresponder a algum texto';
+  @override
+  String replaceScopeCapped(int count) =>
+      'nas primeiras $count notas encontradas: a prévia para aí, a '
+      'substituição alcança todas as notas';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Localizar na nota';
@@ -1150,6 +1168,48 @@ final class PortugueseStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Somente as primeiras $limit estão listadas — busque a tag para '
       'restringir';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Renomear tag';
+  @override
+  String get tagRenameField => 'Novo nome';
+  @override
+  String tagRenameCount(int notes) => '$notes nota(s) serão reescritas';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag já existe: as duas tags serão mescladas';
+  @override
+  String get tagRenameMergeAction => 'Mesclar';
+  @override
+  String get tagRenameInvalid =>
+      'Uma tag é feita de letras, dígitos, _ e -, com / entre as partes';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Renomeada para #$tag em $notes nota(s)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed não puderam ser gravadas)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'O título "$from" agora é "$to": atualizar os links em $notes nota(s)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings títulos foram renomeados: atualizar os links em $notes '
+      'nota(s)?';
+  @override
+  String get headingLinksUpdate => 'Atualizar links';
+  @override
+  String headingLinksDone(int notes) => 'Links atualizados em $notes nota(s)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Menções sem link';
+  @override
+  String get unlinkedMentionsEmpty => 'Nenhuma outra nota cita esta sem linkar';
+  @override
+  String get unlinkedMentionsLink => 'Linkar';
 
   // Link navigation (T-M3-07).
   @override
@@ -2697,6 +2757,25 @@ final class PortugueseStrings extends Strings {
   String get historyOff =>
       'O histórico está desativado nesta biblioteca '
       '(Configurações, Lixeira e cronologia).';
+  @override
+  String get historyKeepAction => 'Manter esta versão…';
+  @override
+  String get historyKeepTitle => 'Manter esta versão como';
+  @override
+  String historyKeptDone(String name) => 'Mantida como "$name"';
+  @override
+  String get historyReasonKept => 'mantida manualmente';
+  @override
+  String get historyKeptRelease => 'Deixar de manter';
+  @override
+  String get historyCompareTooltip => 'Comparar duas versões';
+  @override
+  String get historyCompareAction => 'Comparar';
+  @override
+  String get historyComparePick => 'Escolha duas versões para comparar';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'O que mudou da versão mais antiga para a mais recente';
   @override
   String get historyLoadFailed => 'Não foi possível ler o histórico';
   @override

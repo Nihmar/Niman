@@ -1094,6 +1094,25 @@ final class DanishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Erstatning er ikke tilgængelig lige nu';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'hver forekomst af teksten erstattes, også inde i ord';
+  @override
+  String get replaceRegexHint =>
+      r'udtrykket læses linje for linje; $1 indsætter en gruppe';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Ikke et gyldigt udtryk: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Udtrykket kan matche ingen tekst og ville erstatte overalt: lad det '
+      'matche noget tekst';
+  @override
+  String replaceScopeCapped(int count) =>
+      'i de første $count fundne noter: forhåndsvisningen stopper der, '
+      'erstatningen når hver note';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Find i note';
@@ -1141,6 +1160,47 @@ final class DanishStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Kun de første $limit vises — søg taggen for at indsnævre';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Omdøb tag';
+  @override
+  String get tagRenameField => 'Nyt navn';
+  @override
+  String tagRenameCount(int notes) => '$notes note(r) omskrives';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag findes allerede: de to tags slås sammen';
+  @override
+  String get tagRenameMergeAction => 'Slå sammen';
+  @override
+  String get tagRenameInvalid =>
+      'Et tag består af bogstaver, cifre, _ og -, med / mellem delene';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Omdøbt til #$tag i $notes note(r)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed kunne ikke skrives)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Overskriften "$from" hedder nu "$to": opdatér linkene i $notes note(r)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings overskrifter er omdøbt: opdatér linkene i $notes note(r)?';
+  @override
+  String get headingLinksUpdate => 'Opdatér links';
+  @override
+  String headingLinksDone(int notes) => 'Links opdateret i $notes note(r)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Omtaler uden link';
+  @override
+  String get unlinkedMentionsEmpty => 'Ingen anden note nævner denne uden link';
+  @override
+  String get unlinkedMentionsLink => 'Link';
 
   // Link navigation (T-M3-07).
   @override
@@ -2665,6 +2725,25 @@ final class DanishStrings extends Strings {
   String get historyOff =>
       'Historik er slået fra for dette bibliotek '
       '(Indstillinger, Affald og historik).';
+  @override
+  String get historyKeepAction => 'Behold denne version…';
+  @override
+  String get historyKeepTitle => 'Behold versionen som';
+  @override
+  String historyKeptDone(String name) => 'Beholdt som "$name"';
+  @override
+  String get historyReasonKept => 'beholdt manuelt';
+  @override
+  String get historyKeptRelease => 'Behold ikke længere';
+  @override
+  String get historyCompareTooltip => 'Sammenlign to versioner';
+  @override
+  String get historyCompareAction => 'Sammenlign';
+  @override
+  String get historyComparePick => 'Vælg to versioner, der skal sammenlignes';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Hvad der er ændret fra den ældre til den nyere version';
   @override
   String get historyLoadFailed => 'Kunne ikke læse historikken';
   @override

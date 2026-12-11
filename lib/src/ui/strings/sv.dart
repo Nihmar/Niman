@@ -1103,6 +1103,25 @@ final class SwedishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Ersätt är inte tillgängligt just nu';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'varje förekomst av texten ersätts, även inuti ord';
+  @override
+  String get replaceRegexHint =>
+      r'uttrycket läses rad för rad; $1 sätter in en grupp';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Inget giltigt uttryck: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Uttrycket kan matcha ingen text alls och skulle ersätta överallt: låt '
+      'det matcha någon text';
+  @override
+  String replaceScopeCapped(int count) =>
+      'i de första $count anteckningarna som hittats: förhandsvisningen '
+      'slutar där, ersättningen når varje anteckning';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Sök i anteckning';
@@ -1150,6 +1169,51 @@ final class SwedishStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Bara de första $limit listas — sök taggen för att begränsa';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Byt namn på tagg';
+  @override
+  String get tagRenameField => 'Nytt namn';
+  @override
+  String tagRenameCount(int notes) => '$notes anteckning(ar) skrivs om';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag finns redan: de två taggarna slås ihop';
+  @override
+  String get tagRenameMergeAction => 'Slå ihop';
+  @override
+  String get tagRenameInvalid =>
+      'En tagg består av bokstäver, siffror, _ och -, med / mellan delarna';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Bytt namn till #$tag i $notes anteckning(ar)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed kunde inte skrivas)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Rubriken "$from" heter nu "$to": uppdatera länkarna i $notes '
+      'anteckning(ar)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings rubriker fick nya namn: uppdatera länkarna i $notes '
+      'anteckning(ar)?';
+  @override
+  String get headingLinksUpdate => 'Uppdatera länkar';
+  @override
+  String headingLinksDone(int notes) =>
+      'Länkar uppdaterade i $notes anteckning(ar)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Omnämnanden utan länk';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ingen annan anteckning nämner denna utan länk';
+  @override
+  String get unlinkedMentionsLink => 'Länka';
 
   // Link navigation (T-M3-07).
   @override
@@ -2691,6 +2755,25 @@ final class SwedishStrings extends Strings {
   String get historyOff =>
       'Historiken är avstängd för det här biblioteket '
       '(Inställningar, Papperskorgen och kronologi).';
+  @override
+  String get historyKeepAction => 'Behåll den här versionen…';
+  @override
+  String get historyKeepTitle => 'Behåll versionen som';
+  @override
+  String historyKeptDone(String name) => 'Behölls som "$name"';
+  @override
+  String get historyReasonKept => 'behållen manuellt';
+  @override
+  String get historyKeptRelease => 'Behåll inte längre';
+  @override
+  String get historyCompareTooltip => 'Jämför två versioner';
+  @override
+  String get historyCompareAction => 'Jämför';
+  @override
+  String get historyComparePick => 'Välj två versioner att jämföra';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Vad som ändrats från den äldre till den nyare versionen';
   @override
   String get historyLoadFailed => 'Kunde inte läsa historiken';
   @override

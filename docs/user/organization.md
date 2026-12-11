@@ -93,6 +93,23 @@ seconds.
 live in **Settings → Trash and history** and in `.niman/settings.json`;
 out-of-range values in a hand-edited file read back as the defaults.
 
+**Keep a version by name.** The note's ⋮ menu has **Keep this version…**
+(#1467): it asks for a name, saves the open notes, and keeps the note's text
+as it is now under that name — in the history page it carries its name, and
+**Stop keeping** in its row's menu lets it go. A kept version is not one of
+the last `historyVersions`: rotation never drops it, so it stays as long as
+you want it (it is the note's own text, a few percent of a copy when the
+note changes little). If a version already holds that very text, it is the
+one named, and no copy is made; a name in use becomes `name 2`. A kept
+version follows its note when it is renamed or moved.
+
+**Compare two versions.** The compare button (two arrows, above the list) of
+the history page — and of the dock's **History** pane, which also names the
+versions you kept — lets you pick two versions of the list and opens what
+changed from the older to the newer, as the same diff the version page
+shows against the current note. Nothing is written from there: to go back to
+a version, open it and restore it.
+
 **Browse and restore.** Long-press a note in the tree (right-click on
 desktop) or open the note's ⋮ menu and pick **History**. Versions are
 listed newest first, grouped by day, each with why it was kept and how
@@ -257,6 +274,37 @@ A tag's characters are letters and digits — any script's, so `#città` and
 body are read the same way, so the same tag written either way is one tag.
 A `#` inside a web address (`https://example.com/#top`) is part of the
 address, not a tag, and so is a `$` there, not a formula.
+
+### Renaming or merging a tag
+
+A long press (or a right click) on a tag in the tag list offers **Rename
+tag**; the pencil beside a tag's name, once its notes are open, does the same,
+and so does the palette's **Rename tag**, which asks which tag first. The
+dialog asks for the new name and says how many notes will be rewritten before
+anything is touched: the tag's notes come from the tag index, with no scan of
+the library.
+
+The tag and every tag nested under it follow: renaming `work` to `job` takes
+`#work/plans` to `#job/plans`. In each note the frontmatter `tags:` and every
+inline `#tag` are rewritten, and nothing else in the note moves: the list's
+style, its quotes and comments stay, a `#work` inside a code span, a code
+block or a link address is left alone, and the line endings are kept.
+
+When the new name is a tag already, the dialog says so and the button reads
+**Merge**: the notes of both carry the one tag afterwards. In a note's
+frontmatter `tags:` an entry that would repeat a tag the list holds is taken
+out (`[work, job]` merged into `job` is `[job]`; a block list loses the line,
+a flow list the entry and its comma). In the text a `#tag` that becomes one
+the note already writes stays as written (`#job and #job`): prose is not
+edited to remove a repeat, and the tag list counts the tag once. A name may
+hold letters, digits, `_` and `-`, with `/` between its parts.
+
+The notes are written the way a rename's rewrite of links writes them: each
+keeps the text it had as a *Replace* version in its [history](#history), so a
+rename is undone note by note, the index and the sync follow, and the notes
+open in an editor have their unsaved edits saved first and show the new text
+afterwards. A note that cannot be written is counted in the message that ends
+the rename and left as it was; the others go on.
 
 ## The tree
 

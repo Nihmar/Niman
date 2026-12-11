@@ -102,3 +102,55 @@ List<int> pinHistoryVersion(
   ]);
   return (pinned: number, wrote: wrote, rotated: rotated);
 });
+
+/// Keeps the text [rel] has on disk now as a version of its own under
+/// [name] (#1467): a pin named `kept:<name>`, which rotation never drops, so
+/// the version stays until it is released ([pinHistoryVersion] with no
+/// number).
+///
+/// When a version already holds that very content, it is the one pinned —
+/// naming it costs no copy; otherwise the text is written as a new version
+/// (reason [HistoryReason.kept]). A name already in use is made unique
+/// (`name 2`). Returns the version's number and the name it was kept under.
+({int number, String name}) keepHistoryVersion(
+  String root,
+  String rel,
+  String name, {
+  required DateTime now,
+}) => withHistoryLock(root, [rel], () {
+  final bytes = File(p.join(root, rel)).readAsBytesSync();
+  final sha = shaOf(bytes);
+  final log = loadHistoryLog(root, rel);
+  var manifest = presentVersions(root, log);
+  final lines = <String>[];
+  int? number;
+  for (final version in manifest.versions.reversed) {
+    if (version.sha256 == sha && readObject(root, sha) != null) {
+      number = version.number;
+      break;
+    }
+  }
+  if (number == null) {
+    final version = HistoryVersion(
+      number: nextVersionNumber(log, manifest),
+      savedAt: now,
+      reason: HistoryReason.kept,
+      size: bytes.length,
+      sha256: sha,
+    );
+    writeObject(root, sha, bytes);
+    manifest = manifest.adding(version);
+    lines.add(keptLine(version));
+    number = version.number;
+  }
+  var unique = name;
+  for (var n = 2; manifest.pins.containsKey('$keptPinPrefix$unique'); n++) {
+    unique = '$name $n';
+  }
+  final pin = '$keptPinPrefix$unique';
+  recordHistory(root, rel, log, manifest.pinning(pin, number), [
+    ...lines,
+    pinLine(pin, number),
+  ]);
+  return (number: number, name: unique);
+});

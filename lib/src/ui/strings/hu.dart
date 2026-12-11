@@ -1104,6 +1104,25 @@ final class HungarianStrings extends Strings {
   @override
   String get replaceUnavailable => 'A cserélés most nem érhető el';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'a szöveg minden előfordulása cserélődik, szavakon belül is';
+  @override
+  String get replaceRegexHint =>
+      r'a kifejezést soronként olvassa; az $1 egy csoportot szúr be';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Érvénytelen kifejezés: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'A kifejezés illeszkedhet üres szövegre, így mindenhol cserélne: úgy '
+      'módosítsa, hogy szövegre illeszkedjen';
+  @override
+  String replaceScopeCapped(int count) =>
+      'az első $count talált jegyzetben: az előnézet itt megáll, a csere '
+      'minden jegyzetet elér';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Keresés a jegyzetben';
@@ -1151,6 +1170,51 @@ final class HungarianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Csak az első $limit jelenik meg — a címkére keress a korlátozáshoz';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Címke átnevezése';
+  @override
+  String get tagRenameField => 'Új név';
+  @override
+  String tagRenameCount(int notes) => '$notes jegyzet lesz átírva';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag már létezik: a két címke egyesítve lesz';
+  @override
+  String get tagRenameMergeAction => 'Egyesítés';
+  @override
+  String get tagRenameInvalid =>
+      'A címke betűkből, számjegyekből, _ és - jelekből áll, a részek között /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Átnevezve #$tag névre $notes jegyzetben';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed nem írható)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'A(z) "$from" fejléc neve most "$to": frissítsem a hivatkozásokat '
+      '$notes jegyzetben?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings fejlécet átneveztek: frissítsem a hivatkozásokat $notes '
+      'jegyzetben?';
+  @override
+  String get headingLinksUpdate => 'Hivatkozások frissítése';
+  @override
+  String headingLinksDone(int notes) =>
+      'Hivatkozások frissítve $notes jegyzetben';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Hivatkozás nélküli említések';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Nincs másik jegyzet, amely hivatkozás nélkül említi ezt';
+  @override
+  String get unlinkedMentionsLink => 'Hivatkozás';
 
   // Link navigation (T-M3-07).
   @override
@@ -2697,6 +2761,26 @@ final class HungarianStrings extends Strings {
   String get historyOff =>
       'Az előzmények ki vannak kapcsolva ebben a könyvtárban '
       '(Beállítások, Kuka és kronológia).';
+  @override
+  String get historyKeepAction => 'Verzió megőrzése…';
+  @override
+  String get historyKeepTitle => 'A verzió megőrzése ezen a néven';
+  @override
+  String historyKeptDone(String name) => 'Megőrizve "$name" néven';
+  @override
+  String get historyReasonKept => 'kézzel megőrizve';
+  @override
+  String get historyKeptRelease => 'Megőrzés megszüntetése';
+  @override
+  String get historyCompareTooltip => 'Két verzió összehasonlítása';
+  @override
+  String get historyCompareAction => 'Összehasonlítás';
+  @override
+  String get historyComparePick =>
+      'Válasszon két verziót az összehasonlításhoz';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Mi változott a régebbi verzióról az újabbra';
   @override
   String get historyLoadFailed => 'Az előzmények nem olvashatók';
   @override

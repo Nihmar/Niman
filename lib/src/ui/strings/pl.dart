@@ -1109,6 +1109,25 @@ final class PolishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Zamiana nie jest teraz dostępna';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'zamieniane jest każde wystąpienie tekstu, także wewnątrz słów';
+  @override
+  String get replaceRegexHint =>
+      r'wyrażenie jest czytane wiersz po wierszu; $1 wstawia grupę';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Nieprawidłowe wyrażenie: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Wyrażenie może nie pasować do żadnego tekstu i zamieniałoby wszędzie: '
+      'niech pasuje do jakiegoś tekstu';
+  @override
+  String replaceScopeCapped(int count) =>
+      'w pierwszych $count znalezionych notatkach: podgląd kończy się tam, '
+      'zamiana obejmuje każdą notatkę';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Szukaj w notatce';
@@ -1156,6 +1175,51 @@ final class PolishStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Pokażono tylko pierwsze $limit — wyszukaj tag, aby zawęzić';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Zmień nazwę tagu';
+  @override
+  String get tagRenameField => 'Nowa nazwa';
+  @override
+  String tagRenameCount(int notes) => 'Zostanie zmienionych notatek: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag już istnieje: oba tagi zostaną scalone';
+  @override
+  String get tagRenameMergeAction => 'Scal';
+  @override
+  String get tagRenameInvalid =>
+      'Tag składa się z liter, cyfr, _ i -, z / między częściami';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Zmieniono nazwę na #$tag w notatkach: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (nie udało się zapisać: $failed)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Nagłówek "$from" to teraz "$to": zaktualizować odnośniki w notatkach: '
+      '$notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Zmieniono nazwy nagłówków ($headings): zaktualizować odnośniki w '
+      'notatkach: $notes?';
+  @override
+  String get headingLinksUpdate => 'Zaktualizuj odnośniki';
+  @override
+  String headingLinksDone(int notes) =>
+      'Zaktualizowano odnośniki w notatkach: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Wzmianki bez odnośnika';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Żadna inna notatka nie wspomina o tej bez odnośnika';
+  @override
+  String get unlinkedMentionsLink => 'Dodaj odnośnik';
 
   // Link navigation (T-M3-07).
   @override
@@ -2707,6 +2771,25 @@ final class PolishStrings extends Strings {
   String get historyOff =>
       'Historia jest wyłączona dla tej '
       'biblioteki (Ustawienia, Kosz i historia).';
+  @override
+  String get historyKeepAction => 'Zachowaj tę wersję…';
+  @override
+  String get historyKeepTitle => 'Zachowaj wersję jako';
+  @override
+  String historyKeptDone(String name) => 'Zachowano jako "$name"';
+  @override
+  String get historyReasonKept => 'zachowana ręcznie';
+  @override
+  String get historyKeptRelease => 'Przestań zachowywać';
+  @override
+  String get historyCompareTooltip => 'Porównaj dwie wersje';
+  @override
+  String get historyCompareAction => 'Porównaj';
+  @override
+  String get historyComparePick => 'Wybierz dwie wersje do porównania';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Co zmieniło się od starszej do nowszej wersji';
   @override
   String get historyLoadFailed => 'Nie udało się odczytać historii';
   @override

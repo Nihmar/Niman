@@ -1103,6 +1103,23 @@ final class BulgarianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Заместването не е налично в момента';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'заменя се всяко срещане на текста, дори вътре в думи';
+  @override
+  String get replaceRegexHint => r'изразът се чете ред по ред; $1 вмъква група';
+  @override
+  String replaceRegexInvalid(String message) => 'Невалиден израз: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Изразът може да не съвпада с никакъв текст и би заменял навсякъде: '
+      'нека съвпада с някакъв текст';
+  @override
+  String replaceScopeCapped(int count) =>
+      'в първите $count намерени бележки: прегледът спира там, замяната '
+      'обхваща всяка бележка';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Търси в бележката';
@@ -1152,6 +1169,52 @@ final class BulgarianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Показват се само първите $limit — потърсете по етикет, за да '
       'стесните';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Преименуване на етикет';
+  @override
+  String get tagRenameField => 'Ново име';
+  @override
+  String tagRenameCount(int notes) => 'Ще бъдат пренаписани бележки: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag вече съществува: двата етикета ще бъдат слети';
+  @override
+  String get tagRenameMergeAction => 'Слей';
+  @override
+  String get tagRenameInvalid =>
+      'Етикетът се състои от букви, цифри, _ и -, с / между частите';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Преименуван на #$tag в бележки: $notes';
+  @override
+  String tagRenameFailed(int failed) =>
+      ' ($failed не можаха да бъдат записани)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Заглавието "$from" вече е "$to": да се обновят ли връзките в бележки: '
+      '$notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Преименувани заглавия ($headings): да се обновят ли връзките в '
+      'бележки: $notes?';
+  @override
+  String get headingLinksUpdate => 'Обнови връзките';
+  @override
+  String headingLinksDone(int notes) =>
+      'Връзките са обновени в бележки: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Споменавания без връзка';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Никоя друга бележка не споменава тази без връзка';
+  @override
+  String get unlinkedMentionsLink => 'Свържи';
 
   // Link navigation (T-M3-07).
   @override
@@ -2702,6 +2765,25 @@ final class BulgarianStrings extends Strings {
   @override
   String get historyOff =>
       'Историята е изключена за тази библиотека (Настройки, Кош и история).';
+  @override
+  String get historyKeepAction => 'Запази тази версия…';
+  @override
+  String get historyKeepTitle => 'Запази версията като';
+  @override
+  String historyKeptDone(String name) => 'Запазена като "$name"';
+  @override
+  String get historyReasonKept => 'запазена ръчно';
+  @override
+  String get historyKeptRelease => 'Спри да се пази';
+  @override
+  String get historyCompareTooltip => 'Сравни две версии';
+  @override
+  String get historyCompareAction => 'Сравни';
+  @override
+  String get historyComparePick => 'Изберете две версии за сравнение';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Какво се е променило от по-старата към по-новата версия';
   @override
   String get historyLoadFailed => 'Не може да се прочете историята';
   @override

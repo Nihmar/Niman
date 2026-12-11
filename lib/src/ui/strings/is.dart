@@ -1098,6 +1098,24 @@ final class IcelandicStrings extends Strings {
   @override
   String get replaceUnavailable => 'Umskipti er ekki tiltækt núna';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'öllum tilvikum textans er skipt út, líka inni í orðum';
+  @override
+  String get replaceRegexHint =>
+      r'segðin er lesin línu fyrir línu; $1 setur inn hóp';
+  @override
+  String replaceRegexInvalid(String message) => 'Ógild segð: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Segðin getur passað við engan texta og myndi skipta út alls staðar: '
+      'láttu hana passa við einhvern texta';
+  @override
+  String replaceScopeCapped(int count) =>
+      'í fyrstu $count minnisblöðunum sem fundust: forskoðunin stoppar þar, '
+      'skiptin ná til allra minnisblaða';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override
@@ -1147,6 +1165,51 @@ final class IcelandicStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Aðeins fyrstu $limit sýndar — leitaðu eftir marki til að '
       'einkavæða';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Endurnefna merki';
+  @override
+  String get tagRenameField => 'Nýtt nafn';
+  @override
+  String tagRenameCount(int notes) => '$notes minnisblöð verða endurskrifuð';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag er þegar til: merkin tvö verða sameinuð';
+  @override
+  String get tagRenameMergeAction => 'Sameina';
+  @override
+  String get tagRenameInvalid =>
+      'Merki er úr bókstöfum, tölustöfum, _ og -, með / milli hluta';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Endurnefnt í #$tag í $notes minnisblöðum';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed tókst ekki að skrifa)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Fyrirsögnin "$from" heitir nú "$to": uppfæra tengla í $notes '
+      'minnisblöðum?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings fyrirsagnir fengu ný nöfn: uppfæra tengla í $notes '
+      'minnisblöðum?';
+  @override
+  String get headingLinksUpdate => 'Uppfæra tengla';
+  @override
+  String headingLinksDone(int notes) =>
+      'Tenglar uppfærðir í $notes minnisblöðum';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Tilvísanir án tengils';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ekkert annað minnisblað nefnir þetta án tengils';
+  @override
+  String get unlinkedMentionsLink => 'Tengja';
 
   // Link navigation (T-M3-07).
   @override
@@ -2675,6 +2738,25 @@ final class IcelandicStrings extends Strings {
   @override
   String get historyOff =>
       'Ferill er óvirkur fyrir þetta bókasafn (Stillingar, Korpur og tímará).';
+  @override
+  String get historyKeepAction => 'Geyma þessa útgáfu…';
+  @override
+  String get historyKeepTitle => 'Geyma útgáfuna sem';
+  @override
+  String historyKeptDone(String name) => 'Geymt sem "$name"';
+  @override
+  String get historyReasonKept => 'geymt handvirkt';
+  @override
+  String get historyKeptRelease => 'Hætta að geyma';
+  @override
+  String get historyCompareTooltip => 'Bera saman tvær útgáfur';
+  @override
+  String get historyCompareAction => 'Bera saman';
+  @override
+  String get historyComparePick => 'Veldu tvær útgáfur til samanburðar';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Hvað breyttist frá eldri útgáfu til þeirrar nýrri';
   @override
   String get historyLoadFailed => 'Gat ekki lesið ferilinn';
   @override

@@ -877,7 +877,7 @@ final class NoteViewParts {
           ?.showSnackBar(SnackBar(content: Text(notice)));
     }
     landOnAnchor();
-    view.onLoaded?.call(path, length);
+    view.onLoaded?.call(path, length, () => text.text);
     log.info(
       'note loaded: $path ($length chars, '
       '${loadClock.elapsedMilliseconds} ms)',

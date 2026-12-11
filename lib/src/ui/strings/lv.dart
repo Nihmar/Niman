@@ -1095,6 +1095,24 @@ final class LatvianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Aizstāšana pašlaik nav pieejama';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'tiek aizvietots katrs teksta gadījums, arī vārdu iekšpusē';
+  @override
+  String get replaceRegexHint =>
+      r'izteiksme tiek lasīta rindu pa rindai; $1 ievieto grupu';
+  @override
+  String replaceRegexInvalid(String message) => 'Nederīga izteiksme: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Izteiksme var neatbilst nevienam tekstam un aizvietotu visur: '
+      'izveidojiet to tā, lai tā atbilstu kādam tekstam';
+  @override
+  String replaceScopeCapped(int count) =>
+      'pirmajās $count atrastajās piezīmēs: priekšskatījums tur apstājas, '
+      'aizvietošana skar katru piezīmi';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Meklēt piezīmē';
@@ -1142,6 +1160,48 @@ final class LatvianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Tiek rādītas tikai pirmās $limit — meklējiet, lai ierobežotu';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Pārdēvēt tagu';
+  @override
+  String get tagRenameField => 'Jaunais nosaukums';
+  @override
+  String tagRenameCount(int notes) => 'Tiks pārrakstītas $notes piezīmes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag jau pastāv: abi tagi tiks apvienoti';
+  @override
+  String get tagRenameMergeAction => 'Apvienot';
+  @override
+  String get tagRenameInvalid =>
+      'Tags sastāv no burtiem, cipariem, _ un -, daļu starpā /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Pārdēvēts par #$tag piezīmēs: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed nevarēja ierakstīt)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Virsraksts "$from" tagad ir "$to": atjaunināt saites $notes piezīmēs?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Pārdēvēti virsraksti ($headings): atjaunināt saites $notes piezīmēs?';
+  @override
+  String get headingLinksUpdate => 'Atjaunināt saites';
+  @override
+  String headingLinksDone(int notes) => 'Saites atjauninātas $notes piezīmēs';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Pieminējumi bez saites';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Neviena cita piezīme nepiemin šo bez saites';
+  @override
+  String get unlinkedMentionsLink => 'Saistīt';
 
   // Link navigation (T-M3-07).
   @override
@@ -2673,6 +2733,25 @@ final class LatvianStrings extends Strings {
   String get historyOff =>
       'Šai bibliotēkai vēsture ir izslēgta '
       '(Iestatījumi, Konteiners un hronoloģija).';
+  @override
+  String get historyKeepAction => 'Saglabāt šo versiju…';
+  @override
+  String get historyKeepTitle => 'Saglabāt versiju kā';
+  @override
+  String historyKeptDone(String name) => 'Saglabāta kā "$name"';
+  @override
+  String get historyReasonKept => 'saglabāta manuāli';
+  @override
+  String get historyKeptRelease => 'Pārtraukt saglabāt';
+  @override
+  String get historyCompareTooltip => 'Salīdzināt divas versijas';
+  @override
+  String get historyCompareAction => 'Salīdzināt';
+  @override
+  String get historyComparePick => 'Izvēlieties divas versijas salīdzināšanai';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Kas mainījies no vecākās uz jaunāko versiju';
   @override
   String get historyLoadFailed => 'Nevarēja nolasīt vēsturi';
   @override

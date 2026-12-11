@@ -1107,6 +1107,24 @@ final class MacedonianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Заменувањето моментално не е достапно';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'се заменува секое појавување на текстот, и во рамки на зборови';
+  @override
+  String get replaceRegexHint =>
+      r'изразот се чита ред по ред; $1 вметнува група';
+  @override
+  String replaceRegexInvalid(String message) => 'Неважечки израз: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Изразот може да не се совпаѓа со никаков текст и би заменувал '
+      'насекаде: нека совпаѓа со некој текст';
+  @override
+  String replaceScopeCapped(int count) =>
+      'во првите $count пронајдени белешки: прегледот запира таму, замената '
+      'ги опфаќа сите белешки';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override
@@ -1156,6 +1174,51 @@ final class MacedonianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Се наведуваат само првите $limit — барајте ја ознаката за да '
       'сузите';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Преименувај ознака';
+  @override
+  String get tagRenameField => 'Ново име';
+  @override
+  String tagRenameCount(int notes) => 'Ќе се препишат белешки: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag веќе постои: двете ознаки ќе се спојат';
+  @override
+  String get tagRenameMergeAction => 'Спои';
+  @override
+  String get tagRenameInvalid =>
+      'Ознаката се состои од букви, цифри, _ и -, со / меѓу деловите';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Преименувано во #$tag во белешки: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (не можеше да се запишат: $failed)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Насловот "$from" сега е "$to": да се ажурираат врските во белешки: '
+      '$notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Преименувани наслови ($headings): да се ажурираат врските во белешки: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Ажурирај врски';
+  @override
+  String headingLinksDone(int notes) =>
+      'Врските се ажурирани во белешки: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Спомнувања без врска';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ниедна друга белешка не ја спомнува оваа без врска';
+  @override
+  String get unlinkedMentionsLink => 'Поврзи';
 
   // Link navigation (T-M3-07).
   @override
@@ -2701,6 +2764,25 @@ final class MacedonianStrings extends Strings {
   String get historyOff =>
       'Историјата е исклучена за оваа библиотека '
       '(Поставки, Корпа и хронологија).';
+  @override
+  String get historyKeepAction => 'Задржи ја оваа верзија…';
+  @override
+  String get historyKeepTitle => 'Задржи ја верзијата како';
+  @override
+  String historyKeptDone(String name) => 'Задржано како "$name"';
+  @override
+  String get historyReasonKept => 'задржано рачно';
+  @override
+  String get historyKeptRelease => 'Престани да задржуваш';
+  @override
+  String get historyCompareTooltip => 'Спореди две верзии';
+  @override
+  String get historyCompareAction => 'Спореди';
+  @override
+  String get historyComparePick => 'Изберете две верзии за споредба';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Што се променило од постарата до поновата верзија';
   @override
   String get historyLoadFailed => 'Не може да се прочита историјата';
   @override

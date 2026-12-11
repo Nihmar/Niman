@@ -23,6 +23,9 @@ enum HistoryReason {
   /// program had written since the editor last read or wrote it (#1055).
   external,
 
+  /// Kept by hand, under a name (#1467): "Keep this version".
+  kept,
+
   /// Read back from a `.v<n>` file the manifest did not describe.
   unknown;
 
@@ -111,6 +114,10 @@ final class HistoryVersion {
 /// The pin that holds the sync base (docs/records/sync.md, "Rotation").
 const String syncBasePin = 'syncBase';
 
+/// What a pin's name starts with when a person pinned the version and named
+/// it (#1467): `kept:Before the rewrite`. The rest is the name.
+const String keptPinPrefix = 'kept:';
+
 /// A note's history manifest: `.history/<path>.json`.
 ///
 /// Versions are kept oldest first. Pins name versions rotation must keep.
@@ -191,6 +198,18 @@ final class HistoryManifest {
 
   /// Whether a pin holds [number].
   bool isPinned(int number) => pins.containsValue(number);
+
+  /// The names a person gave the versions they kept (#1467), by version
+  /// number, each version's names in the order of the pins.
+  Map<int, List<String>> get keptNames {
+    final names = <int, List<String>>{};
+    for (final MapEntry(key: pin, value: number) in pins.entries) {
+      if (pin.startsWith(keptPinPrefix)) {
+        (names[number] ??= <String>[]).add(pin.substring(keptPinPrefix.length));
+      }
+    }
+    return names;
+  }
 
   /// This manifest plus [version].
   HistoryManifest adding(HistoryVersion version) =>

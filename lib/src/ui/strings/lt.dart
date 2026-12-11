@@ -1101,6 +1101,25 @@ final class LithuanianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Pakeitimas dabar nepasiekiamas';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'keičiamas kiekvienas teksto atvejis, net žodžių viduje';
+  @override
+  String get replaceRegexHint =>
+      r'reiškinys skaitomas eilutė po eilutės; $1 įterpia grupę';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Netinkamas reiškinys: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Reiškinys gali neatitikti jokio teksto ir keistų visur: padarykite, '
+      'kad jis atitiktų kokį nors tekstą';
+  @override
+  String replaceScopeCapped(int count) =>
+      'pirmuose $count rastų užrašų: peržiūra ten sustoja, keitimas apima '
+      'kiekvieną užrašą';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Ieškoti pastaboje';
@@ -1148,6 +1167,50 @@ final class LithuanianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Rodomos tik pirmos $limit – ieškokite žymos, kad susiaurintumėte';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Pervadinti žymą';
+  @override
+  String get tagRenameField => 'Naujas pavadinimas';
+  @override
+  String tagRenameCount(int notes) => 'Bus perrašyta užrašų: $notes';
+  @override
+  String tagRenameMerge(String tag) => '#$tag jau yra: abi žymos bus sujungtos';
+  @override
+  String get tagRenameMergeAction => 'Sujungti';
+  @override
+  String get tagRenameInvalid =>
+      'Žymą sudaro raidės, skaitmenys, _ ir -, dalis skiria /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Pervardyta į #$tag užrašuose: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (nepavyko įrašyti: $failed)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Antraštė "$from" dabar yra "$to": atnaujinti nuorodas užrašuose: '
+      '$notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Pervardytos antraštės ($headings): atnaujinti nuorodas užrašuose: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Atnaujinti nuorodas';
+  @override
+  String headingLinksDone(int notes) =>
+      'Nuorodos atnaujintos užrašuose: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Paminėjimai be nuorodos';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Joks kitas užrašas šio nemini be nuorodos';
+  @override
+  String get unlinkedMentionsLink => 'Susieti';
 
   // Link navigation (T-M3-07).
   @override
@@ -2684,6 +2747,25 @@ final class LithuanianStrings extends Strings {
   @override
   String get historyOff =>
       'Šios bibliotekos istorija išjungta (Nustatymai, Šiukšlinė ir istorija).';
+  @override
+  String get historyKeepAction => 'Išsaugoti šią versiją…';
+  @override
+  String get historyKeepTitle => 'Išsaugoti versiją kaip';
+  @override
+  String historyKeptDone(String name) => 'Išsaugota kaip "$name"';
+  @override
+  String get historyReasonKept => 'išsaugota rankiniu būdu';
+  @override
+  String get historyKeptRelease => 'Nebesaugoti';
+  @override
+  String get historyCompareTooltip => 'Palyginti dvi versijas';
+  @override
+  String get historyCompareAction => 'Palyginti';
+  @override
+  String get historyComparePick => 'Pasirinkite dvi versijas palyginimui';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Kas pasikeitė nuo senesnės iki naujesnės versijos';
   @override
   String get historyLoadFailed => 'Nepavyko perskaityti istorijos';
   @override

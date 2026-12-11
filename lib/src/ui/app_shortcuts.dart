@@ -232,6 +232,9 @@ enum AppCommand {
   /// Write the whole library out as one zip (#24).
   exportLibrary,
 
+  /// Rename a tag, or merge it into another, across the library (#1459).
+  renameTag,
+
   /// Convert a book into notes (#1138): the one on screen, the selected
   /// one, or one picked.
   convertEpub,
@@ -727,6 +730,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.exportNote => AppStrings.exportTitle,
   AppCommand.recognizeText => AppStrings.ocrRecognizeAction,
   AppCommand.exportLibrary => AppStrings.exportLibraryTitle,
+  AppCommand.renameTag => AppStrings.tagRenameTitle,
   AppCommand.convertEpub => AppStrings.epubConvertCommand,
   AppCommand.convertHtml => AppStrings.htmlConvertCommand,
   AppCommand.markdownCheatsheet => AppStrings.cheatsheetTitle,

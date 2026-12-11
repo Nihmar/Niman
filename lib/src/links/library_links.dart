@@ -16,6 +16,7 @@ import 'package:niman/src/links/mention_reader.dart';
 import 'package:niman/src/links/mentions.dart';
 import 'package:niman/src/links/preview_reader.dart';
 import 'package:niman/src/links/resolver.dart';
+import 'package:niman/src/links/unlinked_mention_reader.dart';
 
 /// The library's links: the four readers in one.
 abstract interface class LibraryLinks
@@ -24,6 +25,7 @@ abstract interface class LibraryLinks
         QueryResolver,
         DeadLinkSource,
         MentionSource,
+        UnlinkedMentionSource,
         PreviewSource;
 
 /// [LibraryLinks] over the library's index; each call goes to the reader
@@ -37,6 +39,8 @@ final class IndexLibraryLinks implements LibraryLinks {
     Stream<void>? changes,
     Future<SpotSlice?> Function(String path, SpotCursor from)? readSpots,
     Future<NotePreviewText?> Function(String path)? readPreview,
+    Future<List<String?>> Function(List<String> paths, List<String> names)?
+    readUnlinked,
   }) {
     final resolver = LinkResolver(db);
     return IndexLibraryLinks.of(
@@ -48,6 +52,7 @@ final class IndexLibraryLinks implements LibraryLinks {
         readSpots: readSpots,
         changes: changes,
       ),
+      unlinked: UnlinkedMentionReader(db, read: readUnlinked),
       previews: PreviewReader(db, read: readPreview),
     );
   }
@@ -57,12 +62,14 @@ final class IndexLibraryLinks implements LibraryLinks {
     required this._resolver,
     required this._dead,
     required this._mentions,
+    required this._unlinked,
     required this._previews,
   });
 
   final LinkResolver _resolver;
   final DeadLinkChecker _dead;
   final MentionReader _mentions;
+  final UnlinkedMentionReader _unlinked;
   final PreviewReader _previews;
 
   @override
@@ -92,6 +99,13 @@ final class IndexLibraryLinks implements LibraryLinks {
   @override
   Future<Mention> mentionIn(String referrerPath, String path) =>
       _mentions.mentionIn(referrerPath, path);
+
+  @override
+  Future<UnlinkedMentions> unlinkedMentionsOf(String path) =>
+      _unlinked.unlinkedMentionsOf(path);
+
+  @override
+  Future<String?> linkTargetOf(String path) => _unlinked.linkTargetOf(path);
 
   @override
   Future<NotePreviewText?> previewText(String path) =>

@@ -1100,6 +1100,23 @@ final class SerbianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Замена тренутно није доступна';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'замењује се свако појављивање текста, и унутар речи';
+  @override
+  String get replaceRegexHint => r'израз се чита ред по ред; $1 умеће групу';
+  @override
+  String replaceRegexInvalid(String message) => 'Неважећи израз: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Израз може да се поклапа са празним текстом и мењао би свуда: нека се '
+      'поклапа са неким текстом';
+  @override
+  String replaceScopeCapped(int count) =>
+      'у првих $count пронађених белешки: преглед ту стаје, замена обухвата '
+      'сваку белешку';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override
@@ -1148,6 +1165,48 @@ final class SerbianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Наведено је само првих $limit — претражите ознаку да сузите';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Преименуј ознаку';
+  @override
+  String get tagRenameField => 'Ново име';
+  @override
+  String tagRenameCount(int notes) => 'Биће преписано белешки: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag већ постоји: обе ознаке ће бити спојене';
+  @override
+  String get tagRenameMergeAction => 'Споји';
+  @override
+  String get tagRenameInvalid =>
+      'Ознака се састоји од слова, цифара, _ и -, са / између делова';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Преименовано у #$tag у белешкама: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (није могуће записати: $failed)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Наслов "$from" је сада "$to": ажурирати везе у белешкама: $notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Преименовани наслови ($headings): ажурирати везе у белешкама: $notes?';
+  @override
+  String get headingLinksUpdate => 'Ажурирај везе';
+  @override
+  String headingLinksDone(int notes) => 'Везе ажуриране у белешкама: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Помени без везе';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ниједна друга белешка не помиње ову без везе';
+  @override
+  String get unlinkedMentionsLink => 'Повежи';
 
   // Link navigation (T-M3-07).
   @override
@@ -2688,6 +2747,25 @@ final class SerbianStrings extends Strings {
   String get historyOff =>
       'Историја је искључена за ову библиотеку '
       '(Подешавања, Кош и хронологија).';
+  @override
+  String get historyKeepAction => 'Задржи ову верзију…';
+  @override
+  String get historyKeepTitle => 'Задржи верзију као';
+  @override
+  String historyKeptDone(String name) => 'Задржано као "$name"';
+  @override
+  String get historyReasonKept => 'задржано ручно';
+  @override
+  String get historyKeptRelease => 'Престани да задржаваш';
+  @override
+  String get historyCompareTooltip => 'Упореди две верзије';
+  @override
+  String get historyCompareAction => 'Упореди';
+  @override
+  String get historyComparePick => 'Изаберите две верзије за поређење';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Шта се променило од старије до новије верзије';
   @override
   String get historyLoadFailed => 'Историја се не може прочитати';
   @override

@@ -1083,6 +1083,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     onOpenNoteFromLink: (path) => _openNoteFromLink(path, null),
     onOpenVersion: (path, version) => unawaited(_compare.open(path, version)),
     onChanged: _rebuild,
+    unsaved: widget.unsavedTracker,
   );
 
   /// The study beside the deck (#533, decision 9): a tab of the pane

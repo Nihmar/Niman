@@ -1109,6 +1109,25 @@ final class ItalianStrings extends Strings {
   @override
   String get replaceUnavailable => 'La sostituzione non è disponibile ora';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'si sostituisce ogni occorrenza del testo, anche dentro le parole';
+  @override
+  String get replaceRegexHint =>
+      r"l'espressione è letta una riga alla volta; $1 inserisce un gruppo";
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Espressione non valida: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      "L'espressione può non corrispondere a nessun testo, quindi "
+      'sostituirebbe ovunque: falla corrispondere a del testo';
+  @override
+  String replaceScopeCapped(int count) =>
+      "nelle prime $count note trovate: l'anteprima si ferma qui, la "
+      'sostituzione raggiunge ogni nota';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Trova nella nota';
@@ -1156,6 +1175,49 @@ final class ItalianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Sono elencate solo le prime $limit — cerca il tag per restringere';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Rinomina tag';
+  @override
+  String get tagRenameField => 'Nuovo nome';
+  @override
+  String tagRenameCount(int notes) => '$notes note verranno riscritte';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag esiste già: i due tag verranno uniti';
+  @override
+  String get tagRenameMergeAction => 'Unisci';
+  @override
+  String get tagRenameInvalid =>
+      'Un tag è fatto di lettere, cifre, _ e -, con / tra le sue parti';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Rinominato in #$tag in $notes note';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed non scrivibili)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Il titolo "$from" ora è "$to": aggiornare i link in $notes note?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings titoli sono stati rinominati: aggiornare i link in $notes '
+      'note?';
+  @override
+  String get headingLinksUpdate => 'Aggiorna i link';
+  @override
+  String headingLinksDone(int notes) => 'Link aggiornati in $notes note';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Menzioni senza link';
+  @override
+  String get unlinkedMentionsEmpty =>
+      "Nessun'altra nota nomina questa senza collegarla";
+  @override
+  String get unlinkedMentionsLink => 'Collega';
 
   // Link navigation (T-M3-07).
   @override
@@ -2709,6 +2771,25 @@ final class ItalianStrings extends Strings {
   String get historyOff =>
       'La cronologia è disattivata per questa libreria '
       '(Impostazioni, Cestino e cronologia).';
+  @override
+  String get historyKeepAction => 'Conserva questa versione…';
+  @override
+  String get historyKeepTitle => 'Conserva questa versione come';
+  @override
+  String historyKeptDone(String name) => 'Conservata come "$name"';
+  @override
+  String get historyReasonKept => 'conservata a mano';
+  @override
+  String get historyKeptRelease => 'Smetti di conservare';
+  @override
+  String get historyCompareTooltip => 'Confronta due versioni';
+  @override
+  String get historyCompareAction => 'Confronta';
+  @override
+  String get historyComparePick => 'Scegli due versioni da confrontare';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Cosa è cambiato dalla versione più vecchia alla più recente';
   @override
   String get historyLoadFailed => 'Impossibile leggere la cronologia';
   @override

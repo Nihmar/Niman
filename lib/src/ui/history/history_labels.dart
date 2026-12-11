@@ -9,6 +9,7 @@ String historyReasonLabel(HistoryReason reason) => switch (reason) {
   HistoryReason.sync => AppStrings.historyReasonSync,
   HistoryReason.replace => AppStrings.historyReasonReplace,
   HistoryReason.external => AppStrings.historyReasonExternal,
+  HistoryReason.kept => AppStrings.historyReasonKept,
   HistoryReason.unknown => AppStrings.historyReasonUnknown,
 };
 

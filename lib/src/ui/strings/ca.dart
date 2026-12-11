@@ -1108,6 +1108,24 @@ final class CatalanStrings extends Strings {
   @override
   String get replaceUnavailable => 'La substitució no està disponible ara';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'se substitueix cada aparició del text, també dins de paraules';
+  @override
+  String get replaceRegexHint =>
+      r"l'expressió es llegeix línia a línia; $1 insereix un grup";
+  @override
+  String replaceRegexInvalid(String message) => 'Expressió no vàlida: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      "L'expressió pot no coincidir amb cap text i substituiria a tot arreu: "
+      'fes que coincideixi amb algun text';
+  @override
+  String replaceScopeCapped(int count) =>
+      "a les primeres $count notes trobades: la previsualització s'atura "
+      'aquí, la substitució arriba a totes les notes';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Cerca a la nota';
@@ -1157,6 +1175,51 @@ final class CatalanStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Només es mostren les primeres $limit — busca l’etiqueta per '
       'limitar';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => "Canvia el nom de l'etiqueta";
+  @override
+  String get tagRenameField => 'Nom nou';
+  @override
+  String tagRenameCount(int notes) => 'Es reescriuran $notes nota/notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag ja existeix: les dues etiquetes es fusionaran';
+  @override
+  String get tagRenameMergeAction => 'Fusiona';
+  @override
+  String get tagRenameInvalid =>
+      'Una etiqueta es compon de lletres, dígits, _ i -, amb / entre les parts';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Reanomenada a #$tag en $notes nota/notes';
+  @override
+  String tagRenameFailed(int failed) => " ($failed no s'han pogut escriure)";
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'El títol "$from" ara és "$to": vols actualitzar els enllaços a $notes '
+      'nota/notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      "S'han reanomenat $headings títols: vols actualitzar els enllaços a "
+      '$notes nota/notes?';
+  @override
+  String get headingLinksUpdate => 'Actualitza els enllaços';
+  @override
+  String headingLinksDone(int notes) =>
+      'Enllaços actualitzats a $notes nota/notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Mencions sense enllaç';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Cap altra nota esmenta aquesta sense enllaçar-la';
+  @override
+  String get unlinkedMentionsLink => 'Enllaça';
 
   // Link navigation (T-M3-07).
   @override
@@ -2725,6 +2788,25 @@ final class CatalanStrings extends Strings {
   String get historyOff =>
       'L’historial està desactivat per a aquesta biblioteca '
       '(Configuració, Paperera i cronologia).';
+  @override
+  String get historyKeepAction => 'Conserva aquesta versió…';
+  @override
+  String get historyKeepTitle => 'Conserva la versió com a';
+  @override
+  String historyKeptDone(String name) => 'Conservada com a "$name"';
+  @override
+  String get historyReasonKept => 'conservada manualment';
+  @override
+  String get historyKeptRelease => 'Deixa de conservar';
+  @override
+  String get historyCompareTooltip => 'Compara dues versions';
+  @override
+  String get historyCompareAction => 'Compara';
+  @override
+  String get historyComparePick => 'Tria dues versions per comparar';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Què ha canviat de la versió més antiga a la més recent';
   @override
   String get historyLoadFailed => 'No s’ha pogut llegir l’historial';
   @override
