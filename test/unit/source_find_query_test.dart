@@ -131,12 +131,12 @@ void main() {
     });
   });
 
-  group('the query is one line (#1370)', () {
-    test('a query with a line break finds nothing', () {
+  group('a query with a line break (#1370, #1468)', () {
+    test('finds its text across the lines, the note not joined whole', () {
       final (find, _) = _find('one\ntwo\none\ntwo');
       find.open();
       _type(find, 'one\ntwo');
-      expect(find.matchCount, 0);
+      expect(find.matchCount, 2);
     });
   });
 

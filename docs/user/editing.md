@@ -419,11 +419,23 @@ always those of the query in the bar: pressing Next, Replace or Replace all
 right after changing the query, on a note long enough that its matches arrive
 a moment late, searches again first rather than acting on the old ones.
 
-What the bar does and does not do: the query and the replacement are one line
-each — a line break cannot be typed or pasted into either, so a query never
-spans lines. A query is matched letter by letter, ignoring case, unless one of
-the options beside it says otherwise. On a phone the options have a row of
-their own under the query.
+What the bar does and does not do: a query is matched letter by letter,
+ignoring case, unless one of the options beside it says otherwise. On a phone
+the options have a row of their own under the query.
+
+**Line breaks.** The query and the replacement are fields of one line that
+grow to up to four as a line break is pasted into them, or written with
+`Ctrl+Enter` (`⌘↩` on a Mac) — Enter itself still goes to the next match, or
+replaces. A query with a line break in it finds its text across the lines,
+whatever the note ends its lines with (`\n` and `\r\n` notes alike), and so
+does a regular expression that has `\n` or `\r` in it (`a\nb`, `\n\n+`; `^` and
+`$` are the line's, as before). A replacement with a line break splits the
+line. Such a query is read over a window of lines — the note is still never
+joined whole — and a match is found when it is shorter than half a window
+(about half a million characters) or when the note is no longer than a
+window; a match that runs to the end of the window is read again in a longer
+one. Replace goes on to the next match as it did, but reads the note again
+instead of keeping the matches it had.
 
 **Options.** Each is a button on the bar and a key while the bar has the focus
 (`Alt+…`, `⌥⌘…` on a Mac). Match case, whole word, regular expression and
@@ -440,8 +452,9 @@ them; *in selection* is not, as it is a range of one note.
   combines with a regular expression.
 - **Regular expression** (`Alt+R`): the query is a Dart regular expression
   (`\d+`, `(?<year>\d{4})`, `^`, `\p{L}+`), read one line at a time — the
-  note is never joined, so `^` and `$` are those of each line, and a pattern
-  cannot match across a line break. Case follows *match case*. A pattern that
+  note is never joined, so `^` and `$` are those of each line — unless it has
+  `\n` or `\r` in it, which reads it over a window of lines (see *Line breaks*
+  above). Case follows *match case*. A pattern that
   is not valid colours the query and says *Invalid pattern* in place of the
   count (the tooltip on it says why); nothing is found and nothing is
   replaced. A pattern that matches nothing (`^`, `$`, `a*`) is a match
