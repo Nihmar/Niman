@@ -47,6 +47,8 @@ class MainActivity : FlutterActivity() {
         // Files dragged in from another app (#1250): the Flutter view is
         // where they land.
         findViewById<android.view.View>(FLUTTER_VIEW_ID)?.let(drops::listen)
+        // The reminders top themselves up with the app closed (#1490).
+        ReminderTopUpScheduler.schedule(applicationContext)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

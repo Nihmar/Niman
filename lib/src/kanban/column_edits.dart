@@ -9,6 +9,7 @@ library;
 import 'package:niman/src/kanban/board_edit_scope.dart';
 import 'package:niman/src/kanban/kanban_board.dart';
 import 'package:niman/src/kanban/kanban_column.dart';
+import 'package:niman/src/kanban/settings_edits.dart';
 
 /// [text] with a column named [name] added at the end of the board: after
 /// the last non-blank line before the settings footer (or the end of the
@@ -39,15 +40,20 @@ String addColumn(String text, String name) {
 String renameColumn(String text, int column, String name) {
   final clean = oneLine(name);
   if (clean.isEmpty) return text;
-  return editBoard(text, (board, lines) {
+  String? was;
+  final out = editBoard(text, (board, lines) {
     final target = _columnAt(board, column);
     if (clean == target.name) return false;
     final raw = lines[target.headingLine];
     final cr = raw.endsWith('\r') ? '\r' : '';
     final head = raw.substring(0, target.headingMarkerEnd);
     lines[target.headingLine] = '$head $clean$cr';
+    was = target.name;
     return true;
   });
+  // The column's limit and collapse (#1489) go with its new name.
+  final old = was;
+  return old == null ? out : renameColumnSettings(out, old, clean);
 }
 
 /// [text] without column [column]: its heading and its cards, bodies
@@ -56,8 +62,10 @@ String renameColumn(String text, int column, String name) {
 /// the spacing around its neighbours stays the file's; any prose between
 /// its cards stays where it was.
 String deleteColumn(String text, int column) {
-  return editBoard(text, (board, lines) {
+  String? removed;
+  final out = editBoard(text, (board, lines) {
     final target = _columnAt(board, column);
+    removed = target.name;
     final gone = <int>{target.headingLine};
     for (final card in target.cards) {
       for (var i = card.line; i < card.end; i++) {
@@ -87,6 +95,9 @@ String deleteColumn(String text, int column) {
     }
     return true;
   });
+  // A deleted column takes its settings with it (#1489).
+  final name = removed;
+  return name == null ? out : dropColumnSettings(out, name);
 }
 
 /// The line Obsidian's Kanban plugin writes in a lane whose cards it

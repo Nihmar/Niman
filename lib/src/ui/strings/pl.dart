@@ -4942,6 +4942,24 @@ final class PolishStrings extends Strings {
   @override
   String get kanbanEditCard => 'Edytuj kartę';
   @override
+  String get kanbanSetLimit => 'Ustaw limit kart…';
+  @override
+  String get kanbanClearLimit => 'Usuń limit';
+  @override
+  String get kanbanLimitHint => 'Największa liczba kart w kolumnie';
+  @override
+  String get kanbanCollapseColumn => 'Zwiń kolumnę';
+  @override
+  String get kanbanExpandColumn => 'Rozwiń kolumnę';
+  @override
+  String get kanbanUnsorted => 'Bez kolumny';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Dodaj do frontmatter listę columns:, aby określić kolumny tablicy.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Żadna notatka nie ma jeszcze tagu #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Otwórz $path';
   @override
   String get tasksForNoteTitle => 'Zadania do tej notatki';

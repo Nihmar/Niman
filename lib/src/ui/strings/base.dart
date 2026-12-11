@@ -2636,6 +2636,15 @@ abstract base class Strings {
   String get kanbanLongPressHint;
   String get kanbanEmptyColumn;
   String get kanbanEditCard;
+  // Limits, collapsed columns and a board over a tag query (#1489).
+  String get kanbanSetLimit;
+  String get kanbanClearLimit;
+  String get kanbanLimitHint;
+  String get kanbanCollapseColumn;
+  String get kanbanExpandColumn;
+  String get kanbanUnsorted;
+  String get kanbanQueryNoColumns;
+  String kanbanQueryEmpty(String tag);
 
   String taskLinkOpenTooltip(String path);
   String get tasksForNoteTitle;

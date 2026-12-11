@@ -647,3 +647,122 @@ And what the plan did not foresee:
   it is needed before phase 3 reaches anyone's phone.
 - **An iPhone and an iPad to test on**: the Mac covers the simulator, not
   the share extension, the widgets or the background limits on a device.
+
+## As built: the widgets, the share extension and the background top-up (2026-12-11)
+
+Written on a Windows host, with no Mac and no device: **the CI's builds are the
+only thing that has compiled this Swift, and no device has run it.** What each
+issue decided where the plan left a choice.
+
+### Widgets (#1495)
+
+- **One extension, three widgets** (`NimanWidgets`, WidgetKit, iOS 17 and
+  macOS 14): Todos, Note and Study. Its Swift is in `apple/NimanWidgets/`, one
+  source for the two Xcode projects (a group at `../apple/NimanWidgets`), with
+  the readers of the payloads (`WidgetPayloads.swift`: the Android
+  `TodoWidgetItems` rules — unknown kinds skipped, a header's count recounted
+  over the rows that follow it, the meta line) and the sentences in English and
+  Italian (`WidgetText.swift`), as Android holds them.
+- **The data is files, not `UserDefaults`**: `widgets/index.json` (the
+  libraries published, the current one first, the app's language),
+  `widgets/<dir>/todo.json`, `study.json`, `notes.json` and one file per note,
+  `<dir>` being `lib-` and the library's path hashed. The payloads are the
+  ones `widget_payload.dart`, `study_widget.dart` and `note_excerpt.dart`
+  build for Android, so the two platforms draw one thing. Files, because the
+  Mac's app is not sandboxed and cannot write a sandboxed extension's
+  `UserDefaults` suite, but can write its group's folder by path; one
+  mechanism for both.
+- **The plan's `known_libraries` mirror is the index.** A widget has no
+  placed-instance ids on Apple, so the Dart side (`AppleWidgetRefresh`, hooked
+  at the three places the shell already pushes from) asks the plugin which
+  kinds are on a screen (`WidgetCenter.getCurrentConfigurations`) and writes
+  only those, for the library that is open; the other libraries keep what they
+  were last given. A library forgotten in the app stays in the picker until
+  the index is rewritten without it (not done).
+- **A note a widget is set to is always published**: the list the picker offers
+  is the pinned and recent ones, so a note chosen once could drop out of it and
+  its widget go blank. The app cannot read the extension's configurations (it
+  cannot decode an intent that is not its own; the plugin would need
+  `NoteIntent`), so the extension writes the notes its Note widgets are set to
+  (`configured-notes.json`, from `WidgetCenter.currentConfigurations()` and
+  `widgetConfigurationIntent(of:)`, each time its timeline runs), and the app
+  reads that file with the other files it reads and publishes those notes too.
+  A note payload is built again only when the note's row in the index changed
+  (modification time and size), the theme or the features; what is read and
+  parsed runs off the UI isolate; a file that would be written as it is, is
+  not, and the widgets are not drawn again for it.
+- **Configuration is an `AppIntentConfiguration`**: Todos and Study take a
+  library, Note takes a note — the pinned notes and the most recent twenty of
+  the open library, since a widget cannot search a library. The two choices
+  are not dependent on each other for that reason.
+- **Taps open the app**: a `niman://open?kind=&library=&note=` URL (the
+  beta's scheme is `niman-beta`), which the plugin turns into the same
+  `WidgetTarget` Android sends (iOS through the scene's URL contexts, macOS
+  through the `kAEGetURL` Apple event). **The toggle of a row is not built**:
+  the plan said it would be a button only if it ran in the app's process, and
+  that is what a device answers first. Until then a row opens the app.
+- **Nothing refreshes at midnight**: the sections are bucketed when the app
+  writes them. Android re-pushes from a headless Dart callback; an extension
+  has none.
+- **The project**: two targets in each pbxproj (`NimanWidgets`, and on iOS
+  `NimanShare`), the nine configurations each, embedded before the scripts
+  that thin the app, their version from `Generated.xcconfig` alone. See
+  `docs/dev/building.md`. The iOS app got `Runner.entitlements` (the group); the
+  Mac's app got none.
+- **An ad hoc Mac build may not reach its group** (what Apple documents, to be
+  confirmed on a Mac). A sandboxed process is given an App Group's container
+  by its signature: the macOS-style identifier `<TeamID>.<name>` needs the
+  signing identity's team identifier and no profile; the iOS-style `group.<name>`
+  (the project's, `group.dev.niman.niman`, also the iPhone's) is accepted from
+  macOS 15 only where an embedded provisioning profile names it. An ad hoc
+  signature has no team identifier and no profile, so neither works and
+  `containerURL(forSecurityApplicationGroupIdentifier:)` may be nil in the
+  extension. Nothing makes an App Group work without a developer account. What
+  does, without one: the extension has a temporary-exception read entitlement
+  (`com.apple.security.temporary-exception.files.home-relative-path.read-only`)
+  for `~/Library/Application Support/<group>/`, the unsandboxed app writes a
+  second copy of the files there, and `WidgetFiles.directory` takes the group's
+  folder when it has the index and that one when it does not. A temporary
+  exception is refused by the Mac App Store, which the project does not use
+  (decision 2). The extension cannot write there, so the Note widget's chosen
+  notes (`configured-notes.json`) are not recorded on such a build. Whether a
+  Mac lists a widget extension that is signed ad hoc at all is a separate
+  question the CI cannot answer. `platforms.md` and `widgets.md` say so; the
+  group is the way once there is a Developer ID and a profile naming it.
+- **Not tried**: every widget on every surface, the picker's entities, a tap,
+  the Mac's group folder and its copy, the plugin's `placed` call.
+
+### Share extension (#1496)
+
+- **As the plan said**: the extension captures nothing. It writes each thing
+  shared — text with its subject (a browser puts the page's title there), a
+  page's address, a file — as a folder of the App Group's `share-inbox/`,
+  `item.json` last, and finishes. The app takes the items when it runs (the
+  first as `consumeLaunchRequest`, later ones as `share` as the scene comes to
+  the front), in the payloads Android's share intents send, so `share_in.dart`
+  and the shell's routing (quote, page, quick note, import) are the Android's;
+  only the factory gained iOS. A web page shared is a text with its address; the
+  shell's web capture takes it from there.
+- **Not sent before Dart asks**: the plugin keeps items until
+  `consumeLaunchRequest` has been called once, so one that started the app is
+  not lost to a listener that is not there. **An item stays in the inbox until
+  Dart acknowledges it**: each is sent with its folder's name as its `id`, and
+  `ack` (sent once the service has the share, or has found it unreadable)
+  removes its `item.json`. One whose hand-off failed — a reply that is an error
+  — or that was never acknowledged is sent again at the next run, and none is
+  sent twice in a run. The file it names is the importer's to delete.
+- **One item, one thing saved**: of the attachments of an item the extension
+  keeps files, else the first address, else the first text, else data — a
+  browser offers a page as its address and as its text, which would be two
+  inbox items.
+- **The Mac has none** (the plan wanted the same extension there); the issue is
+  iOS only.
+- **Not tried**: the share sheet offering Niman, the extension's memory limit on
+  a big file (it copies, it does not read), a share while the app is open.
+
+### The background top-up (#1490)
+
+See `recurring-events.md`. iOS: `ios/Runner/ReminderTopUp.swift`, a
+`BGAppRefreshTask`, registered in `didFinishLaunching` and asked for when the
+app is left.
+

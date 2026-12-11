@@ -19,11 +19,13 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/calendar/calendar_store.dart';
+import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/todo/reminder_cancellation.dart';
 import 'package:niman/src/todo/reminder_feature_follower.dart';
+import 'package:niman/src/todo/reminder_top_up.dart';
 import 'package:niman/src/todo/reminders.dart';
 import 'package:niman/src/todo/task_line_edit.dart';
 import 'package:niman/src/todo/todo_source.dart';
@@ -47,8 +49,10 @@ final class TodoController extends ChangeNotifier {
     this.refreshDebounce = const Duration(milliseconds: 300),
     TodoSource Function(String root)? sourceFactory,
     this.reminders,
+    ReminderTopUpStore? topUp,
   }) : _clock = clock ?? DateTime.now,
-       _sourceFactory = sourceFactory ?? _defaultSource;
+       _sourceFactory = sourceFactory ?? _defaultSource,
+       _topUp = topUp ?? createReminderTopUpStore();
 
   /// The library session: root path and revision events.
   final LibrarySession session;
@@ -58,6 +62,10 @@ final class TodoController extends ChangeNotifier {
 
   final DateTime Function() _clock;
   final TodoSource Function(String root) _sourceFactory;
+
+  /// Where the library the alarms belong to is left for the background
+  /// top-up (#1490).
+  final ReminderTopUpStore _topUp;
 
   /// Cancels and restores the alarms as the library's Todo and Calendar
   /// switches flip (#1109), whoever flipped them.
@@ -307,7 +315,7 @@ final class TodoController extends ChangeNotifier {
       // A feature that is off wants none: the file keeps its `rem:`s and
       // the alarms come back with the switch (#1109).
       final features = session.librarySettings.features.value;
-      await service.reconcile({
+      final wanted = {
         if (features.isOn(LibraryFeature.todo))
           ...wantedReminders(
             snapshot,
@@ -320,10 +328,23 @@ final class TodoController extends ChangeNotifier {
             _clock(),
             showTokens: _reminderShowTokens,
           ),
-      });
+      };
+      await service.reconcile(wanted);
+      await _recordTopUp(wanted.isNotEmpty);
     } on Object catch (error) {
       _log.warning('todo reminders sync failed: $error');
     }
+  }
+
+  /// Tells the background top-up which library holds the alarms, or that
+  /// none does (#1490): with nothing wanted the job has nothing to do.
+  Future<void> _recordTopUp(bool wanted) async {
+    final root = session.root;
+    await _topUp.record(
+      wanted && root != null
+          ? (library: root, language: AppLanguages.resolved.id)
+          : null,
+    );
   }
 
   /// How many reminders the files have for [feature] right now, whatever

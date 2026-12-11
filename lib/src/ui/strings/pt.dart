@@ -4915,6 +4915,25 @@ final class PortugueseStrings extends Strings {
   @override
   String get kanbanEditCard => 'Editar cartão';
   @override
+  String get kanbanSetLimit => 'Definir limite de cartões…';
+  @override
+  String get kanbanClearLimit => 'Remover o limite';
+  @override
+  String get kanbanLimitHint => 'Máximo de cartões na coluna';
+  @override
+  String get kanbanCollapseColumn => 'Recolher coluna';
+  @override
+  String get kanbanExpandColumn => 'Expandir coluna';
+  @override
+  String get kanbanUnsorted => 'Sem coluna';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Adicione uma lista columns: ao frontmatter para definir as colunas do '
+      'quadro.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Nenhuma nota tem ainda a etiqueta #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Abrir $path';
   @override
   String get tasksForNoteTitle => 'Tarefas desta nota';

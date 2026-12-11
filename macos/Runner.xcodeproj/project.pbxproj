@@ -31,6 +31,16 @@
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
 		8642EEDB6512408612134635 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B6AE7E583D781C89E710DC46 /* Pods_Runner.framework */; };
 		C1D94A0B3291E6F4C834B76C /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9C42ED4BFC7B096CC6E3057C /* Pods_RunnerTests.framework */; };
+		03AB8A273D9C6F3642454D31 /* WidgetFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67027DCCA28A5588AC3EBD8E /* WidgetFiles.swift */; };
+		CE5122C61B3073DC396A6489 /* WidgetPayloads.swift in Sources */ = {isa = PBXBuildFile; fileRef = E44A8227D6F7D42FAEE6A086 /* WidgetPayloads.swift */; };
+		32383A97D45582E3B61E098D /* WidgetText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 103A45B23DD182BE7445107D /* WidgetText.swift */; };
+		133265EB43F3BA89A35F4E70 /* WidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 816ACF1EF9EA1A1E1993E23B /* WidgetViews.swift */; };
+		B0C3BCF816F4124B85ABC58B /* WidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BE324AB6B102BB40DBB6539 /* WidgetIntents.swift */; };
+		093F634E10F971621EA6FF28 /* TodoWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96CD12662D5436157C1B3AD7 /* TodoWidget.swift */; };
+		1DE052C2485B1AD37E37A152 /* StudyWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7476941A9F9F04FB72A6E881 /* StudyWidget.swift */; };
+		873B6E8F6DF069DF2A2A0754 /* NoteWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18AE6CD99DEC76B2ADBD7307 /* NoteWidget.swift */; };
+		46CBB8C20BDA793457AA4526 /* NimanWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D92F06A4FA06B52AD72DB7E1 /* NimanWidgetsBundle.swift */; };
+		89305A184D2048C5C1562201 /* NimanWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BFAFC76740D9DB6B4FB93990 /* NimanWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -48,6 +58,13 @@
 			remoteGlobalIDString = 33CC111A2044C6BA0003C045;
 			remoteInfo = FLX;
 		};
+		C22EA6B549CE829B64156215 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 33CC10E52044A3C60003C045 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 99CD28B06FEDF27B812CC61C;
+			remoteInfo = NimanWidgets;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -59,6 +76,17 @@
 			files = (
 			);
 			name = "Bundle Framework";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		20C5FB5B5BEA289E4ECBEBBF /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				89305A184D2048C5C1562201 /* NimanWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -105,6 +133,19 @@
 		C357E49FA6F0819F31799DD6 /* Pods-Runner.profile-official.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.profile-official.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.profile-official.xcconfig"; sourceTree = "<group>"; };
 		D95B3809984849BC0309E865 /* Pods-RunnerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-RunnerTests.release.xcconfig"; path = "Target Support Files/Pods-RunnerTests/Pods-RunnerTests.release.xcconfig"; sourceTree = "<group>"; };
 		EE0BBFC439F2803F20AE049C /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
+		67027DCCA28A5588AC3EBD8E /* WidgetFiles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetFiles.swift; sourceTree = "<group>"; };
+		E44A8227D6F7D42FAEE6A086 /* WidgetPayloads.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetPayloads.swift; sourceTree = "<group>"; };
+		103A45B23DD182BE7445107D /* WidgetText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetText.swift; sourceTree = "<group>"; };
+		816ACF1EF9EA1A1E1993E23B /* WidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetViews.swift; sourceTree = "<group>"; };
+		4BE324AB6B102BB40DBB6539 /* WidgetIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetIntents.swift; sourceTree = "<group>"; };
+		96CD12662D5436157C1B3AD7 /* TodoWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoWidget.swift; sourceTree = "<group>"; };
+		7476941A9F9F04FB72A6E881 /* StudyWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyWidget.swift; sourceTree = "<group>"; };
+		18AE6CD99DEC76B2ADBD7307 /* NoteWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoteWidget.swift; sourceTree = "<group>"; };
+		D92F06A4FA06B52AD72DB7E1 /* NimanWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NimanWidgetsBundle.swift; sourceTree = "<group>"; };
+		BFAFC76740D9DB6B4FB93990 /* NimanWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NimanWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		37D865989E89BFCCA3B05942 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		6AE8437B29E71CDC9411FEE6 /* NimanWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = NimanWidgets.entitlements; sourceTree = "<group>"; };
+		73EC8919E48851D680E98A49 /* Extension.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Extension.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -122,6 +163,13 @@
 			files = (
 				78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */,
 				8642EEDB6512408612134635 /* Pods_Runner.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BA3D6A2510EFD20DFC7944E9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -151,6 +199,8 @@
 		33CC10E42044A3C60003C045 = {
 			isa = PBXGroup;
 			children = (
+				6D45D367E3775360F3102562 /* NimanWidgets */,
+				567CC002A187731A58AC1788 /* NimanWidgets Sources */,
 				33FAB671232836740065AC1E /* Runner */,
 				33CEB47122A05771004F2AC0 /* Flutter */,
 				331C80D6294CF71000263BE5 /* RunnerTests */,
@@ -163,6 +213,7 @@
 		33CC10EE2044A3C60003C045 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				BFAFC76740D9DB6B4FB93990 /* NimanWidgets.appex */,
 				33CC10ED2044A3C60003C045 /* niman.app */,
 				331C80D5294CF71000263BE5 /* RunnerTests.xctest */,
 			);
@@ -241,6 +292,33 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
+		567CC002A187731A58AC1788 /* NimanWidgets Sources */ = {
+			isa = PBXGroup;
+			children = (
+				67027DCCA28A5588AC3EBD8E /* WidgetFiles.swift */,
+				E44A8227D6F7D42FAEE6A086 /* WidgetPayloads.swift */,
+				103A45B23DD182BE7445107D /* WidgetText.swift */,
+				816ACF1EF9EA1A1E1993E23B /* WidgetViews.swift */,
+				4BE324AB6B102BB40DBB6539 /* WidgetIntents.swift */,
+				96CD12662D5436157C1B3AD7 /* TodoWidget.swift */,
+				7476941A9F9F04FB72A6E881 /* StudyWidget.swift */,
+				18AE6CD99DEC76B2ADBD7307 /* NoteWidget.swift */,
+				D92F06A4FA06B52AD72DB7E1 /* NimanWidgetsBundle.swift */,
+			);
+			name = "NimanWidgets Sources";
+			path = ../apple/NimanWidgets;
+			sourceTree = "<group>";
+		};
+		6D45D367E3775360F3102562 /* NimanWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				37D865989E89BFCCA3B05942 /* Info.plist */,
+				6AE8437B29E71CDC9411FEE6 /* NimanWidgets.entitlements */,
+				73EC8919E48851D680E98A49 /* Extension.xcconfig */,
+			);
+			path = NimanWidgets;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -272,6 +350,7 @@
 				33CC10EA2044A3C60003C045 /* Frameworks */,
 				33CC10EB2044A3C60003C045 /* Resources */,
 				33CC110E2044A8840003C045 /* Bundle Framework */,
+				20C5FB5B5BEA289E4ECBEBBF /* Embed Foundation Extensions */,
 				3399D490228B24CF009A79C7 /* ShellScript */,
 				E7C866842E497C7017D5657E /* [CP] Embed Pods Frameworks */,
 				246D8A0913194D74F36833DB /* Bundle the OCR engine */,
@@ -279,6 +358,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				E21B102E6A0101E170D26C50 /* PBXTargetDependency */,
 				33CC11202044C79F0003C045 /* PBXTargetDependency */,
 			);
 			name = Runner;
@@ -288,6 +368,23 @@
 			productName = Runner;
 			productReference = 33CC10ED2044A3C60003C045 /* niman.app */;
 			productType = "com.apple.product-type.application";
+		};
+		99CD28B06FEDF27B812CC61C /* NimanWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B73557E46ECBDB4DAFD71132 /* Build configuration list for PBXNativeTarget "NimanWidgets" */;
+			buildPhases = (
+				FE925ED15ED134917D76A3ED /* Sources */,
+				BA3D6A2510EFD20DFC7944E9 /* Frameworks */,
+				F1CA5D05D0287980454073DC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NimanWidgets;
+			productName = NimanWidgets;
+			productReference = BFAFC76740D9DB6B4FB93990 /* NimanWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -300,6 +397,9 @@
 				LastUpgradeCheck = 1510;
 				ORGANIZATIONNAME = "";
 				TargetAttributes = {
+					99CD28B06FEDF27B812CC61C = {
+						CreatedOnToolsVersion = 15.0;
+					};
 					331C80D4294CF70F00263BE5 = {
 						CreatedOnToolsVersion = 14.0;
 						TestTargetID = 33CC10EC2044A3C60003C045;
@@ -375,6 +475,7 @@
 				33CC10EC2044A3C60003C045 /* Runner */,
 				331C80D4294CF70F00263BE5 /* RunnerTests */,
 				33CC111A2044C6BA0003C045 /* Flutter Assemble */,
+				99CD28B06FEDF27B812CC61C /* NimanWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -394,6 +495,13 @@
 				33CC10F32044A3C60003C045 /* Assets.xcassets in Resources */,
 				33CC10F62044A3C60003C045 /* MainMenu.xib in Resources */,
 				3874AAB2336BAF468431A81E /* InfoPlist.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1CA5D05D0287980454073DC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -540,6 +648,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		FE925ED15ED134917D76A3ED /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				03AB8A273D9C6F3642454D31 /* WidgetFiles.swift in Sources */,
+				CE5122C61B3073DC396A6489 /* WidgetPayloads.swift in Sources */,
+				32383A97D45582E3B61E098D /* WidgetText.swift in Sources */,
+				133265EB43F3BA89A35F4E70 /* WidgetViews.swift in Sources */,
+				B0C3BCF816F4124B85ABC58B /* WidgetIntents.swift in Sources */,
+				093F634E10F971621EA6FF28 /* TodoWidget.swift in Sources */,
+				1DE052C2485B1AD37E37A152 /* StudyWidget.swift in Sources */,
+				873B6E8F6DF069DF2A2A0754 /* NoteWidget.swift in Sources */,
+				46CBB8C20BDA793457AA4526 /* NimanWidgetsBundle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -552,6 +676,11 @@
 			isa = PBXTargetDependency;
 			target = 33CC111A2044C6BA0003C045 /* Flutter Assemble */;
 			targetProxy = 33CC111F2044C79F0003C045 /* PBXContainerItemProxy */;
+		};
+		E21B102E6A0101E170D26C50 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 99CD28B06FEDF27B812CC61C /* NimanWidgets */;
+			targetProxy = C22EA6B549CE829B64156215 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -1411,6 +1540,255 @@
 			};
 			name = "Release-beta";
 		};
+		F69C65905122301C7EE22236 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 73EC8919E48851D680E98A49 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = Niman;
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanWidgets/NimanWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B75E42D4352234D37A4BCEF0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 73EC8919E48851D680E98A49 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = Niman;
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanWidgets/NimanWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C09A95588C39E0E8C627D9F6 /* Profile */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 73EC8919E48851D680E98A49 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = Niman;
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanWidgets/NimanWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Profile;
+		};
+		17FDCCF42572819C3CE4E792 /* Debug-official */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 73EC8919E48851D680E98A49 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = Niman;
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanWidgets/NimanWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = "Debug-official";
+		};
+		8F1F0B3DA9E59EF4DD597802 /* Profile-official */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 73EC8919E48851D680E98A49 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = Niman;
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanWidgets/NimanWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = "Profile-official";
+		};
+		5D902F0A655FE41A8A033991 /* Release-official */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 73EC8919E48851D680E98A49 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = Niman;
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanWidgets/NimanWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = "Release-official";
+		};
+		04ADA1C9CDCC56EC7B875CB5 /* Debug-beta */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 73EC8919E48851D680E98A49 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = "Niman (Testing)";
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman.beta;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanWidgets/NimanWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman-beta;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.beta.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = "Debug-beta";
+		};
+		ADC64DF4862A0AB2033903DD /* Profile-beta */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 73EC8919E48851D680E98A49 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = "Niman (Testing)";
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman.beta;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanWidgets/NimanWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman-beta;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.beta.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = "Profile-beta";
+		};
+		3E6785153E5B11B5E5056B0A /* Release-beta */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 73EC8919E48851D680E98A49 /* Extension.xcconfig */;
+			buildSettings = {
+				APP_DISPLAY_NAME = "Niman (Testing)";
+				APP_GROUP_IDENTIFIER = group.dev.niman.niman.beta;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = NimanWidgets/NimanWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = "$(FLUTTER_BUILD_NUMBER)";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NimanWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = "$(FLUTTER_BUILD_NAME)";
+				NIMAN_URL_SCHEME = niman-beta;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.niman.niman.beta.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = "Release-beta";
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -1474,6 +1852,22 @@
 				C6DBA6F8DD909C56084A7294 /* Debug-beta */,
 				6903E377E62CBE583CCF4DE3 /* Profile-beta */,
 				FEC277BF7786780D733D690F /* Release-beta */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B73557E46ECBDB4DAFD71132 /* Build configuration list for PBXNativeTarget "NimanWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F69C65905122301C7EE22236 /* Debug */,
+				B75E42D4352234D37A4BCEF0 /* Release */,
+				C09A95588C39E0E8C627D9F6 /* Profile */,
+				17FDCCF42572819C3CE4E792 /* Debug-official */,
+				8F1F0B3DA9E59EF4DD597802 /* Profile-official */,
+				5D902F0A655FE41A8A033991 /* Release-official */,
+				04ADA1C9CDCC56EC7B875CB5 /* Debug-beta */,
+				ADC64DF4862A0AB2033903DD /* Profile-beta */,
+				3E6785153E5B11B5E5056B0A /* Release-beta */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

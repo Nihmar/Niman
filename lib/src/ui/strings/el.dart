@@ -5033,6 +5033,25 @@ final class GreekStrings extends Strings {
   @override
   String get kanbanEditCard => 'Επεξεργασία κάρτας';
   @override
+  String get kanbanSetLimit => 'Ορισμός ορίου καρτών…';
+  @override
+  String get kanbanClearLimit => 'Αφαίρεση ορίου';
+  @override
+  String get kanbanLimitHint => 'Μέγιστος αριθμός καρτών στη στήλη';
+  @override
+  String get kanbanCollapseColumn => 'Σύμπτυξη στήλης';
+  @override
+  String get kanbanExpandColumn => 'Ανάπτυξη στήλης';
+  @override
+  String get kanbanUnsorted => 'Χωρίς στήλη';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Προσθέστε μια λίστα columns: στο frontmatter για να ορίσετε τις '
+      'στήλες του πίνακα.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Καμία σημείωση δεν έχει ακόμη την ετικέτα #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Άνοιγμα $path';
   @override
   String get tasksForNoteTitle => 'Καθήκοντα για αυτή τη σημείωση';

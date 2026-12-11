@@ -4866,6 +4866,23 @@ final class NorwegianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Rediger kort';
   @override
+  String get kanbanSetLimit => 'Angi kortgrense…';
+  @override
+  String get kanbanClearLimit => 'Fjern grensen';
+  @override
+  String get kanbanLimitHint => 'Høyeste antall kort i kolonnen';
+  @override
+  String get kanbanCollapseColumn => 'Skjul kolonne';
+  @override
+  String get kanbanExpandColumn => 'Vis kolonne';
+  @override
+  String get kanbanUnsorted => 'Uten kolonne';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Legg til en liste columns: i frontmatter for å angi tavlens kolonner.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Ingen notater har ennå merket #$tag';
+  @override
   String taskLinkOpenTooltip(String path) => 'Åpne $path';
   @override
   String get tasksForNoteTitle => 'Oppgaver for dette notatet';

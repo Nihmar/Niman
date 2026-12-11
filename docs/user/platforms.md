@@ -96,7 +96,10 @@ for the keyboard.
   killed. Grant notification permission and, in Niman's **App info** page
   (*Informazioni app*), turn on **Allow background usage** (*Consenti
   l'utilizzo in background*) — an app the system will not start in the
-  background never fires an alarm.
+  background never fires an alarm. A periodic background job (WorkManager,
+  twice a day) tops the alarms up with the app closed, so a library with more
+  reminders than the system's cap goes on without opening Niman (see
+  [tasks](tasks.md#reminders)).
 - **Launcher shortcuts:** long-press the icon (see
   [shortcuts](shortcuts.md)).
 - **Home-screen widgets:** the Niman Todos, Niman Note and Niman Study widgets
@@ -316,9 +319,11 @@ for the keyboard.
 **Preview.** The Mac is a desktop: what this page says of the Linux and
 Windows window — the [density](#density), the tabs in the title bar,
 renaming in a tree row, dragging into a note, opening a file outside a
-library, previewing a link on hover — holds there too. It stays a preview
-until the home-screen widgets reach it (they come after iOS's), and the
-list at the end says what else it still lacks.
+library, previewing a link on hover — holds there too. The
+[home-screen widgets](widgets.md#on-a-mac-and-an-iphone) are written
+(Todos, Note and Study, in the Notification Center and on the desktop) but
+have not been tried on a Mac, which keeps it a preview; the list at the end
+says what else it lacks.
 
 - **Getting it:** `niman-<V>-macos.dmg` on the release page — open it and
   drag Niman onto Applications. One app for Apple silicon and Intel Macs.
@@ -406,9 +411,20 @@ list at the end says what else it still lacks.
 - **Date created** is the file's own creation time, kept across saves
   (see [Date created](#date-created)).
 
-Still missing on a Mac:
+Not tried on a Mac:
 
-- the [home-screen widgets](widgets.md).
+- the [home-screen widgets](widgets.md#on-a-mac-and-an-iphone): written, built
+  by the CI, never run. **On the unsigned `.dmg` (signed ad hoc, as it is
+  until there is an Apple Developer account) they may not reach their data,
+  or may not appear at all.** A widget is sandboxed, and a sandboxed program
+  reaches an App Group's folder only with the group named by a provisioning
+  profile or by the signing team's identifier; an ad hoc signature has
+  neither. Niman also leaves a copy of what the widgets draw in
+  `~/Library/Application Support/group.dev.niman.niman/widgets/` (the
+  widgets have a read exception for that folder), which may work where the
+  group does not; a Mac may also decline to list a widget whose extension is
+  not signed with a certificate. Neither has been tried. Signed with a
+  Developer ID and a profile naming the group, the group is the way.
 
 The formulas' smoother drawing that Linux and Windows get is off on a Mac
 by design: its renderer already smooths their edges.
@@ -437,9 +453,20 @@ page says of Android's screens holds there.
   permission the first time one is set. iOS holds at most 64 at a time:
   Niman schedules the 64 soonest of all of them, repeating events' days
   included, and the later ones each time it runs after some of those have
-  fired — nothing runs while Niman is closed.
+  fired, and when the system grants a background refresh (twice a day at
+  most, at its own discretion: Low Power Mode or a force-quit app holds it
+  back; built, untried on a device).
 - **Quick actions:** press and hold the icon (see
   [shortcuts](shortcuts.md)).
+- **Share → Niman** is in the share sheet for text, a web page's address and
+  a file (Markdown, a Notion `.zip`, an `.epub`, HTML). The extension only
+  writes what was shared into a folder Niman and it share, and finishes:
+  Niman takes it **the next time it runs** — when you open it, or bring it to
+  the front — and then does what Android does with the same share: a text
+  goes to the quick note, a page's address to the web capture, a file is
+  imported into the library. Nothing is captured while Niman is closed, and
+  a share sent to the beta app (*Niman (Testing)*) waits for the beta, not for
+  the release. Untried on a device.
 - **Opening a `.md` from Files** or another app's *Share* or *Open in*
   opens it in Niman, in place: a note outside a library opens on its own.
 - **Opening an `.epub` from Files** or another app's *Share* or *Open in*
@@ -487,11 +514,16 @@ page says of Android's screens holds there.
 - **Date created** is the file's own creation time, kept across saves
   (see [Date created](#date-created)).
 
+Written but never tried on a device (the CI builds them and runs the app in
+a simulator; no iPhone has run them):
+
+- **Share → Niman** from other apps — text, files and pages — through a share
+  extension (see [web capture](web-capture.md#on-a-phone) and below);
+- the [home-screen widgets](widgets.md#on-a-mac-and-an-iphone): Todos, Note
+  and Study.
+
 Still missing on iOS:
 
-- **Share → Niman** from other apps — text, files and pages — which needs a
-  share extension;
-- the [home-screen widgets](widgets.md);
 - a release: TestFlight first, then the App Store.
 
 ## Home

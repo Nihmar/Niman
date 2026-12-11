@@ -10,6 +10,7 @@ import 'package:niman/src/kanban/kanban_board.dart';
 import 'package:niman/src/preview/math_cache.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_column_page.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_edits.dart';
+import 'package:niman/src/ui/kinds/kanban/kanban_limit_sheet.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_move_sheet.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_places.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_tab_strip.dart';
@@ -208,18 +209,38 @@ final class _KanbanPhoneViewState extends State<KanbanPhoneView>
     edits.renameColumn(column, name);
   }
 
+  Future<void> _askLimit() async {
+    final edits = _edits;
+    final column = _board.columns[_selected];
+    final limit = await askKanbanLimit(
+      context,
+      current: _board.settings.limitOf(column.name),
+    );
+    if (limit != null) edits.setLimit(column.name, limit);
+  }
+
+  void _toggleCollapsed() {
+    final name = _board.columns[_selected].name;
+    _edits.setCollapsed(name, collapsed: !_board.settings.isCollapsed(name));
+  }
+
   @override
   Widget build(BuildContext context) {
     final columns = _board.columns;
+    final settings = _board.settings;
     final tabs = _tabs;
     return Column(
       children: [
         KanbanTabStrip(
           columns: columns,
           controller: tabs,
+          settings: settings,
           onRename: () => unawaited(_renameColumn()),
           onDeleteColumn: () => _edits.deleteColumn(_selected),
           onAddColumn: () => unawaited(_addColumn()),
+          onSetLimit: () => unawaited(_askLimit()),
+          onClearLimit: () => _edits.setLimit(columns[_selected].name, null),
+          onToggleCollapsed: _toggleCollapsed,
         ),
         Expanded(
           child: tabs == null
@@ -239,6 +260,11 @@ final class _KanbanPhoneViewState extends State<KanbanPhoneView>
                       KanbanColumnPage(
                         index: i,
                         column: columns[i],
+                        collapsed: settings.isCollapsed(columns[i].name),
+                        onExpand: () => _edits.setCollapsed(
+                          columns[i].name,
+                          collapsed: false,
+                        ),
                         host: widget.host,
                         mathCache: _math,
                         onToggle: (card) => _edits.toggle(i, card),

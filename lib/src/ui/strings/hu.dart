@@ -4908,6 +4908,25 @@ final class HungarianStrings extends Strings {
   @override
   String get kanbanEditCard => 'Kártya szerkesztése';
   @override
+  String get kanbanSetLimit => 'Kártyakorlát beállítása…';
+  @override
+  String get kanbanClearLimit => 'Korlát eltávolítása';
+  @override
+  String get kanbanLimitHint => 'Legfeljebb ennyi kártya az oszlopban';
+  @override
+  String get kanbanCollapseColumn => 'Oszlop összecsukása';
+  @override
+  String get kanbanExpandColumn => 'Oszlop kibontása';
+  @override
+  String get kanbanUnsorted => 'Oszlop nélkül';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Adj hozzá egy columns: listát a frontmatterhez a tábla oszlopainak '
+      'megadásához.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Egyik jegyzetnek sincs még #$tag címkéje';
+  @override
   String taskLinkOpenTooltip(String path) => '$path megnyitása';
   @override
   String get tasksForNoteTitle => 'A jegyzet feladatai';

@@ -1,6 +1,7 @@
 import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/kanban/card_edits.dart' as cards;
 import 'package:niman/src/kanban/column_edits.dart' as columns;
+import 'package:niman/src/kanban/settings_edits.dart' as settings;
 
 /// What the board does to the note (#1167): each action is one function of
 /// `lib/src/kanban/` over the note's text and one `applyEdit`, so one
@@ -70,4 +71,13 @@ final class KanbanEdits {
 
   /// Deletes [column] with its cards.
   bool deleteColumn(int column) => _apply(columns.deleteColumn(text, column));
+
+  /// Sets the card limit of the column named [name]; null takes it away
+  /// (#1489).
+  bool setLimit(String name, int? limit) =>
+      _apply(settings.setColumnLimit(text, name, limit));
+
+  /// Collapses the column named [name], or opens it again (#1489).
+  bool setCollapsed(String name, {required bool collapsed}) =>
+      _apply(settings.setColumnCollapsed(text, name, collapsed: collapsed));
 }
