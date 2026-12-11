@@ -2,20 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/search/passage_set.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/ui/action_sheet.dart';
-import 'package:niman/src/ui/search_excerpt_slot.dart';
 import 'package:niman/src/ui/search_hit_path.dart';
 import 'package:niman/src/ui/search_passages.dart';
 import 'package:niman/src/ui/search_snippet.dart';
 
 /// One note row of the search results: the hit's title, its path, and its
-/// snippet — or, for a word hit that carries none, the excerpt read from
-/// the note as the row is built.
+/// snippet — or, for a hit that carries none, its best passage and match
+/// count, read from the note as the row is built (#1505).
 final class SearchHitRow extends StatelessWidget {
   /// Creates the row for [hit].
   const new({
     required this.hit,
     required this.current,
-    required this.excerpt,
     required this.onTap,
     required this.onLongPress,
     required this.onMenu,
@@ -32,13 +30,9 @@ final class SearchHitRow extends StatelessWidget {
   /// Whether the row is the hit last opened or stepped to (#712).
   final bool current;
 
-  /// The excerpt being read for a hit without a snippet, or null when
-  /// there is none to read.
-  final Future<String>? excerpt;
-
   /// The passages being read for a hit without a snippet (#1505): its best
-  /// passage and how many matches it holds, which take the place of
-  /// [excerpt] when given.
+  /// passage and how many matches it holds; null when there is nothing to
+  /// look for (a query of filters).
   final Future<PassageSet?>? passages;
 
   /// Whether the hit's other passages are open, kept by the list so a row
@@ -74,12 +68,12 @@ final class SearchHitRow extends StatelessWidget {
         selected: current,
         selectedTileColor: theme.colorScheme.secondaryContainer,
         title: Text(hit.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-        subtitle: switch ((hit.snippet.isNotEmpty, passages, excerpt)) {
-          (true, _, _) => Column(
+        subtitle: switch ((hit.snippet.isNotEmpty, passages)) {
+          (true, _) => Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [SearchHitPath(hit.path), SearchSnippet(hit.snippet)],
           ),
-          (_, final passages?, _) => FutureBuilder<PassageSet?>(
+          (_, final passages?) => FutureBuilder<PassageSet?>(
             future: passages,
             builder: (context, found) => SearchPassages(
               path: hit.path,
@@ -88,19 +82,6 @@ final class SearchHitRow extends StatelessWidget {
               expanded: passagesExpanded,
               onToggle: onTogglePassages,
             ),
-          ),
-          (_, _, final excerpt?) => Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SearchHitPath(hit.path),
-              FutureBuilder<String>(
-                future: excerpt,
-                builder: (context, excerpt) => SearchExcerptSlot(
-                  snippet: excerpt.data,
-                  loading: excerpt.connectionState != ConnectionState.done,
-                ),
-              ),
-            ],
           ),
           _ => SearchHitPath(hit.path),
         },

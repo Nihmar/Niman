@@ -85,7 +85,7 @@ final class LibrarySources {
     if (source == null) {
       final db = await searchDbFactory(root);
       _searchDb = identical(db, indexDb) ? null : db;
-      source = SearchRepo(db, root: root);
+      source = SearchRepo(db, root: root, changes: indexChanges);
       _searchSource = source;
     }
     return source;

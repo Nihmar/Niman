@@ -48,12 +48,6 @@ void main() {
     expect(foldForSearch('ÆŒßØ'), 'æœßø');
   });
 
-  test('a word finder matches the start of a word only', () {
-    final find = wordFinder(['ano']);
-    expect(find(foldForSearch('piano, anothers')), (start: 7, end: 15));
-    expect(find(foldForSearch('piano')), isNull);
-  });
-
   test('a contains finder matches anywhere', () {
     final find = containsFinder('ANO');
     expect(find(foldForSearch('piano')), (start: 2, end: 5));

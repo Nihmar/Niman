@@ -33,7 +33,6 @@ Widget _row(
     body: SearchHitRow(
       hit: _hit,
       current: false,
-      excerpt: null,
       passages: passages,
       passagesExpanded: expanded,
       onTogglePassages: onToggle,

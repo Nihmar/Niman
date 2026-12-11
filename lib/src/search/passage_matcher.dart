@@ -15,8 +15,7 @@ typedef PassageHits = ({List<PassageHit> hits, bool cut});
 const String _wordChar = r'[\p{L}\p{N}]';
 
 /// The needles of a search, ready to be run over folded text
-/// ([foldForSearch]): the same folding and the same word starts as
-/// [wordFinder] and [containsFinder] use.
+/// ([foldForSearch]): the same folding as [containsFinder] uses.
 final class PassageMatcher {
   /// Reads [needles]; one with nothing to look for is left out.
   factory(List<PassageNeedle> needles) {

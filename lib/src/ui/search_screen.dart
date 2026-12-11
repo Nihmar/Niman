@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/search/query/query_needles.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/search_excerpt.dart' show wordTermsOf;
@@ -17,10 +18,12 @@ import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/search_box_query.dart';
 import 'package:niman/src/ui/search_hint.dart';
 import 'package:niman/src/ui/search_hit_actions.dart';
+import 'package:niman/src/ui/search_hit_cursor.dart';
 import 'package:niman/src/ui/search_hit_menu.dart';
 import 'package:niman/src/ui/search_hit_row.dart';
 import 'package:niman/src/ui/search_keys.dart';
 import 'package:niman/src/ui/search_pages.dart';
+import 'package:niman/src/ui/search_passage_reads.dart';
 import 'package:niman/src/ui/search_query_bar.dart';
 import 'package:niman/src/ui/search_query_pager.dart';
 import 'package:niman/src/ui/search_query_rules.dart';
@@ -147,14 +150,17 @@ final class _SearchScreenState extends State<SearchScreen> {
 
   /// The query field's focus, for `Ctrl+Shift+F` (#712); its keys step
   /// through the hits.
-  late final FocusNode _queryFocus = FocusNode(onKeyEvent: _queryKey);
+  late final FocusNode _queryFocus = FocusNode(onKeyEvent: _cursor.onKey);
 
-  /// The hit last opened, from a tap or `F4`/`Shift+F4` (#712): the row
-  /// stays highlighted and the steps continue from it.
-  String? _currentHit;
-
-  /// The key of that row, to bring it back into view when the steps run.
-  final GlobalKey _currentHitKey = GlobalKey();
+  /// The hit last opened, from a tap or `F4`/`Shift+F4` (#712), and the
+  /// keys that move it.
+  late final SearchHitCursor _cursor = SearchHitCursor(
+    hits: () => _hits,
+    stale: () => _stale,
+    blocked: () => _replace.active,
+    mark: _markHit,
+    open: _openHit,
+  );
 
   /// The results list's scroll, to bring a row that is not built yet into
   /// range by its index (#768).
@@ -206,22 +212,16 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// such; Enter waits for the new one instead of opening a row of the old.
   bool _stale = false;
 
-  /// Enter was pressed while [_stale]: the first hit of the fresh results
-  /// opens when they land.
-  bool _openWhenFresh = false;
-
   /// The lone `+project`/`@context` the results were searched for, when
   /// the box held one (#730): the Tasks and events group answers it, and
   /// null whenever the results are notes only.
   String? _taskEventToken;
 
-  /// The words [_hits] were searched for, when they came from a word
-  /// search: its excerpts are read from the notes as their rows are built
-  /// ([SearchSource.excerpt]), and null for results that carry their own.
-  String? _excerptWords;
-
-  /// The excerpts asked for so far, by path, for [_hits].
-  final Map<String, Future<String>> _excerpts = {};
+  /// The passages of the hits, read from the notes as their rows are built
+  /// (#1505), and the rows that have their other passages open.
+  late final SearchPassageReads _passages = SearchPassageReads(
+    source: () => widget.source ?? _source,
+  );
 
   @override
   void initState() {
@@ -267,6 +267,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     _resultsScroll.dispose();
     _keys.dispose();
     _debounceTimer?.cancel();
+    _passages.dispose();
     _replaceRefresh?.cancel();
     widget.requests?.removeListener(_requested);
     _query.removeListener(_onQueryChanged);
@@ -336,7 +337,7 @@ final class _SearchScreenState extends State<SearchScreen> {
 
   void _onQueryChanged() {
     _debounceTimer?.cancel();
-    _openWhenFresh = false;
+    _cursor.openWhenFresh = false;
     final text = _query.text.trim();
     if (text.isEmpty || !_canSearch()) {
       // Nothing will be (re)searched: clear the results and supersede any
@@ -480,15 +481,15 @@ final class _SearchScreenState extends State<SearchScreen> {
     _resultsFor = resultsFor;
     // Enter pressed while the results were out opens the first of them, once
     // there is one.
-    final open = _openWhenFresh && (scan == null || results.isNotEmpty);
-    if (open) _openWhenFresh = false;
+    final open = _cursor.openWhenFresh && (scan == null || results.isNotEmpty);
+    if (open) _cursor.openWhenFresh = false;
     setState(() {
       _stale = false;
       _scan = scan;
       // A new result set starts at its top, with nothing marked: the old
       // offset and mark belong to rows that are gone (#1044).
       if (fresh) {
-        _currentHit = null;
+        _cursor.current = null;
         if (_resultsScroll.hasClients) _resultsScroll.jumpTo(0);
       }
       _searched = true;
@@ -498,12 +499,18 @@ final class _SearchScreenState extends State<SearchScreen> {
           ? [query.containsText]
           : wordTermsOf(query.wordsText);
       _pages.land(results, pager: pager, fresh: fresh);
-      if (fresh) _excerpts.clear();
-      _excerptWords = mode == 'words' ? query.wordsText : null;
+      _passages.landed(
+        filters
+            ? const []
+            : contains
+            ? containsNeedlesOf(query.containsText)
+            : passageNeedlesOf(query),
+        fresh: fresh,
+      );
       _taskEventToken = mode == 'words' ? taskEventQuery(text) : null;
     });
     logNextFrame('search.ui', 'results first frame (id $id)');
-    if (open) _openMarkedOrFirst();
+    if (open) _cursor.openMarkedOrFirst();
   }
 
   /// The shell's `F4`/`Shift+F4` and `Ctrl+Shift+F` land here (#712): the
@@ -513,7 +520,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     if (commands == null) return;
     if (commands.takeFocus()) _queryFocus.requestFocus();
     final step = commands.takeStep();
-    if (step != 0) _stepHit(step);
+    if (step != 0) _cursor.step(step);
   }
 
   /// Opens the hit at [index] in the shell (#712) and makes it the
@@ -539,78 +546,22 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// without opening it.
   void _markHit(int index) {
     setState(() {
-      _currentHit = _hits[index].path;
+      _cursor.current = _hits[index].path;
       _pages.showThrough(index);
     });
     unawaited(_revealHit(index));
   }
 
-  /// Opens the next ([direction] 1) or previous (-1) hit, wrapping at
-  /// either end; with no current hit the first (`F4`) or the last
-  /// (`Shift+F4`) is the one. With [open] false the hit is only marked:
-  /// the arrows in the field move, `Enter` opens.
-  void _stepHit(int direction, {bool open = true}) {
-    if (_hits.isEmpty) return;
-    final current = _hits.indexWhere((hit) => hit.path == _currentHit);
-    final next = current < 0
-        ? (direction > 0 ? 0 : _hits.length - 1)
-        : (current + direction) % _hits.length;
-    open ? _openHit(next) : _markHit(next);
-  }
-
-  /// `↓`/`↑` in the query field move through the hits and `Enter` opens
-  /// the one marked (#712); the field keeps the cursor.
-  KeyEventResult _queryKey(FocusNode node, KeyEvent event) {
-    if (event is KeyUpEvent || _replace.active || (_hits.isEmpty && !_stale)) {
-      return KeyEventResult.ignored;
-    }
-    final keys = HardwareKeyboard.instance;
-    if (keys.isControlPressed || keys.isAltPressed || keys.isMetaPressed) {
-      return KeyEventResult.ignored;
-    }
-    switch (event.logicalKey) {
-      // The arrows do not walk the rows of a list about to be replaced.
-      case LogicalKeyboardKey.arrowDown || LogicalKeyboardKey.arrowUp
-          when _stale:
-        break;
-      case LogicalKeyboardKey.arrowDown:
-        _stepHit(1, open: false);
-      case LogicalKeyboardKey.arrowUp:
-        _stepHit(-1, open: false);
-      case LogicalKeyboardKey.enter || LogicalKeyboardKey.numpadEnter
-          when event is KeyDownEvent:
-        _openMarkedOrFirst();
-      default:
-        return KeyEventResult.ignored;
-    }
-    return KeyEventResult.handled;
-  }
-
-  /// Opens the hit marked, or the first when none is (#1044): Enter after
-  /// typing opens the top result, as the palette's does.
-  void _openMarkedOrFirst() {
-    if (_replace.active) return;
-    // The results on screen are the last query's: the open waits for the
-    // ones being searched (#1038).
-    if (_stale) {
-      _openWhenFresh = true;
-      return;
-    }
-    if (_hits.isEmpty) return;
-    final at = _hits.indexWhere((hit) => hit.path == _currentHit);
-    _openHit(at < 0 ? 0 : at);
-  }
-
   /// Brings the hit at [index] into view (#768), by [revealSearchRow].
   Future<void> _revealHit(int index) => revealSearchRow(
-    rowKey: _currentHitKey,
+    rowKey: _cursor.key,
     scroll: _resultsScroll,
     duration: _stepScroll,
     target: () {
       // Another step or a new search since: that one reveals its own.
       if (!mounted ||
           index >= _hits.length ||
-          _currentHit != _hits[index].path) {
+          _cursor.current != _hits[index].path) {
         return null;
       }
       // The group's rows sit above the notes: the estimate counts them,
@@ -661,7 +612,7 @@ final class _SearchScreenState extends State<SearchScreen> {
               onAddFilter: _box.add,
               onRemoveFilter: _box.remove,
               canReplace: _replaceTerm != null && _hits.isNotEmpty,
-              onSubmitted: _openMarkedOrFirst,
+              onSubmitted: _cursor.openMarkedOrFirst,
               onClear: _clearQuery,
               onContainsChanged: _setContains,
               onReplace: _openReplaceAll,
@@ -755,28 +706,21 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// current one.
   Widget _hitRow(int at) {
     final hit = _hits[at];
-    final current = hit.path == _currentHit;
+    final current = hit.path == _cursor.current;
     return KeyedSubtree(
-      key: current ? _currentHitKey : null,
+      key: current ? _cursor.key : null,
       child: SearchHitRow(
         hit: hit,
         current: current,
-        excerpt: hit.snippet.isEmpty ? _excerptOf(hit) : null,
+        passages: hit.snippet.isEmpty ? _passages.of(hit) : null,
+        passagesExpanded: _passages.isOpen(hit.path),
+        onTogglePassages: () => setState(() => _passages.toggle(hit.path)),
         onTap: () => _tapHit(at),
         onLongPress: () => _showNoteActions(at),
         onMenu: (anchor) => _showNoteActions(at, anchor: anchor),
         onNewTab: () => _newTabHit(at),
       ),
     );
-  }
-
-  /// The excerpt of a word hit without a snippet, read from its note once
-  /// for [_hits]; null for results that carry their own.
-  Future<String>? _excerptOf(SearchHit hit) {
-    if ((_excerptWords, _source) case (final words?, final source?)) {
-      return _excerpts.putIfAbsent(hit.path, () => source.excerpt(hit, words));
-    }
-    return null;
   }
 
   /// A tap on a hit opens it; with `Ctrl` held, in a new tab (#712).
@@ -824,6 +768,8 @@ final class _SearchScreenState extends State<SearchScreen> {
     _replaceRefresh?.cancel();
     _replaceRefresh = Timer(const Duration(milliseconds: 900), () {
       if (mounted && _replaceTerm == term && !_contains) {
+        // The notes were rewritten: what was read of them is old.
+        _passages.forget();
         unawaited(_runSearch());
       }
     });

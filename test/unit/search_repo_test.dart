@@ -1,4 +1,4 @@
-// T-M3-04 AC: word search ranks (bm25, title over body), its excerpts read
+// T-M3-04 AC: word search ranks (bm25, title over body), its passages read
 // from the notes; #tag search answers from tags/note_tags, never FTS;
 // superseded queries are dropped by invocation id; MATCH vs contains.
 import 'dart:io';
@@ -9,6 +9,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/name_sort_key.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/search/passage_needle.dart';
 import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/tag_repo.dart';
@@ -96,17 +97,16 @@ void main() {
     expect(hits, hasLength(2));
     // "Zebra study" hits the title (weight 10) — it must rank first.
     expect(hits.first.title, 'Zebra study');
-    // The excerpt is read from the note when its row asks.
+    // The passage is read from the note when its row asks.
     expect(hits.first.snippet, isEmpty);
-    expect(
-      await search.excerpt(hits.first, 'zebra'),
-      '<mark>zebra</mark> facts in the text',
-    );
+    final first = await search.passages(hits.first, prefixNeedlesOf('zebra'));
+    expect(first?.best, '<mark>zebra</mark> facts in the text');
+    expect(first?.count, 1);
     // A prefix marks the word it starts; the cut is marked where it is not
     // the note's edge.
-    final prefix = await search.excerpt(hits.last, 'zeb');
-    expect(prefix, startsWith('<mark>zebra</mark> attacks the apple'));
-    expect(prefix, endsWith('…'));
+    final prefix = await search.passages(hits.last, prefixNeedlesOf('zeb'));
+    expect(prefix?.best, startsWith('<mark>zebra</mark> attacks the apple'));
+    expect(prefix?.best, endsWith('…'));
   });
 
   test('the index keeps no copy of the text', () async {
@@ -117,7 +117,7 @@ void main() {
     expect(rows.map((r) => r.read<String?>('body')), everyElement(isNull));
   });
 
-  test('an excerpt matches a word by its start, accents folded', () async {
+  test('a passage matches a word by its start, accents folded', () async {
     await indexNote(
       'it.md',
       'It',
@@ -128,11 +128,10 @@ void main() {
       id: search.begin(),
     )).single;
     expect(hit.path, 'it.md');
-    // The first `perché`, after an opening quote: a quote starts a word.
-    expect(
-      await search.excerpt(hit, 'perche'),
-      startsWith('Un “<mark>Perché</mark>” detto piano'),
-    );
+    // Both `perché`, the first after an opening quote: a quote starts a word.
+    final found = await search.passages(hit, prefixNeedlesOf('perche'));
+    expect(found?.best, startsWith('Un “<mark>Perché</mark>” detto piano'));
+    expect(found?.count, 2);
   });
 
   test('superseded queries return no results', () async {

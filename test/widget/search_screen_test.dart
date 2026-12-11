@@ -7,6 +7,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/search/passage_needle.dart';
+import 'package:niman/src/search/passage_set.dart';
 import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace.dart';
@@ -1144,12 +1146,16 @@ void main() {
   });
 
   // #1044
-  testWidgets('a word hit keeps its height while its excerpt loads', (
+  testWidgets('a word hit keeps its height while its passage loads', (
     tester,
   ) async {
     source.hits = [_hit('a.md')];
-    source.excerpts['a.md'] = 'one <mark>xy</mark> two';
-    final gate = source.excerptGates['a.md'] = Completer<void>();
+    source.passageSets['a.md'] = const PassageSet(
+      passages: ['one <mark>xy</mark> two'],
+      count: 1,
+      atLeast: false,
+    );
+    final gate = source.passageGates['a.md'] = Completer<void>();
     await tester.pumpWidget(buildApp(source));
     await tester.enterText(find.byKey(const Key('search-query')), 'xy');
     await settle(tester);
@@ -1235,7 +1241,13 @@ final class _SlowSource implements SearchSource {
   }
 
   @override
-  Future<String> excerpt(SearchHit hit, String userText) async => '';
+  Future<PassageSet?> passages(
+    SearchHit hit,
+    List<PassageNeedle> needles,
+  ) async => null;
+
+  @override
+  Stream<void> get changes => const Stream<void>.empty();
 }
 
 /// A source whose queries stay pending until [complete] — for the
@@ -1302,5 +1314,11 @@ final class _HangingSource implements SearchSource {
   }
 
   @override
-  Future<String> excerpt(SearchHit hit, String userText) async => '';
+  Future<PassageSet?> passages(
+    SearchHit hit,
+    List<PassageNeedle> needles,
+  ) async => null;
+
+  @override
+  Stream<void> get changes => const Stream<void>.empty();
 }

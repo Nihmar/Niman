@@ -34,37 +34,6 @@ ExcerptFinder containsFinder(String pattern) {
   };
 }
 
-/// A finder for the first word that starts with one of [terms], letters
-/// folded — the word search, whose index matches a term at the start of a
-/// word ([wordTermsOf]).
-ExcerptFinder wordFinder(List<String> terms) {
-  final wanted = [
-    for (final term in terms)
-      if (foldForSearch(term) case final folded when folded.isNotEmpty) folded,
-  ];
-  return (folded) {
-    ExcerptMatch? best;
-    for (final term in wanted) {
-      var from = 0;
-      while (true) {
-        final at = folded.indexOf(term, from);
-        if (at < 0) break;
-        if (best != null && at >= best.start) break;
-        if (at == 0 || !_isWordChar(folded.codeUnitAt(at - 1))) {
-          var end = at + term.length;
-          while (end < folded.length && _isWordChar(folded.codeUnitAt(end))) {
-            end++;
-          }
-          best = (start: at, end: end);
-          break;
-        }
-        from = at + 1;
-      }
-    }
-    return best;
-  };
-}
-
 /// The terms of a word search typed as [userText]: its words, split where
 /// the index's tokenizer splits them (anything that is not a letter or a
 /// digit), so `re-read` looks for `re` and `read` as the index does.
@@ -74,19 +43,6 @@ List<String> wordTermsOf(String userText) => [
 ];
 
 final RegExp _nonWord = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
-
-bool _isWordChar(int unit) {
-  if (unit < 0x80) {
-    return (unit >= 0x30 && unit <= 0x39) ||
-        (unit >= 0x61 && unit <= 0x7A) ||
-        (unit >= 0x41 && unit <= 0x5A);
-  }
-  // Past ASCII a quote, a dash or an ellipsis is as common as a letter —
-  // `“parola”` has to start a word — so the character is asked.
-  return _wordChar.hasMatch(String.fromCharCode(unit));
-}
-
-final RegExp _wordChar = RegExp(r'[\p{L}\p{N}]', unicode: true);
 
 /// The excerpt around the first match [find] makes in the note at [path],
 /// the match between `<mark>` and `</mark>` and `…` where the cut is not

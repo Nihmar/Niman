@@ -37,7 +37,7 @@ final class PassageNeedle {
 }
 
 /// The needles of a word search typed as [userText], each word a prefix, as
-/// the word excerpt has always read them ([wordFinder]).
+/// the word excerpt used to read them.
 List<PassageNeedle> prefixNeedlesOf(String userText) => [
   for (final term in wordTermsOf(userText))
     PassageNeedle(term, mode: PassageMode.prefix),

@@ -7,9 +7,9 @@
 /// better); a query of filters alone lists its notes in path order.
 ///
 /// The index keeps no copy of the text (`IndexDatabase`), so what is read
-/// out of a note — a word result's excerpt, a contains match — is read from
-/// the note on disk, off the UI isolate and no further than its first match
-/// (`search_excerpt.dart`).
+/// out of a note — a word result's best passage (`passage_reader.dart`), a
+/// contains match's excerpt (`search_excerpt.dart`) — is read from the note
+/// on disk, off the UI isolate.
 library;
 
 import 'dart:async';
@@ -19,6 +19,9 @@ import 'package:drift/drift.dart' show QueryRow;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/search/note_scan.dart';
+import 'package:niman/src/search/passage_needle.dart';
+import 'package:niman/src/search/passage_reader.dart';
+import 'package:niman/src/search/passage_set.dart';
 import 'package:niman/src/search/query/query_compiler.dart';
 import 'package:niman/src/search/query/query_note_source.dart';
 import 'package:niman/src/search/query/search_query.dart';
@@ -45,8 +48,8 @@ final class SearchHit {
   final String title;
 
   /// The text around the first match, with `<mark>`/`</mark>` around it;
-  /// empty when there is none to show, or none yet — a word result's is
-  /// read on demand ([SearchSource.excerpt]).
+  /// empty when there is none to show, or none yet — a word result's
+  /// passage is read on demand ([SearchSource.passages]).
   final String snippet;
 }
 
@@ -130,11 +133,16 @@ abstract interface class SearchSource {
     SearchQuery? within,
   });
 
-  /// The excerpt of word result [hit] for the words typed as [userText]:
-  /// read from the note when a row asks for it, so a search answers with
-  /// its list and reads only the notes whose rows are shown. Empty when the
-  /// words are only in the title.
-  Future<String> excerpt(SearchHit hit, String userText);
+  /// The best passage of [hit] for [needles], and how many matches it holds
+  /// (#1505): read from the note when a row asks for it, so a search answers
+  /// with its list and reads only the notes whose rows are shown. Null when
+  /// the note has no match (the words are only in the title) or cannot be
+  /// read.
+  Future<PassageSet?> passages(SearchHit hit, List<PassageNeedle> needles);
+
+  /// Fires when the index changed: notes were written, renamed or deleted.
+  /// What was read of the notes for results on screen is old after it.
+  Stream<void> get changes;
 }
 
 /// Runs the word search and drops the results of a superseded query.
@@ -146,7 +154,17 @@ abstract interface class SearchSource {
 final class SearchRepo implements SearchSource {
   /// Creates the repo over [IndexDatabase], for the library at [root] — the
   /// notes the excerpts and the contains scan are read from.
-  new(this._db, {required this.root, this.rankedMatches = 20000});
+  ///
+  /// The index's [changes] are announced on [SearchSource.changes].
+  new(
+    this._db, {
+    required this.root,
+    this.rankedMatches = 20000,
+    Stream<void>? changes,
+  }) : changes = changes ?? const Stream<void>.empty();
+
+  @override
+  final Stream<void> changes;
 
   final IndexDatabase _db;
 
@@ -295,14 +313,16 @@ final class SearchRepo implements SearchSource {
   }
 
   @override
-  Future<String> excerpt(SearchHit hit, String userText) async {
-    final terms = wordTermsOf(userText);
-    if (terms.isEmpty) return '';
+  Future<PassageSet?> passages(
+    SearchHit hit,
+    List<PassageNeedle> needles,
+  ) async {
+    if (needles.isEmpty) return null;
     try {
-      return await _wordExcerpt(p.join(root, hit.path), terms) ?? '';
+      return await _passagesOf(p.join(root, hit.path), needles);
     } on Object catch (e) {
-      const AppLogger(name: 'search').warning('excerpt of ${hit.path}: $e');
-      return '';
+      const AppLogger(name: 'search').warning('passages of ${hit.path}: $e');
+      return null;
     }
   }
 
@@ -435,9 +455,9 @@ final class SearchRepo implements SearchSource {
 // values it is handed: inside a method it would capture the method's
 // context, which holds the async body's future and cannot be sent.
 
-/// The word excerpt of the note at [abs], on an isolate.
-Future<String?> _wordExcerpt(String abs, List<String> terms) =>
-    Isolate.run(() => excerptInFile(abs, wordFinder(terms)));
+/// The passages of the note at [abs] for [needles], on an isolate.
+Future<PassageSet?> _passagesOf(String abs, List<PassageNeedle> needles) =>
+    Isolate.run(() => passagesInFile(abs, needles));
 
 /// The contains excerpt of each note at [paths], null where it has none,
 /// on an isolate.

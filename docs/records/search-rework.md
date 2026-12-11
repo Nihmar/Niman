@@ -183,6 +183,23 @@ counts the narrowest filter's rows up to a cap and drives from it when it is
 small is the step to take if that is ever measured too slow; it was left
 out because nothing measured needs it.
 
+## Wired into the screen
+
+- **The best passage (#1505).** A word hit's row asks the source for its
+  passages (`SearchSource.passages`, `passagesInFile` on an isolate) as it
+  is built; `SearchPassageReads` keeps the read per note for the words the
+  results were searched for, so a rebuild or a scroll never reads a note
+  again, and results for other words drop the reads. The index's changes
+  (`SearchSource.changes`) drop them too, so the same query run again after a
+  note was edited shows the note's new count. The needles are the
+  query's positive words and phrases (`passageNeedlesOf`): the word being
+  typed as a prefix, a quoted phrase as a phrase, never an exclusion or a
+  filter. The rows whose other passages are open are a set of paths the
+  screen keeps, closed by another query, so a row scrolled away and back is
+  as it was left. A Contains scan's hits carry the excerpt the scan cut and
+  keep it; the old word excerpt (`SearchSource.excerpt`, `wordFinder`) is
+  gone.
+
 ## Open
 
 - #1462 on this grammar: the folder scope, the order of a list, recent and

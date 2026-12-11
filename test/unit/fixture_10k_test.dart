@@ -18,6 +18,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
+import 'package:niman/src/search/passage_needle.dart';
 import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/tag_repo.dart';
@@ -106,9 +107,9 @@ void main() {
     print('word search on the fixture: $elapsed ms (held to ${_bar(2000)} ms)');
     expect(elapsed, lessThan(_bar(2000)), reason: 'search took $elapsed ms');
     expect(hits, hasLength(5));
-    // The excerpt is read from the note, which the index keeps no copy of.
+    // The passage is read from the note, which the index keeps no copy of.
     expect(
-      await search.excerpt(hits.first, 'unique'),
+      (await search.passages(hits.first, prefixNeedlesOf('unique')))?.best,
       contains('<mark>unique</mark>'),
     );
   });

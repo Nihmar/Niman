@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:niman/src/search/passage_needle.dart';
+import 'package:niman/src/search/passage_set.dart';
 import 'package:niman/src/search/query/query_compiler.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/search_repo.dart';
@@ -123,16 +125,30 @@ final class FakeSearchSource implements SearchSource {
     );
   }
 
-  /// The excerpts a word result's row reads, by path; none by default.
-  final Map<String, String> excerpts = {};
-
-  /// Holds a path's excerpt until its completer completes (the excerpt of
-  /// a big note takes its time); a path without a gate answers at once.
-  final Map<String, Completer<void>> excerptGates = {};
+  /// What the index announces when it changes: a test fires it.
+  final StreamController<void> changesController =
+      StreamController<void>.broadcast();
 
   @override
-  Future<String> excerpt(SearchHit hit, String userText) async {
-    await excerptGates[hit.path]?.future;
-    return excerpts[hit.path] ?? '';
+  Stream<void> get changes => changesController.stream;
+
+  /// The passages a result's row reads, by path; none by default.
+  final Map<String, PassageSet> passageSets = {};
+
+  /// Holds a path's passages until its completer completes (a big note
+  /// takes its time to read); a path without a gate answers at once.
+  final Map<String, Completer<void>> passageGates = {};
+
+  /// Every read of passages asked for, in order: the path and the needles.
+  final List<(String, List<PassageNeedle>)> passageAsks = [];
+
+  @override
+  Future<PassageSet?> passages(
+    SearchHit hit,
+    List<PassageNeedle> needles,
+  ) async {
+    passageAsks.add((hit.path, needles));
+    await passageGates[hit.path]?.future;
+    return passageSets[hit.path];
   }
 }
