@@ -21,25 +21,44 @@ import 'package:niman/src/flashcards/review_state.dart';
 /// The state [state] — null for a card never reviewed — becomes when it is
 /// graded [grade] on the day [today], at [now] (the moment, default the
 /// current one).
+///
+/// An Again after correct reviews is a lapse, and the one that reaches
+/// [ReviewState.leechLapses] makes the card a leech (#1484); with
+/// [suspendLeeches] the new leech is suspended too. A hold the card has is
+/// kept.
 ReviewState gradeCard(
   ReviewState? state,
   Grade grade,
   DateTime today, {
   DateTime? now,
+  bool suspendLeeches = false,
 }) {
-  final ef = _easeAfter(state?.ef ?? ReviewState.startEase, grade);
-  final reps = grade == Grade.again ? 0 : (state?.reps ?? 0) + 1;
-  final interval = intervalAfter(state, grade);
+  final moment = (now ?? DateTime.now()).toUtc();
+  // A state that only holds a card never graded has no review to go on.
+  final before = state != null && state.ungraded ? null : state;
+  final ef = _easeAfter(before?.ef ?? ReviewState.startEase, grade);
+  final reps = grade == Grade.again ? 0 : (before?.reps ?? 0) + 1;
+  final interval = intervalAfter(before, grade);
+  final lapsed = grade == Grade.again && (before?.reps ?? 0) > 0;
+  final lapses = (before?.lapses ?? 0) + (lapsed ? 1 : 0);
+  final leech = (state?.leech ?? false) || lapses >= ReviewState.leechLapses;
+  final newLeech = leech && !(state?.leech ?? false);
+  final suspend = newLeech && suspendLeeches;
   return ReviewState(
     ef: ef,
     interval: interval,
     reps: reps,
     due: DateTime(today.year, today.month, today.day + interval),
-    at: (now ?? DateTime.now()).toUtc(),
+    at: moment,
     // The day of the first grade stays with the card for good.
-    first: state == null
+    first: before == null
         ? DateTime(today.year, today.month, today.day)
-        : state.first,
+        : before.first,
+    lapses: lapses,
+    leech: leech,
+    suspended: (state?.suspended ?? false) || suspend,
+    buried: state?.buried,
+    held: suspend ? moment : state?.held,
   );
 }
 

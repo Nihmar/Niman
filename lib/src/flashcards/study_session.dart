@@ -7,6 +7,7 @@
 /// every card's state, so it needs no read in between.
 library;
 
+import 'package:niman/src/flashcards/card_hold.dart';
 import 'package:niman/src/flashcards/grade.dart';
 import 'package:niman/src/flashcards/queue_kind.dart';
 import 'package:niman/src/flashcards/review_state.dart';
@@ -25,14 +26,21 @@ final class _Entry {
     required this.grade,
     required this.requeued,
     required this.at,
+    this.queueBefore,
   });
 
   final SessionCard card;
   final QueueKind kind;
   final ReviewState? before;
-  final Grade grade;
+
+  /// The grade given; null for a card suspended or buried, which is no
+  /// review.
+  final Grade? grade;
   final bool requeued;
   final DateTime at;
+
+  /// The queue as it was before a card was held, to bring it back.
+  final List<(SessionCard, QueueKind)>? queueBefore;
 }
 
 /// The cards of a study and the grades given them.
@@ -43,12 +51,15 @@ final class StudySession {
   /// The queue is the cards due, oldest due first (the decks' order, then
   /// note order, breaking ties), then each deck's new cards in note order up
   /// to the deck's share of the day's limit: [newPerDay] less the cards of
-  /// the deck first graded today.
+  /// the deck first graded today. A card suspended or buried is left out
+  /// (#1484); with [suspendLeeches] a card that becomes a leech under a
+  /// grade is suspended too.
   factory start({
     required List<SessionDeck> decks,
     required DateTime today,
     required int newPerDay,
     DateTime Function()? clock,
+    bool suspendLeeches = false,
   }) {
     final states = <({String deck, String key}), ReviewState>{};
     final due = <(SessionCard, ReviewState)>[];
@@ -59,13 +70,15 @@ final class StudySession {
       for (final card in deck.cards) {
         final session = SessionCard(deck.path, card);
         final state = deck.states[card.key];
-        if (state == null) {
-          unseen.add(session);
+        if (state != null) states[session.id] = state;
+        // A card held before its first review is new once the hold goes.
+        if (state == null || state.ungraded) {
+          if (state == null || !state.isOut(today)) unseen.add(session);
           continue;
         }
-        states[session.id] = state;
-        if (state.isDue(today)) due.add((session, state));
         if (state.first == today) introduced++;
+        if (state.isOut(today)) continue;
+        if (state.isDue(today)) due.add((session, state));
       }
       final room = newPerDay - introduced;
       fresh.addAll(unseen.take(room < 0 ? 0 : room));
@@ -76,6 +89,7 @@ final class StudySession {
       decks: decks,
       today: DateTime(today.year, today.month, today.day),
       clock: clock ?? DateTime.now,
+      suspendLeeches: suspendLeeches,
       states: states,
       queue: [
         for (final (card, _) in ordered) (card, QueueKind.due),
@@ -88,6 +102,7 @@ final class StudySession {
     required this.decks,
     required this.today,
     required DateTime Function() clock,
+    required this.suspendLeeches,
     required this._states,
     required this._queue,
   }) : _clock = clock,
@@ -101,6 +116,9 @@ final class StudySession {
 
   /// When the session began.
   final DateTime startedAt;
+
+  /// Whether a grade that makes a leech suspends the card.
+  final bool suspendLeeches;
 
   final DateTime Function() _clock;
   final Map<({String deck, String key}), ReviewState> _states;
@@ -159,9 +177,16 @@ final class StudySession {
     final (card, kind) = _queue.first;
     final before = _states[card.id];
     final now = _clock();
-    final after = gradeCard(before, grade, today, now: now);
+    final after = gradeCard(
+      before,
+      grade,
+      today,
+      now: now,
+      suspendLeeches: suspendLeeches,
+    );
     _queue.removeAt(0);
-    final again = grade == Grade.again;
+    // A card the grade suspended (a leech) does not come back today.
+    final again = grade == Grade.again && !after.isOut(today);
     if (again) _queue.add((card, QueueKind.again));
     _states[card.id] = after;
     _history.add(
@@ -178,16 +203,56 @@ final class StudySession {
     return [StateWrite(card.deckPath, card.card.key, after)];
   }
 
+  /// Suspends [current] (#1484): it leaves the queue, with its Again copy if
+  /// it has one, and stays out of study until it is resumed. Returns the
+  /// write to make; empty when the session is over.
+  List<StateWrite> suspendCurrent() => _hold(CardHold.suspend);
+
+  /// Buries [current] until tomorrow: as [suspendCurrent], but the card is
+  /// back on the next study day.
+  List<StateWrite> buryCurrent() => _hold(CardHold.bury);
+
+  List<StateWrite> _hold(CardHold hold) {
+    if (_queue.isEmpty) return const [];
+    final (card, kind) = _queue.first;
+    final before = _states[card.id];
+    final now = _clock();
+    final after = heldCard(before, hold, today: today, now: now);
+    final queueBefore = List.of(_queue);
+    _queue.removeWhere((entry) => entry.$1.id == card.id);
+    _states[card.id] = after;
+    _history.add(
+      _Entry(
+        card: card,
+        kind: kind,
+        before: before,
+        grade: null,
+        requeued: false,
+        at: now,
+        queueBefore: queueBefore,
+      ),
+    );
+    _shown = false;
+    return [StateWrite(card.deckPath, card.card.key, after)];
+  }
+
   /// Takes the last grade back: the card is [current] again with the state
   /// it had, and the write that restores it is returned. Empty when there is
-  /// nothing to take back.
+  /// nothing to take back. A card suspended or buried comes back the same.
   List<StateWrite> undo() {
     if (_history.isEmpty) return const [];
     final entry = _history.removeLast();
-    // Every later grade is already undone, so the card's Again copy, when
-    // it has one, is the last of the queue.
-    if (entry.requeued) _queue.removeLast();
-    _queue.insert(0, (entry.card, entry.kind));
+    final queueBefore = entry.queueBefore;
+    if (queueBefore != null) {
+      _queue
+        ..clear()
+        ..addAll(queueBefore);
+    } else {
+      // Every later grade is already undone, so the card's Again copy, when
+      // it has one, is the last of the queue.
+      if (entry.requeued) _queue.removeLast();
+      _queue.insert(0, (entry.card, entry.kind));
+    }
     final before = entry.before;
     if (before == null) {
       _states.remove(entry.card.id);
@@ -202,15 +267,21 @@ final class StudySession {
   SessionSummary get summary {
     final grades = {for (final grade in Grade.values) grade: 0};
     for (final entry in _history) {
-      grades[entry.grade] = grades[entry.grade]! + 1;
+      if (entry.grade case final grade?) grades[grade] = grades[grade]! + 1;
     }
     final end = isDone && _history.isNotEmpty ? _history.last.at : _clock();
     DateTime? next;
     var nextCount = 0;
     for (final deck in decks) {
       for (final card in deck.cards) {
-        final due = _states[(deck: deck.path, key: card.key)]?.due;
-        if (due == null || !due.isAfter(today)) continue;
+        final state = _states[(deck: deck.path, key: card.key)];
+        if (state == null ||
+            state.ungraded ||
+            state.isOut(today) ||
+            !state.due.isAfter(today)) {
+          continue;
+        }
+        final due = state.due;
         if (next == null || due.isBefore(next)) {
           next = due;
           nextCount = 1;
@@ -220,7 +291,10 @@ final class StudySession {
       }
     }
     return SessionSummary(
-      reviewed: {for (final entry in _history) entry.card.id}.length,
+      reviewed: {
+        for (final entry in _history)
+          if (entry.grade != null) entry.card.id,
+      }.length,
       grades: Map.unmodifiable(grades),
       elapsed: end.difference(startedAt),
       nextDue: next,

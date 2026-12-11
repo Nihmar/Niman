@@ -4750,6 +4750,18 @@ final class ItalianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Modifica carta';
   @override
+  String get flashcardsSuspend => 'Sospendi la carta';
+  @override
+  String get flashcardsResume => 'Riprendi la carta';
+  @override
+  String get flashcardsBury => 'Rimanda a domani';
+  @override
+  String get flashcardsSuspended => 'Sospesa';
+  @override
+  String get flashcardsBuried => 'Rimandata';
+  @override
+  String get flashcardsLeech => 'Sanguisuga';
+  @override
   String get flashcardsSentence => 'Frase';
   @override
   String get flashcardsEditNote =>
@@ -4854,6 +4866,12 @@ final class ItalianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Per mazzo. 0 non mostra carte nuove.';
+  @override
+  String get settingsSuspendLeeches => 'Sospendi le sanguisughe';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Una carta dimenticata $lapses volte è segnata come sanguisuga; questa '
+      'opzione la sospende anche.';
   @override
   String get settingsResetAllReviews => 'Azzera tutti i ripassi';
   @override

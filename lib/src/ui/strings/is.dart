@@ -4709,6 +4709,18 @@ final class IcelandicStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Breyta korti';
   @override
+  String get flashcardsSuspend => 'Setja spil í bið';
+  @override
+  String get flashcardsResume => 'Halda áfram með spil';
+  @override
+  String get flashcardsBury => 'Fresta til morguns';
+  @override
+  String get flashcardsSuspended => 'Í bið';
+  @override
+  String get flashcardsBuried => 'Frestað';
+  @override
+  String get flashcardsLeech => 'Blóðsuga';
+  @override
   String get flashcardsSentence => 'Setning';
   @override
   String get flashcardsEditNote =>
@@ -4811,6 +4823,12 @@ final class IcelandicStrings extends Strings {
   String get settingsNewCardsPerDay => 'Ný spjöld á dag';
   @override
   String get settingsNewCardsPerDayHint => 'Á stokk. 0 sýnir engin ný spjöld.';
+  @override
+  String get settingsSuspendLeeches => 'Setja blóðsugur í bið';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Spil sem gleymist hefur $lapses sinnum er merkt sem blóðsuga; þessi '
+      'valkostur setur það einnig í bið.';
   @override
   String get settingsResetAllReviews => 'Endurstilla alla upprifjun';
   @override

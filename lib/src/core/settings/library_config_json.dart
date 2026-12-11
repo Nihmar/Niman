@@ -155,6 +155,7 @@ const Set<String> _knownKeys = {
   'missingNoteLocation',
   'indentWidth',
   'newCardsPerDay',
+  'suspendLeeches',
   'editorToolbar',
   'findOptions',
   'convertHtmlOnPaste',
@@ -284,6 +285,7 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
         newItemLocationFromLegacy(json['missingNoteLocation']),
     indentWidth: normalizeIndentWidth(json['indentWidth']),
     newCardsPerDay: normalizeNewCardsPerDay(json['newCardsPerDay']),
+    suspendLeeches: _boolOr(json['suspendLeeches'], false),
     editorToolbar: switch (json['editorToolbar']) {
       final String layout => layout,
       _ => '',
@@ -371,6 +373,7 @@ Map<String, Object?> libraryConfigToJsonMap(LibraryConfig config) {
     'newItemLocation': config.newItemLocation.name,
     'indentWidth': config.indentWidth,
     'newCardsPerDay': config.newCardsPerDay,
+    'suspendLeeches': config.suspendLeeches,
     'editorToolbar': config.editorToolbar,
     'findOptions': config.findOptions,
     'convertHtmlOnPaste': config.convertHtmlOnPaste,

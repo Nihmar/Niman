@@ -2553,6 +2553,12 @@ abstract base class Strings {
   String get flashcardsRepeatedTip;
   String get flashcardsEmpty;
   String get flashcardsEditCard;
+  String get flashcardsSuspend;
+  String get flashcardsResume;
+  String get flashcardsBury;
+  String get flashcardsSuspended;
+  String get flashcardsBuried;
+  String get flashcardsLeech;
   String get flashcardsSentence;
   String get flashcardsEditNote;
   String flashcardsKindRows(int count);
@@ -2599,6 +2605,8 @@ abstract base class Strings {
   String get studyOfferAction;
   String get settingsNewCardsPerDay;
   String get settingsNewCardsPerDayHint;
+  String get settingsSuspendLeeches;
+  String settingsSuspendLeechesHint(int lapses);
   String get settingsResetAllReviews;
   String get resetAllReviewsTitle;
   String get resetAllReviewsBody;

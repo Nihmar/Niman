@@ -4747,6 +4747,18 @@ final class AlbanianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Ndrysho kartelën';
   @override
+  String get flashcardsSuspend => 'Pezullo kartën';
+  @override
+  String get flashcardsResume => 'Rifillo kartën';
+  @override
+  String get flashcardsBury => 'Shtyje deri nesër';
+  @override
+  String get flashcardsSuspended => 'E pezulluar';
+  @override
+  String get flashcardsBuried => 'E shtyrë';
+  @override
+  String get flashcardsLeech => 'Shushunjë';
+  @override
   String get flashcardsSentence => 'Fjali';
   @override
   String get flashcardsEditNote =>
@@ -4850,6 +4862,12 @@ final class AlbanianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Për pako. 0 nuk shfaq karta të reja.';
+  @override
+  String get settingsSuspendLeeches => 'Pezullo shushunjat';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Një kartë e harruar $lapses herë shënohet si shushunjë; kjo mundësi e '
+      'pezullon gjithashtu.';
   @override
   String get settingsResetAllReviews => 'Rivendos të gjitha përsëritjet';
   @override

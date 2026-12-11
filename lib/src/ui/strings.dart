@@ -2396,6 +2396,12 @@ final class AppStrings {
   static String get flashcardsRepeatedTip => _s.flashcardsRepeatedTip;
   static String get flashcardsEmpty => _s.flashcardsEmpty;
   static String get flashcardsEditCard => _s.flashcardsEditCard;
+  static String get flashcardsSuspend => _s.flashcardsSuspend;
+  static String get flashcardsResume => _s.flashcardsResume;
+  static String get flashcardsBury => _s.flashcardsBury;
+  static String get flashcardsSuspended => _s.flashcardsSuspended;
+  static String get flashcardsBuried => _s.flashcardsBuried;
+  static String get flashcardsLeech => _s.flashcardsLeech;
   static String get flashcardsSentence => _s.flashcardsSentence;
   static String get flashcardsEditNote => _s.flashcardsEditNote;
   static String flashcardsKindRows(int count) => _s.flashcardsKindRows(count);
@@ -2446,6 +2452,9 @@ final class AppStrings {
   static String get studyOfferAction => _s.studyOfferAction;
   static String get settingsNewCardsPerDay => _s.settingsNewCardsPerDay;
   static String get settingsNewCardsPerDayHint => _s.settingsNewCardsPerDayHint;
+  static String get settingsSuspendLeeches => _s.settingsSuspendLeeches;
+  static String settingsSuspendLeechesHint(int lapses) =>
+      _s.settingsSuspendLeechesHint(lapses);
   static String get settingsResetAllReviews => _s.settingsResetAllReviews;
   static String get resetAllReviewsTitle => _s.resetAllReviewsTitle;
   static String get resetAllReviewsBody => _s.resetAllReviewsBody;

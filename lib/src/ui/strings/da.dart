@@ -4689,6 +4689,18 @@ final class DanishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Rediger kort';
   @override
+  String get flashcardsSuspend => 'Sæt kortet på pause';
+  @override
+  String get flashcardsResume => 'Genoptag kortet';
+  @override
+  String get flashcardsBury => 'Udskyd til i morgen';
+  @override
+  String get flashcardsSuspended => 'På pause';
+  @override
+  String get flashcardsBuried => 'Udskudt';
+  @override
+  String get flashcardsLeech => 'Igle';
+  @override
   String get flashcardsSentence => 'Sætning';
   @override
   String get flashcardsEditNote =>
@@ -4790,6 +4802,12 @@ final class DanishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Pr. kortspil. 0 viser ingen nye kort.';
+  @override
+  String get settingsSuspendLeeches => 'Sæt igler på pause';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Et kort, der er glemt $lapses gange, markeres som igle; denne '
+      'indstilling sætter det også på pause.';
   @override
   String get settingsResetAllReviews => 'Nulstil alle repetitioner';
   @override

@@ -4656,6 +4656,18 @@ final class EstonianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Muuda kaarti';
   @override
+  String get flashcardsSuspend => 'Peata kaart';
+  @override
+  String get flashcardsResume => 'Jätka kaardiga';
+  @override
+  String get flashcardsBury => 'Lükka homseni edasi';
+  @override
+  String get flashcardsSuspended => 'Peatatud';
+  @override
+  String get flashcardsBuried => 'Edasi lükatud';
+  @override
+  String get flashcardsLeech => 'Probleemne kaart';
+  @override
   String get flashcardsSentence => 'Lause';
   @override
   String get flashcardsEditNote =>
@@ -4759,6 +4771,12 @@ final class EstonianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Paki kohta. 0 ei näita uusi kaarte.';
+  @override
+  String get settingsSuspendLeeches => 'Peata probleemsed kaardid';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Kaart, mis on unustatud $lapses korda, märgitakse probleemseks; see '
+      'valik peatab selle ka.';
   @override
   String get settingsResetAllReviews => 'Lähtesta kõik kordamised';
   @override

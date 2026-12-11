@@ -4742,6 +4742,18 @@ final class BulgarianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Редактиране на карта';
   @override
+  String get flashcardsSuspend => 'Спри картата';
+  @override
+  String get flashcardsResume => 'Възобнови картата';
+  @override
+  String get flashcardsBury => 'Отложи до утре';
+  @override
+  String get flashcardsSuspended => 'Спряна';
+  @override
+  String get flashcardsBuried => 'Отложена';
+  @override
+  String get flashcardsLeech => 'Пиявица';
+  @override
   String get flashcardsSentence => 'Изречение';
   @override
   String get flashcardsEditNote =>
@@ -4844,6 +4856,12 @@ final class BulgarianStrings extends Strings {
   String get settingsNewCardsPerDay => 'Нови карти на ден';
   @override
   String get settingsNewCardsPerDayHint => 'За тесте. 0 не показва нови карти.';
+  @override
+  String get settingsSuspendLeeches => 'Спиране на пиявиците';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Карта, забравена $lapses пъти, се отбелязва като пиявица; тази опция я '
+      'и спира.';
   @override
   String get settingsResetAllReviews => 'Нулиране на всички прегледи';
   @override

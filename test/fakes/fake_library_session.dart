@@ -747,6 +747,14 @@ final class FakeLibrarySession
   }
 
   @override
+  Future<bool> get suspendLeeches async => _config.suspendLeeches;
+
+  @override
+  Future<void> setSuspendLeeches({required bool enabled}) async {
+    _config = _config.copyWith(suspendLeeches: enabled);
+  }
+
+  @override
   Future<SourceFont> get sourceFont async => _config.sourceFont;
 
   @override

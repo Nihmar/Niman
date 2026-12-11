@@ -4727,6 +4727,18 @@ final class SerbianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Уреди картицу';
   @override
+  String get flashcardsSuspend => 'Suspenduj karticu';
+  @override
+  String get flashcardsResume => 'Nastavi karticu';
+  @override
+  String get flashcardsBury => 'Odloži do sutra';
+  @override
+  String get flashcardsSuspended => 'Suspendovana';
+  @override
+  String get flashcardsBuried => 'Odložena';
+  @override
+  String get flashcardsLeech => 'Pijavica';
+  @override
   String get flashcardsSentence => 'Реченица';
   @override
   String get flashcardsEditNote =>
@@ -4827,6 +4839,12 @@ final class SerbianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'По шпилу. 0 не приказује нове картице.';
+  @override
+  String get settingsSuspendLeeches => 'Suspenduj pijavice';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Kartica zaboravljena $lapses puta označava se kao pijavica; ova opcija '
+      'je i suspenduje.';
   @override
   String get settingsResetAllReviews => 'Поништи сва понављања';
   @override

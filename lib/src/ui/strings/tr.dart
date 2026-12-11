@@ -4674,6 +4674,18 @@ final class TurkishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Kartı düzenle';
   @override
+  String get flashcardsSuspend => 'Kartı askıya al';
+  @override
+  String get flashcardsResume => 'Kartı sürdür';
+  @override
+  String get flashcardsBury => 'Yarına ertele';
+  @override
+  String get flashcardsSuspended => 'Askıda';
+  @override
+  String get flashcardsBuried => 'Ertelendi';
+  @override
+  String get flashcardsLeech => 'Sülük';
+  @override
   String get flashcardsSentence => 'Cümle';
   @override
   String get flashcardsEditNote =>
@@ -4776,6 +4788,12 @@ final class TurkishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Deste başına. 0 yeni kart göstermez.';
+  @override
+  String get settingsSuspendLeeches => 'Sülükleri askıya al';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      '$lapses kez unutulan kart sülük olarak işaretlenir; bu seçenek onu '
+      'ayrıca askıya alır.';
   @override
   String get settingsResetAllReviews => 'Tüm tekrarları sıfırla';
   @override

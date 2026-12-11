@@ -4734,6 +4734,18 @@ final class SlovenianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Uredi kartico';
   @override
+  String get flashcardsSuspend => 'Začasno ustavi kartico';
+  @override
+  String get flashcardsResume => 'Nadaljuj kartico';
+  @override
+  String get flashcardsBury => 'Odloži do jutri';
+  @override
+  String get flashcardsSuspended => 'Začasno ustavljena';
+  @override
+  String get flashcardsBuried => 'Odložena';
+  @override
+  String get flashcardsLeech => 'Pijavka';
+  @override
   String get flashcardsSentence => 'Poved';
   @override
   String get flashcardsEditNote =>
@@ -4833,6 +4845,12 @@ final class SlovenianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Na kupček. 0 ne prikaže novih kartic.';
+  @override
+  String get settingsSuspendLeeches => 'Začasno ustavi pijavke';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Kartica, pozabljena $lapses-krat, je označena kot pijavka; ta možnost '
+      'jo tudi začasno ustavi.';
   @override
   String get settingsResetAllReviews => 'Ponastavi vsa ponavljanja';
   @override

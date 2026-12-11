@@ -4354,6 +4354,18 @@ final class JapaneseStrings extends Strings {
   @override
   String get flashcardsEditCard => 'カードを編集';
   @override
+  String get flashcardsSuspend => 'カードを保留する';
+  @override
+  String get flashcardsResume => 'カードを再開する';
+  @override
+  String get flashcardsBury => '明日まで見送る';
+  @override
+  String get flashcardsSuspended => '保留中';
+  @override
+  String get flashcardsBuried => '見送り中';
+  @override
+  String get flashcardsLeech => '苦手カード';
+  @override
   String get flashcardsSentence => '文';
   @override
   String get flashcardsEditNote =>
@@ -4447,6 +4459,11 @@ final class JapaneseStrings extends Strings {
   String get settingsNewCardsPerDay => '1 日の新規カード数';
   @override
   String get settingsNewCardsPerDayHint => 'デッキごと。0 で新規カードを表示しません。';
+  @override
+  String get settingsSuspendLeeches => '苦手カードを保留する';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      '$lapses回忘れたカードは苦手カードとして印が付き、このオプションでは保留にもされます。';
   @override
   String get settingsResetAllReviews => 'すべての学習をリセット';
   @override

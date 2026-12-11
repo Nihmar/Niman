@@ -140,6 +140,19 @@ progress.
 - **Phone:** the review takes the screen, the grades in a row where the
   thumb is.
 
+**Suspend and bury.** A card that does not belong in your study can be
+**suspended** — out of every session until you **resume** it — or **buried**
+until tomorrow. During a review they are in the ⋮ beside undo (and Undo takes
+them back); in the deck, a right click on a row on a desktop, or the sheet a
+long press opens on a phone. A suspended or buried card shows *Suspended* or
+*Buried* where its due date would be, counts as neither due nor new, and a
+card you suspend before ever studying it is still new when you resume it.
+
+**Leeches.** A card you forget again and again — graded Again eight times
+after having been remembered — is marked a **leech**, and the deck shows
+*Leech* beside its question. **Settings → Study → Suspend leeches** also
+suspends it as it is marked (off by default); resuming it keeps the mark.
+
 **The end** shows the cards reviewed, the Again grades, the minutes, how
 the grades spread, and when the next cards are due, with **Back to the
 deck** and **Next deck** — the next deck with cards today.
@@ -179,13 +192,15 @@ it — but in the library's `.niman/review.json`, beside the reading
 positions. It is the library's, so it [syncs](sync.md), card by card: two
 devices studying different decks never conflict, and a card graded on
 both keeps the later grade. A deck renamed or moved in Niman keeps its
-progress; a deck deleted takes it along. Losing the file loses only the
-dates: the cards are in the notes.
+progress; a deck deleted takes it along. Suspending, burying and the
+leech mark are kept there too, and merged per card, with their own time, so a
+card suspended on one device and graded on another keeps both. Losing the file
+loses only the dates and these marks: the cards are in the notes.
 
 ## Settings, Home and widget
 
 - **Settings → Study:** **New cards per day** (per deck; 0 shows no new
-  cards; 20 by default) and **Reset all reviews**, which asks first (see
+  cards; 20 by default), **Suspend leeches** and **Reset all reviews**, which asks first (see
   [settings](settings.md)).
 - **Home:** the **Study** tile — today's cards and the decks that have
   some, Study on the first (see [home](home.md)).

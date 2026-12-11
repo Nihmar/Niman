@@ -44,11 +44,15 @@ final class StudyStats {
       if (states == null) continue;
       for (final key in deck.keys) {
         final state = states[key];
-        if (state == null) continue;
+        // A card held before its first review was never reviewed.
+        if (state == null || state.ungraded) continue;
         graded++;
         if (state.reps > 0) remembered++;
+        // A suspended card comes back only when resumed: not forecast.
         final ahead = state.daysUntilDue(today);
-        if (ahead < forecastDays) forecast[ahead < 0 ? 0 : ahead]++;
+        if (!state.suspended && ahead < forecastDays) {
+          forecast[ahead < 0 ? 0 : ahead]++;
+        }
         final day = studyToday(state.at.toLocal(), dayStartHour);
         final behind = ReviewState.daysBetween(day, today);
         if (behind < 0) continue;

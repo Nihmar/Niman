@@ -4857,6 +4857,18 @@ final class GreekStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Επεξεργασία κάρτας';
   @override
+  String get flashcardsSuspend => 'Αναστολή κάρτας';
+  @override
+  String get flashcardsResume => 'Συνέχιση κάρτας';
+  @override
+  String get flashcardsBury => 'Αναβολή έως αύριο';
+  @override
+  String get flashcardsSuspended => 'Σε αναστολή';
+  @override
+  String get flashcardsBuried => 'Αναβλήθηκε';
+  @override
+  String get flashcardsLeech => 'Βδέλλα';
+  @override
   String get flashcardsSentence => 'Πρόταση';
   @override
   String get flashcardsEditNote =>
@@ -4963,6 +4975,12 @@ final class GreekStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Ανά τράπουλα. Το 0 δεν δείχνει νέες κάρτες.';
+  @override
+  String get settingsSuspendLeeches => 'Αναστολή βδελλών';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Μια κάρτα που ξεχάστηκε $lapses φορές σημαίνεται ως βδέλλα· αυτή η '
+      'επιλογή την θέτει και σε αναστολή.';
   @override
   String get settingsResetAllReviews => 'Επαναφορά όλων των επαναλήψεων';
   @override

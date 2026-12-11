@@ -4655,6 +4655,18 @@ final class EnglishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Edit card';
   @override
+  String get flashcardsSuspend => 'Suspend card';
+  @override
+  String get flashcardsResume => 'Resume card';
+  @override
+  String get flashcardsBury => 'Bury until tomorrow';
+  @override
+  String get flashcardsSuspended => 'Suspended';
+  @override
+  String get flashcardsBuried => 'Buried';
+  @override
+  String get flashcardsLeech => 'Leech';
+  @override
   String get flashcardsSentence => 'Sentence';
   @override
   String get flashcardsEditNote =>
@@ -4757,6 +4769,12 @@ final class EnglishStrings extends Strings {
   String get settingsNewCardsPerDay => 'New cards per day';
   @override
   String get settingsNewCardsPerDayHint => 'Per deck. 0 shows no new cards.';
+  @override
+  String get settingsSuspendLeeches => 'Suspend leeches';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'A card forgotten $lapses times is marked a leech; this also suspends '
+      'it.';
   @override
   String get settingsResetAllReviews => 'Reset all reviews';
   @override

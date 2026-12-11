@@ -4706,6 +4706,18 @@ final class CzechStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Upravit kartičku';
   @override
+  String get flashcardsSuspend => 'Pozastavit kartu';
+  @override
+  String get flashcardsResume => 'Obnovit kartu';
+  @override
+  String get flashcardsBury => 'Odložit do zítřka';
+  @override
+  String get flashcardsSuspended => 'Pozastavena';
+  @override
+  String get flashcardsBuried => 'Odložena';
+  @override
+  String get flashcardsLeech => 'Pijavice';
+  @override
   String get flashcardsSentence => 'Věta';
   @override
   String get flashcardsEditNote =>
@@ -4806,6 +4818,12 @@ final class CzechStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Na balíček. 0 nezobrazí žádné nové karty.';
+  @override
+  String get settingsSuspendLeeches => 'Pozastavovat pijavice';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Karta, kterou jste $lapses krát zapomněli, se označí jako pijavice; '
+      'tato volba ji také pozastaví.';
   @override
   String get settingsResetAllReviews => 'Vynulovat všechna opakování';
   @override

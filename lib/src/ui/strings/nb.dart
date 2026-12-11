@@ -4695,6 +4695,18 @@ final class NorwegianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Rediger kort';
   @override
+  String get flashcardsSuspend => 'Sett kortet på pause';
+  @override
+  String get flashcardsResume => 'Gjenoppta kortet';
+  @override
+  String get flashcardsBury => 'Utsett til i morgen';
+  @override
+  String get flashcardsSuspended => 'På pause';
+  @override
+  String get flashcardsBuried => 'Utsatt';
+  @override
+  String get flashcardsLeech => 'Igle';
+  @override
   String get flashcardsSentence => 'Setning';
   @override
   String get flashcardsEditNote =>
@@ -4797,6 +4809,12 @@ final class NorwegianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Per kortstokk. 0 viser ingen nye kort.';
+  @override
+  String get settingsSuspendLeeches => 'Sett igler på pause';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Et kort som er glemt $lapses ganger, merkes som igle; dette valget '
+      'setter det også på pause.';
   @override
   String get settingsResetAllReviews => 'Nullstill all repetisjon';
   @override

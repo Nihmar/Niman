@@ -4251,6 +4251,18 @@ final class ChineseStrings extends Strings {
   @override
   String get flashcardsEditCard => '编辑卡片';
   @override
+  String get flashcardsSuspend => '暂停卡片';
+  @override
+  String get flashcardsResume => '恢复卡片';
+  @override
+  String get flashcardsBury => '推迟到明天';
+  @override
+  String get flashcardsSuspended => '已暂停';
+  @override
+  String get flashcardsBuried => '已推迟';
+  @override
+  String get flashcardsLeech => '难记卡片';
+  @override
   String get flashcardsSentence => '句子';
   @override
   String get flashcardsEditNote => '只要问题不变，复习进度就会保留。Niman 会在笔记中改写这张卡片。';
@@ -4343,6 +4355,11 @@ final class ChineseStrings extends Strings {
   String get settingsNewCardsPerDay => '每日新卡片';
   @override
   String get settingsNewCardsPerDayHint => '每个牌组。0 表示不显示新卡片。';
+  @override
+  String get settingsSuspendLeeches => '暂停难记卡片';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      '忘记 $lapses 次的卡片会被标记为难记卡片；此选项还会将其暂停。';
   @override
   String get settingsResetAllReviews => '重置所有复习';
   @override

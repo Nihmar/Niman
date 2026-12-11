@@ -4791,6 +4791,18 @@ final class CatalanStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Edita la targeta';
   @override
+  String get flashcardsSuspend => 'Suspèn la targeta';
+  @override
+  String get flashcardsResume => 'Represa la targeta';
+  @override
+  String get flashcardsBury => 'Ajorna fins demà';
+  @override
+  String get flashcardsSuspended => 'Suspesa';
+  @override
+  String get flashcardsBuried => 'Ajornada';
+  @override
+  String get flashcardsLeech => 'Sangonera';
+  @override
   String get flashcardsSentence => 'Frase';
   @override
   String get flashcardsEditNote =>
@@ -4894,6 +4906,12 @@ final class CatalanStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Per baralla. 0 no mostra cap targeta nova.';
+  @override
+  String get settingsSuspendLeeches => 'Suspèn les sangoneres';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Una targeta oblidada $lapses vegades es marca com a sangonera; aquesta '
+      'opció també la suspèn.';
   @override
   String get settingsResetAllReviews => 'Reinicia totes les revisions';
   @override

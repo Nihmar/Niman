@@ -4845,6 +4845,18 @@ final class FrenchStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Modifier la carte';
   @override
+  String get flashcardsSuspend => 'Suspendre la carte';
+  @override
+  String get flashcardsResume => 'Reprendre la carte';
+  @override
+  String get flashcardsBury => "Enterrer jusqu'à demain";
+  @override
+  String get flashcardsSuspended => 'Suspendue';
+  @override
+  String get flashcardsBuried => 'Enterrée';
+  @override
+  String get flashcardsLeech => 'Sangsue';
+  @override
   String get flashcardsSentence => 'Phrase';
   @override
   String get flashcardsEditNote =>
@@ -4950,6 +4962,12 @@ final class FrenchStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Par paquet. 0 n’affiche aucune nouvelle carte.';
+  @override
+  String get settingsSuspendLeeches => 'Suspendre les sangsues';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Une carte oubliée $lapses fois est marquée comme sangsue ; cette option '
+      'la suspend aussi.';
   @override
   String get settingsResetAllReviews => 'Réinitialiser toutes les révisions';
   @override

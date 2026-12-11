@@ -4780,6 +4780,18 @@ final class SpanishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editar tarjeta';
   @override
+  String get flashcardsSuspend => 'Suspender tarjeta';
+  @override
+  String get flashcardsResume => 'Reanudar tarjeta';
+  @override
+  String get flashcardsBury => 'Aplazar hasta mañana';
+  @override
+  String get flashcardsSuspended => 'Suspendida';
+  @override
+  String get flashcardsBuried => 'Aplazada';
+  @override
+  String get flashcardsLeech => 'Sanguijuela';
+  @override
   String get flashcardsSentence => 'Frase';
   @override
   String get flashcardsEditNote =>
@@ -4884,6 +4896,12 @@ final class SpanishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Por mazo. 0 no muestra tarjetas nuevas.';
+  @override
+  String get settingsSuspendLeeches => 'Suspender sanguijuelas';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Una tarjeta olvidada $lapses veces se marca como sanguijuela; esta '
+      'opción también la suspende.';
   @override
   String get settingsResetAllReviews => 'Reiniciar todos los repasos';
   @override

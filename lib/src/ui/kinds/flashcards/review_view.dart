@@ -167,6 +167,22 @@ final class _ReviewViewState extends State<ReviewView> {
               ],
             ),
           ),
+          PopupMenuButton<String>(
+            key: const Key('review-more'),
+            enabled: !session.isDone,
+            onSelected: (choice) =>
+                choice == 'bury' ? widget.run.bury() : widget.run.suspend(),
+            itemBuilder: (context) => [
+              PopupMenuItem(
+                value: 'suspend',
+                child: Text(AppStrings.flashcardsSuspend),
+              ),
+              PopupMenuItem(
+                value: 'bury',
+                child: Text(AppStrings.flashcardsBury),
+              ),
+            ],
+          ),
           IconButton(
             key: const Key('review-undo'),
             tooltip: AppStrings.actionUndo,

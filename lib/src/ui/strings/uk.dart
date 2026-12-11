@@ -4752,6 +4752,18 @@ final class UkrainianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Редагувати картку';
   @override
+  String get flashcardsSuspend => 'Призупинити картку';
+  @override
+  String get flashcardsResume => 'Відновити картку';
+  @override
+  String get flashcardsBury => 'Відкласти до завтра';
+  @override
+  String get flashcardsSuspended => 'Призупинено';
+  @override
+  String get flashcardsBuried => 'Відкладено';
+  @override
+  String get flashcardsLeech => "П'явка";
+  @override
   String get flashcardsSentence => 'Речення';
   @override
   String get flashcardsEditNote =>
@@ -4850,6 +4862,12 @@ final class UkrainianStrings extends Strings {
   String get settingsNewCardsPerDay => 'Нових карток на день';
   @override
   String get settingsNewCardsPerDayHint => 'На колоду. 0 — без нових карток.';
+  @override
+  String get settingsSuspendLeeches => "Призупиняти п'явки";
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      "Картка, забута $lapses разів, позначається як п'явка; цей параметр "
+      'також призупиняє її.';
   @override
   String get settingsResetAllReviews => 'Скинути всі повторення';
   @override

@@ -4773,6 +4773,18 @@ final class PolishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Edytuj fiszkę';
   @override
+  String get flashcardsSuspend => 'Zawieś fiszkę';
+  @override
+  String get flashcardsResume => 'Wznów fiszkę';
+  @override
+  String get flashcardsBury => 'Odłóż do jutra';
+  @override
+  String get flashcardsSuspended => 'Zawieszona';
+  @override
+  String get flashcardsBuried => 'Odłożona';
+  @override
+  String get flashcardsLeech => 'Pijawka';
+  @override
   String get flashcardsSentence => 'Zdanie';
   @override
   String get flashcardsEditNote =>
@@ -4873,6 +4885,12 @@ final class PolishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Na talię. 0 nie pokazuje nowych fiszek.';
+  @override
+  String get settingsSuspendLeeches => 'Zawieszaj pijawki';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Fiszka zapomniana $lapses razy jest oznaczana jako pijawka; ta opcja '
+      'dodatkowo ją zawiesza.';
   @override
   String get settingsResetAllReviews => 'Zresetuj całą naukę';
   @override

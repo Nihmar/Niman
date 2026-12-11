@@ -4747,6 +4747,18 @@ final class MacedonianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Уреди картичка';
   @override
+  String get flashcardsSuspend => 'Суспендирај ја картичката';
+  @override
+  String get flashcardsResume => 'Продолжи ја картичката';
+  @override
+  String get flashcardsBury => 'Одложи до утре';
+  @override
+  String get flashcardsSuspended => 'Суспендирана';
+  @override
+  String get flashcardsBuried => 'Одложена';
+  @override
+  String get flashcardsLeech => 'Пиявица';
+  @override
   String get flashcardsSentence => 'Реченица';
   @override
   String get flashcardsEditNote =>
@@ -4847,6 +4859,12 @@ final class MacedonianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'По шпил. 0 не прикажува нови картички.';
+  @override
+  String get settingsSuspendLeeches => 'Суспендирај ги пиявиците';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Картичка заборавена $lapses пати се означува како пиявица; оваа опција '
+      'ја и суспендира.';
   @override
   String get settingsResetAllReviews => 'Ресетирај ги сите повторувања';
   @override

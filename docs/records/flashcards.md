@@ -313,3 +313,34 @@ of reviewed cards with `reps > 0` (the retention) and the streak. The state
 holds a card's last review only, not a log, so "reviewed per day" counts
 each card once, on the day of its last review: a lower bound, and the streak
 is read from the same days. A log would be a new synced file; not done.
+
+## Suspend, bury, leeches (#1484)
+
+Four fields join a card's entry in `review.json`, each written only when it
+is not its default, so an entry nobody touched keeps its bytes:
+
+| Key | Meaning |
+|---|---|
+| `lapses` | Agains given after a card had been remembered (`reps > 0`) |
+| `leech` | set at `lapses = 8` (`ReviewState.leechLapses`), kept for good |
+| `suspended` | out of study until resumed |
+| `buried` | the study day through which it is out (back the next day) |
+| `held` | when `suspended` / `buried` last changed |
+| `new` | the card was never graded: the entry only holds it |
+
+A card never graded that is held gets an entry with `new: true`, the epoch
+for `at` and a new card's numbers; resuming it keeps the entry with no hold
+(no deletion, which a merge cannot tell from "never had it"). Counts, the
+session, the stats and the labels treat such an entry as a new card once it
+is not out of study.
+
+**Merge** (`mergeReviewJson`): the review (every field but the hold) is the
+side with the later `at`, as before; the hold (`suspended`, `buried`, `held`)
+is the side with the later `held`, a side that never held the card counting
+as the epoch. So a card suspended on one device and graded on the other keeps
+both, and the later of a suspend and a resume wins.
+
+**Leech**: the option **Suspend leeches** (`suspendLeeches` in
+`.niman/settings.json`, off by default) suspends a card as it is marked,
+and the Again that did it does not requeue it. A card already marked is not
+suspended again by a later lapse, so a resumed leech stays in study.

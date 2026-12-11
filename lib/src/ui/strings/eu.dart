@@ -4768,6 +4768,18 @@ final class BasqueStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editatu fitxa';
   @override
+  String get flashcardsSuspend => 'Txartela eten';
+  @override
+  String get flashcardsResume => 'Txartela berrekin';
+  @override
+  String get flashcardsBury => 'Biharrera arte atzeratu';
+  @override
+  String get flashcardsSuspended => 'Eten da';
+  @override
+  String get flashcardsBuried => 'Atzeratuta';
+  @override
+  String get flashcardsLeech => 'Txartel arazotsua';
+  @override
   String get flashcardsSentence => 'Esaldia';
   @override
   String get flashcardsEditNote =>
@@ -4872,6 +4884,12 @@ final class BasqueStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Mazo bakoitzeko. 0k ez du txartel berririk erakusten.';
+  @override
+  String get settingsSuspendLeeches => 'Eten txartel arazotsuak';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      '$lapses aldiz ahaztutako txartela arazotsu gisa markatzen da; aukera '
+      'honek eten ere egiten du.';
   @override
   String get settingsResetAllReviews => 'Berrezarri errepaso guztiak';
   @override

@@ -4747,6 +4747,18 @@ final class GalicianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editar tarxeta';
   @override
+  String get flashcardsSuspend => 'Suspender a tarxeta';
+  @override
+  String get flashcardsResume => 'Retomar a tarxeta';
+  @override
+  String get flashcardsBury => 'Aprazar ata mañá';
+  @override
+  String get flashcardsSuspended => 'Suspendida';
+  @override
+  String get flashcardsBuried => 'Aprazada';
+  @override
+  String get flashcardsLeech => 'Sanguixuga';
+  @override
   String get flashcardsSentence => 'Frase';
   @override
   String get flashcardsEditNote =>
@@ -4850,6 +4862,12 @@ final class GalicianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Por mazo. 0 non amosa tarxetas novas.';
+  @override
+  String get settingsSuspendLeeches => 'Suspender as sanguixugas';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Unha tarxeta esquecida $lapses veces márcase como sanguixuga; esta '
+      'opción tamén a suspende.';
   @override
   String get settingsResetAllReviews => 'Reiniciar todos os repasos';
   @override

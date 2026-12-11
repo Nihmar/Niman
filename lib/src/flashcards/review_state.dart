@@ -16,7 +16,32 @@ final class ReviewState {
     required this.due,
     required this.at,
     this.first,
+    this.lapses = 0,
+    this.leech = false,
+    this.suspended = false,
+    this.buried,
+    this.held,
+    this.ungraded = false,
   });
+
+  /// The state of a card never graded that is held now, [suspended] or
+  /// buried through [today], as of [now] (#1484): out of study before its
+  /// first review. The numbers are a new card's.
+  factory unreviewed({
+    required DateTime today,
+    required DateTime now,
+    bool suspended = false,
+  }) => ReviewState(
+    ef: startEase,
+    interval: 0,
+    reps: 0,
+    due: DateTime(today.year, today.month, today.day),
+    at: DateTime.utc(1970),
+    suspended: suspended,
+    buried: suspended ? null : DateTime(today.year, today.month, today.day),
+    held: now.toUtc(),
+    ungraded: true,
+  );
 
   /// Reads an entry of the file; null for anything that is not one: a
   /// missing field, a field of the wrong type, a date that does not read.
@@ -37,6 +62,15 @@ final class ReviewState {
       due: due,
       at: DateTime.tryParse('${json['at']}')?.toUtc() ?? DateTime.utc(1970),
       first: _dateOf(json['first']),
+      lapses: switch (json['lapses']) {
+        final int n when n > 0 => n,
+        _ => 0,
+      },
+      leech: json['leech'] == true,
+      suspended: json['suspended'] == true,
+      buried: _dateOf(json['buried']),
+      held: DateTime.tryParse('${json['held']}')?.toUtc(),
+      ungraded: json['new'] == true,
     );
   }
 
@@ -68,6 +102,67 @@ final class ReviewState {
   /// (never counted as a new card of today).
   final DateTime? first;
 
+  /// How many times the card was forgotten after it had been remembered
+  /// (graded Again with correct reviews behind it): what makes a leech.
+  final int lapses;
+
+  /// Whether the card was forgotten so often ([leechLapses]) that it is
+  /// marked a leech (#1484). Kept once set, whatever happens to the card.
+  final bool leech;
+
+  /// Whether the card is out of study until it is resumed.
+  final bool suspended;
+
+  /// The study day through which the card is buried: out of study that day,
+  /// back the next. Null for a card that is not buried.
+  final DateTime? buried;
+
+  /// When [suspended] or [buried] last changed, in UTC. With [at] it is what
+  /// the sync compares: the review and the hold are merged apart.
+  final DateTime? held;
+
+  /// Whether the card was never graded: the state exists only to hold it
+  /// (suspended or buried before its first review), and the card is still
+  /// new once the hold is gone.
+  final bool ungraded;
+
+  /// How many lapses make a leech.
+  static const int leechLapses = 8;
+
+  /// Whether the card is out of study on the study day [today], a date at
+  /// midnight: suspended, or buried through [today] or later.
+  bool isOut(DateTime today) =>
+      suspended || (buried != null && !buried!.isBefore(today));
+
+  /// This state suspended ([on]) or resumed, as of [now]. A resume lifts a
+  /// burial too.
+  ReviewState withSuspended({required bool on, required DateTime now}) =>
+      _hold(suspended: on, buried: on ? buried : null, now: now);
+
+  /// This state buried through the study day [today], a date at midnight,
+  /// as of [now].
+  ReviewState withBuried({required DateTime today, required DateTime now}) =>
+      _hold(suspended: suspended, buried: today, now: now);
+
+  ReviewState _hold({
+    required bool suspended,
+    required DateTime? buried,
+    required DateTime now,
+  }) => ReviewState(
+    ef: ef,
+    interval: interval,
+    reps: reps,
+    due: due,
+    at: at,
+    first: first,
+    lapses: lapses,
+    leech: leech,
+    suspended: suspended,
+    buried: buried,
+    held: now.toUtc(),
+    ungraded: ungraded,
+  );
+
   /// Whether the card is due on or before [today], a date at midnight.
   bool isDue(DateTime today) => !due.isAfter(today);
 
@@ -83,6 +178,12 @@ final class ReviewState {
     'due': dateText(due),
     'at': at.toUtc().toIso8601String(),
     if (first != null) 'first': dateText(first!),
+    if (lapses > 0) 'lapses': lapses,
+    if (leech) 'leech': true,
+    if (suspended) 'suspended': true,
+    if (buried != null) 'buried': dateText(buried!),
+    if (held != null) 'held': held!.toUtc().toIso8601String(),
+    if (ungraded) 'new': true,
   };
 
   @override
@@ -93,10 +194,29 @@ final class ReviewState {
       other.reps == reps &&
       other.due == due &&
       other.at == at &&
-      other.first == first;
+      other.first == first &&
+      other.lapses == lapses &&
+      other.leech == leech &&
+      other.suspended == suspended &&
+      other.buried == buried &&
+      other.held == held &&
+      other.ungraded == ungraded;
 
   @override
-  int get hashCode => Object.hash(ef, interval, reps, due, at, first);
+  int get hashCode => Object.hash(
+    ef,
+    interval,
+    reps,
+    due,
+    at,
+    first,
+    lapses,
+    leech,
+    suspended,
+    buried,
+    held,
+    ungraded,
+  );
 
   @override
   String toString() =>

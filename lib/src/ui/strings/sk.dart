@@ -4719,6 +4719,18 @@ final class SlovakStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Upraviť kartičku';
   @override
+  String get flashcardsSuspend => 'Pozastaviť kartu';
+  @override
+  String get flashcardsResume => 'Obnoviť kartu';
+  @override
+  String get flashcardsBury => 'Odložiť na zajtra';
+  @override
+  String get flashcardsSuspended => 'Pozastavená';
+  @override
+  String get flashcardsBuried => 'Odložená';
+  @override
+  String get flashcardsLeech => 'Pijavica';
+  @override
   String get flashcardsSentence => 'Veta';
   @override
   String get flashcardsEditNote =>
@@ -4819,6 +4831,12 @@ final class SlovakStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Na balíček. 0 nezobrazí žiadne nové karty.';
+  @override
+  String get settingsSuspendLeeches => 'Pozastavovať pijavice';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Karta zabudnutá $lapses-krát sa označí ako pijavica; táto voľba ju aj '
+      'pozastaví.';
   @override
   String get settingsResetAllReviews => 'Vynulovať všetky opakovania';
   @override

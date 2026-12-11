@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/flashcards/card_hold.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// What the card sheet was closed with.
@@ -25,13 +26,24 @@ final class CardDeleted extends CardSheetResult {
   const new();
 }
 
+/// **Suspend**, **Resume** or **Bury** (#1484): the card is held out of
+/// study, or brought back, and the note does not change.
+final class CardHeld extends CardSheetResult {
+  /// The card is to be held as [hold] says.
+  const new(this.hold);
+
+  /// What to do to the card.
+  final CardHold hold;
+}
+
 /// The bottom sheet a long press on a card opens (mockup P3), and **Add
 /// card** opens empty: the question and the answer, what saving does, and
 /// **Delete** and **Save**.
 ///
 /// A cloze has one field, its sentence: the paragraph around the
 /// highlight, as the note writes it. A `::` line is only a card with an
-/// answer, so with [answerRequired] Save waits for one.
+/// answer, so with [answerRequired] Save waits for one. A card that exists
+/// can be suspended, or resumed when [suspended], or buried (#1484).
 Future<CardSheetResult?> showCardSheet(
   BuildContext context, {
   String question = '',
@@ -39,6 +51,7 @@ Future<CardSheetResult?> showCardSheet(
   bool isNew = false,
   bool cloze = false,
   bool answerRequired = false,
+  bool suspended = false,
 }) => showModalBottomSheet<CardSheetResult>(
   context: context,
   isScrollControlled: true,
@@ -49,6 +62,7 @@ Future<CardSheetResult?> showCardSheet(
     isNew: isNew,
     cloze: cloze,
     answerRequired: answerRequired,
+    suspended: suspended,
   ),
 );
 
@@ -59,6 +73,7 @@ final class _CardSheet extends StatefulWidget {
     required this.isNew,
     required this.cloze,
     required this.answerRequired,
+    required this.suspended,
   });
 
   final String question;
@@ -66,6 +81,7 @@ final class _CardSheet extends StatefulWidget {
   final bool isNew;
   final bool cloze;
   final bool answerRequired;
+  final bool suspended;
 
   @override
   State<_CardSheet> createState() => _CardSheetState();
@@ -154,7 +170,38 @@ final class _CardSheetState extends State<_CardSheet> {
                 style: Theme.of(context).textTheme.bodySmall
                     ?.copyWith(color: scheme.onSurfaceVariant),
               ),
-              const SizedBox(height: 16),
+              if (!widget.isNew) ...[
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    TextButton(
+                      key: const Key('card-sheet-hold'),
+                      onPressed: () => Navigator.pop(
+                        context,
+                        CardHeld(
+                          widget.suspended ? CardHold.resume : CardHold.suspend,
+                        ),
+                      ),
+                      child: Text(
+                        widget.suspended
+                            ? AppStrings.flashcardsResume
+                            : AppStrings.flashcardsSuspend,
+                      ),
+                    ),
+                    if (!widget.suspended)
+                      TextButton(
+                        key: const Key('card-sheet-bury'),
+                        onPressed: () => Navigator.pop(
+                          context,
+                          const CardHeld(CardHold.bury),
+                        ),
+                        child: Text(AppStrings.flashcardsBury),
+                      ),
+                  ],
+                ),
+              ],
+              const SizedBox(height: 8),
               Row(
                 children: [
                   // Always there, so Save does not move when a card is

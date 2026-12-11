@@ -50,6 +50,12 @@ final class DeckReading {
   /// The state of [card], or null for one never reviewed.
   ReviewState? stateOf(FlashCard card) => states[card.key];
 
+  /// Whether [card] is held out of study today: suspended, or buried.
+  bool isHeld(FlashCard card) => stateOf(card)?.isOut(today) ?? false;
+
+  /// Whether [card] is marked a leech.
+  bool isLeech(FlashCard card) => stateOf(card)?.leech ?? false;
+
   /// Whether [card] asks what an earlier card of the deck asks (its key
   /// carries a `(2)`, `(3)`).
   bool isRepeated(FlashCard card) => _repeatedKey.hasMatch(card.key);

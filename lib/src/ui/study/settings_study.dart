@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_config.dart';
+import 'package:niman/src/flashcards/review_state.dart';
 import 'package:niman/src/flashcards/review_store.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/settings_area.dart';
@@ -32,6 +33,7 @@ final class SettingsStudyScreen extends StatefulWidget {
 
 final class _SettingsStudyScreenState extends State<SettingsStudyScreen> {
   int _newPerDay = defaultNewCardsPerDay;
+  bool _suspendLeeches = false;
 
   @override
   void initState() {
@@ -40,8 +42,21 @@ final class _SettingsStudyScreenState extends State<SettingsStudyScreen> {
   }
 
   Future<void> _load() async {
-    final perDay = await widget.controller.librarySettings.newCardsPerDay;
-    if (mounted) setState(() => _newPerDay = perDay);
+    final settings = widget.controller.librarySettings;
+    final perDay = await settings.newCardsPerDay;
+    final leeches = await settings.suspendLeeches;
+    if (!mounted) return;
+    setState(() {
+      _newPerDay = perDay;
+      _suspendLeeches = leeches;
+    });
+  }
+
+  Future<void> _toggleSuspendLeeches(bool enabled) async {
+    await widget.controller.librarySettings.setSuspendLeeches(enabled: enabled);
+    // The sessions follow the setting.
+    widget.controller.notify();
+    if (mounted) setState(() => _suspendLeeches = enabled);
   }
 
   Future<void> _chooseNewPerDay() async {
@@ -107,6 +122,17 @@ final class _SettingsStudyScreenState extends State<SettingsStudyScreen> {
             subtitle: AppStrings.settingsNewCardsPerDayHint,
             value: '$_newPerDay',
             onTap: _chooseNewPerDay,
+          ),
+        ),
+        HighlightRow(
+          key: SettingsKeys.suspendLeeches,
+          child: SettingsSwitchRow(
+            title: AppStrings.settingsSuspendLeeches,
+            description: AppStrings.settingsSuspendLeechesHint(
+              ReviewState.leechLapses,
+            ),
+            value: _suspendLeeches,
+            onChanged: (value) => unawaited(_toggleSuspendLeeches(value)),
           ),
         ),
         HighlightRow(

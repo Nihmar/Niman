@@ -4743,6 +4743,18 @@ final class PortugueseStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editar cartão';
   @override
+  String get flashcardsSuspend => 'Suspender cartão';
+  @override
+  String get flashcardsResume => 'Retomar cartão';
+  @override
+  String get flashcardsBury => 'Adiar até amanhã';
+  @override
+  String get flashcardsSuspended => 'Suspenso';
+  @override
+  String get flashcardsBuried => 'Adiado';
+  @override
+  String get flashcardsLeech => 'Sanguessuga';
+  @override
   String get flashcardsSentence => 'Frase';
   @override
   String get flashcardsEditNote =>
@@ -4847,6 +4859,12 @@ final class PortugueseStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Por baralho. 0 não mostra cartas novas.';
+  @override
+  String get settingsSuspendLeeches => 'Suspender sanguessugas';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Um cartão esquecido $lapses vezes é marcado como sanguessuga; esta '
+      'opção também o suspende.';
   @override
   String get settingsResetAllReviews => 'Repor todas as revisões';
   @override

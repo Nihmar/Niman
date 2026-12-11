@@ -4787,6 +4787,18 @@ final class RomanianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editează cardul';
   @override
+  String get flashcardsSuspend => 'Suspendă cardul';
+  @override
+  String get flashcardsResume => 'Reia cardul';
+  @override
+  String get flashcardsBury => 'Amână până mâine';
+  @override
+  String get flashcardsSuspended => 'Suspendat';
+  @override
+  String get flashcardsBuried => 'Amânat';
+  @override
+  String get flashcardsLeech => 'Lipitoare';
+  @override
   String get flashcardsSentence => 'Propoziție';
   @override
   String get flashcardsEditNote =>
@@ -4889,6 +4901,12 @@ final class RomanianStrings extends Strings {
   String get settingsNewCardsPerDay => 'Cărți noi pe zi';
   @override
   String get settingsNewCardsPerDayHint => 'Pe pachet. 0 nu arată cărți noi.';
+  @override
+  String get settingsSuspendLeeches => 'Suspendă lipitorile';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Un card uitat de $lapses ori este marcat ca lipitoare; această opțiune '
+      'îl și suspendă.';
   @override
   String get settingsResetAllReviews => 'Resetează toate repetările';
   @override
