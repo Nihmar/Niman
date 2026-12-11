@@ -2035,6 +2035,33 @@ final class BasqueStrings extends Strings {
   @override
   String get notionImportFailed => 'Ezin izan da Notion esportazioa inportatu';
   @override
+  String get icsImportTitle => 'Inportatu gertaerak .ics fitxategi batetik';
+  @override
+  String get icsExportTitle => 'Esportatu gertaerak .ics fitxategi gisa';
+  @override
+  String icsImported(int count) => 'Inportatutako gertaerak: $count';
+  @override
+  String icsDuplicates(int count) => 'Egutegian badaude: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Egunez egun idatzitako gertaera errepikariak: $events, $lines gertaera '
+      'gisa';
+  @override
+  String icsUnsupported(int count) =>
+      'Lehen egunean soilik gordetako gertaera errepikariak: $count';
+  @override
+  String icsSkipped(int count) => 'Kanpoan utzita: $count';
+  @override
+  String get icsImportFailed => 'Ezin izan da fitxategi hori inportatu';
+  @override
+  String icsExported(int count) => 'Esportatutako gertaerak: $count';
+  @override
+  String get icsExportAll => 'Gertaera guztiak';
+  @override
+  String get icsExportRange => 'Aukeratu tartea…';
+  @override
+  String get icsExportQuestion => 'Zein gertaera esportatu nahi dituzu?';
+  @override
   String dropRejected(String names) =>
       'Hemen Markdown fitxategiak, EPUB liburuak eta karpetak soilik '
       'irekitzen dira: $names';

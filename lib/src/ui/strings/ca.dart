@@ -2057,6 +2057,33 @@ final class CatalanStrings extends Strings {
   String get notionImportFailed =>
       'No s’ha pogut importar l’exportació de Notion';
   @override
+  String get icsImportTitle => "Importa esdeveniments d'un fitxer .ics";
+  @override
+  String get icsExportTitle => 'Exporta els esdeveniments com a fitxer .ics';
+  @override
+  String icsImported(int count) => 'Esdeveniments importats: $count';
+  @override
+  String icsDuplicates(int count) => 'Ja són al calendari: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Esdeveniments repetits escrits dia a dia: $events, com a $lines '
+      'esdeveniments';
+  @override
+  String icsUnsupported(int count) =>
+      'Esdeveniments repetits només el primer dia: $count';
+  @override
+  String icsSkipped(int count) => 'Omesos: $count';
+  @override
+  String get icsImportFailed => "No s'ha pogut importar aquest fitxer";
+  @override
+  String icsExported(int count) => 'Esdeveniments exportats: $count';
+  @override
+  String get icsExportAll => 'Tots els esdeveniments';
+  @override
+  String get icsExportRange => 'Tria un interval…';
+  @override
+  String get icsExportQuestion => 'Quins esdeveniments vols exportar?';
+  @override
   String dropRejected(String names) =>
       'Aquí només s’obren fitxers Markdown, llibres EPUB i carpetes: $names';
   @override

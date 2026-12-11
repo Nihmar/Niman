@@ -2041,6 +2041,32 @@ final class RomanianStrings extends Strings {
   @override
   String get notionImportFailed => 'Exportul din Notion nu a putut fi importat';
   @override
+  String get icsImportTitle => 'Importă evenimente dintr-un fișier .ics';
+  @override
+  String get icsExportTitle => 'Exportă evenimentele ca fișier .ics';
+  @override
+  String icsImported(int count) => 'Evenimente importate: $count';
+  @override
+  String icsDuplicates(int count) => 'Deja în calendar: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Evenimente repetitive scrise zi cu zi: $events, ca $lines evenimente';
+  @override
+  String icsUnsupported(int count) =>
+      'Evenimente repetitive doar în prima zi: $count';
+  @override
+  String icsSkipped(int count) => 'Omise: $count';
+  @override
+  String get icsImportFailed => 'Fișierul nu a putut fi importat';
+  @override
+  String icsExported(int count) => 'Evenimente exportate: $count';
+  @override
+  String get icsExportAll => 'Toate evenimentele';
+  @override
+  String get icsExportRange => 'Alege un interval…';
+  @override
+  String get icsExportQuestion => 'Ce evenimente vrei să exporți?';
+  @override
   String dropRejected(String names) =>
       'Aici se deschid doar fișiere Markdown, cărți EPUB și dosare: $names';
   @override

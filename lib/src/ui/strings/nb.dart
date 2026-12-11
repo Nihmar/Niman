@@ -2011,6 +2011,32 @@ final class NorwegianStrings extends Strings {
   @override
   String get notionImportFailed => 'Notion-eksporten kunne ikke importeres';
   @override
+  String get icsImportTitle => 'Importer hendelser fra en .ics-fil';
+  @override
+  String get icsExportTitle => 'Eksporter hendelser som en .ics-fil';
+  @override
+  String icsImported(int count) => 'Importerte hendelser: $count';
+  @override
+  String icsDuplicates(int count) => 'Allerede i kalenderen: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Gjentatte hendelser skrevet dag for dag: $events, som $lines hendelser';
+  @override
+  String icsUnsupported(int count) =>
+      'Gjentatte hendelser bare på første dag: $count';
+  @override
+  String icsSkipped(int count) => 'Utelatt: $count';
+  @override
+  String get icsImportFailed => 'Filen kunne ikke importeres';
+  @override
+  String icsExported(int count) => 'Eksporterte hendelser: $count';
+  @override
+  String get icsExportAll => 'Alle hendelser';
+  @override
+  String get icsExportRange => 'Velg en periode…';
+  @override
+  String get icsExportQuestion => 'Hvilke hendelser vil du eksportere?';
+  @override
   String dropRejected(String names) =>
       'Her åpnes bare Markdown-filer, EPUB-bøker og mapper: $names';
   @override

@@ -1904,6 +1904,31 @@ final class JapaneseStrings extends Strings {
   @override
   String get notionImportFailed => 'Notion のエクスポートを読み込めませんでした';
   @override
+  String get icsImportTitle => '.ics ファイルからイベントを読み込む';
+  @override
+  String get icsExportTitle => 'イベントを .ics ファイルに書き出す';
+  @override
+  String icsImported(int count) => '読み込んだイベント: $count';
+  @override
+  String icsDuplicates(int count) => 'すでにカレンダーにある: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      '日ごとに書き出した繰り返しイベント: $events（$lines 件のイベント）';
+  @override
+  String icsUnsupported(int count) => '最初の日だけ残した繰り返しイベント: $count';
+  @override
+  String icsSkipped(int count) => '除外: $count';
+  @override
+  String get icsImportFailed => 'そのファイルを読み込めませんでした';
+  @override
+  String icsExported(int count) => '書き出したイベント: $count';
+  @override
+  String get icsExportAll => 'すべてのイベント';
+  @override
+  String get icsExportRange => '期間を選ぶ…';
+  @override
+  String get icsExportQuestion => 'どのイベントを書き出しますか?';
+  @override
   String dropRejected(String names) =>
       'ここで開けるのは Markdown ファイル、EPUB の本、フォルダーだけです：$names';
   @override

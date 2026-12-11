@@ -2012,6 +2012,32 @@ final class CzechStrings extends Strings {
   @override
   String get notionImportFailed => 'Export z Notionu nešlo importovat';
   @override
+  String get icsImportTitle => 'Importovat události ze souboru .ics';
+  @override
+  String get icsExportTitle => 'Exportovat události do souboru .ics';
+  @override
+  String icsImported(int count) => 'Importované události: $count';
+  @override
+  String icsDuplicates(int count) => 'Již v kalendáři: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Opakované události zapsané po dnech: $events, jako $lines událostí';
+  @override
+  String icsUnsupported(int count) =>
+      'Opakované události jen v prvním dni: $count';
+  @override
+  String icsSkipped(int count) => 'Vynecháno: $count';
+  @override
+  String get icsImportFailed => 'Tento soubor se nepodařilo importovat';
+  @override
+  String icsExported(int count) => 'Exportované události: $count';
+  @override
+  String get icsExportAll => 'Všechny události';
+  @override
+  String get icsExportRange => 'Vybrat období…';
+  @override
+  String get icsExportQuestion => 'Které události exportovat?';
+  @override
   String dropRejected(String names) =>
       'Zde se otevírají jen soubory Markdown, knihy EPUB a složky: $names';
   @override

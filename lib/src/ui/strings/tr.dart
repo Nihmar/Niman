@@ -2005,6 +2005,32 @@ final class TurkishStrings extends Strings {
   @override
   String get notionImportFailed => 'Notion dışa aktarımı içe aktarılamadı';
   @override
+  String get icsImportTitle => 'Olayları bir .ics dosyasından içe aktar';
+  @override
+  String get icsExportTitle => 'Olayları .ics dosyası olarak dışa aktar';
+  @override
+  String icsImported(int count) => 'İçe aktarılan olaylar: $count';
+  @override
+  String icsDuplicates(int count) => 'Takvimde zaten var: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Gün gün yazılan yinelenen olaylar: $events, toplam $lines olay';
+  @override
+  String icsUnsupported(int count) =>
+      'Yalnızca ilk günde tutulan yinelenen olaylar: $count';
+  @override
+  String icsSkipped(int count) => 'Dışarıda bırakılan: $count';
+  @override
+  String get icsImportFailed => 'Bu dosya içe aktarılamadı';
+  @override
+  String icsExported(int count) => 'Dışa aktarılan olaylar: $count';
+  @override
+  String get icsExportAll => 'Tüm olaylar';
+  @override
+  String get icsExportRange => 'Bir aralık seç…';
+  @override
+  String get icsExportQuestion => 'Hangi olaylar dışa aktarılsın?';
+  @override
   String dropRejected(String names) =>
       'Burada yalnızca Markdown dosyaları, EPUB kitapları ve klasörler '
       'açılır: $names';

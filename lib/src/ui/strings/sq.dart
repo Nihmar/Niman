@@ -2035,6 +2035,33 @@ final class AlbanianStrings extends Strings {
   @override
   String get notionImportFailed => 'Eksporti i Notion nuk u importua dot';
   @override
+  String get icsImportTitle => 'Importo ngjarje nga një skedar .ics';
+  @override
+  String get icsExportTitle => 'Eksporto ngjarjet si skedar .ics';
+  @override
+  String icsImported(int count) => 'Ngjarje të importuara: $count';
+  @override
+  String icsDuplicates(int count) => 'Tashmë në kalendar: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Ngjarje që përsëriten, të shkruara ditë pas dite: $events, si $lines '
+      'ngjarje';
+  @override
+  String icsUnsupported(int count) =>
+      'Ngjarje që përsëriten vetëm ditën e parë: $count';
+  @override
+  String icsSkipped(int count) => 'Të lëna jashtë: $count';
+  @override
+  String get icsImportFailed => 'Ai skedar nuk u importua dot';
+  @override
+  String icsExported(int count) => 'Ngjarje të eksportuara: $count';
+  @override
+  String get icsExportAll => 'Të gjitha ngjarjet';
+  @override
+  String get icsExportRange => 'Zgjidh një periudhë…';
+  @override
+  String get icsExportQuestion => 'Cilat ngjarje dëshironi të eksportoni?';
+  @override
   String dropRejected(String names) =>
       'Këtu hapen vetëm skedarë Markdown, libra EPUB dhe dosje: $names';
   @override

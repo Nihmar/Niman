@@ -2046,6 +2046,32 @@ final class ItalianStrings extends Strings {
   String get notionImportFailed =>
       'Impossibile importare l’esportazione di Notion';
   @override
+  String get icsImportTitle => 'Importa eventi da un file .ics';
+  @override
+  String get icsExportTitle => 'Esporta eventi in un file .ics';
+  @override
+  String icsImported(int count) => 'Eventi importati: $count';
+  @override
+  String icsDuplicates(int count) => 'Già nel calendario: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Eventi ripetuti scritti giorno per giorno: $events, come $lines eventi';
+  @override
+  String icsUnsupported(int count) =>
+      'Eventi ripetuti tenuti solo al primo giorno: $count';
+  @override
+  String icsSkipped(int count) => 'Esclusi: $count';
+  @override
+  String get icsImportFailed => 'Non è stato possibile importare quel file';
+  @override
+  String icsExported(int count) => 'Eventi esportati: $count';
+  @override
+  String get icsExportAll => 'Tutti gli eventi';
+  @override
+  String get icsExportRange => 'Scegli un intervallo…';
+  @override
+  String get icsExportQuestion => 'Quali eventi vuoi esportare?';
+  @override
   String dropRejected(String names) =>
       'Qui si aprono solo file Markdown, libri EPUB e cartelle: $names';
   @override

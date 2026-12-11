@@ -2088,6 +2088,33 @@ final class GreekStrings extends Strings {
   String get notionImportFailed =>
       'Δεν ήταν δυνατή η εισαγωγή της εξαγωγής Notion';
   @override
+  String get icsImportTitle => 'Εισαγωγή συμβάντων από αρχείο .ics';
+  @override
+  String get icsExportTitle => 'Εξαγωγή συμβάντων σε αρχείο .ics';
+  @override
+  String icsImported(int count) => 'Εισαγόμενα συμβάντα: $count';
+  @override
+  String icsDuplicates(int count) => 'Ήδη στο ημερολόγιο: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Επαναλαμβανόμενα συμβάντα γραμμένα ανά ημέρα: $events, ως $lines '
+      'συμβάντα';
+  @override
+  String icsUnsupported(int count) =>
+      'Επαναλαμβανόμενα συμβάντα μόνο την πρώτη ημέρα: $count';
+  @override
+  String icsSkipped(int count) => 'Παραλείφθηκαν: $count';
+  @override
+  String get icsImportFailed => 'Δεν ήταν δυνατή η εισαγωγή αυτού του αρχείου';
+  @override
+  String icsExported(int count) => 'Εξαγόμενα συμβάντα: $count';
+  @override
+  String get icsExportAll => 'Όλα τα συμβάντα';
+  @override
+  String get icsExportRange => 'Επιλογή περιόδου…';
+  @override
+  String get icsExportQuestion => 'Ποια συμβάντα να εξαχθούν;';
+  @override
   String dropRejected(String names) =>
       'Εδώ ανοίγουν μόνο αρχεία Markdown, βιβλία EPUB και φάκελοι: $names';
   @override

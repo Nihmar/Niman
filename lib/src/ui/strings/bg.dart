@@ -2038,6 +2038,32 @@ final class BulgarianStrings extends Strings {
   String get notionImportFailed =>
       'Експортът от Notion не можа да се импортира';
   @override
+  String get icsImportTitle => 'Импортиране на събития от .ics файл';
+  @override
+  String get icsExportTitle => 'Експортиране на събития като .ics файл';
+  @override
+  String icsImported(int count) => 'Импортирани събития: $count';
+  @override
+  String icsDuplicates(int count) => 'Вече в календара: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Повтарящи се събития, записани ден по ден: $events, като $lines събития';
+  @override
+  String icsUnsupported(int count) =>
+      'Повтарящи се събития само в първия ден: $count';
+  @override
+  String icsSkipped(int count) => 'Пропуснати: $count';
+  @override
+  String get icsImportFailed => 'Този файл не можа да бъде импортиран';
+  @override
+  String icsExported(int count) => 'Експортирани събития: $count';
+  @override
+  String get icsExportAll => 'Всички събития';
+  @override
+  String get icsExportRange => 'Избор на период…';
+  @override
+  String get icsExportQuestion => 'Кои събития да се експортират?';
+  @override
   String dropRejected(String names) =>
       'Тук се отварят само Markdown файлове, EPUB книги и папки: $names';
   @override

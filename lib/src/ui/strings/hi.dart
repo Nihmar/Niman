@@ -1991,6 +1991,32 @@ final class HindiStrings extends Strings {
   @override
   String get notionImportFailed => 'Notion निर्यात आयात नहीं हो सका';
   @override
+  String get icsImportTitle => '.ics फ़ाइल से इवेंट आयात करें';
+  @override
+  String get icsExportTitle => 'इवेंट को .ics फ़ाइल के रूप में निर्यात करें';
+  @override
+  String icsImported(int count) => 'आयात किए गए इवेंट: $count';
+  @override
+  String icsDuplicates(int count) => 'कैलेंडर में पहले से: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'दिन-प्रतिदिन लिखे गए दोहराए जाने वाले इवेंट: $events, कुल $lines इवेंट';
+  @override
+  String icsUnsupported(int count) =>
+      'केवल पहले दिन रखे गए दोहराए जाने वाले इवेंट: $count';
+  @override
+  String icsSkipped(int count) => 'छोड़े गए: $count';
+  @override
+  String get icsImportFailed => 'वह फ़ाइल आयात नहीं की जा सकी';
+  @override
+  String icsExported(int count) => 'निर्यात किए गए इवेंट: $count';
+  @override
+  String get icsExportAll => 'सभी इवेंट';
+  @override
+  String get icsExportRange => 'अवधि चुनें…';
+  @override
+  String get icsExportQuestion => 'कौन-से इवेंट निर्यात करने हैं?';
+  @override
   String dropRejected(String names) =>
       'यहाँ केवल Markdown फ़ाइलें, EPUB किताबें और फ़ोल्डर खुलते हैं: $names';
   @override

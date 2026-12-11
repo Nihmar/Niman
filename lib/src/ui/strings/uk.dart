@@ -2025,6 +2025,32 @@ final class UkrainianStrings extends Strings {
   @override
   String get notionImportFailed => 'Не вдалося імпортувати експорт Notion';
   @override
+  String get icsImportTitle => 'Імпортувати події з файлу .ics';
+  @override
+  String get icsExportTitle => 'Експортувати події у файл .ics';
+  @override
+  String icsImported(int count) => 'Імпортовано подій: $count';
+  @override
+  String icsDuplicates(int count) => 'Уже в календарі: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Повторювані події, записані по днях: $events, як $lines подій';
+  @override
+  String icsUnsupported(int count) =>
+      'Повторювані події лише в перший день: $count';
+  @override
+  String icsSkipped(int count) => 'Пропущено: $count';
+  @override
+  String get icsImportFailed => 'Не вдалося імпортувати цей файл';
+  @override
+  String icsExported(int count) => 'Експортовано подій: $count';
+  @override
+  String get icsExportAll => 'Усі події';
+  @override
+  String get icsExportRange => 'Вибрати період…';
+  @override
+  String get icsExportQuestion => 'Які події експортувати?';
+  @override
   String dropRejected(String names) =>
       'Тут відкриваються лише файли Markdown, книги EPUB і теки: $names';
   @override

@@ -2021,6 +2021,33 @@ final class LithuanianStrings extends Strings {
   @override
   String get notionImportFailed => 'Nepavyko importuoti Notion eksporto';
   @override
+  String get icsImportTitle => 'Importuoti įvykius iš .ics failo';
+  @override
+  String get icsExportTitle => 'Eksportuoti įvykius į .ics failą';
+  @override
+  String icsImported(int count) => 'Importuota įvykių: $count';
+  @override
+  String icsDuplicates(int count) => 'Jau kalendoriuje: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Pasikartojantys įvykiai, surašyti dieną po dienos: $events, iš viso '
+      '$lines įvykių';
+  @override
+  String icsUnsupported(int count) =>
+      'Pasikartojantys įvykiai tik pirmą dieną: $count';
+  @override
+  String icsSkipped(int count) => 'Praleista: $count';
+  @override
+  String get icsImportFailed => 'Šio failo nepavyko importuoti';
+  @override
+  String icsExported(int count) => 'Eksportuota įvykių: $count';
+  @override
+  String get icsExportAll => 'Visi įvykiai';
+  @override
+  String get icsExportRange => 'Pasirinkti laikotarpį…';
+  @override
+  String get icsExportQuestion => 'Kuriuos įvykius eksportuoti?';
+  @override
   String dropRejected(String names) =>
       'Čia atidaromi tik Markdown failai, EPUB knygos ir aplankai: $names';
   @override

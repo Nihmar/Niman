@@ -2045,6 +2045,33 @@ final class DutchStrings extends Strings {
   @override
   String get notionImportFailed => 'Notion-export kon niet worden geïmporteerd';
   @override
+  String get icsImportTitle => 'Afspraken importeren uit een .ics-bestand';
+  @override
+  String get icsExportTitle => 'Afspraken exporteren als .ics-bestand';
+  @override
+  String icsImported(int count) => 'Geïmporteerde afspraken: $count';
+  @override
+  String icsDuplicates(int count) => 'Al in de agenda: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Terugkerende afspraken dag voor dag geschreven: $events, als $lines '
+      'afspraken';
+  @override
+  String icsUnsupported(int count) =>
+      'Terugkerende afspraken alleen op de eerste dag: $count';
+  @override
+  String icsSkipped(int count) => 'Overgeslagen: $count';
+  @override
+  String get icsImportFailed => 'Dat bestand kon niet worden geïmporteerd';
+  @override
+  String icsExported(int count) => 'Geëxporteerde afspraken: $count';
+  @override
+  String get icsExportAll => 'Alle afspraken';
+  @override
+  String get icsExportRange => 'Kies een periode…';
+  @override
+  String get icsExportQuestion => 'Welke afspraken wil je exporteren?';
+  @override
   String dropRejected(String names) =>
       'Hier openen alleen Markdown-bestanden, EPUB-boeken en mappen: $names';
   @override

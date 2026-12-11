@@ -2014,6 +2014,33 @@ final class DanishStrings extends Strings {
   @override
   String get notionImportFailed => 'Notion-eksporten kunne ikke importeres';
   @override
+  String get icsImportTitle => 'Importér begivenheder fra en .ics-fil';
+  @override
+  String get icsExportTitle => 'Eksportér begivenheder som en .ics-fil';
+  @override
+  String icsImported(int count) => 'Importerede begivenheder: $count';
+  @override
+  String icsDuplicates(int count) => 'Allerede i kalenderen: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Gentagne begivenheder skrevet dag for dag: $events, som $lines '
+      'begivenheder';
+  @override
+  String icsUnsupported(int count) =>
+      'Gentagne begivenheder kun på første dag: $count';
+  @override
+  String icsSkipped(int count) => 'Udeladt: $count';
+  @override
+  String get icsImportFailed => 'Filen kunne ikke importeres';
+  @override
+  String icsExported(int count) => 'Eksporterede begivenheder: $count';
+  @override
+  String get icsExportAll => 'Alle begivenheder';
+  @override
+  String get icsExportRange => 'Vælg et tidsrum…';
+  @override
+  String get icsExportQuestion => 'Hvilke begivenheder skal eksporteres?';
+  @override
   String dropRejected(String names) =>
       'Her åbnes kun Markdown-filer, EPUB-bøger og mapper: $names';
   @override

@@ -2019,6 +2019,32 @@ final class SlovakStrings extends Strings {
   @override
   String get notionImportFailed => 'Export z Notionu sa nepodarilo importovať';
   @override
+  String get icsImportTitle => 'Importovať udalosti zo súboru .ics';
+  @override
+  String get icsExportTitle => 'Exportovať udalosti do súboru .ics';
+  @override
+  String icsImported(int count) => 'Importované udalosti: $count';
+  @override
+  String icsDuplicates(int count) => 'Už v kalendári: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Opakované udalosti zapísané po dňoch: $events, ako $lines udalostí';
+  @override
+  String icsUnsupported(int count) =>
+      'Opakované udalosti len v prvý deň: $count';
+  @override
+  String icsSkipped(int count) => 'Vynechané: $count';
+  @override
+  String get icsImportFailed => 'Tento súbor sa nepodarilo importovať';
+  @override
+  String icsExported(int count) => 'Exportované udalosti: $count';
+  @override
+  String get icsExportAll => 'Všetky udalosti';
+  @override
+  String get icsExportRange => 'Vybrať obdobie…';
+  @override
+  String get icsExportQuestion => 'Ktoré udalosti exportovať?';
+  @override
   String dropRejected(String names) =>
       'Tu sa otvárajú iba súbory Markdown, knihy EPUB a priečinky: $names';
   @override

@@ -2019,6 +2019,33 @@ final class SlovenianStrings extends Strings {
   @override
   String get notionImportFailed => 'Izvoz iz Notiona ni bilo mogoče uvoziti';
   @override
+  String get icsImportTitle => 'Uvozi dogodke iz datoteke .ics';
+  @override
+  String get icsExportTitle => 'Izvozi dogodke v datoteko .ics';
+  @override
+  String icsImported(int count) => 'Uvoženi dogodki: $count';
+  @override
+  String icsDuplicates(int count) => 'Že v koledarju: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Ponavljajoči se dogodki, zapisani dan za dnem: $events, kot $lines '
+      'dogodkov';
+  @override
+  String icsUnsupported(int count) =>
+      'Ponavljajoči se dogodki samo prvi dan: $count';
+  @override
+  String icsSkipped(int count) => 'Izpuščeno: $count';
+  @override
+  String get icsImportFailed => 'Te datoteke ni bilo mogoče uvoziti';
+  @override
+  String icsExported(int count) => 'Izvoženi dogodki: $count';
+  @override
+  String get icsExportAll => 'Vsi dogodki';
+  @override
+  String get icsExportRange => 'Izberi obdobje…';
+  @override
+  String get icsExportQuestion => 'Katere dogodke želite izvoziti?';
+  @override
   String dropRejected(String names) =>
       'Tu se odpirajo le datoteke Markdown, knjige EPUB in mape: $names';
   @override

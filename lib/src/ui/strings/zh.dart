@@ -1861,6 +1861,30 @@ final class ChineseStrings extends Strings {
   @override
   String get notionImportFailed => '无法导入 Notion 导出';
   @override
+  String get icsImportTitle => '从 .ics 文件导入事件';
+  @override
+  String get icsExportTitle => '将事件导出为 .ics 文件';
+  @override
+  String icsImported(int count) => '已导入的事件：$count';
+  @override
+  String icsDuplicates(int count) => '日历中已有：$count';
+  @override
+  String icsExpanded(int events, int lines) => '逐日写入的重复事件：$events，共 $lines 个事件';
+  @override
+  String icsUnsupported(int count) => '仅保留首日的重复事件：$count';
+  @override
+  String icsSkipped(int count) => '已略过：$count';
+  @override
+  String get icsImportFailed => '无法导入该文件';
+  @override
+  String icsExported(int count) => '已导出的事件：$count';
+  @override
+  String get icsExportAll => '所有事件';
+  @override
+  String get icsExportRange => '选择范围…';
+  @override
+  String get icsExportQuestion => '要导出哪些事件？';
+  @override
   String dropRejected(String names) => '这里只能打开 Markdown 文件、EPUB 图书和文件夹：$names';
   @override
   String importFolderTitle(String name) => '导入“$name”？';

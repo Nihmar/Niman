@@ -2038,6 +2038,32 @@ final class HungarianStrings extends Strings {
   @override
   String get notionImportFailed => 'A Notion-exportot nem sikerült importálni';
   @override
+  String get icsImportTitle => 'Események importálása .ics fájlból';
+  @override
+  String get icsExportTitle => 'Események exportálása .ics fájlba';
+  @override
+  String icsImported(int count) => 'Importált események: $count';
+  @override
+  String icsDuplicates(int count) => 'Már a naptárban van: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Naponként kiírt ismétlődő események: $events, összesen $lines esemény';
+  @override
+  String icsUnsupported(int count) =>
+      'Csak az első napon megtartott ismétlődő események: $count';
+  @override
+  String icsSkipped(int count) => 'Kihagyva: $count';
+  @override
+  String get icsImportFailed => 'Ezt a fájlt nem sikerült importálni';
+  @override
+  String icsExported(int count) => 'Exportált események: $count';
+  @override
+  String get icsExportAll => 'Minden esemény';
+  @override
+  String get icsExportRange => 'Időszak kiválasztása…';
+  @override
+  String get icsExportQuestion => 'Mely eseményeket exportálja?';
+  @override
   String dropRejected(String names) =>
       'Itt csak Markdown-fájlok, EPUB-könyvek és mappák nyílnak meg: $names';
   @override

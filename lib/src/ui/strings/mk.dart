@@ -2038,6 +2038,32 @@ final class MacedonianStrings extends Strings {
   @override
   String get notionImportFailed => 'Извозот од Notion не можеше да се увезе';
   @override
+  String get icsImportTitle => 'Увези настани од .ics датотека';
+  @override
+  String get icsExportTitle => 'Извези настани како .ics датотека';
+  @override
+  String icsImported(int count) => 'Увезени настани: $count';
+  @override
+  String icsDuplicates(int count) => 'Веќе во календарот: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Повторливи настани запишани ден по ден: $events, како $lines настани';
+  @override
+  String icsUnsupported(int count) =>
+      'Повторливи настани само на првиот ден: $count';
+  @override
+  String icsSkipped(int count) => 'Испуштени: $count';
+  @override
+  String get icsImportFailed => 'Таа датотека не можеше да се увезе';
+  @override
+  String icsExported(int count) => 'Извезени настани: $count';
+  @override
+  String get icsExportAll => 'Сите настани';
+  @override
+  String get icsExportRange => 'Избери период…';
+  @override
+  String get icsExportQuestion => 'Кои настани да се извезат?';
+  @override
   String dropRejected(String names) =>
       'Тука се отвораат само Markdown датотеки, EPUB книги и папки: $names';
   @override

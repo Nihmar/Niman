@@ -2034,6 +2034,32 @@ final class GalicianStrings extends Strings {
   String get notionImportFailed =>
       'Non se puido importar a exportación de Notion';
   @override
+  String get icsImportTitle => 'Importar eventos dun ficheiro .ics';
+  @override
+  String get icsExportTitle => 'Exportar eventos como ficheiro .ics';
+  @override
+  String icsImported(int count) => 'Eventos importados: $count';
+  @override
+  String icsDuplicates(int count) => 'Xa están no calendario: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Eventos repetidos escritos día a día: $events, como $lines eventos';
+  @override
+  String icsUnsupported(int count) =>
+      'Eventos repetidos só o primeiro día: $count';
+  @override
+  String icsSkipped(int count) => 'Omitidos: $count';
+  @override
+  String get icsImportFailed => 'Non se puido importar ese ficheiro';
+  @override
+  String icsExported(int count) => 'Eventos exportados: $count';
+  @override
+  String get icsExportAll => 'Todos os eventos';
+  @override
+  String get icsExportRange => 'Escoller un intervalo…';
+  @override
+  String get icsExportQuestion => 'Que eventos queres exportar?';
+  @override
   String dropRejected(String names) =>
       'Aquí só se abren ficheiros Markdown, libros EPUB e cartafoles: $names';
   @override

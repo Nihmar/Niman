@@ -2021,6 +2021,32 @@ final class BelarusianStrings extends Strings {
   @override
   String get notionImportFailed => 'Не ўдалося імпартаваць экспарт Notion';
   @override
+  String get icsImportTitle => 'Імпарт падзей з файла .ics';
+  @override
+  String get icsExportTitle => 'Экспарт падзей у файл .ics';
+  @override
+  String icsImported(int count) => 'Імпартавана падзей: $count';
+  @override
+  String icsDuplicates(int count) => 'Ужо ў календары: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Паўторныя падзеі, запісаныя па днях: $events, усяго падзей: $lines';
+  @override
+  String icsUnsupported(int count) =>
+      'Паўторныя падзеі толькі ў першы дзень: $count';
+  @override
+  String icsSkipped(int count) => 'Прапушчана: $count';
+  @override
+  String get icsImportFailed => 'Не ўдалося імпартаваць гэты файл';
+  @override
+  String icsExported(int count) => 'Экспартавана падзей: $count';
+  @override
+  String get icsExportAll => 'Усе падзеі';
+  @override
+  String get icsExportRange => 'Выбраць перыяд…';
+  @override
+  String get icsExportQuestion => 'Якія падзеі экспартаваць?';
+  @override
   String dropRejected(String names) =>
       'Тут адкрываюцца толькі файлы Markdown, кнігі EPUB і папкі: $names';
   @override

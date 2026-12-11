@@ -15,7 +15,7 @@ Settings is split into areas, grouped by what they change: **App**
 recognition, dictionaries, export, updates, diagnostics),
 the open **Library** (features, folders, journal, study, navigation, trash and history, sync,
 transcription, reminders), and **Maintenance** (re-index, rebuild the index, import a Notion
-export or a folder, convert an EPUB or an HTML file to Markdown, switch
+export or a folder, import or export the calendar's events as `.ics` (see [journal](journal.md#import-and-export-ics)), convert an EPUB or an HTML file to Markdown, switch
 or close the library; in the settings window only the two library rows,
 switch and close, are left out, since the rail's library window switches
 and closes).

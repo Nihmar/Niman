@@ -2016,6 +2016,32 @@ final class LatvianStrings extends Strings {
   @override
   String get notionImportFailed => 'Neizdevās importēt Notion eksportu';
   @override
+  String get icsImportTitle => 'Importēt notikumus no .ics faila';
+  @override
+  String get icsExportTitle => 'Eksportēt notikumus kā .ics failu';
+  @override
+  String icsImported(int count) => 'Importēti notikumi: $count';
+  @override
+  String icsDuplicates(int count) => 'Jau kalendārā: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Atkārtoti notikumi, uzrakstīti pa dienām: $events, kopā $lines notikumi';
+  @override
+  String icsUnsupported(int count) =>
+      'Atkārtoti notikumi tikai pirmajā dienā: $count';
+  @override
+  String icsSkipped(int count) => 'Izlaisti: $count';
+  @override
+  String get icsImportFailed => 'Šo failu neizdevās importēt';
+  @override
+  String icsExported(int count) => 'Eksportēti notikumi: $count';
+  @override
+  String get icsExportAll => 'Visi notikumi';
+  @override
+  String get icsExportRange => 'Izvēlēties periodu…';
+  @override
+  String get icsExportQuestion => 'Kurus notikumus eksportēt?';
+  @override
   String dropRejected(String names) =>
       'Šeit atveras tikai Markdown faili, EPUB grāmatas un mapes: $names';
   @override

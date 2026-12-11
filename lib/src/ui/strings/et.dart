@@ -2003,6 +2003,33 @@ final class EstonianStrings extends Strings {
   @override
   String get notionImportFailed => 'Notioni eksporti ei õnnestunud importida';
   @override
+  String get icsImportTitle => 'Impordi sündmused .ics-failist';
+  @override
+  String get icsExportTitle => 'Ekspordi sündmused .ics-failina';
+  @override
+  String icsImported(int count) => 'Imporditud sündmusi: $count';
+  @override
+  String icsDuplicates(int count) => 'Juba kalendris: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Päev-päevalt kirjutatud korduvad sündmused: $events, kokku $lines '
+      'sündmust';
+  @override
+  String icsUnsupported(int count) =>
+      'Korduvad sündmused ainult esimesel päeval: $count';
+  @override
+  String icsSkipped(int count) => 'Välja jäetud: $count';
+  @override
+  String get icsImportFailed => 'Seda faili ei õnnestunud importida';
+  @override
+  String icsExported(int count) => 'Eksporditud sündmusi: $count';
+  @override
+  String get icsExportAll => 'Kõik sündmused';
+  @override
+  String get icsExportRange => 'Vali ajavahemik…';
+  @override
+  String get icsExportQuestion => 'Milliseid sündmusi eksportida?';
+  @override
   String dropRejected(String names) =>
       'Siin avanevad ainult Markdowni failid, EPUB-raamatud ja kaustad: $names';
   @override

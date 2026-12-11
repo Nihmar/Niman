@@ -2031,6 +2031,33 @@ final class SwedishStrings extends Strings {
   @override
   String get notionImportFailed => 'Notion-exporten kunde inte importeras';
   @override
+  String get icsImportTitle => 'Importera händelser från en .ics-fil';
+  @override
+  String get icsExportTitle => 'Exportera händelser som en .ics-fil';
+  @override
+  String icsImported(int count) => 'Importerade händelser: $count';
+  @override
+  String icsDuplicates(int count) => 'Redan i kalendern: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Återkommande händelser skrivna dag för dag: $events, som $lines '
+      'händelser';
+  @override
+  String icsUnsupported(int count) =>
+      'Återkommande händelser bara första dagen: $count';
+  @override
+  String icsSkipped(int count) => 'Utelämnade: $count';
+  @override
+  String get icsImportFailed => 'Filen kunde inte importeras';
+  @override
+  String icsExported(int count) => 'Exporterade händelser: $count';
+  @override
+  String get icsExportAll => 'Alla händelser';
+  @override
+  String get icsExportRange => 'Välj en period…';
+  @override
+  String get icsExportQuestion => 'Vilka händelser vill du exportera?';
+  @override
   String dropRejected(String names) =>
       'Här öppnas bara Markdown-filer, EPUB-böcker och mappar: $names';
   @override

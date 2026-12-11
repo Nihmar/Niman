@@ -2002,6 +2002,32 @@ final class EnglishStrings extends Strings {
   @override
   String get notionImportFailed => 'Could not import the Notion export';
   @override
+  String get icsImportTitle => 'Import events from an .ics file';
+  @override
+  String get icsExportTitle => 'Export events as an .ics file';
+  @override
+  String icsImported(int count) => 'Events imported: $count';
+  @override
+  String icsDuplicates(int count) => 'Already in the calendar: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Repeating events written day by day: $events, as $lines events';
+  @override
+  String icsUnsupported(int count) =>
+      'Repeating events kept on their first day only: $count';
+  @override
+  String icsSkipped(int count) => 'Left out: $count';
+  @override
+  String get icsImportFailed => 'That file could not be imported';
+  @override
+  String icsExported(int count) => 'Events exported: $count';
+  @override
+  String get icsExportAll => 'All events';
+  @override
+  String get icsExportRange => 'Choose a range…';
+  @override
+  String get icsExportQuestion => 'Which events do you want to export?';
+  @override
   String dropRejected(String names) =>
       'Only Markdown files, EPUB books and folders open here: $names';
   @override

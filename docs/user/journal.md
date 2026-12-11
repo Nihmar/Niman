@@ -145,6 +145,44 @@ read.
 The **Events today** tile on the Home shows today's goals over its
 events, and opens the journal on that day.
 
+## Import and export (.ics)
+
+**Settings → Maintenance → Import events from an .ics file** adds the
+events of a calendar file — from Google Calendar, Apple Calendar,
+Outlook, Thunderbird — to `calendar.txt`; **Export events as an .ics
+file** writes them out, all of them or the days of a range you pick (a
+repeating event is in a range when one of its days is).
+
+An import only adds. Every line of `calendar.txt` it does not need to touch
+keeps its bytes, an event already in the file (the same day, time and
+text) is not written twice, so importing the same file again adds nothing,
+and a day with no line gets one in date order. What it reads of an event:
+its day, its time and end, its title (a `.` or `;` that would close the
+event early is dropped from it), the days it skips, and its first alarm
+before the start as `rem:`. The description, the place and the guests are
+not kept.
+
+- **Times**: a time ending in `Z` is converted to this device's clock; a
+  time with a zone name, or none, is read as the clock on the wall there —
+  Niman has no time zone database, so an event in another zone keeps the
+  hour it was written with. An event that ends on another day is written
+  with its start alone; an all-day event of several days is one line a day.
+- **Repeating events** become a `rec:` where the file has one for the rule:
+  every N days, weeks (on listed weekdays), months (on the day it starts
+  on, up to the 28th, or on its second Tuesday, last Friday…) and years,
+  with `UNTIL` or `COUNT` as `until:` and `EXDATE` as `except:`; an
+  occurrence the file changed takes its day out of the series. A rule the
+  file cannot say — a day of the month other than the start's, several of
+  them, the 31st — is **written day by day** over the next year (at most
+  500 days), and the import says how many events that came to. A rule
+  Niman cannot read at all (an hourly one, a position in the set, a week
+  number) is kept on its first day, and the import says so too.
+- **Export**: a time is written as the clock on the line, floating, or UTC
+  when the line says `Z`; `rec:`, `until:` and `except:` are an `RRULE`
+  and `EXDATE`, a `rem:` an alarm. Goals — a week's, a month's, a year's —
+  are not events and are left out; every N business days (`rec:3b`) has no
+  `.ics` rule and is written once.
+
 ## Recurring events
 
 An event repeats when its line says so, with the same `rec:` a task uses:

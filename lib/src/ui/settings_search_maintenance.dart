@@ -39,6 +39,22 @@ List<SettingsSearchEntry> maintenanceSearchEntries(
       onHome: true,
     ),
     SettingsSearchEntry(
+      title: AppStrings.icsImportTitle,
+      area: maintenance,
+      rowKey: SettingsKeys.icsImport,
+      value: scope.noValue,
+      open: () => scope.flashHome(SettingsKeys.icsImport),
+      onHome: true,
+    ),
+    SettingsSearchEntry(
+      title: AppStrings.icsExportTitle,
+      area: maintenance,
+      rowKey: SettingsKeys.icsExport,
+      value: scope.noValue,
+      open: () => scope.flashHome(SettingsKeys.icsExport),
+      onHome: true,
+    ),
+    SettingsSearchEntry(
       title: AppStrings.importFolderSettingsTitle,
       area: maintenance,
       rowKey: SettingsKeys.importFolder,

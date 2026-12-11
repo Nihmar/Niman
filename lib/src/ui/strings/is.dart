@@ -2022,6 +2022,33 @@ final class IcelandicStrings extends Strings {
   String get notionImportFailed =>
       'Ekki tókst að flytja inn Notion-útflutninginn';
   @override
+  String get icsImportTitle => 'Flytja inn viðburði úr .ics skrá';
+  @override
+  String get icsExportTitle => 'Flytja út viðburði sem .ics skrá';
+  @override
+  String icsImported(int count) => 'Innfluttir viðburðir: $count';
+  @override
+  String icsDuplicates(int count) => 'Þegar í dagatalinu: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Endurtekin viðburðir skrifaðir dag fyrir dag: $events, sem $lines '
+      'viðburðir';
+  @override
+  String icsUnsupported(int count) =>
+      'Endurtekin viðburðir aðeins á fyrsta degi: $count';
+  @override
+  String icsSkipped(int count) => 'Sleppt: $count';
+  @override
+  String get icsImportFailed => 'Ekki tókst að flytja þá skrá inn';
+  @override
+  String icsExported(int count) => 'Útfluttir viðburðir: $count';
+  @override
+  String get icsExportAll => 'Allir viðburðir';
+  @override
+  String get icsExportRange => 'Veldu tímabil…';
+  @override
+  String get icsExportQuestion => 'Hvaða viðburði viltu flytja út?';
+  @override
   String dropRejected(String names) =>
       'Hér opnast aðeins Markdown-skrár, EPUB-bækur og möppur: $names';
   @override

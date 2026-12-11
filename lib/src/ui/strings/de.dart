@@ -2057,6 +2057,33 @@ final class GermanStrings extends Strings {
   String get notionImportFailed =>
       'Notion-Export konnte nicht importiert werden';
   @override
+  String get icsImportTitle => 'Termine aus einer .ics-Datei importieren';
+  @override
+  String get icsExportTitle => 'Termine als .ics-Datei exportieren';
+  @override
+  String icsImported(int count) => 'Importierte Termine: $count';
+  @override
+  String icsDuplicates(int count) => 'Schon im Kalender: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Wiederkehrende Termine Tag für Tag geschrieben: $events, als $lines '
+      'Termine';
+  @override
+  String icsUnsupported(int count) =>
+      'Wiederkehrende Termine nur am ersten Tag: $count';
+  @override
+  String icsSkipped(int count) => 'Ausgelassen: $count';
+  @override
+  String get icsImportFailed => 'Diese Datei konnte nicht importiert werden';
+  @override
+  String icsExported(int count) => 'Exportierte Termine: $count';
+  @override
+  String get icsExportAll => 'Alle Termine';
+  @override
+  String get icsExportRange => 'Zeitraum wählen …';
+  @override
+  String get icsExportQuestion => 'Welche Termine exportieren?';
+  @override
   String dropRejected(String names) =>
       'Hier öffnen sich nur Markdown-Dateien, EPUB-Bücher und Ordner: $names';
   @override

@@ -2039,6 +2039,33 @@ final class FinnishStrings extends Strings {
   @override
   String get notionImportFailed => 'Notion-vientiä ei voitu tuoda';
   @override
+  String get icsImportTitle => 'Tuo tapahtumat .ics-tiedostosta';
+  @override
+  String get icsExportTitle => 'Vie tapahtumat .ics-tiedostoon';
+  @override
+  String icsImported(int count) => 'Tuodut tapahtumat: $count';
+  @override
+  String icsDuplicates(int count) => 'Jo kalenterissa: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Päivä päivältä kirjoitetut toistuvat tapahtumat: $events, yhteensä '
+      '$lines tapahtumaa';
+  @override
+  String icsUnsupported(int count) =>
+      'Toistuvat tapahtumat vain ensimmäiselle päivälle: $count';
+  @override
+  String icsSkipped(int count) => 'Jätetty pois: $count';
+  @override
+  String get icsImportFailed => 'Tiedostoa ei voitu tuoda';
+  @override
+  String icsExported(int count) => 'Viedyt tapahtumat: $count';
+  @override
+  String get icsExportAll => 'Kaikki tapahtumat';
+  @override
+  String get icsExportRange => 'Valitse aikaväli…';
+  @override
+  String get icsExportQuestion => 'Mitkä tapahtumat viedään?';
+  @override
   String dropRejected(String names) =>
       'Täällä avautuvat vain Markdown-tiedostot, EPUB-kirjat ja kansiot: '
       '$names';

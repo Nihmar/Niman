@@ -2017,6 +2017,32 @@ final class CroatianStrings extends Strings {
   @override
   String get notionImportFailed => 'Notion izvoz se nije mogao uvesti';
   @override
+  String get icsImportTitle => 'Uvezi događaje iz .ics datoteke';
+  @override
+  String get icsExportTitle => 'Izvezi događaje kao .ics datoteku';
+  @override
+  String icsImported(int count) => 'Uvezeni događaji: $count';
+  @override
+  String icsDuplicates(int count) => 'Već u kalendaru: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Ponavljajući događaji ispisani dan po dan: $events, kao $lines događaja';
+  @override
+  String icsUnsupported(int count) =>
+      'Ponavljajući događaji samo prvog dana: $count';
+  @override
+  String icsSkipped(int count) => 'Izostavljeno: $count';
+  @override
+  String get icsImportFailed => 'Ta se datoteka nije mogla uvesti';
+  @override
+  String icsExported(int count) => 'Izvezeni događaji: $count';
+  @override
+  String get icsExportAll => 'Svi događaji';
+  @override
+  String get icsExportRange => 'Odaberi raspon…';
+  @override
+  String get icsExportQuestion => 'Koje događaje izvesti?';
+  @override
   String dropRejected(String names) =>
       'Ovdje se otvaraju samo Markdown datoteke, EPUB knjige i mape: $names';
   @override

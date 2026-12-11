@@ -1218,6 +1218,18 @@ abstract base class Strings {
 
   /// A Notion export that could not be imported (#381).
   String get notionImportFailed;
+  String get icsImportTitle;
+  String get icsExportTitle;
+  String icsImported(int count);
+  String icsDuplicates(int count);
+  String icsExpanded(int events, int lines);
+  String icsUnsupported(int count);
+  String icsSkipped(int count);
+  String get icsImportFailed;
+  String icsExported(int count);
+  String get icsExportAll;
+  String get icsExportRange;
+  String get icsExportQuestion;
   String dropRejected(String names);
   String importFolderTitle(String name);
   String importFolderBody(int count);

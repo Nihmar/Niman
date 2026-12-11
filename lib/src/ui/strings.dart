@@ -1362,6 +1362,19 @@ final class AppStrings {
   static String get importFolderAction => _s.importFolderAction;
   static String get notionImportTitle => _s.notionImportTitle;
   static String get notionImportFailed => _s.notionImportFailed;
+  static String get icsImportTitle => _s.icsImportTitle;
+  static String get icsExportTitle => _s.icsExportTitle;
+  static String icsImported(int count) => _s.icsImported(count);
+  static String icsDuplicates(int count) => _s.icsDuplicates(count);
+  static String icsExpanded(int events, int lines) =>
+      _s.icsExpanded(events, lines);
+  static String icsUnsupported(int count) => _s.icsUnsupported(count);
+  static String icsSkipped(int count) => _s.icsSkipped(count);
+  static String get icsImportFailed => _s.icsImportFailed;
+  static String icsExported(int count) => _s.icsExported(count);
+  static String get icsExportAll => _s.icsExportAll;
+  static String get icsExportRange => _s.icsExportRange;
+  static String get icsExportQuestion => _s.icsExportQuestion;
   static String dropRejected(String names) => _s.dropRejected(names);
   static String importFolderTitle(String name) => _s.importFolderTitle(name);
   static String importFolderBody(int count) => _s.importFolderBody(count);
