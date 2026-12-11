@@ -641,6 +641,8 @@ final class SpanishStrings extends Strings {
   @override
   String get audioPause => 'Pausa';
   @override
+  String get audioSpeed => 'Velocidad de reproducción';
+  @override
   String get audioEditTitle => 'Editar título';
   @override
   String get audioTitleHint => 'Título de esta grabación…';

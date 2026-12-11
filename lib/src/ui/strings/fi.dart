@@ -635,6 +635,8 @@ final class FinnishStrings extends Strings {
   @override
   String get audioPause => 'Tauko';
   @override
+  String get audioSpeed => 'Toistonopeus';
+  @override
   String get audioEditTitle => 'Muokkaa otsikkoa';
   @override
   String get audioTitleHint => 'Anna tallenteelle otsikko…';

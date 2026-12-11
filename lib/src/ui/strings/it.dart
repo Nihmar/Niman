@@ -645,6 +645,8 @@ final class ItalianStrings extends Strings {
   @override
   String get audioPause => 'Pausa';
   @override
+  String get audioSpeed => 'Velocità di riproduzione';
+  @override
   String get audioEditTitle => 'Modifica titolo';
   @override
   String get audioTitleHint => 'Dai un titolo alla registrazione…';

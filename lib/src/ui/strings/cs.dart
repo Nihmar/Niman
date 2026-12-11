@@ -634,6 +634,8 @@ final class CzechStrings extends Strings {
   @override
   String get audioPause => 'Pozastavit';
   @override
+  String get audioSpeed => 'Rychlost přehrávání';
+  @override
   String get audioEditTitle => 'Upravit název';
   @override
   String get audioTitleHint => 'Název této nahrávky…';

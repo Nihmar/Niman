@@ -651,6 +651,8 @@ final class GreekStrings extends Strings {
   @override
   String get audioPause => 'Παύση';
   @override
+  String get audioSpeed => 'Ταχύτητα αναπαραγωγής';
+  @override
   String get audioEditTitle => 'Επεξεργασία τίτλου';
   @override
   String get audioTitleHint => 'Τίτλος ηχογράφησης…';

@@ -636,6 +636,8 @@ final class SlovakStrings extends Strings {
   @override
   String get audioPause => 'Pozastaviť';
   @override
+  String get audioSpeed => 'Rýchlosť prehrávania';
+  @override
   String get audioEditTitle => 'Upraviť názov';
   @override
   String get audioTitleHint => 'Názov tejto nahrávky…';

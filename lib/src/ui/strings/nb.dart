@@ -633,6 +633,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get audioPause => 'Pause';
   @override
+  String get audioSpeed => 'Avspillingshastighet';
+  @override
   String get audioEditTitle => 'Rediger tittel';
   @override
   String get audioTitleHint => 'Gi opptaket en tittel…';

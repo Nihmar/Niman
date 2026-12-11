@@ -645,6 +645,8 @@ final class RomanianStrings extends Strings {
   @override
   String get audioPause => 'Pauză';
   @override
+  String get audioSpeed => 'Viteza de redare';
+  @override
   String get audioEditTitle => 'Editează titlul';
   @override
   String get audioTitleHint => 'Titlul acestei înregistrări…';

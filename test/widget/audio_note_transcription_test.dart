@@ -46,6 +46,13 @@ final class _Player implements ClipPlayer {
   Future<void> resume() async {}
   @override
   Future<void> seek(Duration position) async {}
+  final speeds = <double>[];
+
+  @override
+  Future<void> setSpeed(double rate) async {
+    speeds.add(rate);
+  }
+
   @override
   Future<void> stop() async {}
   @override
@@ -177,6 +184,7 @@ void main() {
               recorder: _Recorder(),
               player: _Player(),
               readLengths: (_) async => const {},
+              readPeaks: (_) async => const {},
               transcriptionModels: models,
               transcriptionQueue: queue,
             ),

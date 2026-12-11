@@ -638,6 +638,8 @@ final class SwedishStrings extends Strings {
   @override
   String get audioPause => 'Pausa';
   @override
+  String get audioSpeed => 'Uppspelningshastighet';
+  @override
   String get audioEditTitle => 'Redigera titel';
   @override
   String get audioTitleHint => 'Ge inspelningen en titel…';

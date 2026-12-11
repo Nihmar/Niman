@@ -506,6 +506,7 @@ final class AppStrings {
   static String get audioDeleteNote => _s.audioDeleteNote;
   static String get audioEditNote => _s.audioEditNote;
   static String get audioPause => _s.audioPause;
+  static String get audioSpeed => _s.audioSpeed;
   static String get audioEditTitle => _s.audioEditTitle;
   static String get audioTitleHint => _s.audioTitleHint;
   static String audioUntitled(int n) => _s.audioUntitled(n);

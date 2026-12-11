@@ -641,6 +641,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get audioPause => 'Пауза';
   @override
+  String get audioSpeed => 'Скорост на възпроизвеждане';
+  @override
   String get audioEditTitle => 'Редактиране на заглавието';
   @override
   String get audioTitleHint => 'Заглавие на записа…';

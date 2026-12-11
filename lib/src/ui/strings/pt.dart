@@ -637,6 +637,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get audioPause => 'Pausar';
   @override
+  String get audioSpeed => 'Velocidade de reprodução';
+  @override
   String get audioEditTitle => 'Editar título';
   @override
   String get audioTitleHint => 'Título desta gravação…';

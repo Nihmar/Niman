@@ -1525,7 +1525,14 @@ else in it that is not Markdown is kept as a file.
   `Recording 1`, `Recording 2`, … Each vocal bubble has a round
   play/pause button, a progress track you can tap or drag to seek, and
   the elapsed and total time (WAV lengths are read from the file before
-  playing; other formats show theirs once played). Its ⋮ menu — also
+  playing; other formats show theirs once played). A WAV clip — what the
+  app records — shows its **waveform** (#1478) in place of the plain track:
+  bars as loud as the clip is along its length, the part played in the
+  accent colour, tapped or dragged to seek; the other formats keep the plain
+  track, for the app has no decoder for them on every platform. The chip at
+  the middle of the time row is the **playback speed**: each tap goes to the
+  next of 1×, 1.25×, 1.5×, 2×, 0.5×, 0.75×, for every clip of the note, the
+  one playing included, until the note is closed. Its ⋮ menu — also
   opened by a long press or a right click — edits the title and the
   description, copies the description (a transcript or a hand-written
   comment) to the clipboard, renames the audio file (updating its link)

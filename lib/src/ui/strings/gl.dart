@@ -638,6 +638,8 @@ final class GalicianStrings extends Strings {
   @override
   String get audioPause => 'Pausa';
   @override
+  String get audioSpeed => 'Velocidade de reprodución';
+  @override
   String get audioEditTitle => 'Editar título';
   @override
   String get audioTitleHint => 'Título desta gravación…';

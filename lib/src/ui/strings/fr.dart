@@ -649,6 +649,8 @@ final class FrenchStrings extends Strings {
   @override
   String get audioPause => 'Pause';
   @override
+  String get audioSpeed => 'Vitesse de lecture';
+  @override
   String get audioEditTitle => 'Modifier le titre';
   @override
   String get audioTitleHint => 'Titre de cet enregistrement…';

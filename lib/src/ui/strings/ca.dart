@@ -642,6 +642,8 @@ final class CatalanStrings extends Strings {
   @override
   String get audioPause => 'Pausa';
   @override
+  String get audioSpeed => 'Velocitat de reproducció';
+  @override
   String get audioEditTitle => 'Edita el títol';
   @override
   String get audioTitleHint => "Títol d'aquesta gravació…";

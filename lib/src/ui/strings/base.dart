@@ -340,6 +340,9 @@ abstract base class Strings {
   String get audioDeleteNote;
   String get audioEditNote;
   String get audioPause;
+
+  /// The tooltip of the chip that sets how fast clips play (#1478).
+  String get audioSpeed;
   String get audioEditTitle;
   String get audioTitleHint;
   String audioUntitled(int n);

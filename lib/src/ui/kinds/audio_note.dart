@@ -11,6 +11,7 @@ import 'package:niman/src/core/settings/library_settings.dart'
 import 'package:niman/src/frontmatter/note_kind.dart';
 import 'package:niman/src/library/audio_import.dart';
 import 'package:niman/src/library/wav_duration.dart';
+import 'package:niman/src/library/wav_peaks.dart';
 import 'package:niman/src/transcription/open_audio_notes.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
 import 'package:niman/src/transcription/transcription_queue.dart';
@@ -98,6 +99,7 @@ class AudioNoteView extends StatefulWidget {
     this.renameAudio,
     this.newRecordPath,
     this.readLengths,
+    this.readPeaks,
     this.transcriptionModels,
     this.transcriptionQueue,
     this.openAudioNotes,
@@ -152,6 +154,11 @@ class AudioNoteView extends StatefulWidget {
   /// tests inject a seam (it runs an isolate).
   final Future<Map<String, Duration>> Function(List<String> absolutePaths)?
   readLengths;
+
+  /// Reads clip waveforms from their files (default [readWavPeaks]); tests
+  /// inject a seam (it runs an isolate).
+  final Future<Map<String, List<double>>> Function(List<String> absolutePaths)?
+  readPeaks;
 
   /// The installation's transcription models; with [transcriptionQueue],
   /// enables the clips' Transcribe action (null for both hides it).
@@ -263,6 +270,16 @@ class _AudioNoteViewState extends State<AudioNoteView>
           if (_probed.add(_absoluteOf(clip.target))) _absoluteOf(clip.target),
     ];
     if (paths.isEmpty) return;
+    final readPeaks = widget.readPeaks ?? readWavPeaks;
+    unawaited(
+      readPeaks(paths).then(
+        (peaks) {
+          if (mounted) _playback.learnPeaks(peaks);
+        },
+        // A waveform that cannot be read is the plain track.
+        onError: (Object _) {},
+      ),
+    );
     final read = widget.readLengths ?? readWavDurations;
     unawaited(
       read(paths).then(
@@ -471,6 +488,9 @@ class _AudioNoteViewState extends State<AudioNoteView>
           length: _playback.lengthOf(_absoluteOf(vocal.clip.target)),
           onPlay: () => _togglePlay(row, vocal.clip),
           onSeek: _playback.seekTo,
+          speed: _playback.speed,
+          onSpeed: () => unawaited(_playback.setSpeed(_playback.nextSpeed)),
+          peaks: _playback.peaksOf(_absoluteOf(vocal.clip.target)),
           onSeekTo: (at) => _playFrom(row, vocal.clip, at),
           onEditTitle: () => _editTitle(vocal),
           onEditDescription: () => _editDescription(vocal),

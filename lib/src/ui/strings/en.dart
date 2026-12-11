@@ -632,6 +632,8 @@ final class EnglishStrings extends Strings {
   @override
   String get audioPause => 'Pause';
   @override
+  String get audioSpeed => 'Playback speed';
+  @override
   String get audioEditTitle => 'Edit title';
   @override
   String get audioTitleHint => 'Title this recording…';

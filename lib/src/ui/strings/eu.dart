@@ -634,6 +634,8 @@ final class BasqueStrings extends Strings {
   @override
   String get audioPause => 'Pausatu';
   @override
+  String get audioSpeed => 'Erreprodukzio-abiadura';
+  @override
   String get audioEditTitle => 'Editatu izenburua';
   @override
   String get audioTitleHint => 'Grabazio honen izenburua…';

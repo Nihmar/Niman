@@ -641,6 +641,8 @@ final class PolishStrings extends Strings {
   @override
   String get audioPause => 'Wstrzymaj';
   @override
+  String get audioSpeed => 'Prędkość odtwarzania';
+  @override
   String get audioEditTitle => 'Edytuj tytuł';
   @override
   String get audioTitleHint => 'Tytuł tego nagrania…';

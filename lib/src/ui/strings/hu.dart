@@ -637,6 +637,8 @@ final class HungarianStrings extends Strings {
   @override
   String get audioPause => 'Szünet';
   @override
+  String get audioSpeed => 'Lejátszási sebesség';
+  @override
   String get audioEditTitle => 'Cím szerkesztése';
   @override
   String get audioTitleHint => 'A felvétel címe…';

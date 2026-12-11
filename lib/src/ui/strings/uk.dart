@@ -634,6 +634,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get audioPause => 'Пауза';
   @override
+  String get audioSpeed => 'Швидкість відтворення';
+  @override
   String get audioEditTitle => 'Редагувати назву';
   @override
   String get audioTitleHint => 'Назва цього запису…';

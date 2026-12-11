@@ -629,6 +629,8 @@ final class LatvianStrings extends Strings {
   @override
   String get audioPause => 'Pauze';
   @override
+  String get audioSpeed => 'Atskaņošanas ātrums';
+  @override
   String get audioEditTitle => 'Rediģēt nosaukumu';
   @override
   String get audioTitleHint => 'Ieraksta nosaukums…';

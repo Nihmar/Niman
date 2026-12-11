@@ -597,6 +597,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get audioPause => '一時停止';
   @override
+  String get audioSpeed => '再生速度';
+  @override
   String get audioEditTitle => 'タイトルを編集';
   @override
   String get audioTitleHint => 'この録音のタイトル…';

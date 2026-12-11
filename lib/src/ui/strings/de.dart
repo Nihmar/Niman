@@ -641,6 +641,8 @@ final class GermanStrings extends Strings {
   @override
   String get audioPause => 'Pause';
   @override
+  String get audioSpeed => 'Wiedergabegeschwindigkeit';
+  @override
   String get audioEditTitle => 'Titel bearbeiten';
   @override
   String get audioTitleHint => 'Titel für diese Aufnahme…';

@@ -14,7 +14,9 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/ui/kinds/audio_chat_list.dart';
 import 'package:niman/src/ui/kinds/audio_note.dart';
 import 'package:niman/src/ui/kinds/audio_player.dart';
+import 'package:niman/src/ui/kinds/audio_progress_bar.dart';
 import 'package:niman/src/ui/kinds/audio_recorder.dart';
+import 'package:niman/src/ui/kinds/audio_waveform.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -92,6 +94,13 @@ final class _FakePlayer implements ClipPlayer {
     seeks.add(position);
   }
 
+  final speeds = <double>[];
+
+  @override
+  Future<void> setSpeed(double rate) async {
+    speeds.add(rate);
+  }
+
   @override
   Future<void> stop() async {
     stops++;
@@ -126,6 +135,7 @@ Future<void> _pump(
   Future<String?> Function()? pickAudioPath,
   Future<String> Function(String, String)? renameAudio,
   Map<String, Duration> lengths = const {},
+  Map<String, List<double>> peaks = const {},
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -145,6 +155,9 @@ Future<void> _pump(
           newRecordPath: () async => p.join('tmp', 'rec.wav'),
           readLengths: (paths) async => {
             for (final path in paths) path: ?lengths[p.basename(path)],
+          },
+          readPeaks: (paths) async => {
+            for (final path in paths) path: ?peaks[p.basename(path)],
           },
         ),
       ),
@@ -199,6 +212,7 @@ final class _LiveAudioNoteState extends State<_LiveAudioNote> {
     importAudio: (_, _) async => p.join('assets', 'imported.wav'),
     newRecordPath: () async => p.join('tmp', 'rec.wav'),
     readLengths: (_) async => const <String, Duration>{},
+    readPeaks: (_) async => const <String, List<double>>{},
   );
 }
 
@@ -373,6 +387,77 @@ void main() {
     expect(find.byKey(const Key('audio-record-button')), findsOneWidget);
   });
 
+  testWidgets('a clip with a known loudness draws its waveform (#1478)', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      text: '---\ntype: audio\n---\n![](assets/a.wav)\n\n![](assets/b.mp3)\n',
+      edits: [],
+      lengths: {'a.wav': const Duration(seconds: 10)},
+      peaks: {
+        'a.wav': [for (var i = 0; i < 64; i++) (i % 8) / 8],
+      },
+    );
+    await tester.pump();
+    expect(find.byType(AudioWaveform), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('audio-progress-0')),
+        matching: find.byType(CustomPaint),
+      ),
+      findsWidgets,
+    );
+    // A clip whose loudness is not known keeps the plain track.
+    expect(find.byType(AudioProgressBar), findsOneWidget);
+  });
+
+  testWidgets('a waveform is tapped to seek, like the track (#1478)', (
+    tester,
+  ) async {
+    final player = _FakePlayer();
+    await _pump(
+      tester,
+      text: '---\ntype: audio\n---\n![](assets/a.wav)\n',
+      edits: [],
+      player: player,
+      lengths: {'a.wav': const Duration(seconds: 10)},
+      peaks: {'a.wav': List.filled(64, 0.5)},
+    );
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('audio-play-0')));
+    await tester.pump();
+    final box = tester.getRect(find.byKey(const ValueKey('audio-progress-0')));
+    await tester.tapAt(box.center);
+    await tester.pump();
+    expect(player.seeks.single.inSeconds, closeTo(5, 1));
+  });
+
+  testWidgets('the speed chip goes round the speeds, and the player follows '
+      '(#1478)', (tester) async {
+    final player = _FakePlayer();
+    await _pump(
+      tester,
+      text: '---\ntype: audio\n---\n![](assets/a.wav)\n',
+      edits: [],
+      player: player,
+    );
+    await tester.tap(find.byKey(const ValueKey('audio-play-0')));
+    await tester.pump();
+    expect(find.text('1\u00D7'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('audio-speed-0')));
+    await tester.pump();
+    expect(find.text('1.25\u00D7'), findsOneWidget);
+    expect(player.speeds, [1.25]);
+    for (var i = 0; i < 5; i++) {
+      await tester.tap(find.byKey(const ValueKey('audio-speed-0')));
+      await tester.pump();
+    }
+    // Round the six speeds and back to as recorded.
+    expect(find.text('1\u00D7'), findsOneWidget);
+    expect(player.speeds, [1.25, 1.5, 2, 0.5, 0.75, 1]);
+  });
+
   testWidgets('clips read their title or a numbered name, and their length', (
     tester,
   ) async {
@@ -469,6 +554,7 @@ void main() {
           recorder: _FakeRecorder(),
           player: player,
           readLengths: (_) async => const {},
+          readPeaks: (_) async => const {},
         ),
       ),
     );

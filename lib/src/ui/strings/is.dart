@@ -632,6 +632,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get audioPause => 'Gera hlé';
   @override
+  String get audioSpeed => 'Spilunarhraði';
+  @override
   String get audioEditTitle => 'Breyta titli';
   @override
   String get audioTitleHint => 'Titill upptökunnar…';

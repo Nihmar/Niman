@@ -627,6 +627,8 @@ final class TurkishStrings extends Strings {
   @override
   String get audioPause => 'Duraklat';
   @override
+  String get audioSpeed => 'Oynatma hızı';
+  @override
   String get audioEditTitle => 'Başlığı düzenle';
   @override
   String get audioTitleHint => 'Bu kayda bir başlık ver…';

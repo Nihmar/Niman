@@ -634,6 +634,8 @@ final class DanishStrings extends Strings {
   @override
   String get audioPause => 'Pause';
   @override
+  String get audioSpeed => 'Afspilningshastighed';
+  @override
   String get audioEditTitle => 'Rediger titel';
   @override
   String get audioTitleHint => 'Giv optagelsen en titel…';

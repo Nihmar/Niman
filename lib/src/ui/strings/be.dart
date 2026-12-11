@@ -633,6 +633,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get audioPause => 'Паўза';
   @override
+  String get audioSpeed => 'Хуткасць прайгравання';
+  @override
   String get audioEditTitle => 'Рэдагаваць назву';
   @override
   String get audioTitleHint => 'Назва гэтага запісу…';

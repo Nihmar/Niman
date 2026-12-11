@@ -637,6 +637,8 @@ final class SerbianStrings extends Strings {
   @override
   String get audioPause => 'Пауза';
   @override
+  String get audioSpeed => 'Брзина репродукције';
+  @override
   String get audioEditTitle => 'Уреди наслов';
   @override
   String get audioTitleHint => 'Наслов овог снимка…';

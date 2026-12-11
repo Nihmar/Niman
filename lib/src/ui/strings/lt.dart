@@ -633,6 +633,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get audioPause => 'Pristabdyti';
   @override
+  String get audioSpeed => 'Atkūrimo greitis';
+  @override
   String get audioEditTitle => 'Redaguoti pavadinimą';
   @override
   String get audioTitleHint => 'Įrašo pavadinimas…';

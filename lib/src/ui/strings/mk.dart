@@ -640,6 +640,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get audioPause => 'Пауза';
   @override
+  String get audioSpeed => 'Брзина на репродукција';
+  @override
   String get audioEditTitle => 'Уреди наслов';
   @override
   String get audioTitleHint => 'Наслов на снимката…';

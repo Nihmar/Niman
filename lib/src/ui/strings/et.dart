@@ -629,6 +629,8 @@ final class EstonianStrings extends Strings {
   @override
   String get audioPause => 'Paus';
   @override
+  String get audioSpeed => 'Taasesituskiirus';
+  @override
   String get audioEditTitle => 'Muuda pealkirja';
   @override
   String get audioTitleHint => 'Anna salvestisele pealkiri…';

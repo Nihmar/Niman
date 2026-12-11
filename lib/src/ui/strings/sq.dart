@@ -635,6 +635,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get audioPause => 'Pauzë';
   @override
+  String get audioSpeed => 'Shpejtësia e luajtjes';
+  @override
   String get audioEditTitle => 'Ndrysho titullin';
   @override
   String get audioTitleHint => 'Titulli i këtij regjistrimi…';

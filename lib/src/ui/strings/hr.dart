@@ -636,6 +636,8 @@ final class CroatianStrings extends Strings {
   @override
   String get audioPause => 'Pauza';
   @override
+  String get audioSpeed => 'Brzina reprodukcije';
+  @override
   String get audioEditTitle => 'Uredi naslov';
   @override
   String get audioTitleHint => 'Naslov ove snimke…';

@@ -639,6 +639,8 @@ final class BosnianStrings extends Strings {
   @override
   String get audioPause => 'Pauza';
   @override
+  String get audioSpeed => 'Brzina reprodukcije';
+  @override
   String get audioEditTitle => 'Uredi naslov';
   @override
   String get audioTitleHint => 'Naslov ovog snimka…';

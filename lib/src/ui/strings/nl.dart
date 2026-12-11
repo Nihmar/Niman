@@ -640,6 +640,8 @@ final class DutchStrings extends Strings {
   @override
   String get audioPause => 'Pauzeren';
   @override
+  String get audioSpeed => 'Afspeelsnelheid';
+  @override
   String get audioEditTitle => 'Titel bewerken';
   @override
   String get audioTitleHint => 'Titel voor deze opname…';

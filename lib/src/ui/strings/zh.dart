@@ -590,6 +590,8 @@ final class ChineseStrings extends Strings {
   @override
   String get audioPause => '暂停';
   @override
+  String get audioSpeed => '播放速度';
+  @override
   String get audioEditTitle => '编辑标题';
   @override
   String get audioTitleHint => '为这段录音添加标题…';

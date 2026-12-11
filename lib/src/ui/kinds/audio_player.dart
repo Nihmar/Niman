@@ -23,6 +23,9 @@ abstract interface class ClipPlayer {
   /// Moves the playback to [position].
   Future<void> seek(Duration position);
 
+  /// Sets how fast clips play, 1 being as recorded (#1478): 0.5 to 2.
+  Future<void> setSpeed(double rate);
+
   /// Stops the playback.
   Future<void> stop();
 

@@ -639,6 +639,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get audioPause => 'Premor';
   @override
+  String get audioSpeed => 'Hitrost predvajanja';
+  @override
   String get audioEditTitle => 'Uredi naslov';
   @override
   String get audioTitleHint => 'Naslov tega posnetka…';

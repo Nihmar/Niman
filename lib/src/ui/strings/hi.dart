@@ -625,6 +625,8 @@ final class HindiStrings extends Strings {
   @override
   String get audioPause => 'रोकें';
   @override
+  String get audioSpeed => 'प्लेबैक गति';
+  @override
   String get audioEditTitle => 'शीर्षक संपादित करें';
   @override
   String get audioTitleHint => 'इस रिकॉर्डिंग का शीर्षक…';
