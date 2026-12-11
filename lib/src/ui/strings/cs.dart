@@ -1166,6 +1166,20 @@ final class CzechStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' (nepodařilo se zapsat: $failed)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Nadpis "$from" je nyní "$to": aktualizovat odkazy v poznámkách: $notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Přejmenované nadpisy ($headings): aktualizovat odkazy v poznámkách: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Aktualizovat odkazy';
+  @override
+  String headingLinksDone(int notes) =>
+      'Odkazy aktualizovány v poznámkách: $notes';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Odkaz nebyl nalezen';

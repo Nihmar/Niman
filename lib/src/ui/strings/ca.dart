@@ -1177,6 +1177,21 @@ final class CatalanStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => " ($failed no s'han pogut escriure)";
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'El títol "$from" ara és "$to": vols actualitzar els enllaços a $notes '
+      'nota/notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      "S'han reanomenat $headings títols: vols actualitzar els enllaços a "
+      '$notes nota/notes?';
+  @override
+  String get headingLinksUpdate => 'Actualitza els enllaços';
+  @override
+  String headingLinksDone(int notes) =>
+      'Enllaços actualitzats a $notes nota/notes';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'No s’ha trobat l’enllaç';

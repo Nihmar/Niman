@@ -6,11 +6,13 @@ import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_scan.dart';
+import 'package:niman/src/editor/outline.dart' show OutlineEntry;
 import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/app_preferences.dart';
+import 'package:niman/src/library/heading_link_rewrites.dart';
 import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/library_tree.dart';
@@ -243,6 +245,17 @@ abstract interface class NoteOperations {
     FlushOpenNotes? flushOpen,
     LinkRewriteProgress? onProgress,
   });
+
+  /// The links to the headings of the note at [path] that were renamed
+  /// between the outlines [before] and [after] (#1460): in which notes they
+  /// change, and the rewrite that follows them; null when no heading was
+  /// renamed or no link names one. The notes come from the links index, and
+  /// the rewrite is [rewriteNotes]'.
+  Future<HeadingLinkPlan?> planHeadingLinks(
+    String path,
+    List<OutlineEntry> before,
+    List<OutlineEntry> after,
+  );
 
   /// Deletes [path] (into `.trash/` while the trash toggle is on).
   Future<void> delete(String path);

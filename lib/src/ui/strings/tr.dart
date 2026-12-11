@@ -1157,6 +1157,19 @@ final class TurkishStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed yazılamadı)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      '"$from" başlığı artık "$to": bağlantılar $notes notta güncellensin mi?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings başlık yeniden adlandırıldı: bağlantılar $notes notta '
+      'güncellensin mi?';
+  @override
+  String get headingLinksUpdate => 'Bağlantıları güncelle';
+  @override
+  String headingLinksDone(int notes) => 'Bağlantılar $notes notta güncellendi';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Bağlantı bulunamadı';

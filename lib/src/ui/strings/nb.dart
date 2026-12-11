@@ -1161,6 +1161,19 @@ final class NorwegianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed kunne ikke skrives)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Overskriften "$from" heter nå "$to": oppdatere lenkene i $notes '
+      'notat(er)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings overskrifter er omdøpt: oppdatere lenkene i $notes notat(er)?';
+  @override
+  String get headingLinksUpdate => 'Oppdater lenker';
+  @override
+  String headingLinksDone(int notes) => 'Lenker oppdatert i $notes notat(er)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Lenken ble ikke funnet';

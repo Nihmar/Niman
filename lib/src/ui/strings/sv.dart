@@ -1170,6 +1170,21 @@ final class SwedishStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed kunde inte skrivas)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Rubriken "$from" heter nu "$to": uppdatera länkarna i $notes '
+      'anteckning(ar)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings rubriker fick nya namn: uppdatera länkarna i $notes '
+      'anteckning(ar)?';
+  @override
+  String get headingLinksUpdate => 'Uppdatera länkar';
+  @override
+  String headingLinksDone(int notes) =>
+      'Länkar uppdaterade i $notes anteckning(ar)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Länken hittades inte';

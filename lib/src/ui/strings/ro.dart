@@ -1182,6 +1182,21 @@ final class RomanianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed nu au putut fi scrise)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Titlul "$from" este acum "$to": actualizezi linkurile în $notes '
+      'notă/note?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings titluri au fost redenumite: actualizezi linkurile în $notes '
+      'notă/note?';
+  @override
+  String get headingLinksUpdate => 'Actualizează linkurile';
+  @override
+  String headingLinksDone(int notes) =>
+      'Linkuri actualizate în $notes notă/note';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Linkul nu a fost găsit';

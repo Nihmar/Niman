@@ -1171,6 +1171,21 @@ final class HungarianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed nem írható)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'A(z) "$from" fejléc neve most "$to": frissítsem a hivatkozásokat '
+      '$notes jegyzetben?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings fejlécet átneveztek: frissítsem a hivatkozásokat $notes '
+      'jegyzetben?';
+  @override
+  String get headingLinksUpdate => 'Hivatkozások frissítése';
+  @override
+  String headingLinksDone(int notes) =>
+      'Hivatkozások frissítve $notes jegyzetben';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'A hivatkozás nem található';

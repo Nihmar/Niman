@@ -1174,6 +1174,21 @@ final class FinnishStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed ei voitu kirjoittaa)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Otsikko "$from" on nyt "$to": päivitetäänkö linkit $notes '
+      'muistiinpanossa?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings otsikkoa nimettiin uudelleen: päivitetäänkö linkit $notes '
+      'muistiinpanossa?';
+  @override
+  String get headingLinksUpdate => 'Päivitä linkit';
+  @override
+  String headingLinksDone(int notes) =>
+      'Linkit päivitetty $notes muistiinpanossa';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Linkkiä ei löytynyt';

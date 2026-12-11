@@ -1095,6 +1095,18 @@ final class ChineseStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => '（$failed 篇无法写入）';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      '标题“$from”已改为“$to”：是否更新 $notes 篇笔记中的链接？';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '已重命名 $headings 个标题：是否更新 $notes 篇笔记中的链接？';
+  @override
+  String get headingLinksUpdate => '更新链接';
+  @override
+  String headingLinksDone(int notes) => '已更新 $notes 篇笔记中的链接';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => '未找到链接目标';

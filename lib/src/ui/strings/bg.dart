@@ -1173,6 +1173,21 @@ final class BulgarianStrings extends Strings {
   String tagRenameFailed(int failed) =>
       ' ($failed не можаха да бъдат записани)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Заглавието "$from" вече е "$to": да се обновят ли връзките в бележки: '
+      '$notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Преименувани заглавия ($headings): да се обновят ли връзките в '
+      'бележки: $notes?';
+  @override
+  String get headingLinksUpdate => 'Обнови връзките';
+  @override
+  String headingLinksDone(int notes) =>
+      'Връзките са обновени в бележки: $notes';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Връзката не е намерена';

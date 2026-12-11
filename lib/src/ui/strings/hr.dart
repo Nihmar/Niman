@@ -1165,6 +1165,20 @@ final class CroatianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' (nije bilo moguće zapisati: $failed)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Naslov "$from" sada je "$to": ažurirati poveznice u bilješkama: $notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Preimenovani naslovi ($headings): ažurirati poveznice u bilješkama: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Ažuriraj poveznice';
+  @override
+  String headingLinksDone(int notes) =>
+      'Poveznice ažurirane u bilješkama: $notes';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Veza nije pronađena';

@@ -1176,6 +1176,21 @@ final class MacedonianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' (не можеше да се запишат: $failed)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Насловот "$from" сега е "$to": да се ажурираат врските во белешки: '
+      '$notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Преименувани наслови ($headings): да се ажурираат врските во белешки: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Ажурирај врски';
+  @override
+  String headingLinksDone(int notes) =>
+      'Врските се ажурирани во белешки: $notes';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Врската не е пронајдена';

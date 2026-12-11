@@ -1178,6 +1178,21 @@ final class GermanStrings extends Strings {
   String tagRenameFailed(int failed) =>
       ' ($failed konnten nicht geschrieben werden)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Überschrift "$from" heißt jetzt "$to": Links darauf in $notes '
+      'Notiz(en) aktualisieren?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings Überschriften wurden umbenannt: Links darauf in $notes '
+      'Notiz(en) aktualisieren?';
+  @override
+  String get headingLinksUpdate => 'Links aktualisieren';
+  @override
+  String headingLinksDone(int notes) =>
+      'Links in $notes Notiz(en) aktualisiert';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Link nicht gefunden';

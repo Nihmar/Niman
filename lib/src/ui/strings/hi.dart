@@ -1153,6 +1153,18 @@ final class HindiStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed नहीं लिखे जा सके)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'शीर्षक "$from" अब "$to" है: $notes नोट में लिंक अपडेट करें?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings शीर्षकों के नाम बदले गए: $notes नोट में लिंक अपडेट करें?';
+  @override
+  String get headingLinksUpdate => 'लिंक अपडेट करें';
+  @override
+  String headingLinksDone(int notes) => '$notes नोट में लिंक अपडेट हुए';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'लिंक नहीं मिला';

@@ -1168,6 +1168,18 @@ final class SerbianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' (није могуће записати: $failed)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Наслов "$from" је сада "$to": ажурирати везе у белешкама: $notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Преименовани наслови ($headings): ажурирати везе у белешкама: $notes?';
+  @override
+  String get headingLinksUpdate => 'Ажурирај везе';
+  @override
+  String headingLinksDone(int notes) => 'Везе ажуриране у белешкама: $notes';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Веза није пронађена';

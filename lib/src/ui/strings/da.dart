@@ -1161,6 +1161,18 @@ final class DanishStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed kunne ikke skrives)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Overskriften "$from" hedder nu "$to": opdatér linkene i $notes note(r)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings overskrifter er omdøbt: opdatér linkene i $notes note(r)?';
+  @override
+  String get headingLinksUpdate => 'Opdatér links';
+  @override
+  String headingLinksDone(int notes) => 'Links opdateret i $notes note(r)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Linket blev ikke fundet';

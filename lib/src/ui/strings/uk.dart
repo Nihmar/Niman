@@ -1167,6 +1167,19 @@ final class UkrainianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' (не вдалося записати: $failed)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Заголовок "$from" тепер "$to": оновити посилання в нотатках: $notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Перейменовано заголовків: $headings. Оновити посилання в нотатках: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Оновити посилання';
+  @override
+  String headingLinksDone(int notes) => 'Посилання оновлено в нотатках: $notes';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Посилання не знайдено';

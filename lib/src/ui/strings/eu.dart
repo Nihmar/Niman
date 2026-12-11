@@ -1169,6 +1169,20 @@ final class BasqueStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed ezin izan dira idatzi)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      '"$from" izenburua orain "$to" da: eguneratu estekak $notes oharretan?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings izenburuk izena aldatu dute: eguneratu estekak $notes '
+      'oharretan?';
+  @override
+  String get headingLinksUpdate => 'Eguneratu estekak';
+  @override
+  String headingLinksDone(int notes) =>
+      'Estekak eguneratu dira $notes oharretan';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Ez da estekarik aurkitu';

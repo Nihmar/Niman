@@ -1166,6 +1166,21 @@ final class AlbanianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed nuk u shkruan dot)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Titulli "$from" tani është "$to": të përditësohen lidhjet në $notes '
+      'shënime?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'U riemërtuan $headings tituj: të përditësohen lidhjet në $notes '
+      'shënime?';
+  @override
+  String get headingLinksUpdate => 'Përditëso lidhjet';
+  @override
+  String headingLinksDone(int notes) =>
+      'Lidhjet u përditësuan në $notes shënime';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => "Lidhja s'u gjet";

@@ -1169,6 +1169,21 @@ final class GalicianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed non se puideron escribir)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'O título "$from" agora é "$to": actualizar as ligazóns en $notes '
+      'nota(s)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Renomeáronse $headings títulos: actualizar as ligazóns en $notes '
+      'nota(s)?';
+  @override
+  String get headingLinksUpdate => 'Actualizar ligazóns';
+  @override
+  String headingLinksDone(int notes) =>
+      'Ligazóns actualizadas en $notes nota(s)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Non se encontrou o enlace';

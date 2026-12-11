@@ -34,6 +34,7 @@ import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/app_preferences.dart';
 import 'package:niman/src/library/folder_spelling.dart';
+import 'package:niman/src/library/heading_link_rewrites.dart';
 import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/library_tree.dart';
@@ -1683,6 +1684,22 @@ final class FakeLibrarySession
     }
     onProgress?.call(paths.length, paths.length);
     return RewriteReport(changed: changed, failed: const []);
+  }
+
+  /// What [planHeadingLinks] answers; null plans nothing.
+  HeadingLinkPlan? headingLinkPlan;
+
+  /// Every [planHeadingLinks] call's path, in order.
+  final List<String> headingPlans = [];
+
+  @override
+  Future<HeadingLinkPlan?> planHeadingLinks(
+    String path,
+    List<OutlineEntry> before,
+    List<OutlineEntry> after,
+  ) async {
+    headingPlans.add(path);
+    return headingLinkPlan;
   }
 
   @override

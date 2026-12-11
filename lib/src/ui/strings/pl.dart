@@ -1176,6 +1176,21 @@ final class PolishStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' (nie udało się zapisać: $failed)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Nagłówek "$from" to teraz "$to": zaktualizować odnośniki w notatkach: '
+      '$notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Zmieniono nazwy nagłówków ($headings): zaktualizować odnośniki w '
+      'notatkach: $notes?';
+  @override
+  String get headingLinksUpdate => 'Zaktualizuj odnośniki';
+  @override
+  String headingLinksDone(int notes) =>
+      'Zaktualizowano odnośniki w notatkach: $notes';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Nie znaleziono linku';

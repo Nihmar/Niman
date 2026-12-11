@@ -1194,6 +1194,21 @@ final class GreekStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed δεν γράφτηκαν)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Η επικεφαλίδα "$from" είναι τώρα "$to": ενημέρωση των συνδέσμων σε '
+      '$notes σημείωση(-εις);';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Μετονομάστηκαν $headings επικεφαλίδες: ενημέρωση των συνδέσμων σε '
+      '$notes σημείωση(-εις);';
+  @override
+  String get headingLinksUpdate => 'Ενημέρωση συνδέσμων';
+  @override
+  String headingLinksDone(int notes) =>
+      'Οι σύνδεσμοι ενημερώθηκαν σε $notes σημείωση(-εις)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Ο σύνδεσμος δεν βρέθηκε';

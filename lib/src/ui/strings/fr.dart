@@ -1187,6 +1187,20 @@ final class FrenchStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed n’ont pas pu être écrites)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Le titre "$from" devient "$to" : mettre à jour les liens dans $notes '
+      'note(s) ?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings titres ont été renommés : mettre à jour les liens dans '
+      '$notes note(s) ?';
+  @override
+  String get headingLinksUpdate => 'Mettre à jour les liens';
+  @override
+  String headingLinksDone(int notes) => 'Liens mis à jour dans $notes note(s)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Lien introuvable';

@@ -1162,6 +1162,18 @@ final class LatvianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed nevarēja ierakstīt)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Virsraksts "$from" tagad ir "$to": atjaunināt saites $notes piezīmēs?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Pārdēvēti virsraksti ($headings): atjaunināt saites $notes piezīmēs?';
+  @override
+  String get headingLinksUpdate => 'Atjaunināt saites';
+  @override
+  String headingLinksDone(int notes) => 'Saites atjauninātas $notes piezīmēs';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Saite netika atrasta';

@@ -1165,6 +1165,19 @@ final class BelarusianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' (не ўдалося запісаць: $failed)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Загаловак "$from" цяпер "$to": абнавіць спасылкі ў нататках: $notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Перайменавана загалоўкаў: $headings. Абнавіць спасылкі ў нататках: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Абнавіць спасылкі';
+  @override
+  String headingLinksDone(int notes) => 'Спасылкі абноўлены ў нататках: $notes';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Спасылка не знойдзена';

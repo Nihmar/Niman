@@ -1159,6 +1159,18 @@ final class EstonianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed ei õnnestunud salvestada)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Pealkiri "$from" on nüüd "$to": kas uuendada lingid $notes märkmes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings pealkirja nimetati ümber: kas uuendada lingid $notes märkmes?';
+  @override
+  String get headingLinksUpdate => 'Uuenda lingid';
+  @override
+  String headingLinksDone(int notes) => 'Lingid uuendatud $notes märkmes';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Viidet ei leitud';

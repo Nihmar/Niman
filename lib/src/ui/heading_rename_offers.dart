@@ -1,0 +1,142 @@
+import 'dart:async';
+import 'dart:isolate';
+
+import 'package:flutter/material.dart';
+import 'package:niman/src/core/files.dart';
+import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/editor/outline.dart';
+import 'package:niman/src/library/heading_link_rewrites.dart';
+import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/strings.dart';
+import 'package:path/path.dart' as p;
+
+/// Offers to follow a renamed heading in the links to it (#1460).
+///
+/// A heading edited while typing changes on every keystroke, and no other
+/// note is touched for it. The moment it is settled is the one the note is
+/// left at: a note that was edited while open and has been closed
+/// (`NoteView.onEditedNoteClosed`) is compared with the headings it had when
+/// it was opened, and when a heading's text changed in place, a snackbar asks
+/// whether to update the links to it. Nothing is written unasked.
+///
+/// The links come from the index's edges to the note — no scan of the
+/// library — and are rewritten through the write path a rename's rewrite of
+/// links takes: history kept, index updated, the open notes' unsaved edits
+/// saved first.
+final class HeadingRenameOffers {
+  /// Creates the offers for [controller]'s library.
+  ///
+  /// [saveOpen] writes the open notes' unsaved edits to disk; [onRewritten]
+  /// tells the open notes the files changed under them.
+  new({
+    required this.controller,
+    required this.saveOpen,
+    required this.onRewritten,
+    required this.context,
+    required this.mounted,
+  });
+
+  /// The open library.
+  final LibrarySession controller;
+
+  /// Writes every open note's unsaved edits to disk.
+  final Future<void> Function() saveOpen;
+
+  /// The notes were rewritten on disk.
+  final VoidCallback onRewritten;
+
+  /// Where the question is put.
+  final BuildContext Function() context;
+
+  /// Whether the shell is still up.
+  final bool Function() mounted;
+
+  /// The most characters of a note whose headings are followed: past it the
+  /// note is read once for its links and not twice for its headings.
+  static const int lengthLimit = 4 << 20;
+
+  static const AppLogger _log = AppLogger(name: 'headings');
+
+  /// The headings each open note had when it was loaded, by library-relative
+  /// path.
+  final Map<String, List<OutlineEntry>> _loaded = {};
+
+  String? _relative(String path) {
+    final root = controller.root;
+    if (root == null || !isMarkdownNote(path)) return null;
+    return p.isAbsolute(path)
+        ? p.relative(path, from: root).replaceAll(r'\', '/')
+        : path;
+  }
+
+  /// The note at [path] was loaded in an editor, [length] characters long:
+  /// its headings are what a rename is measured against.
+  void loaded(String path, int length) {
+    final rel = _relative(path);
+    if (rel == null) return;
+    _loaded.remove(rel);
+    if (length > lengthLimit) return;
+    unawaited(
+      _read(rel).then((outline) => _loaded[rel] = outline, onError: _failed),
+    );
+  }
+
+  /// The note at [path], edited while it was open, has been closed and its
+  /// last edit is on disk: asks about the links to a heading it renamed.
+  void closed(String path) {
+    final rel = _relative(path);
+    final before = rel == null ? null : _loaded.remove(rel);
+    if (rel == null || before == null) return;
+    unawaited(_offer(rel, before).catchError(_failed));
+  }
+
+  void _failed(Object error) => _log.warning('renamed headings: $error');
+
+  Future<List<OutlineEntry>> _read(String rel) async {
+    final text = await controller.ops!.readNote(rel);
+    return await Isolate.run(() => outlineOfText(text));
+  }
+
+  Future<void> _offer(String rel, List<OutlineEntry> before) async {
+    final ops = controller.ops;
+    if (ops == null) return;
+    final plan = await ops.planHeadingLinks(rel, before, await _read(rel));
+    if (plan == null || !mounted()) return;
+    final messenger = ScaffoldMessenger.of(context());
+    final renames = plan.renames;
+    final notes = plan.paths.length;
+    messenger.showSnackBar(
+      SnackBar(
+        duration: const Duration(seconds: 15),
+        content: Text(
+          renames.length == 1
+              ? AppStrings.headingLinksOffer(
+                  renames.single.from,
+                  renames.single.to,
+                  notes,
+                )
+              : AppStrings.headingLinksOfferMany(renames.length, notes),
+        ),
+        action: SnackBarAction(
+          label: AppStrings.headingLinksUpdate,
+          onPressed: () => unawaited(_apply(plan, messenger)),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _apply(
+    HeadingLinkPlan plan,
+    ScaffoldMessengerState messenger,
+  ) async {
+    try {
+      final report = await plan.apply(flushOpen: saveOpen);
+      onRewritten();
+      messenger.showSnackBar(
+        SnackBar(content: Text(AppStrings.headingLinksDone(report.changed))),
+      );
+    } on Object catch (error) {
+      _failed(error);
+    }
+  }
+}

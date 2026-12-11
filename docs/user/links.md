@@ -129,6 +129,37 @@ whole text is read as one heading. The same rule is used when you follow the
 link, in the link preview and in an exported page. A heading holding a `|` or
 a bracket cannot be written in a link, so the panels do not offer it.
 
+### Renaming a heading
+
+Changing a heading's text leaves the links that named it pointing at
+nothing, so Niman offers to follow it. The question is not asked while you
+type: a heading changes on every keystroke, and no other note is touched
+for it. It comes when the note is left — closed, or another one opened in
+its place — after being edited: if a heading's text changed in place (the
+headings before and after it are the same, and so is its level), a message
+says *Heading "Old" is now "New": update the links to it in N notes?* with
+**Update links**. Ignoring it changes nothing; a heading added, removed or
+moved is not a rename, and neither is a change that keeps the heading's
+slug (`Details` to `details!`), which still finds its links.
+
+The notes to look at are the ones the links index says link to the note — no
+scan of the library — and the count is of the notes where a link really
+names the heading: `[[note#Old]]` with its alias, `![[note#Old]]`, a path
+`[[note#Part#Old]]` (the level that was renamed is the one rewritten, parent
+or heading), `[](note.md#old)` and a reference link's `[label]: note.md#old`,
+and the note's own `[[#Old]]`. A link by a name another note shares is
+followed only if it names this note, and a link to a block, to a place in a
+PDF or to another heading is left as it is. A Markdown link keeps its text
+and title, and its fragment its form: percent-encoded text stays text, a
+fragment written as a slug becomes the slug of the new text. A new heading
+holding a `|` or a bracket cannot be written in a link and is left out.
+
+The links are rewritten as a rename's are: each note keeps the text it had
+as a version in its [history](organization.md#history), the index and the
+sync follow, and the notes open in an editor have their unsaved edits saved
+first and show the new text afterwards. A note longer than 4 MB is not
+followed (it would be read in full twice for a question about its headings).
+
 ## Block links
 
 `[[note#^id]]` links to one **block** — a paragraph, a list item, a quote —

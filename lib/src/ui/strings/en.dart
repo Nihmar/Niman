@@ -1157,6 +1157,19 @@ final class EnglishStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed could not be written)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Heading "$from" is now "$to": update the links to it in $notes note(s)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings headings were renamed: update the links to them in $notes '
+      'note(s)?';
+  @override
+  String get headingLinksUpdate => 'Update links';
+  @override
+  String headingLinksDone(int notes) => 'Links updated in $notes note(s)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Link not found';

@@ -17,6 +17,7 @@ import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/capture/paste_markdown_flow.dart';
 import 'package:niman/src/ui/cheatsheet/cheatsheet_screen.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
+import 'package:niman/src/ui/heading_rename_offers.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_menu_flow.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_review_source.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_study.dart';
@@ -480,6 +481,19 @@ final class ShellNoteActions {
     });
   }
 
+  /// Asks about the links to the headings a note renamed, once it is left
+  /// (#1460).
+  late final HeadingRenameOffers headingRenames = HeadingRenameOffers(
+    controller: controller,
+    saveOpen: unsaved.saveAll,
+    onRewritten: () {
+      unsaved.notifyDiskChanged(const {});
+      selection.reload();
+    },
+    context: context,
+    mounted: mounted,
+  );
+
   /// Tidies the note at absolute [path], edited and now closed, when the
   /// library asks for it ([ShellEditorSettings.tidyOnClose]).
   ///
@@ -490,6 +504,7 @@ final class ShellNoteActions {
   /// typed in meanwhile keeps what was typed. A note back on screen by the
   /// time the tidy lands re-reads it, when it has nothing unsaved.
   void tidyClosed(String path) {
+    headingRenames.closed(path);
     final root = controller.root;
     final ops = controller.ops;
     if (root == null || ops == null || !settings.editor.tidyOnClose) return;

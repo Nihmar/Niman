@@ -1170,6 +1170,19 @@ final class PortugueseStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed não puderam ser gravadas)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'O título "$from" agora é "$to": atualizar os links em $notes nota(s)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings títulos foram renomeados: atualizar os links em $notes '
+      'nota(s)?';
+  @override
+  String get headingLinksUpdate => 'Atualizar links';
+  @override
+  String headingLinksDone(int notes) => 'Links atualizados em $notes nota(s)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Link não encontrado';

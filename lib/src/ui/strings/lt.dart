@@ -1167,6 +1167,21 @@ final class LithuanianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' (nepavyko įrašyti: $failed)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Antraštė "$from" dabar yra "$to": atnaujinti nuorodas užrašuose: '
+      '$notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Pervardytos antraštės ($headings): atnaujinti nuorodas užrašuose: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Atnaujinti nuorodas';
+  @override
+  String headingLinksDone(int notes) =>
+      'Nuorodos atnaujintos užrašuose: $notes';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Nuoroda nerasta';

@@ -1170,6 +1170,18 @@ final class BosnianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' (nije moguće zapisati: $failed)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Naslov "$from" sada je "$to": ažurirati veze u bilješkama: $notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Preimenovani naslovi ($headings): ažurirati veze u bilješkama: $notes?';
+  @override
+  String get headingLinksUpdate => 'Ažuriraj veze';
+  @override
+  String headingLinksDone(int notes) => 'Veze ažurirane u bilješkama: $notes';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Veza nije pronađena';

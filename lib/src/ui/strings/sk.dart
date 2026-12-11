@@ -1168,6 +1168,21 @@ final class SlovakStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' (nepodarilo sa zapísať: $failed)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Nadpis "$from" je teraz "$to": aktualizovať odkazy v poznámkach: '
+      '$notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Premenované nadpisy ($headings): aktualizovať odkazy v poznámkach: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Aktualizovať odkazy';
+  @override
+  String headingLinksDone(int notes) =>
+      'Odkazy aktualizované v poznámkach: $notes';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Odkaz sa nenašiel';

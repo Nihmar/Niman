@@ -876,6 +876,14 @@ final class AppStrings {
       _s.tagRenameDone(tag, notes);
   static String tagRenameFailed(int failed) => _s.tagRenameFailed(failed);
 
+  // Following a renamed heading in the links to it (#1460).
+  static String headingLinksOffer(String from, String to, int notes) =>
+      _s.headingLinksOffer(from, to, notes);
+  static String headingLinksOfferMany(int headings, int notes) =>
+      _s.headingLinksOfferMany(headings, notes);
+  static String get headingLinksUpdate => _s.headingLinksUpdate;
+  static String headingLinksDone(int notes) => _s.headingLinksDone(notes);
+
   // Link navigation (T-M3-07).
   static String get unresolvedLinkTitle => _s.unresolvedLinkTitle;
   static String get headingNotFoundTitle => _s.headingNotFoundTitle;

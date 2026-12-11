@@ -1176,6 +1176,20 @@ final class DutchStrings extends Strings {
   String tagRenameFailed(int failed) =>
       ' ($failed konden niet worden geschreven)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Kop "$from" heet nu "$to": de links ernaar bijwerken in $notes '
+      'notitie(s)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings koppen zijn hernoemd: de links ernaar bijwerken in $notes '
+      'notitie(s)?';
+  @override
+  String get headingLinksUpdate => 'Links bijwerken';
+  @override
+  String headingLinksDone(int notes) => 'Links bijgewerkt in $notes notitie(s)';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Link niet gevonden';

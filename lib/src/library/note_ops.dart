@@ -12,10 +12,12 @@ import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
+import 'package:niman/src/editor/outline.dart' show OutlineEntry;
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/history/note_history.dart';
 import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
+import 'package:niman/src/library/heading_link_rewrites.dart';
 import 'package:niman/src/library/library_journal.dart';
 import 'package:niman/src/library/library_layouts.dart';
 import 'package:niman/src/library/note_creation.dart';
@@ -627,6 +629,21 @@ final class NoteOps implements NoteOperations {
     flushOpen: flushOpen,
     progress: onProgress,
   );
+
+  /// Finds the links to renamed headings (#1460).
+  late final HeadingLinkRewrites _headingLinks = HeadingLinkRewrites(
+    dao: _dao,
+    resolver: _resolver,
+    rewrites: _rewrites,
+    readNote: readNote,
+  );
+
+  @override
+  Future<HeadingLinkPlan?> planHeadingLinks(
+    String path,
+    List<OutlineEntry> before,
+    List<OutlineEntry> after,
+  ) => _headingLinks.plan(path, before, after);
 
   /// Deletes [path]: into `.trash/` when the trash toggle is on, hard
   /// delete otherwise.

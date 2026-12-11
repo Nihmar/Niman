@@ -1176,6 +1176,19 @@ final class ItalianStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => ' ($failed non scrivibili)';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Il titolo "$from" ora è "$to": aggiornare i link in $notes note?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings titoli sono stati rinominati: aggiornare i link in $notes '
+      'note?';
+  @override
+  String get headingLinksUpdate => 'Aggiorna i link';
+  @override
+  String headingLinksDone(int notes) => 'Link aggiornati in $notes note';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'Link non trovato';

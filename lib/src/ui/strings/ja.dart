@@ -1105,6 +1105,18 @@ final class JapaneseStrings extends Strings {
   @override
   String tagRenameFailed(int failed) => '（$failed 件は書き込めませんでした）';
 
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      '見出し「$from」は「$to」になりました。$notes 件のノートのリンクを更新しますか？';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings 件の見出しが変更されました。$notes 件のノートのリンクを更新しますか？';
+  @override
+  String get headingLinksUpdate => 'リンクを更新';
+  @override
+  String headingLinksDone(int notes) => '$notes 件のノートのリンクを更新しました';
+
   // Link navigation (T-M3-07).
   @override
   String get unresolvedLinkTitle => 'リンク先が見つかりません';

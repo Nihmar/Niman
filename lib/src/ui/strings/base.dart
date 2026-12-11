@@ -798,6 +798,12 @@ abstract base class Strings {
   String tagRenameDone(String tag, int notes);
   String tagRenameFailed(int failed);
 
+  // Following a renamed heading in the links to it (#1460).
+  String headingLinksOffer(String from, String to, int notes);
+  String headingLinksOfferMany(int headings, int notes);
+  String get headingLinksUpdate;
+  String headingLinksDone(int notes);
+
   // Link navigation (T-M3-07).
   String get unresolvedLinkTitle;
   String get headingNotFoundTitle;
