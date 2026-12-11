@@ -1,7 +1,8 @@
 # Search from the index's vocabulary
 
-The engine half of an issue of the search rework (#1511): **Contains**
-answered from the terms the word index holds (#1504). It is the code under `lib/src/search/vocab/`; the query compiler and
+The engine half of two issues of the search rework (#1511): **Contains**
+answered from the terms the word index holds (#1504) and **"Did you mean…"**
+(#1503). It is the code under `lib/src/search/vocab/`; the query compiler and
 the search UI call it, and are wired to it on another branch. Nothing here
 changes the index: no new table, no schema bump.
 
@@ -150,6 +151,33 @@ is not in them. **The wiring must call it on the index's change signal** (the
 indexer's notification that a note was written, renamed or deleted), and a
 query that starts after one must not reuse the terms of the one before.
 
+## "Did you mean…" (#1503): `WordSuggester`
+
+`WordSuggester(runner).suggest(word)` answers a job of `Suggestion`s (term,
+number of notes, edit distance): the terms of the vocabulary
+
+- that start with the word's first letter and are at most `d` letters longer
+  or shorter — one range of the term index, filtered by `length(term)`;
+- within `d` edits of the word, `d = 1` up to five letters, `2` beyond,
+  none under three: an edit is an insertion, a deletion, a substitution or
+  a swap of neighbours (`recieve` → `receive` is one);
+- the nearest first, then the one most notes hold, then alphabetical.
+
+"Most frequent first" is the issue's wording; the nearest comes before it,
+or a term of one note at one edit would sit below a common word at two. A
+word that is itself a term is not suggested to itself. `minDocs` (default 1)
+leaves out the terms few notes hold. A first letter mistyped is not
+corrected: the range starts at it. Meant for a word search with zero or few
+results once the typist has paused, not for every keystroke.
+
+Measured (`test/perf/vocabulary_scale_test.dart`, this machine):
+
+| Index | `recieve` → `receive` and six like it |
+|---|---|
+| 1.1 M terms | 30–90 ms |
+| 4.2 M terms | 85–240 ms |
+| 5.0 M terms, 107 M postings (1 M notes) | 330–460 ms |
+
 ## Where it runs
 
 `VocabularyRunner` runs a `VocabularyRequest` and answers a
@@ -190,6 +218,7 @@ before is in it (the index connection writes before the question is asked).
 | a piece that hits the cap (`e`, `ba`) | a few ms: the walk stops at the 501st term |
 | a piece in few terms, or none | a whole walk: 0.4 s on 1.1 M terms, 1.4 s on 4.2 M, **5.6 s on the 1 M-note index** (5 M terms, 107 M postings) |
 | a piece typed on from the last | none: answered from the terms kept |
+| a suggestion | one letter's range: 30–240 ms, 330–460 ms on the 1 M-note index |
 | the calling isolate | nothing measurable (stalls of 3–17 ms, noise) |
 
 The whole-walk cost of a rare piece grows with the library: 5.6 s at a million
@@ -272,6 +301,8 @@ switch (plan) {
     /* superseded: drop it, read nothing */
   case ContainsFallback():                    /* the disk scan */
 }
+
+final suggestions = await WordSuggester(runner).suggest('recieve').result;
 ```
 
 Call `contains.invalidate()` when the index has changed. Contains with the

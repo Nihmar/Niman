@@ -1,6 +1,6 @@
-// What the Contains vocabulary engine costs on a large index (#1504): a
-// piece expanded into terms, over a synthetic index of millions of distinct
-// terms.
+// What the vocabulary engines cost on a large index (#1503, #1504): the
+// Contains piece expanded into terms, and the "did you mean" suggestions,
+// over a synthetic index of millions of distinct terms.
 //
 // Same shape as the other benchmarks of this repository: the numbers are
 // printed, a **backstop** is asserted on any host, and the design's ceiling
@@ -19,6 +19,7 @@ import 'package:niman/src/search/vocab/contains_expander.dart';
 import 'package:niman/src/search/vocab/contains_plan.dart';
 import 'package:niman/src/search/vocab/isolate_vocabulary.dart';
 import 'package:niman/src/search/vocab/vocabulary_requests.dart';
+import 'package:niman/src/search/vocab/word_suggester.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart' as sqlite;
 
@@ -292,6 +293,44 @@ void main() {
         ContainsFallbackReason.cancelled,
       );
       expect(clock.elapsedMilliseconds, lessThan(200));
+    });
+  });
+
+  group('suggestions', () {
+    Future<void> suggest(String typed, String expected) async {
+      late List<String> found;
+      final ms = await timed('"$typed" -> "$expected"', () async {
+        final job = WordSuggester(isolate).suggest(typed);
+        found = [for (final s in await job.result) s.term];
+      });
+      expect(found, contains(expected));
+      expect(ms, lessThan(60000), reason: 'backstop');
+      if (_holdsCeilings) expect(ms, lessThan(_notes > 10000 ? 2500 : 1000));
+    }
+
+    test('a swap, a missing letter, a doubled one', () async {
+      await suggest('recieve', 'receive');
+      await suggest('beleive', 'believe');
+      await suggest('seperate', 'separate');
+      await suggest('neccessary', 'necessary');
+      await suggest('calender', 'calendar');
+      await suggest('meetign', 'meeting');
+      await suggest('wether', 'weather');
+    });
+
+    test('the nearest comes first, then the one most notes hold', () async {
+      final found = await WordSuggester(isolate).suggest('recipt').result;
+      say('recipt -> ${found.take(3).join(', ')}');
+      expect(found.first.term, 'receipt');
+    });
+
+    test('the calling isolate is not held', () async {
+      final stall = await longestStall(() async {
+        await WordSuggester(isolate).suggest('recieve').result;
+      });
+      say('suggestion: the longest stall of the calling isolate: $stall ms');
+      expect(stall, lessThan(2000), reason: 'backstop');
+      if (_holdsCeilings) expect(stall, lessThan(100));
     });
   });
 }
