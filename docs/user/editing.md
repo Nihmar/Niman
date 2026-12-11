@@ -56,7 +56,8 @@ same Markdown either way, and only how it is drawn differs. The read view
   same undo step; clearing the parent leaves the children as they are. A
   sublist is one column in per level, as the read view draws it, and a
   line that goes on an item — its wrapped rows, and the lines written
-  under it — starts under the item's text. On the caret's line the marks
+  under it, a paragraph after a blank line too — starts under the item's
+  text; inline code is monospace, as in the read view. On the caret's line the marks
   are written out and the text stays where it was: marks wider than their
   column, like a task's `- [ ] ` or a `10. `, hang into the margin
   instead. A quote gets its bar — a callout its box, icon and title — and what is inside it — a heading, a

@@ -137,12 +137,14 @@ final class LineShape {
             inner.listOrdinal > 0
         ? inner.listOrdinal
         : null;
-    // A line the item's block goes on to: under the item's text, lazy or not.
+    // A line the item goes on to, on the item's column: the item's own block
+    // past its first line (lazy or not), or a paragraph of the item, which
+    // the scan makes a block of its own after a blank line.
     final continued =
         marker == null &&
         inner != null &&
-        inner.kind == BlockKind.listItem &&
-        at > inner.startLine;
+        ((inner.kind == BlockKind.listItem && at > inner.startLine) ||
+            (inner.kind == BlockKind.paragraph && inner.listDepth >= 0));
     // An HTML block is drawn in a code block's box too, as the read view
     // draws it.
     final code =

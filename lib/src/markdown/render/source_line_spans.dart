@@ -185,7 +185,15 @@ extension SourceLineSpans on SourceLine {
   /// The style [token] is drawn in: its kind's, and the muted colour of a
   /// link that is not there yet when it is part of a dead one (#847).
   TextStyle? _styleOf(Token token) {
-    final style = nestedTokenStyle(token, syntax, dark: dark);
+    var style = nestedTokenStyle(token, syntax, dark: dark);
+    // Inline code is monospace in `live`, as the read view draws it (#1497):
+    // the source pane is monospace whole.
+    if (hideMarkers && token.kind == TokenKind.codeInline) {
+      style = (style ?? const TextStyle()).copyWith(
+        fontFamily: theme.code.fontFamily,
+        fontFamilyFallback: theme.code.fontFamilyFallback,
+      );
+    }
     if (deadLinks.isEmpty) return style;
     if (token.kind != TokenKind.wikilink && token.kind != TokenKind.link) {
       return style;
