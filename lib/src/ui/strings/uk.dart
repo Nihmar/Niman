@@ -2373,6 +2373,22 @@ final class UkrainianStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'Не вдалося відкрити цей файл поза Niman.';
   @override
+  String get pictureEditAction => 'Повернути й обрізати';
+  @override
+  String get pictureRotateLeft => 'Повернути ліворуч';
+  @override
+  String get pictureRotateRight => 'Повернути праворуч';
+  @override
+  String get pictureSaveCopy => 'Зберегти як копію';
+  @override
+  String get pictureReplace => 'Замінити оригінал';
+  @override
+  String pictureSaved(String name) => 'Збережено як $name';
+  @override
+  String get pictureReplaced => 'Замінено. Старе зображення в кошику.';
+  @override
+  String get pictureEditFailed => 'Не вдалося зберегти зображення.';
+  @override
   String get copyPlaceLink => 'Копіювати посилання на це місце';
   @override
   String get placeLinkCopied => 'Посилання скопійовано';

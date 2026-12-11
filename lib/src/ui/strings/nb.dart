@@ -2356,6 +2356,23 @@ final class NorwegianStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'Filen kunne ikke åpnes utenfor Niman.';
   @override
+  String get pictureEditAction => 'Roter og beskjær';
+  @override
+  String get pictureRotateLeft => 'Roter til venstre';
+  @override
+  String get pictureRotateRight => 'Roter til høyre';
+  @override
+  String get pictureSaveCopy => 'Lagre som kopi';
+  @override
+  String get pictureReplace => 'Erstatt originalen';
+  @override
+  String pictureSaved(String name) => 'Lagret som $name';
+  @override
+  String get pictureReplaced =>
+      'Erstattet. Det gamle bildet ligger i papirkurven.';
+  @override
+  String get pictureEditFailed => 'Bildet kunne ikke lagres.';
+  @override
   String get copyPlaceLink => 'Kopier lenke til dette stedet';
   @override
   String get placeLinkCopied => 'Lenke kopiert';

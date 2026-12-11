@@ -2368,6 +2368,22 @@ final class IcelandicStrings extends Strings {
   String get attachmentOpenFailed =>
       'Ekki tókst að opna þessa skrá utan Niman.';
   @override
+  String get pictureEditAction => 'Snúa og klippa';
+  @override
+  String get pictureRotateLeft => 'Snúa til vinstri';
+  @override
+  String get pictureRotateRight => 'Snúa til hægri';
+  @override
+  String get pictureSaveCopy => 'Vista sem afrit';
+  @override
+  String get pictureReplace => 'Skipta út upprunalegu myndinni';
+  @override
+  String pictureSaved(String name) => 'Vistað sem $name';
+  @override
+  String get pictureReplaced => 'Skipt út. Gamla myndin er í ruslinu.';
+  @override
+  String get pictureEditFailed => 'Ekki tókst að vista myndina.';
+  @override
   String get copyPlaceLink => 'Afrita tengil á þennan stað';
   @override
   String get placeLinkCopied => 'Tengill afritaður';

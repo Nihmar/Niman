@@ -2392,6 +2392,22 @@ final class BulgarianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Файлът не можа да бъде отворен извън Niman.';
   @override
+  String get pictureEditAction => 'Завъртане и изрязване';
+  @override
+  String get pictureRotateLeft => 'Завъртане наляво';
+  @override
+  String get pictureRotateRight => 'Завъртане надясно';
+  @override
+  String get pictureSaveCopy => 'Запази като копие';
+  @override
+  String get pictureReplace => 'Замени оригинала';
+  @override
+  String pictureSaved(String name) => 'Запазено като $name';
+  @override
+  String get pictureReplaced => 'Заменено. Старата снимка е в кошчето.';
+  @override
+  String get pictureEditFailed => 'Снимката не можа да бъде запазена.';
+  @override
   String get copyPlaceLink => 'Копиране на връзка към това място';
   @override
   String get placeLinkCopied => 'Връзката е копирана';

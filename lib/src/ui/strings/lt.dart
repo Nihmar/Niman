@@ -2370,6 +2370,22 @@ final class LithuanianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Nepavyko atverti šio failo už Niman ribų.';
   @override
+  String get pictureEditAction => 'Pasukti ir apkarpyti';
+  @override
+  String get pictureRotateLeft => 'Pasukti kairėn';
+  @override
+  String get pictureRotateRight => 'Pasukti dešinėn';
+  @override
+  String get pictureSaveCopy => 'Išsaugoti kaip kopiją';
+  @override
+  String get pictureReplace => 'Pakeisti originalą';
+  @override
+  String pictureSaved(String name) => 'Išsaugota kaip $name';
+  @override
+  String get pictureReplaced => 'Pakeista. Senas paveikslėlis yra šiukšlinėje.';
+  @override
+  String get pictureEditFailed => 'Nepavyko išsaugoti paveikslėlio.';
+  @override
   String get copyPlaceLink => 'Kopijuoti nuorodą į šią vietą';
   @override
   String get placeLinkCopied => 'Nuoroda nukopijuota';

@@ -2359,6 +2359,23 @@ final class DanishStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'Filen kunne ikke åbnes uden for Niman.';
   @override
+  String get pictureEditAction => 'Roter og beskær';
+  @override
+  String get pictureRotateLeft => 'Roter til venstre';
+  @override
+  String get pictureRotateRight => 'Roter til højre';
+  @override
+  String get pictureSaveCopy => 'Gem som kopi';
+  @override
+  String get pictureReplace => 'Erstat originalen';
+  @override
+  String pictureSaved(String name) => 'Gemt som $name';
+  @override
+  String get pictureReplaced =>
+      'Erstattet. Det gamle billede ligger i papirkurven.';
+  @override
+  String get pictureEditFailed => 'Billedet kunne ikke gemmes.';
+  @override
   String get copyPlaceLink => 'Kopiér link til dette sted';
   @override
   String get placeLinkCopied => 'Link kopieret';

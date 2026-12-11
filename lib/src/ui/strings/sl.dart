@@ -2366,6 +2366,22 @@ final class SlovenianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Te datoteke ni bilo mogoče odpreti zunaj Nimana.';
   @override
+  String get pictureEditAction => 'Zasukaj in obreži';
+  @override
+  String get pictureRotateLeft => 'Zasukaj levo';
+  @override
+  String get pictureRotateRight => 'Zasukaj desno';
+  @override
+  String get pictureSaveCopy => 'Shrani kot kopijo';
+  @override
+  String get pictureReplace => 'Zamenjaj izvirnik';
+  @override
+  String pictureSaved(String name) => 'Shranjeno kot $name';
+  @override
+  String get pictureReplaced => 'Zamenjano. Stara slika je v košu.';
+  @override
+  String get pictureEditFailed => 'Slike ni bilo mogoče shraniti.';
+  @override
   String get copyPlaceLink => 'Kopiraj povezavo do tega mesta';
   @override
   String get placeLinkCopied => 'Povezava kopirana';

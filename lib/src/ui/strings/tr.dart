@@ -2353,6 +2353,22 @@ final class TurkishStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'Bu dosya Niman dışında açılamadı.';
   @override
+  String get pictureEditAction => 'Döndür ve kırp';
+  @override
+  String get pictureRotateLeft => 'Sola döndür';
+  @override
+  String get pictureRotateRight => 'Sağa döndür';
+  @override
+  String get pictureSaveCopy => 'Kopya olarak kaydet';
+  @override
+  String get pictureReplace => 'Aslını değiştir';
+  @override
+  String pictureSaved(String name) => '$name olarak kaydedildi';
+  @override
+  String get pictureReplaced => 'Değiştirildi. Eski resim çöp kutusunda.';
+  @override
+  String get pictureEditFailed => 'Resim kaydedilemedi.';
+  @override
   String get copyPlaceLink => 'Bu konumun bağlantısını kopyala';
   @override
   String get placeLinkCopied => 'Bağlantı kopyalandı';

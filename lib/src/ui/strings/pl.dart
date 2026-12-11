@@ -2399,6 +2399,22 @@ final class PolishStrings extends Strings {
   String get attachmentOpenFailed =>
       'Nie udało się otworzyć tego pliku poza Nimanem.';
   @override
+  String get pictureEditAction => 'Obróć i przytnij';
+  @override
+  String get pictureRotateLeft => 'Obróć w lewo';
+  @override
+  String get pictureRotateRight => 'Obróć w prawo';
+  @override
+  String get pictureSaveCopy => 'Zapisz jako kopię';
+  @override
+  String get pictureReplace => 'Zastąp oryginał';
+  @override
+  String pictureSaved(String name) => 'Zapisano jako $name';
+  @override
+  String get pictureReplaced => 'Zastąpiono. Stary obraz jest w koszu.';
+  @override
+  String get pictureEditFailed => 'Nie udało się zapisać obrazu.';
+  @override
   String get copyPlaceLink => 'Kopiuj link do tego miejsca';
   @override
   String get placeLinkCopied => 'Skopiowano link';

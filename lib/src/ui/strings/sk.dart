@@ -2369,6 +2369,22 @@ final class SlovakStrings extends Strings {
   String get attachmentOpenFailed =>
       'Tento súbor sa nepodarilo otvoriť mimo Nimanu.';
   @override
+  String get pictureEditAction => 'Otočiť a orezať';
+  @override
+  String get pictureRotateLeft => 'Otočiť doľava';
+  @override
+  String get pictureRotateRight => 'Otočiť doprava';
+  @override
+  String get pictureSaveCopy => 'Uložiť ako kópiu';
+  @override
+  String get pictureReplace => 'Nahradiť originál';
+  @override
+  String pictureSaved(String name) => 'Uložené ako $name';
+  @override
+  String get pictureReplaced => 'Nahradené. Pôvodný obrázok je v koši.';
+  @override
+  String get pictureEditFailed => 'Obrázok sa nepodarilo uložiť.';
+  @override
   String get copyPlaceLink => 'Kopírovať odkaz na toto miesto';
   @override
   String get placeLinkCopied => 'Odkaz skopírovaný';

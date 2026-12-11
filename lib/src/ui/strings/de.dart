@@ -2420,6 +2420,22 @@ final class GermanStrings extends Strings {
   String get attachmentOpenFailed =>
       'Diese Datei konnte außerhalb von Niman nicht geöffnet werden.';
   @override
+  String get pictureEditAction => 'Drehen und zuschneiden';
+  @override
+  String get pictureRotateLeft => 'Nach links drehen';
+  @override
+  String get pictureRotateRight => 'Nach rechts drehen';
+  @override
+  String get pictureSaveCopy => 'Als Kopie speichern';
+  @override
+  String get pictureReplace => 'Original ersetzen';
+  @override
+  String pictureSaved(String name) => 'Gespeichert als $name';
+  @override
+  String get pictureReplaced => 'Ersetzt. Das alte Bild liegt im Papierkorb.';
+  @override
+  String get pictureEditFailed => 'Das Bild konnte nicht gespeichert werden.';
+  @override
   String get copyPlaceLink => 'Link zu dieser Stelle kopieren';
   @override
   String get placeLinkCopied => 'Link kopiert';

@@ -2387,6 +2387,22 @@ final class GalicianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Non foi posible abrir este ficheiro fóra do Niman.';
   @override
+  String get pictureEditAction => 'Xirar e recortar';
+  @override
+  String get pictureRotateLeft => 'Xirar á esquerda';
+  @override
+  String get pictureRotateRight => 'Xirar á dereita';
+  @override
+  String get pictureSaveCopy => 'Gardar como copia';
+  @override
+  String get pictureReplace => 'Substituír o orixinal';
+  @override
+  String pictureSaved(String name) => 'Gardada como $name';
+  @override
+  String get pictureReplaced => 'Substituída. A imaxe anterior está no lixo.';
+  @override
+  String get pictureEditFailed => 'Non se puido gardar a imaxe.';
+  @override
   String get copyPlaceLink => 'Copiar a ligazón a este punto';
   @override
   String get placeLinkCopied => 'Ligazón copiada';

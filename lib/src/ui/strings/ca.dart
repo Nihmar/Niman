@@ -2411,6 +2411,23 @@ final class CatalanStrings extends Strings {
   String get attachmentOpenFailed =>
       'No s’ha pogut obrir aquest fitxer fora del Niman.';
   @override
+  String get pictureEditAction => 'Gira i retalla';
+  @override
+  String get pictureRotateLeft => "Gira a l'esquerra";
+  @override
+  String get pictureRotateRight => 'Gira a la dreta';
+  @override
+  String get pictureSaveCopy => 'Desa com a còpia';
+  @override
+  String get pictureReplace => "Substitueix l'original";
+  @override
+  String pictureSaved(String name) => 'Desada com a $name';
+  @override
+  String get pictureReplaced =>
+      'Substituïda. La imatge antiga és a la paperera.';
+  @override
+  String get pictureEditFailed => "No s'ha pogut desar la imatge.";
+  @override
   String get copyPlaceLink => "Copia l'enllaç a aquest punt";
   @override
   String get placeLinkCopied => 'Enllaç copiat';

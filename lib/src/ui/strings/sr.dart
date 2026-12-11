@@ -2370,6 +2370,22 @@ final class SerbianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Није било могуће отворити ову датотеку изван Нимана.';
   @override
+  String get pictureEditAction => 'Ротирај и опсеци';
+  @override
+  String get pictureRotateLeft => 'Ротирај улево';
+  @override
+  String get pictureRotateRight => 'Ротирај удесно';
+  @override
+  String get pictureSaveCopy => 'Сачувај као копију';
+  @override
+  String get pictureReplace => 'Замени оригинал';
+  @override
+  String pictureSaved(String name) => 'Сачувано као $name';
+  @override
+  String get pictureReplaced => 'Замењено. Стара слика је у смећу.';
+  @override
+  String get pictureEditFailed => 'Слику није било могуће сачувати.';
+  @override
   String get copyPlaceLink => 'Копирај везу до овог места';
   @override
   String get placeLinkCopied => 'Веза је копирана';

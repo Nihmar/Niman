@@ -2171,6 +2171,22 @@ final class ChineseStrings extends Strings {
   @override
   String get attachmentOpenFailed => '无法在 Niman 之外打开此文件。';
   @override
+  String get pictureEditAction => '旋转并裁剪';
+  @override
+  String get pictureRotateLeft => '向左旋转';
+  @override
+  String get pictureRotateRight => '向右旋转';
+  @override
+  String get pictureSaveCopy => '另存为副本';
+  @override
+  String get pictureReplace => '替换原图';
+  @override
+  String pictureSaved(String name) => '已另存为 $name';
+  @override
+  String get pictureReplaced => '已替换。旧图片在回收站中。';
+  @override
+  String get pictureEditFailed => '无法保存图片。';
+  @override
   String get copyPlaceLink => '复制指向此处的链接';
   @override
   String get placeLinkCopied => '链接已复制';

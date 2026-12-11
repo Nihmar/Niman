@@ -2347,6 +2347,22 @@ final class EstonianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Seda faili ei saanud Nimanist väljaspool avada.';
   @override
+  String get pictureEditAction => 'Pööra ja kärbi';
+  @override
+  String get pictureRotateLeft => 'Pööra vasakule';
+  @override
+  String get pictureRotateRight => 'Pööra paremale';
+  @override
+  String get pictureSaveCopy => 'Salvesta koopiana';
+  @override
+  String get pictureReplace => 'Asenda originaal';
+  @override
+  String pictureSaved(String name) => 'Salvestatud nimega $name';
+  @override
+  String get pictureReplaced => 'Asendatud. Vana pilt on prügikastis.';
+  @override
+  String get pictureEditFailed => 'Pilti ei õnnestunud salvestada.';
+  @override
   String get copyPlaceLink => 'Kopeeri link selle kohani';
   @override
   String get placeLinkCopied => 'Link kopeeritud';

@@ -2383,6 +2383,22 @@ final class PortugueseStrings extends Strings {
   String get attachmentOpenFailed =>
       'Não foi possível abrir este arquivo fora do Niman.';
   @override
+  String get pictureEditAction => 'Rodar e recortar';
+  @override
+  String get pictureRotateLeft => 'Rodar para a esquerda';
+  @override
+  String get pictureRotateRight => 'Rodar para a direita';
+  @override
+  String get pictureSaveCopy => 'Guardar como cópia';
+  @override
+  String get pictureReplace => 'Substituir o original';
+  @override
+  String pictureSaved(String name) => 'Guardada como $name';
+  @override
+  String get pictureReplaced => 'Substituída. A imagem antiga está no lixo.';
+  @override
+  String get pictureEditFailed => 'Não foi possível guardar a imagem.';
+  @override
   String get copyPlaceLink => 'Copiar link para este ponto';
   @override
   String get placeLinkCopied => 'Link copiado';

@@ -2453,6 +2453,23 @@ final class GreekStrings extends Strings {
   String get attachmentOpenFailed =>
       'Δεν ήταν δυνατό το άνοιγμα αυτού του αρχείου εκτός του Niman.';
   @override
+  String get pictureEditAction => 'Περιστροφή και περικοπή';
+  @override
+  String get pictureRotateLeft => 'Περιστροφή αριστερά';
+  @override
+  String get pictureRotateRight => 'Περιστροφή δεξιά';
+  @override
+  String get pictureSaveCopy => 'Αποθήκευση ως αντίγραφο';
+  @override
+  String get pictureReplace => 'Αντικατάσταση του πρωτοτύπου';
+  @override
+  String pictureSaved(String name) => 'Αποθηκεύτηκε ως $name';
+  @override
+  String get pictureReplaced =>
+      'Αντικαταστάθηκε. Η παλιά εικόνα είναι στον κάδο.';
+  @override
+  String get pictureEditFailed => 'Δεν ήταν δυνατή η αποθήκευση της εικόνας.';
+  @override
   String get copyPlaceLink => 'Αντιγραφή συνδέσμου σε αυτό το σημείο';
   @override
   String get placeLinkCopied => 'Ο σύνδεσμος αντιγράφηκε';

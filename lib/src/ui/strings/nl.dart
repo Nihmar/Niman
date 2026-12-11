@@ -2401,6 +2401,23 @@ final class DutchStrings extends Strings {
   String get attachmentOpenFailed =>
       'Kon dit bestand niet buiten Niman openen.';
   @override
+  String get pictureEditAction => 'Roteren en bijsnijden';
+  @override
+  String get pictureRotateLeft => 'Naar links roteren';
+  @override
+  String get pictureRotateRight => 'Naar rechts roteren';
+  @override
+  String get pictureSaveCopy => 'Opslaan als kopie';
+  @override
+  String get pictureReplace => 'Origineel vervangen';
+  @override
+  String pictureSaved(String name) => 'Opgeslagen als $name';
+  @override
+  String get pictureReplaced =>
+      'Vervangen. De oude afbeelding staat in de prullenbak.';
+  @override
+  String get pictureEditFailed => 'De afbeelding kon niet worden opgeslagen.';
+  @override
   String get copyPlaceLink => 'Link naar deze plek kopiëren';
   @override
   String get placeLinkCopied => 'Link gekopieerd';

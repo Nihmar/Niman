@@ -2223,6 +2223,22 @@ final class JapaneseStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'このファイルを Niman の外で開けませんでした。';
   @override
+  String get pictureEditAction => '回転とトリミング';
+  @override
+  String get pictureRotateLeft => '左に回転';
+  @override
+  String get pictureRotateRight => '右に回転';
+  @override
+  String get pictureSaveCopy => 'コピーとして保存';
+  @override
+  String get pictureReplace => '元の画像を置き換える';
+  @override
+  String pictureSaved(String name) => '$name として保存しました';
+  @override
+  String get pictureReplaced => '置き換えました。元の画像はゴミ箱にあります。';
+  @override
+  String get pictureEditFailed => '画像を保存できませんでした。';
+  @override
   String get copyPlaceLink => 'この位置へのリンクをコピー';
   @override
   String get placeLinkCopied => 'リンクをコピーしました';

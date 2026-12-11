@@ -2394,6 +2394,23 @@ final class RomanianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Fișierul nu a putut fi deschis în afara Niman.';
   @override
+  String get pictureEditAction => 'Rotește și decupează';
+  @override
+  String get pictureRotateLeft => 'Rotește la stânga';
+  @override
+  String get pictureRotateRight => 'Rotește la dreapta';
+  @override
+  String get pictureSaveCopy => 'Salvează ca o copie';
+  @override
+  String get pictureReplace => 'Înlocuiește originalul';
+  @override
+  String pictureSaved(String name) => 'Salvată ca $name';
+  @override
+  String get pictureReplaced =>
+      'Înlocuită. Imaginea veche este în coșul de gunoi.';
+  @override
+  String get pictureEditFailed => 'Imaginea nu a putut fi salvată.';
+  @override
   String get copyPlaceLink => 'Copiază linkul către acest loc';
   @override
   String get placeLinkCopied => 'Link copiat';

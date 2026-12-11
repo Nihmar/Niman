@@ -20,17 +20,15 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/reading/reading_positions.dart';
-import 'package:niman/src/ui/attachment_bar.dart';
-import 'package:niman/src/ui/attachment_picture.dart';
 import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/comic_pane.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/full_screen.dart';
 import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
-import 'package:niman/src/ui/ocr/ocr_file_controls.dart';
 import 'package:niman/src/ui/ocr/ocr_scan_text.dart';
 import 'package:niman/src/ui/pdf_document_view.dart';
+import 'package:niman/src/ui/picture_attachment.dart';
 import 'package:path/path.dart' as p;
 
 /// The picture files the pane shows itself: the ones Flutter decodes on
@@ -204,18 +202,12 @@ final class AttachmentView extends StatelessWidget {
                 marks: marks,
                 ocr: ocr,
               )
-            : Column(
-                children: [
-                  Expanded(child: _picture(context)),
-                  AttachmentBar(
-                    path: path,
-                    launcher: launcher,
-                    actions: [
-                      if (ocr case final ocr?)
-                        OcrFileControls(actions: ocr, path: path),
-                    ],
-                  ),
-                ],
+            : PictureAttachment(
+                path: path,
+                launcher: launcher,
+                ocr: ocr,
+                // Only a picture of a library can be written back.
+                editable: positions != null,
               ),
       ),
     );
@@ -227,8 +219,4 @@ final class AttachmentView extends StatelessWidget {
     final ocr? => OcrScanText(actions: ocr, path: path, scan: view),
     null => view,
   };
-
-  /// A picture at the size the pane allows, a pinch or a wheel away from
-  /// its pixels.
-  Widget _picture(BuildContext context) => AttachmentPicture(path: path);
 }

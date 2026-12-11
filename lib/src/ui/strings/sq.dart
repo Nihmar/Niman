@@ -2388,6 +2388,22 @@ final class AlbanianStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'Ky skedar nuk u hap dot jashtë Niman.';
   @override
+  String get pictureEditAction => 'Rrotullo dhe preje';
+  @override
+  String get pictureRotateLeft => 'Rrotullo majtas';
+  @override
+  String get pictureRotateRight => 'Rrotullo djathtas';
+  @override
+  String get pictureSaveCopy => 'Ruaje si kopje';
+  @override
+  String get pictureReplace => 'Zëvendëso origjinalin';
+  @override
+  String pictureSaved(String name) => 'U ruajt si $name';
+  @override
+  String get pictureReplaced => 'U zëvendësua. Imazhi i vjetër është në kosh.';
+  @override
+  String get pictureEditFailed => 'Imazhi nuk u ruajt dot.';
+  @override
   String get copyPlaceLink => 'Kopjo lidhjen për këtë vend';
   @override
   String get placeLinkCopied => 'Lidhja u kopjua';

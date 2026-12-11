@@ -2388,6 +2388,22 @@ final class HungarianStrings extends Strings {
   String get attachmentOpenFailed =>
       'A fájlt nem sikerült a Nimanon kívül megnyitni.';
   @override
+  String get pictureEditAction => 'Forgatás és vágás';
+  @override
+  String get pictureRotateLeft => 'Forgatás balra';
+  @override
+  String get pictureRotateRight => 'Forgatás jobbra';
+  @override
+  String get pictureSaveCopy => 'Mentés másolatként';
+  @override
+  String get pictureReplace => 'Az eredeti cseréje';
+  @override
+  String pictureSaved(String name) => 'Mentve mint $name';
+  @override
+  String get pictureReplaced => 'Lecserélve. A régi kép a kukában van.';
+  @override
+  String get pictureEditFailed => 'A képet nem sikerült elmenteni.';
+  @override
   String get copyPlaceLink => 'Hivatkozás másolása erre a helyre';
   @override
   String get placeLinkCopied => 'Hivatkozás másolva';

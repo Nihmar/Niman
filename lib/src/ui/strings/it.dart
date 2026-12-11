@@ -2400,6 +2400,23 @@ final class ItalianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Impossibile aprire questo file fuori da Niman.';
   @override
+  String get pictureEditAction => 'Ruota e ritaglia';
+  @override
+  String get pictureRotateLeft => 'Ruota a sinistra';
+  @override
+  String get pictureRotateRight => 'Ruota a destra';
+  @override
+  String get pictureSaveCopy => 'Salva come copia';
+  @override
+  String get pictureReplace => "Sostituisci l'originale";
+  @override
+  String pictureSaved(String name) => 'Salvata come $name';
+  @override
+  String get pictureReplaced =>
+      'Sostituita. La vecchia immagine è nel cestino.';
+  @override
+  String get pictureEditFailed => "Non è stato possibile salvare l'immagine.";
+  @override
   String get copyPlaceLink => 'Copia il link a questo punto';
   @override
   String get placeLinkCopied => 'Link copiato';

@@ -2361,6 +2361,22 @@ final class CzechStrings extends Strings {
   String get attachmentOpenFailed =>
       'Tento soubor se nepodařilo otevřít mimo Niman.';
   @override
+  String get pictureEditAction => 'Otočit a oříznout';
+  @override
+  String get pictureRotateLeft => 'Otočit doleva';
+  @override
+  String get pictureRotateRight => 'Otočit doprava';
+  @override
+  String get pictureSaveCopy => 'Uložit jako kopii';
+  @override
+  String get pictureReplace => 'Nahradit originál';
+  @override
+  String pictureSaved(String name) => 'Uloženo jako $name';
+  @override
+  String get pictureReplaced => 'Nahrazeno. Původní obrázek je v koši.';
+  @override
+  String get pictureEditFailed => 'Obrázek se nepodařilo uložit.';
+  @override
   String get copyPlaceLink => 'Kopírovat odkaz na toto místo';
   @override
   String get placeLinkCopied => 'Odkaz zkopírován';

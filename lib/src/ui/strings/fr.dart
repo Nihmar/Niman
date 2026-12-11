@@ -2435,6 +2435,23 @@ final class FrenchStrings extends Strings {
   String get attachmentOpenFailed =>
       'Impossible d’ouvrir ce fichier en dehors de Niman.';
   @override
+  String get pictureEditAction => 'Pivoter et rogner';
+  @override
+  String get pictureRotateLeft => 'Pivoter à gauche';
+  @override
+  String get pictureRotateRight => 'Pivoter à droite';
+  @override
+  String get pictureSaveCopy => 'Enregistrer une copie';
+  @override
+  String get pictureReplace => "Remplacer l'original";
+  @override
+  String pictureSaved(String name) => 'Enregistrée sous $name';
+  @override
+  String get pictureReplaced =>
+      "Remplacée. L'ancienne image est dans la corbeille.";
+  @override
+  String get pictureEditFailed => "L'image n'a pas pu être enregistrée.";
+  @override
   String get copyPlaceLink => 'Copier le lien vers cet endroit';
   @override
   String get placeLinkCopied => 'Lien copié';

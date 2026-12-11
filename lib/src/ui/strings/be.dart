@@ -2373,6 +2373,22 @@ final class BelarusianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Не ўдалося адкрыць гэты файл па-за Niman.';
   @override
+  String get pictureEditAction => 'Павярнуць і абрэзаць';
+  @override
+  String get pictureRotateLeft => 'Павярнуць улева';
+  @override
+  String get pictureRotateRight => 'Павярнуць управа';
+  @override
+  String get pictureSaveCopy => 'Захаваць як копію';
+  @override
+  String get pictureReplace => 'Замяніць арыгінал';
+  @override
+  String pictureSaved(String name) => 'Захавана як $name';
+  @override
+  String get pictureReplaced => 'Заменена. Стары малюнак у кошыку.';
+  @override
+  String get pictureEditFailed => 'Не атрымалася захаваць малюнак.';
+  @override
   String get copyPlaceLink => 'Скапіраваць спасылку на гэта месца';
   @override
   String get placeLinkCopied => 'Спасылка скапіравана';

@@ -2341,6 +2341,22 @@ final class HindiStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'यह फ़ाइल Niman के बाहर नहीं खुल सकी।';
   @override
+  String get pictureEditAction => 'घुमाएँ और काटें';
+  @override
+  String get pictureRotateLeft => 'बाएँ घुमाएँ';
+  @override
+  String get pictureRotateRight => 'दाएँ घुमाएँ';
+  @override
+  String get pictureSaveCopy => 'प्रति के रूप में सहेजें';
+  @override
+  String get pictureReplace => 'मूल को बदलें';
+  @override
+  String pictureSaved(String name) => '$name के रूप में सहेजा गया';
+  @override
+  String get pictureReplaced => 'बदल दिया गया। पुरानी तस्वीर कचरे में है।';
+  @override
+  String get pictureEditFailed => 'तस्वीर सहेजी नहीं जा सकी।';
+  @override
   String get copyPlaceLink => 'इस स्थान का लिंक कॉपी करें';
   @override
   String get placeLinkCopied => 'लिंक कॉपी हो गया';

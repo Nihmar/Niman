@@ -1395,6 +1395,30 @@ abstract base class Strings {
   String get attachmentMissing;
   String get attachmentOpenFailed;
 
+  /// The picture row's button to rotate and crop it (#1480).
+  String get pictureEditAction;
+
+  /// Rotates the picture a quarter turn left.
+  String get pictureRotateLeft;
+
+  /// Rotates the picture a quarter turn right.
+  String get pictureRotateRight;
+
+  /// Keeps the edited picture as a file beside the original.
+  String get pictureSaveCopy;
+
+  /// Keeps the edited picture in the original's place.
+  String get pictureReplace;
+
+  /// Said once the copy is written, with its name.
+  String pictureSaved(String name);
+
+  /// Said once the original is replaced.
+  String get pictureReplaced;
+
+  /// Said when the edited picture could not be written.
+  String get pictureEditFailed;
+
   /// The button that copies a link to the place of a PDF or a book
   /// being read (#282).
   String get copyPlaceLink;

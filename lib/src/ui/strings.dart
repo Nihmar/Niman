@@ -1550,6 +1550,14 @@ final class AppStrings {
   static String get attachmentUnreadable => _s.attachmentUnreadable;
   static String get attachmentMissing => _s.attachmentMissing;
   static String get attachmentOpenFailed => _s.attachmentOpenFailed;
+  static String get pictureEditAction => _s.pictureEditAction;
+  static String get pictureRotateLeft => _s.pictureRotateLeft;
+  static String get pictureRotateRight => _s.pictureRotateRight;
+  static String get pictureSaveCopy => _s.pictureSaveCopy;
+  static String get pictureReplace => _s.pictureReplace;
+  static String pictureSaved(String name) => _s.pictureSaved(name);
+  static String get pictureReplaced => _s.pictureReplaced;
+  static String get pictureEditFailed => _s.pictureEditFailed;
   static String get copyPlaceLink => _s.copyPlaceLink;
   static String get placeLinkCopied => _s.placeLinkCopied;
   static String pdfPageLabel(String name, int page) =>

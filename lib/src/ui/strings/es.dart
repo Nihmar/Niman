@@ -2406,6 +2406,23 @@ final class SpanishStrings extends Strings {
   String get attachmentOpenFailed =>
       'No se pudo abrir este archivo fuera de Niman.';
   @override
+  String get pictureEditAction => 'Girar y recortar';
+  @override
+  String get pictureRotateLeft => 'Girar a la izquierda';
+  @override
+  String get pictureRotateRight => 'Girar a la derecha';
+  @override
+  String get pictureSaveCopy => 'Guardar como copia';
+  @override
+  String get pictureReplace => 'Reemplazar el original';
+  @override
+  String pictureSaved(String name) => 'Guardada como $name';
+  @override
+  String get pictureReplaced =>
+      'Reemplazada. La imagen anterior está en la papelera.';
+  @override
+  String get pictureEditFailed => 'No se pudo guardar la imagen.';
+  @override
   String get copyPlaceLink => 'Copiar enlace a este punto';
   @override
   String get placeLinkCopied => 'Enlace copiado';

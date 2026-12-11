@@ -505,6 +505,20 @@ library.
   pinch or the mouse wheel and dragged around; a PDF page after page,
   zoomed the same way. The row under them names the file and, on
   the desktops and Android, offers **Open in default app**.
+- **Rotating and cropping a picture** (#1480): a picture of the library has a
+  **Rotate and crop** button on its row. It opens the picture with a frame
+  over it: drag a corner to size the frame, or its inside to move it (what is
+  outside is dimmed), turn the picture a quarter at a time to the left or the
+  right (a turn starts the frame over, whole), **Reset** puts the frame back.
+  **Save as a copy** writes the result beside the original under the first
+  free name (`photo_1.png`), the original untouched; **Replace the original**
+  — offered when the library keeps a trash — writes it under the original's
+  own name, so every link to it stays, and puts the old picture in the trash
+  first. A PNG, a JPEG and a BMP are written in their own format; a GIF or a
+  WebP is written as a PNG, so its copy is `photo.png` and it cannot be
+  replaced. A photo's own orientation is applied. Both buttons wait for an
+  edit. A picture outside any library has no button. It is the same on every
+  platform.
 - The row under a PDF has a **link** button, and a book has *Copy the
   link to this place* (on its row on a tablet and a desktop, in its **⋯**
   sheet on a phone): it copies a link

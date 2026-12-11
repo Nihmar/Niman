@@ -2347,6 +2347,22 @@ final class EnglishStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'Could not open this file outside Niman.';
   @override
+  String get pictureEditAction => 'Rotate and crop';
+  @override
+  String get pictureRotateLeft => 'Rotate left';
+  @override
+  String get pictureRotateRight => 'Rotate right';
+  @override
+  String get pictureSaveCopy => 'Save as a copy';
+  @override
+  String get pictureReplace => 'Replace the original';
+  @override
+  String pictureSaved(String name) => 'Saved as $name';
+  @override
+  String get pictureReplaced => 'Replaced. The old picture is in the trash.';
+  @override
+  String get pictureEditFailed => 'The picture could not be saved.';
+  @override
   String get copyPlaceLink => 'Copy link to this place';
   @override
   String get placeLinkCopied => 'Link copied';

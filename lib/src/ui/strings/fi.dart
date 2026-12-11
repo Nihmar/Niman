@@ -2390,6 +2390,22 @@ final class FinnishStrings extends Strings {
   String get attachmentOpenFailed =>
       'Tiedostoa ei voitu avata Nimanin ulkopuolella.';
   @override
+  String get pictureEditAction => 'Käännä ja rajaa';
+  @override
+  String get pictureRotateLeft => 'Käännä vasemmalle';
+  @override
+  String get pictureRotateRight => 'Käännä oikealle';
+  @override
+  String get pictureSaveCopy => 'Tallenna kopiona';
+  @override
+  String get pictureReplace => 'Korvaa alkuperäinen';
+  @override
+  String pictureSaved(String name) => 'Tallennettu nimellä $name';
+  @override
+  String get pictureReplaced => 'Korvattu. Vanha kuva on roskakorissa.';
+  @override
+  String get pictureEditFailed => 'Kuvaa ei voitu tallentaa.';
+  @override
   String get copyPlaceLink => 'Kopioi linkki tähän kohtaan';
   @override
   String get placeLinkCopied => 'Linkki kopioitu';

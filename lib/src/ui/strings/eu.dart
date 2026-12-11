@@ -2386,6 +2386,23 @@ final class BasqueStrings extends Strings {
   String get attachmentOpenFailed =>
       'Ezin izan da fitxategi hau Nimanetik kanpo ireki.';
   @override
+  String get pictureEditAction => 'Biratu eta moztu';
+  @override
+  String get pictureRotateLeft => 'Biratu ezkerrera';
+  @override
+  String get pictureRotateRight => 'Biratu eskuinera';
+  @override
+  String get pictureSaveCopy => 'Gorde kopia gisa';
+  @override
+  String get pictureReplace => 'Ordeztu jatorrizkoa';
+  @override
+  String pictureSaved(String name) => '$name gisa gorde da';
+  @override
+  String get pictureReplaced =>
+      'Ordezkatu da. Irudi zaharra zakarrontzian dago.';
+  @override
+  String get pictureEditFailed => 'Ezin izan da irudia gorde.';
+  @override
   String get copyPlaceLink => 'Kopiatu toki honetarako esteka';
   @override
   String get placeLinkCopied => 'Esteka kopiatu da';

@@ -2361,6 +2361,22 @@ final class LatvianStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'Šo failu neizdevās atvērt ārpus Niman.';
   @override
+  String get pictureEditAction => 'Pagriezt un apgriezt';
+  @override
+  String get pictureRotateLeft => 'Pagriezt pa kreisi';
+  @override
+  String get pictureRotateRight => 'Pagriezt pa labi';
+  @override
+  String get pictureSaveCopy => 'Saglabāt kā kopiju';
+  @override
+  String get pictureReplace => 'Aizstāt oriģinālu';
+  @override
+  String pictureSaved(String name) => 'Saglabāts kā $name';
+  @override
+  String get pictureReplaced => 'Aizstāts. Vecais attēls ir atkritnē.';
+  @override
+  String get pictureEditFailed => 'Attēlu neizdevās saglabāt.';
+  @override
   String get copyPlaceLink => 'Kopēt saiti uz šo vietu';
   @override
   String get placeLinkCopied => 'Saite nokopēta';

@@ -2390,6 +2390,22 @@ final class MacedonianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Датотеката не можеше да се отвори надвор од Niman.';
   @override
+  String get pictureEditAction => 'Ротирај и исечи';
+  @override
+  String get pictureRotateLeft => 'Ротирај налево';
+  @override
+  String get pictureRotateRight => 'Ротирај надесно';
+  @override
+  String get pictureSaveCopy => 'Зачувај како копија';
+  @override
+  String get pictureReplace => 'Замени го оригиналот';
+  @override
+  String pictureSaved(String name) => 'Зачувано како $name';
+  @override
+  String get pictureReplaced => 'Заменето. Старата слика е во ѓубрето.';
+  @override
+  String get pictureEditFailed => 'Сликата не можеше да се зачува.';
+  @override
   String get copyPlaceLink => 'Копирај врска до ова место';
   @override
   String get placeLinkCopied => 'Врската е копирана';

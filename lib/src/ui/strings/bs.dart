@@ -2372,6 +2372,22 @@ final class BosnianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Ovu datoteku nije bilo moguće otvoriti izvan Nimana.';
   @override
+  String get pictureEditAction => 'Rotiraj i izreži';
+  @override
+  String get pictureRotateLeft => 'Rotiraj ulijevo';
+  @override
+  String get pictureRotateRight => 'Rotiraj udesno';
+  @override
+  String get pictureSaveCopy => 'Spremi kao kopiju';
+  @override
+  String get pictureReplace => 'Zamijeni original';
+  @override
+  String pictureSaved(String name) => 'Spremljeno kao $name';
+  @override
+  String get pictureReplaced => 'Zamijenjeno. Stara slika je u smeću.';
+  @override
+  String get pictureEditFailed => 'Slika se nije mogla spremiti.';
+  @override
   String get copyPlaceLink => 'Kopiraj vezu na ovo mjesto';
   @override
   String get placeLinkCopied => 'Veza je kopirana';

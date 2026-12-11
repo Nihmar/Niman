@@ -2382,6 +2382,23 @@ final class SwedishStrings extends Strings {
   String get attachmentOpenFailed =>
       'Det gick inte att öppna filen utanför Niman.';
   @override
+  String get pictureEditAction => 'Rotera och beskär';
+  @override
+  String get pictureRotateLeft => 'Rotera åt vänster';
+  @override
+  String get pictureRotateRight => 'Rotera åt höger';
+  @override
+  String get pictureSaveCopy => 'Spara som kopia';
+  @override
+  String get pictureReplace => 'Ersätt originalet';
+  @override
+  String pictureSaved(String name) => 'Sparad som $name';
+  @override
+  String get pictureReplaced =>
+      'Ersatt. Den gamla bilden ligger i papperskorgen.';
+  @override
+  String get pictureEditFailed => 'Bilden kunde inte sparas.';
+  @override
   String get copyPlaceLink => 'Kopiera länk till det här stället';
   @override
   String get placeLinkCopied => 'Länk kopierad';
