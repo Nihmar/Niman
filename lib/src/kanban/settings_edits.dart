@@ -131,7 +131,7 @@ List<_Raw> _rawLimits(String text) {
   final node = _nodeOf(text, kanbanLimitsKey);
   if (node is! YamlMap) return const [];
   return [
-    for (final MapEntry(key: name, value: value) in node.nodes.entries)
+    for (final MapEntry(key: name, :value) in node.nodes.entries)
       if (name is YamlScalar)
         (
           key: '${name.value}',
