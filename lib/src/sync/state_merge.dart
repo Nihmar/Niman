@@ -39,10 +39,89 @@ String? mergeSettingsJson({
       base: b,
       localNewer: localNewer,
     );
+    if (key == 'catalogs') {
+      final catalogs = _mergeCatalogs(l[key], r[key], b?[key], localNewer);
+      if (catalogs != null) {
+        if (catalogs.isNotEmpty) merged[key] = catalogs;
+        continue;
+      }
+    }
     if (pick.present) merged[key] = pick.value;
   }
   return _encode(merged);
 }
+
+/// The `catalogs` of `.niman/settings.json` (#1520) merged catalog by
+/// catalog, and inside one field by field, over [base]'s: two devices that
+/// add a catalog each, or rename one while the other changes its address,
+/// keep both, where the key as a whole would be a conflict. A side without
+/// the key is a side without catalogs.
+///
+/// Null when a value is neither absent nor an object: the key is then
+/// merged as any other.
+Map<String, Object?>? _mergeCatalogs(
+  Object? local,
+  Object? remote,
+  Object? base,
+  bool localNewer,
+) {
+  if ((local != null && local is! Map) || (remote != null && remote is! Map)) {
+    return null;
+  }
+  final l = _entries(local);
+  final r = _entries(remote);
+  final b = base is Map ? _entries(base) : null;
+  final merged = <String, Object?>{};
+  for (final id in {...l.keys, ...r.keys}) {
+    final pick = _pick(
+      id,
+      local: l,
+      remote: r,
+      base: b,
+      localNewer: localNewer,
+    );
+    if (!pick.present) continue;
+    final mine = l[id];
+    final theirs = r[id];
+    merged[id] =
+        mine is Map &&
+            theirs is Map &&
+            !_same((present: true, value: mine), (present: true, value: theirs))
+        ? _mergeFields(mine, theirs, b?[id], localNewer)
+        : pick.value;
+  }
+  return merged;
+}
+
+/// One catalog changed on both sides, merged field by field.
+Map<String, Object?> _mergeFields(
+  Map<Object?, Object?> local,
+  Map<Object?, Object?> remote,
+  Object? base,
+  bool localNewer,
+) {
+  final l = _entries(local);
+  final r = _entries(remote);
+  final b = base is Map ? _entries(base) : null;
+  final merged = <String, Object?>{};
+  for (final field in {...l.keys, ...r.keys}) {
+    final pick = _pick(
+      field,
+      local: l,
+      remote: r,
+      base: b,
+      localNewer: localNewer,
+    );
+    if (pick.present) merged[field] = pick.value;
+  }
+  return merged;
+}
+
+/// [value]'s entries with their keys as text; none for anything that is not
+/// an object.
+Map<String, Object?> _entries(Object? value) => value is Map
+    ? {for (final e in value.entries) e.key.toString(): e.value}
+    : const {};
 
 /// `.niman/reading.json` (#281) merged book by book over [base], as
 /// [mergeSettingsJson] merges keys, except where both sides moved on in
