@@ -44,6 +44,28 @@ The past of *to tread* is ==trod==.
   as one edit, which Undo takes back. A note with nothing to make cards
   from says so and is left alone.
 
+- **Cards from a book's highlights** (#1485) — what you highlighted in a
+  PDF, an EPUB or a comic is what a card hides. On a highlight's menu,
+  **Make a flashcard** makes the card of that one; the palette's **Make
+  flashcards from this book's highlights…** (the book on screen, or the one
+  selected in the tree) makes one of each highlight, and of each annotation
+  that quotes a passage. The dialog asks where they go: by default a deck
+  note of its own for the book, made beside the book's annotations note and
+  named for the book, under the **Deck category** it shows (*Books*, the
+  `deck:` the Study tree groups by); or **An existing deck…**, picked from the
+  library. A card is a cloze, the passage between `==` marks, with its clue
+  on the line — what you said under the annotation, or else the place,
+  *Dune, p. 34* — and a link back to that place in the book:
+
+  ```markdown
+  ==The spice must flow.== — [[Books/Dune.pdf#page=34&chars=5-25|Dune, p. 34]]
+  ```
+
+  The link is what tells a card apart: a highlight whose link the deck
+  already holds is not made again, so you can make a book's cards as you
+  read, again and again. The cards need flashcards on in
+  [features](features.md); no card is added to a note that is not a deck.
+
 The first deck a library gets offers, once, to show
 [Study](#study-the-decks) in the navigation.
 

@@ -4843,6 +4843,25 @@ final class CatalanStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Edita la targeta';
   @override
+  String get highlightCardsAction => 'Fes una targeta';
+  @override
+  String get highlightCardsCommand =>
+      "Fes targetes dels ressaltats d'aquest llibre…";
+  @override
+  String get highlightCardsTitle => 'Targetes dels ressaltats';
+  @override
+  String get highlightCardsCategory => 'Categoria de la baralla';
+  @override
+  String get highlightCardsExisting => 'Una baralla existent…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Targetes fetes: $made · ja hi eren: $already · $deck';
+  @override
+  String get highlightCardsNotDeck =>
+      'Aquesta nota no és una baralla de targetes';
+  @override
+  String get highlightCardsNone => 'Cap ressaltat per fer targetes';
+  @override
   String get flashcardsSuspend => 'Suspèn la targeta';
   @override
   String get flashcardsResume => 'Represa la targeta';

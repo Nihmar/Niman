@@ -1917,15 +1917,15 @@ final class SerbianStrings extends Strings {
   @override
   String get journalRecent => 'Недавно';
   @override
-  String journalStreak(int days) => 'Niz u danima: $days';
+  String journalStreak(int days) => 'Низ у данима: $days';
   @override
-  String get journalOnThisDay => 'Na današnji dan';
+  String get journalOnThisDay => 'На данашњи дан';
   @override
-  String get journalWeeklyReview => 'Nedeljni pregled';
+  String get journalWeeklyReview => 'Недељни преглед';
   @override
-  String get journalTasksDone => 'Završeni zadaci';
+  String get journalTasksDone => 'Завршени задаци';
   @override
-  String get journalWeekEmpty => 'Ništa ove nedelje';
+  String get journalWeekEmpty => 'Ништа ове недеље';
   @override
   String get journalNoEntry => 'Нема уноса за овај дан';
   @override
@@ -2025,31 +2025,31 @@ final class SerbianStrings extends Strings {
   @override
   String get notionImportFailed => 'Notion извоз није могао да се увезе';
   @override
-  String get icsImportTitle => 'Uvezi događaje iz .ics datoteke';
+  String get icsImportTitle => 'Увези догађаје из .ics датотеке';
   @override
-  String get icsExportTitle => 'Izvezi događaje kao .ics datoteku';
+  String get icsExportTitle => 'Извези догађаје као .ics датотеку';
   @override
-  String icsImported(int count) => 'Uvezeni događaji: $count';
+  String icsImported(int count) => 'Увезени догађаји: $count';
   @override
-  String icsDuplicates(int count) => 'Već u kalendaru: $count';
+  String icsDuplicates(int count) => 'Већ у календару: $count';
   @override
   String icsExpanded(int events, int lines) =>
-      'Ponavljajući događaji ispisani dan po dan: $events, kao $lines događaja';
+      'Понављајући догађаји исписани дан по дан: $events, као $lines догађаја';
   @override
   String icsUnsupported(int count) =>
-      'Ponavljajući događaji samo prvog dana: $count';
+      'Понављајући догађаји само првог дана: $count';
   @override
-  String icsSkipped(int count) => 'Izostavljeno: $count';
+  String icsSkipped(int count) => 'Изостављено: $count';
   @override
-  String get icsImportFailed => 'Ta datoteka se nije mogla uvesti';
+  String get icsImportFailed => 'Та датотека се није могла увести';
   @override
-  String icsExported(int count) => 'Izvezeni događaji: $count';
+  String icsExported(int count) => 'Извезени догађаји: $count';
   @override
-  String get icsExportAll => 'Svi događaji';
+  String get icsExportAll => 'Сви догађаји';
   @override
-  String get icsExportRange => 'Izaberi opseg…';
+  String get icsExportRange => 'Изабери опсег…';
   @override
-  String get icsExportQuestion => 'Koje događaje izvesti?';
+  String get icsExportQuestion => 'Које догађаје извести?';
   @override
   String dropRejected(String names) =>
       'Овде се отварају само Markdown датотеке, EPUB књиге и фасцикле: $names';
@@ -2901,20 +2901,20 @@ final class SerbianStrings extends Strings {
       'Фасцикла мора да постоји. Копирајте адресу онако како је '
       'приказује сервер.';
   @override
-  String get syncBackendWebdav => 'WebDAV server';
+  String get syncBackendWebdav => 'WebDAV сервер';
   @override
-  String get syncBackendFolder => 'Lokalni folder';
+  String get syncBackendFolder => 'Локални фолдер';
   @override
-  String get syncFolderLabel => 'Folder';
+  String get syncFolderLabel => 'Фолдер';
   @override
-  String get syncFolderChoose => 'Izaberi folder…';
+  String get syncFolderChoose => 'Изабери фолдер…';
   @override
   String get syncFolderHint =>
-      'Folder na ovom uređaju koji drugi alat drži sinhronizovanim — '
-      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteka se sa njim '
-      'sinhronizuje kao sa serverom.';
+      'Фолдер на овом уређају који други алат држи синхронизованим — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Библиотека се са њим '
+      'синхронизује као са сервером.';
   @override
-  String get syncFolderRequired => 'Prvo izaberite folder';
+  String get syncFolderRequired => 'Прво изаберите фолдер';
   @override
   String get syncHttpWarning =>
       'Нешифрована веза: у реду уз VPN или у локалној мрежи.';
@@ -4778,17 +4778,35 @@ final class SerbianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Уреди картицу';
   @override
-  String get flashcardsSuspend => 'Suspenduj karticu';
+  String get highlightCardsAction => 'Направи картицу';
   @override
-  String get flashcardsResume => 'Nastavi karticu';
+  String get highlightCardsCommand =>
+      'Направи картице од истакнутог у овој књизи…';
   @override
-  String get flashcardsBury => 'Odloži do sutra';
+  String get highlightCardsTitle => 'Картице од истакнутог';
   @override
-  String get flashcardsSuspended => 'Suspendovana';
+  String get highlightCardsCategory => 'Категорија шпила';
   @override
-  String get flashcardsBuried => 'Odložena';
+  String get highlightCardsExisting => 'Постојећи шпил…';
   @override
-  String get flashcardsLeech => 'Pijavica';
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Направљено картица: $made · већ постоје: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Та белешка није шпил картица';
+  @override
+  String get highlightCardsNone => 'Нема истакнутог за картице';
+  @override
+  String get flashcardsSuspend => 'Суспендуј картицу';
+  @override
+  String get flashcardsResume => 'Настави картицу';
+  @override
+  String get flashcardsBury => 'Одложи до сутра';
+  @override
+  String get flashcardsSuspended => 'Суспендована';
+  @override
+  String get flashcardsBuried => 'Одложена';
+  @override
+  String get flashcardsLeech => 'Пијавица';
   @override
   String get flashcardsSentence => 'Реченица';
   @override
@@ -4868,18 +4886,18 @@ final class SerbianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Белешка са type: flashcard је шпил картица.';
   @override
-  String get studyStatsTitle => 'Statistika';
+  String get studyStatsTitle => 'Статистика';
   @override
-  String get studyStatsForecast => 'Za ponavljanje u narednih 14 dana';
+  String get studyStatsForecast => 'За понављање у наредних 14 дана';
   @override
   String get studyStatsReviewed =>
-      'Kartice poslednji put ponovljene u prethodnih 14 dana';
+      'Картице последњи пут поновљене у претходних 14 дана';
   @override
-  String studyStatsRetention(int percent) => 'Zapamćeno: $percent%';
+  String studyStatsRetention(int percent) => 'Запамћено: $percent%';
   @override
-  String studyStatsStreak(int days) => 'Niz u danima: $days';
+  String studyStatsStreak(int days) => 'Низ у данима: $days';
   @override
-  String get studyStatsToday => 'Danas';
+  String get studyStatsToday => 'Данас';
   @override
   String get studyOfferBody =>
       'Учење приказује ваше шпилове. Приказати га у навигацији?';
@@ -4891,11 +4909,11 @@ final class SerbianStrings extends Strings {
   String get settingsNewCardsPerDayHint =>
       'По шпилу. 0 не приказује нове картице.';
   @override
-  String get settingsSuspendLeeches => 'Suspenduj pijavice';
+  String get settingsSuspendLeeches => 'Суспендуј пијавице';
   @override
   String settingsSuspendLeechesHint(int lapses) =>
-      'Kartica zaboravljena $lapses puta označava se kao pijavica; ova opcija '
-      'je i suspenduje.';
+      'Картица заборављена $lapses пута означава се као пијавица; ова опција '
+      'је и суспендује.';
   @override
   String get settingsResetAllReviews => 'Поништи сва понављања';
   @override

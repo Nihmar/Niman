@@ -4786,6 +4786,23 @@ final class SlovenianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Uredi kartico';
   @override
+  String get highlightCardsAction => 'Ustvari kartico';
+  @override
+  String get highlightCardsCommand => 'Ustvari kartice iz označb v tej knjigi…';
+  @override
+  String get highlightCardsTitle => 'Kartice iz označb';
+  @override
+  String get highlightCardsCategory => 'Kategorija kupčka';
+  @override
+  String get highlightCardsExisting => 'Obstoječi kupček…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Ustvarjenih kartic: $made · že so bile: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ta zapisek ni kupček kartic';
+  @override
+  String get highlightCardsNone => 'Ni označb za kartice';
+  @override
   String get flashcardsSuspend => 'Začasno ustavi kartico';
   @override
   String get flashcardsResume => 'Nadaljuj kartico';

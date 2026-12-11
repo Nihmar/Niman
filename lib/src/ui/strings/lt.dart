@@ -4805,6 +4805,24 @@ final class LithuanianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Redaguoti kortelę';
   @override
+  String get highlightCardsAction => 'Sukurti kortelę';
+  @override
+  String get highlightCardsCommand =>
+      'Sukurti korteles iš šios knygos paryškinimų…';
+  @override
+  String get highlightCardsTitle => 'Kortelės iš paryškinimų';
+  @override
+  String get highlightCardsCategory => 'Kaladės kategorija';
+  @override
+  String get highlightCardsExisting => 'Esama kaladė…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Sukurta kortelių: $made · jau buvo: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ši pastaba nėra kortelių kaladė';
+  @override
+  String get highlightCardsNone => 'Nėra paryškinimų kortelėms';
+  @override
   String get flashcardsSuspend => 'Sustabdyti kortelę';
   @override
   String get flashcardsResume => 'Atnaujinti kortelę';

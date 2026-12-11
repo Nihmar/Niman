@@ -36,6 +36,7 @@ final class AnnotationMark {
     this.highlight,
     this.end,
     this.quote = '',
+    this.comment = '',
     this.label,
   });
 
@@ -58,8 +59,13 @@ final class AnnotationMark {
   /// is what removing it takes away. Null for an annotation.
   final int? end;
 
-  /// A highlight's passage, as its quote says it; empty for an annotation.
+  /// The passage the mark quotes, as its quote says it: a highlight's, or an
+  /// annotation's when it quotes one; empty for one that quotes none.
   final String quote;
+
+  /// What the reader said under an annotation's quote (#1485); empty for a
+  /// highlight, which says nothing, and for an annotation with no comment.
+  final String comment;
 
   /// What its link shows, `Dune, p. 34`: the place's name, for a heading
   /// or a link to it.
@@ -78,11 +84,21 @@ final class AnnotationMark {
       other.highlight == highlight &&
       other.end == end &&
       other.quote == quote &&
+      other.comment == comment &&
       other.label == label;
 
   @override
-  int get hashCode =>
-      Object.hash(note, offset, place, title, highlight, end, quote, label);
+  int get hashCode => Object.hash(
+    note,
+    offset,
+    place,
+    title,
+    highlight,
+    end,
+    quote,
+    comment,
+    label,
+  );
 
   @override
   String toString() =>
@@ -103,6 +119,7 @@ typedef AnnotationLink = ({
   HighlightColour? highlight,
   int? end,
   String quote,
+  String comment,
   String? label,
 });
 
@@ -154,12 +171,23 @@ List<AnnotationLink> annotationLinksIn(String text) {
         highlight: highlight,
         end: quote.end,
         quote: quote.text,
+        comment: '',
         label: label,
       ));
       continue;
     }
     final section = heading == 0 ? null : headings[heading - 1];
     final lineStart = text.lastIndexOf('\n', link.start) + 1;
+    // An annotation's link closes its quote (`> — [[…]]`, #1485): the quote
+    // above it, and what the reader said under it, up to the next heading.
+    var quoted = '';
+    var said = '';
+    if (_quoteLine.hasMatch(text.substring(lineStart))) {
+      final block = _quoteAround(text, link.start);
+      quoted = block.text;
+      final next = heading < headings.length ? headings[heading].offset : null;
+      said = text.substring(block.end, next ?? text.length).trim();
+    }
     out.add((
       target: target,
       markdown: markdown,
@@ -168,7 +196,8 @@ List<AnnotationLink> annotationLinksIn(String text) {
       title: section?.title,
       highlight: null,
       end: null,
-      quote: '',
+      quote: quoted,
+      comment: said,
       label: label,
     ));
   }

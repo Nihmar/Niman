@@ -4786,6 +4786,24 @@ final class HungarianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Kártya szerkesztése';
   @override
+  String get highlightCardsAction => 'Kártya készítése';
+  @override
+  String get highlightCardsCommand =>
+      'Kártyák készítése a könyv kiemeléseiből…';
+  @override
+  String get highlightCardsTitle => 'Kártyák kiemelésekből';
+  @override
+  String get highlightCardsCategory => 'A pakli kategóriája';
+  @override
+  String get highlightCardsExisting => 'Meglévő pakli…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Létrehozott kártyák: $made · már megvolt: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ez a jegyzet nem kártyapakli';
+  @override
+  String get highlightCardsNone => 'Nincs kiemelés, amiből kártya készíthető';
+  @override
   String get flashcardsSuspend => 'Kártya felfüggesztése';
   @override
   String get flashcardsResume => 'Kártya visszaállítása';

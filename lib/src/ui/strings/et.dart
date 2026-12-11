@@ -4708,6 +4708,24 @@ final class EstonianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Muuda kaarti';
   @override
+  String get highlightCardsAction => 'Tee kaart';
+  @override
+  String get highlightCardsCommand =>
+      'Tee kaardid selle raamatu esiletõstetutest…';
+  @override
+  String get highlightCardsTitle => 'Kaardid esiletõstetutest';
+  @override
+  String get highlightCardsCategory => 'Paki kategooria';
+  @override
+  String get highlightCardsExisting => 'Olemasolev pakk…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Tehtud kaarte: $made · juba olemas: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'See märge pole kaardipakk';
+  @override
+  String get highlightCardsNone => 'Pole esiletõstetut, millest kaarte teha';
+  @override
   String get flashcardsSuspend => 'Peata kaart';
   @override
   String get flashcardsResume => 'Jätka kaardiga';

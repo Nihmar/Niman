@@ -4825,6 +4825,24 @@ final class PolishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Edytuj fiszkę';
   @override
+  String get highlightCardsAction => 'Utwórz fiszkę';
+  @override
+  String get highlightCardsCommand =>
+      'Utwórz fiszki z zaznaczeń w tej książce…';
+  @override
+  String get highlightCardsTitle => 'Fiszki z zaznaczeń';
+  @override
+  String get highlightCardsCategory => 'Kategoria talii';
+  @override
+  String get highlightCardsExisting => 'Istniejąca talia…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Utworzone fiszki: $made · już były: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ta notatka nie jest talią fiszek';
+  @override
+  String get highlightCardsNone => 'Brak zaznaczeń do fiszek';
+  @override
   String get flashcardsSuspend => 'Zawieś fiszkę';
   @override
   String get flashcardsResume => 'Wznów fiszkę';

@@ -4794,6 +4794,24 @@ final class PortugueseStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editar cartão';
   @override
+  String get highlightCardsAction => 'Criar um cartão';
+  @override
+  String get highlightCardsCommand =>
+      'Criar cartões com os destaques deste livro…';
+  @override
+  String get highlightCardsTitle => 'Cartões dos destaques';
+  @override
+  String get highlightCardsCategory => 'Categoria do baralho';
+  @override
+  String get highlightCardsExisting => 'Um baralho existente…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Cartões criados: $made · já existiam: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Essa nota não é um baralho de cartões';
+  @override
+  String get highlightCardsNone => 'Nenhum destaque para criar cartões';
+  @override
   String get flashcardsSuspend => 'Suspender cartão';
   @override
   String get flashcardsResume => 'Retomar cartão';

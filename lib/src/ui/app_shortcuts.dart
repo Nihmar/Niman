@@ -235,6 +235,9 @@ enum AppCommand {
   /// selected one, or one picked.
   convertHtml,
 
+  /// Make flashcards of the highlights of the book on screen (#1485).
+  highlightCards,
+
   /// The Markdown cheatsheet (#265): every construct, written and shown.
   markdownCheatsheet,
 
@@ -713,6 +716,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.exportLibrary => AppStrings.exportLibraryTitle,
   AppCommand.convertEpub => AppStrings.epubConvertCommand,
   AppCommand.convertHtml => AppStrings.htmlConvertCommand,
+  AppCommand.highlightCards => AppStrings.highlightCardsCommand,
   AppCommand.markdownCheatsheet => AppStrings.cheatsheetTitle,
   AppCommand.welcomeTour => AppStrings.welcomeTourCommand,
   AppCommand.welcomeDeck => AppStrings.welcomeDeckCommand,

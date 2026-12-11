@@ -180,6 +180,7 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.exportLibrary ||
   AppCommand.convertEpub ||
   AppCommand.convertHtml ||
+  AppCommand.highlightCards ||
   AppCommand.switchLibrary ||
   AppCommand.tabFiles ||
   AppCommand.tabTodo ||

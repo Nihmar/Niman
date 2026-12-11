@@ -4706,6 +4706,24 @@ final class EnglishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Edit card';
   @override
+  String get highlightCardsAction => 'Make a flashcard';
+  @override
+  String get highlightCardsCommand =>
+      "Make flashcards from this book's highlights…";
+  @override
+  String get highlightCardsTitle => 'Flashcards from highlights';
+  @override
+  String get highlightCardsCategory => 'Deck category';
+  @override
+  String get highlightCardsExisting => 'An existing deck…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Cards made: $made · already there: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'That note is not a flashcard deck';
+  @override
+  String get highlightCardsNone => 'No highlight to make cards from';
+  @override
   String get flashcardsSuspend => 'Suspend card';
   @override
   String get flashcardsResume => 'Resume card';

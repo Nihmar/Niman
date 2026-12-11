@@ -4761,6 +4761,24 @@ final class IcelandicStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Breyta korti';
   @override
+  String get highlightCardsAction => 'Búa til spil';
+  @override
+  String get highlightCardsCommand =>
+      'Búa til spil úr áherslum þessarar bókar…';
+  @override
+  String get highlightCardsTitle => 'Spil úr áherslum';
+  @override
+  String get highlightCardsCategory => 'Flokkur stokksins';
+  @override
+  String get highlightCardsExisting => 'Núverandi stokkur…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Spil búin til: $made · voru þegar til: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Þessi minnismiði er ekki spilastokkur';
+  @override
+  String get highlightCardsNone => 'Engar áherslur til að búa til spil úr';
+  @override
   String get flashcardsSuspend => 'Setja spil í bið';
   @override
   String get flashcardsResume => 'Halda áfram með spil';

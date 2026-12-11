@@ -4798,6 +4798,24 @@ final class GalicianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editar tarxeta';
   @override
+  String get highlightCardsAction => 'Crear unha tarxeta';
+  @override
+  String get highlightCardsCommand =>
+      'Crear tarxetas cos subliñados deste libro…';
+  @override
+  String get highlightCardsTitle => 'Tarxetas dos subliñados';
+  @override
+  String get highlightCardsCategory => 'Categoría do mazo';
+  @override
+  String get highlightCardsExisting => 'Un mazo existente…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Tarxetas creadas: $made · xa estaban: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Esa nota non é un mazo de tarxetas';
+  @override
+  String get highlightCardsNone => 'Ningún subliñado para crear tarxetas';
+  @override
   String get flashcardsSuspend => 'Suspender a tarxeta';
   @override
   String get flashcardsResume => 'Retomar a tarxeta';

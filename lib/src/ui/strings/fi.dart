@@ -4794,6 +4794,23 @@ final class FinnishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Muokkaa korttia';
   @override
+  String get highlightCardsAction => 'Tee kortti';
+  @override
+  String get highlightCardsCommand => 'Tee kortit tämän kirjan korostuksista…';
+  @override
+  String get highlightCardsTitle => 'Kortit korostuksista';
+  @override
+  String get highlightCardsCategory => 'Pakan luokka';
+  @override
+  String get highlightCardsExisting => 'Olemassa oleva pakka…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Tehtyjä kortteja: $made · jo olemassa: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Tämä muistiinpano ei ole korttipakka';
+  @override
+  String get highlightCardsNone => 'Ei korostuksia, joista tehdä kortteja';
+  @override
   String get flashcardsSuspend => 'Keskeytä kortti';
   @override
   String get flashcardsResume => 'Jatka korttia';

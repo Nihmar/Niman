@@ -40,6 +40,7 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.deckColumns ||
   AppCommand.deckReset ||
   AppCommand.makeFlashcards ||
+  AppCommand.highlightCards ||
   AppCommand.tabStudy => LibraryFeature.kindFlashcards,
   AppCommand.newKanban => LibraryFeature.kindKanban,
   AppCommand.recognizeText => LibraryFeature.ocr,

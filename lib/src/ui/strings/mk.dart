@@ -4798,6 +4798,24 @@ final class MacedonianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Уреди картичка';
   @override
+  String get highlightCardsAction => 'Направи картичка';
+  @override
+  String get highlightCardsCommand =>
+      'Направи картички од означеното во оваа книга…';
+  @override
+  String get highlightCardsTitle => 'Картички од означеното';
+  @override
+  String get highlightCardsCategory => 'Категорија на шпилот';
+  @override
+  String get highlightCardsExisting => 'Постоечки шпил…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Направени картички: $made · веќе постоеја: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Таа белешка не е шпил со картички';
+  @override
+  String get highlightCardsNone => 'Нема означено за картички';
+  @override
   String get flashcardsSuspend => 'Суспендирај ја картичката';
   @override
   String get flashcardsResume => 'Продолжи ја картичката';

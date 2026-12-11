@@ -2420,6 +2420,15 @@ final class AppStrings {
   static String get flashcardsRepeatedTip => _s.flashcardsRepeatedTip;
   static String get flashcardsEmpty => _s.flashcardsEmpty;
   static String get flashcardsEditCard => _s.flashcardsEditCard;
+  static String get highlightCardsAction => _s.highlightCardsAction;
+  static String get highlightCardsCommand => _s.highlightCardsCommand;
+  static String get highlightCardsTitle => _s.highlightCardsTitle;
+  static String get highlightCardsCategory => _s.highlightCardsCategory;
+  static String get highlightCardsExisting => _s.highlightCardsExisting;
+  static String highlightCardsDone(int made, int already, String deck) =>
+      _s.highlightCardsDone(made, already, deck);
+  static String get highlightCardsNotDeck => _s.highlightCardsNotDeck;
+  static String get highlightCardsNone => _s.highlightCardsNone;
   static String get flashcardsSuspend => _s.flashcardsSuspend;
   static String get flashcardsResume => _s.flashcardsResume;
   static String get flashcardsBury => _s.flashcardsBury;

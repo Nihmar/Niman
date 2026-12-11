@@ -4861,6 +4861,24 @@ final class GermanStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Karte bearbeiten';
   @override
+  String get highlightCardsAction => 'Lernkarte erstellen';
+  @override
+  String get highlightCardsCommand =>
+      'Lernkarten aus den Markierungen dieses Buchs erstellen …';
+  @override
+  String get highlightCardsTitle => 'Lernkarten aus Markierungen';
+  @override
+  String get highlightCardsCategory => 'Kategorie des Stapels';
+  @override
+  String get highlightCardsExisting => 'Vorhandener Stapel …';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Erstellte Karten: $made · schon vorhanden: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Diese Notiz ist kein Kartenstapel';
+  @override
+  String get highlightCardsNone => 'Keine Markierung für Lernkarten';
+  @override
   String get flashcardsSuspend => 'Karte aussetzen';
   @override
   String get flashcardsResume => 'Karte fortsetzen';

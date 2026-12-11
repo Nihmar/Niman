@@ -4803,6 +4803,23 @@ final class UkrainianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Редагувати картку';
   @override
+  String get highlightCardsAction => 'Створити картку';
+  @override
+  String get highlightCardsCommand => 'Створити картки з виділень цієї книги…';
+  @override
+  String get highlightCardsTitle => 'Картки з виділень';
+  @override
+  String get highlightCardsCategory => 'Категорія колоди';
+  @override
+  String get highlightCardsExisting => 'Наявна колода…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Створено карток: $made · уже були: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ця нотатка не є колодою карток';
+  @override
+  String get highlightCardsNone => 'Немає виділень для карток';
+  @override
   String get flashcardsSuspend => 'Призупинити картку';
   @override
   String get flashcardsResume => 'Відновити картку';

@@ -4712,6 +4712,23 @@ final class HindiStrings extends Strings {
   @override
   String get flashcardsEditCard => 'कार्ड संपादित करें';
   @override
+  String get highlightCardsAction => 'कार्ड बनाएँ';
+  @override
+  String get highlightCardsCommand => 'इस पुस्तक की हाइलाइट से कार्ड बनाएँ…';
+  @override
+  String get highlightCardsTitle => 'हाइलाइट से कार्ड';
+  @override
+  String get highlightCardsCategory => 'डेक की श्रेणी';
+  @override
+  String get highlightCardsExisting => 'मौजूदा डेक…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'बनाए गए कार्ड: $made · पहले से मौजूद: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'वह नोट कार्ड का डेक नहीं है';
+  @override
+  String get highlightCardsNone => 'कार्ड बनाने के लिए कोई हाइलाइट नहीं';
+  @override
   String get flashcardsSuspend => 'कार्ड स्थगित करें';
   @override
   String get flashcardsResume => 'कार्ड फिर शुरू करें';

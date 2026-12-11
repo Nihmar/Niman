@@ -4741,6 +4741,24 @@ final class DanishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Rediger kort';
   @override
+  String get highlightCardsAction => 'Lav et kort';
+  @override
+  String get highlightCardsCommand =>
+      'Lav kort af fremhævningerne i denne bog…';
+  @override
+  String get highlightCardsTitle => 'Kort af fremhævninger';
+  @override
+  String get highlightCardsCategory => 'Kortspillets kategori';
+  @override
+  String get highlightCardsExisting => 'Et eksisterende kortspil…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Kort lavet: $made · fandtes allerede: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Den note er ikke et kortspil';
+  @override
+  String get highlightCardsNone => 'Ingen fremhævninger at lave kort af';
+  @override
   String get flashcardsSuspend => 'Sæt kortet på pause';
   @override
   String get flashcardsResume => 'Genoptag kortet';

@@ -4897,6 +4897,25 @@ final class FrenchStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Modifier la carte';
   @override
+  String get highlightCardsAction => 'Créer une carte';
+  @override
+  String get highlightCardsCommand =>
+      'Créer des cartes à partir des surlignages de ce livre…';
+  @override
+  String get highlightCardsTitle => 'Cartes des surlignages';
+  @override
+  String get highlightCardsCategory => 'Catégorie du paquet';
+  @override
+  String get highlightCardsExisting => 'Un paquet existant…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Cartes créées : $made · déjà là : $already · $deck';
+  @override
+  String get highlightCardsNotDeck =>
+      "Cette note n'est pas un paquet de cartes";
+  @override
+  String get highlightCardsNone => 'Aucun surlignage dont faire des cartes';
+  @override
   String get flashcardsSuspend => 'Suspendre la carte';
   @override
   String get flashcardsResume => 'Reprendre la carte';

@@ -2576,6 +2576,14 @@ abstract base class Strings {
   String get flashcardsRepeatedTip;
   String get flashcardsEmpty;
   String get flashcardsEditCard;
+  String get highlightCardsAction;
+  String get highlightCardsCommand;
+  String get highlightCardsTitle;
+  String get highlightCardsCategory;
+  String get highlightCardsExisting;
+  String highlightCardsDone(int made, int already, String deck);
+  String get highlightCardsNotDeck;
+  String get highlightCardsNone;
   String get flashcardsSuspend;
   String get flashcardsResume;
   String get flashcardsBury;

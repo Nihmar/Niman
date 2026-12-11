@@ -4816,6 +4816,24 @@ final class DutchStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Kaart bewerken';
   @override
+  String get highlightCardsAction => 'Kaart maken';
+  @override
+  String get highlightCardsCommand =>
+      'Kaarten maken van de markeringen van dit boek…';
+  @override
+  String get highlightCardsTitle => 'Kaarten van markeringen';
+  @override
+  String get highlightCardsCategory => 'Categorie van de stapel';
+  @override
+  String get highlightCardsExisting => 'Een bestaande stapel…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Gemaakte kaarten: $made · al aanwezig: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Die notitie is geen kaartenstapel';
+  @override
+  String get highlightCardsNone => 'Geen markering om kaarten van te maken';
+  @override
   String get flashcardsSuspend => 'Kaart opschorten';
   @override
   String get flashcardsResume => 'Kaart hervatten';

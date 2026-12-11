@@ -1,7 +1,6 @@
 // The strings of the flashcards, journal, calendar and sync round (#1483,
-// #1484, #1486, #1491, #1493): every language answers each of them, and none
-// answers the English text. (`WebDAV server` is a name, and some languages
-// keep it.)
+// #1484, #1485, #1486, #1491, #1493): every language answers each of them,
+// and none answers the English text.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -44,6 +43,14 @@ void main() {
     'icsExportRange': () => AppStrings.icsExportRange,
     'icsExportQuestion': () => AppStrings.icsExportQuestion,
     'syncBackendFolder': () => AppStrings.syncBackendFolder,
+    'highlightCardsAction': () => AppStrings.highlightCardsAction,
+    'highlightCardsCommand': () => AppStrings.highlightCardsCommand,
+    'highlightCardsTitle': () => AppStrings.highlightCardsTitle,
+    'highlightCardsCategory': () => AppStrings.highlightCardsCategory,
+    'highlightCardsExisting': () => AppStrings.highlightCardsExisting,
+    'highlightCardsDone': () => AppStrings.highlightCardsDone(2, 1, 'Dune'),
+    'highlightCardsNotDeck': () => AppStrings.highlightCardsNotDeck,
+    'highlightCardsNone': () => AppStrings.highlightCardsNone,
     'syncFolderChoose': () => AppStrings.syncFolderChoose,
     'syncFolderHint': () => AppStrings.syncFolderHint,
     'syncFolderRequired': () => AppStrings.syncFolderRequired,

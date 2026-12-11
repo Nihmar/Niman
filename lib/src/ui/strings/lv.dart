@@ -4752,6 +4752,24 @@ final class LatvianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Rediģēt kartīti';
   @override
+  String get highlightCardsAction => 'Izveidot kartīti';
+  @override
+  String get highlightCardsCommand =>
+      'Izveidot kartītes no šīs grāmatas izcēlumiem…';
+  @override
+  String get highlightCardsTitle => 'Kartītes no izcēlumiem';
+  @override
+  String get highlightCardsCategory => 'Komplekta kategorija';
+  @override
+  String get highlightCardsExisting => 'Esošs komplekts…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Izveidotas kartītes: $made · jau bija: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Šī piezīme nav kartīšu komplekts';
+  @override
+  String get highlightCardsNone => 'Nav izcēlumu, no kuriem veidot kartītes';
+  @override
   String get flashcardsSuspend => 'Apturēt kartīti';
   @override
   String get flashcardsResume => 'Atsākt kartīti';

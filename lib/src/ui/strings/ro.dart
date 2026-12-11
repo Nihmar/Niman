@@ -4838,6 +4838,24 @@ final class RomanianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editează cardul';
   @override
+  String get highlightCardsAction => 'Creează un card';
+  @override
+  String get highlightCardsCommand =>
+      'Creează carduri din evidențierile acestei cărți…';
+  @override
+  String get highlightCardsTitle => 'Carduri din evidențieri';
+  @override
+  String get highlightCardsCategory => 'Categoria pachetului';
+  @override
+  String get highlightCardsExisting => 'Un pachet existent…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Carduri create: $made · existau deja: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Nota aceea nu este un pachet de carduri';
+  @override
+  String get highlightCardsNone => 'Nicio evidențiere pentru carduri';
+  @override
   String get flashcardsSuspend => 'Suspendă cardul';
   @override
   String get flashcardsResume => 'Reia cardul';

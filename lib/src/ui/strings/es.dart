@@ -4831,6 +4831,24 @@ final class SpanishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editar tarjeta';
   @override
+  String get highlightCardsAction => 'Crear una tarjeta';
+  @override
+  String get highlightCardsCommand =>
+      'Crear tarjetas con los subrayados de este libro…';
+  @override
+  String get highlightCardsTitle => 'Tarjetas de los subrayados';
+  @override
+  String get highlightCardsCategory => 'Categoría del mazo';
+  @override
+  String get highlightCardsExisting => 'Un mazo existente…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Tarjetas creadas: $made · ya estaban: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Esa nota no es un mazo de tarjetas';
+  @override
+  String get highlightCardsNone => 'Ningún subrayado para crear tarjetas';
+  @override
   String get flashcardsSuspend => 'Suspender tarjeta';
   @override
   String get flashcardsResume => 'Reanudar tarjeta';

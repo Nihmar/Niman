@@ -4786,6 +4786,24 @@ final class CroatianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Uredi karticu';
   @override
+  String get highlightCardsAction => 'Napravi karticu';
+  @override
+  String get highlightCardsCommand =>
+      'Napravi kartice od istaknutog u ovoj knjizi…';
+  @override
+  String get highlightCardsTitle => 'Kartice od istaknutog';
+  @override
+  String get highlightCardsCategory => 'Kategorija špila';
+  @override
+  String get highlightCardsExisting => 'Postojeći špil…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Napravljeno kartica: $made · već postoje: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ta bilješka nije špil kartica';
+  @override
+  String get highlightCardsNone => 'Nema istaknutog za kartice';
+  @override
   String get flashcardsSuspend => 'Suspendiraj karticu';
   @override
   String get flashcardsResume => 'Nastavi karticu';

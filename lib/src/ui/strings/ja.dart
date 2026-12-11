@@ -4403,6 +4403,23 @@ final class JapaneseStrings extends Strings {
   @override
   String get flashcardsEditCard => 'カードを編集';
   @override
+  String get highlightCardsAction => 'カードを作る';
+  @override
+  String get highlightCardsCommand => 'この本のハイライトからカードを作る…';
+  @override
+  String get highlightCardsTitle => 'ハイライトからのカード';
+  @override
+  String get highlightCardsCategory => 'デッキのカテゴリ';
+  @override
+  String get highlightCardsExisting => '既存のデッキ…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      '作成したカード: $made · 既にあった: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'そのノートはカードのデッキではありません';
+  @override
+  String get highlightCardsNone => 'カードにできるハイライトがありません';
+  @override
   String get flashcardsSuspend => 'カードを保留する';
   @override
   String get flashcardsResume => 'カードを再開する';

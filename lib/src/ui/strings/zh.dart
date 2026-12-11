@@ -4299,6 +4299,23 @@ final class ChineseStrings extends Strings {
   @override
   String get flashcardsEditCard => '编辑卡片';
   @override
+  String get highlightCardsAction => '制作卡片';
+  @override
+  String get highlightCardsCommand => '用本书的高亮制作卡片…';
+  @override
+  String get highlightCardsTitle => '高亮制成的卡片';
+  @override
+  String get highlightCardsCategory => '牌组类别';
+  @override
+  String get highlightCardsExisting => '现有牌组…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      '已制作的卡片：$made · 已有：$already · $deck';
+  @override
+  String get highlightCardsNotDeck => '该笔记不是卡片牌组';
+  @override
+  String get highlightCardsNone => '没有可制作卡片的高亮';
+  @override
   String get flashcardsSuspend => '暂停卡片';
   @override
   String get flashcardsResume => '恢复卡片';

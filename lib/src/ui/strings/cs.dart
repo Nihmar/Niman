@@ -4757,6 +4757,24 @@ final class CzechStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Upravit kartičku';
   @override
+  String get highlightCardsAction => 'Vytvořit kartu';
+  @override
+  String get highlightCardsCommand =>
+      'Vytvořit karty ze zvýraznění v této knize…';
+  @override
+  String get highlightCardsTitle => 'Karty ze zvýraznění';
+  @override
+  String get highlightCardsCategory => 'Kategorie balíčku';
+  @override
+  String get highlightCardsExisting => 'Existující balíček…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Vytvořeno karet: $made · už tam byly: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Tato poznámka není balíček karet';
+  @override
+  String get highlightCardsNone => 'Žádné zvýraznění pro karty';
+  @override
   String get flashcardsSuspend => 'Pozastavit kartu';
   @override
   String get flashcardsResume => 'Obnovit kartu';

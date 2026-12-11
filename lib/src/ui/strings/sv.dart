@@ -4778,6 +4778,24 @@ final class SwedishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Redigera kort';
   @override
+  String get highlightCardsAction => 'Skapa ett kort';
+  @override
+  String get highlightCardsCommand =>
+      'Skapa kort av markeringarna i den här boken…';
+  @override
+  String get highlightCardsTitle => 'Kort av markeringar';
+  @override
+  String get highlightCardsCategory => 'Kortlekens kategori';
+  @override
+  String get highlightCardsExisting => 'En befintlig kortlek…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Skapade kort: $made · fanns redan: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Den anteckningen är ingen kortlek';
+  @override
+  String get highlightCardsNone => 'Ingen markering att göra kort av';
+  @override
   String get flashcardsSuspend => 'Pausa kortet';
   @override
   String get flashcardsResume => 'Återuppta kortet';

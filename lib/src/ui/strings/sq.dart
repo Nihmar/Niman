@@ -4799,6 +4799,24 @@ final class AlbanianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Ndrysho kartelën';
   @override
+  String get highlightCardsAction => 'Krijo një kartë';
+  @override
+  String get highlightCardsCommand =>
+      'Krijo karta nga theksimet e këtij libri…';
+  @override
+  String get highlightCardsTitle => 'Karta nga theksimet';
+  @override
+  String get highlightCardsCategory => 'Kategoria e pakos';
+  @override
+  String get highlightCardsExisting => 'Një pako ekzistuese…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Karta të krijuara: $made · ishin tashmë: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ajo shënim nuk është pako kartash';
+  @override
+  String get highlightCardsNone => 'Asnjë theksim për karta';
+  @override
   String get flashcardsSuspend => 'Pezullo kartën';
   @override
   String get flashcardsResume => 'Rifillo kartën';

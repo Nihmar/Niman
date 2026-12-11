@@ -168,6 +168,7 @@ final class CompanionNotes {
             highlight: link.highlight,
             end: link.end,
             quote: link.quote,
+            comment: link.comment,
             label: link.label,
           ),
         );

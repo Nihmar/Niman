@@ -4805,6 +4805,24 @@ final class BelarusianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Рэдагаваць картачку';
   @override
+  String get highlightCardsAction => 'Стварыць картку';
+  @override
+  String get highlightCardsCommand =>
+      'Стварыць карткі з вылучэнняў гэтай кнігі…';
+  @override
+  String get highlightCardsTitle => 'Карткі з вылучэнняў';
+  @override
+  String get highlightCardsCategory => 'Катэгорыя калоды';
+  @override
+  String get highlightCardsExisting => 'Існуючая калода…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Створана картак: $made · ужо былі: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Гэта нататка не калода картак';
+  @override
+  String get highlightCardsNone => 'Няма вылучэнняў для картак';
+  @override
   String get flashcardsSuspend => 'Прыпыніць картку';
   @override
   String get flashcardsResume => 'Аднавіць картку';

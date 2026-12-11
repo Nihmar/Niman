@@ -4820,6 +4820,24 @@ final class BasqueStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editatu fitxa';
   @override
+  String get highlightCardsAction => 'Sortu txartela';
+  @override
+  String get highlightCardsCommand =>
+      'Sortu txartelak liburu honen nabarmenduekin…';
+  @override
+  String get highlightCardsTitle => 'Nabarmenduetatik txartelak';
+  @override
+  String get highlightCardsCategory => 'Mazoaren kategoria';
+  @override
+  String get highlightCardsExisting => 'Lehendik dagoen mazoa…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Sortutako txartelak: $made · lehendik zeudenak: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ohar hori ez da txartel-mazo bat';
+  @override
+  String get highlightCardsNone => 'Ez dago txartelak egiteko nabarmendurik';
+  @override
   String get flashcardsSuspend => 'Txartela eten';
   @override
   String get flashcardsResume => 'Txartela berrekin';

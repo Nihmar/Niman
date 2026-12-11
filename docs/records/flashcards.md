@@ -344,3 +344,34 @@ both, and the later of a suspend and a resume wins.
 `.niman/settings.json`, off by default) suspends a card as it is marked,
 and the Again that did it does not requeue it. A card already marked is not
 suspended again by a later lapse, so a resumed leech stays in study.
+
+## Cards from highlights (#1485)
+
+A book's highlight becomes a **cloze card** (`==passage== — link`): the
+format already hides a passage that way, and a `::` line would need a
+question the reader never wrote. Decided with the owner (2026-12-11):
+
+- **Where**: one deck note per book, made beside the book's annotations
+  companion, named for the book (the file's name), under a category the
+  dialog offers (`Books`); an existing deck can be picked instead, and a
+  note that is not a deck (no `type: flashcard`) is refused. A note already
+  there with the book's name is reused when it is a deck.
+- **"Deck tag" is `deck:`**, the category decks are grouped by; the card
+  lines carry no tag.
+- **The clue** is the annotation's comment when there is one, else the
+  link's own text (book and place). A highlight has no comment: what is said
+  under a highlight turns it into an annotation, so `AnnotationMark` now
+  carries the `quote` and the `comment` of an annotation that quotes
+  (`annotationLinksIn` reads them: the `>` block of its link, and the text
+  under it up to the next heading).
+- **Identity** is the link (`#page=…&chars=…`, the anchor of the place), not
+  the passage: a card whose link the deck holds is not made again. Two
+  highlights of one place, a scanned page's, are one card. A card edited in
+  the deck keeps its link, so it is still told.
+- **Text that would break the line**: `==` inside the passage is `=`, and
+  ` :: ` in the clue is ` : `, which would turn the cloze into a question
+  and answer.
+- **Entry points**: the highlight's menu (one card) and a palette command
+  (the book on screen); the gathered highlights view (#1474) is on another
+  branch, and calls the same `HighlightCardMaker.makeCards`.
+

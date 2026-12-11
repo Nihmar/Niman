@@ -4909,6 +4909,25 @@ final class GreekStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Επεξεργασία κάρτας';
   @override
+  String get highlightCardsAction => 'Δημιουργία κάρτας';
+  @override
+  String get highlightCardsCommand =>
+      'Δημιουργία καρτών από τις επισημάνσεις αυτού του βιβλίου…';
+  @override
+  String get highlightCardsTitle => 'Κάρτες από επισημάνσεις';
+  @override
+  String get highlightCardsCategory => 'Κατηγορία τράπουλας';
+  @override
+  String get highlightCardsExisting => 'Υπάρχουσα τράπουλα…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Κάρτες που δημιουργήθηκαν: $made · υπήρχαν ήδη: $already · $deck';
+  @override
+  String get highlightCardsNotDeck =>
+      'Αυτή η σημείωση δεν είναι τράπουλα καρτών';
+  @override
+  String get highlightCardsNone => 'Καμία επισήμανση για κάρτες';
+  @override
   String get flashcardsSuspend => 'Αναστολή κάρτας';
   @override
   String get flashcardsResume => 'Συνέχιση κάρτας';

@@ -4746,6 +4746,23 @@ final class NorwegianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Rediger kort';
   @override
+  String get highlightCardsAction => 'Lag et kort';
+  @override
+  String get highlightCardsCommand => 'Lag kort av uthevingene i denne boken…';
+  @override
+  String get highlightCardsTitle => 'Kort av uthevinger';
+  @override
+  String get highlightCardsCategory => 'Kortstokkens kategori';
+  @override
+  String get highlightCardsExisting => 'En eksisterende kortstokk…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Kort laget: $made · fantes fra før: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Det notatet er ikke en kortstokk';
+  @override
+  String get highlightCardsNone => 'Ingen uthevinger å lage kort av';
+  @override
   String get flashcardsSuspend => 'Sett kortet på pause';
   @override
   String get flashcardsResume => 'Gjenoppta kortet';

@@ -4801,6 +4801,24 @@ final class ItalianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Modifica carta';
   @override
+  String get highlightCardsAction => 'Crea una carta';
+  @override
+  String get highlightCardsCommand =>
+      'Crea carte dalle evidenziazioni di questo libro…';
+  @override
+  String get highlightCardsTitle => 'Carte dalle evidenziazioni';
+  @override
+  String get highlightCardsCategory => 'Categoria del mazzo';
+  @override
+  String get highlightCardsExisting => 'Un mazzo esistente…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Carte create: $made · già presenti: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Quella nota non è un mazzo di carte';
+  @override
+  String get highlightCardsNone => 'Nessuna evidenziazione da cui creare carte';
+  @override
   String get flashcardsSuspend => 'Sospendi la carta';
   @override
   String get flashcardsResume => 'Riprendi la carta';

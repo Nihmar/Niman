@@ -119,6 +119,7 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.exportLibrary ||
   AppCommand.convertEpub ||
   AppCommand.convertHtml ||
+  AppCommand.highlightCards ||
   AppCommand.switchLibrary => PaletteGroup.library,
   AppCommand.journalToday ||
   AppCommand.journalPrevious ||
@@ -156,6 +157,7 @@ bool paletteAsks(AppCommand command) => switch (command) {
   AppCommand.exportLibrary ||
   AppCommand.convertEpub ||
   AppCommand.convertHtml ||
+  AppCommand.highlightCards ||
   AppCommand.openFile ||
   AppCommand.goToHeading ||
   AppCommand.goToLine ||

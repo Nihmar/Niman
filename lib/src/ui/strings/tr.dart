@@ -4725,6 +4725,23 @@ final class TurkishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Kartı düzenle';
   @override
+  String get highlightCardsAction => 'Kart oluştur';
+  @override
+  String get highlightCardsCommand => 'Bu kitabın vurgularından kart oluştur…';
+  @override
+  String get highlightCardsTitle => 'Vurgulardan kartlar';
+  @override
+  String get highlightCardsCategory => 'Destenin kategorisi';
+  @override
+  String get highlightCardsExisting => 'Mevcut bir deste…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Oluşturulan kartlar: $made · zaten vardı: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Bu not bir kart destesi değil';
+  @override
+  String get highlightCardsNone => 'Karta dönüştürülecek vurgu yok';
+  @override
   String get flashcardsSuspend => 'Kartı askıya al';
   @override
   String get flashcardsResume => 'Kartı sürdür';

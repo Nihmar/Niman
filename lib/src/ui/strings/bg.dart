@@ -4793,6 +4793,24 @@ final class BulgarianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Редактиране на карта';
   @override
+  String get highlightCardsAction => 'Създай карта';
+  @override
+  String get highlightCardsCommand =>
+      'Създай карти от маркираното в тази книга…';
+  @override
+  String get highlightCardsTitle => 'Карти от маркираното';
+  @override
+  String get highlightCardsCategory => 'Категория на тестето';
+  @override
+  String get highlightCardsExisting => 'Съществуващо тесте…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Създадени карти: $made · вече налични: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Тази бележка не е тесте с карти';
+  @override
+  String get highlightCardsNone => 'Няма маркирани пасажи за карти';
+  @override
   String get flashcardsSuspend => 'Спри картата';
   @override
   String get flashcardsResume => 'Възобнови картата';

@@ -4770,6 +4770,24 @@ final class SlovakStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Upraviť kartičku';
   @override
+  String get highlightCardsAction => 'Vytvoriť kartu';
+  @override
+  String get highlightCardsCommand =>
+      'Vytvoriť karty zo zvýraznení v tejto knihe…';
+  @override
+  String get highlightCardsTitle => 'Karty zo zvýraznení';
+  @override
+  String get highlightCardsCategory => 'Kategória balíčka';
+  @override
+  String get highlightCardsExisting => 'Existujúci balíček…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Vytvorené karty: $made · už boli: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Táto poznámka nie je balíček kariet';
+  @override
+  String get highlightCardsNone => 'Žiadne zvýraznenie na karty';
+  @override
   String get flashcardsSuspend => 'Pozastaviť kartu';
   @override
   String get flashcardsResume => 'Obnoviť kartu';
