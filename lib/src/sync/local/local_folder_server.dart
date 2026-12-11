@@ -11,10 +11,16 @@
 /// - **Loopback only, and a password.** The port is bound on `127.0.0.1` and
 ///   asks for a Basic password drawn at random for each server, so another
 ///   process of the device cannot read the library through it.
-/// - **File ETags, no collection ETags.** A file's ETag is its size and its
-///   modification time to the microsecond, which another tool replacing the
-///   file changes; a folder has none, so the engine lists every folder as it
-///   does against a server that gives none (#1492).
+/// - **File ETags, no collection ETags.** A file's ETag is its size, its
+///   modification time and a hash of its content. The time alone is not
+///   enough: a FAT32 stick keeps it to two seconds, so a same-size rewrite by
+///   another tool inside that window would keep the ETag and never be pulled.
+///   The hash is kept per server by (path, size, time) so an unchanged file
+///   is read once, but only for a file whose time is older than the moment it
+///   was hashed by more than a few seconds: a younger one could still be
+///   rewritten within the clock's resolution, and is read again each time. A
+///   folder has no ETag, so the engine lists every folder as it does against
+///   a server that gives none (#1492).
 /// - **Writes are whole or absent.** A `PUT` goes to a temporary file in its
 ///   folder and is renamed onto the file once complete, so the tool watching
 ///   the folder never reads half a note. `If-Match` and `If-None-Match: *`
@@ -26,6 +32,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:math';
+
+import 'package:crypto/crypto.dart';
 
 /// The mount the folder is served at: `http://127.0.0.1:<port>/dav/`.
 const String localFolderMount = 'dav';
@@ -184,7 +192,7 @@ final class _Handler {
         _mkcol(response, path);
       case 'DELETE':
         await request.drain<void>();
-        _delete(request, path);
+        await _delete(request, path);
       case 'MOVE':
         await request.drain<void>();
         _move(request, path);
@@ -212,14 +220,53 @@ final class _Handler {
     return parts.join(Platform.pathSeparator);
   }
 
-  static String _etag(FileStat stat) =>
-      '"${stat.size.toRadixString(16)}-'
-      '${stat.modified.microsecondsSinceEpoch.toRadixString(16)}"';
+  /// How much older than the moment it was hashed a file's time must be for
+  /// the hash to be kept: past the coarsest clock a synced folder lives on
+  /// (FAT's two seconds) and a little more for a clock that is off.
+  static const Duration _settle = Duration(seconds: 4);
 
-  static bool _ifMatchHolds(String header, FileStat? stat) {
+  /// The most hashes kept; past it the cache starts over.
+  static const int _cacheLimit = 200000;
+
+  final Map<String, ({int size, int modified, String hash, int hashedAt})>
+  _hashes = {};
+
+  /// The ETag of the file at [path], whose stat is [stat]: its size, its time
+  /// and a hash of what is in it.
+  Future<String> _etag(String path, FileStat stat) async {
+    final modified = stat.modified.microsecondsSinceEpoch;
+    final kept = _hashes[path];
+    var hash = kept?.hash;
+    if (kept == null ||
+        kept.size != stat.size ||
+        kept.modified != modified ||
+        kept.hashedAt - modified <= _settle.inMicroseconds) {
+      final hashedAt = DateTime.now().microsecondsSinceEpoch;
+      hash = (await sha1.bind(File(path).openRead()).first)
+          .toString()
+          .substring(0, 16);
+      if (_hashes.length >= _cacheLimit) _hashes.clear();
+      _hashes[path] = (
+        size: stat.size,
+        modified: modified,
+        hash: hash,
+        hashedAt: hashedAt,
+      );
+    }
+    return '"${stat.size.toRadixString(16)}-${modified.toRadixString(16)}-'
+        '$hash"';
+  }
+
+  /// Forgets the hashes of [path] and of what is under it.
+  void _forget(String path) {
+    final under = '$path${Platform.pathSeparator}';
+    _hashes.removeWhere((key, _) => key == path || key.startsWith(under));
+  }
+
+  Future<bool> _ifMatchHolds(String header, String path, FileStat? stat) async {
     if (stat == null || stat.type != FileSystemEntityType.file) return false;
     final tags = header.split(',').map((tag) => tag.trim());
-    return tags.contains('*') || tags.contains(_etag(stat));
+    return tags.contains('*') || tags.contains(await _etag(path, stat));
   }
 
   Future<void> _propfind(HttpRequest request, String path) async {
@@ -247,6 +294,7 @@ final class _Handler {
       final info = item == path ? stat : FileStat.statSync(item);
       if (info.type == FileSystemEntityType.notFound) continue;
       final folder = info.type == FileSystemEntityType.directory;
+      final etag = folder ? null : await _etag(item, info);
       final relative = item.length <= root.length
           ? const <String>[]
           : item
@@ -263,7 +311,7 @@ final class _Handler {
               ? '<d:resourcetype><d:collection/></d:resourcetype>'
               : '<d:resourcetype/>'
                     '<d:getcontentlength>${info.size}</d:getcontentlength>'
-                    '<d:getetag>${_etag(info)}</d:getetag>',
+                    '<d:getetag>$etag</d:getetag>',
         )
         ..write(
           '<d:getlastmodified>${HttpDate.format(info.modified.toUtc())}'
@@ -295,7 +343,7 @@ final class _Handler {
       response
         ..statusCode = 200
         ..contentLength = stat.size
-        ..headers.set('ETag', _etag(stat))
+        ..headers.set('ETag', await _etag(path, stat))
         ..headers.set('Last-Modified', HttpDate.format(stat.modified.toUtc()));
       await response.addStream(File(path).openRead());
     }
@@ -317,7 +365,7 @@ final class _Handler {
     }
     final found = existing.type == FileSystemEntityType.file;
     final ifMatch = request.headers.value('if-match');
-    if ((ifMatch != null && !_ifMatchHolds(ifMatch, existing)) ||
+    if ((ifMatch != null && !await _ifMatchHolds(ifMatch, path, existing)) ||
         (request.headers.value('if-none-match') == '*' && found)) {
       await request.drain<void>();
       response.statusCode = 412;
@@ -337,6 +385,7 @@ final class _Handler {
         );
         response.headers.set('X-OC-MTime', 'accepted');
       }
+      _forget(path);
       temp.renameSync(path);
     } on Object {
       if (temp.existsSync()) temp.deleteSync();
@@ -344,7 +393,7 @@ final class _Handler {
     }
     response
       ..statusCode = found ? 204 : 201
-      ..headers.set('ETag', _etag(FileStat.statSync(path)));
+      ..headers.set('ETag', await _etag(path, FileStat.statSync(path)));
   }
 
   void _mkcol(HttpResponse response, String path) {
@@ -359,7 +408,7 @@ final class _Handler {
     }
   }
 
-  void _delete(HttpRequest request, String path) {
+  Future<void> _delete(HttpRequest request, String path) async {
     final response = request.response;
     final stat = FileStat.statSync(path);
     if (path == root || stat.type == FileSystemEntityType.notFound) {
@@ -367,10 +416,11 @@ final class _Handler {
       return;
     }
     final ifMatch = request.headers.value('if-match');
-    if (ifMatch != null && !_ifMatchHolds(ifMatch, stat)) {
+    if (ifMatch != null && !await _ifMatchHolds(ifMatch, path, stat)) {
       response.statusCode = 412;
       return;
     }
+    _forget(path);
     if (stat.type == FileSystemEntityType.directory) {
       Directory(path).deleteSync(recursive: true);
     } else {
@@ -410,6 +460,8 @@ final class _Handler {
       response.statusCode = 412;
       return;
     }
+    _forget(path);
+    _forget(target);
     if (existing.type == FileSystemEntityType.directory) {
       Directory(target).deleteSync(recursive: true);
     }

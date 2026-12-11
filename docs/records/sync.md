@@ -686,12 +686,19 @@ isolates, the probe, the queue — runs unchanged. Decided with the user,
   engine's life and restarted when the folder changes. It answers `OPTIONS`,
   `PROPFIND` 0/1, `GET`, `PUT`, `MKCOL`, `DELETE` and `MOVE`; `If-Match` and
   `If-None-Match: *` are honoured; `X-OC-Mtime` sets the file's time.
-- **ETags** of files are size + mtime (microseconds), strong: an edit by
-  the other tool changes them, a tool that rewrites a file without touching
-  its mtime and size does not (the same limit a server with no ETags has, and
-  the same answer: the plan hashes on doubt). Folders have none, so no
-  collection ETags (#1492 does not skip them: a walk of a local disk is
-  cheap).
+- **ETags** of files are size + mtime (microseconds) + a SHA-1 of the
+  content, strong. The time alone fails on a FAT32 stick, which keeps it to
+  two seconds: a same-size rewrite by the other tool inside that window keeps
+  size and time, and would never be pulled. The hash is kept per server by
+  (path, size, mtime) so an unchanged file is read once, but only when the
+  file's time is more than 4 s older than the moment it was hashed; a younger
+  file is read at every listing, since it can still be rewritten within the
+  clock's resolution. **Residual limit**: a tool that rewrites a file of an
+  old time and puts the old time back on it (same size, same time, different
+  content) is not seen until the cache is dropped — the server is restarted
+  when the library closes or the folder changes. Real edits move the time.
+  Folders have none, so no collection ETags (#1492 does not skip them: a walk
+  of a local disk is cheap).
 - **Writes are whole**: temp file in the folder, `rename` onto the name; the
   temp (`*.niman-tmp`) is hidden from listings.
 - **Missing folder = unreachable server**: `SyncAbort.offline`, retried with

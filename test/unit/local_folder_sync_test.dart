@@ -185,6 +185,42 @@ void main() {
       expect(utf8.decode(await client.readBytes('notes/a.md')), 'hello');
     });
 
+    test(
+      'a same-size rewrite within the clock resolution is a new ETag',
+      () async {
+        // A FAT32 stick keeps the time to two seconds: another tool's rewrite
+        // of the same size right after the first write carries the same one.
+        final file = File(p.join(shared.path, 'a.md'));
+        final stamp = DateTime.now().subtract(const Duration(seconds: 1));
+        file
+          ..writeAsStringSync('aaaa')
+          ..setLastModifiedSync(stamp);
+        Future<String?> etag() async =>
+            (await client.list('')).singleWhere((f) => f.path == 'a.md').etag;
+
+        final first = await etag();
+        file
+          ..writeAsStringSync('bbbb')
+          ..setLastModifiedSync(stamp);
+        expect(file.lastModifiedSync(), stamp);
+        expect(await etag(), isNot(first));
+      },
+    );
+
+    test('an old file is read once and keeps its ETag', () async {
+      final file = File(p.join(shared.path, 'old.md'))
+        ..writeAsStringSync('settled')
+        ..setLastModifiedSync(DateTime.now().subtract(const Duration(days: 1)));
+      Future<String?> etag() async =>
+          (await client.list('')).singleWhere((f) => f.path == 'old.md').etag;
+
+      final first = await etag();
+      expect(await etag(), first);
+      // And a real edit still moves it: the time moves with it.
+      file.writeAsStringSync('settled, then edited');
+      expect(await etag(), isNot(first));
+    });
+
     test('refuses a write over a version it did not see', () async {
       final first = await put('a.md', 'one');
       await put('a.md', 'changed by another tool');
