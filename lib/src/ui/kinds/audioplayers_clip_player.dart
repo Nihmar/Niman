@@ -30,6 +30,9 @@ final class AudioplayersClipPlayer implements ClipPlayer {
   Future<void> seek(Duration position) => _player.seek(position);
 
   @override
+  Future<void> setSpeed(double rate) => _player.setPlaybackRate(rate);
+
+  @override
   Future<void> stop() => _player.stop();
 
   @override

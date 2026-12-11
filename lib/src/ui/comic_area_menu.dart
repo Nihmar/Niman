@@ -15,6 +15,7 @@ final class ComicAreaMenu extends StatelessWidget {
     required this.areas,
     required this.onAnnotate,
     required this.onCopyLink,
+    this.onRecognize,
     super.key,
   });
 
@@ -26,6 +27,9 @@ final class ComicAreaMenu extends StatelessWidget {
 
   /// Copies a link to the area.
   final VoidCallback onCopyLink;
+
+  /// Reads the area's text (#1479); null leaves the button out.
+  final VoidCallback? onRecognize;
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -60,6 +64,12 @@ final class ComicAreaMenu extends StatelessWidget {
                     onPressed: onAnnotate,
                     child: Text(AppStrings.annotateAction),
                   ),
+                  if (onRecognize != null)
+                    TextButton(
+                      key: const Key('comic-area-recognize'),
+                      onPressed: onRecognize,
+                      child: Text(AppStrings.ocrRecognizeAction),
+                    ),
                   TextButton(
                     key: const Key('comic-area-link'),
                     onPressed: onCopyLink,

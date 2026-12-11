@@ -642,6 +642,8 @@ final class BasqueStrings extends Strings {
   @override
   String get audioPause => 'Pausatu';
   @override
+  String get audioSpeed => 'Erreprodukzio-abiadura';
+  @override
   String get audioEditTitle => 'Editatu izenburua';
   @override
   String get audioTitleHint => 'Grabazio honen izenburua…';
@@ -1155,6 +1157,8 @@ final class BasqueStrings extends Strings {
   String get editorFindNextTooltip => 'Hurrengo emaitza';
   @override
   String get editorFindCloseTooltip => 'Itxi bilaketa';
+  @override
+  String get readerFindListTooltip => 'Bat-etorze guztiak';
   @override
   String get editorFindReplaceModeTooltip => 'Ordezkapen-eredua';
   @override
@@ -2513,6 +2517,23 @@ final class BasqueStrings extends Strings {
   String get attachmentOpenFailed =>
       'Ezin izan da fitxategi hau Nimanetik kanpo ireki.';
   @override
+  String get pictureEditAction => 'Biratu eta moztu';
+  @override
+  String get pictureRotateLeft => 'Biratu ezkerrera';
+  @override
+  String get pictureRotateRight => 'Biratu eskuinera';
+  @override
+  String get pictureSaveCopy => 'Gorde kopia gisa';
+  @override
+  String get pictureReplace => 'Ordeztu jatorrizkoa';
+  @override
+  String pictureSaved(String name) => '$name gisa gorde da';
+  @override
+  String get pictureReplaced =>
+      'Ordezkatu da. Irudi zaharra zakarrontzian dago.';
+  @override
+  String get pictureEditFailed => 'Ezin izan da irudia gorde.';
+  @override
   String get copyPlaceLink => 'Kopiatu toki honetarako esteka';
   @override
   String get placeLinkCopied => 'Esteka kopiatu da';
@@ -2971,6 +2992,22 @@ final class BasqueStrings extends Strings {
   String get actionResume => 'Jarraitu';
   @override
   String get audioTranscribe => 'Transkribatu';
+  @override
+  String get audioTrim => 'Moztu';
+  @override
+  String get audioTrimWavOnly => 'WAV klipak bakarrik moztu daitezke';
+  @override
+  String get audioTrimFailed => 'Ezin izan da klipa moztu.';
+  @override
+  String get audioTrimReplaced =>
+      'Ordezkatu da. Klip zaharra zakarrontzian dago.';
+  @override
+  String get audioTranscriptNote => 'Gorde transkripzioa ohar gisa';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name badago jada. Ordeztu?';
+  @override
+  String get audioTranscriptNoteFailed => 'Ezin izan da oharra gorde.';
   @override
   String get audioTranscribeUnsupported =>
       'WAV grabazioak soilik gailu honetan';
@@ -4165,6 +4202,12 @@ final class BasqueStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopiatu';
+  @override
+  String get ocrAreaTitle => 'Ezagututako testua';
+  @override
+  String get ocrAreaAction => 'Eremu baten testua';
+  @override
+  String get ocrAreaNothing => 'Ez da testurik aurkitu.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4357,6 +4400,17 @@ final class BasqueStrings extends Strings {
 
   @override
   String get highlightMark => 'Nabarmentzea';
+  @override
+  String get gatherHighlightsAction => 'Bildu nabarmenduak';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Oraindik ez dago ezer nabarmenduta edo oharrekin.';
+  @override
+  String get gatherHighlightsKeep => 'Gorde oharren oharrean';
+  @override
+  String get gatherHighlightsKept => 'Oharren oharrean gorde da.';
+  @override
+  String get gatherHighlightsHeading => 'Nabarmenduak';
 
   @override
   String get highlightRemove => 'Kendu nabarmentzea';
@@ -4670,6 +4724,8 @@ final class BasqueStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Duela gutxi aldatuak';
+  @override
+  String get homeTileContinueReading => 'Jarraitu irakurtzen';
 
   @override
   String get homeTilePinned => 'Finkatuak';
@@ -4701,6 +4757,9 @@ final class BasqueStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Ez dago oharrik oraindik.';
+  @override
+  String get homeReadingEmpty =>
+      'Oraindik ez da hasi liburu, komiki edo PDFrik.';
 
   @override
   String get homePinnedEmpty => 'Finkatu ohar bat eta hemen agertuko da.';
@@ -5854,6 +5913,8 @@ final class BasqueStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Kurtsorea sektore-diagrama, fluxu-diagrama edo sekuentzia-diagrama '
       'batean behar du';
+  @override
+  String get commandNeedReadsAloud => 'Ozen irakur dezakeen gailu bat behar du';
 
   // Comics (#1420).
   @override

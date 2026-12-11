@@ -641,6 +641,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get audioPause => 'Пауза';
   @override
+  String get audioSpeed => 'Швидкість відтворення';
+  @override
   String get audioEditTitle => 'Редагувати назву';
   @override
   String get audioTitleHint => 'Назва цього запису…';
@@ -1153,6 +1155,8 @@ final class UkrainianStrings extends Strings {
   String get editorFindNextTooltip => 'Наступний результат';
   @override
   String get editorFindCloseTooltip => 'Закрити пошук';
+  @override
+  String get readerFindListTooltip => 'Усі збіги';
   @override
   String get editorFindReplaceModeTooltip => 'Режим заміни';
   @override
@@ -2495,6 +2499,22 @@ final class UkrainianStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'Не вдалося відкрити цей файл поза Niman.';
   @override
+  String get pictureEditAction => 'Повернути й обрізати';
+  @override
+  String get pictureRotateLeft => 'Повернути ліворуч';
+  @override
+  String get pictureRotateRight => 'Повернути праворуч';
+  @override
+  String get pictureSaveCopy => 'Зберегти як копію';
+  @override
+  String get pictureReplace => 'Замінити оригінал';
+  @override
+  String pictureSaved(String name) => 'Збережено як $name';
+  @override
+  String get pictureReplaced => 'Замінено. Старе зображення в кошику.';
+  @override
+  String get pictureEditFailed => 'Не вдалося зберегти зображення.';
+  @override
   String get copyPlaceLink => 'Копіювати посилання на це місце';
   @override
   String get placeLinkCopied => 'Посилання скопійовано';
@@ -2957,6 +2977,20 @@ final class UkrainianStrings extends Strings {
   String get actionResume => 'Продовжити';
   @override
   String get audioTranscribe => 'Транскрибувати';
+  @override
+  String get audioTrim => 'Обрізати';
+  @override
+  String get audioTrimWavOnly => 'Обрізати можна лише WAV-кліпи';
+  @override
+  String get audioTrimFailed => 'Не вдалося обрізати кліп.';
+  @override
+  String get audioTrimReplaced => 'Замінено. Старий кліп у кошику.';
+  @override
+  String get audioTranscriptNote => 'Зберегти транскрипцію як нотатку';
+  @override
+  String audioTranscriptNoteExists(String name) => '$name уже існує. Замінити?';
+  @override
+  String get audioTranscriptNoteFailed => 'Не вдалося зберегти нотатку.';
   @override
   String get audioTranscribeUnsupported => 'На цьому пристрої лише записи WAV';
   @override
@@ -4161,6 +4195,12 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Копіювати';
+  @override
+  String get ocrAreaTitle => 'Розпізнаний текст';
+  @override
+  String get ocrAreaAction => 'Текст ділянки';
+  @override
+  String get ocrAreaNothing => 'Текст не знайдено.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4349,6 +4389,17 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get highlightMark => 'Виділення';
+  @override
+  String get gatherHighlightsAction => 'Зібрати виділення';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Ще нічого не виділено й не прокоментовано.';
+  @override
+  String get gatherHighlightsKeep => 'Зберегти в нотатці з анотаціями';
+  @override
+  String get gatherHighlightsKept => 'Збережено в нотатці з анотаціями.';
+  @override
+  String get gatherHighlightsHeading => 'Виділення';
 
   @override
   String get highlightRemove => 'Прибрати виділення';
@@ -4653,6 +4704,8 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Нещодавно змінені';
+  @override
+  String get homeTileContinueReading => 'Продовжити читання';
 
   @override
   String get homeTilePinned => 'Закріплені';
@@ -4684,6 +4737,9 @@ final class UkrainianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Нотаток ще немає.';
+  @override
+  String get homeReadingEmpty =>
+      'Ще не розпочато жодної книги, коміксу чи PDF.';
 
   @override
   String get homePinnedEmpty => "Закріпіть нотатку, і вона з'явиться тут.";
@@ -5836,6 +5892,9 @@ final class UkrainianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Потрібен курсор у круговій діаграмі, блок-схемі або діаграмі '
       'послідовності';
+  @override
+  String get commandNeedReadsAloud =>
+      'Потрібен пристрій, який уміє читати вголос';
 
   // Comics (#1420).
   @override

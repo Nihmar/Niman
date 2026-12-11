@@ -100,12 +100,38 @@ final class NoteTrash {
     });
   }
 
+  /// Puts [bytes] in the place of the file at [path]: the file as it was goes
+  /// to the trash under its own name (a copy of it, so restoring brings it
+  /// back to [path], not to a second file) while the trash toggle is on, and
+  /// the new bytes are written in place, whole or not at all. The sync sees
+  /// one file changed.
+  Future<void> replaceFile(String path, List<int> bytes) {
+    return serialize(() async {
+      final row = await find(path);
+      if (row.isDir) {
+        throw ArgumentError('replaceFile was given a folder: "$path"');
+      }
+      final abs = _abs(path);
+      final trashAbs = (await config.config).trashEnabled
+          ? await moveIntoTrash(path, isDir: false, copy: true)
+          : null;
+      await writeFileAtomically(File(abs), bytes);
+      hint(path, SyncOpKind.changed);
+      await indexer.applyEvents(root, [abs, ?trashAbs]);
+    });
+  }
+
   /// Moves [path] into `.trash/` under a collision-safe name and records
   /// it in the manifest; returns the absolute trash path. The history
-  /// stays at [path] (a restore brings it back).
+  /// stays at [path] (a restore brings it back); a [copy] leaves the file
+  /// where it is (#1480).
   ///
   /// Not serialized itself: the caller runs it inside the op chain.
-  Future<String> moveIntoTrash(String path, {required bool isDir}) async {
+  Future<String> moveIntoTrash(
+    String path, {
+    required bool isDir,
+    bool copy = false,
+  }) async {
     final trashDir = Directory(_abs('.trash'));
     await trashDir.create(recursive: true);
     final name = p.basename(path);
@@ -119,6 +145,8 @@ final class NoteTrash {
     final trashAbs = _abs('.trash/$target');
     if (isDir) {
       await Directory(_abs(path)).rename(trashAbs);
+    } else if (copy) {
+      await File(_abs(path)).copy(trashAbs);
     } else {
       await File(_abs(path)).rename(trashAbs);
     }

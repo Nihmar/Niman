@@ -14,6 +14,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:niman/src/ui/epub_read_aloud_queue.dart';
+import 'package:niman/src/ui/epub_read_aloud_system.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// What the engine says happened.
@@ -99,10 +101,18 @@ typedef ReadAloudVoices = ({
 
 /// The engine a book is read with.
 abstract interface class ReadAloudEngine {
-  /// The engine of this platform, or null where there is none yet.
-  static final ReadAloudEngine? platform = Platform.isAndroid
-      ? AndroidReadAloudEngine()
-      : null;
+  /// The engine of this platform: Android's own service, the system's
+  /// speech on iOS, macOS and Windows (`flutter_tts`) and Linux
+  /// (speech-dispatcher), see `epub_read_aloud_system.dart` (#1475).
+  ///
+  /// A variable, for a test to say there is none: what a platform without
+  /// an engine does.
+  static ReadAloudEngine? platform = _forThisPlatform();
+
+  /// Whether the system has a settings screen for voices to send the reader
+  /// to (Android's text-to-speech settings); where it has not, the way to it
+  /// is not offered.
+  bool get hasSettings;
 
   /// What happens, as it happens.
   Stream<ReadAloudEvent> get events;
@@ -146,6 +156,15 @@ abstract interface class ReadAloudEngine {
   Future<void> hide();
 }
 
+ReadAloudEngine? _forThisPlatform() {
+  if (Platform.isAndroid) return AndroidReadAloudEngine();
+  if (Platform.isIOS || Platform.isMacOS || Platform.isWindows) {
+    return QueuedReadAloudEngine(FlutterTtsBackend());
+  }
+  if (Platform.isLinux) return QueuedReadAloudEngine(SpeechDispatcherBackend());
+  return null;
+}
+
 /// The engine on Android, over `niman/read_aloud`.
 final class AndroidReadAloudEngine implements ReadAloudEngine {
   /// Listens on the channel for what the bridge tells.
@@ -154,6 +173,10 @@ final class AndroidReadAloudEngine implements ReadAloudEngine {
   }
 
   final MethodChannel _channel;
+
+  @override
+  bool get hasSettings => true;
+
   final StreamController<ReadAloudEvent> _events =
       StreamController<ReadAloudEvent>.broadcast();
 

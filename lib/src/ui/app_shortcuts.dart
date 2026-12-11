@@ -293,6 +293,9 @@ enum AppCommand {
   /// Make the plain note on screen a flashcard deck (#533).
   makeFlashcards,
 
+  /// Read the note on screen aloud (#1476).
+  readAloud,
+
   /// Switch the note between the source editor and the WYSIWYG.
   switchEditor,
 
@@ -677,6 +680,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.deckColumns => AppStrings.flashcardsColumnsTitle,
   AppCommand.deckReset => AppStrings.flashcardsResetAction,
   AppCommand.makeFlashcards => AppStrings.makeFlashcardsTitle,
+  AppCommand.readAloud => AppStrings.readAloud,
   AppCommand.presentSlides => AppStrings.slidesPresent,
   AppCommand.presenterView => AppStrings.slidesPresenterView,
   AppCommand.newTodo => AppStrings.shortcutNewTodo,

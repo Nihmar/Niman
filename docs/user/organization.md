@@ -586,11 +586,41 @@ library.
   pinch or the mouse wheel and dragged around; a PDF page after page,
   zoomed the same way. The row under them names the file and, on
   the desktops and Android, offers **Open in default app**.
+- **Rotating and cropping a picture** (#1480): a picture of the library has a
+  **Rotate and crop** button on its row. It opens the picture with a frame
+  over it: drag a corner to size the frame, or its inside to move it (what is
+  outside is dimmed), turn the picture a quarter at a time to the left or the
+  right (a turn starts the frame over, whole), **Reset** puts the frame back.
+  **Save as a copy** writes the result beside the original under the first
+  free name (`photo_1.png`), the original untouched; **Replace the original**
+  — offered when the library keeps a trash — writes it under the original's
+  own name, so every link to it stays, and puts the old picture in the trash
+  first. A PNG, a JPEG and a BMP are written in their own format; a GIF or a
+  WebP is written as a PNG, so its copy is `photo.png` and it cannot be
+  replaced. A photo's own orientation is applied. Both buttons wait for an
+  edit. A picture outside any library has no button. It is the same on every
+  platform.
 - The row under a PDF has a **link** button, and a book has *Copy the
   link to this place* (on its row on a tablet and a desktop, in its **⋯**
   sheet on a phone): it copies a link
   to the place being read, to paste into a note (see
   [links](links.md#links-into-a-pdf-or-a-book)).
+- **Finding, contents and pages in a PDF** (#1472): three buttons on the
+  PDF's row. **Find** (`Ctrl+F`, `⌘+F` on a Mac) opens a bar over the pages:
+  type, and every hit in the PDF is marked on its page, the one you are on
+  in a stronger colour, counted as `3 / 12` while the pages are still being
+  searched; **Enter** or the arrows go to the next and the previous hit,
+  and the close button puts the bar and the marks away. **Outline** lists
+  the PDF's own contents, indented by depth, the entry you are reading
+  marked, a tap going to its page; it is off for a PDF without an outline.
+  **Pages** shows every page as a thumbnail, the page you are on outlined
+  (the same grid as a comic's), a tap going to it. A scanned PDF has no
+  text to find until it is [recognized](text-recognition.md).
+- **A book reopens fast** (#1481): the first opening converts it, and the
+  converted book is kept in Niman's cache on the device — not in the library,
+  and never synced — with its pictures, so opening it again is quick. The
+  cache keeps the books last read, up to 512 MB, and is rebuilt from the
+  book whenever it is not there; a book changed on disk is converted again.
 - **A PDF or a book opens where you left it**: its page, or its chapter
   and the line in it, is kept for the library in `.niman/reading.json`
   and syncs with it, so a book put down on the phone opens on the
@@ -601,6 +631,13 @@ library.
   stays where you took it instead of jumping to where you left it, and the
   page is not pulled back from under your finger, the wheel or the keys.
   A tap or a click that does not scroll it moves nothing.
+- **How far you have read** (#1473) is kept with the place, and shown on the
+  file's row in the tree: a small ring filled to how far, a check once the
+  file is read through, nothing for a file never read. A PDF and a comic count
+  the page reached over their pages; a book counts its text, as its
+  progress line does. A file read before this was kept shows no ring until
+  it is read again. The Home's *Continue reading* tile lists the latest
+  ([home](home.md)). The folder grid does not show it.
 - **A PDF on screen can be renamed, moved or deleted** like any other
   file, on every platform — Windows included, which refuses to move a
   file a program still has open. The PDF lets go of its file first (the
@@ -652,6 +689,20 @@ library.
   full screen and **⋯**, which keeps converting and the default app. An entry
   that cannot run yet (the book still opening, a book outside a library)
   is greyed, not left out, so nothing moves under a thumb.
+- **Finding words in a book** (#1498): *Find* (the magnifier on the row, *Find*
+  in the **⋯** sheet on a phone, or `Ctrl+F`, `⌘+F` on a Mac) opens a bar over
+  the book, the same as a PDF's. Type, and every hit in the whole book —
+  not only the chapter on screen — is marked in the text, the one you are on
+  in another colour, counted as `3 / 12`; **Enter** or the arrows go to the
+  next and the previous hit (round from the last to the first), and the book
+  scrolls to it. The first hit is the one at or below where you are reading.
+  The list button shows every hit under the chapter it is in, each with the
+  words around it, and a tap goes to it; the close button, or **Esc**, puts
+  the bar and the marks away. The words are those of the headings,
+  paragraphs, list items and quotes, as the book shows them, case apart
+  (code and tables are not searched); a search keeps the first 5000 hits and
+  says so with a `+`. A long book is read and searched off the screen, so
+  typing never waits on it. It is the same on every platform.
 - **How far you have read**: a line in the book's row says it, in one of
   three views a tap (or `Enter` on it) moves between — the dots beside
   it say which: the **chapter** and how far into it (`Chapter I · 62%`),
@@ -705,15 +756,15 @@ library.
   read; the bottom is left to the progress line alone. The text you are
   reading stays where it was as the line comes or goes. A device without
   a battery, or one that cannot read it, shows none.
-- **Reading a book aloud** (Android, for now — see
-  [platforms](platforms.md#reading-a-book-aloud)): *Read aloud* (in the
+- **Reading a book aloud** (on every platform, with the system's voices —
+  see [platforms](platforms.md#reading-a-book-aloud)): *Read aloud* (in the
   book's **⋯** sheet on a phone, a speaker on its row on a tablet) reads
   from the paragraph at the top of the view, and
   *Read aloud from here*, in the menu of a passage selected, from that
   paragraph. The voice is the device's own text-to-speech, in the book's
   language (the device's when the book names none); with no voice
-  installed for it, Niman says so and offers the system's settings to
-  install one, or the default voice. While it reads, a player takes the
+  installed for it, Niman says so and, where the system has a settings page
+  for them (Android), offers it to install one, or the default voice. While it reads, a player takes the
   row's place, and stays on screen when the controls are hidden: where
   the voice is, how far into the chapter along its top edge, then stop,
   the paragraph before and after, play and pause, the
@@ -724,11 +775,12 @@ library.
   paragraphs, list items, quotes; pictures, rules, code and footnote
   marks are skipped, a link reads as its words. A pause keeps the
   sentence, and play says it again; a chapter's end goes on into the
-  next, the book's end stops. It goes on with the screen off and Niman in
-  the background, under a notification with the lock screen's controls;
-  a call, another app's audio or headphones unplugged pause it, and it
-  does not resume by itself. The place kept is the one spoken. Closing
-  the book, or swiping Niman away, stops it.
+  next, the book's end stops. On Android it goes on with the screen off and
+  Niman in the background, under a notification with the lock screen's
+  controls; a call, another app's audio or headphones unplugged pause it, and
+  it does not resume by itself. On the other platforms it reads while Niman
+  is in front. The place kept is the one spoken. Closing the book, or
+  swiping Niman away, stops it.
 - **Anything else** (an audio clip, an archive that is not a comic) does not go
   in the editor: the pane says the file is not a text note, and on
   the desktops and Android offers **Open in default app** right there.
@@ -935,6 +987,19 @@ comment, its colour in the link —
 — so it syncs with the note, and deleting the quote there removes the
 highlight from the file. The colour last chosen is the library's
 `highlightColour` setting (see [settings](settings.md)).
+
+**Gather highlights** (#1474) puts a file's highlights and annotations in one
+list: the button on a PDF's row (a quotation mark), *Gather highlights* in a
+book's **⋯** sheet. A dialog shows them as Markdown — one heading for each
+chapter of the book's contents or entry of the PDF's outline (a page of its
+own where a PDF has none), under it every passage in the order of the file,
+with its link back and the comment of an annotation. **Copy** takes it to
+the clipboard; **Keep in the annotation note** writes it as a section of the
+companion note, between two `<!-- niman:gathered -->` comments, and writes
+it again in the same place when you gather again — what you wrote around it
+is left alone. Its links go back to marks that are already in the note, so
+the file is not marked twice for them. A file with no companion gets one.
+To export it, export the companion note ([export](export.md)).
 
 A companion is a plain note that names its file in its frontmatter,
 `annotates: "[[Books/Dune.pdf]]"` — not by its name or its folder: it can
@@ -1542,7 +1607,22 @@ else in it that is not Markdown is kept as a file.
   `Recording 1`, `Recording 2`, … Each vocal bubble has a round
   play/pause button, a progress track you can tap or drag to seek, and
   the elapsed and total time (WAV lengths are read from the file before
-  playing; other formats show theirs once played). Its ⋮ menu — also
+  playing; other formats show theirs once played). A WAV clip — what the
+  app records — shows its **waveform** (#1478) in place of the plain track:
+  bars as loud as the clip is along its length, the part played in the
+  accent colour, tapped or dragged to seek; the other formats keep the plain
+  track, for the app has no decoder for them on every platform. The chip at
+  the middle of the time row is the **playback speed**: each tap goes to the
+  next of 1×, 1.25×, 1.5×, 2×, 0.5×, 0.75×, for every clip of the note, the
+  one playing included, until the note is closed. **Trim** (#1478), in the
+  ⋮ menu, cuts a WAV clip to the stretch you pick: two handles over its
+  waveform, then **Save as a copy** adds the trimmed clip to the note right
+  under the original, or **Replace the original** (offered when the library
+  keeps a trash) writes it under the original's name — the clip in the note
+  stays — with the old one in the trash under its own name; the player and the
+  waveform show the new clip. The samples are copied, not re-encoded. Another
+  format has the entry greyed, saying why: the app cuts WAV, the format it
+  records. Its ⋮ menu — also
   opened by a long press or a right click — edits the title and the
   description, copies the description (a transcript or a hand-written
   comment) to the clipboard, renames the audio file (updating its link)
@@ -1592,9 +1672,22 @@ open the vocal's ⋮ menu (a long press or a right click) and pick
 vocal's **description** — the `> ` lines right after its embed. An empty
 description is filled; over one already there, you choose first whether to
 **replace** it or **add below**, and the snackbar's **Undo** puts the
-previous description back. Transcription runs in a queue, one recording at
+previous description back. The transcript is **one line a segment, a blank
+line between them, each stamped with where it starts** (`[1:05] Words said.`, `[1:02:05]` in a long
+clip) (#1477): a tap on a line plays the clip from there (starting it, or
+resuming it), and the line being played is marked while it plays. The times
+are ordinary text in the description, kept and synced with it, so they can be
+edited or deleted by hand; a description from before, or one with no stamp,
+is shown as the text it is. Transcription runs in a queue, one recording at
 a time, and each bubble shows its progress; closing the note does not stop
 it, and the text lands when a view of the note takes it.
+**Save the transcript as a note** (#1477), in the clip's ⋮ menu, writes
+`<audio note> - Transcript.md` beside the audio note: the clip embedded at
+its top, then the timed lines, each a paragraph of its own. The clip's
+description gains a link to that note. It is a copy — it is not kept in
+step with the description, and playing from its lines is not offered. If the
+note is already there you are asked before it is replaced; it is never
+written over silently.
 
 The first time, Niman asks which **model** to use and downloads it once.
 The models stay in the app's storage on this device — never in the library,

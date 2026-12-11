@@ -643,6 +643,8 @@ final class FinnishStrings extends Strings {
   @override
   String get audioPause => 'Tauko';
   @override
+  String get audioSpeed => 'Toistonopeus';
+  @override
   String get audioEditTitle => 'Muokkaa otsikkoa';
   @override
   String get audioTitleHint => 'Anna tallenteelle otsikko…';
@@ -1159,6 +1161,8 @@ final class FinnishStrings extends Strings {
   String get editorFindNextTooltip => 'Seuraava osuma';
   @override
   String get editorFindCloseTooltip => 'Sulje haku';
+  @override
+  String get readerFindListTooltip => 'Kaikki osumat';
   @override
   String get editorFindReplaceModeTooltip => 'Korvaustila';
   @override
@@ -2519,6 +2523,22 @@ final class FinnishStrings extends Strings {
   String get attachmentOpenFailed =>
       'Tiedostoa ei voitu avata Nimanin ulkopuolella.';
   @override
+  String get pictureEditAction => 'Käännä ja rajaa';
+  @override
+  String get pictureRotateLeft => 'Käännä vasemmalle';
+  @override
+  String get pictureRotateRight => 'Käännä oikealle';
+  @override
+  String get pictureSaveCopy => 'Tallenna kopiona';
+  @override
+  String get pictureReplace => 'Korvaa alkuperäinen';
+  @override
+  String pictureSaved(String name) => 'Tallennettu nimellä $name';
+  @override
+  String get pictureReplaced => 'Korvattu. Vanha kuva on roskakorissa.';
+  @override
+  String get pictureEditFailed => 'Kuvaa ei voitu tallentaa.';
+  @override
   String get copyPlaceLink => 'Kopioi linkki tähän kohtaan';
   @override
   String get placeLinkCopied => 'Linkki kopioitu';
@@ -2970,6 +2990,21 @@ final class FinnishStrings extends Strings {
   String get actionResume => 'Jatka';
   @override
   String get audioTranscribe => 'Litteroi';
+  @override
+  String get audioTrim => 'Lyhennä';
+  @override
+  String get audioTrimWavOnly => 'Vain WAV-klippejä voi lyhentää';
+  @override
+  String get audioTrimFailed => 'Klippiä ei voitu lyhentää.';
+  @override
+  String get audioTrimReplaced => 'Korvattu. Vanha klippi on roskakorissa.';
+  @override
+  String get audioTranscriptNote => 'Tallenna litteraatio muistiinpanona';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name on jo olemassa. Korvataanko?';
+  @override
+  String get audioTranscriptNoteFailed => 'Muistiinpanoa ei voitu tallentaa.';
   @override
   String get audioTranscribeUnsupported =>
       'Tällä laitteella vain WAV-tallenteet';
@@ -4156,6 +4191,12 @@ final class FinnishStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopioi';
+  @override
+  String get ocrAreaTitle => 'Tunnistettu teksti';
+  @override
+  String get ocrAreaAction => 'Alueen teksti';
+  @override
+  String get ocrAreaNothing => 'Tekstiä ei löytynyt.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4344,6 +4385,17 @@ final class FinnishStrings extends Strings {
 
   @override
   String get highlightMark => 'Korostus';
+  @override
+  String get gatherHighlightsAction => 'Kokoa korostukset';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Mitään ei ole vielä korostettu tai kommentoitu.';
+  @override
+  String get gatherHighlightsKeep => 'Säilytä merkintämuistiinpanossa';
+  @override
+  String get gatherHighlightsKept => 'Tallennettu merkintämuistiinpanoon.';
+  @override
+  String get gatherHighlightsHeading => 'Korostukset';
 
   @override
   String get highlightRemove => 'Poista korostus';
@@ -4648,6 +4700,8 @@ final class FinnishStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Viimeksi muokatut';
+  @override
+  String get homeTileContinueReading => 'Jatka lukemista';
 
   @override
   String get homeTilePinned => 'Kiinnitetyt';
@@ -4679,6 +4733,9 @@ final class FinnishStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Ei vielä muistiinpanoja.';
+  @override
+  String get homeReadingEmpty =>
+      'Yhtään kirjaa, sarjakuvaa tai PDF:ää ei ole vielä aloitettu.';
 
   @override
   String get homePinnedEmpty => 'Kiinnitä muistiinpano, niin se näkyy tässä.';
@@ -5823,6 +5880,8 @@ final class FinnishStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Vaatii kohdistimen ympyräkaaviossa, vuokaaviossa tai sekvenssikaaviossa';
+  @override
+  String get commandNeedReadsAloud => 'Vaatii laitteen, joka osaa lukea ääneen';
 
   // Comics (#1420).
   @override

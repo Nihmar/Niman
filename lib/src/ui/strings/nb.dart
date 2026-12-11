@@ -641,6 +641,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get audioPause => 'Pause';
   @override
+  String get audioSpeed => 'Avspillingshastighet';
+  @override
   String get audioEditTitle => 'Rediger tittel';
   @override
   String get audioTitleHint => 'Gi opptaket en tittel…';
@@ -1148,6 +1150,8 @@ final class NorwegianStrings extends Strings {
   String get editorFindNextTooltip => 'Neste treff';
   @override
   String get editorFindCloseTooltip => 'Lukk søk';
+  @override
+  String get readerFindListTooltip => 'Alle treff';
   @override
   String get editorFindReplaceModeTooltip => 'Erstatningsmodus';
   @override
@@ -2481,6 +2485,23 @@ final class NorwegianStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'Filen kunne ikke åpnes utenfor Niman.';
   @override
+  String get pictureEditAction => 'Roter og beskjær';
+  @override
+  String get pictureRotateLeft => 'Roter til venstre';
+  @override
+  String get pictureRotateRight => 'Roter til høyre';
+  @override
+  String get pictureSaveCopy => 'Lagre som kopi';
+  @override
+  String get pictureReplace => 'Erstatt originalen';
+  @override
+  String pictureSaved(String name) => 'Lagret som $name';
+  @override
+  String get pictureReplaced =>
+      'Erstattet. Det gamle bildet ligger i papirkurven.';
+  @override
+  String get pictureEditFailed => 'Bildet kunne ikke lagres.';
+  @override
   String get copyPlaceLink => 'Kopier lenke til dette stedet';
   @override
   String get placeLinkCopied => 'Lenke kopiert';
@@ -2932,6 +2953,22 @@ final class NorwegianStrings extends Strings {
   String get actionResume => 'Fortsett';
   @override
   String get audioTranscribe => 'Transkriber';
+  @override
+  String get audioTrim => 'Beskjær';
+  @override
+  String get audioTrimWavOnly => 'Bare WAV-klipp kan beskjæres';
+  @override
+  String get audioTrimFailed => 'Klippet kunne ikke beskjæres.';
+  @override
+  String get audioTrimReplaced =>
+      'Erstattet. Det gamle klippet ligger i papirkurven.';
+  @override
+  String get audioTranscriptNote => 'Lagre transkripsjonen som et notat';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name finnes allerede. Vil du erstatte det?';
+  @override
+  String get audioTranscriptNoteFailed => 'Notatet kunne ikke lagres.';
   @override
   String get audioTranscribeUnsupported => 'Bare WAV-opptak på denne enheten';
   @override
@@ -4111,6 +4148,12 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopier';
+  @override
+  String get ocrAreaTitle => 'Gjenkjent tekst';
+  @override
+  String get ocrAreaAction => 'Tekst fra et område';
+  @override
+  String get ocrAreaNothing => 'Fant ingen tekst.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4300,6 +4343,17 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get highlightMark => 'Utheving';
+  @override
+  String get gatherHighlightsAction => 'Samle markeringer';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Ingenting er markert eller kommentert ennå.';
+  @override
+  String get gatherHighlightsKeep => 'Behold i merknadsnotatet';
+  @override
+  String get gatherHighlightsKept => 'Beholdt i merknadsnotatet.';
+  @override
+  String get gatherHighlightsHeading => 'Markeringer';
 
   @override
   String get highlightRemove => 'Fjern utheving';
@@ -4597,6 +4651,8 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nylig endret';
+  @override
+  String get homeTileContinueReading => 'Fortsett å lese';
 
   @override
   String get homeTilePinned => 'Festet';
@@ -4628,6 +4684,9 @@ final class NorwegianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Ingen notater ennå.';
+  @override
+  String get homeReadingEmpty =>
+      'Ingen bok, tegneserie eller PDF er påbegynt ennå.';
 
   @override
   String get homePinnedEmpty => 'Fest et notat, så vises det her.';
@@ -5764,6 +5823,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Krever markøren i et kakediagram, flytdiagram eller sekvensdiagram';
+  @override
+  String get commandNeedReadsAloud => 'Krever en enhet som kan lese høyt';
 
   // Comics (#1420).
   @override

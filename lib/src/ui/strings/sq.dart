@@ -642,6 +642,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get audioPause => 'Pauzë';
   @override
+  String get audioSpeed => 'Shpejtësia e luajtjes';
+  @override
   String get audioEditTitle => 'Ndrysho titullin';
   @override
   String get audioTitleHint => 'Titulli i këtij regjistrimi…';
@@ -1153,6 +1155,8 @@ final class AlbanianStrings extends Strings {
   String get editorFindNextTooltip => 'Përputhja tjetër';
   @override
   String get editorFindCloseTooltip => 'Mbyll kërkimin';
+  @override
+  String get readerFindListTooltip => 'Të gjitha përputhjet';
   @override
   String get editorFindReplaceModeTooltip => 'Modi i zëvendësimit';
   @override
@@ -2516,6 +2520,22 @@ final class AlbanianStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'Ky skedar nuk u hap dot jashtë Niman.';
   @override
+  String get pictureEditAction => 'Rrotullo dhe preje';
+  @override
+  String get pictureRotateLeft => 'Rrotullo majtas';
+  @override
+  String get pictureRotateRight => 'Rrotullo djathtas';
+  @override
+  String get pictureSaveCopy => 'Ruaje si kopje';
+  @override
+  String get pictureReplace => 'Zëvendëso origjinalin';
+  @override
+  String pictureSaved(String name) => 'U ruajt si $name';
+  @override
+  String get pictureReplaced => 'U zëvendësua. Imazhi i vjetër është në kosh.';
+  @override
+  String get pictureEditFailed => 'Imazhi nuk u ruajt dot.';
+  @override
   String get copyPlaceLink => 'Kopjo lidhjen për këtë vend';
   @override
   String get placeLinkCopied => 'Lidhja u kopjua';
@@ -2974,6 +2994,21 @@ final class AlbanianStrings extends Strings {
   String get actionResume => 'Vazhdo';
   @override
   String get audioTranscribe => 'Transkripto';
+  @override
+  String get audioTrim => 'Shkurto';
+  @override
+  String get audioTrimWavOnly => 'Mund të shkurtohen vetëm klipet WAV';
+  @override
+  String get audioTrimFailed => 'Klipi nuk u shkurtua dot.';
+  @override
+  String get audioTrimReplaced => 'U zëvendësua. Klipi i vjetër është në kosh.';
+  @override
+  String get audioTranscriptNote => 'Ruaje transkriptimin si shënim';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name ekziston tashmë. Ta zëvendësoj?';
+  @override
+  String get audioTranscriptNoteFailed => 'Shënimi nuk u ruajt dot.';
   @override
   String get audioTranscribeUnsupported =>
       'Vetëm regjistrime WAV në këtë pajisje';
@@ -4157,6 +4192,12 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopjo';
+  @override
+  String get ocrAreaTitle => 'Teksti i njohur';
+  @override
+  String get ocrAreaAction => 'Teksti i një zone';
+  @override
+  String get ocrAreaNothing => 'Nuk u gjet tekst.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4346,6 +4387,17 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get highlightMark => 'Theksim';
+  @override
+  String get gatherHighlightsAction => 'Mblidh theksimet';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Ende nuk ka asgjë të theksuar ose me shënime.';
+  @override
+  String get gatherHighlightsKeep => 'Ruaje te shënimi i shënimeve';
+  @override
+  String get gatherHighlightsKept => 'U ruajt te shënimi i shënimeve.';
+  @override
+  String get gatherHighlightsHeading => 'Theksime';
 
   @override
   String get highlightRemove => 'Hiq theksimin';
@@ -4649,6 +4701,8 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Ndryshuar së fundmi';
+  @override
+  String get homeTileContinueReading => 'Vazhdo leximin';
 
   @override
   String get homeTilePinned => 'Të fiksuara';
@@ -4680,6 +4734,9 @@ final class AlbanianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Ende nuk ka shënime.';
+  @override
+  String get homeReadingEmpty =>
+      'Ende nuk është nisur asnjë libër, strip apo PDF.';
 
   @override
   String get homePinnedEmpty => 'Fikso një shënim dhe do të shfaqet këtu.';
@@ -5832,6 +5889,9 @@ final class AlbanianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Kërkon kursorin në një grafik qarkor, një diagramë rrjedhe ose një '
       'diagramë sekuence';
+  @override
+  String get commandNeedReadsAloud =>
+      'Kërkon një pajisje që mund të lexojë me zë';
 
   // Comics (#1420).
   @override

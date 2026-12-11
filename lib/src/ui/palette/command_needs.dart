@@ -64,6 +64,9 @@ enum CommandNeed {
   /// commands work (#1391): not shown only as its preview.
   editorOpen,
 
+  /// The platform has a voice to read with (#1476).
+  readsAloud,
+
   /// The caret is in a pie chart, a flowchart or a sequence diagram, which
   /// the diagram builder can reopen (#1415).
   diagramAtCaret,
@@ -121,6 +124,11 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.studyDeck ||
   AppCommand.deckColumns ||
   AppCommand.deckReset => const {CommandNeed.flashcardNote},
+  AppCommand.readAloud => const {
+    CommandNeed.textNote,
+    CommandNeed.proseNote,
+    CommandNeed.readsAloud,
+  },
   AppCommand.makeFlashcards => const {
     CommandNeed.textNote,
     CommandNeed.plainNote,
@@ -220,4 +228,5 @@ String commandNeedLabel(CommandNeed need) => switch (need) {
   CommandNeed.plainNote => AppStrings.commandNeedPlainNote,
   CommandNeed.editorOpen => AppStrings.commandNeedEditorOpen,
   CommandNeed.diagramAtCaret => AppStrings.commandNeedDiagramAtCaret,
+  CommandNeed.readsAloud => AppStrings.commandNeedReadsAloud,
 };

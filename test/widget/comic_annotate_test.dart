@@ -59,6 +59,9 @@ final class _Marks implements AnnotationMarkSource {
 
   @override
   Future<void> annotateHighlight(AnnotationMark mark, String comment) async {}
+
+  @override
+  Future<String> keepGathered(String path, String section) async => '';
 }
 
 void main() {

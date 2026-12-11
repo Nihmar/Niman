@@ -6,6 +6,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/picture_changes.dart';
 import 'package:niman/src/preview/decode_bound.dart';
 import 'package:niman/src/ui/attachment_unreadable.dart';
 
@@ -104,19 +105,24 @@ final class _AttachmentPictureState extends State<AttachmentPicture> {
           minScale: 0.5,
           maxScale: _maxZoom,
           child: Center(
-            child: Image(
-              image: ResizeImage(
-                FileImage(File(widget.path)),
-                width: decodeBound(width * _decodeScale, ratio),
-                height: decodeBound(height * _decodeScale, ratio),
-                policy: ResizeImagePolicy.fit,
+            // A picture written anew under its name (#1480) is a new image.
+            child: ValueListenableBuilder<int>(
+              valueListenable: PictureChanges.revision,
+              builder: (context, revision, _) => Image(
+                key: ValueKey(revision),
+                image: ResizeImage(
+                  FileImage(File(widget.path)),
+                  width: decodeBound(width * _decodeScale, ratio),
+                  height: decodeBound(height * _decodeScale, ratio),
+                  policy: ResizeImagePolicy.fit,
+                ),
+                fit: BoxFit.contain,
+                // A deeper zoom decodes again: the frame it has stays up
+                // until the sharper one lands.
+                gaplessPlayback: true,
+                errorBuilder: (context, error, stack) =>
+                    const AttachmentUnreadable(),
               ),
-              fit: BoxFit.contain,
-              // A deeper zoom decodes again: the frame it has stays up
-              // until the sharper one lands.
-              gaplessPlayback: true,
-              errorBuilder: (context, error, stack) =>
-                  const AttachmentUnreadable(),
             ),
           ),
         );

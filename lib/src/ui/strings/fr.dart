@@ -657,6 +657,8 @@ final class FrenchStrings extends Strings {
   @override
   String get audioPause => 'Pause';
   @override
+  String get audioSpeed => 'Vitesse de lecture';
+  @override
   String get audioEditTitle => 'Modifier le titre';
   @override
   String get audioTitleHint => 'Titre de cet enregistrement…';
@@ -1173,6 +1175,8 @@ final class FrenchStrings extends Strings {
   String get editorFindNextTooltip => 'Correspondance suivante';
   @override
   String get editorFindCloseTooltip => 'Fermer la recherche';
+  @override
+  String get readerFindListTooltip => 'Toutes les occurrences';
   @override
   String get editorFindReplaceModeTooltip => 'Mode remplacement';
   @override
@@ -2563,6 +2567,23 @@ final class FrenchStrings extends Strings {
   String get attachmentOpenFailed =>
       'Impossible d’ouvrir ce fichier en dehors de Niman.';
   @override
+  String get pictureEditAction => 'Pivoter et rogner';
+  @override
+  String get pictureRotateLeft => 'Pivoter à gauche';
+  @override
+  String get pictureRotateRight => 'Pivoter à droite';
+  @override
+  String get pictureSaveCopy => 'Enregistrer une copie';
+  @override
+  String get pictureReplace => "Remplacer l'original";
+  @override
+  String pictureSaved(String name) => 'Enregistrée sous $name';
+  @override
+  String get pictureReplaced =>
+      "Remplacée. L'ancienne image est dans la corbeille.";
+  @override
+  String get pictureEditFailed => "L'image n'a pas pu être enregistrée.";
+  @override
   String get copyPlaceLink => 'Copier le lien vers cet endroit';
   @override
   String get placeLinkCopied => 'Lien copié';
@@ -3032,6 +3053,23 @@ final class FrenchStrings extends Strings {
   String get actionResume => 'Reprendre';
   @override
   String get audioTranscribe => 'Transcrire';
+  @override
+  String get audioTrim => 'Rogner';
+  @override
+  String get audioTrimWavOnly => 'Seuls les clips WAV peuvent être rognés';
+  @override
+  String get audioTrimFailed => "Le clip n'a pas pu être rogné.";
+  @override
+  String get audioTrimReplaced =>
+      "Remplacé. L'ancien clip est dans la corbeille.";
+  @override
+  String get audioTranscriptNote => 'Enregistrer la transcription comme note';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name existe déjà. La remplacer ?';
+  @override
+  String get audioTranscriptNoteFailed =>
+      "La note n'a pas pu être enregistrée.";
   @override
   String get audioTranscribeUnsupported =>
       'Enregistrements WAV uniquement sur cet appareil';
@@ -4247,6 +4285,12 @@ final class FrenchStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Copier';
+  @override
+  String get ocrAreaTitle => 'Texte reconnu';
+  @override
+  String get ocrAreaAction => "Texte d'une zone";
+  @override
+  String get ocrAreaNothing => 'Aucun texte trouvé.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4439,6 +4483,16 @@ final class FrenchStrings extends Strings {
 
   @override
   String get highlightMark => 'Surlignage';
+  @override
+  String get gatherHighlightsAction => 'Rassembler les surlignages';
+  @override
+  String get gatherHighlightsEmpty => "Rien n'est encore surligné ni annoté.";
+  @override
+  String get gatherHighlightsKeep => "Garder dans la note d'annotations";
+  @override
+  String get gatherHighlightsKept => "Gardé dans la note d'annotations.";
+  @override
+  String get gatherHighlightsHeading => 'Surlignages';
 
   @override
   String get highlightRemove => 'Retirer le surlignage';
@@ -4746,6 +4800,8 @@ final class FrenchStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Modifiées récemment';
+  @override
+  String get homeTileContinueReading => 'Reprendre la lecture';
 
   @override
   String get homeTilePinned => 'Épinglées';
@@ -4777,6 +4833,8 @@ final class FrenchStrings extends Strings {
 
   @override
   String get homeNotesEmpty => "Aucune note pour l'instant.";
+  @override
+  String get homeReadingEmpty => 'Aucun livre, bande dessinée ou PDF commencé.';
 
   @override
   String get homePinnedEmpty => "Épinglez une note et elle s'affichera ici.";
@@ -5941,6 +5999,9 @@ final class FrenchStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Nécessite le curseur dans un camembert, un logigramme ou un diagramme '
       'de séquence';
+  @override
+  String get commandNeedReadsAloud =>
+      'Nécessite un appareil capable de lire à voix haute';
 
   // Comics (#1420).
   @override

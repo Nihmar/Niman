@@ -646,6 +646,8 @@ final class SwedishStrings extends Strings {
   @override
   String get audioPause => 'Pausa';
   @override
+  String get audioSpeed => 'Uppspelningshastighet';
+  @override
   String get audioEditTitle => 'Redigera titel';
   @override
   String get audioTitleHint => 'Ge inspelningen en titel…';
@@ -1157,6 +1159,8 @@ final class SwedishStrings extends Strings {
   String get editorFindNextTooltip => 'Nästa träff';
   @override
   String get editorFindCloseTooltip => 'Stäng sök';
+  @override
+  String get readerFindListTooltip => 'Alla träffar';
   @override
   String get editorFindReplaceModeTooltip => 'Ersättningsläge';
   @override
@@ -2510,6 +2514,23 @@ final class SwedishStrings extends Strings {
   String get attachmentOpenFailed =>
       'Det gick inte att öppna filen utanför Niman.';
   @override
+  String get pictureEditAction => 'Rotera och beskär';
+  @override
+  String get pictureRotateLeft => 'Rotera åt vänster';
+  @override
+  String get pictureRotateRight => 'Rotera åt höger';
+  @override
+  String get pictureSaveCopy => 'Spara som kopia';
+  @override
+  String get pictureReplace => 'Ersätt originalet';
+  @override
+  String pictureSaved(String name) => 'Sparad som $name';
+  @override
+  String get pictureReplaced =>
+      'Ersatt. Den gamla bilden ligger i papperskorgen.';
+  @override
+  String get pictureEditFailed => 'Bilden kunde inte sparas.';
+  @override
   String get copyPlaceLink => 'Kopiera länk till det här stället';
   @override
   String get placeLinkCopied => 'Länk kopierad';
@@ -2962,6 +2983,22 @@ final class SwedishStrings extends Strings {
   String get actionResume => 'Återuppta';
   @override
   String get audioTranscribe => 'Transkribera';
+  @override
+  String get audioTrim => 'Trimma';
+  @override
+  String get audioTrimWavOnly => 'Bara WAV-klipp kan trimmas';
+  @override
+  String get audioTrimFailed => 'Klippet kunde inte trimmas.';
+  @override
+  String get audioTrimReplaced =>
+      'Ersatt. Det gamla klippet ligger i papperskorgen.';
+  @override
+  String get audioTranscriptNote => 'Spara transkriptionen som en anteckning';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name finns redan. Vill du ersätta den?';
+  @override
+  String get audioTranscriptNoteFailed => 'Anteckningen kunde inte sparas.';
   @override
   String get audioTranscribeUnsupported =>
       'Endast WAV-inspelningar på den här enheten';
@@ -4141,6 +4178,12 @@ final class SwedishStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopiera';
+  @override
+  String get ocrAreaTitle => 'Igenkänd text';
+  @override
+  String get ocrAreaAction => 'Text från ett område';
+  @override
+  String get ocrAreaNothing => 'Ingen text hittades.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4331,6 +4374,17 @@ final class SwedishStrings extends Strings {
 
   @override
   String get highlightMark => 'Markering';
+  @override
+  String get gatherHighlightsAction => 'Samla markeringar';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Inget är markerat eller kommenterat ännu.';
+  @override
+  String get gatherHighlightsKeep => 'Behåll i anteckningsanteckningen';
+  @override
+  String get gatherHighlightsKept => 'Behållen i anteckningsanteckningen.';
+  @override
+  String get gatherHighlightsHeading => 'Markeringar';
 
   @override
   String get highlightRemove => 'Ta bort markering';
@@ -4630,6 +4684,8 @@ final class SwedishStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nyligen ändrade';
+  @override
+  String get homeTileContinueReading => 'Fortsätt läsa';
 
   @override
   String get homeTilePinned => 'Fästa';
@@ -4661,6 +4717,8 @@ final class SwedishStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Inga anteckningar än.';
+  @override
+  String get homeReadingEmpty => 'Ingen bok, serie eller PDF är påbörjad ännu.';
 
   @override
   String get homePinnedEmpty => 'Fäst en anteckning så visas den här.';
@@ -5817,6 +5875,8 @@ final class SwedishStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Kräver markören i ett cirkeldiagram, flödesschema eller sekvensdiagram';
+  @override
+  String get commandNeedReadsAloud => 'Kräver en enhet som kan läsa upp';
 
   // Comics (#1420).
   @override

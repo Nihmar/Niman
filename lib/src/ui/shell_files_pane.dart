@@ -12,6 +12,7 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ocr/ocr_queue.dart';
 import 'package:niman/src/ui/expanded_folders.dart';
 import 'package:niman/src/ui/folder_grid.dart';
+import 'package:niman/src/ui/reading_progress_scope.dart';
 import 'package:niman/src/ui/shell_editor_settings.dart';
 import 'package:niman/src/ui/shell_marked_actions.dart';
 import 'package:niman/src/ui/shell_row_actions.dart';
@@ -197,75 +198,82 @@ final class ShellFilesPane {
     final sort = settings().treeSort;
     return TourTarget(
       id: TourTargets.tree,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Offstage(
-            offstage: gridOn,
-            child: NoteTree(
-              ocrQueue: ocrQueue,
-              controller: controller,
-              sort: sort,
-              selectedPath: selected(),
-              expanded: expanded.folders,
-              // The keyboard's walk (#727) lets go while the grid holds the
-              // pane, and while the search holds the sidebar's slot.
-              active: !gridOn && treeActive(),
-              onToggle: onToggle,
-              onSelect: onSelect,
-              onOpenInNewTab: onOpenInNewTab,
-              onLongPress: (note, anchor) =>
-                  menus.rowMenu(context, note, anchor),
-              onSecondaryTapDown: (note, details) =>
-                  menus.rowMenuAt(context, note, details.globalPosition),
-              onBackgroundSecondaryTapUp: (details) => unawaited(
-                menus.treeBackgroundAt(context, details.globalPosition),
-              ),
-              onMove: (paths, folder) =>
-                  unawaited(marked.moveTo(context, paths, folder)),
-              onRename: (path) => unawaited(rows.rename(context, path)),
-              onDelete: (path) => unawaited(rows.delete(context, path)),
-              // Several rows at once (#712): a pointer's, with keys.
-              onMarkedMenu: desktop()
-                  ? (paths, anchor) =>
-                        unawaited(marked.menu(context, paths, anchor))
-                  : null,
-              onDeleteMarked: (paths) =>
-                  unawaited(marked.delete(context, paths)),
-              focusNode: focusNode,
-              renaming: editing.renaming,
-              creating: editing.creating,
-            ),
-          ),
-          if (showGrid)
+      child: ReadingProgressScope(
+        root: controller.root,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
             Offstage(
-              offstage: !gridOn,
-              child: FolderGrid(
+              offstage: gridOn,
+              child: NoteTree(
                 ocrQueue: ocrQueue,
                 controller: controller,
-                folder: gridStart,
-                active: gridOn,
                 sort: sort,
                 selectedPath: selected(),
-                onOpen: _gridOpen,
-                onGoTo: gridGoTo,
-                onUp: gridUp,
-                onFolderResolved: (path) => update(() => _gridFolder = path),
+                expanded: expanded.folders,
+                // The keyboard's walk (#727) lets go while the grid holds the
+                // pane, and while the search holds the sidebar's slot.
+                active: !gridOn && treeActive(),
+                onToggle: onToggle,
+                onSelect: onSelect,
+                onOpenInNewTab: onOpenInNewTab,
                 onLongPress: (note, anchor) =>
                     menus.rowMenu(context, note, anchor),
                 onSecondaryTapDown: (note, details) =>
                     menus.rowMenuAt(context, note, details.globalPosition),
-                onOpenInNewTab: onOpenInNewTab,
-                onBackgroundSecondaryTapUp: (folder, details) => menus
-                    .gridBackgroundAt(context, folder, details.globalPosition),
+                onBackgroundSecondaryTapUp: (details) => unawaited(
+                  menus.treeBackgroundAt(context, details.globalPosition),
+                ),
                 onMove: (paths, folder) =>
                     unawaited(marked.moveTo(context, paths, folder)),
                 onRename: (path) => unawaited(rows.rename(context, path)),
                 onDelete: (path) => unawaited(rows.delete(context, path)),
+                // Several rows at once (#712): a pointer's, with keys.
+                onMarkedMenu: desktop()
+                    ? (paths, anchor) =>
+                          unawaited(marked.menu(context, paths, anchor))
+                    : null,
+                onDeleteMarked: (paths) =>
+                    unawaited(marked.delete(context, paths)),
+                focusNode: focusNode,
                 renaming: editing.renaming,
+                creating: editing.creating,
               ),
             ),
-        ],
+            if (showGrid)
+              Offstage(
+                offstage: !gridOn,
+                child: FolderGrid(
+                  ocrQueue: ocrQueue,
+                  controller: controller,
+                  folder: gridStart,
+                  active: gridOn,
+                  sort: sort,
+                  selectedPath: selected(),
+                  onOpen: _gridOpen,
+                  onGoTo: gridGoTo,
+                  onUp: gridUp,
+                  onFolderResolved: (path) => update(() => _gridFolder = path),
+                  onLongPress: (note, anchor) =>
+                      menus.rowMenu(context, note, anchor),
+                  onSecondaryTapDown: (note, details) =>
+                      menus.rowMenuAt(context, note, details.globalPosition),
+                  onOpenInNewTab: onOpenInNewTab,
+                  onBackgroundSecondaryTapUp: (folder, details) =>
+                      menus.gridBackgroundAt(
+                        context,
+                        folder,
+                        details.globalPosition,
+                      ),
+                  onMove: (paths, folder) =>
+                      unawaited(marked.moveTo(context, paths, folder)),
+                  onRename: (path) => unawaited(rows.rename(context, path)),
+                  onDelete: (path) => unawaited(rows.delete(context, path)),
+                  renaming: editing.renaming,
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

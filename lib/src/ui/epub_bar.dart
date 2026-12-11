@@ -1,7 +1,7 @@
 /// A book's row, under it in the note pane (#280): how far it has been read
-/// (#1275), its contents, how the books look, reading it aloud on Android
-/// (#1276), annotating it (#284), a link to the place being read (#282),
-/// full screen (#621) and, in a sheet, the rest.
+/// (#1275), finding words in it (#1498), its contents, how the books look,
+/// reading it aloud on Android (#1276), annotating it (#284), a link to the
+/// place being read (#282), full screen (#621) and, in a sheet, the rest.
 ///
 /// The actions run in the order they are used while reading. A phone's row
 /// is one line, a thumb high, with the progress between the contents and
@@ -40,8 +40,10 @@ final class EpubBar extends StatelessWidget {
     required this.linkType,
     this.title,
     this.onEditLook,
+    this.onFind,
     this.onContents,
     this.onConvert,
+    this.onGather,
     this.here,
     this.onAnnotate,
     this.fullScreen = false,
@@ -79,6 +81,9 @@ final class EpubBar extends StatelessWidget {
   /// grows from the button's place, handed over.
   final ValueChanged<Rect?>? onEditLook;
 
+  /// Opens the find bar over the book (#1498); null while it is read.
+  final VoidCallback? onFind;
+
   /// Opens the book's contents, from the button's place, as
   /// [onEditLook].
   final ValueChanged<Rect?>? onContents;
@@ -86,6 +91,10 @@ final class EpubBar extends StatelessWidget {
   /// Converts the book into notes (#1138); null while it is read, or
   /// where there is no library to convert it into.
   final VoidCallback? onConvert;
+
+  /// Gathers the book's highlights and annotations (#1474); null while it is
+  /// read, or outside a library.
+  final VoidCallback? onGather;
 
   /// The place being read, for the link to it.
   final PlaceToLink? Function()? here;
@@ -161,6 +170,7 @@ final class EpubBar extends StatelessWidget {
                     _heading(context, name),
               ),
               const SizedBox(width: wideGap),
+              _find(density: VisualDensity.compact),
               _contents(density: VisualDensity.compact),
               Builder(
                 builder: (context) => IconButton(
@@ -222,6 +232,14 @@ final class EpubBar extends StatelessWidget {
     );
   }
 
+  Widget _find({VisualDensity? density}) => IconButton(
+    key: const Key('epub-find-button'),
+    tooltip: AppStrings.editorFindHint,
+    icon: const Icon(Icons.search),
+    visualDensity: density,
+    onPressed: onFind,
+  );
+
   Widget _contents({VisualDensity? density}) => Builder(
     builder: (context) => IconButton(
       key: const Key('epub-contents-button'),
@@ -263,19 +281,23 @@ final class EpubBar extends StatelessWidget {
       path: path,
       listed: {
         if (narrow) ...[
+          EpubBookAction.find,
           if (readsAloud) EpubBookAction.readAloud,
           EpubBookAction.annotate,
           EpubBookAction.look,
           EpubBookAction.copyLink,
         ],
+        EpubBookAction.gather,
         EpubBookAction.convert,
         if (supportsOpenInDefaultApp) EpubBookAction.openOutside,
       },
       enabled: {
+        if (onFind != null) EpubBookAction.find,
         if (onReadAloud != null) EpubBookAction.readAloud,
         if (onAnnotate != null) EpubBookAction.annotate,
         if (onEditLook != null) EpubBookAction.look,
         if (here != null) EpubBookAction.copyLink,
+        if (onGather != null) EpubBookAction.gather,
         if (onConvert != null) EpubBookAction.convert,
         EpubBookAction.openOutside,
       },
@@ -283,6 +305,8 @@ final class EpubBar extends StatelessWidget {
     );
     if (action == null || !context.mounted) return;
     switch (action) {
+      case EpubBookAction.find:
+        onFind?.call();
       case EpubBookAction.readAloud:
         onReadAloud?.call();
       case EpubBookAction.annotate:
@@ -292,6 +316,8 @@ final class EpubBar extends StatelessWidget {
       case EpubBookAction.copyLink:
         final at = here?.call();
         if (at != null) unawaited(copyPlaceLink(context, at, linkType));
+      case EpubBookAction.gather:
+        onGather?.call();
       case EpubBookAction.convert:
         onConvert?.call();
       case EpubBookAction.openOutside:

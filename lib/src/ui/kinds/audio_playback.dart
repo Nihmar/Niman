@@ -31,6 +31,8 @@ final class AudioPlayback extends ChangeNotifier {
   ClipPlayer? _player;
   final List<StreamSubscription<Object?>> _subscriptions = [];
   final Map<String, Duration> _lengths = {};
+  final Map<String, List<double>> _peaks = {};
+  double _speed = 1;
   String? _activeKey;
   String? _activePath;
   bool _paused = false;
@@ -50,6 +52,43 @@ final class AudioPlayback extends ChangeNotifier {
 
   /// Whether the length of [absolutePath] is already known.
   bool knowsLength(String absolutePath) => _lengths.containsKey(absolutePath);
+
+  /// How fast clips play (#1478): 1 as recorded, 0.5 to 2.
+  double get speed => _speed;
+
+  /// The loudness of the clip at [absolutePath] along its length, for its
+  /// waveform; null while it is not known, or the clip is no WAV.
+  List<double>? peaksOf(String absolutePath) => _peaks[absolutePath];
+
+  /// Lets go of what is known of the clip at [absolutePath], its length and
+  /// its waveform: the file was written anew (#1478), and both are read
+  /// again. Stops the clip if it is the one loaded.
+  Future<void> forget(String absolutePath) async {
+    if (_activePath == absolutePath) await stop();
+    _lengths.remove(absolutePath);
+    _peaks.remove(absolutePath);
+    notifyListeners();
+  }
+
+  /// Takes the waveforms read from the clips' files.
+  void learnPeaks(Map<String, List<double>> peaks) {
+    if (peaks.isEmpty) return;
+    _peaks.addAll(peaks);
+    notifyListeners();
+  }
+
+  /// The speeds [nextSpeed] goes round.
+  static const List<double> speeds = [1, 1.25, 1.5, 2, 0.5, 0.75];
+
+  /// The speed after the current one, round [speeds].
+  double get nextSpeed => speeds[(speeds.indexOf(_speed) + 1) % speeds.length];
+
+  /// Plays at [rate] (0.5 to 2) from now on, the clip playing included.
+  Future<void> setSpeed(double rate) async {
+    _speed = rate.clamp(0.5, 2.0);
+    notifyListeners();
+    if (_player != null) await _player!.setSpeed(_speed);
+  }
 
   /// Records clip lengths read from the files themselves.
   void learnLengths(Map<String, Duration> lengths) {
@@ -98,6 +137,7 @@ final class AudioPlayback extends ChangeNotifier {
       return;
     }
     await player.play(absolutePath);
+    if (_speed != 1) await player.setSpeed(_speed);
     _hold?.drop();
     _hold = _holds.hold(absolutePath, release: stop);
     _activeKey = key;
@@ -105,6 +145,15 @@ final class AudioPlayback extends ChangeNotifier {
     _paused = false;
     _position = Duration.zero;
     notifyListeners();
+  }
+
+  /// Plays the clip under [key] from [at]: started if it is not the one
+  /// playing, resumed if it is paused, and set there (#1477).
+  Future<void> playFrom(String key, String absolutePath, Duration at) async {
+    if (_activeKey != key || _paused) await toggle(key, absolutePath);
+    _position = at;
+    notifyListeners();
+    await _ensurePlayer().seek(at);
   }
 
   /// Moves the loaded clip to [fraction] (0..1) of its length.

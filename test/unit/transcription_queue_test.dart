@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/download/download_state.dart';
 import 'package:niman/src/core/download/file_download.dart';
 import 'package:niman/src/transcription/speech_transcriber.dart';
+import 'package:niman/src/transcription/timed_transcript.dart';
 import 'package:niman/src/transcription/transcription_job.dart';
 import 'package:niman/src/transcription/transcription_model.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
@@ -18,8 +19,11 @@ final class _FakeTranscriber implements SpeechTranscriber {
   final List<Completer<String>> pending = [];
   int releases = 0;
 
+  /// The segments the next result carries.
+  List<TranscriptSegment> segments = const [];
+
   @override
-  Future<String> transcribe({
+  Future<TranscriptResult> transcribe({
     required TranscriptionModel model,
     required String audioPath,
     required String language,
@@ -31,7 +35,9 @@ final class _FakeTranscriber implements SpeechTranscriber {
     onProgress?.call(50);
     final completer = Completer<String>();
     pending.add(completer);
-    return completer.future;
+    // The segments set before the job, which the engine would give.
+    final said = segments;
+    return completer.future.then((text) => TranscriptResult(text, said));
   }
 
   @override
@@ -150,6 +156,31 @@ void main() {
       await until(() => transcriber.releases == 1);
     },
   );
+
+  test('segments with times become one stamped line each (#1477)', () async {
+    transcriber.segments = const [
+      TranscriptSegment(
+        from: Duration(seconds: 2),
+        to: Duration(seconds: 7),
+        text: ' Good morning, everyone. ',
+      ),
+      TranscriptSegment(
+        from: Duration(seconds: 7),
+        to: Duration(seconds: 9),
+        text: ' [BLANK_AUDIO] ',
+      ),
+      TranscriptSegment(
+        from: Duration(minutes: 1, seconds: 5),
+        to: Duration(minutes: 1, seconds: 9),
+        text: ' Next point. ',
+      ),
+    ];
+    final job = enqueue('a.wav');
+    await until(() => transcriber.pending.length == 1);
+    transcriber.pending.single.complete(' Good morning, everyone. Next point.');
+    await until(() => job.finished);
+    expect(job.text, '[0:02] Good morning, everyone.\n\n[1:05] Next point.');
+  });
 
   test('clips run one at a time, in order', () async {
     final first = enqueue('a.wav');

@@ -14,7 +14,11 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/ui/kinds/audio_chat_list.dart';
 import 'package:niman/src/ui/kinds/audio_note.dart';
 import 'package:niman/src/ui/kinds/audio_player.dart';
+import 'package:niman/src/ui/kinds/audio_progress_bar.dart';
 import 'package:niman/src/ui/kinds/audio_recorder.dart';
+import 'package:niman/src/ui/kinds/audio_transcript_note.dart';
+import 'package:niman/src/ui/kinds/audio_trimming.dart';
+import 'package:niman/src/ui/kinds/audio_waveform.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -92,6 +96,13 @@ final class _FakePlayer implements ClipPlayer {
     seeks.add(position);
   }
 
+  final speeds = <double>[];
+
+  @override
+  Future<void> setSpeed(double rate) async {
+    speeds.add(rate);
+  }
+
   @override
   Future<void> stop() async {
     stops++;
@@ -126,6 +137,10 @@ Future<void> _pump(
   Future<String?> Function()? pickAudioPath,
   Future<String> Function(String, String)? renameAudio,
   Map<String, Duration> lengths = const {},
+  Map<String, List<double>> peaks = const {},
+  AudioTrimmer? trimmer,
+  TranscriptNotes? transcriptNotes,
+  List<List<String>>? probes,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -143,8 +158,14 @@ Future<void> _pump(
               importAudio ?? ((_, _) async => p.join('assets', 'imported.wav')),
           renameAudio: renameAudio,
           newRecordPath: () async => p.join('tmp', 'rec.wav'),
-          readLengths: (paths) async => {
-            for (final path in paths) path: ?lengths[p.basename(path)],
+          readLengths: (paths) async {
+            probes?.add([for (final path in paths) p.basename(path)]);
+            return {for (final path in paths) path: ?lengths[p.basename(path)]};
+          },
+          trimming: trimmer,
+          transcriptNotes: transcriptNotes,
+          readPeaks: (paths) async => {
+            for (final path in paths) path: ?peaks[p.basename(path)],
           },
         ),
       ),
@@ -199,6 +220,7 @@ final class _LiveAudioNoteState extends State<_LiveAudioNote> {
     importAudio: (_, _) async => p.join('assets', 'imported.wav'),
     newRecordPath: () async => p.join('tmp', 'rec.wav'),
     readLengths: (_) async => const <String, Duration>{},
+    readPeaks: (_) async => const <String, List<double>>{},
   );
 }
 
@@ -373,6 +395,352 @@ void main() {
     expect(find.byKey(const Key('audio-record-button')), findsOneWidget);
   });
 
+  testWidgets('a clip with a known loudness draws its waveform (#1478)', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      text: '---\ntype: audio\n---\n![](assets/a.wav)\n\n![](assets/b.mp3)\n',
+      edits: [],
+      lengths: {'a.wav': const Duration(seconds: 10)},
+      peaks: {
+        'a.wav': [for (var i = 0; i < 64; i++) (i % 8) / 8],
+      },
+    );
+    await tester.pump();
+    expect(find.byType(AudioWaveform), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('audio-progress-0')),
+        matching: find.byType(CustomPaint),
+      ),
+      findsWidgets,
+    );
+    // A clip whose loudness is not known keeps the plain track.
+    expect(find.byType(AudioProgressBar), findsOneWidget);
+  });
+
+  testWidgets('a waveform is tapped to seek, like the track (#1478)', (
+    tester,
+  ) async {
+    final player = _FakePlayer();
+    await _pump(
+      tester,
+      text: '---\ntype: audio\n---\n![](assets/a.wav)\n',
+      edits: [],
+      player: player,
+      lengths: {'a.wav': const Duration(seconds: 10)},
+      peaks: {'a.wav': List.filled(64, 0.5)},
+    );
+    await tester.pump();
+    await tester.tap(find.byKey(const ValueKey('audio-play-0')));
+    await tester.pump();
+    final box = tester.getRect(find.byKey(const ValueKey('audio-progress-0')));
+    await tester.tapAt(box.center);
+    await tester.pump();
+    expect(player.seeks.single.inSeconds, closeTo(5, 1));
+  });
+
+  testWidgets('the speed chip goes round the speeds, and the player follows '
+      '(#1478)', (tester) async {
+    final player = _FakePlayer();
+    await _pump(
+      tester,
+      text: '---\ntype: audio\n---\n![](assets/a.wav)\n',
+      edits: [],
+      player: player,
+    );
+    await tester.tap(find.byKey(const ValueKey('audio-play-0')));
+    await tester.pump();
+    expect(find.text('1\u00D7'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('audio-speed-0')));
+    await tester.pump();
+    expect(find.text('1.25\u00D7'), findsOneWidget);
+    expect(player.speeds, [1.25]);
+    for (var i = 0; i < 5; i++) {
+      await tester.tap(find.byKey(const ValueKey('audio-speed-0')));
+      await tester.pump();
+    }
+    // Round the six speeds and back to as recorded.
+    expect(find.text('1\u00D7'), findsOneWidget);
+    expect(player.speeds, [1.25, 1.5, 2, 0.5, 0.75, 1]);
+  });
+
+  group('a transcript saved as a note (#1477)', () {
+    const text =
+        '---\ntype: audio\n---\n![](assets/a.wav)\n'
+        '> [0:02] First.\n> \n> [0:10] Second.\n\n'
+        '![](assets/b.wav)\n';
+
+    Future<void> saveNote(WidgetTester tester) async {
+      await _openClipMenu(tester, 0);
+      await tester.tap(find.byKey(const ValueKey('audio-transcript-note-0')));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('writes `<audio note> - Transcript.md` beside the note, the '
+        'clip at its top and the lines under it, and links it from the '
+        'description', (tester) async {
+      final notes = _Notes();
+      final edits = <String>[];
+      await _pump(tester, text: text, edits: edits, transcriptNotes: notes);
+      await saveNote(tester);
+      expect(notes.written.keys, ['note - Transcript.md']);
+      expect(
+        notes.written['note - Transcript.md'],
+        '![[assets/a.wav]]\n\n[0:02] First.\n\n[0:10] Second.\n',
+      );
+      // The description gains a link to it, once; the rest is as it was.
+      expect(
+        edits.single,
+        '---\ntype: audio\n---\n![](assets/a.wav)\n'
+        '> [0:02] First.\n> \n> [0:10] Second.\n> \n> [[note - Transcript]]\n'
+        '\n![](assets/b.wav)\n',
+      );
+      expect(find.text('Saved as note - Transcript.md'), findsOneWidget);
+    });
+
+    testWidgets('asks before it replaces a note that is there, and writes '
+        'nothing if refused', (tester) async {
+      final notes = _Notes(existing: {'note - Transcript.md'});
+      final edits = <String>[];
+      await _pump(tester, text: text, edits: edits, transcriptNotes: notes);
+      await saveNote(tester);
+      expect(find.byKey(const Key('audio-transcript-replace')), findsOneWidget);
+      expect(
+        find.text(AppStrings.audioTranscriptNoteExists('note - Transcript.md')),
+        findsOneWidget,
+      );
+      await tester.tap(find.text(AppStrings.actionCancel));
+      await tester.pumpAndSettle();
+      expect(notes.written, isEmpty);
+      expect(edits, isEmpty);
+
+      await saveNote(tester);
+      await tester.tap(find.byKey(const Key('audio-transcript-replace-yes')));
+      await tester.pumpAndSettle();
+      expect(notes.replaced, ['note - Transcript.md']);
+      expect(notes.written.keys, ['note - Transcript.md']);
+    });
+
+    testWidgets('does not link twice, nor from the note to itself', (
+      tester,
+    ) async {
+      final notes = _Notes(existing: {'note - Transcript.md'});
+      final edits = <String>[];
+      await _pump(
+        tester,
+        text:
+            '---\ntype: audio\n---\n![](assets/a.wav)\n'
+            '> [0:02] First.\n> \n> [[note - Transcript]]\n',
+        edits: edits,
+        transcriptNotes: notes,
+      );
+      await saveNote(tester);
+      await tester.tap(find.byKey(const Key('audio-transcript-replace-yes')));
+      await tester.pumpAndSettle();
+      expect(
+        notes.written['note - Transcript.md'],
+        '![[assets/a.wav]]\n\n[0:02] First.\n',
+      );
+      expect(edits, isEmpty);
+    });
+
+    testWidgets('is for a clip that has a description, in a library', (
+      tester,
+    ) async {
+      await _pump(tester, text: text, edits: [], transcriptNotes: _Notes());
+      await _openClipMenu(tester, 1);
+      expect(
+        find.byKey(const ValueKey('audio-transcript-note-1')),
+        findsNothing,
+      );
+    });
+
+    testWidgets('says when the note could not be written', (tester) async {
+      final edits = <String>[];
+      await _pump(
+        tester,
+        text: text,
+        edits: edits,
+        transcriptNotes: _Notes(fails: true),
+      );
+      await saveNote(tester);
+      expect(find.text(AppStrings.audioTranscriptNoteFailed), findsOneWidget);
+      expect(edits, isEmpty);
+    });
+  });
+
+  group('trimming a clip (#1478)', () {
+    const text =
+        '---\ntype: audio\n---\n![](assets/a.wav)\n> Meeting notes\n\n'
+        '![](assets/b.mp3)\n';
+    final lengths = {'a.wav': const Duration(seconds: 10)};
+
+    Future<void> trimDialog(WidgetTester tester) async {
+      await _openClipMenu(tester, 0);
+      await tester.tap(find.byKey(const ValueKey('audio-trim-0')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('audio-trim-dialog')), findsOneWidget);
+      // Both keeping buttons wait for something to be cut away.
+      expect(
+        tester
+            .widget<FilledButton>(find.byKey(const Key('audio-trim-copy')))
+            .onPressed,
+        isNull,
+      );
+      final slider = tester.getRect(find.byKey(const Key('audio-trim-range')));
+      await tester.dragFrom(
+        slider.centerLeft + const Offset(24, 0),
+        const Offset(120, 0),
+      );
+      await tester.pump();
+    }
+
+    testWidgets('is a menu entry of a WAV clip, and off, saying why, for '
+        'another format', (tester) async {
+      await _pump(
+        tester,
+        text: text,
+        edits: [],
+        lengths: lengths,
+        trimmer: _Trimmer(),
+      );
+      await _openClipMenu(tester, 0);
+      expect(
+        tester
+            .widget<PopupMenuItem<Object?>>(
+              find.byKey(const ValueKey('audio-trim-0')),
+            )
+            .enabled,
+        isTrue,
+      );
+      await tester.tapAt(const Offset(5, 5));
+      await tester.pumpAndSettle();
+      await _openClipMenu(tester, 1);
+      final item = find.byKey(const ValueKey('audio-trim-1'));
+      expect(tester.widget<PopupMenuItem<Object?>>(item).enabled, isFalse);
+      expect(
+        find.descendant(
+          of: item,
+          matching: find.text(AppStrings.audioTrimWavOnly),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('has no entry outside a library', (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: AudioNoteView(
+              text: text,
+              onChanged: (_) {},
+              notePath: p.join('root', 'note.md'),
+              recorder: _FakeRecorder(),
+              player: _FakePlayer(),
+              newRecordPath: () async => p.join('tmp', 'rec.wav'),
+              readLengths: (_) async => const {},
+              readPeaks: (_) async => const {},
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await _openClipMenu(tester, 0);
+      expect(find.byKey(const ValueKey('audio-trim-0')), findsNothing);
+    });
+
+    testWidgets('a copy is a clip of its own, right after the original', (
+      tester,
+    ) async {
+      final trimmer = _Trimmer();
+      final edits = <String>[];
+      await _pump(
+        tester,
+        text: text,
+        edits: edits,
+        lengths: lengths,
+        trimmer: trimmer,
+      );
+      await trimDialog(tester);
+      await tester.tap(find.byKey(const Key('audio-trim-copy')));
+      await tester.pumpAndSettle();
+      expect(trimmer.copies.single.path.endsWith('a.wav'), isTrue);
+      expect(trimmer.copies.single.start, greaterThan(Duration.zero));
+      expect(trimmer.copies.single.end, const Duration(seconds: 10));
+      // The new clip sits under the original's description, before the
+      // next vocal.
+      expect(
+        edits.single,
+        '---\ntype: audio\n---\n![](assets/a.wav)\n> Meeting notes\n\n'
+        '![[assets/a-trimmed.wav]]\n\n![](assets/b.mp3)\n',
+      );
+    });
+
+    testWidgets('a replacement writes the clip in its place, and the player '
+        'and the waveform read the new one', (tester) async {
+      final trimmer = _Trimmer();
+      final probes = <List<String>>[];
+      final player = _FakePlayer();
+      await _pump(
+        tester,
+        text: text,
+        edits: [],
+        lengths: lengths,
+        peaks: {'a.wav': List.filled(64, 0.5)},
+        trimmer: trimmer,
+        player: player,
+        probes: probes,
+      );
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('audio-play-0')));
+      await tester.pump();
+      probes.clear();
+      await trimDialog(tester);
+      await tester.tap(find.byKey(const Key('audio-trim-replace')));
+      await tester.pumpAndSettle();
+      expect(trimmer.replaced.single.path.endsWith('a.wav'), isTrue);
+      // What was playing stopped, and the file was read again.
+      expect(player.stops, greaterThan(0));
+      expect(probes.expand((paths) => paths), contains('a.wav'));
+      expect(find.text(AppStrings.audioTrimReplaced), findsOneWidget);
+    });
+
+    testWidgets('no replacement is offered where the library has no trash', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        text: text,
+        edits: [],
+        lengths: lengths,
+        trimmer: _Trimmer(canReplaceNow: false),
+      );
+      await trimDialog(tester);
+      expect(find.byKey(const Key('audio-trim-replace')), findsNothing);
+      expect(find.byKey(const Key('audio-trim-copy')), findsOneWidget);
+    });
+
+    testWidgets('says when it could not be done, and changes nothing', (
+      tester,
+    ) async {
+      final edits = <String>[];
+      await _pump(
+        tester,
+        text: text,
+        edits: edits,
+        lengths: lengths,
+        trimmer: _Trimmer(fails: true),
+      );
+      await trimDialog(tester);
+      await tester.tap(find.byKey(const Key('audio-trim-copy')));
+      await tester.pumpAndSettle();
+      expect(edits, isEmpty);
+      expect(find.text(AppStrings.audioTrimFailed), findsOneWidget);
+    });
+  });
+
   testWidgets('clips read their title or a numbered name, and their length', (
     tester,
   ) async {
@@ -469,6 +837,7 @@ void main() {
           recorder: _FakeRecorder(),
           player: player,
           readLengths: (_) async => const {},
+          readPeaks: (_) async => const {},
         ),
       ),
     );
@@ -1003,4 +1372,56 @@ void main() {
     await tester.pumpAndSettle();
     expect(edits.last, '---\ntype: audio\n---\n');
   });
+}
+
+/// What the trim writes, noted.
+final class _Trimmer implements AudioTrimmer {
+  new({this.canReplaceNow = true, this.fails = false});
+
+  final bool canReplaceNow;
+  final bool fails;
+  final List<({String path, Duration start, Duration end})> copies = [];
+  final List<({String path, Duration start, Duration end})> replaced = [];
+
+  @override
+  Future<bool> canReplace() async => canReplaceNow;
+
+  @override
+  Future<String> saveCopy(String absolute, Duration start, Duration end) async {
+    if (fails) throw StateError('no room');
+    copies.add((path: absolute, start: start, end: end));
+    return 'assets/a-trimmed.wav';
+  }
+
+  @override
+  Future<void> replace(String absolute, Duration start, Duration end) async {
+    if (fails) throw StateError('no room');
+    replaced.add((path: absolute, start: start, end: end));
+  }
+}
+
+/// The notes a transcript is saved as, kept in memory.
+final class _Notes implements TranscriptNotes {
+  new({Set<String> existing = const {}, this.fails = false})
+    : _existing = {...existing};
+
+  final Set<String> _existing;
+  final bool fails;
+  final Map<String, String> written = {};
+  final List<String> replaced = [];
+
+  @override
+  Future<bool> exists(String path) async => _existing.contains(path);
+
+  @override
+  Future<String> write(
+    String path,
+    String content, {
+    required bool replace,
+  }) async {
+    if (fails) throw StateError('read only');
+    if (replace) replaced.add(path);
+    written[path] = content;
+    return path;
+  }
 }

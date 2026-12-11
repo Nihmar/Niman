@@ -28,6 +28,7 @@ final class EpubChrome extends StatelessWidget {
     required this.onScroll,
     required this.onPointer,
     this.status,
+    this.find,
     super.key,
   });
 
@@ -48,6 +49,9 @@ final class EpubChrome extends StatelessWidget {
   /// The clock and battery in full screen (#1414), in the band the system's
   /// status bar leaves; null where the reader did not ask for them.
   final Widget? status;
+
+  /// The find bar (#1498), over the book; null while it is shut.
+  final Widget? find;
 
   /// The player of a book read aloud, while the voice reads: it is the
   /// control of something under way, and takes the place of the row and of
@@ -107,6 +111,7 @@ final class EpubChrome extends StatelessWidget {
       child: Column(
         children: [
           ?_statusBar(context),
+          ?find,
           Expanded(child: book),
           ?bottom,
         ],

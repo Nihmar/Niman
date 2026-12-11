@@ -636,6 +636,8 @@ final class LatvianStrings extends Strings {
   @override
   String get audioPause => 'Pauze';
   @override
+  String get audioSpeed => 'Atskaņošanas ātrums';
+  @override
   String get audioEditTitle => 'Rediģēt nosaukumu';
   @override
   String get audioTitleHint => 'Ieraksta nosaukums…';
@@ -1147,6 +1149,8 @@ final class LatvianStrings extends Strings {
   String get editorFindNextTooltip => 'Nākamais rezultāts';
   @override
   String get editorFindCloseTooltip => 'Aizvērt meklēšanu';
+  @override
+  String get readerFindListTooltip => 'Visas atbilsmes';
   @override
   String get editorFindReplaceModeTooltip => 'Aizstāšanas režīms';
   @override
@@ -2482,6 +2486,22 @@ final class LatvianStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'Šo failu neizdevās atvērt ārpus Niman.';
   @override
+  String get pictureEditAction => 'Pagriezt un apgriezt';
+  @override
+  String get pictureRotateLeft => 'Pagriezt pa kreisi';
+  @override
+  String get pictureRotateRight => 'Pagriezt pa labi';
+  @override
+  String get pictureSaveCopy => 'Saglabāt kā kopiju';
+  @override
+  String get pictureReplace => 'Aizstāt oriģinālu';
+  @override
+  String pictureSaved(String name) => 'Saglabāts kā $name';
+  @override
+  String get pictureReplaced => 'Aizstāts. Vecais attēls ir atkritnē.';
+  @override
+  String get pictureEditFailed => 'Attēlu neizdevās saglabāt.';
+  @override
   String get copyPlaceLink => 'Kopēt saiti uz šo vietu';
   @override
   String get placeLinkCopied => 'Saite nokopēta';
@@ -2937,6 +2957,20 @@ final class LatvianStrings extends Strings {
   String get actionResume => 'Turpināt';
   @override
   String get audioTranscribe => 'Transkribēt';
+  @override
+  String get audioTrim => 'Apgriezt';
+  @override
+  String get audioTrimWavOnly => 'Apgriezt var tikai WAV ierakstus';
+  @override
+  String get audioTrimFailed => 'Ierakstu neizdevās apgriezt.';
+  @override
+  String get audioTrimReplaced => 'Aizstāts. Vecais ieraksts ir atkritnē.';
+  @override
+  String get audioTranscriptNote => 'Saglabāt transkripciju kā piezīmi';
+  @override
+  String audioTranscriptNoteExists(String name) => '$name jau pastāv. Aizstāt?';
+  @override
+  String get audioTranscriptNoteFailed => 'Piezīmi neizdevās saglabāt.';
   @override
   String get audioTranscribeUnsupported => 'Šajā ierīcē tikai WAV ieraksti';
   @override
@@ -4111,6 +4145,12 @@ final class LatvianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopēt';
+  @override
+  String get ocrAreaTitle => 'Atpazītais teksts';
+  @override
+  String get ocrAreaAction => 'Apgabala teksts';
+  @override
+  String get ocrAreaNothing => 'Teksts nav atrasts.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4297,6 +4337,16 @@ final class LatvianStrings extends Strings {
 
   @override
   String get highlightMark => 'Izcēlums';
+  @override
+  String get gatherHighlightsAction => 'Savākt izceltos fragmentus';
+  @override
+  String get gatherHighlightsEmpty => 'Vēl nekas nav izcelts vai komentēts.';
+  @override
+  String get gatherHighlightsKeep => 'Saglabāt anotāciju piezīmē';
+  @override
+  String get gatherHighlightsKept => 'Saglabāts anotāciju piezīmē.';
+  @override
+  String get gatherHighlightsHeading => 'Izceltie fragmenti';
 
   @override
   String get highlightRemove => 'Noņemt izcēlumu';
@@ -4600,6 +4650,8 @@ final class LatvianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nesen mainītas';
+  @override
+  String get homeTileContinueReading => 'Turpināt lasīt';
 
   @override
   String get homeTilePinned => 'Piespraustās';
@@ -4631,6 +4683,9 @@ final class LatvianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Piezīmju vēl nav.';
+  @override
+  String get homeReadingEmpty =>
+      'Vēl nav sākta neviena grāmata, komikss vai PDF.';
 
   @override
   String get homePinnedEmpty => 'Piespraud piezīmi, un tā parādīsies šeit.';
@@ -5786,6 +5841,9 @@ final class LatvianStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Nepieciešams kursors sektoru diagrammā, blokshēmā vai secības diagrammā';
+  @override
+  String get commandNeedReadsAloud =>
+      'Nepieciešama ierīce, kas var lasīt skaļi';
 
   // Comics (#1420).
   @override

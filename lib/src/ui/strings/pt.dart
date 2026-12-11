@@ -644,6 +644,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get audioPause => 'Pausar';
   @override
+  String get audioSpeed => 'Velocidade de reprodução';
+  @override
   String get audioEditTitle => 'Editar título';
   @override
   String get audioTitleHint => 'Título desta gravação…';
@@ -1155,6 +1157,8 @@ final class PortugueseStrings extends Strings {
   String get editorFindNextTooltip => 'Próxima correspondência';
   @override
   String get editorFindCloseTooltip => 'Fechar a busca';
+  @override
+  String get readerFindListTooltip => 'Todas as correspondências';
   @override
   String get editorFindReplaceModeTooltip => 'Modo substituição';
   @override
@@ -2505,6 +2509,22 @@ final class PortugueseStrings extends Strings {
   String get attachmentOpenFailed =>
       'Não foi possível abrir este arquivo fora do Niman.';
   @override
+  String get pictureEditAction => 'Rodar e recortar';
+  @override
+  String get pictureRotateLeft => 'Rodar para a esquerda';
+  @override
+  String get pictureRotateRight => 'Rodar para a direita';
+  @override
+  String get pictureSaveCopy => 'Guardar como cópia';
+  @override
+  String get pictureReplace => 'Substituir o original';
+  @override
+  String pictureSaved(String name) => 'Guardada como $name';
+  @override
+  String get pictureReplaced => 'Substituída. A imagem antiga está no lixo.';
+  @override
+  String get pictureEditFailed => 'Não foi possível guardar a imagem.';
+  @override
   String get copyPlaceLink => 'Copiar link para este ponto';
   @override
   String get placeLinkCopied => 'Link copiado';
@@ -2962,6 +2982,21 @@ final class PortugueseStrings extends Strings {
   String get actionResume => 'Retomar';
   @override
   String get audioTranscribe => 'Transcrever';
+  @override
+  String get audioTrim => 'Cortar';
+  @override
+  String get audioTrimWavOnly => 'Só é possível cortar clipes WAV';
+  @override
+  String get audioTrimFailed => 'Não foi possível cortar o clipe.';
+  @override
+  String get audioTrimReplaced => 'Substituído. O clipe antigo está no lixo.';
+  @override
+  String get audioTranscriptNote => 'Guardar a transcrição como nota';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name já existe. Substituir?';
+  @override
+  String get audioTranscriptNoteFailed => 'Não foi possível guardar a nota.';
   @override
   String get audioTranscribeUnsupported =>
       'Somente gravações WAV neste dispositivo';
@@ -4146,6 +4181,12 @@ final class PortugueseStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Copiar';
+  @override
+  String get ocrAreaTitle => 'Texto reconhecido';
+  @override
+  String get ocrAreaAction => 'Texto de uma área';
+  @override
+  String get ocrAreaNothing => 'Nenhum texto encontrado.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4337,6 +4378,17 @@ final class PortugueseStrings extends Strings {
 
   @override
   String get highlightMark => 'Destaque';
+  @override
+  String get gatherHighlightsAction => 'Reunir os destaques';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Ainda não há nada destacado nem anotado.';
+  @override
+  String get gatherHighlightsKeep => 'Guardar na nota de anotações';
+  @override
+  String get gatherHighlightsKept => 'Guardado na nota de anotações.';
+  @override
+  String get gatherHighlightsHeading => 'Destaques';
 
   @override
   String get highlightRemove => 'Remover destaque';
@@ -4641,6 +4693,8 @@ final class PortugueseStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Modificadas recentemente';
+  @override
+  String get homeTileContinueReading => 'Continuar a ler';
 
   @override
   String get homeTilePinned => 'Fixadas';
@@ -4672,6 +4726,9 @@ final class PortugueseStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Ainda não há notas.';
+  @override
+  String get homeReadingEmpty =>
+      'Ainda não começou nenhum livro, banda desenhada ou PDF.';
 
   @override
   String get homePinnedEmpty => 'Fixe uma nota e ela aparece aqui.';
@@ -5816,6 +5873,9 @@ final class PortugueseStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Requer o cursor num gráfico circular, num fluxograma ou num diagrama de '
       'sequência';
+  @override
+  String get commandNeedReadsAloud =>
+      'Requer um dispositivo que consiga ler em voz alta';
 
   // Comics (#1420).
   @override

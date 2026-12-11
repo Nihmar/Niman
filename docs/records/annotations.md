@@ -147,3 +147,19 @@ Tests: the `#626` groups of `annotation_test.dart`,
 `range_highlight_test.dart`, `epub_pane_test.dart` and
 `shell_annotation_flow_test.dart`, and the setting's in
 `library_config_test.dart`.
+
+## Gathering the marks of a file (#1474)
+
+`AnnotationMark` carries, besides a highlight's quote, the `passage` an
+annotation quotes and the `comment` under its link: `annotationLinksIn` reads
+the comment from the end of the block quote around the link to the next
+heading, the next mark's quote or a gathered section, whichever is first.
+`gatherMarks` (`annotations/annotation_gather.dart`) groups the marks by what
+the reader's `GatherGroup` says (`ui/gather_groups.dart`: the book's contents
+entry, the PDF's outline entry, else the page), orders them by group, then by
+place, then by characters, and writes them as Markdown between
+`<!-- niman:gathered -->` and `<!-- /niman:gathered -->`.
+`CompanionNotes.keepGathered` writes that section in the first companion, in
+the place of the one it holds (`withGatheredSection`), else at its end. The
+gathered links are not marks: `annotationLinksIn` leaves the links inside a
+gathered region out, or every mark would be drawn twice.

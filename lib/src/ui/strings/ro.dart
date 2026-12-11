@@ -653,6 +653,8 @@ final class RomanianStrings extends Strings {
   @override
   String get audioPause => 'Pauză';
   @override
+  String get audioSpeed => 'Viteza de redare';
+  @override
   String get audioEditTitle => 'Editează titlul';
   @override
   String get audioTitleHint => 'Titlul acestei înregistrări…';
@@ -1169,6 +1171,8 @@ final class RomanianStrings extends Strings {
   String get editorFindNextTooltip => 'Potrivirea următoare';
   @override
   String get editorFindCloseTooltip => 'Închide căutarea';
+  @override
+  String get readerFindListTooltip => 'Toate potrivirile';
   @override
   String get editorFindReplaceModeTooltip => 'Modul de înlocuire';
   @override
@@ -2522,6 +2526,23 @@ final class RomanianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Fișierul nu a putut fi deschis în afara Niman.';
   @override
+  String get pictureEditAction => 'Rotește și decupează';
+  @override
+  String get pictureRotateLeft => 'Rotește la stânga';
+  @override
+  String get pictureRotateRight => 'Rotește la dreapta';
+  @override
+  String get pictureSaveCopy => 'Salvează ca o copie';
+  @override
+  String get pictureReplace => 'Înlocuiește originalul';
+  @override
+  String pictureSaved(String name) => 'Salvată ca $name';
+  @override
+  String get pictureReplaced =>
+      'Înlocuită. Imaginea veche este în coșul de gunoi.';
+  @override
+  String get pictureEditFailed => 'Imaginea nu a putut fi salvată.';
+  @override
   String get copyPlaceLink => 'Copiază linkul către acest loc';
   @override
   String get placeLinkCopied => 'Link copiat';
@@ -2991,6 +3012,22 @@ final class RomanianStrings extends Strings {
   String get actionResume => 'Reia';
   @override
   String get audioTranscribe => 'Transcrie';
+  @override
+  String get audioTrim => 'Taie';
+  @override
+  String get audioTrimWavOnly => 'Se pot tăia doar clipurile WAV';
+  @override
+  String get audioTrimFailed => 'Clipul nu a putut fi tăiat.';
+  @override
+  String get audioTrimReplaced =>
+      'Înlocuit. Clipul vechi este în coșul de gunoi.';
+  @override
+  String get audioTranscriptNote => 'Salvează transcrierea ca notă';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name există deja. O înlocuiești?';
+  @override
+  String get audioTranscriptNoteFailed => 'Nota nu a putut fi salvată.';
   @override
   String get audioTranscribeUnsupported =>
       'Doar înregistrări WAV pe acest dispozitiv';
@@ -4193,6 +4230,12 @@ final class RomanianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Copiază';
+  @override
+  String get ocrAreaTitle => 'Text recunoscut';
+  @override
+  String get ocrAreaAction => 'Textul unei zone';
+  @override
+  String get ocrAreaNothing => 'Nu s-a găsit text.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4384,6 +4427,16 @@ final class RomanianStrings extends Strings {
 
   @override
   String get highlightMark => 'Evidențiere';
+  @override
+  String get gatherHighlightsAction => 'Adună evidențierile';
+  @override
+  String get gatherHighlightsEmpty => 'Încă nu e nimic evidențiat sau adnotat.';
+  @override
+  String get gatherHighlightsKeep => 'Păstrează în nota cu adnotări';
+  @override
+  String get gatherHighlightsKept => 'Păstrat în nota cu adnotări.';
+  @override
+  String get gatherHighlightsHeading => 'Evidențieri';
 
   @override
   String get highlightRemove => 'Elimină evidențierea';
@@ -4689,6 +4742,8 @@ final class RomanianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Modificate recent';
+  @override
+  String get homeTileContinueReading => 'Continuă lectura';
 
   @override
   String get homeTilePinned => 'Fixate';
@@ -4720,6 +4775,9 @@ final class RomanianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Încă nu există notițe.';
+  @override
+  String get homeReadingEmpty =>
+      'Nicio carte, benzi desenate sau PDF început încă.';
 
   @override
   String get homePinnedEmpty => 'Fixează o notiță și va apărea aici.';
@@ -5871,6 +5929,9 @@ final class RomanianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Necesită cursorul într-o diagramă circulară, o diagramă de flux sau o '
       'diagramă de secvență';
+  @override
+  String get commandNeedReadsAloud =>
+      'Necesită un dispozitiv care poate citi cu voce tare';
 
   // Comics (#1420).
   @override

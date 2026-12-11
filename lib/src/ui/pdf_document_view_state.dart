@@ -9,20 +9,30 @@ import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/annotation_mark_chooser.dart';
+import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
 import 'package:niman/src/ui/attachment_unreadable.dart';
 import 'package:niman/src/ui/file_marks.dart';
+import 'package:niman/src/ui/gather_groups.dart';
+import 'package:niman/src/ui/gather_highlights.dart';
 import 'package:niman/src/ui/highlight_menu.dart';
+import 'package:niman/src/ui/ocr/ocr_area_flows.dart';
 import 'package:niman/src/ui/ocr/ocr_file_controls.dart';
 import 'package:niman/src/ui/ocr/ocr_line_layer.dart';
+import 'package:niman/src/ui/pdf_contents.dart';
+import 'package:niman/src/ui/pdf_contents_sheet.dart';
 import 'package:niman/src/ui/pdf_document_view.dart';
+import 'package:niman/src/ui/pdf_find.dart';
 import 'package:niman/src/ui/pdf_held_document.dart';
 import 'package:niman/src/ui/pdf_line_menu.dart';
 import 'package:niman/src/ui/pdf_look_up.dart';
 import 'package:niman/src/ui/pdf_mark_layer.dart';
+import 'package:niman/src/ui/pdf_pages_sheet.dart';
+import 'package:niman/src/ui/pdf_reader_buttons.dart';
 import 'package:niman/src/ui/pdf_selection_menu.dart';
 import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/reader_find_bar.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 import 'package:pdfrx/pdfrx.dart';
@@ -43,6 +53,13 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
 
   /// Whether the PDF is laid out, and has pages to link to.
   bool _ready = false;
+
+  /// Finding text in the PDF (#1472), and whether its bar is open.
+  late final PdfFind _find = PdfFind(_controller);
+  bool _finding = false;
+
+  /// The PDF's contents, once read; empty for a PDF without an outline.
+  List<PdfContentsEntry> _contents = const [];
 
   /// The text selected, when some is.
   PdfTextSelection? _selection;
@@ -78,6 +95,8 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
         _reading.flush();
         _ready = false;
         _selection = null;
+        _closeFind();
+        _contents = const [];
       } else {
         _reading = ReadingTracker(widget.positions, widget.path);
         _left = _reading.read();
@@ -107,6 +126,8 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     }
     _reading.flush();
     _ready = false;
+    _closeFind();
+    _contents = const [];
     _follow();
     _document.dispose();
     _document = _hold();
@@ -117,6 +138,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     _document.dispose();
     _marks?.dispose();
     _controller.removeListener(_onMove);
+    _find.dispose();
     _reading.flush();
     super.dispose();
   }
@@ -183,6 +205,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     if (!mounted || !identical(reading, _reading)) return;
     setState(() => _ready = true);
     unawaited(_drawMarks());
+    unawaited(_loadContents());
     _anchorTaken = widget.anchor;
     for (final place in [_linked(), if (left is PdfLocation) left]) {
       if (place != null && await _show(controller, place)) {
@@ -220,7 +243,10 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
       _controller.layout.pageLayouts,
       _controller.visibleRect.top,
     );
-    if (here != null) _reading.moved(here);
+    if (here != null) {
+      // The page reached over the pages: the last page is the whole of it.
+      _reading.moved(here, progress: here.page / _controller.pageCount);
+    }
   }
 
   /// The page being read, for a link to it.
@@ -233,6 +259,68 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     );
     if (place == null) return null;
     return (path: path, place: place, label: _label(place.page));
+  }
+
+  /// Reads the PDF's outline, for its contents.
+  Future<void> _loadContents() async {
+    final reading = _reading;
+    final outline = await _controller.document.loadOutline();
+    if (!mounted || !identical(reading, _reading)) return;
+    setState(() => _contents = pdfContents(outline));
+  }
+
+  void _openFind() => setState(() => _finding = true);
+
+  /// Puts the find bar away, with its hits.
+  void _closeFind() {
+    _finding = false;
+    _find.clear();
+  }
+
+  void _toggleFind() => _finding ? setState(_closeFind) : _openFind();
+
+  /// Goes to [page] (from 1) at its top.
+  void _goToPage(int page) {
+    final place = PdfLocation(page: page);
+    _reading.flush();
+    unawaited(
+      _show(_controller, place).then((shown) {
+        if (shown) _reading.placed(place);
+      }),
+    );
+  }
+
+  Future<void> _showContents(Rect? anchor) async {
+    final page = await showPdfContents(
+      context,
+      _contents,
+      _pages()?.page ?? 1,
+      anchor: anchor,
+    );
+    if (page != null && mounted) _goToPage(page);
+  }
+
+  /// Gathers the PDF's highlights and annotations (#1474).
+  Future<void> _gather() async {
+    final source = widget.marks;
+    final key = widget.positions?.keyOf(widget.path);
+    if (source == null || key == null) return;
+    await showGatheredMarks(
+      context,
+      source: source,
+      path: key,
+      linkType: widget.linkType,
+      groupOf: (place) => pdfGatherGroup(_contents, place),
+    );
+  }
+
+  Future<void> _showPages() async {
+    final page = await showPdfPages(
+      context,
+      _controller.document,
+      current: (_pages()?.page ?? 1) - 1,
+    );
+    if (page != null && mounted) _goToPage(page + 1);
   }
 
   /// The page on screen and the page count, once laid out.
@@ -345,7 +433,10 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
 
   /// The PDF's pages, from the document [ref] opens.
   Widget _viewer(PdfDocumentRef ref) => CallbackShortcuts(
-    bindings: _lookUp.bindings(() => _selection),
+    bindings: {
+      ..._lookUp.bindings(() => _selection),
+      if (_ready) findInNoteKey(): _openFind,
+    },
     child: Listener(
       behavior: HitTestBehavior.translucent,
       onPointerHover: (event) => _lookUp.pointer = event.position,
@@ -361,6 +452,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     params: PdfViewerParams(
       backgroundColor: Theme.of(context).colorScheme.surfaceContainerLowest,
       onViewerReady: (document, controller) => unawaited(_place(controller)),
+      pagePaintCallbacks: [_find.paint],
       pageOverlaysBuilder: (context, pageRect, page) => [
         ..._layer.overlays(
           context,
@@ -397,6 +489,8 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   @override
   Widget build(BuildContext context) => Column(
     children: [
+      if (_finding)
+        ReaderFindBar(source: _find, onClose: () => setState(_closeFind)),
       Expanded(
         child: switch (_document.ref) {
           // Let go of while its file is renamed, moved or deleted.
@@ -408,6 +502,15 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
         path: widget.path,
         launcher: widget.launcher,
         actions: [
+          PdfReaderButtons(
+            finding: _finding,
+            onFind: _ready ? _toggleFind : null,
+            onContents: _contents.isEmpty ? null : _showContents,
+            onPages: _ready ? _showPages : null,
+            onGather: _ready && _annotates && widget.marks != null
+                ? () => unawaited(_gather())
+                : null,
+          ),
           PlaceLinkButton(
             here: _ready && widget.positions != null ? _here : null,
             linkType: widget.linkType,
@@ -420,7 +523,20 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
             onPressed: _ready && _annotates ? _annotateHere : null,
           ),
           if (widget.ocr case final ocr?)
-            OcrFileControls(actions: ocr, path: widget.path, pages: _pages),
+            OcrFileControls(
+              actions: ocr,
+              path: widget.path,
+              pages: _pages,
+              onArea: _ready
+                  ? () => unawaited(
+                      recognizePdfArea(
+                        context,
+                        widget.path,
+                        _pages()?.page ?? 1,
+                      ),
+                    )
+                  : null,
+            ),
         ],
       ),
     ],

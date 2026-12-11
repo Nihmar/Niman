@@ -120,15 +120,17 @@ final class ReadAloudVoicePanel extends StatelessWidget {
               label: rate,
               onChanged: reading.setRate,
             ),
-            const SizedBox(height: 4),
-            SizedBox(
-              width: double.infinity,
-              child: OutlinedButton.icon(
-                icon: const Icon(Icons.open_in_new),
-                label: Text(AppStrings.readAloudSettings),
-                onPressed: () => unawaited(reading.engine.openSettings()),
+            if (reading.engine.hasSettings) ...[
+              const SizedBox(height: 4),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.open_in_new),
+                  label: Text(AppStrings.readAloudSettings),
+                  onPressed: () => unawaited(reading.engine.openSettings()),
+                ),
               ),
-            ),
+            ],
           ],
         ),
       );
@@ -155,13 +157,14 @@ Future<bool> showReadAloudNoVoice(
           onPressed: () => Navigator.of(context).pop(true),
           child: Text(AppStrings.readAloudUseDefault),
         ),
-        FilledButton(
-          onPressed: () {
-            unawaited(engine.openSettings());
-            Navigator.of(context).pop(false);
-          },
-          child: Text(AppStrings.readAloudInstallVoice),
-        ),
+        if (engine.hasSettings)
+          FilledButton(
+            onPressed: () {
+              unawaited(engine.openSettings());
+              Navigator.of(context).pop(false);
+            },
+            child: Text(AppStrings.readAloudInstallVoice),
+          ),
       ],
     ),
   );

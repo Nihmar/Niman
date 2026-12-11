@@ -40,6 +40,8 @@ const Map<String, String> _offTheUiIsolate = {
   'dictionary/tar_unpacker.dart':
       "unpackSync, in DictionaryDisk.install's Isolate.run",
   'epub/epub_document.dart': 'readEpub, in its Isolate.run',
+  'epub/epub_document_cache.dart':
+      "the kept book's read and write, called by readEpub in its Isolate.run",
   'epub/epub_picture_cache.dart':
       "the pictures' writes and the pruning, in"
       " openEpub's Isolate.run",
@@ -83,6 +85,9 @@ const Map<String, String> _offTheUiIsolate = {
   'library/note_writer_blocking.dart':
       'replaceFileFrom and writeNoteFile, in the writer isolates',
   'library/wav_duration.dart': 'the probe, in Isolate.run',
+  'library/wav_peaks.dart':
+      "the waveform's probe, in readWavPeaks' Isolate.run",
+  'library/wav_trim.dart': "the cut, in trimWavFile's Isolate.run",
   'links/link_spot_slices.dart': 'the slice read, in Isolate.run',
   'markdown/note_load.dart': 'loadNoteSync, in Isolate.run',
   'reading/outside_book_key.dart': 'the package read, in Isolate.run',
@@ -98,6 +103,7 @@ const Map<String, String> _offTheUiIsolate = {
   'ui/drop_target.dart': 'foldersAmong, in Isolate.run',
   'ui/file_tree_context.dart': 'the exists check, in Isolate.run',
   'ui/kinds/flashcards/review_run.dart': 'the deck reads, in Isolate.run',
+  'ui/picture_edit.dart': "the picture's read, in editPicture's Isolate.run",
   'ui/known_library_list.dart': 'the folder checks, in Isolate.run',
   'ui/library_picker_blocking.dart':
       "libraryFolderNames, in _chooseInDocuments' Isolate.run",

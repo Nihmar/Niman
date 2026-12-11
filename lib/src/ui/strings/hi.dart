@@ -632,6 +632,8 @@ final class HindiStrings extends Strings {
   @override
   String get audioPause => 'रोकें';
   @override
+  String get audioSpeed => 'प्लेबैक गति';
+  @override
   String get audioEditTitle => 'शीर्षक संपादित करें';
   @override
   String get audioTitleHint => 'इस रिकॉर्डिंग का शीर्षक…';
@@ -1139,6 +1141,8 @@ final class HindiStrings extends Strings {
   String get editorFindNextTooltip => 'अगला मेल';
   @override
   String get editorFindCloseTooltip => 'खोज बंद करें';
+  @override
+  String get readerFindListTooltip => 'सभी मिलान';
   @override
   String get editorFindReplaceModeTooltip => 'बदलाव मोड';
   @override
@@ -2462,6 +2466,22 @@ final class HindiStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'यह फ़ाइल Niman के बाहर नहीं खुल सकी।';
   @override
+  String get pictureEditAction => 'घुमाएँ और काटें';
+  @override
+  String get pictureRotateLeft => 'बाएँ घुमाएँ';
+  @override
+  String get pictureRotateRight => 'दाएँ घुमाएँ';
+  @override
+  String get pictureSaveCopy => 'प्रति के रूप में सहेजें';
+  @override
+  String get pictureReplace => 'मूल को बदलें';
+  @override
+  String pictureSaved(String name) => '$name के रूप में सहेजा गया';
+  @override
+  String get pictureReplaced => 'बदल दिया गया। पुरानी तस्वीर कचरे में है।';
+  @override
+  String get pictureEditFailed => 'तस्वीर सहेजी नहीं जा सकी।';
+  @override
   String get copyPlaceLink => 'इस स्थान का लिंक कॉपी करें';
   @override
   String get placeLinkCopied => 'लिंक कॉपी हो गया';
@@ -2907,6 +2927,21 @@ final class HindiStrings extends Strings {
   String get actionResume => 'फिर शुरू करें';
   @override
   String get audioTranscribe => 'ट्रांसक्राइब करें';
+  @override
+  String get audioTrim => 'छोटा करें';
+  @override
+  String get audioTrimWavOnly => 'केवल WAV क्लिप छोटे किए जा सकते हैं';
+  @override
+  String get audioTrimFailed => 'क्लिप छोटी नहीं की जा सकी।';
+  @override
+  String get audioTrimReplaced => 'बदल दिया गया। पुरानी क्लिप कचरे में है।';
+  @override
+  String get audioTranscriptNote => 'प्रतिलेख को नोट के रूप में सहेजें';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name पहले से मौजूद है। बदलें?';
+  @override
+  String get audioTranscriptNoteFailed => 'नोट सहेजा नहीं जा सका।';
   @override
   String get audioTranscribeUnsupported => 'इस डिवाइस पर केवल WAV रिकॉर्डिंग';
   @override
@@ -4072,6 +4107,12 @@ final class HindiStrings extends Strings {
 
   @override
   String get ocrCopyText => 'कॉपी करें';
+  @override
+  String get ocrAreaTitle => 'पहचाना गया पाठ';
+  @override
+  String get ocrAreaAction => 'क्षेत्र का पाठ';
+  @override
+  String get ocrAreaNothing => 'कोई पाठ नहीं मिला।';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4259,6 +4300,17 @@ final class HindiStrings extends Strings {
 
   @override
   String get highlightMark => 'हाइलाइट';
+  @override
+  String get gatherHighlightsAction => 'हाइलाइट एकत्र करें';
+  @override
+  String get gatherHighlightsEmpty =>
+      'अभी तक कुछ भी हाइलाइट या टिप्पणी नहीं किया गया है।';
+  @override
+  String get gatherHighlightsKeep => 'टिप्पणी नोट में रखें';
+  @override
+  String get gatherHighlightsKept => 'टिप्पणी नोट में रख दिया गया।';
+  @override
+  String get gatherHighlightsHeading => 'हाइलाइट';
 
   @override
   String get highlightRemove => 'हाइलाइट हटाएँ';
@@ -4559,6 +4611,8 @@ final class HindiStrings extends Strings {
 
   @override
   String get homeTileRecent => 'हाल में बदले गए';
+  @override
+  String get homeTileContinueReading => 'पढ़ना जारी रखें';
 
   @override
   String get homeTilePinned => 'पिन किए गए';
@@ -4590,6 +4644,9 @@ final class HindiStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'अभी कोई नोट नहीं।';
+  @override
+  String get homeReadingEmpty =>
+      'अभी तक कोई किताब, कॉमिक या PDF शुरू नहीं की गई।';
 
   @override
   String get homePinnedEmpty => 'कोई नोट पिन करें और वह यहाँ दिखेगा।';
@@ -5716,6 +5773,8 @@ final class HindiStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'पाई चार्ट, फ़्लोचार्ट या अनुक्रम आरेख में कर्सर आवश्यक है';
+  @override
+  String get commandNeedReadsAloud => 'ऐसा डिवाइस चाहिए जो ज़ोर से पढ़ सके';
 
   // Comics (#1420).
   @override

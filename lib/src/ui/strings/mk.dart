@@ -647,6 +647,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get audioPause => 'Пауза';
   @override
+  String get audioSpeed => 'Брзина на репродукција';
+  @override
   String get audioEditTitle => 'Уреди наслов';
   @override
   String get audioTitleHint => 'Наслов на снимката…';
@@ -1161,6 +1163,8 @@ final class MacedonianStrings extends Strings {
   String get editorFindNextTooltip => 'Следно совпаѓање';
   @override
   String get editorFindCloseTooltip => 'Затвори барање';
+  @override
+  String get readerFindListTooltip => 'Сите совпаѓања';
   @override
   String get editorFindReplaceModeTooltip => 'Режим на замена';
   @override
@@ -2515,6 +2519,22 @@ final class MacedonianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Датотеката не можеше да се отвори надвор од Niman.';
   @override
+  String get pictureEditAction => 'Ротирај и исечи';
+  @override
+  String get pictureRotateLeft => 'Ротирај налево';
+  @override
+  String get pictureRotateRight => 'Ротирај надесно';
+  @override
+  String get pictureSaveCopy => 'Зачувај како копија';
+  @override
+  String get pictureReplace => 'Замени го оригиналот';
+  @override
+  String pictureSaved(String name) => 'Зачувано како $name';
+  @override
+  String get pictureReplaced => 'Заменето. Старата слика е во ѓубрето.';
+  @override
+  String get pictureEditFailed => 'Сликата не можеше да се зачува.';
+  @override
   String get copyPlaceLink => 'Копирај врска до ова место';
   @override
   String get placeLinkCopied => 'Врската е копирана';
@@ -2969,6 +2989,21 @@ final class MacedonianStrings extends Strings {
   String get actionResume => 'Продолжи';
   @override
   String get audioTranscribe => 'Транскрибирај';
+  @override
+  String get audioTrim => 'Скрати';
+  @override
+  String get audioTrimWavOnly => 'Може да се скратат само WAV клипови';
+  @override
+  String get audioTrimFailed => 'Клипот не можеше да се скрати.';
+  @override
+  String get audioTrimReplaced => 'Заменето. Стариот клип е во ѓубрето.';
+  @override
+  String get audioTranscriptNote => 'Зачувај го препишаното како белешка';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name веќе постои. Да се замени?';
+  @override
+  String get audioTranscriptNoteFailed => 'Белешката не можеше да се зачува.';
   @override
   String get audioTranscribeUnsupported => 'На овој уред само WAV снимки';
   @override
@@ -4152,6 +4187,12 @@ final class MacedonianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Копирај';
+  @override
+  String get ocrAreaTitle => 'Препознаен текст';
+  @override
+  String get ocrAreaAction => 'Текст од област';
+  @override
+  String get ocrAreaNothing => 'Не е пронајден текст.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4343,6 +4384,17 @@ final class MacedonianStrings extends Strings {
 
   @override
   String get highlightMark => 'Истакнување';
+  @override
+  String get gatherHighlightsAction => 'Собери ги истакнатите делови';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Сè уште ништо не е истакнато или коментирано.';
+  @override
+  String get gatherHighlightsKeep => 'Задржи во белешката со анотации';
+  @override
+  String get gatherHighlightsKept => 'Зачувано во белешката со анотации.';
+  @override
+  String get gatherHighlightsHeading => 'Истакнати делови';
 
   @override
   String get highlightRemove => 'Отстрани истакнување';
@@ -4649,6 +4701,8 @@ final class MacedonianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Неодамна изменети';
+  @override
+  String get homeTileContinueReading => 'Продолжи со читање';
 
   @override
   String get homeTilePinned => 'Закачени';
@@ -4680,6 +4734,8 @@ final class MacedonianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Сè уште нема белешки.';
+  @override
+  String get homeReadingEmpty => 'Сè уште не е започната книга, стрип или PDF.';
 
   @override
   String get homePinnedEmpty => 'Закачете белешка и ќе се појави тука.';
@@ -5823,6 +5879,9 @@ final class MacedonianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Бара курсор во кружен дијаграм, дијаграм на тек или дијаграм на '
       'секвенца';
+  @override
+  String get commandNeedReadsAloud =>
+      'Потребен е уред што може да чита на глас';
 
   // Comics (#1420).
   @override

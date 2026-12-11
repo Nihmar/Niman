@@ -19,6 +19,7 @@ import 'package:niman/src/comic/comic_area.dart';
 import 'package:niman/src/comic/comic_crop.dart';
 import 'package:niman/src/comic/comic_session.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/ocr/ocr_page_source.dart' show decodeOcrBytes;
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/annotation_mark_chooser.dart';
@@ -28,6 +29,7 @@ import 'package:niman/src/ui/comic_pane.dart';
 import 'package:niman/src/ui/comic_picture.dart' show ComicLayerBuilder;
 import 'package:niman/src/ui/comic_progress_line.dart' show ComicHere;
 import 'package:niman/src/ui/file_marks.dart';
+import 'package:niman/src/ui/ocr/ocr_area_dialog.dart';
 import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
@@ -55,6 +57,9 @@ final class ComicAnnotating {
   /// Whether the comic can be annotated: it is in a library whose shell
   /// takes annotations.
   bool get enabled => _pane.onAnnotate != null && _key != null;
+
+  /// Whether text recognition is offered on this comic (#1479).
+  bool get recognizes => _pane.ocr != null;
 
   /// Follows the marks of the comic the pane shows now.
   void follow() {
@@ -104,24 +109,53 @@ final class ComicAnnotating {
     ComicHere here,
     Rect? anchor,
   ) async {
-    var page = here.first;
-    if (here.last != here.first) {
-      final picked = await showActionSheet<int>(
-        owner.context,
-        anchor: anchor,
-        items: (context) => [
-          for (final at in [here.first, here.last])
-            ListTile(
-              key: Key('comic-annotate-page-${at + 1}'),
-              title: Text(AppStrings.comicPageLabel(at + 1)),
-              onTap: () => Navigator.of(context).pop(at),
+    final page = await _pageOf(here, anchor);
+    if (page != null) await _annotate(session, page, null);
+  }
+
+  /// Reads the text of the page being read; with a pair on screen it asks
+  /// which, from a menu at [anchor] (#1479).
+  Future<void> recognizePage(
+    ComicSession session,
+    ComicHere here,
+    Rect? anchor,
+  ) async {
+    final page = await _pageOf(here, anchor);
+    if (page != null) await _recognize(session, page, null);
+  }
+
+  /// Reads the text of the area drawn (#1479).
+  Future<void> recognizeArea(ComicSession session) async {
+    final page = areas.page;
+    final area = areas.area;
+    if (page == null || area == null) return;
+    final kept = pageAreaOf(area);
+    areas.clear();
+    if (kept != null) await _recognize(session, page, kept);
+  }
+
+  Future<void> _recognize(
+    ComicSession session,
+    int page,
+    PageArea? area,
+  ) async {
+    final context = owner.context;
+    await showOcrAreaText(
+      context,
+      pixels: () async => await decodeOcrBytes(await session.page(page)),
+      area: area == null
+          ? null
+          : Rect.fromLTRB(
+              area.left / 100,
+              area.top / 100,
+              area.right / 100,
+              area.bottom / 100,
             ),
-        ],
-      );
-      if (picked == null) return;
-      page = picked;
-    }
-    await _annotate(session, page, null);
+      // The annotation quotes what was read, with the picture of the area.
+      onAnnotate: enabled
+          ? (text) => unawaited(_annotate(session, page, area, quote: text))
+          : null,
+    );
   }
 
   /// Annotates the area drawn, and puts it away.
@@ -149,9 +183,32 @@ final class ComicAnnotating {
     ), _pane.linkType);
   }
 
+  /// The page [here] means: the one on screen, or the one a menu at [anchor]
+  /// picks of a pair; null when none is.
+  Future<int?> _pageOf(ComicHere here, Rect? anchor) async {
+    if (here.last == here.first) return here.first;
+    return await showActionSheet<int>(
+      owner.context,
+      anchor: anchor,
+      items: (context) => [
+        for (final at in [here.first, here.last])
+          ListTile(
+            key: Key('comic-annotate-page-${at + 1}'),
+            title: Text(AppStrings.comicPageLabel(at + 1)),
+            onTap: () => Navigator.of(context).pop(at),
+          ),
+      ],
+    );
+  }
+
   /// Hands the annotation of page [page] (from 0), or of [area] of it, to the
   /// shell, with the picture of it when one can be made.
-  Future<void> _annotate(ComicSession session, int page, PageArea? area) async {
+  Future<void> _annotate(
+    ComicSession session,
+    int page,
+    PageArea? area, {
+    String quote = '',
+  }) async {
     final key = _key;
     final annotate = _pane.onAnnotate;
     if (key == null || annotate == null) return;
@@ -175,6 +232,7 @@ final class ComicAnnotating {
         path: key,
         place: PdfLocation(page: page + 1, area: area),
         label: AppStrings.comicPageLabel(page + 1),
+        quote: quote,
         picture: picture,
       ),
     );

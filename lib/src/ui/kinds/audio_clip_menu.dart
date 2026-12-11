@@ -4,7 +4,16 @@ import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// What the menu of a clip bubble can do.
-enum _ClipAction { transcribe, title, description, copy, rename, delete }
+enum _ClipAction {
+  transcribe,
+  transcriptNote,
+  trim,
+  title,
+  description,
+  copy,
+  rename,
+  delete,
+}
 
 /// The ⋮ menu of a clip bubble: transcribe, title, description, copy,
 /// rename, delete, under the file name.
@@ -24,6 +33,9 @@ final class AudioClipMenu extends StatefulWidget {
     this.onRename,
     this.onTranscribe,
     this.transcribeHint,
+    this.onTrim,
+    this.trimHint,
+    this.onTranscriptNote,
     super.key,
   });
 
@@ -57,6 +69,17 @@ final class AudioClipMenu extends StatefulWidget {
   /// null hides the action.
   final String? transcribeHint;
 
+  /// Trims the clip (#1478); null leaves the entry off, with `trimHint` to
+  /// say why.
+  final VoidCallback? onTrim;
+
+  /// Why the clip cannot be trimmed, shown under the entry; with neither
+  /// this nor [onTrim] there is no entry (the clip is outside a library).
+  final String? trimHint;
+
+  /// Saves the description as a note (#1477); null leaves the entry off.
+  final VoidCallback? onTranscriptNote;
+
   @override
   State<AudioClipMenu> createState() => AudioClipMenuState();
 }
@@ -72,6 +95,10 @@ final class AudioClipMenuState extends State<AudioClipMenu> {
     switch (action) {
       case _ClipAction.transcribe:
         widget.onTranscribe?.call();
+      case _ClipAction.transcriptNote:
+        widget.onTranscriptNote?.call();
+      case _ClipAction.trim:
+        widget.onTrim?.call();
       case _ClipAction.title:
         widget.onEditTitle();
       case _ClipAction.description:
@@ -135,6 +162,24 @@ final class AudioClipMenuState extends State<AudioClipMenu> {
           AppStrings.audioTranscribe,
           subtitle: hint,
           enabled: widget.onTranscribe != null,
+        ),
+      if (widget.onTranscriptNote != null)
+        _item(
+          context,
+          _ClipAction.transcriptNote,
+          'transcript-note',
+          Icons.note_add_outlined,
+          AppStrings.audioTranscriptNote,
+        ),
+      if (widget.onTrim != null || widget.trimHint != null)
+        _item(
+          context,
+          _ClipAction.trim,
+          'trim',
+          Icons.content_cut,
+          AppStrings.audioTrim,
+          subtitle: widget.trimHint,
+          enabled: widget.onTrim != null,
         ),
       _item(
         context,

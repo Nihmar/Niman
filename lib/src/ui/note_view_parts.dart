@@ -47,6 +47,7 @@ import 'package:niman/src/ui/note_links.dart';
 import 'package:niman/src/ui/note_look_up.dart';
 import 'package:niman/src/ui/note_mind_map.dart';
 import 'package:niman/src/ui/note_place.dart';
+import 'package:niman/src/ui/note_read_aloud.dart';
 import 'package:niman/src/ui/note_read_snapshot.dart';
 import 'package:niman/src/ui/note_read_tasks.dart';
 import 'package:niman/src/ui/note_save_pipeline.dart';
@@ -673,6 +674,9 @@ final class NoteViewParts {
   /// note is outside a library. The fence is the code it is on disk then.
   TodoBlockBuilder? get todoBlocks =>
       NoteTodoBlocks.forNote(view.services.tasks, libraryPath, features);
+
+  /// The note read aloud (#1476).
+  late final NoteReadAloud readAloud = NoteReadAloud(this);
 
   /// The read pane's task items, ticked through the editor's own door.
   late final NoteReadTasks readTasks = NoteReadTasks(

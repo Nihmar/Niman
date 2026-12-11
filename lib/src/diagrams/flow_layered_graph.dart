@@ -27,7 +27,7 @@ const double _capRoom = 26;
 /// chart's own parts.
 final class FlowLayeredGraph {
   /// Builds the graph of [chart], its nodes' canonical sizes by id.
-  new(this.chart, this._sizes, this.style) {
+  new(this.chart, this._sizes, this.style, {this.wider = const {}}) {
     _addClusters();
     _addNodes();
     _addEdges();
@@ -35,6 +35,12 @@ final class FlowLayeredGraph {
 
   /// The chart.
   final Flowchart chart;
+
+  /// How much room to add to the side a subgraph's box grows on, by its id,
+  /// for its title to fit (#1482): the layout knows a box's width only once
+  /// it has run, so a box whose title was wider than it was is laid out
+  /// again with this much more.
+  final Map<String, double> wider;
 
   /// The style it is laid out in.
   final DiagramStyle style;
@@ -120,13 +126,16 @@ final class FlowLayeredGraph {
     void add(FlowSubgraph sub, String? parent) {
       if (clusters.containsKey(sub.id)) return;
       final key = clusterKey(sub.id);
+      // A title's width is along the chart's own width: the cluster's right
+      // in a chart drawn down, its bottom in one drawn across.
+      final extra = wider[sub.id] ?? 0;
       graph.addCluster(
         key,
         parent: parent,
         padTop: pad + top,
-        padBottom: pad + bottom,
+        padBottom: pad + bottom + (across ? extra : 0),
         padLeft: pad + left,
-        padRight: pad,
+        padRight: pad + (across ? 0 : extra),
       );
       clusters[sub.id] = key;
       for (final child in children[sub.id] ?? const <FlowSubgraph>[]) {

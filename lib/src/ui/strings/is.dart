@@ -640,6 +640,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get audioPause => 'Gera hlé';
   @override
+  String get audioSpeed => 'Spilunarhraði';
+  @override
   String get audioEditTitle => 'Breyta titli';
   @override
   String get audioTitleHint => 'Titill upptökunnar…';
@@ -1152,6 +1154,8 @@ final class IcelandicStrings extends Strings {
   String get editorFindNextTooltip => 'Næsti samanburður';
   @override
   String get editorFindCloseTooltip => 'Loka leit';
+  @override
+  String get readerFindListTooltip => 'Allar niðurstöður';
   @override
   String get editorFindReplaceModeTooltip => 'Umskiptahamur';
   @override
@@ -2495,6 +2499,22 @@ final class IcelandicStrings extends Strings {
   String get attachmentOpenFailed =>
       'Ekki tókst að opna þessa skrá utan Niman.';
   @override
+  String get pictureEditAction => 'Snúa og klippa';
+  @override
+  String get pictureRotateLeft => 'Snúa til vinstri';
+  @override
+  String get pictureRotateRight => 'Snúa til hægri';
+  @override
+  String get pictureSaveCopy => 'Vista sem afrit';
+  @override
+  String get pictureReplace => 'Skipta út upprunalegu myndinni';
+  @override
+  String pictureSaved(String name) => 'Vistað sem $name';
+  @override
+  String get pictureReplaced => 'Skipt út. Gamla myndin er í ruslinu.';
+  @override
+  String get pictureEditFailed => 'Ekki tókst að vista myndina.';
+  @override
   String get copyPlaceLink => 'Afrita tengil á þennan stað';
   @override
   String get placeLinkCopied => 'Tengill afritaður';
@@ -2945,6 +2965,21 @@ final class IcelandicStrings extends Strings {
   String get actionResume => 'Halda áfram';
   @override
   String get audioTranscribe => 'Umrita';
+  @override
+  String get audioTrim => 'Stytta';
+  @override
+  String get audioTrimWavOnly => 'Aðeins er hægt að stytta WAV-bútar';
+  @override
+  String get audioTrimFailed => 'Ekki tókst að stytta bútinn.';
+  @override
+  String get audioTrimReplaced => 'Skipt út. Gamli búturinn er í ruslinu.';
+  @override
+  String get audioTranscriptNote => 'Vista afritið sem glósu';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name er þegar til. Skipta henni út?';
+  @override
+  String get audioTranscriptNoteFailed => 'Ekki tókst að vista glósuna.';
   @override
   String get audioTranscribeUnsupported => 'Aðeins WAV-upptökur á þessu tæki';
   @override
@@ -4122,6 +4157,12 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Afrita';
+  @override
+  String get ocrAreaTitle => 'Greindur texti';
+  @override
+  String get ocrAreaAction => 'Texti svæðis';
+  @override
+  String get ocrAreaNothing => 'Enginn texti fannst.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4310,6 +4351,17 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get highlightMark => 'Áherslumerking';
+  @override
+  String get gatherHighlightsAction => 'Safna áherslum';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Ekkert hefur enn verið auðkennt eða skýrt.';
+  @override
+  String get gatherHighlightsKeep => 'Geyma í athugasemdaglósunni';
+  @override
+  String get gatherHighlightsKept => 'Vistað í athugasemdaglósunni.';
+  @override
+  String get gatherHighlightsHeading => 'Áherslur';
 
   @override
   String get highlightRemove => 'Fjarlægja áherslumerkingu';
@@ -4612,6 +4664,8 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nýlega breytt';
+  @override
+  String get homeTileContinueReading => 'Halda áfram að lesa';
 
   @override
   String get homeTilePinned => 'Fest';
@@ -4643,6 +4697,9 @@ final class IcelandicStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Engar glósur enn.';
+  @override
+  String get homeReadingEmpty =>
+      'Engin bók, myndasaga eða PDF hefur verið opnuð enn.';
 
   @override
   String get homePinnedEmpty => 'Festu glósu og hún birtist hér.';
@@ -5782,6 +5839,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Krefst bendils í skífuriti, flæðiriti eða runuriti';
+  @override
+  String get commandNeedReadsAloud => 'Þarf tæki sem getur lesið upphátt';
 
   // Comics (#1420).
   @override

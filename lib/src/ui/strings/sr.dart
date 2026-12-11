@@ -644,6 +644,8 @@ final class SerbianStrings extends Strings {
   @override
   String get audioPause => 'Пауза';
   @override
+  String get audioSpeed => 'Брзина репродукције';
+  @override
   String get audioEditTitle => 'Уреди наслов';
   @override
   String get audioTitleHint => 'Наслов овог снимка…';
@@ -1152,6 +1154,8 @@ final class SerbianStrings extends Strings {
   String get editorFindNextTooltip => 'Следње поклапање';
   @override
   String get editorFindCloseTooltip => 'Затвори претрагу';
+  @override
+  String get readerFindListTooltip => 'Сва поклапања';
   @override
   String get editorFindReplaceModeTooltip => 'Начин замене';
   @override
@@ -2490,6 +2494,22 @@ final class SerbianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Није било могуће отворити ову датотеку изван Нимана.';
   @override
+  String get pictureEditAction => 'Ротирај и опсеци';
+  @override
+  String get pictureRotateLeft => 'Ротирај улево';
+  @override
+  String get pictureRotateRight => 'Ротирај удесно';
+  @override
+  String get pictureSaveCopy => 'Сачувај као копију';
+  @override
+  String get pictureReplace => 'Замени оригинал';
+  @override
+  String pictureSaved(String name) => 'Сачувано као $name';
+  @override
+  String get pictureReplaced => 'Замењено. Стара слика је у смећу.';
+  @override
+  String get pictureEditFailed => 'Слику није било могуће сачувати.';
+  @override
   String get copyPlaceLink => 'Копирај везу до овог места';
   @override
   String get placeLinkCopied => 'Веза је копирана';
@@ -2951,6 +2971,21 @@ final class SerbianStrings extends Strings {
   String get actionResume => 'Настави';
   @override
   String get audioTranscribe => 'Транскрибуј';
+  @override
+  String get audioTrim => 'Скрати';
+  @override
+  String get audioTrimWavOnly => 'Могу се скратити само WAV клипови';
+  @override
+  String get audioTrimFailed => 'Клип није било могуће скратити.';
+  @override
+  String get audioTrimReplaced => 'Замењено. Стари клип је у смећу.';
+  @override
+  String get audioTranscriptNote => 'Сачувај транскрипт као белешку';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name већ постоји. Заменити?';
+  @override
+  String get audioTranscriptNoteFailed => 'Белешку није било могуће сачувати.';
   @override
   String get audioTranscribeUnsupported => 'На овом уређају само WAV снимци';
   @override
@@ -4139,6 +4174,12 @@ final class SerbianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Копирај';
+  @override
+  String get ocrAreaTitle => 'Препознати текст';
+  @override
+  String get ocrAreaAction => 'Текст области';
+  @override
+  String get ocrAreaNothing => 'Текст није пронађен.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4324,6 +4365,17 @@ final class SerbianStrings extends Strings {
 
   @override
   String get highlightMark => 'Истицање';
+  @override
+  String get gatherHighlightsAction => 'Прикупи истакнуто';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Још ништа није истакнуто ни коментарисано.';
+  @override
+  String get gatherHighlightsKeep => 'Задржи у белешци са анотацијама';
+  @override
+  String get gatherHighlightsKept => 'Задржано у белешци са анотацијама.';
+  @override
+  String get gatherHighlightsHeading => 'Истакнуто';
 
   @override
   String get highlightRemove => 'Уклони истицање';
@@ -4624,6 +4676,8 @@ final class SerbianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Недавно измењено';
+  @override
+  String get homeTileContinueReading => 'Настави читање';
 
   @override
   String get homeTilePinned => 'Закачено';
@@ -4655,6 +4709,9 @@ final class SerbianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Још нема белешки.';
+  @override
+  String get homeReadingEmpty =>
+      'Још није започета ниједна књига, стрип или PDF.';
 
   @override
   String get homePinnedEmpty => 'Закачи белешку и појавиће се овде.';
@@ -5799,6 +5856,9 @@ final class SerbianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Захтева курсор у кружном дијаграму, дијаграму тока или дијаграму '
       'секвенце';
+  @override
+  String get commandNeedReadsAloud =>
+      'Потребан је уређај који може да чита наглас';
 
   // Comics (#1420).
   @override

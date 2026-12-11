@@ -644,6 +644,8 @@ final class HungarianStrings extends Strings {
   @override
   String get audioPause => 'Szünet';
   @override
+  String get audioSpeed => 'Lejátszási sebesség';
+  @override
   String get audioEditTitle => 'Cím szerkesztése';
   @override
   String get audioTitleHint => 'A felvétel címe…';
@@ -1157,6 +1159,8 @@ final class HungarianStrings extends Strings {
   String get editorFindNextTooltip => 'Következő találat';
   @override
   String get editorFindCloseTooltip => 'Keresés bezárása';
+  @override
+  String get readerFindListTooltip => 'Összes találat';
   @override
   String get editorFindReplaceModeTooltip => 'Csere mód';
   @override
@@ -2514,6 +2518,22 @@ final class HungarianStrings extends Strings {
   String get attachmentOpenFailed =>
       'A fájlt nem sikerült a Nimanon kívül megnyitni.';
   @override
+  String get pictureEditAction => 'Forgatás és vágás';
+  @override
+  String get pictureRotateLeft => 'Forgatás balra';
+  @override
+  String get pictureRotateRight => 'Forgatás jobbra';
+  @override
+  String get pictureSaveCopy => 'Mentés másolatként';
+  @override
+  String get pictureReplace => 'Az eredeti cseréje';
+  @override
+  String pictureSaved(String name) => 'Mentve mint $name';
+  @override
+  String get pictureReplaced => 'Lecserélve. A régi kép a kukában van.';
+  @override
+  String get pictureEditFailed => 'A képet nem sikerült elmenteni.';
+  @override
   String get copyPlaceLink => 'Hivatkozás másolása erre a helyre';
   @override
   String get placeLinkCopied => 'Hivatkozás másolva';
@@ -2967,6 +2987,21 @@ final class HungarianStrings extends Strings {
   String get actionResume => 'Folytatás';
   @override
   String get audioTranscribe => 'Átírás';
+  @override
+  String get audioTrim => 'Vágás';
+  @override
+  String get audioTrimWavOnly => 'Csak a WAV klipek vághatók';
+  @override
+  String get audioTrimFailed => 'A klipet nem sikerült megvágni.';
+  @override
+  String get audioTrimReplaced => 'Lecserélve. A régi klip a kukában van.';
+  @override
+  String get audioTranscriptNote => 'A leirat mentése jegyzetként';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      'A(z) $name már létezik. Lecseréled?';
+  @override
+  String get audioTranscriptNoteFailed => 'A jegyzetet nem sikerült elmenteni.';
   @override
   String get audioTranscribeUnsupported =>
       'Ezen az eszközön csak WAV-felvételek';
@@ -4142,6 +4177,12 @@ final class HungarianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Másolás';
+  @override
+  String get ocrAreaTitle => 'Felismert szöveg';
+  @override
+  String get ocrAreaAction => 'Egy terület szövege';
+  @override
+  String get ocrAreaNothing => 'Nem található szöveg.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4331,6 +4372,17 @@ final class HungarianStrings extends Strings {
 
   @override
   String get highlightMark => 'Kiemelés';
+  @override
+  String get gatherHighlightsAction => 'Kiemelések összegyűjtése';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Még nincs semmi kiemelve vagy megjegyzéssel ellátva.';
+  @override
+  String get gatherHighlightsKeep => 'Megtartás a jegyzetek jegyzetében';
+  @override
+  String get gatherHighlightsKept => 'Megtartva a jegyzetek jegyzetében.';
+  @override
+  String get gatherHighlightsHeading => 'Kiemelések';
 
   @override
   String get highlightRemove => 'Kiemelés eltávolítása';
@@ -4637,6 +4689,8 @@ final class HungarianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nemrég módosított';
+  @override
+  String get homeTileContinueReading => 'Olvasás folytatása';
 
   @override
   String get homeTilePinned => 'Kitűzött';
@@ -4668,6 +4722,9 @@ final class HungarianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Még nincsenek jegyzetek.';
+  @override
+  String get homeReadingEmpty =>
+      'Még nem kezdtél el könyvet, képregényt vagy PDF-et.';
 
   @override
   String get homePinnedEmpty => 'Tűzz ki egy jegyzetet, és itt jelenik meg.';
@@ -5817,6 +5874,9 @@ final class HungarianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'A kurzor kördiagramban, folyamatábrában vagy szekvenciadiagramban '
       'szükséges';
+  @override
+  String get commandNeedReadsAloud =>
+      'Olyan eszköz kell hozzá, amely fel tud olvasni';
 
   // Comics (#1420).
   @override

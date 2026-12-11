@@ -350,6 +350,9 @@ abstract base class Strings {
   String get audioDeleteNote;
   String get audioEditNote;
   String get audioPause;
+
+  /// The tooltip of the chip that sets how fast clips play (#1478).
+  String get audioSpeed;
   String get audioEditTitle;
   String get audioTitleHint;
   String audioUntitled(int n);
@@ -797,6 +800,9 @@ abstract base class Strings {
   String get editorFindPreviousTooltip;
   String get editorFindNextTooltip;
   String get editorFindCloseTooltip;
+
+  /// The list of every hit of a book's find (#1498).
+  String get readerFindListTooltip;
   String get editorFindReplaceModeTooltip;
   String get editorReplaceOneTooltip;
   String get editorReplaceAllTooltip;
@@ -1470,6 +1476,30 @@ abstract base class Strings {
   String get attachmentMissing;
   String get attachmentOpenFailed;
 
+  /// The picture row's button to rotate and crop it (#1480).
+  String get pictureEditAction;
+
+  /// Rotates the picture a quarter turn left.
+  String get pictureRotateLeft;
+
+  /// Rotates the picture a quarter turn right.
+  String get pictureRotateRight;
+
+  /// Keeps the edited picture as a file beside the original.
+  String get pictureSaveCopy;
+
+  /// Keeps the edited picture in the original's place.
+  String get pictureReplace;
+
+  /// Said once the copy is written, with its name.
+  String pictureSaved(String name);
+
+  /// Said once the original is replaced.
+  String get pictureReplaced;
+
+  /// Said when the edited picture could not be written.
+  String get pictureEditFailed;
+
   /// The button that copies a link to the place of a PDF or a book
   /// being read (#282).
   String get copyPlaceLink;
@@ -1715,6 +1745,27 @@ abstract base class Strings {
   String downloadPaused(String progress);
   String get actionResume;
   String get audioTranscribe;
+
+  /// A clip's menu entry and dialog to trim it (#1478).
+  String get audioTrim;
+
+  /// Why the trim entry is off for a clip that is not a WAV.
+  String get audioTrimWavOnly;
+
+  /// Said when a clip could not be trimmed.
+  String get audioTrimFailed;
+
+  /// Said once the original clip is replaced.
+  String get audioTrimReplaced;
+
+  /// A clip's menu entry saving its transcript as a note (#1477).
+  String get audioTranscriptNote;
+
+  /// Asks before the note of a transcript is replaced.
+  String audioTranscriptNoteExists(String name);
+
+  /// Said when a transcript's note could not be written.
+  String get audioTranscriptNoteFailed;
   String get audioTranscribeUnsupported;
   String get transcriptionQueued;
   String get transcriptionPreparing;
@@ -2222,6 +2273,15 @@ abstract base class Strings {
   /// Copies the recognized text.
   String get ocrCopyText;
 
+  /// The title of the text read from an area (#1479).
+  String get ocrAreaTitle;
+
+  /// Reads the text of a part of the picture, page or comic page.
+  String get ocrAreaAction;
+
+  /// Said when the area held no text.
+  String get ocrAreaNothing;
+
   // Recognized lines on the scan (#596).
 
   /// Lines a hand edit left without their place on the scan (#596).
@@ -2398,6 +2458,21 @@ abstract base class Strings {
   /// A highlight, among the marks a tap asks between.
   String get highlightMark;
 
+  /// Gathers a file's highlights and annotations (#1474).
+  String get gatherHighlightsAction;
+
+  /// What gathering says with nothing to gather.
+  String get gatherHighlightsEmpty;
+
+  /// Keeps the gathering in the file's companion note.
+  String get gatherHighlightsKeep;
+
+  /// Said once it is kept.
+  String get gatherHighlightsKept;
+
+  /// The heading of the gathered section in a note.
+  String get gatherHighlightsHeading;
+
   /// A highlight's action: takes it out of its note.
   String get highlightRemove;
 
@@ -2547,6 +2622,9 @@ abstract base class Strings {
   String get homeTileJournalToday;
   String get homeTileTasksDue;
   String get homeTileRecent;
+
+  /// The Home's Continue reading tile (#1473).
+  String get homeTileContinueReading;
   String get homeTilePinned;
   String get homeTileJournalCalendar;
   String get homeTileTopTags;
@@ -2562,6 +2640,9 @@ abstract base class Strings {
   /// What the events tile says on a day with nothing on it.
   String get homeEventsEmpty;
   String get homeNotesEmpty;
+
+  /// What Continue reading says with no file started (#1473).
+  String get homeReadingEmpty;
   String get homePinnedEmpty;
   String get homeTagsEmpty;
   String get homeSearchEmpty;
@@ -3013,6 +3094,9 @@ abstract base class Strings {
   String get diagramIssueWrongKind;
   String get diagramIssueNotEquivalent;
   String get commandNeedDiagramAtCaret;
+
+  /// Why Read aloud is off where the device has no voice.
+  String get commandNeedReadsAloud;
 
   String comicPageOf(int page, int pages, int percent);
   String comicPagesOf(int first, int last, int pages, int percent);

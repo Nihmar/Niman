@@ -39,6 +39,7 @@ final class ComicBar extends StatelessWidget {
     this.onEditLook,
     this.onPages,
     this.onAnnotate,
+    this.onRecognize,
     this.here,
     this.fullScreen = false,
     this.onFullScreen,
@@ -74,6 +75,11 @@ final class ComicBar extends StatelessWidget {
   /// button on the row, disabled: a comic outside a library has no note to
   /// annotate in.
   final ValueChanged<Rect?>? onAnnotate;
+
+  /// Reads the text of the page being read (#1479), asking which of a pair
+  /// from a menu at the button's place, handed over. Null where text
+  /// recognition is not offered, and the button is left out.
+  final ValueChanged<Rect?>? onRecognize;
 
   /// The place being read, for the link to it.
   final PlaceToLink? Function()? here;
@@ -179,6 +185,8 @@ final class ComicBar extends StatelessWidget {
                   },
                 ),
               ),
+              if (onRecognize != null)
+                _recognize(density: VisualDensity.compact),
               PlaceLinkButton(here: here, linkType: linkType),
               const RowGroupDivider(),
               _fullScreen(density: VisualDensity.compact),
@@ -190,6 +198,16 @@ final class ComicBar extends StatelessWidget {
       ),
     );
   }
+
+  Widget _recognize({VisualDensity? density}) => Builder(
+    builder: (context) => IconButton(
+      key: const Key('comic-recognize-button'),
+      tooltip: AppStrings.ocrRecognizeAction,
+      icon: const Icon(Icons.document_scanner_outlined),
+      visualDensity: density,
+      onPressed: () => onRecognize?.call(menuAnchorOf(context)),
+    ),
+  );
 
   Widget _pages({VisualDensity? density}) => Builder(
     builder: (context) => IconButton(
@@ -233,6 +251,7 @@ final class ComicBar extends StatelessWidget {
       listed: {
         if (narrow) ...[
           ComicAction.annotate,
+          if (onRecognize != null) ComicAction.recognize,
           ComicAction.look,
           ComicAction.copyLink,
         ],
@@ -240,6 +259,7 @@ final class ComicBar extends StatelessWidget {
       },
       enabled: {
         if (onAnnotate != null) ComicAction.annotate,
+        if (onRecognize != null) ComicAction.recognize,
         if (onEditLook != null) ComicAction.look,
         if (here != null) ComicAction.copyLink,
         ComicAction.openOutside,
@@ -250,6 +270,8 @@ final class ComicBar extends StatelessWidget {
     switch (action) {
       case ComicAction.annotate:
         onAnnotate?.call(anchor);
+      case ComicAction.recognize:
+        onRecognize?.call(anchor);
       case ComicAction.look:
         onEditLook?.call(anchor);
       case ComicAction.copyLink:

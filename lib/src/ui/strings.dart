@@ -509,6 +509,7 @@ final class AppStrings {
   static String get audioDeleteNote => _s.audioDeleteNote;
   static String get audioEditNote => _s.audioEditNote;
   static String get audioPause => _s.audioPause;
+  static String get audioSpeed => _s.audioSpeed;
   static String get audioEditTitle => _s.audioEditTitle;
   static String get audioTitleHint => _s.audioTitleHint;
   static String audioUntitled(int n) => _s.audioUntitled(n);
@@ -864,6 +865,7 @@ final class AppStrings {
   static String get editorFindPreviousTooltip => _s.editorFindPreviousTooltip;
   static String get editorFindNextTooltip => _s.editorFindNextTooltip;
   static String get editorFindCloseTooltip => _s.editorFindCloseTooltip;
+  static String get readerFindListTooltip => _s.readerFindListTooltip;
   static String get editorFindReplaceModeTooltip =>
       _s.editorFindReplaceModeTooltip;
   static String get editorReplaceOneTooltip => _s.editorReplaceOneTooltip;
@@ -1612,6 +1614,14 @@ final class AppStrings {
   static String get attachmentUnreadable => _s.attachmentUnreadable;
   static String get attachmentMissing => _s.attachmentMissing;
   static String get attachmentOpenFailed => _s.attachmentOpenFailed;
+  static String get pictureEditAction => _s.pictureEditAction;
+  static String get pictureRotateLeft => _s.pictureRotateLeft;
+  static String get pictureRotateRight => _s.pictureRotateRight;
+  static String get pictureSaveCopy => _s.pictureSaveCopy;
+  static String get pictureReplace => _s.pictureReplace;
+  static String pictureSaved(String name) => _s.pictureSaved(name);
+  static String get pictureReplaced => _s.pictureReplaced;
+  static String get pictureEditFailed => _s.pictureEditFailed;
   static String get copyPlaceLink => _s.copyPlaceLink;
   static String get placeLinkCopied => _s.placeLinkCopied;
   static String pdfPageLabel(String name, int page) =>
@@ -1844,6 +1854,14 @@ final class AppStrings {
   static String downloadPaused(String progress) => _s.downloadPaused(progress);
   static String get actionResume => _s.actionResume;
   static String get audioTranscribe => _s.audioTranscribe;
+  static String get audioTrim => _s.audioTrim;
+  static String get audioTrimWavOnly => _s.audioTrimWavOnly;
+  static String get audioTrimFailed => _s.audioTrimFailed;
+  static String get audioTrimReplaced => _s.audioTrimReplaced;
+  static String get audioTranscriptNote => _s.audioTranscriptNote;
+  static String audioTranscriptNoteExists(String name) =>
+      _s.audioTranscriptNoteExists(name);
+  static String get audioTranscriptNoteFailed => _s.audioTranscriptNoteFailed;
   static String get audioTranscribeUnsupported => _s.audioTranscribeUnsupported;
   static String get transcriptionQueued => _s.transcriptionQueued;
   static String get transcriptionPreparing => _s.transcriptionPreparing;
@@ -2192,6 +2210,9 @@ final class AppStrings {
   static String get ocrShowText => _s.ocrShowText;
   static String get ocrHideText => _s.ocrHideText;
   static String get ocrCopyText => _s.ocrCopyText;
+  static String get ocrAreaTitle => _s.ocrAreaTitle;
+  static String get ocrAreaAction => _s.ocrAreaAction;
+  static String get ocrAreaNothing => _s.ocrAreaNothing;
 
   // Recognized lines on the scan (#596).
 
@@ -2260,6 +2281,11 @@ final class AppStrings {
       _s.captureDownloadPicturesTo(folder);
   static String get highlightAction => _s.highlightAction;
   static String get highlightMark => _s.highlightMark;
+  static String get gatherHighlightsAction => _s.gatherHighlightsAction;
+  static String get gatherHighlightsEmpty => _s.gatherHighlightsEmpty;
+  static String get gatherHighlightsKeep => _s.gatherHighlightsKeep;
+  static String get gatherHighlightsKept => _s.gatherHighlightsKept;
+  static String get gatherHighlightsHeading => _s.gatherHighlightsHeading;
   static String get highlightRemove => _s.highlightRemove;
   static String get highlightFailed => _s.highlightFailed;
   static String get highlightYellow => _s.highlightYellow;
@@ -2379,6 +2405,7 @@ final class AppStrings {
   static String get homeTileJournalToday => _s.homeTileJournalToday;
   static String get homeTileTasksDue => _s.homeTileTasksDue;
   static String get homeTileRecent => _s.homeTileRecent;
+  static String get homeTileContinueReading => _s.homeTileContinueReading;
   static String get homeTilePinned => _s.homeTilePinned;
   static String get homeTileJournalCalendar => _s.homeTileJournalCalendar;
   static String get homeTileTopTags => _s.homeTileTopTags;
@@ -2390,6 +2417,7 @@ final class AppStrings {
   static String get homeTileEventsToday => _s.homeTileEventsToday;
   static String get homeEventsEmpty => _s.homeEventsEmpty;
   static String get homeNotesEmpty => _s.homeNotesEmpty;
+  static String get homeReadingEmpty => _s.homeReadingEmpty;
   static String get homePinnedEmpty => _s.homePinnedEmpty;
   static String get homeTagsEmpty => _s.homeTagsEmpty;
   static String get homeSearchEmpty => _s.homeSearchEmpty;
@@ -2895,6 +2923,7 @@ final class AppStrings {
   static String get diagramIssueWrongKind => _s.diagramIssueWrongKind;
   static String get diagramIssueNotEquivalent => _s.diagramIssueNotEquivalent;
   static String get commandNeedDiagramAtCaret => _s.commandNeedDiagramAtCaret;
+  static String get commandNeedReadsAloud => _s.commandNeedReadsAloud;
   static String comicPageOf(int page, int pages, int percent) =>
       _s.comicPageOf(page, pages, percent);
   static String comicPagesOf(int first, int last, int pages, int percent) =>

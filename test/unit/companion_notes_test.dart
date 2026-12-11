@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/annotations/annotation.dart';
+import 'package:niman/src/annotations/annotation_gather.dart';
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/annotations/annotation_picture.dart';
 import 'package:niman/src/annotations/companion_notes.dart';
@@ -191,6 +192,50 @@ void main() {
       expect(await companions.freshIn('Annotations', root: root.path), {
         'Annotations/Dune.md': ['Books/Dune.pdf'],
       });
+    });
+  });
+
+  group('the gathering kept in the note (#1474)', () {
+    const first = '$gatheredStart\n\n## Highlights\n\nOne.\n\n$gatheredEnd';
+    const second = '$gatheredStart\n\n## Highlights\n\nTwo.\n\n$gatheredEnd';
+
+    test('a file with no companion gets one holding it', () async {
+      final path = await companions.keepGathered(
+        'Books/Dune.pdf',
+        first,
+        folder: 'Annotations',
+        suffix: 'Annotation',
+      );
+      expect(path, 'Annotations/Dune - Annotation.md');
+      final text = read(path);
+      expect(text, contains('annotates: "[[Books/Dune.pdf]]"'));
+      expect(text, contains(first));
+      expect(await companions.of('Books/Dune.pdf'), [path]);
+    });
+
+    test('goes after the annotations, and again in its own place', () async {
+      final written = await write(on('Books/Dune.pdf', 3, 'Mine.'));
+      await companions.keepGathered(
+        'Books/Dune.pdf',
+        first,
+        folder: 'Annotations',
+        suffix: 'Annotation',
+      );
+      await write(on('Books/Dune.pdf', 9));
+      await companions.keepGathered(
+        'Books/Dune.pdf',
+        second,
+        folder: 'Annotations',
+        suffix: 'Annotation',
+      );
+      final text = read(written.path);
+      expect(text, isNot(contains('One.')));
+      expect(text, contains('Two.'));
+      expect(gatheredRegions(text), hasLength(1));
+      // The annotations are still the marks: the section adds none.
+      final marks = await companions.marksOf('Books/Dune.pdf');
+      expect(marks.map((m) => (m.place as PdfLocation).page), [3, 9]);
+      expect(marks.first.comment, 'Mine.');
     });
   });
 

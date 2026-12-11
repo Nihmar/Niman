@@ -648,6 +648,8 @@ final class PolishStrings extends Strings {
   @override
   String get audioPause => 'Wstrzymaj';
   @override
+  String get audioSpeed => 'Prędkość odtwarzania';
+  @override
   String get audioEditTitle => 'Edytuj tytuł';
   @override
   String get audioTitleHint => 'Tytuł tego nagrania…';
@@ -1162,6 +1164,8 @@ final class PolishStrings extends Strings {
   String get editorFindNextTooltip => 'Następne dopasowanie';
   @override
   String get editorFindCloseTooltip => 'Zamknij wyszukiwanie';
+  @override
+  String get readerFindListTooltip => 'Wszystkie trafienia';
   @override
   String get editorFindReplaceModeTooltip => 'Tryb zamiany';
   @override
@@ -2525,6 +2529,22 @@ final class PolishStrings extends Strings {
   String get attachmentOpenFailed =>
       'Nie udało się otworzyć tego pliku poza Nimanem.';
   @override
+  String get pictureEditAction => 'Obróć i przytnij';
+  @override
+  String get pictureRotateLeft => 'Obróć w lewo';
+  @override
+  String get pictureRotateRight => 'Obróć w prawo';
+  @override
+  String get pictureSaveCopy => 'Zapisz jako kopię';
+  @override
+  String get pictureReplace => 'Zastąp oryginał';
+  @override
+  String pictureSaved(String name) => 'Zapisano jako $name';
+  @override
+  String get pictureReplaced => 'Zastąpiono. Stary obraz jest w koszu.';
+  @override
+  String get pictureEditFailed => 'Nie udało się zapisać obrazu.';
+  @override
   String get copyPlaceLink => 'Kopiuj link do tego miejsca';
   @override
   String get placeLinkCopied => 'Skopiowano link';
@@ -2981,6 +3001,21 @@ final class PolishStrings extends Strings {
   String get actionResume => 'Wznów';
   @override
   String get audioTranscribe => 'Transkrybuj';
+  @override
+  String get audioTrim => 'Przytnij';
+  @override
+  String get audioTrimWavOnly => 'Przycinać można tylko klipy WAV';
+  @override
+  String get audioTrimFailed => 'Nie udało się przyciąć klipu.';
+  @override
+  String get audioTrimReplaced => 'Zastąpiono. Stary klip jest w koszu.';
+  @override
+  String get audioTranscriptNote => 'Zapisz transkrypcję jako notatkę';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name już istnieje. Zastąpić?';
+  @override
+  String get audioTranscriptNoteFailed => 'Nie udało się zapisać notatki.';
   @override
   String get audioTranscribeUnsupported =>
       'Na tym urządzeniu tylko nagrania WAV';
@@ -4180,6 +4215,12 @@ final class PolishStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopiuj';
+  @override
+  String get ocrAreaTitle => 'Rozpoznany tekst';
+  @override
+  String get ocrAreaAction => 'Tekst obszaru';
+  @override
+  String get ocrAreaNothing => 'Nie znaleziono tekstu.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4369,6 +4410,17 @@ final class PolishStrings extends Strings {
 
   @override
   String get highlightMark => 'Zaznaczenie';
+  @override
+  String get gatherHighlightsAction => 'Zbierz wyróżnienia';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Nic jeszcze nie zostało wyróżnione ani opatrzone notatką.';
+  @override
+  String get gatherHighlightsKeep => 'Zachowaj w notatce z adnotacjami';
+  @override
+  String get gatherHighlightsKept => 'Zachowano w notatce z adnotacjami.';
+  @override
+  String get gatherHighlightsHeading => 'Wyróżnienia';
 
   @override
   String get highlightRemove => 'Usuń zaznaczenie';
@@ -4674,6 +4726,8 @@ final class PolishStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Ostatnio zmienione';
+  @override
+  String get homeTileContinueReading => 'Kontynuuj czytanie';
 
   @override
   String get homeTilePinned => 'Przypięte';
@@ -4705,6 +4759,9 @@ final class PolishStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Brak notatek.';
+  @override
+  String get homeReadingEmpty =>
+      'Nie rozpoczęto jeszcze żadnej książki, komiksu ani PDF-a.';
 
   @override
   String get homePinnedEmpty => 'Przypnij notatkę, a pojawi się tutaj.';
@@ -5864,6 +5921,9 @@ final class PolishStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Wymaga kursora w wykresie kołowym, schemacie blokowym lub diagramie '
       'sekwencji';
+  @override
+  String get commandNeedReadsAloud =>
+      'Wymaga urządzenia, które potrafi czytać na głos';
 
   // Comics (#1420).
   @override

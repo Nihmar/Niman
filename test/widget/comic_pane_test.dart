@@ -51,7 +51,11 @@ final class _Store implements PositionStore, ComicChoiceStore {
   Future<BookLocation?> read(String key) async => places[key];
 
   @override
-  Future<void> write(String key, BookLocation location) async {
+  Future<void> write(
+    String key,
+    BookLocation location, {
+    double? progress,
+  }) async {
     places[key] = location;
     writes.add(location);
   }

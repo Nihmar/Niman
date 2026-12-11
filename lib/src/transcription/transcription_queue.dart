@@ -8,6 +8,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/transcription/clip_preparation.dart';
 import 'package:niman/src/transcription/speech_transcriber.dart';
 import 'package:niman/src/transcription/system_audio_decoder.dart';
+import 'package:niman/src/transcription/timed_transcript.dart';
 import 'package:niman/src/transcription/transcription_job.dart';
 import 'package:niman/src/transcription/transcription_model.dart';
 import 'package:niman/src/transcription/transcription_models.dart';
@@ -254,7 +255,7 @@ final class TranscriptionQueue extends ChangeNotifier {
           _notify();
         },
       );
-      final raw = await _transcriber.transcribe(
+      final result = await _transcriber.transcribe(
         model: job.model,
         audioPath: prepared.path,
         language: job.language,
@@ -268,7 +269,11 @@ final class TranscriptionQueue extends ChangeNotifier {
       if (prepared.lengthMs > 0) {
         _realTimeFactor[job.model.id] = wallMs / prepared.lengthMs;
       }
-      final text = cleanTranscript(raw);
+      final raw = result.text;
+      // One line a segment, each with the time it starts at, where the
+      // engine said; else the text as one paragraph.
+      final timed = timedTranscript(result.segments);
+      final text = timed.isEmpty ? cleanTranscript(raw) : timed;
       final rtf = prepared.lengthMs == 0
           ? '-'
           : (wallMs / prepared.lengthMs).toStringAsFixed(2);

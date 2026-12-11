@@ -15,6 +15,8 @@
 library;
 
 import 'package:meta/meta.dart';
+import 'package:niman/src/annotations/annotation_gather.dart'
+    show gatheredRegions;
 import 'package:niman/src/core/percent.dart';
 import 'package:niman/src/editor/outline.dart';
 import 'package:niman/src/links/parser.dart';
@@ -36,8 +38,9 @@ final class AnnotationMark {
     this.highlight,
     this.end,
     this.quote = '',
-    this.comment = '',
     this.label,
+    this.passage = '',
+    this.comment = '',
   });
 
   /// The companion note, library-relative.
@@ -63,13 +66,18 @@ final class AnnotationMark {
   /// annotation's when it quotes one; empty for one that quotes none.
   final String quote;
 
-  /// What the reader said under an annotation's quote (#1485); empty for a
-  /// highlight, which says nothing, and for an annotation with no comment.
-  final String comment;
-
   /// What its link shows, `Dune, p. 34`: the place's name, for a heading
   /// or a link to it.
   final String? label;
+
+  /// The passage the mark quotes, an annotation's too (#1474); empty for a
+  /// page or an area annotated whole.
+  final String passage;
+
+  /// What an annotation says of its place (#1474, #1485), as the note has it
+  /// below the link; empty for a highlight, which says nothing, and for an
+  /// annotation with no comment.
+  final String comment;
 
   /// Whether this is a highlight rather than an annotation.
   bool get isHighlight => highlight != null;
@@ -84,8 +92,9 @@ final class AnnotationMark {
       other.highlight == highlight &&
       other.end == end &&
       other.quote == quote &&
-      other.comment == comment &&
-      other.label == label;
+      other.label == label &&
+      other.passage == passage &&
+      other.comment == comment;
 
   @override
   int get hashCode => Object.hash(
@@ -96,8 +105,9 @@ final class AnnotationMark {
     highlight,
     end,
     quote,
-    comment,
     label,
+    passage,
+    comment,
   );
 
   @override
@@ -119,8 +129,9 @@ typedef AnnotationLink = ({
   HighlightColour? highlight,
   int? end,
   String quote,
-  String comment,
   String? label,
+  String passage,
+  String comment,
 });
 
 /// The links of [text], a note, that point at a place of a file, each with
@@ -131,9 +142,18 @@ typedef AnnotationLink = ({
 /// the offsets here are the ones a caret stands at.
 List<AnnotationLink> annotationLinksIn(String text) {
   final headings = _headingsIn(text);
+  final gathered = gatheredRegions(text);
   final out = <AnnotationLink>[];
+  // Where each mark's link is, and how far an annotation's comment may go.
+  final starts = <int>[];
+  final limits = <int>[];
   var heading = 0;
   for (final link in parseLinks(text)) {
+    // The links of a gathered section (#1474) go back to marks that are
+    // already there: they are not marks themselves.
+    if (gathered.any((r) => link.start >= r.start && link.start < r.end)) {
+      continue;
+    }
     final String target;
     final String? fragment;
     final bool markdown;
@@ -171,23 +191,17 @@ List<AnnotationLink> annotationLinksIn(String text) {
         highlight: highlight,
         end: quote.end,
         quote: quote.text,
-        comment: '',
         label: label,
+        passage: quote.text,
+        comment: '',
       ));
+      starts.add(link.start);
+      limits.add(quote.end);
       continue;
     }
     final section = heading == 0 ? null : headings[heading - 1];
     final lineStart = text.lastIndexOf('\n', link.start) + 1;
-    // An annotation's link closes its quote (`> — [[…]]`, #1485): the quote
-    // above it, and what the reader said under it, up to the next heading.
-    var quoted = '';
-    var said = '';
-    if (_quoteLine.hasMatch(text.substring(lineStart))) {
-      final block = _quoteAround(text, link.start);
-      quoted = block.text;
-      final next = heading < headings.length ? headings[heading].offset : null;
-      said = text.substring(block.end, next ?? text.length).trim();
-    }
+    final quote = _quoteAround(text, link.start);
     out.add((
       target: target,
       markdown: markdown,
@@ -196,13 +210,74 @@ List<AnnotationLink> annotationLinksIn(String text) {
       title: section?.title,
       highlight: null,
       end: null,
-      quote: quoted,
-      comment: said,
+      // An annotation's link that closes a quote (`> — [[…]]`, #1485) quotes
+      // its passage; one on a line of its own quotes none. What the reader
+      // said under it is its comment, read below (`_withComment`).
+      quote: _quoteLine.hasMatch(text.substring(lineStart)) ? quote.text : '',
       label: label,
+      passage: quote.text,
+      comment: '',
     ));
+    starts.add(link.start);
+    limits.add(
+      heading < headings.length ? headings[heading].offset : text.length,
+    );
   }
-  return out;
+  return [
+    for (final (i, link) in out.indexed)
+      if (link.highlight != null)
+        link
+      else
+        _withComment(
+          link,
+          text,
+          _quoteAround(text, starts[i]).end,
+          // To the next heading, or where the next mark's quote begins (a
+          // highlight follows an annotation with no heading of its own), or
+          // a gathered section: whichever comes first.
+          _commentEnd(text, _quoteAround(text, starts[i]).end, [
+            limits[i],
+            // Only a mark that quotes: a link to a place inside the comment
+            // (`see [[Other.pdf#page=1]]`) is part of what was said.
+            if (i + 1 < out.length &&
+                (out[i + 1].highlight != null || out[i + 1].quote.isNotEmpty))
+              _quoteAround(text, starts[i + 1]).start,
+            for (final region in gathered) region.start,
+          ]),
+        ),
+  ];
 }
+
+/// Where a comment that starts at [from] ends: the first of [stops] after it,
+/// else the end of [text].
+int _commentEnd(String text, int from, List<int> stops) {
+  var end = text.length;
+  for (final stop in stops) {
+    if (stop >= from && stop < end) end = stop;
+  }
+  return end;
+}
+
+/// [link], an annotation's, with the text of [text] from [from] to [to] as
+/// its comment (`Annotation.toMarkdown` writes it under the link).
+AnnotationLink _withComment(
+  AnnotationLink link,
+  String text,
+  int from,
+  int to,
+) => (
+  target: link.target,
+  markdown: link.markdown,
+  place: link.place,
+  offset: link.offset,
+  title: link.title,
+  highlight: link.highlight,
+  end: link.end,
+  quote: link.quote,
+  label: link.label,
+  passage: link.passage,
+  comment: from >= to ? '' : text.substring(from, to).trim(),
+);
 
 /// The colour a link's [fragment] gives its highlight, `highlight=green`;
 /// null when it is an annotation's.
@@ -224,7 +299,8 @@ HighlightColour? _highlightIn(String fragment) {
 /// `Annotation.toMarkdown` wrote undone. A link on a line of its own is its
 /// own quote.
 ({int start, int end, String text}) _quoteAround(String text, int at) {
-  int lineStartAt(int offset) => text.lastIndexOf('\n', offset - 1) + 1;
+  int lineStartAt(int offset) =>
+      offset == 0 ? 0 : text.lastIndexOf('\n', offset - 1) + 1;
   int lineEndAt(int offset) {
     final newline = text.indexOf('\n', offset);
     return newline == -1 ? text.length : newline + 1;

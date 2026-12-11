@@ -648,6 +648,8 @@ final class DutchStrings extends Strings {
   @override
   String get audioPause => 'Pauzeren';
   @override
+  String get audioSpeed => 'Afspeelsnelheid';
+  @override
   String get audioEditTitle => 'Titel bewerken';
   @override
   String get audioTitleHint => 'Titel voor deze opname…';
@@ -1161,6 +1163,8 @@ final class DutchStrings extends Strings {
   String get editorFindNextTooltip => 'Volgende match';
   @override
   String get editorFindCloseTooltip => 'Zoekvenster sluiten';
+  @override
+  String get readerFindListTooltip => 'Alle treffers';
   @override
   String get editorFindReplaceModeTooltip => 'Vervangmodus';
   @override
@@ -2528,6 +2532,23 @@ final class DutchStrings extends Strings {
   String get attachmentOpenFailed =>
       'Kon dit bestand niet buiten Niman openen.';
   @override
+  String get pictureEditAction => 'Roteren en bijsnijden';
+  @override
+  String get pictureRotateLeft => 'Naar links roteren';
+  @override
+  String get pictureRotateRight => 'Naar rechts roteren';
+  @override
+  String get pictureSaveCopy => 'Opslaan als kopie';
+  @override
+  String get pictureReplace => 'Origineel vervangen';
+  @override
+  String pictureSaved(String name) => 'Opgeslagen als $name';
+  @override
+  String get pictureReplaced =>
+      'Vervangen. De oude afbeelding staat in de prullenbak.';
+  @override
+  String get pictureEditFailed => 'De afbeelding kon niet worden opgeslagen.';
+  @override
   String get copyPlaceLink => 'Link naar deze plek kopiëren';
   @override
   String get placeLinkCopied => 'Link gekopieerd';
@@ -2984,6 +3005,23 @@ final class DutchStrings extends Strings {
   String get actionResume => 'Hervatten';
   @override
   String get audioTranscribe => 'Transcriberen';
+  @override
+  String get audioTrim => 'Inkorten';
+  @override
+  String get audioTrimWavOnly => 'Alleen WAV-clips kunnen worden ingekort';
+  @override
+  String get audioTrimFailed => 'De clip kon niet worden ingekort.';
+  @override
+  String get audioTrimReplaced =>
+      'Vervangen. De oude clip staat in de prullenbak.';
+  @override
+  String get audioTranscriptNote => 'Transcriptie opslaan als notitie';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name bestaat al. Vervangen?';
+  @override
+  String get audioTranscriptNoteFailed =>
+      'De notitie kon niet worden opgeslagen.';
   @override
   String get audioTranscribeUnsupported => 'Alleen WAV-opnames op dit apparaat';
   @override
@@ -4173,6 +4211,12 @@ final class DutchStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopiëren';
+  @override
+  String get ocrAreaTitle => 'Herkende tekst';
+  @override
+  String get ocrAreaAction => 'Tekst van een gebied';
+  @override
+  String get ocrAreaNothing => 'Geen tekst gevonden.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4365,6 +4409,17 @@ final class DutchStrings extends Strings {
 
   @override
   String get highlightMark => 'Markering';
+  @override
+  String get gatherHighlightsAction => 'Markeringen verzamelen';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Nog niets gemarkeerd of van commentaar voorzien.';
+  @override
+  String get gatherHighlightsKeep => 'Bewaren in de aantekeningennotitie';
+  @override
+  String get gatherHighlightsKept => 'Bewaard in de aantekeningennotitie.';
+  @override
+  String get gatherHighlightsHeading => 'Markeringen';
 
   @override
   String get highlightRemove => 'Markering verwijderen';
@@ -4665,6 +4720,8 @@ final class DutchStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Recent gewijzigd';
+  @override
+  String get homeTileContinueReading => 'Verder lezen';
 
   @override
   String get homeTilePinned => 'Vastgezet';
@@ -4696,6 +4753,8 @@ final class DutchStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Nog geen notities.';
+  @override
+  String get homeReadingEmpty => 'Nog geen boek, strip of PDF begonnen.';
 
   @override
   String get homePinnedEmpty => 'Zet een notitie vast en die verschijnt hier.';
@@ -5852,6 +5911,8 @@ final class DutchStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Vereist de cursor in een taartdiagram, stroomdiagram of '
       'sequentiediagram';
+  @override
+  String get commandNeedReadsAloud => 'Vereist een apparaat dat kan voorlezen';
 
   // Comics (#1420).
   @override

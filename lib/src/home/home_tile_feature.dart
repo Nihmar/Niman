@@ -30,6 +30,7 @@ LibraryFeature? featureOfTile(HomeTileKind kind) => switch (kind) {
   HomeTileKind.randomNote => null,
   HomeTileKind.search => LibraryFeature.search,
   HomeTileKind.study => LibraryFeature.kindFlashcards,
+  HomeTileKind.continueReading => LibraryFeature.readers,
 };
 
 /// The feature an action of [kind] runs, or null for core.
@@ -56,10 +57,20 @@ bool actionKindIsOn(HomeActionKind? kind, Features features) =>
       null => true,
     };
 
-/// [layout] as the Home draws it: a tile whose feature is off is hidden.
+/// [layout] as the Home draws it: a tile whose feature is off is hidden, and
+/// *Continue reading* until something was [reading] (#1473): a card with
+/// nothing in it is not drawn.
 ///
 /// For drawing only — it is never written, so the file keeps the tile.
-HomeLayout homeLayoutUnder(HomeLayout layout, Features features) => HomeLayout([
+HomeLayout homeLayoutUnder(
+  HomeLayout layout,
+  Features features, {
+  bool reading = true,
+}) => HomeLayout([
   for (final t in layout.tiles)
-    if (tileKindIsOn(t.kind, features)) t else t.copyWith(hidden: true),
+    if (tileKindIsOn(t.kind, features) &&
+        (reading || t.kind != HomeTileKind.continueReading))
+      t
+    else
+      t.copyWith(hidden: true),
 ]);

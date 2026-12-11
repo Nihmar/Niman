@@ -587,6 +587,7 @@ final class _NoteViewState extends State<NoteView>
     _parts.previewScroll.removeListener(_parts.place.schedule);
     _parts.sourceScroll.removeListener(_parts.place.schedule);
     _parts.templateCheck.dispose();
+    _parts.readAloud.dispose();
     _parts.saves.cancel();
     _parts.previewTimer?.cancel();
     WidgetsBinding.instance.removeObserver(this);
@@ -821,6 +822,7 @@ final class _NoteViewState extends State<NoteView>
             ),
           ),
         ),
+        _parts.readAloud.player(),
         if (!kindBody && !widget.zen)
           NoteFooter(
             column: widget.options.noteColumn,

@@ -10,6 +10,9 @@ import 'package:path/path.dart' as p;
 
 /// One verb of the book sheet, in the order the sheet lists them.
 enum EpubBookAction {
+  /// Finds words in the book (#1498).
+  find(Icons.search, 0),
+
   /// Reads the book aloud (#1276).
   readAloud(Icons.record_voice_over_outlined, 0),
 
@@ -21,6 +24,9 @@ enum EpubBookAction {
 
   /// Copies a link to the place being read (#282).
   copyLink(Icons.link, 1),
+
+  /// Gathers the book's highlights and annotations (#1474).
+  gather(Icons.format_quote_outlined, 1),
 
   /// Converts the book into notes (#1138).
   convert(Icons.note_add_outlined, 1),
@@ -38,10 +44,12 @@ enum EpubBookAction {
 
   /// The verb's name.
   String get label => switch (this) {
+    EpubBookAction.find => AppStrings.editorFindHint,
     EpubBookAction.readAloud => AppStrings.readAloud,
     EpubBookAction.annotate => AppStrings.annotateAction,
     EpubBookAction.look => AppStrings.epubLookTitle,
     EpubBookAction.copyLink => AppStrings.copyPlaceLink,
+    EpubBookAction.gather => AppStrings.gatherHighlightsAction,
     EpubBookAction.convert => AppStrings.convertAction,
     EpubBookAction.openOutside => AppStrings.openInDefaultApp,
   };

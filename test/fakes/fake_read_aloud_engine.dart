@@ -11,6 +11,8 @@ typedef FakeUtterance = ({int id, String text, bool flush, double rate});
 final class FakeReadAloudEngine implements ReadAloudEngine {
   /// An engine whose language has a voice unless [available] is false.
   new({this.available = true, this.voiceNames = const ['a', 'b']});
+  @override
+  bool get hasSettings => true;
 
   /// Whether the book's language has a voice.
   final bool available;
@@ -23,6 +25,11 @@ final class FakeReadAloudEngine implements ReadAloudEngine {
 
   /// Everything handed over, in order.
   final List<FakeUtterance> spoken = [];
+
+  /// The language each utterance was asked in, in order, and each one the
+  /// voices were asked for.
+  final List<String?> languages = [];
+  final List<String?> voicesAsked = [];
 
   /// How many times it was stopped, opened its settings, and hidden.
   int stops = 0;
@@ -56,17 +63,23 @@ final class FakeReadAloudEngine implements ReadAloudEngine {
     required double rate,
     String? voice,
     String? language,
-  }) async => spoken.add((id: id, text: text, flush: flush, rate: rate));
+  }) async {
+    languages.add(language);
+    spoken.add((id: id, text: text, flush: flush, rate: rate));
+  }
 
   @override
   Future<void> stop() async => stops++;
 
   @override
-  Future<ReadAloudVoices> voices(String? language) async => (
-    languageName: 'English',
-    available: available,
-    voices: [for (final name in voiceNames) (name: name, network: false)],
-  );
+  Future<ReadAloudVoices> voices(String? language) async {
+    voicesAsked.add(language);
+    return (
+      languageName: 'English',
+      available: available,
+      voices: [for (final name in voiceNames) (name: name, network: false)],
+    );
+  }
 
   @override
   Future<void> sample(

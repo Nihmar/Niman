@@ -965,18 +965,38 @@ its left edge drags to make it wider or narrower, like the tree's edge.
 It stops growing before the note gets narrower than 360 px, and it
 keeps its width for the next launch.
 
+## Trimming a voice clip
+
+On every platform, the same: a **WAV** clip (what the app records) is trimmed
+in the audio note's ⋮ menu. A clip of another format (`.mp3`, `.m4a`, `.ogg`,
+…) cannot be: the app has neither a decoder nor an encoder for them on every
+platform, so the entry is there, greyed, and says so. It is no platform's
+gap alone.
+
 ## Reading a book aloud
 
-**Android only, for now** — a decision, not an omission (#1276). A book is
-read aloud there with the device's own text-to-speech engine
-(`android.speech.tts.TextToSpeech`, the one TalkBack speaks with; Niman
-adds no library and downloads no voice), under a media notification and
-the lock screen's controls — see
-[organization](organization.md#files-that-are-not-notes). iOS and macOS
-(AVSpeechSynthesizer), Windows (the system's speech API) and Linux
-(speech-dispatcher) all have an engine of their own and may get read
-aloud **later**; until then *Read aloud* is not on the book's row or in
-its sheet there.
+A book is read aloud on every platform (#1276, #1475), and a note too
+([editing](editing.md#read-aloud), #1476: the same voices, in the same way), with the system's own
+speech and a voice downloaded by Niman nowhere — see
+[organization](organization.md#files-that-are-not-notes):
+
+- **Android**: the device's text-to-speech engine
+  (`android.speech.tts.TextToSpeech`, the one TalkBack speaks with), under a
+  media notification and the lock screen's controls; the voice sheet leads to
+  Android's text-to-speech settings.
+- **iOS and macOS**: AVSpeechSynthesizer, and **Windows**: the system's
+  speech API, through the `flutter_tts` plugin. The reading goes on while
+  Niman is in front; there is no notification or lock-screen control, and no
+  settings page to send you to: the voices are the ones the system has
+  (Settings → Accessibility → Spoken Content on a Mac or an iPhone, Settings
+  → Time & language → Speech on Windows). The voice sheet lists them when
+  the system says which there are, and reads with its default when it does
+  not. These three are not tried on a device yet.
+- **Linux**: speech-dispatcher, through its `spd-say` command, which has to
+  be installed (`speech-dispatcher`, with a module such as `espeak-ng`). With
+  none, the reading pauses at the first sentence, unable to speak.
+
+Pausing keeps the sentence and playing says it again, as on Android.
 
 ## Where an export's dialog opens
 

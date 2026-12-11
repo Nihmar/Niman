@@ -643,6 +643,8 @@ final class SlovakStrings extends Strings {
   @override
   String get audioPause => 'Pozastaviť';
   @override
+  String get audioSpeed => 'Rýchlosť prehrávania';
+  @override
   String get audioEditTitle => 'Upraviť názov';
   @override
   String get audioTitleHint => 'Názov tejto nahrávky…';
@@ -1153,6 +1155,8 @@ final class SlovakStrings extends Strings {
   String get editorFindNextTooltip => 'Nasledujúci výsledok';
   @override
   String get editorFindCloseTooltip => 'Zavrieť vyhľadávanie';
+  @override
+  String get readerFindListTooltip => 'Všetky zhody';
   @override
   String get editorFindReplaceModeTooltip => 'Režim nahradzovania';
   @override
@@ -2492,6 +2496,22 @@ final class SlovakStrings extends Strings {
   String get attachmentOpenFailed =>
       'Tento súbor sa nepodarilo otvoriť mimo Nimanu.';
   @override
+  String get pictureEditAction => 'Otočiť a orezať';
+  @override
+  String get pictureRotateLeft => 'Otočiť doľava';
+  @override
+  String get pictureRotateRight => 'Otočiť doprava';
+  @override
+  String get pictureSaveCopy => 'Uložiť ako kópiu';
+  @override
+  String get pictureReplace => 'Nahradiť originál';
+  @override
+  String pictureSaved(String name) => 'Uložené ako $name';
+  @override
+  String get pictureReplaced => 'Nahradené. Pôvodný obrázok je v koši.';
+  @override
+  String get pictureEditFailed => 'Obrázok sa nepodarilo uložiť.';
+  @override
   String get copyPlaceLink => 'Kopírovať odkaz na toto miesto';
   @override
   String get placeLinkCopied => 'Odkaz skopírovaný';
@@ -2943,6 +2963,21 @@ final class SlovakStrings extends Strings {
   String get actionResume => 'Pokračovať';
   @override
   String get audioTranscribe => 'Prepísať';
+  @override
+  String get audioTrim => 'Skrátiť';
+  @override
+  String get audioTrimWavOnly => 'Skrátiť sa dajú len klipy WAV';
+  @override
+  String get audioTrimFailed => 'Klip sa nepodarilo skrátiť.';
+  @override
+  String get audioTrimReplaced => 'Nahradené. Pôvodný klip je v koši.';
+  @override
+  String get audioTranscriptNote => 'Uložiť prepis ako poznámku';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name už existuje. Nahradiť?';
+  @override
+  String get audioTranscriptNoteFailed => 'Poznámku sa nepodarilo uložiť.';
   @override
   String get audioTranscribeUnsupported => 'V tomto zariadení len nahrávky WAV';
   @override
@@ -4133,6 +4168,12 @@ final class SlovakStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopírovať';
+  @override
+  String get ocrAreaTitle => 'Rozpoznaný text';
+  @override
+  String get ocrAreaAction => 'Text oblasti';
+  @override
+  String get ocrAreaNothing => 'Nebol nájdený žiadny text.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4321,6 +4362,17 @@ final class SlovakStrings extends Strings {
 
   @override
   String get highlightMark => 'Zvýraznenie';
+  @override
+  String get gatherHighlightsAction => 'Zhromaždiť zvýraznenia';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Zatiaľ nie je nič zvýraznené ani okomentované.';
+  @override
+  String get gatherHighlightsKeep => 'Uložiť do poznámky s anotáciami';
+  @override
+  String get gatherHighlightsKept => 'Uložené do poznámky s anotáciami.';
+  @override
+  String get gatherHighlightsHeading => 'Zvýraznenia';
 
   @override
   String get highlightRemove => 'Odstrániť zvýraznenie';
@@ -4622,6 +4674,8 @@ final class SlovakStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nedávno upravené';
+  @override
+  String get homeTileContinueReading => 'Pokračovať v čítaní';
 
   @override
   String get homeTilePinned => 'Pripnuté';
@@ -4653,6 +4707,9 @@ final class SlovakStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Zatiaľ žiadne poznámky.';
+  @override
+  String get homeReadingEmpty =>
+      'Zatiaľ nebola začatá žiadna kniha, komiks ani PDF.';
 
   @override
   String get homePinnedEmpty => 'Pripnite poznámku a zobrazí sa tu.';
@@ -5813,6 +5870,9 @@ final class SlovakStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Vyžaduje kurzor v koláčovom diagrame, vývojovom diagrame alebo diagrame '
       'sekvencie';
+  @override
+  String get commandNeedReadsAloud =>
+      'Vyžaduje zariadenie, ktoré vie čítať nahlas';
 
   // Comics (#1420).
   @override

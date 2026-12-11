@@ -439,6 +439,9 @@ void main() {
       await openAlpha(tester);
       await tester.tap(find.byKey(const Key('note-menu')));
       await settle(tester);
+      // The menu is as long as its entries: the last ones are scrolled to.
+      await tester.ensureVisible(find.byKey(const Key('note-menu-palette')));
+      await tester.pump();
       await tester.tap(find.byKey(const Key('note-menu-palette')));
       await settle(tester);
       expect(palette, findsOne);

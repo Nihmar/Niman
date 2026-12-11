@@ -646,6 +646,8 @@ final class BosnianStrings extends Strings {
   @override
   String get audioPause => 'Pauza';
   @override
+  String get audioSpeed => 'Brzina reprodukcije';
+  @override
   String get audioEditTitle => 'Uredi naslov';
   @override
   String get audioTitleHint => 'Naslov ovog snimka…';
@@ -1154,6 +1156,8 @@ final class BosnianStrings extends Strings {
   String get editorFindNextTooltip => 'Sljedeće podudaranje';
   @override
   String get editorFindCloseTooltip => 'Zatvori pretragu';
+  @override
+  String get readerFindListTooltip => 'Sva podudaranja';
   @override
   String get editorFindReplaceModeTooltip => 'Način zamjene';
   @override
@@ -2491,6 +2495,22 @@ final class BosnianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Ovu datoteku nije bilo moguće otvoriti izvan Nimana.';
   @override
+  String get pictureEditAction => 'Rotiraj i izreži';
+  @override
+  String get pictureRotateLeft => 'Rotiraj ulijevo';
+  @override
+  String get pictureRotateRight => 'Rotiraj udesno';
+  @override
+  String get pictureSaveCopy => 'Spremi kao kopiju';
+  @override
+  String get pictureReplace => 'Zamijeni original';
+  @override
+  String pictureSaved(String name) => 'Spremljeno kao $name';
+  @override
+  String get pictureReplaced => 'Zamijenjeno. Stara slika je u smeću.';
+  @override
+  String get pictureEditFailed => 'Slika se nije mogla spremiti.';
+  @override
   String get copyPlaceLink => 'Kopiraj vezu na ovo mjesto';
   @override
   String get placeLinkCopied => 'Veza je kopirana';
@@ -2951,6 +2971,21 @@ final class BosnianStrings extends Strings {
   String get actionResume => 'Nastavi';
   @override
   String get audioTranscribe => 'Transkribuj';
+  @override
+  String get audioTrim => 'Skrati';
+  @override
+  String get audioTrimWavOnly => 'Mogu se skratiti samo WAV isječci';
+  @override
+  String get audioTrimFailed => 'Isječak se nije mogao skratiti.';
+  @override
+  String get audioTrimReplaced => 'Zamijenjeno. Stari isječak je u smeću.';
+  @override
+  String get audioTranscriptNote => 'Spremi transkript kao bilješku';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name već postoji. Zamijeniti?';
+  @override
+  String get audioTranscriptNoteFailed => 'Bilješka se nije mogla spremiti.';
   @override
   String get audioTranscribeUnsupported => 'Na ovom uređaju samo WAV snimci';
   @override
@@ -4145,6 +4180,12 @@ final class BosnianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopiraj';
+  @override
+  String get ocrAreaTitle => 'Prepoznati tekst';
+  @override
+  String get ocrAreaAction => 'Tekst područja';
+  @override
+  String get ocrAreaNothing => 'Tekst nije pronađen.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4331,6 +4372,17 @@ final class BosnianStrings extends Strings {
 
   @override
   String get highlightMark => 'Isticanje';
+  @override
+  String get gatherHighlightsAction => 'Prikupi istaknuto';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Još ništa nije istaknuto ni komentarisano.';
+  @override
+  String get gatherHighlightsKeep => 'Zadrži u bilješci s komentarima';
+  @override
+  String get gatherHighlightsKept => 'Zadržano u bilješci s komentarima.';
+  @override
+  String get gatherHighlightsHeading => 'Istaknuto';
 
   @override
   String get highlightRemove => 'Ukloni isticanje';
@@ -4631,6 +4683,8 @@ final class BosnianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Nedavno izmijenjeno';
+  @override
+  String get homeTileContinueReading => 'Nastavi čitanje';
 
   @override
   String get homeTilePinned => 'Zakačeno';
@@ -4662,6 +4716,9 @@ final class BosnianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Još nema bilješki.';
+  @override
+  String get homeReadingEmpty =>
+      'Još nije započeta nijedna knjiga, strip ili PDF.';
 
   @override
   String get homePinnedEmpty => 'Zakači bilješku i pojavit će se ovdje.';
@@ -5804,6 +5861,8 @@ final class BosnianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Zahtijeva kursor u kružnom dijagramu, dijagramu toka ili dijagramu '
       'sekvence';
+  @override
+  String get commandNeedReadsAloud => 'Treba uređaj koji može čitati naglas';
 
   // Comics (#1420).
   @override

@@ -603,6 +603,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get audioPause => '一時停止';
   @override
+  String get audioSpeed => '再生速度';
+  @override
   String get audioEditTitle => 'タイトルを編集';
   @override
   String get audioTitleHint => 'この録音のタイトル…';
@@ -1090,6 +1092,8 @@ final class JapaneseStrings extends Strings {
   String get editorFindNextTooltip => '次の一致';
   @override
   String get editorFindCloseTooltip => '検索を閉じる';
+  @override
+  String get readerFindListTooltip => 'すべての一致';
   @override
   String get editorFindReplaceModeTooltip => '置換モード';
   @override
@@ -2332,6 +2336,22 @@ final class JapaneseStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'このファイルを Niman の外で開けませんでした。';
   @override
+  String get pictureEditAction => '回転とトリミング';
+  @override
+  String get pictureRotateLeft => '左に回転';
+  @override
+  String get pictureRotateRight => '右に回転';
+  @override
+  String get pictureSaveCopy => 'コピーとして保存';
+  @override
+  String get pictureReplace => '元の画像を置き換える';
+  @override
+  String pictureSaved(String name) => '$name として保存しました';
+  @override
+  String get pictureReplaced => '置き換えました。元の画像はゴミ箱にあります。';
+  @override
+  String get pictureEditFailed => '画像を保存できませんでした。';
+  @override
   String get copyPlaceLink => 'この位置へのリンクをコピー';
   @override
   String get placeLinkCopied => 'リンクをコピーしました';
@@ -2744,6 +2764,20 @@ final class JapaneseStrings extends Strings {
   String get actionResume => '再開';
   @override
   String get audioTranscribe => '文字起こし';
+  @override
+  String get audioTrim => 'トリミング';
+  @override
+  String get audioTrimWavOnly => 'トリミングできるのはWAVクリップだけです';
+  @override
+  String get audioTrimFailed => 'クリップをトリミングできませんでした。';
+  @override
+  String get audioTrimReplaced => '置き換えました。元のクリップはゴミ箱にあります。';
+  @override
+  String get audioTranscriptNote => '文字起こしをノートとして保存';
+  @override
+  String audioTranscriptNoteExists(String name) => '$name はすでにあります。置き換えますか？';
+  @override
+  String get audioTranscriptNoteFailed => 'ノートを保存できませんでした。';
   @override
   String get audioTranscribeUnsupported => 'このデバイスでは WAV 録音のみ対応';
   @override
@@ -3791,6 +3825,12 @@ final class JapaneseStrings extends Strings {
 
   @override
   String get ocrCopyText => 'コピー';
+  @override
+  String get ocrAreaTitle => '認識されたテキスト';
+  @override
+  String get ocrAreaAction => '範囲のテキスト';
+  @override
+  String get ocrAreaNothing => 'テキストが見つかりませんでした。';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -3968,6 +4008,16 @@ final class JapaneseStrings extends Strings {
 
   @override
   String get highlightMark => 'ハイライト';
+  @override
+  String get gatherHighlightsAction => 'ハイライトをまとめる';
+  @override
+  String get gatherHighlightsEmpty => 'ハイライトや注釈はまだありません。';
+  @override
+  String get gatherHighlightsKeep => '注釈ノートに保存';
+  @override
+  String get gatherHighlightsKept => '注釈ノートに保存しました。';
+  @override
+  String get gatherHighlightsHeading => 'ハイライト';
 
   @override
   String get highlightRemove => 'ハイライトを削除';
@@ -4247,6 +4297,8 @@ final class JapaneseStrings extends Strings {
 
   @override
   String get homeTileRecent => '最近変更';
+  @override
+  String get homeTileContinueReading => '続きを読む';
 
   @override
   String get homeTilePinned => 'ピン留め';
@@ -4278,6 +4330,8 @@ final class JapaneseStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'まだノートがありません。';
+  @override
+  String get homeReadingEmpty => 'まだ読み始めた本、コミック、PDFはありません。';
 
   @override
   String get homePinnedEmpty => 'ノートをピン留めするとここに表示されます。';
@@ -5342,6 +5396,8 @@ final class JapaneseStrings extends Strings {
       'ビジュアルエディタは、この図を描かれているとおりに書き戻せませんでした。';
   @override
   String get commandNeedDiagramAtCaret => '円グラフ、フローチャート、シーケンス図の中にカーソルが必要です';
+  @override
+  String get commandNeedReadsAloud => '読み上げに対応した端末が必要です';
 
   // Comics (#1420).
   @override

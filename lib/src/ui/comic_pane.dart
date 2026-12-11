@@ -25,6 +25,7 @@ import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/comic_pane_state.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/full_screen.dart';
+import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -50,6 +51,7 @@ final class ComicPane extends StatefulWidget {
     this.linkType = LinkType.wikilink,
     this.onAnnotate,
     this.marks,
+    this.ocr,
     this.fullScreen,
     super.key,
   });
@@ -101,6 +103,10 @@ final class ComicPane extends StatefulWidget {
   /// Where the library's files were annotated (#285): the comic's pages and
   /// areas that were are marked; null marks nothing.
   final AnnotationMarkSource? marks;
+
+  /// Whether text recognition is offered (#1479): its presence is what
+  /// says so, the comic reads a page or an area with the app's own engine.
+  final OcrFileActions? ocr;
 
   /// What holds the screen (#621): a comic's pane, over the shell with the
   /// system's bars or without them, or null. The shell holds it, to take the

@@ -12,6 +12,7 @@ abstract interface class PositionStore {
   /// the entry does not read.
   Future<BookLocation?> read(String key);
 
-  /// Records that the document under [key] was left at [location].
-  Future<void> write(String key, BookLocation location);
+  /// Records that the document under [key] was left at [location], with how
+  /// far through it that is ([progress], 0 to 1) when the reader knows (#1473).
+  Future<void> write(String key, BookLocation location, {double? progress});
 }

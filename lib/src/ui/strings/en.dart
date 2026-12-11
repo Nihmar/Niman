@@ -639,6 +639,8 @@ final class EnglishStrings extends Strings {
   @override
   String get audioPause => 'Pause';
   @override
+  String get audioSpeed => 'Playback speed';
+  @override
   String get audioEditTitle => 'Edit title';
   @override
   String get audioTitleHint => 'Title this recording…';
@@ -1144,6 +1146,8 @@ final class EnglishStrings extends Strings {
   String get editorFindNextTooltip => 'Next match';
   @override
   String get editorFindCloseTooltip => 'Close find';
+  @override
+  String get readerFindListTooltip => 'All matches';
   @override
   String get editorFindReplaceModeTooltip => 'Replace mode';
   @override
@@ -2469,6 +2473,22 @@ final class EnglishStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'Could not open this file outside Niman.';
   @override
+  String get pictureEditAction => 'Rotate and crop';
+  @override
+  String get pictureRotateLeft => 'Rotate left';
+  @override
+  String get pictureRotateRight => 'Rotate right';
+  @override
+  String get pictureSaveCopy => 'Save as a copy';
+  @override
+  String get pictureReplace => 'Replace the original';
+  @override
+  String pictureSaved(String name) => 'Saved as $name';
+  @override
+  String get pictureReplaced => 'Replaced. The old picture is in the trash.';
+  @override
+  String get pictureEditFailed => 'The picture could not be saved.';
+  @override
   String get copyPlaceLink => 'Copy link to this place';
   @override
   String get placeLinkCopied => 'Link copied';
@@ -2915,6 +2935,21 @@ final class EnglishStrings extends Strings {
   String get actionResume => 'Resume';
   @override
   String get audioTranscribe => 'Transcribe';
+  @override
+  String get audioTrim => 'Trim';
+  @override
+  String get audioTrimWavOnly => 'Only WAV clips can be trimmed';
+  @override
+  String get audioTrimFailed => 'The clip could not be trimmed.';
+  @override
+  String get audioTrimReplaced => 'Replaced. The old clip is in the trash.';
+  @override
+  String get audioTranscriptNote => 'Save the transcript as a note';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name already exists. Replace it?';
+  @override
+  String get audioTranscriptNoteFailed => 'The note could not be saved.';
   @override
   String get audioTranscribeUnsupported => 'Only WAV recordings on this device';
   @override
@@ -4072,6 +4107,12 @@ final class EnglishStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Copy';
+  @override
+  String get ocrAreaTitle => 'Recognized text';
+  @override
+  String get ocrAreaAction => 'Text of an area';
+  @override
+  String get ocrAreaNothing => 'No text found.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4261,6 +4302,16 @@ final class EnglishStrings extends Strings {
 
   @override
   String get highlightMark => 'Highlight';
+  @override
+  String get gatherHighlightsAction => 'Gather highlights';
+  @override
+  String get gatherHighlightsEmpty => 'Nothing highlighted or annotated yet.';
+  @override
+  String get gatherHighlightsKeep => 'Keep in the annotation note';
+  @override
+  String get gatherHighlightsKept => 'Kept in the annotation note.';
+  @override
+  String get gatherHighlightsHeading => 'Highlights';
 
   @override
   String get highlightRemove => 'Remove highlight';
@@ -4554,6 +4605,8 @@ final class EnglishStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Recently modified';
+  @override
+  String get homeTileContinueReading => 'Continue reading';
 
   @override
   String get homeTilePinned => 'Pinned';
@@ -4585,6 +4638,8 @@ final class EnglishStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'No notes yet.';
+  @override
+  String get homeReadingEmpty => 'No book, comic or PDF started yet.';
 
   @override
   String get homePinnedEmpty => 'Pin a note and it shows here.';
@@ -5712,6 +5767,8 @@ final class EnglishStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Needs the caret in a pie chart, flowchart or sequence diagram';
+  @override
+  String get commandNeedReadsAloud => 'Needs a device that can read aloud';
 
   // Comics (#1420).
   @override

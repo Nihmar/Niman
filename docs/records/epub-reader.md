@@ -73,7 +73,17 @@ Read the EPUB with what the app has, draw it with the app's read view.
   is bounded (#1311, `epub_picture_cache.dart`): each read marks its folder
   as used (`.used`, a file whose time says when), and `openEpub` prunes
   after the book is read, on the reader's isolate, the least recently used
-  folders past 512 MiB or 200 books, the one in use never. Links into the
+  folders past 512 MiB or 200 books, the one in use never. The converted
+  book is kept in that folder too (#1481, `epub_document_cache.dart`): the
+  text, the contents, the links and the chapters as `document.json`, written
+  atomically after the first read, read by `openEpub` before the zip is
+  opened, so a long book reopens without being converted again. Another
+  size or time is another folder, so a changed book reads nothing of the
+  old one; a file that does not read, a version other than
+  `epubConversionVersion` (raised whenever the conversion's output would
+  change, and pinned by `epub_document_cache_test.dart`) or a picture gone
+  from the folder is no cache, and the book is converted and the file
+  written anew. It is outside the library and never synced. Links into the
   book named `epub-link:N`
   (`EpubDocument.lineOfLink`), external ones (`http:`, `mailto:`…) kept
   as they are.
@@ -191,11 +201,48 @@ Tests: `test/unit/epub_progress_test.dart`,
 progress line's test the screen reader's increase and decrease. The mockups and what was
 decided with them: [docs/design/book-progress](../design/book-progress/README.md).
 
+## Find in the book (#1498)
+
+The book is one Markdown text, so its find is the note's: `FindMatcher`
+(`markdown/edit/find_matcher.dart`) run over the book's paragraphs, not over
+the Markdown. What it searches is the text the read view lays out, so a hit's
+characters are the ones the view marks: `BookText` (`epub/book_text.dart`)
+scans the book into blocks and reads each with `ReadParser`, as the read view
+does, and keeps the text of every heading, paragraph, list item and quote
+(`readableLeaves`, shared with the voice) in one string, with the line each
+block opens on. It is made once per book on an isolate, when the first query
+is asked, and every query runs `findInBook` over it on an isolate too
+(`Isolate.run`; the string and three typed lists hand over cheaply). A hit
+is a paragraph and its characters; at most `bookFindLimit` (5000) are kept.
+
+`EpubFind` (`ui/epub_find.dart`) is what the pane holds: the query rests
+`epubFindDelay` before it is searched, an answer to a query changed meanwhile
+is dropped, the first hit is the first at or below the top of the view, and
+next/previous wrap. Its marks are `BlockMark`s, as the voice's sentence is: the
+hit's characters where the block is only that text (a heading, a paragraph),
+the whole block for an item of a list or a quote, and the current hit pink
+over the others' yellow. The bar is the PDF's (`ui/reader_find_bar.dart`),
+with a list button that opens `EpubFindResults`: hits under the contents entry
+they fall under, a snippet of 40 characters either side, cut at a word.
+Code blocks and tables are not searched.
+
 ## Read aloud (#1276)
 
-Android only, for now (`docs/user/platforms.md`): the other platforms have
-no `ReadAloudEngine` (`ReadAloudEngine.platform` is null) and the row has
-no button.
+Every platform has an engine (`ReadAloudEngine.platform`, #1475;
+`docs/user/platforms.md`). Android's is its own service below; iOS, macOS,
+Windows and Linux go through `QueuedReadAloudEngine`
+(`epub_read_aloud_queue.dart`): the queue, the utterance ids and the events
+the reading is written against live in Dart, over a `SpeechBackend` that
+speaks one sentence and says when it is over — `FlutterTtsBackend` on iOS,
+macOS and Windows (`flutter_tts`, `awaitSpeakCompletion`; the speed is
+`0.5 x rate`, the plugin's scale having 0.5 as normal) and
+`SpeechDispatcherBackend` on Linux (`spd-say -w`, stopped by `spd-say -S`,
+the speed `(rate - 1) x 100`). A platform that does not list its voices
+still reads with its default. There is no notification, no remote command
+and no settings page there (`ReadAloudEngine.hasSettings`), so the voice
+sheet leaves those out. None of the three native paths has run on a device
+yet; `test/unit/read_aloud_system_test.dart` runs the queue and the
+mappings over fakes.
 
 - `lib/src/epub/read_aloud_text.dart` — what is spoken, off the blocks the
   read view draws (`MarkdownReadViewState.readBlocks`): a heading's or a
@@ -211,6 +258,14 @@ no button.
   chapters read when reached (two kept), the place told back
   (`onSpoken` → `ReadingTracker.moved`). Pause is a stop that keeps the
   sentence. The pace and the voice last picked are kept for the session.
+- `lib/src/ui/read_aloud_host.dart` — `ReadAloudHost`, what a pane holds of a
+  reading (#1476): the text's parts, its paragraphs, the view followed, the bar
+  and the way back to the voice, over any text; `epub_read_aloud_host.dart`
+  is a book's, over its chapters and the blocks of its read view. A note is
+  read the same way (`ui/note_read_aloud.dart`, `reading/note_read_aloud_text.dart`:
+  the blocks scanned without a view, in parts of about 400 lines; the
+  language from `frontmatter/note_language.dart`). The reading is a snapshot
+  of the note, stopped when its buffer's revision moves.
 - `lib/src/ui/epub_read_aloud_engine.dart` — the engine's seam and the
   `niman/read_aloud` channel; `epub_read_aloud_host.dart` — what the pane
   holds: the no-voice dialog, the mark, following until a drag
@@ -482,5 +537,6 @@ actions' place with no progress), `test/widget/epub_controls_test.dart`,
 
 ## Later, maybe
 
-- A chapter-per-scan cache if very long books open slowly: today every
-  open converts the whole book on an isolate.
+- A chapter-per-scan cache is not needed once the converted book is kept
+  (#1481, above): a book changed on disk is another folder, so a chapter
+  never outlives the book it was converted from.

@@ -596,6 +596,8 @@ final class ChineseStrings extends Strings {
   @override
   String get audioPause => '暂停';
   @override
+  String get audioSpeed => '播放速度';
+  @override
   String get audioEditTitle => '编辑标题';
   @override
   String get audioTitleHint => '为这段录音添加标题…';
@@ -1078,6 +1080,8 @@ final class ChineseStrings extends Strings {
   String get editorFindNextTooltip => '下一个匹配';
   @override
   String get editorFindCloseTooltip => '关闭查找';
+  @override
+  String get readerFindListTooltip => '所有匹配项';
   @override
   String get editorFindReplaceModeTooltip => '替换模式';
   @override
@@ -2277,6 +2281,22 @@ final class ChineseStrings extends Strings {
   @override
   String get attachmentOpenFailed => '无法在 Niman 之外打开此文件。';
   @override
+  String get pictureEditAction => '旋转并裁剪';
+  @override
+  String get pictureRotateLeft => '向左旋转';
+  @override
+  String get pictureRotateRight => '向右旋转';
+  @override
+  String get pictureSaveCopy => '另存为副本';
+  @override
+  String get pictureReplace => '替换原图';
+  @override
+  String pictureSaved(String name) => '已另存为 $name';
+  @override
+  String get pictureReplaced => '已替换。旧图片在回收站中。';
+  @override
+  String get pictureEditFailed => '无法保存图片。';
+  @override
   String get copyPlaceLink => '复制指向此处的链接';
   @override
   String get placeLinkCopied => '链接已复制';
@@ -2678,6 +2698,20 @@ final class ChineseStrings extends Strings {
   String get actionResume => '继续';
   @override
   String get audioTranscribe => '转写';
+  @override
+  String get audioTrim => '裁剪';
+  @override
+  String get audioTrimWavOnly => '只能裁剪 WAV 剪辑';
+  @override
+  String get audioTrimFailed => '无法裁剪剪辑。';
+  @override
+  String get audioTrimReplaced => '已替换。旧剪辑在回收站中。';
+  @override
+  String get audioTranscriptNote => '将转录保存为笔记';
+  @override
+  String audioTranscriptNoteExists(String name) => '$name 已存在。要替换吗？';
+  @override
+  String get audioTranscriptNoteFailed => '无法保存笔记。';
   @override
   String get audioTranscribeUnsupported => '此设备仅支持 WAV 录音';
   @override
@@ -3690,6 +3724,12 @@ final class ChineseStrings extends Strings {
 
   @override
   String get ocrCopyText => '复制';
+  @override
+  String get ocrAreaTitle => '识别出的文字';
+  @override
+  String get ocrAreaAction => '区域文字';
+  @override
+  String get ocrAreaNothing => '未找到文字。';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -3865,6 +3905,16 @@ final class ChineseStrings extends Strings {
 
   @override
   String get highlightMark => '高亮';
+  @override
+  String get gatherHighlightsAction => '汇总高亮';
+  @override
+  String get gatherHighlightsEmpty => '尚无高亮或批注。';
+  @override
+  String get gatherHighlightsKeep => '保存到批注笔记';
+  @override
+  String get gatherHighlightsKept => '已保存到批注笔记。';
+  @override
+  String get gatherHighlightsHeading => '高亮';
 
   @override
   String get highlightRemove => '移除高亮';
@@ -4142,6 +4192,8 @@ final class ChineseStrings extends Strings {
 
   @override
   String get homeTileRecent => '最近修改';
+  @override
+  String get homeTileContinueReading => '继续阅读';
 
   @override
   String get homeTilePinned => '已置顶';
@@ -4173,6 +4225,8 @@ final class ChineseStrings extends Strings {
 
   @override
   String get homeNotesEmpty => '还没有笔记。';
+  @override
+  String get homeReadingEmpty => '尚未开始阅读任何书籍、漫画或 PDF。';
 
   @override
   String get homePinnedEmpty => '置顶一条笔记，它就会显示在这里。';
@@ -5224,6 +5278,8 @@ final class ChineseStrings extends Strings {
   String get diagramIssueNotEquivalent => '可视化编辑器无法将此图表按绘制的样子原样写回。';
   @override
   String get commandNeedDiagramAtCaret => '需要光标位于饼图、流程图或时序图中';
+  @override
+  String get commandNeedReadsAloud => '需要支持朗读的设备';
 
   // Comics (#1420).
   @override

@@ -76,6 +76,13 @@ final class HomeLayout {
       cell: (x: 2, y: 2, w: 2, h: 1),
       at: 4,
     ),
+    // Drawn only once something was read (#1473): `homeLayoutUnder`.
+    HomeTile(
+      id: 'continueReading',
+      kind: HomeTileKind.continueReading,
+      cell: (x: 2, y: 3, w: 2, h: 1),
+      at: 6,
+    ),
   ]);
 
   /// Every tile the file holds, hidden and unknown ones included.

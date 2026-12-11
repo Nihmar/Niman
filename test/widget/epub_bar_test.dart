@@ -197,6 +197,7 @@ void main() {
 
   group('a wide pane', () {
     const actions = [
+      Key('epub-find-button'),
       Key('epub-contents-button'),
       Key('epub-look-button'),
       Key('read-aloud-button'),
@@ -240,7 +241,7 @@ void main() {
         reason: 'and it takes every pixel the actions leave',
       );
       expect(order.last.right, closeTo(1000 - 12, 1), reason: 'at the end');
-      expect(find.byType(IconButton), findsNWidgets(7));
+      expect(find.byType(IconButton), findsNWidgets(8));
       expect(
         find.byKey(const Key('epub-convert-button')),
         findsNothing,
@@ -260,10 +261,10 @@ void main() {
       expect(lines, hasLength(2));
       final at = rects(tester);
       // Read aloud ends the reading group; the link ends the marking one.
-      expect(lines[0].left, greaterThanOrEqualTo(at[2].right - 1));
-      expect(lines[0].right, lessThanOrEqualTo(at[3].left + 1));
-      expect(lines[1].left, greaterThanOrEqualTo(at[4].right - 1));
-      expect(lines[1].right, lessThanOrEqualTo(at[5].left + 1));
+      expect(lines[0].left, greaterThanOrEqualTo(at[3].right - 1));
+      expect(lines[0].right, lessThanOrEqualTo(at[4].left + 1));
+      expect(lines[1].left, greaterThanOrEqualTo(at[5].right - 1));
+      expect(lines[1].right, lessThanOrEqualTo(at[6].left + 1));
     });
 
     testWidgets("the book's own title, where it gives one", (tester) async {
@@ -290,7 +291,7 @@ void main() {
     ) async {
       await pump(tester, width: 1000, readsAloud: false);
       expect(find.byKey(const Key('read-aloud-button')), findsNothing);
-      expect(find.byType(IconButton), findsNWidgets(6));
+      expect(find.byType(IconButton), findsNWidgets(7));
       expect(find.byType(RowGroupDivider), findsNWidgets(2));
     });
   });
@@ -304,10 +305,12 @@ void main() {
       await pump(tester, width: 400);
       await openSheet(tester);
       expect(entries(tester), [
+        'find',
         'readAloud',
         'annotate',
         'look',
         'copyLink',
+        'gather',
         'convert',
         ...opens,
       ]);
@@ -337,9 +340,11 @@ void main() {
       await pump(tester, width: 400, readsAloud: false);
       await openSheet(tester);
       expect(entries(tester), [
+        'find',
         'annotate',
         'look',
         'copyLink',
+        'gather',
         'convert',
         ...opens,
       ]);
@@ -348,7 +353,7 @@ void main() {
     testWidgets('wide: only what the row does not carry', (tester) async {
       await pump(tester, width: 1000);
       await openSheet(tester);
-      expect(entries(tester), ['convert', ...opens]);
+      expect(entries(tester), ['gather', 'convert', ...opens]);
     });
 
     testWidgets('a pointer gets the menu at the button, without a header', (
@@ -360,7 +365,7 @@ void main() {
         theme: ThemeData(visualDensity: VisualDensity.compact),
       );
       await openSheet(tester);
-      expect(entries(tester), ['convert', ...opens]);
+      expect(entries(tester), ['gather', 'convert', ...opens]);
       expect(find.byKey(const Key('epub-book-sheet-header')), findsNothing);
       expect(find.byType(BottomSheet), findsNothing);
     });
@@ -371,18 +376,22 @@ void main() {
       await pump(tester, width: 400, full: false);
       await openSheet(tester);
       expect(entries(tester), [
+        'find',
         'readAloud',
         'annotate',
         'look',
         'copyLink',
+        'gather',
         'convert',
         ...opens,
       ]);
       for (final entry in [
+        'find',
         'readAloud',
         'annotate',
         'look',
         'copyLink',
+        'gather',
         'convert',
       ]) {
         expect(enabled(tester, entry), isFalse, reason: entry);

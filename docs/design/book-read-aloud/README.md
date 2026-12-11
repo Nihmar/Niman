@@ -20,11 +20,10 @@ ships. How the reader works is
 
 ## Decided with them
 
-- **Android only, for now**, as a decision: iOS and macOS
-  (AVSpeechSynthesizer), Windows (the system's speech API) and Linux
-  (speech-dispatcher) all have an engine, and may get read aloud
-  **later**. Until then the control does not show there, and
-  `docs/user/platforms.md` says so.
+- **Android first**, as a decision: iOS and macOS (AVSpeechSynthesizer),
+  Windows (the system's speech API) and Linux (speech-dispatcher) followed in
+  #1475, with the same controls and the same follow of the sentence, and
+  without the notification (`docs/user/platforms.md`).
 - **The system's engine, not TalkBack**: `android.speech.tts.TextToSpeech`,
   the engine TalkBack speaks with. TalkBack stays the user's own, on or
   off; with it on, the player's controls are labelled like any other. No

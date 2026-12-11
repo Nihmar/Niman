@@ -650,6 +650,8 @@ final class CatalanStrings extends Strings {
   @override
   String get audioPause => 'Pausa';
   @override
+  String get audioSpeed => 'Velocitat de reproducció';
+  @override
   String get audioEditTitle => 'Edita el títol';
   @override
   String get audioTitleHint => "Títol d'aquesta gravació…";
@@ -1162,6 +1164,8 @@ final class CatalanStrings extends Strings {
   String get editorFindNextTooltip => 'Coincidència següent';
   @override
   String get editorFindCloseTooltip => 'Tanca la cerca';
+  @override
+  String get readerFindListTooltip => 'Totes les coincidències';
   @override
   String get editorFindReplaceModeTooltip => 'Mode de substitució';
   @override
@@ -2538,6 +2542,23 @@ final class CatalanStrings extends Strings {
   String get attachmentOpenFailed =>
       'No s’ha pogut obrir aquest fitxer fora del Niman.';
   @override
+  String get pictureEditAction => 'Gira i retalla';
+  @override
+  String get pictureRotateLeft => "Gira a l'esquerra";
+  @override
+  String get pictureRotateRight => 'Gira a la dreta';
+  @override
+  String get pictureSaveCopy => 'Desa com a còpia';
+  @override
+  String get pictureReplace => "Substitueix l'original";
+  @override
+  String pictureSaved(String name) => 'Desada com a $name';
+  @override
+  String get pictureReplaced =>
+      'Substituïda. La imatge antiga és a la paperera.';
+  @override
+  String get pictureEditFailed => "No s'ha pogut desar la imatge.";
+  @override
   String get copyPlaceLink => "Copia l'enllaç a aquest punt";
   @override
   String get placeLinkCopied => 'Enllaç copiat';
@@ -2994,6 +3015,21 @@ final class CatalanStrings extends Strings {
   String get actionResume => 'Reprèn';
   @override
   String get audioTranscribe => 'Transcriu';
+  @override
+  String get audioTrim => 'Retalla';
+  @override
+  String get audioTrimWavOnly => 'Només es poden retallar els clips WAV';
+  @override
+  String get audioTrimFailed => "No s'ha pogut retallar el clip.";
+  @override
+  String get audioTrimReplaced => 'Substituït. El clip antic és a la paperera.';
+  @override
+  String get audioTranscriptNote => 'Desa la transcripció com a nota';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name ja existeix. La substitueixo?';
+  @override
+  String get audioTranscriptNoteFailed => "No s'ha pogut desar la nota.";
   @override
   String get audioTranscribeUnsupported =>
       'Només enregistraments WAV en aquest dispositiu';
@@ -4191,6 +4227,12 @@ final class CatalanStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Copia';
+  @override
+  String get ocrAreaTitle => 'Text reconegut';
+  @override
+  String get ocrAreaAction => "Text d'una àrea";
+  @override
+  String get ocrAreaNothing => "No s'ha trobat cap text.";
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4386,6 +4428,17 @@ final class CatalanStrings extends Strings {
 
   @override
   String get highlightMark => 'Ressaltat';
+  @override
+  String get gatherHighlightsAction => 'Reuneix els subratllats';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Encara no hi ha res subratllat ni anotat.';
+  @override
+  String get gatherHighlightsKeep => "Desa a la nota d'anotacions";
+  @override
+  String get gatherHighlightsKept => "Desat a la nota d'anotacions.";
+  @override
+  String get gatherHighlightsHeading => 'Subratllats';
 
   @override
   String get highlightRemove => 'Treu el ressaltat';
@@ -4693,6 +4746,8 @@ final class CatalanStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Modificades fa poc';
+  @override
+  String get homeTileContinueReading => 'Continua llegint';
 
   @override
   String get homeTilePinned => 'Fixades';
@@ -4724,6 +4779,8 @@ final class CatalanStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Encara no hi ha notes.';
+  @override
+  String get homeReadingEmpty => 'Cap llibre, còmic o PDF començat encara.';
 
   @override
   String get homePinnedEmpty => 'Fixa una nota i apareixerà aquí.';
@@ -5871,6 +5928,9 @@ final class CatalanStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Cal el cursor en un diagrama circular, un diagrama de flux o un '
       'diagrama de seqüència';
+  @override
+  String get commandNeedReadsAloud =>
+      'Cal un dispositiu que pugui llegir en veu alta';
 
   // Comics (#1420).
   @override

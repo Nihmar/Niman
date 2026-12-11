@@ -634,6 +634,8 @@ final class TurkishStrings extends Strings {
   @override
   String get audioPause => 'Duraklat';
   @override
+  String get audioSpeed => 'Oynatma hızı';
+  @override
   String get audioEditTitle => 'Başlığı düzenle';
   @override
   String get audioTitleHint => 'Bu kayda bir başlık ver…';
@@ -1144,6 +1146,8 @@ final class TurkishStrings extends Strings {
   String get editorFindNextTooltip => 'Sonraki eşleşme';
   @override
   String get editorFindCloseTooltip => 'Aramayı kapat';
+  @override
+  String get readerFindListTooltip => 'Tüm eşleşmeler';
   @override
   String get editorFindReplaceModeTooltip => 'Değiştirme modu';
   @override
@@ -2477,6 +2481,22 @@ final class TurkishStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'Bu dosya Niman dışında açılamadı.';
   @override
+  String get pictureEditAction => 'Döndür ve kırp';
+  @override
+  String get pictureRotateLeft => 'Sola döndür';
+  @override
+  String get pictureRotateRight => 'Sağa döndür';
+  @override
+  String get pictureSaveCopy => 'Kopya olarak kaydet';
+  @override
+  String get pictureReplace => 'Aslını değiştir';
+  @override
+  String pictureSaved(String name) => '$name olarak kaydedildi';
+  @override
+  String get pictureReplaced => 'Değiştirildi. Eski resim çöp kutusunda.';
+  @override
+  String get pictureEditFailed => 'Resim kaydedilemedi.';
+  @override
   String get copyPlaceLink => 'Bu konumun bağlantısını kopyala';
   @override
   String get placeLinkCopied => 'Bağlantı kopyalandı';
@@ -2921,6 +2941,21 @@ final class TurkishStrings extends Strings {
   String get actionResume => 'Devam et';
   @override
   String get audioTranscribe => 'Metne dök';
+  @override
+  String get audioTrim => 'Kırp';
+  @override
+  String get audioTrimWavOnly => 'Yalnızca WAV klipleri kırpılabilir';
+  @override
+  String get audioTrimFailed => 'Klip kırpılamadı.';
+  @override
+  String get audioTrimReplaced => 'Değiştirildi. Eski klip çöp kutusunda.';
+  @override
+  String get audioTranscriptNote => 'Dökümü not olarak kaydet';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name zaten var. Değiştirilsin mi?';
+  @override
+  String get audioTranscriptNoteFailed => 'Not kaydedilemedi.';
   @override
   String get audioTranscribeUnsupported => 'Bu cihazda yalnızca WAV kayıtları';
   @override
@@ -4081,6 +4116,12 @@ final class TurkishStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopyala';
+  @override
+  String get ocrAreaTitle => 'Tanınan metin';
+  @override
+  String get ocrAreaAction => 'Bir alanın metni';
+  @override
+  String get ocrAreaNothing => 'Metin bulunamadı.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4271,6 +4312,17 @@ final class TurkishStrings extends Strings {
 
   @override
   String get highlightMark => 'Vurgu';
+  @override
+  String get gatherHighlightsAction => 'Vurguları topla';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Henüz vurgulanmış veya not alınmış bir şey yok.';
+  @override
+  String get gatherHighlightsKeep => 'Not notunda sakla';
+  @override
+  String get gatherHighlightsKept => 'Not notunda saklandı.';
+  @override
+  String get gatherHighlightsHeading => 'Vurgular';
 
   @override
   String get highlightRemove => 'Vurguyu kaldır';
@@ -4573,6 +4625,8 @@ final class TurkishStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Son değiştirilenler';
+  @override
+  String get homeTileContinueReading => 'Okumaya devam et';
 
   @override
   String get homeTilePinned => 'Sabitlenenler';
@@ -4604,6 +4658,9 @@ final class TurkishStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Henüz not yok.';
+  @override
+  String get homeReadingEmpty =>
+      'Henüz başlanmış kitap, çizgi roman veya PDF yok.';
 
   @override
   String get homePinnedEmpty => 'Bir notu sabitleyin, burada görünsün.';
@@ -5742,6 +5799,9 @@ final class TurkishStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'İmlecin bir pasta grafiğinde, akış şemasında veya sekans diyagramında '
       'olmasını gerektirir';
+  @override
+  String get commandNeedReadsAloud =>
+      'Yüksek sesle okuyabilen bir cihaz gerekir';
 
   // Comics (#1420).
   @override

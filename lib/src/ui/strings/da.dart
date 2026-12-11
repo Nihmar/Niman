@@ -641,6 +641,8 @@ final class DanishStrings extends Strings {
   @override
   String get audioPause => 'Pause';
   @override
+  String get audioSpeed => 'Afspilningshastighed';
+  @override
   String get audioEditTitle => 'Rediger titel';
   @override
   String get audioTitleHint => 'Giv optagelsen en titel…';
@@ -1147,6 +1149,8 @@ final class DanishStrings extends Strings {
   String get editorFindNextTooltip => 'Næste match';
   @override
   String get editorFindCloseTooltip => 'Luk søgning';
+  @override
+  String get readerFindListTooltip => 'Alle fund';
   @override
   String get editorFindReplaceModeTooltip => 'Erstatningstilstand';
   @override
@@ -2481,6 +2485,23 @@ final class DanishStrings extends Strings {
   @override
   String get attachmentOpenFailed => 'Filen kunne ikke åbnes uden for Niman.';
   @override
+  String get pictureEditAction => 'Roter og beskær';
+  @override
+  String get pictureRotateLeft => 'Roter til venstre';
+  @override
+  String get pictureRotateRight => 'Roter til højre';
+  @override
+  String get pictureSaveCopy => 'Gem som kopi';
+  @override
+  String get pictureReplace => 'Erstat originalen';
+  @override
+  String pictureSaved(String name) => 'Gemt som $name';
+  @override
+  String get pictureReplaced =>
+      'Erstattet. Det gamle billede ligger i papirkurven.';
+  @override
+  String get pictureEditFailed => 'Billedet kunne ikke gemmes.';
+  @override
   String get copyPlaceLink => 'Kopiér link til dette sted';
   @override
   String get placeLinkCopied => 'Link kopieret';
@@ -2929,6 +2950,22 @@ final class DanishStrings extends Strings {
   String get actionResume => 'Genoptag';
   @override
   String get audioTranscribe => 'Transskriber';
+  @override
+  String get audioTrim => 'Beskær';
+  @override
+  String get audioTrimWavOnly => 'Kun WAV-klip kan beskæres';
+  @override
+  String get audioTrimFailed => 'Klippet kunne ikke beskæres.';
+  @override
+  String get audioTrimReplaced =>
+      'Erstattet. Det gamle klip ligger i papirkurven.';
+  @override
+  String get audioTranscriptNote => 'Gem transskriptionen som en note';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name findes allerede. Skal den erstattes?';
+  @override
+  String get audioTranscriptNoteFailed => 'Noten kunne ikke gemmes.';
   @override
   String get audioTranscribeUnsupported => 'Kun WAV-optagelser på denne enhed';
   @override
@@ -4100,6 +4137,12 @@ final class DanishStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopiér';
+  @override
+  String get ocrAreaTitle => 'Genkendt tekst';
+  @override
+  String get ocrAreaAction => 'Tekst fra et område';
+  @override
+  String get ocrAreaNothing => 'Ingen tekst fundet.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4288,6 +4331,17 @@ final class DanishStrings extends Strings {
 
   @override
   String get highlightMark => 'Fremhævning';
+  @override
+  String get gatherHighlightsAction => 'Saml markeringer';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Intet er markeret eller kommenteret endnu.';
+  @override
+  String get gatherHighlightsKeep => 'Behold i anmærkningsnoten';
+  @override
+  String get gatherHighlightsKept => 'Gemt i anmærkningsnoten.';
+  @override
+  String get gatherHighlightsHeading => 'Markeringer';
 
   @override
   String get highlightRemove => 'Fjern fremhævning';
@@ -4586,6 +4640,8 @@ final class DanishStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Senest ændret';
+  @override
+  String get homeTileContinueReading => 'Fortsæt med at læse';
 
   @override
   String get homeTilePinned => 'Fastgjort';
@@ -4617,6 +4673,9 @@ final class DanishStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Ingen noter endnu.';
+  @override
+  String get homeReadingEmpty =>
+      'Ingen bog, tegneserie eller PDF er begyndt endnu.';
 
   @override
   String get homePinnedEmpty => 'Fastgør en note, så vises den her.';
@@ -5753,6 +5812,8 @@ final class DanishStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Kræver markøren i et cirkeldiagram, rutediagram eller sekvensdiagram';
+  @override
+  String get commandNeedReadsAloud => 'Kræver en enhed, der kan læse højt';
 
   // Comics (#1420).
   @override

@@ -22,6 +22,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/picture_changes.dart';
 import 'package:niman/src/preview/aspect_image.dart';
 
 /// An embed, resolved and drawn.
@@ -127,10 +128,15 @@ final class EmbedViewState extends State<EmbedView> {
     if (path == null || !EmbedView.imageExtensions.hasMatch(path)) {
       return _placeholder(context);
     }
-    return AspectImage(
-      provider: FileImage(File(path)),
-      fit: BoxFit.fitWidth,
-      errorBuilder: (context, error, stack) => _placeholder(context),
+    // New after the picture was written anew under the same name (#1480).
+    return ValueListenableBuilder<int>(
+      valueListenable: PictureChanges.revision,
+      builder: (context, revision, _) => AspectImage(
+        key: ValueKey(revision),
+        provider: FileImage(File(path)),
+        fit: BoxFit.fitWidth,
+        errorBuilder: (context, error, stack) => _placeholder(context),
+      ),
     );
   }
 

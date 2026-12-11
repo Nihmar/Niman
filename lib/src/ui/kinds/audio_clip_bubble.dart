@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/kinds/audio_clip_menu.dart';
+import 'package:niman/src/ui/kinds/audio_description.dart';
 import 'package:niman/src/ui/kinds/audio_progress_bar.dart';
+import 'package:niman/src/ui/kinds/audio_waveform.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// A voice clip on the left of the chat: its title, a round play/pause
@@ -26,13 +28,20 @@ class AudioClipBubble extends StatefulWidget {
     required this.length,
     required this.onPlay,
     required this.onSeek,
+    required this.speed,
+    required this.onSpeed,
     required this.onEditTitle,
     required this.onEditDescription,
     required this.onDelete,
+    this.onSeekTo,
+    this.peaks,
     this.onCopy,
     this.onRename,
     this.onTranscribe,
     this.transcribeHint,
+    this.onTrim,
+    this.trimHint,
+    this.onTranscriptNote,
     this.transcription,
     super.key,
   });
@@ -70,6 +79,20 @@ class AudioClipBubble extends StatefulWidget {
   /// Seeks the loaded clip to a fraction of its length.
   final ValueChanged<double> onSeek;
 
+  /// How fast clips play (#1478), shown on a chip that [onSpeed] changes.
+  final double speed;
+
+  /// Goes to the next speed.
+  final VoidCallback onSpeed;
+
+  /// The clip's loudness along its length, drawn as its waveform; null where
+  /// it is not known, and the plain track is drawn.
+  final List<double>? peaks;
+
+  /// Plays the clip from a time: a line of a timed transcript (#1477) was
+  /// tapped. Null leaves the lines as text.
+  final ValueChanged<Duration>? onSeekTo;
+
   /// Opens the title editor.
   final VoidCallback onEditTitle;
 
@@ -90,6 +113,15 @@ class AudioClipBubble extends StatefulWidget {
 
   /// The line under "Transcribe"; null hides the action.
   final String? transcribeHint;
+
+  /// Trims the clip (#1478); null leaves the entry off.
+  final VoidCallback? onTrim;
+
+  /// Why it cannot be, under the entry.
+  final String? trimHint;
+
+  /// Saves the description as a note (#1477); null leaves the entry off.
+  final VoidCallback? onTranscriptNote;
 
   /// The transcription's progress strip, while one is on its way.
   final Widget? transcription;
@@ -165,6 +197,9 @@ class _AudioClipBubbleState extends State<AudioClipBubble> {
                         onRename: widget.onRename,
                         onTranscribe: widget.onTranscribe,
                         transcribeHint: widget.transcribeHint,
+                        onTrim: widget.onTrim,
+                        trimHint: widget.trimHint,
+                        onTranscriptNote: widget.onTranscriptNote,
                       ),
                     ],
                   ),
@@ -198,16 +233,29 @@ class _AudioClipBubbleState extends State<AudioClipBubble> {
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              AudioProgressBar(
-                                key: ValueKey(
-                                  'audio-progress-${widget.suffix}',
+                              if (widget.peaks case final peaks?)
+                                AudioWaveform(
+                                  key: ValueKey(
+                                    'audio-progress-${widget.suffix}',
+                                  ),
+                                  peaks: peaks,
+                                  value: progress,
+                                  active: widget.active,
+                                  onSeek: widget.active && length != null
+                                      ? widget.onSeek
+                                      : null,
+                                )
+                              else
+                                AudioProgressBar(
+                                  key: ValueKey(
+                                    'audio-progress-${widget.suffix}',
+                                  ),
+                                  value: progress,
+                                  active: widget.active,
+                                  onSeek: widget.active && length != null
+                                      ? widget.onSeek
+                                      : null,
                                 ),
-                                value: progress,
-                                active: widget.active,
-                                onSeek: widget.active && length != null
-                                    ? widget.onSeek
-                                    : null,
-                              ),
                               Row(
                                 children: [
                                   Text(
@@ -217,6 +265,12 @@ class _AudioClipBubbleState extends State<AudioClipBubble> {
                                           : Duration.zero,
                                     ),
                                     style: timeStyle,
+                                  ),
+                                  const Spacer(),
+                                  _SpeedChip(
+                                    suffix: widget.suffix,
+                                    speed: widget.speed,
+                                    onTap: widget.onSpeed,
                                   ),
                                   const Spacer(),
                                   Text(
@@ -239,9 +293,11 @@ class _AudioClipBubbleState extends State<AudioClipBubble> {
                   if (widget.description.trim().isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(0, 8, 12, 0),
-                      child: Text(
-                        widget.description,
+                      child: AudioDescription(
+                        description: widget.description,
                         style: theme.textTheme.bodyMedium,
+                        onSeekTo: widget.onSeekTo,
+                        position: widget.active ? widget.position : null,
                       ),
                     ),
                   ?widget.transcription,
@@ -253,4 +309,42 @@ class _AudioClipBubbleState extends State<AudioClipBubble> {
       },
     );
   }
+}
+
+/// The speed clips play at, as a chip that goes to the next one (#1478).
+final class _SpeedChip extends StatelessWidget {
+  const new({required this.suffix, required this.speed, required this.onTap});
+
+  final String suffix;
+  final double speed;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Tooltip(
+      message: AppStrings.audioSpeed,
+      child: InkWell(
+        key: ValueKey('audio-speed-$suffix'),
+        borderRadius: BorderRadius.circular(8),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          child: Text(
+            '${_trim(speed)}\u00D7',
+            style: theme.textTheme.labelSmall?.copyWith(
+              color: speed == 1
+                  ? theme.colorScheme.onSurfaceVariant
+                  : theme.colorScheme.primary,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 1.25, 1.5, 2, 0.5: no trailing zero.
+  static String _trim(double speed) =>
+      speed == speed.roundToDouble() ? '${speed.toInt()}' : '$speed';
 }

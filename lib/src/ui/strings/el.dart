@@ -659,6 +659,8 @@ final class GreekStrings extends Strings {
   @override
   String get audioPause => 'Παύση';
   @override
+  String get audioSpeed => 'Ταχύτητα αναπαραγωγής';
+  @override
   String get audioEditTitle => 'Επεξεργασία τίτλου';
   @override
   String get audioTitleHint => 'Τίτλος ηχογράφησης…';
@@ -1179,6 +1181,8 @@ final class GreekStrings extends Strings {
   String get editorFindNextTooltip => 'Επόμενο ταύτιμα';
   @override
   String get editorFindCloseTooltip => 'Κλείσιμο αναζήτησης';
+  @override
+  String get readerFindListTooltip => 'Όλα τα αποτελέσματα';
   @override
   String get editorFindReplaceModeTooltip => 'Λειτουργία αντικατάστασης';
   @override
@@ -2580,6 +2584,23 @@ final class GreekStrings extends Strings {
   String get attachmentOpenFailed =>
       'Δεν ήταν δυνατό το άνοιγμα αυτού του αρχείου εκτός του Niman.';
   @override
+  String get pictureEditAction => 'Περιστροφή και περικοπή';
+  @override
+  String get pictureRotateLeft => 'Περιστροφή αριστερά';
+  @override
+  String get pictureRotateRight => 'Περιστροφή δεξιά';
+  @override
+  String get pictureSaveCopy => 'Αποθήκευση ως αντίγραφο';
+  @override
+  String get pictureReplace => 'Αντικατάσταση του πρωτοτύπου';
+  @override
+  String pictureSaved(String name) => 'Αποθηκεύτηκε ως $name';
+  @override
+  String get pictureReplaced =>
+      'Αντικαταστάθηκε. Η παλιά εικόνα είναι στον κάδο.';
+  @override
+  String get pictureEditFailed => 'Δεν ήταν δυνατή η αποθήκευση της εικόνας.';
+  @override
   String get copyPlaceLink => 'Αντιγραφή συνδέσμου σε αυτό το σημείο';
   @override
   String get placeLinkCopied => 'Ο σύνδεσμος αντιγράφηκε';
@@ -3044,6 +3065,24 @@ final class GreekStrings extends Strings {
   String get actionResume => 'Συνέχιση';
   @override
   String get audioTranscribe => 'Μεταγραφή';
+  @override
+  String get audioTrim => 'Περικοπή';
+  @override
+  String get audioTrimWavOnly => 'Μόνο τα κλιπ WAV μπορούν να περικοπούν';
+  @override
+  String get audioTrimFailed => 'Δεν ήταν δυνατή η περικοπή του κλιπ.';
+  @override
+  String get audioTrimReplaced =>
+      'Αντικαταστάθηκε. Το παλιό κλιπ είναι στον κάδο.';
+  @override
+  String get audioTranscriptNote =>
+      'Αποθήκευση της απομαγνητοφώνησης ως σημείωση';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      'Το $name υπάρχει ήδη. Να αντικατασταθεί;';
+  @override
+  String get audioTranscriptNoteFailed =>
+      'Δεν ήταν δυνατή η αποθήκευση της σημείωσης.';
   @override
   String get audioTranscribeUnsupported =>
       'Μόνο ηχογραφήσεις WAV σε αυτή τη συσκευή';
@@ -4252,6 +4291,12 @@ final class GreekStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Αντιγραφή';
+  @override
+  String get ocrAreaTitle => 'Αναγνωρισμένο κείμενο';
+  @override
+  String get ocrAreaAction => 'Κείμενο περιοχής';
+  @override
+  String get ocrAreaNothing => 'Δεν βρέθηκε κείμενο.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4448,6 +4493,17 @@ final class GreekStrings extends Strings {
 
   @override
   String get highlightMark => 'Επισήμανση';
+  @override
+  String get gatherHighlightsAction => 'Συγκέντρωση επισημάνσεων';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Δεν υπάρχει ακόμη τίποτα επισημασμένο ή σχολιασμένο.';
+  @override
+  String get gatherHighlightsKeep => 'Διατήρηση στη σημείωση σχολίων';
+  @override
+  String get gatherHighlightsKept => 'Αποθηκεύτηκε στη σημείωση σχολίων.';
+  @override
+  String get gatherHighlightsHeading => 'Επισημάνσεις';
 
   @override
   String get highlightRemove => 'Αφαίρεση επισήμανσης';
@@ -4756,6 +4812,8 @@ final class GreekStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Πρόσφατες αλλαγές';
+  @override
+  String get homeTileContinueReading => 'Συνέχεια ανάγνωσης';
 
   @override
   String get homeTilePinned => 'Καρφιτσωμένες';
@@ -4787,6 +4845,9 @@ final class GreekStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Δεν υπάρχουν σημειώσεις ακόμη.';
+  @override
+  String get homeReadingEmpty =>
+      'Δεν έχει ξεκινήσει ακόμη κανένα βιβλίο, κόμικ ή PDF.';
 
   @override
   String get homePinnedEmpty =>
@@ -5955,6 +6016,9 @@ final class GreekStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Απαιτεί τον κέρσορα σε διάγραμμα πίτας, διάγραμμα ροής ή διάγραμμα '
       'ακολουθίας';
+  @override
+  String get commandNeedReadsAloud =>
+      'Απαιτεί συσκευή που μπορεί να διαβάζει φωναχτά';
 
   // Comics (#1420).
   @override

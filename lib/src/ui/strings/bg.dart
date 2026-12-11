@@ -648,6 +648,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get audioPause => 'Пауза';
   @override
+  String get audioSpeed => 'Скорост на възпроизвеждане';
+  @override
   String get audioEditTitle => 'Редактиране на заглавието';
   @override
   String get audioTitleHint => 'Заглавие на записа…';
@@ -1154,6 +1156,8 @@ final class BulgarianStrings extends Strings {
   String get editorFindNextTooltip => 'Следващ резултат';
   @override
   String get editorFindCloseTooltip => 'Затвори търсенето';
+  @override
+  String get readerFindListTooltip => 'Всички съвпадения';
   @override
   String get editorFindReplaceModeTooltip => 'Режим на заместване';
   @override
@@ -2516,6 +2520,22 @@ final class BulgarianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Файлът не можа да бъде отворен извън Niman.';
   @override
+  String get pictureEditAction => 'Завъртане и изрязване';
+  @override
+  String get pictureRotateLeft => 'Завъртане наляво';
+  @override
+  String get pictureRotateRight => 'Завъртане надясно';
+  @override
+  String get pictureSaveCopy => 'Запази като копие';
+  @override
+  String get pictureReplace => 'Замени оригинала';
+  @override
+  String pictureSaved(String name) => 'Запазено като $name';
+  @override
+  String get pictureReplaced => 'Заменено. Старата снимка е в кошчето.';
+  @override
+  String get pictureEditFailed => 'Снимката не можа да бъде запазена.';
+  @override
   String get copyPlaceLink => 'Копиране на връзка към това място';
   @override
   String get placeLinkCopied => 'Връзката е копирана';
@@ -2969,6 +2989,21 @@ final class BulgarianStrings extends Strings {
   String get actionResume => 'Продължи';
   @override
   String get audioTranscribe => 'Транскрибиране';
+  @override
+  String get audioTrim => 'Подрязване';
+  @override
+  String get audioTrimWavOnly => 'Могат да се подрязват само WAV клипове';
+  @override
+  String get audioTrimFailed => 'Клипът не можа да бъде подрязан.';
+  @override
+  String get audioTrimReplaced => 'Заменено. Старият клип е в кошчето.';
+  @override
+  String get audioTranscriptNote => 'Запази транскрипцията като бележка';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name вече съществува. Да се замени ли?';
+  @override
+  String get audioTranscriptNoteFailed => 'Бележката не можа да бъде запазена.';
   @override
   String get audioTranscribeUnsupported => 'На това устройство само WAV записи';
   @override
@@ -4142,6 +4177,12 @@ final class BulgarianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Копирай';
+  @override
+  String get ocrAreaTitle => 'Разпознат текст';
+  @override
+  String get ocrAreaAction => 'Текст от област';
+  @override
+  String get ocrAreaNothing => 'Не е намерен текст.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4332,6 +4373,16 @@ final class BulgarianStrings extends Strings {
 
   @override
   String get highlightMark => 'Маркиране';
+  @override
+  String get gatherHighlightsAction => 'Събери откроеното';
+  @override
+  String get gatherHighlightsEmpty => 'Още няма нищо открито или анотирано.';
+  @override
+  String get gatherHighlightsKeep => 'Запази в бележката с анотациите';
+  @override
+  String get gatherHighlightsKept => 'Запазено в бележката с анотациите.';
+  @override
+  String get gatherHighlightsHeading => 'Откроено';
 
   @override
   String get highlightRemove => 'Премахни маркирането';
@@ -4639,6 +4690,8 @@ final class BulgarianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Наскоро променени';
+  @override
+  String get homeTileContinueReading => 'Продължи четенето';
 
   @override
   String get homeTilePinned => 'Закачени';
@@ -4670,6 +4723,8 @@ final class BulgarianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Все още няма бележки.';
+  @override
+  String get homeReadingEmpty => 'Още няма започната книга, комикс или PDF.';
 
   @override
   String get homePinnedEmpty => 'Закачете бележка и тя ще се появи тук.';
@@ -5811,6 +5866,9 @@ final class BulgarianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Изисква курсор в кръгова диаграма, блок-схема или диаграма на '
       'последователност';
+  @override
+  String get commandNeedReadsAloud =>
+      'Изисква устройство, което може да чете на глас';
 
   // Comics (#1420).
   @override

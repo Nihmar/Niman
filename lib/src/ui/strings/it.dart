@@ -653,6 +653,8 @@ final class ItalianStrings extends Strings {
   @override
   String get audioPause => 'Pausa';
   @override
+  String get audioSpeed => 'Velocità di riproduzione';
+  @override
   String get audioEditTitle => 'Modifica titolo';
   @override
   String get audioTitleHint => 'Dai un titolo alla registrazione…';
@@ -1164,6 +1166,8 @@ final class ItalianStrings extends Strings {
   String get editorFindNextTooltip => 'Corrispondenza successiva';
   @override
   String get editorFindCloseTooltip => 'Chiudi la ricerca';
+  @override
+  String get readerFindListTooltip => 'Tutte le occorrenze';
   @override
   String get editorFindReplaceModeTooltip => 'Modalità sostituzione';
   @override
@@ -2526,6 +2530,23 @@ final class ItalianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Impossibile aprire questo file fuori da Niman.';
   @override
+  String get pictureEditAction => 'Ruota e ritaglia';
+  @override
+  String get pictureRotateLeft => 'Ruota a sinistra';
+  @override
+  String get pictureRotateRight => 'Ruota a destra';
+  @override
+  String get pictureSaveCopy => 'Salva come copia';
+  @override
+  String get pictureReplace => "Sostituisci l'originale";
+  @override
+  String pictureSaved(String name) => 'Salvata come $name';
+  @override
+  String get pictureReplaced =>
+      'Sostituita. La vecchia immagine è nel cestino.';
+  @override
+  String get pictureEditFailed => "Non è stato possibile salvare l'immagine.";
+  @override
   String get copyPlaceLink => 'Copia il link a questo punto';
   @override
   String get placeLinkCopied => 'Link copiato';
@@ -2977,6 +2998,22 @@ final class ItalianStrings extends Strings {
   String get actionResume => 'Riprendi';
   @override
   String get audioTranscribe => 'Trascrivi';
+  @override
+  String get audioTrim => 'Ritaglia';
+  @override
+  String get audioTrimWavOnly => 'Si possono ritagliare solo le clip WAV';
+  @override
+  String get audioTrimFailed => 'Non è stato possibile ritagliare la clip.';
+  @override
+  String get audioTrimReplaced => 'Sostituita. La vecchia clip è nel cestino.';
+  @override
+  String get audioTranscriptNote => 'Salva la trascrizione come nota';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name esiste già. Sostituirla?';
+  @override
+  String get audioTranscriptNoteFailed =>
+      'Non è stato possibile salvare la nota.';
   @override
   String get audioTranscribeUnsupported =>
       'Solo registrazioni WAV su questo dispositivo';
@@ -4157,6 +4194,12 @@ final class ItalianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Copia';
+  @override
+  String get ocrAreaTitle => 'Testo riconosciuto';
+  @override
+  String get ocrAreaAction => "Testo di un'area";
+  @override
+  String get ocrAreaNothing => 'Nessun testo trovato.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4349,6 +4392,16 @@ final class ItalianStrings extends Strings {
 
   @override
   String get highlightMark => 'Evidenziazione';
+  @override
+  String get gatherHighlightsAction => 'Raccogli le evidenziazioni';
+  @override
+  String get gatherHighlightsEmpty => 'Ancora nulla di evidenziato o annotato.';
+  @override
+  String get gatherHighlightsKeep => 'Tieni nella nota delle annotazioni';
+  @override
+  String get gatherHighlightsKept => 'Salvato nella nota delle annotazioni.';
+  @override
+  String get gatherHighlightsHeading => 'Evidenziazioni';
 
   @override
   String get highlightRemove => 'Rimuovi evidenziazione';
@@ -4652,6 +4705,8 @@ final class ItalianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Modificate di recente';
+  @override
+  String get homeTileContinueReading => 'Continua a leggere';
 
   @override
   String get homeTilePinned => 'Fissate';
@@ -4683,6 +4738,8 @@ final class ItalianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Ancora nessuna nota.';
+  @override
+  String get homeReadingEmpty => 'Nessun libro, fumetto o PDF iniziato.';
 
   @override
   String get homePinnedEmpty => 'Fissa una nota e comparirà qui.';
@@ -5835,6 +5892,9 @@ final class ItalianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Richiede il cursore in un grafico a torta, un diagramma di flusso o un '
       'diagramma di sequenza';
+  @override
+  String get commandNeedReadsAloud =>
+      'Serve un dispositivo che sappia leggere ad alta voce';
 
   // Comics (#1420).
   @override

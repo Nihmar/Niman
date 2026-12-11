@@ -23,6 +23,13 @@ final class _Player implements ClipPlayer {
   @override
   Future<void> seek(Duration position) async {}
 
+  final speeds = <double>[];
+
+  @override
+  Future<void> setSpeed(double rate) async {
+    speeds.add(rate);
+  }
+
   @override
   Future<void> stop() async => calls.add('stop');
 

@@ -12,6 +12,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/epub_read_aloud.dart';
+import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/epub_builder.dart';
@@ -74,13 +75,23 @@ void main() {
   final player = find.byKey(const Key('read-aloud-play'));
   final row = find.byKey(const Key('epub-look-button'));
 
-  testWidgets('no engine, no button: the other platforms do not read aloud', (
-    tester,
-  ) async {
+  testWidgets('no engine, no button: a platform with none does not read '
+      'aloud', (tester) async {
+    final platform = ReadAloudEngine.platform;
+    ReadAloudEngine.platform = null;
+    addTearDown(() => ReadAloudEngine.platform = platform);
     await pump(tester, book());
     expect(button, findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
+
+  testWidgets('every desktop platform has an engine, so a button (#1475)', (
+    tester,
+  ) async {
+    await pump(tester, book());
+    expect(button, findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  }, skip: !(Platform.isWindows || Platform.isLinux || Platform.isMacOS));
 
   testWidgets('the button reads from the top; the player takes the row', (
     tester,

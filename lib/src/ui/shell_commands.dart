@@ -13,6 +13,7 @@ import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/capture/capture_flow.dart';
 import 'package:niman/src/ui/epub_convert_flow.dart';
+import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/html_convert_flow.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
@@ -283,6 +284,7 @@ final class ShellCommands {
     CommandNeed.slidesNote => kind.shown == 'slides',
     CommandNeed.flashcardNote => kind.showsDeck,
     CommandNeed.plainNote => noteActions.plainNote,
+    CommandNeed.readsAloud => ReadAloudEngine.platform != null,
     CommandNeed.editorOpen =>
       shown.path != null && !shown.isAttachment && !shown.preview,
     CommandNeed.diagramAtCaret => shown.handle?.caretInDiagram ?? false,
@@ -318,6 +320,7 @@ final class ShellCommands {
       AppCommand.deckReset: () => unawaited(noteActions.resetDeckReview()),
       AppCommand.makeFlashcards: () =>
           unawaited(noteActions.flashcardsFromNote()),
+      AppCommand.readAloud: () => unawaited(noteActions.readAloud()),
       AppCommand.presentSlides: () => unawaited(noteActions.present()),
       AppCommand.presenterView: () =>
           unawaited(noteActions.present(presenter: true)),

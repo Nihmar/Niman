@@ -118,10 +118,26 @@ bar kept). The engine alone on 40 clusters of 25 nodes: about 60 ms.
 
 ## What is still open
 
-- A label is not kept from overlapping a node beside its stand-in's rank
-  when the slide along its curve finds no free place; it stays at the
-  middle, as before.
+- A label with no free place along its curve nor beside it is put where it
+  covers least, nodes and titles weighing more than labels (#1482): on a
+  curve crowded enough, as three labelled edges between one pair in a cycle,
+  it can still touch a neighbour.
 - An edge leaving a diamond's side starts at the box's side, not on the
   diamond's outline (as before this change).
-- A subgraph's title wider than its content is not yet a minimum width for
-  its box.
+
+## Titles and labels (#1482)
+
+- **A box is never narrower than its title.** A box's width is known only
+  once the layout has run (the sides are kept straight, so it is the widest
+  rank's), so `layoutFlowchart` lays a chart out and measures each box
+  against `subgraphTitleWidth`; where a title is wider, the cluster's far
+  pad grows by the difference (right in a chart drawn down, bottom in one
+  drawn across: the chart's width is the canonical height there) and the
+  chart is laid out again, at most four times. A chart whose titles fit is
+  laid out once. Nested boxes settle over the rounds: a widened box widens
+  the one it is in.
+- **A label's last resorts.** `placeEdgeLabels` slides a label to the first
+  free stop of its curve, then to any of a finer scan; failing that, to
+  beside the curve (touching it, on either side); failing that, to the place
+  that covers least, a node or a title weighing eight times a label. On 1074
+  labels of 150 random charts, 2 were left over a node before; none now.

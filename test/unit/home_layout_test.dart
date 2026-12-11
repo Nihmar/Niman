@@ -192,6 +192,7 @@ void main() {
       'journalToday',
       'tasksDue',
       'eventsToday',
+      'continueReading',
     ]);
   });
 

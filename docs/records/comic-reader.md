@@ -171,7 +171,7 @@ full-screen levels), `EpubChrome`, `EpubStatusLine` (clock, battery),
   the room left, and the buttons in groups — pages and look, annotate and
   link, full screen and more. The
   **pages grid** shows small thumbnails, the current page
-  outlined.
+  outlined (`ui/pages_sheet.dart`, which a PDF's pages grid shares, #1472).
   To a screen reader the line is adjustable (#1440): it says its value as a
   percentage with the values an increase and a decrease give, and they turn
   `ComicProgressLine.adjustStep` pages through `onJump`, the jump a drag ends

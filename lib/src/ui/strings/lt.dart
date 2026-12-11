@@ -640,6 +640,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get audioPause => 'Pristabdyti';
   @override
+  String get audioSpeed => 'Atkūrimo greitis';
+  @override
   String get audioEditTitle => 'Redaguoti pavadinimą';
   @override
   String get audioTitleHint => 'Įrašo pavadinimas…';
@@ -1155,6 +1157,8 @@ final class LithuanianStrings extends Strings {
   String get editorFindNextTooltip => 'Kitas rezultatas';
   @override
   String get editorFindCloseTooltip => 'Uždaryti paiešką';
+  @override
+  String get readerFindListTooltip => 'Visi atitikmenys';
   @override
   String get editorFindReplaceModeTooltip => 'Pakeitimo režimas';
   @override
@@ -2496,6 +2500,22 @@ final class LithuanianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Nepavyko atverti šio failo už Niman ribų.';
   @override
+  String get pictureEditAction => 'Pasukti ir apkarpyti';
+  @override
+  String get pictureRotateLeft => 'Pasukti kairėn';
+  @override
+  String get pictureRotateRight => 'Pasukti dešinėn';
+  @override
+  String get pictureSaveCopy => 'Išsaugoti kaip kopiją';
+  @override
+  String get pictureReplace => 'Pakeisti originalą';
+  @override
+  String pictureSaved(String name) => 'Išsaugota kaip $name';
+  @override
+  String get pictureReplaced => 'Pakeista. Senas paveikslėlis yra šiukšlinėje.';
+  @override
+  String get pictureEditFailed => 'Nepavyko išsaugoti paveikslėlio.';
+  @override
   String get copyPlaceLink => 'Kopijuoti nuorodą į šią vietą';
   @override
   String get placeLinkCopied => 'Nuoroda nukopijuota';
@@ -2956,6 +2976,20 @@ final class LithuanianStrings extends Strings {
   String get actionResume => 'Tęsti';
   @override
   String get audioTranscribe => 'Transkribuoti';
+  @override
+  String get audioTrim => 'Apkarpyti';
+  @override
+  String get audioTrimWavOnly => 'Apkarpyti galima tik WAV įrašus';
+  @override
+  String get audioTrimFailed => 'Nepavyko apkarpyti įrašo.';
+  @override
+  String get audioTrimReplaced => 'Pakeista. Senas įrašas yra šiukšlinėje.';
+  @override
+  String get audioTranscriptNote => 'Išsaugoti transkripciją kaip užrašą';
+  @override
+  String audioTranscriptNoteExists(String name) => '$name jau yra. Pakeisti?';
+  @override
+  String get audioTranscriptNoteFailed => 'Nepavyko išsaugoti užrašo.';
   @override
   String get audioTranscribeUnsupported => 'Šiame įrenginyje tik WAV įrašai';
   @override
@@ -4167,6 +4201,12 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopijuoti';
+  @override
+  String get ocrAreaTitle => 'Atpažintas tekstas';
+  @override
+  String get ocrAreaAction => 'Srities tekstas';
+  @override
+  String get ocrAreaNothing => 'Teksto nerasta.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4355,6 +4395,17 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get highlightMark => 'Paryškinimas';
+  @override
+  String get gatherHighlightsAction => 'Surinkti paryškinimus';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Dar nieko neparyškinta ir nepakomentuota.';
+  @override
+  String get gatherHighlightsKeep => 'Išsaugoti anotacijų užrašuose';
+  @override
+  String get gatherHighlightsKept => 'Išsaugota anotacijų užrašuose.';
+  @override
+  String get gatherHighlightsHeading => 'Paryškinimai';
 
   @override
   String get highlightRemove => 'Pašalinti paryškinimą';
@@ -4657,6 +4708,8 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Neseniai keisti';
+  @override
+  String get homeTileContinueReading => 'Tęsti skaitymą';
 
   @override
   String get homeTilePinned => 'Prisegti';
@@ -4688,6 +4741,9 @@ final class LithuanianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Užrašų dar nėra.';
+  @override
+  String get homeReadingEmpty =>
+      'Dar nepradėta nė viena knyga, komiksas ar PDF.';
 
   @override
   String get homePinnedEmpty => 'Prisekite užrašą ir jis bus rodomas čia.';
@@ -5855,6 +5911,9 @@ final class LithuanianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Reikalingas žymeklis skritulinėje diagramoje, srautų diagramoje arba '
       'sekų diagramoje';
+  @override
+  String get commandNeedReadsAloud =>
+      'Reikia įrenginio, kuris gali skaityti garsiai';
 
   // Comics (#1420).
   @override

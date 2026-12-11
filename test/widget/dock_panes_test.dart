@@ -25,6 +25,8 @@ import '../fakes/fake_library_session.dart';
 
 final class _Note implements NoteViewHandle {
   new(this.currentText);
+  @override
+  Future<void> readAloud() async {}
 
   @override
   String currentText;

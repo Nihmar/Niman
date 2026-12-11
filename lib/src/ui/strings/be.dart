@@ -640,6 +640,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get audioPause => 'Паўза';
   @override
+  String get audioSpeed => 'Хуткасць прайгравання';
+  @override
   String get audioEditTitle => 'Рэдагаваць назву';
   @override
   String get audioTitleHint => 'Назва гэтага запісу…';
@@ -1151,6 +1153,8 @@ final class BelarusianStrings extends Strings {
   String get editorFindNextTooltip => 'Наступны вынік';
   @override
   String get editorFindCloseTooltip => 'Зачыніць пошук';
+  @override
+  String get readerFindListTooltip => 'Усе супадзенні';
   @override
   String get editorFindReplaceModeTooltip => 'Рэжым замены';
   @override
@@ -2496,6 +2500,22 @@ final class BelarusianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Не ўдалося адкрыць гэты файл па-за Niman.';
   @override
+  String get pictureEditAction => 'Павярнуць і абрэзаць';
+  @override
+  String get pictureRotateLeft => 'Павярнуць улева';
+  @override
+  String get pictureRotateRight => 'Павярнуць управа';
+  @override
+  String get pictureSaveCopy => 'Захаваць як копію';
+  @override
+  String get pictureReplace => 'Замяніць арыгінал';
+  @override
+  String pictureSaved(String name) => 'Захавана як $name';
+  @override
+  String get pictureReplaced => 'Заменена. Стары малюнак у кошыку.';
+  @override
+  String get pictureEditFailed => 'Не атрымалася захаваць малюнак.';
+  @override
   String get copyPlaceLink => 'Скапіраваць спасылку на гэта месца';
   @override
   String get placeLinkCopied => 'Спасылка скапіравана';
@@ -2955,6 +2975,20 @@ final class BelarusianStrings extends Strings {
   String get actionResume => 'Працягнуць';
   @override
   String get audioTranscribe => 'Транскрыбаваць';
+  @override
+  String get audioTrim => 'Абрэзаць';
+  @override
+  String get audioTrimWavOnly => 'Абрэзаць можна толькі WAV-кліпы';
+  @override
+  String get audioTrimFailed => 'Не атрымалася абрэзаць кліп.';
+  @override
+  String get audioTrimReplaced => 'Заменена. Стары кліп у кошыку.';
+  @override
+  String get audioTranscriptNote => 'Захаваць транскрыпцыю як нататку';
+  @override
+  String audioTranscriptNoteExists(String name) => '$name ужо існуе. Замяніць?';
+  @override
+  String get audioTranscriptNoteFailed => 'Не атрымалася захаваць нататку.';
   @override
   String get audioTranscribeUnsupported =>
       'На гэтай прыладзе толькі запісы WAV';
@@ -4160,6 +4194,12 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Капіяваць';
+  @override
+  String get ocrAreaTitle => 'Распазнаны тэкст';
+  @override
+  String get ocrAreaAction => 'Тэкст вобласці';
+  @override
+  String get ocrAreaNothing => 'Тэкст не знойдзены.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4350,6 +4390,17 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get highlightMark => 'Вылучэнне';
+  @override
+  String get gatherHighlightsAction => 'Сабраць вылучэнні';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Яшчэ нічога не вылучана і не пракамэнтавана.';
+  @override
+  String get gatherHighlightsKeep => 'Захаваць у нататцы з анатацыямі';
+  @override
+  String get gatherHighlightsKept => 'Захавана ў нататцы з анатацыямі.';
+  @override
+  String get gatherHighlightsHeading => 'Вылучэнні';
 
   @override
   String get highlightRemove => 'Прыбраць вылучэнне';
@@ -4655,6 +4706,8 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Нядаўна змененыя';
+  @override
+  String get homeTileContinueReading => 'Працягнуць чытанне';
 
   @override
   String get homeTilePinned => 'Замацаваныя';
@@ -4686,6 +4739,8 @@ final class BelarusianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Нататак пакуль няма.';
+  @override
+  String get homeReadingEmpty => 'Яшчэ няма пачатых кніг, коміксаў і PDF.';
 
   @override
   String get homePinnedEmpty => "Замацуйце нататку, і яна з'явіцца тут.";
@@ -5845,6 +5900,9 @@ final class BelarusianStrings extends Strings {
   String get commandNeedDiagramAtCaret =>
       'Патрэбны курсор у кругавой дыяграме, блок-схеме або дыяграме '
       'паслядоўнасці';
+  @override
+  String get commandNeedReadsAloud =>
+      'Патрэбна прылада, якая можа чытаць услых';
 
   // Comics (#1420).
   @override

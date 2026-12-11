@@ -196,6 +196,9 @@ final class ComicReadingState extends State<ComicReading> {
                 onAnnotate: () =>
                     unawaited(annotating.annotateArea(widget.session)),
                 onCopyLink: () => unawaited(annotating.copyAreaLink()),
+                onRecognize: annotating.recognizes
+                    ? () => unawaited(annotating.recognizeArea(widget.session))
+                    : null,
               ),
             ],
           ),

@@ -636,6 +636,8 @@ final class EstonianStrings extends Strings {
   @override
   String get audioPause => 'Paus';
   @override
+  String get audioSpeed => 'Taasesituskiirus';
+  @override
   String get audioEditTitle => 'Muuda pealkirja';
   @override
   String get audioTitleHint => 'Anna salvestisele pealkiri…';
@@ -1145,6 +1147,8 @@ final class EstonianStrings extends Strings {
   String get editorFindNextTooltip => 'Järgmine tulemus';
   @override
   String get editorFindCloseTooltip => 'Sulge otsing';
+  @override
+  String get readerFindListTooltip => 'Kõik vasted';
   @override
   String get editorFindReplaceModeTooltip => 'Asendamisrežiim';
   @override
@@ -2470,6 +2474,22 @@ final class EstonianStrings extends Strings {
   String get attachmentOpenFailed =>
       'Seda faili ei saanud Nimanist väljaspool avada.';
   @override
+  String get pictureEditAction => 'Pööra ja kärbi';
+  @override
+  String get pictureRotateLeft => 'Pööra vasakule';
+  @override
+  String get pictureRotateRight => 'Pööra paremale';
+  @override
+  String get pictureSaveCopy => 'Salvesta koopiana';
+  @override
+  String get pictureReplace => 'Asenda originaal';
+  @override
+  String pictureSaved(String name) => 'Salvestatud nimega $name';
+  @override
+  String get pictureReplaced => 'Asendatud. Vana pilt on prügikastis.';
+  @override
+  String get pictureEditFailed => 'Pilti ei õnnestunud salvestada.';
+  @override
   String get copyPlaceLink => 'Kopeeri link selle kohani';
   @override
   String get placeLinkCopied => 'Link kopeeritud';
@@ -2912,6 +2932,21 @@ final class EstonianStrings extends Strings {
   String get actionResume => 'Jätka';
   @override
   String get audioTranscribe => 'Transkribeeri';
+  @override
+  String get audioTrim => 'Lõika';
+  @override
+  String get audioTrimWavOnly => 'Lõigata saab ainult WAV-klippe';
+  @override
+  String get audioTrimFailed => 'Klippi ei õnnestunud lõigata.';
+  @override
+  String get audioTrimReplaced => 'Asendatud. Vana klipp on prügikastis.';
+  @override
+  String get audioTranscriptNote => 'Salvesta transkriptsioon märkmena';
+  @override
+  String audioTranscriptNoteExists(String name) =>
+      '$name on juba olemas. Kas asendada?';
+  @override
+  String get audioTranscriptNoteFailed => 'Märkust ei õnnestunud salvestada.';
   @override
   String get audioTranscribeUnsupported =>
       'Selles seadmes ainult WAV-salvestised';
@@ -4070,6 +4105,12 @@ final class EstonianStrings extends Strings {
 
   @override
   String get ocrCopyText => 'Kopeeri';
+  @override
+  String get ocrAreaTitle => 'Tuvastatud tekst';
+  @override
+  String get ocrAreaAction => 'Ala tekst';
+  @override
+  String get ocrAreaNothing => 'Teksti ei leitud.';
 
   @override
   String ocrLostPlaces(int page, int lines) =>
@@ -4255,6 +4296,17 @@ final class EstonianStrings extends Strings {
 
   @override
   String get highlightMark => 'Esiletõst';
+  @override
+  String get gatherHighlightsAction => 'Kogu esiletõstud';
+  @override
+  String get gatherHighlightsEmpty =>
+      'Midagi pole veel esile tõstetud ega märkustega varustatud.';
+  @override
+  String get gatherHighlightsKeep => 'Hoia märkmete märkuses';
+  @override
+  String get gatherHighlightsKept => 'Salvestatud märkmete märkusesse.';
+  @override
+  String get gatherHighlightsHeading => 'Esiletõstud';
 
   @override
   String get highlightRemove => 'Eemalda esiletõst';
@@ -4555,6 +4607,8 @@ final class EstonianStrings extends Strings {
 
   @override
   String get homeTileRecent => 'Hiljuti muudetud';
+  @override
+  String get homeTileContinueReading => 'Jätka lugemist';
 
   @override
   String get homeTilePinned => 'Kinnitatud';
@@ -4586,6 +4640,9 @@ final class EstonianStrings extends Strings {
 
   @override
   String get homeNotesEmpty => 'Märkmeid veel pole.';
+  @override
+  String get homeReadingEmpty =>
+      'Ühtegi raamatut, koomiksit ega PDF-i pole veel alustatud.';
 
   @override
   String get homePinnedEmpty => 'Kinnita märge ja see ilmub siia.';
@@ -5720,6 +5777,8 @@ final class EstonianStrings extends Strings {
   @override
   String get commandNeedDiagramAtCaret =>
       'Nõuab kursorit sektordiagrammis, vooskeemis või jadadiagrammis';
+  @override
+  String get commandNeedReadsAloud => 'Vajab seadet, mis oskab ette lugeda';
 
   // Comics (#1420).
   @override

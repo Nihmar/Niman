@@ -75,6 +75,10 @@ abstract interface class NoteViewHandle {
   /// text, and nothing was put back.
   bool putBackTaskItems(TakenTaskItems taken);
 
+  /// Reads the note aloud (#1476): from the caret in the editor, from the top
+  /// of the read view in the preview.
+  Future<void> readAloud();
+
   /// Takes the caret to the heading on source [line] and shows it.
   void jumpToHeading(int line);
 
