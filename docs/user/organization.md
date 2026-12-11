@@ -521,6 +521,11 @@ library.
   **Pages** shows every page as a thumbnail, the page you are on outlined
   (the same grid as a comic's), a tap going to it. A scanned PDF has no
   text to find until it is [recognized](text-recognition.md).
+- **A book reopens fast** (#1481): the first opening converts it, and the
+  converted book is kept in Niman's cache on the device — not in the library,
+  and never synced — with its pictures, so opening it again is quick. The
+  cache keeps the books last read, up to 512 MB, and is rebuilt from the
+  book whenever it is not there; a book changed on disk is converted again.
 - **A PDF or a book opens where you left it**: its page, or its chapter
   and the line in it, is kept for the library in `.niman/reading.json`
   and syncs with it, so a book put down on the phone opens on the

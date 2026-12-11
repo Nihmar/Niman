@@ -20,6 +20,7 @@ import 'package:crypto/crypto.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_book.dart';
 import 'package:niman/src/epub/epub_book_text.dart';
+import 'package:niman/src/epub/epub_document_cache.dart';
 import 'package:niman/src/epub/epub_picture_cache.dart';
 import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/reading/book_location.dart';
@@ -174,18 +175,28 @@ final class EpubDocument {
 }
 
 /// Reads the EPUB at [path] on an isolate, its pictures extracted to a
-/// folder of [cacheDir] of that book's own ([pictureDirOf]).
+/// folder of [cacheDir] of that book's own ([pictureDirOf]), where the
+/// converted book is kept too (#1481): opened again, unchanged, it is read
+/// from there.
 ///
 /// Top-level for `Isolate.run`: it carries the two paths. The file is
 /// stat'ed there too, not on the UI isolate.
 Future<EpubDocument> openEpub(String path, String cacheDir) => Isolate.run(() {
   final dir = pictureDirOf(path, cacheDir);
-  final document = readEpub(path, dir);
+  // A book converted before, unchanged since, is not read again (#1481).
+  final document = readCachedEpub(dir) ?? _readAndKeep(path, dir);
   // The cache is kept within its bound after each book (#1311), the
   // folder of this one never among those taken.
   pruneEpubCache(cacheDir, keep: dir);
   return document;
 });
+
+/// Reads the EPUB at [path] and keeps what was read in [dir] (#1481).
+EpubDocument _readAndKeep(String path, String dir) {
+  final document = readEpub(path, dir);
+  writeCachedEpub(dir, document);
+  return document;
+}
 
 /// The folder of [cacheDir] the pictures of the EPUB at [path] go to: named
 /// by the book's path, size and modification time, so a book opened again

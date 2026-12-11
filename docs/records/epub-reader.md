@@ -73,7 +73,17 @@ Read the EPUB with what the app has, draw it with the app's read view.
   is bounded (#1311, `epub_picture_cache.dart`): each read marks its folder
   as used (`.used`, a file whose time says when), and `openEpub` prunes
   after the book is read, on the reader's isolate, the least recently used
-  folders past 512 MiB or 200 books, the one in use never. Links into the
+  folders past 512 MiB or 200 books, the one in use never. The converted
+  book is kept in that folder too (#1481, `epub_document_cache.dart`): the
+  text, the contents, the links and the chapters as `document.json`, written
+  atomically after the first read, read by `openEpub` before the zip is
+  opened, so a long book reopens without being converted again. Another
+  size or time is another folder, so a changed book reads nothing of the
+  old one; a file that does not read, a version other than
+  `epubConversionVersion` (raised whenever the conversion's output would
+  change, and pinned by `epub_document_cache_test.dart`) or a picture gone
+  from the folder is no cache, and the book is converted and the file
+  written anew. It is outside the library and never synced. Links into the
   book named `epub-link:N`
   (`EpubDocument.lineOfLink`), external ones (`http:`, `mailto:`…) kept
   as they are.
@@ -507,5 +517,6 @@ actions' place with no progress), `test/widget/epub_controls_test.dart`,
 
 ## Later, maybe
 
-- A chapter-per-scan cache if very long books open slowly: today every
-  open converts the whole book on an isolate.
+- A chapter-per-scan cache is not needed once the converted book is kept
+  (#1481, above): a book changed on disk is another folder, so a chapter
+  never outlives the book it was converted from.
