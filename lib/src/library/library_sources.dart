@@ -166,11 +166,11 @@ final class LibrarySources {
             },
       readUnlinked: reader == null
           ? null
-          : (path, names) async {
+          : (paths, names) async {
               try {
-                return await reader.unlinkedMentionContext(path, names);
+                return await reader.unlinkedMentionContexts(paths, names);
               } on Object {
-                return null;
+                return [for (final _ in paths) null];
               }
             },
       readSpots: reader == null

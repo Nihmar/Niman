@@ -86,19 +86,29 @@ final class NoteReads {
     );
   }
 
-  /// The line of the first mention of [names] in the note at [path] — in
-  /// running text, in no link (#1461) — read and scanned where the note
-  /// lies, off the UI isolate; null when it writes none.
-  Future<String?> unlinkedMentionContext(
-    String path,
+  /// The line of the first mention of [names] in each of the notes at
+  /// [paths] — in running text, in no link (#1461) — read and scanned where
+  /// the notes lie, in one isolate off the UI's; null for a note that writes
+  /// none, or is not in the index.
+  Future<List<String?>> unlinkedMentionContexts(
+    List<String> paths,
     List<String> names,
   ) async {
-    await find(path);
-    final abs = _abs(path);
-    return await IsolateGauge.run(
-      () => unlinkedContextOfNoteFile(abs, names),
-      'unlinked mentions "$path"',
+    final known = <int, String>{};
+    for (var i = 0; i < paths.length; i++) {
+      try {
+        await find(paths[i]);
+        known[i] = _abs(paths[i]);
+      } on Object {
+        // Not indexed: nothing to read.
+      }
+    }
+    final found = await IsolateGauge.run(
+      () => unlinkedContextsOfNoteFiles(known.values.toList(), names),
+      'unlinked mentions (${known.length} notes)',
     );
+    final byIndex = {for (final (n, i) in known.keys.indexed) i: found[n]};
+    return [for (var i = 0; i < paths.length; i++) byIndex[i]];
   }
 
   /// The links and embeds of the slice of the note at [path] that starts at

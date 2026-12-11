@@ -120,7 +120,7 @@ void main() {
         indexer: Indexer(db),
         config: LibraryConfigRepo(root.path),
       );
-      reader = UnlinkedMentionReader(db, read: ops.unlinkedMentionContext);
+      reader = UnlinkedMentionReader(db, read: ops.unlinkedMentionContexts);
     });
 
     tearDown(() async {
@@ -167,7 +167,14 @@ void main() {
       await seed();
       final found = await reader.unlinkedMentionsOf('Celestia.md');
       expect(found.names, containsAll(['Celestia', 'moon base']));
-      expect({for (final m in found.items) m.path}, {'Names.md', 'Alias.md'});
+      // A note that links the note once is a candidate all the same: its
+      // other, unlinked mention counts, the linked one does not.
+      expect(
+        {for (final m in found.items) m.path},
+        {'Names.md', 'Alias.md', 'Linked.md'},
+      );
+      final linked = found.items.firstWhere((m) => m.path == 'Linked.md');
+      expect(linked.context, contains('said Celestia too'));
       final names = found.items.firstWhere((m) => m.path == 'Names.md');
       expect(names.context, 'We went to Celestia last year.');
     });
@@ -190,8 +197,69 @@ void main() {
         'The [[Celestia|moon base]] is quiet.\n',
       );
       final after = await reader.unlinkedMentionsOf('Celestia.md');
-      expect({for (final m in after.items) m.path}, {'Names.md'});
+      expect({for (final m in after.items) m.path}, {'Names.md', 'Linked.md'});
     });
+
+    test('a note whose only mention is its link is not listed', () async {
+      await ops.createNote(parentPath: '', name: 'Moon', content: 'x\n');
+      await ops.createNote(
+        parentPath: '',
+        name: 'OnlyLinked',
+        content: 'See [[Moon]] and [Moon](Moon.md).\n',
+      );
+      await ops.writer.indexed;
+      expect((await reader.unlinkedMentionsOf('Moon.md')).items, isEmpty);
+    });
+
+    test(
+      'the candidates are read in batches, a few isolates at once',
+      () async {
+        for (var i = 0; i < 40; i++) {
+          await ops.createNote(
+            parentPath: '',
+            name: 'Many $i',
+            content: 'We went to Celestia, trip $i.\n',
+          );
+        }
+        await ops.createNote(parentPath: '', name: 'Celestia', content: 'x\n');
+        await ops.writer.indexed;
+        final sizes = <int>[];
+        final batched = UnlinkedMentionReader(
+          db,
+          read: (paths, names) {
+            sizes.add(paths.length);
+            return ops.unlinkedMentionContexts(paths, names);
+          },
+        );
+        final found = await batched.unlinkedMentionsOf('Celestia.md');
+        expect(found.items, hasLength(UnlinkedMentionReader.shown));
+        expect(found.truncated, isTrue);
+        expect(sizes.every((n) => n <= UnlinkedMentionReader.batch), isTrue);
+        // 30 notes found in 4 isolates' waves of 8: not a spawn a note.
+        expect(sizes.length, lessThanOrEqualTo(8));
+      },
+    );
+
+    test(
+      'the best matches come first: the name in the title weighs more',
+      () async {
+        await ops.createNote(parentPath: '', name: 'Moon', content: 'x\n');
+        await ops.createNote(
+          parentPath: '',
+          name: 'AAA',
+          content: 'Long text about many things, and the Moon once.\n',
+        );
+        await ops.createNote(
+          parentPath: '',
+          name: 'ZZZ',
+          content: '---\ntitle: Moon base\n---\n\nThe Moon.\n',
+        );
+        await ops.writer.indexed;
+        final found = await reader.unlinkedMentionsOf('Moon.md');
+        // Path order would put AAA first.
+        expect(found.items.map((m) => m.path).toList(), ['ZZZ.md', 'AAA.md']);
+      },
+    );
 
     test('a note with a name too short to count lists nothing', () async {
       await ops.createNote(parentPath: '', name: 'It', content: 'x\n');

@@ -81,10 +81,25 @@ NotePreviewText previewTextOfNoteFile(String path) {
   );
 }
 
-/// The line of the first mention of [names] in the note file at absolute
-/// [path] — written in running text and in no link — or null when it writes
-/// none or is past [unlinkedReadLimit] (#1461): work for a background
-/// isolate.
+/// The line of the first mention of [names] in each note file of [paths]
+/// (absolute) — written in running text and in no link — null for one that
+/// writes none, is past [unlinkedReadLimit] or cannot be read (#1461): work
+/// for one background isolate, a few notes at a time.
+List<String?> unlinkedContextsOfNoteFiles(
+  List<String> paths,
+  List<String> names,
+) => [
+  for (final path in paths)
+    () {
+      try {
+        return unlinkedContextOfNoteFile(path, names);
+      } on Object {
+        return null;
+      }
+    }(),
+];
+
+/// [unlinkedContextsOfNoteFiles] for one note.
 String? unlinkedContextOfNoteFile(String path, List<String> names) {
   final file = File(path);
   if (file.lengthSync() > unlinkedReadLimit) return null;

@@ -269,9 +269,11 @@ index changes.
 Below the notes that link here, **Unlinked mentions** lists the notes that
 *say* this note's name without linking it. It is closed until you open it,
 because finding them costs reading notes: the full-text index names the
-candidates (the notes whose text holds the name, none of them a note that
-links here already), and each is read, off the main thread, to see whether
-the name stands in running text.
+candidates (the notes whose text holds the name, best matches first), and
+each is read, off the main thread — a few notes to a background task, a few
+tasks at once — to see whether the name stands in running text. A note that
+links here already is a candidate all the same: it is listed when it also
+names this note somewhere that is no link.
 
 The names are the note's file name, its frontmatter `title:` and its
 `aliases:`, written as whole words in any case (`celestia` is `Celestia`;
@@ -279,8 +281,9 @@ The names are the note's file name, its frontmatter `title:` and its
 a note called `A` would be mentioned by every other. What is running text is
 what the note draws as text: a name inside a link, an embed, a code span, a
 code block, a formula, the frontmatter or a link definition is not a
-mention. The list shows the first 30 notes found, reading at most 200
-candidates and notes up to 8 MB.
+mention. The list shows the first 30 notes found, in the order of the
+full-text match (the name in a note's title weighs more than in its text),
+reading at most 200 candidates and notes up to 8 MB.
 
 Each row is the note, the line it says the name on, and **Link it**, which
 turns the first mention in that note into a wikilink: `[[Celestia]]` when the
@@ -291,7 +294,8 @@ no alias (its `|` would end the cell) and is left for you. The note is
 written as a rename's rewrite of links writes it — its text before the change
 kept in its [history](organization.md#history), the index and the sync
 following, the notes open in an editor saved first and re-read after — and
-then leaves the list, being a note that links here.
+then leaves the row; the list read again shows that note only if it still
+names this one somewhere that is no link.
 
 ## Markdown links
 

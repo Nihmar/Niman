@@ -1,6 +1,8 @@
 /// The notes that name a note without linking it, over the index (#1461).
 library;
 
+import 'dart:math' as math;
+
 import 'package:drift/drift.dart' show Variable;
 import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
@@ -58,13 +60,14 @@ abstract interface class UnlinkedMentionSource {
 
 /// [UnlinkedMentionSource] over the full-text index and the notes' files.
 final class UnlinkedMentionReader implements UnlinkedMentionSource {
-  /// Reads the index [_db]; [_read] reads one note off the UI isolate and
-  /// answers the line of its first mention of the names, or null when it
-  /// writes none (or cannot be read); null reads none.
+  /// Reads the index [_db]; [_read] reads a few notes off the UI isolate, in
+  /// one isolate, and answers for each the line of its first mention of the
+  /// names, or null when it writes none (or cannot be read); null reads none.
   new(this._db, {this._read});
 
   final IndexDatabase _db;
-  final Future<String?> Function(String path, List<String> names)? _read;
+  final Future<List<String?>> Function(List<String> paths, List<String> names)?
+  _read;
 
   /// How many notes the list shows.
   static const int shown = 30;
@@ -74,11 +77,17 @@ final class UnlinkedMentionReader implements UnlinkedMentionSource {
   /// running text and in no link.
   static const int candidates = 200;
 
+  /// How many notes one isolate reads: a spawn is paid for a few notes, not
+  /// for each.
+  static const int batch = 8;
+
+  /// How many of those isolates run at once.
+  static const int parallel = 4;
+
   @override
   Future<UnlinkedMentions> unlinkedMentionsOf(String path) async {
-    final read = _read;
     final target = await NoteDao(_db).find(path);
-    if (read == null || target == null) return UnlinkedMentions.none;
+    if (_read == null || target == null) return UnlinkedMentions.none;
     final names = countedNames(await _namesOf(target));
     final phrases = [for (final n in names) ?ftsPhraseOf(n)];
     if (phrases.isEmpty) return UnlinkedMentions.none;
@@ -87,26 +96,40 @@ final class UnlinkedMentionReader implements UnlinkedMentionSource {
           'SELECT n.path AS path FROM notes_fts '
           'JOIN notes n ON n.id = notes_fts.rowid '
           'WHERE notes_fts MATCH ?1 AND n.id <> ?2 '
-          'AND n.id NOT IN '
-          '(SELECT from_note FROM note_links WHERE to_note = ?2) '
-          'ORDER BY n.path LIMIT ?3',
+          'ORDER BY bm25(notes_fts, 10.0, 1.0) LIMIT ?3',
           variables: [
             Variable.withString(phrases.join(' OR ')),
             Variable.withInt(target.id),
             Variable.withInt(candidates + 1),
           ],
-          readsFrom: {_db.notes, _db.noteLinks},
+          readsFrom: {_db.notes},
         )
         .get();
     final paths = [for (final row in rows) row.read<String>('path')];
     final found = <UnlinkedMention>[];
+    final looking = paths.take(candidates).toList();
     var looked = 0;
-    for (final candidate in paths.take(candidates)) {
-      looked++;
-      final context = await read(candidate, names);
-      if (context != null) {
-        found.add(UnlinkedMention(path: candidate, context: context));
-        if (found.length >= shown) break;
+    // Waves of a few isolates, each a few notes, in the order the index
+    // ranked them: the list is the best matches first, whichever read ends
+    // first.
+    while (looked < looking.length && found.length < shown) {
+      final batches = <List<String>>[];
+      for (var at = looked; at < looking.length; at += batch) {
+        if (batches.length == parallel) break;
+        batches.add(looking.sublist(at, math.min(at + batch, looking.length)));
+      }
+      final read = _read;
+      final answers = await Future.wait([
+        for (final one in batches) read(one, names),
+      ]);
+      for (var i = 0; i < batches.length && found.length < shown; i++) {
+        for (var j = 0; j < batches[i].length && found.length < shown; j++) {
+          looked++;
+          final context = answers[i][j];
+          if (context != null) {
+            found.add(UnlinkedMention(path: batches[i][j], context: context));
+          }
+        }
       }
     }
     return UnlinkedMentions(

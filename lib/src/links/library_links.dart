@@ -39,7 +39,8 @@ final class IndexLibraryLinks implements LibraryLinks {
     Stream<void>? changes,
     Future<SpotSlice?> Function(String path, SpotCursor from)? readSpots,
     Future<NotePreviewText?> Function(String path)? readPreview,
-    Future<String?> Function(String path, List<String> names)? readUnlinked,
+    Future<List<String?>> Function(List<String> paths, List<String> names)?
+    readUnlinked,
   }) {
     final resolver = LinkResolver(db);
     return IndexLibraryLinks.of(
