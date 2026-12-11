@@ -618,6 +618,7 @@ final class SourceFindController extends ChangeNotifier
     var line = 0;
     var offset = 0;
     var last = buffer.lineCount;
+    final window = ScanWindow();
     if (scope != null) {
       line = buffer.lineOf(scope.start);
       offset = buffer.offsetOfLine(line);
@@ -640,6 +641,7 @@ final class SourceFindController extends ChangeNotifier
           _maxMatches,
           from: offset,
           within: sync ? null : _sliceTime,
+          window: window,
         );
         if (offset < FindMatcher.rangeEnd(buffer, scope) &&
             starts.length < _maxMatches) {

@@ -434,7 +434,10 @@ line. Such a query is read over a window of lines — the note is still never
 joined whole — and a match is found when it is shorter than half a window
 (about half a million characters) or when the note is no longer than a
 window; a match that runs to the end of the window is read again in a longer
-one. Replace goes on to the next match as it did, but reads the note again
+one, up to 8 million characters, one step at a time between frames: past that
+a match that still runs to the end of the window is not reported, however the
+pattern is written (`x\n[\s\S]*` on a huge note finds nothing, where it wants
+the whole note). Replace goes on to the next match as it did, but reads the note again
 instead of keeping the matches it had.
 
 **Options.** Each is a button on the bar and a key while the bar has the focus

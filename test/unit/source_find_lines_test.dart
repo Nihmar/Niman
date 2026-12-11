@@ -151,6 +151,53 @@ void main() {
       expect(find.matchCount, 400);
     });
 
+    test(
+      'a pattern that wants the whole note returns, in capped windows',
+      () async {
+        FindMatcher.windowChars = 1000;
+        FindMatcher.maxWindowChars = 8000;
+        FindMatcher.largestWindow = 0;
+        addTearDown(() {
+          FindMatcher.windowChars = _wholeNote;
+          FindMatcher.maxWindowChars = 8 * _wholeNote;
+        });
+        final text = 'x\n${'y' * 48}\n' * 4000;
+        final (find, _) = _find(text);
+        find
+          ..open()
+          ..toggleRegex();
+        _type(find, r'x\n[\s\S]*');
+        await pumpEventQueue(times: 2000);
+        expect(
+          FindMatcher.largestWindow,
+          lessThan(8000 + 100),
+          reason: 'no window past the cap, a line over',
+        );
+        expect(
+          find.matchCount,
+          lessThanOrEqualTo(1),
+          reason: 'only the last window, which holds the rest of the note',
+        );
+      },
+    );
+
+    test('a match that fits under the cap is found though it grew', () async {
+      FindMatcher.windowChars = 1000;
+      FindMatcher.maxWindowChars = 64000;
+      addTearDown(() {
+        FindMatcher.windowChars = _wholeNote;
+        FindMatcher.maxWindowChars = 8 * _wholeNote;
+      });
+      final body = List.filled(150, 'z' * 49).join('\n');
+      final (find, _) = _find('start\n$body\nend\n');
+      find
+        ..open()
+        ..toggleRegex();
+      _type(find, r'start\n[\s\S]*');
+      await pumpEventQueue(times: 500);
+      expect(find.matchCount, 1);
+    });
+
     test('a short note is read in one window, whatever the match', () async {
       final body = List.filled(3000, 'x' * 49).join('\n');
       final text = 'start\n$body\nend\nafter\n';
