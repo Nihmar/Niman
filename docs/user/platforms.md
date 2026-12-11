@@ -96,7 +96,10 @@ for the keyboard.
   killed. Grant notification permission and, in Niman's **App info** page
   (*Informazioni app*), turn on **Allow background usage** (*Consenti
   l'utilizzo in background*) — an app the system will not start in the
-  background never fires an alarm.
+  background never fires an alarm. A periodic background job (WorkManager,
+  twice a day) tops the alarms up with the app closed, so a library with more
+  reminders than the system's cap goes on without opening Niman (see
+  [tasks](tasks.md#reminders)).
 - **Launcher shortcuts:** long-press the icon (see
   [shortcuts](shortcuts.md)).
 - **Home-screen widgets:** the Niman Todos, Niman Note and Niman Study widgets
@@ -437,7 +440,9 @@ page says of Android's screens holds there.
   permission the first time one is set. iOS holds at most 64 at a time:
   Niman schedules the 64 soonest of all of them, repeating events' days
   included, and the later ones each time it runs after some of those have
-  fired — nothing runs while Niman is closed.
+  fired, and when the system grants a background refresh (twice a day at
+  most, at its own discretion: Low Power Mode or a force-quit app holds it
+  back; built, untried on a device).
 - **Quick actions:** press and hold the icon (see
   [shortcuts](shortcuts.md)).
 - **Opening a `.md` from Files** or another app's *Share* or *Open in*
