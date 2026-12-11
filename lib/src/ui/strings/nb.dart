@@ -2239,6 +2239,11 @@ final class NorwegianStrings extends Strings {
       'et bilde av sidene: teksten kan ikke velges eller søkes i, '
       'og et langt notat tar lengre tid.';
   @override
+  String get lintFixAll => 'Rett alt';
+  @override
+  String get lintTooLong =>
+      'Dette notatet er for langt til å kontrolleres her.';
+  @override
   String get formatNoteAlreadyTidy => 'Notatet var allerede ryddig.';
   @override
   String get lintRulesTitle => 'Markdown-regler';

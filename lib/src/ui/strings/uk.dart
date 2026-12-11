@@ -2253,6 +2253,10 @@ final class UkrainianStrings extends Strings {
       'зображення сторінок: текст не можна виділити чи шукати, а '
       'довга нотатка триває довше.';
   @override
+  String get lintFixAll => 'Виправити все';
+  @override
+  String get lintTooLong => 'Ця нотатка надто довга, щоб перевіряти її тут.';
+  @override
   String get formatNoteAlreadyTidy => 'Нотатка вже була впорядкована.';
   @override
   String get lintRulesTitle => 'Правила Markdown';

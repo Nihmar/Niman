@@ -1433,6 +1433,8 @@ final class AppStrings {
   static String get typewriterTitle => _s.typewriterTitle;
   static String get formatNoteTitle => _s.formatNoteTitle;
   static String get formatNoteDone => _s.formatNoteDone;
+  static String get lintFixAll => _s.lintFixAll;
+  static String get lintTooLong => _s.lintTooLong;
   static String get formatNoteAlreadyTidy => _s.formatNoteAlreadyTidy;
   static String get exportTitle => _s.exportTitle;
   static String get exportDestinationOutside => _s.exportDestinationOutside;

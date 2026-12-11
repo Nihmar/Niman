@@ -25,7 +25,8 @@ LibraryFeature? featureOfDockPane(DockPane pane) => switch (pane) {
   DockPane.spelling ||
   DockPane.tags ||
   DockPane.links ||
-  DockPane.history => null,
+  DockPane.history ||
+  DockPane.lint => null,
 };
 
 /// The dock: a row of pane tabs and a close, over the pane shown. A pane
@@ -81,6 +82,7 @@ final class RightDock extends StatelessWidget {
     DockPane.tasks => AppStrings.tasksForNoteTitle,
     DockPane.spelling => AppStrings.spellCheckTitle,
     DockPane.history => AppStrings.noteHistoryTitle,
+    DockPane.lint => AppStrings.formatNoteTitle,
     DockPane.journal => AppStrings.paletteGroupJournal,
   };
 
@@ -92,6 +94,7 @@ final class RightDock extends StatelessWidget {
         DockPane.tasks => selected ? Icons.check_box : Icons.check_box_outlined,
         DockPane.spelling => Icons.spellcheck,
         DockPane.history => Icons.history,
+        DockPane.lint => Icons.fact_check_outlined,
         DockPane.journal =>
           selected ? Icons.calendar_today : Icons.calendar_today_outlined,
       };

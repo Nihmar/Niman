@@ -2250,6 +2250,11 @@ final class IcelandicStrings extends Strings {
       'mynd af síðunum: ekki er hægt að velja eða leita í textanum, '
       'og löng nóta tekur lengri tíma.';
   @override
+  String get lintFixAll => 'Leiðrétta allt';
+  @override
+  String get lintTooLong =>
+      'Þessi minnismiði er of langur til að yfirfara hér.';
+  @override
   String get formatNoteAlreadyTidy => 'Glósan var þegar snyrtileg.';
   @override
   String get lintRulesTitle => 'Markdown-reglur';

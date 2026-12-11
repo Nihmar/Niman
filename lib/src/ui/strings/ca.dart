@@ -2293,6 +2293,10 @@ final class CatalanStrings extends Strings {
       'dibuixa com una imatge de les pàgines: el text no es pot '
       'seleccionar ni cercar, i una nota llarga triga més.';
   @override
+  String get lintFixAll => 'Corregeix-ho tot';
+  @override
+  String get lintTooLong => 'Aquesta nota és massa llarga per revisar-la aquí.';
+  @override
   String get formatNoteAlreadyTidy => 'La nota ja estava endreçada.';
   @override
   String get lintRulesTitle => 'Regles de Markdown';

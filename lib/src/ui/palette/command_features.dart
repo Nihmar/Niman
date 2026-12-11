@@ -114,6 +114,7 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.switchLibrary ||
   AppCommand.tabFiles ||
   AppCommand.tabSettings ||
+  AppCommand.markdownCheck ||
   AppCommand.revealInTree => null,
 };
 

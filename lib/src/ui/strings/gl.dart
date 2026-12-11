@@ -2270,6 +2270,10 @@ final class GalicianStrings extends Strings {
       'debúxase como unha imaxe das páxinas: o texto non se pode '
       'seleccionar nin buscar, e unha nota longa tarda máis.';
   @override
+  String get lintFixAll => 'Corrixilo todo';
+  @override
+  String get lintTooLong => 'Esta nota é demasiado longa para revisala aquí.';
+  @override
   String get formatNoteAlreadyTidy => 'A nota xa estaba arranxada.';
   @override
   String get lintRulesTitle => 'Regras de Markdown';

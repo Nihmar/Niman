@@ -2271,6 +2271,11 @@ final class AlbanianStrings extends Strings {
       'si imazh i faqeve: teksti nuk mund të zgjidhet ose kërkohet, '
       'dhe një shënim i gjatë kërkon më shumë kohë.';
   @override
+  String get lintFixAll => 'Rregulloji të gjitha';
+  @override
+  String get lintTooLong =>
+      'Ky shënim është shumë i gjatë për t’u kontrolluar këtu.';
+  @override
   String get formatNoteAlreadyTidy => 'Shënimi ishte tashmë i rregullt.';
   @override
   String get lintRulesTitle => 'Rregullat e Markdown';

@@ -2229,6 +2229,10 @@ final class EnglishStrings extends Strings {
       'drawn as a picture of its pages: the text can be neither '
       'selected nor searched, and a long note takes longer.';
   @override
+  String get lintFixAll => 'Fix all';
+  @override
+  String get lintTooLong => 'This note is too long to be checked here.';
+  @override
   String get formatNoteAlreadyTidy => 'The note was already tidy.';
   @override
   String get lintRulesTitle => 'Markdown rules';

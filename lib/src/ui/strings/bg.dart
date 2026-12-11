@@ -2271,6 +2271,11 @@ final class BulgarianStrings extends Strings {
       'като изображение на страниците: текстът не може да се '
       'маркира или търси, а дългата бележка отнема повече време.';
   @override
+  String get lintFixAll => 'Поправи всички';
+  @override
+  String get lintTooLong =>
+      'Тази бележка е твърде дълга, за да се провери тук.';
+  @override
   String get formatNoteAlreadyTidy => 'Бележката вече беше подредена.';
   @override
   String get lintRulesTitle => 'Правила за Markdown';

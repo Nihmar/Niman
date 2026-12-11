@@ -2278,6 +2278,10 @@ final class PolishStrings extends Strings {
       'rysowana jako obraz stron: tekstu nie można zaznaczyć ani '
       'przeszukać, a długa notatka zajmuje więcej czasu.';
   @override
+  String get lintFixAll => 'Popraw wszystko';
+  @override
+  String get lintTooLong => 'Ta notatka jest zbyt długa, aby ją tu sprawdzić.';
+  @override
   String get formatNoteAlreadyTidy => 'Notatka była już uporządkowana.';
   @override
   String get lintRulesTitle => 'Reguły Markdown';

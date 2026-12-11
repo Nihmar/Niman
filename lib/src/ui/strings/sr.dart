@@ -2252,6 +2252,10 @@ final class SerbianStrings extends Strings {
       'као слика страница: текст се не може изабрати ни '
       'претраживати, а дуга белешка траје дуже.';
   @override
+  String get lintFixAll => 'Исправи све';
+  @override
+  String get lintTooLong => 'Ова белешка је предугачка за проверу овде.';
+  @override
   String get formatNoteAlreadyTidy => 'Белешка је већ била сложена.';
   @override
   String get lintRulesTitle => 'Правила за Markdown';

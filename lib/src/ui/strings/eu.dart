@@ -2268,6 +2268,10 @@ final class BasqueStrings extends Strings {
       'orrien irudi gisa marrazten da: testua ezin da hautatu edo '
       'bilatu, eta ohar luzeak denbora gehiago behar du.';
   @override
+  String get lintFixAll => 'Zuzendu dena';
+  @override
+  String get lintTooLong => 'Ohar hau luzeegia da hemen egiaztatzeko.';
+  @override
   String get formatNoteAlreadyTidy => 'Oharra txukun zegoen jada.';
   @override
   String get lintRulesTitle => 'Markdown arauak';

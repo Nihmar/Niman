@@ -2243,6 +2243,10 @@ final class LatvianStrings extends Strings {
       'zīmēta kā lappušu attēls: tekstu nevar atlasīt vai meklēt, '
       'un gara piezīme aizņem ilgāku laiku.';
   @override
+  String get lintFixAll => 'Labot visu';
+  @override
+  String get lintTooLong => 'Šī piezīme ir pārāk gara, lai to pārbaudītu šeit.';
+  @override
   String get formatNoteAlreadyTidy => 'Piezīme jau bija kārtībā.';
   @override
   String get lintRulesTitle => 'Markdown noteikumi';

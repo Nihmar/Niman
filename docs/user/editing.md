@@ -923,6 +923,22 @@ voice note is never tidied: its body is the clip document, not prose. The
 command is not offered on it — not in its ⋮, not in the command palette
 or on a key bound to it — and the on-close tidy leaves it as it is.
 
+**The Markdown check** shows what the tidy would change, before it does. It
+is the dock's **Tidy the Markdown** pane (a tab of the right panel,
+with the other panes of the open note), and *Editor: Tidy the Markdown*'s
+sibling in the command palette — **Markdown check** — opens it as a sheet
+where the window has no room for the panel, a phone's. It lists the places
+of the open note the rules above write differently, each with its line, the
+line as it is struck through and the line as the tidy writes it. A click on a
+place takes the caret to its line; **Fix** writes that place alone and
+leaves the others; **Fix all** writes the whole tidy. Each is one undo step
+of the note, kept in its own line endings, and the list follows the note as it
+is edited, a moment after the typing stops. It checks with the library's own
+**Markdown rules**, on a background isolate, and a note of more than 20 000
+lines is not checked there — the Tidy command still tidies it, whole. A
+place is what the tidy changes in one stretch of lines, not one rule: the
+rules are branches of one pass, so the pane lists changes, not rule names.
+
 The **checkbox list** button (beside the bulleted and numbered lists)
 makes the selected lines — or the caret's — tasks: a bulleted item gains
 its box, a numbered one keeps its number, a plain line becomes `- [ ] `.

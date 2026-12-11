@@ -2241,6 +2241,11 @@ final class DanishStrings extends Strings {
       'tegnes som et billede af siderne: teksten kan ikke markeres '
       'eller søges, og en lang note tager længere tid.';
   @override
+  String get lintFixAll => 'Ret alt';
+  @override
+  String get lintTooLong =>
+      'Denne note er for lang til at blive kontrolleret her.';
+  @override
   String get formatNoteAlreadyTidy => 'Noten var allerede ryddelig.';
   @override
   String get lintRulesTitle => 'Markdown-regler';

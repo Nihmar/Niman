@@ -2281,6 +2281,10 @@ final class DutchStrings extends Strings {
       'kan niet worden geselecteerd of doorzocht, en een lange '
       'notitie duurt langer.';
   @override
+  String get lintFixAll => 'Alles corrigeren';
+  @override
+  String get lintTooLong => 'Deze notitie is te lang om hier te controleren.';
+  @override
   String get formatNoteAlreadyTidy => 'De notitie was al opgeruimd.';
   @override
   String get lintRulesTitle => 'Markdown-regels';

@@ -2289,6 +2289,10 @@ final class SpanishStrings extends Strings {
       'dibuja como una imagen de las páginas: el texto no se puede '
       'seleccionar ni buscar, y una nota larga tarda más.';
   @override
+  String get lintFixAll => 'Corregir todo';
+  @override
+  String get lintTooLong => 'Esta nota es demasiado larga para revisarla aquí.';
+  @override
   String get formatNoteAlreadyTidy => 'La nota ya estaba ordenada.';
   @override
   String get lintRulesTitle => 'Reglas de Markdown';

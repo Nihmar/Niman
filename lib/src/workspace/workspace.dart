@@ -44,6 +44,9 @@ enum DockPane {
   /// The note's kept versions.
   history,
 
+  /// What the tidy rules would change in the note, a place at a time (#1464).
+  lint,
+
   /// The journal's calendar (#7): not the note's, the library's.
   journal,
 }

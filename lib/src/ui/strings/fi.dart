@@ -2271,6 +2271,11 @@ final class FinnishStrings extends Strings {
       'kuvana sivuista: tekstiä ei voi valita tai etsiä, ja pitkä '
       'muistiinpano kestää kauemmin.';
   @override
+  String get lintFixAll => 'Korjaa kaikki';
+  @override
+  String get lintTooLong =>
+      'Tämä muistiinpano on liian pitkä tarkistettavaksi tässä.';
+  @override
   String get formatNoteAlreadyTidy => 'Muistiinpano oli jo siisti.';
   @override
   String get lintRulesTitle => 'Markdown-säännöt';

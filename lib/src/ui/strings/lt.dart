@@ -2251,6 +2251,10 @@ final class LithuanianStrings extends Strings {
       'puslapių vaizdas: teksto negalima pažymėti ar ieškoti, o '
       'ilga pastaba užima daugiau laiko.';
   @override
+  String get lintFixAll => 'Taisyti viską';
+  @override
+  String get lintTooLong => 'Šis užrašas per ilgas, kad būtų tikrinamas čia.';
+  @override
   String get formatNoteAlreadyTidy => 'Pastaba jau buvo tvarkinga.';
   @override
   String get lintRulesTitle => 'Markdown taisyklės';

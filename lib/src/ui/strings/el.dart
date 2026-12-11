@@ -2330,6 +2330,10 @@ final class GreekStrings extends Strings {
       'μπορεί να επιλεγεί ή να αναζητηθεί, και μια μεγάλη σημείωση '
       'παίρνει περισσότερο χρόνο.';
   @override
+  String get lintFixAll => 'Διόρθωση όλων';
+  @override
+  String get lintTooLong => 'Αυτή η σημείωση είναι πολύ μεγάλη για έλεγχο εδώ.';
+  @override
   String get formatNoteAlreadyTidy => 'Η σημείωση ήταν ήδη τακτοποιημένη.';
   @override
   String get lintRulesTitle => 'Κανόνες Markdown';

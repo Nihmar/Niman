@@ -167,6 +167,10 @@ enum AppCommand {
   /// (#1466).
   insertTemplate,
 
+  /// Open the Markdown check: what the tidy rules would change in the open
+  /// note, a place at a time (#1464).
+  markdownCheck,
+
   /// Move the lines the selection touches one place up (#1391).
   moveLineUp,
 
@@ -696,6 +700,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.moveToTasks => AppStrings.moveToTasks,
   AppCommand.pasteAsMarkdown => AppStrings.pasteAsMarkdown,
   AppCommand.insertTemplate => AppStrings.commandInsertTemplate,
+  AppCommand.markdownCheck => AppStrings.formatNoteTitle,
   AppCommand.moveLineUp => AppStrings.commandMoveLineUp,
   AppCommand.moveLineDown => AppStrings.commandMoveLineDown,
   AppCommand.duplicateLineUp => AppStrings.commandDuplicateLineUp,

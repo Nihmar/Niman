@@ -93,6 +93,7 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.convertListToMindMap ||
   AppCommand.pasteAsMarkdown ||
   AppCommand.insertTemplate ||
+  AppCommand.markdownCheck ||
   AppCommand.exportNote ||
   AppCommand.newTaskForNote ||
   AppCommand.moveToTasks ||

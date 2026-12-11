@@ -2295,6 +2295,11 @@ final class GermanStrings extends Strings {
       'weder markieren noch durchsuchen, und eine lange Notiz '
       'dauert länger.';
   @override
+  String get lintFixAll => 'Alles korrigieren';
+  @override
+  String get lintTooLong =>
+      'Diese Notiz ist zu lang, um hier geprüft zu werden.';
+  @override
   String get formatNoteAlreadyTidy => 'Die Notiz war schon aufgeräumt.';
   @override
   String get lintRulesTitle => 'Markdown-Regeln';

@@ -2242,6 +2242,11 @@ final class CzechStrings extends Strings {
       'vykreslí jako obrázek stránek: text nelze označit ani '
       'vyhledávat a dlouhá poznámka trvá déle.';
   @override
+  String get lintFixAll => 'Opravit vše';
+  @override
+  String get lintTooLong =>
+      'Tato poznámka je příliš dlouhá, aby se tu dala zkontrolovat.';
+  @override
   String get formatNoteAlreadyTidy => 'Poznámka už byla uklizená.';
   @override
   String get lintRulesTitle => 'Pravidla Markdownu';

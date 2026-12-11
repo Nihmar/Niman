@@ -2236,6 +2236,10 @@ final class TurkishStrings extends Strings {
       'olarak çizilir: metin ne seçilebilir ne aranabilir ve uzun '
       'bir not daha uzun sürer.';
   @override
+  String get lintFixAll => 'Tümünü düzelt';
+  @override
+  String get lintTooLong => 'Bu not burada denetlenemeyecek kadar uzun.';
+  @override
   String get formatNoteAlreadyTidy => 'Not zaten düzenliydi.';
   @override
   String get lintRulesTitle => 'Markdown kuralları';

@@ -2277,6 +2277,11 @@ final class RomanianStrings extends Strings {
       'este desenată ca o imagine a paginilor: textul nu poate fi '
       'selectat sau căutat, iar o notă lungă durează mai mult.';
   @override
+  String get lintFixAll => 'Corectează tot';
+  @override
+  String get lintTooLong =>
+      'Această notă este prea lungă pentru a fi verificată aici.';
+  @override
   String get formatNoteAlreadyTidy => 'Nota era deja aranjată.';
   @override
   String get lintRulesTitle => 'Reguli Markdown';

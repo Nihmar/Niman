@@ -2284,6 +2284,11 @@ final class ItalianStrings extends Strings {
       'pagine: il testo non può essere selezionato né cercato, e '
       'una nota lunga richiede più tempo.';
   @override
+  String get lintFixAll => 'Correggi tutto';
+  @override
+  String get lintTooLong =>
+      'Questa nota è troppo lunga per essere controllata qui.';
+  @override
   String get formatNoteAlreadyTidy => 'La nota era già a posto.';
   @override
   String get lintRulesTitle => 'Regole Markdown';

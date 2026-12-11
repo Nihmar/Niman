@@ -2062,6 +2062,10 @@ final class ChineseStrings extends Strings {
   String get exportPdfNoEngine =>
       '此计算机上未找到浏览器引擎。笔记将绘制为页面图片：文本既不能选择也不能搜索，长笔记需要更长时间。';
   @override
+  String get lintFixAll => '全部修正';
+  @override
+  String get lintTooLong => '此笔记太长，无法在此检查。';
+  @override
   String get formatNoteAlreadyTidy => '这条笔记已经很整齐了。';
   @override
   String get lintRulesTitle => 'Markdown 规则';

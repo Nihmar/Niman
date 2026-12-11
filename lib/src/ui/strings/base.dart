@@ -1301,6 +1301,13 @@ abstract base class Strings {
   String get typewriterTitle;
   String get formatNoteTitle;
   String get formatNoteDone;
+
+  /// The Markdown check's button that fixes every place at once
+  /// (issue #1464).
+  String get lintFixAll;
+
+  /// Says a note is too long for the Markdown check to read.
+  String get lintTooLong;
   String get formatNoteAlreadyTidy;
   String get exportTitle;
 

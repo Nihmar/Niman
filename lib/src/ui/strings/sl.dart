@@ -2247,6 +2247,10 @@ final class SlovenianStrings extends Strings {
       'nariše kot slika strani: besedila ni mogoče izbrati ali '
       'iskati, dolg zapis pa traja dlje.';
   @override
+  String get lintFixAll => 'Popravi vse';
+  @override
+  String get lintTooLong => 'Ta zapisek je predolg za preverjanje tukaj.';
+  @override
   String get formatNoteAlreadyTidy => 'Zapisek je bil že pospravljen.';
   @override
   String get lintRulesTitle => 'Pravila Markdowna';

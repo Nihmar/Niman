@@ -2263,6 +2263,11 @@ final class SwedishStrings extends Strings {
       'ritas som en bild av sidorna: texten kan varken markeras '
       'eller sökas, och en lång anteckning tar längre tid.';
   @override
+  String get lintFixAll => 'Rätta alla';
+  @override
+  String get lintTooLong =>
+      'Den här anteckningen är för lång för att kontrolleras här.';
+  @override
   String get formatNoteAlreadyTidy => 'Anteckningen var redan städad.';
   @override
   String get lintRulesTitle => 'Markdown-regler';

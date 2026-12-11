@@ -2315,6 +2315,11 @@ final class FrenchStrings extends Strings {
       'être ni sélectionné ni recherché, et une note longue prend '
       'plus de temps.';
   @override
+  String get lintFixAll => 'Tout corriger';
+  @override
+  String get lintTooLong =>
+      'Cette note est trop longue pour être vérifiée ici.';
+  @override
   String get formatNoteAlreadyTidy => 'La note était déjà rangée.';
   @override
   String get lintRulesTitle => 'Règles Markdown';

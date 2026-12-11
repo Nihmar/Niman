@@ -2228,6 +2228,10 @@ final class EstonianStrings extends Strings {
       'lehekülgede pildina: teksti ei saa valida ega otsida ning '
       'pikk märge võtab kauem aega.';
   @override
+  String get lintFixAll => 'Paranda kõik';
+  @override
+  String get lintTooLong => 'See märge on siin kontrollimiseks liiga pikk.';
+  @override
   String get formatNoteAlreadyTidy => 'Märge oli juba korras.';
   @override
   String get lintRulesTitle => 'Markdowni reeglid';

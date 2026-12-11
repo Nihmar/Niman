@@ -2271,6 +2271,10 @@ final class MacedonianStrings extends Strings {
       'како слика од страниците: текстот не може да се избере или '
       'пребарува, а долгата белешка трае подолго.';
   @override
+  String get lintFixAll => 'Исправи сè';
+  @override
+  String get lintTooLong => 'Оваа белешка е предолга за да се провери тука.';
+  @override
   String get formatNoteAlreadyTidy => 'Белешката веќе беше средена.';
   @override
   String get lintRulesTitle => 'Правила за Markdown';

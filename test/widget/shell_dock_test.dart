@@ -425,8 +425,9 @@ void main() {
     );
 
     // One notch is short of the whole tab: notches until it is in view, as
-    // a hand turns the wheel.
-    for (var i = 0; i < 3; i++) {
+    // a hand turns the wheel — more of them the more tabs the strip has.
+    for (var i = 0; i < 12; i++) {
+      if (tester.getRect(outline).left >= tester.getRect(strip).left) break;
       await tester.sendEventToBinding(pointer.scroll(const Offset(0, -40)));
       await tester.pump();
     }

@@ -2249,6 +2249,10 @@ final class SlovakStrings extends Strings {
       'vykreslí ako obrázok strán: text nie je možné označiť ani '
       'vyhľadávať a dlhá poznámka trvá dlhšie.';
   @override
+  String get lintFixAll => 'Opraviť všetko';
+  @override
+  String get lintTooLong => 'Táto poznámka je príliš dlhá na kontrolu tu.';
+  @override
   String get formatNoteAlreadyTidy => 'Poznámka už bola upratená.';
   @override
   String get lintRulesTitle => 'Pravidlá Markdownu';

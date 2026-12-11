@@ -2265,6 +2265,11 @@ final class PortugueseStrings extends Strings {
       'desenhada como uma imagem das páginas: o texto não pode ser '
       'selecionado nem pesquisado, e uma nota longa demora mais.';
   @override
+  String get lintFixAll => 'Corrigir tudo';
+  @override
+  String get lintTooLong =>
+      'Esta nota é demasiado longa para ser verificada aqui.';
+  @override
   String get formatNoteAlreadyTidy => 'A nota já estava arrumada.';
   @override
   String get lintRulesTitle => 'Regras de Markdown';

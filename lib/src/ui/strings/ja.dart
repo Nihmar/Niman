@@ -2110,6 +2110,10 @@ final class JapaneseStrings extends Strings {
       'このマシンにはブラウザーが見つかりませんでした。ノートはページの画像として描画されるため、テキストの選択も検索もできず、'
       '長いノートほど時間がかかります。';
   @override
+  String get lintFixAll => 'すべて修正';
+  @override
+  String get lintTooLong => 'このノートは長すぎて、ここではチェックできません。';
+  @override
   String get formatNoteAlreadyTidy => 'ノートはすでに整っていました。';
   @override
   String get lintRulesTitle => 'Markdown ルール';

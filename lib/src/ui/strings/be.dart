@@ -2253,6 +2253,10 @@ final class BelarusianStrings extends Strings {
       'выява старонак: тэкст нельга выдзеліць ці шукаць, а доўгая '
       'нататка патрабуе больш часу.';
   @override
+  String get lintFixAll => 'Выправіць усё';
+  @override
+  String get lintTooLong => 'Гэтая нататка занадта доўгая для праверкі тут.';
+  @override
   String get formatNoteAlreadyTidy => 'Нататка ўжо была ўпарадкавана.';
   @override
   String get lintRulesTitle => 'Правілы Markdown';

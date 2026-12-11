@@ -2221,6 +2221,10 @@ final class HindiStrings extends Strings {
       'में बनाया जाता है: पाठ को न चुना जा सकता है न खोजा जा सकता '
       'है, और लंबे नोट में अधिक समय लगता है।';
   @override
+  String get lintFixAll => 'सभी सुधारें';
+  @override
+  String get lintTooLong => 'यह नोट यहाँ जाँचने के लिए बहुत लंबा है।';
+  @override
   String get formatNoteAlreadyTidy => 'नोट पहले से व्यवस्थित था।';
   @override
   String get lintRulesTitle => 'Markdown नियम';

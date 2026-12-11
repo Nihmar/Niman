@@ -83,6 +83,7 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.moveToTasks ||
   AppCommand.pasteAsMarkdown ||
   AppCommand.insertTemplate ||
+  AppCommand.markdownCheck ||
   AppCommand.moveLineUp ||
   AppCommand.moveLineDown ||
   AppCommand.duplicateLineUp ||

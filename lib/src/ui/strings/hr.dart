@@ -2245,6 +2245,10 @@ final class CroatianStrings extends Strings {
       'kao slika stranica: tekst se ne može označiti ni '
       'pretraživati, a duga bilješka traje dulje.';
   @override
+  String get lintFixAll => 'Ispravi sve';
+  @override
+  String get lintTooLong => 'Ova je bilješka predugačka za provjeru ovdje.';
+  @override
   String get formatNoteAlreadyTidy => 'Bilješka je već bila posložena.';
   @override
   String get lintRulesTitle => 'Markdown pravila';

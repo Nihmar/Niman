@@ -2265,6 +2265,11 @@ final class HungarianStrings extends Strings {
       'képként rajzolódik ki: a szöveg nem jelölhető ki és nem '
       'kereshető, a hosszú jegyzet pedig tovább tart.';
   @override
+  String get lintFixAll => 'Összes javítása';
+  @override
+  String get lintTooLong =>
+      'Ez a jegyzet túl hosszú ahhoz, hogy itt ellenőrizzük.';
+  @override
   String get formatNoteAlreadyTidy => 'A jegyzet már rendben volt.';
   @override
   String get lintRulesTitle => 'Markdown-szabályok';
