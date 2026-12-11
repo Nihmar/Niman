@@ -144,6 +144,76 @@ void main() {
     });
   });
 
+  group('an item the platform keeps until it is acknowledged (#1496)', () {
+    final acks = <Object?>[];
+
+    setUp(() {
+      acks.clear();
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'ack') acks.add(call.arguments);
+        if (call.method == 'consumeLaunchRequest') {
+          return {'type': 'text', 'text': 'at launch', 'id': 'item-1'};
+        }
+        return null;
+      });
+    });
+
+    Future<void> arrives(Object? payload) => messenger.handlePlatformMessage(
+      'niman/share',
+      const StandardMethodCodec().encodeMethodCall(
+        MethodCall('share', payload),
+      ),
+      (_) {},
+    );
+
+    test(
+      'the share a launch carried is acknowledged once it is read',
+      () async {
+        final service = PlatformShareInService();
+        final request = await service.consumeLaunchRequest();
+        expect((request! as SharedText).text, 'at launch');
+        expect(acks, ['item-1']);
+        await service.dispose();
+      },
+    );
+
+    test(
+      'a share that arrives is acknowledged once the service has it',
+      () async {
+        final service = PlatformShareInService();
+        final seen = <ShareRequest>[];
+        service.requests.listen(seen.add);
+        await arrives({'type': 'text', 'text': 'later', 'id': 'item-2'});
+        await Future<void>.delayed(Duration.zero);
+        expect(seen, hasLength(1));
+        expect(acks, ['item-2']);
+        await service.dispose();
+      },
+    );
+
+    test(
+      'one that cannot be read is acknowledged too, so it is not sent again',
+      () async {
+        final service = PlatformShareInService();
+        await arrives({'type': 'nothing', 'id': 'item-3'});
+        expect(acks, ['item-3']);
+        await service.dispose();
+      },
+    );
+
+    test(
+      'a share with no id, as Android sends it, acknowledges nothing',
+      () async {
+        final service = PlatformShareInService();
+        service.requests.listen((_) {});
+        await arrives({'type': 'text', 'text': 'android'});
+        await Future<void>.delayed(Duration.zero);
+        expect(acks, isEmpty);
+        await service.dispose();
+      },
+    );
+  });
+
   group('a book opened with Niman (#281)', () {
     late Directory dir;
     late LaunchRequests launches;

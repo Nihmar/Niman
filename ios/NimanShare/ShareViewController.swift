@@ -29,7 +29,7 @@ final class ShareViewController: UIViewController {
     for item in items {
       // A browser puts the page's title here, as Android's subject.
       let subject = Self.title(of: item)
-      for provider in item.attachments ?? [] {
+      for provider in Self.best(of: item.attachments ?? []) {
         pending += 1
         take(provider, subject: subject)
       }
@@ -37,8 +37,23 @@ final class ShareViewController: UIViewController {
     if pending == 0 { finish() }
   }
 
+  /// The attachments of one item worth keeping: one thing shared is one
+  /// thing saved. A browser offers a page as its address and as its text,
+  /// both, so only the best kind is taken — files, else an address, else a
+  /// text, else any data — and of the last two only the first.
+  private static func best(of providers: [NSItemProvider]) -> [NSItemProvider] {
+    let kinds: [(type: UTType, all: Bool)] = [
+      (.fileURL, true), (.url, false), (.plainText, false), (.data, true),
+    ]
+    for kind in kinds {
+      let found = providers.filter { $0.hasItemConformingToTypeIdentifier(kind.type.identifier) }
+      if !found.isEmpty { return kind.all ? found : [found[0]] }
+    }
+    return []
+  }
+
   /// One attachment: a file, a page or a text. A file wins over what else
-  /// the sender offered for the same thing (a web page is also its address).
+  /// the provider offers for the same thing (a web page is also its address).
   private func take(_ provider: NSItemProvider, subject: String?) {
     if provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) {
       provider.loadItem(forTypeIdentifier: UTType.fileURL.identifier, options: nil) { value, _ in

@@ -15,13 +15,19 @@
   /// share that started the app is not lost to a listener that is not there
   /// yet.
   ///
-  /// An item is taken by removing its `item.json`; the file it names is the
-  /// importer's, which deletes it as it does the copy Android's bridge makes.
-  /// A folder left empty is swept later.
+  /// An item stays in the inbox, `item.json` and all, until Dart says it has
+  /// it (`ack` with the item's `id`): one whose hand-off failed — Dart not
+  /// listening, a crash — is sent again at the next run. Until then it is
+  /// not sent twice in a run. The file it names is the importer's, which
+  /// deletes it as it does the copy Android's bridge makes. A folder left
+  /// empty is swept later.
   final class ShareInbox: NSObject {
     var channel: FlutterMethodChannel?
 
     private var dartListens = false
+
+    /// The items sent and not acknowledged yet: not sent again this run.
+    private var inFlight: Set<String> = []
 
     /// How old an empty folder is before it is swept: one the extension has
     /// just made is about to be filled.
@@ -41,8 +47,11 @@
         var items = take()
         result(items.isEmpty ? nil : items.removeFirst())
         for item in items {
-          DispatchQueue.main.async { self.channel?.invokeMethod("share", arguments: item) }
+          DispatchQueue.main.async { self.send(item) }
         }
+      case "ack":
+        if let id = call.arguments as? String { acknowledge(id) }
+        result(nil)
       default:
         result(FlutterMethodNotImplemented)
       }
@@ -51,7 +60,30 @@
     @objc private func sceneBecameActive() {
       guard dartListens else { return }
       for item in take() {
-        channel?.invokeMethod("share", arguments: item)
+        send(item)
+      }
+    }
+
+    /// Sends [item] to Dart; one it could not deliver is sent again later.
+    private func send(_ item: [String: String]) {
+      let id = item["id"]
+      channel?.invokeMethod("share", arguments: item) { reply in
+        let failed =
+          reply is FlutterError
+          || (reply as? NSObject) == FlutterMethodNotImplemented
+        if failed, let id = id { self.inFlight.remove(id) }
+      }
+    }
+
+    /// Dart has [id]'s item: its manifest goes, and its folder with it when
+    /// nothing is left in it (a file is the importer's until it is imported).
+    private func acknowledge(_ id: String) {
+      inFlight.remove(id)
+      guard !id.contains("/"), let folder = Self.inbox?.appendingPathComponent(id) else { return }
+      let fm = FileManager.default
+      try? fm.removeItem(at: folder.appendingPathComponent("item.json"))
+      if ((try? fm.contentsOfDirectory(atPath: folder.path)) ?? []).isEmpty {
+        try? fm.removeItem(at: folder)
       }
     }
 
@@ -63,8 +95,8 @@
         .appendingPathComponent("share-inbox", isDirectory: true)
     }
 
-    /// The items waiting, oldest first, in the shape `shareRequestFrom` reads;
-    /// each is taken: its manifest is gone.
+    /// The items waiting that are not on their way, oldest first, in the shape
+    /// `shareRequestFrom` reads, each with its folder's name as its `id`.
     private func take() -> [[String: String]] {
       guard let inbox = Self.inbox else { return [] }
       let fm = FileManager.default
@@ -75,6 +107,7 @@
       for folder in folders {
         let created =
           (try? folder.resourceValues(forKeys: [.creationDateKey]))?.creationDate ?? Date()
+        if inFlight.contains(folder.lastPathComponent) { continue }
         let manifest = folder.appendingPathComponent("item.json")
         guard let data = try? Data(contentsOf: manifest),
           let item = (try? JSONSerialization.jsonObject(with: data)) as? [String: String]
@@ -86,11 +119,12 @@
           }
           continue
         }
-        guard let payload = Self.payload(of: item, in: folder) else {
+        guard var payload = Self.payload(of: item, in: folder) else {
           try? fm.removeItem(at: folder)
           continue
         }
-        try? fm.removeItem(at: manifest)
+        payload["id"] = folder.lastPathComponent
+        inFlight.insert(folder.lastPathComponent)
         taken.append((created, payload))
       }
       return taken.sorted { $0.date < $1.date }.map { $0.payload }

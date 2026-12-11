@@ -193,10 +193,9 @@ final class PlatformShareInService implements ShareInService {
   /// handed on to be read and none left to give.
   Future<ShareRequest?> _askLaunch() async {
     final ShareRequest? request;
+    final Object? payload;
     try {
-      final payload = await _channel.invokeMethod<Object?>(
-        'consumeLaunchRequest',
-      );
+      payload = await _channel.invokeMethod<Object?>('consumeLaunchRequest');
       request = shareRequestFrom(payload);
     } on PlatformException catch (error) {
       _log.warning('launch share unavailable ($error)');
@@ -204,9 +203,23 @@ final class PlatformShareInService implements ShareInService {
     } on MissingPluginException {
       return null;
     }
-    return request is SharedFile && await _readsOpened(request)
-        ? null
-        : request;
+    final routed = request is SharedFile && await _readsOpened(request);
+    await _ack(payload);
+    return routed ? null : request;
+  }
+
+  /// Tells the platform side it may let go of a share it sent (iOS's inbox
+  /// keeps an item until then, and sends it again at the next run if the
+  /// hand-off failed): Android's payloads carry no `id` and need none.
+  Future<void> _ack(Object? payload) async {
+    if (payload is! Map || payload['id'] is! String) return;
+    try {
+      await _channel.invokeMethod<void>('ack', payload['id']);
+    } on PlatformException catch (error) {
+      _log.warning('share not acknowledged ($error)');
+    } on MissingPluginException {
+      // No host handler: nothing is kept for it.
+    }
   }
 
   /// Hands [file] to the launch requests when it is a book or a comic opened
@@ -230,15 +243,22 @@ final class PlatformShareInService implements ShareInService {
     final request = shareRequestFrom(call.arguments);
     if (request == null) {
       _log.warning('unusable share ${call.arguments}');
+      // An item that cannot be read would come back at every run.
+      await _ack(call.arguments);
       return;
     }
     _log.debug('shared in: ${request.runtimeType}');
-    if (request is SharedFile && await _readsOpened(request)) return;
+    if (request is SharedFile && await _readsOpened(request)) {
+      await _ack(call.arguments);
+      return;
+    }
     if (_requests.hasListener) {
       _requests.add(request);
     } else {
       _waiting.add(request);
     }
+    // In the service's hands: a listener now, or the queue until one comes.
+    await _ack(call.arguments);
   }
 
   @override
