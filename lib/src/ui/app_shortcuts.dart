@@ -330,8 +330,8 @@ enum AppCommand {
   focusSearch,
 
   /// Show the note on screen as the tree's row, the keyboard on the tree
-  /// (#712). No key of its own by default: `Ctrl+Shift+E`, the usual one,
-  /// is the editor's inline code.
+  /// (#712). `Ctrl+Shift+R` by default (#1458): `Ctrl+Shift+E`, the usual
+  /// one, is the editor's inline code.
   revealInTree,
 }
 
@@ -399,6 +399,10 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
   AppShortcut(
     AppCommand.toggleSidebar,
     SingleActivator(LogicalKeyboardKey.keyB, control: true),
+  ),
+  AppShortcut(
+    AppCommand.revealInTree,
+    SingleActivator(LogicalKeyboardKey.keyR, control: true, shift: true),
   ),
   AppShortcut(
     AppCommand.closeTab,

@@ -305,8 +305,9 @@ trash, one **Undo** brings them all back. (A file's own
 notes stay where they are in that case: the question about them is asked
 for one file at a time.) **Reveal in tree**, in the palette and the View
 menu, shows the note on screen as the tree's row and gives the tree the
-keyboard; it has no key by default — `Ctrl`+`Shift`+`E` is the editor's
-inline code — and Settings → Keyboard shortcuts can give it one.
+keyboard; its key is `Ctrl`+`Shift`+`R` (`⇧⌘R` on a Mac) — `Ctrl`+`Shift`+`E`,
+the usual one, is the editor's inline code — and Settings → Keyboard
+shortcuts can change it.
 `Ctrl`+click keeps opening a note in a new tab.
 
 ### The grid

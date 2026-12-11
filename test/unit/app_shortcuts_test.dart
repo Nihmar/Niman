@@ -83,6 +83,31 @@ void main() {
     expect(shared, isEmpty);
   });
 
+  // #1458: Reveal in tree ships with a key on every layout, and no other
+  // command or formatting key sits on it.
+  test('Reveal in tree is on Ctrl/Cmd+Shift+R, which nothing else has', () {
+    for (final platform in [TargetPlatform.windows, TargetPlatform.macOS]) {
+      debugDefaultTargetPlatformOverride = platform;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      final keys = KeyMap.defaultOf(AppCommand.revealInTree)!;
+      expect(keys.trigger, LogicalKeyboardKey.keyR, reason: '$platform');
+      expect(keys.shift, isTrue);
+      expect(
+        platform == TargetPlatform.macOS ? keys.meta : keys.control,
+        isTrue,
+        reason: '$platform',
+      );
+      expect(KeyMap.defaults.commandsOn(keys), [AppCommand.revealInTree]);
+      for (final editor in editorShortcutDefaults.values) {
+        expect(
+          KeyMap.sameKeys(keys, hostKeys(editor)),
+          isFalse,
+          reason: '$platform',
+        );
+      }
+    }
+  });
+
   test('every command has a non-empty label', () {
     for (final command in AppCommand.values) {
       expect(appCommandLabel(command), isNotEmpty, reason: command.name);

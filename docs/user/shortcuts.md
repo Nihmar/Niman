@@ -36,6 +36,8 @@ The Mac's menu bar holds the same commands, each with its key:
 - `F4` / `Shift+F4` — the next / previous hit of the search sidebar,
   opening it in the pane (see [search](search.md))
 - `Ctrl/⌘+B` — show or hide the sidebar
+- `Ctrl/⌘+Shift+R` — reveal the note on screen in the tree, with the
+  keyboard on it (see [organization](organization.md#the-tree))
 - `Ctrl/⌘+W` — close the note on screen (its tab)
 - `Ctrl+Tab` / `Ctrl+Shift+Tab` — next / previous open note (`⌃Tab` /
   `⌃⇧Tab` on a Mac too, where `⌘Tab` switches apps)

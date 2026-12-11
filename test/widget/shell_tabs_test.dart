@@ -195,6 +195,19 @@ void main() {
     expect(controller.workspace.closedTabs.isEmpty, isTrue);
   });
 
+  // #1458: Ctrl+Shift+R shows the note on screen in the tree again.
+  testWidgets('Ctrl+Shift+R reveals the note in a hidden tree', (tester) async {
+    await pumpShell(tester);
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+    await press(tester, LogicalKeyboardKey.keyB);
+    expect(noteRow('alpha.md'), findsNothing, reason: 'the sidebar is hidden');
+
+    await press(tester, LogicalKeyboardKey.keyR, shift: true);
+
+    expect(noteRow('alpha.md'), findsOne);
+  });
+
   testWidgets('Ctrl+Tab and Ctrl+Shift+Tab go round the tabs', (tester) async {
     await pumpShell(tester);
     await tester.tap(noteRow('alpha.md'));
