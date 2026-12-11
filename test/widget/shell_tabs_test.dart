@@ -195,6 +195,36 @@ void main() {
     expect(controller.workspace.closedTabs.isEmpty, isTrue);
   });
 
+  // #1454: the tab's menu does to its note what the tree row's does.
+  testWidgets('a tab’s menu pins, duplicates and deletes its note (#1454)', (
+    tester,
+  ) async {
+    await pumpShell(tester);
+    tester.view.physicalSize = const Size(1400, 2400);
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+
+    Future<void> choose(String key) async {
+      await tester.tap(
+        find.byKey(const Key('note-tab-0')),
+        buttons: kSecondaryButton,
+      );
+      await settle(tester);
+      await tester.tap(find.byKey(Key('tab-menu-note-$key')));
+      await settle(tester);
+    }
+
+    await choose('pin');
+    expect((await controller.find('alpha.md'))!.pinned, isTrue);
+
+    await choose('duplicate');
+    expect(await controller.find('alpha_1.md'), isNotNull);
+
+    await choose('delete');
+    expect(await controller.find('alpha.md'), isNull);
+    expect(tabs(), isEmpty, reason: 'the tab went with its note');
+  });
+
   // #1458: Ctrl+Shift+R shows the note on screen in the tree again.
   testWidgets('Ctrl+Shift+R reveals the note in a hidden tree', (tester) async {
     await pumpShell(tester);

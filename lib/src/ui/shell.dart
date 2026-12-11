@@ -78,6 +78,7 @@ import 'package:niman/src/ui/shell_note_actions.dart';
 import 'package:niman/src/ui/shell_note_fade.dart';
 import 'package:niman/src/ui/shell_note_history.dart';
 import 'package:niman/src/ui/shell_note_kind.dart';
+import 'package:niman/src/ui/shell_note_menu.dart';
 import 'package:niman/src/ui/shell_note_panes.dart';
 import 'package:niman/src/ui/shell_ocr.dart';
 import 'package:niman/src/ui/shell_ocr_flow.dart';
@@ -968,6 +969,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     showNote: _showNote,
     openTodo: _openTodo,
     revealInTree: _revealInTree,
+    noteMenu: _noteMenu,
     setTreeView: _setTreeView,
     wide: () => _wide,
     context: () => context,
@@ -1174,22 +1176,25 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     chips: _pinnedChips,
     activate: _activateTab,
     takePane: _takePane,
-    onTabAction: (path, action, anchor) =>
-        unawaited(_tabActions.run(context, path, action, anchor)),
+    onTabAction: (path, action, anchor) => _tabActions.run(path, action),
+    noteMenu: _noteMenu,
     sidebarVisible: () => _wideLayout.treeShown,
     onToggleSidebar: () => _wideLayout.toggleTree(),
     dockToggle: _dockToggle,
   );
 
-  /// A tab menu's note actions (#712).
+  /// A tab menu's own actions (#712).
   late final ShellTabActions _tabActions = ShellTabActions(
-    controller: widget.controller,
     reveal: _revealInTree,
-    rename: _rowActions.rename,
-    history: _openHistory,
-    export: (context, path, anchor) =>
-        _exportFlow.runNoteExport(context, path, anchor: anchor),
     reopenClosed: () => unawaited(_workspace.reopenClosed()),
+  );
+
+  /// What the tab menu and the search hit's menu do to a note, as the tree
+  /// row's menu does (#1454).
+  late final ShellNoteMenu _noteMenu = ShellNoteMenu(
+    rows: _rowActions,
+    features: () => _features,
+    offersOcr: () => _ocr.offers,
   );
 
   /// The pinned content tab's chip (#712), at the end of [pane]'s row: the

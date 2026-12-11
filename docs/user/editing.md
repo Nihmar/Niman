@@ -159,11 +159,16 @@ motion keeps the ellipsis instead.
   `Ctrl/⌘+Shift+T`, the browsers' key for it, is typewriter mode here;
   Settings → Keyboard shortcuts can give it one. On a phone, where the
   tabs are the open-notes switcher, the palette's command does the same.
-- **The tab's note.** The same menu has **Reveal in tree**, **Copy path**
-  (the library path), **Copy as wikilink** (`[[Name]]`, in the shortest
-  form that names the note alone, as the `[[` suggester writes it),
-  **Rename…**, **History** and **Export…** for the note in the tab (#712,
-  #1451).
+- **The tab's note.** The same menu has **Reveal in tree** and, after it,
+  everything the tree row's menu does to a note, from the same list (#1454):
+  **Pin**, **History**, **Export…**, **Show in file manager**, **Open in
+  default app**, **Copy path** (the library path), **Copy as wikilink**
+  (`[[Name]]`, in the shortest form that names the note alone, as the `[[`
+  suggester writes it), **Rename…**, **Move…**, **Duplicate** and **Delete**,
+  and the others a note of its kind has there (a quick note, a pin to the
+  home screen, the text of a scan). What the tree's menu makes new beside
+  the row, and its *Open in new tab* and *Open to the side*, are not in the
+  tab's: the tab is the open note (#712, #1451).
 - **An orange dot** in place of the **×** means the note has edits not
   written yet. They are written a moment later, as always.
 

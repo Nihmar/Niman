@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:niman/src/core/files.dart' show isMarkdownNote;
 import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/frontmatter/fields.dart';
@@ -14,6 +13,7 @@ import 'package:niman/src/search/search_excerpt.dart' show wordTermsOf;
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/task_events.dart';
 import 'package:niman/src/ui/indexing_notice.dart';
+import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/search_field_pager.dart';
 import 'package:niman/src/ui/search_hint.dart';
@@ -71,6 +71,7 @@ final class SearchScreen extends StatefulWidget {
     this.onOpenTaskEvent,
     this.eventTimesClock = false,
     this.hitOpens,
+    this.noteMenu,
     this.unsavedTracker,
     super.key,
   });
@@ -126,6 +127,10 @@ final class SearchScreen extends StatefulWidget {
   /// The other ways a hit opens, offered in its menu (#712); null — a
   /// phone, with one screen at a time — offers the hit's own open alone.
   final SearchHitOpens? hitOpens;
+
+  /// The note actions the tree row's menu has too (#1454), in a hit's menu;
+  /// null leaves a hit's menu to the search's own entries.
+  final NoteMenuSource? noteMenu;
 
   /// The open notes' unsaved edits (#1042): a Replace all saves them first,
   /// so the run rewrites what is on screen, and tells the editors afterwards
@@ -785,23 +790,31 @@ final class _SearchScreenState extends State<SearchScreen> {
     if (!mounted) return;
     final hit = _hits[at];
     final opens = widget.hitOpens;
-    final action = await showSearchHitMenu(
+    final menu = widget.noteMenu;
+    final groups = await menu?.groups(hit.path) ?? const [];
+    if (!mounted) return;
+    final choice = await showSearchHitMenu(
       context,
       opens: opens != null,
-      copiesWikilink: isMarkdownNote(hit.path),
+      groups: groups,
       anchor: anchor,
     );
-    if (!mounted || action == null) return;
+    if (!mounted || choice == null) return;
     // The list may have changed under the menu: the hit is found again.
     final now = _hits.indexWhere((h) => h.path == hit.path);
-    if (now >= 0 && action.marksHit) _markHit(now);
-    await runSearchHitAction(
-      action,
+    if (now >= 0 && choice is SearchHitOwn && choice.action.marksHit) {
+      _markHit(now);
+    }
+    await runSearchHitChoice(
+      choice,
       hit.path,
       opens: opens,
       open: _open,
       replace: (path) => _replace.enter(onlyPath: path),
-      suggester: () => widget.controller.wikilinkSuggester,
+      noteAction: (value) async {
+        if (!mounted) return;
+        await menu?.run(context, hit.path, value, anchor ?? Rect.zero);
+      },
     );
   }
 

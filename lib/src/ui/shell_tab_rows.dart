@@ -8,6 +8,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/pane_split.dart';
 import 'package:niman/src/ui/pointer_density.dart';
@@ -33,6 +34,7 @@ final class ShellTabRows {
     required this.activate,
     required this.takePane,
     required this.onTabAction,
+    required this.noteMenu,
     required this.sidebarVisible,
     required this.onToggleSidebar,
     required this.dockToggle,
@@ -66,6 +68,9 @@ final class ShellTabRows {
   /// A tab menu's note action, on the note at `path` (#712).
   final void Function(String path, NoteTabAction action, Rect anchor)
   onTabAction;
+
+  /// The note actions a tab's menu shares with the tree row's (#1454).
+  final NoteMenuSource noteMenu;
 
   /// Whether the tree's island shows.
   final bool Function() sidebarVisible;
@@ -170,6 +175,7 @@ final class ShellTabRows {
       filler: filler,
       onTabAction: (index, action, anchor) =>
           onTabAction(tabs.tabs[index].path, action, anchor),
+      noteMenu: noteMenu,
     );
     final pinned = chips(pane);
     if (pinned.isEmpty) return bar;
