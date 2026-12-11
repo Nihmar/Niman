@@ -41,6 +41,24 @@ void main() {
     expect(note.substring(last.offset), startsWith('## Dune, p. 8'));
   });
 
+  test(
+    'an annotation carries its quote and what was said under it (#1485)',
+    () {
+      final links = annotationLinksIn(note);
+      final first = links.first;
+      expect(first.quote, 'A passage.');
+      expect(
+        first.comment,
+        'A comment linking [[Other note]] and [[Other.pdf#page=1]].',
+      );
+      // The next section is its own: a place with nothing quoted says nothing.
+      expect(links.last.quote, isEmpty);
+      expect(links.last.comment, isEmpty);
+      // A link in a comment is no quote's.
+      expect(links[1].quote, isEmpty);
+    },
+  );
+
   test('a link above every heading opens at its own line', () {
     final links = annotationLinksIn('Intro.\nSee [[a.pdf#page=2]].\n');
     expect(links.single.title, isNull);
@@ -137,10 +155,12 @@ void main() {
       expect(green.end, merged.length);
     });
 
-    test('an annotation has no colour, no end, no quote', () {
+    test('an annotation has no colour and no end, and keeps its quote', () {
       final first = annotationLinksIn(highlights).first;
       expect(first.end, isNull);
-      expect(first.quote, isEmpty);
+      expect(first.highlight, isNull);
+      // What it quotes is read for the cards made of it (#1485).
+      expect(first.quote, isNotEmpty);
       expect(first.title, 'Dune, p. 3');
     });
 

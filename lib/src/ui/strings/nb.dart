@@ -239,6 +239,14 @@ final class NorwegianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Ingen stavefeil.';
   @override
+  String get spellLanguageLabel => 'Notatets språk';
+  @override
+  String get spellLanguageAuto => 'Bibliotekets språk';
+  @override
+  String get spellLanguageMissing =>
+      'Ingen ordbok for dette språket: notatet blir ikke '
+      'kontrollert.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell er ikke installert på dette systemet.';
   @override
@@ -684,6 +692,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Lukk det gjeldende notatet';
   @override
+  String get shortcutReopenTab => 'Åpne lukket fane på nytt';
+  @override
   String get shortcutNextTab => 'Neste åpne notat';
   @override
   String get shortcutPreviousTab => 'Forrige åpne notat';
@@ -787,6 +797,8 @@ final class NorwegianStrings extends Strings {
       'Et annet program bruker notatet. Prøv igjen om et øyeblikk.';
   @override
   String wordCount(int count) => '$count ord';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Ordmål: $count / $goal';
   @override
   String get outlineTooltip => 'Struktur';
   @override
@@ -1094,6 +1106,25 @@ final class NorwegianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Erstatting er ikke tilgjengelig nå';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'hver forekomst av teksten erstattes, også inni ord';
+  @override
+  String get replaceRegexHint =>
+      r'uttrykket leses linje for linje; $1 setter inn en gruppe';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Ikke et gyldig uttrykk: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Uttrykket kan matche ingen tekst og ville erstatte overalt: la det '
+      'matche noe tekst';
+  @override
+  String replaceScopeCapped(int count) =>
+      'i de første $count funnede notatene: forhåndsvisningen stopper der, '
+      'erstatningen når alle notater';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Finn i notat';
@@ -1143,6 +1174,49 @@ final class NorwegianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Kun de første $limit vises — søk taggen for å innskrenke';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Gi nytt navn til tagg';
+  @override
+  String get tagRenameField => 'Nytt navn';
+  @override
+  String tagRenameCount(int notes) => '$notes notat(er) skrives om';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag finnes allerede: de to taggene slås sammen';
+  @override
+  String get tagRenameMergeAction => 'Slå sammen';
+  @override
+  String get tagRenameInvalid =>
+      'En tagg består av bokstaver, sifre, _ og -, med / mellom delene';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Omdøpt til #$tag i $notes notat(er)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed kunne ikke skrives)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Overskriften "$from" heter nå "$to": oppdatere lenkene i $notes '
+      'notat(er)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings overskrifter er omdøpt: oppdatere lenkene i $notes notat(er)?';
+  @override
+  String get headingLinksUpdate => 'Oppdater lenker';
+  @override
+  String headingLinksDone(int notes) => 'Lenker oppdatert i $notes notat(er)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Omtaler uten lenke';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ingen andre notater nevner dette uten lenke';
+  @override
+  String get unlinkedMentionsLink => 'Lenk';
 
   // Link navigation (T-M3-07).
   @override
@@ -1732,6 +1806,14 @@ final class NorwegianStrings extends Strings {
       'Tekst kopiert fra en nettside limes inn som Markdown. Kommandoen '
       '«Lim inn som Markdown» limer da inn ren tekst.';
   @override
+  String get smartTypographyTitle => 'Smart typografi';
+  @override
+  String get smartTypographySubtitle =>
+      'Når du skriver, blir rette anførselstegn typografiske etter '
+      'notatets språk, -- en tankestrek (en), --- en lang '
+      'tankestrek (em) og ... tre prikker. Aldri i kode, formler '
+      'eller egenskaper.';
+  @override
   String get frontmatterShowRaw => 'Rå YAML';
   @override
   String get frontmatterShowFields => 'Felter';
@@ -1837,6 +1919,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopier sti';
   @override
+  String get copyAsWikilinkAction => 'Kopier som wikilenke';
+  @override
   String get sidePanelTooltip => 'Vis eller skjul sidepanelet';
   @override
   String get historyAllVersions => 'Alle versjoner';
@@ -1909,6 +1993,16 @@ final class NorwegianStrings extends Strings {
       'Sent oppe? Kl. 04:00 hører natten fortsatt til dagen før';
   @override
   String get journalRecent => 'Nylige';
+  @override
+  String journalStreak(int days) => 'Rekke i dager: $days';
+  @override
+  String get journalOnThisDay => 'På denne dagen';
+  @override
+  String get journalWeeklyReview => 'Ukesoversikt';
+  @override
+  String get journalTasksDone => 'Fullførte oppgaver';
+  @override
+  String get journalWeekEmpty => 'Ingenting denne uken';
   @override
   String get journalNoEntry => 'Ingen innlegg for denne dagen';
   @override
@@ -2004,6 +2098,32 @@ final class NorwegianStrings extends Strings {
   String get notionImportTitle => 'Importer Notion-eksport';
   @override
   String get notionImportFailed => 'Notion-eksporten kunne ikke importeres';
+  @override
+  String get icsImportTitle => 'Importer hendelser fra en .ics-fil';
+  @override
+  String get icsExportTitle => 'Eksporter hendelser som en .ics-fil';
+  @override
+  String icsImported(int count) => 'Importerte hendelser: $count';
+  @override
+  String icsDuplicates(int count) => 'Allerede i kalenderen: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Gjentatte hendelser skrevet dag for dag: $events, som $lines hendelser';
+  @override
+  String icsUnsupported(int count) =>
+      'Gjentatte hendelser bare på første dag: $count';
+  @override
+  String icsSkipped(int count) => 'Utelatt: $count';
+  @override
+  String get icsImportFailed => 'Filen kunne ikke importeres';
+  @override
+  String icsExported(int count) => 'Eksporterte hendelser: $count';
+  @override
+  String get icsExportAll => 'Alle hendelser';
+  @override
+  String get icsExportRange => 'Velg en periode…';
+  @override
+  String get icsExportQuestion => 'Hvilke hendelser vil du eksportere?';
   @override
   String dropRejected(String names) =>
       'Her åpnes bare Markdown-filer, EPUB-bøker og mapper: $names';
@@ -2181,6 +2301,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksporter mappe…';
   @override
+  String get exportSelectionName => 'Utvalg';
+  @override
   String get exportLibraryTitle => 'Eksporter bibliotek…';
   @override
   String get exportNoteTitle => 'Eksporter notat…';
@@ -2224,6 +2346,11 @@ final class NorwegianStrings extends Strings {
       'Fant ingen nettleser på denne maskinen. Notatet tegnes som '
       'et bilde av sidene: teksten kan ikke velges eller søkes i, '
       'og et langt notat tar lengre tid.';
+  @override
+  String get lintFixAll => 'Rett alt';
+  @override
+  String get lintTooLong =>
+      'Dette notatet er for langt til å kontrolleres her.';
   @override
   String get formatNoteAlreadyTidy => 'Notatet var allerede ryddig.';
   @override
@@ -2471,6 +2598,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get trashEmpty => 'Papirkorgen er tom';
   @override
+  String get trashFilterHint => 'Filtrer etter navn';
+  @override
+  String get trashNoMatches => 'Ingen treff';
+  @override
   String get trashEmptyAction => 'Tøm papirkorgen';
   @override
   String get trashEmptyConfirm =>
@@ -2679,6 +2810,25 @@ final class NorwegianStrings extends Strings {
       'Historikk er slått av for dette biblioteket '
       '(Innstillinger, Papirkorg og historikk).';
   @override
+  String get historyKeepAction => 'Behold denne versjonen…';
+  @override
+  String get historyKeepTitle => 'Behold versjonen som';
+  @override
+  String historyKeptDone(String name) => 'Beholdt som "$name"';
+  @override
+  String get historyReasonKept => 'beholdt manuelt';
+  @override
+  String get historyKeptRelease => 'Ikke behold lenger';
+  @override
+  String get historyCompareTooltip => 'Sammenlign to versjoner';
+  @override
+  String get historyCompareAction => 'Sammenlign';
+  @override
+  String get historyComparePick => 'Velg to versjoner å sammenligne';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Hva som er endret fra den eldre til den nyere versjonen';
+  @override
   String get historyLoadFailed => 'Kunne ikke lese historikken';
   @override
   String get historyCompareSubtitle => 'Sammenlignet med gjeldende versjon';
@@ -2880,6 +3030,21 @@ final class NorwegianStrings extends Strings {
   @override
   String get syncUrlHint =>
       'Mappen må finnes. Kopier adressen slik serveren viser den.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-server';
+  @override
+  String get syncBackendFolder => 'Lokal mappe';
+  @override
+  String get syncFolderLabel => 'Mappe';
+  @override
+  String get syncFolderChoose => 'Velg en mappe…';
+  @override
+  String get syncFolderHint =>
+      'En mappe på denne enheten som et annet verktøy holder synkronisert — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteket synkroniseres '
+      'med den som med en server.';
+  @override
+  String get syncFolderRequired => 'Velg en mappe først';
   @override
   String get syncHttpWarning =>
       'Ukryptert tilkobling: greit over VPN eller på det lokale '
@@ -3755,6 +3920,8 @@ final class NorwegianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Linje $line av $lines. Skriv et linjenummer eller linje:kolonne.';
 
+  @override
+  String get commandInsertTemplate => 'Sett inn mal';
   @override
   String get commandInsertColumns => 'Sett inn kolonner';
 
@@ -4754,6 +4921,35 @@ final class NorwegianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Rediger kort';
   @override
+  String get highlightCardsAction => 'Lag et kort';
+  @override
+  String get highlightCardsCommand => 'Lag kort av uthevingene i denne boken…';
+  @override
+  String get highlightCardsTitle => 'Kort av uthevinger';
+  @override
+  String get highlightCardsCategory => 'Kortstokkens kategori';
+  @override
+  String get highlightCardsExisting => 'En eksisterende kortstokk…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Kort laget: $made · fantes fra før: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Det notatet er ikke en kortstokk';
+  @override
+  String get highlightCardsNone => 'Ingen uthevinger å lage kort av';
+  @override
+  String get flashcardsSuspend => 'Sett kortet på pause';
+  @override
+  String get flashcardsResume => 'Gjenoppta kortet';
+  @override
+  String get flashcardsBury => 'Utsett til i morgen';
+  @override
+  String get flashcardsSuspended => 'På pause';
+  @override
+  String get flashcardsBuried => 'Utsatt';
+  @override
+  String get flashcardsLeech => 'Igle';
+  @override
   String get flashcardsSentence => 'Setning';
   @override
   String get flashcardsEditNote =>
@@ -4835,6 +5031,18 @@ final class NorwegianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Et notat med type: flashcard er en kortstokk.';
   @override
+  String get studyStatsTitle => 'Statistikk';
+  @override
+  String get studyStatsForecast => 'Til repetisjon de neste 14 dagene';
+  @override
+  String get studyStatsReviewed => 'Kort sist repetert de siste 14 dagene';
+  @override
+  String studyStatsRetention(int percent) => 'Husket: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Rekke i dager: $days';
+  @override
+  String get studyStatsToday => 'I dag';
+  @override
   String get studyOfferBody =>
       'Studer viser kortstokkene dine. Vise det i navigasjonen?';
   @override
@@ -4844,6 +5052,12 @@ final class NorwegianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Per kortstokk. 0 viser ingen nye kort.';
+  @override
+  String get settingsSuspendLeeches => 'Sett igler på pause';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Et kort som er glemt $lapses ganger, merkes som igle; dette valget '
+      'setter det også på pause.';
   @override
   String get settingsResetAllReviews => 'Nullstill all repetisjon';
   @override
@@ -4924,6 +5138,23 @@ final class NorwegianStrings extends Strings {
   String get kanbanEmptyColumn => 'Ingen kort i denne kolonnen';
   @override
   String get kanbanEditCard => 'Rediger kort';
+  @override
+  String get kanbanSetLimit => 'Angi kortgrense…';
+  @override
+  String get kanbanClearLimit => 'Fjern grensen';
+  @override
+  String get kanbanLimitHint => 'Høyeste antall kort i kolonnen';
+  @override
+  String get kanbanCollapseColumn => 'Skjul kolonne';
+  @override
+  String get kanbanExpandColumn => 'Vis kolonne';
+  @override
+  String get kanbanUnsorted => 'Uten kolonne';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Legg til en liste columns: i frontmatter for å angi tavlens kolonner.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Ingen notater har ennå merket #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Åpne $path';
   @override

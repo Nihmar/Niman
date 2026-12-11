@@ -346,6 +346,130 @@ void main() {
     });
   });
 
+  group('reconfiguring a placed widget (#1487)', () {
+    test('a note widget takes the note its config screen chose', () async {
+      final host = FakeWidgetHostService();
+      final placement = FakeWidgetPlacementStore();
+      final root = p.join('/fake', 'Work');
+      await session.open(root, create: false);
+      session.seedWidgetConfig(
+        androidWidgetId: 7,
+        provider: 'note',
+        libraryPath: root,
+        notePath: 'Old.md',
+      );
+      host.noteIds = [7];
+      placement.noteConfigs[7] = (library: root, note: 'New.md');
+      final read = <String>[];
+      await refreshNoteWidgets(
+        session: session,
+        updater: recorder(),
+        host: host,
+        placement: placement,
+        readNote: (root, notePath) async {
+          read.add(notePath);
+          return 'body';
+        },
+      );
+
+      final configs = await session.widgetConfigsFor(root);
+      expect(configs.map((c) => c.notePath), ['New.md']);
+      // And it is the new note that is pushed.
+      expect(read, ['New.md']);
+    });
+
+    test('a note widget with no new choice keeps its note', () async {
+      final host = FakeWidgetHostService();
+      final root = p.join('/fake', 'Work');
+      await session.open(root, create: false);
+      session.seedWidgetConfig(
+        androidWidgetId: 7,
+        provider: 'note',
+        libraryPath: root,
+        notePath: 'Old.md',
+      );
+      host.noteIds = [7];
+      await refreshNoteWidgets(
+        session: session,
+        updater: recorder(),
+        host: host,
+        placement: FakeWidgetPlacementStore(),
+        readNote: (root, notePath) async => 'body',
+      );
+      expect((await session.widgetConfigsFor(root)).map((c) => c.notePath), [
+        'Old.md',
+      ]);
+    });
+
+    test(
+      'a todo widget moves to the library its config screen chose',
+      () async {
+        final host = FakeWidgetHostService();
+        final placement = FakeWidgetPlacementStore();
+        final root = p.join('/fake', 'Work');
+        final elsewhere = p.join('/fake', 'Personal');
+        await session.open(root, create: false);
+        session.seedWidgetConfig(
+          androidWidgetId: 7,
+          provider: 'todo',
+          libraryPath: root,
+        );
+        host.todoIds = [7];
+        placement.todoConfigs[7] = (library: elsewhere);
+        await refreshTodoWidgets(
+          session: session,
+          snapshot: snapshot(['task']),
+          updater: recorder(),
+          host: host,
+          placement: placement,
+        );
+
+        expect(await session.widgetConfigsFor(root), isEmpty);
+        expect(
+          (await session.widgetConfigsFor(elsewhere))
+              .map((c) => c.androidWidgetId),
+          [7],
+        );
+      },
+    );
+  });
+
+  group('a todo widget filter (#1488)', () {
+    test('each widget gets the tasks of its own filter', () async {
+      final host = FakeWidgetHostService();
+      final root = p.join('/fake', 'Work');
+      await session.open(root, create: false);
+      for (final id in [7, 8, 9]) {
+        session.seedWidgetConfig(
+          androidWidgetId: id,
+          provider: 'todo',
+          libraryPath: root,
+        );
+      }
+      host.todoIds = [7, 8, 9];
+      final filters = {
+        7: ['+a'],
+        8: ['+b'],
+        9: ['+a'],
+      };
+      await refreshTodoWidgets(
+        session: session,
+        snapshot: snapshot(['alpha +a', 'beta +b', 'gamma']),
+        updater: recorder(),
+        host: host,
+        filterOf: (id) async => filters[id]!,
+      );
+
+      String rows(String key) => saves.firstWhere((s) => s.$1 == key).$2!;
+      expect(rows('todo_7'), contains('alpha'));
+      expect(rows('todo_7'), isNot(contains('beta')));
+      expect(rows('todo_8'), contains('beta'));
+      expect(rows('todo_8'), isNot(contains('alpha')));
+      // The same filter, the same payload.
+      expect(rows('todo_9'), rows('todo_7'));
+    });
+  });
+
   group('stale configs', () {
     late FakeWidgetHostService host;
 

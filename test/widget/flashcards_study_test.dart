@@ -173,6 +173,23 @@ void main() {
     expect(find.byKey(const Key('study-deck-Verbs.md')), findsNothing);
   });
 
+  testWidgets('the statistics open from the Study view (#1483)', (
+    tester,
+  ) async {
+    await boot(tester);
+    await openStudy(tester);
+
+    await tester.tap(find.byKey(const Key('study-stats-button')));
+    await settle(tester);
+    expect(find.byKey(const Key('study-stats')), findsOneWidget);
+    expect(find.text('Streak in days: 0'), findsOneWidget);
+    expect(find.text('6 cards'), findsOneWidget);
+    // Nothing reviewed yet: no retention line.
+    expect(find.byKey(const Key('study-stats-retention')), findsNothing);
+    expect(find.byKey(const Key('study-stats-forecast')), findsOneWidget);
+    expect(find.byKey(const Key('study-stats-history')), findsOneWidget);
+  });
+
   testWidgets('a deck opens beside the tree; a category is studied whole', (
     tester,
   ) async {

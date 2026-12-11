@@ -57,6 +57,7 @@ abstract final class SettingsKeys {
   static const linkPreview = Key('link-preview-setting');
   static const frontmatterPanel = Key('frontmatter-panel-setting');
   static const convertHtmlOnPaste = Key('convert-html-on-paste-setting');
+  static const smartTypography = Key('smart-typography-setting');
   static const linkType = Key('link-type');
   static const linkUpdate = Key('link-update');
   static const newItemLocation = Key('new-item-location');
@@ -81,6 +82,7 @@ abstract final class SettingsKeys {
   static const journalDayStart = Key('journal-day-start-setting');
   static const journalEventTimes = Key('journal-event-times-setting');
   static const newCardsPerDay = Key('new-cards-per-day-setting');
+  static const suspendLeeches = Key('suspend-leeches-setting');
   static const resetAllReviews = Key('reset-all-reviews-setting');
   static const navigationScope = Key('navigation-scope-setting');
   static const navigationStart = Key('navigation-start-setting');
@@ -132,6 +134,8 @@ abstract final class SettingsKeys {
   static const reindex = Key('reindex-setting');
   static const rebuildIndex = Key('rebuild-index-setting');
   static const notionImport = Key('notion-import-setting');
+  static const icsImport = Key('ics-import-setting');
+  static const icsExport = Key('ics-export-setting');
   static const importFolder = Key('import-folder-setting');
   static const epubConvert = Key('epub-convert-setting');
   static const htmlConvert = Key('html-convert-setting');

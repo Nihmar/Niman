@@ -62,7 +62,8 @@ final class AnnotationMark {
   /// is what removing it takes away. Null for an annotation.
   final int? end;
 
-  /// A highlight's passage, as its quote says it; empty for an annotation.
+  /// The passage the mark quotes, as its quote says it: a highlight's, or an
+  /// annotation's when it quotes one; empty for one that quotes none.
   final String quote;
 
   /// What its link shows, `Dune, p. 34`: the place's name, for a heading
@@ -73,8 +74,9 @@ final class AnnotationMark {
   /// page or an area annotated whole.
   final String passage;
 
-  /// What an annotation says of its place (#1474), as the note has it
-  /// below the link; empty for a highlight, which says nothing.
+  /// What an annotation says of its place (#1474, #1485), as the note has it
+  /// below the link; empty for a highlight, which says nothing, and for an
+  /// annotation with no comment.
   final String comment;
 
   /// Whether this is a highlight rather than an annotation.
@@ -208,7 +210,10 @@ List<AnnotationLink> annotationLinksIn(String text) {
       title: section?.title,
       highlight: null,
       end: null,
-      quote: '',
+      // An annotation's link that closes a quote (`> — [[…]]`, #1485) quotes
+      // its passage; one on a line of its own quotes none. What the reader
+      // said under it is its comment, read below (`_withComment`).
+      quote: _quoteLine.hasMatch(text.substring(lineStart)) ? quote.text : '',
       label: label,
       passage: quote.text,
       comment: '',
@@ -232,7 +237,11 @@ List<AnnotationLink> annotationLinksIn(String text) {
           // a gathered section: whichever comes first.
           _commentEnd(text, _quoteAround(text, starts[i]).end, [
             limits[i],
-            if (i + 1 < out.length) _quoteAround(text, starts[i + 1]).start,
+            // Only a mark that quotes: a link to a place inside the comment
+            // (`see [[Other.pdf#page=1]]`) is part of what was said.
+            if (i + 1 < out.length &&
+                (out[i + 1].highlight != null || out[i + 1].quote.isNotEmpty))
+              _quoteAround(text, starts[i + 1]).start,
             for (final region in gathered) region.start,
           ]),
         ),

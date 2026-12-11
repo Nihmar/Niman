@@ -1,6 +1,12 @@
 #include "my_application.h"
 
+#include <csignal>
 #include <cstring>
+
+#include <gio/gio.h>
+#include <gio/gunixfdlist.h>
+#include <glib-unix.h>
+#include <unistd.h>
 
 #include <flutter_linux/flutter_linux.h>
 #ifdef GDK_WINDOWING_X11
@@ -24,6 +30,14 @@ struct _MyApplication {
   FlMethodChannel* screen_channel;
   GtkWindow* window;
   guint idle_cookie;
+  // A session end (#1494): `niman/session` asks Dart to write the unsaved
+  // notes; logind's shutdown inhibitor and the terminating signals are what
+  // ask it.
+  FlMethodChannel* session_channel;
+  GDBusConnection* system_bus;
+  guint shutdown_subscription;
+  // The delay inhibitor logind holds the shutdown back on (-1 = none held).
+  int inhibitor_fd;
 };
 
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
@@ -50,6 +64,170 @@ static void screen_method_call(FlMethodChannel* channel, FlMethodCall* call,
     self->idle_cookie = 0;
   }
   fl_method_call_respond_success(call, nullptr, nullptr);
+}
+
+// How long a session end waits for Dart to write the notes. logind's own
+// limit for a delay inhibitor (InhibitDelayMaxSec) is shorter by default; the
+// deadline only keeps a note that cannot be written from holding the process
+// for good.
+static const guint kFlushDeadlineMs = 15000;
+
+typedef void (*SessionFlushDone)(MyApplication* self);
+
+// One `flush` asked of Dart, answered once: by Dart, by an error, or by the
+// deadline cancelling the call.
+struct SessionFlush {
+  MyApplication* self;
+  SessionFlushDone done;
+  GSource* deadline;
+};
+
+static gboolean session_flush_deadline(gpointer user_data) {
+  g_cancellable_cancel(G_CANCELLABLE(user_data));
+  return G_SOURCE_REMOVE;
+}
+
+static void session_flush_answered(GObject* object, GAsyncResult* result,
+                                   gpointer user_data) {
+  SessionFlush* flush = static_cast<SessionFlush*>(user_data);
+  g_autoptr(GError) error = nullptr;
+  g_autoptr(FlMethodResponse) response = fl_method_channel_invoke_method_finish(
+      FL_METHOD_CHANNEL(object), result, &error);
+  if (error != nullptr) {
+    // The deadline, or Dart not answering at all: the session goes on.
+    g_message("session end: the notes were not confirmed (%s)",
+              error->message);
+  }
+  g_source_destroy(flush->deadline);
+  g_source_unref(flush->deadline);
+  MyApplication* self = flush->self;
+  SessionFlushDone done = flush->done;
+  g_free(flush);
+  done(self);
+  g_object_unref(self);
+}
+
+// Asks Dart to write every note with edits not yet on disk, and calls
+// |done| once it has answered or the deadline has passed (#1494). The same
+// `flush` the Windows runner sends on WM_QUERYENDSESSION (#1364).
+static void session_flush(MyApplication* self, SessionFlushDone done) {
+  if (self->session_channel == nullptr) {
+    done(self);
+    return;
+  }
+  SessionFlush* flush = g_new0(SessionFlush, 1);
+  flush->self = MY_APPLICATION(g_object_ref(self));
+  flush->done = done;
+  GCancellable* cancellable = g_cancellable_new();
+  flush->deadline = g_timeout_source_new(kFlushDeadlineMs);
+  g_source_set_callback(flush->deadline, session_flush_deadline,
+                        g_object_ref(cancellable), g_object_unref);
+  g_source_attach(flush->deadline, nullptr);
+  fl_method_channel_invoke_method(self->session_channel, "flush", nullptr,
+                                  cancellable, session_flush_answered, flush);
+  g_object_unref(cancellable);
+}
+
+// The notes are on disk: let the process end.
+static void session_flushed_quit(MyApplication* self) {
+  g_application_quit(G_APPLICATION(self));
+}
+
+// SIGTERM, SIGHUP or SIGINT: the session manager, a terminal or a kill is
+// ending the app without a window close. The notes are written, then the
+// application quits as a close would. The handler is one-shot, so a second
+// signal ends the process at once, as it always did.
+static gboolean session_signal(gpointer user_data) {
+  MyApplication* self = MY_APPLICATION(user_data);
+  session_flush(self, session_flushed_quit);
+  return G_SOURCE_REMOVE;
+}
+
+static void session_inhibit_taken(GObject* object, GAsyncResult* result,
+                                  gpointer user_data) {
+  MyApplication* self = MY_APPLICATION(user_data);
+  g_autoptr(GError) error = nullptr;
+  g_autoptr(GUnixFDList) fds = nullptr;
+  g_autoptr(GVariant) reply = g_dbus_connection_call_with_unix_fd_list_finish(
+      G_DBUS_CONNECTION(object), &fds, result, &error);
+  if (reply != nullptr && fds != nullptr && self->inhibitor_fd < 0) {
+    gint index = 0;
+    g_variant_get(reply, "(h)", &index);
+    self->inhibitor_fd = g_unix_fd_list_get(fds, index, nullptr);
+  } else if (error != nullptr) {
+    g_message("session end: no shutdown inhibitor (%s)", error->message);
+  }
+  g_object_unref(self);
+}
+
+// Holds logind's shutdown back for a moment (a delay inhibitor, released
+// once the notes are written), so a shutdown or a reboot does not kill the
+// process before Dart has written the last edits.
+static void session_inhibit(MyApplication* self) {
+  if (self->system_bus == nullptr || self->inhibitor_fd >= 0) {
+    return;
+  }
+  g_dbus_connection_call_with_unix_fd_list(
+      self->system_bus, "org.freedesktop.login1", "/org/freedesktop/login1",
+      "org.freedesktop.login1.Manager", "Inhibit",
+      g_variant_new("(ssss)", "shutdown", "Niman", "Saving your notes",
+                    "delay"),
+      G_VARIANT_TYPE("(h)"), G_DBUS_CALL_FLAGS_NONE, -1, nullptr, nullptr,
+      session_inhibit_taken, g_object_ref(self));
+}
+
+static void session_release_inhibitor(MyApplication* self) {
+  if (self->inhibitor_fd >= 0) {
+    close(self->inhibitor_fd);
+    self->inhibitor_fd = -1;
+  }
+}
+
+// The notes are on disk: logind may go on.
+static void session_flushed_release(MyApplication* self) {
+  session_release_inhibitor(self);
+}
+
+// logind's PrepareForShutdown(true): the machine is about to shut down or
+// reboot. The notes are written and the inhibitor released; on
+// PrepareForShutdown(false) — the shutdown was cancelled — it is taken again.
+static void session_prepare_for_shutdown(GDBusConnection* connection,
+                                         const gchar* sender,
+                                         const gchar* object_path,
+                                         const gchar* interface_name,
+                                         const gchar* signal_name,
+                                         GVariant* parameters,
+                                         gpointer user_data) {
+  MyApplication* self = MY_APPLICATION(user_data);
+  gboolean preparing = FALSE;
+  g_variant_get(parameters, "(b)", &preparing);
+  if (preparing) {
+    session_flush(self, session_flushed_release);
+  } else {
+    session_inhibit(self);
+  }
+}
+
+// Starts watching for a session end (#1494), once Dart can be asked.
+static void session_watch(MyApplication* self) {
+  g_unix_signal_add(SIGTERM, session_signal, self);
+  g_unix_signal_add(SIGHUP, session_signal, self);
+  g_unix_signal_add(SIGINT, session_signal, self);
+
+  g_autoptr(GError) error = nullptr;
+  self->system_bus = g_bus_get_sync(G_BUS_TYPE_SYSTEM, nullptr, &error);
+  if (self->system_bus == nullptr) {
+    // No logind (a container, a session without systemd): the signals above
+    // are all there is.
+    g_message("session end: no system bus (%s)", error->message);
+    return;
+  }
+  self->shutdown_subscription = g_dbus_connection_signal_subscribe(
+      self->system_bus, "org.freedesktop.login1",
+      "org.freedesktop.login1.Manager", "PrepareForShutdown",
+      "/org/freedesktop/login1", nullptr, G_DBUS_SIGNAL_FLAGS_NONE,
+      session_prepare_for_shutdown, self, nullptr);
+  session_inhibit(self);
 }
 
 // Called when first Flutter frame received.
@@ -249,6 +427,14 @@ static void my_application_activate(GApplication* application) {
   fl_method_channel_set_method_call_handler(
       self->screen_channel, screen_method_call, self, nullptr);
 
+  // Writing the notes when the session ends (#1494): the same `flush` over
+  // `niman/session` the Windows runner sends (#1364), which the app already
+  // answers.
+  self->session_channel = fl_method_channel_new(
+      fl_engine_get_binary_messenger(fl_view_get_engine(view)),
+      "niman/session", FL_METHOD_CODEC(codec));
+  session_watch(self);
+
   gtk_widget_grab_focus(GTK_WIDGET(view));
 }
 
@@ -307,6 +493,19 @@ static void my_application_dispose(GObject* object) {
     g_object_unref(self->screen_channel);
     self->screen_channel = nullptr;
   }
+  if (self->session_channel != nullptr) {
+    g_object_unref(self->session_channel);
+    self->session_channel = nullptr;
+  }
+  if (self->system_bus != nullptr) {
+    if (self->shutdown_subscription != 0) {
+      g_dbus_connection_signal_unsubscribe(self->system_bus,
+                                           self->shutdown_subscription);
+      self->shutdown_subscription = 0;
+    }
+    g_clear_object(&self->system_bus);
+  }
+  session_release_inhibitor(self);
   G_OBJECT_CLASS(my_application_parent_class)->dispose(object);
 }
 
@@ -319,7 +518,9 @@ static void my_application_class_init(MyApplicationClass* klass) {
   G_OBJECT_CLASS(klass)->dispose = my_application_dispose;
 }
 
-static void my_application_init(MyApplication* self) {}
+static void my_application_init(MyApplication* self) {
+  self->inhibitor_fd = -1;
+}
 
 MyApplication* my_application_new() {
   // Set the program name to the application ID, which helps various systems

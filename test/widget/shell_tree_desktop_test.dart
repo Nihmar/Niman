@@ -148,6 +148,55 @@ void main() {
     expect(noteRow('bravo.md'), findsOne);
   }, variant: _linux);
 
+  testWidgets('the marked notes are pinned together (#1455)', (tester) async {
+    await pump(tester);
+    await markAlphaToBravo(tester);
+    expect(find.text('Pin'), findsOne);
+    await tester.tap(find.byKey(const Key('marked-menu-pin')));
+    await settle(tester);
+    expect((await controller.find('alpha.md'))!.pinned, isTrue);
+    expect((await controller.find('bravo.md'))!.pinned, isTrue);
+    expect((await controller.find('charlie.md'))!.pinned, isFalse);
+  }, variant: _linux);
+
+  testWidgets('the marked files are duplicated, a folder among them is not '
+      '(#1455)', (tester) async {
+    await pump(tester);
+    await tester.tap(noteRow('Box'));
+    await settle(tester);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.tap(noteRow('alpha.md'));
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await settle(tester);
+    await tester.tap(noteRow('alpha.md'), buttons: kSecondaryButton);
+    await settle(tester);
+
+    await tester.tap(find.byKey(const Key('marked-menu-duplicate')));
+    await settle(tester);
+
+    expect(await controller.find('alpha_1.md'), isNotNull);
+    expect(await controller.find('Box_1'), isNull);
+  }, variant: _linux);
+
+  testWidgets('a folder alone has no pin and no duplicate in the marked menu '
+      '(#1455)', (tester) async {
+    await pump(tester);
+    await controller.createFolder(parentPath: '', name: 'Other');
+    await settle(tester);
+    await tester.tap(noteRow('Box'));
+    await settle(tester);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.tap(noteRow('Other'));
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await settle(tester);
+    await tester.tap(noteRow('Other'), buttons: kSecondaryButton);
+    await settle(tester);
+
+    expect(find.byKey(const Key('marked-menu-export')), findsOne);
+    expect(find.byKey(const Key('marked-menu-pin')), findsNothing);
+    expect(find.byKey(const Key('marked-menu-duplicate')), findsNothing);
+  }, variant: _linux);
+
   testWidgets('the marked rows move into one folder', (tester) async {
     await pump(tester);
     await markAlphaToBravo(tester);

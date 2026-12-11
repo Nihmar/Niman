@@ -239,6 +239,14 @@ final class FinnishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Ei kirjoitusvirheita.';
   @override
+  String get spellLanguageLabel => 'Muistiinpanon kieli';
+  @override
+  String get spellLanguageAuto => 'Kirjaston kielet';
+  @override
+  String get spellLanguageMissing =>
+      'Tälle kielelle ei ole sanakirjaa: muistiinpanoa ei '
+      'tarkisteta.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell ei ole asennettu tälle järjestelmälle.';
   @override
@@ -686,6 +694,8 @@ final class FinnishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Sulje nykyinen muistiinpano';
   @override
+  String get shortcutReopenTab => 'Avaa suljettu välilehti uudelleen';
+  @override
   String get shortcutNextTab => 'Seuraava avoin muistiinpano';
   @override
   String get shortcutPreviousTab => 'Edellinen avoin muistiinpano';
@@ -795,6 +805,8 @@ final class FinnishStrings extends Strings {
       'uudelleen.';
   @override
   String wordCount(int count) => count == 1 ? '1 sana' : '$count sanaa';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Sanatavoite: $count / $goal';
   @override
   String get outlineTooltip => 'Rakenne';
   @override
@@ -1105,6 +1117,25 @@ final class FinnishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Korvaus ei nyt ole käytettävissä';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'jokainen tekstin esiintymä korvataan, myös sanojen sisällä';
+  @override
+  String get replaceRegexHint =>
+      r'lauseke luetaan rivi kerrallaan; $1 lisää ryhmän';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Ei kelvollinen lauseke: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Lauseke voi täsmätä ilman tekstiä ja korvaisi kaikkialla: tee siitä '
+      'sellainen, joka täsmää tekstiin';
+  @override
+  String replaceScopeCapped(int count) =>
+      'ensimmäisessä $count löydetyssä muistiinpanossa: esikatselu päättyy '
+      'siihen, korvaus koskee jokaista muistiinpanoa';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Etsi muistiinpanosta';
@@ -1155,6 +1186,52 @@ final class FinnishStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Näytetään vain ensimmäiset $limit — etsi tunnistetta rajaksi';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Nimeä tunniste uudelleen';
+  @override
+  String get tagRenameField => 'Uusi nimi';
+  @override
+  String tagRenameCount(int notes) =>
+      '$notes muistiinpanoa kirjoitetaan uudelleen';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag on jo olemassa: tunnisteet yhdistetään';
+  @override
+  String get tagRenameMergeAction => 'Yhdistä';
+  @override
+  String get tagRenameInvalid =>
+      'Tunniste koostuu kirjaimista, numeroista, _ ja -, osien välissä /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Nimetty uudelleen #$tag: $notes muistiinpanossa';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed ei voitu kirjoittaa)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Otsikko "$from" on nyt "$to": päivitetäänkö linkit $notes '
+      'muistiinpanossa?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings otsikkoa nimettiin uudelleen: päivitetäänkö linkit $notes '
+      'muistiinpanossa?';
+  @override
+  String get headingLinksUpdate => 'Päivitä linkit';
+  @override
+  String headingLinksDone(int notes) =>
+      'Linkit päivitetty $notes muistiinpanossa';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Maininnat ilman linkkiä';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Mikään muu muistiinpano ei mainitse tätä ilman linkkiä';
+  @override
+  String get unlinkedMentionsLink => 'Linkitä';
 
   // Link navigation (T-M3-07).
   @override
@@ -1753,6 +1830,14 @@ final class FinnishStrings extends Strings {
       'Verkkosivulta kopioitu teksti liitetään Markdownina. Komento '
       '”Liitä Markdownina” liittää silloin pelkän tekstin.';
   @override
+  String get smartTypographyTitle => 'Älykäs typografia';
+  @override
+  String get smartTypographySubtitle =>
+      'Kirjoittaessa suorat lainausmerkit muuttuvat muistiinpanon '
+      'kielen mukaisiksi typografisiksi, -- ajatusviivaksi (en), '
+      '--- pitkäksi ajatusviivaksi (em) ja ... kolmeksi pisteeksi. '
+      'Ei koskaan koodissa, kaavoissa tai ominaisuuksissa.';
+  @override
   String get frontmatterShowRaw => 'Raaka YAML';
   @override
   String get frontmatterShowFields => 'Kentät';
@@ -1863,6 +1948,8 @@ final class FinnishStrings extends Strings {
   @override
   String get copyPathAction => 'Kopioi polku';
   @override
+  String get copyAsWikilinkAction => 'Kopioi wikilinkkinä';
+  @override
   String get sidePanelTooltip => 'Näytä tai piilota sivupaneeli';
   @override
   String get historyAllVersions => 'Kaikki versiot';
@@ -1935,6 +2022,16 @@ final class FinnishStrings extends Strings {
       'Valvotko? Klo 04:00 yö kuuluu vielä edelliseen päivään';
   @override
   String get journalRecent => 'Viimeisimmät';
+  @override
+  String journalStreak(int days) => 'Putki päivinä: $days';
+  @override
+  String get journalOnThisDay => 'Tänä päivänä';
+  @override
+  String get journalWeeklyReview => 'Viikkokatsaus';
+  @override
+  String get journalTasksDone => 'Tehdyt tehtävät';
+  @override
+  String get journalWeekEmpty => 'Ei mitään tällä viikolla';
   @override
   String get journalNoEntry => 'Ei merkintää tälle päivälle';
   @override
@@ -2032,6 +2129,33 @@ final class FinnishStrings extends Strings {
   String get notionImportTitle => 'Tuo Notion-vienti';
   @override
   String get notionImportFailed => 'Notion-vientiä ei voitu tuoda';
+  @override
+  String get icsImportTitle => 'Tuo tapahtumat .ics-tiedostosta';
+  @override
+  String get icsExportTitle => 'Vie tapahtumat .ics-tiedostoon';
+  @override
+  String icsImported(int count) => 'Tuodut tapahtumat: $count';
+  @override
+  String icsDuplicates(int count) => 'Jo kalenterissa: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Päivä päivältä kirjoitetut toistuvat tapahtumat: $events, yhteensä '
+      '$lines tapahtumaa';
+  @override
+  String icsUnsupported(int count) =>
+      'Toistuvat tapahtumat vain ensimmäiselle päivälle: $count';
+  @override
+  String icsSkipped(int count) => 'Jätetty pois: $count';
+  @override
+  String get icsImportFailed => 'Tiedostoa ei voitu tuoda';
+  @override
+  String icsExported(int count) => 'Viedyt tapahtumat: $count';
+  @override
+  String get icsExportAll => 'Kaikki tapahtumat';
+  @override
+  String get icsExportRange => 'Valitse aikaväli…';
+  @override
+  String get icsExportQuestion => 'Mitkä tapahtumat viedään?';
   @override
   String dropRejected(String names) =>
       'Täällä avautuvat vain Markdown-tiedostot, EPUB-kirjat ja kansiot: '
@@ -2212,6 +2336,8 @@ final class FinnishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Vie kansio…';
   @override
+  String get exportSelectionName => 'Valinta';
+  @override
   String get exportLibraryTitle => 'Vie kirjasto…';
   @override
   String get exportNoteTitle => 'Vie muistiinpano…';
@@ -2256,6 +2382,11 @@ final class FinnishStrings extends Strings {
       'Tältä koneelta ei löytynyt selainta. Muistiinpano piirretään '
       'kuvana sivuista: tekstiä ei voi valita tai etsiä, ja pitkä '
       'muistiinpano kestää kauemmin.';
+  @override
+  String get lintFixAll => 'Korjaa kaikki';
+  @override
+  String get lintTooLong =>
+      'Tämä muistiinpano on liian pitkä tarkistettavaksi tässä.';
   @override
   String get formatNoteAlreadyTidy => 'Muistiinpano oli jo siisti.';
   @override
@@ -2502,6 +2633,10 @@ final class FinnishStrings extends Strings {
   @override
   String get trashEmpty => 'Korisi on tyhjä';
   @override
+  String get trashFilterHint => 'Suodata nimellä';
+  @override
+  String get trashNoMatches => 'Ei osumia';
+  @override
   String get trashEmptyAction => 'Tyhjennä kori';
   @override
   String get trashEmptyConfirm =>
@@ -2710,6 +2845,25 @@ final class FinnishStrings extends Strings {
       'Historia on pois päältä tässä kirjastossa '
       '(Asetukset, Roskakori ja kronologia).';
   @override
+  String get historyKeepAction => 'Säilytä tämä versio…';
+  @override
+  String get historyKeepTitle => 'Säilytä versio nimellä';
+  @override
+  String historyKeptDone(String name) => 'Säilytetty nimellä "$name"';
+  @override
+  String get historyReasonKept => 'säilytetty käsin';
+  @override
+  String get historyKeptRelease => 'Lopeta säilytys';
+  @override
+  String get historyCompareTooltip => 'Vertaa kahta versiota';
+  @override
+  String get historyCompareAction => 'Vertaa';
+  @override
+  String get historyComparePick => 'Valitse kaksi vertailtavaa versiota';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Mikä muuttui vanhemmasta uudempaan versioon';
+  @override
   String get historyLoadFailed => 'Historiaa ei voitu lukea';
   @override
   String get historyCompareSubtitle => 'Verrattu nykyiseen versioon';
@@ -2910,6 +3064,21 @@ final class FinnishStrings extends Strings {
   String get syncUrlHint =>
       'Kansion on oltava olemassa. Kopioi osoite sellaisena kuin '
       'palvelin sen näyttää.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-palvelin';
+  @override
+  String get syncBackendFolder => 'Paikallinen kansio';
+  @override
+  String get syncFolderLabel => 'Kansio';
+  @override
+  String get syncFolderChoose => 'Valitse kansio…';
+  @override
+  String get syncFolderHint =>
+      'Tämän laitteen kansio, jota toinen työkalu pitää synkronoituna — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Kirjasto synkronoidaan sen '
+      'kanssa kuin palvelimen kanssa.';
+  @override
+  String get syncFolderRequired => 'Valitse ensin kansio';
   @override
   String get syncHttpWarning =>
       'Salaamaton yhteys: kelpaa VPN:n kautta tai lähiverkossa.';
@@ -3793,6 +3962,8 @@ final class FinnishStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Rivi $line / $lines. Kirjoita rivin numero tai rivi:sarake.';
 
+  @override
+  String get commandInsertTemplate => 'Lisää mallipohja';
   @override
   String get commandInsertColumns => 'Lisää sarakkeet';
 
@@ -4799,6 +4970,35 @@ final class FinnishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Muokkaa korttia';
   @override
+  String get highlightCardsAction => 'Tee kortti';
+  @override
+  String get highlightCardsCommand => 'Tee kortit tämän kirjan korostuksista…';
+  @override
+  String get highlightCardsTitle => 'Kortit korostuksista';
+  @override
+  String get highlightCardsCategory => 'Pakan luokka';
+  @override
+  String get highlightCardsExisting => 'Olemassa oleva pakka…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Tehtyjä kortteja: $made · jo olemassa: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Tämä muistiinpano ei ole korttipakka';
+  @override
+  String get highlightCardsNone => 'Ei korostuksia, joista tehdä kortteja';
+  @override
+  String get flashcardsSuspend => 'Keskeytä kortti';
+  @override
+  String get flashcardsResume => 'Jatka korttia';
+  @override
+  String get flashcardsBury => 'Siirrä huomiseen';
+  @override
+  String get flashcardsSuspended => 'Keskeytetty';
+  @override
+  String get flashcardsBuried => 'Siirretty';
+  @override
+  String get flashcardsLeech => 'Ongelmakortti';
+  @override
   String get flashcardsSentence => 'Lause';
   @override
   String get flashcardsEditNote =>
@@ -4883,6 +5083,19 @@ final class FinnishStrings extends Strings {
   String get studyEmptyHint =>
       'Muistiinpano, jossa on type: flashcard, on korttipakka.';
   @override
+  String get studyStatsTitle => 'Tilastot';
+  @override
+  String get studyStatsForecast => 'Erääntyy seuraavien 14 päivän aikana';
+  @override
+  String get studyStatsReviewed =>
+      'Viimeksi kertaamat kortit viimeisen 14 päivän ajalta';
+  @override
+  String studyStatsRetention(int percent) => 'Muistissa: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Putki päivinä: $days';
+  @override
+  String get studyStatsToday => 'Tänään';
+  @override
   String get studyOfferBody =>
       'Opiskelu näyttää pakkasi. Näytetäänkö se navigoinnissa?';
   @override
@@ -4892,6 +5105,12 @@ final class FinnishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Pakkaa kohden. 0 ei näytä uusia kortteja.';
+  @override
+  String get settingsSuspendLeeches => 'Keskeytä ongelmakortit';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Kortti, joka on unohdettu $lapses kertaa, merkitään ongelmakortiksi; '
+      'tämä valinta myös keskeyttää sen.';
   @override
   String get settingsResetAllReviews => 'Nollaa kaikki kertaukset';
   @override
@@ -4972,6 +5191,25 @@ final class FinnishStrings extends Strings {
   String get kanbanEmptyColumn => 'Tässä sarakkeessa ei ole kortteja';
   @override
   String get kanbanEditCard => 'Muokkaa korttia';
+  @override
+  String get kanbanSetLimit => 'Aseta korttiraja…';
+  @override
+  String get kanbanClearLimit => 'Poista raja';
+  @override
+  String get kanbanLimitHint => 'Korttien enimmäismäärä sarakkeessa';
+  @override
+  String get kanbanCollapseColumn => 'Tiivistä sarake';
+  @override
+  String get kanbanExpandColumn => 'Laajenna sarake';
+  @override
+  String get kanbanUnsorted => 'Ei saraketta';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Lisää frontmatteriin columns:-luettelo, jolla määrität taulun '
+      'sarakkeet.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Millään muistiinpanolla ei ole vielä tunnistetta #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Avaa $path';
   @override

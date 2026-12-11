@@ -14,7 +14,7 @@ final class BlockBuilder {
   /// A builder reading lines by [_rules], with [open] taken open — the
   /// block a rescan resumes — and [_before] the last non-blank block
   /// before the first line it is given.
-  new(this._rules, {Block? open, this._before})
+  new(this._rules, {Block? open, this._before, this._earlier = const <Block>[]})
     : _open = open,
       openEnd = open?.endLine ?? 0,
       openHoldsFence = open?.holdsFence ?? false;
@@ -38,6 +38,31 @@ final class BlockBuilder {
 
   /// The last non-blank block before the ones built here.
   final Block? _before;
+
+  /// The blocks before the ones built here, nearest first: what an item looks
+  /// back through for the item before it in its list, past its content.
+  final Iterable<Block> _earlier;
+
+  /// The blocks this builder has made, the open one too, nearest first: the
+  /// part of the note that was read again.
+  Iterable<Block> get rebuilt sync* {
+    final open = _open;
+    if (open != null) yield open;
+    for (var at = _blocks.length - 1; at >= 0; at--) {
+      yield _blocks[at];
+    }
+  }
+
+  /// The blocks before the next line, nearest first, the last non-blank one
+  /// ([previous]) among them.
+  Iterable<Block> get behind sync* {
+    final open = _open;
+    if (open != null) yield open;
+    for (var at = _blocks.length - 1; at >= 0; at--) {
+      yield _blocks[at];
+    }
+    yield* _earlier;
+  }
 
   /// The block the next line may go on with (its end is not its end).
   Block? get open => _open;
@@ -80,7 +105,7 @@ final class BlockBuilder {
     }
     final before = previous;
     _close();
-    final started = _rules.blockStarting(line, before);
+    final started = _rules.blockStarting(line, before, behind: behind);
     _open = started;
     openEnd = line + 1;
     openHoldsFence =

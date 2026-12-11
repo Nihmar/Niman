@@ -242,6 +242,13 @@ final class GalicianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Non hai erros ortográficos.';
   @override
+  String get spellLanguageLabel => 'Lingua da nota';
+  @override
+  String get spellLanguageAuto => 'Linguas da biblioteca';
+  @override
+  String get spellLanguageMissing =>
+      'Non hai dicionario para esta lingua: a nota non se revisa.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell non está instalado neste sistema.';
   @override
@@ -689,6 +696,8 @@ final class GalicianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Pechar a nota actual';
   @override
+  String get shortcutReopenTab => 'Reabrir a lapela pechada';
+  @override
   String get shortcutNextTab => 'Seguinte nota aberta';
   @override
   String get shortcutPreviousTab => 'Nota aberta anterior';
@@ -792,6 +801,9 @@ final class GalicianStrings extends Strings {
       'Outro programa está a usar esta nota. Téntao de novo nun momento.';
   @override
   String wordCount(int count) => count == 1 ? '1 palabra' : '$count palabras';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Obxectivo de palabras: $count / $goal';
   @override
   String get outlineTooltip => 'Estrutura';
   @override
@@ -1101,6 +1113,25 @@ final class GalicianStrings extends Strings {
   @override
   String get replaceUnavailable => 'A substitución non está dispoñible agora';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'substitúese cada aparición do texto, tamén dentro das palabras';
+  @override
+  String get replaceRegexHint =>
+      r'a expresión lese liña a liña; $1 insire un grupo';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Expresión non válida: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'A expresión pode non coincidir con ningún texto e substituiría en '
+      'todas partes: fai que coincida con algún texto';
+  @override
+  String replaceScopeCapped(int count) =>
+      'nas primeiras $count notas atopadas: a vista previa detense aí, a '
+      'substitución chega a todas as notas';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Buscar na nota';
@@ -1151,6 +1182,51 @@ final class GalicianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Só se mostran as primeiras $limit — busca a etiqueta para limitar';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Renomear etiqueta';
+  @override
+  String get tagRenameField => 'Nome novo';
+  @override
+  String tagRenameCount(int notes) => 'Reescribiranse $notes nota(s)';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag xa existe: as dúas etiquetas fusionaranse';
+  @override
+  String get tagRenameMergeAction => 'Fusionar';
+  @override
+  String get tagRenameInvalid =>
+      'Unha etiqueta compónse de letras, díxitos, _ e -, con / entre as partes';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Renomeada a #$tag en $notes nota(s)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed non se puideron escribir)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'O título "$from" agora é "$to": actualizar as ligazóns en $notes '
+      'nota(s)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Renomeáronse $headings títulos: actualizar as ligazóns en $notes '
+      'nota(s)?';
+  @override
+  String get headingLinksUpdate => 'Actualizar ligazóns';
+  @override
+  String headingLinksDone(int notes) =>
+      'Ligazóns actualizadas en $notes nota(s)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Mencións sen ligazón';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ningunha outra nota menciona esta sen ligazón';
+  @override
+  String get unlinkedMentionsLink => 'Ligar';
 
   // Link navigation (T-M3-07).
   @override
@@ -1749,6 +1825,14 @@ final class GalicianStrings extends Strings {
       'O texto copiado dunha páxina web pégase como Markdown. O comando '
       '«Pegar como Markdown» pega entón o texto sen formato.';
   @override
+  String get smartTypographyTitle => 'Tipografía intelixente';
+  @override
+  String get smartTypographySubtitle =>
+      'Ao escribir, as comiñas rectas pasan a ser tipográficas '
+      'segundo a lingua da nota, -- unha raia en, --- unha raia em '
+      'e ... puntos suspensivos. Nunca en código, fórmulas nin '
+      'propiedades.';
+  @override
   String get frontmatterShowRaw => 'YAML en bruto';
   @override
   String get frontmatterShowFields => 'Campos';
@@ -1856,6 +1940,8 @@ final class GalicianStrings extends Strings {
   @override
   String get copyPathAction => 'Copiar ruta';
   @override
+  String get copyAsWikilinkAction => 'Copiar como enlace wiki';
+  @override
   String get sidePanelTooltip => 'Amosar ou agochar o panel lateral';
   @override
   String get historyAllVersions => 'Todas as versións';
@@ -1929,6 +2015,16 @@ final class GalicianStrings extends Strings {
       'Deitaste tarde? Ás 04:00 a noite queda no día anterior';
   @override
   String get journalRecent => 'Recentes';
+  @override
+  String journalStreak(int days) => 'Serie en días: $days';
+  @override
+  String get journalOnThisDay => 'Tal día como hoxe';
+  @override
+  String get journalWeeklyReview => 'Revisión semanal';
+  @override
+  String get journalTasksDone => 'Tarefas feitas';
+  @override
+  String get journalWeekEmpty => 'Nada esta semana';
   @override
   String get journalNoEntry => 'Non hai entrada para este día';
   @override
@@ -2027,6 +2123,32 @@ final class GalicianStrings extends Strings {
   @override
   String get notionImportFailed =>
       'Non se puido importar a exportación de Notion';
+  @override
+  String get icsImportTitle => 'Importar eventos dun ficheiro .ics';
+  @override
+  String get icsExportTitle => 'Exportar eventos como ficheiro .ics';
+  @override
+  String icsImported(int count) => 'Eventos importados: $count';
+  @override
+  String icsDuplicates(int count) => 'Xa están no calendario: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Eventos repetidos escritos día a día: $events, como $lines eventos';
+  @override
+  String icsUnsupported(int count) =>
+      'Eventos repetidos só o primeiro día: $count';
+  @override
+  String icsSkipped(int count) => 'Omitidos: $count';
+  @override
+  String get icsImportFailed => 'Non se puido importar ese ficheiro';
+  @override
+  String icsExported(int count) => 'Eventos exportados: $count';
+  @override
+  String get icsExportAll => 'Todos os eventos';
+  @override
+  String get icsExportRange => 'Escoller un intervalo…';
+  @override
+  String get icsExportQuestion => 'Que eventos queres exportar?';
   @override
   String dropRejected(String names) =>
       'Aquí só se abren ficheiros Markdown, libros EPUB e cartafoles: $names';
@@ -2210,6 +2332,8 @@ final class GalicianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportar o cartafol…';
   @override
+  String get exportSelectionName => 'Selección';
+  @override
   String get exportLibraryTitle => 'Exportar a biblioteca…';
   @override
   String get exportNoteTitle => 'Exportar a nota…';
@@ -2255,6 +2379,10 @@ final class GalicianStrings extends Strings {
       'Non se atopou ningún navegador nesta máquina. A nota '
       'debúxase como unha imaxe das páxinas: o texto non se pode '
       'seleccionar nin buscar, e unha nota longa tarda máis.';
+  @override
+  String get lintFixAll => 'Corrixilo todo';
+  @override
+  String get lintTooLong => 'Esta nota é demasiado longa para revisala aquí.';
   @override
   String get formatNoteAlreadyTidy => 'A nota xa estaba arranxada.';
   @override
@@ -2500,6 +2628,10 @@ final class GalicianStrings extends Strings {
   @override
   String get trashEmpty => 'O paperilleiro está baleiro';
   @override
+  String get trashFilterHint => 'Filtrar por nome';
+  @override
+  String get trashNoMatches => 'Sen coincidencias';
+  @override
   String get trashEmptyAction => 'Baleirar o paperilleiro';
   @override
   String get trashEmptyConfirm =>
@@ -2711,6 +2843,25 @@ final class GalicianStrings extends Strings {
       'O historial está desactivado nesta biblioteca '
       '(Configuración, Paperilleiro e cronoloxía).';
   @override
+  String get historyKeepAction => 'Conservar esta versión…';
+  @override
+  String get historyKeepTitle => 'Conservar a versión como';
+  @override
+  String historyKeptDone(String name) => 'Conservada como "$name"';
+  @override
+  String get historyReasonKept => 'conservada manualmente';
+  @override
+  String get historyKeptRelease => 'Deixar de conservar';
+  @override
+  String get historyCompareTooltip => 'Comparar dúas versións';
+  @override
+  String get historyCompareAction => 'Comparar';
+  @override
+  String get historyComparePick => 'Escolle dúas versións para comparar';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Que cambiou da versión máis antiga á máis recente';
+  @override
   String get historyLoadFailed => 'Non se puido ler o historial';
   @override
   String get historyCompareSubtitle => 'Comparada coa versión actual';
@@ -2911,6 +3062,21 @@ final class GalicianStrings extends Strings {
   String get syncUrlHint =>
       'O cartafol debe existir. Copia o enderezo tal como o '
       'mostra o servidor.';
+  @override
+  String get syncBackendWebdav => 'Servidor WebDAV';
+  @override
+  String get syncBackendFolder => 'Cartafol local';
+  @override
+  String get syncFolderLabel => 'Cartafol';
+  @override
+  String get syncFolderChoose => 'Escoller un cartafol…';
+  @override
+  String get syncFolderHint =>
+      'Un cartafol deste dispositivo que outra ferramenta mantén sincronizado '
+      '— Syncthing, Dropbox, OneDrive, Google Drive. A biblioteca sincronízase '
+      'con el como cun servidor.';
+  @override
+  String get syncFolderRequired => 'Escolle primeiro un cartafol';
   @override
   String get syncHttpWarning =>
       'Conexión sen cifrar: vale nunha VPN ou na túa rede local.';
@@ -3790,6 +3956,8 @@ final class GalicianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Liña $line de $lines. Escribe un número de liña ou liña:columna.';
 
+  @override
+  String get commandInsertTemplate => 'Inserir unha plantilla';
   @override
   String get commandInsertColumns => 'Inserir columnas';
 
@@ -4804,6 +4972,36 @@ final class GalicianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editar tarxeta';
   @override
+  String get highlightCardsAction => 'Crear unha tarxeta';
+  @override
+  String get highlightCardsCommand =>
+      'Crear tarxetas cos subliñados deste libro…';
+  @override
+  String get highlightCardsTitle => 'Tarxetas dos subliñados';
+  @override
+  String get highlightCardsCategory => 'Categoría do mazo';
+  @override
+  String get highlightCardsExisting => 'Un mazo existente…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Tarxetas creadas: $made · xa estaban: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Esa nota non é un mazo de tarxetas';
+  @override
+  String get highlightCardsNone => 'Ningún subliñado para crear tarxetas';
+  @override
+  String get flashcardsSuspend => 'Suspender a tarxeta';
+  @override
+  String get flashcardsResume => 'Retomar a tarxeta';
+  @override
+  String get flashcardsBury => 'Aprazar ata mañá';
+  @override
+  String get flashcardsSuspended => 'Suspendida';
+  @override
+  String get flashcardsBuried => 'Aprazada';
+  @override
+  String get flashcardsLeech => 'Sanguixuga';
+  @override
   String get flashcardsSentence => 'Frase';
   @override
   String get flashcardsEditNote =>
@@ -4885,6 +5083,19 @@ final class GalicianStrings extends Strings {
   String get studyEmptyHint =>
       'Unha nota con type: flashcard é un mazo de tarxetas.';
   @override
+  String get studyStatsTitle => 'Estatísticas';
+  @override
+  String get studyStatsForecast => 'Pendentes nos próximos 14 días';
+  @override
+  String get studyStatsReviewed =>
+      'Tarxetas revisadas por última vez nos últimos 14 días';
+  @override
+  String studyStatsRetention(int percent) => 'Lembradas: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Serie en días: $days';
+  @override
+  String get studyStatsToday => 'Hoxe';
+  @override
   String get studyOfferBody =>
       'Estudo mostra os teus mazos. Amosalo na navegación?';
   @override
@@ -4894,6 +5105,12 @@ final class GalicianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Por mazo. 0 non amosa tarxetas novas.';
+  @override
+  String get settingsSuspendLeeches => 'Suspender as sanguixugas';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Unha tarxeta esquecida $lapses veces márcase como sanguixuga; esta '
+      'opción tamén a suspende.';
   @override
   String get settingsResetAllReviews => 'Reiniciar todos os repasos';
   @override
@@ -4975,6 +5192,25 @@ final class GalicianStrings extends Strings {
   String get kanbanEmptyColumn => 'Non hai tarxetas nesta columna';
   @override
   String get kanbanEditCard => 'Editar a tarxeta';
+  @override
+  String get kanbanSetLimit => 'Definir límite de tarxetas…';
+  @override
+  String get kanbanClearLimit => 'Quitar o límite';
+  @override
+  String get kanbanLimitHint => 'Máximo de tarxetas na columna';
+  @override
+  String get kanbanCollapseColumn => 'Contraer a columna';
+  @override
+  String get kanbanExpandColumn => 'Expandir a columna';
+  @override
+  String get kanbanUnsorted => 'Sen columna';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Engade unha lista columns: ao frontmatter para definir as columnas do '
+      'taboleiro.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Ningunha nota ten aínda a etiqueta #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Abrir $path';
   @override

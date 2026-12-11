@@ -212,6 +212,15 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
       open: () => pushStudy(SettingsKeys.newCardsPerDay),
     ),
     SettingsSearchEntry(
+      title: AppStrings.settingsSuspendLeeches,
+      area: study,
+      rowKey: SettingsKeys.suspendLeeches,
+      value: () async =>
+          scope.onOff(on: await controller.librarySettings.suspendLeeches),
+      areaId: SettingsAreaId.study,
+      open: () => pushStudy(SettingsKeys.suspendLeeches),
+    ),
+    SettingsSearchEntry(
       title: AppStrings.settingsResetAllReviews,
       area: study,
       rowKey: SettingsKeys.resetAllReviews,

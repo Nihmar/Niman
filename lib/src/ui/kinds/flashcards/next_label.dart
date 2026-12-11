@@ -3,9 +3,15 @@ import 'package:niman/src/flashcards/review_state.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// When a card comes back, in words: **Due** for a card whose day has come,
-/// **New** for one never reviewed, otherwise how far away it is.
+/// **New** for one never reviewed, **Suspended** or **Buried** for one held
+/// out of study (#1484), otherwise how far away it is.
 String nextLabel(ReviewState? state, DateTime today) {
-  if (state == null) return AppStrings.flashcardsNew;
+  if (state != null && state.isOut(today)) {
+    return state.suspended
+        ? AppStrings.flashcardsSuspended
+        : AppStrings.flashcardsBuried;
+  }
+  if (state == null || state.ungraded) return AppStrings.flashcardsNew;
   final days = state.daysUntilDue(today);
   return days <= 0 ? AppStrings.flashcardsDue : daysLabel(days);
 }

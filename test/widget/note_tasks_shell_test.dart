@@ -98,8 +98,6 @@ void main() {
       tester,
     ) async {
       await pumpAt(tester, const Size(1400, 900));
-      // The strip scrolls (#1000): the tab is brought into view first.
-      await tester.ensureVisible(find.byKey(const Key('dock-pane-tasks')));
       await tester.tap(find.byKey(const Key('dock-pane-tasks')));
       await settle(tester);
 
@@ -113,7 +111,6 @@ void main() {
       tester,
     ) async {
       await pumpAt(tester, const Size(1400, 900));
-      await tester.ensureVisible(find.byKey(const Key('dock-pane-tasks')));
       await tester.tap(find.byKey(const Key('dock-pane-tasks')));
       await settle(tester);
 

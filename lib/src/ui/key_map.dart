@@ -71,10 +71,32 @@ final class KeyMap {
       overrides[command] = keys;
     }
     return KeyMap(
-      Map.unmodifiable(overrides),
+      Map.unmodifiable(_yielding(overrides)),
       Map.unmodifiable(editorOverrides),
       Map.unmodifiable(cursorOverrides),
     );
+  }
+
+  /// [overrides] with the shipped keys the user's own have taken.
+  ///
+  /// Binding a key takes it from the command that ships on it (the settings
+  /// page clears that one), but a key a later build ships to a command the
+  /// map knows nothing about — `Ctrl+Shift+T` to *Reopen closed tab*, over a
+  /// map that moved another command there — would sit on both. The user's
+  /// choice is the one that stays: the shipped command is left without it.
+  static Map<AppCommand, SingleActivator?> _yielding(
+    Map<AppCommand, SingleActivator?> overrides,
+  ) {
+    final next = {...overrides};
+    for (final MapEntry(key: owner, value: keys) in overrides.entries) {
+      if (keys == null) continue;
+      for (final command in AppCommand.values) {
+        if (command == owner || overrides.containsKey(command)) continue;
+        final shipped = defaultOf(command);
+        if (shipped != null && sameKeys(shipped, keys)) next[command] = null;
+      }
+    }
+    return next;
   }
 
   /// Nothing changed: the keys as shipped.

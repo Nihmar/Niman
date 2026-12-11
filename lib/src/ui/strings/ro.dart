@@ -246,6 +246,14 @@ final class RomanianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nicio greșeală de ortografie.';
   @override
+  String get spellLanguageLabel => 'Limba notei';
+  @override
+  String get spellLanguageAuto => 'Limbile bibliotecii';
+  @override
+  String get spellLanguageMissing =>
+      'Nu există dicționar pentru această limbă: nota nu este '
+      'verificată.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell nu este instalat pe acest sistem.';
   @override
@@ -696,6 +704,8 @@ final class RomanianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Închide nota curentă';
   @override
+  String get shortcutReopenTab => 'Redeschide fila închisă';
+  @override
   String get shortcutNextTab => 'Nota deschisă următoare';
   @override
   String get shortcutPreviousTab => 'Nota deschisă anterioară';
@@ -805,6 +815,9 @@ final class RomanianStrings extends Strings {
       : count % 100 >= 20 || count % 100 == 0
       ? '$count de cuvinte'
       : '$count cuvinte';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Obiectiv de cuvinte: $count / $goal';
   @override
   String get outlineTooltip => 'Structură';
   @override
@@ -1114,6 +1127,25 @@ final class RomanianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Înlocuirea nu este disponibilă acum';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'se înlocuiește fiecare apariție a textului, chiar și în interiorul '
+      'cuvintelor';
+  @override
+  String get replaceRegexHint =>
+      r'expresia este citită rând cu rând; $1 inserează un grup';
+  @override
+  String replaceRegexInvalid(String message) => 'Expresie nevalidă: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Expresia poate să nu se potrivească cu niciun text și ar înlocui peste '
+      'tot: fă-o să se potrivească cu un text';
+  @override
+  String replaceScopeCapped(int count) =>
+      'în primele $count note găsite: previzualizarea se oprește acolo, '
+      'înlocuirea ajunge la fiecare notă';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Caută în notă';
@@ -1164,6 +1196,51 @@ final class RomanianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Se afișează doar primele $limit — caută eticheta pentru a limita';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Redenumește eticheta';
+  @override
+  String get tagRenameField => 'Nume nou';
+  @override
+  String tagRenameCount(int notes) => 'Vor fi rescrise $notes notă/note';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag există deja: cele două etichete vor fi îmbinate';
+  @override
+  String get tagRenameMergeAction => 'Îmbină';
+  @override
+  String get tagRenameInvalid =>
+      'O etichetă este făcută din litere, cifre, _ și -, cu / între părți';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Redenumită în #$tag în $notes notă/note';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed nu au putut fi scrise)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Titlul "$from" este acum "$to": actualizezi linkurile în $notes '
+      'notă/note?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings titluri au fost redenumite: actualizezi linkurile în $notes '
+      'notă/note?';
+  @override
+  String get headingLinksUpdate => 'Actualizează linkurile';
+  @override
+  String headingLinksDone(int notes) =>
+      'Linkuri actualizate în $notes notă/note';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Mențiuni fără link';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Nicio altă notă nu o menționează pe aceasta fără link';
+  @override
+  String get unlinkedMentionsLink => 'Leagă';
 
   // Link navigation (T-M3-07).
   @override
@@ -1755,6 +1832,14 @@ final class RomanianStrings extends Strings {
       'Textul copiat dintr-o pagină web este lipit ca Markdown. Comanda '
       '„Lipește ca Markdown” lipește atunci textul simplu.';
   @override
+  String get smartTypographyTitle => 'Tipografie inteligentă';
+  @override
+  String get smartTypographySubtitle =>
+      'La scriere, ghilimelele drepte devin tipografice după limba '
+      'notei, -- devine cratimă lungă (en), --- linie de dialog '
+      '(em), iar ... puncte de suspensie. Niciodată în cod, formule '
+      'sau proprietăți.';
+  @override
   String get frontmatterShowRaw => 'YAML brut';
   @override
   String get frontmatterShowFields => 'Câmpuri';
@@ -1863,6 +1948,8 @@ final class RomanianStrings extends Strings {
   @override
   String get copyPathAction => 'Copiază calea';
   @override
+  String get copyAsWikilinkAction => 'Copiază ca link wiki';
+  @override
   String get sidePanelTooltip => 'Afișează sau ascunde panoul lateral';
   @override
   String get historyAllVersions => 'Toate versiunile';
@@ -1936,6 +2023,16 @@ final class RomanianStrings extends Strings {
       'Stai până târziu? La 04:00 noaptea rămâne în ziua dinainte';
   @override
   String get journalRecent => 'Recente';
+  @override
+  String journalStreak(int days) => 'Serie în zile: $days';
+  @override
+  String get journalOnThisDay => 'În această zi';
+  @override
+  String get journalWeeklyReview => 'Recapitulare săptămânală';
+  @override
+  String get journalTasksDone => 'Sarcini finalizate';
+  @override
+  String get journalWeekEmpty => 'Nimic în această săptămână';
   @override
   String get journalNoEntry => 'Nicio intrare pentru această zi';
   @override
@@ -2034,6 +2131,32 @@ final class RomanianStrings extends Strings {
   String get notionImportTitle => 'Importă exportul Notion';
   @override
   String get notionImportFailed => 'Exportul din Notion nu a putut fi importat';
+  @override
+  String get icsImportTitle => 'Importă evenimente dintr-un fișier .ics';
+  @override
+  String get icsExportTitle => 'Exportă evenimentele ca fișier .ics';
+  @override
+  String icsImported(int count) => 'Evenimente importate: $count';
+  @override
+  String icsDuplicates(int count) => 'Deja în calendar: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Evenimente repetitive scrise zi cu zi: $events, ca $lines evenimente';
+  @override
+  String icsUnsupported(int count) =>
+      'Evenimente repetitive doar în prima zi: $count';
+  @override
+  String icsSkipped(int count) => 'Omise: $count';
+  @override
+  String get icsImportFailed => 'Fișierul nu a putut fi importat';
+  @override
+  String icsExported(int count) => 'Evenimente exportate: $count';
+  @override
+  String get icsExportAll => 'Toate evenimentele';
+  @override
+  String get icsExportRange => 'Alege un interval…';
+  @override
+  String get icsExportQuestion => 'Ce evenimente vrei să exporți?';
   @override
   String dropRejected(String names) =>
       'Aici se deschid doar fișiere Markdown, cărți EPUB și dosare: $names';
@@ -2216,6 +2339,8 @@ final class RomanianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportă folderul…';
   @override
+  String get exportSelectionName => 'Selecție';
+  @override
   String get exportLibraryTitle => 'Exportă biblioteca…';
   @override
   String get exportNoteTitle => 'Exportă nota…';
@@ -2261,6 +2386,11 @@ final class RomanianStrings extends Strings {
       'Pe acest calculator nu a fost găsit niciun browser. Nota '
       'este desenată ca o imagine a paginilor: textul nu poate fi '
       'selectat sau căutat, iar o notă lungă durează mai mult.';
+  @override
+  String get lintFixAll => 'Corectează tot';
+  @override
+  String get lintTooLong =>
+      'Această notă este prea lungă pentru a fi verificată aici.';
   @override
   String get formatNoteAlreadyTidy => 'Nota era deja aranjată.';
   @override
@@ -2509,6 +2639,10 @@ final class RomanianStrings extends Strings {
   @override
   String get trashEmpty => 'Coșul este gol';
   @override
+  String get trashFilterHint => 'Filtrează după nume';
+  @override
+  String get trashNoMatches => 'Niciun rezultat';
+  @override
   String get trashEmptyAction => 'Golește coșul';
   @override
   String get trashEmptyConfirm =>
@@ -2728,6 +2862,25 @@ final class RomanianStrings extends Strings {
       'Istoricul este dezactivat pentru această bibliotecă '
       '(Setări, Coș și cronologie).';
   @override
+  String get historyKeepAction => 'Păstrează această versiune…';
+  @override
+  String get historyKeepTitle => 'Păstrează versiunea ca';
+  @override
+  String historyKeptDone(String name) => 'Păstrată ca "$name"';
+  @override
+  String get historyReasonKept => 'păstrată manual';
+  @override
+  String get historyKeptRelease => 'Nu mai păstra';
+  @override
+  String get historyCompareTooltip => 'Compară două versiuni';
+  @override
+  String get historyCompareAction => 'Compară';
+  @override
+  String get historyComparePick => 'Alege două versiuni de comparat';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Ce s-a schimbat de la versiunea mai veche la cea mai nouă';
+  @override
   String get historyLoadFailed => 'Istoricul nu a putut fi citit';
   @override
   String get historyCompareSubtitle => 'Comparată cu versiunea curentă';
@@ -2936,6 +3089,21 @@ final class RomanianStrings extends Strings {
   String get syncUrlHint =>
       'Dosarul trebuie să existe. Copiază adresa așa cum o arată '
       'serverul.';
+  @override
+  String get syncBackendWebdav => 'Server WebDAV';
+  @override
+  String get syncBackendFolder => 'Dosar local';
+  @override
+  String get syncFolderLabel => 'Dosar';
+  @override
+  String get syncFolderChoose => 'Alege un dosar…';
+  @override
+  String get syncFolderHint =>
+      'Un dosar de pe acest dispozitiv pe care un alt instrument îl ține '
+      'sincronizat — Syncthing, Dropbox, OneDrive, Google Drive. Biblioteca se '
+      'sincronizează cu el ca cu un server.';
+  @override
+  String get syncFolderRequired => 'Alege mai întâi un dosar';
   @override
   String get syncHttpWarning =>
       'Conexiune necriptată: e în regulă prin VPN sau în rețeaua '
@@ -3833,6 +4001,8 @@ final class RomanianStrings extends Strings {
       'Linia $line din $lines. '
       'Introduceți un număr de linie sau linie:coloană.';
 
+  @override
+  String get commandInsertTemplate => 'Inserează un șablon';
   @override
   String get commandInsertColumns => 'Inserează coloane';
 
@@ -4845,6 +5015,36 @@ final class RomanianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editează cardul';
   @override
+  String get highlightCardsAction => 'Creează un card';
+  @override
+  String get highlightCardsCommand =>
+      'Creează carduri din evidențierile acestei cărți…';
+  @override
+  String get highlightCardsTitle => 'Carduri din evidențieri';
+  @override
+  String get highlightCardsCategory => 'Categoria pachetului';
+  @override
+  String get highlightCardsExisting => 'Un pachet existent…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Carduri create: $made · existau deja: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Nota aceea nu este un pachet de carduri';
+  @override
+  String get highlightCardsNone => 'Nicio evidențiere pentru carduri';
+  @override
+  String get flashcardsSuspend => 'Suspendă cardul';
+  @override
+  String get flashcardsResume => 'Reia cardul';
+  @override
+  String get flashcardsBury => 'Amână până mâine';
+  @override
+  String get flashcardsSuspended => 'Suspendat';
+  @override
+  String get flashcardsBuried => 'Amânat';
+  @override
+  String get flashcardsLeech => 'Lipitoare';
+  @override
   String get flashcardsSentence => 'Propoziție';
   @override
   String get flashcardsEditNote =>
@@ -4926,6 +5126,19 @@ final class RomanianStrings extends Strings {
   String get studyEmptyHint =>
       'O notă cu type: flashcard este un pachet de cărți.';
   @override
+  String get studyStatsTitle => 'Statistici';
+  @override
+  String get studyStatsForecast => 'De repetat în următoarele 14 zile';
+  @override
+  String get studyStatsReviewed =>
+      'Carduri repetate ultima dată în ultimele 14 zile';
+  @override
+  String studyStatsRetention(int percent) => 'Reținute: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Serie în zile: $days';
+  @override
+  String get studyStatsToday => 'Astăzi';
+  @override
   String get studyOfferBody =>
       'Studiu îți arată pachetele. Îl afișezi în navigare?';
   @override
@@ -4934,6 +5147,12 @@ final class RomanianStrings extends Strings {
   String get settingsNewCardsPerDay => 'Cărți noi pe zi';
   @override
   String get settingsNewCardsPerDayHint => 'Pe pachet. 0 nu arată cărți noi.';
+  @override
+  String get settingsSuspendLeeches => 'Suspendă lipitorile';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Un card uitat de $lapses ori este marcat ca lipitoare; această opțiune '
+      'îl și suspendă.';
   @override
   String get settingsResetAllReviews => 'Resetează toate repetările';
   @override
@@ -5015,6 +5234,25 @@ final class RomanianStrings extends Strings {
   String get kanbanEmptyColumn => 'Niciun card în această coloană';
   @override
   String get kanbanEditCard => 'Editează cardul';
+  @override
+  String get kanbanSetLimit => 'Setează limita de carduri…';
+  @override
+  String get kanbanClearLimit => 'Elimină limita';
+  @override
+  String get kanbanLimitHint => 'Numărul maxim de carduri din coloană';
+  @override
+  String get kanbanCollapseColumn => 'Restrânge coloana';
+  @override
+  String get kanbanExpandColumn => 'Extinde coloana';
+  @override
+  String get kanbanUnsorted => 'Fără coloană';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Adaugă o listă columns: în frontmatter pentru a stabili coloanele '
+      'tablei.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Nicio notă nu are încă eticheta #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Deschide $path';
   @override

@@ -107,6 +107,10 @@ final class _CountedReads implements LibrarySession, LibraryPreferences {
       _read(_inner.librarySettings.convertHtmlOnPaste);
 
   @override
+  Future<bool> get smartTypography =>
+      _read(_inner.librarySettings.smartTypography);
+
+  @override
   Future<bool> get tidyOnClose => _read(_inner.librarySettings.tidyOnClose);
 
   @override
@@ -236,6 +240,18 @@ void main() {
     },
   );
 
+  test('the read picks up smart typography (#1469)', () async {
+    final session = FakeLibrarySession();
+    final off = await ShellEditorSettings.read(session);
+    expect(off.smartTypography, isFalse, reason: 'off until asked for');
+    expect(off.noteOptions.smartTypography, isFalse);
+    await session.setSmartTypography(enabled: true);
+    final read = await ShellEditorSettings.read(session);
+    expect(read.smartTypography, isTrue);
+    expect(read.noteOptions.smartTypography, isTrue);
+    expect(read.copyWith(findOptions: 'word').smartTypography, isTrue);
+  });
+
   test('the read picks up converting HTML on paste (#1397)', () async {
     final session = FakeLibrarySession();
     final off = await ShellEditorSettings.read(session);
@@ -256,7 +272,7 @@ void main() {
     expect(settings, ShellEditorSettings.defaults);
     expect(
       session.reads,
-      23,
+      24,
       reason: 'every setting the session answers; the two folders ride on ops',
     );
     expect(

@@ -67,6 +67,10 @@ enum AppCommand {
   /// Close the note showing, its tab with it (#23).
   closeTab,
 
+  /// Bring back the tab closed last (#1452): `Ctrl+Shift+T`, the browsers'
+  /// own.
+  reopenClosedTab,
+
   /// Show the next open note's tab.
   nextTab,
 
@@ -92,6 +96,7 @@ enum AppCommand {
   zenMode,
 
   /// Switch typewriter mode (#70): the line being written in the middle.
+  /// `Ctrl+Shift+Y` (`⌘⇧Y`) since `Ctrl+Shift+T` went to [reopenClosedTab].
   typewriterMode,
 
   /// The note's text a step larger (#538), in the editor and the preview.
@@ -163,6 +168,14 @@ enum AppCommand {
   /// Paste the clipboard's HTML as Markdown at the caret (#531).
   pasteAsMarkdown,
 
+  /// Write one of the library's templates at the caret of the open note
+  /// (#1466).
+  insertTemplate,
+
+  /// Open the Markdown check: what the tidy rules would change in the open
+  /// note, a place at a time (#1464).
+  markdownCheck,
+
   /// Move the lines the selection touches one place up (#1391).
   moveLineUp,
 
@@ -227,6 +240,9 @@ enum AppCommand {
   /// Write the whole library out as one zip (#24).
   exportLibrary,
 
+  /// Rename a tag, or merge it into another, across the library (#1459).
+  renameTag,
+
   /// Convert a book into notes (#1138): the one on screen, the selected
   /// one, or one picked.
   convertEpub,
@@ -234,6 +250,9 @@ enum AppCommand {
   /// Convert a web page into a note (#1293): the one on screen, the
   /// selected one, or one picked.
   convertHtml,
+
+  /// Make flashcards of the highlights of the book on screen (#1485).
+  highlightCards,
 
   /// The Markdown cheatsheet (#265): every construct, written and shown.
   markdownCheatsheet,
@@ -329,8 +348,8 @@ enum AppCommand {
   focusSearch,
 
   /// Show the note on screen as the tree's row, the keyboard on the tree
-  /// (#712). No key of its own by default: `Ctrl+Shift+E`, the usual one,
-  /// is the editor's inline code.
+  /// (#712). `Ctrl+Shift+R` by default (#1458): `Ctrl+Shift+E`, the usual
+  /// one, is the editor's inline code.
   revealInTree,
 }
 
@@ -400,8 +419,16 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
     SingleActivator(LogicalKeyboardKey.keyB, control: true),
   ),
   AppShortcut(
+    AppCommand.revealInTree,
+    SingleActivator(LogicalKeyboardKey.keyR, control: true, shift: true),
+  ),
+  AppShortcut(
     AppCommand.closeTab,
     SingleActivator(LogicalKeyboardKey.keyW, control: true),
+  ),
+  AppShortcut(
+    AppCommand.reopenClosedTab,
+    SingleActivator(LogicalKeyboardKey.keyT, control: true, shift: true),
   ),
   AppShortcut(
     AppCommand.nextTab,
@@ -537,9 +564,11 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
   // The same F5 studies a deck (#533): the two commands wait on different
   // notes on screen (`commandNeeds`), so at most one answers.
   AppShortcut(AppCommand.studyDeck, SingleActivator(LogicalKeyboardKey.f5)),
+  // Y with Shift: not the Ctrl+Y of redo, which is another chord (an
+  // activator matches its modifiers exactly); not Ctrl+Alt (AltGr, above).
   AppShortcut(
     AppCommand.typewriterMode,
-    SingleActivator(LogicalKeyboardKey.keyT, control: true, shift: true),
+    SingleActivator(LogicalKeyboardKey.keyY, control: true, shift: true),
   ),
   // The browsers' keys for the page's zoom, here the note's (#538).
   AppShortcut(
@@ -664,6 +693,7 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.journalCalendar => AppStrings.journalShowCalendar,
   AppCommand.toggleSidebar => AppStrings.shortcutToggleSidebar,
   AppCommand.closeTab => AppStrings.shortcutCloseTab,
+  AppCommand.reopenClosedTab => AppStrings.shortcutReopenTab,
   AppCommand.nextTab => AppStrings.shortcutNextTab,
   AppCommand.previousTab => AppStrings.shortcutPreviousTab,
   AppCommand.noteBack => AppStrings.shortcutNoteBack,
@@ -695,6 +725,8 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.convertListToMindMap => AppStrings.commandConvertListToMindMap,
   AppCommand.moveToTasks => AppStrings.moveToTasks,
   AppCommand.pasteAsMarkdown => AppStrings.pasteAsMarkdown,
+  AppCommand.insertTemplate => AppStrings.commandInsertTemplate,
+  AppCommand.markdownCheck => AppStrings.formatNoteTitle,
   AppCommand.moveLineUp => AppStrings.commandMoveLineUp,
   AppCommand.moveLineDown => AppStrings.commandMoveLineDown,
   AppCommand.duplicateLineUp => AppStrings.commandDuplicateLineUp,
@@ -715,8 +747,10 @@ String appCommandLabel(AppCommand command) => switch (command) {
   AppCommand.exportNote => AppStrings.exportTitle,
   AppCommand.recognizeText => AppStrings.ocrRecognizeAction,
   AppCommand.exportLibrary => AppStrings.exportLibraryTitle,
+  AppCommand.renameTag => AppStrings.tagRenameTitle,
   AppCommand.convertEpub => AppStrings.epubConvertCommand,
   AppCommand.convertHtml => AppStrings.htmlConvertCommand,
+  AppCommand.highlightCards => AppStrings.highlightCardsCommand,
   AppCommand.markdownCheatsheet => AppStrings.cheatsheetTitle,
   AppCommand.welcomeTour => AppStrings.welcomeTourCommand,
   AppCommand.welcomeDeck => AppStrings.welcomeDeckCommand,

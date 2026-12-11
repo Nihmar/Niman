@@ -500,6 +500,38 @@ void main() {
       expect(ordinals, <int>[9, 10, 11]);
     });
 
+    test("an ordered list goes on counting past an item's own content", () {
+      List<int> numbers(String text) => <int>[
+        for (final block in BlockScanner(
+          SourceBuffer.fromText(text),
+        ).index.blocks)
+          if (block.kind == BlockKind.listItem && block.listDepth == 0)
+            block.listOrdinal,
+      ];
+      // A paragraph after a blank line, a sublist, code: none ends the list.
+      expect(numbers('1. a\n\n   para\n1. b\n   - n\n1. c\n'), [1, 2, 3]);
+      expect(numbers('1. a\n   - n\n   - m\n\n   para\n1. b\n'), [1, 2]);
+      expect(numbers('1. a\n\n   ```\n   x\n   ```\n\n1. b\n'), [1, 2]);
+      // A sublist counts on its own, and a new list starts over.
+      expect(
+        numbers('3. a\n   1. x\n\n      p\n   1. y\n3. b\n\ntext\n\n5. c\n'),
+        [3, 4, 5],
+      );
+      expect(numbers('1. a\n\ntext\n\n1. b\n'), [1, 1]);
+    });
+
+    test('a sublist after a continuation paragraph counts on too', () {
+      final scanner = BlockScanner(
+        SourceBuffer.fromText('1. a\n   1. x\n\n      p\n   1. y\n'),
+      );
+      final nested = <int>[
+        for (final block in scanner.index.blocks)
+          if (block.kind == BlockKind.listItem && block.listDepth == 1)
+            block.listOrdinal,
+      ];
+      expect(nested, [1, 2]);
+    });
+
     test('an HTML block ends at its own rule', () {
       // A raw-text block ends at its closing tag, not at a blank line.
       final scanner = BlockScanner(

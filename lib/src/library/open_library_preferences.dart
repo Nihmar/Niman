@@ -342,6 +342,18 @@ final class OpenLibraryPreferences implements LibraryPreferences {
     );
   }
 
+  /// Whether a card marked a leech is suspended too (#1484).
+  @override
+  Future<bool> get suspendLeeches async =>
+      (await _settings.config).suspendLeeches;
+
+  /// Sets (and persists) whether leeches are suspended.
+  @override
+  Future<void> setSuspendLeeches({required bool enabled}) async {
+    _log.info('suspend leeches set to $enabled');
+    await _settings.edit((c) => c.copyWith(suspendLeeches: enabled));
+  }
+
   @override
   Future<int> get trashAutoEmptyDays async =>
       (await _settings.config).trashAutoEmptyDays;
@@ -413,6 +425,18 @@ final class OpenLibraryPreferences implements LibraryPreferences {
   Future<void> setConvertHtmlOnPaste({required bool enabled}) async {
     _log.info('convert HTML on paste set to $enabled');
     await _settings.edit((c) => c.copyWith(convertHtmlOnPaste: enabled));
+  }
+
+  /// Whether typing sets quotes, dashes and ellipses typographically.
+  @override
+  Future<bool> get smartTypography async =>
+      (await _settings.config).smartTypography;
+
+  /// Sets (and persists) the smart-typography toggle.
+  @override
+  Future<void> setSmartTypography({required bool enabled}) async {
+    _log.info('smart typography set to $enabled');
+    await _settings.edit((c) => c.copyWith(smartTypography: enabled));
   }
 
   /// The interface text size.

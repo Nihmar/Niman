@@ -461,6 +461,10 @@ void main() {
     late ShellHomeWidgets flow;
 
     setUp(() async {
+      // A refresh asks the platform for each placed widget's new choice
+      // (#1487, which a widget that is already known may have made again):
+      // there is none here, and the channel answers that it is missing.
+      TestWidgetsFlutterBinding.ensureInitialized();
       session = FakeLibrarySession();
       await session.open(root, create: false);
       session.seedWidgetConfig(

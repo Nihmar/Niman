@@ -133,6 +133,10 @@ flutter {
 dependencies {
     // Core library desugaring runtime (see compileOptions above).
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+    // The reminders' periodic top-up (#1490). The widgets' background worker
+    // already brings WorkManager in through home_widget, at this version; the
+    // app names it to compile against it.
+    implementation("androidx.work:work-runtime-ktx:2.11.2")
     // Host-side unit tests (android/app/src/test): the share copy's size
     // cap is plain JVM code, so it is tested without a device (#386).
     testImplementation("junit:junit:4.13.2")

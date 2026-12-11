@@ -128,6 +128,8 @@ final class SourceBehaviour {
     this.indentWidth = 2,
     this.typewriter = false,
     this.cascadeChecklist = true,
+    this.smartTypography = false,
+    this.typographyLanguage,
     this.templateCommands = false,
     this.autofocus = false,
     this.onStage = true,
@@ -144,6 +146,14 @@ final class SourceBehaviour {
   /// Whether ticking a checklist item ticks the tasks nested under it
   /// (#326).
   final bool cascadeChecklist;
+
+  /// Whether typing sets quotes, dashes and ellipses typographically
+  /// (#1469).
+  final bool smartTypography;
+
+  /// The language code whose quotation marks smart typography uses; null is
+  /// English.
+  final String? typographyLanguage;
 
   /// Whether the note is a template, whose commands (`{{date}}`) are
   /// coloured apart from the Markdown they stand in: a note of the
@@ -169,6 +179,8 @@ final class SourceBehaviour {
       other.indentWidth == indentWidth &&
       other.typewriter == typewriter &&
       other.cascadeChecklist == cascadeChecklist &&
+      other.smartTypography == smartTypography &&
+      other.typographyLanguage == typographyLanguage &&
       other.templateCommands == templateCommands &&
       other.autofocus == autofocus &&
       other.onStage == onStage;
@@ -178,6 +190,8 @@ final class SourceBehaviour {
     indentWidth,
     typewriter,
     cascadeChecklist,
+    smartTypography,
+    typographyLanguage,
     templateCommands,
     autofocus,
     onStage,

@@ -3,11 +3,14 @@
 // the ▾ list of every tab.
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/deferred_listenable.dart';
 import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/workspace/workspace_tab.dart';
+
+import '../fakes/fake_note_menu.dart';
 
 /// A note with a settable dirty bit, as the editor's is while it is typed
 /// into.
@@ -194,6 +197,11 @@ void main() {
   testWidgets('the right-click menu closes the others, those to the right '
       'or all, and hands the note actions over (#712)', (tester) async {
     final asked = <(int, NoteTabAction)>[];
+    final noteMenu = FakeNoteMenu();
+    // Room for the whole menu: the note's entries are many.
+    tester.view.physicalSize = const Size(900, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     Future<void> menu(String item, {int tab = 0}) async {
       await tester.tap(
         find.byKey(Key('note-tab-$tab')),
@@ -221,6 +229,7 @@ void main() {
               onClose: closed.add,
               onNew: () {},
               onTabAction: (index, action, _) => asked.add((index, action)),
+              noteMenu: noteMenu,
             ),
           ),
         ),
@@ -234,8 +243,61 @@ void main() {
     closed.clear();
     await menu('tab-menu-close-all');
     expect(closed, [2, 1, 0]);
-    await menu('tab-menu-copyPath', tab: 2);
-    await menu('tab-menu-history', tab: 1);
-    expect(asked, [(2, NoteTabAction.copyPath), (1, NoteTabAction.history)]);
+    // Nothing was closed before: the entry is there, and disabled (#1452).
+    await tester.tap(
+      find.byKey(const Key('note-tab-0')),
+      buttons: kSecondaryButton,
+    );
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<PopupMenuItem<String>>(
+            find.byKey(const Key('tab-menu-reopenClosed')),
+          )
+          .enabled,
+      isFalse,
+    );
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    await menu('tab-menu-reveal', tab: 2);
+    expect(asked, [(2, NoteTabAction.reveal)]);
+    // What the tree row's menu has is the note menu's to run (#1454).
+    await menu('tab-menu-note-copypath', tab: 2);
+    await menu('tab-menu-note-copywikilink', tab: 2);
+    await menu('tab-menu-note-history', tab: 1);
+    await menu('tab-menu-note-delete');
+    expect(noteMenu.ran, [
+      ('c.md', 'copypath'),
+      ('c.md', 'copywikilink'),
+      ('b.md', 'history'),
+      ('a.md', 'delete'),
+    ]);
+    // The entries the tab menu lacked (#1454), from the same list.
+    await tester.tap(
+      find.byKey(const Key('note-tab-0')),
+      buttons: kSecondaryButton,
+    );
+    await tester.pumpAndSettle();
+    for (final key in [
+      'pin',
+      'move',
+      'duplicate',
+      'reveal',
+      'openexternal',
+      'rename',
+      'export',
+    ]) {
+      expect(
+        find.byKey(Key('tab-menu-note-$key')),
+        findsOneWidget,
+        reason: key,
+      );
+    }
+    // Show in tree is the tab's own, apart from Show in file manager.
+    expect(find.byKey(const Key('tab-menu-reveal')), findsOneWidget);
+    // And none that make something new or open the tab again.
+    expect(find.byKey(const Key('tab-menu-note-note')), findsNothing);
+    expect(find.byKey(const Key('tab-menu-note-newtab')), findsNothing);
+    expect(find.byKey(const Key('tab-menu-note-beside')), findsNothing);
   });
 }

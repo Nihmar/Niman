@@ -5,8 +5,12 @@ import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
+import 'package:niman/src/spellcheck/hunspell_spell_checker.dart';
 import 'package:niman/src/spellcheck/spell_check_sheet.dart';
 import 'package:niman/src/spellcheck/spell_issue.dart';
+import 'package:niman/src/spellcheck/spell_language.dart';
+import 'package:niman/src/spellcheck/spell_language_row.dart';
+import 'package:niman/src/ui/note_frontmatter_head.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
 
 /// The open note's spelling review (T-PP-09, #712): the pass over the note,
@@ -27,7 +31,10 @@ final class NoteSpelling {
     required this.context,
     required this.spellCheck,
     required this.onSpellChecked,
+    this.language = _noLanguage,
   });
+
+  static String? _noLanguage() => null;
 
   /// The note on the editor surface, or null before one is open.
   final MarkdownSurfaceController? Function() surface;
@@ -37,6 +44,9 @@ final class NoteSpelling {
 
   /// The editor's spelling state, or null when there is none.
   final EditorSpellCheck? Function() spellCheck;
+
+  /// The language the note says it is written in (#1470), or null.
+  final String? Function() language;
 
   /// The spelling review closed: the pane is drawn again.
   final VoidCallback onSpellChecked;
@@ -61,6 +71,54 @@ final class NoteSpelling {
       ignored: _ignored,
       edited: edited,
       available: spell.available,
+      language: _languageChoice(),
+    );
+  }
+
+  /// The pane's choice of the note's language (#1470): the languages the
+  /// machine has a dictionary for, and `lang:` written to the note.
+  SpellLanguageChoice _languageChoice() => SpellLanguageChoice(
+    current: language(),
+    choices: _installed,
+    choose: chooseLanguage,
+  );
+
+  /// The tags of the languages the machine has a dictionary for.
+  static Future<List<String>> _installed() async => <String>{
+    for (final name in await availableSpellDictionaries()) ?languageTag(name),
+  }.toList()..sort();
+
+  /// Writes [tag] as the note's `lang:` — the properties made if the note has
+  /// none — or takes it out when it is null: one undoable edit, which the
+  /// next check follows (#1470).
+  void chooseLanguage(String? tag) {
+    final surface = this.surface();
+    if (surface == null) return;
+    final buffer = surface.buffer;
+    final edit = frontmatterFieldEdit(buffer, 'lang', tag);
+    if (edit != null) {
+      surface.replaceRange(
+        0,
+        edit.end,
+        edit.text,
+        caret: selectionAfterFieldEdit(surface.selection, edit),
+        follow: false,
+      );
+      return;
+    }
+    if (tag == null || frontmatterHeadOf(buffer) != null) return;
+    final eol = buffer.eol;
+    final head = '---${eol}lang: $tag$eol---$eol$eol';
+    final caret = surface.selection;
+    surface.replaceRange(
+      0,
+      0,
+      head,
+      caret: SelectionModel(
+        anchor: caret.anchor + head.length,
+        extent: caret.extent + head.length,
+      ),
+      follow: false,
     );
   }
 
@@ -78,6 +136,7 @@ final class NoteSpelling {
         suggest: spell.suggestionsFor,
         apply: _apply,
         available: spell.available,
+        language: _languageChoice(),
       ),
     );
     onSpellChecked();

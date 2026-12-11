@@ -241,6 +241,13 @@ final class UkrainianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Орфографічних помилок немає.';
   @override
+  String get spellLanguageLabel => 'Мова нотатки';
+  @override
+  String get spellLanguageAuto => 'Мови бібліотеки';
+  @override
+  String get spellLanguageMissing =>
+      'Немає словника для цієї мови: нотатку не перевіряють.';
+  @override
   String get spellCheckUnavailable => 'hunspell не встановлено в цій системі.';
   @override
   String get spellCheckNoSuggestions => 'Немає пропозицій';
@@ -685,6 +692,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Закрити поточну нотатку';
   @override
+  String get shortcutReopenTab => 'Відкрити закриту вкладку знову';
+  @override
   String get shortcutNextTab => 'Наступна відкрита нотатка';
   @override
   String get shortcutPreviousTab => 'Попередня відкрита нотатка';
@@ -792,6 +801,9 @@ final class UkrainianStrings extends Strings {
         >= 2 && <= 4 => '$count слова',
         _ => '$count слів',
       };
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Мета за словами: $count / $goal';
   @override
   String get outlineTooltip => 'Структура';
   @override
@@ -1100,6 +1112,24 @@ final class UkrainianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Заміна зараз недоступна';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'замінюється кожне входження тексту, зокрема всередині слів';
+  @override
+  String get replaceRegexHint =>
+      r'вираз читається рядок за рядком; $1 вставляє групу';
+  @override
+  String replaceRegexInvalid(String message) => 'Недійсний вираз: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Вираз може не збігатися з жодним текстом і замінював би скрізь: нехай '
+      'він збігається з якимось текстом';
+  @override
+  String replaceScopeCapped(int count) =>
+      'у перших $count знайдених нотатках: попередній перегляд там '
+      'зупиняється, заміна охоплює кожну нотатку';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Шукати в нотатці';
@@ -1149,6 +1179,49 @@ final class UkrainianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Показано лише перші $limit — пошукайте за міткою, щоб звузити';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Перейменувати тег';
+  @override
+  String get tagRenameField => 'Нова назва';
+  @override
+  String tagRenameCount(int notes) => 'Буде переписано нотаток: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag уже існує: обидва теги буде об’єднано';
+  @override
+  String get tagRenameMergeAction => 'Об’єднати';
+  @override
+  String get tagRenameInvalid =>
+      'Тег складається з літер, цифр, _ і -, із / між частинами';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Перейменовано на #$tag у нотатках: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (не вдалося записати: $failed)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Заголовок "$from" тепер "$to": оновити посилання в нотатках: $notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Перейменовано заголовків: $headings. Оновити посилання в нотатках: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Оновити посилання';
+  @override
+  String headingLinksDone(int notes) => 'Посилання оновлено в нотатках: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Згадки без посилання';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Жодна інша нотатка не згадує цю без посилання';
+  @override
+  String get unlinkedMentionsLink => 'Додати посилання';
 
   // Link navigation (T-M3-07).
   @override
@@ -1740,6 +1813,13 @@ final class UkrainianStrings extends Strings {
       'Текст, скопійований з вебсторінки, вставляється як Markdown. '
       'Команда «Вставити як Markdown» тоді вставляє звичайний текст.';
   @override
+  String get smartTypographyTitle => 'Розумна типографіка';
+  @override
+  String get smartTypographySubtitle =>
+      'Під час введення прямі лапки стають типографськими за мовою '
+      'нотатки, -- стає короткою рискою, --- довгим тире, а ... '
+      'трьома крапками. Ніколи в коді, формулах чи властивостях.';
+  @override
   String get frontmatterShowRaw => 'Необроблений YAML';
   @override
   String get frontmatterShowFields => 'Поля';
@@ -1848,6 +1928,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get copyPathAction => 'Копіювати шлях';
   @override
+  String get copyAsWikilinkAction => 'Копіювати як вікіпосилання';
+  @override
   String get sidePanelTooltip => 'Показати або сховати бічну панель';
   @override
   String get historyAllVersions => 'Усі версії';
@@ -1919,6 +2001,16 @@ final class UkrainianStrings extends Strings {
       'Пізно лягаєш? О 04:00 ніч лишається на попередньому дні';
   @override
   String get journalRecent => 'Нещодавні';
+  @override
+  String journalStreak(int days) => 'Серія у днях: $days';
+  @override
+  String get journalOnThisDay => 'У цей день';
+  @override
+  String get journalWeeklyReview => 'Огляд тижня';
+  @override
+  String get journalTasksDone => 'Виконані завдання';
+  @override
+  String get journalWeekEmpty => 'Нічого цього тижня';
   @override
   String get journalNoEntry => 'Немає запису на цей день';
   @override
@@ -2018,6 +2110,32 @@ final class UkrainianStrings extends Strings {
   String get notionImportTitle => 'Імпорт експорту Notion';
   @override
   String get notionImportFailed => 'Не вдалося імпортувати експорт Notion';
+  @override
+  String get icsImportTitle => 'Імпортувати події з файлу .ics';
+  @override
+  String get icsExportTitle => 'Експортувати події у файл .ics';
+  @override
+  String icsImported(int count) => 'Імпортовано подій: $count';
+  @override
+  String icsDuplicates(int count) => 'Уже в календарі: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Повторювані події, записані по днях: $events, як $lines подій';
+  @override
+  String icsUnsupported(int count) =>
+      'Повторювані події лише в перший день: $count';
+  @override
+  String icsSkipped(int count) => 'Пропущено: $count';
+  @override
+  String get icsImportFailed => 'Не вдалося імпортувати цей файл';
+  @override
+  String icsExported(int count) => 'Експортовано подій: $count';
+  @override
+  String get icsExportAll => 'Усі події';
+  @override
+  String get icsExportRange => 'Вибрати період…';
+  @override
+  String get icsExportQuestion => 'Які події експортувати?';
   @override
   String dropRejected(String names) =>
       'Тут відкриваються лише файли Markdown, книги EPUB і теки: $names';
@@ -2194,6 +2312,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Експортувати теку…';
   @override
+  String get exportSelectionName => 'Вибране';
+  @override
   String get exportLibraryTitle => 'Експортувати бібліотеку…';
   @override
   String get exportNoteTitle => 'Експортувати нотатку…';
@@ -2239,6 +2359,10 @@ final class UkrainianStrings extends Strings {
       'На цій машині не знайдено браузера. Нотатка малюється як '
       'зображення сторінок: текст не можна виділити чи шукати, а '
       'довга нотатка триває довше.';
+  @override
+  String get lintFixAll => 'Виправити все';
+  @override
+  String get lintTooLong => 'Ця нотатка надто довга, щоб перевіряти її тут.';
   @override
   String get formatNoteAlreadyTidy => 'Нотатка вже була впорядкована.';
   @override
@@ -2486,6 +2610,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get trashEmpty => 'Кошик порожній';
   @override
+  String get trashFilterHint => 'Фільтр за назвою';
+  @override
+  String get trashNoMatches => 'Нічого не знайдено';
+  @override
   String get trashEmptyAction => 'Очистити кошик';
   @override
   String get trashEmptyConfirm =>
@@ -2698,6 +2826,25 @@ final class UkrainianStrings extends Strings {
       'Історію вимкнено для цієї бібліотеки '
       '(Налаштування, Кошик і хронологія).';
   @override
+  String get historyKeepAction => 'Зберегти цю версію…';
+  @override
+  String get historyKeepTitle => 'Зберегти версію як';
+  @override
+  String historyKeptDone(String name) => 'Збережено як "$name"';
+  @override
+  String get historyReasonKept => 'збережено вручну';
+  @override
+  String get historyKeptRelease => 'Більше не зберігати';
+  @override
+  String get historyCompareTooltip => 'Порівняти дві версії';
+  @override
+  String get historyCompareAction => 'Порівняти';
+  @override
+  String get historyComparePick => 'Виберіть дві версії для порівняння';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Що змінилося від старішої до новішої версії';
+  @override
   String get historyLoadFailed => 'Не вдалося прочитати історію';
   @override
   String get historyCompareSubtitle => 'Порівняно з поточною версією';
@@ -2902,6 +3049,21 @@ final class UkrainianStrings extends Strings {
   String get syncUrlHint =>
       'Папка має існувати. Скопіюйте адресу так, як її показує '
       'сервер.';
+  @override
+  String get syncBackendWebdav => 'Сервер WebDAV';
+  @override
+  String get syncBackendFolder => 'Локальна тека';
+  @override
+  String get syncFolderLabel => 'Тека';
+  @override
+  String get syncFolderChoose => 'Вибрати теку…';
+  @override
+  String get syncFolderHint =>
+      'Тека на цьому пристрої, яку синхронізує інший інструмент — Syncthing, '
+      'Dropbox, OneDrive, Google Drive. Бібліотека синхронізується з нею, як '
+      'із сервером.';
+  @override
+  String get syncFolderRequired => 'Спершу виберіть теку';
   @override
   String get syncHttpWarning =>
       'Незашифроване з’єднання: прийнятно через VPN або в '
@@ -3808,6 +3970,8 @@ final class UkrainianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Рядок $line з $lines. Введіть номер рядка або рядок:стовпець.';
 
+  @override
+  String get commandInsertTemplate => 'Вставити шаблон';
   @override
   String get commandInsertColumns => 'Вставити стовпці';
 
@@ -4808,6 +4972,35 @@ final class UkrainianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Редагувати картку';
   @override
+  String get highlightCardsAction => 'Створити картку';
+  @override
+  String get highlightCardsCommand => 'Створити картки з виділень цієї книги…';
+  @override
+  String get highlightCardsTitle => 'Картки з виділень';
+  @override
+  String get highlightCardsCategory => 'Категорія колоди';
+  @override
+  String get highlightCardsExisting => 'Наявна колода…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Створено карток: $made · уже були: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ця нотатка не є колодою карток';
+  @override
+  String get highlightCardsNone => 'Немає виділень для карток';
+  @override
+  String get flashcardsSuspend => 'Призупинити картку';
+  @override
+  String get flashcardsResume => 'Відновити картку';
+  @override
+  String get flashcardsBury => 'Відкласти до завтра';
+  @override
+  String get flashcardsSuspended => 'Призупинено';
+  @override
+  String get flashcardsBuried => 'Відкладено';
+  @override
+  String get flashcardsLeech => "П'явка";
+  @override
   String get flashcardsSentence => 'Речення';
   @override
   String get flashcardsEditNote =>
@@ -4885,6 +5078,19 @@ final class UkrainianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Нотатка з type: flashcard — це колода карток.';
   @override
+  String get studyStatsTitle => 'Статистика';
+  @override
+  String get studyStatsForecast => 'До повторення в найближчі 14 днів';
+  @override
+  String get studyStatsReviewed =>
+      'Картки, востаннє повторені за останні 14 днів';
+  @override
+  String studyStatsRetention(int percent) => "Запам'ятано: $percent%";
+  @override
+  String studyStatsStreak(int days) => 'Серія у днях: $days';
+  @override
+  String get studyStatsToday => 'Сьогодні';
+  @override
   String get studyOfferBody =>
       'Навчання показує ваші колоди. Показати його в навігації?';
   @override
@@ -4893,6 +5099,12 @@ final class UkrainianStrings extends Strings {
   String get settingsNewCardsPerDay => 'Нових карток на день';
   @override
   String get settingsNewCardsPerDayHint => 'На колоду. 0 — без нових карток.';
+  @override
+  String get settingsSuspendLeeches => "Призупиняти п'явки";
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      "Картка, забута $lapses разів, позначається як п'явка; цей параметр "
+      'також призупиняє її.';
   @override
   String get settingsResetAllReviews => 'Скинути всі повторення';
   @override
@@ -4973,6 +5185,23 @@ final class UkrainianStrings extends Strings {
   String get kanbanEmptyColumn => 'У цьому стовпці немає карток';
   @override
   String get kanbanEditCard => 'Редагувати картку';
+  @override
+  String get kanbanSetLimit => 'Задати ліміт карток…';
+  @override
+  String get kanbanClearLimit => 'Прибрати ліміт';
+  @override
+  String get kanbanLimitHint => 'Найбільша кількість карток у стовпці';
+  @override
+  String get kanbanCollapseColumn => 'Згорнути стовпець';
+  @override
+  String get kanbanExpandColumn => 'Розгорнути стовпець';
+  @override
+  String get kanbanUnsorted => 'Без стовпця';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Додайте до frontmatter список columns:, щоб задати стовпці дошки.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Жодна нотатка ще не має тега #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Відкрити $path';
   @override

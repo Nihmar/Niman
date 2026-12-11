@@ -4,6 +4,7 @@ library;
 
 import 'package:niman/src/markdown/edit/edit_step.dart';
 import 'package:niman/src/markdown/edit/find_matcher.dart';
+import 'package:niman/src/markdown/edit/find_replacement.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 
 /// The edit that replaces every one of a list of matches.
@@ -39,11 +40,17 @@ final class ReplaceAllEdit {
     // What the query matched, as the note spells it: the query itself when
     // the search is literal and by case, the note's own text when it is not.
     final spelled = matcher.options.caseSensitive && !matcher.options.regex;
+    final eol = buffer.eol;
     for (var match = 0; match < starts.length; match++) {
-      final String replacement;
-      if (matcher.replacesAlike) {
-        replacement = template;
-      } else {
+      var replacement = template;
+      if (matcher.multiline) {
+        replacement = matcher.replacementIn(
+          buffer,
+          starts[match],
+          ends[match],
+          template,
+        );
+      } else if (!matcher.replacesAlike) {
         if (lineIndex < 0 || starts[match] > lineBase + lineText.length) {
           lineIndex = buffer.lineOf(starts[match]);
           lineText = buffer.lineAt(lineIndex);
@@ -56,6 +63,7 @@ final class ReplaceAllEdit {
           template,
         );
       }
+      replacement = withLineEnding(replacement, eol);
       if (ends[match] <= caretWas) {
         caret += replacement.length - (ends[match] - starts[match]);
       }
@@ -66,7 +74,7 @@ final class ReplaceAllEdit {
       hunks.add(
         EditHunk(
           gap: gap.length,
-          removed: spelled
+          removed: spelled && !matcher.multiline
               ? matcher.query
               : buffer.substring(starts[match], ends[match]),
           inserted: replacement,

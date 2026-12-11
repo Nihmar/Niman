@@ -13,6 +13,7 @@ import 'package:niman/src/markdown/edit/edit_history.dart';
 import 'package:niman/src/markdown/edit/edit_step.dart';
 import 'package:niman/src/markdown/edit/line_prefix.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/markdown/edit/smart_typography.dart';
 import 'package:niman/src/markdown/edit/source_input.dart';
 import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/markdown/render/link_run.dart';
@@ -671,6 +672,9 @@ final class SourceEditor extends ChangeNotifier {
     blockOf: (line) => styler?.blockOf(line),
     tokensOf: (line) => lineAt(line).tokens,
     verbatimQuotes: verbatimQuotes,
+    smart: () => behaviour.smartTypography
+        ? SmartTypography(behaviour.typographyLanguage)
+        : null,
     replace: replaceRange,
     // Past a closing character the writer typed over: the typing goes on
     // in the undo step that wrote the pair (#1053).

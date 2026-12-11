@@ -303,3 +303,75 @@ build parted from the plan above, or said what the plan left open:
   Italian, as the other widgets'.
 - **Settings › Study** offers 0, 5, 10, 20, 30, 50 and 100 new cards a day;
   a number typed into `settings.json` keeps its place among them.
+
+## Statistics (#1483)
+
+The Study view's **Statistics** reads the synced review state and nothing
+else (`lib/src/flashcards/study_stats.dart`, pure): the cards due per day
+for 14 days (overdue counted today), the cards per day by `at`, the share
+of reviewed cards with `reps > 0` (the retention) and the streak. The state
+holds a card's last review only, not a log, so "reviewed per day" counts
+each card once, on the day of its last review: a lower bound, and the streak
+is read from the same days. A log would be a new synced file; not done.
+
+## Suspend, bury, leeches (#1484)
+
+Four fields join a card's entry in `review.json`, each written only when it
+is not its default, so an entry nobody touched keeps its bytes:
+
+| Key | Meaning |
+|---|---|
+| `lapses` | Agains given after a card had been remembered (`reps > 0`) |
+| `leech` | set at `lapses = 8` (`ReviewState.leechLapses`), kept for good |
+| `suspended` | out of study until resumed |
+| `buried` | the study day through which it is out (back the next day) |
+| `held` | when `suspended` / `buried` last changed |
+| `new` | the card was never graded: the entry only holds it |
+
+A card never graded that is held gets an entry with `new: true`, the epoch
+for `at` and a new card's numbers; resuming it keeps the entry with no hold
+(no deletion, which a merge cannot tell from "never had it"). Counts, the
+session, the stats and the labels treat such an entry as a new card once it
+is not out of study.
+
+**Merge** (`mergeReviewJson`): the review (every field but the hold) is the
+side with the later `at`, as before; the hold (`suspended`, `buried`, `held`)
+is the side with the later `held`, a side that never held the card counting
+as the epoch. So a card suspended on one device and graded on the other keeps
+both, and the later of a suspend and a resume wins.
+
+**Leech**: the option **Suspend leeches** (`suspendLeeches` in
+`.niman/settings.json`, off by default) suspends a card as it is marked,
+and the Again that did it does not requeue it. A card already marked is not
+suspended again by a later lapse, so a resumed leech stays in study.
+
+## Cards from highlights (#1485)
+
+A book's highlight becomes a **cloze card** (`==passage== — link`): the
+format already hides a passage that way, and a `::` line would need a
+question the reader never wrote. Decided with the owner (2026-12-11):
+
+- **Where**: one deck note per book, made beside the book's annotations
+  companion, named for the book (the file's name), under a category the
+  dialog offers (`Books`); an existing deck can be picked instead, and a
+  note that is not a deck (no `type: flashcard`) is refused. A note already
+  there with the book's name is reused when it is a deck.
+- **"Deck tag" is `deck:`**, the category decks are grouped by; the card
+  lines carry no tag.
+- **The clue** is the annotation's comment when there is one, else the
+  link's own text (book and place). A highlight has no comment: what is said
+  under a highlight turns it into an annotation, so `AnnotationMark` now
+  carries the `quote` and the `comment` of an annotation that quotes
+  (`annotationLinksIn` reads them: the `>` block of its link, and the text
+  under it up to the next heading).
+- **Identity** is the link (`#page=…&chars=…`, the anchor of the place), not
+  the passage: a card whose link the deck holds is not made again. Two
+  highlights of one place, a scanned page's, are one card. A card edited in
+  the deck keeps its link, so it is still told.
+- **Text that would break the line**: `==` inside the passage is `=`, and
+  ` :: ` in the clue is ` : `, which would turn the cloze into a question
+  and answer.
+- **Entry points**: the highlight's menu (one card) and a palette command
+  (the book on screen); the gathered highlights view (#1474) is on another
+  branch, and calls the same `HighlightCardMaker.makeCards`.
+

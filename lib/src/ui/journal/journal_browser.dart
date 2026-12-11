@@ -23,6 +23,7 @@ import 'package:niman/src/ui/journal/journal_due_tasks.dart';
 import 'package:niman/src/ui/journal/journal_event_actions.dart';
 import 'package:niman/src/ui/journal/journal_event_editor.dart';
 import 'package:niman/src/ui/journal/journal_event_runner.dart';
+import 'package:niman/src/ui/journal/journal_insights.dart';
 import 'package:niman/src/ui/journal/journal_never_listenable.dart';
 import 'package:niman/src/ui/journal/journal_recent_entry.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -52,6 +53,7 @@ final class JournalBrowser extends StatefulWidget {
     this.onSkipEvent,
     this.onDeleteEvent,
     this.dueOn,
+    this.doneOn,
     this.tasksChanged,
     this.onOpenTasks,
     this.knownTokens = const <String>{},
@@ -109,6 +111,10 @@ final class JournalBrowser extends StatefulWidget {
   /// The open tasks due on a day, as they read in the task list; null
   /// shows no tasks at all.
   final List<String> Function(DateTime day)? dueOn;
+
+  /// The tasks completed on a day (`done.txt`), for the weekly review
+  /// (#1486); null leaves them out.
+  final List<String> Function(DateTime day)? doneOn;
 
   /// Fires when the tasks change, so the list follows.
   final Listenable? tasksChanged;
@@ -385,6 +391,16 @@ final class _JournalBrowserState extends State<JournalBrowser> {
               );
             },
           ),
+        JournalInsights(
+          days: _days,
+          today: widget.today,
+          readEntry: widget.readEntry,
+          onOpenDay: _open,
+          heading: heading,
+          eventsOn: widget.eventsOn,
+          doneOn: widget.doneOn,
+          eventTimesClock: widget.eventTimesClock,
+        ),
         if (latest.isNotEmpty) ...[
           const SizedBox(height: 16),
           Text(AppStrings.journalRecent.toUpperCase(), style: heading),

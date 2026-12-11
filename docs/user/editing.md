@@ -56,7 +56,10 @@ same Markdown either way, and only how it is drawn differs. The read view
   same undo step; clearing the parent leaves the children as they are. A
   sublist is one column in per level, as the read view draws it, and a
   line that goes on an item — its wrapped rows, and the lines written
-  under it — starts under the item's text. On the caret's line the marks
+  under it, a paragraph, a code block, a quote, a table or HTML after a blank
+  line too — starts under the item's text, and a numbered list goes on
+  counting past an item's paragraphs and sublists; inline code is monospace,
+  as in the read view. On the caret's line the marks
   are written out and the text stays where it was: marks wider than their
   column, like a task's `- [ ] ` or a `10. `, hang into the margin
   instead. A quote gets its bar — a callout its box, icon and title — and what is inside it — a heading, a
@@ -148,9 +151,28 @@ motion keeps the ellipsis instead.
 - **Closing** is by the tab's **×**, a middle click, or `Ctrl+W`. The tab
   to the right takes its place. A tab's right-click menu also closes the
   **others**, those **to the right**, or **all** of the pane's.
-- **The tab's note.** The same menu has **Reveal in tree**, **Copy path**
-  (the library path), **Rename…**, **History** and **Export…** for the
-  note in the tab (#712).
+- **Reopening.** A tab closed by mistake comes back: **Reopen closed tab**
+  in the tab's menu and in the command palette brings back the last one
+  closed, in the pane it was in and where the note was left (caret and
+  scroll), and each further use the one before it. The last twenty are
+  kept, and survive a restart. A note that is gone from disk since is
+  skipped, and so is one open again by another way. A tab closed because
+  its note was deleted is not kept, nor one the phone closed to stay
+  within its open notes. Its key is `Ctrl/⌘+Shift+T`, the browsers' own
+  (typewriter mode had it and has `Ctrl/⌘+Shift+Y` now; a key you gave to
+  another command stays yours, and so does the one you gave typewriter
+  mode). On a phone, where the tabs are the
+  open-notes switcher, the palette's command does the same.
+- **The tab's note.** The same menu has **Reveal in tree** and, after it,
+  everything the tree row's menu does to a note, from the same list (#1454):
+  **Pin**, **History**, **Export…**, **Show in file manager**, **Open in
+  default app**, **Copy path** (the library path), **Copy as wikilink**
+  (`[[Name]]`, in the shortest form that names the note alone, as the `[[`
+  suggester writes it), **Rename…**, **Move…**, **Duplicate** and **Delete**,
+  and the others a note of its kind has there (a quick note, a pin to the
+  home screen, the text of a scan). What the tree's menu makes new beside
+  the row, and its *Open in new tab* and *Open to the side*, are not in the
+  tab's: the tab is the open note (#712, #1451).
 - **An orange dot** in place of the **×** means the note has edits not
   written yet. They are written a moment later, as always.
 
@@ -175,10 +197,11 @@ tabs.
 
 **The side panel.** On a wide window a panel on the right shows the note's **Outline**, its **Tags**, its **Links**, its
 **Tasks**, its **Spelling** or its
-**History**, one at a time, switched by the icons at its top. A panel too
-narrow for all of its icons shows them from the end, the first ones cut
-off at the left: the wheel over the row scrolls it, and the mouse drags
-it as a finger does on a tablet.
+**History**, one at a time, switched by a rail of icons on its right edge
+(a tooltip names each pane). The rail shows every pane at once, at any
+width of the panel, and takes about 40 px of it; the panel's header keeps
+the pane's name and the **×**. The panel shown over the note on a narrower
+window, and on a tablet, has the same rail.
 
 - **Outline** lists the headings, and a click takes the caret to one.
 - **Tags** lists the note's tags; a click lists the other notes with
@@ -348,8 +371,9 @@ and changes nothing in the text: it is only a way of scrolling.
   until the note is long enough to move.
 
 It is a setting of the library (**Settings → Editor → Typewriter
-mode**), off unless you turn it on. `Ctrl+Shift+T` or *Editor: Turn
-typewriter mode on* in the command palette switch it from anywhere, and
+mode**), off unless you turn it on. `Ctrl+Shift+Y` (`⇧⌘Y` on a Mac) or *Editor: Turn
+typewriter mode on* in the command palette switch it from anywhere
+(it had `Ctrl/⌘+Shift+T` before the reopened tab took it), and
 on the desktop a button in the note's status row shows it and switches
 it. The phone's status row has no room for one more button: there the
 note's ⋮ menu has *Turn typewriter mode on/off*, as do the setting and
@@ -418,11 +442,26 @@ always those of the query in the bar: pressing Next, Replace or Replace all
 right after changing the query, on a note long enough that its matches arrive
 a moment late, searches again first rather than acting on the old ones.
 
-What the bar does and does not do: the query and the replacement are one line
-each — a line break cannot be typed or pasted into either, so a query never
-spans lines. A query is matched letter by letter, ignoring case, unless one of
-the options beside it says otherwise. On a phone the options have a row of
-their own under the query.
+What the bar does and does not do: a query is matched letter by letter,
+ignoring case, unless one of the options beside it says otherwise. On a phone
+the options have a row of their own under the query.
+
+**Line breaks.** The query and the replacement are fields of one line that
+grow to up to four as a line break is pasted into them, or written with
+`Ctrl+Enter` (`⌘↩` on a Mac) — Enter itself still goes to the next match, or
+replaces. A query with a line break in it finds its text across the lines,
+whatever the note ends its lines with (`\n` and `\r\n` notes alike), and so
+does a regular expression that has `\n` or `\r` in it (`a\nb`, `\n\n+`; `^` and
+`$` are the line's, as before). A replacement with a line break splits the
+line. Such a query is read over a window of lines — the note is still never
+joined whole — and a match is found when it is shorter than half a window
+(about half a million characters) or when the note is no longer than a
+window; a match that runs to the end of the window is read again in a longer
+one, up to 8 million characters, one step at a time between frames: past that
+a match that still runs to the end of the window is not reported, however the
+pattern is written (`x\n[\s\S]*` on a huge note finds nothing, where it wants
+the whole note). Replace goes on to the next match as it did, but reads the note again
+instead of keeping the matches it had.
 
 **Options.** Each is a button on the bar and a key while the bar has the focus
 (`Alt+…`, `⌥⌘…` on a Mac). Match case, whole word, regular expression and
@@ -439,8 +478,9 @@ them; *in selection* is not, as it is a range of one note.
   combines with a regular expression.
 - **Regular expression** (`Alt+R`): the query is a Dart regular expression
   (`\d+`, `(?<year>\d{4})`, `^`, `\p{L}+`), read one line at a time — the
-  note is never joined, so `^` and `$` are those of each line, and a pattern
-  cannot match across a line break. Case follows *match case*. A pattern that
+  note is never joined, so `^` and `$` are those of each line — unless it has
+  `\n` or `\r` in it, which reads it over a window of lines (see *Line breaks*
+  above). Case follows *match case*. A pattern that
   is not valid colours the query and says *Invalid pattern* in place of the
   count (the tooltip on it says why); nothing is found and nothing is
   replaced. A pattern that matches nothing (`^`, `$`, `a*`) is a match
@@ -908,6 +948,22 @@ which of the rules above run; notes over 4 MB are left as they are. A
 voice note is never tidied: its body is the clip document, not prose. The
 command is not offered on it — not in its ⋮, not in the command palette
 or on a key bound to it — and the on-close tidy leaves it as it is.
+
+**The Markdown check** shows what the tidy would change, before it does. It
+is the dock's **Tidy the Markdown** pane (a tab of the right panel,
+with the other panes of the open note), and *Editor: Tidy the Markdown*'s
+sibling in the command palette — **Markdown check** — opens it as a sheet
+where the window has no room for the panel, a phone's. It lists the places
+of the open note the rules above write differently, each with its line, the
+line as it is struck through and the line as the tidy writes it. A click on a
+place takes the caret to its line; **Fix** writes that place alone and
+leaves the others; **Fix all** writes the whole tidy. Each is one undo step
+of the note, kept in its own line endings, and the list follows the note as it
+is edited, a moment after the typing stops. It checks with the library's own
+**Markdown rules**, on a background isolate, and a note of more than 20 000
+lines is not checked there — the Tidy command still tidies it, whole. A
+place is what the tidy changes in one stretch of lines, not one rule: the
+rules are branches of one pass, so the pane lists changes, not rule names.
 
 The **checkbox list** button (beside the bulleted and numbered lists)
 makes the selected lines — or the caret's — tasks: a bulleted item gains
@@ -1698,6 +1754,28 @@ changeable in Settings → Keyboard shortcuts, and is offered while the note is
 open in an editor. Where the backslash needs `AltGr`, as on an Italian or a
 German keyboard, give the command another key there.
 
+### Smart typography
+
+**Settings → Editor → Smart typography** (off by default, per library) sets
+quotes, dashes and ellipses as you type, in Source mode and in Live mode:
+
+- a straight `"` or `'` becomes the quotation mark of the language — `“…”` for
+  English, `„…“` for German, `«…»` for Italian, `«…»` for French and so on —
+  opening after a space, a line's start or an opening bracket, closing
+  elsewhere; a `'` after a letter is the apostrophe `’`. The language is the
+  note's own (its `lang:`, see [Spellcheck](#spellcheck)) or, when it has none,
+  the interface's. A quotation typed whole keeps its pair, as brackets do: the
+  closing mark is stepped over, and a quote typed over a selection wraps it;
+- `--` becomes an en dash `–`, and a `-` after that an em dash `—`;
+- `...` becomes an ellipsis `…`.
+
+It never acts in a code block, a code span, maths, the properties, a link, a
+wikilink, a tag or an HTML block; nor on a line made of dashes alone (a
+thematic break, a heading's underline, a table's delimiter row), nor after the
+`<!` of a comment. The replacing of a dash or of an ellipsis is a step of its
+own: one undo gives the characters back as you typed them. Text already in the
+note, pasted or typed before the setting was on, is not touched.
+
 ### Tables in the source editor
 
 A table is text there, and the keys that move through one in live mode work on
@@ -1933,6 +2011,14 @@ between a table row's cells and the lines that open and close a code
 fence. The frontmatter at the top of the note, between its two `---`
 lines, is not counted either. The words inside a code block are.
 
+**A word goal.** A note whose properties have a `goal:` — a whole number of
+words, `goal: 1500` — shows its progress in the status row: a thin bar and
+`812 / 1500` where the word count is, a check mark once the goal is reached.
+The tooltip says it in words. It counts as the word count does, a huge note
+included, and follows the edits and the property: change or remove `goal:` in
+the properties panel or in the source and the row follows. A `goal:` that is
+not a positive whole number is ignored, and the count shows as ever.
+
 ## Images
 
 Pasting or inserting an image copies the file into the library — notes
@@ -1963,6 +2049,21 @@ case-insensitively but stored as first typed. The file travels with the
 library, so different libraries can carry different vocabularies; it
 survives app restarts, and the WebDAV sync merges it word by word, so
 a word added on one device is known on the others.
+
+**A language per note.** A note whose properties have a `lang:` — a language
+code, `it`, `en-GB`, `pt_BR` — is checked in that language, whatever the
+library chose: a library that mixes languages no longer flags the words of
+every note that is not in the first of them. The dictionary is the one the
+machine has for it (`en-GB` finds `en_GB`; `en` takes the library's own
+English dictionary, else the first one there is), loaded in the background as
+the library's are, and kept for the other notes of that language. A language
+the machine has no dictionary for checks nothing, and the pane says so. The
+panel has the choice as well: its **Language of this note** menu lists the
+languages the machine has, writes `lang:` in the properties (made if the note
+has none) and takes it out again with **Library's languages**; it is one undo
+step like any edit of the properties. The spelling panel's list, the underline
+and the context menu's suggestions all follow the note's language, and so does
+the [smart typography](#smart-typography)'s choice of quotation marks.
 
 The spelling panel lists the note's misspellings, each with the checker's
 suggestions; tapping one replaces the word. The panel opens at once on

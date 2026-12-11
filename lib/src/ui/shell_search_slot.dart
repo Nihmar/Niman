@@ -11,6 +11,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/search/task_events.dart';
+import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/search_screen.dart';
 import 'package:niman/src/ui/search_task_events.dart';
@@ -32,6 +33,7 @@ final class SearchSlot extends StatefulWidget {
     this.onOpenTaskEvent,
     this.eventTimesClock = false,
     this.hitOpens,
+    this.noteMenu,
     this.unsavedTracker,
     super.key,
   });
@@ -65,6 +67,9 @@ final class SearchSlot extends StatefulWidget {
 
   /// See [SearchScreen.hitOpens].
   final SearchHitOpens? hitOpens;
+
+  /// See [SearchScreen.noteMenu].
+  final NoteMenuSource? noteMenu;
 
   /// See [SearchScreen.unsavedTracker].
   final UnsavedTracker? unsavedTracker;
@@ -141,6 +146,7 @@ final class _SearchSlotState extends State<SearchSlot> {
               onOpenTaskEvent: widget.onOpenTaskEvent,
               eventTimesClock: widget.eventTimesClock,
               hitOpens: widget.hitOpens,
+              noteMenu: widget.noteMenu,
               unsavedTracker: widget.unsavedTracker,
               onOpenTags: () => setState(() {
                 _showTags = true;
@@ -159,6 +165,7 @@ final class _SearchSlotState extends State<SearchSlot> {
                 onOpenNote: widget.onOpenNote,
                 requests: widget.requests,
                 tree: widget.tree,
+                unsavedTracker: widget.unsavedTracker,
                 onBack: () => setState(() => _showTags = false),
               ),
             ),

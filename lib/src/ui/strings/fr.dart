@@ -248,6 +248,14 @@ final class FrenchStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Aucune faute d’orthographe.';
   @override
+  String get spellLanguageLabel => 'Langue de la note';
+  @override
+  String get spellLanguageAuto => 'Langues de la bibliothèque';
+  @override
+  String get spellLanguageMissing =>
+      'Aucun dictionnaire pour cette langue : la note n’est pas '
+      'vérifiée.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell n’est pas installé sur ce système.';
   @override
@@ -702,6 +710,8 @@ final class FrenchStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Fermer la note actuelle';
   @override
+  String get shortcutReopenTab => "Rouvrir l'onglet fermé";
+  @override
   String get shortcutNextTab => 'Note ouverte suivante';
   @override
   String get shortcutPreviousTab => 'Note ouverte précédente';
@@ -809,6 +819,9 @@ final class FrenchStrings extends Strings {
       'Un autre programme utilise cette note. Réessayez dans un instant.';
   @override
   String wordCount(int count) => count == 1 ? '1 mot' : '$count mots';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Objectif de mots : $count / $goal';
   @override
   String get outlineTooltip => 'Plan';
   @override
@@ -1118,6 +1131,25 @@ final class FrenchStrings extends Strings {
   String get replaceUnavailable =>
       'Le remplacement n’est pas disponible pour l’instant';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'chaque occurrence du texte est remplacée, y compris dans les mots';
+  @override
+  String get replaceRegexHint =>
+      r"l'expression est lue ligne par ligne ; $1 insère un groupe";
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Expression non valide : $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      "L'expression peut ne correspondre à aucun texte et remplacerait donc "
+      'partout : faites-la correspondre à du texte';
+  @override
+  String replaceScopeCapped(int count) =>
+      "dans les $count premières notes trouvées : l'aperçu s'arrête là, le "
+      'remplacement touche toutes les notes';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Rechercher dans la note';
@@ -1169,6 +1201,50 @@ final class FrenchStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Seules les $limit premières sont listées — recherchez l’étiquette '
       'pour restreindre';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Renommer le tag';
+  @override
+  String get tagRenameField => 'Nouveau nom';
+  @override
+  String tagRenameCount(int notes) => '$notes note(s) seront réécrites';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag existe déjà : les deux tags seront fusionnés';
+  @override
+  String get tagRenameMergeAction => 'Fusionner';
+  @override
+  String get tagRenameInvalid =>
+      'Un tag est fait de lettres, chiffres, _ et -, avec / entre ses parties';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Renommé en #$tag dans $notes note(s)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed n’ont pas pu être écrites)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Le titre "$from" devient "$to" : mettre à jour les liens dans $notes '
+      'note(s) ?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings titres ont été renommés : mettre à jour les liens dans '
+      '$notes note(s) ?';
+  @override
+  String get headingLinksUpdate => 'Mettre à jour les liens';
+  @override
+  String headingLinksDone(int notes) => 'Liens mis à jour dans $notes note(s)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Mentions sans lien';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Aucune autre note ne cite celle-ci sans la lier';
+  @override
+  String get unlinkedMentionsLink => 'Lier';
 
   // Link navigation (T-M3-07).
   @override
@@ -1782,6 +1858,14 @@ final class FrenchStrings extends Strings {
       'Le texte copié depuis une page web est collé en Markdown. La '
       'commande « Coller en Markdown » colle alors le texte brut.';
   @override
+  String get smartTypographyTitle => 'Typographie intelligente';
+  @override
+  String get smartTypographySubtitle =>
+      'En tapant, les guillemets droits deviennent typographiques '
+      'selon la langue de la note, -- un tiret demi-cadratin, --- '
+      'un tiret cadratin et ... des points de suspension. Jamais '
+      'dans le code, les formules ou les propriétés.';
+  @override
   String get frontmatterShowRaw => 'YAML brut';
   @override
   String get frontmatterShowFields => 'Champs';
@@ -1892,6 +1976,8 @@ final class FrenchStrings extends Strings {
   @override
   String get copyPathAction => 'Copier le chemin';
   @override
+  String get copyAsWikilinkAction => 'Copier comme wikilink';
+  @override
   String get sidePanelTooltip => 'Afficher ou masquer le panneau latéral';
   @override
   String get historyAllVersions => 'Toutes les versions';
@@ -1967,6 +2053,16 @@ final class FrenchStrings extends Strings {
       'Couche-tard ? À 04:00, la nuit reste sur la veille';
   @override
   String get journalRecent => 'Récentes';
+  @override
+  String journalStreak(int days) => 'Série en jours : $days';
+  @override
+  String get journalOnThisDay => 'Ce jour-là';
+  @override
+  String get journalWeeklyReview => 'Bilan de la semaine';
+  @override
+  String get journalTasksDone => 'Tâches terminées';
+  @override
+  String get journalWeekEmpty => 'Rien cette semaine';
   @override
   String get journalNoEntry => 'Aucune entrée pour ce jour';
   @override
@@ -2068,6 +2164,33 @@ final class FrenchStrings extends Strings {
   String get notionImportTitle => 'Importer une exportation Notion';
   @override
   String get notionImportFailed => 'Impossible d’importer l’export Notion';
+  @override
+  String get icsImportTitle => 'Importer des événements depuis un fichier .ics';
+  @override
+  String get icsExportTitle => 'Exporter les événements dans un fichier .ics';
+  @override
+  String icsImported(int count) => 'Événements importés : $count';
+  @override
+  String icsDuplicates(int count) => 'Déjà dans le calendrier : $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Événements répétés écrits jour par jour : $events, soit $lines '
+      'événements';
+  @override
+  String icsUnsupported(int count) =>
+      'Événements répétés gardés le premier jour seulement : $count';
+  @override
+  String icsSkipped(int count) => 'Ignorés : $count';
+  @override
+  String get icsImportFailed => "Ce fichier n'a pas pu être importé";
+  @override
+  String icsExported(int count) => 'Événements exportés : $count';
+  @override
+  String get icsExportAll => 'Tous les événements';
+  @override
+  String get icsExportRange => 'Choisir une période…';
+  @override
+  String get icsExportQuestion => 'Quels événements exporter ?';
   @override
   String dropRejected(String names) =>
       'Seuls les fichiers Markdown, les livres EPUB et les dossiers s’ouvrent '
@@ -2253,6 +2376,8 @@ final class FrenchStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exporter le dossier…';
   @override
+  String get exportSelectionName => 'Sélection';
+  @override
   String get exportLibraryTitle => 'Exporter la bibliothèque…';
   @override
   String get exportNoteTitle => 'Exporter la note…';
@@ -2299,6 +2424,11 @@ final class FrenchStrings extends Strings {
       'est dessinée comme une image des pages : le texte ne peut '
       'être ni sélectionné ni recherché, et une note longue prend '
       'plus de temps.';
+  @override
+  String get lintFixAll => 'Tout corriger';
+  @override
+  String get lintTooLong =>
+      'Cette note est trop longue pour être vérifiée ici.';
   @override
   String get formatNoteAlreadyTidy => 'La note était déjà rangée.';
   @override
@@ -2551,6 +2681,10 @@ final class FrenchStrings extends Strings {
   @override
   String get trashEmpty => 'La corbeille est vide';
   @override
+  String get trashFilterHint => 'Filtrer par nom';
+  @override
+  String get trashNoMatches => 'Aucun résultat';
+  @override
   String get trashEmptyAction => 'Vider la corbeille';
   @override
   String get trashEmptyConfirm =>
@@ -2769,6 +2903,25 @@ final class FrenchStrings extends Strings {
       'L’historique est désactivé pour cette bibliothèque '
       '(Paramètres, Corbeille et chronologie).';
   @override
+  String get historyKeepAction => 'Garder cette version…';
+  @override
+  String get historyKeepTitle => 'Garder cette version sous le nom';
+  @override
+  String historyKeptDone(String name) => 'Gardée sous le nom "$name"';
+  @override
+  String get historyReasonKept => 'gardée à la main';
+  @override
+  String get historyKeptRelease => 'Ne plus garder';
+  @override
+  String get historyCompareTooltip => 'Comparer deux versions';
+  @override
+  String get historyCompareAction => 'Comparer';
+  @override
+  String get historyComparePick => 'Choisissez deux versions à comparer';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Ce qui a changé de la version la plus ancienne à la plus récente';
+  @override
   String get historyLoadFailed => 'Impossible de lire l’historique';
   @override
   String get historyCompareSubtitle => 'Comparée à la version actuelle';
@@ -2979,6 +3132,21 @@ final class FrenchStrings extends Strings {
   String get syncUrlHint =>
       'Le dossier doit exister. Copiez l’adresse telle que le '
       'serveur l’affiche.';
+  @override
+  String get syncBackendWebdav => 'Serveur WebDAV';
+  @override
+  String get syncBackendFolder => 'Dossier local';
+  @override
+  String get syncFolderLabel => 'Dossier';
+  @override
+  String get syncFolderChoose => 'Choisir un dossier…';
+  @override
+  String get syncFolderHint =>
+      "Un dossier de cet appareil qu'un autre outil garde synchronisé — "
+      'Syncthing, Dropbox, OneDrive, Google Drive. La bibliothèque se '
+      'synchronise avec lui comme avec un serveur.';
+  @override
+  String get syncFolderRequired => "Choisissez d'abord un dossier";
   @override
   String get syncHttpWarning =>
       'Connexion non chiffrée : acceptable via un VPN ou sur '
@@ -3882,6 +4050,8 @@ final class FrenchStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Ligne $line sur $lines. Saisissez un numéro de ligne, ou ligne:colonne.';
 
+  @override
+  String get commandInsertTemplate => 'Insérer un modèle';
   @override
   String get commandInsertColumns => 'Insérer des colonnes';
 
@@ -4903,6 +5073,37 @@ final class FrenchStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Modifier la carte';
   @override
+  String get highlightCardsAction => 'Créer une carte';
+  @override
+  String get highlightCardsCommand =>
+      'Créer des cartes à partir des surlignages de ce livre…';
+  @override
+  String get highlightCardsTitle => 'Cartes des surlignages';
+  @override
+  String get highlightCardsCategory => 'Catégorie du paquet';
+  @override
+  String get highlightCardsExisting => 'Un paquet existant…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Cartes créées : $made · déjà là : $already · $deck';
+  @override
+  String get highlightCardsNotDeck =>
+      "Cette note n'est pas un paquet de cartes";
+  @override
+  String get highlightCardsNone => 'Aucun surlignage dont faire des cartes';
+  @override
+  String get flashcardsSuspend => 'Suspendre la carte';
+  @override
+  String get flashcardsResume => 'Reprendre la carte';
+  @override
+  String get flashcardsBury => "Enterrer jusqu'à demain";
+  @override
+  String get flashcardsSuspended => 'Suspendue';
+  @override
+  String get flashcardsBuried => 'Enterrée';
+  @override
+  String get flashcardsLeech => 'Sangsue';
+  @override
   String get flashcardsSentence => 'Phrase';
   @override
   String get flashcardsEditNote =>
@@ -4986,6 +5187,19 @@ final class FrenchStrings extends Strings {
   String get studyEmptyHint =>
       'Une note avec type: flashcard est un paquet de cartes.';
   @override
+  String get studyStatsTitle => 'Statistiques';
+  @override
+  String get studyStatsForecast => 'À réviser dans les 14 prochains jours';
+  @override
+  String get studyStatsReviewed =>
+      'Cartes révisées pour la dernière fois ces 14 derniers jours';
+  @override
+  String studyStatsRetention(int percent) => 'Retenues : $percent %';
+  @override
+  String studyStatsStreak(int days) => 'Série en jours : $days';
+  @override
+  String get studyStatsToday => "Aujourd'hui";
+  @override
   String get studyOfferBody =>
       'Révision liste vos paquets. L’afficher dans la navigation ?';
   @override
@@ -4995,6 +5209,12 @@ final class FrenchStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Par paquet. 0 n’affiche aucune nouvelle carte.';
+  @override
+  String get settingsSuspendLeeches => 'Suspendre les sangsues';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Une carte oubliée $lapses fois est marquée comme sangsue ; cette option '
+      'la suspend aussi.';
   @override
   String get settingsResetAllReviews => 'Réinitialiser toutes les révisions';
   @override
@@ -5079,6 +5299,25 @@ final class FrenchStrings extends Strings {
   String get kanbanEmptyColumn => 'Aucune carte dans cette colonne';
   @override
   String get kanbanEditCard => 'Modifier la carte';
+  @override
+  String get kanbanSetLimit => 'Définir une limite de cartes…';
+  @override
+  String get kanbanClearLimit => 'Supprimer la limite';
+  @override
+  String get kanbanLimitHint => 'Nombre maximal de cartes dans la colonne';
+  @override
+  String get kanbanCollapseColumn => 'Réduire la colonne';
+  @override
+  String get kanbanExpandColumn => 'Développer la colonne';
+  @override
+  String get kanbanUnsorted => 'Sans colonne';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Ajoutez une liste columns: au frontmatter pour définir les colonnes '
+      'du tableau.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Aucune note n’a encore l’étiquette #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Ouvrir $path';
   @override

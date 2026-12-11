@@ -1,11 +1,15 @@
-/// Exact whole-word replace across notes (T-M3-10, the search screen's
-/// optional Replace action).
+/// Replace across notes (T-M3-10, the search screen's optional Replace
+/// action): whole words, any occurrence (#1463) or a regular expression
+/// (#1463).
 ///
 /// The replace targets the note FILES — disk is the source of truth, the
-/// index is only ever rebuilt from it. Candidate notes come from an FTS
-/// phrase lookup (the term as a phrase, no prefix), then every candidate
-/// file is read off the UI isolate, the term is replaced only where it
-/// stands as whole words, and the file is written back atomically. Each
+/// index is only ever rebuilt from it. What is looked for is a
+/// [ReplacePattern], which knows nothing of how the notes are found: under
+/// [ReplaceMode.words] the candidates come from an FTS phrase lookup (the
+/// term as a phrase, no prefix), under the other two every note is looked at
+/// (the index has no substring or expression to ask). Then every candidate
+/// file is read off the UI isolate, the pattern is replaced in its text, and
+/// the file is written back atomically. Each
 /// batch of rewritten notes is re-indexed right away through
 /// [ReplaceRunner.onNotesReindexed] — the file watcher is unreliable on
 /// Android's emulated storage, so waiting for it would leave the search
@@ -27,7 +31,12 @@ import 'package:niman/src/history/history_store.dart';
 import 'package:niman/src/history/snapshot_policy.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:niman/src/markdown/note_framing.dart';
+import 'package:niman/src/search/note_scan.dart';
+import 'package:niman/src/search/replace_pattern.dart';
 import 'package:path/path.dart' as p;
+
+export 'package:niman/src/search/replace_pattern.dart'
+    show ReplaceMode, ReplacePattern, replaceWholeWords, wholeWordPattern;
 
 /// One replace run's outcome.
 final class ReplaceReport {
@@ -96,21 +105,72 @@ final class ReplaceMatchNote {
   final List<ReplaceSample> samples;
 }
 
+/// How many matching notes a replace's preview lists before it stops reading
+/// (#1463): past it the panel says so, and the replace still reaches every
+/// note.
+const int replacePreviewLimit = 200;
+
+/// A replace's preview as it is read, a step at a time (#1463): the matching
+/// notes found so far, and how far the read has come.
+final class ReplacePreview {
+  /// A preview that has read [scanned] of [total] notes and found [notes].
+  const new({
+    required this.notes,
+    required this.scanned,
+    required this.total,
+    this.done = false,
+    this.capped = false,
+  });
+
+  /// The matching notes found so far, in path order.
+  final List<ReplaceMatchNote> notes;
+
+  /// How many notes have been read.
+  final int scanned;
+
+  /// How many notes the read goes through in all.
+  final int total;
+
+  /// Whether the read is over.
+  final bool done;
+
+  /// Whether the read stopped at [replacePreviewLimit] notes, with notes left
+  /// unread that may match as well.
+  final bool capped;
+}
+
 /// The replace data source the UI talks to; [ReplaceRunner] is the
 /// production implementation over the index + disk, widget tests inject a
 /// fake.
 abstract interface class ReplaceSource {
-  /// Scans the candidate notes for whole-word occurrences of [term] and
-  /// returns the matching notes (occurrence counts + sample contexts),
-  /// read off the UI isolate. [onlyPath] narrows the scan to one note.
+  /// Scans the candidate notes for occurrences of [term], read as [mode]
+  /// says, and returns the matching notes (occurrence counts + sample
+  /// contexts), read off the UI isolate. [onlyPath] narrows the scan to one
+  /// note.
   Future<List<ReplaceMatchNote>> previewMatches(
     String term, {
     required bool caseSensitive,
+    ReplaceMode mode,
     String? onlyPath,
   });
 
-  /// Replaces whole-word occurrences of [term] with [replacement] in the
-  /// matching notes under the library root.
+  /// The preview as it is read (#1463): an event after each step with the
+  /// matching notes so far and how far the read has come, the last one with
+  /// [ReplacePreview.done] — at [limit] matching notes, or when every note is
+  /// read. Cancelling the subscription stops the read within a step.
+  Stream<ReplacePreview> previewStream(
+    String term, {
+    required bool caseSensitive,
+    ReplaceMode mode,
+    String? onlyPath,
+    int limit,
+  });
+
+  /// Replaces the occurrences of [term], read as [mode] says, with
+  /// [replacement] in the matching notes under the library root.
+  ///
+  /// [onProgress] hears how many of the notes have been gone through, and how
+  /// many there are.
   ///
   /// [only] narrows the run to those library-relative paths (the
   /// single-note replace); [skip] paths are never touched (open notes).
@@ -118,8 +178,10 @@ abstract interface class ReplaceSource {
     required String term,
     required String replacement,
     required bool caseSensitive,
+    ReplaceMode mode,
     Set<String>? only,
     Set<String> skip,
+    void Function(int done, int total)? onProgress,
   });
 }
 
@@ -153,55 +215,172 @@ final class ReplaceRunner implements ReplaceSource {
   Future<List<ReplaceMatchNote>> previewMatches(
     String term, {
     required bool caseSensitive,
+    ReplaceMode mode = ReplaceMode.words,
     String? onlyPath,
   }) async {
+    final preview = await previewStream(
+      term,
+      caseSensitive: caseSensitive,
+      mode: mode,
+      onlyPath: onlyPath,
+      limit: 1 << 30,
+    ).last;
+    return preview.notes;
+  }
+
+  @override
+  Stream<ReplacePreview> previewStream(
+    String term, {
+    required bool caseSensitive,
+    ReplaceMode mode = ReplaceMode.words,
+    String? onlyPath,
+    int limit = replacePreviewLimit,
+  }) async* {
+    // Whole words come from the full-text index; any occurrence and an
+    // expression have no index to ask, and read every note — the walk the
+    // Contains search takes (`scanNotes`), cancellable and with its progress.
     final only = onlyPath == null ? null : {onlyPath};
-    final candidates = await _candidates(term, only: only);
+    final source = only == null && mode != ReplaceMode.words
+        ? IndexNoteSource(_db)
+        : ListNoteSource(await _candidates(term, mode, only: only));
+    yield* _preview(
+      source,
+      term,
+      mode: mode,
+      caseSensitive: caseSensitive,
+      limit: limit,
+    );
+  }
+
+  /// The matches of [term], read as [mode] says, in the notes at
+  /// [candidates] (library-relative): the preview of a replace, whatever
+  /// found the notes.
+  Future<List<ReplaceMatchNote>> previewNotes(
+    List<String> candidates,
+    String term, {
+    required bool caseSensitive,
+    ReplaceMode mode = ReplaceMode.words,
+  }) async {
+    final preview = await _preview(
+      ListNoteSource(candidates),
+      term,
+      mode: mode,
+      caseSensitive: caseSensitive,
+      limit: 1 << 30,
+    ).last;
+    return preview.notes;
+  }
+
+  Stream<ReplacePreview> _preview(
+    NoteSource source,
+    String term, {
+    required ReplaceMode mode,
+    required bool caseSensitive,
+    required int limit,
+  }) async* {
     const log = AppLogger(name: 'replace');
     final clock = Stopwatch()..start();
-    log.debug(
-      'preview "$term" (${caseSensitive ? 'case' : 'any case'}, '
-      '${onlyPath ?? 'all notes'}): ${candidates.length} candidate(s)',
-    );
-
+    if (ReplacePattern(term, mode: mode).isEmpty) {
+      yield const ReplacePreview(notes: [], scanned: 0, total: 0, done: true);
+      return;
+    }
     final notes = <ReplaceMatchNote>[];
-    // Chunked off-isolate passes: file reads never run on the UI isolate.
     final root = _root;
-    const chunk = 16;
-    for (var i = 0; i < candidates.length; i += chunk) {
-      final end = math.min(i + chunk, candidates.length);
-      final results = await Isolate.run(
-        () => previewChunk(
-          root,
-          candidates.sublist(i, end),
-          term,
-          _sampleRadius,
-          _samplesPerNote,
-          caseSensitive: caseSensitive,
-        ),
-      );
-      for (final note in results) {
-        if (note != null) notes.add(note);
+    var scanned = 0;
+    var total = 0;
+    var overflow = false;
+    await for (final step in scanNotes<ReplaceMatchNote?>(
+      source,
+      read: (rows) => _previewBatch(
+        root,
+        [for (final row in rows) row.path],
+        term,
+        mode,
+        caseSensitive,
+      ),
+    )) {
+      scanned = step.scanned;
+      total = step.total;
+      for (final (_, note) in step.results) {
+        if (note == null) continue;
+        // A match past the limit is found and not listed.
+        if (notes.length < limit) {
+          notes.add(note);
+        } else {
+          overflow = true;
+        }
       }
-      if (end < candidates.length) await Future<void>.delayed(Duration.zero);
+      final full = notes.length >= limit;
+      yield ReplacePreview(
+        notes: List.unmodifiable(notes),
+        scanned: scanned,
+        total: total,
+        done: step.done || full,
+        capped: overflow || (full && !step.done),
+      );
+      if (full) break;
     }
     log.debug(
       'preview "$term": ${notes.length} note(s) with '
       '${notes.fold<int>(0, (sum, n) => sum + n.occurrences)} '
-      'occurrence(s) in ${clock.elapsedMilliseconds} ms',
+      'occurrence(s) from $scanned of $total note(s) '
+      'in ${clock.elapsedMilliseconds} ms',
     );
-    return notes;
   }
+
+  /// The matches of one batch of notes, on an isolate of its own: only plain
+  /// values cross to it.
+  static Future<List<ReplaceMatchNote?>> _previewBatch(
+    String root,
+    List<String> rels,
+    String term,
+    ReplaceMode mode,
+    bool caseSensitive,
+  ) => Isolate.run(
+    () => previewChunk(
+      root,
+      rels,
+      term,
+      _sampleRadius,
+      _samplesPerNote,
+      mode: mode,
+      caseSensitive: caseSensitive,
+    ),
+  );
 
   @override
   Future<ReplaceReport> replaceAll({
     required String term,
     required String replacement,
     required bool caseSensitive,
+    ReplaceMode mode = ReplaceMode.words,
     Set<String>? only,
     Set<String> skip = const {},
+    void Function(int done, int total)? onProgress,
   }) async {
-    final candidates = await _candidates(term, only: only);
+    return await replaceNotes(
+      await _candidates(term, mode, only: only),
+      term: term,
+      replacement: replacement,
+      mode: mode,
+      caseSensitive: caseSensitive,
+      skip: skip,
+      onProgress: onProgress,
+    );
+  }
+
+  /// Replaces [term], read as [mode] says, with [replacement] in the notes at
+  /// [candidates] (library-relative) but those in [skip]: the replace itself,
+  /// whatever found the notes.
+  Future<ReplaceReport> replaceNotes(
+    List<String> candidates, {
+    required String term,
+    required String replacement,
+    required bool caseSensitive,
+    ReplaceMode mode = ReplaceMode.words,
+    Set<String> skip = const {},
+    void Function(int done, int total)? onProgress,
+  }) async {
     final todo = <String>[
       for (final rel in candidates)
         if (!skip.contains(rel)) rel,
@@ -238,6 +417,7 @@ final class ReplaceRunner implements ReplaceSource {
           term,
           replacement,
           history,
+          mode: mode,
           caseSensitive: caseSensitive,
         ),
       );
@@ -262,6 +442,7 @@ final class ReplaceRunner implements ReplaceSource {
       if (changed.isNotEmpty) {
         await onNotesReindexed?.call(changed);
       }
+      onProgress?.call(rels.length + i, todo.length);
       if (i + chunk < todo.length) await Future<void>.delayed(Duration.zero);
     }
     log.debug(
@@ -277,14 +458,30 @@ final class ReplaceRunner implements ReplaceSource {
     );
   }
 
-  /// The candidate rel paths: [only] when given (md paths only), else
-  /// every md note whose text holds [term] as an FTS phrase.
-  Future<List<String>> _candidates(String term, {Set<String>? only}) async {
+  /// The candidate rel paths: [only] when given (md paths only); else, for
+  /// whole words, every md note whose text holds [term] as an FTS phrase; for
+  /// the other modes every md note, the index having no substring or
+  /// expression to ask — a scan of the notes, as the Contains search is.
+  Future<List<String>> _candidates(
+    String term,
+    ReplaceMode mode, {
+    Set<String>? only,
+  }) async {
     if (only != null) {
       return [
         for (final rel in only)
           if (p.extension(rel).toLowerCase() == '.md') rel,
       ]..sort();
+    }
+    if (term.isEmpty) return const [];
+    if (mode != ReplaceMode.words) {
+      final rows = await _db
+          .customSelect(
+            'SELECT path FROM notes WHERE is_dir = 0 '
+            "AND lower(name) LIKE '%.md' ORDER BY path",
+          )
+          .get();
+      return [for (final row in rows) row.read<String>('path')];
     }
     final phrase = ftsPhraseOf(term);
     if (phrase == null) return const [];
@@ -311,8 +508,14 @@ Future<List<ReplaceMatchNote?>> previewChunk(
   int radius,
   int samplesPerNote, {
   required bool caseSensitive,
+  ReplaceMode mode = ReplaceMode.words,
 }) async {
   final out = <ReplaceMatchNote?>[];
+  final pattern = ReplacePattern(
+    term,
+    mode: mode,
+    caseSensitive: caseSensitive,
+  );
   for (final rel in rels) {
     final file = File(p.join(root, rel));
     try {
@@ -326,17 +529,16 @@ Future<List<ReplaceMatchNote?>> previewChunk(
         out.add(null);
         continue;
       }
-      final pattern = wholeWordPattern(term, caseSensitive: caseSensitive);
-      if (pattern == null) {
+      if (pattern.isEmpty) {
         out.add(null);
         continue;
       }
       final samples = <ReplaceSample>[];
       var count = 0;
-      for (final match in pattern.allMatches(text)) {
+      for (final (start, end) in pattern.matches(text)) {
         count++;
         if (samples.length >= samplesPerNote) continue;
-        samples.add(_sampleAround(text, match.start, match.end, radius));
+        samples.add(_sampleAround(text, start, end, radius));
       }
       if (count == 0) {
         out.add(null);
@@ -386,8 +588,14 @@ Future<List<(bool, int, String?, String?)>> replaceChunk(
   String replacement,
   SnapshotRequest? history, {
   required bool caseSensitive,
+  ReplaceMode mode = ReplaceMode.words,
 }) async {
   final out = <(bool, int, String?, String?)>[];
+  final pattern = ReplacePattern(
+    term,
+    mode: mode,
+    caseSensitive: caseSensitive,
+  );
   for (final rel in rels) {
     final file = File(p.join(root, rel));
     final List<int> bytes;
@@ -408,12 +616,7 @@ Future<List<(bool, int, String?, String?)>> replaceChunk(
       continue;
     }
     final original = decoded.text;
-    final result = replaceWholeWords(
-      original,
-      term,
-      replacement,
-      caseSensitive: caseSensitive,
-    );
+    final result = pattern.replaceIn(original, replacement);
     final count = result.$1;
     if (count == 0) {
       out.add((false, 0, null, null));
@@ -449,52 +652,6 @@ Future<List<(bool, int, String?, String?)>> replaceChunk(
     out.add((true, count, snapshotLog, null));
   }
   return out;
-}
-
-/// The whole-word pattern for [term] (multi-word terms match with any
-/// whitespace between the words), or null when [term] has no word.
-///
-/// A word is a run of unicode letters, digits or `_` — the same character
-/// class the slug and stem rules use — so `cat` never matches inside
-/// `concatenate`, `cats` or `cat!` but always matches `cat`, `cat,` and
-/// `(cat)`.
-RegExp? wholeWordPattern(String term, {required bool caseSensitive}) {
-  final tokens = term
-      .trim()
-      .split(RegExp(r'\s+'))
-      .where((t) => t.isNotEmpty)
-      .toList();
-  if (tokens.isEmpty) return null;
-  final body = tokens.map(RegExp.escape).join(r'\s+');
-  return RegExp(
-    '(?<![\\p{L}\\p{N}_])$body(?![\\p{L}\\p{N}_])',
-    unicode: true,
-    caseSensitive: caseSensitive,
-  );
-}
-
-/// Replaces whole-word occurrences of [term] in [text]; returns
-/// `(occurrences, new text)`.
-(int, String) replaceWholeWords(
-  String text,
-  String term,
-  String replacement, {
-  required bool caseSensitive,
-}) {
-  final pattern = wholeWordPattern(term, caseSensitive: caseSensitive);
-  if (pattern == null) return (0, text);
-  var count = 0;
-  final buffer = StringBuffer();
-  var cursor = 0;
-  for (final match in pattern.allMatches(text)) {
-    buffer
-      ..write(text.substring(cursor, match.start))
-      ..write(replacement);
-    count++;
-    cursor = match.end;
-  }
-  buffer.write(text.substring(cursor));
-  return (count, buffer.toString());
 }
 
 /// The FTS phrase form of [term]: the whole term inside one quoted phrase

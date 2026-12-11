@@ -16,12 +16,14 @@ library;
 
 import 'package:home_widget/home_widget.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/todo/reminder_top_up.dart';
 import 'package:niman/src/todo/todo_store.dart';
 import 'package:niman/src/widget/widget_configs.dart';
 import 'package:niman/src/widget/widget_day_refresh.dart';
 import 'package:niman/src/widget/widget_note_ops.dart';
 import 'package:niman/src/widget/widget_off.dart';
 import 'package:niman/src/widget/widget_theme.dart';
+import 'package:niman/src/widget/widget_todo_filter.dart';
 import 'package:niman/src/widget/widget_todo_payload.dart';
 import 'package:niman/src/widget/widget_updater.dart';
 
@@ -43,6 +45,11 @@ Future<void> widgetToggleCallback(Uri? uri) async {
       await addWidgetNoteRow(uri);
     case widgetTodoRefreshHost:
       await refreshWidgetTodoForNewDay(uri);
+    case reminderTopUpHost:
+      // The WorkManager job's reminders top-up (#1490): the same callback,
+      // since only one background entry point is registered.
+      final target = parseReminderTopUpUri(uri);
+      if (target != null) await topUpReminders(target);
   }
 }
 
@@ -91,6 +98,7 @@ Future<bool> toggleWidgetTodo(
   Uri? uri, {
   TodoStore Function({required String root})? storeFactory,
   WidgetUpdater? updater,
+  TodoWidgetFilterReader filterOf = readTodoWidgetFilter,
 }) async {
   final target = parseToggleUri(uri);
   if (target == null) {
@@ -104,6 +112,7 @@ Future<bool> toggleWidgetTodo(
     final payload = buildTodoWidgetPayload(
       snapshot,
       libraryPath: target.library,
+      filter: await filterOf(target.id),
       theme: target.theme ?? resolveWidgetTheme(),
     );
     final push = updater ?? WidgetUpdater();

@@ -1,6 +1,7 @@
 // The tree row's long-press sheet: what it says it acts on, and the
 // order its entries come in.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
@@ -197,6 +198,52 @@ void main() {
     expect(find.byKey(const Key('menu-history')), findsNothing);
     // And nothing to duplicate: the action copies one file (#1100).
     expect(find.byKey(const Key('menu-duplicate')), findsNothing);
+    // But it shows in the file manager as a note does (#1449).
+    expect(find.byKey(const Key('menu-open-file-manager')), findsOneWidget);
+    // And opens in the file manager itself (#1453).
+    expect(find.byKey(const Key('menu-open-default-app')), findsOneWidget);
+  });
+
+  testWidgets('Copy path is on a note and a folder, the wikilink on a note '
+      '(#1451)', (tester) async {
+    final copied = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied.add((call.arguments as Map)['text'] as String);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await pumpLibrary(tester);
+    await controller.createFolder(parentPath: '', name: 'Books');
+    await controller.createNote(parentPath: 'Books', name: 'Nested');
+    await settle(tester);
+    await tester.tap(noteRow('Books', offstage: true));
+    await settle(tester);
+
+    await tester.longPress(noteRow('Nested.md', offstage: true));
+    await settle(tester);
+    expect(find.byKey(const Key('menu-copy-path')), findsOneWidget);
+    expect(find.byKey(const Key('menu-copy-wikilink')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('menu-copy-wikilink')));
+    await tester.tap(find.byKey(const Key('menu-copy-wikilink')));
+    await settle(tester);
+
+    await tester.longPress(noteRow('Books', offstage: true));
+    await settle(tester);
+    expect(find.byKey(const Key('menu-copy-wikilink')), findsNothing);
+    await tester.ensureVisible(find.byKey(const Key('menu-copy-path')));
+    await tester.tap(find.byKey(const Key('menu-copy-path')));
+    await settle(tester);
+    expect(copied, ['[[Nested]]', 'Books']);
   });
 
   testWidgets('Duplicate copies the note beside itself', (tester) async {

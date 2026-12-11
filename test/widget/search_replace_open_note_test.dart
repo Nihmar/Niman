@@ -26,16 +26,20 @@ final class _OrderedReplace extends FakeReplaceSource {
     required String term,
     required String replacement,
     required bool caseSensitive,
+    ReplaceMode mode = ReplaceMode.words,
     Set<String>? only,
     Set<String> skip = const {},
+    void Function(int done, int total)? onProgress,
   }) {
     onRun();
     return super.replaceAll(
       term: term,
       replacement: replacement,
       caseSensitive: caseSensitive,
+      mode: mode,
       only: only,
       skip: skip,
+      onProgress: onProgress,
     );
   }
 }

@@ -12,4 +12,5 @@
     android:previewLayout="@layout/widget_todo"
     android:configure="dev.niman.niman.TodoWidgetConfig"
     android:resizeMode="horizontal|vertical"
+    android:widgetFeatures="reconfigurable"
     android:widgetCategory="home_screen" />

@@ -238,6 +238,13 @@ final class HungarianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nincs helyesírási hiba.';
   @override
+  String get spellLanguageLabel => 'A jegyzet nyelve';
+  @override
+  String get spellLanguageAuto => 'A könyvtár nyelvei';
+  @override
+  String get spellLanguageMissing =>
+      'Ehhez a nyelvhez nincs szótár: a jegyzetet nem ellenőrzi.';
+  @override
   String get spellCheckUnavailable =>
       'A hunspell nincs telepítve ezen a rendszeren.';
   @override
@@ -688,6 +695,8 @@ final class HungarianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Az aktuális jegyzet bezárása';
   @override
+  String get shortcutReopenTab => 'Bezárt lap újranyitása';
+  @override
   String get shortcutNextTab => 'Következő megnyitott jegyzet';
   @override
   String get shortcutPreviousTab => 'Előző megnyitott jegyzet';
@@ -794,6 +803,8 @@ final class HungarianStrings extends Strings {
       'múlva.';
   @override
   String wordCount(int count) => '$count szó';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Szócél: $count / $goal';
   @override
   String get outlineTooltip => 'Struktúra';
   @override
@@ -1104,6 +1115,25 @@ final class HungarianStrings extends Strings {
   @override
   String get replaceUnavailable => 'A cserélés most nem érhető el';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'a szöveg minden előfordulása cserélődik, szavakon belül is';
+  @override
+  String get replaceRegexHint =>
+      r'a kifejezést soronként olvassa; az $1 egy csoportot szúr be';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Érvénytelen kifejezés: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'A kifejezés illeszkedhet üres szövegre, így mindenhol cserélne: úgy '
+      'módosítsa, hogy szövegre illeszkedjen';
+  @override
+  String replaceScopeCapped(int count) =>
+      'az első $count talált jegyzetben: az előnézet itt megáll, a csere '
+      'minden jegyzetet elér';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Keresés a jegyzetben';
@@ -1153,6 +1183,51 @@ final class HungarianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Csak az első $limit jelenik meg — a címkére keress a korlátozáshoz';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Címke átnevezése';
+  @override
+  String get tagRenameField => 'Új név';
+  @override
+  String tagRenameCount(int notes) => '$notes jegyzet lesz átírva';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag már létezik: a két címke egyesítve lesz';
+  @override
+  String get tagRenameMergeAction => 'Egyesítés';
+  @override
+  String get tagRenameInvalid =>
+      'A címke betűkből, számjegyekből, _ és - jelekből áll, a részek között /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Átnevezve #$tag névre $notes jegyzetben';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed nem írható)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'A(z) "$from" fejléc neve most "$to": frissítsem a hivatkozásokat '
+      '$notes jegyzetben?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings fejlécet átneveztek: frissítsem a hivatkozásokat $notes '
+      'jegyzetben?';
+  @override
+  String get headingLinksUpdate => 'Hivatkozások frissítése';
+  @override
+  String headingLinksDone(int notes) =>
+      'Hivatkozások frissítve $notes jegyzetben';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Hivatkozás nélküli említések';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Nincs másik jegyzet, amely hivatkozás nélkül említi ezt';
+  @override
+  String get unlinkedMentionsLink => 'Hivatkozás';
 
   // Link navigation (T-M3-07).
   @override
@@ -1750,6 +1825,14 @@ final class HungarianStrings extends Strings {
       '„Beillesztés Markdownként” parancs ilyenkor egyszerű szöveget '
       'illeszt be.';
   @override
+  String get smartTypographyTitle => 'Okos tipográfia';
+  @override
+  String get smartTypographySubtitle =>
+      'Gépelés közben az egyenes idézőjelek a jegyzet nyelve '
+      'szerinti tipográfiai idézőjelekké, a -- nagykötőjellé (en), '
+      'a --- gondolatjellé (em), a ... pedig három ponttá alakul. '
+      'Soha nem kódban, képletben vagy tulajdonságban.';
+  @override
   String get frontmatterShowRaw => 'Nyers YAML';
   @override
   String get frontmatterShowFields => 'Mezők';
@@ -1859,6 +1942,8 @@ final class HungarianStrings extends Strings {
   @override
   String get copyPathAction => 'Útvonal másolása';
   @override
+  String get copyAsWikilinkAction => 'Másolás wikihivatkozásként';
+  @override
   String get sidePanelTooltip => 'Oldalsó panel megjelenítése vagy elrejtése';
   @override
   String get historyAllVersions => 'Összes verzió';
@@ -1931,6 +2016,16 @@ final class HungarianStrings extends Strings {
       'Későn fekszik? 04:00-kor az éjszaka még az előző naphoz tartozik';
   @override
   String get journalRecent => 'Legutóbbiak';
+  @override
+  String journalStreak(int days) => 'Sorozat napokban: $days';
+  @override
+  String get journalOnThisDay => 'Ezen a napon';
+  @override
+  String get journalWeeklyReview => 'Heti áttekintés';
+  @override
+  String get journalTasksDone => 'Elvégzett feladatok';
+  @override
+  String get journalWeekEmpty => 'Ezen a héten nincs semmi';
   @override
   String get journalNoEntry => 'Erre a napra nincs bejegyzés';
   @override
@@ -2031,6 +2126,32 @@ final class HungarianStrings extends Strings {
   String get notionImportTitle => 'Notion-exportálás importálása';
   @override
   String get notionImportFailed => 'A Notion-exportot nem sikerült importálni';
+  @override
+  String get icsImportTitle => 'Események importálása .ics fájlból';
+  @override
+  String get icsExportTitle => 'Események exportálása .ics fájlba';
+  @override
+  String icsImported(int count) => 'Importált események: $count';
+  @override
+  String icsDuplicates(int count) => 'Már a naptárban van: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Naponként kiírt ismétlődő események: $events, összesen $lines esemény';
+  @override
+  String icsUnsupported(int count) =>
+      'Csak az első napon megtartott ismétlődő események: $count';
+  @override
+  String icsSkipped(int count) => 'Kihagyva: $count';
+  @override
+  String get icsImportFailed => 'Ezt a fájlt nem sikerült importálni';
+  @override
+  String icsExported(int count) => 'Exportált események: $count';
+  @override
+  String get icsExportAll => 'Minden esemény';
+  @override
+  String get icsExportRange => 'Időszak kiválasztása…';
+  @override
+  String get icsExportQuestion => 'Mely eseményeket exportálja?';
   @override
   String dropRejected(String names) =>
       'Itt csak Markdown-fájlok, EPUB-könyvek és mappák nyílnak meg: $names';
@@ -2208,6 +2329,8 @@ final class HungarianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Mappa exportálása…';
   @override
+  String get exportSelectionName => 'Kijelölés';
+  @override
   String get exportLibraryTitle => 'Könyvtár exportálása…';
   @override
   String get exportNoteTitle => 'Jegyzet exportálása…';
@@ -2251,6 +2374,11 @@ final class HungarianStrings extends Strings {
       'Ezen a gépen nem található böngésző. A jegyzet az oldalak '
       'képként rajzolódik ki: a szöveg nem jelölhető ki és nem '
       'kereshető, a hosszú jegyzet pedig tovább tart.';
+  @override
+  String get lintFixAll => 'Összes javítása';
+  @override
+  String get lintTooLong =>
+      'Ez a jegyzet túl hosszú ahhoz, hogy itt ellenőrizzük.';
   @override
   String get formatNoteAlreadyTidy => 'A jegyzet már rendben volt.';
   @override
@@ -2501,6 +2629,10 @@ final class HungarianStrings extends Strings {
   @override
   String get trashEmpty => 'A kuka üres';
   @override
+  String get trashFilterHint => 'Szűrés név szerint';
+  @override
+  String get trashNoMatches => 'Nincs találat';
+  @override
   String get trashEmptyAction => 'Kuka kiürítése';
   @override
   String get trashEmptyConfirm =>
@@ -2708,6 +2840,26 @@ final class HungarianStrings extends Strings {
       'Az előzmények ki vannak kapcsolva ebben a könyvtárban '
       '(Beállítások, Kuka és kronológia).';
   @override
+  String get historyKeepAction => 'Verzió megőrzése…';
+  @override
+  String get historyKeepTitle => 'A verzió megőrzése ezen a néven';
+  @override
+  String historyKeptDone(String name) => 'Megőrizve "$name" néven';
+  @override
+  String get historyReasonKept => 'kézzel megőrizve';
+  @override
+  String get historyKeptRelease => 'Megőrzés megszüntetése';
+  @override
+  String get historyCompareTooltip => 'Két verzió összehasonlítása';
+  @override
+  String get historyCompareAction => 'Összehasonlítás';
+  @override
+  String get historyComparePick =>
+      'Válasszon két verziót az összehasonlításhoz';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Mi változott a régebbi verzióról az újabbra';
+  @override
   String get historyLoadFailed => 'Az előzmények nem olvashatók';
   @override
   String get historyCompareSubtitle => 'Összevetve a jelenlegi verzióval';
@@ -2911,6 +3063,21 @@ final class HungarianStrings extends Strings {
   String get syncUrlHint =>
       'A mappának léteznie kell. Másold ki a címet úgy, ahogy a '
       'szerver mutatja.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-kiszolgáló';
+  @override
+  String get syncBackendFolder => 'Helyi mappa';
+  @override
+  String get syncFolderLabel => 'Mappa';
+  @override
+  String get syncFolderChoose => 'Mappa kiválasztása…';
+  @override
+  String get syncFolderHint =>
+      'Ezen az eszközön lévő mappa, amelyet egy másik eszköz szinkronban tart '
+      '— Syncthing, Dropbox, OneDrive, Google Drive. A könyvtár ezzel úgy '
+      'szinkronizál, mint egy kiszolgálóval.';
+  @override
+  String get syncFolderRequired => 'Először válasszon mappát';
   @override
   String get syncHttpWarning =>
       'Titkosítatlan kapcsolat: VPN-en vagy helyi hálózaton '
@@ -3781,6 +3948,8 @@ final class HungarianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Sor: $line / $lines. Írjon be egy sorszámot, vagy sor:oszlop alakot.';
 
+  @override
+  String get commandInsertTemplate => 'Sablon beszúrása';
   @override
   String get commandInsertColumns => 'Hasábok beszúrása';
 
@@ -4792,6 +4961,36 @@ final class HungarianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Kártya szerkesztése';
   @override
+  String get highlightCardsAction => 'Kártya készítése';
+  @override
+  String get highlightCardsCommand =>
+      'Kártyák készítése a könyv kiemeléseiből…';
+  @override
+  String get highlightCardsTitle => 'Kártyák kiemelésekből';
+  @override
+  String get highlightCardsCategory => 'A pakli kategóriája';
+  @override
+  String get highlightCardsExisting => 'Meglévő pakli…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Létrehozott kártyák: $made · már megvolt: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ez a jegyzet nem kártyapakli';
+  @override
+  String get highlightCardsNone => 'Nincs kiemelés, amiből kártya készíthető';
+  @override
+  String get flashcardsSuspend => 'Kártya felfüggesztése';
+  @override
+  String get flashcardsResume => 'Kártya visszaállítása';
+  @override
+  String get flashcardsBury => 'Halasztás holnapig';
+  @override
+  String get flashcardsSuspended => 'Felfüggesztve';
+  @override
+  String get flashcardsBuried => 'Elhalasztva';
+  @override
+  String get flashcardsLeech => 'Pióca';
+  @override
   String get flashcardsSentence => 'Mondat';
   @override
   String get flashcardsEditNote =>
@@ -4873,6 +5072,19 @@ final class HungarianStrings extends Strings {
   String get studyEmptyHint =>
       'A type: flashcard jelölésű jegyzet egy kártyapakli.';
   @override
+  String get studyStatsTitle => 'Statisztika';
+  @override
+  String get studyStatsForecast => 'Esedékes a következő 14 napban';
+  @override
+  String get studyStatsReviewed =>
+      'Utoljára az elmúlt 14 napban átismételt kártyák';
+  @override
+  String studyStatsRetention(int percent) => 'Megjegyzett: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Sorozat napokban: $days';
+  @override
+  String get studyStatsToday => 'Ma';
+  @override
   String get studyOfferBody =>
       'A Tanulás a paklijaidat mutatja. Megjelenjen a navigációban?';
   @override
@@ -4882,6 +5094,12 @@ final class HungarianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Paklinként. 0 esetén nincs új kártya.';
+  @override
+  String get settingsSuspendLeeches => 'Piócák felfüggesztése';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'A $lapses alkalommal elfelejtett kártya piócának lesz jelölve; ez a '
+      'beállítás fel is függeszti.';
   @override
   String get settingsResetAllReviews => 'Minden ismétlés visszaállítása';
   @override
@@ -4964,6 +5182,25 @@ final class HungarianStrings extends Strings {
   String get kanbanEmptyColumn => 'Nincs kártya ebben az oszlopban';
   @override
   String get kanbanEditCard => 'Kártya szerkesztése';
+  @override
+  String get kanbanSetLimit => 'Kártyakorlát beállítása…';
+  @override
+  String get kanbanClearLimit => 'Korlát eltávolítása';
+  @override
+  String get kanbanLimitHint => 'Legfeljebb ennyi kártya az oszlopban';
+  @override
+  String get kanbanCollapseColumn => 'Oszlop összecsukása';
+  @override
+  String get kanbanExpandColumn => 'Oszlop kibontása';
+  @override
+  String get kanbanUnsorted => 'Oszlop nélkül';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Adj hozzá egy columns: listát a frontmatterhez a tábla oszlopainak '
+      'megadásához.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Egyik jegyzetnek sincs még #$tag címkéje';
   @override
   String taskLinkOpenTooltip(String path) => '$path megnyitása';
   @override

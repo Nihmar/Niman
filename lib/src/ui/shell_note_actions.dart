@@ -18,6 +18,9 @@ import 'package:niman/src/ui/capture/paste_markdown_flow.dart';
 import 'package:niman/src/ui/cheatsheet/cheatsheet_screen.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
+import 'package:niman/src/ui/heading_rename_offers.dart';
+import 'package:niman/src/ui/history/keep_version_flow.dart';
+import 'package:niman/src/ui/insert_template_flow.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_menu_flow.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_review_source.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_study.dart';
@@ -41,6 +44,7 @@ import 'package:niman/src/ui/shell_selection.dart';
 import 'package:niman/src/ui/shell_settings.dart';
 import 'package:niman/src/ui/shell_shown_note.dart';
 import 'package:niman/src/ui/shell_tasks.dart';
+import 'package:niman/src/ui/shell_template_flow.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/ui/window_controller.dart';
@@ -55,6 +59,7 @@ final class ShellNoteActions {
   /// The actions on the note [shown] says is on screen.
   new({
     required this.controller,
+    required this.templates,
     required this.shown,
     required this.kind,
     required this.settings,
@@ -81,6 +86,10 @@ final class ShellNoteActions {
 
   /// The open library.
   final LibrarySession controller;
+
+  /// The flow that makes notes from templates, whose templates an insert
+  /// reads (#1466).
+  final ShellTemplateFlow Function() templates;
 
   /// The note on screen.
   final ShellShownNote shown;
@@ -269,6 +278,12 @@ final class ShellNoteActions {
         NoteMenuAction.cheatsheet => openCheatsheet(),
         NoteMenuAction.history => openHistory(path),
         NoteMenuAction.readAloud => readAloud(),
+        NoteMenuAction.keepVersion => keepNoteVersionFlow(
+          context(),
+          controller.ops,
+          path,
+          saveOpen: unsaved.saveAll,
+        ),
         NoteMenuAction.recognizeText => Future<void>.sync(
           () => recognize(path),
         ),
@@ -421,6 +436,17 @@ final class ShellNoteActions {
       ? pasteMarkdown
       : null;
 
+  /// Insert template for the editor's menu (#1466), or null when the library
+  /// has the templates feature off: the entry goes with the command.
+  ValueChanged<NoteViewHandle>? get insertTemplateOffer =>
+      commandFeatureOn(AppCommand.insertTemplate, features())
+      ? insertTemplate
+      : null;
+
+  /// Writes a template of the library at [note]'s caret (#1466).
+  void insertTemplate(NoteViewHandle note) =>
+      unawaited(InsertTemplateFlow(templates()).run(context(), note));
+
   /// Move to tasks for the editor's menu and Tools sheet (#1152), or null when
   /// the library has the Todo feature off: the entry goes with the command.
   ValueChanged<NoteViewHandle>? get moveToTasksOffer =>
@@ -497,6 +523,24 @@ final class ShellNoteActions {
     });
   }
 
+  /// Asks about the links to the headings a note renamed, once it is left
+  /// (#1460).
+  late final HeadingRenameOffers headingRenames = () {
+    final offers = HeadingRenameOffers(
+      controller: controller,
+      saveOpen: unsaved.saveAll,
+      onRewritten: () {
+        unsaved.notifyDiskChanged(const {});
+        selection.reload();
+      },
+      context: context,
+      mounted: mounted,
+    );
+    // A note renamed or moved while it is open keeps its place in the line.
+    selection.moveObservers.add(offers.moved);
+    return offers;
+  }();
+
   /// Tidies the note at absolute [path], edited and now closed, when the
   /// library asks for it ([ShellEditorSettings.tidyOnClose]).
   ///
@@ -507,6 +551,7 @@ final class ShellNoteActions {
   /// typed in meanwhile keeps what was typed. A note back on screen by the
   /// time the tidy lands re-reads it, when it has nothing unsaved.
   void tidyClosed(String path) {
+    headingRenames.closed(path);
     final root = controller.root;
     final ops = controller.ops;
     if (root == null || ops == null || !settings.editor.tidyOnClose) return;

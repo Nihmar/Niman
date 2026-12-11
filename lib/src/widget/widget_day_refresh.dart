@@ -19,6 +19,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/todo/todo_store.dart';
 import 'package:niman/src/widget/widget_configs.dart';
 import 'package:niman/src/widget/widget_theme.dart';
+import 'package:niman/src/widget/widget_todo_filter.dart';
 import 'package:niman/src/widget/widget_todo_payload.dart';
 import 'package:niman/src/widget/widget_updater.dart';
 
@@ -56,6 +57,7 @@ Future<bool> refreshWidgetTodoForNewDay(
   TodoStore Function({required String root})? storeFactory,
   WidgetUpdater? updater,
   DateTime? today,
+  TodoWidgetFilterReader filterOf = readTodoWidgetFilter,
 }) async {
   final target = parseTodoRefreshUri(uri);
   if (target == null) {
@@ -70,6 +72,7 @@ Future<bool> refreshWidgetTodoForNewDay(
     final payload = buildTodoWidgetPayload(
       snapshot,
       libraryPath: target.library,
+      filter: await filterOf(target.id),
       theme: target.theme ?? resolveWidgetTheme(),
       today: today,
     );

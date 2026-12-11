@@ -28,12 +28,14 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/ui/annotation_sheet.dart';
+import 'package:niman/src/ui/highlight_cards_flow.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:path/path.dart' as p;
 
 /// The shell's side of annotating a file.
-final class ShellAnnotationFlow implements AnnotationMarkSource {
+final class ShellAnnotationFlow
+    implements AnnotationMarkSource, HighlightCardMaker {
   /// Annotates the files of [controller]'s library.
   const new({
     required this.controller,
@@ -128,6 +130,30 @@ final class ShellAnnotationFlow implements AnnotationMarkSource {
       comment: comment,
     ),
   );
+
+  HighlightCardsFlow get _cards => HighlightCardsFlow(
+    controller: controller,
+    unsaved: unsaved,
+    linkType: linkType,
+    onWritten: onWritten,
+  );
+
+  @override
+  bool get canMakeCards => _cards.enabled;
+
+  @override
+  Future<void> makeCards(
+    BuildContext context,
+    String path,
+    List<AnnotationMark> marks,
+  ) => _cards.make(context, path, marks);
+
+  /// Makes cards of every highlight of the file at [path] (#1485).
+  Future<void> makeBookCards(BuildContext context, String path) async {
+    final marks = await marksOf(path);
+    if (!context.mounted) return;
+    await makeCards(context, path, marks);
+  }
 
   /// Runs [change] on the open library's companions (#626): the open notes
   /// saved first, for an editor holding the companion not to write its

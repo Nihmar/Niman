@@ -15,8 +15,11 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/ui/marquee_text.dart';
+import 'package:niman/src/ui/note_menu_source.dart';
+import 'package:niman/src/ui/note_tab_menu.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
+import 'package:niman/src/ui/shell_row_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tab_drag.dart';
 import 'package:niman/src/ui/tab_draggable.dart';
@@ -32,23 +35,16 @@ String noteTabLabel(String path) {
   return isMarkdownNote(name) ? name.substring(0, name.length - 3) : name;
 }
 
-/// What a tab's right-click menu does to its note, past splitting and
-/// closing it (#712): the shell's to run.
+/// What a tab's right-click menu does that is the tab's own, past splitting
+/// and closing it (#712): the shell's to run. What the tree row's menu does
+/// to a note is [NoteMenuSource]'s (#1454).
 enum NoteTabAction {
   /// Shows the note's row in the tree.
   reveal,
 
-  /// Puts the note's library path on the clipboard.
-  copyPath,
-
-  /// Renames the note.
-  rename,
-
-  /// Opens the note's history.
-  history,
-
-  /// Exports the note.
-  export,
+  /// Brings back the tab closed last (#1452): not about the tab it is
+  /// chosen on.
+  reopenClosed,
 }
 
 /// The row of tabs.
@@ -68,8 +64,18 @@ final class NoteTabBar extends StatefulWidget {
     this.pane = 0,
     this.onDrop,
     this.onTabAction,
+    this.noteMenu,
+    this.canReopenClosed = false,
     super.key,
   });
+
+  /// The actions on the tab's note the tree row's menu has too (#1454), in
+  /// the tab's menu after its own; null leaves them out.
+  final NoteMenuSource? noteMenu;
+
+  /// Whether a closed tab can be brought back: the menu's *Reopen closed
+  /// tab* is enabled (#1452).
+  final bool canReopenClosed;
 
   /// Runs a tab menu's note action on the tab at the index (#712); null
   /// leaves the menu to the tabs themselves.
@@ -272,6 +278,12 @@ final class _NoteTabBarState extends State<NoteTabBar> {
   ) async {
     final overlay =
         Overlay.of(context).context.findRenderObject()! as RenderBox;
+    final tab = widget.tabs[index];
+    final menu = widget.noteMenu;
+    final groups = menu == null || tab.isBlank
+        ? const <List<RowMenuEntry>>[]
+        : await menu.groups(tab.path);
+    if (!context.mounted) return;
     final split = widget.onSplit;
     final move = widget.onMoveToOtherPane;
     final chosen = await showMenu<String>(
@@ -329,22 +341,13 @@ final class _NoteTabBarState extends State<NoteTabBar> {
           value: 'all',
           child: Text(AppStrings.closeAllNotes),
         ),
-        if (widget.onTabAction != null && !widget.tabs[index].isBlank) ...[
-          menuDivider(context),
-          for (final (action, label) in [
-            (NoteTabAction.reveal, AppStrings.revealInTree),
-            (NoteTabAction.copyPath, AppStrings.copyPathAction),
-            (NoteTabAction.rename, '${AppStrings.actionRename}…'),
-            (NoteTabAction.history, AppStrings.noteHistoryTitle),
-            (NoteTabAction.export, '${AppStrings.exportTitle}…'),
-          ])
-            menuItem(
-              context,
-              key: Key('tab-menu-${action.name}'),
-              value: action.name,
-              child: Text(label),
-            ),
-        ],
+        if (widget.onTabAction != null)
+          ...noteTabMenuItems(
+            context,
+            tab,
+            canReopen: widget.canReopenClosed,
+            groups: groups,
+          ),
       ],
     );
     final count = widget.tabs.length;
@@ -370,6 +373,14 @@ final class _NoteTabBarState extends State<NoteTabBar> {
         closeWhere((i) => i > index);
       case 'all':
         closeWhere((_) => true);
+      case final String name when name.startsWith(noteActionPrefix):
+        if (!context.mounted) return;
+        await menu?.run(
+          context,
+          tab.path,
+          name.substring(noteActionPrefix.length),
+          position & Size.zero,
+        );
       case final String name:
         final action = NoteTabAction.values.asNameMap()[name];
         if (action != null) {

@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/search_request.dart';
+import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/tags_screen.dart';
 
 import '../fakes/fake_library_session.dart';
@@ -227,5 +228,78 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('tags-list')), findsOne);
     expect(find.byKey(const Key('tags-tree')), findsNothing);
+  });
+
+  group('rename (#1459)', () {
+    Future<void> openRenameDialog(WidgetTester tester) async {
+      await session.open('/lib', create: true);
+      await session.seedFile('a.md', content: 'A #work note\n');
+      await session.seedFile('b.md', content: 'Another #work/x one\n');
+      source = FakeTagSource(
+        tags: {
+          'work': ['a.md'],
+          'work/x': ['b.md'],
+          'job': ['c.md'],
+        },
+      );
+      await tester.pumpWidget(buildApp());
+      await tester.pump();
+      await tester.pump();
+      await tester.longPress(find.text('#work'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('tag-rename-item')));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a long press offers it, with the count of notes', (
+      tester,
+    ) async {
+      await openRenameDialog(tester);
+      expect(find.byKey(const Key('tag-rename-field')), findsOne);
+      // The tag and the tag nested under it.
+      expect(find.text(AppStrings.tagRenameCount(2)), findsOne);
+      expect(
+        tester
+            .widget<FilledButton>(find.byKey(const Key('tag-rename-confirm')))
+            .onPressed,
+        isNull,
+        reason: "the name is still the tag's own",
+      );
+    });
+
+    testWidgets('a name in use says it merges, and one that is no tag '
+        'cannot be confirmed', (tester) async {
+      await openRenameDialog(tester);
+      await tester.enterText(find.byKey(const Key('tag-rename-field')), 'job');
+      await tester.pump();
+      expect(find.text(AppStrings.tagRenameMerge('job')), findsOne);
+      expect(find.text(AppStrings.tagRenameMergeAction), findsOne);
+      await tester.enterText(find.byKey(const Key('tag-rename-field')), 'a b');
+      await tester.pump();
+      expect(find.text(AppStrings.tagRenameInvalid), findsOne);
+      expect(
+        tester
+            .widget<FilledButton>(find.byKey(const Key('tag-rename-confirm')))
+            .onPressed,
+        isNull,
+      );
+    });
+
+    testWidgets('confirming rewrites the notes through the session', (
+      tester,
+    ) async {
+      await openRenameDialog(tester);
+      await tester.enterText(find.byKey(const Key('tag-rename-field')), 'Job');
+      await tester.pump();
+      await tester.runAsync(() async {
+        await tester.tap(find.byKey(const Key('tag-rename-confirm')));
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+      });
+      await tester.pumpAndSettle();
+      expect(session.rewrites.single, ['a.md', 'b.md']);
+      expect(await session.readNote('a.md'), 'A #job note\n');
+      expect(await session.readNote('b.md'), 'Another #job/x one\n');
+      expect(find.text(AppStrings.tagRenameDone('job', 2)), findsOne);
+    });
   });
 }

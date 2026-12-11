@@ -5,6 +5,7 @@ import 'package:niman/src/kanban/kanban_column.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_add_field.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_board_controller.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_card_tile.dart';
+import 'package:niman/src/ui/kinds/kanban/kanban_collapsed_lane.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_column_header.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_drop_bar.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_palette.dart';
@@ -141,6 +142,17 @@ final class KanbanColumnViewState extends State<KanbanColumnView> {
     final palette = KanbanPalette.of(context);
     final column = widget.column;
     final cards = column.cards;
+    final settings = widget.controller.board.settings;
+    final limit = settings.limitOf(column.name);
+    if (settings.isCollapsed(column.name)) {
+      return KanbanCollapsedLane(
+        name: column.name,
+        count: cards.length,
+        limit: limit,
+        onExpand: () =>
+            widget.controller.edits.setCollapsed(column.name, collapsed: false),
+      );
+    }
     return SizedBox(
       width: KanbanColumnView.width,
       child: DecoratedBox(
@@ -156,6 +168,7 @@ final class KanbanColumnViewState extends State<KanbanColumnView> {
               column: widget.index,
               name: column.name,
               count: cards.length,
+              limit: limit,
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 2, 8, 0),

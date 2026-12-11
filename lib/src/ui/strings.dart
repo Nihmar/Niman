@@ -218,6 +218,9 @@ final class AppStrings {
   static String get spellCheckTooltip => _s.spellCheckTooltip;
   static String get spellCheckTitle => _s.spellCheckTitle;
   static String get spellCheckEmpty => _s.spellCheckEmpty;
+  static String get spellLanguageLabel => _s.spellLanguageLabel;
+  static String get spellLanguageAuto => _s.spellLanguageAuto;
+  static String get spellLanguageMissing => _s.spellLanguageMissing;
   static String get spellCheckUnavailable => _s.spellCheckUnavailable;
   static String get spellCheckNoSuggestions => _s.spellCheckNoSuggestions;
   static String spellCheckCount(int count) => _s.spellCheckCount(count);
@@ -532,6 +535,7 @@ final class AppStrings {
   static String get shortcutNewAudio => _s.shortcutNewAudio;
   static String get shortcutToggleSidebar => _s.shortcutToggleSidebar;
   static String get shortcutCloseTab => _s.shortcutCloseTab;
+  static String get shortcutReopenTab => _s.shortcutReopenTab;
   static String get shortcutNextTab => _s.shortcutNextTab;
   static String get shortcutPreviousTab => _s.shortcutPreviousTab;
   static String get shortcutNoteBack => _s.shortcutNoteBack;
@@ -579,6 +583,8 @@ final class AppStrings {
   static String get noteLoadDenied => _s.noteLoadDenied;
   static String get noteLoadLocked => _s.noteLoadLocked;
   static String wordCount(int count) => _s.wordCount(count);
+  static String wordGoalTooltip(int count, int goal) =>
+      _s.wordGoalTooltip(count, goal);
   static String get outlineTooltip => _s.outlineTooltip;
   static String get outlineNoHeadings => _s.outlineNoHeadings;
   static String get outlineNoTitle => _s.outlineNoTitle;
@@ -752,6 +758,7 @@ final class AppStrings {
   static String get commandUnfoldAll => _s.commandUnfoldAll;
   static String goToLineHint(int line, int lines) =>
       _s.goToLineHint(line, lines);
+  static String get commandInsertTemplate => _s.commandInsertTemplate;
   static String get commandInsertColumns => _s.commandInsertColumns;
   static String get commandInsertEisenhower => _s.commandInsertEisenhower;
   static String get eisenhowerMatrix => _s.eisenhowerMatrix;
@@ -835,6 +842,14 @@ final class AppStrings {
   static String get replaceCancel => _s.replaceCancel;
   static String get replaceUnavailable => _s.replaceUnavailable;
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  static String get replaceContainsHint => _s.replaceContainsHint;
+  static String get replaceRegexHint => _s.replaceRegexHint;
+  static String replaceRegexInvalid(String message) =>
+      _s.replaceRegexInvalid(message);
+
+  static String get replaceRegexEmpty => _s.replaceRegexEmpty;
+  static String replaceScopeCapped(int count) => _s.replaceScopeCapped(count);
   // Editor find & replace (the in-note bar).
   static String get findInNoteTooltip => _s.findInNoteTooltip;
   static String get editorFindHint => _s.editorFindHint;
@@ -866,6 +881,30 @@ final class AppStrings {
   /// The last row of a tag's note list when the tag has more notes than
   /// the list shows (T-M6-01).
   static String tagsNotesCapped(int limit) => _s.tagsNotesCapped(limit);
+
+  // Renaming and merging a tag (#1459).
+  static String get tagRenameTitle => _s.tagRenameTitle;
+  static String get tagRenameField => _s.tagRenameField;
+  static String tagRenameCount(int notes) => _s.tagRenameCount(notes);
+  static String tagRenameMerge(String tag) => _s.tagRenameMerge(tag);
+  static String get tagRenameMergeAction => _s.tagRenameMergeAction;
+  static String get tagRenameInvalid => _s.tagRenameInvalid;
+  static String tagRenameDone(String tag, int notes) =>
+      _s.tagRenameDone(tag, notes);
+  static String tagRenameFailed(int failed) => _s.tagRenameFailed(failed);
+
+  // Following a renamed heading in the links to it (#1460).
+  static String headingLinksOffer(String from, String to, int notes) =>
+      _s.headingLinksOffer(from, to, notes);
+  static String headingLinksOfferMany(int headings, int notes) =>
+      _s.headingLinksOfferMany(headings, notes);
+  static String get headingLinksUpdate => _s.headingLinksUpdate;
+  static String headingLinksDone(int notes) => _s.headingLinksDone(notes);
+
+  // Unlinked mentions of a note (#1461).
+  static String get unlinkedMentionsTitle => _s.unlinkedMentionsTitle;
+  static String get unlinkedMentionsEmpty => _s.unlinkedMentionsEmpty;
+  static String get unlinkedMentionsLink => _s.unlinkedMentionsLink;
 
   // Link navigation (T-M3-07).
   static String get unresolvedLinkTitle => _s.unresolvedLinkTitle;
@@ -1230,6 +1269,8 @@ final class AppStrings {
   static String get frontmatterPanelSubtitle => _s.frontmatterPanelSubtitle;
   static String get convertHtmlOnPasteTitle => _s.convertHtmlOnPasteTitle;
   static String get convertHtmlOnPasteSubtitle => _s.convertHtmlOnPasteSubtitle;
+  static String get smartTypographyTitle => _s.smartTypographyTitle;
+  static String get smartTypographySubtitle => _s.smartTypographySubtitle;
   static String get frontmatterShowRaw => _s.frontmatterShowRaw;
   static String get frontmatterShowFields => _s.frontmatterShowFields;
   static String get frontmatterAddField => _s.frontmatterAddField;
@@ -1282,6 +1323,7 @@ final class AppStrings {
   static String get tabCloseOthers => _s.tabCloseOthers;
   static String get tabCloseToRight => _s.tabCloseToRight;
   static String get copyPathAction => _s.copyPathAction;
+  static String get copyAsWikilinkAction => _s.copyAsWikilinkAction;
   static String get sidePanelTooltip => _s.sidePanelTooltip;
   static String get historyAllVersions => _s.historyAllVersions;
   static String get commandPaletteTitle => _s.commandPaletteTitle;
@@ -1316,6 +1358,11 @@ final class AppStrings {
   static String get journalDayStartTitle => _s.journalDayStartTitle;
   static String get journalDayStartSubtitle => _s.journalDayStartSubtitle;
   static String get journalRecent => _s.journalRecent;
+  static String journalStreak(int days) => _s.journalStreak(days);
+  static String get journalOnThisDay => _s.journalOnThisDay;
+  static String get journalWeeklyReview => _s.journalWeeklyReview;
+  static String get journalTasksDone => _s.journalTasksDone;
+  static String get journalWeekEmpty => _s.journalWeekEmpty;
   static String get journalNoEntry => _s.journalNoEntry;
   static String get journalOpenEntry => _s.journalOpenEntry;
   static String get journalNewEntry => _s.journalNewEntry;
@@ -1359,6 +1406,19 @@ final class AppStrings {
   static String get importFolderAction => _s.importFolderAction;
   static String get notionImportTitle => _s.notionImportTitle;
   static String get notionImportFailed => _s.notionImportFailed;
+  static String get icsImportTitle => _s.icsImportTitle;
+  static String get icsExportTitle => _s.icsExportTitle;
+  static String icsImported(int count) => _s.icsImported(count);
+  static String icsDuplicates(int count) => _s.icsDuplicates(count);
+  static String icsExpanded(int events, int lines) =>
+      _s.icsExpanded(events, lines);
+  static String icsUnsupported(int count) => _s.icsUnsupported(count);
+  static String icsSkipped(int count) => _s.icsSkipped(count);
+  static String get icsImportFailed => _s.icsImportFailed;
+  static String icsExported(int count) => _s.icsExported(count);
+  static String get icsExportAll => _s.icsExportAll;
+  static String get icsExportRange => _s.icsExportRange;
+  static String get icsExportQuestion => _s.icsExportQuestion;
   static String dropRejected(String names) => _s.dropRejected(names);
   static String importFolderTitle(String name) => _s.importFolderTitle(name);
   static String importFolderBody(int count) => _s.importFolderBody(count);
@@ -1427,6 +1487,8 @@ final class AppStrings {
   static String get typewriterTitle => _s.typewriterTitle;
   static String get formatNoteTitle => _s.formatNoteTitle;
   static String get formatNoteDone => _s.formatNoteDone;
+  static String get lintFixAll => _s.lintFixAll;
+  static String get lintTooLong => _s.lintTooLong;
   static String get formatNoteAlreadyTidy => _s.formatNoteAlreadyTidy;
   static String get exportTitle => _s.exportTitle;
   static String get exportDestinationOutside => _s.exportDestinationOutside;
@@ -1469,6 +1531,7 @@ final class AppStrings {
   static String get exportFormatMarkdown => _s.exportFormatMarkdown;
   static String get exportFormatHtml => _s.exportFormatHtml;
   static String get exportFolderTitle => _s.exportFolderTitle;
+  static String get exportSelectionName => _s.exportSelectionName;
   static String get exportLibraryTitle => _s.exportLibraryTitle;
   static String get exportNoteTitle => _s.exportNoteTitle;
   static String get exportNoteOpenOne => _s.exportNoteOpenOne;
@@ -1614,6 +1677,8 @@ final class AppStrings {
 
   // Trash (M1).
   static String get trashEmpty => _s.trashEmpty;
+  static String get trashFilterHint => _s.trashFilterHint;
+  static String get trashNoMatches => _s.trashNoMatches;
   static String get trashEmptyAction => _s.trashEmptyAction;
   static String get trashEmptyConfirm => _s.trashEmptyConfirm;
   static String trashDeleteConfirm(String name) => _s.trashDeleteConfirm(name);
@@ -1713,6 +1778,16 @@ final class AppStrings {
   static String historyKept(int kept, int limit) => _s.historyKept(kept, limit);
   static String get historyBaseKept => _s.historyBaseKept;
   static String get historyOff => _s.historyOff;
+  static String get historyKeepAction => _s.historyKeepAction;
+  static String get historyKeepTitle => _s.historyKeepTitle;
+  static String historyKeptDone(String name) => _s.historyKeptDone(name);
+  static String get historyReasonKept => _s.historyReasonKept;
+  static String get historyKeptRelease => _s.historyKeptRelease;
+  static String get historyCompareTooltip => _s.historyCompareTooltip;
+  static String get historyCompareAction => _s.historyCompareAction;
+  static String get historyComparePick => _s.historyComparePick;
+  static String get historyCompareVersionsSubtitle =>
+      _s.historyCompareVersionsSubtitle;
   static String get historyLoadFailed => _s.historyLoadFailed;
   static String get historyCompareSubtitle => _s.historyCompareSubtitle;
   static String get historyTabChanges => _s.historyTabChanges;
@@ -1852,6 +1927,12 @@ final class AppStrings {
   static String get syncUrlLabel => _s.syncUrlLabel;
   static String get syncUrlRequired => _s.syncUrlRequired;
   static String get syncUrlHint => _s.syncUrlHint;
+  static String get syncBackendWebdav => _s.syncBackendWebdav;
+  static String get syncBackendFolder => _s.syncBackendFolder;
+  static String get syncFolderLabel => _s.syncFolderLabel;
+  static String get syncFolderChoose => _s.syncFolderChoose;
+  static String get syncFolderHint => _s.syncFolderHint;
+  static String get syncFolderRequired => _s.syncFolderRequired;
   static String get syncHttpWarning => _s.syncHttpWarning;
   static String get syncUserLabel => _s.syncUserLabel;
   static String get syncUserHint => _s.syncUserHint;
@@ -2424,6 +2505,21 @@ final class AppStrings {
   static String get flashcardsRepeatedTip => _s.flashcardsRepeatedTip;
   static String get flashcardsEmpty => _s.flashcardsEmpty;
   static String get flashcardsEditCard => _s.flashcardsEditCard;
+  static String get highlightCardsAction => _s.highlightCardsAction;
+  static String get highlightCardsCommand => _s.highlightCardsCommand;
+  static String get highlightCardsTitle => _s.highlightCardsTitle;
+  static String get highlightCardsCategory => _s.highlightCardsCategory;
+  static String get highlightCardsExisting => _s.highlightCardsExisting;
+  static String highlightCardsDone(int made, int already, String deck) =>
+      _s.highlightCardsDone(made, already, deck);
+  static String get highlightCardsNotDeck => _s.highlightCardsNotDeck;
+  static String get highlightCardsNone => _s.highlightCardsNone;
+  static String get flashcardsSuspend => _s.flashcardsSuspend;
+  static String get flashcardsResume => _s.flashcardsResume;
+  static String get flashcardsBury => _s.flashcardsBury;
+  static String get flashcardsSuspended => _s.flashcardsSuspended;
+  static String get flashcardsBuried => _s.flashcardsBuried;
+  static String get flashcardsLeech => _s.flashcardsLeech;
   static String get flashcardsSentence => _s.flashcardsSentence;
   static String get flashcardsEditNote => _s.flashcardsEditNote;
   static String flashcardsKindRows(int count) => _s.flashcardsKindRows(count);
@@ -2463,10 +2559,20 @@ final class AppStrings {
   static String get tabStudy => _s.tabStudy;
   static String get studyEmpty => _s.studyEmpty;
   static String get studyEmptyHint => _s.studyEmptyHint;
+  static String get studyStatsTitle => _s.studyStatsTitle;
+  static String get studyStatsForecast => _s.studyStatsForecast;
+  static String get studyStatsReviewed => _s.studyStatsReviewed;
+  static String studyStatsRetention(int percent) =>
+      _s.studyStatsRetention(percent);
+  static String studyStatsStreak(int days) => _s.studyStatsStreak(days);
+  static String get studyStatsToday => _s.studyStatsToday;
   static String get studyOfferBody => _s.studyOfferBody;
   static String get studyOfferAction => _s.studyOfferAction;
   static String get settingsNewCardsPerDay => _s.settingsNewCardsPerDay;
   static String get settingsNewCardsPerDayHint => _s.settingsNewCardsPerDayHint;
+  static String get settingsSuspendLeeches => _s.settingsSuspendLeeches;
+  static String settingsSuspendLeechesHint(int lapses) =>
+      _s.settingsSuspendLeechesHint(lapses);
   static String get settingsResetAllReviews => _s.settingsResetAllReviews;
   static String get resetAllReviewsTitle => _s.resetAllReviewsTitle;
   static String get resetAllReviewsBody => _s.resetAllReviewsBody;
@@ -2507,6 +2613,14 @@ final class AppStrings {
   static String get kanbanLongPressHint => _s.kanbanLongPressHint;
   static String get kanbanEmptyColumn => _s.kanbanEmptyColumn;
   static String get kanbanEditCard => _s.kanbanEditCard;
+  static String get kanbanSetLimit => _s.kanbanSetLimit;
+  static String get kanbanClearLimit => _s.kanbanClearLimit;
+  static String get kanbanLimitHint => _s.kanbanLimitHint;
+  static String get kanbanCollapseColumn => _s.kanbanCollapseColumn;
+  static String get kanbanExpandColumn => _s.kanbanExpandColumn;
+  static String get kanbanUnsorted => _s.kanbanUnsorted;
+  static String get kanbanQueryNoColumns => _s.kanbanQueryNoColumns;
+  static String kanbanQueryEmpty(String tag) => _s.kanbanQueryEmpty(tag);
   static String taskLinkOpenTooltip(String path) =>
       _s.taskLinkOpenTooltip(path);
   static String get tasksForNoteTitle => _s.tasksForNoteTitle;

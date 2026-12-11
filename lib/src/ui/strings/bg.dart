@@ -245,6 +245,13 @@ final class BulgarianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Няма правописни грешки.';
   @override
+  String get spellLanguageLabel => 'Език на бележката';
+  @override
+  String get spellLanguageAuto => 'Езици на библиотеката';
+  @override
+  String get spellLanguageMissing =>
+      'Няма речник за този език: бележката не се проверява.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell не е инсталиран в тази система.';
   @override
@@ -692,6 +699,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Затвори текущата бележка';
   @override
+  String get shortcutReopenTab => 'Отвори отново затворения раздел';
+  @override
   String get shortcutNextTab => 'Следваща отворена бележка';
   @override
   String get shortcutPreviousTab => 'Предишна отворена бележка';
@@ -795,6 +804,8 @@ final class BulgarianStrings extends Strings {
       'Друга програма използва тази бележка. Опитайте отново след малко.';
   @override
   String wordCount(int count) => count == 1 ? '1 дума' : '$count думи';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Цел за думи: $count / $goal';
   @override
   String get outlineTooltip => 'Структура';
   @override
@@ -1103,6 +1114,23 @@ final class BulgarianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Заместването не е налично в момента';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'заменя се всяко срещане на текста, дори вътре в думи';
+  @override
+  String get replaceRegexHint => r'изразът се чете ред по ред; $1 вмъква група';
+  @override
+  String replaceRegexInvalid(String message) => 'Невалиден израз: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Изразът може да не съвпада с никакъв текст и би заменял навсякъде: '
+      'нека съвпада с някакъв текст';
+  @override
+  String replaceScopeCapped(int count) =>
+      'в първите $count намерени бележки: прегледът спира там, замяната '
+      'обхваща всяка бележка';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Търси в бележката';
@@ -1154,6 +1182,52 @@ final class BulgarianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Показват се само първите $limit — потърсете по етикет, за да '
       'стесните';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Преименуване на етикет';
+  @override
+  String get tagRenameField => 'Ново име';
+  @override
+  String tagRenameCount(int notes) => 'Ще бъдат пренаписани бележки: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag вече съществува: двата етикета ще бъдат слети';
+  @override
+  String get tagRenameMergeAction => 'Слей';
+  @override
+  String get tagRenameInvalid =>
+      'Етикетът се състои от букви, цифри, _ и -, с / между частите';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Преименуван на #$tag в бележки: $notes';
+  @override
+  String tagRenameFailed(int failed) =>
+      ' ($failed не можаха да бъдат записани)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Заглавието "$from" вече е "$to": да се обновят ли връзките в бележки: '
+      '$notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Преименувани заглавия ($headings): да се обновят ли връзките в '
+      'бележки: $notes?';
+  @override
+  String get headingLinksUpdate => 'Обнови връзките';
+  @override
+  String headingLinksDone(int notes) =>
+      'Връзките са обновени в бележки: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Споменавания без връзка';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Никоя друга бележка не споменава тази без връзка';
+  @override
+  String get unlinkedMentionsLink => 'Свържи';
 
   // Link navigation (T-M3-07).
   @override
@@ -1751,6 +1825,13 @@ final class BulgarianStrings extends Strings {
       'Командата „Поставяне като Markdown“ тогава поставя обикновен '
       'текст.';
   @override
+  String get smartTypographyTitle => 'Умна типография';
+  @override
+  String get smartTypographySubtitle =>
+      'При писане правите кавички стават типографски според езика '
+      'на бележката, -- става средно тире, --- дълго тире, а ... '
+      'многоточие. Никога в код, формули или свойства.';
+  @override
   String get frontmatterShowRaw => 'Суров YAML';
   @override
   String get frontmatterShowFields => 'Полета';
@@ -1858,6 +1939,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get copyPathAction => 'Копирай пътя';
   @override
+  String get copyAsWikilinkAction => 'Копирай като вики връзка';
+  @override
   String get sidePanelTooltip => 'Покажи или скрий страничния панел';
   @override
   String get historyAllVersions => 'Всички версии';
@@ -1931,6 +2014,16 @@ final class BulgarianStrings extends Strings {
       'Лягаш късно? В 04:00 нощта остава към предишния ден';
   @override
   String get journalRecent => 'Скорошни';
+  @override
+  String journalStreak(int days) => 'Серия в дни: $days';
+  @override
+  String get journalOnThisDay => 'В този ден';
+  @override
+  String get journalWeeklyReview => 'Преглед на седмицата';
+  @override
+  String get journalTasksDone => 'Изпълнени задачи';
+  @override
+  String get journalWeekEmpty => 'Нищо тази седмица';
   @override
   String get journalNoEntry => 'Няма запис за този ден';
   @override
@@ -2031,6 +2124,32 @@ final class BulgarianStrings extends Strings {
   @override
   String get notionImportFailed =>
       'Експортът от Notion не можа да се импортира';
+  @override
+  String get icsImportTitle => 'Импортиране на събития от .ics файл';
+  @override
+  String get icsExportTitle => 'Експортиране на събития като .ics файл';
+  @override
+  String icsImported(int count) => 'Импортирани събития: $count';
+  @override
+  String icsDuplicates(int count) => 'Вече в календара: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Повтарящи се събития, записани ден по ден: $events, като $lines събития';
+  @override
+  String icsUnsupported(int count) =>
+      'Повтарящи се събития само в първия ден: $count';
+  @override
+  String icsSkipped(int count) => 'Пропуснати: $count';
+  @override
+  String get icsImportFailed => 'Този файл не можа да бъде импортиран';
+  @override
+  String icsExported(int count) => 'Експортирани събития: $count';
+  @override
+  String get icsExportAll => 'Всички събития';
+  @override
+  String get icsExportRange => 'Избор на период…';
+  @override
+  String get icsExportQuestion => 'Кои събития да се експортират?';
   @override
   String dropRejected(String names) =>
       'Тук се отварят само Markdown файлове, EPUB книги и папки: $names';
@@ -2214,6 +2333,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Изнасяне на папка…';
   @override
+  String get exportSelectionName => 'Избрани';
+  @override
   String get exportLibraryTitle => 'Изнасяне на библиотеката…';
   @override
   String get exportNoteTitle => 'Изнасяне на бележката…';
@@ -2258,6 +2379,11 @@ final class BulgarianStrings extends Strings {
       'На тази машина не бе намерен браузър. Бележката се рисува '
       'като изображение на страниците: текстът не може да се '
       'маркира или търси, а дългата бележка отнема повече време.';
+  @override
+  String get lintFixAll => 'Поправи всички';
+  @override
+  String get lintTooLong =>
+      'Тази бележка е твърде дълга, за да се провери тук.';
   @override
   String get formatNoteAlreadyTidy => 'Бележката вече беше подредена.';
   @override
@@ -2505,6 +2631,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get trashEmpty => 'Кошът е празен';
   @override
+  String get trashFilterHint => 'Филтър по име';
+  @override
+  String get trashNoMatches => 'Няма съвпадения';
+  @override
   String get trashEmptyAction => 'Изпразни коша';
   @override
   String get trashEmptyConfirm =>
@@ -2713,6 +2843,25 @@ final class BulgarianStrings extends Strings {
   String get historyOff =>
       'Историята е изключена за тази библиотека (Настройки, Кош и история).';
   @override
+  String get historyKeepAction => 'Запази тази версия…';
+  @override
+  String get historyKeepTitle => 'Запази версията като';
+  @override
+  String historyKeptDone(String name) => 'Запазена като "$name"';
+  @override
+  String get historyReasonKept => 'запазена ръчно';
+  @override
+  String get historyKeptRelease => 'Спри да се пази';
+  @override
+  String get historyCompareTooltip => 'Сравни две версии';
+  @override
+  String get historyCompareAction => 'Сравни';
+  @override
+  String get historyComparePick => 'Изберете две версии за сравнение';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Какво се е променило от по-старата към по-новата версия';
+  @override
   String get historyLoadFailed => 'Не може да се прочете историята';
   @override
   String get historyCompareSubtitle => 'Сравнена с текущата версия';
@@ -2914,6 +3063,21 @@ final class BulgarianStrings extends Strings {
   String get syncUrlHint =>
       'Папката трябва да съществува. Копирайте адреса така, '
       'както го показва сървърът.';
+  @override
+  String get syncBackendWebdav => 'WebDAV сървър';
+  @override
+  String get syncBackendFolder => 'Локална папка';
+  @override
+  String get syncFolderLabel => 'Папка';
+  @override
+  String get syncFolderChoose => 'Избор на папка…';
+  @override
+  String get syncFolderHint =>
+      'Папка на това устройство, която друго приложение държи синхронизирана — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Библиотеката се '
+      'синхронизира с нея като със сървър.';
+  @override
+  String get syncFolderRequired => 'Първо изберете папка';
   @override
   String get syncHttpWarning =>
       'Нешифрована връзка: подходяща през VPN или в локалната ви '
@@ -3785,6 +3949,8 @@ final class BulgarianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Ред $line от $lines. Въведете номер на ред или ред:колона.';
 
+  @override
+  String get commandInsertTemplate => 'Вмъкни шаблон';
   @override
   String get commandInsertColumns => 'Вмъкни колони';
 
@@ -4797,6 +4963,36 @@ final class BulgarianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Редактиране на карта';
   @override
+  String get highlightCardsAction => 'Създай карта';
+  @override
+  String get highlightCardsCommand =>
+      'Създай карти от маркираното в тази книга…';
+  @override
+  String get highlightCardsTitle => 'Карти от маркираното';
+  @override
+  String get highlightCardsCategory => 'Категория на тестето';
+  @override
+  String get highlightCardsExisting => 'Съществуващо тесте…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Създадени карти: $made · вече налични: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Тази бележка не е тесте с карти';
+  @override
+  String get highlightCardsNone => 'Няма маркирани пасажи за карти';
+  @override
+  String get flashcardsSuspend => 'Спри картата';
+  @override
+  String get flashcardsResume => 'Възобнови картата';
+  @override
+  String get flashcardsBury => 'Отложи до утре';
+  @override
+  String get flashcardsSuspended => 'Спряна';
+  @override
+  String get flashcardsBuried => 'Отложена';
+  @override
+  String get flashcardsLeech => 'Пиявица';
+  @override
   String get flashcardsSentence => 'Изречение';
   @override
   String get flashcardsEditNote =>
@@ -4878,6 +5074,19 @@ final class BulgarianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Бележка с type: flashcard е тесте с карти.';
   @override
+  String get studyStatsTitle => 'Статистика';
+  @override
+  String get studyStatsForecast => 'За преговор през следващите 14 дни';
+  @override
+  String get studyStatsReviewed =>
+      'Карти, последно преговорени през последните 14 дни';
+  @override
+  String studyStatsRetention(int percent) => 'Запомнени: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Серия в дни: $days';
+  @override
+  String get studyStatsToday => 'Днес';
+  @override
   String get studyOfferBody =>
       'Учене показва тестетата ви. Да се покаже ли в навигацията?';
   @override
@@ -4886,6 +5095,12 @@ final class BulgarianStrings extends Strings {
   String get settingsNewCardsPerDay => 'Нови карти на ден';
   @override
   String get settingsNewCardsPerDayHint => 'За тесте. 0 не показва нови карти.';
+  @override
+  String get settingsSuspendLeeches => 'Спиране на пиявиците';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Карта, забравена $lapses пъти, се отбелязва като пиявица; тази опция я '
+      'и спира.';
   @override
   String get settingsResetAllReviews => 'Нулиране на всички прегледи';
   @override
@@ -4967,6 +5182,24 @@ final class BulgarianStrings extends Strings {
   String get kanbanEmptyColumn => 'Няма карти в тази колона';
   @override
   String get kanbanEditCard => 'Редактиране на карта';
+  @override
+  String get kanbanSetLimit => 'Задаване на лимит на картите…';
+  @override
+  String get kanbanClearLimit => 'Премахване на лимита';
+  @override
+  String get kanbanLimitHint => 'Най-много карти в колоната';
+  @override
+  String get kanbanCollapseColumn => 'Свиване на колоната';
+  @override
+  String get kanbanExpandColumn => 'Разгъване на колоната';
+  @override
+  String get kanbanUnsorted => 'Без колона';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Добавете списък columns: във frontmatter, за да зададете колоните на '
+      'таблото.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Още няма бележка с етикет #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Отвори $path';
   @override

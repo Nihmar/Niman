@@ -2,15 +2,19 @@ import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/settings/library_settings.dart'
     show wideBreakpoint;
 import 'package:niman/src/frontmatter/note_kind.dart';
+import 'package:niman/src/kanban/kanban_query.dart';
 import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_board_view.dart';
 import 'package:niman/src/ui/kinds/kanban/kanban_phone_view.dart';
+import 'package:niman/src/ui/kinds/kanban/kanban_query_view.dart';
 
 /// The kanban kind's body (#1154): the board in the shape of the surface.
 ///
 /// A body [wideBreakpoint] wide on a desktop or a tablet gets the board of
 /// columns side by side ([KanbanBoardView]); a phone, and any body narrower
-/// than that, gets one column at a time with tabs ([KanbanPhoneView]). The
+/// than that, gets one column at a time with tabs ([KanbanPhoneView]). A note
+/// whose frontmatter has `query: #tag` is a board over that tag
+/// ([KanbanQueryView], #1489), in the same two shapes. The
 /// shape follows the body's own width, not the window's: beside a pane it is
 /// the room the board has that counts.
 final class KanbanNoteView extends StatelessWidget {
@@ -25,11 +29,23 @@ final class KanbanNoteView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final query = readKanbanQuery(text);
     return LayoutBuilder(
-      builder: (context, constraints) =>
-          isPhone(context) || constraints.maxWidth < wideBreakpoint
-          ? KanbanPhoneView(text: text, host: host)
-          : KanbanBoardView(text: text, host: host),
+      builder: (context, constraints) {
+        final narrow =
+            isPhone(context) || constraints.maxWidth < wideBreakpoint;
+        if (query != null) {
+          return KanbanQueryView(
+            text: text,
+            host: host,
+            query: query,
+            narrow: narrow,
+          );
+        }
+        return narrow
+            ? KanbanPhoneView(text: text, host: host)
+            : KanbanBoardView(text: text, host: host);
+      },
     );
   }
 }

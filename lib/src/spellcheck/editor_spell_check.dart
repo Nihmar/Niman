@@ -29,6 +29,7 @@ import 'package:niman/src/spellcheck/personal_dictionary.dart';
 import 'package:niman/src/spellcheck/personal_dictionary_spell_checker.dart';
 import 'package:niman/src/spellcheck/spell_checker.dart';
 import 'package:niman/src/spellcheck/spell_issue.dart';
+import 'package:niman/src/spellcheck/spell_language.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Ranges in [tokens] the checker must not look at.
@@ -74,19 +75,74 @@ final class EditorSpellCheck extends ChangeNotifier implements Reclaimable {
   /// attaches it when a library opens, via [setPersonalDictionary].
   /// [loadCheckers] replaces the background load of the engines
   /// ([loadSpellCheckers]); a test injects it to decide when a load lands.
+  /// [listDictionaries] replaces the search for the dictionaries the machine
+  /// has ([availableSpellDictionaries]), which [forLanguage] reads.
   new({
     List<String> dictionaries = const <String>[],
     SpellChecker Function(String? dictionary)? createChecker,
     Future<List<SpellChecker>> Function(List<String> dictionaries)?
     loadCheckers,
+    Future<List<String>> Function()? listDictionaries,
     PersonalDictionary? dictionary,
   }) : _dictionaries = _normalize(dictionaries),
+       _parent = null,
+       _language = null,
        _override = createChecker,
        _loadCheckers = loadCheckers ?? loadSpellCheckers,
+       _listDictionaries = listDictionaries ?? availableSpellDictionaries,
        _dictionary = dictionary {
     dictionary?.addListener(_onDictionaryChanged);
     _startEngines();
     MemoryReclaim.track(this);
+  }
+
+  /// The checker of the note written in [_language], kept by [_parent] (#1470):
+  /// its one dictionary is the machine's for the language, found when the load
+  /// runs, and nothing is checked when the machine has none.
+  new _scoped(this._parent, this._language)
+    : _dictionaries = const <String>[],
+      _override = null,
+      _loadCheckers = _parent!._loadCheckers,
+      _listDictionaries = _parent._listDictionaries,
+      _dictionary = _parent._dictionary,
+      _enabled = _parent._enabled {
+    _dictionary?.addListener(_onDictionaryChanged);
+    _startEngines();
+    MemoryReclaim.track(this);
+  }
+
+  /// The checker this one is the scope of, for a note's language; null for the
+  /// library's own.
+  final EditorSpellCheck? _parent;
+
+  /// The language this checker is for; null for the library's own.
+  final String? _language;
+
+  /// The checkers of the languages notes are written in, by language tag.
+  final Map<String, EditorSpellCheck> _scopes = <String, EditorSpellCheck>{};
+  final Future<List<String>> Function() _listDictionaries;
+
+  /// The checker for a note that says it is written in [language] (#1470):
+  /// this one for a note that says nothing, else one over the dictionary the
+  /// machine has for that language — the library's dictionaries, however many
+  /// it chose, no longer flag a note of another language. It follows this
+  /// one's switch, personal dictionary and choice of dictionaries, and loads in
+  /// the background as any does; a language with no dictionary checks nothing.
+  EditorSpellCheck forLanguage(String? language) {
+    final tag = language == null ? null : languageTag(language);
+    if (tag == null || _parent != null) return this;
+    return _scopes.putIfAbsent(tag, () => EditorSpellCheck._scoped(this, tag));
+  }
+
+  /// The dictionary of the machine that checks [_language], or null.
+  Future<String?> _scopedDictionary() async {
+    final parent = _parent!;
+    final available = await _listDictionaries();
+    return dictionaryFor(
+      _language!,
+      available,
+      preferred: parent._dictionaries,
+    );
   }
 
   final SpellChecker Function(String? dictionary)? _override;
@@ -144,6 +200,20 @@ final class EditorSpellCheck extends ChangeNotifier implements Reclaimable {
     _words.clear();
     _suggestions.clear();
     _startEngines();
+    // A language's dictionary is picked among the library's first.
+    for (final scope in _scopes.values) {
+      scope._reload();
+    }
+    notifyListeners();
+  }
+
+  /// Loads the engines again and forgets what the old ones said.
+  void _reload() {
+    _checker?.dispose();
+    _lines.clear();
+    _words.clear();
+    _suggestions.clear();
+    _startEngines();
     notifyListeners();
   }
 
@@ -171,6 +241,10 @@ final class EditorSpellCheck extends ChangeNotifier implements Reclaimable {
     _engines = null;
     _checker = null;
     final override = _override;
+    if (_parent != null) {
+      _engineReady = _load(loads, const <String>[]);
+      return;
+    }
     if (override != null) {
       _engines = _multi(<SpellChecker>[
         if (_dictionaries.isEmpty)
@@ -189,7 +263,14 @@ final class EditorSpellCheck extends ChangeNotifier implements Reclaimable {
   Future<void> _load(int loads, List<String> names) async {
     List<SpellChecker> engines;
     try {
-      engines = await _loadCheckers(names);
+      if (_parent == null) {
+        engines = await _loadCheckers(names);
+      } else {
+        final name = await _scopedDictionary();
+        engines = name == null
+            ? <SpellChecker>[const NoopSpellChecker()]
+            : await _loadCheckers(<String>[name]);
+      }
     } on Object catch (error) {
       const AppLogger(name: 'spellcheck')
           .warning('the dictionary load failed: $error');
@@ -300,6 +381,9 @@ final class EditorSpellCheck extends ChangeNotifier implements Reclaimable {
     _checker = engines == null ? null : _wrapped(engines);
     _lines.clear();
     _words.clear();
+    for (final scope in _scopes.values) {
+      scope.setPersonalDictionary(dictionary);
+    }
     notifyListeners();
   }
 
@@ -320,6 +404,9 @@ final class EditorSpellCheck extends ChangeNotifier implements Reclaimable {
   /// memory, a few MB a language — and the verdicts and suggestions with
   /// them. On loads them again, as a change of dictionaries does.
   void setEnabled({required bool enabled}) {
+    for (final scope in _scopes.values) {
+      scope.setEnabled(enabled: enabled);
+    }
     if (_enabled == enabled) return;
     _enabled = enabled;
     if (enabled) {
@@ -337,6 +424,9 @@ final class EditorSpellCheck extends ChangeNotifier implements Reclaimable {
 
   /// Forgets every line (a note was loaded into the same editor).
   void reset() {
+    for (final scope in _scopes.values) {
+      scope.reset();
+    }
     if (_lines.isEmpty) return;
     _lines.clear();
     notifyListeners();
@@ -493,6 +583,10 @@ final class EditorSpellCheck extends ChangeNotifier implements Reclaimable {
     // checks when it lands is what releases its handles (#453).
     _loads++;
     _disposed = true;
+    for (final scope in _scopes.values) {
+      scope.dispose();
+    }
+    _scopes.clear();
     _checker?.dispose();
     _checker = null;
     _engines = null;

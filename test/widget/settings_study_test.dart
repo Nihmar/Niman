@@ -46,6 +46,16 @@ void main() {
     expect(find.text('5'), findsOne);
   });
 
+  testWidgets('Suspend leeches is off, then on when switched (#1484)', (
+    tester,
+  ) async {
+    await pump(tester);
+    expect(await session.suspendLeeches, isFalse);
+    await tester.tap(find.text('Suspend leeches'));
+    await tester.pumpAndSettle();
+    expect(await session.suspendLeeches, isTrue);
+  });
+
   testWidgets('Reset all reviews asks, then empties review.json', (
     tester,
   ) async {

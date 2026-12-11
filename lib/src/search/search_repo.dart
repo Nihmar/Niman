@@ -17,6 +17,7 @@ import 'dart:isolate';
 import 'package:drift/drift.dart' show QueryRow, Variable;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/search/note_scan.dart';
 import 'package:niman/src/search/search_excerpt.dart';
 import 'package:path/path.dart' as p;
 
@@ -134,10 +135,6 @@ final class SearchRepo implements SearchSource {
 
   /// Absolute path of the library root.
   final String root;
-
-  /// How many notes one step of the contains scan reads before it asks
-  /// whether its query is still the current one.
-  static const int _scanBatch = 200;
 
   /// How many matches a word search ranks at most when its last term is a
   /// short prefix (#1039). `co*` over a large library has hundreds of
@@ -291,10 +288,6 @@ final class SearchRepo implements SearchSource {
     return isCurrent(id) ? hits : const [];
   }
 
-  /// How many notes a scan reads at once: each batch on an isolate of its
-  /// own, the batches of a step side by side (#1038).
-  static const int _scanWorkers = 4;
-
   @override
   Stream<ContainsProgress> searchContainsStream(
     String pattern, {
@@ -302,10 +295,10 @@ final class SearchRepo implements SearchSource {
     int limit = 200,
   }) async* {
     // A scan of the notes themselves, in path order: the index keeps no
-    // copy of their text to scan instead. The notes are listed a batch at
-    // a time and each batch read on an isolate — every note only up to its
-    // first match — with the query asked after each batch whether it is
-    // still the one wanted, so a keystroke stops the scan it replaces.
+    // copy of their text to scan instead. The walk — the listing, the
+    // isolates, the stopping — is `scanNotes`', shared with the replace; the
+    // query is asked after each step whether it is still the one wanted, so
+    // a keystroke stops the scan it replaces.
     if (foldForSearch(pattern).isEmpty) {
       yield const ContainsProgress(hits: [], scanned: 0, total: 0, done: true);
       return;
@@ -313,86 +306,44 @@ final class SearchRepo implements SearchSource {
     const log = AppLogger(name: 'search');
     final clock = Stopwatch()..start();
     final hits = <SearchHit>[];
-    var after = '';
     var read = 0;
     var total = 0;
     try {
-      total =
-          (await _db
-                  .customSelect(
-                    'SELECT count(*) AS c FROM notes '
-                    "WHERE is_dir = 0 AND lower(substr(name, -3)) = '.md'",
-                  )
-                  .getSingle())
-              .read<int>('c');
-      // The first sign of the scan, before any note is read.
-      yield ContainsProgress(hits: const [], scanned: 0, total: total);
-      var exhausted = false;
-      while (hits.length < limit && !exhausted) {
-        if (!isCurrent(id)) break;
-        // One step: up to [_scanWorkers] batches listed in path order, each
-        // read on an isolate of its own, side by side.
-        final batches = <List<QueryRow>>[];
-        while (batches.length < _scanWorkers) {
-          final rows = await _db
-              .customSelect(
-                'SELECT id, path, name, title FROM notes '
-                "WHERE is_dir = 0 AND lower(substr(name, -3)) = '.md' "
-                'AND path > ?1 ORDER BY path LIMIT ?2',
-                variables: [
-                  Variable<String>(after),
-                  const Variable<int>(_scanBatch),
-                ],
-              )
-              .get();
-          if (rows.isEmpty) {
-            exhausted = true;
-            break;
-          }
-          after = rows.last.read<String>('path');
-          batches.add(rows);
-          if (rows.length < _scanBatch) {
-            exhausted = true;
-            break;
+      final steps = scanNotes<String?>(
+        IndexNoteSource(_db),
+        // Every note only up to its first match, on an isolate.
+        read: (rows) => _containsExcerpts([
+          for (final row in rows) p.join(root, row.path),
+        ], pattern),
+        isCurrent: () => isCurrent(id),
+      );
+      await for (final step in steps) {
+        read = step.scanned;
+        total = step.total;
+        for (final (row, excerpt) in step.results) {
+          if (excerpt != null && hits.length < limit) {
+            hits.add(_scanHit(row, snippet: excerpt));
           }
         }
-        if (batches.isEmpty) break;
-        final excerpts = await Future.wait([
-          for (final rows in batches)
-            _containsExcerpts([
-              for (final row in rows) p.join(root, row.read<String>('path')),
-            ], pattern),
-        ]);
-        for (final rows in batches) {
-          read += rows.length;
-        }
-        if (!isCurrent(id)) {
-          log.debug(
-            'contains "$pattern" (id $id): superseded by id $_invocation '
-            'after $read note(s) — dropped',
-          );
-          return;
-        }
-        for (var b = 0; b < batches.length; b++) {
-          final rows = batches[b];
-          for (var i = 0; i < rows.length && hits.length < limit; i++) {
-            final excerpt = excerpts[b][i];
-            if (excerpt != null) hits.add(_hitOf(rows[i], snippet: excerpt));
-          }
-        }
-        if (hits.length < limit && !exhausted) {
-          yield ContainsProgress(
-            hits: List.unmodifiable(hits),
-            scanned: read,
-            total: total,
-          );
-        }
+        if (step.done || hits.length >= limit) break;
+        // The first sign of the scan, and then after each step.
+        yield ContainsProgress(
+          hits: List.unmodifiable(hits),
+          scanned: read,
+          total: total,
+        );
       }
     } on Object catch (e) {
       log.warning('contains search failed for "$pattern": $e');
       if (!isCurrent(id)) return;
     }
-    if (!isCurrent(id)) return;
+    if (!isCurrent(id)) {
+      log.debug(
+        'contains "$pattern" (id $id): superseded by id $_invocation '
+        'after $read note(s) — dropped',
+      );
+      return;
+    }
     log.debug(
       'contains "$pattern" -> ${hits.length} hit(s) from $read note(s) '
       'in ${clock.elapsedMilliseconds} ms',
@@ -405,19 +356,38 @@ final class SearchRepo implements SearchSource {
     );
   }
 
-  static SearchHit _hitOf(QueryRow row, {required String snippet}) {
-    final name = row.read<String>('name');
-    return SearchHit(
-      noteId: row.read<int>('id'),
-      path: row.read<String>('path'),
-      title:
-          row.read<String?>('title') ??
-          (name.toLowerCase().endsWith('.md')
-              ? name.substring(0, name.length - 3)
-              : name),
-      snippet: snippet,
-    );
-  }
+  static SearchHit _hitOf(QueryRow row, {required String snippet}) => _hit(
+    id: row.read<int>('id'),
+    path: row.read<String>('path'),
+    name: row.read<String>('name'),
+    title: row.read<String?>('title'),
+    snippet: snippet,
+  );
+
+  static SearchHit _scanHit(ScanRow row, {required String snippet}) => _hit(
+    id: row.id,
+    path: row.path,
+    name: row.name,
+    title: row.title,
+    snippet: snippet,
+  );
+
+  static SearchHit _hit({
+    required int id,
+    required String path,
+    required String name,
+    required String? title,
+    required String snippet,
+  }) => SearchHit(
+    noteId: id,
+    path: path,
+    title:
+        title ??
+        (name.toLowerCase().endsWith('.md')
+            ? name.substring(0, name.length - 3)
+            : name),
+    snippet: snippet,
+  );
 }
 
 // The isolate runs are top-level so each closure captures only the plain

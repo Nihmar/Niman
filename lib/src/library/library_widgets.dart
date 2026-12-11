@@ -29,14 +29,17 @@ final class LibraryWidgets {
     return await WidgetConfigStore(await appDatabase()).forLibrary(libraryPath);
   }
 
-  /// Records a placed [provider] widget for [libraryPath] (issue 6).
+  /// Records a placed [provider] widget for [libraryPath] (issue 6); an
+  /// instance already recorded keeps its configuration unless [replace] says
+  /// the config screen has just chosen it again (#1487).
   Future<void> adoptLibraryWidget(
     int androidWidgetId,
     String libraryPath,
-    WidgetProvider provider,
-  ) async {
+    WidgetProvider provider, {
+    required bool replace,
+  }) async {
     final store = WidgetConfigStore(await appDatabase());
-    if (await store.find(androidWidgetId) != null) return;
+    if (!replace && await store.find(androidWidgetId) != null) return;
     await store.upsert(
       androidWidgetId: androidWidgetId,
       provider: provider,
@@ -44,14 +47,16 @@ final class LibraryWidgets {
     );
   }
 
-  /// Records a placed note widget for [notePath] (issue 6).
+  /// Records a placed note widget for [notePath] (issue 6), replacing the
+  /// instance's configuration when [replace] (#1487).
   Future<void> adoptNoteWidget(
     int androidWidgetId,
     String libraryPath,
-    String notePath,
-  ) async {
+    String notePath, {
+    required bool replace,
+  }) async {
     final store = WidgetConfigStore(await appDatabase());
-    if (await store.find(androidWidgetId) != null) return;
+    if (!replace && await store.find(androidWidgetId) != null) return;
     await store.upsert(
       androidWidgetId: androidWidgetId,
       provider: WidgetProvider.note,

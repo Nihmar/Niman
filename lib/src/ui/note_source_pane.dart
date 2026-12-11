@@ -79,6 +79,11 @@ final class NoteSourcePane extends StatelessWidget {
         caretWidth: parts.view.zen ? zenCaretWidth : null,
         typewriter: parts.view.options.typewriter,
         cascadeChecklist: parts.view.options.cascadeChecklist,
+        smartTypography: parts.view.options.smartTypography,
+        // The note's own language, else the interface's (#1470).
+        typographyLanguage:
+            parts.stats.language ??
+            Localizations.localeOf(context).languageCode,
         // The keyboard-on-open setting, and a template `{{cursor}}` landing,
         // which always takes the focus (#53).
         autofocus:
@@ -89,7 +94,7 @@ final class NoteSourcePane extends StatelessWidget {
         column: parts.view.options.noteColumn,
         formatMenu: parts.commands.formatMenu,
         editorMenu: parts.commands.contextMenu,
-        spellCheck: parts.view.services.spellCheck,
+        spellCheck: parts.spellCheck(),
         // Only a template is checked: a `{{…}}` in an ordinary note is text
         // like any other (T-TPL-09).
         templateCheck: NoteViewParts.templateIn(parts.view)

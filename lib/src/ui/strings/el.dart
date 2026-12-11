@@ -245,6 +245,14 @@ final class GreekStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Δεν υπάρχουν ορθογραφικά λάθη.';
   @override
+  String get spellLanguageLabel => 'Γλώσσα της σημείωσης';
+  @override
+  String get spellLanguageAuto => 'Γλώσσες της βιβλιοθήκης';
+  @override
+  String get spellLanguageMissing =>
+      'Δεν υπάρχει λεξικό γι’ αυτή τη γλώσσα: η σημείωση δεν '
+      'ελέγχεται.';
+  @override
   String get spellCheckUnavailable =>
       'Το hunspell δεν είναι εγκατεστημένο σε αυτό το σύστημα.';
   @override
@@ -703,6 +711,8 @@ final class GreekStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Κλείσιμο της τρέχουσας σημείωσης';
   @override
+  String get shortcutReopenTab => 'Επαναφορά κλειστής καρτέλας';
+  @override
   String get shortcutNextTab => 'Επόμενη ανοιχτή σημείωση';
   @override
   String get shortcutPreviousTab => 'Προηγούμενη ανοιχτή σημείωση';
@@ -812,6 +822,9 @@ final class GreekStrings extends Strings {
       'λίγο.';
   @override
   String wordCount(int count) => count == 1 ? '1 λέξη' : '$count λέξεις';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Στόχος λέξεων: $count / $goal';
   @override
   String get outlineTooltip => 'Περιεχόμενο';
   @override
@@ -1124,6 +1137,24 @@ final class GreekStrings extends Strings {
   String get replaceUnavailable =>
       'Η αντικατάσταση δεν είναι διαθέσιμη αυτή τη στιγμή';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'αντικαθίσταται κάθε εμφάνιση του κειμένου, ακόμη και μέσα σε λέξεις';
+  @override
+  String get replaceRegexHint =>
+      r'η έκφραση διαβάζεται γραμμή προς γραμμή· το $1 εισάγει μια ομάδα';
+  @override
+  String replaceRegexInvalid(String message) => 'Μη έγκυρη έκφραση: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Η έκφραση μπορεί να μην ταιριάζει με κανένα κείμενο και θα '
+      'αντικαθιστούσε παντού: κάντε την να ταιριάζει με κάποιο κείμενο';
+  @override
+  String replaceScopeCapped(int count) =>
+      'στις πρώτες $count σημειώσεις που βρέθηκαν: η προεπισκόπηση σταματά '
+      'εκεί, η αντικατάσταση φτάνει σε κάθε σημείωση';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override
@@ -1176,6 +1207,51 @@ final class GreekStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Εμφανίζονται μόνο οι πρώτες $limit — αναζητήστε την ετικέτα για '
       'να περιορίσετε';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Μετονομασία ετικέτας';
+  @override
+  String get tagRenameField => 'Νέο όνομα';
+  @override
+  String tagRenameCount(int notes) => 'Θα ξαναγραφτούν $notes σημείωση(-εις)';
+  @override
+  String tagRenameMerge(String tag) =>
+      'Η #$tag υπάρχει ήδη: οι δύο ετικέτες θα συγχωνευθούν';
+  @override
+  String get tagRenameMergeAction => 'Συγχώνευση';
+  @override
+  String get tagRenameInvalid =>
+      'Μια ετικέτα αποτελείται από γράμματα, ψηφία, _ και -, με / ανάμεσα στα μέρη';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Μετονομάστηκε σε #$tag σε $notes σημείωση(-εις)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed δεν γράφτηκαν)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Η επικεφαλίδα "$from" είναι τώρα "$to": ενημέρωση των συνδέσμων σε '
+      '$notes σημείωση(-εις);';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Μετονομάστηκαν $headings επικεφαλίδες: ενημέρωση των συνδέσμων σε '
+      '$notes σημείωση(-εις);';
+  @override
+  String get headingLinksUpdate => 'Ενημέρωση συνδέσμων';
+  @override
+  String headingLinksDone(int notes) =>
+      'Οι σύνδεσμοι ενημερώθηκαν σε $notes σημείωση(-εις)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Αναφορές χωρίς σύνδεσμο';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Καμία άλλη σημείωση δεν αναφέρει αυτήν χωρίς σύνδεσμο';
+  @override
+  String get unlinkedMentionsLink => 'Σύνδεση';
 
   // Link navigation (T-M3-07).
   @override
@@ -1794,6 +1870,14 @@ final class GreekStrings extends Strings {
       'Markdown. Η εντολή «Επικόλληση ως Markdown» επικολλά τότε απλό '
       'κείμενο.';
   @override
+  String get smartTypographyTitle => 'Έξυπνη τυπογραφία';
+  @override
+  String get smartTypographySubtitle =>
+      'Κατά την πληκτρολόγηση, τα ίσια εισαγωγικά γίνονται '
+      'τυπογραφικά ανάλογα με τη γλώσσα της σημείωσης, το -- '
+      'γίνεται ενωτικό (en), το --- πλατιά παύλα (em) και το ... '
+      'αποσιωπητικά. Ποτέ σε κώδικα, τύπους ή ιδιότητες.';
+  @override
   String get frontmatterShowRaw => 'Ακατέργαστο YAML';
   @override
   String get frontmatterShowFields => 'Πεδία';
@@ -1905,6 +1989,8 @@ final class GreekStrings extends Strings {
   @override
   String get copyPathAction => 'Αντιγραφή διαδρομής';
   @override
+  String get copyAsWikilinkAction => 'Αντιγραφή ως wikilink';
+  @override
   String get sidePanelTooltip => 'Εμφάνιση ή απόκρυψη του πλαϊνού πίνακα';
   @override
   String get historyAllVersions => 'Όλες οι εκδόσεις';
@@ -1979,6 +2065,16 @@ final class GreekStrings extends Strings {
       'Ξενυχτάς; Στις 04:00 η νύχτα μένει στην προηγούμενη ημέρα';
   @override
   String get journalRecent => 'Πρόσφατα';
+  @override
+  String journalStreak(int days) => 'Σερί σε ημέρες: $days';
+  @override
+  String get journalOnThisDay => 'Την ίδια μέρα';
+  @override
+  String get journalWeeklyReview => 'Εβδομαδιαία ανασκόπηση';
+  @override
+  String get journalTasksDone => 'Ολοκληρωμένες εργασίες';
+  @override
+  String get journalWeekEmpty => 'Τίποτα αυτή την εβδομάδα';
   @override
   String get journalNoEntry => 'Καμία καταχώριση για αυτή την ημέρα';
   @override
@@ -2081,6 +2177,33 @@ final class GreekStrings extends Strings {
   @override
   String get notionImportFailed =>
       'Δεν ήταν δυνατή η εισαγωγή της εξαγωγής Notion';
+  @override
+  String get icsImportTitle => 'Εισαγωγή συμβάντων από αρχείο .ics';
+  @override
+  String get icsExportTitle => 'Εξαγωγή συμβάντων σε αρχείο .ics';
+  @override
+  String icsImported(int count) => 'Εισαγόμενα συμβάντα: $count';
+  @override
+  String icsDuplicates(int count) => 'Ήδη στο ημερολόγιο: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Επαναλαμβανόμενα συμβάντα γραμμένα ανά ημέρα: $events, ως $lines '
+      'συμβάντα';
+  @override
+  String icsUnsupported(int count) =>
+      'Επαναλαμβανόμενα συμβάντα μόνο την πρώτη ημέρα: $count';
+  @override
+  String icsSkipped(int count) => 'Παραλείφθηκαν: $count';
+  @override
+  String get icsImportFailed => 'Δεν ήταν δυνατή η εισαγωγή αυτού του αρχείου';
+  @override
+  String icsExported(int count) => 'Εξαγόμενα συμβάντα: $count';
+  @override
+  String get icsExportAll => 'Όλα τα συμβάντα';
+  @override
+  String get icsExportRange => 'Επιλογή περιόδου…';
+  @override
+  String get icsExportQuestion => 'Ποια συμβάντα να εξαχθούν;';
   @override
   String dropRejected(String names) =>
       'Εδώ ανοίγουν μόνο αρχεία Markdown, βιβλία EPUB και φάκελοι: $names';
@@ -2267,6 +2390,8 @@ final class GreekStrings extends Strings {
   @override
   String get exportFolderTitle => 'Εξαγωγή φακέλου…';
   @override
+  String get exportSelectionName => 'Επιλογή';
+  @override
   String get exportLibraryTitle => 'Εξαγωγή βιβλιοθήκης…';
   @override
   String get exportNoteTitle => 'Εξαγωγή σημείωσης…';
@@ -2314,6 +2439,10 @@ final class GreekStrings extends Strings {
       'σημείωση σχεδιάζεται ως εικόνα των σελίδων: το κείμενο δεν '
       'μπορεί να επιλεγεί ή να αναζητηθεί, και μια μεγάλη σημείωση '
       'παίρνει περισσότερο χρόνο.';
+  @override
+  String get lintFixAll => 'Διόρθωση όλων';
+  @override
+  String get lintTooLong => 'Αυτή η σημείωση είναι πολύ μεγάλη για έλεγχο εδώ.';
   @override
   String get formatNoteAlreadyTidy => 'Η σημείωση ήταν ήδη τακτοποιημένη.';
   @override
@@ -2567,6 +2696,10 @@ final class GreekStrings extends Strings {
   @override
   String get trashEmpty => 'Η σκουπιδιέρα είναι άδεια';
   @override
+  String get trashFilterHint => 'Φίλτρο ονόματος';
+  @override
+  String get trashNoMatches => 'Καμία αντιστοιχία';
+  @override
   String get trashEmptyAction => 'Εκκένωση σκουπιδιέρας';
   @override
   String get trashEmptyConfirm =>
@@ -2785,6 +2918,25 @@ final class GreekStrings extends Strings {
       'Το ιστορικό είναι απενεργοποιημένο για αυτή τη βιβλιοθήκη '
       '(Ρυθμίσεις, Σκουπιδιέρα και χρονολόγιο).';
   @override
+  String get historyKeepAction => 'Διατήρηση αυτής της έκδοσης…';
+  @override
+  String get historyKeepTitle => 'Διατήρηση της έκδοσης ως';
+  @override
+  String historyKeptDone(String name) => 'Διατηρήθηκε ως "$name"';
+  @override
+  String get historyReasonKept => 'διατηρήθηκε χειροκίνητα';
+  @override
+  String get historyKeptRelease => 'Διακοπή διατήρησης';
+  @override
+  String get historyCompareTooltip => 'Σύγκριση δύο εκδόσεων';
+  @override
+  String get historyCompareAction => 'Σύγκριση';
+  @override
+  String get historyComparePick => 'Επιλέξτε δύο εκδόσεις για σύγκριση';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Τι άλλαξε από την παλαιότερη στη νεότερη έκδοση';
+  @override
   String get historyLoadFailed => 'Δεν ήταν δυνατή η ανάγνωση του ιστορικού';
   @override
   String get historyCompareSubtitle => 'Σε σύγκριση με την τρέχουσα έκδοση';
@@ -2992,6 +3144,21 @@ final class GreekStrings extends Strings {
   String get syncUrlHint =>
       'Ο φάκελος πρέπει να υπάρχει. Αντιγράψτε τη διεύθυνση όπως '
       'τη δείχνει ο διακομιστής.';
+  @override
+  String get syncBackendWebdav => 'Διακομιστής WebDAV';
+  @override
+  String get syncBackendFolder => 'Τοπικός φάκελος';
+  @override
+  String get syncFolderLabel => 'Φάκελος';
+  @override
+  String get syncFolderChoose => 'Επιλογή φακέλου…';
+  @override
+  String get syncFolderHint =>
+      'Ένας φάκελος σε αυτή τη συσκευή που τον συγχρονίζει άλλο εργαλείο — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Η βιβλιοθήκη συγχρονίζεται '
+      'μαζί του όπως με έναν διακομιστή.';
+  @override
+  String get syncFolderRequired => 'Επιλέξτε πρώτα έναν φάκελο';
   @override
   String get syncHttpWarning =>
       'Μη κρυπτογραφημένη σύνδεση: εντάξει μέσω VPN ή στο τοπικό '
@@ -3893,6 +4060,8 @@ final class GreekStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Γραμμή $line από $lines. Πληκτρολογήστε αριθμό γραμμής ή γραμμή:στήλη.';
 
+  @override
+  String get commandInsertTemplate => 'Εισαγωγή προτύπου';
   @override
   String get commandInsertColumns => 'Εισαγωγή στηλών';
 
@@ -4918,6 +5087,37 @@ final class GreekStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Επεξεργασία κάρτας';
   @override
+  String get highlightCardsAction => 'Δημιουργία κάρτας';
+  @override
+  String get highlightCardsCommand =>
+      'Δημιουργία καρτών από τις επισημάνσεις αυτού του βιβλίου…';
+  @override
+  String get highlightCardsTitle => 'Κάρτες από επισημάνσεις';
+  @override
+  String get highlightCardsCategory => 'Κατηγορία τράπουλας';
+  @override
+  String get highlightCardsExisting => 'Υπάρχουσα τράπουλα…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Κάρτες που δημιουργήθηκαν: $made · υπήρχαν ήδη: $already · $deck';
+  @override
+  String get highlightCardsNotDeck =>
+      'Αυτή η σημείωση δεν είναι τράπουλα καρτών';
+  @override
+  String get highlightCardsNone => 'Καμία επισήμανση για κάρτες';
+  @override
+  String get flashcardsSuspend => 'Αναστολή κάρτας';
+  @override
+  String get flashcardsResume => 'Συνέχιση κάρτας';
+  @override
+  String get flashcardsBury => 'Αναβολή έως αύριο';
+  @override
+  String get flashcardsSuspended => 'Σε αναστολή';
+  @override
+  String get flashcardsBuried => 'Αναβλήθηκε';
+  @override
+  String get flashcardsLeech => 'Βδέλλα';
+  @override
   String get flashcardsSentence => 'Πρόταση';
   @override
   String get flashcardsEditNote =>
@@ -5002,6 +5202,19 @@ final class GreekStrings extends Strings {
   String get studyEmptyHint =>
       'Μια σημείωση με type: flashcard είναι μια τράπουλα καρτών.';
   @override
+  String get studyStatsTitle => 'Στατιστικά';
+  @override
+  String get studyStatsForecast => 'Προς επανάληψη τις επόμενες 14 ημέρες';
+  @override
+  String get studyStatsReviewed =>
+      'Κάρτες που επαναλήφθηκαν τελευταία φορά τις τελευταίες 14 ημέρες';
+  @override
+  String studyStatsRetention(int percent) => 'Θυμάμαι: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Σερί σε ημέρες: $days';
+  @override
+  String get studyStatsToday => 'Σήμερα';
+  @override
   String get studyOfferBody =>
       'Η Μελέτη δείχνει τις τράπουλές σας. Να εμφανίζεται στην πλοήγηση;';
   @override
@@ -5011,6 +5224,12 @@ final class GreekStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Ανά τράπουλα. Το 0 δεν δείχνει νέες κάρτες.';
+  @override
+  String get settingsSuspendLeeches => 'Αναστολή βδελλών';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Μια κάρτα που ξεχάστηκε $lapses φορές σημαίνεται ως βδέλλα· αυτή η '
+      'επιλογή την θέτει και σε αναστολή.';
   @override
   String get settingsResetAllReviews => 'Επαναφορά όλων των επαναλήψεων';
   @override
@@ -5093,6 +5312,25 @@ final class GreekStrings extends Strings {
   String get kanbanEmptyColumn => 'Δεν υπάρχουν κάρτες σε αυτή τη στήλη';
   @override
   String get kanbanEditCard => 'Επεξεργασία κάρτας';
+  @override
+  String get kanbanSetLimit => 'Ορισμός ορίου καρτών…';
+  @override
+  String get kanbanClearLimit => 'Αφαίρεση ορίου';
+  @override
+  String get kanbanLimitHint => 'Μέγιστος αριθμός καρτών στη στήλη';
+  @override
+  String get kanbanCollapseColumn => 'Σύμπτυξη στήλης';
+  @override
+  String get kanbanExpandColumn => 'Ανάπτυξη στήλης';
+  @override
+  String get kanbanUnsorted => 'Χωρίς στήλη';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Προσθέστε μια λίστα columns: στο frontmatter για να ορίσετε τις '
+      'στήλες του πίνακα.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Καμία σημείωση δεν έχει ακόμη την ετικέτα #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Άνοιγμα $path';
   @override

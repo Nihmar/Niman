@@ -20,6 +20,7 @@ import 'package:path/path.dart' as p;
 const Map<String, String> _offTheUiIsolate = {
   'annotations/companion_notes.dart': "the listing in freshIn's Isolate.run",
   'calendar/calendar_store.dart': 'the reads its Isolate.run calls',
+  'calendar/ics_files.dart': 'the import and the export, in Isolate.run',
   'comic/comic_cache.dart':
       "a comic folder's heartbeat, in the comic worker's isolate",
   'core/download/download_files.dart': 'the scan and deletes it Isolate.runs',
@@ -93,6 +94,8 @@ const Map<String, String> _offTheUiIsolate = {
   'search/replace.dart': 'the preview and replace chunks, in Isolate.run',
   'spellcheck/hunspell_spell_checker.dart':
       'the dictionary search and load, in Isolate.run',
+  'sync/local/local_folder_server.dart':
+      "every request, on the server's own spawned isolate",
   'sync/sync_probe.dart': "the watcher batch's probe, in Isolate.run",
   'sync/sync_scanner_blocking.dart': 'scanLocalFiles, in Isolate.run',
   'sync/sync_sides.dart': 'hashLocalFiles, in Isolate.run',

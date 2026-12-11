@@ -399,6 +399,31 @@ class SyncPendingDownloads extends Table {
   Set<Column> get primaryKey => {libraryPath, path};
 }
 
+/// What a full sync learned of one remote folder (#1492): the entries it
+/// listed under it, kept with the folder's collection ETag as it was before
+/// the listing, so the next run can skip a folder whose ETag has not moved
+/// and take its listing from here. Only for servers whose collection ETags
+/// change with the whole subtree (the probe says); a folder the library no
+/// longer has on the server has no row.
+class SyncFolders extends Table {
+  /// Absolute, normalized library root.
+  TextColumn get libraryPath => text().named('library_path')();
+
+  /// Library-relative, `/`-separated folder path.
+  TextColumn get path => text()();
+
+  /// The ETag the server gave the folder, stamped with the destination's
+  /// URL and the scan rules it was made under: another server or another
+  /// rule set never matches it.
+  TextColumn get etag => text()();
+
+  /// The folder's syncable files and its folders to walk, as JSON.
+  TextColumn get listing => text()();
+
+  @override
+  Set<Column> get primaryKey => {libraryPath, path};
+}
+
 /// A hint that something happened to a path since the last sync
 /// (docs/records/sync.md, "Queue and triggers"): a persisted, coalescing
 /// queue that survives restarts and carries the retry backoff.
@@ -458,6 +483,7 @@ class SyncOps extends Table {
     SyncItems,
     SyncOps,
     SyncPendingDownloads,
+    SyncFolders,
     Workspaces,
     LibraryDeviceSettings,
     CustomThemes,
@@ -468,7 +494,7 @@ class AppDatabase extends _$AppDatabase {
   new(super.e);
 
   @override
-  int get schemaVersion => 34;
+  int get schemaVersion => 35;
 
   /// The index that makes a custom theme's name unique without regard to
   /// case, and the name it answers to (issue #269).
@@ -836,6 +862,12 @@ class AppDatabase extends _$AppDatabase {
             'ALTER TABLE app_settings ADD COLUMN pdf_paper '
             "TEXT NOT NULL DEFAULT 'a4'",
           );
+        }
+        if (from < 35 && !await _hasTable('sync_folders')) {
+          // What a full sync listed of each remote folder (#1492), so an
+          // unchanged one is skipped. Only on a file that has none: below
+          // v22 the sync tables were just made, this one with them.
+          await m.createTable(syncFolders);
         }
         // The whole chain is in the file now, with the number that says so
         // (see [_migrating]).

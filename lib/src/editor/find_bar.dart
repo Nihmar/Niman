@@ -114,8 +114,11 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
   /// The note's column: the bar's rows keep to it (issue #171).
   final NoteColumn column;
 
-  /// Height of one row of the bar.
+  /// Height of one row of the bar, which grows with the lines its field holds.
   static const double _rowHeight = 44;
+
+  /// How many lines a field of the bar shows before it scrolls (#1468).
+  static const int _fieldLines = 4;
 
   /// How wide the bar has to be for its option toggles to share the query's
   /// row; on a narrower one (a phone) they have a row of their own.
@@ -233,8 +236,8 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
         ? '0'
         : '${controller.matchIndex + 1}/$count';
     final error = theme.colorScheme.error;
-    return SizedBox(
-      height: _rowHeight,
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: _rowHeight),
       child: Row(
         children: [
           const SizedBox(width: 4),
@@ -255,24 +258,32 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ),
           Expanded(
-            child: TextField(
-              key: Key('$keyPrefix-find-input'),
-              controller: controller.findInput,
-              focusNode: controller.findFocus,
-              autofocus: true,
-              // A query that is not a pattern is written in the error colour,
-              // and the bar says it where the count would be.
-              style: invalid
-                  ? theme.textTheme.bodyMedium?.copyWith(color: error)
-                  : theme.textTheme.bodyMedium,
-              decoration: InputDecoration(
-                hintText: AppStrings.editorFindHint,
-                border: InputBorder.none,
-                isDense: true,
+            child: _lines(
+              text: controller.findInput,
+              onEnter: controller.nextMatch,
+              onBreak: controller.search,
+              field: TextField(
+                key: Key('$keyPrefix-find-input'),
+                controller: controller.findInput,
+                focusNode: controller.findFocus,
+                autofocus: true,
+                // A query that is not a pattern is written in the error
+                // colour, and the bar says it where the count would be.
+                style: invalid
+                    ? theme.textTheme.bodyMedium?.copyWith(color: error)
+                    : theme.textTheme.bodyMedium,
+                decoration: InputDecoration(
+                  hintText: AppStrings.editorFindHint,
+                  border: InputBorder.none,
+                  isDense: true,
+                ),
+                keyboardType: TextInputType.multiline,
+                minLines: 1,
+                maxLines: _fieldLines,
+                textInputAction: TextInputAction.search,
+                onChanged: (_) => controller.search(),
+                onSubmitted: (_) => controller.nextMatch(),
               ),
-              textInputAction: TextInputAction.search,
-              onChanged: (_) => controller.search(),
-              onSubmitted: (_) => controller.nextMatch(),
             ),
           ),
           Tooltip(
@@ -361,23 +372,31 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
     child: Row(children: [const SizedBox(width: 48), ..._toggles(theme)]),
   );
 
-  Widget _replaceRow(ThemeData theme) => SizedBox(
-    height: _rowHeight,
+  Widget _replaceRow(ThemeData theme) => ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: _rowHeight),
     child: Row(
       children: [
         const SizedBox(width: 48),
         Expanded(
-          child: TextField(
-            key: Key('$keyPrefix-replace-input'),
-            controller: controller.replaceInput,
-            focusNode: controller.replaceFocus,
-            style: theme.textTheme.bodyMedium,
-            decoration: InputDecoration(
-              hintText: AppStrings.editorReplaceHint,
-              border: InputBorder.none,
-              isDense: true,
+          child: _lines(
+            text: controller.replaceInput,
+            onEnter: controller.replaceMatch,
+            field: TextField(
+              key: Key('$keyPrefix-replace-input'),
+              controller: controller.replaceInput,
+              focusNode: controller.replaceFocus,
+              style: theme.textTheme.bodyMedium,
+              decoration: InputDecoration(
+                hintText: AppStrings.editorReplaceHint,
+                border: InputBorder.none,
+                isDense: true,
+              ),
+              keyboardType: TextInputType.multiline,
+              minLines: 1,
+              maxLines: _fieldLines,
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => controller.replaceMatch(),
             ),
-            onSubmitted: (_) => controller.replaceMatch(),
           ),
         ),
         _toggle(
@@ -411,6 +430,41 @@ final class FindBar extends StatelessWidget implements PreferredSizeWidget {
       ],
     ),
   );
+
+  /// [field], a text field that takes line breaks (#1468): a query or a
+  /// replacement pasted over several lines shows as them. Enter keeps its job,
+  /// [onEnter], and Ctrl+Enter (⌘↩ on a Mac) writes the line break, which
+  /// [onBreak] hears of as it hears of any other edit.
+  Widget _lines({
+    required TextEditingController text,
+    required VoidCallback onEnter,
+    required Widget field,
+    VoidCallback? onBreak,
+  }) {
+    final apple = _isApple(null);
+    void write() {
+      final at = text.selection;
+      if (!at.isValid) return;
+      text.value = text.value.copyWith(
+        text: text.text.replaceRange(at.start, at.end, '\n'),
+        selection: TextSelection.collapsed(offset: at.start + 1),
+      );
+      onBreak?.call();
+    }
+
+    return CallbackShortcuts(
+      bindings: <ShortcutActivator, VoidCallback>{
+        for (final key in <LogicalKeyboardKey>[
+          LogicalKeyboardKey.enter,
+          LogicalKeyboardKey.numpadEnter,
+        ]) ...<ShortcutActivator, VoidCallback>{
+          SingleActivator(key): onEnter,
+          SingleActivator(key, control: !apple, meta: apple): write,
+        },
+      },
+      child: field,
+    );
+  }
 
   Widget _iconButton({
     required Key key,

@@ -237,6 +237,13 @@ final class EnglishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'No spelling mistakes.';
   @override
+  String get spellLanguageLabel => 'Language of this note';
+  @override
+  String get spellLanguageAuto => 'Library’s languages';
+  @override
+  String get spellLanguageMissing =>
+      'No dictionary for this language: the note is not checked.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell is not installed on this system.';
   @override
@@ -683,6 +690,8 @@ final class EnglishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Close the current note';
   @override
+  String get shortcutReopenTab => 'Reopen closed tab';
+  @override
   String get shortcutNextTab => 'Next open note';
   @override
   String get shortcutPreviousTab => 'Previous open note';
@@ -784,6 +793,8 @@ final class EnglishStrings extends Strings {
       'Another program is using this note. Try again in a moment.';
   @override
   String wordCount(int count) => count == 1 ? '1 word' : '$count words';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Word goal: $count / $goal';
   @override
   String get outlineTooltip => 'Outline';
   @override
@@ -1091,6 +1102,25 @@ final class EnglishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Replace is unavailable right now';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'every occurrence of the text is replaced, inside words too';
+  @override
+  String get replaceRegexHint =>
+      r'the expression is read one line at a time; $1 puts a group in';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Not a valid expression: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'The expression can match no text at all, so it would replace '
+      'everywhere: make it match some text';
+  @override
+  String replaceScopeCapped(int count) =>
+      'in the first $count notes found: the preview stops there, the replace '
+      'reaches every note';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Find in note';
@@ -1139,6 +1169,49 @@ final class EnglishStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Only the first $limit are listed — search the tag to narrow it down';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Rename tag';
+  @override
+  String get tagRenameField => 'New name';
+  @override
+  String tagRenameCount(int notes) => '$notes note(s) will be rewritten';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag already exists: the two tags will be merged';
+  @override
+  String get tagRenameMergeAction => 'Merge';
+  @override
+  String get tagRenameInvalid =>
+      'A tag is made of letters, digits, _ and -, with / between its parts';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Renamed to #$tag in $notes note(s)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed could not be written)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Heading "$from" is now "$to": update the links to it in $notes note(s)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings headings were renamed: update the links to them in $notes '
+      'note(s)?';
+  @override
+  String get headingLinksUpdate => 'Update links';
+  @override
+  String headingLinksDone(int notes) => 'Links updated in $notes note(s)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Unlinked mentions';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'No other note names this one without linking it';
+  @override
+  String get unlinkedMentionsLink => 'Link it';
 
   // Link navigation (T-M3-07).
   @override
@@ -1726,6 +1799,13 @@ final class EnglishStrings extends Strings {
       'Text copied from a web page is pasted as Markdown. The Paste as '
       'Markdown command then pastes plain text.';
   @override
+  String get smartTypographyTitle => 'Smart typography';
+  @override
+  String get smartTypographySubtitle =>
+      'Typing turns straight quotes into typographic ones for the '
+      'note’s language, -- into an en dash, --- into an em dash and '
+      '... into an ellipsis. Never in code, maths or properties.';
+  @override
   String get frontmatterShowRaw => 'Raw YAML';
   @override
   String get frontmatterShowFields => 'Fields';
@@ -1831,6 +1911,8 @@ final class EnglishStrings extends Strings {
   @override
   String get copyPathAction => 'Copy path';
   @override
+  String get copyAsWikilinkAction => 'Copy as wikilink';
+  @override
   String get sidePanelTooltip => 'Show or hide the side panel';
   @override
   String get historyAllVersions => 'All versions';
@@ -1903,6 +1985,16 @@ final class EnglishStrings extends Strings {
       'Up late? At 04:00 the night stays on the day before';
   @override
   String get journalRecent => 'Recent';
+  @override
+  String journalStreak(int days) => 'Streak in days: $days';
+  @override
+  String get journalOnThisDay => 'On this day';
+  @override
+  String get journalWeeklyReview => 'Weekly review';
+  @override
+  String get journalTasksDone => 'Tasks done';
+  @override
+  String get journalWeekEmpty => 'Nothing this week';
   @override
   String get journalNoEntry => 'No entry for this day';
   @override
@@ -1995,6 +2087,32 @@ final class EnglishStrings extends Strings {
   String get notionImportTitle => 'Import Notion export';
   @override
   String get notionImportFailed => 'Could not import the Notion export';
+  @override
+  String get icsImportTitle => 'Import events from an .ics file';
+  @override
+  String get icsExportTitle => 'Export events as an .ics file';
+  @override
+  String icsImported(int count) => 'Events imported: $count';
+  @override
+  String icsDuplicates(int count) => 'Already in the calendar: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Repeating events written day by day: $events, as $lines events';
+  @override
+  String icsUnsupported(int count) =>
+      'Repeating events kept on their first day only: $count';
+  @override
+  String icsSkipped(int count) => 'Left out: $count';
+  @override
+  String get icsImportFailed => 'That file could not be imported';
+  @override
+  String icsExported(int count) => 'Events exported: $count';
+  @override
+  String get icsExportAll => 'All events';
+  @override
+  String get icsExportRange => 'Choose a range…';
+  @override
+  String get icsExportQuestion => 'Which events do you want to export?';
   @override
   String dropRejected(String names) =>
       'Only Markdown files, EPUB books and folders open here: $names';
@@ -2172,6 +2290,8 @@ final class EnglishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Export folder…';
   @override
+  String get exportSelectionName => 'Selection';
+  @override
   String get exportLibraryTitle => 'Export library…';
   @override
   String get exportNoteTitle => 'Export note…';
@@ -2216,6 +2336,10 @@ final class EnglishStrings extends Strings {
       'No browser engine was found on this machine. The note is '
       'drawn as a picture of its pages: the text can be neither '
       'selected nor searched, and a long note takes longer.';
+  @override
+  String get lintFixAll => 'Fix all';
+  @override
+  String get lintTooLong => 'This note is too long to be checked here.';
   @override
   String get formatNoteAlreadyTidy => 'The note was already tidy.';
   @override
@@ -2461,6 +2585,10 @@ final class EnglishStrings extends Strings {
   @override
   String get trashEmpty => 'Trash is empty';
   @override
+  String get trashFilterHint => 'Filter by name';
+  @override
+  String get trashNoMatches => 'No matches';
+  @override
   String get trashEmptyAction => 'Empty trash';
   @override
   String get trashEmptyConfirm =>
@@ -2662,6 +2790,25 @@ final class EnglishStrings extends Strings {
   String get historyOff =>
       'History is off for this library (Settings, Trash and history).';
   @override
+  String get historyKeepAction => 'Keep this version…';
+  @override
+  String get historyKeepTitle => 'Keep this version as';
+  @override
+  String historyKeptDone(String name) => 'Kept as "$name"';
+  @override
+  String get historyReasonKept => 'kept by hand';
+  @override
+  String get historyKeptRelease => 'Stop keeping';
+  @override
+  String get historyCompareTooltip => 'Compare two versions';
+  @override
+  String get historyCompareAction => 'Compare';
+  @override
+  String get historyComparePick => 'Pick two versions to compare';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'What changed from the older version to the newer';
+  @override
   String get historyLoadFailed => 'Could not read the history';
   @override
   String get historyCompareSubtitle => 'Compared with the current version';
@@ -2862,6 +3009,21 @@ final class EnglishStrings extends Strings {
   String get syncUrlHint =>
       'The folder must exist. Copy the address as the server '
       'shows it.';
+  @override
+  String get syncBackendWebdav => 'WebDAV server';
+  @override
+  String get syncBackendFolder => 'Local folder';
+  @override
+  String get syncFolderLabel => 'Folder';
+  @override
+  String get syncFolderChoose => 'Choose a folder…';
+  @override
+  String get syncFolderHint =>
+      'A folder on this device that another tool keeps in sync — Syncthing, '
+      'Dropbox, OneDrive, Google Drive. The library is synced with it as with '
+      'a server.';
+  @override
+  String get syncFolderRequired => 'Choose a folder first';
   @override
   String get syncHttpWarning =>
       'Unencrypted connection: fine over a VPN or on your local '
@@ -3720,6 +3882,8 @@ final class EnglishStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Line $line of $lines. Type a line number, or line:column.';
 
+  @override
+  String get commandInsertTemplate => 'Insert template';
   @override
   String get commandInsertColumns => 'Insert columns';
 
@@ -4710,6 +4874,36 @@ final class EnglishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Edit card';
   @override
+  String get highlightCardsAction => 'Make a flashcard';
+  @override
+  String get highlightCardsCommand =>
+      "Make flashcards from this book's highlights…";
+  @override
+  String get highlightCardsTitle => 'Flashcards from highlights';
+  @override
+  String get highlightCardsCategory => 'Deck category';
+  @override
+  String get highlightCardsExisting => 'An existing deck…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Cards made: $made · already there: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'That note is not a flashcard deck';
+  @override
+  String get highlightCardsNone => 'No highlight to make cards from';
+  @override
+  String get flashcardsSuspend => 'Suspend card';
+  @override
+  String get flashcardsResume => 'Resume card';
+  @override
+  String get flashcardsBury => 'Bury until tomorrow';
+  @override
+  String get flashcardsSuspended => 'Suspended';
+  @override
+  String get flashcardsBuried => 'Buried';
+  @override
+  String get flashcardsLeech => 'Leech';
+  @override
   String get flashcardsSentence => 'Sentence';
   @override
   String get flashcardsEditNote =>
@@ -4792,6 +4986,18 @@ final class EnglishStrings extends Strings {
   String get studyEmptyHint =>
       'A note with type: flashcard is a deck of cards.';
   @override
+  String get studyStatsTitle => 'Statistics';
+  @override
+  String get studyStatsForecast => 'Due in the next 14 days';
+  @override
+  String get studyStatsReviewed => 'Cards last reviewed in the past 14 days';
+  @override
+  String studyStatsRetention(int percent) => 'Remembered: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Streak in days: $days';
+  @override
+  String get studyStatsToday => 'Today';
+  @override
   String get studyOfferBody =>
       'Study lists your decks. Show it in the navigation?';
   @override
@@ -4800,6 +5006,12 @@ final class EnglishStrings extends Strings {
   String get settingsNewCardsPerDay => 'New cards per day';
   @override
   String get settingsNewCardsPerDayHint => 'Per deck. 0 shows no new cards.';
+  @override
+  String get settingsSuspendLeeches => 'Suspend leeches';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'A card forgotten $lapses times is marked a leech; this also suspends '
+      'it.';
   @override
   String get settingsResetAllReviews => 'Reset all reviews';
   @override
@@ -4880,6 +5092,23 @@ final class EnglishStrings extends Strings {
   String get kanbanEmptyColumn => 'No cards in this column';
   @override
   String get kanbanEditCard => 'Edit card';
+  @override
+  String get kanbanSetLimit => 'Set card limit…';
+  @override
+  String get kanbanClearLimit => 'Clear the limit';
+  @override
+  String get kanbanLimitHint => 'Most cards in the column';
+  @override
+  String get kanbanCollapseColumn => 'Collapse column';
+  @override
+  String get kanbanExpandColumn => 'Expand column';
+  @override
+  String get kanbanUnsorted => 'No column';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Add a columns: list to the frontmatter to give the board its columns.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'No note has the tag #$tag yet';
   @override
   String taskLinkOpenTooltip(String path) => 'Open $path';
   @override

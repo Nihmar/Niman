@@ -237,6 +237,13 @@ final class EstonianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Õigekirjavigade pole.';
   @override
+  String get spellLanguageLabel => 'Märkme keel';
+  @override
+  String get spellLanguageAuto => 'Teegi keeled';
+  @override
+  String get spellLanguageMissing =>
+      'Selle keele sõnastikku pole: märget ei kontrollita.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell pole selles süsteemis installitud.';
   @override
@@ -680,6 +687,8 @@ final class EstonianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Sulge praegune märge';
   @override
+  String get shortcutReopenTab => 'Ava suletud vahekaart uuesti';
+  @override
   String get shortcutNextTab => 'Järgmine avatud märge';
   @override
   String get shortcutPreviousTab => 'Eelmine avatud märge';
@@ -783,6 +792,9 @@ final class EstonianStrings extends Strings {
       'Teine programm kasutab seda märget. Proovi hetke pärast uuesti.';
   @override
   String wordCount(int count) => '$count sõna';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Sõnade eesmärk: $count / $goal';
   @override
   String get outlineTooltip => 'Struktuur';
   @override
@@ -1092,6 +1104,24 @@ final class EstonianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Asendus hetkel ei ole saadaval';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'asendatakse teksti iga esinemine, ka sõnade sees';
+  @override
+  String get replaceRegexHint =>
+      r'avaldist loetakse rida haaval; $1 lisab rühma';
+  @override
+  String replaceRegexInvalid(String message) => 'Sobimatu avaldis: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Avaldis võib sobida tühja tekstiga ja asendaks kõikjal: tee see nii, '
+      'et see sobiks mõne tekstiga';
+  @override
+  String replaceScopeCapped(int count) =>
+      'esimeses $count leitud märkmes: eelvaade peatub seal, asendus ulatub '
+      'igasse märkmesse';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Otsi märgisest';
@@ -1141,6 +1171,48 @@ final class EstonianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Kuvatakse ainult esimesed $limit — otsige silti, et kitsendada';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Nimeta silt ümber';
+  @override
+  String get tagRenameField => 'Uus nimi';
+  @override
+  String tagRenameCount(int notes) => 'Ümber kirjutatakse $notes märget';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag on juba olemas: kaks silti liidetakse';
+  @override
+  String get tagRenameMergeAction => 'Liida';
+  @override
+  String get tagRenameInvalid =>
+      'Silt koosneb tähtedest, numbritest, _ ja -, osade vahel /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Nimetatud ümber #$tag: $notes märkmes';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed ei õnnestunud salvestada)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Pealkiri "$from" on nüüd "$to": kas uuendada lingid $notes märkmes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings pealkirja nimetati ümber: kas uuendada lingid $notes märkmes?';
+  @override
+  String get headingLinksUpdate => 'Uuenda lingid';
+  @override
+  String headingLinksDone(int notes) => 'Lingid uuendatud $notes märkmes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Mainimised ilma lingita';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ükski teine märge ei maini seda ilma lingita';
+  @override
+  String get unlinkedMentionsLink => 'Lingi';
 
   // Link navigation (T-M3-07).
   @override
@@ -1720,6 +1792,14 @@ final class EstonianStrings extends Strings {
       ' '
       'Markdownina“ kleebib siis lihttekstina.';
   @override
+  String get smartTypographyTitle => 'Nutikas tüpograafia';
+  @override
+  String get smartTypographySubtitle =>
+      'Kirjutades muutuvad sirged jutumärgid märkme keele järgi '
+      'tüpograafilisteks, -- lühikeseks mõttekriipsuks (en), --- '
+      'pikaks mõttekriipsuks (em) ja ... kolmeks punktiks. Mitte '
+      'kunagi koodis, valemites ega atribuutides.';
+  @override
   String get frontmatterShowRaw => 'Töötlemata YAML';
   @override
   String get frontmatterShowFields => 'Väljad';
@@ -1826,6 +1906,8 @@ final class EstonianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopeeri tee';
   @override
+  String get copyAsWikilinkAction => 'Kopeeri viikiviitena';
+  @override
   String get sidePanelTooltip => 'Näita või peida külgpaneel';
   @override
   String get historyAllVersions => 'Kõik versioonid';
@@ -1898,6 +1980,16 @@ final class EstonianStrings extends Strings {
       'Hiline? Kell 04:00 jääb öö eelmise päeva juurde';
   @override
   String get journalRecent => 'Viimased';
+  @override
+  String journalStreak(int days) => 'Seeria päevades: $days';
+  @override
+  String get journalOnThisDay => 'Sel päeval';
+  @override
+  String get journalWeeklyReview => 'Nädala ülevaade';
+  @override
+  String get journalTasksDone => 'Tehtud ülesanded';
+  @override
+  String get journalWeekEmpty => 'Sel nädalal pole midagi';
   @override
   String get journalNoEntry => 'Selle päeva kohta pole sissekannet';
   @override
@@ -1996,6 +2088,33 @@ final class EstonianStrings extends Strings {
   String get notionImportTitle => 'Impordi Notioni eksport';
   @override
   String get notionImportFailed => 'Notioni eksporti ei õnnestunud importida';
+  @override
+  String get icsImportTitle => 'Impordi sündmused .ics-failist';
+  @override
+  String get icsExportTitle => 'Ekspordi sündmused .ics-failina';
+  @override
+  String icsImported(int count) => 'Imporditud sündmusi: $count';
+  @override
+  String icsDuplicates(int count) => 'Juba kalendris: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Päev-päevalt kirjutatud korduvad sündmused: $events, kokku $lines '
+      'sündmust';
+  @override
+  String icsUnsupported(int count) =>
+      'Korduvad sündmused ainult esimesel päeval: $count';
+  @override
+  String icsSkipped(int count) => 'Välja jäetud: $count';
+  @override
+  String get icsImportFailed => 'Seda faili ei õnnestunud importida';
+  @override
+  String icsExported(int count) => 'Eksporditud sündmusi: $count';
+  @override
+  String get icsExportAll => 'Kõik sündmused';
+  @override
+  String get icsExportRange => 'Vali ajavahemik…';
+  @override
+  String get icsExportQuestion => 'Milliseid sündmusi eksportida?';
   @override
   String dropRejected(String names) =>
       'Siin avanevad ainult Markdowni failid, EPUB-raamatud ja kaustad: $names';
@@ -2171,6 +2290,8 @@ final class EstonianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Ekspordi kaust…';
   @override
+  String get exportSelectionName => 'Valik';
+  @override
   String get exportLibraryTitle => 'Ekspordi teek…';
   @override
   String get exportNoteTitle => 'Ekspordi märge…';
@@ -2213,6 +2334,10 @@ final class EstonianStrings extends Strings {
       'Selles arvutis ei leitud brauserit. Märge joonistatakse '
       'lehekülgede pildina: teksti ei saa valida ega otsida ning '
       'pikk märge võtab kauem aega.';
+  @override
+  String get lintFixAll => 'Paranda kõik';
+  @override
+  String get lintTooLong => 'See märge on siin kontrollimiseks liiga pikk.';
   @override
   String get formatNoteAlreadyTidy => 'Märge oli juba korras.';
   @override
@@ -2458,6 +2583,10 @@ final class EstonianStrings extends Strings {
   @override
   String get trashEmpty => 'Prügikast on tühi';
   @override
+  String get trashFilterHint => 'Filtreeri nime järgi';
+  @override
+  String get trashNoMatches => 'Vasteid pole';
+  @override
   String get trashEmptyAction => 'Tühjendi prügikasti';
   @override
   String get trashEmptyConfirm =>
@@ -2658,6 +2787,25 @@ final class EstonianStrings extends Strings {
   @override
   String get historyOff =>
       'Ajalugu on selles kogus välja lülitatud (Seaded, Prügikast ja ajalugu).';
+  @override
+  String get historyKeepAction => 'Säilita see versioon…';
+  @override
+  String get historyKeepTitle => 'Säilita versioon nimega';
+  @override
+  String historyKeptDone(String name) => 'Salvestatud nimega "$name"';
+  @override
+  String get historyReasonKept => 'käsitsi säilitatud';
+  @override
+  String get historyKeptRelease => 'Ära enam säilita';
+  @override
+  String get historyCompareTooltip => 'Võrdle kahte versiooni';
+  @override
+  String get historyCompareAction => 'Võrdle';
+  @override
+  String get historyComparePick => 'Vali võrdlemiseks kaks versiooni';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Mis muutus vanemast versioonist uuemani';
   @override
   String get historyLoadFailed => 'Ajalugu ei õnnestunud lugeda';
   @override
@@ -2860,6 +3008,21 @@ final class EstonianStrings extends Strings {
   String get syncUrlHint =>
       'Kaust peab olemas olema. Kopeeri aadress nii, nagu server '
       'seda näitab.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-server';
+  @override
+  String get syncBackendFolder => 'Kohalik kaust';
+  @override
+  String get syncFolderLabel => 'Kaust';
+  @override
+  String get syncFolderChoose => 'Vali kaust…';
+  @override
+  String get syncFolderHint =>
+      'Selle seadme kaust, mida mõni teine tööriist sünkroonis hoiab — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Teek sünkroonitakse sellega '
+      'nagu serveriga.';
+  @override
+  String get syncFolderRequired => 'Vali esmalt kaust';
   @override
   String get syncHttpWarning =>
       'Krüptimata ühendus: sobib VPN-i kaudu või kohtvõrgus.';
@@ -3717,6 +3880,8 @@ final class EstonianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Rida $line / $lines. Sisesta reanumber või rida:veerg.';
 
+  @override
+  String get commandInsertTemplate => 'Lisa šabloon';
   @override
   String get commandInsertColumns => 'Lisa veerud';
 
@@ -4713,6 +4878,36 @@ final class EstonianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Muuda kaarti';
   @override
+  String get highlightCardsAction => 'Tee kaart';
+  @override
+  String get highlightCardsCommand =>
+      'Tee kaardid selle raamatu esiletõstetutest…';
+  @override
+  String get highlightCardsTitle => 'Kaardid esiletõstetutest';
+  @override
+  String get highlightCardsCategory => 'Paki kategooria';
+  @override
+  String get highlightCardsExisting => 'Olemasolev pakk…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Tehtud kaarte: $made · juba olemas: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'See märge pole kaardipakk';
+  @override
+  String get highlightCardsNone => 'Pole esiletõstetut, millest kaarte teha';
+  @override
+  String get flashcardsSuspend => 'Peata kaart';
+  @override
+  String get flashcardsResume => 'Jätka kaardiga';
+  @override
+  String get flashcardsBury => 'Lükka homseni edasi';
+  @override
+  String get flashcardsSuspended => 'Peatatud';
+  @override
+  String get flashcardsBuried => 'Edasi lükatud';
+  @override
+  String get flashcardsLeech => 'Probleemne kaart';
+  @override
   String get flashcardsSentence => 'Lause';
   @override
   String get flashcardsEditNote =>
@@ -4794,6 +4989,19 @@ final class EstonianStrings extends Strings {
   String get studyEmptyHint =>
       'Märge, millel on type: flashcard, on kaardipakk.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Kordamisele järgmise 14 päeva jooksul';
+  @override
+  String get studyStatsReviewed =>
+      'Kaardid, mida viimati kordati viimase 14 päeva jooksul';
+  @override
+  String studyStatsRetention(int percent) => 'Meeles: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Seeria päevades: $days';
+  @override
+  String get studyStatsToday => 'Täna';
+  @override
   String get studyOfferBody =>
       'Õppimine näitab su pakke. Kas näidata seda navigeerimises?';
   @override
@@ -4803,6 +5011,12 @@ final class EstonianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Paki kohta. 0 ei näita uusi kaarte.';
+  @override
+  String get settingsSuspendLeeches => 'Peata probleemsed kaardid';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Kaart, mis on unustatud $lapses korda, märgitakse probleemseks; see '
+      'valik peatab selle ka.';
   @override
   String get settingsResetAllReviews => 'Lähtesta kõik kordamised';
   @override
@@ -4883,6 +5097,23 @@ final class EstonianStrings extends Strings {
   String get kanbanEmptyColumn => 'Selles veerus pole kaarte';
   @override
   String get kanbanEditCard => 'Muuda kaarti';
+  @override
+  String get kanbanSetLimit => 'Määra kaartide piir…';
+  @override
+  String get kanbanClearLimit => 'Eemalda piir';
+  @override
+  String get kanbanLimitHint => 'Kaartide arvu ülempiir veerus';
+  @override
+  String get kanbanCollapseColumn => 'Ahenda veerg';
+  @override
+  String get kanbanExpandColumn => 'Laienda veerg';
+  @override
+  String get kanbanUnsorted => 'Veeruta';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Lisa frontmatterisse loend columns:, et määrata tahvli veerud.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Ühelgi märkmel pole veel silti #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Ava $path';
   @override

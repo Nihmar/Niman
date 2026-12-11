@@ -220,6 +220,12 @@ final class JapaneseStrings extends Strings {
   @override
   String get spellCheckEmpty => 'スペルミスはありません。';
   @override
+  String get spellLanguageLabel => 'このノートの言語';
+  @override
+  String get spellLanguageAuto => 'ライブラリの言語';
+  @override
+  String get spellLanguageMissing => 'この言語の辞書がないため、ノートはチェックされません。';
+  @override
   String get spellCheckUnavailable => 'hunspell がこのシステムにインストールされていません。';
   @override
   String get spellCheckNoSuggestions => '候補なし';
@@ -647,6 +653,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get shortcutCloseTab => '現在のノートを閉じる';
   @override
+  String get shortcutReopenTab => '閉じたタブを開き直す';
+  @override
   String get shortcutNextTab => '次の開いているノート';
   @override
   String get shortcutPreviousTab => '前の開いているノート';
@@ -741,6 +749,8 @@ final class JapaneseStrings extends Strings {
   String get noteLoadLocked => '別のプログラムがこのノートを使用しています。少し待ってからもう一度お試しください。';
   @override
   String wordCount(int count) => '$count 語';
+  @override
+  String wordGoalTooltip(int count, int goal) => '語数の目標: $count / $goal';
   @override
   String get outlineTooltip => 'アウトライン';
   @override
@@ -1043,6 +1053,20 @@ final class JapaneseStrings extends Strings {
   @override
   String get replaceUnavailable => '現在置換は利用できません';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint => 'テキストのすべての出現を置換します（単語の途中も含む）';
+  @override
+  String get replaceRegexHint => r'式は 1 行ずつ読まれます。$1 でグループを挿入します';
+  @override
+  String replaceRegexInvalid(String message) => '正しい式ではありません: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      '式が空の文字列にもマッチし得るため、あらゆる場所を置換してしまいます。何らかの文字列にマッチする式にしてください';
+  @override
+  String replaceScopeCapped(int count) =>
+      '見つかった最初の $count 件のノートで: プレビューはここで止まりますが、置換はすべてのノートに及びます';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'ノート内で検索';
@@ -1090,6 +1114,44 @@ final class JapaneseStrings extends Strings {
   String get tagsNotesEmpty => 'このタグのノートはありません';
   @override
   String tagsNotesCapped(int limit) => '最初の $limit 件のみ表示 — タグを検索して絞り込みしてください';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'タグ名を変更';
+  @override
+  String get tagRenameField => '新しい名前';
+  @override
+  String tagRenameCount(int notes) => '$notes 件のノートが書き換えられます';
+  @override
+  String tagRenameMerge(String tag) => '#$tag は既にあります。2 つのタグが統合されます';
+  @override
+  String get tagRenameMergeAction => '統合';
+  @override
+  String get tagRenameInvalid => 'タグは文字、数字、_、- で構成し、階層は / で区切ります';
+  @override
+  String tagRenameDone(String tag, int notes) => '$notes 件のノートで #$tag に変更しました';
+  @override
+  String tagRenameFailed(int failed) => '（$failed 件は書き込めませんでした）';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      '見出し「$from」は「$to」になりました。$notes 件のノートのリンクを更新しますか？';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings 件の見出しが変更されました。$notes 件のノートのリンクを更新しますか？';
+  @override
+  String get headingLinksUpdate => 'リンクを更新';
+  @override
+  String headingLinksDone(int notes) => '$notes 件のノートのリンクを更新しました';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'リンクのない言及';
+  @override
+  String get unlinkedMentionsEmpty => 'リンクなしでこのノートの名前を書いている他のノートはありません';
+  @override
+  String get unlinkedMentionsLink => 'リンクする';
 
   // Link navigation (T-M3-07).
   @override
@@ -1639,6 +1701,12 @@ final class JapaneseStrings extends Strings {
       'Web ページからコピーしたテキストを Markdown として貼り付けます。このとき「Markdown '
       'として貼り付け」コマンドはプレーンテキストを貼り付けます。';
   @override
+  String get smartTypographyTitle => 'スマートタイポグラフィ';
+  @override
+  String get smartTypographySubtitle =>
+      '入力中に、直線の引用符がノートの言語に合った引用符に、-- がエヌダッシュに、--- がエムダッシュに、... '
+      'が三点リーダーに変わります。コード・数式・プロパティの中では変わりません。';
+  @override
   String get frontmatterShowRaw => '生の YAML';
   @override
   String get frontmatterShowFields => 'フィールド';
@@ -1741,6 +1809,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get copyPathAction => 'パスをコピー';
   @override
+  String get copyAsWikilinkAction => 'ウィキリンクとしてコピー';
+  @override
   String get sidePanelTooltip => 'サイドパネルの表示・非表示';
   @override
   String get historyAllVersions => 'すべてのバージョン';
@@ -1808,6 +1878,16 @@ final class JapaneseStrings extends Strings {
   String get journalDayStartSubtitle => '夜更かし? 04:00 にすると夜は前日のままです';
   @override
   String get journalRecent => '最近';
+  @override
+  String journalStreak(int days) => '連続日数: $days';
+  @override
+  String get journalOnThisDay => 'この日';
+  @override
+  String get journalWeeklyReview => '週間レビュー';
+  @override
+  String get journalTasksDone => '完了したタスク';
+  @override
+  String get journalWeekEmpty => '今週は何もありません';
   @override
   String get journalNoEntry => 'この日のエントリはありません';
   @override
@@ -1897,6 +1977,31 @@ final class JapaneseStrings extends Strings {
   String get notionImportTitle => 'Notion エクスポートを読み込む';
   @override
   String get notionImportFailed => 'Notion のエクスポートを読み込めませんでした';
+  @override
+  String get icsImportTitle => '.ics ファイルからイベントを読み込む';
+  @override
+  String get icsExportTitle => 'イベントを .ics ファイルに書き出す';
+  @override
+  String icsImported(int count) => '読み込んだイベント: $count';
+  @override
+  String icsDuplicates(int count) => 'すでにカレンダーにある: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      '日ごとに書き出した繰り返しイベント: $events（$lines 件のイベント）';
+  @override
+  String icsUnsupported(int count) => '最初の日だけ残した繰り返しイベント: $count';
+  @override
+  String icsSkipped(int count) => '除外: $count';
+  @override
+  String get icsImportFailed => 'そのファイルを読み込めませんでした';
+  @override
+  String icsExported(int count) => '書き出したイベント: $count';
+  @override
+  String get icsExportAll => 'すべてのイベント';
+  @override
+  String get icsExportRange => '期間を選ぶ…';
+  @override
+  String get icsExportQuestion => 'どのイベントを書き出しますか?';
   @override
   String dropRejected(String names) =>
       'ここで開けるのは Markdown ファイル、EPUB の本、フォルダーだけです：$names';
@@ -2061,6 +2166,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get exportFolderTitle => 'フォルダーをエクスポート…';
   @override
+  String get exportSelectionName => '選択';
+  @override
   String get exportLibraryTitle => 'ライブラリをエクスポート…';
   @override
   String get exportNoteTitle => 'ノートをエクスポート…';
@@ -2099,6 +2206,10 @@ final class JapaneseStrings extends Strings {
   String get exportPdfNoEngine =>
       'このマシンにはブラウザーが見つかりませんでした。ノートはページの画像として描画されるため、テキストの選択も検索もできず、'
       '長いノートほど時間がかかります。';
+  @override
+  String get lintFixAll => 'すべて修正';
+  @override
+  String get lintTooLong => 'このノートは長すぎて、ここではチェックできません。';
   @override
   String get formatNoteAlreadyTidy => 'ノートはすでに整っていました。';
   @override
@@ -2332,6 +2443,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get trashEmpty => 'ごみ箱は空です';
   @override
+  String get trashFilterHint => '名前で絞り込む';
+  @override
+  String get trashNoMatches => '一致するものはありません';
+  @override
   String get trashEmptyAction => 'ごみ箱を空にする';
   @override
   String get trashEmptyConfirm =>
@@ -2519,6 +2634,24 @@ final class JapaneseStrings extends Strings {
   @override
   String get historyOff => 'このライブラリでは履歴がオフです（設定、ごみ箱と履歴）。';
   @override
+  String get historyKeepAction => 'このバージョンを保持…';
+  @override
+  String get historyKeepTitle => 'このバージョンの名前';
+  @override
+  String historyKeptDone(String name) => '「$name」として保持しました';
+  @override
+  String get historyReasonKept => '手動で保持';
+  @override
+  String get historyKeptRelease => '保持をやめる';
+  @override
+  String get historyCompareTooltip => '2 つのバージョンを比較';
+  @override
+  String get historyCompareAction => '比較';
+  @override
+  String get historyComparePick => '比較する 2 つのバージョンを選んでください';
+  @override
+  String get historyCompareVersionsSubtitle => '古いバージョンから新しいバージョンへの変更点';
+  @override
   String get historyLoadFailed => '履歴を読み込めませんでした';
   @override
   String get historyCompareSubtitle => '現在のバージョンとの比較';
@@ -2699,6 +2832,20 @@ final class JapaneseStrings extends Strings {
   String get syncUrlRequired => 'サーバーのアドレスを入力';
   @override
   String get syncUrlHint => 'フォルダは作成済みである必要があります。サーバーに表示されるとおりにアドレスをコピーしてください。';
+  @override
+  String get syncBackendWebdav => 'WebDAV サーバー';
+  @override
+  String get syncBackendFolder => 'ローカルフォルダ';
+  @override
+  String get syncFolderLabel => 'フォルダ';
+  @override
+  String get syncFolderChoose => 'フォルダを選ぶ…';
+  @override
+  String get syncFolderHint =>
+      'このデバイス上のフォルダで、別のツール（Syncthing、Dropbox、OneDrive、Google '
+      'Drive）が同期を保っているもの。ライブラリはサーバーと同じようにこのフォルダと同期します。';
+  @override
+  String get syncFolderRequired => '先にフォルダを選んでください';
   @override
   String get syncHttpWarning => '暗号化されていない接続です。VPN 経由またはローカルネットワーク内なら問題ありません。';
   @override
@@ -3461,6 +3608,8 @@ final class JapaneseStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       '$line / $lines 行目。行番号、または 行:桁 を入力します。';
 
+  @override
+  String get commandInsertTemplate => 'テンプレートを挿入';
   @override
   String get commandInsertColumns => '段組みを挿入';
 
@@ -4408,6 +4557,35 @@ final class JapaneseStrings extends Strings {
   @override
   String get flashcardsEditCard => 'カードを編集';
   @override
+  String get highlightCardsAction => 'カードを作る';
+  @override
+  String get highlightCardsCommand => 'この本のハイライトからカードを作る…';
+  @override
+  String get highlightCardsTitle => 'ハイライトからのカード';
+  @override
+  String get highlightCardsCategory => 'デッキのカテゴリ';
+  @override
+  String get highlightCardsExisting => '既存のデッキ…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      '作成したカード: $made · 既にあった: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'そのノートはカードのデッキではありません';
+  @override
+  String get highlightCardsNone => 'カードにできるハイライトがありません';
+  @override
+  String get flashcardsSuspend => 'カードを保留する';
+  @override
+  String get flashcardsResume => 'カードを再開する';
+  @override
+  String get flashcardsBury => '明日まで見送る';
+  @override
+  String get flashcardsSuspended => '保留中';
+  @override
+  String get flashcardsBuried => '見送り中';
+  @override
+  String get flashcardsLeech => '苦手カード';
+  @override
   String get flashcardsSentence => '文';
   @override
   String get flashcardsEditNote =>
@@ -4482,6 +4660,18 @@ final class JapaneseStrings extends Strings {
   @override
   String get studyEmptyHint => 'type: flashcard のノートはカードのデッキです。';
   @override
+  String get studyStatsTitle => '統計';
+  @override
+  String get studyStatsForecast => '今後14日間の復習予定';
+  @override
+  String get studyStatsReviewed => '過去14日間に最後に復習したカード';
+  @override
+  String studyStatsRetention(int percent) => '記憶率: $percent%';
+  @override
+  String studyStatsStreak(int days) => '連続日数: $days';
+  @override
+  String get studyStatsToday => '今日';
+  @override
   String get studyOfferBody => '学習にはデッキが一覧表示されます。ナビゲーションに表示しますか？';
   @override
   String get studyOfferAction => '表示';
@@ -4489,6 +4679,11 @@ final class JapaneseStrings extends Strings {
   String get settingsNewCardsPerDay => '1 日の新規カード数';
   @override
   String get settingsNewCardsPerDayHint => 'デッキごと。0 で新規カードを表示しません。';
+  @override
+  String get settingsSuspendLeeches => '苦手カードを保留する';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      '$lapses回忘れたカードは苦手カードとして印が付き、このオプションでは保留にもされます。';
   @override
   String get settingsResetAllReviews => 'すべての学習をリセット';
   @override
@@ -4565,6 +4760,23 @@ final class JapaneseStrings extends Strings {
   String get kanbanEmptyColumn => 'この列にカードはありません';
   @override
   String get kanbanEditCard => 'カードを編集';
+  @override
+  String get kanbanSetLimit => 'カード数の上限を設定…';
+  @override
+  String get kanbanClearLimit => '上限を解除';
+  @override
+  String get kanbanLimitHint => '列のカード数の上限';
+  @override
+  String get kanbanCollapseColumn => '列を折りたたむ';
+  @override
+  String get kanbanExpandColumn => '列を展開';
+  @override
+  String get kanbanUnsorted => '列なし';
+  @override
+  String get kanbanQueryNoColumns =>
+      'ボードの列を決めるには、frontmatter に columns: のリストを追加してください。';
+  @override
+  String kanbanQueryEmpty(String tag) => '#$tag のタグが付いたノートはまだありません';
   @override
   String taskLinkOpenTooltip(String path) => '$path を開く';
   @override

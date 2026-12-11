@@ -241,6 +241,13 @@ final class DanishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Ingen stavefejl.';
   @override
+  String get spellLanguageLabel => 'Notens sprog';
+  @override
+  String get spellLanguageAuto => 'Bibliotekets sprog';
+  @override
+  String get spellLanguageMissing =>
+      'Ingen ordbog til dette sprog: noten kontrolleres ikke.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell er ikke installeret på dette system.';
   @override
@@ -685,6 +692,8 @@ final class DanishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Luk den aktuelle note';
   @override
+  String get shortcutReopenTab => 'Genåbn lukket fane';
+  @override
   String get shortcutNextTab => 'Næste åbne note';
   @override
   String get shortcutPreviousTab => 'Forrige åbne note';
@@ -786,6 +795,8 @@ final class DanishStrings extends Strings {
       'Et andet program bruger noten. Prøv igen om et øjeblik.';
   @override
   String wordCount(int count) => '$count ord';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Ordmål: $count / $goal';
   @override
   String get outlineTooltip => 'Oversigt';
   @override
@@ -1094,6 +1105,25 @@ final class DanishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Erstatning er ikke tilgængelig lige nu';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'hver forekomst af teksten erstattes, også inde i ord';
+  @override
+  String get replaceRegexHint =>
+      r'udtrykket læses linje for linje; $1 indsætter en gruppe';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Ikke et gyldigt udtryk: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Udtrykket kan matche ingen tekst og ville erstatte overalt: lad det '
+      'matche noget tekst';
+  @override
+  String replaceScopeCapped(int count) =>
+      'i de første $count fundne noter: forhåndsvisningen stopper der, '
+      'erstatningen når hver note';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Find i note';
@@ -1143,6 +1173,47 @@ final class DanishStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Kun de første $limit vises — søg taggen for at indsnævre';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Omdøb tag';
+  @override
+  String get tagRenameField => 'Nyt navn';
+  @override
+  String tagRenameCount(int notes) => '$notes note(r) omskrives';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag findes allerede: de to tags slås sammen';
+  @override
+  String get tagRenameMergeAction => 'Slå sammen';
+  @override
+  String get tagRenameInvalid =>
+      'Et tag består af bogstaver, cifre, _ og -, med / mellem delene';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Omdøbt til #$tag i $notes note(r)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed kunne ikke skrives)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Overskriften "$from" hedder nu "$to": opdatér linkene i $notes note(r)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings overskrifter er omdøbt: opdatér linkene i $notes note(r)?';
+  @override
+  String get headingLinksUpdate => 'Opdatér links';
+  @override
+  String headingLinksDone(int notes) => 'Links opdateret i $notes note(r)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Omtaler uden link';
+  @override
+  String get unlinkedMentionsEmpty => 'Ingen anden note nævner denne uden link';
+  @override
+  String get unlinkedMentionsLink => 'Link';
 
   // Link navigation (T-M3-07).
   @override
@@ -1732,6 +1803,13 @@ final class DanishStrings extends Strings {
       'Tekst kopieret fra en webside indsættes som Markdown. Kommandoen '
       '»Indsæt som Markdown« indsætter så ren tekst.';
   @override
+  String get smartTypographyTitle => 'Smart typografi';
+  @override
+  String get smartTypographySubtitle =>
+      'Når du skriver, bliver lige citationstegn typografiske efter '
+      'notens sprog, -- en bindestreg (en), --- en tankestreg (em) '
+      'og ... tre prikker. Aldrig i kode, formler eller egenskaber.';
+  @override
   String get frontmatterShowRaw => 'Rå YAML';
   @override
   String get frontmatterShowFields => 'Felter';
@@ -1839,6 +1917,8 @@ final class DanishStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiér sti';
   @override
+  String get copyAsWikilinkAction => 'Kopiér som wikilink';
+  @override
   String get sidePanelTooltip => 'Vis eller skjul sidepanelet';
   @override
   String get historyAllVersions => 'Alle versioner';
@@ -1911,6 +1991,16 @@ final class DanishStrings extends Strings {
       'Sent oppe? Kl. 04:00 hører natten stadig til dagen før';
   @override
   String get journalRecent => 'Seneste';
+  @override
+  String journalStreak(int days) => 'Stime i dage: $days';
+  @override
+  String get journalOnThisDay => 'På denne dag';
+  @override
+  String get journalWeeklyReview => 'Ugentlig oversigt';
+  @override
+  String get journalTasksDone => 'Udførte opgaver';
+  @override
+  String get journalWeekEmpty => 'Intet i denne uge';
   @override
   String get journalNoEntry => 'Intet indlæg for denne dag';
   @override
@@ -2007,6 +2097,33 @@ final class DanishStrings extends Strings {
   String get notionImportTitle => 'Importer Notion-eksport';
   @override
   String get notionImportFailed => 'Notion-eksporten kunne ikke importeres';
+  @override
+  String get icsImportTitle => 'Importér begivenheder fra en .ics-fil';
+  @override
+  String get icsExportTitle => 'Eksportér begivenheder som en .ics-fil';
+  @override
+  String icsImported(int count) => 'Importerede begivenheder: $count';
+  @override
+  String icsDuplicates(int count) => 'Allerede i kalenderen: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Gentagne begivenheder skrevet dag for dag: $events, som $lines '
+      'begivenheder';
+  @override
+  String icsUnsupported(int count) =>
+      'Gentagne begivenheder kun på første dag: $count';
+  @override
+  String icsSkipped(int count) => 'Udeladt: $count';
+  @override
+  String get icsImportFailed => 'Filen kunne ikke importeres';
+  @override
+  String icsExported(int count) => 'Eksporterede begivenheder: $count';
+  @override
+  String get icsExportAll => 'Alle begivenheder';
+  @override
+  String get icsExportRange => 'Vælg et tidsrum…';
+  @override
+  String get icsExportQuestion => 'Hvilke begivenheder skal eksporteres?';
   @override
   String dropRejected(String names) =>
       'Her åbnes kun Markdown-filer, EPUB-bøger og mapper: $names';
@@ -2183,6 +2300,8 @@ final class DanishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksportér mappe…';
   @override
+  String get exportSelectionName => 'Markering';
+  @override
   String get exportLibraryTitle => 'Eksportér bibliotek…';
   @override
   String get exportNoteTitle => 'Eksportér note…';
@@ -2228,6 +2347,11 @@ final class DanishStrings extends Strings {
       'Der blev ikke fundet nogen browser på denne maskine. Noten '
       'tegnes som et billede af siderne: teksten kan ikke markeres '
       'eller søges, og en lang note tager længere tid.';
+  @override
+  String get lintFixAll => 'Ret alt';
+  @override
+  String get lintTooLong =>
+      'Denne note er for lang til at blive kontrolleret her.';
   @override
   String get formatNoteAlreadyTidy => 'Noten var allerede ryddelig.';
   @override
@@ -2472,6 +2596,10 @@ final class DanishStrings extends Strings {
   @override
   String get trashEmpty => 'Affaldet er tomt';
   @override
+  String get trashFilterHint => 'Filtrér efter navn';
+  @override
+  String get trashNoMatches => 'Ingen resultater';
+  @override
   String get trashEmptyAction => 'Ryd affald';
   @override
   String get trashEmptyConfirm =>
@@ -2677,6 +2805,25 @@ final class DanishStrings extends Strings {
       'Historik er slået fra for dette bibliotek '
       '(Indstillinger, Affald og historik).';
   @override
+  String get historyKeepAction => 'Behold denne version…';
+  @override
+  String get historyKeepTitle => 'Behold versionen som';
+  @override
+  String historyKeptDone(String name) => 'Beholdt som "$name"';
+  @override
+  String get historyReasonKept => 'beholdt manuelt';
+  @override
+  String get historyKeptRelease => 'Behold ikke længere';
+  @override
+  String get historyCompareTooltip => 'Sammenlign to versioner';
+  @override
+  String get historyCompareAction => 'Sammenlign';
+  @override
+  String get historyComparePick => 'Vælg to versioner, der skal sammenlignes';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Hvad der er ændret fra den ældre til den nyere version';
+  @override
   String get historyLoadFailed => 'Kunne ikke læse historikken';
   @override
   String get historyCompareSubtitle => 'Sammenlignet med den aktuelle version';
@@ -2880,6 +3027,21 @@ final class DanishStrings extends Strings {
   String get syncUrlHint =>
       'Mappen skal findes. Kopiér adressen, som serveren viser '
       'den.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-server';
+  @override
+  String get syncBackendFolder => 'Lokal mappe';
+  @override
+  String get syncFolderLabel => 'Mappe';
+  @override
+  String get syncFolderChoose => 'Vælg en mappe…';
+  @override
+  String get syncFolderHint =>
+      'En mappe på denne enhed, som et andet værktøj holder synkroniseret — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteket synkroniseres '
+      'med den som med en server.';
+  @override
+  String get syncFolderRequired => 'Vælg først en mappe';
   @override
   String get syncHttpWarning =>
       'Ukrypteret forbindelse: fint over en VPN eller på dit '
@@ -3748,6 +3910,8 @@ final class DanishStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Linje $line af $lines. Skriv et linjenummer eller linje:kolonne.';
 
+  @override
+  String get commandInsertTemplate => 'Indsæt skabelon';
   @override
   String get commandInsertColumns => 'Indsæt kolonner';
 
@@ -4748,6 +4912,36 @@ final class DanishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Rediger kort';
   @override
+  String get highlightCardsAction => 'Lav et kort';
+  @override
+  String get highlightCardsCommand =>
+      'Lav kort af fremhævningerne i denne bog…';
+  @override
+  String get highlightCardsTitle => 'Kort af fremhævninger';
+  @override
+  String get highlightCardsCategory => 'Kortspillets kategori';
+  @override
+  String get highlightCardsExisting => 'Et eksisterende kortspil…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Kort lavet: $made · fandtes allerede: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Den note er ikke et kortspil';
+  @override
+  String get highlightCardsNone => 'Ingen fremhævninger at lave kort af';
+  @override
+  String get flashcardsSuspend => 'Sæt kortet på pause';
+  @override
+  String get flashcardsResume => 'Genoptag kortet';
+  @override
+  String get flashcardsBury => 'Udskyd til i morgen';
+  @override
+  String get flashcardsSuspended => 'På pause';
+  @override
+  String get flashcardsBuried => 'Udskudt';
+  @override
+  String get flashcardsLeech => 'Igle';
+  @override
   String get flashcardsSentence => 'Sætning';
   @override
   String get flashcardsEditNote =>
@@ -4828,6 +5022,18 @@ final class DanishStrings extends Strings {
   @override
   String get studyEmptyHint => 'En note med type: flashcard er et kortspil.';
   @override
+  String get studyStatsTitle => 'Statistik';
+  @override
+  String get studyStatsForecast => 'Til repetition de næste 14 dage';
+  @override
+  String get studyStatsReviewed => 'Kort sidst repeteret de seneste 14 dage';
+  @override
+  String studyStatsRetention(int percent) => 'Husket: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Stime i dage: $days';
+  @override
+  String get studyStatsToday => 'I dag';
+  @override
   String get studyOfferBody =>
       'Studér viser dine kortspil. Vis det i navigationen?';
   @override
@@ -4837,6 +5043,12 @@ final class DanishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Pr. kortspil. 0 viser ingen nye kort.';
+  @override
+  String get settingsSuspendLeeches => 'Sæt igler på pause';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Et kort, der er glemt $lapses gange, markeres som igle; denne '
+      'indstilling sætter det også på pause.';
   @override
   String get settingsResetAllReviews => 'Nulstil alle repetitioner';
   @override
@@ -4917,6 +5129,23 @@ final class DanishStrings extends Strings {
   String get kanbanEmptyColumn => 'Ingen kort i denne kolonne';
   @override
   String get kanbanEditCard => 'Rediger kort';
+  @override
+  String get kanbanSetLimit => 'Angiv kortgrænse…';
+  @override
+  String get kanbanClearLimit => 'Fjern grænsen';
+  @override
+  String get kanbanLimitHint => 'Højeste antal kort i kolonnen';
+  @override
+  String get kanbanCollapseColumn => 'Skjul kolonne';
+  @override
+  String get kanbanExpandColumn => 'Vis kolonne';
+  @override
+  String get kanbanUnsorted => 'Uden kolonne';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Tilføj en liste columns: i frontmatter for at angive tavlens kolonner.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Ingen note har endnu mærket #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Åbn $path';
   @override

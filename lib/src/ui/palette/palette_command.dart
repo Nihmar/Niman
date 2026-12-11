@@ -54,7 +54,8 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.exportNote ||
   AppCommand.recognizeText ||
   AppCommand.readAloud ||
-  AppCommand.closeTab => PaletteGroup.note,
+  AppCommand.closeTab ||
+  AppCommand.reopenClosedTab => PaletteGroup.note,
   AppCommand.togglePreview ||
   AppCommand.presentSlides ||
   AppCommand.presenterView ||
@@ -83,6 +84,8 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.convertListToMindMap ||
   AppCommand.moveToTasks ||
   AppCommand.pasteAsMarkdown ||
+  AppCommand.insertTemplate ||
+  AppCommand.markdownCheck ||
   AppCommand.moveLineUp ||
   AppCommand.moveLineDown ||
   AppCommand.duplicateLineUp ||
@@ -120,6 +123,8 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.exportLibrary ||
   AppCommand.convertEpub ||
   AppCommand.convertHtml ||
+  AppCommand.highlightCards ||
+  AppCommand.renameTag ||
   AppCommand.switchLibrary => PaletteGroup.library,
   AppCommand.journalToday ||
   AppCommand.journalPrevious ||
@@ -157,6 +162,7 @@ bool paletteAsks(AppCommand command) => switch (command) {
   AppCommand.exportLibrary ||
   AppCommand.convertEpub ||
   AppCommand.convertHtml ||
+  AppCommand.highlightCards ||
   AppCommand.openFile ||
   AppCommand.goToHeading ||
   AppCommand.goToLine ||

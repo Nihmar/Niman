@@ -46,6 +46,9 @@ go on.
   - `{"v":14,"t":<ms>,"r":"session","n":5120,"h":"<sha256>"}` keeps a
     version;
   - `{"pin":"syncBase","v":12}` moves a pin (`"v":null` releases it);
+    a pin named `kept:<name>` is a version a person kept by hand and named
+    (#1467, reason `kept`): rotation, which keeps at most `historyVersions`
+    unpinned versions, never drops it until the pin is released;
   - `{"drop":[3,4]}` rotates versions out.
 
   Folding the lines in order gives the `HistoryManifest` the rest of the

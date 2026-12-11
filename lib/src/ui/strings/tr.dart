@@ -235,6 +235,13 @@ final class TurkishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Yazım hatası yok.';
   @override
+  String get spellLanguageLabel => 'Notun dili';
+  @override
+  String get spellLanguageAuto => 'Kütüphanenin dilleri';
+  @override
+  String get spellLanguageMissing =>
+      'Bu dil için sözlük yok: not denetlenmiyor.';
+  @override
   String get spellCheckUnavailable => 'hunspell bu sistemde kurulu değil.';
   @override
   String get spellCheckNoSuggestions => 'Öneri yok';
@@ -679,6 +686,8 @@ final class TurkishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Geçerli notu kapat';
   @override
+  String get shortcutReopenTab => 'Kapatılan sekmeyi yeniden aç';
+  @override
   String get shortcutNextTab => 'Sonraki açık not';
   @override
   String get shortcutPreviousTab => 'Önceki açık not';
@@ -781,6 +790,9 @@ final class TurkishStrings extends Strings {
       'Başka bir program bu notu kullanıyor. Biraz sonra yeniden deneyin.';
   @override
   String wordCount(int count) => '$count kelime';
+  @override
+  String wordGoalTooltip(int count, int goal) =>
+      'Sözcük hedefi: $count / $goal';
   @override
   String get outlineTooltip => 'İçerik';
   @override
@@ -1089,6 +1101,25 @@ final class TurkishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Değiştirme şu an kullanılamıyor';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'metnin her geçişi değiştirilir, sözcüklerin içinde de';
+  @override
+  String get replaceRegexHint =>
+      r'ifade satır satır okunur; $1 bir grubu ekler';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Geçerli bir ifade değil: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'İfade hiçbir metinle eşleşmeyebilir ve her yeri değiştirirdi: bir '
+      'metinle eşleşecek şekilde düzenleyin';
+  @override
+  String replaceScopeCapped(int count) =>
+      'bulunan ilk $count notta: önizleme orada durur, değiştirme her nota '
+      'ulaşır';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override
@@ -1139,6 +1170,49 @@ final class TurkishStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Sadece ilk $limit gösteriliyor — daraltmak için etiketi arayın';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Etiketi yeniden adlandır';
+  @override
+  String get tagRenameField => 'Yeni ad';
+  @override
+  String tagRenameCount(int notes) => '$notes not yeniden yazılacak';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag zaten var: iki etiket birleştirilecek';
+  @override
+  String get tagRenameMergeAction => 'Birleştir';
+  @override
+  String get tagRenameInvalid =>
+      'Etiket harflerden, rakamlardan, _ ve - işaretlerinden oluşur; bölümler arasında / bulunur';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      '$notes notta #$tag olarak yeniden adlandırıldı';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed yazılamadı)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      '"$from" başlığı artık "$to": bağlantılar $notes notta güncellensin mi?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings başlık yeniden adlandırıldı: bağlantılar $notes notta '
+      'güncellensin mi?';
+  @override
+  String get headingLinksUpdate => 'Bağlantıları güncelle';
+  @override
+  String headingLinksDone(int notes) => 'Bağlantılar $notes notta güncellendi';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Bağlantısız anmalar';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Başka hiçbir not bunu bağlantısız anmıyor';
+  @override
+  String get unlinkedMentionsLink => 'Bağla';
 
   // Link navigation (T-M3-07).
   @override
@@ -1724,6 +1798,14 @@ final class TurkishStrings extends Strings {
       ' '
       '“Markdown olarak yapıştır” komutu bu durumda düz metni yapıştırır.';
   @override
+  String get smartTypographyTitle => 'Akıllı tipografi';
+  @override
+  String get smartTypographySubtitle =>
+      'Yazarken düz tırnaklar notun diline göre tipografik '
+      'tırnaklara, -- kısa çizgiye (en), --- uzun çizgiye (em) ve '
+      '... üç noktaya dönüşür. Kodda, formüllerde ve özelliklerde '
+      'asla.';
+  @override
   String get frontmatterShowRaw => 'Ham YAML';
   @override
   String get frontmatterShowFields => 'Alanlar';
@@ -1829,6 +1911,8 @@ final class TurkishStrings extends Strings {
   @override
   String get copyPathAction => 'Yolu kopyala';
   @override
+  String get copyAsWikilinkAction => 'Wikilink olarak kopyala';
+  @override
   String get sidePanelTooltip => 'Yan paneli göster veya gizle';
   @override
   String get historyAllVersions => 'Tüm sürümler';
@@ -1901,6 +1985,16 @@ final class TurkishStrings extends Strings {
       "Geç mi yatıyorsun? 04:00'te gece bir önceki güne sayılır";
   @override
   String get journalRecent => 'Son girdiler';
+  @override
+  String journalStreak(int days) => 'Gün olarak seri: $days';
+  @override
+  String get journalOnThisDay => 'Bu günde';
+  @override
+  String get journalWeeklyReview => 'Haftalık gözden geçirme';
+  @override
+  String get journalTasksDone => 'Tamamlanan görevler';
+  @override
+  String get journalWeekEmpty => 'Bu hafta hiçbir şey yok';
   @override
   String get journalNoEntry => 'Bu gün için girdi yok';
   @override
@@ -1998,6 +2092,32 @@ final class TurkishStrings extends Strings {
   String get notionImportTitle => 'Notion dışa aktarımını içe aktar';
   @override
   String get notionImportFailed => 'Notion dışa aktarımı içe aktarılamadı';
+  @override
+  String get icsImportTitle => 'Olayları bir .ics dosyasından içe aktar';
+  @override
+  String get icsExportTitle => 'Olayları .ics dosyası olarak dışa aktar';
+  @override
+  String icsImported(int count) => 'İçe aktarılan olaylar: $count';
+  @override
+  String icsDuplicates(int count) => 'Takvimde zaten var: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Gün gün yazılan yinelenen olaylar: $events, toplam $lines olay';
+  @override
+  String icsUnsupported(int count) =>
+      'Yalnızca ilk günde tutulan yinelenen olaylar: $count';
+  @override
+  String icsSkipped(int count) => 'Dışarıda bırakılan: $count';
+  @override
+  String get icsImportFailed => 'Bu dosya içe aktarılamadı';
+  @override
+  String icsExported(int count) => 'Dışa aktarılan olaylar: $count';
+  @override
+  String get icsExportAll => 'Tüm olaylar';
+  @override
+  String get icsExportRange => 'Bir aralık seç…';
+  @override
+  String get icsExportQuestion => 'Hangi olaylar dışa aktarılsın?';
   @override
   String dropRejected(String names) =>
       'Burada yalnızca Markdown dosyaları, EPUB kitapları ve klasörler '
@@ -2177,6 +2297,8 @@ final class TurkishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Klasörü dışa aktar…';
   @override
+  String get exportSelectionName => 'Seçim';
+  @override
   String get exportLibraryTitle => 'Kitaplığı dışa aktar…';
   @override
   String get exportNoteTitle => 'Notu dışa aktar…';
@@ -2221,6 +2343,10 @@ final class TurkishStrings extends Strings {
       'Bu makinede tarayıcı bulunamadı. Not, sayfaların görüntüsü '
       'olarak çizilir: metin ne seçilebilir ne aranabilir ve uzun '
       'bir not daha uzun sürer.';
+  @override
+  String get lintFixAll => 'Tümünü düzelt';
+  @override
+  String get lintTooLong => 'Bu not burada denetlenemeyecek kadar uzun.';
   @override
   String get formatNoteAlreadyTidy => 'Not zaten düzenliydi.';
   @override
@@ -2465,6 +2591,10 @@ final class TurkishStrings extends Strings {
   @override
   String get trashEmpty => 'Çöp kutusu boş';
   @override
+  String get trashFilterHint => 'Ada göre süz';
+  @override
+  String get trashNoMatches => 'Eşleşme yok';
+  @override
   String get trashEmptyAction => 'Çöp kutusunu boşalt';
   @override
   String get trashEmptyConfirm =>
@@ -2668,6 +2798,25 @@ final class TurkishStrings extends Strings {
   String get historyOff =>
       'Bu kütüphanede geçmiş kapalı (Ayarlar, Çöp kutusu ve kronoloji).';
   @override
+  String get historyKeepAction => 'Bu sürümü sakla…';
+  @override
+  String get historyKeepTitle => 'Sürümü şu adla sakla';
+  @override
+  String historyKeptDone(String name) => '"$name" olarak saklandı';
+  @override
+  String get historyReasonKept => 'elle saklandı';
+  @override
+  String get historyKeptRelease => 'Saklamayı bırak';
+  @override
+  String get historyCompareTooltip => 'İki sürümü karşılaştır';
+  @override
+  String get historyCompareAction => 'Karşılaştır';
+  @override
+  String get historyComparePick => 'Karşılaştırmak için iki sürüm seçin';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Eski sürümden yeni sürüme neyin değiştiği';
+  @override
   String get historyLoadFailed => 'Geçmiş okunamadı';
   @override
   String get historyCompareSubtitle => 'Geçerli sürümle karşılaştırıldı';
@@ -2865,6 +3014,21 @@ final class TurkishStrings extends Strings {
   String get syncUrlHint =>
       'Klasör mevcut olmalı. Adresi sunucunun gösterdiği gibi '
       'kopyalayın.';
+  @override
+  String get syncBackendWebdav => 'WebDAV sunucusu';
+  @override
+  String get syncBackendFolder => 'Yerel klasör';
+  @override
+  String get syncFolderLabel => 'Klasör';
+  @override
+  String get syncFolderChoose => 'Bir klasör seç…';
+  @override
+  String get syncFolderHint =>
+      'Bu cihazdaki, başka bir aracın eşitlenmiş tuttuğu bir klasör — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Kitaplık onunla bir '
+      'sunucuyla olduğu gibi eşitlenir.';
+  @override
+  String get syncFolderRequired => 'Önce bir klasör seçin';
   @override
   String get syncHttpWarning =>
       'Şifrelenmemiş bağlantı: VPN üzerinden veya yerel ağda '
@@ -3725,6 +3889,8 @@ final class TurkishStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Satır $line / $lines. Bir satır numarası veya satır:sütun yazın.';
 
+  @override
+  String get commandInsertTemplate => 'Şablon ekle';
   @override
   String get commandInsertColumns => 'Sütun ekle';
 
@@ -4731,6 +4897,35 @@ final class TurkishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Kartı düzenle';
   @override
+  String get highlightCardsAction => 'Kart oluştur';
+  @override
+  String get highlightCardsCommand => 'Bu kitabın vurgularından kart oluştur…';
+  @override
+  String get highlightCardsTitle => 'Vurgulardan kartlar';
+  @override
+  String get highlightCardsCategory => 'Destenin kategorisi';
+  @override
+  String get highlightCardsExisting => 'Mevcut bir deste…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Oluşturulan kartlar: $made · zaten vardı: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Bu not bir kart destesi değil';
+  @override
+  String get highlightCardsNone => 'Karta dönüştürülecek vurgu yok';
+  @override
+  String get flashcardsSuspend => 'Kartı askıya al';
+  @override
+  String get flashcardsResume => 'Kartı sürdür';
+  @override
+  String get flashcardsBury => 'Yarına ertele';
+  @override
+  String get flashcardsSuspended => 'Askıda';
+  @override
+  String get flashcardsBuried => 'Ertelendi';
+  @override
+  String get flashcardsLeech => 'Sülük';
+  @override
   String get flashcardsSentence => 'Cümle';
   @override
   String get flashcardsEditNote =>
@@ -4812,6 +5007,18 @@ final class TurkishStrings extends Strings {
   String get studyEmptyHint =>
       'type: flashcard içeren bir not bir kart destesidir.';
   @override
+  String get studyStatsTitle => 'İstatistikler';
+  @override
+  String get studyStatsForecast => 'Önümüzdeki 14 günde tekrarlanacaklar';
+  @override
+  String get studyStatsReviewed => 'Son 14 günde en son tekrarlanan kartlar';
+  @override
+  String studyStatsRetention(int percent) => 'Hatırlanan: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Gün olarak seri: $days';
+  @override
+  String get studyStatsToday => 'Bugün';
+  @override
   String get studyOfferBody =>
       'Çalışma destelerini gösterir. Gezinmede gösterilsin mi?';
   @override
@@ -4821,6 +5028,12 @@ final class TurkishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Deste başına. 0 yeni kart göstermez.';
+  @override
+  String get settingsSuspendLeeches => 'Sülükleri askıya al';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      '$lapses kez unutulan kart sülük olarak işaretlenir; bu seçenek onu '
+      'ayrıca askıya alır.';
   @override
   String get settingsResetAllReviews => 'Tüm tekrarları sıfırla';
   @override
@@ -4900,6 +5113,24 @@ final class TurkishStrings extends Strings {
   String get kanbanEmptyColumn => 'Bu sütunda kart yok';
   @override
   String get kanbanEditCard => 'Kartı düzenle';
+  @override
+  String get kanbanSetLimit => 'Kart sınırını ayarla…';
+  @override
+  String get kanbanClearLimit => 'Sınırı kaldır';
+  @override
+  String get kanbanLimitHint => 'Sütundaki en çok kart sayısı';
+  @override
+  String get kanbanCollapseColumn => 'Sütunu daralt';
+  @override
+  String get kanbanExpandColumn => 'Sütunu genişlet';
+  @override
+  String get kanbanUnsorted => 'Sütunsuz';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Panonun sütunlarını belirlemek için frontmatter içine columns: '
+      'listesi ekleyin.';
+  @override
+  String kanbanQueryEmpty(String tag) => 'Henüz hiçbir notta #$tag etiketi yok';
   @override
   String taskLinkOpenTooltip(String path) => '$path dosyasını aç';
   @override

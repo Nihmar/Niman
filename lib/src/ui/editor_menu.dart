@@ -22,7 +22,8 @@ typedef MenuCommand = MarkdownEdit Function(String text, TextSelection sel);
 /// (#531), which a phone shows right after the clipboard's Paste — as Paste
 /// as text with
 /// [pastesPlain], the library converting HTML on every paste (#1397).
-/// [onMoveToTasks], when there is
+/// [onInsertTemplate], when there is one, is Insert template (#1466), in the
+/// Insert submenu. [onMoveToTasks], when there is
 /// one, offers Move to tasks (#1152) first, on the checkbox items [moves]
 /// finds under the selection: greyed with its reason where they all have
 /// sub-items, and left out where there are none. [lookUp], when there is
@@ -41,6 +42,7 @@ ContextMenuPart editorMenu({
   VoidCallback? onPasteMarkdown,
   bool pastesPlain = false,
   VoidCallback? onMoveToTasks,
+  VoidCallback? onInsertTemplate,
   MoveAvailability moves = MoveAvailability.none,
   ContextMenuAction? lookUp,
 }) {
@@ -328,6 +330,13 @@ ContextMenuPart editorMenu({
               icon: ToolbarItem.diagram.icon,
               onPressed: onDiagram,
             ),
+            if (onInsertTemplate != null)
+              ContextMenuAction(
+                id: 'menu-insert-template',
+                label: AppStrings.commandInsertTemplate,
+                icon: Icons.note_add_outlined,
+                onPressed: onInsertTemplate,
+              ),
             command(
               'rule',
               AppStrings.insertRule,

@@ -50,8 +50,12 @@ void showExportProgress(
   );
   overlay.insert(card);
   void remove(Object? _) {
-    if (card.mounted) card.remove();
-    card.dispose();
+    // Out of the overlay whether or not a frame has built it: an export over
+    // before the next frame leaves an entry that is in the overlay's list and
+    // not yet mounted, and one still in it cannot be disposed.
+    card
+      ..remove()
+      ..dispose();
   }
 
   unawaited(done.then(remove, onError: remove));

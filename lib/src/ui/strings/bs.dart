@@ -243,6 +243,13 @@ final class BosnianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nema grešaka u pravopisu.';
   @override
+  String get spellLanguageLabel => 'Jezik bilješke';
+  @override
+  String get spellLanguageAuto => 'Jezici biblioteke';
+  @override
+  String get spellLanguageMissing =>
+      'Nema rječnika za ovaj jezik: bilješka se ne provjerava.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell nije instaliran na ovom sistemu.';
   @override
@@ -690,6 +697,8 @@ final class BosnianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zatvori trenutnu bilješku';
   @override
+  String get shortcutReopenTab => 'Ponovo otvori zatvorenu karticu';
+  @override
   String get shortcutNextTab => 'Sljedeća otvorena bilješka';
   @override
   String get shortcutPreviousTab => 'Prethodna otvorena bilješka';
@@ -794,6 +803,8 @@ final class BosnianStrings extends Strings {
   @override
   String wordCount(int count) =>
       count % 10 == 1 && count % 100 != 11 ? '$count riječ' : '$count riječi';
+  @override
+  String wordGoalTooltip(int count, int goal) => 'Cilj riječi: $count / $goal';
   @override
   String get outlineTooltip => 'Sadržaj';
   @override
@@ -1102,6 +1113,23 @@ final class BosnianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Zamjena trenutno nije dostupna';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'zamjenjuje se svako pojavljivanje teksta, i unutar riječi';
+  @override
+  String get replaceRegexHint => r'izraz se čita red po red; $1 umeće grupu';
+  @override
+  String replaceRegexInvalid(String message) => 'Nevažeći izraz: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Izraz se može poklapati s praznim tekstom i zamjenjivao bi svugdje: '
+      'neka se poklapa s nekim tekstom';
+  @override
+  String replaceScopeCapped(int count) =>
+      'u prvih $count pronađenih bilješki: pregled staje tu, zamjena obuhvata '
+      'svaku bilješku';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override
@@ -1152,6 +1180,48 @@ final class BosnianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Navedeno je samo prvih $limit — pretražite oznaku da suzite';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Preimenuj oznaku';
+  @override
+  String get tagRenameField => 'Novo ime';
+  @override
+  String tagRenameCount(int notes) => 'Bit će prepisano bilješki: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag već postoji: obje oznake bit će spojene';
+  @override
+  String get tagRenameMergeAction => 'Spoji';
+  @override
+  String get tagRenameInvalid =>
+      'Oznaka se sastoji od slova, cifara, _ i -, s / između dijelova';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Preimenovano u #$tag u bilješkama: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (nije moguće zapisati: $failed)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Naslov "$from" sada je "$to": ažurirati veze u bilješkama: $notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Preimenovani naslovi ($headings): ažurirati veze u bilješkama: $notes?';
+  @override
+  String get headingLinksUpdate => 'Ažuriraj veze';
+  @override
+  String headingLinksDone(int notes) => 'Veze ažurirane u bilješkama: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Spominjanja bez veze';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Nijedna druga bilješka ne spominje ovu bez veze';
+  @override
+  String get unlinkedMentionsLink => 'Poveži';
 
   // Link navigation (T-M3-07).
   @override
@@ -1740,6 +1810,13 @@ final class BosnianStrings extends Strings {
       'Tekst kopiran s web stranice zalijepi se kao Markdown. Naredba '
       '„Zalijepi kao Markdown“ tada lijepi običan tekst.';
   @override
+  String get smartTypographyTitle => 'Pametna tipografija';
+  @override
+  String get smartTypographySubtitle =>
+      'Tokom kucanja ravni navodnici postaju tipografski prema '
+      'jeziku bilješke, -- postaje polucrta, --- crta, a ... tri '
+      'tačke. Nikad u kodu, formulama ili svojstvima.';
+  @override
   String get frontmatterShowRaw => 'Sirovi YAML';
   @override
   String get frontmatterShowFields => 'Polja';
@@ -1848,6 +1925,8 @@ final class BosnianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiraj putanju';
   @override
+  String get copyAsWikilinkAction => 'Kopiraj kao wikilink';
+  @override
   String get sidePanelTooltip => 'Prikaži ili sakrij bočnu ploču';
   @override
   String get historyAllVersions => 'Sve verzije';
@@ -1920,6 +1999,16 @@ final class BosnianStrings extends Strings {
       'Kasno liježeš? U 04:00 noć ostaje na prethodnom danu';
   @override
   String get journalRecent => 'Nedavno';
+  @override
+  String journalStreak(int days) => 'Niz u danima: $days';
+  @override
+  String get journalOnThisDay => 'Na današnji dan';
+  @override
+  String get journalWeeklyReview => 'Sedmični pregled';
+  @override
+  String get journalTasksDone => 'Završeni zadaci';
+  @override
+  String get journalWeekEmpty => 'Ništa ove sedmice';
   @override
   String get journalNoEntry => 'Nema unosa za ovaj dan';
   @override
@@ -2019,6 +2108,32 @@ final class BosnianStrings extends Strings {
   String get notionImportTitle => 'Uvezi Notion izvoz';
   @override
   String get notionImportFailed => 'Notion izvoz se nije mogao uvesti';
+  @override
+  String get icsImportTitle => 'Uvoz događaja iz .ics datoteke';
+  @override
+  String get icsExportTitle => 'Izvoz događaja kao .ics datoteke';
+  @override
+  String icsImported(int count) => 'Uvezeno događaja: $count';
+  @override
+  String icsDuplicates(int count) => 'Već u kalendaru: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Ponavljajući događaji ispisani dan po dan: $events, kao $lines događaja';
+  @override
+  String icsUnsupported(int count) =>
+      'Ponavljajući događaji samo prvog dana: $count';
+  @override
+  String icsSkipped(int count) => 'Izostavljeno: $count';
+  @override
+  String get icsImportFailed => 'Ova datoteka se nije mogla uvesti';
+  @override
+  String icsExported(int count) => 'Izvezeno događaja: $count';
+  @override
+  String get icsExportAll => 'Svi događaji';
+  @override
+  String get icsExportRange => 'Odaberi raspon…';
+  @override
+  String get icsExportQuestion => 'Koje događaje izvesti?';
   @override
   String dropRejected(String names) =>
       'Ovdje se otvaraju samo Markdown datoteke, EPUB knjige i folderi: $names';
@@ -2196,6 +2311,8 @@ final class BosnianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Izvezi fasciklu…';
   @override
+  String get exportSelectionName => 'Odabrano';
+  @override
   String get exportLibraryTitle => 'Izvezi biblioteku…';
   @override
   String get exportNoteTitle => 'Izvezi bilješku…';
@@ -2240,6 +2357,10 @@ final class BosnianStrings extends Strings {
       'Na ovom računaru nije pronađen pretraživač. Bilješka se crta '
       'kao slika stranica: tekst se ne može označiti ni '
       'pretraživati, a duga bilješka traje duže.';
+  @override
+  String get lintFixAll => 'Ispravi sve';
+  @override
+  String get lintTooLong => 'Ova bilješka je predugačka za provjeru ovdje.';
   @override
   String get formatNoteAlreadyTidy => 'Bilješka je već bila posložena.';
   @override
@@ -2484,6 +2605,10 @@ final class BosnianStrings extends Strings {
   @override
   String get trashEmpty => 'Korpa je prazna';
   @override
+  String get trashFilterHint => 'Filtriraj po imenu';
+  @override
+  String get trashNoMatches => 'Nema podudaranja';
+  @override
   String get trashEmptyAction => 'Isprazni korpu';
   @override
   String get trashEmptyConfirm =>
@@ -2700,6 +2825,25 @@ final class BosnianStrings extends Strings {
       'Historija je isključena za ovu biblioteku '
       '(Podešavanja, Korpa i hronologija).';
   @override
+  String get historyKeepAction => 'Zadrži ovu verziju…';
+  @override
+  String get historyKeepTitle => 'Zadrži verziju kao';
+  @override
+  String historyKeptDone(String name) => 'Zadržano kao "$name"';
+  @override
+  String get historyReasonKept => 'zadržano ručno';
+  @override
+  String get historyKeptRelease => 'Prestani zadržavati';
+  @override
+  String get historyCompareTooltip => 'Uporedi dvije verzije';
+  @override
+  String get historyCompareAction => 'Uporedi';
+  @override
+  String get historyComparePick => 'Odaberite dvije verzije za poređenje';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Šta se promijenilo od starije do novije verzije';
+  @override
   String get historyLoadFailed => 'Historija se ne može pročitati';
   @override
   String get historyCompareSubtitle => 'U poređenju s trenutnom verzijom';
@@ -2900,6 +3044,21 @@ final class BosnianStrings extends Strings {
   String get syncUrlHint =>
       'Mapa mora postojati. Kopiraj adresu onako kako je server '
       'prikazuje.';
+  @override
+  String get syncBackendWebdav => 'WebDAV server';
+  @override
+  String get syncBackendFolder => 'Lokalni folder';
+  @override
+  String get syncFolderLabel => 'Folder';
+  @override
+  String get syncFolderChoose => 'Odaberi folder…';
+  @override
+  String get syncFolderHint =>
+      'Folder na ovom uređaju koji druga aplikacija drži sinhronizovanim — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteka se s njim '
+      'sinhronizuje kao sa serverom.';
+  @override
+  String get syncFolderRequired => 'Prvo odaberite folder';
   @override
   String get syncHttpWarning =>
       'Nešifrovana veza: u redu preko VPN-a ili u tvojoj '
@@ -3796,6 +3955,8 @@ final class BosnianStrings extends Strings {
   String goToLineHint(int line, int lines) =>
       'Red $line od $lines. Upišite broj reda ili red:kolona.';
 
+  @override
+  String get commandInsertTemplate => 'Umetni predložak';
   @override
   String get commandInsertColumns => 'Umetni kolone';
 
@@ -4791,6 +4952,36 @@ final class BosnianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Uredi karticu';
   @override
+  String get highlightCardsAction => 'Napravi karticu';
+  @override
+  String get highlightCardsCommand =>
+      'Napravi kartice od istaknutog u ovoj knjizi…';
+  @override
+  String get highlightCardsTitle => 'Kartice od istaknutog';
+  @override
+  String get highlightCardsCategory => 'Kategorija špila';
+  @override
+  String get highlightCardsExisting => 'Postojeći špil…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Napravljeno kartica: $made · već postoje: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ta bilješka nije špil kartica';
+  @override
+  String get highlightCardsNone => 'Nema istaknutog za kartice';
+  @override
+  String get flashcardsSuspend => 'Suspenduj karticu';
+  @override
+  String get flashcardsResume => 'Nastavi karticu';
+  @override
+  String get flashcardsBury => 'Odgodi do sutra';
+  @override
+  String get flashcardsSuspended => 'Suspendirana';
+  @override
+  String get flashcardsBuried => 'Odgođena';
+  @override
+  String get flashcardsLeech => 'Pijavica';
+  @override
   String get flashcardsSentence => 'Rečenica';
   @override
   String get flashcardsEditNote =>
@@ -4870,6 +5061,19 @@ final class BosnianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Bilješka s type: flashcard je špil kartica.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Za ponavljanje u narednih 14 dana';
+  @override
+  String get studyStatsReviewed =>
+      'Kartice posljednji put ponovljene u proteklih 14 dana';
+  @override
+  String studyStatsRetention(int percent) => 'Zapamćeno: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Niz u danima: $days';
+  @override
+  String get studyStatsToday => 'Danas';
+  @override
   String get studyOfferBody =>
       'Učenje prikazuje vaše špilove. Prikazati ga u navigaciji?';
   @override
@@ -4879,6 +5083,12 @@ final class BosnianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Po špilu. 0 ne prikazuje nove kartice.';
+  @override
+  String get settingsSuspendLeeches => 'Suspenduj pijavice';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Kartica zaboravljena $lapses puta označava se kao pijavica; ova opcija '
+      'je i suspenduje.';
   @override
   String get settingsResetAllReviews => 'Poništi sva ponavljanja';
   @override
@@ -4960,6 +5170,24 @@ final class BosnianStrings extends Strings {
   String get kanbanEmptyColumn => 'Nema kartica u ovoj koloni';
   @override
   String get kanbanEditCard => 'Uredi karticu';
+  @override
+  String get kanbanSetLimit => 'Postavi ograničenje kartica…';
+  @override
+  String get kanbanClearLimit => 'Ukloni ograničenje';
+  @override
+  String get kanbanLimitHint => 'Najviše kartica u koloni';
+  @override
+  String get kanbanCollapseColumn => 'Sažmi kolonu';
+  @override
+  String get kanbanExpandColumn => 'Proširi kolonu';
+  @override
+  String get kanbanUnsorted => 'Bez kolone';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Dodajte popis columns: u frontmatter da odredite kolone ploče.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Nijedna bilješka još nema oznaku #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Otvori $path';
   @override

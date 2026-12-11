@@ -83,6 +83,95 @@ void main() {
     expect(shared, isEmpty);
   });
 
+  // #1458: Reveal in tree ships with a key on every layout, and no other
+  // command or formatting key sits on it.
+  test('Reveal in tree is on Ctrl/Cmd+Shift+R, which nothing else has', () {
+    for (final platform in [TargetPlatform.windows, TargetPlatform.macOS]) {
+      debugDefaultTargetPlatformOverride = platform;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      final keys = KeyMap.defaultOf(AppCommand.revealInTree)!;
+      expect(keys.trigger, LogicalKeyboardKey.keyR, reason: '$platform');
+      expect(keys.shift, isTrue);
+      expect(
+        platform == TargetPlatform.macOS ? keys.meta : keys.control,
+        isTrue,
+        reason: '$platform',
+      );
+      expect(KeyMap.defaults.commandsOn(keys), [AppCommand.revealInTree]);
+      for (final editor in editorShortcutDefaults.values) {
+        expect(
+          KeyMap.sameKeys(keys, hostKeys(editor)),
+          isFalse,
+          reason: '$platform',
+        );
+      }
+    }
+  });
+
+  // #1452: the browsers' key for Reopen closed tab, which typewriter mode
+  // gave up for Ctrl/Cmd+Shift+Y.
+  test(
+    'Reopen closed tab is on Ctrl/Cmd+Shift+T, typewriter on Ctrl+Shift+Y',
+    () {
+      for (final platform in [TargetPlatform.windows, TargetPlatform.macOS]) {
+        debugDefaultTargetPlatformOverride = platform;
+        addTearDown(() => debugDefaultTargetPlatformOverride = null);
+        final mac = platform == TargetPlatform.macOS;
+        final keys = KeyMap.defaultOf(AppCommand.reopenClosedTab)!;
+        expect(keys.trigger, LogicalKeyboardKey.keyT, reason: '$platform');
+        expect(keys.shift, isTrue);
+        expect(mac ? keys.meta : keys.control, isTrue, reason: '$platform');
+        expect(KeyMap.defaults.commandsOn(keys), [AppCommand.reopenClosedTab]);
+        final typewriter = KeyMap.defaultOf(AppCommand.typewriterMode)!;
+        expect(
+          typewriter.trigger,
+          LogicalKeyboardKey.keyY,
+          reason: '$platform',
+        );
+        expect(typewriter.alt, isFalse);
+        expect(typewriter.shift, isTrue);
+        expect(mac ? typewriter.meta : typewriter.control, isTrue);
+        expect(KeyMap.defaults.commandsOn(typewriter), [
+          AppCommand.typewriterMode,
+        ]);
+      }
+    },
+  );
+
+  // Ctrl+Y is redo in the editors; Ctrl+Shift+Y is a chord of its own, which
+  // an activator tells apart by its modifiers.
+  testWidgets('Ctrl+Shift+Y switches typewriter mode and does not redo', (
+    tester,
+  ) async {
+    var redone = 0;
+    var typewriter = 0;
+    await tester.pumpWidget(
+      CallbackShortcuts(
+        bindings: {
+          const SingleActivator(LogicalKeyboardKey.keyY, control: true): () =>
+              redone++,
+          hostKeys(KeyMap.defaultOf(AppCommand.typewriterMode)!): () =>
+              typewriter++,
+        },
+        child: const Focus(autofocus: true, child: SizedBox()),
+      ),
+    );
+    await tester.pump();
+
+    Future<void> chord({required bool shift}) async {
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      if (shift) await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyY);
+      if (shift) await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    }
+
+    await chord(shift: true);
+    expect((redone, typewriter), (0, 1));
+    await chord(shift: false);
+    expect((redone, typewriter), (1, 1));
+  });
+
   test('every command has a non-empty label', () {
     for (final command in AppCommand.values) {
       expect(appCommandLabel(command), isNotEmpty, reason: command.name);

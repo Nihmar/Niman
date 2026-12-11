@@ -14,24 +14,30 @@ import 'package:niman/src/ui/recurrence_words.dart';
 import 'package:niman/src/ui/todo_section_label.dart';
 import 'package:niman/src/widget/widget_payload.dart';
 import 'package:niman/src/widget/widget_theme.dart';
+import 'package:niman/src/widget/widget_todo_filter.dart';
 
 /// The tap-URI query key carrying the language id the payload's labels
 /// were written in (`lg`), so the background re-push words them the same.
 const String widgetLanguageParam = 'lg';
 
-/// The payload of [snapshot] for the widget of the library at
+/// The payload of [all] for the widget of the library at
 /// [libraryPath].
 ///
 /// Headings are written in the language in use ([AppLanguages.resolved]);
 /// the background isolate that re-pushes after a toggle does not start
 /// the app, so it first adopts the language the tap carried
 /// ([applyWidgetLanguage]). [today] is injected in tests.
+///
+/// A widget with a [filter] (#1488) shows the open tasks carrying every one
+/// of its tokens, and its count says how many those are.
 String buildTodoWidgetPayload(
-  TodoSnapshot snapshot, {
+  TodoSnapshot all, {
   required String libraryPath,
+  List<String> filter = const <String>[],
   WidgetTheme? theme,
   DateTime? today,
 }) {
+  final snapshot = narrowTodoSnapshot(all, filter, today ?? DateTime.now());
   return todoWidgetPayload(
     widgetTodoSections(snapshot, labelOf: todoSectionLabel, today: today),
     libraryPath: libraryPath,

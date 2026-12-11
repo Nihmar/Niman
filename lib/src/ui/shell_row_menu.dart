@@ -279,6 +279,65 @@ List<List<RowMenuEntry>> rowMenuGroups(
   bool offersRecognize = false,
   Features features = const Features(),
 }) {
+  final parts = _rowMenuParts(
+    note,
+    isQuickNote: isQuickNote,
+    offersNewTab: offersNewTab,
+    offersRecognize: offersRecognize,
+    features: features,
+  );
+  return [
+    if (note.isDir) parts.create,
+    if (parts.roles.isNotEmpty) parts.roles,
+    parts.file,
+    if (!note.isDir) parts.create,
+    parts.destroy,
+  ];
+}
+
+/// The entries of the actions on a note that every menu about a note shares
+/// (#1454), in groups: what the note is, what the file is, and — alone at
+/// the bottom — the one that destroys it.
+///
+/// The tree row's menu is this list and, besides, what makes something new
+/// beside the row and a new tab; a tab's and a search hit's menus read it
+/// as it is, each adding what only its place has — *Reveal in tree* and
+/// *Reopen closed tab*, the ways to open a hit, *Replace in this note…* —
+/// and leaving out what its place makes no sense of: nothing here opens the
+/// note in a tab or beside, nor creates, for the tab *is* the open note and
+/// a hit is found to be opened by its own entries.
+List<List<RowMenuEntry>> noteMenuGroups(
+  Note note, {
+  required bool isQuickNote,
+  bool offersRecognize = false,
+  Features features = const Features(),
+}) {
+  final parts = _rowMenuParts(
+    note,
+    isQuickNote: isQuickNote,
+    offersNewTab: false,
+    offersRecognize: offersRecognize,
+    features: features,
+  );
+  return [if (parts.roles.isNotEmpty) parts.roles, parts.file, parts.destroy];
+}
+
+/// The four lists the menus are made of: what makes something new, what the
+/// note is, what the file is, and what destroys it.
+typedef _RowMenuParts = ({
+  List<RowMenuEntry> create,
+  List<RowMenuEntry> roles,
+  List<RowMenuEntry> file,
+  List<RowMenuEntry> destroy,
+});
+
+_RowMenuParts _rowMenuParts(
+  Note note, {
+  required bool isQuickNote,
+  required bool offersNewTab,
+  required bool offersRecognize,
+  required Features features,
+}) {
   // "Here" is the folder the row is, or the folder the note sits in —
   // two different places, and on a note the word was doing the reader no
   // favours. The note's entries say which folder they mean.
@@ -421,11 +480,11 @@ List<List<RowMenuEntry>> rowMenuGroups(
         value: 'beside',
         destructive: false,
       ),
-    // A note is also a file (issue #76). The file manager is the desktops':
-    // Android has no file manager to select a path in, so that entry stays
-    // off there rather than being shown and then failing. The default app
-    // is on Android too (#1109).
-    if (!note.isDir && supportsTreeContextActions)
+    // A note is also a file (issue #76), and a folder too (#1449). The file
+    // manager is the desktops': Android has no file manager to select a path
+    // in, so that entry stays off there rather than being shown and then
+    // failing. The default app is on Android too (#1109).
+    if (supportsTreeContextActions)
       (
         key: const Key('menu-open-file-manager'),
         icon: Icons.folder_open_outlined,
@@ -433,12 +492,30 @@ List<List<RowMenuEntry>> rowMenuGroups(
         value: 'reveal',
         destructive: false,
       ),
-    if (!note.isDir && supportsOpenInDefaultApp)
+    // A folder opens in the file manager, on the desktops only (#1453).
+    if (note.isDir ? supportsOpenFolder : supportsOpenInDefaultApp)
       (
         key: const Key('menu-open-default-app'),
         icon: Icons.open_in_new,
         label: AppStrings.openInDefaultApp,
         value: 'openexternal',
+        destructive: false,
+      ),
+    // Where the row is, to paste elsewhere (#1451): its path, and for a
+    // note the wikilink that names it.
+    (
+      key: const Key('menu-copy-path'),
+      icon: Icons.content_copy_outlined,
+      label: AppStrings.copyPathAction,
+      value: 'copypath',
+      destructive: false,
+    ),
+    if (!note.isDir && isMarkdownNote(note.name))
+      (
+        key: const Key('menu-copy-wikilink'),
+        icon: Icons.link_outlined,
+        label: AppStrings.copyAsWikilinkAction,
+        value: 'copywikilink',
         destructive: false,
       ),
     (
@@ -477,13 +554,7 @@ List<List<RowMenuEntry>> rowMenuGroups(
     ),
   ];
 
-  return [
-    if (note.isDir) create,
-    if (roles.isNotEmpty) roles,
-    file,
-    if (!note.isDir) create,
-    destroy,
-  ];
+  return (create: create, roles: roles, file: file, destroy: destroy);
 }
 
 /// Whether [name] is a book the app reads, and can convert into notes.

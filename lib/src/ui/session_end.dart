@@ -1,5 +1,5 @@
-/// A Windows session ending — shutdown, restart, logoff — waits for the notes
-/// to be written (#1364).
+/// A session ending — shutdown, restart, logoff — waits for the notes to be
+/// written (#1364 on Windows, #1494 on Linux).
 ///
 /// The close guard vetoes a window close while saves are pending, but a
 /// session end is not a window close: Windows sends the window
@@ -7,12 +7,18 @@
 /// the process is gone a moment later. The edits of the last debounce — up to
 /// five seconds of typing, twenty or thirty on a big note — were lost.
 ///
-/// The runner (`windows/runner/flutter_window.cpp`) answers
+/// The Windows runner (`windows/runner/flutter_window.cpp`) answers
 /// `WM_QUERYENDSESSION` by sending `flush` over this channel and not
 /// replying to Windows until the answer comes back; the answer is sent when
 /// the disk holds the latest text of every note, or when a write failed. The
 /// runner gives up after its own deadline, so a note that cannot be written
 /// never holds the machine.
+///
+/// The Linux runner (`linux/runner/my_application.cc`) sends the same
+/// `flush` when logind announces a shutdown or reboot (`PrepareForShutdown`,
+/// which it holds back with a delay inhibitor until the answer) and on
+/// SIGTERM, SIGHUP and SIGINT, which end the process without a close
+/// request.
 library;
 
 import 'package:flutter/services.dart';
@@ -39,7 +45,7 @@ final class SessionEnd {
 
   final MethodChannel _channel;
 
-  /// Starts answering the runner. Nothing calls it off Windows.
+  /// Starts answering the runner. Only the Windows and Linux runners ask.
   void listen() => _channel.setMethodCallHandler(_onCall);
 
   /// Stops answering: a session end afterwards goes through at once.

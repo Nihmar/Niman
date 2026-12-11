@@ -12,10 +12,12 @@ import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
+import 'package:niman/src/editor/outline.dart' show OutlineEntry;
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/history/note_history.dart';
 import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
+import 'package:niman/src/library/heading_link_rewrites.dart';
 import 'package:niman/src/library/library_journal.dart';
 import 'package:niman/src/library/library_layouts.dart';
 import 'package:niman/src/library/note_creation.dart';
@@ -26,6 +28,7 @@ import 'package:niman/src/library/note_pins.dart';
 import 'package:niman/src/library/note_reads.dart';
 import 'package:niman/src/library/note_relocation.dart';
 import 'package:niman/src/library/note_renamer.dart';
+import 'package:niman/src/library/note_rewrites.dart';
 import 'package:niman/src/library/note_save_result.dart';
 import 'package:niman/src/library/note_sync_writes.dart';
 import 'package:niman/src/library/note_trash.dart';
@@ -511,6 +514,14 @@ final class NoteOps implements NoteOperations {
   /// off the UI isolate.
   Future<NotePreviewText> notePreview(String path) => _reads.notePreview(path);
 
+  /// The line of the first mention of [names] in each of the notes at
+  /// [paths], written in running text and in no link (#1461); null for one
+  /// that writes none.
+  Future<List<String?>> unlinkedMentionContexts(
+    List<String> paths,
+    List<String> names,
+  ) => _reads.unlinkedMentionContexts(paths, names);
+
   /// The links and embeds of the slice of the note at [path] that starts at
   /// [from] (#842, #1040), read off the UI isolate.
   Future<SpotSlice> noteLinkSpotSlice(String path, SpotCursor from) =>
@@ -588,6 +599,14 @@ final class NoteOps implements NoteOperations {
   Future<String> readNoteVersion(String path, int number) =>
       history.readVersion(path, number);
 
+  @override
+  Future<String> keepNoteVersion(String path, String name) async =>
+      (await history.keep(path, name)).name;
+
+  @override
+  Future<void> releaseKeptVersion(String path, String name) =>
+      history.release(path, name);
+
   /// Keeps the current text as a [HistoryReason.restore] version, then
   /// writes version [number] back through the writer — so the restore is
   /// itself undoable, and the index and sync see an ordinary save.
@@ -605,6 +624,42 @@ final class NoteOps implements NoteOperations {
     await writer.save(path, text, forced: HistoryReason.restore);
     _hint(path, SyncOpKind.changed);
   }
+
+  /// The rewrites of many notes at once (#1459).
+  late final NoteRewrites _rewrites = NoteRewrites(
+    writer: writer,
+    readNote: readNote,
+    serialize: _synchronized,
+    hint: _hint,
+  );
+
+  @override
+  Future<RewriteReport> rewriteNotes(
+    List<String> paths,
+    NoteTextRewrite rewrite, {
+    FlushOpenNotes? flushOpen,
+    LinkRewriteProgress? onProgress,
+  }) => _rewrites.apply(
+    paths,
+    rewrite,
+    flushOpen: flushOpen,
+    progress: onProgress,
+  );
+
+  /// Finds the links to renamed headings (#1460).
+  late final HeadingLinkRewrites _headingLinks = HeadingLinkRewrites(
+    dao: _dao,
+    resolver: _resolver,
+    rewrites: _rewrites,
+    readNote: readNote,
+  );
+
+  @override
+  Future<HeadingLinkPlan?> planHeadingLinks(
+    String path,
+    List<OutlineEntry> before,
+    List<OutlineEntry> after,
+  ) => _headingLinks.plan(path, before, after);
 
   /// Deletes [path]: into `.trash/` when the trash toggle is on, hard
   /// delete otherwise.

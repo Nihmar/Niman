@@ -99,6 +99,8 @@ final class MarkdownSurface extends StatelessWidget {
     this.caretWidth,
     this.typewriter = false,
     this.cascadeChecklist = true,
+    this.smartTypography = false,
+    this.typographyLanguage,
     this.autofocus = false,
     this.viewKey,
     this.lineTokens,
@@ -236,6 +238,13 @@ final class MarkdownSurface extends StatelessWidget {
   /// (#326).
   final bool cascadeChecklist;
 
+  /// Whether typing sets quotes, dashes and ellipses typographically
+  /// (#1469), and the language whose quotation marks it uses.
+  final bool smartTypography;
+
+  /// The language code of the quotation marks, null for English.
+  final String? typographyLanguage;
+
   /// Whether the note takes the focus as it opens.
   final bool autofocus;
 
@@ -283,6 +292,8 @@ final class MarkdownSurface extends StatelessWidget {
       indentWidth: indentWidth,
       typewriter: typewriter,
       cascadeChecklist: cascadeChecklist,
+      smartTypography: smartTypography,
+      typographyLanguage: typographyLanguage,
       autofocus: autofocus,
       templateCommands: templateCommands,
     ),

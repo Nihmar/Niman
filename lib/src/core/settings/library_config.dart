@@ -92,9 +92,11 @@ final class LibraryConfig {
     this.newItemLocation = NewItemLocation.openNoteFolder,
     this.indentWidth = defaultIndentWidth,
     this.newCardsPerDay = defaultNewCardsPerDay,
+    this.suspendLeeches = false,
     this.editorToolbar = '',
     this.findOptions = '',
     this.convertHtmlOnPaste = false,
+    this.smartTypography = false,
     this.uiTextScale = defaultTextScale,
     this.noteTextScale = defaultTextScale,
     this.sourceFont = defaultSourceFont,
@@ -288,6 +290,10 @@ final class LibraryConfig {
   /// #533).
   final int newCardsPerDay;
 
+  /// Whether a card forgotten too often (a leech) is suspended as it is
+  /// marked (default off, #1484).
+  final bool suspendLeeches;
+
   /// The arranged editor toolbar; empty means the shipped one.
   final String editorToolbar;
 
@@ -300,6 +306,11 @@ final class LibraryConfig {
   /// default; kept on the device, since what a clipboard holds is the
   /// device's.
   final bool convertHtmlOnPaste;
+
+  /// Whether typing replaces straight quotes with typographic ones by the
+  /// note's language, `--` with an en dash, `---` with an em dash and `...`
+  /// with an ellipsis (#1469). Off by default; library-wide.
+  final bool smartTypography;
 
   /// How much larger than shipped the interface text is (default 1.0).
   ///
@@ -415,9 +426,11 @@ final class LibraryConfig {
     NewItemLocation? newItemLocation,
     int? indentWidth,
     int? newCardsPerDay,
+    bool? suspendLeeches,
     String? editorToolbar,
     String? findOptions,
     bool? convertHtmlOnPaste,
+    bool? smartTypography,
     double? uiTextScale,
     double? noteTextScale,
     SourceFont? sourceFont,
@@ -476,9 +489,11 @@ final class LibraryConfig {
       newItemLocation: newItemLocation ?? this.newItemLocation,
       indentWidth: indentWidth ?? this.indentWidth,
       newCardsPerDay: newCardsPerDay ?? this.newCardsPerDay,
+      suspendLeeches: suspendLeeches ?? this.suspendLeeches,
       editorToolbar: editorToolbar ?? this.editorToolbar,
       findOptions: findOptions ?? this.findOptions,
       convertHtmlOnPaste: convertHtmlOnPaste ?? this.convertHtmlOnPaste,
+      smartTypography: smartTypography ?? this.smartTypography,
       uiTextScale: uiTextScale ?? this.uiTextScale,
       noteTextScale: noteTextScale ?? this.noteTextScale,
       sourceFont: sourceFont ?? this.sourceFont,
@@ -634,9 +649,11 @@ final class LibraryConfig {
         newItemLocation == other.newItemLocation &&
         indentWidth == other.indentWidth &&
         newCardsPerDay == other.newCardsPerDay &&
+        suspendLeeches == other.suspendLeeches &&
         editorToolbar == other.editorToolbar &&
         findOptions == other.findOptions &&
         convertHtmlOnPaste == other.convertHtmlOnPaste &&
+        smartTypography == other.smartTypography &&
         uiTextScale == other.uiTextScale &&
         noteTextScale == other.noteTextScale &&
         sourceFont == other.sourceFont &&

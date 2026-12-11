@@ -88,6 +88,9 @@ final class DeckCatalogController extends ChangeNotifier {
   /// The limit of new cards per deck per day the counts used.
   int get newPerDay => _settings.newPerDay;
 
+  /// The hour a study day begins at, as the counts used it.
+  int get dayStartHour => _settings.dayStartHour;
+
   /// Every deck, counted, in path order.
   List<DeckSummary> get summaries => _summaries;
 

@@ -62,6 +62,12 @@ final class FakeTagSource implements TagSource {
   }
 
   @override
+  Future<List<String>> pathsUnderTag(String tag) async => {
+    for (final entry in tags.entries)
+      if (entry.key == tag || entry.key.startsWith('$tag/')) ...entry.value,
+  }.toList()..sort();
+
+  @override
   Future<List<Note>> notesWithTag(
     String tag, {
     int limit = tagNotesLimit,

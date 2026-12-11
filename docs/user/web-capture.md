@@ -66,7 +66,9 @@ Markdown tools and the exports find the picture too.
 
 ## On a phone
 
-**Share → Niman** from the browser. What the browser shares decides what
+**Share → Niman** from the browser. (On an iPhone the share extension only
+leaves the share in a folder Niman shares with it; Niman takes it when it
+next runs, and what opens is the same.) What the browser shares decides what
 opens:
 
 - **A page** — its address, alone or with its title (the share's

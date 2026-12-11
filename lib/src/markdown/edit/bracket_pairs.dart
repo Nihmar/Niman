@@ -170,6 +170,24 @@ final class BracketPairs {
     );
   }
 
+  /// What typing the closing character [typed] at the caret [start] does when
+  /// this pair wrote the one that stands there: stepping over it. Null when it
+  /// is only typed. For the typographic quotes (#1469), which are closed by
+  /// the mark of the language and never opened by the one that closes.
+  BracketEdit? stepOver(SourceBuffer buffer, int start, int end, String typed) {
+    if (start != end || !_closing.contains(typed)) return null;
+    final closer = _closerAt(buffer, start, typed);
+    if (closer == null) return null;
+    _closers.remove(closer);
+    return (
+      start: start,
+      end: start,
+      text: '',
+      anchor: start + 1,
+      extent: start + 1,
+    );
+  }
+
   /// A space typed between a `*` pair the pair wrote: the closer goes and
   /// the space takes its place, a literal star — `* ` a list item, `a * b`
   /// a multiplication (#718).

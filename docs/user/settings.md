@@ -15,7 +15,7 @@ Settings is split into areas, grouped by what they change: **App**
 recognition, dictionaries, export, updates, diagnostics),
 the open **Library** (features, folders, journal, study, navigation, trash and history, sync,
 transcription, reminders), and **Maintenance** (re-index, rebuild the index, import a Notion
-export or a folder, convert an EPUB or an HTML file to Markdown, switch
+export or a folder, import or export the calendar's events as `.ics` (see [journal](journal.md#import-and-export-ics)), convert an EPUB or an HTML file to Markdown, switch
 or close the library; in the settings window only the two library rows,
 switch and close, are left out, since the rail's library window switches
 and closes).
@@ -131,6 +131,7 @@ sync) in `.niman/settings.json`.
 | `newItemLocation` | `openNoteFolder` | Where new notes and folders go (**Settings → Editor → New notes and folders go to**): `libraryRoot`, or `openNoteFolder` — the folder of the note open at the time, the library root while none is open. One rule for a new note, a new folder, new slides, a voice note, the quick note's *create*, a note from a template, the note a dead link creates and a shared text file imported as a note; the Files view's own *New* (the Files FAB, the tree footer's menu: always the library root), the tree's *Create … here*, a link that names a path, the journal's folder, list notes (`listNoteFolder`) and web captures (`captureFolder`) do not ask it (see [organization](organization.md#where-new-notes-and-folders-go)). It replaced `missingNoteLocation` (`currentFolder` reads as `openNoteFolder`), which is read when `newItemLocation` is absent and no longer written |
 | `indentWidth` | 2 | Spaces per indent (2–8, clamped) |
 | `newCardsPerDay` | 20 | New flashcards each deck shows per day (**Settings → Study → New cards per day**; 0 = none, up to 1000, clamped). **Reset all reviews** there makes every card of every deck new again; no note changes |
+| `suspendLeeches` | off | Whether a card marked a leech (graded Again eight times after being remembered) is also suspended (**Settings → Study → Suspend leeches**) |
 | `tidyOnClose` | true | Tidy the Markdown of a note closed after an edit (**Settings → Editor → Tidy the Markdown on close**); notes over 4 MB are left as they are, and a `type: audio` note's clip document is never tidied |
 | `deleteCarriesNotes` | true | Which answer the delete question emphasises when the file's own notes (annotations, an OCR sidecar) could go with it (#717): the last one given, so the usual choice is one Enter away. The notes are never taken without the question |
 | `cascadeChecklist` | true | Ticking a checklist item ticks the tasks nested under it (**Settings → Editor → Tick nested checkboxes**); clearing a parent leaves its children as they are |
@@ -177,6 +178,7 @@ leave the file at its next write.
 | `typewriter` | false | Keep the line being written in the middle of the editor |
 | `editorAutofocus` | false | Raise the keyboard on note open |
 | `editorToolbar` | "" (= shipped) | Arranged toolbar layout |
+| `smartTypography` | false | Whether typing sets quotes, dashes and ellipses typographically (**Settings → Editor → Smart typography**, #1469; see [editing](editing.md#smart-typography)) |
 | `convertHtmlOnPaste` | false | Whether a plain paste whose clipboard carries a web page's HTML goes in as Markdown (**Settings → Editor → Convert HTML on paste**, #1397); `Ctrl/⌘+Shift+V` then pastes the plain text (see [web capture](web-capture.md#convert-html-on-paste)) |
 | `findOptions` | "" (none on) | The note find bar's options that are on, comma separated: `case`, `regex`, `word`, `preserve` (#1394); flipped on the bar itself |
 | `uiTextScale` | 1.0 | Interface text size (0.8–1.8) |

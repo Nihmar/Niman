@@ -120,6 +120,20 @@ void main() {
       },
     );
 
+    test('the widget keeps its filter overnight (#1488)', () async {
+      File(p.join(root.path, 'todo.txt'))
+          .writeAsStringSync('pay rent +home due:2026-10-16\nsomeday +work\n');
+
+      await refreshWidgetTodoForNewDay(
+        refreshUri(),
+        updater: recorder(),
+        today: DateTime(2026, 10, 17),
+        filterOf: (id) async => const ['+home'],
+      );
+      expect(saves.last.$2, contains('pay rent'));
+      expect(saves.last.$2, isNot(contains('someday')));
+    });
+
     test('words the headings in the language the widget carried', () async {
       addTearDown(AppLanguages.reset);
       File(p.join(root.path, 'todo.txt')).writeAsStringSync('someday\n');

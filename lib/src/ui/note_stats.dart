@@ -51,6 +51,16 @@ final class NoteStatsController extends ChangeNotifier {
   int get wordCount => _wordCount;
   int _wordCount = 0;
 
+  /// The words the note's `goal:` field asks for (#1471), or null, as of the
+  /// last refresh.
+  int? get wordGoal => _wordGoal;
+  int? _wordGoal;
+
+  /// The language the note's `lang:` says it is written in (#1470), or null,
+  /// as of the last refresh.
+  String? get language => _language;
+  String? _language;
+
   /// The note's headings, as of the last refresh.
   ValueListenable<List<OutlineEntry>> get outline => _outline;
   final ValueNotifier<List<OutlineEntry>> _outline = ValueNotifier(
@@ -130,6 +140,8 @@ final class NoteStatsController extends ChangeNotifier {
       final frontmatter = frontmatterErrorOf(surface.buffer);
       if (counted != null) _wordCount = counted;
       _frontmatterError = frontmatter;
+      _wordGoal = wordGoalOf(surface.buffer);
+      _language = noteLanguageOf(surface.buffer);
       notifyListeners();
       if (headings != null) _outline.value = headings;
       // Nothing else asks again once the count lands: a note nobody types

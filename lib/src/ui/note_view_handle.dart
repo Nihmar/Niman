@@ -7,6 +7,7 @@ import 'package:niman/src/markdown/edit/line_command.dart';
 import 'package:niman/src/markdown/render/fold_command.dart';
 import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/spellcheck/spell_issue.dart';
+import 'package:niman/src/spellcheck/spell_language_row.dart';
 
 /// Text a paste put in a note: where it starts, and the text as the note
 /// stored it — its line endings the note's own.
@@ -29,6 +30,7 @@ typedef SpellReview = ({
   Set<String> ignored,
   Listenable edited,
   bool available,
+  SpellLanguageChoice? language,
 });
 
 /// What of an open note the panels beside it read and drive (#175): the
