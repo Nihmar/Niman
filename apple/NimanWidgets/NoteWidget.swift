@@ -49,7 +49,13 @@ struct NoteProvider: AppIntentTimelineProvider {
 /// (`configured-notes.json`) and the app publishes them too.
 enum ConfiguredNotes {
   static func record() async {
-    let infos = (try? await WidgetCenter.shared.currentConfigurations()) ?? []
+    // The completion-handler form: the async `currentConfigurations()` is
+    // iOS 18 / macOS 15, past the deployment targets (iOS 17, macOS 14).
+    let infos: [WidgetInfo] = await withCheckedContinuation { done in
+      WidgetCenter.shared.getCurrentConfigurations { result in
+        done.resume(returning: (try? result.get()) ?? [])
+      }
+    }
     var ids: [String] = []
     for info in infos where info.kind == "NimanNoteWidget" {
       if let id = info.widgetConfigurationIntent(of: NoteIntent.self)?.note?.id {
