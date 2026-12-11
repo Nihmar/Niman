@@ -175,10 +175,11 @@ tabs.
 
 **The side panel.** On a wide window a panel on the right shows the note's **Outline**, its **Tags**, its **Links**, its
 **Tasks**, its **Spelling** or its
-**History**, one at a time, switched by the icons at its top. A panel too
-narrow for all of its icons shows them from the end, the first ones cut
-off at the left: the wheel over the row scrolls it, and the mouse drags
-it as a finger does on a tablet.
+**History**, one at a time, switched by a rail of icons on its right edge
+(a tooltip names each pane). The rail shows every pane at once, at any
+width of the panel, and takes about 40 px of it; the panel's header keeps
+the pane's name and the **×**. The panel shown over the note on a narrower
+window, and on a tablet, has the same rail.
 
 - **Outline** lists the headings, and a click takes the caret to one.
 - **Tags** lists the note's tags; a click lists the other notes with
