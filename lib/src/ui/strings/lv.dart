@@ -1728,6 +1728,14 @@ final class LatvianStrings extends Strings {
       'No tīmekļa lapas nokopēts teksts tiek ielīmēts kā Markdown. '
       'Komanda “Ielīmēt kā Markdown” tad ielīmē vienkāršu tekstu.';
   @override
+  String get smartTypographyTitle => 'Gudra tipogrāfija';
+  @override
+  String get smartTypographySubtitle =>
+      'Rakstot taisnās pēdiņas pārvēršas tipogrāfiskās pēc piezīmes '
+      'valodas, -- kļūst par īso domuzīmi (en), --- par garo '
+      'domuzīmi (em) un ... par daudzpunkti. Nekad kodā, formulās '
+      'vai rekvizītos.';
+  @override
   String get frontmatterShowRaw => 'Neapstrādāts YAML';
   @override
   String get frontmatterShowFields => 'Lauki';

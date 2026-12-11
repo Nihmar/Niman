@@ -1728,6 +1728,13 @@ final class DanishStrings extends Strings {
       'Tekst kopieret fra en webside indsættes som Markdown. Kommandoen '
       '»Indsæt som Markdown« indsætter så ren tekst.';
   @override
+  String get smartTypographyTitle => 'Smart typografi';
+  @override
+  String get smartTypographySubtitle =>
+      'Når du skriver, bliver lige citationstegn typografiske efter '
+      'notens sprog, -- en bindestreg (en), --- en tankestreg (em) '
+      'og ... tre prikker. Aldrig i kode, formler eller egenskaber.';
+  @override
   String get frontmatterShowRaw => 'Rå YAML';
   @override
   String get frontmatterShowFields => 'Felter';

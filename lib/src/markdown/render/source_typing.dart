@@ -11,6 +11,7 @@ import 'package:niman/src/markdown/edit/enter_edit.dart';
 import 'package:niman/src/markdown/edit/list_indent_edit.dart';
 import 'package:niman/src/markdown/edit/plain_indent_edit.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/markdown/edit/smart_typography.dart';
 import 'package:niman/src/markdown/render/live_tables.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 
@@ -45,6 +46,7 @@ final class SourceTyping {
     required this._blockOf,
     required this._tokensOf,
     required this._verbatimQuotes,
+    required this._smart,
     required this._replace,
     required this._stepTo,
     required this._swallowedBreak,
@@ -76,6 +78,9 @@ final class SourceTyping {
   /// The quote marks before a verbatim line's text, null for a line with
   /// syntax of its own (#579).
   final int? Function(int line) _verbatimQuotes;
+
+  /// The typography typing sets, null when it is off (#1469).
+  final SmartTypography? Function() _smart;
 
   /// The view's one way to edit the note.
   final SourceReplace _replace;
@@ -111,9 +116,87 @@ final class SourceTyping {
       return _applyBracket(brackets.backspace(_buffer(), end));
     }
     if (inserted.length != 1) return false;
+    final smart = _smart();
+    if (smart != null && _smartTyped(smart, start, end, inserted)) return true;
     return _applyBracket(
       brackets.typed(_buffer(), start, end, inserted, verbatimAt: _caretInCode),
     );
+  }
+
+  /// A quote, a dash or a dot typed in prose when typography is on (#1469):
+  /// the quote typed as the language's mark — in a pair, or stepping over the
+  /// closing one the pair wrote — and a dash or an ellipsis made of the
+  /// characters before the caret, as an edit of its own that one undo gives
+  /// back as typed. Answers whether it did one of them.
+  bool _smartTyped(SmartTypography smart, int start, int end, String typed) {
+    final buffer = _buffer();
+    final line = buffer.lineOf(start);
+    // Prose only: not code, maths, the properties, a link or an HTML block.
+    if (_caretInCode(start) ||
+        !isPlainLine(line) ||
+        _blockOf(line)?.kind == BlockKind.html ||
+        _inSpan(line, start - buffer.offsetOfLine(line))) {
+      return false;
+    }
+    if (typed == '"' || typed == "'") {
+      final quote = smart.quote(buffer, start, typed);
+      if (start != end) {
+        final inside = buffer.substring(start, end);
+        final (open, close) = typed == '"'
+            ? (smart.marks.open, smart.marks.close)
+            : (smart.marks.innerOpen, smart.marks.innerClose);
+        return _applyBracket((
+          start: start,
+          end: end,
+          text: '$open$inside$close',
+          anchor: start + 1,
+          extent: end + 1,
+        ));
+      }
+      final edit = quote.opens
+          ? brackets.typed(buffer, start, end, quote.mark)
+          : brackets.stepOver(buffer, start, end, quote.mark);
+      return _applyBracket(
+        edit ??
+            (
+              start: start,
+              end: end,
+              text: quote.mark,
+              anchor: start + 1,
+              extent: start + 1,
+            ),
+      );
+    }
+    if (start != end) return false;
+    final sequence = smart.sequence(buffer, start, typed);
+    if (sequence == null) return false;
+    // The character as typed, then the dash made of it as a step of its own.
+    _replace(start, end, typed, caret: SelectionModel.at(start + 1));
+    _replace(
+      sequence.from,
+      sequence.to + 1,
+      sequence.text,
+      caret: SelectionModel.at(sequence.from + sequence.text.length),
+      alone: true,
+    );
+    return true;
+  }
+
+  /// Whether the character at [local] of line [index] is in a link, an
+  /// image, a wikilink, a tag or a template command: a name or an address,
+  /// where `--` is itself.
+  bool _inSpan(int index, int local) {
+    for (final token in _tokensOf(index)) {
+      final kind = token.kind;
+      final name =
+          kind == TokenKind.link ||
+          kind == TokenKind.image ||
+          kind == TokenKind.wikilink ||
+          kind == TokenKind.tag ||
+          kind == TokenKind.templateCommand;
+      if (name && local > token.start && local < token.end) return true;
+    }
+    return false;
   }
 
   /// Whether a caret at [offset] stands in code or maths: on a line of a

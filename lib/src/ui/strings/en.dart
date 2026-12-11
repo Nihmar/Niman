@@ -1722,6 +1722,13 @@ final class EnglishStrings extends Strings {
       'Text copied from a web page is pasted as Markdown. The Paste as '
       'Markdown command then pastes plain text.';
   @override
+  String get smartTypographyTitle => 'Smart typography';
+  @override
+  String get smartTypographySubtitle =>
+      'Typing turns straight quotes into typographic ones for the '
+      'note’s language, -- into an en dash, --- into an em dash and '
+      '... into an ellipsis. Never in code, maths or properties.';
+  @override
   String get frontmatterShowRaw => 'Raw YAML';
   @override
   String get frontmatterShowFields => 'Fields';

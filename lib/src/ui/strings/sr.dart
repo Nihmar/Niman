@@ -1736,6 +1736,14 @@ final class SerbianStrings extends Strings {
       'Текст копиран са веб-странице налепљује се као Markdown. Наредба '
       '„Налепи као Markdown“ тада налепљује обичан текст.';
   @override
+  String get smartTypographyTitle => 'Паметна типографија';
+  @override
+  String get smartTypographySubtitle =>
+      'Током куцања равни наводници постају типографски према '
+      'језику белешке, -- постаје полукрата цртица, --- дугачка '
+      'цртица, а ... три тачке. Никад у коду, формулама или '
+      'својствима.';
+  @override
   String get frontmatterShowRaw => 'Сирови YAML';
   @override
   String get frontmatterShowFields => 'Поља';

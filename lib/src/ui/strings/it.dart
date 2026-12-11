@@ -1757,6 +1757,14 @@ final class ItalianStrings extends Strings {
       'Il comando «Incolla come Markdown» incolla allora il testo '
       'semplice.';
   @override
+  String get smartTypographyTitle => 'Tipografia intelligente';
+  @override
+  String get smartTypographySubtitle =>
+      'Scrivendo, le virgolette dritte diventano tipografiche '
+      'secondo la lingua della nota, -- un trattino en, --- un '
+      'trattino em e ... i puntini di sospensione. Mai nel codice, '
+      'nelle formule o nelle proprietà.';
+  @override
   String get frontmatterShowRaw => 'YAML grezzo';
   @override
   String get frontmatterShowFields => 'Campi';

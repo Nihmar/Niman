@@ -1744,6 +1744,14 @@ final class BasqueStrings extends Strings {
       'Web-orri batetik kopiatutako testua Markdown gisa itsasten da. '
       'Orduan «Itsatsi Markdown gisa» komandoak testu soila itsasten du.';
   @override
+  String get smartTypographyTitle => 'Tipografia adimenduna';
+  @override
+  String get smartTypographySubtitle =>
+      'Idaztean, komatxo zuzenak oharraren hizkuntzaren arabera '
+      'tipografiko bihurtzen dira, -- marratxo (en), --- marra luze '
+      '(em) eta ... elipsi. Inoiz ez kodean, formuletan edo '
+      'propietateetan.';
+  @override
   String get frontmatterShowRaw => 'YAML gordina';
   @override
   String get frontmatterShowFields => 'Eremuak';

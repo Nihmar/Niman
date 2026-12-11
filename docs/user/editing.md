@@ -1712,6 +1712,27 @@ changeable in Settings → Keyboard shortcuts, and is offered while the note is
 open in an editor. Where the backslash needs `AltGr`, as on an Italian or a
 German keyboard, give the command another key there.
 
+### Smart typography
+
+**Settings → Editor → Smart typography** (off by default, per library) sets
+quotes, dashes and ellipses as you type, in Source mode and in Live mode:
+
+- a straight `"` or `'` becomes the quotation mark of the language — `“…”` for
+  English, `„…“` for German, `«…»` for Italian, `«…»` for French and so on —
+  opening after a space, a line's start or an opening bracket, closing
+  elsewhere; a `'` after a letter is the apostrophe `’`. The language is the
+  interface's. A quotation typed whole keeps its pair, as brackets do: the
+  closing mark is stepped over, and a quote typed over a selection wraps it;
+- `--` becomes an en dash `–`, and a `-` after that an em dash `—`;
+- `...` becomes an ellipsis `…`.
+
+It never acts in a code block, a code span, maths, the properties, a link, a
+wikilink, a tag or an HTML block; nor on a line made of dashes alone (a
+thematic break, a heading's underline, a table's delimiter row), nor after the
+`<!` of a comment. The replacing of a dash or of an ellipsis is a step of its
+own: one undo gives the characters back as you typed them. Text already in the
+note, pasted or typed before the setting was on, is not touched.
+
 ### Tables in the source editor
 
 A table is text there, and the keys that move through one in live mode work on

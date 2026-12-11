@@ -1735,6 +1735,14 @@ final class LithuanianStrings extends Strings {
       'Markdown. Tuomet komanda „Įklijuoti kaip Markdown“ įklijuoja '
       'paprastą tekstą.';
   @override
+  String get smartTypographyTitle => 'Išmanioji tipografija';
+  @override
+  String get smartTypographySubtitle =>
+      'Rašant tiesios kabutės pakeičiamos tipografinėmis pagal '
+      'užrašo kalbą, -- tampa trumpu brūkšniu (en), --- ilguoju '
+      'brūkšniu (em), o ... daugtaškiu. Niekada kode, formulėse ar '
+      'ypatybėse.';
+  @override
   String get frontmatterShowRaw => 'Neapdorotas YAML';
   @override
   String get frontmatterShowFields => 'Laukai';

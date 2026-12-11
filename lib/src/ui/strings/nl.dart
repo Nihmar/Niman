@@ -1753,6 +1753,14 @@ final class DutchStrings extends Strings {
       'geplakt. Het commando ‘Plakken als Markdown’ plakt dan platte '
       'tekst.';
   @override
+  String get smartTypographyTitle => 'Slimme typografie';
+  @override
+  String get smartTypographySubtitle =>
+      'Tijdens het typen worden rechte aanhalingstekens '
+      'typografisch volgens de taal van de notitie, -- een kort '
+      'streepje, --- een lang streepje en ... het beletselteken. '
+      'Nooit in code, formules of eigenschappen.';
+  @override
   String get frontmatterShowRaw => 'Ruwe YAML';
   @override
   String get frontmatterShowFields => 'Velden';

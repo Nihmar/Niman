@@ -1709,6 +1709,14 @@ final class HindiStrings extends Strings {
       'वेब पेज से कॉपी किया गया पाठ Markdown के रूप में चिपकाया जाता है। '
       'तब «Markdown के रूप में चिपकाएँ» आदेश सादा पाठ चिपकाता है।';
   @override
+  String get smartTypographyTitle => 'स्मार्ट टाइपोग्राफ़ी';
+  @override
+  String get smartTypographySubtitle =>
+      'टाइप करते समय सीधे उद्धरण चिह्न नोट की भाषा के अनुसार '
+      'टाइपोग्राफ़िक बन जाते हैं, -- एन डैश, --- एम डैश और ... '
+      'दीर्घवृत्त (एलिप्सिस) बन जाता है। कोड, गणित या गुणों में कभी '
+      'नहीं।';
+  @override
   String get frontmatterShowRaw => 'कच्चा YAML';
   @override
   String get frontmatterShowFields => 'फ़ील्ड';

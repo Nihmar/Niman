@@ -1749,6 +1749,14 @@ final class FinnishStrings extends Strings {
       'Verkkosivulta kopioitu teksti liitetään Markdownina. Komento '
       '”Liitä Markdownina” liittää silloin pelkän tekstin.';
   @override
+  String get smartTypographyTitle => 'Älykäs typografia';
+  @override
+  String get smartTypographySubtitle =>
+      'Kirjoittaessa suorat lainausmerkit muuttuvat muistiinpanon '
+      'kielen mukaisiksi typografisiksi, -- ajatusviivaksi (en), '
+      '--- pitkäksi ajatusviivaksi (em) ja ... kolmeksi pisteeksi. '
+      'Ei koskaan koodissa, kaavoissa tai ominaisuuksissa.';
+  @override
   String get frontmatterShowRaw => 'Raaka YAML';
   @override
   String get frontmatterShowFields => 'Kentät';

@@ -1635,6 +1635,12 @@ final class JapaneseStrings extends Strings {
       'Web ページからコピーしたテキストを Markdown として貼り付けます。このとき「Markdown '
       'として貼り付け」コマンドはプレーンテキストを貼り付けます。';
   @override
+  String get smartTypographyTitle => 'スマートタイポグラフィ';
+  @override
+  String get smartTypographySubtitle =>
+      '入力中に、直線の引用符がノートの言語に合った引用符に、-- がエヌダッシュに、--- がエムダッシュに、... '
+      'が三点リーダーに変わります。コード・数式・プロパティの中では変わりません。';
+  @override
   String get frontmatterShowRaw => '生の YAML';
   @override
   String get frontmatterShowFields => 'フィールド';

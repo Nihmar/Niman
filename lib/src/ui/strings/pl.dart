@@ -1755,6 +1755,14 @@ final class PolishStrings extends Strings {
       'Markdown. Polecenie „Wklej jako Markdown” wkleja wtedy zwykły '
       'tekst.';
   @override
+  String get smartTypographyTitle => 'Inteligentna typografia';
+  @override
+  String get smartTypographySubtitle =>
+      'Podczas pisania proste cudzysłowy zamieniają się w '
+      'typograficzne zgodnie z językiem notatki, -- w półpauzę, --- '
+      'w pauzę, a ... w wielokropek. Nigdy w kodzie, wzorach ani '
+      'właściwościach.';
+  @override
   String get frontmatterShowRaw => 'Surowy YAML';
   @override
   String get frontmatterShowFields => 'Pola';

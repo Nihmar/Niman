@@ -1720,6 +1720,14 @@ final class TurkishStrings extends Strings {
       ' '
       '“Markdown olarak yapıştır” komutu bu durumda düz metni yapıştırır.';
   @override
+  String get smartTypographyTitle => 'Akıllı tipografi';
+  @override
+  String get smartTypographySubtitle =>
+      'Yazarken düz tırnaklar notun diline göre tipografik '
+      'tırnaklara, -- kısa çizgiye (en), --- uzun çizgiye (em) ve '
+      '... üç noktaya dönüşür. Kodda, formüllerde ve özelliklerde '
+      'asla.';
+  @override
   String get frontmatterShowRaw => 'Ham YAML';
   @override
   String get frontmatterShowFields => 'Alanlar';

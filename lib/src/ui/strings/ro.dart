@@ -1751,6 +1751,14 @@ final class RomanianStrings extends Strings {
       'Textul copiat dintr-o pagină web este lipit ca Markdown. Comanda '
       '„Lipește ca Markdown” lipește atunci textul simplu.';
   @override
+  String get smartTypographyTitle => 'Tipografie inteligentă';
+  @override
+  String get smartTypographySubtitle =>
+      'La scriere, ghilimelele drepte devin tipografice după limba '
+      'notei, -- devine cratimă lungă (en), --- linie de dialog '
+      '(em), iar ... puncte de suspensie. Niciodată în cod, formule '
+      'sau proprietăți.';
+  @override
   String get frontmatterShowRaw => 'YAML brut';
   @override
   String get frontmatterShowFields => 'Câmpuri';

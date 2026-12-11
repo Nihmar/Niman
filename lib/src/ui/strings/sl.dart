@@ -1733,6 +1733,14 @@ final class SlovenianStrings extends Strings {
       ' '
       '»Prilepi kot Markdown« nato prilepi navadno besedilo.';
   @override
+  String get smartTypographyTitle => 'Pametna tipografija';
+  @override
+  String get smartTypographySubtitle =>
+      'Med tipkanjem se ravni narekovaji spremenijo v tipografske '
+      'glede na jezik zapiska, -- v enojni pomišljaj, --- v dolgi '
+      'pomišljaj in ... v tri pike. Nikoli v kodi, formulah ali '
+      'lastnostih.';
+  @override
   String get frontmatterShowRaw => 'Surovi YAML';
   @override
   String get frontmatterShowFields => 'Polja';

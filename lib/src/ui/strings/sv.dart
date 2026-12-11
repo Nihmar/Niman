@@ -1743,6 +1743,14 @@ final class SwedishStrings extends Strings {
       'Kommandot ”Klistra in som Markdown” klistrar då in oformaterad '
       'text.';
   @override
+  String get smartTypographyTitle => 'Smart typografi';
+  @override
+  String get smartTypographySubtitle =>
+      'När du skriver blir raka citattecken typografiska efter '
+      'anteckningens språk, -- ett tankstreck (en), --- ett långt '
+      'tankstreck (em) och ... tre punkter. Aldrig i kod, formler '
+      'eller egenskaper.';
+  @override
   String get frontmatterShowRaw => 'Rå YAML';
   @override
   String get frontmatterShowFields => 'Fält';

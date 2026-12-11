@@ -1747,6 +1747,14 @@ final class AlbanianStrings extends Strings {
       'Teksti i kopjuar nga një faqe uebi ngjitet si Markdown. Komanda '
       '«Ngjit si Markdown» atëherë ngjit tekstin e thjeshtë.';
   @override
+  String get smartTypographyTitle => 'Tipografi e zgjuar';
+  @override
+  String get smartTypographySubtitle =>
+      'Gjatë shkrimit, thonjëzat e drejta bëhen tipografike sipas '
+      'gjuhës së shënimit, -- bëhet viza e shkurtër (en), --- viza '
+      'e gjatë (em) dhe ... tre pika. Kurrë në kod, formula ose '
+      'veti.';
+  @override
   String get frontmatterShowRaw => 'YAML i papërpunuar';
   @override
   String get frontmatterShowFields => 'Fushat';

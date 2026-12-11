@@ -1728,6 +1728,13 @@ final class CroatianStrings extends Strings {
       'Tekst kopiran s web-stranice zalijepi se kao Markdown. Naredba '
       '„Zalijepi kao Markdown“ tada lijepi običan tekst.';
   @override
+  String get smartTypographyTitle => 'Pametna tipografija';
+  @override
+  String get smartTypographySubtitle =>
+      'Tijekom tipkanja ravni navodnici postaju tipografski prema '
+      'jeziku bilješke, -- postaje polucrta, --- crta, a ... tri '
+      'točkice. Nikad u kodu, formulama ili svojstvima.';
+  @override
   String get frontmatterShowRaw => 'Sirovi YAML';
   @override
   String get frontmatterShowFields => 'Polja';

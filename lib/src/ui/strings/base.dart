@@ -1077,6 +1077,13 @@ abstract base class Strings {
   /// Says what converting HTML on paste does, and what Paste as Markdown
   /// does then.
   String get convertHtmlOnPasteSubtitle;
+
+  /// The setting that sets quotes, dashes and ellipses typographically
+  /// as they are typed (issue #1469).
+  String get smartTypographyTitle;
+
+  /// Says what smart typography replaces, and where it never does.
+  String get smartTypographySubtitle;
   String get frontmatterShowRaw;
   String get frontmatterShowFields;
   String get frontmatterAddField;

@@ -1716,6 +1716,14 @@ final class EstonianStrings extends Strings {
       ' '
       'Markdownina“ kleebib siis lihttekstina.';
   @override
+  String get smartTypographyTitle => 'Nutikas tüpograafia';
+  @override
+  String get smartTypographySubtitle =>
+      'Kirjutades muutuvad sirged jutumärgid märkme keele järgi '
+      'tüpograafilisteks, -- lühikeseks mõttekriipsuks (en), --- '
+      'pikaks mõttekriipsuks (em) ja ... kolmeks punktiks. Mitte '
+      'kunagi koodis, valemites ega atribuutides.';
+  @override
   String get frontmatterShowRaw => 'Töötlemata YAML';
   @override
   String get frontmatterShowFields => 'Väljad';

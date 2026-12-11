@@ -1733,6 +1733,14 @@ final class BelarusianStrings extends Strings {
       'Тэкст, скапіяваны з вэб-старонкі, уставіцца як Markdown. Каманда '
       '«Уставіць як Markdown» тады ўстаўляе звычайны тэкст.';
   @override
+  String get smartTypographyTitle => 'Разумная тыпаграфіка';
+  @override
+  String get smartTypographySubtitle =>
+      'Пры наборы простыя двукоссі становяцца тыпаграфскімі паводле '
+      'мовы нататкі, -- становіцца кароткай рыскай, --- доўгім '
+      'працяжнікам, а ... шматкроп’ем. Ніколі ў кодзе, формулах або '
+      'ўласцівасцях.';
+  @override
   String get frontmatterShowRaw => 'Чысты YAML';
   @override
   String get frontmatterShowFields => 'Палі';

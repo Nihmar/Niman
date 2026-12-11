@@ -1728,6 +1728,13 @@ final class CzechStrings extends Strings {
       'Text zkopírovaný z webové stránky se vloží jako Markdown. Příkaz '
       '„Vložit jako Markdown“ pak vloží prostý text.';
   @override
+  String get smartTypographyTitle => 'Chytrá typografie';
+  @override
+  String get smartTypographySubtitle =>
+      'Při psaní se rovné uvozovky mění na typografické podle '
+      'jazyka poznámky, -- na půlčtvrtčárku, --- na pomlčku a ... '
+      'na výpustku. Nikdy v kódu, vzorcích ani vlastnostech.';
+  @override
   String get frontmatterShowRaw => 'Surové YAML';
   @override
   String get frontmatterShowFields => 'Pole';

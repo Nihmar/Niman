@@ -18,12 +18,14 @@ final class SettingsEditorWriting extends StatelessWidget {
     required this.linkPreview,
     required this.frontmatterPanel,
     required this.convertHtmlOnPaste,
+    required this.smartTypography,
     required this.autofocusEditor,
     required this.onTypewriter,
     required this.onCascadeChecklist,
     required this.onLinkPreview,
     required this.onFrontmatterPanel,
     required this.onConvertHtmlOnPaste,
+    required this.onSmartTypography,
     required this.onAutofocusEditor,
     super.key,
   });
@@ -43,6 +45,9 @@ final class SettingsEditorWriting extends StatelessWidget {
   /// Whether a plain paste of a web page's HTML goes in as Markdown.
   final bool convertHtmlOnPaste;
 
+  /// Whether typing sets quotes, dashes and ellipses typographically.
+  final bool smartTypography;
+
   /// Whether opening a note brings up the keyboard; null until read.
   final bool? autofocusEditor;
 
@@ -60,6 +65,9 @@ final class SettingsEditorWriting extends StatelessWidget {
 
   /// Persists converting HTML on paste.
   final ValueChanged<bool> onConvertHtmlOnPaste;
+
+  /// Persists smart typography.
+  final ValueChanged<bool> onSmartTypography;
 
   /// Persists the keyboard on opening a note.
   final ValueChanged<bool> onAutofocusEditor;
@@ -113,6 +121,15 @@ final class SettingsEditorWriting extends StatelessWidget {
             description: AppStrings.convertHtmlOnPasteSubtitle,
             value: convertHtmlOnPaste,
             onChanged: onConvertHtmlOnPaste,
+          ),
+        ),
+        HighlightRow(
+          key: SettingsKeys.smartTypography,
+          child: SettingsSwitchRow(
+            title: AppStrings.smartTypographyTitle,
+            description: AppStrings.smartTypographySubtitle,
+            value: smartTypography,
+            onChanged: onSmartTypography,
           ),
         ),
         // Phones and tablets only: there is no on-screen keyboard to

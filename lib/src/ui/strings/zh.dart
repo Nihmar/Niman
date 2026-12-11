@@ -1597,6 +1597,12 @@ final class ChineseStrings extends Strings {
   String get convertHtmlOnPasteSubtitle =>
       '从网页复制的文本会以 Markdown 形式粘贴。此时“粘贴为 Markdown”命令将粘贴纯文本。';
   @override
+  String get smartTypographyTitle => '智能排版';
+  @override
+  String get smartTypographySubtitle =>
+      '输入时，直引号会按笔记的语言变成排版引号，-- 变成短破折号，--- 变成长破折号，... '
+      '变成省略号。代码、公式和属性中不会替换。';
+  @override
   String get frontmatterShowRaw => '原始 YAML';
   @override
   String get frontmatterShowFields => '字段';

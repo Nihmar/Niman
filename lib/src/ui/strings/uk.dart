@@ -1736,6 +1736,13 @@ final class UkrainianStrings extends Strings {
       'Текст, скопійований з вебсторінки, вставляється як Markdown. '
       'Команда «Вставити як Markdown» тоді вставляє звичайний текст.';
   @override
+  String get smartTypographyTitle => 'Розумна типографіка';
+  @override
+  String get smartTypographySubtitle =>
+      'Під час введення прямі лапки стають типографськими за мовою '
+      'нотатки, -- стає короткою рискою, --- довгим тире, а ... '
+      'трьома крапками. Ніколи в коді, формулах чи властивостях.';
+  @override
   String get frontmatterShowRaw => 'Необроблений YAML';
   @override
   String get frontmatterShowFields => 'Поля';

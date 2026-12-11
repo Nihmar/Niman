@@ -1790,6 +1790,14 @@ final class GreekStrings extends Strings {
       'Markdown. Η εντολή «Επικόλληση ως Markdown» επικολλά τότε απλό '
       'κείμενο.';
   @override
+  String get smartTypographyTitle => 'Έξυπνη τυπογραφία';
+  @override
+  String get smartTypographySubtitle =>
+      'Κατά την πληκτρολόγηση, τα ίσια εισαγωγικά γίνονται '
+      'τυπογραφικά ανάλογα με τη γλώσσα της σημείωσης, το -- '
+      'γίνεται ενωτικό (en), το --- πλατιά παύλα (em) και το ... '
+      'αποσιωπητικά. Ποτέ σε κώδικα, τύπους ή ιδιότητες.';
+  @override
   String get frontmatterShowRaw => 'Ακατέργαστο YAML';
   @override
   String get frontmatterShowFields => 'Πεδία';

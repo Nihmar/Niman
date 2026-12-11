@@ -1763,6 +1763,14 @@ final class GermanStrings extends Strings {
       ' '
       'Befehl „Als Markdown einfügen“ fügt dann den reinen Text ein.';
   @override
+  String get smartTypographyTitle => 'Intelligente Typografie';
+  @override
+  String get smartTypographySubtitle =>
+      'Beim Tippen werden gerade Anführungszeichen je nach Sprache '
+      'der Notiz typografisch, -- wird zum Halbgeviertstrich, --- '
+      'zum Geviertstrich und ... zum Auslassungszeichen. Nie in '
+      'Code, Formeln oder Eigenschaften.';
+  @override
   String get frontmatterShowRaw => 'Rohes YAML';
   @override
   String get frontmatterShowFields => 'Felder';

@@ -1748,6 +1748,14 @@ final class MacedonianStrings extends Strings {
       'Текстот копиран од веб-страница се залепува како Markdown. '
       'Командата „Залепи како Markdown“ тогаш залепува обичен текст.';
   @override
+  String get smartTypographyTitle => 'Паметна типографија';
+  @override
+  String get smartTypographySubtitle =>
+      'При пишување, правите наводници стануваат типографски според '
+      'јазикот на белешката, -- станува полуцртичка, --- долга '
+      'цртичка, а ... три точки. Никогаш во код, формули или '
+      'својства.';
+  @override
   String get frontmatterShowRaw => 'Суров YAML';
   @override
   String get frontmatterShowFields => 'Полиња';

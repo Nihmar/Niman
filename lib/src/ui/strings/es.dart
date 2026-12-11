@@ -1760,6 +1760,14 @@ final class SpanishStrings extends Strings {
       'El texto copiado de una página web se pega como Markdown. El '
       'comando «Pegar como Markdown» pega entonces el texto sin formato.';
   @override
+  String get smartTypographyTitle => 'Tipografía inteligente';
+  @override
+  String get smartTypographySubtitle =>
+      'Al escribir, las comillas rectas pasan a ser tipográficas '
+      'según el idioma de la nota, -- una raya en, --- una raya em '
+      'y ... puntos suspensivos. Nunca en código, fórmulas ni '
+      'propiedades.';
+  @override
   String get frontmatterShowRaw => 'YAML sin procesar';
   @override
   String get frontmatterShowFields => 'Campos';

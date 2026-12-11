@@ -1746,6 +1746,14 @@ final class HungarianStrings extends Strings {
       '„Beillesztés Markdownként” parancs ilyenkor egyszerű szöveget '
       'illeszt be.';
   @override
+  String get smartTypographyTitle => 'Okos tipográfia';
+  @override
+  String get smartTypographySubtitle =>
+      'Gépelés közben az egyenes idézőjelek a jegyzet nyelve '
+      'szerinti tipográfiai idézőjelekké, a -- nagykötőjellé (en), '
+      'a --- gondolatjellé (em), a ... pedig három ponttá alakul. '
+      'Soha nem kódban, képletben vagy tulajdonságban.';
+  @override
   String get frontmatterShowRaw => 'Nyers YAML';
   @override
   String get frontmatterShowFields => 'Mezők';

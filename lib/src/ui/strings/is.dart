@@ -1735,6 +1735,14 @@ final class IcelandicStrings extends Strings {
       ' '
       '„Líma sem Markdown“ límir þá hreinan texta.';
   @override
+  String get smartTypographyTitle => 'Snjöll leturgerð';
+  @override
+  String get smartTypographySubtitle =>
+      'Þegar þú skrifar verða bein gæsalappir að leturfræðilegum '
+      'eftir tungumáli minnismiðans, -- að stuttu striki (en), --- '
+      'að löngu striki (em) og ... að úrfellingarpunktum. Aldrei í '
+      'kóða, formúlum eða eigindum.';
+  @override
   String get frontmatterShowRaw => 'Hrátt YAML';
   @override
   String get frontmatterShowFields => 'Reitir';

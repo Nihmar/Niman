@@ -1765,6 +1765,14 @@ final class CatalanStrings extends Strings {
       "El text copiat d'una pàgina web s'enganxa com a Markdown. L'ordre "
       '«Enganxa com a Markdown» enganxa llavors el text net.';
   @override
+  String get smartTypographyTitle => 'Tipografia intel·ligent';
+  @override
+  String get smartTypographySubtitle =>
+      'En escriure, les cometes rectes passen a ser tipogràfiques '
+      'segons la llengua de la nota, -- una ratlla en, --- una '
+      'ratlla em i ... punts suspensius. Mai en codi, fórmules ni '
+      'propietats.';
+  @override
   String get frontmatterShowRaw => 'YAML en brut';
   @override
   String get frontmatterShowFields => 'Camps';

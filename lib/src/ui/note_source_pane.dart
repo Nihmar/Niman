@@ -79,6 +79,8 @@ final class NoteSourcePane extends StatelessWidget {
         caretWidth: parts.view.zen ? zenCaretWidth : null,
         typewriter: parts.view.options.typewriter,
         cascadeChecklist: parts.view.options.cascadeChecklist,
+        smartTypography: parts.view.options.smartTypography,
+        typographyLanguage: Localizations.localeOf(context).languageCode,
         // The keyboard-on-open setting, and a template `{{cursor}}` landing,
         // which always takes the focus (#53).
         autofocus:

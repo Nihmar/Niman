@@ -98,6 +98,14 @@ List<SettingsSearchEntry> editorSearchEntries(SettingsSearchScope scope) {
       open: () => pushEditor(SettingsKeys.convertHtmlOnPaste),
     ),
     SettingsSearchEntry(
+      title: AppStrings.smartTypographyTitle,
+      area: editor,
+      rowKey: SettingsKeys.smartTypography,
+      value: () async => scope.onOff(on: await settings.smartTypography),
+      areaId: SettingsAreaId.editor,
+      open: () => pushEditor(SettingsKeys.smartTypography),
+    ),
+    SettingsSearchEntry(
       title: AppStrings.linkTypeTitle,
       area: editor,
       rowKey: SettingsKeys.linkType,

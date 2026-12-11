@@ -1778,6 +1778,14 @@ final class FrenchStrings extends Strings {
       'Le texte copié depuis une page web est collé en Markdown. La '
       'commande « Coller en Markdown » colle alors le texte brut.';
   @override
+  String get smartTypographyTitle => 'Typographie intelligente';
+  @override
+  String get smartTypographySubtitle =>
+      'En tapant, les guillemets droits deviennent typographiques '
+      'selon la langue de la note, -- un tiret demi-cadratin, --- '
+      'un tiret cadratin et ... des points de suspension. Jamais '
+      'dans le code, les formules ou les propriétés.';
+  @override
   String get frontmatterShowRaw => 'YAML brut';
   @override
   String get frontmatterShowFields => 'Champs';

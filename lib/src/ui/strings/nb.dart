@@ -1728,6 +1728,14 @@ final class NorwegianStrings extends Strings {
       'Tekst kopiert fra en nettside limes inn som Markdown. Kommandoen '
       '«Lim inn som Markdown» limer da inn ren tekst.';
   @override
+  String get smartTypographyTitle => 'Smart typografi';
+  @override
+  String get smartTypographySubtitle =>
+      'Når du skriver, blir rette anførselstegn typografiske etter '
+      'notatets språk, -- en tankestrek (en), --- en lang '
+      'tankestrek (em) og ... tre prikker. Aldri i kode, formler '
+      'eller egenskaper.';
+  @override
   String get frontmatterShowRaw => 'Rå YAML';
   @override
   String get frontmatterShowFields => 'Felter';

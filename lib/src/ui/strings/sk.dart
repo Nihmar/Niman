@@ -1732,6 +1732,13 @@ final class SlovakStrings extends Strings {
       'Text skopírovaný z webovej stránky sa vloží ako Markdown. Príkaz '
       '„Vložiť ako Markdown“ potom vloží obyčajný text.';
   @override
+  String get smartTypographyTitle => 'Inteligentná typografia';
+  @override
+  String get smartTypographySubtitle =>
+      'Pri písaní sa rovné úvodzovky menia na typografické podľa '
+      'jazyka poznámky, -- na polpomlčku, --- na pomlčku a ... na '
+      'výpustku. Nikdy v kóde, vzorcoch ani vlastnostiach.';
+  @override
   String get frontmatterShowRaw => 'Surové YAML';
   @override
   String get frontmatterShowFields => 'Polia';

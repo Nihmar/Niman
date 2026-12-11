@@ -827,6 +827,19 @@ void main() {
       },
     );
 
+    test('smart typography is a library setting, off by default (#1469)', () {
+      expect(LibraryConfig.defaults.smartTypography, isFalse);
+      expect(LibraryConfig.deviceKeys, isNot(contains('smartTypography')));
+      final on = LibraryConfig.defaults.copyWith(smartTypography: true);
+      expect(on.libraryJsonMap()['smartTypography'], isTrue);
+      expect(LibraryConfig.fromJsonMap(on.toJsonMap()), on);
+      expect(
+        LibraryConfig.fromJsonMap(const {'smartTypography': 'yes'})
+            .smartTypography,
+        isFalse,
+      );
+    });
+
     test('the Files pane view is a device key, list by default (#727)', () {
       expect(LibraryConfig.defaults.treeView, TreeView.list);
       expect(LibraryConfig.deviceKeys, contains('treeView'));

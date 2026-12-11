@@ -1745,6 +1745,14 @@ final class GalicianStrings extends Strings {
       'O texto copiado dunha páxina web pégase como Markdown. O comando '
       '«Pegar como Markdown» pega entón o texto sen formato.';
   @override
+  String get smartTypographyTitle => 'Tipografía intelixente';
+  @override
+  String get smartTypographySubtitle =>
+      'Ao escribir, as comiñas rectas pasan a ser tipográficas '
+      'segundo a lingua da nota, -- unha raia en, --- unha raia em '
+      'e ... puntos suspensivos. Nunca en código, fórmulas nin '
+      'propiedades.';
+  @override
   String get frontmatterShowRaw => 'YAML en bruto';
   @override
   String get frontmatterShowFields => 'Campos';

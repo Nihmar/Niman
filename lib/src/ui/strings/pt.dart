@@ -1744,6 +1744,13 @@ final class PortugueseStrings extends Strings {
       'O texto copiado de uma página web é colado como Markdown. O '
       'comando «Colar como Markdown» cola então o texto simples.';
   @override
+  String get smartTypographyTitle => 'Tipografia inteligente';
+  @override
+  String get smartTypographySubtitle =>
+      'Ao escrever, as aspas retas tornam-se tipográficas conforme '
+      'o idioma da nota, -- um travessão en, --- um travessão em e '
+      '... reticências. Nunca em código, fórmulas ou propriedades.';
+  @override
   String get frontmatterShowRaw => 'YAML em bruto';
   @override
   String get frontmatterShowFields => 'Campos';

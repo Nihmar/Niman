@@ -1747,6 +1747,13 @@ final class BulgarianStrings extends Strings {
       'Командата „Поставяне като Markdown“ тогава поставя обикновен '
       'текст.';
   @override
+  String get smartTypographyTitle => 'Умна типография';
+  @override
+  String get smartTypographySubtitle =>
+      'При писане правите кавички стават типографски според езика '
+      'на бележката, -- става средно тире, --- дълго тире, а ... '
+      'многоточие. Никога в код, формули или свойства.';
+  @override
   String get frontmatterShowRaw => 'Суров YAML';
   @override
   String get frontmatterShowFields => 'Полета';
