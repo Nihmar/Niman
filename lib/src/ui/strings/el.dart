@@ -4941,6 +4941,19 @@ final class GreekStrings extends Strings {
   String get studyEmptyHint =>
       'Μια σημείωση με type: flashcard είναι μια τράπουλα καρτών.';
   @override
+  String get studyStatsTitle => 'Στατιστικά';
+  @override
+  String get studyStatsForecast => 'Προς επανάληψη τις επόμενες 14 ημέρες';
+  @override
+  String get studyStatsReviewed =>
+      'Κάρτες που επαναλήφθηκαν τελευταία φορά τις τελευταίες 14 ημέρες';
+  @override
+  String studyStatsRetention(int percent) => 'Θυμάμαι: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Σερί σε ημέρες: $days';
+  @override
+  String get studyStatsToday => 'Σήμερα';
+  @override
   String get studyOfferBody =>
       'Η Μελέτη δείχνει τις τράπουλές σας. Να εμφανίζεται στην πλοήγηση;';
   @override

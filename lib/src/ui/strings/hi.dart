@@ -4741,6 +4741,19 @@ final class HindiStrings extends Strings {
   @override
   String get studyEmptyHint => 'type: flashcard वाला नोट कार्डों का एक डेक है।';
   @override
+  String get studyStatsTitle => 'आँकड़े';
+  @override
+  String get studyStatsForecast => 'अगले 14 दिनों में दोहराने के लिए';
+  @override
+  String get studyStatsReviewed =>
+      'पिछले 14 दिनों में आख़िरी बार दोहराए गए कार्ड';
+  @override
+  String studyStatsRetention(int percent) => 'याद: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'दिनों में लगातार क्रम: $days';
+  @override
+  String get studyStatsToday => 'आज';
+  @override
   String get studyOfferBody =>
       'अध्ययन आपके डेक दिखाता है। क्या इसे नेविगेशन में दिखाएँ?';
   @override

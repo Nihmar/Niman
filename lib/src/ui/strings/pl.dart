@@ -4851,6 +4851,19 @@ final class PolishStrings extends Strings {
   @override
   String get studyEmptyHint => 'Notatka z type: flashcard to talia fiszek.';
   @override
+  String get studyStatsTitle => 'Statystyki';
+  @override
+  String get studyStatsForecast => 'Do powtórki w ciągu najbliższych 14 dni';
+  @override
+  String get studyStatsReviewed =>
+      'Fiszki ostatnio powtórzone w ciągu ostatnich 14 dni';
+  @override
+  String studyStatsRetention(int percent) => 'Zapamiętane: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Seria w dniach: $days';
+  @override
+  String get studyStatsToday => 'Dzisiaj';
+  @override
   String get studyOfferBody =>
       'Nauka pokazuje twoje talie. Pokazać ją w nawigacji?';
   @override

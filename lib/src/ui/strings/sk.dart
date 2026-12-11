@@ -4797,6 +4797,19 @@ final class SlovakStrings extends Strings {
   @override
   String get studyEmptyHint => 'Poznámka s type: flashcard je balíček kariet.';
   @override
+  String get studyStatsTitle => 'Štatistiky';
+  @override
+  String get studyStatsForecast => 'Na opakovanie v nasledujúcich 14 dňoch';
+  @override
+  String get studyStatsReviewed =>
+      'Karty naposledy opakované za posledných 14 dní';
+  @override
+  String studyStatsRetention(int percent) => 'Zapamätané: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Séria v dňoch: $days';
+  @override
+  String get studyStatsToday => 'Dnes';
+  @override
   String get studyOfferBody =>
       'Štúdium zobrazuje vaše balíčky. Zobraziť ho v navigácii?';
   @override

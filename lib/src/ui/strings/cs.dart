@@ -4784,6 +4784,19 @@ final class CzechStrings extends Strings {
   @override
   String get studyEmptyHint => 'Poznámka s type: flashcard je balíček karet.';
   @override
+  String get studyStatsTitle => 'Statistiky';
+  @override
+  String get studyStatsForecast => 'K opakování v příštích 14 dnech';
+  @override
+  String get studyStatsReviewed =>
+      'Karty naposledy opakované za posledních 14 dní';
+  @override
+  String studyStatsRetention(int percent) => 'Zapamatováno: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Série ve dnech: $days';
+  @override
+  String get studyStatsToday => 'Dnes';
+  @override
   String get studyOfferBody =>
       'Studium zobrazuje vaše balíčky. Zobrazit ho v navigaci?';
   @override

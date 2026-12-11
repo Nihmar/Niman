@@ -4828,6 +4828,19 @@ final class GalicianStrings extends Strings {
   String get studyEmptyHint =>
       'Unha nota con type: flashcard é un mazo de tarxetas.';
   @override
+  String get studyStatsTitle => 'Estatísticas';
+  @override
+  String get studyStatsForecast => 'Pendentes nos próximos 14 días';
+  @override
+  String get studyStatsReviewed =>
+      'Tarxetas revisadas por última vez nos últimos 14 días';
+  @override
+  String studyStatsRetention(int percent) => 'Lembradas: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Serie en días: $days';
+  @override
+  String get studyStatsToday => 'Hoxe';
+  @override
   String get studyOfferBody =>
       'Estudo mostra os teus mazos. Amosalo na navegación?';
   @override

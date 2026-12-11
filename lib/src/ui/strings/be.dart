@@ -4833,6 +4833,18 @@ final class BelarusianStrings extends Strings {
   String get studyEmptyHint =>
       'Нататка з type: flashcard — гэта калода картак.';
   @override
+  String get studyStatsTitle => 'Статыстыка';
+  @override
+  String get studyStatsForecast => 'Да паўтарэння ў бліжэйшыя 14 дзён';
+  @override
+  String get studyStatsReviewed => 'Карткі, апошні раз паўтораныя за 14 дзён';
+  @override
+  String studyStatsRetention(int percent) => 'Запомнена: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Серыя ў днях: $days';
+  @override
+  String get studyStatsToday => 'Сёння';
+  @override
   String get studyOfferBody =>
       'Вывучэнне паказвае вашы калоды. Паказаць яго ў навігацыі?';
   @override

@@ -4780,6 +4780,19 @@ final class LatvianStrings extends Strings {
   String get studyEmptyHint =>
       'Piezīme ar type: flashcard ir kartīšu komplekts.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Jāatkārto tuvāko 14 dienu laikā';
+  @override
+  String get studyStatsReviewed =>
+      'Kartītes, kas pēdējoreiz atkārtotas pēdējo 14 dienu laikā';
+  @override
+  String studyStatsRetention(int percent) => 'Atcerēts: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Sērija dienās: $days';
+  @override
+  String get studyStatsToday => 'Šodien';
+  @override
   String get studyOfferBody =>
       'Mācības rāda jūsu komplektus. Vai rādīt tās navigācijā?';
   @override

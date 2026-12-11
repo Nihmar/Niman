@@ -4428,6 +4428,18 @@ final class JapaneseStrings extends Strings {
   @override
   String get studyEmptyHint => 'type: flashcard のノートはカードのデッキです。';
   @override
+  String get studyStatsTitle => '統計';
+  @override
+  String get studyStatsForecast => '今後14日間の復習予定';
+  @override
+  String get studyStatsReviewed => '過去14日間に最後に復習したカード';
+  @override
+  String studyStatsRetention(int percent) => '記憶率: $percent%';
+  @override
+  String studyStatsStreak(int days) => '連続日数: $days';
+  @override
+  String get studyStatsToday => '今日';
+  @override
   String get studyOfferBody => '学習にはデッキが一覧表示されます。ナビゲーションに表示しますか？';
   @override
   String get studyOfferAction => '表示';

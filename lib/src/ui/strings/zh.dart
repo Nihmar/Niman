@@ -4324,6 +4324,18 @@ final class ChineseStrings extends Strings {
   @override
   String get studyEmptyHint => '带有 type: flashcard 的笔记就是一个卡片牌组。';
   @override
+  String get studyStatsTitle => '统计';
+  @override
+  String get studyStatsForecast => '未来14天待复习';
+  @override
+  String get studyStatsReviewed => '过去14天最后一次复习的卡片';
+  @override
+  String studyStatsRetention(int percent) => '记住：$percent%';
+  @override
+  String studyStatsStreak(int days) => '连续天数：$days';
+  @override
+  String get studyStatsToday => '今天';
+  @override
   String get studyOfferBody => '学习会列出你的牌组。要在导航中显示吗？';
   @override
   String get studyOfferAction => '显示';

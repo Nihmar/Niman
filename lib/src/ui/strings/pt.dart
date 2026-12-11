@@ -4825,6 +4825,19 @@ final class PortugueseStrings extends Strings {
   String get studyEmptyHint =>
       'Uma nota com type: flashcard é um baralho de cartas.';
   @override
+  String get studyStatsTitle => 'Estatísticas';
+  @override
+  String get studyStatsForecast => 'A rever nos próximos 14 dias';
+  @override
+  String get studyStatsReviewed =>
+      'Cartões revistos pela última vez nos últimos 14 dias';
+  @override
+  String studyStatsRetention(int percent) => 'Lembrados: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Sequência em dias: $days';
+  @override
+  String get studyStatsToday => 'Hoje';
+  @override
   String get studyOfferBody =>
       'Estudo mostra os seus baralhos. Mostrá-lo na navegação?';
   @override

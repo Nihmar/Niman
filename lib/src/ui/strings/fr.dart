@@ -4928,6 +4928,19 @@ final class FrenchStrings extends Strings {
   String get studyEmptyHint =>
       'Une note avec type: flashcard est un paquet de cartes.';
   @override
+  String get studyStatsTitle => 'Statistiques';
+  @override
+  String get studyStatsForecast => 'À réviser dans les 14 prochains jours';
+  @override
+  String get studyStatsReviewed =>
+      'Cartes révisées pour la dernière fois ces 14 derniers jours';
+  @override
+  String studyStatsRetention(int percent) => 'Retenues : $percent %';
+  @override
+  String studyStatsStreak(int days) => 'Série en jours : $days';
+  @override
+  String get studyStatsToday => "Aujourd'hui";
+  @override
   String get studyOfferBody =>
       'Révision liste vos paquets. L’afficher dans la navigation ?';
   @override

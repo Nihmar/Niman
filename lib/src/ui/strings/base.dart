@@ -2589,6 +2589,12 @@ abstract base class Strings {
   String get tabStudy;
   String get studyEmpty;
   String get studyEmptyHint;
+  String get studyStatsTitle;
+  String get studyStatsForecast;
+  String get studyStatsReviewed;
+  String studyStatsRetention(int percent);
+  String studyStatsStreak(int days);
+  String get studyStatsToday;
   String get studyOfferBody;
   String get studyOfferAction;
   String get settingsNewCardsPerDay;

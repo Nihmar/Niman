@@ -4831,6 +4831,19 @@ final class LithuanianStrings extends Strings {
   String get studyEmptyHint =>
       'Užrašas su type: flashcard yra kortelių kaladė.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Kartoti per artimiausias 14 dienų';
+  @override
+  String get studyStatsReviewed =>
+      'Kortelės, paskutinį kartą kartotos per pastarąsias 14 dienų';
+  @override
+  String studyStatsRetention(int percent) => 'Įsiminta: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Serija dienomis: $days';
+  @override
+  String get studyStatsToday => 'Šiandien';
+  @override
   String get studyOfferBody =>
       'Mokymasis rodo jūsų kaladės. Rodyti jį naršymo juostoje?';
   @override

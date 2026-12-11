@@ -4737,6 +4737,18 @@ final class EnglishStrings extends Strings {
   String get studyEmptyHint =>
       'A note with type: flashcard is a deck of cards.';
   @override
+  String get studyStatsTitle => 'Statistics';
+  @override
+  String get studyStatsForecast => 'Due in the next 14 days';
+  @override
+  String get studyStatsReviewed => 'Cards last reviewed in the past 14 days';
+  @override
+  String studyStatsRetention(int percent) => 'Remembered: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Streak in days: $days';
+  @override
+  String get studyStatsToday => 'Today';
+  @override
   String get studyOfferBody =>
       'Study lists your decks. Show it in the navigation?';
   @override

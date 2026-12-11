@@ -4828,6 +4828,19 @@ final class AlbanianStrings extends Strings {
   String get studyEmptyHint =>
       'Një shënim me type: flashcard është një pako kartash.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Për përsëritje në 14 ditët e ardhshme';
+  @override
+  String get studyStatsReviewed =>
+      'Kartat e përsëritura së fundmi në 14 ditët e fundit';
+  @override
+  String studyStatsRetention(int percent) => 'Të mbajtura mend: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Seri në ditë: $days';
+  @override
+  String get studyStatsToday => 'Sot';
+  @override
   String get studyOfferBody =>
       'Studimi tregon pakot e tua. Ta shfaq në navigim?';
   @override

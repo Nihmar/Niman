@@ -303,3 +303,13 @@ build parted from the plan above, or said what the plan left open:
   Italian, as the other widgets'.
 - **Settings › Study** offers 0, 5, 10, 20, 30, 50 and 100 new cards a day;
   a number typed into `settings.json` keeps its place among them.
+
+## Statistics (#1483)
+
+The Study view's **Statistics** reads the synced review state and nothing
+else (`lib/src/flashcards/study_stats.dart`, pure): the cards due per day
+for 14 days (overdue counted today), the cards per day by `at`, the share
+of reviewed cards with `reps > 0` (the retention) and the streak. The state
+holds a card's last review only, not a log, so "reviewed per day" counts
+each card once, on the day of its last review: a lower bound, and the streak
+is read from the same days. A log would be a new synced file; not done.

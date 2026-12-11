@@ -4829,6 +4829,19 @@ final class UkrainianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Нотатка з type: flashcard — це колода карток.';
   @override
+  String get studyStatsTitle => 'Статистика';
+  @override
+  String get studyStatsForecast => 'До повторення в найближчі 14 днів';
+  @override
+  String get studyStatsReviewed =>
+      'Картки, востаннє повторені за останні 14 днів';
+  @override
+  String studyStatsRetention(int percent) => "Запам'ятано: $percent%";
+  @override
+  String studyStatsStreak(int days) => 'Серія у днях: $days';
+  @override
+  String get studyStatsToday => 'Сьогодні';
+  @override
   String get studyOfferBody =>
       'Навчання показує ваші колоди. Показати його в навігації?';
   @override

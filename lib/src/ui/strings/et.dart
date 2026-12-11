@@ -4737,6 +4737,19 @@ final class EstonianStrings extends Strings {
   String get studyEmptyHint =>
       'Märge, millel on type: flashcard, on kaardipakk.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Kordamisele järgmise 14 päeva jooksul';
+  @override
+  String get studyStatsReviewed =>
+      'Kaardid, mida viimati kordati viimase 14 päeva jooksul';
+  @override
+  String studyStatsRetention(int percent) => 'Meeles: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Seeria päevades: $days';
+  @override
+  String get studyStatsToday => 'Täna';
+  @override
   String get studyOfferBody =>
       'Õppimine näitab su pakke. Kas näidata seda navigeerimises?';
   @override

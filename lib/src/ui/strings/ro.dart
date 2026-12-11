@@ -4868,6 +4868,19 @@ final class RomanianStrings extends Strings {
   String get studyEmptyHint =>
       'O notă cu type: flashcard este un pachet de cărți.';
   @override
+  String get studyStatsTitle => 'Statistici';
+  @override
+  String get studyStatsForecast => 'De repetat în următoarele 14 zile';
+  @override
+  String get studyStatsReviewed =>
+      'Carduri repetate ultima dată în ultimele 14 zile';
+  @override
+  String studyStatsRetention(int percent) => 'Reținute: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Serie în zile: $days';
+  @override
+  String get studyStatsToday => 'Astăzi';
+  @override
   String get studyOfferBody =>
       'Studiu îți arată pachetele. Îl afișezi în navigare?';
   @override

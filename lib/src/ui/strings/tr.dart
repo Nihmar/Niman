@@ -4755,6 +4755,18 @@ final class TurkishStrings extends Strings {
   String get studyEmptyHint =>
       'type: flashcard içeren bir not bir kart destesidir.';
   @override
+  String get studyStatsTitle => 'İstatistikler';
+  @override
+  String get studyStatsForecast => 'Önümüzdeki 14 günde tekrarlanacaklar';
+  @override
+  String get studyStatsReviewed => 'Son 14 günde en son tekrarlanan kartlar';
+  @override
+  String studyStatsRetention(int percent) => 'Hatırlanan: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Gün olarak seri: $days';
+  @override
+  String get studyStatsToday => 'Bugün';
+  @override
   String get studyOfferBody =>
       'Çalışma destelerini gösterir. Gezinmede gösterilsin mi?';
   @override

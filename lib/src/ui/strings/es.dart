@@ -4862,6 +4862,19 @@ final class SpanishStrings extends Strings {
   String get studyEmptyHint =>
       'Una nota con type: flashcard es un mazo de tarjetas.';
   @override
+  String get studyStatsTitle => 'Estadísticas';
+  @override
+  String get studyStatsForecast => 'Pendientes en los próximos 14 días';
+  @override
+  String get studyStatsReviewed =>
+      'Tarjetas repasadas por última vez en los últimos 14 días';
+  @override
+  String studyStatsRetention(int percent) => 'Recordadas: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Racha en días: $days';
+  @override
+  String get studyStatsToday => 'Hoy';
+  @override
   String get studyOfferBody =>
       'Estudio muestra tus mazos. ¿Mostrarlo en la navegación?';
   @override

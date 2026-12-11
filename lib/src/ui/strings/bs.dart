@@ -4813,6 +4813,19 @@ final class BosnianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Bilješka s type: flashcard je špil kartica.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Za ponavljanje u narednih 14 dana';
+  @override
+  String get studyStatsReviewed =>
+      'Kartice posljednji put ponovljene u proteklih 14 dana';
+  @override
+  String studyStatsRetention(int percent) => 'Zapamćeno: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Niz u danima: $days';
+  @override
+  String get studyStatsToday => 'Danas';
+  @override
   String get studyOfferBody =>
       'Učenje prikazuje vaše špilove. Prikazati ga u navigaciji?';
   @override

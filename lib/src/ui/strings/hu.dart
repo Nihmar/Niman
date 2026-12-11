@@ -4816,6 +4816,19 @@ final class HungarianStrings extends Strings {
   String get studyEmptyHint =>
       'A type: flashcard jelölésű jegyzet egy kártyapakli.';
   @override
+  String get studyStatsTitle => 'Statisztika';
+  @override
+  String get studyStatsForecast => 'Esedékes a következő 14 napban';
+  @override
+  String get studyStatsReviewed =>
+      'Utoljára az elmúlt 14 napban átismételt kártyák';
+  @override
+  String studyStatsRetention(int percent) => 'Megjegyzett: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Sorozat napokban: $days';
+  @override
+  String get studyStatsToday => 'Ma';
+  @override
   String get studyOfferBody =>
       'A Tanulás a paklijaidat mutatja. Megjelenjen a navigációban?';
   @override

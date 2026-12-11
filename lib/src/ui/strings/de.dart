@@ -4892,6 +4892,19 @@ final class GermanStrings extends Strings {
   String get studyEmptyHint =>
       'Eine Notiz mit type: flashcard ist ein Kartenstapel.';
   @override
+  String get studyStatsTitle => 'Statistik';
+  @override
+  String get studyStatsForecast => 'Fällig in den nächsten 14 Tagen';
+  @override
+  String get studyStatsReviewed =>
+      'Zuletzt wiederholte Karten der letzten 14 Tage';
+  @override
+  String studyStatsRetention(int percent) => 'Behalten: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Serie in Tagen: $days';
+  @override
+  String get studyStatsToday => 'Heute';
+  @override
   String get studyOfferBody =>
       'Lernen zeigt deine Stapel. In der Navigation anzeigen?';
   @override

@@ -4850,6 +4850,19 @@ final class BasqueStrings extends Strings {
   String get studyEmptyHint =>
       'type: flashcard duen ohar bat txartel-mazo bat da.';
   @override
+  String get studyStatsTitle => 'Estatistikak';
+  @override
+  String get studyStatsForecast => 'Hurrengo 14 egunetan errepasatzekoak';
+  @override
+  String get studyStatsReviewed =>
+      'Azken 14 egunetan azkenekoz errepasatutako txartelak';
+  @override
+  String studyStatsRetention(int percent) => 'Gogoratuta: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Segida egunetan: $days';
+  @override
+  String get studyStatsToday => 'Gaur';
+  @override
   String get studyOfferBody =>
       'Ikasketak zure mazoak erakusten ditu. Nabigazioan erakutsi?';
   @override

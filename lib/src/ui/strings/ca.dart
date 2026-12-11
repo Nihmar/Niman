@@ -4872,6 +4872,19 @@ final class CatalanStrings extends Strings {
   String get studyEmptyHint =>
       'Una nota amb type: flashcard és una baralla de targetes.';
   @override
+  String get studyStatsTitle => 'Estadístiques';
+  @override
+  String get studyStatsForecast => 'Pendents els propers 14 dies';
+  @override
+  String get studyStatsReviewed =>
+      'Targetes revisades per darrera vegada els últims 14 dies';
+  @override
+  String studyStatsRetention(int percent) => 'Recordades: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Ratxa en dies: $days';
+  @override
+  String get studyStatsToday => 'Avui';
+  @override
   String get studyOfferBody =>
       'Estudi mostra les teves baralles. Vols mostrar-lo a la navegació?';
   @override

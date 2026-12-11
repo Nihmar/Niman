@@ -4791,6 +4791,18 @@ final class IcelandicStrings extends Strings {
   String get studyEmptyHint =>
       'Minnismiði með type: flashcard er spjaldastokkur.';
   @override
+  String get studyStatsTitle => 'Tölfræði';
+  @override
+  String get studyStatsForecast => 'Til upprifjunar næstu 14 daga';
+  @override
+  String get studyStatsReviewed => 'Spil síðast rifjuð upp síðustu 14 daga';
+  @override
+  String studyStatsRetention(int percent) => 'Munað: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Röð í dögum: $days';
+  @override
+  String get studyStatsToday => 'Í dag';
+  @override
   String get studyOfferBody =>
       'Nám sýnir stokkana þína. Sýna það í leiðsögninni?';
   @override

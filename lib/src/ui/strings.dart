@@ -2435,6 +2435,13 @@ final class AppStrings {
   static String get tabStudy => _s.tabStudy;
   static String get studyEmpty => _s.studyEmpty;
   static String get studyEmptyHint => _s.studyEmptyHint;
+  static String get studyStatsTitle => _s.studyStatsTitle;
+  static String get studyStatsForecast => _s.studyStatsForecast;
+  static String get studyStatsReviewed => _s.studyStatsReviewed;
+  static String studyStatsRetention(int percent) =>
+      _s.studyStatsRetention(percent);
+  static String studyStatsStreak(int days) => _s.studyStatsStreak(days);
+  static String get studyStatsToday => _s.studyStatsToday;
   static String get studyOfferBody => _s.studyOfferBody;
   static String get studyOfferAction => _s.studyOfferAction;
   static String get settingsNewCardsPerDay => _s.settingsNewCardsPerDay;

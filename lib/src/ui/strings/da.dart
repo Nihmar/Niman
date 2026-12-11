@@ -4769,6 +4769,18 @@ final class DanishStrings extends Strings {
   @override
   String get studyEmptyHint => 'En note med type: flashcard er et kortspil.';
   @override
+  String get studyStatsTitle => 'Statistik';
+  @override
+  String get studyStatsForecast => 'Til repetition de næste 14 dage';
+  @override
+  String get studyStatsReviewed => 'Kort sidst repeteret de seneste 14 dage';
+  @override
+  String studyStatsRetention(int percent) => 'Husket: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Stime i dage: $days';
+  @override
+  String get studyStatsToday => 'I dag';
+  @override
   String get studyOfferBody =>
       'Studér viser dine kortspil. Vis det i navigationen?';
   @override

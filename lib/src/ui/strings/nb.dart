@@ -4776,6 +4776,18 @@ final class NorwegianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Et notat med type: flashcard er en kortstokk.';
   @override
+  String get studyStatsTitle => 'Statistikk';
+  @override
+  String get studyStatsForecast => 'Til repetisjon de neste 14 dagene';
+  @override
+  String get studyStatsReviewed => 'Kort sist repetert de siste 14 dagene';
+  @override
+  String studyStatsRetention(int percent) => 'Husket: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Rekke i dager: $days';
+  @override
+  String get studyStatsToday => 'I dag';
+  @override
   String get studyOfferBody =>
       'Studer viser kortstokkene dine. Vise det i navigasjonen?';
   @override

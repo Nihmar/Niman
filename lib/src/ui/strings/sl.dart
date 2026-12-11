@@ -4811,6 +4811,19 @@ final class SlovenianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Zapisek s type: flashcard je kupček kartic.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Za ponavljanje v naslednjih 14 dneh';
+  @override
+  String get studyStatsReviewed =>
+      'Kartice, nazadnje ponovljene v zadnjih 14 dneh';
+  @override
+  String studyStatsRetention(int percent) => 'Zapomnjeno: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Niz v dneh: $days';
+  @override
+  String get studyStatsToday => 'Danes';
+  @override
   String get studyOfferBody =>
       'Učenje prikaže vaše kupčke. Ga prikažem v navigaciji?';
   @override

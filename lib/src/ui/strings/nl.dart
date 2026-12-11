@@ -4847,6 +4847,19 @@ final class DutchStrings extends Strings {
   String get studyEmptyHint =>
       'Een notitie met type: flashcard is een stapel kaarten.';
   @override
+  String get studyStatsTitle => 'Statistieken';
+  @override
+  String get studyStatsForecast => 'Te herhalen in de komende 14 dagen';
+  @override
+  String get studyStatsReviewed =>
+      'Kaarten voor het laatst herhaald in de afgelopen 14 dagen';
+  @override
+  String studyStatsRetention(int percent) => 'Onthouden: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Reeks in dagen: $days';
+  @override
+  String get studyStatsToday => 'Vandaag';
+  @override
   String get studyOfferBody =>
       'Studeren toont je stapels. Tonen in de navigatie?';
   @override

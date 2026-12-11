@@ -4825,6 +4825,19 @@ final class MacedonianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Белешка со type: flashcard е шпил картички.';
   @override
+  String get studyStatsTitle => 'Статистика';
+  @override
+  String get studyStatsForecast => 'За повторување во следните 14 дена';
+  @override
+  String get studyStatsReviewed =>
+      'Картички последен пат повторени во последните 14 дена';
+  @override
+  String studyStatsRetention(int percent) => 'Запомнето: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Серија во денови: $days';
+  @override
+  String get studyStatsToday => 'Денес';
+  @override
   String get studyOfferBody =>
       'Учење ги прикажува вашите шпилови. Да се прикаже во навигацијата?';
   @override

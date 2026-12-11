@@ -1,7 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:niman/src/flashcards/deck_catalog_controller.dart';
 import 'package:niman/src/flashcards/deck_tree.dart';
+import 'package:niman/src/flashcards/study_stats.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:niman/src/ui/study/study_stats_dialog.dart';
 
 /// The decks to study (#533, mockups D1 and P1): the tags as chips that
 /// filter, and the Study tree — categories from `deck:`, decks as leaves,
@@ -65,6 +69,24 @@ final class _StudyViewState extends State<StudyView> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton.icon(
+              key: const Key('study-stats-button'),
+              icon: const Icon(Icons.bar_chart_outlined, size: 18),
+              label: Text(AppStrings.studyStatsTitle),
+              onPressed: () => unawaited(
+                showStudyStats(
+                  context,
+                  StudyStats.of(
+                    controller.snapshot,
+                    controller.today,
+                    controller.dayStartHour,
+                  ),
+                ),
+              ),
+            ),
+          ),
           if (controller.tags.isNotEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),

@@ -162,6 +162,16 @@ Every row has its own Study: a category's studies every deck under it as
 one session. A deck opens at a click — beside the tree on a desktop, which
 keeps the tree in its left island as it keeps the search.
 
+**Statistics** (the chart button above the tree) opens the numbers behind
+your study: the **streak** of days in a row, today included or ending
+yesterday, on which you reviewed a card; the share of reviewed cards you
+**remembered** (the last review was not Again); the cards due on each of
+the next 14 days (the first bar is today, with what is overdue); and the
+cards last reviewed on each of the past 14 days. They are counted from
+the review state alone, which keeps each card's last review and not a log:
+a card counts for the day it was last reviewed, so the past days are a
+lower bound. Nothing in your notes changes.
+
 ## Where the progress is kept
 
 When each card comes back is not in the note — every grade would rewrite

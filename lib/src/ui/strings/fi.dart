@@ -4826,6 +4826,19 @@ final class FinnishStrings extends Strings {
   String get studyEmptyHint =>
       'Muistiinpano, jossa on type: flashcard, on korttipakka.';
   @override
+  String get studyStatsTitle => 'Tilastot';
+  @override
+  String get studyStatsForecast => 'Erääntyy seuraavien 14 päivän aikana';
+  @override
+  String get studyStatsReviewed =>
+      'Viimeksi kertaamat kortit viimeisen 14 päivän ajalta';
+  @override
+  String studyStatsRetention(int percent) => 'Muistissa: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Putki päivinä: $days';
+  @override
+  String get studyStatsToday => 'Tänään';
+  @override
   String get studyOfferBody =>
       'Opiskelu näyttää pakkasi. Näytetäänkö se navigoinnissa?';
   @override

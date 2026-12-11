@@ -4805,6 +4805,19 @@ final class SerbianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Белешка са type: flashcard је шпил картица.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Za ponavljanje u narednih 14 dana';
+  @override
+  String get studyStatsReviewed =>
+      'Kartice poslednji put ponovljene u prethodnih 14 dana';
+  @override
+  String studyStatsRetention(int percent) => 'Zapamćeno: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Niz u danima: $days';
+  @override
+  String get studyStatsToday => 'Danas';
+  @override
   String get studyOfferBody =>
       'Учење приказује ваше шпилове. Приказати га у навигацији?';
   @override

@@ -4808,6 +4808,19 @@ final class SwedishStrings extends Strings {
   String get studyEmptyHint =>
       'En anteckning med type: flashcard är en kortlek.';
   @override
+  String get studyStatsTitle => 'Statistik';
+  @override
+  String get studyStatsForecast => 'Att repetera de kommande 14 dagarna';
+  @override
+  String get studyStatsReviewed =>
+      'Kort senast repeterade de senaste 14 dagarna';
+  @override
+  String studyStatsRetention(int percent) => 'Ihågkommet: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Svit i dagar: $days';
+  @override
+  String get studyStatsToday => 'Idag';
+  @override
   String get studyOfferBody =>
       'Studera visar dina kortlekar. Visa det i navigeringen?';
   @override

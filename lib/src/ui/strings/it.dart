@@ -4832,6 +4832,19 @@ final class ItalianStrings extends Strings {
   String get studyEmptyHint =>
       'Una nota con type: flashcard è un mazzo di carte.';
   @override
+  String get studyStatsTitle => 'Statistiche';
+  @override
+  String get studyStatsForecast => 'In scadenza nei prossimi 14 giorni';
+  @override
+  String get studyStatsReviewed =>
+      "Carte riviste per l'ultima volta negli ultimi 14 giorni";
+  @override
+  String studyStatsRetention(int percent) => 'Ricordate: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Serie in giorni: $days';
+  @override
+  String get studyStatsToday => 'Oggi';
+  @override
   String get studyOfferBody =>
       'Studio elenca i tuoi mazzi. Mostrarlo nella navigazione?';
   @override

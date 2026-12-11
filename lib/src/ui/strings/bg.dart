@@ -4823,6 +4823,19 @@ final class BulgarianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Бележка с type: flashcard е тесте с карти.';
   @override
+  String get studyStatsTitle => 'Статистика';
+  @override
+  String get studyStatsForecast => 'За преговор през следващите 14 дни';
+  @override
+  String get studyStatsReviewed =>
+      'Карти, последно преговорени през последните 14 дни';
+  @override
+  String studyStatsRetention(int percent) => 'Запомнени: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Серия в дни: $days';
+  @override
+  String get studyStatsToday => 'Днес';
+  @override
   String get studyOfferBody =>
       'Учене показва тестетата ви. Да се покаже ли в навигацията?';
   @override
