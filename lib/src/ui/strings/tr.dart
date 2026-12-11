@@ -1825,6 +1825,8 @@ final class TurkishStrings extends Strings {
   @override
   String get copyPathAction => 'Yolu kopyala';
   @override
+  String get copyAsWikilinkAction => 'Wikilink olarak kopyala';
+  @override
   String get sidePanelTooltip => 'Yan paneli göster veya gizle';
   @override
   String get historyAllVersions => 'Tüm sürümler';

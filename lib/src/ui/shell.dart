@@ -50,7 +50,6 @@ import 'package:niman/src/ui/key_map.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_tab.dart';
 import 'package:niman/src/ui/link_update_dialog.dart';
 import 'package:niman/src/ui/mac_menu_bar.dart';
-import 'package:niman/src/ui/note_tab_bar.dart';
 import 'package:niman/src/ui/note_view.dart';
 import 'package:niman/src/ui/outside_files.dart';
 import 'package:niman/src/ui/pinned_tab_chip.dart';
@@ -93,6 +92,7 @@ import 'package:niman/src/ui/shell_settings.dart';
 import 'package:niman/src/ui/shell_shown_note.dart';
 import 'package:niman/src/ui/shell_study.dart';
 import 'package:niman/src/ui/shell_sync_actions.dart';
+import 'package:niman/src/ui/shell_tab_actions.dart';
 import 'package:niman/src/ui/shell_tab_bodies.dart';
 import 'package:niman/src/ui/shell_tab_rows.dart';
 import 'package:niman/src/ui/shell_tab_switch.dart';
@@ -1169,31 +1169,21 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     activate: _activateTab,
     takePane: _takePane,
     onTabAction: (path, action, anchor) =>
-        unawaited(_tabAction(path, action, anchor)),
+        unawaited(_tabActions.run(context, path, action, anchor)),
     sidebarVisible: () => _wideLayout.treeShown,
     onToggleSidebar: () => _wideLayout.toggleTree(),
     dockToggle: _dockToggle,
   );
 
-  /// Runs a tab menu's note action on the note at [path] (#712).
-  Future<void> _tabAction(
-    String path,
-    NoteTabAction action,
-    Rect anchor,
-  ) async {
-    switch (action) {
-      case NoteTabAction.reveal:
-        _revealInTree(path);
-      case NoteTabAction.copyPath:
-        await Clipboard.setData(ClipboardData(text: path));
-      case NoteTabAction.rename:
-        await _rowActions.rename(context, path);
-      case NoteTabAction.history:
-        await _openHistory(path);
-      case NoteTabAction.export:
-        await _exportFlow.runNoteExport(context, path, anchor: anchor);
-    }
-  }
+  /// A tab menu's note actions (#712).
+  late final ShellTabActions _tabActions = ShellTabActions(
+    controller: widget.controller,
+    reveal: _revealInTree,
+    rename: _rowActions.rename,
+    history: _openHistory,
+    export: (context, path, anchor) =>
+        _exportFlow.runNoteExport(context, path, anchor: anchor),
+  );
 
   /// The pinned content tab's chip (#712), at the end of [pane]'s row: the
   /// rectangle the note tabs wear, a click shows it again, the ✕ closes it.

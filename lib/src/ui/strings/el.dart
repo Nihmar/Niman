@@ -1901,6 +1901,8 @@ final class GreekStrings extends Strings {
   @override
   String get copyPathAction => 'Αντιγραφή διαδρομής';
   @override
+  String get copyAsWikilinkAction => 'Αντιγραφή ως wikilink';
+  @override
   String get sidePanelTooltip => 'Εμφάνιση ή απόκρυψη του πλαϊνού πίνακα';
   @override
   String get historyAllVersions => 'Όλες οι εκδόσεις';

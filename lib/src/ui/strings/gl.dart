@@ -1852,6 +1852,8 @@ final class GalicianStrings extends Strings {
   @override
   String get copyPathAction => 'Copiar ruta';
   @override
+  String get copyAsWikilinkAction => 'Copiar como enlace wiki';
+  @override
   String get sidePanelTooltip => 'Amosar ou agochar o panel lateral';
   @override
   String get historyAllVersions => 'Todas as versións';

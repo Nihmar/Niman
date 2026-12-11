@@ -1855,6 +1855,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get copyPathAction => 'Копирај патека';
   @override
+  String get copyAsWikilinkAction => 'Копирај како wikilink';
+  @override
   String get sidePanelTooltip => 'Прикажи или скриј го страничниот панел';
   @override
   String get historyAllVersions => 'Сите верзии';

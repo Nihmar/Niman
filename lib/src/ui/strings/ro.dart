@@ -1859,6 +1859,8 @@ final class RomanianStrings extends Strings {
   @override
   String get copyPathAction => 'Copiază calea';
   @override
+  String get copyAsWikilinkAction => 'Copiază ca link wiki';
+  @override
   String get sidePanelTooltip => 'Afișează sau ascunde panoul lateral';
   @override
   String get historyAllVersions => 'Toate versiunile';

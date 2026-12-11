@@ -110,6 +110,52 @@ void main() {
     expect(asked.last, 'tab a.md');
   });
 
+  testWidgets('a hit’s menu copies its path, and a note’s wikilink (#1451)', (
+    tester,
+  ) async {
+    source.hits = [_hit('Docs/b.md'), _hit('Docs/scan.pdf')];
+    final copied = <String>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied.add((call.arguments as Map)['text'] as String);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
+    );
+    await tester.pumpWidget(buildApp(source));
+    await tester.enterText(find.byKey(const Key('search-query')), 'note');
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump();
+
+    Future<void> pick(String hit, String action) async {
+      await tester.longPress(find.byKey(Key('search-hit-$hit')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(Key('search-hit-action-$action')));
+      await tester.pumpAndSettle();
+    }
+
+    await pick('Docs/b.md', 'copyPath');
+    await pick('Docs/b.md', 'copyWikilink');
+    expect(copied, ['Docs/b.md', '[[b]]']);
+
+    // A PDF has a path to copy, and no wikilink: it is not a note.
+    await tester.longPress(find.byKey(const Key('search-hit-Docs/scan.pdf')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('search-hit-action-copyPath')), findsOneWidget);
+    expect(
+      find.byKey(const Key('search-hit-action-copyWikilink')),
+      findsNothing,
+    );
+  });
+
   testWidgets('the arrows in the field mark a hit, Enter opens it (#712)', (
     tester,
   ) async {

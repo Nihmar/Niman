@@ -1835,6 +1835,8 @@ final class CroatianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiraj putanju';
   @override
+  String get copyAsWikilinkAction => 'Kopiraj kao wikipovezu';
+  @override
   String get sidePanelTooltip => 'Prikaži ili sakrij bočnu ploču';
   @override
   String get historyAllVersions => 'Sve verzije';

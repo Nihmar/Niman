@@ -441,6 +441,23 @@ List<List<RowMenuEntry>> rowMenuGroups(
         value: 'openexternal',
         destructive: false,
       ),
+    // Where the row is, to paste elsewhere (#1451): its path, and for a
+    // note the wikilink that names it.
+    (
+      key: const Key('menu-copy-path'),
+      icon: Icons.content_copy_outlined,
+      label: AppStrings.copyPathAction,
+      value: 'copypath',
+      destructive: false,
+    ),
+    if (!note.isDir && isMarkdownNote(note.name))
+      (
+        key: const Key('menu-copy-wikilink'),
+        icon: Icons.link_outlined,
+        label: AppStrings.copyAsWikilinkAction,
+        value: 'copywikilink',
+        destructive: false,
+      ),
     (
       key: const Key('menu-rename'),
       icon: Icons.edit_outlined,

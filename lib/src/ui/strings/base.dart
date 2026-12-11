@@ -1132,6 +1132,7 @@ abstract base class Strings {
   String get tabCloseOthers;
   String get tabCloseToRight;
   String get copyPathAction;
+  String get copyAsWikilinkAction;
   String get sidePanelTooltip;
   String get historyAllVersions;
   String get commandPaletteTitle;

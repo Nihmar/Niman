@@ -23,9 +23,10 @@ Opening a result of a word or contains search lands on the match: the note
 scrolls to the first occurrence of what you searched for, selects it, and the
 find bar marks every other one (`Esc` closes the bar).
 A right click on a result opens its menu:
-*Open*, *Open in new tab*, *Open to the side*, *Reveal in tree* and
-*Replace in this note…*; a middle click or `Ctrl`+click opens it in a new
-tab. On a phone a long press gives *Replace in this note…*.
+*Open*, *Open in new tab*, *Open to the side*, *Reveal in tree*,
+*Replace in this note…*, *Copy path* and, on a note, *Copy as wikilink*; a
+middle click or `Ctrl`+click opens it in a new tab. On a phone a long press
+gives *Replace in this note…* and the two copies.
 
 **Replace.** The **Replace…** button at the right of the search bar's
 mode row opens a panel under the field: a **Replace with** field, a

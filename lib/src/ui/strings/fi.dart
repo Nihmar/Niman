@@ -1859,6 +1859,8 @@ final class FinnishStrings extends Strings {
   @override
   String get copyPathAction => 'Kopioi polku';
   @override
+  String get copyAsWikilinkAction => 'Kopioi wikilinkkinä';
+  @override
   String get sidePanelTooltip => 'Näytä tai piilota sivupaneeli';
   @override
   String get historyAllVersions => 'Kaikki versiot';

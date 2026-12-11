@@ -1698,6 +1698,8 @@ final class ChineseStrings extends Strings {
   @override
   String get copyPathAction => '复制路径';
   @override
+  String get copyAsWikilinkAction => '复制为维基链接';
+  @override
   String get sidePanelTooltip => '显示或隐藏侧边栏';
   @override
   String get historyAllVersions => '所有版本';

@@ -1862,6 +1862,8 @@ final class ItalianStrings extends Strings {
   @override
   String get copyPathAction => 'Copia percorso';
   @override
+  String get copyAsWikilinkAction => 'Copia come wikilink';
+  @override
   String get sidePanelTooltip => 'Mostra o nascondi il pannello laterale';
   @override
   String get historyAllVersions => 'Tutte le versioni';

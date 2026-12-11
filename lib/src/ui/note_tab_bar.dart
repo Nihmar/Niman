@@ -41,6 +41,9 @@ enum NoteTabAction {
   /// Puts the note's library path on the clipboard.
   copyPath,
 
+  /// Copies the note as a `[[wikilink]]` (#1451).
+  copyWikilink,
+
   /// Renames the note.
   rename,
 
@@ -334,6 +337,8 @@ final class _NoteTabBarState extends State<NoteTabBar> {
           for (final (action, label) in [
             (NoteTabAction.reveal, AppStrings.revealInTree),
             (NoteTabAction.copyPath, AppStrings.copyPathAction),
+            if (isMarkdownNote(widget.tabs[index].path))
+              (NoteTabAction.copyWikilink, AppStrings.copyAsWikilinkAction),
             (NoteTabAction.rename, '${AppStrings.actionRename}…'),
             (NoteTabAction.history, AppStrings.noteHistoryTitle),
             (NoteTabAction.export, '${AppStrings.exportTitle}…'),

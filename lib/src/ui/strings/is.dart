@@ -1841,6 +1841,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get copyPathAction => 'Afrita slóð';
   @override
+  String get copyAsWikilinkAction => 'Afrita sem wikilink';
+  @override
   String get sidePanelTooltip => 'Sýna eða fela hliðarspjaldið';
   @override
   String get historyAllVersions => 'Allar útgáfur';

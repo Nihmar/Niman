@@ -1855,6 +1855,8 @@ final class HungarianStrings extends Strings {
   @override
   String get copyPathAction => 'Útvonal másolása';
   @override
+  String get copyAsWikilinkAction => 'Másolás wikihivatkozásként';
+  @override
   String get sidePanelTooltip => 'Oldalsó panel megjelenítése vagy elrejtése';
   @override
   String get historyAllVersions => 'Összes verzió';

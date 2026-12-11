@@ -1822,6 +1822,8 @@ final class EstonianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopeeri tee';
   @override
+  String get copyAsWikilinkAction => 'Kopeeri viikiviitena';
+  @override
   String get sidePanelTooltip => 'Näita või peida külgpaneel';
   @override
   String get historyAllVersions => 'Kõik versioonid';

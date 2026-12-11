@@ -1873,6 +1873,8 @@ final class CatalanStrings extends Strings {
   @override
   String get copyPathAction => 'Copia el camí';
   @override
+  String get copyAsWikilinkAction => 'Copia com a enllaç wiki';
+  @override
   String get sidePanelTooltip => 'Mostra o amaga el plafó lateral';
   @override
   String get historyAllVersions => 'Totes les versions';

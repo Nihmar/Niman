@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:niman/src/core/files.dart' show isMarkdownNote;
 import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/frontmatter/fields.dart';
@@ -16,6 +17,7 @@ import 'package:niman/src/ui/indexing_notice.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/search_field_pager.dart';
 import 'package:niman/src/ui/search_hint.dart';
+import 'package:niman/src/ui/search_hit_actions.dart';
 import 'package:niman/src/ui/search_hit_menu.dart';
 import 'package:niman/src/ui/search_hit_row.dart';
 import 'package:niman/src/ui/search_pages.dart';
@@ -32,13 +34,7 @@ import 'package:niman/src/ui/search_sources.dart';
 import 'package:niman/src/ui/search_task_events.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 
-/// The other ways a hit opens, where the shell has them (#712): in a new
-/// tab, in the other pane, and as a row of the tree.
-typedef SearchHitOpens = ({
-  void Function(String path) newTab,
-  void Function(String path) beside,
-  void Function(String path) reveal,
-});
+export 'package:niman/src/ui/search_hit_actions.dart' show SearchHitOpens;
 
 /// The Search tab/screen (T-M3-05/T-M3-08 toggle, T-M3-10 replace).
 ///
@@ -792,28 +788,21 @@ final class _SearchScreenState extends State<SearchScreen> {
     final action = await showSearchHitMenu(
       context,
       opens: opens != null,
+      copiesWikilink: isMarkdownNote(hit.path),
       anchor: anchor,
     );
     if (!mounted || action == null) return;
     // The list may have changed under the menu: the hit is found again.
     final now = _hits.indexWhere((h) => h.path == hit.path);
-    if (now >= 0 &&
-        action != SearchHitAction.reveal &&
-        action != SearchHitAction.replace) {
-      _markHit(now);
-    }
-    switch (action) {
-      case SearchHitAction.open:
-        _open(hit.path);
-      case SearchHitAction.newtab:
-        opens?.newTab(hit.path);
-      case SearchHitAction.beside:
-        opens?.beside(hit.path);
-      case SearchHitAction.reveal:
-        opens?.reveal(hit.path);
-      case SearchHitAction.replace:
-        await _replace.enter(onlyPath: hit.path);
-    }
+    if (now >= 0 && action.marksHit) _markHit(now);
+    await runSearchHitAction(
+      action,
+      hit.path,
+      opens: opens,
+      open: _open,
+      replace: (path) => _replace.enter(onlyPath: path),
+      suggester: () => widget.controller.wikilinkSuggester,
+    );
   }
 
   /// The header Replace action: replace across every matching note.

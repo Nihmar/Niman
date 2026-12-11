@@ -1854,6 +1854,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get copyPathAction => 'Копирай пътя';
   @override
+  String get copyAsWikilinkAction => 'Копирай като вики връзка';
+  @override
   String get sidePanelTooltip => 'Покажи или скрий страничния панел';
   @override
   String get historyAllVersions => 'Всички версии';

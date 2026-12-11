@@ -1814,6 +1814,8 @@ final class HindiStrings extends Strings {
   @override
   String get copyPathAction => 'पथ कॉपी करें';
   @override
+  String get copyAsWikilinkAction => 'विकिलिंक के रूप में कॉपी करें';
+  @override
   String get sidePanelTooltip => 'साइड पैनल दिखाएँ या छिपाएँ';
   @override
   String get historyAllVersions => 'सभी संस्करण';

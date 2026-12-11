@@ -1844,6 +1844,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get copyPathAction => 'Копіювати шлях';
   @override
+  String get copyAsWikilinkAction => 'Копіювати як вікіпосилання';
+  @override
   String get sidePanelTooltip => 'Показати або сховати бічну панель';
   @override
   String get historyAllVersions => 'Усі версії';

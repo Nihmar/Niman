@@ -1869,6 +1869,8 @@ final class SpanishStrings extends Strings {
   @override
   String get copyPathAction => 'Copiar ruta';
   @override
+  String get copyAsWikilinkAction => 'Copiar como wikilink';
+  @override
   String get sidePanelTooltip => 'Mostrar u ocultar el panel lateral';
   @override
   String get historyAllVersions => 'Todas las versiones';

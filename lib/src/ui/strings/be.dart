@@ -1841,6 +1841,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get copyPathAction => 'Скапіраваць шлях';
   @override
+  String get copyAsWikilinkAction => 'Скапіраваць як вікіспасылку';
+  @override
   String get sidePanelTooltip => 'Паказаць або схаваць бакавую панэль';
   @override
   String get historyAllVersions => 'Усе версіі';

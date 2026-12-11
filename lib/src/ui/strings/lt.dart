@@ -1842,6 +1842,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopijuoti kelią';
   @override
+  String get copyAsWikilinkAction => 'Kopijuoti kaip vikinuorodą';
+  @override
   String get sidePanelTooltip => 'Rodyti arba slėpti šoninį skydelį';
   @override
   String get historyAllVersions => 'Visos versijos';

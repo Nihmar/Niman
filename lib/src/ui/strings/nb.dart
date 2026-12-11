@@ -1833,6 +1833,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopier sti';
   @override
+  String get copyAsWikilinkAction => 'Kopier som wikilenke';
+  @override
   String get sidePanelTooltip => 'Vis eller skjul sidepanelet';
   @override
   String get historyAllVersions => 'Alle versjoner';

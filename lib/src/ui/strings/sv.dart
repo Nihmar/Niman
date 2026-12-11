@@ -1849,6 +1849,8 @@ final class SwedishStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiera sökväg';
   @override
+  String get copyAsWikilinkAction => 'Kopiera som wikilänk';
+  @override
   String get sidePanelTooltip => 'Visa eller dölj sidopanelen';
   @override
   String get historyAllVersions => 'Alla versioner';

@@ -1737,6 +1737,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get copyPathAction => 'パスをコピー';
   @override
+  String get copyAsWikilinkAction => 'ウィキリンクとしてコピー';
+  @override
   String get sidePanelTooltip => 'サイドパネルの表示・非表示';
   @override
   String get historyAllVersions => 'すべてのバージョン';

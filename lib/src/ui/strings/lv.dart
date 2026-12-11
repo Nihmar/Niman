@@ -1834,6 +1834,8 @@ final class LatvianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopēt ceļu';
   @override
+  String get copyAsWikilinkAction => 'Kopēt kā viki saiti';
+  @override
   String get sidePanelTooltip => 'Rādīt vai slēpt sānu paneli';
   @override
   String get historyAllVersions => 'Visas versijas';

@@ -472,6 +472,16 @@ whole rather than being re-encoded; a folder is not offered the action,
 its tree being a copy of its own. The open notes are saved first, so the
 copy holds what is on screen rather than the last autosave.
 
+## Copying a note's path or link
+
+**Copy path** in a row's menu — a file or a folder, in the tree or the
+grid — puts its path in the library (`Projects/Plan.md`) on the clipboard.
+**Copy as wikilink**, on a note, puts the link to it: `[[Plan]]`, or the
+shortest tail of its path that names it alone (`[[Projects/Plan]]`) when
+another note shares the name, as the `[[` suggester would write it. The
+same two are in the menu of a search result (long press, or right-click)
+and, for the wikilink, in a tab's menu. They are on every platform.
+
 ## Opening a note outside Niman
 
 A note is also a file, and sometimes you want it where Niman is not: to

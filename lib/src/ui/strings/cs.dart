@@ -1834,6 +1834,8 @@ final class CzechStrings extends Strings {
   @override
   String get copyPathAction => 'Kopírovat cestu';
   @override
+  String get copyAsWikilinkAction => 'Kopírovat jako wiki odkaz';
+  @override
   String get sidePanelTooltip => 'Zobrazit nebo skrýt boční panel';
   @override
   String get historyAllVersions => 'Všechny verze';

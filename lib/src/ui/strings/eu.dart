@@ -1853,6 +1853,8 @@ final class BasqueStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiatu bidea';
   @override
+  String get copyAsWikilinkAction => 'Kopiatu wiki-esteka gisa';
+  @override
   String get sidePanelTooltip => 'Erakutsi edo ezkutatu alboko panela';
   @override
   String get historyAllVersions => 'Bertsio guztiak';

@@ -1840,6 +1840,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiraj pot';
   @override
+  String get copyAsWikilinkAction => 'Kopiraj kot wiki povezavo';
+  @override
   String get sidePanelTooltip => 'Pokaži ali skrij stransko ploščo';
   @override
   String get historyAllVersions => 'Vse različice';

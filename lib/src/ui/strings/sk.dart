@@ -1839,6 +1839,8 @@ final class SlovakStrings extends Strings {
   @override
   String get copyPathAction => 'Kopírovať cestu';
   @override
+  String get copyAsWikilinkAction => 'Kopírovať ako wiki odkaz';
+  @override
   String get sidePanelTooltip => 'Zobraziť alebo skryť bočný panel';
   @override
   String get historyAllVersions => 'Všetky verzie';

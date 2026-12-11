@@ -235,7 +235,12 @@ void main() {
     await menu('tab-menu-close-all');
     expect(closed, [2, 1, 0]);
     await menu('tab-menu-copyPath', tab: 2);
+    await menu('tab-menu-copyWikilink', tab: 2);
     await menu('tab-menu-history', tab: 1);
-    expect(asked, [(2, NoteTabAction.copyPath), (1, NoteTabAction.history)]);
+    expect(asked, [
+      (2, NoteTabAction.copyPath),
+      (2, NoteTabAction.copyWikilink),
+      (1, NoteTabAction.history),
+    ]);
   });
 }

@@ -1850,6 +1850,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get copyPathAction => 'Copiar caminho';
   @override
+  String get copyAsWikilinkAction => 'Copiar como wikilink';
+  @override
   String get sidePanelTooltip => 'Mostrar ou ocultar o painel lateral';
   @override
   String get historyAllVersions => 'Todas as versões';

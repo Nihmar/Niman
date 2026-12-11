@@ -1888,6 +1888,8 @@ final class FrenchStrings extends Strings {
   @override
   String get copyPathAction => 'Copier le chemin';
   @override
+  String get copyAsWikilinkAction => 'Copier comme wikilink';
+  @override
   String get sidePanelTooltip => 'Afficher ou masquer le panneau latéral';
   @override
   String get historyAllVersions => 'Toutes les versions';

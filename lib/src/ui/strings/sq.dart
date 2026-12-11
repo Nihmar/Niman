@@ -1854,6 +1854,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopjo shtegun';
   @override
+  String get copyAsWikilinkAction => 'Kopjo si wikilink';
+  @override
   String get sidePanelTooltip => 'Shfaq ose fshih panelin anësor';
   @override
   String get historyAllVersions => 'Të gjitha versionet';

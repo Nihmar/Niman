@@ -1827,6 +1827,8 @@ final class EnglishStrings extends Strings {
   @override
   String get copyPathAction => 'Copy path';
   @override
+  String get copyAsWikilinkAction => 'Copy as wikilink';
+  @override
   String get sidePanelTooltip => 'Show or hide the side panel';
   @override
   String get historyAllVersions => 'All versions';

@@ -1873,6 +1873,8 @@ final class GermanStrings extends Strings {
   @override
   String get copyPathAction => 'Pfad kopieren';
   @override
+  String get copyAsWikilinkAction => 'Als Wikilink kopieren';
+  @override
   String get sidePanelTooltip => 'Seitenleiste ein- oder ausblenden';
   @override
   String get historyAllVersions => 'Alle Versionen';

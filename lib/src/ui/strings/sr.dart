@@ -1843,6 +1843,8 @@ final class SerbianStrings extends Strings {
   @override
   String get copyPathAction => 'Копирај путању';
   @override
+  String get copyAsWikilinkAction => 'Копирај као wikilink';
+  @override
   String get sidePanelTooltip => 'Прикажи или сакриј бочну таблу';
   @override
   String get historyAllVersions => 'Све верзије';

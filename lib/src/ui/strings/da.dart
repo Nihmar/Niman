@@ -1835,6 +1835,8 @@ final class DanishStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiér sti';
   @override
+  String get copyAsWikilinkAction => 'Kopiér som wikilink';
+  @override
   String get sidePanelTooltip => 'Vis eller skjul sidepanelet';
   @override
   String get historyAllVersions => 'Alle versioner';

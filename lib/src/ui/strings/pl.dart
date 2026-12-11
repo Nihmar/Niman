@@ -1862,6 +1862,8 @@ final class PolishStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiuj ścieżkę';
   @override
+  String get copyAsWikilinkAction => 'Kopiuj jako link wiki';
+  @override
   String get sidePanelTooltip => 'Pokaż lub ukryj panel boczny';
   @override
   String get historyAllVersions => 'Wszystkie wersje';
