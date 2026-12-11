@@ -434,6 +434,42 @@ void main() {
     );
   });
 
+  group('a todo widget filter (#1488)', () {
+    test('each widget gets the tasks of its own filter', () async {
+      final host = FakeWidgetHostService();
+      final root = p.join('/fake', 'Work');
+      await session.open(root, create: false);
+      for (final id in [7, 8, 9]) {
+        session.seedWidgetConfig(
+          androidWidgetId: id,
+          provider: 'todo',
+          libraryPath: root,
+        );
+      }
+      host.todoIds = [7, 8, 9];
+      final filters = {
+        7: ['+a'],
+        8: ['+b'],
+        9: ['+a'],
+      };
+      await refreshTodoWidgets(
+        session: session,
+        snapshot: snapshot(['alpha +a', 'beta +b', 'gamma']),
+        updater: recorder(),
+        host: host,
+        filterOf: (id) async => filters[id]!,
+      );
+
+      String rows(String key) => saves.firstWhere((s) => s.$1 == key).$2!;
+      expect(rows('todo_7'), contains('alpha'));
+      expect(rows('todo_7'), isNot(contains('beta')));
+      expect(rows('todo_8'), contains('beta'));
+      expect(rows('todo_8'), isNot(contains('alpha')));
+      // The same filter, the same payload.
+      expect(rows('todo_9'), rows('todo_7'));
+    });
+  });
+
   group('stale configs', () {
     late FakeWidgetHostService host;
 

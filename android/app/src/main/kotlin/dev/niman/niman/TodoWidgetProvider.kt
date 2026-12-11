@@ -93,7 +93,10 @@ class TodoWidgetProvider : HomeWidgetProvider() {
         WidgetDebugLog.log(context, "todo deleted: ${appWidgetIds.toList()}")
         super.onDeleted(context, appWidgetIds)
         HomeWidgetPlugin.getData(context).edit().apply {
-            for (id in appWidgetIds) remove("todo_$id")
+            for (id in appWidgetIds) {
+                remove("todo_$id")
+                remove("todo_${id}_filter")
+            }
         }.apply()
     }
 

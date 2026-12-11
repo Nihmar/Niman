@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/todo/parser.dart';
 import 'package:niman/src/todo/todo_store.dart';
+import 'package:niman/src/widget/widget_todo_filter.dart';
 import 'package:niman/src/widget/widget_todo_payload.dart';
 
 void main() {
@@ -135,6 +136,82 @@ void main() {
       expect(payload['language'], 'it');
       expect(headers(payload).single['label'], 'Senza data');
       expect((payload['theme']! as Map)['error'], '#FFB3261E');
+    });
+  });
+
+  group('a widget filter (#1488)', () {
+    final tasks = snapshot([
+      'write report +work @desk due:2026-10-20',
+      'call Marta +work @phone',
+      'buy milk @shop #home',
+      'plan trip +play',
+    ]);
+
+    List<int> lines(String payload) => [
+      for (final item in decode(payload)['rows']! as List<Object?>)
+        if ((item! as Map)['kind'] != 'section') (item as Map)['line']! as int,
+    ];
+
+    test('says the tokens a text holds and drops the rest', () {
+      expect(parseTodoWidgetFilter('+work  @desk\t#home'), [
+        '+work',
+        '@desk',
+        '#home',
+      ]);
+      expect(parseTodoWidgetFilter('work @ + +work +work due:today'), [
+        '+work',
+      ]);
+      expect(parseTodoWidgetFilter(''), isEmpty);
+      expect(parseTodoWidgetFilter(null), isEmpty);
+      expect(
+        parseTodoWidgetFilter(List.generate(20, (i) => '+p$i').join(' ')),
+        hasLength(maxWidgetFilterTokens),
+      );
+    });
+
+    test('a project keeps its tasks, with the count of those', () {
+      final payload = buildTodoWidgetPayload(
+        tasks,
+        libraryPath: '/lib',
+        filter: const ['+work'],
+        today: DateTime(2026, 10, 16),
+      );
+      // Lines are the file's own.
+      expect(lines(payload), [0, 1]);
+      expect(decode(payload)['total'], 2);
+    });
+
+    test("tokens are AND-ed, as the list's chips are", () {
+      final payload = buildTodoWidgetPayload(
+        tasks,
+        libraryPath: '/lib',
+        filter: const ['+work', '@phone'],
+        today: DateTime(2026, 10, 16),
+      );
+      expect(lines(payload), [1]);
+    });
+
+    test('a context and a tag, and a token no task has', () {
+      List<int> keep(List<String> filter) => lines(
+        buildTodoWidgetPayload(
+          tasks,
+          libraryPath: '/lib',
+          filter: filter,
+          today: DateTime(2026, 10, 16),
+        ),
+      );
+      expect(keep(const ['@shop']), [2]);
+      expect(keep(const ['#home']), [2]);
+      expect(keep(const ['+nothing']), isEmpty);
+    });
+
+    test('no filter shows every open task', () {
+      final payload = buildTodoWidgetPayload(
+        tasks,
+        libraryPath: '/lib',
+        today: DateTime(2026, 10, 16),
+      );
+      expect(lines(payload), [0, 1, 2, 3]);
     });
   });
 

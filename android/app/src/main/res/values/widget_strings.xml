@@ -35,5 +35,9 @@
     <!-- The placement screen. -->
     <string name="widget_config_open_app">Open Niman</string>
     <string name="widget_config_choose_library">Choose library</string>
+    <string name="widget_config_filter_title">Show only tasks with</string>
+    <string name="widget_config_filter_hint">+project @context #tag</string>
+    <string name="widget_config_filter_show">Show</string>
+    <string name="widget_config_filter_all">All tasks</string>
     <string name="widget_config_no_libraries">No libraries yet. Open Niman, open a library, then place the widget again.</string>
 </resources>

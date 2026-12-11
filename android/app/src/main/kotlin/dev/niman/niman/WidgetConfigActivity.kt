@@ -1,6 +1,7 @@
 package dev.niman.niman
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.appwidget.AppWidgetManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -11,6 +12,7 @@ import android.provider.DocumentsContract
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Button
+import android.widget.EditText
 import android.widget.ListView
 import android.widget.TextView
 import android.widget.Toast
@@ -155,7 +157,7 @@ class WidgetConfigActivity : Activity() {
                 openAppButton.visibility = View.VISIBLE
             }
             libraries.size == 1 && isTodo -> {
-                finishOk(mapOf("library" to libraries[0].path), isTodo)
+                chooseLibrary(libraries[0].path)
             }
             libraries.size == 1 -> {
                 pickNote(libraries[0])
@@ -181,13 +183,58 @@ class WidgetConfigActivity : Activity() {
                 listView.setOnItemClickListener { _, _, position, _ ->
                     val picked = libraries[position]
                     if (isTodo) {
-                        finishOk(mapOf("library" to picked.path), isTodo = true)
+                        chooseLibrary(picked.path)
                     } else {
                         pickNote(picked)
                     }
                 }
             }
         }
+    }
+
+    /**
+     * The library is chosen: the Todos widget asks which tasks it shows
+     * (#1488) before it is placed; the Study widget has nothing more to ask.
+     */
+    private fun chooseLibrary(libraryPath: String) {
+        if (kind == "todo") {
+            askFilter(libraryPath)
+        } else {
+            finishOk(mapOf("library" to libraryPath), isTodo = true)
+        }
+    }
+
+    /**
+     * The Todos widget's filter (#1488): the `+project`, `@context` and
+     * `#tag` tokens a task must all carry to show, as the list's token
+     * chips are AND-ed; empty shows every task. Kept as typed under
+     * `todo_<id>_filter`, which survives a reconfigure and is shown again in
+     * it; Dart reads it at every push and does the filtering.
+     */
+    private fun askFilter(libraryPath: String) {
+        val input = EditText(this).apply {
+            hint = getString(R.string.widget_config_filter_hint)
+            setSingleLine()
+            setText(
+                HomeWidgetPlugin.getData(this@WidgetConfigActivity)
+                    .getString("todo_${appWidgetId}_filter", null).orEmpty(),
+            )
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.widget_config_filter_title)
+            .setView(input)
+            .setPositiveButton(R.string.widget_config_filter_show) { _, _ ->
+                finishOk(
+                    mapOf("library" to libraryPath),
+                    isTodo = true,
+                    filter = input.text.toString().trim(),
+                )
+            }
+            .setNeutralButton(R.string.widget_config_filter_all) { _, _ ->
+                finishOk(mapOf("library" to libraryPath), isTodo = true, filter = "")
+            }
+            .setOnCancelListener { finish() }
+            .show()
     }
 
     /**
@@ -360,10 +407,24 @@ class WidgetConfigActivity : Activity() {
     }
 
     /** Writes the per-instance choice and places the widget. */
-    private fun finishOk(choice: Map<String, String>, isTodo: Boolean) {
+    private fun finishOk(
+        choice: Map<String, String>,
+        isTodo: Boolean,
+        filter: String? = null,
+    ) {
         val key = if (isTodo) "${kind}_$appWidgetId" else "note_$appWidgetId"
         val json = JSONObject(choice).toString()
-        HomeWidgetPlugin.getData(this).edit().putString("${key}_config", json).apply()
+        HomeWidgetPlugin.getData(this).edit().apply {
+            putString("${key}_config", json)
+            // A blank filter is no filter (#1488).
+            if (filter != null) {
+                if (filter.isEmpty()) {
+                    remove("${key}_filter")
+                } else {
+                    putString("${key}_filter", filter)
+                }
+            }
+        }.apply()
         WidgetDebugLog.log(
             this,
             "config finished: widget=$appWidgetId " +

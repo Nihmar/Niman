@@ -18,6 +18,7 @@ import 'package:niman/src/widget/widget_pin.dart';
 import 'package:niman/src/widget/widget_placement.dart';
 import 'package:niman/src/widget/widget_reconcile.dart';
 import 'package:niman/src/widget/widget_theme.dart';
+import 'package:niman/src/widget/widget_todo_filter.dart';
 import 'package:niman/src/widget/widget_todo_payload.dart';
 import 'package:niman/src/widget/widget_updater.dart';
 
@@ -36,6 +37,7 @@ Future<void> refreshTodoWidgets({
   WidgetUpdater? updater,
   WidgetHostService? host,
   WidgetPlacementStore? placement,
+  TodoWidgetFilterReader filterOf = readTodoWidgetFilter,
 }) async {
   final root = session.root;
   final off = widgetOffFeature(
@@ -54,23 +56,39 @@ Future<void> refreshTodoWidgets({
     adopt: session.adoptTodoWidget,
   );
   if (ids.isEmpty) return;
-  final payload = off != null
-      ? widgetOffPayload(
-          feature: off,
-          libraryPath: root,
-          theme: resolveWidgetTheme(),
-        )
-      : buildTodoWidgetPayload(
-          snapshot!,
-          libraryPath: root,
-          theme: resolveWidgetTheme(),
-        );
-  await pushToWidgets(
-    provider: WidgetProvider.todo,
-    ids: ids,
-    payload: payload,
-    updater: updater,
-  );
+  if (off != null) {
+    await pushToWidgets(
+      provider: WidgetProvider.todo,
+      ids: ids,
+      payload: widgetOffPayload(
+        feature: off,
+        libraryPath: root,
+        theme: resolveWidgetTheme(),
+      ),
+      updater: updater,
+    );
+    return;
+  }
+  // The widgets with the same filter share one payload (#1488).
+  final byFilter = <String, List<int>>{};
+  for (final id in ids) {
+    final filter = (await filterOf(id)).join(' ');
+    (byFilter[filter] ??= <int>[]).add(id);
+  }
+  final theme = resolveWidgetTheme();
+  for (final MapEntry(key: filter, value: group) in byFilter.entries) {
+    await pushToWidgets(
+      provider: WidgetProvider.todo,
+      ids: group,
+      payload: buildTodoWidgetPayload(
+        snapshot!,
+        libraryPath: root,
+        filter: parseTodoWidgetFilter(filter),
+        theme: theme,
+      ),
+      updater: updater,
+    );
+  }
 }
 
 /// Reads the text of the note file at [notePath] in [root] (null when
