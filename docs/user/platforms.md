@@ -259,9 +259,14 @@ for the keyboard.
   most 15 seconds. Ending the session is not a window close, so this is not
   the unsaved-edits dialog: nothing is asked, the notes are saved. On macOS
   a logout or shutdown goes through the quit the close guard already holds
-  and asks (see [macOS](#macos)); on Linux a session end that kills the app
-  without a close request is not handled yet, so the edits of the last
-  pause before it can be lost there — a gap, not a decision.
+  and asks (see [macOS](#macos)). **Linux** does the same (#1494): when
+  logind announces a shutdown or a reboot, the app holds it back with a
+  delay inhibitor, writes the notes and lets it go; a `SIGTERM`, `SIGHUP`
+  or `SIGINT` writes them and quits as a close would. logind's own limit for
+  a delay inhibitor is five seconds by default, so a very slow disk can
+  still lose the end of the last edit; a session with no logind (a
+  container, a desktop without systemd) is covered by the signals only. A
+  `SIGKILL`, a crash or a power cut cannot be caught on any platform.
 - The installer can associate `.md` and `.markdown` files with Niman
   (a checkbox, on by default). Niman joins the files' *Open with* list;
   Windows leaves the choice of default app to you, so it becomes the
