@@ -1104,6 +1104,10 @@ final class EstonianStrings extends Strings {
   String get replaceRegexEmpty =>
       'Avaldis võib sobida tühja tekstiga ja asendaks kõikjal: tee see nii, '
       'et see sobiks mõne tekstiga';
+  @override
+  String replaceScopeCapped(int count) =>
+      'esimeses $count leitud märkmes: eelvaade peatub seal, asendus ulatub '
+      'igasse märkmesse';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Otsi märgisest';

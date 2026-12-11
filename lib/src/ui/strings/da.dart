@@ -1107,6 +1107,10 @@ final class DanishStrings extends Strings {
   String get replaceRegexEmpty =>
       'Udtrykket kan matche ingen tekst og ville erstatte overalt: lad det '
       'matche noget tekst';
+  @override
+  String replaceScopeCapped(int count) =>
+      'i de første $count fundne noter: forhåndsvisningen stopper der, '
+      'erstatningen når hver note';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Find i note';

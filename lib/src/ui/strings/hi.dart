@@ -1099,6 +1099,10 @@ final class HindiStrings extends Strings {
   String get replaceRegexEmpty =>
       'व्यंजक किसी भी पाठ से मेल न खाए तो हर जगह बदलाव करेगा: इसे किसी पाठ से '
       'मेल खाने वाला बनाएँ';
+  @override
+  String replaceScopeCapped(int count) =>
+      'मिले पहले $count नोट में: पूर्वावलोकन वहीं रुकता है, बदलाव हर नोट तक '
+      'पहुँचता है';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'नोट में खोजें';

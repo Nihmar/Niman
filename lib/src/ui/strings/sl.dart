@@ -1117,6 +1117,10 @@ final class SlovenianStrings extends Strings {
   String get replaceRegexEmpty =>
       'Izraz se lahko ujema z nobenim besedilom in bi zamenjeval povsod: naj '
       'se ujema z nekim besedilom';
+  @override
+  String replaceScopeCapped(int count) =>
+      'v prvih $count najdenih zapiskih: predogled se tam konča, zamenjava '
+      'zajame vsak zapisek';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Iskanje po opombi';

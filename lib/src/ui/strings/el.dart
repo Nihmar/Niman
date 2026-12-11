@@ -1136,6 +1136,10 @@ final class GreekStrings extends Strings {
   String get replaceRegexEmpty =>
       'Η έκφραση μπορεί να μην ταιριάζει με κανένα κείμενο και θα '
       'αντικαθιστούσε παντού: κάντε την να ταιριάζει με κάποιο κείμενο';
+  @override
+  String replaceScopeCapped(int count) =>
+      'στις πρώτες $count σημειώσεις που βρέθηκαν: η προεπισκόπηση σταματά '
+      'εκεί, η αντικατάσταση φτάνει σε κάθε σημείωση';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

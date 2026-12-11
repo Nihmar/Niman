@@ -1120,6 +1120,10 @@ final class DutchStrings extends Strings {
   String get replaceRegexEmpty =>
       'De expressie kan met geen enkele tekst overeenkomen en zou overal '
       'vervangen: laat haar tekst matchen';
+  @override
+  String replaceScopeCapped(int count) =>
+      'in de eerste $count gevonden notities: het voorbeeld stopt daar, het '
+      'vervangen bereikt elke notitie';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'In notitie zoeken';

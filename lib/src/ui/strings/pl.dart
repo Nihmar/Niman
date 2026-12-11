@@ -1122,6 +1122,10 @@ final class PolishStrings extends Strings {
   String get replaceRegexEmpty =>
       'Wyrażenie może nie pasować do żadnego tekstu i zamieniałoby wszędzie: '
       'niech pasuje do jakiegoś tekstu';
+  @override
+  String replaceScopeCapped(int count) =>
+      'w pierwszych $count znalezionych notatkach: podgląd kończy się tam, '
+      'zamiana obejmuje każdą notatkę';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Szukaj w notatce';

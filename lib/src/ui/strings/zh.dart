@@ -1041,6 +1041,8 @@ final class ChineseStrings extends Strings {
 
   @override
   String get replaceRegexEmpty => '该表达式可能不匹配任何文本，会在所有位置替换：请让它匹配一些文本';
+  @override
+  String replaceScopeCapped(int count) => '在找到的前 $count 篇笔记中：预览到此为止，替换会涉及每一篇笔记';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => '在笔记中查找';

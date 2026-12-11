@@ -1122,6 +1122,10 @@ final class ItalianStrings extends Strings {
   String get replaceRegexEmpty =>
       "L'espressione può non corrispondere a nessun testo, quindi "
       'sostituirebbe ovunque: falla corrispondere a del testo';
+  @override
+  String replaceScopeCapped(int count) =>
+      "nelle prime $count note trovate: l'anteprima si ferma qui, la "
+      'sostituzione raggiunge ogni nota';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Trova nella nota';

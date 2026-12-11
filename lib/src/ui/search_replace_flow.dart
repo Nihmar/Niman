@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/library/session.dart';
@@ -100,6 +102,52 @@ final class SearchReplaceFlow extends ChangeNotifier {
   /// The notes the last scan found matches in.
   List<ReplaceMatchNote> get preview => _preview;
 
+  /// How far the preview's read has come while it is running (#1463): null
+  /// when no read is.
+  ({int scanned, int total})? get scanning => _scanning;
+
+  /// Whether the preview stopped at [replacePreviewLimit] notes: there may be
+  /// more notes to replace in than it lists.
+  bool get capped => _capped;
+
+  /// How far the replace itself has come while it runs, null otherwise.
+  ({int done, int total})? get progress => _progress;
+
+  ({int scanned, int total})? _scanning;
+  bool _capped = false;
+  ({int done, int total})? _progress;
+
+  /// Which read of the preview is the one wanted.
+  int _read = 0;
+
+  // Cancelled by `_endRead`, which every way out of a read goes through.
+  // ignore: cancel_subscriptions
+  StreamSubscription<ReplacePreview>? _readSub;
+  Completer<void>? _readDone;
+
+  /// Cancels the read of the preview running, if one is: the stream stops
+  /// within a step, and whoever awaits [refresh] is let go.
+  void _endRead() {
+    _read++;
+    final sub = _readSub;
+    _readSub = null;
+    if (sub != null) unawaited(sub.cancel());
+    final done = _readDone;
+    _readDone = null;
+    if (done != null && !done.isCompleted) done.complete();
+  }
+
+  /// Ends the preview's read, keeping the notes it has found (#1463).
+  void stopScan() {
+    _endRead();
+    if (_scanning == null && !_busy) return;
+    // Stopped short: notes left unread may match as well.
+    if (_scanning != null) _capped = true;
+    _scanning = null;
+    _busy = false;
+    notifyListeners();
+  }
+
   void _onReplacementChanged() {
     // The preview samples re-render with the new replacement text.
     if (_active && !_disposed) notifyListeners();
@@ -120,6 +168,7 @@ final class SearchReplaceFlow extends ChangeNotifier {
     _regex = false;
     replacement.clear();
     _preview = const [];
+    _capped = false;
     _busy = true;
     notifyListeners();
     await refresh();
@@ -128,9 +177,12 @@ final class SearchReplaceFlow extends ChangeNotifier {
   /// Leaves replace mode and restores the results list.
   void leave() {
     if (!_active) return;
+    _endRead();
     _active = false;
     _onlyPath = null;
     _preview = const [];
+    _capped = false;
+    _scanning = null;
     _busy = false;
     notifyListeners();
   }
@@ -150,46 +202,58 @@ final class SearchReplaceFlow extends ChangeNotifier {
     await refresh();
   }
 
-  /// (Re)scans the candidate notes for whole-word matches and fills the
-  /// preview list.
+  /// (Re)reads the notes for matches and fills the preview as it goes (#1463):
+  /// one read at a time — a newer one, or leaving replace mode, ends the one
+  /// running — and no further than [replacePreviewLimit] matching notes.
   Future<void> refresh() async {
     if (!_active) return;
+    _endRead();
+    final run = _read;
     final source = await _acquire();
-    if (_disposed || !_active || source == null) return;
+    if (_disposed || !_active || source == null || run != _read) return;
     final term = this.term();
-    final caseSensitive = _caseSensitive;
-    final mode = this.mode;
-    final only = _onlyPath;
     _busy = true;
+    _capped = false;
+    _scanning = (scanned: 0, total: 0);
     notifyListeners();
-    final List<ReplaceMatchNote> notes;
-    try {
-      notes = await source.previewMatches(
-        term,
-        caseSensitive: caseSensitive,
-        mode: mode,
-        onlyPath: only,
-      );
-    } on Object catch (e) {
-      // A failed scan must not leave the panel spinning over an empty list:
-      // clear the busy flag and show the empty preview.
-      if (!_disposed && _active) {
-        _busy = false;
-        notifyListeners();
-      }
-      const AppLogger(name: 'search.ui').warning('replace preview failed: $e');
-      return;
-    }
-    if (_disposed || !_active) return;
-    if (term != this.term() ||
-        caseSensitive != _caseSensitive ||
-        mode != this.mode ||
-        only != _onlyPath) {
-      return; // The mode moved on; a newer scan owns the preview.
-    }
-    _preview = notes;
-    _busy = false;
-    notifyListeners();
+    final done = _readDone = Completer<void>();
+    // A subscription rather than an `await for`: Stop, a newer read or
+    // leaving replace mode cancels it at once, not at its next event.
+    _readSub = source
+        .previewStream(
+          term,
+          caseSensitive: _caseSensitive,
+          mode: mode,
+          onlyPath: _onlyPath,
+        )
+        .listen(
+          (step) {
+            if (_disposed || !_active || run != _read) return;
+            _preview = step.notes;
+            _capped = step.capped;
+            _scanning = step.done
+                ? null
+                : (scanned: step.scanned, total: step.total);
+            _busy = !step.done;
+            notifyListeners();
+          },
+          onError: (Object e) {
+            // A failed read must not leave the panel spinning over what it
+            // found: clear the busy flag and show it.
+            const AppLogger(name: 'search.ui')
+                .warning('replace preview failed: $e');
+            if (!_disposed && _active && run == _read) {
+              _scanning = null;
+              _busy = false;
+              notifyListeners();
+            }
+            if (!done.isCompleted) done.complete();
+          },
+          onDone: () {
+            if (!done.isCompleted) done.complete();
+          },
+        );
+    await done.future;
   }
 
   /// Runs the confirmed replace, reports it, and leaves replace mode.
@@ -198,6 +262,9 @@ final class SearchReplaceFlow extends ChangeNotifier {
     if (_disposed || source == null) return;
     final term = this.term();
     final only = _onlyPath;
+    // The preview's read is over: the replace goes through every note.
+    _endRead();
+    _scanning = null;
     _busy = true;
     notifyListeners();
     // The notes open with edits the disk does not have are saved first: the
@@ -224,7 +291,13 @@ final class SearchReplaceFlow extends ChangeNotifier {
       caseSensitive: _caseSensitive,
       mode: mode,
       only: only == null ? null : {only},
+      onProgress: (done, total) {
+        if (_disposed) return;
+        _progress = (done: done, total: total);
+        notifyListeners();
+      },
     );
+    _progress = null;
     // The open notes the run rewrote adopt their new text (they were saved
     // before it ran, so none of them holds anything the file does not).
     tracker?.notifyDiskChanged(const {});
@@ -262,6 +335,7 @@ final class SearchReplaceFlow extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _endRead();
     replacement
       ..removeListener(_onReplacementChanged)
       ..dispose();

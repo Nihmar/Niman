@@ -1116,6 +1116,10 @@ final class SwedishStrings extends Strings {
   String get replaceRegexEmpty =>
       'Uttrycket kan matcha ingen text alls och skulle ersätta överallt: låt '
       'det matcha någon text';
+  @override
+  String replaceScopeCapped(int count) =>
+      'i de första $count anteckningarna som hittats: förhandsvisningen '
+      'slutar där, ersättningen når varje anteckning';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Sök i anteckning';

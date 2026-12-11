@@ -1117,6 +1117,10 @@ final class HungarianStrings extends Strings {
   String get replaceRegexEmpty =>
       'A kifejezés illeszkedhet üres szövegre, így mindenhol cserélne: úgy '
       'módosítsa, hogy szövegre illeszkedjen';
+  @override
+  String replaceScopeCapped(int count) =>
+      'az első $count talált jegyzetben: az előnézet itt megáll, a csere '
+      'minden jegyzetet elér';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Keresés a jegyzetben';

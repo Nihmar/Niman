@@ -1114,6 +1114,10 @@ final class PortugueseStrings extends Strings {
   String get replaceRegexEmpty =>
       'A expressão pode não corresponder a nenhum texto e substituiria em '
       'todo lugar: faça-a corresponder a algum texto';
+  @override
+  String replaceScopeCapped(int count) =>
+      'nas primeiras $count notas encontradas: a prévia para aí, a '
+      'substituição alcança todas as notas';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Localizar na nota';

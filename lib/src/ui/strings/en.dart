@@ -1104,6 +1104,10 @@ final class EnglishStrings extends Strings {
   String get replaceRegexEmpty =>
       'The expression can match no text at all, so it would replace '
       'everywhere: make it match some text';
+  @override
+  String replaceScopeCapped(int count) =>
+      'in the first $count notes found: the preview stops there, the replace '
+      'reaches every note';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Find in note';

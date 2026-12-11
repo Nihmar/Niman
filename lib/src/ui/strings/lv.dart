@@ -1107,6 +1107,10 @@ final class LatvianStrings extends Strings {
   String get replaceRegexEmpty =>
       'Izteiksme var neatbilst nevienam tekstam un aizvietotu visur: '
       'izveidojiet to tā, lai tā atbilstu kādam tekstam';
+  @override
+  String replaceScopeCapped(int count) =>
+      'pirmajās $count atrastajās piezīmēs: priekšskatījums tur apstājas, '
+      'aizvietošana skar katru piezīmi';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Meklēt piezīmē';

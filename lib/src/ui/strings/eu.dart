@@ -1113,6 +1113,10 @@ final class BasqueStrings extends Strings {
   String get replaceRegexEmpty =>
       'Adierazpena testurik gabekoarekin bat etor daiteke eta toki guztietan '
       'ordezkatuko luke: egin ezazu testu batekin bat etor dadin';
+  @override
+  String replaceScopeCapped(int count) =>
+      'aurkitutako lehen $count oharretan: aurrebistak hor gelditzen da, '
+      'ordezkapenak ohar guztietara iristen da';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Bilatu oharrean';

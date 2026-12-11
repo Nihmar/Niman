@@ -1111,6 +1111,10 @@ final class SerbianStrings extends Strings {
   String get replaceRegexEmpty =>
       'Израз може да се поклапа са празним текстом и мењао би свуда: нека се '
       'поклапа са неким текстом';
+  @override
+  String replaceScopeCapped(int count) =>
+      'у првих $count пронађених белешки: преглед ту стаје, замена обухвата '
+      'сваку белешку';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

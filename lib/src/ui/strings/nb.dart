@@ -1107,6 +1107,10 @@ final class NorwegianStrings extends Strings {
   String get replaceRegexEmpty =>
       'Uttrykket kan matche ingen tekst og ville erstatte overalt: la det '
       'matche noe tekst';
+  @override
+  String replaceScopeCapped(int count) =>
+      'i de første $count funnede notatene: forhåndsvisningen stopper der, '
+      'erstatningen når alle notater';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Finn i notat';

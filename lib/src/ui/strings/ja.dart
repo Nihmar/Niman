@@ -1052,6 +1052,9 @@ final class JapaneseStrings extends Strings {
   @override
   String get replaceRegexEmpty =>
       '式が空の文字列にもマッチし得るため、あらゆる場所を置換してしまいます。何らかの文字列にマッチする式にしてください';
+  @override
+  String replaceScopeCapped(int count) =>
+      '見つかった最初の $count 件のノートで: プレビューはここで止まりますが、置換はすべてのノートに及びます';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'ノート内で検索';

@@ -1118,6 +1118,10 @@ final class FinnishStrings extends Strings {
   String get replaceRegexEmpty =>
       'Lauseke voi täsmätä ilman tekstiä ja korvaisi kaikkialla: tee siitä '
       'sellainen, joka täsmää tekstiin';
+  @override
+  String replaceScopeCapped(int count) =>
+      'ensimmäisessä $count löydetyssä muistiinpanossa: esikatselu päättyy '
+      'siihen, korvaus koskee jokaista muistiinpanoa';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Etsi muistiinpanosta';

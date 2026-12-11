@@ -1114,6 +1114,10 @@ final class GalicianStrings extends Strings {
   String get replaceRegexEmpty =>
       'A expresión pode non coincidir con ningún texto e substituiría en '
       'todas partes: fai que coincida con algún texto';
+  @override
+  String replaceScopeCapped(int count) =>
+      'nas primeiras $count notas atopadas: a vista previa detense aí, a '
+      'substitución chega a todas as notas';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Buscar na nota';

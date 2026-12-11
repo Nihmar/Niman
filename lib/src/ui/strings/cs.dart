@@ -1111,6 +1111,10 @@ final class CzechStrings extends Strings {
   String get replaceRegexEmpty =>
       'Výraz se může shodovat s prázdným textem a nahrazoval by všude: '
       'upravte jej, aby odpovídal nějakému textu';
+  @override
+  String replaceScopeCapped(int count) =>
+      'v prvních $count nalezených poznámkách: náhled tam končí, nahrazení '
+      'zasáhne každou poznámku';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Hledat v poznámce';

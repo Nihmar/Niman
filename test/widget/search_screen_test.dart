@@ -453,6 +453,77 @@ void main() {
     );
   });
 
+  testWidgets('replace: the preview is read with a progress bar, one read at a '
+      'time, and says when it is capped (#1463)', (tester) async {
+    final replace = FakeReplaceSource()
+      ..previewGate = Completer<void>()
+      ..previewCapped = true
+      ..preview = const [
+        ReplaceMatchNote(path: 'Docs/Note One.md', occurrences: 3, samples: []),
+      ];
+    source.hits = [_hit('Docs/Note One.md', title: 'Note One')];
+    await tester.pumpWidget(buildApp(source, replace: replace));
+    await tester.pump();
+    await tester.enterText(find.byKey(const Key('search-query')), 'note');
+    await tester.pump(const Duration(milliseconds: 160));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('search-replace')));
+    await tester.pump();
+    await tester.pump();
+
+    // Being read: the bar, how far it has come, and Replace waits.
+    expect(find.byKey(const Key('search-scan')), findsOneWidget);
+    expect(find.byKey(const Key('search-stop')), findsOneWidget);
+    expect(
+      tester
+          .widget<FilledButton>(find.byKey(const Key('replace-confirm')))
+          .onPressed,
+      isNull,
+    );
+
+    // Another toggle starts another read and ends the one running.
+    await tester.tap(find.byKey(const Key('replace-case')));
+    await tester.pump();
+    await tester.pump();
+    expect(replace.previews, hasLength(2));
+
+    // Done at the limit: the panel says it stopped there, the count is a
+    // lower bound.
+    replace.previewGate!.complete();
+    await tester.pumpAndSettle();
+    // The first read, cancelled, ended without its last event.
+    expect(replace.previewsCancelled, 1);
+    expect(find.byKey(const Key('search-scan')), findsNothing);
+    expect(
+      find.textContaining(AppStrings.replaceScopeCapped(1)),
+      findsOneWidget,
+    );
+    expect(find.textContaining('(3+)'), findsOneWidget);
+  });
+
+  testWidgets('replace: Stop ends the read and keeps what it found', (
+    tester,
+  ) async {
+    final replace = FakeReplaceSource()..previewGate = Completer<void>();
+    source.hits = [_hit('Docs/Note One.md', title: 'Note One')];
+    await tester.pumpWidget(buildApp(source, replace: replace));
+    await tester.pump();
+    await tester.enterText(find.byKey(const Key('search-query')), 'note');
+    await tester.pump(const Duration(milliseconds: 160));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('search-replace')));
+    await tester.pump();
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('search-stop')));
+    await tester.pump();
+    // The bar is gone at once; the read it stopped never reaches its end.
+    expect(find.byKey(const Key('search-scan')), findsNothing);
+    replace.previewGate!.complete();
+    await tester.pumpAndSettle();
+    expect(replace.previewsCancelled, 1);
+    expect(find.byKey(const Key('search-scan')), findsNothing);
+  });
+
   testWidgets('replace: whole-library flow previews inline and reports', (
     tester,
   ) async {

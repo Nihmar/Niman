@@ -1113,6 +1113,10 @@ final class BosnianStrings extends Strings {
   String get replaceRegexEmpty =>
       'Izraz se može poklapati s praznim tekstom i zamjenjivao bi svugdje: '
       'neka se poklapa s nekim tekstom';
+  @override
+  String replaceScopeCapped(int count) =>
+      'u prvih $count pronađenih bilješki: pregled staje tu, zamjena obuhvata '
+      'svaku bilješku';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

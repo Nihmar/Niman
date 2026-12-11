@@ -29,6 +29,7 @@ final class _OrderedReplace extends FakeReplaceSource {
     ReplaceMode mode = ReplaceMode.words,
     Set<String>? only,
     Set<String> skip = const {},
+    void Function(int done, int total)? onProgress,
   }) {
     onRun();
     return super.replaceAll(
@@ -38,6 +39,7 @@ final class _OrderedReplace extends FakeReplaceSource {
       mode: mode,
       only: only,
       skip: skip,
+      onProgress: onProgress,
     );
   }
 }

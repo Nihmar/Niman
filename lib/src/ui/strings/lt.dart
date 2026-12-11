@@ -1114,6 +1114,10 @@ final class LithuanianStrings extends Strings {
   String get replaceRegexEmpty =>
       'Reiškinys gali neatitikti jokio teksto ir keistų visur: padarykite, '
       'kad jis atitiktų kokį nors tekstą';
+  @override
+  String replaceScopeCapped(int count) =>
+      'pirmuose $count rastų užrašų: peržiūra ten sustoja, keitimas apima '
+      'kiekvieną užrašą';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Ieškoti pastaboje';

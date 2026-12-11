@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/search/replace.dart';
+import 'package:niman/src/search/search_repo.dart' show ContainsProgress;
 import 'package:niman/src/ui/app_switch.dart';
 import 'package:niman/src/ui/search_replace_flow.dart';
+import 'package:niman/src/ui/search_scan_bar.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The inline replace panel under the query box (T-M3-10): replacement
@@ -34,18 +36,23 @@ final class SearchReplacePanel extends StatelessWidget {
     );
     final hasMatches = notes.isNotEmpty;
     final noteCount = notes.length;
+    final capped = flow.capped;
     final String scope;
     if (only != null) {
       scope = AppStrings.replaceScopeNote(only);
     } else if (noteCount == 0) {
       scope = AppStrings.replaceScopeWholeLibrary;
+    } else if (capped) {
+      scope = AppStrings.replaceScopeCapped(noteCount);
     } else {
       scope = AppStrings.replaceScopeNotes(noteCount);
     }
     final confirmLabel = only != null
         ? AppStrings.replaceInThisNote
         : '${AppStrings.replaceConfirm} '
-              '(${hasMatches ? '$occurrences' : '…'})';
+              '(${hasMatches ? '$occurrences${capped ? '+' : ''}' : '…'})';
+    final scan = flow.scanning;
+    final running = flow.progress;
     return Container(
       key: const Key('replace-panel'),
       margin: const EdgeInsets.only(top: 8),
@@ -141,6 +148,26 @@ final class SearchReplacePanel extends StatelessWidget {
                   : theme.colorScheme.error,
             ),
           ),
+          // The preview is being read: how far, and the way to stop it.
+          if (scan != null)
+            SearchScanBar(
+              scan: ContainsProgress(
+                hits: const [],
+                scanned: scan.scanned,
+                total: scan.total,
+              ),
+              onStop: flow.stopScan,
+            ),
+          // The replace is going through the notes.
+          if (running != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: LinearProgressIndicator(
+                key: const Key('replace-progress'),
+                value: running.total > 0 ? running.done / running.total : null,
+                minHeight: 2,
+              ),
+            ),
         ],
       ),
     );

@@ -1110,6 +1110,10 @@ final class IcelandicStrings extends Strings {
   String get replaceRegexEmpty =>
       'Segðin getur passað við engan texta og myndi skipta út alls staðar: '
       'láttu hana passa við einhvern texta';
+  @override
+  String replaceScopeCapped(int count) =>
+      'í fyrstu $count minnisblöðunum sem fundust: forskoðunin stoppar þar, '
+      'skiptin ná til allra minnisblaða';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

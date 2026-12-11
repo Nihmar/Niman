@@ -1111,6 +1111,10 @@ final class AlbanianStrings extends Strings {
   String get replaceRegexEmpty =>
       'Shprehja mund të mos përputhet me asnjë tekst dhe do të zëvendësonte '
       'kudo: bëje të përputhet me ndonjë tekst';
+  @override
+  String replaceScopeCapped(int count) =>
+      'në $count shënimet e para të gjetura: pamja paraprake ndalon aty, '
+      'zëvendësimi arrin çdo shënim';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

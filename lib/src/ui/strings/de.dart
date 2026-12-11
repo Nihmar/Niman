@@ -1122,6 +1122,10 @@ final class GermanStrings extends Strings {
   String get replaceRegexEmpty =>
       'Der Ausdruck kann auf keinen Text passen und würde daher überall '
       'ersetzen: Er muss etwas Text treffen';
+  @override
+  String replaceScopeCapped(int count) =>
+      'in den ersten $count gefundenen Notizen: die Vorschau endet dort, das '
+      'Ersetzen erreicht jede Notiz';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'In Notiz suchen';

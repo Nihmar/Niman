@@ -1114,6 +1114,10 @@ final class BulgarianStrings extends Strings {
   String get replaceRegexEmpty =>
       'Изразът може да не съвпада с никакъв текст и би заменял навсякъде: '
       'нека съвпада с някакъв текст';
+  @override
+  String replaceScopeCapped(int count) =>
+      'в първите $count намерени бележки: прегледът спира там, замяната '
+      'обхваща всяка бележка';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Търси в бележката';

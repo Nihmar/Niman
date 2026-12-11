@@ -1112,6 +1112,10 @@ final class UkrainianStrings extends Strings {
   String get replaceRegexEmpty =>
       'Вираз може не збігатися з жодним текстом і замінював би скрізь: нехай '
       'він збігається з якимось текстом';
+  @override
+  String replaceScopeCapped(int count) =>
+      'у перших $count знайдених нотатках: попередній перегляд там '
+      'зупиняється, заміна охоплює кожну нотатку';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Шукати в нотатці';

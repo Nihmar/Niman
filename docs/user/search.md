@@ -44,8 +44,9 @@ the box holds a `key = value` filter. What the term means depends on the mode
 - **Contains** replaces every occurrence of the text, inside words too (`ell`
   in `hello`), whatever its case unless **Case-sensitive** is on (accents are
   told apart: this is a replace, not a search). Which notes hold it is not in
-  the index, so the preview reads the notes — as the Contains search does, off
-  the main thread — and takes longer the larger the library.
+  the index, so the preview reads the notes — the walk the Contains search
+  takes, off the main thread, a few at a time — and takes longer the larger
+  the library.
 - **Regular expression** (on top of either mode) reads the box as the note's
   find bar reads its own: Dart's regular expressions, one line at a time (`^`
   and `$` are the line's), case-insensitive unless **Case-sensitive** is on. The
@@ -56,6 +57,17 @@ the box holds a `key = value` filter. What the term means depends on the mode
   two characters, so the panel asks for one that matches some text. Like
   Contains, it reads the notes. The preview's after line shows the replacement
   as typed, groups not yet put in.
+
+**While the preview is read.** Under the panel the same bar the Contains search
+shows counts the notes read, with **Stop**, which ends the read and keeps what
+it found. Changing the case or the regular-expression toggle, or closing the
+panel, ends the read too: one is running at a time, and a stale one never
+runs on. The preview lists the first 200 notes that match and then stops
+reading; the panel says so (*in the first 200 notes found: the preview stops
+there, the replace reaches every note*) and the count of occurrences gets a
+`+`. **Replace** waits for the read to finish — or to be stopped, and then the
+replace still goes through every note, not only the ones listed. The replace
+itself shows a progress bar as it goes through the notes.
 
 **Replace all and the notes you have open.** A replace saves the notes open
 with unsaved edits first, so it rewrites what you see; if one of them cannot

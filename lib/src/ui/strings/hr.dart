@@ -1110,6 +1110,10 @@ final class CroatianStrings extends Strings {
   String get replaceRegexEmpty =>
       'Izraz se može poklapati s praznim tekstom i zamjenjivao bi posvuda: '
       'neka se poklapa s nekim tekstom';
+  @override
+  String replaceScopeCapped(int count) =>
+      'u prvih $count pronađenih bilješki: pregled staje ondje, zamjena '
+      'obuhvaća svaku bilješku';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Traži po napomeni';

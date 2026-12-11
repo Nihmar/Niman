@@ -1110,6 +1110,10 @@ final class BelarusianStrings extends Strings {
   String get replaceRegexEmpty =>
       'Выраз можа не супадаць ні з якім тэкстам і замяняў бы ўсюды: хай ён '
       'супадае з нейкім тэкстам';
+  @override
+  String replaceScopeCapped(int count) =>
+      'у першых $count знойдзеных нататках: папярэдні прагляд там спыняецца, '
+      'замена ахоплівае кожную нататку';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Шукаць у заўвазе';

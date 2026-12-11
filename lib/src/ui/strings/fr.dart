@@ -1131,6 +1131,10 @@ final class FrenchStrings extends Strings {
   String get replaceRegexEmpty =>
       "L'expression peut ne correspondre à aucun texte et remplacerait donc "
       'partout : faites-la correspondre à du texte';
+  @override
+  String replaceScopeCapped(int count) =>
+      "dans les $count premières notes trouvées : l'aperçu s'arrête là, le "
+      'remplacement touche toutes les notes';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Rechercher dans la note';

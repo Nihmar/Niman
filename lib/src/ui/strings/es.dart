@@ -1118,6 +1118,10 @@ final class SpanishStrings extends Strings {
   String get replaceRegexEmpty =>
       'La expresión puede no coincidir con ningún texto y reemplazaría en '
       'todas partes: haz que coincida con algún texto';
+  @override
+  String replaceScopeCapped(int count) =>
+      'en las primeras $count notas encontradas: la vista previa se detiene '
+      'ahí, el reemplazo alcanza todas las notas';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Buscar en la nota';

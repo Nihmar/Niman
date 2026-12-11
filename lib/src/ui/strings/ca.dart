@@ -1120,6 +1120,10 @@ final class CatalanStrings extends Strings {
   String get replaceRegexEmpty =>
       "L'expressió pot no coincidir amb cap text i substituiria a tot arreu: "
       'fes que coincideixi amb algun text';
+  @override
+  String replaceScopeCapped(int count) =>
+      "a les primeres $count notes trobades: la previsualització s'atura "
+      'aquí, la substitució arriba a totes les notes';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Cerca a la nota';

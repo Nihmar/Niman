@@ -31,6 +31,7 @@ import 'package:niman/src/history/history_store.dart';
 import 'package:niman/src/history/snapshot_policy.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:niman/src/markdown/note_framing.dart';
+import 'package:niman/src/search/note_scan.dart';
 import 'package:niman/src/search/replace_pattern.dart';
 import 'package:path/path.dart' as p;
 
@@ -104,6 +105,40 @@ final class ReplaceMatchNote {
   final List<ReplaceSample> samples;
 }
 
+/// How many matching notes a replace's preview lists before it stops reading
+/// (#1463): past it the panel says so, and the replace still reaches every
+/// note.
+const int replacePreviewLimit = 200;
+
+/// A replace's preview as it is read, a step at a time (#1463): the matching
+/// notes found so far, and how far the read has come.
+final class ReplacePreview {
+  /// A preview that has read [scanned] of [total] notes and found [notes].
+  const new({
+    required this.notes,
+    required this.scanned,
+    required this.total,
+    this.done = false,
+    this.capped = false,
+  });
+
+  /// The matching notes found so far, in path order.
+  final List<ReplaceMatchNote> notes;
+
+  /// How many notes have been read.
+  final int scanned;
+
+  /// How many notes the read goes through in all.
+  final int total;
+
+  /// Whether the read is over.
+  final bool done;
+
+  /// Whether the read stopped at [replacePreviewLimit] notes, with notes left
+  /// unread that may match as well.
+  final bool capped;
+}
+
 /// The replace data source the UI talks to; [ReplaceRunner] is the
 /// production implementation over the index + disk, widget tests inject a
 /// fake.
@@ -119,8 +154,23 @@ abstract interface class ReplaceSource {
     String? onlyPath,
   });
 
+  /// The preview as it is read (#1463): an event after each step with the
+  /// matching notes so far and how far the read has come, the last one with
+  /// [ReplacePreview.done] — at [limit] matching notes, or when every note is
+  /// read. Cancelling the subscription stops the read within a step.
+  Stream<ReplacePreview> previewStream(
+    String term, {
+    required bool caseSensitive,
+    ReplaceMode mode,
+    String? onlyPath,
+    int limit,
+  });
+
   /// Replaces the occurrences of [term], read as [mode] says, with
   /// [replacement] in the matching notes under the library root.
+  ///
+  /// [onProgress] hears how many of the notes have been gone through, and how
+  /// many there are.
   ///
   /// [only] narrows the run to those library-relative paths (the
   /// single-note replace); [skip] paths are never touched (open notes).
@@ -131,6 +181,7 @@ abstract interface class ReplaceSource {
     ReplaceMode mode,
     Set<String>? only,
     Set<String> skip,
+    void Function(int done, int total)? onProgress,
   });
 }
 
@@ -167,12 +218,37 @@ final class ReplaceRunner implements ReplaceSource {
     ReplaceMode mode = ReplaceMode.words,
     String? onlyPath,
   }) async {
+    final preview = await previewStream(
+      term,
+      caseSensitive: caseSensitive,
+      mode: mode,
+      onlyPath: onlyPath,
+      limit: 1 << 30,
+    ).last;
+    return preview.notes;
+  }
+
+  @override
+  Stream<ReplacePreview> previewStream(
+    String term, {
+    required bool caseSensitive,
+    ReplaceMode mode = ReplaceMode.words,
+    String? onlyPath,
+    int limit = replacePreviewLimit,
+  }) async* {
+    // Whole words come from the full-text index; any occurrence and an
+    // expression have no index to ask, and read every note — the walk the
+    // Contains search takes (`scanNotes`), cancellable and with its progress.
     final only = onlyPath == null ? null : {onlyPath};
-    return await previewNotes(
-      await _candidates(term, mode, only: only),
+    final source = only == null && mode != ReplaceMode.words
+        ? IndexNoteSource(_db)
+        : ListNoteSource(await _candidates(term, mode, only: only));
+    yield* _preview(
+      source,
       term,
       mode: mode,
       caseSensitive: caseSensitive,
+      limit: limit,
     );
   }
 
@@ -184,44 +260,93 @@ final class ReplaceRunner implements ReplaceSource {
     String term, {
     required bool caseSensitive,
     ReplaceMode mode = ReplaceMode.words,
-    String? onlyPath,
   }) async {
+    final preview = await _preview(
+      ListNoteSource(candidates),
+      term,
+      mode: mode,
+      caseSensitive: caseSensitive,
+      limit: 1 << 30,
+    ).last;
+    return preview.notes;
+  }
+
+  Stream<ReplacePreview> _preview(
+    NoteSource source,
+    String term, {
+    required ReplaceMode mode,
+    required bool caseSensitive,
+    required int limit,
+  }) async* {
     const log = AppLogger(name: 'replace');
     final clock = Stopwatch()..start();
-    log.debug(
-      'preview "$term" (${caseSensitive ? 'case' : 'any case'}, '
-      '${onlyPath ?? 'all notes'}): ${candidates.length} candidate(s)',
-    );
-
+    if (ReplacePattern(term, mode: mode).isEmpty) {
+      yield const ReplacePreview(notes: [], scanned: 0, total: 0, done: true);
+      return;
+    }
     final notes = <ReplaceMatchNote>[];
-    // Chunked off-isolate passes: file reads never run on the UI isolate.
     final root = _root;
-    const chunk = 16;
-    for (var i = 0; i < candidates.length; i += chunk) {
-      final end = math.min(i + chunk, candidates.length);
-      final results = await Isolate.run(
-        () => previewChunk(
-          root,
-          candidates.sublist(i, end),
-          term,
-          _sampleRadius,
-          _samplesPerNote,
-          mode: mode,
-          caseSensitive: caseSensitive,
-        ),
-      );
-      for (final note in results) {
-        if (note != null) notes.add(note);
+    var scanned = 0;
+    var total = 0;
+    var overflow = false;
+    await for (final step in scanNotes<ReplaceMatchNote?>(
+      source,
+      read: (rows) => _previewBatch(
+        root,
+        [for (final row in rows) row.path],
+        term,
+        mode,
+        caseSensitive,
+      ),
+    )) {
+      scanned = step.scanned;
+      total = step.total;
+      for (final (_, note) in step.results) {
+        if (note == null) continue;
+        // A match past the limit is found and not listed.
+        if (notes.length < limit) {
+          notes.add(note);
+        } else {
+          overflow = true;
+        }
       }
-      if (end < candidates.length) await Future<void>.delayed(Duration.zero);
+      final full = notes.length >= limit;
+      yield ReplacePreview(
+        notes: List.unmodifiable(notes),
+        scanned: scanned,
+        total: total,
+        done: step.done || full,
+        capped: overflow || (full && !step.done),
+      );
+      if (full) break;
     }
     log.debug(
       'preview "$term": ${notes.length} note(s) with '
       '${notes.fold<int>(0, (sum, n) => sum + n.occurrences)} '
-      'occurrence(s) in ${clock.elapsedMilliseconds} ms',
+      'occurrence(s) from $scanned of $total note(s) '
+      'in ${clock.elapsedMilliseconds} ms',
     );
-    return notes;
   }
+
+  /// The matches of one batch of notes, on an isolate of its own: only plain
+  /// values cross to it.
+  static Future<List<ReplaceMatchNote?>> _previewBatch(
+    String root,
+    List<String> rels,
+    String term,
+    ReplaceMode mode,
+    bool caseSensitive,
+  ) => Isolate.run(
+    () => previewChunk(
+      root,
+      rels,
+      term,
+      _sampleRadius,
+      _samplesPerNote,
+      mode: mode,
+      caseSensitive: caseSensitive,
+    ),
+  );
 
   @override
   Future<ReplaceReport> replaceAll({
@@ -231,6 +356,7 @@ final class ReplaceRunner implements ReplaceSource {
     ReplaceMode mode = ReplaceMode.words,
     Set<String>? only,
     Set<String> skip = const {},
+    void Function(int done, int total)? onProgress,
   }) async {
     return await replaceNotes(
       await _candidates(term, mode, only: only),
@@ -239,6 +365,7 @@ final class ReplaceRunner implements ReplaceSource {
       mode: mode,
       caseSensitive: caseSensitive,
       skip: skip,
+      onProgress: onProgress,
     );
   }
 
@@ -252,6 +379,7 @@ final class ReplaceRunner implements ReplaceSource {
     required bool caseSensitive,
     ReplaceMode mode = ReplaceMode.words,
     Set<String> skip = const {},
+    void Function(int done, int total)? onProgress,
   }) async {
     final todo = <String>[
       for (final rel in candidates)
@@ -314,6 +442,7 @@ final class ReplaceRunner implements ReplaceSource {
       if (changed.isNotEmpty) {
         await onNotesReindexed?.call(changed);
       }
+      onProgress?.call(rels.length + i, todo.length);
       if (i + chunk < todo.length) await Future<void>.delayed(Duration.zero);
     }
     log.debug(

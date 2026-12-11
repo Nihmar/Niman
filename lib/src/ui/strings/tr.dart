@@ -1102,6 +1102,10 @@ final class TurkishStrings extends Strings {
   String get replaceRegexEmpty =>
       'İfade hiçbir metinle eşleşmeyebilir ve her yeri değiştirirdi: bir '
       'metinle eşleşecek şekilde düzenleyin';
+  @override
+  String replaceScopeCapped(int count) =>
+      'bulunan ilk $count notta: önizleme orada durur, değiştirme her nota '
+      'ulaşır';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

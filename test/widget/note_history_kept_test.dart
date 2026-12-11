@@ -154,7 +154,7 @@ void main() {
     expect(session.keeps, hasLength(1));
   });
 
-  group('the dock\'s History pane', () {
+  group("the dock's History pane", () {
     Future<void> pumpDock(WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
