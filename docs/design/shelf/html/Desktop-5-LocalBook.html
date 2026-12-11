@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Scaffale — libro della libreria con voto e recensione, desktop</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1A5FB4}a:hover{color:#134a8c}
+.rl{all:unset;box-sizing:border-box;width:56px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:#5F6368;border-radius:10px;cursor:pointer}
+.sd{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:6px;font-size:13px;color:#2B2D31;cursor:pointer}
+.btn{all:unset;box-sizing:border-box;height:36px;padding:0 16px;border-radius:8px;font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px;cursor:pointer}
+.st{all:unset;width:30px;height:30px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:6px}
+.h2{margin:0;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#5F6368}
+</style>
+</head>
+<body>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #1F1F1F; overflow: hidden">
+  <nav aria-label="Destinazioni" style="width: 72px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 12px; background: #F7F7F8; border-right: 1px solid #E3E4E6">
+    <button class="rl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>File</button>
+    <button class="rl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Cerca</button>
+    <button class="rl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg>Home</button>
+    <button class="rl" aria-current="page" style="color: #123F78; font-weight: 600"><span style="display: flex; width: 48px; height: 28px; border-radius: 14px; background: #D6E3F7; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#123F78" stroke="#123F78" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h4v15H4zM10 5h4v15h-4zM15.5 6.2l3.6-1 3.4 13.6-3.6 1z"></path></svg></span>Scaffale</button>
+    <button class="rl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="14" height="12" rx="2"></rect><path d="M7 5h12a2 2 0 012 2v9"></path></svg>Studio</button>
+  </nav>
+  <aside aria-label="Scaffale e cataloghi" style="width: 248px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; padding: 16px 10px; background: #F7F7F8; border-right: 1px solid #E3E4E6">
+    <button class="sd" style="background: #E4ECF8; color: #123F78; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h4v15H4zM10 5h4v15h-4zM15.5 6.2l3.6-1 3.4 13.6-3.6 1z"></path></svg><span style="flex: 1">Nella libreria</span><span style="font-size: 12px">34</span></button>
+    <div style="margin: 18px 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #5F6368">Cataloghi</div>
+    <button class="sd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"></rect><rect x="3" y="13" width="18" height="7" rx="1.5"></rect></svg>Calibre di casa</button>
+    <button class="sd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"></rect><rect x="3" y="13" width="18" height="7" rx="1.5"></rect></svg>Kavita — fumetti</button>
+    <button class="sd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"></rect><rect x="3" y="13" width="18" height="7" rx="1.5"></rect></svg>Jellyfin</button>
+    <button class="sd" style="color: #1A5FB4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Aggiungi catalogo</button>
+  </aside>
+  <main style="flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 20px 32px; gap: 22px; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <button class="btn" aria-label="Indietro" style="width: 32px; height: 32px; padding: 0; justify-content: center; color: #3C4043"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+      <nav aria-label="Percorso" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #5F6368"><a href="#">Nella libreria</a><span aria-hidden="true">›</span><span style="color: #1F1F1F; font-weight: 600">La coscienza di Zeno</span></nav>
+    </div>
+    <div style="display: flex; gap: 40px; max-width: 1000px">
+      <div style="width: 200px; height: 300px; flex-shrink: 0; border-radius: 4px; background: #3E5C3A; color: #FFFFFF; font-family: Literata, Georgia, serif; padding: 24px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.18)"><span style="font-size: 22px; line-height: 1.2">La coscienza di Zeno</span><span style="font-size: 12px; opacity: .85">Italo Svevo</span></div>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+        <h1 style="margin: 0; font-family: Literata, Georgia, serif; font-size: 30px; font-weight: 600; line-height: 1.2">La coscienza di Zeno</h1>
+        <div style="font-size: 15px"><a href="#">Italo Svevo</a></div>
+        <div style="font-size: 13px; color: #5F6368">EPUB · 1923 · Libri/Italo Svevo/La coscienza di Zeno.epub · dal catalogo Calibre di casa</div>
+        <div style="display: flex; align-items: center; gap: 14px; margin-top: 6px">
+          <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: #2E6B3A"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Letto il 2 dicembre 2026</span>
+          <button class="btn" style="border: 1px solid #D5D7DA; color: #1F1F1F; height: 32px">Segna come non letto</button>
+          <button class="btn" style="color: #1A5FB4; height: 32px">Rileggi dall’inizio</button>
+        </div>
+        <div role="radiogroup" aria-label="Il tuo voto" style="display: flex; align-items: center; gap: 2px; margin-top: 4px">
+          <span style="font-size: 13px; color: #3C4043; margin-right: 10px">Il tuo voto</span>
+          
+            <button class="st" role="radio" aria-checked="false" aria-label="1 stella"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2A33A" stroke="#B06000" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"></path></svg></button>
+          
+            <button class="st" role="radio" aria-checked="false" aria-label="2 stelle"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2A33A" stroke="#B06000" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"></path></svg></button>
+          
+            <button class="st" role="radio" aria-checked="false" aria-label="3 stelle"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2A33A" stroke="#B06000" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"></path></svg></button>
+          
+            <button class="st" role="radio" aria-checked="true" aria-label="4 stelle"><svg width="22" height="22" viewBox="0 0 24 24" fill="#F2A33A" stroke="#B06000" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"></path></svg></button>
+          
+            <button class="st" role="radio" aria-checked="false" aria-label="5 stelle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B06000" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"></path></svg></button>
+          
+          <span style="font-size: 12px; color: #5F6368; margin-left: 10px">Toccare di nuovo la stella scelta toglie il voto</span>
+        </div>
+        <section aria-label="Recensione" style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px">
+          <h2 class="h2">Recensione</h2>
+          <div style="font-family: Literata, Georgia, serif; font-size: 15px; line-height: 1.6; color: #24262A; padding: 14px 16px; border: 1px solid #E3E4E6; border-radius: 10px; max-width: 720px">Riletto dopo anni. L’ironia di Zeno su se stesso regge ancora, e la parte sul fumo fa sorridere più della prima volta; il finale resta il pezzo più forte. Da riprendere il capitolo sul padre.</div>
+          <div style="font-size: 12px; color: #5F6368">In testa alla nota compagna <a href="#">Annotations/La coscienza di Zeno - Annotation.md</a>, prima delle evidenziazioni. Si modifica qui o nella nota.</div>
+        </section>
+        <section aria-label="Evidenziazioni" style="display: flex; flex-direction: column; gap: 8px; margin-top: 10px">
+          <h2 class="h2">Evidenziazioni · 2</h2>
+          <div style="display: flex; flex-direction: column; gap: 6px; max-width: 720px">
+            <a href="#" style="display: block; font-family: Literata, Georgia, serif; font-size: 14px; line-height: 1.5; color: #24262A; text-decoration: none; padding: 6px 10px; border-radius: 6px; background: rgba(255, 214, 0, .28)">«La vita non è né brutta né bella, ma è originale!» <span style="font-family: Inter, sans-serif; font-size: 12px; color: #5F6368">· apri il punto</span></a>
+            <a href="#" style="display: block; font-family: Literata, Georgia, serif; font-size: 14px; line-height: 1.5; color: #24262A; text-decoration: none; padding: 6px 10px; border-radius: 6px; background: rgba(80, 160, 255, .22)">«La vita attuale è inquinata alle radici.» <span style="font-family: Inter, sans-serif; font-size: 12px; color: #5F6368">· apri il punto</span></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
