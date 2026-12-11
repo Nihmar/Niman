@@ -1125,6 +1125,8 @@ final class GalicianStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Pechar a busca';
   @override
+  String get readerFindListTooltip => 'Todas as coincidencias';
+  @override
   String get editorFindReplaceModeTooltip => 'Modo de substitución';
   @override
   String get editorReplaceOneTooltip => 'Substituír esta coincidencia';

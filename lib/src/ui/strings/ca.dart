@@ -1132,6 +1132,8 @@ final class CatalanStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Tanca la cerca';
   @override
+  String get readerFindListTooltip => 'Totes les coincidències';
+  @override
   String get editorFindReplaceModeTooltip => 'Mode de substitució';
   @override
   String get editorReplaceOneTooltip => 'Reemplaça aquesta coincidència';

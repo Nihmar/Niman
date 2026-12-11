@@ -1123,6 +1123,8 @@ final class CzechStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Zavřít hledání';
   @override
+  String get readerFindListTooltip => 'Všechny shody';
+  @override
   String get editorFindReplaceModeTooltip => 'Režim nahrazování';
   @override
   String get editorReplaceOneTooltip => 'Nahradit tuto shodu';

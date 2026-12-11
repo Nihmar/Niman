@@ -1115,6 +1115,8 @@ final class EnglishStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Close find';
   @override
+  String get readerFindListTooltip => 'All matches';
+  @override
   String get editorFindReplaceModeTooltip => 'Replace mode';
   @override
   String get editorReplaceOneTooltip => 'Replace this match';

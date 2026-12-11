@@ -10,6 +10,9 @@ import 'package:path/path.dart' as p;
 
 /// One verb of the book sheet, in the order the sheet lists them.
 enum EpubBookAction {
+  /// Finds words in the book (#1498).
+  find(Icons.search, 0),
+
   /// Reads the book aloud (#1276).
   readAloud(Icons.record_voice_over_outlined, 0),
 
@@ -38,6 +41,7 @@ enum EpubBookAction {
 
   /// The verb's name.
   String get label => switch (this) {
+    EpubBookAction.find => AppStrings.editorFindHint,
     EpubBookAction.readAloud => AppStrings.readAloud,
     EpubBookAction.annotate => AppStrings.annotateAction,
     EpubBookAction.look => AppStrings.epubLookTitle,

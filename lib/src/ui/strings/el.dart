@@ -1149,6 +1149,8 @@ final class GreekStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Κλείσιμο αναζήτησης';
   @override
+  String get readerFindListTooltip => 'Όλα τα αποτελέσματα';
+  @override
   String get editorFindReplaceModeTooltip => 'Λειτουργία αντικατάστασης';
   @override
   String get editorReplaceOneTooltip => 'Αντικατάσταση αυτού του ταυτίματος';

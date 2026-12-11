@@ -1132,6 +1132,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Затвори барање';
   @override
+  String get readerFindListTooltip => 'Сите совпаѓања';
+  @override
   String get editorFindReplaceModeTooltip => 'Режим на замена';
   @override
   String get editorReplaceOneTooltip => 'Замени го ова совпаѓање';

@@ -1057,6 +1057,8 @@ final class ChineseStrings extends Strings {
   @override
   String get editorFindCloseTooltip => '关闭查找';
   @override
+  String get readerFindListTooltip => '所有匹配项';
+  @override
   String get editorFindReplaceModeTooltip => '替换模式';
   @override
   String get editorReplaceOneTooltip => '替换此匹配';

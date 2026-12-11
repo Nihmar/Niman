@@ -5,17 +5,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/ui/pages_sheet.dart';
 import 'package:niman/src/ui/pdf_contents.dart';
 import 'package:niman/src/ui/pdf_contents_sheet.dart';
-import 'package:niman/src/ui/pdf_find_bar.dart';
 import 'package:niman/src/ui/pdf_reader_buttons.dart';
+import 'package:niman/src/ui/reader_find_bar.dart';
 
 /// A search that records what the bar asks of it.
-final class _Search extends ChangeNotifier implements PdfFindSource {
+final class _Search extends ChangeNotifier implements ReaderFindSource {
   @override
   int count = 0;
   @override
   int current = 0;
   @override
   bool searching = false;
+  @override
+  bool truncated = false;
   @override
   bool hasQuery = false;
   final List<String> asked = [];
@@ -49,14 +51,17 @@ void main() {
       final search = _Search();
       var closed = false;
       await tester.pumpWidget(
-        app(PdfFindBar(source: search, onClose: () => closed = true)),
+        app(ReaderFindBar(source: search, onClose: () => closed = true)),
       );
-      await tester.enterText(find.byKey(const Key('pdf-find-field')), 'wolf');
+      await tester.enterText(
+        find.byKey(const Key('reader-find-field')),
+        'wolf',
+      );
       expect(search.asked, ['wolf']);
       // No hit yet: the arrows are off.
       expect(
         tester
-            .widget<IconButton>(find.byKey(const Key('pdf-find-next')))
+            .widget<IconButton>(find.byKey(const Key('reader-find-next')))
             .onPressed,
         isNull,
       );
@@ -68,23 +73,25 @@ void main() {
       );
       await tester.pump();
       expect(find.text('3 / 12'), findsOneWidget);
-      await tester.tap(find.byKey(const Key('pdf-find-next')));
-      await tester.tap(find.byKey(const Key('pdf-find-previous')));
+      await tester.tap(find.byKey(const Key('reader-find-next')));
+      await tester.tap(find.byKey(const Key('reader-find-previous')));
       expect(search.nexts, 1);
       expect(search.previouses, 1);
 
-      await tester.tap(find.byKey(const Key('pdf-find-close')));
+      await tester.tap(find.byKey(const Key('reader-find-close')));
       expect(closed, isTrue);
     });
 
     testWidgets('says so while the document is still searched', (tester) async {
       final search = _Search();
-      await tester.pumpWidget(app(PdfFindBar(source: search, onClose: () {})));
-      await tester.enterText(find.byKey(const Key('pdf-find-field')), 'x');
+      await tester.pumpWidget(
+        app(ReaderFindBar(source: search, onClose: () {})),
+      );
+      await tester.enterText(find.byKey(const Key('reader-find-field')), 'x');
       search.update(() => search.searching = true);
       await tester.pump();
       expect(
-        tester.widget<Text>(find.byKey(const Key('pdf-find-status'))).data,
+        tester.widget<Text>(find.byKey(const Key('reader-find-status'))).data,
         '...',
       );
       search.update(

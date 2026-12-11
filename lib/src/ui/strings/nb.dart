@@ -1118,6 +1118,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Lukk søk';
   @override
+  String get readerFindListTooltip => 'Alle treff';
+  @override
   String get editorFindReplaceModeTooltip => 'Erstatningsmodus';
   @override
   String get editorReplaceOneTooltip => 'Erstatt dette treffet';

@@ -1114,6 +1114,8 @@ final class TurkishStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Aramayı kapat';
   @override
+  String get readerFindListTooltip => 'Tüm eşleşmeler';
+  @override
   String get editorFindReplaceModeTooltip => 'Değiştirme modu';
   @override
   String get editorReplaceOneTooltip => 'Bu eşleşmeyi değiştir';

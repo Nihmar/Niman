@@ -1111,6 +1111,8 @@ final class HindiStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'खोज बंद करें';
   @override
+  String get readerFindListTooltip => 'सभी मिलान';
+  @override
   String get editorFindReplaceModeTooltip => 'बदलाव मोड';
   @override
   String get editorReplaceOneTooltip => 'यह मेल बदलें';

@@ -20,7 +20,6 @@ import 'package:niman/src/ui/pdf_contents.dart';
 import 'package:niman/src/ui/pdf_contents_sheet.dart';
 import 'package:niman/src/ui/pdf_document_view.dart';
 import 'package:niman/src/ui/pdf_find.dart';
-import 'package:niman/src/ui/pdf_find_bar.dart';
 import 'package:niman/src/ui/pdf_held_document.dart';
 import 'package:niman/src/ui/pdf_line_menu.dart';
 import 'package:niman/src/ui/pdf_look_up.dart';
@@ -30,6 +29,7 @@ import 'package:niman/src/ui/pdf_reader_buttons.dart';
 import 'package:niman/src/ui/pdf_selection_menu.dart';
 import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/reader_find_bar.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 import 'package:pdfrx/pdfrx.dart';
@@ -470,7 +470,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   Widget build(BuildContext context) => Column(
     children: [
       if (_finding)
-        PdfFindBar(source: _find, onClose: () => setState(_closeFind)),
+        ReaderFindBar(source: _find, onClose: () => setState(_closeFind)),
       Expanded(
         child: switch (_document.ref) {
           // Let go of while its file is renamed, moved or deleted.

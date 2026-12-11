@@ -1125,6 +1125,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Uždaryti paiešką';
   @override
+  String get readerFindListTooltip => 'Visi atitikmenys';
+  @override
   String get editorFindReplaceModeTooltip => 'Pakeitimo režimas';
   @override
   String get editorReplaceOneTooltip => 'Pakeisti šį rezultatą';

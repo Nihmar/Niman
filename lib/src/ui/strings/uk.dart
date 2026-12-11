@@ -1124,6 +1124,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Закрити пошук';
   @override
+  String get readerFindListTooltip => 'Усі збіги';
+  @override
   String get editorFindReplaceModeTooltip => 'Режим заміни';
   @override
   String get editorReplaceOneTooltip => 'Замінити цей результат';

@@ -1122,6 +1122,8 @@ final class CroatianStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Zatvori pretragu';
   @override
+  String get readerFindListTooltip => 'Sva podudaranja';
+  @override
   String get editorFindReplaceModeTooltip => 'Način zamjene';
   @override
   String get editorReplaceOneTooltip => 'Zamijeni ovaj rezultat';

@@ -1124,6 +1124,8 @@ final class BasqueStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Itxi bilaketa';
   @override
+  String get readerFindListTooltip => 'Bat-etorze guztiak';
+  @override
   String get editorFindReplaceModeTooltip => 'Ordezkapen-eredua';
   @override
   String get editorReplaceOneTooltip => 'Ordezkatu emaitza hau';

@@ -1138,6 +1138,8 @@ final class RomanianStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Închide căutarea';
   @override
+  String get readerFindListTooltip => 'Toate potrivirile';
+  @override
   String get editorFindReplaceModeTooltip => 'Modul de înlocuire';
   @override
   String get editorReplaceOneTooltip => 'Înlocuiește această potrivire';

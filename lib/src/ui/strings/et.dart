@@ -1116,6 +1116,8 @@ final class EstonianStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Sulge otsing';
   @override
+  String get readerFindListTooltip => 'Kõik vasted';
+  @override
   String get editorFindReplaceModeTooltip => 'Asendamisrežiim';
   @override
   String get editorReplaceOneTooltip => 'Asenda see tulemus';

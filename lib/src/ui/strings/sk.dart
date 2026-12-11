@@ -1125,6 +1125,8 @@ final class SlovakStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Zavrieť vyhľadávanie';
   @override
+  String get readerFindListTooltip => 'Všetky zhody';
+  @override
   String get editorFindReplaceModeTooltip => 'Režim nahradzovania';
   @override
   String get editorReplaceOneTooltip => 'Nahradiť tento výsledok';

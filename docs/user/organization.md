@@ -582,6 +582,20 @@ library.
   full screen and **⋯**, which keeps converting and the default app. An entry
   that cannot run yet (the book still opening, a book outside a library)
   is greyed, not left out, so nothing moves under a thumb.
+- **Finding words in a book** (#1498): *Find* (the magnifier on the row, *Find*
+  in the **⋯** sheet on a phone, or `Ctrl+F`, `⌘+F` on a Mac) opens a bar over
+  the book, the same as a PDF's. Type, and every hit in the whole book —
+  not only the chapter on screen — is marked in the text, the one you are on
+  in another colour, counted as `3 / 12`; **Enter** or the arrows go to the
+  next and the previous hit (round from the last to the first), and the book
+  scrolls to it. The first hit is the one at or below where you are reading.
+  The list button shows every hit under the chapter it is in, each with the
+  words around it, and a tap goes to it; the close button, or **Esc**, puts
+  the bar and the marks away. The words are those of the headings,
+  paragraphs, list items and quotes, as the book shows them, case apart
+  (code and tables are not searched); a search keeps the first 5000 hits and
+  says so with a `+`. A long book is read and searched off the screen, so
+  typing never waits on it. It is the same on every platform.
 - **How far you have read**: a line in the book's row says it, in one of
   three views a tap (or `Enter` on it) moves between — the dots beside
   it say which: the **chapter** and how far into it (`Chapter I · 62%`),

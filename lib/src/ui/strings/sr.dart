@@ -1125,6 +1125,8 @@ final class SerbianStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Затвори претрагу';
   @override
+  String get readerFindListTooltip => 'Сва поклапања';
+  @override
   String get editorFindReplaceModeTooltip => 'Начин замене';
   @override
   String get editorReplaceOneTooltip => 'Замени ово поклапање';

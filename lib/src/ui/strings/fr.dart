@@ -1142,6 +1142,8 @@ final class FrenchStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Fermer la recherche';
   @override
+  String get readerFindListTooltip => 'Toutes les occurrences';
+  @override
   String get editorFindReplaceModeTooltip => 'Mode remplacement';
   @override
   String get editorReplaceOneTooltip => 'Remplacer cette correspondance';

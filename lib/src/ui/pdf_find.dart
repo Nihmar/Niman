@@ -6,7 +6,7 @@ library;
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
-import 'package:niman/src/ui/pdf_find_bar.dart';
+import 'package:niman/src/ui/reader_find_bar.dart';
 import 'package:pdfrx/pdfrx.dart';
 
 /// The search of the PDF a viewer's controller shows.
@@ -14,7 +14,7 @@ import 'package:pdfrx/pdfrx.dart';
 /// pdfrx scans the pages one after the other and tells as hits turn up, so
 /// a long PDF answers at once and goes on filling in; the hits are painted
 /// by [paint], which the viewer takes as a page paint callback.
-final class PdfFind extends ChangeNotifier implements PdfFindSource {
+final class PdfFind extends ChangeNotifier implements ReaderFindSource {
   /// The search over [controller]'s document.
   new(PdfViewerController controller)
     : _searcher = PdfTextSearcher(controller) {
@@ -32,6 +32,9 @@ final class PdfFind extends ChangeNotifier implements PdfFindSource {
 
   @override
   bool get searching => _searcher.isSearching;
+
+  @override
+  bool get truncated => false;
 
   @override
   bool get hasQuery => _query.isNotEmpty;

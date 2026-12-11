@@ -1131,6 +1131,8 @@ final class DutchStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Zoekvenster sluiten';
   @override
+  String get readerFindListTooltip => 'Alle treffers';
+  @override
   String get editorFindReplaceModeTooltip => 'Vervangmodus';
   @override
   String get editorReplaceOneTooltip => 'Deze match vervangen';

@@ -191,6 +191,31 @@ Tests: `test/unit/epub_progress_test.dart`,
 progress line's test the screen reader's increase and decrease. The mockups and what was
 decided with them: [docs/design/book-progress](../design/book-progress/README.md).
 
+## Find in the book (#1498)
+
+The book is one Markdown text, so its find is the note's: `FindMatcher`
+(`markdown/edit/find_matcher.dart`) run over the book's paragraphs, not over
+the Markdown. What it searches is the text the read view lays out, so a hit's
+characters are the ones the view marks: `BookText` (`epub/book_text.dart`)
+scans the book into blocks and reads each with `ReadParser`, as the read view
+does, and keeps the text of every heading, paragraph, list item and quote
+(`readableLeaves`, shared with the voice) in one string, with the line each
+block opens on. It is made once per book on an isolate, when the first query
+is asked, and every query runs `findInBook` over it on an isolate too
+(`Isolate.run`; the string and three typed lists hand over cheaply). A hit
+is a paragraph and its characters; at most `bookFindLimit` (5000) are kept.
+
+`EpubFind` (`ui/epub_find.dart`) is what the pane holds: the query rests
+`epubFindDelay` before it is searched, an answer to a query changed meanwhile
+is dropped, the first hit is the first at or below the top of the view, and
+next/previous wrap. Its marks are `BlockMark`s, as the voice's sentence is: the
+hit's characters where the block is only that text (a heading, a paragraph),
+the whole block for an item of a list or a quote, and the current hit pink
+over the others' yellow. The bar is the PDF's (`ui/reader_find_bar.dart`),
+with a list button that opens `EpubFindResults`: hits under the contents entry
+they fall under, a snippet of 40 characters either side, cut at a word.
+Code blocks and tables are not searched.
+
 ## Read aloud (#1276)
 
 Android only, for now (`docs/user/platforms.md`): the other platforms have

@@ -48,16 +48,31 @@ Future<int?> showPagesSheet(
   required String sheetKey,
   required String cellKey,
 }) {
-  final panel = PagesPanel(
-    title: title,
-    pageCount: pageCount,
-    current: current,
-    thumbnail: thumbnail,
-    cellKey: cellKey,
+  return showPanelSheet<int>(
+    context,
+    sheetKey: sheetKey,
+    panel: PagesPanel(
+      title: title,
+      pageCount: pageCount,
+      current: current,
+      thumbnail: thumbnail,
+      cellKey: cellKey,
+    ),
   );
+}
+
+/// Shows [panel] in a sheet from the bottom on a phone and a dialog where a
+/// pointer is, marked [sheetKey]: for what is a lazy list, which a pop-up
+/// menu cannot hold (it measures its rows). Resolves to what the panel
+/// pops with, or null when it was dismissed.
+Future<T?> showPanelSheet<T>(
+  BuildContext context, {
+  required String sheetKey,
+  required Widget panel,
+}) {
   final height = MediaQuery.sizeOf(context).height;
   if (pointerDense(Theme.of(context))) {
-    return showDialog<int>(
+    return showDialog<T>(
       context: context,
       builder: (context) => Dialog(
         child: SizedBox(
@@ -69,7 +84,7 @@ Future<int?> showPagesSheet(
       ),
     );
   }
-  return showModalBottomSheet<int>(
+  return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
     builder: (context) => SafeArea(

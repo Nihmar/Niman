@@ -1130,6 +1130,8 @@ final class SpanishStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Cerrar la búsqueda';
   @override
+  String get readerFindListTooltip => 'Todas las coincidencias';
+  @override
   String get editorFindReplaceModeTooltip => 'Modo reemplazo';
   @override
   String get editorReplaceOneTooltip => 'Reemplazar esta coincidencia';

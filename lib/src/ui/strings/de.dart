@@ -1133,6 +1133,8 @@ final class GermanStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Suche schließen';
   @override
+  String get readerFindListTooltip => 'Alle Treffer';
+  @override
   String get editorFindReplaceModeTooltip => 'Ersetzen-Modus';
   @override
   String get editorReplaceOneTooltip => 'Diesen Treffer ersetzen';

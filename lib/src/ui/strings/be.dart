@@ -1122,6 +1122,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get editorFindCloseTooltip => 'Зачыніць пошук';
   @override
+  String get readerFindListTooltip => 'Усе супадзенні';
+  @override
   String get editorFindReplaceModeTooltip => 'Рэжым замены';
   @override
   String get editorReplaceOneTooltip => 'Замяніць гэты вынік';

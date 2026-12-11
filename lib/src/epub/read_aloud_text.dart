@@ -38,19 +38,32 @@ List<ReadAloudParagraph> readAloudParagraphs(
       (line: line, sentences: sentences),
 ];
 
-List<ReadAloudSentence> _sentencesOf(ReadBlock block, int maxLength) {
+List<ReadAloudSentence> _sentencesOf(ReadBlock block, int maxLength) => [
+  for (final leaf in readableLeaves(block))
+    for (final range in splitSentences(leaf.text, maxLength: maxLength))
+      (
+        text: leaf.text.substring(range.start, range.end),
+        // A heading or a paragraph draws its text and nothing else: its
+        // sentences are marked where they are.
+        chars: leaf.alone ? range : null,
+      ),
+];
+
+/// A leaf of a block with text to read: its `text`, and whether the block is
+/// that leaf alone, so the text's characters are the block's own. A leaf in a
+/// list or a quote is not alone: the block draws more than its text.
+typedef ReadableLeaf = ({String text, bool alone});
+
+/// The leaves of [block] with something to read, in order: a book's
+/// headings, paragraphs, list items and quotes, which a voice speaks and
+/// the find of a book searches.
+List<ReadableLeaf> readableLeaves(ReadBlock block) {
   final node = block.node;
   if (node is LeafNode) {
-    // A heading or a paragraph draws its text and nothing else: its
-    // sentences are marked where they are.
     final text = _spokenOf(block, node);
-    if (text == null) return const [];
-    return [
-      for (final range in splitSentences(text, maxLength: maxLength))
-        (text: text.substring(range.start, range.end), chars: range),
-    ];
+    return text == null ? const [] : [(text: text, alone: true)];
   }
-  final out = <ReadAloudSentence>[];
+  final out = <ReadableLeaf>[];
   void add(BlockNode node) {
     switch (node) {
       case QuoteNode(:final children) ||
@@ -65,10 +78,7 @@ List<ReadAloudSentence> _sentencesOf(ReadBlock block, int maxLength) {
         break;
       case LeafNode():
         final text = _spokenOf(block, node);
-        if (text == null) return;
-        for (final range in splitSentences(text, maxLength: maxLength)) {
-          out.add((text: text.substring(range.start, range.end), chars: null));
-        }
+        if (text != null) out.add((text: text, alone: false));
     }
   }
 
