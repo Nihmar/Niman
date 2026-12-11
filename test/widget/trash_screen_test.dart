@@ -115,6 +115,34 @@ void main() {
     expect(find.byKey(const Key('trash-marked-bar')), findsNothing);
   });
 
+  testWidgets('nothing moves when the first row is marked (#1456)', (
+    tester,
+  ) async {
+    await trashed(['alpha', 'bravo']);
+    await pump(tester);
+    Offset at(String name) => tester.getTopLeft(find.text(name));
+    final before = {
+      for (final name in ['alpha.md', 'bravo.md']) name: at(name),
+    };
+    final rowsBefore = tester.getTopLeft(row('alpha.md'));
+    final restoreBefore = tester.getTopLeft(find.byIcon(Icons.restore).first);
+
+    await tester.longPress(row('alpha.md'));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('trash-marked-bar')), findsOne);
+    for (final name in before.keys) {
+      expect(at(name), before[name], reason: '$name stays where it was');
+    }
+    expect(tester.getTopLeft(row('alpha.md')), rowsBefore);
+    // The bar is over the filter, not between it and the list.
+    expect(
+      tester.getRect(find.byKey(const Key('trash-marked-bar'))).bottom,
+      lessThanOrEqualTo(tester.getTopLeft(row('alpha.md')).dy),
+    );
+    expect(restoreBefore.dx, greaterThan(0));
+  });
+
   testWidgets('Ctrl toggles a row and Shift marks the rows in between '
       '(#1456)', (tester) async {
     await trashed(['alpha', 'bravo', 'charlie', 'delta']);

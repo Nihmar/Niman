@@ -50,6 +50,10 @@ final class _TrashScreenState extends State<TrashScreen> {
   TrashMarks _marks = const TrashMarks();
   final TextEditingController _filter = TextEditingController();
 
+  /// The height of what is over the list: the filter, or the marked rows'
+  /// bar in its place.
+  static const double _headHeight = 56;
+
   /// The rows the filter leaves, in the order of the trash.
   List<TrashItem> get _shown => trashMatching(_items ?? const [], _filter.text);
 
@@ -370,37 +374,49 @@ final class _TrashScreenState extends State<TrashScreen> {
     return Column(
       children: [
         if (items.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-            child: TextField(
-              key: const Key('trash-filter'),
-              controller: _filter,
-              onChanged: _filterChanged,
-              decoration: InputDecoration(
-                isDense: true,
-                prefixIcon: const Icon(Icons.search),
-                hintText: AppStrings.trashFilterHint,
-                suffixIcon: _filter.text.isEmpty
-                    ? null
-                    : IconButton(
-                        key: const Key('trash-filter-clear'),
-                        tooltip: AppStrings.actionClear,
-                        icon: const Icon(Icons.close),
-                        onPressed: () {
-                          _filter.clear();
-                          _filterChanged('');
-                        },
-                      ),
-              ),
+          // The marked rows' bar covers the filter, in the room it has: the
+          // list below does not move when the first row is marked.
+          SizedBox(
+            height: _headHeight,
+            child: Stack(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                  child: TextField(
+                    key: const Key('trash-filter'),
+                    controller: _filter,
+                    onChanged: _filterChanged,
+                    decoration: InputDecoration(
+                      isDense: true,
+                      prefixIcon: const Icon(Icons.search),
+                      hintText: AppStrings.trashFilterHint,
+                      suffixIcon: _filter.text.isEmpty
+                          ? null
+                          : IconButton(
+                              key: const Key('trash-filter-clear'),
+                              tooltip: AppStrings.actionClear,
+                              icon: const Icon(Icons.close),
+                              onPressed: () {
+                                _filter.clear();
+                                _filterChanged('');
+                              },
+                            ),
+                    ),
+                  ),
+                ),
+                if (!_marks.isEmpty)
+                  Positioned.fill(
+                    child: TrashMarkedBar(
+                      count: _marks.length,
+                      busy: _busy,
+                      onRestore: _restoreMarked,
+                      onDelete: _deleteMarked,
+                      onClear: () =>
+                          setState(() => _marks = const TrashMarks()),
+                    ),
+                  ),
+              ],
             ),
-          ),
-        if (!_marks.isEmpty)
-          TrashMarkedBar(
-            count: _marks.length,
-            busy: _busy,
-            onRestore: _restoreMarked,
-            onDelete: _deleteMarked,
-            onClear: () => setState(() => _marks = const TrashMarks()),
           ),
         Expanded(
           child: items.isEmpty
@@ -424,13 +440,6 @@ final class _TrashScreenState extends State<TrashScreen> {
                     return ListTile(
                       key: Key('trash-row-${item.name}'),
                       selected: marked,
-                      leading: _marks.isEmpty
-                          ? null
-                          : Icon(
-                              marked
-                                  ? Icons.check_box
-                                  : Icons.check_box_outline_blank,
-                            ),
                       title: Text(item.name),
                       subtitle: Text(
                         '${_wasAt(item.originalPath)}\n$deletedOn',
@@ -445,6 +454,18 @@ final class _TrashScreenState extends State<TrashScreen> {
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
+                          // The mark's own slot, there whether or not any row
+                          // is marked: the text does not move when one is.
+                          SizedBox(
+                            width: 24,
+                            child: _marks.isEmpty
+                                ? null
+                                : Icon(
+                                    marked
+                                        ? Icons.check_box
+                                        : Icons.check_box_outline_blank,
+                                  ),
+                          ),
                           IconButton(
                             tooltip: AppStrings.actionRestore,
                             icon: const Icon(Icons.restore),
