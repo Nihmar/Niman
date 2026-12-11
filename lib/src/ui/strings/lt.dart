@@ -241,6 +241,13 @@ final class LithuanianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Rašybos klaidų nėra.';
   @override
+  String get spellLanguageLabel => 'Užrašo kalba';
+  @override
+  String get spellLanguageAuto => 'Bibliotekos kalbos';
+  @override
+  String get spellLanguageMissing =>
+      'Šiai kalbai nėra žodyno: užrašas netikrinamas.';
+  @override
   String get spellCheckUnavailable => 'hunspell nėra įdiegtas šioje sistemoje.';
   @override
   String get spellCheckNoSuggestions => 'Pasiūlymų nėra';

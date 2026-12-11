@@ -239,6 +239,14 @@ final class NorwegianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Ingen stavefeil.';
   @override
+  String get spellLanguageLabel => 'Notatets språk';
+  @override
+  String get spellLanguageAuto => 'Bibliotekets språk';
+  @override
+  String get spellLanguageMissing =>
+      'Ingen ordbok for dette språket: notatet blir ikke '
+      'kontrollert.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell er ikke installert på dette systemet.';
   @override

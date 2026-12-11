@@ -243,6 +243,14 @@ final class CatalanStrings extends Strings {
   @override
   String get spellCheckEmpty => 'No hi ha errors d’ortografia.';
   @override
+  String get spellLanguageLabel => 'Llengua de la nota';
+  @override
+  String get spellLanguageAuto => 'Llengües de la biblioteca';
+  @override
+  String get spellLanguageMissing =>
+      'No hi ha diccionari per a aquesta llengua: la nota no es '
+      'revisa.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell no està instal·lat en aquest sistema.';
   @override

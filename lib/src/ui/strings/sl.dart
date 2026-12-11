@@ -245,6 +245,13 @@ final class SlovenianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Ni pravopisnih napak.';
   @override
+  String get spellLanguageLabel => 'Jezik zapiska';
+  @override
+  String get spellLanguageAuto => 'Jeziki knjižnice';
+  @override
+  String get spellLanguageMissing =>
+      'Za ta jezik ni slovarja: zapisek se ne preverja.';
+  @override
   String get spellCheckUnavailable => 'hunspell ni nameščen na tem sistemu.';
   @override
   String get spellCheckNoSuggestions => 'Ni predlogov';

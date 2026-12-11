@@ -237,6 +237,13 @@ final class EnglishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'No spelling mistakes.';
   @override
+  String get spellLanguageLabel => 'Language of this note';
+  @override
+  String get spellLanguageAuto => 'Library’s languages';
+  @override
+  String get spellLanguageMissing =>
+      'No dictionary for this language: the note is not checked.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell is not installed on this system.';
   @override

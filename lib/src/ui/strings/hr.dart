@@ -242,6 +242,13 @@ final class CroatianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nema pravopisnih grešaka.';
   @override
+  String get spellLanguageLabel => 'Jezik bilješke';
+  @override
+  String get spellLanguageAuto => 'Jezici biblioteke';
+  @override
+  String get spellLanguageMissing =>
+      'Nema rječnika za ovaj jezik: bilješka se ne provjerava.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell nije instaliran na ovom sustavu.';
   @override

@@ -241,6 +241,13 @@ final class DanishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Ingen stavefejl.';
   @override
+  String get spellLanguageLabel => 'Notens sprog';
+  @override
+  String get spellLanguageAuto => 'Bibliotekets sprog';
+  @override
+  String get spellLanguageMissing =>
+      'Ingen ordbog til dette sprog: noten kontrolleres ikke.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell er ikke installeret på dette system.';
   @override

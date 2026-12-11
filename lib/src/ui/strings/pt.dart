@@ -240,6 +240,13 @@ final class PortugueseStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Sem erros de ortografia.';
   @override
+  String get spellLanguageLabel => 'Idioma da nota';
+  @override
+  String get spellLanguageAuto => 'Idiomas da biblioteca';
+  @override
+  String get spellLanguageMissing =>
+      'Não há dicionário para este idioma: a nota não é verificada.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell não está instalado neste sistema.';
   @override

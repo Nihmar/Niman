@@ -244,6 +244,14 @@ final class GermanStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Keine Rechtschreibfehler.';
   @override
+  String get spellLanguageLabel => 'Sprache der Notiz';
+  @override
+  String get spellLanguageAuto => 'Sprachen der Bibliothek';
+  @override
+  String get spellLanguageMissing =>
+      'Kein Wörterbuch für diese Sprache: Die Notiz wird nicht '
+      'geprüft.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell ist auf diesem System nicht installiert.';
   @override

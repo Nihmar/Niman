@@ -241,6 +241,13 @@ final class BelarusianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Арфаграфічных памылак няма.';
   @override
+  String get spellLanguageLabel => 'Мова гэтай нататкі';
+  @override
+  String get spellLanguageAuto => 'Мовы бібліятэкі';
+  @override
+  String get spellLanguageMissing =>
+      'Няма слоўніка для гэтай мовы: нататка не правяраецца.';
+  @override
   String get spellCheckUnavailable => 'hunspell не ўсталяваны ў гэтай сістэме.';
   @override
   String get spellCheckNoSuggestions => 'Няма прапаноў';

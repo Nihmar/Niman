@@ -245,6 +245,14 @@ final class ItalianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nessun errore di ortografia.';
   @override
+  String get spellLanguageLabel => 'Lingua della nota';
+  @override
+  String get spellLanguageAuto => 'Lingue della libreria';
+  @override
+  String get spellLanguageMissing =>
+      'Nessun dizionario per questa lingua: la nota non viene '
+      'controllata.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell non è installato su questo sistema.';
   @override

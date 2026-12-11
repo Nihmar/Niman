@@ -237,6 +237,13 @@ final class AlbanianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nuk ka gabime shkrimi.';
   @override
+  String get spellLanguageLabel => 'Gjuha e shënimit';
+  @override
+  String get spellLanguageAuto => 'Gjuhët e bibliotekës';
+  @override
+  String get spellLanguageMissing =>
+      'Nuk ka fjalor për këtë gjuhë: shënimi nuk kontrollohet.';
+  @override
   String get spellCheckUnavailable =>
       "hunspell s'është instaluar në këtë sistem.";
   @override

@@ -238,6 +238,13 @@ final class LatvianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nav ortogrāfisko kļūdu.';
   @override
+  String get spellLanguageLabel => 'Piezīmes valoda';
+  @override
+  String get spellLanguageAuto => 'Bibliotēkas valodas';
+  @override
+  String get spellLanguageMissing =>
+      'Šai valodai nav vārdnīcas: piezīme netiek pārbaudīta.';
+  @override
   String get spellCheckUnavailable => 'hunspell nav instalēts šajā sistēmā.';
   @override
   String get spellCheckNoSuggestions => 'Nav ieteikumu';

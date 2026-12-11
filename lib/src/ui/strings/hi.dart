@@ -230,6 +230,13 @@ final class HindiStrings extends Strings {
   @override
   String get spellCheckEmpty => 'कोई व्याकरण की ग़लती नहीं।';
   @override
+  String get spellLanguageLabel => 'इस नोट की भाषा';
+  @override
+  String get spellLanguageAuto => 'लाइब्रेरी की भाषाएँ';
+  @override
+  String get spellLanguageMissing =>
+      'इस भाषा के लिए कोई शब्दकोश नहीं है: नोट की जाँच नहीं होती।';
+  @override
   String get spellCheckUnavailable => 'hunspell इस सिस्टम पर इंस्टॉल नहीं है।';
   @override
   String get spellCheckNoSuggestions => 'कोई सुझाव नहीं';

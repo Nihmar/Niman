@@ -238,6 +238,14 @@ final class IcelandicStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Engar stafsetningarvillur.';
   @override
+  String get spellLanguageLabel => 'Tungumál minnismiðans';
+  @override
+  String get spellLanguageAuto => 'Tungumál safnsins';
+  @override
+  String get spellLanguageMissing =>
+      'Engin orðabók fyrir þetta tungumál: minnismiðinn er ekki '
+      'yfirfarinn.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell er ekki sett upp í þessu kerfi.';
   @override

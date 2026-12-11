@@ -237,6 +237,13 @@ final class EstonianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Õigekirjavigade pole.';
   @override
+  String get spellLanguageLabel => 'Märkme keel';
+  @override
+  String get spellLanguageAuto => 'Teegi keeled';
+  @override
+  String get spellLanguageMissing =>
+      'Selle keele sõnastikku pole: märget ei kontrollita.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell pole selles süsteemis installitud.';
   @override

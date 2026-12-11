@@ -218,6 +218,9 @@ final class AppStrings {
   static String get spellCheckTooltip => _s.spellCheckTooltip;
   static String get spellCheckTitle => _s.spellCheckTitle;
   static String get spellCheckEmpty => _s.spellCheckEmpty;
+  static String get spellLanguageLabel => _s.spellLanguageLabel;
+  static String get spellLanguageAuto => _s.spellLanguageAuto;
+  static String get spellLanguageMissing => _s.spellLanguageMissing;
   static String get spellCheckUnavailable => _s.spellCheckUnavailable;
   static String get spellCheckNoSuggestions => _s.spellCheckNoSuggestions;
   static String spellCheckCount(int count) => _s.spellCheckCount(count);

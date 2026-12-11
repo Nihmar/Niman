@@ -242,6 +242,13 @@ final class GalicianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Non hai erros ortográficos.';
   @override
+  String get spellLanguageLabel => 'Lingua da nota';
+  @override
+  String get spellLanguageAuto => 'Linguas da biblioteca';
+  @override
+  String get spellLanguageMissing =>
+      'Non hai dicionario para esta lingua: a nota non se revisa.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell non está instalado neste sistema.';
   @override

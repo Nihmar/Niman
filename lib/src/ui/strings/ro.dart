@@ -246,6 +246,14 @@ final class RomanianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nicio greșeală de ortografie.';
   @override
+  String get spellLanguageLabel => 'Limba notei';
+  @override
+  String get spellLanguageAuto => 'Limbile bibliotecii';
+  @override
+  String get spellLanguageMissing =>
+      'Nu există dicționar pentru această limbă: nota nu este '
+      'verificată.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell nu este instalat pe acest sistem.';
   @override

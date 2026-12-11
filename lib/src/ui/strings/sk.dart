@@ -241,6 +241,13 @@ final class SlovakStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Žiadne pravopisné chyby.';
   @override
+  String get spellLanguageLabel => 'Jazyk poznámky';
+  @override
+  String get spellLanguageAuto => 'Jazyky knižnice';
+  @override
+  String get spellLanguageMissing =>
+      'Pre tento jazyk nie je slovník: poznámka sa nekontroluje.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell nie je nainštalovaný na tomto systéme.';
   @override

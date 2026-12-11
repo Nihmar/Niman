@@ -235,6 +235,13 @@ final class TurkishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Yazım hatası yok.';
   @override
+  String get spellLanguageLabel => 'Notun dili';
+  @override
+  String get spellLanguageAuto => 'Kütüphanenin dilleri';
+  @override
+  String get spellLanguageMissing =>
+      'Bu dil için sözlük yok: not denetlenmiyor.';
+  @override
   String get spellCheckUnavailable => 'hunspell bu sistemde kurulu değil.';
   @override
   String get spellCheckNoSuggestions => 'Öneri yok';

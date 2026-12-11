@@ -220,6 +220,12 @@ final class JapaneseStrings extends Strings {
   @override
   String get spellCheckEmpty => 'スペルミスはありません。';
   @override
+  String get spellLanguageLabel => 'このノートの言語';
+  @override
+  String get spellLanguageAuto => 'ライブラリの言語';
+  @override
+  String get spellLanguageMissing => 'この言語の辞書がないため、ノートはチェックされません。';
+  @override
   String get spellCheckUnavailable => 'hunspell がこのシステムにインストールされていません。';
   @override
   String get spellCheckNoSuggestions => '候補なし';

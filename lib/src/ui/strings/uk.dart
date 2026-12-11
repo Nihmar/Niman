@@ -241,6 +241,13 @@ final class UkrainianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Орфографічних помилок немає.';
   @override
+  String get spellLanguageLabel => 'Мова нотатки';
+  @override
+  String get spellLanguageAuto => 'Мови бібліотеки';
+  @override
+  String get spellLanguageMissing =>
+      'Немає словника для цієї мови: нотатку не перевіряють.';
+  @override
   String get spellCheckUnavailable => 'hunspell не встановлено в цій системі.';
   @override
   String get spellCheckNoSuggestions => 'Немає пропозицій';

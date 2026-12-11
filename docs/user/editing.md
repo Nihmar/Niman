@@ -1721,7 +1721,8 @@ quotes, dashes and ellipses as you type, in Source mode and in Live mode:
   English, `„…“` for German, `«…»` for Italian, `«…»` for French and so on —
   opening after a space, a line's start or an opening bracket, closing
   elsewhere; a `'` after a letter is the apostrophe `’`. The language is the
-  interface's. A quotation typed whole keeps its pair, as brackets do: the
+  note's own (its `lang:`, see [Spellcheck](#spellcheck)) or, when it has none,
+  the interface's. A quotation typed whole keeps its pair, as brackets do: the
   closing mark is stepped over, and a quote typed over a selection wraps it;
 - `--` becomes an en dash `–`, and a `-` after that an em dash `—`;
 - `...` becomes an ellipsis `…`.
@@ -1984,6 +1985,21 @@ case-insensitively but stored as first typed. The file travels with the
 library, so different libraries can carry different vocabularies; it
 survives app restarts, and the WebDAV sync merges it word by word, so
 a word added on one device is known on the others.
+
+**A language per note.** A note whose properties have a `lang:` — a language
+code, `it`, `en-GB`, `pt_BR` — is checked in that language, whatever the
+library chose: a library that mixes languages no longer flags the words of
+every note that is not in the first of them. The dictionary is the one the
+machine has for it (`en-GB` finds `en_GB`; `en` takes the library's own
+English dictionary, else the first one there is), loaded in the background as
+the library's are, and kept for the other notes of that language. A language
+the machine has no dictionary for checks nothing, and the pane says so. The
+panel has the choice as well: its **Language of this note** menu lists the
+languages the machine has, writes `lang:` in the properties (made if the note
+has none) and takes it out again with **Library's languages**; it is one undo
+step like any edit of the properties. The spelling panel's list, the underline
+and the context menu's suggestions all follow the note's language, and so does
+the [smart typography](#smart-typography)'s choice of quotation marks.
 
 The spelling panel lists the note's misspellings, each with the checker's
 suggestions; tapping one replaces the word. The panel opens at once on

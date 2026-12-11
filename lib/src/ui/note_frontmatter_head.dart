@@ -54,6 +54,15 @@ int? wordGoalOf(SourceBuffer? buffer) {
   return goal != null && goal > 0 ? goal : null;
 }
 
+/// The language the note says it is written in (#1470): its `lang:` as it is
+/// written, or null when it has none.
+String? noteLanguageOf(SourceBuffer? buffer) {
+  final head = frontmatterHeadOf(buffer);
+  if (head == null) return null;
+  final value = parseFrontmatter(head)?.first('lang')?.trim();
+  return value == null || value.isEmpty ? null : value;
+}
+
 /// How many rows the note's head takes in the source pane (#157): one per
 /// terminator in [frontmatterHeadOf], and none without a head.
 int frontmatterHeadRows(SourceBuffer? buffer) {

@@ -239,6 +239,14 @@ final class BasqueStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Ez dago ortografia-akatsik.';
   @override
+  String get spellLanguageLabel => 'Oharraren hizkuntza';
+  @override
+  String get spellLanguageAuto => 'Liburutegiaren hizkuntzak';
+  @override
+  String get spellLanguageMissing =>
+      'Hizkuntza honentzat ez dago hiztegirik: oharra ez da '
+      'egiaztatzen.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell ez dago instalatuta sistemako honetan.';
   @override

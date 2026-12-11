@@ -217,6 +217,12 @@ final class ChineseStrings extends Strings {
   @override
   String get spellCheckEmpty => '没有拼写错误。';
   @override
+  String get spellLanguageLabel => '此笔记的语言';
+  @override
+  String get spellLanguageAuto => '资料库的语言';
+  @override
+  String get spellLanguageMissing => '没有这种语言的词典：此笔记不会被检查。';
+  @override
   String get spellCheckUnavailable => '此系统未安装 hunspell。';
   @override
   String get spellCheckNoSuggestions => '没有建议';

@@ -242,6 +242,14 @@ final class DutchStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Geen spelfouten.';
   @override
+  String get spellLanguageLabel => 'Taal van de notitie';
+  @override
+  String get spellLanguageAuto => 'Talen van de bibliotheek';
+  @override
+  String get spellLanguageMissing =>
+      'Geen woordenboek voor deze taal: de notitie wordt niet '
+      'gecontroleerd.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell is niet geïnstalleerd op dit systeem.';
   @override

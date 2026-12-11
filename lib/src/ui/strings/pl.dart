@@ -243,6 +243,13 @@ final class PolishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Brak błędów ortograficznych.';
   @override
+  String get spellLanguageLabel => 'Język notatki';
+  @override
+  String get spellLanguageAuto => 'Języki biblioteki';
+  @override
+  String get spellLanguageMissing =>
+      'Brak słownika dla tego języka: notatka nie jest sprawdzana.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell nie jest zainstalowany w tym systemie.';
   @override

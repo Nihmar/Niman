@@ -248,6 +248,14 @@ final class FrenchStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Aucune faute d’orthographe.';
   @override
+  String get spellLanguageLabel => 'Langue de la note';
+  @override
+  String get spellLanguageAuto => 'Langues de la bibliothèque';
+  @override
+  String get spellLanguageMissing =>
+      'Aucun dictionnaire pour cette langue : la note n’est pas '
+      'vérifiée.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell n’est pas installé sur ce système.';
   @override

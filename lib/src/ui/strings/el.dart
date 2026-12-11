@@ -245,6 +245,14 @@ final class GreekStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Δεν υπάρχουν ορθογραφικά λάθη.';
   @override
+  String get spellLanguageLabel => 'Γλώσσα της σημείωσης';
+  @override
+  String get spellLanguageAuto => 'Γλώσσες της βιβλιοθήκης';
+  @override
+  String get spellLanguageMissing =>
+      'Δεν υπάρχει λεξικό γι’ αυτή τη γλώσσα: η σημείωση δεν '
+      'ελέγχεται.';
+  @override
   String get spellCheckUnavailable =>
       'Το hunspell δεν είναι εγκατεστημένο σε αυτό το σύστημα.';
   @override

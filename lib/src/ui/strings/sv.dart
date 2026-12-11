@@ -242,6 +242,14 @@ final class SwedishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Inga stavfel.';
   @override
+  String get spellLanguageLabel => 'Anteckningens språk';
+  @override
+  String get spellLanguageAuto => 'Bibliotekets språk';
+  @override
+  String get spellLanguageMissing =>
+      'Ingen ordbok för det här språket: anteckningen kontrolleras '
+      'inte.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell är inte installerad på det här systemet.';
   @override

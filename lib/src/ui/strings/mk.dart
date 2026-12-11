@@ -242,6 +242,13 @@ final class MacedonianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Нема грешки во правописот.';
   @override
+  String get spellLanguageLabel => 'Јазик на белешката';
+  @override
+  String get spellLanguageAuto => 'Јазици на библиотеката';
+  @override
+  String get spellLanguageMissing =>
+      'Нема речник за овој јазик: белешката не се проверува.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell не е инсталиран на овој систем.';
   @override

@@ -241,6 +241,13 @@ final class CzechStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Žádné překlepy.';
   @override
+  String get spellLanguageLabel => 'Jazyk poznámky';
+  @override
+  String get spellLanguageAuto => 'Jazyky knihovny';
+  @override
+  String get spellLanguageMissing =>
+      'Pro tento jazyk není slovník: poznámka se nekontroluje.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell není nainstalován na tomto systému.';
   @override

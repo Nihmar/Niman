@@ -238,6 +238,13 @@ final class HungarianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Nincs helyesírási hiba.';
   @override
+  String get spellLanguageLabel => 'A jegyzet nyelve';
+  @override
+  String get spellLanguageAuto => 'A könyvtár nyelvei';
+  @override
+  String get spellLanguageMissing =>
+      'Ehhez a nyelvhez nincs szótár: a jegyzetet nem ellenőrzi.';
+  @override
   String get spellCheckUnavailable =>
       'A hunspell nincs telepítve ezen a rendszeren.';
   @override

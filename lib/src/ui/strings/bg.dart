@@ -245,6 +245,13 @@ final class BulgarianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Няма правописни грешки.';
   @override
+  String get spellLanguageLabel => 'Език на бележката';
+  @override
+  String get spellLanguageAuto => 'Езици на библиотеката';
+  @override
+  String get spellLanguageMissing =>
+      'Няма речник за този език: бележката не се проверява.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell не е инсталиран в тази система.';
   @override

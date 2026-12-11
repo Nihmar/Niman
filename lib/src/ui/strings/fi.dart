@@ -239,6 +239,14 @@ final class FinnishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Ei kirjoitusvirheita.';
   @override
+  String get spellLanguageLabel => 'Muistiinpanon kieli';
+  @override
+  String get spellLanguageAuto => 'Kirjaston kielet';
+  @override
+  String get spellLanguageMissing =>
+      'Tälle kielelle ei ole sanakirjaa: muistiinpanoa ei '
+      'tarkisteta.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell ei ole asennettu tälle järjestelmälle.';
   @override

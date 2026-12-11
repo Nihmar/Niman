@@ -244,6 +244,13 @@ final class SpanishStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Sin errores de ortografía.';
   @override
+  String get spellLanguageLabel => 'Idioma de la nota';
+  @override
+  String get spellLanguageAuto => 'Idiomas de la biblioteca';
+  @override
+  String get spellLanguageMissing =>
+      'No hay diccionario para este idioma: la nota no se revisa.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell no está instalado en este sistema.';
   @override

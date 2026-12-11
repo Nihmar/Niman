@@ -41,6 +41,7 @@ final class SpellingDockPane extends StatelessWidget {
       ignored: review.ignored,
       edited: review.edited,
       available: review.available,
+      language: review.language,
     );
   }
 }

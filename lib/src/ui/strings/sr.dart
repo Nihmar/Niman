@@ -242,6 +242,13 @@ final class SerbianStrings extends Strings {
   @override
   String get spellCheckEmpty => 'Нема грешака у правопису.';
   @override
+  String get spellLanguageLabel => 'Језик белешке';
+  @override
+  String get spellLanguageAuto => 'Језици библиотеке';
+  @override
+  String get spellLanguageMissing =>
+      'Нема речника за овај језик: белешка се не проверава.';
+  @override
   String get spellCheckUnavailable =>
       'hunspell није инсталиран на овом систему.';
   @override

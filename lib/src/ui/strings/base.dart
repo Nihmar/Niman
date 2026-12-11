@@ -105,6 +105,16 @@ abstract base class Strings {
   String get spellCheckTooltip;
   String get spellCheckTitle;
   String get spellCheckEmpty;
+
+  /// The spelling pane's choice of the language a note is checked in
+  /// (issue #1470).
+  String get spellLanguageLabel;
+
+  /// The choice that leaves the note to the library's own languages.
+  String get spellLanguageAuto;
+
+  /// Says a note whose language has no dictionary here is not checked.
+  String get spellLanguageMissing;
   String get spellCheckUnavailable;
   String get spellCheckNoSuggestions;
   String spellCheckCount(int count);
