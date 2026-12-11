@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpenSearchDescription xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <LongName>Search - Jellyfin</LongName>
+  <ShortName>Search - Jellyfin</ShortName>
+  <Description>Jellyfin eBook Catalog</Description>
+  <Developer>Jellyfin</Developer>
+  <Contact>https://github.com/jellyfin/jellyfin-plugin-opds</Contact>
+  <Url type="text/html" template="https://jelly.example.org/opds/search/{searchTerms}" />
+  <Url type="application/atom+xml" template="https://jelly.example.org/opds/search?query={searchTerms}" />
+  <SyndicationRight>open</SyndicationRight>
+  <Language>en-EN</Language>
+  <OutputEncoding>UTF-8</OutputEncoding>
+  <InputEncoding>UTF-8</InputEncoding>
+</OpenSearchDescription>

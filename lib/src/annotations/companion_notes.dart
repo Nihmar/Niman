@@ -189,24 +189,55 @@ final class CompanionNotes {
     required String folder,
     required String suffix,
   }) async {
+    final note = await edit(
+      path,
+      change: (text) async => withGatheredSection(text, section),
+      create: (head) => '$head\n$section\n',
+      folder: folder,
+      suffix: suffix,
+    );
+    return note!;
+  }
+
+  /// Rewrites the first companion of the file at [path] with [change], given
+  /// the note's text with its line endings made `\n` and answering the text
+  /// to keep, which is written back in the note's own endings; a [change]
+  /// that leaves the text as it is writes nothing.
+  ///
+  /// A file with no companion gets one in [folder], named after the file and
+  /// [suffix], holding what [create] makes of its head (`companionHead`): the
+  /// frontmatter that names the file, which the text goes under. A [create]
+  /// that answers null makes none. Resolves to the note's path, or null when
+  /// there is none and none was made.
+  Future<String?> edit(
+    String path, {
+    required Future<String> Function(String text) change,
+    required String? Function(String head) create,
+    required String folder,
+    required String suffix,
+  }) async {
     final companions = await of(path);
     if (companions.isNotEmpty) {
       final note = companions.first;
       final raw = await ops.readNote(note);
-      final changed = withGatheredSection(normalizedLineEndings(raw), section);
+      final text = normalizedLineEndings(raw);
+      final changed = await change(text);
+      if (changed == text) return note;
       await ops.saveNote(
         note,
         raw.contains('\r\n') ? changed.replaceAll('\n', '\r\n') : changed,
       );
       return note;
     }
+    final content = create(companionHead(path));
+    if (content == null) return null;
     final parent = folder.isEmpty
         ? folder
         : (await ops.ensureFolder(folder)).path;
     final created = await ops.createNote(
       parentPath: parent,
       name: '${p.url.basenameWithoutExtension(path)} - $suffix',
-      content: '${companionHead(path)}\n$section\n',
+      content: content,
     );
     return created.path;
   }

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.w3.org/2005/Atom">
+  <updated xmlns="">2026-12-10T21:02:11</updated>
+  <id xmlns="">recentlyAdded</id>
+  <title xmlns="">Recently Added</title>
+  <icon xmlns="">/api/opds/11111111-2222-3333-4444-555555555555/favicon</icon>
+  <author xmlns="">
+    <name>Kavita</name>
+    <uri>https://www.kavitareader.com</uri>
+  </author>
+  <link xmlns="" rel="self" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="/api/opds/11111111-2222-3333-4444-555555555555/recently-added?pageNumber=2" />
+  <link xmlns="" rel="start" type="application/atom+xml;profile=opds-catalog;kind=navigation" href="/api/opds/11111111-2222-3333-4444-555555555555" />
+  <link xmlns="" rel="search" type="application/opensearchdescription+xml" href="/api/opds/11111111-2222-3333-4444-555555555555/search" />
+  <link xmlns="" rel="prev" type="application/atom+xml;profile=opds-catalog;kind=navigation" href="/api/opds/11111111-2222-3333-4444-555555555555/recently-added?pageNumber=1" />
+  <link xmlns="" rel="next" type="application/atom+xml;profile=opds-catalog;kind=navigation" href="/api/opds/11111111-2222-3333-4444-555555555555/recently-added?pageNumber=3" />
+  <totalResults xmlns="http://a9.com/-/spec/opensearch/1.1/">130</totalResults>
+  <itemsPerPage xmlns="http://a9.com/-/spec/opensearch/1.1/">20</itemsPerPage>
+  <startIndex xmlns="http://a9.com/-/spec/opensearch/1.1/">21</startIndex>
+  <entry>
+    <updated xmlns="">2026-12-10T21:02:11</updated>
+    <id xmlns="">301</id>
+    <title xmlns="">Saga - Volume 1</title>
+    <summary xmlns="">File Type: x-cbz - 88.4 MB</summary>
+    <extent xmlns="http://purl.org/dc/terms/">88.4 MB</extent>
+    <format xmlns="http://purl.org/dc/terms/format">Archive</format>
+    <content xmlns="" type="text">application/x-cbz</content>
+    <link xmlns="" rel="http://opds-spec.org/image" type="image/jpeg" href="/api/image/chapter-cover?chapterId=301&amp;apiKey=11111111-2222-3333-4444-555555555555" />
+    <link xmlns="" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg" href="/api/image/chapter-cover?chapterId=301&amp;apiKey=11111111-2222-3333-4444-555555555555" />
+    <link xmlns="" xmlns:p5="http://vaemendis.net/opds-pse/ns" rel="http://opds-spec.org/acquisition/open-access" type="application/x-cbz" href="/api/opds/11111111-2222-3333-4444-555555555555/series/12/volume/31/chapter/301/download/Saga%20v01.cbz" title="Saga%20v01.cbz" p5:count="160" />
+    <link xmlns="" xmlns:p5="http://vaemendis.net/opds-pse/ns" rel="http://vaemendis.net/opds-pse/stream" type="image/jpeg" href="/api/opds/11111111-2222-3333-4444-555555555555/image?libraryId=1&amp;seriesId=12&amp;volumeId=31&amp;chapterId=301&amp;pageNumber={pageNumber}" p5:count="160" />
+    <author xmlns="">
+      <name>Brian K. Vaughan</name>
+    </author>
+    <language xmlns="http://purl.org/dc/terms/">en</language>
+  </entry>
+  <entry>
+    <updated xmlns="">2026-12-10T21:02:11</updated>
+    <id xmlns="">302</id>
+    <title xmlns="">Saga - Volume 2</title>
+    <summary xmlns="">File Type: x-cbr - 91.0 MB</summary>
+    <extent xmlns="http://purl.org/dc/terms/">91.0 MB</extent>
+    <format xmlns="http://purl.org/dc/terms/format">Archive</format>
+    <content xmlns="" type="text">application/x-cbr</content>
+    <link xmlns="" rel="http://opds-spec.org/image" type="image/jpeg" href="/api/image/chapter-cover?chapterId=302&amp;apiKey=11111111-2222-3333-4444-555555555555" />
+    <link xmlns="" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg" href="/api/image/chapter-cover?chapterId=302&amp;apiKey=11111111-2222-3333-4444-555555555555" />
+    <link xmlns="" xmlns:p5="http://vaemendis.net/opds-pse/ns" rel="http://opds-spec.org/acquisition/open-access" type="application/x-cbr" href="/api/opds/11111111-2222-3333-4444-555555555555/series/12/volume/32/chapter/302/download/Saga%20v02.cbr" title="Saga%20v02.cbr" p5:count="152" />
+    <link xmlns="" xmlns:p5="http://vaemendis.net/opds-pse/ns" rel="http://vaemendis.net/opds-pse/stream" type="image/jpeg" href="/api/opds/11111111-2222-3333-4444-555555555555/image?libraryId=1&amp;seriesId=12&amp;volumeId=32&amp;chapterId=302&amp;pageNumber={pageNumber}" p5:count="152" />
+    <author xmlns="">
+      <name>Brian K. Vaughan</name>
+    </author>
+    <language xmlns="http://purl.org/dc/terms/">en</language>
+  </entry>
+  <entry>
+    <updated xmlns="">2026-12-10T21:02:11</updated>
+    <id xmlns="">311</id>
+    <title xmlns="">Persepolis</title>
+    <summary xmlns="">File Type: epub+zip - 6.2 MB</summary>
+    <extent xmlns="http://purl.org/dc/terms/">6.2 MB</extent>
+    <format xmlns="http://purl.org/dc/terms/format">Epub</format>
+    <content xmlns="" type="text">application/epub+zip</content>
+    <link xmlns="" rel="http://opds-spec.org/image" type="image/jpeg" href="/api/image/chapter-cover?chapterId=311&amp;apiKey=11111111-2222-3333-4444-555555555555" />
+    <link xmlns="" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg" href="/api/image/chapter-cover?chapterId=311&amp;apiKey=11111111-2222-3333-4444-555555555555" />
+    <link xmlns="" xmlns:p5="http://vaemendis.net/opds-pse/ns" rel="http://opds-spec.org/acquisition/open-access" type="application/epub+zip" href="/api/opds/11111111-2222-3333-4444-555555555555/series/14/volume/41/chapter/311/download/Persepolis.epub" title="Persepolis.epub" p5:count="312" />
+    <author xmlns="">
+      <name>Brian K. Vaughan</name>
+    </author>
+    <language xmlns="http://purl.org/dc/terms/">en</language>
+  </entry>
+  <entry>
+    <updated xmlns="">2026-12-10T21:02:11</updated>
+    <id xmlns="">312</id>
+    <title xmlns="">Treatise on Light</title>
+    <summary xmlns="">File Type: pdf - 9.1 MB</summary>
+    <extent xmlns="http://purl.org/dc/terms/">9.1 MB</extent>
+    <format xmlns="http://purl.org/dc/terms/format">Pdf</format>
+    <content xmlns="" type="text">application/pdf</content>
+    <link xmlns="" rel="http://opds-spec.org/image" type="image/jpeg" href="/api/image/chapter-cover?chapterId=312&amp;apiKey=11111111-2222-3333-4444-555555555555" />
+    <link xmlns="" rel="http://opds-spec.org/image/thumbnail" type="image/jpeg" href="/api/image/chapter-cover?chapterId=312&amp;apiKey=11111111-2222-3333-4444-555555555555" />
+    <link xmlns="" xmlns:p5="http://vaemendis.net/opds-pse/ns" rel="http://opds-spec.org/acquisition/open-access" type="application/pdf" href="/api/opds/11111111-2222-3333-4444-555555555555/series/15/volume/42/chapter/312/download/Treatise%20on%20Light.pdf" title="Treatise%20on%20Light.pdf" p5:count="204" />
+    <link xmlns="" xmlns:p5="http://vaemendis.net/opds-pse/ns" rel="http://vaemendis.net/opds-pse/stream" type="image/jpeg" href="/api/opds/11111111-2222-3333-4444-555555555555/image?libraryId=1&amp;seriesId=15&amp;volumeId=42&amp;chapterId=312&amp;pageNumber={pageNumber}" p5:count="204" />
+    <author xmlns="">
+      <name>Brian K. Vaughan</name>
+    </author>
+    <language xmlns="http://purl.org/dc/terms/">en</language>
+  </entry>
+</feed>

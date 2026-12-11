@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.w3.org/2005/Atom">
+  <updated xmlns="">2026-12-10T21:02:11</updated>
+  <id xmlns="">root</id>
+  <title xmlns="">Kavita</title>
+  <icon xmlns="">/api/opds/11111111-2222-3333-4444-555555555555/favicon</icon>
+  <author xmlns="">
+    <name>Kavita</name>
+    <uri>https://www.kavitareader.com</uri>
+  </author>
+  <link xmlns="" rel="self" type="application/atom+xml;profile=opds-catalog;kind=navigation" href="/api/opds/11111111-2222-3333-4444-555555555555" />
+  <link xmlns="" rel="start" type="application/atom+xml;profile=opds-catalog;kind=navigation" href="/api/opds/11111111-2222-3333-4444-555555555555" />
+  <link xmlns="" rel="search" type="application/opensearchdescription+xml" href="/api/opds/11111111-2222-3333-4444-555555555555/search" />
+  <entry>
+    <updated xmlns="">2026-12-10T21:02:11</updated>
+    <id xmlns="">onDeck</id>
+    <title xmlns="">On Deck</title>
+    <content xmlns="" type="text">Browse On Deck</content>
+    <link xmlns="" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation" href="/api/opds/11111111-2222-3333-4444-555555555555/on-deck" />
+  </entry>
+  <entry>
+    <updated xmlns="">2026-12-10T21:02:11</updated>
+    <id xmlns="">recentlyAdded</id>
+    <title xmlns="">Recently Added</title>
+    <content xmlns="" type="text">Browse Recently Added</content>
+    <link xmlns="" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation" href="/api/opds/11111111-2222-3333-4444-555555555555/recently-added" />
+  </entry>
+  <entry>
+    <updated xmlns="">2026-12-10T21:02:11</updated>
+    <id xmlns="">recentlyUpdated</id>
+    <title xmlns="">Recently Updated</title>
+    <content xmlns="" type="text">Browse Recently Updated</content>
+    <link xmlns="" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation" href="/api/opds/11111111-2222-3333-4444-555555555555/recently-updated" />
+  </entry>
+  <entry>
+    <updated xmlns="">2026-12-10T21:02:11</updated>
+    <id xmlns="">readingList</id>
+    <title xmlns="">Reading Lists</title>
+    <content xmlns="" type="text">Browse Reading Lists</content>
+    <link xmlns="" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation" href="/api/opds/11111111-2222-3333-4444-555555555555/reading-list" />
+  </entry>
+  <entry>
+    <updated xmlns="">2026-12-10T21:02:11</updated>
+    <id xmlns="">wantToRead</id>
+    <title xmlns="">Want To Read</title>
+    <content xmlns="" type="text">Browse Want To Read</content>
+    <link xmlns="" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation" href="/api/opds/11111111-2222-3333-4444-555555555555/want-to-read" />
+  </entry>
+  <entry>
+    <updated xmlns="">2026-12-10T21:02:11</updated>
+    <id xmlns="">allLibraries</id>
+    <title xmlns="">All Libraries</title>
+    <content xmlns="" type="text">Browse by Libraries</content>
+    <link xmlns="" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation" href="/api/opds/11111111-2222-3333-4444-555555555555/libraries" />
+  </entry>
+  <entry>
+    <updated xmlns="">2026-12-10T21:02:11</updated>
+    <id xmlns="">allCollections</id>
+    <title xmlns="">All Collections</title>
+    <content xmlns="" type="text">Browse by Collections</content>
+    <link xmlns="" rel="subsection" type="application/atom+xml;profile=opds-catalog;kind=navigation" href="/api/opds/11111111-2222-3333-4444-555555555555/collections" />
+  </entry>
+</feed>

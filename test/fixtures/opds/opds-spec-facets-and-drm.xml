@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:dc="http://purl.org/dc/terms/"
+      xmlns:opds="http://opds-spec.org/2010/catalog"
+      xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/"
+      xmlns:thr="http://purl.org/syndication/thread/1.0">
+  <id>urn:uuid:433a5d6a-0b8c-4933-af6f-d1d2ddc6f6e5</id>
+  <title>Science-Fiction in English</title>
+  <updated>2026-12-01T00:00:00Z</updated>
+  <opensearch:totalResults>5</opensearch:totalResults>
+  <opensearch:itemsPerPage>5</opensearch:itemsPerPage>
+  <opensearch:startIndex>1</opensearch:startIndex>
+  <link rel="self" href="/sci-fi/english" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start" href="/" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="previous" href="/sci-fi/english?page=1" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="next" href="/sci-fi/english?page=3" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="search" href="/search.xml" type="application/opensearchdescription+xml"/>
+  <link rel="http://opds-spec.org/facet" href="/sci-fi" title="Science-Fiction"
+        opds:facetGroup="Categories" opds:activeFacet="true"/>
+  <link rel="http://opds-spec.org/facet" href="/romance" title="Romance"
+        opds:facetGroup="Categories" thr:count="600"/>
+  <link rel="http://opds-spec.org/facet" href="/thrillers" title="Thrillers"
+        opds:facetGroup="Categories" thr:count="1200"/>
+  <link rel="http://opds-spec.org/facet" href="/sci-fi/english" title="English"
+        opds:facetGroup="Language" opds:activeFacet="true"/>
+  <link rel="http://opds-spec.org/facet" href="/sci-fi/french" title="French"
+        opds:facetGroup="Language" thr:count="40"/>
+  <link rel="http://opds-spec.org/facet" href="/sci-fi/english?sort=new" title="Newest"/>
+  <entry>
+    <title>Free novel (open access)</title>
+    <id>urn:uuid:00000000-0000-4000-8000-000000000001</id>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <author><name>A. Writer</name></author>
+    <dc:language>en</dc:language>
+    <dc:issued>2019-04-02</dc:issued>
+    <summary>An open access novel in three formats.</summary>
+    <category term="sf" label="Science Fiction"/>
+    <link rel="http://opds-spec.org/image" href="/covers/1.lrg.jpg" type="image/jpeg"/>
+    <link rel="http://opds-spec.org/image/thumbnail" href="/covers/1.png" type="image/png"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="/content/1.epub" type="application/epub+zip"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="/content/1.pdf" type="application/pdf"/>
+    <link rel="http://opds-spec.org/acquisition/open-access" href="/content/1.mobi" type="application/x-mobipocket-ebook"/>
+  </entry>
+  <entry>
+    <title>Adobe ADEPT EPUB</title>
+    <id>urn:uuid:00000000-0000-4000-8000-000000000002</id>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <author><name>A. Writer</name></author>
+    <link rel="http://opds-spec.org/acquisition/borrow" href="/borrow/2.acsm" type="application/vnd.adobe.adept+xml"/>
+    <link rel="http://opds-spec.org/acquisition/borrow" href="/borrow/2" type="application/atom+xml;type=entry;profile=opds-catalog">
+      <opds:indirectAcquisition type="application/vnd.adobe.adept+xml">
+        <opds:indirectAcquisition type="application/epub+zip"/>
+      </opds:indirectAcquisition>
+    </link>
+  </entry>
+  <entry>
+    <title>Readium LCP EPUB</title>
+    <id>urn:uuid:00000000-0000-4000-8000-000000000003</id>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <link rel="http://opds-spec.org/acquisition" href="/lcp/3.lcpl" type="application/vnd.readium.lcp.license.v1.0+json">
+      <opds:indirectAcquisition type="application/epub+zip"/>
+    </link>
+  </entry>
+  <entry>
+    <title>Protected behind a store page</title>
+    <id>urn:uuid:00000000-0000-4000-8000-000000000004</id>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <link rel="http://opds-spec.org/acquisition/buy" href="/buy/4" type="text/html">
+      <opds:price currencycode="USD">1.99</opds:price>
+      <opds:indirectAcquisition type="application/vnd.adobe.adept+xml">
+        <opds:indirectAcquisition type="application/pdf"/>
+      </opds:indirectAcquisition>
+    </link>
+  </entry>
+  <entry>
+    <title>A bundle</title>
+    <id>urn:uuid:00000000-0000-4000-8000-000000000005</id>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <link rel="http://opds-spec.org/acquisition" href="/bundle/5" type="application/zip">
+      <opds:indirectAcquisition type="application/zip">
+        <opds:indirectAcquisition type="application/x-mobipocket-ebook"/>
+        <opds:indirectAcquisition type="application/epub+zip"/>
+        <opds:indirectAcquisition type="application/pdf"/>
+      </opds:indirectAcquisition>
+    </link>
+  </entry>
+  <entry>
+    <title>Sample only</title>
+    <id>urn:uuid:00000000-0000-4000-8000-000000000006</id>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <link rel="http://opds-spec.org/acquisition/sample" href="/sample/6.epub" type="application/epub+zip"/>
+    <link rel="http://opds-spec.org/acquisition/buy" href="/buy/6.epub" type="application/epub+zip">
+      <opds:price currencycode="EUR">10.99</opds:price>
+    </link>
+  </entry>
+  <entry>
+    <title>Not a book at all</title>
+    <id>urn:uuid:00000000-0000-4000-8000-000000000007</id>
+    <updated>2026-11-20T00:00:00Z</updated>
+    <summary type="html">&lt;p&gt;A note with &lt;b&gt;markup&lt;/b&gt; and&lt;br/&gt;a break &amp;amp; an entity.&lt;/p&gt;</summary>
+    <link rel="alternate" href="/about" type="text/html"/>
+  </entry>
+</feed>
