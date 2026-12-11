@@ -764,6 +764,7 @@ abstract base class Strings {
   String get replaceRegexHint;
   String replaceRegexInvalid(String message);
 
+  String get replaceRegexEmpty;
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   String get findInNoteTooltip;

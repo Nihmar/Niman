@@ -1132,6 +1132,10 @@ final class GreekStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Μη έγκυρη έκφραση: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Η έκφραση μπορεί να μην ταιριάζει με κανένα κείμενο και θα '
+      'αντικαθιστούσε παντού: κάντε την να ταιριάζει με κάποιο κείμενο';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

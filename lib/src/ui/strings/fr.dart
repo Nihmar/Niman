@@ -1127,6 +1127,10 @@ final class FrenchStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Expression non valide : $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'L\'expression peut ne correspondre à aucun texte et remplacerait donc '
+      'partout : faites-la correspondre à du texte';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Rechercher dans la note';

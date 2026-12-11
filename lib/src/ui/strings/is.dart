@@ -1106,6 +1106,10 @@ final class IcelandicStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Ógild segð: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Segðin getur passað við engan texta og myndi skipta út alls staðar: '
+      'láttu hana passa við einhvern texta';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

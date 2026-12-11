@@ -1107,6 +1107,10 @@ final class SerbianStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Неважећи израз: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Израз може да се поклапа са празним текстом и мењао би свуда: нека се '
+      'поклапа са неким текстом';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

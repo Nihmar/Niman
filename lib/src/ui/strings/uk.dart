@@ -1108,6 +1108,10 @@ final class UkrainianStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Недійсний вираз: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Вираз може не збігатися з жодним текстом і замінював би скрізь: нехай '
+      'він збігається з якимось текстом';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Шукати в нотатці';

@@ -1115,6 +1115,10 @@ final class MacedonianStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Неважечки израз: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Изразот може да не се совпаѓа со никаков текст и би заменувал '
+      'насекаде: нека совпаѓа со некој текст';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

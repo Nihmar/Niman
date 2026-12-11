@@ -51,10 +51,11 @@ the box holds a `key = value` filter. What the term means depends on the mode
   and `$` are the line's), case-insensitive unless **Case-sensitive** is on. The
   replacement may put the match's groups in: `$1`, `$<name>`, `$&`, and `$$`
   for a dollar sign. An expression that does not parse says why under the
-  panel and replaces nothing. Like Contains, it reads the notes; a pattern
-  that matches nothing (`^`) is a match at every line, and the preview counts
-  it. The preview's after line shows the replacement as typed, groups not yet
-  put in.
+  panel and replaces nothing. So does an expression that can match no text at
+  all (`x*`, `^`, `\b`, `\s*`): it would write the replacement between every
+  two characters, so the panel asks for one that matches some text. Like
+  Contains, it reads the notes. The preview's after line shows the replacement
+  as typed, groups not yet put in.
 
 **Replace all and the notes you have open.** A replace saves the notes open
 with unsaved edits first, so it rewrites what you see; if one of them cannot

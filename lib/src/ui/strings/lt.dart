@@ -1110,6 +1110,10 @@ final class LithuanianStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Netinkamas reiškinys: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Reiškinys gali neatitikti jokio teksto ir keistų visur: padarykite, '
+      'kad jis atitiktų kokį nors tekstą';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Ieškoti pastaboje';

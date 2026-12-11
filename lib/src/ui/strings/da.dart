@@ -1103,6 +1103,10 @@ final class DanishStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Ikke et gyldigt udtryk: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Udtrykket kan matche ingen tekst og ville erstatte overalt: lad det '
+      'matche noget tekst';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Find i note';

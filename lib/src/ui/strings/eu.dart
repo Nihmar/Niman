@@ -1109,6 +1109,10 @@ final class BasqueStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Adierazpen baliogabea: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Adierazpena testurik gabekoarekin bat etor daiteke eta toki guztietan '
+      'ordezkatuko luke: egin ezazu testu batekin bat etor dadin';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Bilatu oharrean';

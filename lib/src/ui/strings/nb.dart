@@ -1103,6 +1103,10 @@ final class NorwegianStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Ikke et gyldig uttrykk: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Uttrykket kan matche ingen tekst og ville erstatte overalt: la det '
+      'matche noe tekst';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Finn i notat';

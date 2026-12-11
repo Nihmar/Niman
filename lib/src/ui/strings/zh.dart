@@ -1039,6 +1039,8 @@ final class ChineseStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => '不是有效的表达式：$message';
 
+  @override
+  String get replaceRegexEmpty => '该表达式可能不匹配任何文本，会在所有位置替换：请让它匹配一些文本';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => '在笔记中查找';

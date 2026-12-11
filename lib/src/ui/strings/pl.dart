@@ -1118,6 +1118,10 @@ final class PolishStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Nieprawidłowe wyrażenie: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Wyrażenie może nie pasować do żadnego tekstu i zamieniałoby wszędzie: '
+      'niech pasuje do jakiegoś tekstu';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Szukaj w notatce';

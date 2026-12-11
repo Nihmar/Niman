@@ -1100,6 +1100,10 @@ final class EnglishStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Not a valid expression: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'The expression can match no text at all, so it would replace '
+      'everywhere: make it match some text';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Find in note';

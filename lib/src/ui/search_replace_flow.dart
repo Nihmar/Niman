@@ -81,9 +81,15 @@ final class SearchReplaceFlow extends ChangeNotifier {
       ? ReplaceMode.contains
       : ReplaceMode.words;
 
-  /// Why the term is no regular expression, when it is not one; null
-  /// otherwise.
-  String? get error => ReplacePattern(term(), mode: mode).error;
+  /// Why the term is no regular expression to replace with, said for the
+  /// panel: it does not parse, or it can match no text at all (#1463); null
+  /// when it is one, or is not read as one.
+  String? get problem {
+    final pattern = ReplacePattern(term(), mode: mode);
+    final error = pattern.error;
+    if (error != null) return AppStrings.replaceRegexInvalid(error);
+    return pattern.matchesNothing ? AppStrings.replaceRegexEmpty : null;
+  }
 
   /// The one note the replace is limited to, or null for every match.
   String? get onlyPath => _onlyPath;

@@ -62,6 +62,25 @@ void main() {
       expect(pattern.replaceIn('(a)', 'x'), (0, '(a)'));
     });
 
+    test('an expression that can match no text replaces nothing', () {
+      for (final term in ['x*', '^', r'\b', r'\s*', r'a?', r'$', '(?:)']) {
+        final pattern = ReplacePattern(term, mode: ReplaceMode.regex);
+        expect(pattern.matchesNothing, isTrue, reason: term);
+        expect(pattern.isEmpty, isTrue, reason: term);
+        expect(pattern.error, isNull, reason: term);
+        expect(pattern.replaceIn('xx a\nb', '-'), (0, 'xx a\nb'), reason: term);
+        expect(pattern.matches('xx a'), isEmpty, reason: term);
+      }
+      // One that matches text is fine, as is a lookahead the probes miss:
+      // it never writes at an empty match.
+      expect(
+        ReplacePattern(r'x+', mode: ReplaceMode.regex).matchesNothing,
+        isFalse,
+      );
+      final look = ReplacePattern('(?=x)', mode: ReplaceMode.regex);
+      expect(look.replaceIn('axb', '-'), (0, 'axb'));
+    });
+
     test('an empty term matches nothing in any mode', () {
       for (final mode in ReplaceMode.values) {
         expect(ReplacePattern('', mode: mode).isEmpty, isTrue);

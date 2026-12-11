@@ -1106,6 +1106,10 @@ final class BelarusianStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Няправільны выраз: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Выраз можа не супадаць ні з якім тэкстам і замяняў бы ўсюды: хай ён '
+      'супадае з нейкім тэкстам';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Шукаць у заўвазе';

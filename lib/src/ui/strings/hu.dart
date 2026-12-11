@@ -1113,6 +1113,10 @@ final class HungarianStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Érvénytelen kifejezés: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'A kifejezés illeszkedhet üres szövegre, így mindenhol cserélne: úgy '
+      'módosítsa, hogy szövegre illeszkedjen';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Keresés a jegyzetben';

@@ -1123,6 +1123,10 @@ final class RomanianStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Expresie nevalidă: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Expresia poate să nu se potrivească cu niciun text și ar înlocui peste '
+      'tot: fă-o să se potrivească cu un text';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Caută în notă';

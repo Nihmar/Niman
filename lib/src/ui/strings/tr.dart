@@ -1098,6 +1098,10 @@ final class TurkishStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Geçerli bir ifade değil: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'İfade hiçbir metinle eşleşmeyebilir ve her yeri değiştirirdi: bir '
+      'metinle eşleşecek şekilde düzenleyin';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

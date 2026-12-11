@@ -431,6 +431,28 @@ void main() {
     expect(find.textContaining('Not a valid expression'), findsNothing);
   });
 
+  testWidgets('replace: a regular expression that can match no text says so '
+      '(#1463)', (tester) async {
+    final replace = FakeReplaceSource();
+    source.hits = [_hit('Docs/Note One.md', title: 'Note One')];
+    await tester.pumpWidget(buildApp(source, replace: replace));
+    await tester.pump();
+    await tester.enterText(find.byKey(const Key('search-query')), 'x*');
+    await tester.pump(const Duration(milliseconds: 160));
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('search-replace')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('replace-regex')));
+    await tester.pumpAndSettle();
+    expect(find.text(AppStrings.replaceRegexEmpty), findsOne);
+    expect(
+      tester
+          .widget<FilledButton>(find.byKey(const Key('replace-confirm')))
+          .onPressed,
+      isNull,
+    );
+  });
+
   testWidgets('replace: whole-library flow previews inline and reports', (
     tester,
   ) async {

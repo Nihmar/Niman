@@ -1116,6 +1116,10 @@ final class DutchStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Geen geldige expressie: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'De expressie kan met geen enkele tekst overeenkomen en zou overal '
+      'vervangen: laat haar tekst matchen';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'In notitie zoeken';

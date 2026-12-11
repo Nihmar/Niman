@@ -1112,6 +1112,10 @@ final class SwedishStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Inget giltigt uttryck: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Uttrycket kan matcha ingen text alls och skulle ersätta överallt: låt '
+      'det matcha någon text';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Sök i anteckning';

@@ -1103,6 +1103,10 @@ final class LatvianStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Nederīga izteiksme: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Izteiksme var neatbilst nevienam tekstam un aizvietotu visur: '
+      'izveidojiet to tā, lai tā atbilstu kādam tekstam';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Meklēt piezīmē';

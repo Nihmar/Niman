@@ -1095,6 +1095,10 @@ final class HindiStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'मान्य व्यंजक नहीं: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'व्यंजक किसी भी पाठ से मेल न खाए तो हर जगह बदलाव करेगा: इसे किसी पाठ से '
+      'मेल खाने वाला बनाएँ';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'नोट में खोजें';

@@ -1114,6 +1114,10 @@ final class FinnishStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Ei kelvollinen lauseke: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Lauseke voi täsmätä ilman tekstiä ja korvaisi kaikkialla: tee siitä '
+      'sellainen, joka täsmää tekstiin';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Etsi muistiinpanosta';

@@ -56,18 +56,29 @@ final class ReplacePattern {
         );
       case ReplaceMode.regex:
         try {
-          return ReplacePattern._(
-            mode,
-            RegExp(term, caseSensitive: caseSensitive, unicode: true),
-            null,
+          final pattern = RegExp(
+            term,
+            caseSensitive: caseSensitive,
+            unicode: true,
           );
+          // An expression that can match nothing would put the replacement
+          // between every two characters: it replaces nothing at all.
+          if (_canMatchNothing(pattern)) {
+            return ReplacePattern._(mode, null, null, matchesNothing: true);
+          }
+          return ReplacePattern._(mode, pattern, null);
         } on FormatException catch (problem) {
           return ReplacePattern._(mode, null, problem.message);
         }
     }
   }
 
-  const new _(this.mode, this._pattern, this.error);
+  const new _(
+    this.mode,
+    this._pattern,
+    this.error, {
+    this.matchesNothing = false,
+  });
 
   /// How the term is read.
   final ReplaceMode mode;
@@ -77,6 +88,11 @@ final class ReplacePattern {
   /// Why the term is no pattern, when it is a regular expression that does
   /// not parse; null otherwise.
   final String? error;
+
+  /// Whether the term is a regular expression that can match no text at all
+  /// (`x*`, `^`, `\b`, `\s*`): it replaces nothing, for it would write the
+  /// replacement everywhere.
+  final bool matchesNothing;
 
   /// Whether there is anything to look for.
   bool get isEmpty => _pattern == null;
@@ -94,6 +110,7 @@ final class ReplacePattern {
     final out = <(int, int)>[];
     _eachLine(text, (line, base) {
       for (final m in pattern.allMatches(line)) {
+        if (m.end == m.start) continue;
         out.add((base + m.start, base + m.end));
       }
       return null;
@@ -125,6 +142,8 @@ final class ReplacePattern {
       final out = StringBuffer();
       var cursor = 0;
       for (final match in pattern.allMatches(line)) {
+        // A lookahead can match nothing where the probes did not find it.
+        if (match.end == match.start) continue;
         count++;
         out
           ..write(line.substring(cursor, match.start))
@@ -137,6 +156,15 @@ final class ReplacePattern {
     return (count, replaced);
   }
 }
+
+/// Texts a regular expression is tried on to see whether it can match
+/// nothing: no text, a letter, a space, two words, punctuation and numbers.
+const List<String> _probes = ['', 'a', ' ', 'a b', 'ab1 _-/.\t'];
+
+/// Whether [pattern] has an empty match in any of the [_probes].
+bool _canMatchNothing(RegExp pattern) => _probes.any(
+  (probe) => pattern.allMatches(probe).any((m) => m.start == m.end),
+);
 
 /// Calls [visit] with each line of [text] — its terminator (`\n` or `\r\n`)
 /// left out — and where it starts; the text rebuilt from what [visit] answers

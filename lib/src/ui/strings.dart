@@ -840,6 +840,7 @@ final class AppStrings {
   static String replaceRegexInvalid(String message) =>
       _s.replaceRegexInvalid(message);
 
+  static String get replaceRegexEmpty => _s.replaceRegexEmpty;
   // Editor find & replace (the in-note bar).
   static String get findInNoteTooltip => _s.findInNoteTooltip;
   static String get editorFindHint => _s.editorFindHint;

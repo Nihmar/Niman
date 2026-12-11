@@ -1110,6 +1110,10 @@ final class GalicianStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Expresión non válida: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'A expresión pode non coincidir con ningún texto e substituiría en '
+      'todas partes: fai que coincida con algún texto';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Buscar na nota';

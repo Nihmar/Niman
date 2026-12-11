@@ -1107,6 +1107,10 @@ final class CzechStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Neplatný výraz: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Výraz se může shodovat s prázdným textem a nahrazoval by všude: '
+      'upravte jej, aby odpovídal nějakému textu';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Hledat v poznámce';

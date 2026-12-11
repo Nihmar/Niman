@@ -1114,6 +1114,10 @@ final class SpanishStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Expresión no válida: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'La expresión puede no coincidir con ningún texto y reemplazaría en '
+      'todas partes: haz que coincida con algún texto';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Buscar en la nota';

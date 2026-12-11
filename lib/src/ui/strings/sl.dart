@@ -1113,6 +1113,10 @@ final class SlovenianStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Neveljaven izraz: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Izraz se lahko ujema z nobenim besedilom in bi zamenjeval povsod: naj '
+      'se ujema z nekim besedilom';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Iskanje po opombi';

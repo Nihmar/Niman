@@ -1109,6 +1109,10 @@ final class BosnianStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Nevažeći izraz: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Izraz se može poklapati s praznim tekstom i zamjenjivao bi svugdje: '
+      'neka se poklapa s nekim tekstom';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

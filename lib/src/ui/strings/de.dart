@@ -1118,6 +1118,10 @@ final class GermanStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Kein gültiger Ausdruck: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Der Ausdruck kann auf keinen Text passen und würde daher überall '
+      'ersetzen: Er muss etwas Text treffen';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'In Notiz suchen';

@@ -1110,6 +1110,10 @@ final class PortugueseStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Expressão inválida: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'A expressão pode não corresponder a nenhum texto e substituiria em '
+      'todo lugar: faça-a corresponder a algum texto';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Localizar na nota';

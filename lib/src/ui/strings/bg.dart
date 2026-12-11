@@ -1110,6 +1110,10 @@ final class BulgarianStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Невалиден израз: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Изразът може да не съвпада с никакъв текст и би заменял навсякъде: '
+      'нека съвпада с някакъв текст';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Търси в бележката';

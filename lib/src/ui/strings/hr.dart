@@ -1106,6 +1106,10 @@ final class CroatianStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Nevažeći izraz: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Izraz se može poklapati s praznim tekstom i zamjenjivao bi posvuda: '
+      'neka se poklapa s nekim tekstom';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Traži po napomeni';

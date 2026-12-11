@@ -27,7 +27,7 @@ final class SearchReplacePanel extends StatelessWidget {
     final only = flow.onlyPath;
     final notes = flow.preview;
     final busy = flow.busy;
-    final error = flow.regex ? flow.error : null;
+    final error = flow.regex ? flow.problem : null;
     final occurrences = notes.fold<int>(
       0,
       (sum, note) => sum + note.occurrences,
@@ -133,9 +133,7 @@ final class SearchReplacePanel extends StatelessWidget {
             ],
           ),
           Text(
-            error == null
-                ? '$scope — ${_hint(flow.mode)}'
-                : AppStrings.replaceRegexInvalid(error),
+            error ?? '$scope — ${_hint(flow.mode)}',
             key: const Key('replace-hint'),
             style: theme.textTheme.bodySmall?.copyWith(
               color: error == null

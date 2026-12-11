@@ -1118,6 +1118,10 @@ final class ItalianStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Espressione non valida: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'L\'espressione può non corrispondere a nessun testo, quindi '
+      'sostituirebbe ovunque: falla corrispondere a del testo';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Trova nella nota';

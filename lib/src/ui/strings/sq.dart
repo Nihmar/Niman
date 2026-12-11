@@ -1107,6 +1107,10 @@ final class AlbanianStrings extends Strings {
   String replaceRegexInvalid(String message) =>
       'Shprehje e pavlefshme: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Shprehja mund të mos përputhet me asnjë tekst dhe do të zëvendësonte '
+      'kudo: bëje të përputhet me ndonjë tekst';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override

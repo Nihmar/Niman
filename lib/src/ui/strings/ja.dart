@@ -1049,6 +1049,9 @@ final class JapaneseStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => '正しい式ではありません: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      '式が空の文字列にもマッチし得るため、あらゆる場所を置換してしまいます。何らかの文字列にマッチする式にしてください';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'ノート内で検索';

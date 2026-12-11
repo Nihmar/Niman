@@ -1100,6 +1100,10 @@ final class EstonianStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Sobimatu avaldis: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Avaldis võib sobida tühja tekstiga ja asendaks kõikjal: tee see nii, '
+      'et see sobiks mõne tekstiga';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Otsi märgisest';

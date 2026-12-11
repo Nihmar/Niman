@@ -1109,6 +1109,10 @@ final class SlovakStrings extends Strings {
   @override
   String replaceRegexInvalid(String message) => 'Neplatný výraz: $message';
 
+  @override
+  String get replaceRegexEmpty =>
+      'Výraz sa môže zhodovať s prázdnym textom a nahrádzal by všade: upravte '
+      'ho, aby zodpovedal nejakému textu';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Hľadať v poznámke';
