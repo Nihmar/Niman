@@ -16,8 +16,8 @@ import 'package:niman/src/sync/webdav/webdav_server_info.dart';
 import 'package:niman/src/sync/webdav/webdav_transport.dart';
 import 'package:niman/src/sync/webdav/webdav_upload.dart';
 
+export 'package:niman/src/core/certificate_fingerprint.dart';
 export 'package:niman/src/sync/webdav/webdav_download.dart';
-export 'package:niman/src/sync/webdav/webdav_fingerprint.dart';
 export 'package:niman/src/sync/webdav/webdav_server_info.dart';
 export 'package:niman/src/sync/webdav/webdav_upload.dart';
 
