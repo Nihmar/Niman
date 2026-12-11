@@ -683,6 +683,8 @@ final class CzechStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zavřít aktuální poznámku';
   @override
+  String get shortcutReopenTab => 'Znovu otevřít zavřenou kartu';
+  @override
   String get shortcutNextTab => 'Další otevřená poznámka';
   @override
   String get shortcutPreviousTab => 'Předchozí otevřená poznámka';
@@ -1834,6 +1836,8 @@ final class CzechStrings extends Strings {
   @override
   String get copyPathAction => 'Kopírovat cestu';
   @override
+  String get copyAsWikilinkAction => 'Kopírovat jako wiki odkaz';
+  @override
   String get sidePanelTooltip => 'Zobrazit nebo skrýt boční panel';
   @override
   String get historyAllVersions => 'Všechny verze';
@@ -2180,6 +2184,8 @@ final class CzechStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportovat složku…';
   @override
+  String get exportSelectionName => 'Výběr';
+  @override
   String get exportLibraryTitle => 'Exportovat knihovnu…';
   @override
   String get exportNoteTitle => 'Exportovat poznámku…';
@@ -2451,6 +2457,10 @@ final class CzechStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Koš je prázdný';
+  @override
+  String get trashFilterHint => 'Filtrovat podle názvu';
+  @override
+  String get trashNoMatches => 'Nic nenalezeno';
   @override
   String get trashEmptyAction => 'Vyprázdnit koš';
   @override

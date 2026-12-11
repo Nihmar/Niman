@@ -686,6 +686,8 @@ final class SerbianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Затвори тренутну белешку';
   @override
+  String get shortcutReopenTab => 'Поново отвори затворену картицу';
+  @override
   String get shortcutNextTab => 'Следећа отворена белешка';
   @override
   String get shortcutPreviousTab => 'Претходна отворена белешка';
@@ -1843,6 +1845,8 @@ final class SerbianStrings extends Strings {
   @override
   String get copyPathAction => 'Копирај путању';
   @override
+  String get copyAsWikilinkAction => 'Копирај као wikilink';
+  @override
   String get sidePanelTooltip => 'Прикажи или сакриј бочну таблу';
   @override
   String get historyAllVersions => 'Све верзије';
@@ -2190,6 +2194,8 @@ final class SerbianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Извези фасциклу…';
   @override
+  String get exportSelectionName => 'Избор';
+  @override
   String get exportLibraryTitle => 'Извези библиотеку…';
   @override
   String get exportNoteTitle => 'Извези белешку…';
@@ -2460,6 +2466,10 @@ final class SerbianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Кош је празан';
+  @override
+  String get trashFilterHint => 'Филтрирај по имену';
+  @override
+  String get trashNoMatches => 'Нема подударања';
   @override
   String get trashEmptyAction => 'Очисти кош';
   @override

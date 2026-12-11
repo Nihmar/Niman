@@ -674,6 +674,8 @@ final class HindiStrings extends Strings {
   @override
   String get shortcutCloseTab => 'मौजूदा नोट बंद करें';
   @override
+  String get shortcutReopenTab => 'बंद टैब फिर से खोलें';
+  @override
   String get shortcutNextTab => 'अगला खुला नोट';
   @override
   String get shortcutPreviousTab => 'पिछला खुला नोट';
@@ -1814,6 +1816,8 @@ final class HindiStrings extends Strings {
   @override
   String get copyPathAction => 'पथ कॉपी करें';
   @override
+  String get copyAsWikilinkAction => 'विकिलिंक के रूप में कॉपी करें';
+  @override
   String get sidePanelTooltip => 'साइड पैनल दिखाएँ या छिपाएँ';
   @override
   String get historyAllVersions => 'सभी संस्करण';
@@ -2158,6 +2162,8 @@ final class HindiStrings extends Strings {
   @override
   String get exportFolderTitle => 'फ़ोल्डर निर्यात करें…';
   @override
+  String get exportSelectionName => 'चयन';
+  @override
   String get exportLibraryTitle => 'लाइब्रेरी निर्यात करें…';
   @override
   String get exportNoteTitle => 'नोट निर्यात करें…';
@@ -2432,6 +2438,10 @@ final class HindiStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'ट्रैश खाली है';
+  @override
+  String get trashFilterHint => 'नाम से फ़िल्टर करें';
+  @override
+  String get trashNoMatches => 'कोई मिलान नहीं';
   @override
   String get trashEmptyAction => 'ट्रैश खाली करें';
   @override

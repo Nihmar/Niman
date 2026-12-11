@@ -106,7 +106,7 @@ final class ShellWorkspace {
     for (final path in order) {
       if (next.tabs.length <= phoneCap) break;
       if (path == keep || dirty.contains(path)) continue;
-      next = next.closePath(path);
+      next = next.closePath(path, reopenable: false);
     }
     return next;
   }
@@ -203,6 +203,19 @@ final class ShellWorkspace {
   /// Closes [pane]'s tab at [index].
   void close(int pane, int index) =>
       controller.update((w) => w.close(pane, index));
+
+  /// Brings back the tab closed last (#1452): the notes gone from disk since
+  /// are skipped. Nothing happens when no tab was closed.
+  Future<void> reopenClosed() async {
+    final closed = value.closedTabs;
+    if (closed.isEmpty) return;
+    final gone = await _session.tree.missingPaths([
+      for (final tab in closed.entries) tab.path,
+    ]);
+    controller.update((w) => w.reopenClosed(gone: gone));
+    _following = value.activePath;
+    _followed = true;
+  }
 
   /// Gives [pane] the focus: where the next note opens.
   void focus(int pane) => controller.update((w) => w.focus(pane));

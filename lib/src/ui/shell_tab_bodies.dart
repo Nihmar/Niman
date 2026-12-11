@@ -17,6 +17,7 @@ import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_note_action.dart';
 import 'package:niman/src/ui/home/home_screen.dart';
 import 'package:niman/src/ui/journal/journal_flow.dart';
+import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/quick_note_tab.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/settings_areas.dart';
@@ -86,6 +87,7 @@ final class ShellTabBodies {
     required this.showNote,
     required this.openTodo,
     required this.revealInTree,
+    required this.noteMenu,
     required this.setTreeView,
     required this.wide,
     required this.context,
@@ -183,6 +185,9 @@ final class ShellTabBodies {
   /// Shows a note as the tree's selected row.
   final void Function(String path) revealInTree;
 
+  /// The note actions a search hit's menu shares with the tree row's (#1454).
+  final NoteMenuSource noteMenu;
+
   /// Switches the Files pane between the tree and the grid.
   final Future<void> Function(TreeView view) setTreeView;
 
@@ -274,6 +279,7 @@ final class ShellTabBodies {
       onOpenTaskEvent: openTaskEvent,
       eventTimesClock: settings.journal.clockTimes,
       // Tabs, panes and the tree beside the list are a wide window's.
+      noteMenu: noteMenu,
       hitOpens: wide()
           ? (
               newTab: (path) => workspace.show(path, newTab: true),

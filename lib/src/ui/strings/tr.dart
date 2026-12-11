@@ -677,6 +677,8 @@ final class TurkishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Geçerli notu kapat';
   @override
+  String get shortcutReopenTab => 'Kapatılan sekmeyi yeniden aç';
+  @override
   String get shortcutNextTab => 'Sonraki açık not';
   @override
   String get shortcutPreviousTab => 'Önceki açık not';
@@ -1825,6 +1827,8 @@ final class TurkishStrings extends Strings {
   @override
   String get copyPathAction => 'Yolu kopyala';
   @override
+  String get copyAsWikilinkAction => 'Wikilink olarak kopyala';
+  @override
   String get sidePanelTooltip => 'Yan paneli göster veya gizle';
   @override
   String get historyAllVersions => 'Tüm sürümler';
@@ -2173,6 +2177,8 @@ final class TurkishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Klasörü dışa aktar…';
   @override
+  String get exportSelectionName => 'Seçim';
+  @override
   String get exportLibraryTitle => 'Kitaplığı dışa aktar…';
   @override
   String get exportNoteTitle => 'Notu dışa aktar…';
@@ -2444,6 +2450,10 @@ final class TurkishStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Çöp kutusu boş';
+  @override
+  String get trashFilterHint => 'Ada göre süz';
+  @override
+  String get trashNoMatches => 'Eşleşme yok';
   @override
   String get trashEmptyAction => 'Çöp kutusunu boşalt';
   @override

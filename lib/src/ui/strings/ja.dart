@@ -645,6 +645,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get shortcutCloseTab => '現在のノートを閉じる';
   @override
+  String get shortcutReopenTab => '閉じたタブを開き直す';
+  @override
   String get shortcutNextTab => '次の開いているノート';
   @override
   String get shortcutPreviousTab => '前の開いているノート';
@@ -1737,6 +1739,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get copyPathAction => 'パスをコピー';
   @override
+  String get copyAsWikilinkAction => 'ウィキリンクとしてコピー';
+  @override
   String get sidePanelTooltip => 'サイドパネルの表示・非表示';
   @override
   String get historyAllVersions => 'すべてのバージョン';
@@ -2057,6 +2061,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get exportFolderTitle => 'フォルダーをエクスポート…';
   @override
+  String get exportSelectionName => '選択';
+  @override
   String get exportLibraryTitle => 'ライブラリをエクスポート…';
   @override
   String get exportNoteTitle => 'ノートをエクスポート…';
@@ -2311,6 +2317,10 @@ final class JapaneseStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'ごみ箱は空です';
+  @override
+  String get trashFilterHint => '名前で絞り込む';
+  @override
+  String get trashNoMatches => '一致するものはありません';
   @override
   String get trashEmptyAction => 'ごみ箱を空にする';
   @override

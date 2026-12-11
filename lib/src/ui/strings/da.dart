@@ -683,6 +683,8 @@ final class DanishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Luk den aktuelle note';
   @override
+  String get shortcutReopenTab => 'Genåbn lukket fane';
+  @override
   String get shortcutNextTab => 'Næste åbne note';
   @override
   String get shortcutPreviousTab => 'Forrige åbne note';
@@ -1835,6 +1837,8 @@ final class DanishStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiér sti';
   @override
+  String get copyAsWikilinkAction => 'Kopiér som wikilink';
+  @override
   String get sidePanelTooltip => 'Vis eller skjul sidepanelet';
   @override
   String get historyAllVersions => 'Alle versioner';
@@ -2179,6 +2183,8 @@ final class DanishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksportér mappe…';
   @override
+  String get exportSelectionName => 'Markering';
+  @override
   String get exportLibraryTitle => 'Eksportér bibliotek…';
   @override
   String get exportNoteTitle => 'Eksportér note…';
@@ -2450,6 +2456,10 @@ final class DanishStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Affaldet er tomt';
+  @override
+  String get trashFilterHint => 'Filtrér efter navn';
+  @override
+  String get trashNoMatches => 'Ingen resultater';
   @override
   String get trashEmptyAction => 'Ryd affald';
   @override

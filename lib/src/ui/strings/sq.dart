@@ -684,6 +684,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Mbyll shënimin aktual';
   @override
+  String get shortcutReopenTab => 'Rihap skedën e mbyllur';
+  @override
   String get shortcutNextTab => 'Shënimi i hapur pasues';
   @override
   String get shortcutPreviousTab => 'Shënimi i hapur paraardhës';
@@ -1854,6 +1856,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopjo shtegun';
   @override
+  String get copyAsWikilinkAction => 'Kopjo si wikilink';
+  @override
   String get sidePanelTooltip => 'Shfaq ose fshih panelin anësor';
   @override
   String get historyAllVersions => 'Të gjitha versionet';
@@ -2208,6 +2212,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksporto dosjen…';
   @override
+  String get exportSelectionName => 'Përzgjedhja';
+  @override
   String get exportLibraryTitle => 'Eksporto bibliotekën…';
   @override
   String get exportNoteTitle => 'Eksporto shënimin…';
@@ -2481,6 +2487,10 @@ final class AlbanianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Koshi është bosh';
+  @override
+  String get trashFilterHint => 'Filtro sipas emrit';
+  @override
+  String get trashNoMatches => 'Nuk ka përputhje';
   @override
   String get trashEmptyAction => 'Boshatis koshin';
   @override

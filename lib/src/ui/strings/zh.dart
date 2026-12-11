@@ -637,6 +637,8 @@ final class ChineseStrings extends Strings {
   @override
   String get shortcutCloseTab => '关闭当前笔记';
   @override
+  String get shortcutReopenTab => '重新打开已关闭的标签页';
+  @override
   String get shortcutNextTab => '下一个打开的笔记';
   @override
   String get shortcutPreviousTab => '上一个打开的笔记';
@@ -1698,6 +1700,8 @@ final class ChineseStrings extends Strings {
   @override
   String get copyPathAction => '复制路径';
   @override
+  String get copyAsWikilinkAction => '复制为维基链接';
+  @override
   String get sidePanelTooltip => '显示或隐藏侧边栏';
   @override
   String get historyAllVersions => '所有版本';
@@ -2011,6 +2015,8 @@ final class ChineseStrings extends Strings {
   @override
   String get exportFolderTitle => '导出文件夹…';
   @override
+  String get exportSelectionName => '所选内容';
+  @override
   String get exportLibraryTitle => '导出库…';
   @override
   String get exportNoteTitle => '导出笔记…';
@@ -2257,6 +2263,10 @@ final class ChineseStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => '回收站是空的';
+  @override
+  String get trashFilterHint => '按名称筛选';
+  @override
+  String get trashNoMatches => '没有匹配项';
   @override
   String get trashEmptyAction => '清空回收站';
   @override

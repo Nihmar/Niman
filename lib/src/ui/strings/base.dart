@@ -371,6 +371,7 @@ abstract base class Strings {
   String get shortcutNewAudio;
   String get shortcutToggleSidebar;
   String get shortcutCloseTab;
+  String get shortcutReopenTab;
   String get shortcutNextTab;
   String get shortcutPreviousTab;
   String get shortcutNoteBack;
@@ -1132,6 +1133,7 @@ abstract base class Strings {
   String get tabCloseOthers;
   String get tabCloseToRight;
   String get copyPathAction;
+  String get copyAsWikilinkAction;
   String get sidePanelTooltip;
   String get historyAllVersions;
   String get commandPaletteTitle;
@@ -1295,6 +1297,7 @@ abstract base class Strings {
   String get exportFormatMarkdown;
   String get exportFormatHtml;
   String get exportFolderTitle;
+  String get exportSelectionName;
   String get exportLibraryTitle;
   String get exportNoteTitle;
   String get exportNoteOpenOne;
@@ -1455,6 +1458,8 @@ abstract base class Strings {
 
   // Trash (M1).
   String get trashEmpty;
+  String get trashFilterHint;
+  String get trashNoMatches;
   String get trashEmptyAction;
   String get trashEmptyConfirm;
   String trashDeleteConfirm(String name);

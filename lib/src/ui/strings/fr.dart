@@ -700,6 +700,8 @@ final class FrenchStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Fermer la note actuelle';
   @override
+  String get shortcutReopenTab => "Rouvrir l'onglet fermé";
+  @override
   String get shortcutNextTab => 'Note ouverte suivante';
   @override
   String get shortcutPreviousTab => 'Note ouverte précédente';
@@ -1888,6 +1890,8 @@ final class FrenchStrings extends Strings {
   @override
   String get copyPathAction => 'Copier le chemin';
   @override
+  String get copyAsWikilinkAction => 'Copier comme wikilink';
+  @override
   String get sidePanelTooltip => 'Afficher ou masquer le panneau latéral';
   @override
   String get historyAllVersions => 'Toutes les versions';
@@ -2249,6 +2253,8 @@ final class FrenchStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exporter le dossier…';
   @override
+  String get exportSelectionName => 'Sélection';
+  @override
   String get exportLibraryTitle => 'Exporter la bibliothèque…';
   @override
   String get exportNoteTitle => 'Exporter la note…';
@@ -2529,6 +2535,10 @@ final class FrenchStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'La corbeille est vide';
+  @override
+  String get trashFilterHint => 'Filtrer par nom';
+  @override
+  String get trashNoMatches => 'Aucun résultat';
   @override
   String get trashEmptyAction => 'Vider la corbeille';
   @override

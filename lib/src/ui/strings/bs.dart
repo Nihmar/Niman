@@ -688,6 +688,8 @@ final class BosnianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zatvori trenutnu bilješku';
   @override
+  String get shortcutReopenTab => 'Ponovo otvori zatvorenu karticu';
+  @override
   String get shortcutNextTab => 'Sljedeća otvorena bilješka';
   @override
   String get shortcutPreviousTab => 'Prethodna otvorena bilješka';
@@ -1844,6 +1846,8 @@ final class BosnianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiraj putanju';
   @override
+  String get copyAsWikilinkAction => 'Kopiraj kao wikilink';
+  @override
   String get sidePanelTooltip => 'Prikaži ili sakrij bočnu ploču';
   @override
   String get historyAllVersions => 'Sve verzije';
@@ -2192,6 +2196,8 @@ final class BosnianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Izvezi fasciklu…';
   @override
+  String get exportSelectionName => 'Odabrano';
+  @override
   String get exportLibraryTitle => 'Izvezi biblioteku…';
   @override
   String get exportNoteTitle => 'Izvezi bilješku…';
@@ -2463,6 +2469,10 @@ final class BosnianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Korpa je prazna';
+  @override
+  String get trashFilterHint => 'Filtriraj po imenu';
+  @override
+  String get trashNoMatches => 'Nema podudaranja';
   @override
   String get trashEmptyAction => 'Isprazni korpu';
   @override

@@ -681,6 +681,8 @@ final class EnglishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Close the current note';
   @override
+  String get shortcutReopenTab => 'Reopen closed tab';
+  @override
   String get shortcutNextTab => 'Next open note';
   @override
   String get shortcutPreviousTab => 'Previous open note';
@@ -1827,6 +1829,8 @@ final class EnglishStrings extends Strings {
   @override
   String get copyPathAction => 'Copy path';
   @override
+  String get copyAsWikilinkAction => 'Copy as wikilink';
+  @override
   String get sidePanelTooltip => 'Show or hide the side panel';
   @override
   String get historyAllVersions => 'All versions';
@@ -2168,6 +2172,8 @@ final class EnglishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Export folder…';
   @override
+  String get exportSelectionName => 'Selection';
+  @override
   String get exportLibraryTitle => 'Export library…';
   @override
   String get exportNoteTitle => 'Export note…';
@@ -2440,6 +2446,10 @@ final class EnglishStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Trash is empty';
+  @override
+  String get trashFilterHint => 'Filter by name';
+  @override
+  String get trashNoMatches => 'No matches';
   @override
   String get trashEmptyAction => 'Empty trash';
   @override

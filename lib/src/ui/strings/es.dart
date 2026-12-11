@@ -690,6 +690,8 @@ final class SpanishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Cerrar la nota actual';
   @override
+  String get shortcutReopenTab => 'Reabrir la pestaña cerrada';
+  @override
   String get shortcutNextTab => 'Siguiente nota abierta';
   @override
   String get shortcutPreviousTab => 'Nota abierta anterior';
@@ -1869,6 +1871,8 @@ final class SpanishStrings extends Strings {
   @override
   String get copyPathAction => 'Copiar ruta';
   @override
+  String get copyAsWikilinkAction => 'Copiar como wikilink';
+  @override
   String get sidePanelTooltip => 'Mostrar u ocultar el panel lateral';
   @override
   String get historyAllVersions => 'Todas las versiones';
@@ -2224,6 +2228,8 @@ final class SpanishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportar carpeta…';
   @override
+  String get exportSelectionName => 'Selección';
+  @override
   String get exportLibraryTitle => 'Exportar biblioteca…';
   @override
   String get exportNoteTitle => 'Exportar nota…';
@@ -2499,6 +2505,10 @@ final class SpanishStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'La papelera está vacía';
+  @override
+  String get trashFilterHint => 'Filtrar por nombre';
+  @override
+  String get trashNoMatches => 'Sin coincidencias';
   @override
   String get trashEmptyAction => 'Vaciar la papelera';
   @override

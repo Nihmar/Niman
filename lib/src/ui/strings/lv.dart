@@ -678,6 +678,8 @@ final class LatvianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Aizvērt pašreizējo piezīmi';
   @override
+  String get shortcutReopenTab => 'Atvērt aizvērto cilni vēlreiz';
+  @override
   String get shortcutNextTab => 'Nākamā atvērtā piezīme';
   @override
   String get shortcutPreviousTab => 'Iepriekšējā atvērtā piezīme';
@@ -1834,6 +1836,8 @@ final class LatvianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopēt ceļu';
   @override
+  String get copyAsWikilinkAction => 'Kopēt kā viki saiti';
+  @override
   String get sidePanelTooltip => 'Rādīt vai slēpt sānu paneli';
   @override
   String get historyAllVersions => 'Visas versijas';
@@ -2181,6 +2185,8 @@ final class LatvianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksportēt mapi…';
   @override
+  String get exportSelectionName => 'Atlase';
+  @override
   String get exportLibraryTitle => 'Eksportēt bibliotēku…';
   @override
   String get exportNoteTitle => 'Eksportēt piezīmi…';
@@ -2451,6 +2457,10 @@ final class LatvianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Konteiners ir tukšs';
+  @override
+  String get trashFilterHint => 'Filtrēt pēc nosaukuma';
+  @override
+  String get trashNoMatches => 'Nekas netika atrasts';
   @override
   String get trashEmptyAction => 'Iztukšot konteineru';
   @override

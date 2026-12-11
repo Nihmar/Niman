@@ -690,6 +690,8 @@ final class DutchStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Huidige notitie sluiten';
   @override
+  String get shortcutReopenTab => 'Gesloten tabblad heropenen';
+  @override
   String get shortcutNextTab => 'Volgende open notitie';
   @override
   String get shortcutPreviousTab => 'Vorige open notitie';
@@ -1860,6 +1862,8 @@ final class DutchStrings extends Strings {
   @override
   String get copyPathAction => 'Pad kopiëren';
   @override
+  String get copyAsWikilinkAction => 'Kopiëren als wikilink';
+  @override
   String get sidePanelTooltip => 'Zijpaneel tonen of verbergen';
   @override
   String get historyAllVersions => 'Alle versies';
@@ -2216,6 +2220,8 @@ final class DutchStrings extends Strings {
   @override
   String get exportFolderTitle => 'Map exporteren…';
   @override
+  String get exportSelectionName => 'Selectie';
+  @override
   String get exportLibraryTitle => 'Bibliotheek exporteren…';
   @override
   String get exportNoteTitle => 'Notitie exporteren…';
@@ -2494,6 +2500,10 @@ final class DutchStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'De prullenbak is leeg';
+  @override
+  String get trashFilterHint => 'Filteren op naam';
+  @override
+  String get trashNoMatches => 'Geen resultaten';
   @override
   String get trashEmptyAction => 'Prullenbak legen';
   @override

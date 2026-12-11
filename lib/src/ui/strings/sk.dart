@@ -685,6 +685,8 @@ final class SlovakStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zavrieť aktuálnu poznámku';
   @override
+  String get shortcutReopenTab => 'Znova otvoriť zatvorenú kartu';
+  @override
   String get shortcutNextTab => 'Ďalšia otvorená poznámka';
   @override
   String get shortcutPreviousTab => 'Predchádzajúca otvorená poznámka';
@@ -1839,6 +1841,8 @@ final class SlovakStrings extends Strings {
   @override
   String get copyPathAction => 'Kopírovať cestu';
   @override
+  String get copyAsWikilinkAction => 'Kopírovať ako wiki odkaz';
+  @override
   String get sidePanelTooltip => 'Zobraziť alebo skryť bočný panel';
   @override
   String get historyAllVersions => 'Všetky verzie';
@@ -2188,6 +2192,8 @@ final class SlovakStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportovať priečinok…';
   @override
+  String get exportSelectionName => 'Výber';
+  @override
   String get exportLibraryTitle => 'Exportovať knižnicu…';
   @override
   String get exportNoteTitle => 'Exportovať poznámku…';
@@ -2459,6 +2465,10 @@ final class SlovakStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Kôš je prázdny';
+  @override
+  String get trashFilterHint => 'Filtrovať podľa názvu';
+  @override
+  String get trashNoMatches => 'Nič sa nenašlo';
   @override
   String get trashEmptyAction => 'Vyprázdniť koš';
   @override

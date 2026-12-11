@@ -36,6 +36,8 @@ The Mac's menu bar holds the same commands, each with its key:
 - `F4` / `Shift+F4` — the next / previous hit of the search sidebar,
   opening it in the pane (see [search](search.md))
 - `Ctrl/⌘+B` — show or hide the sidebar
+- `Ctrl/⌘+Shift+R` — reveal the note on screen in the tree, with the
+  keyboard on it (see [organization](organization.md#the-tree))
 - `Ctrl/⌘+W` — close the note on screen (its tab)
 - `Ctrl+Tab` / `Ctrl+Shift+Tab` — next / previous open note (`⌃Tab` /
   `⌃⇧Tab` on a Mac too, where `⌘Tab` switches apps)
@@ -56,8 +58,12 @@ The Mac's menu bar holds the same commands, each with its key:
   what it is in, the sentence, the line, the block, the section, the note
   (`⌃⇧⌘→` / `⌃⇧⌘←` on a Mac, where `⌥⇧→` selects by word; see
   [editing](editing.md#expand-and-shrink-the-selection))
-- `Ctrl/⌘+Shift+T` — typewriter mode on or off: the line being written
-  stays in the middle (see [editing](editing.md#typewriter-mode))
+- `Ctrl/⌘+Shift+T` — reopen the tab closed last, and each further press
+  the one before it (see [editing](editing.md#open-notes-and-tabs))
+- `Ctrl+Shift+Y` (`⇧⌘Y` on a Mac) — typewriter mode on or off: the line
+  being written stays in the middle (see
+  [editing](editing.md#typewriter-mode)); it had `Ctrl/⌘+Shift+T`, now the
+  reopened tab's
 - `Ctrl/⌘+=` / `Ctrl/⌘+-` — zoom the note's text in and out, `Ctrl/⌘+0`
   back to its normal size; zoom in also runs on `Ctrl/⌘` and the `+` key
   however the keyboard types it (its own key on an Italian or German

@@ -682,6 +682,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Uždaryti dabartinį užrašą';
   @override
+  String get shortcutReopenTab => 'Atkurti uždarytą kortelę';
+  @override
   String get shortcutNextTab => 'Kitas atvertas užrašas';
   @override
   String get shortcutPreviousTab => 'Ankstesnis atvertas užrašas';
@@ -1842,6 +1844,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopijuoti kelią';
   @override
+  String get copyAsWikilinkAction => 'Kopijuoti kaip vikinuorodą';
+  @override
   String get sidePanelTooltip => 'Rodyti arba slėpti šoninį skydelį';
   @override
   String get historyAllVersions => 'Visos versijos';
@@ -2187,6 +2191,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Eksportuoti aplanką…';
   @override
+  String get exportSelectionName => 'Pasirinkimas';
+  @override
   String get exportLibraryTitle => 'Eksportuoti biblioteką…';
   @override
   String get exportNoteTitle => 'Eksportuoti pastabą…';
@@ -2462,6 +2468,10 @@ final class LithuanianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Šiukšlinė tuščia';
+  @override
+  String get trashFilterHint => 'Filtruoti pagal pavadinimą';
+  @override
+  String get trashNoMatches => 'Nieko nerasta';
   @override
   String get trashEmptyAction => 'Ištuštinti šiukšlinę';
   @override

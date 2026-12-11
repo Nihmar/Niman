@@ -5,6 +5,8 @@
 /// and what a tap does are the caller's.
 library;
 
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 /// A 4 px dot under a day.
@@ -59,11 +61,22 @@ final class JournalCalendar extends StatelessWidget {
   /// `calendarTime`, so the dot and the times read as one.
   final Color? eventColour;
 
-  /// A day's side.
+  /// A day's side, as wide as the grid is given room for: a narrower
+  /// space — the right dock's pane, beside its rail (#1450) — shrinks the
+  /// days so that seven of them still fit.
   final double cell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => _grid(
+      context,
+      constraints.hasBoundedWidth
+          ? math.min(cell, constraints.maxWidth / 7)
+          : cell,
+    ),
+  );
+
+  Widget _grid(BuildContext context, double cell) {
     final words = MaterialLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;

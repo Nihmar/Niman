@@ -678,6 +678,8 @@ final class EstonianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Sulge praegune märge';
   @override
+  String get shortcutReopenTab => 'Ava suletud vahekaart uuesti';
+  @override
   String get shortcutNextTab => 'Järgmine avatud märge';
   @override
   String get shortcutPreviousTab => 'Eelmine avatud märge';
@@ -1822,6 +1824,8 @@ final class EstonianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopeeri tee';
   @override
+  String get copyAsWikilinkAction => 'Kopeeri viikiviitena';
+  @override
   String get sidePanelTooltip => 'Näita või peida külgpaneel';
   @override
   String get historyAllVersions => 'Kõik versioonid';
@@ -2167,6 +2171,8 @@ final class EstonianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Ekspordi kaust…';
   @override
+  String get exportSelectionName => 'Valik';
+  @override
   String get exportLibraryTitle => 'Ekspordi teek…';
   @override
   String get exportNoteTitle => 'Ekspordi märge…';
@@ -2437,6 +2443,10 @@ final class EstonianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Prügikast on tühi';
+  @override
+  String get trashFilterHint => 'Filtreeri nime järgi';
+  @override
+  String get trashNoMatches => 'Vasteid pole';
   @override
   String get trashEmptyAction => 'Tühjendi prügikasti';
   @override

@@ -683,6 +683,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Закрити поточну нотатку';
   @override
+  String get shortcutReopenTab => 'Відкрити закриту вкладку знову';
+  @override
   String get shortcutNextTab => 'Наступна відкрита нотатка';
   @override
   String get shortcutPreviousTab => 'Попередня відкрита нотатка';
@@ -1844,6 +1846,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get copyPathAction => 'Копіювати шлях';
   @override
+  String get copyAsWikilinkAction => 'Копіювати як вікіпосилання';
+  @override
   String get sidePanelTooltip => 'Показати або сховати бічну панель';
   @override
   String get historyAllVersions => 'Усі версії';
@@ -2190,6 +2194,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Експортувати теку…';
   @override
+  String get exportSelectionName => 'Вибране';
+  @override
   String get exportLibraryTitle => 'Експортувати бібліотеку…';
   @override
   String get exportNoteTitle => 'Експортувати нотатку…';
@@ -2465,6 +2471,10 @@ final class UkrainianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Кошик порожній';
+  @override
+  String get trashFilterHint => 'Фільтр за назвою';
+  @override
+  String get trashNoMatches => 'Нічого не знайдено';
   @override
   String get trashEmptyAction => 'Очистити кошик';
   @override

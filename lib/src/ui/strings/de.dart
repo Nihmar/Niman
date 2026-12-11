@@ -690,6 +690,8 @@ final class GermanStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Aktuelle Notiz schließen';
   @override
+  String get shortcutReopenTab => 'Geschlossenen Tab wieder öffnen';
+  @override
   String get shortcutNextTab => 'Nächste offene Notiz';
   @override
   String get shortcutPreviousTab => 'Vorherige offene Notiz';
@@ -1873,6 +1875,8 @@ final class GermanStrings extends Strings {
   @override
   String get copyPathAction => 'Pfad kopieren';
   @override
+  String get copyAsWikilinkAction => 'Als Wikilink kopieren';
+  @override
   String get sidePanelTooltip => 'Seitenleiste ein- oder ausblenden';
   @override
   String get historyAllVersions => 'Alle Versionen';
@@ -2229,6 +2233,8 @@ final class GermanStrings extends Strings {
   @override
   String get exportFolderTitle => 'Ordner exportieren…';
   @override
+  String get exportSelectionName => 'Auswahl';
+  @override
   String get exportLibraryTitle => 'Bibliothek exportieren…';
   @override
   String get exportNoteTitle => 'Notiz exportieren…';
@@ -2514,6 +2520,10 @@ final class GermanStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Der Papierkorb ist leer';
+  @override
+  String get trashFilterHint => 'Nach Name filtern';
+  @override
+  String get trashNoMatches => 'Keine Treffer';
   @override
   String get trashEmptyAction => 'Papierkorb leeren';
   @override

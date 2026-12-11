@@ -687,6 +687,8 @@ final class GalicianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Pechar a nota actual';
   @override
+  String get shortcutReopenTab => 'Reabrir a lapela pechada';
+  @override
   String get shortcutNextTab => 'Seguinte nota aberta';
   @override
   String get shortcutPreviousTab => 'Nota aberta anterior';
@@ -1852,6 +1854,8 @@ final class GalicianStrings extends Strings {
   @override
   String get copyPathAction => 'Copiar ruta';
   @override
+  String get copyAsWikilinkAction => 'Copiar como enlace wiki';
+  @override
   String get sidePanelTooltip => 'Amosar ou agochar o panel lateral';
   @override
   String get historyAllVersions => 'Todas as versións';
@@ -2206,6 +2210,8 @@ final class GalicianStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportar o cartafol…';
   @override
+  String get exportSelectionName => 'Selección';
+  @override
   String get exportLibraryTitle => 'Exportar a biblioteca…';
   @override
   String get exportNoteTitle => 'Exportar a nota…';
@@ -2479,6 +2485,10 @@ final class GalicianStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'O paperilleiro está baleiro';
+  @override
+  String get trashFilterHint => 'Filtrar por nome';
+  @override
+  String get trashNoMatches => 'Sen coincidencias';
   @override
   String get trashEmptyAction => 'Baleirar o paperilleiro';
   @override

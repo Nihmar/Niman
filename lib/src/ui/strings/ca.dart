@@ -691,6 +691,8 @@ final class CatalanStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Tanca la nota actual';
   @override
+  String get shortcutReopenTab => 'Reobre la pestanya tancada';
+  @override
   String get shortcutNextTab => 'Nota oberta següent';
   @override
   String get shortcutPreviousTab => 'Nota oberta anterior';
@@ -1873,6 +1875,8 @@ final class CatalanStrings extends Strings {
   @override
   String get copyPathAction => 'Copia el camí';
   @override
+  String get copyAsWikilinkAction => 'Copia com a enllaç wiki';
+  @override
   String get sidePanelTooltip => 'Mostra o amaga el plafó lateral';
   @override
   String get historyAllVersions => 'Totes les versions';
@@ -2228,6 +2232,8 @@ final class CatalanStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exporta la carpeta…';
   @override
+  String get exportSelectionName => 'Selecció';
+  @override
   String get exportLibraryTitle => 'Exporta la biblioteca…';
   @override
   String get exportNoteTitle => 'Exporta la nota…';
@@ -2503,6 +2509,10 @@ final class CatalanStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'La paperera és buida';
+  @override
+  String get trashFilterHint => 'Filtra pel nom';
+  @override
+  String get trashNoMatches => 'Cap coincidència';
   @override
   String get trashEmptyAction => 'Buideja la paperera';
   @override

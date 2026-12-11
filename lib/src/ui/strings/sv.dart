@@ -687,6 +687,8 @@ final class SwedishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Stäng den aktuella anteckningen';
   @override
+  String get shortcutReopenTab => 'Öppna stängd flik igen';
+  @override
   String get shortcutNextTab => 'Nästa öppna anteckning';
   @override
   String get shortcutPreviousTab => 'Föregående öppna anteckning';
@@ -1849,6 +1851,8 @@ final class SwedishStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiera sökväg';
   @override
+  String get copyAsWikilinkAction => 'Kopiera som wikilänk';
+  @override
   String get sidePanelTooltip => 'Visa eller dölj sidopanelen';
   @override
   String get historyAllVersions => 'Alla versioner';
@@ -2200,6 +2204,8 @@ final class SwedishStrings extends Strings {
   @override
   String get exportFolderTitle => 'Exportera mapp…';
   @override
+  String get exportSelectionName => 'Markering';
+  @override
   String get exportLibraryTitle => 'Exportera bibliotek…';
   @override
   String get exportNoteTitle => 'Exportera anteckning…';
@@ -2474,6 +2480,10 @@ final class SwedishStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Papperskorgen är tom';
+  @override
+  String get trashFilterHint => 'Filtrera på namn';
+  @override
+  String get trashNoMatches => 'Inga träffar';
   @override
   String get trashEmptyAction => 'Töm papperskorgen';
   @override

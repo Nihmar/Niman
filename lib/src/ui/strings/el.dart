@@ -701,6 +701,8 @@ final class GreekStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Κλείσιμο της τρέχουσας σημείωσης';
   @override
+  String get shortcutReopenTab => 'Επαναφορά κλειστής καρτέλας';
+  @override
   String get shortcutNextTab => 'Επόμενη ανοιχτή σημείωση';
   @override
   String get shortcutPreviousTab => 'Προηγούμενη ανοιχτή σημείωση';
@@ -1901,6 +1903,8 @@ final class GreekStrings extends Strings {
   @override
   String get copyPathAction => 'Αντιγραφή διαδρομής';
   @override
+  String get copyAsWikilinkAction => 'Αντιγραφή ως wikilink';
+  @override
   String get sidePanelTooltip => 'Εμφάνιση ή απόκρυψη του πλαϊνού πίνακα';
   @override
   String get historyAllVersions => 'Όλες οι εκδόσεις';
@@ -2263,6 +2267,8 @@ final class GreekStrings extends Strings {
   @override
   String get exportFolderTitle => 'Εξαγωγή φακέλου…';
   @override
+  String get exportSelectionName => 'Επιλογή';
+  @override
   String get exportLibraryTitle => 'Εξαγωγή βιβλιοθήκης…';
   @override
   String get exportNoteTitle => 'Εξαγωγή σημείωσης…';
@@ -2545,6 +2551,10 @@ final class GreekStrings extends Strings {
   // Trash (M1).
   @override
   String get trashEmpty => 'Η σκουπιδιέρα είναι άδεια';
+  @override
+  String get trashFilterHint => 'Φίλτρο ονόματος';
+  @override
+  String get trashNoMatches => 'Καμία αντιστοιχία';
   @override
   String get trashEmptyAction => 'Εκκένωση σκουπιδιέρας';
   @override
