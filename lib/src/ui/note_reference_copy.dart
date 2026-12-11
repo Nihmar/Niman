@@ -7,7 +7,6 @@ library;
 
 import 'package:flutter/services.dart';
 import 'package:niman/src/links/suggester.dart';
-import 'package:path/path.dart' as p;
 
 /// Puts the library-relative [path] on the clipboard.
 Future<void> copyNotePath(String path) =>
@@ -16,15 +15,14 @@ Future<void> copyNotePath(String path) =>
 /// The wikilink that names the note at [path]: the target the suggester
 /// would write, the shortest one that names it alone (#704).
 ///
-/// Without a [suggester] — an index not open yet — the file's name, `.md`
-/// dropped, which is what the suggester writes for a name no other note
-/// shares.
+/// Without a [suggester] — an index not open yet — the path of the note in
+/// the library, `.md` dropped: it names the note whatever else is called the
+/// same, which the bare file name might not.
 Future<String> noteWikilink(
   String path, {
   required WikilinkSuggester? suggester,
 }) async {
-  final target =
-      await suggester?.targetOf(path) ?? p.basenameWithoutExtension(path);
+  final target = await suggester?.targetOf(path) ?? _withoutMd(path);
   return '[[$target]]';
 }
 
@@ -36,3 +34,7 @@ Future<void> copyNoteWikilink(
   final link = await noteWikilink(path, suggester: suggester);
   await Clipboard.setData(ClipboardData(text: link));
 }
+
+String _withoutMd(String path) => path.toLowerCase().endsWith('.md')
+    ? path.substring(0, path.length - 3)
+    : path;

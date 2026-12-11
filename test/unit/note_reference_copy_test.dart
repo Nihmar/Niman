@@ -16,10 +16,16 @@ void main() {
     );
   });
 
-  test('without a suggester, the file name without .md', () async {
+  test('without a suggester, the path in the library without .md, which '
+      'no other note shares', () async {
     expect(
       await noteWikilink('Work/Meeting.md', suggester: null),
-      '[[Meeting]]',
+      '[[Work/Meeting]]',
     );
+    expect(
+      await noteWikilink('Home/Meeting.md', suggester: null),
+      isNot(await noteWikilink('Work/Meeting.md', suggester: null)),
+    );
+    expect(await noteWikilink('Top.MD', suggester: null), '[[Top]]');
   });
 }
