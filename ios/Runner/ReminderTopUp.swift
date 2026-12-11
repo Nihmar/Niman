@@ -35,7 +35,9 @@ final class ReminderTopUp {
   /// app is left. Called from `application(_:didFinishLaunchingWithOptions:)`:
   /// a launch handler registered later is refused.
   static func register() {
-    BGTaskScheduler.shared.register(forTaskWithIdentifier: identifier, using: nil) { task in
+    // On the main queue: the engine the run starts is the main thread's.
+    BGTaskScheduler.shared.register(forTaskWithIdentifier: identifier, using: DispatchQueue.main) {
+      task in
       guard let task = task as? BGAppRefreshTask else {
         task.setTaskCompleted(success: false)
         return
@@ -99,7 +101,9 @@ final class ReminderTopUp {
       self.engine = nil
       task.setTaskCompleted(success: success)
     }
-    task.expirationHandler = { finish(success: false) }
+    // The system calls it on a queue of its own; the engine is destroyed on
+    // the main one, and `finish` ends the task once however it is reached.
+    task.expirationHandler = { DispatchQueue.main.async { finish(success: false) } }
     attach(messenger: engine.binaryMessenger, onDone: { finish(success: true) })
     let started = engine.run(
       withEntrypoint: "reminderTopUpMain",
