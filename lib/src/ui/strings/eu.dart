@@ -2745,6 +2745,25 @@ final class BasqueStrings extends Strings {
       'Historia desaktibatuta dago biblioteka honetan '
       '(Ezarpenak, Zakarrontzia eta kronologia).';
   @override
+  String get historyKeepAction => 'Gorde bertsio hau…';
+  @override
+  String get historyKeepTitle => 'Gorde bertsioa izen honekin';
+  @override
+  String historyKeptDone(String name) => '"$name" izenez gorde da';
+  @override
+  String get historyReasonKept => 'eskuz gordeta';
+  @override
+  String get historyKeptRelease => 'Utzi gordetzeari';
+  @override
+  String get historyCompareTooltip => 'Konparatu bi bertsio';
+  @override
+  String get historyCompareAction => 'Konparatu';
+  @override
+  String get historyComparePick => 'Aukeratu konparatzeko bi bertsio';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Zer aldatu den bertsio zaharretik berrira';
+  @override
   String get historyLoadFailed => 'Ezin izan da historia irakurri';
   @override
   String get historyCompareSubtitle => 'Uneko bertsioarekin alderatuta';

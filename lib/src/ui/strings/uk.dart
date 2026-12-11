@@ -2731,6 +2731,25 @@ final class UkrainianStrings extends Strings {
       'Історію вимкнено для цієї бібліотеки '
       '(Налаштування, Кошик і хронологія).';
   @override
+  String get historyKeepAction => 'Зберегти цю версію…';
+  @override
+  String get historyKeepTitle => 'Зберегти версію як';
+  @override
+  String historyKeptDone(String name) => 'Збережено як "$name"';
+  @override
+  String get historyReasonKept => 'збережено вручну';
+  @override
+  String get historyKeptRelease => 'Більше не зберігати';
+  @override
+  String get historyCompareTooltip => 'Порівняти дві версії';
+  @override
+  String get historyCompareAction => 'Порівняти';
+  @override
+  String get historyComparePick => 'Виберіть дві версії для порівняння';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Що змінилося від старішої до новішої версії';
+  @override
   String get historyLoadFailed => 'Не вдалося прочитати історію';
   @override
   String get historyCompareSubtitle => 'Порівняно з поточною версією';

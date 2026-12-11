@@ -2696,6 +2696,25 @@ final class EnglishStrings extends Strings {
   String get historyOff =>
       'History is off for this library (Settings, Trash and history).';
   @override
+  String get historyKeepAction => 'Keep this version…';
+  @override
+  String get historyKeepTitle => 'Keep this version as';
+  @override
+  String historyKeptDone(String name) => 'Kept as "$name"';
+  @override
+  String get historyReasonKept => 'kept by hand';
+  @override
+  String get historyKeptRelease => 'Stop keeping';
+  @override
+  String get historyCompareTooltip => 'Compare two versions';
+  @override
+  String get historyCompareAction => 'Compare';
+  @override
+  String get historyComparePick => 'Pick two versions to compare';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'What changed from the older version to the newer';
+  @override
   String get historyLoadFailed => 'Could not read the history';
   @override
   String get historyCompareSubtitle => 'Compared with the current version';

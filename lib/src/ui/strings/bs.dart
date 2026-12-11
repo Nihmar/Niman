@@ -2731,6 +2731,25 @@ final class BosnianStrings extends Strings {
       'Historija je isključena za ovu biblioteku '
       '(Podešavanja, Korpa i hronologija).';
   @override
+  String get historyKeepAction => 'Zadrži ovu verziju…';
+  @override
+  String get historyKeepTitle => 'Zadrži verziju kao';
+  @override
+  String historyKeptDone(String name) => 'Zadržano kao "$name"';
+  @override
+  String get historyReasonKept => 'zadržano ručno';
+  @override
+  String get historyKeptRelease => 'Prestani zadržavati';
+  @override
+  String get historyCompareTooltip => 'Uporedi dvije verzije';
+  @override
+  String get historyCompareAction => 'Uporedi';
+  @override
+  String get historyComparePick => 'Odaberite dvije verzije za poređenje';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Šta se promijenilo od starije do novije verzije';
+  @override
   String get historyLoadFailed => 'Historija se ne može pročitati';
   @override
   String get historyCompareSubtitle => 'U poređenju s trenutnom verzijom';

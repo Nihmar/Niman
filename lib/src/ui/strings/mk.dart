@@ -2747,6 +2747,25 @@ final class MacedonianStrings extends Strings {
       'Историјата е исклучена за оваа библиотека '
       '(Поставки, Корпа и хронологија).';
   @override
+  String get historyKeepAction => 'Задржи ја оваа верзија…';
+  @override
+  String get historyKeepTitle => 'Задржи ја верзијата како';
+  @override
+  String historyKeptDone(String name) => 'Задржано како "$name"';
+  @override
+  String get historyReasonKept => 'задржано рачно';
+  @override
+  String get historyKeptRelease => 'Престани да задржуваш';
+  @override
+  String get historyCompareTooltip => 'Спореди две верзии';
+  @override
+  String get historyCompareAction => 'Спореди';
+  @override
+  String get historyComparePick => 'Изберете две верзии за споредба';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Што се променило од постарата до поновата верзија';
+  @override
   String get historyLoadFailed => 'Не може да се прочита историјата';
   @override
   String get historyCompareSubtitle => 'Споредено со тековната верзија';

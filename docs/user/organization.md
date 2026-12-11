@@ -82,6 +82,22 @@ seconds.
 live in **Settings → Trash and history** and in `.niman/settings.json`;
 out-of-range values in a hand-edited file read back as the defaults.
 
+**Keep a version by name.** The note's ⋮ menu has **Keep this version…**
+(#1467): it asks for a name, saves the open notes, and keeps the note's text
+as it is now under that name — in the history page it carries its name, and
+**Stop keeping** in its row's menu lets it go. A kept version is not one of
+the last `historyVersions`: rotation never drops it, so it stays as long as
+you want it (it is the note's own text, a few percent of a copy when the
+note changes little). If a version already holds that very text, it is the
+one named, and no copy is made; a name in use becomes `name 2`. A kept
+version follows its note when it is renamed or moved.
+
+**Compare two versions.** The history page's compare button (two arrows,
+above the list) lets you pick two versions of the list and opens what
+changed from the older to the newer, as the same diff the version page
+shows against the current note. Nothing is written from there: to go back to
+a version, open it and restore it.
+
 **Browse and restore.** Long-press a note in the tree (right-click on
 desktop) or open the note's ⋮ menu and pick **History**. Versions are
 listed newest first, grouped by day, each with why it was kept and how

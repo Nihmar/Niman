@@ -2747,6 +2747,25 @@ final class GalicianStrings extends Strings {
       'O historial está desactivado nesta biblioteca '
       '(Configuración, Paperilleiro e cronoloxía).';
   @override
+  String get historyKeepAction => 'Conservar esta versión…';
+  @override
+  String get historyKeepTitle => 'Conservar a versión como';
+  @override
+  String historyKeptDone(String name) => 'Conservada como "$name"';
+  @override
+  String get historyReasonKept => 'conservada manualmente';
+  @override
+  String get historyKeptRelease => 'Deixar de conservar';
+  @override
+  String get historyCompareTooltip => 'Comparar dúas versións';
+  @override
+  String get historyCompareAction => 'Comparar';
+  @override
+  String get historyComparePick => 'Escolle dúas versións para comparar';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Que cambiou da versión máis antiga á máis recente';
+  @override
   String get historyLoadFailed => 'Non se puido ler o historial';
   @override
   String get historyCompareSubtitle => 'Comparada coa versión actual';

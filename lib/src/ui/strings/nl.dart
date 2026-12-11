@@ -2759,6 +2759,25 @@ final class DutchStrings extends Strings {
       'Geschiedenis staat uit voor deze bibliotheek '
       '(Instellingen, Prullenbak en chronologie).';
   @override
+  String get historyKeepAction => 'Deze versie bewaren…';
+  @override
+  String get historyKeepTitle => 'Deze versie bewaren als';
+  @override
+  String historyKeptDone(String name) => 'Bewaard als "$name"';
+  @override
+  String get historyReasonKept => 'met de hand bewaard';
+  @override
+  String get historyKeptRelease => 'Niet meer bewaren';
+  @override
+  String get historyCompareTooltip => 'Twee versies vergelijken';
+  @override
+  String get historyCompareAction => 'Vergelijken';
+  @override
+  String get historyComparePick => 'Kies twee versies om te vergelijken';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Wat er van de oudere naar de nieuwere versie is veranderd';
+  @override
   String get historyLoadFailed => 'Kon de geschiedenis niet lezen';
   @override
   String get historyCompareSubtitle => 'Vergeleken met de huidige versie';

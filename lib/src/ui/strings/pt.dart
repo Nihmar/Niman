@@ -2740,6 +2740,25 @@ final class PortugueseStrings extends Strings {
       'O histórico está desativado nesta biblioteca '
       '(Configurações, Lixeira e cronologia).';
   @override
+  String get historyKeepAction => 'Manter esta versão…';
+  @override
+  String get historyKeepTitle => 'Manter esta versão como';
+  @override
+  String historyKeptDone(String name) => 'Mantida como "$name"';
+  @override
+  String get historyReasonKept => 'mantida manualmente';
+  @override
+  String get historyKeptRelease => 'Deixar de manter';
+  @override
+  String get historyCompareTooltip => 'Comparar duas versões';
+  @override
+  String get historyCompareAction => 'Comparar';
+  @override
+  String get historyComparePick => 'Escolha duas versões para comparar';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'O que mudou da versão mais antiga para a mais recente';
+  @override
   String get historyLoadFailed => 'Não foi possível ler o histórico';
   @override
   String get historyCompareSubtitle => 'Comparada com a versão atual';

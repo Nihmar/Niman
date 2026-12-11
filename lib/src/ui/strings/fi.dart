@@ -2747,6 +2747,25 @@ final class FinnishStrings extends Strings {
       'Historia on pois päältä tässä kirjastossa '
       '(Asetukset, Roskakori ja kronologia).';
   @override
+  String get historyKeepAction => 'Säilytä tämä versio…';
+  @override
+  String get historyKeepTitle => 'Säilytä versio nimellä';
+  @override
+  String historyKeptDone(String name) => 'Säilytetty nimellä "$name"';
+  @override
+  String get historyReasonKept => 'säilytetty käsin';
+  @override
+  String get historyKeptRelease => 'Lopeta säilytys';
+  @override
+  String get historyCompareTooltip => 'Vertaa kahta versiota';
+  @override
+  String get historyCompareAction => 'Vertaa';
+  @override
+  String get historyComparePick => 'Valitse kaksi vertailtavaa versiota';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Mikä muuttui vanhemmasta uudempaan versioon';
+  @override
   String get historyLoadFailed => 'Historiaa ei voitu lukea';
   @override
   String get historyCompareSubtitle => 'Verrattu nykyiseen versioon';

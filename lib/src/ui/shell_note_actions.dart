@@ -18,6 +18,7 @@ import 'package:niman/src/ui/capture/paste_markdown_flow.dart';
 import 'package:niman/src/ui/cheatsheet/cheatsheet_screen.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/heading_rename_offers.dart';
+import 'package:niman/src/ui/history/keep_version_flow.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_menu_flow.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_review_source.dart';
 import 'package:niman/src/ui/kinds/flashcards/deck_study.dart';
@@ -267,6 +268,12 @@ final class ShellNoteActions {
         ),
         NoteMenuAction.cheatsheet => openCheatsheet(),
         NoteMenuAction.history => openHistory(path),
+        NoteMenuAction.keepVersion => keepNoteVersionFlow(
+          context(),
+          controller.ops,
+          path,
+          saveOpen: unsaved.saveAll,
+        ),
         NoteMenuAction.recognizeText => Future<void>.sync(
           () => recognize(path),
         ),

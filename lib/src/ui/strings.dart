@@ -1733,6 +1733,16 @@ final class AppStrings {
   static String historyKept(int kept, int limit) => _s.historyKept(kept, limit);
   static String get historyBaseKept => _s.historyBaseKept;
   static String get historyOff => _s.historyOff;
+  static String get historyKeepAction => _s.historyKeepAction;
+  static String get historyKeepTitle => _s.historyKeepTitle;
+  static String historyKeptDone(String name) => _s.historyKeptDone(name);
+  static String get historyReasonKept => _s.historyReasonKept;
+  static String get historyKeptRelease => _s.historyKeptRelease;
+  static String get historyCompareTooltip => _s.historyCompareTooltip;
+  static String get historyCompareAction => _s.historyCompareAction;
+  static String get historyComparePick => _s.historyComparePick;
+  static String get historyCompareVersionsSubtitle =>
+      _s.historyCompareVersionsSubtitle;
   static String get historyLoadFailed => _s.historyLoadFailed;
   static String get historyCompareSubtitle => _s.historyCompareSubtitle;
   static String get historyTabChanges => _s.historyTabChanges;

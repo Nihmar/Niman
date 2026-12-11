@@ -202,6 +202,21 @@ final class NoteHistory {
     );
   }
 
+  /// Keeps the text [path] has on disk now as a version of its own under
+  /// [name] (#1467), which rotation never drops until it is released
+  /// ([release]); the number it took and the name it is kept under (made
+  /// unique when [name] is in use). The caller saves the open note first.
+  Future<({int number, String name})> keep(String path, String name) async {
+    final kept = await _keep(root, path, name, _now());
+    _log.info('keep "$path" as "${kept.name}": v${kept.number}');
+    return kept;
+  }
+
+  /// Releases the version kept under [name] (#1467): it rotates like any
+  /// other from here, and goes if it no longer fits the library's limit.
+  Future<void> release(String path, String name) =>
+      pin(path, '$keptPinPrefix$name', null);
+
   /// Pins as [path]'s sync base the version holding the content that
   /// hashes to [sha], keeping the note's current text as a `sync` version
   /// first when no version holds it (docs/records/sync.md). Returns the pinned
@@ -283,6 +298,13 @@ final class NoteHistory {
     String path,
     int number,
   ) => Isolate.run(() => readHistoryVersion(root, path, number));
+
+  static Future<({int number, String name})> _keep(
+    String root,
+    String path,
+    String name,
+    DateTime now,
+  ) => Isolate.run(() => keepHistoryVersion(root, path, name, now: now));
 
   static Future<List<int>> _pin(
     String root,

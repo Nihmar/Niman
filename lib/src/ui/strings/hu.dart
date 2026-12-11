@@ -2744,6 +2744,26 @@ final class HungarianStrings extends Strings {
       'Az előzmények ki vannak kapcsolva ebben a könyvtárban '
       '(Beállítások, Kuka és kronológia).';
   @override
+  String get historyKeepAction => 'Verzió megőrzése…';
+  @override
+  String get historyKeepTitle => 'A verzió megőrzése ezen a néven';
+  @override
+  String historyKeptDone(String name) => 'Megőrizve "$name" néven';
+  @override
+  String get historyReasonKept => 'kézzel megőrizve';
+  @override
+  String get historyKeptRelease => 'Megőrzés megszüntetése';
+  @override
+  String get historyCompareTooltip => 'Két verzió összehasonlítása';
+  @override
+  String get historyCompareAction => 'Összehasonlítás';
+  @override
+  String get historyComparePick =>
+      'Válasszon két verziót az összehasonlításhoz';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Mi változott a régebbi verzióról az újabbra';
+  @override
   String get historyLoadFailed => 'Az előzmények nem olvashatók';
   @override
   String get historyCompareSubtitle => 'Összevetve a jelenlegi verzióval';

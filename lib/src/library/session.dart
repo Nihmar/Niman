@@ -223,6 +223,17 @@ abstract interface class NoteOperations {
   /// replaces as a version first — a restore is itself undoable.
   Future<void> restoreNoteVersion(String path, int number);
 
+  /// Keeps the text the note at [path] has on disk now as a version of its
+  /// own under [name] (#1467), which the history's rotation never drops until
+  /// it is released; answers the name it was kept under, made unique when
+  /// [name] is in use. The caller saves the note first, so the disk holds
+  /// what is on screen.
+  Future<String> keepNoteVersion(String path, String name);
+
+  /// Releases the version kept under [name] (#1467): it rotates like any
+  /// other from here.
+  Future<void> releaseKeptVersion(String path, String name);
+
   /// Writes [text] as the note's text with the same guarantee as
   /// [restoreNoteVersion]: what it replaces is kept as a version first.
   ///

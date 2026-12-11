@@ -2716,6 +2716,25 @@ final class SlovenianStrings extends Strings {
       'Zgodovina je za to knjižnico izklopljena '
       '(Nastavitve, Koš in kronologija).';
   @override
+  String get historyKeepAction => 'Ohrani to različico…';
+  @override
+  String get historyKeepTitle => 'Ohrani različico kot';
+  @override
+  String historyKeptDone(String name) => 'Ohranjeno kot "$name"';
+  @override
+  String get historyReasonKept => 'ohranjeno ročno';
+  @override
+  String get historyKeptRelease => 'Ne ohranjaj več';
+  @override
+  String get historyCompareTooltip => 'Primerjaj dve različici';
+  @override
+  String get historyCompareAction => 'Primerjaj';
+  @override
+  String get historyComparePick => 'Izberite dve različici za primerjavo';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Kaj se je spremenilo od starejše do novejše različice';
+  @override
   String get historyLoadFailed => 'Zgodovine ni bilo mogoče prebrati';
   @override
   String get historyCompareSubtitle => 'V primerjavi s trenutno različico';

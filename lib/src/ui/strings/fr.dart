@@ -2803,6 +2803,25 @@ final class FrenchStrings extends Strings {
       'L’historique est désactivé pour cette bibliothèque '
       '(Paramètres, Corbeille et chronologie).';
   @override
+  String get historyKeepAction => 'Garder cette version…';
+  @override
+  String get historyKeepTitle => 'Garder cette version sous le nom';
+  @override
+  String historyKeptDone(String name) => 'Gardée sous le nom "$name"';
+  @override
+  String get historyReasonKept => 'gardée à la main';
+  @override
+  String get historyKeptRelease => 'Ne plus garder';
+  @override
+  String get historyCompareTooltip => 'Comparer deux versions';
+  @override
+  String get historyCompareAction => 'Comparer';
+  @override
+  String get historyComparePick => 'Choisissez deux versions à comparer';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Ce qui a changé de la version la plus ancienne à la plus récente';
+  @override
   String get historyLoadFailed => 'Impossible de lire l’historique';
   @override
   String get historyCompareSubtitle => 'Comparée à la version actuelle';

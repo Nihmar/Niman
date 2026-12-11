@@ -2716,6 +2716,25 @@ final class LatvianStrings extends Strings {
       'Šai bibliotēkai vēsture ir izslēgta '
       '(Iestatījumi, Konteiners un hronoloģija).';
   @override
+  String get historyKeepAction => 'Saglabāt šo versiju…';
+  @override
+  String get historyKeepTitle => 'Saglabāt versiju kā';
+  @override
+  String historyKeptDone(String name) => 'Saglabāta kā "$name"';
+  @override
+  String get historyReasonKept => 'saglabāta manuāli';
+  @override
+  String get historyKeptRelease => 'Pārtraukt saglabāt';
+  @override
+  String get historyCompareTooltip => 'Salīdzināt divas versijas';
+  @override
+  String get historyCompareAction => 'Salīdzināt';
+  @override
+  String get historyComparePick => 'Izvēlieties divas versijas salīdzināšanai';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Kas mainījies no vecākās uz jaunāko versiju';
+  @override
   String get historyLoadFailed => 'Nevarēja nolasīt vēsturi';
   @override
   String get historyCompareSubtitle => 'Salīdzinājumā ar pašreizējo versiju';

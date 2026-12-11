@@ -2786,6 +2786,25 @@ final class GermanStrings extends Strings {
       'Der Verlauf ist für diese Bibliothek ausgeschaltet '
       '(Einstellungen, Papierkorb und Verlauf).';
   @override
+  String get historyKeepAction => 'Diese Version behalten…';
+  @override
+  String get historyKeepTitle => 'Diese Version behalten als';
+  @override
+  String historyKeptDone(String name) => 'Als "$name" behalten';
+  @override
+  String get historyReasonKept => 'von Hand behalten';
+  @override
+  String get historyKeptRelease => 'Nicht mehr behalten';
+  @override
+  String get historyCompareTooltip => 'Zwei Versionen vergleichen';
+  @override
+  String get historyCompareAction => 'Vergleichen';
+  @override
+  String get historyComparePick => 'Zwei Versionen zum Vergleichen wählen';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Was sich von der älteren zur neueren Version geändert hat';
+  @override
   String get historyLoadFailed => 'Verlauf konnte nicht gelesen werden';
   @override
   String get historyCompareSubtitle => 'Verglichen mit der aktuellen Version';

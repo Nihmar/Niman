@@ -2754,6 +2754,25 @@ final class ItalianStrings extends Strings {
       'La cronologia è disattivata per questa libreria '
       '(Impostazioni, Cestino e cronologia).';
   @override
+  String get historyKeepAction => 'Conserva questa versione…';
+  @override
+  String get historyKeepTitle => 'Conserva questa versione come';
+  @override
+  String historyKeptDone(String name) => 'Conservata come "$name"';
+  @override
+  String get historyReasonKept => 'conservata a mano';
+  @override
+  String get historyKeptRelease => 'Smetti di conservare';
+  @override
+  String get historyCompareTooltip => 'Confronta due versioni';
+  @override
+  String get historyCompareAction => 'Confronta';
+  @override
+  String get historyComparePick => 'Scegli due versioni da confrontare';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Cosa è cambiato dalla versione più vecchia alla più recente';
+  @override
   String get historyLoadFailed => 'Impossibile leggere la cronologia';
   @override
   String get historyCompareSubtitle => 'Confrontata con la versione attuale';

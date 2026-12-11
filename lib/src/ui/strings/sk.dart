@@ -2722,6 +2722,25 @@ final class SlovakStrings extends Strings {
   String get historyOff =>
       'História je pre túto knižnicu vypnutá (Nastavenia, Kôš a kronológia).';
   @override
+  String get historyKeepAction => 'Ponechať túto verziu…';
+  @override
+  String get historyKeepTitle => 'Ponechať verziu ako';
+  @override
+  String historyKeptDone(String name) => 'Ponechané ako "$name"';
+  @override
+  String get historyReasonKept => 'ponechané ručne';
+  @override
+  String get historyKeptRelease => 'Prestať ponechávať';
+  @override
+  String get historyCompareTooltip => 'Porovnať dve verzie';
+  @override
+  String get historyCompareAction => 'Porovnať';
+  @override
+  String get historyComparePick => 'Vyberte dve verzie na porovnanie';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Čo sa zmenilo od staršej verzie k novšej';
+  @override
   String get historyLoadFailed => 'Históriu sa nepodarilo načítať';
   @override
   String get historyCompareSubtitle => 'Porovnané s aktuálnou verziou';

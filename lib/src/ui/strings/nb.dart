@@ -2712,6 +2712,25 @@ final class NorwegianStrings extends Strings {
       'Historikk er slått av for dette biblioteket '
       '(Innstillinger, Papirkorg og historikk).';
   @override
+  String get historyKeepAction => 'Behold denne versjonen…';
+  @override
+  String get historyKeepTitle => 'Behold versjonen som';
+  @override
+  String historyKeptDone(String name) => 'Beholdt som "$name"';
+  @override
+  String get historyReasonKept => 'beholdt manuelt';
+  @override
+  String get historyKeptRelease => 'Ikke behold lenger';
+  @override
+  String get historyCompareTooltip => 'Sammenlign to versjoner';
+  @override
+  String get historyCompareAction => 'Sammenlign';
+  @override
+  String get historyComparePick => 'Velg to versjoner å sammenligne';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Hva som er endret fra den eldre til den nyere versjonen';
+  @override
   String get historyLoadFailed => 'Kunne ikke lese historikken';
   @override
   String get historyCompareSubtitle => 'Sammenlignet med gjeldende versjon';

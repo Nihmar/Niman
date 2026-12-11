@@ -2691,6 +2691,25 @@ final class EstonianStrings extends Strings {
   String get historyOff =>
       'Ajalugu on selles kogus välja lülitatud (Seaded, Prügikast ja ajalugu).';
   @override
+  String get historyKeepAction => 'Säilita see versioon…';
+  @override
+  String get historyKeepTitle => 'Säilita versioon nimega';
+  @override
+  String historyKeptDone(String name) => 'Salvestatud nimega "$name"';
+  @override
+  String get historyReasonKept => 'käsitsi säilitatud';
+  @override
+  String get historyKeptRelease => 'Ära enam säilita';
+  @override
+  String get historyCompareTooltip => 'Võrdle kahte versiooni';
+  @override
+  String get historyCompareAction => 'Võrdle';
+  @override
+  String get historyComparePick => 'Vali võrdlemiseks kaks versiooni';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Mis muutus vanemast versioonist uuemani';
+  @override
   String get historyLoadFailed => 'Ajalugu ei õnnestunud lugeda';
   @override
   String get historyCompareSubtitle => 'Võrreldud praeguse versiooniga';

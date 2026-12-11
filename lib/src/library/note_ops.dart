@@ -596,6 +596,14 @@ final class NoteOps implements NoteOperations {
   Future<String> readNoteVersion(String path, int number) =>
       history.readVersion(path, number);
 
+  @override
+  Future<String> keepNoteVersion(String path, String name) async =>
+      (await history.keep(path, name)).name;
+
+  @override
+  Future<void> releaseKeptVersion(String path, String name) =>
+      history.release(path, name);
+
   /// Keeps the current text as a [HistoryReason.restore] version, then
   /// writes version [number] back through the writer — so the restore is
   /// itself undoable, and the index and sync see an ordinary save.

@@ -2485,6 +2485,24 @@ final class ChineseStrings extends Strings {
   @override
   String get historyOff => '此文库的历史记录已关闭（设置，回收站和版本）。';
   @override
+  String get historyKeepAction => '保留此版本…';
+  @override
+  String get historyKeepTitle => '将此版本保留为';
+  @override
+  String historyKeptDone(String name) => '已保留为“$name”';
+  @override
+  String get historyReasonKept => '手动保留';
+  @override
+  String get historyKeptRelease => '不再保留';
+  @override
+  String get historyCompareTooltip => '比较两个版本';
+  @override
+  String get historyCompareAction => '比较';
+  @override
+  String get historyComparePick => '请选择要比较的两个版本';
+  @override
+  String get historyCompareVersionsSubtitle => '从较旧版本到较新版本的变化';
+  @override
   String get historyLoadFailed => '无法读取历史记录';
   @override
   String get historyCompareSubtitle => '与当前版本比较';

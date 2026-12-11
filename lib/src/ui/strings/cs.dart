@@ -2714,6 +2714,25 @@ final class CzechStrings extends Strings {
   String get historyOff =>
       'Historie je pro tuto knihovnu vypnutá (Nastavení, Koš a historie).';
   @override
+  String get historyKeepAction => 'Ponechat tuto verzi…';
+  @override
+  String get historyKeepTitle => 'Ponechat verzi jako';
+  @override
+  String historyKeptDone(String name) => 'Ponecháno jako "$name"';
+  @override
+  String get historyReasonKept => 'ponecháno ručně';
+  @override
+  String get historyKeptRelease => 'Přestat ponechávat';
+  @override
+  String get historyCompareTooltip => 'Porovnat dvě verze';
+  @override
+  String get historyCompareAction => 'Porovnat';
+  @override
+  String get historyComparePick => 'Vyberte dvě verze k porovnání';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Co se změnilo od starší verze k novější';
+  @override
   String get historyLoadFailed => 'Historii se nepodařilo načíst';
   @override
   String get historyCompareSubtitle => 'Porovnáno s aktuální verzí';

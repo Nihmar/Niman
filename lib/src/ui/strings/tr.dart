@@ -2702,6 +2702,25 @@ final class TurkishStrings extends Strings {
   String get historyOff =>
       'Bu kütüphanede geçmiş kapalı (Ayarlar, Çöp kutusu ve kronoloji).';
   @override
+  String get historyKeepAction => 'Bu sürümü sakla…';
+  @override
+  String get historyKeepTitle => 'Sürümü şu adla sakla';
+  @override
+  String historyKeptDone(String name) => '"$name" olarak saklandı';
+  @override
+  String get historyReasonKept => 'elle saklandı';
+  @override
+  String get historyKeptRelease => 'Saklamayı bırak';
+  @override
+  String get historyCompareTooltip => 'İki sürümü karşılaştır';
+  @override
+  String get historyCompareAction => 'Karşılaştır';
+  @override
+  String get historyComparePick => 'Karşılaştırmak için iki sürüm seçin';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Eski sürümden yeni sürüme neyin değiştiği';
+  @override
   String get historyLoadFailed => 'Geçmiş okunamadı';
   @override
   String get historyCompareSubtitle => 'Geçerli sürümle karşılaştırıldı';

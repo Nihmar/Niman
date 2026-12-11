@@ -2819,6 +2819,25 @@ final class GreekStrings extends Strings {
       'Το ιστορικό είναι απενεργοποιημένο για αυτή τη βιβλιοθήκη '
       '(Ρυθμίσεις, Σκουπιδιέρα και χρονολόγιο).';
   @override
+  String get historyKeepAction => 'Διατήρηση αυτής της έκδοσης…';
+  @override
+  String get historyKeepTitle => 'Διατήρηση της έκδοσης ως';
+  @override
+  String historyKeptDone(String name) => 'Διατηρήθηκε ως "$name"';
+  @override
+  String get historyReasonKept => 'διατηρήθηκε χειροκίνητα';
+  @override
+  String get historyKeptRelease => 'Διακοπή διατήρησης';
+  @override
+  String get historyCompareTooltip => 'Σύγκριση δύο εκδόσεων';
+  @override
+  String get historyCompareAction => 'Σύγκριση';
+  @override
+  String get historyComparePick => 'Επιλέξτε δύο εκδόσεις για σύγκριση';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Τι άλλαξε από την παλαιότερη στη νεότερη έκδοση';
+  @override
   String get historyLoadFailed => 'Δεν ήταν δυνατή η ανάγνωση του ιστορικού';
   @override
   String get historyCompareSubtitle => 'Σε σύγκριση με την τρέχουσα έκδοση';

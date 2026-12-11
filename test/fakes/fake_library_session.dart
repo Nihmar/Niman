@@ -1633,6 +1633,32 @@ final class FakeLibrarySession
     throw StateError('"$path" has no version $number');
   }
 
+  /// Every [keepNoteVersion] call, in order: `(path, name)`.
+  final List<(String, String)> keeps = [];
+
+  /// Every [releaseKeptVersion] call, in order: `(path, name)`.
+  final List<(String, String)> releases = [];
+
+  @override
+  Future<String> keepNoteVersion(String path, String name) async {
+    keeps.add((path, name));
+    final kept = _history[path] ??= [];
+    final next = kept.fold<int>(0, (m, e) => e.$1.number > m ? e.$1.number : m);
+    seedVersion(
+      path,
+      number: next + 1,
+      savedAt: DateTime.now(),
+      text: _requireRow(path).content,
+      reason: HistoryReason.kept,
+    );
+    return name;
+  }
+
+  @override
+  Future<void> releaseKeptVersion(String path, String name) async {
+    releases.add((path, name));
+  }
+
   /// Every [restoreNoteVersion] call, in order: `(path, number)`.
   final List<(String, int)> restores = [];
 

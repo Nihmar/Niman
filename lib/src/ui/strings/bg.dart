@@ -2748,6 +2748,25 @@ final class BulgarianStrings extends Strings {
   String get historyOff =>
       'Историята е изключена за тази библиотека (Настройки, Кош и история).';
   @override
+  String get historyKeepAction => 'Запази тази версия…';
+  @override
+  String get historyKeepTitle => 'Запази версията като';
+  @override
+  String historyKeptDone(String name) => 'Запазена като "$name"';
+  @override
+  String get historyReasonKept => 'запазена ръчно';
+  @override
+  String get historyKeptRelease => 'Спри да се пази';
+  @override
+  String get historyCompareTooltip => 'Сравни две версии';
+  @override
+  String get historyCompareAction => 'Сравни';
+  @override
+  String get historyComparePick => 'Изберете две версии за сравнение';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Какво се е променило от по-старата към по-новата версия';
+  @override
   String get historyLoadFailed => 'Не може да се прочете историята';
   @override
   String get historyCompareSubtitle => 'Сравнена с текущата версия';

@@ -2738,6 +2738,25 @@ final class SwedishStrings extends Strings {
       'Historiken är avstängd för det här biblioteket '
       '(Inställningar, Papperskorgen och kronologi).';
   @override
+  String get historyKeepAction => 'Behåll den här versionen…';
+  @override
+  String get historyKeepTitle => 'Behåll versionen som';
+  @override
+  String historyKeptDone(String name) => 'Behölls som "$name"';
+  @override
+  String get historyReasonKept => 'behållen manuellt';
+  @override
+  String get historyKeptRelease => 'Behåll inte längre';
+  @override
+  String get historyCompareTooltip => 'Jämför två versioner';
+  @override
+  String get historyCompareAction => 'Jämför';
+  @override
+  String get historyComparePick => 'Välj två versioner att jämföra';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Vad som ändrats från den äldre till den nyare versionen';
+  @override
   String get historyLoadFailed => 'Kunde inte läsa historiken';
   @override
   String get historyCompareSubtitle => 'Jämförd med den aktuella versionen';

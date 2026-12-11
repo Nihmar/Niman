@@ -2729,6 +2729,25 @@ final class CroatianStrings extends Strings {
       'Povijest je isključena za ovu biblioteku '
       '(Postavke, Korpa i hronologija).';
   @override
+  String get historyKeepAction => 'Zadrži ovu verziju…';
+  @override
+  String get historyKeepTitle => 'Zadrži verziju kao';
+  @override
+  String historyKeptDone(String name) => 'Zadržano kao "$name"';
+  @override
+  String get historyReasonKept => 'zadržano ručno';
+  @override
+  String get historyKeptRelease => 'Prestani zadržavati';
+  @override
+  String get historyCompareTooltip => 'Usporedi dvije verzije';
+  @override
+  String get historyCompareAction => 'Usporedi';
+  @override
+  String get historyComparePick => 'Odaberite dvije verzije za usporedbu';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Što se promijenilo od starije do novije verzije';
+  @override
   String get historyLoadFailed => 'Povijest se nije mogla pročitati';
   @override
   String get historyCompareSubtitle => 'U usporedbi s trenutnom verzijom';

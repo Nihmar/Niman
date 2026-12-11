@@ -2748,6 +2748,25 @@ final class AlbanianStrings extends Strings {
       'Historiku është i çaktivizuar për këtë bibliotekë '
       '(Vendosjet, Koshi e kronologjia).';
   @override
+  String get historyKeepAction => 'Ruaje këtë version…';
+  @override
+  String get historyKeepTitle => 'Ruaje versionin si';
+  @override
+  String historyKeptDone(String name) => 'U ruajt si "$name"';
+  @override
+  String get historyReasonKept => 'e ruajtur me dorë';
+  @override
+  String get historyKeptRelease => 'Mos e ruaj më';
+  @override
+  String get historyCompareTooltip => 'Krahaso dy versione';
+  @override
+  String get historyCompareAction => 'Krahaso';
+  @override
+  String get historyComparePick => "Zgjidh dy versione për t'u krahasuar";
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Çfarë ndryshoi nga versioni më i vjetër te më i riu';
+  @override
   String get historyLoadFailed => 'Historiku nuk u lexua';
   @override
   String get historyCompareSubtitle => 'Krahasuar me versionin aktual';

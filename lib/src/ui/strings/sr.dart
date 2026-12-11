@@ -2730,6 +2730,25 @@ final class SerbianStrings extends Strings {
       'Историја је искључена за ову библиотеку '
       '(Подешавања, Кош и хронологија).';
   @override
+  String get historyKeepAction => 'Задржи ову верзију…';
+  @override
+  String get historyKeepTitle => 'Задржи верзију као';
+  @override
+  String historyKeptDone(String name) => 'Задржано као "$name"';
+  @override
+  String get historyReasonKept => 'задржано ручно';
+  @override
+  String get historyKeptRelease => 'Престани да задржаваш';
+  @override
+  String get historyCompareTooltip => 'Упореди две верзије';
+  @override
+  String get historyCompareAction => 'Упореди';
+  @override
+  String get historyComparePick => 'Изаберите две верзије за поређење';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Шта се променило од старије до новије верзије';
+  @override
   String get historyLoadFailed => 'Историја се не може прочитати';
   @override
   String get historyCompareSubtitle => 'У поређењу са тренутном верзијом';

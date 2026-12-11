@@ -2729,6 +2729,25 @@ final class BelarusianStrings extends Strings {
   String get historyOff =>
       'Гісторыя выключаная для гэтай бібліятэкі (Налады, Кошык і гісторыя).';
   @override
+  String get historyKeepAction => 'Захаваць гэту версію…';
+  @override
+  String get historyKeepTitle => 'Захаваць версію як';
+  @override
+  String historyKeptDone(String name) => 'Захавана як "$name"';
+  @override
+  String get historyReasonKept => 'захавана ўручную';
+  @override
+  String get historyKeptRelease => 'Больш не захоўваць';
+  @override
+  String get historyCompareTooltip => 'Параўнаць дзве версіі';
+  @override
+  String get historyCompareAction => 'Параўнаць';
+  @override
+  String get historyComparePick => 'Выберыце дзве версіі для параўнання';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Што змянілася ад старэйшай да навейшай версіі';
+  @override
   String get historyLoadFailed => 'Не ўдалося прачытаць гісторыю';
   @override
   String get historyCompareSubtitle => 'У параўнанні з бягучай версіяй';

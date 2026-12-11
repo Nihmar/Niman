@@ -2754,6 +2754,25 @@ final class PolishStrings extends Strings {
       'Historia jest wyłączona dla tej '
       'biblioteki (Ustawienia, Kosz i historia).';
   @override
+  String get historyKeepAction => 'Zachowaj tę wersję…';
+  @override
+  String get historyKeepTitle => 'Zachowaj wersję jako';
+  @override
+  String historyKeptDone(String name) => 'Zachowano jako "$name"';
+  @override
+  String get historyReasonKept => 'zachowana ręcznie';
+  @override
+  String get historyKeptRelease => 'Przestań zachowywać';
+  @override
+  String get historyCompareTooltip => 'Porównaj dwie wersje';
+  @override
+  String get historyCompareAction => 'Porównaj';
+  @override
+  String get historyComparePick => 'Wybierz dwie wersje do porównania';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Co zmieniło się od starszej do nowszej wersji';
+  @override
   String get historyLoadFailed => 'Nie udało się odczytać historii';
   @override
   String get historyCompareSubtitle => 'W porównaniu z bieżącą wersją';

@@ -2765,6 +2765,25 @@ final class SpanishStrings extends Strings {
       'El historial está desactivado en esta biblioteca '
       '(Ajustes, Papelera y cronología).';
   @override
+  String get historyKeepAction => 'Conservar esta versión…';
+  @override
+  String get historyKeepTitle => 'Conservar esta versión como';
+  @override
+  String historyKeptDone(String name) => 'Conservada como "$name"';
+  @override
+  String get historyReasonKept => 'conservada a mano';
+  @override
+  String get historyKeptRelease => 'Dejar de conservar';
+  @override
+  String get historyCompareTooltip => 'Comparar dos versiones';
+  @override
+  String get historyCompareAction => 'Comparar';
+  @override
+  String get historyComparePick => 'Elige dos versiones para comparar';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Qué cambió de la versión más antigua a la más reciente';
+  @override
   String get historyLoadFailed => 'No se pudo leer el historial';
   @override
   String get historyCompareSubtitle => 'Comparada con la versión actual';

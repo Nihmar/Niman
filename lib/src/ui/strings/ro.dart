@@ -2763,6 +2763,25 @@ final class RomanianStrings extends Strings {
       'Istoricul este dezactivat pentru această bibliotecă '
       '(Setări, Coș și cronologie).';
   @override
+  String get historyKeepAction => 'Păstrează această versiune…';
+  @override
+  String get historyKeepTitle => 'Păstrează versiunea ca';
+  @override
+  String historyKeptDone(String name) => 'Păstrată ca "$name"';
+  @override
+  String get historyReasonKept => 'păstrată manual';
+  @override
+  String get historyKeptRelease => 'Nu mai păstra';
+  @override
+  String get historyCompareTooltip => 'Compară două versiuni';
+  @override
+  String get historyCompareAction => 'Compară';
+  @override
+  String get historyComparePick => 'Alege două versiuni de comparat';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Ce s-a schimbat de la versiunea mai veche la cea mai nouă';
+  @override
   String get historyLoadFailed => 'Istoricul nu a putut fi citit';
   @override
   String get historyCompareSubtitle => 'Comparată cu versiunea curentă';

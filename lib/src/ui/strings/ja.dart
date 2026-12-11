@@ -2545,6 +2545,24 @@ final class JapaneseStrings extends Strings {
   @override
   String get historyOff => 'このライブラリでは履歴がオフです（設定、ごみ箱と履歴）。';
   @override
+  String get historyKeepAction => 'このバージョンを保持…';
+  @override
+  String get historyKeepTitle => 'このバージョンの名前';
+  @override
+  String historyKeptDone(String name) => '「$name」として保持しました';
+  @override
+  String get historyReasonKept => '手動で保持';
+  @override
+  String get historyKeptRelease => '保持をやめる';
+  @override
+  String get historyCompareTooltip => '2 つのバージョンを比較';
+  @override
+  String get historyCompareAction => '比較';
+  @override
+  String get historyComparePick => '比較する 2 つのバージョンを選んでください';
+  @override
+  String get historyCompareVersionsSubtitle => '古いバージョンから新しいバージョンへの変更点';
+  @override
   String get historyLoadFailed => '履歴を読み込めませんでした';
   @override
   String get historyCompareSubtitle => '現在のバージョンとの比較';

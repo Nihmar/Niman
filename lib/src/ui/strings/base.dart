@@ -1599,6 +1599,15 @@ abstract base class Strings {
   String historyKept(int kept, int limit);
   String get historyBaseKept;
   String get historyOff;
+  String get historyKeepAction;
+  String get historyKeepTitle;
+  String historyKeptDone(String name);
+  String get historyReasonKept;
+  String get historyKeptRelease;
+  String get historyCompareTooltip;
+  String get historyCompareAction;
+  String get historyComparePick;
+  String get historyCompareVersionsSubtitle;
   String get historyLoadFailed;
   String get historyCompareSubtitle;
   String get historyTabChanges;

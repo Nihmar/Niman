@@ -2708,6 +2708,25 @@ final class DanishStrings extends Strings {
       'Historik er slået fra for dette bibliotek '
       '(Indstillinger, Affald og historik).';
   @override
+  String get historyKeepAction => 'Behold denne version…';
+  @override
+  String get historyKeepTitle => 'Behold versionen som';
+  @override
+  String historyKeptDone(String name) => 'Beholdt som "$name"';
+  @override
+  String get historyReasonKept => 'beholdt manuelt';
+  @override
+  String get historyKeptRelease => 'Behold ikke længere';
+  @override
+  String get historyCompareTooltip => 'Sammenlign to versioner';
+  @override
+  String get historyCompareAction => 'Sammenlign';
+  @override
+  String get historyComparePick => 'Vælg to versioner, der skal sammenlignes';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Hvad der er ændret fra den ældre til den nyere version';
+  @override
   String get historyLoadFailed => 'Kunne ikke læse historikken';
   @override
   String get historyCompareSubtitle => 'Sammenlignet med den aktuelle version';

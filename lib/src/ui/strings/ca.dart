@@ -2771,6 +2771,25 @@ final class CatalanStrings extends Strings {
       'L’historial està desactivat per a aquesta biblioteca '
       '(Configuració, Paperera i cronologia).';
   @override
+  String get historyKeepAction => 'Conserva aquesta versió…';
+  @override
+  String get historyKeepTitle => 'Conserva la versió com a';
+  @override
+  String historyKeptDone(String name) => 'Conservada com a "$name"';
+  @override
+  String get historyReasonKept => 'conservada manualment';
+  @override
+  String get historyKeptRelease => 'Deixa de conservar';
+  @override
+  String get historyCompareTooltip => 'Compara dues versions';
+  @override
+  String get historyCompareAction => 'Compara';
+  @override
+  String get historyComparePick => 'Tria dues versions per comparar';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Què ha canviat de la versió més antiga a la més recent';
+  @override
   String get historyLoadFailed => 'No s’ha pogut llegir l’historial';
   @override
   String get historyCompareSubtitle => 'Comparada amb la versió actual';

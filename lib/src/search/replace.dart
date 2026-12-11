@@ -176,9 +176,9 @@ final class ReplaceRunner implements ReplaceSource {
     );
   }
 
+  /// The matches of [term], read as [mode] says, in the notes at
   /// [candidates] (library-relative): the preview of a replace, whatever
   /// found the notes.
-  /// [candidates] (library-relative): the preview of a replace, whatever found the notes.
   Future<List<ReplaceMatchNote>> previewNotes(
     List<String> candidates,
     String term, {

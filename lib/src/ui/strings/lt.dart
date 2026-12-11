@@ -2730,6 +2730,25 @@ final class LithuanianStrings extends Strings {
   String get historyOff =>
       'Šios bibliotekos istorija išjungta (Nustatymai, Šiukšlinė ir istorija).';
   @override
+  String get historyKeepAction => 'Išsaugoti šią versiją…';
+  @override
+  String get historyKeepTitle => 'Išsaugoti versiją kaip';
+  @override
+  String historyKeptDone(String name) => 'Išsaugota kaip "$name"';
+  @override
+  String get historyReasonKept => 'išsaugota rankiniu būdu';
+  @override
+  String get historyKeptRelease => 'Nebesaugoti';
+  @override
+  String get historyCompareTooltip => 'Palyginti dvi versijas';
+  @override
+  String get historyCompareAction => 'Palyginti';
+  @override
+  String get historyComparePick => 'Pasirinkite dvi versijas palyginimui';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Kas pasikeitė nuo senesnės iki naujesnės versijos';
+  @override
   String get historyLoadFailed => 'Nepavyko perskaityti istorijos';
   @override
   String get historyCompareSubtitle => 'Palyginta su dabartine versija';

@@ -2721,6 +2721,25 @@ final class IcelandicStrings extends Strings {
   String get historyOff =>
       'Ferill er óvirkur fyrir þetta bókasafn (Stillingar, Korpur og tímará).';
   @override
+  String get historyKeepAction => 'Geyma þessa útgáfu…';
+  @override
+  String get historyKeepTitle => 'Geyma útgáfuna sem';
+  @override
+  String historyKeptDone(String name) => 'Geymt sem "$name"';
+  @override
+  String get historyReasonKept => 'geymt handvirkt';
+  @override
+  String get historyKeptRelease => 'Hætta að geyma';
+  @override
+  String get historyCompareTooltip => 'Bera saman tvær útgáfur';
+  @override
+  String get historyCompareAction => 'Bera saman';
+  @override
+  String get historyComparePick => 'Veldu tvær útgáfur til samanburðar';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Hvað breyttist frá eldri útgáfu til þeirrar nýrri';
+  @override
   String get historyLoadFailed => 'Gat ekki lesið ferilinn';
   @override
   String get historyCompareSubtitle => 'Borin saman við núverandi útgáfu';

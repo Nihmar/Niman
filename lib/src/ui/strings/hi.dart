@@ -2689,6 +2689,25 @@ final class HindiStrings extends Strings {
   String get historyOff =>
       'इस लाइब्रेरी के लिए इतिहास बंद है (सेटिंग, ट्रैश और क्रोनोलॉजी)।';
   @override
+  String get historyKeepAction => 'यह संस्करण सहेजें…';
+  @override
+  String get historyKeepTitle => 'संस्करण को इस नाम से सहेजें';
+  @override
+  String historyKeptDone(String name) => '"$name" के रूप में सहेजा गया';
+  @override
+  String get historyReasonKept => 'हाथ से सहेजा';
+  @override
+  String get historyKeptRelease => 'सहेजना बंद करें';
+  @override
+  String get historyCompareTooltip => 'दो संस्करणों की तुलना करें';
+  @override
+  String get historyCompareAction => 'तुलना करें';
+  @override
+  String get historyComparePick => 'तुलना के लिए दो संस्करण चुनें';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'पुराने संस्करण से नए संस्करण में क्या बदला';
+  @override
   String get historyLoadFailed => 'इतिहास नहीं पढ़ा जा सका';
   @override
   String get historyCompareSubtitle => 'मौजूदा संस्करण से तुलना';
