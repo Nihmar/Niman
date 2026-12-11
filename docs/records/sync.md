@@ -665,8 +665,81 @@ A **quick** run (`run(quick: true)`, step 6) works on the due hints of
 the queue only; see "Queue and triggers". Either kind settles the hints
 it read and keeps the server's longest `Retry-After` on the report.
 
-Not yet: parallel transfers, skipping unchanged folders by collection
-ETag, pruning remote folders left empty.
+Parallel transfers are built (#1107) and so is skipping unchanged folders
+(#1492, below); not yet: pruning remote folders left empty.
+
+#### A folder on this device as the destination (#1493)
+
+The second backend is a **folder on disk that another tool keeps in sync**
+(Syncthing, Dropbox, OneDrive, Google Drive). It goes behind the engine
+without a second engine: the folder is served as the WebDAV server the engine
+already speaks to, on the loopback, and everything else — the planner, the
+conflict screen and merges, the record merges, the transfers' worker
+isolates, the probe, the queue — runs unchanged. Decided with the user,
+2026-12-11: a local folder first, not S3 or a cloud drive.
+
+- **The address** is a `file:` URL of the folder in the destination row's
+  `url` (`lib/src/sync/local/local_destination.dart`): no column, no table.
+- **The server** (`local_folder_server.dart`) is `dart:io` on an isolate of
+  its own (the disk is not the UI isolate's), bound to `127.0.0.1` with a
+  Basic password drawn at random per server, kept by `LocalFolderHost` for the
+  engine's life and restarted when the folder changes. It answers `OPTIONS`,
+  `PROPFIND` 0/1, `GET`, `PUT`, `MKCOL`, `DELETE` and `MOVE`; `If-Match` and
+  `If-None-Match: *` are honoured; `X-OC-Mtime` sets the file's time.
+- **ETags** of files are size + mtime (microseconds) + a SHA-1 of the
+  content, strong. The time alone fails on a FAT32 stick, which keeps it to
+  two seconds: a same-size rewrite by the other tool inside that window keeps
+  size and time, and would never be pulled. The hash is kept per server by
+  (path, size, mtime) so an unchanged file is read once, but only when the
+  file's time is more than 4 s older than the moment it was hashed; a younger
+  file is read at every listing, since it can still be rewritten within the
+  clock's resolution. **Residual limit**: a tool that rewrites a file of an
+  old time and puts the old time back on it (same size, same time, different
+  content) is not seen until the cache is dropped — the server is restarted
+  when the library closes or the folder changes. Real edits move the time.
+  Folders have none, so no collection ETags (#1492 does not skip them: a walk
+  of a local disk is cheap).
+- **Writes are whole**: temp file in the folder, `rename` onto the name; the
+  temp (`*.niman-tmp`) is hidden from listings.
+- **Missing folder = unreachable server**: `SyncAbort.offline`, retried with
+  the scheduler's backoff, not `remoteMissing`, which pauses the sync. At
+  connect (`LocalFolderMissing`) and mid-run (a `WebDavNotFound`).
+- **Settings**: Settings → Sync has the choice, the folder picked with the
+  library picker (so Android's all-files access, and iOS's container, apply);
+  *Test* runs the same probe through a temporary server.
+- **Not done**: S3-compatible storage and a cloud drive's own API.
+
+#### Skipping unchanged folders (#1492)
+
+On a server whose collection ETags change with the subtree (the probe's
+`collectionEtags`), a full run does not list a folder whose ETag is the one
+it remembers: it takes what was listed under it, and under that, from
+`sync_folders` (`lib/src/sync/sync_folder_memory.dart`). The root is always
+listed, since it has no parent listing to give its ETag; a quick run never
+skips. What makes it safe:
+
+- **The ETag is the one the parent's listing gave, read before the folder was
+  listed**, so what is kept is at least as new as its ETag: a change in
+  between shows as an ETag that differs next time, never as one that goes
+  unseen.
+- **What is kept is the listing, not the agreed rows.** A file the last run
+  could not download is on the server and in no row; a skipped folder still
+  shows it, so its retry goes on. The walk is then the same walk, which the
+  tests assert by what they list, not only by where the files end up.
+- **The ETag is stamped** with the destination's URL and `kSyncScanRules`
+  (raise it when `isSyncablePath` or `syncDescends` change), so another
+  server, or other rules, never match.
+- **Our own writes move the ETags of the folders written in**, which are
+  listed again at the next run and remembered again.
+- **All or nothing**: a walk keeps what it learned only when it reached its
+  end, in one transaction, and forgets the folders it did not reach (a
+  folder deleted on the server, a destination changed). A listing that does
+  not read, or a descendant of a skipped folder with no row, makes that
+  folder walked.
+- **No collection ETags, or a folder with none**: walked as before.
+
+The table is `sync_folders` (schema 35): library, folder, stamped ETag,
+listing as JSON.
 
 The engine keeps the lock, the connection and the run loop; the rest is
 in collaborators it owns, all in `lib/src/sync/` (#710):

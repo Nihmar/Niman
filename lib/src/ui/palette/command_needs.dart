@@ -182,6 +182,7 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.exportLibrary ||
   AppCommand.convertEpub ||
   AppCommand.convertHtml ||
+  AppCommand.highlightCards ||
   AppCommand.switchLibrary ||
   AppCommand.tabFiles ||
   AppCommand.tabTodo ||
@@ -190,12 +191,14 @@ Set<CommandNeed> commandNeeds(AppCommand command) => switch (command) {
   AppCommand.tabSettings ||
   AppCommand.tabHome ||
   AppCommand.tabStudy ||
+  AppCommand.reopenClosedTab ||
   AppCommand.noteBack ||
   AppCommand.noteForward ||
   // The step and the focus no-op when there is no search on screen; the
   // palette offering them is cheaper than a need that says so.
   AppCommand.searchNextHit ||
   AppCommand.searchPreviousHit ||
+  AppCommand.renameTag ||
   AppCommand.focusSearch => const {},
 };
 

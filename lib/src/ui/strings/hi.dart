@@ -681,6 +681,8 @@ final class HindiStrings extends Strings {
   @override
   String get shortcutCloseTab => 'मौजूदा नोट बंद करें';
   @override
+  String get shortcutReopenTab => 'बंद टैब फिर से खोलें';
+  @override
   String get shortcutNextTab => 'अगला खुला नोट';
   @override
   String get shortcutPreviousTab => 'पिछला खुला नोट';
@@ -1094,6 +1096,24 @@ final class HindiStrings extends Strings {
   @override
   String get replaceUnavailable => 'अभी बदलना उपलब्ध नहीं है';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'पाठ की हर उपस्थिति बदली जाती है, शब्दों के भीतर भी';
+  @override
+  String get replaceRegexHint =>
+      r'व्यंजक एक-एक पंक्ति में पढ़ा जाता है; $1 एक समूह डालता है';
+  @override
+  String replaceRegexInvalid(String message) => 'मान्य व्यंजक नहीं: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'व्यंजक किसी भी पाठ से मेल न खाए तो हर जगह बदलाव करेगा: इसे किसी पाठ से '
+      'मेल खाने वाला बनाएँ';
+  @override
+  String replaceScopeCapped(int count) =>
+      'मिले पहले $count नोट में: पूर्वावलोकन वहीं रुकता है, बदलाव हर नोट तक '
+      'पहुँचता है';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'नोट में खोजें';
@@ -1140,6 +1160,48 @@ final class HindiStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'सिर्फ़ पहले $limit सूचीबद्ध हैं — संकुचित करने के लिए टैग खोजें';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'टैग का नाम बदलें';
+  @override
+  String get tagRenameField => 'नया नाम';
+  @override
+  String tagRenameCount(int notes) => '$notes नोट फिर से लिखे जाएँगे';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag पहले से मौजूद है: दोनों टैग मिला दिए जाएँगे';
+  @override
+  String get tagRenameMergeAction => 'मिलाएँ';
+  @override
+  String get tagRenameInvalid =>
+      'टैग अक्षरों, अंकों, _ और - से बनता है, हिस्सों के बीच /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      '$notes नोट में नाम बदलकर #$tag किया गया';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed नहीं लिखे जा सके)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'शीर्षक "$from" अब "$to" है: $notes नोट में लिंक अपडेट करें?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings शीर्षकों के नाम बदले गए: $notes नोट में लिंक अपडेट करें?';
+  @override
+  String get headingLinksUpdate => 'लिंक अपडेट करें';
+  @override
+  String headingLinksDone(int notes) => '$notes नोट में लिंक अपडेट हुए';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'बिना लिंक के उल्लेख';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'कोई अन्य नोट इसे बिना लिंक के नहीं बताता';
+  @override
+  String get unlinkedMentionsLink => 'लिंक करें';
 
   // Link navigation (T-M3-07).
   @override
@@ -1831,6 +1893,8 @@ final class HindiStrings extends Strings {
   @override
   String get copyPathAction => 'पथ कॉपी करें';
   @override
+  String get copyAsWikilinkAction => 'विकिलिंक के रूप में कॉपी करें';
+  @override
   String get sidePanelTooltip => 'साइड पैनल दिखाएँ या छिपाएँ';
   @override
   String get historyAllVersions => 'सभी संस्करण';
@@ -1903,6 +1967,16 @@ final class HindiStrings extends Strings {
       'देर तक जागते हैं? 04:00 पर रात पिछले दिन में ही रहती है';
   @override
   String get journalRecent => 'हाल की';
+  @override
+  String journalStreak(int days) => 'दिनों में लगातार क्रम: $days';
+  @override
+  String get journalOnThisDay => 'इस दिन';
+  @override
+  String get journalWeeklyReview => 'साप्ताहिक समीक्षा';
+  @override
+  String get journalTasksDone => 'पूरे किए गए कार्य';
+  @override
+  String get journalWeekEmpty => 'इस सप्ताह कुछ नहीं';
   @override
   String get journalNoEntry => 'इस दिन की कोई प्रविष्टि नहीं';
   @override
@@ -1997,6 +2071,32 @@ final class HindiStrings extends Strings {
   String get notionImportTitle => 'Notion निर्यात आयात करें';
   @override
   String get notionImportFailed => 'Notion निर्यात आयात नहीं हो सका';
+  @override
+  String get icsImportTitle => '.ics फ़ाइल से इवेंट आयात करें';
+  @override
+  String get icsExportTitle => 'इवेंट को .ics फ़ाइल के रूप में निर्यात करें';
+  @override
+  String icsImported(int count) => 'आयात किए गए इवेंट: $count';
+  @override
+  String icsDuplicates(int count) => 'कैलेंडर में पहले से: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'दिन-प्रतिदिन लिखे गए दोहराए जाने वाले इवेंट: $events, कुल $lines इवेंट';
+  @override
+  String icsUnsupported(int count) =>
+      'केवल पहले दिन रखे गए दोहराए जाने वाले इवेंट: $count';
+  @override
+  String icsSkipped(int count) => 'छोड़े गए: $count';
+  @override
+  String get icsImportFailed => 'वह फ़ाइल आयात नहीं की जा सकी';
+  @override
+  String icsExported(int count) => 'निर्यात किए गए इवेंट: $count';
+  @override
+  String get icsExportAll => 'सभी इवेंट';
+  @override
+  String get icsExportRange => 'अवधि चुनें…';
+  @override
+  String get icsExportQuestion => 'कौन-से इवेंट निर्यात करने हैं?';
   @override
   String dropRejected(String names) =>
       'यहाँ केवल Markdown फ़ाइलें, EPUB किताबें और फ़ोल्डर खुलते हैं: $names';
@@ -2174,6 +2274,8 @@ final class HindiStrings extends Strings {
   String exportFailed(Object error) => 'निर्यात विफल: $error';
   @override
   String get exportFolderTitle => 'फ़ोल्डर निर्यात करें…';
+  @override
+  String get exportSelectionName => 'चयन';
   @override
   String get exportLibraryTitle => 'लाइब्रेरी निर्यात करें…';
   @override
@@ -2454,6 +2556,10 @@ final class HindiStrings extends Strings {
   @override
   String get trashEmpty => 'ट्रैश खाली है';
   @override
+  String get trashFilterHint => 'नाम से फ़िल्टर करें';
+  @override
+  String get trashNoMatches => 'कोई मिलान नहीं';
+  @override
   String get trashEmptyAction => 'ट्रैश खाली करें';
   @override
   String get trashEmptyConfirm =>
@@ -2658,6 +2764,25 @@ final class HindiStrings extends Strings {
   String get historyOff =>
       'इस लाइब्रेरी के लिए इतिहास बंद है (सेटिंग, ट्रैश और क्रोनोलॉजी)।';
   @override
+  String get historyKeepAction => 'यह संस्करण सहेजें…';
+  @override
+  String get historyKeepTitle => 'संस्करण को इस नाम से सहेजें';
+  @override
+  String historyKeptDone(String name) => '"$name" के रूप में सहेजा गया';
+  @override
+  String get historyReasonKept => 'हाथ से सहेजा';
+  @override
+  String get historyKeptRelease => 'सहेजना बंद करें';
+  @override
+  String get historyCompareTooltip => 'दो संस्करणों की तुलना करें';
+  @override
+  String get historyCompareAction => 'तुलना करें';
+  @override
+  String get historyComparePick => 'तुलना के लिए दो संस्करण चुनें';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'पुराने संस्करण से नए संस्करण में क्या बदला';
+  @override
   String get historyLoadFailed => 'इतिहास नहीं पढ़ा जा सका';
   @override
   String get historyCompareSubtitle => 'मौजूदा संस्करण से तुलना';
@@ -2843,6 +2968,21 @@ final class HindiStrings extends Strings {
   String get syncUrlHint =>
       'फ़ोल्डर पहले से मौजूद होना चाहिए। पता वैसे ही कॉपी करें '
       'जैसे सर्वर उसे दिखाता है।';
+  @override
+  String get syncBackendWebdav => 'WebDAV सर्वर';
+  @override
+  String get syncBackendFolder => 'स्थानीय फ़ोल्डर';
+  @override
+  String get syncFolderLabel => 'फ़ोल्डर';
+  @override
+  String get syncFolderChoose => 'फ़ोल्डर चुनें…';
+  @override
+  String get syncFolderHint =>
+      'इस डिवाइस का एक फ़ोल्डर जिसे कोई और टूल सिंक में रखता है — Syncthing, '
+      'Dropbox, OneDrive, Google Drive। लाइब्रेरी इसके साथ वैसे ही सिंक होती '
+      'है जैसे सर्वर के साथ।';
+  @override
+  String get syncFolderRequired => 'पहले एक फ़ोल्डर चुनें';
   @override
   String get syncHttpWarning =>
       'बिना एन्क्रिप्शन का कनेक्शन: VPN पर या आपके लोकल नेटवर्क '
@@ -4684,6 +4824,35 @@ final class HindiStrings extends Strings {
   @override
   String get flashcardsEditCard => 'कार्ड संपादित करें';
   @override
+  String get highlightCardsAction => 'कार्ड बनाएँ';
+  @override
+  String get highlightCardsCommand => 'इस पुस्तक की हाइलाइट से कार्ड बनाएँ…';
+  @override
+  String get highlightCardsTitle => 'हाइलाइट से कार्ड';
+  @override
+  String get highlightCardsCategory => 'डेक की श्रेणी';
+  @override
+  String get highlightCardsExisting => 'मौजूदा डेक…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'बनाए गए कार्ड: $made · पहले से मौजूद: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'वह नोट कार्ड का डेक नहीं है';
+  @override
+  String get highlightCardsNone => 'कार्ड बनाने के लिए कोई हाइलाइट नहीं';
+  @override
+  String get flashcardsSuspend => 'कार्ड स्थगित करें';
+  @override
+  String get flashcardsResume => 'कार्ड फिर शुरू करें';
+  @override
+  String get flashcardsBury => 'कल तक के लिए टालें';
+  @override
+  String get flashcardsSuspended => 'स्थगित';
+  @override
+  String get flashcardsBuried => 'टाली गई';
+  @override
+  String get flashcardsLeech => 'अड़ियल कार्ड';
+  @override
   String get flashcardsSentence => 'वाक्य';
   @override
   String get flashcardsEditNote =>
@@ -4764,6 +4933,19 @@ final class HindiStrings extends Strings {
   @override
   String get studyEmptyHint => 'type: flashcard वाला नोट कार्डों का एक डेक है।';
   @override
+  String get studyStatsTitle => 'आँकड़े';
+  @override
+  String get studyStatsForecast => 'अगले 14 दिनों में दोहराने के लिए';
+  @override
+  String get studyStatsReviewed =>
+      'पिछले 14 दिनों में आख़िरी बार दोहराए गए कार्ड';
+  @override
+  String studyStatsRetention(int percent) => 'याद: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'दिनों में लगातार क्रम: $days';
+  @override
+  String get studyStatsToday => 'आज';
+  @override
   String get studyOfferBody =>
       'अध्ययन आपके डेक दिखाता है। क्या इसे नेविगेशन में दिखाएँ?';
   @override
@@ -4773,6 +4955,12 @@ final class HindiStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'प्रति डेक। 0 कोई नया कार्ड नहीं दिखाता।';
+  @override
+  String get settingsSuspendLeeches => 'अड़ियल कार्ड स्थगित करें';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      '$lapses बार भूला गया कार्ड अड़ियल के रूप में चिह्नित होता है; यह विकल्प '
+      'उसे स्थगित भी करता है।';
   @override
   String get settingsResetAllReviews => 'सभी दोहराव रीसेट करें';
   @override
@@ -4852,6 +5040,23 @@ final class HindiStrings extends Strings {
   String get kanbanEmptyColumn => 'इस कॉलम में कोई कार्ड नहीं है';
   @override
   String get kanbanEditCard => 'कार्ड संपादित करें';
+  @override
+  String get kanbanSetLimit => 'कार्ड सीमा तय करें…';
+  @override
+  String get kanbanClearLimit => 'सीमा हटाएँ';
+  @override
+  String get kanbanLimitHint => 'कॉलम में कार्डों की अधिकतम संख्या';
+  @override
+  String get kanbanCollapseColumn => 'कॉलम समेटें';
+  @override
+  String get kanbanExpandColumn => 'कॉलम फैलाएँ';
+  @override
+  String get kanbanUnsorted => 'कॉलम के बिना';
+  @override
+  String get kanbanQueryNoColumns =>
+      'बोर्ड के कॉलम तय करने के लिए frontmatter में columns: सूची जोड़ें।';
+  @override
+  String kanbanQueryEmpty(String tag) => 'अभी किसी नोट पर #$tag टैग नहीं है';
   @override
   String taskLinkOpenTooltip(String path) => '$path खोलें';
   @override

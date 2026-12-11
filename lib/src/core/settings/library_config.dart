@@ -92,6 +92,7 @@ final class LibraryConfig {
     this.newItemLocation = NewItemLocation.openNoteFolder,
     this.indentWidth = defaultIndentWidth,
     this.newCardsPerDay = defaultNewCardsPerDay,
+    this.suspendLeeches = false,
     this.editorToolbar = '',
     this.findOptions = '',
     this.convertHtmlOnPaste = false,
@@ -289,6 +290,10 @@ final class LibraryConfig {
   /// #533).
   final int newCardsPerDay;
 
+  /// Whether a card forgotten too often (a leech) is suspended as it is
+  /// marked (default off, #1484).
+  final bool suspendLeeches;
+
   /// The arranged editor toolbar; empty means the shipped one.
   final String editorToolbar;
 
@@ -421,6 +426,7 @@ final class LibraryConfig {
     NewItemLocation? newItemLocation,
     int? indentWidth,
     int? newCardsPerDay,
+    bool? suspendLeeches,
     String? editorToolbar,
     String? findOptions,
     bool? convertHtmlOnPaste,
@@ -483,6 +489,7 @@ final class LibraryConfig {
       newItemLocation: newItemLocation ?? this.newItemLocation,
       indentWidth: indentWidth ?? this.indentWidth,
       newCardsPerDay: newCardsPerDay ?? this.newCardsPerDay,
+      suspendLeeches: suspendLeeches ?? this.suspendLeeches,
       editorToolbar: editorToolbar ?? this.editorToolbar,
       findOptions: findOptions ?? this.findOptions,
       convertHtmlOnPaste: convertHtmlOnPaste ?? this.convertHtmlOnPaste,
@@ -642,6 +649,7 @@ final class LibraryConfig {
         newItemLocation == other.newItemLocation &&
         indentWidth == other.indentWidth &&
         newCardsPerDay == other.newCardsPerDay &&
+        suspendLeeches == other.suspendLeeches &&
         editorToolbar == other.editorToolbar &&
         findOptions == other.findOptions &&
         convertHtmlOnPaste == other.convertHtmlOnPaste &&

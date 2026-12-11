@@ -389,7 +389,7 @@ void main() {
       debugDefaultTargetPlatformOverride = TargetPlatform.linux;
       final theme = buildAppTheme(_gruvbox, Brightness.light);
       expect(theme.snackBarTheme.behavior, SnackBarBehavior.floating);
-      expect(theme.snackBarTheme.width, 360);
+      expect(theme.snackBarTheme.width, 520);
     });
 
     test('a phone keeps the Material bar', () {

@@ -292,4 +292,98 @@ void main() {
     expect(mergeReviewJson(base: null, local: '{', remote: json({})), isNull);
     expect(mergeReviewJson(base: null, local: json({}), remote: '[]'), isNull);
   });
+
+  group('suspended and buried cards (#1484)', () {
+    Map<String, Object?> suspended(int interval, String at, String held) => {
+      ...card(interval, at),
+      'suspended': true,
+      'held': held,
+    };
+    Map<String, Object?> resumed(int interval, String at, String held) => {
+      ...card(interval, at),
+      'held': held,
+    };
+    Map<String, Object?> only(
+      String note,
+      String key,
+      Map<String, Object?> c,
+    ) => {
+      note: {key: c},
+    };
+
+    test('a card only one side suspended takes that side', () {
+      final merged = mergeReviewJson(
+        base: json(only('a.md', 'x', card(1, earlier))),
+        local: json(only('a.md', 'x', suspended(1, earlier, early))),
+        remote: json(only('a.md', 'x', card(1, earlier))),
+      );
+      expect(parsed(merged), only('a.md', 'x', suspended(1, earlier, early)));
+    });
+
+    test('suspended on one device and graded on the other keeps both', () {
+      for (final localHolds in [true, false]) {
+        final held = suspended(1, earlier, early);
+        final graded = card(9, late);
+        final merged = mergeReviewJson(
+          base: json(only('a.md', 'x', card(1, earlier))),
+          local: json(only('a.md', 'x', localHolds ? held : graded)),
+          remote: json(only('a.md', 'x', localHolds ? graded : held)),
+        );
+        expect(
+          parsed(merged),
+          only('a.md', 'x', {...graded, 'suspended': true, 'held': early}),
+          reason: 'local holds: $localHolds',
+        );
+      }
+    });
+
+    test('the later hold wins: a resume after a suspend lifts it', () {
+      for (final localResumes in [true, false]) {
+        final suspend = suspended(1, earlier, early);
+        final resume = resumed(1, earlier, late);
+        final merged = mergeReviewJson(
+          base: json(only('a.md', 'x', card(1, earlier))),
+          local: json(only('a.md', 'x', localResumes ? resume : suspend)),
+          remote: json(only('a.md', 'x', localResumes ? suspend : resume)),
+        );
+        expect(parsed(merged), only('a.md', 'x', resume));
+      }
+    });
+
+    test('a hold the grade of the later review lacks still stands', () {
+      // Suspended after the grade on the other device: the hold is newer
+      // than the review, whichever file is read first.
+      final merged = mergeReviewJson(
+        base: null,
+        local: json(only('a.md', 'x', card(9, late))),
+        remote: json(only('a.md', 'x', suspended(1, early, late))),
+      );
+      expect(
+        parsed(merged),
+        only('a.md', 'x', {...card(9, late), 'suspended': true, 'held': late}),
+      );
+    });
+
+    test('a held new card and a graded one: the grade, the hold kept', () {
+      final held = {
+        ...card(0, '1970-01-01T00:00:00.000Z'),
+        'new': true,
+        'buried': '2026-10-14',
+        'held': early,
+      };
+      final merged = mergeReviewJson(
+        base: null,
+        local: json(only('a.md', 'x', held)),
+        remote: json(only('a.md', 'x', card(1, late))),
+      );
+      expect(
+        parsed(merged),
+        only('a.md', 'x', {
+          ...card(1, late),
+          'buried': '2026-10-14',
+          'held': early,
+        }),
+      );
+    });
+  });
 }

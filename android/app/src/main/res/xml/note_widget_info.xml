@@ -12,4 +12,5 @@
     android:previewLayout="@layout/widget_note"
     android:configure="dev.niman.niman.NoteWidgetConfig"
     android:resizeMode="horizontal|vertical"
+    android:widgetFeatures="reconfigurable"
     android:widgetCategory="home_screen" />

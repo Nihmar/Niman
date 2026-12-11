@@ -1,4 +1,5 @@
 import 'package:niman/src/kanban/kanban_column.dart';
+import 'package:niman/src/kanban/kanban_settings.dart';
 
 /// A kanban board read from a note's text (#1154): its columns in the
 /// file's order, and the facts the byte-stable edits need.
@@ -15,6 +16,7 @@ final class KanbanBoard {
     required this.settingsLine,
     required this.frontmatterEnd,
     required this.lineEnding,
+    this.settings = KanbanSettings.none,
   }) : lines = List<String>.unmodifiable(lines);
 
   /// The note's lines, `text.split('\n')`: a CRLF note's lines keep their
@@ -41,6 +43,10 @@ final class KanbanBoard {
   /// The note's dominant line ending, `\n` or `\r\n`: the one new lines are
   /// written with.
   final String lineEnding;
+
+  /// What the frontmatter says of the columns: limits and collapsed ones
+  /// (#1489).
+  final KanbanSettings settings;
 
   /// Whether the note ends with Obsidian's settings footer.
   bool get hasSettings => settingsLine != null;

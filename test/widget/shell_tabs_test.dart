@@ -145,6 +145,99 @@ void main() {
     expect(find.byType(NoteView), findsNothing);
   });
 
+  // #1452: the tab closed by mistake comes back, from the tab menu and from
+  // the palette, where the note was left; a note gone since is skipped.
+  testWidgets('Reopen closed tab brings the last closed back (#1452)', (
+    tester,
+  ) async {
+    await pumpShell(tester);
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+    await ctrlClick(tester, noteRow('beta.md'));
+    await ctrlClick(tester, noteRow('gamma.md'));
+    await tester.tap(find.byKey(const Key('note-tab-close-2')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('note-tab-close-1')));
+    await settle(tester);
+    expect(tabs(), ['alpha.md']);
+
+    Future<void> menuReopen() async {
+      await tester.tap(
+        find.byKey(const Key('note-tab-0')),
+        buttons: kSecondaryButton,
+      );
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('tab-menu-reopenClosed')));
+      await settle(tester);
+    }
+
+    await menuReopen();
+    expect(tabs(), ['alpha.md', 'beta.md']);
+    expect(controller.workspace.activePath, 'beta.md');
+
+    // The palette runs the same command; gamma is gone from the library.
+    await controller.delete('gamma.md');
+    await settle(tester);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyP);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+    await settle(tester);
+    await tester.enterText(
+      find.byKey(const Key('palette-field')),
+      'reopen closed',
+    );
+    await settle(tester);
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await settle(tester);
+    expect(tabs(), ['alpha.md', 'beta.md'], reason: 'nothing left to reopen');
+    expect(controller.workspace.closedTabs.isEmpty, isTrue);
+  });
+
+  // #1454: the tab's menu does to its note what the tree row's does.
+  testWidgets('a tab’s menu pins, duplicates and deletes its note (#1454)', (
+    tester,
+  ) async {
+    await pumpShell(tester);
+    tester.view.physicalSize = const Size(1400, 2400);
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+
+    Future<void> choose(String key) async {
+      await tester.tap(
+        find.byKey(const Key('note-tab-0')),
+        buttons: kSecondaryButton,
+      );
+      await settle(tester);
+      await tester.tap(find.byKey(Key('tab-menu-note-$key')));
+      await settle(tester);
+    }
+
+    await choose('pin');
+    expect((await controller.find('alpha.md'))!.pinned, isTrue);
+
+    await choose('duplicate');
+    expect(await controller.find('alpha_1.md'), isNotNull);
+
+    await choose('delete');
+    expect(await controller.find('alpha.md'), isNull);
+    expect(tabs(), isEmpty, reason: 'the tab went with its note');
+  });
+
+  // #1458: Ctrl+Shift+R shows the note on screen in the tree again.
+  testWidgets('Ctrl+Shift+R reveals the note in a hidden tree', (tester) async {
+    await pumpShell(tester);
+    await tester.tap(noteRow('alpha.md'));
+    await settle(tester);
+    await press(tester, LogicalKeyboardKey.keyB);
+    expect(noteRow('alpha.md'), findsNothing, reason: 'the sidebar is hidden');
+
+    await press(tester, LogicalKeyboardKey.keyR, shift: true);
+
+    expect(noteRow('alpha.md'), findsOne);
+  });
+
   testWidgets('Ctrl+Tab and Ctrl+Shift+Tab go round the tabs', (tester) async {
     await pumpShell(tester);
     await tester.tap(noteRow('alpha.md'));

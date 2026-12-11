@@ -18,6 +18,7 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.searchNextHit ||
   AppCommand.searchPreviousHit ||
   AppCommand.focusSearch ||
+  AppCommand.renameTag ||
   AppCommand.tabSearch => LibraryFeature.search,
   AppCommand.quickNote || AppCommand.tabQuickNote => LibraryFeature.quickNote,
   AppCommand.captureWebPage ||
@@ -41,6 +42,7 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.deckColumns ||
   AppCommand.deckReset ||
   AppCommand.makeFlashcards ||
+  AppCommand.highlightCards ||
   AppCommand.tabStudy => LibraryFeature.kindFlashcards,
   AppCommand.newKanban => LibraryFeature.kindKanban,
   AppCommand.recognizeText => LibraryFeature.ocr,
@@ -115,6 +117,7 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.tabFiles ||
   AppCommand.tabSettings ||
   AppCommand.markdownCheck ||
+  AppCommand.reopenClosedTab ||
   AppCommand.revealInTree => null,
 };
 

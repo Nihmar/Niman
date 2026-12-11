@@ -381,6 +381,7 @@ abstract base class Strings {
   String get shortcutNewAudio;
   String get shortcutToggleSidebar;
   String get shortcutCloseTab;
+  String get shortcutReopenTab;
   String get shortcutNextTab;
   String get shortcutPreviousTab;
   String get shortcutNoteBack;
@@ -775,6 +776,13 @@ abstract base class Strings {
   String get replaceCancel;
   String get replaceUnavailable;
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  String get replaceContainsHint;
+  String get replaceRegexHint;
+  String replaceRegexInvalid(String message);
+
+  String get replaceRegexEmpty;
+  String replaceScopeCapped(int count);
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   String get findInNoteTooltip;
@@ -803,6 +811,27 @@ abstract base class Strings {
   /// The last row of a tag's note list when the tag has more notes than
   /// the list shows (T-M6-01).
   String tagsNotesCapped(int limit);
+
+  // Renaming and merging a tag (#1459).
+  String get tagRenameTitle;
+  String get tagRenameField;
+  String tagRenameCount(int notes);
+  String tagRenameMerge(String tag);
+  String get tagRenameMergeAction;
+  String get tagRenameInvalid;
+  String tagRenameDone(String tag, int notes);
+  String tagRenameFailed(int failed);
+
+  // Following a renamed heading in the links to it (#1460).
+  String headingLinksOffer(String from, String to, int notes);
+  String headingLinksOfferMany(int headings, int notes);
+  String get headingLinksUpdate;
+  String headingLinksDone(int notes);
+
+  // Unlinked mentions of a note (#1461).
+  String get unlinkedMentionsTitle;
+  String get unlinkedMentionsEmpty;
+  String get unlinkedMentionsLink;
 
   // Link navigation (T-M3-07).
   String get unresolvedLinkTitle;
@@ -1155,6 +1184,7 @@ abstract base class Strings {
   String get tabCloseOthers;
   String get tabCloseToRight;
   String get copyPathAction;
+  String get copyAsWikilinkAction;
   String get sidePanelTooltip;
   String get historyAllVersions;
   String get commandPaletteTitle;
@@ -1187,6 +1217,11 @@ abstract base class Strings {
   String get journalDayStartTitle;
   String get journalDayStartSubtitle;
   String get journalRecent;
+  String journalStreak(int days);
+  String get journalOnThisDay;
+  String get journalWeeklyReview;
+  String get journalTasksDone;
+  String get journalWeekEmpty;
   String get journalNoEntry;
   String get journalOpenEntry;
   String get journalNewEntry;
@@ -1236,6 +1271,18 @@ abstract base class Strings {
 
   /// A Notion export that could not be imported (#381).
   String get notionImportFailed;
+  String get icsImportTitle;
+  String get icsExportTitle;
+  String icsImported(int count);
+  String icsDuplicates(int count);
+  String icsExpanded(int events, int lines);
+  String icsUnsupported(int count);
+  String icsSkipped(int count);
+  String get icsImportFailed;
+  String icsExported(int count);
+  String get icsExportAll;
+  String get icsExportRange;
+  String get icsExportQuestion;
   String dropRejected(String names);
   String importFolderTitle(String name);
   String importFolderBody(int count);
@@ -1325,6 +1372,7 @@ abstract base class Strings {
   String get exportFormatMarkdown;
   String get exportFormatHtml;
   String get exportFolderTitle;
+  String get exportSelectionName;
   String get exportLibraryTitle;
   String get exportNoteTitle;
   String get exportNoteOpenOne;
@@ -1485,6 +1533,8 @@ abstract base class Strings {
 
   // Trash (M1).
   String get trashEmpty;
+  String get trashFilterHint;
+  String get trashNoMatches;
   String get trashEmptyAction;
   String get trashEmptyConfirm;
   String trashDeleteConfirm(String name);
@@ -1603,6 +1653,15 @@ abstract base class Strings {
   String historyKept(int kept, int limit);
   String get historyBaseKept;
   String get historyOff;
+  String get historyKeepAction;
+  String get historyKeepTitle;
+  String historyKeptDone(String name);
+  String get historyReasonKept;
+  String get historyKeptRelease;
+  String get historyCompareTooltip;
+  String get historyCompareAction;
+  String get historyComparePick;
+  String get historyCompareVersionsSubtitle;
   String get historyLoadFailed;
   String get historyCompareSubtitle;
   String get historyTabChanges;
@@ -1685,6 +1744,12 @@ abstract base class Strings {
   String get syncUrlLabel;
   String get syncUrlRequired;
   String get syncUrlHint;
+  String get syncBackendWebdav;
+  String get syncBackendFolder;
+  String get syncFolderLabel;
+  String get syncFolderChoose;
+  String get syncFolderHint;
+  String get syncFolderRequired;
   String get syncHttpWarning;
   String get syncUserLabel;
   String get syncUserHint;
@@ -2583,6 +2648,20 @@ abstract base class Strings {
   String get flashcardsRepeatedTip;
   String get flashcardsEmpty;
   String get flashcardsEditCard;
+  String get highlightCardsAction;
+  String get highlightCardsCommand;
+  String get highlightCardsTitle;
+  String get highlightCardsCategory;
+  String get highlightCardsExisting;
+  String highlightCardsDone(int made, int already, String deck);
+  String get highlightCardsNotDeck;
+  String get highlightCardsNone;
+  String get flashcardsSuspend;
+  String get flashcardsResume;
+  String get flashcardsBury;
+  String get flashcardsSuspended;
+  String get flashcardsBuried;
+  String get flashcardsLeech;
   String get flashcardsSentence;
   String get flashcardsEditNote;
   String flashcardsKindRows(int count);
@@ -2619,10 +2698,18 @@ abstract base class Strings {
   String get tabStudy;
   String get studyEmpty;
   String get studyEmptyHint;
+  String get studyStatsTitle;
+  String get studyStatsForecast;
+  String get studyStatsReviewed;
+  String studyStatsRetention(int percent);
+  String studyStatsStreak(int days);
+  String get studyStatsToday;
   String get studyOfferBody;
   String get studyOfferAction;
   String get settingsNewCardsPerDay;
   String get settingsNewCardsPerDayHint;
+  String get settingsSuspendLeeches;
+  String settingsSuspendLeechesHint(int lapses);
   String get settingsResetAllReviews;
   String get resetAllReviewsTitle;
   String get resetAllReviewsBody;
@@ -2666,6 +2753,15 @@ abstract base class Strings {
   String get kanbanLongPressHint;
   String get kanbanEmptyColumn;
   String get kanbanEditCard;
+  // Limits, collapsed columns and a board over a tag query (#1489).
+  String get kanbanSetLimit;
+  String get kanbanClearLimit;
+  String get kanbanLimitHint;
+  String get kanbanCollapseColumn;
+  String get kanbanExpandColumn;
+  String get kanbanUnsorted;
+  String get kanbanQueryNoColumns;
+  String kanbanQueryEmpty(String tag);
 
   String taskLinkOpenTooltip(String path);
   String get tasksForNoteTitle;

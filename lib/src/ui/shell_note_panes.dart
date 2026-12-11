@@ -288,6 +288,7 @@ final class ShellNotePanes {
             if (root != null) workspace.remember(relPath(path, root), memento);
           },
           onEditedNoteClosed: noteActions.tidyClosed,
+          onLoaded: noteActions.headingRenames.loaded,
           onShowEditor: shown.showEditor,
           // No typewriter switch in the phone's status row: it has no room
           // left for one. Settings and the Search tab's commands reach it.
@@ -487,7 +488,10 @@ final class ShellNotePanes {
                         : null,
                     options: settings.editor.noteOptions,
                     onToggleTypewriter: settings.toggleTypewriter,
-                    onLoaded: workspace.noteLoaded,
+                    onLoaded: (path, length, text) {
+                      workspace.noteLoaded(path, length);
+                      noteActions.headingRenames.loaded(path, length, text);
+                    },
                     onEditedNoteClosed: noteActions.tidyClosed,
                     onShowEditor: shown.showEditorOf,
                     // The kind toggles and ⋮ sit at the end of the note's

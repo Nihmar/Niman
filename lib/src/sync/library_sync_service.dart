@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/background_time.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/sync/conflict_texts.dart';
+import 'package:niman/src/sync/local/local_destination.dart';
+import 'package:niman/src/sync/local/local_folder_server.dart';
 import 'package:niman/src/sync/network_monitor.dart';
 import 'package:niman/src/sync/reconcile.dart';
 import 'package:niman/src/sync/sync_engine.dart';
@@ -253,6 +255,12 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
     final trimmed = text.trim();
     final uri = Uri.tryParse(trimmed);
     if (uri == null) return (url: null, reason: 'not a URL');
+    // A folder on this device, synced by another tool (#1493).
+    if (uri.scheme == 'file') {
+      return localFolderPath(trimmed) == null
+          ? (url: null, reason: 'not a folder')
+          : (url: uri, reason: '');
+    }
     if (uri.scheme != 'http' && uri.scheme != 'https') {
       return (url: null, reason: 'needs http:// or https://');
     }
@@ -279,8 +287,28 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
         detail: parsed.reason,
       );
     }
-    final secret = password ?? await secrets.read(root) ?? '';
+    var secret = password ?? await secrets.read(root) ?? '';
     final clock = Stopwatch()..start();
+    // A folder is tested through the server it is served by, as it is synced.
+    LocalFolderServer? served;
+    var target = uri;
+    var user = username.trim();
+    final folder = localFolderPath(uri.toString());
+    if (folder != null) {
+      try {
+        served = await LocalFolderServer.start(folder);
+      } on LocalFolderMissing catch (e) {
+        _log.warning('test: $e');
+        return SyncTestResult(
+          outcome: SyncTestOutcome.notFound,
+          elapsedMs: clock.elapsedMilliseconds,
+          detail: '$e',
+        );
+      }
+      target = served.url;
+      user = localFolderUser;
+      secret = served.password;
+    }
     final trust = trustedFingerprint == null
         ? 'no trusted certificate'
         : 'a trusted certificate';
@@ -289,12 +317,7 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
       '${uri.path}, ${username.isEmpty ? 'no user' : 'user set'}, '
       '${password == null ? 'stored password' : 'typed password'}, $trust',
     );
-    final client = _testClient(
-      uri,
-      username.trim(),
-      secret,
-      trustedFingerprint,
-    );
+    final client = _testClient(target, user, secret, trustedFingerprint);
     try {
       final capabilities = await probeWebDav(client, now: _now);
       final result = SyncTestResult(
@@ -330,6 +353,7 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
       );
     } finally {
       client.close();
+      await served?.close();
     }
   }
 
@@ -560,6 +584,7 @@ final class LibrarySyncService extends ChangeNotifier implements SyncService {
     if (_disposed) return;
     _disposed = true;
     scheduler.dispose();
+    unawaited(engine.close());
     unawaited(_changes.close());
     super.dispose();
   }

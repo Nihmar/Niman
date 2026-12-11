@@ -697,6 +697,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Затвори ја тековната белешка';
   @override
+  String get shortcutReopenTab => 'Повторно отвори го затворениот јазичок';
+  @override
   String get shortcutNextTab => 'Следна отворена белешка';
   @override
   String get shortcutPreviousTab => 'Претходна отворена белешка';
@@ -1115,6 +1117,24 @@ final class MacedonianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Заменувањето моментално не е достапно';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'се заменува секое појавување на текстот, и во рамки на зборови';
+  @override
+  String get replaceRegexHint =>
+      r'изразот се чита ред по ред; $1 вметнува група';
+  @override
+  String replaceRegexInvalid(String message) => 'Неважечки израз: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Изразот може да не се совпаѓа со никаков текст и би заменувал '
+      'насекаде: нека совпаѓа со некој текст';
+  @override
+  String replaceScopeCapped(int count) =>
+      'во првите $count пронајдени белешки: прегледот запира таму, замената '
+      'ги опфаќа сите белешки';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override
@@ -1164,6 +1184,51 @@ final class MacedonianStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Се наведуваат само првите $limit — барајте ја ознаката за да '
       'сузите';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Преименувај ознака';
+  @override
+  String get tagRenameField => 'Ново име';
+  @override
+  String tagRenameCount(int notes) => 'Ќе се препишат белешки: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag веќе постои: двете ознаки ќе се спојат';
+  @override
+  String get tagRenameMergeAction => 'Спои';
+  @override
+  String get tagRenameInvalid =>
+      'Ознаката се состои од букви, цифри, _ и -, со / меѓу деловите';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Преименувано во #$tag во белешки: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (не можеше да се запишат: $failed)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Насловот "$from" сега е "$to": да се ажурираат врските во белешки: '
+      '$notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Преименувани наслови ($headings): да се ажурираат врските во белешки: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Ажурирај врски';
+  @override
+  String headingLinksDone(int notes) =>
+      'Врските се ажурирани во белешки: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Спомнувања без врска';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ниедна друга белешка не ја спомнува оваа без врска';
+  @override
+  String get unlinkedMentionsLink => 'Поврзи';
 
   // Link navigation (T-M3-07).
   @override
@@ -1873,6 +1938,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get copyPathAction => 'Копирај патека';
   @override
+  String get copyAsWikilinkAction => 'Копирај како wikilink';
+  @override
   String get sidePanelTooltip => 'Прикажи или скриј го страничниот панел';
   @override
   String get historyAllVersions => 'Сите верзии';
@@ -1946,6 +2013,16 @@ final class MacedonianStrings extends Strings {
       'Доцна легнуваш? Во 04:00 ноќта останува на претходниот ден';
   @override
   String get journalRecent => 'Неодамнешни';
+  @override
+  String journalStreak(int days) => 'Серија во денови: $days';
+  @override
+  String get journalOnThisDay => 'На овој ден';
+  @override
+  String get journalWeeklyReview => 'Неделен преглед';
+  @override
+  String get journalTasksDone => 'Завршени задачи';
+  @override
+  String get journalWeekEmpty => 'Ништо оваа недела';
   @override
   String get journalNoEntry => 'Нема запис за овој ден';
   @override
@@ -2045,6 +2122,32 @@ final class MacedonianStrings extends Strings {
   String get notionImportTitle => 'Увези извоз од Notion';
   @override
   String get notionImportFailed => 'Извозот од Notion не можеше да се увезе';
+  @override
+  String get icsImportTitle => 'Увези настани од .ics датотека';
+  @override
+  String get icsExportTitle => 'Извези настани како .ics датотека';
+  @override
+  String icsImported(int count) => 'Увезени настани: $count';
+  @override
+  String icsDuplicates(int count) => 'Веќе во календарот: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Повторливи настани запишани ден по ден: $events, како $lines настани';
+  @override
+  String icsUnsupported(int count) =>
+      'Повторливи настани само на првиот ден: $count';
+  @override
+  String icsSkipped(int count) => 'Испуштени: $count';
+  @override
+  String get icsImportFailed => 'Таа датотека не можеше да се увезе';
+  @override
+  String icsExported(int count) => 'Извезени настани: $count';
+  @override
+  String get icsExportAll => 'Сите настани';
+  @override
+  String get icsExportRange => 'Избери период…';
+  @override
+  String get icsExportQuestion => 'Кои настани да се извезат?';
   @override
   String dropRejected(String names) =>
       'Тука се отвораат само Markdown датотеки, EPUB книги и папки: $names';
@@ -2224,6 +2327,8 @@ final class MacedonianStrings extends Strings {
   String exportFailed(Object error) => 'Извозот не успеа: $error';
   @override
   String get exportFolderTitle => 'Извези папка…';
+  @override
+  String get exportSelectionName => 'Избор';
   @override
   String get exportLibraryTitle => 'Извези библиотека…';
   @override
@@ -2504,6 +2609,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get trashEmpty => 'Корпата е празна';
   @override
+  String get trashFilterHint => 'Филтрирај по име';
+  @override
+  String get trashNoMatches => 'Нема совпаѓања';
+  @override
   String get trashEmptyAction => 'Испразни корпа';
   @override
   String get trashEmptyConfirm =>
@@ -2714,6 +2823,25 @@ final class MacedonianStrings extends Strings {
       'Историјата е исклучена за оваа библиотека '
       '(Поставки, Корпа и хронологија).';
   @override
+  String get historyKeepAction => 'Задржи ја оваа верзија…';
+  @override
+  String get historyKeepTitle => 'Задржи ја верзијата како';
+  @override
+  String historyKeptDone(String name) => 'Задржано како "$name"';
+  @override
+  String get historyReasonKept => 'задржано рачно';
+  @override
+  String get historyKeptRelease => 'Престани да задржуваш';
+  @override
+  String get historyCompareTooltip => 'Спореди две верзии';
+  @override
+  String get historyCompareAction => 'Спореди';
+  @override
+  String get historyComparePick => 'Изберете две верзии за споредба';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Што се променило од постарата до поновата верзија';
+  @override
   String get historyLoadFailed => 'Не може да се прочита историјата';
   @override
   String get historyCompareSubtitle => 'Споредено со тековната верзија';
@@ -2900,6 +3028,21 @@ final class MacedonianStrings extends Strings {
   String get syncUrlHint =>
       'Папката мора да постои. Копирајте ја адресата како што ја '
       'прикажува серверот.';
+  @override
+  String get syncBackendWebdav => 'WebDAV сервер';
+  @override
+  String get syncBackendFolder => 'Локална папка';
+  @override
+  String get syncFolderLabel => 'Папка';
+  @override
+  String get syncFolderChoose => 'Избери папка…';
+  @override
+  String get syncFolderHint =>
+      'Папка на овој уред што друга алатка ја одржува синхронизирана — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Библиотеката се '
+      'синхронизира со неа како со сервер.';
+  @override
+  String get syncFolderRequired => 'Прво изберете папка';
   @override
   String get syncHttpWarning =>
       'Нешифрирана врска: во ред е преку VPN или во локална '
@@ -4771,6 +4914,36 @@ final class MacedonianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Уреди картичка';
   @override
+  String get highlightCardsAction => 'Направи картичка';
+  @override
+  String get highlightCardsCommand =>
+      'Направи картички од означеното во оваа книга…';
+  @override
+  String get highlightCardsTitle => 'Картички од означеното';
+  @override
+  String get highlightCardsCategory => 'Категорија на шпилот';
+  @override
+  String get highlightCardsExisting => 'Постоечки шпил…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Направени картички: $made · веќе постоеја: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Таа белешка не е шпил со картички';
+  @override
+  String get highlightCardsNone => 'Нема означено за картички';
+  @override
+  String get flashcardsSuspend => 'Суспендирај ја картичката';
+  @override
+  String get flashcardsResume => 'Продолжи ја картичката';
+  @override
+  String get flashcardsBury => 'Одложи до утре';
+  @override
+  String get flashcardsSuspended => 'Суспендирана';
+  @override
+  String get flashcardsBuried => 'Одложена';
+  @override
+  String get flashcardsLeech => 'Пиявица';
+  @override
   String get flashcardsSentence => 'Реченица';
   @override
   String get flashcardsEditNote =>
@@ -4849,6 +5022,19 @@ final class MacedonianStrings extends Strings {
   @override
   String get studyEmptyHint => 'Белешка со type: flashcard е шпил картички.';
   @override
+  String get studyStatsTitle => 'Статистика';
+  @override
+  String get studyStatsForecast => 'За повторување во следните 14 дена';
+  @override
+  String get studyStatsReviewed =>
+      'Картички последен пат повторени во последните 14 дена';
+  @override
+  String studyStatsRetention(int percent) => 'Запомнето: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Серија во денови: $days';
+  @override
+  String get studyStatsToday => 'Денес';
+  @override
   String get studyOfferBody =>
       'Учење ги прикажува вашите шпилови. Да се прикаже во навигацијата?';
   @override
@@ -4858,6 +5044,12 @@ final class MacedonianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'По шпил. 0 не прикажува нови картички.';
+  @override
+  String get settingsSuspendLeeches => 'Суспендирај ги пиявиците';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Картичка заборавена $lapses пати се означува како пиявица; оваа опција '
+      'ја и суспендира.';
   @override
   String get settingsResetAllReviews => 'Ресетирај ги сите повторувања';
   @override
@@ -4940,6 +5132,25 @@ final class MacedonianStrings extends Strings {
   String get kanbanEmptyColumn => 'Нема картички во оваа колона';
   @override
   String get kanbanEditCard => 'Уреди картичка';
+  @override
+  String get kanbanSetLimit => 'Постави ограничување на картички…';
+  @override
+  String get kanbanClearLimit => 'Отстрани го ограничувањето';
+  @override
+  String get kanbanLimitHint => 'Најмногу картички во колоната';
+  @override
+  String get kanbanCollapseColumn => 'Собери ја колоната';
+  @override
+  String get kanbanExpandColumn => 'Рашири ја колоната';
+  @override
+  String get kanbanUnsorted => 'Без колона';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Додајте список columns: во frontmatter за да ги определите колоните '
+      'на таблата.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Сè уште нема белешка со ознаката #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Отвори $path';
   @override

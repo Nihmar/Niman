@@ -65,13 +65,13 @@ void main() {
   bool noteTypewriter(WidgetTester tester) =>
       tester.widget<NoteView>(find.byType(NoteView)).options.typewriter;
 
-  testWidgets('Ctrl+Shift+T and the note’s switch turn it for the library', (
+  testWidgets('Ctrl+Shift+Y and the note’s switch turn it for the library', (
     tester,
   ) async {
     await pumpAt(tester, const Size(1400, 900));
     expect(noteTypewriter(tester), isFalse);
 
-    await press(tester, LogicalKeyboardKey.keyT, shift: true);
+    await press(tester, LogicalKeyboardKey.keyY, shift: true);
     expect(noteTypewriter(tester), isTrue);
     expect(await controller.typewriter, isTrue);
     // The note hands its status row the switch (typewriter_test).
@@ -98,12 +98,12 @@ void main() {
   testWidgets('beside Zen: neither touches the other, and in Zen the key '
       'still switches it', (tester) async {
     await pumpAt(tester, const Size(1400, 900));
-    await press(tester, LogicalKeyboardKey.keyT, shift: true);
+    await press(tester, LogicalKeyboardKey.keyY, shift: true);
 
     await press(tester, LogicalKeyboardKey.f11, control: false);
     expect(find.byKey(const Key('zen-title-bar')), findsOne);
     expect(noteTypewriter(tester), isTrue);
-    await press(tester, LogicalKeyboardKey.keyT, shift: true);
+    await press(tester, LogicalKeyboardKey.keyY, shift: true);
     expect(noteTypewriter(tester), isFalse);
     expect(find.byKey(const Key('zen-title-bar')), findsOne);
 

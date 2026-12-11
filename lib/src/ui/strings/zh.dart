@@ -643,6 +643,8 @@ final class ChineseStrings extends Strings {
   @override
   String get shortcutCloseTab => '关闭当前笔记';
   @override
+  String get shortcutReopenTab => '重新打开已关闭的标签页';
+  @override
   String get shortcutNextTab => '下一个打开的笔记';
   @override
   String get shortcutPreviousTab => '上一个打开的笔记';
@@ -1039,6 +1041,18 @@ final class ChineseStrings extends Strings {
   @override
   String get replaceUnavailable => '替换功能当前不可用';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint => '替换文本的每一处出现，包括单词内部';
+  @override
+  String get replaceRegexHint => r'表达式逐行读取；$1 插入一个分组';
+  @override
+  String replaceRegexInvalid(String message) => '不是有效的表达式：$message';
+
+  @override
+  String get replaceRegexEmpty => '该表达式可能不匹配任何文本，会在所有位置替换：请让它匹配一些文本';
+  @override
+  String replaceScopeCapped(int count) => '在找到的前 $count 篇笔记中：预览到此为止，替换会涉及每一篇笔记';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => '在笔记中查找';
@@ -1084,6 +1098,44 @@ final class ChineseStrings extends Strings {
   String get tagsNotesEmpty => '没有带此标签的笔记';
   @override
   String tagsNotesCapped(int limit) => '只列出前 $limit 条 — 搜索该标签以缩小范围';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => '重命名标签';
+  @override
+  String get tagRenameField => '新名称';
+  @override
+  String tagRenameCount(int notes) => '将改写 $notes 篇笔记';
+  @override
+  String tagRenameMerge(String tag) => '#$tag 已存在：两个标签将被合并';
+  @override
+  String get tagRenameMergeAction => '合并';
+  @override
+  String get tagRenameInvalid => '标签由字母、数字、_ 和 - 组成，层级之间用 / 分隔';
+  @override
+  String tagRenameDone(String tag, int notes) => '已在 $notes 篇笔记中重命名为 #$tag';
+  @override
+  String tagRenameFailed(int failed) => '（$failed 篇无法写入）';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      '标题“$from”已改为“$to”：是否更新 $notes 篇笔记中的链接？';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '已重命名 $headings 个标题：是否更新 $notes 篇笔记中的链接？';
+  @override
+  String get headingLinksUpdate => '更新链接';
+  @override
+  String headingLinksDone(int notes) => '已更新 $notes 篇笔记中的链接';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => '未链接的提及';
+  @override
+  String get unlinkedMentionsEmpty => '没有其他笔记未加链接地提到本笔记';
+  @override
+  String get unlinkedMentionsLink => '加链接';
 
   // Link navigation (T-M3-07).
   @override
@@ -1712,6 +1764,8 @@ final class ChineseStrings extends Strings {
   @override
   String get copyPathAction => '复制路径';
   @override
+  String get copyAsWikilinkAction => '复制为维基链接';
+  @override
   String get sidePanelTooltip => '显示或隐藏侧边栏';
   @override
   String get historyAllVersions => '所有版本';
@@ -1778,6 +1832,16 @@ final class ChineseStrings extends Strings {
   String get journalDayStartSubtitle => '熬夜？设为 04:00 时，深夜仍算前一天';
   @override
   String get journalRecent => '最近';
+  @override
+  String journalStreak(int days) => '连续天数：$days';
+  @override
+  String get journalOnThisDay => '往年今日';
+  @override
+  String get journalWeeklyReview => '每周回顾';
+  @override
+  String get journalTasksDone => '已完成的任务';
+  @override
+  String get journalWeekEmpty => '本周没有内容';
   @override
   String get journalNoEntry => '这一天没有条目';
   @override
@@ -1864,6 +1928,30 @@ final class ChineseStrings extends Strings {
   String get notionImportTitle => '导入 Notion 导出';
   @override
   String get notionImportFailed => '无法导入 Notion 导出';
+  @override
+  String get icsImportTitle => '从 .ics 文件导入事件';
+  @override
+  String get icsExportTitle => '将事件导出为 .ics 文件';
+  @override
+  String icsImported(int count) => '已导入的事件：$count';
+  @override
+  String icsDuplicates(int count) => '日历中已有：$count';
+  @override
+  String icsExpanded(int events, int lines) => '逐日写入的重复事件：$events，共 $lines 个事件';
+  @override
+  String icsUnsupported(int count) => '仅保留首日的重复事件：$count';
+  @override
+  String icsSkipped(int count) => '已略过：$count';
+  @override
+  String get icsImportFailed => '无法导入该文件';
+  @override
+  String icsExported(int count) => '已导出的事件：$count';
+  @override
+  String get icsExportAll => '所有事件';
+  @override
+  String get icsExportRange => '选择范围…';
+  @override
+  String get icsExportQuestion => '要导出哪些事件？';
   @override
   String dropRejected(String names) => '这里只能打开 Markdown 文件、EPUB 图书和文件夹：$names';
   @override
@@ -2024,6 +2112,8 @@ final class ChineseStrings extends Strings {
   String exportFailed(Object error) => '导出失败：$error';
   @override
   String get exportFolderTitle => '导出文件夹…';
+  @override
+  String get exportSelectionName => '所选内容';
   @override
   String get exportLibraryTitle => '导出库…';
   @override
@@ -2276,6 +2366,10 @@ final class ChineseStrings extends Strings {
   @override
   String get trashEmpty => '回收站是空的';
   @override
+  String get trashFilterHint => '按名称筛选';
+  @override
+  String get trashNoMatches => '没有匹配项';
+  @override
   String get trashEmptyAction => '清空回收站';
   @override
   String get trashEmptyConfirm => '这将永久删除回收站文件夹里的所有内容，包括 Niman 没有放进去的条目。';
@@ -2457,6 +2551,24 @@ final class ChineseStrings extends Strings {
   @override
   String get historyOff => '此文库的历史记录已关闭（设置，回收站和版本）。';
   @override
+  String get historyKeepAction => '保留此版本…';
+  @override
+  String get historyKeepTitle => '将此版本保留为';
+  @override
+  String historyKeptDone(String name) => '已保留为“$name”';
+  @override
+  String get historyReasonKept => '手动保留';
+  @override
+  String get historyKeptRelease => '不再保留';
+  @override
+  String get historyCompareTooltip => '比较两个版本';
+  @override
+  String get historyCompareAction => '比较';
+  @override
+  String get historyComparePick => '请选择要比较的两个版本';
+  @override
+  String get historyCompareVersionsSubtitle => '从较旧版本到较新版本的变化';
+  @override
   String get historyLoadFailed => '无法读取历史记录';
   @override
   String get historyCompareSubtitle => '与当前版本比较';
@@ -2619,6 +2731,20 @@ final class ChineseStrings extends Strings {
   String get syncUrlRequired => '输入服务器地址';
   @override
   String get syncUrlHint => '文件夹必须已存在。请按服务器显示的样子复制地址。';
+  @override
+  String get syncBackendWebdav => 'WebDAV 服务器';
+  @override
+  String get syncBackendFolder => '本地文件夹';
+  @override
+  String get syncFolderLabel => '文件夹';
+  @override
+  String get syncFolderChoose => '选择文件夹…';
+  @override
+  String get syncFolderHint =>
+      '此设备上由其他工具保持同步的文件夹——Syncthing、Dropbox、OneDrive、Google '
+      'Drive。资料库会像与服务器那样与它同步。';
+  @override
+  String get syncFolderRequired => '请先选择文件夹';
   @override
   String get syncHttpWarning => '未加密的连接：在 VPN 或本地网络中使用没有问题。';
   @override
@@ -4271,6 +4397,35 @@ final class ChineseStrings extends Strings {
   @override
   String get flashcardsEditCard => '编辑卡片';
   @override
+  String get highlightCardsAction => '制作卡片';
+  @override
+  String get highlightCardsCommand => '用本书的高亮制作卡片…';
+  @override
+  String get highlightCardsTitle => '高亮制成的卡片';
+  @override
+  String get highlightCardsCategory => '牌组类别';
+  @override
+  String get highlightCardsExisting => '现有牌组…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      '已制作的卡片：$made · 已有：$already · $deck';
+  @override
+  String get highlightCardsNotDeck => '该笔记不是卡片牌组';
+  @override
+  String get highlightCardsNone => '没有可制作卡片的高亮';
+  @override
+  String get flashcardsSuspend => '暂停卡片';
+  @override
+  String get flashcardsResume => '恢复卡片';
+  @override
+  String get flashcardsBury => '推迟到明天';
+  @override
+  String get flashcardsSuspended => '已暂停';
+  @override
+  String get flashcardsBuried => '已推迟';
+  @override
+  String get flashcardsLeech => '难记卡片';
+  @override
   String get flashcardsSentence => '句子';
   @override
   String get flashcardsEditNote => '只要问题不变，复习进度就会保留。Niman 会在笔记中改写这张卡片。';
@@ -4344,6 +4499,18 @@ final class ChineseStrings extends Strings {
   @override
   String get studyEmptyHint => '带有 type: flashcard 的笔记就是一个卡片牌组。';
   @override
+  String get studyStatsTitle => '统计';
+  @override
+  String get studyStatsForecast => '未来14天待复习';
+  @override
+  String get studyStatsReviewed => '过去14天最后一次复习的卡片';
+  @override
+  String studyStatsRetention(int percent) => '记住：$percent%';
+  @override
+  String studyStatsStreak(int days) => '连续天数：$days';
+  @override
+  String get studyStatsToday => '今天';
+  @override
   String get studyOfferBody => '学习会列出你的牌组。要在导航中显示吗？';
   @override
   String get studyOfferAction => '显示';
@@ -4351,6 +4518,11 @@ final class ChineseStrings extends Strings {
   String get settingsNewCardsPerDay => '每日新卡片';
   @override
   String get settingsNewCardsPerDayHint => '每个牌组。0 表示不显示新卡片。';
+  @override
+  String get settingsSuspendLeeches => '暂停难记卡片';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      '忘记 $lapses 次的卡片会被标记为难记卡片；此选项还会将其暂停。';
   @override
   String get settingsResetAllReviews => '重置所有复习';
   @override
@@ -4427,6 +4599,22 @@ final class ChineseStrings extends Strings {
   String get kanbanEmptyColumn => '此列中没有卡片';
   @override
   String get kanbanEditCard => '编辑卡片';
+  @override
+  String get kanbanSetLimit => '设置卡片上限…';
+  @override
+  String get kanbanClearLimit => '移除上限';
+  @override
+  String get kanbanLimitHint => '列中卡片数量上限';
+  @override
+  String get kanbanCollapseColumn => '折叠列';
+  @override
+  String get kanbanExpandColumn => '展开列';
+  @override
+  String get kanbanUnsorted => '无列';
+  @override
+  String get kanbanQueryNoColumns => '在 frontmatter 中添加 columns: 列表，以设定看板的列。';
+  @override
+  String kanbanQueryEmpty(String tag) => '还没有笔记带有 #$tag 标签';
   @override
   String taskLinkOpenTooltip(String path) => '打开 $path';
   @override

@@ -342,6 +342,18 @@ final class OpenLibraryPreferences implements LibraryPreferences {
     );
   }
 
+  /// Whether a card marked a leech is suspended too (#1484).
+  @override
+  Future<bool> get suspendLeeches async =>
+      (await _settings.config).suspendLeeches;
+
+  /// Sets (and persists) whether leeches are suspended.
+  @override
+  Future<void> setSuspendLeeches({required bool enabled}) async {
+    _log.info('suspend leeches set to $enabled');
+    await _settings.edit((c) => c.copyWith(suspendLeeches: enabled));
+  }
+
   @override
   Future<int> get trashAutoEmptyDays async =>
       (await _settings.config).trashAutoEmptyDays;

@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/sync/pending_download_store.dart';
+import 'package:niman/src/sync/sync_folder_store.dart';
 import 'package:niman/src/sync/webdav/webdav_probe.dart';
 import 'package:path/path.dart' as p;
 
@@ -62,6 +63,9 @@ final class SyncStore {
     _db,
     now: _now,
   );
+
+  /// What a full run listed of each remote folder (#1492).
+  late final SyncFolderStore folders = SyncFolderStore(_db);
 
   int get _nowMs => _now().millisecondsSinceEpoch;
 
@@ -272,9 +276,13 @@ final class SyncStore {
     );
   }
 
-  Future<int> _deleteItems(String path) => (_db.delete(
-    _db.syncItems,
-  )..where((t) => t.libraryPath.equals(path))).go();
+  Future<int> _deleteItems(String path) async {
+    // What was listed of the old remote's folders goes with its items.
+    await folders.clear(path);
+    return await (_db.delete(
+      _db.syncItems,
+    )..where((t) => t.libraryPath.equals(path))).go();
+  }
 
   // --- items ----------------------------------------------------------------
 

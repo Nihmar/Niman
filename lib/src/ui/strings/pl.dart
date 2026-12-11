@@ -697,6 +697,8 @@ final class PolishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zamknij bieżącą notatkę';
   @override
+  String get shortcutReopenTab => 'Otwórz ponownie zamkniętą kartę';
+  @override
   String get shortcutNextTab => 'Następna otwarta notatka';
   @override
   String get shortcutPreviousTab => 'Poprzednia otwarta notatka';
@@ -1116,6 +1118,25 @@ final class PolishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Zamiana nie jest teraz dostępna';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'zamieniane jest każde wystąpienie tekstu, także wewnątrz słów';
+  @override
+  String get replaceRegexHint =>
+      r'wyrażenie jest czytane wiersz po wierszu; $1 wstawia grupę';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Nieprawidłowe wyrażenie: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Wyrażenie może nie pasować do żadnego tekstu i zamieniałoby wszędzie: '
+      'niech pasuje do jakiegoś tekstu';
+  @override
+  String replaceScopeCapped(int count) =>
+      'w pierwszych $count znalezionych notatkach: podgląd kończy się tam, '
+      'zamiana obejmuje każdą notatkę';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Szukaj w notatce';
@@ -1163,6 +1184,51 @@ final class PolishStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Pokażono tylko pierwsze $limit — wyszukaj tag, aby zawęzić';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Zmień nazwę tagu';
+  @override
+  String get tagRenameField => 'Nowa nazwa';
+  @override
+  String tagRenameCount(int notes) => 'Zostanie zmienionych notatek: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag już istnieje: oba tagi zostaną scalone';
+  @override
+  String get tagRenameMergeAction => 'Scal';
+  @override
+  String get tagRenameInvalid =>
+      'Tag składa się z liter, cyfr, _ i -, z / między częściami';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Zmieniono nazwę na #$tag w notatkach: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (nie udało się zapisać: $failed)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Nagłówek "$from" to teraz "$to": zaktualizować odnośniki w notatkach: '
+      '$notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Zmieniono nazwy nagłówków ($headings): zaktualizować odnośniki w '
+      'notatkach: $notes?';
+  @override
+  String get headingLinksUpdate => 'Zaktualizuj odnośniki';
+  @override
+  String headingLinksDone(int notes) =>
+      'Zaktualizowano odnośniki w notatkach: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Wzmianki bez odnośnika';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Żadna inna notatka nie wspomina o tej bez odnośnika';
+  @override
+  String get unlinkedMentionsLink => 'Dodaj odnośnik';
 
   // Link navigation (T-M3-07).
   @override
@@ -1879,6 +1945,8 @@ final class PolishStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiuj ścieżkę';
   @override
+  String get copyAsWikilinkAction => 'Kopiuj jako link wiki';
+  @override
   String get sidePanelTooltip => 'Pokaż lub ukryj panel boczny';
   @override
   String get historyAllVersions => 'Wszystkie wersje';
@@ -1952,6 +2020,16 @@ final class PolishStrings extends Strings {
       'Późno? O 04:00 noc wciąż należy do poprzedniego dnia';
   @override
   String get journalRecent => 'Ostatnie';
+  @override
+  String journalStreak(int days) => 'Seria w dniach: $days';
+  @override
+  String get journalOnThisDay => 'W tym dniu';
+  @override
+  String get journalWeeklyReview => 'Przegląd tygodnia';
+  @override
+  String get journalTasksDone => 'Wykonane zadania';
+  @override
+  String get journalWeekEmpty => 'Nic w tym tygodniu';
   @override
   String get journalNoEntry => 'Brak wpisu na ten dzień';
   @override
@@ -2049,6 +2127,33 @@ final class PolishStrings extends Strings {
   @override
   String get notionImportFailed =>
       'Nie udało się zaimportować eksportu z Notion';
+  @override
+  String get icsImportTitle => 'Importuj wydarzenia z pliku .ics';
+  @override
+  String get icsExportTitle => 'Eksportuj wydarzenia do pliku .ics';
+  @override
+  String icsImported(int count) => 'Zaimportowane wydarzenia: $count';
+  @override
+  String icsDuplicates(int count) => 'Już w kalendarzu: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Powtarzające się wydarzenia zapisane dzień po dniu: $events, jako '
+      '$lines wydarzeń';
+  @override
+  String icsUnsupported(int count) =>
+      'Powtarzające się wydarzenia tylko w pierwszym dniu: $count';
+  @override
+  String icsSkipped(int count) => 'Pominięte: $count';
+  @override
+  String get icsImportFailed => 'Nie udało się zaimportować tego pliku';
+  @override
+  String icsExported(int count) => 'Wyeksportowane wydarzenia: $count';
+  @override
+  String get icsExportAll => 'Wszystkie wydarzenia';
+  @override
+  String get icsExportRange => 'Wybierz zakres…';
+  @override
+  String get icsExportQuestion => 'Które wydarzenia wyeksportować?';
   @override
   String dropRejected(String names) =>
       'Tutaj otwierają się tylko pliki Markdown, książki EPUB i foldery: '
@@ -2230,6 +2335,8 @@ final class PolishStrings extends Strings {
   String exportFailed(Object error) => 'Eksport nie powiódł się: $error';
   @override
   String get exportFolderTitle => 'Eksportuj folder…';
+  @override
+  String get exportSelectionName => 'Zaznaczenie';
   @override
   String get exportLibraryTitle => 'Eksportuj bibliotekę…';
   @override
@@ -2511,6 +2618,10 @@ final class PolishStrings extends Strings {
   @override
   String get trashEmpty => 'Kosz jest pusty';
   @override
+  String get trashFilterHint => 'Filtruj według nazwy';
+  @override
+  String get trashNoMatches => 'Brak wyników';
+  @override
   String get trashEmptyAction => 'Opróżnij kosz';
   @override
   String get trashEmptyConfirm =>
@@ -2719,6 +2830,25 @@ final class PolishStrings extends Strings {
       'Historia jest wyłączona dla tej '
       'biblioteki (Ustawienia, Kosz i historia).';
   @override
+  String get historyKeepAction => 'Zachowaj tę wersję…';
+  @override
+  String get historyKeepTitle => 'Zachowaj wersję jako';
+  @override
+  String historyKeptDone(String name) => 'Zachowano jako "$name"';
+  @override
+  String get historyReasonKept => 'zachowana ręcznie';
+  @override
+  String get historyKeptRelease => 'Przestań zachowywać';
+  @override
+  String get historyCompareTooltip => 'Porównaj dwie wersje';
+  @override
+  String get historyCompareAction => 'Porównaj';
+  @override
+  String get historyComparePick => 'Wybierz dwie wersje do porównania';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Co zmieniło się od starszej do nowszej wersji';
+  @override
   String get historyLoadFailed => 'Nie udało się odczytać historii';
   @override
   String get historyCompareSubtitle => 'W porównaniu z bieżącą wersją';
@@ -2910,6 +3040,21 @@ final class PolishStrings extends Strings {
   String get syncUrlHint =>
       'Katalog musi istnieć. Skopiuj adres tak, jak pokazuje go '
       'serwer.';
+  @override
+  String get syncBackendWebdav => 'Serwer WebDAV';
+  @override
+  String get syncBackendFolder => 'Folder lokalny';
+  @override
+  String get syncFolderLabel => 'Folder';
+  @override
+  String get syncFolderChoose => 'Wybierz folder…';
+  @override
+  String get syncFolderHint =>
+      'Folder na tym urządzeniu, który inne narzędzie utrzymuje '
+      'zsynchronizowany — Syncthing, Dropbox, OneDrive, Google Drive. '
+      'Biblioteka synchronizuje się z nim jak z serwerem.';
+  @override
+  String get syncFolderRequired => 'Najpierw wybierz folder';
   @override
   String get syncHttpWarning =>
       'Połączenie nieszyfrowane: w porządku przez VPN lub w '
@@ -4796,6 +4941,36 @@ final class PolishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Edytuj fiszkę';
   @override
+  String get highlightCardsAction => 'Utwórz fiszkę';
+  @override
+  String get highlightCardsCommand =>
+      'Utwórz fiszki z zaznaczeń w tej książce…';
+  @override
+  String get highlightCardsTitle => 'Fiszki z zaznaczeń';
+  @override
+  String get highlightCardsCategory => 'Kategoria talii';
+  @override
+  String get highlightCardsExisting => 'Istniejąca talia…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Utworzone fiszki: $made · już były: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ta notatka nie jest talią fiszek';
+  @override
+  String get highlightCardsNone => 'Brak zaznaczeń do fiszek';
+  @override
+  String get flashcardsSuspend => 'Zawieś fiszkę';
+  @override
+  String get flashcardsResume => 'Wznów fiszkę';
+  @override
+  String get flashcardsBury => 'Odłóż do jutra';
+  @override
+  String get flashcardsSuspended => 'Zawieszona';
+  @override
+  String get flashcardsBuried => 'Odłożona';
+  @override
+  String get flashcardsLeech => 'Pijawka';
+  @override
   String get flashcardsSentence => 'Zdanie';
   @override
   String get flashcardsEditNote =>
@@ -4874,6 +5049,19 @@ final class PolishStrings extends Strings {
   @override
   String get studyEmptyHint => 'Notatka z type: flashcard to talia fiszek.';
   @override
+  String get studyStatsTitle => 'Statystyki';
+  @override
+  String get studyStatsForecast => 'Do powtórki w ciągu najbliższych 14 dni';
+  @override
+  String get studyStatsReviewed =>
+      'Fiszki ostatnio powtórzone w ciągu ostatnich 14 dni';
+  @override
+  String studyStatsRetention(int percent) => 'Zapamiętane: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Seria w dniach: $days';
+  @override
+  String get studyStatsToday => 'Dzisiaj';
+  @override
   String get studyOfferBody =>
       'Nauka pokazuje twoje talie. Pokazać ją w nawigacji?';
   @override
@@ -4883,6 +5071,12 @@ final class PolishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Na talię. 0 nie pokazuje nowych fiszek.';
+  @override
+  String get settingsSuspendLeeches => 'Zawieszaj pijawki';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Fiszka zapomniana $lapses razy jest oznaczana jako pijawka; ta opcja '
+      'dodatkowo ją zawiesza.';
   @override
   String get settingsResetAllReviews => 'Zresetuj całą naukę';
   @override
@@ -4964,6 +5158,24 @@ final class PolishStrings extends Strings {
   String get kanbanEmptyColumn => 'Brak kart w tej kolumnie';
   @override
   String get kanbanEditCard => 'Edytuj kartę';
+  @override
+  String get kanbanSetLimit => 'Ustaw limit kart…';
+  @override
+  String get kanbanClearLimit => 'Usuń limit';
+  @override
+  String get kanbanLimitHint => 'Największa liczba kart w kolumnie';
+  @override
+  String get kanbanCollapseColumn => 'Zwiń kolumnę';
+  @override
+  String get kanbanExpandColumn => 'Rozwiń kolumnę';
+  @override
+  String get kanbanUnsorted => 'Bez kolumny';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Dodaj do frontmatter listę columns:, aby określić kolumny tablicy.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Żadna notatka nie ma jeszcze tagu #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Otwórz $path';
   @override

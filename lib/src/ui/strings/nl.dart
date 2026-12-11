@@ -698,6 +698,8 @@ final class DutchStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Huidige notitie sluiten';
   @override
+  String get shortcutReopenTab => 'Gesloten tabblad heropenen';
+  @override
   String get shortcutNextTab => 'Volgende open notitie';
   @override
   String get shortcutPreviousTab => 'Vorige open notitie';
@@ -1115,6 +1117,25 @@ final class DutchStrings extends Strings {
   @override
   String get replaceUnavailable => 'Vervangen is nu niet beschikbaar';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'elke voorkomen van de tekst wordt vervangen, ook binnen woorden';
+  @override
+  String get replaceRegexHint =>
+      r'de expressie wordt regel voor regel gelezen; $1 voegt een groep in';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Geen geldige expressie: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'De expressie kan met geen enkele tekst overeenkomen en zou overal '
+      'vervangen: laat haar tekst matchen';
+  @override
+  String replaceScopeCapped(int count) =>
+      'in de eerste $count gevonden notities: het voorbeeld stopt daar, het '
+      'vervangen bereikt elke notitie';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'In notitie zoeken';
@@ -1163,6 +1184,51 @@ final class DutchStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Alleen de eerste $limit worden getoond — zoek op de tag om '
       'in te zoomen';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Tag hernoemen';
+  @override
+  String get tagRenameField => 'Nieuwe naam';
+  @override
+  String tagRenameCount(int notes) => '$notes notitie(s) worden herschreven';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag bestaat al: de twee tags worden samengevoegd';
+  @override
+  String get tagRenameMergeAction => 'Samenvoegen';
+  @override
+  String get tagRenameInvalid =>
+      'Een tag bestaat uit letters, cijfers, _ en -, met / tussen de delen';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Hernoemd naar #$tag in $notes notitie(s)';
+  @override
+  String tagRenameFailed(int failed) =>
+      ' ($failed konden niet worden geschreven)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Kop "$from" heet nu "$to": de links ernaar bijwerken in $notes '
+      'notitie(s)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings koppen zijn hernoemd: de links ernaar bijwerken in $notes '
+      'notitie(s)?';
+  @override
+  String get headingLinksUpdate => 'Links bijwerken';
+  @override
+  String headingLinksDone(int notes) => 'Links bijgewerkt in $notes notitie(s)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Vermeldingen zonder link';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Geen andere notitie noemt deze zonder link';
+  @override
+  String get unlinkedMentionsLink => 'Koppelen';
 
   // Link navigation (T-M3-07).
   @override
@@ -1878,6 +1944,8 @@ final class DutchStrings extends Strings {
   @override
   String get copyPathAction => 'Pad kopiëren';
   @override
+  String get copyAsWikilinkAction => 'Kopiëren als wikilink';
+  @override
   String get sidePanelTooltip => 'Zijpaneel tonen of verbergen';
   @override
   String get historyAllVersions => 'Alle versies';
@@ -1951,6 +2019,16 @@ final class DutchStrings extends Strings {
       'Laat op? Om 04:00 blijft de nacht bij de dag ervoor';
   @override
   String get journalRecent => 'Recent';
+  @override
+  String journalStreak(int days) => 'Reeks in dagen: $days';
+  @override
+  String get journalOnThisDay => 'Op deze dag';
+  @override
+  String get journalWeeklyReview => 'Weekoverzicht';
+  @override
+  String get journalTasksDone => 'Voltooide taken';
+  @override
+  String get journalWeekEmpty => 'Niets deze week';
   @override
   String get journalNoEntry => 'Geen notitie voor deze dag';
   @override
@@ -2052,6 +2130,33 @@ final class DutchStrings extends Strings {
   String get notionImportTitle => 'Notion-export importeren';
   @override
   String get notionImportFailed => 'Notion-export kon niet worden geïmporteerd';
+  @override
+  String get icsImportTitle => 'Afspraken importeren uit een .ics-bestand';
+  @override
+  String get icsExportTitle => 'Afspraken exporteren als .ics-bestand';
+  @override
+  String icsImported(int count) => 'Geïmporteerde afspraken: $count';
+  @override
+  String icsDuplicates(int count) => 'Al in de agenda: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Terugkerende afspraken dag voor dag geschreven: $events, als $lines '
+      'afspraken';
+  @override
+  String icsUnsupported(int count) =>
+      'Terugkerende afspraken alleen op de eerste dag: $count';
+  @override
+  String icsSkipped(int count) => 'Overgeslagen: $count';
+  @override
+  String get icsImportFailed => 'Dat bestand kon niet worden geïmporteerd';
+  @override
+  String icsExported(int count) => 'Geëxporteerde afspraken: $count';
+  @override
+  String get icsExportAll => 'Alle afspraken';
+  @override
+  String get icsExportRange => 'Kies een periode…';
+  @override
+  String get icsExportQuestion => 'Welke afspraken wil je exporteren?';
   @override
   String dropRejected(String names) =>
       'Hier openen alleen Markdown-bestanden, EPUB-boeken en mappen: $names';
@@ -2233,6 +2338,8 @@ final class DutchStrings extends Strings {
   String exportFailed(Object error) => 'Export mislukt: $error';
   @override
   String get exportFolderTitle => 'Map exporteren…';
+  @override
+  String get exportSelectionName => 'Selectie';
   @override
   String get exportLibraryTitle => 'Bibliotheek exporteren…';
   @override
@@ -2517,6 +2624,10 @@ final class DutchStrings extends Strings {
   @override
   String get trashEmpty => 'De prullenbak is leeg';
   @override
+  String get trashFilterHint => 'Filteren op naam';
+  @override
+  String get trashNoMatches => 'Geen resultaten';
+  @override
   String get trashEmptyAction => 'Prullenbak legen';
   @override
   String get trashEmptyConfirm =>
@@ -2725,6 +2836,25 @@ final class DutchStrings extends Strings {
       'Geschiedenis staat uit voor deze bibliotheek '
       '(Instellingen, Prullenbak en chronologie).';
   @override
+  String get historyKeepAction => 'Deze versie bewaren…';
+  @override
+  String get historyKeepTitle => 'Deze versie bewaren als';
+  @override
+  String historyKeptDone(String name) => 'Bewaard als "$name"';
+  @override
+  String get historyReasonKept => 'met de hand bewaard';
+  @override
+  String get historyKeptRelease => 'Niet meer bewaren';
+  @override
+  String get historyCompareTooltip => 'Twee versies vergelijken';
+  @override
+  String get historyCompareAction => 'Vergelijken';
+  @override
+  String get historyComparePick => 'Kies twee versies om te vergelijken';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Wat er van de oudere naar de nieuwere versie is veranderd';
+  @override
   String get historyLoadFailed => 'Kon de geschiedenis niet lezen';
   @override
   String get historyCompareSubtitle => 'Vergeleken met de huidige versie';
@@ -2914,6 +3044,21 @@ final class DutchStrings extends Strings {
   String get syncUrlHint =>
       'De map moet al bestaan. Kopieer het adres zoals de server '
       'het toont.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-server';
+  @override
+  String get syncBackendFolder => 'Lokale map';
+  @override
+  String get syncFolderLabel => 'Map';
+  @override
+  String get syncFolderChoose => 'Kies een map…';
+  @override
+  String get syncFolderHint =>
+      'Een map op dit apparaat die een ander programma gesynchroniseerd houdt '
+      '— Syncthing, Dropbox, OneDrive, Google Drive. De bibliotheek wordt '
+      'ermee gesynchroniseerd zoals met een server.';
+  @override
+  String get syncFolderRequired => 'Kies eerst een map';
   @override
   String get syncHttpWarning =>
       'Onversleutelde verbinding: prima via een VPN of op je '
@@ -4788,6 +4933,36 @@ final class DutchStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Kaart bewerken';
   @override
+  String get highlightCardsAction => 'Kaart maken';
+  @override
+  String get highlightCardsCommand =>
+      'Kaarten maken van de markeringen van dit boek…';
+  @override
+  String get highlightCardsTitle => 'Kaarten van markeringen';
+  @override
+  String get highlightCardsCategory => 'Categorie van de stapel';
+  @override
+  String get highlightCardsExisting => 'Een bestaande stapel…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Gemaakte kaarten: $made · al aanwezig: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Die notitie is geen kaartenstapel';
+  @override
+  String get highlightCardsNone => 'Geen markering om kaarten van te maken';
+  @override
+  String get flashcardsSuspend => 'Kaart opschorten';
+  @override
+  String get flashcardsResume => 'Kaart hervatten';
+  @override
+  String get flashcardsBury => 'Uitstellen tot morgen';
+  @override
+  String get flashcardsSuspended => 'Opgeschort';
+  @override
+  String get flashcardsBuried => 'Uitgesteld';
+  @override
+  String get flashcardsLeech => 'Bloedzuiger';
+  @override
   String get flashcardsSentence => 'Zin';
   @override
   String get flashcardsEditNote =>
@@ -4871,6 +5046,19 @@ final class DutchStrings extends Strings {
   String get studyEmptyHint =>
       'Een notitie met type: flashcard is een stapel kaarten.';
   @override
+  String get studyStatsTitle => 'Statistieken';
+  @override
+  String get studyStatsForecast => 'Te herhalen in de komende 14 dagen';
+  @override
+  String get studyStatsReviewed =>
+      'Kaarten voor het laatst herhaald in de afgelopen 14 dagen';
+  @override
+  String studyStatsRetention(int percent) => 'Onthouden: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Reeks in dagen: $days';
+  @override
+  String get studyStatsToday => 'Vandaag';
+  @override
   String get studyOfferBody =>
       'Studeren toont je stapels. Tonen in de navigatie?';
   @override
@@ -4880,6 +5068,12 @@ final class DutchStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Per stapel. 0 toont geen nieuwe kaarten.';
+  @override
+  String get settingsSuspendLeeches => 'Bloedzuigers opschorten';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Een kaart die $lapses keer is vergeten, wordt als bloedzuiger '
+      'gemarkeerd; deze optie schort hem ook op.';
   @override
   String get settingsResetAllReviews => 'Alle herhalingen resetten';
   @override
@@ -4964,6 +5158,25 @@ final class DutchStrings extends Strings {
   String get kanbanEmptyColumn => 'Geen kaarten in deze kolom';
   @override
   String get kanbanEditCard => 'Kaart bewerken';
+  @override
+  String get kanbanSetLimit => 'Kaartlimiet instellen…';
+  @override
+  String get kanbanClearLimit => 'Limiet verwijderen';
+  @override
+  String get kanbanLimitHint => 'Maximum aantal kaarten in de kolom';
+  @override
+  String get kanbanCollapseColumn => 'Kolom samenvouwen';
+  @override
+  String get kanbanExpandColumn => 'Kolom uitvouwen';
+  @override
+  String get kanbanUnsorted => 'Zonder kolom';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Voeg een lijst columns: toe aan de frontmatter om de kolommen van het '
+      'bord te bepalen.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Nog geen notitie heeft het label #$tag';
   @override
   String taskLinkOpenTooltip(String path) => '$path openen';
   @override

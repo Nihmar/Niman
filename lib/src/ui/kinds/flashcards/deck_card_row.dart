@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:niman/src/flashcards/card_hold.dart';
 import 'package:niman/src/flashcards/flash_card.dart';
 import 'package:niman/src/preview/math_cache.dart';
 import 'package:niman/src/ui/kinds/flashcards/card_text.dart';
@@ -29,6 +30,9 @@ final class DeckCardRow extends StatefulWidget {
     required this.onSave,
     required this.onSaveSentence,
     required this.onDelete,
+    required this.onHold,
+    this.suspended = false,
+    this.leech = false,
     this.studying = false,
     this.hideAnswer = false,
     super.key,
@@ -66,6 +70,15 @@ final class DeckCardRow extends StatefulWidget {
 
   /// Deletes the card.
   final VoidCallback onDelete;
+
+  /// Suspends, resumes or buries the card (#1484).
+  final ValueChanged<CardHold> onHold;
+
+  /// Whether the card is held out of study: suspended, or buried today.
+  final bool suspended;
+
+  /// Whether the card is marked a leech.
+  final bool leech;
 
   @override
   State<DeckCardRow> createState() => _DeckCardRowState();
@@ -128,11 +141,30 @@ final class _DeckCardRowState extends State<DeckCardRow> {
         ),
         menuItem(
           context,
+          value: 'hold',
+          child: Text(
+            widget.suspended
+                ? AppStrings.flashcardsResume
+                : AppStrings.flashcardsSuspend,
+          ),
+        ),
+        if (!widget.suspended)
+          menuItem(
+            context,
+            value: 'bury',
+            child: Text(AppStrings.flashcardsBury),
+          ),
+        menuItem(
+          context,
           value: 'delete',
           child: Text(AppStrings.actionDelete),
         ),
       ],
     );
+    if (choice == 'hold') {
+      widget.onHold(widget.suspended ? CardHold.resume : CardHold.suspend);
+    }
+    if (choice == 'bury') widget.onHold(CardHold.bury);
     if (choice == 'edit') unawaited(_edit());
     if (choice == 'delete') widget.onDelete();
   }
@@ -175,6 +207,15 @@ final class _DeckCardRowState extends State<DeckCardRow> {
                       cloze: _cloze,
                     ),
                   ),
+                  if (widget.leech) ...[
+                    const SizedBox(width: 8),
+                    Text(
+                      AppStrings.flashcardsLeech,
+                      key: const Key('deck-row-leech'),
+                      style: Theme.of(context).textTheme.labelSmall
+                          ?.copyWith(color: scheme.error),
+                    ),
+                  ],
                   if (widget.repeated) ...[
                     const SizedBox(width: 8),
                     Tooltip(

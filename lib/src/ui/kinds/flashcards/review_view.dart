@@ -9,6 +9,7 @@ import 'package:niman/src/ui/kinds/flashcards/grade_button.dart';
 import 'package:niman/src/ui/kinds/flashcards/next_label.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_run.dart';
 import 'package:niman/src/ui/kinds/flashcards/review_summary_view.dart';
+import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// A study (mockups D2–D4, P4–P6): the question, **Show answer**, then the
@@ -166,6 +167,24 @@ final class _ReviewViewState extends State<ReviewView> {
                   ),
               ],
             ),
+          ),
+          PopupMenuButton<String>(
+            key: const Key('review-more'),
+            enabled: !session.isDone,
+            onSelected: (choice) =>
+                choice == 'bury' ? widget.run.bury() : widget.run.suspend(),
+            itemBuilder: (context) => [
+              menuItem(
+                context,
+                value: 'suspend',
+                child: Text(AppStrings.flashcardsSuspend),
+              ),
+              menuItem(
+                context,
+                value: 'bury',
+                child: Text(AppStrings.flashcardsBury),
+              ),
+            ],
           ),
           IconButton(
             key: const Key('review-undo'),

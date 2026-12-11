@@ -1,7 +1,9 @@
 # Home-screen widgets
 
-Android only — on Linux and Windows the **Pin to home widget** row
-just says the widgets are unavailable.
+On Android, and — written, never tried on a device — on iPhone, iPad and
+Mac; see [on a Mac and an iPhone](#on-a-mac-and-an-iphone). On Linux and
+Windows the **Pin to home widget** row just says the widgets are
+unavailable.
 
 A widget whose feature is switched off in [Features](features.md) says so, and tapping it opens Settings → Features.
 
@@ -12,12 +14,20 @@ short setup dialog: pick the library from the ones you have open
 
 ## Niman Todos
 
+- **Filter:** the setup dialog asks, after the library, which tasks the
+  widget shows: the `+project`, `@context` and `#tag` words a task must
+  **all** carry — the list's own token chips, AND-ed — separated by
+  spaces (`+work @desk`). Empty, or **All tasks**, shows every open task.
+  The header's `N open` counts the tasks the filter lets through, and
+  ticking one in the widget keeps the filter. Reconfigure the widget (see
+  below) to change it; the setup dialog shows the filter it has. A saved
+  filter, a due range and a sort are not offered yet.
 - **Sections:** the open tasks are grouped as the Todo tab does when
   sorted by due date — **Overdue**, **Today**, **Next 7 days**,
   **Later**, **No date** — each heading with its count. A section with no
   task is not shown. Within a section the order is the tab's: due date,
   ties broken by priority (`(A)` first). The widget has no Done section
-  (open tasks only), no sort and no filter of its own, and it always
+  (open tasks only) and no sort of its own, and it always
   shows every section open: a heading is not a button, so folding a
   section in the app does not fold it here. The list scrolls and holds up
   to 100 tasks; a section's count is the number of tasks listed under it,
@@ -74,5 +84,60 @@ library open and says so, and the tap opens nothing.
 All three wear the app theme (brightness, palette and, for the Overdue
 heading, the palette's error color) and refresh when
 the app resumes or the files they show change. To point an instance
-at another library or note, remove the widget and place it again —
-there is no in-place reconfiguration yet.
+at another library or note, **reconfigure it in place**: on Android 9
+and later, long-press the widget and choose **Reconfigure** (some
+launchers call it *Widget settings*), which runs the same setup dialog;
+the widget keeps its place and size, and takes the new choice the next
+time the app refreshes the widgets — when you next open it. A widget
+moved to another library shows that library's data once that library is
+open. (There is no reconfiguring on older launchers that do not offer it:
+remove the widget and place it again.)
+
+## On a Mac and an iPhone
+
+The same three widgets, written in WidgetKit for iOS 17 and macOS 14, and
+**not yet tried on a device or a Mac**: the project's CI builds them, nothing
+more has run them. Add them from the widget gallery (an iPhone's or iPad's
+home screen, a Mac's desktop and Notification Center): **Niman
+Todos**, **Niman Note**, **Niman Study**, in a small, a medium or a large size.
+
+What is the same as on Android: the rows, the sections and their counts, the
+meta line, the app's colours (they follow the app, not the system), the
+sentence a widget gives when its feature is off in [Features](features.md),
+and a tap that opens the app on the library's Todo tab, on Study, on the note
+or on Settings → Features.
+
+What differs:
+
+- **Choosing the library and the note** is the widget's own **Edit Widget**
+  (touch and hold): a library from the ones Niman has shown a widget the data
+  of, the one you have open first; for the Note widget, a note from the
+  **pinned** ones and the twenty or so most **recently changed** of the open
+  library. A note that is neither is not on offer: pin it first. A note a
+  widget is already set to stays on that widget when it drops out of those
+  (it is kept up to date for as long as the widget is set to it).
+- **A tap on a row opens the app**, it does not complete the task, and the
+  checklist rows of the Note widget are not buttons. Whether a widget's
+  button may run Niman's code in the background on Apple is what a device
+  answers first; until then the app opens where Android would have ticked.
+- **The data is written by the app**, so a widget shows what Niman last
+  wrote: open Niman after a change you made elsewhere. The widgets are drawn
+  again each time the app has new data for them, and only the kinds on a
+  screen are written.
+- **Nothing re-reads `todo.txt` at midnight**: the *Overdue* / *Today* split
+  is as of the last time the app wrote it.
+- **Words**: the widgets' own sentences are in English and Italian, as
+  Android's; the headings and the sentence a widget gives when its feature is
+  off are written by the app, in its language.
+- **The Mac's app is not sandboxed and its widgets are**: they meet in the App
+  Group's folder (`~/Library/Group Containers/`), and in a copy under
+  `~/Library/Application Support/group.dev.niman.niman/widgets/`. **A build
+  signed ad hoc — the unsigned `.dmg` — may reach neither, or may not be shown
+  at all by the Mac**: a sandboxed widget gets an App Group only from a
+  provisioning profile or a team identifier, which needs an Apple Developer
+  account (see [platforms](platforms.md#macos)). The widgets then say *Open
+  Niman to load*. The Note widget's chosen notes cannot be kept published
+  through the copy, as the widget cannot write to it.
+
+The beta app (*Niman (Testing)*) has widgets of its own, reading its own data.
+

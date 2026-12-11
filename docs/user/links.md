@@ -129,6 +129,40 @@ whole text is read as one heading. The same rule is used when you follow the
 link, in the link preview and in an exported page. A heading holding a `|` or
 a bracket cannot be written in a link, so the panels do not offer it.
 
+### Renaming a heading
+
+Changing a heading's text leaves the links that named it pointing at
+nothing, so Niman offers to follow it. The question is not asked while you
+type: a heading changes on every keystroke, and no other note is touched
+for it. It comes when the note is left — closed, or another one opened in
+its place — after being edited: if a heading's text changed in place (the
+headings before and after it are the same, and so is its level), a message
+says *Heading "Old" is now "New": update the links to it in N notes?* with
+**Update links**. Ignoring it changes nothing; a heading added, removed or
+moved is not a rename, and neither is a change that keeps the heading's
+slug (`Details` to `details!`), which still finds its links. The headings
+it is measured against are the ones in the text the editor loaded — not the
+file, which an autosave may have written already — and they follow the note if
+it is renamed or moved while it is open.
+
+The notes to look at are the ones the links index says link to the note — no
+scan of the library — and the count is of the notes where a link really
+names the heading: `[[note#Old]]` with its alias, `![[note#Old]]`, a path
+`[[note#Part#Old]]` (the level that was renamed is the one rewritten, parent
+or heading), `[](note.md#old)` and a reference link's `[label]: note.md#old`,
+and the note's own `[[#Old]]`. A link by a name another note shares is
+followed only if it names this note, and a link to a block, to a place in a
+PDF or to another heading is left as it is. A Markdown link keeps its text
+and title, and its fragment its form: percent-encoded text stays text, a
+fragment written as a slug becomes the slug of the new text. A new heading
+holding a `|` or a bracket cannot be written in a link and is left out.
+
+The links are rewritten as a rename's are: each note keeps the text it had
+as a version in its [history](organization.md#history), the index and the
+sync follow, and the notes open in an editor have their unsaved edits saved
+first and show the new text afterwards. A note longer than 4 MB is not
+followed (it would be read in full twice for a question about its headings).
+
 ## Block links
 
 `[[note#^id]]` links to one **block** — a paragraph, a list item, a quote —
@@ -230,10 +264,38 @@ costs a slice, and a mention that lies further down than that is not read,
 the row says *Mentioned further down* instead. The list is read again a moment after the library's
 index changes.
 
-**Unlinked mentions** — a note's name written in another note's text without a
-link, which Obsidian's panel lists too — are not shown: finding them is a
-search over the text of the whole library, and turning one into a link is a
-separate feature. Only linked mentions are here.
+### Unlinked mentions
+
+Below the notes that link here, **Unlinked mentions** lists the notes that
+*say* this note's name without linking it. It is closed until you open it,
+because finding them costs reading notes: the full-text index names the
+candidates (the notes whose text holds the name, best matches first), and
+each is read, off the main thread — a few notes to a background task, a few
+tasks at once — to see whether the name stands in running text. A note that
+links here already is a candidate all the same: it is listed when it also
+names this note somewhere that is no link.
+
+The names are the note's file name, its frontmatter `title:` and its
+`aliases:`, written as whole words in any case (`celestia` is `Celestia`;
+`Planning` is not `plan`). A name under three characters is not looked for:
+a note called `A` would be mentioned by every other. What is running text is
+what the note draws as text: a name inside a link, an embed, a code span, a
+code block, a formula, the frontmatter or a link definition is not a
+mention. The list shows the first 30 notes found, in the order of the
+full-text match (the name in a note's title weighs more than in its text),
+reading at most 200 candidates and notes up to 8 MB.
+
+Each row is the note, the line it says the name on, and **Link it**, which
+turns the first mention in that note into a wikilink: `[[Celestia]]` when the
+words are the target itself, `[[Celestia|moon base]]` when they are another
+case, an alias or the title, so the sentence reads as it did. The target is
+the shortest name that finds this note alone. A mention in a table row takes
+no alias (its `|` would end the cell) and is left for you. The note is
+written as a rename's rewrite of links writes it — its text before the change
+kept in its [history](organization.md#history), the index and the sync
+following, the notes open in an editor saved first and re-read after — and
+then leaves the row; the list read again shows that note only if it still
+names this one somewhere that is no link.
 
 ## Markdown links
 

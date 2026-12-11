@@ -691,6 +691,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Mbyll shënimin aktual';
   @override
+  String get shortcutReopenTab => 'Rihap skedën e mbyllur';
+  @override
   String get shortcutNextTab => 'Shënimi i hapur pasues';
   @override
   String get shortcutPreviousTab => 'Shënimi i hapur paraardhës';
@@ -1106,6 +1108,25 @@ final class AlbanianStrings extends Strings {
   String get replaceUnavailable =>
       "Zëvendësimi aktualisht s'është i disponueshëm";
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'zëvendësohet çdo shfaqje e tekstit, edhe brenda fjalëve';
+  @override
+  String get replaceRegexHint =>
+      r'shprehja lexohet rresht pas rreshti; $1 fut një grup';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Shprehje e pavlefshme: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Shprehja mund të mos përputhet me asnjë tekst dhe do të zëvendësonte '
+      'kudo: bëje të përputhet me ndonjë tekst';
+  @override
+  String replaceScopeCapped(int count) =>
+      'në $count shënimet e para të gjetura: pamja paraprake ndalon aty, '
+      'zëvendësimi arrin çdo shënim';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override
@@ -1154,6 +1175,51 @@ final class AlbanianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Shfaqen vetëm $limit të parat — kërkoni etiketën për ta ngjerrë';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Riemërto etiketën';
+  @override
+  String get tagRenameField => 'Emri i ri';
+  @override
+  String tagRenameCount(int notes) => 'Do të rishkruhen $notes shënime';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag ekziston tashmë: të dyja etiketat do të bashkohen';
+  @override
+  String get tagRenameMergeAction => 'Bashko';
+  @override
+  String get tagRenameInvalid =>
+      'Një etiketë përbëhet nga shkronja, shifra, _ dhe -, me / mes pjesëve';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'U riemërtua në #$tag në $notes shënime';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed nuk u shkruan dot)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Titulli "$from" tani është "$to": të përditësohen lidhjet në $notes '
+      'shënime?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'U riemërtuan $headings tituj: të përditësohen lidhjet në $notes '
+      'shënime?';
+  @override
+  String get headingLinksUpdate => 'Përditëso lidhjet';
+  @override
+  String headingLinksDone(int notes) =>
+      'Lidhjet u përditësuan në $notes shënime';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Përmendje pa lidhje';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Asnjë shënim tjetër nuk e përmend këtë pa lidhje';
+  @override
+  String get unlinkedMentionsLink => 'Lidhe';
 
   // Link navigation (T-M3-07).
   @override
@@ -1872,6 +1938,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopjo shtegun';
   @override
+  String get copyAsWikilinkAction => 'Kopjo si wikilink';
+  @override
   String get sidePanelTooltip => 'Shfaq ose fshih panelin anësor';
   @override
   String get historyAllVersions => 'Të gjitha versionet';
@@ -1944,6 +2012,16 @@ final class AlbanianStrings extends Strings {
       'Vonë? Në 04:00 nata mbetet te dita e mëparshme';
   @override
   String get journalRecent => 'Së fundi';
+  @override
+  String journalStreak(int days) => 'Seri në ditë: $days';
+  @override
+  String get journalOnThisDay => 'Në këtë ditë';
+  @override
+  String get journalWeeklyReview => 'Rishikimi javor';
+  @override
+  String get journalTasksDone => 'Detyrat e kryera';
+  @override
+  String get journalWeekEmpty => 'Asgjë këtë javë';
   @override
   String get journalNoEntry => 'Asnjë hyrje për këtë ditë';
   @override
@@ -2042,6 +2120,33 @@ final class AlbanianStrings extends Strings {
   String get notionImportTitle => 'Importo eksportin e Notion';
   @override
   String get notionImportFailed => 'Eksporti i Notion nuk u importua dot';
+  @override
+  String get icsImportTitle => 'Importo ngjarje nga një skedar .ics';
+  @override
+  String get icsExportTitle => 'Eksporto ngjarjet si skedar .ics';
+  @override
+  String icsImported(int count) => 'Ngjarje të importuara: $count';
+  @override
+  String icsDuplicates(int count) => 'Tashmë në kalendar: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Ngjarje që përsëriten, të shkruara ditë pas dite: $events, si $lines '
+      'ngjarje';
+  @override
+  String icsUnsupported(int count) =>
+      'Ngjarje që përsëriten vetëm ditën e parë: $count';
+  @override
+  String icsSkipped(int count) => 'Të lëna jashtë: $count';
+  @override
+  String get icsImportFailed => 'Ai skedar nuk u importua dot';
+  @override
+  String icsExported(int count) => 'Ngjarje të eksportuara: $count';
+  @override
+  String get icsExportAll => 'Të gjitha ngjarjet';
+  @override
+  String get icsExportRange => 'Zgjidh një periudhë…';
+  @override
+  String get icsExportQuestion => 'Cilat ngjarje dëshironi të eksportoni?';
   @override
   String dropRejected(String names) =>
       'Këtu hapen vetëm skedarë Markdown, libra EPUB dhe dosje: $names';
@@ -2225,6 +2330,8 @@ final class AlbanianStrings extends Strings {
   String exportFailed(Object error) => 'Eksportimi dështoi: $error';
   @override
   String get exportFolderTitle => 'Eksporto dosjen…';
+  @override
+  String get exportSelectionName => 'Përzgjedhja';
   @override
   String get exportLibraryTitle => 'Eksporto bibliotekën…';
   @override
@@ -2505,6 +2612,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get trashEmpty => 'Koshi është bosh';
   @override
+  String get trashFilterHint => 'Filtro sipas emrit';
+  @override
+  String get trashNoMatches => 'Nuk ka përputhje';
+  @override
   String get trashEmptyAction => 'Boshatis koshin';
   @override
   String get trashEmptyConfirm =>
@@ -2715,6 +2826,25 @@ final class AlbanianStrings extends Strings {
       'Historiku është i çaktivizuar për këtë bibliotekë '
       '(Vendosjet, Koshi e kronologjia).';
   @override
+  String get historyKeepAction => 'Ruaje këtë version…';
+  @override
+  String get historyKeepTitle => 'Ruaje versionin si';
+  @override
+  String historyKeptDone(String name) => 'U ruajt si "$name"';
+  @override
+  String get historyReasonKept => 'e ruajtur me dorë';
+  @override
+  String get historyKeptRelease => 'Mos e ruaj më';
+  @override
+  String get historyCompareTooltip => 'Krahaso dy versione';
+  @override
+  String get historyCompareAction => 'Krahaso';
+  @override
+  String get historyComparePick => "Zgjidh dy versione për t'u krahasuar";
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Çfarë ndryshoi nga versioni më i vjetër te më i riu';
+  @override
   String get historyLoadFailed => 'Historiku nuk u lexua';
   @override
   String get historyCompareSubtitle => 'Krahasuar me versionin aktual';
@@ -2904,6 +3034,21 @@ final class AlbanianStrings extends Strings {
   String get syncUrlHint =>
       'Tresa duhet të ekzistojë. Kopjojeni adresën ashtu siç e '
       'shfaq serveri.';
+  @override
+  String get syncBackendWebdav => 'Server WebDAV';
+  @override
+  String get syncBackendFolder => 'Dosje lokale';
+  @override
+  String get syncFolderLabel => 'Dosja';
+  @override
+  String get syncFolderChoose => 'Zgjidh një dosje…';
+  @override
+  String get syncFolderHint =>
+      'Një dosje në këtë pajisje që një mjet tjetër e mban të sinkronizuar — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteka sinkronizohet me '
+      'të si me një server.';
+  @override
+  String get syncFolderRequired => 'Zgjidh së pari një dosje';
   @override
   String get syncHttpWarning =>
       'Lidhje e pakriptuar: në rregull përmes një VPN ose në '
@@ -4772,6 +4917,36 @@ final class AlbanianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Ndrysho kartelën';
   @override
+  String get highlightCardsAction => 'Krijo një kartë';
+  @override
+  String get highlightCardsCommand =>
+      'Krijo karta nga theksimet e këtij libri…';
+  @override
+  String get highlightCardsTitle => 'Karta nga theksimet';
+  @override
+  String get highlightCardsCategory => 'Kategoria e pakos';
+  @override
+  String get highlightCardsExisting => 'Një pako ekzistuese…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Karta të krijuara: $made · ishin tashmë: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ajo shënim nuk është pako kartash';
+  @override
+  String get highlightCardsNone => 'Asnjë theksim për karta';
+  @override
+  String get flashcardsSuspend => 'Pezullo kartën';
+  @override
+  String get flashcardsResume => 'Rifillo kartën';
+  @override
+  String get flashcardsBury => 'Shtyje deri nesër';
+  @override
+  String get flashcardsSuspended => 'E pezulluar';
+  @override
+  String get flashcardsBuried => 'E shtyrë';
+  @override
+  String get flashcardsLeech => 'Shushunjë';
+  @override
   String get flashcardsSentence => 'Fjali';
   @override
   String get flashcardsEditNote =>
@@ -4853,6 +5028,19 @@ final class AlbanianStrings extends Strings {
   String get studyEmptyHint =>
       'Një shënim me type: flashcard është një pako kartash.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Për përsëritje në 14 ditët e ardhshme';
+  @override
+  String get studyStatsReviewed =>
+      'Kartat e përsëritura së fundmi në 14 ditët e fundit';
+  @override
+  String studyStatsRetention(int percent) => 'Të mbajtura mend: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Seri në ditë: $days';
+  @override
+  String get studyStatsToday => 'Sot';
+  @override
   String get studyOfferBody =>
       'Studimi tregon pakot e tua. Ta shfaq në navigim?';
   @override
@@ -4862,6 +5050,12 @@ final class AlbanianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Për pako. 0 nuk shfaq karta të reja.';
+  @override
+  String get settingsSuspendLeeches => 'Pezullo shushunjat';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Një kartë e harruar $lapses herë shënohet si shushunjë; kjo mundësi e '
+      'pezullon gjithashtu.';
   @override
   String get settingsResetAllReviews => 'Rivendos të gjitha përsëritjet';
   @override
@@ -4941,6 +5135,25 @@ final class AlbanianStrings extends Strings {
   String get kanbanEmptyColumn => 'Nuk ka karta në këtë kolonë';
   @override
   String get kanbanEditCard => 'Redakto kartën';
+  @override
+  String get kanbanSetLimit => 'Cakto kufirin e kartave…';
+  @override
+  String get kanbanClearLimit => 'Hiq kufirin';
+  @override
+  String get kanbanLimitHint => 'Numri më i lartë i kartave në kolonë';
+  @override
+  String get kanbanCollapseColumn => 'Palos kolonën';
+  @override
+  String get kanbanExpandColumn => 'Zgjero kolonën';
+  @override
+  String get kanbanUnsorted => 'Pa kolonë';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Shtoni një listë columns: te frontmatter për të përcaktuar kolonat e '
+      'tabelës.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Asnjë shënim nuk ka ende etiketën #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Hap $path';
   @override

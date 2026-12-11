@@ -154,6 +154,9 @@ final class _Tags implements TagSource {
   Future<List<TagCount>> tagCounts({int? limit}) async => const [];
 
   @override
+  Future<List<String>> pathsUnderTag(String tag) async => const [];
+
+  @override
   Future<List<Note>> notesWithTag(String tag, {int limit = 0}) async => [
     Note(
       id: 1,

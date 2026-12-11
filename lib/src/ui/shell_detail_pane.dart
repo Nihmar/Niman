@@ -113,7 +113,8 @@ final class ShellDetailPane extends StatelessWidget {
   final void Function(String path, NoteMemento memento)? onMemento;
 
   /// Told each note's length once it loads.
-  final void Function(String path, int length)? onLoaded;
+  final void Function(String path, int length, String Function() text)?
+  onLoaded;
 
   /// Forwarded to every [NoteView] ([NoteView.onEditedNoteClosed]): the
   /// absolute path of a note edited and closed. Absolute as the view has
@@ -291,7 +292,7 @@ final class ShellDetailPane extends StatelessWidget {
         : (_, memento) => onMemento!(tab.path, memento),
     onLoaded: onLoaded == null
         ? null
-        : (_, length) => onLoaded!(tab.path, length),
+        : (_, length, text) => onLoaded!(tab.path, length, text),
     onEditedNoteClosed: onEditedNoteClosed,
     onShowEditor: onShowEditor == null ? null : () => onShowEditor!(tab.path),
     options: options,

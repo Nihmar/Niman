@@ -689,6 +689,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Loka núverandi minnispunkti';
   @override
+  String get shortcutReopenTab => 'Opna lokaðan flipa aftur';
+  @override
   String get shortcutNextTab => 'Næsti opni minnispunktur';
   @override
   String get shortcutPreviousTab => 'Fyrri opni minnispunktur';
@@ -1106,6 +1108,24 @@ final class IcelandicStrings extends Strings {
   @override
   String get replaceUnavailable => 'Umskipti er ekki tiltækt núna';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'öllum tilvikum textans er skipt út, líka inni í orðum';
+  @override
+  String get replaceRegexHint =>
+      r'segðin er lesin línu fyrir línu; $1 setur inn hóp';
+  @override
+  String replaceRegexInvalid(String message) => 'Ógild segð: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Segðin getur passað við engan texta og myndi skipta út alls staðar: '
+      'láttu hana passa við einhvern texta';
+  @override
+  String replaceScopeCapped(int count) =>
+      'í fyrstu $count minnisblöðunum sem fundust: forskoðunin stoppar þar, '
+      'skiptin ná til allra minnisblaða';
   // Editor find & replace (the classic in-note bar, re_editor's find
   // controller + NimanFindPanel).
   @override
@@ -1155,6 +1175,51 @@ final class IcelandicStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Aðeins fyrstu $limit sýndar — leitaðu eftir marki til að '
       'einkavæða';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Endurnefna merki';
+  @override
+  String get tagRenameField => 'Nýtt nafn';
+  @override
+  String tagRenameCount(int notes) => '$notes minnisblöð verða endurskrifuð';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag er þegar til: merkin tvö verða sameinuð';
+  @override
+  String get tagRenameMergeAction => 'Sameina';
+  @override
+  String get tagRenameInvalid =>
+      'Merki er úr bókstöfum, tölustöfum, _ og -, með / milli hluta';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Endurnefnt í #$tag í $notes minnisblöðum';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed tókst ekki að skrifa)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Fyrirsögnin "$from" heitir nú "$to": uppfæra tengla í $notes '
+      'minnisblöðum?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings fyrirsagnir fengu ný nöfn: uppfæra tengla í $notes '
+      'minnisblöðum?';
+  @override
+  String get headingLinksUpdate => 'Uppfæra tengla';
+  @override
+  String headingLinksDone(int notes) =>
+      'Tenglar uppfærðir í $notes minnisblöðum';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Tilvísanir án tengils';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ekkert annað minnisblað nefnir þetta án tengils';
+  @override
+  String get unlinkedMentionsLink => 'Tengja';
 
   // Link navigation (T-M3-07).
   @override
@@ -1859,6 +1924,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get copyPathAction => 'Afrita slóð';
   @override
+  String get copyAsWikilinkAction => 'Afrita sem wikilink';
+  @override
   String get sidePanelTooltip => 'Sýna eða fela hliðarspjaldið';
   @override
   String get historyAllVersions => 'Allar útgáfur';
@@ -1932,6 +1999,16 @@ final class IcelandicStrings extends Strings {
       'Seint á fótum? Kl. 04:00 tilheyrir nóttin enn deginum á undan';
   @override
   String get journalRecent => 'Nýlegt';
+  @override
+  String journalStreak(int days) => 'Röð í dögum: $days';
+  @override
+  String get journalOnThisDay => 'Á þessum degi';
+  @override
+  String get journalWeeklyReview => 'Vikuyfirlit';
+  @override
+  String get journalTasksDone => 'Lokin verkefni';
+  @override
+  String get journalWeekEmpty => 'Ekkert þessa viku';
   @override
   String get journalNoEntry => 'Engin færsla fyrir þennan dag';
   @override
@@ -2029,6 +2106,33 @@ final class IcelandicStrings extends Strings {
   @override
   String get notionImportFailed =>
       'Ekki tókst að flytja inn Notion-útflutninginn';
+  @override
+  String get icsImportTitle => 'Flytja inn viðburði úr .ics skrá';
+  @override
+  String get icsExportTitle => 'Flytja út viðburði sem .ics skrá';
+  @override
+  String icsImported(int count) => 'Innfluttir viðburðir: $count';
+  @override
+  String icsDuplicates(int count) => 'Þegar í dagatalinu: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Endurtekin viðburðir skrifaðir dag fyrir dag: $events, sem $lines '
+      'viðburðir';
+  @override
+  String icsUnsupported(int count) =>
+      'Endurtekin viðburðir aðeins á fyrsta degi: $count';
+  @override
+  String icsSkipped(int count) => 'Sleppt: $count';
+  @override
+  String get icsImportFailed => 'Ekki tókst að flytja þá skrá inn';
+  @override
+  String icsExported(int count) => 'Útfluttir viðburðir: $count';
+  @override
+  String get icsExportAll => 'Allir viðburðir';
+  @override
+  String get icsExportRange => 'Veldu tímabil…';
+  @override
+  String get icsExportQuestion => 'Hvaða viðburði viltu flytja út?';
   @override
   String dropRejected(String names) =>
       'Hér opnast aðeins Markdown-skrár, EPUB-bækur og möppur: $names';
@@ -2204,6 +2308,8 @@ final class IcelandicStrings extends Strings {
   String exportFailed(Object error) => 'Útflutningur mistókst: $error';
   @override
   String get exportFolderTitle => 'Flytja möppu út…';
+  @override
+  String get exportSelectionName => 'Val';
   @override
   String get exportLibraryTitle => 'Flytja safnið út…';
   @override
@@ -2484,6 +2590,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get trashEmpty => 'Korpan er tóm';
   @override
+  String get trashFilterHint => 'Sía eftir nafni';
+  @override
+  String get trashNoMatches => 'Engar niðurstöður';
+  @override
   String get trashEmptyAction => 'Hæla korpu';
   @override
   String get trashEmptyConfirm =>
@@ -2689,6 +2799,25 @@ final class IcelandicStrings extends Strings {
   String get historyOff =>
       'Ferill er óvirkur fyrir þetta bókasafn (Stillingar, Korpur og tímará).';
   @override
+  String get historyKeepAction => 'Geyma þessa útgáfu…';
+  @override
+  String get historyKeepTitle => 'Geyma útgáfuna sem';
+  @override
+  String historyKeptDone(String name) => 'Geymt sem "$name"';
+  @override
+  String get historyReasonKept => 'geymt handvirkt';
+  @override
+  String get historyKeptRelease => 'Hætta að geyma';
+  @override
+  String get historyCompareTooltip => 'Bera saman tvær útgáfur';
+  @override
+  String get historyCompareAction => 'Bera saman';
+  @override
+  String get historyComparePick => 'Veldu tvær útgáfur til samanburðar';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Hvað breyttist frá eldri útgáfu til þeirrar nýrri';
+  @override
   String get historyLoadFailed => 'Gat ekki lesið ferilinn';
   @override
   String get historyCompareSubtitle => 'Borin saman við núverandi útgáfu';
@@ -2874,6 +3003,21 @@ final class IcelandicStrings extends Strings {
   String get syncUrlHint =>
       'Mappan verður að vera til. Afritaðu slóðina eins og '
       'netþjónninn sýnir hana.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-þjónn';
+  @override
+  String get syncBackendFolder => 'Staðbundin mappa';
+  @override
+  String get syncFolderLabel => 'Mappa';
+  @override
+  String get syncFolderChoose => 'Veldu möppu…';
+  @override
+  String get syncFolderHint =>
+      'Mappa á þessu tæki sem annað tól heldur samstilltri — Syncthing, '
+      'Dropbox, OneDrive, Google Drive. Safnið er samstillt við hana eins og '
+      'við þjón.';
+  @override
+  String get syncFolderRequired => 'Veldu fyrst möppu';
   @override
   String get syncHttpWarning =>
       'Ódulkóðuð tenging: í lagi um VPN eða á staðarnetinu þínu.';
@@ -4734,6 +4878,36 @@ final class IcelandicStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Breyta korti';
   @override
+  String get highlightCardsAction => 'Búa til spil';
+  @override
+  String get highlightCardsCommand =>
+      'Búa til spil úr áherslum þessarar bókar…';
+  @override
+  String get highlightCardsTitle => 'Spil úr áherslum';
+  @override
+  String get highlightCardsCategory => 'Flokkur stokksins';
+  @override
+  String get highlightCardsExisting => 'Núverandi stokkur…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Spil búin til: $made · voru þegar til: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Þessi minnismiði er ekki spilastokkur';
+  @override
+  String get highlightCardsNone => 'Engar áherslur til að búa til spil úr';
+  @override
+  String get flashcardsSuspend => 'Setja spil í bið';
+  @override
+  String get flashcardsResume => 'Halda áfram með spil';
+  @override
+  String get flashcardsBury => 'Fresta til morguns';
+  @override
+  String get flashcardsSuspended => 'Í bið';
+  @override
+  String get flashcardsBuried => 'Frestað';
+  @override
+  String get flashcardsLeech => 'Blóðsuga';
+  @override
   String get flashcardsSentence => 'Setning';
   @override
   String get flashcardsEditNote =>
@@ -4816,6 +4990,18 @@ final class IcelandicStrings extends Strings {
   String get studyEmptyHint =>
       'Minnismiði með type: flashcard er spjaldastokkur.';
   @override
+  String get studyStatsTitle => 'Tölfræði';
+  @override
+  String get studyStatsForecast => 'Til upprifjunar næstu 14 daga';
+  @override
+  String get studyStatsReviewed => 'Spil síðast rifjuð upp síðustu 14 daga';
+  @override
+  String studyStatsRetention(int percent) => 'Munað: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Röð í dögum: $days';
+  @override
+  String get studyStatsToday => 'Í dag';
+  @override
   String get studyOfferBody =>
       'Nám sýnir stokkana þína. Sýna það í leiðsögninni?';
   @override
@@ -4824,6 +5010,12 @@ final class IcelandicStrings extends Strings {
   String get settingsNewCardsPerDay => 'Ný spjöld á dag';
   @override
   String get settingsNewCardsPerDayHint => 'Á stokk. 0 sýnir engin ný spjöld.';
+  @override
+  String get settingsSuspendLeeches => 'Setja blóðsugur í bið';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Spil sem gleymist hefur $lapses sinnum er merkt sem blóðsuga; þessi '
+      'valkostur setur það einnig í bið.';
   @override
   String get settingsResetAllReviews => 'Endurstilla alla upprifjun';
   @override
@@ -4905,6 +5097,24 @@ final class IcelandicStrings extends Strings {
   String get kanbanEmptyColumn => 'Engin spjöld í þessum dálki';
   @override
   String get kanbanEditCard => 'Breyta spjaldi';
+  @override
+  String get kanbanSetLimit => 'Setja kortamörk…';
+  @override
+  String get kanbanClearLimit => 'Fjarlægja mörkin';
+  @override
+  String get kanbanLimitHint => 'Hámarksfjöldi korta í dálkinum';
+  @override
+  String get kanbanCollapseColumn => 'Fella dálk saman';
+  @override
+  String get kanbanExpandColumn => 'Opna dálk';
+  @override
+  String get kanbanUnsorted => 'Án dálks';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Bættu lista columns: við frontmatter til að ákveða dálka töflunnar.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Engin minnismiði er enn með merkið #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Opna $path';
   @override

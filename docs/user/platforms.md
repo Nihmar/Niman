@@ -80,6 +80,10 @@ for the keyboard.
   (legacy storage permissions), so it is out of scope for now. Before
   Android 14 the web-capture service runs untyped, so it has no
   three-minute limit.
+- **A sync folder** (the *Local folder* destination of
+  [sync](sync.md#a-folder-another-tool-syncs)) is read by path, as a
+  library is, so it needs the same *All files access*; Niman says so when
+  it is missing.
 - **Devices:** 64-bit ARM (`arm64-v8a`). The released APK carries that
   ABI alone: 32-bit ARM was dropped for size (the native libraries came to
   55 MB), and x86-64 is an emulator's, which runs a debug build from
@@ -105,7 +109,10 @@ for the keyboard.
   killed. Grant notification permission and, in Niman's **App info** page
   (*Informazioni app*), turn on **Allow background usage** (*Consenti
   l'utilizzo in background*) — an app the system will not start in the
-  background never fires an alarm.
+  background never fires an alarm. A periodic background job (WorkManager,
+  twice a day) tops the alarms up with the app closed, so a library with more
+  reminders than the system's cap goes on without opening Niman (see
+  [tasks](tasks.md#reminders)).
 - **Launcher shortcuts:** long-press the icon (see
   [shortcuts](shortcuts.md)).
 - **Home-screen widgets:** the Niman Todos, Niman Note and Niman Study widgets
@@ -115,6 +122,12 @@ for the keyboard.
 - **PDF, EPUB and comics with the readers off:** the file goes to the system's app
   through a read-only `content://` grant for that one start, as the desktops
   hand over a path (see [features](features.md)).
+- **No folder entries in the tree's menu:** *Show in file manager* and
+  *Open in default app* are offered on a folder on the desktops only. A
+  folder cannot be handed to another app as a file is: the FileProvider
+  grant is a `content://` URI for one file and the app that opens its
+  type, no file manager is promised to read one as a folder, and a `file:`
+  URI is barred since Android 7. This is a decision (#1453), not a gap.
 - **PDF export:** through the system WebView's print adapter, in-process:
   no browser is installed or run, and the PDF's text stays selectable.
   A folder's PDF zip prints each note the same way, one PDF per note.
@@ -271,9 +284,14 @@ for the keyboard.
   most 15 seconds. Ending the session is not a window close, so this is not
   the unsaved-edits dialog: nothing is asked, the notes are saved. On macOS
   a logout or shutdown goes through the quit the close guard already holds
-  and asks (see [macOS](#macos)); on Linux a session end that kills the app
-  without a close request is not handled yet, so the edits of the last
-  pause before it can be lost there — a gap, not a decision.
+  and asks (see [macOS](#macos)). **Linux** does the same (#1494): when
+  logind announces a shutdown or a reboot, the app holds it back with a
+  delay inhibitor, writes the notes and lets it go; a `SIGTERM`, `SIGHUP`
+  or `SIGINT` writes them and quits as a close would. logind's own limit for
+  a delay inhibitor is five seconds by default, so a very slow disk can
+  still lose the end of the last edit; a session with no logind (a
+  container, a desktop without systemd) is covered by the signals only. A
+  `SIGKILL`, a crash or a power cut cannot be caught on any platform.
 - The installer can associate `.md` and `.markdown` files with Niman
   (a checkbox, on by default). Niman joins the files' *Open with* list;
   Windows leaves the choice of default app to you, so it becomes the
@@ -328,9 +346,11 @@ for the keyboard.
 **Preview.** The Mac is a desktop: what this page says of the Linux and
 Windows window — the [density](#density), the tabs in the title bar,
 renaming in a tree row, dragging into a note, opening a file outside a
-library, previewing a link on hover — holds there too. It stays a preview
-until the home-screen widgets reach it (they come after iOS's), and the
-list at the end says what else it still lacks.
+library, previewing a link on hover — holds there too. The
+[home-screen widgets](widgets.md#on-a-mac-and-an-iphone) are written
+(Todos, Note and Study, in the Notification Center and on the desktop) but
+have not been tried on a Mac, which keeps it a preview; the list at the end
+says what else it lacks.
 
 - **Getting it:** `niman-<V>-macos.dmg` on the release page — open it and
   drag Niman onto Applications. One app for Apple silicon and Intel Macs.
@@ -419,9 +439,20 @@ list at the end says what else it still lacks.
 - **Date created** is the file's own creation time, kept across saves
   (see [Date created](#date-created)).
 
-Still missing on a Mac:
+Not tried on a Mac:
 
-- the [home-screen widgets](widgets.md).
+- the [home-screen widgets](widgets.md#on-a-mac-and-an-iphone): written, built
+  by the CI, never run. **On the unsigned `.dmg` (signed ad hoc, as it is
+  until there is an Apple Developer account) they may not reach their data,
+  or may not appear at all.** A widget is sandboxed, and a sandboxed program
+  reaches an App Group's folder only with the group named by a provisioning
+  profile or by the signing team's identifier; an ad hoc signature has
+  neither. Niman also leaves a copy of what the widgets draw in
+  `~/Library/Application Support/group.dev.niman.niman/widgets/` (the
+  widgets have a read exception for that folder), which may work where the
+  group does not; a Mac may also decline to list a widget whose extension is
+  not signed with a certificate. Neither has been tried. Signed with a
+  Developer ID and a profile naming the group, the group is the way.
 
 The formulas' smoother drawing that Linux and Windows get is off on a Mac
 by design: its renderer already smooths their edges.
@@ -442,7 +473,11 @@ page says of Android's screens holds there.
   iCloud Drive, another app's storage — cannot be a library: iOS gives
   such a folder's files out lazily, which a large library cannot be
   scanned through. This is a decision for now, not an omission. Deleting
-  the app deletes its folder, libraries included.
+  the app deletes its folder, libraries included. The same holds for a
+  [sync folder](sync.md#a-folder-another-tool-syncs): the *Local folder*
+  destination can only be a folder in that storage, which another app can
+  reach on an iPhone only through Files — so on iOS the WebDAV server is the
+  way to sync, and the local folder a decision for now.
 - **Updates** come from the App Store once Niman is there; the app does not
   look for them itself.
 - **Reminders** for `todo.txt` and `calendar.txt` are scheduled with the
@@ -450,9 +485,20 @@ page says of Android's screens holds there.
   permission the first time one is set. iOS holds at most 64 at a time:
   Niman schedules the 64 soonest of all of them, repeating events' days
   included, and the later ones each time it runs after some of those have
-  fired — nothing runs while Niman is closed.
+  fired, and when the system grants a background refresh (twice a day at
+  most, at its own discretion: Low Power Mode or a force-quit app holds it
+  back; built, untried on a device).
 - **Quick actions:** press and hold the icon (see
   [shortcuts](shortcuts.md)).
+- **Share → Niman** is in the share sheet for text, a web page's address and
+  a file (Markdown, a Notion `.zip`, an `.epub`, HTML). The extension only
+  writes what was shared into a folder Niman and it share, and finishes:
+  Niman takes it **the next time it runs** — when you open it, or bring it to
+  the front — and then does what Android does with the same share: a text
+  goes to the quick note, a page's address to the web capture, a file is
+  imported into the library. Nothing is captured while Niman is closed, and
+  a share sent to the beta app (*Niman (Testing)*) waits for the beta, not for
+  the release. Untried on a device.
 - **Opening a `.md` from Files** or another app's *Share* or *Open in*
   opens it in Niman, in place: a note outside a library opens on its own.
 - **Opening an `.epub` from Files** or another app's *Share* or *Open in*
@@ -501,11 +547,16 @@ page says of Android's screens holds there.
 - **Date created** is the file's own creation time, kept across saves
   (see [Date created](#date-created)).
 
+Written but never tried on a device (the CI builds them and runs the app in
+a simulator; no iPhone has run them):
+
+- **Share → Niman** from other apps — text, files and pages — through a share
+  extension (see [web capture](web-capture.md#on-a-phone) and below);
+- the [home-screen widgets](widgets.md#on-a-mac-and-an-iphone): Todos, Note
+  and Study.
+
 Still missing on iOS:
 
-- **Share → Niman** from other apps — text, files and pages — which needs a
-  share extension;
-- the [home-screen widgets](widgets.md);
 - a release: TestFlight first, then the App Store.
 
 ## Home

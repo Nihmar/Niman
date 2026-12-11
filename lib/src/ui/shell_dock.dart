@@ -26,6 +26,7 @@ import 'package:niman/src/ui/note_tasks_host.dart';
 import 'package:niman/src/ui/note_view_handle.dart';
 import 'package:niman/src/ui/outline_panel.dart';
 import 'package:niman/src/ui/shell_workspace.dart';
+import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/workspace/workspace.dart';
 
 /// The dock's room, state and widgets, as the shell drives them.
@@ -46,6 +47,7 @@ final class ShellDock {
     required this.onOpenHistory,
     required this.onOpenNoteFromLink,
     required this.onChanged,
+    this.unsaved,
     this.onOpenVersion,
   });
 
@@ -82,6 +84,10 @@ final class ShellDock {
   /// Called when what the dock shows changed without the workspace
   /// saying so: the overlay opened or closed.
   final VoidCallback onChanged;
+
+  /// The open notes' unsaved edits: saved before a note is rewritten, and
+  /// told of it afterwards (#1461).
+  final UnsavedTracker? unsaved;
 
   /// Whether the panel was asked for over the note, on a window without
   /// room for it beside the note. Not remembered: it is never part of
@@ -174,6 +180,10 @@ final class ShellDock {
       links: controller.linkSource,
       libraryRoot: controller.root,
       onOpenNote: open,
+      // The unlinked mentions it can link (#1461).
+      ops: controller.ops,
+      saveOpen: unsaved?.saveAll,
+      onRewritten: () => unsaved?.notifyDiskChanged(const {}),
     ),
     DockPane.tasks => TasksDockPane(
       note: panelNote(),

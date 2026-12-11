@@ -691,6 +691,8 @@ final class BasqueStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Itxi uneko oharra';
   @override
+  String get shortcutReopenTab => 'Berrireki itxitako fitxa';
+  @override
   String get shortcutNextTab => 'Hurrengo ohar irekia';
   @override
   String get shortcutPreviousTab => 'Aurreko ohar irekia';
@@ -1109,6 +1111,25 @@ final class BasqueStrings extends Strings {
   @override
   String get replaceUnavailable => 'Ordezkapena ez dago orain eskuragarri';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'testuaren agerraldi guztiak ordezkatzen dira, hitzen barruan ere';
+  @override
+  String get replaceRegexHint =>
+      r'adierazpena lerroz lerro irakurtzen da; $1 talde bat txertatzen du';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Adierazpen baliogabea: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Adierazpena testurik gabekoarekin bat etor daiteke eta toki guztietan '
+      'ordezkatuko luke: egin ezazu testu batekin bat etor dadin';
+  @override
+  String replaceScopeCapped(int count) =>
+      'aurkitutako lehen $count oharretan: aurrebistak hor gelditzen da, '
+      'ordezkapenak ohar guztietara iristen da';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Bilatu oharrean';
@@ -1158,6 +1179,50 @@ final class BasqueStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Lehenengo $limit bakarrik daude ikusgai — bilatu etiketa '
       'mugatzeko';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Aldatu etiketaren izena';
+  @override
+  String get tagRenameField => 'Izen berria';
+  @override
+  String tagRenameCount(int notes) => '$notes ohar berridatziko dira';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag badago jada: bi etiketak batuko dira';
+  @override
+  String get tagRenameMergeAction => 'Batu';
+  @override
+  String get tagRenameInvalid =>
+      'Etiketa letrek, zifrek, _ eta - ikurrek osatzen dute, atalen artean /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      '#$tag izenez aldatu da $notes oharretan';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed ezin izan dira idatzi)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      '"$from" izenburua orain "$to" da: eguneratu estekak $notes oharretan?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings izenburuk izena aldatu dute: eguneratu estekak $notes '
+      'oharretan?';
+  @override
+  String get headingLinksUpdate => 'Eguneratu estekak';
+  @override
+  String headingLinksDone(int notes) =>
+      'Estekak eguneratu dira $notes oharretan';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Estekarik gabeko aipamenak';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Beste oharrik ez du hau aipatzen estekarik gabe';
+  @override
+  String get unlinkedMentionsLink => 'Estekatu';
 
   // Link navigation (T-M3-07).
   @override
@@ -1872,6 +1937,8 @@ final class BasqueStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiatu bidea';
   @override
+  String get copyAsWikilinkAction => 'Kopiatu wiki-esteka gisa';
+  @override
   String get sidePanelTooltip => 'Erakutsi edo ezkutatu alboko panela';
   @override
   String get historyAllVersions => 'Bertsio guztiak';
@@ -1945,6 +2012,16 @@ final class BasqueStrings extends Strings {
       'Berandu? 04:00etan gaua aurreko egunean geratzen da';
   @override
   String get journalRecent => 'Azkenak';
+  @override
+  String journalStreak(int days) => 'Segida egunetan: $days';
+  @override
+  String get journalOnThisDay => 'Egun honetan';
+  @override
+  String get journalWeeklyReview => 'Asteko berrikuspena';
+  @override
+  String get journalTasksDone => 'Egindako zereginak';
+  @override
+  String get journalWeekEmpty => 'Ezer ez aste honetan';
   @override
   String get journalNoEntry => 'Ez dago sarrerarik egun honetarako';
   @override
@@ -2043,6 +2120,33 @@ final class BasqueStrings extends Strings {
   String get notionImportTitle => 'Inportatu Notion esportazioa';
   @override
   String get notionImportFailed => 'Ezin izan da Notion esportazioa inportatu';
+  @override
+  String get icsImportTitle => 'Inportatu gertaerak .ics fitxategi batetik';
+  @override
+  String get icsExportTitle => 'Esportatu gertaerak .ics fitxategi gisa';
+  @override
+  String icsImported(int count) => 'Inportatutako gertaerak: $count';
+  @override
+  String icsDuplicates(int count) => 'Egutegian badaude: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Egunez egun idatzitako gertaera errepikariak: $events, $lines gertaera '
+      'gisa';
+  @override
+  String icsUnsupported(int count) =>
+      'Lehen egunean soilik gordetako gertaera errepikariak: $count';
+  @override
+  String icsSkipped(int count) => 'Kanpoan utzita: $count';
+  @override
+  String get icsImportFailed => 'Ezin izan da fitxategi hori inportatu';
+  @override
+  String icsExported(int count) => 'Esportatutako gertaerak: $count';
+  @override
+  String get icsExportAll => 'Gertaera guztiak';
+  @override
+  String get icsExportRange => 'Aukeratu tartea…';
+  @override
+  String get icsExportQuestion => 'Zein gertaera esportatu nahi dituzu?';
   @override
   String dropRejected(String names) =>
       'Hemen Markdown fitxategiak, EPUB liburuak eta karpetak soilik '
@@ -2222,6 +2326,8 @@ final class BasqueStrings extends Strings {
   String exportFailed(Object error) => 'Esportazioak huts egin du: $error';
   @override
   String get exportFolderTitle => 'Esportatu karpeta…';
+  @override
+  String get exportSelectionName => 'Hautapena';
   @override
   String get exportLibraryTitle => 'Esportatu liburutegia…';
   @override
@@ -2502,6 +2608,10 @@ final class BasqueStrings extends Strings {
   @override
   String get trashEmpty => 'Zakarrontzia hutsik dago';
   @override
+  String get trashFilterHint => 'Iragazi izenez';
+  @override
+  String get trashNoMatches => 'Ez dago emaitzarik';
+  @override
   String get trashEmptyAction => 'Hustu zakarrontzia';
   @override
   String get trashEmptyConfirm =>
@@ -2713,6 +2823,25 @@ final class BasqueStrings extends Strings {
       'Historia desaktibatuta dago biblioteka honetan '
       '(Ezarpenak, Zakarrontzia eta kronologia).';
   @override
+  String get historyKeepAction => 'Gorde bertsio hau…';
+  @override
+  String get historyKeepTitle => 'Gorde bertsioa izen honekin';
+  @override
+  String historyKeptDone(String name) => '"$name" izenez gorde da';
+  @override
+  String get historyReasonKept => 'eskuz gordeta';
+  @override
+  String get historyKeptRelease => 'Utzi gordetzeari';
+  @override
+  String get historyCompareTooltip => 'Konparatu bi bertsio';
+  @override
+  String get historyCompareAction => 'Konparatu';
+  @override
+  String get historyComparePick => 'Aukeratu konparatzeko bi bertsio';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Zer aldatu den bertsio zaharretik berrira';
+  @override
   String get historyLoadFailed => 'Ezin izan da historia irakurri';
   @override
   String get historyCompareSubtitle => 'Uneko bertsioarekin alderatuta';
@@ -2902,6 +3031,21 @@ final class BasqueStrings extends Strings {
   String get syncUrlHint =>
       'Karpetak existitu behar du. Kopiatu helbidea zerbitzariak '
       'erakusten duen bezala.';
+  @override
+  String get syncBackendWebdav => 'WebDAV zerbitzaria';
+  @override
+  String get syncBackendFolder => 'Karpeta lokala';
+  @override
+  String get syncFolderLabel => 'Karpeta';
+  @override
+  String get syncFolderChoose => 'Aukeratu karpeta…';
+  @override
+  String get syncFolderHint =>
+      'Gailu honetako karpeta bat, beste tresna batek sinkronizatuta '
+      'mantentzen duena — Syncthing, Dropbox, OneDrive, Google Drive. '
+      'Liburutegia zerbitzari batekin bezala sinkronizatzen da harekin.';
+  @override
+  String get syncFolderRequired => 'Aukeratu lehenik karpeta bat';
   @override
   String get syncHttpWarning =>
       'Zifratu gabeko konexioa: ondo dago VPN baten bidez edo '
@@ -4793,6 +4937,36 @@ final class BasqueStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Editatu fitxa';
   @override
+  String get highlightCardsAction => 'Sortu txartela';
+  @override
+  String get highlightCardsCommand =>
+      'Sortu txartelak liburu honen nabarmenduekin…';
+  @override
+  String get highlightCardsTitle => 'Nabarmenduetatik txartelak';
+  @override
+  String get highlightCardsCategory => 'Mazoaren kategoria';
+  @override
+  String get highlightCardsExisting => 'Lehendik dagoen mazoa…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Sortutako txartelak: $made · lehendik zeudenak: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Ohar hori ez da txartel-mazo bat';
+  @override
+  String get highlightCardsNone => 'Ez dago txartelak egiteko nabarmendurik';
+  @override
+  String get flashcardsSuspend => 'Txartela eten';
+  @override
+  String get flashcardsResume => 'Txartela berrekin';
+  @override
+  String get flashcardsBury => 'Biharrera arte atzeratu';
+  @override
+  String get flashcardsSuspended => 'Eten da';
+  @override
+  String get flashcardsBuried => 'Atzeratuta';
+  @override
+  String get flashcardsLeech => 'Txartel arazotsua';
+  @override
   String get flashcardsSentence => 'Esaldia';
   @override
   String get flashcardsEditNote =>
@@ -4875,6 +5049,19 @@ final class BasqueStrings extends Strings {
   String get studyEmptyHint =>
       'type: flashcard duen ohar bat txartel-mazo bat da.';
   @override
+  String get studyStatsTitle => 'Estatistikak';
+  @override
+  String get studyStatsForecast => 'Hurrengo 14 egunetan errepasatzekoak';
+  @override
+  String get studyStatsReviewed =>
+      'Azken 14 egunetan azkenekoz errepasatutako txartelak';
+  @override
+  String studyStatsRetention(int percent) => 'Gogoratuta: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Segida egunetan: $days';
+  @override
+  String get studyStatsToday => 'Gaur';
+  @override
   String get studyOfferBody =>
       'Ikasketak zure mazoak erakusten ditu. Nabigazioan erakutsi?';
   @override
@@ -4884,6 +5071,12 @@ final class BasqueStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Mazo bakoitzeko. 0k ez du txartel berririk erakusten.';
+  @override
+  String get settingsSuspendLeeches => 'Eten txartel arazotsuak';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      '$lapses aldiz ahaztutako txartela arazotsu gisa markatzen da; aukera '
+      'honek eten ere egiten du.';
   @override
   String get settingsResetAllReviews => 'Berrezarri errepaso guztiak';
   @override
@@ -4965,6 +5158,24 @@ final class BasqueStrings extends Strings {
   String get kanbanEmptyColumn => 'Zutabe honetan ez dago txartelik';
   @override
   String get kanbanEditCard => 'Editatu txartela';
+  @override
+  String get kanbanSetLimit => 'Ezarri txartel-muga…';
+  @override
+  String get kanbanClearLimit => 'Kendu muga';
+  @override
+  String get kanbanLimitHint => 'Txartel kopuru handiena zutabean';
+  @override
+  String get kanbanCollapseColumn => 'Tolestu zutabea';
+  @override
+  String get kanbanExpandColumn => 'Zabaldu zutabea';
+  @override
+  String get kanbanUnsorted => 'Zutaberik gabe';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Gehitu columns: zerrenda frontmatterrean, oholaren zutabeak zehazteko.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Ez dago oraindik #$tag etiketa duen oharrik';
   @override
   String taskLinkOpenTooltip(String path) => 'Ireki $path';
   @override

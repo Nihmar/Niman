@@ -20,6 +20,7 @@ import 'package:niman/src/ui/create_kinds.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/folder_picker.dart';
 import 'package:niman/src/ui/name_dialog.dart';
+import 'package:niman/src/ui/note_reference_copy.dart';
 import 'package:niman/src/ui/rename_check.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
 import 'package:niman/src/ui/shell_template_flow.dart';
@@ -181,6 +182,13 @@ final class ShellRowActions {
         await openOutside(context, note, TreeContextAction.openInFileManager);
       case 'openexternal':
         await openOutside(context, note, TreeContextAction.openInDefaultApp);
+      case 'copypath':
+        await copyNotePath(note.path);
+      case 'copywikilink':
+        await copyNoteWikilink(
+          note.path,
+          suggester: await controller.wikilinkSuggester,
+        );
       case 'rename':
         await rename(context, note.path);
       case 'move':

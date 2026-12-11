@@ -20,8 +20,21 @@ final class SyncServerForm extends StatelessWidget {
     required this.onTest,
     required this.onSave,
     required this.resultCard,
+    required this.folderMode,
+    required this.onFolderMode,
+    required this.onChooseFolder,
     super.key,
   });
+
+  /// Whether the destination is a folder on this device (#1493) rather than
+  /// a WebDAV server; [url] then holds the folder's path.
+  final bool folderMode;
+
+  /// Switches between the two kinds of destination.
+  final ValueChanged<bool> onFolderMode;
+
+  /// Opens the folder picker.
+  final VoidCallback onChooseFolder;
 
   /// The address field.
   final TextEditingController url;
@@ -92,78 +105,28 @@ final class SyncServerForm extends StatelessWidget {
       padding: const EdgeInsets.only(top: 16, bottom: 24),
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: TextField(
-            key: const Key('sync-url'),
-            controller: url,
-            keyboardType: TextInputType.url,
-            autocorrect: false,
-            enableSuggestions: false,
-            decoration: InputDecoration(
-              labelText: AppStrings.syncUrlLabel,
-              hintText: 'https://nas.local/webdav/Notes/',
-              errorText: urlError,
-              border: const OutlineInputBorder(),
-            ),
-            style: const TextStyle(fontFamily: 'monospace', fontSize: 14),
-          ),
-        ),
-        if (insecure)
-          _hint(
-            theme,
-            Icons.lock_open,
-            AppStrings.syncHttpWarning,
-            color: theme.colorScheme.tertiary,
-          ),
-        _hint(theme, Icons.info_outline, AppStrings.syncUrlHint),
-        if (editing)
-          _hint(theme, Icons.restart_alt, AppStrings.syncRetargetWarning),
-        const SizedBox(height: 16),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: TextField(
-            key: const Key('sync-user'),
-            controller: user,
-            autocorrect: false,
-            enableSuggestions: false,
-            decoration: InputDecoration(
-              labelText: AppStrings.syncUserLabel,
-              border: const OutlineInputBorder(),
-            ),
-          ),
-        ),
-        _hint(theme, Icons.info_outline, AppStrings.syncUserHint),
-        const SizedBox(height: 16),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: TextField(
-            key: const Key('sync-password'),
-            controller: password,
-            obscureText: !showPassword,
-            autocorrect: false,
-            enableSuggestions: false,
-            decoration: InputDecoration(
-              labelText: AppStrings.syncPasswordLabel,
-              border: const OutlineInputBorder(),
-              suffixIcon: IconButton(
-                tooltip: showPassword
-                    ? AppStrings.syncHidePassword
-                    : AppStrings.syncShowPassword,
-                icon: Icon(
-                  showPassword ? Icons.visibility_off : Icons.visibility,
-                ),
-                onPressed: onToggleShowPassword,
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: SegmentedButton<bool>(
+            key: const Key('sync-backend'),
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(
+                value: false,
+                label: Text(AppStrings.syncBackendWebdav),
               ),
-            ),
+              ButtonSegment(
+                value: true,
+                label: Text(AppStrings.syncBackendFolder),
+              ),
+            ],
+            selected: {folderMode},
+            onSelectionChanged: (choice) => onFolderMode(choice.first),
           ),
         ),
-        _hint(
-          theme,
-          Icons.key,
-          configured
-              ? AppStrings.syncPasswordKeepHint
-              : AppStrings.syncPasswordHint,
-        ),
+        if (folderMode)
+          ..._folderFields(theme)
+        else
+          ..._serverFields(theme, insecure),
         // Test and Save ride side by side in the form (issue #131):
         // the bottom full-width Save existed nowhere else, and both
         // buttons opened greyed with no reason in sight. Test stays
@@ -211,4 +174,108 @@ final class SyncServerForm extends StatelessWidget {
       ],
     );
   }
+
+  /// The folder on this device (#1493): its path, read-only, and the button
+  /// that picks it.
+  List<Widget> _folderFields(ThemeData theme) => [
+    Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: TextField(
+        key: const Key('sync-folder'),
+        controller: url,
+        readOnly: true,
+        onTap: onChooseFolder,
+        decoration: InputDecoration(
+          labelText: AppStrings.syncFolderLabel,
+          errorText: urlError,
+          border: const OutlineInputBorder(),
+          suffixIcon: IconButton(
+            key: const Key('sync-folder-choose'),
+            tooltip: AppStrings.syncFolderChoose,
+            icon: const Icon(Icons.folder_open_outlined),
+            onPressed: onChooseFolder,
+          ),
+        ),
+        style: const TextStyle(fontFamily: 'monospace', fontSize: 14),
+      ),
+    ),
+    _hint(theme, Icons.info_outline, AppStrings.syncFolderHint),
+    if (editing)
+      _hint(theme, Icons.restart_alt, AppStrings.syncRetargetWarning),
+  ];
+
+  /// The WebDAV server's fields (mockups S2–S3).
+  List<Widget> _serverFields(ThemeData theme, bool insecure) => [
+    Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: TextField(
+        key: const Key('sync-url'),
+        controller: url,
+        keyboardType: TextInputType.url,
+        autocorrect: false,
+        enableSuggestions: false,
+        decoration: InputDecoration(
+          labelText: AppStrings.syncUrlLabel,
+          hintText: 'https://nas.local/webdav/Notes/',
+          errorText: urlError,
+          border: const OutlineInputBorder(),
+        ),
+        style: const TextStyle(fontFamily: 'monospace', fontSize: 14),
+      ),
+    ),
+    if (insecure)
+      _hint(
+        theme,
+        Icons.lock_open,
+        AppStrings.syncHttpWarning,
+        color: theme.colorScheme.tertiary,
+      ),
+    _hint(theme, Icons.info_outline, AppStrings.syncUrlHint),
+    if (editing)
+      _hint(theme, Icons.restart_alt, AppStrings.syncRetargetWarning),
+    const SizedBox(height: 16),
+    Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: TextField(
+        key: const Key('sync-user'),
+        controller: user,
+        autocorrect: false,
+        enableSuggestions: false,
+        decoration: InputDecoration(
+          labelText: AppStrings.syncUserLabel,
+          border: const OutlineInputBorder(),
+        ),
+      ),
+    ),
+    _hint(theme, Icons.info_outline, AppStrings.syncUserHint),
+    const SizedBox(height: 16),
+    Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: TextField(
+        key: const Key('sync-password'),
+        controller: password,
+        obscureText: !showPassword,
+        autocorrect: false,
+        enableSuggestions: false,
+        decoration: InputDecoration(
+          labelText: AppStrings.syncPasswordLabel,
+          border: const OutlineInputBorder(),
+          suffixIcon: IconButton(
+            tooltip: showPassword
+                ? AppStrings.syncHidePassword
+                : AppStrings.syncShowPassword,
+            icon: Icon(showPassword ? Icons.visibility_off : Icons.visibility),
+            onPressed: onToggleShowPassword,
+          ),
+        ),
+      ),
+    ),
+    _hint(
+      theme,
+      Icons.key,
+      configured
+          ? AppStrings.syncPasswordKeepHint
+          : AppStrings.syncPasswordHint,
+    ),
+  ];
 }

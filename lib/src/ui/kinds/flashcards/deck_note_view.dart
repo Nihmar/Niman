@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/core/files.dart';
+import 'package:niman/src/flashcards/card_hold.dart';
 import 'package:niman/src/flashcards/deck.dart';
 import 'package:niman/src/flashcards/deck_meta.dart';
 import 'package:niman/src/flashcards/deck_reading.dart';
+import 'package:niman/src/flashcards/flash_card.dart';
 import 'package:niman/src/flashcards/review_state.dart';
 import 'package:niman/src/flashcards/review_store.dart';
 import 'package:niman/src/flashcards/study_day.dart';
@@ -157,6 +159,24 @@ final class _DeckNoteViewState extends ConsumerState<DeckNoteView> {
     }
   }
 
+  /// Suspends, resumes or buries [card] (#1484): the state is written to
+  /// the review file, and the note is not touched.
+  void _hold(FlashCard card, CardHold hold) {
+    final root = widget.host.libraryRoot;
+    final path = _path;
+    if (root == null || path == null) return;
+    final state = heldCard(
+      _states[card.key],
+      hold,
+      today: _today,
+      now: ref.read(studyClockProvider)(),
+    );
+    setState(() => _states = {..._states, card.key: state});
+    unawaited(
+      ref.read(deckReviewSourceProvider).write(root, path, card.key, state),
+    );
+  }
+
   VoidCallback? _study(BuildContext context) {
     final starter = ref.watch(deckStudyStarterProvider);
     if (starter == null) return null;
@@ -180,6 +200,7 @@ final class _DeckNoteViewState extends ConsumerState<DeckNoteView> {
         edits: edits,
         mathCache: _math,
         onStudy: onStudy,
+        onHold: _hold,
       );
     }
     final tab = ref.watch(reviewTabProvider);
@@ -196,6 +217,7 @@ final class _DeckNoteViewState extends ConsumerState<DeckNoteView> {
             edits: edits,
             mathCache: _math,
             onStudy: onStudy,
+            onHold: _hold,
             studying: current?.deckPath == _path ? current?.card.key : null,
             studied:
                 run?.session.decks.any((deck) => deck.path == _path) ?? false,

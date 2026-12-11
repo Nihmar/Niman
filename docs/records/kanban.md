@@ -104,6 +104,7 @@ As the desktop, two or three columns in view and horizontal scroll.
    issue). The Mermaid fence stays a diagram; a table is not a board.
 2. **No per-column setting in v1** (WIP limit, collapsed column). If one
    comes, it goes in the frontmatter and does not change the syntax.
+   (Taken up in #1489, below.)
 3. **Done**: ticking a card and moving it are independent. A column named
    *Done* does not tick what enters it, and a ticked card does not move.
 4. **`todo.txt`**: a board is self-contained. A link between cards and
@@ -164,3 +165,65 @@ Phases 1–4 in `feat`-prefixed commits on `docs/kanban-record` (#1165,
   both, in `lib/src/export/kanban_sheet.dart`). The raster fallback draws
   the same board. Cards resolve references and footnotes over the whole
   note.
+
+## Limits, collapsed columns and a board over a tag (#1489, 2026-12-11)
+
+Out of decision 2 and #1171. Decided before the code:
+
+1. **Settings live in the board note's frontmatter**, keyed by the column's
+   heading as written: `limits: {Doing: 3, "To do": 8}` (a whole number above
+   zero) and `collapsed: [Done]`. They are written as one line each, in flow
+   form, and read with the YAML parser, so a block mapping or list written by
+   hand reads the same. `setFrontmatterKey` and `removeFrontmatterKey` do the
+   writing: every other line of the note keeps its bytes, an edit that changes
+   nothing hands the very same string back, and a key left empty is taken out.
+   The syntax of the body does not change, and a board made in Obsidian
+   (`%% kanban:settings %%` footer kept untouched) takes the two keys as any
+   other.
+2. **A limit warns and never refuses.** The count reads `3/3`, in the error
+   colour past the limit; moving a card into a full column still works. A hard
+   stop would need a message for the drag, the keys, the phone's sheet and the
+   card's menu, and the file can be edited by hand anyway.
+3. **A renamed column keeps its settings, a deleted one drops them**, in the
+   same `applyEdit` (one undo step). A setting naming a column the board does
+   not have is kept and ignored.
+4. **A board over a tag is a note with `query: #tag`** in its frontmatter,
+   with `group:` (the field its columns stand for, `status` when absent) and
+   `columns:` (the values, in the board's order). The `#` after the colon is a
+   YAML comment, so the query is read from its line, not from the YAML; a
+   quoted `"#work"` reads the same. The body is not read.
+5. **Its cards are the notes carrying the tag** (the first 500 *notes*, in
+   path order: `tagNotesLimit`; a list-valued field has several rows per note
+   and must not eat the limit), each with the first value of the field
+   (`TagFieldSource.notesWithTagField`: the notes of the tag, then the field's
+   rows of those notes alone, by the `(key, value, note_id)` index). When the
+   list was cut, the tag's notes are counted and the board says *Showing the
+   first N of M* (`searchShowingFirst`, as the search does). A note whose field is missing
+   or not in `columns:` goes to a **No column** lane in front, shown only when
+   it holds a note; no card can be moved *into* it.
+6. **Moving a card rewrites the field in the card's note**: `ops.readNote`,
+   `setFrontmatterKey`, `ops.saveNote` with an edit session of its own, so the
+   text it replaces is kept as a version (the editor's history), the index and
+   the sync see an ordinary save. No other route (the pin's head-only write
+   keeps no version). A note that is open with unsaved edits is saved first
+   (`UnsavedTracker.saveUnder`, as a replace does, #1042), and the open editors
+   are told the file changed (`notifyDiskChanged`), so neither side writes the
+   old field over the other; a save that fails stops the move and the board
+   says so. The board shows the card in its new column at once and
+   holds it there until the index has read the note again — told by the row's
+   modification time changing, not by a delay.
+7. **No manual order in a tag board**: cards are in path order, as no other
+   source of order exists. A column's limit and collapse are the board note's
+   own settings, as on any board.
+8. **Both shapes**: lanes side by side (a card pressed and dragged onto a lane,
+   or moved from its ⋮) and one column at a time under tabs on a phone (the
+   ⋮ only). A collapsed column is a narrow lane on the wide board and a
+   button on a phone.
+
+As built: `lib/src/kanban/` gains `kanban_settings.dart`, `settings_edits.dart`,
+`kanban_query.dart`, `query_grouping.dart` (and the two small value classes);
+`lib/src/ui/kinds/kanban/` the `kanban_query_*` views and the limit sheet.
+`KanbanNoteView` picks the query view when `readKanbanQuery` finds a tag.
+**Not tried**: either view in the real app (the tests use a harness with a
+fake store), the tag query on a large library, and a card whose note is open
+in the editor while the board moves it.

@@ -71,13 +71,17 @@ void main() {
   });
 
   group('service', () {
-    test('is Android-only', () {
+    test('is Android and Apple only', () {
       expect(
-        createWidgetTargetService(isAndroid: true),
+        createWidgetTargetService(isAndroid: true, isApple: false),
         isA<PlatformWidgetTargetService>(),
       );
       expect(
-        createWidgetTargetService(isAndroid: false),
+        createWidgetTargetService(isAndroid: false, isApple: true),
+        isA<PlatformWidgetTargetService>(),
+      );
+      expect(
+        createWidgetTargetService(isAndroid: false, isApple: false),
         isA<NoopWidgetTargetService>(),
       );
     });

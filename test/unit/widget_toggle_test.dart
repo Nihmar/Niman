@@ -123,6 +123,23 @@ void main() {
       expect((rows.last! as Map)['text'], 'call');
     });
 
+    test('a filtered widget stays filtered after the tap (#1488)', () async {
+      File(p.join(root.path, 'todo.txt'))
+          .writeAsStringSync('call +work\nbuy milk +home\nwrite +work\n');
+
+      expect(
+        await toggleWidgetTodo(
+          toggleUri(0),
+          updater: recorder(),
+          filterOf: (id) async => const ['+work'],
+        ),
+        isTrue,
+      );
+      final text = saves.single.$2!;
+      expect(text, contains('write'));
+      expect(text, isNot(contains('buy milk')));
+    });
+
     test('words the headings in the language the tap carried', () async {
       addTearDown(AppLanguages.reset);
       File(p.join(root.path, 'todo.txt')).writeAsStringSync('call\nbuy milk\n');

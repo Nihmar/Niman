@@ -6,16 +6,19 @@ import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_scan.dart';
+import 'package:niman/src/editor/outline.dart' show OutlineEntry;
 import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/app_preferences.dart';
+import 'package:niman/src/library/heading_link_rewrites.dart';
 import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/library_tree.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/library/note_relocation.dart';
+import 'package:niman/src/library/note_rewrites.dart';
 import 'package:niman/src/library/note_save_result.dart';
 import 'package:niman/src/library/note_write_stream.dart';
 import 'package:niman/src/links/library_links.dart';
@@ -220,6 +223,17 @@ abstract interface class NoteOperations {
   /// replaces as a version first — a restore is itself undoable.
   Future<void> restoreNoteVersion(String path, int number);
 
+  /// Keeps the text the note at [path] has on disk now as a version of its
+  /// own under [name] (#1467), which the history's rotation never drops until
+  /// it is released; answers the name it was kept under, made unique when
+  /// [name] is in use. The caller saves the note first, so the disk holds
+  /// what is on screen.
+  Future<String> keepNoteVersion(String path, String name);
+
+  /// Releases the version kept under [name] (#1467): it rotates like any
+  /// other from here.
+  Future<void> releaseKeptVersion(String path, String name);
+
   /// Writes [text] as the note's text with the same guarantee as
   /// [restoreNoteVersion]: what it replaces is kept as a version first.
   ///
@@ -227,6 +241,32 @@ abstract interface class NoteOperations {
   /// (issue #67), where the text is neither the note's nor the version's
   /// but the two put together.
   Future<void> restoreNoteText(String path, String text);
+
+  /// Rewrites the notes at [paths] with [rewrite], each through the write
+  /// path a rename's rewrite of links takes (#507): read as the disk has it,
+  /// saved — the text it replaces kept as a history version, the index and
+  /// the sync following — a few notes to a turn of the op chain (#1459).
+  ///
+  /// [flushOpen] saves the open notes' unsaved edits before each note is
+  /// read; [onProgress] hears how many notes have been gone through. A note
+  /// that cannot be read or written is in the report, and the rest go on.
+  Future<RewriteReport> rewriteNotes(
+    List<String> paths,
+    NoteTextRewrite rewrite, {
+    FlushOpenNotes? flushOpen,
+    LinkRewriteProgress? onProgress,
+  });
+
+  /// The links to the headings of the note at [path] that were renamed
+  /// between the outlines [before] and [after] (#1460): in which notes they
+  /// change, and the rewrite that follows them; null when no heading was
+  /// renamed or no link names one. The notes come from the links index, and
+  /// the rewrite is [rewriteNotes]'.
+  Future<HeadingLinkPlan?> planHeadingLinks(
+    String path,
+    List<OutlineEntry> before,
+    List<OutlineEntry> after,
+  );
 
   /// Deletes [path] (into `.trash/` while the trash toggle is on).
   Future<void> delete(String path);
@@ -466,22 +506,25 @@ abstract interface class LibrarySession {
   /// The home-screen widget instances reading [libraryPath] (issue 6).
   Future<List<WidgetConfig>> widgetConfigsFor(String libraryPath);
 
-  /// Records a placed todo widget for [libraryPath] (issue 6), keeping an
+  /// Records a placed todo widget for [path] (issue 6), keeping an
   /// existing configuration: a placed widget keeps its library, and only
-  /// an unknown instance adopts the open one.
-  Future<void> adoptTodoWidget(int androidWidgetId, String libraryPath);
+  /// an unknown instance adopts the open one. With [replace] the config
+  /// screen has just chosen the library again for a placed instance (#1487),
+  /// and the choice takes the old one's place.
+  Future<void> adoptTodoWidget(int id, String path, {bool replace = false});
 
-  /// Records a placed Study widget reading [libraryPath] (#533), keeping
+  /// Records a placed Study widget reading [path] (#533), keeping
   /// an existing configuration like [adoptTodoWidget].
-  Future<void> adoptStudyWidget(int androidWidgetId, String libraryPath);
+  Future<void> adoptStudyWidget(int id, String path, {bool replace = false});
 
-  /// Records a placed note widget for [notePath] in [libraryPath]
+  /// Records a placed note widget for [note] in [path]
   /// (issue 6), keeping an existing configuration like [adoptTodoWidget].
   Future<void> adoptNoteWidget(
-    int androidWidgetId,
-    String libraryPath,
-    String notePath,
-  );
+    int id,
+    String path,
+    String note, {
+    bool replace = false,
+  });
 
   /// Drops [libraryPath]'s [provider] widget configurations whose
   /// instance is no longer placed (issue 6).

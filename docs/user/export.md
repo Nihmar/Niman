@@ -224,6 +224,16 @@ note's PDF or EPUB — is a card in the window's bottom-right corner rather
 than a dialog (#712): you can keep writing while a long PDF is drawn, and
 **Cancel** on the card stops it. A phone keeps the dialog.
 
+## Several rows of the tree
+
+**Export…** in the menu of [marked rows](organization.md#the-tree) writes the
+notes and folders marked — from anywhere in the tree — as one zip, `Selection.zip`,
+through the same format chooser, destination and progress as a folder's:
+Markdown, HTML or PDF (there is no EPUB: a selection has no order of its own
+to read in). A folder in it goes with all it holds; the entries are named by
+where they are under the deepest folder that holds every one of them, and
+links between them are resolved inside the zip, as in a folder's.
+
 ## Where it goes
 
 Every export asks, once its format is chosen — and, for a book, once its

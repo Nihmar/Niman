@@ -699,6 +699,8 @@ final class CatalanStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Tanca la nota actual';
   @override
+  String get shortcutReopenTab => 'Reobre la pestanya tancada';
+  @override
   String get shortcutNextTab => 'Nota oberta següent';
   @override
   String get shortcutPreviousTab => 'Nota oberta anterior';
@@ -1117,6 +1119,24 @@ final class CatalanStrings extends Strings {
   @override
   String get replaceUnavailable => 'La substitució no està disponible ara';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'se substitueix cada aparició del text, també dins de paraules';
+  @override
+  String get replaceRegexHint =>
+      r"l'expressió es llegeix línia a línia; $1 insereix un grup";
+  @override
+  String replaceRegexInvalid(String message) => 'Expressió no vàlida: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      "L'expressió pot no coincidir amb cap text i substituiria a tot arreu: "
+      'fes que coincideixi amb algun text';
+  @override
+  String replaceScopeCapped(int count) =>
+      "a les primeres $count notes trobades: la previsualització s'atura "
+      'aquí, la substitució arriba a totes les notes';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Cerca a la nota';
@@ -1166,6 +1186,51 @@ final class CatalanStrings extends Strings {
   String tagsNotesCapped(int limit) =>
       'Només es mostren les primeres $limit — busca l’etiqueta per '
       'limitar';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => "Canvia el nom de l'etiqueta";
+  @override
+  String get tagRenameField => 'Nom nou';
+  @override
+  String tagRenameCount(int notes) => 'Es reescriuran $notes nota/notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag ja existeix: les dues etiquetes es fusionaran';
+  @override
+  String get tagRenameMergeAction => 'Fusiona';
+  @override
+  String get tagRenameInvalid =>
+      'Una etiqueta es compon de lletres, dígits, _ i -, amb / entre les parts';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Reanomenada a #$tag en $notes nota/notes';
+  @override
+  String tagRenameFailed(int failed) => " ($failed no s'han pogut escriure)";
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'El títol "$from" ara és "$to": vols actualitzar els enllaços a $notes '
+      'nota/notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      "S'han reanomenat $headings títols: vols actualitzar els enllaços a "
+      '$notes nota/notes?';
+  @override
+  String get headingLinksUpdate => 'Actualitza els enllaços';
+  @override
+  String headingLinksDone(int notes) =>
+      'Enllaços actualitzats a $notes nota/notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Mencions sense enllaç';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Cap altra nota esmenta aquesta sense enllaçar-la';
+  @override
+  String get unlinkedMentionsLink => 'Enllaça';
 
   // Link navigation (T-M3-07).
   @override
@@ -1892,6 +1957,8 @@ final class CatalanStrings extends Strings {
   @override
   String get copyPathAction => 'Copia el camí';
   @override
+  String get copyAsWikilinkAction => 'Copia com a enllaç wiki';
+  @override
   String get sidePanelTooltip => 'Mostra o amaga el plafó lateral';
   @override
   String get historyAllVersions => 'Totes les versions';
@@ -1965,6 +2032,16 @@ final class CatalanStrings extends Strings {
       'Et fas tard? A les 04:00 la nit queda en el dia anterior';
   @override
   String get journalRecent => 'Recents';
+  @override
+  String journalStreak(int days) => 'Ratxa en dies: $days';
+  @override
+  String get journalOnThisDay => 'Un dia com avui';
+  @override
+  String get journalWeeklyReview => 'Revisió setmanal';
+  @override
+  String get journalTasksDone => 'Tasques fetes';
+  @override
+  String get journalWeekEmpty => 'Res aquesta setmana';
   @override
   String get journalNoEntry => 'Cap entrada per a aquest dia';
   @override
@@ -2065,6 +2142,33 @@ final class CatalanStrings extends Strings {
   @override
   String get notionImportFailed =>
       'No s’ha pogut importar l’exportació de Notion';
+  @override
+  String get icsImportTitle => "Importa esdeveniments d'un fitxer .ics";
+  @override
+  String get icsExportTitle => 'Exporta els esdeveniments com a fitxer .ics';
+  @override
+  String icsImported(int count) => 'Esdeveniments importats: $count';
+  @override
+  String icsDuplicates(int count) => 'Ja són al calendari: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Esdeveniments repetits escrits dia a dia: $events, com a $lines '
+      'esdeveniments';
+  @override
+  String icsUnsupported(int count) =>
+      'Esdeveniments repetits només el primer dia: $count';
+  @override
+  String icsSkipped(int count) => 'Omesos: $count';
+  @override
+  String get icsImportFailed => "No s'ha pogut importar aquest fitxer";
+  @override
+  String icsExported(int count) => 'Esdeveniments exportats: $count';
+  @override
+  String get icsExportAll => 'Tots els esdeveniments';
+  @override
+  String get icsExportRange => 'Tria un interval…';
+  @override
+  String get icsExportQuestion => 'Quins esdeveniments vols exportar?';
   @override
   String dropRejected(String names) =>
       'Aquí només s’obren fitxers Markdown, llibres EPUB i carpetes: $names';
@@ -2246,6 +2350,8 @@ final class CatalanStrings extends Strings {
   String exportFailed(Object error) => 'L’exportació ha fallat: $error';
   @override
   String get exportFolderTitle => 'Exporta la carpeta…';
+  @override
+  String get exportSelectionName => 'Selecció';
   @override
   String get exportLibraryTitle => 'Exporta la biblioteca…';
   @override
@@ -2527,6 +2633,10 @@ final class CatalanStrings extends Strings {
   @override
   String get trashEmpty => 'La paperera és buida';
   @override
+  String get trashFilterHint => 'Filtra pel nom';
+  @override
+  String get trashNoMatches => 'Cap coincidència';
+  @override
   String get trashEmptyAction => 'Buideja la paperera';
   @override
   String get trashEmptyConfirm =>
@@ -2739,6 +2849,25 @@ final class CatalanStrings extends Strings {
       'L’historial està desactivat per a aquesta biblioteca '
       '(Configuració, Paperera i cronologia).';
   @override
+  String get historyKeepAction => 'Conserva aquesta versió…';
+  @override
+  String get historyKeepTitle => 'Conserva la versió com a';
+  @override
+  String historyKeptDone(String name) => 'Conservada com a "$name"';
+  @override
+  String get historyReasonKept => 'conservada manualment';
+  @override
+  String get historyKeptRelease => 'Deixa de conservar';
+  @override
+  String get historyCompareTooltip => 'Compara dues versions';
+  @override
+  String get historyCompareAction => 'Compara';
+  @override
+  String get historyComparePick => 'Tria dues versions per comparar';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Què ha canviat de la versió més antiga a la més recent';
+  @override
   String get historyLoadFailed => 'No s’ha pogut llegir l’historial';
   @override
   String get historyCompareSubtitle => 'Comparada amb la versió actual';
@@ -2927,6 +3056,21 @@ final class CatalanStrings extends Strings {
   String get syncUrlHint =>
       'La carpeta ha d’existir. Copia l’adreça tal com la mostra '
       'el servidor.';
+  @override
+  String get syncBackendWebdav => 'Servidor WebDAV';
+  @override
+  String get syncBackendFolder => 'Carpeta local';
+  @override
+  String get syncFolderLabel => 'Carpeta';
+  @override
+  String get syncFolderChoose => 'Tria una carpeta…';
+  @override
+  String get syncFolderHint =>
+      "Una carpeta d'aquest dispositiu que una altra eina manté sincronitzada "
+      '— Syncthing, Dropbox, OneDrive, Google Drive. La biblioteca es '
+      'sincronitza amb ella com amb un servidor.';
+  @override
+  String get syncFolderRequired => 'Tria primer una carpeta';
   @override
   String get syncHttpWarning =>
       'Connexió sense xifrar: és correcte en una VPN o a la teva '
@@ -4816,6 +4960,37 @@ final class CatalanStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Edita la targeta';
   @override
+  String get highlightCardsAction => 'Fes una targeta';
+  @override
+  String get highlightCardsCommand =>
+      "Fes targetes dels ressaltats d'aquest llibre…";
+  @override
+  String get highlightCardsTitle => 'Targetes dels ressaltats';
+  @override
+  String get highlightCardsCategory => 'Categoria de la baralla';
+  @override
+  String get highlightCardsExisting => 'Una baralla existent…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Targetes fetes: $made · ja hi eren: $already · $deck';
+  @override
+  String get highlightCardsNotDeck =>
+      'Aquesta nota no és una baralla de targetes';
+  @override
+  String get highlightCardsNone => 'Cap ressaltat per fer targetes';
+  @override
+  String get flashcardsSuspend => 'Suspèn la targeta';
+  @override
+  String get flashcardsResume => 'Represa la targeta';
+  @override
+  String get flashcardsBury => 'Ajorna fins demà';
+  @override
+  String get flashcardsSuspended => 'Suspesa';
+  @override
+  String get flashcardsBuried => 'Ajornada';
+  @override
+  String get flashcardsLeech => 'Sangonera';
+  @override
   String get flashcardsSentence => 'Frase';
   @override
   String get flashcardsEditNote =>
@@ -4897,6 +5072,19 @@ final class CatalanStrings extends Strings {
   String get studyEmptyHint =>
       'Una nota amb type: flashcard és una baralla de targetes.';
   @override
+  String get studyStatsTitle => 'Estadístiques';
+  @override
+  String get studyStatsForecast => 'Pendents els propers 14 dies';
+  @override
+  String get studyStatsReviewed =>
+      'Targetes revisades per darrera vegada els últims 14 dies';
+  @override
+  String studyStatsRetention(int percent) => 'Recordades: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Ratxa en dies: $days';
+  @override
+  String get studyStatsToday => 'Avui';
+  @override
   String get studyOfferBody =>
       'Estudi mostra les teves baralles. Vols mostrar-lo a la navegació?';
   @override
@@ -4906,6 +5094,12 @@ final class CatalanStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Per baralla. 0 no mostra cap targeta nova.';
+  @override
+  String get settingsSuspendLeeches => 'Suspèn les sangoneres';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Una targeta oblidada $lapses vegades es marca com a sangonera; aquesta '
+      'opció també la suspèn.';
   @override
   String get settingsResetAllReviews => 'Reinicia totes les revisions';
   @override
@@ -4988,6 +5182,25 @@ final class CatalanStrings extends Strings {
   String get kanbanEmptyColumn => 'No hi ha targetes en aquesta columna';
   @override
   String get kanbanEditCard => 'Edita la targeta';
+  @override
+  String get kanbanSetLimit => 'Defineix un límit de fitxes…';
+  @override
+  String get kanbanClearLimit => 'Elimina el límit';
+  @override
+  String get kanbanLimitHint => 'Màxim de fitxes a la columna';
+  @override
+  String get kanbanCollapseColumn => 'Replega la columna';
+  @override
+  String get kanbanExpandColumn => 'Desplega la columna';
+  @override
+  String get kanbanUnsorted => 'Sense columna';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Afegiu una llista columns: al frontmatter per definir les columnes '
+      'del tauler.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Encara no hi ha cap nota amb l’etiqueta #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Obre $path';
   @override

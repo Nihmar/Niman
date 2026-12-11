@@ -18,6 +18,7 @@ import 'package:niman/src/library/session.dart';
 import 'package:niman/src/todo/todo_store.dart';
 import 'package:niman/src/ui/intent_features.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
+import 'package:niman/src/widget/apple_widgets_refresh.dart';
 import 'package:niman/src/widget/study_widget.dart';
 import 'package:niman/src/widget/widget_host.dart';
 import 'package:niman/src/widget/widget_pin.dart';
@@ -117,6 +118,14 @@ final class ShellHomeWidgets {
 
   StreamSubscription<WidgetTarget>? _taps;
 
+  /// What the Apple widgets draw (#1495): the same three pushes, to the
+  /// widgets of a platform that has no placed instances to push to.
+  late final AppleWidgetRefresh _apple = AppleWidgetRefresh(
+    session: controller,
+    todos: todoSnapshot,
+    decks: decks,
+  );
+
   /// Starts listening: widget taps, and the theme the payloads wear.
   void start() {
     _taps = targets.targets.listen((target) {
@@ -142,6 +151,7 @@ final class ShellHomeWidgets {
   /// bumps the revision.
   void pushNotes() {
     if (!mounted()) return;
+    unawaited(_apple.request());
     unawaited(
       refreshNoteWidgets(
         session: controller,
@@ -157,6 +167,7 @@ final class ShellHomeWidgets {
   /// library (issue 6). The shell calls it on every todo notification:
   /// every mutation and the initial open notify.
   void pushTodos() {
+    unawaited(_apple.request());
     unawaited(
       refreshTodoWidgets(
         session: controller,
@@ -186,6 +197,7 @@ final class ShellHomeWidgets {
   /// deck changed, a sync.
   void pushStudy() {
     if (!mounted()) return;
+    unawaited(_apple.request());
     unawaited(
       refreshStudyWidgets(
         session: controller,

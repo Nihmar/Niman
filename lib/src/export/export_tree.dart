@@ -177,6 +177,9 @@ final class TreeExport {
   /// book without an identifier of its own is named by it, so the same
   /// folder exported twice is one book (#1307). The folder's own name when
   /// null.
+  ///
+  /// With [paths] — library-relative, [dir] being the library's root (#1455)
+  /// — it is those notes and folders that are exported, not all of [dir].
   static Future<TreeExport> start({
     required String dir,
     required String zipPath,
@@ -187,6 +190,7 @@ final class TreeExport {
     bool kanban = false,
     PaperSize paper = PaperSize.a4,
     String? libraryPath,
+    List<String>? paths,
   }) async {
     if (format == ExportTreeFormat.pdf &&
         engine == null &&
@@ -208,6 +212,7 @@ final class TreeExport {
         kanban: kanban,
         paper: paper,
         libraryPath: libraryPath ?? p.basename(dir),
+        paths: paths,
         events: events.sendPort,
       ),
       onError: errors.sendPort,
@@ -230,6 +235,7 @@ final class TreeExport {
     bool kanban = false,
     PaperSize paper = PaperSize.a4,
     String? libraryPath,
+    List<String>? paths,
   }) async {
     final export = await start(
       dir: dir,
@@ -241,6 +247,7 @@ final class TreeExport {
       kanban: kanban,
       paper: paper,
       libraryPath: libraryPath,
+      paths: paths,
     );
     await export.done;
   }
@@ -392,11 +399,15 @@ typedef TreeExportRequest = ({
   bool kanban,
   PaperSize paper,
   String libraryPath,
+  List<String>? paths,
   SendPort events,
 });
 
 Future<void> _exportTree(TreeExportRequest request) async {
-  final tree = ExportTreePages.walk(request.dir);
+  final selection = request.paths;
+  final tree = selection == null
+      ? ExportTreePages.walk(request.dir)
+      : ExportTreePages.walkSelection(request.dir, selection);
   // A book needs a chapter: EPUB 3's spine must hold at least one itemref,
   // and a folder of attachments is not a book (E2). Asked before the
   // container is created, so there is no file to sweep afterwards; the

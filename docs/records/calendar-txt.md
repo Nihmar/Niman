@@ -149,6 +149,32 @@ The reminder wiring extends `reminders.dart` rather than copying it.
 
 Each phase lands on Android, Linux and Windows together.
 
+## Import and export of `.ics` (#1491)
+
+`lib/src/calendar/ics_*.dart`, pure but for `ics_files.dart`, which runs on a
+background isolate. The import is `planIcsImport` (the file's text into
+events to write) then `applyIcsImport` (into a parsed `calendar.txt`, through
+`addCalendarEvent`, the writer Add event uses): lines nobody touched keep
+their bytes, and an event whose body equals one already on that day is
+counted as a duplicate, so an import is idempotent.
+
+- **No time zone database**: `Z` goes to the device's clock, a `TZID` or a
+  floating time is the wall clock as written. Said in the user docs; the
+  alternative, a `timezone` dependency, was not taken for a format that
+  writes clocks.
+- **A rule maps to `rec:` only when the two mean the same.** Daily,
+  weekly (plain weekdays; an interval over 1 only with `WKST=MO`), monthly
+  on the start's day up to the 28th or on one `nth` weekday the start is,
+  yearly (not 29 February). `COUNT` becomes `until:` at the last day the
+  rule's own expansion reaches. Anything else is expanded day by day by
+  `IcsRule.days` — from the start to a year past today, at most 500 days —
+  and the report counts it; `BYSETPOS`, `BYWEEKNO`, `BYYEARDAY` and rules
+  finer than a day are not read, and the event is kept on its first day.
+- **Changed occurrences** (`RECURRENCE-ID`) are plain events, and their day
+  joins their series' `except:`.
+- **Export** writes a stable `UID` (a hash of the day and the event, then a
+  count for twins), folds at 75 octets, and leaves goals out.
+
 ## Risks
 
 - **A weekday or a goal?** `2026-10-12 w42 Mo  …` in a language Niman

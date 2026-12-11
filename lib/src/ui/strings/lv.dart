@@ -685,6 +685,8 @@ final class LatvianStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Aizvērt pašreizējo piezīmi';
   @override
+  String get shortcutReopenTab => 'Atvērt aizvērto cilni vēlreiz';
+  @override
   String get shortcutNextTab => 'Nākamā atvērtā piezīme';
   @override
   String get shortcutPreviousTab => 'Iepriekšējā atvērtā piezīme';
@@ -1102,6 +1104,24 @@ final class LatvianStrings extends Strings {
   @override
   String get replaceUnavailable => 'Aizstāšana pašlaik nav pieejama';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'tiek aizvietots katrs teksta gadījums, arī vārdu iekšpusē';
+  @override
+  String get replaceRegexHint =>
+      r'izteiksme tiek lasīta rindu pa rindai; $1 ievieto grupu';
+  @override
+  String replaceRegexInvalid(String message) => 'Nederīga izteiksme: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Izteiksme var neatbilst nevienam tekstam un aizvietotu visur: '
+      'izveidojiet to tā, lai tā atbilstu kādam tekstam';
+  @override
+  String replaceScopeCapped(int count) =>
+      'pirmajās $count atrastajās piezīmēs: priekšskatījums tur apstājas, '
+      'aizvietošana skar katru piezīmi';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Meklēt piezīmē';
@@ -1149,6 +1169,48 @@ final class LatvianStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Tiek rādītas tikai pirmās $limit — meklējiet, lai ierobežotu';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Pārdēvēt tagu';
+  @override
+  String get tagRenameField => 'Jaunais nosaukums';
+  @override
+  String tagRenameCount(int notes) => 'Tiks pārrakstītas $notes piezīmes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag jau pastāv: abi tagi tiks apvienoti';
+  @override
+  String get tagRenameMergeAction => 'Apvienot';
+  @override
+  String get tagRenameInvalid =>
+      'Tags sastāv no burtiem, cipariem, _ un -, daļu starpā /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Pārdēvēts par #$tag piezīmēs: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed nevarēja ierakstīt)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Virsraksts "$from" tagad ir "$to": atjaunināt saites $notes piezīmēs?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Pārdēvēti virsraksti ($headings): atjaunināt saites $notes piezīmēs?';
+  @override
+  String get headingLinksUpdate => 'Atjaunināt saites';
+  @override
+  String headingLinksDone(int notes) => 'Saites atjauninātas $notes piezīmēs';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Pieminējumi bez saites';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Neviena cita piezīme nepiemin šo bez saites';
+  @override
+  String get unlinkedMentionsLink => 'Saistīt';
 
   // Link navigation (T-M3-07).
   @override
@@ -1851,6 +1913,8 @@ final class LatvianStrings extends Strings {
   @override
   String get copyPathAction => 'Kopēt ceļu';
   @override
+  String get copyAsWikilinkAction => 'Kopēt kā viki saiti';
+  @override
   String get sidePanelTooltip => 'Rādīt vai slēpt sānu paneli';
   @override
   String get historyAllVersions => 'Visas versijas';
@@ -1925,6 +1989,16 @@ final class LatvianStrings extends Strings {
       'Ilgi nomodā? Plkst. 04:00 nakts vēl pieder iepriekšējai dienai';
   @override
   String get journalRecent => 'Nesenie';
+  @override
+  String journalStreak(int days) => 'Sērija dienās: $days';
+  @override
+  String get journalOnThisDay => 'Šajā dienā';
+  @override
+  String get journalWeeklyReview => 'Nedēļas pārskats';
+  @override
+  String get journalTasksDone => 'Paveiktie uzdevumi';
+  @override
+  String get journalWeekEmpty => 'Šonedēļ nekā nav';
   @override
   String get journalNoEntry => 'Šai dienai nav ieraksta';
   @override
@@ -2022,6 +2096,32 @@ final class LatvianStrings extends Strings {
   String get notionImportTitle => 'Importēt Notion eksportu';
   @override
   String get notionImportFailed => 'Neizdevās importēt Notion eksportu';
+  @override
+  String get icsImportTitle => 'Importēt notikumus no .ics faila';
+  @override
+  String get icsExportTitle => 'Eksportēt notikumus kā .ics failu';
+  @override
+  String icsImported(int count) => 'Importēti notikumi: $count';
+  @override
+  String icsDuplicates(int count) => 'Jau kalendārā: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Atkārtoti notikumi, uzrakstīti pa dienām: $events, kopā $lines notikumi';
+  @override
+  String icsUnsupported(int count) =>
+      'Atkārtoti notikumi tikai pirmajā dienā: $count';
+  @override
+  String icsSkipped(int count) => 'Izlaisti: $count';
+  @override
+  String get icsImportFailed => 'Šo failu neizdevās importēt';
+  @override
+  String icsExported(int count) => 'Eksportēti notikumi: $count';
+  @override
+  String get icsExportAll => 'Visi notikumi';
+  @override
+  String get icsExportRange => 'Izvēlēties periodu…';
+  @override
+  String get icsExportQuestion => 'Kurus notikumus eksportēt?';
   @override
   String dropRejected(String names) =>
       'Šeit atveras tikai Markdown faili, EPUB grāmatas un mapes: $names';
@@ -2197,6 +2297,8 @@ final class LatvianStrings extends Strings {
   String exportFailed(Object error) => 'Eksportēšana neizdevās: $error';
   @override
   String get exportFolderTitle => 'Eksportēt mapi…';
+  @override
+  String get exportSelectionName => 'Atlase';
   @override
   String get exportLibraryTitle => 'Eksportēt bibliotēku…';
   @override
@@ -2473,6 +2575,10 @@ final class LatvianStrings extends Strings {
   @override
   String get trashEmpty => 'Konteiners ir tukšs';
   @override
+  String get trashFilterHint => 'Filtrēt pēc nosaukuma';
+  @override
+  String get trashNoMatches => 'Nekas netika atrasts';
+  @override
   String get trashEmptyAction => 'Iztukšot konteineru';
   @override
   String get trashEmptyConfirm =>
@@ -2685,6 +2791,25 @@ final class LatvianStrings extends Strings {
       'Šai bibliotēkai vēsture ir izslēgta '
       '(Iestatījumi, Konteiners un hronoloģija).';
   @override
+  String get historyKeepAction => 'Saglabāt šo versiju…';
+  @override
+  String get historyKeepTitle => 'Saglabāt versiju kā';
+  @override
+  String historyKeptDone(String name) => 'Saglabāta kā "$name"';
+  @override
+  String get historyReasonKept => 'saglabāta manuāli';
+  @override
+  String get historyKeptRelease => 'Pārtraukt saglabāt';
+  @override
+  String get historyCompareTooltip => 'Salīdzināt divas versijas';
+  @override
+  String get historyCompareAction => 'Salīdzināt';
+  @override
+  String get historyComparePick => 'Izvēlieties divas versijas salīdzināšanai';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Kas mainījies no vecākās uz jaunāko versiju';
+  @override
   String get historyLoadFailed => 'Nevarēja nolasīt vēsturi';
   @override
   String get historyCompareSubtitle => 'Salīdzinājumā ar pašreizējo versiju';
@@ -2870,6 +2995,20 @@ final class LatvianStrings extends Strings {
   String get syncUrlHint =>
       'Katalogam jau jābūt izveidotam. Nokopējiet adresi tā, kā '
       'to rāda serveris.';
+  @override
+  String get syncBackendWebdav => 'WebDAV serveris';
+  @override
+  String get syncBackendFolder => 'Vietējā mape';
+  @override
+  String get syncFolderLabel => 'Mape';
+  @override
+  String get syncFolderChoose => 'Izvēlēties mapi…';
+  @override
+  String get syncFolderHint =>
+      'Šīs ierīces mape, ko sinhronizētu uztur cits rīks — Syncthing, Dropbox, '
+      'OneDrive, Google Drive. Bibliotēka ar to sinhronizējas kā ar serveri.';
+  @override
+  String get syncFolderRequired => 'Vispirms izvēlieties mapi';
   @override
   String get syncHttpWarning =>
       'Nešifrēts savienojums: der caur VPN vai lokālajā tīklā.';
@@ -4725,6 +4864,36 @@ final class LatvianStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Rediģēt kartīti';
   @override
+  String get highlightCardsAction => 'Izveidot kartīti';
+  @override
+  String get highlightCardsCommand =>
+      'Izveidot kartītes no šīs grāmatas izcēlumiem…';
+  @override
+  String get highlightCardsTitle => 'Kartītes no izcēlumiem';
+  @override
+  String get highlightCardsCategory => 'Komplekta kategorija';
+  @override
+  String get highlightCardsExisting => 'Esošs komplekts…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Izveidotas kartītes: $made · jau bija: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Šī piezīme nav kartīšu komplekts';
+  @override
+  String get highlightCardsNone => 'Nav izcēlumu, no kuriem veidot kartītes';
+  @override
+  String get flashcardsSuspend => 'Apturēt kartīti';
+  @override
+  String get flashcardsResume => 'Atsākt kartīti';
+  @override
+  String get flashcardsBury => 'Atlikt līdz rītdienai';
+  @override
+  String get flashcardsSuspended => 'Apturēta';
+  @override
+  String get flashcardsBuried => 'Atlikta';
+  @override
+  String get flashcardsLeech => 'Dēle';
+  @override
   String get flashcardsSentence => 'Teikums';
   @override
   String get flashcardsEditNote =>
@@ -4803,6 +4972,19 @@ final class LatvianStrings extends Strings {
   String get studyEmptyHint =>
       'Piezīme ar type: flashcard ir kartīšu komplekts.';
   @override
+  String get studyStatsTitle => 'Statistika';
+  @override
+  String get studyStatsForecast => 'Jāatkārto tuvāko 14 dienu laikā';
+  @override
+  String get studyStatsReviewed =>
+      'Kartītes, kas pēdējoreiz atkārtotas pēdējo 14 dienu laikā';
+  @override
+  String studyStatsRetention(int percent) => 'Atcerēts: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Sērija dienās: $days';
+  @override
+  String get studyStatsToday => 'Šodien';
+  @override
   String get studyOfferBody =>
       'Mācības rāda jūsu komplektus. Vai rādīt tās navigācijā?';
   @override
@@ -4812,6 +4994,12 @@ final class LatvianStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Katram komplektam. 0 nerāda jaunas kartītes.';
+  @override
+  String get settingsSuspendLeeches => 'Apturēt dēles';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Kartīte, kas aizmirsta $lapses reizes, tiek atzīmēta kā dēle; šī opcija '
+      'to arī aptur.';
   @override
   String get settingsResetAllReviews => 'Atiestatīt visu atkārtošanu';
   @override
@@ -4894,6 +5082,25 @@ final class LatvianStrings extends Strings {
   String get kanbanEmptyColumn => 'Šajā kolonnā nav karšu';
   @override
   String get kanbanEditCard => 'Rediģēt karti';
+  @override
+  String get kanbanSetLimit => 'Iestatīt kartīšu ierobežojumu…';
+  @override
+  String get kanbanClearLimit => 'Noņemt ierobežojumu';
+  @override
+  String get kanbanLimitHint => 'Lielākais kartīšu skaits kolonnā';
+  @override
+  String get kanbanCollapseColumn => 'Sakļaut kolonnu';
+  @override
+  String get kanbanExpandColumn => 'Izvērst kolonnu';
+  @override
+  String get kanbanUnsorted => 'Bez kolonnas';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Pievienojiet frontmatter sarakstu columns:, lai noteiktu dēļa '
+      'kolonnas.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Nevienai piezīmei vēl nav atzīmes #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Atvērt $path';
   @override

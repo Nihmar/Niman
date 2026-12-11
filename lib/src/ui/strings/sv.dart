@@ -695,6 +695,8 @@ final class SwedishStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Stäng den aktuella anteckningen';
   @override
+  String get shortcutReopenTab => 'Öppna stängd flik igen';
+  @override
   String get shortcutNextTab => 'Nästa öppna anteckning';
   @override
   String get shortcutPreviousTab => 'Föregående öppna anteckning';
@@ -1111,6 +1113,25 @@ final class SwedishStrings extends Strings {
   @override
   String get replaceUnavailable => 'Ersätt är inte tillgängligt just nu';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'varje förekomst av texten ersätts, även inuti ord';
+  @override
+  String get replaceRegexHint =>
+      r'uttrycket läses rad för rad; $1 sätter in en grupp';
+  @override
+  String replaceRegexInvalid(String message) =>
+      'Inget giltigt uttryck: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Uttrycket kan matcha ingen text alls och skulle ersätta överallt: låt '
+      'det matcha någon text';
+  @override
+  String replaceScopeCapped(int count) =>
+      'i de första $count anteckningarna som hittats: förhandsvisningen '
+      'slutar där, ersättningen når varje anteckning';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Sök i anteckning';
@@ -1158,6 +1179,51 @@ final class SwedishStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Bara de första $limit listas — sök taggen för att begränsa';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Byt namn på tagg';
+  @override
+  String get tagRenameField => 'Nytt namn';
+  @override
+  String tagRenameCount(int notes) => '$notes anteckning(ar) skrivs om';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag finns redan: de två taggarna slås ihop';
+  @override
+  String get tagRenameMergeAction => 'Slå ihop';
+  @override
+  String get tagRenameInvalid =>
+      'En tagg består av bokstäver, siffror, _ och -, med / mellan delarna';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Bytt namn till #$tag i $notes anteckning(ar)';
+  @override
+  String tagRenameFailed(int failed) => ' ($failed kunde inte skrivas)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Rubriken "$from" heter nu "$to": uppdatera länkarna i $notes '
+      'anteckning(ar)?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      '$headings rubriker fick nya namn: uppdatera länkarna i $notes '
+      'anteckning(ar)?';
+  @override
+  String get headingLinksUpdate => 'Uppdatera länkar';
+  @override
+  String headingLinksDone(int notes) =>
+      'Länkar uppdaterade i $notes anteckning(ar)';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Omnämnanden utan länk';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Ingen annan anteckning nämner denna utan länk';
+  @override
+  String get unlinkedMentionsLink => 'Länka';
 
   // Link navigation (T-M3-07).
   @override
@@ -1867,6 +1933,8 @@ final class SwedishStrings extends Strings {
   @override
   String get copyPathAction => 'Kopiera sökväg';
   @override
+  String get copyAsWikilinkAction => 'Kopiera som wikilänk';
+  @override
   String get sidePanelTooltip => 'Visa eller dölj sidopanelen';
   @override
   String get historyAllVersions => 'Alla versioner';
@@ -1939,6 +2007,16 @@ final class SwedishStrings extends Strings {
       'Uppe sent? Kl. 04:00 hör natten fortfarande till dagen innan';
   @override
   String get journalRecent => 'Senaste';
+  @override
+  String journalStreak(int days) => 'Svit i dagar: $days';
+  @override
+  String get journalOnThisDay => 'På den här dagen';
+  @override
+  String get journalWeeklyReview => 'Veckoöversikt';
+  @override
+  String get journalTasksDone => 'Slutförda uppgifter';
+  @override
+  String get journalWeekEmpty => 'Inget den här veckan';
   @override
   String get journalNoEntry => 'Ingen anteckning för den här dagen';
   @override
@@ -2038,6 +2116,33 @@ final class SwedishStrings extends Strings {
   String get notionImportTitle => 'Importera Notion-export';
   @override
   String get notionImportFailed => 'Notion-exporten kunde inte importeras';
+  @override
+  String get icsImportTitle => 'Importera händelser från en .ics-fil';
+  @override
+  String get icsExportTitle => 'Exportera händelser som en .ics-fil';
+  @override
+  String icsImported(int count) => 'Importerade händelser: $count';
+  @override
+  String icsDuplicates(int count) => 'Redan i kalendern: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Återkommande händelser skrivna dag för dag: $events, som $lines '
+      'händelser';
+  @override
+  String icsUnsupported(int count) =>
+      'Återkommande händelser bara första dagen: $count';
+  @override
+  String icsSkipped(int count) => 'Utelämnade: $count';
+  @override
+  String get icsImportFailed => 'Filen kunde inte importeras';
+  @override
+  String icsExported(int count) => 'Exporterade händelser: $count';
+  @override
+  String get icsExportAll => 'Alla händelser';
+  @override
+  String get icsExportRange => 'Välj en period…';
+  @override
+  String get icsExportQuestion => 'Vilka händelser vill du exportera?';
   @override
   String dropRejected(String names) =>
       'Här öppnas bara Markdown-filer, EPUB-böcker och mappar: $names';
@@ -2217,6 +2322,8 @@ final class SwedishStrings extends Strings {
   String exportFailed(Object error) => 'Exporten misslyckades: $error';
   @override
   String get exportFolderTitle => 'Exportera mapp…';
+  @override
+  String get exportSelectionName => 'Markering';
   @override
   String get exportLibraryTitle => 'Exportera bibliotek…';
   @override
@@ -2498,6 +2605,10 @@ final class SwedishStrings extends Strings {
   @override
   String get trashEmpty => 'Papperskorgen är tom';
   @override
+  String get trashFilterHint => 'Filtrera på namn';
+  @override
+  String get trashNoMatches => 'Inga träffar';
+  @override
   String get trashEmptyAction => 'Töm papperskorgen';
   @override
   String get trashEmptyConfirm =>
@@ -2705,6 +2816,25 @@ final class SwedishStrings extends Strings {
       'Historiken är avstängd för det här biblioteket '
       '(Inställningar, Papperskorgen och kronologi).';
   @override
+  String get historyKeepAction => 'Behåll den här versionen…';
+  @override
+  String get historyKeepTitle => 'Behåll versionen som';
+  @override
+  String historyKeptDone(String name) => 'Behölls som "$name"';
+  @override
+  String get historyReasonKept => 'behållen manuellt';
+  @override
+  String get historyKeptRelease => 'Behåll inte längre';
+  @override
+  String get historyCompareTooltip => 'Jämför två versioner';
+  @override
+  String get historyCompareAction => 'Jämför';
+  @override
+  String get historyComparePick => 'Välj två versioner att jämföra';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Vad som ändrats från den äldre till den nyare versionen';
+  @override
   String get historyLoadFailed => 'Kunde inte läsa historiken';
   @override
   String get historyCompareSubtitle => 'Jämförd med den aktuella versionen';
@@ -2895,6 +3025,21 @@ final class SwedishStrings extends Strings {
   String get syncUrlHint =>
       'Mappen måste finnas. Kopiera adressen så som servern '
       'visar den.';
+  @override
+  String get syncBackendWebdav => 'WebDAV-server';
+  @override
+  String get syncBackendFolder => 'Lokal mapp';
+  @override
+  String get syncFolderLabel => 'Mapp';
+  @override
+  String get syncFolderChoose => 'Välj en mapp…';
+  @override
+  String get syncFolderHint =>
+      'En mapp på den här enheten som ett annat verktyg håller synkroniserad — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Biblioteket synkroniseras '
+      'med den som med en server.';
+  @override
+  String get syncFolderRequired => 'Välj en mapp först';
   @override
   String get syncHttpWarning =>
       'Okrypterad anslutning: okej via VPN eller i ditt lokala '
@@ -4751,6 +4896,36 @@ final class SwedishStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Redigera kort';
   @override
+  String get highlightCardsAction => 'Skapa ett kort';
+  @override
+  String get highlightCardsCommand =>
+      'Skapa kort av markeringarna i den här boken…';
+  @override
+  String get highlightCardsTitle => 'Kort av markeringar';
+  @override
+  String get highlightCardsCategory => 'Kortlekens kategori';
+  @override
+  String get highlightCardsExisting => 'En befintlig kortlek…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Skapade kort: $made · fanns redan: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Den anteckningen är ingen kortlek';
+  @override
+  String get highlightCardsNone => 'Ingen markering att göra kort av';
+  @override
+  String get flashcardsSuspend => 'Pausa kortet';
+  @override
+  String get flashcardsResume => 'Återuppta kortet';
+  @override
+  String get flashcardsBury => 'Skjut upp till i morgon';
+  @override
+  String get flashcardsSuspended => 'Pausad';
+  @override
+  String get flashcardsBuried => 'Uppskjutet';
+  @override
+  String get flashcardsLeech => 'Igel';
+  @override
   String get flashcardsSentence => 'Mening';
   @override
   String get flashcardsEditNote =>
@@ -4833,6 +5008,19 @@ final class SwedishStrings extends Strings {
   String get studyEmptyHint =>
       'En anteckning med type: flashcard är en kortlek.';
   @override
+  String get studyStatsTitle => 'Statistik';
+  @override
+  String get studyStatsForecast => 'Att repetera de kommande 14 dagarna';
+  @override
+  String get studyStatsReviewed =>
+      'Kort senast repeterade de senaste 14 dagarna';
+  @override
+  String studyStatsRetention(int percent) => 'Ihågkommet: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Svit i dagar: $days';
+  @override
+  String get studyStatsToday => 'Idag';
+  @override
   String get studyOfferBody =>
       'Studera visar dina kortlekar. Visa det i navigeringen?';
   @override
@@ -4842,6 +5030,12 @@ final class SwedishStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Per kortlek. 0 visar inga nya kort.';
+  @override
+  String get settingsSuspendLeeches => 'Pausa iglar';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Ett kort som glömts $lapses gånger markeras som igel; det här '
+      'alternativet pausar det också.';
   @override
   String get settingsResetAllReviews => 'Nollställ all repetition';
   @override
@@ -4925,6 +5119,25 @@ final class SwedishStrings extends Strings {
   String get kanbanEmptyColumn => 'Inga kort i den här kolumnen';
   @override
   String get kanbanEditCard => 'Redigera kort';
+  @override
+  String get kanbanSetLimit => 'Ange kortgräns…';
+  @override
+  String get kanbanClearLimit => 'Ta bort gränsen';
+  @override
+  String get kanbanLimitHint => 'Högsta antal kort i kolumnen';
+  @override
+  String get kanbanCollapseColumn => 'Fäll ihop kolumn';
+  @override
+  String get kanbanExpandColumn => 'Fäll ut kolumn';
+  @override
+  String get kanbanUnsorted => 'Utan kolumn';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Lägg till en lista columns: i frontmatter för att ange tavlans '
+      'kolumner.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Ingen anteckning har ännu etiketten #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Öppna $path';
   @override

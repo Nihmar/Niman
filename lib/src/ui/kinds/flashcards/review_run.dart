@@ -61,6 +61,18 @@ final class ReviewRun extends ChangeNotifier {
     _write(session.grade(grade));
   }
 
+  /// Suspends the card on show (#1484): out of study until it is resumed.
+  void suspend() {
+    if (session.isDone) return;
+    _write(session.suspendCurrent());
+  }
+
+  /// Buries the card on show until tomorrow.
+  void bury() {
+    if (session.isDone) return;
+    _write(session.buryCurrent());
+  }
+
   /// Takes the last grade back.
   void undo() {
     if (session.undoable == 0) return;
@@ -96,6 +108,7 @@ Future<ReviewRun?> loadReviewRun({
   ];
   if (read.isEmpty) return null;
   final newPerDay = await session.librarySettings.newCardsPerDay;
+  final suspendLeeches = await session.librarySettings.suspendLeeches;
   final dayStart = (await session.ops?.journal)?.dayStartHour ?? 0;
   final first = read.first;
   final studied = {for (final deck in read) deck.path};
@@ -112,6 +125,7 @@ Future<ReviewRun?> loadReviewRun({
       ],
       today: studyToday(DateTime.now(), dayStart),
       newPerDay: newPerDay,
+      suspendLeeches: suspendLeeches,
     ),
     title:
         title ??

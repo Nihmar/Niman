@@ -34,12 +34,14 @@ import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/app_preferences.dart';
 import 'package:niman/src/library/folder_spelling.dart';
+import 'package:niman/src/library/heading_link_rewrites.dart';
 import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/library_tree.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/library/note_relocation.dart';
+import 'package:niman/src/library/note_rewrites.dart';
 import 'package:niman/src/library/note_save_result.dart';
 import 'package:niman/src/library/note_write_stream.dart';
 import 'package:niman/src/library/session.dart';
@@ -288,21 +290,31 @@ final class FakeLibrarySession
   }
 
   @override
-  Future<void> adoptTodoWidget(int androidWidgetId, String libraryPath) async =>
-      _adopt(androidWidgetId, libraryPath, 'todo');
+  Future<void> adoptTodoWidget(
+    int id,
+    String path, {
+    bool replace = false,
+  }) async => _adopt(id, path, 'todo', replace: replace);
 
   @override
   Future<void> adoptStudyWidget(
+    int id,
+    String path, {
+    bool replace = false,
+  }) async => _adopt(id, path, 'study', replace: replace);
+
+  void _adopt(
     int androidWidgetId,
     String libraryPath,
-  ) async => _adopt(androidWidgetId, libraryPath, 'study');
-
-  void _adopt(int androidWidgetId, String libraryPath, String provider) {
+    String provider, {
+    required bool replace,
+  }) {
     final existing = [
       for (final config in _widgetConfigs)
         if (config.androidWidgetId == androidWidgetId) config,
     ];
-    if (existing.isNotEmpty) return;
+    if (existing.isNotEmpty && !replace) return;
+    _widgetConfigs.removeWhere((c) => c.androidWidgetId == androidWidgetId);
     seedWidgetConfig(
       androidWidgetId: androidWidgetId,
       provider: provider,
@@ -312,20 +324,19 @@ final class FakeLibrarySession
 
   @override
   Future<void> adoptNoteWidget(
-    int androidWidgetId,
-    String libraryPath,
-    String notePath,
-  ) async {
-    final existing = [
-      for (final config in _widgetConfigs)
-        if (config.androidWidgetId == androidWidgetId) config,
-    ];
-    if (existing.isNotEmpty) return;
+    int id,
+    String path,
+    String note, {
+    bool replace = false,
+  }) async {
+    final existing = _widgetConfigs.any((c) => c.androidWidgetId == id);
+    if (existing && !replace) return;
+    _widgetConfigs.removeWhere((c) => c.androidWidgetId == id);
     seedWidgetConfig(
-      androidWidgetId: androidWidgetId,
+      androidWidgetId: id,
       provider: 'note',
-      libraryPath: libraryPath,
-      notePath: notePath,
+      libraryPath: path,
+      notePath: note,
     );
   }
 
@@ -744,6 +755,14 @@ final class FakeLibrarySession
   @override
   Future<void> setNewCardsPerDay(int count) async {
     _config = _config.copyWith(newCardsPerDay: normalizeNewCardsPerDay(count));
+  }
+
+  @override
+  Future<bool> get suspendLeeches async => _config.suspendLeeches;
+
+  @override
+  Future<void> setSuspendLeeches({required bool enabled}) async {
+    _config = _config.copyWith(suspendLeeches: enabled);
   }
 
   @override
@@ -1639,6 +1658,32 @@ final class FakeLibrarySession
     throw StateError('"$path" has no version $number');
   }
 
+  /// Every [keepNoteVersion] call, in order: `(path, name)`.
+  final List<(String, String)> keeps = [];
+
+  /// Every [releaseKeptVersion] call, in order: `(path, name)`.
+  final List<(String, String)> releases = [];
+
+  @override
+  Future<String> keepNoteVersion(String path, String name) async {
+    keeps.add((path, name));
+    final kept = _history[path] ??= [];
+    final next = kept.fold<int>(0, (m, e) => e.$1.number > m ? e.$1.number : m);
+    seedVersion(
+      path,
+      number: next + 1,
+      savedAt: DateTime.now(),
+      text: _requireRow(path).content,
+      reason: HistoryReason.kept,
+    );
+    return name;
+  }
+
+  @override
+  Future<void> releaseKeptVersion(String path, String name) async {
+    releases.add((path, name));
+  }
+
   /// Every [restoreNoteVersion] call, in order: `(path, number)`.
   final List<(String, int)> restores = [];
 
@@ -1666,6 +1711,50 @@ final class FakeLibrarySession
     );
     row.content = text;
     _bump();
+  }
+
+  /// Every [rewriteNotes] call's paths, in order.
+  final List<List<String>> rewrites = [];
+
+  @override
+  Future<RewriteReport> rewriteNotes(
+    List<String> paths,
+    NoteTextRewrite rewrite, {
+    FlushOpenNotes? flushOpen,
+    LinkRewriteProgress? onProgress,
+  }) async {
+    rewrites.add(paths);
+    var changed = 0;
+    for (final path in paths) {
+      if (flushOpen != null) await flushOpen();
+      final row = _requireRow(path);
+      final next = await rewrite(path, row.content);
+      if (next == null || next == row.content) continue;
+      _saved(path, next);
+      changed++;
+    }
+    onProgress?.call(paths.length, paths.length);
+    return RewriteReport(changed: changed, failed: const []);
+  }
+
+  /// What [planHeadingLinks] answers; null plans nothing.
+  HeadingLinkPlan? headingLinkPlan;
+
+  /// Every [planHeadingLinks] call's path, in order.
+  final List<String> headingPlans = [];
+
+  /// The outlines each of those calls compared: before, after.
+  final List<(List<OutlineEntry>, List<OutlineEntry>)> headingOutlines = [];
+
+  @override
+  Future<HeadingLinkPlan?> planHeadingLinks(
+    String path,
+    List<OutlineEntry> before,
+    List<OutlineEntry> after,
+  ) async {
+    headingPlans.add(path);
+    headingOutlines.add((before, after));
+    return headingLinkPlan;
   }
 
   @override

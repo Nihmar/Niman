@@ -49,12 +49,15 @@ final class DeckInfo {
     var introduced = 0;
     for (final key in keys) {
       final state = states[key];
-      if (state == null) {
-        fresh++;
+      // A card held before its first review is new again once the hold goes.
+      if (state == null || state.ungraded) {
+        if (state == null || !state.isOut(today)) fresh++;
         continue;
       }
-      if (state.isDue(today)) due++;
       if (state.first == today) introduced++;
+      // Suspended and buried cards are out of study (#1484).
+      if (state.isOut(today)) continue;
+      if (state.isDue(today)) due++;
     }
     final room = newPerDay - introduced;
     return DeckSummary(

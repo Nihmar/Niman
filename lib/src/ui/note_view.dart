@@ -41,6 +41,15 @@ export 'package:niman/src/ui/note_save_pipeline.dart'
     show NoteSaver, NoteStreamSaver;
 export 'package:niman/src/ui/note_source_pane.dart' show zenCaretWidth;
 
+/// Tells a note is loaded in an editor (#23, #1460): its path, how long it is,
+/// and its text as the editor holds it, asked for only by one that needs it
+/// (the text of a long note is a copy of it).
+typedef NoteLoaded = void Function(
+  String path,
+  int length,
+  String Function() text,
+);
+
 /// Opens a note file in the source editor and keeps disk in sync.
 ///
 /// The file is the source of truth (design.md): the initial read happens
@@ -188,7 +197,7 @@ final class NoteView extends StatefulWidget {
 
   /// Told the note's length once it is loaded: the tabs keep a note this
   /// large alive behind others only up to a point (#23).
-  final void Function(String path, int length)? onLoaded;
+  final NoteLoaded? onLoaded;
 
   /// Whether the note-kind GUIs are shown (T-TK-02): a note whose
   /// frontmatter declares a known `type` opens in its kind GUI instead of

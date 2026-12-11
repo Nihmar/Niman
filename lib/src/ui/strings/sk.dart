@@ -692,6 +692,8 @@ final class SlovakStrings extends Strings {
   @override
   String get shortcutCloseTab => 'Zavrieť aktuálnu poznámku';
   @override
+  String get shortcutReopenTab => 'Znova otvoriť zatvorenú kartu';
+  @override
   String get shortcutNextTab => 'Ďalšia otvorená poznámka';
   @override
   String get shortcutPreviousTab => 'Predchádzajúca otvorená poznámka';
@@ -1108,6 +1110,24 @@ final class SlovakStrings extends Strings {
   @override
   String get replaceUnavailable => 'Náhrada momentálne nie je dostupná';
 
+  // Replace in Contains mode and with a regular expression (#1463).
+  @override
+  String get replaceContainsHint =>
+      'nahrádza sa každý výskyt textu, aj vo vnútri slov';
+  @override
+  String get replaceRegexHint =>
+      r'výraz sa číta riadok po riadku; $1 vloží skupinu';
+  @override
+  String replaceRegexInvalid(String message) => 'Neplatný výraz: $message';
+
+  @override
+  String get replaceRegexEmpty =>
+      'Výraz sa môže zhodovať s prázdnym textom a nahrádzal by všade: upravte '
+      'ho, aby zodpovedal nejakému textu';
+  @override
+  String replaceScopeCapped(int count) =>
+      'v prvých $count nájdených poznámkach: náhľad tam končí, nahradenie '
+      'zasiahne každú poznámku';
   // Editor find & replace.
   @override
   String get findInNoteTooltip => 'Hľadať v poznámke';
@@ -1155,6 +1175,51 @@ final class SlovakStrings extends Strings {
   @override
   String tagsNotesCapped(int limit) =>
       'Zobrazujú sa len prvé $limit — vyhľadajte značku na ohraničenie';
+
+  // Renaming and merging a tag (#1459).
+  @override
+  String get tagRenameTitle => 'Premenovať štítok';
+  @override
+  String get tagRenameField => 'Nový názov';
+  @override
+  String tagRenameCount(int notes) => 'Bude prepísaných poznámok: $notes';
+  @override
+  String tagRenameMerge(String tag) =>
+      '#$tag už existuje: oba štítky sa zlúčia';
+  @override
+  String get tagRenameMergeAction => 'Zlúčiť';
+  @override
+  String get tagRenameInvalid =>
+      'Štítok tvoria písmená, číslice, _ a -, medzi časťami /';
+  @override
+  String tagRenameDone(String tag, int notes) =>
+      'Premenované na #$tag v poznámkach: $notes';
+  @override
+  String tagRenameFailed(int failed) => ' (nepodarilo sa zapísať: $failed)';
+
+  // Following a renamed heading in the links to it (#1460).
+  @override
+  String headingLinksOffer(String from, String to, int notes) =>
+      'Nadpis "$from" je teraz "$to": aktualizovať odkazy v poznámkach: '
+      '$notes?';
+  @override
+  String headingLinksOfferMany(int headings, int notes) =>
+      'Premenované nadpisy ($headings): aktualizovať odkazy v poznámkach: '
+      '$notes?';
+  @override
+  String get headingLinksUpdate => 'Aktualizovať odkazy';
+  @override
+  String headingLinksDone(int notes) =>
+      'Odkazy aktualizované v poznámkach: $notes';
+
+  // Unlinked mentions of a note (#1461).
+  @override
+  String get unlinkedMentionsTitle => 'Zmienky bez odkazu';
+  @override
+  String get unlinkedMentionsEmpty =>
+      'Žiadna iná poznámka túto nezmieňuje bez odkazu';
+  @override
+  String get unlinkedMentionsLink => 'Odkázať';
 
   // Link navigation (T-M3-07).
   @override
@@ -1855,6 +1920,8 @@ final class SlovakStrings extends Strings {
   @override
   String get copyPathAction => 'Kopírovať cestu';
   @override
+  String get copyAsWikilinkAction => 'Kopírovať ako wiki odkaz';
+  @override
   String get sidePanelTooltip => 'Zobraziť alebo skryť bočný panel';
   @override
   String get historyAllVersions => 'Všetky verzie';
@@ -1928,6 +1995,16 @@ final class SlovakStrings extends Strings {
       'Ponocujete? O 04:00 noc ešte patrí predchádzajúcemu dňu';
   @override
   String get journalRecent => 'Nedávne';
+  @override
+  String journalStreak(int days) => 'Séria v dňoch: $days';
+  @override
+  String get journalOnThisDay => 'V tento deň';
+  @override
+  String get journalWeeklyReview => 'Týždenný prehľad';
+  @override
+  String get journalTasksDone => 'Hotové úlohy';
+  @override
+  String get journalWeekEmpty => 'Tento týždeň nič';
   @override
   String get journalNoEntry => 'Pre tento deň nie je záznam';
   @override
@@ -2024,6 +2101,32 @@ final class SlovakStrings extends Strings {
   String get notionImportTitle => 'Importovať export z Notion';
   @override
   String get notionImportFailed => 'Export z Notionu sa nepodarilo importovať';
+  @override
+  String get icsImportTitle => 'Importovať udalosti zo súboru .ics';
+  @override
+  String get icsExportTitle => 'Exportovať udalosti do súboru .ics';
+  @override
+  String icsImported(int count) => 'Importované udalosti: $count';
+  @override
+  String icsDuplicates(int count) => 'Už v kalendári: $count';
+  @override
+  String icsExpanded(int events, int lines) =>
+      'Opakované udalosti zapísané po dňoch: $events, ako $lines udalostí';
+  @override
+  String icsUnsupported(int count) =>
+      'Opakované udalosti len v prvý deň: $count';
+  @override
+  String icsSkipped(int count) => 'Vynechané: $count';
+  @override
+  String get icsImportFailed => 'Tento súbor sa nepodarilo importovať';
+  @override
+  String icsExported(int count) => 'Exportované udalosti: $count';
+  @override
+  String get icsExportAll => 'Všetky udalosti';
+  @override
+  String get icsExportRange => 'Vybrať obdobie…';
+  @override
+  String get icsExportQuestion => 'Ktoré udalosti exportovať?';
   @override
   String dropRejected(String names) =>
       'Tu sa otvárajú iba súbory Markdown, knihy EPUB a priečinky: $names';
@@ -2203,6 +2306,8 @@ final class SlovakStrings extends Strings {
   String exportFailed(Object error) => 'Export zlyhal: $error';
   @override
   String get exportFolderTitle => 'Exportovať priečinok…';
+  @override
+  String get exportSelectionName => 'Výber';
   @override
   String get exportLibraryTitle => 'Exportovať knižnicu…';
   @override
@@ -2480,6 +2585,10 @@ final class SlovakStrings extends Strings {
   @override
   String get trashEmpty => 'Kôš je prázdny';
   @override
+  String get trashFilterHint => 'Filtrovať podľa názvu';
+  @override
+  String get trashNoMatches => 'Nič sa nenašlo';
+  @override
   String get trashEmptyAction => 'Vyprázdniť koš';
   @override
   String get trashEmptyConfirm =>
@@ -2687,6 +2796,25 @@ final class SlovakStrings extends Strings {
   String get historyOff =>
       'História je pre túto knižnicu vypnutá (Nastavenia, Kôš a kronológia).';
   @override
+  String get historyKeepAction => 'Ponechať túto verziu…';
+  @override
+  String get historyKeepTitle => 'Ponechať verziu ako';
+  @override
+  String historyKeptDone(String name) => 'Ponechané ako "$name"';
+  @override
+  String get historyReasonKept => 'ponechané ručne';
+  @override
+  String get historyKeptRelease => 'Prestať ponechávať';
+  @override
+  String get historyCompareTooltip => 'Porovnať dve verzie';
+  @override
+  String get historyCompareAction => 'Porovnať';
+  @override
+  String get historyComparePick => 'Vyberte dve verzie na porovnanie';
+  @override
+  String get historyCompareVersionsSubtitle =>
+      'Čo sa zmenilo od staršej verzie k novšej';
+  @override
   String get historyLoadFailed => 'Históriu sa nepodarilo načítať';
   @override
   String get historyCompareSubtitle => 'Porovnané s aktuálnou verziou';
@@ -2874,6 +3002,21 @@ final class SlovakStrings extends Strings {
   String get syncUrlHint =>
       'Priečinok musí existovať. Skopírujte adresu tak, ako ju '
       'zobrazuje server.';
+  @override
+  String get syncBackendWebdav => 'Server WebDAV';
+  @override
+  String get syncBackendFolder => 'Lokálny priečinok';
+  @override
+  String get syncFolderLabel => 'Priečinok';
+  @override
+  String get syncFolderChoose => 'Vybrať priečinok…';
+  @override
+  String get syncFolderHint =>
+      'Priečinok na tomto zariadení, ktorý synchronizuje iný nástroj — '
+      'Syncthing, Dropbox, OneDrive, Google Drive. Knižnica sa s ním '
+      'synchronizuje ako so serverom.';
+  @override
+  String get syncFolderRequired => 'Najprv vyberte priečinok';
   @override
   String get syncHttpWarning =>
       'Nešifrované pripojenie: v poriadku cez VPN alebo v '
@@ -4741,6 +4884,36 @@ final class SlovakStrings extends Strings {
   @override
   String get flashcardsEditCard => 'Upraviť kartičku';
   @override
+  String get highlightCardsAction => 'Vytvoriť kartu';
+  @override
+  String get highlightCardsCommand =>
+      'Vytvoriť karty zo zvýraznení v tejto knihe…';
+  @override
+  String get highlightCardsTitle => 'Karty zo zvýraznení';
+  @override
+  String get highlightCardsCategory => 'Kategória balíčka';
+  @override
+  String get highlightCardsExisting => 'Existujúci balíček…';
+  @override
+  String highlightCardsDone(int made, int already, String deck) =>
+      'Vytvorené karty: $made · už boli: $already · $deck';
+  @override
+  String get highlightCardsNotDeck => 'Táto poznámka nie je balíček kariet';
+  @override
+  String get highlightCardsNone => 'Žiadne zvýraznenie na karty';
+  @override
+  String get flashcardsSuspend => 'Pozastaviť kartu';
+  @override
+  String get flashcardsResume => 'Obnoviť kartu';
+  @override
+  String get flashcardsBury => 'Odložiť na zajtra';
+  @override
+  String get flashcardsSuspended => 'Pozastavená';
+  @override
+  String get flashcardsBuried => 'Odložená';
+  @override
+  String get flashcardsLeech => 'Pijavica';
+  @override
   String get flashcardsSentence => 'Veta';
   @override
   String get flashcardsEditNote =>
@@ -4819,6 +4992,19 @@ final class SlovakStrings extends Strings {
   @override
   String get studyEmptyHint => 'Poznámka s type: flashcard je balíček kariet.';
   @override
+  String get studyStatsTitle => 'Štatistiky';
+  @override
+  String get studyStatsForecast => 'Na opakovanie v nasledujúcich 14 dňoch';
+  @override
+  String get studyStatsReviewed =>
+      'Karty naposledy opakované za posledných 14 dní';
+  @override
+  String studyStatsRetention(int percent) => 'Zapamätané: $percent%';
+  @override
+  String studyStatsStreak(int days) => 'Séria v dňoch: $days';
+  @override
+  String get studyStatsToday => 'Dnes';
+  @override
   String get studyOfferBody =>
       'Štúdium zobrazuje vaše balíčky. Zobraziť ho v navigácii?';
   @override
@@ -4828,6 +5014,12 @@ final class SlovakStrings extends Strings {
   @override
   String get settingsNewCardsPerDayHint =>
       'Na balíček. 0 nezobrazí žiadne nové karty.';
+  @override
+  String get settingsSuspendLeeches => 'Pozastavovať pijavice';
+  @override
+  String settingsSuspendLeechesHint(int lapses) =>
+      'Karta zabudnutá $lapses-krát sa označí ako pijavica; táto voľba ju aj '
+      'pozastaví.';
   @override
   String get settingsResetAllReviews => 'Vynulovať všetky opakovania';
   @override
@@ -4909,6 +5101,24 @@ final class SlovakStrings extends Strings {
   String get kanbanEmptyColumn => 'V tomto stĺpci nie sú žiadne karty';
   @override
   String get kanbanEditCard => 'Upraviť kartu';
+  @override
+  String get kanbanSetLimit => 'Nastaviť limit kariet…';
+  @override
+  String get kanbanClearLimit => 'Odstrániť limit';
+  @override
+  String get kanbanLimitHint => 'Najvyšší počet kariet v stĺpci';
+  @override
+  String get kanbanCollapseColumn => 'Zbaliť stĺpec';
+  @override
+  String get kanbanExpandColumn => 'Rozbaliť stĺpec';
+  @override
+  String get kanbanUnsorted => 'Bez stĺpca';
+  @override
+  String get kanbanQueryNoColumns =>
+      'Pridajte do frontmatteru zoznam columns:, ktorým určíte stĺpce tabule.';
+  @override
+  String kanbanQueryEmpty(String tag) =>
+      'Zatiaľ žiadna poznámka nemá štítok #$tag';
   @override
   String taskLinkOpenTooltip(String path) => 'Otvoriť $path';
   @override

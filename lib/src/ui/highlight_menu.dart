@@ -13,6 +13,7 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/markdown/render/mark_highlight.dart';
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/annotation_sheet.dart';
+import 'package:niman/src/ui/highlight_cards_flow.dart';
 import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -26,7 +27,7 @@ final class _Colour extends _Choice {
   final HighlightColour colour;
 }
 
-enum _Act implements _Choice { annotate, copy, link, remove }
+enum _Act implements _Choice { annotate, card, copy, link, remove }
 
 /// Highlights [annotation]'s passage through [source] (#626), in the colour
 /// last chosen; one that cannot be written says so.
@@ -87,6 +88,13 @@ Future<void> showHighlightMenu(
         title: Text(AppStrings.annotateAction),
         onTap: () => Navigator.pop(context, _Act.annotate),
       ),
+      if (source case HighlightCardMaker(canMakeCards: true))
+        ListTile(
+          key: const Key('highlight-card'),
+          leading: const Icon(Icons.style_outlined),
+          title: Text(AppStrings.highlightCardsAction),
+          onTap: () => Navigator.pop(context, _Act.card),
+        ),
       ListTile(
         key: const Key('highlight-copy'),
         leading: const Icon(Icons.copy_outlined),
@@ -126,6 +134,11 @@ Future<void> showHighlightMenu(
           quote: mark.quote,
         );
         if (comment != null) await source.annotateHighlight(mark, comment);
+      case _Act.card:
+        if (source case final HighlightCardMaker maker) {
+          if (!context.mounted) return;
+          await maker.makeCards(context, path, [mark]);
+        }
       case _Act.copy:
         await Clipboard.setData(ClipboardData(text: mark.quote));
       case _Act.link:
