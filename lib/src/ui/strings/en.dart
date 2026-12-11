@@ -2447,6 +2447,10 @@ final class EnglishStrings extends Strings {
   @override
   String get trashEmpty => 'Trash is empty';
   @override
+  String get trashFilterHint => 'Filter by name';
+  @override
+  String get trashNoMatches => 'No matches';
+  @override
   String get trashEmptyAction => 'Empty trash';
   @override
   String get trashEmptyConfirm =>

@@ -2501,6 +2501,10 @@ final class DutchStrings extends Strings {
   @override
   String get trashEmpty => 'De prullenbak is leeg';
   @override
+  String get trashFilterHint => 'Filteren op naam';
+  @override
+  String get trashNoMatches => 'Geen resultaten';
+  @override
   String get trashEmptyAction => 'Prullenbak legen';
   @override
   String get trashEmptyConfirm =>

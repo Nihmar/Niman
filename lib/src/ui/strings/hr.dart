@@ -2463,6 +2463,10 @@ final class CroatianStrings extends Strings {
   @override
   String get trashEmpty => 'Korpa je prazna';
   @override
+  String get trashFilterHint => 'Filtriraj po imenu';
+  @override
+  String get trashNoMatches => 'Nema podudaranja';
+  @override
   String get trashEmptyAction => 'Isprazni korpu';
   @override
   String get trashEmptyConfirm =>

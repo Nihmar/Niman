@@ -2458,6 +2458,10 @@ final class LatvianStrings extends Strings {
   @override
   String get trashEmpty => 'Konteiners ir tukšs';
   @override
+  String get trashFilterHint => 'Filtrēt pēc nosaukuma';
+  @override
+  String get trashNoMatches => 'Nekas netika atrasts';
+  @override
   String get trashEmptyAction => 'Iztukšot konteineru';
   @override
   String get trashEmptyConfirm =>

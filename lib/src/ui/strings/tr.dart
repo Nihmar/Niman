@@ -2451,6 +2451,10 @@ final class TurkishStrings extends Strings {
   @override
   String get trashEmpty => 'Çöp kutusu boş';
   @override
+  String get trashFilterHint => 'Ada göre süz';
+  @override
+  String get trashNoMatches => 'Eşleşme yok';
+  @override
   String get trashEmptyAction => 'Çöp kutusunu boşalt';
   @override
   String get trashEmptyConfirm =>

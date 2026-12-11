@@ -2483,6 +2483,10 @@ final class PortugueseStrings extends Strings {
   @override
   String get trashEmpty => 'A lixeira está vazia';
   @override
+  String get trashFilterHint => 'Filtrar por nome';
+  @override
+  String get trashNoMatches => 'Sem correspondências';
+  @override
   String get trashEmptyAction => 'Esvaziar a lixeira';
   @override
   String get trashEmptyConfirm =>

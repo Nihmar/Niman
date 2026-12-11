@@ -2481,6 +2481,10 @@ final class SwedishStrings extends Strings {
   @override
   String get trashEmpty => 'Papperskorgen är tom';
   @override
+  String get trashFilterHint => 'Filtrera på namn';
+  @override
+  String get trashNoMatches => 'Inga träffar';
+  @override
   String get trashEmptyAction => 'Töm papperskorgen';
   @override
   String get trashEmptyConfirm =>

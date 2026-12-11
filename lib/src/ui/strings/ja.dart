@@ -2318,6 +2318,10 @@ final class JapaneseStrings extends Strings {
   @override
   String get trashEmpty => 'ごみ箱は空です';
   @override
+  String get trashFilterHint => '名前で絞り込む';
+  @override
+  String get trashNoMatches => '一致するものはありません';
+  @override
   String get trashEmptyAction => 'ごみ箱を空にする';
   @override
   String get trashEmptyConfirm =>

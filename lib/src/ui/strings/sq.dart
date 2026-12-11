@@ -2488,6 +2488,10 @@ final class AlbanianStrings extends Strings {
   @override
   String get trashEmpty => 'Koshi është bosh';
   @override
+  String get trashFilterHint => 'Filtro sipas emrit';
+  @override
+  String get trashNoMatches => 'Nuk ka përputhje';
+  @override
   String get trashEmptyAction => 'Boshatis koshin';
   @override
   String get trashEmptyConfirm =>

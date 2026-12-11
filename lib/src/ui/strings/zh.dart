@@ -2264,6 +2264,10 @@ final class ChineseStrings extends Strings {
   @override
   String get trashEmpty => '回收站是空的';
   @override
+  String get trashFilterHint => '按名称筛选';
+  @override
+  String get trashNoMatches => '没有匹配项';
+  @override
   String get trashEmptyAction => '清空回收站';
   @override
   String get trashEmptyConfirm => '这将永久删除回收站文件夹里的所有内容，包括 Niman 没有放进去的条目。';

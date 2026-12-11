@@ -2466,6 +2466,10 @@ final class SlovakStrings extends Strings {
   @override
   String get trashEmpty => 'Kôš je prázdny';
   @override
+  String get trashFilterHint => 'Filtrovať podľa názvu';
+  @override
+  String get trashNoMatches => 'Nič sa nenašlo';
+  @override
   String get trashEmptyAction => 'Vyprázdniť koš';
   @override
   String get trashEmptyConfirm =>

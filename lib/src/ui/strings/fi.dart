@@ -2488,6 +2488,10 @@ final class FinnishStrings extends Strings {
   @override
   String get trashEmpty => 'Korisi on tyhjä';
   @override
+  String get trashFilterHint => 'Suodata nimellä';
+  @override
+  String get trashNoMatches => 'Ei osumia';
+  @override
   String get trashEmptyAction => 'Tyhjennä kori';
   @override
   String get trashEmptyConfirm =>

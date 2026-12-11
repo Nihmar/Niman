@@ -1607,6 +1607,8 @@ final class AppStrings {
 
   // Trash (M1).
   static String get trashEmpty => _s.trashEmpty;
+  static String get trashFilterHint => _s.trashFilterHint;
+  static String get trashNoMatches => _s.trashNoMatches;
   static String get trashEmptyAction => _s.trashEmptyAction;
   static String get trashEmptyConfirm => _s.trashEmptyConfirm;
   static String trashDeleteConfirm(String name) => _s.trashDeleteConfirm(name);

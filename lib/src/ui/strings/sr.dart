@@ -2467,6 +2467,10 @@ final class SerbianStrings extends Strings {
   @override
   String get trashEmpty => 'Кош је празан';
   @override
+  String get trashFilterHint => 'Филтрирај по имену';
+  @override
+  String get trashNoMatches => 'Нема подударања';
+  @override
   String get trashEmptyAction => 'Очисти кош';
   @override
   String get trashEmptyConfirm =>

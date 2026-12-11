@@ -2494,6 +2494,10 @@ final class RomanianStrings extends Strings {
   @override
   String get trashEmpty => 'Coșul este gol';
   @override
+  String get trashFilterHint => 'Filtrează după nume';
+  @override
+  String get trashNoMatches => 'Niciun rezultat';
+  @override
   String get trashEmptyAction => 'Golește coșul';
   @override
   String get trashEmptyConfirm =>

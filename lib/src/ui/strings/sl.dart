@@ -2464,6 +2464,10 @@ final class SlovenianStrings extends Strings {
   @override
   String get trashEmpty => 'Koš je prazen';
   @override
+  String get trashFilterHint => 'Filtriraj po imenu';
+  @override
+  String get trashNoMatches => 'Ni zadetkov';
+  @override
   String get trashEmptyAction => 'Prazni koš';
   @override
   String get trashEmptyConfirm =>

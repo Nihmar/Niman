@@ -2472,6 +2472,10 @@ final class UkrainianStrings extends Strings {
   @override
   String get trashEmpty => 'Кошик порожній';
   @override
+  String get trashFilterHint => 'Фільтр за назвою';
+  @override
+  String get trashNoMatches => 'Нічого не знайдено';
+  @override
   String get trashEmptyAction => 'Очистити кошик';
   @override
   String get trashEmptyConfirm =>

@@ -2456,6 +2456,10 @@ final class NorwegianStrings extends Strings {
   @override
   String get trashEmpty => 'Papirkorgen er tom';
   @override
+  String get trashFilterHint => 'Filtrer etter navn';
+  @override
+  String get trashNoMatches => 'Ingen treff';
+  @override
   String get trashEmptyAction => 'Tøm papirkorgen';
   @override
   String get trashEmptyConfirm =>

@@ -2469,6 +2469,10 @@ final class LithuanianStrings extends Strings {
   @override
   String get trashEmpty => 'Šiukšlinė tuščia';
   @override
+  String get trashFilterHint => 'Filtruoti pagal pavadinimą';
+  @override
+  String get trashNoMatches => 'Nieko nerasta';
+  @override
   String get trashEmptyAction => 'Ištuštinti šiukšlinę';
   @override
   String get trashEmptyConfirm =>

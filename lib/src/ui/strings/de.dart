@@ -2521,6 +2521,10 @@ final class GermanStrings extends Strings {
   @override
   String get trashEmpty => 'Der Papierkorb ist leer';
   @override
+  String get trashFilterHint => 'Nach Name filtern';
+  @override
+  String get trashNoMatches => 'Keine Treffer';
+  @override
   String get trashEmptyAction => 'Papierkorb leeren';
   @override
   String get trashEmptyConfirm =>

@@ -2510,6 +2510,10 @@ final class CatalanStrings extends Strings {
   @override
   String get trashEmpty => 'La paperera és buida';
   @override
+  String get trashFilterHint => 'Filtra pel nom';
+  @override
+  String get trashNoMatches => 'Cap coincidència';
+  @override
   String get trashEmptyAction => 'Buideja la paperera';
   @override
   String get trashEmptyConfirm =>

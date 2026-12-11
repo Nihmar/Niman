@@ -2496,6 +2496,10 @@ final class PolishStrings extends Strings {
   @override
   String get trashEmpty => 'Kosz jest pusty';
   @override
+  String get trashFilterHint => 'Filtruj według nazwy';
+  @override
+  String get trashNoMatches => 'Brak wyników';
+  @override
   String get trashEmptyAction => 'Opróżnij kosz';
   @override
   String get trashEmptyConfirm =>

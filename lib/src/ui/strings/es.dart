@@ -2506,6 +2506,10 @@ final class SpanishStrings extends Strings {
   @override
   String get trashEmpty => 'La papelera está vacía';
   @override
+  String get trashFilterHint => 'Filtrar por nombre';
+  @override
+  String get trashNoMatches => 'Sin coincidencias';
+  @override
   String get trashEmptyAction => 'Vaciar la papelera';
   @override
   String get trashEmptyConfirm =>

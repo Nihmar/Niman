@@ -2536,6 +2536,10 @@ final class FrenchStrings extends Strings {
   @override
   String get trashEmpty => 'La corbeille est vide';
   @override
+  String get trashFilterHint => 'Filtrer par nom';
+  @override
+  String get trashNoMatches => 'Aucun résultat';
+  @override
   String get trashEmptyAction => 'Vider la corbeille';
   @override
   String get trashEmptyConfirm =>

@@ -2444,6 +2444,10 @@ final class EstonianStrings extends Strings {
   @override
   String get trashEmpty => 'Prügikast on tühi';
   @override
+  String get trashFilterHint => 'Filtreeri nime järgi';
+  @override
+  String get trashNoMatches => 'Vasteid pole';
+  @override
   String get trashEmptyAction => 'Tühjendi prügikasti';
   @override
   String get trashEmptyConfirm =>

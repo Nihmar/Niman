@@ -2467,6 +2467,10 @@ final class IcelandicStrings extends Strings {
   @override
   String get trashEmpty => 'Korpan er tóm';
   @override
+  String get trashFilterHint => 'Sía eftir nafni';
+  @override
+  String get trashNoMatches => 'Engar niðurstöður';
+  @override
   String get trashEmptyAction => 'Hæla korpu';
   @override
   String get trashEmptyConfirm =>

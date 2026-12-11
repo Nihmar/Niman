@@ -2486,6 +2486,10 @@ final class GalicianStrings extends Strings {
   @override
   String get trashEmpty => 'O paperilleiro está baleiro';
   @override
+  String get trashFilterHint => 'Filtrar por nome';
+  @override
+  String get trashNoMatches => 'Sen coincidencias';
+  @override
   String get trashEmptyAction => 'Baleirar o paperilleiro';
   @override
   String get trashEmptyConfirm =>

@@ -2439,6 +2439,10 @@ final class HindiStrings extends Strings {
   @override
   String get trashEmpty => 'ट्रैश खाली है';
   @override
+  String get trashFilterHint => 'नाम से फ़िल्टर करें';
+  @override
+  String get trashNoMatches => 'कोई मिलान नहीं';
+  @override
   String get trashEmptyAction => 'ट्रैश खाली करें';
   @override
   String get trashEmptyConfirm =>

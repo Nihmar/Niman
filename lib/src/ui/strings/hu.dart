@@ -2487,6 +2487,10 @@ final class HungarianStrings extends Strings {
   @override
   String get trashEmpty => 'A kuka üres';
   @override
+  String get trashFilterHint => 'Szűrés név szerint';
+  @override
+  String get trashNoMatches => 'Nincs találat';
+  @override
   String get trashEmptyAction => 'Kuka kiürítése';
   @override
   String get trashEmptyConfirm =>

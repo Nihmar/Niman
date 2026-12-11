@@ -2458,6 +2458,10 @@ final class CzechStrings extends Strings {
   @override
   String get trashEmpty => 'Koš je prázdný';
   @override
+  String get trashFilterHint => 'Filtrovat podle názvu';
+  @override
+  String get trashNoMatches => 'Nic nenalezeno';
+  @override
   String get trashEmptyAction => 'Vyprázdnit koš';
   @override
   String get trashEmptyConfirm =>

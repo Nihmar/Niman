@@ -1458,6 +1458,8 @@ abstract base class Strings {
 
   // Trash (M1).
   String get trashEmpty;
+  String get trashFilterHint;
+  String get trashNoMatches;
   String get trashEmptyAction;
   String get trashEmptyConfirm;
   String trashDeleteConfirm(String name);

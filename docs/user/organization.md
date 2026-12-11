@@ -16,6 +16,17 @@ everything in `.trash/` for good, after asking. A row at the foot of the
 screen shows the auto-empty wait and opens that setting. You can still
 restore by hand by moving the file back out of `.trash/`.
 
+**Several at once.** A field over the list (*Filter by name*) keeps the
+items whose name, or the folder they were deleted from, has what you type.
+Mark rows to act on them together (#1456): `Ctrl`/`⌘`+click marks or unmarks
+one, `Shift`+click marks the rows from the last marked, and a long press
+marks one — on a phone too, where a tap then marks the next. A bar over the
+list says how many (*Selected: N*) and offers **Restore** and **Delete
+permanently** — which asks once for them all — or lets the marks go. One
+row that fails does not stop the others: it is told at the end. A filter
+that hides a marked row lets it go, so nothing out of sight is acted on;
+**Empty** still empties the whole trash, whatever the filter.
+
 Deleting a file that notes were written about — a PDF's annotations, a
 scan's recognized text — asks about them on the delete's own question:
 **Delete only the file**, or **Also delete the N notes about it**. The

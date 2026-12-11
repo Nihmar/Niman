@@ -2552,6 +2552,10 @@ final class GreekStrings extends Strings {
   @override
   String get trashEmpty => 'Η σκουπιδιέρα είναι άδεια';
   @override
+  String get trashFilterHint => 'Φίλτρο ονόματος';
+  @override
+  String get trashNoMatches => 'Καμία αντιστοιχία';
+  @override
   String get trashEmptyAction => 'Εκκένωση σκουπιδιέρας';
   @override
   String get trashEmptyConfirm =>

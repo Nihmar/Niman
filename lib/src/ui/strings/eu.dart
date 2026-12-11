@@ -2485,6 +2485,10 @@ final class BasqueStrings extends Strings {
   @override
   String get trashEmpty => 'Zakarrontzia hutsik dago';
   @override
+  String get trashFilterHint => 'Iragazi izenez';
+  @override
+  String get trashNoMatches => 'Ez dago emaitzarik';
+  @override
   String get trashEmptyAction => 'Hustu zakarrontzia';
   @override
   String get trashEmptyConfirm =>

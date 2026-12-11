@@ -2488,6 +2488,10 @@ final class MacedonianStrings extends Strings {
   @override
   String get trashEmpty => 'Корпата е празна';
   @override
+  String get trashFilterHint => 'Филтрирај по име';
+  @override
+  String get trashNoMatches => 'Нема совпаѓања';
+  @override
   String get trashEmptyAction => 'Испразни корпа';
   @override
   String get trashEmptyConfirm =>

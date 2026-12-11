@@ -2457,6 +2457,10 @@ final class DanishStrings extends Strings {
   @override
   String get trashEmpty => 'Affaldet er tomt';
   @override
+  String get trashFilterHint => 'Filtrér efter navn';
+  @override
+  String get trashNoMatches => 'Ingen resultater';
+  @override
   String get trashEmptyAction => 'Ryd affald';
   @override
   String get trashEmptyConfirm =>

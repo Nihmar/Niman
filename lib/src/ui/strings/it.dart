@@ -2500,6 +2500,10 @@ final class ItalianStrings extends Strings {
   @override
   String get trashEmpty => 'Il cestino è vuoto';
   @override
+  String get trashFilterHint => 'Filtra per nome';
+  @override
+  String get trashNoMatches => 'Nessuna corrispondenza';
+  @override
   String get trashEmptyAction => 'Svuota il cestino';
   @override
   String get trashEmptyConfirm =>

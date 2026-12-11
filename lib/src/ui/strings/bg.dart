@@ -2491,6 +2491,10 @@ final class BulgarianStrings extends Strings {
   @override
   String get trashEmpty => 'Кошът е празен';
   @override
+  String get trashFilterHint => 'Филтър по име';
+  @override
+  String get trashNoMatches => 'Няма съвпадения';
+  @override
   String get trashEmptyAction => 'Изпразни коша';
   @override
   String get trashEmptyConfirm =>

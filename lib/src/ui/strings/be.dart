@@ -2471,6 +2471,10 @@ final class BelarusianStrings extends Strings {
   @override
   String get trashEmpty => 'Кошык пусты';
   @override
+  String get trashFilterHint => 'Фільтр па назве';
+  @override
+  String get trashNoMatches => 'Нічога не знойдзена';
+  @override
   String get trashEmptyAction => 'Ачысціць кошык';
   @override
   String get trashEmptyConfirm =>
