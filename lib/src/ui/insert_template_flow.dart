@@ -5,8 +5,8 @@
 /// What is left out is what only means something for a new note: its
 /// frontmatter (`insertableText`), and with it the file directives — name,
 /// folder, append, open. `{{title}}` is the open note's name, `{{folder}}` its
-/// folder and `{{selection}}` the text the insert replaces, and `{{cursor}}` is where the
-/// caret lands.
+/// folder and `{{selection}}` the text the insert replaces, and `{{cursor}}` is
+/// where the caret lands.
 library;
 
 import 'package:flutter/material.dart';

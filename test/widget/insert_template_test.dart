@@ -71,7 +71,7 @@ void main() {
       expect(made.caret, 2);
       expect(insertable('x\r\ny', caret: 3).caret, 2, reason: 'CRLF is one');
       expect(insertable('text   \n', caret: 8).caret, 4, reason: 'the end');
-      expect(insertable('x', caret: null).caret, isNull);
+      expect(insertable('x').caret, isNull);
     });
 
     test('has no caret when the cursor stood in the properties', () {

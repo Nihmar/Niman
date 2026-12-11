@@ -20,7 +20,7 @@ String insertableText(String rendered) => insertable(rendered).text;
   // The caret travels as a character no template holds, so every trim below
   // moves it without being counted.
   const mark = '\u0000';
-  final at = caret == null ? null : caret.clamp(0, rendered.length);
+  final at = caret?.clamp(0, rendered.length);
   var text = at == null ? rendered : rendered.replaceRange(at, at, mark);
   text = text.replaceAll('\r\n', '\n');
   final block = frontmatterBlock(text);
