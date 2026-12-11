@@ -167,6 +167,36 @@ String? mergeReadingJson({
   return _encode(merged);
 }
 
+/// `.niman/books.json` (#1521) merged book by book over [base], as
+/// [mergeSettingsJson] merges keys: a book only one side changed (added,
+/// moved away, dropped) takes that side, and where both changed the same one
+/// the later `at`, the time the file was taken from its catalog, wins. Two
+/// devices that download two books never conflict.
+///
+/// Returns null when a side does not parse as a JSON object.
+String? mergeBooksJson({
+  required String? base,
+  required String local,
+  required String remote,
+}) {
+  final l = _object(local);
+  final r = _object(remote);
+  if (l == null || r == null) return null;
+  final b = base == null ? null : _object(base);
+  final merged = <String, Object?>{};
+  for (final key in {...l.keys, ...r.keys}) {
+    final pick = _pick(
+      key,
+      local: l,
+      remote: r,
+      base: b,
+      localNewer: !_readAt(r[key]).isAfter(_readAt(l[key])),
+    );
+    if (pick.present) merged[key] = pick.value;
+  }
+  return _encode(merged);
+}
+
 /// [entry] with the `language` the first of [others] that has one holds,
 /// when it has none itself, and the later `comic` choice of [entry] and
 /// [others].
