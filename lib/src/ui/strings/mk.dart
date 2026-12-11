@@ -1096,6 +1096,12 @@ final class MacedonianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Белешки · $count';
   @override
+  String searchMatches(int count) => 'Совпаѓања: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Совпаѓања: $count+';
+  @override
+  String get searchMatchesFurther => 'Совпаѓања натаму';
+  @override
   String searchGoal(String scope) => 'Цел: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

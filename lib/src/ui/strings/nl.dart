@@ -1096,6 +1096,13 @@ final class DutchStrings extends Strings {
   @override
   String searchNotes(int count) => 'Notities · $count';
   @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 overeenkomst' : '$count overeenkomsten';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ overeenkomsten';
+  @override
+  String get searchMatchesFurther => 'Overeenkomsten verderop';
+  @override
   String searchGoal(String scope) => 'Doel: $scope';
 
   // Replace (T-M3-10).

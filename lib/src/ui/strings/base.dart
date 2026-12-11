@@ -764,6 +764,16 @@ abstract base class Strings {
   /// The heading over the notes below it (`Notes · 3`).
   String searchNotes(int count);
 
+  /// How many matches a note holds, under its result (`3 matches`).
+  String searchMatches(int count);
+
+  /// The same when the note goes on past what was read (`256+ matches`).
+  String searchMatchesAtLeast(int count);
+
+  /// What a result says when its first match is past the part of the note that
+  /// was read, so there is no number to give.
+  String get searchMatchesFurther;
+
   /// What a goal's row covers, [scope] being `Week 42`, `October`,
   /// `2026` (`Week 42 goal`).
   String searchGoal(String scope);

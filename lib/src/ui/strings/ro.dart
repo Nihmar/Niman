@@ -1104,6 +1104,13 @@ final class RomanianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Note · $count';
   @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 potrivire' : '$count potriviri';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ potriviri';
+  @override
+  String get searchMatchesFurther => 'Potriviri mai departe';
+  @override
   String searchGoal(String scope) => 'Obiectiv $scope';
 
   // Replace (T-M3-10).

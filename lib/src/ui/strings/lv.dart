@@ -1083,6 +1083,12 @@ final class LatvianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Piezīmes · $count';
   @override
+  String searchMatches(int count) => 'Atbilstības: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Atbilstības: $count+';
+  @override
+  String get searchMatchesFurther => 'Atbilstības tālāk';
+  @override
   String searchGoal(String scope) => 'Mērķis: $scope';
 
   // Replace (T-M3-10).

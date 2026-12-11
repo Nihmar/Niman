@@ -1092,6 +1092,12 @@ final class HungarianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Jegyzetek · $count';
   @override
+  String searchMatches(int count) => '$count találat';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ találat';
+  @override
+  String get searchMatchesFurther => 'Találatok lejjebb';
+  @override
   String searchGoal(String scope) => '$scope cél';
 
   // Replace (T-M3-10).

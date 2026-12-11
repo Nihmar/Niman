@@ -1098,6 +1098,13 @@ final class CatalanStrings extends Strings {
   @override
   String searchNotes(int count) => 'Notes · $count';
   @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 coincidència' : '$count coincidències';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ coincidències';
+  @override
+  String get searchMatchesFurther => 'Coincidències més endavant';
+  @override
   String searchGoal(String scope) => 'Objectiu $scope';
 
   // Replace (T-M3-10).

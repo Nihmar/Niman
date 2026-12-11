@@ -1099,6 +1099,13 @@ final class ItalianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Note · $count';
   @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 corrispondenza' : '$count corrispondenze';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ corrispondenze';
+  @override
+  String get searchMatchesFurther => 'Corrispondenze più avanti';
+  @override
   String searchGoal(String scope) => 'Obiettivo $scope';
 
   // Replace (T-M3-10).

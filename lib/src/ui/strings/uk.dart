@@ -1089,6 +1089,12 @@ final class UkrainianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Нотатки · $count';
   @override
+  String searchMatches(int count) => 'Збіги: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Збіги: $count+';
+  @override
+  String get searchMatchesFurther => 'Збіги далі';
+  @override
   String searchGoal(String scope) => 'Мета: $scope';
 
   // Replace (T-M3-10).

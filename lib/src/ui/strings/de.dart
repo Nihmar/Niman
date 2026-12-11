@@ -1098,6 +1098,12 @@ final class GermanStrings extends Strings {
   @override
   String searchNotes(int count) => 'Notizen · $count';
   @override
+  String searchMatches(int count) => '$count Treffer';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ Treffer';
+  @override
+  String get searchMatchesFurther => 'Treffer weiter hinten';
+  @override
   String searchGoal(String scope) => 'Ziel: $scope';
 
   // Replace (T-M3-10).

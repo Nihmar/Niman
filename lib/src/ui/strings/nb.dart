@@ -1084,6 +1084,12 @@ final class NorwegianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Notater · $count';
   @override
+  String searchMatches(int count) => '$count treff';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ treff';
+  @override
+  String get searchMatchesFurther => 'Treff lenger ned';
+  @override
   String searchGoal(String scope) => 'Mål: $scope';
 
   // Replace (T-M3-10).

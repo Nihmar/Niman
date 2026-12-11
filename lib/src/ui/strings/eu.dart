@@ -1090,6 +1090,12 @@ final class BasqueStrings extends Strings {
   @override
   String searchNotes(int count) => 'Oharrak · $count';
   @override
+  String searchMatches(int count) => '$count bat-etortze';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ bat-etortze';
+  @override
+  String get searchMatchesFurther => 'Bat-etortzeak aurrerago';
+  @override
   String searchGoal(String scope) => 'Helburua: $scope';
 
   // Replace (T-M3-10).

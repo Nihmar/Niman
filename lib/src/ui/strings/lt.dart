@@ -1090,6 +1090,12 @@ final class LithuanianStrings extends Strings {
   @override
   String searchNotes(int count) => 'Užrašai · $count';
   @override
+  String searchMatches(int count) => 'Atitikmenys: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Atitikmenys: $count+';
+  @override
+  String get searchMatchesFurther => 'Atitikmenys toliau';
+  @override
   String searchGoal(String scope) => 'Tikslas: $scope';
 
   // Replace (T-M3-10).

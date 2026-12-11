@@ -1107,6 +1107,13 @@ final class FrenchStrings extends Strings {
   @override
   String searchNotes(int count) => 'Notes · $count';
   @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 occurrence' : '$count occurrences';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ occurrences';
+  @override
+  String get searchMatchesFurther => 'Occurrences plus loin';
+  @override
   String searchGoal(String scope) => 'Objectif $scope';
 
   // Replace (T-M3-10).

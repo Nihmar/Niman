@@ -1097,6 +1097,12 @@ final class PolishStrings extends Strings {
   @override
   String searchNotes(int count) => 'Notatki · $count';
   @override
+  String searchMatches(int count) => 'Dopasowania: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Dopasowania: $count+';
+  @override
+  String get searchMatchesFurther => 'Dopasowania dalej';
+  @override
   String searchGoal(String scope) => 'Cel: $scope';
 
   // Replace (T-M3-10).

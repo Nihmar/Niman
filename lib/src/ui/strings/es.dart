@@ -1094,6 +1094,13 @@ final class SpanishStrings extends Strings {
   @override
   String searchNotes(int count) => 'Notas · $count';
   @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 coincidencia' : '$count coincidencias';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ coincidencias';
+  @override
+  String get searchMatchesFurther => 'Coincidencias más adelante';
+  @override
   String searchGoal(String scope) => 'Objetivo $scope';
 
   // Replace (T-M3-10).

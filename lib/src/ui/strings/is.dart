@@ -1087,6 +1087,13 @@ final class IcelandicStrings extends Strings {
   @override
   String searchNotes(int count) => 'Nótur · $count';
   @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 niðurstaða' : '$count niðurstöður';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ niðurstöður';
+  @override
+  String get searchMatchesFurther => 'Niðurstöður neðar';
+  @override
   String searchGoal(String scope) => 'Markmið: $scope';
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

@@ -1093,6 +1093,12 @@ final class SwedishStrings extends Strings {
   @override
   String searchNotes(int count) => 'Anteckningar · $count';
   @override
+  String searchMatches(int count) => count == 1 ? '1 träff' : '$count träffar';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ träffar';
+  @override
+  String get searchMatchesFurther => 'Träffar längre fram';
+  @override
   String searchGoal(String scope) => 'Mål: $scope';
 
   // Replace (T-M3-10).

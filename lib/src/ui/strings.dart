@@ -829,6 +829,10 @@ final class AppStrings {
   static String searchTasksAndEvents(int count) =>
       _s.searchTasksAndEvents(count);
   static String searchNotes(int count) => _s.searchNotes(count);
+  static String searchMatches(int count) => _s.searchMatches(count);
+  static String searchMatchesAtLeast(int count) =>
+      _s.searchMatchesAtLeast(count);
+  static String get searchMatchesFurther => _s.searchMatchesFurther;
   static String searchGoal(String scope) => _s.searchGoal(scope);
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.
