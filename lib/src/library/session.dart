@@ -231,6 +231,12 @@ abstract interface class NoteOperations {
   /// Deletes [path] (into `.trash/` while the trash toggle is on).
   Future<void> delete(String path);
 
+  /// Writes [bytes] in the place of the file at [path] (#1480, #1478): the
+  /// old file goes to the trash under its own name while the toggle is on,
+  /// so a restore brings it back to [path], and the new one is written whole
+  /// under the same name, so every link to it stays.
+  Future<void> replaceFile(String path, List<int> bytes);
+
   /// Pins or unpins the note at [path] (T-M4-04).
   ///
   /// Pinning is a frontmatter edit — `pinned: true` goes into the note's

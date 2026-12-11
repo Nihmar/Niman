@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:meta/meta.dart';
@@ -1910,6 +1911,35 @@ final class FakeLibrarySession
     } else {
       _removeSubtree(path);
     }
+    _bump();
+  }
+
+  @override
+  Future<void> replaceFile(String path, List<int> bytes) async {
+    final row = _requireRow(path);
+    if (_trashEnabled) {
+      final parts = splitFileName(p.basename(path));
+      final parent = parentOf(path);
+      final copy = resolvePath(
+        parent,
+        _uniqueInParent(parent, parts.base, parts.ext),
+      );
+      _addRow(copy, isDir: false).content = row.content;
+      _markTrashed(copy, _uniqueTrashName(parts.base, parts.ext));
+      // The trash names where it came from: the file, not the copy.
+      final made = _trash.removeLast();
+      _trash.add(
+        _TrashEntry(
+          name: made.name,
+          originalPath: path,
+          deletedAt: made.deletedAt,
+          rootId: made.rootId,
+          rowIds: made.rowIds,
+        ),
+      );
+    }
+    final root = _root;
+    if (root != null) File(p.join(root, path)).writeAsBytesSync(bytes);
     _bump();
   }
 

@@ -44,16 +44,13 @@ final class PictureSaver {
   }
 
   /// Puts [bytes] in the place of the picture at [path] (absolute), a path
-  /// inside the library: the old picture is kept in the trash first, as a
-  /// copy of the file deleted, so a replacement that fails midway loses
-  /// nothing. The name, so every link to the picture, stays.
+  /// inside the library: the old picture goes to the trash under its own
+  /// name (a restore brings it back where it was), the new one is written
+  /// whole under the same name, so every link to the picture stays.
   Future<void> replace(String path, Uint8List bytes) async {
     final root = session.root;
     final ops = session.ops;
     if (root == null || ops == null) throw StateError('no library is open');
-    final copy = await ops.duplicate(relPath(path, root));
-    await ops.delete(copy.path);
-    await writeFileAtomically(File(path), bytes);
-    await session.wrote(root: root, files: [path]);
+    await ops.replaceFile(relPath(path, root), bytes);
   }
 }

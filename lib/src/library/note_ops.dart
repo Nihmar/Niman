@@ -612,6 +612,10 @@ final class NoteOps implements NoteOperations {
   Future<void> delete(String path) =>
       _released(path, () => _trash.delete(path));
 
+  @override
+  Future<void> replaceFile(String path, List<int> bytes) =>
+      _released(path, () => _trash.replaceFile(path, bytes));
+
   // -- sync (docs/records/sync.md) -------------------------------------------
 
   /// Whether [path] keeps history: the text notes the editor saves.

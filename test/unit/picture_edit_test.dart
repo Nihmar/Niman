@@ -224,6 +224,7 @@ void main() {
   });
 
   group('saving into the library', () {
+    TestWidgetsFlutterBinding.ensureInitialized();
     late Directory dir;
     late FakeLibrarySession session;
     setUp(() async {
@@ -269,19 +270,19 @@ void main() {
       expect(name, 'anim.png');
     });
 
-    test(
-      'a replacement keeps the name and puts the old one in the trash',
-      () async {
-        final bytes = Uint8List.fromList([7, 7, 7]);
-        expect(await PictureSaver(session).canReplace(), isTrue);
-        await PictureSaver(session).replace(p.join(dir.path, 'pic.png'), bytes);
-        expect(File(p.join(dir.path, 'pic.png')).readAsBytesSync(), bytes);
-        expect(session.writtenFiles, [p.join(dir.path, 'pic.png')]);
-        // What was there went to the trash, as a file of its own.
-        expect(await session.find('pic.png'), isNotNull);
-        expect(await session.find('pic_1.png'), isNull);
-      },
-    );
+    test('a replacement keeps the name and puts the old one in the trash '
+        'under its own name', () async {
+      final bytes = Uint8List.fromList([7, 7, 7]);
+      expect(await PictureSaver(session).canReplace(), isTrue);
+      await PictureSaver(session).replace(p.join(dir.path, 'pic.png'), bytes);
+      expect(File(p.join(dir.path, 'pic.png')).readAsBytesSync(), bytes);
+      // No copy was made in the library to be deleted: the trash holds the
+      // original, which a restore puts back at its own path.
+      expect(await session.find('pic.png'), isNotNull);
+      expect(await session.find('pic_1.png'), isNull);
+      final item = (await session.trashItems()).single;
+      expect(item.originalPath, 'pic.png');
+    });
 
     test('is not offered with no trash to keep the old one in', () async {
       await session.setTrashEnabled(enabled: false);
