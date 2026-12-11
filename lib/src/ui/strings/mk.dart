@@ -1929,6 +1929,16 @@ final class MacedonianStrings extends Strings {
   @override
   String get journalRecent => 'Неодамнешни';
   @override
+  String journalStreak(int days) => 'Серија во денови: $days';
+  @override
+  String get journalOnThisDay => 'На овој ден';
+  @override
+  String get journalWeeklyReview => 'Неделен преглед';
+  @override
+  String get journalTasksDone => 'Завршени задачи';
+  @override
+  String get journalWeekEmpty => 'Ништо оваа недела';
+  @override
   String get journalNoEntry => 'Нема запис за овој ден';
   @override
   String get journalOpenEntry => 'Отвори';

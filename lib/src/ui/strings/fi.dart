@@ -1932,6 +1932,16 @@ final class FinnishStrings extends Strings {
   @override
   String get journalRecent => 'Viimeisimmät';
   @override
+  String journalStreak(int days) => 'Putki päivinä: $days';
+  @override
+  String get journalOnThisDay => 'Tänä päivänä';
+  @override
+  String get journalWeeklyReview => 'Viikkokatsaus';
+  @override
+  String get journalTasksDone => 'Tehdyt tehtävät';
+  @override
+  String get journalWeekEmpty => 'Ei mitään tällä viikolla';
+  @override
   String get journalNoEntry => 'Ei merkintää tälle päivälle';
   @override
   String get journalOpenEntry => 'Avaa';

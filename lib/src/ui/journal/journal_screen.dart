@@ -26,6 +26,7 @@ final class JournalScreen extends StatelessWidget {
     this.calendarChanged,
     this.onOpenEvent,
     this.dueOn,
+    this.doneOn,
     this.tasksChanged,
     this.onOpenTasks,
     this.knownTokens = const <String>{},
@@ -56,6 +57,9 @@ final class JournalScreen extends StatelessWidget {
 
   /// See [JournalBrowser.dueOn].
   final List<String> Function(DateTime day)? dueOn;
+
+  /// See [JournalBrowser.doneOn].
+  final List<String> Function(DateTime day)? doneOn;
 
   /// See [JournalBrowser.tasksChanged].
   final Listenable? tasksChanged;
@@ -126,6 +130,7 @@ final class JournalScreen extends StatelessWidget {
         calendarChanged: calendarChanged,
         onOpenEvent: onOpenEvent,
         dueOn: dueOn,
+        doneOn: doneOn,
         tasksChanged: tasksChanged,
         onOpenTasks: onOpenTasks,
         knownTokens: knownTokens,

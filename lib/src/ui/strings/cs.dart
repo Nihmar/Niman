@@ -1907,6 +1907,16 @@ final class CzechStrings extends Strings {
   @override
   String get journalRecent => 'Nedávné';
   @override
+  String journalStreak(int days) => 'Série ve dnech: $days';
+  @override
+  String get journalOnThisDay => 'Tento den';
+  @override
+  String get journalWeeklyReview => 'Týdenní přehled';
+  @override
+  String get journalTasksDone => 'Hotové úkoly';
+  @override
+  String get journalWeekEmpty => 'Tento týden nic';
+  @override
   String get journalNoEntry => 'Pro tento den není záznam';
   @override
   String get journalOpenEntry => 'Otevřít';

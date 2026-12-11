@@ -1926,6 +1926,16 @@ final class GalicianStrings extends Strings {
   @override
   String get journalRecent => 'Recentes';
   @override
+  String journalStreak(int days) => 'Serie en días: $days';
+  @override
+  String get journalOnThisDay => 'Tal día como hoxe';
+  @override
+  String get journalWeeklyReview => 'Revisión semanal';
+  @override
+  String get journalTasksDone => 'Tarefas feitas';
+  @override
+  String get journalWeekEmpty => 'Nada esta semana';
+  @override
   String get journalNoEntry => 'Non hai entrada para este día';
   @override
   String get journalOpenEntry => 'Abrir';

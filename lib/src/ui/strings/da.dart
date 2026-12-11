@@ -1908,6 +1908,16 @@ final class DanishStrings extends Strings {
   @override
   String get journalRecent => 'Seneste';
   @override
+  String journalStreak(int days) => 'Stime i dage: $days';
+  @override
+  String get journalOnThisDay => 'På denne dag';
+  @override
+  String get journalWeeklyReview => 'Ugentlig oversigt';
+  @override
+  String get journalTasksDone => 'Udførte opgaver';
+  @override
+  String get journalWeekEmpty => 'Intet i denne uge';
+  @override
   String get journalNoEntry => 'Intet indlæg for denne dag';
   @override
   String get journalOpenEntry => 'Åbn';

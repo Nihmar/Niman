@@ -1928,6 +1928,16 @@ final class BulgarianStrings extends Strings {
   @override
   String get journalRecent => 'Скорошни';
   @override
+  String journalStreak(int days) => 'Серия в дни: $days';
+  @override
+  String get journalOnThisDay => 'В този ден';
+  @override
+  String get journalWeeklyReview => 'Преглед на седмицата';
+  @override
+  String get journalTasksDone => 'Изпълнени задачи';
+  @override
+  String get journalWeekEmpty => 'Нищо тази седмица';
+  @override
   String get journalNoEntry => 'Няма запис за този ден';
   @override
   String get journalOpenEntry => 'Отвори';

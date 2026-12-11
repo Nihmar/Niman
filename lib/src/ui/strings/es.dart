@@ -1944,6 +1944,16 @@ final class SpanishStrings extends Strings {
   @override
   String get journalRecent => 'Recientes';
   @override
+  String journalStreak(int days) => 'Racha en días: $days';
+  @override
+  String get journalOnThisDay => 'Tal día como hoy';
+  @override
+  String get journalWeeklyReview => 'Revisión semanal';
+  @override
+  String get journalTasksDone => 'Tareas hechas';
+  @override
+  String get journalWeekEmpty => 'Nada esta semana';
+  @override
   String get journalNoEntry => 'No hay entrada para este día';
   @override
   String get journalOpenEntry => 'Abrir';

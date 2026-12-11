@@ -1164,6 +1164,11 @@ abstract base class Strings {
   String get journalDayStartTitle;
   String get journalDayStartSubtitle;
   String get journalRecent;
+  String journalStreak(int days);
+  String get journalOnThisDay;
+  String get journalWeeklyReview;
+  String get journalTasksDone;
+  String get journalWeekEmpty;
   String get journalNoEntry;
   String get journalOpenEntry;
   String get journalNewEntry;

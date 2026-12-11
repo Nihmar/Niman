@@ -1927,6 +1927,16 @@ final class AlbanianStrings extends Strings {
   @override
   String get journalRecent => 'Së fundi';
   @override
+  String journalStreak(int days) => 'Seri në ditë: $days';
+  @override
+  String get journalOnThisDay => 'Në këtë ditë';
+  @override
+  String get journalWeeklyReview => 'Rishikimi javor';
+  @override
+  String get journalTasksDone => 'Detyrat e kryera';
+  @override
+  String get journalWeekEmpty => 'Asgjë këtë javë';
+  @override
   String get journalNoEntry => 'Asnjë hyrje për këtë ditë';
   @override
   String get journalOpenEntry => 'Hap';

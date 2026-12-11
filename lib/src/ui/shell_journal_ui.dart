@@ -133,6 +133,7 @@ final class ShellJournalUi {
     calendarChanged: _showsEvents ? calendar : null,
     onOpenEvent: _showsEvents ? openEvent : null,
     dueOn: _showsTasks ? _tasksDueOn : null,
+    doneOn: _showsTasks ? _tasksDoneOn : null,
     tasksChanged: _showsTasks ? tasks : null,
     onOpenTasks: _showsTasks ? openTasks : null,
     knownTokens: knownTokens(),
@@ -180,6 +181,14 @@ final class ShellJournalUi {
         taskPlainText(entry.task.description),
   ];
 
+  /// The tasks completed on [day], from `done.txt`: what the weekly review
+  /// lists (#1486).
+  List<String> _tasksDoneOn(DateTime day) => [
+    for (final entry in tasks.snapshot?.done ?? const <TodoEntry>[])
+      if (entry.task.completionDate == day)
+        taskPlainText(entry.task.description),
+  ];
+
   /// The text of [day]'s journal entry, for the calendar's recent list.
   Future<String> _readEntry(DateTime day) async {
     final ops = controller.ops;
@@ -213,6 +222,7 @@ final class ShellJournalUi {
                 }
               : null,
           dueOn: _showsTasks ? _tasksDueOn : null,
+          doneOn: _showsTasks ? _tasksDoneOn : null,
           tasksChanged: _showsTasks ? tasks : null,
           onOpenTasks: _showsTasks
               ? () {

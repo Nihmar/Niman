@@ -1895,6 +1895,16 @@ final class EstonianStrings extends Strings {
   @override
   String get journalRecent => 'Viimased';
   @override
+  String journalStreak(int days) => 'Seeria päevades: $days';
+  @override
+  String get journalOnThisDay => 'Sel päeval';
+  @override
+  String get journalWeeklyReview => 'Nädala ülevaade';
+  @override
+  String get journalTasksDone => 'Tehtud ülesanded';
+  @override
+  String get journalWeekEmpty => 'Sel nädalal pole midagi';
+  @override
   String get journalNoEntry => 'Selle päeva kohta pole sissekannet';
   @override
   String get journalOpenEntry => 'Ava';

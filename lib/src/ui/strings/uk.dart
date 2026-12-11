@@ -1916,6 +1916,16 @@ final class UkrainianStrings extends Strings {
   @override
   String get journalRecent => 'Нещодавні';
   @override
+  String journalStreak(int days) => 'Серія у днях: $days';
+  @override
+  String get journalOnThisDay => 'У цей день';
+  @override
+  String get journalWeeklyReview => 'Огляд тижня';
+  @override
+  String get journalTasksDone => 'Виконані завдання';
+  @override
+  String get journalWeekEmpty => 'Нічого цього тижня';
+  @override
   String get journalNoEntry => 'Немає запису на цей день';
   @override
   String get journalOpenEntry => 'Відкрити';

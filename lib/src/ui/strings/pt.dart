@@ -1925,6 +1925,16 @@ final class PortugueseStrings extends Strings {
   @override
   String get journalRecent => 'Recentes';
   @override
+  String journalStreak(int days) => 'Sequência em dias: $days';
+  @override
+  String get journalOnThisDay => 'Neste dia';
+  @override
+  String get journalWeeklyReview => 'Revisão semanal';
+  @override
+  String get journalTasksDone => 'Tarefas concluídas';
+  @override
+  String get journalWeekEmpty => 'Nada esta semana';
+  @override
   String get journalNoEntry => 'Sem entrada para este dia';
   @override
   String get journalOpenEntry => 'Abrir';

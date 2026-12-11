@@ -1917,6 +1917,16 @@ final class BosnianStrings extends Strings {
   @override
   String get journalRecent => 'Nedavno';
   @override
+  String journalStreak(int days) => 'Niz u danima: $days';
+  @override
+  String get journalOnThisDay => 'Na današnji dan';
+  @override
+  String get journalWeeklyReview => 'Sedmični pregled';
+  @override
+  String get journalTasksDone => 'Završeni zadaci';
+  @override
+  String get journalWeekEmpty => 'Ništa ove sedmice';
+  @override
   String get journalNoEntry => 'Nema unosa za ovaj dan';
   @override
   String get journalOpenEntry => 'Otvori';

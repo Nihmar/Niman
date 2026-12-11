@@ -1900,6 +1900,16 @@ final class EnglishStrings extends Strings {
   @override
   String get journalRecent => 'Recent';
   @override
+  String journalStreak(int days) => 'Streak in days: $days';
+  @override
+  String get journalOnThisDay => 'On this day';
+  @override
+  String get journalWeeklyReview => 'Weekly review';
+  @override
+  String get journalTasksDone => 'Tasks done';
+  @override
+  String get journalWeekEmpty => 'Nothing this week';
+  @override
   String get journalNoEntry => 'No entry for this day';
   @override
   String get journalOpenEntry => 'Open';

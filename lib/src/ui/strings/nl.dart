@@ -1934,6 +1934,16 @@ final class DutchStrings extends Strings {
   @override
   String get journalRecent => 'Recent';
   @override
+  String journalStreak(int days) => 'Reeks in dagen: $days';
+  @override
+  String get journalOnThisDay => 'Op deze dag';
+  @override
+  String get journalWeeklyReview => 'Weekoverzicht';
+  @override
+  String get journalTasksDone => 'Voltooide taken';
+  @override
+  String get journalWeekEmpty => 'Niets deze week';
+  @override
   String get journalNoEntry => 'Geen notitie voor deze dag';
   @override
   String get journalOpenEntry => 'Openen';

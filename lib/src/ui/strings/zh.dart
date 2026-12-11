@@ -1765,6 +1765,16 @@ final class ChineseStrings extends Strings {
   @override
   String get journalRecent => '最近';
   @override
+  String journalStreak(int days) => '连续天数：$days';
+  @override
+  String get journalOnThisDay => '往年今日';
+  @override
+  String get journalWeeklyReview => '每周回顾';
+  @override
+  String get journalTasksDone => '已完成的任务';
+  @override
+  String get journalWeekEmpty => '本周没有内容';
+  @override
   String get journalNoEntry => '这一天没有条目';
   @override
   String get journalOpenEntry => '打开';

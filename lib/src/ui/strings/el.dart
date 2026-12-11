@@ -1976,6 +1976,16 @@ final class GreekStrings extends Strings {
   @override
   String get journalRecent => 'Πρόσφατα';
   @override
+  String journalStreak(int days) => 'Σερί σε ημέρες: $days';
+  @override
+  String get journalOnThisDay => 'Την ίδια μέρα';
+  @override
+  String get journalWeeklyReview => 'Εβδομαδιαία ανασκόπηση';
+  @override
+  String get journalTasksDone => 'Ολοκληρωμένες εργασίες';
+  @override
+  String get journalWeekEmpty => 'Τίποτα αυτή την εβδομάδα';
+  @override
   String get journalNoEntry => 'Καμία καταχώριση για αυτή την ημέρα';
   @override
   String get journalOpenEntry => 'Άνοιγμα';

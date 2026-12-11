@@ -1909,6 +1909,16 @@ final class LatvianStrings extends Strings {
   @override
   String get journalRecent => 'Nesenie';
   @override
+  String journalStreak(int days) => 'Sērija dienās: $days';
+  @override
+  String get journalOnThisDay => 'Šajā dienā';
+  @override
+  String get journalWeeklyReview => 'Nedēļas pārskats';
+  @override
+  String get journalTasksDone => 'Paveiktie uzdevumi';
+  @override
+  String get journalWeekEmpty => 'Šonedēļ nekā nav';
+  @override
   String get journalNoEntry => 'Šai dienai nav ieraksta';
   @override
   String get journalOpenEntry => 'Atvērt';

@@ -1898,6 +1898,16 @@ final class TurkishStrings extends Strings {
   @override
   String get journalRecent => 'Son girdiler';
   @override
+  String journalStreak(int days) => 'Gün olarak seri: $days';
+  @override
+  String get journalOnThisDay => 'Bu günde';
+  @override
+  String get journalWeeklyReview => 'Haftalık gözden geçirme';
+  @override
+  String get journalTasksDone => 'Tamamlanan görevler';
+  @override
+  String get journalWeekEmpty => 'Bu hafta hiçbir şey yok';
+  @override
   String get journalNoEntry => 'Bu gün için girdi yok';
   @override
   String get journalOpenEntry => 'Aç';

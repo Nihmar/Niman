@@ -1922,6 +1922,16 @@ final class SwedishStrings extends Strings {
   @override
   String get journalRecent => 'Senaste';
   @override
+  String journalStreak(int days) => 'Svit i dagar: $days';
+  @override
+  String get journalOnThisDay => 'På den här dagen';
+  @override
+  String get journalWeeklyReview => 'Veckoöversikt';
+  @override
+  String get journalTasksDone => 'Slutförda uppgifter';
+  @override
+  String get journalWeekEmpty => 'Inget den här veckan';
+  @override
   String get journalNoEntry => 'Ingen anteckning för den här dagen';
   @override
   String get journalOpenEntry => 'Öppna';

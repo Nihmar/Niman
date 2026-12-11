@@ -1887,6 +1887,16 @@ final class HindiStrings extends Strings {
   @override
   String get journalRecent => 'हाल की';
   @override
+  String journalStreak(int days) => 'दिनों में लगातार क्रम: $days';
+  @override
+  String get journalOnThisDay => 'इस दिन';
+  @override
+  String get journalWeeklyReview => 'साप्ताहिक समीक्षा';
+  @override
+  String get journalTasksDone => 'पूरे किए गए कार्य';
+  @override
+  String get journalWeekEmpty => 'इस सप्ताह कुछ नहीं';
+  @override
   String get journalNoEntry => 'इस दिन की कोई प्रविष्टि नहीं';
   @override
   String get journalOpenEntry => 'खोलें';

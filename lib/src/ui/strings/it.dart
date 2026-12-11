@@ -1936,6 +1936,16 @@ final class ItalianStrings extends Strings {
   @override
   String get journalRecent => 'Recenti';
   @override
+  String journalStreak(int days) => 'Serie in giorni: $days';
+  @override
+  String get journalOnThisDay => 'In questo giorno';
+  @override
+  String get journalWeeklyReview => 'Revisione settimanale';
+  @override
+  String get journalTasksDone => 'Attività completate';
+  @override
+  String get journalWeekEmpty => 'Niente questa settimana';
+  @override
   String get journalNoEntry => 'Nessuna voce per questo giorno';
   @override
   String get journalOpenEntry => 'Apri';

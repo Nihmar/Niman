@@ -1908,6 +1908,16 @@ final class CroatianStrings extends Strings {
   @override
   String get journalRecent => 'Nedavno';
   @override
+  String journalStreak(int days) => 'Niz u danima: $days';
+  @override
+  String get journalOnThisDay => 'Na današnji dan';
+  @override
+  String get journalWeeklyReview => 'Tjedni pregled';
+  @override
+  String get journalTasksDone => 'Dovršeni zadaci';
+  @override
+  String get journalWeekEmpty => 'Ništa ovaj tjedan';
+  @override
   String get journalNoEntry => 'Nema unosa za ovaj dan';
   @override
   String get journalOpenEntry => 'Otvori';

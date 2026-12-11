@@ -1936,6 +1936,16 @@ final class PolishStrings extends Strings {
   @override
   String get journalRecent => 'Ostatnie';
   @override
+  String journalStreak(int days) => 'Seria w dniach: $days';
+  @override
+  String get journalOnThisDay => 'W tym dniu';
+  @override
+  String get journalWeeklyReview => 'Przegląd tygodnia';
+  @override
+  String get journalTasksDone => 'Wykonane zadania';
+  @override
+  String get journalWeekEmpty => 'Nic w tym tygodniu';
+  @override
   String get journalNoEntry => 'Brak wpisu na ten dzień';
   @override
   String get journalOpenEntry => 'Otwórz';

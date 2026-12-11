@@ -1314,6 +1314,11 @@ final class AppStrings {
   static String get journalDayStartTitle => _s.journalDayStartTitle;
   static String get journalDayStartSubtitle => _s.journalDayStartSubtitle;
   static String get journalRecent => _s.journalRecent;
+  static String journalStreak(int days) => _s.journalStreak(days);
+  static String get journalOnThisDay => _s.journalOnThisDay;
+  static String get journalWeeklyReview => _s.journalWeeklyReview;
+  static String get journalTasksDone => _s.journalTasksDone;
+  static String get journalWeekEmpty => _s.journalWeekEmpty;
   static String get journalNoEntry => _s.journalNoEntry;
   static String get journalOpenEntry => _s.journalOpenEntry;
   static String get journalNewEntry => _s.journalNewEntry;

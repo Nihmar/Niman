@@ -1906,6 +1906,16 @@ final class NorwegianStrings extends Strings {
   @override
   String get journalRecent => 'Nylige';
   @override
+  String journalStreak(int days) => 'Rekke i dager: $days';
+  @override
+  String get journalOnThisDay => 'På denne dagen';
+  @override
+  String get journalWeeklyReview => 'Ukesoversikt';
+  @override
+  String get journalTasksDone => 'Fullførte oppgaver';
+  @override
+  String get journalWeekEmpty => 'Ingenting denne uken';
+  @override
   String get journalNoEntry => 'Ingen innlegg for denne dagen';
   @override
   String get journalOpenEntry => 'Åpne';

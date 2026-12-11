@@ -1947,6 +1947,16 @@ final class CatalanStrings extends Strings {
   @override
   String get journalRecent => 'Recents';
   @override
+  String journalStreak(int days) => 'Ratxa en dies: $days';
+  @override
+  String get journalOnThisDay => 'Un dia com avui';
+  @override
+  String get journalWeeklyReview => 'Revisió setmanal';
+  @override
+  String get journalTasksDone => 'Tasques fetes';
+  @override
+  String get journalWeekEmpty => 'Res aquesta setmana';
+  @override
   String get journalNoEntry => 'Cap entrada per a aquest dia';
   @override
   String get journalOpenEntry => 'Obre';

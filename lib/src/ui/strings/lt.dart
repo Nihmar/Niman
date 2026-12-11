@@ -1914,6 +1914,16 @@ final class LithuanianStrings extends Strings {
   @override
   String get journalRecent => 'Naujausi';
   @override
+  String journalStreak(int days) => 'Serija dienomis: $days';
+  @override
+  String get journalOnThisDay => 'Šią dieną';
+  @override
+  String get journalWeeklyReview => 'Savaitės apžvalga';
+  @override
+  String get journalTasksDone => 'Atliktos užduotys';
+  @override
+  String get journalWeekEmpty => 'Šią savaitę nieko';
+  @override
   String get journalNoEntry => 'Šiai dienai įrašo nėra';
   @override
   String get journalOpenEntry => 'Atverti';

@@ -1933,6 +1933,16 @@ final class RomanianStrings extends Strings {
   @override
   String get journalRecent => 'Recente';
   @override
+  String journalStreak(int days) => 'Serie în zile: $days';
+  @override
+  String get journalOnThisDay => 'În această zi';
+  @override
+  String get journalWeeklyReview => 'Recapitulare săptămânală';
+  @override
+  String get journalTasksDone => 'Sarcini finalizate';
+  @override
+  String get journalWeekEmpty => 'Nimic în această săptămână';
+  @override
   String get journalNoEntry => 'Nicio intrare pentru această zi';
   @override
   String get journalOpenEntry => 'Deschide';

@@ -1964,6 +1964,16 @@ final class FrenchStrings extends Strings {
   @override
   String get journalRecent => 'Récentes';
   @override
+  String journalStreak(int days) => 'Série en jours : $days';
+  @override
+  String get journalOnThisDay => 'Ce jour-là';
+  @override
+  String get journalWeeklyReview => 'Bilan de la semaine';
+  @override
+  String get journalTasksDone => 'Tâches terminées';
+  @override
+  String get journalWeekEmpty => 'Rien cette semaine';
+  @override
   String get journalNoEntry => 'Aucune entrée pour ce jour';
   @override
   String get journalOpenEntry => 'Ouvrir';

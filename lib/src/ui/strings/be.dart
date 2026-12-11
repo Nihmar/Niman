@@ -1913,6 +1913,16 @@ final class BelarusianStrings extends Strings {
   @override
   String get journalRecent => 'Нядаўнія';
   @override
+  String journalStreak(int days) => 'Серыя ў днях: $days';
+  @override
+  String get journalOnThisDay => 'У гэты дзень';
+  @override
+  String get journalWeeklyReview => 'Агляд тыдня';
+  @override
+  String get journalTasksDone => 'Выкананыя задачы';
+  @override
+  String get journalWeekEmpty => 'На гэтым тыдні нічога';
+  @override
   String get journalNoEntry => 'Няма запісу на гэты дзень';
   @override
   String get journalOpenEntry => 'Адкрыць';

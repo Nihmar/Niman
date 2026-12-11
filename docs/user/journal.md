@@ -73,6 +73,27 @@ and the date picker follow the same day.
 The **+** button on the phone's Files tab starts with *Today's journal
 entry*.
 
+## Streak, on this day and the weekly review
+
+Under the calendar the journal says three things of the entries you have,
+and keeps nothing new for them — they are read from the entries, the
+calendar file and `done.txt`:
+
+- **The streak**: the days in a row, ending today, with an entry. While
+  today's entry is not written yet the streak still counts up to
+  yesterday; a day without one ends it. Nothing shows at zero.
+- **On this day**: the entries of the same date in earlier years, newest
+  first (up to five), each with its first words; a tap opens it. A 29th of
+  February finds only the leap years.
+- **Weekly review**: a week at a time — the week of today at first, the
+  arrows moving by weeks, the first day being the library's
+  (**Settings → Appearance → First day of the week**) — with each day's
+  entry (its first words; a tap opens it), its events from
+  [calendar.txt](#the-days-events) and the tasks completed on it
+  (`done.txt`). Days with none of the three are left out; a week with
+  nothing says so. The events and the tasks done appear only while the
+  library has the calendar and the todo list on.
+
 ## The day's events
 
 The **Events** section, event reminders and **Add event** need the Calendar

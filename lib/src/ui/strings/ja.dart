@@ -1805,6 +1805,16 @@ final class JapaneseStrings extends Strings {
   @override
   String get journalRecent => '最近';
   @override
+  String journalStreak(int days) => '連続日数: $days';
+  @override
+  String get journalOnThisDay => 'この日';
+  @override
+  String get journalWeeklyReview => '週間レビュー';
+  @override
+  String get journalTasksDone => '完了したタスク';
+  @override
+  String get journalWeekEmpty => '今週は何もありません';
+  @override
   String get journalNoEntry => 'この日のエントリはありません';
   @override
   String get journalOpenEntry => '開く';

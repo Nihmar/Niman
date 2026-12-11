@@ -1915,6 +1915,16 @@ final class IcelandicStrings extends Strings {
   @override
   String get journalRecent => 'Nýlegt';
   @override
+  String journalStreak(int days) => 'Röð í dögum: $days';
+  @override
+  String get journalOnThisDay => 'Á þessum degi';
+  @override
+  String get journalWeeklyReview => 'Vikuyfirlit';
+  @override
+  String get journalTasksDone => 'Lokin verkefni';
+  @override
+  String get journalWeekEmpty => 'Ekkert þessa viku';
+  @override
   String get journalNoEntry => 'Engin færsla fyrir þennan dag';
   @override
   String get journalOpenEntry => 'Opna';

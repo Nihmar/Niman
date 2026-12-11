@@ -1917,6 +1917,16 @@ final class SerbianStrings extends Strings {
   @override
   String get journalRecent => 'Недавно';
   @override
+  String journalStreak(int days) => 'Niz u danima: $days';
+  @override
+  String get journalOnThisDay => 'Na današnji dan';
+  @override
+  String get journalWeeklyReview => 'Nedeljni pregled';
+  @override
+  String get journalTasksDone => 'Završeni zadaci';
+  @override
+  String get journalWeekEmpty => 'Ništa ove nedelje';
+  @override
   String get journalNoEntry => 'Нема уноса за овај дан';
   @override
   String get journalOpenEntry => 'Отвори';

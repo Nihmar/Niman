@@ -1913,6 +1913,16 @@ final class SlovenianStrings extends Strings {
   @override
   String get journalRecent => 'Nedavni';
   @override
+  String journalStreak(int days) => 'Niz v dneh: $days';
+  @override
+  String get journalOnThisDay => 'Na ta dan';
+  @override
+  String get journalWeeklyReview => 'Tedenski pregled';
+  @override
+  String get journalTasksDone => 'Opravljene naloge';
+  @override
+  String get journalWeekEmpty => 'Ta teden nič';
+  @override
   String get journalNoEntry => 'Za ta dan ni vnosa';
   @override
   String get journalOpenEntry => 'Odpri';

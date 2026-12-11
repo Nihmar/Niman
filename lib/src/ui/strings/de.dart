@@ -1947,6 +1947,16 @@ final class GermanStrings extends Strings {
   @override
   String get journalRecent => 'Zuletzt';
   @override
+  String journalStreak(int days) => 'Serie in Tagen: $days';
+  @override
+  String get journalOnThisDay => 'An diesem Tag';
+  @override
+  String get journalWeeklyReview => 'Wochenrückblick';
+  @override
+  String get journalTasksDone => 'Erledigte Aufgaben';
+  @override
+  String get journalWeekEmpty => 'Nichts in dieser Woche';
+  @override
   String get journalNoEntry => 'Kein Eintrag für diesen Tag';
   @override
   String get journalOpenEntry => 'Öffnen';

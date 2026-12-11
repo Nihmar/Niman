@@ -1928,6 +1928,16 @@ final class HungarianStrings extends Strings {
   @override
   String get journalRecent => 'Legutóbbiak';
   @override
+  String journalStreak(int days) => 'Sorozat napokban: $days';
+  @override
+  String get journalOnThisDay => 'Ezen a napon';
+  @override
+  String get journalWeeklyReview => 'Heti áttekintés';
+  @override
+  String get journalTasksDone => 'Elvégzett feladatok';
+  @override
+  String get journalWeekEmpty => 'Ezen a héten nincs semmi';
+  @override
   String get journalNoEntry => 'Erre a napra nincs bejegyzés';
   @override
   String get journalOpenEntry => 'Megnyitás';

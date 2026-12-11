@@ -1913,6 +1913,16 @@ final class SlovakStrings extends Strings {
   @override
   String get journalRecent => 'Nedávne';
   @override
+  String journalStreak(int days) => 'Séria v dňoch: $days';
+  @override
+  String get journalOnThisDay => 'V tento deň';
+  @override
+  String get journalWeeklyReview => 'Týždenný prehľad';
+  @override
+  String get journalTasksDone => 'Hotové úlohy';
+  @override
+  String get journalWeekEmpty => 'Tento týždeň nič';
+  @override
   String get journalNoEntry => 'Pre tento deň nie je záznam';
   @override
   String get journalOpenEntry => 'Otvoriť';

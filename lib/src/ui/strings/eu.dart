@@ -1927,6 +1927,16 @@ final class BasqueStrings extends Strings {
   @override
   String get journalRecent => 'Azkenak';
   @override
+  String journalStreak(int days) => 'Segida egunetan: $days';
+  @override
+  String get journalOnThisDay => 'Egun honetan';
+  @override
+  String get journalWeeklyReview => 'Asteko berrikuspena';
+  @override
+  String get journalTasksDone => 'Egindako zereginak';
+  @override
+  String get journalWeekEmpty => 'Ezer ez aste honetan';
+  @override
   String get journalNoEntry => 'Ez dago sarrerarik egun honetarako';
   @override
   String get journalOpenEntry => 'Ireki';
