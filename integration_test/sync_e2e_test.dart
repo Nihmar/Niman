@@ -208,9 +208,28 @@ void main() {
 
     await tester.enterText(find.byKey(const Key('sync-url')), '${server.url}');
     await tester.pump();
-    await tester.tap(find.byKey(const Key('sync-test')));
+    // The keyboard the address brought up covers the buttons too, when a
+    // device has raised it by now: away first, as a thumb would.
+    FocusManager.instance.primaryFocus?.unfocus();
+    final testButton = find.byKey(const Key('sync-test'));
+    await waitUntil(
+      tester,
+      () => testButton.hitTestable().evaluate().isNotEmpty,
+      'the button that tests the connection',
+    );
+    await tester.tap(testButton);
+    // The test puts the keyboard away, and on a device it goes in its own
+    // time, which no settling waits for: until then it covers the outcome.
+    await waitUntil(
+      tester,
+      () => find
+          .byKey(const Key('sync-test-result'))
+          .hitTestable()
+          .evaluate()
+          .isNotEmpty,
+      'the outcome of the connection test',
+    );
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('sync-test-result')), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('sync-save')));
     // The first sync asks before it starts.

@@ -223,6 +223,9 @@ final class _SyncSettingsScreenState extends State<SyncSettingsScreen> {
       );
       return;
     }
+    // The outcome is drawn under the buttons: with the keyboard up, a phone
+    // has it below the fold, where the list does not even build it.
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() {
       _testing = true;
       _result = null;

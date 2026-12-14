@@ -54,6 +54,52 @@ void main() {
   }
 
   group('settings screen', () {
+    // The keyboard is up from the address just typed, and takes the lower
+    // half of a phone: the outcome, under the buttons, was drawn below the
+    // fold, where nobody saw it and the list does not even build it.
+    for (final size in const [Size(402, 874), Size(375, 667)]) {
+      testWidgets(
+        'on a ${size.width.round()} px phone a test puts the keyboard '
+        'away and shows its outcome',
+        (tester) async {
+          setSurfaceSize(tester, size);
+          addTearDown(tester.view.resetViewInsets);
+          Future<void> keyboard() async {
+            tester.view.viewInsets = tester.testTextInput.isVisible
+                ? FakeViewPadding(bottom: 336 * tester.view.devicePixelRatio)
+                : FakeViewPadding.zero;
+            await tester.pumpAndSettle();
+          }
+
+          await tester.pumpWidget(
+            MaterialApp(
+              home: SyncSettingsScreen(sync: sync, libraryName: 'Notes'),
+            ),
+          );
+          await tester.pump();
+          await type(tester, 'sync-url', 'http://10.8.0.1:8080/webdav/Niman/');
+          await keyboard();
+          expect(tester.view.viewInsets.bottom, isPositive);
+
+          final test = find.byKey(const Key('sync-test'), skipOffstage: false);
+          if (test.hitTestable().evaluate().isEmpty) {
+            await tester.ensureVisible(test);
+            await tester.pumpAndSettle();
+          }
+          await tester.tap(test);
+          await tester.pump();
+          await keyboard();
+
+          expect(find.byKey(const Key('sync-test-result')), findsOneWidget);
+          expect(
+            find.text('Connection works').hitTestable(),
+            findsOneWidget,
+            reason: 'built is not seen',
+          );
+        },
+      );
+    }
+
     testWidgets('a tested folder can be saved and starts its first sync', (
       tester,
     ) async {

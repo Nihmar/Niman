@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>0F4RVT1N2K9Z8</id>
+  <title>Saga</title>
+  <updated>2026-12-10T20:04:11.512345Z</updated>
+  <author>
+    <name>Komga</name>
+    <uri>https://github.com/gotson/komga</uri>
+  </author>
+  <link type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="self" href="https://komga.example.org/opds/v1.2/series/0F4RVT1N2K9Z8"/>
+  <link type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="start" href="https://komga.example.org/opds/v1.2/catalog"/>
+  <link type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="previous" href="https://komga.example.org/opds/v1.2/series/0F4RVT1N2K9Z8?page=0&amp;size=20"/>
+  <link type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="next" href="https://komga.example.org/opds/v1.2/series/0F4RVT1N2K9Z8?page=2&amp;size=20"/>
+  <entry>
+    <title>#1 - Saga v01</title>
+    <updated>2026-12-10T20:04:11.512345Z</updated>
+    <id>0F4RVT1P1AAAA</id>
+    <content>cbz - 88.4 MiB&lt;br/&gt;&lt;br/&gt;When two soldiers from opposite sides of a never-ending galactic war fall in love, they risk everything to bring a hybrid child into the world.</content>
+    <author>
+      <name>Brian K. Vaughan</name>
+    </author>
+    <link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1AAAA/thumbnail/small"/>
+    <link type="image/jpeg" rel="http://opds-spec.org/image" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1AAAA/thumbnail"/>
+    <link type="application/zip" rel="http://opds-spec.org/acquisition" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1AAAA/file/Saga%20v01.cbz"/>
+    <link xmlns:pse="http://vaemendis.net/opds-pse/ns" type="image/jpeg" rel="http://vaemendis.net/opds-pse/stream" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1AAAA/pages/{pageNumber}?convert=jpeg" pse:count="160"/>
+  </entry>
+  <entry>
+    <title>#2 - Saga v02</title>
+    <updated>2026-12-10T20:04:11.512345Z</updated>
+    <id>0F4RVT1P1BBBB</id>
+    <content>cbr - 91.0 MiB</content>
+    <author>
+      <name>Brian K. Vaughan</name>
+    </author>
+    <link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1BBBB/thumbnail/small"/>
+    <link type="image/jpeg" rel="http://opds-spec.org/image" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1BBBB/thumbnail"/>
+    <link type="application/x-rar-compressed; version=5" rel="http://opds-spec.org/acquisition" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1BBBB/file/Saga%20v02.cbr"/>
+    <link xmlns:pse="http://vaemendis.net/opds-pse/ns" type="image/jpeg" rel="http://vaemendis.net/opds-pse/stream" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1BBBB/pages/{pageNumber}?convert=jpeg" pse:count="152"/>
+  </entry>
+  <entry>
+    <title>#3 - Persepolis</title>
+    <updated>2026-12-10T20:04:11.512345Z</updated>
+    <id>0F4RVT1P1CCCC</id>
+    <content>epub - 6.2 MiB</content>
+    <author>
+      <name>Marjane Satrapi</name>
+    </author>
+    <link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1CCCC/thumbnail/small"/>
+    <link type="image/jpeg" rel="http://opds-spec.org/image" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1CCCC/thumbnail"/>
+    <link type="application/epub+zip" rel="http://opds-spec.org/acquisition" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1CCCC/file/Persepolis.epub"/>
+  </entry>
+  <entry>
+    <title>#4 - Treatise on Light</title>
+    <updated>2026-12-10T20:04:11.512345Z</updated>
+    <id>0F4RVT1P1DDDD</id>
+    <content>pdf - 9.1 MiB</content>
+    <author>
+      <name>Christiaan Huygens</name>
+    </author>
+    <link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1DDDD/thumbnail/small"/>
+    <link type="image/jpeg" rel="http://opds-spec.org/image" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1DDDD/thumbnail"/>
+    <link type="application/pdf" rel="http://opds-spec.org/acquisition" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1DDDD/file/Treatise%20on%20Light.pdf"/>
+    <link xmlns:pse="http://vaemendis.net/opds-pse/ns" type="image/jpeg" rel="http://vaemendis.net/opds-pse/stream" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1DDDD/pages/{pageNumber}?convert=jpeg" pse:count="204"/>
+  </entry>
+  <entry>
+    <title>#5 - Unnamed</title>
+    <updated>2026-12-10T20:04:11.512345Z</updated>
+    <id>0F4RVT1P1EEEE</id>
+    <content>7z - 12.0 MiB</content>
+    <author>
+      <name>Unknown</name>
+    </author>
+    <link type="image/jpeg" rel="http://opds-spec.org/image/thumbnail" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1EEEE/thumbnail/small"/>
+    <link type="image/jpeg" rel="http://opds-spec.org/image" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1EEEE/thumbnail"/>
+    <link type="application/x-7z-compressed" rel="http://opds-spec.org/acquisition" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1EEEE/file/Odd%20Volume.cb7"/>
+    <link xmlns:pse="http://vaemendis.net/opds-pse/ns" type="image/jpeg" rel="http://vaemendis.net/opds-pse/stream" href="https://komga.example.org/opds/v1.2/books/0F4RVT1P1EEEE/pages/{pageNumber}?convert=jpeg" pse:count="90"/>
+  </entry>
+</feed>

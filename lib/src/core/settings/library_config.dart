@@ -27,6 +27,7 @@ import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/lint/lint_rule.dart';
+import 'package:niman/src/opds/catalog/catalog_list.dart';
 
 export 'package:niman/src/core/settings/library_config_store.dart';
 export 'package:niman/src/core/settings/library_config_values.dart';
@@ -113,6 +114,7 @@ final class LibraryConfig {
     this.deviceHome,
     this.features = const Features(),
     this.featuresReviewed = false,
+    this.catalogs = const CatalogList(),
     this.extra = const {},
   });
 
@@ -386,6 +388,10 @@ final class LibraryConfig {
   /// when the file does not say.
   final bool featuresReviewed;
 
+  /// The library's OPDS catalogs (#1520): their names, addresses and user
+  /// names, which travel with the library; the passwords stay on the device.
+  final CatalogList catalogs;
+
   /// Keys this build does not understand, preserved verbatim.
   final Map<String, Object?> extra;
 
@@ -449,6 +455,7 @@ final class LibraryConfig {
     bool clearDeviceHome = false,
     Features? features,
     bool? featuresReviewed,
+    CatalogList? catalogs,
   }) {
     return LibraryConfig(
       trashEnabled: trashEnabled ?? this.trashEnabled,
@@ -512,6 +519,7 @@ final class LibraryConfig {
       deviceHome: clearDeviceHome ? null : deviceHome ?? this.deviceHome,
       features: features ?? this.features,
       featuresReviewed: featuresReviewed ?? this.featuresReviewed,
+      catalogs: catalogs ?? this.catalogs,
       extra: extra,
     );
   }
@@ -671,6 +679,7 @@ final class LibraryConfig {
         jsonDeepEquals(deviceHome, other.deviceHome) &&
         features == other.features &&
         featuresReviewed == other.featuresReviewed &&
+        catalogs == other.catalogs &&
         jsonDeepEquals(extra, other.extra);
   }
 

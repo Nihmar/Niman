@@ -1009,6 +1009,22 @@ annotation of a file that has none makes one in the **annotations folder**
 file: `Dune - Annotation.md`. Later ones are added at its end. A file with
 several companions gets its annotations in the first, by path.
 
+The companion also keeps what you think of the file (#1524), in plain text
+you can edit by hand:
+
+- `rating: 4` in its frontmatter, whole stars from 1 to 5;
+- `finished: 2026-12-02` in its frontmatter, the day you read it through.
+  Niman writes it when a reader reaches the end of a book, a comic or a PDF
+  of the library. It is written once, when the reader gets there, so a file
+  opened where it was already finished is left alone; delete the line to
+  make it unread again. Nothing is written while annotating is off in
+  **Settings → Features**;
+- the **review**: the text at the top of the note, before the first
+  annotation or highlight. New annotations go after it.
+
+They are ordinary frontmatter and text: they sync with the note, and the
+search finds them as it finds any frontmatter field (`rating = 5`).
+
 Nothing is written to such a file, ever — it is never reported as saved,
 because there is nothing of it in the editor to save. A picture, a PDF or
 a book is shown, not edited, so the editor's controls are not offered

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>allSeries</id>
+  <title>All series</title>
+  <updated>2026-12-10T20:04:11.512345Z</updated>
+  <author>
+    <name>Komga</name>
+    <uri>https://github.com/gotson/komga</uri>
+  </author>
+  <link type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="self" href="https://komga.example.org/opds/v1.2/series"/>
+  <link type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="start" href="https://komga.example.org/opds/v1.2/catalog"/>
+  <link type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="next" href="https://komga.example.org/opds/v1.2/series?page=1&amp;size=20"/>
+  <entry>
+    <title>Saga</title>
+    <updated>2026-12-10T20:04:11.512345Z</updated>
+    <id>0F4RVT1N2K9Z8</id>
+    <content></content>
+    <link type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="subsection" href="https://komga.example.org/opds/v1.2/series/0F4RVT1N2K9Z8"/>
+  </entry>
+  <entry>
+    <title>Persepolis</title>
+    <updated>2026-12-10T20:04:11.512345Z</updated>
+    <id>0F4RVT1N2K9Z9</id>
+    <content></content>
+    <link type="application/atom+xml;profile=opds-catalog;kind=navigation" rel="subsection" href="https://komga.example.org/opds/v1.2/series/0F4RVT1N2K9Z9"/>
+  </entry>
+</feed>

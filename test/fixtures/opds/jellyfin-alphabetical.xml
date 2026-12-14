@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.w3.org/2005/Atom">
+  <id>b3a2c1d4-1111-4222-8333-944455556666</id>
+  <updated>2026-12-10T20:15:00.1234567Z</updated>
+  <link rel="self" href="https://jelly.example.org/opds/books?" type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation" />
+  <link rel="start" href="https://jelly.example.org/opds" type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation" />
+  <link rel="up" href="https://jelly.example.org/opds" type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation" />
+  <link rel="search" href="https://jelly.example.org/opds/osd" type="application/opensearchdescription+xml" />
+  <link rel="search" href="https://jelly.example.org/opds/search/{searchTerms}" type="application/atom+xml" title="Search" />
+  <title>Alphabetical - Jellyfin</title>
+  <author>
+    <name>Jellyfin</name>
+    <uri>https://github.com/jellyfin/jellyfin-plugin-opds</uri>
+  </author>
+  <entry>
+    <title>All</title>
+    <id>/opds/books/letter/00</id>
+    <updated>2026-12-10T20:15:00.1234567Z</updated>
+    <link rel="subsection" href="https://jelly.example.org/opds/books/letter/00" type="application/atom+xml;profile=opds-catalog" />
+  </entry>
+  <entry>
+    <title>A</title>
+    <id>/opds/books/letter/A</id>
+    <updated>2026-12-10T20:15:00.1234567Z</updated>
+    <link rel="subsection" href="https://jelly.example.org/opds/books/letter/A" type="application/atom+xml;profile=opds-catalog" />
+  </entry>
+  <entry>
+    <title>B</title>
+    <id>/opds/books/letter/B</id>
+    <updated>2026-12-10T20:15:00.1234567Z</updated>
+    <link rel="subsection" href="https://jelly.example.org/opds/books/letter/B" type="application/atom+xml;profile=opds-catalog" />
+  </entry>
+</feed>

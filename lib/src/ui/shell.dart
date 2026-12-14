@@ -12,7 +12,6 @@ import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/launch_requests.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/features.dart';
-import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/share_in.dart';
 import 'package:niman/src/core/shortcuts.dart';
@@ -914,7 +913,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     immersive: _immersive,
     journalUi: _journalUi,
     annotations: _annotations,
-    annotating: () => _annotating,
+    annotating: () => _annotations.enabled,
     annotate: _annotate,
     ocrActions: () => _ocr.actions,
     convertBook: _convertBook,
@@ -1310,6 +1309,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
       onCreated: _openNewJournalEntry,
     );
     _tasks.open();
+    _annotations.watchReading();
     // The Study widgets have no other first push: the decks are counted
     // for them only when one is placed (#533).
     _homeWidgets
@@ -1362,6 +1362,7 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     // goes with the shell it was over (#202, #203). Off the teardown, which
     // must not change the navigator it runs under.
     _windows.close();
+    _annotations.unwatchReading();
     _markOpenNote(null, null);
     _bodies.dispose();
     _treeFocus.dispose();
@@ -1504,12 +1505,6 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
     },
     onOpen: (path, offset) =>
         _onTemplateNoteFiled(path: path, preview: false, caret: offset),
-  );
-
-  /// Whether the readers annotate (#1109): off, they offer no annotating
-  /// and draw no marks, the companion notes untouched.
-  bool get _annotating => widget.controller.librarySettings.features.value.isOn(
-    LibraryFeature.annotations,
   );
 
   void _annotate(Annotation annotation) =>

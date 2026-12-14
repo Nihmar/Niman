@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.w3.org/2005/Atom">
+  <id>b3a2c1d4-1111-4222-8333-944455556666</id>
+  <updated>2026-12-10T20:15:00.1234567Z</updated>
+  <link rel="self" href="https://jelly.example.org/opds" type="application/atom+xml;profile=opds-catalog;kind=navigation" />
+  <link rel="start" href="https://jelly.example.org/opds" type="application/atom+xml;profile=opds-catalog;kind=navigation" title="Start" />
+  <link rel="search" href="https://jelly.example.org/opds/osd" type="application/opensearchdescription+xml" />
+  <link rel="search" href="https://jelly.example.org/opds/search/{searchTerms}" type="application/atom+xml" title="Search" />
+  <title>Feeds - Jellyfin</title>
+  <author>
+    <name>Jellyfin</name>
+    <uri>https://github.com/jellyfin/jellyfin-plugin-opds</uri>
+  </author>
+  <entry>
+    <title>Alphabetical Books</title>
+    <id>/opds/books</id>
+    <updated>2026-12-10T20:15:00.1234567Z</updated>
+    <content type="text">Books sorted alphabetically</content>
+    <link href="https://jelly.example.org/opds/books" type="application/atom+xml;profile=opds-catalog" />
+  </entry>
+  <entry>
+    <title>Favorite Books</title>
+    <id>/opds/books/favorite</id>
+    <updated>2026-12-10T20:15:00.1234567Z</updated>
+    <content type="text">Favorite books</content>
+    <link href="https://jelly.example.org/opds/books/favorite" type="application/atom+xml;profile=opds-catalog" />
+  </entry>
+  <entry>
+    <title>Genres</title>
+    <id>/opds/genres</id>
+    <updated>2026-12-10T20:15:00.1234567Z</updated>
+    <content type="text">Book genres</content>
+    <link href="https://jelly.example.org/opds/genres" type="application/atom+xml;profile=opds-catalog" />
+  </entry>
+  <entry>
+    <title>Recently Added</title>
+    <id>/opds/books/recentlyadded</id>
+    <updated>2026-12-10T20:15:00.1234567Z</updated>
+    <content type="text">Recently added books</content>
+    <link href="https://jelly.example.org/opds/books/recentlyadded" type="application/atom+xml;profile=opds-catalog" />
+  </entry>
+</feed>
