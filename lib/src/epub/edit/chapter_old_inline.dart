@@ -4,6 +4,7 @@
 library;
 
 import 'package:niman/src/epub/edit/chapter_entities.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_rules.dart';
 import 'package:niman/src/epub/edit/chapter_tokens.dart';
@@ -22,7 +23,7 @@ final class OldRun {
   final List<XEl> elements;
 
   /// Why the block is not edited; null when it is.
-  final String? lock;
+  final ChapterLock? lock;
 }
 
 /// The key of the picture `img` writes, or null when the converter writes
@@ -93,7 +94,7 @@ final class _Reader {
   final bool line;
   final List<OTok> tokens = <OTok>[];
   final List<XEl> elements = <XEl>[];
-  String? lock;
+  ChapterLock? lock;
 
   String get source => owner.doc.source;
 
@@ -134,7 +135,10 @@ final class _Reader {
     elements.add(el);
     final name = el.local;
     if (name == 'script' || name == 'style' || name == 'head') {
-      lock ??= 'it holds a <$name>';
+      lock ??= ChapterLock(
+        ChapterLockReason.foreignElement,
+        'it holds a <$name>',
+      );
       return;
     }
     if (name == 'br') return _break(el, parent, fmt);
@@ -145,10 +149,11 @@ final class _Reader {
     if (name == 'sup' && !code && _noteInSup(el, fmt, parent)) return;
     if (!block && !dressTags.contains(name)) {
       lock ??= name == 'math'
-          ? 'it holds MathML'
-          : blockTags.contains(name)
-          ? 'it holds a <$name> inside'
-          : 'it holds a <${el.name}>';
+          ? const ChapterLock(ChapterLockReason.mathml, 'it holds MathML')
+          : ChapterLock(
+              ChapterLockReason.foreignElement,
+              'it holds a <${el.name}>',
+            );
     }
     var next = fmt;
     if (!code) {
@@ -208,7 +213,10 @@ final class _Reader {
   void _picture(XEl el, XEl? parent, Fmt fmt) {
     final key = pictureKey(el, owner.pictureInBook);
     if (key == null) {
-      lock ??= 'it holds a picture the book does not have';
+      lock ??= const ChapterLock(
+        ChapterLockReason.missingPicture,
+        'it holds a picture the book does not have',
+      );
       return;
     }
     tokens.add(OTok.atom(key, el, parent, fmt));
@@ -217,7 +225,7 @@ final class _Reader {
   void _svg(XEl el, XEl? parent, Fmt fmt) {
     final key = mathKey(el) ?? pictureKey(el, owner.pictureInBook);
     if (key == null) {
-      lock ??= 'it holds an SVG';
+      lock ??= const ChapterLock(ChapterLockReason.svg, 'it holds an SVG');
       return;
     }
     tokens.add(OTok.atom(key, el, parent, fmt));

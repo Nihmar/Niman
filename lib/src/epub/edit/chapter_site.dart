@@ -3,6 +3,7 @@
 /// part of it that holds its words.
 library;
 
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_rules.dart';
 
@@ -88,7 +89,15 @@ final class Site {
   final bool line;
 
   /// Why it is not edited; null when it is.
-  String? lock;
+  ChapterLock? lock;
+
+  /// The `<nav>` the block is in, or null.
+  XEl? get nav {
+    for (var up = element ?? container; up != null; up = up.parent) {
+      if (up.local == 'nav') return up;
+    }
+    return null;
+  }
 
   /// Whether it is a run of text, not an element.
   bool get isRun => element == null;

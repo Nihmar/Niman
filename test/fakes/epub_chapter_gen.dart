@@ -4,6 +4,7 @@
 //
 // XHTML is written in pieces, and a space between two would be a word
 // of the book: its literals run on without one.
+// ignore_for_file: missing_whitespace_between_adjacent_strings
 import 'dart:math';
 
 /// The look of a generated chapter.
@@ -91,6 +92,16 @@ String generateChapter(Random rnd, ChapterStyle style, {int blocks = 14}) {
     return text2;
   }
 
+  if (style == ChapterStyle.clean && rnd.nextInt(3) > 0) {
+    // The contents list, as books put it in the spine.
+    body.write(
+      '<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>\n'
+      '<li><a href="c1.xhtml">${words(rnd, 1, 3)}</a></li>\n'
+      '<li><a href="c2.xhtml">${words(rnd, 1, 3)}</a><ol>'
+      '<li><a href="c2.xhtml#t1">${words(rnd, 1, 3)}</a></li></ol></li>\n'
+      '</ol></nav>\n',
+    );
+  }
   for (var i = 0; i < blocks; i++) {
     final kind = rnd.nextInt(14);
     final text = inline(words(rnd, 4, 22));
@@ -120,6 +131,11 @@ String generateChapter(Random rnd, ChapterStyle style, {int blocks = 14}) {
             );
           case 6:
             body.write('<p class="first">$text</p>\n');
+          case 7:
+            body.write(
+              '<figure><img src="a.png" alt="${words(rnd, 1, 2)}"/>'
+              '<figcaption>${words(rnd, 2, 5)}</figcaption></figure>\n',
+            );
           default:
             body.write('<p>$text</p>\n');
         }

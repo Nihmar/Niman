@@ -11,6 +11,7 @@ import 'dart:typed_data';
 import 'package:niman/src/epub/edit/chapter_bind.dart';
 import 'package:niman/src/epub/edit/chapter_convert.dart';
 import 'package:niman/src/epub/edit/chapter_encoding.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_markup_parser.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
@@ -74,7 +75,7 @@ final class ChapterBlock {
   final int sourceEnd;
 
   /// Why it cannot be edited; null when it can.
-  final String? lock;
+  final ChapterLock? lock;
 
   /// Whether it can be edited.
   bool get editable => lock == null;
@@ -108,18 +109,26 @@ final class EpubChapterSource {
     final converter = chapterConverter(pictureInBook);
     final markdown = converter.convert(xhtml, xhtml: true).markdown;
     final document = MdDoc(markdown);
-    String? lock;
+    ChapterLock? lock;
     XDoc? markup;
     NoteRules? notes;
     SiteBuilder? builder;
     if (!_sameBytes(encoding.encode(xhtml), bytes)) {
-      lock = 'its bytes are not text its encoding can write back as they are';
+      lock = const ChapterLock(
+        ChapterLockReason.bytes,
+        'its bytes are not text its encoding can write back as they are',
+      );
     } else {
       try {
         markup = parseChapterMarkup(xhtml);
-        if (markup.body == null) lock = 'it has no body';
+        if (markup.body == null) {
+          lock = const ChapterLock(ChapterLockReason.noBody, 'it has no body');
+        }
       } on ChapterMarkupError catch (error) {
-        lock = 'it is not well-formed XML (${error.message})';
+        lock = ChapterLock(
+          ChapterLockReason.notXml,
+          'it is not well-formed XML (${error.message})',
+        );
       }
     }
     TraceResult? trace;
@@ -132,23 +141,22 @@ final class EpubChapterSource {
         markdown,
         (marked) => converter.convert(marked, xhtml: true),
       );
-      if (trace.why != null) lock = trace.why;
+      lock = trace.lock;
     }
     if (lock != null || trace == null || builder == null || notes == null) {
-      bindLeaves(
+      lockLeaves(
         document,
-        notes ?? NoteRules(XDoc(xhtml, const [], null)),
-        trace ?? const TraceResult.failed('not traced'),
-        builder ??
-            SiteBuilder(
-              XDoc(xhtml, const [], null),
-              NoteRules(XDoc(xhtml, const [], null)),
-              pictureInBook,
-            ),
-        chapterLock: lock ?? 'it could not be traced',
+        lock ??
+            const ChapterLock(ChapterLockReason.notTraced, 'it was not traced'),
       );
     } else {
       bindLeaves(document, notes, trace, builder);
+      // A file that is all contents list is the contents list.
+      final leaves = document.leaves;
+      if (leaves.isNotEmpty &&
+          leaves.every((l) => l.lock?.reason == ChapterLockReason.contents)) {
+        lock = leaves.first.lock;
+      }
     }
     return EpubChapterSource._(
       fileName,
@@ -197,7 +205,7 @@ final class EpubChapterSource {
   final bool Function(String src) pictureInBook;
 
   /// Why no block of the chapter can be edited; null when some can.
-  final String? lock;
+  final ChapterLock? lock;
 
   /// Whether the chapter can be edited.
   bool get editable => lock == null;

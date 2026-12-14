@@ -52,6 +52,15 @@ final class MdReading {
     line: true,
   );
 
+  /// What [leaf]'s words say, whatever block they are in: a paragraph, an
+  /// item and a heading with one text have one body.
+  String body(MdLeaf leaf) => switch (leaf.kind) {
+    MdKind.paragraph ||
+    MdKind.heading ||
+    MdKind.item => canonOfTokens(tokens(leaf)),
+    _ => shape(leaf),
+  };
+
   /// What [leaf] says.
   String shape(MdLeaf leaf) {
     switch (leaf.kind) {

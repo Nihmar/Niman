@@ -19,7 +19,7 @@ bool editTable(WriteContext c, MdLeaf o, MdLeaf n) {
   if (n.aligns.any((a) => a.isNotEmpty) || o.aligns.any((a) => a.isNotEmpty)) {
     if (n.aligns.join() != o.aligns.join()) {
       throw c.fail(
-        ChapterFailureReason.unsupported,
+        ChapterFailureReason.tableAlignment,
         n.line,
         'a table cannot say how its columns are aligned',
       );
@@ -27,7 +27,7 @@ bool editTable(WriteContext c, MdLeaf o, MdLeaf n) {
   }
   if (n.rows.first.length != o.rows.first.length) {
     throw c.fail(
-      ChapterFailureReason.unsupported,
+      ChapterFailureReason.tableColumns,
       n.line,
       'the columns of a table cannot be added or taken out',
     );
@@ -43,7 +43,6 @@ bool editTable(WriteContext c, MdLeaf o, MdLeaf n) {
   for (final entry in entries) {
     switch (entry.kind) {
       case AlignKind.kept || AlignKind.changed:
-        if (entry.moved) throw _moved(c, n);
         final row = rows[entry.oldIndex];
         last = row;
         final cells = row.children
@@ -103,12 +102,21 @@ List<BlockAlign> _pairRows(MdLeaf o, MdLeaf n) {
         BlockAlign(AlignKind.changed, i, i),
     ];
   }
-  final entries = alignBlocks(
+  var entries = alignBlocks(
     [for (final r in o.rows) AlignBlock.of(r.join('\u0003'))],
     [for (final r in n.rows) AlignBlock.of(r.join('\u0003'))],
   );
   final out = <BlockAlign>[];
   var i = 0;
+  // A row that moved is a row taken out and a row added.
+  entries = [
+    for (final e in entries)
+      if (e.moved) ...[
+        BlockAlign(AlignKind.removed, e.oldIndex, -1),
+        BlockAlign(AlignKind.added, -1, e.newIndex),
+      ] else
+        e,
+  ];
   while (i < entries.length) {
     if (entries[i].kind != AlignKind.removed &&
         entries[i].kind != AlignKind.added) {
@@ -163,12 +171,6 @@ void _keepIds(WriteContext c, XEl row, List<XEl> rows, Set<int> gone) {
     [for (final id in ids) '<a id="${escapeAttribute(id)}"/>'].join(),
   );
 }
-
-Exception _moved(WriteContext c, MdLeaf n) => c.fail(
-  ChapterFailureReason.unsupported,
-  n.line,
-  'rows of a table cannot be moved',
-);
 
 /// The kind of change a table's is.
 const ChapterChangeKind tableChange = ChapterChangeKind.changed;

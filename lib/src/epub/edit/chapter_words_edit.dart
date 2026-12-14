@@ -20,8 +20,9 @@ ChapterChangeKind? editInline(
   Site site,
   List<Tok> was,
   List<Tok> now,
-  int line,
-) {
+  int line, {
+  bool breaksToSpaces = false,
+}) {
   final run = c.reader.read(
     site.content,
     flatten: site.flatten,
@@ -32,6 +33,7 @@ ChapterChangeKind? editInline(
       ChapterFailureReason.unreadable,
       line,
       'the block ${run.lock}',
+      lock: run.lock,
     );
   }
   // What the XHTML says must be what the Markdown says it does: it is what
@@ -43,7 +45,18 @@ ChapterChangeKind? editInline(
       'the block of the book cannot be read safely',
     );
   }
-  if (canonOfTokens(now) == canonOfTokens(was)) return null;
+  if (breaksToSpaces) {
+    // A heading's `<br/>` is a space in the Markdown: made a paragraph, it
+    // is written as the space the edited Markdown says.
+    for (var i = 0; i < run.tokens.length; i++) {
+      final t = run.tokens[i];
+      if (t.isSpace && !t.virtual && c.text.startsWith('<br', t.start)) {
+        run.tokens[i] = OTok.char(0xE0FF, t.start, t.end, t.parent, t.fmt);
+      }
+    }
+  } else if (canonOfTokens(now) == canonOfTokens(was)) {
+    return null;
+  }
   final match = matchTokens(run.tokens, now);
   String write(Tok atom, List<OTok> gone) =>
       c.atoms.write(atom, gone, line: line);
@@ -70,7 +83,7 @@ ChapterChangeKind? editInline(
     );
     if (inside == null) {
       throw c.fail(
-        ChapterFailureReason.unsupported,
+        ChapterFailureReason.formatting,
         line,
         'the formatting of this block cannot be changed',
       );

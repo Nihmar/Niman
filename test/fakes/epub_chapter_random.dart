@@ -17,6 +17,10 @@ final RegExp _prefix = RegExp(
   Random rnd,
   EpubChapterSource source,
 ) {
+  if (rnd.nextInt(4) == 0) {
+    final moved = _move(rnd, source);
+    if (moved != null) return moved;
+  }
   final lines = source.markdown.split('\n');
   final blocks = [
     for (final b in source.blocks)
@@ -191,3 +195,76 @@ void _table(
 
 /// Some words.
 String words_(Random rnd) => words(rnd, 1, 3);
+
+/// A block cut and pasted elsewhere, sometimes edited, sometimes as another
+/// kind of block: a paragraph or an item out of its place, into a quote, a
+/// list or between paragraphs.
+({String markdown, List<String> log})? _move(
+  Random rnd,
+  EpubChapterSource source,
+) {
+  final lines = source.markdown.split('\n');
+  bool whole(ChapterBlock b) =>
+      b.editable &&
+      b.firstLine == b.lastLine &&
+      (b.kind == ChapterBlockKind.paragraph ||
+          b.kind == ChapterBlockKind.item ||
+          b.kind == ChapterBlockKind.heading);
+  final cut = [
+    for (final b in source.blocks)
+      if (whole(b)) b,
+  ];
+  final places = [
+    for (final b in source.blocks)
+      if (b.editable &&
+          b.kind == ChapterBlockKind.paragraph &&
+          _prefix.firstMatch(lines[b.firstLine])![1]!.isEmpty &&
+          b.firstLine == b.lastLine)
+        b,
+  ];
+  if (cut.isEmpty || places.length < 2) return null;
+  final from = cut[rnd.nextInt(cut.length)];
+  final to = places[rnd.nextInt(places.length)];
+  if (to.firstLine == from.firstLine) return null;
+  final line = lines[from.firstLine];
+  final prefix = _prefix.firstMatch(line)![1]!;
+  var text = line
+      .substring(prefix.length)
+      .replaceFirst(RegExp(r'^\[[ xX]\]\s'), '');
+  if (from.kind == ChapterBlockKind.heading) {
+    text = line.substring(prefix.length);
+  }
+  final words = text.split(' ');
+  final plain = [
+    for (var i = 0; i < words.length; i++)
+      if (_plain.hasMatch(words[i])) i,
+  ];
+  if (plain.isNotEmpty && rnd.nextBool()) {
+    words[plain[rnd.nextInt(plain.length)]] = 'cambiata${rnd.nextInt(99)}';
+    text = words.join(' ');
+  }
+  final form = rnd.nextInt(3);
+  final pasted = switch (form) {
+    0 => text,
+    1 => '> $text',
+    _ => '- $text',
+  };
+  // The cut first when it is below the place, else the paste.
+  void cutIt() {
+    final end = (from.lastLine + 2).clamp(0, lines.length);
+    lines.removeRange(from.firstLine, end);
+  }
+
+  void pasteIt() => lines.insertAll(to.lastLine + 1, ['', pasted]);
+  if (from.firstLine > to.firstLine) {
+    cutIt();
+    pasteIt();
+  } else {
+    pasteIt();
+    cutIt();
+  }
+  return (
+    markdown: lines.join('\n'),
+    log: ['move @${from.firstLine} -> ${to.lastLine} as $form'],
+  );
+}

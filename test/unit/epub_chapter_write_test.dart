@@ -7,6 +7,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_write.dart';
 
 import '../fakes/epub_chapter_edit.dart';
@@ -36,6 +37,10 @@ void main() {
       );
       expect(difference(book, result), '[] -> [s]');
       expect(result.changes.single.kind, ChapterChangeKind.changed);
+      final change = result.changes.single;
+      final kept = change.keptText;
+      expect(kept.first.oldStart, 0);
+      expect(kept.fold<int>(0, (n, r) => n + r.length), change.oldText.length);
     });
 
     test('a word inside an element keeps the element and its entities', () {
@@ -305,7 +310,7 @@ void main() {
 
     test('blocks the chapter cannot edit say why', () {
       expect(book.blocks.map((b) => b.editable), [true, false, false, true]);
-      expect(book.blocks[2].lock, contains('merged'));
+      expect(book.blocks[2].lock?.reason, ChapterLockReason.mergedCells);
     });
 
     test('editing a read-only block is refused', () {
@@ -346,7 +351,7 @@ void main() {
             isA<ChapterWriteFailure>().having(
               (e) => e.reason,
               'reason',
-              ChapterFailureReason.unsupported,
+              ChapterFailureReason.notStorable,
             ),
           ),
           reason: bad,
