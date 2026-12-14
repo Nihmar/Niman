@@ -27,6 +27,7 @@ import 'package:niman/src/epub/editing/epub_edit_saver.dart';
 import 'package:niman/src/epub/editing/epub_edit_session.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_book.dart';
+import 'package:niman/src/epub/epub_document.dart' show openEpub;
 import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/library/note_relocation.dart'
@@ -277,11 +278,17 @@ void main() {
 
   test('the app again: nothing is left to save, the marks are found', () async {
     await annotate();
+    await openEpub(bookPath(), p.join(root.path, '.cache'));
     final s = await edited();
     final review = await reviewOf(s);
     final plan = await follow.plan(_rel, review.moves);
     await saveEpubBook(session: s, review: review, seams: seams, plan: plan);
     s.dispose();
+    // The reader's converted copy was made before the save: opened again it
+    // is the new book's, not the cached old one.
+    final cache = p.join(root.path, '.cache');
+    final doc = await openEpub(bookPath(), cache);
+    expect(doc.markdown, contains('A brand new opening paragraph.'));
     // A new session on the saved book, nothing in the draft.
     final again = session();
     final one = await again.open(_one);
