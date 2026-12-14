@@ -94,20 +94,24 @@ List<EpubPlaceSpot> epubPlaceSpotsIn(String text) {
         target = ref.target;
         fragment = written;
         markdown = false;
-        hash = source.indexOf('#');
+        final at = source.indexOf('#');
+        final found = at == -1 ? -1 : source.indexOf(fragment, at + 1);
+        hash = found == -1 ? -1 : found - 1;
       case MarkdownLink(:final href):
         final at = href.indexOf('#');
         if (at == -1) continue;
         target = percentDecoded(href.substring(0, at));
         fragment = href.substring(at + 1);
         markdown = true;
-        final from = source.indexOf(href);
+        final from = _destinationOf(source, href);
         hash = from == -1 ? -1 : from + at;
     }
     if (hash == -1 || target.isEmpty) continue;
     if (BookLocation.fromFragment(fragment) case final EpubLocation place) {
       final fragmentStart = link.start + hash + 1;
-      final lineStart = text.lastIndexOf('\n', link.start - 1) + 1;
+      final lineStart = link.start == 0
+          ? 0
+          : text.lastIndexOf('\n', link.start - 1) + 1;
       final quoted = _quoteLine.hasMatch(
         text.substring(
           lineStart,
@@ -119,7 +123,7 @@ List<EpubPlaceSpot> epubPlaceSpotsIn(String text) {
       final quote = quoted ? quoteAround(text, link.start) : null;
       final before = text
           .substring(lineStart, link.start)
-          .replaceFirst(_quoteLine, '')
+          .replaceFirst(_marks, '')
           .replaceFirst(_separator, '')
           .trim();
       out.add(
@@ -143,6 +147,25 @@ List<EpubPlaceSpot> epubPlaceSpotsIn(String text) {
     }
   }
   return out;
+}
+
+/// Where [href], the destination of the Markdown link [source], is in it: not
+/// where its label says the same words, but after the `](`, past the white
+/// space and the `<` of an angled one. -1 when it is nowhere.
+int _destinationOf(String source, String href) {
+  for (
+    var open = source.indexOf('](');
+    open != -1;
+    open = source.indexOf('](', open + 1)
+  ) {
+    var at = open + 2;
+    while (at < source.length && (source[at] == ' ' || source[at] == '\t')) {
+      at++;
+    }
+    if (at < source.length && source[at] == '<') at++;
+    if (source.startsWith(href, at)) return at;
+  }
+  return -1;
 }
 
 /// What following one link did, or would do.
@@ -173,7 +196,13 @@ final class EpubPlaceChange {
   for (final spot in epubPlaceSpotsIn(text)) {
     final moves = movesOf(spot.place.chapter);
     if (moves == null || !isBook(spot)) continue;
-    final quote = quotes ? spot.quote?.text ?? '' : '';
+    // A quote inside a quote has its inner marks in the passage `quoteAround`
+    // reads: they are not words.
+    final quote = quotes
+        ? (spot.quote?.text ?? '')
+              .replaceFirst(_nested, '')
+              .replaceFirst(_nestedEnd, '')
+        : '';
     final move = moves.move(
       spot.place.line,
       chars: spot.place.chars,
@@ -207,10 +236,16 @@ List<(int, int, String)> _quoteEdits(
   String passage,
 ) {
   final region = spot.quote!;
+  // The line's own marks, an indent or a nested quote, stay: the quote may be
+  // in a list item.
+  final prefix = _marks.firstMatch(
+    text.substring(spot.lineStart, spot.start),
+  )?[0];
+  final marks = prefix ?? '> ';
   if (spot.folded) {
-    return [(spot.lineStart, spot.start, '> $passage — ')];
+    return [(spot.lineStart, spot.start, '$marks$passage — ')];
   }
-  return [(region.start, spot.lineStart, '> $passage\n')];
+  return [(region.start, spot.lineStart, '$marks$passage\n')];
 }
 
 /// [fragment] with the line and characters [move] says, every other key as
@@ -241,5 +276,8 @@ String _fragmentWith(String fragment, PlaceMove move) {
 }
 
 final RegExp _quoteLine = RegExp('^ {0,3}> ?');
+final RegExp _nested = RegExp(r'^(?:>\s*)+');
+final RegExp _nestedEnd = RegExp(r'(?:\s*>)+$');
+final RegExp _marks = RegExp('^ {0,3}(?:> ?)+');
 final RegExp _separator = RegExp(r'\s*—\s*$');
 final RegExp _highlight = RegExp('(^|&)highlight=', caseSensitive: false);

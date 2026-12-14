@@ -195,4 +195,126 @@ void main() {
     expect(again.text, isNull);
     expect(again.changes.single.move.kind, MoveKind.kept);
   });
+
+  const link =
+      '[[Books/Dune.epub#chapter=OEBPS/ch1.xhtml&line=2&chars=10-37|Dune]]';
+
+  test('a note that opens with the link follows it', () {
+    final result = _rewrite('$link and more.\n', before, after);
+    expect(
+      result.text,
+      startsWith('[[Books/Dune.epub#chapter=OEBPS/ch1.xhtml'),
+    );
+    expect(result.text, contains('line=4&chars=10-37|Dune]] and more.'));
+  });
+
+  group('a Markdown link', () {
+    const href = 'Books/Dune.epub#chapter=OEBPS/ch1.xhtml&line=2';
+
+    test('whose label says its destination has its destination moved', () {
+      final result = _rewrite('[$href]($href)\n', before, after).text!;
+      expect(result, '[$href](${href.replaceAll('line=2', 'line=4')})\n');
+    });
+
+    test('with an angled destination and a title keeps both', () {
+      final result = _rewrite('[x](<$href> "A title")\n', before, after).text!;
+      expect(
+        result,
+        '[x](<${href.replaceAll('line=2', 'line=4')}> "A title")\n',
+      );
+    });
+
+    test('to a file with a space in its name, written either way', () {
+      for (final written in ['My Books/Dune.epub', 'My%20Books/Dune.epub']) {
+        final note = written.contains('%')
+            ? '[x]($written#chapter=OEBPS/ch1.xhtml&line=2)\n'
+            : '[x](<$written#chapter=OEBPS/ch1.xhtml&line=2>)\n';
+        final result = _rewrite(
+          note,
+          before,
+          after,
+          book: 'My Books/Dune.epub',
+        );
+        expect(result.text, contains('&line=4'), reason: written);
+        expect(result.text, startsWith('[x]('), reason: written);
+      }
+    });
+  });
+
+  group('a quote the user touched', () {
+    const rest = '> — $link\n';
+    final variants = {
+      'a callout above it': '> [!quote] Title\n> long sentence about quokkas\n',
+      'a comment under it':
+          '> long sentence about quokkas\n> my comment on it\n',
+      'emphasis': '> long *sentence* about quokkas\n',
+      'other punctuation': '> long, sentence, about quokkas\n',
+      'words left out': '> long sentence [...] quokkas\n',
+      'a remark of theirs after it': '> long sentence about quokkas (my own)\n',
+      'another case': '> LONG sentence about quokkas\n',
+    };
+    final edited = _md([
+      _a,
+      _b.replaceFirst('sentence about', 'sentence almost entirely about'),
+      _c,
+    ]);
+
+    for (final MapEntry(:key, :value) in variants.entries) {
+      test('with $key: the link follows, the quote is left', () {
+        final note = '## Dune\n\n$value$rest';
+        final moved = _rewrite(note, before, after);
+        expect(moved.changes.single.move.kind, MoveKind.moved, reason: key);
+        expect(moved.text, note.replaceAll('line=2', 'line=4'), reason: key);
+        final changed = _rewrite(note, before, edited);
+        final move = changed.changes.single.move;
+        expect(move.kind, MoveKind.edited, reason: key);
+        expect(move.quote, isNull, reason: key);
+        expect(move.quoteKept, isTrue, reason: key);
+        expect(changed.text, contains('chars=10-'), reason: key);
+        expect(changed.text, contains(value), reason: key);
+      });
+
+      test('with $key: moved again, nothing moves twice', () {
+        final note = '## Dune\n\n$value$rest';
+        final once = _rewrite(note, before, after).text!;
+        expect(_rewrite(once, before, after).text, isNull, reason: key);
+        final twice = _rewrite(note, before, edited).text!;
+        expect(_rewrite(twice, before, edited).text, isNull, reason: key);
+      });
+    }
+
+    test('a line after the link is theirs too', () {
+      const note = '> long sentence about quokkas\n$rest\nTheir remark.\n';
+      final result = _rewrite(note, before, after).text!;
+      expect(result, note.replaceAll('line=2', 'line=4'));
+    });
+  });
+
+  test('a quote in a list item keeps its indent and its marks', () {
+    final edited = _md([
+      _a,
+      _b.replaceFirst('sentence about', 'sentence almost entirely about'),
+      _c,
+    ]);
+    const note = '- an item\n\n  > long sentence about quokkas\n  > — $link\n';
+    final result = _rewrite(note, before, edited).text!;
+    expect(
+      result,
+      startsWith(
+        '- an item\n\n  > long sentence almost entirely about quokkas\n  > — ',
+      ),
+    );
+    const folded = '- an item\n\n  > long sentence about quokkas — $link\n';
+    expect(
+      _rewrite(folded, before, edited).text,
+      startsWith(
+        '- an item\n\n  > long sentence almost entirely about quokkas — ',
+      ),
+    );
+    const nested = '> > long sentence about quokkas\n> > — $link\n';
+    expect(
+      _rewrite(nested, before, edited).text,
+      startsWith('> > long sentence almost entirely about quokkas\n> > — '),
+    );
+  });
 }
