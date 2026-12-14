@@ -16,6 +16,7 @@ import 'package:niman/src/ui/attachment_view.dart';
 import 'package:niman/src/ui/comic_look_sheet.dart';
 import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/diagram_export_flow.dart';
+import 'package:niman/src/ui/epub_edit/epub_save_seams_of.dart';
 import 'package:niman/src/ui/epub_look_sheet.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
@@ -269,6 +270,8 @@ final class ShellNotePanes {
           ocr: ocrActions(),
           fullScreen: immersive.fullScreen,
           spellCheck: spellCheck,
+          saveSeams: epubSaveSeamsOf(controller, unsaved.saveAll),
+          fileChanges: controller.externalChanges,
         ),
       );
     }
@@ -469,6 +472,8 @@ final class ShellNotePanes {
                   child: ShellDetailPane(
                     shellFocus: shellFocus,
                     root: controller.root,
+                    epubSave: epubSaveSeamsOf(controller, unsaved.saveAll),
+                    externalChanges: controller.externalChanges,
                     tabs: _deck(pane),
                     launcher: _launcher(pane),
                     onMemento: workspace.remember,

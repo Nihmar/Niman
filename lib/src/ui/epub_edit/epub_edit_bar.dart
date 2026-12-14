@@ -98,6 +98,7 @@ final class EpubEditBar extends StatelessWidget {
   const new({
     required this.changed,
     required this.onRead,
+    this.onSave,
     this.toolbar,
     this.compact = false,
     super.key,
@@ -108,6 +109,9 @@ final class EpubEditBar extends StatelessWidget {
 
   /// Goes back to reading.
   final VoidCallback onRead;
+
+  /// Opens the review before saving; null leaves Save greyed.
+  final VoidCallback? onSave;
 
   /// The toolbar's buttons, for a row of its own.
   final Widget? toolbar;
@@ -136,10 +140,9 @@ final class EpubEditBar extends StatelessWidget {
       selected: const {true},
       onSelectionChanged: (_) => onRead(),
     );
-    // Saving is stage 2's: the button is in its place, and greyed.
     final save = FilledButton(
       key: const Key('epub-edit-save'),
-      onPressed: null,
+      onPressed: onSave,
       child: Text(AppStrings.actionSave),
     );
     final status = Text(

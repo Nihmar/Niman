@@ -46,6 +46,7 @@ final class EpubEditor extends StatefulWidget {
     required this.document,
     required this.start,
     required this.onLeave,
+    required this.onSave,
     this.column = NoteColumn.off,
     this.spellCheck,
     super.key,
@@ -62,6 +63,9 @@ final class EpubEditor extends StatefulWidget {
 
   /// Leaves the editor for the reader.
   final void Function(String file, int line) onLeave;
+
+  /// Opens the review before saving, from the editor's context.
+  final void Function(BuildContext context) onSave;
 
   /// The note column the text is set in.
   final NoteColumn column;
@@ -106,7 +110,8 @@ final class EpubEditorState extends State<EpubEditor> {
     super.initState();
     widget.session
       ..onRefused = _refused
-      ..where = _where;
+      ..where = _where
+      ..goTo = _goTo;
     if (widget.start.notice case final words?) _notice.say(words);
     widget.session.addListener(_changed);
     _keys.attach();
@@ -119,7 +124,8 @@ final class EpubEditorState extends State<EpubEditor> {
     widget.session
       ..removeListener(_changed)
       ..onRefused = null
-      ..where = null;
+      ..where = null
+      ..goTo = null;
     _find.dispose();
     _notice.dispose();
     _focus.dispose();
@@ -178,6 +184,19 @@ final class EpubEditorState extends State<EpubEditor> {
             editing.buffer.lineOf(editing.surface.selection.extent),
           );
     return (file: _file, line: line);
+  }
+
+  /// Brings the caret to [line] of the chapter [file], as the edited text has
+  /// it: the paragraph the review said cannot be written.
+  void _goTo(String file, int line) {
+    if (file != _file) {
+      unawaited(_open(file, line, 0));
+      return;
+    }
+    final editing = _editing;
+    if (editing == null) return;
+    final at = line.clamp(0, editing.buffer.lineCount - 1);
+    editing.surface.jumpToLine(at, centered: true);
   }
 
   void _leave() {
@@ -361,6 +380,9 @@ final class EpubEditorState extends State<EpubEditor> {
                     compact: compact,
                     changed: session.changedParagraphs,
                     onRead: _leave,
+                    onSave: session.changedParagraphs > 0
+                        ? () => widget.onSave(context)
+                        : null,
                     toolbar: compact ? null : _toolbar(false),
                   ),
                   EpubEditNoticeLine(notice: _notice),

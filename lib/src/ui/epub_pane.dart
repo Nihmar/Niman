@@ -21,6 +21,7 @@ import 'package:niman/src/annotations/annotation_mark_source.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
+import 'package:niman/src/epub/editing/epub_edit_saver.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_progress.dart';
@@ -65,6 +66,8 @@ final class EpubPane extends StatefulWidget {
     this.readAloud,
     this.spellCheck,
     this.drafts = const EpubDrafts.device(),
+    this.saveSeams,
+    this.fileChanges,
     super.key,
   });
 
@@ -146,6 +149,14 @@ final class EpubPane extends StatefulWidget {
   /// Where the changes made to the book and not saved are kept, on this
   /// device (#1535).
   final EpubDrafts drafts;
+
+  /// What the library gives a save of the book's text (#1535); null leaves
+  /// Save of the editor greyed.
+  final Future<EpubSaveSeams?> Function()? saveSeams;
+
+  /// The library-relative paths of files changed from outside the app — a
+  /// sync — so a book that changed is read again (#1535); null follows none.
+  final Stream<Set<String>>? fileChanges;
 
   /// Follows the reader through the book: in [outside] when it is given,
   /// else in the library's [positions].

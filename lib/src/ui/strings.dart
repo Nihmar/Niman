@@ -423,6 +423,54 @@ final class AppStrings {
   static String get epubFailMismatch => _s.epubFailMismatch;
   static String get epubFailMalformed => _s.epubFailMalformed;
   static String get epubEditElsewhere => _s.epubEditElsewhere;
+  static String epubReviewTitleIn(int count, String book) =>
+      _s.epubReviewTitleIn(count, book);
+  static String get epubReviewWorking => _s.epubReviewWorking;
+  static String get epubReviewKindChanged => _s.epubReviewKindChanged;
+  static String get epubReviewKindReformatted => _s.epubReviewKindReformatted;
+  static String get epubReviewKindAdded => _s.epubReviewKindAdded;
+  static String get epubReviewKindRemoved => _s.epubReviewKindRemoved;
+  static String get epubReviewKindMoved => _s.epubReviewKindMoved;
+  static String get epubReviewBefore => _s.epubReviewBefore;
+  static String get epubReviewAfter => _s.epubReviewAfter;
+  static String get epubReviewUndo => _s.epubReviewUndo;
+  static String epubReviewHintFollow(int count) =>
+      _s.epubReviewHintFollow(count);
+  static String epubReviewHintLost(int count) => _s.epubReviewHintLost(count);
+  static String epubReviewHighlights(int count) =>
+      _s.epubReviewHighlights(count);
+  static String epubReviewAnnotations(int count) =>
+      _s.epubReviewAnnotations(count);
+  static String epubReviewLinks(int count) => _s.epubReviewLinks(count);
+  static String epubReviewLost(int count) => _s.epubReviewLost(count);
+  static String epubReviewLostItem(String note, String quote) =>
+      _s.epubReviewLostItem(note, quote);
+  static String epubReviewQuotesKept(int count) =>
+      _s.epubReviewQuotesKept(count);
+  static String epubReviewUnread(int count) => _s.epubReviewUnread(count);
+  static String get epubReviewTrash => _s.epubReviewTrash;
+  static String epubReviewSyncSize(String size) => _s.epubReviewSyncSize(size);
+  static String get epubReviewNoTrash => _s.epubReviewNoTrash;
+  static String get epubReviewNoTrashConfirm => _s.epubReviewNoTrashConfirm;
+  static String get epubReviewCannot => _s.epubReviewCannot;
+  static String get epubReviewGoTo => _s.epubReviewGoTo;
+  static String get epubReviewSave => _s.epubReviewSave;
+  static String get epubReviewDiscardAll => _s.epubReviewDiscardAll;
+  static String get epubReviewKeepWriting => _s.epubReviewKeepWriting;
+  static String get epubReviewUnplacedNote => _s.epubReviewUnplacedNote;
+  static String get epubReviewEmpty => _s.epubReviewEmpty;
+  static String get epubReviewBroken => _s.epubReviewBroken;
+  static String get epubReviewBrokenChanged => _s.epubReviewBrokenChanged;
+  static String get epubSaving => _s.epubSaving;
+  static String get epubSaved => _s.epubSaved;
+  static String get epubSaveChanged => _s.epubSaveChanged;
+  static String get epubSaveUnverified => _s.epubSaveUnverified;
+  static String get epubSaveRefused => _s.epubSaveRefused;
+  static String get epubSaveUnwritable => _s.epubSaveUnwritable;
+  static String get epubSaveStale => _s.epubSaveStale;
+  static String epubSavedNotesFailed(int count) =>
+      _s.epubSavedNotesFailed(count);
+  static String get epubSaveTryAgain => _s.epubSaveTryAgain;
 
   /// The clock and the battery in full screen (#1414).
   static String get epubStatusClockTitle => _s.epubStatusClockTitle;

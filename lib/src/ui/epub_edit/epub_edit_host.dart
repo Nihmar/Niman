@@ -8,12 +8,14 @@ import 'dart:async';
 import 'dart:isolate';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/annotations/epub_place_plan.dart';
 import 'package:niman/src/core/disk_stamp.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/edit/epub_edit_check.dart';
 import 'package:niman/src/epub/edit/epub_edit_refusal.dart';
 import 'package:niman/src/epub/editing/draft_reconcile.dart';
+import 'package:niman/src/epub/editing/epub_edit_saver.dart';
 import 'package:niman/src/epub/editing/epub_edit_session.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/markdown/render/read_selection.dart';
@@ -22,8 +24,11 @@ import 'package:niman/src/ui/epub_controls.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_strip.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_words.dart';
 import 'package:niman/src/ui/epub_edit/epub_editor.dart';
+import 'package:niman/src/ui/epub_edit/epub_review_flow.dart';
+import 'package:niman/src/ui/epub_edit/epub_save_notes_strip.dart';
 import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/strings.dart';
+import 'package:path/path.dart' as p;
 
 /// The edit command of a book: whether it can be pressed, and if not, why.
 typedef EpubEditCommand = ({VoidCallback? run, String? reason});
@@ -39,6 +44,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
     required this.showPlace,
     required this.reread,
     required this.topLine,
+    required this.holdReading,
   }) {
     controls.onEditingEnded = _backed;
     WidgetsBinding.instance.addObserver(this);
@@ -71,6 +77,9 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
   /// The line of the book's text at the top of the reader.
   final int Function() topLine;
 
+  /// Writes down where the reader is, now: a save is about to move it.
+  final VoidCallback holdReading;
+
   /// The book's absolute path.
   String get path => pane().path;
 
@@ -88,6 +97,10 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
   bool _checked = false;
   bool _editing = false;
   EpubEditStart? _start;
+  bool _saving = false;
+  StreamSubscription<Set<String>>? _changes;
+  EpubSaved? _pending;
+  EpubSaveSeams? _seams;
   int _attached = 0;
   Future<void> _ready = Future<void>.value();
   bool _disposed = false;
@@ -168,6 +181,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
   void dispose() {
     _disposed = true;
     WidgetsBinding.instance.removeObserver(this);
+    unawaited(_changes?.cancel());
     controls.onEditingEnded = null;
     reset();
     super.dispose();
@@ -288,8 +302,15 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
-  /// The strip over the reader while there are changes not saved.
+  /// The strip over the reader: notes the last save did not bring up to the
+  /// book, else changes not saved yet.
   Widget? strip() {
+    if (_pending?.plan case final plan?) {
+      return EpubSaveNotesStrip(
+        count: plan.pending.length,
+        onTryAgain: () => unawaited(_tryNotesAgain()),
+      );
+    }
     final session = _session;
     if (_editing || session == null || !session.hasChanges) return null;
     return EpubEditStrip(
@@ -298,6 +319,139 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
       onContinue: () => unawaited(begin()),
       onDiscard: () => unawaited(session.discard()),
     );
+  }
+
+  Future<void> _tryNotesAgain() async {
+    final saved = _pending;
+    final plan = saved?.plan;
+    if (saved == null || plan == null) return;
+    EpubFollowReport? report;
+    try {
+      report = await plan.apply(flushOpen: _seams?.flushOpen);
+    } on Object {
+      report = null;
+    }
+    if (_disposed) return;
+    _pending = plan.pending.isEmpty && (report?.complete ?? false)
+        ? null
+        : EpubSaved(trashed: saved.trashed, plan: plan, report: report);
+    notifyListeners();
+  }
+
+  /// A chapter's name: the contents entry that opens it, else its file.
+  String titleOf(String file) {
+    final document = _document;
+    if (document != null) {
+      for (final entry in document.contents) {
+        if (document.locationAt(entry.line, 0)?.chapter == file) {
+          return entry.title;
+        }
+      }
+    }
+    return p.basenameWithoutExtension(file);
+  }
+
+  /// Opens the review of the changes, and saves when the writer says so.
+  Future<void> save(BuildContext context) async {
+    final session = _session;
+    final document = _document;
+    if (session == null || document == null || _saving || !_editing) return;
+    final seams = _seams = await pane().saveSeams?.call();
+    if (seams == null || !context.mounted) return;
+    _saving = true;
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final wide = MediaQuery.sizeOf(context).width >= 700;
+    try {
+      holdReading();
+      await session.settle();
+      if (!context.mounted) return;
+      final outcome = await showEpubReview(
+        context,
+        session: session,
+        seams: seams,
+        bookTitle: document.title,
+        titleOf: titleOf,
+        wide: wide,
+      );
+      switch (outcome) {
+        case EpubReviewBack():
+          break;
+        case EpubReviewGoTo(:final file, :final line):
+          session.goTo?.call(file, line);
+        case EpubReviewDiscarded():
+          final where = session.where?.call();
+          if (where != null) leave(where.file, where.line);
+        case EpubReviewChangedOnDisk():
+          await _reopen(AppStrings.epubSaveChanged);
+        case EpubReviewSaved(:final result):
+          await _saved(result, messenger);
+      }
+    } finally {
+      _saving = false;
+    }
+  }
+
+  /// The book is saved: the editor goes, the reader reads the new book where
+  /// the reader was, and what is still to do is said.
+  Future<void> _saved(
+    EpubSaved result,
+    ScaffoldMessengerState? messenger,
+  ) async {
+    _editing = false;
+    _session?.editing = false;
+    controls.endEditing();
+    _pending = result.complete ? null : result;
+    await reread();
+    if (_disposed) return;
+    notifyListeners();
+    if (result.complete) {
+      messenger?.showSnackBar(SnackBar(content: Text(AppStrings.epubSaved)));
+    }
+  }
+
+  /// The book changed on disk while it was edited: the draft goes through the
+  /// merge on the new book, and the editor opens again where it was, with
+  /// [notice].
+  Future<void> _reopen(String notice) async {
+    final session = _session;
+    final where = session?.where?.call();
+    final start = _start;
+    _editing = false;
+    session?.editing = false;
+    controls.endEditing();
+    await session?.settle();
+    await reread();
+    await _ready;
+    if (_disposed) return;
+    await _open((
+      file: where?.file ?? start?.file ?? '',
+      line: where?.line ?? start?.line ?? 0,
+      column: 0,
+      notice: null,
+    ), notice: notice);
+  }
+
+  /// Follows [changes], the files changed from outside: this book among
+  /// them is read again.
+  void follow(Stream<Set<String>>? changes) {
+    unawaited(_changes?.cancel());
+    _changes = changes?.listen((paths) {
+      final key = positions?.keyOf(path);
+      if (key != null && paths.contains(key)) unawaited(changedOnDisk());
+    });
+  }
+
+  /// The book changed on disk while it was read or edited, from outside — a
+  /// sync: it is read again where the reader is; while it is edited, the
+  /// draft goes through the merge and the editor opens again.
+  Future<void> changedOnDisk() async {
+    if (_saving || _disposed) return;
+    if (_editing) {
+      await _reopen(AppStrings.epubEditBookChanged);
+    } else {
+      holdReading();
+      await reread();
+    }
   }
 
   /// [reader] with the editor over it while the book is edited. The reader
@@ -321,6 +475,7 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
             column: pane().column,
             spellCheck: pane().spellCheck,
             onLeave: leave,
+            onSave: (context) => unawaited(save(context)),
           ),
         ),
       ],

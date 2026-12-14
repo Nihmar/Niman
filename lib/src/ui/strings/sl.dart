@@ -722,6 +722,158 @@ final class SlovenianStrings extends Strings {
   String get epubEditElsewhere => 'This book is being edited in another place.';
 
   @override
+  String epubReviewTitleIn(int count, String book) => count == 1
+      ? '1 paragraph changed in “$book”'
+      : '$count paragraphs changed in “$book”';
+
+  @override
+  String get epubReviewWorking => 'Reading your changes…';
+
+  @override
+  String get epubReviewKindChanged => 'Changed';
+
+  @override
+  String get epubReviewKindReformatted => 'Formatting changed';
+
+  @override
+  String get epubReviewKindAdded => 'Added';
+
+  @override
+  String get epubReviewKindRemoved => 'Removed';
+
+  @override
+  String get epubReviewKindMoved => 'Moved';
+
+  @override
+  String get epubReviewBefore => 'Before';
+
+  @override
+  String get epubReviewAfter => 'After';
+
+  @override
+  String get epubReviewUndo => 'Undo this change';
+
+  @override
+  String epubReviewHintFollow(int count) => count == 1
+      ? '1 mark in your notes is updated'
+      : '$count marks in your notes are updated';
+
+  @override
+  String epubReviewHintLost(int count) => count == 1
+      ? '1 mark stays in its note, with no place left in the book'
+      : '$count marks stay in their notes, with no place left in the book';
+
+  @override
+  String epubReviewHighlights(int count) => count == 1
+      ? '1 highlight follows the text'
+      : '$count highlights follow the text';
+
+  @override
+  String epubReviewAnnotations(int count) => count == 1
+      ? '1 annotation follows the text'
+      : '$count annotations follow the text';
+
+  @override
+  String epubReviewLinks(int count) => count == 1
+      ? '1 link to this book is updated'
+      : '$count links to this book are updated';
+
+  @override
+  String epubReviewLost(int count) => count == 1
+      ? '1 passage has no place in the book any more. Its highlight stays in the note.'
+      : '$count passages have no place in the book any more. Their highlights stay in the notes.';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: “$quote”';
+
+  @override
+  String epubReviewQuotesKept(int count) => count == 1
+      ? '1 quote you changed in your notes is left as it is.'
+      : '$count quotes you changed in your notes are left as they are.';
+
+  @override
+  String epubReviewUnread(int count) => count == 1
+      ? '1 note could not be read. It is tried again when you save.'
+      : '$count notes could not be read. They are tried again when you save.';
+
+  @override
+  String get epubReviewTrash =>
+      'The book as it was goes to the trash, where you can restore it.';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'The sync will send the whole file again ($size).';
+
+  @override
+  String get epubReviewNoTrash =>
+      'The trash is off: there is no way back to the book as it was.';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'Save without a way back';
+
+  @override
+  String get epubReviewCannot => 'This paragraph cannot be written';
+
+  @override
+  String get epubReviewGoTo => 'Go to the paragraph';
+
+  @override
+  String get epubReviewSave => 'Save to the book';
+
+  @override
+  String get epubReviewDiscardAll => 'Discard all';
+
+  @override
+  String get epubReviewKeepWriting => 'Keep writing';
+
+  @override
+  String get epubReviewUnplacedNote => 'Not placed: it stays in your draft';
+
+  @override
+  String get epubReviewEmpty => 'There is nothing to save.';
+
+  @override
+  String get epubReviewBroken => 'The changes could not be reviewed.';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'The book changed on disk. Go back to the editor: the book will be read again.';
+
+  @override
+  String get epubSaving => 'Saving…';
+
+  @override
+  String get epubSaved => 'Saved to the book.';
+
+  @override
+  String get epubSaveChanged =>
+      'The book changed on disk while you were writing. Your changes were applied to its new text: look them over and save again.';
+
+  @override
+  String get epubSaveUnverified =>
+      'The new book did not check out against the old one, so nothing was changed.';
+
+  @override
+  String get epubSaveRefused =>
+      'This book can no longer be edited, so nothing was changed.';
+
+  @override
+  String get epubSaveUnwritable =>
+      'The book could not be written: there is no room, or no permission. Nothing was changed.';
+
+  @override
+  String get epubSaveStale =>
+      'The text changed while the changes were being checked. Look them over and save again.';
+
+  @override
+  String epubSavedNotesFailed(int count) => count == 1
+      ? 'The book is saved, but 1 note could not be updated.'
+      : 'The book is saved, but $count notes could not be updated.';
+
+  @override
+  String get epubSaveTryAgain => 'Try again';
+
+  @override
   String get epubShowControlsHint => 'Pokaži kontrole';
   @override
   String get epubStatusClockTitle => 'Ura prek celotnega zaslona';

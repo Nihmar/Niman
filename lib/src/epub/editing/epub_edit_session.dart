@@ -109,6 +109,9 @@ final class EpubEditSession extends ChangeNotifier {
   /// has it that the caret is on; set while an editor is open on the session.
   ({String file, int line}) Function()? where;
 
+  /// Brings the editor's caret to a line of a chapter's text.
+  void Function(String file, int line)? goTo;
+
   static final Set<EpubEditSession> _editing = {};
 
   /// Whether the session is being edited: its editor is open.

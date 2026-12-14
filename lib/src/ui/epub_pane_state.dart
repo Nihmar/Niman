@@ -85,6 +85,9 @@ final class EpubPaneState extends State<EpubPane> {
 
   late ReadingTracker _reading;
 
+  /// Whether the book is read again, to keep its place.
+  bool _kept = false;
+
   /// The book's marks, while it is in a library that has them.
   FileMarks? _marks;
 
@@ -126,8 +129,12 @@ final class EpubPaneState extends State<EpubPane> {
     controls: _controls,
     phone: () => isPhone(context),
     showPlace: _showChapterLine,
-    reread: _open,
+    reread: () {
+      _kept = true;
+      return _open();
+    },
     topLine: () => _readKey.currentState?.topAnchor?.line ?? 0,
+    holdReading: () => _reading.flush(),
   );
 
   /// What the pane does with the controls and the screen, so a test can ask.
@@ -147,7 +154,9 @@ final class EpubPaneState extends State<EpubPane> {
       ..follow(widget.fullScreen)
       ..addListener(_onControls);
     EpubLooks.revision.addListener(_onLook);
-    _edit.addListener(_onEdit);
+    _edit
+      ..addListener(_onEdit)
+      ..follow(widget.fileChanges);
     _status = _withStatus;
     _keeper.attach();
     unawaited(_open());
@@ -208,6 +217,9 @@ final class EpubPaneState extends State<EpubPane> {
     if (oldWidget.fullScreen != widget.fullScreen) {
       _controls.follow(widget.fullScreen);
       _onControls();
+    }
+    if (oldWidget.fileChanges != widget.fileChanges) {
+      _edit.follow(widget.fileChanges);
     }
     if (oldWidget.path == widget.path) {
       final anchor = widget.anchor;
@@ -299,11 +311,13 @@ final class EpubPaneState extends State<EpubPane> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || open != _opens) return;
         _anchorTaken = widget.anchor;
-        final place = [_linked(), saved].firstWhere(
+        // A book read again keeps its place, not the link it was opened by.
+        final place = [if (!_kept) _linked(), saved].firstWhere(
           (place) => place != null && _show(document, place),
           orElse: () => null,
         );
         reading.placed(place);
+        _kept = false;
         _followProgress();
       });
     } on Object catch (error) {
