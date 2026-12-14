@@ -5,6 +5,8 @@ import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_address.dart';
 import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
+import 'package:niman/src/opds/library_books.dart';
+import 'package:path/path.dart' as p;
 
 import 'fake_catalog_secret_store.dart';
 import 'fake_library_session.dart';
@@ -17,7 +19,14 @@ import 'fake_library_session.dart';
 /// the first read the settings are cached and a change that writes nothing
 /// — a password, a trusted certificate — is a matter of microtasks.
 final class ShelfFixture {
-  new _(this.dir, this.session, this.repo, this.secrets, this.service);
+  new _(
+    this.dir,
+    this.session,
+    this.repo,
+    this.secrets,
+    this.service,
+    this.books,
+  );
 
   /// Opens a library in a new folder.
   static Future<ShelfFixture> open() async {
@@ -33,8 +42,18 @@ final class ShelfFixture {
       config: repo,
       secrets: secrets,
     );
-    session.catalogs = service;
-    return ShelfFixture._(dir, session, repo, secrets, service);
+    final books = LibraryBooks(
+      root: dir.path,
+      config: repo,
+      catalogs: service,
+      syncChanges: () => null,
+      wrote: (root, files) async {},
+      cacheDirectory: () async => Directory(p.join(dir.path, '.cache')),
+    );
+    session
+      ..catalogs = service
+      ..books = books;
+    return ShelfFixture._(dir, session, repo, secrets, service, books);
   }
 
   /// The library's folder.
@@ -45,6 +64,9 @@ final class ShelfFixture {
 
   /// The reader of the library's settings.
   final LibraryConfigRepo repo;
+
+  /// The library's downloads, origins and thumbnails.
+  final LibraryBooks books;
 
   /// What the device keeps.
   final FakeCatalogSecretStore secrets;
@@ -76,6 +98,7 @@ final class ShelfFixture {
 
   /// Closes the library and removes its folder.
   Future<void> dispose() async {
+    books.dispose();
     await session.close();
     await session.dispose();
     await dir.delete(recursive: true);

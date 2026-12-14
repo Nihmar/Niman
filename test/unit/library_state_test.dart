@@ -846,6 +846,27 @@ void main() {
     await controller.close();
     await controller.dispose();
   });
+
+  test(
+    "a library has its catalogs' books, made and read by nothing until used, "
+    'and gone with it (#1521)',
+    () async {
+      final controller = makeController();
+      expect(controller.librarySettings.books, isNull);
+      await controller.open(root.path, create: false);
+      final books = controller.librarySettings.books!;
+      expect(books.root, root.path);
+      expect(controller.librarySettings.catalogs, same(books.catalogs));
+      // Opening reads and makes nothing of them.
+      expect(books.origins.isLoaded, isFalse);
+      expect(Directory(p.join(root.path, 'Libri')).existsSync(), isFalse);
+
+      await controller.close();
+      expect(controller.librarySettings.books, isNull);
+      expect(controller.librarySettings.catalogs, isNull);
+      await controller.dispose();
+    },
+  );
 }
 
 final class _BrokenSecrets implements SyncSecretStore {

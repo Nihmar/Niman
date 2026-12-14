@@ -453,6 +453,9 @@ final class LibraryController implements LibrarySession {
       abs,
       appDb,
       opening: _phase == LibraryPhase.opening,
+      // The sync is made below: its stream is asked for when it is wanted.
+      syncChanges: () => _sync?.localChanges,
+      wrote: (root, files) => wrote(root: root, files: files),
     );
     final indexer = Indexer(indexDb);
     indexer

@@ -12,6 +12,7 @@ import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/library/open_library_settings.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
+import 'package:niman/src/opds/library_books.dart';
 
 /// The [LibraryPreferences] of the open library, read from and written to
 /// its `.niman/settings.json` through [OpenLibrarySettings]: the shipped
@@ -205,6 +206,9 @@ final class OpenLibraryPreferences implements LibraryPreferences {
 
   @override
   CatalogService? get catalogs => _settings.catalogs;
+
+  @override
+  LibraryBooks? get books => _settings.books;
 
   @override
   Future<FeaturesIntroduction> get featuresIntroduction =>
