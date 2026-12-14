@@ -141,6 +141,13 @@ final class ZipLayout {
   int recordEnd(int index) =>
       index + 1 < byPlace.length ? byPlace[index + 1].localOffset : directoryAt;
 
+  late final Map<ZipEntry, int> _placeOf = {
+    for (final (i, entry) in byPlace.indexed) entry: i,
+  };
+
+  /// Where the record of [entry] ends ([recordEnd]).
+  int recordEndOf(ZipEntry entry) => recordEnd(_placeOf[entry]!);
+
   late final Map<String, ZipEntry> _byName = {
     for (final entry in entries) entry.name: entry,
   };

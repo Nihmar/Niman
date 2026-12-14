@@ -17,9 +17,7 @@ final class ZipLocal {
   new _(this.bytes, this.flags, this.extraLength);
 
   /// Reads the local header of [entry], which has [nameBytes] in the
-  /// directory, and checks that it is the one the directory describes: the
-  /// same name, method and, where the header holds them, sizes and CRC; and
-  /// that its data fits the record, which ends at [recordEnd].
+  /// directory, and checks it (`parse`).
   ///
   /// Throws [ZipUnsupported].
   factory read(
@@ -28,9 +26,36 @@ final class ZipLocal {
     Uint8List nameBytes,
     int recordEnd,
   ) {
-    final fixed = readExactly(file, entry.localOffset, zipLocalFixed);
-    final view = ByteData.sublistView(fixed);
+    const most = zipLocalFixed + 2 * 0xFFFF;
+    final room = recordEnd - entry.localOffset;
+    return ZipLocal.parse(
+      readExactly(file, entry.localOffset, room < most ? room : most),
+      entry,
+      nameBytes,
+      recordEnd,
+    );
+  }
+
+  /// The local header of [entry] at the start of [head], which holds at
+  /// least the header; checks that it is the one the directory describes:
+  /// the same name, method and, where the header holds them, sizes and CRC;
+  /// and that the data fits the record, which ends at [recordEnd].
+  ///
+  /// Throws [ZipUnsupported].
+  factory parse(
+    Uint8List head,
+    ZipEntry entry,
+    Uint8List nameBytes,
+    int recordEnd,
+  ) {
     final name = entry.name;
+    if (head.length < zipLocalFixed) {
+      throw ZipUnsupported(
+        ZipProblem.damaged,
+        'the record of "$name" is shorter than its header',
+      );
+    }
+    final view = ByteData.sublistView(head);
     if (view.getUint32(0, Endian.little) != zipLocalSignature) {
       throw ZipUnsupported(
         ZipProblem.damaged,
@@ -50,13 +75,15 @@ final class ZipLocal {
         'the record of "$name" disagrees with the directory',
       );
     }
-    final bytes = readExactly(
-      file,
-      entry.localOffset,
-      zipLocalFixed + nameLength + extraLength,
-    );
+    final length = zipLocalFixed + nameLength + extraLength;
+    if (head.length < length) {
+      throw ZipUnsupported(
+        ZipProblem.damaged,
+        'the header of "$name" runs past its record',
+      );
+    }
     for (var i = 0; i < nameLength; i++) {
-      if (bytes[zipLocalFixed + i] != nameBytes[i]) {
+      if (head[zipLocalFixed + i] != nameBytes[i]) {
         throw ZipUnsupported(
           ZipProblem.damaged,
           'the record of "$name" has another name than the directory',
@@ -74,7 +101,11 @@ final class ZipLocal {
         'the record of "$name" has other sizes than the directory',
       );
     }
-    final local = ZipLocal._(bytes, flags, extraLength);
+    final local = ZipLocal._(
+      Uint8List.sublistView(head, 0, length),
+      flags,
+      extraLength,
+    );
     if (local.dataEnd(entry) > recordEnd) {
       throw ZipUnsupported(
         ZipProblem.damaged,

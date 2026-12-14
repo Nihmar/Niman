@@ -15,6 +15,7 @@ library;
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:niman/src/epub/edit/partial_file_blocking.dart';
 import 'package:niman/src/epub/edit/zip_entry.dart';
 import 'package:niman/src/epub/edit/zip_layout.dart';
 import 'package:niman/src/epub/edit/zip_local.dart';
@@ -52,10 +53,11 @@ void patchZip(
       ..closeSync();
     out = null;
   } on Object {
-    out?.closeSync();
-    out = null;
-    final partial = File(output);
-    if (partial.existsSync()) partial.deleteSync();
+    // Only what this made: a failure before it is a file left alone.
+    if (out != null) {
+      out.closeSync();
+      dropPartialFileBlocking(output);
+    }
     rethrow;
   } finally {
     input.closeSync();
@@ -100,10 +102,23 @@ final class _ZipWriter {
       final entry = records[i];
       _placed[entry] = _checked(_position);
       final end = _layout.recordEnd(i);
-      final local = ZipLocal.read(_input, entry, _nameBytes(entry), end);
+      // The record's first chunk: what the header is checked on, and the
+      // first bytes of what is copied.
+      final room = end - entry.localOffset;
+      final got = room < _chunk ? room : _chunk;
+      _input.setPositionSync(entry.localOffset);
+      _readHead(got);
+      final local = ZipLocal.parse(
+        Uint8List.sublistView(_buffer, 0, got),
+        entry,
+        _nameBytes(entry),
+        end,
+      );
       final data = _targets[entry];
       if (data == null) {
-        _copy(entry.localOffset, end);
+        _out.writeFromSync(_buffer, 0, got);
+        _position += got;
+        _copy(entry.localOffset + got, end);
       } else {
         _replace(entry, local, data, end);
       }
@@ -113,6 +128,17 @@ final class _ZipWriter {
     _position += _layout.directory.length;
     _copy(_layout.directoryEnd, _layout.endAt);
     _writeEnd(directoryAt);
+  }
+
+  void _readHead(int length) {
+    var got = 0;
+    while (got < length) {
+      final read = _input.readIntoSync(_buffer, got, length);
+      if (read <= 0) {
+        throw const ZipUnsupported(ZipProblem.damaged, 'the zip ended early');
+      }
+      got += read;
+    }
   }
 
   Uint8List _nameBytes(ZipEntry entry) => Uint8List.sublistView(

@@ -24,7 +24,7 @@ Uint8List readZipEntry(
     entry.at + zipRowFixed,
     entry.at + zipRowFixed + entry.nameLength,
   );
-  final end = layout.recordEnd(layout.byPlace.indexOf(entry));
+  final end = layout.recordEndOf(entry);
   final local = ZipLocal.read(file, entry, nameBytes, end);
   // A deflated stream can be a little longer than what it holds.
   if (entry.uncompressedSize > limit ||

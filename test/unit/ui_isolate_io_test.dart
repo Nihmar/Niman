@@ -41,6 +41,10 @@ const Map<String, String> _offTheUiIsolate = {
       "unpackSync, in DictionaryDisk.install's Isolate.run",
   'epub/edit/epub_edit_check.dart':
       "the verdict, which callers run in Isolate.run, and the save's isolate",
+  'epub/edit/epub_edit_prepare.dart': "the save's Isolate.run",
+  'epub/edit/epub_edit_verify.dart': "the save's Isolate.run",
+  'epub/edit/epub_font_key_guard.dart': "the save's Isolate.run",
+  'epub/edit/partial_file_blocking.dart': "the save's Isolate.run",
   'epub/edit/zip_layout.dart': "the save's and the verdict's Isolate.run",
   'epub/edit/zip_patch.dart': "the save's Isolate.run",
   'epub/epub_document.dart': 'readEpub, in its Isolate.run',
