@@ -80,7 +80,6 @@ void main() {
     history.record(
       EditRecord(
         start: edit.start,
-        removed: '',
         inserted: 'X',
         selectionBefore: const SelectionModel.at(0),
         selectionAfter: const SelectionModel.at(0),
