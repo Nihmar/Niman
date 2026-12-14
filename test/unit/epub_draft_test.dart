@@ -141,16 +141,79 @@ void main() {
     expect(await drafts.read('lib', 'books/a.epub'), isNull);
   });
 
-  test('a book deleted takes its draft with it, and only its own', () async {
-    await drafts.write(_draft());
-    await drafts.write(_draft(path: 'books/b.epub'));
-    await drafts.write(_draft(root: 'else'));
-    await drafts.removed('lib', ['books/a.epub']);
-    expect(await drafts.read('lib', 'books/a.epub'), isNull);
-    expect(await drafts.read('lib', 'books/b.epub'), isNotNull);
-    expect(await drafts.read('else', 'books/a.epub'), isNotNull);
-    await drafts.removed('lib', ['books']);
-    expect(await drafts.read('lib', 'books/b.epub'), isNull);
+  group('a book that is not there', () {
+    late Directory library;
+    setUp(() {
+      library = Directory(p.join(dir.path, 'library'))..createSync();
+    });
+
+    EpubDraft mine() => _draft(root: library.path, path: 'a.epub');
+
+    File theBook() => File(p.join(library.path, 'a.epub'));
+
+    test(
+      'keeps its draft: the library seeing the file leave drops nothing',
+      () async {
+        await drafts.write(mine());
+        await drafts.clean(now: DateTime.utc(2026, 12));
+        await drafts.clean(now: DateTime.utc(2026, 12, 2));
+        expect(await drafts.read(library.path, 'a.epub'), isNotNull);
+      },
+    );
+
+    test('loses it thirty days after it was first found missing', () async {
+      await drafts.write(mine());
+      await drafts.clean(now: DateTime.utc(2026, 12));
+      await drafts.clean(now: DateTime.utc(2026, 12, 30));
+      expect(await drafts.read(library.path, 'a.epub'), isNotNull);
+      await drafts.clean(now: DateTime.utc(2026, 12, 31, 1));
+      expect(await drafts.read(library.path, 'a.epub'), isNull);
+    });
+
+    test(
+      'counts from when it was found missing, not from the last edit',
+      () async {
+        // Written long ago.
+        await drafts.write(
+          EpubDraft(
+            root: library.path,
+            path: 'a.epub',
+            size: 1,
+            modifiedMs: 1,
+            savedAt: DateTime.utc(2026),
+            chapters: const {'c': DraftChapter(original: 'a', edited: 'b')},
+          ),
+        );
+        await drafts.clean(now: DateTime.utc(2026, 12, 14));
+        expect(await drafts.read(library.path, 'a.epub'), isNotNull);
+      },
+    );
+
+    test('is back: the draft stays, and the clock starts over', () async {
+      await drafts.write(mine());
+      await drafts.clean(now: DateTime.utc(2026, 12));
+      theBook().writeAsBytesSync([1]);
+      await drafts.clean(now: DateTime.utc(2026, 12, 20));
+      theBook().deleteSync();
+      await drafts.clean(now: DateTime.utc(2026, 12, 25));
+      await drafts.clean(now: DateTime.utc(2027, 1, 20));
+      expect(await drafts.read(library.path, 'a.epub'), isNotNull);
+    });
+
+    test('in a library that cannot be reached is no missing book', () async {
+      await drafts.write(mine());
+      library.deleteSync(recursive: true);
+      await drafts.clean(now: DateTime.utc(2026, 12));
+      await drafts.clean(now: DateTime.utc(2027, 3));
+      expect(await drafts.read(library.path, 'a.epub'), isNotNull);
+    });
+
+    test('a read waits for the write before it', () async {
+      final write = drafts.write(mine());
+      final read = drafts.read(library.path, 'a.epub');
+      await write;
+      expect(await read, isNotNull);
+    });
   });
 
   test('the draft is never in the library', () async {

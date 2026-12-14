@@ -135,6 +135,7 @@ final class SourceBehaviour {
     this.autofocus = false,
     this.onStage = true,
     this.paragraphKeys = false,
+    this.folding = true,
   });
 
   /// How many spaces Tab indents by (the library's own setting).
@@ -171,6 +172,9 @@ final class SourceBehaviour {
   /// the one before, a paste is paragraphs, and brackets are not paired.
   final bool paragraphKeys;
 
+  /// Whether headings show the arrow that folds their section.
+  final bool folding;
+
   /// Whether this pane is the one on stage.
   ///
   /// Off stage the view keeps everything it has — the parent keeps it
@@ -191,7 +195,8 @@ final class SourceBehaviour {
       other.templateCommands == templateCommands &&
       other.autofocus == autofocus &&
       other.onStage == onStage &&
-      other.paragraphKeys == paragraphKeys;
+      other.paragraphKeys == paragraphKeys &&
+      other.folding == folding;
 
   @override
   int get hashCode => Object.hash(
@@ -204,6 +209,7 @@ final class SourceBehaviour {
     autofocus,
     onStage,
     paragraphKeys,
+    folding,
   );
 }
 

@@ -35,7 +35,7 @@ import 'package:niman/src/ui/note_find_keys.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// Where the editor opens: a chapter, and a place in it.
-typedef EpubEditStart = ({String file, int line, int column});
+typedef EpubEditStart = ({String file, int line, int column, String? notice});
 
 /// The editor of the chapters of [session].
 final class EpubEditor extends StatefulWidget {
@@ -104,7 +104,10 @@ final class EpubEditorState extends State<EpubEditor> {
   @override
   void initState() {
     super.initState();
-    widget.session.onRefused = _refused;
+    widget.session
+      ..onRefused = _refused
+      ..where = _where;
+    if (widget.start.notice case final words?) _notice.say(words);
     widget.session.addListener(_changed);
     _keys.attach();
     unawaited(_open(widget.start.file, widget.start.line, widget.start.column));
@@ -115,7 +118,8 @@ final class EpubEditorState extends State<EpubEditor> {
     _keys.detach();
     widget.session
       ..removeListener(_changed)
-      ..onRefused = null;
+      ..onRefused = null
+      ..where = null;
     _find.dispose();
     _notice.dispose();
     _focus.dispose();
@@ -166,14 +170,19 @@ final class EpubEditorState extends State<EpubEditor> {
 
   /// The chapter being edited and the line the caret is on, as the reader
   /// has them.
-  void _leave() {
+  ({String file, int line}) _where() {
     final editing = _editing;
     final line = editing == null
         ? 0
         : editing.readerLine(
             editing.buffer.lineOf(editing.surface.selection.extent),
           );
-    widget.onLeave(_file, line);
+    return (file: _file, line: line);
+  }
+
+  void _leave() {
+    final at = _where();
+    widget.onLeave(at.file, at.line);
   }
 
   int get _index => widget.session.chapters.indexOf(_file);
@@ -414,6 +423,7 @@ final class EpubEditorState extends State<EpubEditor> {
           focusNode: _focus,
           autofocus: true,
           paragraphKeys: true,
+          folding: false,
           spellCheck: spell,
           findMatches: _find,
           decorations: EpubEditDecorations(editing),

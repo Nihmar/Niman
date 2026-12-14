@@ -422,6 +422,7 @@ final class AppStrings {
   static String get epubFailUnreadable => _s.epubFailUnreadable;
   static String get epubFailMismatch => _s.epubFailMismatch;
   static String get epubFailMalformed => _s.epubFailMalformed;
+  static String get epubEditElsewhere => _s.epubEditElsewhere;
 
   /// The clock and the battery in full screen (#1414).
   static String get epubStatusClockTitle => _s.epubStatusClockTitle;

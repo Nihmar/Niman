@@ -114,6 +114,7 @@ final class MarkdownSurface extends StatelessWidget {
     this.onPaste,
     this.decorations,
     this.paragraphKeys = false,
+    this.folding = true,
     super.key,
   });
 
@@ -122,6 +123,9 @@ final class MarkdownSurface extends StatelessWidget {
 
   /// See [SourceBehaviour.paragraphKeys].
   final bool paragraphKeys;
+
+  /// See [SourceBehaviour.folding].
+  final bool folding;
 
   /// See [SourceLook.lineTokens].
   final List<Token> Function(String line)? lineTokens;
@@ -306,6 +310,7 @@ final class MarkdownSurface extends StatelessWidget {
       autofocus: autofocus,
       templateCommands: templateCommands,
       paragraphKeys: paragraphKeys,
+      folding: folding,
     ),
     actions: SourceActions(
       formatMenu: formatMenu,

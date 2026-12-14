@@ -126,7 +126,7 @@ final class EpubPaneState extends State<EpubPane> {
     controls: _controls,
     phone: () => isPhone(context),
     showPlace: _showChapterLine,
-    reread: () => unawaited(_open()),
+    reread: _open,
     topLine: () => _readKey.currentState?.topAnchor?.line ?? 0,
   );
 

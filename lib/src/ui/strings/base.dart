@@ -321,6 +321,8 @@ abstract base class Strings {
   String get epubFailUnreadable;
   String get epubFailMismatch;
   String get epubFailMalformed;
+  String get epubEditElsewhere;
+
   String get epubShowControlsHint;
 
   // Books: the clock and the battery in full screen (#1414).

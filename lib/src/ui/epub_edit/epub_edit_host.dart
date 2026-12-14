@@ -28,7 +28,7 @@ import 'package:niman/src/ui/strings.dart';
 typedef EpubEditCommand = ({VoidCallback? run, String? reason});
 
 /// The editing of the book at [path].
-final class EpubEditHost extends ChangeNotifier {
+final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
   /// Edits the book [path] of the library [positions] is of; null when the
   /// book is outside any library, which cannot be edited.
   new({
@@ -40,6 +40,14 @@ final class EpubEditHost extends ChangeNotifier {
     required this.topLine,
   }) {
     controls.onEditingEnded = _backed;
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  /// The app is going away, or out of sight: what was written is kept now,
+  /// not after the rest.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) unawaited(_session?.settle());
   }
 
   /// The book's pane, as it is now.
@@ -55,8 +63,9 @@ final class EpubEditHost extends ChangeNotifier {
   /// line.
   final void Function(String file, int line) showPlace;
 
-  /// Reads the book again: it changed on disk since it was read.
-  final VoidCallback reread;
+  /// Reads the book again: it changed on disk since it was read. Completes
+  /// once the new document is the pane's.
+  final Future<void> Function() reread;
 
   /// The line of the book's text at the top of the reader.
   final int Function() topLine;
@@ -79,6 +88,7 @@ final class EpubEditHost extends ChangeNotifier {
   bool _editing = false;
   EpubEditStart? _start;
   int _attached = 0;
+  Future<void> _ready = Future<void>.value();
   bool _disposed = false;
 
   /// Whether the book is being edited.
@@ -92,7 +102,8 @@ final class EpubEditHost extends ChangeNotifier {
   void attach(EpubDocument document) {
     reset();
     _document = document;
-    unawaited(_start0(document, ++_attached));
+    _ready = _start0(document, ++_attached);
+    unawaited(_ready);
   }
 
   Future<void> _start0(EpubDocument document, int attached) async {
@@ -101,6 +112,7 @@ final class EpubEditHost extends ChangeNotifier {
     final refusal = positions == null
         ? null
         : await Isolate.run(() => epubEditRefusalOf(file));
+    unawaited(drafts.cleanOnce());
     final key = positions?.keyOf(path);
     _cacheDir = await pane().cacheDir();
     final saved = key == null || refusal != null
@@ -129,7 +141,8 @@ final class EpubEditHost extends ChangeNotifier {
   /// Forgets the book: another is read, or the same again.
   void reset() {
     _session
-      ?..removeListener(notifyListeners)
+      ?..editing = false
+      ..removeListener(notifyListeners)
       ..dispose();
     _session = null;
     _document = null;
@@ -144,6 +157,7 @@ final class EpubEditHost extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    WidgetsBinding.instance.removeObserver(this);
     controls.onEditingEnded = null;
     reset();
     super.dispose();
@@ -159,6 +173,12 @@ final class EpubEditHost extends ChangeNotifier {
     }
     final refusal = _refusal;
     if (refusal != null) return (run: null, reason: epubRefusalWords(refusal));
+    final root = positions!.root;
+    final key = positions!.keyOf(path);
+    if (key != null &&
+        EpubEditSession.editedElsewhere(root, key, mine: _session)) {
+      return (run: null, reason: AppStrings.epubEditElsewhere);
+    }
     return (run: () => unawaited(begin()), reason: null);
   }
 
@@ -175,31 +195,58 @@ final class EpubEditHost extends ChangeNotifier {
 
   /// Opens the editor on the line [line] of the book's text; without one, in
   /// the first chapter the draft changed, else where the reader is.
-  Future<void> begin({int? line, int column = 0}) async {
+  ///
+  /// A book that changed on disk since it was read is read again first, and
+  /// the editor opens there, at the same chapter and line.
+  Future<void> begin({int? line, int column = 0, bool again = false}) async {
     final document = _document;
     if (document == null || command.run == null || _editing) return;
+    final start = _startOf(document, line, column);
+    if (start == null) return;
     final now = await DiskStamp.ofAsync(path);
     final known = _readStamp;
     if (_disposed) return;
     if (known != null && !known.sameAs(now)) {
-      reread();
+      if (again) return;
+      await reread();
+      await _ready;
+      if (!_disposed) {
+        await _open(start, notice: AppStrings.epubEditBookChanged);
+      }
       return;
     }
-    final session = _session ??= _newSession(document);
-    final changed = session.draft?.chapters.keys.toSet() ?? const <String>{};
+    await _open(start);
+  }
+
+  EpubEditStart? _startOf(EpubDocument document, int? line, int column) {
+    final changed = _session?.draft?.chapters.keys.toSet() ?? const <String>{};
     final first = [
       for (final chapter in document.chapters)
         if (changed.contains(chapter.file)) chapter.file,
     ].firstOrNull;
-    final EpubEditStart start;
     if (line == null && first != null) {
-      start = (file: first, line: 0, column: 0);
-    } else {
-      final place = document.locationAt(line ?? topLine(), 0);
-      if (place == null) return;
-      start = (file: place.chapter, line: place.line, column: column);
+      return (file: first, line: 0, column: 0, notice: null);
     }
-    _start = start;
+    final place = document.locationAt(line ?? topLine(), 0);
+    if (place == null) return null;
+    return (
+      file: place.chapter,
+      line: place.line,
+      column: column,
+      notice: null,
+    );
+  }
+
+  Future<void> _open(EpubEditStart start, {String? notice}) async {
+    final document = _document;
+    if (document == null || _editing || command.run == null) return;
+    (_session ??= _newSession(document)).editing = true;
+    _start = (
+      file: start.file,
+      line: start.line,
+      column: start.column,
+      notice: notice,
+    );
     _editing = true;
     controls.beginEditing(cover: phone());
     notifyListeners();
@@ -209,6 +256,7 @@ final class EpubEditHost extends ChangeNotifier {
   void leave(String file, int line) {
     if (!_editing) return;
     _editing = false;
+    _session?.editing = false;
     controls.endEditing();
     unawaited(_session?.settle());
     showPlace(file, line);
@@ -217,10 +265,16 @@ final class EpubEditHost extends ChangeNotifier {
 
   void _backed() {
     // Back took the screen: the editing is over, where the caret was.
-    final start = _start;
+    final session = _session;
+    final where = session?.where?.call();
     _editing = false;
-    unawaited(_session?.settle());
-    if (start != null) showPlace(start.file, start.line);
+    session?.editing = false;
+    unawaited(session?.settle());
+    if (where != null) {
+      showPlace(where.file, where.line);
+    } else if (_start case final start?) {
+      showPlace(start.file, start.line);
+    }
     notifyListeners();
   }
 

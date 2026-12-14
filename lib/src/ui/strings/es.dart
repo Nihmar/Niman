@@ -707,6 +707,10 @@ final class SpanishStrings extends Strings {
 
   @override
   String get epubFailMalformed => 'The chapter would not be well-formed.';
+
+  @override
+  String get epubEditElsewhere => 'This book is being edited in another place.';
+
   @override
   String get epubShowControlsHint => 'Mostrar los controles';
   @override

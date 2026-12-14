@@ -15,7 +15,6 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
-import 'package:niman/src/core/files.dart' show isMarkdownNote;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:path/path.dart' as p;
@@ -62,17 +61,21 @@ final class EpubDrafts {
   }
 
   /// The draft of the book [path] of the library [root]; null when there is
-  /// none, or the file does not read.
+  /// none, or the file does not read. It waits for the writes queued before
+  /// it, so a draft just written is the one read.
   Future<EpubDraft?> read(String root, String path) async {
     final folder = await _folder();
     if (folder == null) return null;
     final file = p.join(folder, fileNameOf(root, path));
-    try {
-      return await Isolate.run(() => readDraftFile(file));
-    } on Object catch (error) {
-      _log.warning('could not read a draft: $error');
-      return null;
-    }
+    EpubDraft? found;
+    await _queued(folder, () async {
+      try {
+        found = await Isolate.run(() => readDraftFile(file));
+      } on Object catch (error) {
+        _log.warning('could not read a draft: $error');
+      }
+    });
+    return found;
   }
 
   /// Keeps [draft]; one with nothing in it takes the book's draft away.
@@ -121,21 +124,36 @@ final class EpubDrafts {
     });
   }
 
-  /// Drops the drafts of the books [paths] of [root] — files the library saw
-  /// leave — and of the books under them. A note has none, and costs nothing.
-  Future<void> removed(String root, Iterable<String> paths) async {
-    final gone = [
-      for (final path in paths)
-        if (!isMarkdownNote(path)) path,
-    ];
-    if (gone.isEmpty) return;
+  /// How long a draft whose book is missing is kept: from the day it was
+  /// first found missing.
+  static const Duration missingFor = Duration(days: 30);
+
+  static bool _cleaned = false;
+
+  /// [clean], once in this run of the app.
+  Future<void> cleanOnce() {
+    if (_cleaned) return Future<void>.value();
+    _cleaned = true;
+    return clean();
+  }
+
+  /// Looks at every draft's book: a book that is not at its path is noted as
+  /// missing from now, a book that is back is noted as there, and a draft
+  /// whose book has been missing for [missingFor] is dropped. A library that
+  /// cannot be reached — an external drive away — is no missing book, and
+  /// its drafts are left as they are. A draft is never dropped for the book
+  /// having left the library: a sync that replaces a file by deleting and
+  /// creating it, or a book trashed and restored, must not cost what was
+  /// written.
+  Future<void> clean({DateTime? now}) async {
     final folder = await _folder();
     if (folder == null || !Directory(folder).existsSync()) return;
+    final at = now ?? DateTime.now();
     await _queued(folder, () async {
       try {
-        await Isolate.run(() => removeDraftFiles(folder, root, gone));
+        await Isolate.run(() => cleanDraftFiles(folder, at));
       } on Object catch (error) {
-        _log.warning('could not drop the drafts: $error');
+        _log.warning('could not clean the drafts: $error');
       }
     });
   }
@@ -243,16 +261,50 @@ void moveDraftFiles(String folder, String root, String from, String to) {
   }
 }
 
-/// Deletes the draft files of the books [paths] of [root], and under them,
-/// here.
-void removeDraftFiles(String folder, String root, List<String> paths) {
+/// Looks at the books of the draft files of [folder] as [now]: see
+/// [EpubDrafts.clean]. Here, so an isolate can run it.
+void cleanDraftFiles(String folder, DateTime now) {
   for (final entry in Directory(folder).listSync()) {
     if (entry is! File || !entry.path.endsWith('.json')) continue;
     final header = _headerOf(entry);
-    if (header == null || header['root'] != root) continue;
-    final path = header['path'];
-    if (path is String && paths.any((gone) => _within(gone, path))) {
+    final root = header?['root'];
+    final path = header?['path'];
+    if (header == null || root is! String || path is! String) continue;
+    if (!Directory(root).existsSync()) continue;
+    final there = File(p.join(root, path)).existsSync();
+    final since = DateTime.tryParse('${header['missingSince']}');
+    if (there) {
+      if (since != null) _setMissing(entry, header, null);
+    } else if (since == null) {
+      _setMissing(entry, header, now);
+    } else if (now.difference(since) >= EpubDrafts.missingFor) {
       entry.deleteSync();
     }
+  }
+}
+
+/// Rewrites the header line of the draft file [file] with `missingSince`
+/// [since], or without it.
+void _setMissing(File file, Map<String, Object?> header, DateTime? since) {
+  final text = file.readAsStringSync();
+  final line = text.indexOf('\n');
+  if (line < 0) return;
+  final next = {
+    ...header,
+    if (since != null) 'missingSince': since.toUtc().toIso8601String(),
+  };
+  if (since == null) next.remove('missingSince');
+  final temp = File(
+    '${file.path}.tmp-${DateTime.now().microsecondsSinceEpoch}',
+  );
+  try {
+    temp
+      ..writeAsStringSync(
+        '${jsonEncode(next)}${text.substring(line)}',
+        flush: true,
+      )
+      ..renameSync(file.path);
+  } finally {
+    if (temp.existsSync()) temp.deleteSync();
   }
 }

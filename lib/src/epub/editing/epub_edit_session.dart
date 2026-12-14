@@ -103,6 +103,32 @@ final class EpubEditSession extends ChangeNotifier {
   /// How long after the last edit the draft is written.
   final Duration rest;
 
+  /// Where the editor is: the chapter and the line of the chapter as the book
+  /// has it that the caret is on; set while an editor is open on the session.
+  ({String file, int line}) Function()? where;
+
+  static final Set<EpubEditSession> _editing = {};
+
+  /// Whether the session is being edited: its editor is open.
+  bool get editing => _editing.contains(this);
+  set editing(bool on) {
+    if (on) {
+      _editing.add(this);
+    } else {
+      _editing.remove(this);
+    }
+  }
+
+  /// Whether the book [relativePath] of the library [root] is being edited
+  /// by a session other than [mine]: two editors must not write one draft.
+  static bool editedElsewhere(
+    String root,
+    String relativePath, {
+    EpubEditSession? mine,
+  }) => _editing.any(
+    (s) => s != mine && s.root == root && s.relativePath == relativePath,
+  );
+
   /// Told why an edit of a locked line was not made.
   void Function(ChapterLock lock)? onRefused;
 
@@ -133,9 +159,16 @@ final class EpubEditSession extends ChangeNotifier {
   int get changedParagraphs =>
       _counts.values.fold(0, (sum, count) => sum + count);
 
-  /// How many paragraphs wait for a place, in the chapters open.
-  int get unplacedParagraphs =>
-      _open.values.fold(0, (sum, chapter) => sum + chapter.unplaced.length);
+  /// How many paragraphs wait for a place: in the chapters open, and in the
+  /// draft's chapters not opened yet.
+  int get unplacedParagraphs {
+    var count = 0;
+    for (final entry
+        in (draft?.chapters ?? const <String, DraftChapter>{}).entries) {
+      if (!_open.containsKey(entry.key)) count += entry.value.unplaced.length;
+    }
+    return _open.values.fold(count, (sum, c) => sum + c.unplaced.length);
+  }
 
   /// Whether there is anything to keep.
   bool get hasChanges => changedParagraphs > 0 || unplacedParagraphs > 0;
@@ -317,6 +350,7 @@ final class EpubEditSession extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    editing = false;
     if (_timer != null) {
       _timer!.cancel();
       _timer = null;
