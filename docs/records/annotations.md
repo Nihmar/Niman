@@ -268,10 +268,28 @@ changed). Rules:
   passage left does not have it.
 - A mark with **no characters** quotes a paragraph or a run of them: the
   quote is found in the old text from its line on and moved as a passage is.
-- A mark whose characters are **not the words it quotes** in the old text
-  (it was made against another text) is found by its quote when the old
-  text has it once, else `unknown` and left alone. That also makes moving a
-  mark twice no move: found by its words, it is found again where it was.
+- **The characters are believed unless the quote contradicts them**
+  (`epub_quote_match.dart`). A quote is a line of the user's note: a
+  callout's title above it, a comment under it, emphasis, a `[...]` for words
+  left out, a remark of theirs after it are ordinary and move nothing. So the
+  words at the characters (case, punctuation, emphasis and white space
+  ignored) are compared with the quote's, and stand when they are the same;
+  or two or more of them come one after the other in the quote; or one word
+  is in a quote of at most 8 (a single word is little to go by: a stretch of
+  a longer quote is not it); or the quote, two words at least, is the passage
+  with words left out; or three words at least are in both and three fifths
+  of the longer. Only a passage none of those holds for is something else:
+  the quote is then looked for in the old chapter, and used when it is there
+  once, else the mark is `unknown` and left alone.
+- **A quote is rewritten only when it is exactly the old passage.** One the
+  user touched is never overwritten: its link follows, `quoteKept` says so,
+  and the plan counts it (`quotesKept`) so the review can say the quote was
+  theirs and was left.
+- **Moving twice.** A mark made against the new text, or already followed,
+  has its characters read the new text better than the old (a score of the
+  words they share with the quote, `quoteScore`) and is `kept`. That holds
+  whether the quote is the passage or the user's own, and is what keeps a
+  note followed once from moving again when the plan is made anew.
 - A line (a link, the reading position) follows its paragraph's first
   surviving character; inside a paragraph of several lines it keeps its
   offset. A link to a paragraph that is gone is `gone` and kept; the reading
@@ -286,7 +304,8 @@ spaces, one word along; `wordRuns` does the same without the spaces.
 deck, any note, a gathered section too — and the block quote each closes;
 `rewriteEpubPlaces` rewrites `line=` and `chars=` in their fragments (every
 other key, `highlight=` among them, is the bytes it was) and, in a companion,
-the quote of a mark whose words changed. Nothing else is read or written: not
+the quote of a mark whose words changed, written with the line's own marks (an
+indent, a nested `>`), so a quote in a list item stays in it. Nothing else is read or written: not
 a comment, a heading, `rating`, `finished`, the review, the words of a
 gathered section around its links and quotes (they are a copy of the marks,
 followed like them), a link to another file, a card's `==passage==`. A card's
@@ -294,6 +313,11 @@ history is keyed by its question, in which the passage is a gap, and by no
 link, so it is kept (`epub_place_follow_test.dart` compares the keys).
 
 **Plan and apply** (`annotations/epub_place_follow.dart`, `epub_place_plan.dart`).
+A note that cannot be read when the plan is made (a file error) is listed in
+`unread`, not left out unsaid, and `apply` tries it again; nothing else is
+caught. The caller closes or reloads the pane open on the book around `apply`
+(it writes the reader's place back as it moves), after the book is saved and
+the open notes are flushed.
 `EpubPlaceFollow.plan(book, moves)` reads and writes nothing: the notes are
 the book's companions and the notes the index has an edge from to the book
 (`MentionSource.referrersOf`), never a scan. The plan says per note what each
@@ -322,7 +346,10 @@ only the paragraph a mark stands in is read when its characters are its
 words (the chapter whole only for one that does not match), so a book whose
 marks all match costs that look and nothing on a build. A mark whose words are
 in its chapter once is drawn there; in none, not drawn (`MarkPlacing.lost`);
-twice, where it says (conservative). A link of a companion opened from a note
+twice, where it says (conservative). The characters are believed there as
+above, and a mark is `lost` only when its quote is in no place of the chapter
+and nothing of it — a word of four letters, or any when it has no longer one
+— is at the place the mark names. A link of a companion opened from a note
 goes to where the words are (`followed`). Quotes compare as they are
 written: white space collapsed, the placeholder and the characters that draw
 nothing left out (`QuoteKey`).
