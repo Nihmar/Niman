@@ -272,6 +272,77 @@ void main() {
       expect(await positions.read('x.pdf'), const PdfLocation(page: 4));
     });
 
+    group('a book edited (#1536)', () {
+      const old = EpubLocation(chapter: 'ch1.xhtml', line: 7, fraction: 0.4);
+
+      test('is left at the same words, everything else as it was', () async {
+        holding('books/Dune.epub');
+        await positions.write(
+          'books/Dune.epub',
+          old,
+          at: DateTime.utc(2026, 9, 25, 10),
+          progress: 0.5,
+        );
+        await positions.setLanguage('books/Dune.epub', 'it');
+        final arrived = <ReadingArrival>[];
+        final listening = ReadingPositions.arrivals.listen(arrived.add);
+        addTearDown(listening.cancel);
+        final moved = await positions.relocate(
+          'books/Dune.epub',
+          (place) => switch (place) {
+            final EpubLocation e => EpubLocation(
+              chapter: e.chapter,
+              line: e.line + 4,
+              fraction: e.fraction,
+            ),
+            _ => null,
+          },
+        );
+        expect(moved, isTrue);
+        final json = jsonDecode(kept().readAsStringSync()) as Map;
+        expect(json['books/Dune.epub'], {
+          'chapter': 'ch1.xhtml',
+          'line': 11,
+          'fraction': 0.4,
+          'at': '2026-09-25T10:00:00.000Z',
+          'progress': 0.5,
+          'language': 'it',
+        });
+        expect(arrived, isEmpty);
+      });
+
+      test('moved to the very end it is no arrival, and no progress', () async {
+        holding('books/Dune.epub');
+        await positions.write('books/Dune.epub', old, progress: 0.4);
+        final arrived = <ReadingArrival>[];
+        final listening = ReadingPositions.arrivals.listen(arrived.add);
+        addTearDown(listening.cancel);
+        await positions.relocate(
+          'books/Dune.epub',
+          (place) => const EpubLocation(chapter: 'ch1.xhtml', line: 99999),
+        );
+        await Future<void>.delayed(Duration.zero);
+        expect(arrived, isEmpty);
+        final json = jsonDecode(kept().readAsStringSync()) as Map;
+        expect((json['books/Dune.epub'] as Map)['progress'], 0.4);
+      });
+
+      test('a place that is not there or not moved writes nothing', () async {
+        expect(await positions.relocate('none.epub', (_) => old), isFalse);
+        expect(kept().existsSync(), isFalse);
+        holding('books/Dune.epub');
+        await positions.write('books/Dune.epub', old);
+        expect(
+          await positions.relocate('books/Dune.epub', (_) => old),
+          isFalse,
+        );
+        expect(
+          await positions.relocate('books/Dune.epub', (_) => null),
+          isFalse,
+        );
+      });
+    });
+
     group('the language chosen for a PDF (#1383)', () {
       test('is none until one is chosen', () async {
         expect(await positions.language('papers/a.pdf'), isNull);

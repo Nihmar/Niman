@@ -92,7 +92,11 @@ final class EpubPaneState extends State<EpubPane> {
 
   /// The book's marks as lines of its text, placed once per change of the
   /// marks rather than in every build (#1306).
-  final EpubBlockMarksCache _blockMarks = EpubBlockMarksCache();
+  late final EpubBlockMarksCache _blockMarks = EpubBlockMarksCache(
+    onPlaced: () {
+      if (mounted) setState(() {});
+    },
+  );
 
   /// The link's fragment last gone to: handed again as a tab comes back,
   /// it does not move the reader.
@@ -219,6 +223,7 @@ final class EpubPaneState extends State<EpubPane> {
     _dropAloud();
     _dropFind();
     _marks?.dispose();
+    _blockMarks.dispose();
     _reading.flush();
     _scroll.dispose();
     _mathCache.dispose();
@@ -287,7 +292,10 @@ final class EpubPaneState extends State<EpubPane> {
 
   /// Scrolls to [place], if [document] has it.
   bool _show(EpubDocument document, EpubLocation place) {
-    final line = document.lineOfLocation(place);
+    // Where its words are, when the link's own characters are not them.
+    final line = document.lineOfLocation(
+      _blockMarks.followed(place, _marks?.marks ?? const []),
+    );
     if (line == null) return false;
     _readKey.currentState?.showAnchor((line: line, fraction: place.fraction));
     return true;
@@ -454,7 +462,7 @@ final class EpubPaneState extends State<EpubPane> {
     final marks = _marks?.marks;
     final key = widget.positions?.keyOf(widget.path);
     if (source == null || marks == null || key == null) return;
-    final here = epubMarksBetween(document, marks, start, end);
+    final here = _blockMarks.between(document, marks, start, end);
     final following = _marks;
     unawaited(
       openAnnotationMarks(
