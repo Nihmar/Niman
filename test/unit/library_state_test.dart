@@ -16,6 +16,8 @@ import 'package:niman/src/library/library_registry.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/opds/download/book_origin.dart';
+import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/sync/sync_secrets.dart';
 import 'package:niman/src/sync/sync_store.dart';
@@ -812,6 +814,35 @@ void main() {
       }
       await Future<void>.delayed(const Duration(milliseconds: 50));
     }
+    await controller.close();
+    await controller.dispose();
+  });
+
+  test('deleting a downloaded book drops where it came from', () async {
+    // #1521: the same rule as for a reading position.
+    File(p.join(root.path, 'Libri', 'a.epub'))
+      ..parent.createSync()
+      ..writeAsBytesSync([0]);
+    final controller = makeController();
+    await controller.open(root.path, create: false);
+    final origins = BookOrigins(root.path);
+    await origins.record(
+      'Libri/a.epub',
+      BookOrigin(
+        catalogId: 'c1',
+        entryId: 'urn:1',
+        url: 'https://books.example.org/1.epub',
+        at: DateTime.utc(2026, 12, 11),
+      ),
+    );
+    expect(await origins.originOf('Libri/a.epub'), isNotNull);
+
+    // The origins say when they changed: the real event is awaited.
+    final dropped = BookOrigins.changes.firstWhere((r) => r == root.path);
+    await controller.ops!.delete('Libri/a.epub');
+    await dropped.timeout(const Duration(seconds: 60));
+
+    expect(await origins.originOf('Libri/a.epub'), isNull);
     await controller.close();
     await controller.dispose();
   });
