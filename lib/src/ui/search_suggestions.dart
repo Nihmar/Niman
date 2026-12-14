@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/search_repo.dart';
+import 'package:niman/src/search/tokens/cjk_bigrams.dart';
 
 /// A word search that ends with fewer results than this is offered a
 /// correction (#1503): none or a couple are what a typo gives, and a page of
@@ -118,7 +119,9 @@ final class SearchSuggestions {
   static List<QueryWord> _wordsOf(SearchQuery query) => [
     for (final branch in query.branches)
       for (final word in branch)
-        if (!word.phrase && word.span != null) word,
+        // The index holds a CJK word as bigrams, none of them a word to
+        // correct (#1509).
+        if (!word.phrase && word.span != null && !hasCjk(word.text)) word,
   ].take(suggestMostWords).toList();
 
   /// [typed] with [words] replaced by [terms], null where a word has none;

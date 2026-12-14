@@ -6,6 +6,7 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/search/note_scan.dart';
 import 'package:niman/src/search/query/folder_index.dart';
 import 'package:niman/src/search/query/query_compiler.dart';
+import 'package:niman/src/search/query/query_stems.dart';
 import 'package:niman/src/search/query/search_query.dart';
 
 /// Runs [statement] on [db].
@@ -36,15 +37,20 @@ Future<Map<String, List<String>>> resolveFolders(
 /// [query] compiled for the library of [db]: its folders resolved first, from
 /// [folders] when it is given (kept between queries), and its words standing
 /// for [wordsExpression] when that is (`compileQuery`).
+///
+/// With [stems], its words are also asked of the index as those stems
+/// (`compileQuery`).
 Future<CompiledQuery> compileFor(
   IndexDatabase db,
   SearchQuery query, {
   FolderIndex? folders,
   String? wordsExpression,
+  QueryStems? stems,
 }) async => compileQuery(
   query,
   folders: await (folders ?? FolderIndex(db)).resolve(query),
   wordsExpression: wordsExpression,
+  stems: stems,
 );
 
 /// The Markdown notes a query without words names, in path order, a page at

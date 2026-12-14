@@ -62,6 +62,21 @@ void main() {
     expect(source.suggestAsks, ['recieve*']);
   });
 
+  // #1509: the index holds a CJK word as bigrams, none of them a word to
+  // correct.
+  testWidgets('a CJK word is offered no correction', (tester) async {
+    source.suggestions['天気予報'] = [const Suggestion('天気', 5, 1)];
+    await open(tester);
+    await type(tester, '天気予報');
+    await settled(tester);
+    expect(find.byKey(const Key('search-did-you-mean')), findsNothing);
+    expect(source.suggestAsks, isEmpty);
+    // A word of Latin letters beside it is asked about, the CJK one is not.
+    await type(tester, '天気予報 recieve');
+    await settled(tester);
+    expect(source.suggestAsks, ['recieve*']);
+  });
+
   testWidgets('a tap puts the corrected query in the box and runs it', (
     tester,
   ) async {

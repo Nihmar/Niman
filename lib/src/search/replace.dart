@@ -33,6 +33,7 @@ import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:niman/src/markdown/note_framing.dart';
 import 'package:niman/src/search/note_scan.dart';
 import 'package:niman/src/search/query/search_query.dart';
+import 'package:niman/src/search/query/word_expression.dart';
 import 'package:niman/src/search/replace_pattern.dart';
 import 'package:niman/src/search/replace_scope.dart';
 import 'package:path/path.dart' as p;
@@ -681,13 +682,16 @@ Future<List<(bool, int, String?, String?)>> replaceChunk(
 
 /// The FTS phrase form of [term]: the whole term inside one quoted phrase
 /// (internal quotes doubled), so its tokens must be adjacent — the index
-/// approximation of the disk's whole-word rule. Null for an empty term or
-/// one with no letter or digit: a punctuation-only term (`"`, `--`) names
-/// no token, and quoting it would build a phrase SQLite reads as empty —
-/// the same rule `query.dart`'s `buildFtsQuery` applies to its tokens.
+/// approximation of the disk's whole-word rule. A run of CJK characters in it
+/// is asked as the bigrams the index holds it as (`phraseMatch`, #1509): the
+/// notes that hold the term anywhere, which the disk's rule then narrows.
+/// Null for an empty term or one with no letter or digit: a punctuation-only
+/// term (`"`, `--`) names no token, and quoting it would build a phrase SQLite
+/// reads as empty — the same rule `query.dart`'s `buildFtsQuery` applies to
+/// its tokens.
 String? ftsPhraseOf(String term) {
   final t = term.trim();
   if (t.isEmpty) return null;
   if (!RegExp(r'[\p{L}\p{N}]', unicode: true).hasMatch(t)) return null;
-  return '"${t.replaceAll('"', '""')}"';
+  return phraseMatch(t);
 }

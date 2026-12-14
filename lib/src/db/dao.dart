@@ -483,6 +483,11 @@ final class NoteDao {
         args,
       );
       await _db.customStatement(
+        'DELETE FROM stems_fts WHERE rowid IN '
+        '(SELECT id FROM notes WHERE $where)',
+        args,
+      );
+      await _db.customStatement(
         'DELETE FROM note_anchors_fts WHERE rowid IN '
         '(SELECT id FROM notes WHERE $where)',
         args,

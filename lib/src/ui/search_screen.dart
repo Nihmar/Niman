@@ -563,16 +563,15 @@ final class _SearchScreenState extends State<SearchScreen> {
     _open(_hits[index].path);
   }
 
-  /// Opens the note at [path] — at the words the hits matched, where the
-  /// shell can show them (#1045).
+  /// Opens the note at [path] — at the words the hits matched and the forms
+  /// of them the note holds, where the shell can show them (#1045, #1508).
   void _open(String path) {
     _memory.meant();
     final open = widget.onOpenHit;
-    if (open != null && _hitTerms.isNotEmpty) {
-      open(path, _hitTerms);
-    } else {
-      widget.onOpenNote(path);
-    }
+    final words = open == null ? const <String>[] : _hitTerms;
+    void opened(List<String> t) =>
+        t.isEmpty ? widget.onOpenNote(path) : open!(path, t);
+    unawaited(_passages.openAt(_hits, path, words, opened));
   }
 
   /// Makes the hit at [index] the current one, highlighted and in view,

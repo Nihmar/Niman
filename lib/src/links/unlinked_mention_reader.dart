@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'package:drift/drift.dart' show Variable;
 import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/db/notes_fts.dart';
 import 'package:niman/src/links/note_names.dart';
 import 'package:niman/src/links/unlinked_mentions.dart';
 import 'package:niman/src/search/replace.dart' show ftsPhraseOf;
@@ -96,7 +97,7 @@ final class UnlinkedMentionReader implements UnlinkedMentionSource {
           'SELECT n.path AS path FROM notes_fts '
           'JOIN notes n ON n.id = notes_fts.rowid '
           'WHERE notes_fts MATCH ?1 AND n.id <> ?2 '
-          'ORDER BY bm25(notes_fts, 10.0, 1.0) LIMIT ?3',
+          'ORDER BY $notesBm25 LIMIT ?3',
           variables: [
             Variable.withString(phrases.join(' OR ')),
             Variable.withInt(target.id),

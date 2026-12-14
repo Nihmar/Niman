@@ -9,8 +9,12 @@ import 'package:niman/src/frontmatter/parser.dart';
 /// A small reader of its own: the note's language is only asked of a note
 /// about to be read aloud, once, and the tag goes to the voice as it is, with
 /// `_` turned into `-`.
-String? noteLanguage(String text) {
-  final value = parseFrontmatter(text)?.first('lang')?.trim();
+String? noteLanguage(String text) => languageTagOf(parseFrontmatter(text));
+
+/// The language tag of a note whose frontmatter is [head], as
+/// [noteLanguage] reads it.
+String? languageTagOf(Frontmatter? head) {
+  final value = head?.first('lang')?.trim();
   if (value == null) return null;
   final tag = value.replaceAll('_', '-');
   return _tag.hasMatch(tag) ? tag : null;
