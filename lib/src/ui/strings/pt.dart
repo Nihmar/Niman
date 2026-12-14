@@ -1074,6 +1074,20 @@ final class PortugueseStrings extends Strings {
   @override
   String get searchTooShortHint => 'Digite pelo menos 2 caracteres';
   @override
+  String get searchBooksTitle => 'Pesquisar dentro de PDFs e livros';
+  @override
+  String get searchBooksSubtitle =>
+      'Lê em segundo plano o texto dos PDFs e EPUBs da biblioteca '
+      'para que a pesquisa o encontre. Demora de minutos a horas, e '
+      'as palavras ficam num ficheiro apenas neste dispositivo.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Livros lidos: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Ilegíveis: $count';
+  @override
+  String get searchBooksNone => 'Nenhum PDF ou EPUB na biblioteca';
+  @override
   String get searchNoMatches => 'Nenhum resultado';
   @override
   String get searchLoadMore => 'Mostrar mais';

@@ -26,7 +26,9 @@ final class LibraryConfigRepo {
     DeviceSettingsStore? device,
     Map<String, Object?>? welcomeDefaults,
     ValueNotifier<Features>? features,
+    ValueNotifier<bool>? searchBooks,
   }) : _features = features ?? ValueNotifier(const Features()),
+       _searchBooks = searchBooks ?? ValueNotifier(false),
        _store = LibraryConfigStore(
          libraryPath,
          device: device,
@@ -35,6 +37,7 @@ final class LibraryConfigRepo {
 
   final LibraryConfigStore _store;
   final ValueNotifier<Features> _features;
+  final ValueNotifier<bool> _searchBooks;
 
   Future<LibraryConfig>? _config;
   Future<void> _chain = Future<void>.value();
@@ -48,12 +51,18 @@ final class LibraryConfigRepo {
   /// and reload that changes it. What every surface rebuilds from.
   ValueListenable<Features> get features => _features;
 
+  /// Whether the library's PDFs and EPUBs are searched (#1510), as the
+  /// settings hold it: the value of each read, write and reload, so a switch a
+  /// sync brings from another device reaches whoever listens.
+  ValueListenable<bool> get searchBooks => _searchBooks;
+
   /// The library's settings; the first call reads the file, later ones
   /// return the cached value.
   Future<LibraryConfig> get config => _config ??= _store.read().then(_seen);
 
   LibraryConfig _seen(LibraryConfig config) {
     _features.value = config.features;
+    _searchBooks.value = config.searchBooks;
     return config;
   }
 
@@ -82,6 +91,7 @@ final class LibraryConfigRepo {
       final fileChanged = await _store.write(updated);
       _config = Future<LibraryConfig>.value(updated);
       _features.value = updated.features;
+      _searchBooks.value = updated.searchBooks;
       if (fileChanged) onWritten?.call();
     });
     _chain = next.then<void>((_) {}, onError: (Object _) {});

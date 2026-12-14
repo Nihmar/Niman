@@ -42,6 +42,15 @@ final class OpenLibraryPreferences implements LibraryPreferences {
   @override
   ValueListenable<Features> get features => _settings.features;
 
+  @override
+  ValueListenable<bool> get searchBooks => _settings.searchBooks;
+
+  @override
+  Future<void> setSearchBooks({required bool enabled}) async {
+    _log.info('search in books set to $enabled');
+    await _settings.edit((c) => c.copyWith(searchBooks: enabled));
+  }
+
   /// Whether the note editor shows the row-number column.
   @override
   Future<bool> get lineNumbersEnabled async =>

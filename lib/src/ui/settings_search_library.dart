@@ -19,6 +19,7 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
   void pushJournal(Key row) => scope.openArea(SettingsAreaId.journal, row);
   void pushTrash(Key row) => scope.openArea(SettingsAreaId.trashHistory, row);
   void pushStudy(Key row) => scope.openArea(SettingsAreaId.study, row);
+  void pushSearch(Key row) => scope.openArea(SettingsAreaId.search, row);
   void pushNavigation(Key row) =>
       scope.openArea(SettingsAreaId.navigation, row);
   final ops = controller.ops;
@@ -26,6 +27,7 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
   final journal = scope.libraryArea(AppStrings.paletteGroupJournal);
   final trashHistory = scope.libraryArea(AppStrings.settingsAreaTrashHistory);
   final study = scope.libraryArea(AppStrings.tabStudy);
+  final search = scope.libraryArea(AppStrings.tabSearch);
   final navigation = scope.libraryArea(AppStrings.settingsAreaNavigation);
   final featuresArea = scope.libraryArea(AppStrings.featuresTitle);
   return [
@@ -202,6 +204,15 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
       ),
       areaId: SettingsAreaId.trashHistory,
       open: () => pushTrash(SettingsKeys.trashAutoEmpty),
+    ),
+    SettingsSearchEntry(
+      title: AppStrings.searchBooksTitle,
+      area: search,
+      rowKey: SettingsKeys.searchBooks,
+      value: () async =>
+          scope.onOff(on: controller.librarySettings.searchBooks.value),
+      areaId: SettingsAreaId.search,
+      open: () => pushSearch(SettingsKeys.searchBooks),
     ),
     SettingsSearchEntry(
       title: AppStrings.settingsNewCardsPerDay,

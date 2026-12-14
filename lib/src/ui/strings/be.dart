@@ -1072,6 +1072,20 @@ final class BelarusianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Увядзіце прынамсі 2 сімвалы';
   @override
+  String get searchBooksTitle => 'Шукаць у PDF і кнігах';
+  @override
+  String get searchBooksSubtitle =>
+      'У фонавым рэжыме счытвае тэкст PDF і EPUB з бібліятэкі, каб '
+      'пошук мог яго знайсці. Гэта займае ад хвілін да гадзін, а '
+      'словы захоўваюцца ў файле толькі на гэтай прыладзе.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Прачытаныя кнігі: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Не ўдалося прачытаць: $count';
+  @override
+  String get searchBooksNone => 'У бібліятэцы няма файлаў PDF або EPUB';
+  @override
   String get searchNoMatches => 'Няма вынікаў';
   @override
   String get searchLoadMore => 'Паказаць яшчэ';

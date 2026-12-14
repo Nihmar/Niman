@@ -28,6 +28,7 @@ LibraryFeature? featureOfArea(SettingsAreaId area) => switch (area) {
   SettingsAreaId.features ||
   SettingsAreaId.folders ||
   SettingsAreaId.navigation ||
+  SettingsAreaId.search ||
   SettingsAreaId.trashHistory ||
   SettingsAreaId.sync ||
   // Serves both todo and the calendar: see [areaShown].

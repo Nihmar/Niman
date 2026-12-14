@@ -31,12 +31,18 @@ final class OpenLibrarySettings {
 
   final ValueNotifier<Features> _features = ValueNotifier(const Features());
 
+  final ValueNotifier<bool> _searchBooks = ValueNotifier(false);
+
   /// Whether the open that made this session was of a folder with no
   /// settings file: a library being created (#1109).
   bool _createdLibrary = false;
 
   /// The open library's features (#1109); every one on while none is open.
   ValueListenable<Features> get features => _features;
+
+  /// Whether the open library's PDFs and EPUBs are searched (#1510); off while
+  /// none is open.
+  ValueListenable<bool> get searchBooks => _searchBooks;
 
   /// The open library's settings, or the shipped defaults while none is
   /// open (T-ML-10).
@@ -97,6 +103,7 @@ final class OpenLibrarySettings {
       device: DbDeviceSettingsStore(appDb),
       welcomeDefaults: welcomeDefaults,
       features: _features,
+      searchBooks: _searchBooks,
     );
     _configRepo = config;
     return config;
@@ -108,6 +115,7 @@ final class OpenLibrarySettings {
     // Nothing is open: every feature reads as on until a library says
     // otherwise, so the next open never starts from the last one's.
     _features.value = const Features();
+    _searchBooks.value = false;
   }
 
   /// Whether the library at [abs] has a `.niman/settings.json`.

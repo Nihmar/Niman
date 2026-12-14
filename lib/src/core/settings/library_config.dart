@@ -83,6 +83,7 @@ final class LibraryConfig {
     this.deleteCarriesNotes = true,
     this.cascadeChecklist = true,
     this.linkPreview = true,
+    this.searchBooks = false,
     this.frontmatterPanel = true,
     this.lintRulesOff = LintRule.offByDefaultIds,
     this.treeSort = TreeSort.nameAsc,
@@ -232,6 +233,12 @@ final class LibraryConfig {
   /// #846): a card at the pointer in the read view, with Ctrl (⌘) held in the
   /// editor, and a sheet from a long press on a touch screen.
   final bool linkPreview;
+
+  /// Whether the text of the library's PDFs and EPUBs is searched (#1510):
+  /// off by default, since reading a shelf takes minutes to hours. The words
+  /// are kept in a file of their own on each device, made while this is on
+  /// and deleted when it goes off; the switch travels with the library.
+  final bool searchBooks;
 
   /// Whether a note's leading frontmatter is drawn as the properties panel
   /// above it (default true, #157).
@@ -434,6 +441,7 @@ final class LibraryConfig {
     bool? deleteCarriesNotes,
     bool? cascadeChecklist,
     bool? linkPreview,
+    bool? searchBooks,
     bool? frontmatterPanel,
     Set<String>? lintRulesOff,
     TreeSort? treeSort,
@@ -499,6 +507,7 @@ final class LibraryConfig {
       deleteCarriesNotes: deleteCarriesNotes ?? this.deleteCarriesNotes,
       cascadeChecklist: cascadeChecklist ?? this.cascadeChecklist,
       linkPreview: linkPreview ?? this.linkPreview,
+      searchBooks: searchBooks ?? this.searchBooks,
       frontmatterPanel: frontmatterPanel ?? this.frontmatterPanel,
       lintRulesOff: lintRulesOff ?? this.lintRulesOff,
       treeSort: treeSort ?? this.treeSort,
@@ -663,6 +672,7 @@ final class LibraryConfig {
         deleteCarriesNotes == other.deleteCarriesNotes &&
         cascadeChecklist == other.cascadeChecklist &&
         linkPreview == other.linkPreview &&
+        searchBooks == other.searchBooks &&
         lintRulesOff.length == other.lintRulesOff.length &&
         lintRulesOff.containsAll(other.lintRulesOff) &&
         treeSort == other.treeSort &&

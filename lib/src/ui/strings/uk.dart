@@ -1074,6 +1074,20 @@ final class UkrainianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Введіть щонайменше 2 символи';
   @override
+  String get searchBooksTitle => 'Шукати в PDF і книгах';
+  @override
+  String get searchBooksSubtitle =>
+      'У фоновому режимі зчитує текст PDF та EPUB із бібліотеки, щоб '
+      'пошук міг його знайти. Це триває від хвилин до годин, а слова '
+      'зберігаються у файлі лише на цьому пристрої.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Прочитані книги: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Не вдалося прочитати: $count';
+  @override
+  String get searchBooksNone => 'У бібліотеці немає файлів PDF чи EPUB';
+  @override
   String get searchNoMatches => 'Немає результатів';
   @override
   String get searchLoadMore => 'Показати ще';

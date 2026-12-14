@@ -1097,6 +1097,22 @@ final class GreekStrings extends Strings {
   @override
   String get searchTooShortHint => 'Γράψτε τουλάχιστον 2 χαρακτήρες';
   @override
+  String get searchBooksTitle => 'Αναζήτηση μέσα σε PDF και βιβλία';
+  @override
+  String get searchBooksSubtitle =>
+      'Διαβάζει στο παρασκήνιο το κείμενο των PDF και EPUB της '
+      'βιβλιοθήκης ώστε η αναζήτηση να μπορεί να το βρει. Διαρκεί από '
+      'λεπτά έως ώρες, και οι λέξεις φυλάσσονται σε αρχείο μόνο σε '
+      'αυτή τη συσκευή.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Βιβλία που διαβάστηκαν: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) =>
+      'Δεν ήταν δυνατή η ανάγνωση: $count';
+  @override
+  String get searchBooksNone => 'Δεν υπάρχουν PDF ή EPUB στη βιβλιοθήκη';
+  @override
   String get searchNoMatches => 'Δεν υπάρχουν ταυτοτήτες';
   @override
   String get searchLoadMore => 'Εμφάνιση περισσότερων';

@@ -1,10 +1,13 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
+import 'package:niman/src/epub/epub_cache_dir.dart';
 import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/history/history_manifest.dart';
+import 'package:niman/src/library/library_books.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
@@ -13,6 +16,7 @@ import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/tag_repo.dart';
 import 'package:niman/src/search/vocab/isolate_vocabulary.dart';
 import 'package:niman/src/templates/repo.dart';
+import 'package:pdfrx/pdfrx.dart' show pdfrxFlutterInitialize;
 
 /// What the open library's surfaces read the index through: the search,
 /// the replace, the tags, the fields, the templates, the links and the
@@ -34,6 +38,7 @@ final class LibrarySources {
     required this.ops,
     required this.searchDbFactory,
     required this.indexChanges,
+    required this.searchBooks,
     this.indexFileOf,
   });
 
@@ -57,10 +62,28 @@ final class LibrarySources {
   /// the links re-resolve on (#867).
   final Stream<void> indexChanges;
 
+  /// Whether the open library's PDFs and EPUBs are searched (#1510).
+  final ValueListenable<bool> Function() searchBooks;
+
   /// Where a library's index file is, for the vocabulary questions that run
   /// on a connection of their own (#1504); null — tests, with an index in
   /// memory — answers Contains by reading the notes.
   final Future<File> Function(String libraryPath)? indexFileOf;
+
+  /// The reading of the open library's books (#1510), off until the library's
+  /// switch is on.
+  late final LibraryBooks books = LibraryBooks(
+    host: (
+      root: root,
+      index: indexDb,
+      languages: () => indexer()?.stemLanguages ?? const {},
+      enabled: searchBooks,
+      indexChanges: indexChanges,
+    ),
+    locate: indexFileOf,
+    cacheDir: epubCacheDir,
+    startPdfium: pdfrxFlutterInitialize,
+  );
 
   /// The cached search source; the background-isolate worker connection is
   /// created once per open library and reused (see [searchSource]).

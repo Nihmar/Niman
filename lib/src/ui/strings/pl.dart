@@ -1082,6 +1082,20 @@ final class PolishStrings extends Strings {
   @override
   String get searchTooShortHint => 'Wpisz co najmniej 2 znaki';
   @override
+  String get searchBooksTitle => 'Szukaj w plikach PDF i książkach';
+  @override
+  String get searchBooksSubtitle =>
+      'Czyta w tle tekst plików PDF i EPUB z biblioteki, aby '
+      'wyszukiwanie mogło go znaleźć. Trwa to od minut do godzin, a '
+      'słowa są przechowywane w pliku tylko na tym urządzeniu.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Przeczytane książki: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Nie udało się odczytać: $count';
+  @override
+  String get searchBooksNone => 'Brak plików PDF i EPUB w bibliotece';
+  @override
   String get searchNoMatches => 'Brak wyników';
   @override
   String get searchLoadMore => 'Pokaż więcej';

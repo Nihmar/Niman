@@ -1068,6 +1068,20 @@ final class LatvianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Rakstiet vismaz 2 rakstzīmes';
   @override
+  String get searchBooksTitle => 'Meklēt PDF failos un grāmatās';
+  @override
+  String get searchBooksSubtitle =>
+      'Fonā nolasa bibliotēkas PDF un EPUB failu tekstu, lai '
+      'meklēšana to varētu atrast. Tas aizņem no minūtēm līdz '
+      'stundām, un vārdi tiek glabāti failā tikai šajā ierīcē.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Izlasītās grāmatas: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Nevarēja nolasīt: $count';
+  @override
+  String get searchBooksNone => 'Bibliotēkā nav PDF vai EPUB failu';
+  @override
   String get searchNoMatches => 'Nav rezultātu';
   @override
   String get searchLoadMore => 'Rādīt vairāk';

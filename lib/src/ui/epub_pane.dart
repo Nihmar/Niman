@@ -20,6 +20,7 @@ import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_mark_source.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/editor/note_column.dart';
+import 'package:niman/src/epub/epub_cache_dir.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_progress.dart';
@@ -31,14 +32,9 @@ import 'package:niman/src/ui/epub_pane_state.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/full_screen.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 
+export 'package:niman/src/epub/epub_cache_dir.dart' show epubCacheDir;
 export 'package:niman/src/ui/epub_pane_state.dart' show EpubPaneState;
-
-/// The folder of the app's cache the books' pictures go under.
-Future<String> epubCacheDir() async =>
-    p.join((await getApplicationCacheDirectory()).path, 'epub');
 
 /// The EPUB at [path], an absolute path, read in the note pane.
 final class EpubPane extends StatefulWidget {

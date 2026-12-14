@@ -749,6 +749,12 @@ abstract base class Strings {
   String get searchModeContains;
   String get searchEmptyHint;
   String get searchTooShortHint;
+  // Search inside PDFs and books (#1510).
+  String get searchBooksTitle;
+  String get searchBooksSubtitle;
+  String searchBooksProgress(int done, int total);
+  String searchBooksUnreadable(int count);
+  String get searchBooksNone;
   String get searchNoMatches;
   String get searchLoadMore;
   String get searchStop;

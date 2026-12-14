@@ -13,6 +13,7 @@ import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/app_preferences.dart';
 import 'package:niman/src/library/heading_link_rewrites.dart';
+import 'package:niman/src/library/library_books.dart';
 import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/library_tree.dart';
@@ -615,6 +616,11 @@ abstract interface class LibrarySession {
   /// The open library's tree as its index holds it (#1258); every read
   /// answers empty while no library is open.
   LibraryTree get tree;
+
+  /// The books of the open library read into their own index while the
+  /// library's `searchBooks` switch is on (#1510): the queue's progress, and
+  /// the search over them.
+  LibraryBooks get books;
 
   /// The search data source (FTS words + contains scan over the open
   /// library's index); null while no library is ready.

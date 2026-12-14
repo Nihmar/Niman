@@ -1082,6 +1082,21 @@ final class GermanStrings extends Strings {
   @override
   String get searchTooShortHint => 'Gib mindestens 2 Zeichen ein';
   @override
+  String get searchBooksTitle => 'In PDFs und Büchern suchen';
+  @override
+  String get searchBooksSubtitle =>
+      'Liest den Text der PDFs und EPUBs der Bibliothek im '
+      'Hintergrund, damit die Suche ihn finden kann. Das dauert '
+      'Minuten bis Stunden, und die Wörter liegen nur in einer Datei '
+      'auf diesem Gerät.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Gelesene Bücher: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Nicht lesbar: $count';
+  @override
+  String get searchBooksNone => 'Keine PDFs oder EPUBs in der Bibliothek';
+  @override
   String get searchNoMatches => 'Keine Treffer';
   @override
   String get searchLoadMore => 'Mehr anzeigen';

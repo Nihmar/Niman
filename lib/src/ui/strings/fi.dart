@@ -1078,6 +1078,20 @@ final class FinnishStrings extends Strings {
   @override
   String get searchTooShortHint => 'Kirjoita vähintään 2 merkkiä';
   @override
+  String get searchBooksTitle => 'Hae PDF-tiedostoista ja kirjoista';
+  @override
+  String get searchBooksSubtitle =>
+      'Lukee kirjaston PDF- ja EPUB-tiedostojen tekstin taustalla, '
+      'jotta haku löytää sen. Se kestää minuuteista tunteihin, ja '
+      'sanat tallennetaan tiedostoon vain tälle laitteelle.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Luetut kirjat: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Ei voitu lukea: $count';
+  @override
+  String get searchBooksNone => 'Kirjastossa ei ole PDF- tai EPUB-tiedostoja';
+  @override
   String get searchNoMatches => 'Ei osumia';
   @override
   String get searchLoadMore => 'Näytä lisää';

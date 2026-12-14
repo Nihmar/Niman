@@ -1068,6 +1068,20 @@ final class NorwegianStrings extends Strings {
   @override
   String get searchTooShortHint => 'Skriv minst 2 tegn';
   @override
+  String get searchBooksTitle => 'Søk i PDF-er og bøker';
+  @override
+  String get searchBooksSubtitle =>
+      'Leser teksten i bibliotekets PDF-er og EPUB-er i bakgrunnen '
+      'slik at søket kan finne den. Det tar minutter til timer, og '
+      'ordene lagres i en fil bare på denne enheten.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Leste bøker: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Kunne ikke leses: $count';
+  @override
+  String get searchBooksNone => 'Ingen PDF-er eller EPUB-er i biblioteket';
+  @override
   String get searchNoMatches => 'Ingen treff';
   @override
   String get searchLoadMore => 'Vis mer';

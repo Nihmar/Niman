@@ -1072,6 +1072,20 @@ final class IcelandicStrings extends Strings {
   @override
   String get searchTooShortHint => 'Skrifa að minnsta kosti 2 staf';
   @override
+  String get searchBooksTitle => 'Leita í PDF-skjölum og bókum';
+  @override
+  String get searchBooksSubtitle =>
+      'Les texta PDF- og EPUB-skráa safnsins í bakgrunni svo leitin '
+      'geti fundið hann. Það tekur mínútur upp í klukkustundir og '
+      'orðin eru geymd í skrá aðeins á þessu tæki.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Lesnar bækur: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Ekki læsilegt: $count';
+  @override
+  String get searchBooksNone => 'Engar PDF- eða EPUB-skrár í safninu';
+  @override
   String get searchNoMatches => 'Engar samanburðar';
   @override
   String get searchLoadMore => 'Sýna fleiri';

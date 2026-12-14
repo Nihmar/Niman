@@ -1066,6 +1066,21 @@ final class DanishStrings extends Strings {
   @override
   String get searchTooShortHint => 'Skriv mindst 2 tegn';
   @override
+  String get searchBooksTitle => 'Søg i PDF-filer og bøger';
+  @override
+  String get searchBooksSubtitle =>
+      'Læser teksten i bibliotekets PDF-filer og EPUB-bøger i '
+      'baggrunden, så søgningen kan finde den. Det tager minutter til '
+      'timer, og ordene gemmes kun i en fil på denne enhed.';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'Læste bøger: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'Kunne ikke læses: $count';
+  @override
+  String get searchBooksNone =>
+      'Ingen PDF-filer eller EPUB-bøger i biblioteket';
+  @override
   String get searchNoMatches => 'Ingen resultater';
   @override
   String get searchLoadMore => 'Vis mere';

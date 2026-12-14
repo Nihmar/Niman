@@ -817,6 +817,13 @@ final class AppStrings {
   static String get searchModeContains => _s.searchModeContains;
   static String get searchEmptyHint => _s.searchEmptyHint;
   static String get searchTooShortHint => _s.searchTooShortHint;
+  static String get searchBooksTitle => _s.searchBooksTitle;
+  static String get searchBooksSubtitle => _s.searchBooksSubtitle;
+  static String searchBooksProgress(int done, int total) =>
+      _s.searchBooksProgress(done, total);
+  static String searchBooksUnreadable(int count) =>
+      _s.searchBooksUnreadable(count);
+  static String get searchBooksNone => _s.searchBooksNone;
   static String get searchNoMatches => _s.searchNoMatches;
   static String get searchLoadMore => _s.searchLoadMore;
   static String searchShowingFirst(int shown, int total) =>

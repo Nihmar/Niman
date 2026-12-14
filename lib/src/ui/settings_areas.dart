@@ -19,6 +19,7 @@ import 'package:niman/src/ui/ocr/ocr_settings_section.dart';
 import 'package:niman/src/ui/ocr/settings_text_recognition.dart';
 import 'package:niman/src/ui/settings_appearance.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
+import 'package:niman/src/ui/settings_book_search.dart';
 import 'package:niman/src/ui/settings_commands.dart';
 import 'package:niman/src/ui/settings_diagnostics.dart';
 import 'package:niman/src/ui/settings_dictionaries.dart';
@@ -78,6 +79,9 @@ enum SettingsAreaId {
 
   /// The bar's and the rail's order and destinations (#536).
   navigation,
+
+  /// What the library's search reads: its PDFs and books (#1510).
+  search,
 
   /// Trash and note history.
   trashHistory,
@@ -375,6 +379,17 @@ List<SettingsArea> settingsAreas({
       title: AppStrings.tabStudy,
       build: (highlight) =>
           SettingsStudyScreen(controller: controller, highlight: highlight),
+    ),
+    SettingsArea(
+      id: SettingsAreaId.search,
+      group: SettingsGroup.library,
+      rowKey: const Key('settings-area-search'),
+      icon: () => Icons.search,
+      title: AppStrings.tabSearch,
+      build: (highlight) => SettingsBookSearchScreen(
+        controller: controller,
+        highlight: highlight,
+      ),
     ),
     SettingsArea(
       id: SettingsAreaId.trashHistory,

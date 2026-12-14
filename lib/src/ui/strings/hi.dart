@@ -1059,6 +1059,20 @@ final class HindiStrings extends Strings {
   @override
   String get searchTooShortHint => 'कम से कम 2 अक्षर टाइप करें';
   @override
+  String get searchBooksTitle => 'PDF और पुस्तकों के अंदर खोजें';
+  @override
+  String get searchBooksSubtitle =>
+      'लाइब्रेरी के PDF और EPUB का टेक्स्ट पृष्ठभूमि में पढ़ता है, '
+      'ताकि खोज उसे ढूँढ सके। इसमें मिनटों से घंटों तक लगते हैं, और '
+      'शब्द केवल इसी डिवाइस पर एक फ़ाइल में रखे जाते हैं।';
+  @override
+  String searchBooksProgress(int done, int total) =>
+      'पढ़ी गई पुस्तकें: $done / $total';
+  @override
+  String searchBooksUnreadable(int count) => 'पढ़ी नहीं जा सकीं: $count';
+  @override
+  String get searchBooksNone => 'लाइब्रेरी में कोई PDF या EPUB नहीं है';
+  @override
   String get searchNoMatches => 'कोई मेल नहीं';
   @override
   String get searchLoadMore => 'और दिखाएँ';

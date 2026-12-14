@@ -36,6 +36,7 @@ import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/app_preferences.dart';
 import 'package:niman/src/library/folder_spelling.dart';
 import 'package:niman/src/library/heading_link_rewrites.dart';
+import 'package:niman/src/library/library_books.dart';
 import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/library_tree.dart';
@@ -52,6 +53,7 @@ import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/lint/lint_rule.dart';
 import 'package:niman/src/markdown/note_references.dart';
+import 'package:niman/src/search/books/book_store.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/saved_search.dart';
 import 'package:niman/src/search/search_repo.dart';
@@ -560,6 +562,35 @@ final class FakeLibrarySession
   @override
   Future<void> setCascadeChecklist({required bool enabled}) async {
     _config = _config.copyWith(cascadeChecklist: enabled);
+  }
+
+  /// What the fake library's queue has done: tests set `value`.
+  final ValueNotifier<BookCounts?> bookProgress = ValueNotifier(null);
+
+  @override
+  late final LibraryBooks books = LibraryBooks(
+    host: (
+      root: () => null,
+      index: () => null,
+      languages: () => const {},
+      enabled: () => searchBooks,
+      indexChanges: const Stream<void>.empty(),
+    ),
+    locate: null,
+    cacheDir: () async => '',
+    startPdfium: () async {},
+    progress: bookProgress,
+  );
+
+  /// Whether the fake library searches its books; tests set it to see what
+  /// follows.
+  @override
+  final ValueNotifier<bool> searchBooks = ValueNotifier(false);
+
+  @override
+  Future<void> setSearchBooks({required bool enabled}) async {
+    _config = _config.copyWith(searchBooks: enabled);
+    searchBooks.value = enabled;
   }
 
   @override
