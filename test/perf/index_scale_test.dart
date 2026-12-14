@@ -39,7 +39,7 @@ import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/library/library_state.dart';
-import 'package:niman/src/search/query.dart';
+import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/tag_repo.dart';
 import 'package:path/path.dart' as p;
@@ -302,7 +302,7 @@ void main() {
   test('search answers from FTS, and a rare word is instant', () async {
     final rare = await timed('word search, one hit', () async {
       final hits = await search.search(
-        buildFtsQuery('${scale ~/ 2}'),
+        parseQuery('${scale ~/ 2}'),
         id: search.begin(),
         limit: 50,
       );
@@ -311,7 +311,7 @@ void main() {
     // The other end: a word in every note. bm25 has to rank every match,
     // so this is the ceiling rather than the common case.
     final common = await timed('word search, every note', () async {
-      await search.search(buildFtsQuery('seed'), id: search.begin(), limit: 50);
+      await search.search(parseQuery('seed'), id: search.begin(), limit: 50);
     });
 
     expect(rare, lessThan(_bar(1000)), reason: 'rare word took $rare ms');

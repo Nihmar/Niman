@@ -12,6 +12,7 @@ import 'package:niman/src/ui/settings_areas.dart';
 LibraryFeature? featureOfArea(SettingsAreaId area) => switch (area) {
   SettingsAreaId.journal => LibraryFeature.journal,
   SettingsAreaId.study => LibraryFeature.kindFlashcards,
+  SettingsAreaId.catalogs => LibraryFeature.catalogs,
   SettingsAreaId.transcription => LibraryFeature.transcription,
   SettingsAreaId.textRecognition => LibraryFeature.ocr,
   SettingsAreaId.appearance ||

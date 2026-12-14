@@ -44,6 +44,7 @@ import 'package:niman/src/library/stored_app_preferences.dart';
 import 'package:niman/src/library/watch_batch_applier.dart';
 import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
+import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/search_repo.dart';
@@ -321,6 +322,7 @@ final class LibraryController implements LibrarySession {
     ops: () => _ops,
     searchDbFactory: _searchDbFactory,
     indexChanges: _changes.indexChanges,
+    indexFileOf: indexFileOf,
   );
 
   /// CRUD ops for the open library, or null while closed.
@@ -452,6 +454,7 @@ final class LibraryController implements LibrarySession {
       abs,
       appDb,
       opening: _phase == LibraryPhase.opening,
+      wrote: (root, files) => wrote(root: root, files: files),
     );
     final indexer = Indexer(indexDb);
     indexer
@@ -516,6 +519,7 @@ final class LibraryController implements LibrarySession {
       probe: syncProbe,
     );
     _sync = sync;
+    _settings.books?.followSync(sync.localChanges);
     ops.syncHints = sync.hint;
     // Loads the status, then the automatic triggers take over (the
     // "library opened" full sync among them) — idle without a
@@ -814,13 +818,14 @@ final class LibraryController implements LibrarySession {
       _changes.bump(tree: tree, folders: folders);
 
   /// Fires with the paths a re-index pruned, and drops their reading
-  /// positions and review states: those files are ones the library saw
-  /// leave (#492, #533).
+  /// positions, review states and book origins: those files are ones the
+  /// library saw leave (#492, #533, #1521).
   void _onRemoved(String root, Set<String> removed) {
     if (removed.isEmpty || _changes.isClosed) return;
     _changes.removed(removed);
     unawaited(ReadingPositions(root).removed(removed));
     unawaited(ReviewStore(root).removed(removed));
+    unawaited(BookOrigins(root).removed(removed));
   }
 
   /// Drops everything that belongs to the open library, the index file

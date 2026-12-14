@@ -1059,14 +1059,81 @@ final class TurkishStrings extends Strings {
   String get searchModeContains => 'İçeriyor';
   @override
   String get searchEmptyHint =>
-      'Kütüphanede aramak için yazın veya frontmatter filtresi için '
-      'key = value';
+      'Kitaplıkta aramak için yazın. #etiket, in:klasör veya status:draft gibi '
+      'filtreler ekleyin; ? düğmesi sözdizimini gösterir';
   @override
   String get searchTooShortHint => 'En az 2 karakter yazın';
   @override
   String get searchNoMatches => 'Eşleşme yok';
   @override
   String get searchLoadMore => 'Daha fazla göster';
+  @override
+  String get searchFiltersTooltip => 'Filtreler';
+  @override
+  String get searchFilterTag => 'Etiket';
+  @override
+  String get searchFilterFolder => 'Klasör';
+  @override
+  String get searchFilterModifiedSince => 'Şundan beri değişti';
+  @override
+  String get searchFilterModifiedBefore => 'Şundan önce değişti';
+  @override
+  String get searchFilterCreatedSince => 'Şundan beri oluşturuldu';
+  @override
+  String get searchFilterCreatedBefore => 'Şundan önce oluşturuldu';
+  @override
+  String get searchFilterHasLinks => 'Bağlantıları var';
+  @override
+  String get searchFilterType => 'Not türü';
+  @override
+  String get searchFilterLinksTo => 'Şuna bağlanır';
+  @override
+  String get searchOrderRelevance => 'Alaka düzeyi';
+  @override
+  String get searchHelpTitle => 'Arama sözdizimi';
+  @override
+  String get searchHelpWords =>
+      'İki sözcük de; sonuncusu sözcük başı olarak da';
+  @override
+  String get searchHelpPhrase => 'Tam ifade';
+  @override
+  String get searchHelpNot => 'Sözcük olmadan';
+  @override
+  String get searchHelpOr => 'Biri ya da öbürü (OR büyük harfle)';
+  @override
+  String get searchHelpTag => 'Etiketi var';
+  @override
+  String get searchHelpField => 'Frontmatter alanı (status = draft da olur)';
+  @override
+  String get searchHelpFolder => 'Klasörün içinde';
+  @override
+  String get searchHelpDates =>
+      'Değiştirilmiş veya oluşturulmuş: yıl, ay veya gün, > < >= <= ile';
+  @override
+  String get searchHelpLinks => 'Başka bir nota bağlantısı var';
+  @override
+  String get searchHelpType => 'Bu türdeki notlar';
+  @override
+  String get searchHelpLinksTo => 'Nota bağlanan notlar';
+  @override
+  String get searchHelpNotes =>
+      'OR iki sözcüğü veya iki filtreyi birleştirir; bir sözcük ile bir filtre '
+      'arasında yalnızca OR sözcüğüdür. has:task henüz yok: dizin görevleri '
+      'bilmiyor.';
+  @override
+  String get searchInFolderAction => 'Bu klasörde ara';
+  @override
+  String get searchRecentTitle => 'Son aramalar';
+  @override
+  String get searchSavedTitle => 'Kayıtlı aramalar';
+  @override
+  String get searchRemoveRecent => 'Son aramalardan kaldır';
+  @override
+  String get searchSaveQuery => 'Bu aramayı kaydet';
+  @override
+  String get searchUnsaveQuery => 'Kayıtlı aramalardan kaldır';
+  @override
+  String get searchSavedMoveToTop => 'En üste taşı';
   @override
   String get searchStop => 'Durdur';
   @override
@@ -1078,6 +1145,24 @@ final class TurkishStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Görevler ve etkinlikler · $count';
   @override
   String searchNotes(int count) => 'Notlar · $count';
+  @override
+  String searchMatches(int count) => '$count eşleşme';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ eşleşme';
+  @override
+  String get searchMatchesFurther => 'Eşleşmeler daha ileride';
+  @override
+  String get searchLookingInIndex => 'Dizindeki sözcükler aranıyor…';
+  @override
+  String get searchInsideWords =>
+      'Tam sözcük bulunamadı — sözcüklerin içindeki eşleşmeler gösteriliyor';
+  @override
+  String get searchNoWholeWords => 'Tam sözcük bulunamadı';
+  @override
+  String get searchInsideWordsScan =>
+      'Sözcüklerin içinde ara (tüm notları okur)';
+  @override
+  String searchDidYouMean(String text) => 'Bunu mu demek istediniz: $text?';
   @override
   String searchGoal(String scope) => '$scope hedefi';
 
@@ -5890,4 +5975,136 @@ final class TurkishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Bu açıklama için resim oluşturulamadı.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Kataloglar';
+  @override
+  String get featureOffCatalogs =>
+      'Katalog yok: Raf yalnızca kitaplığın kendi kitaplarını tutar.';
+  @override
+  String get shelfAddCatalog => 'Katalog ekle';
+  @override
+  String get shelfNoCatalogs =>
+      'Henüz katalog yok. Kitaplarına göz atmak için bir tane ekleyin.';
+  @override
+  String get shelfOfferBody =>
+      'Raf, kataloglarınızı ve kitaplarınızı barındırır. Gezinmede '
+      'gösterilsin mi?';
+  @override
+  String get catalogEdit => 'Düzenle';
+  @override
+  String get catalogEditTitle => 'Kataloğu düzenle';
+  @override
+  String get catalogRemove => 'Kaldır';
+  @override
+  String catalogRemoveTitle(String name) => '“$name” kaldırılsın mı?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalog tüm cihazlarda kitaplıktan, parolası da bu cihazdan '
+      'kaldırılır. Önceden indirilen kitaplar kalır.';
+  @override
+  String get catalogAddressLabel => 'Katalog adresi';
+  @override
+  String get catalogName => 'Ad';
+  @override
+  String get catalogPasswordNote =>
+      'Parola bu cihazda, sistemin güvenli depolamasında kalır. Kataloğun '
+      'adı, adresi ve kullanıcısı kitaplıkla birlikte gider: diğer cihazlar '
+      'yalnızca parolayı sorar.';
+  @override
+  String get catalogTry => 'Dene';
+  @override
+  String get catalogAdd => 'Ekle';
+  @override
+  String get catalogPlainWarning =>
+      'Adres http://: parola ve kitaplar şifrelenmeden iletilir. Ev ağında ya '
+      'da VPN üzerinden bu sorun değildir.';
+  @override
+  String catalogFound(String title) => 'OPDS kataloğu “$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS kataloğu “$title”. Kullanıcı ve parola istiyor.';
+  @override
+  String get catalogNeedsCredentials => 'Katalog kullanıcı ve parola istiyor.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalog bu kullanıcıyı ve parolayı kabul etmedi.';
+  @override
+  String get catalogNotOpds =>
+      'Bu adres yanıt veriyor, ancak bir OPDS kataloğuyla değil.';
+  @override
+  String get catalogNotFound => 'Bu adreste hiçbir şey yok.';
+  @override
+  String get catalogUnreachable => 'Kataloğa ulaşılamadı.';
+  @override
+  String get catalogAddressEmpty => 'Kataloğun adresini yazın.';
+  @override
+  String get catalogAddressScheme =>
+      'Adres http:// veya https:// ile başlamalıdır.';
+  @override
+  String get catalogAddressCredentials =>
+      'Kullanıcıyı ve parolayı adrese yazmayın: bunların kendi alanları var.';
+  @override
+  String get catalogAddressInvalid => 'Bu bir web adresi değil.';
+  @override
+  String catalogPasswordTitle(String name) => '“$name” parolası';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Bu cihazda henüz $user için parola yok. Burada, sistemin güvenli '
+      'depolamasında kalacak.';
+  @override
+  String get catalogEnterPassword => 'Parolayı gir';
+  @override
+  String get catalogBack => 'Geri';
+  @override
+  String get catalogSearchHint => 'Katalogda ara';
+  @override
+  String get catalogEmpty => 'Burada hiçbir şey yok.';
+  @override
+  String get catalogMoreFailed => 'Sonraki sayfa yüklenemedi.';
+  @override
+  String get catalogStateDrm => 'DRM korumalı: Niman bunu açamaz';
+  @override
+  String get catalogStateNoFormat => "Niman'ın açabileceği bir biçim yok";
+  @override
+  String catalogDownloading(String percent) => 'İndiriliyor %$percent';
+  @override
+  String get catalogDownloadingUnknown => 'İndiriliyor…';
+  @override
+  String get catalogFormats => 'Biçim';
+  @override
+  String get catalogFormatNoOpen => "Niman'da açılmaz";
+  @override
+  String catalogFromCatalog(String name) => '$name kataloğundan';
+  @override
+  String get catalogDownloadIntoLibrary => 'Kitaplığa indir';
+  @override
+  String get tabShelf => 'Raf';
+  @override
+  String get shelfInLibrary => 'Kitaplıkta';
+  @override
+  String get shelfReading => 'Okunuyor';
+  @override
+  String get shelfGridPending =>
+      'Kitaplıktaki kitaplar burada kapaklar, süzgeçler ve sıralamayla '
+      'listelenecek. Bu kısım henüz gelmedi.';
+  @override
+  String get catalogStorageFull => 'Cihazda yer kalmadı.';
+  @override
+  String get catalogStorageFailed => 'Kitaplığın klasörüne yazılamıyor.';
+  @override
+  String get catalogDownloadNotBook => 'Katalog bir kitap göndermedi.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title” indirilemedi. $reason';
+  @override
+  String get booksFolderDefault => 'Kitaplar';
+  @override
+  String get unknownAuthorFolder => 'Bilinmeyen yazar';
+  @override
+  String get catalogDownloadFolderTitle => 'İndirme klasörü';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Kitaplar buraya gelir, her yazar için bir klasör.';
 }

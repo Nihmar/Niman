@@ -1069,14 +1069,81 @@ final class BasqueStrings extends Strings {
   String get searchModeContains => 'Eman du';
   @override
   String get searchEmptyHint =>
-      'Idatzi bibliotekan bilatzeko, edo tekla = balioa frontmatter '
-      'iragazteko';
+      'Idatzi liburutegian bilatzeko. Gehitu iragazkiak, adibidez #etiketa, '
+      'in:karpeta edo status:draft; ? botoiak sintaxia erakusten du';
   @override
   String get searchTooShortHint => 'Idatzi gutxienez 2 karaktere';
   @override
   String get searchNoMatches => 'Ez dago emaitzarik';
   @override
   String get searchLoadMore => 'Ikusi gehiago';
+  @override
+  String get searchFiltersTooltip => 'Iragazkiak';
+  @override
+  String get searchFilterTag => 'Etiketa';
+  @override
+  String get searchFilterFolder => 'Karpeta';
+  @override
+  String get searchFilterModifiedSince => 'Honetatik aldatua';
+  @override
+  String get searchFilterModifiedBefore => 'Hau baino lehen aldatua';
+  @override
+  String get searchFilterCreatedSince => 'Honetatik sortua';
+  @override
+  String get searchFilterCreatedBefore => 'Hau baino lehen sortua';
+  @override
+  String get searchFilterHasLinks => 'Estekak ditu';
+  @override
+  String get searchFilterType => 'Ohar mota';
+  @override
+  String get searchFilterLinksTo => 'Honetara estekatzen du';
+  @override
+  String get searchOrderRelevance => 'Garrantzia';
+  @override
+  String get searchHelpTitle => 'Bilaketaren sintaxia';
+  @override
+  String get searchHelpWords => 'Bi hitzak; azkena hitz hasiera gisa ere';
+  @override
+  String get searchHelpPhrase => 'Esaldi zehatza';
+  @override
+  String get searchHelpNot => 'Hitzik gabe';
+  @override
+  String get searchHelpOr => 'Bata edo bestea (OR maiuskulaz)';
+  @override
+  String get searchHelpTag => 'Etiketa du';
+  @override
+  String get searchHelpField =>
+      'Frontmatter eremua (status = draft ere balio du)';
+  @override
+  String get searchHelpFolder => 'Karpetaren barruan';
+  @override
+  String get searchHelpDates =>
+      'Aldatua edo sortua: urtea, hilabetea edo eguna, > < >= <= erabiliz';
+  @override
+  String get searchHelpLinks => 'Beste ohar baterako esteka du';
+  @override
+  String get searchHelpType => 'Mota horretako oharrak';
+  @override
+  String get searchHelpLinksTo => 'Oharrera estekatzen duten oharrak';
+  @override
+  String get searchHelpNotes =>
+      'OR-ek bi hitz edo bi iragazki lotzen ditu; hitz baten eta iragazki '
+      'baten artean OR hitza besterik ez da. has:task oraindik ez dago '
+      'eskuragarri: indizeak ez ditu zereginak ezagutzen.';
+  @override
+  String get searchInFolderAction => 'Bilatu karpeta honetan';
+  @override
+  String get searchRecentTitle => 'Azken bilaketak';
+  @override
+  String get searchSavedTitle => 'Gordetako bilaketak';
+  @override
+  String get searchRemoveRecent => 'Kendu azken bilaketetatik';
+  @override
+  String get searchSaveQuery => 'Gorde bilaketa hau';
+  @override
+  String get searchUnsaveQuery => 'Kendu gordetako bilaketetatik';
+  @override
+  String get searchSavedMoveToTop => 'Eraman gora';
   @override
   String get searchStop => 'Gelditu';
   @override
@@ -1089,6 +1156,24 @@ final class BasqueStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Zereginak eta gertaerak · $count';
   @override
   String searchNotes(int count) => 'Oharrak · $count';
+  @override
+  String searchMatches(int count) => '$count bat-etortze';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ bat-etortze';
+  @override
+  String get searchMatchesFurther => 'Bat-etortzeak aurrerago';
+  @override
+  String get searchLookingInIndex => 'Aurkibideko hitzetan bilatzen…';
+  @override
+  String get searchInsideWords =>
+      'Ez da hitz osorik aurkitu — hitzen barruko bat-etortzeak erakusten dira';
+  @override
+  String get searchNoWholeWords => 'Ez da hitz osorik aurkitu';
+  @override
+  String get searchInsideWordsScan =>
+      'Bilatu hitzen barruan (ohar guztiak irakurtzen ditu)';
+  @override
+  String searchDidYouMean(String text) => '$text esan nahi zenuen?';
   @override
   String searchGoal(String scope) => 'Helburua: $scope';
 
@@ -6002,4 +6087,137 @@ final class BasqueStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Ezin izan da irudirik sortu ohar honetarako.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalogoak';
+  @override
+  String get featureOffCatalogs =>
+      'Katalogorik ez: apalak liburutegiaren beraren liburuak bakarrik '
+      'gordetzen ditu.';
+  @override
+  String get shelfAddCatalog => 'Gehitu katalogoa';
+  @override
+  String get shelfNoCatalogs =>
+      'Oraindik ez dago katalogorik. Gehitu bat bere liburuak arakatzeko.';
+  @override
+  String get shelfOfferBody =>
+      'Apalak zure katalogoak eta liburuak biltzen ditu. Nabigazioan erakutsi?';
+  @override
+  String get catalogEdit => 'Editatu';
+  @override
+  String get catalogEditTitle => 'Katalogoa editatu';
+  @override
+  String get catalogRemove => 'Kendu';
+  @override
+  String catalogRemoveTitle(String name) => '«$name» kendu?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalogoa liburutegitik kentzen da gailu guztietan, eta bere pasahitza '
+      'gailu honetatik. Dagoeneko deskargatutako liburuak mantentzen dira.';
+  @override
+  String get catalogAddressLabel => 'Katalogoaren helbidea';
+  @override
+  String get catalogName => 'Izena';
+  @override
+  String get catalogPasswordNote =>
+      'Pasahitza gailu honetan geratzen da, sistemaren biltegi seguruan. '
+      'Katalogoaren izena, helbidea eta erabiltzailea liburutegiarekin '
+      'bidaiatzen dute: beste gailuek pasahitza bakarrik eskatzen dute.';
+  @override
+  String get catalogTry => 'Probatu';
+  @override
+  String get catalogAdd => 'Gehitu';
+  @override
+  String get catalogPlainWarning =>
+      'Helbidea http:// da: pasahitza eta liburuak enkriptatu gabe bidaiatzen '
+      'dute. Etxeko sare batean edo VPN batean ondo dago.';
+  @override
+  String catalogFound(String title) => 'OPDS katalogoa: «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS katalogoa: «$title». Erabiltzailea eta pasahitza eskatzen ditu.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Katalogoak erabiltzailea eta pasahitza eskatzen ditu.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalogoak ez ditu erabiltzaile eta pasahitz hauek onartu.';
+  @override
+  String get catalogNotOpds =>
+      'Helbide honek erantzuten du, baina ez OPDS katalogo batekin.';
+  @override
+  String get catalogNotFound => 'Helbide honetan ez dago ezer.';
+  @override
+  String get catalogUnreachable => 'Ezin izan da katalogoarekin konektatu.';
+  @override
+  String get catalogAddressEmpty => 'Idatzi katalogoaren helbidea.';
+  @override
+  String get catalogAddressScheme =>
+      'Helbidea http:// edo https:// bidez hasi behar da.';
+  @override
+  String get catalogAddressCredentials =>
+      'Ez jarri erabiltzailea eta pasahitza helbidean: bere eremuak dituzte.';
+  @override
+  String get catalogAddressInvalid => 'Hau ez da web-helbide bat.';
+  @override
+  String catalogPasswordTitle(String name) => '«$name» katalogoaren pasahitza';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Gailu honek ez du oraindik $user erabiltzailearen pasahitzik. Hemen '
+      'geratuko da, sistemaren biltegi seguruan.';
+  @override
+  String get catalogEnterPassword => 'Sartu pasahitza';
+  @override
+  String get catalogBack => 'Atzera';
+  @override
+  String get catalogSearchHint => 'Bilatu katalogoan';
+  @override
+  String get catalogEmpty => 'Hemen ez dago ezer.';
+  @override
+  String get catalogMoreFailed => 'Ezin izan da hurrengo orria kargatu.';
+  @override
+  String get catalogStateDrm => 'DRM bidez babestua: Nimanek ezin du ireki';
+  @override
+  String get catalogStateNoFormat => 'Nimanek ireki dezakeen formaturik ez';
+  @override
+  String catalogDownloading(String percent) => 'Deskargatzen $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Deskargatzen…';
+  @override
+  String get catalogFormats => 'Formatua';
+  @override
+  String get catalogFormatNoOpen => 'ez da Niman-en irekitzen';
+  @override
+  String catalogFromCatalog(String name) => '$name katalogotik';
+  @override
+  String get catalogDownloadIntoLibrary => 'Deskargatu liburutegira';
+  @override
+  String get tabShelf => 'Apala';
+  @override
+  String get shelfInLibrary => 'Liburutegian';
+  @override
+  String get shelfReading => 'Irakurtzen';
+  @override
+  String get shelfGridPending =>
+      'Hemen liburutegiko liburuak agertuko dira, azalekin, iragazkiekin eta '
+      'ordenarekin. Zati hori oraindik badator.';
+  @override
+  String get catalogStorageFull => 'Ez dago leku libre gehiagorik gailuan.';
+  @override
+  String get catalogStorageFailed => 'Ezin da liburutegiaren karpetan idatzi.';
+  @override
+  String get catalogDownloadNotBook => 'Katalogoak ez du libururik bidali.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» ez da deskargatu. $reason';
+  @override
+  String get booksFolderDefault => 'Liburuak';
+  @override
+  String get unknownAuthorFolder => 'Egile ezezaguna';
+  @override
+  String get catalogDownloadFolderTitle => 'Deskargen karpeta';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Liburuak hemen gordetzen dira, egile bakoitzeko karpeta bat.';
 }

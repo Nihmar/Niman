@@ -15,6 +15,8 @@ import 'package:niman/src/library/indexing_status.dart';
 import 'package:niman/src/library/library_registry.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/opds/download/book_origin.dart';
+import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/sync/sync_secrets.dart';
@@ -815,6 +817,56 @@ void main() {
     await controller.close();
     await controller.dispose();
   });
+
+  test('deleting a downloaded book drops where it came from', () async {
+    // #1521: the same rule as for a reading position.
+    File(p.join(root.path, 'Libri', 'a.epub'))
+      ..parent.createSync()
+      ..writeAsBytesSync([0]);
+    final controller = makeController();
+    await controller.open(root.path, create: false);
+    final origins = BookOrigins(root.path);
+    await origins.record(
+      'Libri/a.epub',
+      BookOrigin(
+        catalogId: 'c1',
+        entryId: 'urn:1',
+        url: 'https://books.example.org/1.epub',
+        at: DateTime.utc(2026, 12, 11),
+      ),
+    );
+    expect(await origins.originOf('Libri/a.epub'), isNotNull);
+
+    // The origins say when they changed: the real event is awaited.
+    final dropped = BookOrigins.changes.firstWhere((r) => r == root.path);
+    await controller.ops!.delete('Libri/a.epub');
+    await dropped.timeout(const Duration(seconds: 60));
+
+    expect(await origins.originOf('Libri/a.epub'), isNull);
+    await controller.close();
+    await controller.dispose();
+  });
+
+  test(
+    "a library has its catalogs' books, made and read by nothing until used, "
+    'and gone with it (#1521)',
+    () async {
+      final controller = makeController();
+      expect(controller.librarySettings.books, isNull);
+      await controller.open(root.path, create: false);
+      final books = controller.librarySettings.books!;
+      expect(books.root, root.path);
+      expect(controller.librarySettings.catalogs, same(books.catalogs));
+      // Opening reads and makes nothing of them.
+      expect(books.origins.isLoaded, isFalse);
+      expect(Directory(p.join(root.path, 'Libri')).existsSync(), isFalse);
+
+      await controller.close();
+      expect(controller.librarySettings.books, isNull);
+      expect(controller.librarySettings.catalogs, isNull);
+      await controller.dispose();
+    },
+  );
 }
 
 final class _BrokenSecrets implements SyncSecretStore {

@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/ui/search_screen.dart';
@@ -28,6 +29,7 @@ final class _OrderedReplace extends FakeReplaceSource {
     required bool caseSensitive,
     ReplaceMode mode = ReplaceMode.words,
     Set<String>? only,
+    SearchQuery? scope,
     Set<String> skip = const {},
     void Function(int done, int total)? onProgress,
   }) {
@@ -38,6 +40,7 @@ final class _OrderedReplace extends FakeReplaceSource {
       caseSensitive: caseSensitive,
       mode: mode,
       only: only,
+      scope: scope,
       skip: skip,
       onProgress: onProgress,
     );

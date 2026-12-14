@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/search/task_events.dart';
-import 'package:niman/src/ui/search_field_pager.dart';
+import 'package:niman/src/ui/search_query_pager.dart';
 import 'package:niman/src/ui/search_task_events.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -42,9 +42,9 @@ final class SearchResultsList extends StatelessWidget {
   /// Whether the list ends in its Show more row.
   final bool hasMore;
 
-  /// The pages of the `key = value` filter the hits came from, or null
+  /// The pages of the query of filters the hits came from, or null
   /// for a text search.
-  final FieldPager? pager;
+  final QueryPager? pager;
 
   /// Whether a contains scan is still running (#1038).
   final bool scanning;

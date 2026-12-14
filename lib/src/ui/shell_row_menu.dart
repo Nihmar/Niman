@@ -42,6 +42,9 @@ RowMenuEntry _kindEntry(CreateKind kind, String prefix) => (
   destructive: false,
 );
 
+/// The action a folder's *Search in this folder* resolves to (#1462).
+const String searchInFolderAction = 'searchfolder';
+
 /// The phone's long-press sheet (T-UI-05): the note actions, scoped to
 /// the pressed row. Resolves to the chosen action, or null. A pointer's
 /// menu grows from [anchor], the row held.
@@ -153,6 +156,14 @@ Future<String?> showTreeBackgroundMenuAt(
         value: 'folder',
         destructive: false,
       ),
+      if (here != null && features.isOn(LibraryFeature.search))
+        (
+          key: const Key('tree-menu-search-folder'),
+          icon: Icons.search,
+          label: AppStrings.searchInFolderAction,
+          value: searchInFolderAction,
+          destructive: false,
+        ),
       (
         key: const Key('tree-menu-export'),
         icon: Icons.save_alt_outlined,
@@ -376,8 +387,17 @@ _RowMenuParts _rowMenuParts(
       ),
   ];
 
-  // What this note is: the roles it can be given, and its own past.
+  // What this note is: the roles it can be given, and its own past; and for
+  // a folder, what is looked for in it.
   final roles = <RowMenuEntry>[
+    if (note.isDir && features.isOn(LibraryFeature.search))
+      (
+        key: const Key('menu-search-folder'),
+        icon: Icons.search,
+        label: AppStrings.searchInFolderAction,
+        value: searchInFolderAction,
+        destructive: false,
+      ),
     if (!note.isDir && features.isOn(LibraryFeature.quickNote))
       (
         key: const Key('menu-quick-note'),

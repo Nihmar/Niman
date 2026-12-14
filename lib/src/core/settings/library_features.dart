@@ -57,6 +57,10 @@ enum LibraryFeature {
   /// Reading: annotating and highlighting in a reader.
   annotations('annotations', parent: readers),
 
+  /// Reading: the OPDS catalogs of the Shelf, the network part of it (#1520).
+  /// Off, the Shelf keeps the library's own books.
+  catalogs('catalogs', parent: readers),
+
   /// Reading: text recognition. It does not need the readers: images are
   /// recognised without them.
   ocr('ocr'),

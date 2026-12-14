@@ -1072,14 +1072,82 @@ final class SwedishStrings extends Strings {
   String get searchModeContains => 'Innehåller';
   @override
   String get searchEmptyHint =>
-      'Skriv för att söka i biblioteket, eller nyckel = värde för att '
-      'filtrera på frontmatter';
+      'Skriv för att söka i biblioteket. Lägg till filter som #tagg, in:mapp '
+      'eller status:draft; knappen ? visar syntaxen';
   @override
   String get searchTooShortHint => 'Skriv minst 2 tecken';
   @override
   String get searchNoMatches => 'Inga träffar';
   @override
   String get searchLoadMore => 'Visa mer';
+  @override
+  String get searchFiltersTooltip => 'Filter';
+  @override
+  String get searchFilterTag => 'Tagg';
+  @override
+  String get searchFilterFolder => 'Mapp';
+  @override
+  String get searchFilterModifiedSince => 'Ändrad sedan';
+  @override
+  String get searchFilterModifiedBefore => 'Ändrad före';
+  @override
+  String get searchFilterCreatedSince => 'Skapad sedan';
+  @override
+  String get searchFilterCreatedBefore => 'Skapad före';
+  @override
+  String get searchFilterHasLinks => 'Har länkar';
+  @override
+  String get searchFilterType => 'Anteckningstyp';
+  @override
+  String get searchFilterLinksTo => 'Länkar till';
+  @override
+  String get searchOrderRelevance => 'Relevans';
+  @override
+  String get searchHelpTitle => 'Söksyntax';
+  @override
+  String get searchHelpWords =>
+      'Båda orden; det sista också som början på ett ord';
+  @override
+  String get searchHelpPhrase => 'Den exakta frasen';
+  @override
+  String get searchHelpNot => 'Utan ordet';
+  @override
+  String get searchHelpOr => 'Det ena eller det andra (OR med versaler)';
+  @override
+  String get searchHelpTag => 'Har taggen';
+  @override
+  String get searchHelpField =>
+      'Frontmatter-fält (status = draft fungerar också)';
+  @override
+  String get searchHelpFolder => 'I mappen';
+  @override
+  String get searchHelpDates =>
+      'Ändrad eller skapad: ett år, en månad eller en dag, med > < >= <=';
+  @override
+  String get searchHelpLinks => 'Har en länk till en annan anteckning';
+  @override
+  String get searchHelpType => 'Anteckningar av den typen';
+  @override
+  String get searchHelpLinksTo => 'Anteckningar som länkar till anteckningen';
+  @override
+  String get searchHelpNotes =>
+      'OR förenar två ord eller två filter; mellan ett ord och ett filter är '
+      'det bara ordet OR. has:task finns inte än: indexet känner inte till '
+      'uppgifter.';
+  @override
+  String get searchInFolderAction => 'Sök i den här mappen';
+  @override
+  String get searchRecentTitle => 'Senaste sökningar';
+  @override
+  String get searchSavedTitle => 'Sparade sökningar';
+  @override
+  String get searchRemoveRecent => 'Ta bort från senaste sökningar';
+  @override
+  String get searchSaveQuery => 'Spara den här sökningen';
+  @override
+  String get searchUnsaveQuery => 'Ta bort från sparade sökningar';
+  @override
+  String get searchSavedMoveToTop => 'Flytta högst upp';
   @override
   String get searchStop => 'Stoppa';
   @override
@@ -1092,6 +1160,23 @@ final class SwedishStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Uppgifter och händelser · $count';
   @override
   String searchNotes(int count) => 'Anteckningar · $count';
+  @override
+  String searchMatches(int count) => count == 1 ? '1 träff' : '$count träffar';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ träffar';
+  @override
+  String get searchMatchesFurther => 'Träffar längre fram';
+  @override
+  String get searchLookingInIndex => 'Söker bland indexets ord…';
+  @override
+  String get searchInsideWords =>
+      'Inga hela ord hittades — visar träffar inuti ord';
+  @override
+  String get searchNoWholeWords => 'Inga hela ord hittades';
+  @override
+  String get searchInsideWordsScan => 'Sök inuti ord (läser alla anteckningar)';
+  @override
+  String searchDidYouMean(String text) => 'Menade du $text?';
   @override
   String searchGoal(String scope) => 'Mål: $scope';
 
@@ -5964,4 +6049,136 @@ final class SwedishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Ingen bild kunde skapas för den här anteckningen.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Kataloger';
+  @override
+  String get featureOffCatalogs =>
+      'Inga kataloger: Hyllan behåller bara bibliotekets egna böcker.';
+  @override
+  String get shelfAddCatalog => 'Lägg till katalog';
+  @override
+  String get shelfNoCatalogs =>
+      'Inga kataloger ännu. Lägg till en för att bläddra bland dess böcker.';
+  @override
+  String get shelfOfferBody =>
+      'Hyllan samlar dina kataloger och böcker. Visa den i navigeringen?';
+  @override
+  String get catalogEdit => 'Redigera';
+  @override
+  String get catalogEditTitle => 'Redigera katalog';
+  @override
+  String get catalogRemove => 'Ta bort';
+  @override
+  String catalogRemoveTitle(String name) => 'Ta bort ”$name”?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalogen tas bort från biblioteket på alla enheter, och dess lösenord '
+      'från den här. Redan nedladdade böcker finns kvar.';
+  @override
+  String get catalogAddressLabel => 'Katalogens adress';
+  @override
+  String get catalogName => 'Namn';
+  @override
+  String get catalogPasswordNote =>
+      'Lösenordet stannar på den här enheten, i systemets säkra lagring. '
+      'Katalogens namn, adress och användare följer med biblioteket: andra '
+      'enheter frågar bara efter lösenordet.';
+  @override
+  String get catalogTry => 'Prova';
+  @override
+  String get catalogAdd => 'Lägg till';
+  @override
+  String get catalogPlainWarning =>
+      'Adressen är http://: lösenordet och böckerna skickas okrypterat. Det '
+      'går bra i ett hemmanätverk eller över VPN.';
+  @override
+  String catalogFound(String title) => 'OPDS-katalog ”$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS-katalog ”$title”. Den begär användare och lösenord.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Katalogen begär användare och lösenord.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalogen godtog inte den här användaren och det här lösenordet.';
+  @override
+  String get catalogNotOpds => 'Adressen svarar, men inte med en OPDS-katalog.';
+  @override
+  String get catalogNotFound => 'Det finns ingenting på den här adressen.';
+  @override
+  String get catalogUnreachable => 'Katalogen gick inte att nå.';
+  @override
+  String get catalogAddressEmpty => 'Skriv katalogens adress.';
+  @override
+  String get catalogAddressScheme =>
+      'Adressen måste börja med http:// eller https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Skriv inte användare och lösenord i adressen: de har egna fält.';
+  @override
+  String get catalogAddressInvalid => 'Det här är inte en webbadress.';
+  @override
+  String catalogPasswordTitle(String name) => 'Lösenord för ”$name”';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Den här enheten har inget lösenord för $user än. Det stannar här, i '
+      'systemets säkra lagring.';
+  @override
+  String get catalogEnterPassword => 'Ange lösenord';
+  @override
+  String get catalogBack => 'Tillbaka';
+  @override
+  String get catalogSearchHint => 'Sök i katalogen';
+  @override
+  String get catalogEmpty => 'Inget här.';
+  @override
+  String get catalogMoreFailed => 'Nästa sida kunde inte laddas.';
+  @override
+  String get catalogStateDrm => 'Skyddad av DRM: Niman kan inte öppna den';
+  @override
+  String get catalogStateNoFormat => 'Inget format som Niman kan öppna';
+  @override
+  String catalogDownloading(String percent) => 'Laddar ned $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Laddar ned…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => 'öppnas inte i Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Från katalogen $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Ladda ned till biblioteket';
+  @override
+  String get tabShelf => 'Hylla';
+  @override
+  String get shelfInLibrary => 'I biblioteket';
+  @override
+  String get shelfReading => 'Läser nu';
+  @override
+  String get shelfGridPending =>
+      'Här visas bibliotekets böcker, med omslag, filter och sortering. Den '
+      'delen kommer senare.';
+  @override
+  String get catalogStorageFull => 'Det finns inget utrymme kvar på enheten.';
+  @override
+  String get catalogStorageFailed =>
+      'Det går inte att skriva till bibliotekets mapp.';
+  @override
+  String get catalogDownloadNotBook => 'Katalogen skickade ingen bok.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '”$title” laddades inte ned. $reason';
+  @override
+  String get booksFolderDefault => 'Böcker';
+  @override
+  String get unknownAuthorFolder => 'Okänd författare';
+  @override
+  String get catalogDownloadFolderTitle => 'Mapp för nedladdade böcker';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Böckerna hamnar här, en mapp per författare.';
 }

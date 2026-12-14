@@ -1077,14 +1077,79 @@ final class PolishStrings extends Strings {
   String get searchModeContains => 'Zawiera';
   @override
   String get searchEmptyHint =>
-      'Wpisz, aby przeszukać bibliotekę, lub klucz = wartość, aby '
-      'filtrować po frontmatter';
+      'Wpisz, aby przeszukać bibliotekę. Dodaj filtry, np. #tag, in:folder lub '
+      'status:draft; przycisk ? pokazuje składnię';
   @override
   String get searchTooShortHint => 'Wpisz co najmniej 2 znaki';
   @override
   String get searchNoMatches => 'Brak wyników';
   @override
   String get searchLoadMore => 'Pokaż więcej';
+  @override
+  String get searchFiltersTooltip => 'Filtry';
+  @override
+  String get searchFilterTag => 'Tag';
+  @override
+  String get searchFilterFolder => 'Folder';
+  @override
+  String get searchFilterModifiedSince => 'Zmieniona od';
+  @override
+  String get searchFilterModifiedBefore => 'Zmieniona przed';
+  @override
+  String get searchFilterCreatedSince => 'Utworzona od';
+  @override
+  String get searchFilterCreatedBefore => 'Utworzona przed';
+  @override
+  String get searchFilterHasLinks => 'Ma łącza';
+  @override
+  String get searchFilterType => 'Rodzaj notatki';
+  @override
+  String get searchFilterLinksTo => 'Linkuje do';
+  @override
+  String get searchOrderRelevance => 'Trafność';
+  @override
+  String get searchHelpTitle => 'Składnia wyszukiwania';
+  @override
+  String get searchHelpWords => 'Oba słowa; ostatnie także jako początek słowa';
+  @override
+  String get searchHelpPhrase => 'Dokładna fraza';
+  @override
+  String get searchHelpNot => 'Bez słowa';
+  @override
+  String get searchHelpOr => 'Jedno lub drugie (OR wielkimi literami)';
+  @override
+  String get searchHelpTag => 'Ma tag';
+  @override
+  String get searchHelpField => 'Pole frontmatter (status = draft też działa)';
+  @override
+  String get searchHelpFolder => 'Wewnątrz folderu';
+  @override
+  String get searchHelpDates =>
+      'Zmieniona lub utworzona: rok, miesiąc lub dzień, z > < >= <=';
+  @override
+  String get searchHelpLinks => 'Ma link do innej notatki';
+  @override
+  String get searchHelpType => 'Notatki tego rodzaju';
+  @override
+  String get searchHelpLinksTo => 'Notatki linkujące do notatki';
+  @override
+  String get searchHelpNotes =>
+      'OR łączy dwa słowa lub dwa filtry; między słowem a filtrem to po prostu '
+      'słowo OR. has:task jeszcze nie jest dostępne: indeks nie zna zadań.';
+  @override
+  String get searchInFolderAction => 'Szukaj w tym folderze';
+  @override
+  String get searchRecentTitle => 'Ostatnie wyszukiwania';
+  @override
+  String get searchSavedTitle => 'Zapisane wyszukiwania';
+  @override
+  String get searchRemoveRecent => 'Usuń z ostatnich wyszukiwań';
+  @override
+  String get searchSaveQuery => 'Zapisz to wyszukiwanie';
+  @override
+  String get searchUnsaveQuery => 'Usuń z zapisanych wyszukiwań';
+  @override
+  String get searchSavedMoveToTop => 'Przenieś na górę';
   @override
   String get searchStop => 'Zatrzymaj';
   @override
@@ -1096,6 +1161,24 @@ final class PolishStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Zadania i wydarzenia · $count';
   @override
   String searchNotes(int count) => 'Notatki · $count';
+  @override
+  String searchMatches(int count) => 'Dopasowania: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Dopasowania: $count+';
+  @override
+  String get searchMatchesFurther => 'Dopasowania dalej';
+  @override
+  String get searchLookingInIndex => 'Szukanie wśród słów indeksu…';
+  @override
+  String get searchInsideWords =>
+      'Nie znaleziono całych słów — pokazano trafienia wewnątrz słów';
+  @override
+  String get searchNoWholeWords => 'Nie znaleziono całych słów';
+  @override
+  String get searchInsideWordsScan =>
+      'Szukaj wewnątrz słów (czyta wszystkie notatki)';
+  @override
+  String searchDidYouMean(String text) => 'Czy chodziło Ci o $text?';
   @override
   String searchGoal(String scope) => 'Cel: $scope';
 
@@ -6012,4 +6095,136 @@ final class PolishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Nie udało się utworzyć obrazu dla tej adnotacji.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalogi';
+  @override
+  String get featureOffCatalogs =>
+      'Bez katalogów: Półka zachowuje tylko książki samej biblioteki.';
+  @override
+  String get shelfAddCatalog => 'Dodaj katalog';
+  @override
+  String get shelfNoCatalogs =>
+      'Brak katalogów. Dodaj jeden, aby przeglądać jego książki.';
+  @override
+  String get shelfOfferBody =>
+      'Półka zawiera Twoje katalogi i książki. Pokazać ją w nawigacji?';
+  @override
+  String get catalogEdit => 'Edytuj';
+  @override
+  String get catalogEditTitle => 'Edycja katalogu';
+  @override
+  String get catalogRemove => 'Usuń';
+  @override
+  String catalogRemoveTitle(String name) => 'Usunąć „$name”?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalog zniknie z biblioteki na wszystkich urządzeniach, a jego hasło '
+      'z tego. Pobrane już książki zostaną.';
+  @override
+  String get catalogAddressLabel => 'Adres katalogu';
+  @override
+  String get catalogName => 'Nazwa';
+  @override
+  String get catalogPasswordNote =>
+      'Hasło zostaje na tym urządzeniu, w bezpiecznym magazynie systemu. '
+      'Nazwa, adres i użytkownik katalogu podróżują z biblioteką: inne '
+      'urządzenia pytają tylko o hasło.';
+  @override
+  String get catalogTry => 'Wypróbuj';
+  @override
+  String get catalogAdd => 'Dodaj';
+  @override
+  String get catalogPlainWarning =>
+      'Adres to http://: hasło i książki są przesyłane bez szyfrowania. W '
+      'sieci domowej lub przez VPN to w porządku.';
+  @override
+  String catalogFound(String title) => 'Katalog OPDS „$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Katalog OPDS „$title”. Wymaga użytkownika i hasła.';
+  @override
+  String get catalogNeedsCredentials => 'Katalog wymaga użytkownika i hasła.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalog nie przyjął tego użytkownika i hasła.';
+  @override
+  String get catalogNotOpds => 'Ten adres odpowiada, ale nie katalogiem OPDS.';
+  @override
+  String get catalogNotFound => 'Pod tym adresem nic nie ma.';
+  @override
+  String get catalogUnreachable => 'Nie można połączyć się z katalogiem.';
+  @override
+  String get catalogAddressEmpty => 'Wpisz adres katalogu.';
+  @override
+  String get catalogAddressScheme =>
+      'Adres musi zaczynać się od http:// lub https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Nie wpisuj użytkownika i hasła w adresie: mają osobne pola.';
+  @override
+  String get catalogAddressInvalid => 'To nie jest adres internetowy.';
+  @override
+  String catalogPasswordTitle(String name) => 'Hasło do „$name”';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'To urządzenie nie ma jeszcze hasła dla $user. Zostanie tutaj, w '
+      'bezpiecznym magazynie systemu.';
+  @override
+  String get catalogEnterPassword => 'Wpisz hasło';
+  @override
+  String get catalogBack => 'Wstecz';
+  @override
+  String get catalogSearchHint => 'Szukaj w katalogu';
+  @override
+  String get catalogEmpty => 'Nic tu nie ma.';
+  @override
+  String get catalogMoreFailed => 'Nie udało się wczytać następnej strony.';
+  @override
+  String get catalogStateDrm => 'Chronione DRM: Niman nie może tego otworzyć';
+  @override
+  String get catalogStateNoFormat =>
+      'Brak formatu, który Niman potrafi otworzyć';
+  @override
+  String catalogDownloading(String percent) => 'Pobieranie $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Pobieranie…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => 'nie otwiera się w Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Z katalogu $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Pobierz do biblioteki';
+  @override
+  String get tabShelf => 'Półka';
+  @override
+  String get shelfInLibrary => 'W bibliotece';
+  @override
+  String get shelfReading => 'W trakcie czytania';
+  @override
+  String get shelfGridPending =>
+      'Tu pojawią się książki z biblioteki, z okładkami, filtrami i '
+      'sortowaniem. Ta część dopiero powstanie.';
+  @override
+  String get catalogStorageFull => 'Na urządzeniu nie ma już miejsca.';
+  @override
+  String get catalogStorageFailed =>
+      'Do folderu biblioteki nie można zapisywać.';
+  @override
+  String get catalogDownloadNotBook => 'Katalog nie przysłał książki.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title” nie została pobrana. $reason';
+  @override
+  String get booksFolderDefault => 'Książki';
+  @override
+  String get unknownAuthorFolder => 'Nieznany autor';
+  @override
+  String get catalogDownloadFolderTitle => 'Folder pobranych książek';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Książki trafiają tutaj, po jednym folderze na autora.';
 }

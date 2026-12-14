@@ -11,6 +11,9 @@ import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/library/open_library_settings.dart';
+import 'package:niman/src/opds/catalog/catalog_service.dart';
+import 'package:niman/src/opds/library_books.dart';
+import 'package:niman/src/search/saved_search.dart';
 
 /// The [LibraryPreferences] of the open library, read from and written to
 /// its `.niman/settings.json` through [OpenLibrarySettings]: the shipped
@@ -203,6 +206,12 @@ final class OpenLibraryPreferences implements LibraryPreferences {
       _settings.edit((c) => c.copyWith(features: features));
 
   @override
+  CatalogService? get catalogs => _settings.catalogs;
+
+  @override
+  LibraryBooks? get books => _settings.books;
+
+  @override
   Future<FeaturesIntroduction> get featuresIntroduction =>
       _settings.featuresIntroduction;
 
@@ -225,6 +234,38 @@ final class OpenLibraryPreferences implements LibraryPreferences {
   @override
   Future<void> setTodoCollapsedSections(Set<String> ids) async {
     await _settings.edit((c) => c.copyWith(todoCollapsedSections: {...ids}));
+  }
+
+  @override
+  Future<List<SavedSearch>> get savedSearches async =>
+      (await _settings.config).savedSearches;
+
+  @override
+  Future<List<SavedSearch>> editSavedSearches(
+    List<SavedSearch> Function(List<SavedSearch> saved) change,
+  ) async {
+    var saved = const <SavedSearch>[];
+    await _settings.edit((c) {
+      saved = change(c.savedSearches);
+      return c.copyWith(savedSearches: saved);
+    });
+    return saved;
+  }
+
+  @override
+  Future<List<String>> get recentSearches async =>
+      (await _settings.config).recentSearches;
+
+  @override
+  Future<List<String>> editRecentSearches(
+    List<String> Function(List<String> recent) change,
+  ) async {
+    var recent = const <String>[];
+    await _settings.edit((c) {
+      recent = change(c.recentSearches);
+      return c.copyWith(recentSearches: recent);
+    });
+    return recent;
   }
 
   /// How the Files pane shows a folder on this device (#727).

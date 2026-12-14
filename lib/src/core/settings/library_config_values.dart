@@ -302,3 +302,7 @@ String cleanAnnotationsFolder(String folder) =>
 /// [defaultCaptureFolder].
 String cleanCaptureFolder(String folder) =>
     cleanFolderPath(folder, defaultCaptureFolder);
+
+/// Sanitizes the folder downloaded books go in (#1521); an empty result is
+/// empty: no folder has been named yet.
+String cleanBooksFolder(String folder) => cleanFolderPath(folder, '');

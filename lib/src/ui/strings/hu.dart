@@ -1071,14 +1071,80 @@ final class HungarianStrings extends Strings {
   String get searchModeContains => 'Tartalmaz';
   @override
   String get searchEmptyHint =>
-      'Írj valamit a könyvtár kereséséhez, vagy kulcs = érték a frontmatter '
-      'szerinti szűréshez';
+      'Írjon a könyvtárban való kereséshez. Adjon hozzá szűrőket, pl. #címke, '
+      'in:mappa vagy status:draft; a ? gomb mutatja a szintaxist';
   @override
   String get searchTooShortHint => 'Írd be legalább 2 jelet';
   @override
   String get searchNoMatches => 'Nincs találat';
   @override
   String get searchLoadMore => 'Több megjelenítése';
+  @override
+  String get searchFiltersTooltip => 'Szűrők';
+  @override
+  String get searchFilterTag => 'Címke';
+  @override
+  String get searchFilterFolder => 'Mappa';
+  @override
+  String get searchFilterModifiedSince => 'Módosítva ettől';
+  @override
+  String get searchFilterModifiedBefore => 'Módosítva eddig';
+  @override
+  String get searchFilterCreatedSince => 'Létrehozva ettől';
+  @override
+  String get searchFilterCreatedBefore => 'Létrehozva eddig';
+  @override
+  String get searchFilterHasLinks => 'Vannak hivatkozásai';
+  @override
+  String get searchFilterType => 'Jegyzet típusa';
+  @override
+  String get searchFilterLinksTo => 'Hivatkozik rá';
+  @override
+  String get searchOrderRelevance => 'Relevancia';
+  @override
+  String get searchHelpTitle => 'Keresési szintaxis';
+  @override
+  String get searchHelpWords => 'Mindkét szó; az utolsó szókezdetként is';
+  @override
+  String get searchHelpPhrase => 'A pontos kifejezés';
+  @override
+  String get searchHelpNot => 'A szó nélkül';
+  @override
+  String get searchHelpOr => 'Az egyik vagy a másik (OR nagybetűvel)';
+  @override
+  String get searchHelpTag => 'Megvan a címkéje';
+  @override
+  String get searchHelpField => 'Frontmatter mező (a status = draft is jó)';
+  @override
+  String get searchHelpFolder => 'A mappán belül';
+  @override
+  String get searchHelpDates =>
+      'Módosítva vagy létrehozva: év, hónap vagy nap, > < >= <= jelekkel';
+  @override
+  String get searchHelpLinks => 'Hivatkozik egy másik jegyzetre';
+  @override
+  String get searchHelpType => 'Ilyen típusú jegyzetek';
+  @override
+  String get searchHelpLinksTo =>
+      'Jegyzetek, amelyek erre a jegyzetre hivatkoznak';
+  @override
+  String get searchHelpNotes =>
+      'Az OR két szót vagy két szűrőt kapcsol; szó és szűrő között csak az OR '
+      'szó. A has:task még nem érhető el: az index nem ismeri a feladatokat.';
+  @override
+  String get searchInFolderAction => 'Keresés ebben a mappában';
+  @override
+  String get searchRecentTitle => 'Legutóbbi keresések';
+  @override
+  String get searchSavedTitle => 'Mentett keresések';
+  @override
+  String get searchRemoveRecent => 'Eltávolítás a legutóbbi keresések közül';
+  @override
+  String get searchSaveQuery => 'Keresés mentése';
+  @override
+  String get searchUnsaveQuery => 'Eltávolítás a mentett keresések közül';
+  @override
+  String get searchSavedMoveToTop => 'Mozgatás az élre';
   @override
   String get searchStop => 'Leállítás';
   @override
@@ -1091,6 +1157,24 @@ final class HungarianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Feladatok és események · $count';
   @override
   String searchNotes(int count) => 'Jegyzetek · $count';
+  @override
+  String searchMatches(int count) => '$count találat';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ találat';
+  @override
+  String get searchMatchesFurther => 'Találatok lejjebb';
+  @override
+  String get searchLookingInIndex => 'Keresés az index szavai között…';
+  @override
+  String get searchInsideWords =>
+      'Nincs egész szó — a szavakon belüli találatok láthatók';
+  @override
+  String get searchNoWholeWords => 'Nincs egész szó';
+  @override
+  String get searchInsideWordsScan =>
+      'Keresés szavakon belül (minden jegyzetet beolvas)';
+  @override
+  String searchDidYouMean(String text) => 'Erre gondolt: $text?';
   @override
   String searchGoal(String scope) => '$scope cél';
 
@@ -5965,4 +6049,137 @@ final class HungarianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Ehhez a kommenthez nem sikerült képet készíteni.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalógusok';
+  @override
+  String get featureOffCatalogs =>
+      'Nincs katalógus: a Polc csak a könyvtár saját könyveit tartja.';
+  @override
+  String get shelfAddCatalog => 'Katalógus hozzáadása';
+  @override
+  String get shelfNoCatalogs =>
+      'Még nincs katalógus. Adj hozzá egyet, hogy böngészhesd a könyveit.';
+  @override
+  String get shelfOfferBody =>
+      'A Polc a katalógusaidat és a könyveidet tartalmazza. Megjelenítsem a '
+      'navigációban?';
+  @override
+  String get catalogEdit => 'Szerkesztés';
+  @override
+  String get catalogEditTitle => 'Katalógus szerkesztése';
+  @override
+  String get catalogRemove => 'Eltávolítás';
+  @override
+  String catalogRemoveTitle(String name) => 'Eltávolítod: „$name”?';
+  @override
+  String get catalogRemoveBody =>
+      'A katalógus minden eszközön kikerül a könyvtárból, a jelszava pedig '
+      'erről az eszközről. A már letöltött könyvek megmaradnak.';
+  @override
+  String get catalogAddressLabel => 'A katalógus címe';
+  @override
+  String get catalogName => 'Név';
+  @override
+  String get catalogPasswordNote =>
+      'A jelszó ezen az eszközön marad, a rendszer biztonságos tárolójában. A '
+      'katalógus neve, címe és felhasználója a könyvtárral utazik: a többi '
+      'eszköz csak a jelszót kéri.';
+  @override
+  String get catalogTry => 'Kipróbálás';
+  @override
+  String get catalogAdd => 'Hozzáadás';
+  @override
+  String get catalogPlainWarning =>
+      'A cím http://: a jelszó és a könyvek titkosítatlanul utaznak. Otthoni '
+      'hálózaton vagy VPN-en ez rendben van.';
+  @override
+  String catalogFound(String title) => 'OPDS-katalógus: „$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS-katalógus: „$title”. Felhasználót és jelszót kér.';
+  @override
+  String get catalogNeedsCredentials =>
+      'A katalógus felhasználót és jelszót kér.';
+  @override
+  String get catalogCredentialsRefused =>
+      'A katalógus nem fogadta el ezt a felhasználót és jelszót.';
+  @override
+  String get catalogNotOpds => 'A cím válaszol, de nem OPDS-katalógussal.';
+  @override
+  String get catalogNotFound => 'Ezen a címen nincs semmi.';
+  @override
+  String get catalogUnreachable => 'A katalógus nem érhető el.';
+  @override
+  String get catalogAddressEmpty => 'Írd be a katalógus címét.';
+  @override
+  String get catalogAddressScheme =>
+      'A címnek http://-rel vagy https://-sel kell kezdődnie.';
+  @override
+  String get catalogAddressCredentials =>
+      'Ne írd a felhasználót és a jelszót a címbe: nekik külön mezőjük van.';
+  @override
+  String get catalogAddressInvalid => 'Ez nem webcím.';
+  @override
+  String catalogPasswordTitle(String name) => '„$name” jelszava';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Ezen az eszközön még nincs jelszó $user számára. Itt marad, a rendszer '
+      'biztonságos tárolójában.';
+  @override
+  String get catalogEnterPassword => 'Jelszó megadása';
+  @override
+  String get catalogBack => 'Vissza';
+  @override
+  String get catalogSearchHint => 'Keresés a katalógusban';
+  @override
+  String get catalogEmpty => 'Itt nincs semmi.';
+  @override
+  String get catalogMoreFailed => 'A következő oldalt nem sikerült betölteni.';
+  @override
+  String get catalogStateDrm => 'DRM-védett: a Niman nem tudja megnyitni';
+  @override
+  String get catalogStateNoFormat =>
+      'Nincs olyan formátum, amelyet a Niman megnyit';
+  @override
+  String catalogDownloading(String percent) => 'Letöltés $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Letöltés…';
+  @override
+  String get catalogFormats => 'Formátum';
+  @override
+  String get catalogFormatNoOpen => 'nem nyílik meg a Nimanben';
+  @override
+  String catalogFromCatalog(String name) => 'A(z) $name katalógusból';
+  @override
+  String get catalogDownloadIntoLibrary => 'Letöltés a könyvtárba';
+  @override
+  String get tabShelf => 'Polc';
+  @override
+  String get shelfInLibrary => 'A könyvtárban';
+  @override
+  String get shelfReading => 'Olvasás alatt';
+  @override
+  String get shelfGridPending =>
+      'Itt fognak megjelenni a könyvtár könyvei borítóval, szűrőkkel és '
+      'rendezéssel. Ez a rész még hátravan.';
+  @override
+  String get catalogStorageFull => 'Nincs több hely az eszközön.';
+  @override
+  String get catalogStorageFailed => 'A könyvtár mappájába nem lehet írni.';
+  @override
+  String get catalogDownloadNotBook => 'A katalógus nem könyvet küldött.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      'A(z) „$title” letöltése nem sikerült. $reason';
+  @override
+  String get booksFolderDefault => 'Könyvek';
+  @override
+  String get unknownAuthorFolder => 'Ismeretlen szerző';
+  @override
+  String get catalogDownloadFolderTitle => 'Letöltési mappa';
+  @override
+  String get catalogDownloadFolderHint =>
+      'A könyvek ide kerülnek, szerzőnként egy mappába.';
 }

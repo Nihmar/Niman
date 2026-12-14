@@ -28,6 +28,7 @@ import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/lint/lint_rule.dart';
 import 'package:niman/src/opds/catalog/catalog_list.dart';
+import 'package:niman/src/search/saved_search.dart';
 
 /// The bool in [raw], or [fallback] when it is anything else.
 bool _boolOr(Object? raw, bool fallback) => raw is bool ? raw : fallback;
@@ -62,6 +63,14 @@ Set<String> _todoCollapsedSectionsFrom(Object? raw) {
       if (id is String && id.isNotEmpty) id,
   };
 }
+
+/// The non-empty strings of the list in [raw]; none for anything else.
+List<String> _stringsFrom(Object? raw) => raw is List<Object?>
+    ? [
+        for (final entry in raw)
+          if (entry is String && entry.trim().isNotEmpty) entry.trim(),
+      ]
+    : const [];
 
 /// The #72 rules that do not run in this library, by [LintRule.id], out
 /// of the settings file's `lintRulesOff` and `lintRulesOn` lists.
@@ -127,6 +136,7 @@ const Set<String> _knownKeys = {
   'attachmentsFolder',
   'annotationsFolder',
   'captureFolder',
+  'booksFolder',
   'highlightColour',
   'pinnedCollapsed',
   'lineNumbers',
@@ -144,6 +154,8 @@ const Set<String> _knownKeys = {
   'lintRulesOn',
   'treeSort',
   'todoCollapsedSections',
+  'savedSearches',
+  'recentSearches',
   'treeView',
   'linkType',
   'linkUpdate',
@@ -206,6 +218,7 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
   final attachments = json['attachmentsFolder'];
   final annotations = json['annotationsFolder'];
   final captures = json['captureFolder'];
+  final books = json['booksFolder'];
   final highlight = json['highlightColour'];
   return LibraryConfig(
     trashEnabled: switch (trash) {
@@ -233,6 +246,7 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
     captureFolder: captures is String
         ? cleanCaptureFolder(captures)
         : defaultCaptureFolder,
+    booksFolder: books is String ? cleanBooksFolder(books) : '',
     highlightColour: highlight is String && highlight.trim().isNotEmpty
         ? highlight.trim()
         : defaultHighlightColour,
@@ -262,6 +276,8 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
     todoCollapsedSections: _todoCollapsedSectionsFrom(
       json['todoCollapsedSections'],
     ),
+    savedSearches: savedSearchesFrom(json['savedSearches']),
+    recentSearches: _stringsFrom(json['recentSearches']),
     // The enum's name is the stored id, as the sort's is: an unknown
     // value reads back as the list view (#727).
     treeView: switch (json['treeView']) {
@@ -402,6 +418,16 @@ Map<String, Object?> libraryConfigToJsonMap(LibraryConfig config) {
   if (config.quickNotePath != null) {
     json['quickNotePath'] = config.quickNotePath;
   }
+  // Written only once there is one, so a library that never saves a search
+  // keeps its file as it was (#1462).
+  if (config.savedSearches.isNotEmpty) {
+    json['savedSearches'] = [
+      for (final saved in config.savedSearches) saved.toJson(),
+    ];
+  }
+  if (config.recentSearches.isNotEmpty) {
+    json['recentSearches'] = config.recentSearches;
+  }
   if (config.spellDictionaries.isNotEmpty) {
     json['spellDictionaries'] = config.spellDictionaries;
   }
@@ -420,6 +446,8 @@ Map<String, Object?> libraryConfigToJsonMap(LibraryConfig config) {
   // Only when the library has catalogs: one that never adds one keeps its
   // file as it was.
   if (!config.catalogs.isEmpty) json['catalogs'] = config.catalogs.toJson();
+  // Only once a download has named it, for the same reason.
+  if (config.booksFolder.isNotEmpty) json['booksFolder'] = config.booksFolder;
   // What the library changed from the defaults, in canonical order, so the
   // file does not churn on a set rebuilt insertion-ordered differently.
   final rulesOff = [

@@ -98,6 +98,10 @@ const Map<String, String> _offTheUiIsolate = {
   'library/wav_trim.dart': "the cut, in trimWavFile's Isolate.run",
   'links/link_spot_slices.dart': 'the slice read, in Isolate.run',
   'markdown/note_load.dart': 'loadNoteSync, in Isolate.run',
+  'opds/download/book_origin_index_blocking.dart':
+      "books.json and its files' stats, in Isolate.run",
+  'opds/thumbnails/thumbnail_cache_blocking.dart':
+      "the cache folder's walks, in Isolate.run",
   'reading/outside_book_key.dart': 'the package read, in Isolate.run',
   'search/replace.dart': 'the preview and replace chunks, in Isolate.run',
   'spellcheck/hunspell_spell_checker.dart':

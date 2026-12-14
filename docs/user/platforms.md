@@ -673,6 +673,10 @@ one-screen-per-destination model, and the Search sidebar's tag tree is
 the two-level list there ([settings](settings.md#navigation)).
 A flashcard review opens as a tab of its own beside its deck on a wide
 window and full screen on a phone ([flashcards](flashcards.md#studying)).
+The [Shelf](shelf.md) is a destination that takes the window's whole island,
+with its own column (**In the library**, **Catalogs**) in place of the tree;
+on a phone, and on a tablet held upright, it has no column and a
+**Catalogs** button instead. It is the same on every platform.
 
 ## Date created
 

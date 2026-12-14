@@ -1069,14 +1069,82 @@ final class GalicianStrings extends Strings {
   String get searchModeContains => 'Contén';
   @override
   String get searchEmptyHint =>
-      'Escribe para buscar na biblioteca, ou clave = valor para filtrar '
-      'por frontmatter';
+      'Escribe para buscar na biblioteca. Engade filtros como #etiqueta, '
+      'in:cartafol ou status:draft; o botón ? mostra a sintaxe';
   @override
   String get searchTooShortHint => 'Escribe como mínimo 2 caracteres';
   @override
   String get searchNoMatches => 'Sen coincidencias';
   @override
   String get searchLoadMore => 'Mostrar máis';
+  @override
+  String get searchFiltersTooltip => 'Filtros';
+  @override
+  String get searchFilterTag => 'Etiqueta';
+  @override
+  String get searchFilterFolder => 'Cartafol';
+  @override
+  String get searchFilterModifiedSince => 'Modificada desde';
+  @override
+  String get searchFilterModifiedBefore => 'Modificada antes de';
+  @override
+  String get searchFilterCreatedSince => 'Creada desde';
+  @override
+  String get searchFilterCreatedBefore => 'Creada antes de';
+  @override
+  String get searchFilterHasLinks => 'Ten ligazóns';
+  @override
+  String get searchFilterType => 'Tipo de nota';
+  @override
+  String get searchFilterLinksTo => 'Liga con';
+  @override
+  String get searchOrderRelevance => 'Relevancia';
+  @override
+  String get searchHelpTitle => 'Sintaxe da busca';
+  @override
+  String get searchHelpWords =>
+      'As dúas palabras; a última tamén como inicio de palabra';
+  @override
+  String get searchHelpPhrase => 'A frase exacta';
+  @override
+  String get searchHelpNot => 'Sen a palabra';
+  @override
+  String get searchHelpOr => 'Unha ou outra (OR en maiúsculas)';
+  @override
+  String get searchHelpTag => 'Ten a etiqueta';
+  @override
+  String get searchHelpField =>
+      'Campo do frontmatter (tamén vale status = draft)';
+  @override
+  String get searchHelpFolder => 'Dentro do cartafol';
+  @override
+  String get searchHelpDates =>
+      'Modificada ou creada: un ano, un mes ou un día, con > < >= <=';
+  @override
+  String get searchHelpLinks => 'Ten unha ligazón a outra nota';
+  @override
+  String get searchHelpType => 'Notas deste tipo';
+  @override
+  String get searchHelpLinksTo => 'Notas que ligan coa nota';
+  @override
+  String get searchHelpNotes =>
+      'OR une dúas palabras ou dous filtros; entre unha palabra e un filtro é '
+      'só a palabra OR. has:task aínda non está dispoñible: o índice non '
+      'coñece as tarefas.';
+  @override
+  String get searchInFolderAction => 'Buscar neste cartafol';
+  @override
+  String get searchRecentTitle => 'Buscas recentes';
+  @override
+  String get searchSavedTitle => 'Buscas gardadas';
+  @override
+  String get searchRemoveRecent => 'Quitar das buscas recentes';
+  @override
+  String get searchSaveQuery => 'Gardar esta busca';
+  @override
+  String get searchUnsaveQuery => 'Quitar das buscas gardadas';
+  @override
+  String get searchSavedMoveToTop => 'Mover ao principio';
   @override
   String get searchStop => 'Parar';
   @override
@@ -1089,6 +1157,26 @@ final class GalicianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Tarefas e eventos · $count';
   @override
   String searchNotes(int count) => 'Notas · $count';
+  @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 coincidencia' : '$count coincidencias';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ coincidencias';
+  @override
+  String get searchMatchesFurther => 'Coincidencias máis adiante';
+  @override
+  String get searchLookingInIndex => 'Buscando nas palabras do índice…';
+  @override
+  String get searchInsideWords =>
+      'Non se atoparon palabras completas: móstranse '
+      'coincidencias dentro de palabras';
+  @override
+  String get searchNoWholeWords => 'Non se atoparon palabras completas';
+  @override
+  String get searchInsideWordsScan =>
+      'Buscar dentro de palabras (le todas as notas)';
+  @override
+  String searchDidYouMean(String text) => 'Querías dicir $text?';
   @override
   String searchGoal(String scope) => 'Obxectivo $scope';
 
@@ -5969,4 +6057,139 @@ final class GalicianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Non se puido crear unha imaxe para esta anotación.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Catálogos';
+  @override
+  String get featureOffCatalogs =>
+      'Sen catálogos: a Andel só garda os libros da propia biblioteca.';
+  @override
+  String get shelfAddCatalog => 'Engadir catálogo';
+  @override
+  String get shelfNoCatalogs =>
+      'Aínda non hai catálogos. Engade un para explorar os seus libros.';
+  @override
+  String get shelfOfferBody =>
+      'A Andel reúne os teus catálogos e os teus libros. Mostrala na '
+      'navegación?';
+  @override
+  String get catalogEdit => 'Editar';
+  @override
+  String get catalogEditTitle => 'Editar catálogo';
+  @override
+  String get catalogRemove => 'Quitar';
+  @override
+  String catalogRemoveTitle(String name) => 'Quitar «$name»?';
+  @override
+  String get catalogRemoveBody =>
+      'O catálogo quítase da biblioteca en todos os dispositivos, e o seu '
+      'contrasinal deste. Os libros xa descargados quedan.';
+  @override
+  String get catalogAddressLabel => 'Enderezo do catálogo';
+  @override
+  String get catalogName => 'Nome';
+  @override
+  String get catalogPasswordNote =>
+      'O contrasinal queda neste dispositivo, no almacenamento seguro do '
+      'sistema. O nome, o enderezo e o usuario do catálogo viaxan coa '
+      'biblioteca: os outros dispositivos só piden o contrasinal.';
+  @override
+  String get catalogTry => 'Probar';
+  @override
+  String get catalogAdd => 'Engadir';
+  @override
+  String get catalogPlainWarning =>
+      'O enderezo é http://: o contrasinal e os libros viaxan sen cifrar. Non '
+      'hai problema nunha rede doméstica ou nunha VPN.';
+  @override
+  String catalogFound(String title) => 'Catálogo OPDS «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Catálogo OPDS «$title». Pide usuario e contrasinal.';
+  @override
+  String get catalogNeedsCredentials =>
+      'O catálogo pide usuario e contrasinal.';
+  @override
+  String get catalogCredentialsRefused =>
+      'O catálogo non aceptou este usuario e contrasinal.';
+  @override
+  String get catalogNotOpds =>
+      'Este enderezo responde, pero non cun catálogo OPDS.';
+  @override
+  String get catalogNotFound => 'Non hai nada neste enderezo.';
+  @override
+  String get catalogUnreachable => 'Non se puido acceder ao catálogo.';
+  @override
+  String get catalogAddressEmpty => 'Escribe o enderezo do catálogo.';
+  @override
+  String get catalogAddressScheme =>
+      'O enderezo debe comezar por http:// ou https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Non pos o usuario e o contrasinal no enderezo: teñen os seus propios '
+      'campos.';
+  @override
+  String get catalogAddressInvalid => 'Isto non é un enderezo web.';
+  @override
+  String catalogPasswordTitle(String name) => 'Contrasinal de «$name»';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Este dispositivo aínda non ten contrasinal para $user. Quedará aquí, '
+      'no almacenamento seguro do sistema.';
+  @override
+  String get catalogEnterPassword => 'Introducir contrasinal';
+  @override
+  String get catalogBack => 'Atrás';
+  @override
+  String get catalogSearchHint => 'Buscar no catálogo';
+  @override
+  String get catalogEmpty => 'Aquí non hai nada.';
+  @override
+  String get catalogMoreFailed => 'Non se puido cargar a páxina seguinte.';
+  @override
+  String get catalogStateDrm => 'Protexido con DRM: Niman non o pode abrir';
+  @override
+  String get catalogStateNoFormat => 'Ningún formato que Niman poida abrir';
+  @override
+  String catalogDownloading(String percent) => 'Descargando $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Descargando…';
+  @override
+  String get catalogFormats => 'Formato';
+  @override
+  String get catalogFormatNoOpen => 'non se abre en Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Do catálogo $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Descargar na biblioteca';
+  @override
+  String get tabShelf => 'Andel';
+  @override
+  String get shelfInLibrary => 'Na biblioteca';
+  @override
+  String get shelfReading => 'Lendo';
+  @override
+  String get shelfGridPending =>
+      'Aquí aparecerán os libros da biblioteca, con cubertas, filtros e orde. '
+      'Esa parte aínda está por chegar.';
+  @override
+  String get catalogStorageFull => 'Non queda espazo neste dispositivo.';
+  @override
+  String get catalogStorageFailed =>
+      'Non se pode escribir no cartafol da biblioteca.';
+  @override
+  String get catalogDownloadNotBook => 'O catálogo non enviou un libro.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» non se descargou. $reason';
+  @override
+  String get booksFolderDefault => 'Libros';
+  @override
+  String get unknownAuthorFolder => 'Autor descoñecido';
+  @override
+  String get catalogDownloadFolderTitle => 'Cartafol das descargas';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Os libros van aquí, un cartafol por autor.';
 }

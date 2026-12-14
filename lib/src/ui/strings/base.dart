@@ -752,6 +752,59 @@ abstract base class Strings {
   String get searchNoMatches;
   String get searchLoadMore;
   String get searchStop;
+
+  // The filters and the grammar of the search box (#1502).
+  String get searchFiltersTooltip;
+  String get searchFilterTag;
+  String get searchFilterFolder;
+  String get searchFilterModifiedSince;
+  String get searchFilterModifiedBefore;
+  String get searchFilterCreatedSince;
+  String get searchFilterCreatedBefore;
+  String get searchFilterHasLinks;
+  String get searchFilterType;
+  String get searchFilterLinksTo;
+
+  /// The search's own order, beside the tree's (#1506).
+  String get searchOrderRelevance;
+
+  String get searchHelpTitle;
+  String get searchHelpWords;
+  String get searchHelpPhrase;
+  String get searchHelpNot;
+  String get searchHelpOr;
+  String get searchHelpTag;
+  String get searchHelpField;
+  String get searchHelpFolder;
+  String get searchHelpDates;
+  String get searchHelpLinks;
+  String get searchHelpType;
+  String get searchHelpLinksTo;
+  String get searchHelpNotes;
+
+  // Searching in a folder, recent and saved searches (#1462).
+
+  /// The folder menu's entry: Search with the folder as its scope.
+  String get searchInFolderAction;
+
+  /// The heading over the recent searches listed while the box is empty.
+  String get searchRecentTitle;
+
+  /// The heading over the saved searches.
+  String get searchSavedTitle;
+
+  /// The tooltip of the button that takes one recent search out.
+  String get searchRemoveRecent;
+
+  /// The tooltip of the bookmark of a query that is not saved.
+  String get searchSaveQuery;
+
+  /// The tooltip of the bookmark of a saved query, and the menu entry that
+  /// takes a saved search out.
+  String get searchUnsaveQuery;
+
+  /// The saved search's menu entry that moves it to the top of the list.
+  String get searchSavedMoveToTop;
   String searchScanning(int scanned, int total);
   String searchShowingFirst(int shown, int total);
 
@@ -763,6 +816,36 @@ abstract base class Strings {
 
   /// The heading over the notes below it (`Notes · 3`).
   String searchNotes(int count);
+
+  /// How many matches a note holds, under its result (`3 matches`).
+  String searchMatches(int count);
+
+  /// The same when the note goes on past what was read (`256+ matches`).
+  String searchMatchesAtLeast(int count);
+
+  /// What a result says when its first match is past the part of the note that
+  /// was read, so there is no number to give.
+  String get searchMatchesFurther;
+
+  /// The scan bar's wording while the index's words are looked through,
+  /// before any note is read (Contains, #1504).
+  String get searchLookingInIndex;
+
+  /// The line over results a word search that found no whole word gave when
+  /// run again inside words by itself (#1504).
+  String get searchInsideWords;
+
+  /// The line over a word search that found no whole word, when the index
+  /// could not look inside words and the notes would have to be read (#1504).
+  String get searchNoWholeWords;
+
+  /// The button next to it: it switches Contains on and reads every note.
+  String get searchInsideWordsScan;
+
+  /// "Did you mean [text]?" over the results of a word search that found
+  /// little, [text] being the query with its misspelt words corrected
+  /// (#1503); the text sits in the sentence wherever the language puts it.
+  String searchDidYouMean(String text);
 
   /// What a goal's row covers, [scope] being `Week 42`, `October`,
   /// `2026` (`Week 42 goal`).
@@ -3144,4 +3227,60 @@ abstract base class Strings {
   /// Said when an annotation of a comic has no picture, because none could be
   /// made or stored.
   String get annotationPictureFailed;
+
+  // Shelf and catalogs (#1523).
+  String get shelfCatalogs;
+  String get featureOffCatalogs;
+  String get shelfAddCatalog;
+  String get shelfNoCatalogs;
+  String get shelfOfferBody;
+  String get catalogEdit;
+  String get catalogEditTitle;
+  String get catalogRemove;
+  String catalogRemoveTitle(String name);
+  String get catalogRemoveBody;
+  String get catalogAddressLabel;
+  String get catalogName;
+  String get catalogPasswordNote;
+  String get catalogTry;
+  String get catalogAdd;
+  String get catalogPlainWarning;
+  String catalogFound(String title);
+  String catalogFoundAccount(String title);
+  String get catalogNeedsCredentials;
+  String get catalogCredentialsRefused;
+  String get catalogNotOpds;
+  String get catalogNotFound;
+  String get catalogUnreachable;
+  String get catalogAddressEmpty;
+  String get catalogAddressScheme;
+  String get catalogAddressCredentials;
+  String get catalogAddressInvalid;
+  String catalogPasswordTitle(String name);
+  String catalogPasswordPrompt(String user);
+  String get catalogEnterPassword;
+  String get catalogBack;
+  String get catalogSearchHint;
+  String get catalogEmpty;
+  String get catalogMoreFailed;
+  String get catalogStateDrm;
+  String get catalogStateNoFormat;
+  String catalogDownloading(String percent);
+  String get catalogDownloadingUnknown;
+  String get catalogFormats;
+  String get catalogFormatNoOpen;
+  String catalogFromCatalog(String name);
+  String get catalogDownloadIntoLibrary;
+  String get tabShelf;
+  String get shelfInLibrary;
+  String get shelfReading;
+  String get shelfGridPending;
+  String get catalogStorageFull;
+  String get catalogStorageFailed;
+  String get catalogDownloadNotBook;
+  String catalogDownloadFailed(String title, String reason);
+  String get booksFolderDefault;
+  String get unknownAuthorFolder;
+  String get catalogDownloadFolderTitle;
+  String get catalogDownloadFolderHint;
 }

@@ -20,7 +20,7 @@ fields) — it stores nothing that cannot be reconstructed from disk.
 | `reading/` | Where each PDF and each book was left, kept in `.niman/reading.json`; and, on the device only, the books opened from outside any library (#281: `outside_books` keeps their places and look in `outside-books.json` under the application support folder, `outside_book_key` tells a book by its identifier and title, or its bytes) — shown by `ui/outside_book_screen.dart` over `ui/outside_book.dart`, and added to the open library by `ui/outside_book_add.dart` over `library/book_into_library.dart` |
 | `flashcards/` | Decks (#533): the cards read from a note (`Deck.read`), the SM-2 scheduler and the study session, the review states kept in `.niman/review.json`, and the deck catalog Study counts from — see [flashcards.md](../records/flashcards.md); the deck view and the review are `ui/kinds/flashcards/`, Study and its settings `ui/study/` |
 | `annotations/` | A file's companion notes, the annotation model and its marks, and the file's rating, finished day and review kept in the companion (#1524: `file_verdict`, `verdict_notes`, `finish_on_arrival` on `ReadingPositions.arrivals`) — see [annotations.md](../records/annotations.md) |
-| `opds/` | The OPDS 1.2 client (#1519): the feed model, the Atom parser (on an isolate), OpenSearch templates, and the transport with Basic auth after a challenge, safe redirects and one trusted certificate (`core/certificate_trust.dart`, shared with the sync); `catalog/` holds a library's catalogs (#1520): the list in `.niman/settings.json`, the password and trusted certificate on the device (`core/secure_key_store.dart`, shared with the sync), the address a user types and the probe — see [opds-catalogs.md](../records/opds-catalogs.md) |
+| `opds/` | The OPDS 1.2 client (#1519): the feed model, the Atom parser (on an isolate), OpenSearch templates, and the transport with Basic auth after a challenge, safe redirects and one trusted certificate (`core/certificate_trust.dart`, shared with the sync); `catalog/` holds a library's catalogs (#1520): the list in `.niman/settings.json`, the password and trusted certificate on the device (`core/secure_key_store.dart`, shared with the sync), the address a user types and the probe — see [opds-catalogs.md](../records/opds-catalogs.md); `download/` takes a book into the library on a background isolate and keeps where it came from in `.niman/books.json`, and `thumbnails/` fetches the covers of the rows on screen into a cache of the device (#1521) — see [opds-downloads.md](../records/opds-downloads.md) |
 | `capture/` | Capturing a web page as a note (#531): the download and its charsets (`fetch/`), a Dart port of Mozilla's Readability.js (`readability/`, held to upstream's test pages), the pictures into the attachments folder, the note — see [web-capture.md](../records/web-capture.md) |
 | `epub/` | Reading an EPUB within bounds into its parts (`epub_archive`, `epub_info`, `epub_book`), joined for the reader (`epub_document`) or converted into notes (#1138: `epub_convert_plan` over `import/book/book_plan`, `epub_convert_render`, `epub_convert_job`, `epub_conversion`), its look and its marks — see [epub-reader.md](../records/epub-reader.md) |
 | `history/` | `.history/` versions: snapshot policy, the store (content-addressed objects, deltas, an append-only log a note, the upkeep that packs and collects; all off-isolate), `NoteHistory` service — see [sync.md](../records/sync.md) and [history-store.md](../records/history-store.md) |
@@ -46,7 +46,7 @@ fields) — it stores nothing that cannot be reconstructed from disk.
 | `ocr/` | Text recognition (#532): the Tesseract bindings and where the engine comes from (bundled or downloaded), the languages, the job queue and worker, and the `.ocr.md` note a recognition writes beside its file — see [ocr.md](../records/ocr.md); the screens are `ui/ocr/` |
 | `spellcheck/` | hunspell (Linux), the system checker (Windows: `windows_spell_checker.dart`; macOS and iOS: `apple_spell_checker.dart`) and the system IME (Android) providers, per-library personal dictionary layered in front (right-click *Add to dictionary*) |
 | `transcription/` | On-device speech-to-text for audio notes (whisper_ggml): model catalog, downloads, the model directory, transcription settings — see [transcription.md](../records/transcription.md) |
-| `ui/` | Shell, tree, settings screens, shared widgets; `ui/welcome/` is the first-run deck (#266) and `ui/tour/` the guided tour with its target registry; `ui/kinds/` the views of the note kinds (`type:`) |
+| `ui/` | Shell, tree, settings screens, shared widgets; `ui/welcome/` is the first-run deck (#266) and `ui/tour/` the guided tour with its target registry; `ui/kinds/` the views of the note kinds (`type:`); `ui/shelf/` is the Shelf: its catalogs, their browsing and the downloads' rows (#1523, #1521), over the library's own engine (`opds/library_books.dart`) |
 | `widget/` | Android home-screen widgets: placement, payload, refresh, theming, background row ops (native Kotlin providers in `android/app/src/main/kotlin/dev/niman/niman/`) |
 
 `packages/` holds two path packages: `niman_apple`, the Swift native code
@@ -149,13 +149,19 @@ lines or when responsibilities mix.
   flight, and warns when one outlives 10 s. A job that hangs otherwise
   logs nothing at all — an exported log then shows a gap and no reason,
   which is what made #103 unreadable until the gauge went in.
-- **Search:** `search/query.dart` builds a safe FTS5 MATCH (tokens quoted,
-  prefix `*` on last token only); `key = value` and `#tag` take the field
-  and tag paths instead. The FTS table is contentless (`content=''`): it
+- **Search:** one grammar (#1502, [design](../design/search/README.md)):
+  `search/query/query_parser.dart` reads the box into words, phrases,
+  exclusions and filters (never throwing; what it does not know is text) and
+  `query_compiler.dart` builds one SQL statement from them — the FTS5 MATCH
+  from the words, each quoted, the last one with a prefix `*`, and `EXISTS`
+  and ranges on the index's own tables for the filters. `search/query.dart`
+  keeps the plain quoted MATCH the wikilink suggester asks for. The FTS table is contentless (`content=''`): it
   holds the word index and no copy of the text, which made the index file
   as large as the notes. A word result's excerpt and the contains scan read
   the note on disk, on an isolate and only up to the first match
-  (`search/search_excerpt.dart`).
+  (`search/search_excerpt.dart`); the passages under a word result — the best
+  window, the others, the match count — are read from the first 256 KB the
+  same way (`search/passage_reader.dart`, [the record](../records/search-passage.md)).
 - **Reminders:** first valid `rem:YYYY-MM-DDTHH:MM` per task schedules an
   exact alarm (Android plugin backend, desktop backend); health/warnings
   surface permission problems.

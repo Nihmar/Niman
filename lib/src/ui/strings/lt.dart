@@ -1069,14 +1069,80 @@ final class LithuanianStrings extends Strings {
   String get searchModeContains => 'Turi';
   @override
   String get searchEmptyHint =>
-      'Rašykite, kad ieškotumėte bibliotekoje, arba raktas = vertė, kad '
-      'filtruotumėte pagal metaduomenis';
+      'Rašykite, kad ieškotumėte bibliotekoje. Pridėkite filtrų, pvz., #žyma, '
+      'in:aplankas ar status:draft; mygtukas ? rodo sintaksę';
   @override
   String get searchTooShortHint => 'Rašykite bent 2 simbolius';
   @override
   String get searchNoMatches => 'Rezultatų nėra';
   @override
   String get searchLoadMore => 'Rodyti daugiau';
+  @override
+  String get searchFiltersTooltip => 'Filtrai';
+  @override
+  String get searchFilterTag => 'Žyma';
+  @override
+  String get searchFilterFolder => 'Aplankas';
+  @override
+  String get searchFilterModifiedSince => 'Pakeista nuo';
+  @override
+  String get searchFilterModifiedBefore => 'Pakeista iki';
+  @override
+  String get searchFilterCreatedSince => 'Sukurta nuo';
+  @override
+  String get searchFilterCreatedBefore => 'Sukurta iki';
+  @override
+  String get searchFilterHasLinks => 'Turi nuorodų';
+  @override
+  String get searchFilterType => 'Užrašo tipas';
+  @override
+  String get searchFilterLinksTo => 'Nurodo į';
+  @override
+  String get searchOrderRelevance => 'Aktualumas';
+  @override
+  String get searchHelpTitle => 'Paieškos sintaksė';
+  @override
+  String get searchHelpWords =>
+      'Abu žodžiai; paskutinis ir kaip žodžio pradžia';
+  @override
+  String get searchHelpPhrase => 'Tiksli frazė';
+  @override
+  String get searchHelpNot => 'Be žodžio';
+  @override
+  String get searchHelpOr => 'Vienas arba kitas (OR didžiosiomis)';
+  @override
+  String get searchHelpTag => 'Turi žymą';
+  @override
+  String get searchHelpField => 'Frontmatter laukas (tinka ir status = draft)';
+  @override
+  String get searchHelpFolder => 'Aplanko viduje';
+  @override
+  String get searchHelpDates =>
+      'Pakeista arba sukurta: metai, mėnuo ar diena, su > < >= <=';
+  @override
+  String get searchHelpLinks => 'Turi nuorodą į kitą užrašą';
+  @override
+  String get searchHelpType => 'Šio tipo užrašai';
+  @override
+  String get searchHelpLinksTo => 'Užrašai, nurodantys į užrašą';
+  @override
+  String get searchHelpNotes =>
+      'OR sujungia du žodžius arba du filtrus; tarp žodžio ir filtro tai tik '
+      'žodis OR. has:task dar nėra: indeksas nežino užduočių.';
+  @override
+  String get searchInFolderAction => 'Ieškoti šiame aplanke';
+  @override
+  String get searchRecentTitle => 'Naujausios paieškos';
+  @override
+  String get searchSavedTitle => 'Išsaugotos paieškos';
+  @override
+  String get searchRemoveRecent => 'Pašalinti iš naujausių paieškų';
+  @override
+  String get searchSaveQuery => 'Išsaugoti šią paiešką';
+  @override
+  String get searchUnsaveQuery => 'Pašalinti iš išsaugotų paieškų';
+  @override
+  String get searchSavedMoveToTop => 'Perkelti į viršų';
   @override
   String get searchStop => 'Stabdyti';
   @override
@@ -1089,6 +1155,24 @@ final class LithuanianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Užduotys ir įvykiai · $count';
   @override
   String searchNotes(int count) => 'Užrašai · $count';
+  @override
+  String searchMatches(int count) => 'Atitikmenys: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Atitikmenys: $count+';
+  @override
+  String get searchMatchesFurther => 'Atitikmenys toliau';
+  @override
+  String get searchLookingInIndex => 'Ieškoma indekso žodžiuose…';
+  @override
+  String get searchInsideWords =>
+      'Sveikų žodžių nerasta — rodomi atitikmenys žodžių viduje';
+  @override
+  String get searchNoWholeWords => 'Sveikų žodžių nerasta';
+  @override
+  String get searchInsideWordsScan =>
+      'Ieškoti žodžių viduje (perskaito visas pastabas)';
+  @override
+  String searchDidYouMean(String text) => 'Ar turėjote omenyje $text?';
   @override
   String searchGoal(String scope) => 'Tikslas: $scope';
 
@@ -6002,4 +6086,137 @@ final class LithuanianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Šiai anotacijai paveikslėlio sukurti nepavyko.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalogai';
+  @override
+  String get featureOffCatalogs =>
+      'Be katalogų: lentynoje lieka tik pačios bibliotekos knygos.';
+  @override
+  String get shelfAddCatalog => 'Pridėti katalogą';
+  @override
+  String get shelfNoCatalogs =>
+      'Katalogų dar nėra. Pridėkite vieną, kad galėtumėte naršyti jo knygas.';
+  @override
+  String get shelfOfferBody =>
+      'Lentynoje yra jūsų katalogai ir knygos. Rodyti ją naršymo juostoje?';
+  @override
+  String get catalogEdit => 'Redaguoti';
+  @override
+  String get catalogEditTitle => 'Katalogo redagavimas';
+  @override
+  String get catalogRemove => 'Pašalinti';
+  @override
+  String catalogRemoveTitle(String name) => 'Pašalinti „$name“?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalogas pašalinamas iš bibliotekos visuose įrenginiuose, o jo '
+      'slaptažodis – iš šio. Jau atsisiųstos knygos lieka.';
+  @override
+  String get catalogAddressLabel => 'Katalogo adresas';
+  @override
+  String get catalogName => 'Pavadinimas';
+  @override
+  String get catalogPasswordNote =>
+      'Slaptažodis lieka šiame įrenginyje, saugioje sistemos saugykloje. '
+      'Katalogo pavadinimas, adresas ir naudotojas keliauja su biblioteka: '
+      'kiti įrenginiai klausia tik slaptažodžio.';
+  @override
+  String get catalogTry => 'Išbandyti';
+  @override
+  String get catalogAdd => 'Pridėti';
+  @override
+  String get catalogPlainWarning =>
+      'Adresas yra http://: slaptažodis ir knygos perduodami nešifruoti. Namų '
+      'tinkle ar per VPN tai gerai.';
+  @override
+  String catalogFound(String title) => 'OPDS katalogas „$title“.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS katalogas „$title“. Prašo naudotojo ir slaptažodžio.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Katalogas prašo naudotojo ir slaptažodžio.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalogas nepriėmė šio naudotojo ir slaptažodžio.';
+  @override
+  String get catalogNotOpds => 'Šis adresas atsako, bet ne OPDS katalogu.';
+  @override
+  String get catalogNotFound => 'Šiuo adresu nieko nėra.';
+  @override
+  String get catalogUnreachable => 'Su katalogu susisiekti nepavyko.';
+  @override
+  String get catalogAddressEmpty => 'Įveskite katalogo adresą.';
+  @override
+  String get catalogAddressScheme =>
+      'Adresas turi prasidėti http:// arba https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Nerašykite naudotojo ir slaptažodžio adrese: jiems skirti atskiri '
+      'laukai.';
+  @override
+  String get catalogAddressInvalid => 'Tai nėra interneto adresas.';
+  @override
+  String catalogPasswordTitle(String name) => '„$name“ slaptažodis';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Šiame įrenginyje dar nėra $user slaptažodžio. Jis liks čia, saugioje '
+      'sistemos saugykloje.';
+  @override
+  String get catalogEnterPassword => 'Įvesti slaptažodį';
+  @override
+  String get catalogBack => 'Atgal';
+  @override
+  String get catalogSearchHint => 'Ieškoti kataloge';
+  @override
+  String get catalogEmpty => 'Čia nieko nėra.';
+  @override
+  String get catalogMoreFailed => 'Nepavyko įkelti kito puslapio.';
+  @override
+  String get catalogStateDrm => 'Apsaugota DRM: Niman jos atidaryti negali';
+  @override
+  String get catalogStateNoFormat =>
+      'Nėra formato, kurį Niman galėtų atidaryti';
+  @override
+  String catalogDownloading(String percent) => 'Atsisiunčiama $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Atsisiunčiama…';
+  @override
+  String get catalogFormats => 'Formatas';
+  @override
+  String get catalogFormatNoOpen => 'Niman jo neatidaro';
+  @override
+  String catalogFromCatalog(String name) => 'Iš katalogo $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Atsisiųsti į biblioteką';
+  @override
+  String get tabShelf => 'Lentyna';
+  @override
+  String get shelfInLibrary => 'Bibliotekoje';
+  @override
+  String get shelfReading => 'Skaitoma';
+  @override
+  String get shelfGridPending =>
+      'Čia bus bibliotekos knygos su viršeliais, filtrais ir rikiavimu. Ši '
+      'dalis dar bus pridėta.';
+  @override
+  String get catalogStorageFull => 'Įrenginyje nebėra vietos.';
+  @override
+  String get catalogStorageFailed => 'Į bibliotekos aplanką rašyti negalima.';
+  @override
+  String get catalogDownloadNotBook => 'Katalogas neatsiuntė knygos.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ neatsisiųsta. $reason';
+  @override
+  String get booksFolderDefault => 'Knygos';
+  @override
+  String get unknownAuthorFolder => 'Nežinomas autorius';
+  @override
+  String get catalogDownloadFolderTitle => 'Atsisiuntimų aplankas';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Knygos patenka čia, kiekvienam autoriui po aplanką.';
 }

@@ -1,0 +1,108 @@
+/// A filter as a condition on the index's tables (#1502).
+///
+/// Every condition goes through an index the tables already have: the tag
+/// and field rows by their primary key and `fields_key_value`, the folder by
+/// the unique `path`, the dates by `notes_recent` (and `notes_created`), the
+/// links by `links_to` and the primary key of `note_links`. Values are always
+/// bound, never written into the statement.
+library;
+
+import 'package:niman/src/search/query/query_filter.dart';
+
+/// The values a statement binds, numbered in the order they are added.
+final class SqlArgs {
+  /// No values yet.
+  new();
+
+  final List<Object?> _values = [];
+
+  /// The values, for the statement's variables.
+  List<Object?> get values => _values;
+
+  /// Binds [value] and returns the placeholder that names it.
+  String add(Object? value) {
+    _values.add(value);
+    return '?${_values.length}';
+  }
+}
+
+/// The condition [filter] puts on `notes`, binding its values in [args].
+String filterSql(
+  QueryFilter filter,
+  SqlArgs args, {
+  Map<String, List<String>> folders = const {},
+}) {
+  final condition = switch (filter.kind) {
+    FilterKind.tag =>
+      'EXISTS (SELECT 1 FROM note_tags t '
+          'WHERE t.note_id = notes.id AND t.tag = ${args.add(filter.value)})',
+    FilterKind.field => _field(filter, args),
+    FilterKind.folder => _folder(filter, args, folders),
+    FilterKind.modified => _dates('notes.modified', filter, args),
+    FilterKind.created => _dates('notes.created', filter, args),
+    FilterKind.hasLinks =>
+      'EXISTS (SELECT 1 FROM note_links l '
+          'WHERE l.from_note = notes.id)',
+    FilterKind.linksTo => _linksTo(filter, args),
+  };
+  return filter.negated ? 'NOT $condition' : condition;
+}
+
+String _field(QueryFilter filter, SqlArgs args) {
+  final key = args.add(filter.key);
+  final value = filter.value.trim().toLowerCase();
+  // `value` is a NOCASE column: the equality is the index's, case aside.
+  final valued = value.isEmpty ? '' : ' AND f.value = ${args.add(value)}';
+  return 'EXISTS (SELECT 1 FROM frontmatter_fields f '
+      'WHERE f.note_id = notes.id AND f.key = $key$valued)';
+}
+
+/// Under the folder: a range of the unique `path` index, `folder/` up to
+/// `folder0` (`0` follows `/`), with no LIKE and nothing to escape. The folder
+/// is typed in any case: [folders] says which real paths the typed one names
+/// (`resolveFolders`), none when the library has no such folder.
+String _folder(
+  QueryFilter filter,
+  SqlArgs args,
+  Map<String, List<String>> folders,
+) {
+  final real = folders[filter.value] ?? [filter.value];
+  if (real.isEmpty) return '(0)';
+  final ranges = <String>[];
+  for (final path in real) {
+    final from = args.add('$path/');
+    final to = args.add('${path}0');
+    ranges.add('(notes.path >= $from AND notes.path < $to)');
+  }
+  return '(${ranges.join(' OR ')})';
+}
+
+String _dates(String column, QueryFilter filter, SqlArgs args) {
+  final parts = <String>[
+    if (filter.from case final from?) '$column >= ${args.add(_seconds(from))}',
+    if (filter.until case final until?)
+      '$column < ${args.add(_seconds(until))}',
+  ];
+  return '(${parts.join(' AND ')})';
+}
+
+/// How the index stores a time: seconds since the epoch.
+int _seconds(DateTime time) => time.millisecondsSinceEpoch ~/ 1000;
+
+/// The notes with a link to the note: found by name (any of its stems or
+/// aliases) or, when the target has a folder in it, by path.
+String _linksTo(QueryFilter filter, SqlArgs args) {
+  final target = filter.value;
+  final String targets;
+  if (target.contains('/')) {
+    final bare = args.add(target);
+    final withExt = args.add('$target.md');
+    targets = 'SELECT id FROM notes WHERE path = $bare OR path = $withExt';
+  } else {
+    targets =
+        'SELECT note_id FROM note_stems WHERE stem = '
+        '${args.add(target.toLowerCase())}';
+  }
+  return 'notes.id IN (SELECT l.from_note FROM note_links l '
+      'WHERE l.to_note IN ($targets))';
+}

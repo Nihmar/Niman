@@ -1083,14 +1083,81 @@ final class RomanianStrings extends Strings {
   String get searchModeContains => 'Conține';
   @override
   String get searchEmptyHint =>
-      'Scrie pentru a căuta în bibliotecă, sau cheie = valoare pentru a '
-      'filtra după frontmatter';
+      'Scrie pentru a căuta în bibliotecă. Adaugă filtre precum #etichetă, '
+      'in:dosar sau status:draft; butonul ? arată sintaxa';
   @override
   String get searchTooShortHint => 'Scrie cel puțin 2 caractere';
   @override
   String get searchNoMatches => 'Niciun rezultat';
   @override
   String get searchLoadMore => 'Afișează mai multe';
+  @override
+  String get searchFiltersTooltip => 'Filtre';
+  @override
+  String get searchFilterTag => 'Etichetă';
+  @override
+  String get searchFilterFolder => 'Dosar';
+  @override
+  String get searchFilterModifiedSince => 'Modificată de la';
+  @override
+  String get searchFilterModifiedBefore => 'Modificată înainte de';
+  @override
+  String get searchFilterCreatedSince => 'Creată de la';
+  @override
+  String get searchFilterCreatedBefore => 'Creată înainte de';
+  @override
+  String get searchFilterHasLinks => 'Are legături';
+  @override
+  String get searchFilterType => 'Tip de notă';
+  @override
+  String get searchFilterLinksTo => 'Face legătură la';
+  @override
+  String get searchOrderRelevance => 'Relevanță';
+  @override
+  String get searchHelpTitle => 'Sintaxa căutării';
+  @override
+  String get searchHelpWords =>
+      'Ambele cuvinte; ultimul și ca început de cuvânt';
+  @override
+  String get searchHelpPhrase => 'Fraza exactă';
+  @override
+  String get searchHelpNot => 'Fără cuvântul';
+  @override
+  String get searchHelpOr => 'Unul sau celălalt (OR cu majuscule)';
+  @override
+  String get searchHelpTag => 'Are eticheta';
+  @override
+  String get searchHelpField => 'Câmp frontmatter (merge și status = draft)';
+  @override
+  String get searchHelpFolder => 'În dosar';
+  @override
+  String get searchHelpDates =>
+      'Modificată sau creată: un an, o lună sau o zi, cu > < >= <=';
+  @override
+  String get searchHelpLinks => 'Are o legătură la altă notă';
+  @override
+  String get searchHelpType => 'Note de acel tip';
+  @override
+  String get searchHelpLinksTo => 'Note care fac legătură la notă';
+  @override
+  String get searchHelpNotes =>
+      'OR leagă două cuvinte sau două filtre; între un cuvânt și un filtru '
+      'este doar cuvântul OR. has:task nu este încă disponibil: indexul nu '
+      'cunoaște sarcinile.';
+  @override
+  String get searchInFolderAction => 'Caută în acest dosar';
+  @override
+  String get searchRecentTitle => 'Căutări recente';
+  @override
+  String get searchSavedTitle => 'Căutări salvate';
+  @override
+  String get searchRemoveRecent => 'Elimină din căutările recente';
+  @override
+  String get searchSaveQuery => 'Salvează această căutare';
+  @override
+  String get searchUnsaveQuery => 'Elimină din căutările salvate';
+  @override
+  String get searchSavedMoveToTop => 'Mută în partea de sus';
   @override
   String get searchStop => 'Oprește';
   @override
@@ -1103,6 +1170,26 @@ final class RomanianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Sarcini și evenimente · $count';
   @override
   String searchNotes(int count) => 'Note · $count';
+  @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 potrivire' : '$count potriviri';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ potriviri';
+  @override
+  String get searchMatchesFurther => 'Potriviri mai departe';
+  @override
+  String get searchLookingInIndex => 'Se caută în cuvintele indexului…';
+  @override
+  String get searchInsideWords =>
+      'Nu s-au găsit cuvinte întregi — se afișează '
+      'potriviri din interiorul cuvintelor';
+  @override
+  String get searchNoWholeWords => 'Nu s-au găsit cuvinte întregi';
+  @override
+  String get searchInsideWordsScan =>
+      'Caută în interiorul cuvintelor (citește toate notițele)';
+  @override
+  String searchDidYouMean(String text) => 'Ați vrut să spuneți $text?';
   @override
   String searchGoal(String scope) => 'Obiectiv $scope';
 
@@ -6021,6 +6108,138 @@ final class RomanianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Nu s-a putut crea o imagine pentru această adnotare.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Cataloage';
+  @override
+  String get featureOffCatalogs =>
+      'Fără cataloage: Raftul păstrează doar cărțile bibliotecii înseși.';
+  @override
+  String get shelfAddCatalog => 'Adaugă catalog';
+  @override
+  String get shelfNoCatalogs =>
+      'Încă nu există cataloage. Adaugă unul ca să-i răsfoiești cărțile.';
+  @override
+  String get shelfOfferBody =>
+      'Raftul cuprinde cataloagele și cărțile tale. Îl afișez în navigare?';
+  @override
+  String get catalogEdit => 'Editează';
+  @override
+  String get catalogEditTitle => 'Editare catalog';
+  @override
+  String get catalogRemove => 'Elimină';
+  @override
+  String catalogRemoveTitle(String name) => 'Elimini „$name”?';
+  @override
+  String get catalogRemoveBody =>
+      'Catalogul este eliminat din bibliotecă pe toate dispozitivele, iar '
+      'parola lui de pe acesta. Cărțile deja descărcate rămân.';
+  @override
+  String get catalogAddressLabel => 'Adresa catalogului';
+  @override
+  String get catalogName => 'Nume';
+  @override
+  String get catalogPasswordNote =>
+      'Parola rămâne pe acest dispozitiv, în stocarea sigură a sistemului. '
+      'Numele, adresa și utilizatorul catalogului circulă împreună cu '
+      'biblioteca: celelalte dispozitive cer doar parola.';
+  @override
+  String get catalogTry => 'Încearcă';
+  @override
+  String get catalogAdd => 'Adaugă';
+  @override
+  String get catalogPlainWarning =>
+      'Adresa este http://: parola și cărțile circulă necriptate. E în regulă '
+      'într-o rețea de acasă sau printr-un VPN.';
+  @override
+  String catalogFound(String title) => 'Catalog OPDS „$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Catalog OPDS „$title”. Cere utilizator și parolă.';
+  @override
+  String get catalogNeedsCredentials => 'Catalogul cere utilizator și parolă.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Catalogul nu a acceptat acest utilizator și această parolă.';
+  @override
+  String get catalogNotOpds => 'Adresa răspunde, dar nu cu un catalog OPDS.';
+  @override
+  String get catalogNotFound => 'La această adresă nu există nimic.';
+  @override
+  String get catalogUnreachable => 'Catalogul nu poate fi accesat.';
+  @override
+  String get catalogAddressEmpty => 'Introdu adresa catalogului.';
+  @override
+  String get catalogAddressScheme =>
+      'Adresa trebuie să înceapă cu http:// sau https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Nu pune utilizatorul și parola în adresă: au câmpuri proprii.';
+  @override
+  String get catalogAddressInvalid => 'Aceasta nu este o adresă web.';
+  @override
+  String catalogPasswordTitle(String name) => 'Parola pentru „$name”';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Acest dispozitiv nu are încă parola pentru $user. Va rămâne aici, în '
+      'stocarea sigură a sistemului.';
+  @override
+  String get catalogEnterPassword => 'Introdu parola';
+  @override
+  String get catalogBack => 'Înapoi';
+  @override
+  String get catalogSearchHint => 'Caută în catalog';
+  @override
+  String get catalogEmpty => 'Nu este nimic aici.';
+  @override
+  String get catalogMoreFailed => 'Pagina următoare nu a putut fi încărcată.';
+  @override
+  String get catalogStateDrm => 'Protejat prin DRM: Niman nu îl poate deschide';
+  @override
+  String get catalogStateNoFormat =>
+      'Niciun format pe care Niman să-l poată deschide';
+  @override
+  String catalogDownloading(String percent) => 'Se descarcă $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Se descarcă…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => 'nu se deschide în Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Din catalogul $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Descarcă în bibliotecă';
+  @override
+  String get tabShelf => 'Raft';
+  @override
+  String get shelfInLibrary => 'În bibliotecă';
+  @override
+  String get shelfReading => 'În lectură';
+  @override
+  String get shelfGridPending =>
+      'Aici vor apărea cărțile bibliotecii, cu coperți, filtre și sortare. '
+      'Această parte urmează.';
+  @override
+  String get catalogStorageFull => 'Pe acest dispozitiv nu mai este loc.';
+  @override
+  String get catalogStorageFailed =>
+      'În dosarul bibliotecii nu se poate scrie.';
+  @override
+  String get catalogDownloadNotBook => 'Catalogul nu a trimis o carte.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title” nu a fost descărcată. $reason';
+  @override
+  String get booksFolderDefault => 'Cărți';
+  @override
+  String get unknownAuthorFolder => 'Autor necunoscut';
+  @override
+  String get catalogDownloadFolderTitle => 'Dosarul descărcărilor';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Cărțile ajung aici, câte un dosar pentru fiecare autor.';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

@@ -1054,14 +1054,81 @@ final class HindiStrings extends Strings {
   String get searchModeContains => 'सामिल है';
   @override
   String get searchEmptyHint =>
-      'लाइब्रेरी में खोजने के लिए टाइप करें, या फ़्रंटमैटर से छानने के '
-      'लिए key = value';
+      'लाइब्रेरी में खोजने के लिए लिखें। #टैग, in:फ़ोल्डर या status:draft जैसे '
+      'फ़िल्टर जोड़ें; ? बटन सिंटैक्स दिखाता है';
   @override
   String get searchTooShortHint => 'कम से कम 2 अक्षर टाइप करें';
   @override
   String get searchNoMatches => 'कोई मेल नहीं';
   @override
   String get searchLoadMore => 'और दिखाएँ';
+  @override
+  String get searchFiltersTooltip => 'फ़िल्टर';
+  @override
+  String get searchFilterTag => 'टैग';
+  @override
+  String get searchFilterFolder => 'फ़ोल्डर';
+  @override
+  String get searchFilterModifiedSince => 'इसके बाद बदला गया';
+  @override
+  String get searchFilterModifiedBefore => 'इससे पहले बदला गया';
+  @override
+  String get searchFilterCreatedSince => 'इसके बाद बनाया गया';
+  @override
+  String get searchFilterCreatedBefore => 'इससे पहले बनाया गया';
+  @override
+  String get searchFilterHasLinks => 'लिंक हैं';
+  @override
+  String get searchFilterType => 'नोट का प्रकार';
+  @override
+  String get searchFilterLinksTo => 'इससे लिंक करता है';
+  @override
+  String get searchOrderRelevance => 'प्रासंगिकता';
+  @override
+  String get searchHelpTitle => 'खोज का सिंटैक्स';
+  @override
+  String get searchHelpWords =>
+      'दोनों शब्द; आख़िरी शब्द की शुरुआत के रूप में भी';
+  @override
+  String get searchHelpPhrase => 'ठीक वही वाक्यांश';
+  @override
+  String get searchHelpNot => 'इस शब्द के बिना';
+  @override
+  String get searchHelpOr => 'इनमें से कोई एक (OR बड़े अक्षरों में)';
+  @override
+  String get searchHelpTag => 'यह टैग है';
+  @override
+  String get searchHelpField => 'फ्रंटमैटर फ़ील्ड (status = draft भी चलता है)';
+  @override
+  String get searchHelpFolder => 'फ़ोल्डर के अंदर';
+  @override
+  String get searchHelpDates =>
+      'बदला या बनाया गया: वर्ष, महीना या दिन, > < >= <= के साथ';
+  @override
+  String get searchHelpLinks => 'दूसरे नोट का लिंक है';
+  @override
+  String get searchHelpType => 'उस प्रकार के नोट';
+  @override
+  String get searchHelpLinksTo => 'इस नोट से लिंक करने वाले नोट';
+  @override
+  String get searchHelpNotes =>
+      'OR दो शब्दों या दो फ़िल्टरों को जोड़ता है; शब्द और फ़िल्टर के बीच यह '
+      'केवल शब्द OR है। has:task अभी उपलब्ध नहीं है: इंडेक्स कार्यों को नहीं '
+      'जानता।';
+  @override
+  String get searchInFolderAction => 'इस फ़ोल्डर में खोजें';
+  @override
+  String get searchRecentTitle => 'हाल की खोजें';
+  @override
+  String get searchSavedTitle => 'सहेजी गई खोजें';
+  @override
+  String get searchRemoveRecent => 'हाल की खोजों से हटाएँ';
+  @override
+  String get searchSaveQuery => 'यह खोज सहेजें';
+  @override
+  String get searchUnsaveQuery => 'सहेजी गई खोजों से हटाएँ';
+  @override
+  String get searchSavedMoveToTop => 'सबसे ऊपर ले जाएँ';
   @override
   String get searchStop => 'रोकें';
   @override
@@ -1074,6 +1141,23 @@ final class HindiStrings extends Strings {
   String searchTasksAndEvents(int count) => 'कार्य और ईवेंट · $count';
   @override
   String searchNotes(int count) => 'नोट्स · $count';
+  @override
+  String searchMatches(int count) => '$count मिलान';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ मिलान';
+  @override
+  String get searchMatchesFurther => 'आगे और मिलान';
+  @override
+  String get searchLookingInIndex => 'इंडेक्स के शब्दों में खोज रहे हैं…';
+  @override
+  String get searchInsideWords =>
+      'कोई पूरा शब्द नहीं मिला — शब्दों के अंदर के मिलान दिखाए जा रहे हैं';
+  @override
+  String get searchNoWholeWords => 'कोई पूरा शब्द नहीं मिला';
+  @override
+  String get searchInsideWordsScan => 'शब्दों के अंदर खोजें (सभी नोट पढ़ता है)';
+  @override
+  String searchDidYouMean(String text) => 'क्या आपका मतलब $text था?';
   @override
   String searchGoal(String scope) => '$scope का लक्ष्य';
 
@@ -5862,4 +5946,137 @@ final class HindiStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'इस एनोटेशन के लिए चित्र नहीं बनाया जा सका।';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'कैटलॉग';
+  @override
+  String get featureOffCatalogs =>
+      'कैटलॉग नहीं: शेल्फ़ में केवल लाइब्रेरी की अपनी किताबें रहती हैं।';
+  @override
+  String get shelfAddCatalog => 'कैटलॉग जोड़ें';
+  @override
+  String get shelfNoCatalogs =>
+      'अभी कोई कैटलॉग नहीं है। उसकी किताबें देखने के लिए एक जोड़ें।';
+  @override
+  String get shelfOfferBody =>
+      'शेल्फ़ में आपके कैटलॉग और किताबें रहती हैं। इसे नेविगेशन में दिखाएँ?';
+  @override
+  String get catalogEdit => 'संपादित करें';
+  @override
+  String get catalogEditTitle => 'कैटलॉग संपादित करें';
+  @override
+  String get catalogRemove => 'हटाएँ';
+  @override
+  String catalogRemoveTitle(String name) => '“$name” हटाएँ?';
+  @override
+  String get catalogRemoveBody =>
+      'कैटलॉग हर डिवाइस पर लाइब्रेरी से हटेगा और उसका पासवर्ड इस डिवाइस से। '
+      'पहले से डाउनलोड की गई किताबें बनी रहेंगी।';
+  @override
+  String get catalogAddressLabel => 'कैटलॉग का पता';
+  @override
+  String get catalogName => 'नाम';
+  @override
+  String get catalogPasswordNote =>
+      'पासवर्ड इसी डिवाइस पर, सिस्टम के सुरक्षित स्टोरेज में रहता है। कैटलॉग '
+      'का नाम, पता और उपयोगकर्ता लाइब्रेरी के साथ जाते हैं: दूसरे डिवाइस केवल '
+      'पासवर्ड पूछते हैं।';
+  @override
+  String get catalogTry => 'आज़माएँ';
+  @override
+  String get catalogAdd => 'जोड़ें';
+  @override
+  String get catalogPlainWarning =>
+      'पता http:// है: पासवर्ड और किताबें बिना एन्क्रिप्शन के जाती हैं। घर के '
+      'नेटवर्क या VPN पर यह ठीक है।';
+  @override
+  String catalogFound(String title) => 'OPDS कैटलॉग “$title”।';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS कैटलॉग “$title”। यह उपयोगकर्ता और पासवर्ड माँगता है।';
+  @override
+  String get catalogNeedsCredentials =>
+      'कैटलॉग उपयोगकर्ता और पासवर्ड माँगता है।';
+  @override
+  String get catalogCredentialsRefused =>
+      'कैटलॉग ने यह उपयोगकर्ता और पासवर्ड स्वीकार नहीं किया।';
+  @override
+  String get catalogNotOpds =>
+      'यह पता जवाब देता है, पर OPDS कैटलॉग के साथ नहीं।';
+  @override
+  String get catalogNotFound => 'इस पते पर कुछ नहीं है।';
+  @override
+  String get catalogUnreachable => 'कैटलॉग तक पहुँचा नहीं जा सका।';
+  @override
+  String get catalogAddressEmpty => 'कैटलॉग का पता लिखें।';
+  @override
+  String get catalogAddressScheme =>
+      'पता http:// या https:// से शुरू होना चाहिए।';
+  @override
+  String get catalogAddressCredentials =>
+      'पते में उपयोगकर्ता और पासवर्ड न लिखें: उनके लिए अलग फ़ील्ड हैं।';
+  @override
+  String get catalogAddressInvalid => 'यह वेब पता नहीं है।';
+  @override
+  String catalogPasswordTitle(String name) => '“$name” का पासवर्ड';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'इस डिवाइस पर $user का पासवर्ड अभी नहीं है। वह यहीं, सिस्टम के सुरक्षित '
+      'स्टोरेज में रहेगा।';
+  @override
+  String get catalogEnterPassword => 'पासवर्ड दर्ज करें';
+  @override
+  String get catalogBack => 'वापस';
+  @override
+  String get catalogSearchHint => 'इस कैटलॉग में खोजें';
+  @override
+  String get catalogEmpty => 'यहाँ कुछ नहीं है।';
+  @override
+  String get catalogMoreFailed => 'अगला पृष्ठ लोड नहीं हो सका।';
+  @override
+  String get catalogStateDrm => 'DRM से सुरक्षित: Niman इसे नहीं खोल सकता';
+  @override
+  String get catalogStateNoFormat => 'कोई फ़ॉर्मैट नहीं जिसे Niman खोल सके';
+  @override
+  String catalogDownloading(String percent) => 'डाउनलोड हो रहा है $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'डाउनलोड हो रहा है…';
+  @override
+  String get catalogFormats => 'फ़ॉर्मैट';
+  @override
+  String get catalogFormatNoOpen => 'Niman में नहीं खुलता';
+  @override
+  String catalogFromCatalog(String name) => 'कैटलॉग $name से';
+  @override
+  String get catalogDownloadIntoLibrary => 'लाइब्रेरी में डाउनलोड करें';
+  @override
+  String get tabShelf => 'शेल्फ़';
+  @override
+  String get shelfInLibrary => 'लाइब्रेरी में';
+  @override
+  String get shelfReading => 'पढ़ रहे हैं';
+  @override
+  String get shelfGridPending =>
+      'यहाँ लाइब्रेरी की किताबें कवर, फ़िल्टर और क्रम के साथ दिखेंगी। यह '
+      'हिस्सा अभी आना बाकी है।';
+  @override
+  String get catalogStorageFull => 'इस डिवाइस में जगह नहीं बची है।';
+  @override
+  String get catalogStorageFailed =>
+      'लाइब्रेरी के फ़ोल्डर में लिखा नहीं जा सकता।';
+  @override
+  String get catalogDownloadNotBook => 'कैटलॉग ने किताब नहीं भेजी।';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title” डाउनलोड नहीं हुई। $reason';
+  @override
+  String get booksFolderDefault => 'किताबें';
+  @override
+  String get unknownAuthorFolder => 'अज्ञात लेखक';
+  @override
+  String get catalogDownloadFolderTitle => 'डाउनलोड फ़ोल्डर';
+  @override
+  String get catalogDownloadFolderHint =>
+      'किताबें यहीं जाती हैं, हर लेखक का एक फ़ोल्डर।';
 }

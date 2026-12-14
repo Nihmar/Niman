@@ -10,6 +10,7 @@ import 'package:niman/src/diff/three_way.dart';
 import 'package:niman/src/flashcards/review_store.dart';
 import 'package:niman/src/home/home_file.dart';
 import 'package:niman/src/library/note_ops.dart';
+import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/sync/reconcile.dart';
 import 'package:niman/src/sync/state_merge.dart';
@@ -161,12 +162,13 @@ final class SyncConflictMerger {
 
   /// Merges a library state file ([mergeSettingsJson] key by key, for the
   /// settings and for the Home's tiles (#535), [mergeCountersJson],
-  /// [mergeWordList] word by word, [mergeReadingJson] book by book,
-  /// [mergeReviewJson] card by card) and writes the result on whichever
-  /// side lacks it; [_StateMerge.notJson] when a JSON side does not parse,
-  /// and [_StateMerge.clockDecides] when a settings key or a Home tile
-  /// both sides changed differently, which only the file mtimes could
-  /// settle — and the remote one is the uploading device's clock (#350).
+  /// [mergeWordList] word by word, [mergeReadingJson] and
+  /// [mergeBooksJson] book by book, [mergeReviewJson] card by card) and writes
+  /// the result on whichever side lacks it; [_StateMerge.notJson] when a
+  /// JSON side does not parse, and [_StateMerge.clockDecides] when a settings
+  /// key or a Home tile both sides changed differently, which only the file
+  /// mtimes could settle — and the remote one is the uploading device's
+  /// clock (#350).
   /// Both cases touch nothing and leave the path to the caller.
   Future<_StateMerge> _mergeState(
     SyncRunContext c,
@@ -214,6 +216,8 @@ final class SyncConflictMerger {
       text = mergeWordList(base: base, local: localText, remote: remoteText);
     } else if (d.path == ReadingPositions.filePath) {
       text = mergeReadingJson(base: base, local: localText, remote: remoteText);
+    } else if (d.path == BookOrigins.filePath) {
+      text = mergeBooksJson(base: base, local: localText, remote: remoteText);
     } else if (d.path == ReviewStore.filePath) {
       text = mergeReviewJson(base: base, local: localText, remote: remoteText);
     } else {

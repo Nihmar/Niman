@@ -1073,14 +1073,81 @@ final class FinnishStrings extends Strings {
   String get searchModeContains => 'Sisältää';
   @override
   String get searchEmptyHint =>
-      'Kirjoita etsiäksesi kirjastosta, tai avain = arvo suodatukseksi '
-      'frontmatterin mukaan';
+      'Kirjoita hakeaksesi kirjastosta. Lisää suodattimia, kuten #tunniste, '
+      'in:kansio tai status:draft; ?-painike näyttää syntaksin';
   @override
   String get searchTooShortHint => 'Kirjoita vähintään 2 merkkiä';
   @override
   String get searchNoMatches => 'Ei osumia';
   @override
   String get searchLoadMore => 'Näytä lisää';
+  @override
+  String get searchFiltersTooltip => 'Suodattimet';
+  @override
+  String get searchFilterTag => 'Tunniste';
+  @override
+  String get searchFilterFolder => 'Kansio';
+  @override
+  String get searchFilterModifiedSince => 'Muokattu jälkeen';
+  @override
+  String get searchFilterModifiedBefore => 'Muokattu ennen';
+  @override
+  String get searchFilterCreatedSince => 'Luotu jälkeen';
+  @override
+  String get searchFilterCreatedBefore => 'Luotu ennen';
+  @override
+  String get searchFilterHasLinks => 'Sisältää linkkejä';
+  @override
+  String get searchFilterType => 'Muistiinpanon tyyppi';
+  @override
+  String get searchFilterLinksTo => 'Linkittää kohteeseen';
+  @override
+  String get searchOrderRelevance => 'Osuvuus';
+  @override
+  String get searchHelpTitle => 'Hakusyntaksi';
+  @override
+  String get searchHelpWords => 'Molemmat sanat; viimeinen myös sanan alkuna';
+  @override
+  String get searchHelpPhrase => 'Tarkka lause';
+  @override
+  String get searchHelpNot => 'Ilman sanaa';
+  @override
+  String get searchHelpOr => 'Jompikumpi (OR isoilla kirjaimilla)';
+  @override
+  String get searchHelpTag => 'Sisältää tunnisteen';
+  @override
+  String get searchHelpField => 'Frontmatter-kenttä (myös status = draft käy)';
+  @override
+  String get searchHelpFolder => 'Kansion sisällä';
+  @override
+  String get searchHelpDates =>
+      'Muokattu tai luotu: vuosi, kuukausi tai päivä, merkeillä > < >= <=';
+  @override
+  String get searchHelpLinks => 'Sisältää linkin toiseen muistiinpanoon';
+  @override
+  String get searchHelpType => 'Tämän tyyppiset muistiinpanot';
+  @override
+  String get searchHelpLinksTo =>
+      'Muistiinpanot, jotka linkittävät muistiinpanoon';
+  @override
+  String get searchHelpNotes =>
+      'OR yhdistää kaksi sanaa tai kaksi suodatinta; sanan ja suodattimen '
+      'välissä se on vain sana OR. has:task ei ole vielä käytettävissä: '
+      'hakemisto ei tunne tehtäviä.';
+  @override
+  String get searchInFolderAction => 'Hae tästä kansiosta';
+  @override
+  String get searchRecentTitle => 'Viimeisimmät haut';
+  @override
+  String get searchSavedTitle => 'Tallennetut haut';
+  @override
+  String get searchRemoveRecent => 'Poista viimeisimmistä hauista';
+  @override
+  String get searchSaveQuery => 'Tallenna tämä haku';
+  @override
+  String get searchUnsaveQuery => 'Poista tallennetuista hauista';
+  @override
+  String get searchSavedMoveToTop => 'Siirrä ylimmäksi';
   @override
   String get searchStop => 'Pysäytä';
   @override
@@ -1093,6 +1160,24 @@ final class FinnishStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Tehtävät ja tapahtumat · $count';
   @override
   String searchNotes(int count) => 'Muistiinpanot · $count';
+  @override
+  String searchMatches(int count) => count == 1 ? '1 osuma' : '$count osumaa';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ osumaa';
+  @override
+  String get searchMatchesFurther => 'Osumia myöhemmin';
+  @override
+  String get searchLookingInIndex => 'Haetaan hakemiston sanoista…';
+  @override
+  String get searchInsideWords =>
+      'Kokonaisia sanoja ei löytynyt — näytetään osumat sanojen sisältä';
+  @override
+  String get searchNoWholeWords => 'Kokonaisia sanoja ei löytynyt';
+  @override
+  String get searchInsideWordsScan =>
+      'Hae sanojen sisältä (lukee kaikki muistiinpanot)';
+  @override
+  String searchDidYouMean(String text) => 'Tarkoititko $text?';
   @override
   String searchGoal(String scope) => 'Tavoite: $scope';
 
@@ -5970,4 +6055,136 @@ final class FinnishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Tälle merkinnälle ei voitu luoda kuvaa.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Luettelot';
+  @override
+  String get featureOffCatalogs =>
+      'Ei luetteloita: Hylly pitää vain kirjaston omat kirjat.';
+  @override
+  String get shelfAddCatalog => 'Lisää luettelo';
+  @override
+  String get shelfNoCatalogs =>
+      'Ei vielä luetteloita. Lisää yksi selataksesi sen kirjoja.';
+  @override
+  String get shelfOfferBody =>
+      'Hyllyssä ovat luettelosi ja kirjasi. Näytetäänkö se navigoinnissa?';
+  @override
+  String get catalogEdit => 'Muokkaa';
+  @override
+  String get catalogEditTitle => 'Muokkaa luetteloa';
+  @override
+  String get catalogRemove => 'Poista';
+  @override
+  String catalogRemoveTitle(String name) => 'Poistetaanko ”$name”?';
+  @override
+  String get catalogRemoveBody =>
+      'Luettelo poistetaan kirjastosta kaikilla laitteilla ja sen salasana '
+      'tältä. Jo ladatut kirjat säilyvät.';
+  @override
+  String get catalogAddressLabel => 'Luettelon osoite';
+  @override
+  String get catalogName => 'Nimi';
+  @override
+  String get catalogPasswordNote =>
+      'Salasana pysyy tällä laitteella, järjestelmän suojatussa '
+      'tallennustilassa. Luettelon nimi, osoite ja käyttäjä kulkevat '
+      'kirjaston mukana: muut laitteet kysyvät vain salasanaa.';
+  @override
+  String get catalogTry => 'Kokeile';
+  @override
+  String get catalogAdd => 'Lisää';
+  @override
+  String get catalogPlainWarning =>
+      'Osoite on http://: salasana ja kirjat kulkevat salaamattomina. '
+      'Kotiverkossa tai VPN:n yli se on ok.';
+  @override
+  String catalogFound(String title) => 'OPDS-luettelo ”$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS-luettelo ”$title”. Se pyytää käyttäjää ja salasanaa.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Luettelo pyytää käyttäjää ja salasanaa.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Luettelo ei hyväksynyt tätä käyttäjää ja salasanaa.';
+  @override
+  String get catalogNotOpds => 'Osoite vastaa, mutta ei OPDS-luettelolla.';
+  @override
+  String get catalogNotFound => 'Tässä osoitteessa ei ole mitään.';
+  @override
+  String get catalogUnreachable => 'Luetteloon ei saatu yhteyttä.';
+  @override
+  String get catalogAddressEmpty => 'Kirjoita luettelon osoite.';
+  @override
+  String get catalogAddressScheme =>
+      'Osoitteen on alettava http:// tai https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Älä kirjoita käyttäjää ja salasanaa osoitteeseen: niillä on omat '
+      'kenttänsä.';
+  @override
+  String get catalogAddressInvalid => 'Tämä ei ole verkko-osoite.';
+  @override
+  String catalogPasswordTitle(String name) => 'Salasana: ”$name”';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Tällä laitteella ei vielä ole käyttäjän $user salasanaa. Se jää tänne, '
+      'järjestelmän suojattuun tallennustilaan.';
+  @override
+  String get catalogEnterPassword => 'Anna salasana';
+  @override
+  String get catalogBack => 'Takaisin';
+  @override
+  String get catalogSearchHint => 'Hae luettelosta';
+  @override
+  String get catalogEmpty => 'Täällä ei ole mitään.';
+  @override
+  String get catalogMoreFailed => 'Seuraavaa sivua ei voitu ladata.';
+  @override
+  String get catalogStateDrm => 'DRM-suojattu: Niman ei voi avata sitä';
+  @override
+  String get catalogStateNoFormat => 'Ei muotoa, jonka Niman voi avata';
+  @override
+  String catalogDownloading(String percent) => 'Ladataan $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Ladataan…';
+  @override
+  String get catalogFormats => 'Muoto';
+  @override
+  String get catalogFormatNoOpen => 'ei aukea Nimanissa';
+  @override
+  String catalogFromCatalog(String name) => 'Luettelosta $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Lataa kirjastoon';
+  @override
+  String get tabShelf => 'Hylly';
+  @override
+  String get shelfInLibrary => 'Kirjastossa';
+  @override
+  String get shelfReading => 'Luettavana';
+  @override
+  String get shelfGridPending =>
+      'Tähän tulevat kirjaston kirjat kansineen, suodattimineen ja '
+      'lajitteluineen. Tämä osa on vielä tulossa.';
+  @override
+  String get catalogStorageFull => 'Laitteessa ei ole enää tilaa.';
+  @override
+  String get catalogStorageFailed => 'Kirjaston kansioon ei voi kirjoittaa.';
+  @override
+  String get catalogDownloadNotBook => 'Luettelo ei lähettänyt kirjaa.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '”$title” ei latautunut. $reason';
+  @override
+  String get booksFolderDefault => 'Kirjat';
+  @override
+  String get unknownAuthorFolder => 'Tuntematon kirjoittaja';
+  @override
+  String get catalogDownloadFolderTitle => 'Ladattujen kirjojen kansio';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Kirjat tallennetaan tänne, yksi kansio kirjoittajaa kohden.';
 }

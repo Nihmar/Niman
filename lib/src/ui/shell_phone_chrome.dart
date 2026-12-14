@@ -206,6 +206,7 @@ final class ShellPhoneChrome {
     ShellTab.settings => AppStrings.tabSettings,
     ShellTab.home => AppStrings.tabHome,
     ShellTab.study => AppStrings.tabStudy,
+    ShellTab.shelf => AppStrings.tabShelf,
   };
 
   /// The bottom tab bar.
@@ -244,7 +245,8 @@ final class ShellPhoneChrome {
       ShellTab.quickNote ||
       ShellTab.settings ||
       ShellTab.home ||
-      ShellTab.study => null,
+      ShellTab.study ||
+      ShellTab.shelf => null,
     };
     if (fab == null) return null;
     return KeyedSubtree(key: const Key('shell-tab-fab'), child: fab);

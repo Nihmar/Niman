@@ -14,11 +14,12 @@ enum FeaturePreset {
   /// Every feature on: the default.
   everything({...LibraryFeature.values}),
 
-  /// Notes, search, templates and the readers.
+  /// Notes, search, templates, the readers and the catalogs they open.
   writing({
     LibraryFeature.search,
     LibraryFeature.templates,
     LibraryFeature.readers,
+    LibraryFeature.catalogs,
   }),
 
   /// Notes and search: everything else off, templates and readers too.

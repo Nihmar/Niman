@@ -1071,14 +1071,79 @@ final class BulgarianStrings extends Strings {
   String get searchModeContains => 'Съдържа';
   @override
   String get searchEmptyHint =>
-      'Въведете, за да търсете в библиотеката, или ключ = стойност, за да '
-      'филтрирате по метаданни';
+      'Въведете, за да търсите в библиотеката. Добавете филтри като #етикет, '
+      'in:папка или status:draft; бутонът ? показва синтаксиса';
   @override
   String get searchTooShortHint => 'Въведете поне 2 символа';
   @override
   String get searchNoMatches => 'Няма резултати';
   @override
   String get searchLoadMore => 'Покажи още';
+  @override
+  String get searchFiltersTooltip => 'Филтри';
+  @override
+  String get searchFilterTag => 'Етикет';
+  @override
+  String get searchFilterFolder => 'Папка';
+  @override
+  String get searchFilterModifiedSince => 'Променена от';
+  @override
+  String get searchFilterModifiedBefore => 'Променена преди';
+  @override
+  String get searchFilterCreatedSince => 'Създадена от';
+  @override
+  String get searchFilterCreatedBefore => 'Създадена преди';
+  @override
+  String get searchFilterHasLinks => 'Има връзки';
+  @override
+  String get searchFilterType => 'Вид бележка';
+  @override
+  String get searchFilterLinksTo => 'Сочи към';
+  @override
+  String get searchOrderRelevance => 'Релевантност';
+  @override
+  String get searchHelpTitle => 'Синтаксис на търсенето';
+  @override
+  String get searchHelpWords => 'Двете думи; последната и като начало на дума';
+  @override
+  String get searchHelpPhrase => 'Точната фраза';
+  @override
+  String get searchHelpNot => 'Без думата';
+  @override
+  String get searchHelpOr => 'Едното или другото (OR с главни букви)';
+  @override
+  String get searchHelpTag => 'Има етикета';
+  @override
+  String get searchHelpField => 'Поле на frontmatter (важи и status = draft)';
+  @override
+  String get searchHelpFolder => 'В папката';
+  @override
+  String get searchHelpDates =>
+      'Променена или създадена: година, месец или ден, с > < >= <=';
+  @override
+  String get searchHelpLinks => 'Има връзка към друга бележка';
+  @override
+  String get searchHelpType => 'Бележки от този вид';
+  @override
+  String get searchHelpLinksTo => 'Бележки, които сочат към бележката';
+  @override
+  String get searchHelpNotes =>
+      'OR свързва две думи или два филтъра; между дума и филтър е просто '
+      'думата OR. has:task още не е наличен: индексът не познава задачите.';
+  @override
+  String get searchInFolderAction => 'Търсене в тази папка';
+  @override
+  String get searchRecentTitle => 'Скорошни търсения';
+  @override
+  String get searchSavedTitle => 'Запазени търсения';
+  @override
+  String get searchRemoveRecent => 'Премахване от скорошните търсения';
+  @override
+  String get searchSaveQuery => 'Запазване на това търсене';
+  @override
+  String get searchUnsaveQuery => 'Премахване от запазените търсения';
+  @override
+  String get searchSavedMoveToTop => 'Преместване най-горе';
   @override
   String get searchStop => 'Спри';
   @override
@@ -1090,6 +1155,24 @@ final class BulgarianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Задачи и събития · $count';
   @override
   String searchNotes(int count) => 'Бележки · $count';
+  @override
+  String searchMatches(int count) => 'Съвпадения: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Съвпадения: $count+';
+  @override
+  String get searchMatchesFurther => 'Съвпадения по-нататък';
+  @override
+  String get searchLookingInIndex => 'Търсене в думите на индекса…';
+  @override
+  String get searchInsideWords =>
+      'Няма цели думи — показани са съвпадения вътре в думите';
+  @override
+  String get searchNoWholeWords => 'Няма цели думи';
+  @override
+  String get searchInsideWordsScan =>
+      'Търсене вътре в думите (чете всички бележки)';
+  @override
+  String searchDidYouMean(String text) => 'Може би имахте предвид $text?';
   @override
   String searchGoal(String scope) => 'Цел: $scope';
 
@@ -5957,4 +6040,135 @@ final class BulgarianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Не можа да се създаде изображение за тази анотация.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Каталози';
+  @override
+  String get featureOffCatalogs =>
+      'Без каталози: рафтът показва само книгите на самата библиотека.';
+  @override
+  String get shelfAddCatalog => 'Добавяне на каталог';
+  @override
+  String get shelfNoCatalogs =>
+      'Още няма каталози. Добавете един, за да разглеждате книгите му.';
+  @override
+  String get shelfOfferBody =>
+      'Рафтът съдържа вашите каталози и книги. Да се покаже ли в навигацията?';
+  @override
+  String get catalogEdit => 'Редактиране';
+  @override
+  String get catalogEditTitle => 'Редактиране на каталог';
+  @override
+  String get catalogRemove => 'Премахване';
+  @override
+  String catalogRemoveTitle(String name) => 'Да се премахне ли «$name»?';
+  @override
+  String get catalogRemoveBody =>
+      'Каталогът се премахва от библиотеката на всички устройства, а паролата '
+      'му — от това. Вече изтеглените книги остават.';
+  @override
+  String get catalogAddressLabel => 'Адрес на каталога';
+  @override
+  String get catalogName => 'Име';
+  @override
+  String get catalogPasswordNote =>
+      'Паролата остава на това устройство, в защитеното хранилище на '
+      'системата. Името, адресът и потребителят на каталога пътуват с '
+      'библиотеката: другите устройства питат само за паролата.';
+  @override
+  String get catalogTry => 'Опитай';
+  @override
+  String get catalogAdd => 'Добави';
+  @override
+  String get catalogPlainWarning =>
+      'Адресът е http://: паролата и книгите пътуват некриптирани. Това е '
+      'допустимо в домашна мрежа или през VPN.';
+  @override
+  String catalogFound(String title) => 'OPDS каталог «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS каталог «$title». Иска потребител и парола.';
+  @override
+  String get catalogNeedsCredentials => 'Каталогът иска потребител и парола.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Каталогът не прие този потребител и парола.';
+  @override
+  String get catalogNotOpds => 'Адресът отговаря, но не с OPDS каталог.';
+  @override
+  String get catalogNotFound => 'На този адрес няма нищо.';
+  @override
+  String get catalogUnreachable => 'Каталогът не може да бъде достигнат.';
+  @override
+  String get catalogAddressEmpty => 'Въведете адреса на каталога.';
+  @override
+  String get catalogAddressScheme =>
+      'Адресът трябва да започва с http:// или https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Не слагайте потребител и парола в адреса: за тях има отделни полета.';
+  @override
+  String get catalogAddressInvalid => 'Това не е уеб адрес.';
+  @override
+  String catalogPasswordTitle(String name) => 'Парола за «$name»';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'На това устройство още няма парола за $user. Тя ще остане тук, в '
+      'защитеното хранилище на системата.';
+  @override
+  String get catalogEnterPassword => 'Въведи парола';
+  @override
+  String get catalogBack => 'Назад';
+  @override
+  String get catalogSearchHint => 'Търсене в каталога';
+  @override
+  String get catalogEmpty => 'Тук няма нищо.';
+  @override
+  String get catalogMoreFailed => 'Следващата страница не можа да се зареди.';
+  @override
+  String get catalogStateDrm => 'Защитена с DRM: Niman не може да я отвори';
+  @override
+  String get catalogStateNoFormat => 'Няма формат, който Niman може да отвори';
+  @override
+  String catalogDownloading(String percent) => 'Изтегляне $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Изтегляне…';
+  @override
+  String get catalogFormats => 'Формат';
+  @override
+  String get catalogFormatNoOpen => 'не се отваря в Niman';
+  @override
+  String catalogFromCatalog(String name) => 'От каталога $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Изтегли в библиотеката';
+  @override
+  String get tabShelf => 'Рафт';
+  @override
+  String get shelfInLibrary => 'В библиотеката';
+  @override
+  String get shelfReading => 'Чета в момента';
+  @override
+  String get shelfGridPending =>
+      'Тук ще са книгите на библиотеката, с корици, филтри и подредба. Тази '
+      'част предстои.';
+  @override
+  String get catalogStorageFull => 'На устройството не е останало място.';
+  @override
+  String get catalogStorageFailed =>
+      'В папката на библиотеката не може да се пише.';
+  @override
+  String get catalogDownloadNotBook => 'Каталогът не изпрати книга.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» не беше изтеглена. $reason';
+  @override
+  String get booksFolderDefault => 'Книги';
+  @override
+  String get unknownAuthorFolder => 'Неизвестен автор';
+  @override
+  String get catalogDownloadFolderTitle => 'Папка за изтеглените книги';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Книгите отиват тук, по една папка за автор.';
 }
