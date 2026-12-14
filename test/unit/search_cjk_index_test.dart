@@ -13,6 +13,8 @@ import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/links/note_finder.dart';
 import 'package:niman/src/links/unlinked_mention_reader.dart';
 import 'package:niman/src/links/unlinked_mentions.dart';
+import 'package:niman/src/search/passage_needle.dart';
+import 'package:niman/src/search/query/query_matches.dart';
 import 'package:niman/src/search/query/query_needles.dart';
 import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/search/replace.dart';
@@ -202,6 +204,26 @@ void main() {
         final set = await search.passages(hit, passageNeedlesOf(query));
         expect(set!.best, contains(marked), reason: word);
       }
+    });
+
+    test('the parts of a mixed word are marked wherever each is', () async {
+      final query = parseQuery('iPhone\u624b\u673a');
+      final matches = queryMatchesOf(
+        query,
+        filters: false,
+        contains: false,
+        insideWords: false,
+      );
+      expect(matches.terms, ['iPhone', '\u624b\u673a']);
+      expect(
+        [for (final needle in matches.needles) (needle.text, needle.mode)],
+        [('iPhone', PassageMode.word), ('\u624b\u673a', PassageMode.prefix)],
+      );
+      // A phrase is looked for as one.
+      expect(
+        passageNeedlesOf(parseQuery('"iPhone\u624b\u673a"')).single.text,
+        'iPhone\u624b\u673a',
+      );
     });
 
     test('a Latin word keeps its boundaries', () async {

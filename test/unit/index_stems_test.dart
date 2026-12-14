@@ -1,6 +1,7 @@
 // The stem table of the index (#1508): which notes get stems and in which
 // language, what is recorded of the languages they were made with, and the
 // pass that makes them again when the languages change.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:drift/drift.dart' show Variable, driftRuntimeOptions;
@@ -267,8 +268,38 @@ void main() {
       expect(await withStem('caracteristiqu'), isEmpty);
     });
 
-    test('a note that could not be read keeps the pass owed, from that note, '
-        'and the session does not loop on it', () async {
+    test('languages changed and changed back while a chunk is read: what was '
+        'read in between is not taken for the pass', () async {
+      for (var i = 0; i < 150; i++) {
+        write('n$i.md', '$word $i\n');
+      }
+      await indexer.setStemLanguages({StemLanguage.italian});
+      await indexer.fullScan(root.path);
+      await indexer.setStemLanguages({StemLanguage.english});
+      Future<void>? changed;
+      indexer.beforeRestemWrite = () async {
+        if (changed == null) return;
+        await changed;
+        await indexer.setStemLanguages({StemLanguage.english});
+      };
+      await indexer.restemNotes(
+        root.path,
+        stopped: () {
+          // Lands once the first page is taken, before its notes are read.
+          scheduleMicrotask(() {
+            changed ??= indexer.setStemLanguages({StemLanguage.french});
+          });
+          return false;
+        },
+      );
+      expect(changed, isNotNull);
+      expect(await StemState(db).done, 'en');
+      expect(await withStem('caracteristiqu'), hasLength(150));
+      expect(await withStem('caracterist'), isEmpty);
+    });
+
+    test('a note that could not be read does not hold the pass, and the next '
+        'scan makes it', () async {
       for (var i = 0; i < 5; i++) {
         write('n$i.md', '$word $i\n');
       }
@@ -277,23 +308,23 @@ void main() {
       expect(await indexer.setStemLanguages({StemLanguage.english}), isTrue);
       final gone = File(p.join(root.path, 'n2.md'));
       final text = gone.readAsStringSync();
+      final modified = gone.lastModifiedSync();
       gone.deleteSync();
 
       await indexer.restemNotes(root.path);
       final state = StemState(db);
-      expect(await state.done, isNull, reason: 'not taken for done');
-      expect(await state.pending, 'en');
-      final id =
-          (await db
-                  .customSelect("SELECT id FROM notes WHERE path = 'n2.md'")
-                  .getSingle())
-              .read<int>('id');
-      expect(await state.cursor, id - 1);
+      // Kept pending for it, a note no one can read would have the whole
+      // library read again at every open.
+      expect(await state.done, 'en');
+      expect(await state.pending, isNull);
       expect(await withStem('caracteristiqu'), hasLength(4));
 
-      gone.writeAsStringSync(text);
-      await indexer.restemNotes(root.path);
-      expect(await state.done, 'en');
+      // Back as it was, size and time too: only its missing digest says it is
+      // to be read.
+      gone
+        ..writeAsStringSync(text)
+        ..setLastModifiedSync(modified);
+      await indexer.fullScan(root.path);
       expect(await withStem('caracteristiqu'), hasLength(5));
     });
 

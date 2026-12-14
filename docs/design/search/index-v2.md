@@ -291,9 +291,10 @@ exclusions, the replace's candidates and the wikilink finder:
   sentence is for *Contains* to rewrite;
 - **"Did you mean…"** asks for no CJK word (`SearchSuggestions`,
   `SearchRepo.suggest`), the terms near it being bigrams;
-- a note of more than `maxBigramBytes` (32 MB) keeps each run as the one token
-  the tokenizer reads, found from the start of a sentence as it was: the bigrams
-  of a text are three times its length, and a string that size is not built.
+- the text of a note of more than `maxBigramBytes` (32 MB) keeps each run as the
+  one token the tokenizer reads: the bigrams of a text are three times its
+  length, and a string that size is not built. Such a note is found by the CJK
+  words of its title, aliases, headings and tags, which are cut as any other's.
 
 ### Cost
 

@@ -884,6 +884,8 @@ final class LibraryController implements LibrarySession {
   Future<void> _restem(String abs) async {
     final indexer = _indexer;
     if (indexer == null || phase != LibraryPhase.ready) return;
+    // Asked for when a first index ended: another library may be open by now.
+    if (_root != abs) return;
     await _passes.restem(abs, indexer, stopped: () => _indexer != indexer);
   }
 

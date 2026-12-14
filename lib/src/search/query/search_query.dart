@@ -97,13 +97,6 @@ final class SearchQuery {
     return false;
   }
 
-  /// The words of the query, all of its alternatives, as the text the
-  /// excerpt and the opened note look for.
-  String get wordsText => [
-    for (final branch in branches)
-      for (final word in branch) word.text,
-  ].join(' ');
-
   /// What a replace puts its replacement in place of: the words as typed,
   /// when the query is one run of them — a query of alternatives has no
   /// single text to replace; null then, and for a query without words.

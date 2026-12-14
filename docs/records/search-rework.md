@@ -502,9 +502,11 @@ prefix index.
   state (`arm`, `stale`, `finish`) is one transaction, so a process killed
   between its writes leaves the state as it was. A note that exists but could
   not be read (gone since the listing, locked) is no longer taken for a changed
-  note: it keeps its old stems, the cursor is left just before it when the pass
-  ends and the pass stays pending, so that the next open goes on from there,
-  and the session does not read it again. A note over 8 MB (its `size` in the
+  note: its row loses its digest, so the next scans try that note again until one
+  reads it, and the pass ends without it (kept pending for it, a note no one can
+  read would have had the rest of the library read at every open). A chunk whose
+  notes were read with other languages is dropped even when the languages are
+  back to the pass's by the time it is written. A note over 8 MB (its `size` in the
   index) is not in the page or the count: it has no stem row and was read whole
   for nothing. The passes of the library (the first read of the notes, the
   stems made again) run one after the other, for they share the indexer's one
@@ -634,10 +636,13 @@ are one bigram, more are a phrase of them. There is no CJK stem.
   *Words* rewrite a CJK term wherever it stands.
 - **"Did you mean…" asks for no CJK word**: its terms are bigrams, nothing near
   them to suggest.
-- **A note of more than 32 MB keeps each run as one token** (`maxBigramBytes`):
-  the bigrams of a text are about three times its length, and a string that size
-  is not built for the 247 MB note. It is found from the start of a sentence, as
-  it was.
+- **The text of a note of more than 32 MB keeps each run as one token**
+  (`maxBigramBytes`): the bigrams of a text are about three times its length,
+  and a string that size is not built for the 247 MB note. It is found by the CJK
+  words of its title, aliases, headings and tags, which are cut as any other's.
+- **The parts of a mixed word are marked apart** (`queryPartsOf`): `iPhone手机`
+  is asked of the index as two words, so the passages and the opened note look
+  for two.
 - **`note_anchors_fts` is not cut** (the `[[##` and `[[^^` suggester): a heading
   is searched there by what it starts with, as before.
 

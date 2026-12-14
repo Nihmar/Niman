@@ -121,4 +121,19 @@ void main() {
     expect(await StemState(memory).done, 'en');
     expect(indexer.onProgress, isNull);
   });
+
+  test(
+    'an index closed before it says whether a pass is owed is no error',
+    () async {
+      final memory = IndexDatabase(NativeDatabase.memory());
+      final indexer = Indexer(memory);
+      await indexer.fullScan(root.path);
+      await memory.close();
+      final passes = LibraryIndexPasses(
+        IndexProgressThrottle(show: ({required tree}) {}),
+        () {},
+      );
+      await passes.restem(root.path, indexer, stopped: () => false);
+    },
+  );
 }

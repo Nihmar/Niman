@@ -48,7 +48,13 @@ final class LibraryIndexPasses {
     required bool Function() stopped,
   }) async {
     // Nothing owed is no pass: no progress to show, nothing to redraw.
-    if (!await indexer.restemOwed) return;
+    try {
+      if (!await indexer.restemOwed) return;
+    } on Object catch (error) {
+      // The index was closed with the library: the next open asks again.
+      _log.warning('stems: not known whether a pass is owed: $error');
+      return;
+    }
     // A pass that fails resumes from its cursor at the next open.
     return await _report(
       indexer,

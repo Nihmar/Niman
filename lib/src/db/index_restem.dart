@@ -84,8 +84,6 @@ final class IndexRestem {
     if (total < 0) return 0;
     _log.info('stems: making them again for $total note(s)');
     var done = 0;
-    // The first note this session could not read: the pass stays owed from it.
-    int? unread;
     while (true) {
       if (stopped?.call() ?? false) return done;
       final taken = await step(() async {
@@ -99,15 +97,8 @@ final class IndexRestem {
             )
             .get();
         // The step that finds no note left is the one that ends the pass:
-        // nothing can be written between the two. A pass that left a note
-        // unread is not finished: it goes on from that note at the next open.
-        if (page.isEmpty) {
-          if (unread == null) {
-            await state.finish();
-          } else {
-            await state.advance(unread! - 1);
-          }
-        }
+        // nothing can be written between the two.
+        if (page.isEmpty) await state.finish();
         return (pass: pass, page: page);
       });
       if (taken == null || taken.page.isEmpty) break;
@@ -127,15 +118,25 @@ final class IndexRestem {
           final now = await state.pass;
           if (now == null ||
               now.signature != taken.pass.signature ||
-              now.cursor != taken.pass.cursor) {
+              now.cursor != taken.pass.cursor ||
+              // Changed and changed back: the pass looks the same, and the
+              // notes were read with the languages in between.
+              contents.values.any(
+                (content) => content.columns.signature != now.signature,
+              )) {
             return false;
           }
           for (final row in rows) {
             final content = contents[row.read<String>('path')];
             if (content == null) {
-              // The note could not be read now (gone, or locked): it keeps
-              // the stems it has and the pass stays owed.
-              unread ??= row.read<int>('id');
+              // The note could not be read now (gone, or locked). Its row
+              // loses its digest, which makes every scan try that note again
+              // until one reads it: the pass does not wait for it, or a note
+              // no one can read would have it start over at every open.
+              await _db.customStatement(
+                'UPDATE notes SET sha256 = NULL WHERE id = ?',
+                <Object?>[row.read<int>('id')],
+              );
               continue;
             }
             // A note changed since it was read has been indexed again, with

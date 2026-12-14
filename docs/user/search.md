@@ -272,8 +272,9 @@ with other characters beside them (`e手机`) reads the notes, as a piece the in
 cannot answer always does. There are no other forms of a word in these
 scripts, and "Did you mean…" offers nothing for them. **Replace**'s *Words*
 mode still means whole words: a term inside a sentence has no space around it,
-so it is *Contains* that rewrites it there. A note of more than 32 MB keeps
-each run as one word, found from its start, as before. The first start after
+so it is *Contains* that rewrites it there. A note of more than 32 MB is found
+by the words of its title, aliases, headings and tags, not by the ones inside
+the sentences of its text. The first start after
 the update that brought this read every note once more, as the weighted columns
 needed, so the library is searched this way from then on; nothing else has to
 be done.

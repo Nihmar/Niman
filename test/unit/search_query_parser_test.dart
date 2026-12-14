@@ -395,7 +395,6 @@ void main() {
       final q = parse('say "agenda item" -old #work now');
       expect(q.containsText, 'say agenda item now');
       expect(q.replaceTerm, 'say agenda item now');
-      expect(q.wordsText, 'say agenda item now');
       expect(parse('a OR b').replaceTerm, isNull);
       expect(parse('#work').replaceTerm, isNull);
     });

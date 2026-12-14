@@ -52,9 +52,9 @@ final class IndexColumns {
   /// has one, else in the [library]'s; a note of more than [maxStemmedBytes]
   /// bytes, [bytes], has no stems. Each run of CJK characters is written as
   /// its bigrams (`cjkIndexText`), so that a word inside a sentence is a term:
-  /// in every column, with that column's weight, unless the note is of more
-  /// than [maxBigramBytes] bytes, where it stays the one token the tokenizer
-  /// reads it as.
+  /// in every column, with that column's weight. In a note of more than
+  /// [maxBigramBytes] bytes the text alone stays as it is, each run the one
+  /// token the tokenizer reads it as.
   factory of({
     required String title,
     required List<String> aliases,
@@ -82,21 +82,18 @@ final class IndexColumns {
       );
       if (!made.isEmpty) stems = made;
     }
-    final cut = bytes > maxBigramBytes ? _same : cjkIndexText;
     return IndexColumns(
-      title: cut(title),
-      aliases: cut(aliases.join('\n')),
-      headings: cut(headingsText),
+      title: cjkIndexText(title),
+      aliases: cjkIndexText(aliases.join('\n')),
+      headings: cjkIndexText(headingsText),
       // A tag in the frontmatter and in the text is one word of the column; a
       // nested one (`a/b`) is two, as the tokenizer splits it.
-      tags: cut(tags.toSet().join(' ')),
-      body: cut(text),
+      tags: cjkIndexText(tags.toSet().join(' ')),
+      body: bytes > maxBigramBytes ? text : cjkIndexText(text),
       stems: stems,
       signature: stemSignature(library),
     );
   }
-
-  static String _same(String text) => text;
 
   /// The search title: the frontmatter title, else the file name.
   final String title;
