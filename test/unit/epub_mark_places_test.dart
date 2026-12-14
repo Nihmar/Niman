@@ -106,7 +106,7 @@ void main() {
         const AnnotationMark(
           note: 'Two.md',
           offset: 0,
-          place: const EpubLocation(chapter: _file, line: 4),
+          place: EpubLocation(chapter: _file, line: 4),
           quote: 'whatever',
         ),
       ]),
