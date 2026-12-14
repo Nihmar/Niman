@@ -1059,14 +1059,81 @@ final class TurkishStrings extends Strings {
   String get searchModeContains => 'İçeriyor';
   @override
   String get searchEmptyHint =>
-      'Kütüphanede aramak için yazın veya frontmatter filtresi için '
-      'key = value';
+      'Kitaplıkta aramak için yazın. #etiket, in:klasör veya status:draft gibi '
+      'filtreler ekleyin; ? düğmesi sözdizimini gösterir';
   @override
   String get searchTooShortHint => 'En az 2 karakter yazın';
   @override
   String get searchNoMatches => 'Eşleşme yok';
   @override
   String get searchLoadMore => 'Daha fazla göster';
+  @override
+  String get searchFiltersTooltip => 'Filtreler';
+  @override
+  String get searchFilterTag => 'Etiket';
+  @override
+  String get searchFilterFolder => 'Klasör';
+  @override
+  String get searchFilterModifiedSince => 'Şundan beri değişti';
+  @override
+  String get searchFilterModifiedBefore => 'Şundan önce değişti';
+  @override
+  String get searchFilterCreatedSince => 'Şundan beri oluşturuldu';
+  @override
+  String get searchFilterCreatedBefore => 'Şundan önce oluşturuldu';
+  @override
+  String get searchFilterHasLinks => 'Bağlantıları var';
+  @override
+  String get searchFilterType => 'Not türü';
+  @override
+  String get searchFilterLinksTo => 'Şuna bağlanır';
+  @override
+  String get searchOrderRelevance => 'Alaka düzeyi';
+  @override
+  String get searchHelpTitle => 'Arama sözdizimi';
+  @override
+  String get searchHelpWords =>
+      'İki sözcük de; sonuncusu sözcük başı olarak da';
+  @override
+  String get searchHelpPhrase => 'Tam ifade';
+  @override
+  String get searchHelpNot => 'Sözcük olmadan';
+  @override
+  String get searchHelpOr => 'Biri ya da öbürü (OR büyük harfle)';
+  @override
+  String get searchHelpTag => 'Etiketi var';
+  @override
+  String get searchHelpField => 'Frontmatter alanı (status = draft da olur)';
+  @override
+  String get searchHelpFolder => 'Klasörün içinde';
+  @override
+  String get searchHelpDates =>
+      'Değiştirilmiş veya oluşturulmuş: yıl, ay veya gün, > < >= <= ile';
+  @override
+  String get searchHelpLinks => 'Başka bir nota bağlantısı var';
+  @override
+  String get searchHelpType => 'Bu türdeki notlar';
+  @override
+  String get searchHelpLinksTo => 'Nota bağlanan notlar';
+  @override
+  String get searchHelpNotes =>
+      'OR iki sözcüğü veya iki filtreyi birleştirir; bir sözcük ile bir filtre '
+      'arasında yalnızca OR sözcüğüdür. has:task henüz yok: dizin görevleri '
+      'bilmiyor.';
+  @override
+  String get searchInFolderAction => 'Bu klasörde ara';
+  @override
+  String get searchRecentTitle => 'Son aramalar';
+  @override
+  String get searchSavedTitle => 'Kayıtlı aramalar';
+  @override
+  String get searchRemoveRecent => 'Son aramalardan kaldır';
+  @override
+  String get searchSaveQuery => 'Bu aramayı kaydet';
+  @override
+  String get searchUnsaveQuery => 'Kayıtlı aramalardan kaldır';
+  @override
+  String get searchSavedMoveToTop => 'En üste taşı';
   @override
   String get searchStop => 'Durdur';
   @override
@@ -1078,6 +1145,24 @@ final class TurkishStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Görevler ve etkinlikler · $count';
   @override
   String searchNotes(int count) => 'Notlar · $count';
+  @override
+  String searchMatches(int count) => '$count eşleşme';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ eşleşme';
+  @override
+  String get searchMatchesFurther => 'Eşleşmeler daha ileride';
+  @override
+  String get searchLookingInIndex => 'Dizindeki sözcükler aranıyor…';
+  @override
+  String get searchInsideWords =>
+      'Tam sözcük bulunamadı — sözcüklerin içindeki eşleşmeler gösteriliyor';
+  @override
+  String get searchNoWholeWords => 'Tam sözcük bulunamadı';
+  @override
+  String get searchInsideWordsScan =>
+      'Sözcüklerin içinde ara (tüm notları okur)';
+  @override
+  String searchDidYouMean(String text) => 'Bunu mu demek istediniz: $text?';
   @override
   String searchGoal(String scope) => '$scope hedefi';
 

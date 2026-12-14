@@ -414,6 +414,19 @@ class IndexDatabase extends _$IndexDatabase {
   static const String _createRecentIndex =
       'CREATE INDEX IF NOT EXISTS notes_recent ON notes (is_dir, modified)';
 
+  /// The notes by creation time, files apart from folders: what a
+  /// `created:` filter of the search reads (#1502), as `notes_recent` serves
+  /// `modified:`.
+  static const String _createCreatedIndex =
+      'CREATE INDEX IF NOT EXISTS notes_created ON notes (is_dir, created)';
+
+  /// The notes by name, files apart from folders: what a search of filters
+  /// ordered by name pages through (#1506). `notes_tree` has the same key,
+  /// but folder by folder; without this one every page sorted every note the
+  /// filters pass, a second or more of them at a million notes.
+  static const String _createNameIndex =
+      'CREATE INDEX IF NOT EXISTS notes_name ON notes (is_dir, name_key)';
+
   /// The pinned notes by path: a partial index, one entry per pinned note,
   /// so `FieldRepo.pinnedNotes` reads the few rows it names, not the table
   /// (#1065). The query has to say `pinned = 1` as a literal for the planner
@@ -433,6 +446,17 @@ class IndexDatabase extends _$IndexDatabase {
   /// this file is a wipe and a full rescan. Until it exists, the tile's
   /// query reads the table, which still answers.
   Future<void> ensureRecentIndex() => customStatement(_createRecentIndex);
+
+  /// Builds the `notes_created` index (#1502) on a file from before it, the
+  /// way [ensureRecentIndex] does and for the same reason: not a schema
+  /// bump. Until it exists a `created:` filter of the search reads the
+  /// table, which still answers.
+  Future<void> ensureCreatedIndex() => customStatement(_createCreatedIndex);
+
+  /// Builds the `notes_name` index (#1506) on a file from before it, the way
+  /// [ensureRecentIndex] does and for the same reason: not a schema bump.
+  /// Until it exists a list by name sorts its notes, which still answers.
+  Future<void> ensureNameIndex() => customStatement(_createNameIndex);
 
   /// Builds the `notes_pinned` index (#1065) on a file from before it, the
   /// way [ensureRecentIndex] does and for the same reason: not a schema
@@ -474,6 +498,8 @@ class IndexDatabase extends _$IndexDatabase {
       await m.database.customStatement(_createFts);
       await m.database.customStatement(_createAnchorsFts);
       await m.database.customStatement(_createRecentIndex);
+      await m.database.customStatement(_createCreatedIndex);
+      await m.database.customStatement(_createNameIndex);
       await m.database.customStatement(_createPinnedIndex);
       await m.database.customStatement(_createTreeIndex);
       await tag_counts.createTagCounts(m.database);
@@ -493,6 +519,8 @@ class IndexDatabase extends _$IndexDatabase {
       await m.database.customStatement(_createFts);
       await m.database.customStatement(_createAnchorsFts);
       await m.database.customStatement(_createRecentIndex);
+      await m.database.customStatement(_createCreatedIndex);
+      await m.database.customStatement(_createNameIndex);
       await m.database.customStatement(_createPinnedIndex);
       await m.database.customStatement(_createTreeIndex);
       await tag_counts.createTagCounts(m.database);

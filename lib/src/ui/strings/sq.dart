@@ -1065,14 +1065,80 @@ final class AlbanianStrings extends Strings {
   String get searchModeContains => 'Përmban';
   @override
   String get searchEmptyHint =>
-      'Shkruani për të kërkuar në bibliotekë, ose key = value për '
-      'filtrim sipas frontmatter';
+      'Shkruani për të kërkuar në bibliotekë. Shtoni filtra si #etiketa, '
+      'in:dosja ose status:draft; butoni ? tregon sintaksën';
   @override
   String get searchTooShortHint => 'Shkruani të paktën 2 shenja';
   @override
   String get searchNoMatches => 'Nuk ka përputhje';
   @override
   String get searchLoadMore => 'Shfaq më shumë';
+  @override
+  String get searchFiltersTooltip => 'Filtrat';
+  @override
+  String get searchFilterTag => 'Etiketa';
+  @override
+  String get searchFilterFolder => 'Dosja';
+  @override
+  String get searchFilterModifiedSince => 'Ndryshuar që nga';
+  @override
+  String get searchFilterModifiedBefore => 'Ndryshuar para';
+  @override
+  String get searchFilterCreatedSince => 'Krijuar që nga';
+  @override
+  String get searchFilterCreatedBefore => 'Krijuar para';
+  @override
+  String get searchFilterHasLinks => 'Ka lidhje';
+  @override
+  String get searchFilterType => 'Lloji i shënimit';
+  @override
+  String get searchFilterLinksTo => 'Lidhet me';
+  @override
+  String get searchOrderRelevance => 'Përkatësia';
+  @override
+  String get searchHelpTitle => 'Sintaksa e kërkimit';
+  @override
+  String get searchHelpWords => 'Të dyja fjalët; e fundit edhe si fillim fjale';
+  @override
+  String get searchHelpPhrase => 'Fraza e saktë';
+  @override
+  String get searchHelpNot => 'Pa fjalën';
+  @override
+  String get searchHelpOr => 'Njëra ose tjetra (OR me shkronja të mëdha)';
+  @override
+  String get searchHelpTag => 'Ka etiketën';
+  @override
+  String get searchHelpField => 'Fusha frontmatter (vlen edhe status = draft)';
+  @override
+  String get searchHelpFolder => 'Brenda dosjes';
+  @override
+  String get searchHelpDates =>
+      'Ndryshuar ose krijuar: një vit, një muaj ose një ditë, me > < >= <=';
+  @override
+  String get searchHelpLinks => 'Ka një lidhje me një shënim tjetër';
+  @override
+  String get searchHelpType => 'Shënime të këtij lloji';
+  @override
+  String get searchHelpLinksTo => 'Shënime që lidhen me shënimin';
+  @override
+  String get searchHelpNotes =>
+      'OR lidh dy fjalë ose dy filtra; mes një fjale dhe një filtri është '
+      'thjesht fjala OR. has:task nuk është ende i disponueshëm: indeksi nuk i '
+      'njeh detyrat.';
+  @override
+  String get searchInFolderAction => 'Kërko në këtë dosje';
+  @override
+  String get searchRecentTitle => 'Kërkimet e fundit';
+  @override
+  String get searchSavedTitle => 'Kërkimet e ruajtura';
+  @override
+  String get searchRemoveRecent => 'Hiq nga kërkimet e fundit';
+  @override
+  String get searchSaveQuery => 'Ruaj këtë kërkim';
+  @override
+  String get searchUnsaveQuery => 'Hiq nga kërkimet e ruajtura';
+  @override
+  String get searchSavedMoveToTop => 'Lëviz në krye';
   @override
   String get searchStop => 'Ndalo';
   @override
@@ -1085,6 +1151,23 @@ final class AlbanianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Detyrat dhe ngjarjet · $count';
   @override
   String searchNotes(int count) => 'Shënime · $count';
+  @override
+  String searchMatches(int count) => '$count përputhje';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ përputhje';
+  @override
+  String get searchMatchesFurther => 'Përputhje më tej';
+  @override
+  String get searchLookingInIndex => 'Po kërkohet te fjalët e indeksit…';
+  @override
+  String get searchInsideWords =>
+      'Nuk u gjetën fjalë të plota — po shfaqen përputhje brenda fjalëve';
+  @override
+  String get searchNoWholeWords => 'Nuk u gjetën fjalë të plota';
+  @override
+  String get searchInsideWordsScan => 'Kërko brenda fjalëve (lexon çdo shënim)';
+  @override
+  String searchDidYouMean(String text) => 'A donit të thoni $text?';
   @override
   String searchGoal(String scope) => 'Objektivi: $scope';
 

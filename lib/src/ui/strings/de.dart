@@ -1077,14 +1077,80 @@ final class GermanStrings extends Strings {
   String get searchModeContains => 'Enthält';
   @override
   String get searchEmptyHint =>
-      'Eingeben, um in der Bibliothek zu suchen, oder Schlüssel = Wert, '
-      'um nach Frontmatter zu filtern';
+      'Tippen, um die Bibliothek zu durchsuchen. Filter wie #tag, in:ordner '
+      'oder status:draft ergänzen; die Taste ? zeigt die Syntax';
   @override
   String get searchTooShortHint => 'Gib mindestens 2 Zeichen ein';
   @override
   String get searchNoMatches => 'Keine Treffer';
   @override
   String get searchLoadMore => 'Mehr anzeigen';
+  @override
+  String get searchFiltersTooltip => 'Filter';
+  @override
+  String get searchFilterTag => 'Tag';
+  @override
+  String get searchFilterFolder => 'Ordner';
+  @override
+  String get searchFilterModifiedSince => 'Geändert seit';
+  @override
+  String get searchFilterModifiedBefore => 'Geändert vor';
+  @override
+  String get searchFilterCreatedSince => 'Erstellt seit';
+  @override
+  String get searchFilterCreatedBefore => 'Erstellt vor';
+  @override
+  String get searchFilterHasLinks => 'Hat Links';
+  @override
+  String get searchFilterType => 'Notizart';
+  @override
+  String get searchFilterLinksTo => 'Verlinkt auf';
+  @override
+  String get searchOrderRelevance => 'Relevanz';
+  @override
+  String get searchHelpTitle => 'Suchsyntax';
+  @override
+  String get searchHelpWords => 'Beide Wörter; das letzte auch als Wortanfang';
+  @override
+  String get searchHelpPhrase => 'Die genaue Wortgruppe';
+  @override
+  String get searchHelpNot => 'Ohne das Wort';
+  @override
+  String get searchHelpOr => 'Eines von beiden (OR in Großbuchstaben)';
+  @override
+  String get searchHelpTag => 'Hat das Tag';
+  @override
+  String get searchHelpField => 'Frontmatter-Feld (auch status = draft geht)';
+  @override
+  String get searchHelpFolder => 'Im Ordner';
+  @override
+  String get searchHelpDates =>
+      'Geändert oder erstellt: Jahr, Monat oder Tag, mit > < >= <=';
+  @override
+  String get searchHelpLinks => 'Hat einen Link auf eine andere Notiz';
+  @override
+  String get searchHelpType => 'Notizen dieser Art';
+  @override
+  String get searchHelpLinksTo => 'Notizen, die auf die Notiz verlinken';
+  @override
+  String get searchHelpNotes =>
+      'OR verbindet zwei Wörter oder zwei Filter; zwischen einem Wort und '
+      'einem Filter ist es nur das Wort OR. has:task gibt es noch nicht: Der '
+      'Index kennt keine Aufgaben.';
+  @override
+  String get searchInFolderAction => 'In diesem Ordner suchen';
+  @override
+  String get searchRecentTitle => 'Letzte Suchen';
+  @override
+  String get searchSavedTitle => 'Gespeicherte Suchen';
+  @override
+  String get searchRemoveRecent => 'Aus den letzten Suchen entfernen';
+  @override
+  String get searchSaveQuery => 'Diese Suche speichern';
+  @override
+  String get searchUnsaveQuery => 'Aus den gespeicherten Suchen entfernen';
+  @override
+  String get searchSavedMoveToTop => 'Nach oben verschieben';
   @override
   String get searchStop => 'Stopp';
   @override
@@ -1097,6 +1163,23 @@ final class GermanStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Aufgaben und Termine · $count';
   @override
   String searchNotes(int count) => 'Notizen · $count';
+  @override
+  String searchMatches(int count) => '$count Treffer';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ Treffer';
+  @override
+  String get searchMatchesFurther => 'Treffer weiter hinten';
+  @override
+  String get searchLookingInIndex => 'Durchsuche die Wörter des Index…';
+  @override
+  String get searchInsideWords =>
+      'Keine ganzen Wörter gefunden — Treffer innerhalb von Wörtern';
+  @override
+  String get searchNoWholeWords => 'Keine ganzen Wörter gefunden';
+  @override
+  String get searchInsideWordsScan => 'In Wörtern suchen (liest alle Notizen)';
+  @override
+  String searchDidYouMean(String text) => 'Meinten Sie $text?';
   @override
   String searchGoal(String scope) => 'Ziel: $scope';
 

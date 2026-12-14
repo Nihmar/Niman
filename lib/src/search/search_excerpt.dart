@@ -9,9 +9,10 @@ library;
 
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
-import 'package:meta/meta.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
+import 'package:niman/src/search/index_fold.dart';
 
 /// How many characters of context an excerpt keeps on each side of its
 /// match.
@@ -33,37 +34,6 @@ ExcerptFinder containsFinder(String pattern) {
   };
 }
 
-/// A finder for the first word that starts with one of [terms], letters
-/// folded — the word search, whose index matches a term at the start of a
-/// word ([wordTermsOf]).
-ExcerptFinder wordFinder(List<String> terms) {
-  final wanted = [
-    for (final term in terms)
-      if (foldForSearch(term) case final folded when folded.isNotEmpty) folded,
-  ];
-  return (folded) {
-    ExcerptMatch? best;
-    for (final term in wanted) {
-      var from = 0;
-      while (true) {
-        final at = folded.indexOf(term, from);
-        if (at < 0) break;
-        if (best != null && at >= best.start) break;
-        if (at == 0 || !_isWordChar(folded.codeUnitAt(at - 1))) {
-          var end = at + term.length;
-          while (end < folded.length && _isWordChar(folded.codeUnitAt(end))) {
-            end++;
-          }
-          best = (start: at, end: end);
-          break;
-        }
-        from = at + 1;
-      }
-    }
-    return best;
-  };
-}
-
 /// The terms of a word search typed as [userText]: its words, split where
 /// the index's tokenizer splits them (anything that is not a letter or a
 /// digit), so `re-read` looks for `re` and `read` as the index does.
@@ -73,19 +43,6 @@ List<String> wordTermsOf(String userText) => [
 ];
 
 final RegExp _nonWord = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
-
-bool _isWordChar(int unit) {
-  if (unit < 0x80) {
-    return (unit >= 0x30 && unit <= 0x39) ||
-        (unit >= 0x61 && unit <= 0x7A) ||
-        (unit >= 0x41 && unit <= 0x5A);
-  }
-  // Past ASCII a quote, a dash or an ellipsis is as common as a letter —
-  // `“parola”` has to start a word — so the character is asked.
-  return _wordChar.hasMatch(String.fromCharCode(unit));
-}
-
-final RegExp _wordChar = RegExp(r'[\p{L}\p{N}]', unicode: true);
 
 /// The excerpt around the first match [find] makes in the note at [path],
 /// the match between `<mark>` and `</mark>` and `…` where the cut is not
@@ -145,10 +102,16 @@ String _cut(String text, ExcerptMatch match, {required bool atStart}) {
       '${flat(text.substring(match.end, end))}$after';
 }
 
-/// [text] lowercased with the accents of Latin letters taken off, one
-/// character for one, so an offset in the folded text is the same offset
-/// in [text]: what makes `perché` match `perche`, as the index's tokenizer
+/// [text] folded as the word index folds it, one code unit for one, so an
+/// offset in the folded text is the same offset in [text]: what makes
+/// `perché` match `perche` and `Việt` match `viet`, as the index's tokenizer
 /// (`remove_diacritics 2`) matches them.
+///
+/// Every code unit goes through the mapping `foldForIndex` gives it, which is
+/// the index's own: lowercase, and the plain letter under an accented one.
+/// Where the index's fold is not one unit — a combining accent it drops, a
+/// character past the first plane (a pair of units here) — the unit keeps
+/// itself, lowercased: dropping it would move every offset after it.
 String foldForSearch(String text) {
   final units = List<int>.filled(text.length, 0);
   for (var i = 0; i < text.length; i++) {
@@ -157,32 +120,23 @@ String foldForSearch(String text) {
   return String.fromCharCodes(units);
 }
 
+/// What each code unit folds to, worked out from `foldForIndex` the first
+/// time the unit is met; zero is a unit not met yet (no unit above ASCII
+/// folds to zero).
+final Uint16List _folded = Uint16List(0x10000);
+
 int _fold(int unit) {
   if (unit < 0x80) {
     return unit >= 0x41 && unit <= 0x5A ? unit + 0x20 : unit;
   }
-  if (unit >= 0xC0 && unit <= 0x17F) {
-    final base = latinBase.codeUnitAt(unit - 0xC0);
-    // A space in the table: no plain letter underneath (×, ÷, æ …).
-    return base == 0x20 ? _lower(unit) : base;
-  }
-  return _lower(unit);
+  return _folded[unit] != 0 ? _folded[unit] : _folded[unit] = _foldOnce(unit);
+}
+
+int _foldOnce(int unit) {
+  // Half of a pair: nothing to fold alone.
+  if (unit >= 0xD800 && unit < 0xE000) return unit;
+  final folded = foldForIndex(String.fromCharCode(unit));
+  return folded.length == 1 ? folded.codeUnitAt(0) : _lower(unit);
 }
 
 int _lower(int unit) => String.fromCharCode(unit).toLowerCase().codeUnitAt(0);
-
-/// The plain lowercase letter under each character from U+00C0 to U+017F,
-/// or a space where there is none (a ligature, a sign, a letter of its
-/// own).
-@visibleForTesting
-final String latinBase = const [
-  // C0–DF: À–Å, Æ, Ç, È–Ë, Ì–Ï, Ð, Ñ, Ò–Ö, ×, Ø, Ù–Ü, Ý, Þ, ß
-  'aaaaaa ceeeeiiii nooooo ouuuuy  ',
-  // E0–FF: the same in lowercase, ÷ for ×, and ÿ
-  'aaaaaa ceeeeiiii nooooo ouuuuy y',
-  // 100–17F, Latin Extended-A: Ā–ą, Ć–č, Ď–đ, Ē–ě, Ĝ–ģ, Ĥ–ħ, Ĩ–ı, Ĳĳ, Ĵĵ,
-  // Ķ–ĸ, Ĺ–ł, Ń–ŉ, Ŋŋ, Ō–ő, Œœ, Ŕ–ř, Ś–š, Ţ–ŧ, Ũ–ų, Ŵŵ, Ŷ–Ÿ, Ź–ž, ſ
-  'aaaaaaccccccccddddeeeeeeeeeegggggggghhhhiiiiiiiiii  jjkkk',
-  'llllllllllnnnnnnn  oooooo  rrrrrrssssssssttttttuuuuuuuuuuuu',
-  'wwyyyzzzzzzs',
-].join();

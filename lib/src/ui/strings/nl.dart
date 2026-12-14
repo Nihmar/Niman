@@ -1075,14 +1075,81 @@ final class DutchStrings extends Strings {
   String get searchModeContains => 'Bevat';
   @override
   String get searchEmptyHint =>
-      'Typ om in de bibliotheek te zoeken, of sleutel = waarde om te '
-      'filteren op frontmatter';
+      'Typ om de bibliotheek te doorzoeken. Voeg filters toe zoals #tag, '
+      'in:map of status:draft; de knop ? toont de syntaxis';
   @override
   String get searchTooShortHint => 'Typ minstens 2 tekens';
   @override
   String get searchNoMatches => 'Geen overeenkomsten';
   @override
   String get searchLoadMore => 'Meer tonen';
+  @override
+  String get searchFiltersTooltip => 'Filters';
+  @override
+  String get searchFilterTag => 'Tag';
+  @override
+  String get searchFilterFolder => 'Map';
+  @override
+  String get searchFilterModifiedSince => 'Gewijzigd sinds';
+  @override
+  String get searchFilterModifiedBefore => 'Gewijzigd vóór';
+  @override
+  String get searchFilterCreatedSince => 'Gemaakt sinds';
+  @override
+  String get searchFilterCreatedBefore => 'Gemaakt vóór';
+  @override
+  String get searchFilterHasLinks => 'Heeft links';
+  @override
+  String get searchFilterType => 'Soort notitie';
+  @override
+  String get searchFilterLinksTo => 'Linkt naar';
+  @override
+  String get searchOrderRelevance => 'Relevantie';
+  @override
+  String get searchHelpTitle => 'Zoeksyntaxis';
+  @override
+  String get searchHelpWords =>
+      'Beide woorden; het laatste ook als begin van een woord';
+  @override
+  String get searchHelpPhrase => 'De exacte zin';
+  @override
+  String get searchHelpNot => 'Zonder het woord';
+  @override
+  String get searchHelpOr => 'Het een of het ander (OR in hoofdletters)';
+  @override
+  String get searchHelpTag => 'Heeft de tag';
+  @override
+  String get searchHelpField => 'Frontmatter-veld (status = draft kan ook)';
+  @override
+  String get searchHelpFolder => 'In de map';
+  @override
+  String get searchHelpDates =>
+      'Gewijzigd of gemaakt: een jaar, maand of dag, met > < >= <=';
+  @override
+  String get searchHelpLinks => 'Heeft een link naar een andere notitie';
+  @override
+  String get searchHelpType => 'Notities van die soort';
+  @override
+  String get searchHelpLinksTo => 'Notities die naar de notitie linken';
+  @override
+  String get searchHelpNotes =>
+      'OR verbindt twee woorden of twee filters; tussen een woord en een '
+      'filter is het gewoon het woord OR. has:task is er nog niet: de index '
+      'kent geen taken.';
+  @override
+  String get searchInFolderAction => 'Zoeken in deze map';
+  @override
+  String get searchRecentTitle => 'Recente zoekopdrachten';
+  @override
+  String get searchSavedTitle => 'Opgeslagen zoekopdrachten';
+  @override
+  String get searchRemoveRecent => 'Verwijderen uit recente zoekopdrachten';
+  @override
+  String get searchSaveQuery => 'Deze zoekopdracht opslaan';
+  @override
+  String get searchUnsaveQuery => 'Verwijderen uit opgeslagen zoekopdrachten';
+  @override
+  String get searchSavedMoveToTop => 'Naar boven verplaatsen';
   @override
   String get searchStop => 'Stop';
   @override
@@ -1095,6 +1162,25 @@ final class DutchStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Taken en gebeurtenissen · $count';
   @override
   String searchNotes(int count) => 'Notities · $count';
+  @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 overeenkomst' : '$count overeenkomsten';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ overeenkomsten';
+  @override
+  String get searchMatchesFurther => 'Overeenkomsten verderop';
+  @override
+  String get searchLookingInIndex => 'Zoeken in de woorden van de index…';
+  @override
+  String get searchInsideWords =>
+      'Geen hele woorden gevonden — treffers binnen woorden getoond';
+  @override
+  String get searchNoWholeWords => 'Geen hele woorden gevonden';
+  @override
+  String get searchInsideWordsScan =>
+      'Zoeken binnen woorden (leest elke notitie)';
+  @override
+  String searchDidYouMean(String text) => 'Bedoelde je $text?';
   @override
   String searchGoal(String scope) => 'Doel: $scope';
 

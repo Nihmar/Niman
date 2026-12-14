@@ -1071,14 +1071,79 @@ final class BulgarianStrings extends Strings {
   String get searchModeContains => 'Съдържа';
   @override
   String get searchEmptyHint =>
-      'Въведете, за да търсете в библиотеката, или ключ = стойност, за да '
-      'филтрирате по метаданни';
+      'Въведете, за да търсите в библиотеката. Добавете филтри като #етикет, '
+      'in:папка или status:draft; бутонът ? показва синтаксиса';
   @override
   String get searchTooShortHint => 'Въведете поне 2 символа';
   @override
   String get searchNoMatches => 'Няма резултати';
   @override
   String get searchLoadMore => 'Покажи още';
+  @override
+  String get searchFiltersTooltip => 'Филтри';
+  @override
+  String get searchFilterTag => 'Етикет';
+  @override
+  String get searchFilterFolder => 'Папка';
+  @override
+  String get searchFilterModifiedSince => 'Променена от';
+  @override
+  String get searchFilterModifiedBefore => 'Променена преди';
+  @override
+  String get searchFilterCreatedSince => 'Създадена от';
+  @override
+  String get searchFilterCreatedBefore => 'Създадена преди';
+  @override
+  String get searchFilterHasLinks => 'Има връзки';
+  @override
+  String get searchFilterType => 'Вид бележка';
+  @override
+  String get searchFilterLinksTo => 'Сочи към';
+  @override
+  String get searchOrderRelevance => 'Релевантност';
+  @override
+  String get searchHelpTitle => 'Синтаксис на търсенето';
+  @override
+  String get searchHelpWords => 'Двете думи; последната и като начало на дума';
+  @override
+  String get searchHelpPhrase => 'Точната фраза';
+  @override
+  String get searchHelpNot => 'Без думата';
+  @override
+  String get searchHelpOr => 'Едното или другото (OR с главни букви)';
+  @override
+  String get searchHelpTag => 'Има етикета';
+  @override
+  String get searchHelpField => 'Поле на frontmatter (важи и status = draft)';
+  @override
+  String get searchHelpFolder => 'В папката';
+  @override
+  String get searchHelpDates =>
+      'Променена или създадена: година, месец или ден, с > < >= <=';
+  @override
+  String get searchHelpLinks => 'Има връзка към друга бележка';
+  @override
+  String get searchHelpType => 'Бележки от този вид';
+  @override
+  String get searchHelpLinksTo => 'Бележки, които сочат към бележката';
+  @override
+  String get searchHelpNotes =>
+      'OR свързва две думи или два филтъра; между дума и филтър е просто '
+      'думата OR. has:task още не е наличен: индексът не познава задачите.';
+  @override
+  String get searchInFolderAction => 'Търсене в тази папка';
+  @override
+  String get searchRecentTitle => 'Скорошни търсения';
+  @override
+  String get searchSavedTitle => 'Запазени търсения';
+  @override
+  String get searchRemoveRecent => 'Премахване от скорошните търсения';
+  @override
+  String get searchSaveQuery => 'Запазване на това търсене';
+  @override
+  String get searchUnsaveQuery => 'Премахване от запазените търсения';
+  @override
+  String get searchSavedMoveToTop => 'Преместване най-горе';
   @override
   String get searchStop => 'Спри';
   @override
@@ -1090,6 +1155,24 @@ final class BulgarianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Задачи и събития · $count';
   @override
   String searchNotes(int count) => 'Бележки · $count';
+  @override
+  String searchMatches(int count) => 'Съвпадения: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Съвпадения: $count+';
+  @override
+  String get searchMatchesFurther => 'Съвпадения по-нататък';
+  @override
+  String get searchLookingInIndex => 'Търсене в думите на индекса…';
+  @override
+  String get searchInsideWords =>
+      'Няма цели думи — показани са съвпадения вътре в думите';
+  @override
+  String get searchNoWholeWords => 'Няма цели думи';
+  @override
+  String get searchInsideWordsScan =>
+      'Търсене вътре в думите (чете всички бележки)';
+  @override
+  String searchDidYouMean(String text) => 'Може би имахте предвид $text?';
   @override
   String searchGoal(String scope) => 'Цел: $scope';
 

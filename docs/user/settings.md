@@ -164,6 +164,7 @@ sync) in `.niman/settings.json`.
 | `journalDayStart` | 0 | The hour a new day begins (0–6): at 4, until four in the morning is still yesterday |
 | `journalClockTimes` | false | Read an event's time as a clock (`09:00–12:00`, in the device's zone) rather than as `calendar.txt` writes it (`9-12`); the file is never touched by it (**Settings → Journal → Calendar → Event times**) |
 | `features` | none (= every feature on) | The switches that are off, by id: `{"todo": false}` (**Settings → Features**); an absent id reads as on, so a feature a later build adds is born on, and an id this build does not know is kept. Written only once a switch has been flipped (see [features](features.md)) |
+| `savedSearches` | [] (key absent) | The searches saved in Search (#1462), in the order they are listed: `[{"query": "#work in:Projects", "name": "Work"}]`, the `name` optional. The query is the text of the search box. An entry may be written as the bare query text; an entry this build cannot read (no query) is dropped, and the keys of an entry it does not know are kept. Written only once there is one (see [search](search.md#recent-and-saved-searches)) |
 | `featuresReviewed` | false | Whether the Features introduction has been through its screen: written when the screen is left, never when it opens, and synced with the library |
 | `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name}` with `files`, `todo`, `search`, `home`, `shelf`, `quicknote`, `study`, `settings`, where `study` and `shelf` start hidden and `start` (**Opens on**) is absent for Files; a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
 
@@ -186,6 +187,7 @@ leave the file at its next write.
 | `editorKind` | `source` | `source` or `wysiwyg` |
 | `enabledEditors` | both | Which editors the settings screen offers (never none) |
 | `treeSort` | `nameAsc` | Tree order and the way (`nameAsc`, `nameDesc`, `modifiedAsc`, `modifiedDesc`, `createdAsc`, `createdDesc`, `sizeAsc`, `sizeDesc`). Names order without regard to case or accents, and numbers by value: `note 2` before `note 10`, `apple` before `Zebra`, `Émile` among the e's |
+| `recentSearches` | [] (key absent) | The last 20 searches meant on this device (#1462), newest first, as the text of the box: never in the library file (see [search](search.md#recent-and-saved-searches)) |
 | `todoCollapsedSections` | `{done}` | The todo list's sections folded on this device, by section id (#1003): Done starts folded, and an empty set leaves every section open |
 | `treeView` | `list` | How the Files pane shows a folder: `list` (the tree) or `grid` |
 | `pinnedCollapsed` | false | Tree's pinned section rolled up |

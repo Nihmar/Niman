@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// The progress of a contains scan and the way to end it (#1038).
+/// The progress of a contains scan and the way to end it (#1038); before the
+/// first note is read, the lookup of the index's terms that may answer it
+/// instead (#1504).
 final class SearchScanBar extends StatelessWidget {
   /// Creates the bar for [scan].
   const new({required this.scan, required this.onStop, super.key});
@@ -29,7 +31,9 @@ final class SearchScanBar extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  AppStrings.searchScanning(scan.scanned, scan.total),
+                  scan.looking
+                      ? AppStrings.searchLookingInIndex
+                      : AppStrings.searchScanning(scan.scanned, scan.total),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurfaceVariant,
                   ),

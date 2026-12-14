@@ -1012,13 +1012,78 @@ final class JapaneseStrings extends Strings {
   @override
   String get searchModeContains => '含む';
   @override
-  String get searchEmptyHint => '入力してライブラリを検索、または key = value でフロントマターを絞り込み';
+  String get searchEmptyHint =>
+      '入力してライブラリを検索します。#タグ、in:フォルダ、status:draft などのフィルターを追加できます。? ボタンで構文を表示します';
   @override
   String get searchTooShortHint => '少なくとも 2 文字入力してください';
   @override
   String get searchNoMatches => '一致はありません';
   @override
   String get searchLoadMore => 'もっと表示';
+  @override
+  String get searchFiltersTooltip => 'フィルター';
+  @override
+  String get searchFilterTag => 'タグ';
+  @override
+  String get searchFilterFolder => 'フォルダ';
+  @override
+  String get searchFilterModifiedSince => '変更日が以降';
+  @override
+  String get searchFilterModifiedBefore => '変更日が以前';
+  @override
+  String get searchFilterCreatedSince => '作成日が以降';
+  @override
+  String get searchFilterCreatedBefore => '作成日が以前';
+  @override
+  String get searchFilterHasLinks => 'リンクあり';
+  @override
+  String get searchFilterType => 'ノートの種類';
+  @override
+  String get searchFilterLinksTo => 'リンク先';
+  @override
+  String get searchOrderRelevance => '関連度';
+  @override
+  String get searchHelpTitle => '検索構文';
+  @override
+  String get searchHelpWords => '両方の語。最後の語は語頭としても一致';
+  @override
+  String get searchHelpPhrase => '完全一致のフレーズ';
+  @override
+  String get searchHelpNot => 'その語を含まない';
+  @override
+  String get searchHelpOr => 'どちらか（ORは大文字）';
+  @override
+  String get searchHelpTag => 'そのタグがある';
+  @override
+  String get searchHelpField => 'フロントマターのフィールド（status = draft も可）';
+  @override
+  String get searchHelpFolder => 'フォルダ内';
+  @override
+  String get searchHelpDates => '変更日または作成日：年・月・日。> < >= <= が使えます';
+  @override
+  String get searchHelpLinks => '他のノートへのリンクがある';
+  @override
+  String get searchHelpType => 'その種類のノート';
+  @override
+  String get searchHelpLinksTo => 'そのノートへリンクしているノート';
+  @override
+  String get searchHelpNotes =>
+      'OR は語と語、またはフィルターとフィルターをつなぎます。語とフィルターの間では、ただの語 OR です。has:task '
+      'はまだ使えません。インデックスがタスクを持っていないためです。';
+  @override
+  String get searchInFolderAction => 'このフォルダ内を検索';
+  @override
+  String get searchRecentTitle => '最近の検索';
+  @override
+  String get searchSavedTitle => '保存した検索';
+  @override
+  String get searchRemoveRecent => '最近の検索から削除';
+  @override
+  String get searchSaveQuery => 'この検索を保存';
+  @override
+  String get searchUnsaveQuery => '保存した検索から削除';
+  @override
+  String get searchSavedMoveToTop => '先頭に移動';
   @override
   String get searchStop => '停止';
   @override
@@ -1030,6 +1095,22 @@ final class JapaneseStrings extends Strings {
   String searchTasksAndEvents(int count) => 'タスクと予定 · $count';
   @override
   String searchNotes(int count) => 'ノート · $count';
+  @override
+  String searchMatches(int count) => '$count 件の一致';
+  @override
+  String searchMatchesAtLeast(int count) => '$count 件以上の一致';
+  @override
+  String get searchMatchesFurther => 'この先にも一致あり';
+  @override
+  String get searchLookingInIndex => 'インデックスの語を検索中…';
+  @override
+  String get searchInsideWords => '完全一致する語がないため、語の内部での一致を表示しています';
+  @override
+  String get searchNoWholeWords => '完全一致する語がありません';
+  @override
+  String get searchInsideWordsScan => '語の内部を検索（すべてのノートを読み込みます）';
+  @override
+  String searchDidYouMean(String text) => '$text のことですか？';
   @override
   String searchGoal(String scope) => '$scopeの目標';
 

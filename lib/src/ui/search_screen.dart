@@ -5,23 +5,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/logging.dart';
-import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/library/session.dart';
-import 'package:niman/src/search/query.dart';
+import 'package:niman/src/search/query/query_matches.dart';
+import 'package:niman/src/search/query/search_order.dart';
+import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace.dart';
-import 'package:niman/src/search/search_excerpt.dart' show wordTermsOf;
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/task_events.dart';
 import 'package:niman/src/ui/indexing_notice.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/pointer_density.dart';
-import 'package:niman/src/ui/search_field_pager.dart';
-import 'package:niman/src/ui/search_hint.dart';
+import 'package:niman/src/ui/search_box_query.dart';
 import 'package:niman/src/ui/search_hit_actions.dart';
+import 'package:niman/src/ui/search_hit_cursor.dart';
 import 'package:niman/src/ui/search_hit_menu.dart';
 import 'package:niman/src/ui/search_hit_row.dart';
+import 'package:niman/src/ui/search_inside_words_notice.dart';
+import 'package:niman/src/ui/search_keys.dart';
+import 'package:niman/src/ui/search_memory.dart';
+import 'package:niman/src/ui/search_memory_lists.dart';
+import 'package:niman/src/ui/search_notices.dart';
 import 'package:niman/src/ui/search_pages.dart';
+import 'package:niman/src/ui/search_passage_reads.dart';
 import 'package:niman/src/ui/search_query_bar.dart';
+import 'package:niman/src/ui/search_query_pager.dart';
 import 'package:niman/src/ui/search_query_rules.dart';
 import 'package:niman/src/ui/search_replace_flow.dart';
 import 'package:niman/src/ui/search_replace_panel.dart';
@@ -29,8 +36,10 @@ import 'package:niman/src/ui/search_replace_preview.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/search_results_list.dart';
 import 'package:niman/src/ui/search_row_reveal.dart';
-import 'package:niman/src/ui/search_scan_bar.dart';
+import 'package:niman/src/ui/search_runner.dart';
+import 'package:niman/src/ui/search_save_button.dart';
 import 'package:niman/src/ui/search_sources.dart';
+import 'package:niman/src/ui/search_suggestions.dart';
 import 'package:niman/src/ui/search_task_events.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
 
@@ -38,8 +47,9 @@ export 'package:niman/src/ui/search_hit_actions.dart' show SearchHitOpens;
 
 /// The Search tab/screen (T-M3-05/T-M3-08 toggle, T-M3-10 replace).
 ///
-/// Query box (debounced ~150 ms) with the Words/Contains mode toggle over
-/// ranked FTS results — path + snippet with `<mark>` highlighting, paged
+/// Query box (debounced ~150 ms) — words, phrases, exclusions and filters
+/// in one small grammar (#1502), the filters shown as chips under it — with
+/// the Words/Contains mode toggle over ranked FTS results — path + snippet with `<mark>` highlighting, paged
 /// (50 at a time, "Show more") — and click-to-open. Results of a superseded
 /// query are dropped by the source's invocation id; an empty (or too
 /// short) query shows a hint instead of results.
@@ -67,7 +77,6 @@ final class SearchScreen extends StatefulWidget {
     this.commands,
     this.source,
     this.replaceSource,
-    this.fieldSource,
     this.taskEvents,
     this.onOpenTaskEvent,
     this.eventTimesClock = false,
@@ -108,10 +117,6 @@ final class SearchScreen extends StatefulWidget {
   /// null the screen resolves it from [controller].
   final ReplaceSource? replaceSource;
 
-  /// Optional frontmatter-field source override (widget tests inject a
-  /// fake); when null the screen resolves it from [controller].
-  final FieldSource? fieldSource;
-
   /// The tasks and events already in memory (#730): a lone `+project` or
   /// `@context` in the box answers with them, in a group above the notes.
   /// Null — a host that holds neither file — draws the notes alone.
@@ -150,14 +155,17 @@ final class _SearchScreenState extends State<SearchScreen> {
 
   /// The query field's focus, for `Ctrl+Shift+F` (#712); its keys step
   /// through the hits.
-  late final FocusNode _queryFocus = FocusNode(onKeyEvent: _queryKey);
+  late final FocusNode _queryFocus = FocusNode(onKeyEvent: _cursor.onKey);
 
-  /// The hit last opened, from a tap or `F4`/`Shift+F4` (#712): the row
-  /// stays highlighted and the steps continue from it.
-  String? _currentHit;
-
-  /// The key of that row, to bring it back into view when the steps run.
-  final GlobalKey _currentHitKey = GlobalKey();
+  /// The hit last opened, from a tap or `F4`/`Shift+F4` (#712), and the
+  /// keys that move it.
+  late final SearchHitCursor _cursor = SearchHitCursor(
+    hits: () => _hits,
+    stale: () => _stale,
+    blocked: () => _replace.active,
+    mark: _markHit,
+    open: _openHit,
+  );
 
   /// The results list's scroll, to bring a row that is not built yet into
   /// range by its index (#768).
@@ -171,7 +179,8 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// Replace mode (T-M3-10): the panel under the query box and the match
   /// preview replace the results list while active.
   late final SearchReplaceFlow _replace = SearchReplaceFlow(
-    term: () => _query.text.trim(),
+    term: () => _replaceTerm ?? '',
+    scope: () => _parsed,
     contains: () => _contains,
     replaceSource: () => widget.replaceSource,
     session: () => widget.controller,
@@ -184,7 +193,6 @@ final class _SearchScreenState extends State<SearchScreen> {
   late final SearchSources _sources = SearchSources(
     session: () => widget.controller,
     searchOverride: () => widget.source,
-    fieldOverride: () => widget.fieldSource,
   );
 
   SearchSource? _source;
@@ -201,6 +209,17 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// scan is running.
   ContainsProgress? _scan;
 
+  /// Whether the results are those of a word search that found no whole word
+  /// and was run again inside words by itself, or the offer to do it when the
+  /// index could not (#1504).
+  InsideWords _insideWords = InsideWords.off;
+
+  /// The order the results are asked for in (#1506).
+  SearchOrder _order = SearchOrder.relevance;
+
+  /// Whether they are in it: a Contains scan gives them as it reads the notes.
+  bool _ordered = true;
+
   /// The words the hits on screen matched: what a hit opens at (#1045).
   List<String> _hitTerms = const [];
 
@@ -209,22 +228,16 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// such; Enter waits for the new one instead of opening a row of the old.
   bool _stale = false;
 
-  /// Enter was pressed while [_stale]: the first hit of the fresh results
-  /// opens when they land.
-  bool _openWhenFresh = false;
-
   /// The lone `+project`/`@context` the results were searched for, when
   /// the box held one (#730): the Tasks and events group answers it, and
   /// null whenever the results are notes only.
   String? _taskEventToken;
 
-  /// The words [_hits] were searched for, when they came from a word
-  /// search: its excerpts are read from the notes as their rows are built
-  /// ([SearchSource.excerpt]), and null for results that carry their own.
-  String? _excerptWords;
-
-  /// The excerpts asked for so far, by path, for [_hits].
-  final Map<String, Future<String>> _excerpts = {};
+  /// The passages of the hits, read from the notes as their rows are built
+  /// (#1505), and the rows that have their other passages open.
+  late final SearchPassageReads _passages = SearchPassageReads(
+    source: () => widget.source ?? _source,
+  );
 
   @override
   void initState() {
@@ -237,9 +250,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     final started = DateTime.now();
     // A request made before the first visit mounted this screen: typed in
     // before the box listens, and searched once the source is ready.
-    if (widget.requests?.value case SearchRequest(tag: null, :final text)) {
-      _query.text = text;
-    }
+    _requested();
     widget.requests?.addListener(_requested);
     widget.commands?.addListener(_commanded);
     // Asked before this screen mounted (Ctrl+Shift+F as the sidebar built
@@ -255,8 +266,11 @@ final class _SearchScreenState extends State<SearchScreen> {
       }
     }
     _query.addListener(_onQueryChanged);
+    // The box may hold a query from the start, whose bookmark is to be right.
+    unawaited(_memory.load());
     _replace.addListener(_replaceChanged);
     if (widget.source == null) unawaited(_loadSource(since: started));
+    _keys.start();
     const AppLogger(name: 'search.ui')
         .debug('mount: ${DateTime.now().difference(started).inMilliseconds}ms');
   }
@@ -267,7 +281,11 @@ final class _SearchScreenState extends State<SearchScreen> {
     widget.commands?.removeListener(_commanded);
     _queryFocus.dispose();
     _resultsScroll.dispose();
+    _keys.dispose();
     _debounceTimer?.cancel();
+    _passages.dispose();
+    _suggestions.dispose();
+    _memory.dispose();
     _replaceRefresh?.cancel();
     widget.requests?.removeListener(_requested);
     _query.removeListener(_onQueryChanged);
@@ -280,8 +298,8 @@ final class _SearchScreenState extends State<SearchScreen> {
 
   /// Types a requested query into the box; a tag is the Tags screen's.
   void _requested() {
-    if (widget.requests?.value case SearchRequest(tag: null, :final text)) {
-      _query.text = text;
+    if (widget.requests?.value case final request? when request.tag == null) {
+      request.typeInto(_query, _queryFocus, alive: () => mounted);
     }
   }
 
@@ -306,6 +324,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     // the first search visit, so the defer went.
     if (!mounted || source == null) return;
     setState(() => _source = source);
+    unawaited(_keys.refresh());
     if (since != null) {
       const AppLogger(name: 'search.ui').debug(
         'source applied ${DateTime.now().difference(since).inMilliseconds}ms '
@@ -316,20 +335,40 @@ final class _SearchScreenState extends State<SearchScreen> {
     if (_query.text.trim().isNotEmpty) unawaited(_runSearch());
   }
 
+  /// The box's text read as a query (#1502).
+  late final SearchBoxQuery _box = SearchBoxQuery(_query, _queryFocus);
+  SearchQuery get _parsed => _box.parsed;
+
+  /// The frontmatter keys of the library: what a `name:value` can filter by.
+  late final SearchKeys _keys = SearchKeys(
+    source: () => widget.source ?? _source,
+    events: () => widget.controller.events,
+    onChanged: (keys) {
+      if (!mounted) return;
+      _box.fieldKeys = keys;
+      if (_query.text.contains(':')) _onQueryChanged();
+    },
+  );
+
+  /// What a replace puts its replacement in place of: the words of the box.
+  String? get _replaceTerm => _box.replaceTerm(contains: _contains);
+
   void _onQueryChanged() {
     _debounceTimer?.cancel();
-    _openWhenFresh = false;
+    _suggestions.cancel();
+    _cursor.openWhenFresh = false;
+    // A keystroke ends a scan or a lookup that is on, at once: the results
+    // of the query being typed replace its.
+    if (_scan != null) _source?.begin();
     final text = _query.text.trim();
-    if (text.isEmpty || !_canSearch(text)) {
+    if (text.isEmpty || !_canSearch()) {
       // Nothing will be (re)searched: clear the results and supersede any
       // in-flight query, so its results cannot land on the hint state.
       _source?.begin();
       setState(() {
         _stale = false;
         _scan = null;
-        _searched = false;
-        _pages.clear();
-        _taskEventToken = null;
+        _clearResults();
       });
       return;
     }
@@ -351,30 +390,38 @@ final class _SearchScreenState extends State<SearchScreen> {
     setState(() => _contains = value);
     final text = _query.text.trim();
     if (text.isEmpty) return;
-    if (!_canSearch(text)) {
+    if (!_canSearch()) {
       _source?.begin();
-      setState(() {
-        _searched = false;
-        _pages.clear();
-        _taskEventToken = null;
-      });
+      setState(_clearResults);
       return;
     }
     unawaited(_runSearch());
   }
 
+  void _setOrder(SearchOrder order) {
+    if (_order == order) return;
+    setState(() => _order = order);
+    unawaited(_runSearch());
+  }
+
   void _clearQuery() {
     _query.clear();
-    setState(() {
-      _searched = false;
-      _pages.clear();
-      _taskEventToken = null;
-    });
+    setState(_clearResults);
+  }
+
+  /// Back to the hint: no results, and no line about them.
+  void _clearResults() {
+    _searched = false;
+    _insideWords = InsideWords.off;
+    _ordered = true;
+    _pages.clear();
+    _taskEventToken = null;
   }
 
   Future<void> _runSearch() async {
     final text = _query.text.trim();
-    if (text.isEmpty || !_canSearch(text)) return;
+    if (text.isEmpty || !_canSearch()) return;
+    _suggestions.cancel();
     if (!_stale) setState(() => _stale = true);
     var source = _source;
     if (source == null) {
@@ -385,66 +432,84 @@ final class _SearchScreenState extends State<SearchScreen> {
       }
       setState(() => _source = source);
     }
-    final id = source.begin();
-    final contains = _contains;
-    final field = _fieldFilter(text);
-    final mode = field != null
-        ? 'field'
-        : contains
-        ? 'contains'
-        : 'words';
-    const AppLogger(name: 'search.ui').debug('issue id $id ($mode) "$text"');
-    final clock = Stopwatch()..start();
-    // The field filter borrows the search source's invocation id: the two
-    // are driven by the same box, so a text query typed over a filter (or
-    // the other way round) still supersedes what came before it.
-    if (field == null && contains) {
-      // A scan of the notes themselves: hits and progress are shown as the
-      // batches come in, and Stop ends it with what it has (#1038).
-      await for (final progress in source.searchContainsStream(text, id: id)) {
-        if (!source.isCurrent(id) || !mounted) return;
-        _land(
-          id: id,
-          mode: mode,
-          text: text,
-          results: progress.hits,
-          scan: progress.done ? null : progress,
-          clock: clock,
-        );
-      }
-      return;
-    }
-    final pager = field == null ? null : await _sources.fieldPager(field);
-    final results = pager != null
-        ? await pager.first()
-        : field != null
-        ? const <SearchHit>[]
-        : await source.search(buildFtsQuery(text), id: id);
-    if (!source.isCurrent(id)) return; // a newer query superseded this one
-    if (!mounted) return;
-    _land(
-      id: id,
-      mode: mode,
-      text: text,
-      results: results,
-      pager: pager,
-      clock: clock,
-    );
+    await _runner.run(source, _parsed, contains: _contains, order: _order);
   }
 
-  /// Puts [results] on screen for the query [text] issued as [id]; with
-  /// [scan] set, more are still to come (#1038).
+  /// What runs a query and brings its results here.
+  late final SearchRunner _runner = SearchRunner(
+    land: _land,
+    alive: () => mounted,
+    rebuild: () => setState(() {}),
+    isShown: (pager) => identical(pager, _pages.pager),
+    groupRows: () => _taskEventRows().length,
+    // The line and the bar are up from the start, not at the source's first
+    // word.
+    retrying: () => setState(() {
+      _insideWords = InsideWords.retry;
+      _scan = const ContainsProgress(
+        hits: [],
+        scanned: 0,
+        total: 0,
+        looking: true,
+      );
+    }),
+    abandoned: () => setState(() {
+      _insideWords = InsideWords.off;
+      _scan = null;
+    }),
+    settled: (source, id, query) =>
+        _suggestions.consider(source, query, _hits.length),
+  );
+
+  /// "Did you mean…": a correction of a query that found little (#1503).
+  late final SearchSuggestions _suggestions = SearchSuggestions(
+    onChanged: () {
+      if (mounted) setState(() {});
+    },
+  );
+
+  /// The saved and the recent searches (#1462).
+  late final SearchMemory _memory = SearchMemory(
+    settings: () => widget.controller.librarySettings,
+    text: () => _query.text,
+    canSearch: _canSearch,
+  );
+
+  /// Enter on a touch keyboard's search key, or in a field with no hit.
+  void _submitted() {
+    _memory.meant();
+    _cursor.openMarkedOrFirst();
+  }
+
+  /// Puts the correction in the box, which runs it as any typed query.
+  void _useSuggestion(String text) {
+    _query.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    _queryFocus.requestFocus();
+  }
+
+  /// Puts [results] on screen for [query] issued as [id]; with [scan] set,
+  /// more are still to come (#1038).
   void _land({
     required int id,
     required String mode,
-    required String text,
+    required SearchQuery query,
     required List<SearchHit> results,
     required Stopwatch clock,
-    FieldPager? pager,
+    QueryPager? pager,
     ContainsProgress? scan,
+    InsideWords insideWords = InsideWords.off,
+    bool ordered = true,
   }) {
-    final contains = mode == 'contains';
-    final field = mode == 'field';
+    final text = query.text.trim();
+    final matches = queryMatchesOf(
+      query,
+      filters: mode == 'filters',
+      contains: mode == 'contains',
+      insideWords: insideWords != InsideWords.off,
+    );
     // The repo already logs the SQL time; this is issue → results landed,
     // i.e. what a keystroke waits for on the UI side (debounce included
     // in the gap back to the 'debouncing' line).
@@ -452,43 +517,33 @@ final class _SearchScreenState extends State<SearchScreen> {
       'id $id landed in ${clock.elapsedMilliseconds}ms '
       '(${results.length} hits)',
     );
-    final resultsFor = '$mode:$text';
+    final resultsFor = '$mode:${_order.name}:$text';
     final fresh = resultsFor != _resultsFor;
     _resultsFor = resultsFor;
     // Enter pressed while the results were out opens the first of them, once
     // there is one.
-    final open = _openWhenFresh && (scan == null || results.isNotEmpty);
-    if (open) _openWhenFresh = false;
+    final open = _cursor.openWhenFresh && (scan == null || results.isNotEmpty);
+    if (open) _cursor.openWhenFresh = false;
     setState(() {
       _stale = false;
       _scan = scan;
+      _insideWords = insideWords;
+      _ordered = ordered;
       // A new result set starts at its top, with nothing marked: the old
       // offset and mark belong to rows that are gone (#1044).
       if (fresh) {
-        _currentHit = null;
+        _cursor.current = null;
         if (_resultsScroll.hasClients) _resultsScroll.jumpTo(0);
       }
       _searched = true;
-      _hitTerms = field
-          ? const []
-          : contains
-          ? [text]
-          : wordTermsOf(text);
+      _hitTerms = matches.terms;
       _pages.land(results, pager: pager, fresh: fresh);
-      if (fresh) _excerpts.clear();
-      _excerptWords = !field && !contains ? text : null;
+      _passages.landed(matches.needles, fresh: fresh);
       _taskEventToken = mode == 'words' ? taskEventQuery(text) : null;
     });
     logNextFrame('search.ui', 'results first frame (id $id)');
-    if (open) _openMarkedOrFirst();
+    if (open) _cursor.openMarkedOrFirst();
   }
-
-  /// The `key = value` filter [text] asks for ([searchFieldFilter]).
-  ({String key, String value})? _fieldFilter(String text) =>
-      searchFieldFilter(text, contains: _contains);
-
-  /// Whether the box currently holds a `key = value` filter.
-  bool get _inFieldMode => _fieldFilter(_query.text.trim()) != null;
 
   /// The shell's `F4`/`Shift+F4` and `Ctrl+Shift+F` land here (#712): the
   /// screen owns the hits and the field, so it acts on the ask.
@@ -497,7 +552,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     if (commands == null) return;
     if (commands.takeFocus()) _queryFocus.requestFocus();
     final step = commands.takeStep();
-    if (step != 0) _stepHit(step);
+    if (step != 0) _cursor.step(step);
   }
 
   /// Opens the hit at [index] in the shell (#712) and makes it the
@@ -511,6 +566,7 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// Opens the note at [path] — at the words the hits matched, where the
   /// shell can show them (#1045).
   void _open(String path) {
+    _memory.meant();
     final open = widget.onOpenHit;
     if (open != null && _hitTerms.isNotEmpty) {
       open(path, _hitTerms);
@@ -523,78 +579,22 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// without opening it.
   void _markHit(int index) {
     setState(() {
-      _currentHit = _hits[index].path;
+      _cursor.current = _hits[index].path;
       _pages.showThrough(index);
     });
     unawaited(_revealHit(index));
   }
 
-  /// Opens the next ([direction] 1) or previous (-1) hit, wrapping at
-  /// either end; with no current hit the first (`F4`) or the last
-  /// (`Shift+F4`) is the one. With [open] false the hit is only marked:
-  /// the arrows in the field move, `Enter` opens.
-  void _stepHit(int direction, {bool open = true}) {
-    if (_hits.isEmpty) return;
-    final current = _hits.indexWhere((hit) => hit.path == _currentHit);
-    final next = current < 0
-        ? (direction > 0 ? 0 : _hits.length - 1)
-        : (current + direction) % _hits.length;
-    open ? _openHit(next) : _markHit(next);
-  }
-
-  /// `↓`/`↑` in the query field move through the hits and `Enter` opens
-  /// the one marked (#712); the field keeps the cursor.
-  KeyEventResult _queryKey(FocusNode node, KeyEvent event) {
-    if (event is KeyUpEvent || _replace.active || (_hits.isEmpty && !_stale)) {
-      return KeyEventResult.ignored;
-    }
-    final keys = HardwareKeyboard.instance;
-    if (keys.isControlPressed || keys.isAltPressed || keys.isMetaPressed) {
-      return KeyEventResult.ignored;
-    }
-    switch (event.logicalKey) {
-      // The arrows do not walk the rows of a list about to be replaced.
-      case LogicalKeyboardKey.arrowDown || LogicalKeyboardKey.arrowUp
-          when _stale:
-        break;
-      case LogicalKeyboardKey.arrowDown:
-        _stepHit(1, open: false);
-      case LogicalKeyboardKey.arrowUp:
-        _stepHit(-1, open: false);
-      case LogicalKeyboardKey.enter || LogicalKeyboardKey.numpadEnter
-          when event is KeyDownEvent:
-        _openMarkedOrFirst();
-      default:
-        return KeyEventResult.ignored;
-    }
-    return KeyEventResult.handled;
-  }
-
-  /// Opens the hit marked, or the first when none is (#1044): Enter after
-  /// typing opens the top result, as the palette's does.
-  void _openMarkedOrFirst() {
-    if (_replace.active) return;
-    // The results on screen are the last query's: the open waits for the
-    // ones being searched (#1038).
-    if (_stale) {
-      _openWhenFresh = true;
-      return;
-    }
-    if (_hits.isEmpty) return;
-    final at = _hits.indexWhere((hit) => hit.path == _currentHit);
-    _openHit(at < 0 ? 0 : at);
-  }
-
   /// Brings the hit at [index] into view (#768), by [revealSearchRow].
   Future<void> _revealHit(int index) => revealSearchRow(
-    rowKey: _currentHitKey,
+    rowKey: _cursor.key,
     scroll: _resultsScroll,
     duration: _stepScroll,
     target: () {
       // Another step or a new search since: that one reveals its own.
       if (!mounted ||
           index >= _hits.length ||
-          _currentHit != _hits[index].path) {
+          _cursor.current != _hits[index].path) {
         return null;
       }
       // The group's rows sit above the notes: the estimate counts them,
@@ -640,9 +640,18 @@ final class _SearchScreenState extends State<SearchScreen> {
               focusNode: _queryFocus,
               dense: dense,
               contains: _contains,
-              fieldMode: _inFieldMode,
-              canReplace: !_inFieldMode && _hits.isNotEmpty,
-              onSubmitted: _openMarkedOrFirst,
+              order: _order,
+              onOrder: _ordered ? _setOrder : null,
+              session: widget.controller,
+              filters: _parsed.filters,
+              onAddFilter: _box.add,
+              onRemoveFilter: _box.remove,
+              canReplace:
+                  _replaceTerm != null &&
+                  _hits.isNotEmpty &&
+                  _insideWords == InsideWords.off,
+              onSubmitted: _submitted,
+              save: SearchSaveButton(query: _query, memory: _memory),
               onClear: _clearQuery,
               onContainsChanged: _setContains,
               onReplace: _openReplaceAll,
@@ -651,22 +660,26 @@ final class _SearchScreenState extends State<SearchScreen> {
                   ? null
                   : SearchReplacePanel(
                       flow: _replace,
-                      term: _query.text.trim(),
+                      term: _replaceTerm ?? '',
                     ),
             ),
-            if (_scan case final scan? when !_replace.active)
-              SearchScanBar(scan: scan, onStop: _stopScan),
-            if (_stale && !_replace.active)
-              const LinearProgressIndicator(
-                key: Key('search-busy'),
-                minHeight: 2,
+            if (!_replace.active)
+              SearchNotices(
+                insideWords: _insideWords,
+                hasHits: _hits.isNotEmpty,
+                scan: _scan,
+                mean: _suggestions.current,
+                busy: _stale,
+                onContains: () => _setContains(true),
+                onStop: _stopScan,
+                onMean: _useSuggestion,
               ),
             Expanded(
               child: _replace.active
                   ? SearchReplacePreview(
                       notes: _replace.preview,
                       busy: _replace.busy,
-                      term: _query.text.trim(),
+                      term: _replaceTerm ?? '',
                       onlyPath: _replace.onlyPath,
                       replacement: _replace.replacement.text,
                     )
@@ -710,13 +723,21 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// source is told the query is over, and its stream ends.
   void _stopScan() {
     _source?.begin();
-    setState(() => _scan = null);
+    setState(() {
+      _scan = null;
+      // A retry stopped has no line to show over nothing.
+      _insideWords = InsideWords.off;
+    });
   }
 
   Widget _results() {
     if (!_searched) {
-      final text = _query.text.trim();
-      return SearchHint(query: text, searchable: _canSearch(text));
+      return SearchMemoryLists(
+        memory: _memory,
+        onRun: _useSuggestion,
+        query: _query.text.trim(),
+        searchable: _canSearch(),
+      );
     }
     return SearchResultsList(
       group: _taskEventRows(),
@@ -737,28 +758,21 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// current one.
   Widget _hitRow(int at) {
     final hit = _hits[at];
-    final current = hit.path == _currentHit;
+    final current = hit.path == _cursor.current;
     return KeyedSubtree(
-      key: current ? _currentHitKey : null,
+      key: current ? _cursor.key : null,
       child: SearchHitRow(
         hit: hit,
         current: current,
-        excerpt: hit.snippet.isEmpty ? _excerptOf(hit) : null,
+        passages: hit.snippet.isEmpty ? _passages.of(hit) : null,
+        passagesExpanded: _passages.isOpen(hit.path),
+        onTogglePassages: () => setState(() => _passages.toggle(hit.path)),
         onTap: () => _tapHit(at),
         onLongPress: () => _showNoteActions(at),
         onMenu: (anchor) => _showNoteActions(at, anchor: anchor),
         onNewTab: () => _newTabHit(at),
       ),
     );
-  }
-
-  /// The excerpt of a word hit without a snippet, read from its note once
-  /// for [_hits]; null for results that carry their own.
-  Future<String>? _excerptOf(SearchHit hit) {
-    if ((_excerptWords, _source) case (final words?, final source?)) {
-      return _excerpts.putIfAbsent(hit.path, () => source.excerpt(hit, words));
-    }
-    return null;
   }
 
   /// A tap on a hit opens it; with `Ctrl` held, in a new tab (#712).
@@ -772,6 +786,7 @@ final class _SearchScreenState extends State<SearchScreen> {
   bool _newTabHit(int at) {
     final opens = widget.hitOpens;
     if (opens == null) return false;
+    _memory.meant();
     _markHit(at);
     opens.newTab(_hits[at].path);
     return true;
@@ -779,35 +794,22 @@ final class _SearchScreenState extends State<SearchScreen> {
 
   /// A result row's menu ([showSearchHitMenu]): a long press on a phone;
   /// a right click, at [anchor], where a pointer aims.
-  Future<void> _showNoteActions(int at, {Rect? anchor}) async {
-    if (!mounted) return;
-    final hit = _hits[at];
-    final opens = widget.hitOpens;
-    final menu = widget.noteMenu;
-    final groups = await menu?.groups(hit.path) ?? const [];
-    if (!mounted) return;
-    final choice = await showSearchHitMenu(
+  Future<void> _showNoteActions(int at, {Rect? anchor}) {
+    if (!mounted) return Future.value();
+    return showSearchHitActions(
       context,
-      opens: opens != null,
-      groups: groups,
+      path: _hits[at].path,
+      opens: widget.hitOpens,
+      menu: widget.noteMenu,
       anchor: anchor,
-    );
-    if (!mounted || choice == null) return;
-    // The list may have changed under the menu: the hit is found again.
-    final now = _hits.indexWhere((h) => h.path == hit.path);
-    if (now >= 0 && choice is SearchHitOwn && choice.action.marksHit) {
-      _markHit(now);
-    }
-    await runSearchHitChoice(
-      choice,
-      hit.path,
-      opens: opens,
+      // The list may have changed under the menu: the hit is found again.
+      mark: (path) {
+        _memory.meant();
+        final now = _hits.indexWhere((hit) => hit.path == path);
+        if (now >= 0) _markHit(now);
+      },
       open: _open,
       replace: (path) => _replace.enter(onlyPath: path),
-      noteAction: (value) async {
-        if (!mounted) return;
-        await menu?.run(context, hit.path, value, anchor ?? Rect.zero);
-      },
     );
   }
 
@@ -819,7 +821,9 @@ final class _SearchScreenState extends State<SearchScreen> {
   void _replaced(String term) {
     _replaceRefresh?.cancel();
     _replaceRefresh = Timer(const Duration(milliseconds: 900), () {
-      if (mounted && _query.text.trim() == term && !_contains) {
+      if (mounted && _replaceTerm == term && !_contains) {
+        // The notes were rewritten: what was read of them is old.
+        _passages.forget();
         unawaited(_runSearch());
       }
     });
@@ -831,6 +835,6 @@ final class _SearchScreenState extends State<SearchScreen> {
         .showSnackBar(SnackBar(content: Text(message)));
   }
 
-  /// Whether [text] is a search worth running ([canSearchQuery]).
-  bool _canSearch(String text) => canSearchQuery(text, contains: _contains);
+  /// Whether the box holds a search worth running ([canSearchQuery]).
+  bool _canSearch() => canSearchQuery(_parsed, contains: _contains);
 }

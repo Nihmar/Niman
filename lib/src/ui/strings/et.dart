@@ -1060,14 +1060,80 @@ final class EstonianStrings extends Strings {
   String get searchModeContains => 'Sisaldab';
   @override
   String get searchEmptyHint =>
-      'Kirjuta kogus otsimiseks või võti = väärtus frontmatteri '
-      'filtreerimiseks';
+      'Kirjuta, et raamatukogust otsida. Lisa filtreid, nt #silt, in:kaust või '
+      'status:draft; nupp ? näitab süntaksit';
   @override
   String get searchTooShortHint => 'Kirjuta vähemalt 2 tähte';
   @override
   String get searchNoMatches => 'Tulemusi pole';
   @override
   String get searchLoadMore => 'Kuva rohkem';
+  @override
+  String get searchFiltersTooltip => 'Filtrid';
+  @override
+  String get searchFilterTag => 'Silt';
+  @override
+  String get searchFilterFolder => 'Kaust';
+  @override
+  String get searchFilterModifiedSince => 'Muudetud alates';
+  @override
+  String get searchFilterModifiedBefore => 'Muudetud enne';
+  @override
+  String get searchFilterCreatedSince => 'Loodud alates';
+  @override
+  String get searchFilterCreatedBefore => 'Loodud enne';
+  @override
+  String get searchFilterHasLinks => 'Sisaldab linke';
+  @override
+  String get searchFilterType => 'Märkme liik';
+  @override
+  String get searchFilterLinksTo => 'Lingib märkmele';
+  @override
+  String get searchOrderRelevance => 'Asjakohasus';
+  @override
+  String get searchHelpTitle => 'Otsingu süntaks';
+  @override
+  String get searchHelpWords => 'Mõlemad sõnad; viimane ka sõna algusena';
+  @override
+  String get searchHelpPhrase => 'Täpne fraas';
+  @override
+  String get searchHelpNot => 'Ilma sõnata';
+  @override
+  String get searchHelpOr => 'Üks või teine (OR suurtähtedega)';
+  @override
+  String get searchHelpTag => 'Sisaldab silti';
+  @override
+  String get searchHelpField => 'Frontmatteri väli (sobib ka status = draft)';
+  @override
+  String get searchHelpFolder => 'Kausta sees';
+  @override
+  String get searchHelpDates =>
+      'Muudetud või loodud: aasta, kuu või päev, märkidega > < >= <=';
+  @override
+  String get searchHelpLinks => 'Sisaldab linki teisele märkmele';
+  @override
+  String get searchHelpType => 'Seda liiki märkmed';
+  @override
+  String get searchHelpLinksTo => 'Märkmed, mis lingivad märkmele';
+  @override
+  String get searchHelpNotes =>
+      'OR ühendab kaks sõna või kaks filtrit; sõna ja filtri vahel on see '
+      'lihtsalt sõna OR. has:task pole veel saadaval: register ei tunne '
+      'ülesandeid.';
+  @override
+  String get searchInFolderAction => 'Otsi sellest kaustast';
+  @override
+  String get searchRecentTitle => 'Hiljutised otsingud';
+  @override
+  String get searchSavedTitle => 'Salvestatud otsingud';
+  @override
+  String get searchRemoveRecent => 'Eemalda hiljutistest otsingutest';
+  @override
+  String get searchSaveQuery => 'Salvesta see otsing';
+  @override
+  String get searchUnsaveQuery => 'Eemalda salvestatud otsingutest';
+  @override
+  String get searchSavedMoveToTop => 'Teisalda ülemiseks';
   @override
   String get searchStop => 'Peata';
   @override
@@ -1080,6 +1146,23 @@ final class EstonianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Ülesanded ja sündmused · $count';
   @override
   String searchNotes(int count) => 'Märkmed · $count';
+  @override
+  String searchMatches(int count) => count == 1 ? '1 vaste' : '$count vastet';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ vastet';
+  @override
+  String get searchMatchesFurther => 'Vasteid edasi';
+  @override
+  String get searchLookingInIndex => 'Otsin indeksi sõnadest…';
+  @override
+  String get searchInsideWords =>
+      'Terveid sõnu ei leitud — näitan vasteid sõnade seest';
+  @override
+  String get searchNoWholeWords => 'Terveid sõnu ei leitud';
+  @override
+  String get searchInsideWordsScan => 'Otsi sõnade seest (loeb kõiki märkmeid)';
+  @override
+  String searchDidYouMean(String text) => 'Kas mõtlesid $text?';
   @override
   String searchGoal(String scope) => 'Eesmärk: $scope';
 

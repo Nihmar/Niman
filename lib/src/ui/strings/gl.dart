@@ -1069,14 +1069,82 @@ final class GalicianStrings extends Strings {
   String get searchModeContains => 'Contén';
   @override
   String get searchEmptyHint =>
-      'Escribe para buscar na biblioteca, ou clave = valor para filtrar '
-      'por frontmatter';
+      'Escribe para buscar na biblioteca. Engade filtros como #etiqueta, '
+      'in:cartafol ou status:draft; o botón ? mostra a sintaxe';
   @override
   String get searchTooShortHint => 'Escribe como mínimo 2 caracteres';
   @override
   String get searchNoMatches => 'Sen coincidencias';
   @override
   String get searchLoadMore => 'Mostrar máis';
+  @override
+  String get searchFiltersTooltip => 'Filtros';
+  @override
+  String get searchFilterTag => 'Etiqueta';
+  @override
+  String get searchFilterFolder => 'Cartafol';
+  @override
+  String get searchFilterModifiedSince => 'Modificada desde';
+  @override
+  String get searchFilterModifiedBefore => 'Modificada antes de';
+  @override
+  String get searchFilterCreatedSince => 'Creada desde';
+  @override
+  String get searchFilterCreatedBefore => 'Creada antes de';
+  @override
+  String get searchFilterHasLinks => 'Ten ligazóns';
+  @override
+  String get searchFilterType => 'Tipo de nota';
+  @override
+  String get searchFilterLinksTo => 'Liga con';
+  @override
+  String get searchOrderRelevance => 'Relevancia';
+  @override
+  String get searchHelpTitle => 'Sintaxe da busca';
+  @override
+  String get searchHelpWords =>
+      'As dúas palabras; a última tamén como inicio de palabra';
+  @override
+  String get searchHelpPhrase => 'A frase exacta';
+  @override
+  String get searchHelpNot => 'Sen a palabra';
+  @override
+  String get searchHelpOr => 'Unha ou outra (OR en maiúsculas)';
+  @override
+  String get searchHelpTag => 'Ten a etiqueta';
+  @override
+  String get searchHelpField =>
+      'Campo do frontmatter (tamén vale status = draft)';
+  @override
+  String get searchHelpFolder => 'Dentro do cartafol';
+  @override
+  String get searchHelpDates =>
+      'Modificada ou creada: un ano, un mes ou un día, con > < >= <=';
+  @override
+  String get searchHelpLinks => 'Ten unha ligazón a outra nota';
+  @override
+  String get searchHelpType => 'Notas deste tipo';
+  @override
+  String get searchHelpLinksTo => 'Notas que ligan coa nota';
+  @override
+  String get searchHelpNotes =>
+      'OR une dúas palabras ou dous filtros; entre unha palabra e un filtro é '
+      'só a palabra OR. has:task aínda non está dispoñible: o índice non '
+      'coñece as tarefas.';
+  @override
+  String get searchInFolderAction => 'Buscar neste cartafol';
+  @override
+  String get searchRecentTitle => 'Buscas recentes';
+  @override
+  String get searchSavedTitle => 'Buscas gardadas';
+  @override
+  String get searchRemoveRecent => 'Quitar das buscas recentes';
+  @override
+  String get searchSaveQuery => 'Gardar esta busca';
+  @override
+  String get searchUnsaveQuery => 'Quitar das buscas gardadas';
+  @override
+  String get searchSavedMoveToTop => 'Mover ao principio';
   @override
   String get searchStop => 'Parar';
   @override
@@ -1089,6 +1157,26 @@ final class GalicianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Tarefas e eventos · $count';
   @override
   String searchNotes(int count) => 'Notas · $count';
+  @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 coincidencia' : '$count coincidencias';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ coincidencias';
+  @override
+  String get searchMatchesFurther => 'Coincidencias máis adiante';
+  @override
+  String get searchLookingInIndex => 'Buscando nas palabras do índice…';
+  @override
+  String get searchInsideWords =>
+      'Non se atoparon palabras completas: móstranse '
+      'coincidencias dentro de palabras';
+  @override
+  String get searchNoWholeWords => 'Non se atoparon palabras completas';
+  @override
+  String get searchInsideWordsScan =>
+      'Buscar dentro de palabras (le todas as notas)';
+  @override
+  String searchDidYouMean(String text) => 'Querías dicir $text?';
   @override
   String searchGoal(String scope) => 'Obxectivo $scope';
 

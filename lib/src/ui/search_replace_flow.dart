@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/unsaved_notes.dart';
@@ -22,6 +23,7 @@ final class SearchReplaceFlow extends ChangeNotifier {
   /// message; [onReplaced] is told the term a run rewrote.
   new({
     required this.term,
+    required this.scope,
     required this.contains,
     required this.replaceSource,
     required this.session,
@@ -32,8 +34,12 @@ final class SearchReplaceFlow extends ChangeNotifier {
     replacement.addListener(_onReplacementChanged);
   }
 
-  /// The term being replaced: the query box's text, trimmed.
+  /// The term being replaced: the words of the query box.
   final String Function() term;
+
+  /// The query the replace follows (#1502): the notes it names are the ones
+  /// the replace reaches.
+  final SearchQuery Function() scope;
 
   /// Whether the search is in Contains mode: the replace then reaches any
   /// occurrence of the term, inside words too (#1463).
@@ -225,6 +231,7 @@ final class SearchReplaceFlow extends ChangeNotifier {
           caseSensitive: _caseSensitive,
           mode: mode,
           onlyPath: _onlyPath,
+          scope: scope(),
         )
         .listen(
           (step) {
@@ -291,6 +298,7 @@ final class SearchReplaceFlow extends ChangeNotifier {
       caseSensitive: _caseSensitive,
       mode: mode,
       only: only == null ? null : {only},
+      scope: scope(),
       onProgress: (done, total) {
         if (_disposed) return;
         _progress = (done: done, total: total);

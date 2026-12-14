@@ -322,6 +322,7 @@ final class LibraryController implements LibrarySession {
     ops: () => _ops,
     searchDbFactory: _searchDbFactory,
     indexChanges: _changes.indexChanges,
+    indexFileOf: indexFileOf,
   );
 
   /// CRUD ops for the open library, or null while closed.

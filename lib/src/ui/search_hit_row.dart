@@ -1,21 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/search/passage_set.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/ui/action_sheet.dart';
+import 'package:niman/src/ui/search_hit_path.dart';
+import 'package:niman/src/ui/search_passages.dart';
 import 'package:niman/src/ui/search_snippet.dart';
 
 /// One note row of the search results: the hit's title, its path, and its
-/// snippet — or, for a word hit that carries none, the excerpt read from
-/// the note as the row is built.
+/// snippet — or, for a hit that carries none, its best passage and match
+/// count, read from the note as the row is built (#1505).
 final class SearchHitRow extends StatelessWidget {
   /// Creates the row for [hit].
   const new({
     required this.hit,
     required this.current,
-    required this.excerpt,
     required this.onTap,
     required this.onLongPress,
     required this.onMenu,
     required this.onNewTab,
+    this.passages,
+    this.passagesExpanded,
+    this.onTogglePassages,
     super.key,
   });
 
@@ -25,9 +30,17 @@ final class SearchHitRow extends StatelessWidget {
   /// Whether the row is the hit last opened or stepped to (#712).
   final bool current;
 
-  /// The excerpt being read for a hit without a snippet, or null when
-  /// there is none to read.
-  final Future<String>? excerpt;
+  /// The passages being read for a hit without a snippet (#1505): its best
+  /// passage and how many matches it holds; null when there is nothing to
+  /// look for (a query of filters).
+  final Future<PassageSet?>? passages;
+
+  /// Whether the hit's other passages are open, kept by the list so a row
+  /// scrolled away and back is as it was left; null to keep it in the row.
+  final bool? passagesExpanded;
+
+  /// Opens or closes the hit's other passages, on a tap on its count.
+  final VoidCallback? onTogglePassages;
 
   /// Opens the hit.
   final VoidCallback onTap;
@@ -44,7 +57,6 @@ final class SearchHitRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final excerpt = this.excerpt;
     // A hit's pointer ways in (#712): a right click opens its menu at the
     // pointer, a middle click opens it in a new tab.
     return GestureDetector(
@@ -56,64 +68,26 @@ final class SearchHitRow extends StatelessWidget {
         selected: current,
         selectedTileColor: theme.colorScheme.secondaryContainer,
         title: Text(hit.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              hit.path,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+        subtitle: switch ((hit.snippet.isNotEmpty, passages)) {
+          (true, _) => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [SearchHitPath(hit.path), SearchSnippet(hit.snippet)],
+          ),
+          (_, final passages?) => FutureBuilder<PassageSet?>(
+            future: passages,
+            builder: (context, found) => SearchPassages(
+              path: hit.path,
+              passages: found.data,
+              loading: found.connectionState != ConnectionState.done,
+              expanded: passagesExpanded,
+              onToggle: onTogglePassages,
             ),
-            if (hit.snippet.isNotEmpty)
-              SearchSnippet(hit.snippet)
-            else if (excerpt != null)
-              FutureBuilder<String>(
-                future: excerpt,
-                builder: (context, excerpt) => _excerptSlot(
-                  theme,
-                  excerpt.data ?? '',
-                  loading: excerpt.connectionState != ConnectionState.done,
-                ),
-              ),
-          ],
-        ),
+          ),
+          _ => SearchHitPath(hit.path),
+        },
         onTap: onTap,
         onLongPress: onLongPress,
       ),
     );
   }
-
-  /// The room for a word hit's excerpt, two lines whether it has arrived
-  /// or not (#1044): the row is its final height from the first frame, so
-  /// nothing slides under the pointer while the excerpts load. While it is
-  /// on its way a faint bar holds the line.
-  Widget _excerptSlot(
-    ThemeData theme,
-    String excerpt, {
-    required bool loading,
-  }) => Stack(
-    children: [
-      // Two lines of the snippet's own style, drawn as nothing.
-      const Opacity(opacity: 0, child: Text('\n', maxLines: 2)),
-      if (excerpt.isNotEmpty)
-        SearchSnippet(excerpt)
-      else if (loading)
-        Positioned(
-          left: 0,
-          top: 5,
-          width: 140,
-          height: 8,
-          child: DecoratedBox(
-            key: const Key('search-excerpt-skeleton'),
-            decoration: BoxDecoration(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(4),
-            ),
-          ),
-        ),
-    ],
-  );
 }
