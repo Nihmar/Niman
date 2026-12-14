@@ -1,5 +1,8 @@
 // An edited chapter back into its XHTML (#1534): lists, quotes, links,
 // notes and tables.
+// XHTML is written in pieces, and a space between two would be a word
+// of the book: its literals run on without one.
+// ignore_for_file: missing_whitespace_between_adjacent_strings
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
@@ -397,6 +400,29 @@ void main() {
         book.markdown.replaceFirst('\n| 3 | 4 |', ''),
       );
       expect(removed.xhtml, isNot(contains('<td>3</td>')));
+    });
+
+    test('a row that moves keeps its own source', () {
+      final rows = chapterOf(
+        page(
+          '<table><tr><th>A</th><th>B</th></tr>'
+          '<tr class="x" id="r1"><td>uno</td><td class="n">due <b>tre</b></td></tr>'
+          '<tr class="y"><td>quattro</td><td>cinque</td></tr>'
+          '<tr class="z"><td>sei</td><td>sette</td></tr></table>',
+        ),
+      );
+      final result = writeChecked(
+        rows,
+        '| A | B |\n| --- | --- |\n| quattro | cinque |\n| sei | sette |\n'
+        '| uno | due **tre** |',
+      );
+      expect(
+        result.xhtml,
+        contains(
+          '<tr class="z"><td>sei</td><td>sette</td></tr>\n'
+          '<tr class="x" id="r1"><td>uno</td><td class="n">due <b>tre</b></td></tr>',
+        ),
+      );
     });
 
     test('columns cannot be added', () {

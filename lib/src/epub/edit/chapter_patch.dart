@@ -41,6 +41,7 @@ List<Splice>? patchWords({
   required TokenMatch match,
   required NoteRules notes,
   required AtomWriter writeAtom,
+  String? cutCore,
 }) {
   final tokens = old.tokens;
   for (var i = 0; i < tokens.length; i++) {
@@ -72,6 +73,7 @@ List<Splice>? patchWords({
       closes: closes,
       notes: notes,
       writeAtom: writeAtom,
+      cutCore: cutCore,
     );
     if (splice == null) throw const _Unpatchable();
     out.add(splice);
@@ -83,6 +85,16 @@ List<Splice>? patchWords({
       if (j < 0) continue;
       // New tokens that sit before a kept pair belong to the hunk before it.
       hunk(i, j);
+      final t = tokens[i];
+      final cut = neu[j] is CutTok;
+      if (t.joint) {
+        // Two blocks that stay two, or run into one.
+        out.add(Splice(t.start, t.end, cut ? cutCore! : '${_anchors(t.ids)} '));
+      } else if (cut) {
+        out.add(
+          Splice(t.start, t.end, cutAround(source, _stack(t, site), cutCore!)),
+        );
+      }
       a = i + 1;
       c = j + 1;
     }
@@ -97,6 +109,34 @@ final class _Unpatchable implements Exception {
   const new();
 }
 
+/// The elements that stand around [token], inside the block, outermost
+/// first.
+List<XEl> _stack(OTok token, Site site) {
+  final stack = <XEl>[];
+  for (
+    var e = token.parent;
+    e != null && e.start >= site.contentStart && e.end <= site.contentEnd;
+    e = e.parent
+  ) {
+    stack.insert(0, e);
+  }
+  return stack;
+}
+
+String _anchors(List<String> ids) =>
+    [for (final id in ids) '<a id="${escapeAttribute(id)}"/>'].join();
+
+/// What cuts a block in two where [stack] is open: the elements closed, the
+/// block closed and opened again ([core]), the elements opened again.
+String cutAround(String source, List<XEl> stack, String core) => [
+  for (final e in stack.reversed) '</${e.name}>',
+  core,
+  for (final e in stack)
+    source
+        .substring(e.start, e.openEnd)
+        .replaceAll(RegExp('\\s+id\\s*=\\s*("[^"]*"|\'[^\']*\')'), ''),
+].join();
+
 Splice? _hunk({
   required String source,
   required Site site,
@@ -109,6 +149,7 @@ Splice? _hunk({
   required Map<int, XEl> closes,
   required NoteRules notes,
   required AtomWriter writeAtom,
+  String? cutCore,
 }) {
   final (a, b) = deleted;
   final tokens = old.tokens;
@@ -121,6 +162,9 @@ Splice? _hunk({
       skip++;
     }
     if (skip < b && tokens[skip].start == at) {
+      for (final id in tokens[skip].ids) {
+        chunks.add(_Chunk(_anchors([id]), null, _Kind.anchor));
+      }
       final element = tokens[skip].element;
       if (element != null) {
         for (final id in _ids(element)) {
@@ -217,6 +261,7 @@ Splice? _hunk({
       if (cut >= 0) lowest = cut + 1;
     }
     int? best;
+    var bestStack = const <XEl>[];
     var bestDepth = 1 << 30;
     for (var t = 0; t <= chunks.length; t++) {
       var context = Fmt.plain;
@@ -228,6 +273,7 @@ Splice? _hunk({
           context == fmt &&
           stack.length < bestDepth) {
         best = t;
+        bestStack = [...stack];
         bestDepth = stack.length;
       }
       if (t == chunks.length) break;
@@ -240,6 +286,9 @@ Splice? _hunk({
     }
     if (best == null) return null;
     insertAt = best;
+    if (text.contains(_cutMark)) {
+      text = text.replaceAll(_cutMark, cutAround(source, bestStack, cutCore!));
+    }
   }
   final out = StringBuffer();
   for (var t = 0; t <= chunks.length; t++) {
@@ -248,6 +297,10 @@ Splice? _hunk({
   }
   return Splice(from, to, out.toString());
 }
+
+/// Stands for a cut between two blocks until the place it is written at is
+/// known.
+const String _cutMark = '\uE0FE';
 
 String _write(List<Tok> tokens, List<OTok> gone, AtomWriter writeAtom) {
   final out = StringBuffer();
@@ -259,7 +312,10 @@ String _write(List<Tok> tokens, List<OTok> gone, AtomWriter writeAtom) {
   }
 
   for (final token in tokens) {
-    if (token.atom == null) {
+    if (token is CutTok) {
+      flush();
+      out.write(_cutMark);
+    } else if (token.atom == null) {
       run.writeCharCode(token.cp);
     } else {
       flush();

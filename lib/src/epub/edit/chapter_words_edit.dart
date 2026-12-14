@@ -22,12 +22,11 @@ ChapterChangeKind? editInline(
   List<Tok> now,
   int line, {
   bool breaksToSpaces = false,
+  String? cutCore,
 }) {
-  final run = c.reader.read(
-    site.content,
-    flatten: site.flatten,
-    line: site.line,
-  );
+  final run = site.joined.isEmpty
+      ? c.reader.read(site.content, flatten: site.flatten, line: site.line)
+      : c.reader.readJoined(site.joined);
   if (run.lock != null) {
     throw c.fail(
       ChapterFailureReason.unreadable,
@@ -54,7 +53,7 @@ ChapterChangeKind? editInline(
         run.tokens[i] = OTok.char(0xE0FF, t.start, t.end, t.parent, t.fmt);
       }
     }
-  } else if (canonOfTokens(now) == canonOfTokens(was)) {
+  } else if (canonOfTokens(now) == canonOfTokens(was) && cutCore == null) {
     return null;
   }
   final match = matchTokens(run.tokens, now);
@@ -68,6 +67,7 @@ ChapterChangeKind? editInline(
     match: match,
     notes: c.source.notes!,
     writeAtom: write,
+    cutCore: cutCore,
   );
   if (patch != null) {
     c.splices.addAll(patch);
@@ -80,6 +80,7 @@ ChapterChangeKind? editInline(
       match: match,
       notes: c.source.notes!,
       writeAtom: write,
+      cutCore: cutCore,
     );
     if (inside == null) {
       throw c.fail(

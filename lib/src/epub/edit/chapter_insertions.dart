@@ -22,6 +22,12 @@ void planInsertions(WriteContext c) {
   _siblings(c, c.edited.nodes, null, index);
 }
 
+/// The head of [box] when it is an item a group wrote.
+MdLeaf? _cutItem(WriteContext c, MdBox box) {
+  final head = box.kind == MdBoxKind.item ? box.head : null;
+  return head != null && c.pairing.groupOfNew.containsKey(head) ? head : null;
+}
+
 /// The old element and range of [node], when it is a block of the book.
 ({int start, int end, int near, MdLeaf? leaf, MdLeaf? last})? _present(
   WriteContext c,
@@ -29,6 +35,17 @@ void planInsertions(WriteContext c) {
   Map<MdLeaf, int> index,
 ) {
   switch (node) {
+    case MdLeaf() when c.pairing.groupOfNew.containsKey(node):
+      // Written inside the blocks of the book it was made of.
+      final group = c.pairing.groupOfNew[node]!;
+      final first = group.olds.first;
+      return (
+        start: first.site!.start,
+        end: group.olds.last.site!.end,
+        near: index[first] ?? 0,
+        leaf: first,
+        last: group.olds.last,
+      );
     case MdLeaf():
       final old = c.pairing.oldOfNew[node];
       final site = old?.site;
@@ -39,6 +56,16 @@ void planInsertions(WriteContext c) {
         near: index[old] ?? 0,
         leaf: old,
         last: old,
+      );
+    case MdBox() when _cutItem(c, node) != null:
+      final group = c.pairing.groupOfNew[_cutItem(c, node)]!;
+      final first = group.olds.first;
+      return (
+        start: first.site!.start,
+        end: group.olds.last.site!.end,
+        near: index[first] ?? 0,
+        leaf: first,
+        last: group.olds.last,
       );
     case MdBox():
       final old = c.pairing.oldBoxOfNew[node];

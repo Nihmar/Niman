@@ -24,6 +24,7 @@ String? rewriteWords({
   required TokenMatch match,
   required NoteRules notes,
   required AtomWriter writeAtom,
+  String? cutCore,
 }) {
   final tokens = old.tokens;
   // Two blocks run into one text cannot be written as one.
@@ -124,6 +125,15 @@ String? rewriteWords({
   }
 
   keep(site.content);
+  // Ids in the tags that two blocks that are one now stood apart by.
+  for (var i = 0; i < tokens.length; i++) {
+    if (!tokens[i].joint) continue;
+    for (final id in tokens[i].ids) {
+      (anchors[boundary[i]] ??= <String>[]).add(
+        '<a id="${escapeAttribute(id)}"/>',
+      );
+    }
+  }
   // Ids of pictures, notes and breaks that went with their words.
   for (final t in gone) {
     final element = t.element;
@@ -286,7 +296,21 @@ String? rewriteWords({
     }
     final token = neu[j];
     final i = match.newToOld[j];
-    if (i >= 0) {
+    if (token is CutTok) {
+      // Where the one block becomes two: the elements open are closed, and
+      // opened again in the next.
+      final open = [...stack];
+      while (stack.isNotEmpty) {
+        out.write(stack.removeLast().close);
+      }
+      out.write(cutCore);
+      for (final iv in open) {
+        out.write(iv.reopen);
+        stack.add(iv);
+      }
+    } else if (i >= 0 && tokens[i].joint) {
+      out.write(' ');
+    } else if (i >= 0) {
       out.write(source.substring(tokens[i].start, tokens[i].end));
     } else if (token.atom != null) {
       out.write(writeAtom(token, gone));

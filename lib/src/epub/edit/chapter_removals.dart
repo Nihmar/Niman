@@ -21,7 +21,20 @@ typedef _Gone = ({int start, int end, XEl? element, XEl? list, int line});
 /// anchors.
 void Function() planRemovals(WriteContext c) {
   final gone = <_Gone>[];
+  // A block the edit took into the one before it is written there.
+  bool taken(MdLeaf leaf) {
+    return c.pairing.groupOfOld.containsKey(leaf);
+  }
+
   void leafOf(MdLeaf leaf) {
+    if (taken(leaf)) {
+      c.note(
+        ChapterChangeKind.removed,
+        from: leaf,
+        insertLine: c.lineAfter(leaf),
+      );
+      return;
+    }
     final moved = c.pairing.movedToNew.containsKey(leaf);
     if (!moved) _checkLeaf(c, leaf);
     final site = leaf.site!;
@@ -42,6 +55,11 @@ void Function() planRemovals(WriteContext c) {
   }
 
   void boxOf(MdBox box) {
+    final head = box.kind == MdBoxKind.item ? box.head : null;
+    if (head != null && taken(head)) {
+      leafOf(head);
+      return;
+    }
     void check(MdNode node) {
       switch (node) {
         case MdLeaf() when c.pairing.movedToNew.containsKey(node):

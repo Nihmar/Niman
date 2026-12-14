@@ -95,12 +95,21 @@ class Tok {
       atom == null ? String.fromCharCode(cp) : '\uFFFC$atom\uFFFD';
 }
 
+/// A space that is where one block ends and the next begins in the edited
+/// text: the write-back cuts the one block there.
+final class CutTok extends Tok {
+  /// A cut.
+  new(Fmt fmt) : super.char(0x20, fmt);
+}
+
 /// A token of the book's XHTML, with where its source stands.
 final class OTok extends Tok {
   /// A character of the source at `[start, end)`.
   new char(super.cp, this.start, this.end, this.parent, super.fmt)
     : element = null,
       virtual = false,
+      joint = false,
+      ids = const <String>[],
       super.char();
 
   /// An atom the element [element] writes.
@@ -108,6 +117,8 @@ final class OTok extends Tok {
     : start = element.start,
       end = element.end,
       virtual = false,
+      joint = false,
+      ids = const <String>[],
       super.atom();
 
   /// The space two blocks of one item run into, which the source has no
@@ -117,6 +128,19 @@ final class OTok extends Tok {
       end = at,
       element = null,
       virtual = true,
+      joint = false,
+      ids = const <String>[],
+      super.char(0x20, Fmt.plain);
+
+  /// The place two blocks that one block now holds run into one another:
+  /// the end of the first one's words to the start of the second's,
+  /// everything between them. Its [ids] are those of the second's start
+  /// tag.
+  new joint(this.start, this.end, this.ids)
+    : parent = null,
+      element = null,
+      virtual = false,
+      joint = true,
       super.char(0x20, Fmt.plain);
 
   /// Where the source stands.
@@ -124,6 +148,12 @@ final class OTok extends Tok {
 
   /// See [start].
   int end;
+
+  /// For a joint, the ids that stood in the tags it takes out.
+  final List<String> ids;
+
+  /// Whether it is the joint of two blocks.
+  final bool joint;
 
   /// The element it stands in, inside the block; null when it stands in the
   /// block's own element.
