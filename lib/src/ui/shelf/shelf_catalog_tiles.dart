@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/pointer_menu.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// A catalog's own menu choices.
@@ -71,12 +72,14 @@ final class ShelfCatalogTiles extends StatelessWidget {
                 _CatalogChoice.remove => onRemove(catalog),
               },
               itemBuilder: (context) => [
-                PopupMenuItem(
+                menuItem<_CatalogChoice>(
+                  context,
                   key: const Key('catalog-edit'),
                   value: _CatalogChoice.edit,
                   child: Text(AppStrings.catalogEdit),
                 ),
-                PopupMenuItem(
+                menuItem<_CatalogChoice>(
+                  context,
                   key: const Key('catalog-remove'),
                   value: _CatalogChoice.remove,
                   child: Text(AppStrings.catalogRemove),

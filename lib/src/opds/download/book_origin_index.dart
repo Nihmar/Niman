@@ -2,16 +2,13 @@
 library;
 
 import 'dart:async';
-import 'dart:io';
 import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
-import 'package:niman/src/core/library_state_file.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/opds/download/book_in_library.dart';
-import 'package:niman/src/opds/download/book_origin.dart';
+import 'package:niman/src/opds/download/book_origin_index_blocking.dart';
 import 'package:niman/src/opds/download/book_origins.dart';
-import 'package:path/path.dart' as p;
 
 /// The answer to "is this entry of this catalog in the library, and where":
 /// a snapshot of `.niman/books.json` over the files that are still there,
@@ -108,30 +105,8 @@ final class BookOriginIndex extends ChangeNotifier {
     }
   }
 
-  /// The books named in `books.json` whose files are there, the latest taking
-  /// of an entry first, and every path the file names.
-  static Future<({List<BookInLibrary> books, Set<String> candidates})> _read(
-    String root,
-  ) => Isolate.run(() {
-    final (:entries, problem: _) = LibraryStateFile.readBlocking(
-      root,
-      BookOrigins.filePath,
-    );
-    final candidates = <String>{};
-    final newest = <String, BookInLibrary>{};
-    for (final MapEntry(:key, :value) in entries.entries) {
-      final origin = BookOrigin.fromJson(value);
-      if (origin == null) continue;
-      candidates.add(key);
-      if (!File(p.joinAll([root, ...key.split('/')])).existsSync()) continue;
-      final id = _key(origin.catalogId, origin.entryId);
-      final held = newest[id];
-      if (held == null || origin.at.isAfter(held.origin.at)) {
-        newest[id] = BookInLibrary(path: key, origin: origin);
-      }
-    }
-    return (books: newest.values.toList(), candidates: candidates);
-  });
+  static Future<BooksRead> _read(String root) =>
+      Isolate.run(() => readBooks(root));
 
   static String _key(String catalogId, String entryId) =>
       '$catalogId\u0000$entryId';

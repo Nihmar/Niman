@@ -10,6 +10,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/opds/thumbnails/thumbnail_cache_blocking.dart';
 import 'package:path/path.dart' as p;
 
 /// Thumbnails kept in a folder of the device, outside any library and never
@@ -119,58 +120,13 @@ final class ThumbnailCache {
   /// What the folder holds, in bytes, counted afresh.
   Future<int> size() => _size(directory.path);
 
-  static Future<int> _size(String path) => Isolate.run(() {
-    var total = 0;
-    for (final file in _files(path)) {
-      total += file.lengthSync();
-    }
-    return total;
-  });
+  static Future<int> _size(String path) =>
+      Isolate.run(() => thumbnailsSize(path));
 
   /// Deletes the least recently used files until at most [trimmedTo] of
   /// [limit] is held; answers what is left.
-  static Future<int> _trim(String path, int limit) => Isolate.run(() {
-    final files = _files(path)
-      ..sort((a, b) => a.statSync().modified.compareTo(b.statSync().modified));
-    var total = 0;
-    for (final file in files) {
-      total += file.lengthSync();
-    }
+  static Future<int> _trim(String path, int limit) {
     final goal = (limit * trimmedTo).floor();
-    for (final file in files) {
-      if (total <= goal) break;
-      final size = file.lengthSync();
-      try {
-        file.deleteSync();
-        total -= size;
-      } on FileSystemException {
-        // Held by a reader, or already gone: not counted as freed.
-      }
-    }
-    return total;
-  });
-
-  /// The thumbnails of [path]: its files, but for the temp files of a write
-  /// in flight, which are dropped once stale (a crash left them).
-  static List<File> _files(String path) {
-    final folder = Directory(path);
-    if (!folder.existsSync()) return [];
-    final files = <File>[];
-    for (final entry in folder.listSync(followLinks: false)) {
-      if (entry is! File) continue;
-      if (isTempFileName(p.basename(entry.path))) {
-        final age = DateTime.now().difference(entry.statSync().modified);
-        if (age > staleTempMinimumAge) {
-          try {
-            entry.deleteSync();
-          } on FileSystemException {
-            // Held, or gone: left for the next time.
-          }
-        }
-        continue;
-      }
-      files.add(entry);
-    }
-    return files;
+    return Isolate.run(() => trimThumbnails(path, goal));
   }
 }
