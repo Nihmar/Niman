@@ -1,9 +1,11 @@
+import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_address.dart';
 import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
 import 'package:niman/src/opds/opds_client.dart';
 import 'package:niman/src/opds/opds_credentials.dart';
 import 'package:niman/src/opds/opds_failure.dart';
 import 'package:niman/src/opds/opds_feed.dart';
+import 'package:niman/src/opds/opds_link.dart';
 
 /// Tries a catalog's address before it is kept: the root feed is fetched
 /// with the OPDS client and the answer says what is there (#1520).
@@ -22,6 +24,10 @@ final class CatalogProbe {
   /// as the client does). [trustedFingerprint] is the one certificate
   /// accepted when the device cannot verify the server's.
   ///
+  /// When the root is OPDS 1.2 and links to the same catalog in OPDS 2.0 on
+  /// its own origin, and that answers as a feed, the catalog found is the
+  /// 2.0 one: its address is the result's, whatever was typed.
+  ///
   /// Never throws: every failure is a [CatalogProbeResult].
   Future<CatalogProbeResult> probe(
     String typed, {
@@ -29,21 +35,25 @@ final class CatalogProbe {
     String? password,
     String? trustedFingerprint,
   }) async {
-    final CatalogAddress address;
+    final CatalogAddress typedAddress;
     try {
-      address = CatalogAddress.parse(typed);
+      typedAddress = CatalogAddress.parse(typed);
     } on CatalogAddressException catch (e) {
       return CatalogInvalidAddress(e.problem);
     }
     final account = user.isNotEmpty && password != null
         ? OpdsCredentials(username: user, password: password)
         : null;
+    var address = typedAddress;
     OpdsFeed? feed;
     var credentialsNeeded = false;
     try {
       feed = await _root(address, null, trustedFingerprint);
     } on OpdsAuthFailure catch (e) {
-      if (account == null) return _failed(address, e, trustedFingerprint, user);
+      // An account is of no use when the catalog signs in another way.
+      if (account == null || e.unsupportedSignIn) {
+        return _failed(address, e, trustedFingerprint, user);
+      }
       credentialsNeeded = true;
     } on OpdsFailure catch (e) {
       return _failed(address, e, trustedFingerprint, user);
@@ -55,15 +65,66 @@ final class CatalogProbe {
         return _failed(address, e, trustedFingerprint, user, withAccount: true);
       }
     }
+    final preferred = await _preferred(
+      address,
+      feed!,
+      credentialsNeeded ? account : null,
+      trustedFingerprint,
+    );
+    if (preferred != null) {
+      address = preferred.address;
+      feed = preferred.feed;
+    }
     return CatalogFound(
       address: address,
-      title: feed!.title,
+      title: feed.title,
       credentialsNeeded: credentialsNeeded,
       searchable: feed.isSearchable,
       trustedFingerprint: trustedFingerprint,
       user: user,
     );
   }
+
+  /// The same catalog in OPDS 2.0, when the feed [feed] read at [address] is
+  /// not that and links to it: a link of type `application/opds+json` that is
+  /// an alternate (or the feed's own) on the catalog's origin. Null when
+  /// there is none, or when it does not answer as a feed. The address is
+  /// never guessed.
+  Future<({CatalogAddress address, OpdsFeed feed})?> _preferred(
+    CatalogAddress address,
+    OpdsFeed feed,
+    OpdsCredentials? account,
+    String? trustedFingerprint,
+  ) async {
+    for (final link in feed.links) {
+      if (!_isJsonAlternate(link, address, feed)) continue;
+      final CatalogAddress candidate;
+      try {
+        candidate = CatalogAddress.parse(link.url.toString());
+      } on CatalogAddressException {
+        continue;
+      }
+      try {
+        final better = await _root(candidate, account, trustedFingerprint);
+        return (address: candidate, feed: better);
+      } on OpdsFailure {
+        continue;
+      }
+    }
+    return null;
+  }
+
+  static bool _isJsonAlternate(
+    OpdsLink link,
+    CatalogAddress address,
+    OpdsFeed feed,
+  ) =>
+      (link.type ?? '').toLowerCase().startsWith('application/opds+json') &&
+      (link.hasRel('alternate') || link.hasRel('self')) &&
+      !link.isTemplate &&
+      Catalog.originOf(link.url) == Catalog.originOf(address.uri) &&
+      link.url != address.uri &&
+      link.url != feed.url;
 
   Future<OpdsFeed> _root(
     CatalogAddress address,
@@ -98,14 +159,23 @@ final class CatalogProbe {
       ),
       // The second try carried the account and the catalog still did not
       // take it: it asks for a sign-in other than Basic.
-      OpdsAuthFailure() when withAccount => CatalogNotOpds(
+      // The catalog said how to sign in, and it is not by user and password:
+      // an account would be of no use, so none is asked for.
+      OpdsAuthFailure(unsupportedSignIn: true) => CatalogNotOpds(
         address: address,
-        detail: 'the catalog asks for a sign-in this app does not speak',
+        detail: CatalogNotOpds.unsupportedSignIn,
         trustedFingerprint: trustedFingerprint,
         user: user,
       ),
-      OpdsAuthFailure() => CatalogNeedsCredentials(
+      OpdsAuthFailure() when withAccount => CatalogNotOpds(
         address: address,
+        detail: CatalogNotOpds.unsupportedSignIn,
+        trustedFingerprint: trustedFingerprint,
+        user: user,
+      ),
+      OpdsAuthFailure(:final catalogTitle) => CatalogNeedsCredentials(
+        address: address,
+        title: catalogTitle,
         trustedFingerprint: trustedFingerprint,
         user: user,
       ),

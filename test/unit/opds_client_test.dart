@@ -77,7 +77,10 @@ void main() {
       expect(feed.entries, hasLength(5));
       expect(feed.entries.first.openable.single.format, OpdsFormat.cbz);
       expect(feed.url, server.url('/opds'));
-      expect(server.requests.single.accept, startsWith('application/atom+xml'));
+      expect(
+        server.requests.single.accept,
+        startsWith('application/opds+json, application/atom+xml'),
+      );
       expect(server.requests.single.authorization, isNull);
     });
 

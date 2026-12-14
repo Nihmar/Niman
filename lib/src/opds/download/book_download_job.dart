@@ -81,7 +81,11 @@ abstract final class DownloadMessage {
 /// [failure] as a list of plain values.
 List<Object?> encodeFailure(OpdsFailure failure) {
   final (kind, flag, fingerprint) = switch (failure) {
-    OpdsAuthFailure(:final credentialsSent) => ('auth', credentialsSent, null),
+    OpdsAuthFailure(:final credentialsSent, :final unsupportedSignIn) => (
+      'auth',
+      credentialsSent,
+      unsupportedSignIn,
+    ),
     OpdsNotFound() => ('notFound', null, null),
     OpdsCertificateFailure(:final host, :final fingerprint) => (
       'certificate',
@@ -112,6 +116,7 @@ OpdsFailure decodeFailure(List<Object?> message) {
       text,
       status: status,
       credentialsSent: message[4] == true,
+      unsupportedSignIn: message[5] == true,
     ),
     'notFound' => OpdsNotFound(text, status: status),
     'certificate' => OpdsCertificateFailure(

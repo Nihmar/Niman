@@ -153,9 +153,15 @@ final class _CatalogDialogState extends State<CatalogDialog> {
       _trying = false;
       _result = result;
       _tried = now;
-      if (result is CatalogFound &&
+      final title = switch (result) {
+        CatalogFound(:final title) => title.trim(),
+        CatalogNeedsCredentials(:final title) => title?.trim(),
+        _ => null,
+      };
+      if (title != null &&
+          title.isNotEmpty &&
           (_name.text.trim().isEmpty || _name.text == _autoName)) {
-        _autoName = result.title.trim();
+        _autoName = title;
         _name.text = _autoName;
       }
     });

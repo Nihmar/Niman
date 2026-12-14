@@ -71,6 +71,19 @@ the command palette.
   be reached. **Add** tries the address too, if you have not, and keeps the
   catalog once it is found.
 
+**OPDS 1.2 and 2.0.** Niman reads both: the older Atom feeds and the newer
+JSON ones (OPDS 2.0). It tells them apart by what the catalog answers, and it
+does not matter which you type. When a catalog offers both and its older root
+says where the newer one is, Niman adds the newer one. It never guesses an
+address: Komga, for one, serves the older feed at `/opds/v1.2/catalog` and the
+newer at `/opds/v2/catalog` with no link between them, so type
+`https://your-server/opds/v2/catalog` to use the newer. A catalog already in
+the list is not changed.
+
+**A catalog that signs in some other way** (OAuth, say) cannot be added:
+*Try* says it asks for a sign-in this app does not speak. A catalog that asks
+for a user name and password, whichever way it says so, is answered with them.
+
 **`http://` addresses** are allowed, and warned about: the password and the
 books travel unencrypted. That is fine on a home network or over a VPN.
 

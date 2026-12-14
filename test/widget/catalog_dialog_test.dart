@@ -124,6 +124,36 @@ void main() {
       expect(probe.tries.single.password, 'secret');
     });
 
+    testWidgets('a catalog that asks for an account names itself', (
+      tester,
+    ) async {
+      probe.answer = (address, user, password, trusted) =>
+          CatalogNeedsCredentials(address: address, title: 'Komga');
+      await show(tester);
+      await type(tester, 'catalog-address', 'https://b.test/opds');
+      await tryIt(tester);
+
+      final name = tester.widget<TextField>(
+        find.byKey(const Key('catalog-name')),
+      );
+      expect(name.controller!.text, 'Komga');
+      expect(find.text(AppStrings.catalogNeedsCredentials), findsOneWidget);
+    });
+
+    testWidgets('a name the user typed is kept', (tester) async {
+      probe.answer = (address, user, password, trusted) =>
+          CatalogNeedsCredentials(address: address, title: 'Komga');
+      await show(tester);
+      await type(tester, 'catalog-address', 'https://b.test/opds');
+      await type(tester, 'catalog-name', 'Mine');
+      await tryIt(tester);
+
+      final name = tester.widget<TextField>(
+        find.byKey(const Key('catalog-name')),
+      );
+      expect(name.controller!.text, 'Mine');
+    });
+
     final cases =
         <(String, CatalogProbeResult Function(CatalogAddress), String)>[
           (

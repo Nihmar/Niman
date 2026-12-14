@@ -62,8 +62,17 @@ final class CatalogFound extends CatalogTried {
 
 /// The catalog asks for a user name and password, and none was given.
 final class CatalogNeedsCredentials extends CatalogTried {
-  /// See [CatalogTried.new].
-  const new({required super.address, super.trustedFingerprint, super.user});
+  /// A catalog that wants an account; [title] is the name its authentication
+  /// document gave it, when it sent one.
+  const new({
+    required super.address,
+    this.title,
+    super.trustedFingerprint,
+    super.user,
+  });
+
+  /// What the catalog is called, when it said so without being read.
+  final String? title;
 }
 
 /// The catalog refused the account given.
@@ -104,6 +113,11 @@ final class CatalogNotOpds extends CatalogTried {
 
   /// What was wrong, without an address or a credential in it.
   final String detail;
+
+  /// The [detail] of a catalog that signs in some way this app does not
+  /// speak.
+  static const String unsupportedSignIn =
+      'the catalog asks for a sign-in this app does not speak';
 }
 
 /// The server answered 404 or 410.
