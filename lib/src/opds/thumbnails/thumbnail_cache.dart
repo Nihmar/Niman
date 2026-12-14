@@ -61,11 +61,19 @@ final class ThumbnailCache {
       if (stat.type != FileSystemEntityType.file) return null;
       final bytes = await file.readAsBytes();
       if (DateTime.now().difference(stat.modified) > renewAfter) {
-        await file.setLastModified(DateTime.now());
+        await _renew(file);
       }
       return bytes;
     } on FileSystemException {
       return null;
+    }
+  }
+
+  static Future<void> _renew(File file) async {
+    try {
+      await file.setLastModified(DateTime.now());
+    } on FileSystemException {
+      // The image was read all the same; it only ages sooner.
     }
   }
 
