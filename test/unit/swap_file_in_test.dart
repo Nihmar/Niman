@@ -119,9 +119,12 @@ void main() {
         );
         expect(seen, contains(oldSize), reason: 'the poll sees the old file');
         expect(seen, contains(newSize), reason: 'and the copy land');
+        // The look before, the look after and the poll's first: any more are
+        // looks while the copy ran. How many is the machine's speed, and a
+        // loaded one made 13 where this asked for over 20.
         expect(
           seen.length,
-          greaterThan(20),
+          greaterThan(3),
           reason: 'the poll has to have run while the copy did',
         );
       },
