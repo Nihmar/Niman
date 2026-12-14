@@ -6195,4 +6195,11 @@ final class UkrainianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Книги потрапляють сюди, по одній теці на автора.';
+  @override
+  String get catalogReadOnline => 'Читати онлайн';
+  @override
+  String get catalogPageNotPicture => 'Каталог не надіслав зображення.';
+  @override
+  String get catalogPagesNotListed =>
+      'Каталог не надіслав список сторінок цього коміксу.';
 }

@@ -2,9 +2,13 @@
 /// side as an open book shows them.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:niman/src/comic/comic_source.dart';
+import 'package:niman/src/opds/opds_failure.dart';
 import 'package:niman/src/preview/decode_bound.dart';
+import 'package:niman/src/ui/comic_page_failure.dart';
 import 'package:niman/src/ui/comic_page_image.dart';
 
 /// The image of page [page] (from 0) of [session] for a box of [box] logical
@@ -32,7 +36,11 @@ ComicPageImage comicPageImage(
 typedef ComicLayerBuilder = Widget Function(int page, Alignment alignment);
 
 /// One page, fitted inside the box it is given.
-final class ComicPicture extends StatelessWidget {
+///
+/// A page that cannot be had says why where it should be, with **Retry**
+/// asking for that page alone, when the source tells why (`OpdsFailure`, a
+/// catalog's answer); any other failure is a broken-picture icon, as it was.
+final class ComicPicture extends StatefulWidget {
   /// The page [page] (from 0) of [session], inside a box of [box] logical
   /// pixels, held to [alignment] when the page does not fill it, with the
   /// [layer] over it.
@@ -65,33 +73,55 @@ final class ComicPicture extends StatelessWidget {
   final ComicLayerBuilder? layer;
 
   @override
+  State<ComicPicture> createState() => _ComicPictureState();
+}
+
+final class _ComicPictureState extends State<ComicPicture> {
+  /// Which ask for the page this is: **Retry** makes it the next, so the
+  /// picture is asked for afresh.
+  int _attempt = 0;
+
+  void _retry(ComicPageImage image) {
+    unawaited(image.evict());
+    setState(() => _attempt++);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final image = comicPageImage(
+      widget.session,
+      widget.page,
+      widget.box,
+      MediaQuery.devicePixelRatioOf(context),
+      scale: widget.scale,
+    );
     final picture = Image(
-      image: comicPageImage(
-        session,
-        page,
-        box,
-        MediaQuery.devicePixelRatioOf(context),
-        scale: scale,
-      ),
+      key: ValueKey(_attempt),
+      image: image,
       fit: BoxFit.contain,
-      alignment: alignment,
+      alignment: widget.alignment,
       // A deeper decode keeps the frame it has until the sharper one lands.
       gaplessPlayback: true,
       frameBuilder: (context, child, frame, synchronous) =>
           synchronous || frame != null ? child : const SizedBox.expand(),
-      errorBuilder: (context, error, stack) => Center(
-        child: Icon(
-          Icons.broken_image_outlined,
-          color: Theme.of(context).colorScheme.onSurfaceVariant,
+      errorBuilder: (context, error, stack) => switch (error) {
+        final OpdsFailure failure => ComicPageFailure(
+          failure: failure,
+          onRetry: () => _retry(image),
         ),
-      ),
+        _ => Center(
+          child: Icon(
+            Icons.broken_image_outlined,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+      },
     );
-    final over = layer;
+    final over = widget.layer;
     if (over == null) return picture;
     return Stack(
       fit: StackFit.expand,
-      children: [picture, over(page, alignment)],
+      children: [picture, over(widget.page, widget.alignment)],
     );
   }
 }

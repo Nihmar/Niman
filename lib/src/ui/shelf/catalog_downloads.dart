@@ -28,11 +28,18 @@ abstract interface class CatalogDownloads implements Listenable {
 
   /// What **Read** does for [entry] once it is in the library, or null.
   VoidCallback? readOf(Catalog catalog, OpdsEntry entry);
+
+  /// What **Read online** does for [entry], which the catalog serves page by
+  /// page (#1526): opens it in the reader without downloading it. Null where
+  /// it cannot be done: the button is disabled.
+  VoidCallback? readOnlineOf(Catalog catalog, OpdsEntry entry);
 }
 
-/// Makes the answers a Shelf's rows read, given the library's catalogs and
-/// what opens a book (which first takes the Shelf's pages away).
+/// Makes the answers a Shelf's rows read, given the library's catalogs, what
+/// opens a book (which first takes the Shelf's pages away) and what reads a
+/// comic online.
 typedef CatalogDownloadsFactory = CatalogDownloads Function(
   ShelfCatalogs catalogs,
   ValueChanged<String> open,
+  void Function(Catalog catalog, OpdsEntry entry) readOnline,
 );

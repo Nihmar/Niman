@@ -6189,4 +6189,11 @@ final class MacedonianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Книгите одат тука, по една папка за автор.';
+  @override
+  String get catalogReadOnline => 'Читај онлајн';
+  @override
+  String get catalogPageNotPicture => 'Каталогот не прати слика.';
+  @override
+  String get catalogPagesNotListed =>
+      'Каталогот не го прати списокот на страници на овој стрип.';
 }

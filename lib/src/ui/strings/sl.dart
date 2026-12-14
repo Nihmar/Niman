@@ -6188,4 +6188,11 @@ final class SlovenianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Knjige gredo sem, ena mapa na avtorja.';
+  @override
+  String get catalogReadOnline => 'Beri na spletu';
+  @override
+  String get catalogPageNotPicture => 'Katalog ni poslal slike.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalog ni poslal seznama strani tega stripa.';
 }

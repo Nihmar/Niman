@@ -24,6 +24,7 @@ final class CatalogEntryRow extends StatelessWidget {
     this.onDownload,
     this.onCancel,
     this.onRead,
+    this.onReadOnline,
     this.selected = false,
     super.key,
   });
@@ -51,6 +52,10 @@ final class CatalogEntryRow extends StatelessWidget {
 
   /// **Read**, once it is in the library.
   final VoidCallback? onRead;
+
+  /// **Read online**, for a comic the catalog serves page by page and that
+  /// has no file to download; null leaves the button disabled.
+  final VoidCallback? onReadOnline;
 
   /// Whether the book's page beside the list is this one's.
   final bool selected;
@@ -203,6 +208,17 @@ final class CatalogEntryRow extends StatelessWidget {
             child: Text(AppStrings.actionCancel),
           ),
         ],
+      ),
+      CatalogOnlineOnly() => OutlinedButton.icon(
+        key: const Key('catalog-read-online'),
+        onPressed: onReadOnline,
+        icon: const Icon(Icons.auto_stories_outlined),
+        label: Text(AppStrings.catalogReadOnline),
+        style: compact
+            ? null
+            : OutlinedButton.styleFrom(
+                minimumSize: const Size(0, kMinInteractiveDimension),
+              ),
       ),
       CatalogDownloadable() ||
       CatalogProtected() ||

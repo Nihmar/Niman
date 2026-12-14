@@ -6192,4 +6192,11 @@ final class GalicianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Os libros van aquí, un cartafol por autor.';
+  @override
+  String get catalogReadOnline => 'Ler en liña';
+  @override
+  String get catalogPageNotPicture => 'O catálogo non enviou unha imaxe.';
+  @override
+  String get catalogPagesNotListed =>
+      'O catálogo non enviou a lista de páxinas deste cómic.';
 }

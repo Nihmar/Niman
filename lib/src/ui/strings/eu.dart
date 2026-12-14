@@ -6220,4 +6220,11 @@ final class BasqueStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Liburuak hemen gordetzen dira, egile bakoitzeko karpeta bat.';
+  @override
+  String get catalogReadOnline => 'Irakurri linean';
+  @override
+  String get catalogPageNotPicture => 'Katalogoak ez du irudirik bidali.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalogoak ez du komiki honen orrialdeen zerrendarik bidali.';
 }

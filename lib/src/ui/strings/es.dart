@@ -6230,4 +6230,11 @@ final class SpanishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Los libros van aquí, una carpeta por autor.';
+  @override
+  String get catalogReadOnline => 'Leer en línea';
+  @override
+  String get catalogPageNotPicture => 'El catálogo no ha enviado una imagen.';
+  @override
+  String get catalogPagesNotListed =>
+      'El catálogo no ha enviado la lista de páginas de este cómic.';
 }

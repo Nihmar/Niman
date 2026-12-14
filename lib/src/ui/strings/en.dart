@@ -6074,4 +6074,11 @@ final class EnglishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Books go here, one folder per author.';
+  @override
+  String get catalogReadOnline => 'Read online';
+  @override
+  String get catalogPageNotPicture => 'The catalog did not send a picture.';
+  @override
+  String get catalogPagesNotListed =>
+      'The catalog did not list the pages of this comic.';
 }

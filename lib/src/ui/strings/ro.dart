@@ -6240,6 +6240,13 @@ final class RomanianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Cărțile ajung aici, câte un dosar pentru fiecare autor.';
+  @override
+  String get catalogReadOnline => 'Citește online';
+  @override
+  String get catalogPageNotPicture => 'Catalogul nu a trimis o imagine.';
+  @override
+  String get catalogPagesNotListed =>
+      'Catalogul nu a trimis lista paginilor acestei benzi desenate.';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

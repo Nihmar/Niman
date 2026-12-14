@@ -6196,4 +6196,11 @@ final class AlbanianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Librat vendosen këtu, një dosje për çdo autor.';
+  @override
+  String get catalogReadOnline => 'Lexo në linjë';
+  @override
+  String get catalogPageNotPicture => 'Katalogu nuk dërgoi një imazh.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalogu nuk dërgoi listën e faqeve të këtij komiku.';
 }

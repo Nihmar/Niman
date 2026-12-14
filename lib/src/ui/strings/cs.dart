@@ -6142,4 +6142,11 @@ final class CzechStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Knihy se ukládají sem, do složky pro každého autora.';
+  @override
+  String get catalogReadOnline => 'Číst online';
+  @override
+  String get catalogPageNotPicture => 'Katalog neposlal obrázek.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalog neposlal seznam stránek tohoto komiksu.';
 }

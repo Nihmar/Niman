@@ -8,6 +8,7 @@ import 'package:niman/src/opds/opds_facet_group.dart';
 import 'package:niman/src/opds/opds_feed.dart';
 import 'package:niman/src/opds/opds_format.dart';
 import 'package:niman/src/opds/opds_link.dart';
+import 'package:niman/src/opds/opds_page_stream.dart';
 import 'package:niman/src/opds/opds_search_template.dart';
 import 'package:niman/src/ui/shelf/catalog_feeds.dart';
 
@@ -161,6 +162,7 @@ OpdsEntry catalogBook(
   List<OpdsAcquisition>? formats,
   List<String> authors = const ['Italo Svevo'],
   String? summary,
+  OpdsPageStream? pageStream,
 }) => OpdsEntry(
   id: id,
   title: title,
@@ -168,4 +170,5 @@ OpdsEntry catalogBook(
   authors: authors,
   summary: summary,
   acquisitions: formats ?? [catalogFormat(OpdsFormat.epub)],
+  pageStream: pageStream,
 );

@@ -6079,4 +6079,11 @@ final class EstonianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Raamatud lähevad siia, iga autori jaoks eraldi kaust.';
+  @override
+  String get catalogReadOnline => 'Loe veebis';
+  @override
+  String get catalogPageNotPicture => 'Kataloog ei saatnud pilti.';
+  @override
+  String get catalogPagesNotListed =>
+      'Kataloog ei saatnud selle koomiksi lehekülgede loendit.';
 }

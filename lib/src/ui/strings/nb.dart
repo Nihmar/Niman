@@ -6128,4 +6128,11 @@ final class NorwegianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Bøkene legges her, én mappe per forfatter.';
+  @override
+  String get catalogReadOnline => 'Les på nett';
+  @override
+  String get catalogPageNotPicture => 'Katalogen sendte ikke et bilde.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalogen sendte ikke listen over sidene i denne tegneserien.';
 }

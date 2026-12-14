@@ -6320,4 +6320,11 @@ final class FrenchStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Les livres vont ici, un dossier par auteur.';
+  @override
+  String get catalogReadOnline => 'Lire en ligne';
+  @override
+  String get catalogPageNotPicture => "Le catalogue n'a pas envoyé d'image.";
+  @override
+  String get catalogPagesNotListed =>
+      "Le catalogue n'a pas envoyé la liste des pages de cette bande dessinée.";
 }

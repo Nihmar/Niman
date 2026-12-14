@@ -6222,4 +6222,12 @@ final class DutchStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Boeken komen hier, één map per auteur.';
+  @override
+  String get catalogReadOnline => 'Online lezen';
+  @override
+  String get catalogPageNotPicture =>
+      'De catalogus heeft geen afbeelding gestuurd.';
+  @override
+  String get catalogPagesNotListed =>
+      "De catalogus heeft de lijst met pagina's van deze strip niet gestuurd.";
 }

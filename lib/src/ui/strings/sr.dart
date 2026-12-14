@@ -6157,4 +6157,11 @@ final class SerbianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Књиге иду овде, једна фасцикла по аутору.';
+  @override
+  String get catalogReadOnline => 'Читај на мрежи';
+  @override
+  String get catalogPageNotPicture => 'Каталог није послао слику.';
+  @override
+  String get catalogPagesNotListed =>
+      'Каталог није послао списак страница овог стрипа.';
 }

@@ -53,4 +53,5 @@ block-parser plans followed on 2026-11-26.
 | [apple-platforms.md](apple-platforms.md) | The plan for macOS and iOS: storage grants, the Mac desktop, widgets, signing, CI, phases and the owner's decisions — built in 0.3.0 (preview) |
 | [opds-catalogs.md](opds-catalogs.md) | A library's OPDS catalogs: the list in `settings.json` and its merge, the password and the trusted certificate on the device, the address a user types, the probe (#1520) |
 | [opds-downloads.md](opds-downloads.md) | A book from a catalog into the library: the streamed download and where it lands, `.niman/books.json` and the lookup a page of rows asks, the thumbnails and their device cache (#1521) |
+| [opds-streaming.md](opds-streaming.md) | A comic read from a catalog page by page, without downloading it: OPDS-PSE and manifests of pictures, the comic source behind the reader, the fetching, the page cache and what it is keyed by, the place kept on the device and carried into the library (#1526) |
 | [review-v0.1.3.md](review-v0.1.3.md) | Code review of everything merged after v0.1.3: what was fixed, what is open |

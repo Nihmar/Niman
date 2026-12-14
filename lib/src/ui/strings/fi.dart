@@ -6187,4 +6187,11 @@ final class FinnishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Kirjat tallennetaan tänne, yksi kansio kirjoittajaa kohden.';
+  @override
+  String get catalogReadOnline => 'Lue verkossa';
+  @override
+  String get catalogPageNotPicture => 'Luettelo ei lähettänyt kuvaa.';
+  @override
+  String get catalogPagesNotListed =>
+      'Luettelo ei lähettänyt tämän sarjakuvan sivulistaa.';
 }

@@ -3069,4 +3069,7 @@ final class AppStrings {
   static String get unknownAuthorFolder => _s.unknownAuthorFolder;
   static String get catalogDownloadFolderTitle => _s.catalogDownloadFolderTitle;
   static String get catalogDownloadFolderHint => _s.catalogDownloadFolderHint;
+  static String get catalogReadOnline => _s.catalogReadOnline;
+  static String get catalogPageNotPicture => _s.catalogPageNotPicture;
+  static String get catalogPagesNotListed => _s.catalogPagesNotListed;
 }

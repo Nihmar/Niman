@@ -6334,4 +6334,11 @@ final class GreekStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Τα βιβλία πηγαίνουν εδώ, ένας φάκελος ανά συγγραφέα.';
+  @override
+  String get catalogReadOnline => 'Ανάγνωση online';
+  @override
+  String get catalogPageNotPicture => 'Ο κατάλογος δεν έστειλε εικόνα.';
+  @override
+  String get catalogPagesNotListed =>
+      'Ο κατάλογος δεν έστειλε τη λίστα των σελίδων αυτού του κόμικ.';
 }
