@@ -46,7 +46,7 @@ fields) — it stores nothing that cannot be reconstructed from disk.
 | `ocr/` | Text recognition (#532): the Tesseract bindings and where the engine comes from (bundled or downloaded), the languages, the job queue and worker, and the `.ocr.md` note a recognition writes beside its file — see [ocr.md](../records/ocr.md); the screens are `ui/ocr/` |
 | `spellcheck/` | hunspell (Linux), the system checker (Windows: `windows_spell_checker.dart`; macOS and iOS: `apple_spell_checker.dart`) and the system IME (Android) providers, per-library personal dictionary layered in front (right-click *Add to dictionary*) |
 | `transcription/` | On-device speech-to-text for audio notes (whisper_ggml): model catalog, downloads, the model directory, transcription settings — see [transcription.md](../records/transcription.md) |
-| `ui/` | Shell, tree, settings screens, shared widgets; `ui/welcome/` is the first-run deck (#266) and `ui/tour/` the guided tour with its target registry; `ui/kinds/` the views of the note kinds (`type:`) |
+| `ui/` | Shell, tree, settings screens, shared widgets; `ui/welcome/` is the first-run deck (#266) and `ui/tour/` the guided tour with its target registry; `ui/kinds/` the views of the note kinds (`type:`); `ui/shelf/` is the Shelf: its catalogs, their browsing and the downloads' rows (#1523, #1521), over the library's own engine (`opds/library_books.dart`) |
 | `widget/` | Android home-screen widgets: placement, payload, refresh, theming, background row ops (native Kotlin providers in `android/app/src/main/kotlin/dev/niman/niman/`) |
 
 `packages/` holds two path packages: `niman_apple`, the Swift native code
