@@ -103,8 +103,15 @@ void main() {
         buttons: kSecondaryButton,
       );
       await tester.pumpAndSettle();
+      await session.editRecentSearches((_) => const []);
       await tester.tap(find.byKey(Key('search-hit-action-$action')));
       await tester.pumpAndSettle();
+      // Opened any way, the search was meant; shown in the tree, not yet.
+      expect(
+        await session.recentSearches,
+        action == 'newtab' ? ['note'] : anything,
+        reason: action,
+      );
     }
     expect(asked, ['tab b.md', 'beside b.md', 'reveal b.md']);
     expect(opened, ['b.md']);

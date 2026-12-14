@@ -174,15 +174,15 @@ ORDER BY bm25(notes_fts, 10.0, 1.0) LIMIT ?6
   most 200. By relevance, that statement picks twice as many, and what the
   words do not say — an exact name, the words close together, a recent note,
   a linked one — puts those in order (#1506, [the
-  record](../../records/search-rework.md#ranking-and-orders-1506)). The #1039 cap stays: a last word of one to four
-  letters is ranked over the first 20 000 matches that pass the filters, in
-  the index's own order, found by a first statement that stops at the cap.
+  record](../../records/search-rework.md#ranking-and-orders-1506)). The #1039
+  cap stays: a last word of one to four letters is ranked over the first
+  20 000 matches that pass the filters, in the index's own order, found by a first statement that stops at the cap.
 - **By last modified or by name** (#1506), with words or without, every match
   counts and the cap does not apply; a page of filters starts after the last
   row's place in that order.
 - **Without words** — filters, or exclusions alone — there is nothing to
-  rank, and the notes come in path order, a page of 500 at a time from a
-  cursor on the last path (`path > ?`), with the count read from the index
+  rank, and the notes come in path order unless another is asked for, a page
+  of 500 at a time from where the last row stood (`(path, id) > (?, ?)`), with the count read from the index
   after the first page is on screen (#1037). The count waits in the same line
   as the searches (`_turn`), so one a newer query superseded is never run and
   one that is superseded while it runs is dropped. A word left out is asked

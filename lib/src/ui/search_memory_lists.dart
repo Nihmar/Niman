@@ -6,12 +6,14 @@ import 'package:niman/src/ui/menu_row.dart';
 import 'package:niman/src/ui/name_dialog.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
+import 'package:niman/src/ui/search_hint.dart';
 import 'package:niman/src/ui/search_memory.dart';
 import 'package:niman/src/ui/strings.dart';
 
-/// What the Search screen lists while its box is empty (#1462): the saved
-/// searches, then the recent ones, each a row that runs its query. [empty]
-/// shows in their place when there is nothing to list.
+/// What the Search screen shows before there are results (#1462): while its
+/// box is empty the saved searches, then the recent ones, each a row that
+/// runs its query; the [SearchHint] when there are none, or when the box
+/// holds too little to search.
 ///
 /// A saved search is renamed, moved to the top (how it is pinned) or taken
 /// out from the menu at the row's end; a recent one has a button to remove
@@ -21,7 +23,8 @@ final class SearchMemoryLists extends StatefulWidget {
   const new({
     required this.memory,
     required this.onRun,
-    required this.empty,
+    required this.query,
+    required this.searchable,
     super.key,
   });
 
@@ -31,8 +34,11 @@ final class SearchMemoryLists extends StatefulWidget {
   /// Runs the query of a row.
   final ValueChanged<String> onRun;
 
-  /// What shows when there is nothing to list.
-  final Widget empty;
+  /// The box's text, trimmed.
+  final String query;
+
+  /// Whether [query] is one that can run.
+  final bool searchable;
 
   @override
   State<SearchMemoryLists> createState() => _SearchMemoryListsState();
@@ -48,12 +54,22 @@ final class _SearchMemoryListsState extends State<SearchMemoryLists> {
   }
 
   @override
+  void didUpdateWidget(covariant SearchMemoryLists oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.query.isEmpty && oldWidget.query.isNotEmpty) {
+      unawaited(widget.memory.load());
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: widget.memory,
       builder: (context, _) {
         final memory = widget.memory;
-        if (memory.isEmpty) return widget.empty;
+        if (widget.query.isNotEmpty || memory.isEmpty) {
+          return SearchHint(query: widget.query, searchable: widget.searchable);
+        }
         final saved = memory.saved;
         return ListView(
           key: const Key('search-memory'),
