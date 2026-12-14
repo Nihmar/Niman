@@ -383,9 +383,12 @@ typedef TextRun = ({int oldStart, int newStart, int length});
 /// character of the old text went, for what points into a block by its
 /// characters.
 ///
-/// Words that read the same match first; inside the words that changed, the
-/// characters that remain in order. A character not in any run was taken
-/// out or typed over.
+/// Words that read the same match first, and white space is no piece of its
+/// own: two words that stayed are what match, and the space or the line
+/// break between them is matched in the characters that lie between. (As a
+/// piece it aligns a text of short words of one shape by its spaces, one word
+/// along.) Inside the words that changed, the characters that remain in
+/// order. A character not in any run was taken out or typed over.
 List<TextRun> keptRuns(String oldText, String newText) {
   final a = oldText.codeUnits;
   final b = newText.codeUnits;
@@ -398,33 +401,29 @@ List<TextRun> keptRuns(String oldText, String newText) {
     [for (final w in newWords) id(newText.substring(w.$1, w.$2))],
   );
   final pairs = <(int, int)>[];
-  var oi = 0;
-  var ni = 0;
-  void refine(int oldEnd, int newEnd) {
-    final from = oi < oldWords.length ? oldWords[oi].$1 : a.length;
-    final to = oldEnd < oldWords.length ? oldWords[oldEnd].$1 : a.length;
-    final fromNew = ni < newWords.length ? newWords[ni].$1 : b.length;
-    final toNew = newEnd < newWords.length ? newWords[newEnd].$1 : b.length;
+  var oldAt = 0;
+  var newAt = 0;
+  void between(int oldTo, int newTo) {
     for (final (x, y) in diffMatches(
-      a.sublist(from, to),
-      b.sublist(fromNew, toNew),
+      a.sublist(oldAt, oldTo),
+      b.sublist(newAt, newTo),
       maxEdit: 400,
     )) {
-      pairs.add((from + x, fromNew + y));
+      pairs.add((oldAt + x, newAt + y));
     }
   }
 
   for (final (mi, mj) in matches) {
-    refine(mi, mj);
     final w = oldWords[mi];
     final v = newWords[mj];
+    between(w.$1, v.$1);
     for (var k = 0; k < w.$2 - w.$1; k++) {
       pairs.add((w.$1 + k, v.$1 + k));
     }
-    oi = mi + 1;
-    ni = mj + 1;
+    oldAt = w.$2;
+    newAt = v.$2;
   }
-  refine(oldWords.length, newWords.length);
+  between(a.length, b.length);
   final runs = <TextRun>[];
   for (final (x, y) in pairs) {
     if (runs.isNotEmpty) {
@@ -444,7 +443,7 @@ List<TextRun> keptRuns(String oldText, String newText) {
   return runs;
 }
 
-/// [text] cut into words and the white space between them, as `[start, end)`.
+/// The words of [text], runs of what is not white space, as `[start, end)`.
 List<(int, int)> _pieces(String text) => [
-  for (final m in RegExp(r'\s+|\S+').allMatches(text)) (m.start, m.end),
+  for (final m in RegExp(r'\S+').allMatches(text)) (m.start, m.end),
 ];
