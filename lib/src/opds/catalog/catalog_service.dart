@@ -1,6 +1,8 @@
 /// Keeping a library's catalogs.
 library;
 
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
@@ -35,6 +37,17 @@ final class CatalogService {
 
   final LibraryConfigRepo _config;
   final CatalogSecretStore _secrets;
+  final StreamController<String> _accountChanges =
+      StreamController<String>.broadcast(sync: true);
+
+  /// The id of a catalog whose way in changed: its address, user, password
+  /// or trusted certificate was changed here, or it was removed. What kept
+  /// something under the old account (an open connection, the thumbnails
+  /// fetched with it) lets it go.
+  Stream<String> get accountChanges => _accountChanges.stream;
+
+  /// Closes [accountChanges]; the service is not used after.
+  void close() => unawaited(_accountChanges.close());
 
   /// The list, as it changes: after a change here, and after a sync brought
   /// the settings of another device.
@@ -155,6 +168,12 @@ final class CatalogService {
     } else if (secret != stored) {
       await _secrets.write(libraryPath, id, secret);
     }
+    if (url != null ||
+        user != null ||
+        password != null ||
+        trustedFingerprint != null) {
+      _announce(id);
+    }
   }
 
   /// Removes the catalog [id] from the library and its secret from the
@@ -164,6 +183,11 @@ final class CatalogService {
       (config) => config.copyWith(catalogs: config.catalogs.removed(id)),
     );
     await _secrets.delete(libraryPath, id);
+    _announce(id);
+  }
+
+  void _announce(String id) {
+    if (!_accountChanges.isClosed) _accountChanges.add(id);
   }
 
   /// What this device opens [catalog] with.
