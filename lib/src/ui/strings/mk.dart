@@ -454,57 +454,126 @@ final class MacedonianStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Повеќе за оваа книга';
 
+  @override
   String get epubEditAction => 'Уреди текст';
+
+  @override
   String get epubEditFromHere => 'Уреди од овде';
+
+  @override
   String get epubEditBack => 'Назад кон читање';
+
+  @override
   String get epubEditPreviousChapter => 'Претходно поглавје';
+
+  @override
   String get epubEditNextChapter => 'Следно поглавје';
+
+  @override
   String get epubEditChecking =>
       'Се проверува дали оваа книга може да се уредува…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Додајте ја книгата во библиотеката за да ја уредувате.';
+
+  @override
   String get epubEditProtected =>
       'Оваа книга е заштитена (DRM): не може да се уредува.';
+
+  @override
   String get epubEditSigned =>
       'Оваа книга е потпишана од издавачот: промена би го нарушила потписот.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Датотеката на оваа книга е изградена на начин што не може безбедно да се препише.';
+      'Датотеката на оваа книга е изградена на начин што не може безбедно да '
+      'се препише.';
+
+  @override
   String get epubEditNotABook => 'Оваа датотека не е EPUB книга.';
+
+  @override
   String get epubEditUnreadable =>
       'Оваа книга не можеше да се прочита за проверка.';
+
+  @override
   String epubEditLocked(String reason) => 'Само за читање: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Ова поглавје не може да се уредува: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Нема промени'
       : count % 10 == 1 && count % 100 != 11
       ? 'Изменет: $count пасус'
       : 'Изменети: $count пасуса';
+
+  @override
   String get epubEditDraftKept => 'Нацртот е зачуван на овој уред';
+
+  @override
   String epubEditStrip(int count) => count % 10 == 1 && count % 100 != 11
       ? 'За зачувување: $count пасус'
       : 'За зачувување: $count пасуса';
+
+  @override
   String get epubEditStripMerged =>
-      'Книгата се промени откако ги напишавте овие промени. Тие повторно се применија таму каде што текстот е ист.';
+      'Книгата се промени откако ги напишавте овие промени. Тие повторно се '
+      'применија таму каде што текстот е ист.';
+
+  @override
   String get epubEditContinue => 'Продолжи со уредување';
+
+  @override
   String get epubEditDiscard => 'Отфрли';
+
+  @override
   String get epubEditDiscardTitle => 'Да се отфрлат ли промените?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Незачуваните промени во оваа книга ќе бидат изгубени. Ова не може да се врати.';
+      'Незачуваните промени во оваа книга ќе бидат изгубени. Ова не може да '
+      'се врати.';
+
+  @override
   String epubEditUnplacedBanner(int count) =>
       'Пасуси што не можеа да се сместат во променетата книга: $count';
+
+  @override
   String get epubEditShow => 'Прикажи';
+
+  @override
   String get epubEditUnplacedTitle => 'Пасуси што не можеа да се сместат';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Книгата се промени откако ги напишавте. Се чуваат овде додека не ги ставите на вистинското место или не ги отфрлите.';
+      'Книгата се промени откако ги напишавте. Се чуваат овде додека не ги '
+      'ставите на вистинското место или не ги отфрлите.';
+
+  @override
   String get epubEditCopy => 'Копирај';
+
+  @override
   String get epubEditDismiss => 'Одбаци';
+
+  @override
   String get epubEditBookChanged =>
       'Книгата се промени на дискот откако беше отворена. Повторно се чита.';
+
+  @override
   String get epubEditLoadFailed =>
       'Ова поглавје не можеше да се отвори за уредување.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Се уредува: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Прекин на ред во пасусот';
+
+  @override
   String get epubEditNewParagraph => 'Нов пасус';
   @override
   String get epubShowControlsHint => 'Прикажи ги контролите';

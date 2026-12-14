@@ -459,27 +459,57 @@ final class RomanianStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Mai multe pentru această carte';
 
+  @override
   String get epubEditAction => 'Editează textul';
+
+  @override
   String get epubEditFromHere => 'Editează de aici';
+
+  @override
   String get epubEditBack => 'Înapoi la citit';
+
+  @override
   String get epubEditPreviousChapter => 'Capitolul anterior';
+
+  @override
   String get epubEditNextChapter => 'Capitolul următor';
+
+  @override
   String get epubEditChecking =>
       'Se verifică dacă această carte poate fi editată…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Adaugă cartea în bibliotecă pentru a o edita.';
+
+  @override
   String get epubEditProtected =>
       'Această carte este protejată (DRM): nu poate fi editată.';
+
+  @override
   String get epubEditSigned =>
       'Această carte este semnată de editor: o modificare ar strica semnătura.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Fișierul acestei cărți este construit într-un mod care nu permite rescrierea lui în siguranță.';
+      'Fișierul acestei cărți este construit într-un mod care nu permite '
+      'rescrierea lui în siguranță.';
+
+  @override
   String get epubEditNotABook => 'Acest fișier nu este o carte EPUB.';
+
+  @override
   String get epubEditUnreadable =>
       'Această carte nu a putut fi citită pentru verificare.';
+
+  @override
   String epubEditLocked(String reason) => 'Doar citire: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Acest capitol nu poate fi editat: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Nicio modificare'
       : count == 1
@@ -487,34 +517,75 @@ final class RomanianStrings extends Strings {
       : count % 100 >= 20 || count % 100 == 0
       ? '$count de paragrafe modificate'
       : '$count paragrafe modificate';
+
+  @override
   String get epubEditDraftKept => 'Ciornă păstrată pe acest dispozitiv';
+
+  @override
   String epubEditStrip(int count) => count == 1
       ? '1 paragraf de salvat'
       : count % 100 >= 20 || count % 100 == 0
       ? '$count de paragrafe de salvat'
       : '$count paragrafe de salvat';
+
+  @override
   String get epubEditStripMerged =>
-      'Cartea s-a schimbat după ce ai scris aceste modificări. Au fost aplicate din nou acolo unde textul este același.';
+      'Cartea s-a schimbat după ce ai scris aceste modificări. Au fost '
+      'aplicate din nou acolo unde textul este același.';
+
+  @override
   String get epubEditContinue => 'Continuă editarea';
+
+  @override
   String get epubEditDiscard => 'Renunță';
+
+  @override
   String get epubEditDiscardTitle => 'Renunți la modificări?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Modificările acestei cărți care nu sunt salvate vor fi pierdute. Acțiunea nu poate fi anulată.';
+      'Modificările acestei cărți care nu sunt salvate vor fi pierdute. '
+      'Acțiunea nu poate fi anulată.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count == 1
       ? '1 dintre paragrafele tale nu a putut fi plasat în cartea modificată'
-      : '$count dintre paragrafele tale nu au putut fi plasate în cartea modificată';
+      : '$count dintre paragrafele tale nu au putut fi plasate în cartea '
+            'modificată';
+
+  @override
   String get epubEditShow => 'Arată';
+
+  @override
   String get epubEditUnplacedTitle => 'Paragrafe care nu au putut fi plasate';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Cartea s-a schimbat după ce le-ai scris. Sunt păstrate aici până le pui la locul lor sau le respingi.';
+      'Cartea s-a schimbat după ce le-ai scris. Sunt păstrate aici până le '
+      'pui la locul lor sau le respingi.';
+
+  @override
   String get epubEditCopy => 'Copiază';
+
+  @override
   String get epubEditDismiss => 'Respinge';
+
+  @override
   String get epubEditBookChanged =>
-      'Cartea s-a schimbat pe disc de când a fost deschisă. Este citită din nou.';
+      'Cartea s-a schimbat pe disc de când a fost deschisă. Este citită din '
+      'nou.';
+
+  @override
   String get epubEditLoadFailed =>
       'Acest capitol nu a putut fi deschis pentru editare.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Se editează $chapter';
+
+  @override
   String get epubEditLineBreak => 'Linie nouă în paragraf';
+
+  @override
   String get epubEditNewParagraph => 'Paragraf nou';
   @override
   String get epubShowControlsHint => 'Arată comenzile';

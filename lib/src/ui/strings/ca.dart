@@ -457,57 +457,128 @@ final class CatalanStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Més per a aquest llibre';
 
+  @override
   String get epubEditAction => 'Edita el text';
+
+  @override
   String get epubEditFromHere => 'Edita des d’aquí';
+
+  @override
   String get epubEditBack => 'Torna a la lectura';
+
+  @override
   String get epubEditPreviousChapter => 'Capítol anterior';
+
+  @override
   String get epubEditNextChapter => 'Capítol següent';
+
+  @override
   String get epubEditChecking =>
       'S’està comprovant si aquest llibre es pot editar…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Afegiu el llibre a la biblioteca per editar-lo.';
+
+  @override
   String get epubEditProtected =>
       'Aquest llibre està protegit (DRM): no es pot editar.';
+
+  @override
   String get epubEditSigned =>
-      'Aquest llibre està signat per l’editorial: un canvi trencaria la signatura.';
+      'Aquest llibre està signat per l’editorial: un canvi trencaria la '
+      'signatura.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'El fitxer d’aquest llibre està construït d’una manera que no es pot reescriure amb seguretat.';
+      'El fitxer d’aquest llibre està construït d’una manera que no es pot '
+      'reescriure amb seguretat.';
+
+  @override
   String get epubEditNotABook => 'Aquest fitxer no és un llibre EPUB.';
+
+  @override
   String get epubEditUnreadable =>
       'No s’ha pogut llegir aquest llibre per comprovar-lo.';
+
+  @override
   String epubEditLocked(String reason) => 'Només lectura: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Aquest capítol no es pot editar: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Cap canvi'
       : count == 1
       ? '1 paràgraf canviat'
       : '$count paràgrafs canviats';
+
+  @override
   String get epubEditDraftKept => 'Esborrany desat en aquest dispositiu';
+
+  @override
   String epubEditStrip(int count) =>
       count == 1 ? '1 paràgraf per desar' : '$count paràgrafs per desar';
+
+  @override
   String get epubEditStripMerged =>
-      'El llibre ha canviat després que escrivíssiu aquests canvis. S’han tornat a aplicar allà on el text coincideix.';
+      'El llibre ha canviat després que escrivíssiu aquests canvis. S’han '
+      'tornat a aplicar allà on el text coincideix.';
+
+  @override
   String get epubEditContinue => 'Continua editant';
+
+  @override
   String get epubEditDiscard => 'Descarta';
+
+  @override
   String get epubEditDiscardTitle => 'Voleu descartar els canvis?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Els canvis d’aquest llibre que no s’han desat es perdran. No es pot desfer.';
+      'Els canvis d’aquest llibre que no s’han desat es perdran. No es pot '
+      'desfer.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count == 1
       ? '1 dels vostres paràgrafs no s’ha pogut col·locar al llibre canviat'
-      : '$count dels vostres paràgrafs no s’han pogut col·locar al llibre canviat';
+      : '$count dels vostres paràgrafs no s’han pogut col·locar al llibre '
+            'canviat';
+
+  @override
   String get epubEditShow => 'Mostra';
+
+  @override
   String get epubEditUnplacedTitle => 'Paràgrafs que no s’han pogut col·locar';
+
+  @override
   String get epubEditUnplacedBody =>
-      'El llibre ha canviat després que els escrivíssiu. Es conserven aquí fins que els col·loqueu al lloc que els correspon o els descarteu.';
+      'El llibre ha canviat després que els escrivíssiu. Es conserven aquí '
+      'fins que els col·loqueu al lloc que els correspon o els descarteu.';
+
+  @override
   String get epubEditCopy => 'Copia';
+
+  @override
   String get epubEditDismiss => 'Descarta';
+
+  @override
   String get epubEditBookChanged =>
       'El llibre ha canviat al disc des que es va obrir. Es torna a llegir.';
+
+  @override
   String get epubEditLoadFailed =>
       'No s’ha pogut obrir aquest capítol per editar-lo.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Edició: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Salt de línia dins del paràgraf';
+
+  @override
   String get epubEditNewParagraph => 'Paràgraf nou';
   @override
   String get epubShowControlsHint => 'Mostra els controls';

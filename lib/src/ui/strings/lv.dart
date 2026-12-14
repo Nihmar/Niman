@@ -446,26 +446,55 @@ final class LatvianStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Vairāk šai grāmatai';
 
+  @override
   String get epubEditAction => 'Rediģēt tekstu';
+
+  @override
   String get epubEditFromHere => 'Rediģēt no šejienes';
+
+  @override
   String get epubEditBack => 'Atpakaļ pie lasīšanas';
+
+  @override
   String get epubEditPreviousChapter => 'Iepriekšējā nodaļa';
+
+  @override
   String get epubEditNextChapter => 'Nākamā nodaļa';
+
+  @override
   String get epubEditChecking => 'Notiek pārbaude, vai šo grāmatu var rediģēt…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Pievienojiet grāmatu bibliotēkai, lai to rediģētu.';
+
+  @override
   String get epubEditProtected =>
       'Šī grāmata ir aizsargāta (DRM): to nevar rediģēt.';
+
+  @override
   String get epubEditSigned =>
       'Šo grāmatu ir parakstījis izdevējs: izmaiņas sabojātu parakstu.';
+
+  @override
   String get epubEditUnsupportedZip =>
       'Šīs grāmatas fails ir veidots tā, ka to nevar droši pārrakstīt.';
+
+  @override
   String get epubEditNotABook => 'Šis fails nav EPUB grāmata.';
+
+  @override
   String get epubEditUnreadable =>
       'Šo grāmatu neizdevās nolasīt, lai to pārbaudītu.';
+
+  @override
   String epubEditLocked(String reason) => 'Tikai lasīšanai: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Šo nodaļu nevar rediģēt: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Izmaiņu nav'
       : count % 10 == 0 || (count % 100 >= 11 && count % 100 <= 19)
@@ -473,33 +502,71 @@ final class LatvianStrings extends Strings {
       : count % 10 == 1 && count % 100 != 11
       ? 'Mainīta $count rindkopa'
       : 'Mainītas $count rindkopas';
+
+  @override
   String get epubEditDraftKept => 'Melnraksts saglabāts šajā ierīcē';
+
+  @override
   String epubEditStrip(int count) =>
       count % 10 == 0 || (count % 100 >= 11 && count % 100 <= 19)
       ? 'Jāsaglabā: $count rindkopu'
       : count % 10 == 1 && count % 100 != 11
       ? 'Jāsaglabā: $count rindkopa'
       : 'Jāsaglabā: $count rindkopas';
+
+  @override
   String get epubEditStripMerged =>
-      'Grāmata mainījās pēc tam, kad uzrakstījāt šīs izmaiņas. Tās tika piemērotas atkārtoti tur, kur teksts ir tāds pats.';
+      'Grāmata mainījās pēc tam, kad uzrakstījāt šīs izmaiņas. Tās tika '
+      'piemērotas atkārtoti tur, kur teksts ir tāds pats.';
+
+  @override
   String get epubEditContinue => 'Turpināt rediģēt';
+
+  @override
   String get epubEditDiscard => 'Atmest';
+
+  @override
   String get epubEditDiscardTitle => 'Atmest izmaiņas?';
+
+  @override
   String get epubEditDiscardBody =>
       'Šīs grāmatas nesaglabātās izmaiņas tiks zaudētas. To nevar atsaukt.';
+
+  @override
   String epubEditUnplacedBanner(int count) =>
       'Mainītajā grāmatā neizdevās ievietot jūsu rindkopas: $count';
+
+  @override
   String get epubEditShow => 'Rādīt';
+
+  @override
   String get epubEditUnplacedTitle => 'Rindkopas, kuras neizdevās ievietot';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Grāmata mainījās pēc tam, kad tās uzrakstījāt. Tās tiek glabātas šeit, līdz ievietosiet tās īstajā vietā vai noraidīsiet.';
+      'Grāmata mainījās pēc tam, kad tās uzrakstījāt. Tās tiek glabātas šeit, '
+      'līdz ievietosiet tās īstajā vietā vai noraidīsiet.';
+
+  @override
   String get epubEditCopy => 'Kopēt';
+
+  @override
   String get epubEditDismiss => 'Noraidīt';
+
+  @override
   String get epubEditBookChanged =>
       'Grāmata diskā ir mainījusies kopš atvēršanas. Tā tiek lasīta atkārtoti.';
+
+  @override
   String get epubEditLoadFailed => 'Šo nodaļu neizdevās atvērt rediģēšanai.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Tiek rediģēts: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Rindas pārnesums rindkopā';
+
+  @override
   String get epubEditNewParagraph => 'Jauna rindkopa';
   @override
   String get epubShowControlsHint => 'Rādīt vadīklas';

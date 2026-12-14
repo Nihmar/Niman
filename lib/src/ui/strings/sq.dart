@@ -449,57 +449,127 @@ final class AlbanianStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Më shumë për këtë libër';
 
+  @override
   String get epubEditAction => 'Ndrysho tekstin';
+
+  @override
   String get epubEditFromHere => 'Ndrysho që këtu';
+
+  @override
   String get epubEditBack => 'Kthehu te leximi';
+
+  @override
   String get epubEditPreviousChapter => 'Kapitulli i mëparshëm';
+
+  @override
   String get epubEditNextChapter => 'Kapitulli tjetër';
+
+  @override
   String get epubEditChecking =>
       'Po kontrollohet nëse ky libër mund të ndryshohet…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Shtoni librin në bibliotekë që ta ndryshoni.';
+
+  @override
   String get epubEditProtected =>
       'Ky libër është i mbrojtur (DRM): nuk mund të ndryshohet.';
+
+  @override
   String get epubEditSigned =>
-      'Ky libër është nënshkruar nga botuesi: një ndryshim do ta prishte nënshkrimin.';
+      'Ky libër është nënshkruar nga botuesi: një ndryshim do ta prishte '
+      'nënshkrimin.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Skedari i këtij libri është ndërtuar në mënyrë që nuk mund të rishkruhet me siguri.';
+      'Skedari i këtij libri është ndërtuar në mënyrë që nuk mund të '
+      'rishkruhet me siguri.';
+
+  @override
   String get epubEditNotABook => 'Ky skedar nuk është libër EPUB.';
+
+  @override
   String get epubEditUnreadable =>
       'Ky libër nuk mund të lexohej për t’u kontrolluar.';
+
+  @override
   String epubEditLocked(String reason) => 'Vetëm për lexim: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Ky kapitull nuk mund të ndryshohet: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Pa ndryshime'
       : count == 1
       ? '1 paragraf i ndryshuar'
       : '$count paragrafë të ndryshuar';
+
+  @override
   String get epubEditDraftKept => 'Skica u mbajt në këtë pajisje';
+
+  @override
   String epubEditStrip(int count) => count == 1
       ? '1 paragraf për t’u ruajtur'
       : '$count paragrafë për t’u ruajtur';
+
+  @override
   String get epubEditStripMerged =>
-      'Libri ndryshoi pasi i shkruatë këto ndryshime. Ato u zbatuan sërish aty ku teksti është i njëjtë.';
+      'Libri ndryshoi pasi i shkruatë këto ndryshime. Ato u zbatuan sërish '
+      'aty ku teksti është i njëjtë.';
+
+  @override
   String get epubEditContinue => 'Vazhdo ndryshimin';
+
+  @override
   String get epubEditDiscard => 'Hiq';
+
+  @override
   String get epubEditDiscardTitle => 'Të hiqen ndryshimet?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Ndryshimet e këtij libri që nuk janë ruajtur do të humbasin. Kjo nuk mund të zhbëhet.';
+      'Ndryshimet e këtij libri që nuk janë ruajtur do të humbasin. Kjo nuk '
+      'mund të zhbëhet.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count == 1
       ? '1 nga paragrafët tuaj nuk u vendos dot në librin e ndryshuar'
       : '$count nga paragrafët tuaj nuk u vendosën dot në librin e ndryshuar';
+
+  @override
   String get epubEditShow => 'Shfaq';
+
+  @override
   String get epubEditUnplacedTitle => 'Paragrafë që nuk u vendosën dot';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Libri ndryshoi pasi i shkruatë ata. Ata mbahen këtu derisa t’i vendosni në vendin e tyre ose t’i hiqni.';
+      'Libri ndryshoi pasi i shkruatë ata. Ata mbahen këtu derisa t’i '
+      'vendosni në vendin e tyre ose t’i hiqni.';
+
+  @override
   String get epubEditCopy => 'Kopjo';
+
+  @override
   String get epubEditDismiss => 'Hiq';
+
+  @override
   String get epubEditBookChanged =>
       'Libri ndryshoi në disk që nga hapja. Po lexohet sërish.';
+
+  @override
   String get epubEditLoadFailed => 'Ky kapitull nuk u hap dot për ndryshim.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Po ndryshohet $chapter';
+
+  @override
   String get epubEditLineBreak => 'Ndërprerje rreshti në paragraf';
+
+  @override
   String get epubEditNewParagraph => 'Paragraf i ri';
   @override
   String get epubShowControlsHint => 'Shfaq kontrollet';

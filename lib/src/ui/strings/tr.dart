@@ -442,49 +442,118 @@ final class TurkishStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Bu kitap için daha fazlası';
 
+  @override
   String get epubEditAction => 'Metni düzenle';
+
+  @override
   String get epubEditFromHere => 'Buradan düzenle';
+
+  @override
   String get epubEditBack => 'Okumaya dön';
+
+  @override
   String get epubEditPreviousChapter => 'Önceki bölüm';
+
+  @override
   String get epubEditNextChapter => 'Sonraki bölüm';
+
+  @override
   String get epubEditChecking =>
       'Bu kitabın düzenlenip düzenlenemeyeceği denetleniyor…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Düzenlemek için kitabı kitaplığa ekleyin.';
+
+  @override
   String get epubEditProtected => 'Bu kitap korumalı (DRM): düzenlenemez.';
+
+  @override
   String get epubEditSigned =>
       'Bu kitap yayıncısı tarafından imzalanmış: bir değişiklik imzayı bozar.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Bu kitabın dosyası güvenli biçimde yeniden yazılamayacak şekilde yapılandırılmış.';
+      'Bu kitabın dosyası güvenli biçimde yeniden yazılamayacak şekilde '
+      'yapılandırılmış.';
+
+  @override
   String get epubEditNotABook => 'Bu dosya bir EPUB kitabı değil.';
+
+  @override
   String get epubEditUnreadable => 'Bu kitap denetlenmek üzere okunamadı.';
+
+  @override
   String epubEditLocked(String reason) => 'Salt okunur: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Bu bölüm düzenlenemez: $reason';
+
+  @override
   String epubEditChanged(int count) =>
       count == 0 ? 'Değişiklik yok' : '$count paragraf değişti';
+
+  @override
   String get epubEditDraftKept => 'Taslak bu cihazda saklandı';
+
+  @override
   String epubEditStrip(int count) => 'Kaydedilecek $count paragraf';
+
+  @override
   String get epubEditStripMerged =>
-      'Kitap, bu değişiklikleri yazdıktan sonra değişti. Metnin aynı olduğu yerlerde yeniden uygulandı.';
+      'Kitap, bu değişiklikleri yazdıktan sonra değişti. Metnin aynı olduğu '
+      'yerlerde yeniden uygulandı.';
+
+  @override
   String get epubEditContinue => 'Düzenlemeye devam et';
+
+  @override
   String get epubEditDiscard => 'Geri al';
+
+  @override
   String get epubEditDiscardTitle => 'Değişiklikler geri alınsın mı?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Bu kitapta kaydedilmemiş değişiklikler kaybolacak. Bu işlem geri alınamaz.';
+      'Bu kitapta kaydedilmemiş değişiklikler kaybolacak. Bu işlem geri '
+      'alınamaz.';
+
+  @override
   String epubEditUnplacedBanner(int count) =>
       'Paragraflarınızdan $count tanesi değişen kitaba yerleştirilemedi';
+
+  @override
   String get epubEditShow => 'Göster';
+
+  @override
   String get epubEditUnplacedTitle => 'Yerleştirilemeyen paragraflar';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Kitap, bunları yazdıktan sonra değişti. Siz doğru yere koyana ya da kapatana kadar burada tutulurlar.';
+      'Kitap, bunları yazdıktan sonra değişti. Siz doğru yere koyana ya da '
+      'kapatana kadar burada tutulurlar.';
+
+  @override
   String get epubEditCopy => 'Kopyala';
+
+  @override
   String get epubEditDismiss => 'Kapat';
+
+  @override
   String get epubEditBookChanged =>
       'Kitap, açıldığından beri diskte değişti. Yeniden okunuyor.';
+
+  @override
   String get epubEditLoadFailed => 'Bu bölüm düzenleme için açılamadı.';
+
+  @override
   String epubEditEditorLabel(String chapter) => '$chapter düzenleniyor';
+
+  @override
   String get epubEditLineBreak => 'Paragrafta satır sonu';
+
+  @override
   String get epubEditNewParagraph => 'Yeni paragraf';
   @override
   String get epubShowControlsHint => 'Denetimleri göster';
@@ -1230,7 +1299,8 @@ final class TurkishStrings extends Strings {
   String get tagRenameMergeAction => 'Birleştir';
   @override
   String get tagRenameInvalid =>
-      'Etiket harflerden, rakamlardan, _ ve - işaretlerinden oluşur; bölümler arasında / bulunur';
+      'Etiket harflerden, rakamlardan, _ ve - işaretlerinden oluşur; bölümler '
+      'arasında / bulunur';
   @override
   String tagRenameDone(String tag, int notes) =>
       '$notes notta #$tag olarak yeniden adlandırıldı';

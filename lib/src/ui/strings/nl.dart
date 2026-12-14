@@ -457,57 +457,129 @@ final class DutchStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Meer voor dit boek';
 
+  @override
   String get epubEditAction => 'Tekst bewerken';
+
+  @override
   String get epubEditFromHere => 'Vanaf hier bewerken';
+
+  @override
   String get epubEditBack => 'Terug naar lezen';
+
+  @override
   String get epubEditPreviousChapter => 'Vorig hoofdstuk';
+
+  @override
   String get epubEditNextChapter => 'Volgend hoofdstuk';
+
+  @override
   String get epubEditChecking => 'Controleren of dit boek kan worden bewerkt…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Voeg het boek toe aan de bibliotheek om het te bewerken.';
+
+  @override
   String get epubEditProtected =>
       'Dit boek is beveiligd (DRM): het kan niet worden bewerkt.';
+
+  @override
   String get epubEditSigned =>
-      'Dit boek is ondertekend door de uitgever: een wijziging zou de handtekening verbreken.';
+      'Dit boek is ondertekend door de uitgever: een wijziging zou de '
+      'handtekening verbreken.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Het bestand van dit boek is zo opgebouwd dat het niet veilig kan worden herschreven.';
+      'Het bestand van dit boek is zo opgebouwd dat het niet veilig kan '
+      'worden herschreven.';
+
+  @override
   String get epubEditNotABook => 'Dit bestand is geen EPUB-boek.';
+
+  @override
   String get epubEditUnreadable =>
       'Dit boek kon niet worden gelezen om het te controleren.';
+
+  @override
   String epubEditLocked(String reason) => 'Alleen-lezen: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Dit hoofdstuk kan niet worden bewerkt: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Geen wijzigingen'
       : count == 1
       ? '1 alinea gewijzigd'
       : '$count alinea’s gewijzigd';
+
+  @override
   String get epubEditDraftKept => 'Concept bewaard op dit apparaat';
+
+  @override
   String epubEditStrip(int count) =>
       count == 1 ? '1 alinea om op te slaan' : '$count alinea’s om op te slaan';
+
+  @override
   String get epubEditStripMerged =>
-      'Het boek is gewijzigd nadat je deze wijzigingen schreef. Ze zijn opnieuw toegepast waar de tekst hetzelfde is.';
+      'Het boek is gewijzigd nadat je deze wijzigingen schreef. Ze zijn '
+      'opnieuw toegepast waar de tekst hetzelfde is.';
+
+  @override
   String get epubEditContinue => 'Verder bewerken';
+
+  @override
   String get epubEditDiscard => 'Verwerpen';
+
+  @override
   String get epubEditDiscardTitle => 'De wijzigingen verwerpen?';
+
+  @override
   String get epubEditDiscardBody =>
-      'De niet-opgeslagen wijzigingen in dit boek gaan verloren. Dit kan niet ongedaan worden gemaakt.';
+      'De niet-opgeslagen wijzigingen in dit boek gaan verloren. Dit kan niet '
+      'ongedaan worden gemaakt.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count == 1
       ? '1 van je alinea’s kon niet in het gewijzigde boek worden geplaatst'
-      : '$count van je alinea’s konden niet in het gewijzigde boek worden geplaatst';
+      : '$count van je alinea’s konden niet in het gewijzigde boek worden '
+            'geplaatst';
+
+  @override
   String get epubEditShow => 'Tonen';
+
+  @override
   String get epubEditUnplacedTitle =>
       'Alinea’s die niet konden worden geplaatst';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Het boek is gewijzigd nadat je deze schreef. Ze blijven hier bewaard tot je ze op hun plek zet of negeert.';
+      'Het boek is gewijzigd nadat je deze schreef. Ze blijven hier bewaard '
+      'tot je ze op hun plek zet of negeert.';
+
+  @override
   String get epubEditCopy => 'Kopiëren';
+
+  @override
   String get epubEditDismiss => 'Negeren';
+
+  @override
   String get epubEditBookChanged =>
-      'Het boek is op schijf gewijzigd sinds het werd geopend. Het wordt opnieuw gelezen.';
+      'Het boek is op schijf gewijzigd sinds het werd geopend. Het wordt '
+      'opnieuw gelezen.';
+
+  @override
   String get epubEditLoadFailed =>
       'Dit hoofdstuk kon niet worden geopend om te bewerken.';
+
+  @override
   String epubEditEditorLabel(String chapter) => '$chapter bewerken';
+
+  @override
   String get epubEditLineBreak => 'Regeleinde in de alinea';
+
+  @override
   String get epubEditNewParagraph => 'Nieuwe alinea';
   @override
   String get epubShowControlsHint => 'Bediening tonen';

@@ -451,51 +451,122 @@ final class BasqueStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Liburu honetarako gehiago';
 
+  @override
   String get epubEditAction => 'Editatu testua';
+
+  @override
   String get epubEditFromHere => 'Editatu hemendik';
+
+  @override
   String get epubEditBack => 'Itzuli irakurtzera';
+
+  @override
   String get epubEditPreviousChapter => 'Aurreko kapitulua';
+
+  @override
   String get epubEditNextChapter => 'Hurrengo kapitulua';
+
+  @override
   String get epubEditChecking => 'Liburu hau edita daitekeen egiaztatzen…';
+
+  @override
   String get epubEditNeedsLibrary => 'Gehitu liburua liburutegira editatzeko.';
+
+  @override
   String get epubEditProtected =>
       'Liburu hau babestuta dago (DRM): ezin da editatu.';
+
+  @override
   String get epubEditSigned =>
-      'Liburu hau argitaratzaileak sinatu du: aldaketa batek sinadura hautsiko luke.';
+      'Liburu hau argitaratzaileak sinatu du: aldaketa batek sinadura '
+      'hautsiko luke.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Liburu honen fitxategia era horretan dago eraikita, ezin da segurtasunez berridatzi.';
+      'Liburu honen fitxategia era horretan dago eraikita, ezin da '
+      'segurtasunez berridatzi.';
+
+  @override
   String get epubEditNotABook => 'Fitxategi hau ez da EPUB liburu bat.';
+
+  @override
   String get epubEditUnreadable =>
       'Liburu hau ezin izan da irakurri egiaztatzeko.';
+
+  @override
   String epubEditLocked(String reason) => 'Irakurtzeko soilik: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Kapitulu hau ezin da editatu: $reason';
+
+  @override
   String epubEditChanged(int count) =>
       count == 0 ? 'Aldaketarik ez' : '$count paragrafo aldatu';
+
+  @override
   String get epubEditDraftKept => 'Zirriborroa gailu honetan gorde da';
+
+  @override
   String epubEditStrip(int count) => '$count paragrafo gordetzeko';
+
+  @override
   String get epubEditStripMerged =>
-      'Liburua aldatu egin da aldaketa horiek idatzi ondoren. Berriro aplikatu dira testua berdina den lekuetan.';
+      'Liburua aldatu egin da aldaketa horiek idatzi ondoren. Berriro '
+      'aplikatu dira testua berdina den lekuetan.';
+
+  @override
   String get epubEditContinue => 'Jarraitu editatzen';
+
+  @override
   String get epubEditDiscard => 'Baztertu';
+
+  @override
   String get epubEditDiscardTitle => 'Aldaketak baztertu?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Liburu honetako gorde gabeko aldaketak galdu egingo dira. Ezin da desegin.';
+      'Liburu honetako gorde gabeko aldaketak galdu egingo dira. Ezin da '
+      'desegin.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count == 1
       ? '1 paragrafo ezin izan da aldatutako liburuan kokatu'
       : '$count paragrafo ezin izan dira aldatutako liburuan kokatu';
+
+  @override
   String get epubEditShow => 'Erakutsi';
+
+  @override
   String get epubEditUnplacedTitle => 'Kokatu ezin izan diren paragrafoak';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Liburua aldatu egin da horiek idatzi ondoren. Hemen gordetzen dira, dagozkien lekuan jarri edo baztertu arte.';
+      'Liburua aldatu egin da horiek idatzi ondoren. Hemen gordetzen dira, '
+      'dagozkien lekuan jarri edo baztertu arte.';
+
+  @override
   String get epubEditCopy => 'Kopiatu';
+
+  @override
   String get epubEditDismiss => 'Baztertu';
+
+  @override
   String get epubEditBookChanged =>
-      'Liburua aldatu egin da diskoan irekitzeko garaitik. Berriro irakurtzen ari da.';
+      'Liburua aldatu egin da diskoan irekitzeko garaitik. Berriro irakurtzen '
+      'ari da.';
+
+  @override
   String get epubEditLoadFailed =>
       'Kapitulu hau ezin izan da editatzeko ireki.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Editatzen: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Lerro-jauzia paragrafoan';
+
+  @override
   String get epubEditNewParagraph => 'Paragrafo berria';
   @override
   String get epubShowControlsHint => 'Erakutsi kontrolak';

@@ -446,56 +446,125 @@ final class EstonianStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Veel selle raamatu jaoks';
 
+  @override
   String get epubEditAction => 'Redigeeri teksti';
+
+  @override
   String get epubEditFromHere => 'Redigeeri siit alates';
+
+  @override
   String get epubEditBack => 'Tagasi lugemise juurde';
+
+  @override
   String get epubEditPreviousChapter => 'Eelmine peatükk';
+
+  @override
   String get epubEditNextChapter => 'Järgmine peatükk';
+
+  @override
   String get epubEditChecking =>
       'Kontrollitakse, kas seda raamatut saab redigeerida…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Raamatu redigeerimiseks lisa see kogusse.';
+
+  @override
   String get epubEditProtected =>
       'See raamat on kaitstud (DRM): seda ei saa redigeerida.';
+
+  @override
   String get epubEditSigned =>
       'See raamat on kirjastaja allkirjastatud: muudatus rikuks allkirja.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Selle raamatu fail on ehitatud nii, et seda ei saa turvaliselt ümber kirjutada.';
+      'Selle raamatu fail on ehitatud nii, et seda ei saa turvaliselt ümber '
+      'kirjutada.';
+
+  @override
   String get epubEditNotABook => 'See fail ei ole EPUB-raamat.';
+
+  @override
   String get epubEditUnreadable =>
       'Seda raamatut ei õnnestunud kontrollimiseks lugeda.';
+
+  @override
   String epubEditLocked(String reason) => 'Ainult lugemiseks: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Seda peatükki ei saa redigeerida: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Muudatusi pole'
       : count == 1
       ? '1 lõik muudetud'
       : '$count lõiku muudetud';
+
+  @override
   String get epubEditDraftKept => 'Mustand salvestatud sellesse seadmesse';
+
+  @override
   String epubEditStrip(int count) =>
       count == 1 ? '1 lõik salvestamata' : '$count lõiku salvestamata';
+
+  @override
   String get epubEditStripMerged =>
-      'Raamat muutus pärast seda, kui sa need muudatused kirjutasid. Neid rakendati uuesti seal, kus tekst on sama.';
+      'Raamat muutus pärast seda, kui sa need muudatused kirjutasid. Neid '
+      'rakendati uuesti seal, kus tekst on sama.';
+
+  @override
   String get epubEditContinue => 'Jätka redigeerimist';
+
+  @override
   String get epubEditDiscard => 'Loobu';
+
+  @override
   String get epubEditDiscardTitle => 'Kas loobuda muudatustest?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Selle raamatu salvestamata muudatused lähevad kaotsi. Seda ei saa tagasi võtta.';
+      'Selle raamatu salvestamata muudatused lähevad kaotsi. Seda ei saa '
+      'tagasi võtta.';
+
+  @override
   String epubEditUnplacedBanner(int count) =>
       '$count sinu lõiku ei õnnestunud muudetud raamatus paigutada';
+
+  @override
   String get epubEditShow => 'Kuva';
+
+  @override
   String get epubEditUnplacedTitle => 'Lõigud, mida ei õnnestunud paigutada';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Raamat muutus pärast nende kirjutamist. Need hoitakse siin, kuni paned need õigesse kohta või loobud neist.';
+      'Raamat muutus pärast nende kirjutamist. Need hoitakse siin, kuni paned '
+      'need õigesse kohta või loobud neist.';
+
+  @override
   String get epubEditCopy => 'Kopeeri';
+
+  @override
   String get epubEditDismiss => 'Aldesta';
+
+  @override
   String get epubEditBookChanged =>
       'Raamat muutus kettal pärast avamist. Seda loetakse uuesti.';
+
+  @override
   String get epubEditLoadFailed =>
       'Seda peatükki ei õnnestunud redigeerimiseks avada.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Redigeeritakse: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Reavahetus lõigus';
+
+  @override
   String get epubEditNewParagraph => 'Uus lõik';
   @override
   String get epubShowControlsHint => 'Näita juhtnuppe';

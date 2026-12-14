@@ -415,39 +415,104 @@ final class ChineseStrings extends Strings {
   @override
   String get epubMoreTooltip => '本书的更多操作';
 
+  @override
   String get epubEditAction => '编辑文本';
+
+  @override
   String get epubEditFromHere => '从这里开始编辑';
+
+  @override
   String get epubEditBack => '返回阅读';
+
+  @override
   String get epubEditPreviousChapter => '上一章';
+
+  @override
   String get epubEditNextChapter => '下一章';
+
+  @override
   String get epubEditChecking => '正在检查这本书是否可以编辑…';
+
+  @override
   String get epubEditNeedsLibrary => '请将这本书添加到资料库后再编辑。';
+
+  @override
   String get epubEditProtected => '这本书受保护（DRM）：无法编辑。';
+
+  @override
   String get epubEditSigned => '这本书由出版方签名：任何更改都会破坏签名。';
+
+  @override
   String get epubEditUnsupportedZip => '这本书的文件结构无法安全地重新写入。';
+
+  @override
   String get epubEditNotABook => '此文件不是 EPUB 图书。';
+
+  @override
   String get epubEditUnreadable => '无法读取这本书以进行检查。';
+
+  @override
   String epubEditLocked(String reason) => '只读：$reason';
+
+  @override
   String epubEditChapterLocked(String reason) => '此章无法编辑：$reason';
+
+  @override
   String epubEditChanged(int count) => count == 0 ? '没有更改' : '已更改 $count 段';
+
+  @override
   String get epubEditDraftKept => '草稿已保存在此设备上';
+
+  @override
   String epubEditStrip(int count) => '$count 段待保存';
+
+  @override
   String get epubEditStripMerged => '你写下这些更改之后，这本书发生了变化。在文本相同的位置，更改已重新应用。';
+
+  @override
   String get epubEditContinue => '继续编辑';
+
+  @override
   String get epubEditDiscard => '放弃';
+
+  @override
   String get epubEditDiscardTitle => '放弃更改？';
+
+  @override
   String get epubEditDiscardBody => '这本书中尚未保存的更改将丢失。此操作无法撤销。';
+
+  @override
   String epubEditUnplacedBanner(int count) => '有 $count 段无法放入已更改的书中';
+
+  @override
   String get epubEditShow => '显示';
+
+  @override
   String get epubEditUnplacedTitle => '无法放置的段落';
+
+  @override
   String get epubEditUnplacedBody =>
       '你写下这些段落之后，这本书发生了变化。它们会保存在这里，直到你将其放到合适的位置或忽略它们。';
+
+  @override
   String get epubEditCopy => '复制';
+
+  @override
   String get epubEditDismiss => '忽略';
+
+  @override
   String get epubEditBookChanged => '这本书自打开后在磁盘上发生了变化，正在重新读取。';
+
+  @override
   String get epubEditLoadFailed => '无法打开此章进行编辑。';
+
+  @override
   String epubEditEditorLabel(String chapter) => '正在编辑 $chapter';
+
+  @override
   String get epubEditLineBreak => '段内换行';
+
+  @override
   String get epubEditNewParagraph => '新段落';
   @override
   String get epubShowControlsHint => '显示控制栏';

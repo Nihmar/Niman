@@ -451,27 +451,56 @@ final class SlovakStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Ďalšie pre túto knihu';
 
+  @override
   String get epubEditAction => 'Upraviť text';
+
+  @override
   String get epubEditFromHere => 'Upraviť odtiaľto';
+
+  @override
   String get epubEditBack => 'Späť na čítanie';
+
+  @override
   String get epubEditPreviousChapter => 'Predchádzajúca kapitola';
+
+  @override
   String get epubEditNextChapter => 'Ďalšia kapitola';
+
+  @override
   String get epubEditChecking =>
       'Kontroluje sa, či sa táto kniha dá upravovať…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Pridajte knihu do knižnice, aby ste ju mohli upravovať.';
+
+  @override
   String get epubEditProtected =>
       'Táto kniha je chránená (DRM): nedá sa upravovať.';
+
+  @override
   String get epubEditSigned =>
       'Táto kniha je podpísaná vydavateľom: zmena by podpis porušila.';
+
+  @override
   String get epubEditUnsupportedZip =>
       'Súbor tejto knihy je zostavený tak, že ho nemožno bezpečne prepísať.';
+
+  @override
   String get epubEditNotABook => 'Tento súbor nie je kniha vo formáte EPUB.';
+
+  @override
   String get epubEditUnreadable =>
       'Túto knihu sa nepodarilo prečítať, aby sa dala skontrolovať.';
+
+  @override
   String epubEditLocked(String reason) => 'Iba na čítanie: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Túto kapitolu nemožno upravovať: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Žiadne zmeny'
       : count == 1
@@ -479,36 +508,74 @@ final class SlovakStrings extends Strings {
       : count >= 2 && count <= 4
       ? '$count zmenené odseky'
       : '$count zmenených odsekov';
+
+  @override
   String get epubEditDraftKept => 'Koncept uložený v tomto zariadení';
+
+  @override
   String epubEditStrip(int count) => count == 1
       ? 'Na uloženie: $count odsek'
       : count >= 2 && count <= 4
       ? 'Na uloženie: $count odseky'
       : 'Na uloženie: $count odsekov';
+
+  @override
   String get epubEditStripMerged =>
-      'Kniha sa zmenila po tom, čo ste napísali tieto zmeny. Použili sa znova tam, kde je text rovnaký.';
+      'Kniha sa zmenila po tom, čo ste napísali tieto zmeny. Použili sa znova '
+      'tam, kde je text rovnaký.';
+
+  @override
   String get epubEditContinue => 'Pokračovať v úpravách';
+
+  @override
   String get epubEditDiscard => 'Zahodiť';
+
+  @override
   String get epubEditDiscardTitle => 'Zahodiť zmeny?';
+
+  @override
   String get epubEditDiscardBody =>
       'Neuložené zmeny v tejto knihe sa stratia. Nedá sa to vrátiť späť.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count == 1
       ? 'Do zmenenej knihy sa nepodarilo umiestniť $count váš odsek'
       : count >= 2 && count <= 4
       ? 'Do zmenenej knihy sa nepodarilo umiestniť $count vaše odseky'
       : 'Do zmenenej knihy sa nepodarilo umiestniť $count vašich odsekov';
+
+  @override
   String get epubEditShow => 'Zobraziť';
+
+  @override
   String get epubEditUnplacedTitle => 'Odseky, ktoré sa nepodarilo umiestniť';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Kniha sa zmenila po tom, čo ste ich napísali. Ostávajú tu, kým ich nedáte na správne miesto alebo ich nezavriete.';
+      'Kniha sa zmenila po tom, čo ste ich napísali. Ostávajú tu, kým ich '
+      'nedáte na správne miesto alebo ich nezavriete.';
+
+  @override
   String get epubEditCopy => 'Kopírovať';
+
+  @override
   String get epubEditDismiss => 'Odhodiť';
+
+  @override
   String get epubEditBookChanged =>
       'Kniha sa na disku zmenila od jej otvorenia. Číta sa znova.';
+
+  @override
   String get epubEditLoadFailed =>
       'Túto kapitolu sa nepodarilo otvoriť na úpravy.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Úpravy: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Zalomenie riadka v odseku';
+
+  @override
   String get epubEditNewParagraph => 'Nový odsek';
   @override
   String get epubShowControlsHint => 'Zobraziť ovládacie prvky';

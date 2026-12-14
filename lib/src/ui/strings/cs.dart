@@ -449,26 +449,55 @@ final class CzechStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Další akce pro tuto knihu';
 
+  @override
   String get epubEditAction => 'Upravit text';
+
+  @override
   String get epubEditFromHere => 'Upravit odsud';
+
+  @override
   String get epubEditBack => 'Zpět ke čtení';
+
+  @override
   String get epubEditPreviousChapter => 'Předchozí kapitola';
+
+  @override
   String get epubEditNextChapter => 'Další kapitola';
+
+  @override
   String get epubEditChecking => 'Kontroluje se, zda lze tuto knihu upravovat…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Přidejte knihu do knihovny, abyste ji mohli upravovat.';
+
+  @override
   String get epubEditProtected =>
       'Tato kniha je chráněná (DRM): nelze ji upravovat.';
+
+  @override
   String get epubEditSigned =>
       'Tato kniha je podepsaná nakladatelem: změna by podpis porušila.';
+
+  @override
   String get epubEditUnsupportedZip =>
       'Soubor této knihy je sestaven tak, že jej nelze bezpečně přepsat.';
+
+  @override
   String get epubEditNotABook => 'Tento soubor není kniha EPUB.';
+
+  @override
   String get epubEditUnreadable =>
       'Tuto knihu se nepodařilo přečíst, aby šla zkontrolovat.';
+
+  @override
   String epubEditLocked(String reason) => 'Pouze pro čtení: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Tuto kapitolu nelze upravovat: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Žádné změny'
       : count == 1
@@ -476,36 +505,74 @@ final class CzechStrings extends Strings {
       : count >= 2 && count <= 4
       ? '$count změněné odstavce'
       : '$count změněných odstavců';
+
+  @override
   String get epubEditDraftKept => 'Koncept uložený v tomto zařízení';
+
+  @override
   String epubEditStrip(int count) => count == 1
       ? 'K uložení: $count odstavec'
       : count >= 2 && count <= 4
       ? 'K uložení: $count odstavce'
       : 'K uložení: $count odstavců';
+
+  @override
   String get epubEditStripMerged =>
-      'Kniha se změnila poté, co jste tyto změny napsali. Použily se znovu tam, kde je text stejný.';
+      'Kniha se změnila poté, co jste tyto změny napsali. Použily se znovu '
+      'tam, kde je text stejný.';
+
+  @override
   String get epubEditContinue => 'Pokračovat v úpravách';
+
+  @override
   String get epubEditDiscard => 'Zahodit';
+
+  @override
   String get epubEditDiscardTitle => 'Zahodit změny?';
+
+  @override
   String get epubEditDiscardBody =>
       'Neuložené změny v této knize budou ztraceny. Nelze to vrátit zpět.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count == 1
       ? 'Do změněné knihy se nepodařilo umístit $count váš odstavec'
       : count >= 2 && count <= 4
       ? 'Do změněné knihy se nepodařilo umístit $count vaše odstavce'
       : 'Do změněné knihy se nepodařilo umístit $count vašich odstavců';
+
+  @override
   String get epubEditShow => 'Zobrazit';
+
+  @override
   String get epubEditUnplacedTitle => 'Odstavce, které se nepodařilo umístit';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Kniha se změnila poté, co jste je napsali. Zůstávají tady, dokud je nedáte na správné místo nebo je nezavřete.';
+      'Kniha se změnila poté, co jste je napsali. Zůstávají tady, dokud je '
+      'nedáte na správné místo nebo je nezavřete.';
+
+  @override
   String get epubEditCopy => 'Kopírovat';
+
+  @override
   String get epubEditDismiss => 'Zavřít';
+
+  @override
   String get epubEditBookChanged =>
       'Kniha se na disku změnila od jejího otevření. Čte se znovu.';
+
+  @override
   String get epubEditLoadFailed =>
       'Tuto kapitolu se nepodařilo otevřít k úpravám.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Úpravy: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Zalomení řádku v odstavci';
+
+  @override
   String get epubEditNewParagraph => 'Nový odstavec';
   @override
   String get epubShowControlsHint => 'Zobrazit ovládací prvky';

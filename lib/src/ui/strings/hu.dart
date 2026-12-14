@@ -451,51 +451,119 @@ final class HungarianStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Továbbiak ehhez a könyvhöz';
 
+  @override
   String get epubEditAction => 'Szöveg szerkesztése';
+
+  @override
   String get epubEditFromHere => 'Szerkesztés innen';
+
+  @override
   String get epubEditBack => 'Vissza az olvasáshoz';
+
+  @override
   String get epubEditPreviousChapter => 'Előző fejezet';
+
+  @override
   String get epubEditNextChapter => 'Következő fejezet';
+
+  @override
   String get epubEditChecking =>
       'Annak ellenőrzése, hogy a könyv szerkeszthető-e…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'A szerkesztéshez add hozzá a könyvet a könyvtárhoz.';
+
+  @override
   String get epubEditProtected => 'Ez a könyv védett (DRM): nem szerkeszthető.';
+
+  @override
   String get epubEditSigned =>
       'Ezt a könyvet a kiadó aláírta: egy módosítás megtörné az aláírást.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Ennek a könyvnek a fájlja úgy épül fel, hogy nem írható át biztonságosan.';
+      'Ennek a könyvnek a fájlja úgy épül fel, hogy nem írható át '
+      'biztonságosan.';
+
+  @override
   String get epubEditNotABook => 'Ez a fájl nem EPUB-könyv.';
+
+  @override
   String get epubEditUnreadable =>
       'Ezt a könyvet nem sikerült elolvasni az ellenőrzéshez.';
+
+  @override
   String epubEditLocked(String reason) => 'Csak olvasható: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Ez a fejezet nem szerkeszthető: $reason';
+
+  @override
   String epubEditChanged(int count) =>
       count == 0 ? 'Nincs módosítás' : '$count bekezdés módosítva';
+
+  @override
   String get epubEditDraftKept => 'Piszkozat az eszközön megőrizve';
+
+  @override
   String epubEditStrip(int count) => '$count bekezdés mentésre vár';
+
+  @override
   String get epubEditStripMerged =>
-      'A könyv megváltozott, miután megírtad ezeket a módosításokat. Ott, ahol a szöveg ugyanaz, újra alkalmaztuk őket.';
+      'A könyv megváltozott, miután megírtad ezeket a módosításokat. Ott, '
+      'ahol a szöveg ugyanaz, újra alkalmaztuk őket.';
+
+  @override
   String get epubEditContinue => 'Szerkesztés folytatása';
+
+  @override
   String get epubEditDiscard => 'Elvetés';
+
+  @override
   String get epubEditDiscardTitle => 'Elveted a módosításokat?';
+
+  @override
   String get epubEditDiscardBody =>
       'A könyv nem mentett módosításai elvesznek. Ez nem vonható vissza.';
+
+  @override
   String epubEditUnplacedBanner(int count) =>
       '$count bekezdésed nem helyezhető el a megváltozott könyvben';
+
+  @override
   String get epubEditShow => 'Megjelenítés';
+
+  @override
   String get epubEditUnplacedTitle => 'Elhelyezhetetlen bekezdések';
+
+  @override
   String get epubEditUnplacedBody =>
-      'A könyv megváltozott, miután megírtad ezeket. Itt maradnak, amíg a helyükre nem teszed őket, vagy el nem veted őket.';
+      'A könyv megváltozott, miután megírtad ezeket. Itt maradnak, amíg a '
+      'helyükre nem teszed őket, vagy el nem veted őket.';
+
+  @override
   String get epubEditCopy => 'Másolás';
+
+  @override
   String get epubEditDismiss => 'Elvetés';
+
+  @override
   String get epubEditBookChanged =>
       'A könyv megváltozott a lemezen a megnyitása óta. Újraolvassuk.';
+
+  @override
   String get epubEditLoadFailed =>
       'Ez a fejezet nem nyitható meg szerkesztésre.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Szerkesztés: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Sortörés a bekezdésben';
+
+  @override
   String get epubEditNewParagraph => 'Új bekezdés';
   @override
   String get epubShowControlsHint => 'A vezérlők megjelenítése';

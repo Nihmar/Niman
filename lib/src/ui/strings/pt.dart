@@ -453,57 +453,128 @@ final class PortugueseStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Mais para este livro';
 
+  @override
   String get epubEditAction => 'Editar texto';
+
+  @override
   String get epubEditFromHere => 'Editar a partir daqui';
+
+  @override
   String get epubEditBack => 'Voltar à leitura';
+
+  @override
   String get epubEditPreviousChapter => 'Capítulo anterior';
+
+  @override
   String get epubEditNextChapter => 'Próximo capítulo';
+
+  @override
   String get epubEditChecking => 'A verificar se este livro pode ser editado…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Adicione o livro à biblioteca para o editar.';
+
+  @override
   String get epubEditProtected =>
       'Este livro está protegido (DRM): não pode ser editado.';
+
+  @override
   String get epubEditSigned =>
-      'Este livro está assinado pela editora: uma alteração quebraria a assinatura.';
+      'Este livro está assinado pela editora: uma alteração quebraria a '
+      'assinatura.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'O ficheiro deste livro está construído de uma forma que não pode ser reescrita com segurança.';
+      'O ficheiro deste livro está construído de uma forma que não pode ser '
+      'reescrita com segurança.';
+
+  @override
   String get epubEditNotABook => 'Este ficheiro não é um livro EPUB.';
+
+  @override
   String get epubEditUnreadable =>
       'Não foi possível ler este livro para o verificar.';
+
+  @override
   String epubEditLocked(String reason) => 'Só de leitura: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Este capítulo não pode ser editado: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Sem alterações'
       : count == 1
       ? '1 parágrafo alterado'
       : '$count parágrafos alterados';
+
+  @override
   String get epubEditDraftKept => 'Rascunho guardado neste dispositivo';
+
+  @override
   String epubEditStrip(int count) =>
       count == 1 ? '1 parágrafo por guardar' : '$count parágrafos por guardar';
+
+  @override
   String get epubEditStripMerged =>
-      'O livro mudou depois de escrever estas alterações. Foram aplicadas de novo onde o texto é o mesmo.';
+      'O livro mudou depois de escrever estas alterações. Foram aplicadas de '
+      'novo onde o texto é o mesmo.';
+
+  @override
   String get epubEditContinue => 'Continuar a editar';
+
+  @override
   String get epubEditDiscard => 'Descartar';
+
+  @override
   String get epubEditDiscardTitle => 'Descartar as alterações?';
+
+  @override
   String get epubEditDiscardBody =>
-      'As alterações deste livro que não estão guardadas serão perdidas. Isto não pode ser desfeito.';
+      'As alterações deste livro que não estão guardadas serão perdidas. Isto '
+      'não pode ser desfeito.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count == 1
       ? '1 dos seus parágrafos não pôde ser colocado no livro alterado'
-      : '$count dos seus parágrafos não puderam ser colocados no livro alterado';
+      : '$count dos seus parágrafos não puderam ser colocados no livro '
+            'alterado';
+
+  @override
   String get epubEditShow => 'Mostrar';
+
+  @override
   String get epubEditUnplacedTitle =>
       'Parágrafos que não puderam ser colocados';
+
+  @override
   String get epubEditUnplacedBody =>
-      'O livro mudou depois de os escrever. Ficam guardados aqui até os pôr no sítio certo ou os dispensar.';
+      'O livro mudou depois de os escrever. Ficam guardados aqui até os pôr '
+      'no sítio certo ou os dispensar.';
+
+  @override
   String get epubEditCopy => 'Copiar';
+
+  @override
   String get epubEditDismiss => 'Dispensar';
+
+  @override
   String get epubEditBookChanged =>
       'O livro mudou no disco desde que foi aberto. Está a ser lido de novo.';
+
+  @override
   String get epubEditLoadFailed =>
       'Não foi possível abrir este capítulo para edição.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'A editar $chapter';
+
+  @override
   String get epubEditLineBreak => 'Quebra de linha no parágrafo';
+
+  @override
   String get epubEditNewParagraph => 'Novo parágrafo';
   @override
   String get epubShowControlsHint => 'Mostrar os controles';

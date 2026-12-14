@@ -455,27 +455,56 @@ final class SlovenianStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Več za to knjigo';
 
+  @override
   String get epubEditAction => 'Uredi besedilo';
+
+  @override
   String get epubEditFromHere => 'Uredi od tu';
+
+  @override
   String get epubEditBack => 'Nazaj na branje';
+
+  @override
   String get epubEditPreviousChapter => 'Prejšnje poglavje';
+
+  @override
   String get epubEditNextChapter => 'Naslednje poglavje';
+
+  @override
   String get epubEditChecking =>
       'Preverjanje, ali je to knjigo mogoče urejati…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Dodajte knjigo v knjižnico, da jo boste lahko urejali.';
+
+  @override
   String get epubEditProtected =>
       'Ta knjiga je zaščitena (DRM): je ni mogoče urejati.';
+
+  @override
   String get epubEditSigned =>
       'To knjigo je podpisal založnik: sprememba bi razbila podpis.';
+
+  @override
   String get epubEditUnsupportedZip =>
       'Datoteka te knjige je zgrajena tako, da je ni mogoče varno prepisati.';
+
+  @override
   String get epubEditNotABook => 'Ta datoteka ni knjiga EPUB.';
+
+  @override
   String get epubEditUnreadable =>
       'Te knjige ni bilo mogoče prebrati za preverjanje.';
+
+  @override
   String epubEditLocked(String reason) => 'Samo za branje: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Tega poglavja ni mogoče urejati: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Brez sprememb'
       : count % 100 == 1
@@ -485,7 +514,11 @@ final class SlovenianStrings extends Strings {
       : count % 100 == 3 || count % 100 == 4
       ? '$count spremenjeni odstavki'
       : '$count spremenjenih odstavkov';
+
+  @override
   String get epubEditDraftKept => 'Osnutek je shranjen v tej napravi';
+
+  @override
   String epubEditStrip(int count) => count % 100 == 1
       ? 'Za shranjevanje: $count odstavek'
       : count % 100 == 2
@@ -493,13 +526,27 @@ final class SlovenianStrings extends Strings {
       : count % 100 == 3 || count % 100 == 4
       ? 'Za shranjevanje: $count odstavki'
       : 'Za shranjevanje: $count odstavkov';
+
+  @override
   String get epubEditStripMerged =>
-      'Knjiga se je spremenila, potem ko ste napisali te spremembe. Znova so bile uporabljene tam, kjer je besedilo enako.';
+      'Knjiga se je spremenila, potem ko ste napisali te spremembe. Znova so '
+      'bile uporabljene tam, kjer je besedilo enako.';
+
+  @override
   String get epubEditContinue => 'Nadaljuj z urejanjem';
+
+  @override
   String get epubEditDiscard => 'Zavrzi';
+
+  @override
   String get epubEditDiscardTitle => 'Zavreči spremembe?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Neshranjene spremembe te knjige bodo izgubljene. Tega ni mogoče razveljaviti.';
+      'Neshranjene spremembe te knjige bodo izgubljene. Tega ni mogoče '
+      'razveljaviti.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count % 100 == 1
       ? 'V spremenjeno knjigo ni bilo mogoče umestiti: $count vaš odstavek'
       : count % 100 == 2
@@ -507,19 +554,40 @@ final class SlovenianStrings extends Strings {
       : count % 100 == 3 || count % 100 == 4
       ? 'V spremenjeno knjigo ni bilo mogoče umestiti: $count vaše odstavke'
       : 'V spremenjeno knjigo ni bilo mogoče umestiti: $count vaših odstavkov';
+
+  @override
   String get epubEditShow => 'Prikaži';
+
+  @override
   String get epubEditUnplacedTitle =>
       'Odstavki, ki jih ni bilo mogoče umestiti';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Knjiga se je spremenila, potem ko ste jih napisali. Hranijo se tukaj, dokler jih ne postavite na pravo mesto ali jih ne zavrnete.';
+      'Knjiga se je spremenila, potem ko ste jih napisali. Hranijo se tukaj, '
+      'dokler jih ne postavite na pravo mesto ali jih ne zavrnete.';
+
+  @override
   String get epubEditCopy => 'Kopiraj';
+
+  @override
   String get epubEditDismiss => 'Zavrni';
+
+  @override
   String get epubEditBookChanged =>
       'Knjiga se je na disku spremenila, odkar je bila odprta. Znova se bere.';
+
+  @override
   String get epubEditLoadFailed =>
       'Tega poglavja ni bilo mogoče odpreti za urejanje.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Urejanje: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Prelom vrstice v odstavku';
+
+  @override
   String get epubEditNewParagraph => 'Nov odstavek';
   @override
   String get epubShowControlsHint => 'Pokaži kontrole';

@@ -458,58 +458,131 @@ final class GermanStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Mehr zu diesem Buch';
 
+  @override
   String get epubEditAction => 'Text bearbeiten';
+
+  @override
   String get epubEditFromHere => 'Ab hier bearbeiten';
+
+  @override
   String get epubEditBack => 'Zurück zum Lesen';
+
+  @override
   String get epubEditPreviousChapter => 'Vorheriges Kapitel';
+
+  @override
   String get epubEditNextChapter => 'Nächstes Kapitel';
+
+  @override
   String get epubEditChecking =>
       'Es wird geprüft, ob dieses Buch bearbeitet werden kann…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Füge das Buch der Bibliothek hinzu, um es zu bearbeiten.';
+
+  @override
   String get epubEditProtected =>
       'Dieses Buch ist geschützt (DRM): Es kann nicht bearbeitet werden.';
+
+  @override
   String get epubEditSigned =>
-      'Dieses Buch ist vom Verlag signiert: Eine Änderung würde die Signatur ungültig machen.';
+      'Dieses Buch ist vom Verlag signiert: Eine Änderung würde die Signatur '
+      'ungültig machen.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Die Datei dieses Buches ist so aufgebaut, dass sie sich nicht sicher neu schreiben lässt.';
+      'Die Datei dieses Buches ist so aufgebaut, dass sie sich nicht sicher '
+      'neu schreiben lässt.';
+
+  @override
   String get epubEditNotABook => 'Diese Datei ist kein EPUB-Buch.';
+
+  @override
   String get epubEditUnreadable =>
       'Dieses Buch konnte zur Prüfung nicht gelesen werden.';
+
+  @override
   String epubEditLocked(String reason) => 'Schreibgeschützt: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Dieses Kapitel kann nicht bearbeitet werden: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Keine Änderungen'
       : count == 1
       ? '1 Absatz geändert'
       : '$count Absätze geändert';
+
+  @override
   String get epubEditDraftKept => 'Entwurf auf diesem Gerät gespeichert';
+
+  @override
   String epubEditStrip(int count) =>
       count == 1 ? '1 Absatz zu speichern' : '$count Absätze zu speichern';
+
+  @override
   String get epubEditStripMerged =>
-      'Das Buch hat sich geändert, nachdem du diese Änderungen geschrieben hast. Sie wurden dort erneut angewendet, wo der Text derselbe ist.';
+      'Das Buch hat sich geändert, nachdem du diese Änderungen geschrieben '
+      'hast. Sie wurden dort erneut angewendet, wo der Text derselbe ist.';
+
+  @override
   String get epubEditContinue => 'Weiter bearbeiten';
+
+  @override
   String get epubEditDiscard => 'Verwerfen';
+
+  @override
   String get epubEditDiscardTitle => 'Änderungen verwerfen?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Die nicht gespeicherten Änderungen an diesem Buch gehen verloren. Das lässt sich nicht rückgängig machen.';
+      'Die nicht gespeicherten Änderungen an diesem Buch gehen verloren. Das '
+      'lässt sich nicht rückgängig machen.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count == 1
       ? '1 deiner Absätze konnte im geänderten Buch nicht platziert werden'
-      : '$count deiner Absätze konnten im geänderten Buch nicht platziert werden';
+      : '$count deiner Absätze konnten im geänderten Buch nicht platziert '
+            'werden';
+
+  @override
   String get epubEditShow => 'Zeigen';
+
+  @override
   String get epubEditUnplacedTitle =>
       'Absätze, die nicht platziert werden konnten';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Das Buch hat sich geändert, nachdem du diese geschrieben hast. Sie werden hier aufbewahrt, bis du sie an die richtige Stelle setzt oder verwirfst.';
+      'Das Buch hat sich geändert, nachdem du diese geschrieben hast. Sie '
+      'werden hier aufbewahrt, bis du sie an die richtige Stelle setzt oder '
+      'verwirfst.';
+
+  @override
   String get epubEditCopy => 'Kopieren';
+
+  @override
   String get epubEditDismiss => 'Verwerfen';
+
+  @override
   String get epubEditBookChanged =>
-      'Das Buch hat sich seit dem Öffnen auf dem Datenträger geändert. Es wird neu gelesen.';
+      'Das Buch hat sich seit dem Öffnen auf dem Datenträger geändert. Es '
+      'wird neu gelesen.';
+
+  @override
   String get epubEditLoadFailed =>
       'Dieses Kapitel konnte nicht zur Bearbeitung geöffnet werden.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Bearbeiten: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Zeilenumbruch im Absatz';
+
+  @override
   String get epubEditNewParagraph => 'Neuer Absatz';
   @override
   String get epubShowControlsHint => 'Bedienelemente zeigen';
@@ -1259,7 +1332,8 @@ final class GermanStrings extends Strings {
   String get tagRenameMergeAction => 'Zusammenführen';
   @override
   String get tagRenameInvalid =>
-      'Ein Tag besteht aus Buchstaben, Ziffern, _ und -, mit / zwischen den Teilen';
+      'Ein Tag besteht aus Buchstaben, Ziffern, _ und -, mit / zwischen den '
+      'Teilen';
   @override
   String tagRenameDone(String tag, int notes) =>
       'In $notes Notiz(en) in #$tag umbenannt';

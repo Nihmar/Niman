@@ -449,54 +449,123 @@ final class EnglishStrings extends Strings {
   @override
   String get epubMoreTooltip => 'More for this book';
 
+  @override
   String get epubEditAction => 'Edit text';
+
+  @override
   String get epubEditFromHere => 'Edit from here';
+
+  @override
   String get epubEditBack => 'Back to reading';
+
+  @override
   String get epubEditPreviousChapter => 'Previous chapter';
+
+  @override
   String get epubEditNextChapter => 'Next chapter';
+
+  @override
   String get epubEditChecking => 'Checking whether this book can be edited…';
+
+  @override
   String get epubEditNeedsLibrary => 'Add the book to the library to edit it.';
+
+  @override
   String get epubEditProtected =>
       'This book is protected (DRM): it cannot be edited.';
+
+  @override
   String get epubEditSigned =>
-      'This book is signed by its publisher: a change would break the signature.';
+      'This book is signed by its publisher: a change would break the '
+      'signature.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'This book\'s file is built in a way that cannot be rewritten safely.';
+      "This book's file is built in a way that cannot be rewritten safely.";
+
+  @override
   String get epubEditNotABook => 'This file is not an EPUB book.';
+
+  @override
   String get epubEditUnreadable => 'This book could not be read to check it.';
+
+  @override
   String epubEditLocked(String reason) => 'Read-only: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'This chapter cannot be edited: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'No changes'
       : count == 1
       ? '1 paragraph changed'
       : '$count paragraphs changed';
+
+  @override
   String get epubEditDraftKept => 'Draft kept on this device';
+
+  @override
   String epubEditStrip(int count) =>
       count == 1 ? '1 paragraph to save' : '$count paragraphs to save';
+
+  @override
   String get epubEditStripMerged =>
-      'The book changed after you wrote these changes. They were applied again where the text is the same.';
+      'The book changed after you wrote these changes. They were applied '
+      'again where the text is the same.';
+
+  @override
   String get epubEditContinue => 'Continue editing';
+
+  @override
   String get epubEditDiscard => 'Discard';
+
+  @override
   String get epubEditDiscardTitle => 'Discard the changes?';
+
+  @override
   String get epubEditDiscardBody =>
-      'The changes to this book that are not saved will be lost. This cannot be undone.';
+      'The changes to this book that are not saved will be lost. This cannot '
+      'be undone.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count == 1
       ? '1 of your paragraphs could not be placed in the changed book'
       : '$count of your paragraphs could not be placed in the changed book';
+
+  @override
   String get epubEditShow => 'Show';
+
+  @override
   String get epubEditUnplacedTitle => 'Paragraphs that could not be placed';
+
+  @override
   String get epubEditUnplacedBody =>
-      'The book changed after you wrote these. They are kept here until you put them where they belong, or dismiss them.';
+      'The book changed after you wrote these. They are kept here until you '
+      'put them where they belong, or dismiss them.';
+
+  @override
   String get epubEditCopy => 'Copy';
+
+  @override
   String get epubEditDismiss => 'Dismiss';
+
+  @override
   String get epubEditBookChanged =>
       'The book changed on disk since it was opened. It is being read again.';
+
+  @override
   String get epubEditLoadFailed =>
       'This chapter could not be opened for editing.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Editing $chapter';
+
+  @override
   String get epubEditLineBreak => 'Line break in the paragraph';
+
+  @override
   String get epubEditNewParagraph => 'New paragraph';
   @override
   String get epubShowControlsHint => 'Show the controls';

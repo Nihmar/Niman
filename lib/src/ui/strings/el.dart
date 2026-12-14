@@ -462,59 +462,131 @@ final class GreekStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Περισσότερα για αυτό το βιβλίο';
 
+  @override
   String get epubEditAction => 'Επεξεργασία κειμένου';
+
+  @override
   String get epubEditFromHere => 'Επεξεργασία από εδώ';
+
+  @override
   String get epubEditBack => 'Επιστροφή στην ανάγνωση';
+
+  @override
   String get epubEditPreviousChapter => 'Προηγούμενο κεφάλαιο';
+
+  @override
   String get epubEditNextChapter => 'Επόμενο κεφάλαιο';
+
+  @override
   String get epubEditChecking =>
       'Έλεγχος αν αυτό το βιβλίο μπορεί να επεξεργαστεί…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Προσθέστε το βιβλίο στη βιβλιοθήκη για να το επεξεργαστείτε.';
+
+  @override
   String get epubEditProtected =>
       'Αυτό το βιβλίο είναι προστατευμένο (DRM): δεν μπορεί να επεξεργαστεί.';
+
+  @override
   String get epubEditSigned =>
-      'Αυτό το βιβλίο είναι υπογεγραμμένο από τον εκδότη: μια αλλαγή θα έσπαγε την υπογραφή.';
+      'Αυτό το βιβλίο είναι υπογεγραμμένο από τον εκδότη: μια αλλαγή θα '
+      'έσπαγε την υπογραφή.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Το αρχείο αυτού του βιβλίου είναι δομημένο με τρόπο που δεν επιτρέπει την ασφαλή επανεγγραφή του.';
+      'Το αρχείο αυτού του βιβλίου είναι δομημένο με τρόπο που δεν επιτρέπει '
+      'την ασφαλή επανεγγραφή του.';
+
+  @override
   String get epubEditNotABook => 'Αυτό το αρχείο δεν είναι βιβλίο EPUB.';
+
+  @override
   String get epubEditUnreadable =>
       'Αυτό το βιβλίο δεν ήταν δυνατό να διαβαστεί για έλεγχο.';
+
+  @override
   String epubEditLocked(String reason) => 'Μόνο για ανάγνωση: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Αυτό το κεφάλαιο δεν μπορεί να επεξεργαστεί: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Καμία αλλαγή'
       : count == 1
       ? '1 παράγραφος άλλαξε'
       : '$count παράγραφοι άλλαξαν';
+
+  @override
   String get epubEditDraftKept => 'Πρόχειρο αποθηκευμένο σε αυτή τη συσκευή';
+
+  @override
   String epubEditStrip(int count) => count == 1
       ? '1 παράγραφος προς αποθήκευση'
       : '$count παράγραφοι προς αποθήκευση';
+
+  @override
   String get epubEditStripMerged =>
-      'Το βιβλίο άλλαξε αφού γράψατε αυτές τις αλλαγές. Εφαρμόστηκαν ξανά εκεί όπου το κείμενο είναι το ίδιο.';
+      'Το βιβλίο άλλαξε αφού γράψατε αυτές τις αλλαγές. Εφαρμόστηκαν ξανά '
+      'εκεί όπου το κείμενο είναι το ίδιο.';
+
+  @override
   String get epubEditContinue => 'Συνέχεια επεξεργασίας';
+
+  @override
   String get epubEditDiscard => 'Απόρριψη';
+
+  @override
   String get epubEditDiscardTitle => 'Απόρριψη των αλλαγών;';
+
+  @override
   String get epubEditDiscardBody =>
-      'Οι αλλαγές σε αυτό το βιβλίο που δεν έχουν αποθηκευτεί θα χαθούν. Αυτό δεν μπορεί να αναιρεθεί.';
+      'Οι αλλαγές σε αυτό το βιβλίο που δεν έχουν αποθηκευτεί θα χαθούν. Αυτό '
+      'δεν μπορεί να αναιρεθεί.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count == 1
-      ? '1 από τις παραγράφους σας δεν μπόρεσε να τοποθετηθεί στο αλλαγμένο βιβλίο'
-      : '$count από τις παραγράφους σας δεν μπόρεσαν να τοποθετηθούν στο αλλαγμένο βιβλίο';
+      ? '1 από τις παραγράφους σας δεν μπόρεσε να τοποθετηθεί στο αλλαγμένο '
+            'βιβλίο'
+      : '$count από τις παραγράφους σας δεν μπόρεσαν να τοποθετηθούν στο '
+            'αλλαγμένο βιβλίο';
+
+  @override
   String get epubEditShow => 'Εμφάνιση';
+
+  @override
   String get epubEditUnplacedTitle =>
       'Παράγραφοι που δεν μπόρεσαν να τοποθετηθούν';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Το βιβλίο άλλαξε αφού τις γράψατε. Διατηρούνται εδώ μέχρι να τις βάλετε εκεί που ανήκουν ή να τις απορρίψετε.';
+      'Το βιβλίο άλλαξε αφού τις γράψατε. Διατηρούνται εδώ μέχρι να τις '
+      'βάλετε εκεί που ανήκουν ή να τις απορρίψετε.';
+
+  @override
   String get epubEditCopy => 'Αντιγραφή';
+
+  @override
   String get epubEditDismiss => 'Απόρριψη';
+
+  @override
   String get epubEditBookChanged =>
       'Το βιβλίο άλλαξε στον δίσκο από τότε που άνοιξε. Διαβάζεται ξανά.';
+
+  @override
   String get epubEditLoadFailed =>
       'Αυτό το κεφάλαιο δεν ήταν δυνατό να ανοιχτεί για επεξεργασία.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Επεξεργασία: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Αλλαγή γραμμής στην παράγραφο';
+
+  @override
   String get epubEditNewParagraph => 'Νέα παράγραφος';
   @override
   String get epubShowControlsHint => 'Εμφάνιση των χειριστηρίων';
@@ -1277,7 +1349,8 @@ final class GreekStrings extends Strings {
   String get tagRenameMergeAction => 'Συγχώνευση';
   @override
   String get tagRenameInvalid =>
-      'Μια ετικέτα αποτελείται από γράμματα, ψηφία, _ και -, με / ανάμεσα στα μέρη';
+      'Μια ετικέτα αποτελείται από γράμματα, ψηφία, _ και -, με / ανάμεσα στα '
+      'μέρη';
   @override
   String tagRenameDone(String tag, int notes) =>
       'Μετονομάστηκε σε #$tag σε $notes σημείωση(-εις)';

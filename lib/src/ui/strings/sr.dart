@@ -452,43 +452,90 @@ final class SerbianStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Више за ову књигу';
 
+  @override
   String get epubEditAction => 'Уреди текст';
+
+  @override
   String get epubEditFromHere => 'Уреди одавде';
+
+  @override
   String get epubEditBack => 'Назад на читање';
+
+  @override
   String get epubEditPreviousChapter => 'Претходно поглавље';
+
+  @override
   String get epubEditNextChapter => 'Следеће поглавље';
+
+  @override
   String get epubEditChecking =>
       'Проверава се да ли ова књига може да се уређује…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Додајте књигу у библиотеку да бисте је уређивали.';
+
+  @override
   String get epubEditProtected =>
       'Ова књига је заштићена (DRM): не може да се уређује.';
+
+  @override
   String get epubEditSigned =>
       'Ову књигу је потписао издавач: измена би нарушила потпис.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Датотека ове књиге је направљена тако да не може безбедно да се препише.';
+      'Датотека ове књиге је направљена тако да не може безбедно да се '
+      'препише.';
+
+  @override
   String get epubEditNotABook => 'Ова датотека није EPUB књига.';
+
+  @override
   String get epubEditUnreadable =>
       'Ова књига није могла да се прочита ради провере.';
+
+  @override
   String epubEditLocked(String reason) => 'Само за читање: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Ово поглавље не може да се уређује: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Нема измена'
       : count % 10 == 1 && count % 100 != 11
       ? 'Измењено: $count пасус'
       : 'Измењено: $count пасуса';
+
+  @override
   String get epubEditDraftKept => 'Нацрт је сачуван на овом уређају';
+
+  @override
   String epubEditStrip(int count) => count % 10 == 1 && count % 100 != 11
       ? 'Несачувано: $count пасус'
       : 'Несачувано: $count пасуса';
+
+  @override
   String get epubEditStripMerged =>
-      'Књига је измењена након што сте написали ове измене. Примењене су поново тамо где је текст исти.';
+      'Књига је измењена након што сте написали ове измене. Примењене су '
+      'поново тамо где је текст исти.';
+
+  @override
   String get epubEditContinue => 'Настави уређивање';
+
+  @override
   String get epubEditDiscard => 'Одбаци';
+
+  @override
   String get epubEditDiscardTitle => 'Одбацити измене?';
+
+  @override
   String get epubEditDiscardBody =>
       'Несачуване измене ове књиге биће изгубљене. Ово не може да се поништи.';
+
+  @override
   String epubEditUnplacedBanner(int count) =>
       count % 10 == 1 && count % 100 != 11
       ? '$count ваш пасус није могао да буде смештен у измењену књигу'
@@ -497,18 +544,39 @@ final class SerbianStrings extends Strings {
             (count % 100 < 12 || count % 100 > 14)
       ? '$count ваша пасуса нису могла да буду смештена у измењену књигу'
       : '$count ваших пасуса није могло да буде смештено у измењену књигу';
+
+  @override
   String get epubEditShow => 'Прикажи';
+
+  @override
   String get epubEditUnplacedTitle => 'Пасуси који нису могли да буду смештени';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Књига је измењена након што сте их написали. Чувају се овде док их не сместите на право место или не одбаците.';
+      'Књига је измењена након што сте их написали. Чувају се овде док их не '
+      'сместите на право место или не одбаците.';
+
+  @override
   String get epubEditCopy => 'Копирај';
+
+  @override
   String get epubEditDismiss => 'Одбаци';
+
+  @override
   String get epubEditBookChanged =>
       'Књига је измењена на диску откако је отворена. Поново се чита.';
+
+  @override
   String get epubEditLoadFailed =>
       'Ово поглавље није могло да се отвори за уређивање.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Уређивање: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Прелом реда у пасусу';
+
+  @override
   String get epubEditNewParagraph => 'Нов пасус';
   @override
   String get epubShowControlsHint => 'Прикажи контроле';

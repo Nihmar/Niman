@@ -449,56 +449,125 @@ final class FinnishStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Lisää tälle kirjalle';
 
+  @override
   String get epubEditAction => 'Muokkaa tekstiä';
+
+  @override
   String get epubEditFromHere => 'Muokkaa tästä alkaen';
+
+  @override
   String get epubEditBack => 'Takaisin lukemiseen';
+
+  @override
   String get epubEditPreviousChapter => 'Edellinen luku';
+
+  @override
   String get epubEditNextChapter => 'Seuraava luku';
+
+  @override
   String get epubEditChecking => 'Tarkistetaan, voiko tätä kirjaa muokata…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Lisää kirja kirjastoon muokataksesi sitä.';
+
+  @override
   String get epubEditProtected =>
       'Tämä kirja on suojattu (DRM): sitä ei voi muokata.';
+
+  @override
   String get epubEditSigned =>
-      'Tämän kirjan on allekirjoittanut sen julkaisija: muutos rikkoisi allekirjoituksen.';
+      'Tämän kirjan on allekirjoittanut sen julkaisija: muutos rikkoisi '
+      'allekirjoituksen.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Tämän kirjan tiedosto on rakennettu tavalla, jota ei voi kirjoittaa uudelleen turvallisesti.';
+      'Tämän kirjan tiedosto on rakennettu tavalla, jota ei voi kirjoittaa '
+      'uudelleen turvallisesti.';
+
+  @override
   String get epubEditNotABook => 'Tämä tiedosto ei ole EPUB-kirja.';
+
+  @override
   String get epubEditUnreadable =>
       'Tätä kirjaa ei voitu lukea tarkistusta varten.';
+
+  @override
   String epubEditLocked(String reason) => 'Vain luku: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Tätä lukua ei voi muokata: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Ei muutoksia'
       : count == 1
       ? '1 kappale muutettu'
       : '$count kappaletta muutettu';
+
+  @override
   String get epubEditDraftKept => 'Luonnos tallennettu tälle laitteelle';
+
+  @override
   String epubEditStrip(int count) => count == 1
       ? '1 kappale odottaa tallennusta'
       : '$count kappaletta odottaa tallennusta';
+
+  @override
   String get epubEditStripMerged =>
-      'Kirja muuttui sen jälkeen, kun kirjoitit nämä muutokset. Ne käytettiin uudelleen niissä kohdissa, joissa teksti on sama.';
+      'Kirja muuttui sen jälkeen, kun kirjoitit nämä muutokset. Ne käytettiin '
+      'uudelleen niissä kohdissa, joissa teksti on sama.';
+
+  @override
   String get epubEditContinue => 'Jatka muokkausta';
+
+  @override
   String get epubEditDiscard => 'Hylkää';
+
+  @override
   String get epubEditDiscardTitle => 'Hylätäänkö muutokset?';
+
+  @override
   String get epubEditDiscardBody =>
       'Tämän kirjan tallentamattomat muutokset menetetään. Tätä ei voi kumota.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count == 1
       ? 'Yhtä kappaleistasi ei voitu sijoittaa muuttuneeseen kirjaan'
       : '$count kappaleistasi ei voitu sijoittaa muuttuneeseen kirjaan';
+
+  @override
   String get epubEditShow => 'Näytä';
+
+  @override
   String get epubEditUnplacedTitle => 'Kappaleet, joita ei voitu sijoittaa';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Kirja muuttui sen jälkeen, kun kirjoitit nämä. Ne säilytetään tässä, kunnes laitat ne oikeaan paikkaan tai hylkäät ne.';
+      'Kirja muuttui sen jälkeen, kun kirjoitit nämä. Ne säilytetään tässä, '
+      'kunnes laitat ne oikeaan paikkaan tai hylkäät ne.';
+
+  @override
   String get epubEditCopy => 'Kopioi';
+
+  @override
   String get epubEditDismiss => 'Hylkää';
+
+  @override
   String get epubEditBookChanged =>
       'Kirja on muuttunut levyllä sen avaamisen jälkeen. Se luetaan uudelleen.';
+
+  @override
   String get epubEditLoadFailed => 'Tätä lukua ei voitu avata muokattavaksi.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Muokataan: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Rivinvaihto kappaleessa';
+
+  @override
   String get epubEditNewParagraph => 'Uusi kappale';
   @override
   String get epubShowControlsHint => 'Näytä hallintapainikkeet';

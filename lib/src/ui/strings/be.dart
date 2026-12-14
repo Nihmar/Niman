@@ -449,27 +449,56 @@ final class BelarusianStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Яшчэ для гэтай кнігі';
 
+  @override
   String get epubEditAction => 'Рэдагаваць тэкст';
+
+  @override
   String get epubEditFromHere => 'Рэдагаваць адсюль';
+
+  @override
   String get epubEditBack => 'Вярнуцца да чытання';
+
+  @override
   String get epubEditPreviousChapter => 'Папярэдні раздзел';
+
+  @override
   String get epubEditNextChapter => 'Наступны раздзел';
+
+  @override
   String get epubEditChecking =>
       'Правяраецца, ці можна рэдагаваць гэтую кнігу…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Дадайце кнігу ў бібліятэку, каб рэдагаваць яе.';
+
+  @override
   String get epubEditProtected =>
       'Гэтая кніга абароненая (DRM): яе нельга рэдагаваць.';
+
+  @override
   String get epubEditSigned =>
       'Гэтая кніга падпісана выдаўцом: змяненне пашкодзіць подпіс.';
+
+  @override
   String get epubEditUnsupportedZip =>
       'Файл гэтай кнігі ўладкаваны так, што яго нельга бяспечна перазапісаць.';
+
+  @override
   String get epubEditNotABook => 'Гэты файл не з’яўляецца кнігай EPUB.';
+
+  @override
   String get epubEditUnreadable =>
       'Гэтую кнігу не ўдалося прачытаць для праверкі.';
+
+  @override
   String epubEditLocked(String reason) => 'Толькі для чытання: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Гэты раздзел нельга рэдагаваць: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Няма змяненняў'
       : count % 10 == 1 && count % 100 != 11
@@ -479,7 +508,11 @@ final class BelarusianStrings extends Strings {
             (count % 100 < 12 || count % 100 > 14)
       ? 'Змянілася $count абзацы'
       : 'Змянілася $count абзацаў';
+
+  @override
   String get epubEditDraftKept => 'Чарнавік захаваны на гэтай прыладзе';
+
+  @override
   String epubEditStrip(int count) => count % 10 == 1 && count % 100 != 11
       ? 'Трэба захаваць: $count абзац'
       : count % 10 >= 2 &&
@@ -487,13 +520,26 @@ final class BelarusianStrings extends Strings {
             (count % 100 < 12 || count % 100 > 14)
       ? 'Трэба захаваць: $count абзацы'
       : 'Трэба захаваць: $count абзацаў';
+
+  @override
   String get epubEditStripMerged =>
-      'Кніга змянілася пасля таго, як вы напісалі гэтыя змены. Іх ужылі паўторна там, дзе тэкст супадае.';
+      'Кніга змянілася пасля таго, як вы напісалі гэтыя змены. Іх ужылі '
+      'паўторна там, дзе тэкст супадае.';
+
+  @override
   String get epubEditContinue => 'Працягнуць рэдагаванне';
+
+  @override
   String get epubEditDiscard => 'Адмяніць';
+
+  @override
   String get epubEditDiscardTitle => 'Адмяніць змены?';
+
+  @override
   String get epubEditDiscardBody =>
       'Незахаваныя змены гэтай кнігі будуць страчаныя. Гэта нельга адмяніць.';
+
+  @override
   String epubEditUnplacedBanner(int count) =>
       count % 10 == 1 && count % 100 != 11
       ? 'Не ўдалося змясціць у змененую кнігу: $count ваш абзац'
@@ -502,18 +548,39 @@ final class BelarusianStrings extends Strings {
             (count % 100 < 12 || count % 100 > 14)
       ? 'Не ўдалося змясціць у змененую кнігу: $count вашы абзацы'
       : 'Не ўдалося змясціць у змененую кнігу: $count вашых абзацаў';
+
+  @override
   String get epubEditShow => 'Паказаць';
+
+  @override
   String get epubEditUnplacedTitle => 'Абзацы, якія не ўдалося змясціць';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Кніга змянілася пасля таго, як вы напісалі гэта. Яны захоўваюцца тут, пакуль вы не пакладзяце іх на месца або не закрыеце.';
+      'Кніга змянілася пасля таго, як вы напісалі гэта. Яны захоўваюцца тут, '
+      'пакуль вы не пакладзяце іх на месца або не закрыеце.';
+
+  @override
   String get epubEditCopy => 'Капіяваць';
+
+  @override
   String get epubEditDismiss => 'Зачыніць';
+
+  @override
   String get epubEditBookChanged =>
       'Кніга змянілася на дыску пасля адкрыцця. Яе чытаюць нанова.';
+
+  @override
   String get epubEditLoadFailed =>
       'Не ўдалося адкрыць гэты раздзел для рэдагавання.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Рэдагаванне: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Разрыў радка ў абзацы';
+
+  @override
   String get epubEditNewParagraph => 'Новы абзац';
   @override
   String get epubShowControlsHint => 'Паказаць элементы кіравання';

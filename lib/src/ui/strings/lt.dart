@@ -450,26 +450,55 @@ final class LithuanianStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Daugiau šiai knygai';
 
+  @override
   String get epubEditAction => 'Redaguoti tekstą';
+
+  @override
   String get epubEditFromHere => 'Redaguoti nuo čia';
+
+  @override
   String get epubEditBack => 'Grįžti prie skaitymo';
+
+  @override
   String get epubEditPreviousChapter => 'Ankstesnis skyrius';
+
+  @override
   String get epubEditNextChapter => 'Kitas skyrius';
+
+  @override
   String get epubEditChecking => 'Tikrinama, ar šią knygą galima redaguoti…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Pridėkite knygą į biblioteką, kad galėtumėte ją redaguoti.';
+
+  @override
   String get epubEditProtected =>
       'Ši knyga apsaugota (DRM): jos redaguoti negalima.';
+
+  @override
   String get epubEditSigned =>
       'Šią knygą pasirašė leidėjas: pakeitimas sugadintų parašą.';
+
+  @override
   String get epubEditUnsupportedZip =>
       'Šios knygos failas sukurtas taip, kad jo negalima saugiai perrašyti.';
+
+  @override
   String get epubEditNotABook => 'Šis failas nėra EPUB knyga.';
+
+  @override
   String get epubEditUnreadable =>
       'Šios knygos nepavyko perskaityti, kad būtų galima ją patikrinti.';
+
+  @override
   String epubEditLocked(String reason) => 'Tik skaitymui: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Šio skyriaus redaguoti negalima: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Pakeitimų nėra'
       : count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
@@ -477,33 +506,71 @@ final class LithuanianStrings extends Strings {
       : count % 10 == 1
       ? '$count pastraipa pakeista'
       : '$count pastraipos pakeistos';
+
+  @override
   String get epubEditDraftKept => 'Juodraštis išsaugotas šiame įrenginyje';
+
+  @override
   String epubEditStrip(int count) =>
       count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
       ? 'Neišsaugota: $count pastraipų'
       : count % 10 == 1
       ? 'Neišsaugota: $count pastraipa'
       : 'Neišsaugota: $count pastraipos';
+
+  @override
   String get epubEditStripMerged =>
-      'Knyga pasikeitė po to, kai parašėte šiuos pakeitimus. Jie pritaikyti iš naujo ten, kur tekstas toks pat.';
+      'Knyga pasikeitė po to, kai parašėte šiuos pakeitimus. Jie pritaikyti '
+      'iš naujo ten, kur tekstas toks pat.';
+
+  @override
   String get epubEditContinue => 'Tęsti redagavimą';
+
+  @override
   String get epubEditDiscard => 'Atmesti';
+
+  @override
   String get epubEditDiscardTitle => 'Atmesti pakeitimus?';
+
+  @override
   String get epubEditDiscardBody =>
       'Neišsaugoti šios knygos pakeitimai bus prarasti. To atšaukti negalima.';
+
+  @override
   String epubEditUnplacedBanner(int count) =>
       'Pakeistoje knygoje nepavyko patalpinti jūsų pastraipų: $count';
+
+  @override
   String get epubEditShow => 'Rodyti';
+
+  @override
   String get epubEditUnplacedTitle => 'Pastraipos, kurių nepavyko patalpinti';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Knyga pasikeitė po to, kai jas parašėte. Jos laikomos čia, kol įdėsite jas į tinkamą vietą arba atmesite.';
+      'Knyga pasikeitė po to, kai jas parašėte. Jos laikomos čia, kol įdėsite '
+      'jas į tinkamą vietą arba atmesite.';
+
+  @override
   String get epubEditCopy => 'Kopijuoti';
+
+  @override
   String get epubEditDismiss => 'Atmesti';
+
+  @override
   String get epubEditBookChanged =>
       'Knyga diske pasikeitė nuo jos atidarymo. Ji skaitoma iš naujo.';
+
+  @override
   String get epubEditLoadFailed => 'Šio skyriaus nepavyko atidaryti redaguoti.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Redaguojama: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Eilutės lūžis pastraipoje';
+
+  @override
   String get epubEditNewParagraph => 'Nauja pastraipa';
   @override
   String get epubShowControlsHint => 'Rodyti valdiklius';

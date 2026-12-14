@@ -455,55 +455,125 @@ final class SwedishStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Mer för den här boken';
 
+  @override
   String get epubEditAction => 'Redigera text';
+
+  @override
   String get epubEditFromHere => 'Redigera härifrån';
+
+  @override
   String get epubEditBack => 'Tillbaka till läsning';
+
+  @override
   String get epubEditPreviousChapter => 'Föregående kapitel';
+
+  @override
   String get epubEditNextChapter => 'Nästa kapitel';
+
+  @override
   String get epubEditChecking => 'Kontrollerar om den här boken kan redigeras…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Lägg till boken i biblioteket för att redigera den.';
+
+  @override
   String get epubEditProtected =>
       'Den här boken är skyddad (DRM): den kan inte redigeras.';
+
+  @override
   String get epubEditSigned =>
-      'Den här boken är signerad av utgivaren: en ändring skulle bryta signaturen.';
+      'Den här boken är signerad av utgivaren: en ändring skulle bryta '
+      'signaturen.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Bokens fil är uppbyggd på ett sätt som gör att den inte kan skrivas om på ett säkert sätt.';
+      'Bokens fil är uppbyggd på ett sätt som gör att den inte kan skrivas om '
+      'på ett säkert sätt.';
+
+  @override
   String get epubEditNotABook => 'Den här filen är inte en EPUB-bok.';
+
+  @override
   String get epubEditUnreadable =>
       'Den här boken kunde inte läsas för att kontrolleras.';
+
+  @override
   String epubEditLocked(String reason) => 'Skrivskyddad: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Det här kapitlet kan inte redigeras: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Inga ändringar'
       : count == 1
       ? '1 stycke ändrat'
       : '$count stycken ändrade';
+
+  @override
   String get epubEditDraftKept => 'Utkast sparat på den här enheten';
+
+  @override
   String epubEditStrip(int count) =>
       count == 1 ? '1 stycke att spara' : '$count stycken att spara';
+
+  @override
   String get epubEditStripMerged =>
-      'Boken ändrades efter att du skrev de här ändringarna. De har använts igen där texten är densamma.';
+      'Boken ändrades efter att du skrev de här ändringarna. De har använts '
+      'igen där texten är densamma.';
+
+  @override
   String get epubEditContinue => 'Fortsätt redigera';
+
+  @override
   String get epubEditDiscard => 'Kasta';
+
+  @override
   String get epubEditDiscardTitle => 'Kasta ändringarna?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Ändringarna i den här boken som inte är sparade går förlorade. Det går inte att ångra.';
+      'Ändringarna i den här boken som inte är sparade går förlorade. Det går '
+      'inte att ångra.';
+
+  @override
   String epubEditUnplacedBanner(int count) =>
       '$count av dina stycken kunde inte placeras i den ändrade boken';
+
+  @override
   String get epubEditShow => 'Visa';
+
+  @override
   String get epubEditUnplacedTitle => 'Stycken som inte kunde placeras';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Boken ändrades efter att du skrev dem. De sparas här tills du lägger dem där de hör hemma eller ignorerar dem.';
+      'Boken ändrades efter att du skrev dem. De sparas här tills du lägger '
+      'dem där de hör hemma eller ignorerar dem.';
+
+  @override
   String get epubEditCopy => 'Kopiera';
+
+  @override
   String get epubEditDismiss => 'Ignorera';
+
+  @override
   String get epubEditBookChanged =>
       'Boken har ändrats på disken sedan den öppnades. Den läses om.';
+
+  @override
   String get epubEditLoadFailed =>
       'Det här kapitlet kunde inte öppnas för redigering.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Redigerar $chapter';
+
+  @override
   String get epubEditLineBreak => 'Radbrytning i stycket';
+
+  @override
   String get epubEditNewParagraph => 'Nytt stycke';
   @override
   String get epubShowControlsHint => 'Visa kontrollerna';

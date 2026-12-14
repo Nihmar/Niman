@@ -419,40 +419,105 @@ final class JapaneseStrings extends Strings {
   @override
   String get epubMoreTooltip => 'この本のその他の操作';
 
+  @override
   String get epubEditAction => 'テキストを編集';
+
+  @override
   String get epubEditFromHere => 'ここから編集';
+
+  @override
   String get epubEditBack => '読書に戻る';
+
+  @override
   String get epubEditPreviousChapter => '前の章';
+
+  @override
   String get epubEditNextChapter => '次の章';
+
+  @override
   String get epubEditChecking => 'この本を編集できるか確認しています…';
+
+  @override
   String get epubEditNeedsLibrary => '編集するには、本をライブラリに追加してください。';
+
+  @override
   String get epubEditProtected => 'この本は保護されています（DRM）：編集できません。';
+
+  @override
   String get epubEditSigned => 'この本は出版社の署名が付いています：変更すると署名が壊れます。';
+
+  @override
   String get epubEditUnsupportedZip => 'この本のファイルは、安全に書き換えられない構造になっています。';
+
+  @override
   String get epubEditNotABook => 'このファイルは EPUB の本ではありません。';
+
+  @override
   String get epubEditUnreadable => '確認のためにこの本を読み込めませんでした。';
+
+  @override
   String epubEditLocked(String reason) => '読み取り専用：$reason';
+
+  @override
   String epubEditChapterLocked(String reason) => 'この章は編集できません：$reason';
+
+  @override
   String epubEditChanged(int count) => count == 0 ? '変更なし' : '$count 段落を変更';
+
+  @override
   String get epubEditDraftKept => '下書きをこの端末に保存しました';
+
+  @override
   String epubEditStrip(int count) => '$count 段落が未保存';
+
+  @override
   String get epubEditStripMerged =>
       'この変更を書いた後に、本が更新されました。テキストが同じ箇所には、変更をもう一度適用しました。';
+
+  @override
   String get epubEditContinue => '編集を続ける';
+
+  @override
   String get epubEditDiscard => '破棄';
+
+  @override
   String get epubEditDiscardTitle => '変更を破棄しますか？';
+
+  @override
   String get epubEditDiscardBody => 'この本の未保存の変更は失われます。元に戻すことはできません。';
+
+  @override
   String epubEditUnplacedBanner(int count) => '変更された本に配置できなかった段落が $count 件あります';
+
+  @override
   String get epubEditShow => '表示';
+
+  @override
   String get epubEditUnplacedTitle => '配置できなかった段落';
+
+  @override
   String get epubEditUnplacedBody =>
       'これらを書いた後に、本が更新されました。正しい位置に戻すか、破棄するまで、ここに保管されます。';
+
+  @override
   String get epubEditCopy => 'コピー';
+
+  @override
   String get epubEditDismiss => '破棄';
+
+  @override
   String get epubEditBookChanged => 'この本は、開いた後にディスク上で変更されました。読み込み直しています。';
+
+  @override
   String get epubEditLoadFailed => 'この章を編集用に開けませんでした。';
+
+  @override
   String epubEditEditorLabel(String chapter) => '$chapter を編集中';
+
+  @override
   String get epubEditLineBreak => '段落内の改行';
+
+  @override
   String get epubEditNewParagraph => '新しい段落';
   @override
   String get epubShowControlsHint => 'コントロールを表示';

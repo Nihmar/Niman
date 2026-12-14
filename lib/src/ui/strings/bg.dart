@@ -458,58 +458,128 @@ final class BulgarianStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Още за тази книга';
 
+  @override
   String get epubEditAction => 'Редактиране на текста';
+
+  @override
   String get epubEditFromHere => 'Редактиране оттук';
+
+  @override
   String get epubEditBack => 'Обратно към четенето';
+
+  @override
   String get epubEditPreviousChapter => 'Предишна глава';
+
+  @override
   String get epubEditNextChapter => 'Следваща глава';
+
+  @override
   String get epubEditChecking =>
       'Проверява се дали тази книга може да се редактира…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Добавете книгата в библиотеката, за да я редактирате.';
+
+  @override
   String get epubEditProtected =>
       'Тази книга е защитена (DRM): не може да се редактира.';
+
+  @override
   String get epubEditSigned =>
       'Тази книга е подписана от издателя: промяна би нарушила подписа.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Файлът на тази книга е устроен по начин, който не позволява безопасно презаписване.';
+      'Файлът на тази книга е устроен по начин, който не позволява безопасно '
+      'презаписване.';
+
+  @override
   String get epubEditNotABook => 'Този файл не е книга във формат EPUB.';
+
+  @override
   String get epubEditUnreadable =>
       'Тази книга не можа да бъде прочетена, за да се провери.';
+
+  @override
   String epubEditLocked(String reason) => 'Само за четене: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Тази глава не може да се редактира: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Няма промени'
       : count == 1
       ? '$count променен абзац'
       : '$count променени абзаца';
+
+  @override
   String get epubEditDraftKept => 'Чернова, запазена на това устройство';
+
+  @override
   String epubEditStrip(int count) =>
       count == 1 ? '$count абзац за запазване' : '$count абзаца за запазване';
+
+  @override
   String get epubEditStripMerged =>
-      'Книгата е променена, след като сте написали тези промени. Те са приложени отново там, където текстът съвпада.';
+      'Книгата е променена, след като сте написали тези промени. Те са '
+      'приложени отново там, където текстът съвпада.';
+
+  @override
   String get epubEditContinue => 'Продължи редактирането';
+
+  @override
   String get epubEditDiscard => 'Откажи';
+
+  @override
   String get epubEditDiscardTitle => 'Да се откажат ли промените?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Незапазените промени в тази книга ще бъдат загубени. Това не може да се отмени.';
+      'Незапазените промени в тази книга ще бъдат загубени. Това не може да '
+      'се отмени.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count == 1
       ? '$count от вашите абзаци не можа да бъде поставен в променената книга'
-      : '$count от вашите абзаци не можаха да бъдат поставени в променената книга';
+      : '$count от вашите абзаци не можаха да бъдат поставени в променената '
+            'книга';
+
+  @override
   String get epubEditShow => 'Покажи';
+
+  @override
   String get epubEditUnplacedTitle =>
       'Абзаци, които не можаха да бъдат поставени';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Книгата е променена, след като сте написали тези абзаци. Те се пазят тук, докато ги поставите там, където им е мястото, или ги отхвърлите.';
+      'Книгата е променена, след като сте написали тези абзаци. Те се пазят '
+      'тук, докато ги поставите там, където им е мястото, или ги отхвърлите.';
+
+  @override
   String get epubEditCopy => 'Копирай';
+
+  @override
   String get epubEditDismiss => 'Отхвърли';
+
+  @override
   String get epubEditBookChanged =>
       'Книгата е променена на диска, откакто е отворена. Чете се отново.';
+
+  @override
   String get epubEditLoadFailed =>
       'Тази глава не можа да бъде отворена за редактиране.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Редактиране: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Нов ред в абзаца';
+
+  @override
   String get epubEditNewParagraph => 'Нов абзац';
   @override
   String get epubShowControlsHint => 'Покажи контролите';

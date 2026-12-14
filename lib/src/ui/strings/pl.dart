@@ -455,26 +455,56 @@ final class PolishStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Więcej dla tej książki';
 
+  @override
   String get epubEditAction => 'Edytuj tekst';
+
+  @override
   String get epubEditFromHere => 'Edytuj od tego miejsca';
+
+  @override
   String get epubEditBack => 'Wróć do czytania';
+
+  @override
   String get epubEditPreviousChapter => 'Poprzedni rozdział';
+
+  @override
   String get epubEditNextChapter => 'Następny rozdział';
+
+  @override
   String get epubEditChecking => 'Sprawdzanie, czy tę książkę można edytować…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Dodaj książkę do biblioteki, aby ją edytować.';
+
+  @override
   String get epubEditProtected =>
       'Ta książka jest chroniona (DRM): nie można jej edytować.';
+
+  @override
   String get epubEditSigned =>
       'Ta książka jest podpisana przez wydawcę: zmiana zniszczyłaby podpis.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Plik tej książki jest zbudowany w sposób, który nie pozwala go bezpiecznie przepisać.';
+      'Plik tej książki jest zbudowany w sposób, który nie pozwala go '
+      'bezpiecznie przepisać.';
+
+  @override
   String get epubEditNotABook => 'Ten plik nie jest książką EPUB.';
+
+  @override
   String get epubEditUnreadable =>
       'Nie udało się odczytać tej książki, aby ją sprawdzić.';
+
+  @override
   String epubEditLocked(String reason) => 'Tylko do odczytu: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Tego rozdziału nie można edytować: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Brak zmian'
       : count == 1
@@ -484,7 +514,11 @@ final class PolishStrings extends Strings {
             (count % 100 < 12 || count % 100 > 14)
       ? '$count akapity zmienione'
       : '$count akapitów zmienionych';
+
+  @override
   String get epubEditDraftKept => 'Wersja robocza zachowana na tym urządzeniu';
+
+  @override
   String epubEditStrip(int count) => count == 1
       ? 'Do zapisania: $count akapit'
       : count % 10 >= 2 &&
@@ -492,28 +526,63 @@ final class PolishStrings extends Strings {
             (count % 100 < 12 || count % 100 > 14)
       ? 'Do zapisania: $count akapity'
       : 'Do zapisania: $count akapitów';
+
+  @override
   String get epubEditStripMerged =>
-      'Książka zmieniła się po wprowadzeniu tych zmian. Zastosowano je ponownie tam, gdzie tekst jest taki sam.';
+      'Książka zmieniła się po wprowadzeniu tych zmian. Zastosowano je '
+      'ponownie tam, gdzie tekst jest taki sam.';
+
+  @override
   String get epubEditContinue => 'Kontynuuj edycję';
+
+  @override
   String get epubEditDiscard => 'Odrzuć';
+
+  @override
   String get epubEditDiscardTitle => 'Odrzucić zmiany?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Niezapisane zmiany w tej książce zostaną utracone. Nie można tego cofnąć.';
+      'Niezapisane zmiany w tej książce zostaną utracone. Nie można tego '
+      'cofnąć.';
+
+  @override
   String epubEditUnplacedBanner(int count) => count == 1
       ? 'Nie udało się umieścić w zmienionej książce $count twojego akapitu'
       : 'Nie udało się umieścić w zmienionej książce $count twoich akapitów';
+
+  @override
   String get epubEditShow => 'Pokaż';
+
+  @override
   String get epubEditUnplacedTitle => 'Akapity, których nie udało się umieścić';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Książka zmieniła się po ich napisaniu. Są tu przechowywane, dopóki nie umieścisz ich we właściwym miejscu lub ich nie odrzucisz.';
+      'Książka zmieniła się po ich napisaniu. Są tu przechowywane, dopóki nie '
+      'umieścisz ich we właściwym miejscu lub ich nie odrzucisz.';
+
+  @override
   String get epubEditCopy => 'Kopiuj';
+
+  @override
   String get epubEditDismiss => 'Odrzuć';
+
+  @override
   String get epubEditBookChanged =>
       'Książka zmieniła się na dysku od czasu otwarcia. Jest czytana ponownie.';
+
+  @override
   String get epubEditLoadFailed =>
       'Nie udało się otworzyć tego rozdziału do edycji.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Edycja: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Złamanie wiersza w akapicie';
+
+  @override
   String get epubEditNewParagraph => 'Nowy akapit';
   @override
   String get epubShowControlsHint => 'Pokaż elementy sterujące';

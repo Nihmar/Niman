@@ -460,57 +460,128 @@ final class ItalianStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Altro sul libro';
 
+  @override
   String get epubEditAction => 'Modifica il testo';
+
+  @override
   String get epubEditFromHere => 'Modifica da qui';
+
+  @override
   String get epubEditBack => 'Torna alla lettura';
+
+  @override
   String get epubEditPreviousChapter => 'Capitolo precedente';
+
+  @override
   String get epubEditNextChapter => 'Capitolo successivo';
+
+  @override
   String get epubEditChecking =>
       'Verifica se questo libro può essere modificato…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Aggiungi il libro alla libreria per modificarlo.';
+
+  @override
   String get epubEditProtected =>
       'Questo libro è protetto (DRM): non può essere modificato.';
+
+  @override
   String get epubEditSigned =>
-      'Questo libro è firmato dall’editore: una modifica ne rovinerebbe la firma.';
+      'Questo libro è firmato dall’editore: una modifica ne rovinerebbe la '
+      'firma.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Il file di questo libro è costruito in un modo che non permette di riscriverlo in sicurezza.';
+      'Il file di questo libro è costruito in un modo che non permette di '
+      'riscriverlo in sicurezza.';
+
+  @override
   String get epubEditNotABook => 'Questo file non è un libro EPUB.';
+
+  @override
   String get epubEditUnreadable =>
       'Non è stato possibile leggere questo libro per verificarlo.';
+
+  @override
   String epubEditLocked(String reason) => 'Sola lettura: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Questo capitolo non può essere modificato: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Nessuna modifica'
       : count == 1
       ? '1 paragrafo modificato'
       : '$count paragrafi modificati';
+
+  @override
   String get epubEditDraftKept => 'Bozza conservata su questo dispositivo';
+
+  @override
   String epubEditStrip(int count) =>
       count == 1 ? '1 paragrafo da salvare' : '$count paragrafi da salvare';
+
+  @override
   String get epubEditStripMerged =>
-      'Il libro è cambiato dopo che hai scritto queste modifiche. Sono state applicate di nuovo dove il testo è lo stesso.';
+      'Il libro è cambiato dopo che hai scritto queste modifiche. Sono state '
+      'applicate di nuovo dove il testo è lo stesso.';
+
+  @override
   String get epubEditContinue => 'Continua a modificare';
+
+  @override
   String get epubEditDiscard => 'Scarta';
+
+  @override
   String get epubEditDiscardTitle => 'Scartare le modifiche?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Le modifiche a questo libro non ancora salvate andranno perse. L’operazione non si può annullare.';
+      'Le modifiche a questo libro non ancora salvate andranno perse. '
+      'L’operazione non si può annullare.';
+
+  @override
   String epubEditUnplacedBanner(int count) =>
-      'Non è stato possibile collocare nel libro modificato $count dei tuoi paragrafi';
+      'Non è stato possibile collocare nel libro modificato $count dei tuoi '
+      'paragrafi';
+
+  @override
   String get epubEditShow => 'Mostra';
+
+  @override
   String get epubEditUnplacedTitle =>
       'Paragrafi che non è stato possibile collocare';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Il libro è cambiato dopo che li hai scritti. Restano qui finché non li metti dove vanno o li ignori.';
+      'Il libro è cambiato dopo che li hai scritti. Restano qui finché non li '
+      'metti dove vanno o li ignori.';
+
+  @override
   String get epubEditCopy => 'Copia';
+
+  @override
   String get epubEditDismiss => 'Ignora';
+
+  @override
   String get epubEditBookChanged =>
       'Il libro è cambiato sul disco da quando è stato aperto. Viene riletto.';
+
+  @override
   String get epubEditLoadFailed =>
       'Non è stato possibile aprire questo capitolo per la modifica.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Modifica di $chapter';
+
+  @override
   String get epubEditLineBreak => 'A capo nel paragrafo';
+
+  @override
   String get epubEditNewParagraph => 'Nuovo paragrafo';
   @override
   String get epubShowControlsHint => 'Mostra i comandi';

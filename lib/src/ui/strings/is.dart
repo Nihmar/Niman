@@ -448,58 +448,129 @@ final class IcelandicStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Meira fyrir þessa bók';
 
+  @override
   String get epubEditAction => 'Breyta texta';
+
+  @override
   String get epubEditFromHere => 'Breyta héðan';
+
+  @override
   String get epubEditBack => 'Aftur í lestur';
+
+  @override
   String get epubEditPreviousChapter => 'Fyrri kafli';
+
+  @override
   String get epubEditNextChapter => 'Næsti kafli';
+
+  @override
   String get epubEditChecking => 'Athuga hvort hægt sé að breyta þessari bók…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Bættu bókinni við safnið til að breyta henni.';
+
+  @override
   String get epubEditProtected =>
       'Þessi bók er varin (DRM): ekki er hægt að breyta henni.';
+
+  @override
   String get epubEditSigned =>
-      'Útgefandi hefur undirritað þessa bók: breyting myndi rjúfa undirskriftina.';
+      'Útgefandi hefur undirritað þessa bók: breyting myndi rjúfa '
+      'undirskriftina.';
+
+  @override
   String get epubEditUnsupportedZip =>
-      'Skrá þessarar bókar er byggð þannig að ekki er hægt að endurskrifa hana á öruggan hátt.';
+      'Skrá þessarar bókar er byggð þannig að ekki er hægt að endurskrifa '
+      'hana á öruggan hátt.';
+
+  @override
   String get epubEditNotABook => 'Þessi skrá er ekki EPUB-bók.';
+
+  @override
   String get epubEditUnreadable =>
       'Ekki tókst að lesa þessa bók til að athuga hana.';
+
+  @override
   String epubEditLocked(String reason) => 'Skrifvarið: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Ekki er hægt að breyta þessum kafla: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Engar breytingar'
       : count % 10 == 1 && count % 100 != 11
       ? '$count málsgrein breytt'
       : '$count málsgreinar breyttar';
+
+  @override
   String get epubEditDraftKept => 'Drög geymd á þessu tæki';
+
+  @override
   String epubEditStrip(int count) => count % 10 == 1 && count % 100 != 11
       ? '$count málsgrein óvistuð'
       : '$count málsgreinar óvistaðar';
+
+  @override
   String get epubEditStripMerged =>
-      'Bókin breyttist eftir að þú skrifaðir þessar breytingar. Þær voru færðar aftur inn þar sem textinn er sá sami.';
+      'Bókin breyttist eftir að þú skrifaðir þessar breytingar. Þær voru '
+      'færðar aftur inn þar sem textinn er sá sami.';
+
+  @override
   String get epubEditContinue => 'Halda áfram að breyta';
+
+  @override
   String get epubEditDiscard => 'Henda';
+
+  @override
   String get epubEditDiscardTitle => 'Henda breytingunum?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Breytingum á þessari bók sem ekki eru vistaðar verður glatað. Ekki er hægt að afturkalla þetta.';
+      'Breytingum á þessari bók sem ekki eru vistaðar verður glatað. Ekki er '
+      'hægt að afturkalla þetta.';
+
+  @override
   String epubEditUnplacedBanner(int count) =>
       count % 10 == 1 && count % 100 != 11
       ? '$count af málsgreinum þínum komst ekki fyrir í breyttu bókinni'
       : '$count af málsgreinum þínum komust ekki fyrir í breyttu bókinni';
+
+  @override
   String get epubEditShow => 'Sýna';
+
+  @override
   String get epubEditUnplacedTitle => 'Málsgreinar sem komust ekki fyrir';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Bókin breyttist eftir að þú skrifaðir þær. Þær eru geymdar hér þar til þú setur þær á réttan stað eða hafnar þeim.';
+      'Bókin breyttist eftir að þú skrifaðir þær. Þær eru geymdar hér þar til '
+      'þú setur þær á réttan stað eða hafnar þeim.';
+
+  @override
   String get epubEditCopy => 'Afrita';
+
+  @override
   String get epubEditDismiss => 'Hafna';
+
+  @override
   String get epubEditBookChanged =>
-      'Bókinni var breytt á diskinum eftir að hún var opnuð. Hún er lesin aftur.';
+      'Bókinni var breytt á diskinum eftir að hún var opnuð. Hún er lesin '
+      'aftur.';
+
+  @override
   String get epubEditLoadFailed =>
       'Ekki tókst að opna þennan kafla til breytinga.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Breyting á $chapter';
+
+  @override
   String get epubEditLineBreak => 'Línuskil í málsgrein';
+
+  @override
   String get epubEditNewParagraph => 'Ný málsgrein';
   @override
   String get epubShowControlsHint => 'Sýna stjórntækin';

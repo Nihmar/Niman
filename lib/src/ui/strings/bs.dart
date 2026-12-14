@@ -454,42 +454,89 @@ final class BosnianStrings extends Strings {
   @override
   String get epubMoreTooltip => 'Više za ovu knjigu';
 
+  @override
   String get epubEditAction => 'Uredi tekst';
+
+  @override
   String get epubEditFromHere => 'Uredi odavde';
+
+  @override
   String get epubEditBack => 'Nazad na čitanje';
+
+  @override
   String get epubEditPreviousChapter => 'Prethodno poglavlje';
+
+  @override
   String get epubEditNextChapter => 'Sljedeće poglavlje';
+
+  @override
   String get epubEditChecking => 'Provjera može li se ova knjiga uređivati…';
+
+  @override
   String get epubEditNeedsLibrary =>
       'Dodajte knjigu u biblioteku da biste je uređivali.';
+
+  @override
   String get epubEditProtected =>
       'Ova knjiga je zaštićena (DRM): ne može se uređivati.';
+
+  @override
   String get epubEditSigned =>
       'Ovu knjigu je potpisao izdavač: izmjena bi narušila potpis.';
+
+  @override
   String get epubEditUnsupportedZip =>
       'Datoteka ove knjige je građena tako da se ne može sigurno prepisati.';
+
+  @override
   String get epubEditNotABook => 'Ova datoteka nije EPUB knjiga.';
+
+  @override
   String get epubEditUnreadable =>
       'Ova knjiga nije mogla biti pročitana radi provjere.';
+
+  @override
   String epubEditLocked(String reason) => 'Samo za čitanje: $reason';
+
+  @override
   String epubEditChapterLocked(String reason) =>
       'Ovo poglavlje se ne može uređivati: $reason';
+
+  @override
   String epubEditChanged(int count) => count == 0
       ? 'Nema izmjena'
       : count % 10 == 1 && count % 100 != 11
       ? 'Izmijenjeno: $count pasus'
       : 'Izmijenjeno: $count pasusa';
+
+  @override
   String get epubEditDraftKept => 'Nacrt je sačuvan na ovom uređaju';
+
+  @override
   String epubEditStrip(int count) => count % 10 == 1 && count % 100 != 11
       ? 'Nesačuvano: $count pasus'
       : 'Nesačuvano: $count pasusa';
+
+  @override
   String get epubEditStripMerged =>
-      'Knjiga je izmijenjena nakon što ste napisali ove izmjene. Primijenjene su ponovo tamo gdje je tekst isti.';
+      'Knjiga je izmijenjena nakon što ste napisali ove izmjene. Primijenjene '
+      'su ponovo tamo gdje je tekst isti.';
+
+  @override
   String get epubEditContinue => 'Nastavi uređivanje';
+
+  @override
   String get epubEditDiscard => 'Odbaci';
+
+  @override
   String get epubEditDiscardTitle => 'Odbaciti izmjene?';
+
+  @override
   String get epubEditDiscardBody =>
-      'Nesačuvane izmjene ove knjige bit će izgubljene. Ovo se ne može poništiti.';
+      'Nesačuvane izmjene ove knjige bit će izgubljene. Ovo se ne može '
+      'poništiti.';
+
+  @override
   String epubEditUnplacedBanner(int count) =>
       count % 10 == 1 && count % 100 != 11
       ? '$count vaš pasus nije mogao biti smješten u izmijenjenu knjigu'
@@ -498,18 +545,39 @@ final class BosnianStrings extends Strings {
             (count % 100 < 12 || count % 100 > 14)
       ? '$count vaša pasusa nisu mogla biti smještena u izmijenjenu knjigu'
       : '$count vaših pasusa nije moglo biti smješteno u izmijenjenu knjigu';
+
+  @override
   String get epubEditShow => 'Prikaži';
+
+  @override
   String get epubEditUnplacedTitle => 'Pasusi koji nisu mogli biti smješteni';
+
+  @override
   String get epubEditUnplacedBody =>
-      'Knjiga je izmijenjena nakon što ste ih napisali. Čuvaju se ovdje dok ih ne smjestite na pravo mjesto ili ih odbacite.';
+      'Knjiga je izmijenjena nakon što ste ih napisali. Čuvaju se ovdje dok '
+      'ih ne smjestite na pravo mjesto ili ih odbacite.';
+
+  @override
   String get epubEditCopy => 'Kopiraj';
+
+  @override
   String get epubEditDismiss => 'Odbaci';
+
+  @override
   String get epubEditBookChanged =>
       'Knjiga je izmijenjena na disku od otvaranja. Ponovo se čita.';
+
+  @override
   String get epubEditLoadFailed =>
       'Ovo poglavlje nije moglo biti otvoreno za uređivanje.';
+
+  @override
   String epubEditEditorLabel(String chapter) => 'Uređivanje: $chapter';
+
+  @override
   String get epubEditLineBreak => 'Prijelom reda u pasusu';
+
+  @override
   String get epubEditNewParagraph => 'Novi pasus';
   @override
   String get epubShowControlsHint => 'Prikaži kontrole';
