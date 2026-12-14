@@ -15,6 +15,7 @@
 /// isolate can do it.
 library;
 
+import 'package:niman/src/epub/edit/epub_quote_key.dart';
 import 'package:niman/src/links/block_anchors.dart' show withoutTrailingBlockId;
 import 'package:niman/src/links/parser.dart' show wikiDisplayText;
 import 'package:niman/src/markdown/block.dart';
@@ -73,12 +74,14 @@ final class DrawnChapter {
   }
 
   new _(this._lines, this._buffer, this._blocks)
-    : _drawn = List<DrawnBlock?>.filled(_blocks.length, null);
+    : _drawn = List<DrawnBlock?>.filled(_blocks.length, null),
+      _keys = List<QuoteKey?>.filled(_blocks.length, null);
 
   final List<String> _lines;
   final SourceBuffer _buffer;
   final List<Block> _blocks;
   final List<DrawnBlock?> _drawn;
+  final List<QuoteKey?> _keys;
   final ReadParser _parser = ReadParser();
 
   /// How many blocks there are; the blank lines between them are in none.
@@ -103,6 +106,9 @@ final class DrawnChapter {
 
   /// Block [index], drawn.
   DrawnBlock operator [](int index) => _drawn[index] ??= _read(index);
+
+  /// Block [index] as a quote compares it.
+  QuoteKey keyOf(int index) => _keys[index] ??= QuoteKey.of(this[index].text);
 
   DrawnBlock _read(int index) {
     final block = _blocks[index];

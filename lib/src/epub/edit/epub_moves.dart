@@ -155,7 +155,7 @@ _Pool? _poolOf(
 
 /// Where the places of a chapter went.
 final class ChapterMoves {
-  const new _(
+  new _(
     this._old,
     this._new,
     this._keptOf,
@@ -250,14 +250,14 @@ final class ChapterMoves {
       Isolate.run(() => ChapterMoves.between(oldMarkdown, newMarkdown));
 
   /// No edit: every place is where it was.
-  static const ChapterMoves identity = ChapterMoves._(
-    <DrawnBlock>[],
-    <DrawnBlock>[],
-    <int>[],
-    <int>[],
-    <int>[],
-    <MoveGroup>[],
-    <int>[],
+  static final ChapterMoves identity = ChapterMoves._(
+    const <DrawnBlock>[],
+    const <DrawnBlock>[],
+    const <int>[],
+    const <int>[],
+    const <int>[],
+    const <MoveGroup>[],
+    const <int>[],
     null,
     unchanged: true,
   );
@@ -273,6 +273,15 @@ final class ChapterMoves {
   final List<MoveGroup> _groups;
   final List<int> _pairedNew;
   final _Pool? _pool;
+
+  /// The blocks as quotes compare them, read once for all the marks of a
+  /// chapter.
+  late final List<QuoteKey> _oldKeys = [
+    for (final block in _old) QuoteKey.of(block.text),
+  ];
+  late final List<QuoteKey> _newKeys = [
+    for (final block in _new) QuoteKey.of(block.text),
+  ];
 
   /// Where the place at [line] — and [chars] of its block, and [quote] when
   /// it has one — of the old text is now.
@@ -426,8 +435,7 @@ final class ChapterMoves {
   /// The one place the old text has [key], as a passage of one block.
   _Piece? _findOnce(String key) {
     _Piece? found;
-    for (final (i, block) in _old.indexed) {
-      final words = QuoteKey.of(block.text);
+    for (final (i, words) in _oldKeys.indexed) {
       for (
         var from = words.text.indexOf(key);
         from != -1;
@@ -450,9 +458,9 @@ final class ChapterMoves {
     final windows = <(int, QuoteKey, int)>[];
     final text = StringBuffer();
     var length = 0;
-    final wanted = key.length + QuoteKey.of(_old[at].text).text.length;
+    final wanted = key.length + _oldKeys[at].text.length;
     for (var i = at; i < _old.length && length < wanted; i++) {
-      final words = QuoteKey.of(_old[i].text);
+      final words = _oldKeys[i];
       if (words.text.isEmpty) continue;
       if (windows.isNotEmpty) {
         text.write(' ');
@@ -499,15 +507,16 @@ final class ChapterMoves {
   NewSpan? _sameWords(List<_Piece> pieces) {
     if (pieces.length != 1) return null;
     final piece = pieces.single;
+    // A block that stayed as it was says itself where its words are.
+    if (_keptOf[piece.block] >= 0) return null;
     final key = QuoteKey.of(
       _old[piece.block].text.substring(piece.start, piece.end),
     ).text;
-    if (key.length < 3 || _occurrences(_old, key) != 1) return null;
-    for (final (i, block) in _new.indexed) {
-      final words = QuoteKey.of(block.text);
+    if (key.length < 3 || _occurrences(_oldKeys, key) != 1) return null;
+    for (final (i, words) in _newKeys.indexed) {
       final at = words.text.indexOf(key);
       if (at == -1) continue;
-      if (_occurrences(_new, key) != 1) return null;
+      if (_occurrences(_newKeys, key) != 1) return null;
       return (
         start: (block: i, offset: words.rawStart(at)),
         end: (block: i, offset: words.rawEnd(at + key.length)),
@@ -517,10 +526,9 @@ final class ChapterMoves {
   }
 
   /// How many times [blocks] have [key], two being as many as are told.
-  static int _occurrences(List<DrawnBlock> blocks, String key) {
+  static int _occurrences(List<QuoteKey> blocks, String key) {
     var count = 0;
-    for (final block in blocks) {
-      final text = QuoteKey.of(block.text).text;
+    for (final QuoteKey(:text) in blocks) {
       for (
         var at = text.indexOf(key);
         at != -1;

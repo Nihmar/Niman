@@ -131,7 +131,7 @@ MarkPlacement? _place(DrawnChapter chapter, MarkProbe probe) {
   }
   ({int block, int start, int end})? found;
   for (var i = 0; i < chapter.length; i++) {
-    final words = QuoteKey.of(chapter[i].text);
+    final words = chapter.keyOf(i);
     for (
       var from = words.text.indexOf(key);
       from != -1;
