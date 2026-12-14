@@ -63,7 +63,9 @@ the command palette.
   assumed; Niman never turns it into `http://` for you.
 - **Name**, which defaults to the catalog's own title.
 - **User** and **Password**, for a catalog that asks for them. Do not put
-  them in the address: a user or password inside the address is refused.
+  them in the address: a user or password inside the address is refused. If
+  the catalog says to leave the password empty (Standard Ebooks asks for the
+  e-mail as the user and no password), leave it empty.
 - **Try** reads the catalog and says what it found: *OPDS catalog "calibre-web".
   It asks for a user and password.* — or why it could not: the address is not
   a web address, the catalog refused the user and password, nothing is at the

@@ -63,9 +63,15 @@ with a JSON value:
 ```
 
 `password` and `fingerprint` (the certificate's SHA-256, as the sync's trust
-flow writes it) are there only when there is one. Removing a catalog deletes
+flow writes it) are there only when there is one. **An empty password is a
+password**: some catalogs (Standard Ebooks') ask for the account with the
+e-mail as the user and the password left blank, so `"password": ""` is kept and
+read back as given, and told apart from a secret with no `password`, which is
+a device that holds none. Removing a catalog deletes
 the entry. A catalog with no entry on this device — it came with the sync —
-reads as *needs the password*.
+reads as *needs the password*; so does one with a user and no `password` in its
+entry. One with `"password": ""` does not: its account is sent, empty, once
+the catalog asks for it.
 
 The storage handling is the sync's. `SecureSyncSecretStore` used to hold the
 Android Keystore / Credential Manager / libsecret / Keychain calls and the
@@ -136,7 +142,19 @@ rule).
 `CatalogSecretStore`): `list`, `byId`, `probe`, `add(found, name:, password:)`,
 `update(id, name:, url:, user:, password:, trustedFingerprint:)`, `remove(id)`
 and `access(catalog)`, which gives `OpdsClient` its `credentials` and
-`trustedFingerprint`, or says `needsPassword`. `add` stores the secret before
-the list, so a catalog never shows up on this device without it, and takes the
+`trustedFingerprint`, or says `needsPassword`.
+
+**An empty password.** The dialog turns **a user with the password box left empty into an account
+with an empty password** (never into "none"), which the probe sends only after
+the catalog asks for one, as it does any account, and says *refused* if the
+catalog does not take it. In **Edit** an empty box keeps the device's password
+as long as the user is the same; when the user is changed, the old user's
+password is not carried to the new one: an empty box is then an empty password,
+which is what `update` stores (`password: ''` sets it, `null` leaves it, and a
+changed user with `null` keeps none). The password dialog (a catalog that came
+with the sync) accepts an empty answer, and keeps it. A secret is still for one
+origin only.
+
+`add` stores the secret before the list, so a catalog never shows up on this device without it, and takes the
 secret back if the list cannot be written; `remove` takes the catalog out of
 the list, then deletes the secret.

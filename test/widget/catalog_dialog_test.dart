@@ -311,6 +311,45 @@ void main() {
       expect(result?.password, 'secret');
     });
 
+    testWidgets('a user with the password left empty is an account', (
+      tester,
+    ) async {
+      await show(tester);
+      await type(tester, 'catalog-address', 'https://b.test/opds');
+      await type(tester, 'catalog-user', 'me@example.org');
+      await tester.tap(find.byKey(const Key('catalog-submit')));
+      await tester.pumpAndSettle();
+
+      expect(probe.tries.single.password, '');
+      expect(result?.user, 'me@example.org');
+      expect(result?.password, '');
+    });
+
+    testWidgets('no user and no password is no account', (tester) async {
+      await show(tester);
+      await type(tester, 'catalog-address', 'https://b.test/opds');
+      await tester.tap(find.byKey(const Key('catalog-submit')));
+      await tester.pumpAndSettle();
+
+      expect(probe.tries.single.password, isNull);
+      expect(result?.password, isNull);
+    });
+
+    testWidgets('an empty password the catalog refuses is said so', (
+      tester,
+    ) async {
+      probe.answer = (a, user, password, trusted) =>
+          CatalogCredentialsRefused(address: a, user: user);
+      await show(tester);
+      await type(tester, 'catalog-address', 'https://b.test/opds');
+      await type(tester, 'catalog-user', 'me@example.org');
+      await tester.tap(find.byKey(const Key('catalog-submit')));
+      await tester.pumpAndSettle();
+
+      expect(closed, isFalse);
+      expect(find.text(AppStrings.catalogCredentialsRefused), findsOneWidget);
+    });
+
     testWidgets('does not try again what Try already found', (tester) async {
       await show(tester);
       await type(tester, 'catalog-address', 'https://b.test/opds');
@@ -384,6 +423,40 @@ void main() {
       expect(result?.found, isNull, reason: 'an edit is not an addition');
       expect(result?.name, 'Mine');
       expect(result?.password, isNull, reason: 'blank keeps the old one');
+    });
+
+    testWidgets('a user changed with the box empty is an empty password, '
+        'not the old password', (tester) async {
+      await show(
+        tester,
+        edit: catalog,
+        access: const CatalogAccess(
+          credentials: OpdsCredentials(username: 'reader', password: 'kept'),
+        ),
+      );
+      await type(tester, 'catalog-user', 'other');
+      await tryIt(tester);
+      expect(probe.tries.single.password, '');
+
+      await tester.tap(find.byKey(const Key('catalog-submit')));
+      await tester.pumpAndSettle();
+      expect(result?.user, 'other');
+      expect(result?.password, '');
+    });
+
+    testWidgets('the user cleared keeps no password', (tester) async {
+      await show(
+        tester,
+        edit: catalog,
+        access: const CatalogAccess(
+          credentials: OpdsCredentials(username: 'reader', password: 'kept'),
+        ),
+      );
+      await type(tester, 'catalog-user', '');
+      await tester.tap(find.byKey(const Key('catalog-submit')));
+      await tester.pumpAndSettle();
+      expect(result?.user, '');
+      expect(result?.password, isNull);
     });
 
     testWidgets('does not lend the password to another address', (

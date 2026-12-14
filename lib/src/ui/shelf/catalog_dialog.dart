@@ -133,15 +133,25 @@ final class _CatalogDialogState extends State<CatalogDialog> {
     }
   }
 
+  /// The password the user means: the one typed; else an empty one when a
+  /// user is given and it is not the one the catalog being edited has (the
+  /// device's password is that user's, not another's); else null, which for
+  /// an edit is the device's.
+  String? _meant(_Tried now) {
+    if (now.password.isNotEmpty) return now.password;
+    if (now.user.isEmpty) return null;
+    return widget.edit?.user == now.user ? null : '';
+  }
+
   Future<CatalogProbeResult> _try() async {
     final now = _now;
     setState(() => _trying = true);
     final stored = widget.access?.credentials;
-    final password = now.password.isNotEmpty
-        ? now.password
-        : _sameOrigin(now.address) && stored?.username == now.user
-        ? stored?.password
-        : null;
+    final password =
+        _meant(now) ??
+        (_sameOrigin(now.address) && stored?.username == now.user
+            ? stored?.password
+            : null);
     final result = await widget.probe(
       now.address,
       user: now.user,
@@ -207,7 +217,7 @@ final class _CatalogDialogState extends State<CatalogDialog> {
         address: now.address,
         name: _name.text.trim(),
         user: now.user,
-        password: now.password.isEmpty ? null : now.password,
+        password: _meant(now),
         trustedFingerprint: _trustedHere ? _trusted : null,
         found: found,
       ),
