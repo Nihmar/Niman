@@ -11,14 +11,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/bounded_folder_cache.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_access.dart';
+import 'package:niman/src/opds/catalog/catalog_probe_result.dart'
+    show CatalogNotOpds;
 import 'package:niman/src/opds/opds_credentials.dart';
 import 'package:niman/src/opds/opds_entry.dart';
 import 'package:niman/src/opds/opds_entry_kind.dart';
 import 'package:niman/src/opds/opds_failure.dart';
+import 'package:niman/src/opds/opds_json_feed_parser.dart';
 import 'package:niman/src/opds/opds_page_stream.dart';
 import 'package:niman/src/opds/pages/online_comic.dart';
 import 'package:niman/src/opds/pages/online_comics.dart';
 import 'package:niman/src/opds/pages/online_page_cache.dart';
+import 'package:niman/src/ui/comic_page_failure.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/fake_opds_server.dart';
@@ -525,6 +529,66 @@ void main() {
         engine.open(catalog(), manifestEntry(missing.url('/m'))),
         throwsA(isA<OpdsNotFound>()),
       );
+    });
+  });
+
+  group('from an OPDS 2.0 feed', () {
+    OpdsEntry parsed() {
+      final feed = OpdsJsonFeedParser.parse(
+        server.jsonFeed,
+        server.server.url('/opds2'),
+      );
+      return feed.entries.single;
+    }
+
+    test('the manifest is the pages, and not a file to download', () {
+      final entry = parsed();
+      expect(entry.pageStream, isA<OpdsPageManifest>());
+      expect(entry.acquisitions, isEmpty);
+      expect(entry.isAcquisition, isTrue);
+    });
+
+    test('a page is had through the parsed manifest', () async {
+      final comic = await open(entry: parsed());
+      expect(comic.pageCount, 6);
+      // The sizes the manifest gives are known before a page is fetched.
+      expect(comic.sizes.value, everyElement((width: 400, height: 600)));
+      final bytes = await comic.page(3, width: 512).timeout(_ceiling);
+      expect(bytes.take(4), [0x89, 0x50, 0x4E, 0x47]);
+      expect(server.askedPages, [3]);
+      // A manifest serves its pages as it lists them: no width to ask for.
+      expect(server.asked.single.width, isNull);
+    });
+  });
+
+  group('the account, as the catalog now words it', () {
+    test('an empty password is a password: it is sent, and the pages are '
+        "kept for the user's account all the same", () async {
+      await server.close();
+      server = await FakePageServer.start(
+        account: const OpdsCredentials(
+          username: 'reader',
+          password: '',
+        ).basicHeader,
+      );
+      access = const CatalogAccess(
+        credentials: OpdsCredentials(username: 'reader', password: ''),
+      );
+      final comic = await open(from: catalog(user: 'reader'));
+      await comic.page(0, width: 256).timeout(_ceiling);
+      await comic.kept;
+      expect(server.asked.last.authorization, isNotNull);
+      // The account of another user is another cache: its page is fetched.
+      final other = await open(from: catalog(user: 'someone'));
+      await other.page(0, width: 256).timeout(_ceiling);
+      expect(server.asked.where((r) => r.authorization != null), hasLength(2));
+    });
+
+    test('a sign-in that is not a user and a password is said with its '
+        'own detail', () {
+      const failure = OpdsAuthFailure('x', unsupportedSignIn: true);
+      expect(comicPageFailureText(failure), isNotEmpty);
+      expect(comicPageFailureDetail(failure), CatalogNotOpds.unsupportedSignIn);
     });
   });
 

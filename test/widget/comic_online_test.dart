@@ -19,6 +19,7 @@ import 'package:niman/src/core/bounded_folder_cache.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_access.dart';
 import 'package:niman/src/opds/opds_credentials.dart';
+import 'package:niman/src/opds/opds_json_feed_parser.dart';
 import 'package:niman/src/opds/pages/online_comic.dart';
 import 'package:niman/src/opds/pages/online_comics.dart';
 import 'package:niman/src/opds/pages/online_page_cache.dart';
@@ -297,6 +298,38 @@ void main() {
         );
         expect(drawn.width, lessThanOrEqualTo(180));
       }
+      await leave(tester);
+    });
+  });
+
+  group('from an OPDS 2.0 feed', () {
+    testWidgets('the manifest of the parsed publication is read, and a page '
+        'is shown', (tester) async {
+      final entry = OpdsJsonFeedParser.parse(
+        server.jsonFeed,
+        server.server.url('/opds2'),
+      ).entries.single;
+      final from = catalog();
+      tester.view.physicalSize = const Size(360, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ComicPane(
+              name: entry.title,
+              opener: () async {
+                final comic = await engine.open(from, entry);
+                opened.add(comic);
+                return comic;
+              },
+            ),
+          ),
+        ),
+      );
+      await until(tester, () => find.byType(RawImage).evaluate().isNotEmpty);
+      expect(server.askedPages, contains(0));
+      expect(find.byKey(const Key('comic-page-failure')), findsNothing);
       await leave(tester);
     });
   });

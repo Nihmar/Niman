@@ -15,6 +15,14 @@ String comicPageFailureText(OpdsFailure failure) => switch (failure) {
   _ => catalogFailureText(failure).message,
 };
 
+/// What more [failure] has to say, under [comicPageFailureText]: why a
+/// certificate is not trusted, or that the catalog signs in another way than
+/// by a user and a password.
+String? comicPageFailureDetail(OpdsFailure failure) => switch (failure) {
+  OpdsProtocolFailure() || OpdsParseFailure() => null,
+  _ => catalogFailureText(failure).detail,
+};
+
 /// What stands where a page should be when it did not come: why, and
 /// **Retry**, which asks for that page alone. The rest of the comic is
 /// there to read; it is a box the size of the page, so it shrinks to fit
@@ -55,6 +63,14 @@ final class ComicPageFailure extends StatelessWidget {
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
+                if (comicPageFailureDetail(failure) case final detail?)
+                  Text(
+                    detail,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                 const SizedBox(height: 8),
                 OutlinedButton(
                   key: const Key('comic-page-retry'),

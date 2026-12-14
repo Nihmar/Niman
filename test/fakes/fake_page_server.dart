@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:niman/src/opds/opds_entry.dart';
@@ -70,7 +71,60 @@ final class FakePageServer {
   /// The pages asked for, by number.
   List<int> get askedPages => [for (final r in asked) r.page];
 
+  /// An OPDS 2.0 feed with one comic, as Komga writes it: no acquisition, and
+  /// a link to the manifest of pictures, which this serves at
+  /// `/books/1/manifest` (its pages' addresses relative to it).
+  String get jsonFeed => jsonEncode({
+    'metadata': {'title': 'Comics'},
+    'links': [
+      {
+        'rel': 'self',
+        'href': server.url('/opds2').toString(),
+        'type': 'application/opds+json',
+      },
+    ],
+    'publications': [
+      {
+        'metadata': {
+          'identifier': 'urn:comic:json',
+          'title': 'Moon Tales',
+          'author': ['Ada Rossi'],
+        },
+        'links': [
+          {
+            'rel': 'self',
+            'href': server.url('/books/1/manifest').toString(),
+            'type': 'application/divina+json',
+          },
+        ],
+        'images': [
+          {'href': server.url('/pages/0').toString(), 'type': 'image/png'},
+        ],
+      },
+    ],
+  });
+
   Future<void> _answer(HttpRequest request, String? account) async {
+    if (request.uri.path == '/books/1/manifest') {
+      request.response.headers.contentType = ContentType.parse(
+        'application/divina+json',
+      );
+      request.response.write(
+        jsonEncode({
+          'metadata': {'title': 'Moon Tales'},
+          'readingOrder': [
+            for (var i = 0; i < pages; i++)
+              {
+                'href': '../../pages/$i',
+                'type': 'image/png',
+                'width': width,
+                'height': height,
+              },
+          ],
+        }),
+      );
+      return;
+    }
     final match = RegExp(r'^/pages/(\d+)$').firstMatch(request.uri.path);
     if (match == null) {
       request.response.statusCode = HttpStatus.notFound;
