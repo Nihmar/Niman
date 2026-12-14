@@ -18,6 +18,7 @@ import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/outside_books.dart';
 import 'package:niman/src/reading/reading_finished.dart';
 import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/reading/reading_progress.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:path/path.dart' as p;
 
@@ -167,13 +168,7 @@ void main() {
       ReadingTracker tracker,
       BookLocation to,
       double progress,
-    ) => arrivalsAfter(() async {
-      tracker
-        ..moved(to, progress: progress)
-        ..flush();
-      // The write is the tracker's own, behind the reader.
-      await Future<void>.delayed(const Duration(milliseconds: 300));
-    });
+    ) => arrivalsAfter(() => _rest(tracker, to, progress));
 
     test('a reader moving onto the end of a library file arrives', () async {
       final tracker = ReadingTracker(positions, p.join(root.path, _dune))
@@ -210,7 +205,13 @@ void main() {
 
     test('no library, no place: nothing is written or announced', () async {
       final tracker = ReadingTracker(null, '/elsewhere/Dune.pdf')..placed(null);
-      expect(await read(tracker, const PdfLocation(page: 9), 1), isEmpty);
+      // No write to wait for: the tracker drops the place as it flushes.
+      final arrivals = await arrivalsAfter(() async {
+        tracker
+          ..moved(const PdfLocation(page: 9), progress: 1)
+          ..flush();
+      });
+      expect(arrivals, isEmpty);
     });
   });
 
@@ -291,11 +292,18 @@ void main() {
         finishing.start();
         final tracker = ReadingTracker(positions, p.join(root.path, _dune))
           ..placed(null);
+
+        // Resolves once the place is written down and, when that was an
+        // arrival, the note is written too.
         Future<void> rest(BookLocation to, double progress) async {
-          tracker
-            ..moved(to, progress: progress)
-            ..flush();
-          await Future<void>.delayed(const Duration(milliseconds: 400));
+          final noted = written;
+          final arrivals = await arrivalsAfter(
+            () => _rest(tracker, to, progress),
+          );
+          if (arrivals.isEmpty) return;
+          while (written == noted) {
+            await Future<void>.delayed(const Duration(milliseconds: 5));
+          }
         }
 
         await rest(const PdfLocation(page: 4), 1);
@@ -317,4 +325,25 @@ void main() {
       },
     );
   });
+}
+
+/// Moves the reader of [tracker] to [to] and resolves once the place is
+/// written down: the write is the tracker's own, behind the reader, and takes
+/// as long as the machine makes it.
+Future<void> _rest(
+  ReadingTracker tracker,
+  BookLocation to,
+  double progress,
+) async {
+  final done = Completer<void>();
+  void heard() {
+    if (!done.isCompleted) done.complete();
+  }
+
+  ReadingProgress.written.addListener(heard);
+  tracker
+    ..moved(to, progress: progress)
+    ..flush();
+  await done.future;
+  ReadingProgress.written.removeListener(heard);
 }
