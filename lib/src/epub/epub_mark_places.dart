@@ -4,12 +4,15 @@
 /// there, and quotes the passage it is. Those two say the same thing unless
 /// the book's text changed under the mark: the book was edited on another
 /// device that the notes did not follow yet, or the mark was made against an
-/// older text. Then the characters are not the passage: the quote is looked
-/// for in the mark's chapter, and the mark goes where it is when it is there
-/// once ([MarkPlacing.found]); when it is not there at all the passage was
-/// taken out and the mark is not drawn ([MarkPlacing.lost]); when it is
-/// there more than once nothing says which, and the mark stays where it is
-/// today, at its line.
+/// older text. The characters are believed unless the quote contradicts them
+/// (`epub_quote_match.dart`: the quote is a line of the user's note, with
+/// titles, comments and marks around the passage). Then the characters are
+/// not the passage: the quote is looked for in the mark's chapter, and the
+/// mark goes where it is when it is there once ([MarkPlacing.found]); when it
+/// is not there at all the passage was taken out and the mark is not drawn
+/// ([MarkPlacing.lost]), unless something like it is at the mark's place, and
+/// then it stays; when it is there more than once nothing says which, and the
+/// mark stays where it is today, at its line.
 ///
 /// A mark whose characters are the words it quotes costs one look at its own
 /// paragraph, made on another isolate: only the paragraphs marks stand in
@@ -21,6 +24,7 @@ import 'dart:isolate';
 import 'package:niman/src/annotations/annotation_mark.dart';
 import 'package:niman/src/epub/edit/epub_moves_blocks.dart';
 import 'package:niman/src/epub/edit/epub_quote_key.dart';
+import 'package:niman/src/epub/edit/epub_quote_match.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/reading/book_location.dart';
 
@@ -114,13 +118,15 @@ MarkPlacement? _place(DrawnChapter chapter, MarkProbe probe) {
   final key = QuoteKey.of(probe.quote).text;
   if (key.isEmpty) return null;
   final at = chapter.indexAt(probe.line - probe.chapterStart);
+  var here = '';
   if (at != -1) {
     final text = chapter[at].text;
     if (probe.start >= 0 &&
         probe.start < probe.end &&
-        probe.end <= text.length &&
-        QuoteKey.of(text.substring(probe.start, probe.end)).text == key) {
-      return null;
+        probe.end <= text.length) {
+      here = text.substring(probe.start, probe.end);
+      // The characters stand unless the quote contradicts them.
+      if (quoteBelieves(here, probe.quote)) return null;
     }
   }
   ({int block, int start, int end})? found;
@@ -140,6 +146,9 @@ MarkPlacement? _place(DrawnChapter chapter, MarkProbe probe) {
       );
     }
   }
+  // Not there, and not like what is: the passage was taken out. Anything
+  // like it where the mark says keeps the mark drawn.
+  if (found == null && quoteAlike(here, probe.quote)) return null;
   if (found == null) {
     return (
       placing: MarkPlacing.lost,

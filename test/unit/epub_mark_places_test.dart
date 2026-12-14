@@ -83,6 +83,34 @@ void main() {
     );
   });
 
+  test('a quote the user touched does not contradict its characters', () {
+    for (final quote in [
+      '[!quote] A title the walrus and the carpenter',
+      'the walrus and the carpenter and my comment on them',
+      'The *walrus*, and the carpenter',
+      'the walrus [...] carpenter',
+      'the walrus and the carpenter (my italics)',
+    ]) {
+      expect(
+        place([_mark(4, at, at + walrus.length, quote)]),
+        isEmpty,
+        reason: quote,
+      );
+    }
+  });
+
+  test('a mark is lost only when nothing like it is where it says', () {
+    // Not in the chapter, and the paragraph at its characters says nothing of
+    // it: taken out.
+    final lost = place([_mark(4, 0, 5, 'a passage taken out')]).values.single;
+    expect(lost.placing, MarkPlacing.lost);
+    // Not in the chapter as quoted, but its words are where it says.
+    expect(
+      place([_mark(4, at, at + walrus.length, 'the walrus and a carpenter')]),
+      isEmpty,
+    );
+  });
+
   test('a mark whose characters are another text finds its words', () {
     final found = place([_mark(2, 3, 9, walrus)]).values.single;
     expect(found.placing, MarkPlacing.found);

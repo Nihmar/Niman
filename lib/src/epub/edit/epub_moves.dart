@@ -35,6 +35,7 @@ import 'package:niman/src/epub/edit/chapter_align.dart';
 import 'package:niman/src/epub/edit/epub_moves_blocks.dart';
 import 'package:niman/src/epub/edit/epub_moves_group.dart';
 import 'package:niman/src/epub/edit/epub_quote_key.dart';
+import 'package:niman/src/epub/edit/epub_quote_match.dart';
 
 /// What became of a place.
 enum MoveKind {
@@ -58,7 +59,13 @@ enum MoveKind {
 /// A place of a chapter, after an edit.
 final class PlaceMove {
   /// What became of the place: where it is now.
-  const new(this.kind, {required this.line, this.chars, this.quote});
+  const new(
+    this.kind, {
+    required this.line,
+    this.chars,
+    this.quote,
+    this.quoteKept = false,
+  });
 
   /// What became of it.
   final MoveKind kind;
@@ -73,6 +80,11 @@ final class PlaceMove {
   /// What the passage's quote reads now, as a quote is written; null when it
   /// is the same words.
   final String? quote;
+
+  /// Whether the passage's words changed and its quote was left as it is: the
+  /// quote says more or less than the passage (a title above it, a comment
+  /// under it, words left out) and so is the user's, never written over.
+  final bool quoteKept;
 
   /// Whether the place is written differently.
   bool get changes => kind == MoveKind.moved || kind == MoveKind.edited;
@@ -269,12 +281,15 @@ final class ChapterMoves {
     final at = _blockAt(_old, line);
     if (at < 0) return PlaceMove(MoveKind.unknown, line: line, chars: chars);
     final key = QuoteKey.of(quote).text;
-    final pieces = _piecesOf(at, chars, key);
+    if (chars != null && _followed(line, chars, quote)) {
+      return PlaceMove(MoveKind.kept, line: line, chars: chars);
+    }
+    final pieces = _piecesOf(at, chars, key, quote);
     if (pieces == null) {
       return PlaceMove(MoveKind.unknown, line: line, chars: chars);
     }
     if (pieces.isEmpty) return _moveLine(at, line, chars);
-    return _movePassage(at, line, chars, pieces);
+    return _movePassage(at, line, chars, pieces, key);
   }
 
   /// The line of the new text the reader should be left at for [line] of the
@@ -298,6 +313,39 @@ final class ChapterMoves {
     return 0;
   }
 
+  /// Whether a mark was made against the new text, or followed already: its
+  /// characters are its words there, and more so than here. The same notes
+  /// asked again move nothing twice, whether the quote is the passage or the
+  /// user's own (a quote left as it was reads the old text better than the
+  /// new, but the characters followed it: they read the new one better).
+  bool _followed(int line, ({int start, int end}) chars, String quote) {
+    if (QuoteKey.of(quote).text.isEmpty) return false;
+    final now = _blockAt(_new, line);
+    final before = _blockAt(_old, line);
+    if (now < 0 || before < 0) return false;
+    if (!_believed(_new[now].text, chars, quote)) return false;
+    return !_believed(_old[before].text, chars, quote) ||
+        _score(_new[now].text, chars, quote) >
+            _score(_old[before].text, chars, quote);
+  }
+
+  static double _score(
+    String text,
+    ({int start, int end}) chars,
+    String quote,
+  ) => quoteScore(text.substring(chars.start, chars.end), quote);
+
+  /// Whether the characters [chars] of [text] are what [quote] says.
+  static bool _believed(
+    String text,
+    ({int start, int end}) chars,
+    String quote,
+  ) =>
+      chars.start >= 0 &&
+      chars.start < chars.end &&
+      chars.end <= text.length &&
+      quoteBelieves(text.substring(chars.start, chars.end), quote);
+
   PlaceMove _moveLine(int at, int line, ({int start, int end})? chars) {
     final home = _homeOf(at);
     if (home < 0) return PlaceMove(MoveKind.gone, line: line, chars: chars);
@@ -313,6 +361,7 @@ final class ChapterMoves {
     int line,
     ({int start, int end})? chars,
     List<_Piece> pieces,
+    String quoteKey,
   ) {
     final span = _sameWords(pieces) ?? _spanOf(pieces);
     if (span == null) {
@@ -329,6 +378,8 @@ final class ChapterMoves {
         ? null
         : (start: span.start.offset, end: span.end.offset);
     final edited = oldWords != newWords;
+    // The quote is rewritten only when it is exactly the old passage.
+    final exact = quoteKey.isEmpty || quoteKey == oldWords;
     final kind = edited
         ? MoveKind.edited
         : (moved != line || now != chars ? MoveKind.moved : MoveKind.kept);
@@ -336,23 +387,27 @@ final class ChapterMoves {
       kind,
       line: moved,
       chars: now,
-      quote: edited ? newWords : null,
+      quote: edited && exact ? newWords : null,
+      quoteKept: edited && !exact,
     );
   }
 
   /// The passage the place stands for, as pieces of old blocks; null when it
   /// cannot be told; empty when it names no passage.
-  List<_Piece>? _piecesOf(int at, ({int start, int end})? chars, String key) {
+  List<_Piece>? _piecesOf(
+    int at,
+    ({int start, int end})? chars,
+    String key,
+    String quote,
+  ) {
     final text = _old[at].text;
     if (chars != null) {
       final fits =
           chars.start >= 0 &&
           chars.start < chars.end &&
           chars.end <= text.length;
-      if (fits &&
-          (key.isEmpty ||
-              QuoteKey.of(text.substring(chars.start, chars.end)).text ==
-                  key)) {
+      // The characters are believed unless the quote contradicts them.
+      if (fits && (key.isEmpty || _believed(text, chars, quote))) {
         return [(block: at, start: chars.start, end: chars.end)];
       }
       if (key.isEmpty) return null;

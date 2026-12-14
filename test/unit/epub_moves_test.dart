@@ -341,4 +341,38 @@ void main() {
     final moves = await ChapterMoves.compute(before, after);
     expect(moves.move(2).line, 4);
   });
+
+  test('a mark made against the new text is already where it should be', () {
+    final before = _md([_a, _b, _c]);
+    final after = _md(['A new paragraph above.', _a, _b, _c]);
+    final place = _place(after, 'long sentence about quokkas');
+    final move = ChapterMoves.between(before, after).move(
+      place.line,
+      chars: place.chars,
+      quote: 'long sentence about quokkas',
+    );
+    expect(move.kind, MoveKind.kept);
+    expect(move.line, place.line);
+  });
+
+  test(
+    'a quote the user wrote around it does not make the passage another',
+    () {
+      final before = _md([_a, _b, _c]);
+      final after = _md(['A new paragraph above.', _a, _b, _c]);
+      final place = _place(before, 'long sentence about quokkas');
+      final moves = ChapterMoves.between(before, after);
+      for (final quote in [
+        '[!quote] Title long sentence about quokkas',
+        'long sentence about quokkas my comment',
+        'long sentence [...] quokkas',
+        'Long *sentence*, about quokkas (mine)',
+      ]) {
+        final move = moves.move(place.line, chars: place.chars, quote: quote);
+        expect(move.kind, MoveKind.moved, reason: quote);
+        expect(move.line, place.line + 2, reason: quote);
+        expect(move.chars, place.chars, reason: quote);
+      }
+    },
+  );
 }
