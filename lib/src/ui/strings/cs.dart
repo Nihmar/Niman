@@ -576,287 +576,314 @@ final class CzechStrings extends Strings {
   String get epubEditNewParagraph => 'Nový odstavec';
 
   @override
-  String get epubLockBytes => 'its text cannot be written back byte for byte';
+  String get epubLockBytes => 'jeho text nelze zapsat zpět bajt po bajtu';
 
   @override
-  String get epubLockNotXml => 'the chapter is not well-formed';
+  String get epubLockNotXml => 'kapitola není správně utvořená';
 
   @override
-  String get epubLockNoBody => 'the chapter has no body';
+  String get epubLockNoBody => 'kapitola nemá tělo';
 
   @override
-  String get epubLockNotTraced => 'its place in the book could not be found';
+  String get epubLockNotTraced => 'nepodařilo se najít jeho místo v knize';
 
   @override
-  String get epubLockSeveralElements =>
-      'it is made of several elements of the book';
+  String get epubLockSeveralElements => 'skládá se z několika prvků knihy';
 
   @override
-  String get epubLockMergedCells => 'a table with merged cells';
+  String get epubLockMergedCells => 'tabulka se sloučenými buňkami';
 
   @override
-  String get epubLockNestedTable => 'a table inside a table';
+  String get epubLockNestedTable => 'tabulka uvnitř tabulky';
 
   @override
   String get epubLockUnevenRows =>
-      'a table whose rows have different numbers of cells';
+      'tabulka, jejíž řádky mají různý počet buněk';
 
   @override
-  String get epubLockSvg => 'a vector drawing';
+  String get epubLockSvg => 'vektorová kresba';
 
   @override
-  String get epubLockFormula => 'a formula';
+  String get epubLockFormula => 'vzorec';
 
   @override
-  String get epubLockForeign => 'it holds an element the text cannot keep';
+  String get epubLockForeign => 'obsahuje prvek, který text nemůže zachovat';
 
   @override
-  String get epubLockMissingPicture => 'a picture the book does not have';
+  String get epubLockMissingPicture => 'obrázek, který kniha nemá';
 
   @override
-  String get epubLockCode => 'code';
+  String get epubLockCode => 'kód';
 
   @override
-  String get epubLockTerm => 'a term of a definition list';
+  String get epubLockTerm => 'pojem ze seznamu definic';
 
   @override
-  String get epubLockCallout => 'a callout or a diagram';
+  String get epubLockCallout => 'rámeček s poznámkou nebo diagram';
 
   @override
-  String get epubLockTextAfterList => 'words after a nested list';
+  String get epubLockTextAfterList => 'slova za vnořeným seznamem';
 
   @override
-  String get epubLockFrontMatter => 'front matter';
+  String get epubLockFrontMatter => 'frontmatter';
 
   @override
-  String get epubLockHtmlBlock => 'an HTML block';
+  String get epubLockHtmlBlock => 'blok HTML';
 
   @override
-  String get epubLockLinkDefinition => 'a link definition';
+  String get epubLockLinkDefinition => 'definice odkazu';
 
   @override
-  String get epubLockColumns => 'columns';
+  String get epubLockColumns => 'sloupce';
 
   @override
-  String get epubLockAppBlock => 'a block a book cannot hold';
+  String get epubLockAppBlock => 'blok, který kniha nemůže obsahovat';
 
   @override
-  String get epubLockContents => 'the contents list of the book';
+  String get epubLockContents => 'obsah knihy';
 
   @override
-  String epubFailNotStorable(String what) => 'A book cannot store this: $what.';
+  String epubFailNotStorable(String what) => 'Kniha toto nemůže uložit: $what.';
 
   @override
   String get epubFailNoteAdded =>
-      'A note cannot be added: a chapter\'s notes are the book\'s.';
+      'Poznámku pod čarou nelze přidat: poznámky pod čarou kapitoly patří '
+      'celé knize.';
 
   @override
   String get epubFailNoteStillCited =>
-      'A note\'s text was taken out while the chapter still cites it.';
+      'Text poznámky pod čarou byl odstraněn, ačkoli ji kapitola stále cituje.';
 
   @override
   String get epubFailDanglingNote =>
-      'There is a reference to a note that does not exist.';
+      'Je tu odkaz na poznámku pod čarou, která neexistuje.';
 
   @override
   String get epubFailTableColumns =>
-      'A table\'s columns cannot be added or taken out.';
+      'Sloupce tabulky nelze přidávat ani odebírat.';
 
   @override
   String get epubFailTableAlignment =>
-      'A table\'s columns cannot be given an alignment.';
+      'Sloupcům tabulky nelze nastavit zarovnání.';
 
   @override
   String get epubFailTaskBox =>
-      'A checkbox cannot be added to a list item or taken off it.';
+      'Zaškrtávací políčko nelze přidat k položce seznamu ani z ní odebrat.';
 
   @override
-  String get epubFailKindChange => 'A block cannot be made this kind of block.';
+  String get epubFailKindChange => 'Blok nelze změnit na tento druh bloku.';
 
   @override
-  String get epubFailNoPlace =>
-      'There is no place in the chapter for this block.';
+  String get epubFailNoPlace => 'V kapitole není pro tento blok místo.';
 
   @override
-  String get epubFailFormatting =>
-      'The formatting of this paragraph cannot be changed.';
+  String get epubFailFormatting => 'Formátování tohoto odstavce nelze změnit.';
 
   @override
   String get epubFailRunsMerge =>
-      'Taking this out would run the text on either side of it into one paragraph.';
+      'Odstraněním by se text po obou stranách spojil do jednoho odstavce.';
 
   @override
   String get epubFailItemShape =>
-      'A list item or a note can hold only one block.';
+      'Položka seznamu nebo poznámka pod čarou může obsahovat jen jeden blok.';
 
   @override
-  String get epubFailEmptyChapter => 'The chapter would be left with no text.';
+  String get epubFailEmptyChapter => 'V kapitole by nezůstal žádný text.';
 
   @override
-  String get epubFailUnreadable =>
-      'A block of the book could not be read safely.';
+  String get epubFailUnreadable => 'Blok knihy se nepodařilo bezpečně přečíst.';
 
   @override
   String get epubFailMismatch =>
-      'The chapter would not read back as it was written.';
+      'Kapitola by se nepřečetla zpět tak, jak byla napsána.';
 
   @override
-  String get epubFailMalformed => 'The chapter would not be well-formed.';
+  String get epubFailMalformed => 'Kapitola by nebyla správně utvořená.';
 
   @override
-  String get epubEditElsewhere => 'This book is being edited in another place.';
+  String get epubEditElsewhere => 'Tato kniha se upravuje na jiném místě.';
 
   @override
   String epubReviewTitleIn(int count, String book) => count == 1
-      ? '1 paragraph changed in “$book”'
-      : '$count paragraphs changed in “$book”';
+      ? 'Změněn $count odstavec v „$book“'
+      : count >= 2 && count <= 4
+      ? 'Změněny $count odstavce v „$book“'
+      : 'Změněno $count odstavců v „$book“';
 
   @override
-  String get epubReviewWorking => 'Reading your changes…';
+  String get epubReviewWorking => 'Čtou se vaše změny…';
 
   @override
-  String get epubReviewKindChanged => 'Changed';
+  String get epubReviewKindChanged => 'Změněno';
 
   @override
-  String get epubReviewKindReformatted => 'Formatting changed';
+  String get epubReviewKindReformatted => 'Změněno formátování';
 
   @override
-  String get epubReviewKindAdded => 'Added';
+  String get epubReviewKindAdded => 'Přidáno';
 
   @override
-  String get epubReviewKindRemoved => 'Removed';
+  String get epubReviewKindRemoved => 'Odebráno';
 
   @override
-  String get epubReviewKindMoved => 'Moved';
+  String get epubReviewKindMoved => 'Přesunuto';
 
   @override
-  String get epubReviewBefore => 'Before';
+  String get epubReviewBefore => 'Před';
 
   @override
-  String get epubReviewAfter => 'After';
+  String get epubReviewAfter => 'Po';
 
   @override
-  String get epubReviewUndo => 'Undo this change';
+  String get epubReviewUndo => 'Vrátit tuto změnu';
 
   @override
   String epubReviewHintFollow(int count) => count == 1
-      ? '1 mark in your notes is updated'
-      : '$count marks in your notes are updated';
+      ? 'Aktualizuje se $count značka ve vašich poznámkách'
+      : count >= 2 && count <= 4
+      ? 'Aktualizují se $count značky ve vašich poznámkách'
+      : 'Aktualizuje se $count značek ve vašich poznámkách';
 
   @override
   String epubReviewHintLost(int count) => count == 1
-      ? '1 mark stays in its note, with no place left in the book'
-      : '$count marks stay in their notes, with no place left in the book';
+      ? '$count značka zůstává ve své poznámce a v knize pro ni už není místo'
+      : count >= 2 && count <= 4
+      ? '$count značky zůstávají ve svých poznámkách a v knize pro ně už není '
+            'místo'
+      : '$count značek zůstává ve svých poznámkách a v knize pro ně už není '
+            'místo';
 
   @override
   String epubReviewHighlights(int count) => count == 1
-      ? '1 highlight follows the text'
-      : '$count highlights follow the text';
+      ? '$count zvýraznění sleduje text'
+      : count >= 2 && count <= 4
+      ? '$count zvýraznění sledují text'
+      : '$count zvýraznění sleduje text';
 
   @override
   String epubReviewAnnotations(int count) => count == 1
-      ? '1 annotation follows the text'
-      : '$count annotations follow the text';
+      ? '$count anotace sleduje text'
+      : count >= 2 && count <= 4
+      ? '$count anotace sledují text'
+      : '$count anotací sleduje text';
 
   @override
   String epubReviewLinks(int count) => count == 1
-      ? '1 link to this book is updated'
-      : '$count links to this book are updated';
+      ? 'Aktualizuje se $count odkaz na tuto knihu'
+      : count >= 2 && count <= 4
+      ? 'Aktualizují se $count odkazy na tuto knihu'
+      : 'Aktualizuje se $count odkazů na tuto knihu';
 
   @override
   String epubReviewLost(int count) => count == 1
-      ? '1 passage has no place in the book any more. Its highlight stays in the note.'
-      : '$count passages have no place in the book any more. Their highlights stay in the notes.';
+      ? '$count pasáž už nemá v knize místo. Její zvýraznění zůstává v '
+            'poznámce.'
+      : count >= 2 && count <= 4
+      ? '$count pasáže už nemají v knize místo. Jejich zvýraznění zůstávají v '
+            'poznámkách.'
+      : '$count pasáží už nemá v knize místo. Jejich zvýraznění zůstávají v '
+            'poznámkách.';
 
   @override
-  String epubReviewLostItem(String note, String quote) => '$note: “$quote”';
+  String epubReviewLostItem(String note, String quote) => '$note: „$quote“';
 
   @override
   String epubReviewQuotesKept(int count) => count == 1
-      ? '1 quote you changed in your notes is left as it is.'
-      : '$count quotes you changed in your notes are left as they are.';
+      ? '$count citace, kterou jste změnili v poznámkách, zůstává tak, jak je.'
+      : count >= 2 && count <= 4
+      ? '$count citace, které jste změnili v poznámkách, zůstávají tak, jak '
+            'jsou.'
+      : '$count citací, které jste změnili v poznámkách, zůstává tak, jak '
+            'jsou.';
 
   @override
   String epubReviewUnread(int count) => count == 1
-      ? '1 note could not be read. It is tried again when you save.'
-      : '$count notes could not be read. They are tried again when you save.';
+      ? '$count poznámku se nepodařilo přečíst. Při uložení se to zkusí znovu.'
+      : count >= 2 && count <= 4
+      ? '$count poznámky se nepodařilo přečíst. Při uložení se to zkusí znovu.'
+      : '$count poznámek se nepodařilo přečíst. Při uložení se to zkusí znovu.';
 
   @override
   String get epubReviewTrash =>
-      'The book as it was goes to the trash, where you can restore it.';
+      'Kniha, jaká byla, přejde do koše, odkud ji můžete obnovit.';
 
   @override
   String epubReviewSyncSize(String size) =>
-      'The sync will send the whole file again ($size).';
+      'Synchronizace odešle celý soubor znovu ($size).';
 
   @override
   String get epubReviewNoTrash =>
-      'The trash is off: there is no way back to the book as it was.';
+      'Koš je vypnutý: ke knize, jaká byla, se nelze vrátit.';
 
   @override
-  String get epubReviewNoTrashConfirm => 'Save without a way back';
+  String get epubReviewNoTrashConfirm => 'Uložit bez cesty zpět';
 
   @override
-  String get epubReviewCannot => 'This paragraph cannot be written';
+  String get epubReviewCannot => 'Tento odstavec nelze zapsat';
 
   @override
-  String get epubReviewGoTo => 'Go to the paragraph';
+  String get epubReviewGoTo => 'Přejít na odstavec';
 
   @override
-  String get epubReviewSave => 'Save to the book';
+  String get epubReviewSave => 'Uložit do knihy';
 
   @override
-  String get epubReviewDiscardAll => 'Discard all';
+  String get epubReviewDiscardAll => 'Zahodit vše';
 
   @override
-  String get epubReviewKeepWriting => 'Keep writing';
+  String get epubReviewKeepWriting => 'Psát dál';
 
   @override
-  String get epubReviewUnplacedNote => 'Not placed: it stays in your draft';
+  String get epubReviewUnplacedNote => 'Neumístěno: zůstává ve vašem konceptu';
 
   @override
-  String get epubReviewEmpty => 'There is nothing to save.';
+  String get epubReviewEmpty => 'Není co ukládat.';
 
   @override
-  String get epubReviewBroken => 'The changes could not be reviewed.';
+  String get epubReviewBroken => 'Změny se nepodařilo zkontrolovat.';
 
   @override
   String get epubReviewBrokenChanged =>
-      'The book changed on disk. Go back to the editor: the book will be read again.';
+      'Kniha se na disku změnila. Vraťte se do editoru: kniha se přečte znovu.';
 
   @override
-  String get epubSaving => 'Saving…';
+  String get epubSaving => 'Ukládání…';
 
   @override
-  String get epubSaved => 'Saved to the book.';
+  String get epubSaved => 'Uloženo do knihy.';
 
   @override
   String get epubSaveChanged =>
-      'The book changed on disk while you were writing. Your changes were applied to its new text: look them over and save again.';
+      'Kniha se na disku změnila, zatímco jste psali. Vaše změny byly použity '
+      'na její nový text: projděte je a uložte znovu.';
 
   @override
   String get epubSaveUnverified =>
-      'The new book did not check out against the old one, so nothing was changed.';
+      'Nová kniha neodpovídala staré, proto se nic nezměnilo.';
 
   @override
   String get epubSaveRefused =>
-      'This book can no longer be edited, so nothing was changed.';
+      'Tuto knihu už nelze upravovat, proto se nic nezměnilo.';
 
   @override
   String get epubSaveUnwritable =>
-      'The book could not be written: there is no room, or no permission. Nothing was changed.';
+      'Knihu se nepodařilo zapsat: není místo nebo oprávnění. Nic se '
+      'nezměnilo.';
 
   @override
   String get epubSaveStale =>
-      'The text changed while the changes were being checked. Look them over and save again.';
+      'Text se změnil, zatímco se změny kontrolovaly. Projděte je a uložte '
+      'znovu.';
 
   @override
   String epubSavedNotesFailed(int count) => count == 1
-      ? 'The book is saved, but 1 note could not be updated.'
-      : 'The book is saved, but $count notes could not be updated.';
+      ? 'Kniha je uložena, ale $count poznámku se nepodařilo aktualizovat.'
+      : count >= 2 && count <= 4
+      ? 'Kniha je uložena, ale $count poznámky se nepodařilo aktualizovat.'
+      : 'Kniha je uložena, ale $count poznámek se nepodařilo aktualizovat.';
 
   @override
-  String get epubSaveTryAgain => 'Try again';
+  String get epubSaveTryAgain => 'Zkusit znovu';
 
   @override
   String get epubShowControlsHint => 'Zobrazit ovládací prvky';

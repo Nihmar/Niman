@@ -641,11 +641,11 @@ final class EnglishStrings extends Strings {
 
   @override
   String get epubFailNoteAdded =>
-      'A note cannot be added: a chapter\'s notes are the book\'s.';
+      "A note cannot be added: a chapter's notes are the book's.";
 
   @override
   String get epubFailNoteStillCited =>
-      'A note\'s text was taken out while the chapter still cites it.';
+      "A note's text was taken out while the chapter still cites it.";
 
   @override
   String get epubFailDanglingNote =>
@@ -653,11 +653,11 @@ final class EnglishStrings extends Strings {
 
   @override
   String get epubFailTableColumns =>
-      'A table\'s columns cannot be added or taken out.';
+      "A table's columns cannot be added or taken out.";
 
   @override
   String get epubFailTableAlignment =>
-      'A table\'s columns cannot be given an alignment.';
+      "A table's columns cannot be given an alignment.";
 
   @override
   String get epubFailTaskBox =>
@@ -676,7 +676,8 @@ final class EnglishStrings extends Strings {
 
   @override
   String get epubFailRunsMerge =>
-      'Taking this out would run the text on either side of it into one paragraph.';
+      'Taking this out would run the text on either side of it into one '
+      'paragraph.';
 
   @override
   String get epubFailItemShape =>
@@ -758,8 +759,10 @@ final class EnglishStrings extends Strings {
 
   @override
   String epubReviewLost(int count) => count == 1
-      ? '1 passage has no place in the book any more. Its highlight stays in the note.'
-      : '$count passages have no place in the book any more. Their highlights stay in the notes.';
+      ? '1 passage has no place in the book any more. Its highlight stays in '
+            'the note.'
+      : '$count passages have no place in the book any more. Their highlights '
+            'stay in the notes.';
 
   @override
   String epubReviewLostItem(String note, String quote) => '$note: “$quote”';
@@ -815,7 +818,8 @@ final class EnglishStrings extends Strings {
 
   @override
   String get epubReviewBrokenChanged =>
-      'The book changed on disk. Go back to the editor: the book will be read again.';
+      'The book changed on disk. Go back to the editor: the book will be read '
+      'again.';
 
   @override
   String get epubSaving => 'Saving…';
@@ -825,11 +829,13 @@ final class EnglishStrings extends Strings {
 
   @override
   String get epubSaveChanged =>
-      'The book changed on disk while you were writing. Your changes were applied to its new text: look them over and save again.';
+      'The book changed on disk while you were writing. Your changes were '
+      'applied to its new text: look them over and save again.';
 
   @override
   String get epubSaveUnverified =>
-      'The new book did not check out against the old one, so nothing was changed.';
+      'The new book did not check out against the old one, so nothing was '
+      'changed.';
 
   @override
   String get epubSaveRefused =>
@@ -837,11 +843,13 @@ final class EnglishStrings extends Strings {
 
   @override
   String get epubSaveUnwritable =>
-      'The book could not be written: there is no room, or no permission. Nothing was changed.';
+      'The book could not be written: there is no room, or no permission. '
+      'Nothing was changed.';
 
   @override
   String get epubSaveStale =>
-      'The text changed while the changes were being checked. Look them over and save again.';
+      'The text changed while the changes were being checked. Look them over '
+      'and save again.';
 
   @override
   String epubSavedNotesFailed(int count) => count == 1

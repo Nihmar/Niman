@@ -567,287 +567,285 @@ final class HungarianStrings extends Strings {
   String get epubEditNewParagraph => 'Új bekezdés';
 
   @override
-  String get epubLockBytes => 'its text cannot be written back byte for byte';
+  String get epubLockBytes => 'a szövege nem írható vissza bájtról bájtra';
 
   @override
-  String get epubLockNotXml => 'the chapter is not well-formed';
+  String get epubLockNotXml => 'a fejezet nem jól formált';
 
   @override
-  String get epubLockNoBody => 'the chapter has no body';
+  String get epubLockNoBody => 'a fejezetnek nincs törzse';
 
   @override
-  String get epubLockNotTraced => 'its place in the book could not be found';
+  String get epubLockNotTraced => 'a helye a könyvben nem található';
 
   @override
-  String get epubLockSeveralElements =>
-      'it is made of several elements of the book';
+  String get epubLockSeveralElements => 'a könyv több elemből áll';
 
   @override
-  String get epubLockMergedCells => 'a table with merged cells';
+  String get epubLockMergedCells => 'összevont cellákat tartalmazó táblázat';
 
   @override
-  String get epubLockNestedTable => 'a table inside a table';
+  String get epubLockNestedTable => 'táblázat egy táblázatban';
 
   @override
   String get epubLockUnevenRows =>
-      'a table whose rows have different numbers of cells';
+      'olyan táblázat, amelynek sorai különböző számú cellát tartalmaznak';
 
   @override
-  String get epubLockSvg => 'a vector drawing';
+  String get epubLockSvg => 'vektorrajz';
 
   @override
-  String get epubLockFormula => 'a formula';
+  String get epubLockFormula => 'képlet';
 
   @override
-  String get epubLockForeign => 'it holds an element the text cannot keep';
+  String get epubLockForeign =>
+      'olyan elemet tartalmaz, amelyet a szöveg nem tud megtartani';
 
   @override
-  String get epubLockMissingPicture => 'a picture the book does not have';
+  String get epubLockMissingPicture => 'olyan kép, amely nincs a könyvben';
 
   @override
-  String get epubLockCode => 'code';
+  String get epubLockCode => 'kód';
 
   @override
-  String get epubLockTerm => 'a term of a definition list';
+  String get epubLockTerm => 'egy definíciós lista fogalma';
 
   @override
-  String get epubLockCallout => 'a callout or a diagram';
+  String get epubLockCallout => 'kiemelt doboz vagy diagram';
 
   @override
-  String get epubLockTextAfterList => 'words after a nested list';
+  String get epubLockTextAfterList => 'szavak egy beágyazott lista után';
 
   @override
-  String get epubLockFrontMatter => 'front matter';
+  String get epubLockFrontMatter => 'frontmatter';
 
   @override
-  String get epubLockHtmlBlock => 'an HTML block';
+  String get epubLockHtmlBlock => 'HTML-blokk';
 
   @override
-  String get epubLockLinkDefinition => 'a link definition';
+  String get epubLockLinkDefinition => 'hivatkozásdefiníció';
 
   @override
-  String get epubLockColumns => 'columns';
+  String get epubLockColumns => 'oszlopok';
 
   @override
-  String get epubLockAppBlock => 'a block a book cannot hold';
+  String get epubLockAppBlock => 'olyan blokk, amelyet a könyv nem tud tárolni';
 
   @override
-  String get epubLockContents => 'the contents list of the book';
+  String get epubLockContents => 'a könyv tartalomjegyzéke';
 
   @override
-  String epubFailNotStorable(String what) => 'A book cannot store this: $what.';
+  String epubFailNotStorable(String what) =>
+      'A könyv ezt nem tudja tárolni: $what.';
 
   @override
   String get epubFailNoteAdded =>
-      'A note cannot be added: a chapter\'s notes are the book\'s.';
+      'Lábjegyzet nem adható hozzá: egy fejezet lábjegyzetei a könyvhöz '
+      'tartoznak.';
 
   @override
   String get epubFailNoteStillCited =>
-      'A note\'s text was taken out while the chapter still cites it.';
+      'Egy lábjegyzet szövegét eltávolították, miközben a fejezet még '
+      'hivatkozik rá.';
 
   @override
   String get epubFailDanglingNote =>
-      'There is a reference to a note that does not exist.';
+      'Van hivatkozás egy lábjegyzetre, amely nem létezik.';
 
   @override
   String get epubFailTableColumns =>
-      'A table\'s columns cannot be added or taken out.';
+      'Táblázat oszlopai nem adhatók hozzá és nem távolíthatók el.';
 
   @override
   String get epubFailTableAlignment =>
-      'A table\'s columns cannot be given an alignment.';
+      'Táblázat oszlopaihoz nem adható igazítás.';
 
   @override
   String get epubFailTaskBox =>
-      'A checkbox cannot be added to a list item or taken off it.';
+      'Listaelemhez jelölőnégyzet nem adható hozzá, és nem vehető le róla.';
 
   @override
-  String get epubFailKindChange => 'A block cannot be made this kind of block.';
+  String get epubFailKindChange => 'Egy blokkból nem lehet ilyen fajta blokk.';
 
   @override
-  String get epubFailNoPlace =>
-      'There is no place in the chapter for this block.';
+  String get epubFailNoPlace => 'A fejezetben nincs hely ennek a blokknak.';
 
   @override
   String get epubFailFormatting =>
-      'The formatting of this paragraph cannot be changed.';
+      'Ennek a bekezdésnek a formázása nem módosítható.';
 
   @override
   String get epubFailRunsMerge =>
-      'Taking this out would run the text on either side of it into one paragraph.';
+      'Az eltávolítása a két oldalán lévő szöveget egyetlen bekezdéssé '
+      'olvasztaná.';
 
   @override
   String get epubFailItemShape =>
-      'A list item or a note can hold only one block.';
+      'Egy listaelem vagy lábjegyzet csak egy blokkot tartalmazhat.';
 
   @override
-  String get epubFailEmptyChapter => 'The chapter would be left with no text.';
+  String get epubFailEmptyChapter => 'A fejezetben nem maradna szöveg.';
 
   @override
   String get epubFailUnreadable =>
-      'A block of the book could not be read safely.';
+      'A könyv egyik blokkját nem sikerült biztonságosan elolvasni.';
 
   @override
   String get epubFailMismatch =>
-      'The chapter would not read back as it was written.';
+      'A fejezet nem olvasódna vissza úgy, ahogy meg lett írva.';
 
   @override
-  String get epubFailMalformed => 'The chapter would not be well-formed.';
+  String get epubFailMalformed => 'A fejezet nem lenne jól formált.';
 
   @override
-  String get epubEditElsewhere => 'This book is being edited in another place.';
+  String get epubEditElsewhere => 'Ezt a könyvet máshol szerkesztik.';
 
   @override
-  String epubReviewTitleIn(int count, String book) => count == 1
-      ? '1 paragraph changed in “$book”'
-      : '$count paragraphs changed in “$book”';
+  String epubReviewTitleIn(int count, String book) =>
+      '$count bekezdés módosult itt: „$book”';
 
   @override
-  String get epubReviewWorking => 'Reading your changes…';
+  String get epubReviewWorking => 'A módosításaid beolvasása…';
 
   @override
-  String get epubReviewKindChanged => 'Changed';
+  String get epubReviewKindChanged => 'Módosítva';
 
   @override
-  String get epubReviewKindReformatted => 'Formatting changed';
+  String get epubReviewKindReformatted => 'Formázás módosítva';
 
   @override
-  String get epubReviewKindAdded => 'Added';
+  String get epubReviewKindAdded => 'Hozzáadva';
 
   @override
-  String get epubReviewKindRemoved => 'Removed';
+  String get epubReviewKindRemoved => 'Eltávolítva';
 
   @override
-  String get epubReviewKindMoved => 'Moved';
+  String get epubReviewKindMoved => 'Áthelyezve';
 
   @override
-  String get epubReviewBefore => 'Before';
+  String get epubReviewBefore => 'Előtte';
 
   @override
-  String get epubReviewAfter => 'After';
+  String get epubReviewAfter => 'Utána';
 
   @override
-  String get epubReviewUndo => 'Undo this change';
+  String get epubReviewUndo => 'Módosítás visszavonása';
 
   @override
-  String epubReviewHintFollow(int count) => count == 1
-      ? '1 mark in your notes is updated'
-      : '$count marks in your notes are updated';
+  String epubReviewHintFollow(int count) =>
+      '$count jelölés frissül a jegyzeteidben';
 
   @override
-  String epubReviewHintLost(int count) => count == 1
-      ? '1 mark stays in its note, with no place left in the book'
-      : '$count marks stay in their notes, with no place left in the book';
+  String epubReviewHintLost(int count) =>
+      '$count jelölés a jegyzetében marad, de a könyvben már nincs helye';
 
   @override
-  String epubReviewHighlights(int count) => count == 1
-      ? '1 highlight follows the text'
-      : '$count highlights follow the text';
+  String epubReviewHighlights(int count) => '$count kiemelés követi a szöveget';
 
   @override
-  String epubReviewAnnotations(int count) => count == 1
-      ? '1 annotation follows the text'
-      : '$count annotations follow the text';
+  String epubReviewAnnotations(int count) =>
+      '$count kommentár követi a szöveget';
 
   @override
-  String epubReviewLinks(int count) => count == 1
-      ? '1 link to this book is updated'
-      : '$count links to this book are updated';
+  String epubReviewLinks(int count) =>
+      '$count erre a könyvre mutató hivatkozás frissül';
 
   @override
-  String epubReviewLost(int count) => count == 1
-      ? '1 passage has no place in the book any more. Its highlight stays in the note.'
-      : '$count passages have no place in the book any more. Their highlights stay in the notes.';
+  String epubReviewLost(int count) =>
+      '$count szakasznak már nincs helye a könyvben. A kiemelése a jegyzetben '
+      'marad.';
 
   @override
-  String epubReviewLostItem(String note, String quote) => '$note: “$quote”';
+  String epubReviewLostItem(String note, String quote) => '$note: „$quote”';
 
   @override
-  String epubReviewQuotesKept(int count) => count == 1
-      ? '1 quote you changed in your notes is left as it is.'
-      : '$count quotes you changed in your notes are left as they are.';
+  String epubReviewQuotesKept(int count) =>
+      '$count idézet, amelyet a jegyzeteidben módosítottál, változatlan marad.';
 
   @override
-  String epubReviewUnread(int count) => count == 1
-      ? '1 note could not be read. It is tried again when you save.'
-      : '$count notes could not be read. They are tried again when you save.';
+  String epubReviewUnread(int count) =>
+      '$count jegyzetet nem sikerült elolvasni. Mentéskor újra megpróbáljuk.';
 
   @override
   String get epubReviewTrash =>
-      'The book as it was goes to the trash, where you can restore it.';
+      'A könyv eredeti állapota a kukába kerül, onnan visszaállíthatod.';
 
   @override
   String epubReviewSyncSize(String size) =>
-      'The sync will send the whole file again ($size).';
+      'A szinkronizálás újra elküldi a teljes fájlt ($size).';
 
   @override
   String get epubReviewNoTrash =>
-      'The trash is off: there is no way back to the book as it was.';
+      'A kuka ki van kapcsolva: nincs visszaút a könyv eredeti állapotához.';
 
   @override
-  String get epubReviewNoTrashConfirm => 'Save without a way back';
+  String get epubReviewNoTrashConfirm => 'Mentés visszaút nélkül';
 
   @override
-  String get epubReviewCannot => 'This paragraph cannot be written';
+  String get epubReviewCannot => 'Ez a bekezdés nem írható meg';
 
   @override
-  String get epubReviewGoTo => 'Go to the paragraph';
+  String get epubReviewGoTo => 'Ugrás a bekezdéshez';
 
   @override
-  String get epubReviewSave => 'Save to the book';
+  String get epubReviewSave => 'Mentés a könyvbe';
 
   @override
-  String get epubReviewDiscardAll => 'Discard all';
+  String get epubReviewDiscardAll => 'Összes elvetése';
 
   @override
-  String get epubReviewKeepWriting => 'Keep writing';
+  String get epubReviewKeepWriting => 'Írás folytatása';
 
   @override
-  String get epubReviewUnplacedNote => 'Not placed: it stays in your draft';
+  String get epubReviewUnplacedNote =>
+      'Nincs elhelyezve: a piszkozatodban marad';
 
   @override
-  String get epubReviewEmpty => 'There is nothing to save.';
+  String get epubReviewEmpty => 'Nincs mit menteni.';
 
   @override
-  String get epubReviewBroken => 'The changes could not be reviewed.';
+  String get epubReviewBroken => 'A módosításokat nem sikerült áttekinteni.';
 
   @override
   String get epubReviewBrokenChanged =>
-      'The book changed on disk. Go back to the editor: the book will be read again.';
+      'A könyv megváltozott a lemezen. Térj vissza a szerkesztőhöz: a könyvet '
+      'újraolvassuk.';
 
   @override
-  String get epubSaving => 'Saving…';
+  String get epubSaving => 'Mentés…';
 
   @override
-  String get epubSaved => 'Saved to the book.';
+  String get epubSaved => 'Mentve a könyvbe.';
 
   @override
   String get epubSaveChanged =>
-      'The book changed on disk while you were writing. Your changes were applied to its new text: look them over and save again.';
+      'A könyv megváltozott a lemezen, miközben írtál. A módosításaid az új '
+      'szövegre lettek alkalmazva: nézd át őket, és mentsd újra.';
 
   @override
   String get epubSaveUnverified =>
-      'The new book did not check out against the old one, so nothing was changed.';
+      'Az új könyv nem egyezett a régivel, ezért semmi sem változott.';
 
   @override
   String get epubSaveRefused =>
-      'This book can no longer be edited, so nothing was changed.';
+      'Ezt a könyvet már nem lehet szerkeszteni, ezért semmi sem változott.';
 
   @override
   String get epubSaveUnwritable =>
-      'The book could not be written: there is no room, or no permission. Nothing was changed.';
+      'A könyvet nem sikerült megírni: nincs hely vagy engedély. Semmi sem '
+      'változott.';
 
   @override
   String get epubSaveStale =>
-      'The text changed while the changes were being checked. Look them over and save again.';
+      'A szöveg megváltozott, miközben a módosításokat ellenőriztük. Nézd át '
+      'őket, és mentsd újra.';
 
   @override
-  String epubSavedNotesFailed(int count) => count == 1
-      ? 'The book is saved, but 1 note could not be updated.'
-      : 'The book is saved, but $count notes could not be updated.';
+  String epubSavedNotesFailed(int count) =>
+      'A könyv mentve, de $count jegyzetet nem sikerült frissíteni.';
 
   @override
-  String get epubSaveTryAgain => 'Try again';
+  String get epubSaveTryAgain => 'Próbáld újra';
 
   @override
   String get epubShowControlsHint => 'A vezérlők megjelenítése';

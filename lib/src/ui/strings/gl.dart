@@ -577,287 +577,296 @@ final class GalicianStrings extends Strings {
   String get epubEditNewParagraph => 'Novo parágrafo';
 
   @override
-  String get epubLockBytes => 'its text cannot be written back byte for byte';
+  String get epubLockBytes =>
+      'o seu texto non se pode volver escribir byte a byte';
 
   @override
-  String get epubLockNotXml => 'the chapter is not well-formed';
+  String get epubLockNotXml => 'o capítulo non está ben formado';
 
   @override
-  String get epubLockNoBody => 'the chapter has no body';
+  String get epubLockNoBody => 'o capítulo non ten corpo';
 
   @override
-  String get epubLockNotTraced => 'its place in the book could not be found';
+  String get epubLockNotTraced => 'non se atopou o seu lugar no libro';
 
   @override
   String get epubLockSeveralElements =>
-      'it is made of several elements of the book';
+      'está formado por varios elementos do libro';
 
   @override
-  String get epubLockMergedCells => 'a table with merged cells';
+  String get epubLockMergedCells => 'unha táboa con celas combinadas';
 
   @override
-  String get epubLockNestedTable => 'a table inside a table';
+  String get epubLockNestedTable => 'unha táboa dentro doutra táboa';
 
   @override
   String get epubLockUnevenRows =>
-      'a table whose rows have different numbers of cells';
+      'unha táboa cuxas filas teñen distinto número de celas';
 
   @override
-  String get epubLockSvg => 'a vector drawing';
+  String get epubLockSvg => 'un debuxo vectorial';
 
   @override
-  String get epubLockFormula => 'a formula';
+  String get epubLockFormula => 'unha fórmula';
 
   @override
-  String get epubLockForeign => 'it holds an element the text cannot keep';
+  String get epubLockForeign =>
+      'contén un elemento que o texto non pode conservar';
 
   @override
-  String get epubLockMissingPicture => 'a picture the book does not have';
+  String get epubLockMissingPicture => 'unha imaxe que o libro non ten';
 
   @override
-  String get epubLockCode => 'code';
+  String get epubLockCode => 'código';
 
   @override
-  String get epubLockTerm => 'a term of a definition list';
+  String get epubLockTerm => 'un termo dunha lista de definicións';
 
   @override
-  String get epubLockCallout => 'a callout or a diagram';
+  String get epubLockCallout => 'un cadro destacado ou un diagrama';
 
   @override
-  String get epubLockTextAfterList => 'words after a nested list';
+  String get epubLockTextAfterList => 'palabras despois dunha lista aniñada';
 
   @override
-  String get epubLockFrontMatter => 'front matter';
+  String get epubLockFrontMatter => 'frontmatter';
 
   @override
-  String get epubLockHtmlBlock => 'an HTML block';
+  String get epubLockHtmlBlock => 'un bloque HTML';
 
   @override
-  String get epubLockLinkDefinition => 'a link definition';
+  String get epubLockLinkDefinition => 'unha definición de enlace';
 
   @override
-  String get epubLockColumns => 'columns';
+  String get epubLockColumns => 'columnas';
 
   @override
-  String get epubLockAppBlock => 'a block a book cannot hold';
+  String get epubLockAppBlock => 'un bloque que un libro non pode conter';
 
   @override
-  String get epubLockContents => 'the contents list of the book';
+  String get epubLockContents => 'o índice do libro';
 
   @override
-  String epubFailNotStorable(String what) => 'A book cannot store this: $what.';
+  String epubFailNotStorable(String what) =>
+      'Un libro non pode gardar isto: $what.';
 
   @override
   String get epubFailNoteAdded =>
-      'A note cannot be added: a chapter\'s notes are the book\'s.';
+      'Non se pode engadir unha nota ao pé: as notas ao pé dun capítulo son '
+      'as do libro.';
 
   @override
   String get epubFailNoteStillCited =>
-      'A note\'s text was taken out while the chapter still cites it.';
+      'Retirouse o texto dunha nota ao pé mentres o capítulo aínda a cita.';
 
   @override
   String get epubFailDanglingNote =>
-      'There is a reference to a note that does not exist.';
+      'Hai unha referencia a unha nota ao pé que non existe.';
 
   @override
   String get epubFailTableColumns =>
-      'A table\'s columns cannot be added or taken out.';
+      'Non se poden engadir nin quitar columnas dunha táboa.';
 
   @override
   String get epubFailTableAlignment =>
-      'A table\'s columns cannot be given an alignment.';
+      'Non se pode dar un aliñamento ás columnas dunha táboa.';
 
   @override
   String get epubFailTaskBox =>
-      'A checkbox cannot be added to a list item or taken off it.';
+      'Non se pode engadir nin quitar unha caixa dun elemento de lista.';
 
   @override
-  String get epubFailKindChange => 'A block cannot be made this kind of block.';
+  String get epubFailKindChange =>
+      'Un bloque non se pode converter neste tipo de bloque.';
 
   @override
-  String get epubFailNoPlace =>
-      'There is no place in the chapter for this block.';
+  String get epubFailNoPlace => 'Non hai lugar no capítulo para este bloque.';
 
   @override
   String get epubFailFormatting =>
-      'The formatting of this paragraph cannot be changed.';
+      'Non se pode cambiar o formato deste parágrafo.';
 
   @override
   String get epubFailRunsMerge =>
-      'Taking this out would run the text on either side of it into one paragraph.';
+      'Ao quitalo, o texto de ambos os lados quedaría unido nun só parágrafo.';
 
   @override
   String get epubFailItemShape =>
-      'A list item or a note can hold only one block.';
+      'Un elemento de lista ou unha nota ao pé só pode conter un bloque.';
 
   @override
-  String get epubFailEmptyChapter => 'The chapter would be left with no text.';
+  String get epubFailEmptyChapter => 'O capítulo quedaría sen texto.';
 
   @override
   String get epubFailUnreadable =>
-      'A block of the book could not be read safely.';
+      'Non se puido ler con seguridade un bloque do libro.';
 
   @override
   String get epubFailMismatch =>
-      'The chapter would not read back as it was written.';
+      'O capítulo non se leería de volta tal como se escribiu.';
 
   @override
-  String get epubFailMalformed => 'The chapter would not be well-formed.';
+  String get epubFailMalformed => 'O capítulo non estaría ben formado.';
 
   @override
-  String get epubEditElsewhere => 'This book is being edited in another place.';
+  String get epubEditElsewhere => 'Este libro estase a editar noutro lugar.';
 
   @override
   String epubReviewTitleIn(int count, String book) => count == 1
-      ? '1 paragraph changed in “$book”'
-      : '$count paragraphs changed in “$book”';
+      ? '1 parágrafo cambiado en “$book”'
+      : '$count parágrafos cambiados en “$book”';
 
   @override
-  String get epubReviewWorking => 'Reading your changes…';
+  String get epubReviewWorking => 'Lendo os teus cambios…';
 
   @override
-  String get epubReviewKindChanged => 'Changed';
+  String get epubReviewKindChanged => 'Cambiado';
 
   @override
-  String get epubReviewKindReformatted => 'Formatting changed';
+  String get epubReviewKindReformatted => 'Formato cambiado';
 
   @override
-  String get epubReviewKindAdded => 'Added';
+  String get epubReviewKindAdded => 'Engadido';
 
   @override
-  String get epubReviewKindRemoved => 'Removed';
+  String get epubReviewKindRemoved => 'Eliminado';
 
   @override
-  String get epubReviewKindMoved => 'Moved';
+  String get epubReviewKindMoved => 'Movido';
 
   @override
-  String get epubReviewBefore => 'Before';
+  String get epubReviewBefore => 'Antes';
 
   @override
-  String get epubReviewAfter => 'After';
+  String get epubReviewAfter => 'Despois';
 
   @override
-  String get epubReviewUndo => 'Undo this change';
+  String get epubReviewUndo => 'Desfacer este cambio';
 
   @override
   String epubReviewHintFollow(int count) => count == 1
-      ? '1 mark in your notes is updated'
-      : '$count marks in your notes are updated';
+      ? 'Actualízase 1 marca das túas notas'
+      : 'Actualízanse $count marcas das túas notas';
 
   @override
   String epubReviewHintLost(int count) => count == 1
-      ? '1 mark stays in its note, with no place left in the book'
-      : '$count marks stay in their notes, with no place left in the book';
+      ? '1 marca queda na súa nota, sen lugar no libro'
+      : '$count marcas quedan nas súas notas, sen lugar no libro';
 
   @override
   String epubReviewHighlights(int count) => count == 1
-      ? '1 highlight follows the text'
-      : '$count highlights follow the text';
+      ? '1 resaltado segue o texto'
+      : '$count resaltados seguen o texto';
 
   @override
   String epubReviewAnnotations(int count) => count == 1
-      ? '1 annotation follows the text'
-      : '$count annotations follow the text';
+      ? '1 anotación segue o texto'
+      : '$count anotacións seguen o texto';
 
   @override
   String epubReviewLinks(int count) => count == 1
-      ? '1 link to this book is updated'
-      : '$count links to this book are updated';
+      ? 'Actualízase 1 enlace a este libro'
+      : 'Actualízanse $count enlaces a este libro';
 
   @override
   String epubReviewLost(int count) => count == 1
-      ? '1 passage has no place in the book any more. Its highlight stays in the note.'
-      : '$count passages have no place in the book any more. Their highlights stay in the notes.';
+      ? '1 pasaxe xa non ten lugar no libro. O seu resaltado queda na nota.'
+      : '$count pasaxes xa non teñen lugar no libro. Os seus resaltados '
+            'quedan nas notas.';
 
   @override
   String epubReviewLostItem(String note, String quote) => '$note: “$quote”';
 
   @override
   String epubReviewQuotesKept(int count) => count == 1
-      ? '1 quote you changed in your notes is left as it is.'
-      : '$count quotes you changed in your notes are left as they are.';
+      ? '1 cita que cambiaches nas túas notas déixase tal como está.'
+      : '$count citas que cambiaches nas túas notas déixanse tal como están.';
 
   @override
   String epubReviewUnread(int count) => count == 1
-      ? '1 note could not be read. It is tried again when you save.'
-      : '$count notes could not be read. They are tried again when you save.';
+      ? 'Non se puido ler 1 nota. Tentarase de novo ao gardar.'
+      : 'Non se puideron ler $count notas. Tentarase de novo ao gardar.';
 
   @override
   String get epubReviewTrash =>
-      'The book as it was goes to the trash, where you can restore it.';
+      'O libro tal como era vai ao paperilleiro, desde onde podes restauralo.';
 
   @override
   String epubReviewSyncSize(String size) =>
-      'The sync will send the whole file again ($size).';
+      'A sincronización volverá enviar o ficheiro enteiro ($size).';
 
   @override
   String get epubReviewNoTrash =>
-      'The trash is off: there is no way back to the book as it was.';
+      'O paperilleiro está desactivado: non haberá xeito de volver ao libro '
+      'tal como era.';
 
   @override
-  String get epubReviewNoTrashConfirm => 'Save without a way back';
+  String get epubReviewNoTrashConfirm => 'Gardar sen volta atrás';
 
   @override
-  String get epubReviewCannot => 'This paragraph cannot be written';
+  String get epubReviewCannot => 'Este parágrafo non se pode escribir';
 
   @override
-  String get epubReviewGoTo => 'Go to the paragraph';
+  String get epubReviewGoTo => 'Ir ao parágrafo';
 
   @override
-  String get epubReviewSave => 'Save to the book';
+  String get epubReviewSave => 'Gardar no libro';
 
   @override
-  String get epubReviewDiscardAll => 'Discard all';
+  String get epubReviewDiscardAll => 'Descartar todo';
 
   @override
-  String get epubReviewKeepWriting => 'Keep writing';
+  String get epubReviewKeepWriting => 'Seguir escribindo';
 
   @override
-  String get epubReviewUnplacedNote => 'Not placed: it stays in your draft';
+  String get epubReviewUnplacedNote => 'Sen colocar: queda no teu borrador';
 
   @override
-  String get epubReviewEmpty => 'There is nothing to save.';
+  String get epubReviewEmpty => 'Non hai nada que gardar.';
 
   @override
-  String get epubReviewBroken => 'The changes could not be reviewed.';
+  String get epubReviewBroken => 'Non se puideron revisar os cambios.';
 
   @override
   String get epubReviewBrokenChanged =>
-      'The book changed on disk. Go back to the editor: the book will be read again.';
+      'O libro cambiou no disco. Volve ao editor: o libro lerase de novo.';
 
   @override
-  String get epubSaving => 'Saving…';
+  String get epubSaving => 'Gardando…';
 
   @override
-  String get epubSaved => 'Saved to the book.';
+  String get epubSaved => 'Gardado no libro.';
 
   @override
   String get epubSaveChanged =>
-      'The book changed on disk while you were writing. Your changes were applied to its new text: look them over and save again.';
+      'O libro cambiou no disco mentres escribías. Os teus cambios '
+      'aplicáronse ao seu texto novo: revísaos e garda de novo.';
 
   @override
   String get epubSaveUnverified =>
-      'The new book did not check out against the old one, so nothing was changed.';
+      'O libro novo non coincidía co anterior, así que non se cambiou nada.';
 
   @override
   String get epubSaveRefused =>
-      'This book can no longer be edited, so nothing was changed.';
+      'Este libro xa non se pode editar, así que non se cambiou nada.';
 
   @override
   String get epubSaveUnwritable =>
-      'The book could not be written: there is no room, or no permission. Nothing was changed.';
+      'Non se puido escribir o libro: non hai espazo ou permiso. Non se '
+      'cambiou nada.';
 
   @override
   String get epubSaveStale =>
-      'The text changed while the changes were being checked. Look them over and save again.';
+      'O texto cambiou mentres se comprobaban os cambios. Revísaos e garda de '
+      'novo.';
 
   @override
   String epubSavedNotesFailed(int count) => count == 1
-      ? 'The book is saved, but 1 note could not be updated.'
-      : 'The book is saved, but $count notes could not be updated.';
+      ? 'O libro está gardado, pero non se puido actualizar 1 nota.'
+      : 'O libro está gardado, pero non se puideron actualizar $count notas.';
 
   @override
-  String get epubSaveTryAgain => 'Try again';
+  String get epubSaveTryAgain => 'Tentar de novo';
 
   @override
   String get epubShowControlsHint => 'Amosar os controis';

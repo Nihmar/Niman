@@ -574,287 +574,308 @@ final class IcelandicStrings extends Strings {
   String get epubEditNewParagraph => 'Ný málsgrein';
 
   @override
-  String get epubLockBytes => 'its text cannot be written back byte for byte';
+  String get epubLockBytes =>
+      'ekki er hægt að skrifa texta þess aftur bæti fyrir bæti';
 
   @override
-  String get epubLockNotXml => 'the chapter is not well-formed';
+  String get epubLockNotXml => 'kaflinn er ekki rétt myndaður';
 
   @override
-  String get epubLockNoBody => 'the chapter has no body';
+  String get epubLockNoBody => 'kaflinn hefur ekkert meginmál';
 
   @override
-  String get epubLockNotTraced => 'its place in the book could not be found';
+  String get epubLockNotTraced => 'ekki tókst að finna stað þess í bókinni';
 
   @override
   String get epubLockSeveralElements =>
-      'it is made of several elements of the book';
+      'það er gert úr nokkrum þáttum bókarinnar';
 
   @override
-  String get epubLockMergedCells => 'a table with merged cells';
+  String get epubLockMergedCells => 'tafla með sameinuðum reitum';
 
   @override
-  String get epubLockNestedTable => 'a table inside a table';
+  String get epubLockNestedTable => 'tafla inni í töflu';
 
   @override
-  String get epubLockUnevenRows =>
-      'a table whose rows have different numbers of cells';
+  String get epubLockUnevenRows => 'tafla þar sem raðir hafa mismarga reiti';
 
   @override
-  String get epubLockSvg => 'a vector drawing';
+  String get epubLockSvg => 'vektormynd';
 
   @override
-  String get epubLockFormula => 'a formula';
+  String get epubLockFormula => 'formúla';
 
   @override
-  String get epubLockForeign => 'it holds an element the text cannot keep';
+  String get epubLockForeign =>
+      'það inniheldur þátt sem textinn getur ekki varðveitt';
 
   @override
-  String get epubLockMissingPicture => 'a picture the book does not have';
+  String get epubLockMissingPicture => 'mynd sem bókin hefur ekki';
 
   @override
-  String get epubLockCode => 'code';
+  String get epubLockCode => 'kóði';
 
   @override
-  String get epubLockTerm => 'a term of a definition list';
+  String get epubLockTerm => 'hugtak úr skilgreiningalista';
 
   @override
-  String get epubLockCallout => 'a callout or a diagram';
+  String get epubLockCallout => 'áberandi reitur eða skýringarmynd';
 
   @override
-  String get epubLockTextAfterList => 'words after a nested list';
+  String get epubLockTextAfterList => 'orð á eftir innfelldum lista';
 
   @override
-  String get epubLockFrontMatter => 'front matter';
+  String get epubLockFrontMatter => 'frontmatter';
 
   @override
-  String get epubLockHtmlBlock => 'an HTML block';
+  String get epubLockHtmlBlock => 'HTML-blokk';
 
   @override
-  String get epubLockLinkDefinition => 'a link definition';
+  String get epubLockLinkDefinition => 'tengilsskilgreining';
 
   @override
-  String get epubLockColumns => 'columns';
+  String get epubLockColumns => 'dálkar';
 
   @override
-  String get epubLockAppBlock => 'a block a book cannot hold';
+  String get epubLockAppBlock => 'blokk sem bók getur ekki geymt';
 
   @override
-  String get epubLockContents => 'the contents list of the book';
+  String get epubLockContents => 'efnisyfirlit bókarinnar';
 
   @override
-  String epubFailNotStorable(String what) => 'A book cannot store this: $what.';
+  String epubFailNotStorable(String what) =>
+      'Bók getur ekki geymt þetta: $what.';
 
   @override
   String get epubFailNoteAdded =>
-      'A note cannot be added: a chapter\'s notes are the book\'s.';
+      'Ekki er hægt að bæta við neðanmálsgrein: neðanmálsgreinar kafla '
+      'tilheyra bókinni.';
 
   @override
   String get epubFailNoteStillCited =>
-      'A note\'s text was taken out while the chapter still cites it.';
+      'Texti neðanmálsgreinar var fjarlægður á meðan kaflinn vitnar enn í '
+      'hana.';
 
   @override
   String get epubFailDanglingNote =>
-      'There is a reference to a note that does not exist.';
+      'Vísað er í neðanmálsgrein sem er ekki til.';
 
   @override
   String get epubFailTableColumns =>
-      'A table\'s columns cannot be added or taken out.';
+      'Ekki er hægt að bæta við eða fjarlægja dálka töflu.';
 
   @override
   String get epubFailTableAlignment =>
-      'A table\'s columns cannot be given an alignment.';
+      'Ekki er hægt að stilla jöfnun á dálka töflu.';
 
   @override
   String get epubFailTaskBox =>
-      'A checkbox cannot be added to a list item or taken off it.';
+      'Ekki er hægt að bæta gátreit við listaatriði eða fjarlægja hann af því.';
 
   @override
-  String get epubFailKindChange => 'A block cannot be made this kind of block.';
+  String get epubFailKindChange =>
+      'Ekki er hægt að gera blokk að þessari tegund blokkar.';
 
   @override
   String get epubFailNoPlace =>
-      'There is no place in the chapter for this block.';
+      'Enginn staður er í kaflanum fyrir þessa blokk.';
 
   @override
   String get epubFailFormatting =>
-      'The formatting of this paragraph cannot be changed.';
+      'Ekki er hægt að breyta sniði þessarar málsgreinar.';
 
   @override
   String get epubFailRunsMerge =>
-      'Taking this out would run the text on either side of it into one paragraph.';
+      'Ef þetta væri fjarlægt rynni textinn beggja vegna saman í eina '
+      'málsgrein.';
 
   @override
   String get epubFailItemShape =>
-      'A list item or a note can hold only one block.';
+      'Listaatriði eða neðanmálsgrein getur aðeins innihaldið eina blokk.';
 
   @override
-  String get epubFailEmptyChapter => 'The chapter would be left with no text.';
+  String get epubFailEmptyChapter => 'Kaflinn yrði eftir án texta.';
 
   @override
   String get epubFailUnreadable =>
-      'A block of the book could not be read safely.';
+      'Ekki tókst að lesa blokk bókarinnar á öruggan hátt.';
 
   @override
   String get epubFailMismatch =>
-      'The chapter would not read back as it was written.';
+      'Kaflinn læsist ekki til baka eins og hann var skrifaður.';
 
   @override
-  String get epubFailMalformed => 'The chapter would not be well-formed.';
+  String get epubFailMalformed => 'Kaflinn yrði ekki rétt myndaður.';
 
   @override
-  String get epubEditElsewhere => 'This book is being edited in another place.';
+  String get epubEditElsewhere => 'Þessari bók er breytt á öðrum stað.';
 
   @override
-  String epubReviewTitleIn(int count, String book) => count == 1
-      ? '1 paragraph changed in “$book”'
-      : '$count paragraphs changed in “$book”';
+  String epubReviewTitleIn(int count, String book) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count málsgrein breytt í „$book“'
+      : '$count málsgreinar breyttar í „$book“';
 
   @override
-  String get epubReviewWorking => 'Reading your changes…';
+  String get epubReviewWorking => 'Les breytingarnar þínar…';
 
   @override
-  String get epubReviewKindChanged => 'Changed';
+  String get epubReviewKindChanged => 'Breytt';
 
   @override
-  String get epubReviewKindReformatted => 'Formatting changed';
+  String get epubReviewKindReformatted => 'Sniði breytt';
 
   @override
-  String get epubReviewKindAdded => 'Added';
+  String get epubReviewKindAdded => 'Bætt við';
 
   @override
-  String get epubReviewKindRemoved => 'Removed';
+  String get epubReviewKindRemoved => 'Fjarlægt';
 
   @override
-  String get epubReviewKindMoved => 'Moved';
+  String get epubReviewKindMoved => 'Fært';
 
   @override
-  String get epubReviewBefore => 'Before';
+  String get epubReviewBefore => 'Áður';
 
   @override
-  String get epubReviewAfter => 'After';
+  String get epubReviewAfter => 'Eftir';
 
   @override
-  String get epubReviewUndo => 'Undo this change';
+  String get epubReviewUndo => 'Afturkalla þessa breytingu';
 
   @override
-  String epubReviewHintFollow(int count) => count == 1
-      ? '1 mark in your notes is updated'
-      : '$count marks in your notes are updated';
+  String epubReviewHintFollow(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count merking í glósunum þínum er uppfærð'
+      : '$count merkingar í glósunum þínum eru uppfærðar';
 
   @override
-  String epubReviewHintLost(int count) => count == 1
-      ? '1 mark stays in its note, with no place left in the book'
-      : '$count marks stay in their notes, with no place left in the book';
+  String epubReviewHintLost(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count merking er áfram í glósunni sinni, en á engan stað eftir í '
+            'bókinni'
+      : '$count merkingar eru áfram í glósunum sínum, en eiga engan stað '
+            'eftir í bókinni';
 
   @override
-  String epubReviewHighlights(int count) => count == 1
-      ? '1 highlight follows the text'
-      : '$count highlights follow the text';
+  String epubReviewHighlights(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count áhersla fylgir textanum'
+      : '$count áherslur fylgja textanum';
 
   @override
-  String epubReviewAnnotations(int count) => count == 1
-      ? '1 annotation follows the text'
-      : '$count annotations follow the text';
+  String epubReviewAnnotations(int count) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count athugasemd fylgir textanum'
+      : '$count athugasemdir fylgja textanum';
 
   @override
-  String epubReviewLinks(int count) => count == 1
-      ? '1 link to this book is updated'
-      : '$count links to this book are updated';
+  String epubReviewLinks(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count tengill á þessa bók er uppfærður'
+      : '$count tenglar á þessa bók eru uppfærðir';
 
   @override
-  String epubReviewLost(int count) => count == 1
-      ? '1 passage has no place in the book any more. Its highlight stays in the note.'
-      : '$count passages have no place in the book any more. Their highlights stay in the notes.';
+  String epubReviewLost(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count textabrot á engan stað lengur í bókinni. Áherslan á það er '
+            'áfram í glósunni.'
+      : '$count textabrot eiga engan stað lengur í bókinni. Áherslurnar á þau '
+            'eru áfram í glósunum.';
 
   @override
-  String epubReviewLostItem(String note, String quote) => '$note: “$quote”';
+  String epubReviewLostItem(String note, String quote) => '$note: „$quote“';
 
   @override
-  String epubReviewQuotesKept(int count) => count == 1
-      ? '1 quote you changed in your notes is left as it is.'
-      : '$count quotes you changed in your notes are left as they are.';
+  String epubReviewQuotesKept(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count tilvitnun sem þú breyttir í glósunum þínum er látin vera eins '
+            'og hún er.'
+      : '$count tilvitnanir sem þú breyttir í glósunum þínum eru látnar vera '
+            'eins og þær eru.';
 
   @override
-  String epubReviewUnread(int count) => count == 1
-      ? '1 note could not be read. It is tried again when you save.'
-      : '$count notes could not be read. They are tried again when you save.';
+  String epubReviewUnread(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Ekki tókst að lesa $count glósu. Reynt er aftur þegar þú vistar.'
+      : 'Ekki tókst að lesa $count glósur. Reynt er aftur þegar þú vistar.';
 
   @override
   String get epubReviewTrash =>
-      'The book as it was goes to the trash, where you can restore it.';
+      'Bókin eins og hún var er færð í Korpur, þar sem þú getur endurheimt '
+      'hana.';
 
   @override
   String epubReviewSyncSize(String size) =>
-      'The sync will send the whole file again ($size).';
+      'Samstillingin sendir alla skrána aftur ($size).';
 
   @override
   String get epubReviewNoTrash =>
-      'The trash is off: there is no way back to the book as it was.';
+      'Korpur er óvirkur: engin leið er til baka að bókinni eins og hún var.';
 
   @override
-  String get epubReviewNoTrashConfirm => 'Save without a way back';
+  String get epubReviewNoTrashConfirm => 'Vista án leiðar til baka';
 
   @override
-  String get epubReviewCannot => 'This paragraph cannot be written';
+  String get epubReviewCannot => 'Ekki er hægt að skrifa þessa málsgrein';
 
   @override
-  String get epubReviewGoTo => 'Go to the paragraph';
+  String get epubReviewGoTo => 'Fara í málsgreinina';
 
   @override
-  String get epubReviewSave => 'Save to the book';
+  String get epubReviewSave => 'Vista í bókinni';
 
   @override
-  String get epubReviewDiscardAll => 'Discard all';
+  String get epubReviewDiscardAll => 'Henda öllu';
 
   @override
-  String get epubReviewKeepWriting => 'Keep writing';
+  String get epubReviewKeepWriting => 'Halda áfram að skrifa';
 
   @override
-  String get epubReviewUnplacedNote => 'Not placed: it stays in your draft';
+  String get epubReviewUnplacedNote =>
+      'Ekki sett á stað: er áfram í drögunum þínum';
 
   @override
-  String get epubReviewEmpty => 'There is nothing to save.';
+  String get epubReviewEmpty => 'Ekkert er til að vista.';
 
   @override
-  String get epubReviewBroken => 'The changes could not be reviewed.';
+  String get epubReviewBroken => 'Ekki tókst að fara yfir breytingarnar.';
 
   @override
   String get epubReviewBrokenChanged =>
-      'The book changed on disk. Go back to the editor: the book will be read again.';
+      'Bókinni var breytt á diskinum. Farðu aftur í ritilinn: bókin verður '
+      'lesin aftur.';
 
   @override
-  String get epubSaving => 'Saving…';
+  String get epubSaving => 'Vistar…';
 
   @override
-  String get epubSaved => 'Saved to the book.';
+  String get epubSaved => 'Vistað í bókinni.';
 
   @override
   String get epubSaveChanged =>
-      'The book changed on disk while you were writing. Your changes were applied to its new text: look them over and save again.';
+      'Bókinni var breytt á diskinum á meðan þú skrifaðir. Breytingarnar '
+      'þínar voru færðar á nýja textann hennar: farðu yfir þær og vistaðu '
+      'aftur.';
 
   @override
   String get epubSaveUnverified =>
-      'The new book did not check out against the old one, so nothing was changed.';
+      'Nýja bókin passaði ekki við þá gömlu, svo engu var breytt.';
 
   @override
   String get epubSaveRefused =>
-      'This book can no longer be edited, so nothing was changed.';
+      'Ekki er lengur hægt að breyta þessari bók, svo engu var breytt.';
 
   @override
   String get epubSaveUnwritable =>
-      'The book could not be written: there is no room, or no permission. Nothing was changed.';
+      'Ekki tókst að skrifa bókina: ekkert pláss eða engin heimild. Engu var '
+      'breytt.';
 
   @override
   String get epubSaveStale =>
-      'The text changed while the changes were being checked. Look them over and save again.';
+      'Textanum var breytt á meðan breytingarnar voru athugaðar. Farðu yfir '
+      'þær og vistaðu aftur.';
 
   @override
-  String epubSavedNotesFailed(int count) => count == 1
-      ? 'The book is saved, but 1 note could not be updated.'
-      : 'The book is saved, but $count notes could not be updated.';
+  String epubSavedNotesFailed(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Bókin er vistuð, en ekki tókst að uppfæra $count glósu.'
+      : 'Bókin er vistuð, en ekki tókst að uppfæra $count glósur.';
 
   @override
-  String get epubSaveTryAgain => 'Try again';
+  String get epubSaveTryAgain => 'Reyna aftur';
 
   @override
   String get epubShowControlsHint => 'Sýna stjórntækin';

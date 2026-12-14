@@ -557,287 +557,273 @@ final class TurkishStrings extends Strings {
   String get epubEditNewParagraph => 'Yeni paragraf';
 
   @override
-  String get epubLockBytes => 'its text cannot be written back byte for byte';
+  String get epubLockBytes => 'metni bayt bayt geri yazılamaz';
 
   @override
-  String get epubLockNotXml => 'the chapter is not well-formed';
+  String get epubLockNotXml => 'bölüm düzgün biçimlendirilmemiş';
 
   @override
-  String get epubLockNoBody => 'the chapter has no body';
+  String get epubLockNoBody => 'bölümün gövdesi yok';
 
   @override
-  String get epubLockNotTraced => 'its place in the book could not be found';
+  String get epubLockNotTraced => 'kitaptaki yeri bulunamadı';
 
   @override
-  String get epubLockSeveralElements =>
-      'it is made of several elements of the book';
+  String get epubLockSeveralElements => 'kitabın birden çok öğesinden oluşuyor';
 
   @override
-  String get epubLockMergedCells => 'a table with merged cells';
+  String get epubLockMergedCells => 'birleştirilmiş hücreli bir tablo';
 
   @override
-  String get epubLockNestedTable => 'a table inside a table';
+  String get epubLockNestedTable => 'tablo içinde tablo';
 
   @override
   String get epubLockUnevenRows =>
-      'a table whose rows have different numbers of cells';
+      'satırlarında farklı sayıda hücre bulunan bir tablo';
 
   @override
-  String get epubLockSvg => 'a vector drawing';
+  String get epubLockSvg => 'bir vektör çizimi';
 
   @override
-  String get epubLockFormula => 'a formula';
+  String get epubLockFormula => 'bir formül';
 
   @override
-  String get epubLockForeign => 'it holds an element the text cannot keep';
+  String get epubLockForeign => 'metnin koruyamayacağı bir öğe içeriyor';
 
   @override
-  String get epubLockMissingPicture => 'a picture the book does not have';
+  String get epubLockMissingPicture => 'kitapta olmayan bir resim';
 
   @override
-  String get epubLockCode => 'code';
+  String get epubLockCode => 'kod';
 
   @override
-  String get epubLockTerm => 'a term of a definition list';
+  String get epubLockTerm => 'bir tanım listesindeki terim';
 
   @override
-  String get epubLockCallout => 'a callout or a diagram';
+  String get epubLockCallout => 'bir çağrı kutusu veya diyagram';
 
   @override
-  String get epubLockTextAfterList => 'words after a nested list';
+  String get epubLockTextAfterList => 'iç içe listeden sonra gelen sözcükler';
 
   @override
-  String get epubLockFrontMatter => 'front matter';
+  String get epubLockFrontMatter => 'frontmatter';
 
   @override
-  String get epubLockHtmlBlock => 'an HTML block';
+  String get epubLockHtmlBlock => 'bir HTML bloğu';
 
   @override
-  String get epubLockLinkDefinition => 'a link definition';
+  String get epubLockLinkDefinition => 'bir bağlantı tanımı';
 
   @override
-  String get epubLockColumns => 'columns';
+  String get epubLockColumns => 'sütunlar';
 
   @override
-  String get epubLockAppBlock => 'a block a book cannot hold';
+  String get epubLockAppBlock => 'bir kitabın barındıramayacağı bir blok';
 
   @override
-  String get epubLockContents => 'the contents list of the book';
+  String get epubLockContents => 'kitabın içindekiler listesi';
 
   @override
-  String epubFailNotStorable(String what) => 'A book cannot store this: $what.';
+  String epubFailNotStorable(String what) =>
+      'Bir kitap bunu saklayamaz: $what.';
 
   @override
   String get epubFailNoteAdded =>
-      'A note cannot be added: a chapter\'s notes are the book\'s.';
+      'Dipnot eklenemez: bir bölümün dipnotları kitaba aittir.';
 
   @override
   String get epubFailNoteStillCited =>
-      'A note\'s text was taken out while the chapter still cites it.';
+      'Bölüm hâlâ atıf yaparken bir dipnotun metni çıkarıldı.';
 
   @override
-  String get epubFailDanglingNote =>
-      'There is a reference to a note that does not exist.';
+  String get epubFailDanglingNote => 'Var olmayan bir dipnota başvuru var.';
 
   @override
   String get epubFailTableColumns =>
-      'A table\'s columns cannot be added or taken out.';
+      'Bir tablonun sütunları eklenemez veya çıkarılamaz.';
 
   @override
   String get epubFailTableAlignment =>
-      'A table\'s columns cannot be given an alignment.';
+      'Bir tablonun sütunlarına hizalama verilemez.';
 
   @override
   String get epubFailTaskBox =>
-      'A checkbox cannot be added to a list item or taken off it.';
+      'Bir liste öğesine onay kutusu eklenemez veya ondan kaldırılamaz.';
 
   @override
-  String get epubFailKindChange => 'A block cannot be made this kind of block.';
+  String get epubFailKindChange => 'Bir blok bu türde bir blok yapılamaz.';
 
   @override
-  String get epubFailNoPlace =>
-      'There is no place in the chapter for this block.';
+  String get epubFailNoPlace => 'Bölümde bu blok için yer yok.';
 
   @override
-  String get epubFailFormatting =>
-      'The formatting of this paragraph cannot be changed.';
+  String get epubFailFormatting => 'Bu paragrafın biçimi değiştirilemez.';
 
   @override
   String get epubFailRunsMerge =>
-      'Taking this out would run the text on either side of it into one paragraph.';
+      'Bunu çıkarmak, iki yandaki metni tek bir paragrafta birleştirirdi.';
 
   @override
   String get epubFailItemShape =>
-      'A list item or a note can hold only one block.';
+      'Bir liste öğesi veya dipnot yalnızca bir blok barındırabilir.';
 
   @override
-  String get epubFailEmptyChapter => 'The chapter would be left with no text.';
+  String get epubFailEmptyChapter => 'Bölümde hiç metin kalmazdı.';
 
   @override
   String get epubFailUnreadable =>
-      'A block of the book could not be read safely.';
+      'Kitabın bir bloğu güvenli biçimde okunamadı.';
 
   @override
-  String get epubFailMismatch =>
-      'The chapter would not read back as it was written.';
+  String get epubFailMismatch => 'Bölüm yazıldığı gibi geri okunamazdı.';
 
   @override
-  String get epubFailMalformed => 'The chapter would not be well-formed.';
+  String get epubFailMalformed => 'Bölüm düzgün biçimlendirilmemiş olurdu.';
 
   @override
-  String get epubEditElsewhere => 'This book is being edited in another place.';
+  String get epubEditElsewhere => 'Bu kitap başka bir yerde düzenleniyor.';
 
   @override
-  String epubReviewTitleIn(int count, String book) => count == 1
-      ? '1 paragraph changed in “$book”'
-      : '$count paragraphs changed in “$book”';
+  String epubReviewTitleIn(int count, String book) =>
+      '“$book” içinde $count paragraf değişti';
 
   @override
-  String get epubReviewWorking => 'Reading your changes…';
+  String get epubReviewWorking => 'Değişiklikleriniz okunuyor…';
 
   @override
-  String get epubReviewKindChanged => 'Changed';
+  String get epubReviewKindChanged => 'Değişti';
 
   @override
-  String get epubReviewKindReformatted => 'Formatting changed';
+  String get epubReviewKindReformatted => 'Biçim değişti';
 
   @override
-  String get epubReviewKindAdded => 'Added';
+  String get epubReviewKindAdded => 'Eklendi';
 
   @override
-  String get epubReviewKindRemoved => 'Removed';
+  String get epubReviewKindRemoved => 'Kaldırıldı';
 
   @override
-  String get epubReviewKindMoved => 'Moved';
+  String get epubReviewKindMoved => 'Taşındı';
 
   @override
-  String get epubReviewBefore => 'Before';
+  String get epubReviewBefore => 'Önce';
 
   @override
-  String get epubReviewAfter => 'After';
+  String get epubReviewAfter => 'Sonra';
 
   @override
-  String get epubReviewUndo => 'Undo this change';
+  String get epubReviewUndo => 'Bu değişikliği geri al';
 
   @override
-  String epubReviewHintFollow(int count) => count == 1
-      ? '1 mark in your notes is updated'
-      : '$count marks in your notes are updated';
+  String epubReviewHintFollow(int count) =>
+      'Notlarınızdaki $count işaret güncelleniyor';
 
   @override
-  String epubReviewHintLost(int count) => count == 1
-      ? '1 mark stays in its note, with no place left in the book'
-      : '$count marks stay in their notes, with no place left in the book';
+  String epubReviewHintLost(int count) =>
+      '$count işaret kendi notunda kalıyor, kitapta ona yer kalmıyor';
 
   @override
-  String epubReviewHighlights(int count) => count == 1
-      ? '1 highlight follows the text'
-      : '$count highlights follow the text';
+  String epubReviewHighlights(int count) => '$count vurgu metni izliyor';
 
   @override
-  String epubReviewAnnotations(int count) => count == 1
-      ? '1 annotation follows the text'
-      : '$count annotations follow the text';
+  String epubReviewAnnotations(int count) => '$count açıklama metni izliyor';
 
   @override
-  String epubReviewLinks(int count) => count == 1
-      ? '1 link to this book is updated'
-      : '$count links to this book are updated';
+  String epubReviewLinks(int count) =>
+      'Bu kitaba giden $count bağlantı güncelleniyor';
 
   @override
-  String epubReviewLost(int count) => count == 1
-      ? '1 passage has no place in the book any more. Its highlight stays in the note.'
-      : '$count passages have no place in the book any more. Their highlights stay in the notes.';
+  String epubReviewLost(int count) =>
+      '$count bölümün kitapta artık yeri yok. Vurgusu notta kalıyor.';
 
   @override
   String epubReviewLostItem(String note, String quote) => '$note: “$quote”';
 
   @override
-  String epubReviewQuotesKept(int count) => count == 1
-      ? '1 quote you changed in your notes is left as it is.'
-      : '$count quotes you changed in your notes are left as they are.';
+  String epubReviewQuotesKept(int count) =>
+      'Notlarınızda değiştirdiğiniz $count alıntı olduğu gibi bırakılıyor.';
 
   @override
-  String epubReviewUnread(int count) => count == 1
-      ? '1 note could not be read. It is tried again when you save.'
-      : '$count notes could not be read. They are tried again when you save.';
+  String epubReviewUnread(int count) =>
+      '$count not okunamadı. Kaydettiğinizde yeniden denenecek.';
 
   @override
   String get epubReviewTrash =>
-      'The book as it was goes to the trash, where you can restore it.';
+      'Kitap eski hâliyle çöp kutusuna gider; oradan geri yükleyebilirsiniz.';
 
   @override
   String epubReviewSyncSize(String size) =>
-      'The sync will send the whole file again ($size).';
+      'Eşitleme dosyanın tamamını yeniden gönderecek ($size).';
 
   @override
   String get epubReviewNoTrash =>
-      'The trash is off: there is no way back to the book as it was.';
+      'Çöp kutusu kapalı: kitabın eski hâline dönmenin yolu yok.';
 
   @override
-  String get epubReviewNoTrashConfirm => 'Save without a way back';
+  String get epubReviewNoTrashConfirm => 'Geri dönüşsüz kaydet';
 
   @override
-  String get epubReviewCannot => 'This paragraph cannot be written';
+  String get epubReviewCannot => 'Bu paragraf yazılamaz';
 
   @override
-  String get epubReviewGoTo => 'Go to the paragraph';
+  String get epubReviewGoTo => 'Paragrafa git';
 
   @override
-  String get epubReviewSave => 'Save to the book';
+  String get epubReviewSave => 'Kitaba kaydet';
 
   @override
-  String get epubReviewDiscardAll => 'Discard all';
+  String get epubReviewDiscardAll => 'Tümünü geri al';
 
   @override
-  String get epubReviewKeepWriting => 'Keep writing';
+  String get epubReviewKeepWriting => 'Yazmaya devam et';
 
   @override
-  String get epubReviewUnplacedNote => 'Not placed: it stays in your draft';
+  String get epubReviewUnplacedNote => 'Yerleştirilmedi: taslağınızda kalıyor';
 
   @override
-  String get epubReviewEmpty => 'There is nothing to save.';
+  String get epubReviewEmpty => 'Kaydedilecek bir şey yok.';
 
   @override
-  String get epubReviewBroken => 'The changes could not be reviewed.';
+  String get epubReviewBroken => 'Değişiklikler gözden geçirilemedi.';
 
   @override
   String get epubReviewBrokenChanged =>
-      'The book changed on disk. Go back to the editor: the book will be read again.';
+      'Kitap diskte değişti. Düzenleyiciye dönün: kitap yeniden okunacak.';
 
   @override
-  String get epubSaving => 'Saving…';
+  String get epubSaving => 'Kaydediliyor…';
 
   @override
-  String get epubSaved => 'Saved to the book.';
+  String get epubSaved => 'Kitaba kaydedildi.';
 
   @override
   String get epubSaveChanged =>
-      'The book changed on disk while you were writing. Your changes were applied to its new text: look them over and save again.';
+      'Siz yazarken kitap diskte değişti. Değişiklikleriniz yeni metne '
+      'uygulandı: gözden geçirip yeniden kaydedin.';
 
   @override
   String get epubSaveUnverified =>
-      'The new book did not check out against the old one, so nothing was changed.';
+      'Yeni kitap eskisiyle uyuşmadı, bu yüzden hiçbir şey değişmedi.';
 
   @override
   String get epubSaveRefused =>
-      'This book can no longer be edited, so nothing was changed.';
+      'Bu kitap artık düzenlenemez, bu yüzden hiçbir şey değişmedi.';
 
   @override
   String get epubSaveUnwritable =>
-      'The book could not be written: there is no room, or no permission. Nothing was changed.';
+      'Kitap yazılamadı: yer veya izin yok. Hiçbir şey değişmedi.';
 
   @override
   String get epubSaveStale =>
-      'The text changed while the changes were being checked. Look them over and save again.';
+      'Değişiklikler denetlenirken metin değişti. Gözden geçirip yeniden '
+      'kaydedin.';
 
   @override
-  String epubSavedNotesFailed(int count) => count == 1
-      ? 'The book is saved, but 1 note could not be updated.'
-      : 'The book is saved, but $count notes could not be updated.';
+  String epubSavedNotesFailed(int count) =>
+      'Kitap kaydedildi, ancak $count not güncellenemedi.';
 
   @override
-  String get epubSaveTryAgain => 'Try again';
+  String get epubSaveTryAgain => 'Yeniden dene';
 
   @override
   String get epubShowControlsHint => 'Denetimleri göster';

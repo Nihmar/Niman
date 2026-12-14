@@ -516,287 +516,244 @@ final class ChineseStrings extends Strings {
   String get epubEditNewParagraph => '新段落';
 
   @override
-  String get epubLockBytes => 'its text cannot be written back byte for byte';
+  String get epubLockBytes => '其文本无法逐字节写回';
 
   @override
-  String get epubLockNotXml => 'the chapter is not well-formed';
+  String get epubLockNotXml => '该章结构不规范';
 
   @override
-  String get epubLockNoBody => 'the chapter has no body';
+  String get epubLockNoBody => '该章没有正文';
 
   @override
-  String get epubLockNotTraced => 'its place in the book could not be found';
+  String get epubLockNotTraced => '在书中找不到它的位置';
 
   @override
-  String get epubLockSeveralElements =>
-      'it is made of several elements of the book';
+  String get epubLockSeveralElements => '它由书中的多个元素组成';
 
   @override
-  String get epubLockMergedCells => 'a table with merged cells';
+  String get epubLockMergedCells => '含合并单元格的表格';
 
   @override
-  String get epubLockNestedTable => 'a table inside a table';
+  String get epubLockNestedTable => '嵌套在表格中的表格';
 
   @override
-  String get epubLockUnevenRows =>
-      'a table whose rows have different numbers of cells';
+  String get epubLockUnevenRows => '各行单元格数量不同的表格';
 
   @override
-  String get epubLockSvg => 'a vector drawing';
+  String get epubLockSvg => '矢量图';
 
   @override
-  String get epubLockFormula => 'a formula';
+  String get epubLockFormula => '公式';
 
   @override
-  String get epubLockForeign => 'it holds an element the text cannot keep';
+  String get epubLockForeign => '它含有文本无法保留的元素';
 
   @override
-  String get epubLockMissingPicture => 'a picture the book does not have';
+  String get epubLockMissingPicture => '书中没有的图片';
 
   @override
-  String get epubLockCode => 'code';
+  String get epubLockCode => '代码';
 
   @override
-  String get epubLockTerm => 'a term of a definition list';
+  String get epubLockTerm => '定义列表中的术语';
 
   @override
-  String get epubLockCallout => 'a callout or a diagram';
+  String get epubLockCallout => '提示框或图表';
 
   @override
-  String get epubLockTextAfterList => 'words after a nested list';
+  String get epubLockTextAfterList => '嵌套列表之后的文字';
 
   @override
-  String get epubLockFrontMatter => 'front matter';
+  String get epubLockFrontMatter => 'frontmatter';
 
   @override
-  String get epubLockHtmlBlock => 'an HTML block';
+  String get epubLockHtmlBlock => 'HTML 块';
 
   @override
-  String get epubLockLinkDefinition => 'a link definition';
+  String get epubLockLinkDefinition => '链接定义';
 
   @override
-  String get epubLockColumns => 'columns';
+  String get epubLockColumns => '列';
 
   @override
-  String get epubLockAppBlock => 'a block a book cannot hold';
+  String get epubLockAppBlock => '书无法容纳的块';
 
   @override
-  String get epubLockContents => 'the contents list of the book';
+  String get epubLockContents => '本书的目录';
 
   @override
-  String epubFailNotStorable(String what) => 'A book cannot store this: $what.';
+  String epubFailNotStorable(String what) => '书无法存储此内容：$what。';
 
   @override
-  String get epubFailNoteAdded =>
-      'A note cannot be added: a chapter\'s notes are the book\'s.';
+  String get epubFailNoteAdded => '无法添加脚注：章节的脚注属于整本书。';
 
   @override
-  String get epubFailNoteStillCited =>
-      'A note\'s text was taken out while the chapter still cites it.';
+  String get epubFailNoteStillCited => '脚注的文本被移除了，但该章仍在引用它。';
 
   @override
-  String get epubFailDanglingNote =>
-      'There is a reference to a note that does not exist.';
+  String get epubFailDanglingNote => '存在对一个不存在的脚注的引用。';
 
   @override
-  String get epubFailTableColumns =>
-      'A table\'s columns cannot be added or taken out.';
+  String get epubFailTableColumns => '无法添加或删除表格的列。';
 
   @override
-  String get epubFailTableAlignment =>
-      'A table\'s columns cannot be given an alignment.';
+  String get epubFailTableAlignment => '无法为表格的列设置对齐方式。';
 
   @override
-  String get epubFailTaskBox =>
-      'A checkbox cannot be added to a list item or taken off it.';
+  String get epubFailTaskBox => '无法为列表项添加或移除复选框。';
 
   @override
-  String get epubFailKindChange => 'A block cannot be made this kind of block.';
+  String get epubFailKindChange => '无法将块改成这种类型的块。';
 
   @override
-  String get epubFailNoPlace =>
-      'There is no place in the chapter for this block.';
+  String get epubFailNoPlace => '该章中没有位置放置这个块。';
 
   @override
-  String get epubFailFormatting =>
-      'The formatting of this paragraph cannot be changed.';
+  String get epubFailFormatting => '无法更改此段落的格式。';
 
   @override
-  String get epubFailRunsMerge =>
-      'Taking this out would run the text on either side of it into one paragraph.';
+  String get epubFailRunsMerge => '移除它会使前后的文本合并成一个段落。';
 
   @override
-  String get epubFailItemShape =>
-      'A list item or a note can hold only one block.';
+  String get epubFailItemShape => '一个列表项或脚注只能包含一个块。';
 
   @override
-  String get epubFailEmptyChapter => 'The chapter would be left with no text.';
+  String get epubFailEmptyChapter => '该章将不剩任何文本。';
 
   @override
-  String get epubFailUnreadable =>
-      'A block of the book could not be read safely.';
+  String get epubFailUnreadable => '无法安全地读取书中的一个块。';
 
   @override
-  String get epubFailMismatch =>
-      'The chapter would not read back as it was written.';
+  String get epubFailMismatch => '该章无法按写入的内容读回。';
 
   @override
-  String get epubFailMalformed => 'The chapter would not be well-formed.';
+  String get epubFailMalformed => '该章结构将不规范。';
 
   @override
-  String get epubEditElsewhere => 'This book is being edited in another place.';
+  String get epubEditElsewhere => '这本书正在别处编辑。';
 
   @override
-  String epubReviewTitleIn(int count, String book) => count == 1
-      ? '1 paragraph changed in “$book”'
-      : '$count paragraphs changed in “$book”';
+  String epubReviewTitleIn(int count, String book) => '“$book” 中有 $count 段已更改';
 
   @override
-  String get epubReviewWorking => 'Reading your changes…';
+  String get epubReviewWorking => '正在读取你的更改…';
 
   @override
-  String get epubReviewKindChanged => 'Changed';
+  String get epubReviewKindChanged => '已更改';
 
   @override
-  String get epubReviewKindReformatted => 'Formatting changed';
+  String get epubReviewKindReformatted => '格式已更改';
 
   @override
-  String get epubReviewKindAdded => 'Added';
+  String get epubReviewKindAdded => '已添加';
 
   @override
-  String get epubReviewKindRemoved => 'Removed';
+  String get epubReviewKindRemoved => '已移除';
 
   @override
-  String get epubReviewKindMoved => 'Moved';
+  String get epubReviewKindMoved => '已移动';
 
   @override
-  String get epubReviewBefore => 'Before';
+  String get epubReviewBefore => '之前';
 
   @override
-  String get epubReviewAfter => 'After';
+  String get epubReviewAfter => '之后';
 
   @override
-  String get epubReviewUndo => 'Undo this change';
+  String get epubReviewUndo => '撤销此更改';
 
   @override
-  String epubReviewHintFollow(int count) => count == 1
-      ? '1 mark in your notes is updated'
-      : '$count marks in your notes are updated';
+  String epubReviewHintFollow(int count) => '你笔记中的 $count 个标记会更新';
 
   @override
-  String epubReviewHintLost(int count) => count == 1
-      ? '1 mark stays in its note, with no place left in the book'
-      : '$count marks stay in their notes, with no place left in the book';
+  String epubReviewHintLost(int count) => '$count 个标记保留在各自的笔记中，但书中已没有位置';
 
   @override
-  String epubReviewHighlights(int count) => count == 1
-      ? '1 highlight follows the text'
-      : '$count highlights follow the text';
+  String epubReviewHighlights(int count) => '$count 处高亮跟随文本';
 
   @override
-  String epubReviewAnnotations(int count) => count == 1
-      ? '1 annotation follows the text'
-      : '$count annotations follow the text';
+  String epubReviewAnnotations(int count) => '$count 条批注跟随文本';
 
   @override
-  String epubReviewLinks(int count) => count == 1
-      ? '1 link to this book is updated'
-      : '$count links to this book are updated';
+  String epubReviewLinks(int count) => '指向本书的 $count 个链接会更新';
 
   @override
-  String epubReviewLost(int count) => count == 1
-      ? '1 passage has no place in the book any more. Its highlight stays in the note.'
-      : '$count passages have no place in the book any more. Their highlights stay in the notes.';
+  String epubReviewLost(int count) => '$count 段文字在书中已没有位置。它们的高亮保留在笔记中。';
 
   @override
-  String epubReviewLostItem(String note, String quote) => '$note: “$quote”';
+  String epubReviewLostItem(String note, String quote) => '$note：“$quote”';
 
   @override
-  String epubReviewQuotesKept(int count) => count == 1
-      ? '1 quote you changed in your notes is left as it is.'
-      : '$count quotes you changed in your notes are left as they are.';
+  String epubReviewQuotesKept(int count) => '你在笔记中改过的 $count 处引用保持原样。';
 
   @override
-  String epubReviewUnread(int count) => count == 1
-      ? '1 note could not be read. It is tried again when you save.'
-      : '$count notes could not be read. They are tried again when you save.';
+  String epubReviewUnread(int count) => '有 $count 篇笔记无法读取。保存时会再试一次。';
 
   @override
-  String get epubReviewTrash =>
-      'The book as it was goes to the trash, where you can restore it.';
+  String get epubReviewTrash => '原来的书会放入回收站，你可以从那里恢复。';
 
   @override
-  String epubReviewSyncSize(String size) =>
-      'The sync will send the whole file again ($size).';
+  String epubReviewSyncSize(String size) => '同步将重新发送整个文件（$size）。';
 
   @override
-  String get epubReviewNoTrash =>
-      'The trash is off: there is no way back to the book as it was.';
+  String get epubReviewNoTrash => '回收站已关闭：无法回到原来的书。';
 
   @override
-  String get epubReviewNoTrashConfirm => 'Save without a way back';
+  String get epubReviewNoTrashConfirm => '无退路地保存';
 
   @override
-  String get epubReviewCannot => 'This paragraph cannot be written';
+  String get epubReviewCannot => '无法写入此段落';
 
   @override
-  String get epubReviewGoTo => 'Go to the paragraph';
+  String get epubReviewGoTo => '转到该段落';
 
   @override
-  String get epubReviewSave => 'Save to the book';
+  String get epubReviewSave => '保存到书中';
 
   @override
-  String get epubReviewDiscardAll => 'Discard all';
+  String get epubReviewDiscardAll => '全部放弃';
 
   @override
-  String get epubReviewKeepWriting => 'Keep writing';
+  String get epubReviewKeepWriting => '继续写';
 
   @override
-  String get epubReviewUnplacedNote => 'Not placed: it stays in your draft';
+  String get epubReviewUnplacedNote => '未放置：保留在你的草稿中';
 
   @override
-  String get epubReviewEmpty => 'There is nothing to save.';
+  String get epubReviewEmpty => '没有可保存的内容。';
 
   @override
-  String get epubReviewBroken => 'The changes could not be reviewed.';
+  String get epubReviewBroken => '无法检查这些更改。';
 
   @override
-  String get epubReviewBrokenChanged =>
-      'The book changed on disk. Go back to the editor: the book will be read again.';
+  String get epubReviewBrokenChanged => '这本书在磁盘上已更改。请返回编辑器：书将重新读取。';
 
   @override
-  String get epubSaving => 'Saving…';
+  String get epubSaving => '正在保存…';
 
   @override
-  String get epubSaved => 'Saved to the book.';
+  String get epubSaved => '已保存到书中。';
 
   @override
-  String get epubSaveChanged =>
-      'The book changed on disk while you were writing. Your changes were applied to its new text: look them over and save again.';
+  String get epubSaveChanged => '你写作期间，这本书在磁盘上发生了变化。你的更改已应用到它的新文本：请检查后再次保存。';
 
   @override
-  String get epubSaveUnverified =>
-      'The new book did not check out against the old one, so nothing was changed.';
+  String get epubSaveUnverified => '新书与旧书不一致，因此没有做任何更改。';
 
   @override
-  String get epubSaveRefused =>
-      'This book can no longer be edited, so nothing was changed.';
+  String get epubSaveRefused => '这本书已无法再编辑，因此没有做任何更改。';
 
   @override
-  String get epubSaveUnwritable =>
-      'The book could not be written: there is no room, or no permission. Nothing was changed.';
+  String get epubSaveUnwritable => '无法写入这本书：空间不足或没有权限。没有做任何更改。';
 
   @override
-  String get epubSaveStale =>
-      'The text changed while the changes were being checked. Look them over and save again.';
+  String get epubSaveStale => '检查更改期间文本发生了变化。请检查后再次保存。';
 
   @override
-  String epubSavedNotesFailed(int count) => count == 1
-      ? 'The book is saved, but 1 note could not be updated.'
-      : 'The book is saved, but $count notes could not be updated.';
+  String epubSavedNotesFailed(int count) => '书已保存，但有 $count 篇笔记无法更新。';
 
   @override
-  String get epubSaveTryAgain => 'Try again';
+  String get epubSaveTryAgain => '重试';
 
   @override
   String get epubShowControlsHint => '显示控制栏';

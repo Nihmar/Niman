@@ -574,287 +574,326 @@ final class LithuanianStrings extends Strings {
   String get epubEditNewParagraph => 'Nauja pastraipa';
 
   @override
-  String get epubLockBytes => 'its text cannot be written back byte for byte';
+  String get epubLockBytes =>
+      'jos teksto negalima įrašyti atgal baitas į baitą';
 
   @override
-  String get epubLockNotXml => 'the chapter is not well-formed';
+  String get epubLockNotXml => 'skyrius nėra tinkamai sudarytas';
 
   @override
-  String get epubLockNoBody => 'the chapter has no body';
+  String get epubLockNoBody => 'skyrius neturi turinio dalies';
 
   @override
-  String get epubLockNotTraced => 'its place in the book could not be found';
+  String get epubLockNotTraced => 'nepavyko rasti jo vietos knygoje';
 
   @override
   String get epubLockSeveralElements =>
-      'it is made of several elements of the book';
+      'jis sudarytas iš kelių knygos elementų';
 
   @override
-  String get epubLockMergedCells => 'a table with merged cells';
+  String get epubLockMergedCells => 'lentelė su sujungtais langeliais';
 
   @override
-  String get epubLockNestedTable => 'a table inside a table';
+  String get epubLockNestedTable => 'lentelė lentelėje';
 
   @override
   String get epubLockUnevenRows =>
-      'a table whose rows have different numbers of cells';
+      'lentelė, kurios eilutėse skirtingas langelių skaičius';
 
   @override
-  String get epubLockSvg => 'a vector drawing';
+  String get epubLockSvg => 'vektorinis piešinys';
 
   @override
-  String get epubLockFormula => 'a formula';
+  String get epubLockFormula => 'formulė';
 
   @override
-  String get epubLockForeign => 'it holds an element the text cannot keep';
+  String get epubLockForeign =>
+      'jame yra elementas, kurio tekstas negali išlaikyti';
 
   @override
-  String get epubLockMissingPicture => 'a picture the book does not have';
+  String get epubLockMissingPicture => 'paveikslėlis, kurio knygoje nėra';
 
   @override
-  String get epubLockCode => 'code';
+  String get epubLockCode => 'kodas';
 
   @override
-  String get epubLockTerm => 'a term of a definition list';
+  String get epubLockTerm => 'apibrėžimų sąrašo terminas';
 
   @override
-  String get epubLockCallout => 'a callout or a diagram';
+  String get epubLockCallout => 'paryškintas langelis arba diagrama';
 
   @override
-  String get epubLockTextAfterList => 'words after a nested list';
+  String get epubLockTextAfterList => 'žodžiai po įdėtojo sąrašo';
 
   @override
-  String get epubLockFrontMatter => 'front matter';
+  String get epubLockFrontMatter => 'frontmatter';
 
   @override
-  String get epubLockHtmlBlock => 'an HTML block';
+  String get epubLockHtmlBlock => 'HTML blokas';
 
   @override
-  String get epubLockLinkDefinition => 'a link definition';
+  String get epubLockLinkDefinition => 'nuorodos apibrėžimas';
 
   @override
-  String get epubLockColumns => 'columns';
+  String get epubLockColumns => 'stulpeliai';
 
   @override
-  String get epubLockAppBlock => 'a block a book cannot hold';
+  String get epubLockAppBlock => 'blokas, kurio knyga negali talpinti';
 
   @override
-  String get epubLockContents => 'the contents list of the book';
+  String get epubLockContents => 'knygos turinys';
 
   @override
-  String epubFailNotStorable(String what) => 'A book cannot store this: $what.';
+  String epubFailNotStorable(String what) =>
+      'Knyga negali išsaugoti šito: $what.';
 
   @override
   String get epubFailNoteAdded =>
-      'A note cannot be added: a chapter\'s notes are the book\'s.';
+      'Išnašos pridėti negalima: skyriaus išnašos priklauso knygai.';
 
   @override
   String get epubFailNoteStillCited =>
-      'A note\'s text was taken out while the chapter still cites it.';
+      'Išnašos tekstas pašalintas, nors skyrius vis dar ją cituoja.';
 
   @override
-  String get epubFailDanglingNote =>
-      'There is a reference to a note that does not exist.';
+  String get epubFailDanglingNote => 'Yra nuoroda į išnašą, kurios nėra.';
 
   @override
   String get epubFailTableColumns =>
-      'A table\'s columns cannot be added or taken out.';
+      'Lentelės stulpelių pridėti ar pašalinti negalima.';
 
   @override
   String get epubFailTableAlignment =>
-      'A table\'s columns cannot be given an alignment.';
+      'Lentelės stulpeliams negalima nustatyti lygiavimo.';
 
   @override
   String get epubFailTaskBox =>
-      'A checkbox cannot be added to a list item or taken off it.';
+      'Žymimojo langelio prie sąrašo elemento pridėti ar jo nuimti negalima.';
 
   @override
-  String get epubFailKindChange => 'A block cannot be made this kind of block.';
+  String get epubFailKindChange => 'Bloko negalima paversti šios rūšies bloku.';
 
   @override
-  String get epubFailNoPlace =>
-      'There is no place in the chapter for this block.';
+  String get epubFailNoPlace => 'Skyriuje nėra vietos šiam blokui.';
 
   @override
   String get epubFailFormatting =>
-      'The formatting of this paragraph cannot be changed.';
+      'Šios pastraipos formatavimo pakeisti negalima.';
 
   @override
   String get epubFailRunsMerge =>
-      'Taking this out would run the text on either side of it into one paragraph.';
+      'Pašalinus tai, tekstas abipus susilietų į vieną pastraipą.';
 
   @override
   String get epubFailItemShape =>
-      'A list item or a note can hold only one block.';
+      'Sąrašo elementas ar išnaša gali turėti tik vieną bloką.';
 
   @override
-  String get epubFailEmptyChapter => 'The chapter would be left with no text.';
+  String get epubFailEmptyChapter => 'Skyriuje neliktų teksto.';
 
   @override
-  String get epubFailUnreadable =>
-      'A block of the book could not be read safely.';
+  String get epubFailUnreadable => 'Knygos bloko nepavyko saugiai perskaityti.';
 
   @override
   String get epubFailMismatch =>
-      'The chapter would not read back as it was written.';
+      'Skyrius nebūtų perskaitomas atgal taip, kaip buvo parašytas.';
 
   @override
-  String get epubFailMalformed => 'The chapter would not be well-formed.';
+  String get epubFailMalformed => 'Skyrius nebūtų tinkamai sudarytas.';
 
   @override
-  String get epubEditElsewhere => 'This book is being edited in another place.';
+  String get epubEditElsewhere => 'Ši knyga redaguojama kitoje vietoje.';
 
   @override
-  String epubReviewTitleIn(int count, String book) => count == 1
-      ? '1 paragraph changed in “$book”'
-      : '$count paragraphs changed in “$book”';
+  String epubReviewTitleIn(int count, String book) =>
+      count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
+      ? 'Knygoje „$book“ pakeista $count pastraipų'
+      : count % 10 == 1
+      ? 'Knygoje „$book“ pakeista $count pastraipa'
+      : 'Knygoje „$book“ pakeistos $count pastraipos';
 
   @override
-  String get epubReviewWorking => 'Reading your changes…';
+  String get epubReviewWorking => 'Skaitomi jūsų pakeitimai…';
 
   @override
-  String get epubReviewKindChanged => 'Changed';
+  String get epubReviewKindChanged => 'Pakeista';
 
   @override
-  String get epubReviewKindReformatted => 'Formatting changed';
+  String get epubReviewKindReformatted => 'Pakeistas formatavimas';
 
   @override
-  String get epubReviewKindAdded => 'Added';
+  String get epubReviewKindAdded => 'Pridėta';
 
   @override
-  String get epubReviewKindRemoved => 'Removed';
+  String get epubReviewKindRemoved => 'Pašalinta';
 
   @override
-  String get epubReviewKindMoved => 'Moved';
+  String get epubReviewKindMoved => 'Perkelta';
 
   @override
-  String get epubReviewBefore => 'Before';
+  String get epubReviewBefore => 'Prieš';
 
   @override
-  String get epubReviewAfter => 'After';
+  String get epubReviewAfter => 'Po';
 
   @override
-  String get epubReviewUndo => 'Undo this change';
+  String get epubReviewUndo => 'Anuliuoti šį pakeitimą';
 
   @override
-  String epubReviewHintFollow(int count) => count == 1
-      ? '1 mark in your notes is updated'
-      : '$count marks in your notes are updated';
+  String epubReviewHintFollow(int count) =>
+      count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
+      ? 'Atnaujinama $count jūsų pastabų žymių'
+      : count % 10 == 1
+      ? 'Atnaujinama $count jūsų pastabų žymė'
+      : 'Atnaujinamos $count jūsų pastabų žymės';
 
   @override
-  String epubReviewHintLost(int count) => count == 1
-      ? '1 mark stays in its note, with no place left in the book'
-      : '$count marks stay in their notes, with no place left in the book';
+  String epubReviewHintLost(int count) =>
+      count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
+      ? '$count žymių lieka savo pastabose, o knygoje joms vietos nebėra'
+      : count % 10 == 1
+      ? '$count žymė lieka savo pastaboje, o knygoje jai vietos nebėra'
+      : '$count žymės lieka savo pastabose, o knygoje joms vietos nebėra';
 
   @override
-  String epubReviewHighlights(int count) => count == 1
-      ? '1 highlight follows the text'
-      : '$count highlights follow the text';
+  String epubReviewHighlights(int count) =>
+      count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
+      ? '$count paryškinimų seka tekstą'
+      : count % 10 == 1
+      ? '$count paryškinimas seka tekstą'
+      : '$count paryškinimai seka tekstą';
 
   @override
-  String epubReviewAnnotations(int count) => count == 1
-      ? '1 annotation follows the text'
-      : '$count annotations follow the text';
+  String epubReviewAnnotations(int count) =>
+      count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
+      ? '$count anotacijų seka tekstą'
+      : count % 10 == 1
+      ? '$count anotacija seka tekstą'
+      : '$count anotacijos seka tekstą';
 
   @override
-  String epubReviewLinks(int count) => count == 1
-      ? '1 link to this book is updated'
-      : '$count links to this book are updated';
+  String epubReviewLinks(int count) =>
+      count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
+      ? 'Atnaujinama $count nuorodų į šią knygą'
+      : count % 10 == 1
+      ? 'Atnaujinama $count nuoroda į šią knygą'
+      : 'Atnaujinamos $count nuorodos į šią knygą';
 
   @override
-  String epubReviewLost(int count) => count == 1
-      ? '1 passage has no place in the book any more. Its highlight stays in the note.'
-      : '$count passages have no place in the book any more. Their highlights stay in the notes.';
+  String epubReviewLost(int count) =>
+      count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
+      ? '$count ištraukų knygoje nebeturi vietos. Jų paryškinimai lieka '
+            'pastabose.'
+      : count % 10 == 1
+      ? '$count ištrauka knygoje nebeturi vietos. Jos paryškinimas lieka '
+            'pastaboje.'
+      : '$count ištraukos knygoje nebeturi vietos. Jų paryškinimai lieka '
+            'pastabose.';
 
   @override
-  String epubReviewLostItem(String note, String quote) => '$note: “$quote”';
+  String epubReviewLostItem(String note, String quote) => '$note: „$quote“';
 
   @override
-  String epubReviewQuotesKept(int count) => count == 1
-      ? '1 quote you changed in your notes is left as it is.'
-      : '$count quotes you changed in your notes are left as they are.';
+  String epubReviewQuotesKept(int count) =>
+      count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
+      ? '$count citatų, kurias pakeitėte pastabose, paliekama tokių, kokios '
+            'yra.'
+      : count % 10 == 1
+      ? '$count citata, kurią pakeitėte pastabose, paliekama tokia, kokia yra.'
+      : '$count citatos, kurias pakeitėte pastabose, paliekamos tokios, '
+            'kokios yra.';
 
   @override
-  String epubReviewUnread(int count) => count == 1
-      ? '1 note could not be read. It is tried again when you save.'
-      : '$count notes could not be read. They are tried again when you save.';
+  String epubReviewUnread(int count) =>
+      count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
+      ? 'Nepavyko perskaityti $count pastabų. Bandoma dar kartą išsaugant.'
+      : count % 10 == 1
+      ? 'Nepavyko perskaityti $count pastabos. Bandoma dar kartą išsaugant.'
+      : 'Nepavyko perskaityti $count pastabų. Bandoma dar kartą išsaugant.';
 
   @override
   String get epubReviewTrash =>
-      'The book as it was goes to the trash, where you can restore it.';
+      'Knyga tokia, kokia buvo, patenka į šiukšlinę, iš kurios galite ją '
+      'atkurti.';
 
   @override
   String epubReviewSyncSize(String size) =>
-      'The sync will send the whole file again ($size).';
+      'Sinchronizavimas dar kartą išsiųs visą failą ($size).';
 
   @override
   String get epubReviewNoTrash =>
-      'The trash is off: there is no way back to the book as it was.';
+      'Šiukšlinė išjungta: kelio atgal į knygą, kokia buvo, nėra.';
 
   @override
-  String get epubReviewNoTrashConfirm => 'Save without a way back';
+  String get epubReviewNoTrashConfirm => 'Išsaugoti be kelio atgal';
 
   @override
-  String get epubReviewCannot => 'This paragraph cannot be written';
+  String get epubReviewCannot => 'Šios pastraipos negalima įrašyti';
 
   @override
-  String get epubReviewGoTo => 'Go to the paragraph';
+  String get epubReviewGoTo => 'Eiti į pastraipą';
 
   @override
-  String get epubReviewSave => 'Save to the book';
+  String get epubReviewSave => 'Išsaugoti knygoje';
 
   @override
-  String get epubReviewDiscardAll => 'Discard all';
+  String get epubReviewDiscardAll => 'Atmesti viską';
 
   @override
-  String get epubReviewKeepWriting => 'Keep writing';
+  String get epubReviewKeepWriting => 'Rašyti toliau';
 
   @override
-  String get epubReviewUnplacedNote => 'Not placed: it stays in your draft';
+  String get epubReviewUnplacedNote => 'Nepadėta: lieka jūsų juodraštyje';
 
   @override
-  String get epubReviewEmpty => 'There is nothing to save.';
+  String get epubReviewEmpty => 'Nėra ką išsaugoti.';
 
   @override
-  String get epubReviewBroken => 'The changes could not be reviewed.';
+  String get epubReviewBroken => 'Nepavyko peržiūrėti pakeitimų.';
 
   @override
   String get epubReviewBrokenChanged =>
-      'The book changed on disk. Go back to the editor: the book will be read again.';
+      'Knyga diske pasikeitė. Grįžkite į redaktorių: knyga bus perskaityta iš '
+      'naujo.';
 
   @override
-  String get epubSaving => 'Saving…';
+  String get epubSaving => 'Išsaugoma…';
 
   @override
-  String get epubSaved => 'Saved to the book.';
+  String get epubSaved => 'Išsaugota knygoje.';
 
   @override
   String get epubSaveChanged =>
-      'The book changed on disk while you were writing. Your changes were applied to its new text: look them over and save again.';
+      'Knyga diske pasikeitė, kol rašėte. Jūsų pakeitimai pritaikyti naujam '
+      'jos tekstui: peržiūrėkite juos ir išsaugokite dar kartą.';
 
   @override
   String get epubSaveUnverified =>
-      'The new book did not check out against the old one, so nothing was changed.';
+      'Nauja knyga neatitiko senosios, todėl nieko nepakeista.';
 
   @override
   String get epubSaveRefused =>
-      'This book can no longer be edited, so nothing was changed.';
+      'Šios knygos nebegalima redaguoti, todėl nieko nepakeista.';
 
   @override
   String get epubSaveUnwritable =>
-      'The book could not be written: there is no room, or no permission. Nothing was changed.';
+      'Knygos nepavyko įrašyti: nėra vietos arba leidimo. Nieko nepakeista.';
 
   @override
   String get epubSaveStale =>
-      'The text changed while the changes were being checked. Look them over and save again.';
+      'Tekstas pasikeitė tikrinant pakeitimus. Peržiūrėkite juos ir '
+      'išsaugokite dar kartą.';
 
   @override
-  String epubSavedNotesFailed(int count) => count == 1
-      ? 'The book is saved, but 1 note could not be updated.'
-      : 'The book is saved, but $count notes could not be updated.';
+  String epubSavedNotesFailed(int count) =>
+      count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
+      ? 'Knyga išsaugota, bet nepavyko atnaujinti $count pastabų.'
+      : count % 10 == 1
+      ? 'Knyga išsaugota, bet nepavyko atnaujinti $count pastabos.'
+      : 'Knyga išsaugota, bet nepavyko atnaujinti $count pastabų.';
 
   @override
-  String get epubSaveTryAgain => 'Try again';
+  String get epubSaveTryAgain => 'Bandyti dar kartą';
 
   @override
   String get epubShowControlsHint => 'Rodyti valdiklius';
