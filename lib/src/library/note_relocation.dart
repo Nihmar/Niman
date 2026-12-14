@@ -19,6 +19,7 @@ import 'package:niman/src/links/link_moves.dart';
 import 'package:niman/src/links/moved_links.dart';
 import 'package:niman/src/links/resolver.dart';
 import 'package:niman/src/links/rewrite.dart';
+import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/sync/sync_store.dart';
 import 'package:niman/src/todo/task_link_rewrites.dart';
@@ -223,6 +224,7 @@ final class NoteRelocator {
     await history.moved(path, newRel, isDir: row.isDir);
     await _carryReading(path, newRel, isDir: row.isDir);
     await _carryReview(path, newRel, isDir: row.isDir);
+    await _carryOrigins(path, newRel, isDir: row.isDir);
     await _carrySettings(path, newRel, isDir: row.isDir);
     await _carryHome(path, newRel, isDir: row.isDir);
     await carryOutsideLibrary(carryOutside, path, newRel, isDir: row.isDir);
@@ -514,6 +516,13 @@ final class NoteRelocator {
   Future<void> _carryReading(String from, String to, {required bool isDir}) {
     if (!isDir && isMarkdownNote(from)) return Future<void>.value();
     return ReadingPositions(root).moved(from, to);
+  }
+
+  /// Carries the origins of the books that moved from [from] to [to] (#1521),
+  /// as the reading positions are: a note keeps none, and costs no read.
+  Future<void> _carryOrigins(String from, String to, {required bool isDir}) {
+    if (!isDir && isMarkdownNote(from)) return Future<void>.value();
+    return BookOrigins(root).moved(from, to);
   }
 
   /// Carries the review states of what moved from [from] to [to] (#533):
