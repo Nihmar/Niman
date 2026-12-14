@@ -328,7 +328,10 @@ void main() {
         () => Future<void>.delayed(const Duration(milliseconds: 200)),
       );
       final again = await open(tester, file.path);
-      await until(tester, () => again.edit.session != null);
+      await until(
+        tester,
+        () => (again.edit.session?.changedParagraphs ?? 0) == 1,
+      );
       expect(find.text(AppStrings.epubEditStrip(1)), findsOneWidget);
       await tester.tap(find.byKey(const Key('epub-edit-continue')));
       await settle(tester);
