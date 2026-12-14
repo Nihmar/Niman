@@ -58,6 +58,16 @@ const List<(String, double)> _queries = [
   ('in:f0005 context', 1500),
   ('zebra modified:>2026-06', 1500),
   ('zebra #big status:draft in:f0007', 1500),
+  // Chinese, Japanese and Korean words, as the bigrams the index holds them
+  // as (#1509): a third of the notes hold 天気予報, one in a thousand a
+  // sentence with 今日は天気.
+  ('天気', 1500),
+  ('天気予報', 1500),
+  ('今日は天気', 1500),
+  ('報', 1500),
+  ('天', 1500),
+  ('天気 #big', 1500),
+  ('天気 context', 1500),
   // Exclusions.
   ('-zebra co', 1500),
   ('-#big context', 1500),
@@ -175,6 +185,8 @@ void main() {
       "CASE WHEN i % 100 = 0 THEN 'zebra ' ELSE '' END || "
       "CASE WHEN i % 2 = 0 THEN 'sun ' ELSE 'moon ' END || "
       "CASE WHEN i % 20000 = 0 THEN 'casa ' ELSE '' END || "
+      "CASE WHEN i % 3 = 0 THEN '天気 気予 予報 報 ' ELSE '' END || "
+      "CASE WHEN i % 1000 = 0 THEN '今日 日は は天 天気 気 ' ELSE '' END || "
       "'alpha beta word' || (i % 1000) FROM n",
     );
     // The forms: `cas` (the stem of `case`, `casa`) in a fifth of the notes,

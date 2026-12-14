@@ -630,6 +630,21 @@ on a machine that was busy with other work; it was run again alone and gave the
 figure in the table, and the stems made again in the same runs (2.8 ms a note)
 were not affected.
 
+*Queries at a million notes* (`test/perf/search_query_perf_test.dart`, the
+fixture's body with the bigrams of `天気予報` in a third of the notes and of
+`今日は天気` in one in a thousand; `NIMAN_PERF=1`, the ceiling is 1.5 s; the first
+page, after a warm-up):
+
+| query | relevance | by modified | by name |
+|---|---|---|---|
+| `天気` (a third of the notes) | 36 ms | 89 ms | 95 ms |
+| `天気予報` (a phrase of three bigrams) | 69 ms | 121 ms | 129 ms |
+| `今日は天気` (one note in a thousand) | 15 ms | 4 ms | 4 ms |
+| `報` (one character, a prefix over the bigrams) | 62 ms | 94 ms | 93 ms |
+| `天` | 64 ms | 99 ms | 88 ms |
+| `天気 #big` | 325 ms | 211 ms | 209 ms |
+| `天気 context` (a word in 60 % of the notes) | 326 ms | 91 ms | 95 ms |
+
 **Not tried.** A device; a text of Japanese with kanji and kana mixed at the size
 of a library; the 247 MB stress note with CJK text, which keeps its runs as one
 token by the bound above.
