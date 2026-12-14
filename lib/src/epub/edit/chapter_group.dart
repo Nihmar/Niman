@@ -41,8 +41,8 @@ void findGroups(WriteContext c) {
         _fit(leaf) &&
         leaf.kind == o.kind &&
         _holder(leaf) == _holder(o) &&
-        !c.pairing.newOfOld.containsKey(leaf) &&
-        !c.pairing.movedToNew.containsKey(leaf) &&
+        _unpaired(c, leaf, n) &&
+        _movedTo(c, leaf, n) &&
         !taken.contains(leaf) &&
         _within(leaf, n);
     for (var i = olds.indexOf(o) - 1; i >= 0; i--) {
@@ -54,8 +54,8 @@ void findGroups(WriteContext c) {
       if (!_fit(next) ||
           next.kind != o.kind ||
           _holder(next) != _holder(o) ||
-          c.pairing.newOfOld.containsKey(next) ||
-          c.pairing.movedToNew.containsKey(next) ||
+          !_unpaired(c, next, n) ||
+          !_movedTo(c, next, n) ||
           taken.contains(next) ||
           !_beside(c, joined.last, next) ||
           !_within(next, n)) {
@@ -79,6 +79,17 @@ void findGroups(WriteContext c) {
         c.reader.readJoined([for (final j in joined) j.site!]).lock != null) {
       continue;
     }
+    for (final j in joined) {
+      final m = c.pairing.newOfOld[j];
+      if (m != null && m != n) {
+        c.pairing.newOfOld.remove(j);
+        c.pairing.oldOfNew.remove(m);
+      }
+    }
+    for (final j in joined) {
+      final to = c.pairing.movedToNew.remove(j);
+      if (to != null) c.pairing.movedFromOld.remove(to);
+    }
     taken.addAll(joined);
     final group = Group(joined, cut);
     c.pairing.groups.add(group);
@@ -89,6 +100,28 @@ void findGroups(WriteContext c) {
       c.pairing.groupOfNew[m] = group;
     }
   }
+}
+
+/// Whether the block of the book [leaf] was not moved, or was moved to [n],
+/// or to a block that is no copy of it: what the edit joined is not a block
+/// that went elsewhere.
+bool _movedTo(WriteContext c, MdLeaf leaf, MdLeaf n) {
+  final to = c.pairing.movedToNew[leaf];
+  return to == null || to == n || !(_within(to, leaf) && _within(leaf, to));
+}
+
+/// Whether the block of the book [leaf] has no block of the edited text, or
+/// has one that is not what it says, when [n] holds all that [leaf] says:
+/// the pairing by place in a run of changed blocks is no more than a guess.
+bool _unpaired(WriteContext c, MdLeaf leaf, MdLeaf n) {
+  final m = c.pairing.newOfOld[leaf];
+  if (m == null) return true;
+  return m != n &&
+      m.kind == MdKind.paragraph &&
+      leaf.kind == MdKind.paragraph &&
+      !c.pairing.groupOfNew.containsKey(m) &&
+      !_within(m, leaf) &&
+      !_within(leaf, m);
 }
 
 /// What holds the block [leaf] with those it may be joined to: its quote,

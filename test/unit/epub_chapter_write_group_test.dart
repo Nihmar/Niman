@@ -414,5 +414,26 @@ void main() {
       );
       expect(result.xhtml, contains('<em>two</em><a id="c"/> three'));
     });
+
+    test('a join is no move, however the blocks were guessed to pair', () {
+      final chapter = chapterOf(
+        page(
+          '<p>first one</p>\n<p>alpha <em>beta</em> gamma delta</p>\n'
+          '<p>epsilon <em>zeta</em> eta theta iota kappa</p>\n'
+          '<p>mu nu xi omicron pi rho sigma tau</p>\n<p>end</p>',
+        ),
+      );
+      final text = chapter.markdown
+          .replaceFirst('delta\n\nepsilon', 'delta epsilon')
+          .replaceFirst(
+            'kappa\n\nmu nu xi omicron',
+            'kappa\n\nmu nu\n\nxi omicron',
+          );
+      final result = writeChecked(chapter, text);
+      expect(
+        result.xhtml,
+        contains('<em>beta</em> gamma delta epsilon <em>zeta</em>'),
+      );
+    });
   });
 }
