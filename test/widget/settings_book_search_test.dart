@@ -2,6 +2,7 @@
 // and EPUBs, off by default, and the progress of their reading under it.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/search/books/book_store.dart';
 import 'package:niman/src/ui/settings_book_search.dart';
 import 'package:niman/src/ui/settings_keys.dart';
@@ -32,7 +33,7 @@ void main() {
 
     await tester.tap(toggle);
     await tester.pumpAndSettle();
-    expect(controller.searchBooks.value, isTrue);
+    expect(controller.searchBooks.value, BooksSwitch.on);
     expect(tester.widget<Switch>(toggle).value, isTrue);
   });
 
@@ -41,7 +42,7 @@ void main() {
   ) async {
     final controller = FakeLibrarySession();
     await open(tester, controller);
-    controller.searchBooks.value = true;
+    controller.searchBooks.value = BooksSwitch.on;
     await tester.pumpAndSettle();
     final toggle = find.descendant(
       of: find.byKey(SettingsKeys.searchBooks),
@@ -53,7 +54,7 @@ void main() {
   testWidgets('the progress says how many were read, and how many could '
       'not be', (tester) async {
     final controller = FakeLibrarySession();
-    controller.searchBooks.value = true;
+    controller.searchBooks.value = BooksSwitch.on;
     await open(tester, controller);
     final line = find.byKey(SettingsKeys.searchBooksProgress);
     expect(line, findsOneWidget);

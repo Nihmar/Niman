@@ -16,6 +16,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/db/book_index_database.dart';
 import 'package:niman/src/db/book_index_files.dart';
 import 'package:niman/src/db/index_database.dart';
@@ -34,7 +35,7 @@ typedef BooksHost = ({
   String? Function() root,
   IndexDatabase? Function() index,
   Set<StemLanguage> Function() languages,
-  ValueListenable<bool> Function() enabled,
+  ValueListenable<BooksSwitch> Function() enabled,
   Stream<void> indexChanges,
 });
 
@@ -49,6 +50,7 @@ final class BookReading {
     required this.locate,
     required this.cacheDir,
     required this.startPdfium,
+    this.openSearch = openBookIndexFile,
     ValueNotifier<BookCounts?>? progress,
   }) : _progress = progress ?? ValueNotifier(null);
 
@@ -64,6 +66,9 @@ final class BookReading {
   /// Starts pdfium.
   final PdfiumStarter startPdfium;
 
+  /// Opens the search's connection to the books' file (a test fails it).
+  final Future<BookIndexDatabase> Function(File file) openSearch;
+
   static const AppLogger _log = AppLogger(name: 'books');
 
   /// The search over the books read so far, or null while none are read: the
@@ -76,6 +81,8 @@ final class BookReading {
     final index = host.index();
     if (index == null) return null;
     return await reading.search(() async {
+      // The file first: an open that fails leaves no listener behind.
+      final db = await openSearch(reading.file);
       final languages = QueryLanguages(index, host.languages);
       final changes = StreamController<void>.broadcast();
       final heard = host.indexChanges.listen((_) => languages.invalidate());
@@ -83,7 +90,7 @@ final class BookReading {
       void changed() => changes.add(null);
       done.addListener(changed);
       return BookSearch(
-        await openBookIndexFile(reading.file),
+        db,
         root: host.root() ?? '',
         stems: languages.stems,
         folders: (query) => FolderIndex(index).resolve(query),
@@ -111,7 +118,7 @@ final class BookReading {
 
   Future<void> _chain = Future<void>.value();
   _Reading? _reading;
-  ValueListenable<bool>? _watched;
+  ValueListenable<BooksSwitch>? _watched;
   StreamSubscription<void>? _changes;
   int _session = 0;
 
@@ -133,7 +140,7 @@ final class BookReading {
     _watched = null;
     unawaited(_changes?.cancel());
     _changes = null;
-    return _turn(() => _apply(_session, false, delete: false));
+    return _turn(() => _apply(_session, BooksSwitch.held, live: false));
   }
 
   /// The stem languages of the library changed: every book is compared again
@@ -142,8 +149,8 @@ final class BookReading {
 
   void _follow() {
     final session = _session;
-    final on = _watched?.value ?? false;
-    unawaited(_turn(() => _apply(session, on)));
+    final state = _watched?.value ?? BooksSwitch.held;
+    unawaited(_turn(() => _apply(session, state)));
   }
 
   Future<void> _turn(Future<void> Function() change) =>
@@ -151,14 +158,27 @@ final class BookReading {
         _log.warning('the books could not be followed: $error');
       });
 
-  /// Makes the reading what [on] says, for the library of [session].
-  Future<void> _apply(int session, bool on, {bool delete = true}) async {
+  /// Makes the reading what [state] says, for the library of [session]: read
+  /// on [BooksSwitch.on], stop and delete the file on [BooksSwitch.off], stop
+  /// and keep it on [BooksSwitch.held] — and when the library is let go of
+  /// ([live] false), which is never a reason to delete.
+  Future<void> _apply(
+    int session,
+    BooksSwitch state, {
+    bool live = true,
+  }) async {
     final running = _reading;
-    if (!on || session != _session) {
-      if (running == null) return;
-      _reading = null;
-      await running.close(delete: delete);
-      if (_reading == null) _progress.value = null;
+    if (!live || session != _session || state != BooksSwitch.on) {
+      final delete = live && session == _session && state == BooksSwitch.off;
+      if (running != null) {
+        _reading = null;
+        await running.close(delete: delete);
+        if (_reading == null) _progress.value = null;
+      } else if (delete) {
+        // Switched off elsewhere while this library was closed, or while its
+        // file was being opened: nothing is reading, and the file stays.
+        await _deleteFile(session);
+      }
       return;
     }
     if (running != null) return;
@@ -169,7 +189,7 @@ final class BookReading {
     final file = bookIndexFileBeside(await place(root));
     final db = await openBookIndexFile(file);
     // The library closed, or the switch went off, while the file was opening.
-    if (session != _session || !(_watched?.value ?? false)) {
+    if (session != _session || _watched?.value != BooksSwitch.on) {
       await db.close();
       return;
     }
@@ -198,6 +218,14 @@ final class BookReading {
     _log.info('books: reading the shelf of $root');
   }
 
+  Future<void> _deleteFile(int session) async {
+    final root = host.root();
+    final place = locate;
+    if (root == null || place == null) return;
+    final file = bookIndexFileBeside(await place(root));
+    if (session == _session) await deleteBookIndexFile(file);
+  }
+
   /// Releases what the object holds.
   Future<void> dispose() async {
     await detach();
@@ -217,8 +245,20 @@ final class _Reading {
   Future<BookSearch>? _search;
 
   /// The search over this reading's file, made once by [make].
-  Future<BookSearch> search(Future<BookSearch> Function() make) =>
-      _search ??= make();
+  ///
+  /// An open that failed is not kept: the next search tries again.
+  Future<BookSearch> search(Future<BookSearch> Function() make) {
+    final made = _search ??= make();
+    unawaited(
+      made.then<void>(
+        (_) {},
+        onError: (Object _) {
+          if (identical(_search, made)) _search = null;
+        },
+      ),
+    );
+    return made;
+  }
 
   Future<void> close({required bool delete}) async {
     await queue.stop();

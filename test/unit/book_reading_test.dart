@@ -11,6 +11,7 @@ import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/db/book_index_database.dart';
 import 'package:niman/src/db/book_index_files.dart';
@@ -30,7 +31,7 @@ final class _Library {
 
   final String root;
   late final IndexDatabase index;
-  final ValueNotifier<bool> on = ValueNotifier(false);
+  final ValueNotifier<BooksSwitch> on = ValueNotifier(BooksSwitch.off);
   final StreamController<void> changes = StreamController<void>.broadcast();
 
   Future<void> addPdf(String name, List<String> lines) async {
@@ -135,11 +136,11 @@ void main() {
     final lib = library('cycle');
     await lib.addPdf('a.pdf', ['the rain in spain']);
     final books = booksOf(lib, 'cycle')..attach();
-    lib.on.value = true;
+    lib.on.value = BooksSwitch.on;
     await until(() => (books.progress.value?.read ?? 0) == 1);
     expect(booksFile('cycle').existsSync(), isTrue);
     expect(await partIds('cycle'), [1]);
-    lib.on.value = false;
+    lib.on.value = BooksSwitch.off;
     await until(() => books.progress.value == null);
     await until(() => !booksFile('cycle').existsSync());
     expect(File('${booksFile('cycle').path}-wal').existsSync(), isFalse);
@@ -150,7 +151,7 @@ void main() {
       'open resumes from the rows', () async {
     final lib = library('resume');
     await lib.addPdf('a.pdf', ['one']);
-    lib.on.value = true;
+    lib.on.value = BooksSwitch.on;
     final books = booksOf(lib, 'resume')..attach();
     await until(() => (books.progress.value?.read ?? 0) == 1);
     await books.detach();
@@ -169,9 +170,9 @@ void main() {
     final lib = library('flip');
     await lib.addPdf('a.pdf', ['one']);
     final books = booksOf(lib, 'flip')..attach();
-    lib.on.value = true;
-    lib.on.value = false;
-    lib.on.value = true;
+    lib.on.value = BooksSwitch.on;
+    lib.on.value = BooksSwitch.off;
+    lib.on.value = BooksSwitch.on;
     await until(() => (books.progress.value?.read ?? 0) == 1);
     expect(booksFile('flip').existsSync(), isTrue);
     await books.dispose();
@@ -180,7 +181,7 @@ void main() {
   test('a new file of the library is read when the index says so', () async {
     final lib = library('follow');
     await lib.addPdf('a.pdf', ['one']);
-    lib.on.value = true;
+    lib.on.value = BooksSwitch.on;
     final books = booksOf(lib, 'follow')..attach();
     await until(() => (books.progress.value?.read ?? 0) == 1);
     await lib.addPdf('b.pdf', ['two']);
@@ -198,8 +199,8 @@ void main() {
     await first.addPdf('a.pdf', ['one']);
     await second.addPdf('x.pdf', ['x1']);
     await second.addPdf('y.pdf', ['y1']);
-    first.on.value = true;
-    second.on.value = true;
+    first.on.value = BooksSwitch.on;
+    second.on.value = BooksSwitch.on;
     final one = booksOf(first, 'lib-one')..attach();
     await until(() => (one.progress.value?.read ?? 0) == 1);
     await one.detach();
@@ -252,17 +253,131 @@ void main() {
     await lib.addPdf('a.pdf', ['the rain in spain stays']);
     final books = booksOf(lib, 'search')..attach();
     expect(await books.searchSource, isNull);
-    lib.on.value = true;
+    lib.on.value = BooksSwitch.on;
     await until(() => (books.progress.value?.read ?? 0) == 1);
     final source = (await books.searchSource)!;
     final hits = await source.search(parseQuery('rain'));
     expect(hits.single.path, 'a.pdf');
     // Asked again it is the same connection, which goes with the reading.
     expect(identical(await books.searchSource, source), isTrue);
-    lib.on.value = false;
+    lib.on.value = BooksSwitch.off;
     await until(() => books.progress.value == null);
     expect(await books.searchSource, isNull);
     expect(await source.search(parseQuery('rain')), isEmpty);
+    await books.dispose();
+  }, skip: skip);
+
+  test('a switch that is not known keeps the file and stops the reading, and '
+      'one that is known to be off deletes it', () async {
+    final lib = library('held');
+    await lib.addPdf('a.pdf', ['one']);
+    lib.on.value = BooksSwitch.on;
+    final books = booksOf(lib, 'held')..attach();
+    await until(() => (books.progress.value?.read ?? 0) == 1);
+    lib.on.value = BooksSwitch.held;
+    await until(() => books.progress.value == null);
+    expect(booksFile('held').existsSync(), isTrue);
+    lib.on.value = BooksSwitch.on;
+    await until(() => (books.progress.value?.read ?? 0) == 1);
+    expect(await partIds('held'), [1], reason: 'read from the rows');
+    lib.on.value = BooksSwitch.off;
+    await until(() => !booksFile('held').existsSync());
+    await books.dispose();
+  }, skip: skip);
+
+  test('a settings file that stops being readable stops the reading and '
+      'keeps what it read', () async {
+    final lib = library('unreadable');
+    await lib.addPdf('a.pdf', ['one']);
+    final repo = LibraryConfigRepo(lib.root);
+    final settings = File(p.join(lib.root, '.niman', 'settings.json'))
+      ..createSync(recursive: true)
+      ..writeAsStringSync('{"searchBooks": true}');
+    await repo.config;
+    final books = BookReading(
+      host: (
+        root: () => lib.root,
+        index: () => lib.index,
+        languages: () => const {},
+        enabled: () => repo.searchBooks,
+        indexChanges: lib.changes.stream,
+      ),
+      locate: (_) async =>
+          File(p.join(dir.path, 'indexes', 'unreadable.db'))
+            ..parent.createSync(recursive: true),
+      cacheDir: () async => p.join(dir.path, 'cache'),
+      startPdfium: () async {},
+    )..attach();
+    await until(() => (books.progress.value?.read ?? 0) == 1);
+    // A sync is rewriting the file, a disk hiccup, a bad edit.
+    settings.writeAsStringSync('{"searchBooks": tru');
+    await repo.reload();
+    await until(() => books.progress.value == null);
+    expect(booksFile('unreadable').existsSync(), isTrue);
+    settings.writeAsStringSync('{"searchBooks": true}');
+    await repo.reload();
+    await until(() => (books.progress.value?.read ?? 0) == 1);
+    expect(await partIds('unreadable'), [1]);
+    // Only a file that reads as off deletes.
+    settings.writeAsStringSync('{"searchBooks": false}');
+    await repo.reload();
+    await until(() => !booksFile('unreadable').existsSync());
+    await books.dispose();
+  }, skip: skip);
+
+  test('a file left by a switch turned off elsewhere is deleted when the '
+      'library opens on it', () async {
+    final lib = library('leftover');
+    await lib.addPdf('a.pdf', ['one']);
+    lib.on.value = BooksSwitch.on;
+    final first = booksOf(lib, 'leftover')..attach();
+    await until(() => (first.progress.value?.read ?? 0) == 1);
+    await first.dispose();
+    expect(booksFile('leftover').existsSync(), isTrue);
+    // The library was closed; the switch went off on another device.
+    lib.on.value = BooksSwitch.off;
+    final second = booksOf(lib, 'leftover')..attach();
+    await until(() => !booksFile('leftover').existsSync());
+    expect(second.progress.value, isNull);
+    await second.dispose();
+  }, skip: skip);
+
+  test('a search whose file could not be opened is tried again, and leaves '
+      'no listener behind', () async {
+    final lib = library('failing');
+    await lib.addPdf('a.pdf', ['the rain in spain']);
+    lib.on.value = BooksSwitch.on;
+    var listeners = 0;
+    final heard = Stream<void>.multi((controller) {
+      listeners++;
+      controller.onCancel = () => listeners--;
+    }, isBroadcast: true);
+    var fail = true;
+    final books = BookReading(
+      host: (
+        root: () => lib.root,
+        index: () => lib.index,
+        languages: () => const {},
+        enabled: () => lib.on,
+        indexChanges: heard,
+      ),
+      locate: (_) async =>
+          File(p.join(dir.path, 'indexes', 'failing.db'))
+            ..parent.createSync(recursive: true),
+      cacheDir: () async => p.join(dir.path, 'cache'),
+      startPdfium: () async {},
+      openSearch: (file) async {
+        if (fail) throw StateError('cannot open');
+        return openBookIndexFile(file);
+      },
+    )..attach();
+    await until(() => (books.progress.value?.read ?? 0) == 1);
+    final before = listeners;
+    await expectLater(books.searchSource, throwsStateError);
+    expect(listeners, before);
+    fail = false;
+    final source = (await books.searchSource)!;
+    expect((await source.search(parseQuery('rain'))).single.path, 'a.pdf');
     await books.dispose();
   }, skip: skip);
 

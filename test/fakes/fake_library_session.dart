@@ -11,6 +11,7 @@ import 'package:niman/src/core/custom_theme.dart';
 import 'package:niman/src/core/files.dart';
 import 'package:niman/src/core/language.dart';
 import 'package:niman/src/core/name_sort_key.dart';
+import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/features_introduction.dart';
 import 'package:niman/src/core/settings/library_config.dart';
@@ -596,12 +597,12 @@ final class FakeLibrarySession
   /// Whether the fake library searches its books; tests set it to see what
   /// follows.
   @override
-  final ValueNotifier<bool> searchBooks = ValueNotifier(false);
+  final ValueNotifier<BooksSwitch> searchBooks = ValueNotifier(BooksSwitch.off);
 
   @override
   Future<void> setSearchBooks({required bool enabled}) async {
     _config = _config.copyWith(searchBooks: enabled);
-    searchBooks.value = enabled;
+    searchBooks.value = enabled ? BooksSwitch.on : BooksSwitch.off;
   }
 
   @override

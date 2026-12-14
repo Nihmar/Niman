@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/epub/epub_cache_dir.dart';
@@ -63,7 +64,7 @@ final class LibrarySources {
   final Stream<void> indexChanges;
 
   /// Whether the open library's PDFs and EPUBs are searched (#1510).
-  final ValueListenable<bool> Function() searchBooks;
+  final ValueListenable<BooksSwitch> Function() searchBooks;
 
   /// Where a library's index file is, for the vocabulary questions that run
   /// on a connection of their own (#1504); null — tests, with an index in

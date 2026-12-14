@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/device_settings_store.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_config.dart';
@@ -28,9 +29,9 @@ final class LibraryConfigRepo {
     DeviceSettingsStore? device,
     Map<String, Object?>? welcomeDefaults,
     ValueNotifier<Features>? features,
-    ValueNotifier<bool>? searchBooks,
+    ValueNotifier<BooksSwitch>? searchBooks,
   }) : _features = features ?? ValueNotifier(const Features()),
-       _searchBooks = searchBooks ?? ValueNotifier(false),
+       _searchBooks = searchBooks ?? ValueNotifier(BooksSwitch.held),
        _store = LibraryConfigStore(
          libraryPath,
          device: device,
@@ -39,7 +40,12 @@ final class LibraryConfigRepo {
 
   final LibraryConfigStore _store;
   final ValueNotifier<Features> _features;
-  final ValueNotifier<bool> _searchBooks;
+  final ValueNotifier<BooksSwitch> _searchBooks;
+
+  /// Whether this repo's library was let go of: a read of it that lands
+  /// after that no longer touches the notifiers, which the next library
+  /// shares.
+  bool _detached = false;
   final ValueNotifier<CatalogList> _catalogs = ValueNotifier(
     const CatalogList(),
   );
@@ -56,11 +62,15 @@ final class LibraryConfigRepo {
   /// and reload that changes it. What every surface rebuilds from.
   ValueListenable<Features> get features => _features;
 
-  /// Whether the library's PDFs and EPUBs are searched (#1510): its switch is
-  /// on and so is Search itself, as the settings hold them. The value of each
-  /// read, write and reload, so a switch a sync brings from another device
-  /// reaches whoever listens.
-  ValueListenable<bool> get searchBooks => _searchBooks;
+  /// What the books' reading is asked (#1510): the value of each read, write
+  /// and reload, so a switch a sync brings from another device reaches
+  /// whoever listens. [BooksSwitch.held] until the file has been read, and
+  /// while what stands for it is the defaults.
+  ValueListenable<BooksSwitch> get searchBooks => _searchBooks;
+
+  /// Lets go of the library: what is read or written of it from now on does
+  /// not move the notifiers, which the next library to be opened shares.
+  void detach() => _detached = true;
 
   /// The library's OPDS catalogs (#1520), as the settings hold them: empty
   /// until the file has been read, then the list of each read, write and
@@ -70,17 +80,28 @@ final class LibraryConfigRepo {
 
   /// The library's settings; the first call reads the file, later ones
   /// return the cached value.
-  Future<LibraryConfig> get config => _config ??= _store.read().then(_seen);
+  Future<LibraryConfig> get config =>
+      _config ??= _store.readChecked().then(_seen);
 
-  LibraryConfig _seen(LibraryConfig config) {
-    _features.value = config.features;
-    _searchBooks.value = _books(config);
-    _catalogs.value = config.catalogs;
-    return config;
+  LibraryConfig _seen(({LibraryConfig config, bool fallback}) read) {
+    _publish(read.config, fallback: read.fallback);
+    return read.config;
   }
 
-  static bool _books(LibraryConfig config) =>
-      config.searchBooks && config.features.isOn(LibraryFeature.search);
+  /// Puts [config] on the notifiers, unless the library was let go of. With
+  /// [fallback] it is the defaults standing in for a file that could not be
+  /// read, which say nothing about the switch of the books.
+  void _publish(LibraryConfig config, {bool fallback = false}) {
+    if (_detached) return;
+    _features.value = config.features;
+    _catalogs.value = config.catalogs;
+    _searchBooks.value =
+        fallback || !config.features.isOn(LibraryFeature.search)
+        ? BooksSwitch.held
+        : config.searchBooks
+        ? BooksSwitch.on
+        : BooksSwitch.off;
+  }
 
   /// Drops the cached settings, so the next read comes from the file —
   /// after something other than this repo replaced it (a sync download).
@@ -106,9 +127,7 @@ final class LibraryConfigRepo {
       if (updated == current) return;
       final fileChanged = await _store.write(updated);
       _config = Future<LibraryConfig>.value(updated);
-      _features.value = updated.features;
-      _searchBooks.value = _books(updated);
-      _catalogs.value = updated.catalogs;
+      _publish(updated);
       if (fileChanged) onWritten?.call();
     });
     _chain = next.then<void>((_) {}, onError: (Object _) {});

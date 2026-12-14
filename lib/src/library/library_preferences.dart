@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:niman/src/comic/comic_look.dart';
+import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/features_introduction.dart';
 import 'package:niman/src/core/settings/library_config.dart';
@@ -42,10 +43,10 @@ abstract interface class LibraryPreferences {
   Future<void> markFeaturesReviewed();
 
   /// Whether the library's PDFs and EPUBs are searched (#1510): its switch is
-  /// on — off by default — and Search itself is. The value follows the
-  /// settings file, so a switch a sync brings from another device turns the
-  /// reading on or off here too.
-  ValueListenable<bool> get searchBooks;
+  /// on — off by default — and Search itself is, in a settings file that was
+  /// read ([BooksSwitch]). The value follows the settings file, so a switch a
+  /// sync brings from another device turns the reading on or off here too.
+  ValueListenable<BooksSwitch> get searchBooks;
 
   /// Sets (and persists) whether the library's PDFs and EPUBs are searched.
   Future<void> setSearchBooks({required bool enabled});

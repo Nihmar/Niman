@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/search/books/book_store.dart';
 import 'package:niman/src/ui/settings_area.dart';
@@ -34,21 +35,21 @@ final class SettingsBookSearchScreen extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 16),
         children: [
           // The value follows the file: a switch a sync brings redraws it.
-          ValueListenableBuilder<bool>(
+          ValueListenableBuilder<BooksSwitch>(
             valueListenable: settings.searchBooks,
-            builder: (context, on, _) => Column(
+            builder: (context, state, _) => Column(
               children: [
                 HighlightRow(
                   key: SettingsKeys.searchBooks,
                   child: SettingsSwitchRow(
                     title: AppStrings.searchBooksTitle,
                     description: AppStrings.searchBooksSubtitle,
-                    value: on,
+                    value: state == BooksSwitch.on,
                     onChanged: (value) =>
                         settings.setSearchBooks(enabled: value),
                   ),
                 ),
-                if (on)
+                if (state == BooksSwitch.on)
                   ValueListenableBuilder<BookCounts?>(
                     valueListenable: controller.bookReading.progress,
                     builder: (context, counts, _) => Padding(

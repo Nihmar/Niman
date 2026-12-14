@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:niman/src/core/settings/books_switch.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/core/settings/navigation_layout.dart';
 import 'package:niman/src/ui/feature_names.dart';
@@ -211,8 +212,9 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
       title: AppStrings.searchBooksTitle,
       area: search,
       rowKey: SettingsKeys.searchBooks,
-      value: () async =>
-          scope.onOff(on: controller.librarySettings.searchBooks.value),
+      value: () async => scope.onOff(
+        on: controller.librarySettings.searchBooks.value == BooksSwitch.on,
+      ),
       areaId: SettingsAreaId.search,
       open: () => pushSearch(SettingsKeys.searchBooks),
     ),
