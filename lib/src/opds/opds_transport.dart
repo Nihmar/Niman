@@ -77,9 +77,10 @@ final class OpdsTransport {
     if (_ownsHttp) _http.close(force: true);
   }
 
-  /// The body of [url].
-  Future<OpdsResponse> get(Uri url) async {
-    final opened = await _open(url, accept: _feedAccept);
+  /// The body of [url]; [accept] is the `Accept` header, a feed's by
+  /// default.
+  Future<OpdsResponse> get(Uri url, {String? accept}) async {
+    final opened = await _open(url, accept: accept ?? _feedAccept);
     final bytes = await _read(opened.url, opened.response);
     return OpdsResponse(
       bytes: bytes,
