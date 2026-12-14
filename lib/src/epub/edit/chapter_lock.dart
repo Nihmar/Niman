@@ -73,6 +73,10 @@ enum ChapterLockReason {
 
   /// Another block of the app.
   appBlock,
+
+  /// The contents list of the book, a `<nav>`: its structure is strict and
+  /// it has a piece of its own.
+  contents,
 }
 
 /// A lock: its code, and its sentence for the log.

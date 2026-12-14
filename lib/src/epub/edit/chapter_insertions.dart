@@ -7,8 +7,10 @@ import 'package:niman/src/epub/edit/chapter_boxes.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
 import 'package:niman/src/epub/edit/chapter_lock.dart';
+import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
 import 'package:niman/src/epub/edit/chapter_render.dart';
+import 'package:niman/src/epub/edit/chapter_site.dart';
 import 'package:niman/src/epub/edit/chapter_write_context.dart';
 
 /// Writes every block of the edited Markdown the chapter has none for.
@@ -21,7 +23,7 @@ void planInsertions(WriteContext c) {
 }
 
 /// The old element and range of [node], when it is a block of the book.
-({int start, int end, int near, MdLeaf? leaf})? _present(
+({int start, int end, int near, MdLeaf? leaf, MdLeaf? last})? _present(
   WriteContext c,
   MdNode node,
   Map<MdLeaf, int> index,
@@ -36,27 +38,28 @@ void planInsertions(WriteContext c) {
         end: site.end,
         near: index[old] ?? 0,
         leaf: old,
+        last: old,
       );
     case MdBox():
       final old = c.pairing.oldBoxOfNew[node];
       final element = old == null ? null : boxElement(old);
       if (old == null || element == null) return null;
-      MdLeaf? any;
-      void first(MdNode n) {
-        if (any != null) return;
+      final leaves = <MdLeaf>[];
+      void collect(MdNode n) {
         if (n is MdLeaf) {
-          any = n;
+          leaves.add(n);
         } else if (n is MdBox) {
-          n.children.forEach(first);
+          n.children.forEach(collect);
         }
       }
 
-      first(old);
+      collect(old);
       return (
         start: element.start,
         end: element.end,
-        near: index[any] ?? 0,
-        leaf: any,
+        near: index[leaves.firstOrNull] ?? 0,
+        leaf: leaves.firstOrNull,
+        last: leaves.lastOrNull,
       );
   }
 }
@@ -107,8 +110,8 @@ void _insertRun(
   WriteContext c,
   List<MdNode> run,
   MdBox? parent,
-  ({int start, int end, int near, MdLeaf? leaf})? before,
-  ({int start, int end, int near, MdLeaf? leaf})? next,
+  ({int start, int end, int near, MdLeaf? leaf, MdLeaf? last})? before,
+  ({int start, int end, int near, MdLeaf? leaf, MdLeaf? last})? next,
   Map<MdLeaf, int> index,
 ) {
   final near = next?.near ?? before?.near ?? _parentNear(c, parent, index);
@@ -123,18 +126,33 @@ void _insertRun(
   for (final node in run) {
     _note(c, node);
   }
+  final held = parent == null
+      ? null
+      : (c.pairing.oldBoxOfNew[parent] == null
+            ? null
+            : boxElement(c.pairing.oldBoxOfNew[parent]!));
+  if (held != null && _inNav(held)) {
+    throw c.fail(
+      ChapterFailureReason.readOnly,
+      run.first.line,
+      'nothing is added to the contents list',
+      lock: const ChapterLock(ChapterLockReason.contents),
+    );
+  }
   if (next != null) {
-    final indent = c.indentAt(next.start);
+    final start = _outside(c, next, first: true, line: run.first.line);
+    final indent = c.indentAt(start);
     final text = run.map(renderer.render).join('${c.newline}$indent');
-    c.splices.insert(next.start, '$text${c.newline}$indent');
+    c.splices.insert(start, '$text${c.newline}$indent');
     return;
   }
   if (before != null) {
+    final end = _outside(c, before, first: false, line: run.first.line);
     final indent = c.indentAt(before.start);
     final text = run.map(renderer.render).join('${c.newline}$indent');
     final at = parent?.kind == MdBoxKind.item && _isHead(c, parent!, before)
         ? _itemEnd(c, parent)
-        : before.end;
+        : end;
     c.splices.insert(at, '${c.newline}$indent$text');
     return;
   }
@@ -162,7 +180,7 @@ void _insertRun(
 bool _isHead(
   WriteContext c,
   MdBox parent,
-  ({int start, int end, int near, MdLeaf? leaf}) place,
+  ({int start, int end, int near, MdLeaf? leaf, MdLeaf? last}) place,
 ) {
   final old = c.pairing.oldBoxOfNew[parent];
   final element = old == null ? null : boxElement(old);
@@ -229,4 +247,46 @@ Map<MdNode, MdLeaf> _splits(List<MdNode> run, MdLeaf? before, MdLeaf? next) {
   if (part(run.first, before)) out[run.first] = before!;
   if (part(run.last, next)) out[run.last] = next!;
   return out;
+}
+
+bool _inNav(XEl element) {
+  for (var up = element.parent; up != null; up = up.parent) {
+    if (up.local == 'nav') return true;
+  }
+  return element.local == 'nav';
+}
+
+/// The element a block is a part of that holds nothing else but such parts:
+/// the contents list, a definition list, a figure.
+XEl? _strictOf(Site? site) {
+  if (site == null) return null;
+  final nav = site.nav;
+  if (nav != null) return nav;
+  final up = site.element?.parent ?? site.container;
+  return up != null && (up.local == 'dl' || up.local == 'figure') ? up : null;
+}
+
+/// Where a block written beside [place] goes: its own start or end, but when
+/// it is a part of an element that holds nothing else, that element's, and
+/// then only if it is the first part or the last: what is written between
+/// them would leave the element invalid.
+int _outside(
+  WriteContext c,
+  ({int start, int end, int near, MdLeaf? leaf, MdLeaf? last}) place, {
+  required bool first,
+  required int line,
+}) {
+  final leaf = first ? place.leaf : place.last;
+  final group = _strictOf(leaf?.site);
+  if (group == null) return first ? place.start : place.end;
+  final all = c.strictGroups[group]!;
+  if (leaf != (first ? all.first : all.last)) {
+    throw c.fail(
+      ChapterFailureReason.noPlace,
+      line,
+      'there is no place between the parts of a '
+      '${group.local == 'nav' ? 'contents list' : group.local}',
+    );
+  }
+  return first ? group.start : group.end;
 }

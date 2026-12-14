@@ -112,6 +112,17 @@ void _removeBox(
 }
 
 void _checkLeaf(WriteContext c, MdLeaf leaf) {
+  if (leaf.site?.element?.parent?.local == 'dl') {
+    // A term without its meaning, or the reverse, is no definition list.
+    throw ChapterWriteFailure(
+      ChapterFailureReason.readOnly,
+      leaf.line,
+      c.old.lines[leaf.line].trim(),
+      'a part of a definition list is not taken out alone',
+      original: true,
+      lock: const ChapterLock(ChapterLockReason.term),
+    );
+  }
   if (leaf.lock != null || leaf.site == null) {
     throw ChapterWriteFailure(
       ChapterFailureReason.readOnly,
@@ -207,6 +218,7 @@ List<Site> _homes(WriteContext c) => [
   for (final leaf in c.old.leaves)
     if (leaf.site case final site?
         when site.element != null &&
+            site.nav == null &&
             c.pairing.newOfOld[leaf] != null &&
             (site.kind == SiteKind.paragraph ||
                 site.kind == SiteKind.heading ||

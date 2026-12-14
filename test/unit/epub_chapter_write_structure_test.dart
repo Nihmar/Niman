@@ -43,10 +43,7 @@ void main() {
         book,
         book.markdown.replaceFirst('- uno\n\n', '- uno\n\n- uno bis\n\n'),
       );
-      expect(
-        result.xhtml,
-        contains('<li id="i1">uno</li>\n<li>uno bis</li>'),
-      );
+      expect(result.xhtml, contains('<li id="i1">uno</li>\n<li>uno bis</li>'));
     });
 
     test('an item with a paragraph in it is written with one', () {

@@ -151,6 +151,12 @@ final class EpubChapterSource {
       );
     } else {
       bindLeaves(document, notes, trace, builder);
+      // A file that is all contents list is the contents list.
+      final leaves = document.leaves;
+      if (leaves.isNotEmpty &&
+          leaves.every((l) => l.lock?.reason == ChapterLockReason.contents)) {
+        lock = leaves.first.lock;
+      }
     }
     return EpubChapterSource._(
       fileName,

@@ -91,6 +91,14 @@ final class Site {
   /// Why it is not edited; null when it is.
   ChapterLock? lock;
 
+  /// The `<nav>` the block is in, or null.
+  XEl? get nav {
+    for (var up = element ?? container; up != null; up = up.parent) {
+      if (up.local == 'nav') return up;
+    }
+    return null;
+  }
+
   /// Whether it is a run of text, not an element.
   bool get isRun => element == null;
 

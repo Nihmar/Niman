@@ -74,6 +74,23 @@ final class WriteContext {
   /// What the paragraphs the editor added are dressed in.
   late final DressBook dress = DressBook(this);
 
+  /// The blocks of the chapter that stand in an element that holds nothing
+  /// else — the contents list, a definition list, a figure — by that
+  /// element, in order.
+  late final Map<XEl, List<MdLeaf>> strictGroups = () {
+    final out = <XEl, List<MdLeaf>>{};
+    for (final leaf in old.leaves) {
+      final site = leaf.site;
+      if (site == null) continue;
+      final up = site.nav ?? site.element?.parent ?? site.container;
+      if (up != null &&
+          (up.local == 'nav' || up.local == 'dl' || up.local == 'figure')) {
+        (out[up] ??= <MdLeaf>[]).add(leaf);
+      }
+    }
+    return out;
+  }();
+
   /// The edits.
   Splices splices = Splices();
 

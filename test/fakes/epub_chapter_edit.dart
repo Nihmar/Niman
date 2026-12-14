@@ -12,6 +12,7 @@ import 'package:niman/src/epub/edit/chapter_source.dart';
 import 'package:niman/src/epub/edit/chapter_write.dart';
 
 import 'epub_chapter_page.dart';
+import 'epub_chapter_structure.dart';
 
 export 'epub_chapter_page.dart';
 
@@ -47,6 +48,27 @@ ChapterWriteBack writeChecked(
   }
 
   final written = strip(result.xhtml);
+  // What an element holds is as valid as it was, and the contents list is
+  // not touched.
+  final problems = <String, int>{};
+  for (final p in structureProblems(source.xhtml)) {
+    problems[p] = (problems[p] ?? 0) + 1;
+  }
+  for (final p in structureProblems(result.xhtml)) {
+    problems[p] = (problems[p] ?? 0) - 1;
+  }
+  expect(
+    problems.entries.where((e) => e.value < 0),
+    isEmpty,
+    reason: 'what an element holds is valid',
+  );
+  for (final nav in navigation(source.xhtml)) {
+    expect(
+      result.xhtml,
+      contains(nav),
+      reason: 'the contents list is as it was',
+    );
+  }
   final alignment = alignChapterMarkdown(source.markdown, edited);
   for (final entry in alignment.entries) {
     if (entry.kind != AlignKind.kept || entry.moved) continue;

@@ -45,8 +45,14 @@ void bindLeaves(
             ? const ChapterLock(ChapterLockReason.code, 'code is not edited')
             : leaf.site!.lock;
     }
+    if (leaf.site?.nav != null) leaf.lock = _contents;
   }
 }
+
+const ChapterLock _contents = ChapterLock(
+  ChapterLockReason.contents,
+  'it is in the contents list of the book',
+);
 
 const ChapterLock _untraced = ChapterLock(
   ChapterLockReason.notTraced,

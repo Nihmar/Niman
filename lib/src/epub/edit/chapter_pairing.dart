@@ -4,6 +4,7 @@
 library;
 
 import 'package:niman/src/epub/edit/chapter_align.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
 import 'package:niman/src/epub/edit/chapter_md_canon.dart';
 
@@ -123,6 +124,12 @@ Pairing pairDocuments(
 bool _movable(Pairing pairing, MdLeaf o, MdLeaf n) {
   final site = o.site;
   if (site == null) return false;
+  // The parts of the contents list and of a definition list stay where
+  // they are.
+  if (o.lock?.reason == ChapterLockReason.contents ||
+      site.element?.parent?.local == 'dl') {
+    return false;
+  }
   const words = {MdKind.paragraph, MdKind.heading, MdKind.item};
   if (words.contains(o.kind) && words.contains(n.kind)) {
     // An item's words move on their own only with the whole item.
