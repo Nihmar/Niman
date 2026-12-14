@@ -58,25 +58,70 @@ final class DrawnBlock {
   String get key => text.isEmpty ? '\u0000$source' : text;
 }
 
+/// A chapter's blocks as the reader draws them, each read when it is asked
+/// for: the scanner finds them all, and only the ones that are looked at are
+/// parsed.
+final class DrawnChapter {
+  /// The blocks of [markdown], a chapter.
+  factory(String markdown) {
+    final text = markdown.replaceAll('\r\n', '\n');
+    final buffer = SourceBuffer.fromText(text);
+    return DrawnChapter._(text.split('\n'), buffer, [
+      for (final block in BlockScanner(buffer).index.blocks)
+        if (block.kind != BlockKind.blank) block,
+    ]);
+  }
+
+  new _(this._lines, this._buffer, this._blocks)
+    : _drawn = List<DrawnBlock?>.filled(_blocks.length, null);
+
+  final List<String> _lines;
+  final SourceBuffer _buffer;
+  final List<Block> _blocks;
+  final List<DrawnBlock?> _drawn;
+  final ReadParser _parser = ReadParser();
+
+  /// How many blocks there are; the blank lines between them are in none.
+  int get length => _blocks.length;
+
+  /// The index of the block that holds [line]; -1 when none does.
+  int indexAt(int line) {
+    var low = 0;
+    var high = _blocks.length - 1;
+    var found = -1;
+    while (low <= high) {
+      final middle = (low + high) >> 1;
+      if (_blocks[middle].startLine <= line) {
+        found = middle;
+        low = middle + 1;
+      } else {
+        high = middle - 1;
+      }
+    }
+    return found != -1 && line < _blocks[found].endLine ? found : -1;
+  }
+
+  /// Block [index], drawn.
+  DrawnBlock operator [](int index) => _drawn[index] ??= _read(index);
+
+  DrawnBlock _read(int index) {
+    final block = _blocks[index];
+    return DrawnBlock(
+      startLine: block.startLine,
+      endLine: block.endLine,
+      text: drawnTextOf(_parser.read(block, _buffer)),
+      source: _lines
+          .sublist(block.startLine, block.endLine.clamp(0, _lines.length))
+          .join('\n'),
+    );
+  }
+}
+
 /// The blocks of [markdown], a chapter, as the reader draws them, in order;
 /// the blank lines between them are in none.
 List<DrawnBlock> drawnBlocksOf(String markdown) {
-  final text = markdown.replaceAll('\r\n', '\n');
-  final buffer = SourceBuffer.fromText(text);
-  final parser = ReadParser();
-  final lines = text.split('\n');
-  return [
-    for (final block in BlockScanner(buffer).index.blocks)
-      if (block.kind != BlockKind.blank)
-        DrawnBlock(
-          startLine: block.startLine,
-          endLine: block.endLine,
-          text: drawnTextOf(parser.read(block, buffer)),
-          source: lines
-              .sublist(block.startLine, block.endLine.clamp(0, lines.length))
-              .join('\n'),
-        ),
-  ];
+  final chapter = DrawnChapter(markdown);
+  return [for (var i = 0; i < chapter.length; i++) chapter[i]];
 }
 
 /// What [read], a block, is drawn as: its leaves' text one after the other.
