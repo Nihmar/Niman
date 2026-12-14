@@ -6129,4 +6129,34 @@ final class GermanStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Dieses Gerät hat noch kein Passwort für $user. Es bleibt hier, im '
       'sicheren Speicher des Systems.';
+  @override
+  String get catalogEnterPassword => 'Passwort eingeben';
+  @override
+  String get catalogBack => 'Zurück';
+  @override
+  String get catalogSearchHint => 'Im Katalog suchen';
+  @override
+  String get catalogEmpty => 'Hier ist nichts.';
+  @override
+  String get catalogMoreFailed =>
+      'Die nächste Seite konnte nicht geladen werden.';
+  @override
+  String get catalogStateDrm => 'Mit DRM geschützt: Niman kann es nicht öffnen';
+  @override
+  String get catalogStateNoFormat => 'Kein Format, das Niman öffnen kann';
+  @override
+  String catalogDownloading(String percent) => 'Lädt herunter $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Lädt herunter …';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => 'lässt sich in Niman nicht öffnen';
+  @override
+  String catalogFromCatalog(String name) => 'Aus dem Katalog $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'In die Bibliothek herunterladen';
+  @override
+  String get catalogDownloadSoon =>
+      'Das Herunterladen ist in dieser Version noch nicht verfügbar.';
 }

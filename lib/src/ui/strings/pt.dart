@@ -6042,4 +6042,34 @@ final class PortugueseStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Este dispositivo ainda não tem a senha de $user. Ela ficará aqui, no '
       'armazenamento seguro do sistema.';
+  @override
+  String get catalogEnterPassword => 'Digitar senha';
+  @override
+  String get catalogBack => 'Voltar';
+  @override
+  String get catalogSearchHint => 'Pesquisar no catálogo';
+  @override
+  String get catalogEmpty => 'Não há nada aqui.';
+  @override
+  String get catalogMoreFailed => 'Não foi possível carregar a próxima página.';
+  @override
+  String get catalogStateDrm =>
+      'Protegido por DRM: o Niman não consegue abri-lo';
+  @override
+  String get catalogStateNoFormat => 'Nenhum formato que o Niman consiga abrir';
+  @override
+  String catalogDownloading(String percent) => 'Baixando $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Baixando…';
+  @override
+  String get catalogFormats => 'Formato';
+  @override
+  String get catalogFormatNoOpen => 'não abre no Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Do catálogo $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Baixar para a biblioteca';
+  @override
+  String get catalogDownloadSoon =>
+      'O download ainda não está disponível nesta versão.';
 }

@@ -6081,4 +6081,33 @@ final class DutchStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Dit apparaat heeft nog geen wachtwoord voor $user. Het blijft hier, in '
       'de beveiligde opslag van het systeem.';
+  @override
+  String get catalogEnterPassword => 'Wachtwoord invoeren';
+  @override
+  String get catalogBack => 'Terug';
+  @override
+  String get catalogSearchHint => 'Zoeken in de catalogus';
+  @override
+  String get catalogEmpty => 'Hier is niets.';
+  @override
+  String get catalogMoreFailed => 'De volgende pagina kon niet worden geladen.';
+  @override
+  String get catalogStateDrm => 'Beveiligd met DRM: Niman kan het niet openen';
+  @override
+  String get catalogStateNoFormat => 'Geen formaat dat Niman kan openen';
+  @override
+  String catalogDownloading(String percent) => 'Downloaden $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Downloaden…';
+  @override
+  String get catalogFormats => 'Formaat';
+  @override
+  String get catalogFormatNoOpen => 'opent niet in Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Uit de catalogus $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Downloaden naar de bibliotheek';
+  @override
+  String get catalogDownloadSoon =>
+      'Downloaden is in deze versie nog niet beschikbaar.';
 }

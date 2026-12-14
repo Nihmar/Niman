@@ -6051,4 +6051,32 @@ final class SlovenianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Ta naprava še nima gesla za $user. Ostalo bo tukaj, v varnem '
       'shranjevalniku sistema.';
+  @override
+  String get catalogEnterPassword => 'Vnesi geslo';
+  @override
+  String get catalogBack => 'Nazaj';
+  @override
+  String get catalogSearchHint => 'Išči po katalogu';
+  @override
+  String get catalogEmpty => 'Tukaj ni ničesar.';
+  @override
+  String get catalogMoreFailed => 'Naslednje strani ni bilo mogoče naložiti.';
+  @override
+  String get catalogStateDrm => 'Zaščiteno z DRM: Niman ga ne more odpreti';
+  @override
+  String get catalogStateNoFormat => 'Ni oblike, ki jo Niman lahko odpre';
+  @override
+  String catalogDownloading(String percent) => 'Prenašanje $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Prenašanje…';
+  @override
+  String get catalogFormats => 'Oblika';
+  @override
+  String get catalogFormatNoOpen => 'se v Nimanu ne odpre';
+  @override
+  String catalogFromCatalog(String name) => 'Iz kataloga $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Prenesi v knjižnico';
+  @override
+  String get catalogDownloadSoon => 'Prenos v tej različici še ni na voljo.';
 }

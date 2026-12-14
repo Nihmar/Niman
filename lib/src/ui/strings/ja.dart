@@ -5543,4 +5543,32 @@ final class JapaneseStrings extends Strings {
   @override
   String catalogPasswordPrompt(String user) =>
       'このデバイスにはまだ $user のパスワードがありません。パスワードはここ、システムの安全な保管領域に残ります。';
+  @override
+  String get catalogEnterPassword => 'パスワードを入力';
+  @override
+  String get catalogBack => '戻る';
+  @override
+  String get catalogSearchHint => 'カタログ内を検索';
+  @override
+  String get catalogEmpty => 'ここには何もありません。';
+  @override
+  String get catalogMoreFailed => '次のページを読み込めませんでした。';
+  @override
+  String get catalogStateDrm => 'DRM で保護されています。Niman では開けません';
+  @override
+  String get catalogStateNoFormat => 'Niman で開ける形式がありません';
+  @override
+  String catalogDownloading(String percent) => 'ダウンロード中 $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'ダウンロード中…';
+  @override
+  String get catalogFormats => '形式';
+  @override
+  String get catalogFormatNoOpen => 'Niman では開けません';
+  @override
+  String catalogFromCatalog(String name) => 'カタログ $name より';
+  @override
+  String get catalogDownloadIntoLibrary => 'ライブラリにダウンロード';
+  @override
+  String get catalogDownloadSoon => 'このバージョンではまだダウンロードできません。';
 }

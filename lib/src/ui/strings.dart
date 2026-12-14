@@ -2965,6 +2965,11 @@ final class AppStrings {
   static String get annotationPictureFailed => _s.annotationPictureFailed;
 
   // Shelf and catalogs (#1523).
+
+  /// [number], written with a point, in the language's decimal separator.
+  static String decimal(String number) =>
+      number.replaceAll('.', _s.decimalSeparator);
+
   static String get shelfCatalogs => _s.shelfCatalogs;
   static String get featureOffCatalogs => _s.featureOffCatalogs;
   static String get shelfAddCatalog => _s.shelfAddCatalog;
@@ -2997,4 +3002,19 @@ final class AppStrings {
       _s.catalogPasswordTitle(name);
   static String catalogPasswordPrompt(String user) =>
       _s.catalogPasswordPrompt(user);
+  static String get catalogEnterPassword => _s.catalogEnterPassword;
+  static String get catalogBack => _s.catalogBack;
+  static String get catalogSearchHint => _s.catalogSearchHint;
+  static String get catalogEmpty => _s.catalogEmpty;
+  static String get catalogMoreFailed => _s.catalogMoreFailed;
+  static String get catalogStateDrm => _s.catalogStateDrm;
+  static String get catalogStateNoFormat => _s.catalogStateNoFormat;
+  static String catalogDownloading(String percent) =>
+      _s.catalogDownloading(percent);
+  static String get catalogDownloadingUnknown => _s.catalogDownloadingUnknown;
+  static String get catalogFormats => _s.catalogFormats;
+  static String get catalogFormatNoOpen => _s.catalogFormatNoOpen;
+  static String catalogFromCatalog(String name) => _s.catalogFromCatalog(name);
+  static String get catalogDownloadIntoLibrary => _s.catalogDownloadIntoLibrary;
+  static String get catalogDownloadSoon => _s.catalogDownloadSoon;
 }

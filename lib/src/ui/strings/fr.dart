@@ -6178,4 +6178,33 @@ final class FrenchStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       "Cet appareil n'a pas encore de mot de passe pour $user. Il restera "
       'ici, dans le stockage sécurisé du système.';
+  @override
+  String get catalogEnterPassword => 'Saisir le mot de passe';
+  @override
+  String get catalogBack => 'Retour';
+  @override
+  String get catalogSearchHint => 'Rechercher dans le catalogue';
+  @override
+  String get catalogEmpty => 'Rien ici.';
+  @override
+  String get catalogMoreFailed => "La page suivante n'a pas pu être chargée.";
+  @override
+  String get catalogStateDrm => "Protégé par DRM : Niman ne peut pas l'ouvrir";
+  @override
+  String get catalogStateNoFormat => 'Aucun format que Niman puisse ouvrir';
+  @override
+  String catalogDownloading(String percent) => 'Téléchargement $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Téléchargement…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => "ne s'ouvre pas dans Niman";
+  @override
+  String catalogFromCatalog(String name) => 'Du catalogue $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Télécharger dans la bibliothèque';
+  @override
+  String get catalogDownloadSoon =>
+      "Le téléchargement n'est pas encore disponible dans cette version.";
 }

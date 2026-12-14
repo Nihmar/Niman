@@ -5977,4 +5977,33 @@ final class DanishStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Denne enhed har endnu ingen adgangskode til $user. Den bliver her, i '
       'systemets sikre lager.';
+  @override
+  String get catalogEnterPassword => 'Indtast adgangskode';
+  @override
+  String get catalogBack => 'Tilbage';
+  @override
+  String get catalogSearchHint => 'Søg i kataloget';
+  @override
+  String get catalogEmpty => 'Der er intet her.';
+  @override
+  String get catalogMoreFailed => 'Næste side kunne ikke indlæses.';
+  @override
+  String get catalogStateDrm => 'Beskyttet af DRM: Niman kan ikke åbne den';
+  @override
+  String get catalogStateNoFormat => 'Intet format, som Niman kan åbne';
+  @override
+  String catalogDownloading(String percent) => 'Henter $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Henter…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => 'åbnes ikke i Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Fra kataloget $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Hent til biblioteket';
+  @override
+  String get catalogDownloadSoon =>
+      'Download er endnu ikke tilgængelig i denne version.';
 }

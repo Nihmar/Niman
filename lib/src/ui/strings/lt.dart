@@ -6080,4 +6080,34 @@ final class LithuanianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Šiame įrenginyje dar nėra $user slaptažodžio. Jis liks čia, saugioje '
       'sistemos saugykloje.';
+  @override
+  String get catalogEnterPassword => 'Įvesti slaptažodį';
+  @override
+  String get catalogBack => 'Atgal';
+  @override
+  String get catalogSearchHint => 'Ieškoti kataloge';
+  @override
+  String get catalogEmpty => 'Čia nieko nėra.';
+  @override
+  String get catalogMoreFailed => 'Nepavyko įkelti kito puslapio.';
+  @override
+  String get catalogStateDrm => 'Apsaugota DRM: Niman jos atidaryti negali';
+  @override
+  String get catalogStateNoFormat =>
+      'Nėra formato, kurį Niman galėtų atidaryti';
+  @override
+  String catalogDownloading(String percent) => 'Atsisiunčiama $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Atsisiunčiama…';
+  @override
+  String get catalogFormats => 'Formatas';
+  @override
+  String get catalogFormatNoOpen => 'Niman jo neatidaro';
+  @override
+  String catalogFromCatalog(String name) => 'Iš katalogo $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Atsisiųsti į biblioteką';
+  @override
+  String get catalogDownloadSoon =>
+      'Atsisiuntimas šioje versijoje dar nepasiekiamas.';
 }

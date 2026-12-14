@@ -6088,4 +6088,34 @@ final class PolishStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'To urządzenie nie ma jeszcze hasła dla $user. Zostanie tutaj, w '
       'bezpiecznym magazynie systemu.';
+  @override
+  String get catalogEnterPassword => 'Wpisz hasło';
+  @override
+  String get catalogBack => 'Wstecz';
+  @override
+  String get catalogSearchHint => 'Szukaj w katalogu';
+  @override
+  String get catalogEmpty => 'Nic tu nie ma.';
+  @override
+  String get catalogMoreFailed => 'Nie udało się wczytać następnej strony.';
+  @override
+  String get catalogStateDrm => 'Chronione DRM: Niman nie może tego otworzyć';
+  @override
+  String get catalogStateNoFormat =>
+      'Brak formatu, który Niman potrafi otworzyć';
+  @override
+  String catalogDownloading(String percent) => 'Pobieranie $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Pobieranie…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => 'nie otwiera się w Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Z katalogu $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Pobierz do biblioteki';
+  @override
+  String get catalogDownloadSoon =>
+      'Pobieranie nie jest jeszcze dostępne w tej wersji.';
 }

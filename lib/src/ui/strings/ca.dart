@@ -6099,4 +6099,33 @@ final class CatalanStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Aquest dispositiu encara no té contrasenya per a $user. Es quedarà '
       "aquí, a l'emmagatzematge segur del sistema.";
+  @override
+  String get catalogEnterPassword => 'Introdueix la contrasenya';
+  @override
+  String get catalogBack => 'Enrere';
+  @override
+  String get catalogSearchHint => 'Cerca al catàleg';
+  @override
+  String get catalogEmpty => 'Aquí no hi ha res.';
+  @override
+  String get catalogMoreFailed => "No s'ha pogut carregar la pàgina següent.";
+  @override
+  String get catalogStateDrm => 'Protegit amb DRM: Niman no el pot obrir';
+  @override
+  String get catalogStateNoFormat => 'Cap format que Niman pugui obrir';
+  @override
+  String catalogDownloading(String percent) => 'Baixant $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Baixant…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => "no s'obre a Niman";
+  @override
+  String catalogFromCatalog(String name) => 'Del catàleg $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Baixa a la biblioteca';
+  @override
+  String get catalogDownloadSoon =>
+      'La baixada encara no està disponible en aquesta versió.';
 }

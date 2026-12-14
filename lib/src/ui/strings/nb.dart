@@ -5988,4 +5988,33 @@ final class NorwegianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Denne enheten har ikke passord for $user ennå. Det blir her, i '
       'systemets sikre lagring.';
+  @override
+  String get catalogEnterPassword => 'Skriv inn passord';
+  @override
+  String get catalogBack => 'Tilbake';
+  @override
+  String get catalogSearchHint => 'Søk i katalogen';
+  @override
+  String get catalogEmpty => 'Ingenting her.';
+  @override
+  String get catalogMoreFailed => 'Neste side kunne ikke lastes.';
+  @override
+  String get catalogStateDrm => 'Beskyttet med DRM: Niman kan ikke åpne den';
+  @override
+  String get catalogStateNoFormat => 'Ingen format som Niman kan åpne';
+  @override
+  String catalogDownloading(String percent) => 'Laster ned $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Laster ned…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => 'åpnes ikke i Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Fra katalogen $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Last ned til biblioteket';
+  @override
+  String get catalogDownloadSoon =>
+      'Nedlasting er ikke tilgjengelig ennå i denne versjonen.';
 }

@@ -6058,4 +6058,33 @@ final class AlbanianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Kjo pajisje nuk ka ende fjalëkalim për $user. Do të mbetet këtu, në '
       'hapësirën e sigurt të sistemit.';
+  @override
+  String get catalogEnterPassword => 'Fut fjalëkalimin';
+  @override
+  String get catalogBack => 'Mbrapa';
+  @override
+  String get catalogSearchHint => 'Kërko në katalog';
+  @override
+  String get catalogEmpty => 'Këtu nuk ka asgjë.';
+  @override
+  String get catalogMoreFailed => 'Faqja tjetër nuk u ngarkua.';
+  @override
+  String get catalogStateDrm => 'E mbrojtur me DRM: Niman nuk mund ta hapë';
+  @override
+  String get catalogStateNoFormat => 'Asnjë format që Niman mund ta hapë';
+  @override
+  String catalogDownloading(String percent) => 'Po shkarkohet $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Po shkarkohet…';
+  @override
+  String get catalogFormats => 'Formati';
+  @override
+  String get catalogFormatNoOpen => 'nuk hapet në Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Nga katalogu $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Shkarko në bibliotekë';
+  @override
+  String get catalogDownloadSoon =>
+      'Shkarkimi nuk është ende i disponueshëm në këtë version.';
 }

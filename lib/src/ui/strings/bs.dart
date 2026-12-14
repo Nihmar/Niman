@@ -6027,4 +6027,33 @@ final class BosnianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Ovaj uređaj još nema lozinku za $user. Ostat će ovdje, u sigurnoj '
       'pohrani sistema.';
+  @override
+  String get catalogEnterPassword => 'Unesi lozinku';
+  @override
+  String get catalogBack => 'Nazad';
+  @override
+  String get catalogSearchHint => 'Pretraži katalog';
+  @override
+  String get catalogEmpty => 'Ovdje nema ničega.';
+  @override
+  String get catalogMoreFailed => 'Sljedeća stranica nije učitana.';
+  @override
+  String get catalogStateDrm => 'Zaštićeno DRM-om: Niman ne može otvoriti';
+  @override
+  String get catalogStateNoFormat => 'Nema formata koji Niman može otvoriti';
+  @override
+  String catalogDownloading(String percent) => 'Preuzimanje $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Preuzimanje…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => 'ne otvara se u Nimanu';
+  @override
+  String catalogFromCatalog(String name) => 'Iz kataloga $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Preuzmi u biblioteku';
+  @override
+  String get catalogDownloadSoon =>
+      'Preuzimanje još nije dostupno u ovoj verziji.';
 }

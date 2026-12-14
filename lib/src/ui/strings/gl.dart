@@ -6049,4 +6049,33 @@ final class GalicianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Este dispositivo aínda non ten contrasinal para $user. Quedará aquí, '
       'no almacenamento seguro do sistema.';
+  @override
+  String get catalogEnterPassword => 'Introducir contrasinal';
+  @override
+  String get catalogBack => 'Atrás';
+  @override
+  String get catalogSearchHint => 'Buscar no catálogo';
+  @override
+  String get catalogEmpty => 'Aquí non hai nada.';
+  @override
+  String get catalogMoreFailed => 'Non se puido cargar a páxina seguinte.';
+  @override
+  String get catalogStateDrm => 'Protexido con DRM: Niman non o pode abrir';
+  @override
+  String get catalogStateNoFormat => 'Ningún formato que Niman poida abrir';
+  @override
+  String catalogDownloading(String percent) => 'Descargando $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Descargando…';
+  @override
+  String get catalogFormats => 'Formato';
+  @override
+  String get catalogFormatNoOpen => 'non se abre en Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Do catálogo $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Descargar na biblioteca';
+  @override
+  String get catalogDownloadSoon =>
+      'A descarga aínda non está dispoñible nesta versión.';
 }

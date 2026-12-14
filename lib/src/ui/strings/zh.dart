@@ -5420,4 +5420,32 @@ final class ChineseStrings extends Strings {
   @override
   String catalogPasswordPrompt(String user) =>
       '本设备还没有 $user 的密码。它将保存在这里,存放于系统的安全存储中。';
+  @override
+  String get catalogEnterPassword => '输入密码';
+  @override
+  String get catalogBack => '返回';
+  @override
+  String get catalogSearchHint => '在目录中搜索';
+  @override
+  String get catalogEmpty => '这里什么都没有。';
+  @override
+  String get catalogMoreFailed => '无法加载下一页。';
+  @override
+  String get catalogStateDrm => '受 DRM 保护:Niman 无法打开';
+  @override
+  String get catalogStateNoFormat => '没有 Niman 能打开的格式';
+  @override
+  String catalogDownloading(String percent) => '正在下载 $percent%';
+  @override
+  String get catalogDownloadingUnknown => '正在下载…';
+  @override
+  String get catalogFormats => '格式';
+  @override
+  String get catalogFormatNoOpen => '无法在 Niman 中打开';
+  @override
+  String catalogFromCatalog(String name) => '来自目录 $name';
+  @override
+  String get catalogDownloadIntoLibrary => '下载到资料库';
+  @override
+  String get catalogDownloadSoon => '此版本暂不支持下载。';
 }

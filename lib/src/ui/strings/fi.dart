@@ -6048,4 +6048,33 @@ final class FinnishStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Tällä laitteella ei vielä ole käyttäjän $user salasanaa. Se jää tänne, '
       'järjestelmän suojattuun tallennustilaan.';
+  @override
+  String get catalogEnterPassword => 'Anna salasana';
+  @override
+  String get catalogBack => 'Takaisin';
+  @override
+  String get catalogSearchHint => 'Hae luettelosta';
+  @override
+  String get catalogEmpty => 'Täällä ei ole mitään.';
+  @override
+  String get catalogMoreFailed => 'Seuraavaa sivua ei voitu ladata.';
+  @override
+  String get catalogStateDrm => 'DRM-suojattu: Niman ei voi avata sitä';
+  @override
+  String get catalogStateNoFormat => 'Ei muotoa, jonka Niman voi avata';
+  @override
+  String catalogDownloading(String percent) => 'Ladataan $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Ladataan…';
+  @override
+  String get catalogFormats => 'Muoto';
+  @override
+  String get catalogFormatNoOpen => 'ei aukea Nimanissa';
+  @override
+  String catalogFromCatalog(String name) => 'Luettelosta $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Lataa kirjastoon';
+  @override
+  String get catalogDownloadSoon =>
+      'Lataaminen ei ole vielä käytettävissä tässä versiossa.';
 }

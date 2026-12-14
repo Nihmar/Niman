@@ -6097,6 +6097,36 @@ final class RomanianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Acest dispozitiv nu are încă parola pentru $user. Va rămâne aici, în '
       'stocarea sigură a sistemului.';
+  @override
+  String get catalogEnterPassword => 'Introdu parola';
+  @override
+  String get catalogBack => 'Înapoi';
+  @override
+  String get catalogSearchHint => 'Caută în catalog';
+  @override
+  String get catalogEmpty => 'Nu este nimic aici.';
+  @override
+  String get catalogMoreFailed => 'Pagina următoare nu a putut fi încărcată.';
+  @override
+  String get catalogStateDrm => 'Protejat prin DRM: Niman nu îl poate deschide';
+  @override
+  String get catalogStateNoFormat =>
+      'Niciun format pe care Niman să-l poată deschide';
+  @override
+  String catalogDownloading(String percent) => 'Se descarcă $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Se descarcă…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => 'nu se deschide în Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Din catalogul $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Descarcă în bibliotecă';
+  @override
+  String get catalogDownloadSoon =>
+      'Descărcarea nu este încă disponibilă în această versiune.';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

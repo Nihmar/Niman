@@ -6049,4 +6049,33 @@ final class MacedonianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Овој уред сè уште нема лозинка за $user. Ќе остане тука, во безбедното '
       'складиште на системот.';
+  @override
+  String get catalogEnterPassword => 'Внеси лозинка';
+  @override
+  String get catalogBack => 'Назад';
+  @override
+  String get catalogSearchHint => 'Пребарај во каталогот';
+  @override
+  String get catalogEmpty => 'Овде нема ништо.';
+  @override
+  String get catalogMoreFailed => 'Следната страница не можеше да се вчита.';
+  @override
+  String get catalogStateDrm => 'Заштитено со DRM: Niman не може да го отвори';
+  @override
+  String get catalogStateNoFormat => 'Нема формат што Niman може да го отвори';
+  @override
+  String catalogDownloading(String percent) => 'Преземање $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Преземање…';
+  @override
+  String get catalogFormats => 'Формат';
+  @override
+  String get catalogFormatNoOpen => 'не се отвора во Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Од каталогот $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Преземи во библиотеката';
+  @override
+  String get catalogDownloadSoon =>
+      'Преземањето сè уште не е достапно во оваа верзија.';
 }

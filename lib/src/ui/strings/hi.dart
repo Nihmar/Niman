@@ -5940,4 +5940,33 @@ final class HindiStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'इस डिवाइस पर $user का पासवर्ड अभी नहीं है। वह यहीं, सिस्टम के सुरक्षित '
       'स्टोरेज में रहेगा।';
+  @override
+  String get catalogEnterPassword => 'पासवर्ड दर्ज करें';
+  @override
+  String get catalogBack => 'वापस';
+  @override
+  String get catalogSearchHint => 'इस कैटलॉग में खोजें';
+  @override
+  String get catalogEmpty => 'यहाँ कुछ नहीं है।';
+  @override
+  String get catalogMoreFailed => 'अगला पृष्ठ लोड नहीं हो सका।';
+  @override
+  String get catalogStateDrm => 'DRM से सुरक्षित: Niman इसे नहीं खोल सकता';
+  @override
+  String get catalogStateNoFormat => 'कोई फ़ॉर्मैट नहीं जिसे Niman खोल सके';
+  @override
+  String catalogDownloading(String percent) => 'डाउनलोड हो रहा है $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'डाउनलोड हो रहा है…';
+  @override
+  String get catalogFormats => 'फ़ॉर्मैट';
+  @override
+  String get catalogFormatNoOpen => 'Niman में नहीं खुलता';
+  @override
+  String catalogFromCatalog(String name) => 'कैटलॉग $name से';
+  @override
+  String get catalogDownloadIntoLibrary => 'लाइब्रेरी में डाउनलोड करें';
+  @override
+  String get catalogDownloadSoon =>
+      'इस संस्करण में डाउनलोड अभी उपलब्ध नहीं है।';
 }

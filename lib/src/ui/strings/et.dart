@@ -5942,4 +5942,33 @@ final class EstonianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Sellel seadmel pole kasutaja $user parooli veel. See jääb siia, '
       'süsteemi turvalisse hoidlasse.';
+  @override
+  String get catalogEnterPassword => 'Sisesta parool';
+  @override
+  String get catalogBack => 'Tagasi';
+  @override
+  String get catalogSearchHint => 'Otsi kataloogist';
+  @override
+  String get catalogEmpty => 'Siin pole midagi.';
+  @override
+  String get catalogMoreFailed => 'Järgmist lehte ei saanud laadida.';
+  @override
+  String get catalogStateDrm => 'DRM-iga kaitstud: Niman ei saa seda avada';
+  @override
+  String get catalogStateNoFormat => 'Ühtegi vormingut, mida Niman avada saab';
+  @override
+  String catalogDownloading(String percent) => 'Allalaadimine $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Allalaadimine…';
+  @override
+  String get catalogFormats => 'Vorming';
+  @override
+  String get catalogFormatNoOpen => 'ei avane Nimanis';
+  @override
+  String catalogFromCatalog(String name) => 'Kataloogist $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Laadi raamatukokku alla';
+  @override
+  String get catalogDownloadSoon =>
+      'Allalaadimine pole selles versioonis veel saadaval.';
 }

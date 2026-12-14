@@ -6005,4 +6005,33 @@ final class CzechStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Toto zařízení zatím nemá heslo pro $user. Zůstane tady, v zabezpečeném '
       'úložišti systému.';
+  @override
+  String get catalogEnterPassword => 'Zadat heslo';
+  @override
+  String get catalogBack => 'Zpět';
+  @override
+  String get catalogSearchHint => 'Hledat v katalogu';
+  @override
+  String get catalogEmpty => 'Tady nic není.';
+  @override
+  String get catalogMoreFailed => 'Další stránku se nepodařilo načíst.';
+  @override
+  String get catalogStateDrm => 'Chráněno DRM: Niman to neumí otevřít';
+  @override
+  String get catalogStateNoFormat => 'Žádný formát, který Niman otevře';
+  @override
+  String catalogDownloading(String percent) => 'Stahování $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Stahování…';
+  @override
+  String get catalogFormats => 'Formát';
+  @override
+  String get catalogFormatNoOpen => 'v Nimanu se neotevře';
+  @override
+  String catalogFromCatalog(String name) => 'Z katalogu $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Stáhnout do knihovny';
+  @override
+  String get catalogDownloadSoon =>
+      'Stahování zatím v této verzi není dostupné.';
 }

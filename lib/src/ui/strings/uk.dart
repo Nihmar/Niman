@@ -6058,4 +6058,32 @@ final class UkrainianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'На цьому пристрої ще немає пароля для $user. Він залишиться тут, у '
       'захищеному сховищі системи.';
+  @override
+  String get catalogEnterPassword => 'Ввести пароль';
+  @override
+  String get catalogBack => 'Назад';
+  @override
+  String get catalogSearchHint => 'Шукати в каталозі';
+  @override
+  String get catalogEmpty => 'Тут нічого немає.';
+  @override
+  String get catalogMoreFailed => 'Не вдалося завантажити наступну сторінку.';
+  @override
+  String get catalogStateDrm => 'Захищено DRM: Niman не може його відкрити';
+  @override
+  String get catalogStateNoFormat => 'Немає формату, який Niman може відкрити';
+  @override
+  String catalogDownloading(String percent) => 'Завантаження $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Завантаження…';
+  @override
+  String get catalogFormats => 'Формат';
+  @override
+  String get catalogFormatNoOpen => 'не відкривається в Niman';
+  @override
+  String catalogFromCatalog(String name) => 'З каталогу $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Завантажити до бібліотеки';
+  @override
+  String get catalogDownloadSoon => 'Завантаження ще недоступне в цій версії.';
 }

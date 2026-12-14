@@ -6035,4 +6035,33 @@ final class SlovakStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Toto zariadenie ešte nemá heslo pre $user. Zostane tu, v zabezpečenom '
       'úložisku systému.';
+  @override
+  String get catalogEnterPassword => 'Zadať heslo';
+  @override
+  String get catalogBack => 'Späť';
+  @override
+  String get catalogSearchHint => 'Hľadať v katalógu';
+  @override
+  String get catalogEmpty => 'Nič tu nie je.';
+  @override
+  String get catalogMoreFailed => 'Ďalšiu stránku sa nepodarilo načítať.';
+  @override
+  String get catalogStateDrm => 'Chránené DRM: Niman to nevie otvoriť';
+  @override
+  String get catalogStateNoFormat => 'Žiadny formát, ktorý Niman otvorí';
+  @override
+  String catalogDownloading(String percent) => 'Sťahovanie $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Sťahovanie…';
+  @override
+  String get catalogFormats => 'Formát';
+  @override
+  String get catalogFormatNoOpen => 'v Nimane sa neotvorí';
+  @override
+  String catalogFromCatalog(String name) => 'Z katalógu $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Stiahnuť do knižnice';
+  @override
+  String get catalogDownloadSoon =>
+      'Sťahovanie zatiaľ nie je v tejto verzii dostupné.';
 }

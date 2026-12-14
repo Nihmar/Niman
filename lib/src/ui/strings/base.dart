@@ -3175,4 +3175,18 @@ abstract base class Strings {
   String get catalogAddressInvalid;
   String catalogPasswordTitle(String name);
   String catalogPasswordPrompt(String user);
+  String get catalogEnterPassword;
+  String get catalogBack;
+  String get catalogSearchHint;
+  String get catalogEmpty;
+  String get catalogMoreFailed;
+  String get catalogStateDrm;
+  String get catalogStateNoFormat;
+  String catalogDownloading(String percent);
+  String get catalogDownloadingUnknown;
+  String get catalogFormats;
+  String get catalogFormatNoOpen;
+  String catalogFromCatalog(String name);
+  String get catalogDownloadIntoLibrary;
+  String get catalogDownloadSoon;
 }

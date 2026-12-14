@@ -6081,4 +6081,33 @@ final class BasqueStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Gailu honek ez du oraindik $user erabiltzailearen pasahitzik. Hemen '
       'geratuko da, sistemaren biltegi seguruan.';
+  @override
+  String get catalogEnterPassword => 'Sartu pasahitza';
+  @override
+  String get catalogBack => 'Atzera';
+  @override
+  String get catalogSearchHint => 'Bilatu katalogoan';
+  @override
+  String get catalogEmpty => 'Hemen ez dago ezer.';
+  @override
+  String get catalogMoreFailed => 'Ezin izan da hurrengo orria kargatu.';
+  @override
+  String get catalogStateDrm => 'DRM bidez babestua: Nimanek ezin du ireki';
+  @override
+  String get catalogStateNoFormat => 'Nimanek ireki dezakeen formaturik ez';
+  @override
+  String catalogDownloading(String percent) => 'Deskargatzen $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Deskargatzen…';
+  @override
+  String get catalogFormats => 'Formatua';
+  @override
+  String get catalogFormatNoOpen => 'ez da Niman-en irekitzen';
+  @override
+  String catalogFromCatalog(String name) => '$name katalogotik';
+  @override
+  String get catalogDownloadIntoLibrary => 'Deskargatu liburutegira';
+  @override
+  String get catalogDownloadSoon =>
+      'Deskarga ez dago oraindik eskuragarri bertsio honetan.';
 }

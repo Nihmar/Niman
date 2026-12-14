@@ -5935,4 +5935,33 @@ final class EnglishStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'This device has no password for $user yet. It stays here, in the '
       "system's secure storage.";
+  @override
+  String get catalogEnterPassword => 'Enter password';
+  @override
+  String get catalogBack => 'Back';
+  @override
+  String get catalogSearchHint => 'Search this catalog';
+  @override
+  String get catalogEmpty => 'Nothing here.';
+  @override
+  String get catalogMoreFailed => 'The next page could not be loaded.';
+  @override
+  String get catalogStateDrm => 'Protected by DRM: Niman cannot open it';
+  @override
+  String get catalogStateNoFormat => 'No format that Niman can open';
+  @override
+  String catalogDownloading(String percent) => 'Downloading $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Downloading…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => 'does not open in Niman';
+  @override
+  String catalogFromCatalog(String name) => 'From the catalog $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Download into the library';
+  @override
+  String get catalogDownloadSoon =>
+      'Downloading is not available yet in this version.';
 }

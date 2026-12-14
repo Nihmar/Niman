@@ -6041,4 +6041,33 @@ final class SwedishStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Den här enheten har inget lösenord för $user än. Det stannar här, i '
       'systemets säkra lagring.';
+  @override
+  String get catalogEnterPassword => 'Ange lösenord';
+  @override
+  String get catalogBack => 'Tillbaka';
+  @override
+  String get catalogSearchHint => 'Sök i katalogen';
+  @override
+  String get catalogEmpty => 'Inget här.';
+  @override
+  String get catalogMoreFailed => 'Nästa sida kunde inte laddas.';
+  @override
+  String get catalogStateDrm => 'Skyddad av DRM: Niman kan inte öppna den';
+  @override
+  String get catalogStateNoFormat => 'Inget format som Niman kan öppna';
+  @override
+  String catalogDownloading(String percent) => 'Laddar ned $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Laddar ned…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => 'öppnas inte i Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Från katalogen $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Ladda ned till biblioteket';
+  @override
+  String get catalogDownloadSoon =>
+      'Nedladdning är inte tillgänglig ännu i den här versionen.';
 }

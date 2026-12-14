@@ -6033,4 +6033,33 @@ final class BulgarianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'На това устройство още няма парола за $user. Тя ще остане тук, в '
       'защитеното хранилище на системата.';
+  @override
+  String get catalogEnterPassword => 'Въведи парола';
+  @override
+  String get catalogBack => 'Назад';
+  @override
+  String get catalogSearchHint => 'Търсене в каталога';
+  @override
+  String get catalogEmpty => 'Тук няма нищо.';
+  @override
+  String get catalogMoreFailed => 'Следващата страница не можа да се зареди.';
+  @override
+  String get catalogStateDrm => 'Защитена с DRM: Niman не може да я отвори';
+  @override
+  String get catalogStateNoFormat => 'Няма формат, който Niman може да отвори';
+  @override
+  String catalogDownloading(String percent) => 'Изтегляне $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Изтегляне…';
+  @override
+  String get catalogFormats => 'Формат';
+  @override
+  String get catalogFormatNoOpen => 'не се отваря в Niman';
+  @override
+  String catalogFromCatalog(String name) => 'От каталога $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Изтегли в библиотеката';
+  @override
+  String get catalogDownloadSoon =>
+      'Изтеглянето още не е налично в тази версия.';
 }

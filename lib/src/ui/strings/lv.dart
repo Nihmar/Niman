@@ -6006,4 +6006,33 @@ final class LatvianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Šajā ierīcē vēl nav $user paroles. Tā paliks šeit, sistēmas drošajā '
       'krātuvē.';
+  @override
+  String get catalogEnterPassword => 'Ievadīt paroli';
+  @override
+  String get catalogBack => 'Atpakaļ';
+  @override
+  String get catalogSearchHint => 'Meklēt katalogā';
+  @override
+  String get catalogEmpty => 'Šeit nekā nav.';
+  @override
+  String get catalogMoreFailed => 'Nākamo lapu neizdevās ielādēt.';
+  @override
+  String get catalogStateDrm => 'Aizsargāts ar DRM: Niman to nevar atvērt';
+  @override
+  String get catalogStateNoFormat => 'Nav formāta, ko Niman var atvērt';
+  @override
+  String catalogDownloading(String percent) => 'Lejupielāde $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Lejupielāde…';
+  @override
+  String get catalogFormats => 'Formāts';
+  @override
+  String get catalogFormatNoOpen => 'Niman to neatver';
+  @override
+  String catalogFromCatalog(String name) => 'No kataloga $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Lejupielādēt bibliotēkā';
+  @override
+  String get catalogDownloadSoon =>
+      'Lejupielāde šajā versijā vēl nav pieejama.';
 }

@@ -6020,4 +6020,33 @@ final class SerbianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Овај уређај још нема лозинку за $user. Остаће овде, у безбедној '
       'меморији система.';
+  @override
+  String get catalogEnterPassword => 'Унеси лозинку';
+  @override
+  String get catalogBack => 'Назад';
+  @override
+  String get catalogSearchHint => 'Претражи каталог';
+  @override
+  String get catalogEmpty => 'Овде нема ничега.';
+  @override
+  String get catalogMoreFailed => 'Следећа страница није учитана.';
+  @override
+  String get catalogStateDrm => 'Заштићено DRM-ом: Niman не може да га отвори';
+  @override
+  String get catalogStateNoFormat => 'Нема формата који Niman може да отвори';
+  @override
+  String catalogDownloading(String percent) => 'Преузимање $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Преузимање…';
+  @override
+  String get catalogFormats => 'Формат';
+  @override
+  String get catalogFormatNoOpen => 'не отвара се у Niman-у';
+  @override
+  String catalogFromCatalog(String name) => 'Из каталога $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Преузми у библиотеку';
+  @override
+  String get catalogDownloadSoon =>
+      'Преузимање још није доступно у овој верзији.';
 }

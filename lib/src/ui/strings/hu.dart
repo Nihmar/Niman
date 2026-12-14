@@ -6043,4 +6043,34 @@ final class HungarianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Ezen az eszközön még nincs jelszó $user számára. Itt marad, a rendszer '
       'biztonságos tárolójában.';
+  @override
+  String get catalogEnterPassword => 'Jelszó megadása';
+  @override
+  String get catalogBack => 'Vissza';
+  @override
+  String get catalogSearchHint => 'Keresés a katalógusban';
+  @override
+  String get catalogEmpty => 'Itt nincs semmi.';
+  @override
+  String get catalogMoreFailed => 'A következő oldalt nem sikerült betölteni.';
+  @override
+  String get catalogStateDrm => 'DRM-védett: a Niman nem tudja megnyitni';
+  @override
+  String get catalogStateNoFormat =>
+      'Nincs olyan formátum, amelyet a Niman megnyit';
+  @override
+  String catalogDownloading(String percent) => 'Letöltés $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Letöltés…';
+  @override
+  String get catalogFormats => 'Formátum';
+  @override
+  String get catalogFormatNoOpen => 'nem nyílik meg a Nimanben';
+  @override
+  String catalogFromCatalog(String name) => 'A(z) $name katalógusból';
+  @override
+  String get catalogDownloadIntoLibrary => 'Letöltés a könyvtárba';
+  @override
+  String get catalogDownloadSoon =>
+      'A letöltés még nem érhető el ebben a verzióban.';
 }

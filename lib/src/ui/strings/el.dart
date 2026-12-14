@@ -6188,4 +6188,35 @@ final class GreekStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Αυτή η συσκευή δεν έχει ακόμη κωδικό για τον $user. Θα μείνει εδώ, '
       'στον ασφαλή χώρο αποθήκευσης του συστήματος.';
+  @override
+  String get catalogEnterPassword => 'Εισαγωγή κωδικού';
+  @override
+  String get catalogBack => 'Πίσω';
+  @override
+  String get catalogSearchHint => 'Αναζήτηση στον κατάλογο';
+  @override
+  String get catalogEmpty => 'Δεν υπάρχει τίποτα εδώ.';
+  @override
+  String get catalogMoreFailed => 'Η επόμενη σελίδα δεν φορτώθηκε.';
+  @override
+  String get catalogStateDrm =>
+      'Προστατεύεται με DRM: το Niman δεν μπορεί να το ανοίξει';
+  @override
+  String get catalogStateNoFormat =>
+      'Κανένας μορφότυπος που να ανοίγει το Niman';
+  @override
+  String catalogDownloading(String percent) => 'Λήψη $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Λήψη…';
+  @override
+  String get catalogFormats => 'Μορφότυπος';
+  @override
+  String get catalogFormatNoOpen => 'δεν ανοίγει στο Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Από τον κατάλογο $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Λήψη στη βιβλιοθήκη';
+  @override
+  String get catalogDownloadSoon =>
+      'Η λήψη δεν είναι ακόμη διαθέσιμη σε αυτή την έκδοση.';
 }

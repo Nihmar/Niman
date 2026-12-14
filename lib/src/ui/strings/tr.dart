@@ -5968,4 +5968,32 @@ final class TurkishStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Bu cihazda henüz $user için parola yok. Burada, sistemin güvenli '
       'depolamasında kalacak.';
+  @override
+  String get catalogEnterPassword => 'Parolayı gir';
+  @override
+  String get catalogBack => 'Geri';
+  @override
+  String get catalogSearchHint => 'Katalogda ara';
+  @override
+  String get catalogEmpty => 'Burada hiçbir şey yok.';
+  @override
+  String get catalogMoreFailed => 'Sonraki sayfa yüklenemedi.';
+  @override
+  String get catalogStateDrm => 'DRM korumalı: Niman bunu açamaz';
+  @override
+  String get catalogStateNoFormat => "Niman'ın açabileceği bir biçim yok";
+  @override
+  String catalogDownloading(String percent) => 'İndiriliyor %$percent';
+  @override
+  String get catalogDownloadingUnknown => 'İndiriliyor…';
+  @override
+  String get catalogFormats => 'Biçim';
+  @override
+  String get catalogFormatNoOpen => "Niman'da açılmaz";
+  @override
+  String catalogFromCatalog(String name) => '$name kataloğundan';
+  @override
+  String get catalogDownloadIntoLibrary => 'Kitaplığa indir';
+  @override
+  String get catalogDownloadSoon => 'İndirme bu sürümde henüz kullanılamıyor.';
 }

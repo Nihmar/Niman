@@ -6005,4 +6005,33 @@ final class IcelandicStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'Þetta tæki á ekki enn lykilorð fyrir $user. Það verður hér, í öruggri '
       'geymslu kerfisins.';
+  @override
+  String get catalogEnterPassword => 'Slá inn lykilorð';
+  @override
+  String get catalogBack => 'Til baka';
+  @override
+  String get catalogSearchHint => 'Leita í bókaskránni';
+  @override
+  String get catalogEmpty => 'Ekkert hér.';
+  @override
+  String get catalogMoreFailed => 'Ekki tókst að hlaða næstu síðu.';
+  @override
+  String get catalogStateDrm => 'Varið með DRM: Niman getur ekki opnað það';
+  @override
+  String get catalogStateNoFormat => 'Ekkert snið sem Niman getur opnað';
+  @override
+  String catalogDownloading(String percent) => 'Sæki $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Sæki…';
+  @override
+  String get catalogFormats => 'Snið';
+  @override
+  String get catalogFormatNoOpen => 'opnast ekki í Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Úr bókaskránni $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Sækja í safnið';
+  @override
+  String get catalogDownloadSoon =>
+      'Niðurhal er ekki enn í boði í þessari útgáfu.';
 }

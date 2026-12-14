@@ -6069,4 +6069,33 @@ final class BelarusianStrings extends Strings {
   String catalogPasswordPrompt(String user) =>
       'На гэтай прыладзе пакуль няма пароля для $user. Ён застанецца тут, у '
       'бяспечным сховішчы сістэмы.';
+  @override
+  String get catalogEnterPassword => 'Увесці пароль';
+  @override
+  String get catalogBack => 'Назад';
+  @override
+  String get catalogSearchHint => 'Пошук у каталозе';
+  @override
+  String get catalogEmpty => 'Тут нічога няма.';
+  @override
+  String get catalogMoreFailed => 'Не ўдалося загрузіць наступную старонку.';
+  @override
+  String get catalogStateDrm => 'Абаронена DRM: Niman не можа яе адкрыць';
+  @override
+  String get catalogStateNoFormat => 'Няма фармату, які Niman можа адкрыць';
+  @override
+  String catalogDownloading(String percent) => 'Спампоўка $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Спампоўка…';
+  @override
+  String get catalogFormats => 'Фармат';
+  @override
+  String get catalogFormatNoOpen => 'не адкрываецца ў Niman';
+  @override
+  String catalogFromCatalog(String name) => 'З каталога $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Спампаваць у бібліятэку';
+  @override
+  String get catalogDownloadSoon =>
+      'Спампоўка пакуль недаступная ў гэтай версіі.';
 }
