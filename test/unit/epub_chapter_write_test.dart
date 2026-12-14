@@ -36,6 +36,10 @@ void main() {
       );
       expect(difference(book, result), '[] -> [s]');
       expect(result.changes.single.kind, ChapterChangeKind.changed);
+      final change = result.changes.single;
+      final kept = change.keptText;
+      expect(kept.first.oldStart, 0);
+      expect(kept.fold<int>(0, (n, r) => n + r.length), change.oldText.length);
     });
 
     test('a word inside an element keeps the element and its entities', () {

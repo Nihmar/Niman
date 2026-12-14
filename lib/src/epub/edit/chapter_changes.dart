@@ -2,6 +2,8 @@
 /// user to confirm (#1534).
 library;
 
+import 'package:niman/src/epub/edit/chapter_align.dart';
+
 /// What was done to a block.
 enum ChapterChangeKind {
   /// Its words changed.
@@ -57,6 +59,10 @@ final class ChapterChange {
 
   /// See [newFirstLine].
   final int newLastLine;
+
+  /// Where each character of [oldText] went in [newText]: the stretches
+  /// that are in both, for what points into a block by its characters.
+  List<TextRun> get keptText => keptRuns(oldText, newText);
 }
 
 /// [edited], the edited Markdown, with [change] undone: the block as it
