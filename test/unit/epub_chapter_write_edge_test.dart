@@ -1,6 +1,10 @@
 // An edited chapter back into its XHTML (#1534): the bytes — encodings,
 // line endings, special spaces — and the markup a book may hold in a
 // paragraph that is not tags and words.
+//
+// XHTML is written in pieces, and a space between two would be a word
+// of the book: its literals run on without one.
+// ignore_for_file: missing_whitespace_between_adjacent_strings
 import 'dart:convert';
 import 'dart:typed_data';
 
