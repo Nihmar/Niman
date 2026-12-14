@@ -552,6 +552,88 @@ not built.
 **Not tried.** A device, and a library with two languages that mix inside
 notes.
 
+## Chinese, Japanese and Korean words (#1509)
+
+A word inside a sentence written without spaces is a word of the index. Each
+run of CJK characters is written into the five columns as its overlapping
+bigrams, space-separated, and the run's last character as a token of its own
+(`cjkIndexText`, made where the note is parsed, on the read isolate): `今日は天気`
+is `今日 日は は天 天気 気`. The query side asks a run as its bigrams
+(`wordMatch`, `word_expression.dart`): one character is a prefix over the bigrams
+that start with it (the trailing token covers a character that ends a run), two
+are one bigram, more are a phrase of them. There is no CJK stem.
+
+**Decisions taken while building it:**
+
+- **One function turns a typed word into an expression**, for the search, its
+  `NEAR`, its exclusions, the replace's candidates and the wikilink finder; the
+  four places that quoted a word by hand (`wordExpression`) ask it.
+- **A quoted phrase with CJK in it is one phrase of the index's tokens.** A run
+  followed by more words keeps its last character (`"手机 机 iPhone"`), as the
+  index writes it after every run, so that what follows is next to it; a run
+  that ends the phrase is its bigrams alone, and one character there is a
+  prefix. A word that mixes scripts without a phrase asks both parts, AND-ed.
+  Punctuation beside a run is no word and is left out: asked as a phrase it
+  would be one with no token.
+- **One CJK character is a word** in the rule that keeps a lone letter from
+  running (`canSearchQuery`, `endsInTinyPrefix`), in Contains, and in the
+  wikilink finder's minimum; the line *Type at least 2 characters* follows the
+  rule, being what shows when it says no. The floor stays for every other
+  script.
+- **Contains answers a piece that is one CJK run by its bigrams, never by the
+  vocabulary**: a term is at most two characters, so a piece of three would
+  match none, and the one-character piece, which the terms could answer, is a
+  prefix over the bigrams and costs less than a walk. A piece with anything else
+  beside the run (`e手机`, `天気 予報`) is in no term or bigram: a new fallback
+  reason (`cjk`) reads the notes. `test/unit/contains_vocabulary_proof_test.dart`
+  (every piece against the disk scan, CJK notes among the fourteen) holds with
+  the fixture indexing as the app does.
+- **Passages** have no boundary beside a CJK character of the needle, so the
+  word is marked inside the sentence; Hangul is written with spaces and is
+  found inside its words the same way, as the index finds it.
+- **Unlinked mentions**: the candidates are the phrase of the name's bigrams,
+  the name counts from two characters when it has a CJK one (three for the
+  rest), and the reading of a note, which asks a boundary of a name, asks none
+  beside a CJK character of the name: inside a sentence there is no boundary to
+  ask, and the list would be empty for the text that the index offered.
+- **Replace keeps its rule of whole words.** Its candidates are the notes that
+  hold the term anywhere (the phrase of bigrams), and the disk's rule, which
+  needs a non-letter on either side, narrows them: a term inside a sentence is
+  for *Contains*, which rewrites it. This is the owner's to change if it is not
+  wanted: relaxing it is the one pattern, `wholeWordPattern`, and makes
+  *Words* rewrite a CJK term wherever it stands.
+- **"Did you mean…" asks for no CJK word**: its terms are bigrams, nothing near
+  them to suggest.
+- **A note of more than 32 MB keeps each run as one token** (`maxBigramBytes`):
+  the bigrams of a text are about three times its length, and a string that size
+  is not built for the 247 MB note. It is found from the start of a sentence, as
+  it was.
+- **`note_anchors_fts` is not cut** (the `[[##` and `[[^^` suggester): a heading
+  is searched there by what it starts with, as before.
+
+**What was measured** (`test/perf/index_v2_scan_test.dart` with
+`NIMAN_SCAN_TEXT=cjk`: 20 000 notes of about 1 100 Chinese-like characters, words
+of two to four characters of a 3 000-character alphabet, Zipf-like, with a CJK
+title, tag and heading; the JIT):
+
+| | one token a run (#1508's index) | bigrams |
+|---|---|---|
+| first scan | 76.8 s (3.8 ms a note) | 85.4 s (4.3 ms a note), +11 % |
+| index file | 64.0 MB | 139.1 MB, +117 % (9.7 bytes a character, against 5.5) |
+
+The index of text that cannot be found inside a sentence is half the size; the
+comparison that matters is with a Latin text, where the index is 2.0 bytes to the
+byte and the CJK one 4.4 to the estimated byte (three bytes a character). The
+FTS insert alone is linear: 20 000 such notes in 17.8 s, 0.9 ms a note, from
+3 200 notes to 20 000. One run of this measurement took 994 s, an 11-fold outlier
+on a machine that was busy with other work; it was run again alone and gave the
+figure in the table, and the stems made again in the same runs (2.8 ms a note)
+were not affected.
+
+**Not tried.** A device; a text of Japanese with kanji and kana mixed at the size
+of a library; the 247 MB stress note with CJK text, which keeps its runs as one
+token by the bound above.
+
 ## Open
 
 - Nothing has been tried on a device: the chips, the Filters menu and the

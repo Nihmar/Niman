@@ -26,6 +26,12 @@ enum ContainsFallbackReason {
   /// More terms hold the piece than a sub-expression is built from (`e`).
   tooManyTerms,
 
+  /// A piece with CJK characters and something else beside them: the index
+  /// holds the characters as bigrams, so no term holds the piece, and the
+  /// notes are read (#1509). A piece of CJK characters alone is answered by
+  /// the bigrams.
+  cjk,
+
   /// The vocabulary could not be read: the index has no word table, or the
   /// question failed.
   unavailable,

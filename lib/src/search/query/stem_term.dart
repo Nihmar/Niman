@@ -37,9 +37,10 @@ List<List<StemTerm>>? stemTermsOf(SearchQuery query, QueryStems stems) {
   for (final branch in query.branches) {
     final terms = <StemTerm>[];
     for (final word in branch) {
-      final base = wordExpression(
+      final base = wordMatch(
         word.text,
-        prefix: word.prefix && !word.phrase,
+        prefix: word.prefix,
+        phrase: word.phrase,
       );
       final forms = stems.of(word);
       if (forms.isEmpty) {

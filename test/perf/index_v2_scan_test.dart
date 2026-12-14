@@ -53,9 +53,56 @@ String _words(Random random, List<String> words, int count) {
   return out.toString().trim();
 }
 
+/// Whether the notes are Chinese-like text (`NIMAN_SCAN_TEXT=cjk`): words of
+/// two to four characters of a 3000-character alphabet, Zipf-like, written
+/// with no space between them, in sentences ended by `。` (#1509).
+final bool _cjk = Platform.environment['NIMAN_SCAN_TEXT'] == 'cjk';
+
+/// Writes [count] CJK notes of about 1100 characters under [root]; answers
+/// the bytes written.
+int _writeCjk(Directory root, int count) {
+  final random = Random(1509);
+  final alphabet = [
+    for (var c = 0x4E00; c < 0x4E00 + 3000; c++) String.fromCharCode(c),
+  ];
+  String char() =>
+      alphabet[exp(random.nextDouble() * log(alphabet.length)).floor() - 1];
+  final lexicon = [
+    for (var i = 0; i < 20000; i++)
+      [for (var k = 0; k < 2 + random.nextInt(3); k++) char()].join(),
+  ];
+  String sentence() {
+    final out = StringBuffer();
+    final length = 6 + random.nextInt(14);
+    for (var i = 0; i < length; i++) {
+      final rank = exp(random.nextDouble() * log(lexicon.length)).floor() - 1;
+      out.write(lexicon[rank.clamp(0, lexicon.length - 1)]);
+    }
+    return out.toString();
+  }
+
+  var bytes = 0;
+  for (var i = 0; i < count; i++) {
+    final folder = Directory(p.join(root.path, 'f${i ~/ 100}'))
+      ..createSync(recursive: true);
+    final text = StringBuffer('---\n')
+      ..writeln('title: ${sentence()}')
+      ..writeln('tags: [${lexicon[random.nextInt(500)]}]')
+      ..writeln('---')
+      ..writeln('# ${sentence()}')
+      ..writeln()
+      ..writeln([for (var k = 0; k < 12; k++) '${sentence()}。'].join());
+    final content = text.toString();
+    File(p.join(folder.path, 'n$i.md')).writeAsStringSync(content);
+    bytes += content.length * 3;
+  }
+  return bytes;
+}
+
 /// Writes [count] notes under [root], in folders of a hundred; answers the
 /// bytes written.
 int _write(Directory root, int count) {
+  if (_cjk) return _writeCjk(root, count);
   final words =
       File(p.join('test', 'fixtures', 'snowball', 'italian', 'voc.txt'))
           .readAsLinesSync()

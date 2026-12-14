@@ -237,7 +237,9 @@ void main() {
     ).run(read, () => false);
 
     expect(sliced, whole);
-    expect(sliced.length, greaterThan(15));
+    // The two terms of CJK characters are cut into bigrams now (#1509), and
+    // `a` is what is left of each: the other scripts keep their words.
+    expect(sliced.length, greaterThan(12));
   });
 
   test('an index with no word table answers an error, not a hang', () async {

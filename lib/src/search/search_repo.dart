@@ -34,6 +34,7 @@ import 'package:niman/src/search/query/ranked_notes.dart';
 import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/search_excerpt.dart';
+import 'package:niman/src/search/tokens/cjk_bigrams.dart';
 import 'package:niman/src/search/tokens/stem_language.dart';
 import 'package:niman/src/search/vocab/contains_expander.dart';
 import 'package:niman/src/search/vocab/contains_plan.dart';
@@ -306,7 +307,8 @@ final class SearchRepo implements SearchSource {
   @override
   Future<List<Suggestion>> suggest(String word, {bool prefix = false}) async {
     final suggester = _suggester;
-    if (suggester == null) return const [];
+    // The terms of a CJK word are bigrams: nothing near it to suggest.
+    if (suggester == null || hasCjk(word)) return const [];
     final job = suggester.check(word, prefix: prefix);
     _suggesting.add(job);
     try {
@@ -726,7 +728,7 @@ final class SearchRepo implements SearchSource {
     final found = await _expansionHits(
       [
         for (final expression in expressions) '($expression)',
-        for (final piece in broad) wordExpression(piece),
+        for (final piece in broad) wordMatch(piece),
       ].join(' AND '),
       query,
       id,

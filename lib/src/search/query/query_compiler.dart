@@ -366,8 +366,9 @@ final class CompiledQuery {
   static String _alternatives(List<QueryWord> words) =>
       words.map(_term).join(' OR ');
 
-  /// A word or phrase as a quoted full-text phrase: in quotes, the quotes in
-  /// it doubled, and `*` after the closing one for the word still growing.
+  /// A word or phrase as the index holds it (`word_expression.dart`): quoted,
+  /// the quotes in it doubled, `*` after the closing one for the word still
+  /// growing, and a run of CJK characters as its bigrams.
   static String _term(QueryWord word) =>
-      wordExpression(word.text, prefix: word.prefix && !word.phrase);
+      wordMatch(word.text, prefix: word.prefix, phrase: word.phrase);
 }

@@ -252,6 +252,32 @@ far. Closed or interrupted, it goes on at the next start. Adding a language
 with no forms (Russian) changes nothing. A note of more than 8 MB is found by
 its words alone.
 
+## Chinese, Japanese and Korean
+
+Text written without spaces is found by the words inside it. Each run of
+Chinese, Japanese or Korean characters is kept in the index as the pairs of
+neighbouring characters it holds, so `天気` finds `今日は天気がいいです`
+wherever it stands in the sentence, and a longer word — `天気予報` — finds the
+notes where its characters stand next to each other in that order. One
+character is a word by itself: `猫` runs from the first character, where the
+two-character floor still holds for the other scripts (a lone `a` says *Type
+at least 2 characters*). The same goes for the words of a title, an alias, a
+heading and a tag, with the weight each has, for Contains, for the `[[` and Go
+to note panels, and for a result's marked passages, which mark a word inside a
+sentence. A word that mixes scripts (`iPhone手机`) needs the note to have both
+parts; a phrase in quotes keeps its words next to each other.
+
+A Contains piece that is only CJK characters is answered by the index too; one
+with other characters beside them (`e手机`) reads the notes, as a piece the index
+cannot answer always does. There are no other forms of a word in these
+scripts, and "Did you mean…" offers nothing for them. **Replace**'s *Words*
+mode still means whole words: a term inside a sentence has no space around it,
+so it is *Contains* that rewrites it there. A note of more than 32 MB keeps
+each run as one word, found from its start, as before. The first start after
+the update that brought this read every note once more, as the weighted columns
+needed, so the library is searched this way from then on; nothing else has to
+be done.
+
 ## Search in a folder
 
 A folder's menu — a long press on a phone, a right click on a pointer, in the
@@ -406,7 +432,9 @@ A query of fewer than 2 characters does not run: the list says *Type at
 least 2 characters*. In **Words** mode the last word — the one still
 growing — has to be 2 characters too, whatever came before it, so a word
 followed by a lone letter waits for the second one. A filter alone is
-exempt: `#a` and `x:1` run.
+exempt: `#a` and `x:1` run, and so does one Chinese, Japanese or Korean
+character, which is a word of its own (see
+[above](#chinese-japanese-and-korean)).
 
 A word of one to four letters matches a very large part of a big library, so
 the best of its matches are found among the first 20,000 the index gives. A

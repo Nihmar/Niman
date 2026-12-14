@@ -22,6 +22,14 @@ void main() {
     expect(retried('#tag'), isFalse, reason: 'no words');
   });
 
+  group('Contains', () {
+    test('one CJK character is a piece, the floor stays for the others', () {
+      expect(contains('天'), isTrue);
+      expect(contains('a'), isFalse);
+      expect(contains('ab'), isTrue);
+    });
+  });
+
   group('Words', () {
     test('two characters, the word being typed too', () {
       expect(words(''), isFalse);
@@ -29,6 +37,17 @@ void main() {
       expect(words('ab'), isTrue);
       expect(words('budget a'), isFalse);
       expect(words('budget ab'), isTrue);
+    });
+
+    test('one CJK character is a word, the floor stays for the others', () {
+      expect(words('天'), isTrue);
+      expect(words('猫'), isTrue);
+      expect(words('ひ'), isTrue);
+      expect(words('한'), isTrue);
+      expect(words('天 a'), isFalse, reason: 'a lone letter after it');
+      expect(words('a'), isFalse);
+      expect(words('é'), isFalse);
+      expect(words('天気'), isTrue);
     });
 
     test('a finished one-letter word is not a prefix, and runs', () {

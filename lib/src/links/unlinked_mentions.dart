@@ -17,9 +17,11 @@ import 'package:niman/src/links/mentions.dart' show contextAround;
 import 'package:niman/src/markdown/inline/inline_node.dart';
 import 'package:niman/src/markdown/inline_walk.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
+import 'package:niman/src/search/tokens/cjk_bigrams.dart';
 
 /// The shortest name that counts as one: a note called `A` or `of` would be
-/// mentioned by every other note.
+/// mentioned by every other note. A name with CJK characters counts from two:
+/// two characters are a word there (#1509).
 const int unlinkedNameLength = 3;
 
 /// Where a note's name is written in running text: `[start, end)` of the
@@ -31,7 +33,9 @@ typedef NameSpot = ({int start, int end});
 ///
 /// A name matches whatever its case, and the longest of the names that start
 /// at one place wins (`Project Alpha` over `Project`). Words are whole: a
-/// letter, a digit or `_` on either side is no boundary.
+/// letter, a digit or `_` on either side is no boundary — except next to a
+/// CJK character of the name, which is written with no space around it, so
+/// that the name is found inside a sentence (#1509).
 List<NameSpot> nameSpotsIn(String text, Iterable<String> names) {
   final pattern = _patternOf(names);
   if (pattern == null) return const [];
@@ -78,7 +82,7 @@ List<String> countedNames(Iterable<String> names) {
   final kept = <String>[];
   for (final name in names) {
     final trimmed = name.trim();
-    if (trimmed.length < unlinkedNameLength) continue;
+    if (trimmed.length < (hasCjk(trimmed) ? 2 : unlinkedNameLength)) continue;
     if (seen.add(trimmed.toLowerCase())) kept.add(trimmed);
   }
   return kept..sort((a, b) => b.length.compareTo(a.length));
@@ -88,12 +92,19 @@ RegExp? _patternOf(Iterable<String> names) {
   final kept = countedNames(names);
   if (kept.isEmpty) return null;
   // Whitespace inside a name is any whitespace in the text.
-  final alternatives = [
-    for (final name in kept)
-      name.split(RegExp(r'\s+')).map(RegExp.escape).join(r'\s+'),
-  ];
+  String words(String name) =>
+      name.split(RegExp(r'\s+')).map(RegExp.escape).join(r'\s+');
+  // A boundary is asked of a name only where it starts or ends in a letter of
+  // a script written with spaces; the alternatives with and without one are
+  // joined, each with its own.
+  String alternative(String name) {
+    final start = isCjkRune(name.runes.first) ? '' : r'(?<![\p{L}\p{N}_])';
+    final end = isCjkRune(name.runes.last) ? '' : r'(?![\p{L}\p{N}_])';
+    return '$start(?:${words(name)})$end';
+  }
+
   return RegExp(
-    '(?<![\\p{L}\\p{N}_])(?:${alternatives.join('|')})(?![\\p{L}\\p{N}_])',
+    [for (final name in kept) alternative(name)].join('|'),
     unicode: true,
     caseSensitive: false,
   );

@@ -144,16 +144,23 @@ RegExp? _patternOf(PassageNeedle needle) {
     ];
     return parts.isEmpty ? null : RegExp(parts.join(_gap), unicode: true);
   }
-  final words = [
+  final folded = [
     for (final word in wordTermsOf(needle.text))
-      if (foldForSearch(word) case final folded when folded.isNotEmpty)
-        RegExp.escape(folded),
+      if (foldForSearch(word) case final word when word.isNotEmpty) word,
   ];
-  if (words.isEmpty) return null;
+  if (folded.isEmpty) return null;
+  final words = [for (final word in folded) RegExp.escape(word)];
   // Whole words, joined by what is not a letter or a digit; the last one
-  // goes on to the end of its word when it is a prefix.
+  // goes on to the end of its word when it is a prefix. A word that starts
+  // or ends in a CJK character has no boundary there: a sentence is written
+  // without spaces, and the word is found inside it (#1509).
   final last = needle.mode == PassageMode.prefix
       ? '$_wordChar*'
       : '(?!$_wordChar)';
-  return RegExp('(?<!$_wordChar)${words.join(_gap)}$last', unicode: true);
+  final first = isCjkRune(folded.first.runes.first);
+  final ends = isCjkRune(folded.last.runes.last);
+  return RegExp(
+    '${first ? '' : '(?<!$_wordChar)'}${words.join(_gap)}${ends ? '' : last}',
+    unicode: true,
+  );
 }

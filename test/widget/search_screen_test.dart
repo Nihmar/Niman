@@ -1119,6 +1119,23 @@ void main() {
     expect(at.last, 'a.md|re-read x1');
   });
 
+  // #1509: one CJK character is a word; the floor stays for the others.
+  testWidgets('one CJK character is searched, one Latin letter is not', (
+    tester,
+  ) async {
+    source.hits = [_hit('a.md')];
+    await tester.pumpWidget(buildApp(source));
+    await tester.enterText(find.byKey(const Key('search-query')), '天');
+    await settle(tester);
+    expect(find.byKey(const Key('search-hit-a.md')), findsOne);
+    expect(find.text('Type at least 2 characters'), findsNothing);
+
+    await tester.enterText(find.byKey(const Key('search-query')), 'a');
+    await settle(tester);
+    expect(find.byKey(const Key('search-hit-a.md')), findsNothing);
+    expect(find.text('Type at least 2 characters'), findsOne);
+  });
+
   // #1508: a note found by another form of the word opens at that form.
   testWidgets('a hit opens at the forms of the words its note holds', (
     tester,

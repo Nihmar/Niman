@@ -12,8 +12,10 @@ them). This page is the design, and says at each part whether it is built:
   of a hit at the form found, the pass that makes the stems again when the
   library's languages change. What was measured and decided is in
   [the record](../../records/search-rework.md#word-forms-1508).
-- **Not wired yet, #1509:** the CJK bigrams. The library it needs is written
-  and tested, and waits for the issue that wires it.
+- **Built, #1509:** the CJK bigrams in the five columns, the query side
+  (`word_expression.dart`), the one-character word, the passages that mark a
+  word inside a sentence, Contains for a CJK piece, and every other reader of
+  the index. See [the record](../../records/search-rework.md#chinese-japanese-and-korean-words-1509).
 
 What exists in `lib/src/search/tokens/`, each held by tests to SQLite itself:
 
@@ -214,8 +216,9 @@ written with spaces, so each word is a token, with its particles in it, and
 a word is found only as a prefix of one (`"문장"*` finds `문장입니다`).
 The issue's second claim is **partly refuted**: the 2-character minimum is not
 FTS5's (a one-character prefix is answered) but `canSearchQuery`'s, a floor
-for Latin letters kept for cost. It has to be lifted for a CJK character in
-the wiring step.
+for Latin letters kept for cost. It is lifted for a CJK character (built): the
+rule, the word being typed, the Contains piece, the wikilink finder's text and
+the line *Type at least 2 characters* all agree.
 
 ### Bigrams, inline, in the exact columns
 
@@ -257,6 +260,40 @@ A phrase **cannot join the end of one run to the start of the next** across
 punctuation: FTS5 counts token positions and ignores punctuation, as it does
 between Latin words, but the trailing token sits between the two runs, so
 `天気、気予` does not hold `天気予` (pinned in the test).
+
+**As built**, `wordMatch` (`lib/src/search/query/word_expression.dart`) is the
+one place a typed word becomes an expression, for the search, its `NEAR`, its
+exclusions, the replace's candidates and the wikilink finder:
+
+- a word with CJK runs asks each run as the table says and each Latin piece as a
+  word (the last one a prefix while it is typed), the pieces AND-ed; a piece of
+  punctuation between them is nothing;
+- a **quoted phrase** is one phrase of the index's tokens, so that its words
+  stay next to each other: a run is its bigrams and, when the phrase goes on
+  after it, its last character, which the index writes after every run
+  (`"手机 机 iPhone"`); a run that ends the phrase is its bigrams alone, found
+  wherever it stands, and one character there is a prefix;
+- **Contains** (`vocab/contains_cjk.dart`): a piece that is one run, of any
+  length, is its bigrams (`CjkRun.match`), which finds the notes the scan finds;
+  a piece with anything else beside the run — a letter, a space — is in no term
+  or bigram and reads the notes (`ContainsFallbackReason.cjk`). The vocabulary
+  is not asked for CJK, where a term is two characters at most and a piece of
+  three would match none;
+- **passages** (`passage_matcher.dart`): a needle that starts or ends in a CJK
+  character has no word boundary there, so the word is marked inside the
+  sentence, as the index finds it; Hangul is written with spaces and is cut the
+  same way;
+- **unlinked mentions** (`unlinked_mentions.dart`): the candidates come from the
+  same phrase, and a name is found inside a sentence (no boundary asked beside a
+  CJK character of the name), from two characters instead of three;
+- **replace** (`ftsPhraseOf`): the candidates are the notes that hold the term
+  anywhere; *Words* mode still means whole words on disk, so a term inside a
+  sentence is for *Contains* to rewrite;
+- **"Did you mean…"** asks for no CJK word (`SearchSuggestions`,
+  `SearchRepo.suggest`), the terms near it being bigrams;
+- a note of more than `maxBigramBytes` (32 MB) keeps each run as the one token
+  the tokenizer reads, found from the start of a sentence as it was: the bigrams
+  of a text are three times its length, and a string that size is not built.
 
 ### Cost
 
@@ -422,18 +459,15 @@ the stemmers' algorithm changing is another schema bump.
   (`index_restem.dart`).
 - The query compiler emits the expressions above; `canSearchQuery`'s
   two-character floor learns that one CJK character is a word (#1509).
-- **Contains and CJK.** The vocabulary engine of #1503/#1504
-  (`lib/src/search/vocab/`, on another branch) answers Contains with
-  `instr(term, piece)` over the index's terms. Once CJK is indexed as bigrams a
-  CJK piece of three or more characters is no longer inside any term (the terms
-  are two characters long), so it would match nothing. The wiring must turn a
-  CJK Contains piece into its bigram phrase (`cjkMatch`) or fall back to the
-  disk scan for it; a piece of one or two characters is still a term (or a
-  prefix of one) and works as it is.
+- **Done in #1509.** `IndexColumns` cuts the five columns; `wordMatch` and
+  `phraseMatch`; `canSearchQuery`, `endsInTinyPrefix` and `NoteFinder` take one
+  CJK character; Contains answers a CJK piece by its bigrams, never by the
+  vocabulary, whose `instr(term, piece)` would match none for three characters.
 - Tests: the exact-before-stem order and Italian and English forms meeting are
-  in `test/unit/search_stems_test.dart` (#1508); still to write for #1509: a CJK
-  note found by a word inside a sentence, and the byte-for-byte index of a
-  mixed note against `unicode61`.
+  in `test/unit/search_stems_test.dart` (#1508); a CJK note found by a word
+  inside a sentence, and every reader of the index on CJK names and text, in
+  `test/unit/search_cjk_index_test.dart` (#1509); the text each column is fed
+  against `unicode61` itself in `test/unit/cjk_search_test.dart`.
 - **A task table for `has:task` (#1529).** The new query language's `has:task`
   needs rows to ask; it should land with this schema bump, so a library is
   rescanned once and not twice.

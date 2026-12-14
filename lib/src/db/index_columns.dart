@@ -7,6 +7,7 @@
 library;
 
 import 'package:niman/src/editor/outline.dart';
+import 'package:niman/src/search/tokens/cjk_bigrams.dart';
 import 'package:niman/src/search/tokens/index_bounds.dart';
 import 'package:niman/src/search/tokens/stem_columns.dart';
 import 'package:niman/src/search/tokens/stem_language.dart';
@@ -49,7 +50,11 @@ final class IndexColumns {
   ///
   /// The note is stemmed in its own language, [noteTag] (`lang:`), when it
   /// has one, else in the [library]'s; a note of more than [maxStemmedBytes]
-  /// bytes, [bytes], has no stems.
+  /// bytes, [bytes], has no stems. Each run of CJK characters is written as
+  /// its bigrams (`cjkIndexText`), so that a word inside a sentence is a term:
+  /// in every column, with that column's weight, unless the note is of more
+  /// than [maxBigramBytes] bytes, where it stays the one token the tokenizer
+  /// reads it as.
   factory of({
     required String title,
     required List<String> aliases,
@@ -77,18 +82,21 @@ final class IndexColumns {
       );
       if (!made.isEmpty) stems = made;
     }
+    final cut = bytes > maxBigramBytes ? _same : cjkIndexText;
     return IndexColumns(
-      title: title,
-      aliases: aliases.join('\n'),
-      headings: headingsText,
+      title: cut(title),
+      aliases: cut(aliases.join('\n')),
+      headings: cut(headingsText),
       // A tag in the frontmatter and in the text is one word of the column; a
       // nested one (`a/b`) is two, as the tokenizer splits it.
-      tags: tags.toSet().join(' '),
-      body: text,
+      tags: cut(tags.toSet().join(' ')),
+      body: cut(text),
       stems: stems,
       signature: stemSignature(library),
     );
   }
+
+  static String _same(String text) => text;
 
   /// The search title: the frontmatter title, else the file name.
   final String title;

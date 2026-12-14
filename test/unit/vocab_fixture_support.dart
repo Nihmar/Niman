@@ -8,6 +8,7 @@ import 'package:drift/native.dart';
 import 'package:niman/src/core/name_sort_key.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/search/search_repo.dart';
+import 'package:niman/src/search/tokens/cjk_bigrams.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart' as sqlite;
 
@@ -70,7 +71,8 @@ final class VocabFixture {
     await db.customStatement('DELETE FROM notes_fts WHERE rowid = ?', [id]);
     await db.customStatement(
       'INSERT INTO notes_fts (rowid, title, body) VALUES (?1, ?2, ?3)',
-      [id, title, body],
+      // As the indexer writes a note: its CJK runs cut into bigrams (#1509).
+      [id, cjkIndexText(title), cjkIndexText(body)],
     );
   }
 
