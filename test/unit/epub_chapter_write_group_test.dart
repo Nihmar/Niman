@@ -344,4 +344,75 @@ void main() {
       expect(result.xhtml, contains('two</em> three</p>'));
     });
   });
+
+  group('what books have inside a paragraph', () {
+    test('an empty inline with a space stays out of the middle of a word', () {
+      final chapter = chapterOf(
+        page(
+          '<p> porto uomo mano tempo il luce <a href="c2.xhtml#t1"> strada '
+          'terra </a><em> </em>luce donna</p>\n<p>end</p>',
+        ),
+      );
+      writeChecked(chapter, 'monte *tutti porto e* il tempo\n\nend');
+    });
+
+    test('a word in a link with spaces inside is code in the link', () {
+      final chapter = chapterOf(
+        page(
+          '<p>one two <a href="c2.xhtml#t1"> nave  </a>nave luce</p>\n'
+          '<p>end</p>',
+        ),
+      );
+      final result = writeChecked(
+        chapter,
+        chapter.markdown.replaceFirst('[ nave ]', '[ `nave` ]'),
+      );
+      expect(result.xhtml, contains('<a href="c2.xhtml#t1"><code>nave'));
+    });
+
+    test('an anchor between two links that run into one is no link', () {
+      final chapter = chapterOf(
+        page(
+          '<p>a b <a href="c2.xhtml#t1">del</a><a id="pg1"/> '
+          '<a href="c2.xhtml#t1">voce il cielo</a></p>\n<p>end</p>',
+        ),
+      );
+      writeChecked(chapter, chapter.markdown.replaceFirst('a b', '`a` b'));
+    });
+
+    test('a block put in place of the one after two lists side by side', () {
+      final chapter = chapterOf(
+        page(
+          '<p>first</p>\n<ol start="3"><li><p>one</p></li><li><p>two</p></li>'
+          '</ol>\n<ol start="3"><li><p>three</p></li></ol>\n'
+          '<h2>last</h2>\n',
+        ),
+      );
+      final result = writeChecked(
+        chapter,
+        chapter.markdown.replaceFirst('## last', '## other'),
+      );
+      expect(
+        result.xhtml.indexOf('other'),
+        greaterThan(result.xhtml.indexOf('three')),
+      );
+    });
+
+    test('a block taken out before a join is no hindrance to it', () {
+      final chapter = chapterOf(
+        page(
+          '<p id="a">gone</p>\n<p id="b">one <em>two</em></p>\n'
+          '<p id="c">three</p>\n<p>end</p>',
+        ),
+      );
+      final result = writeChecked(
+        chapter,
+        chapter.markdown
+            .replaceFirst('gone\n\n', '')
+            .replaceFirst('*\n\nthree', '* three'),
+        movedIds: {'a'},
+      );
+      expect(result.xhtml, contains('<em>two</em><a id="c"/> three'));
+    });
+  });
 }

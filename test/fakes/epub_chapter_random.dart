@@ -168,8 +168,11 @@ bool _sideBySide(EpubChapterSource source, int line) {
   final a = blocks[at];
   final b = blocks[at + 1];
   final x = source.xhtml;
+  // A hard break at the joint is read as the characters the Markdown says.
   return RegExp(r'^<(p|div)[\s>]').hasMatch(x.substring(a.sourceStart)) &&
       RegExp(r'^<(p|div)[\s>]').hasMatch(x.substring(b.sourceStart)) &&
+      !x.substring(a.sourceStart, a.sourceEnd).contains('<br') &&
+      !x.substring(b.sourceStart, b.sourceEnd).contains('<br') &&
       x.substring(a.sourceEnd, b.sourceStart).trim().isEmpty;
 }
 
@@ -177,7 +180,9 @@ bool _sideBySide(EpubChapterSource source, int line) {
 /// open.
 bool _balanced(String text) {
   int count(String what) => what.allMatches(text).length;
-  return count('*').isEven &&
+  final strong = '**'.allMatches(text).length;
+  return strong.isEven &&
+      (count('*') - 2 * strong).isEven &&
       count('[') == count(']') &&
       count('`').isEven &&
       count('<sup>') == count('</sup>');
