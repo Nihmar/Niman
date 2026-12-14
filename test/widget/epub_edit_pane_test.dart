@@ -140,7 +140,7 @@ void main() {
     await openSheet(tester);
     await tester.tap(find.byKey(const Key('epub-book-edit')));
     await settle(tester);
-    return editor(tester);
+    return await editor(tester);
   }
 
   group('the command', () {
@@ -318,7 +318,7 @@ void main() {
       tester,
     ) async {
       final file = book();
-      final state = await open(tester, file.path);
+      await open(tester, file.path);
       final at = await startEditing(tester);
       at.editing!.surface.replaceRange(0, 0, 'Prologue. ');
       await until(tester, () => kept().isNotEmpty);
@@ -339,7 +339,7 @@ void main() {
 
     testWidgets('discarded, it is gone', (tester) async {
       final file = book();
-      final state = await open(tester, file.path);
+      await open(tester, file.path);
       final at = await startEditing(tester);
       at.editing!.surface.replaceRange(0, 0, 'Prologue. ');
       await tester.tap(find.text(AppStrings.noteModeRead));

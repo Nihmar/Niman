@@ -90,6 +90,8 @@ void main() {
     final file = File(
       p.join(folder(), EpubDrafts.fileNameOf('lib', 'books/a.epub')),
     );
+    // A file is torn when it ends in the middle of its header.
+    // ignore: cascade_invocations
     file.writeAsStringSync('{"version":1,"root":"lib"');
     expect(await drafts.read('lib', 'books/a.epub'), isNull);
     final names = Directory(folder()).listSync().map((e) => p.basename(e.path));
@@ -129,7 +131,7 @@ void main() {
   });
 
   test('a folder moved takes the drafts of the books under it', () async {
-    await drafts.write(_draft(path: 'books/a.epub'));
+    await drafts.write(_draft());
     await drafts.write(_draft(path: 'books/deep/b.epub'));
     await drafts.write(_draft(path: 'other/c.epub'));
     await drafts.moved('lib', 'books', 'shelf');
@@ -140,9 +142,9 @@ void main() {
   });
 
   test('a book deleted takes its draft with it, and only its own', () async {
-    await drafts.write(_draft(path: 'books/a.epub'));
+    await drafts.write(_draft());
     await drafts.write(_draft(path: 'books/b.epub'));
-    await drafts.write(_draft(root: 'else', path: 'books/a.epub'));
+    await drafts.write(_draft(root: 'else'));
     await drafts.removed('lib', ['books/a.epub']);
     expect(await drafts.read('lib', 'books/a.epub'), isNull);
     expect(await drafts.read('lib', 'books/b.epub'), isNotNull);

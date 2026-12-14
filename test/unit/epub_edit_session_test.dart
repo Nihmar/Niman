@@ -300,8 +300,8 @@ void main() {
     test('a changed word is marked, a deleted one marks nothing', () {
       const text = 'One two three.\n';
       final buffer = SourceBuffer.fromText(text);
-      final marks = marksOf(buffer, text);
-      marks.edited(buffer.replaceRange(4, 7, 'TWO'));
+      final marks = marksOf(buffer, text)
+        ..edited(buffer.replaceRange(4, 7, 'TWO'));
       expect(marks.changedIn(0), [(4, 7)]);
       marks.edited(buffer.replaceRange(4, 8, ''));
       expect(buffer.lineAt(0), 'One three.');
@@ -311,8 +311,8 @@ void main() {
     test('a paragraph split: the second half is new, undone it is not', () {
       const text = 'One two three.\n';
       final buffer = SourceBuffer.fromText(text);
-      final marks = marksOf(buffer, text);
-      marks.edited(buffer.replaceRange(7, 8, '\n\n'));
+      final marks = marksOf(buffer, text)
+        ..edited(buffer.replaceRange(7, 8, '\n\n'));
       expect(buffer.lineAt(0), 'One two');
       expect(marks.changedIn(0), isEmpty);
       expect(marks.changedIn(2), [(0, 6)]);
@@ -324,14 +324,14 @@ void main() {
     test('lines moved by an edit above keep their marks', () {
       const text = 'One.\n\nTwo three.\n';
       final buffer = SourceBuffer.fromText(text);
-      final marks = marksOf(buffer, text);
-      marks.edited(
-        buffer.replaceRange(
-          buffer.offsetOfLine(2) + 3,
-          buffer.offsetOfLine(2) + 3,
-          ' four',
-        ),
-      );
+      final marks = marksOf(buffer, text)
+        ..edited(
+          buffer.replaceRange(
+            buffer.offsetOfLine(2) + 3,
+            buffer.offsetOfLine(2) + 3,
+            ' four',
+          ),
+        );
       expect(marks.changedIn(2), [(4, 8)]);
       marks.edited(buffer.replaceRange(0, 0, 'New.\n\n'));
       expect(marks.changedIn(4), [(4, 8)]);
