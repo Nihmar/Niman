@@ -6219,4 +6219,16 @@ final class LithuanianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Knygos patenka čia, kiekvienam autoriui po aplanką.';
+  @override
+  String get catalogPublicTitle => 'Viešieji katalogai';
+  @override
+  String get catalogPublicAdded => 'Pridėta';
+  @override
+  String get catalogPublicGutenberg =>
+      'Nemokamos viešojo domeno knygos daugeliu kalbų';
+  @override
+  String get catalogPublicTextos => 'Nemokama literatūros klasika ispanų kalba';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Nemokama lenkų literatūra ir mokyklinė lektūra';
 }

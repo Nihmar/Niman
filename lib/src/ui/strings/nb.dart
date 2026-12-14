@@ -6128,4 +6128,16 @@ final class NorwegianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Bøkene legges her, én mappe per forfatter.';
+  @override
+  String get catalogPublicTitle => 'Offentlige kataloger';
+  @override
+  String get catalogPublicAdded => 'Lagt til';
+  @override
+  String get catalogPublicGutenberg =>
+      'Gratis bøker uten opphavsrett, på mange språk';
+  @override
+  String get catalogPublicTextos => 'Gratis litterære klassikere på spansk';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Gratis polsk litteratur og skolelektyre';
 }

@@ -3283,4 +3283,9 @@ abstract base class Strings {
   String get unknownAuthorFolder;
   String get catalogDownloadFolderTitle;
   String get catalogDownloadFolderHint;
+  String get catalogPublicTitle;
+  String get catalogPublicAdded;
+  String get catalogPublicGutenberg;
+  String get catalogPublicTextos;
+  String get catalogPublicWolneLektury;
 }

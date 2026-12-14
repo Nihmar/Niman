@@ -6187,4 +6187,17 @@ final class FinnishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Kirjat tallennetaan tänne, yksi kansio kirjoittajaa kohden.';
+  @override
+  String get catalogPublicTitle => 'Julkiset luettelot';
+  @override
+  String get catalogPublicAdded => 'Lisätty';
+  @override
+  String get catalogPublicGutenberg =>
+      'Ilmaisia tekijänoikeusvapaita kirjoja monilla kielillä';
+  @override
+  String get catalogPublicTextos =>
+      'Ilmaisia kirjallisuuden klassikoita espanjaksi';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Ilmaista puolalaista kirjallisuutta ja koulun lukemistoa';
 }

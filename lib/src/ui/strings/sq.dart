@@ -6196,4 +6196,16 @@ final class AlbanianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Librat vendosen këtu, një dosje për çdo autor.';
+  @override
+  String get catalogPublicTitle => 'Katalogë publikë';
+  @override
+  String get catalogPublicAdded => 'U shtua';
+  @override
+  String get catalogPublicGutenberg =>
+      'Libra falas në domenin publik, në shumë gjuhë';
+  @override
+  String get catalogPublicTextos => 'Klasikë falas të letërsisë, në spanjisht';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Letërsi polake falas dhe lektura shkollore';
 }

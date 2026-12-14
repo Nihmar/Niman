@@ -86,6 +86,19 @@ the list is not changed.
 *Try* says it asks for a sign-in this app does not speak. A catalog that asks
 for a user name and password, whichever way it says so, is answered with them.
 
+**Public catalogs.** Under the fields of **Add catalog** a short list of
+catalogs that hold free, DRM-free books and ask for no account is offered:
+Project Gutenberg (public-domain books in many languages), textos.info
+(classics in Spanish) and Wolne Lektury (Polish literature and school
+readings). Each is one tap on **Add**: Niman reads the catalog as it does
+for an address you type, and adds it, named as in the list, or says why it
+could not (the dialog stays open). After that it is a catalog like any
+other: change its name, remove it. One the library already has says
+*Added* in its place. The list is not shown when you change a catalog.
+Project Gutenberg's own search address does not answer at present, so
+searching it says the address was not found; browsing and downloading
+work.
+
 **`http://` addresses** are allowed, and warned about: the password and the
 books travel unencrypted. That is fine on a home network or over a VPN.
 

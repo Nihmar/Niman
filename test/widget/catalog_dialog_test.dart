@@ -1,15 +1,20 @@
 // #1520: the Add catalog dialog — Try says what it found for each answer, a
 // self-signed certificate goes through the sync's trust flow, `http://` is
 // warned about and never refused, and Add keeps what was found.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_access.dart';
 import 'package:niman/src/opds/catalog/catalog_address.dart';
 import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
+import 'package:niman/src/opds/catalog/public_catalog.dart';
 import 'package:niman/src/opds/opds_credentials.dart';
 import 'package:niman/src/ui/shelf/catalog_dialog.dart';
 import 'package:niman/src/ui/shelf/catalog_dialog_result.dart';
+import 'package:niman/src/ui/shelf/catalog_probe_fn.dart';
+import 'package:niman/src/ui/shelf/public_catalogs.dart';
 import 'package:niman/src/ui/strings.dart';
 
 import '../fakes/fake_catalog_probe.dart';
@@ -31,6 +36,8 @@ void main() {
     CatalogAccess? access,
     Size size = const Size(900, 900),
     double textScale = 1,
+    List<Catalog> existing = const [],
+    CatalogProbeFn? probeFn,
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -50,9 +57,10 @@ void main() {
                 result = await showDialog<CatalogDialogResult>(
                   context: context,
                   builder: (_) => CatalogDialog(
-                    probe: probe.call,
+                    probe: probeFn ?? probe.call,
                     edit: edit,
                     access: access,
+                    existing: existing,
                   ),
                 );
                 closed = true;
@@ -483,6 +491,159 @@ void main() {
       await tester.pumpAndSettle();
       expect(closed, isFalse);
       expect(find.text(AppStrings.catalogAddressEmpty), findsOneWidget);
+    });
+  });
+
+  group('Public catalogs', () {
+    final gutenberg = publicCatalogs.firstWhere((c) => c.id == 'gutenberg');
+    final textos = publicCatalogs.firstWhere((c) => c.id == 'textos');
+
+    Finder addButton(PublicCatalog c) =>
+        find.byKey(Key('catalog-public-add-${c.id}'));
+
+    Future<void> scrollToList(WidgetTester tester) async {
+      await tester.ensureVisible(find.byKey(const Key('catalog-public')));
+      await tester.pump();
+    }
+
+    testWidgets('are offered below the fields, with what each holds', (
+      tester,
+    ) async {
+      await show(tester);
+      await scrollToList(tester);
+      expect(find.text(AppStrings.catalogPublicTitle), findsOneWidget);
+      for (final catalog in publicCatalogs) {
+        expect(addButton(catalog), findsOneWidget);
+        expect(find.textContaining(catalog.name), findsWidgets);
+        expect(find.text(catalog.about()), findsOneWidget);
+      }
+      // The language of the books, in itself.
+      expect(find.textContaining('Espa\u00f1ol'), findsOneWidget);
+    });
+
+    testWidgets('are not offered when editing', (tester) async {
+      await show(
+        tester,
+        edit: const Catalog(id: 'c1', name: 'Home', url: 'https://a.test/o'),
+      );
+      expect(find.byKey(const Key('catalog-public')), findsNothing);
+    });
+
+    testWidgets('one tap tries the address and adds what it found', (
+      tester,
+    ) async {
+      await show(tester);
+      await scrollToList(tester);
+      await tester.tap(addButton(textos));
+      await tester.pumpAndSettle();
+
+      expect(probe.tries.single.typed, textos.address);
+      expect(probe.tries.single.user, isEmpty);
+      expect(probe.tries.single.password, isNull);
+      expect(closed, isTrue);
+      expect(result?.name, textos.name);
+      expect(result?.address, textos.address);
+      expect(result?.user, isEmpty);
+      expect(result?.found?.address.uri.toString(), textos.address);
+    });
+
+    testWidgets('show that one is being tried, and hold the others back', (
+      tester,
+    ) async {
+      final held = Completer<CatalogProbeResult>();
+      var answered = false;
+      Future<CatalogProbeResult> slow(
+        String typed, {
+        String user = '',
+        String? password,
+        String? trustedFingerprint,
+      }) {
+        answered = true;
+        return held.future;
+      }
+
+      await show(tester, probeFn: slow);
+      await scrollToList(tester);
+      await tester.tap(addButton(textos));
+      await tester.pump();
+
+      expect(answered, isTrue);
+      expect(
+        find.byKey(const Key('catalog-public-trying-textos')),
+        findsOneWidget,
+      );
+      expect(
+        tester.widget<OutlinedButton>(addButton(gutenberg)).onPressed,
+        isNull,
+      );
+      held.complete(
+        CatalogFound(
+          address: CatalogAddress.parse(textos.address),
+          title: 'textos.info',
+          credentialsNeeded: false,
+          searchable: true,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(closed, isTrue);
+    });
+
+    testWidgets('a failure is said in the dialog, which stays open', (
+      tester,
+    ) async {
+      probe.answer = (a, user, password, trusted) =>
+          CatalogUnreachable(address: a, detail: 'no answer');
+      await show(tester);
+      await scrollToList(tester);
+      await tester.tap(addButton(gutenberg));
+      await tester.pumpAndSettle();
+
+      expect(closed, isFalse);
+      expect(find.text(AppStrings.catalogUnreachable), findsOneWidget);
+      expect(
+        find.byKey(Key('catalog-public-trying-${gutenberg.id}')),
+        findsNothing,
+      );
+      // And it can be tried again.
+      expect(
+        tester.widget<OutlinedButton>(addButton(gutenberg)).onPressed,
+        isNotNull,
+      );
+    });
+
+    testWidgets('one the library has says so, in its place, disabled', (
+      tester,
+    ) async {
+      await show(
+        tester,
+        existing: [
+          Catalog(
+            id: 'c1',
+            name: 'My Gutenberg',
+            url: CatalogAddress.parse(gutenberg.address).uri.toString(),
+          ),
+        ],
+      );
+      await scrollToList(tester);
+      expect(addButton(gutenberg), findsNothing);
+      expect(
+        find.byKey(Key('catalog-public-added-${gutenberg.id}')),
+        findsOneWidget,
+      );
+      expect(find.text(AppStrings.catalogPublicAdded), findsOneWidget);
+      expect(addButton(textos), findsOneWidget);
+    });
+
+    testWidgets('fit on the narrowest phone, with large text, and scroll', (
+      tester,
+    ) async {
+      await show(tester, size: const Size(320, 640), textScale: 2);
+      await scrollToList(tester);
+      expect(tester.takeException(), isNull);
+      expect(addButton(publicCatalogs.last), findsOneWidget);
+      await tester.ensureVisible(addButton(publicCatalogs.last));
+      await tester.pump();
+      expect(tester.takeException(), isNull);
     });
   });
 

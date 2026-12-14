@@ -136,6 +136,49 @@ guessed, and a catalog that needs none never receives one; only after a
 challenge are the user and password sent, to that origin only (the client's
 rule).
 
+## Public catalogs, ready to add (#1527)
+
+`publicCatalogs` (`lib/src/ui/shelf/public_catalogs.dart`) is the list, as
+data: one `PublicCatalog` per catalog (an id, its name, its address, the
+languages of its books, and a function giving one line on what it holds in the
+language of the app). **Adding or removing a catalog is one entry there, its
+line in `ui/strings/` (all the language files) and its fixtures** in
+`test/fixtures/opds/`, named in the one-line-per-catalog table of
+`test/unit/public_catalogs_test.dart`, which fails for a catalog with none.
+
+The *Add catalog* dialog shows them under its fields (not when editing), each
+with **Add**. One tap runs the same probe as **Try** on the catalog's address
+and, if it is found, closes the dialog with the result the typed address would
+have given (the catalog's name, no user), so `CatalogService.add` and the
+secrets are the ones every catalog goes through. While it is tried the row
+shows a spinner and the other **Add** buttons wait; a failure is the probe's
+own words, under the list, and the dialog stays. A catalog is *in the library*
+when its address, as `CatalogAddress` writes it, is one of the catalogs' (a
+catalog added at the 2.0 address its 1.2 root pointed to is not recognised as
+the one it came from).
+
+What an entry has to be: free and DRM-free books, an EPUB offered straight, no
+account. What was checked on 2026-12-14, walking the live feeds:
+
+- **Project Gutenberg**: the root and *Popular* open, each book is a door to
+  its own feed, and that feed offers its EPUBs straight. Its OpenSearch description (the only search
+  it gives, `/catalog/osd-books.xml`) answers 404, so a search finds nothing
+  while `/ebooks/search.opds/?query=…` itself works.
+- **textos.info**: sections use `rel="http://opds-spec.org/subsection"`, which
+  `OpdsEntryParser` did not take for a door (*Autores*, *Titulos* read as
+  notes); it does now. Search is an OpenSearch description whose Atom template
+  has `&query=` after a path with no `?`, which the template expands as
+  written.
+- **Wolne Lektury**: a genre is one page with every book (a megabyte, no
+  paging); a book links both to its page (`subsection`) and to its EPUB, and is
+  a book; the search template carries `{atom:author}` and friends, which are
+  left out. Its thumbnails are one placeholder picture.
+- **Ebooks libres et gratuits** (French) is **not offered**: its feeds are read
+  without a problem (no relations on its doors, inline icons, `published` for
+  `updated`, the older `xmlns:opds`), but its server took from 4 to 40 s to
+  answer the same request (several tries), and the probe waits 15 s.
+- **Standard Ebooks** answers 401 and wants a Patrons Circle account.
+
 ## The service
 
 `CatalogService` (one per library, over the library's `LibraryConfigRepo` and a

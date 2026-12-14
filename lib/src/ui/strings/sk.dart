@@ -6172,4 +6172,17 @@ final class SlovakStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Knihy sa ukladajú sem, do priečinka pre každého autora.';
+  @override
+  String get catalogPublicTitle => 'Verejné katalógy';
+  @override
+  String get catalogPublicAdded => 'Pridané';
+  @override
+  String get catalogPublicGutenberg =>
+      'Bezplatné knihy vo verejnej doméne, v mnohých jazykoch';
+  @override
+  String get catalogPublicTextos =>
+      'Bezplatné klasiky literatúry v španielčine';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Bezplatná poľská literatúra a školské čítanie';
 }

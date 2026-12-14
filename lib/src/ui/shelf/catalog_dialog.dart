@@ -6,9 +6,12 @@ import 'package:niman/src/opds/catalog/catalog_access.dart';
 import 'package:niman/src/opds/catalog/catalog_address.dart';
 import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
+import 'package:niman/src/opds/catalog/public_catalog.dart';
 import 'package:niman/src/ui/shelf/catalog_dialog_result.dart';
 import 'package:niman/src/ui/shelf/catalog_probe_fn.dart';
 import 'package:niman/src/ui/shelf/catalog_probe_view.dart';
+import 'package:niman/src/ui/shelf/catalog_public_list.dart';
+import 'package:niman/src/ui/shelf/public_catalogs.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/sync/sync_settings_dialogs.dart';
 
@@ -19,25 +22,46 @@ import 'package:niman/src/ui/sync/sync_settings_dialogs.dart';
 ///
 /// [access] is what the device holds for [edit], so that trying an address
 /// that has not changed does not ask for the password again.
+///
+/// A new catalog is also offered the public catalogs, each added with one
+/// tap (#1527); [existing] are the library's own, which say they are there.
 Future<CatalogDialogResult?> showCatalogDialog(
   BuildContext context, {
   required CatalogService service,
   CatalogProbeFn? probe,
   Catalog? edit,
   CatalogAccess? access,
+  List<Catalog> existing = const [],
 }) => showDialog<CatalogDialogResult>(
   context: context,
-  builder: (context) =>
-      CatalogDialog(probe: probe ?? service.probe, edit: edit, access: access),
+  builder: (context) => CatalogDialog(
+    probe: probe ?? service.probe,
+    edit: edit,
+    access: access,
+    existing: existing,
+  ),
 );
 
 /// The Add catalog dialog.
 final class CatalogDialog extends StatefulWidget {
   /// A dialog that tries addresses through [probe].
-  const new({required this.probe, this.edit, this.access, super.key});
+  const new({
+    required this.probe,
+    this.edit,
+    this.access,
+    this.existing = const [],
+    this.offered,
+    super.key,
+  });
 
   /// What tries an address.
   final CatalogProbeFn probe;
+
+  /// The catalogs the library has, which the public ones say they are among.
+  final List<Catalog> existing;
+
+  /// The public catalogs offered, [publicCatalogs] when null.
+  final List<PublicCatalog>? offered;
 
   /// The catalog being changed, or null for a new one.
   final Catalog? edit;
@@ -74,6 +98,8 @@ final class _CatalogDialogState extends State<CatalogDialog> {
   String _autoName = '';
   String? _trusted;
   bool _trustedHere = false;
+  String? _publicTrying;
+  CatalogProbeResult? _publicFailure;
 
   @override
   void initState() {
@@ -178,6 +204,36 @@ final class _CatalogDialogState extends State<CatalogDialog> {
     return result;
   }
 
+  /// Tries the public catalog [entry] and, found, adds it: the dialog closes
+  /// with it as it does for an address typed. A failure is said under the
+  /// list, as Try's is under the address.
+  Future<void> _addPublic(PublicCatalog entry) async {
+    setState(() {
+      _trying = true;
+      _publicTrying = entry.id;
+      _publicFailure = null;
+    });
+    final result = await widget.probe(entry.address);
+    if (!mounted) return;
+    if (result is CatalogFound) {
+      Navigator.pop(
+        context,
+        CatalogDialogResult(
+          address: entry.address,
+          name: entry.name,
+          user: '',
+          found: result,
+        ),
+      );
+      return;
+    }
+    setState(() {
+      _trying = false;
+      _publicTrying = null;
+      _publicFailure = result;
+    });
+  }
+
   Future<void> _trust(CatalogUntrustedCertificate certificate) async {
     final fingerprint = certificate.fingerprint;
     if (fingerprint == null) return;
@@ -228,6 +284,7 @@ final class _CatalogDialogState extends State<CatalogDialog> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final result = _result;
+    final offered = widget.offered ?? publicCatalogs;
     return AlertDialog(
       key: const Key('catalog-dialog'),
       title: Text(
@@ -324,6 +381,21 @@ final class _CatalogDialogState extends State<CatalogDialog> {
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
+            if (!_editing && offered.isNotEmpty) ...[
+              const SizedBox(height: 16),
+              const Divider(height: 1),
+              const SizedBox(height: 12),
+              CatalogPublicList(
+                catalogs: offered,
+                existing: widget.existing,
+                adding: _publicTrying,
+                onAdd: (entry) => unawaited(_addPublic(entry)),
+              ),
+              if (_publicFailure case final failure?) ...[
+                const SizedBox(height: 8),
+                CatalogProbeView(result: failure, onTrust: null),
+              ],
+            ],
           ],
         ),
       ),

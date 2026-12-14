@@ -64,6 +64,33 @@ size, the `{?query}` search, a group whose publications are also in other
 groups. The library content is invented and the host is `komga.example.org`.
 They are as faithful as reading the code allows, not recordings.
 
+## Public catalogs (captured 2026-12-14)
+
+Fetched with a plain `GET` (User-Agent `Niman`); where a feed is long, only
+the tail of its entries was cut and a `</feed>` put in its place. Behind
+`test/unit/public_catalogs_test.dart` (Project Gutenberg's are the files at
+the top).
+
+| File | Source |
+| --- | --- |
+| `textos-root.xml` | `https://www.textos.info/catalogo.atom` (whole) |
+| `textos-popular.xml` | `https://www.textos.info/populares.atom`, the first 3 of 50 entries |
+| `textos-authors.xml` | `https://www.textos.info/autores.atom`, the first 4 entries |
+| `textos-opensearch.xml` | `https://www.textos.info/opensearch.xml` (whole) |
+| `textos-search.xml` | `https://www.textos.info/busqueda.atom&query=kafka`, the first 2 of 5 entries |
+| `wolnelektury-root.xml` | `https://wolnelektury.pl/opds/` (whole) |
+| `wolnelektury-books.xml` | `https://wolnelektury.pl/opds/kind/liryka/`, the first 3 of 1257 entries (the genre is one page of a megabyte) |
+| `wolnelektury-opensearch.xml` | `http://wolnelektury.pl/static/opensearch.xml` (whole) |
+| `wolnelektury-search.xml` | `https://wolnelektury.pl/opds/search/?q=dante` (whole) |
+| `ebooksgratuits-root.xml` | `https://www.ebooksgratuits.com/opds/index.php`, the first 2 of 5 entries; the inline icons (`data:` URIs of 1.5 KB each) replaced by a tiny valid one |
+| `ebooksgratuits-books.xml` | `https://www.ebooksgratuits.com/opds/feed.php`, the first 2 of 100 entries |
+| `ebooksgratuits-opensearch.xml` | `https://www.ebooksgratuits.com/opds/opensearch.xml` (whole) |
+
+Ebooks libres et gratuits is not in the list of public catalogs (its server
+took 4 to 40 s for one request), but its feeds are the evidence of what the
+parser had to read: doors with no `rel`, `published` for `updated`, inline
+icons, `xmlns:opds="http://opds-spec.org/"`.
+
 ## Reconstructed from the servers' source, not captured live
 
 These servers need a private instance, so each file was written out by
