@@ -22,10 +22,11 @@ import 'package:niman/src/epub/epub_look_theme.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/library/app_preferences.dart';
+import 'package:niman/src/reading/device_look.dart';
 import 'package:niman/src/reading/outside_books.dart';
 
 /// The books' look on this device, for the books outside any library.
-final class OutsideEpubLook implements EpubLookSource {
+final class OutsideEpubLook implements EpubLookSource, DeviceLook {
   /// The look kept in [books]; its custom themes are [themes]'s, the
   /// installation's.
   new(this.books, this.themes);
@@ -46,6 +47,7 @@ final class OutsideEpubLook implements EpubLookSource {
 
   /// Puts the device's look over the library's. Does nothing while it is on
   /// screen already.
+  @override
   Future<void> show() async {
     if (_shown) return;
     _shown = true;
@@ -57,6 +59,7 @@ final class OutsideEpubLook implements EpubLookSource {
 
   /// Takes the device's look away: the library's shows again. Does nothing
   /// when it is not on screen.
+  @override
   void hide() {
     if (!_shown) return;
     _shown = false;
