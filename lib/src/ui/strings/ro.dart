@@ -1083,14 +1083,81 @@ final class RomanianStrings extends Strings {
   String get searchModeContains => 'Conține';
   @override
   String get searchEmptyHint =>
-      'Scrie pentru a căuta în bibliotecă, sau cheie = valoare pentru a '
-      'filtra după frontmatter';
+      'Scrie pentru a căuta în bibliotecă. Adaugă filtre precum #etichetă, '
+      'in:dosar sau status:draft; butonul ? arată sintaxa';
   @override
   String get searchTooShortHint => 'Scrie cel puțin 2 caractere';
   @override
   String get searchNoMatches => 'Niciun rezultat';
   @override
   String get searchLoadMore => 'Afișează mai multe';
+  @override
+  String get searchFiltersTooltip => 'Filtre';
+  @override
+  String get searchFilterTag => 'Etichetă';
+  @override
+  String get searchFilterFolder => 'Dosar';
+  @override
+  String get searchFilterModifiedSince => 'Modificată de la';
+  @override
+  String get searchFilterModifiedBefore => 'Modificată înainte de';
+  @override
+  String get searchFilterCreatedSince => 'Creată de la';
+  @override
+  String get searchFilterCreatedBefore => 'Creată înainte de';
+  @override
+  String get searchFilterHasLinks => 'Are legături';
+  @override
+  String get searchFilterType => 'Tip de notă';
+  @override
+  String get searchFilterLinksTo => 'Face legătură la';
+  @override
+  String get searchOrderRelevance => 'Relevanță';
+  @override
+  String get searchHelpTitle => 'Sintaxa căutării';
+  @override
+  String get searchHelpWords =>
+      'Ambele cuvinte; ultimul și ca început de cuvânt';
+  @override
+  String get searchHelpPhrase => 'Fraza exactă';
+  @override
+  String get searchHelpNot => 'Fără cuvântul';
+  @override
+  String get searchHelpOr => 'Unul sau celălalt (OR cu majuscule)';
+  @override
+  String get searchHelpTag => 'Are eticheta';
+  @override
+  String get searchHelpField => 'Câmp frontmatter (merge și status = draft)';
+  @override
+  String get searchHelpFolder => 'În dosar';
+  @override
+  String get searchHelpDates =>
+      'Modificată sau creată: un an, o lună sau o zi, cu > < >= <=';
+  @override
+  String get searchHelpLinks => 'Are o legătură la altă notă';
+  @override
+  String get searchHelpType => 'Note de acel tip';
+  @override
+  String get searchHelpLinksTo => 'Note care fac legătură la notă';
+  @override
+  String get searchHelpNotes =>
+      'OR leagă două cuvinte sau două filtre; între un cuvânt și un filtru '
+      'este doar cuvântul OR. has:task nu este încă disponibil: indexul nu '
+      'cunoaște sarcinile.';
+  @override
+  String get searchInFolderAction => 'Caută în acest dosar';
+  @override
+  String get searchRecentTitle => 'Căutări recente';
+  @override
+  String get searchSavedTitle => 'Căutări salvate';
+  @override
+  String get searchRemoveRecent => 'Elimină din căutările recente';
+  @override
+  String get searchSaveQuery => 'Salvează această căutare';
+  @override
+  String get searchUnsaveQuery => 'Elimină din căutările salvate';
+  @override
+  String get searchSavedMoveToTop => 'Mută în partea de sus';
   @override
   String get searchStop => 'Oprește';
   @override
@@ -1103,6 +1170,26 @@ final class RomanianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Sarcini și evenimente · $count';
   @override
   String searchNotes(int count) => 'Note · $count';
+  @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 potrivire' : '$count potriviri';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ potriviri';
+  @override
+  String get searchMatchesFurther => 'Potriviri mai departe';
+  @override
+  String get searchLookingInIndex => 'Se caută în cuvintele indexului…';
+  @override
+  String get searchInsideWords =>
+      'Nu s-au găsit cuvinte întregi — se afișează '
+      'potriviri din interiorul cuvintelor';
+  @override
+  String get searchNoWholeWords => 'Nu s-au găsit cuvinte întregi';
+  @override
+  String get searchInsideWordsScan =>
+      'Caută în interiorul cuvintelor (citește toate notițele)';
+  @override
+  String searchDidYouMean(String text) => 'Ați vrut să spuneți $text?';
   @override
   String searchGoal(String scope) => 'Obiectiv $scope';
 

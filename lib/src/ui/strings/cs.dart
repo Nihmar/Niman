@@ -1067,14 +1067,79 @@ final class CzechStrings extends Strings {
   String get searchModeContains => 'Obsahuje';
   @override
   String get searchEmptyHint =>
-      'Napište pro hledání v knihovně, nebo klíč = hodnota pro filtrování '
-      'podle frontmatteru';
+      'Pište pro hledání v knihovně. Přidejte filtry, např. #štítek, in:složka '
+      'nebo status:draft; tlačítko ? ukáže syntaxi';
   @override
   String get searchTooShortHint => 'Napište alespoň 2 znaky';
   @override
   String get searchNoMatches => 'Žádná shoda';
   @override
   String get searchLoadMore => 'Zobrazit další';
+  @override
+  String get searchFiltersTooltip => 'Filtry';
+  @override
+  String get searchFilterTag => 'Štítek';
+  @override
+  String get searchFilterFolder => 'Složka';
+  @override
+  String get searchFilterModifiedSince => 'Změněno od';
+  @override
+  String get searchFilterModifiedBefore => 'Změněno před';
+  @override
+  String get searchFilterCreatedSince => 'Vytvořeno od';
+  @override
+  String get searchFilterCreatedBefore => 'Vytvořeno před';
+  @override
+  String get searchFilterHasLinks => 'Má odkazy';
+  @override
+  String get searchFilterType => 'Druh poznámky';
+  @override
+  String get searchFilterLinksTo => 'Odkazuje na';
+  @override
+  String get searchOrderRelevance => 'Relevance';
+  @override
+  String get searchHelpTitle => 'Syntaxe hledání';
+  @override
+  String get searchHelpWords => 'Obě slova; poslední i jako začátek slova';
+  @override
+  String get searchHelpPhrase => 'Přesná fráze';
+  @override
+  String get searchHelpNot => 'Bez slova';
+  @override
+  String get searchHelpOr => 'Jedno nebo druhé (OR velkými písmeny)';
+  @override
+  String get searchHelpTag => 'Má štítek';
+  @override
+  String get searchHelpField => 'Pole frontmatter (platí i status = draft)';
+  @override
+  String get searchHelpFolder => 'Uvnitř složky';
+  @override
+  String get searchHelpDates =>
+      'Změněno nebo vytvořeno: rok, měsíc nebo den, s > < >= <=';
+  @override
+  String get searchHelpLinks => 'Má odkaz na jinou poznámku';
+  @override
+  String get searchHelpType => 'Poznámky tohoto druhu';
+  @override
+  String get searchHelpLinksTo => 'Poznámky odkazující na poznámku';
+  @override
+  String get searchHelpNotes =>
+      'OR spojuje dvě slova nebo dva filtry; mezi slovem a filtrem je to jen '
+      'slovo OR. has:task zatím není k dispozici: index úkoly nezná.';
+  @override
+  String get searchInFolderAction => 'Hledat v této složce';
+  @override
+  String get searchRecentTitle => 'Nedávná hledání';
+  @override
+  String get searchSavedTitle => 'Uložená hledání';
+  @override
+  String get searchRemoveRecent => 'Odebrat z nedávných hledání';
+  @override
+  String get searchSaveQuery => 'Uložit toto hledání';
+  @override
+  String get searchUnsaveQuery => 'Odebrat z uložených hledání';
+  @override
+  String get searchSavedMoveToTop => 'Přesunout nahoru';
   @override
   String get searchStop => 'Zastavit';
   @override
@@ -1086,6 +1151,24 @@ final class CzechStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Úkoly a události · $count';
   @override
   String searchNotes(int count) => 'Poznámky · $count';
+  @override
+  String searchMatches(int count) => 'Shody: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Shody: $count+';
+  @override
+  String get searchMatchesFurther => 'Shody dále';
+  @override
+  String get searchLookingInIndex => 'Hledání ve slovech indexu…';
+  @override
+  String get searchInsideWords =>
+      'Nenalezena žádná celá slova — zobrazeny shody uvnitř slov';
+  @override
+  String get searchNoWholeWords => 'Nenalezena žádná celá slova';
+  @override
+  String get searchInsideWordsScan =>
+      'Hledat uvnitř slov (čte všechny poznámky)';
+  @override
+  String searchDidYouMean(String text) => 'Mysleli jste $text?';
   @override
   String searchGoal(String scope) => 'Cíl: $scope';
 

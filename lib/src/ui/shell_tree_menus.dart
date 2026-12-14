@@ -57,6 +57,10 @@ final class ShellTreeMenus {
   /// Whether the shell is the wide one: a row's menu offers a new tab.
   final bool Function() wide;
 
+  /// Shows Search scoped to a folder (#1462), which a folder's menu offers;
+  /// set by the tab bodies, which own the Search tab's requests.
+  void Function(String folder)? searchInFolder;
+
   /// The tree's right-click menus, which one opened and when: a row's and
   /// the background's were both seen on one click (0.0.9 test round).
   static const AppLogger _treeMenuLog = AppLogger(name: 'tree.menu');
@@ -78,7 +82,7 @@ final class ShellTreeMenus {
       anchor: anchor,
     );
     if (!context.mounted) return;
-    await rows.run(context, action, note, here, anchor: anchor);
+    await _run(context, action, note, here, anchor: anchor);
   }
 
   /// Right-click context menu on a tree row (T-PP-20): the same actions
@@ -103,8 +107,24 @@ final class ShellTreeMenus {
     );
     _treeMenuLog.debug('row menu closed: "${note.path}" -> $action');
     if (!context.mounted) return;
-    await rows.run(context, action, note, here, anchor: menuAnchorAt(position));
+    await _run(context, action, note, here, anchor: menuAnchorAt(position));
     _treeMenuLog.debug('row menu action done: "${note.path}" $action');
+  }
+
+  /// Runs a row menu's [action]: the search in a folder is the shell's, the
+  /// rest is the row actions'.
+  Future<void> _run(
+    BuildContext context,
+    String? action,
+    Note note,
+    String here, {
+    required Rect? anchor,
+  }) async {
+    if (action == searchInFolderAction) {
+      searchInFolder?.call(note.path);
+      return;
+    }
+    await rows.run(context, action, note, here, anchor: anchor);
   }
 
   /// The right-click menu on the tree's empty space: a note, a note from a
@@ -163,6 +183,8 @@ final class ShellTreeMenus {
           library: false,
           anchor: menuAnchorAt(position),
         );
+      case searchInFolderAction:
+        searchInFolder?.call(folder);
       case 'exportlibrary':
         await exports.runFolderExport(
           context,

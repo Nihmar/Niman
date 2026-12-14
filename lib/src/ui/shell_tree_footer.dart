@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/ui/indexing_notice.dart';
+import 'package:niman/src/ui/menu_choice_item.dart';
 import 'package:niman/src/ui/new_shell_items.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
@@ -237,14 +238,14 @@ final class TreeSortToggle extends StatelessWidget {
       itemBuilder: (context) => [
         if (view != null && onView != null) ...[
           _menuHeading(context, AppStrings.viewGroup),
-          _choiceItem(
+          menuChoiceItem<Object>(
             context,
             key: const Key('view-list'),
             value: TreeView.list,
             checked: view == TreeView.list,
             label: AppStrings.viewList,
           ),
-          _choiceItem(
+          menuChoiceItem<Object>(
             context,
             key: const Key('view-grid'),
             value: TreeView.grid,
@@ -254,7 +255,7 @@ final class TreeSortToggle extends StatelessWidget {
           menuDivider(context),
         ],
         for (final order in TreeOrder.values)
-          _choiceItem(
+          menuChoiceItem<Object>(
             context,
             key: Key('sort-${order.name}'),
             value: TreeSort.of(order, descending: sort.descending),
@@ -262,14 +263,14 @@ final class TreeSortToggle extends StatelessWidget {
             label: sortOrderLabel(order),
           ),
         menuDivider(context),
-        _choiceItem(
+        menuChoiceItem<Object>(
           context,
           key: const Key('sort-ascending'),
           value: TreeSort.of(sort.order, descending: false),
           checked: !sort.descending,
           label: AppStrings.sortAscending,
         ),
-        _choiceItem(
+        menuChoiceItem<Object>(
           context,
           key: const Key('sort-descending'),
           value: TreeSort.of(sort.order, descending: true),
@@ -292,47 +293,6 @@ final class TreeSortToggle extends StatelessWidget {
           fontSize: 11,
           letterSpacing: 0.8,
           color: Theme.of(context).colorScheme.onSurfaceVariant,
-        ),
-      ),
-    );
-  }
-
-  /// A menu entry with the check leading; [value] is either a [TreeSort]
-  /// or a [TreeView], and the two are told apart by the selection.
-  ///
-  /// A plain item, not a `CheckedPopupMenuItem`: that one draws a
-  /// [ListTile], and a tile keeps its own 48 px whatever height the item
-  /// was given — the sort menu stood twice as tall as the create menu
-  /// beside it because of it (#747). The check is said to a screen reader
-  /// as the checked state the old item carried (#785).
-  PopupMenuItem<Object> _choiceItem(
-    BuildContext context, {
-    required Key key,
-    required Object value,
-    required bool checked,
-    required String label,
-  }) {
-    final theme = Theme.of(context);
-    return menuItem<Object>(
-      context,
-      key: key,
-      value: value,
-      child: Semantics(
-        checked: checked,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // The room of the check a chosen entry wears, taken either way
-            // so the labels line up.
-            SizedBox(
-              width: theme.menuIconSize,
-              child: checked
-                  ? Icon(Icons.check, size: theme.menuIconSize)
-                  : const SizedBox.shrink(),
-            ),
-            SizedBox(width: theme.menuIconGap),
-            Text(label, overflow: TextOverflow.ellipsis),
-          ],
         ),
       ),
     );

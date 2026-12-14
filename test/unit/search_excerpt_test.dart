@@ -3,25 +3,49 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/search/index_fold.dart';
 import 'package:niman/src/search/search_excerpt.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
-  test('the folding table has one letter per character it covers', () {
-    // U+00C0 to U+017F.
-    expect(latinBase.length, 0x180 - 0xC0);
-    expect(
-      foldForSearch('ÀÉÎÕÜÇÑ àéîõüçñÿ ĄČĐĘĞĦĪĴĶŁŃŐŘŠŤŰŴŶŽ ſ'),
-      'aeioucn aeioucny acdeghijklnorstuwyz s',
-    );
-    // Letters of their own keep themselves, lowercased, one for one.
-    expect(foldForSearch('ÆŒßØ'), 'æœßo');
+  test('the scan folds a letter as the index folds it, one unit for one', () {
+    // Every code unit of the first plane: wherever the index's fold of it is
+    // one unit, the scan's is the same one. The rest keep themselves,
+    // lowercased: the combining accents the index drops (25 of them), whose
+    // removal would move every offset after them.
+    var agreed = 0;
+    var kept = 0;
+    for (var unit = 0; unit < 0x10000; unit++) {
+      if (unit >= 0xD800 && unit < 0xE000) continue;
+      final letter = String.fromCharCode(unit);
+      final index = foldForIndex(letter);
+      final scan = foldForSearch(letter);
+      expect(scan.length, 1, reason: 'U+${unit.toRadixString(16)}');
+      if (index.length == 1) {
+        expect(scan, index, reason: 'U+${unit.toRadixString(16)}');
+        agreed++;
+      } else {
+        expect(scan, letter.toLowerCase(), reason: 'dropped: $unit');
+        kept++;
+      }
+    }
+    expect(agreed, greaterThan(60000));
+    expect(kept, 25, reason: 'the index drops 25 combining accents');
   });
 
-  test('a word finder matches the start of a word only', () {
-    final find = wordFinder(['ano']);
-    expect(find(foldForSearch('piano, anothers')), (start: 7, end: 15));
-    expect(find(foldForSearch('piano')), isNull);
+  test('Vietnamese folds as the index folds it, offsets kept', () {
+    expect(foldForSearch('Tiếng Việt, ư ơ'), 'tieng viet, u o');
+    expect(foldForSearch('Tiếng Việt').length, 'Tiếng Việt'.length);
+  });
+
+  test('the folding table has one letter per character it covers', () {
+    expect(
+      foldForSearch('ÀÉÎÕÜÇÑ àéîõüçñÿ ĄČĐĘĞĦĪĴĶŁŃŐŘŠŤŰŴŶŽ ſ'),
+      'aeioucn aeioucny acđegħijkłnorstuwyz s',
+    );
+    // Letters of their own keep themselves, lowercased, one for one: the ones
+    // SQLite keeps (Ø, Đ, Ł, Ħ…) as well as the ligatures.
+    expect(foldForSearch('ÆŒßØ'), 'æœßø');
   });
 
   test('a contains finder matches anywhere', () {

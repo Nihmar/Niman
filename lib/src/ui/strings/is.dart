@@ -1067,14 +1067,81 @@ final class IcelandicStrings extends Strings {
   String get searchModeContains => 'Innifalið';
   @override
   String get searchEmptyHint =>
-      'Skrifa til að leita í bókasafninu, eða key = value til að '
-      'sila að frontmatter';
+      'Skrifaðu til að leita í safninu. Bættu við síum eins og #merki, '
+      'in:mappa eða status:draft; hnappurinn ? sýnir setningafræðina';
   @override
   String get searchTooShortHint => 'Skrifa að minnsta kosti 2 staf';
   @override
   String get searchNoMatches => 'Engar samanburðar';
   @override
   String get searchLoadMore => 'Sýna fleiri';
+  @override
+  String get searchFiltersTooltip => 'Síur';
+  @override
+  String get searchFilterTag => 'Merki';
+  @override
+  String get searchFilterFolder => 'Mappa';
+  @override
+  String get searchFilterModifiedSince => 'Breytt síðan';
+  @override
+  String get searchFilterModifiedBefore => 'Breytt fyrir';
+  @override
+  String get searchFilterCreatedSince => 'Búið til síðan';
+  @override
+  String get searchFilterCreatedBefore => 'Búið til fyrir';
+  @override
+  String get searchFilterHasLinks => 'Er með tengla';
+  @override
+  String get searchFilterType => 'Tegund minnisblaðs';
+  @override
+  String get searchFilterLinksTo => 'Tengir á';
+  @override
+  String get searchOrderRelevance => 'Mikilvægi';
+  @override
+  String get searchHelpTitle => 'Setningafræði leitar';
+  @override
+  String get searchHelpWords =>
+      'Bæði orðin; það síðasta einnig sem upphaf orðs';
+  @override
+  String get searchHelpPhrase => 'Nákvæma setningin';
+  @override
+  String get searchHelpNot => 'Án orðsins';
+  @override
+  String get searchHelpOr => 'Annað hvort (OR með hástöfum)';
+  @override
+  String get searchHelpTag => 'Er með merkið';
+  @override
+  String get searchHelpField =>
+      'Frontmatter-reitur (status = draft virkar líka)';
+  @override
+  String get searchHelpFolder => 'Inni í möppunni';
+  @override
+  String get searchHelpDates =>
+      'Breytt eða búið til: ár, mánuður eða dagur, með > < >= <=';
+  @override
+  String get searchHelpLinks => 'Er með tengil á annað minnisblað';
+  @override
+  String get searchHelpType => 'Minnisblöð af þeirri tegund';
+  @override
+  String get searchHelpLinksTo => 'Minnisblöð sem tengja á minnisblaðið';
+  @override
+  String get searchHelpNotes =>
+      'OR tengir tvö orð eða tvær síur; milli orðs og síu er það bara orðið '
+      'OR. has:task er ekki tiltækt enn: skráin þekkir ekki verkefni.';
+  @override
+  String get searchInFolderAction => 'Leita í þessari möppu';
+  @override
+  String get searchRecentTitle => 'Nýlegar leitir';
+  @override
+  String get searchSavedTitle => 'Vistaðar leitir';
+  @override
+  String get searchRemoveRecent => 'Fjarlægja úr nýlegum leitum';
+  @override
+  String get searchSaveQuery => 'Vista þessa leit';
+  @override
+  String get searchUnsaveQuery => 'Fjarlægja úr vistuðum leitum';
+  @override
+  String get searchSavedMoveToTop => 'Færa efst';
   @override
   String get searchStop => 'Stöðva';
   @override
@@ -1086,6 +1153,24 @@ final class IcelandicStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Verkefni og viðburðir · $count';
   @override
   String searchNotes(int count) => 'Nótur · $count';
+  @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 niðurstaða' : '$count niðurstöður';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ niðurstöður';
+  @override
+  String get searchMatchesFurther => 'Niðurstöður neðar';
+  @override
+  String get searchLookingInIndex => 'Leita í orðum skrárinnar…';
+  @override
+  String get searchInsideWords =>
+      'Engin heil orð fundust — sýni samsvörun innan orða';
+  @override
+  String get searchNoWholeWords => 'Engin heil orð fundust';
+  @override
+  String get searchInsideWordsScan => 'Leita innan orða (les allar glósur)';
+  @override
+  String searchDidYouMean(String text) => 'Áttu við $text?';
   @override
   String searchGoal(String scope) => 'Markmið: $scope';
 

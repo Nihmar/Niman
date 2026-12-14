@@ -28,6 +28,7 @@ import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/lint/lint_rule.dart';
 import 'package:niman/src/opds/catalog/catalog_list.dart';
+import 'package:niman/src/search/saved_search.dart';
 
 /// The bool in [raw], or [fallback] when it is anything else.
 bool _boolOr(Object? raw, bool fallback) => raw is bool ? raw : fallback;
@@ -62,6 +63,14 @@ Set<String> _todoCollapsedSectionsFrom(Object? raw) {
       if (id is String && id.isNotEmpty) id,
   };
 }
+
+/// The non-empty strings of the list in [raw]; none for anything else.
+List<String> _stringsFrom(Object? raw) => raw is List<Object?>
+    ? [
+        for (final entry in raw)
+          if (entry is String && entry.trim().isNotEmpty) entry.trim(),
+      ]
+    : const [];
 
 /// The #72 rules that do not run in this library, by [LintRule.id], out
 /// of the settings file's `lintRulesOff` and `lintRulesOn` lists.
@@ -144,6 +153,8 @@ const Set<String> _knownKeys = {
   'lintRulesOn',
   'treeSort',
   'todoCollapsedSections',
+  'savedSearches',
+  'recentSearches',
   'treeView',
   'linkType',
   'linkUpdate',
@@ -262,6 +273,8 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
     todoCollapsedSections: _todoCollapsedSectionsFrom(
       json['todoCollapsedSections'],
     ),
+    savedSearches: savedSearchesFrom(json['savedSearches']),
+    recentSearches: _stringsFrom(json['recentSearches']),
     // The enum's name is the stored id, as the sort's is: an unknown
     // value reads back as the list view (#727).
     treeView: switch (json['treeView']) {
@@ -401,6 +414,16 @@ Map<String, Object?> libraryConfigToJsonMap(LibraryConfig config) {
   };
   if (config.quickNotePath != null) {
     json['quickNotePath'] = config.quickNotePath;
+  }
+  // Written only once there is one, so a library that never saves a search
+  // keeps its file as it was (#1462).
+  if (config.savedSearches.isNotEmpty) {
+    json['savedSearches'] = [
+      for (final saved in config.savedSearches) saved.toJson(),
+    ];
+  }
+  if (config.recentSearches.isNotEmpty) {
+    json['recentSearches'] = config.recentSearches;
   }
   if (config.spellDictionaries.isNotEmpty) {
     json['spellDictionaries'] = config.spellDictionaries;

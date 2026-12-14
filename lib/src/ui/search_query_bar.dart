@@ -1,10 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/library/session.dart';
+import 'package:niman/src/search/query/search_order.dart';
+import 'package:niman/src/search/query/search_query.dart';
+import 'package:niman/src/ui/search_filter_chips.dart';
+import 'package:niman/src/ui/search_filters_button.dart';
+import 'package:niman/src/ui/search_help_dialog.dart';
+import 'package:niman/src/ui/search_order_button.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The top of the Search screen: the query box with its Clear and, where
 /// a pointer aims, its Words/Contains toggle (#712), the row under it
-/// with the segmented mode, Replace and Tags, and the replace panel when
-/// replace mode is on.
+/// with the segmented mode, the order (#1506), the Filters and the help
+/// (#1502), Replace and Tags, the chips of the filters in the box, and the
+/// replace panel when replace mode is on.
 final class SearchQueryBar extends StatelessWidget {
   /// Creates the bar over [query].
   const new({
@@ -12,7 +20,10 @@ final class SearchQueryBar extends StatelessWidget {
     required this.focusNode,
     required this.dense,
     required this.contains,
-    required this.fieldMode,
+    required this.session,
+    required this.filters,
+    required this.onAddFilter,
+    required this.onRemoveFilter,
     required this.canReplace,
     required this.onSubmitted,
     required this.onClear,
@@ -20,6 +31,9 @@ final class SearchQueryBar extends StatelessWidget {
     required this.onReplace,
     required this.onOpenTags,
     required this.panel,
+    required this.order,
+    required this.onOrder,
+    this.save,
     super.key,
   });
 
@@ -36,8 +50,18 @@ final class SearchQueryBar extends StatelessWidget {
   /// Whether the search is a contains scan rather than whole words.
   final bool contains;
 
-  /// Whether the box holds a `key = value` filter.
-  final bool fieldMode;
+  /// The open library, for what the Filters menu picks from.
+  final LibrarySession session;
+
+  /// The filters in the box: chips under the row, and the field's icon
+  /// says the box is filtering.
+  final List<QueryFilter> filters;
+
+  /// Adds the text of a filter to the box.
+  final ValueChanged<String> onAddFilter;
+
+  /// Takes a filter out of the box.
+  final void Function(QueryFilter filter) onRemoveFilter;
 
   /// Whether the Replace button shows.
   final bool canReplace;
@@ -60,8 +84,27 @@ final class SearchQueryBar extends StatelessWidget {
   /// The replace panel under the row, or null outside replace mode.
   final Widget? panel;
 
+  /// The order of the results.
+  final SearchOrder order;
+
+  /// Puts the results in another order; null while they can be in one only.
+  final ValueChanged<SearchOrder>? onOrder;
+
+  /// The button that saves the query (#1462), after the Filters and the help
+  /// wherever they are; null shows none.
+  final Widget? save;
+
   @override
   Widget build(BuildContext context) {
+    // The Filters menu, the help and the bookmark of a saved search (#1462):
+    // in the row after Replace where a pointer aims, in the field itself on a
+    // phone, where the row has no room — and the help is in the Filters menu,
+    // to leave the field room for the text.
+    final tools = [
+      SearchFiltersButton(session: session, onAdd: onAddFilter, help: !dense),
+      if (dense) const SearchHelpButton(),
+      ?save,
+    ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
       child: Column(
@@ -79,9 +122,9 @@ final class SearchQueryBar extends StatelessWidget {
               // The icon says which of the two the box is doing, so a
               // filter that matched is visible before the results are.
               prefixIcon: Icon(
-                fieldMode ? Icons.filter_alt_outlined : Icons.search,
+                filters.isNotEmpty ? Icons.filter_alt_outlined : Icons.search,
               ),
-              suffixIcon: dense || query.text.isNotEmpty
+              suffixIcon: dense || query.text.isNotEmpty || tools.isNotEmpty
                   ? Row(
                       mainAxisSize: MainAxisSize.min,
                       // The row is anchored at the field's end and
@@ -96,9 +139,10 @@ final class SearchQueryBar extends StatelessWidget {
                           IconButton(
                             key: const Key('search-clear'),
                             icon: const Icon(Icons.close),
-                            visualDensity: dense ? VisualDensity.compact : null,
+                            visualDensity: VisualDensity.compact,
                             onPressed: onClear,
                           ),
+                        if (!dense) ...tools,
                         if (dense) _modeToggle(),
                       ],
                     )
@@ -112,31 +156,17 @@ final class SearchQueryBar extends StatelessWidget {
             children: [
               // Words or contains is a toggle inside the field where a
               // pointer aims (#712); a phone keeps the segmented row.
-              if (!dense)
-                SegmentedButton<bool>(
-                  key: const Key('search-mode'),
-                  segments: [
-                    ButtonSegment(
-                      value: false,
-                      label: Text(AppStrings.searchModeWords),
-                    ),
-                    ButtonSegment(
-                      value: true,
-                      label: Text(AppStrings.searchModeContains),
-                    ),
-                  ],
-                  selected: {contains},
-                  onSelectionChanged: (selection) =>
-                      onContainsChanged(selection.single),
-                  showSelectedIcon: false,
-                  style: const ButtonStyle(
-                    visualDensity: VisualDensity.compact,
-                  ),
-                ),
-              const Spacer(),
-              // Compact so the row stays inside a phone's width with
-              // the replace button showing: at standard density it
-              // overflows by a few pixels at 390 px.
+              // It takes what the buttons leave: its two words are cut before
+              // the row is wider than a narrow phone.
+              Expanded(
+                child: dense
+                    ? const SizedBox.shrink()
+                    : Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: _modeSwitch(),
+                      ),
+              ),
+              SearchOrderButton(order: order, onChanged: onOrder),
               if (canReplace)
                 IconButton(
                   key: const Key('search-replace'),
@@ -147,6 +177,7 @@ final class SearchQueryBar extends StatelessWidget {
                   ),
                   onPressed: onReplace,
                 ),
+              if (dense) ...tools,
               if (onOpenTags != null)
                 IconButton(
                   key: const Key('open-tags'),
@@ -159,11 +190,31 @@ final class SearchQueryBar extends StatelessWidget {
                 ),
             ],
           ),
+          SearchFilterChips(filters: filters, onRemove: onRemoveFilter),
           ?panel,
         ],
       ),
     );
   }
+
+  /// Words/contains as a segmented button, on a phone.
+  Widget _modeSwitch() => SegmentedButton<bool>(
+    key: const Key('search-mode'),
+    segments: [
+      for (final (value, label) in [
+        (false, AppStrings.searchModeWords),
+        (true, AppStrings.searchModeContains),
+      ])
+        ButtonSegment(
+          value: value,
+          label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+        ),
+    ],
+    selected: {contains},
+    onSelectionChanged: (selection) => onContainsChanged(selection.single),
+    showSelectedIcon: false,
+    style: const ButtonStyle(visualDensity: VisualDensity.compact),
+  );
 
   /// Words/contains as a toggle in the query field, where a pointer aims
   /// (#712): selected means contains, unselected means whole words.

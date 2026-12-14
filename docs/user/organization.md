@@ -185,7 +185,7 @@ note that starts with `---` and has no such line is not frontmatter: the
 `---` is a horizontal rule and the rest is the note, drawn and exported. A
 `---` at the start of a quote, a list item or a callout is a rule too.
 
-Any key is stored and filterable (`key = value` in search). Keys the app
+Any key is stored and filterable (`status:draft` or `status = draft` in search). Keys the app
 acts on: `title`, `tags`, `date`, `pinned`, `aliases`, `type` (`list`
 shows the checklist, `shopping-list` the same with a quantity per item,
 `audio` shows the recordings, `slides` shows a deck, `kanban` shows a
@@ -453,6 +453,10 @@ What does not ask the rule, because it already says where:
   instead of where the setting says, with the content it always starts
   from. The list note, the journal and a capture keep folders of their
   own, so none of them is on a folder's menu.
+- **Search in this folder** (#1462), in the same menu and in the grid's menu
+  on empty space inside a folder, opens Search with `in:<folder> ` in the box
+  (see [search](search.md#search-in-a-folder)); it is not a way to make
+  anything, and it follows the Search feature.
 - A link that names a path (`[[Sub/Foo]]`), a template whose frontmatter
   names its `folder`, a Home action's own folder, and the folder picked in
   a capture.

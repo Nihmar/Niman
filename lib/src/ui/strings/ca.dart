@@ -1077,14 +1077,82 @@ final class CatalanStrings extends Strings {
   String get searchModeContains => 'Conté';
   @override
   String get searchEmptyHint =>
-      'Escriu per buscar a la biblioteca, o clau = valor per filtrar per '
-      'frontmatter';
+      'Escriu per cercar a la biblioteca. Afegeix filtres com #etiqueta, '
+      'in:carpeta o status:draft; el botó ? mostra la sintaxi';
   @override
   String get searchTooShortHint => 'Escriu com a mínim 2 caràcters';
   @override
   String get searchNoMatches => 'Cap coincidència';
   @override
   String get searchLoadMore => 'Mostra més';
+  @override
+  String get searchFiltersTooltip => 'Filtres';
+  @override
+  String get searchFilterTag => 'Etiqueta';
+  @override
+  String get searchFilterFolder => 'Carpeta';
+  @override
+  String get searchFilterModifiedSince => 'Modificada des de';
+  @override
+  String get searchFilterModifiedBefore => 'Modificada abans de';
+  @override
+  String get searchFilterCreatedSince => 'Creada des de';
+  @override
+  String get searchFilterCreatedBefore => 'Creada abans de';
+  @override
+  String get searchFilterHasLinks => 'Té enllaços';
+  @override
+  String get searchFilterType => 'Tipus de nota';
+  @override
+  String get searchFilterLinksTo => 'Enllaça a';
+  @override
+  String get searchOrderRelevance => 'Rellevància';
+  @override
+  String get searchHelpTitle => 'Sintaxi de cerca';
+  @override
+  String get searchHelpWords =>
+      "Les dues paraules; l'última també com a inici de paraula";
+  @override
+  String get searchHelpPhrase => 'La frase exacta';
+  @override
+  String get searchHelpNot => 'Sense la paraula';
+  @override
+  String get searchHelpOr => "L'una o l'altra (OR en majúscules)";
+  @override
+  String get searchHelpTag => "Té l'etiqueta";
+  @override
+  String get searchHelpField =>
+      'Camp del frontmatter (també val status = draft)';
+  @override
+  String get searchHelpFolder => 'Dins la carpeta';
+  @override
+  String get searchHelpDates =>
+      'Modificada o creada: un any, un mes o un dia, amb > < >= <=';
+  @override
+  String get searchHelpLinks => 'Té un enllaç a una altra nota';
+  @override
+  String get searchHelpType => "Notes d'aquest tipus";
+  @override
+  String get searchHelpLinksTo => 'Notes que enllacen a la nota';
+  @override
+  String get searchHelpNotes =>
+      'OR uneix dues paraules o dos filtres; entre una paraula i un filtre és '
+      "només la paraula OR. has:task encara no està disponible: l'índex no "
+      'coneix les tasques.';
+  @override
+  String get searchInFolderAction => 'Cerca en aquesta carpeta';
+  @override
+  String get searchRecentTitle => 'Cerques recents';
+  @override
+  String get searchSavedTitle => 'Cerques desades';
+  @override
+  String get searchRemoveRecent => 'Elimina de les cerques recents';
+  @override
+  String get searchSaveQuery => 'Desa aquesta cerca';
+  @override
+  String get searchUnsaveQuery => 'Elimina de les cerques desades';
+  @override
+  String get searchSavedMoveToTop => 'Mou al capdamunt';
   @override
   String get searchStop => 'Atura';
   @override
@@ -1097,6 +1165,26 @@ final class CatalanStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Tasques i esdeveniments · $count';
   @override
   String searchNotes(int count) => 'Notes · $count';
+  @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 coincidència' : '$count coincidències';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ coincidències';
+  @override
+  String get searchMatchesFurther => 'Coincidències més endavant';
+  @override
+  String get searchLookingInIndex => "Cercant entre les paraules de l'índex…";
+  @override
+  String get searchInsideWords =>
+      "No s'han trobat paraules senceres: es mostren coincidències "
+      'dins de paraules';
+  @override
+  String get searchNoWholeWords => "No s'han trobat paraules senceres";
+  @override
+  String get searchInsideWordsScan =>
+      'Cerca dins de paraules (llegeix totes les notes)';
+  @override
+  String searchDidYouMean(String text) => 'Volíeu dir $text?';
   @override
   String searchGoal(String scope) => 'Objectiu $scope';
 

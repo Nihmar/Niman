@@ -93,7 +93,10 @@ final class ShellTabBodies {
     required this.context,
     required this.update,
     required this.mounted,
-  });
+  }) {
+    // The folder menus ask the tab that holds Search to search in a folder.
+    treeMenus.searchInFolder = searchInFolder;
+  }
 
   /// The open library.
   final LibrarySession controller;
@@ -313,6 +316,14 @@ final class ShellTabBodies {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted()) _searchCommands.focus();
     });
+  }
+
+  /// Shows Search with the `in:` of [folder] typed in and the caret after
+  /// it (#1462): a folder menu's *Search in this folder*. A wide window
+  /// shows the sidebar the search lives in.
+  void searchInFolder(String folder) {
+    _showSearch(SearchRequest.inFolder(folder));
+    if (wide()) selection.showSidebar();
   }
 
   /// What the Home asks Search to show (#535).

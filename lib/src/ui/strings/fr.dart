@@ -1086,14 +1086,82 @@ final class FrenchStrings extends Strings {
   String get searchModeContains => 'Contient';
   @override
   String get searchEmptyHint =>
-      'Saisissez pour chercher dans la bibliothèque, ou clé = valeur pour '
-      'filtrer par frontmatter';
+      'Saisissez pour chercher dans la bibliothèque. Ajoutez des filtres comme '
+      '#tag, in:dossier ou status:draft ; le bouton ? montre la syntaxe';
   @override
   String get searchTooShortHint => 'Saisissez au moins 2 caractères';
   @override
   String get searchNoMatches => 'Aucun résultat';
   @override
   String get searchLoadMore => 'Afficher plus';
+  @override
+  String get searchFiltersTooltip => 'Filtres';
+  @override
+  String get searchFilterTag => 'Étiquette';
+  @override
+  String get searchFilterFolder => 'Dossier';
+  @override
+  String get searchFilterModifiedSince => 'Modifiée depuis';
+  @override
+  String get searchFilterModifiedBefore => 'Modifiée avant';
+  @override
+  String get searchFilterCreatedSince => 'Créée depuis';
+  @override
+  String get searchFilterCreatedBefore => 'Créée avant';
+  @override
+  String get searchFilterHasLinks => 'A des liens';
+  @override
+  String get searchFilterType => 'Type de note';
+  @override
+  String get searchFilterLinksTo => 'Pointe vers';
+  @override
+  String get searchOrderRelevance => 'Pertinence';
+  @override
+  String get searchHelpTitle => 'Syntaxe de recherche';
+  @override
+  String get searchHelpWords =>
+      'Les deux mots ; le dernier aussi comme début de mot';
+  @override
+  String get searchHelpPhrase => "L'expression exacte";
+  @override
+  String get searchHelpNot => 'Sans le mot';
+  @override
+  String get searchHelpOr => "L'un ou l'autre (OR en majuscules)";
+  @override
+  String get searchHelpTag => "A l'étiquette";
+  @override
+  String get searchHelpField =>
+      'Champ du frontmatter (status = draft marche aussi)';
+  @override
+  String get searchHelpFolder => 'Dans le dossier';
+  @override
+  String get searchHelpDates =>
+      'Modifiée ou créée : année, mois ou jour, avec > < >= <=';
+  @override
+  String get searchHelpLinks => 'A un lien vers une autre note';
+  @override
+  String get searchHelpType => 'Notes de ce type';
+  @override
+  String get searchHelpLinksTo => 'Notes qui pointent vers la note';
+  @override
+  String get searchHelpNotes =>
+      "OR relie deux mots ou deux filtres ; entre un mot et un filtre, c'est "
+      "simplement le mot OR. has:task n'est pas encore disponible : l'index ne "
+      'connaît pas les tâches.';
+  @override
+  String get searchInFolderAction => 'Rechercher dans ce dossier';
+  @override
+  String get searchRecentTitle => 'Recherches récentes';
+  @override
+  String get searchSavedTitle => 'Recherches enregistrées';
+  @override
+  String get searchRemoveRecent => 'Retirer des recherches récentes';
+  @override
+  String get searchSaveQuery => 'Enregistrer cette recherche';
+  @override
+  String get searchUnsaveQuery => 'Retirer des recherches enregistrées';
+  @override
+  String get searchSavedMoveToTop => 'Déplacer en haut';
   @override
   String get searchStop => 'Arrêter';
   @override
@@ -1106,6 +1174,25 @@ final class FrenchStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Tâches et événements · $count';
   @override
   String searchNotes(int count) => 'Notes · $count';
+  @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 occurrence' : '$count occurrences';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ occurrences';
+  @override
+  String get searchMatchesFurther => 'Occurrences plus loin';
+  @override
+  String get searchLookingInIndex => "Recherche dans les mots de l'index…";
+  @override
+  String get searchInsideWords =>
+      "Aucun mot entier trouvé — résultats à l'intérieur des mots";
+  @override
+  String get searchNoWholeWords => 'Aucun mot entier trouvé';
+  @override
+  String get searchInsideWordsScan =>
+      "Chercher à l'intérieur des mots (lit toutes les notes)";
+  @override
+  String searchDidYouMean(String text) => 'Vouliez-vous dire $text\u00A0?';
   @override
   String searchGoal(String scope) => 'Objectif $scope';
 

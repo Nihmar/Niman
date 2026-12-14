@@ -1069,14 +1069,80 @@ final class LithuanianStrings extends Strings {
   String get searchModeContains => 'Turi';
   @override
   String get searchEmptyHint =>
-      'Rašykite, kad ieškotumėte bibliotekoje, arba raktas = vertė, kad '
-      'filtruotumėte pagal metaduomenis';
+      'Rašykite, kad ieškotumėte bibliotekoje. Pridėkite filtrų, pvz., #žyma, '
+      'in:aplankas ar status:draft; mygtukas ? rodo sintaksę';
   @override
   String get searchTooShortHint => 'Rašykite bent 2 simbolius';
   @override
   String get searchNoMatches => 'Rezultatų nėra';
   @override
   String get searchLoadMore => 'Rodyti daugiau';
+  @override
+  String get searchFiltersTooltip => 'Filtrai';
+  @override
+  String get searchFilterTag => 'Žyma';
+  @override
+  String get searchFilterFolder => 'Aplankas';
+  @override
+  String get searchFilterModifiedSince => 'Pakeista nuo';
+  @override
+  String get searchFilterModifiedBefore => 'Pakeista iki';
+  @override
+  String get searchFilterCreatedSince => 'Sukurta nuo';
+  @override
+  String get searchFilterCreatedBefore => 'Sukurta iki';
+  @override
+  String get searchFilterHasLinks => 'Turi nuorodų';
+  @override
+  String get searchFilterType => 'Užrašo tipas';
+  @override
+  String get searchFilterLinksTo => 'Nurodo į';
+  @override
+  String get searchOrderRelevance => 'Aktualumas';
+  @override
+  String get searchHelpTitle => 'Paieškos sintaksė';
+  @override
+  String get searchHelpWords =>
+      'Abu žodžiai; paskutinis ir kaip žodžio pradžia';
+  @override
+  String get searchHelpPhrase => 'Tiksli frazė';
+  @override
+  String get searchHelpNot => 'Be žodžio';
+  @override
+  String get searchHelpOr => 'Vienas arba kitas (OR didžiosiomis)';
+  @override
+  String get searchHelpTag => 'Turi žymą';
+  @override
+  String get searchHelpField => 'Frontmatter laukas (tinka ir status = draft)';
+  @override
+  String get searchHelpFolder => 'Aplanko viduje';
+  @override
+  String get searchHelpDates =>
+      'Pakeista arba sukurta: metai, mėnuo ar diena, su > < >= <=';
+  @override
+  String get searchHelpLinks => 'Turi nuorodą į kitą užrašą';
+  @override
+  String get searchHelpType => 'Šio tipo užrašai';
+  @override
+  String get searchHelpLinksTo => 'Užrašai, nurodantys į užrašą';
+  @override
+  String get searchHelpNotes =>
+      'OR sujungia du žodžius arba du filtrus; tarp žodžio ir filtro tai tik '
+      'žodis OR. has:task dar nėra: indeksas nežino užduočių.';
+  @override
+  String get searchInFolderAction => 'Ieškoti šiame aplanke';
+  @override
+  String get searchRecentTitle => 'Naujausios paieškos';
+  @override
+  String get searchSavedTitle => 'Išsaugotos paieškos';
+  @override
+  String get searchRemoveRecent => 'Pašalinti iš naujausių paieškų';
+  @override
+  String get searchSaveQuery => 'Išsaugoti šią paiešką';
+  @override
+  String get searchUnsaveQuery => 'Pašalinti iš išsaugotų paieškų';
+  @override
+  String get searchSavedMoveToTop => 'Perkelti į viršų';
   @override
   String get searchStop => 'Stabdyti';
   @override
@@ -1089,6 +1155,24 @@ final class LithuanianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Užduotys ir įvykiai · $count';
   @override
   String searchNotes(int count) => 'Užrašai · $count';
+  @override
+  String searchMatches(int count) => 'Atitikmenys: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Atitikmenys: $count+';
+  @override
+  String get searchMatchesFurther => 'Atitikmenys toliau';
+  @override
+  String get searchLookingInIndex => 'Ieškoma indekso žodžiuose…';
+  @override
+  String get searchInsideWords =>
+      'Sveikų žodžių nerasta — rodomi atitikmenys žodžių viduje';
+  @override
+  String get searchNoWholeWords => 'Sveikų žodžių nerasta';
+  @override
+  String get searchInsideWordsScan =>
+      'Ieškoti žodžių viduje (perskaito visas pastabas)';
+  @override
+  String searchDidYouMean(String text) => 'Ar turėjote omenyje $text?';
   @override
   String searchGoal(String scope) => 'Tikslas: $scope';
 

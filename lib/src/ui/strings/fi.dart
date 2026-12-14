@@ -1073,14 +1073,81 @@ final class FinnishStrings extends Strings {
   String get searchModeContains => 'Sisältää';
   @override
   String get searchEmptyHint =>
-      'Kirjoita etsiäksesi kirjastosta, tai avain = arvo suodatukseksi '
-      'frontmatterin mukaan';
+      'Kirjoita hakeaksesi kirjastosta. Lisää suodattimia, kuten #tunniste, '
+      'in:kansio tai status:draft; ?-painike näyttää syntaksin';
   @override
   String get searchTooShortHint => 'Kirjoita vähintään 2 merkkiä';
   @override
   String get searchNoMatches => 'Ei osumia';
   @override
   String get searchLoadMore => 'Näytä lisää';
+  @override
+  String get searchFiltersTooltip => 'Suodattimet';
+  @override
+  String get searchFilterTag => 'Tunniste';
+  @override
+  String get searchFilterFolder => 'Kansio';
+  @override
+  String get searchFilterModifiedSince => 'Muokattu jälkeen';
+  @override
+  String get searchFilterModifiedBefore => 'Muokattu ennen';
+  @override
+  String get searchFilterCreatedSince => 'Luotu jälkeen';
+  @override
+  String get searchFilterCreatedBefore => 'Luotu ennen';
+  @override
+  String get searchFilterHasLinks => 'Sisältää linkkejä';
+  @override
+  String get searchFilterType => 'Muistiinpanon tyyppi';
+  @override
+  String get searchFilterLinksTo => 'Linkittää kohteeseen';
+  @override
+  String get searchOrderRelevance => 'Osuvuus';
+  @override
+  String get searchHelpTitle => 'Hakusyntaksi';
+  @override
+  String get searchHelpWords => 'Molemmat sanat; viimeinen myös sanan alkuna';
+  @override
+  String get searchHelpPhrase => 'Tarkka lause';
+  @override
+  String get searchHelpNot => 'Ilman sanaa';
+  @override
+  String get searchHelpOr => 'Jompikumpi (OR isoilla kirjaimilla)';
+  @override
+  String get searchHelpTag => 'Sisältää tunnisteen';
+  @override
+  String get searchHelpField => 'Frontmatter-kenttä (myös status = draft käy)';
+  @override
+  String get searchHelpFolder => 'Kansion sisällä';
+  @override
+  String get searchHelpDates =>
+      'Muokattu tai luotu: vuosi, kuukausi tai päivä, merkeillä > < >= <=';
+  @override
+  String get searchHelpLinks => 'Sisältää linkin toiseen muistiinpanoon';
+  @override
+  String get searchHelpType => 'Tämän tyyppiset muistiinpanot';
+  @override
+  String get searchHelpLinksTo =>
+      'Muistiinpanot, jotka linkittävät muistiinpanoon';
+  @override
+  String get searchHelpNotes =>
+      'OR yhdistää kaksi sanaa tai kaksi suodatinta; sanan ja suodattimen '
+      'välissä se on vain sana OR. has:task ei ole vielä käytettävissä: '
+      'hakemisto ei tunne tehtäviä.';
+  @override
+  String get searchInFolderAction => 'Hae tästä kansiosta';
+  @override
+  String get searchRecentTitle => 'Viimeisimmät haut';
+  @override
+  String get searchSavedTitle => 'Tallennetut haut';
+  @override
+  String get searchRemoveRecent => 'Poista viimeisimmistä hauista';
+  @override
+  String get searchSaveQuery => 'Tallenna tämä haku';
+  @override
+  String get searchUnsaveQuery => 'Poista tallennetuista hauista';
+  @override
+  String get searchSavedMoveToTop => 'Siirrä ylimmäksi';
   @override
   String get searchStop => 'Pysäytä';
   @override
@@ -1093,6 +1160,24 @@ final class FinnishStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Tehtävät ja tapahtumat · $count';
   @override
   String searchNotes(int count) => 'Muistiinpanot · $count';
+  @override
+  String searchMatches(int count) => count == 1 ? '1 osuma' : '$count osumaa';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ osumaa';
+  @override
+  String get searchMatchesFurther => 'Osumia myöhemmin';
+  @override
+  String get searchLookingInIndex => 'Haetaan hakemiston sanoista…';
+  @override
+  String get searchInsideWords =>
+      'Kokonaisia sanoja ei löytynyt — näytetään osumat sanojen sisältä';
+  @override
+  String get searchNoWholeWords => 'Kokonaisia sanoja ei löytynyt';
+  @override
+  String get searchInsideWordsScan =>
+      'Hae sanojen sisältä (lukee kaikki muistiinpanot)';
+  @override
+  String searchDidYouMean(String text) => 'Tarkoititko $text?';
   @override
   String searchGoal(String scope) => 'Tavoite: $scope';
 

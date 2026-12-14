@@ -1067,14 +1067,80 @@ final class BelarusianStrings extends Strings {
   String get searchModeContains => 'Змяшчае';
   @override
   String get searchEmptyHint =>
-      'Напішыце, каб шукаць у бібліятэцы, або ключ = значэнне, каб '
-      'фільтраваць па метаданных';
+      'Увядзіце, каб шукаць у бібліятэцы. Дадайце фільтры, напрыклад #метка, '
+      'in:папка або status:draft; кнопка ? паказвае сінтаксіс';
   @override
   String get searchTooShortHint => 'Увядзіце прынамсі 2 сімвалы';
   @override
   String get searchNoMatches => 'Няма вынікаў';
   @override
   String get searchLoadMore => 'Паказаць яшчэ';
+  @override
+  String get searchFiltersTooltip => 'Фільтры';
+  @override
+  String get searchFilterTag => 'Метка';
+  @override
+  String get searchFilterFolder => 'Папка';
+  @override
+  String get searchFilterModifiedSince => 'Зменена з';
+  @override
+  String get searchFilterModifiedBefore => 'Зменена да';
+  @override
+  String get searchFilterCreatedSince => 'Створана з';
+  @override
+  String get searchFilterCreatedBefore => 'Створана да';
+  @override
+  String get searchFilterHasLinks => 'Мае спасылкі';
+  @override
+  String get searchFilterType => 'Тып нататкі';
+  @override
+  String get searchFilterLinksTo => 'Спасылаецца на';
+  @override
+  String get searchOrderRelevance => 'Рэлевантнасць';
+  @override
+  String get searchHelpTitle => 'Сінтаксіс пошуку';
+  @override
+  String get searchHelpWords => 'Абодва словы; апошняе і як пачатак слова';
+  @override
+  String get searchHelpPhrase => 'Дакладная фраза';
+  @override
+  String get searchHelpNot => 'Без слова';
+  @override
+  String get searchHelpOr => 'Адно або другое (OR вялікімі літарамі)';
+  @override
+  String get searchHelpTag => 'Мае метку';
+  @override
+  String get searchHelpField =>
+      'Поле frontmatter (падыходзіць і status = draft)';
+  @override
+  String get searchHelpFolder => 'Унутры папкі';
+  @override
+  String get searchHelpDates =>
+      'Зменена або створана: год, месяц або дзень, з > < >= <=';
+  @override
+  String get searchHelpLinks => 'Мае спасылку на іншую нататку';
+  @override
+  String get searchHelpType => 'Нататкі такога тыпу';
+  @override
+  String get searchHelpLinksTo => 'Нататкі, якія спасылаюцца на нататку';
+  @override
+  String get searchHelpNotes =>
+      'OR злучае два словы або два фільтры; паміж словам і фільтрам гэта '
+      'проста слова OR. has:task пакуль недаступны: індэкс не ведае задач.';
+  @override
+  String get searchInFolderAction => 'Шукаць у гэтай папцы';
+  @override
+  String get searchRecentTitle => 'Нядаўнія пошукі';
+  @override
+  String get searchSavedTitle => 'Захаваныя пошукі';
+  @override
+  String get searchRemoveRecent => 'Выдаліць з нядаўніх пошукаў';
+  @override
+  String get searchSaveQuery => 'Захаваць гэты пошук';
+  @override
+  String get searchUnsaveQuery => 'Выдаліць з захаваных пошукаў';
+  @override
+  String get searchSavedMoveToTop => 'Перамясціць угару';
   @override
   String get searchStop => 'Спыніць';
   @override
@@ -1086,6 +1152,23 @@ final class BelarusianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Задачы і падзеі · $count';
   @override
   String searchNotes(int count) => 'Нататкі · $count';
+  @override
+  String searchMatches(int count) => 'Супадзенні: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Супадзенні: $count+';
+  @override
+  String get searchMatchesFurther => 'Супадзенні далей';
+  @override
+  String get searchLookingInIndex => 'Пошук па словах індэкса…';
+  @override
+  String get searchInsideWords =>
+      'Цэлых слоў не знойдзена — паказаны супадзенні ўнутры слоў';
+  @override
+  String get searchNoWholeWords => 'Цэлых слоў не знойдзена';
+  @override
+  String get searchInsideWordsScan => 'Шукаць унутры слоў (чытае ўсе нататкі)';
+  @override
+  String searchDidYouMean(String text) => 'Магчыма, вы мелі на ўвазе $text?';
   @override
   String searchGoal(String scope) => 'Мэта: $scope';
 

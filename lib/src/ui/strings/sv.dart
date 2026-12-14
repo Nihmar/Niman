@@ -1072,14 +1072,82 @@ final class SwedishStrings extends Strings {
   String get searchModeContains => 'Innehåller';
   @override
   String get searchEmptyHint =>
-      'Skriv för att söka i biblioteket, eller nyckel = värde för att '
-      'filtrera på frontmatter';
+      'Skriv för att söka i biblioteket. Lägg till filter som #tagg, in:mapp '
+      'eller status:draft; knappen ? visar syntaxen';
   @override
   String get searchTooShortHint => 'Skriv minst 2 tecken';
   @override
   String get searchNoMatches => 'Inga träffar';
   @override
   String get searchLoadMore => 'Visa mer';
+  @override
+  String get searchFiltersTooltip => 'Filter';
+  @override
+  String get searchFilterTag => 'Tagg';
+  @override
+  String get searchFilterFolder => 'Mapp';
+  @override
+  String get searchFilterModifiedSince => 'Ändrad sedan';
+  @override
+  String get searchFilterModifiedBefore => 'Ändrad före';
+  @override
+  String get searchFilterCreatedSince => 'Skapad sedan';
+  @override
+  String get searchFilterCreatedBefore => 'Skapad före';
+  @override
+  String get searchFilterHasLinks => 'Har länkar';
+  @override
+  String get searchFilterType => 'Anteckningstyp';
+  @override
+  String get searchFilterLinksTo => 'Länkar till';
+  @override
+  String get searchOrderRelevance => 'Relevans';
+  @override
+  String get searchHelpTitle => 'Söksyntax';
+  @override
+  String get searchHelpWords =>
+      'Båda orden; det sista också som början på ett ord';
+  @override
+  String get searchHelpPhrase => 'Den exakta frasen';
+  @override
+  String get searchHelpNot => 'Utan ordet';
+  @override
+  String get searchHelpOr => 'Det ena eller det andra (OR med versaler)';
+  @override
+  String get searchHelpTag => 'Har taggen';
+  @override
+  String get searchHelpField =>
+      'Frontmatter-fält (status = draft fungerar också)';
+  @override
+  String get searchHelpFolder => 'I mappen';
+  @override
+  String get searchHelpDates =>
+      'Ändrad eller skapad: ett år, en månad eller en dag, med > < >= <=';
+  @override
+  String get searchHelpLinks => 'Har en länk till en annan anteckning';
+  @override
+  String get searchHelpType => 'Anteckningar av den typen';
+  @override
+  String get searchHelpLinksTo => 'Anteckningar som länkar till anteckningen';
+  @override
+  String get searchHelpNotes =>
+      'OR förenar två ord eller två filter; mellan ett ord och ett filter är '
+      'det bara ordet OR. has:task finns inte än: indexet känner inte till '
+      'uppgifter.';
+  @override
+  String get searchInFolderAction => 'Sök i den här mappen';
+  @override
+  String get searchRecentTitle => 'Senaste sökningar';
+  @override
+  String get searchSavedTitle => 'Sparade sökningar';
+  @override
+  String get searchRemoveRecent => 'Ta bort från senaste sökningar';
+  @override
+  String get searchSaveQuery => 'Spara den här sökningen';
+  @override
+  String get searchUnsaveQuery => 'Ta bort från sparade sökningar';
+  @override
+  String get searchSavedMoveToTop => 'Flytta högst upp';
   @override
   String get searchStop => 'Stoppa';
   @override
@@ -1092,6 +1160,23 @@ final class SwedishStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Uppgifter och händelser · $count';
   @override
   String searchNotes(int count) => 'Anteckningar · $count';
+  @override
+  String searchMatches(int count) => count == 1 ? '1 träff' : '$count träffar';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ träffar';
+  @override
+  String get searchMatchesFurther => 'Träffar längre fram';
+  @override
+  String get searchLookingInIndex => 'Söker bland indexets ord…';
+  @override
+  String get searchInsideWords =>
+      'Inga hela ord hittades — visar träffar inuti ord';
+  @override
+  String get searchNoWholeWords => 'Inga hela ord hittades';
+  @override
+  String get searchInsideWordsScan => 'Sök inuti ord (läser alla anteckningar)';
+  @override
+  String searchDidYouMean(String text) => 'Menade du $text?';
   @override
   String searchGoal(String scope) => 'Mål: $scope';
 
