@@ -95,6 +95,31 @@ void main() {
       expect(latin, contains('&#26085;&#26412;'));
       expect(chapterOf('', bytes: result.bytes).markdown, contains('日本'));
     });
+
+    test('a quote typed in a Latin-1 book is no control character', () {
+      const source =
+          '<?xml version="1.0" encoding="iso-8859-1"?><html><body>'
+          '<p>uno \u0093due\u0094</p><p>caf\u00E9</p></body></html>';
+      final bytes = source.codeUnits;
+      final book = chapterOf('', bytes: bytes);
+      expect(book.markdown, 'uno “due”\n\ncafé');
+      final result = writeChecked(
+        book,
+        book.markdown.replaceFirst('café', 'l’é “x” €'),
+      );
+      // The bytes the file has stay, and are written again; those it does not
+      // have are references: ISO-8859-1 has no such characters.
+      expect(result.bytes.where((b) => b >= 0x80 && b <= 0x9F), [
+        0x93,
+        0x94,
+        0x93,
+        0x94,
+      ]);
+      expect(
+        latin1.decode(result.bytes),
+        contains('l&#8217;\u00E9 \u0093x\u0094 &#8364;'),
+      );
+    });
   });
 
   group('line endings and spaces', () {

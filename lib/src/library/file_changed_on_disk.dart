@@ -1,4 +1,4 @@
-/// A file a operation was about to replace is not the one it was told of.
+/// A file an operation was about to replace is not the one it was told of.
 library;
 
 /// The file at [path] was changed by something else — a sync, another
