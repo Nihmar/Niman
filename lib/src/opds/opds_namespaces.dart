@@ -18,6 +18,10 @@ abstract final class OpdsNamespaces {
   /// OpenSearch: totals and the search description.
   static const String openSearch = 'http://a9.com/-/spec/opensearch/1.1/';
 
+  /// OPDS-PSE, the Page Streaming Extension: the `count` and the `lastRead`
+  /// of a stream link (#1526).
+  static const String pse = 'http://vaemendis.net/opds-pse/ns';
+
   /// Atom threading: the `thr:count` of a facet.
   static const String thread = 'http://purl.org/syndication/thread/1.0';
 }
