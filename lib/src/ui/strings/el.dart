@@ -1195,6 +1195,10 @@ final class GreekStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Εργασίες και συμβάντα · $count';
   @override
+  String searchInBooks(int count) => 'Στα βιβλία · $count';
+  @override
+  String searchBookPage(String page) => 'Σελίδα $page';
+  @override
   String searchNotes(int count) => 'Σημειώσεις · $count';
   @override
   String searchMatches(int count) =>

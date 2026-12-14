@@ -1179,6 +1179,10 @@ final class CatalanStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Tasques i esdeveniments · $count';
   @override
+  String searchInBooks(int count) => 'En llibres · $count';
+  @override
+  String searchBookPage(String page) => 'Pàgina $page';
+  @override
   String searchNotes(int count) => 'Notes · $count';
   @override
   String searchMatches(int count) =>

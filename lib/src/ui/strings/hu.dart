@@ -1170,6 +1170,10 @@ final class HungarianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Feladatok és események · $count';
   @override
+  String searchInBooks(int count) => 'Könyvekben · $count';
+  @override
+  String searchBookPage(String page) => 'Oldal $page';
+  @override
   String searchNotes(int count) => 'Jegyzetek · $count';
   @override
   String searchMatches(int count) => '$count találat';

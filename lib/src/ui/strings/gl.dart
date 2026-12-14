@@ -1170,6 +1170,10 @@ final class GalicianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Tarefas e eventos · $count';
   @override
+  String searchInBooks(int count) => 'En libros · $count';
+  @override
+  String searchBookPage(String page) => 'Páxina $page';
+  @override
   String searchNotes(int count) => 'Notas · $count';
   @override
   String searchMatches(int count) =>

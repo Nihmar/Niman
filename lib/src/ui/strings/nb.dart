@@ -1164,6 +1164,10 @@ final class NorwegianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Oppgaver og hendelser · $count';
   @override
+  String searchInBooks(int count) => 'I bøker · $count';
+  @override
+  String searchBookPage(String page) => 'Side $page';
+  @override
   String searchNotes(int count) => 'Notater · $count';
   @override
   String searchMatches(int count) => '$count treff';

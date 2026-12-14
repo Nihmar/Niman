@@ -1106,7 +1106,7 @@ void main() {
           body: SearchScreen(
             controller: session,
             onOpenNote: opened.add,
-            onOpenHit: (path, terms) => at.add('$path|${terms.join(',')}'),
+            onOpenHit: (path, terms, [_]) => at.add('$path|${terms.join(',')}'),
             source: source,
           ),
         ),
@@ -1147,7 +1147,7 @@ void main() {
           body: SearchScreen(
             controller: session,
             onOpenNote: opened.add,
-            onOpenHit: (path, terms) => at.add('$path|${terms.join(',')}'),
+            onOpenHit: (path, terms, [_]) => at.add('$path|${terms.join(',')}'),
             source: source,
           ),
         ),
@@ -1211,7 +1211,7 @@ void main() {
           body: SearchScreen(
             controller: session,
             onOpenNote: opened.add,
-            onOpenHit: (path, terms) => at.add('$path|${terms.join(',')}'),
+            onOpenHit: (path, terms, [_]) => at.add('$path|${terms.join(',')}'),
             source: source,
           ),
         ),

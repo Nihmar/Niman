@@ -1159,6 +1159,10 @@ final class EstonianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Ülesanded ja sündmused · $count';
   @override
+  String searchInBooks(int count) => 'Raamatutes · $count';
+  @override
+  String searchBookPage(String page) => 'Lehekülg $page';
+  @override
   String searchNotes(int count) => 'Märkmed · $count';
   @override
   String searchMatches(int count) => count == 1 ? '1 vaste' : '$count vastet';

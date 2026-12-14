@@ -1159,6 +1159,10 @@ final class EnglishStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Tasks and events · $count';
   @override
+  String searchInBooks(int count) => 'In books · $count';
+  @override
+  String searchBookPage(String page) => 'Page $page';
+  @override
   String searchNotes(int count) => 'Notes · $count';
   @override
   String searchMatches(int count) => count == 1 ? '1 match' : '$count matches';

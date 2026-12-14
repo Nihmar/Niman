@@ -1466,8 +1466,8 @@ final class _LibraryShellState extends ConsumerState<LibraryShell>
   /// Opens a search result at the words it matched (#1045): the note
   /// shows the first of [terms] it holds, selected, with the find bar
   /// marking the rest.
-  void _openSearchHit(String path, List<String> terms) {
-    _showNote(path, find: terms);
+  void _openSearchHit(String path, List<String> terms, [String? anchor]) {
+    _showNote(path, anchor: anchor, find: terms);
     logNextFrame('shell', 'search result open first frame');
   }
 

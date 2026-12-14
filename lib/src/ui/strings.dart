@@ -866,6 +866,8 @@ final class AppStrings {
   /// The Tasks and events group of a lone `+project`/`@context` (#730).
   static String searchTasksAndEvents(int count) =>
       _s.searchTasksAndEvents(count);
+  static String searchInBooks(int count) => _s.searchInBooks(count);
+  static String searchBookPage(String page) => _s.searchBookPage(page);
   static String searchNotes(int count) => _s.searchNotes(count);
   static String searchMatches(int count) => _s.searchMatches(count);
   static String searchMatchesAtLeast(int count) =>

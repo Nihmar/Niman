@@ -1166,6 +1166,10 @@ final class SlovakStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Úlohy a udalosti · $count';
   @override
+  String searchInBooks(int count) => 'V knihách · $count';
+  @override
+  String searchBookPage(String page) => 'Strana $page';
+  @override
   String searchNotes(int count) => 'Poznámky · $count';
   @override
   String searchMatches(int count) => 'Zhody: $count';

@@ -2,10 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/search/books/book_search.dart';
 import 'package:niman/src/search/query/query_matches.dart';
 import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
@@ -15,11 +15,12 @@ import 'package:niman/src/search/task_events.dart';
 import 'package:niman/src/ui/indexing_notice.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/pointer_density.dart';
+import 'package:niman/src/ui/search_book_results.dart';
 import 'package:niman/src/ui/search_box_query.dart';
 import 'package:niman/src/ui/search_hit_actions.dart';
 import 'package:niman/src/ui/search_hit_cursor.dart';
 import 'package:niman/src/ui/search_hit_menu.dart';
-import 'package:niman/src/ui/search_hit_row.dart';
+import 'package:niman/src/ui/search_hit_rows.dart';
 import 'package:niman/src/ui/search_inside_words_notice.dart';
 import 'package:niman/src/ui/search_keys.dart';
 import 'package:niman/src/ui/search_memory.dart';
@@ -95,7 +96,8 @@ final class SearchScreen extends StatefulWidget {
   /// Called instead of [onOpenNote] when a hit is opened for words it
   /// matched (#1045): the note opens with the first of them found and
   /// shown. Null opens every hit as [onOpenNote] does.
-  final void Function(String path, List<String> terms)? onOpenHit;
+  final void Function(String path, List<String> terms, [String? anchor])?
+  onOpenHit;
 
   /// Opens the Tags screen (shell-provided; the tags button shows only
   /// when set).
@@ -233,6 +235,19 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// null whenever the results are notes only.
   String? _taskEventToken;
 
+  /// The books the words were found in (#1510), a group after the notes.
+  late final SearchBookResults _books = SearchBookResults(
+    () => widget.controller.books.searchSource,
+  );
+
+  /// Opens a book at [place], with the reader's find on the words found there.
+  void _openBook(BookHit hit, String place) {
+    _memory.meant();
+    final find = _books.findFor(hit, place);
+    final open = widget.onOpenHit;
+    open == null ? widget.onOpenNote(hit.path) : open(hit.path, [find], place);
+  }
+
   /// The passages of the hits, read from the notes as their rows are built
   /// (#1505), and the rows that have their other passages open.
   late final SearchPassageReads _passages = SearchPassageReads(
@@ -284,6 +299,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     _keys.dispose();
     _debounceTimer?.cancel();
     _passages.dispose();
+    _books.dispose();
     _suggestions.dispose();
     _memory.dispose();
     _replaceRefresh?.cancel();
@@ -539,6 +555,9 @@ final class _SearchScreenState extends State<SearchScreen> {
       _hitTerms = matches.terms;
       _pages.land(results, pager: pager, fresh: fresh);
       _passages.landed(matches.needles, fresh: fresh);
+      // The retry inside words is the notes' own: the books keep their answer.
+      final booksMode = insideWords == InsideWords.off ? mode : 'words';
+      _books.landed(query: query, mode: booksMode, order: _order, fresh: fresh);
       _taskEventToken = mode == 'words' ? taskEventQuery(text) : null;
     });
     logNextFrame('search.ui', 'results first frame (id $id)');
@@ -749,47 +768,24 @@ final class _SearchScreenState extends State<SearchScreen> {
       eventTimesClock: widget.eventTimesClock,
       onOpenTaskEvent: widget.onOpenTaskEvent,
       onLoadMore: _loadMore,
-      hitRow: _hitRow,
+      books: _books,
+      onOpenBook: _openBook,
+      hitRow: _rows.row,
     );
   }
 
-  /// The row of the note hit at [at], keyed for the reveal when it is the
-  /// current one.
-  Widget _hitRow(int at) {
-    final hit = _hits[at];
-    final current = hit.path == _cursor.current;
-    return KeyedSubtree(
-      key: current ? _cursor.key : null,
-      child: SearchHitRow(
-        hit: hit,
-        current: current,
-        passages: hit.snippet.isEmpty ? _passages.of(hit) : null,
-        passagesExpanded: _passages.isOpen(hit.path),
-        onTogglePassages: () => setState(() => _passages.toggle(hit.path)),
-        onTap: () => _tapHit(at),
-        onLongPress: () => _showNoteActions(at),
-        onMenu: (anchor) => _showNoteActions(at, anchor: anchor),
-        onNewTab: () => _newTabHit(at),
-      ),
-    );
-  }
-
-  /// A tap on a hit opens it; with `Ctrl` held, in a new tab (#712).
-  void _tapHit(int at) {
-    if (HardwareKeyboard.instance.isControlPressed && _newTabHit(at)) return;
-    _openHit(at);
-  }
-
-  /// Opens the hit at [at] in a new tab, where there are tabs; false when
-  /// there are none.
-  bool _newTabHit(int at) {
-    final opens = widget.hitOpens;
-    if (opens == null) return false;
-    _memory.meant();
-    _markHit(at);
-    opens.newTab(_hits[at].path);
-    return true;
-  }
+  /// The rows of the note hits, and what a tap on one does.
+  late final SearchHitRows _rows = SearchHitRows(
+    hits: () => _hits,
+    cursor: _cursor,
+    passages: _passages,
+    opens: () => widget.hitOpens,
+    meant: _memory.meant,
+    mark: _markHit,
+    open: _openHit,
+    actions: _showNoteActions,
+    togglePassages: (path) => setState(() => _passages.toggle(path)),
+  );
 
   /// A result row's menu ([showSearchHitMenu]): a long press on a phone;
   /// a right click, at [anchor], where a pointer aims.

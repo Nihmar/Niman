@@ -1164,6 +1164,10 @@ final class CroatianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Zadaci i događaji · $count';
   @override
+  String searchInBooks(int count) => 'U knjigama · $count';
+  @override
+  String searchBookPage(String page) => 'Stranica $page';
+  @override
   String searchNotes(int count) => 'Bilješke · $count';
   @override
   String searchMatches(int count) => 'Podudaranja: $count';

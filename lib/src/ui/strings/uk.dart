@@ -1166,6 +1166,10 @@ final class UkrainianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Завдання та події · $count';
   @override
+  String searchInBooks(int count) => 'У книгах · $count';
+  @override
+  String searchBookPage(String page) => 'Сторінка $page';
+  @override
   String searchNotes(int count) => 'Нотатки · $count';
   @override
   String searchMatches(int count) => 'Збіги: $count';

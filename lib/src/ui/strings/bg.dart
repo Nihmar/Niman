@@ -1170,6 +1170,10 @@ final class BulgarianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Задачи и събития · $count';
   @override
+  String searchInBooks(int count) => 'В книгите · $count';
+  @override
+  String searchBookPage(String page) => 'Страница $page';
+  @override
   String searchNotes(int count) => 'Бележки · $count';
   @override
   String searchMatches(int count) => 'Съвпадения: $count';

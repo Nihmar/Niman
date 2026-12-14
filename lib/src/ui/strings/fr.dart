@@ -1188,6 +1188,10 @@ final class FrenchStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Tâches et événements · $count';
   @override
+  String searchInBooks(int count) => 'Dans les livres · $count';
+  @override
+  String searchBookPage(String page) => 'Page $page';
+  @override
   String searchNotes(int count) => 'Notes · $count';
   @override
   String searchMatches(int count) =>

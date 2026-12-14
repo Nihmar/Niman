@@ -129,6 +129,27 @@ Future<PassageSet?> passagesInFile(
   }
 }
 
+/// The passages of [text], a whole piece of text already read — a page of a
+/// PDF, a chapter of a book (#1510) — for [needles], null when there is no
+/// match; [stemmers] are the ones the needles' stems are found with.
+PassageSet? passagesInText(
+  String text,
+  List<PassageNeedle> needles, {
+  List<WordStemmer>? stemmers,
+  int limit = passageLimit,
+}) {
+  final matcher = PassageMatcher(needles, stemmers: stemmers);
+  if (matcher.isEmpty) return null;
+  return _passagesIn(
+    text,
+    matcher,
+    limit: limit,
+    fromStart: true,
+    more: false,
+    scanned: text.length,
+  );
+}
+
 /// The stemmers the words of the note at [path], starting with [text], are
 /// read with: null when no needle has a stem, or the note is past the size
 /// the index stems; none when its language has no stemmer, the stems the index

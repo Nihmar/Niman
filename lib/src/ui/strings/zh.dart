@@ -1094,6 +1094,10 @@ final class ChineseStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => '任务和事件 · $count';
   @override
+  String searchInBooks(int count) => '书籍中 · $count';
+  @override
+  String searchBookPage(String page) => '第$page页';
+  @override
   String searchNotes(int count) => '笔记 · $count';
   @override
   String searchMatches(int count) => '$count 处匹配';

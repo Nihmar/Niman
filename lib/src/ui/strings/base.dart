@@ -821,6 +821,8 @@ abstract base class Strings {
   String searchTasksAndEvents(int count);
 
   /// The heading over the notes below it (`Notes · 3`).
+  String searchInBooks(int count);
+  String searchBookPage(String page);
   String searchNotes(int count);
 
   /// How many matches a note holds, under its result (`3 matches`).

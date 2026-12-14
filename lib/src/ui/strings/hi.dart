@@ -1154,6 +1154,10 @@ final class HindiStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'कार्य और ईवेंट · $count';
   @override
+  String searchInBooks(int count) => 'पुस्तकों में · $count';
+  @override
+  String searchBookPage(String page) => 'पृष्ठ $page';
+  @override
   String searchNotes(int count) => 'नोट्स · $count';
   @override
   String searchMatches(int count) => '$count मिलान';

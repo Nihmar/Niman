@@ -21,9 +21,12 @@ import 'package:niman/src/db/book_index_files.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/search/books/book_queue.dart';
 import 'package:niman/src/search/books/book_reader.dart';
+import 'package:niman/src/search/books/book_search.dart';
 import 'package:niman/src/search/books/book_shelf.dart';
 import 'package:niman/src/search/books/book_store.dart';
 import 'package:niman/src/search/books/pdf_parts.dart';
+import 'package:niman/src/search/query/folder_index.dart';
+import 'package:niman/src/search/query/query_languages.dart';
 import 'package:niman/src/search/tokens/stem_language.dart';
 
 /// What a library gives the books' reading to work with.
@@ -62,6 +65,44 @@ final class LibraryBooks {
   final PdfiumStarter startPdfium;
 
   static const AppLogger _log = AppLogger(name: 'books');
+
+  /// The search over the books read so far, or null while none are read: the
+  /// switch is off, or no library is open. A connection of its own, opened
+  /// with the first search and closed with the reading.
+  Future<BookSearchSource?> get searchSource async {
+    if (searchOverride case final override?) return override;
+    final reading = _reading;
+    if (reading == null) return null;
+    final index = host.index();
+    if (index == null) return null;
+    return await reading.search(() async {
+      final languages = QueryLanguages(index, host.languages);
+      final changes = StreamController<void>.broadcast();
+      final heard = host.indexChanges.listen((_) => languages.invalidate());
+      final done = reading.queue.progress;
+      void changed() => changes.add(null);
+      done.addListener(changed);
+      return BookSearch(
+        await openBookIndexFile(reading.file),
+        root: host.root() ?? '',
+        stems: languages.stems,
+        folders: (query) => FolderIndex(index).resolve(query),
+        library: host.languages,
+        startPdfium: startPdfium,
+        cacheDir: cacheDir,
+        changes: changes.stream,
+        onClose: () async {
+          done.removeListener(changed);
+          await heard.cancel();
+          await changes.close();
+        },
+      );
+    });
+  }
+
+  /// A search a test puts in place of the one over the books' file.
+  @visibleForTesting
+  BookSearchSource? searchOverride;
 
   /// What the queue has done in the open library; null while it reads
   /// nothing: the switch is off, or no library is open.
@@ -166,16 +207,30 @@ final class LibraryBooks {
 
 /// One library's reading: its file, its connection and its queue.
 final class _Reading {
-  const new(this.file, this.db, this.queue, this._unlisten);
+  new(this.file, this.db, this.queue, this._unlisten);
 
   final File file;
   final BookIndexDatabase db;
   final BookQueue queue;
   final void Function() _unlisten;
 
+  Future<BookSearch>? _search;
+
+  /// The search over this reading's file, made once by [make].
+  Future<BookSearch> search(Future<BookSearch> Function() make) =>
+      _search ??= make();
+
   Future<void> close({required bool delete}) async {
     await queue.stop();
     _unlisten();
+    final search = _search;
+    if (search != null) {
+      try {
+        await (await search).close();
+      } on Object {
+        // Never opened: nothing to close.
+      }
+    }
     queue.dispose();
     await db.close();
     if (delete) await deleteBookIndexFile(file);

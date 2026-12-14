@@ -1180,6 +1180,10 @@ final class ItalianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Attività ed eventi · $count';
   @override
+  String searchInBooks(int count) => 'Nei libri · $count';
+  @override
+  String searchBookPage(String page) => 'Pagina $page';
+  @override
   String searchNotes(int count) => 'Note · $count';
   @override
   String searchMatches(int count) =>

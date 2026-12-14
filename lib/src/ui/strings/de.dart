@@ -1177,6 +1177,10 @@ final class GermanStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Aufgaben und Termine · $count';
   @override
+  String searchInBooks(int count) => 'In Büchern · $count';
+  @override
+  String searchBookPage(String page) => 'Seite $page';
+  @override
   String searchNotes(int count) => 'Notizen · $count';
   @override
   String searchMatches(int count) => '$count Treffer';

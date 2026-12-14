@@ -16,6 +16,7 @@ import 'package:niman/src/db/book_index_database.dart';
 import 'package:niman/src/db/book_index_files.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/library/library_books.dart';
+import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/search/tokens/stem_language.dart';
 import 'package:path/path.dart' as p;
 
@@ -243,6 +244,25 @@ void main() {
     await repo.reload();
     await until(() => books.progress.value == null);
     await until(() => !booksFile('sync').existsSync());
+    await books.dispose();
+  }, skip: skip);
+
+  test('the search over what was read, closed with the reading', () async {
+    final lib = library('search');
+    await lib.addPdf('a.pdf', ['the rain in spain stays']);
+    final books = booksOf(lib, 'search')..attach();
+    expect(await books.searchSource, isNull);
+    lib.on.value = true;
+    await until(() => (books.progress.value?.read ?? 0) == 1);
+    final source = (await books.searchSource)!;
+    final hits = await source.search(parseQuery('rain'));
+    expect(hits.single.path, 'a.pdf');
+    // Asked again it is the same connection, which goes with the reading.
+    expect(identical(await books.searchSource, source), isTrue);
+    lib.on.value = false;
+    await until(() => books.progress.value == null);
+    expect(await books.searchSource, isNull);
+    expect(await source.search(parseQuery('rain')), isEmpty);
     await books.dispose();
   }, skip: skip);
 

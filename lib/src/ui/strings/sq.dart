@@ -1164,6 +1164,10 @@ final class AlbanianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Detyrat dhe ngjarjet · $count';
   @override
+  String searchInBooks(int count) => 'Në libra · $count';
+  @override
+  String searchBookPage(String page) => 'Faqja $page';
+  @override
   String searchNotes(int count) => 'Shënime · $count';
   @override
   String searchMatches(int count) => '$count përputhje';

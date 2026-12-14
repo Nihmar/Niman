@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/search/books/book_search.dart';
 import 'package:niman/src/search/task_events.dart';
+import 'package:niman/src/ui/search_book_results.dart';
+import 'package:niman/src/ui/search_book_rows.dart';
 import 'package:niman/src/ui/search_query_pager.dart';
 import 'package:niman/src/ui/search_task_events.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -27,6 +30,8 @@ final class SearchResultsList extends StatelessWidget {
     required this.onOpenTaskEvent,
     required this.onLoadMore,
     required this.hitRow,
+    this.books,
+    this.onOpenBook,
     super.key,
   });
 
@@ -64,14 +69,32 @@ final class SearchResultsList extends StatelessWidget {
   /// Builds the row of the note hit at an index.
   final Widget Function(int at) hitRow;
 
+  /// The books the words were found in (#1510): a group after the notes.
+  final SearchBookResults? books;
+
+  /// Opens a book at one of its places.
+  final void Function(BookHit hit, String place)? onOpenBook;
+
   @override
   Widget build(BuildContext context) {
+    final books = this.books;
+    if (books == null) return _build(context, null);
+    // The group is read after the notes: the list is drawn again when it
+    // lands.
+    return ListenableBuilder(
+      listenable: books,
+      builder: (context, _) => _build(context, books),
+    );
+  }
+
+  Widget _build(BuildContext context, SearchBookResults? books) {
     final theme = Theme.of(context);
+    final bookRows = books == null ? 0 : searchBookRowCount(books);
     // No match is only known once the scan is done (#1038).
-    if (hitCount == 0 && group.isEmpty && scanning) {
+    if (hitCount == 0 && group.isEmpty && bookRows == 0 && scanning) {
       return const SizedBox.shrink();
     }
-    if (hitCount == 0 && group.isEmpty) {
+    if (hitCount == 0 && group.isEmpty && bookRows == 0) {
       return Center(
         child: Text(
           AppStrings.searchNoMatches,
@@ -86,7 +109,7 @@ final class SearchResultsList extends StatelessWidget {
     return ListView.builder(
       key: const Key('search-results'),
       controller: scroll,
-      itemCount: lead + shown + (hasMore ? 1 : 0),
+      itemCount: lead + shown + (hasMore ? 1 : 0) + bookRows,
       itemBuilder: (context, index) {
         if (index < lead) {
           if (index == 0) {
@@ -115,6 +138,16 @@ final class SearchResultsList extends StatelessWidget {
           );
         }
         final at = index - lead;
+        final loadMoreRow = hasMore ? 1 : 0;
+        // The books come after the notes and their Show more row.
+        if (books != null && at >= shown + loadMoreRow) {
+          return searchBookRow(
+            context,
+            books,
+            at - shown - loadMoreRow,
+            open: onOpenBook ?? (_, _) {},
+          );
+        }
         if (at >= shown) {
           return ListTile(
             key: const Key('search-load-more'),

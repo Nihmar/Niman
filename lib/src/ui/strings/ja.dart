@@ -1106,6 +1106,10 @@ final class JapaneseStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'タスクと予定 · $count';
   @override
+  String searchInBooks(int count) => '本の中 · $count';
+  @override
+  String searchBookPage(String page) => '$page ページ';
+  @override
   String searchNotes(int count) => 'ノート · $count';
   @override
   String searchMatches(int count) => '$count 件の一致';

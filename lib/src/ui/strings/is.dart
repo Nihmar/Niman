@@ -1166,6 +1166,10 @@ final class IcelandicStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Verkefni og viðburðir · $count';
   @override
+  String searchInBooks(int count) => 'Í bókum · $count';
+  @override
+  String searchBookPage(String page) => 'Síða $page';
+  @override
   String searchNotes(int count) => 'Nótur · $count';
   @override
   String searchMatches(int count) =>

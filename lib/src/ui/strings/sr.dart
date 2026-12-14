@@ -1166,6 +1166,10 @@ final class SerbianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Задаци и догађаји · $count';
   @override
+  String searchInBooks(int count) => 'У књигама · $count';
+  @override
+  String searchBookPage(String page) => 'Страница $page';
+  @override
   String searchNotes(int count) => 'Белешке · $count';
   @override
   String searchMatches(int count) => 'Подударања: $count';

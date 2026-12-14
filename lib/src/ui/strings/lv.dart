@@ -1160,6 +1160,10 @@ final class LatvianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Uzdevumi un notikumi · $count';
   @override
+  String searchInBooks(int count) => 'Grāmatās · $count';
+  @override
+  String searchBookPage(String page) => 'Lappuse $page';
+  @override
   String searchNotes(int count) => 'Piezīmes · $count';
   @override
   String searchMatches(int count) => 'Atbilstības: $count';

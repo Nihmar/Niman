@@ -1165,6 +1165,10 @@ final class BelarusianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Задачы і падзеі · $count';
   @override
+  String searchInBooks(int count) => 'У кнігах · $count';
+  @override
+  String searchBookPage(String page) => 'Старонка $page';
+  @override
   String searchNotes(int count) => 'Нататкі · $count';
   @override
   String searchMatches(int count) => 'Супадзенні: $count';

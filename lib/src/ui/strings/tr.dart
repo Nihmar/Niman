@@ -1159,6 +1159,10 @@ final class TurkishStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Görevler ve etkinlikler · $count';
   @override
+  String searchInBooks(int count) => 'Kitaplarda · $count';
+  @override
+  String searchBookPage(String page) => 'Sayfa $page';
+  @override
   String searchNotes(int count) => 'Notlar · $count';
   @override
   String searchMatches(int count) => '$count eşleşme';

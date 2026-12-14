@@ -21,7 +21,22 @@ typedef StemStatement = ({String sql, List<Object?> args});
 final class StemQueries {
   /// Statements over [_branches]; [_conditions] is what the filters and the
   /// exclusions of the query put on `notes`, each as ` AND …`.
-  const new(this._branches, this._conditions);
+  ///
+  /// The words are asked of [exactTable] and [stemTable]: the notes' two
+  /// full-text tables, or the books' (`parts_fts`, `part_stems_fts`), whose
+  /// parts are asked by the same sets (#1510).
+  const new(
+    this._branches,
+    this._conditions, {
+    this.exactTable = 'notes_fts',
+    this.stemTable = 'stems_fts',
+  });
+
+  /// The full-text table of the words as written.
+  final String exactTable;
+
+  /// The full-text table of the stems.
+  final String stemTable;
 
   final List<List<StemTerm>> _branches;
   final String Function(SqlArgs args) _conditions;
@@ -96,31 +111,41 @@ final class StemQueries {
 
   Iterable<StemTerm> get _terms => [for (final branch in _branches) ...branch];
 
-  /// The rowids of the notes that match, from the exact table alone for the
-  /// terms with no stem and from both for the others.
-  String _sets(SqlArgs args) {
-    final branches = [for (final branch in _branches) _branch(branch, args)];
+  /// The rowids that match, from the exact table alone for the terms with no
+  /// stem and from both for the others; with [within], only those of the rows
+  /// from `low` to `high`, which each table seeks to by its rowid.
+  String sets(SqlArgs args, {({int low, int high})? within}) =>
+      _sets(args, within == null ? '' : _range(within));
+
+  static String _range(({int low, int high}) within) =>
+      ' AND rowid BETWEEN ${within.low} AND ${within.high}';
+
+  String _sets(SqlArgs args, [String bound = '']) {
+    final branches = [
+      for (final branch in _branches) _branch(branch, args, bound),
+    ];
     if (branches.length == 1) return branches.single;
     return branches.map((set) => 'SELECT id FROM ($set)').join(' UNION ');
   }
 
-  static String _exactSet(String match) =>
-      'SELECT rowid AS id FROM notes_fts WHERE notes_fts MATCH $match';
+  String _exactSet(String match, String bound) =>
+      'SELECT rowid AS id FROM $exactTable '
+      'WHERE $exactTable MATCH $match$bound';
 
-  static String _union(String exact, String stem) =>
-      '${_exactSet(exact)} UNION '
-      'SELECT rowid FROM stems_fts WHERE stems_fts MATCH $stem';
+  String _union(String exact, String stem, String bound) =>
+      '${_exactSet(exact, bound)} UNION '
+      'SELECT rowid FROM $stemTable WHERE $stemTable MATCH $stem$bound';
 
-  String _branch(List<StemTerm> terms, SqlArgs args) {
+  String _branch(List<StemTerm> terms, SqlArgs args, String bound) {
     final plain = [
       for (final term in terms)
         if (term.stem == null) term.exact,
     ].join(' ');
     final sets = [
-      if (plain.isNotEmpty) _exactSet(args.add(plain)),
+      if (plain.isNotEmpty) _exactSet(args.add(plain), bound),
       for (final term in terms)
         if (term.stem != null)
-          _union(args.add(term.exact), args.add(term.stem)),
+          _union(args.add(term.exact), args.add(term.stem), bound),
     ];
     if (sets.length == 1) return sets.single;
     return sets.map((set) => 'SELECT id FROM ($set)').join(' INTERSECT ');

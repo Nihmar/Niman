@@ -1175,6 +1175,10 @@ final class SwedishStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Uppgifter och händelser · $count';
   @override
+  String searchInBooks(int count) => 'I böcker · $count';
+  @override
+  String searchBookPage(String page) => 'Sida $page';
+  @override
   String searchNotes(int count) => 'Anteckningar · $count';
   @override
   String searchMatches(int count) => count == 1 ? '1 träff' : '$count träffar';

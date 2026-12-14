@@ -1176,6 +1176,10 @@ final class DutchStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Taken en gebeurtenissen · $count';
   @override
+  String searchInBooks(int count) => 'In boeken · $count';
+  @override
+  String searchBookPage(String page) => 'Pagina $page';
+  @override
   String searchNotes(int count) => 'Notities · $count';
   @override
   String searchMatches(int count) =>

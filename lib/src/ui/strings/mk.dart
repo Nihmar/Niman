@@ -1175,6 +1175,10 @@ final class MacedonianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Задачи и настани · $count';
   @override
+  String searchInBooks(int count) => 'Во книги · $count';
+  @override
+  String searchBookPage(String page) => 'Страница $page';
+  @override
   String searchNotes(int count) => 'Белешки · $count';
   @override
   String searchMatches(int count) => 'Совпаѓања: $count';

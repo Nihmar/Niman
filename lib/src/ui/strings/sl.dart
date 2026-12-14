@@ -1170,6 +1170,10 @@ final class SlovenianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Opravila in dogodki · $count';
   @override
+  String searchInBooks(int count) => 'V knjigah · $count';
+  @override
+  String searchBookPage(String page) => 'Stran $page';
+  @override
   String searchNotes(int count) => 'Zapiski · $count';
   @override
   String searchMatches(int count) => 'Ujemanja: $count';

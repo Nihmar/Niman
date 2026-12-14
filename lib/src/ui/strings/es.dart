@@ -1175,6 +1175,10 @@ final class SpanishStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Tareas y eventos · $count';
   @override
+  String searchInBooks(int count) => 'En libros · $count';
+  @override
+  String searchBookPage(String page) => 'Página $page';
+  @override
   String searchNotes(int count) => 'Notas · $count';
   @override
   String searchMatches(int count) =>

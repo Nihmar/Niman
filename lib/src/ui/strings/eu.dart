@@ -1170,6 +1170,10 @@ final class BasqueStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Zereginak eta gertaerak · $count';
   @override
+  String searchInBooks(int count) => 'Liburuetan · $count';
+  @override
+  String searchBookPage(String page) => 'Orria $page';
+  @override
   String searchNotes(int count) => 'Oharrak · $count';
   @override
   String searchMatches(int count) => '$count bat-etortze';

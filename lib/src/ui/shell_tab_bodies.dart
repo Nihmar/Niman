@@ -177,7 +177,8 @@ final class ShellTabBodies {
   final void Function(String path) openSearchNote;
 
   /// Opens a search result at the words it matched.
-  final void Function(String path, List<String> terms) openSearchHit;
+  final void Function(String path, List<String> terms, [String? anchor])
+  openSearchHit;
 
   /// Shows a note, the caret at an offset when there is one.
   final void Function(String path, {int? caret}) showNote;

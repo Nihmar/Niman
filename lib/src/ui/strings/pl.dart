@@ -1174,6 +1174,10 @@ final class PolishStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Zadania i wydarzenia · $count';
   @override
+  String searchInBooks(int count) => 'W książkach · $count';
+  @override
+  String searchBookPage(String page) => 'Strona $page';
+  @override
   String searchNotes(int count) => 'Notatki · $count';
   @override
   String searchMatches(int count) => 'Dopasowania: $count';

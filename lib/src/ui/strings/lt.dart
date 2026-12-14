@@ -1168,6 +1168,10 @@ final class LithuanianStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Užduotys ir įvykiai · $count';
   @override
+  String searchInBooks(int count) => 'Knygose · $count';
+  @override
+  String searchBookPage(String page) => 'Puslapis $page';
+  @override
   String searchNotes(int count) => 'Užrašai · $count';
   @override
   String searchMatches(int count) => 'Atitikmenys: $count';

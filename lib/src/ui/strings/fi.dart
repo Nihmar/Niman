@@ -1173,6 +1173,10 @@ final class FinnishStrings extends Strings {
   @override
   String searchTasksAndEvents(int count) => 'Tehtävät ja tapahtumat · $count';
   @override
+  String searchInBooks(int count) => 'Kirjoissa · $count';
+  @override
+  String searchBookPage(String page) => 'Sivu $page';
+  @override
   String searchNotes(int count) => 'Muistiinpanot · $count';
   @override
   String searchMatches(int count) => count == 1 ? '1 osuma' : '$count osumaa';
