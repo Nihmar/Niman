@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:niman/src/editor/highlighting.dart';
 import 'package:niman/src/links/dead_links.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/markdown/edit/source_decorations.dart';
 import 'package:niman/src/markdown/edit/source_matches.dart';
 import 'package:niman/src/markdown/render/dead_link_ranges.dart';
 import 'package:niman/src/markdown/render/source_brackets.dart';
@@ -28,6 +29,7 @@ final class SourceLineMarks {
     required this._linkHrefAt,
     required this._findMatches,
     required this._brackets,
+    required this._decorations,
   });
 
   /// The note the view draws.
@@ -56,6 +58,19 @@ final class SourceLineMarks {
 
   /// The caret's bracket and its pair.
   final SourceBrackets Function() _brackets;
+
+  /// The words changed and the lines locked, or null.
+  final SourceDecorations? Function() _decorations;
+
+  /// The words of line [index] that read as changed, local to it (#1535).
+  List<(int, int)> changedIn(int index) =>
+      _decorations()?.changedIn(index) ?? const <(int, int)>[];
+
+  /// Why line [index] cannot be edited, or null.
+  String? lockIn(int index) => _decorations()?.lockOf(index);
+
+  /// Whether line [index] opens a locked block.
+  bool opensLockAt(int index) => _decorations()?.opensLock(index) ?? false;
 
   /// The part of the selection that falls inside line [index], as offsets
   /// local to that line, or null when none of it does.
