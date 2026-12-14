@@ -1,5 +1,6 @@
 // A book or a PDF moved, or the folder holding it renamed, keeps where it
-// was left (#281): the reading positions follow the file.
+// was left (#281): the reading positions follow the file, and so does where
+// it came from (#1521).
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -8,6 +9,8 @@ import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/library/note_ops.dart';
+import 'package:niman/src/opds/download/book_origin.dart';
+import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:path/path.dart' as p;
@@ -59,4 +62,25 @@ void main() {
     await ops.rename('Books', 'Novels');
     expect(await positions.read('Novels/Dune.epub'), place);
   });
+
+  test(
+    'a book moved, or its folder renamed, keeps where it came from',
+    () async {
+      final origins = BookOrigins(root.path);
+      await origins.record(
+        'Books/Dune.epub',
+        BookOrigin(
+          catalogId: 'c1',
+          entryId: 'urn:1',
+          url: 'https://books.example.org/1.epub',
+          at: DateTime.utc(2026, 12, 11),
+        ),
+      );
+      await ops.move('Books/Dune.epub', 'Shelf');
+      expect((await origins.originOf('Shelf/Dune.epub'))?.entryId, 'urn:1');
+      expect(await origins.originOf('Books/Dune.epub'), isNull);
+      await ops.rename('Shelf', 'Novels');
+      expect((await origins.originOf('Novels/Dune.epub'))?.entryId, 'urn:1');
+    },
+  );
 }
