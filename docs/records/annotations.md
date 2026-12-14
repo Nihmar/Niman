@@ -247,7 +247,7 @@ chars, quote)` answers a `PlaceMove` (`kept`, `moved`, `edited`, `gone`,
 reading position's, which is never gone. Blocks that read the same are kept
 (`alignBlocks`, wherever they moved); the blocks between them are laid end
 to end, old and new (`MoveGroup`), and the characters that stayed are found
-(`epub_moves_runs.dart`: words first, then letters inside the words that
+(`keptRuns`, `chapter_align.dart`: words first, then letters inside the words that
 changed). Rules:
 
 - A passage covers what was typed inside it and what took the place of what
@@ -295,9 +295,11 @@ changed). Rules:
   offset. A link to a paragraph that is gone is `gone` and kept; the reading
   position goes to what came after it.
 
-`keptRuns` (`chapter_align.dart`) matches the white space between two words as
-a piece of its own, so a run of short words of one shape is aligned by its
-spaces, one word along; `wordRuns` does the same without the spaces.
+`keptRuns` (`chapter_align.dart`) does not take white space as a piece of its
+own: matched as one, it aligned a run of short words of one shape by its
+spaces, one word along. Two words that stayed are what match, and the space
+between them is matched in the characters that lie between. It is the one
+function of its kind: the review's `keptText` and the moves both use it.
 
 **The notes** (`annotations/epub_place_rewrite.dart`, pure, `\n` text).
 `epubPlaceSpotsIn` finds the links to a place of an EPUB — in a companion, a

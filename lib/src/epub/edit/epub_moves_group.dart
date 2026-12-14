@@ -8,8 +8,7 @@
 /// one block to the next as any others.
 library;
 
-import 'package:niman/src/epub/edit/chapter_align.dart' show TextRun;
-import 'package:niman/src/epub/edit/epub_moves_runs.dart';
+import 'package:niman/src/epub/edit/chapter_align.dart' show TextRun, keptRuns;
 
 /// Where a block and an offset in it are, in the new text of a group.
 typedef NewPlace = ({int block, int offset});
@@ -39,7 +38,7 @@ final class MoveGroup {
       newBase,
       oldText,
       newText,
-      wordRuns(oldText, newText),
+      keptRuns(oldText, newText),
     );
   }
 

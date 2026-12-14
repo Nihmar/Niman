@@ -36,41 +36,62 @@ bool editTable(WriteContext c, MdLeaf o, MdLeaf n) {
   final entries = _pairRows(o, n);
   final gone = {
     for (final e in entries)
-      if (e.kind == AlignKind.removed) e.oldIndex,
+      if (e.kind == AlignKind.removed || e.moved) e.oldIndex,
   };
   var changed = false;
   XEl? last;
+  // The cells of the row [oldAt] of the table made those of the row [newAt].
+  bool editRow(int oldAt, int newAt) {
+    var did = false;
+    final cells = rows[oldAt].children
+        .whereType<XEl>()
+        .where((e) => e.local == 'td' || e.local == 'th')
+        .toList();
+    for (var i = 0; i < cells.length; i++) {
+      final cell = cells[i];
+      final site = Site(
+        SiteKind.paragraph,
+        start: cell.start,
+        end: cell.end,
+        element: cell,
+        content: cell.children,
+        contentStart: cell.openEnd,
+        contentEnd: cell.closeStart,
+        line: true,
+      );
+      final edited = editInline(
+        c,
+        site,
+        c.oldReading.cellTokens(o.rows[oldAt][i]),
+        c.newReading.cellTokens(n.rows[newAt][i]),
+        n.line + (newAt == 0 ? 0 : newAt + 1),
+      );
+      if (edited != null) did = true;
+    }
+    return did;
+  }
+
   for (final entry in entries) {
     switch (entry.kind) {
       case AlignKind.kept || AlignKind.changed:
         final row = rows[entry.oldIndex];
-        last = row;
-        final cells = row.children
-            .whereType<XEl>()
-            .where((e) => e.local == 'td' || e.local == 'th')
-            .toList();
-        for (var i = 0; i < cells.length; i++) {
-          final cell = cells[i];
-          final site = Site(
-            SiteKind.paragraph,
-            start: cell.start,
-            end: cell.end,
-            element: cell,
-            content: cell.children,
-            contentStart: cell.openEnd,
-            contentEnd: cell.closeStart,
-            line: true,
+        if (entry.moved) {
+          // A row that moved takes its own source, edited, where it goes.
+          c.carryIds(row.start, row.end);
+          final moved = c.madeWithin(row.start, row.end, () {
+            editRow(entry.oldIndex, entry.newIndex);
+          });
+          c.splices.removeBlock(row.start, row.end);
+          final at = last == null ? rows.first.start : last.end;
+          c.splices.insert(
+            at,
+            last == null ? '$moved${c.newline}' : '${c.newline}$moved',
           );
-          final row0 = entry.newIndex;
-          final edited = editInline(
-            c,
-            site,
-            c.oldReading.cellTokens(o.rows[entry.oldIndex][i]),
-            c.newReading.cellTokens(n.rows[row0][i]),
-            n.line + (row0 == 0 ? 0 : row0 + 1),
-          );
-          if (edited != null) changed = true;
+          changed = true;
+          continue;
         }
+        last = row;
+        if (editRow(entry.oldIndex, entry.newIndex)) changed = true;
       case AlignKind.removed:
         final row = rows[entry.oldIndex];
         c.splices.removeBlock(row.start, row.end);
@@ -96,27 +117,12 @@ bool editTable(WriteContext c, MdLeaf o, MdLeaf n) {
 /// The rows of [o] and [n] paired: in place when there are as many, else by
 /// what they say, a row replaced being a row changed.
 List<BlockAlign> _pairRows(MdLeaf o, MdLeaf n) {
-  if (o.rows.length == n.rows.length) {
-    return [
-      for (var i = 0; i < n.rows.length; i++)
-        BlockAlign(AlignKind.changed, i, i),
-    ];
-  }
-  var entries = alignBlocks(
+  final entries = alignBlocks(
     [for (final r in o.rows) AlignBlock.of(r.join('\u0003'))],
     [for (final r in n.rows) AlignBlock.of(r.join('\u0003'))],
   );
   final out = <BlockAlign>[];
   var i = 0;
-  // A row that moved is a row taken out and a row added.
-  entries = [
-    for (final e in entries)
-      if (e.moved) ...[
-        BlockAlign(AlignKind.removed, e.oldIndex, -1),
-        BlockAlign(AlignKind.added, -1, e.newIndex),
-      ] else
-        e,
-  ];
   while (i < entries.length) {
     if (entries[i].kind != AlignKind.removed &&
         entries[i].kind != AlignKind.added) {

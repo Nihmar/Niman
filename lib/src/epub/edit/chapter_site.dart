@@ -50,6 +50,7 @@ final class Site {
     this.flatten = false,
     this.line = false,
     this.lock,
+    this.joined = const <Site>[],
   }) : contentStart = contentStart ?? start,
        contentEnd = contentEnd ?? end;
 
@@ -87,6 +88,10 @@ final class Site {
 
   /// Whether a line break in it is a space, as in a heading or a cell.
   final bool line;
+
+  /// For the one block that blocks of the book came to: the sites of those
+  /// blocks, in order.
+  final List<Site> joined;
 
   /// Why it is not edited; null when it is.
   ChapterLock? lock;

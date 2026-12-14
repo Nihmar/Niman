@@ -16,6 +16,7 @@ import 'dart:typed_data';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_convert.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
+import 'package:niman/src/epub/edit/chapter_group.dart';
 import 'package:niman/src/epub/edit/chapter_insertions.dart';
 import 'package:niman/src/epub/edit/chapter_leaf_edit.dart';
 import 'package:niman/src/epub/edit/chapter_lock.dart';
@@ -89,6 +90,7 @@ ChapterWriteBack writeBackChapter(EpubChapterSource source, String edited) {
     );
   }
   final c = WriteContext(source, doc);
+  findGroups(c);
   _checkReferences(c);
   _pairs(c);
   final removals = planRemovals(c);
@@ -182,6 +184,16 @@ void _pairs(WriteContext c) {
   for (final n in c.edited.leaves) {
     final o = c.pairing.oldOfNew[n];
     if (o == null) continue;
+    final group = c.pairing.groupOfNew[n];
+    if (group != null) {
+      // Blocks that became more or fewer: written from their own source.
+      final kind = editGroup(c, group);
+      c.note(kind, from: o, to: n);
+      for (final m in group.news) {
+        if (m != n) c.note(ChapterChangeKind.added, to: m);
+      }
+      continue;
+    }
     if (rawKey(o) == rawKey(n) && !o.text.contains('[^')) continue;
     final was = c.oldReading.shape(o);
     final now = c.newReading.shape(n);

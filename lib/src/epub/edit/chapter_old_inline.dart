@@ -7,6 +7,7 @@ import 'package:niman/src/epub/edit/chapter_entities.dart';
 import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_rules.dart';
+import 'package:niman/src/epub/edit/chapter_site.dart';
 import 'package:niman/src/epub/edit/chapter_tokens.dart';
 import 'package:niman/src/markdown/from_html/html_markdown.dart';
 
@@ -85,6 +86,25 @@ final class OldInlineReader {
     }
     return reader.done();
   }
+
+  /// The inside of the blocks [sites] as one text: the words of the first,
+  /// a joint, the words of the second…
+  OldRun readJoined(List<Site> sites) {
+    final reader = _Reader(this, line: false);
+    for (final (i, site) in sites.indexed) {
+      if (i > 0) reader.joint(sites[i - 1], site);
+      for (final node in site.content) {
+        if (site.flatten && node is XEl && blockTags.contains(node.local)) {
+          reader
+            ..element(node, Fmt.plain, null, block: true)
+            ..gap(node);
+        } else {
+          reader.node(node, Fmt.plain, null);
+        }
+      }
+    }
+    return reader.done();
+  }
 }
 
 final class _Reader {
@@ -103,7 +123,34 @@ final class _Reader {
       tokens.removeLast();
     }
     settleSpaces(tokens);
+    for (var i = 0; i < tokens.length; i++) {
+      final t = tokens[i];
+      if (t.joint &&
+          ((i > 0 && tokens[i - 1].isBreak) ||
+              (i + 1 < tokens.length && tokens[i + 1].isBreak))) {
+        lock ??= const ChapterLock(
+          ChapterLockReason.severalElements,
+          'a line break stands where two blocks are joined',
+        );
+      }
+    }
     return OldRun(tokens, elements, lock);
+  }
+
+  /// The place the block [next] runs into the block [prev] before it.
+  void joint(Site prev, Site next) {
+    var start = prev.contentEnd;
+    if (tokens.isNotEmpty && tokens.last.isSpace && !tokens.last.virtual) {
+      start = tokens.removeLast().start;
+    }
+    // The ids of what stood between the two words: the tags of the second
+    // block, an anchor between the blocks.
+    final ids = [
+      for (final e in owner.doc.elements)
+        if (e.start >= start && e.start < next.contentStart && e.id.isNotEmpty)
+          e.id,
+    ];
+    tokens.add(OTok.joint(start, next.contentStart, ids));
   }
 
   void gap(XEl after) {
@@ -199,7 +246,10 @@ final class _Reader {
       _space(el.start, el.end, parent, fmt);
       return;
     }
-    if (tokens.isNotEmpty && tokens.last.isSpace && !tokens.last.virtual) {
+    if (tokens.isNotEmpty &&
+        tokens.last.isSpace &&
+        !tokens.last.virtual &&
+        !tokens.last.joint) {
       tokens.removeLast();
     }
     if (tokens.isEmpty) {

@@ -95,6 +95,12 @@ void main() {
       expect(runs.map((r) => r.length).reduce((a, b) => a + b), 10);
     });
 
+    test('short words of one shape are not aligned by their spaces', () {
+      final runs = keptRuns('a b a b a b a', 'a b a b a b');
+      expect(runs.first, (oldStart: 0, newStart: 0, length: 11));
+      expect(runs, hasLength(1));
+    });
+
     test('a deleted text has no run', () {
       expect(keptRuns('abc', 'xyz'), isEmpty);
       expect(keptRuns('', 'xyz'), isEmpty);

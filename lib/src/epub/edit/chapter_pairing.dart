@@ -8,10 +8,32 @@ import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
 import 'package:niman/src/epub/edit/chapter_md_canon.dart';
 
+/// Blocks of the book and blocks of the edited text that are the same words.
+final class Group {
+  /// A group of [olds], whose first is the block the new block paired with,
+  /// and [news].
+  const new(this.olds, this.news);
+
+  /// The blocks of the book, in order, side by side in the XHTML.
+  final List<MdLeaf> olds;
+
+  /// The blocks of the edited text, in order.
+  final List<MdLeaf> news;
+}
+
 /// The pairing of two documents' blocks.
 final class Pairing {
   /// An empty pairing.
   new();
+
+  /// The groups: blocks that became more or fewer blocks.
+  final List<Group> groups = <Group>[];
+
+  /// The group each block of the book in one is in.
+  final Map<MdLeaf, Group> groupOfOld = Map<MdLeaf, Group>.identity();
+
+  /// The group each block of the edited text in one is in.
+  final Map<MdLeaf, Group> groupOfNew = Map<MdLeaf, Group>.identity();
 
   /// The old leaf each paired new leaf is.
   final Map<MdLeaf, MdLeaf> oldOfNew = Map<MdLeaf, MdLeaf>.identity();
