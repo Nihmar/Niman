@@ -6002,4 +6002,12 @@ final class BasqueStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Ezin izan da irudirik sortu ohar honetarako.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalogoak';
+  @override
+  String get featureOffCatalogs =>
+      'Katalogorik ez: apalak liburutegiaren beraren liburuak bakarrik '
+      'gordetzen ditu.';
 }

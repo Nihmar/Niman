@@ -5856,4 +5856,11 @@ final class EnglishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'No picture could be made for this annotation.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Catalogs';
+  @override
+  String get featureOffCatalogs =>
+      "No catalogs: the Shelf keeps only the library's own books.";
 }

@@ -5975,4 +5975,11 @@ final class SlovenianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Za to opombo ni bilo mogoče ustvariti slike.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalogi';
+  @override
+  String get featureOffCatalogs =>
+      'Brez katalogov: Polica hrani samo knjige same knjižnice.';
 }

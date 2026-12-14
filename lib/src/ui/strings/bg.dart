@@ -5957,4 +5957,11 @@ final class BulgarianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Не можа да се създаде изображение за тази анотация.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Каталози';
+  @override
+  String get featureOffCatalogs =>
+      'Без каталози: рафтът показва само книгите на самата библиотека.';
 }

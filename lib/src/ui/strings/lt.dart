@@ -6002,4 +6002,11 @@ final class LithuanianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Šiai anotacijai paveikslėlio sukurti nepavyko.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalogai';
+  @override
+  String get featureOffCatalogs =>
+      'Be katalogų: lentynoje lieka tik pačios bibliotekos knygos.';
 }

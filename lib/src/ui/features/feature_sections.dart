@@ -45,6 +45,7 @@ List<FeatureSection> featureSections() => [
     features: [
       LibraryFeature.readers,
       LibraryFeature.annotations,
+      LibraryFeature.catalogs,
       LibraryFeature.ocr,
     ],
   ),

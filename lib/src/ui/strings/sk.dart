@@ -5959,4 +5959,11 @@ final class SlovakStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Pre túto anotáciu sa nepodarilo vytvoriť obrázok.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalógy';
+  @override
+  String get featureOffCatalogs =>
+      'Bez katalógov: Polica drží len knihy samotnej knižnice.';
 }

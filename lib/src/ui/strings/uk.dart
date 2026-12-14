@@ -5982,4 +5982,11 @@ final class UkrainianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Для цієї анотації не вдалося створити зображення.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Каталоги';
+  @override
+  String get featureOffCatalogs =>
+      'Без каталогів: на полиці лишаються тільки власні книги бібліотеки.';
 }

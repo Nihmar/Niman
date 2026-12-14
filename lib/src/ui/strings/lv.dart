@@ -5931,4 +5931,11 @@ final class LatvianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Šai anotācijai neizdevās izveidot attēlu.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalogi';
+  @override
+  String get featureOffCatalogs =>
+      'Bez katalogiem: plauktā paliek tikai pašas bibliotēkas grāmatas.';
 }

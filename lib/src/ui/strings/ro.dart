@@ -6021,6 +6021,13 @@ final class RomanianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Nu s-a putut crea o imagine pentru această adnotare.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Cataloage';
+  @override
+  String get featureOffCatalogs =>
+      'Fără cataloage: Raftul păstrează doar cărțile bibliotecii înseși.';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

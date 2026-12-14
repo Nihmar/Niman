@@ -6012,4 +6012,11 @@ final class PolishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Nie udało się utworzyć obrazu dla tej adnotacji.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalogi';
+  @override
+  String get featureOffCatalogs =>
+      'Bez katalogów: Półka zachowuje tylko książki samej biblioteki.';
 }

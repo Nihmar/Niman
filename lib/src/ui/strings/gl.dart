@@ -5969,4 +5969,11 @@ final class GalicianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Non se puido crear unha imaxe para esta anotación.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Catálogos';
+  @override
+  String get featureOffCatalogs =>
+      'Sen catálogos: a Andel só garda os libros da propia biblioteca.';
 }

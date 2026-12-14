@@ -6001,4 +6001,12 @@ final class DutchStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Er kon geen afbeelding voor deze aantekening worden gemaakt.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Catalogi';
+  @override
+  String get featureOffCatalogs =>
+      'Geen catalogi: de Plank bewaart alleen de eigen boeken van de '
+      'bibliotheek.';
 }

@@ -5965,4 +5965,11 @@ final class PortugueseStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Não foi possível criar uma imagem para esta anotação.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Catálogos';
+  @override
+  String get featureOffCatalogs =>
+      'Sem catálogos: a Estante guarda apenas os livros da própria biblioteca.';
 }

@@ -5980,4 +5980,11 @@ final class AlbanianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Për këtë shënim nuk u krijua dot imazh.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalogët';
+  @override
+  String get featureOffCatalogs =>
+      'Pa katalogë: Rafti mban vetëm librat e vetë bibliotekës.';
 }

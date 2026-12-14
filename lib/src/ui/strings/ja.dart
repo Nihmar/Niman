@@ -5477,4 +5477,10 @@ final class JapaneseStrings extends Strings {
       '画像は添付ファイルフォルダに保存され、ここへ戻るリンクとともにノートに入ります。';
   @override
   String get annotationPictureFailed => 'この注釈の画像を作成できませんでした。';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'カタログ';
+  @override
+  String get featureOffCatalogs => 'カタログなし: 本棚にはライブラリ自身の本だけが残ります。';
 }

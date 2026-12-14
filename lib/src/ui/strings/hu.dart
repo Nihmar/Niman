@@ -5965,4 +5965,11 @@ final class HungarianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Ehhez a kommenthez nem sikerült képet készíteni.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalógusok';
+  @override
+  String get featureOffCatalogs =>
+      'Nincs katalógus: a Polc csak a könyvtár saját könyveit tartja.';
 }

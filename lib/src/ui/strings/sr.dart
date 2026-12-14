@@ -5944,4 +5944,11 @@ final class SerbianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'За ову анотацију није било могуће направити слику.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Каталози';
+  @override
+  String get featureOffCatalogs =>
+      'Без каталога: Полица чува само књиге саме библиотеке.';
 }

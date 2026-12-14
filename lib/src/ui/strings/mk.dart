@@ -5971,4 +5971,11 @@ final class MacedonianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Не можеше да се создаде слика за оваа анотација.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Каталози';
+  @override
+  String get featureOffCatalogs =>
+      'Без каталози: полицата ги чува само книгите на самата библиотека.';
 }

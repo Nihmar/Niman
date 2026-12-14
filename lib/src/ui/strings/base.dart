@@ -3144,4 +3144,8 @@ abstract base class Strings {
   /// Said when an annotation of a comic has no picture, because none could be
   /// made or stored.
   String get annotationPictureFailed;
+
+  // Shelf and catalogs (#1523).
+  String get shelfCatalogs;
+  String get featureOffCatalogs;
 }

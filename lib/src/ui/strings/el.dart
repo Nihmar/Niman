@@ -6108,4 +6108,12 @@ final class GreekStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Δεν ήταν δυνατή η δημιουργία εικόνας για αυτό το σχόλιο.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Κατάλογοι';
+  @override
+  String get featureOffCatalogs =>
+      'Χωρίς καταλόγους: το Ράφι κρατά μόνο τα βιβλία της ίδιας της '
+      'βιβλιοθήκης.';
 }

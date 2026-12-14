@@ -5928,4 +5928,11 @@ final class IcelandicStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Ekki tókst að búa til mynd fyrir þessa athugasemd.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Bókaskrár';
+  @override
+  String get featureOffCatalogs =>
+      'Engar bókaskrár: Hillan geymir aðeins bækur safnsins sjálfs.';
 }

@@ -5900,4 +5900,11 @@ final class DanishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Der kunne ikke laves et billede til denne annotering.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Kataloger';
+  @override
+  String get featureOffCatalogs =>
+      'Ingen kataloger: Hylden rummer kun bibliotekets egne bøger.';
 }

@@ -5950,4 +5950,11 @@ final class BosnianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Za ovu anotaciju nije bilo moguće napraviti sliku.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalozi';
+  @override
+  String get featureOffCatalogs =>
+      'Bez kataloga: polica čuva samo knjige same biblioteke.';
 }

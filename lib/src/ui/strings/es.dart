@@ -6005,4 +6005,12 @@ final class SpanishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'No se pudo crear una imagen para esta anotación.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Catálogos';
+  @override
+  String get featureOffCatalogs =>
+      'Sin catálogos: la Estantería solo guarda los libros de la propia '
+      'biblioteca.';
 }

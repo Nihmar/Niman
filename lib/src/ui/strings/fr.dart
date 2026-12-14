@@ -6094,4 +6094,12 @@ final class FrenchStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       "Aucune image n'a pu être créée pour cette annotation.";
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Catalogues';
+  @override
+  String get featureOffCatalogs =>
+      "Pas de catalogues : l'Étagère ne garde que les livres de la "
+      'bibliothèque elle-même.';
 }

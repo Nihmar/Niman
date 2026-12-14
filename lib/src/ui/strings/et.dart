@@ -5864,4 +5864,11 @@ final class EstonianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Selle märkuse jaoks ei õnnestunud pilti luua.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Kataloogid';
+  @override
+  String get featureOffCatalogs =>
+      'Katalooge pole: riiulis on ainult raamatukogu enda raamatud.';
 }

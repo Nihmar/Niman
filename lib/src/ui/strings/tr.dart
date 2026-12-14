@@ -5890,4 +5890,11 @@ final class TurkishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Bu açıklama için resim oluşturulamadı.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Kataloglar';
+  @override
+  String get featureOffCatalogs =>
+      'Katalog yok: Raf yalnızca kitaplığın kendi kitaplarını tutar.';
 }

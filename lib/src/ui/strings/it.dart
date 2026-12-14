@@ -5983,4 +5983,11 @@ final class ItalianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       "Non è stato possibile creare l'immagine per questa annotazione.";
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Cataloghi';
+  @override
+  String get featureOffCatalogs =>
+      'Nessun catalogo: lo Scaffale tiene solo i libri della libreria stessa.';
 }

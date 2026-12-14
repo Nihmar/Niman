@@ -5991,4 +5991,11 @@ final class BelarusianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Для гэтай анатацыі не ўдалося стварыць малюнак.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Каталогі';
+  @override
+  String get featureOffCatalogs =>
+      'Без каталогаў: на паліцы толькі ўласныя кнігі бібліятэкі.';
 }

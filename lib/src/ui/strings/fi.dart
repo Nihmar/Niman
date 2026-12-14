@@ -5970,4 +5970,11 @@ final class FinnishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Tälle merkinnälle ei voitu luoda kuvaa.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Luettelot';
+  @override
+  String get featureOffCatalogs =>
+      'Ei luetteloita: Hylly pitää vain kirjaston omat kirjat.';
 }

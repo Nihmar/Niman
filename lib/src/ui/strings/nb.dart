@@ -5912,4 +5912,11 @@ final class NorwegianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Det kunne ikke lages noe bilde til denne merknaden.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Kataloger';
+  @override
+  String get featureOffCatalogs =>
+      'Ingen kataloger: Hyllen beholder bare bibliotekets egne bøker.';
 }

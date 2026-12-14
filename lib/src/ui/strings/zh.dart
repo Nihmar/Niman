@@ -5358,4 +5358,10 @@ final class ChineseStrings extends Strings {
   String get annotationPictureHint => '图片会存入笔记,保存在附件文件夹中,并附带返回此处的链接。';
   @override
   String get annotationPictureFailed => '无法为此批注生成图片。';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => '目录';
+  @override
+  String get featureOffCatalogs => '没有目录:书架只保留资料库自己的书。';
 }

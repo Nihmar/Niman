@@ -6018,4 +6018,12 @@ final class CatalanStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       "No s'ha pogut crear cap imatge per a aquesta anotació.";
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Catàlegs';
+  @override
+  String get featureOffCatalogs =>
+      'Sense catàlegs: el Prestatge només guarda els llibres de la mateixa '
+      'biblioteca.';
 }

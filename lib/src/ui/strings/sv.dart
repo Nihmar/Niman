@@ -5964,4 +5964,11 @@ final class SwedishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Ingen bild kunde skapas för den här anteckningen.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Kataloger';
+  @override
+  String get featureOffCatalogs =>
+      'Inga kataloger: Hyllan behåller bara bibliotekets egna böcker.';
 }

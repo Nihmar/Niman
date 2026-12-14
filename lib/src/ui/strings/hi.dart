@@ -5862,4 +5862,11 @@ final class HindiStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'इस एनोटेशन के लिए चित्र नहीं बनाया जा सका।';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'कैटलॉग';
+  @override
+  String get featureOffCatalogs =>
+      'कैटलॉग नहीं: शेल्फ़ में केवल लाइब्रेरी की अपनी किताबें रहती हैं।';
 }

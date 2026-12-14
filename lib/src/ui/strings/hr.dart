@@ -5953,4 +5953,11 @@ final class CroatianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Za ovu anotaciju nije bilo moguće izraditi sliku.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalozi';
+  @override
+  String get featureOffCatalogs =>
+      'Bez kataloga: Polica čuva samo knjige same knjižnice.';
 }

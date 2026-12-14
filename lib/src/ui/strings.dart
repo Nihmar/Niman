@@ -2963,4 +2963,8 @@ final class AppStrings {
   static String get comicCopyAreaLink => _s.comicCopyAreaLink;
   static String get annotationPictureHint => _s.annotationPictureHint;
   static String get annotationPictureFailed => _s.annotationPictureFailed;
+
+  // Shelf and catalogs (#1523).
+  static String get shelfCatalogs => _s.shelfCatalogs;
+  static String get featureOffCatalogs => _s.featureOffCatalogs;
 }

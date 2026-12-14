@@ -5929,4 +5929,11 @@ final class CzechStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Pro tuto anotaci se nepodařilo vytvořit obrázek.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalogy';
+  @override
+  String get featureOffCatalogs =>
+      'Bez katalogů: Police drží jen knihy samotné knihovny.';
 }

@@ -6049,4 +6049,11 @@ final class GermanStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Für diese Anmerkung konnte kein Bild erstellt werden.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Kataloge';
+  @override
+  String get featureOffCatalogs =>
+      'Keine Kataloge: Das Regal zeigt nur die Bücher der Bibliothek selbst.';
 }
