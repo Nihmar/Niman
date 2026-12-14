@@ -367,6 +367,323 @@ Built on the grammar, as decided: none of the three has a mechanism of its own.
   (`search/search_lists.dart`), the entry is `search/saved_search.dart`. The
   strings are seven in all 37 locales.
 
+## Weighted columns (#1507)
+
+The first of the three issues of phase 2 (the index changes once, schema 13 →
+14, so a library is read once more). Design: [index-v2](../design/search/index-v2.md).
+
+- **Five columns.** `notes_fts(title, aliases, headings, tags, body)`, weights
+  10, 8, 4, 3, 1. The columns are made where the note is parsed, on the read
+  isolate (`IndexColumns`): the title as it was, the aliases and headings one
+  to a line, the tags (frontmatter and inline, each once) as words, and the
+  text, which still holds its headings. The writer on the main isolate binds
+  five strings.
+- **One place for the weights.** `lib/src/db/notes_fts.dart` holds the column
+  names, the weights, the `bm25(...)` expression and the table's `CREATE`.
+  There were two positional `bm25(notes_fts, 10.0, 1.0)` calls (the search and
+  the unlinked mentions) that a new column would have left on the old weights;
+  both read `notesBm25` now, and `test/unit/index_columns_test.dart` fails any
+  `bm25(` literal in `lib/` outside that file.
+- **Order of the columns in a ranking.** The same word alone in the title, an
+  alias, a heading, a tag and the text of five notes of a library of forty
+  more comes back in that order, title first (`index_columns_test`).
+- **What did not change.** `note_finder`'s `title : (…)` filter is a column
+  filter and means the same; the exact-name rule of #1506 looks a name up in
+  `note_stems` and the `title` field, not in the word index, so an alias is
+  found first as before, now also through its column; Contains reads the
+  `body` column and the retry inside words the whole row, as before.
+- **Cost, measured** (`test/perf/index_v2_scan_test.dart`: real Italian notes of
+  about 2.3 KB with a title, aliases on a quarter, two tags and two headings,
+  written to disk and scanned into a file by the indexer, 20 000 notes, 47.0 MB
+  of text, the JIT VM `flutter test` runs):
+
+  | | schema 13 (`title`, `body`) | schema 14 (five columns) |
+  |---|---|---|
+  | first scan | 80.0 s (4.0 ms a note) | 79.7 s (4.0 ms a note) |
+  | index file | 93.7 MB (2.00 bytes a byte of text) | 95.7 MB (2.04) |
+
+  The same words in more columns: the file grows 2 %, the scan not at all. The
+  scan is read, parse and write of the notes, not the full-text insert. For a
+  million notes of the same size the file is about 4.8 GB and the first scan
+  about 66 minutes at this rate, JIT, with the disk of a laptop; that is a
+  figure to read as a rate, not measured at that size.
+
+## Word forms (#1508)
+
+A word finds the notes that hold another form of it (`casa` finds `case`),
+after the notes that hold the word itself. The shape is the owner's
+(2026-12-11): a table of its own, `stems_fts(title_stem, headings_stem,
+body_stem)`, only the stems that differ from their word, `detail = full`, no
+prefix index.
+
+**Decisions taken while building it** (the design left them open):
+
+- **Languages.** A note is stemmed in its own `lang:` when it has one — none
+  when that language has no stemmer, not the library's — else in the
+  library's: the spell-check dictionaries of its settings that have a
+  stemmer, and the language of the system when none is chosen, as the
+  spell checker's own default is. A query is stemmed in the library's
+  languages together with the `lang:` values its notes have (a skip scan of
+  `fields_key_value`, kept until the index changes).
+- **Over 8 MB of text, no stem row.** Bytes of the file, not characters: the
+  index reads the bytes of the note and the passages the size of the file, so
+  both say the same thing.
+- **Tokens over 64 code units are not stemmed**: a hash or a run of base64 is
+  no word, and a stemmer's cost grows with its length. Numbers and words with
+  CJK characters have no stem either.
+- **A query word is stemmed only when it is one token.** `re-read` is two
+  tokens and a phrase of the index; it is exact.
+- **The stem equal to the word is still asked of the stem table.** The exact
+  table holds the word, the stem table holds the forms of it: `run` finds
+  `running` because `run` is in `stems_fts`. Only the exact table's `OR "run"`
+  is left out, being the word again.
+- **Exact first is by statement, and by the sets for the rest.** By relevance
+  the exact statement is the one of phase 1, unchanged; the stems are asked
+  only when it gave fewer notes than the limit, excluding the notes it gave —
+  which are all of its matches then — and the second statement fills what
+  is left. By date or by name every match counts, and there is no "first" to
+  keep: the notes with the words as written are in the set of the forms (every
+  word's exact notes are among its forms), so one statement over that set is
+  the answer and the exact one is not run beside it. The decision's wording
+  ("both are needed there") was about the result, which holds.
+- **The AND is per word, across the two tables** (see the numbers below): for
+  each word the rowids of both tables, the words intersected in one compound
+  select, the alternatives of an `OR` united, the filters and exclusions on the
+  notes joined. A phrase and an exclusion go to `notes_fts` alone.
+- **The matches are ranked over the first 20 000 in rowid order**, as a short
+  prefix's are (#1039), for the stem statement always, not only for a short
+  prefix: a word whose forms fill most of a library has more matches than
+  ranking them is worth, and they come after the exact ones anyway. The two
+  `bm25` passes that score the candidates stop at the last candidate's rowid.
+- **The score** of a note found by forms is the sum of the two tables'
+  weighted `bm25` (exact 10, 8, 4, 3, 1; stems 4, 1.5, 0.4), then the same
+  signals as an exact hit has (recency, links), not the closeness of the
+  words: another form is no word to stand beside another.
+- **Passages.** A needle with stems is found in the words of the note whose
+  stem is one of them, stemmed in the note's own language when it names one,
+  else the library's, so a word is marked as a form where the index found it
+  so. The matches of the forms are counted with the exact ones; the forms found
+  (as the note writes them, eight at most) come back with the passages, and
+  opening a hit sends the words typed and those forms to the editor's find.
+  A note over the size the index stems has none. The index also asks the exact
+  columns for each stem as a word, which finds a note by a word that *is* a
+  stem of the query whatever that word's own stem is (`universo` has the Italian
+  stem `univers`; a French note with `univers`, whose French stem is `univer`,
+  is found so): the passage marks that word too, in a note whose language has no
+  stemmer as well. Opening a hit waits 300 ms at most for the passage read of
+  its note (the row's own, started if the row was never built) and opens at the
+  words as typed if it has not landed; a later open takes the place of one
+  still waiting, so that two taps in a row end on the second.
+- **What is stored.** `index_state` (a small table made with the file) holds
+  `stems_done`, the signature of the stemmers every row was written with,
+  `stems_pending`, the signature a pass is making, and `stems_cursor`. A
+  signature is the sorted codes of the stemmers (`en,it`): adding Russian
+  changes nothing.
+- **The pass.** When the languages change so that the signature does — in
+  settings, or an open that finds them differ — `stems_done` is cleared and
+  the pass is pending from the first note; it reads the notes in id order, as
+  the content pass reads them (progress in the tree's footer), writes the stem
+  rows alone, and moves the cursor in the same transaction as each chunk of
+  200. It is finished by the step that finds no note left, in the same
+  transaction as that look. Interrupted — the library closes, the app is
+  killed — it goes on from its cursor at the next open; a change of languages
+  during a pass starts it again; a note whose read began before the change and
+  is written after it rewinds the cursor to that note. A note changed on disk
+  between the pass's read and its write (the digest differs) is left to its
+  own write.
+
+  *Review of the first form, 2026-12-14.* A chunk is read off the lock and
+  written under it, and the languages can change between the two: the change
+  starts the pass again from note 0, and the old chunk's write then moved the
+  cursor to its last note, skipping every note up to it for good. A chunk is
+  now taken with the pass it belongs to (its signature and its cursor, read
+  together) and written only if both are still the pass's; else nothing is
+  written and the loop reads the new pass's first chunk. Each change of the
+  state (`arm`, `stale`, `finish`) is one transaction, so a process killed
+  between its writes leaves the state as it was. A note that exists but could
+  not be read (gone since the listing, locked) is no longer taken for a changed
+  note: its row loses its digest, so the next scans try that note again until one
+  reads it, and the pass ends without it (kept pending for it, a note no one can
+  read would have had the rest of the library read at every open). A chunk whose
+  notes were read with other languages is dropped even when the languages are
+  back to the pass's by the time it is written. A note over 8 MB (its `size` in the
+  index) is not in the page or the count: it has no stem row and was read whole
+  for nothing. The passes of the library (the first read of the notes, the
+  stems made again) run one after the other, for they share the indexer's one
+  progress callback, which the first to end cleared for the other; one that
+  finds the line empty starts at once. The tests for each, with the failure they
+  were written against, are `index_stems_test`, `stem_state_test`,
+  `library_stems_test`, `query_languages_test`, `search_open_forms_test`,
+  `search_stems_test` and the widget test of the screen. A first index writes every row with the languages in effect and
+  owes no pass. Search answers throughout, with the stems of the notes made so
+  far and the exact words of all.
+- **The retry inside words and "Did you mean…"** are decided by the results
+  of the word search, which now include the notes found by forms: they run
+  after the stems found nothing (the retry) or fewer than three (the
+  suggestions), as they ran after the exact words.
+- **Replace stays exact.** The statements of a replace are compiled with no
+  stems; a note found by a form alone is neither previewed nor rewritten.
+
+**What was measured.**
+
+*How the words meet across the two tables* (`test/perf/search_stems_forms_test.dart`,
+the rows of the two tables of a synthetic index built in SQL; `sun` in the even
+notes and `moon` in the odd ones, the forms of both in a third; `casa` in one note
+of 20 000 and a fifth with its forms; `context` in 60 %):
+
+| query | sets, 1 M notes | sets, 200 000 | chained `IN`, 200 000 |
+|---|---|---|---|
+| `casa` | 40 ms | 36 ms | 8 ms |
+| `zebra casa` | 133 ms | 24 ms | 1 252 ms |
+| `context casa` | 367 ms | 118 ms | 985 ms |
+| `moon casa` | 415 ms | 135 ms | 1 260 ms |
+| `sun moon` (the worst: two words whose notes never meet, the forms in a third) | 641 ms | 180 ms | 4 062 ms |
+
+*Sets* is the form built: each word's two tables as one set of rowids, the words
+intersected, the first 20 000 in rowid order scored in one pass over each
+table. The *chained `IN`* is the first word's set with each other word as
+`id IN (set)`: SQLite asks the full-text table once for each row of the first
+set, as the per-note `NOT EXISTS` and `NEAR` of phase 1 did (35 s at a million
+notes), and it grows with the first set. Without the cap of 20 000 on the
+candidates the same sets took 109 to 1 593 ms at a million notes (the worst
+being `sun moon`): the cap is what keeps the worst case under the bar.
+
+*The queries of the phase-1 perf test with the forms added* (`NIMAN_PERF=1`, one
+million notes, the first page, after a warm-up; the ceiling is 1.5 s):
+
+| query | relevance | modified | name |
+|---|---|---|---|
+| `case` (a fifth of the notes by form) | 118 ms | 72 ms | 68 ms |
+| `casa` | 151 ms | 89 ms | 90 ms |
+| `case #big` | 214 ms | 158 ms | 153 ms |
+| `context case` | 365 ms | 282 ms | 280 ms |
+| `zebra case` | 147 ms | 60 ms | 70 ms |
+| `sun moon` | 699 ms | 524 ms | 557 ms |
+| `moon casa` | 461 ms | 356 ms | 409 ms |
+| `sun OR moon case` | 69 ms | 730 ms | 643 ms |
+| `sun moo` (the word being typed) | 547 ms | 411 ms | 462 ms |
+
+The queries of phase 1 are as they were (`#big context` 637 ms, `-#big
+context` 559 ms, the widest).
+
+*The cost of the stems at indexing time* (`test/perf/index_v2_scan_test.dart`,
+20 000 notes of 2.3 KB, 47.0 MB of text, Italian, the JIT):
+
+| | exact columns only | with the stems of Italian |
+|---|---|---|
+| first scan | 79.7 s (4.0 ms a note) | 100.6 s (5.0 ms a note), +26 % |
+| index file | 95.7 MB | 111.8 MB, +16.8 % |
+| making the stems again for another language | | 54.8 s (2.7 ms a note) |
+
+The pass reads and parses every note again, which is most of its 2.7 ms: at a
+million notes of this size it is some 45 minutes in the background on this
+machine, resumable. A lighter read for it (the frontmatter, the headings and
+the text, with no references or links) is the way to make it shorter, and was
+not built.
+
+**Not tried.** A device, and a library with two languages that mix inside
+notes.
+
+## Chinese, Japanese and Korean words (#1509)
+
+A word inside a sentence written without spaces is a word of the index. Each
+run of CJK characters is written into the five columns as its overlapping
+bigrams, space-separated, and the run's last character as a token of its own
+(`cjkIndexText`, made where the note is parsed, on the read isolate): `今日は天気`
+is `今日 日は は天 天気 気`. The query side asks a run as its bigrams
+(`wordMatch`, `word_expression.dart`): one character is a prefix over the bigrams
+that start with it (the trailing token covers a character that ends a run), two
+are one bigram, more are a phrase of them. There is no CJK stem.
+
+**Decisions taken while building it:**
+
+- **One function turns a typed word into an expression**, for the search, its
+  `NEAR`, its exclusions, the replace's candidates and the wikilink finder; the
+  four places that quoted a word by hand (`wordExpression`) ask it.
+- **A quoted phrase with CJK in it is one phrase of the index's tokens.** A run
+  followed by more words keeps its last character (`"手机 机 iPhone"`), as the
+  index writes it after every run, so that what follows is next to it; a run
+  that ends the phrase is its bigrams alone, and one character there is a
+  prefix. A word that mixes scripts without a phrase asks both parts, AND-ed.
+  Punctuation beside a run is no word and is left out: asked as a phrase it
+  would be one with no token.
+- **One CJK character is a word** in the rule that keeps a lone letter from
+  running (`canSearchQuery`, `endsInTinyPrefix`), in Contains, and in the
+  wikilink finder's minimum; the line *Type at least 2 characters* follows the
+  rule, being what shows when it says no. The floor stays for every other
+  script.
+- **Contains answers a piece that is one CJK run by its bigrams, never by the
+  vocabulary**: a term is at most two characters, so a piece of three would
+  match none, and the one-character piece, which the terms could answer, is a
+  prefix over the bigrams and costs less than a walk. A piece with anything else
+  beside the run (`e手机`, `天気 予報`) is in no term or bigram: a new fallback
+  reason (`cjk`) reads the notes. `test/unit/contains_vocabulary_proof_test.dart`
+  (every piece against the disk scan, CJK notes among the fourteen) holds with
+  the fixture indexing as the app does.
+- **Passages** have no boundary beside a CJK character of the needle, so the
+  word is marked inside the sentence; Hangul is written with spaces and is
+  found inside its words the same way, as the index finds it.
+- **Unlinked mentions**: the candidates are the phrase of the name's bigrams,
+  the name counts from two characters when it has a CJK one (three for the
+  rest), and the reading of a note, which asks a boundary of a name, asks none
+  beside a CJK character of the name: inside a sentence there is no boundary to
+  ask, and the list would be empty for the text that the index offered.
+- **Replace keeps its rule of whole words.** Its candidates are the notes that
+  hold the term anywhere (the phrase of bigrams), and the disk's rule, which
+  needs a non-letter on either side, narrows them: a term inside a sentence is
+  for *Contains*, which rewrites it. This is the owner's to change if it is not
+  wanted: relaxing it is the one pattern, `wholeWordPattern`, and makes
+  *Words* rewrite a CJK term wherever it stands.
+- **"Did you mean…" asks for no CJK word**: its terms are bigrams, nothing near
+  them to suggest.
+- **The text of a note of more than 32 MB keeps each run as one token**
+  (`maxBigramBytes`): the bigrams of a text are about three times its length,
+  and a string that size is not built for the 247 MB note. It is found by the CJK
+  words of its title, aliases, headings and tags, which are cut as any other's.
+- **The parts of a mixed word are marked apart** (`queryPartsOf`): `iPhone手机`
+  is asked of the index as two words, so the passages and the opened note look
+  for two.
+- **`note_anchors_fts` is not cut** (the `[[##` and `[[^^` suggester): a heading
+  is searched there by what it starts with, as before.
+
+**What was measured** (`test/perf/index_v2_scan_test.dart` with
+`NIMAN_SCAN_TEXT=cjk`: 20 000 notes of about 1 100 Chinese-like characters, words
+of two to four characters of a 3 000-character alphabet, Zipf-like, with a CJK
+title, tag and heading; the JIT):
+
+| | one token a run (#1508's index) | bigrams |
+|---|---|---|
+| first scan | 76.8 s (3.8 ms a note) | 85.4 s (4.3 ms a note), +11 % |
+| index file | 64.0 MB | 139.1 MB, +117 % (9.7 bytes a character, against 5.5) |
+
+The index of text that cannot be found inside a sentence is half the size; the
+comparison that matters is with a Latin text, where the index is 2.0 bytes to the
+byte and the CJK one 4.4 to the estimated byte (three bytes a character). The
+FTS insert alone is linear: 20 000 such notes in 17.8 s, 0.9 ms a note, from
+3 200 notes to 20 000. One run of this measurement took 994 s, an 11-fold outlier
+on a machine that was busy with other work; it was run again alone and gave the
+figure in the table, and the stems made again in the same runs (2.8 ms a note)
+were not affected.
+
+*Queries at a million notes* (`test/perf/search_query_perf_test.dart`, the
+fixture's body with the bigrams of `天気予報` in a third of the notes and of
+`今日は天気` in one in a thousand; `NIMAN_PERF=1`, the ceiling is 1.5 s; the first
+page, after a warm-up):
+
+| query | relevance | by modified | by name |
+|---|---|---|---|
+| `天気` (a third of the notes) | 36 ms | 89 ms | 95 ms |
+| `天気予報` (a phrase of three bigrams) | 69 ms | 121 ms | 129 ms |
+| `今日は天気` (one note in a thousand) | 15 ms | 4 ms | 4 ms |
+| `報` (one character, a prefix over the bigrams) | 62 ms | 94 ms | 93 ms |
+| `天` | 64 ms | 99 ms | 88 ms |
+| `天気 #big` | 325 ms | 211 ms | 209 ms |
+| `天気 context` (a word in 60 % of the notes) | 326 ms | 91 ms | 95 ms |
+
+**Not tried.** A device; a text of Japanese with kanji and kana mixed at the size
+of a library; the 247 MB stress note with CJK text, which keeps its runs as one
+token by the bound above.
+
 ## Open
 
 - Nothing has been tried on a device: the chips, the Filters menu and the

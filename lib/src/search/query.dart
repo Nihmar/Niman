@@ -5,8 +5,13 @@
 /// User input is **never** a raw FTS expression: every token is quoted
 /// (internal quotes doubled), so quotes, hyphens, parentheses, wildcards
 /// and FTS operators in the input are literals, not syntax. Only the last
-/// token gets the `*` prefix-match suffix (the type-as-you-grow case).
+/// token gets the `*` prefix-match suffix (the type-as-you-grow case). A token
+/// with CJK characters is asked as the bigrams the index holds them as
+/// (`query/word_expression.dart`, #1509).
 library;
+
+import 'package:niman/src/search/query/word_expression.dart';
+import 'package:niman/src/search/tokens/cjk_bigrams.dart';
 
 /// Builds an FTS5 MATCH expression from [userText], or null when there is
 /// no query (empty or whitespace-only input).
@@ -24,6 +29,10 @@ String? buildFtsQuery(String userText) {
   if (tokens.isEmpty) return null;
   final out = <String>[];
   for (var i = 0; i < tokens.length; i++) {
+    if (hasCjk(tokens[i])) {
+      out.add(wordMatch(tokens[i], prefix: i == tokens.length - 1));
+      continue;
+    }
     final quoted = tokens[i].replaceAll('"', '""');
     // Quote-only tokens cannot name a term — drop them rather than emit a
     // malformed phrase.

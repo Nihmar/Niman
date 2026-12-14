@@ -8,9 +8,11 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
+import 'package:niman/src/db/index_columns.dart';
 import 'package:niman/src/db/killable_note_read.dart';
 import 'package:niman/src/db/read_cancel.dart';
 import 'package:niman/src/editor/outline.dart';
+import 'package:niman/src/frontmatter/note_language.dart';
 import 'package:niman/src/frontmatter/parser.dart';
 import 'package:niman/src/links/block_anchors.dart';
 import 'package:niman/src/links/parser.dart';
@@ -18,6 +20,7 @@ import 'package:niman/src/markdown/block_scanner.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:niman/src/markdown/note_references.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
+import 'package:niman/src/search/tokens/stem_language.dart';
 import 'package:path/path.dart' as p;
 
 /// One note's content after a read on the index isolate: the digest, the
@@ -30,6 +33,7 @@ final class NoteContent {
     required this.rel,
     required this.sha256,
     required this.text,
+    required this.columns,
     required this.title,
     required this.frontmatterTags,
     required this.inlineTags,
@@ -50,8 +54,11 @@ final class NoteContent {
   /// Content sha256 (hex).
   final String sha256;
 
-  /// The full note text (FTS `body` copy).
+  /// The full note text.
   final String text;
+
+  /// What the word index's columns are fed for the note (#1507).
+  final IndexColumns columns;
 
   /// The search title: frontmatter `title`, else the filename without
   /// `.md` (case preserved).
@@ -164,7 +171,10 @@ Future<RawNote?> readRawNote(
 
 /// Parses [raw]: the digest, the text, and what the index derives from it.
 /// Pure — no disk, so it can be interrupted anywhere.
-NoteContent parseRawNote(RawNote raw) {
+NoteContent parseRawNote(
+  RawNote raw, [
+  Set<StemLanguage> languages = const {},
+]) {
   var text = decodeNoteText(raw.bytes);
   // A UTF-8 BOM is content for FTS but noise for matching the editor.
   if (text.isNotEmpty && text.codeUnitAt(0) == 0xFEFF) {
@@ -174,7 +184,14 @@ NoteContent parseRawNote(RawNote raw) {
   final sha = wrote != null
       ? wrote.sha256
       : sha256.convert(raw.bytes).toString();
-  return _extractContent(raw.rel, sha, text, references: wrote?.references);
+  return _extractContent(
+    raw.rel,
+    sha,
+    text,
+    references: wrote?.references,
+    languages: languages,
+    bytes: raw.bytes.length,
+  );
 }
 
 /// Reads and parses the notes at [rels] (library-relative, under [root]) —
@@ -193,6 +210,7 @@ Future<List<NoteContent>> readNoteContents(
   List<String> rels, {
   SendPort? progress,
   Map<String, KnownContent> known = const {},
+  Set<StemLanguage> languages = const {},
 }) async {
   final out = <NoteContent>[];
   for (final rel in rels) {
@@ -200,7 +218,7 @@ Future<List<NoteContent>> readNoteContents(
     // worked on rather than the one just finished.
     progress?.send(rel);
     final raw = await readRawNote(root, rel, known[rel]);
-    if (raw != null) out.add(parseRawNote(raw));
+    if (raw != null) out.add(parseRawNote(raw, languages));
   }
   return out;
 }
@@ -228,13 +246,27 @@ Future<List<NoteContent>> readBatchOnIsolate(
   SendPort? progress, [
   Map<String, KnownContent> known = const {},
   ReadCancel? cancel,
+  Set<StemLanguage> languages = const {},
 ]) {
   if (cancel == null) {
     return Isolate.run(
-      () => readNoteContents(root, batch, progress: progress, known: known),
+      () => readNoteContents(
+        root,
+        batch,
+        progress: progress,
+        known: known,
+        languages: languages,
+      ),
     );
   }
-  return readNoteContentsKillable(root, batch, progress, known, cancel);
+  return readNoteContentsKillable(
+    root,
+    batch,
+    progress,
+    known,
+    cancel,
+    languages,
+  );
 }
 
 /// Parses [text] into a [NoteContent] (pure: frontmatter, tags, links);
@@ -243,6 +275,8 @@ NoteContent _extractContent(
   String rel,
   String sha,
   String text, {
+  required Set<StemLanguage> languages,
+  required int bytes,
   NoteReferences? references,
 }) {
   // Read by the unified engine, and only where a tag or a link can be: a
@@ -254,11 +288,23 @@ NoteContent _extractContent(
   final scan = BlockScanner(buffer).index;
   references ??= noteReferencesOfBuffer(buffer, blocks: scan.blocks);
   final fm = parseFrontmatter(text);
+  final title = fm?.title ?? _titleFromName(rel);
+  final headings = outlineOfBlocks(scan, buffer.lineAt);
   return NoteContent(
     rel: rel,
     sha256: sha,
     text: text,
-    title: fm?.title ?? _titleFromName(rel),
+    columns: IndexColumns.of(
+      title: title,
+      aliases: fm?.aliases ?? const [],
+      headings: headings,
+      tags: [...?fm?.tags, ...references.tags],
+      text: text,
+      library: languages,
+      noteTag: languageTagOf(fm),
+      bytes: bytes,
+    ),
+    title: title,
     frontmatterTags: fm?.tags ?? const [],
     inlineTags: references.tags,
     aliases: fm?.aliases ?? const [],
@@ -266,7 +312,7 @@ NoteContent _extractContent(
     embeds: references.embeds,
     // The headings come off the scan the pass already made (the outline's own
     // reading, `outlineOfBlocks`), the block ids off the lines.
-    headings: outlineOfBlocks(scan, buffer.lineAt),
+    headings: headings,
     blocks: blockAnchorsOfText(text),
     fields: fm?.fields ?? const {},
     date: fm?.date,

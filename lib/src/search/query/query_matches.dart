@@ -30,7 +30,11 @@ QueryMatches queryMatchesOf(
     );
   }
   return (
-    terms: wordTermsOf(query.wordsText),
+    terms: [
+      for (final branch in query.branches)
+        for (final word in branch)
+          for (final part in queryPartsOf(word)) ...wordTermsOf(part),
+    ],
     needles: passageNeedlesOf(query),
   );
 }

@@ -16,6 +16,7 @@
 /// it is answered from them, with no new walk.
 library;
 
+import 'package:niman/src/search/vocab/contains_cjk.dart';
 import 'package:niman/src/search/vocab/contains_expression.dart';
 import 'package:niman/src/search/vocab/contains_lookup.dart';
 import 'package:niman/src/search/vocab/contains_piece.dart';
@@ -58,6 +59,9 @@ final class ContainsExpander {
   /// Looks up [piece], as typed (spaces and all: trim it first if the
   /// spaces at its ends are not part of it).
   ContainsLookup expand(String piece) {
+    if (cjkContainsPlan(piece, columns) case final plan?) {
+      return ContainsLookup.done(plan);
+    }
     final parsed = ContainsPiece.parse(piece);
     if (parsed.declined case final reason?) {
       return ContainsLookup.done(ContainsFallback(reason));

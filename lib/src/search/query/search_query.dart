@@ -3,6 +3,7 @@
 library;
 
 import 'package:niman/src/search/query/query_filter.dart';
+import 'package:niman/src/search/tokens/cjk_bigrams.dart';
 
 export 'package:niman/src/search/query/query_filter.dart';
 
@@ -79,24 +80,22 @@ final class SearchQuery {
   bool get hasRestrictions => excluded.isNotEmpty || filterGroups.isNotEmpty;
 
   /// Whether the word being typed is a single character: a prefix as wide
-  /// as a letter, which the search does not run (`canSearchQuery`).
+  /// as a letter, which the search does not run (`canSearchQuery`). A CJK
+  /// character is a word of its own (#1509): it is asked as the bigrams that
+  /// start with it, a short list, and never tiny.
   bool get endsInTinyPrefix {
     for (final branch in branches) {
       for (final word in branch) {
-        if (word.prefix && !word.phrase && word.text.runes.length < 2) {
+        if (word.prefix &&
+            !word.phrase &&
+            word.text.runes.length < 2 &&
+            !hasCjk(word.text)) {
           return true;
         }
       }
     }
     return false;
   }
-
-  /// The words of the query, all of its alternatives, as the text the
-  /// excerpt and the opened note look for.
-  String get wordsText => [
-    for (final branch in branches)
-      for (final word in branch) word.text,
-  ].join(' ');
 
   /// What a replace puts its replacement in place of: the words as typed,
   /// when the query is one run of them — a query of alternatives has no

@@ -3,8 +3,9 @@
 ///
 /// The query is a parsed `SearchQuery` compiled to SQL (`search/query/`): the
 /// typed text is never passed to the engine raw. Ranking is
-/// `bm25(notes_fts, 10.0, 1.0)` (title weighted ten times the body, lower is
-/// better); a query of filters alone lists its notes in path order.
+/// `bm25` weighted by column (`db/notes_fts.dart`: title, aliases, headings and
+/// tags above the body, lower is better); a query of filters alone lists its
+/// notes in path order.
 ///
 /// The index keeps no copy of the text (`IndexDatabase`), so what is read
 /// out of a note — a word result's best passage (`passage_reader.dart`), a
@@ -25,12 +26,16 @@ import 'package:niman/src/search/passage_reader.dart';
 import 'package:niman/src/search/passage_set.dart';
 import 'package:niman/src/search/query/folder_index.dart';
 import 'package:niman/src/search/query/query_compiler.dart';
+import 'package:niman/src/search/query/query_languages.dart';
 import 'package:niman/src/search/query/query_needles.dart';
 import 'package:niman/src/search/query/query_note_source.dart';
+import 'package:niman/src/search/query/query_stems.dart';
 import 'package:niman/src/search/query/ranked_notes.dart';
 import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/search_excerpt.dart';
+import 'package:niman/src/search/tokens/cjk_bigrams.dart';
+import 'package:niman/src/search/tokens/stem_language.dart';
 import 'package:niman/src/search/vocab/contains_expander.dart';
 import 'package:niman/src/search/vocab/contains_plan.dart';
 import 'package:niman/src/search/vocab/suggestion.dart';
@@ -227,14 +232,17 @@ final class SearchRepo implements SearchSource {
     this.rankedMatches = 20000,
     VocabularyRunner? vocabulary,
     Stream<void>? changes,
+    Set<StemLanguage> Function()? stemLanguages,
     this._now = DateTime.now,
-  }) : changes = changes ?? const Stream<void>.empty(),
+  }) : _languages = QueryLanguages(_db, stemLanguages ?? _noLanguages),
+       changes = changes ?? const Stream<void>.empty(),
        _lookups = vocabulary == null
            ? null
            : ContainsLookups(ContainsExpander(vocabulary)),
        _suggester = vocabulary == null ? null : WordSuggester(vocabulary) {
     _changes = changes?.listen((_) {
       _folders.invalidate();
+      _languages.invalidate();
       _lookups?.invalidate();
     });
   }
@@ -243,6 +251,11 @@ final class SearchRepo implements SearchSource {
   final Stream<void> changes;
 
   final IndexDatabase _db;
+
+  /// The languages a word search also asks the stems of its words in.
+  final QueryLanguages _languages;
+
+  static Set<StemLanguage> _noLanguages() => const {};
 
   /// The clock the ranking tells a recent note by.
   final DateTime Function() _now;
@@ -294,7 +307,8 @@ final class SearchRepo implements SearchSource {
   @override
   Future<List<Suggestion>> suggest(String word, {bool prefix = false}) async {
     final suggester = _suggester;
-    if (suggester == null) return const [];
+    // The terms of a CJK word are bigrams: nothing near it to suggest.
+    if (suggester == null || hasCjk(word)) return const [];
     final job = suggester.check(word, prefix: prefix);
     _suggesting.add(job);
     try {
@@ -346,7 +360,12 @@ final class SearchRepo implements SearchSource {
     List<QueryRow>? rows;
     try {
       rows = await _turn<List<QueryRow>?>(id, null, () async {
-        final compiled = await compileFor(_db, query, folders: _folders);
+        final compiled = await compileFor(
+          _db,
+          query,
+          folders: _folders,
+          stems: await _languages.stems(),
+        );
         return compiled.match == null
             ? await runQueryStatement(
                 _db,
@@ -442,7 +461,12 @@ final class SearchRepo implements SearchSource {
           name: name,
           now: _now(),
         )
-      : runQueryStatement(_db, compiled.ordered(order, limit: limit));
+      : runQueryStatement(
+          _db,
+          compiled.stemmed == null
+              ? compiled.ordered(order, limit: limit)
+              : compiled.stemmedOrdered(order, limit: limit),
+        );
 
   @override
   Future<PassageSet?> passages(
@@ -451,12 +475,26 @@ final class SearchRepo implements SearchSource {
   ) async {
     if (needles.isEmpty) return null;
     try {
-      return await _passagesOf(p.join(root, hit.path), needles);
+      final stems = await _languages.stems();
+      return await _passagesOf(p.join(root, hit.path), [
+        for (final needle in needles) _withStems(needle, stems),
+      ], _languages.library());
     } on Object catch (e) {
       const AppLogger(name: 'search').warning('passages of ${hit.path}: $e');
       return null;
     }
   }
+
+  /// [needle] with the stems of its word in [stems]: a piece of text looked
+  /// for inside words has none.
+  static PassageNeedle _withStems(PassageNeedle needle, QueryStems stems) =>
+      needle.mode == PassageMode.contains || stems.isEmpty
+      ? needle
+      : PassageNeedle(
+          needle.text,
+          mode: needle.mode,
+          stems: stems.ofText(needle.text).toSet(),
+        );
 
   @override
   Future<List<SearchHit>> searchContains(
@@ -690,7 +728,7 @@ final class SearchRepo implements SearchSource {
     final found = await _expansionHits(
       [
         for (final expression in expressions) '($expression)',
-        for (final piece in broad) wordExpression(piece),
+        for (final piece in broad) wordMatch(piece),
       ].join(' AND '),
       query,
       id,
@@ -755,8 +793,11 @@ final class SearchRepo implements SearchSource {
 // context, which holds the async body's future and cannot be sent.
 
 /// The passages of the note at [abs] for [needles], on an isolate.
-Future<PassageSet?> _passagesOf(String abs, List<PassageNeedle> needles) =>
-    Isolate.run(() => passagesInFile(abs, needles));
+Future<PassageSet?> _passagesOf(
+  String abs,
+  List<PassageNeedle> needles,
+  Set<StemLanguage> library,
+) => Isolate.run(() => passagesInFile(abs, needles, library: library));
 
 /// The contains excerpt of each note at [paths], null where it has none,
 /// on an isolate.

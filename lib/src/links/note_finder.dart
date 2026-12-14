@@ -14,6 +14,7 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/links/stem_rank.dart';
 import 'package:niman/src/links/stem_rows.dart';
 import 'package:niman/src/search/query.dart';
+import 'package:niman/src/search/tokens/cjk_bigrams.dart';
 
 /// Finds notes by name, alias and title in the library's index.
 final class NoteFinder {
@@ -23,7 +24,8 @@ final class NoteFinder {
   final IndexDatabase _db;
 
   /// How many characters a text needs before it finds anything: a single
-  /// letter names half the library.
+  /// letter names half the library. A CJK character is a word, and needs
+  /// one.
   static const int minChars = 2;
 
   /// The paths of the files [query] finds, best first, at most [limit]:
@@ -31,7 +33,8 @@ final class NoteFinder {
   /// ones that hold it, then the titles with a word that starts with it.
   Future<List<String>> paths(String query, {int limit = 50}) async {
     final q = query.trim().toLowerCase();
-    if (q.runes.length < minChars) return const [];
+    // A CJK character is a word of its own (#1509).
+    if (q.runes.length < minChars && !hasCjk(q)) return const [];
     final rows = await StemRows(_db).rows(q, StemRows.anyFile);
     final out = <String>[
       for (final r in rankStems(rows, q).take(limit)) r.path,

@@ -145,6 +145,7 @@ void main() {
         settings,
         (_) async {},
         (look) async => shown.add(look),
+        (_) async {},
       );
       expect(await preferences.comicLook, const ComicLook());
       final look = ComicLook(
