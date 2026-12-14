@@ -547,6 +547,32 @@ void main() {
       expect(result?.found?.address.uri.toString(), textos.address);
     });
 
+    testWidgets(
+      'is kept at the address the list gives, not where the probe went',
+      (tester) async {
+        probe.answer = (a, user, password, trusted) => CatalogFound(
+          address: CatalogAddress.parse('https://www.textos.info/v2/catalogo'),
+          title: 'textos.info',
+          credentialsNeeded: false,
+          searchable: true,
+        );
+        await show(tester);
+        await scrollToList(tester);
+        await tester.tap(addButton(textos));
+        await tester.pumpAndSettle();
+
+        expect(result?.found?.address.uri.toString(), textos.address);
+        expect(result?.found?.title, 'textos.info');
+        // So the library's catalog is this one, and its row says so.
+        final kept = Catalog(
+          id: 'c1',
+          name: 'textos.info',
+          url: result!.found!.address.uri.toString(),
+        );
+        expect(textos.isIn(kept), isTrue);
+      },
+    );
+
     testWidgets('show that one is being tried, and hold the others back', (
       tester,
     ) async {

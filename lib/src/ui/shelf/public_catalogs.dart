@@ -1,4 +1,6 @@
+import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/public_catalog.dart';
+import 'package:niman/src/opds/opds_search_template.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The catalogs offered ready to add (#1527): short, curated, with free and
@@ -10,6 +12,11 @@ final List<PublicCatalog> publicCatalogs = List.unmodifiable([
     id: 'gutenberg',
     name: 'Project Gutenberg',
     address: 'https://www.gutenberg.org/ebooks.opds/',
+    // The description its feeds link to is a 404; this search answers.
+    search: const OpdsSearchTemplate(
+      'https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}',
+      type: 'application/atom+xml;profile=opds-catalog',
+    ),
     about: () => AppStrings.catalogPublicGutenberg,
   ),
   PublicCatalog(
@@ -27,3 +34,12 @@ final List<PublicCatalog> publicCatalogs = List.unmodifiable([
     about: () => AppStrings.catalogPublicWolneLektury,
   ),
 ]);
+
+/// The public catalog [catalog] is, or null: by its address, wherever it came
+/// from (the list, the address typed, another device).
+PublicCatalog? publicCatalogOf(Catalog catalog, {List<PublicCatalog>? among}) {
+  for (final entry in among ?? publicCatalogs) {
+    if (entry.isIn(catalog)) return entry;
+  }
+  return null;
+}

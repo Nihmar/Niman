@@ -50,6 +50,17 @@ final class CatalogFound extends CatalogTried {
     super.user,
   });
 
+  /// This result with the catalog kept at [address] instead: the one the
+  /// caller chose over the one the probe moved to.
+  CatalogFound at(CatalogAddress address) => CatalogFound(
+    address: address,
+    title: title,
+    credentialsNeeded: credentialsNeeded,
+    searchable: searchable,
+    trustedFingerprint: trustedFingerprint,
+    user: user,
+  );
+
   /// The root feed's title: what the catalog is called by default.
   final String title;
 

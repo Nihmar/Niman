@@ -216,13 +216,16 @@ final class _CatalogDialogState extends State<CatalogDialog> {
     final result = await widget.probe(entry.address);
     if (!mounted) return;
     if (result is CatalogFound) {
+      // The list says where the catalog is: the probe may have followed it to
+      // its OPDS 2.0 address, and the catalog is kept at the vouched one, so
+      // that it is still this one in the library.
       Navigator.pop(
         context,
         CatalogDialogResult(
           address: entry.address,
           name: entry.name,
           user: '',
-          found: result,
+          found: result.at(CatalogAddress.parse(entry.address)),
         ),
       );
       return;

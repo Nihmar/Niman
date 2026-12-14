@@ -95,9 +95,6 @@ for an address you type, and adds it, named as in the list, or says why it
 could not (the dialog stays open). After that it is a catalog like any
 other: change its name, remove it. One the library already has says
 *Added* in its place. The list is not shown when you change a catalog.
-Project Gutenberg's own search address does not answer at present, so
-searching it says the address was not found; browsing and downloading
-work.
 
 **`http://` addresses** are allowed, and warned about: the password and the
 books travel unencrypted. That is fine on a home network or over a VPN.

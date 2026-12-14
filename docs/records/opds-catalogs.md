@@ -150,20 +150,37 @@ The *Add catalog* dialog shows them under its fields (not when editing), each
 with **Add**. One tap runs the same probe as **Try** on the catalog's address
 and, if it is found, closes the dialog with the result the typed address would
 have given (the catalog's name, no user), so `CatalogService.add` and the
-secrets are the ones every catalog goes through. While it is tried the row
+secrets are the ones every catalog goes through. The catalog is kept **at the
+address the list gives**: the probe may have followed a 1.2 root to its OPDS 2.0
+one (see [opds-2.md](opds-2.md)), and the dialog puts the vouched address back
+(`CatalogFound.at`), so that it is still this catalog in the library. Which
+catalog is which is `PublicCatalog.isIn`: the address it is kept at, or one the
+entry vouches for in `alsoAt`, compared as `CatalogAddress` writes them,
+**never the host**, because another catalog on the same server is another
+catalog. A catalog typed by hand at that address, or brought by the sync, is the
+same one. While it is tried the row
 shows a spinner and the other **Add** buttons wait; a failure is the probe's
 own words, under the list, and the dialog stays. A catalog is *in the library*
-when its address, as `CatalogAddress` writes it, is one of the catalogs' (a
-catalog added at the 2.0 address its 1.2 root pointed to is not recognised as
-the one it came from).
+when `isIn` says so (one typed by hand that the probe moved to an OPDS 2.0
+address the list does not vouch for is not recognised).
+
+**A search of its own.** An entry may carry `search`, an OpenSearch template
+kept beside its address. `OpdsClient` takes it as `fallbackSearch` and uses it
+only when the catalog's own description does not answer as one: a 404, a page
+that is no description, or a description with no template to use. A description
+that works wins, and a network or account failure is told as it is.
+`openCatalogFeeds` looks it up with `publicCatalogOf(catalog)`, so a catalog
+added by hand, or one that was already in the library, has it too; nothing is
+stored in the catalog.
 
 What an entry has to be: free and DRM-free books, an EPUB offered straight, no
 account. What was checked on 2026-12-14, walking the live feeds:
 
 - **Project Gutenberg**: the root and *Popular* open, each book is a door to
-  its own feed, and that feed offers its EPUBs straight. Its OpenSearch description (the only search
-  it gives, `/catalog/osd-books.xml`) answers 404, so a search finds nothing
-  while `/ebooks/search.opds/?query=…` itself works.
+  its own feed, and that feed offers its EPUBs straight. Its OpenSearch
+  description (the only search it gives, `/catalog/osd-books.xml`) answers 404
+  while `/ebooks/search.opds/?query=…` itself works, so the entry carries that as
+  its `search` (above).
 - **textos.info**: sections use `rel="http://opds-spec.org/subsection"`, which
   `OpdsEntryParser` did not take for a door (*Autores*, *Titulos* read as
   notes); it does now. Search is an OpenSearch description whose Atom template

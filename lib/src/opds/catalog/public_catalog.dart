@@ -1,6 +1,7 @@
 import 'package:meta/meta.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_address.dart';
+import 'package:niman/src/opds/opds_search_template.dart';
 
 /// A public catalog the app offers ready to add (#1527): free, DRM-free
 /// books and no account.
@@ -15,6 +16,8 @@ final class PublicCatalog {
     required this.address,
     required this.about,
     this.languages = const [],
+    this.alsoAt = const [],
+    this.search,
   });
 
   /// What identifies it in the interface (a key, never shown).
@@ -32,10 +35,24 @@ final class PublicCatalog {
   /// One line on what it holds, in the language in use.
   final String Function() about;
 
-  /// Whether [catalog] is this one: the same address as it is kept.
-  bool isIn(Catalog catalog) => catalog.url == _kept;
+  /// Other addresses the same catalog is known by (its OPDS 2.0 root, say),
+  /// each one this list vouches for.
+  final List<String> alsoAt;
 
-  String get _kept => CatalogAddress.parse(address).uri.toString();
+  /// What to search with when the catalog's own search description does not
+  /// answer (Project Gutenberg's is a 404): the server's own search address,
+  /// as an OpenSearch template. Used only then; a description that works
+  /// wins.
+  final OpdsSearchTemplate? search;
+
+  /// Whether [catalog] is this one: it is kept at [address], or at one of
+  /// [alsoAt]. The match is by address, as they are kept, and never by host:
+  /// another catalog on the same server is another catalog.
+  bool isIn(Catalog catalog) =>
+      [address, ...alsoAt].any((a) => _kept(a) == catalog.url);
+
+  static String _kept(String address) =>
+      CatalogAddress.parse(address).uri.toString();
 
   /// Whether any of [catalogs] is this one.
   bool isInAny(Iterable<Catalog> catalogs) => catalogs.any(isIn);

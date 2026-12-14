@@ -2,20 +2,27 @@
 // has real answers of its server in test/fixtures/opds/ that this client
 // reads: navigation opens, books are listed, an EPUB is offered straight and
 // with no DRM, and the search says where it goes.
+// The XML bodies are written as adjacent literals.
+// ignore_for_file: missing_whitespace_between_adjacent_strings
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
+import 'package:niman/src/opds/catalog/catalog.dart';
+import 'package:niman/src/opds/catalog/catalog_access.dart';
 import 'package:niman/src/opds/catalog/catalog_address.dart';
 import 'package:niman/src/opds/catalog/catalog_probe.dart';
 import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/catalog/public_catalog.dart';
+import 'package:niman/src/opds/opds_failure.dart';
 import 'package:niman/src/opds/opds_feed.dart';
 import 'package:niman/src/opds/opds_feed_parser.dart';
 import 'package:niman/src/opds/opds_format.dart';
 import 'package:niman/src/opds/opds_search_description.dart';
+import 'package:niman/src/opds/opds_search_template.dart';
+import 'package:niman/src/ui/shelf/catalog_feeds.dart';
 import 'package:niman/src/ui/shelf/public_catalogs.dart';
 import 'package:path/path.dart' as p;
 
@@ -141,8 +148,9 @@ void main() {
         final description = fixtures.description;
         if (description == null) {
           // Gutenberg's own description answers 404 (checked 2026-12-14): the
-          // client knows there is a search and the server cannot give it.
+          // entry carries the search that does answer.
           expect(root.searchDescription, isNotNull);
+          expect(catalog.search, isNotNull);
           return;
         }
         final template = OpdsSearchDescription.parse(_text(description)).best;
@@ -310,6 +318,140 @@ void main() {
       expect(entry.isInAny(await service.list()), isTrue);
       final other = publicCatalogs.last;
       expect(other.isInAny(await service.list()), isFalse);
+    });
+  });
+
+  group('which catalog is which', () {
+    final gutenberg = publicCatalogs.firstWhere((c) => c.id == 'gutenberg');
+    Catalog at(String url, {String name = 'x'}) =>
+        Catalog(id: 'c1', name: name, url: url);
+
+    test('by the address it is kept at, however it was added', () {
+      expect(
+        gutenberg.isIn(at('https://www.gutenberg.org/ebooks.opds/')),
+        isTrue,
+      );
+      expect(
+        publicCatalogOf(
+          at('https://www.gutenberg.org/ebooks.opds/', name: 'Mine'),
+        ),
+        same(gutenberg),
+      );
+    });
+
+    test('never by the host: another catalog on the server is another', () {
+      expect(
+        gutenberg.isIn(at('https://www.gutenberg.org/other.opds')),
+        isFalse,
+      );
+      expect(gutenberg.isIn(at('https://www.gutenberg.org/')), isFalse);
+      expect(
+        gutenberg.isIn(at('http://www.gutenberg.org/ebooks.opds/')),
+        isFalse,
+      );
+      expect(publicCatalogOf(at('https://example.org/opds')), isNull);
+    });
+
+    test('and by an address the list vouches for', () {
+      const entry = PublicCatalog(
+        id: 'x',
+        name: 'X',
+        address: 'https://x.example/opds/v1',
+        alsoAt: ['https://x.example/opds/v2'],
+        about: _about,
+      );
+      expect(entry.isIn(at('https://x.example/opds/v1')), isTrue);
+      expect(entry.isIn(at('https://x.example/opds/v2')), isTrue);
+      expect(entry.isIn(at('https://x.example/opds/v3')), isFalse);
+    });
+  });
+
+  group('a catalog whose own search description is dead', () {
+    test('Project Gutenberg has a search of its own to fall back on', () {
+      final gutenberg = publicCatalogs.firstWhere((c) => c.id == 'gutenberg');
+      expect(
+        gutenberg.search!
+            .expand('dante', Uri.parse(gutenberg.address))
+            .toString(),
+        'https://www.gutenberg.org/ebooks/search.opds/?query=dante',
+      );
+    });
+
+    test(
+      'every fallback is a template with a place for the terms, on its host',
+      () {
+        for (final catalog in publicCatalogs) {
+          final search = catalog.search;
+          if (search == null) continue;
+          expect(search.hasSearchTerms, isTrue, reason: catalog.id);
+          expect(
+            search.expand('x', Uri.parse(catalog.address)).host,
+            Uri.parse(catalog.address).host,
+          );
+        }
+      },
+    );
+
+    test('is searched with it, however the catalog was added', () async {
+      final server = await FakeOpdsServer.start((r) {
+        switch (r.uri.path) {
+          case '/osd':
+            r.response.statusCode = HttpStatus.notFound;
+          case '/find':
+            r.response.headers.contentType = ContentType.parse(
+              'application/atom+xml',
+            );
+            r.response.write(
+              '<feed xmlns="http://www.w3.org/2005/Atom"><title>found '
+              '${r.uri.queryParameters['query']}</title></feed>',
+            );
+          default:
+            r.response.headers.contentType = ContentType.parse(
+              'application/atom+xml',
+            );
+            r.response.write(
+              '<feed xmlns="http://www.w3.org/2005/Atom"><title>root</title>'
+              '<link rel="search" type="application/opensearchdescription+xml" '
+              'href="/osd"/></feed>',
+            );
+        }
+      });
+      addTearDown(server.close);
+      final known = [
+        PublicCatalog(
+          id: 'x',
+          name: 'X',
+          address: '${server.url('/opds')}',
+          search: const OpdsSearchTemplate('/find?query={searchTerms}'),
+          about: _about,
+        ),
+      ];
+      // A catalog the user typed in by hand, under a name of their own.
+      final byHand = Catalog(
+        id: 'zz',
+        name: 'Mine',
+        url: '${server.url('/opds')}',
+      );
+      final feeds = OpdsCatalogFeeds(
+        byHand,
+        const CatalogAccess(),
+        among: known,
+      );
+      addTearDown(feeds.close);
+      final root = await feeds.root();
+      expect((await feeds.search(root, 'dante')).title, 'found dante');
+
+      // Another catalog on the same server has no such fallback.
+      final other = OpdsCatalogFeeds(
+        Catalog(id: 'o', name: 'o', url: '${server.url('/elsewhere')}'),
+        const CatalogAccess(),
+        among: known,
+      );
+      addTearDown(other.close);
+      await expectLater(
+        other.search(await other.root(), 'dante'),
+        throwsA(isA<OpdsNotFound>()),
+      );
     });
   });
 
