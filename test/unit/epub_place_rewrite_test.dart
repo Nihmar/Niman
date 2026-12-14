@@ -147,7 +147,7 @@ void main() {
   });
 
   test('a link out of a companion moves, and has no quote to rewrite', () {
-    final link =
+    const link =
         '[[Books/Dune.epub#chapter=OEBPS%2Fch1.xhtml&line=2&chars=3-9|Dune]]';
     final rewritten = _rewrite('See $link, and the rest.\n', before, after);
     expect(rewritten.text, contains('line=4&chars=3-9'));
@@ -156,17 +156,21 @@ void main() {
   });
 
   test('a link with no characters follows its line', () {
-    final note =
+    const note =
         'Go to [[Books/Dune.epub#chapter=OEBPS%2Fch1.xhtml&line=2|there]].\n';
     expect(_rewrite(note, before, after).text, contains('&line=4|'));
   });
 
   test('a highlight keeps its colour; the gathered section follows too', () {
     final highlight = _annotation(before, words, highlight: true);
+    final said = _annotation(
+      before,
+      words,
+      comment: 'Said.',
+    ).toMarkdown(linkType: LinkType.wikilink).split('\n').skip(2).join('\n');
     final note =
         '${companion(highlight)}\n'
-        '<!-- niman:gathered -->\n\n## Marks\n\n### One\n\n'
-        '${_annotation(before, words, comment: 'Said.').toMarkdown(linkType: LinkType.wikilink).split('\n').skip(2).join('\n')}\n'
+        '<!-- niman:gathered -->\n\n## Marks\n\n### One\n\n$said\n'
         '<!-- /niman:gathered -->\n';
     final rewritten = _rewrite(note, before, after).text!;
     expect('line=4'.allMatches(rewritten), hasLength(2));
@@ -176,7 +180,7 @@ void main() {
   });
 
   test('a page of the quote is not a place: another key is left alone', () {
-    final note =
+    const note =
         'See [[Books/Dune.pdf#page=3&chars=1-4|p. 3]] and '
         '[[Books/Dune.epub#chapter=OEBPS%2Fch1.xhtml&line=2|there]].\n';
     final result = _rewrite(note, before, after);
