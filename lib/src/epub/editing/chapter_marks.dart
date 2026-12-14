@@ -69,6 +69,15 @@ final class ChapterMarks {
     return _ranges[line] ??= _compare(line);
   }
 
+  /// The line of the chapter as it was that [line] came from: its own, or
+  /// the nearest above it that came from one; 0 when none did.
+  int originOf(int line) {
+    for (var at = line.clamp(0, _origin.length - 1); at >= 0; at--) {
+      if (_origin[at] >= 0) return _origin[at];
+    }
+    return 0;
+  }
+
   /// Follows [edit], which replaced [SourceEdit.removedLines] lines from
   /// [SourceEdit.firstLine] by [SourceEdit.insertedLines].
   void edited(SourceEdit edit) {

@@ -36,6 +36,7 @@ import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/markdown/buffer_block_anchors.dart';
 import 'package:niman/src/markdown/edit/edit_history.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
+import 'package:niman/src/markdown/edit/source_decorations.dart';
 import 'package:niman/src/markdown/edit/source_matches.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/source_view.dart';
@@ -111,8 +112,16 @@ final class MarkdownSurface extends StatelessWidget {
     this.deadLinks,
     this.onLinkHover,
     this.onPaste,
+    this.decorations,
+    this.paragraphKeys = false,
     super.key,
   });
+
+  /// See [SourceServices.decorations].
+  final SourceDecorations? decorations;
+
+  /// See [SourceBehaviour.paragraphKeys].
+  final bool paragraphKeys;
 
   /// See [SourceLook.lineTokens].
   final List<Token> Function(String line)? lineTokens;
@@ -296,6 +305,7 @@ final class MarkdownSurface extends StatelessWidget {
       typographyLanguage: typographyLanguage,
       autofocus: autofocus,
       templateCommands: templateCommands,
+      paragraphKeys: paragraphKeys,
     ),
     actions: SourceActions(
       formatMenu: formatMenu,
@@ -315,6 +325,7 @@ final class MarkdownSurface extends StatelessWidget {
       notePath: notePath,
       blockAnchors: blockAnchors,
       deadLinks: deadLinks,
+      decorations: decorations,
     ),
   );
 }

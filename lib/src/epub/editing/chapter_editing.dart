@@ -109,6 +109,10 @@ final class ChapterEditing implements SourceDecorations {
   /// The undo history.
   EditHistory get history => surface.history;
 
+  /// The line of the chapter as the book has it that [line] of the text
+  /// stands at: where the reader goes when the editing is left.
+  int readerLine(int line) => marks.originOf(line);
+
   /// The chapter's text now.
   String get text => buffer.text;
 

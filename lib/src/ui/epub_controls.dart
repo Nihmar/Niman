@@ -57,7 +57,38 @@ final class EpubControls extends ChangeNotifier {
   bool get canTakeScreen => _screen != null;
 
   /// Whether the pane holds the screen, over the shell.
-  bool get holdsScreen => _screen?.value?.owner == owner;
+  bool get holdsScreen =>
+      _screen?.value?.owner == owner && !_screen!.value!.inPlace;
+
+  bool get _holdsAny => _screen?.value?.owner == owner;
+
+  /// Told when Back took the screen from a book being edited: the editing
+  /// is over.
+  VoidCallback? onEditingEnded;
+
+  bool _editing = false;
+
+  /// Whether the book is being edited (#1535).
+  bool get editing => _editing;
+
+  /// The book is being edited: over the shell where [cover] is true — a
+  /// phone's editor has the whole screen — else in place, holding the screen
+  /// so that Back steps out of the editing first.
+  void beginEditing({required bool cover}) {
+    _editing = true;
+    _shown = !cover;
+    _screen?.value = BookScreen(owner, immersive: false, inPlace: !cover);
+    notifyListeners();
+  }
+
+  /// The editing is over: the screen goes back, the controls shown.
+  void endEditing() {
+    if (!_editing) return;
+    _editing = false;
+    _shown = true;
+    if (_holdsAny) _screen!.value = null;
+    notifyListeners();
+  }
 
   /// Whether it holds it with the system's bars gone.
   bool get immersive => holdsScreen && _screen!.value!.immersive;
@@ -73,6 +104,10 @@ final class EpubControls extends ChangeNotifier {
     // The screen came back to the shell — Back, Esc, another book taking
     // it: the pane is whole again, with its controls.
     if (!holdsScreen) _shown = true;
+    if (_editing && !_holdsAny) {
+      _editing = false;
+      onEditingEnded?.call();
+    }
     notifyListeners();
   }
 

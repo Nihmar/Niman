@@ -103,7 +103,7 @@ final class EpubEditSession extends ChangeNotifier {
   final Duration rest;
 
   /// Told why an edit of a locked line was not made.
-  final void Function(String reason)? onRefused;
+  void Function(String reason)? onRefused;
 
   DiskStamp? _stamp;
   final Map<String, ChapterEditing> _open = {};
@@ -178,7 +178,7 @@ final class EpubEditSession extends ChangeNotifier {
           edited: edited,
           unplaced: unplaced,
           onEdited: (_) => _edited(),
-          onRefused: onRefused,
+          onRefused: (reason) => onRefused?.call(reason),
         );
         _open[file] = editing;
         _counts[file] = await changedParagraphsInBackground(
