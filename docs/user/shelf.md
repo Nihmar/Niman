@@ -5,12 +5,11 @@ in it, and the OPDS **catalogs** (a Calibre-Web, a Kavita, a Komga, a
 Jellyfin library) a library can browse. It is one of the destinations of the
 rail and the bottom bar, between Home and Study.
 
-> **What works today.** The Shelf lists what you are reading and lets you
-> add, change and browse catalogs. The grid of the library's books (covers,
-> filters, sorting) and **downloading** a book from a catalog are still to
-> come: the Shelf says so where they will be, and a book's **Download**
-> button is there, disabled. A book you already have opens from the tree, as
-> before.
+> **What works today.** The Shelf lists what you are reading, lets you add,
+> change and browse catalogs, and **downloads** their books into the
+> library. The grid of the library's books (covers, filters, sorting) is
+> still to come: the Shelf says so where it will be. A book you already have
+> opens from the tree, as before.
 
 ## The tab starts hidden
 
@@ -100,10 +99,11 @@ Opening a catalog shows its feeds:
   not. A new search replaces the last.
 - The **facets** the server offers (sort orders, languages) are chips.
 - A long feed loads its **next page** as the list reaches its end.
-- Each book is a row with its title, authors and formats, and a state:
-  **Download** (disabled for now), or **Protected by DRM** (Adobe or LCP)
-  with the reason, which Niman cannot open, or *No format that Niman can
-  open* for a book offered only as an AZW3, say.
+- Each book is a row with its picture, title, authors and formats, and a
+  state: **Download**; **Downloading n%** with **Cancel**; **In the library**
+  with **Open**; or **Protected by DRM** (Adobe or LCP) with the reason, which
+  Niman cannot open, or *No format that Niman can open* for a book offered
+  only as an AZW3, say.
 
 A tap on a book opens its **page**: cover, the metadata the catalog gives,
 the list of formats (EPUB chosen first; a format Niman cannot open is listed
@@ -112,10 +112,56 @@ it. The page sits **beside the list** on a tablet in landscape, **in place of
 the list** (one step down the trail) on a computer, and **on a page of its
 own** on a phone and on a tablet held upright.
 
+### Downloading
+
+**Download** puts the book in the library as a file like any other: it is
+indexed, searched, read with its position, and it **syncs** with the rest of
+the library.
+
+- **Where.** In the library's **download folder**, one folder per author:
+  `Books/Italo Svevo/Senilità.epub` (`Libri/…` in Italian, and so on). The
+  folder is named in the language of the app the first time a book is
+  downloaded and kept from then on; change it in **Settings → Catalogs →
+  Download folder**. A book with no author goes in *Unknown author*. A name
+  that is taken gets a number; the same book, byte for byte, is not
+  downloaded twice.
+- **Which format.** The one the book's page has chosen: EPUB first, then the
+  first format Niman opens. Choose another on the book's page before
+  **Download into the library**; a row downloads the first.
+- **While it goes.** The book is written under a hidden name and put in its
+  place only when it is whole, so the library, the search and the sync never
+  see half a book. **Cancel** stops it and leaves nothing behind.
+- **It goes on without the page.** Leave the Shelf, close the page, turn the
+  tablet or resize the window: the download is the library's, not the
+  screen's. It stops when the library is closed.
+- **When it fails**, a note says which book and why — no room left on the
+  device, the library's folder cannot be written, the catalog asks for its
+  password again, a certificate to trust, the catalog could not be reached
+  (with **Retry**), or the catalog did not send a book — wherever you are in
+  the app.
+- **In the library.** The row, and the book's page, say so once it is there,
+  on this device and on every device the library syncs to, with **Open**. An
+  entry stays *In the library* only while its file does: delete it and the
+  row offers **Download** again.
+- **Open** closes the pages the Shelf pushed over the app (on a phone) and
+  opens the book in its reader.
+- **DRM.** A protected book is shown and never downloaded; a format Niman
+  does not open is listed and disabled.
+
 If the catalog cannot be read the page says why, in plain words, and offers
 what helps: **Enter password** when the catalog asks for one or refuses the
 one this device holds, **Trust this certificate** for a certificate it cannot
 verify, **Retry** when it could not be reached.
+
+## Pictures
+
+The pictures of the books are fetched as the rows are drawn, and only those:
+a row scrolled past fetches nothing. They are kept in a cache folder of the
+device, never in the library and never synced, bounded to 64 MiB (the least
+recently used go first), and fetched with the catalog's own account. A book
+with no picture, or one that cannot be read, shows a book's outline in its
+place. Changing a catalog's address, user, password or trusted certificate,
+or removing it, lets go of what was fetched with the old one.
 
 ## Platforms
 

@@ -65,7 +65,10 @@ switch. The whole story is in [features.md](features.md).
 
 **Settings → Library → Catalogs** lists the library's OPDS catalogs, with
 **Add catalog** under them; tapping one, or its ⋮ menu's **Edit**, changes
-it, and **Remove** takes it away. It is the way to the first catalog that
+it, and **Remove** takes it away. Above them, **Download folder** shows where
+the books go (the default name, in the language of the app, until the first
+download names it) and picks another folder of the library, as the other
+folder settings do; it is in the settings search too. It is the way to the first catalog that
 needs no [Shelf](shelf.md), which starts hidden; the list lives in
 `settings.json` (`catalogs`, an object keyed by each catalog's id, with its
 name, address and user) and travels with the library, while the password and
@@ -135,6 +138,8 @@ sync) in `.niman/settings.json`.
 | `attachmentsFolder` | `assets` | Where copied-in images and voice clips live, under the library root |
 | `annotationsFolder` | `Annotations` | Where a note annotating a PDF or a book is made, when the file has none yet (see [organization](organization.md)) |
 | `captureFolder` | `Clippings` | Where a web page or a quote captured as a new note goes (**Settings → Folders and paths → Web captures folder**), whatever `newItemLocation` says; the capture can still pick another folder for one page. Its pictures go in `attachmentsFolder` (see [web capture](web-capture.md)) |
+| `booksFolder` | none (= named by the first download) | Where books downloaded from a catalog go, one folder per author (**Settings → Catalogs → Download folder**, see [shelf](shelf.md#downloading)): the app's word for *Books* in its language the first time, kept from then on, and following the folder when it is renamed |
+| `catalogs` | none | The library's OPDS catalogs, an object keyed by each catalog's id: `{"name", "url", "user"}`; the password and a trusted certificate stay on the device (see [shelf](shelf.md#catalogs)) |
 | `highlightColour` | `yellow` | The colour a passage of a PDF or a book is highlighted in: the one last chosen (`yellow`, `green`, `blue`, `pink`; see [organization](organization.md)) |
 | `linkType` | `wikilink` | What the link button inserts (`wikilink` or `markdown`) |
 | `exportFolder` | `system` | Where an export's save dialog opens (**Settings → Folders and paths → Export folder**, #1286): `system` (wherever the system opens it) or `library` (this library's folder); see [export](export.md#where-it-lands) for what each platform's dialog takes |
