@@ -14,11 +14,11 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_scan.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/epub/epub_looks.dart';
-import 'package:niman/src/flashcards/review_store.dart';
 import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/library/app_preferences.dart';
 import 'package:niman/src/library/container_path.dart';
 import 'package:niman/src/library/file_watcher.dart';
+import 'package:niman/src/library/forget_removed_files.dart';
 import 'package:niman/src/library/index_library_tree.dart';
 import 'package:niman/src/library/index_progress_throttle.dart';
 import 'package:niman/src/library/indexing_status.dart';
@@ -45,8 +45,6 @@ import 'package:niman/src/library/stored_app_preferences.dart';
 import 'package:niman/src/library/watch_batch_applier.dart';
 import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
-import 'package:niman/src/opds/download/book_origins.dart';
-import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/tag_repo.dart';
@@ -834,15 +832,12 @@ final class LibraryController implements LibrarySession {
   void _bump({bool tree = true, Set<int>? folders}) =>
       _changes.bump(tree: tree, folders: folders);
 
-  /// Fires with the paths a re-index pruned, and drops their reading
-  /// positions, review states and book origins: those files are ones the
-  /// library saw leave (#492, #533, #1521).
+  /// Fires with the paths a re-index pruned, and drops what is kept about
+  /// them beside the index.
   void _onRemoved(String root, Set<String> removed) {
     if (removed.isEmpty || _changes.isClosed) return;
     _changes.removed(removed);
-    unawaited(ReadingPositions(root).removed(removed));
-    unawaited(ReviewStore(root).removed(removed));
-    unawaited(BookOrigins(root).removed(removed));
+    forgetRemovedFiles(root, removed);
   }
 
   /// Drops everything that belongs to the open library, the index file
