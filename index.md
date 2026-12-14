@@ -22,6 +22,8 @@ you need:
 - [Flashcards](docs/user/flashcards.md) — a note as a deck, studied with
   spaced repetition.
 - [Kanban boards](docs/user/kanban.md) — a note as columns of cards.
+- [Shelf](docs/user/shelf.md) — the library's books, and OPDS catalogs to
+  browse.
 - [Organization](docs/user/organization.md) — the tree, trash, history,
   frontmatter and tags; PDFs, books and comics, annotating them and looking
   up a word; voice notes and their transcription; importing HTML, Notion and

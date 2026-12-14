@@ -13,7 +13,7 @@ library.
 Settings is split into areas, grouped by what they change: **App**
 (appearance, themes, editor, keyboard shortcuts, commands, text
 recognition, dictionaries, export, updates, diagnostics),
-the open **Library** (features, folders, journal, study, navigation, trash and history, sync,
+the open **Library** (features, folders, journal, study, catalogs, navigation, trash and history, sync,
 transcription, reminders), and **Maintenance** (re-index, rebuild the index, import a Notion
 export or a folder, import or export the calendar's events as `.ics` (see [journal](journal.md#import-and-export-ics)), convert an EPUB or an HTML file to Markdown, switch
 or close the library; in the settings window only the two library rows,
@@ -61,6 +61,17 @@ here, nor found by the search at the top (Reminders goes only when Todo
 and Calendar are both off). Nothing in the library's files is changed by a
 switch. The whole story is in [features.md](features.md).
 
+### Catalogs
+
+**Settings → Library → Catalogs** lists the library's OPDS catalogs, with
+**Add catalog** under them; tapping one, or its ⋮ menu's **Edit**, changes
+it, and **Remove** takes it away. It is the way to the first catalog that
+needs no [Shelf](shelf.md), which starts hidden; the list lives in
+`settings.json` (`catalogs`, an object keyed by each catalog's id, with its
+name, address and user) and travels with the library, while the password and
+a trusted certificate stay on the device. It follows the **Catalogs** switch
+in [Features](features.md): off, the area is not listed.
+
 ### Navigation
 
 **Settings → Navigation** orders the phone's bottom bar and the
@@ -79,7 +90,8 @@ beside the list is a preview of the result.
 
 **Study** starts hidden: a library with no flashcards has no use for it.
 The first deck made offers to show it, once; its switch here shows it any
-time.
+time. The [Shelf](shelf.md) starts hidden too, and is offered the first time
+a catalog is added.
 
 A destination whose feature is switched off in
 [Features](features.md) stays in this list, greyed, *Off in this library*,
@@ -148,7 +160,7 @@ sync) in `.niman/settings.json`.
 | `journalClockTimes` | false | Read an event's time as a clock (`09:00–12:00`, in the device's zone) rather than as `calendar.txt` writes it (`9-12`); the file is never touched by it (**Settings → Journal → Calendar → Event times**) |
 | `features` | none (= every feature on) | The switches that are off, by id: `{"todo": false}` (**Settings → Features**); an absent id reads as on, so a feature a later build adds is born on, and an id this build does not know is kept. Written only once a switch has been flipped (see [features](features.md)) |
 | `featuresReviewed` | false | Whether the Features introduction has been through its screen: written when the screen is left, never when it opens, and synced with the library |
-| `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name}` with `files`, `todo`, `search`, `home`, `quicknote`, `study`, `settings`, where `study` starts hidden and `start` (**Opens on**) is absent for Files; a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
+| `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name}` with `files`, `todo`, `search`, `home`, `shelf`, `quicknote`, `study`, `settings`, where `study` and `shelf` start hidden and `start` (**Opens on**) is absent for Files; a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
 
 The **Diagnostics and info** area also carries the first run again
 (#266): *What Niman can do* reopens the welcome deck read-only, and

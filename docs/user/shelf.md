@@ -1,0 +1,124 @@
+# Shelf
+
+The **Shelf** is the place for a library's books: the EPUBs, PDFs and comics
+in it, and the OPDS **catalogs** (a Calibre-Web, a Kavita, a Komga, a
+Jellyfin library) a library can browse. It is one of the destinations of the
+rail and the bottom bar, between Home and Study.
+
+> **What works today.** The Shelf lists what you are reading and lets you
+> add, change and browse catalogs. The grid of the library's books (covers,
+> filters, sorting) and **downloading** a book from a catalog are still to
+> come: the Shelf says so where they will be, and a book's **Download**
+> button is there, disabled. A book you already have opens from the tree, as
+> before.
+
+## The tab starts hidden
+
+A library with no catalog has no use for a Shelf, so it starts hidden, as
+[Study](flashcards.md#study-the-decks) does. It is offered the first time a
+catalog is added: a note at the bottom says *The Shelf holds your catalogs
+and your books*, with **Show**. You can also show it any time from
+**Settings → Navigation**, and `Ctrl+8` or the palette's **Go to: Shelf**
+reach it while it is hidden.
+
+It follows the **PDF, EPUB and comic readers** switch of
+[Features](features.md): with the readers off there is no Shelf at all.
+
+## The shape of it
+
+- **On a computer, and on a tablet in landscape**, a column stands beside the
+  page: **In the library**, and under **Catalogs** each catalog of the
+  library with **Add catalog**. The tree steps aside, as it does for Home.
+- **On a phone, and on a tablet held upright**, there is no column: the
+  library's page is the tab, and a **Catalogs** button heads it. The button
+  opens the list of catalogs (with **Add catalog**), and a catalog opens on a
+  page of its own.
+
+### In the library
+
+The **Reading** row lists the books, comics and PDFs you have begun and not
+finished, the latest first, each with how far you got. A tap opens the file
+in its reader. Under it, the place of the grid of the library's books says
+it is to come.
+
+## Catalogs
+
+A catalog belongs to the **library**: its name, address and user travel with
+the library through [sync](sync.md), so every device has it. Its
+**password** belongs to the **device**: it is kept in the system's secure
+storage, as the sync's password is, and never in the library or in a note.
+On another device the catalog is there and asks for its password the first
+time it is opened.
+
+Catalogs follow their own switch in [Features](features.md), **Catalogs**
+(under the readers): off, the Shelf shows only the library's own books and
+the palette has no **Add catalog**.
+
+### Adding one
+
+**Add catalog** is in the Shelf's column or Catalogs page, in
+**Settings → Catalogs** (the way in while the Shelf is still hidden), and in
+the command palette.
+
+- **Address** of the catalog's root feed. With no scheme, `https://` is
+  assumed; Niman never turns it into `http://` for you.
+- **Name**, which defaults to the catalog's own title.
+- **User** and **Password**, for a catalog that asks for them. Do not put
+  them in the address: a user or password inside the address is refused.
+- **Try** reads the catalog and says what it found: *OPDS catalog "calibre-web".
+  It asks for a user and password.* — or why it could not: the address is not
+  a web address, the catalog refused the user and password, nothing is at the
+  address, it answered with something that is not a catalog, or it could not
+  be reached. **Add** tries the address too, if you have not, and keeps the
+  catalog once it is found.
+
+**`http://` addresses** are allowed, and warned about: the password and the
+books travel unencrypted. That is fine on a home network or over a VPN.
+
+**A certificate the device cannot verify** (a self-signed one, as a server at
+home often has) is offered for trust exactly as the sync offers it: the
+dialog shows the certificate's SHA-256 fingerprint, **Trust this certificate**
+asks you to confirm it, and Niman then accepts that one certificate for that
+server on this device and no other.
+
+### Changing and removing
+
+A catalog's **⋮** menu has **Edit** and **Remove**. In **Edit** a password
+left empty keeps the one on the device; an address moved to another server
+drops the old password, which is never sent to a server it was not typed for.
+**Remove** takes the catalog out of the library on every device and its
+password and trusted certificate off this one; books you already downloaded
+stay.
+
+### Browsing
+
+Opening a catalog shows its feeds:
+
+- A **trail** at the top of the page shows the feeds you walked; **Back**
+  goes up one, and a step of the trail goes up to it.
+- **Search** is there when the catalog offers one, and disabled when it does
+  not. A new search replaces the last.
+- The **facets** the server offers (sort orders, languages) are chips.
+- A long feed loads its **next page** as the list reaches its end.
+- Each book is a row with its title, authors and formats, and a state:
+  **Download** (disabled for now), or **Protected by DRM** (Adobe or LCP)
+  with the reason, which Niman cannot open, or *No format that Niman can
+  open* for a book offered only as an AZW3, say.
+
+A tap on a book opens its **page**: cover, the metadata the catalog gives,
+the list of formats (EPUB chosen first; a format Niman cannot open is listed
+and disabled, *does not open in Niman*), and the summary as the catalog words
+it. The page sits **beside the list** on a tablet in landscape, **in place of
+the list** (one step down the trail) on a computer, and **on a page of its
+own** on a phone and on a tablet held upright.
+
+If the catalog cannot be read the page says why, in plain words, and offers
+what helps: **Enter password** when the catalog asks for one or refuses the
+one this device holds, **Trust this certificate** for a certificate it cannot
+verify, **Retry** when it could not be reached.
+
+## Platforms
+
+The Shelf is the same on Android, Linux, Windows, macOS and iOS; only its
+shape follows the window, as above. The password is kept in each system's
+own secure storage (see [platforms](platforms.md)).
