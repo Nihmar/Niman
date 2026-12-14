@@ -127,6 +127,7 @@ abstract final class OpdsEntryParser {
     final name = rel.substring(prefix.length);
     return name.startsWith('sort/') ||
         const {
+          'subsection',
           'featured',
           'recommended',
           'popular',

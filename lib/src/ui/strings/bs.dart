@@ -6170,4 +6170,17 @@ final class BosnianStrings extends Strings {
   @override
   String get catalogPagesNotListed =>
       'Katalog nije poslao popis stranica ovog stripa.';
+  @override
+  String get catalogPublicTitle => 'Javni katalozi';
+  @override
+  String get catalogPublicAdded => 'Dodano';
+  @override
+  String get catalogPublicGutenberg =>
+      'Besplatne knjige u javnom vlasništvu, na mnogim jezicima';
+  @override
+  String get catalogPublicTextos =>
+      'Besplatna klasična književnost na španskom';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Besplatna poljska književnost i školska lektira';
 }

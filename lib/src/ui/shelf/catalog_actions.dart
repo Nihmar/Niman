@@ -47,6 +47,7 @@ final class CatalogActions {
       context,
       service: service,
       probe: probe,
+      existing: catalogs.catalogs,
     );
     final found = result?.found;
     if (result == null || found == null) return null;

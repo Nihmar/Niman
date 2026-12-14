@@ -6179,4 +6179,17 @@ final class SlovakStrings extends Strings {
   @override
   String get catalogPagesNotListed =>
       'Katalóg neposlal zoznam strán tohto komiksu.';
+  @override
+  String get catalogPublicTitle => 'Verejné katalógy';
+  @override
+  String get catalogPublicAdded => 'Pridané';
+  @override
+  String get catalogPublicGutenberg =>
+      'Bezplatné knihy vo verejnej doméne, v mnohých jazykoch';
+  @override
+  String get catalogPublicTextos =>
+      'Bezplatné klasiky literatúry v španielčine';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Bezplatná poľská literatúra a školské čítanie';
 }

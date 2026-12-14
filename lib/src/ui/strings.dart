@@ -3072,4 +3072,9 @@ final class AppStrings {
   static String get catalogReadOnline => _s.catalogReadOnline;
   static String get catalogPageNotPicture => _s.catalogPageNotPicture;
   static String get catalogPagesNotListed => _s.catalogPagesNotListed;
+  static String get catalogPublicTitle => _s.catalogPublicTitle;
+  static String get catalogPublicAdded => _s.catalogPublicAdded;
+  static String get catalogPublicGutenberg => _s.catalogPublicGutenberg;
+  static String get catalogPublicTextos => _s.catalogPublicTextos;
+  static String get catalogPublicWolneLektury => _s.catalogPublicWolneLektury;
 }

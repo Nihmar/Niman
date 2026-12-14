@@ -6194,4 +6194,17 @@ final class FinnishStrings extends Strings {
   @override
   String get catalogPagesNotListed =>
       'Luettelo ei lähettänyt tämän sarjakuvan sivulistaa.';
+  @override
+  String get catalogPublicTitle => 'Julkiset luettelot';
+  @override
+  String get catalogPublicAdded => 'Lisätty';
+  @override
+  String get catalogPublicGutenberg =>
+      'Ilmaisia tekijänoikeusvapaita kirjoja monilla kielillä';
+  @override
+  String get catalogPublicTextos =>
+      'Ilmaisia kirjallisuuden klassikoita espanjaksi';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Ilmaista puolalaista kirjallisuutta ja koulun lukemistoa';
 }

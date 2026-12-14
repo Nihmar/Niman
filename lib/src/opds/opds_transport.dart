@@ -7,6 +7,8 @@ import 'dart:typed_data';
 
 import 'package:niman/src/core/certificate_trust.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/opds/opds_auth_document.dart';
+import 'package:niman/src/opds/opds_challenge.dart';
 import 'package:niman/src/opds/opds_credentials.dart';
 import 'package:niman/src/opds/opds_failure.dart';
 import 'package:niman/src/opds/opds_response.dart';
@@ -67,9 +69,12 @@ final class OpdsTransport {
   bool _authorized = false;
 
   static const int _maxRedirects = 5;
+  static const int _maxChallengeBytes = 64 * 1024;
+  static const String _authAccept =
+      'application/opds-authentication+json, application/json;q=0.8';
   static const String _feedAccept =
-      'application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, '
-      '*/*;q=0.5';
+      'application/opds+json, application/atom+xml;q=0.9, '
+      'application/xml;q=0.8, text/xml;q=0.7, */*;q=0.5';
   static const AppLogger _log = AppLogger(name: 'opds');
 
   /// Closes the connections (only those of a transport that made them).
@@ -125,6 +130,7 @@ final class OpdsTransport {
     Uri url, {
     required String accept,
     bool identity = false,
+    bool answerChallenge = true,
   }) async {
     var uri = url;
     var sendAuth = _authorized && _sameOrigin(uri, catalog);
@@ -152,15 +158,30 @@ final class OpdsTransport {
       }
       final status = response.statusCode;
       if (status == HttpStatus.unauthorized) {
-        await _drain(response);
+        final challenge = await _challenge(
+          uri,
+          response,
+          followLink: answerChallenge,
+        );
         if (sendAuth) _authorized = false;
-        if (!_mayAnswer(uri, response, sendAuth: sendAuth, again: challenged)) {
+        if (!answerChallenge ||
+            !_mayAnswer(
+              uri,
+              challenge,
+              sendAuth: sendAuth,
+              again: challenged,
+            )) {
           throw OpdsAuthFailure(
             sendAuth
                 ? 'GET ${uri.host}: the account was refused'
+                : challenge.unsupported
+                ? 'GET ${uri.host}: the catalog asks for a sign-in this app '
+                      'does not speak'
                 : 'GET ${uri.host}: the catalog needs an account',
             status: status,
             credentialsSent: sendAuth,
+            unsupportedSignIn: !sendAuth && challenge.unsupported,
+            catalogTitle: challenge.document?.title,
           );
         }
         sendAuth = true;
@@ -183,21 +204,80 @@ final class OpdsTransport {
   }
 
   /// Whether to answer a 401 at [uri] with the credentials: there are some,
-  /// they have not been tried at this address, the challenge is Basic, and
-  /// [uri] is the catalog's own origin.
+  /// they have not been tried at this address, the challenge is Basic (by
+  /// its header or by its authentication document), and [uri] is the
+  /// catalog's own origin.
   bool _mayAnswer(
     Uri uri,
-    HttpClientResponse response, {
+    OpdsChallenge challenge, {
     required bool sendAuth,
     required bool again,
   }) {
     if (credentials == null || sendAuth || again) return false;
     if (!_sameOrigin(uri, catalog)) return false;
-    final challenges =
-        response.headers[HttpHeaders.wwwAuthenticateHeader] ?? const [];
-    return challenges.any(
-      (c) => c.trimLeft().toLowerCase().startsWith('basic'),
+    return challenge.basic;
+  }
+
+  /// What the 401 [response] from [uri] says about signing in, its body read
+  /// or drained.
+  ///
+  /// The authentication document is the body when the answer says so, and
+  /// else the one a `Link` header or the body's own links name, when
+  /// [followLink] and the server did not ask for Basic itself: that one is
+  /// fetched without the account, and only from the catalog's own origin.
+  Future<OpdsChallenge> _challenge(
+    Uri uri,
+    HttpClientResponse response, {
+    required bool followLink,
+  }) async {
+    final headers = response.headers[HttpHeaders.wwwAuthenticateHeader] ?? [];
+    final type = response.headers.contentType?.mimeType ?? '';
+    final json = OpdsAuthDocument.isMediaType(type) || type.contains('json');
+    final body = json ? await _readAtMost(response) : null;
+    if (!json) await _drain(response);
+    var document = body == null ? null : OpdsAuthDocument.tryParse(body);
+    final plain = OpdsChallenge.of(headers, document: document);
+    if (document != null || plain.basic || !followLink) return plain;
+    final link = OpdsAuthDocument.linkIn(
+      response.headers['link'] ?? const [],
+      body,
+      uri,
     );
+    if (link != null && _sameOrigin(link, catalog)) {
+      document = await _fetchDocument(link);
+    }
+    return OpdsChallenge.of(headers, document: document);
+  }
+
+  Future<OpdsAuthDocument?> _fetchDocument(Uri link) async {
+    try {
+      final opened = await _open(
+        link,
+        accept: _authAccept,
+        answerChallenge: false,
+      );
+      final body = await _readAtMost(opened.response);
+      return body == null ? null : OpdsAuthDocument.tryParse(body);
+    } on OpdsFailure {
+      return null;
+    }
+  }
+
+  /// [response]'s body when it is no larger than [_maxChallengeBytes], else
+  /// null; the rest is drained either way, and a read that fails is null.
+  Future<List<int>?> _readAtMost(HttpClientResponse response) async {
+    final body = BytesBuilder(copy: false);
+    var small = true;
+    try {
+      await for (final chunk in response.timeout(timeout)) {
+        if (!small) continue;
+        body.add(chunk);
+        small = body.length <= _maxChallengeBytes;
+      }
+    } on Object {
+      return null;
+    }
+    return small ? body.takeBytes() : null;
   }
 
   Future<Uri> _redirect(Uri uri, HttpClientResponse response, int hop) async {

@@ -6275,4 +6275,17 @@ final class GermanStrings extends Strings {
   @override
   String get catalogPagesNotListed =>
       'Der Katalog hat keine Liste der Seiten dieses Comics geschickt.';
+  @override
+  String get catalogPublicTitle => 'Öffentliche Kataloge';
+  @override
+  String get catalogPublicAdded => 'Hinzugefügt';
+  @override
+  String get catalogPublicGutenberg =>
+      'Kostenlose gemeinfreie Bücher in vielen Sprachen';
+  @override
+  String get catalogPublicTextos =>
+      'Kostenlose Klassiker der Literatur auf Spanisch';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Kostenlose polnische Literatur und Schullektüre';
 }

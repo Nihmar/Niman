@@ -6086,4 +6086,17 @@ final class EstonianStrings extends Strings {
   @override
   String get catalogPagesNotListed =>
       'Kataloog ei saatnud selle koomiksi lehekülgede loendit.';
+  @override
+  String get catalogPublicTitle => 'Avalikud kataloogid';
+  @override
+  String get catalogPublicAdded => 'Lisatud';
+  @override
+  String get catalogPublicGutenberg =>
+      'Tasuta avalikus omandis raamatud paljudes keeltes';
+  @override
+  String get catalogPublicTextos =>
+      'Tasuta kirjanduse klassika hispaania keeles';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Tasuta poola kirjandus ja koolilektüür';
 }

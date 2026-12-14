@@ -6164,4 +6164,16 @@ final class SerbianStrings extends Strings {
   @override
   String get catalogPagesNotListed =>
       'Каталог није послао списак страница овог стрипа.';
+  @override
+  String get catalogPublicTitle => 'Јавни каталози';
+  @override
+  String get catalogPublicAdded => 'Додато';
+  @override
+  String get catalogPublicGutenberg =>
+      'Бесплатне књиге у јавном власништву, на многим језицима';
+  @override
+  String get catalogPublicTextos => 'Бесплатна класична књижевност на шпанском';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Бесплатна пољска књижевност и школска лектира';
 }

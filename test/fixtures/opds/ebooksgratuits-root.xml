@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xml:lang="fr" xmlns:app="http://www.w3.org/2007/app" xmlns:opds="http://opds-spec.org/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://www.w3.org/2005/Atom" xmlns:dcterms="http://purl.org/dc/terms/">
+  <id>https://www.ebooksgratuits.com/opds/index.php</id>
+  <link type="text/html" href="https://www.ebooksgratuits.com/ebooks.php" rel="alternate"/>
+  <link type="application/atom+xml" href="https://www.ebooksgratuits.com/opds/index.php" rel="self"/>
+  <title>Ebooks libres et gratuits - Catalogue des livres</title>
+  <published>2026-12-14T06:20:04Z</published>
+  <icon>https://www.ebooksgratuits.com/favicon.png</icon>
+  <author>
+    <name>Ebooksgratuits</name>
+    <uri>https://www.ebooksgratuits.com</uri>
+    <email>support@ebooksgratuits.com</email>
+  </author>
+  <link type="application/atom+xml" href="https://www.ebooksgratuits.com/opds/index.php" rel="start" title="OPDS Catalog"/>
+  <link type="application/opensearchdescription+xml" href="/opds/opensearch.xml" rel="search" title="Rechercher sur Ebooksgratuits"/>
+<entry>
+    <title>Dernières parutions</title>
+    <link type="application/atom+xml" href="https://www.ebooksgratuits.com/opds/feed.php"/>
+    <published>2026-12-14T06:20:04Z</published>
+    <id>https://www.ebooksgratuits.com/opds/feed.php</id>
+    <link type="image/png" href="data:image/png;base64,iVBORw0KGgo=" rel="http://opds-spec.org/thumbnail"/>
+    <content type="text">Dernières parutions</content>
+</entry>
+<entry>
+  <title>Dernières mises à jour</title>
+  <link type="application/atom+xml" href="https://www.ebooksgratuits.com/opds/feed.php?mode=maj"/>
+  <published>2026-12-14T06:20:04Z</published>
+  <id>https://www.ebooksgratuits.com/opds/feed.php?mode=maj</id>
+  <link type="image/png" href="data:image/png;base64,iVBORw0KGgo=" rel="http://opds-spec.org/thumbnail"/>
+  <content type="text">Dernières mises à jour</content>
+</entry>
+</feed>

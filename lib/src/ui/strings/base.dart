@@ -3286,4 +3286,9 @@ abstract base class Strings {
   String get catalogReadOnline;
   String get catalogPageNotPicture;
   String get catalogPagesNotListed;
+  String get catalogPublicTitle;
+  String get catalogPublicAdded;
+  String get catalogPublicGutenberg;
+  String get catalogPublicTextos;
+  String get catalogPublicWolneLektury;
 }

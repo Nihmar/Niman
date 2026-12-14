@@ -6247,6 +6247,19 @@ final class RomanianStrings extends Strings {
   @override
   String get catalogPagesNotListed =>
       'Catalogul nu a trimis lista paginilor acestei benzi desenate.';
+  @override
+  String get catalogPublicTitle => 'Cataloage publice';
+  @override
+  String get catalogPublicAdded => 'Adăugat';
+  @override
+  String get catalogPublicGutenberg =>
+      'Cărți gratuite din domeniul public, în multe limbi';
+  @override
+  String get catalogPublicTextos =>
+      'Clasici ai literaturii, gratuit, în spaniolă';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Literatură poloneză gratuită și lecturi școlare';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

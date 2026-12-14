@@ -6237,4 +6237,17 @@ final class SpanishStrings extends Strings {
   @override
   String get catalogPagesNotListed =>
       'El catálogo no ha enviado la lista de páginas de este cómic.';
+  @override
+  String get catalogPublicTitle => 'Catálogos públicos';
+  @override
+  String get catalogPublicAdded => 'Añadido';
+  @override
+  String get catalogPublicGutenberg =>
+      'Libros gratuitos de dominio público, en muchos idiomas';
+  @override
+  String get catalogPublicTextos =>
+      'Clásicos de la literatura gratuitos, en español';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Literatura polaca gratuita y lecturas escolares';
 }

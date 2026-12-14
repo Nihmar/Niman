@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:app="http://www.w3.org/2007/app" xmlns:schema="http://schema.org/" xmlns:odl="http://opds-spec.org/odl" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.w3.org/2005/Atom" xml:lang="es" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>https://www.textos.info/busqueda.atom&amp;query=kafka</id>
+  <title>Búsqueda de 'kafka'</title>
+  <updated>2026-12-14T15:23:35+01:00</updated>
+  <icon>https://www.textos.info/img/favicon-32x32.png</icon>
+  <author>
+    <name>textos.info</name>
+    <uri>https://www.textos.info/</uri>
+    <email>hola@textos.info</email>
+  </author>
+  <subtitle>5 textos</subtitle>
+  <link title="Búsqueda de 'kafka'" type="application/atom+xml; profile=opds-catalog; kind=acquisition" href="https://www.textos.info/busqueda.atom&amp;query=kafka" rel="self"/>
+  <link type="application/atom+xml;profile=opds-catalog;kind=navigation" title="Inicio" href="https://www.textos.info/catalogo.atom" rel="start"/>
+<opensearch:totalResults>5</opensearch:totalResults>
+<opensearch:itemsPerPage>50</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<entry>
+<title>El pecho</title>
+<id>https://www.textos.info/philip-roth/el-pecho</id>
+<author>
+  <name>Philip Roth</name>
+  <uri>https://www.textos.info/philip-roth</uri>
+</author>
+<content type="text">Trilogía de 'El profesor del deseo'</content>
+<published>2018-12-15T00:55:33+01:00</published>
+<updated>2018-12-15T00:59:42+01:00</updated>
+<dcterms:language>es</dcterms:language>
+<dcterms:issued></dcterms:issued>
+<category scheme="https://www.textos.info/etiquetas" term="opinion" label="Opinión"/>
+<category scheme="https://www.textos.info/etiquetas" term="resena" label="reseña"/>
+<category scheme="https://www.textos.info/etiquetas" term="novela" label="novela"/>
+<summary>A lo Kafka, un profesor nos cuenta cómo fue su metamorforsear en un pecho de mujer.</summary>
+<dcterms:extent>683 palabras</dcterms:extent>
+<rights></rights>
+<link type="text/html" title="Ver en textos.info" href="https://www.textos.info/philip-roth/el-pecho/ebook" rel="alternate"/>
+<link type="application/epub+zip" href="https://www.textos.info/philip-roth/el-pecho/epub" rel="http://opds-spec.org/acquisition"/>
+<link type="application/x-mobipocket-ebook" href="https://www.textos.info/philip-roth/el-pecho/mobi" rel="http://opds-spec.org/acquisition"/>
+<link type="application/pdf" href="https://www.textos.info/philip-roth/el-pecho/pdf" rel="http://opds-spec.org/acquisition"/>
+<link type="image/jpeg" href="https://www.textos.info/img/4/4662.jpg" rel="http://opds-spec.org/image"/>
+<link type="image/jpeg" href="https://www.textos.info/img/4/4662.jpg" rel="http://opds-spec.org/image/thumbnail"/>
+<link type="application/atom+xml;type=entry;profile=opds-catalog" title="Información" href="https://www.textos.info/autores.atom&amp;" rel="alternate"/>
+</entry>
+<entry>
+<title>El Proceso</title>
+<id>https://www.textos.info/franz-kafka/el-proceso</id>
+<author>
+  <name>Franz Kafka</name>
+  <uri>https://www.textos.info/franz-kafka</uri>
+</author>
+<content type="text"></content>
+<published>2017-02-09T12:37:47+01:00</published>
+<updated>2025-12-08T14:47:58+01:00</updated>
+<dcterms:language>es</dcterms:language>
+<dcterms:issued></dcterms:issued>
+<category scheme="https://www.textos.info/etiquetas" term="nove" label="Novela"/>
+<summary>Novela inacabada que fue publicada de forma póstuma por Max Brod, en base a un manuscrito inconcluso escrito entre 1914 y 1915.
+
+Un par de funcionarios detienen al gerente bancario Josef K., limitándose a decirle que se encuentra procesado. Desde ese momento Josef K. es sujeto de un asfixiante procedimiento judicial que poco a poco se apodera de su vida; es interrogado en infectas dependencias de tribunales decadentes, instalados en buhardillas de la periferia; es espectador de extrañas situaciones relacionadas con los burócratas que le rodean y conoce a personajes que parecen querer ayudarle, pero son tan impotentes como él frente a las muchas instancias y niveles del poder judicial.</summary>
+<dcterms:extent>86650 palabras</dcterms:extent>
+<rights></rights>
+<link type="text/html" title="Ver en textos.info" href="https://www.textos.info/franz-kafka/el-proceso/ebook" rel="alternate"/>
+<link type="application/epub+zip" href="https://www.textos.info/franz-kafka/el-proceso/epub" rel="http://opds-spec.org/acquisition"/>
+<link type="application/x-mobipocket-ebook" href="https://www.textos.info/franz-kafka/el-proceso/mobi" rel="http://opds-spec.org/acquisition"/>
+<link type="application/pdf" href="https://www.textos.info/franz-kafka/el-proceso/pdf" rel="http://opds-spec.org/acquisition"/>
+<link type="image/jpeg" href="https://www.textos.info/img/2/2601.jpg" rel="http://opds-spec.org/image"/>
+<link type="image/jpeg" href="https://www.textos.info/img/2/2601.jpg" rel="http://opds-spec.org/image/thumbnail"/>
+<link type="application/atom+xml;type=entry;profile=opds-catalog" title="Información" href="https://www.textos.info/autores.atom&amp;" rel="alternate"/>
+</entry>
+</feed>

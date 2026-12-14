@@ -15,6 +15,7 @@ import 'package:niman/src/opds/download/book_downloads.dart';
 import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/opds/download/disk_full.dart';
 import 'package:niman/src/opds/download/download_cancelled.dart';
+import 'package:niman/src/opds/opds_client.dart';
 import 'package:niman/src/opds/opds_failure.dart';
 import 'package:niman/src/opds/opds_format.dart';
 import 'package:path/path.dart' as p;
@@ -444,6 +445,73 @@ void main() {
       );
       final book = await start(from: c).result.timeout(_ceiling);
       expect(book.reused, isFalse);
+    });
+
+    test('an entry of an OPDS 2.0 feed is taken under its identifier, '
+        'the account answering the authentication document', () async {
+      server = await FakeOpdsServer.start((r) {
+        if (r.uri.path == '/opds/v2') {
+          r.response.headers.contentType = ContentType.parse(
+            'application/opds+json',
+          );
+          r.response.write(
+            jsonEncode({
+              'metadata': {'title': 'v2'},
+              'publications': [
+                {
+                  'metadata': {
+                    'title': 'Senilita',
+                    'identifier': 'urn:isbn:9780000000002',
+                    'author': 'Italo Svevo',
+                  },
+                  'links': [
+                    {
+                      'rel': 'http://opds-spec.org/acquisition/open-access',
+                      'href': '/get/1.epub',
+                      'type': 'application/epub+zip',
+                    },
+                  ],
+                },
+              ],
+            }),
+          );
+          return;
+        }
+        final auth = r.headers.value(HttpHeaders.authorizationHeader);
+        if (auth != 'Basic ${base64.encode(utf8.encode('reader:p4ss'))}') {
+          r.response.statusCode = HttpStatus.unauthorized;
+          r.response.headers.contentType = ContentType.parse(
+            'application/opds-authentication+json',
+          );
+          r.response.write(
+            '{"title":"x","authentication":'
+            '[{"type":"http://opds-spec.org/auth/basic"}]}',
+          );
+          return;
+        }
+        r.response.add(bytes(10));
+      });
+      final c = catalog(user: 'reader');
+      await secrets.write(
+        lib.path,
+        c.id,
+        CatalogSecret(origin: c.origin, password: 'p4ss'),
+      );
+      final reader = OpdsClient(catalog: server!.url('/opds/v2'));
+      final entry = (await reader.root()).entries.single;
+      reader.close();
+      final book = await downloads
+          .start(
+            catalog: c,
+            entry: entry,
+            acquisition: entry.openable.single,
+            defaultFolder: 'Libri',
+            unknownAuthor: 'Autore sconosciuto',
+          )
+          .result
+          .timeout(_ceiling);
+      expect(book.path, 'Libri/Italo Svevo/Senilita.epub');
+      expect(book.origin.entryId, 'urn:isbn:9780000000002');
     });
 
     test(

@@ -6327,4 +6327,17 @@ final class FrenchStrings extends Strings {
   @override
   String get catalogPagesNotListed =>
       "Le catalogue n'a pas envoyé la liste des pages de cette bande dessinée.";
+  @override
+  String get catalogPublicTitle => 'Catalogues publics';
+  @override
+  String get catalogPublicAdded => 'Ajouté';
+  @override
+  String get catalogPublicGutenberg =>
+      'Livres gratuits du domaine public, en de nombreuses langues';
+  @override
+  String get catalogPublicTextos =>
+      'Classiques de la littérature gratuits, en espagnol';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Littérature polonaise gratuite et lectures scolaires';
 }

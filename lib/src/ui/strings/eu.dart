@@ -6227,4 +6227,17 @@ final class BasqueStrings extends Strings {
   @override
   String get catalogPagesNotListed =>
       'Katalogoak ez du komiki honen orrialdeen zerrendarik bidali.';
+  @override
+  String get catalogPublicTitle => 'Katalogo publikoak';
+  @override
+  String get catalogPublicAdded => 'Gehituta';
+  @override
+  String get catalogPublicGutenberg =>
+      'Jabetza publikoko liburu doakoak, hizkuntza askotan';
+  @override
+  String get catalogPublicTextos =>
+      'Literaturaren klasiko doakoak, gaztelaniaz';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Poloniar literatura doakoa eta eskola-irakurgaiak';
 }

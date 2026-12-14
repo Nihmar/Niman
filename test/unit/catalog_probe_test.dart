@@ -114,6 +114,35 @@ void main() {
       expect(found.user, 'reader');
     });
 
+    test(
+      'an empty password is an account, sent once it is asked for',
+      () async {
+        await server.close();
+        server = await FakeOpdsServer.start((r) {
+          if (_hasAccount(r, 'me@example.org', '')) return _send(r, _feed);
+          _challenge(r);
+        });
+        final result = await probe.probe(
+          '${server.url('/opds')}',
+          user: 'me@example.org',
+          password: '',
+        );
+        final found = result as CatalogFound;
+        expect(found.credentialsNeeded, isTrue);
+        expect(server.requests.first.authorization, isNull);
+        expect(server.requests.last.authorization, isNotNull);
+      },
+    );
+
+    test('an empty password the catalog refuses is said refused', () async {
+      final result = await probe.probe(
+        '${server.url('/opds')}',
+        user: 'reader',
+        password: '',
+      );
+      expect(result, isA<CatalogCredentialsRefused>());
+    });
+
     test('refuses the wrong account', () async {
       final result = await probe.probe(
         '${server.url('/opds')}',

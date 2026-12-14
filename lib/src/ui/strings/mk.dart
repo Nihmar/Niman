@@ -6196,4 +6196,16 @@ final class MacedonianStrings extends Strings {
   @override
   String get catalogPagesNotListed =>
       'Каталогот не го прати списокот на страници на овој стрип.';
+  @override
+  String get catalogPublicTitle => 'Јавни каталози';
+  @override
+  String get catalogPublicAdded => 'Додадено';
+  @override
+  String get catalogPublicGutenberg =>
+      'Бесплатни книги во јавна сопственост, на многу јазици';
+  @override
+  String get catalogPublicTextos => 'Бесплатна класична литература на шпански';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Бесплатна полска литература и училишна лектира';
 }

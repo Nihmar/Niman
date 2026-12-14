@@ -6086,4 +6086,16 @@ final class HindiStrings extends Strings {
   @override
   String get catalogPagesNotListed =>
       'कैटलॉग ने इस कॉमिक के पन्नों की सूची नहीं भेजी।';
+  @override
+  String get catalogPublicTitle => 'सार्वजनिक कैटलॉग';
+  @override
+  String get catalogPublicAdded => 'जोड़ा गया';
+  @override
+  String get catalogPublicGutenberg =>
+      'सार्वजनिक डोमेन की मुफ़्त किताबें, कई भाषाओं में';
+  @override
+  String get catalogPublicTextos => 'साहित्य के मुफ़्त क्लासिक, स्पेनिश में';
+  @override
+  String get catalogPublicWolneLektury =>
+      'मुफ़्त पोलिश साहित्य और स्कूली पठन सामग्री';
 }

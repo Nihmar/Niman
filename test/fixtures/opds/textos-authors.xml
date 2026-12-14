@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xml:lang="es" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns="http://www.w3.org/2005/Atom" xmlns:app="http://www.w3.org/2007/app" xmlns:odl="http://opds-spec.org/odl" xmlns:schema="http://schema.org/" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>https://www.textos.info/autores.atom</id>
+  <title>Autores</title>
+  <updated>2026-12-14T15:23:37+01:00</updated>
+  <icon>https://www.textos.info/img/favicon-32x32.png</icon>
+  <author>
+    <name>textos.info</name>
+    <uri>https://www.textos.info/</uri>
+    <email>hola@textos.info</email>
+  </author>
+  <subtitle>Por orden alfabético</subtitle>
+  <link type="application/atom+xml; profile=opds-catalog; kind=navigation" href="https://www.textos.info/autores.atom" rel="self"/>
+  <link type="application/atom+xml;profile=opds-catalog;kind=navigation" title="Inicio" href="https://www.textos.info/catalogo.atom" rel="start"/>
+<entry>
+  <title>A</title>
+  <link type="application/atom+xml;profile=opds-catalog;kind=navigation" href="https://www.textos.info/autores.atom&amp;letter=a" rel="http://opds-spec.org/subsection"/>
+  <updated>2026-12-14T15:23:37+01:00</updated>
+  <id>https://www.textos.info/autores.atom&amp;letter=a</id>
+</entry>
+<entry>
+  <title>B</title>
+  <link type="application/atom+xml;profile=opds-catalog;kind=navigation" href="https://www.textos.info/autores.atom&amp;letter=b" rel="http://opds-spec.org/subsection"/>
+  <updated>2026-12-14T15:23:37+01:00</updated>
+  <id>https://www.textos.info/autores.atom&amp;letter=b</id>
+</entry>
+<entry>
+  <title>C</title>
+  <link type="application/atom+xml;profile=opds-catalog;kind=navigation" href="https://www.textos.info/autores.atom&amp;letter=c" rel="http://opds-spec.org/subsection"/>
+  <updated>2026-12-14T15:23:37+01:00</updated>
+  <id>https://www.textos.info/autores.atom&amp;letter=c</id>
+</entry>
+<entry>
+  <title>D</title>
+  <link type="application/atom+xml;profile=opds-catalog;kind=navigation" href="https://www.textos.info/autores.atom&amp;letter=d" rel="http://opds-spec.org/subsection"/>
+  <updated>2026-12-14T15:23:37+01:00</updated>
+  <id>https://www.textos.info/autores.atom&amp;letter=d</id>
+</entry>
+</feed>

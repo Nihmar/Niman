@@ -157,6 +157,83 @@ void main() {
     });
   });
 
+  group('an empty password', () {
+    test('is stored when it was given, and the catalog does not ask', () async {
+      final catalog = await service.add(
+        _found('https://a.example/o', user: 'me@example.org'),
+        password: '',
+      );
+      expect((await secrets.read(lib.path, catalog.id))!.password, '');
+      final access = await service.access(catalog);
+      expect(access.needsPassword, isFalse);
+      expect(access.credentials!.username, 'me@example.org');
+      expect(access.credentials!.password, '');
+    });
+
+    test('is not the same as none: that one still asks', () async {
+      final catalog = await service.add(
+        _found('https://a.example/o', user: 'me@example.org'),
+      );
+      expect(await secrets.read(lib.path, catalog.id), isNull);
+      expect((await service.access(catalog)).needsPassword, isTrue);
+    });
+
+    test('given later replaces the password the device held', () async {
+      final catalog = await service.add(
+        _found('https://a.example/o', user: 'u'),
+        password: 'old',
+      );
+      await service.update(catalog.id, password: '');
+      expect((await secrets.read(lib.path, catalog.id))!.password, '');
+      expect((await service.access(catalog)).needsPassword, isFalse);
+    });
+
+    test('left out of an update leaves the password as it was', () async {
+      final catalog = await service.add(
+        _found('https://a.example/o', user: 'u'),
+        password: '',
+      );
+      await service.update(catalog.id, name: 'Renamed');
+      expect((await secrets.read(lib.path, catalog.id))!.password, '');
+    });
+
+    test('a user changed does not carry the old password', () async {
+      final catalog = await service.add(
+        _found('https://a.example/o', user: 'old', fingerprint: 'AB'),
+        password: 'old-pass',
+      );
+      await service.update(catalog.id, user: 'new');
+      final secret = (await secrets.read(lib.path, catalog.id))!;
+      expect(secret.password, isNull);
+      expect(secret.trustedFingerprint, 'AB');
+      final changed = (await service.byId(catalog.id))!;
+      expect((await service.access(changed)).needsPassword, isTrue);
+    });
+
+    test('a user changed with a password of its own keeps that one', () async {
+      final catalog = await service.add(
+        _found('https://a.example/o', user: 'old'),
+        password: 'old-pass',
+      );
+      await service.update(catalog.id, user: 'new', password: '');
+      final changed = (await service.byId(catalog.id))!;
+      final access = await service.access(changed);
+      expect(access.credentials!.username, 'new');
+      expect(access.credentials!.password, '');
+    });
+
+    test('is still for one origin: it is not offered to another', () async {
+      final catalog = await service.add(
+        _found('https://a.example/o', user: 'u'),
+        password: '',
+      );
+      final moved = catalog.copyWith(url: 'https://evil.example/o');
+      final access = await service.access(moved);
+      expect(access.needsPassword, isTrue);
+      expect(access.credentials, isNull);
+    });
+  });
+
   group('update', () {
     late String id;
 

@@ -5682,4 +5682,14 @@ final class JapaneseStrings extends Strings {
   String get catalogPageNotPicture => 'カタログから画像が送られてきませんでした。';
   @override
   String get catalogPagesNotListed => 'カタログからこのコミックのページ一覧が送られてきませんでした。';
+  @override
+  String get catalogPublicTitle => '公開カタログ';
+  @override
+  String get catalogPublicAdded => '追加済み';
+  @override
+  String get catalogPublicGutenberg => 'パブリックドメインの無料の本、多言語';
+  @override
+  String get catalogPublicTextos => 'スペイン語の無料の文学クラシック';
+  @override
+  String get catalogPublicWolneLektury => 'ポーランド語の無料の文学作品と学校の課題図書';
 }
