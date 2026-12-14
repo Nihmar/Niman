@@ -1,0 +1,122 @@
+{
+  "metadata": {
+    "title": "Dracula",
+    "@type": "http://schema.org/Book",
+    "published": "2014-01-01",
+    "language": [
+      "en"
+    ],
+    "description": "<p><em>Dracula</em> is one of the most famous public-domain horror novels in existence, responsible not just for introducing the eponymous Count Dracula, but for introducing many of the common tropes we see in modern horror fiction.</p>\n<p>Count Dracula isn’t the first vampire to have graced the pages of literature—that honor is thought to belong to Lord Ruthven in <a href=\"/works/OL3625250W\"><em>The Vampyr</em></a>, by <a href=\"/authors/OL617722A\">John William Polidori</a>—but Dracula is the vampire on which modern vampires are based.</p>\n<p><em>Dracula</em> wasn’t as famous in its day as it is today; readers of the time seemed to enjoy it as nothing more than a good story, and <a href=\"/authors/OL31727A\">Stoker</a> died nearly penniless. But its long-lasting influence is undeniable, and for all its age Dracula remains a gripping, fast-paced, and enjoyable read.</p>",
+    "author": [
+      {
+        "name": "Bram Stoker",
+        "links": [
+          {
+            "href": "https://openlibrary.org/authors/OL31727A",
+            "type": "text/html",
+            "rel": "author"
+          },
+          {
+            "href": "https://openlibrary.org/opds/authors/OL31727A",
+            "type": "application/opds+json",
+            "rel": "author"
+          },
+          {
+            "href": "https://covers.openlibrary.org/a/olid/OL31727A-L.jpg?default=false",
+            "type": "image/jpeg",
+            "rel": "https://openlibrary.org/opds/rel/portrait"
+          }
+        ]
+      }
+    ],
+    "subject": [
+      {
+        "name": "Fiction",
+        "scheme": "https://openlibrary.org/opds/rel/genre",
+        "code": "fiction",
+        "links": [
+          {
+            "href": "https://openlibrary.org/opds/search?sort=trending&category=fiction",
+            "type": "application/opds+json"
+          }
+        ]
+      },
+      {
+        "name": "Horror",
+        "scheme": "https://openlibrary.org/opds/rel/interest",
+        "code": "horror",
+        "links": [
+          {
+            "href": "https://openlibrary.org/opds/search?sort=trending&interest=horror",
+            "type": "application/opds+json"
+          }
+        ]
+      },
+      {
+        "name": "English literature",
+        "links": [
+          {
+            "href": "https://openlibrary.org/opds/search?query=subject%3A%22English+literature%22&title=English+literature",
+            "type": "application/opds+json"
+          }
+        ]
+      }
+    ],
+    "numberOfPages": 384,
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": 4.01,
+      "ratingCount": 263,
+      "bestRating": 5,
+      "worstRating": 1
+    }
+  },
+  "links": [
+    {
+      "href": "https://openlibrary.org/opds/books/OL37044817M",
+      "type": "application/opds-publication+json",
+      "rel": "self"
+    },
+    {
+      "href": "https://openlibrary.org/books/OL37044817M",
+      "type": "text/html",
+      "rel": "alternate"
+    },
+    {
+      "href": "https://openlibrary.org/books/OL37044817M.json",
+      "type": "application/json",
+      "rel": "alternate"
+    },
+    {
+      "href": "https://standardebooks.org/ebooks/bram-stoker/dracula/downloads/bram-stoker_dracula.epub",
+      "type": "application/epub+zip",
+      "rel": "http://opds-spec.org/acquisition/open-access",
+      "title": "standard_ebooks",
+      "properties": {
+        "availability": "available",
+        "indirectAcquisition": [
+          {
+            "type": "application/epub+zip",
+            "title": "standard_ebooks"
+          }
+        ]
+      }
+    }
+  ],
+  "images": [
+    {
+      "href": "https://archive.org/download/l_covers_0012/l_covers_0012_62.zip/0012622155-L.jpg",
+      "type": "image/jpeg",
+      "rel": "cover",
+      "width": 333,
+      "height": 500
+    },
+    {
+      "href": "https://covers.openlibrary.org/b/id/12622155-L.jpg",
+      "type": "image/jpeg",
+      "rel": "cover",
+      "width": 333,
+      "height": 500
+    }
+  ]
+}

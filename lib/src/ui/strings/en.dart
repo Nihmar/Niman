@@ -6074,4 +6074,16 @@ final class EnglishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Books go here, one folder per author.';
+  @override
+  String get catalogPublicTitle => 'Public catalogs';
+  @override
+  String get catalogPublicAdded => 'Added';
+  @override
+  String get catalogPublicGutenberg =>
+      'Free public-domain books, in many languages';
+  @override
+  String get catalogPublicTextos => 'Free classics of literature, in Spanish';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Free Polish literature and school readings';
 }

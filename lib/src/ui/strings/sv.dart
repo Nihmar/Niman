@@ -6181,4 +6181,16 @@ final class SwedishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Böckerna hamnar här, en mapp per författare.';
+  @override
+  String get catalogPublicTitle => 'Offentliga kataloger';
+  @override
+  String get catalogPublicAdded => 'Tillagd';
+  @override
+  String get catalogPublicGutenberg =>
+      'Gratis böcker i det fria, på många språk';
+  @override
+  String get catalogPublicTextos => 'Gratis litterära klassiker på spanska';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Gratis polsk litteratur och skolläsning';
 }

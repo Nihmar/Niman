@@ -6107,4 +6107,16 @@ final class TurkishStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Kitaplar buraya gelir, her yazar için bir klasör.';
+  @override
+  String get catalogPublicTitle => 'Herkese açık kataloglar';
+  @override
+  String get catalogPublicAdded => 'Eklendi';
+  @override
+  String get catalogPublicGutenberg =>
+      'Kamu malı ücretsiz kitaplar, birçok dilde';
+  @override
+  String get catalogPublicTextos => 'İspanyolca ücretsiz edebiyat klasikleri';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Ücretsiz Polonya edebiyatı ve okul okumaları';
 }

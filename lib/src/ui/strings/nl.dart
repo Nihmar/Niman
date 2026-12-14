@@ -6222,4 +6222,17 @@ final class DutchStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Boeken komen hier, één map per auteur.';
+  @override
+  String get catalogPublicTitle => 'Openbare catalogi';
+  @override
+  String get catalogPublicAdded => 'Toegevoegd';
+  @override
+  String get catalogPublicGutenberg =>
+      'Gratis boeken uit het publieke domein, in veel talen';
+  @override
+  String get catalogPublicTextos =>
+      'Gratis klassiekers van de literatuur, in het Spaans';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Gratis Poolse literatuur en schoolleesstof';
 }

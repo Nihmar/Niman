@@ -63,13 +63,38 @@ the command palette.
   assumed; Niman never turns it into `http://` for you.
 - **Name**, which defaults to the catalog's own title.
 - **User** and **Password**, for a catalog that asks for them. Do not put
-  them in the address: a user or password inside the address is refused.
+  them in the address: a user or password inside the address is refused. If
+  the catalog says to leave the password empty (Standard Ebooks asks for the
+  e-mail as the user and no password), leave it empty.
 - **Try** reads the catalog and says what it found: *OPDS catalog "calibre-web".
   It asks for a user and password.* — or why it could not: the address is not
   a web address, the catalog refused the user and password, nothing is at the
   address, it answered with something that is not a catalog, or it could not
   be reached. **Add** tries the address too, if you have not, and keeps the
   catalog once it is found.
+
+**OPDS 1.2 and 2.0.** Niman reads both: the older Atom feeds and the newer
+JSON ones (OPDS 2.0). It tells them apart by what the catalog answers, and it
+does not matter which you type. When a catalog offers both and its older root
+says where the newer one is, Niman adds the newer one. It never guesses an
+address: Komga, for one, serves the older feed at `/opds/v1.2/catalog` and the
+newer at `/opds/v2/catalog` with no link between them, so type
+`https://your-server/opds/v2/catalog` to use the newer. A catalog already in
+the list is not changed.
+
+**A catalog that signs in some other way** (OAuth, say) cannot be added:
+*Try* says it asks for a sign-in this app does not speak. A catalog that asks
+for a user name and password, whichever way it says so, is answered with them.
+
+**Public catalogs.** Under the fields of **Add catalog** a short list of
+catalogs that hold free, DRM-free books and ask for no account is offered:
+Project Gutenberg (public-domain books in many languages), textos.info
+(classics in Spanish) and Wolne Lektury (Polish literature and school
+readings). Each is one tap on **Add**: Niman reads the catalog as it does
+for an address you type, and adds it, named as in the list, or says why it
+could not (the dialog stays open). After that it is a catalog like any
+other: change its name, remove it. One the library already has says
+*Added* in its place. The list is not shown when you change a catalog.
 
 **`http://` addresses** are allowed, and warned about: the password and the
 books travel unencrypted. That is fine on a home network or over a VPN.

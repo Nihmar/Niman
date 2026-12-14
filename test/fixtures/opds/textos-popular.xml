@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:app="http://www.w3.org/2007/app" xmlns:schema="http://schema.org/" xmlns:odl="http://opds-spec.org/odl" xmlns:opds="http://opds-spec.org/2010/catalog" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.w3.org/2005/Atom" xml:lang="es" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/">
+  <id>https://www.textos.info/populares.atom</id>
+  <title>Textos más populares</title>
+  <updated>2026-12-14T15:16:51+01:00</updated>
+  <icon>https://www.textos.info/img/favicon-32x32.png</icon>
+  <author>
+    <name>textos.info</name>
+    <uri>https://www.textos.info/</uri>
+    <email>hola@textos.info</email>
+  </author>
+  <subtitle>Textos más leídos y descargados de textos.info</subtitle>
+  <link title="Textos más populares" type="application/atom+xml; profile=opds-catalog; kind=acquisition" href="https://www.textos.info/populares.atom" rel="self"/>
+  <link type="application/atom+xml;profile=opds-catalog;kind=navigation" title="Inicio" href="https://www.textos.info/catalogo.atom" rel="start"/>
+<opensearch:totalResults>6729</opensearch:totalResults>
+<opensearch:itemsPerPage>50</opensearch:itemsPerPage>
+<opensearch:startIndex>1</opensearch:startIndex>
+<link title="Página siguiente" type="application/atom+xml;profile=opds-catalog;kind=acquisition" href="https://www.textos.info/populares.atom&amp;page=2" rel="next"/>
+<entry>
+<title>Meditaciones</title>
+<id>https://www.textos.info/marco-aurelio/meditaciones-2</id>
+<author>
+  <name>Marco Aurelio</name>
+  <uri>https://www.textos.info/marco-aurelio</uri>
+</author>
+<content type="text"></content>
+<published>2026-02-08T00:39:53+01:00</published>
+<updated>2026-10-18T11:28:11+02:00</updated>
+<dcterms:language>es</dcterms:language>
+<dcterms:publisher>textos.info</dcterms:publisher>
+<dcterms:issued>180</dcterms:issued>
+<summary>Reflexiones y principios éticos expresados por el emperador griego Marco Aurelio a manera de soliloquios.
+Traducción realizada por Jacinto Díaz Miranda en 1785 bajo el título “Los doce libros el emperador Marco Aurelio, y revisada posteriormente en el año 1888. Actualmente esta edición se encuentra en dominio público.</summary>
+<dcterms:extent>58966 palabras</dcterms:extent><category scheme="https://www.textos.info/etiquetas" term="filosofia" label="Filosofía"/>
+<rights></rights>
+<link type="text/html" title="Ver en textos.info" href="https://www.textos.info/marco-aurelio/meditaciones-2/ebook" rel="alternate"/>
+<link type="application/epub+zip" href="https://www.textos.info/marco-aurelio/meditaciones-2/epub" rel="http://opds-spec.org/acquisition"/>
+<link type="application/x-mobipocket-ebook" href="https://www.textos.info/marco-aurelio/meditaciones-2/mobi" rel="http://opds-spec.org/acquisition"/>
+<link type="application/pdf" href="https://www.textos.info/marco-aurelio/meditaciones-2/pdf" rel="http://opds-spec.org/acquisition"/>
+<link type="image/jpeg" href="https://www.textos.info/img/10/10896.jpg" rel="http://opds-spec.org/image"/>
+<link type="image/jpeg" href="https://www.textos.info/img/10/10896.jpg" rel="http://opds-spec.org/image/thumbnail"/>
+<link type="application/atom+xml;type=entry;profile=opds-catalog" title="Información" href="https://www.textos.info/autores.atom&amp;" rel="alternate"/>
+</entry>
+<entry>
+<title>La Metamorfosis</title>
+<id>https://www.textos.info/franz-kafka/la-metamorfosis</id>
+<author>
+  <name>Franz Kafka</name>
+  <uri>https://www.textos.info/franz-kafka</uri>
+</author>
+<content type="text"></content>
+<published>2016-05-06T16:05:25+02:00</published>
+<updated>2023-11-03T14:17:44+01:00</updated>
+<dcterms:language>es</dcterms:language>
+<dcterms:publisher>textos.info</dcterms:publisher>
+<dcterms:issued>1912</dcterms:issued>
+<summary>Una mañana, después de un sueño intranquilo, Gregorio Samsa trata de levantarse para asistir a su trabajo, pero se da cuenta de que durante la noche se ha transformado en un monstruoso insecto; al darse cuenta de lo tarde que es, intenta comenzar sus actividades diarias habituales, pero al estar acostado sobre su espalda, no logra levantarse de la cama.
+
+El gerente de su trabajo llega a casa de Gregorio después de preguntar la razón del retraso tan inusual en Gregorio. Después de largos y penosos esfuerzos, Gregorio, cuya voz peculiar trata de engañarlo y rechaza abrir la puerta y asomar la cabeza por el resquicio. El gerente se impacienta por la falta de explicaciones de Gregorio y comienza a agobiarlo con reproches por su falta de rendimiento, pero, al verlo convertido en un insecto, huye horrorizado.
+
+Uno de los relatos más inquietantes escritos jamás y la obra más larga de Kafka. Una lectura imprescindible.</summary>
+<dcterms:extent>23237 palabras</dcterms:extent><category scheme="https://www.textos.info/etiquetas" term="novela-corta" label="Novela corta"/>
+<rights></rights>
+<link type="text/html" title="Ver en textos.info" href="https://www.textos.info/franz-kafka/la-metamorfosis/ebook" rel="alternate"/>
+<link type="application/epub+zip" href="https://www.textos.info/franz-kafka/la-metamorfosis/epub" rel="http://opds-spec.org/acquisition"/>
+<link type="application/x-mobipocket-ebook" href="https://www.textos.info/franz-kafka/la-metamorfosis/mobi" rel="http://opds-spec.org/acquisition"/>
+<link type="application/pdf" href="https://www.textos.info/franz-kafka/la-metamorfosis/pdf" rel="http://opds-spec.org/acquisition"/>
+<link type="image/jpeg" href="https://www.textos.info/img/0/530.jpg" rel="http://opds-spec.org/image"/>
+<link type="image/jpeg" href="https://www.textos.info/img/0/530.jpg" rel="http://opds-spec.org/image/thumbnail"/>
+<link type="application/atom+xml;type=entry;profile=opds-catalog" title="Información" href="https://www.textos.info/autores.atom&amp;" rel="alternate"/>
+</entry>
+<entry>
+<title>Noches Blancas</title>
+<id>https://www.textos.info/fiodor-mijailovich-dostoyevski/noches-blancas</id>
+<author>
+  <name>Fiódor Mijáilovich Dostoyevski</name>
+  <uri>https://www.textos.info/fiodor-mijailovich-dostoyevski</uri>
+</author>
+<content type="text">De las memorias de un soñador</content>
+<published>2016-05-17T13:34:50+02:00</published>
+<updated>2024-07-23T16:54:26+02:00</updated>
+<dcterms:language>es</dcterms:language>
+<dcterms:publisher>textos.info</dcterms:publisher>
+<dcterms:issued>1848</dcterms:issued>
+<summary>Como muchas de las historias de Dostoyevski, Noches blancas está contada en primera persona por un narrador sin nombre. El narrador es un joven residente en San Petersburgo que sufre de soledad. Conoce a una joven y se enamora de ella, pero el amor no es correspondido porque la mujer extraña a su amante, con quien finalmente se reencuentra.
+
+El protagonista es el arquetipo del joven soñador y solitario e imagina constantemente su vejez solitaria. Durante uno de sus largos y cotidianos paseos por las calles de San Petersburgo se encuentra con una joven, Nástenka (diminutivo de Anastasia). Hasta entonces, éste nunca había hablado con mujeres y mucho menos se había enamorado, pero hay algo de ella que le hechiza. El relato está estructurado durante cuatro noches y una mañana.
+
+En Rusia ocurre un fenómeno natural durante el solsticio de verano en las áreas de latitud alta (como es el caso de San Petersburgo), en el cual las puestas de sol son tardías y los amaneceres más tempranos. Como consecuencia de esto, la oscuridad nunca es completa. Este fenómeno natural es conocido popularmente con el nombre de "noches blancas".
+
+Además se muestra un instante fugaz, en el cual el protagonista a lo largo de estas noches cree haber encontrado por fin el alivio tan esperado a su soledad, lo cual después de la última noche se convierte en un triste amanecer con la culminación de su ilusión.</summary>
+<dcterms:extent>20759 palabras</dcterms:extent><category scheme="https://www.textos.info/etiquetas" term="novela-corta" label="Novela corta"/>
+<rights></rights>
+<link type="text/html" title="Ver en textos.info" href="https://www.textos.info/fiodor-mijailovich-dostoyevski/noches-blancas/ebook" rel="alternate"/>
+<link type="application/epub+zip" href="https://www.textos.info/fiodor-mijailovich-dostoyevski/noches-blancas/epub" rel="http://opds-spec.org/acquisition"/>
+<link type="application/x-mobipocket-ebook" href="https://www.textos.info/fiodor-mijailovich-dostoyevski/noches-blancas/mobi" rel="http://opds-spec.org/acquisition"/>
+<link type="application/pdf" href="https://www.textos.info/fiodor-mijailovich-dostoyevski/noches-blancas/pdf" rel="http://opds-spec.org/acquisition"/>
+<link type="image/jpeg" href="https://www.textos.info/img/0/640.jpg" rel="http://opds-spec.org/image"/>
+<link type="image/jpeg" href="https://www.textos.info/img/0/640.jpg" rel="http://opds-spec.org/image/thumbnail"/>
+<link type="application/atom+xml;type=entry;profile=opds-catalog" title="Información" href="https://www.textos.info/autores.atom&amp;" rel="alternate"/>
+</entry>
+</feed>

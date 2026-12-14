@@ -1,0 +1,210 @@
+{
+  "metadata": {
+    "title": "Moon Tales",
+    "modified": "2026-11-02T09:30:00Z",
+    "description": "Two volumes of the example comic.",
+    "itemsPerPage": 2,
+    "currentPage": 1,
+    "numberOfItems": 3
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://komga.example.org/opds/v2/series/0A1B2C",
+      "type": "application/opds+json"
+    },
+    {
+      "rel": "start",
+      "href": "https://komga.example.org/opds/v2/catalog",
+      "type": "application/opds+json",
+      "title": "Home"
+    },
+    {
+      "rel": "search",
+      "href": "https://komga.example.org/opds/v2/search{?query}",
+      "type": "application/opds+json",
+      "title": "Search",
+      "templated": true
+    },
+    {
+      "rel": "next",
+      "href": "https://komga.example.org/opds/v2/series/0A1B2C?page=1"
+    }
+  ],
+  "facets": [
+    {
+      "metadata": {
+        "title": "Tag"
+      },
+      "links": [
+        {
+          "title": "example",
+          "href": "https://komga.example.org/opds/v2/series/0A1B2C?tag=example",
+          "type": "application/opds+json"
+        },
+        {
+          "title": "moon",
+          "href": "https://komga.example.org/opds/v2/series/0A1B2C?tag=moon",
+          "type": "application/opds+json",
+          "rel": "self"
+        }
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "@context": "https://readium.org/webpub-manifest/context.jsonld",
+      "metadata": {
+        "title": "Moon Tales 1",
+        "description": "A book of the example library.",
+        "numberOfPages": 32,
+        "modified": "2026-11-02T09:30:00Z",
+        "published": "2019-06-12",
+        "subject": [
+          "example"
+        ],
+        "author": [
+          "Ada Rossi"
+        ],
+        "belongsTo": {
+          "series": [
+            {
+              "name": "Series",
+              "position": 1,
+              "links": [
+                {
+                  "href": "https://komga.example.org/opds/v2/series/0A1B2C",
+                  "type": "application/opds+json"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://komga.example.org/opds/v2/books/0K1A/manifest",
+          "type": "application/divina+json",
+          "properties": {
+            "authenticate": {
+              "href": "https://komga.example.org/opds/v2/auth",
+              "type": "application/opds-authentication+json"
+            }
+          }
+        },
+        {
+          "rel": "http://opds-spec.org/acquisition",
+          "href": "https://komga.example.org/opds/v2/books/0K1A/file",
+          "type": "application/vnd.comicbook+zip",
+          "properties": {
+            "authenticate": {
+              "href": "https://komga.example.org/opds/v2/auth",
+              "type": "application/opds-authentication+json"
+            }
+          }
+        },
+        {
+          "rel": "http://opds.io/progression",
+          "href": "https://komga.example.org/opds/v2/books/0K1A/progression",
+          "type": "application/vnd.readium.progression+json",
+          "properties": {
+            "authenticate": {
+              "href": "https://komga.example.org/opds/v2/auth",
+              "type": "application/opds-authentication+json"
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "href": "https://komga.example.org/opds/v2/books/0K1A/thumbnail",
+          "type": "image/jpeg",
+          "properties": {
+            "authenticate": {
+              "href": "https://komga.example.org/opds/v2/auth",
+              "type": "application/opds-authentication+json"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://readium.org/webpub-manifest/context.jsonld",
+      "metadata": {
+        "title": "Moon Tales 2",
+        "description": "A book of the example library.",
+        "numberOfPages": 32,
+        "modified": "2026-11-02T09:30:00Z",
+        "published": "2019-06-12",
+        "subject": [
+          "example"
+        ],
+        "author": [
+          "Ada Rossi"
+        ],
+        "belongsTo": {
+          "series": [
+            {
+              "name": "Series",
+              "position": 1,
+              "links": [
+                {
+                  "href": "https://komga.example.org/opds/v2/series/0A1B2C",
+                  "type": "application/opds+json"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://komga.example.org/opds/v2/books/0K1B/manifest",
+          "type": "application/divina+json",
+          "properties": {
+            "authenticate": {
+              "href": "https://komga.example.org/opds/v2/auth",
+              "type": "application/opds-authentication+json"
+            }
+          }
+        },
+        {
+          "rel": "http://opds-spec.org/acquisition",
+          "href": "https://komga.example.org/opds/v2/books/0K1B/file",
+          "type": "application/vnd.comicbook+zip",
+          "properties": {
+            "authenticate": {
+              "href": "https://komga.example.org/opds/v2/auth",
+              "type": "application/opds-authentication+json"
+            }
+          }
+        },
+        {
+          "rel": "http://opds.io/progression",
+          "href": "https://komga.example.org/opds/v2/books/0K1B/progression",
+          "type": "application/vnd.readium.progression+json",
+          "properties": {
+            "authenticate": {
+              "href": "https://komga.example.org/opds/v2/auth",
+              "type": "application/opds-authentication+json"
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "href": "https://komga.example.org/opds/v2/books/0K1B/thumbnail",
+          "type": "image/jpeg",
+          "properties": {
+            "authenticate": {
+              "href": "https://komga.example.org/opds/v2/auth",
+              "type": "application/opds-authentication+json"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

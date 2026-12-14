@@ -25,7 +25,10 @@ final class CatalogDialogResult {
   /// The user name, empty for none.
   final String user;
 
-  /// The password typed, or null for none (an edit keeps the old one).
+  /// The password to keep: the one typed; empty when a user is given and the
+  /// box was left empty, which is an account with an empty password (for an
+  /// edit, only when the user changed: the old user's password is not the
+  /// new one's); null for none, and for an edit that keeps the device's.
   final String? password;
 
   /// The certificate trusted in the dialog, or null.

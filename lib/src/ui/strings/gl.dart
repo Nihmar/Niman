@@ -6192,4 +6192,17 @@ final class GalicianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Os libros van aquí, un cartafol por autor.';
+  @override
+  String get catalogPublicTitle => 'Catálogos públicos';
+  @override
+  String get catalogPublicAdded => 'Engadido';
+  @override
+  String get catalogPublicGutenberg =>
+      'Libros gratuítos de dominio público, en moitos idiomas';
+  @override
+  String get catalogPublicTextos =>
+      'Clásicos da literatura gratuítos, en castelán';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Literatura polaca gratuíta e lecturas escolares';
 }

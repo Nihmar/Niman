@@ -6195,4 +6195,17 @@ final class UkrainianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Книги потрапляють сюди, по одній теці на автора.';
+  @override
+  String get catalogPublicTitle => 'Публічні каталоги';
+  @override
+  String get catalogPublicAdded => 'Додано';
+  @override
+  String get catalogPublicGutenberg =>
+      'Безкоштовні книжки у суспільному надбанні, багатьма мовами';
+  @override
+  String get catalogPublicTextos =>
+      'Безкоштовна класична література іспанською';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Безкоштовна польська література та шкільна лектура';
 }

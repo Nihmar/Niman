@@ -6188,4 +6188,17 @@ final class SlovenianStrings extends Strings {
   @override
   String get catalogDownloadFolderHint =>
       'Knjige gredo sem, ena mapa na avtorja.';
+  @override
+  String get catalogPublicTitle => 'Javni katalogi';
+  @override
+  String get catalogPublicAdded => 'Dodano';
+  @override
+  String get catalogPublicGutenberg =>
+      'Brezplačne knjige v javni lasti, v mnogih jezikih';
+  @override
+  String get catalogPublicTextos =>
+      'Brezplačna klasika književnosti v španščini';
+  @override
+  String get catalogPublicWolneLektury =>
+      'Brezplačna poljska književnost in šolsko branje';
 }
