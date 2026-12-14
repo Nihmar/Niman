@@ -697,6 +697,7 @@ final class SourceEditor extends ChangeNotifier {
     swallowedBreak: () => controls.suggest.takeSwallowedBreak(),
     tableEnter: () => controls.tableKeys.enter(),
     onPaste: () => actions.onPaste,
+    paragraphKeys: () => behaviour.paragraphKeys,
   );
 
   /// The caret's bracket and its pair, boxed in the lines (#1405).

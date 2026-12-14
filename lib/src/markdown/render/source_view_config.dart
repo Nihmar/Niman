@@ -134,6 +134,7 @@ final class SourceBehaviour {
     this.templateCommands = false,
     this.autofocus = false,
     this.onStage = true,
+    this.paragraphKeys = false,
   });
 
   /// How many spaces Tab indents by (the library's own setting).
@@ -165,6 +166,11 @@ final class SourceBehaviour {
   /// keyboard-on-open setting, and a template's `{{cursor}}`).
   final bool autofocus;
 
+  /// Whether Enter, Backspace and a paste mean what they do in a book's text
+  /// (#1535): Enter ends the paragraph, Backspace at its start joins it to
+  /// the one before, a paste is paragraphs, and brackets are not paired.
+  final bool paragraphKeys;
+
   /// Whether this pane is the one on stage.
   ///
   /// Off stage the view keeps everything it has — the parent keeps it
@@ -184,7 +190,8 @@ final class SourceBehaviour {
       other.typographyLanguage == typographyLanguage &&
       other.templateCommands == templateCommands &&
       other.autofocus == autofocus &&
-      other.onStage == onStage;
+      other.onStage == onStage &&
+      other.paragraphKeys == paragraphKeys;
 
   @override
   int get hashCode => Object.hash(
@@ -196,6 +203,7 @@ final class SourceBehaviour {
     templateCommands,
     autofocus,
     onStage,
+    paragraphKeys,
   );
 }
 
