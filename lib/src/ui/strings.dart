@@ -846,6 +846,13 @@ final class AppStrings {
   static String get searchHelpType => _s.searchHelpType;
   static String get searchHelpLinksTo => _s.searchHelpLinksTo;
   static String get searchHelpNotes => _s.searchHelpNotes;
+  static String get searchInFolderAction => _s.searchInFolderAction;
+  static String get searchRecentTitle => _s.searchRecentTitle;
+  static String get searchSavedTitle => _s.searchSavedTitle;
+  static String get searchRemoveRecent => _s.searchRemoveRecent;
+  static String get searchSaveQuery => _s.searchSaveQuery;
+  static String get searchUnsaveQuery => _s.searchUnsaveQuery;
+  static String get searchSavedMoveToTop => _s.searchSavedMoveToTop;
   static String searchScanning(int scanned, int total) =>
       _s.searchScanning(scanned, total);
 

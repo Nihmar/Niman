@@ -1145,6 +1145,20 @@ final class RomanianStrings extends Strings {
       'este doar cuvântul OR. has:task nu este încă disponibil: indexul nu '
       'cunoaște sarcinile.';
   @override
+  String get searchInFolderAction => 'Caută în acest dosar';
+  @override
+  String get searchRecentTitle => 'Căutări recente';
+  @override
+  String get searchSavedTitle => 'Căutări salvate';
+  @override
+  String get searchRemoveRecent => 'Elimină din căutările recente';
+  @override
+  String get searchSaveQuery => 'Salvează această căutare';
+  @override
+  String get searchUnsaveQuery => 'Elimină din căutările salvate';
+  @override
+  String get searchSavedMoveToTop => 'Mută în partea de sus';
+  @override
   String get searchStop => 'Oprește';
   @override
   String searchScanning(int scanned, int total) =>

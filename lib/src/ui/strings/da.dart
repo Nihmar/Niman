@@ -1123,6 +1123,20 @@ final class DanishStrings extends Strings {
       'bare ordet OR. has:task findes endnu ikke: indekset kender ikke '
       'opgaver.';
   @override
+  String get searchInFolderAction => 'Søg i denne mappe';
+  @override
+  String get searchRecentTitle => 'Seneste søgninger';
+  @override
+  String get searchSavedTitle => 'Gemte søgninger';
+  @override
+  String get searchRemoveRecent => 'Fjern fra seneste søgninger';
+  @override
+  String get searchSaveQuery => 'Gem denne søgning';
+  @override
+  String get searchUnsaveQuery => 'Fjern fra gemte søgninger';
+  @override
+  String get searchSavedMoveToTop => 'Flyt til toppen';
+  @override
   String get searchStop => 'Stop';
   @override
   String searchScanning(int scanned, int total) =>

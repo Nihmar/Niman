@@ -185,7 +185,12 @@ void main() {
     await tester.pumpWidget(buildApp());
     await tester.pump();
 
-    await tester.tap(find.byKey(const Key('search-help')));
+    // A phone's field keeps its room: the help is the Filters menu's last.
+    expect(find.byKey(const Key('search-help')), findsNothing);
+    await tester.tap(find.byKey(const Key('search-filters')));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const Key('search-filter-help')));
+    await tester.tap(find.byKey(const Key('search-filter-help')));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('search-help-dialog')), findsOne);
@@ -222,8 +227,14 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.byKey(const Key('search-filters')), findsOne);
-    expect(find.byKey(const Key('search-help')), findsOne);
+    expect(find.byKey(const Key('search-save')), findsOne);
     expect(find.byKey(const Key('search-replace')), findsOne);
+    // Half the field at least is the text's.
+    final box = tester.getSize(find.byKey(const Key('search-query'))).width;
+    expect(
+      tester.getSize(find.byType(EditableText)).width,
+      greaterThan(box * 0.4),
+    );
     expect(find.byKey(const Key('open-tags')), findsNothing);
   });
 

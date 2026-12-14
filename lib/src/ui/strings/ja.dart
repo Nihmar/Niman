@@ -1071,6 +1071,20 @@ final class JapaneseStrings extends Strings {
       'OR は語と語、またはフィルターとフィルターをつなぎます。語とフィルターの間では、ただの語 OR です。has:task '
       'はまだ使えません。インデックスがタスクを持っていないためです。';
   @override
+  String get searchInFolderAction => 'このフォルダ内を検索';
+  @override
+  String get searchRecentTitle => '最近の検索';
+  @override
+  String get searchSavedTitle => '保存した検索';
+  @override
+  String get searchRemoveRecent => '最近の検索から削除';
+  @override
+  String get searchSaveQuery => 'この検索を保存';
+  @override
+  String get searchUnsaveQuery => '保存した検索から削除';
+  @override
+  String get searchSavedMoveToTop => '先頭に移動';
+  @override
   String get searchStop => '停止';
   @override
   String searchScanning(int scanned, int total) =>

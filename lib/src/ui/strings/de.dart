@@ -1138,6 +1138,20 @@ final class GermanStrings extends Strings {
       'einem Filter ist es nur das Wort OR. has:task gibt es noch nicht: Der '
       'Index kennt keine Aufgaben.';
   @override
+  String get searchInFolderAction => 'In diesem Ordner suchen';
+  @override
+  String get searchRecentTitle => 'Letzte Suchen';
+  @override
+  String get searchSavedTitle => 'Gespeicherte Suchen';
+  @override
+  String get searchRemoveRecent => 'Aus den letzten Suchen entfernen';
+  @override
+  String get searchSaveQuery => 'Diese Suche speichern';
+  @override
+  String get searchUnsaveQuery => 'Aus den gespeicherten Suchen entfernen';
+  @override
+  String get searchSavedMoveToTop => 'Nach oben verschieben';
+  @override
   String get searchStop => 'Stopp';
   @override
   String searchScanning(int scanned, int total) =>

@@ -1116,6 +1116,20 @@ final class HindiStrings extends Strings {
       'केवल शब्द OR है। has:task अभी उपलब्ध नहीं है: इंडेक्स कार्यों को नहीं '
       'जानता।';
   @override
+  String get searchInFolderAction => 'इस फ़ोल्डर में खोजें';
+  @override
+  String get searchRecentTitle => 'हाल की खोजें';
+  @override
+  String get searchSavedTitle => 'सहेजी गई खोजें';
+  @override
+  String get searchRemoveRecent => 'हाल की खोजों से हटाएँ';
+  @override
+  String get searchSaveQuery => 'यह खोज सहेजें';
+  @override
+  String get searchUnsaveQuery => 'सहेजी गई खोजों से हटाएँ';
+  @override
+  String get searchSavedMoveToTop => 'सबसे ऊपर ले जाएँ';
+  @override
   String get searchStop => 'रोकें';
   @override
   String searchScanning(int scanned, int total) =>

@@ -85,7 +85,10 @@ final class QueryFilter {
     };
   }
 
-  /// [text] in quotes when it has a space, so it reads back as one value.
-  static String quote(String text) =>
-      text.contains(RegExp(r'\s')) ? '"$text"' : text;
+  /// [text] in quotes when it has a space or a quote, so it reads back as
+  /// one value: a quote inside is doubled, and the parser takes the pair for
+  /// the one quote it stands for.
+  static String quote(String text) => text.contains(RegExp(r'[\s"]'))
+      ? '"${text.replaceAll('"', '""')}"'
+      : text;
 }

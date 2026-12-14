@@ -1131,6 +1131,20 @@ final class BasqueStrings extends Strings {
       'baten artean OR hitza besterik ez da. has:task oraindik ez dago '
       'eskuragarri: indizeak ez ditu zereginak ezagutzen.';
   @override
+  String get searchInFolderAction => 'Bilatu karpeta honetan';
+  @override
+  String get searchRecentTitle => 'Azken bilaketak';
+  @override
+  String get searchSavedTitle => 'Gordetako bilaketak';
+  @override
+  String get searchRemoveRecent => 'Kendu azken bilaketetatik';
+  @override
+  String get searchSaveQuery => 'Gorde bilaketa hau';
+  @override
+  String get searchUnsaveQuery => 'Kendu gordetako bilaketetatik';
+  @override
+  String get searchSavedMoveToTop => 'Eraman gora';
+  @override
   String get searchStop => 'Gelditu';
   @override
   String searchScanning(int scanned, int total) =>

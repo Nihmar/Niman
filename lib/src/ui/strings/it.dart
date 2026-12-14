@@ -1142,6 +1142,20 @@ final class ItalianStrings extends Strings {
       "parola OR. has:task non è ancora disponibile: l'indice non conosce le "
       'attività.';
   @override
+  String get searchInFolderAction => 'Cerca in questa cartella';
+  @override
+  String get searchRecentTitle => 'Ricerche recenti';
+  @override
+  String get searchSavedTitle => 'Ricerche salvate';
+  @override
+  String get searchRemoveRecent => 'Rimuovi dalle ricerche recenti';
+  @override
+  String get searchSaveQuery => 'Salva questa ricerca';
+  @override
+  String get searchUnsaveQuery => 'Rimuovi dalle ricerche salvate';
+  @override
+  String get searchSavedMoveToTop => 'Sposta in cima';
+  @override
   String get searchStop => 'Ferma';
   @override
   String searchScanning(int scanned, int total) =>

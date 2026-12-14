@@ -1128,6 +1128,20 @@ final class SerbianStrings extends Strings {
       'OR спаја две речи или два филтера; између речи и филтера то је само реч '
       'OR. has:task још није доступан: индекс не познаје задатке.';
   @override
+  String get searchInFolderAction => 'Претражи у овој фасцикли';
+  @override
+  String get searchRecentTitle => 'Недавне претраге';
+  @override
+  String get searchSavedTitle => 'Сачуване претраге';
+  @override
+  String get searchRemoveRecent => 'Уклони из недавних претрага';
+  @override
+  String get searchSaveQuery => 'Сачувај ову претрагу';
+  @override
+  String get searchUnsaveQuery => 'Уклони из сачуваних претрага';
+  @override
+  String get searchSavedMoveToTop => 'Премести на врх';
+  @override
   String get searchStop => 'Заустави';
   @override
   String searchScanning(int scanned, int total) =>

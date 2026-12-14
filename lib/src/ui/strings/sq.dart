@@ -1126,6 +1126,20 @@ final class AlbanianStrings extends Strings {
       'thjesht fjala OR. has:task nuk është ende i disponueshëm: indeksi nuk i '
       'njeh detyrat.';
   @override
+  String get searchInFolderAction => 'Kërko në këtë dosje';
+  @override
+  String get searchRecentTitle => 'Kërkimet e fundit';
+  @override
+  String get searchSavedTitle => 'Kërkimet e ruajtura';
+  @override
+  String get searchRemoveRecent => 'Hiq nga kërkimet e fundit';
+  @override
+  String get searchSaveQuery => 'Ruaj këtë kërkim';
+  @override
+  String get searchUnsaveQuery => 'Hiq nga kërkimet e ruajtura';
+  @override
+  String get searchSavedMoveToTop => 'Lëviz në krye';
+  @override
   String get searchStop => 'Ndalo';
   @override
   String searchScanning(int scanned, int total) =>

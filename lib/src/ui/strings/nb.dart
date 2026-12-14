@@ -1126,6 +1126,20 @@ final class NorwegianStrings extends Strings {
       'bare ordet OR. has:task finnes ikke ennå: indeksen kjenner ikke '
       'oppgaver.';
   @override
+  String get searchInFolderAction => 'Søk i denne mappen';
+  @override
+  String get searchRecentTitle => 'Siste søk';
+  @override
+  String get searchSavedTitle => 'Lagrede søk';
+  @override
+  String get searchRemoveRecent => 'Fjern fra siste søk';
+  @override
+  String get searchSaveQuery => 'Lagre dette søket';
+  @override
+  String get searchUnsaveQuery => 'Fjern fra lagrede søk';
+  @override
+  String get searchSavedMoveToTop => 'Flytt til toppen';
+  @override
   String get searchStop => 'Stopp';
   @override
   String searchScanning(int scanned, int total) =>

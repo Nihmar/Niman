@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -13,13 +15,16 @@ final class SearchHelpButton extends StatelessWidget {
       tooltip: AppStrings.searchHelpTitle,
       icon: const Icon(Icons.help_outline),
       style: const ButtonStyle(visualDensity: VisualDensity.compact),
-      onPressed: () => showDialog<void>(
-        context: context,
-        builder: (context) => const _SearchHelp(),
-      ),
+      onPressed: () => unawaited(showSearchHelp(context)),
     );
   }
 }
+
+/// Shows the grammar of the search box.
+Future<void> showSearchHelp(BuildContext context) => showDialog<void>(
+  context: context,
+  builder: (context) => const _SearchHelp(),
+);
 
 /// One row of the grammar: what is typed, and what it asks.
 typedef _Row = (String typed, String means);

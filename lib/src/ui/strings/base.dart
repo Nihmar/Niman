@@ -781,6 +781,30 @@ abstract base class Strings {
   String get searchHelpType;
   String get searchHelpLinksTo;
   String get searchHelpNotes;
+
+  // Searching in a folder, recent and saved searches (#1462).
+
+  /// The folder menu's entry: Search with the folder as its scope.
+  String get searchInFolderAction;
+
+  /// The heading over the recent searches listed while the box is empty.
+  String get searchRecentTitle;
+
+  /// The heading over the saved searches.
+  String get searchSavedTitle;
+
+  /// The tooltip of the button that takes one recent search out.
+  String get searchRemoveRecent;
+
+  /// The tooltip of the bookmark of a query that is not saved.
+  String get searchSaveQuery;
+
+  /// The tooltip of the bookmark of a saved query, and the menu entry that
+  /// takes a saved search out.
+  String get searchUnsaveQuery;
+
+  /// The saved search's menu entry that moves it to the top of the list.
+  String get searchSavedMoveToTop;
   String searchScanning(int scanned, int total);
   String searchShowingFirst(int shown, int total);
 

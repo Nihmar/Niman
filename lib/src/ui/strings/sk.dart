@@ -1129,6 +1129,20 @@ final class SlovakStrings extends Strings {
       'OR spája dve slová alebo dva filtre; medzi slovom a filtrom je to len '
       'slovo OR. has:task zatiaľ nie je k dispozícii: index úlohy nepozná.';
   @override
+  String get searchInFolderAction => 'Hľadať v tomto priečinku';
+  @override
+  String get searchRecentTitle => 'Nedávne hľadania';
+  @override
+  String get searchSavedTitle => 'Uložené hľadania';
+  @override
+  String get searchRemoveRecent => 'Odstrániť z nedávnych hľadaní';
+  @override
+  String get searchSaveQuery => 'Uložiť toto hľadanie';
+  @override
+  String get searchUnsaveQuery => 'Odstrániť z uložených hľadaní';
+  @override
+  String get searchSavedMoveToTop => 'Presunúť nahor';
+  @override
   String get searchStop => 'Zastaviť';
   @override
   String searchScanning(int scanned, int total) =>

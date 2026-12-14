@@ -37,7 +37,9 @@ grammar, and one SQL statement per query.
 - The saved and recent searches of #1462 come later on the same branch,
   built on this grammar: `in:` and *Search in this folder* are one thing,
   and a saved search is the query text. Nothing here needs rebuilding for
-  them; nothing of them is built here.
+  them; nothing of them is built here. (Built since: see the record's
+  "Folder scope, recent and saved searches" — a quote inside a quoted value
+  is typed twice, so any folder name reads back.)
 - Semantic search is out.
 
 ### The grammar
@@ -90,7 +92,8 @@ literally.
 
 - A token is a run up to a space; a quoted value after a `:` and a
   `[[link]]` keep their spaces (`author:"Ada Lovelace"`,
-  `linksto:[[My Note]]`).
+  `linksto:[[My Note]]`); a quote inside a quoted value is typed twice
+  (`in:"say ""hi"""`), which is how any folder name reads back (#1462).
 - `"…"` at the start of a token is a phrase; an unclosed quote is a quote
   being typed, and is dropped. `-` at the start of a token, followed by
   something, is an exclusion; a lone `-` is nothing.
@@ -168,9 +171,15 @@ ORDER BY bm25(notes_fts, 10.0, 1.0) LIMIT ?6
 ```
 
 - **With words**, the notes are ranked by bm25, title ten times the body, at
-  most 200, as today. The #1039 cap stays: a last word of one to four
+  most 200. By relevance, that statement picks twice as many, and what the
+  words do not say — an exact name, the words close together, a recent note,
+  a linked one — puts those in order (#1506, [the
+  record](../../records/search-rework.md#ranking-and-orders-1506)). The #1039 cap stays: a last word of one to four
   letters is ranked over the first 20 000 matches that pass the filters, in
   the index's own order, found by a first statement that stops at the cap.
+- **By last modified or by name** (#1506), with words or without, every match
+  counts and the cap does not apply; a page of filters starts after the last
+  row's place in that order.
 - **Without words** — filters, or exclusions alone — there is nothing to
   rank, and the notes come in path order, a page of 500 at a time from a
   cursor on the last path (`path > ?`), with the count read from the index
@@ -194,12 +203,13 @@ ORDER BY bm25(notes_fts, 10.0, 1.0) LIMIT ?6
   to `folder0` (`0` follows `/`), with no `LIKE`; a date is a range of
   `notes_recent (is_dir, modified)` or `notes_created (is_dir, created)`.
   Negated, each is the same condition under `NOT`.
-- **`notes_created`** is the one index added. `created` had none, and a
-  `created:` filter alone would read the table. It is made where the other
-  after-the-fact indexes are (`ensureCreatedIndex`, beside
-  `ensureRecentIndex`, from `ensureDerived`, and with the schema's own
+- **`notes_created`** and **`notes_name`** are the two indexes added.
+  `created` had none, and a `created:` filter alone would read the table; a
+  list by name would sort every note that passes, for each of its pages. They
+  are made where the other after-the-fact indexes are (`ensureCreatedIndex` and
+  `ensureNameIndex`, beside `ensureRecentIndex`, from `ensureDerived`, and with the schema's own
   `CREATE INDEX IF NOT EXISTS`): no schema bump, and a file from before it
-  answers, only slower, until it is built.
+  answers, only slower, until they are built.
 - **Every statement is held to its plan** by `test/perf/search_query_perf_test.dart`:
   `EXPLAIN QUERY PLAN` of the heavy combinations — a short prefix with a
   date, a tag, a folder, a field, a link — never reads `notes` whole, and
@@ -248,7 +258,8 @@ note…*) is that note, whatever the query says.
 - **Phone and desktop.** On a pointer the Filters and the help sit in the
   toolbar row under the field, after Replace, which comes and goes on the
   side the row grows from; on a phone, where that row holds the mode switch
-  and has no room, they sit in the field, after its clear button.
+  and has no room, the Filters sit in the field, after its clear button, and
+  the help is the last entry of their menu.
 - The prefix icon of the field is the filter's when the text holds a filter
   or an exclusion.
 
@@ -270,9 +281,10 @@ note…*) is that note, whatever the query says.
 
 ### Out of this phase
 
-Sort order and the saved and recent searches (#1462), a retry inside words
-when a word search finds nothing, the excerpt and the match count
-(#1505), ranking beyond bm25 (#1506), `has:task` (deferred to #1529: the
+The issues built on this one since — the sort order and the saved and recent
+searches (#1462), the retry inside words (#1504), the passages (#1505), the
+ranking (#1506) — are in [the record](../../records/search-rework.md). Left
+out: `has:task` (deferred to #1529: the
 index holds no task), an `OR` between a word and a filter (a union of the `MATCH` and
 the filter, with nothing to rank its notes by), regular expressions in the
 query, parentheses, and relative dates (`today`, `7d`).

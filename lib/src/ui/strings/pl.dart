@@ -1137,6 +1137,20 @@ final class PolishStrings extends Strings {
       'OR łączy dwa słowa lub dwa filtry; między słowem a filtrem to po prostu '
       'słowo OR. has:task jeszcze nie jest dostępne: indeks nie zna zadań.';
   @override
+  String get searchInFolderAction => 'Szukaj w tym folderze';
+  @override
+  String get searchRecentTitle => 'Ostatnie wyszukiwania';
+  @override
+  String get searchSavedTitle => 'Zapisane wyszukiwania';
+  @override
+  String get searchRemoveRecent => 'Usuń z ostatnich wyszukiwań';
+  @override
+  String get searchSaveQuery => 'Zapisz to wyszukiwanie';
+  @override
+  String get searchUnsaveQuery => 'Usuń z zapisanych wyszukiwań';
+  @override
+  String get searchSavedMoveToTop => 'Przenieś na górę';
+  @override
   String get searchStop => 'Zatrzymaj';
   @override
   String searchScanning(int scanned, int total) =>

@@ -1155,6 +1155,20 @@ final class GreekStrings extends Strings {
       'απλώς η λέξη OR. Το has:task δεν είναι ακόμη διαθέσιμο: το ευρετήριο '
       'δεν γνωρίζει εργασίες.';
   @override
+  String get searchInFolderAction => 'Αναζήτηση σε αυτόν τον φάκελο';
+  @override
+  String get searchRecentTitle => 'Πρόσφατες αναζητήσεις';
+  @override
+  String get searchSavedTitle => 'Αποθηκευμένες αναζητήσεις';
+  @override
+  String get searchRemoveRecent => 'Αφαίρεση από τις πρόσφατες αναζητήσεις';
+  @override
+  String get searchSaveQuery => 'Αποθήκευση αυτής της αναζήτησης';
+  @override
+  String get searchUnsaveQuery => 'Αφαίρεση από τις αποθηκευμένες αναζητήσεις';
+  @override
+  String get searchSavedMoveToTop => 'Μετακίνηση στην κορυφή';
+  @override
   String get searchStop => 'Διακοπή';
   @override
   String searchScanning(int scanned, int total) =>

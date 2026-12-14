@@ -453,6 +453,10 @@ What does not ask the rule, because it already says where:
   instead of where the setting says, with the content it always starts
   from. The list note, the journal and a capture keep folders of their
   own, so none of them is on a folder's menu.
+- **Search in this folder** (#1462), in the same menu and in the grid's menu
+  on empty space inside a folder, opens Search with `in:<folder> ` in the box
+  (see [search](search.md#search-in-a-folder)); it is not a way to make
+  anything, and it follows the Search feature.
 - A link that names a path (`[[Sub/Foo]]`), a template whose frontmatter
   names its `folder`, a Home action's own folder, and the folder picked in
   a capture.

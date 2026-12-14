@@ -1127,6 +1127,20 @@ final class CzechStrings extends Strings {
       'OR spojuje dvě slova nebo dva filtry; mezi slovem a filtrem je to jen '
       'slovo OR. has:task zatím není k dispozici: index úkoly nezná.';
   @override
+  String get searchInFolderAction => 'Hledat v této složce';
+  @override
+  String get searchRecentTitle => 'Nedávná hledání';
+  @override
+  String get searchSavedTitle => 'Uložená hledání';
+  @override
+  String get searchRemoveRecent => 'Odebrat z nedávných hledání';
+  @override
+  String get searchSaveQuery => 'Uložit toto hledání';
+  @override
+  String get searchUnsaveQuery => 'Odebrat z uložených hledání';
+  @override
+  String get searchSavedMoveToTop => 'Přesunout nahoru';
+  @override
   String get searchStop => 'Zastavit';
   @override
   String searchScanning(int scanned, int total) =>

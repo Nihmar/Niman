@@ -1129,6 +1129,20 @@ final class IcelandicStrings extends Strings {
       'OR tengir tvö orð eða tvær síur; milli orðs og síu er það bara orðið '
       'OR. has:task er ekki tiltækt enn: skráin þekkir ekki verkefni.';
   @override
+  String get searchInFolderAction => 'Leita í þessari möppu';
+  @override
+  String get searchRecentTitle => 'Nýlegar leitir';
+  @override
+  String get searchSavedTitle => 'Vistaðar leitir';
+  @override
+  String get searchRemoveRecent => 'Fjarlægja úr nýlegum leitum';
+  @override
+  String get searchSaveQuery => 'Vista þessa leit';
+  @override
+  String get searchUnsaveQuery => 'Fjarlægja úr vistuðum leitum';
+  @override
+  String get searchSavedMoveToTop => 'Færa efst';
+  @override
   String get searchStop => 'Stöðva';
   @override
   String searchScanning(int scanned, int total) =>

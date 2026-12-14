@@ -1130,6 +1130,20 @@ final class BosnianStrings extends Strings {
       'OR spaja dvije riječi ili dva filtera; između riječi i filtera to je '
       'samo riječ OR. has:task još nije dostupan: indeks ne poznaje zadatke.';
   @override
+  String get searchInFolderAction => 'Traži u ovoj mapi';
+  @override
+  String get searchRecentTitle => 'Nedavne pretrage';
+  @override
+  String get searchSavedTitle => 'Spremljene pretrage';
+  @override
+  String get searchRemoveRecent => 'Ukloni iz nedavnih pretraga';
+  @override
+  String get searchSaveQuery => 'Spremi ovu pretragu';
+  @override
+  String get searchUnsaveQuery => 'Ukloni iz spremljenih pretraga';
+  @override
+  String get searchSavedMoveToTop => 'Premjesti na vrh';
+  @override
   String get searchStop => 'Zaustavi';
   @override
   String searchScanning(int scanned, int total) =>

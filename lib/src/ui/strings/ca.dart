@@ -1140,6 +1140,20 @@ final class CatalanStrings extends Strings {
       "només la paraula OR. has:task encara no està disponible: l'índex no "
       'coneix les tasques.';
   @override
+  String get searchInFolderAction => 'Cerca en aquesta carpeta';
+  @override
+  String get searchRecentTitle => 'Cerques recents';
+  @override
+  String get searchSavedTitle => 'Cerques desades';
+  @override
+  String get searchRemoveRecent => 'Elimina de les cerques recents';
+  @override
+  String get searchSaveQuery => 'Desa aquesta cerca';
+  @override
+  String get searchUnsaveQuery => 'Elimina de les cerques desades';
+  @override
+  String get searchSavedMoveToTop => 'Mou al capdamunt';
+  @override
   String get searchStop => 'Atura';
   @override
   String searchScanning(int scanned, int total) =>

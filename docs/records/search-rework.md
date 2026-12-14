@@ -302,8 +302,72 @@ out because nothing measured needs it.
 Ranked queries at a million notes (`search_query_perf_test.dart`): 8–606 ms,
 under the 1.5 s bar.
 
+## Folder scope, recent and saved searches (#1462)
+
+Built on the grammar, as decided: none of the three has a mechanism of its own.
+
+- **Search in this folder** is an entry of the folder row's menu — one list
+  that the phone's sheet and the pointer's menu share, so the tree, the grid and
+  the journal's calendar all have it — and of the grid's menu on empty space
+  inside a folder. It asks the Search tab (`SearchRequest.inFolder`) to type
+  `in:<folder> ` into the box, the caret after it, and to focus the field; a
+  wide window shows the sidebar first. The text is `inFolderQuery`
+  (`search/query/folder_scope.dart`): the folder through `QueryFilter.quote`,
+  the same function the chips and the Filters menu use. It follows the Search
+  feature, as the rest of Search does.
+- **Quoting had a hole.** `QueryFilter.quote` quoted a value with a space and
+  the parser closed a quoted value at the next quote, so a folder with a quote
+  in its name (legal on Linux and Android) did not read back — with a space as
+  well (`Bob's "best" notes`), not at all. A quote in a quoted value is now
+  typed twice, as CSV and the full-text index's own syntax do, and the parser
+  (`_quoteEnd`, `_colonFilter`) takes the pair for one quote. A value typed the
+  old way, with no doubled quote, reads as it did. The round-trip test builds the
+  text for thirty-odd awkward names (spaces, quotes, accents, `OR`, a colon, an
+  `=`, `[[…]]`, a leading `-` or `#`) and parses it back to the folder. Not
+  representable: a name with a backslash, which the grammar reads as a slash so
+  that a Windows path can be typed.
+- **Recent searches are the device's** (owner decision): the `recentSearches`
+  key of `LibraryConfig`, one of its `deviceKeys`, so they are in the app
+  database's `library_device_settings` row of the library — the pattern
+  `treeView` and `todoCollapsedSections` follow — and never in the folder. No
+  migration: the row is a JSON object per library. Newest first, trimmed text
+  once, **20** at most (`recentSearchLimit`: a screenful on a phone). A search
+  is recorded when it was **meant**: a hit opened from it (tap, Enter, the
+  menu's *Open*, Ctrl-click or *Open in new tab*), or Enter, even with no hit;
+  not on a keystroke, and not a query too short to search. Showing the list does
+  not record, and running a row of it does not either until a hit is opened.
+- **Saved searches are the library's** (owner decision): the `savedSearches`
+  key of `settings.json` — `[{"query": …, "name": …}]` — through
+  `LibraryConfig`, the repo and `LibraryPreferences`, so they travel with the
+  folder and the sync. A saved search is the query text and an optional name;
+  nothing else of the screen's state (not the Words/Contains mode) is part of
+  it, because nothing else is the query. The list is **ordered by the file**, and
+  *Move to top* is how one is **pinned**: one gesture covers "reorder" and
+  "pin" without a second field or a drag handle in a list of a few rows. A new
+  one goes to the end.
+- **Nothing is lost.** The key is absent until the first save, so a library
+  that never saves keeps its file byte for byte. An older build keeps the key
+  as an unknown one and writes it back (the file's existing rule); inside the
+  list, an entry's keys this build does not know (`SavedSearch.extra`) are
+  written back too, and an entry may be a bare string. Entries without a
+  query are dropped, and a `savedSearches` that is not a list reads as none.
+  A change is made **on the list the settings hold at that moment**
+  (`editSavedSearches(change)`, inside the repo's write chain), never on the
+  copy the screen read earlier, so what a sync brought in after the screen
+  loaded is not written over; the screen shows its change at once, writes it
+  behind, and re-reads both lists each time they come on screen.
+- **Where it sits.** `SearchMemory` is the screen's one collaborator (the lists
+  and their writes); `SearchMemoryLists` is what the empty box shows in place of
+  the hint (saved above recent) and `SearchSaveButton` is the bookmark, one of the
+  field's tools after Filters — in the row under the box on a pointer, where
+  Replace comes and goes on its left, and in the box itself on a phone, where
+  **?** moved into the Filters menu to leave the text its room — and
+  disabled, not hidden, while the box is empty, so it keeps its place.
+  `search_screen.dart` only wires them in. The list ops are plain functions
+  (`search/search_lists.dart`), the entry is `search/saved_search.dart`. The
+  strings are seven in all 37 locales.
+
 ## Open
 
-- #1462 on this grammar: the folder scope, recent and saved searches.
 - Nothing has been tried on a device: the chips, the Filters menu and the
   phone's field with its extra buttons are checked by widget tests only.

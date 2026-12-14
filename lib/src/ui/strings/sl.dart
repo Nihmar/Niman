@@ -1133,6 +1133,20 @@ final class SlovenianStrings extends Strings {
       'OR združuje dve besedi ali dva filtra; med besedo in filtrom je samo '
       'beseda OR. has:task še ni na voljo: kazalo ne pozna opravil.';
   @override
+  String get searchInFolderAction => 'Išči v tej mapi';
+  @override
+  String get searchRecentTitle => 'Nedavna iskanja';
+  @override
+  String get searchSavedTitle => 'Shranjena iskanja';
+  @override
+  String get searchRemoveRecent => 'Odstrani iz nedavnih iskanj';
+  @override
+  String get searchSaveQuery => 'Shrani to iskanje';
+  @override
+  String get searchUnsaveQuery => 'Odstrani iz shranjenih iskanj';
+  @override
+  String get searchSavedMoveToTop => 'Premakni na vrh';
+  @override
   String get searchStop => 'Ustavi';
   @override
   String searchScanning(int scanned, int total) =>

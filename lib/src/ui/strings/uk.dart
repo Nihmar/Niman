@@ -1129,6 +1129,20 @@ final class UkrainianStrings extends Strings {
       'OR поєднує два слова або два фільтри; між словом і фільтром це просто '
       'слово OR. has:task ще недоступний: індекс не знає завдань.';
   @override
+  String get searchInFolderAction => 'Шукати в цій теці';
+  @override
+  String get searchRecentTitle => 'Нещодавні пошуки';
+  @override
+  String get searchSavedTitle => 'Збережені пошуки';
+  @override
+  String get searchRemoveRecent => 'Видалити з нещодавніх пошуків';
+  @override
+  String get searchSaveQuery => 'Зберегти цей пошук';
+  @override
+  String get searchUnsaveQuery => 'Видалити зі збережених пошуків';
+  @override
+  String get searchSavedMoveToTop => 'Перемістити нагору';
+  @override
   String get searchStop => 'Зупинити';
   @override
   String searchScanning(int scanned, int total) =>

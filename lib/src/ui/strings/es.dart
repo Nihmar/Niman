@@ -1136,6 +1136,20 @@ final class SpanishStrings extends Strings {
       'solo la palabra OR. has:task aún no está disponible: el índice no '
       'conoce las tareas.';
   @override
+  String get searchInFolderAction => 'Buscar en esta carpeta';
+  @override
+  String get searchRecentTitle => 'Búsquedas recientes';
+  @override
+  String get searchSavedTitle => 'Búsquedas guardadas';
+  @override
+  String get searchRemoveRecent => 'Quitar de las búsquedas recientes';
+  @override
+  String get searchSaveQuery => 'Guardar esta búsqueda';
+  @override
+  String get searchUnsaveQuery => 'Quitar de las búsquedas guardadas';
+  @override
+  String get searchSavedMoveToTop => 'Mover al principio';
+  @override
   String get searchStop => 'Detener';
   @override
   String searchScanning(int scanned, int total) =>

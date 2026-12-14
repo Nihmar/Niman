@@ -1137,6 +1137,20 @@ final class MacedonianStrings extends Strings {
       'OR спојува два збора или два филтри; помеѓу збор и филтер е само зборот '
       'OR. has:task сè уште не е достапен: индексот не познава задачи.';
   @override
+  String get searchInFolderAction => 'Барај во оваа папка';
+  @override
+  String get searchRecentTitle => 'Неодамнешни пребарувања';
+  @override
+  String get searchSavedTitle => 'Зачувани пребарувања';
+  @override
+  String get searchRemoveRecent => 'Отстрани од неодамнешните пребарувања';
+  @override
+  String get searchSaveQuery => 'Зачувај го ова пребарување';
+  @override
+  String get searchUnsaveQuery => 'Отстрани од зачуваните пребарувања';
+  @override
+  String get searchSavedMoveToTop => 'Премести најгоре';
+  @override
   String get searchStop => 'Запри';
   @override
   String searchScanning(int scanned, int total) =>

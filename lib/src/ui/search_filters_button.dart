@@ -8,6 +8,7 @@ import 'package:niman/src/ui/folder_picker.dart';
 import 'package:niman/src/ui/name_dialog.dart';
 import 'package:niman/src/ui/note_picker.dart';
 import 'package:niman/src/ui/pointer_menu.dart';
+import 'package:niman/src/ui/search_help_dialog.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
@@ -22,6 +23,9 @@ enum _Entry {
   hasLinks,
   type,
   linksTo,
+
+  /// The grammar, where the `?` has no room of its own.
+  help,
 }
 
 /// The Filters button: a menu that writes a filter into the query without the
@@ -30,13 +34,21 @@ enum _Entry {
 final class SearchFiltersButton extends StatelessWidget {
   /// Creates the menu over the library of [session]; [onAdd] is given the
   /// filter as it is typed.
-  const new({required this.session, required this.onAdd, super.key});
+  const new({
+    required this.session,
+    required this.onAdd,
+    this.help = false,
+    super.key,
+  });
 
   /// The open library, for the folders and the notes to pick from.
   final LibrarySession session;
 
   /// Adds the text of a filter to the query.
   final ValueChanged<String> onAdd;
+
+  /// Whether the menu ends with the help, for a bar that has no `?`.
+  final bool help;
 
   @override
   Widget build(BuildContext context) {
@@ -48,12 +60,15 @@ final class SearchFiltersButton extends StatelessWidget {
       onSelected: (entry) => _choose(context, entry),
       itemBuilder: (context) => [
         for (final entry in _Entry.values)
-          menuItem(
-            context,
-            key: Key('search-filter-${entry.name}'),
-            value: entry,
-            child: Text(_label(entry)),
-          ),
+          if (entry != _Entry.help || help) ...[
+            if (entry == _Entry.help) menuDivider(context),
+            menuItem(
+              context,
+              key: Key('search-filter-${entry.name}'),
+              value: entry,
+              child: Text(_label(entry)),
+            ),
+          ],
       ],
     );
   }
@@ -68,6 +83,7 @@ final class SearchFiltersButton extends StatelessWidget {
     _Entry.hasLinks => AppStrings.searchFilterHasLinks,
     _Entry.type => AppStrings.searchFilterType,
     _Entry.linksTo => AppStrings.searchFilterLinksTo,
+    _Entry.help => AppStrings.searchHelpTitle,
   };
 
   /// Asks for the entry's value, then adds the filter. Each answer is a
@@ -83,6 +99,7 @@ final class SearchFiltersButton extends StatelessWidget {
       _Entry.hasLinks => Future.value('has:link'),
       _Entry.type => _type(context),
       _Entry.linksTo => _note(context),
+      _Entry.help => showSearchHelp(context).then((_) => null),
     };
     unawaited(
       text.then((value) {

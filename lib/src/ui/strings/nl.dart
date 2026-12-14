@@ -1137,6 +1137,20 @@ final class DutchStrings extends Strings {
       'filter is het gewoon het woord OR. has:task is er nog niet: de index '
       'kent geen taken.';
   @override
+  String get searchInFolderAction => 'Zoeken in deze map';
+  @override
+  String get searchRecentTitle => 'Recente zoekopdrachten';
+  @override
+  String get searchSavedTitle => 'Opgeslagen zoekopdrachten';
+  @override
+  String get searchRemoveRecent => 'Verwijderen uit recente zoekopdrachten';
+  @override
+  String get searchSaveQuery => 'Deze zoekopdracht opslaan';
+  @override
+  String get searchUnsaveQuery => 'Verwijderen uit opgeslagen zoekopdrachten';
+  @override
+  String get searchSavedMoveToTop => 'Naar boven verplaatsen';
+  @override
   String get searchStop => 'Stop';
   @override
   String searchScanning(int scanned, int total) =>

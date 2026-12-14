@@ -1123,6 +1123,20 @@ final class LatvianStrings extends Strings {
       'OR savieno divus vārdus vai divus filtrus; starp vārdu un filtru tas ir '
       'tikai vārds OR. has:task vēl nav pieejams: indekss nepazīst uzdevumus.';
   @override
+  String get searchInFolderAction => 'Meklēt šajā mapē';
+  @override
+  String get searchRecentTitle => 'Nesenie meklējumi';
+  @override
+  String get searchSavedTitle => 'Saglabātie meklējumi';
+  @override
+  String get searchRemoveRecent => 'Noņemt no nesenajiem meklējumiem';
+  @override
+  String get searchSaveQuery => 'Saglabāt šo meklējumu';
+  @override
+  String get searchUnsaveQuery => 'Noņemt no saglabātajiem meklējumiem';
+  @override
+  String get searchSavedMoveToTop => 'Pārvietot uz augšu';
+  @override
   String get searchStop => 'Apturēt';
   @override
   String searchScanning(int scanned, int total) =>

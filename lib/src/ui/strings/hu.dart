@@ -1132,6 +1132,20 @@ final class HungarianStrings extends Strings {
       'Az OR két szót vagy két szűrőt kapcsol; szó és szűrő között csak az OR '
       'szó. A has:task még nem érhető el: az index nem ismeri a feladatokat.';
   @override
+  String get searchInFolderAction => 'Keresés ebben a mappában';
+  @override
+  String get searchRecentTitle => 'Legutóbbi keresések';
+  @override
+  String get searchSavedTitle => 'Mentett keresések';
+  @override
+  String get searchRemoveRecent => 'Eltávolítás a legutóbbi keresések közül';
+  @override
+  String get searchSaveQuery => 'Keresés mentése';
+  @override
+  String get searchUnsaveQuery => 'Eltávolítás a mentett keresések közül';
+  @override
+  String get searchSavedMoveToTop => 'Mozgatás az élre';
+  @override
   String get searchStop => 'Leállítás';
   @override
   String searchScanning(int scanned, int total) =>

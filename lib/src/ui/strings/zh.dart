@@ -1060,6 +1060,20 @@ final class ChineseStrings extends Strings {
   String get searchHelpNotes =>
       'OR 连接两个词或两个筛选；位于词和筛选之间时，它只是单词 OR。has:task 暂不可用：索引中没有任务信息。';
   @override
+  String get searchInFolderAction => '在此文件夹中搜索';
+  @override
+  String get searchRecentTitle => '最近的搜索';
+  @override
+  String get searchSavedTitle => '已保存的搜索';
+  @override
+  String get searchRemoveRecent => '从最近的搜索中移除';
+  @override
+  String get searchSaveQuery => '保存此搜索';
+  @override
+  String get searchUnsaveQuery => '从已保存的搜索中移除';
+  @override
+  String get searchSavedMoveToTop => '移到顶部';
+  @override
   String get searchStop => '停止';
   @override
   String searchScanning(int scanned, int total) =>

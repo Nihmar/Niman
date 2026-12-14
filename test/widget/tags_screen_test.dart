@@ -197,7 +197,7 @@ void main() {
       'work/meetings': ['b.md'],
     };
     final requests = ValueNotifier<SearchRequest?>(
-      const SearchRequest.forTag('work/meetings'),
+      SearchRequest.forTag('work/meetings'),
     );
     addTearDown(requests.dispose);
     await tester.pumpWidget(

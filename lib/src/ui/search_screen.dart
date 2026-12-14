@@ -6,18 +6,16 @@ import 'package:flutter/services.dart';
 import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/library/session.dart';
-import 'package:niman/src/search/query/query_needles.dart';
+import 'package:niman/src/search/query/query_matches.dart';
 import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace.dart';
-import 'package:niman/src/search/search_excerpt.dart' show wordTermsOf;
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/task_events.dart';
 import 'package:niman/src/ui/indexing_notice.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/search_box_query.dart';
-import 'package:niman/src/ui/search_did_you_mean.dart';
 import 'package:niman/src/ui/search_hint.dart';
 import 'package:niman/src/ui/search_hit_actions.dart';
 import 'package:niman/src/ui/search_hit_cursor.dart';
@@ -25,6 +23,9 @@ import 'package:niman/src/ui/search_hit_menu.dart';
 import 'package:niman/src/ui/search_hit_row.dart';
 import 'package:niman/src/ui/search_inside_words_notice.dart';
 import 'package:niman/src/ui/search_keys.dart';
+import 'package:niman/src/ui/search_memory.dart';
+import 'package:niman/src/ui/search_memory_lists.dart';
+import 'package:niman/src/ui/search_notices.dart';
 import 'package:niman/src/ui/search_pages.dart';
 import 'package:niman/src/ui/search_passage_reads.dart';
 import 'package:niman/src/ui/search_query_bar.dart';
@@ -37,7 +38,7 @@ import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/search_results_list.dart';
 import 'package:niman/src/ui/search_row_reveal.dart';
 import 'package:niman/src/ui/search_runner.dart';
-import 'package:niman/src/ui/search_scan_bar.dart';
+import 'package:niman/src/ui/search_save_button.dart';
 import 'package:niman/src/ui/search_sources.dart';
 import 'package:niman/src/ui/search_suggestions.dart';
 import 'package:niman/src/ui/search_task_events.dart';
@@ -250,9 +251,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     final started = DateTime.now();
     // A request made before the first visit mounted this screen: typed in
     // before the box listens, and searched once the source is ready.
-    if (widget.requests?.value case SearchRequest(tag: null, :final text)) {
-      _query.text = text;
-    }
+    _requested();
     widget.requests?.addListener(_requested);
     widget.commands?.addListener(_commanded);
     // Asked before this screen mounted (Ctrl+Shift+F as the sidebar built
@@ -268,6 +267,8 @@ final class _SearchScreenState extends State<SearchScreen> {
       }
     }
     _query.addListener(_onQueryChanged);
+    // The box may hold a query from the start, whose bookmark is to be right.
+    unawaited(_memory.load());
     _replace.addListener(_replaceChanged);
     if (widget.source == null) unawaited(_loadSource(since: started));
     _keys.start();
@@ -285,6 +286,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     _debounceTimer?.cancel();
     _passages.dispose();
     _suggestions.dispose();
+    _memory.dispose();
     _replaceRefresh?.cancel();
     widget.requests?.removeListener(_requested);
     _query.removeListener(_onQueryChanged);
@@ -297,8 +299,8 @@ final class _SearchScreenState extends State<SearchScreen> {
 
   /// Types a requested query into the box; a tag is the Tags screen's.
   void _requested() {
-    if (widget.requests?.value case SearchRequest(tag: null, :final text)) {
-      _query.text = text;
+    if (widget.requests?.value case final request? when request.tag == null) {
+      request.typeInto(_query, _queryFocus, alive: () => mounted);
     }
   }
 
@@ -467,6 +469,19 @@ final class _SearchScreenState extends State<SearchScreen> {
     },
   );
 
+  /// The saved and the recent searches (#1462).
+  late final SearchMemory _memory = SearchMemory(
+    settings: () => widget.controller.librarySettings,
+    text: () => _query.text,
+    canSearch: _canSearch,
+  );
+
+  /// Enter on a touch keyboard's search key, or in a field with no hit.
+  void _submitted() {
+    _memory.meant();
+    _cursor.openMarkedOrFirst();
+  }
+
   /// Puts the correction in the box, which runs it as any typed query.
   void _useSuggestion(String text) {
     _query.value = TextEditingValue(
@@ -490,8 +505,12 @@ final class _SearchScreenState extends State<SearchScreen> {
     bool ordered = true,
   }) {
     final text = query.text.trim();
-    final contains = mode == 'contains';
-    final filters = mode == 'filters';
+    final matches = queryMatchesOf(
+      query,
+      filters: mode == 'filters',
+      contains: mode == 'contains',
+      insideWords: insideWords != InsideWords.off,
+    );
     // The repo already logs the SQL time; this is issue → results landed,
     // i.e. what a keystroke waits for on the UI side (debounce included
     // in the gap back to the 'debouncing' line).
@@ -518,24 +537,9 @@ final class _SearchScreenState extends State<SearchScreen> {
         if (_resultsScroll.hasClients) _resultsScroll.jumpTo(0);
       }
       _searched = true;
-      _hitTerms = filters
-          ? const []
-          : insideWords != InsideWords.off
-          ? insideWordsOf(query)
-          : contains
-          ? [query.containsText]
-          : wordTermsOf(query.wordsText);
+      _hitTerms = matches.terms;
       _pages.land(results, pager: pager, fresh: fresh);
-      _passages.landed(
-        filters
-            ? const []
-            : insideWords != InsideWords.off
-            ? insideWordsNeedlesOf(query)
-            : contains
-            ? containsNeedlesOf(query.containsText)
-            : passageNeedlesOf(query),
-        fresh: fresh,
-      );
+      _passages.landed(matches.needles, fresh: fresh);
       _taskEventToken = mode == 'words' ? taskEventQuery(text) : null;
     });
     logNextFrame('search.ui', 'results first frame (id $id)');
@@ -563,6 +567,7 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// Opens the note at [path] — at the words the hits matched, where the
   /// shell can show them (#1045).
   void _open(String path) {
+    _memory.meant();
     final open = widget.onOpenHit;
     if (open != null && _hitTerms.isNotEmpty) {
       open(path, _hitTerms);
@@ -646,7 +651,8 @@ final class _SearchScreenState extends State<SearchScreen> {
                   _replaceTerm != null &&
                   _hits.isNotEmpty &&
                   _insideWords == InsideWords.off,
-              onSubmitted: _cursor.openMarkedOrFirst,
+              onSubmitted: _submitted,
+              save: SearchSaveButton(query: _query, memory: _memory),
               onClear: _clearQuery,
               onContainsChanged: _setContains,
               onReplace: _openReplaceAll,
@@ -658,23 +664,16 @@ final class _SearchScreenState extends State<SearchScreen> {
                       term: _replaceTerm ?? '',
                     ),
             ),
-            if (_insideWords != InsideWords.off &&
-                !_replace.active &&
-                (_scan != null ||
-                    _hits.isNotEmpty ||
-                    _insideWords == InsideWords.offer))
-              SearchInsideWordsNotice(
-                offer: _insideWords == InsideWords.offer,
-                onSearch: () => _setContains(true),
-              ),
-            if (_scan case final scan? when !_replace.active)
-              SearchScanBar(scan: scan, onStop: _stopScan),
-            if (_suggestions.current case final mean? when !_replace.active)
-              SearchDidYouMean(mean: mean, onTap: _useSuggestion),
-            if (_stale && !_replace.active)
-              const LinearProgressIndicator(
-                key: Key('search-busy'),
-                minHeight: 2,
+            if (!_replace.active)
+              SearchNotices(
+                insideWords: _insideWords,
+                hasHits: _hits.isNotEmpty,
+                scan: _scan,
+                mean: _suggestions.current,
+                busy: _stale,
+                onContains: () => _setContains(true),
+                onStop: _stopScan,
+                onMean: _useSuggestion,
               ),
             Expanded(
               child: _replace.active
@@ -734,7 +733,16 @@ final class _SearchScreenState extends State<SearchScreen> {
 
   Widget _results() {
     if (!_searched) {
-      return SearchHint(query: _query.text.trim(), searchable: _canSearch());
+      final hint = SearchHint(
+        query: _query.text.trim(),
+        searchable: _canSearch(),
+      );
+      if (_query.text.trim().isNotEmpty) return hint;
+      return SearchMemoryLists(
+        memory: _memory,
+        onRun: _useSuggestion,
+        empty: hint,
+      );
     }
     return SearchResultsList(
       group: _taskEventRows(),
@@ -783,6 +791,7 @@ final class _SearchScreenState extends State<SearchScreen> {
   bool _newTabHit(int at) {
     final opens = widget.hitOpens;
     if (opens == null) return false;
+    _memory.meant();
     _markHit(at);
     opens.newTab(_hits[at].path);
     return true;

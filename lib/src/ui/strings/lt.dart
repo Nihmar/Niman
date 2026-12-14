@@ -1130,6 +1130,20 @@ final class LithuanianStrings extends Strings {
       'OR sujungia du žodžius arba du filtrus; tarp žodžio ir filtro tai tik '
       'žodis OR. has:task dar nėra: indeksas nežino užduočių.';
   @override
+  String get searchInFolderAction => 'Ieškoti šiame aplanke';
+  @override
+  String get searchRecentTitle => 'Naujausios paieškos';
+  @override
+  String get searchSavedTitle => 'Išsaugotos paieškos';
+  @override
+  String get searchRemoveRecent => 'Pašalinti iš naujausių paieškų';
+  @override
+  String get searchSaveQuery => 'Išsaugoti šią paiešką';
+  @override
+  String get searchUnsaveQuery => 'Pašalinti iš išsaugotų paieškų';
+  @override
+  String get searchSavedMoveToTop => 'Perkelti į viršų';
+  @override
   String get searchStop => 'Stabdyti';
   @override
   String searchScanning(int scanned, int total) =>

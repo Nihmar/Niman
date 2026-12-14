@@ -33,6 +33,7 @@ final class SearchQueryBar extends StatelessWidget {
     required this.panel,
     required this.order,
     required this.onOrder,
+    this.save,
     super.key,
   });
 
@@ -89,13 +90,20 @@ final class SearchQueryBar extends StatelessWidget {
   /// Puts the results in another order; null while they can be in one only.
   final ValueChanged<SearchOrder>? onOrder;
 
+  /// The button that saves the query (#1462), after the Filters and the help
+  /// wherever they are; null shows none.
+  final Widget? save;
+
   @override
   Widget build(BuildContext context) {
-    // The Filters menu and the help: in the row after Replace where a pointer
-    // aims, in the field itself on a phone, where the row has no room.
+    // The Filters menu, the help and the bookmark of a saved search (#1462):
+    // in the row after Replace where a pointer aims, in the field itself on a
+    // phone, where the row has no room — and the help is in the Filters menu,
+    // to leave the field room for the text.
     final tools = [
-      SearchFiltersButton(session: session, onAdd: onAddFilter),
-      const SearchHelpButton(),
+      SearchFiltersButton(session: session, onAdd: onAddFilter, help: !dense),
+      if (dense) const SearchHelpButton(),
+      ?save,
     ];
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
@@ -131,11 +139,9 @@ final class SearchQueryBar extends StatelessWidget {
                           IconButton(
                             key: const Key('search-clear'),
                             icon: const Icon(Icons.close),
-                            visualDensity: dense ? VisualDensity.compact : null,
+                            visualDensity: VisualDensity.compact,
                             onPressed: onClear,
                           ),
-                        // On a phone the Filters and the help sit in the field,
-                        // where the row under it has no room left (#1502).
                         if (!dense) ...tools,
                         if (dense) _modeToggle(),
                       ],

@@ -1121,6 +1121,20 @@ final class EnglishStrings extends Strings {
       'just the word OR. has:task is not available yet: the index does not '
       'know about tasks.';
   @override
+  String get searchInFolderAction => 'Search in this folder';
+  @override
+  String get searchRecentTitle => 'Recent searches';
+  @override
+  String get searchSavedTitle => 'Saved searches';
+  @override
+  String get searchRemoveRecent => 'Remove from recent searches';
+  @override
+  String get searchSaveQuery => 'Save this search';
+  @override
+  String get searchUnsaveQuery => 'Remove from saved searches';
+  @override
+  String get searchSavedMoveToTop => 'Move to top';
+  @override
   String get searchStop => 'Stop';
   @override
   String searchScanning(int scanned, int total) =>

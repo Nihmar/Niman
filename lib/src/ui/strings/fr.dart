@@ -1149,6 +1149,20 @@ final class FrenchStrings extends Strings {
       "simplement le mot OR. has:task n'est pas encore disponible : l'index ne "
       'connaît pas les tâches.';
   @override
+  String get searchInFolderAction => 'Rechercher dans ce dossier';
+  @override
+  String get searchRecentTitle => 'Recherches récentes';
+  @override
+  String get searchSavedTitle => 'Recherches enregistrées';
+  @override
+  String get searchRemoveRecent => 'Retirer des recherches récentes';
+  @override
+  String get searchSaveQuery => 'Enregistrer cette recherche';
+  @override
+  String get searchUnsaveQuery => 'Retirer des recherches enregistrées';
+  @override
+  String get searchSavedMoveToTop => 'Déplacer en haut';
+  @override
   String get searchStop => 'Arrêter';
   @override
   String searchScanning(int scanned, int total) =>

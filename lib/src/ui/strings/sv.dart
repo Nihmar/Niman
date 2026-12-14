@@ -1135,6 +1135,20 @@ final class SwedishStrings extends Strings {
       'det bara ordet OR. has:task finns inte än: indexet känner inte till '
       'uppgifter.';
   @override
+  String get searchInFolderAction => 'Sök i den här mappen';
+  @override
+  String get searchRecentTitle => 'Senaste sökningar';
+  @override
+  String get searchSavedTitle => 'Sparade sökningar';
+  @override
+  String get searchRemoveRecent => 'Ta bort från senaste sökningar';
+  @override
+  String get searchSaveQuery => 'Spara den här sökningen';
+  @override
+  String get searchUnsaveQuery => 'Ta bort från sparade sökningar';
+  @override
+  String get searchSavedMoveToTop => 'Flytta högst upp';
+  @override
   String get searchStop => 'Stoppa';
   @override
   String searchScanning(int scanned, int total) =>

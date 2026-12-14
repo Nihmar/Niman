@@ -97,7 +97,8 @@ fill in as the notes are read.
 One box takes words and filters together. Type words and they are looked for;
 add a filter and it narrows them; a filter alone lists the notes it names. The
 **Filters** button under the box (in the box, on a phone) adds a filter
-without the typing, and **?** shows this grammar. Every filter you type
+without the typing, and **?** (on a phone, the last entry of that menu) shows
+this grammar. Every filter you type
 appears as a **chip** under the box, with a cross that takes it out of the
 text.
 
@@ -146,7 +147,8 @@ filter in any library: `type:kanban`, `type:flashcard`.
 **Folders.** `in:Projects/2026` finds the notes in that folder and in the
 folders below it; a name with spaces is quoted, `in:"My Notes"`. `path:` is
 the same filter. Capitals and accents do not matter: `in:projects` is `Projects`, `in:ete` is
-`Été`.
+`Été`. A name with a quote in it is quoted too, and the quote is typed twice
+(`in:"say ""hi"""`); *Search in this folder* writes all this for you.
 
 **Dates.** `modified:` is when the note last changed, `created:` when it
 was made. A day (`2026-11-03`), a month (`2026-11`) or a year (`2026`) names
@@ -213,6 +215,52 @@ one more notes hold. The corrected query still finds the notes that write the
 word with its accents and capitals, because a search folds both the same way;
 only the line shows the folded form. The next key you type takes the line
 away.
+
+## Search in a folder
+
+A folder's menu — a long press on a phone, a right click on a pointer, in the
+tree and in the folder grid, and the grid's empty space inside a folder — has
+**Search in this folder**. It shows Search (the sidebar, on a wide window) with
+the box holding `in:<the folder> ` and the caret after it, ready for the words.
+A folder with a space in its name is quoted for you, `in:"My Notes" `. Nothing
+else is behind it: the scope is the text `in:…` of the grammar, so it shows as
+a chip, a cross takes it out, it can be saved and run again like any query,
+and `-in:Archive` or a second `in:` work beside it as they do anywhere. The
+entry is not there when the Search feature is off. A folder whose name has a
+backslash in it cannot be named by `in:`, which reads a backslash as a slash.
+
+## Recent and saved searches
+
+While the box is empty, the results area lists what you searched for before:
+your **Saved searches**, then the **Recent searches**. A tap on a row puts its
+text in the box and runs it. A phone and a desktop show the same list; the rows
+are tighter under a pointer. With nothing saved and nothing recent, the box
+shows the syntax hint instead.
+
+**Recent searches** are kept on this device only: they are never written to the
+library, so they are not synced and another device's are its own. A search is
+recorded when it was meant, never while it is typed: when you open a result of
+it (a tap, `Enter`, *Open in new tab*) or press `Enter` on it, even when it
+found nothing. A query too short to search is not recorded. The newest is at
+the top, the same text (compared trimmed) is there once, and the list keeps
+the last 20. The cross at a row's end removes it, and **Clear** next to the
+heading empties the list.
+
+**Saved searches** are kept in the library, in `.niman/settings.json` (the
+`savedSearches` key, see [settings](settings.md)), so they travel with the
+folder and the sync and are the same on every device. The **bookmark** button
+saves the query in the box (in the row under the box on a pointer, in the box
+itself on a phone): outline when the query is not saved,
+filled when it is, and a tap on a filled one takes it out. It is dimmed while
+the box is empty, and never moves. A saved search is the query text, with an
+optional name that is shown in its place (the query is shown under it). The
+menu at a row's end has **Rename**, **Move to top** and **Remove from saved
+searches**. A new one goes to the end of the list, and *Move to top* is how one
+is pinned: the order of the list is the order in the file. Saving the same text
+twice keeps one.
+
+An older version of the app writes the file back with the saved searches it
+did not understand, so opening the library there loses none of them.
 
 ## Tasks and events
 

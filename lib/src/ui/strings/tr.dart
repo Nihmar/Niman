@@ -1121,6 +1121,20 @@ final class TurkishStrings extends Strings {
       'arasında yalnızca OR sözcüğüdür. has:task henüz yok: dizin görevleri '
       'bilmiyor.';
   @override
+  String get searchInFolderAction => 'Bu klasörde ara';
+  @override
+  String get searchRecentTitle => 'Son aramalar';
+  @override
+  String get searchSavedTitle => 'Kayıtlı aramalar';
+  @override
+  String get searchRemoveRecent => 'Son aramalardan kaldır';
+  @override
+  String get searchSaveQuery => 'Bu aramayı kaydet';
+  @override
+  String get searchUnsaveQuery => 'Kayıtlı aramalardan kaldır';
+  @override
+  String get searchSavedMoveToTop => 'En üste taşı';
+  @override
   String get searchStop => 'Durdur';
   @override
   String searchScanning(int scanned, int total) =>

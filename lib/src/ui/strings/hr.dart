@@ -1126,6 +1126,20 @@ final class CroatianStrings extends Strings {
       'OR spaja dvije riječi ili dva filtra; između riječi i filtra to je samo '
       'riječ OR. has:task još nije dostupan: indeks ne poznaje zadatke.';
   @override
+  String get searchInFolderAction => 'Traži u ovoj mapi';
+  @override
+  String get searchRecentTitle => 'Nedavna pretraživanja';
+  @override
+  String get searchSavedTitle => 'Spremljena pretraživanja';
+  @override
+  String get searchRemoveRecent => 'Ukloni iz nedavnih pretraživanja';
+  @override
+  String get searchSaveQuery => 'Spremi ovo pretraživanje';
+  @override
+  String get searchUnsaveQuery => 'Ukloni iz spremljenih pretraživanja';
+  @override
+  String get searchSavedMoveToTop => 'Premjesti na vrh';
+  @override
   String get searchStop => 'Zaustavi';
   @override
   String searchScanning(int scanned, int total) =>

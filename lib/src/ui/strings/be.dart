@@ -1128,6 +1128,20 @@ final class BelarusianStrings extends Strings {
       'OR злучае два словы або два фільтры; паміж словам і фільтрам гэта '
       'проста слова OR. has:task пакуль недаступны: індэкс не ведае задач.';
   @override
+  String get searchInFolderAction => 'Шукаць у гэтай папцы';
+  @override
+  String get searchRecentTitle => 'Нядаўнія пошукі';
+  @override
+  String get searchSavedTitle => 'Захаваныя пошукі';
+  @override
+  String get searchRemoveRecent => 'Выдаліць з нядаўніх пошукаў';
+  @override
+  String get searchSaveQuery => 'Захаваць гэты пошук';
+  @override
+  String get searchUnsaveQuery => 'Выдаліць з захаваных пошукаў';
+  @override
+  String get searchSavedMoveToTop => 'Перамясціць угару';
+  @override
   String get searchStop => 'Спыніць';
   @override
   String searchScanning(int scanned, int total) =>

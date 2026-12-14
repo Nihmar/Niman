@@ -233,7 +233,7 @@ final class _QueryParser {
       if (_isSpace(unit)) break;
       if (unit == 0x22 && j > from) {
         final before = text[j - 1];
-        final close = before == ':' ? text.indexOf('"', j + 1) : -1;
+        final close = before == ':' ? _quoteEnd(j) : -1;
         if (close > 0) {
           j = close + 1;
           continue;
@@ -249,6 +249,16 @@ final class _QueryParser {
       j++;
     }
     return j;
+  }
+
+  /// The closing quote of the quoted value opened at [open], or -1: a
+  /// doubled quote inside the value is a quote of the value, not its end.
+  int _quoteEnd(int open) {
+    var at = text.indexOf('"', open + 1);
+    while (at > 0 && at + 1 < text.length && text[at + 1] == '"') {
+      at = text.indexOf('"', at + 2);
+    }
+    return at;
   }
 
   /// A `key = value` field at [from] (the `-` of an exclusion at [start]):
@@ -271,11 +281,14 @@ final class _QueryParser {
     var end = j;
     if (j < n) {
       final quote = text[j];
-      final close = quote == '"' || quote == "'"
-          ? text.indexOf(quote, j + 1)
-          : -1;
+      final close = switch (quote) {
+        '"' => _quoteEnd(j),
+        "'" => text.indexOf(quote, j + 1),
+        _ => -1,
+      };
       if (close > 0) {
         value = text.substring(j + 1, close);
+        if (quote == '"') value = value.replaceAll('""', '"');
         end = close + 1;
       } else {
         end = _bareEnd(j);
@@ -314,7 +327,7 @@ final class _QueryParser {
     // `https://…`, a time, a lone colon: text, not a filter.
     if (value.isEmpty || value.startsWith('//')) return null;
     if (value.length >= 2 && value.startsWith('"') && value.endsWith('"')) {
-      value = value.substring(1, value.length - 1);
+      value = value.substring(1, value.length - 1).replaceAll('""', '"');
     }
     value = value.trim();
     if (value.isEmpty) return null;

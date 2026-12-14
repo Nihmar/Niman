@@ -1121,6 +1121,20 @@ final class EstonianStrings extends Strings {
       'lihtsalt sõna OR. has:task pole veel saadaval: register ei tunne '
       'ülesandeid.';
   @override
+  String get searchInFolderAction => 'Otsi sellest kaustast';
+  @override
+  String get searchRecentTitle => 'Hiljutised otsingud';
+  @override
+  String get searchSavedTitle => 'Salvestatud otsingud';
+  @override
+  String get searchRemoveRecent => 'Eemalda hiljutistest otsingutest';
+  @override
+  String get searchSaveQuery => 'Salvesta see otsing';
+  @override
+  String get searchUnsaveQuery => 'Eemalda salvestatud otsingutest';
+  @override
+  String get searchSavedMoveToTop => 'Teisalda ülemiseks';
+  @override
   String get searchStop => 'Peata';
   @override
   String searchScanning(int scanned, int total) =>

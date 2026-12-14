@@ -1132,6 +1132,20 @@ final class GalicianStrings extends Strings {
       'só a palabra OR. has:task aínda non está dispoñible: o índice non '
       'coñece as tarefas.';
   @override
+  String get searchInFolderAction => 'Buscar neste cartafol';
+  @override
+  String get searchRecentTitle => 'Buscas recentes';
+  @override
+  String get searchSavedTitle => 'Buscas gardadas';
+  @override
+  String get searchRemoveRecent => 'Quitar das buscas recentes';
+  @override
+  String get searchSaveQuery => 'Gardar esta busca';
+  @override
+  String get searchUnsaveQuery => 'Quitar das buscas gardadas';
+  @override
+  String get searchSavedMoveToTop => 'Mover ao principio';
+  @override
   String get searchStop => 'Parar';
   @override
   String searchScanning(int scanned, int total) =>

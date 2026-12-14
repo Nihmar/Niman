@@ -1131,6 +1131,20 @@ final class BulgarianStrings extends Strings {
       'OR свързва две думи или два филтъра; между дума и филтър е просто '
       'думата OR. has:task още не е наличен: индексът не познава задачите.';
   @override
+  String get searchInFolderAction => 'Търсене в тази папка';
+  @override
+  String get searchRecentTitle => 'Скорошни търсения';
+  @override
+  String get searchSavedTitle => 'Запазени търсения';
+  @override
+  String get searchRemoveRecent => 'Премахване от скорошните търсения';
+  @override
+  String get searchSaveQuery => 'Запазване на това търсене';
+  @override
+  String get searchUnsaveQuery => 'Премахване от запазените търсения';
+  @override
+  String get searchSavedMoveToTop => 'Преместване най-горе';
+  @override
   String get searchStop => 'Спри';
   @override
   String searchScanning(int scanned, int total) =>

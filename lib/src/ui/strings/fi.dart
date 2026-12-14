@@ -1135,6 +1135,20 @@ final class FinnishStrings extends Strings {
       'välissä se on vain sana OR. has:task ei ole vielä käytettävissä: '
       'hakemisto ei tunne tehtäviä.';
   @override
+  String get searchInFolderAction => 'Hae tästä kansiosta';
+  @override
+  String get searchRecentTitle => 'Viimeisimmät haut';
+  @override
+  String get searchSavedTitle => 'Tallennetut haut';
+  @override
+  String get searchRemoveRecent => 'Poista viimeisimmistä hauista';
+  @override
+  String get searchSaveQuery => 'Tallenna tämä haku';
+  @override
+  String get searchUnsaveQuery => 'Poista tallennetuista hauista';
+  @override
+  String get searchSavedMoveToTop => 'Siirrä ylimmäksi';
+  @override
   String get searchStop => 'Pysäytä';
   @override
   String searchScanning(int scanned, int total) =>
