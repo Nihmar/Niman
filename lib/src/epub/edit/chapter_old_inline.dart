@@ -139,10 +139,12 @@ final class _Reader {
 
   /// The place the block [next] runs into the block [prev] before it.
   void joint(Site prev, Site next) {
-    var start = prev.contentEnd;
-    if (tokens.isNotEmpty && tokens.last.isSpace && !tokens.last.virtual) {
-      start = tokens.removeLast().start;
-    }
+    // A white space that ends the first block stays where it is, inside an
+    // element or not: the cut is never inside one.
+    final spaced =
+        tokens.isNotEmpty && tokens.last.isSpace && !tokens.last.virtual;
+    if (spaced) tokens.removeLast();
+    final start = prev.contentEnd;
     // The ids of what stood between the two words: the tags of the second
     // block, an anchor between the blocks.
     final ids = [
@@ -150,7 +152,7 @@ final class _Reader {
         if (e.start >= start && e.start < next.contentStart && e.id.isNotEmpty)
           e.id,
     ];
-    tokens.add(OTok.joint(start, next.contentStart, ids));
+    tokens.add(OTok.joint(start, next.contentStart, ids)..spaced = spaced);
   }
 
   void gap(XEl after) {
@@ -205,7 +207,7 @@ final class _Reader {
     var next = fmt;
     if (!code) {
       final flag = formatOf(el);
-      if (flag != 0) next = fmt.withFlag(flag);
+      if (flag != 0) next = nestedFmt(fmt, flag);
     }
     final inCode = code || formatOf(el) == fmtCode;
     for (final child in el.children) {
@@ -328,6 +330,7 @@ final class _Reader {
     if (tokens.isEmpty || tokens.last.isBreak) return;
     final last = tokens.last;
     if (last.isSpace) {
+      if (last.joint && last.end != start) last.spaced = true;
       if (!last.virtual && last.end == start) last.end = end;
       return;
     }

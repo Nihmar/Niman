@@ -7,8 +7,8 @@ library;
 import 'package:niman/src/epub/edit/chapter_align.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_dress.dart';
+import 'package:niman/src/epub/edit/chapter_failure.dart';
 import 'package:niman/src/epub/edit/chapter_insertions.dart';
-import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
 import 'package:niman/src/epub/edit/chapter_md_canon.dart';
 import 'package:niman/src/epub/edit/chapter_pairing.dart';
@@ -22,6 +22,7 @@ import 'package:niman/src/epub/edit/chapter_write_context.dart';
 /// a block has blocks next to it that are the same words, in the book, taken
 /// in by it, or in the edited text, cut from it.
 void findGroups(WriteContext c) {
+  if (!c.fromSource) return;
   final taken = Set<MdLeaf>.identity();
   final olds = c.old.leaves;
   final news = c.edited.leaves;
@@ -118,15 +119,13 @@ bool _beside(WriteContext c, MdLeaf prev, MdLeaf next) {
   final b = next.site!.element!;
   final parent = a.parent;
   if (parent == null || b.parent != parent || b.start < a.end) return false;
-  // Nothing between them that is read: white space, a comment, an anchor.
+  // Nothing between them that is read: white space, a comment, an anchor,
+  // an empty paragraph.
   final siblings = parent.children;
   for (var i = siblings.indexOf(a) + 1; i < siblings.length; i++) {
     final node = siblings[i];
     if (node == b) return true;
-    if ((node is XEl && blockTags.contains(node.local)) ||
-        hasVisible(node, c.text)) {
-      return false;
-    }
+    if (hasVisible(node, c.text)) return false;
   }
   return false;
 }
@@ -179,6 +178,10 @@ bool _extra(WriteContext c, MdLeaf m, MdLeaf n, MdLeaf o) =>
 /// text, that the words of the edited blocks are made, a cut where a block
 /// ends and the next begins.
 ChapterChangeKind editGroup(WriteContext c, Group group) {
+  c.usedSource = true;
+  if (c.sourceFails) {
+    throw c.fail(ChapterFailureReason.mismatch, group.news.first.line, 'test');
+  }
   final first = group.olds.first.site!;
   final last = group.olds.last.site!;
   final composite = Site(

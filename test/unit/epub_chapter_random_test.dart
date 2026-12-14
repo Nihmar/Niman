@@ -45,6 +45,8 @@ void main() {
             },
           );
           if (result.changes.isNotEmpty) written++;
+          final tags = _tagsKept(source.xhtml, result.xhtml, edit.log);
+          if (tags != null) failures.add('#$n ${edit.log}: $tags');
         } on ChapterWriteFailure catch (e) {
           // The one refusal an edit may meet: a block taken out from between
           // two runs of bare text would run them into one paragraph.
@@ -69,4 +71,30 @@ void main() {
       expect(written, greaterThan(sequences ~/ 2));
     });
   }
+}
+
+final RegExp _inlineOpen = RegExp(
+  r'<(?:em|strong|i|b|span|a\s+href|sup)\b[^>]*>',
+);
+
+/// What a join or a split of paragraphs, when nothing else was edited,
+/// left of the inline tags of the book: a join keeps every one, a split at
+/// least every one; null when it kept them.
+String? _tagsKept(String before, String after, List<String> log) {
+  if (log.isEmpty) return null;
+  final joins = log.where((l) => l.startsWith('join')).length;
+  final splits = log.where((l) => l.startsWith('split')).length;
+  if (joins + splits != log.length) return null;
+  List<String> tags(String xhtml) =>
+      _inlineOpen.allMatches(xhtml).map((m) => m[0]!).toList()..sort();
+  final was = tags(before);
+  final now = tags(after);
+  if (splits == 0 && was.join() != now.join()) {
+    return 'a join lost tags: ${was.length} before, ${now.length} after';
+  }
+  final left = [...now];
+  for (final tag in was) {
+    if (!left.remove(tag)) return 'a split lost the tag $tag';
+  }
+  return null;
 }

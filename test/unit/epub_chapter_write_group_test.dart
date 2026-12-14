@@ -237,4 +237,111 @@ void main() {
       );
     });
   });
+
+  group('white space at the joint', () {
+    String joined(String xhtml, {String? words, String? to}) {
+      final chapter = chapterOf(page(xhtml));
+      final parts = chapter.markdown.split('\n\n');
+      final text = ['${parts[0]} ${parts[1]}', ...parts.skip(2)].join('\n\n');
+      final result = writeChecked(
+        chapter,
+        words == null ? text : text.replaceFirst(words, to!),
+      );
+      return result.xhtml;
+    }
+
+    test('inside the emphasis that ends the first and starts the second', () {
+      final out = joined(
+        '<p><em> one two three, </em></p>\n<p><em> four five six.</em></p>\n'
+        '<p>end</p>',
+      );
+      expect(
+        out,
+        contains('<em> one two three, </em><em> four five six.</em>'),
+      );
+    });
+
+    test('between emphasis and the text around it', () {
+      final out = joined(
+        '<p><em> "Ah dear," </em> The hat spoke. <em> "A mind." </em></p>\n'
+        '<p><em> " Thank." </em> She replied.</p>\n<p>end</p>',
+      );
+      expect(out, contains('<em> "A mind." </em><em> " Thank." </em> She'));
+    });
+
+    test('after two inlines of one tag with a space between', () {
+      final out = joined(
+        '<p><em> A b c. </em> <em> rats, toads, </em></p>\n'
+        '<p><em> frogs, or lions.</em></p>\n<p>end</p>',
+      );
+      expect(out, contains('toads, </em><em> frogs'));
+    });
+
+    test('strong, span, a, nested, an anchor beside the space', () {
+      for (final (open, close) in [
+        ('<strong>', '</strong>'),
+        ('<span class="s">', '</span>'),
+        ('<a href="c2.xhtml#t1">', '</a>'),
+        ('<span class="s"><em>', '</em></span>'),
+      ]) {
+        final out = joined(
+          '<p>${open}one two $close<a id="g1"/></p>\n'
+          '<p> $open four five$close</p>\n<p>end</p>',
+        );
+        expect(out, contains('four five$close'));
+        expect(out, contains('<a id="g1"/>'));
+      }
+    });
+
+    test('across an empty paragraph', () {
+      final out = joined(
+        '<p><b>By: Someone</b></p>\n<p/><p>In this world.</p>\n<p>end</p>',
+      );
+      expect(out, contains('<b>By: Someone</b> In this world.'));
+    });
+
+    test('with an emphasis in an emphasis', () {
+      final out = joined(
+        '<p>he came b<em> <em> ack. </em> </em></p>\n<p>and left</p>\n'
+        '<p>end</p>',
+      );
+      expect(out, contains('<em> ack. </em> </em>and left'));
+    });
+
+    test('with a word edited next to the joint', () {
+      final out = joined(
+        '<p><em> one two three, </em></p>\n<p><em> four five six.</em></p>\n'
+        '<p>end</p>',
+        words: 'three,* *four',
+        to: 'tre,* *quattro',
+      );
+      expect(out, contains('tre, </em><em>quattro five six.'));
+    });
+  });
+
+  group('the way round', () {
+    test('a write-back that comes out well did not need it', () {
+      final chapter = chapterOf(page('<p>one two</p>\n<p>three</p>\n<p>x</p>'));
+      final result = writeBackChapter(
+        chapter,
+        chapter.markdown.replaceFirst('two\n\nthree', 'two three'),
+      );
+      expect(result.usedSource, isTrue);
+      expect(result.fellBack, isFalse);
+    });
+
+    test('a join that comes out wrong is written from the Markdown', () {
+      final chapter = chapterOf(
+        page('<p>one <em class="k">two</em></p>\n<p>three</p>\n<p>x</p>'),
+      );
+      final result = writeBackChapter(
+        chapter,
+        chapter.markdown.replaceFirst('*\n\nthree', '* three'),
+        sourceFails: true,
+      );
+      expect(result.fellBack, isTrue);
+      expect(result.usedSource, isFalse);
+      expect(result.xhtml, contains('two</em> three</p>'));
+    });
+  });
 }

@@ -27,7 +27,7 @@ Fmt fmtInside(XEl element, Fmt outer, NoteRules notes) {
     return outer;
   }
   final flag = formatOf(element);
-  return flag == 0 ? outer : outer.withFlag(flag);
+  return flag == 0 ? outer : nestedFmt(outer, flag);
 }
 
 /// The splices that make [site]'s words [neu], or null when that cannot be
@@ -89,7 +89,13 @@ List<Splice>? patchWords({
       final cut = neu[j] is CutTok;
       if (t.joint) {
         // Two blocks that stay two, or run into one.
-        out.add(Splice(t.start, t.end, cut ? cutCore! : '${_anchors(t.ids)} '));
+        out.add(
+          Splice(
+            t.start,
+            t.end,
+            cut ? cutCore! : '${_anchors(t.ids)}${t.spaced ? '' : ' '}',
+          ),
+        );
       } else if (cut) {
         out.add(
           Splice(t.start, t.end, cutAround(source, _stack(t, site), cutCore!)),
@@ -227,7 +233,7 @@ Splice? _hunk({
   chunks.removeWhere(
     (chunk) =>
         chunk.kind == _Kind.text &&
-        chunk.text.trim().isEmpty &&
+        decodeEntities(chunk.text).runes.every(isBlank) &&
         (a < b || inserted.isNotEmpty),
   );
   // Where the new words go.

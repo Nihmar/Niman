@@ -17,6 +17,12 @@ enum ChapterStyle {
 
   /// EPUB 2: the XHTML 1.1 doctype, entities, `&nbsp;`.
   old,
+
+  /// What the books of a shelf have inside a paragraph: white space just
+  /// inside and around inlines, runs of one tag with a space between, empty
+  /// inlines, line breaks and indentation, `&nbsp;` at the edges, an inline
+  /// in an inline.
+  scruffy,
 }
 
 const List<String> _words = [
@@ -31,6 +37,69 @@ String words(Random rnd, int min, int max) => [
   for (var i = 0, n = min + rnd.nextInt(max - min + 1); i < n; i++)
     _words[rnd.nextInt(_words.length)],
 ].join(' ');
+
+/// A paragraph's inside as books write it.
+String scruffyInline(Random rnd, String text) {
+  final parts = text.split(' ');
+  String space() => switch (rnd.nextInt(12)) {
+    0 => '\n    ',
+    1 => '&nbsp;',
+    2 => '  ',
+    _ => ' ',
+  };
+  const wrappers = [
+    ['<em>', '</em>'],
+    ['<strong>', '</strong>'],
+    ['<i class="c3">', '</i>'],
+    ['<span class="smcap">', '</span>'],
+    ['<span class="s"><em>', '</em></span>'],
+    ['<em><span class="s">', '</span></em>'],
+    ['<a href="c2.xhtml#t1">', '</a>'],
+  ];
+  final out = StringBuffer();
+  var i = 0;
+  // Where the white space goes: before the tag, after it, or both.
+  var pending = rnd.nextInt(4) == 0 ? space() : '';
+  while (i < parts.length) {
+    final run = 1 + rnd.nextInt(4);
+    final end = i + run > parts.length ? parts.length : i + run;
+    final chunk = parts.sublist(i, end).join(' ');
+    i = end;
+    final last = i >= parts.length;
+    final wrap = rnd.nextInt(3) == 0
+        ? wrappers[rnd.nextInt(wrappers.length)]
+        : null;
+    final gap = last ? '' : space();
+    final place = rnd.nextInt(4);
+    out.write(pending);
+    pending = '';
+    if (wrap == null) {
+      out.write(chunk);
+      if (!last) pending = gap;
+      continue;
+    }
+    // 0: space outside, 1: inside the end, 2: inside the start of the next
+    // element, 3: both ends of the run inside.
+    final lead = place == 3 && rnd.nextBool() ? space() : '';
+    out.write('${wrap[0]}$lead$chunk');
+    switch (place) {
+      case 1 || 3:
+        out.write('$gap${wrap[1]}');
+      case 2:
+        out.write(wrap[1]);
+        if (!last) pending = gap;
+      default:
+        out.write(wrap[1]);
+        if (!last) pending = gap;
+    }
+    if (rnd.nextInt(9) == 0) {
+      out.write(rnd.nextBool() ? '<em></em>' : '<em> </em>');
+    }
+    if (rnd.nextInt(9) == 0) out.write('<a id="pg${rnd.nextInt(99999)}"/>');
+  }
+  out.write(pending.contains('\n') ? '' : pending);
+  return out.toString();
+}
 
 /// A generated chapter, as XHTML text, of [blocks] blocks of text.
 String generateChapter(Random rnd, ChapterStyle style, {int blocks = 14}) {
@@ -164,6 +233,24 @@ String generateChapter(Random rnd, ChapterStyle style, {int blocks = 14}) {
           default:
             body.write('<p class="calibre2">$text</p>\n');
         }
+      case ChapterStyle.scruffy:
+        final inside = scruffyInline(rnd, words(rnd, 4, 22));
+        switch (kind) {
+          case 0:
+            body.write('<h2 id="h$i">${words(rnd, 1, 4)}</h2>\n');
+          case 1:
+            body.write(
+              '<ul>\n<li id="i$i">$inside</li>\n<li>${scruffyInline(rnd, words(rnd, 3, 8))}</li>\n</ul>\n',
+            );
+          case 2:
+            body.write(
+              '<blockquote>\n<p>$inside</p>\n<p>${scruffyInline(rnd, words(rnd, 3, 8))}</p>\n</blockquote>\n',
+            );
+          case 3 || 4:
+            body.write('<p class="indent" id="p$i">\n  $inside\n</p>\n');
+          default:
+            body.write('<p class="indent">$inside</p>\n');
+        }
       case ChapterStyle.old:
         switch (kind) {
           case 0:
@@ -197,6 +284,11 @@ String generateChapter(Random rnd, ChapterStyle style, {int blocks = 14}) {
           '<head><title>Capitolo</title>'
           '<link rel="stylesheet" type="text/css" href="stylesheet.css"/></head>\n'
           '<body class="calibre">\n$body$wrapped</body>\n</html>\n';
+    case ChapterStyle.scruffy:
+      return '<?xml version="1.0" encoding="utf-8"?>\n'
+          '<html xmlns="http://www.w3.org/1999/xhtml" lang="it">\n'
+          '<head><title>Capitolo</title></head>\n'
+          '<body>\n$body$wrapped</body>\n</html>\n';
     case ChapterStyle.old:
       return '<?xml version="1.0" encoding="utf-8"?>\r\n'
           '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" '

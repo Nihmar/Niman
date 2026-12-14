@@ -71,13 +71,40 @@ bool editTable(WriteContext c, MdLeaf o, MdLeaf n) {
     return did;
   }
 
+  void removeRow(int at) {
+    final row = rows[at];
+    c.splices.removeBlock(row.start, row.end);
+    _keepIds(c, row, rows, gone);
+    changed = true;
+  }
+
+  void addRow(int at) {
+    final template = rows[at > 0 && rows.length > 1 ? 1 : 0];
+    final fresh = renderTableRow(c, template, [
+      for (final cell in n.rows[at]) c.newReading.cellTokens(cell),
+    ]);
+    final place = last == null ? rows.first.start : last.end;
+    c.splices.insert(
+      place,
+      last == null ? '$fresh${c.newline}' : '${c.newline}$fresh',
+    );
+    changed = true;
+  }
+
   for (final entry in entries) {
     switch (entry.kind) {
       case AlignKind.kept || AlignKind.changed:
         final row = rows[entry.oldIndex];
+        if (entry.moved && !c.fromSource) {
+          removeRow(entry.oldIndex);
+          addRow(entry.newIndex);
+          continue;
+        }
         if (entry.moved) {
           // A row that moved takes its own source, edited, where it goes.
-          c.carryIds(row.start, row.end);
+          c
+            ..usedSource = true
+            ..carryIds(row.start, row.end);
           final moved = c.madeWithin(row.start, row.end, () {
             editRow(entry.oldIndex, entry.newIndex);
           });
@@ -93,22 +120,9 @@ bool editTable(WriteContext c, MdLeaf o, MdLeaf n) {
         last = row;
         if (editRow(entry.oldIndex, entry.newIndex)) changed = true;
       case AlignKind.removed:
-        final row = rows[entry.oldIndex];
-        c.splices.removeBlock(row.start, row.end);
-        _keepIds(c, row, rows, gone);
-        changed = true;
+        removeRow(entry.oldIndex);
       case AlignKind.added:
-        final template = rows[entry.newIndex > 0 && rows.length > 1 ? 1 : 0];
-        final fresh = renderTableRow(c, template, [
-          for (final cell in n.rows[entry.newIndex])
-            c.newReading.cellTokens(cell),
-        ]);
-        final at = last == null ? rows.first.start : last.end;
-        c.splices.insert(
-          at,
-          last == null ? '$fresh${c.newline}' : '${c.newline}$fresh',
-        );
-        changed = true;
+        addRow(entry.newIndex);
     }
   }
   return changed;

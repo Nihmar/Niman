@@ -110,12 +110,8 @@ final RegExp _prefix = RegExp(
         final cut = plainWords[plainWords.length ~/ 2];
         final head = words.sublist(0, cut).join(' ');
         final tail = words.sublist(cut).join(' ');
-        if (head.contains('*') ||
-            tail.contains('*') ||
-            head.contains('[') ||
-            tail.contains(']')) {
-          break;
-        }
+        // Cut between words, not inside a run of emphasis or a link.
+        if (!_balanced(head) || !_balanced(tail)) break;
         lines[first] = head;
         lines.insertAll(first + 1, ['', tail]);
         log.add('split @$first');
@@ -132,7 +128,9 @@ final RegExp _prefix = RegExp(
         lines
           ..[first] = '${lines[first]} ${lines[first + 2]}'
           ..removeRange(first + 1, first + 3);
-        log.add('join @$first');
+        // A join of two paragraphs side by side is written from their own
+        // source; others, across a definition list, from the Markdown.
+        log.add('${_sideBySide(source, first) ? 'join' : 'merge'} @$first');
       case 10
           when words.any(
             (w) => w.startsWith('**') && w.endsWith('**') && w.length > 4,
@@ -159,6 +157,30 @@ final RegExp _prefix = RegExp(
     }
   }
   return (markdown: lines.join('\n'), log: log);
+}
+
+/// Whether the paragraph at [line] and the one after it are two `p` or
+/// `div` with nothing but white space between them.
+bool _sideBySide(EpubChapterSource source, int line) {
+  final blocks = source.blocks;
+  final at = blocks.indexWhere((b) => b.firstLine == line);
+  if (at < 0 || at + 1 >= blocks.length) return false;
+  final a = blocks[at];
+  final b = blocks[at + 1];
+  final x = source.xhtml;
+  return RegExp(r'^<(p|div)[\s>]').hasMatch(x.substring(a.sourceStart)) &&
+      RegExp(r'^<(p|div)[\s>]').hasMatch(x.substring(b.sourceStart)) &&
+      x.substring(a.sourceEnd, b.sourceStart).trim().isEmpty;
+}
+
+/// Whether no emphasis, link, code or `<sup>` opens in [text] and stays
+/// open.
+bool _balanced(String text) {
+  int count(String what) => what.allMatches(text).length;
+  return count('*').isEven &&
+      count('[') == count(']') &&
+      count('`').isEven &&
+      count('<sup>') == count('</sup>');
 }
 
 /// A cell of a table changed, or a row added or taken out.
