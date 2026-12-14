@@ -108,7 +108,14 @@ final class BookReader {
   }
 
   Future<BookExtract> _epub(String abs, Set<StemLanguage> library) async {
-    final cache = await cacheDir();
+    // Where the reader keeps its conversions, which is only read from here;
+    // without one the book is converted.
+    var cache = '';
+    try {
+      cache = await cacheDir();
+    } on Object {
+      // No cache folder on this platform now: nothing to reuse.
+    }
     try {
       final read = await Isolate.run(() {
         final book = readEpubPartsHere(abs, cache);

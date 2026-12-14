@@ -233,6 +233,11 @@ final class BookQueue {
     } on BookUnreadable catch (bad) {
       _log.warning('${job.path}: cannot be read (${bad.why})');
       await store.settle(job, BookState.failed);
+    } on Object catch (error) {
+      // Something this loop does not know: the file waits, the others go on.
+      if (_stopped) return;
+      _log.warning('${job.path}: not read ($error)');
+      _busy[job.id] = _now().add(retry);
     } finally {
       hold.drop();
     }
