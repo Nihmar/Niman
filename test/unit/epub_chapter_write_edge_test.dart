@@ -285,4 +285,94 @@ void main() {
     );
     expect(book.blocks, hasLength(1));
   });
+
+  group('shapes of books', () {
+    test('a note ref in a sup, a linked picture, a table with a body', () {
+      final book = chapterOf(
+        page(
+          '<p>a<sup><a href="#n" epub:type="noteref">1</a></sup> b '
+          '<a href="x.xhtml"><img src="a.png" alt="n"/></a> testo</p>'
+          '<aside id="n" epub:type="footnote"><p>uno</p></aside>'
+          '<table><thead><tr><th>a</th></tr></thead>'
+          '<tbody><tr><td>b</td></tr></tbody></table>',
+        ),
+      );
+      final result = writeChecked(
+        book,
+        book.markdown
+            .replaceFirst('testo', 'testo due')
+            .replaceFirst('| b |', '| c |'),
+      );
+      expect(
+        result.xhtml,
+        contains('<sup><a href="#n" epub:type="noteref">1</a></sup>'),
+      );
+      expect(result.xhtml, contains('<td>c</td>'));
+    });
+
+    test(
+      'a rewrite of an item of several paragraphs is refused, words are not',
+      () {
+        final book = chapterOf(
+          page('<ul><li><p>uno due</p><p>tre</p></li></ul>'),
+        );
+        expect(
+          () => writeBackChapter(
+            book,
+            book.markdown.replaceFirst('tre', '**tre**'),
+          ),
+          throwsA(isA<ChapterWriteFailure>()),
+        );
+        final words = writeChecked(
+          book,
+          book.markdown.replaceFirst('tre', 'tre quattro'),
+        );
+        expect(words.xhtml, contains('<p>tre quattro</p>'));
+      },
+    );
+
+    test('a paragraph moved is written where it goes', () {
+      final book = chapterOf(
+        page('<p>Alfa uno.</p><p>Beta due.</p><p>Gamma tre.</p>'),
+      );
+      final result = writeChecked(book, 'Beta due.\n\nAlfa uno.\n\nGamma tre.');
+      expect(
+        result.xhtml.indexOf('Beta'),
+        lessThan(result.xhtml.indexOf('Alfa')),
+      );
+    });
+
+    test('a rule and a code block are added', () {
+      final book = chapterOf(page('<p>a</p><p>b</p>'));
+      final result = writeChecked(
+        book,
+        'a\n\n---\n\nb\n\n```dart\nvoid f() { x < 1; }\n```',
+      );
+      expect(result.xhtml, contains('<hr/>'));
+      expect(
+        result.xhtml,
+        contains('<pre><code class="language-dart">void f() { x &lt; 1; }'),
+      );
+    });
+
+    test('a task box cannot be added to an item', () {
+      final book = chapterOf(page('<ul><li>uno</li></ul>'));
+      expect(
+        () => writeBackChapter(
+          book,
+          book.markdown.replaceFirst('- uno', '- [ ] uno'),
+        ),
+        throwsA(isA<ChapterWriteFailure>()),
+      );
+    });
+
+    test('a duplicate id and an empty paragraph are no trouble', () {
+      final book = chapterOf(page('<p id="x">a b</p><p></p><p id="x">c d</p>'));
+      final result = writeChecked(
+        book,
+        book.markdown.replaceFirst('c d', 'c e'),
+      );
+      expect(result.xhtml, contains('<p></p>'));
+    });
+  });
 }

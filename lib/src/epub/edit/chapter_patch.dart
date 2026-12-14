@@ -203,6 +203,19 @@ Splice? _hunk({
         stack.insert(0, e);
       }
     }
+    // New words stay in the block of the words they follow, or of those
+    // they precede: never past the end or the start of a paragraph.
+    bool isBlock(_Chunk chunk) =>
+        chunk.element != null && blockTags.contains(chunk.element!.local);
+    var lowest = 0;
+    var highest = chunks.length;
+    if (a > 0) {
+      final cut = chunks.indexWhere(isBlock);
+      if (cut >= 0) highest = cut;
+    } else {
+      final cut = chunks.lastIndexWhere(isBlock);
+      if (cut >= 0) lowest = cut + 1;
+    }
     int? best;
     var bestDepth = 1 << 30;
     for (var t = 0; t <= chunks.length; t++) {
@@ -210,7 +223,10 @@ Splice? _hunk({
       for (final element in stack) {
         context = fmtInside(element, context, notes);
       }
-      if (context == fmt && stack.length < bestDepth) {
+      if (t >= lowest &&
+          t <= highest &&
+          context == fmt &&
+          stack.length < bestDepth) {
         best = t;
         bestDepth = stack.length;
       }
