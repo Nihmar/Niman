@@ -5977,4 +5977,75 @@ final class FinnishStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Ei luetteloita: Hylly pitää vain kirjaston omat kirjat.';
+  @override
+  String get shelfAddCatalog => 'Lisää luettelo';
+  @override
+  String get shelfNoCatalogs =>
+      'Ei vielä luetteloita. Lisää yksi selataksesi sen kirjoja.';
+  @override
+  String get shelfOfferBody =>
+      'Hyllyssä ovat luettelosi ja kirjasi. Näytetäänkö se navigoinnissa?';
+  @override
+  String get catalogEdit => 'Muokkaa';
+  @override
+  String get catalogEditTitle => 'Muokkaa luetteloa';
+  @override
+  String get catalogRemove => 'Poista';
+  @override
+  String catalogRemoveTitle(String name) => 'Poistetaanko ”$name”?';
+  @override
+  String get catalogRemoveBody =>
+      'Luettelo poistetaan kirjastosta kaikilla laitteilla ja sen salasana '
+      'tältä. Jo ladatut kirjat säilyvät.';
+  @override
+  String get catalogAddressLabel => 'Luettelon osoite';
+  @override
+  String get catalogName => 'Nimi';
+  @override
+  String get catalogPasswordNote =>
+      'Salasana pysyy tällä laitteella, järjestelmän suojatussa '
+      'tallennustilassa. Luettelon nimi, osoite ja käyttäjä kulkevat '
+      'kirjaston mukana: muut laitteet kysyvät vain salasanaa.';
+  @override
+  String get catalogTry => 'Kokeile';
+  @override
+  String get catalogAdd => 'Lisää';
+  @override
+  String get catalogPlainWarning =>
+      'Osoite on http://: salasana ja kirjat kulkevat salaamattomina. '
+      'Kotiverkossa tai VPN:n yli se on ok.';
+  @override
+  String catalogFound(String title) => 'OPDS-luettelo ”$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS-luettelo ”$title”. Se pyytää käyttäjää ja salasanaa.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Luettelo pyytää käyttäjää ja salasanaa.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Luettelo ei hyväksynyt tätä käyttäjää ja salasanaa.';
+  @override
+  String get catalogNotOpds => 'Osoite vastaa, mutta ei OPDS-luettelolla.';
+  @override
+  String get catalogNotFound => 'Tässä osoitteessa ei ole mitään.';
+  @override
+  String get catalogUnreachable => 'Luetteloon ei saatu yhteyttä.';
+  @override
+  String get catalogAddressEmpty => 'Kirjoita luettelon osoite.';
+  @override
+  String get catalogAddressScheme =>
+      'Osoitteen on alettava http:// tai https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Älä kirjoita käyttäjää ja salasanaa osoitteeseen: niillä on omat '
+      'kenttänsä.';
+  @override
+  String get catalogAddressInvalid => 'Tämä ei ole verkko-osoite.';
+  @override
+  String catalogPasswordTitle(String name) => 'Salasana: ”$name”';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Tällä laitteella ei vielä ole käyttäjän $user salasanaa. Se jää tänne, '
+      'järjestelmän suojattuun tallennustilaan.';
 }

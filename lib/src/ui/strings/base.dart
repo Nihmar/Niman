@@ -3148,4 +3148,31 @@ abstract base class Strings {
   // Shelf and catalogs (#1523).
   String get shelfCatalogs;
   String get featureOffCatalogs;
+  String get shelfAddCatalog;
+  String get shelfNoCatalogs;
+  String get shelfOfferBody;
+  String get catalogEdit;
+  String get catalogEditTitle;
+  String get catalogRemove;
+  String catalogRemoveTitle(String name);
+  String get catalogRemoveBody;
+  String get catalogAddressLabel;
+  String get catalogName;
+  String get catalogPasswordNote;
+  String get catalogTry;
+  String get catalogAdd;
+  String get catalogPlainWarning;
+  String catalogFound(String title);
+  String catalogFoundAccount(String title);
+  String get catalogNeedsCredentials;
+  String get catalogCredentialsRefused;
+  String get catalogNotOpds;
+  String get catalogNotFound;
+  String get catalogUnreachable;
+  String get catalogAddressEmpty;
+  String get catalogAddressScheme;
+  String get catalogAddressCredentials;
+  String get catalogAddressInvalid;
+  String catalogPasswordTitle(String name);
+  String catalogPasswordPrompt(String user);
 }

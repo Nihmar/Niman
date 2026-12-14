@@ -6009,4 +6009,75 @@ final class LithuanianStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Be katalogų: lentynoje lieka tik pačios bibliotekos knygos.';
+  @override
+  String get shelfAddCatalog => 'Pridėti katalogą';
+  @override
+  String get shelfNoCatalogs =>
+      'Katalogų dar nėra. Pridėkite vieną, kad galėtumėte naršyti jo knygas.';
+  @override
+  String get shelfOfferBody =>
+      'Lentynoje yra jūsų katalogai ir knygos. Rodyti ją naršymo juostoje?';
+  @override
+  String get catalogEdit => 'Redaguoti';
+  @override
+  String get catalogEditTitle => 'Katalogo redagavimas';
+  @override
+  String get catalogRemove => 'Pašalinti';
+  @override
+  String catalogRemoveTitle(String name) => 'Pašalinti „$name“?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalogas pašalinamas iš bibliotekos visuose įrenginiuose, o jo '
+      'slaptažodis – iš šio. Jau atsisiųstos knygos lieka.';
+  @override
+  String get catalogAddressLabel => 'Katalogo adresas';
+  @override
+  String get catalogName => 'Pavadinimas';
+  @override
+  String get catalogPasswordNote =>
+      'Slaptažodis lieka šiame įrenginyje, saugioje sistemos saugykloje. '
+      'Katalogo pavadinimas, adresas ir naudotojas keliauja su biblioteka: '
+      'kiti įrenginiai klausia tik slaptažodžio.';
+  @override
+  String get catalogTry => 'Išbandyti';
+  @override
+  String get catalogAdd => 'Pridėti';
+  @override
+  String get catalogPlainWarning =>
+      'Adresas yra http://: slaptažodis ir knygos perduodami nešifruoti. Namų '
+      'tinkle ar per VPN tai gerai.';
+  @override
+  String catalogFound(String title) => 'OPDS katalogas „$title“.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS katalogas „$title“. Prašo naudotojo ir slaptažodžio.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Katalogas prašo naudotojo ir slaptažodžio.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalogas nepriėmė šio naudotojo ir slaptažodžio.';
+  @override
+  String get catalogNotOpds => 'Šis adresas atsako, bet ne OPDS katalogu.';
+  @override
+  String get catalogNotFound => 'Šiuo adresu nieko nėra.';
+  @override
+  String get catalogUnreachable => 'Su katalogu susisiekti nepavyko.';
+  @override
+  String get catalogAddressEmpty => 'Įveskite katalogo adresą.';
+  @override
+  String get catalogAddressScheme =>
+      'Adresas turi prasidėti http:// arba https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Nerašykite naudotojo ir slaptažodžio adrese: jiems skirti atskiri '
+      'laukai.';
+  @override
+  String get catalogAddressInvalid => 'Tai nėra interneto adresas.';
+  @override
+  String catalogPasswordTitle(String name) => '„$name“ slaptažodis';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Šiame įrenginyje dar nėra $user slaptažodžio. Jis liks čia, saugioje '
+      'sistemos saugykloje.';
 }

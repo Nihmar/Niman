@@ -5871,4 +5871,75 @@ final class EstonianStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Katalooge pole: riiulis on ainult raamatukogu enda raamatud.';
+  @override
+  String get shelfAddCatalog => 'Lisa kataloog';
+  @override
+  String get shelfNoCatalogs =>
+      'Katalooge veel pole. Lisa üks, et selle raamatuid sirvida.';
+  @override
+  String get shelfOfferBody =>
+      'Riiulis on teie kataloogid ja raamatud. Kas näidata seda '
+      'navigeerimises?';
+  @override
+  String get catalogEdit => 'Muuda';
+  @override
+  String get catalogEditTitle => 'Kataloogi muutmine';
+  @override
+  String get catalogRemove => 'Eemalda';
+  @override
+  String catalogRemoveTitle(String name) => 'Kas eemaldada „$name“?';
+  @override
+  String get catalogRemoveBody =>
+      'Kataloog eemaldatakse raamatukogust kõigis seadmetes ja selle parool '
+      'sellest seadmest. Juba alla laaditud raamatud jäävad alles.';
+  @override
+  String get catalogAddressLabel => 'Kataloogi aadress';
+  @override
+  String get catalogName => 'Nimi';
+  @override
+  String get catalogPasswordNote =>
+      'Parool jääb sellesse seadmesse, süsteemi turvalisse hoidlasse. '
+      'Kataloogi nimi, aadress ja kasutaja liiguvad raamatukoguga kaasa: '
+      'teised seadmed küsivad ainult parooli.';
+  @override
+  String get catalogTry => 'Proovi';
+  @override
+  String get catalogAdd => 'Lisa';
+  @override
+  String get catalogPlainWarning =>
+      'Aadress on http://: parool ja raamatud liiguvad krüpteerimata. '
+      'Koduvõrgus või VPN-is on see korras.';
+  @override
+  String catalogFound(String title) => 'OPDS-kataloog „$title“.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS-kataloog „$title“. See nõuab kasutajat ja parooli.';
+  @override
+  String get catalogNeedsCredentials => 'Kataloog nõuab kasutajat ja parooli.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Kataloog ei võtnud seda kasutajat ja parooli vastu.';
+  @override
+  String get catalogNotOpds =>
+      'See aadress vastab, kuid mitte OPDS-kataloogiga.';
+  @override
+  String get catalogNotFound => 'Sellel aadressil pole midagi.';
+  @override
+  String get catalogUnreachable => 'Kataloogiga ei saadud ühendust.';
+  @override
+  String get catalogAddressEmpty => 'Sisestage kataloogi aadress.';
+  @override
+  String get catalogAddressScheme =>
+      'Aadress peab algama http:// või https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Ärge pange kasutajat ja parooli aadressi sisse: neil on oma väljad.';
+  @override
+  String get catalogAddressInvalid => 'See pole veebiaadress.';
+  @override
+  String catalogPasswordTitle(String name) => 'Parool: „$name“';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Sellel seadmel pole kasutaja $user parooli veel. See jääb siia, '
+      'süsteemi turvalisse hoidlasse.';
 }

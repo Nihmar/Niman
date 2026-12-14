@@ -5976,4 +5976,77 @@ final class GalicianStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Sen catálogos: a Andel só garda os libros da propia biblioteca.';
+  @override
+  String get shelfAddCatalog => 'Engadir catálogo';
+  @override
+  String get shelfNoCatalogs =>
+      'Aínda non hai catálogos. Engade un para explorar os seus libros.';
+  @override
+  String get shelfOfferBody =>
+      'A Andel reúne os teus catálogos e os teus libros. Mostrala na '
+      'navegación?';
+  @override
+  String get catalogEdit => 'Editar';
+  @override
+  String get catalogEditTitle => 'Editar catálogo';
+  @override
+  String get catalogRemove => 'Quitar';
+  @override
+  String catalogRemoveTitle(String name) => 'Quitar «$name»?';
+  @override
+  String get catalogRemoveBody =>
+      'O catálogo quítase da biblioteca en todos os dispositivos, e o seu '
+      'contrasinal deste. Os libros xa descargados quedan.';
+  @override
+  String get catalogAddressLabel => 'Enderezo do catálogo';
+  @override
+  String get catalogName => 'Nome';
+  @override
+  String get catalogPasswordNote =>
+      'O contrasinal queda neste dispositivo, no almacenamento seguro do '
+      'sistema. O nome, o enderezo e o usuario do catálogo viaxan coa '
+      'biblioteca: os outros dispositivos só piden o contrasinal.';
+  @override
+  String get catalogTry => 'Probar';
+  @override
+  String get catalogAdd => 'Engadir';
+  @override
+  String get catalogPlainWarning =>
+      'O enderezo é http://: o contrasinal e os libros viaxan sen cifrar. Non '
+      'hai problema nunha rede doméstica ou nunha VPN.';
+  @override
+  String catalogFound(String title) => 'Catálogo OPDS «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Catálogo OPDS «$title». Pide usuario e contrasinal.';
+  @override
+  String get catalogNeedsCredentials =>
+      'O catálogo pide usuario e contrasinal.';
+  @override
+  String get catalogCredentialsRefused =>
+      'O catálogo non aceptou este usuario e contrasinal.';
+  @override
+  String get catalogNotOpds =>
+      'Este enderezo responde, pero non cun catálogo OPDS.';
+  @override
+  String get catalogNotFound => 'Non hai nada neste enderezo.';
+  @override
+  String get catalogUnreachable => 'Non se puido acceder ao catálogo.';
+  @override
+  String get catalogAddressEmpty => 'Escribe o enderezo do catálogo.';
+  @override
+  String get catalogAddressScheme =>
+      'O enderezo debe comezar por http:// ou https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Non pos o usuario e o contrasinal no enderezo: teñen os seus propios '
+      'campos.';
+  @override
+  String get catalogAddressInvalid => 'Isto non é un enderezo web.';
+  @override
+  String catalogPasswordTitle(String name) => 'Contrasinal de «$name»';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Este dispositivo aínda non ten contrasinal para $user. Quedará aquí, '
+      'no almacenamento seguro do sistema.';
 }

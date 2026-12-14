@@ -5972,4 +5972,75 @@ final class HungarianStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Nincs katalógus: a Polc csak a könyvtár saját könyveit tartja.';
+  @override
+  String get shelfAddCatalog => 'Katalógus hozzáadása';
+  @override
+  String get shelfNoCatalogs =>
+      'Még nincs katalógus. Adj hozzá egyet, hogy böngészhesd a könyveit.';
+  @override
+  String get shelfOfferBody =>
+      'A Polc a katalógusaidat és a könyveidet tartalmazza. Megjelenítsem a '
+      'navigációban?';
+  @override
+  String get catalogEdit => 'Szerkesztés';
+  @override
+  String get catalogEditTitle => 'Katalógus szerkesztése';
+  @override
+  String get catalogRemove => 'Eltávolítás';
+  @override
+  String catalogRemoveTitle(String name) => 'Eltávolítod: „$name”?';
+  @override
+  String get catalogRemoveBody =>
+      'A katalógus minden eszközön kikerül a könyvtárból, a jelszava pedig '
+      'erről az eszközről. A már letöltött könyvek megmaradnak.';
+  @override
+  String get catalogAddressLabel => 'A katalógus címe';
+  @override
+  String get catalogName => 'Név';
+  @override
+  String get catalogPasswordNote =>
+      'A jelszó ezen az eszközön marad, a rendszer biztonságos tárolójában. A '
+      'katalógus neve, címe és felhasználója a könyvtárral utazik: a többi '
+      'eszköz csak a jelszót kéri.';
+  @override
+  String get catalogTry => 'Kipróbálás';
+  @override
+  String get catalogAdd => 'Hozzáadás';
+  @override
+  String get catalogPlainWarning =>
+      'A cím http://: a jelszó és a könyvek titkosítatlanul utaznak. Otthoni '
+      'hálózaton vagy VPN-en ez rendben van.';
+  @override
+  String catalogFound(String title) => 'OPDS-katalógus: „$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS-katalógus: „$title”. Felhasználót és jelszót kér.';
+  @override
+  String get catalogNeedsCredentials =>
+      'A katalógus felhasználót és jelszót kér.';
+  @override
+  String get catalogCredentialsRefused =>
+      'A katalógus nem fogadta el ezt a felhasználót és jelszót.';
+  @override
+  String get catalogNotOpds => 'A cím válaszol, de nem OPDS-katalógussal.';
+  @override
+  String get catalogNotFound => 'Ezen a címen nincs semmi.';
+  @override
+  String get catalogUnreachable => 'A katalógus nem érhető el.';
+  @override
+  String get catalogAddressEmpty => 'Írd be a katalógus címét.';
+  @override
+  String get catalogAddressScheme =>
+      'A címnek http://-rel vagy https://-sel kell kezdődnie.';
+  @override
+  String get catalogAddressCredentials =>
+      'Ne írd a felhasználót és a jelszót a címbe: nekik külön mezőjük van.';
+  @override
+  String get catalogAddressInvalid => 'Ez nem webcím.';
+  @override
+  String catalogPasswordTitle(String name) => '„$name” jelszava';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Ezen az eszközön még nincs jelszó $user számára. Itt marad, a rendszer '
+      'biztonságos tárolójában.';
 }

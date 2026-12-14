@@ -6010,4 +6010,75 @@ final class BasqueStrings extends Strings {
   String get featureOffCatalogs =>
       'Katalogorik ez: apalak liburutegiaren beraren liburuak bakarrik '
       'gordetzen ditu.';
+  @override
+  String get shelfAddCatalog => 'Gehitu katalogoa';
+  @override
+  String get shelfNoCatalogs =>
+      'Oraindik ez dago katalogorik. Gehitu bat bere liburuak arakatzeko.';
+  @override
+  String get shelfOfferBody =>
+      'Apalak zure katalogoak eta liburuak biltzen ditu. Nabigazioan erakutsi?';
+  @override
+  String get catalogEdit => 'Editatu';
+  @override
+  String get catalogEditTitle => 'Katalogoa editatu';
+  @override
+  String get catalogRemove => 'Kendu';
+  @override
+  String catalogRemoveTitle(String name) => '«$name» kendu?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalogoa liburutegitik kentzen da gailu guztietan, eta bere pasahitza '
+      'gailu honetatik. Dagoeneko deskargatutako liburuak mantentzen dira.';
+  @override
+  String get catalogAddressLabel => 'Katalogoaren helbidea';
+  @override
+  String get catalogName => 'Izena';
+  @override
+  String get catalogPasswordNote =>
+      'Pasahitza gailu honetan geratzen da, sistemaren biltegi seguruan. '
+      'Katalogoaren izena, helbidea eta erabiltzailea liburutegiarekin '
+      'bidaiatzen dute: beste gailuek pasahitza bakarrik eskatzen dute.';
+  @override
+  String get catalogTry => 'Probatu';
+  @override
+  String get catalogAdd => 'Gehitu';
+  @override
+  String get catalogPlainWarning =>
+      'Helbidea http:// da: pasahitza eta liburuak enkriptatu gabe bidaiatzen '
+      'dute. Etxeko sare batean edo VPN batean ondo dago.';
+  @override
+  String catalogFound(String title) => 'OPDS katalogoa: «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS katalogoa: «$title». Erabiltzailea eta pasahitza eskatzen ditu.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Katalogoak erabiltzailea eta pasahitza eskatzen ditu.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalogoak ez ditu erabiltzaile eta pasahitz hauek onartu.';
+  @override
+  String get catalogNotOpds =>
+      'Helbide honek erantzuten du, baina ez OPDS katalogo batekin.';
+  @override
+  String get catalogNotFound => 'Helbide honetan ez dago ezer.';
+  @override
+  String get catalogUnreachable => 'Ezin izan da katalogoarekin konektatu.';
+  @override
+  String get catalogAddressEmpty => 'Idatzi katalogoaren helbidea.';
+  @override
+  String get catalogAddressScheme =>
+      'Helbidea http:// edo https:// bidez hasi behar da.';
+  @override
+  String get catalogAddressCredentials =>
+      'Ez jarri erabiltzailea eta pasahitza helbidean: bere eremuak dituzte.';
+  @override
+  String get catalogAddressInvalid => 'Hau ez da web-helbide bat.';
+  @override
+  String catalogPasswordTitle(String name) => '«$name» katalogoaren pasahitza';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Gailu honek ez du oraindik $user erabiltzailearen pasahitzik. Hemen '
+      'geratuko da, sistemaren biltegi seguruan.';
 }

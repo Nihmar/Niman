@@ -5982,4 +5982,73 @@ final class SlovenianStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Brez katalogov: Polica hrani samo knjige same knjižnice.';
+  @override
+  String get shelfAddCatalog => 'Dodaj katalog';
+  @override
+  String get shelfNoCatalogs =>
+      'Še ni katalogov. Dodajte enega in prebirajte njegove knjige.';
+  @override
+  String get shelfOfferBody =>
+      'Polica vsebuje vaše kataloge in knjige. Jo prikažem v navigaciji?';
+  @override
+  String get catalogEdit => 'Uredi';
+  @override
+  String get catalogEditTitle => 'Urejanje kataloga';
+  @override
+  String get catalogRemove => 'Odstrani';
+  @override
+  String catalogRemoveTitle(String name) => 'Odstranim »$name«?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalog se odstrani iz knjižnice na vseh napravah, njegovo geslo pa s '
+      'te. Že prenesene knjige ostanejo.';
+  @override
+  String get catalogAddressLabel => 'Naslov kataloga';
+  @override
+  String get catalogName => 'Ime';
+  @override
+  String get catalogPasswordNote =>
+      'Geslo ostane v tej napravi, v varnem shranjevalniku sistema. Ime, '
+      'naslov in uporabnik kataloga potujejo s knjižnico: druge naprave '
+      'vprašajo le za geslo.';
+  @override
+  String get catalogTry => 'Preizkusi';
+  @override
+  String get catalogAdd => 'Dodaj';
+  @override
+  String get catalogPlainWarning =>
+      'Naslov je http://: geslo in knjige potujejo nešifrirano. V domačem '
+      'omrežju ali prek VPN je to v redu.';
+  @override
+  String catalogFound(String title) => 'Katalog OPDS »$title«.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Katalog OPDS »$title«. Zahteva uporabnika in geslo.';
+  @override
+  String get catalogNeedsCredentials => 'Katalog zahteva uporabnika in geslo.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalog tega uporabnika in gesla ni sprejel.';
+  @override
+  String get catalogNotOpds => 'Naslov odgovori, vendar ne s katalogom OPDS.';
+  @override
+  String get catalogNotFound => 'Na tem naslovu ni ničesar.';
+  @override
+  String get catalogUnreachable => 'Katalog ni dosegljiv.';
+  @override
+  String get catalogAddressEmpty => 'Vnesite naslov kataloga.';
+  @override
+  String get catalogAddressScheme =>
+      'Naslov se mora začeti s http:// ali https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Uporabnika in gesla ne pišite v naslov: imata svoji polji.';
+  @override
+  String get catalogAddressInvalid => 'To ni spletni naslov.';
+  @override
+  String catalogPasswordTitle(String name) => 'Geslo za »$name«';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Ta naprava še nima gesla za $user. Ostalo bo tukaj, v varnem '
+      'shranjevalniku sistema.';
 }

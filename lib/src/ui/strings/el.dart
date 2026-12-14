@@ -6116,4 +6116,76 @@ final class GreekStrings extends Strings {
   String get featureOffCatalogs =>
       'Χωρίς καταλόγους: το Ράφι κρατά μόνο τα βιβλία της ίδιας της '
       'βιβλιοθήκης.';
+  @override
+  String get shelfAddCatalog => 'Προσθήκη καταλόγου';
+  @override
+  String get shelfNoCatalogs =>
+      'Δεν υπάρχουν ακόμη κατάλογοι. Προσθέστε έναν για να περιηγηθείτε στα '
+      'βιβλία του.';
+  @override
+  String get shelfOfferBody =>
+      'Το Ράφι περιέχει τους καταλόγους και τα βιβλία σας. Να εμφανιστεί στην '
+      'πλοήγηση;';
+  @override
+  String get catalogEdit => 'Επεξεργασία';
+  @override
+  String get catalogEditTitle => 'Επεξεργασία καταλόγου';
+  @override
+  String get catalogRemove => 'Αφαίρεση';
+  @override
+  String catalogRemoveTitle(String name) => 'Αφαίρεση του «$name»;';
+  @override
+  String get catalogRemoveBody =>
+      'Ο κατάλογος αφαιρείται από τη βιβλιοθήκη σε όλες τις συσκευές και ο '
+      'κωδικός του από αυτήν. Τα βιβλία που έχουν ήδη ληφθεί παραμένουν.';
+  @override
+  String get catalogAddressLabel => 'Διεύθυνση καταλόγου';
+  @override
+  String get catalogName => 'Όνομα';
+  @override
+  String get catalogPasswordNote =>
+      'Ο κωδικός μένει σε αυτή τη συσκευή, στον ασφαλή χώρο αποθήκευσης του '
+      'συστήματος. Το όνομα, η διεύθυνση και ο χρήστης του καταλόγου '
+      'ταξιδεύουν με τη βιβλιοθήκη: οι άλλες συσκευές ζητούν μόνο τον κωδικό.';
+  @override
+  String get catalogTry => 'Δοκιμή';
+  @override
+  String get catalogAdd => 'Προσθήκη';
+  @override
+  String get catalogPlainWarning =>
+      'Η διεύθυνση είναι http://: ο κωδικός και τα βιβλία ταξιδεύουν χωρίς '
+      'κρυπτογράφηση. Αυτό είναι εντάξει σε οικιακό δίκτυο ή μέσω VPN.';
+  @override
+  String catalogFound(String title) => 'Κατάλογος OPDS «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Κατάλογος OPDS «$title». Ζητά χρήστη και κωδικό.';
+  @override
+  String get catalogNeedsCredentials => 'Ο κατάλογος ζητά χρήστη και κωδικό.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Ο κατάλογος δεν δέχτηκε αυτόν τον χρήστη και κωδικό.';
+  @override
+  String get catalogNotOpds => 'Η διεύθυνση απαντά, αλλά όχι με κατάλογο OPDS.';
+  @override
+  String get catalogNotFound => 'Δεν υπάρχει τίποτα σε αυτή τη διεύθυνση.';
+  @override
+  String get catalogUnreachable => 'Δεν ήταν δυνατή η πρόσβαση στον κατάλογο.';
+  @override
+  String get catalogAddressEmpty =>
+      'Πληκτρολογήστε τη διεύθυνση του καταλόγου.';
+  @override
+  String get catalogAddressScheme =>
+      'Η διεύθυνση πρέπει να αρχίζει με http:// ή https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Μην βάζετε χρήστη και κωδικό στη διεύθυνση: έχουν δικά τους πεδία.';
+  @override
+  String get catalogAddressInvalid => 'Αυτή δεν είναι διεύθυνση ιστού.';
+  @override
+  String catalogPasswordTitle(String name) => 'Κωδικός για το «$name»';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Αυτή η συσκευή δεν έχει ακόμη κωδικό για τον $user. Θα μείνει εδώ, '
+      'στον ασφαλή χώρο αποθήκευσης του συστήματος.';
 }

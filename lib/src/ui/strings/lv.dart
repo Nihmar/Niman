@@ -5938,4 +5938,72 @@ final class LatvianStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Bez katalogiem: plauktā paliek tikai pašas bibliotēkas grāmatas.';
+  @override
+  String get shelfAddCatalog => 'Pievienot katalogu';
+  @override
+  String get shelfNoCatalogs =>
+      'Katalogu vēl nav. Pievienojiet vienu, lai pārlūkotu tā grāmatas.';
+  @override
+  String get shelfOfferBody =>
+      'Plauktā ir jūsu katalogi un grāmatas. Vai rādīt to navigācijā?';
+  @override
+  String get catalogEdit => 'Rediģēt';
+  @override
+  String get catalogEditTitle => 'Katalogu rediģēšana';
+  @override
+  String get catalogRemove => 'Noņemt';
+  @override
+  String catalogRemoveTitle(String name) => 'Vai noņemt “$name”?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalogs tiks noņemts no bibliotēkas visās ierīcēs, bet tā parole — no '
+      'šīs. Jau lejupielādētās grāmatas paliek.';
+  @override
+  String get catalogAddressLabel => 'Kataloga adrese';
+  @override
+  String get catalogName => 'Nosaukums';
+  @override
+  String get catalogPasswordNote =>
+      'Parole paliek šajā ierīcē, sistēmas drošajā krātuvē. Kataloga '
+      'nosaukums, adrese un lietotājs ceļo kopā ar bibliotēku: citas ierīces '
+      'prasa tikai paroli.';
+  @override
+  String get catalogTry => 'Pārbaudīt';
+  @override
+  String get catalogAdd => 'Pievienot';
+  @override
+  String get catalogPlainWarning =>
+      'Adrese ir http://: parole un grāmatas tiek sūtītas nešifrētas. Mājas '
+      'tīklā vai VPN tas ir pieņemami.';
+  @override
+  String catalogFound(String title) => 'OPDS katalogs “$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS katalogs “$title”. Tas prasa lietotāju un paroli.';
+  @override
+  String get catalogNeedsCredentials => 'Katalogs prasa lietotāju un paroli.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalogs nepieņēma šo lietotāju un paroli.';
+  @override
+  String get catalogNotOpds => 'Šī adrese atbild, taču ne ar OPDS katalogu.';
+  @override
+  String get catalogNotFound => 'Šajā adresē nekā nav.';
+  @override
+  String get catalogUnreachable => 'Katalogam neizdevās pieslēgties.';
+  @override
+  String get catalogAddressEmpty => 'Ievadiet kataloga adresi.';
+  @override
+  String get catalogAddressScheme => 'Adresei jāsākas ar http:// vai https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Neievadiet lietotāju un paroli adresē: tiem ir savi lauki.';
+  @override
+  String get catalogAddressInvalid => 'Šī nav tīmekļa adrese.';
+  @override
+  String catalogPasswordTitle(String name) => '“$name” parole';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Šajā ierīcē vēl nav $user paroles. Tā paliks šeit, sistēmas drošajā '
+      'krātuvē.';
 }

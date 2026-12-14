@@ -5863,4 +5863,76 @@ final class EnglishStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       "No catalogs: the Shelf keeps only the library's own books.";
+  @override
+  String get shelfAddCatalog => 'Add catalog';
+  @override
+  String get shelfNoCatalogs => 'No catalogs yet. Add one to browse its books.';
+  @override
+  String get shelfOfferBody =>
+      'The Shelf holds your catalogs and your books. Show it in the '
+      'navigation?';
+  @override
+  String get catalogEdit => 'Edit';
+  @override
+  String get catalogEditTitle => 'Edit catalog';
+  @override
+  String get catalogRemove => 'Remove';
+  @override
+  String catalogRemoveTitle(String name) => 'Remove “$name”?';
+  @override
+  String get catalogRemoveBody =>
+      'The catalog is removed from the library on every device, and its '
+      'password from this one. Books already downloaded stay.';
+  @override
+  String get catalogAddressLabel => 'Catalog address';
+  @override
+  String get catalogName => 'Name';
+  @override
+  String get catalogPasswordNote =>
+      "The password stays on this device, in the system's secure storage. The "
+      "catalog's name, address and user travel with the library: other "
+      'devices ask only for the password.';
+  @override
+  String get catalogTry => 'Try';
+  @override
+  String get catalogAdd => 'Add';
+  @override
+  String get catalogPlainWarning =>
+      'The address is http://: the password and the books travel unencrypted. '
+      'That is fine on a home network or a VPN.';
+  @override
+  String catalogFound(String title) => 'OPDS catalog “$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS catalog “$title”. It asks for a user and password.';
+  @override
+  String get catalogNeedsCredentials =>
+      'The catalog asks for a user and password.';
+  @override
+  String get catalogCredentialsRefused =>
+      'The catalog did not accept this user and password.';
+  @override
+  String get catalogNotOpds =>
+      'This address answers, but not with an OPDS catalog.';
+  @override
+  String get catalogNotFound => 'There is nothing at this address.';
+  @override
+  String get catalogUnreachable => 'The catalog could not be reached.';
+  @override
+  String get catalogAddressEmpty => "Type the catalog's address.";
+  @override
+  String get catalogAddressScheme =>
+      'The address must start with http:// or https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Leave the user and password out of the address: they have their own '
+      'fields.';
+  @override
+  String get catalogAddressInvalid => 'This is not a web address.';
+  @override
+  String catalogPasswordTitle(String name) => 'Password for “$name”';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'This device has no password for $user yet. It stays here, in the '
+      "system's secure storage.";
 }

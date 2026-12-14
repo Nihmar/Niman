@@ -5869,4 +5869,75 @@ final class HindiStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'कैटलॉग नहीं: शेल्फ़ में केवल लाइब्रेरी की अपनी किताबें रहती हैं।';
+  @override
+  String get shelfAddCatalog => 'कैटलॉग जोड़ें';
+  @override
+  String get shelfNoCatalogs =>
+      'अभी कोई कैटलॉग नहीं है। उसकी किताबें देखने के लिए एक जोड़ें।';
+  @override
+  String get shelfOfferBody =>
+      'शेल्फ़ में आपके कैटलॉग और किताबें रहती हैं। इसे नेविगेशन में दिखाएँ?';
+  @override
+  String get catalogEdit => 'संपादित करें';
+  @override
+  String get catalogEditTitle => 'कैटलॉग संपादित करें';
+  @override
+  String get catalogRemove => 'हटाएँ';
+  @override
+  String catalogRemoveTitle(String name) => '“$name” हटाएँ?';
+  @override
+  String get catalogRemoveBody =>
+      'कैटलॉग हर डिवाइस पर लाइब्रेरी से हटेगा और उसका पासवर्ड इस डिवाइस से। '
+      'पहले से डाउनलोड की गई किताबें बनी रहेंगी।';
+  @override
+  String get catalogAddressLabel => 'कैटलॉग का पता';
+  @override
+  String get catalogName => 'नाम';
+  @override
+  String get catalogPasswordNote =>
+      'पासवर्ड इसी डिवाइस पर, सिस्टम के सुरक्षित स्टोरेज में रहता है। कैटलॉग '
+      'का नाम, पता और उपयोगकर्ता लाइब्रेरी के साथ जाते हैं: दूसरे डिवाइस केवल '
+      'पासवर्ड पूछते हैं।';
+  @override
+  String get catalogTry => 'आज़माएँ';
+  @override
+  String get catalogAdd => 'जोड़ें';
+  @override
+  String get catalogPlainWarning =>
+      'पता http:// है: पासवर्ड और किताबें बिना एन्क्रिप्शन के जाती हैं। घर के '
+      'नेटवर्क या VPN पर यह ठीक है।';
+  @override
+  String catalogFound(String title) => 'OPDS कैटलॉग “$title”।';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS कैटलॉग “$title”। यह उपयोगकर्ता और पासवर्ड माँगता है।';
+  @override
+  String get catalogNeedsCredentials =>
+      'कैटलॉग उपयोगकर्ता और पासवर्ड माँगता है।';
+  @override
+  String get catalogCredentialsRefused =>
+      'कैटलॉग ने यह उपयोगकर्ता और पासवर्ड स्वीकार नहीं किया।';
+  @override
+  String get catalogNotOpds =>
+      'यह पता जवाब देता है, पर OPDS कैटलॉग के साथ नहीं।';
+  @override
+  String get catalogNotFound => 'इस पते पर कुछ नहीं है।';
+  @override
+  String get catalogUnreachable => 'कैटलॉग तक पहुँचा नहीं जा सका।';
+  @override
+  String get catalogAddressEmpty => 'कैटलॉग का पता लिखें।';
+  @override
+  String get catalogAddressScheme =>
+      'पता http:// या https:// से शुरू होना चाहिए।';
+  @override
+  String get catalogAddressCredentials =>
+      'पते में उपयोगकर्ता और पासवर्ड न लिखें: उनके लिए अलग फ़ील्ड हैं।';
+  @override
+  String get catalogAddressInvalid => 'यह वेब पता नहीं है।';
+  @override
+  String catalogPasswordTitle(String name) => '“$name” का पासवर्ड';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'इस डिवाइस पर $user का पासवर्ड अभी नहीं है। वह यहीं, सिस्टम के सुरक्षित '
+      'स्टोरेज में रहेगा।';
 }

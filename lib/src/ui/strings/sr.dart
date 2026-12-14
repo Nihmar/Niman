@@ -5951,4 +5951,73 @@ final class SerbianStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Без каталога: Полица чува само књиге саме библиотеке.';
+  @override
+  String get shelfAddCatalog => 'Додај каталог';
+  @override
+  String get shelfNoCatalogs =>
+      'Још нема каталога. Додајте један да бисте прегледали његове књиге.';
+  @override
+  String get shelfOfferBody =>
+      'Полица садржи ваше каталоге и књиге. Приказати је у навигацији?';
+  @override
+  String get catalogEdit => 'Уреди';
+  @override
+  String get catalogEditTitle => 'Уређивање каталога';
+  @override
+  String get catalogRemove => 'Уклони';
+  @override
+  String catalogRemoveTitle(String name) => 'Уклонити „$name“?';
+  @override
+  String get catalogRemoveBody =>
+      'Каталог се уклања из библиотеке на свим уређајима, а његова лозинка са '
+      'овог. Већ преузете књиге остају.';
+  @override
+  String get catalogAddressLabel => 'Адреса каталога';
+  @override
+  String get catalogName => 'Назив';
+  @override
+  String get catalogPasswordNote =>
+      'Лозинка остаје на овом уређају, у безбедној меморији система. Назив, '
+      'адреса и корисник каталога путују са библиотеком: други уређаји траже '
+      'само лозинку.';
+  @override
+  String get catalogTry => 'Пробај';
+  @override
+  String get catalogAdd => 'Додај';
+  @override
+  String get catalogPlainWarning =>
+      'Адреса је http://: лозинка и књиге путују нешифровано. То је у реду на '
+      'кућној мрежи или преко VPN-а.';
+  @override
+  String catalogFound(String title) => 'OPDS каталог „$title“.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS каталог „$title“. Тражи корисника и лозинку.';
+  @override
+  String get catalogNeedsCredentials => 'Каталог тражи корисника и лозинку.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Каталог није прихватио овог корисника и лозинку.';
+  @override
+  String get catalogNotOpds => 'Адреса одговара, али не OPDS каталогом.';
+  @override
+  String get catalogNotFound => 'На овој адреси нема ничега.';
+  @override
+  String get catalogUnreachable => 'Каталог није доступан.';
+  @override
+  String get catalogAddressEmpty => 'Унесите адресу каталога.';
+  @override
+  String get catalogAddressScheme =>
+      'Адреса мора почињати са http:// или https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Не стављајте корисника и лозинку у адресу: за њих постоје засебна поља.';
+  @override
+  String get catalogAddressInvalid => 'Ово није веб адреса.';
+  @override
+  String catalogPasswordTitle(String name) => 'Лозинка за „$name“';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Овај уређај још нема лозинку за $user. Остаће овде, у безбедној '
+      'меморији система.';
 }

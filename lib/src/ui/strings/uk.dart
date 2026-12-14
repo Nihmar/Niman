@@ -5989,4 +5989,73 @@ final class UkrainianStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Без каталогів: на полиці лишаються тільки власні книги бібліотеки.';
+  @override
+  String get shelfAddCatalog => 'Додати каталог';
+  @override
+  String get shelfNoCatalogs =>
+      'Каталогів ще немає. Додайте один, щоб переглядати його книги.';
+  @override
+  String get shelfOfferBody =>
+      'Полиця містить ваші каталоги й книги. Показати її в навігації?';
+  @override
+  String get catalogEdit => 'Редагувати';
+  @override
+  String get catalogEditTitle => 'Редагування каталогу';
+  @override
+  String get catalogRemove => 'Видалити';
+  @override
+  String catalogRemoveTitle(String name) => 'Видалити «$name»?';
+  @override
+  String get catalogRemoveBody =>
+      'Каталог буде вилучено з бібліотеки на всіх пристроях, а його пароль — '
+      'з цього. Уже завантажені книги залишаться.';
+  @override
+  String get catalogAddressLabel => 'Адреса каталогу';
+  @override
+  String get catalogName => 'Назва';
+  @override
+  String get catalogPasswordNote =>
+      'Пароль залишається на цьому пристрої, у захищеному сховищі системи. '
+      'Назва, адреса й користувач каталогу подорожують разом з бібліотекою: '
+      'інші пристрої запитують лише пароль.';
+  @override
+  String get catalogTry => 'Спробувати';
+  @override
+  String get catalogAdd => 'Додати';
+  @override
+  String get catalogPlainWarning =>
+      'Адреса — http://: пароль і книги передаються незашифрованими. У '
+      'домашній мережі або через VPN це нормально.';
+  @override
+  String catalogFound(String title) => 'Каталог OPDS «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Каталог OPDS «$title». Вимагає користувача й пароль.';
+  @override
+  String get catalogNeedsCredentials => 'Каталог вимагає користувача й пароль.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Каталог не прийняв цього користувача й пароль.';
+  @override
+  String get catalogNotOpds => 'Ця адреса відповідає, але не каталогом OPDS.';
+  @override
+  String get catalogNotFound => 'За цією адресою нічого немає.';
+  @override
+  String get catalogUnreachable => "Не вдалося зв'язатися з каталогом.";
+  @override
+  String get catalogAddressEmpty => 'Введіть адресу каталогу.';
+  @override
+  String get catalogAddressScheme =>
+      'Адреса має починатися з http:// або https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Не вказуйте користувача й пароль в адресі: для них є окремі поля.';
+  @override
+  String get catalogAddressInvalid => 'Це не вебадреса.';
+  @override
+  String catalogPasswordTitle(String name) => 'Пароль для «$name»';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'На цьому пристрої ще немає пароля для $user. Він залишиться тут, у '
+      'захищеному сховищі системи.';
 }

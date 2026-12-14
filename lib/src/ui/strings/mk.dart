@@ -5978,4 +5978,75 @@ final class MacedonianStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Без каталози: полицата ги чува само книгите на самата библиотека.';
+  @override
+  String get shelfAddCatalog => 'Додај каталог';
+  @override
+  String get shelfNoCatalogs =>
+      'Сè уште нема каталози. Додајте еден за да ги прелистувате неговите '
+      'книги.';
+  @override
+  String get shelfOfferBody =>
+      'Полицата ги содржи вашите каталози и книги. Да се прикаже во '
+      'навигацијата?';
+  @override
+  String get catalogEdit => 'Уреди';
+  @override
+  String get catalogEditTitle => 'Уредување на каталог';
+  @override
+  String get catalogRemove => 'Отстрани';
+  @override
+  String catalogRemoveTitle(String name) => 'Да се отстрани „$name“?';
+  @override
+  String get catalogRemoveBody =>
+      'Каталогот се отстранува од библиотеката на сите уреди, а неговата '
+      'лозинка од овој. Веќе преземените книги остануваат.';
+  @override
+  String get catalogAddressLabel => 'Адреса на каталогот';
+  @override
+  String get catalogName => 'Име';
+  @override
+  String get catalogPasswordNote =>
+      'Лозинката останува на овој уред, во безбедното складиште на системот. '
+      'Името, адресата и корисникот на каталогот патуваат со библиотеката: '
+      'другите уреди бараат само лозинка.';
+  @override
+  String get catalogTry => 'Пробај';
+  @override
+  String get catalogAdd => 'Додај';
+  @override
+  String get catalogPlainWarning =>
+      'Адресата е http://: лозинката и книгите патуваат нешифрирани. Тоа е во '
+      'ред на домашна мрежа или преку VPN.';
+  @override
+  String catalogFound(String title) => 'OPDS каталог „$title“.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS каталог „$title“. Бара корисник и лозинка.';
+  @override
+  String get catalogNeedsCredentials => 'Каталогот бара корисник и лозинка.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Каталогот не го прифати овој корисник и лозинка.';
+  @override
+  String get catalogNotOpds => 'Адресата одговара, но не со OPDS каталог.';
+  @override
+  String get catalogNotFound => 'На оваа адреса нема ништо.';
+  @override
+  String get catalogUnreachable => 'Каталогот не може да се достигне.';
+  @override
+  String get catalogAddressEmpty => 'Внесете ја адресата на каталогот.';
+  @override
+  String get catalogAddressScheme =>
+      'Адресата мора да започнува со http:// или https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Не ставајте корисник и лозинка во адресата: за нив има посебни полиња.';
+  @override
+  String get catalogAddressInvalid => 'Ова не е веб-адреса.';
+  @override
+  String catalogPasswordTitle(String name) => 'Лозинка за „$name“';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Овој уред сè уште нема лозинка за $user. Ќе остане тука, во безбедното '
+      'складиште на системот.';
 }

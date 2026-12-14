@@ -5935,4 +5935,74 @@ final class IcelandicStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Engar bókaskrár: Hillan geymir aðeins bækur safnsins sjálfs.';
+  @override
+  String get shelfAddCatalog => 'Bæta við bókaskrá';
+  @override
+  String get shelfNoCatalogs =>
+      'Engar bókaskrár ennþá. Bættu einni við til að skoða bækur hennar.';
+  @override
+  String get shelfOfferBody =>
+      'Hillan geymir bókaskrárnar þínar og bækurnar. Sýna hana í leiðsögninni?';
+  @override
+  String get catalogEdit => 'Breyta';
+  @override
+  String get catalogEditTitle => 'Breyta bókaskrá';
+  @override
+  String get catalogRemove => 'Fjarlægja';
+  @override
+  String catalogRemoveTitle(String name) => 'Fjarlægja „$name“?';
+  @override
+  String get catalogRemoveBody =>
+      'Bókaskráin er fjarlægð úr safninu á öllum tækjum og lykilorðið af '
+      'þessu tæki. Bækur sem þegar hafa verið sóttar haldast.';
+  @override
+  String get catalogAddressLabel => 'Slóð bókaskrárinnar';
+  @override
+  String get catalogName => 'Heiti';
+  @override
+  String get catalogPasswordNote =>
+      'Lykilorðið er áfram á þessu tæki, í öruggri geymslu kerfisins. Heiti, '
+      'slóð og notandi bókaskrárinnar fylgja safninu: önnur tæki biðja aðeins '
+      'um lykilorðið.';
+  @override
+  String get catalogTry => 'Prófa';
+  @override
+  String get catalogAdd => 'Bæta við';
+  @override
+  String get catalogPlainWarning =>
+      'Slóðin er http://: lykilorðið og bækurnar fara ódulkóðuð. Það er í '
+      'lagi á heimaneti eða yfir VPN.';
+  @override
+  String catalogFound(String title) => 'OPDS-bókaskrá „$title“.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS-bókaskrá „$title“. Hún biður um notanda og lykilorð.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Bókaskráin biður um notanda og lykilorð.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Bókaskráin tók ekki við þessum notanda og lykilorði.';
+  @override
+  String get catalogNotOpds => 'Þessi slóð svarar, en ekki með OPDS-bókaskrá.';
+  @override
+  String get catalogNotFound => 'Ekkert er á þessari slóð.';
+  @override
+  String get catalogUnreachable => 'Ekki náðist í bókaskrána.';
+  @override
+  String get catalogAddressEmpty => 'Sláðu inn slóð bókaskrárinnar.';
+  @override
+  String get catalogAddressScheme =>
+      'Slóðin verður að byrja á http:// eða https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Hafðu notanda og lykilorð ekki í slóðinni: þau hafa sína eigin reiti.';
+  @override
+  String get catalogAddressInvalid => 'Þetta er ekki vefslóð.';
+  @override
+  String catalogPasswordTitle(String name) => 'Lykilorð fyrir „$name“';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Þetta tæki á ekki enn lykilorð fyrir $user. Það verður hér, í öruggri '
+      'geymslu kerfisins.';
 }

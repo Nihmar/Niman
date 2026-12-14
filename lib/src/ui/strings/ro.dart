@@ -6028,6 +6028,75 @@ final class RomanianStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Fără cataloage: Raftul păstrează doar cărțile bibliotecii înseși.';
+  @override
+  String get shelfAddCatalog => 'Adaugă catalog';
+  @override
+  String get shelfNoCatalogs =>
+      'Încă nu există cataloage. Adaugă unul ca să-i răsfoiești cărțile.';
+  @override
+  String get shelfOfferBody =>
+      'Raftul cuprinde cataloagele și cărțile tale. Îl afișez în navigare?';
+  @override
+  String get catalogEdit => 'Editează';
+  @override
+  String get catalogEditTitle => 'Editare catalog';
+  @override
+  String get catalogRemove => 'Elimină';
+  @override
+  String catalogRemoveTitle(String name) => 'Elimini „$name”?';
+  @override
+  String get catalogRemoveBody =>
+      'Catalogul este eliminat din bibliotecă pe toate dispozitivele, iar '
+      'parola lui de pe acesta. Cărțile deja descărcate rămân.';
+  @override
+  String get catalogAddressLabel => 'Adresa catalogului';
+  @override
+  String get catalogName => 'Nume';
+  @override
+  String get catalogPasswordNote =>
+      'Parola rămâne pe acest dispozitiv, în stocarea sigură a sistemului. '
+      'Numele, adresa și utilizatorul catalogului circulă împreună cu '
+      'biblioteca: celelalte dispozitive cer doar parola.';
+  @override
+  String get catalogTry => 'Încearcă';
+  @override
+  String get catalogAdd => 'Adaugă';
+  @override
+  String get catalogPlainWarning =>
+      'Adresa este http://: parola și cărțile circulă necriptate. E în regulă '
+      'într-o rețea de acasă sau printr-un VPN.';
+  @override
+  String catalogFound(String title) => 'Catalog OPDS „$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Catalog OPDS „$title”. Cere utilizator și parolă.';
+  @override
+  String get catalogNeedsCredentials => 'Catalogul cere utilizator și parolă.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Catalogul nu a acceptat acest utilizator și această parolă.';
+  @override
+  String get catalogNotOpds => 'Adresa răspunde, dar nu cu un catalog OPDS.';
+  @override
+  String get catalogNotFound => 'La această adresă nu există nimic.';
+  @override
+  String get catalogUnreachable => 'Catalogul nu poate fi accesat.';
+  @override
+  String get catalogAddressEmpty => 'Introdu adresa catalogului.';
+  @override
+  String get catalogAddressScheme =>
+      'Adresa trebuie să înceapă cu http:// sau https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Nu pune utilizatorul și parola în adresă: au câmpuri proprii.';
+  @override
+  String get catalogAddressInvalid => 'Aceasta nu este o adresă web.';
+  @override
+  String catalogPasswordTitle(String name) => 'Parola pentru „$name”';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Acest dispozitiv nu are încă parola pentru $user. Va rămâne aici, în '
+      'stocarea sigură a sistemului.';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

@@ -5971,4 +5971,74 @@ final class SwedishStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Inga kataloger: Hyllan behåller bara bibliotekets egna böcker.';
+  @override
+  String get shelfAddCatalog => 'Lägg till katalog';
+  @override
+  String get shelfNoCatalogs =>
+      'Inga kataloger ännu. Lägg till en för att bläddra bland dess böcker.';
+  @override
+  String get shelfOfferBody =>
+      'Hyllan samlar dina kataloger och böcker. Visa den i navigeringen?';
+  @override
+  String get catalogEdit => 'Redigera';
+  @override
+  String get catalogEditTitle => 'Redigera katalog';
+  @override
+  String get catalogRemove => 'Ta bort';
+  @override
+  String catalogRemoveTitle(String name) => 'Ta bort ”$name”?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalogen tas bort från biblioteket på alla enheter, och dess lösenord '
+      'från den här. Redan nedladdade böcker finns kvar.';
+  @override
+  String get catalogAddressLabel => 'Katalogens adress';
+  @override
+  String get catalogName => 'Namn';
+  @override
+  String get catalogPasswordNote =>
+      'Lösenordet stannar på den här enheten, i systemets säkra lagring. '
+      'Katalogens namn, adress och användare följer med biblioteket: andra '
+      'enheter frågar bara efter lösenordet.';
+  @override
+  String get catalogTry => 'Prova';
+  @override
+  String get catalogAdd => 'Lägg till';
+  @override
+  String get catalogPlainWarning =>
+      'Adressen är http://: lösenordet och böckerna skickas okrypterat. Det '
+      'går bra i ett hemmanätverk eller över VPN.';
+  @override
+  String catalogFound(String title) => 'OPDS-katalog ”$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS-katalog ”$title”. Den begär användare och lösenord.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Katalogen begär användare och lösenord.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalogen godtog inte den här användaren och det här lösenordet.';
+  @override
+  String get catalogNotOpds => 'Adressen svarar, men inte med en OPDS-katalog.';
+  @override
+  String get catalogNotFound => 'Det finns ingenting på den här adressen.';
+  @override
+  String get catalogUnreachable => 'Katalogen gick inte att nå.';
+  @override
+  String get catalogAddressEmpty => 'Skriv katalogens adress.';
+  @override
+  String get catalogAddressScheme =>
+      'Adressen måste börja med http:// eller https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Skriv inte användare och lösenord i adressen: de har egna fält.';
+  @override
+  String get catalogAddressInvalid => 'Det här är inte en webbadress.';
+  @override
+  String catalogPasswordTitle(String name) => 'Lösenord för ”$name”';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Den här enheten har inget lösenord för $user än. Det stannar här, i '
+      'systemets säkra lagring.';
 }

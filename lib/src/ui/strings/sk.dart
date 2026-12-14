@@ -5966,4 +5966,73 @@ final class SlovakStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Bez katalógov: Polica drží len knihy samotnej knižnice.';
+  @override
+  String get shelfAddCatalog => 'Pridať katalóg';
+  @override
+  String get shelfNoCatalogs =>
+      'Zatiaľ žiadne katalógy. Pridajte jeden a prehliadajte jeho knihy.';
+  @override
+  String get shelfOfferBody =>
+      'Police obsahuje vaše katalógy a knihy. Zobraziť ju v navigácii?';
+  @override
+  String get catalogEdit => 'Upraviť';
+  @override
+  String get catalogEditTitle => 'Úprava katalógu';
+  @override
+  String get catalogRemove => 'Odstrániť';
+  @override
+  String catalogRemoveTitle(String name) => 'Odstrániť „$name“?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalóg zmizne z knižnice na všetkých zariadeniach a jeho heslo z '
+      'tohto. Už stiahnuté knihy zostanú.';
+  @override
+  String get catalogAddressLabel => 'Adresa katalógu';
+  @override
+  String get catalogName => 'Názov';
+  @override
+  String get catalogPasswordNote =>
+      'Heslo zostáva v tomto zariadení, v zabezpečenom úložisku systému. '
+      'Názov, adresa a používateľ katalógu putujú s knižnicou: ostatné '
+      'zariadenia sa pýtajú len na heslo.';
+  @override
+  String get catalogTry => 'Vyskúšať';
+  @override
+  String get catalogAdd => 'Pridať';
+  @override
+  String get catalogPlainWarning =>
+      'Adresa je http://: heslo aj knihy putujú nešifrované. V domácej sieti '
+      'alebo cez VPN to nevadí.';
+  @override
+  String catalogFound(String title) => 'Katalóg OPDS „$title“.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Katalóg OPDS „$title“. Žiada používateľa a heslo.';
+  @override
+  String get catalogNeedsCredentials => 'Katalóg žiada používateľa a heslo.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalóg tohto používateľa a heslo neprijal.';
+  @override
+  String get catalogNotOpds => 'Adresa odpovedá, ale nie katalógom OPDS.';
+  @override
+  String get catalogNotFound => 'Na tejto adrese nič nie je.';
+  @override
+  String get catalogUnreachable => 'Katalóg sa nepodarilo zastihnúť.';
+  @override
+  String get catalogAddressEmpty => 'Zadajte adresu katalógu.';
+  @override
+  String get catalogAddressScheme =>
+      'Adresa musí začínať http:// alebo https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Používateľa a heslo nepíšte do adresy: majú vlastné polia.';
+  @override
+  String get catalogAddressInvalid => 'Toto nie je webová adresa.';
+  @override
+  String catalogPasswordTitle(String name) => 'Heslo pre „$name“';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Toto zariadenie ešte nemá heslo pre $user. Zostane tu, v zabezpečenom '
+      'úložisku systému.';
 }

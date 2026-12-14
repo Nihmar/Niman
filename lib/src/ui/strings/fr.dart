@@ -6102,4 +6102,80 @@ final class FrenchStrings extends Strings {
   String get featureOffCatalogs =>
       "Pas de catalogues : l'Étagère ne garde que les livres de la "
       'bibliothèque elle-même.';
+  @override
+  String get shelfAddCatalog => 'Ajouter un catalogue';
+  @override
+  String get shelfNoCatalogs =>
+      "Aucun catalogue pour l'instant. Ajoutez-en un pour parcourir ses "
+      'livres.';
+  @override
+  String get shelfOfferBody =>
+      "L'Étagère réunit vos catalogues et vos livres. L'afficher dans la "
+      'navigation ?';
+  @override
+  String get catalogEdit => 'Modifier';
+  @override
+  String get catalogEditTitle => 'Modifier le catalogue';
+  @override
+  String get catalogRemove => 'Retirer';
+  @override
+  String catalogRemoveTitle(String name) => 'Retirer « $name » ?';
+  @override
+  String get catalogRemoveBody =>
+      'Le catalogue est retiré de la bibliothèque sur tous les appareils, et '
+      'son mot de passe de celui-ci. Les livres déjà téléchargés restent.';
+  @override
+  String get catalogAddressLabel => 'Adresse du catalogue';
+  @override
+  String get catalogName => 'Nom';
+  @override
+  String get catalogPasswordNote =>
+      'Le mot de passe reste sur cet appareil, dans le stockage sécurisé du '
+      "système. Le nom, l'adresse et l'utilisateur du catalogue voyagent avec "
+      'la bibliothèque : les autres appareils ne demandent que le mot de '
+      'passe.';
+  @override
+  String get catalogTry => 'Essayer';
+  @override
+  String get catalogAdd => 'Ajouter';
+  @override
+  String get catalogPlainWarning =>
+      "L'adresse est en http:// : le mot de passe et les livres circulent en "
+      "clair. C'est acceptable sur un réseau domestique ou un VPN.";
+  @override
+  String catalogFound(String title) => 'Catalogue OPDS « $title ».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Catalogue OPDS « $title ». Il demande un utilisateur et un mot de '
+      'passe.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Le catalogue demande un utilisateur et un mot de passe.';
+  @override
+  String get catalogCredentialsRefused =>
+      "Le catalogue n'a pas accepté cet utilisateur et ce mot de passe.";
+  @override
+  String get catalogNotOpds =>
+      'Cette adresse répond, mais pas avec un catalogue OPDS.';
+  @override
+  String get catalogNotFound => "Il n'y a rien à cette adresse.";
+  @override
+  String get catalogUnreachable => 'Le catalogue est injoignable.';
+  @override
+  String get catalogAddressEmpty => "Saisissez l'adresse du catalogue.";
+  @override
+  String get catalogAddressScheme =>
+      "L'adresse doit commencer par http:// ou https://.";
+  @override
+  String get catalogAddressCredentials =>
+      "Ne mettez ni utilisateur ni mot de passe dans l'adresse : ils ont "
+      'leurs propres champs.';
+  @override
+  String get catalogAddressInvalid => "Ce n'est pas une adresse web.";
+  @override
+  String catalogPasswordTitle(String name) => 'Mot de passe de « $name »';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      "Cet appareil n'a pas encore de mot de passe pour $user. Il restera "
+      'ici, dans le stockage sécurisé du système.';
 }

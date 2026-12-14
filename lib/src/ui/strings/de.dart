@@ -6056,4 +6056,77 @@ final class GermanStrings extends Strings {
   @override
   String get featureOffCatalogs =>
       'Keine Kataloge: Das Regal zeigt nur die Bücher der Bibliothek selbst.';
+  @override
+  String get shelfAddCatalog => 'Katalog hinzufügen';
+  @override
+  String get shelfNoCatalogs =>
+      'Noch keine Kataloge. Füge einen hinzu, um seine Bücher zu durchsuchen.';
+  @override
+  String get shelfOfferBody =>
+      'Das Regal enthält deine Kataloge und Bücher. In der Navigation '
+      'anzeigen?';
+  @override
+  String get catalogEdit => 'Bearbeiten';
+  @override
+  String get catalogEditTitle => 'Katalog bearbeiten';
+  @override
+  String get catalogRemove => 'Entfernen';
+  @override
+  String catalogRemoveTitle(String name) => '„$name“ entfernen?';
+  @override
+  String get catalogRemoveBody =>
+      'Der Katalog wird auf allen Geräten aus der Bibliothek entfernt, sein '
+      'Passwort von diesem Gerät. Bereits heruntergeladene Bücher bleiben.';
+  @override
+  String get catalogAddressLabel => 'Adresse des Katalogs';
+  @override
+  String get catalogName => 'Name';
+  @override
+  String get catalogPasswordNote =>
+      'Das Passwort bleibt auf diesem Gerät, im sicheren Speicher des '
+      'Systems. Name, Adresse und Benutzer des Katalogs reisen mit der '
+      'Bibliothek: Andere Geräte fragen nur nach dem Passwort.';
+  @override
+  String get catalogTry => 'Testen';
+  @override
+  String get catalogAdd => 'Hinzufügen';
+  @override
+  String get catalogPlainWarning =>
+      'Die Adresse ist http://: Passwort und Bücher werden unverschlüsselt '
+      'übertragen. Im Heimnetz oder über ein VPN ist das in Ordnung.';
+  @override
+  String catalogFound(String title) => 'OPDS-Katalog „$title“.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS-Katalog „$title“. Er verlangt Benutzer und Passwort.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Der Katalog verlangt Benutzer und Passwort.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Der Katalog hat diesen Benutzer und dieses Passwort nicht akzeptiert.';
+  @override
+  String get catalogNotOpds =>
+      'Diese Adresse antwortet, aber nicht mit einem OPDS-Katalog.';
+  @override
+  String get catalogNotFound => 'Unter dieser Adresse ist nichts zu finden.';
+  @override
+  String get catalogUnreachable => 'Der Katalog ist nicht erreichbar.';
+  @override
+  String get catalogAddressEmpty => 'Gib die Adresse des Katalogs ein.';
+  @override
+  String get catalogAddressScheme =>
+      'Die Adresse muss mit http:// oder https:// beginnen.';
+  @override
+  String get catalogAddressCredentials =>
+      'Lass Benutzer und Passwort aus der Adresse weg: Dafür gibt es eigene '
+      'Felder.';
+  @override
+  String get catalogAddressInvalid => 'Das ist keine Webadresse.';
+  @override
+  String catalogPasswordTitle(String name) => 'Passwort für „$name“';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Dieses Gerät hat noch kein Passwort für $user. Es bleibt hier, im '
+      'sicheren Speicher des Systems.';
 }

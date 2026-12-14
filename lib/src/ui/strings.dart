@@ -2967,4 +2967,34 @@ final class AppStrings {
   // Shelf and catalogs (#1523).
   static String get shelfCatalogs => _s.shelfCatalogs;
   static String get featureOffCatalogs => _s.featureOffCatalogs;
+  static String get shelfAddCatalog => _s.shelfAddCatalog;
+  static String get shelfNoCatalogs => _s.shelfNoCatalogs;
+  static String get shelfOfferBody => _s.shelfOfferBody;
+  static String get catalogEdit => _s.catalogEdit;
+  static String get catalogEditTitle => _s.catalogEditTitle;
+  static String get catalogRemove => _s.catalogRemove;
+  static String catalogRemoveTitle(String name) => _s.catalogRemoveTitle(name);
+  static String get catalogRemoveBody => _s.catalogRemoveBody;
+  static String get catalogAddressLabel => _s.catalogAddressLabel;
+  static String get catalogName => _s.catalogName;
+  static String get catalogPasswordNote => _s.catalogPasswordNote;
+  static String get catalogTry => _s.catalogTry;
+  static String get catalogAdd => _s.catalogAdd;
+  static String get catalogPlainWarning => _s.catalogPlainWarning;
+  static String catalogFound(String title) => _s.catalogFound(title);
+  static String catalogFoundAccount(String title) =>
+      _s.catalogFoundAccount(title);
+  static String get catalogNeedsCredentials => _s.catalogNeedsCredentials;
+  static String get catalogCredentialsRefused => _s.catalogCredentialsRefused;
+  static String get catalogNotOpds => _s.catalogNotOpds;
+  static String get catalogNotFound => _s.catalogNotFound;
+  static String get catalogUnreachable => _s.catalogUnreachable;
+  static String get catalogAddressEmpty => _s.catalogAddressEmpty;
+  static String get catalogAddressScheme => _s.catalogAddressScheme;
+  static String get catalogAddressCredentials => _s.catalogAddressCredentials;
+  static String get catalogAddressInvalid => _s.catalogAddressInvalid;
+  static String catalogPasswordTitle(String name) =>
+      _s.catalogPasswordTitle(name);
+  static String catalogPasswordPrompt(String user) =>
+      _s.catalogPasswordPrompt(user);
 }

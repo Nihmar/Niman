@@ -6013,4 +6013,78 @@ final class SpanishStrings extends Strings {
   String get featureOffCatalogs =>
       'Sin catálogos: la Estantería solo guarda los libros de la propia '
       'biblioteca.';
+  @override
+  String get shelfAddCatalog => 'Añadir catálogo';
+  @override
+  String get shelfNoCatalogs =>
+      'Aún no hay catálogos. Añade uno para explorar sus libros.';
+  @override
+  String get shelfOfferBody =>
+      'La Estantería reúne tus catálogos y tus libros. ¿Mostrarla en la '
+      'navegación?';
+  @override
+  String get catalogEdit => 'Editar';
+  @override
+  String get catalogEditTitle => 'Editar catálogo';
+  @override
+  String get catalogRemove => 'Quitar';
+  @override
+  String catalogRemoveTitle(String name) => '¿Quitar «$name»?';
+  @override
+  String get catalogRemoveBody =>
+      'El catálogo se quita de la biblioteca en todos los dispositivos, y su '
+      'contraseña de este. Los libros ya descargados se quedan.';
+  @override
+  String get catalogAddressLabel => 'Dirección del catálogo';
+  @override
+  String get catalogName => 'Nombre';
+  @override
+  String get catalogPasswordNote =>
+      'La contraseña se queda en este dispositivo, en el almacenamiento '
+      'seguro del sistema. El nombre, la dirección y el usuario del catálogo '
+      'viajan con la biblioteca: los demás dispositivos solo piden la '
+      'contraseña.';
+  @override
+  String get catalogTry => 'Probar';
+  @override
+  String get catalogAdd => 'Añadir';
+  @override
+  String get catalogPlainWarning =>
+      'La dirección es http://: la contraseña y los libros viajan sin cifrar. '
+      'Es aceptable en una red doméstica o con una VPN.';
+  @override
+  String catalogFound(String title) => 'Catálogo OPDS «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Catálogo OPDS «$title». Pide usuario y contraseña.';
+  @override
+  String get catalogNeedsCredentials =>
+      'El catálogo pide usuario y contraseña.';
+  @override
+  String get catalogCredentialsRefused =>
+      'El catálogo no ha aceptado este usuario y contraseña.';
+  @override
+  String get catalogNotOpds =>
+      'Esta dirección responde, pero no con un catálogo OPDS.';
+  @override
+  String get catalogNotFound => 'No hay nada en esta dirección.';
+  @override
+  String get catalogUnreachable => 'No se ha podido acceder al catálogo.';
+  @override
+  String get catalogAddressEmpty => 'Escribe la dirección del catálogo.';
+  @override
+  String get catalogAddressScheme =>
+      'La dirección debe empezar por http:// o https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'No pongas el usuario y la contraseña en la dirección: tienen sus '
+      'propios campos.';
+  @override
+  String get catalogAddressInvalid => 'Esto no es una dirección web.';
+  @override
+  String catalogPasswordTitle(String name) => 'Contraseña de «$name»';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Este dispositivo aún no tiene contraseña para $user. Se quedará aquí, '
+      'en el almacenamiento seguro del sistema.';
 }
