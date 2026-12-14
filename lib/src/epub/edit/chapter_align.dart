@@ -27,19 +27,33 @@ enum AlignKind {
 
 /// One block of a text, for alignment: what makes it the same as another,
 /// and its words.
-final class AlignBlock {
+class AlignBlock {
   /// A block whose sameness is [key] and whose words are [words].
   const new(this.key, this.words);
 
   /// A block of [text], its own key.
   factory of(String text, {String? key}) =>
-      AlignBlock(key ?? text, wordsOf(text));
+      AlignBlock.lazy(key ?? text, () => text);
+
+  /// A block whose words are those of the text [text] gives, when they are
+  /// asked for: most blocks are never compared by their words.
+  factory lazy(String key, String Function() text) = _LazyBlock;
 
   /// Two blocks with one key are the same.
   final String key;
 
   /// What the block says, word by word.
   final List<String> words;
+}
+
+final class _LazyBlock extends AlignBlock {
+  new(String key, this._text) : super(key, const <String>[]);
+
+  final String Function() _text;
+  List<String>? _words;
+
+  @override
+  List<String> get words => _words ??= wordsOf(_text());
 }
 
 /// The words of [text]: its runs of letters and digits, in lower case.

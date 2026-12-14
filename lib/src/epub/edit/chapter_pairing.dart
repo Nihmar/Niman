@@ -40,10 +40,16 @@ List<BlockAlign> alignLeaves(
   final oldLeaves = oldDoc.leaves;
   final newLeaves = newDoc.leaves;
   AlignBlock refine(MdReading reading, MdLeaf leaf) =>
-      AlignBlock(reading.shape(leaf), wordsOf(wordsOfLeaf(leaf)));
+      AlignBlock.lazy(reading.shape(leaf), () => wordsOfLeaf(leaf));
   return alignBlocks(
-    [for (final l in oldLeaves) AlignBlock(rawKey(l), wordsOf(wordsOfLeaf(l)))],
-    [for (final l in newLeaves) AlignBlock(rawKey(l), wordsOf(wordsOfLeaf(l)))],
+    [
+      for (final l in oldLeaves)
+        AlignBlock.lazy(rawKey(l), () => wordsOfLeaf(l)),
+    ],
+    [
+      for (final l in newLeaves)
+        AlignBlock.lazy(rawKey(l), () => wordsOfLeaf(l)),
+    ],
     refineOld: (i) => refine(oldShape, oldLeaves[i]),
     refineNew: (j) => refine(newShape, newLeaves[j]),
   );
