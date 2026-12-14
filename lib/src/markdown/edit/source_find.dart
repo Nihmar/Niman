@@ -494,6 +494,18 @@ final class SourceFindController extends ChangeNotifier
         }
       }
     }
+    // A match the note's guard keeps from changing is left as it is (#1535).
+    if (buffer.guard != null) {
+      final kept = [
+        for (var i = 0; i < starts.length; i++)
+          if (buffer.allows(starts[i], ends[i])) i,
+      ];
+      if (kept.length != starts.length) {
+        starts = [for (final i in kept) starts[i]];
+        ends = [for (final i in kept) ends[i]];
+      }
+      if (starts.isEmpty) return;
+    }
     // The caret stays where the writer had it, moved by the matches before
     // it; the note is not scrolled to the first match.
     final was = surface.selection.clampTo(buffer.length);
