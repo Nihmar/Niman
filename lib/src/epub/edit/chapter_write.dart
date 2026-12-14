@@ -28,6 +28,7 @@ import 'package:niman/src/epub/edit/chapter_verify.dart';
 import 'package:niman/src/epub/edit/chapter_words_edit.dart';
 import 'package:niman/src/epub/edit/chapter_write_context.dart';
 import 'package:niman/src/epub/edit/chapter_write_shapes.dart';
+import 'package:niman/src/markdown/inline/link_references.dart';
 import 'package:xml/xml.dart';
 
 /// A chapter written back.
@@ -80,7 +81,17 @@ ChapterWriteBack writeBackChapter(EpubChapterSource source, String edited) {
       lock: source.lock,
     );
   }
-  final c = WriteContext(source, MdDoc(text));
+  final doc = MdDoc(text);
+  if (!doc.leaves.any((l) => l.kind != MdKind.note && l.kind != MdKind.rule)) {
+    throw const ChapterWriteFailure(
+      ChapterFailureReason.emptyChapter,
+      -1,
+      '',
+      'the edit leaves the chapter with no text; chapters are not removed',
+    );
+  }
+  final c = WriteContext(source, doc);
+  _checkReferences(c);
   _pairs(c);
   planRemovals(c);
   planInsertions(c);
@@ -121,6 +132,47 @@ ChapterWriteBack writeBackChapter(EpubChapterSource source, String edited) {
     markdown: written,
     changes: c.changes,
   );
+}
+
+/// A reference to a note the Markdown does not define would be written as
+/// the characters it is: the note was taken out while it is cited, or the
+/// reference is one the user typed.
+void _checkReferences(WriteContext c) {
+  final code = RegExp('`[^`]*`');
+  final reference = RegExp(r'(?<!\\)\[\^([^\]\s]+)\]');
+  void check(String text, int line) {
+    if (!text.contains('[^')) return;
+    for (final match in reference.allMatches(text.replaceAll(code, ''))) {
+      final label = LinkReferences.normalize(match[1]!);
+      if (c.edited.notes.containsKey(label)) continue;
+      final cited = c.old.notes.containsKey(label);
+      throw c.fail(
+        cited
+            ? ChapterFailureReason.noteStillCited
+            : ChapterFailureReason.danglingNote,
+        line,
+        cited
+            ? 'the note ${match[1]} is taken out while it is still cited: '
+                  'take the reference out too'
+            : 'there is no note ${match[1]}',
+      );
+    }
+  }
+
+  for (final leaf in c.edited.leaves) {
+    switch (leaf.kind) {
+      case MdKind.paragraph || MdKind.heading || MdKind.item || MdKind.note:
+        check(leaf.text, leaf.line);
+      case MdKind.table:
+        for (final row in leaf.rows) {
+          for (final cell in row) {
+            check(cell, leaf.line);
+          }
+        }
+      case MdKind.code || MdKind.rule || MdKind.opaque:
+        break;
+    }
+  }
 }
 
 /// The leaves that are in both, the ones that differ made the same.
@@ -165,6 +217,7 @@ ChapterChangeKind _edit(WriteContext c, MdLeaf o, MdLeaf n, Site site) {
         c.oldReading.tokens(o),
         c.newReading.tokens(n),
         n.line,
+        breaksToSpaces: o.kind == MdKind.heading && n.kind == MdKind.paragraph,
       );
       kind = words ?? kind;
       final task = taskEdit(c, o, n, site);
