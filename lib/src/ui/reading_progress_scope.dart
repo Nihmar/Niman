@@ -4,11 +4,9 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/reading/reading_finished.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_progress.dart';
-
-/// How far a file was read is "finished" from here.
-const double readingFinished = 0.98;
 
 /// Reads the progress of the library at [root] for what is under it.
 final class ReadingProgressScope extends StatefulWidget {

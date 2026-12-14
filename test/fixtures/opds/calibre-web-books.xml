@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:dcterms="http://purl.org/dc/terms/">
+  <icon>/static/favicon.ico</icon>
+  <id>urn:uuid:2853dacf-ed79-42f5-8e8a-a7bb3d1ae6a2</id>
+  <updated>2026-12-10T21:15:30.552914+00:00</updated>
+  <link rel="self"
+        href="/opds/new?offset=60"
+        type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation"/>
+  <link rel="start"
+        href="/opds/"
+        type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation"/>
+  <link rel="up"
+        href="/opds/"
+        type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation"/>
+  <link rel="first"
+        href="/opds/new"
+        type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation"/>
+  <link rel="next"
+        title="Next"
+        href="/opds/new?offset=90"
+        type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation"/>
+  <link rel="previous"
+        href="/opds/new?offset=30"
+        type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation"/>
+    <link rel="search"
+      href="/opds/osd"
+      type="application/opensearchdescription+xml"/>
+  <link type="application/atom+xml" rel="search" title="Search" href="/opds/search/{searchTerms}" />
+  <title>Calibre-Web</title>
+  <author>
+    <name>Calibre-Web</name>
+    <uri>https://github.com/janeczku/calibre-web</uri>
+  </author>
+
+  <entry>
+    <title>Project Hail Mary</title>
+    <id>urn:uuid:3c1a5f0e-77d2-4b8a-9d0c-5a1e8b2f6c41</id>
+    <updated>2026-12-10T08:30:00+00:00</updated>
+      <author>
+        <name>Andy Weir</name>
+      </author>
+      <publisher>
+        <name>Ballantine Books</name>
+      </publisher>
+    <published>2021-05-04T00:00:00+00:00</published>
+      <dcterms:language>eng</dcterms:language>
+    <category scheme="http://www.bisg.org/standards/bisac_subject/index.html"
+              term="Science Fiction"
+              label="Science Fiction"/>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">
+      RATING: ★★★★<br/>
+    TAGS: Science Fiction<br/>
+        <p>A lone astronaut must save the earth from disaster.</p>
+    </div></content>
+    <link type="image/jpeg" href="/opds/cover/41" rel="http://opds-spec.org/image"/>
+    <link type="image/jpeg" href="/opds/cover/41" rel="http://opds-spec.org/image/thumbnail"/>
+    <link rel="http://opds-spec.org/acquisition" href="/opds/download/41/epub/"
+          length="2210872" title="EPUB" mtime="2026-12-10T08:30:00+00:00" type="application/epub+zip"/>
+    <link rel="http://opds-spec.org/acquisition" href="/opds/download/41/kepub/"
+          length="2310872" title="KEPUB" mtime="2026-12-10T08:30:00+00:00" type="application/epub+zip"/>
+    <link rel="http://opds-spec.org/acquisition" href="/opds/download/41/azw3/"
+          length="3010872" title="AZW3" mtime="2026-12-10T08:30:00+00:00" type="application/x-mobipocket-ebook"/>
+  </entry>
+  <entry>
+    <title>Watchmen</title>
+    <id>urn:uuid:8e2d4c61-0b9a-4f37-a1d5-6c7b9e0f3a52</id>
+    <updated>2026-12-09T19:12:45+00:00</updated>
+      <author>
+        <name>Alan Moore</name>
+      </author>
+      <author>
+        <name>Dave Gibbons</name>
+      </author>
+    <published>1987-09-01T00:00:00+00:00</published>
+      <dcterms:language>eng</dcterms:language>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">
+    SERIES: Watchmen [1.00]<br/>
+    </div></content>
+    <link type="image/jpeg" href="/opds/cover/40" rel="http://opds-spec.org/image"/>
+    <link type="image/jpeg" href="/opds/cover/40" rel="http://opds-spec.org/image/thumbnail"/>
+    <link rel="http://opds-spec.org/acquisition" href="/opds/download/40/cbz/"
+          length="161002845" title="CBZ" mtime="2026-12-09T19:12:45+00:00" type="application/x-cbz"/>
+    <link rel="http://opds-spec.org/acquisition" href="/opds/download/40/cbr/"
+          length="160884201" title="CBR" mtime="2026-12-09T19:12:45+00:00" type="application/x-cbr"/>
+  </entry>
+  <entry>
+    <title>Treatise on Light</title>
+    <id>urn:uuid:7a6f1d90-2c33-4e5b-8f48-d09e1b7a2c63</id>
+    <updated>2026-12-09T07:01:10+00:00</updated>
+      <author>
+        <name>Christiaan Huygens</name>
+      </author>
+    <published>1690-01-01T00:00:00+00:00</published>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml">
+    </div></content>
+    <link rel="http://opds-spec.org/acquisition" href="/opds/download/39/pdf/"
+          length="9120344" title="PDF" mtime="2026-12-09T07:01:10+00:00" type="application/pdf"/>
+    <link rel="http://opds-spec.org/acquisition" href="/opds/download/39/fb2/"
+          length="1120344" title="FB2" mtime="2026-12-09T07:01:10+00:00" type="application/fb2+zip"/>
+  </entry>
+</feed>
