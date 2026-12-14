@@ -402,12 +402,21 @@ void main() {
 
     test('are made on first use, and the folder is looked for then', () async {
       expect(pagesAsked, 0);
-      final comic = await books.readOnline(onPages(), pageServer.entry());
+      // A catalog of the library: what is read from is the one it has now.
+      final catalog = await catalogs.add(
+        CatalogFound(
+          address: CatalogAddress.parse(pageServer.catalog.toString()),
+          title: 'comics',
+          credentialsNeeded: false,
+          searchable: false,
+        ),
+      );
+      final comic = await books.readOnline(catalog, pageServer.entry());
       expect(pagesAsked, 1);
       await comic.page(0, width: 256).timeout(_ceiling);
       await comic.kept;
       expect(kept(), hasLength(1));
-      final other = await books.readOnline(onPages(), pageServer.entry());
+      final other = await books.readOnline(catalog, pageServer.entry());
       expect(pagesAsked, 1);
       expect(other.id, isNot(comic.id));
     });
