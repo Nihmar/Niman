@@ -8,6 +8,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
+import 'package:niman/src/db/index_columns.dart';
 import 'package:niman/src/db/killable_note_read.dart';
 import 'package:niman/src/db/read_cancel.dart';
 import 'package:niman/src/editor/outline.dart';
@@ -30,6 +31,7 @@ final class NoteContent {
     required this.rel,
     required this.sha256,
     required this.text,
+    required this.columns,
     required this.title,
     required this.frontmatterTags,
     required this.inlineTags,
@@ -50,8 +52,11 @@ final class NoteContent {
   /// Content sha256 (hex).
   final String sha256;
 
-  /// The full note text (FTS `body` copy).
+  /// The full note text.
   final String text;
+
+  /// What the word index's columns are fed for the note (#1507).
+  final IndexColumns columns;
 
   /// The search title: frontmatter `title`, else the filename without
   /// `.md` (case preserved).
@@ -254,11 +259,20 @@ NoteContent _extractContent(
   final scan = BlockScanner(buffer).index;
   references ??= noteReferencesOfBuffer(buffer, blocks: scan.blocks);
   final fm = parseFrontmatter(text);
+  final title = fm?.title ?? _titleFromName(rel);
+  final headings = outlineOfBlocks(scan, buffer.lineAt);
   return NoteContent(
     rel: rel,
     sha256: sha,
     text: text,
-    title: fm?.title ?? _titleFromName(rel),
+    columns: IndexColumns.of(
+      title: title,
+      aliases: fm?.aliases ?? const [],
+      headings: headings,
+      tags: [...?fm?.tags, ...references.tags],
+      text: text,
+    ),
+    title: title,
     frontmatterTags: fm?.tags ?? const [],
     inlineTags: references.tags,
     aliases: fm?.aliases ?? const [],
@@ -266,7 +280,7 @@ NoteContent _extractContent(
     embeds: references.embeds,
     // The headings come off the scan the pass already made (the outline's own
     // reading, `outlineOfBlocks`), the block ids off the lines.
-    headings: outlineOfBlocks(scan, buffer.lineAt),
+    headings: headings,
     blocks: blockAnchorsOfText(text),
     fields: fm?.fields ?? const {},
     date: fm?.date,

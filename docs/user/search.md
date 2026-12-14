@@ -1,6 +1,6 @@
 # Search
 
-Full-text search across titles and bodies, with filters on tags, fields, folders, dates and links that combine with the words, powered by SQLite FTS5.
+Full-text search across titles, aliases, headings, tags and text, with filters on tags, fields, folders, dates and links that combine with the words, powered by SQLite FTS5.
 
 Search is one of the [Features](features.md). Switched off, there is no search screen or command; the index is still kept, so switching it on again is instant.
 
@@ -92,6 +92,11 @@ notes behind it. While it does, the tree's footer counts the notes read
 note* say that what they list may be incomplete. The tree's titles and pins
 fill in as the notes are read.
 
+An update that changes what the index keeps — the weighted columns below were
+one — has the library read once more on its first start, the same way and with
+the same footer line; the library is usable meanwhile, and Search answers from
+what has been read.
+
 ## The search box
 
 One box takes words and filters together. Type words and they are looked for;
@@ -119,7 +124,8 @@ text.
 Words, filters, exclusions and phrases go together in any order:
 `#work in:Projects status:draft -old "agenda item" plan`.
 
-**Words.** Every word has to be there, in the title or the text. The last
+**Words.** Every word has to be there, in the title, an alias, a heading, a
+tag or the text. The last
 word you type also matches the words that start with it, so the search
 grows as you type: `budg` finds *budget*. A word with anything after it is
 complete, and is looked for whole. Accents and case do not matter: `perche`
@@ -351,8 +357,9 @@ With words in the box the best match comes first. What counts, from the most:
 - a note whose whole title, file name or alias is what you typed goes first,
   whatever its text says (accents, capitals and dashes aside: `caffe del
   mattino` is `Caffè-del-mattino`);
-- a word in the title counts ten times one in the text, and a rare word more
-  than a common one;
+- a word counts by where it stands: in the title ten times what it counts in
+  the text, in an alias eight, in a heading four, in a tag three; and a rare
+  word counts more than a common one;
 - between notes about as good, the one with your words close together, the
   one modified lately and the one many notes link to come a little higher.
 

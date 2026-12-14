@@ -2,11 +2,14 @@
 
 Phase 2 of the search rework (#1511) changes the shape of the word index once,
 so the index is rebuilt once: one schema bump (`IndexDatabase.schemaVersion`
-13 → 14, whose `onUpgrade` already drops every table and lets the next full
-scan fill them). This page is the design; the libraries it needs are written
-and tested, and **nothing is wired**: the indexer and the query compiler wait
-for phase 1 (the new query language, #1502), which owns the code that builds
-the MATCH expression.
+13 → 14, whose `onUpgrade` drops every table and lets the next full scan fill
+them). This page is the design, and says at each part whether it is built:
+
+- **Built, #1507:** the five weighted columns of `notes_fts`, the weights in
+  one place (`lib/src/db/notes_fts.dart`), every reader of the table.
+- **Not wired yet, #1508 and #1509:** the stem table and the CJK bigrams. The
+  libraries they need are written and tested, and wait for the issues that
+  wire them.
 
 What exists in `lib/src/search/tokens/`, each held by tests to SQLite itself:
 
@@ -369,15 +372,15 @@ rewrite one column: the note is read again). A change of the library's
 languages offers the rescan; the stemmers' algorithm changing is another
 schema bump.
 
-## What wiring needs (not done)
+## What wiring needs
 
-- `_createFts` (+ a `_createStemsFts`), the `INSERT INTO notes_fts (rowid, title,
-  body)` in `IndexContentStore._writeContentRow`, `NoteDao`'s delete,
-  `schemaVersion`, `_allTables`.
-- The two `bm25(notes_fts, 10.0, 1.0)` — `search_repo` and
-  `unlinked_mention_reader` — are positional: they move to the new weights
-  together. `note_finder`'s `title : (…)` filter keeps its meaning (and gains
-  the title's bigrams for free); `replace.dart` matches without ranking.
+- **Done in #1507.** `createNotesFts` (`lib/src/db/notes_fts.dart`), the insert
+  of `IndexContentStore._writeContentRow` (five columns, made on the read
+  isolate by `IndexColumns`), `schemaVersion` 14. The two `bm25` calls — the
+  search's and the unlinked mentions' — were positional and took the old
+  weights; both now read `notesBm25`, and a test fails a `bm25(` literal
+  anywhere else in `lib/`. `note_finder`'s `title : (…)` filter keeps its
+  meaning; `replace.dart` matches without ranking and never reads a column.
 - The query compiler of phase 1 emits the expressions above and the ranking
   statement; `canSearchQuery`'s two-character floor learns that one CJK
   character is a word.

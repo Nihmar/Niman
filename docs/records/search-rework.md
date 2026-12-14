@@ -367,6 +367,47 @@ Built on the grammar, as decided: none of the three has a mechanism of its own.
   (`search/search_lists.dart`), the entry is `search/saved_search.dart`. The
   strings are seven in all 37 locales.
 
+## Weighted columns (#1507)
+
+The first of the three issues of phase 2 (the index changes once, schema 13 →
+14, so a library is read once more). Design: [index-v2](../design/search/index-v2.md).
+
+- **Five columns.** `notes_fts(title, aliases, headings, tags, body)`, weights
+  10, 8, 4, 3, 1. The columns are made where the note is parsed, on the read
+  isolate (`IndexColumns`): the title as it was, the aliases and headings one
+  to a line, the tags (frontmatter and inline, each once) as words, and the
+  text, which still holds its headings. The writer on the main isolate binds
+  five strings.
+- **One place for the weights.** `lib/src/db/notes_fts.dart` holds the column
+  names, the weights, the `bm25(...)` expression and the table's `CREATE`.
+  There were two positional `bm25(notes_fts, 10.0, 1.0)` calls (the search and
+  the unlinked mentions) that a new column would have left on the old weights;
+  both read `notesBm25` now, and `test/unit/index_columns_test.dart` fails any
+  `bm25(` literal in `lib/` outside that file.
+- **Order of the columns in a ranking.** The same word alone in the title, an
+  alias, a heading, a tag and the text of five notes of a library of forty
+  more comes back in that order, title first (`index_columns_test`).
+- **What did not change.** `note_finder`'s `title : (…)` filter is a column
+  filter and means the same; the exact-name rule of #1506 looks a name up in
+  `note_stems` and the `title` field, not in the word index, so an alias is
+  found first as before, now also through its column; Contains reads the
+  `body` column and the retry inside words the whole row, as before.
+- **Cost, measured** (`test/perf/index_v2_scan_test.dart`: real Italian notes of
+  about 2.3 KB with a title, aliases on a quarter, two tags and two headings,
+  written to disk and scanned into a file by the indexer, 20 000 notes, 47.0 MB
+  of text, the JIT VM `flutter test` runs):
+
+  | | schema 13 (`title`, `body`) | schema 14 (five columns) |
+  |---|---|---|
+  | first scan | 80.0 s (4.0 ms a note) | 79.7 s (4.0 ms a note) |
+  | index file | 93.7 MB (2.00 bytes a byte of text) | 95.7 MB (2.04) |
+
+  The same words in more columns: the file grows 2 %, the scan not at all. The
+  scan is read, parse and write of the notes, not the full-text insert. For a
+  million notes of the same size the file is about 4.8 GB and the first scan
+  about 66 minutes at this rate, JIT, with the disk of a laptop; that is a
+  figure to read as a rate, not measured at that size.
+
 ## Open
 
 - Nothing has been tried on a device: the chips, the Filters menu and the

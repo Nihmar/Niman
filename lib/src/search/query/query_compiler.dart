@@ -6,9 +6,10 @@
 /// are all words. The filters are conditions on `notes`
 /// (`query_filter_sql.dart`). A query of filters has no `MATCH` and lists the
 /// notes in path order; a query with words ranks them (`ranked_notes.dart`)
-/// from their bm25, the title ten times the body.
+/// from their bm25, weighted by column (`db/notes_fts.dart`).
 library;
 
+import 'package:niman/src/db/notes_fts.dart';
 import 'package:niman/src/search/query/query_filter_sql.dart';
 import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
@@ -104,7 +105,7 @@ final class CompiledQuery {
     final conditions = _where(args);
     return (
       sql:
-          'SELECT notes.id, bm25(notes_fts, 10.0, 1.0) AS score '
+          'SELECT notes.id, $notesBm25 AS score '
           'FROM notes_fts JOIN notes ON notes.id = notes_fts.rowid '
           'WHERE notes_fts MATCH $matchRef$bound$conditions '
           'ORDER BY score LIMIT ${args.add(limit)}',

@@ -3,8 +3,9 @@
 ///
 /// The query is a parsed `SearchQuery` compiled to SQL (`search/query/`): the
 /// typed text is never passed to the engine raw. Ranking is
-/// `bm25(notes_fts, 10.0, 1.0)` (title weighted ten times the body, lower is
-/// better); a query of filters alone lists its notes in path order.
+/// `bm25` weighted by column (`db/notes_fts.dart`: title, aliases, headings and
+/// tags above the body, lower is better); a query of filters alone lists its
+/// notes in path order.
 ///
 /// The index keeps no copy of the text (`IndexDatabase`), so what is read
 /// out of a note — a word result's best passage (`passage_reader.dart`), a

@@ -12,6 +12,7 @@ import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_note_content.dart';
 import 'package:niman/src/db/index_scan.dart';
+import 'package:niman/src/db/notes_fts.dart';
 import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
@@ -214,7 +215,7 @@ final class IndexContentStore {
     return true;
   }
 
-  /// Writes the content-derived rows — `notes_fts` (title + body copy),
+  /// Writes the content-derived rows — `notes_fts` (its five columns),
   /// `note_tags` (+ the `tags` table) and the resolved `note_links` edges
   /// — for changed notes. Runs after the notes rows of the batch are
   /// written, so links pointing at notes indexed later in the same walk
@@ -348,7 +349,7 @@ final class IndexContentStore {
       c.links.any(_dependsOnLocation) || c.embeds.any(_dependsOnLocation);
 
   /// The content-derived rows of one note within a chunk transaction:
-  /// FTS (title + body copy), file + alias stems, tags, and the resolved
+  /// FTS (its five columns), file + alias stems, tags, and the resolved
   /// link edges from the batched resolution map (or the caller's pending
   /// sink, when it defers them).
   Future<void> _writeContentRow(
@@ -361,9 +362,18 @@ final class IndexContentStore {
       'DELETE FROM notes_fts WHERE rowid = ?',
       <Object?>[row.id],
     );
+    final columns = c.columns;
     await _db.customStatement(
-      'INSERT INTO notes_fts (rowid, title, body) VALUES (?, ?, ?)',
-      <Object?>[row.id, c.title, c.text],
+      'INSERT INTO notes_fts (rowid, ${notesFtsColumns.join(', ')}) '
+      'VALUES (?, ?, ?, ?, ?, ?)',
+      <Object?>[
+        row.id,
+        columns.title,
+        columns.aliases,
+        columns.headings,
+        columns.tags,
+        columns.body,
+      ],
     );
     // The file stem (and the alias stems) are content-derived too: a
     // v7-era restore has no stems at all, so the content pass rebuilds
