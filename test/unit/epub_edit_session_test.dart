@@ -77,6 +77,33 @@ void main() {
       s.dispose();
     });
 
+    test(
+      'its pictures are extracted, named as the chapter names them',
+      () async {
+        writeTestEpub(
+          p.join(dir.path, 'novel.epub'),
+          files: {
+            'OEBPS/images/a.png': const [137, 80, 78, 71, 13, 10, 26, 10],
+          },
+          chapters: [
+            (
+              path: 'one.xhtml',
+              body: '<p>Look:</p><p><img src="images/a.png" alt="A"/></p>',
+            ),
+            (path: 'two.xhtml', body: '<p>Two.</p>'),
+          ],
+        );
+        final s = session();
+        final editing = await s.open(_one);
+        expect(editing.text, contains('![A](<images/a.png>)'));
+        final file = editing.chapter.pictures['images/a.png'];
+        expect(file, isNotNull);
+        expect(File(file!).existsSync(), isTrue);
+        expect(File(file).readAsBytesSync(), hasLength(8));
+        s.dispose();
+      },
+    );
+
     test('the locked block cannot be edited, the rest can', () async {
       book();
       final s = session();

@@ -23,6 +23,14 @@ import 'package:path/path.dart' as p;
 
 import '../fakes/epub_builder.dart';
 
+/// A few frames, in place of `pumpAndSettle`: the editor's caret blinks for
+/// ever, and a frame is always scheduled.
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
 void main() {
   late Directory dir;
   late Directory device;
@@ -72,14 +80,22 @@ void main() {
         ),
       );
 
-  /// Real time: the book is read, checked and its draft read on isolates.
+  /// Real time: the book is read, checked and its draft read on isolates,
+  /// and what they answer is handled by the next frame.
   Future<void> until(WidgetTester tester, bool Function() done) async {
-    await tester.runAsync(() async {
-      for (var i = 0; i < 300 && !done(); i++) {
-        await Future<void>.delayed(const Duration(milliseconds: 20));
-      }
-    });
-    await tester.pumpAndSettle();
+    for (var i = 0; i < 300 && !done(); i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    await settle(tester);
+  }
+
+  /// The draft files this device holds.
+  List<FileSystemEntity> kept() {
+    final folder = Directory(p.join(device.path, EpubDrafts.folderName));
+    return folder.existsSync() ? folder.listSync() : const [];
   }
 
   EpubPaneState paneState(WidgetTester tester) =>
@@ -106,7 +122,7 @@ void main() {
 
   Future<void> openSheet(WidgetTester tester) async {
     await tester.tap(find.byKey(const Key('epub-more-button')));
-    await tester.pumpAndSettle();
+    await settle(tester);
   }
 
   Future<EpubEditorState> editor(WidgetTester tester) async {
@@ -123,7 +139,7 @@ void main() {
   Future<EpubEditorState> startEditing(WidgetTester tester) async {
     await openSheet(tester);
     await tester.tap(find.byKey(const Key('epub-book-edit')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     return editor(tester);
   }
 
@@ -209,7 +225,7 @@ void main() {
       );
       expect(save.onPressed, isNull);
       await tester.tap(find.text(AppStrings.noteModeRead));
-      await tester.pumpAndSettle();
+      await settle(tester);
       expect(find.byType(EpubEditor), findsNothing);
       expect(reading.editing, isFalse);
     });
@@ -248,8 +264,8 @@ void main() {
       await tester.runAsync(() => state.edit.begin(line: line));
       final at = await editor(tester);
       expect(at.file, endsWith('one.xhtml'));
-      await tester.tap(find.byKey(const Key('epub-edit-mode')).first);
-      await tester.pumpAndSettle();
+      await tester.tap(find.text(AppStrings.noteModeRead));
+      await settle(tester);
       expect(state.edit.editing, isFalse);
     });
 
@@ -261,9 +277,9 @@ void main() {
       final at = await startEditing(tester);
       at.editing!.surface.replaceRange(0, 0, 'Prologue. ');
       await tester.tap(find.byKey(const Key('epub-edit-more')));
-      await tester.pumpAndSettle();
+      await settle(tester);
       await tester.tap(find.byKey(const Key('epub-edit-next')));
-      await tester.pumpAndSettle();
+      await settle(tester);
       await until(
         tester,
         () =>
@@ -281,7 +297,7 @@ void main() {
       );
       final two = tester.state<EpubEditorState>(find.byType(EpubEditor));
       two.editing!.surface.replaceRange(0, 0, 'Part two. ');
-      await tester.runAsync(() => state.edit.session!.settle());
+      await until(tester, () => state.edit.session!.changedParagraphs == 2);
       expect(state.edit.session!.changedParagraphs, 2);
     });
   });
@@ -293,9 +309,7 @@ void main() {
       final at = await startEditing(tester);
       at.editing!.surface.replaceRange(0, 0, 'Prologue. ');
       await tester.tap(find.text(AppStrings.noteModeRead));
-      await tester.pumpAndSettle();
-      await tester.runAsync(() => state.edit.session!.settle());
-      await tester.pump();
+      await until(tester, () => state.edit.session!.changedParagraphs == 1);
       expect(find.byKey(const Key('epub-edit-strip')), findsOneWidget);
       expect(find.text(AppStrings.epubEditStrip(1)), findsOneWidget);
     });
@@ -307,7 +321,7 @@ void main() {
       final state = await open(tester, file.path);
       final at = await startEditing(tester);
       at.editing!.surface.replaceRange(0, 0, 'Prologue. ');
-      await tester.runAsync(() => state.edit.session!.settle());
+      await until(tester, () => kept().isNotEmpty);
       // The app is closed: the pane goes.
       await tester.pumpWidget(const SizedBox());
       await tester.runAsync(
@@ -317,7 +331,7 @@ void main() {
       await until(tester, () => again.edit.session != null);
       expect(find.text(AppStrings.epubEditStrip(1)), findsOneWidget);
       await tester.tap(find.byKey(const Key('epub-edit-continue')));
-      await tester.pumpAndSettle();
+      await settle(tester);
       final back = await editor(tester);
       expect(back.editing!.text, startsWith('Prologue. '));
       expect(back.editing!.restored, isTrue);
@@ -329,21 +343,18 @@ void main() {
       final at = await startEditing(tester);
       at.editing!.surface.replaceRange(0, 0, 'Prologue. ');
       await tester.tap(find.text(AppStrings.noteModeRead));
-      await tester.pumpAndSettle();
-      await tester.runAsync(() => state.edit.session!.settle());
-      await tester.pump();
+      await until(tester, () => kept().isNotEmpty);
       await tester.tap(find.byKey(const Key('epub-edit-discard')));
-      await tester.pumpAndSettle();
+      await settle(tester);
       await tester.tap(find.byKey(const Key('epub-edit-discard-confirm')));
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 300)),
+      await until(
+        tester,
+        () =>
+            kept().isEmpty &&
+            !tester.any(find.byKey(const Key('epub-edit-strip'))),
       );
-      await tester.pumpAndSettle();
       expect(find.byKey(const Key('epub-edit-strip')), findsNothing);
-      expect(
-        Directory(p.join(device.path, EpubDrafts.folderName)).listSync(),
-        isEmpty,
-      );
+      expect(kept(), isEmpty);
     });
   });
 }

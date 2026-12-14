@@ -75,7 +75,6 @@ final class EpubEditor extends StatefulWidget {
 final class EpubEditorState extends State<EpubEditor> {
   final EpubEditNotice _notice = EpubEditNotice();
   final FocusNode _focus = FocusNode(debugLabel: 'epub editor');
-  final ScrollController _scroll = ScrollController();
   final ValueNotifier<Set<ToolbarItem>> _active = ValueNotifier({});
   late final SourceFindController _find = SourceFindController(
     surface: () => _editing?.surface,
@@ -118,7 +117,6 @@ final class EpubEditorState extends State<EpubEditor> {
     _find.dispose();
     _notice.dispose();
     _focus.dispose();
-    _scroll.dispose();
     _active.dispose();
     super.dispose();
   }
@@ -411,7 +409,6 @@ final class EpubEditorState extends State<EpubEditor> {
           column: widget.column,
           showLineNumbers: false,
           focusNode: _focus,
-          controller: _scroll,
           autofocus: true,
           paragraphKeys: true,
           spellCheck: spell,

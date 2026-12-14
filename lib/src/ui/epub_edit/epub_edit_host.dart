@@ -246,6 +246,7 @@ final class EpubEditHost extends ChangeNotifier {
       return reader;
     }
     return Stack(
+      fit: StackFit.expand,
       children: [
         Offstage(child: reader),
         Positioned.fill(

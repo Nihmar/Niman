@@ -235,10 +235,10 @@ final class EpubPaneState extends State<EpubPane> {
   void dispose() {
     _keeper.detach();
     EpubLooks.revision.removeListener(_onLook);
+    _controls.removeListener(_onControls);
     _edit
       ..removeListener(_onEdit)
       ..dispose();
-    _controls.removeListener(_onControls);
     // A book closed in full screen takes the window out with it.
     _controls
       ..release()

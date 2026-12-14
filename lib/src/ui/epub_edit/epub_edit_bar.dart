@@ -115,8 +115,15 @@ final class EpubEditBar extends StatelessWidget {
   /// Whether the bar is a phone's: a close button, the pill and Save.
   final bool compact;
 
+  /// The width from which the bar says how much is changed, beside Save.
+  static const double roomyWidth = 860;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => _bar(context, box.maxWidth >= roomyWidth),
+  );
+
+  Widget _bar(BuildContext context, bool roomy) {
     final theme = Theme.of(context);
     final pill = SegmentedButton<bool>(
       key: const Key('epub-edit-mode'),
@@ -167,12 +174,15 @@ final class EpubEditBar extends StatelessWidget {
                 Expanded(child: toolbar!),
               ] else
                 const Spacer(),
-              if (!compact) ...[
+              if (!compact && roomy) ...[
                 const SizedBox(width: 12),
-                Flexible(flex: 0, child: status),
+                SizedBox(width: 200, child: status),
               ],
               const SizedBox(width: 12),
-              save,
+              Tooltip(
+                message: AppStrings.epubEditChanged(changed),
+                child: save,
+              ),
             ],
           ),
         ),

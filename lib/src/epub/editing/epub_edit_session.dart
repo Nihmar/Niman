@@ -114,6 +114,10 @@ final class EpubEditSession extends ChangeNotifier {
   Future<void> _writing = Future<void>.value();
   bool _disposed = false;
 
+  /// Bumped when the changes are thrown away: a count still being worked out
+  /// is of changes that are gone.
+  int _epoch = 0;
+
   /// The book as it was when its first chapter was read: what a save checks
   /// the file against.
   DiskStamp? get stamp => _stamp;
@@ -142,12 +146,17 @@ final class EpubEditSession extends ChangeNotifier {
   /// The chapter once open is the same one every time it is asked for.
   ///
   /// Throws [ChapterOpenException].
-  Future<ChapterEditing> open(String file) {
+  Future<ChapterEditing> open(String file) async {
     final done = _open[file];
-    if (done != null) return Future<ChapterEditing>.value(done);
-    return _opening[file] ??= _load(file).whenComplete(() {
-      _opening.remove(file);
-    });
+    if (done != null) return done;
+    final pending = _opening[file];
+    if (pending != null) return await pending;
+    final loading = _opening[file] = _load(file);
+    try {
+      return await loading;
+    } finally {
+      unawaited(_opening.remove(file));
+    }
   }
 
   Future<ChapterEditing> _load(String file) async {
@@ -220,14 +229,17 @@ final class EpubEditSession extends ChangeNotifier {
     _timer?.cancel();
     _timer = null;
     if (_disposed) return;
-    for (final entry in _open.entries) {
+    final epoch = _epoch;
+    for (final entry in [..._open.entries]) {
       final editing = entry.value;
       if (_countedAt[entry.key] == editing.buffer.revision) continue;
       _countedAt[entry.key] = editing.buffer.revision;
-      _counts[entry.key] = await changedParagraphsInBackground(
+      final count = await changedParagraphsInBackground(
         editing.chapter.markdown,
         editing.text,
       );
+      if (epoch != _epoch) return;
+      _counts[entry.key] = count;
     }
     _notify();
     await _keep();
@@ -282,18 +294,12 @@ final class EpubEditSession extends ChangeNotifier {
     _notify();
   }
 
-  /// Throws every change away: the draft goes, and the chapters open go back
-  /// to what the book has.
+  /// Throws every change away: the draft goes, and the chapters are read again
+  /// from the book when they are next opened.
   Future<void> discard() async {
     _timer?.cancel();
     _timer = null;
-    for (final editing in _open.values) {
-      editing.surface.replaceRange(
-        0,
-        editing.buffer.length,
-        editing.chapter.markdown,
-      );
-    }
+    _epoch++;
     _open.clear();
     _counts.clear();
     _countedAt.clear();
