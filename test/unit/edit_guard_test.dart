@@ -2,19 +2,22 @@
 // before every edit, the blank lines round a locked block are guarded with
 // it, and the guard follows the lines as the text above them changes.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/editing/locked_lines.dart';
 import 'package:niman/src/markdown/edit/edit_history.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 
+const ChapterLock _table = ChapterLock(ChapterLockReason.mergedCells);
+
 const String _text =
     'first\n\nsecond\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\nlast\n';
 
-({SourceBuffer buffer, LockedLines guard, List<String> told}) _make() {
+({SourceBuffer buffer, LockedLines guard, List<ChapterLock> told}) _make() {
   final buffer = SourceBuffer.fromText(_text);
-  final told = <String>[];
+  final told = <ChapterLock>[];
   final guard = LockedLines(
-    blocks: [(first: 4, last: 6, reason: 'a table')],
+    blocks: [(first: 4, last: 6, lock: _table)],
     isBlank: (line) => buffer.lineAt(line).isEmpty,
     lineCount: buffer.lineCount,
     onRefused: told.add,
@@ -32,7 +35,7 @@ void main() {
     final locked = buffer.insert(buffer.offsetOfLine(4) + 2, 'X');
     expect(locked.refused, isTrue);
     expect(buffer.lineAt(4), '| a | b |');
-    expect(told, ['a table']);
+    expect(told, [_table]);
   });
 
   test('the edges of a locked block are guarded, the next block is free', () {
@@ -63,12 +66,12 @@ void main() {
     final (:buffer, :guard, :told) = _make();
     buffer.insert(buffer.offsetOfLine(2), 'a\nb\n');
     expect(guard.lockOf(4), isNull);
-    expect(guard.lockOf(6), 'a table');
-    expect(guard.lockOf(8), 'a table');
+    expect(guard.lockOf(6), _table);
+    expect(guard.lockOf(8), _table);
     expect(guard.opensBlock(6), isTrue);
     expect(buffer.insert(buffer.offsetOfLine(6) + 1, 'X').refused, isTrue);
     buffer.delete(buffer.offsetOfLine(0), buffer.offsetOfLine(3));
-    expect(guard.lockOf(3), 'a table');
+    expect(guard.lockOf(3), _table);
     expect(buffer.lineAt(3), '| a | b |');
   });
 

@@ -383,6 +383,45 @@ final class AppStrings {
       _s.epubEditEditorLabel(chapter);
   static String get epubEditLineBreak => _s.epubEditLineBreak;
   static String get epubEditNewParagraph => _s.epubEditNewParagraph;
+  static String get epubLockBytes => _s.epubLockBytes;
+  static String get epubLockNotXml => _s.epubLockNotXml;
+  static String get epubLockNoBody => _s.epubLockNoBody;
+  static String get epubLockNotTraced => _s.epubLockNotTraced;
+  static String get epubLockSeveralElements => _s.epubLockSeveralElements;
+  static String get epubLockMergedCells => _s.epubLockMergedCells;
+  static String get epubLockNestedTable => _s.epubLockNestedTable;
+  static String get epubLockUnevenRows => _s.epubLockUnevenRows;
+  static String get epubLockSvg => _s.epubLockSvg;
+  static String get epubLockFormula => _s.epubLockFormula;
+  static String get epubLockForeign => _s.epubLockForeign;
+  static String get epubLockMissingPicture => _s.epubLockMissingPicture;
+  static String get epubLockCode => _s.epubLockCode;
+  static String get epubLockTerm => _s.epubLockTerm;
+  static String get epubLockCallout => _s.epubLockCallout;
+  static String get epubLockTextAfterList => _s.epubLockTextAfterList;
+  static String get epubLockFrontMatter => _s.epubLockFrontMatter;
+  static String get epubLockHtmlBlock => _s.epubLockHtmlBlock;
+  static String get epubLockLinkDefinition => _s.epubLockLinkDefinition;
+  static String get epubLockColumns => _s.epubLockColumns;
+  static String get epubLockAppBlock => _s.epubLockAppBlock;
+  static String get epubLockContents => _s.epubLockContents;
+  static String epubFailNotStorable(String what) =>
+      _s.epubFailNotStorable(what);
+  static String get epubFailNoteAdded => _s.epubFailNoteAdded;
+  static String get epubFailNoteStillCited => _s.epubFailNoteStillCited;
+  static String get epubFailDanglingNote => _s.epubFailDanglingNote;
+  static String get epubFailTableColumns => _s.epubFailTableColumns;
+  static String get epubFailTableAlignment => _s.epubFailTableAlignment;
+  static String get epubFailTaskBox => _s.epubFailTaskBox;
+  static String get epubFailKindChange => _s.epubFailKindChange;
+  static String get epubFailNoPlace => _s.epubFailNoPlace;
+  static String get epubFailFormatting => _s.epubFailFormatting;
+  static String get epubFailRunsMerge => _s.epubFailRunsMerge;
+  static String get epubFailItemShape => _s.epubFailItemShape;
+  static String get epubFailEmptyChapter => _s.epubFailEmptyChapter;
+  static String get epubFailUnreadable => _s.epubFailUnreadable;
+  static String get epubFailMismatch => _s.epubFailMismatch;
+  static String get epubFailMalformed => _s.epubFailMalformed;
 
   /// The clock and the battery in full screen (#1414).
   static String get epubStatusClockTitle => _s.epubStatusClockTitle;

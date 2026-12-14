@@ -2,17 +2,17 @@
 /// the lines it may not change, the words it changed, and its undo history.
 library;
 
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/editing/chapter_load.dart';
 import 'package:niman/src/epub/editing/chapter_marks.dart';
 import 'package:niman/src/epub/editing/locked_lines.dart';
 import 'package:niman/src/markdown/edit/edit_history.dart';
-import 'package:niman/src/markdown/edit/source_decorations.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
 import 'package:niman/src/markdown/source_edit.dart';
 import 'package:niman/src/markdown/surface_controller.dart';
 
 /// A chapter in the editor.
-final class ChapterEditing implements SourceDecorations {
+final class ChapterEditing {
   /// Opens [chapter] for editing, its text [edited] when a draft has it.
   ///
   /// [caret] is the offset the caret starts at. [onEdited] is told of every
@@ -24,7 +24,7 @@ final class ChapterEditing implements SourceDecorations {
     List<String> unplaced = const [],
     int caret = 0,
     void Function(SourceEdit edit)? onEdited,
-    void Function(String reason)? onRefused,
+    void Function(ChapterLock lock)? onRefused,
   }) {
     final original = chapter.markdown;
     var text = edited ?? original;
@@ -44,7 +44,7 @@ final class ChapterEditing implements SourceDecorations {
     final guard = lock != null
         ? LockedLines.whole(
             lineCount: buffer.lineCount,
-            reason: lock,
+            lock: lock,
             onRefused: onRefused,
           )
         : LockedLines(
@@ -119,13 +119,13 @@ final class ChapterEditing implements SourceDecorations {
   /// Whether the text is not the chapter's as it was.
   bool get isChanged => text != chapter.markdown;
 
-  @override
+  /// The words of line [line] changed since the chapter was read, local.
   List<(int, int)> changedIn(int line) => marks.changedIn(line);
 
-  @override
-  String? lockOf(int line) => guard.lockOf(line);
+  /// Why line [line] is locked.
+  ChapterLock? lockOf(int line) => guard.lockOf(line);
 
-  @override
+  /// Whether [line] opens a locked block.
   bool opensLock(int line) => guard.opensBlock(line);
 
   /// The lines the chapter's locked blocks stand on in [buffer], or null when
@@ -142,7 +142,7 @@ final class ChapterEditing implements SourceDecorations {
     if (origin == null) {
       return [
         for (final block in locked)
-          (first: block.firstLine, last: block.lastLine, reason: block.lock!),
+          (first: block.firstLine, last: block.lastLine, lock: block.lock!),
       ];
     }
     final now = <int, int>{};
@@ -162,7 +162,7 @@ final class ChapterEditing implements SourceDecorations {
       for (var i = 0; i <= block.lastLine - block.firstLine; i++) {
         if (buffer.lineAt(first + i) != lines[block.firstLine + i]) return null;
       }
-      out.add((first: first, last: last, reason: block.lock!));
+      out.add((first: first, last: last, lock: block.lock!));
     }
     return out;
   }

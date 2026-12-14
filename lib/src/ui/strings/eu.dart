@@ -568,6 +568,134 @@ final class BasqueStrings extends Strings {
 
   @override
   String get epubEditNewParagraph => 'Paragrafo berria';
+
+  @override
+  String get epubLockBytes => 'its text cannot be written back byte for byte';
+
+  @override
+  String get epubLockNotXml => 'the chapter is not well-formed';
+
+  @override
+  String get epubLockNoBody => 'the chapter has no body';
+
+  @override
+  String get epubLockNotTraced => 'its place in the book could not be found';
+
+  @override
+  String get epubLockSeveralElements =>
+      'it is made of several elements of the book';
+
+  @override
+  String get epubLockMergedCells => 'a table with merged cells';
+
+  @override
+  String get epubLockNestedTable => 'a table inside a table';
+
+  @override
+  String get epubLockUnevenRows =>
+      'a table whose rows have different numbers of cells';
+
+  @override
+  String get epubLockSvg => 'a vector drawing';
+
+  @override
+  String get epubLockFormula => 'a formula';
+
+  @override
+  String get epubLockForeign => 'it holds an element the text cannot keep';
+
+  @override
+  String get epubLockMissingPicture => 'a picture the book does not have';
+
+  @override
+  String get epubLockCode => 'code';
+
+  @override
+  String get epubLockTerm => 'a term of a definition list';
+
+  @override
+  String get epubLockCallout => 'a callout or a diagram';
+
+  @override
+  String get epubLockTextAfterList => 'words after a nested list';
+
+  @override
+  String get epubLockFrontMatter => 'front matter';
+
+  @override
+  String get epubLockHtmlBlock => 'an HTML block';
+
+  @override
+  String get epubLockLinkDefinition => 'a link definition';
+
+  @override
+  String get epubLockColumns => 'columns';
+
+  @override
+  String get epubLockAppBlock => 'a block a book cannot hold';
+
+  @override
+  String get epubLockContents => 'the contents list of the book';
+
+  @override
+  String epubFailNotStorable(String what) => 'A book cannot store this: $what.';
+
+  @override
+  String get epubFailNoteAdded =>
+      'A note cannot be added: a chapter\'s notes are the book\'s.';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'A note\'s text was taken out while the chapter still cites it.';
+
+  @override
+  String get epubFailDanglingNote =>
+      'There is a reference to a note that does not exist.';
+
+  @override
+  String get epubFailTableColumns =>
+      'A table\'s columns cannot be added or taken out.';
+
+  @override
+  String get epubFailTableAlignment =>
+      'A table\'s columns cannot be given an alignment.';
+
+  @override
+  String get epubFailTaskBox =>
+      'A checkbox cannot be added to a list item or taken off it.';
+
+  @override
+  String get epubFailKindChange => 'A block cannot be made this kind of block.';
+
+  @override
+  String get epubFailNoPlace =>
+      'There is no place in the chapter for this block.';
+
+  @override
+  String get epubFailFormatting =>
+      'The formatting of this paragraph cannot be changed.';
+
+  @override
+  String get epubFailRunsMerge =>
+      'Taking this out would run the text on either side of it into one paragraph.';
+
+  @override
+  String get epubFailItemShape =>
+      'A list item or a note can hold only one block.';
+
+  @override
+  String get epubFailEmptyChapter => 'The chapter would be left with no text.';
+
+  @override
+  String get epubFailUnreadable =>
+      'A block of the book could not be read safely.';
+
+  @override
+  String get epubFailMismatch =>
+      'The chapter would not read back as it was written.';
+
+  @override
+  String get epubFailMalformed => 'The chapter would not be well-formed.';
   @override
   String get epubShowControlsHint => 'Erakutsi kontrolak';
   @override

@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/disk_stamp.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/editing/chapter_marks.dart';
 import 'package:niman/src/epub/editing/epub_edit_session.dart';
 import 'package:niman/src/markdown/source_buffer.dart';
@@ -71,7 +72,7 @@ void main() {
       ];
       expect(locked, hasLength(1));
       expect(editing.buffer.lineAt(locked.single), contains('formula stays'));
-      expect(editing.lockOf(locked.single), contains('MathML'));
+      expect(editing.lockOf(locked.single)?.reason, ChapterLockReason.mathml);
       expect(s.stamp, isNotNull);
       expect(identical(await s.open(_one), editing), isTrue);
       s.dispose();
@@ -108,7 +109,7 @@ void main() {
       book();
       final s = session();
       final editing = await s.open(_one);
-      final told = <String>[];
+      final told = <ChapterLock>[];
       s.onRefused = told.add;
       final locked = editing.guard.blocks.single.first;
       editing.surface.replaceRange(

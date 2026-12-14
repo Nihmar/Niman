@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/editor/md_editing.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/editing/locked_lines.dart';
 import 'package:niman/src/markdown/edit/selection_model.dart';
 import 'package:niman/src/markdown/edit/source_find.dart';
@@ -47,13 +48,14 @@ const MarkdownTheme _theme = MarkdownTheme(
   lineHeight: 21,
 );
 
+const ChapterLock _formula = ChapterLock(ChapterLockReason.mathml);
 const String _text = 'Free one.\n\nA formula stays.\n\nFree two.\n';
 const int _locked = 2;
 
 void main() {
   late SourceBuffer buffer;
   late MarkdownSurfaceController surface;
-  late List<String> told;
+  late List<ChapterLock> told;
 
   Future<MarkdownSourceViewState> pumpIt(
     WidgetTester tester, {
@@ -62,7 +64,7 @@ void main() {
     buffer = SourceBuffer.fromText(_text);
     told = [];
     buffer.guard = LockedLines(
-      blocks: [(first: _locked, last: _locked, reason: 'a formula')],
+      blocks: [(first: _locked, last: _locked, lock: _formula)],
       isBlank: (line) => buffer.lineAt(line).isEmpty,
       lineCount: buffer.lineCount,
       onRefused: told.add,
@@ -110,7 +112,7 @@ void main() {
     await tester.pump();
     expectLocked();
     expect(buffer.text, _text);
-    expect(told, ['a formula']);
+    expect(told, [_formula]);
     // The platform is told what the note says, not what it typed.
     expect(tester.testTextInput.editingState?['text'], _text);
   });

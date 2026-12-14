@@ -282,6 +282,45 @@ abstract base class Strings {
   String epubEditEditorLabel(String chapter);
   String get epubEditLineBreak;
   String get epubEditNewParagraph;
+
+  String get epubLockBytes;
+  String get epubLockNotXml;
+  String get epubLockNoBody;
+  String get epubLockNotTraced;
+  String get epubLockSeveralElements;
+  String get epubLockMergedCells;
+  String get epubLockNestedTable;
+  String get epubLockUnevenRows;
+  String get epubLockSvg;
+  String get epubLockFormula;
+  String get epubLockForeign;
+  String get epubLockMissingPicture;
+  String get epubLockCode;
+  String get epubLockTerm;
+  String get epubLockCallout;
+  String get epubLockTextAfterList;
+  String get epubLockFrontMatter;
+  String get epubLockHtmlBlock;
+  String get epubLockLinkDefinition;
+  String get epubLockColumns;
+  String get epubLockAppBlock;
+  String get epubLockContents;
+  String epubFailNotStorable(String what);
+  String get epubFailNoteAdded;
+  String get epubFailNoteStillCited;
+  String get epubFailDanglingNote;
+  String get epubFailTableColumns;
+  String get epubFailTableAlignment;
+  String get epubFailTaskBox;
+  String get epubFailKindChange;
+  String get epubFailNoPlace;
+  String get epubFailFormatting;
+  String get epubFailRunsMerge;
+  String get epubFailItemShape;
+  String get epubFailEmptyChapter;
+  String get epubFailUnreadable;
+  String get epubFailMismatch;
+  String get epubFailMalformed;
   String get epubShowControlsHint;
 
   // Books: the clock and the battery in full screen (#1414).

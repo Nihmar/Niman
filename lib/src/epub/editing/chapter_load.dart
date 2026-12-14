@@ -9,6 +9,7 @@ import 'dart:isolate';
 import 'package:crypto/crypto.dart';
 import 'package:niman/src/core/disk_stamp.dart';
 import 'package:niman/src/core/percent.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_source.dart';
 import 'package:niman/src/epub/edit/zip_entry_read.dart';
 import 'package:niman/src/epub/edit/zip_layout.dart';
@@ -42,7 +43,7 @@ final class ChapterToEdit {
   final List<ChapterBlock> blocks;
 
   /// Why no block can be edited; null when some can.
-  final String? lock;
+  final ChapterLock? lock;
 
   /// Where each picture the Markdown names is on disk, by the target the
   /// Markdown writes.

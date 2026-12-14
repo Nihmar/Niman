@@ -6,11 +6,12 @@
 /// as the text above them grows and shrinks.
 library;
 
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/markdown/edit/edit_guard.dart';
 import 'package:niman/src/markdown/source_edit.dart';
 
 /// A stretch of lines that may not be edited, and why.
-typedef LockedStretch = ({int first, int last, String reason});
+typedef LockedStretch = ({int first, int last, ChapterLock lock});
 
 /// The guard of one chapter's buffer.
 final class LockedLines implements EditGuard {
@@ -35,10 +36,10 @@ final class LockedLines implements EditGuard {
         _zones.add((
           first: before.first,
           last: last > before.last ? last : before.last,
-          reason: before.reason,
+          lock: before.lock,
         ));
       } else {
-        _zones.add((first: first, last: last, reason: block.reason));
+        _zones.add((first: first, last: last, lock: block.lock));
       }
     }
   }
@@ -46,17 +47,17 @@ final class LockedLines implements EditGuard {
   /// A guard over a chapter none of which can be edited.
   factory whole({
     required int lineCount,
-    required String reason,
-    void Function(String reason)? onRefused,
+    required ChapterLock lock,
+    void Function(ChapterLock lock)? onRefused,
   }) => LockedLines(
-    blocks: [(first: 0, last: lineCount - 1, reason: reason)],
+    blocks: [(first: 0, last: lineCount - 1, lock: lock)],
     isBlank: (_) => false,
     lineCount: lineCount,
     onRefused: onRefused,
   );
 
   /// Told why an edit was not made.
-  void Function(String reason)? onRefused;
+  void Function(ChapterLock lock)? onRefused;
 
   /// Told of every edit made, once the guard has followed its lines.
   void Function(SourceEdit edit)? onApplied;
@@ -70,11 +71,11 @@ final class LockedLines implements EditGuard {
   /// Whether nothing is locked.
   bool get isEmpty => _blocks.isEmpty;
 
-  /// The reason line [line] is locked, or null when it is free: the block's
-  /// own lines, not the blank ones round it.
-  String? lockOf(int line) {
+  /// Why line [line] is locked, or null when it is free: the block's own
+  /// lines, not the blank ones round it.
+  ChapterLock? lockOf(int line) {
     final at = _blockAt(line);
-    return at < 0 ? null : _blocks[at].reason;
+    return at < 0 ? null : _blocks[at].lock;
   }
 
   /// Whether [line] is the first of its locked block.
@@ -100,20 +101,26 @@ final class LockedLines implements EditGuard {
     return -1;
   }
 
+  ChapterLock? _refusing;
+
   @override
   String? refusal(Iterable<(int, int)> spans) {
     for (final (first, last) in spans) {
       for (final zone in _zones) {
         if (zone.last < first) continue;
         if (zone.first > last) break;
-        return zone.reason;
+        _refusing = zone.lock;
+        return zone.lock.reason.name;
       }
     }
     return null;
   }
 
   @override
-  void refused(String reason) => onRefused?.call(reason);
+  void refused(String reason) {
+    final lock = _refusing;
+    if (lock != null) onRefused?.call(lock);
+  }
 
   @override
   void applied(SourceEdit edit) {
@@ -127,7 +134,7 @@ final class LockedLines implements EditGuard {
     final from = edit.firstUntouchedLine;
     LockedStretch shifted(LockedStretch s) {
       if (s.first < from) return s;
-      return (first: s.first + delta, last: s.last + delta, reason: s.reason);
+      return (first: s.first + delta, last: s.last + delta, lock: s.lock);
     }
 
     List<LockedStretch> moved(List<LockedStretch> stretches) => [

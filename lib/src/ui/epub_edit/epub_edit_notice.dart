@@ -21,12 +21,12 @@ final class EpubEditNotice extends ChangeNotifier {
   /// The words on show, or null.
   String? get text => _text;
 
-  /// A refusal for [reason]: said unless it is the one just said and nothing
-  /// was written since ([wrote]).
-  void refused(String reason) {
+  /// A refusal for [reason], a code, said in [words]: unless it is the one
+  /// just said and nothing was written since ([wrote]).
+  void refused(String reason, String words) {
     if (_last == reason) return;
     _last = reason;
-    _say(reason);
+    _say(words);
   }
 
   /// An edit was made: the next refusal is worth saying again.

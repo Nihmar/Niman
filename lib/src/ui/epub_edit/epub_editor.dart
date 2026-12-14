@@ -13,6 +13,7 @@ import 'package:niman/src/editor/find_bar.dart';
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/editor/toolbar.dart';
 import 'package:niman/src/editor/toolbar_item.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/editing/chapter_editing.dart';
 import 'package:niman/src/epub/editing/epub_edit_session.dart';
 import 'package:niman/src/epub/epub_document.dart';
@@ -25,6 +26,7 @@ import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/epub_contents_sheet.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_actions.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_bar.dart';
+import 'package:niman/src/ui/epub_edit/epub_edit_decorations.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_notice.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_words.dart';
 import 'package:niman/src/ui/epub_edit/epub_unplaced_sheet.dart';
@@ -125,10 +127,11 @@ final class EpubEditorState extends State<EpubEditor> {
     if (mounted) setState(() {});
   }
 
-  void _refused(String reason) {
+  void _refused(ChapterLock lock) {
     final locked = _editing?.chapter.lock != null;
     _notice.refused(
-      locked ? epubChapterLockWords(reason) : epubLockWords(reason),
+      lock.reason.name,
+      locked ? epubChapterLockWords(lock) : epubLockWords(lock),
     );
   }
 
@@ -413,7 +416,7 @@ final class EpubEditorState extends State<EpubEditor> {
           paragraphKeys: true,
           spellCheck: spell,
           findMatches: _find,
-          decorations: editing,
+          decorations: EpubEditDecorations(editing),
           activeItems: _active,
           embedResolver: (target) async => editing.chapter.pictures[target],
           onChanged: (edit) {

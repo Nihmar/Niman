@@ -18,6 +18,7 @@ import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/epub/draft/draft_merge.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/editing/changed_count.dart';
 import 'package:niman/src/epub/editing/chapter_editing.dart';
 import 'package:niman/src/epub/editing/chapter_load.dart';
@@ -103,7 +104,7 @@ final class EpubEditSession extends ChangeNotifier {
   final Duration rest;
 
   /// Told why an edit of a locked line was not made.
-  void Function(String reason)? onRefused;
+  void Function(ChapterLock lock)? onRefused;
 
   DiskStamp? _stamp;
   final Map<String, ChapterEditing> _open = {};
@@ -190,7 +191,7 @@ final class EpubEditSession extends ChangeNotifier {
           edited: edited,
           unplaced: unplaced,
           onEdited: (_) => _edited(),
-          onRefused: (reason) => onRefused?.call(reason),
+          onRefused: (lock) => onRefused?.call(lock),
         );
         _open[file] = editing;
         _counts[file] = await changedParagraphsInBackground(
