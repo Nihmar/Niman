@@ -35,6 +35,35 @@ templates'.
 - `standardebooks-root.xml`
 - `standardebooks-new-releases.xml`
 
+## OPDS 2.0 (captured 2026-12-14)
+
+Fetched with a plain `GET` (User-Agent `Niman`, no account). JSON is kept as
+re-serialised with two-space indentation when something was cut (Python's
+`json.dumps`, `ensure_ascii` off); nothing else was changed.
+
+| File | Source |
+| --- | --- |
+| `readium-home.json` | `https://test.opds.io/2.0/home.json`, the Readium/OPDS test feed, **as served** (`Content-Type: application/json`) |
+| `openlibrary-root.json` | `https://openlibrary.org/opds/` (served as `application/opds+json`; the address without the slash answers 308). Cut: navigation to 3 links, the facets to 2 groups of 4 links, the groups to 3 (the first to 3 navigation links, the others to 2 publications each, each with its subjects cut to 3 and its links to the first two) |
+| `openlibrary-search.json` | `https://openlibrary.org/opds/search?query=dracula&mode=open_access&limit=3`. Cut: 2 of the 3 publications, subjects to 3, facets to 4 links |
+| `openlibrary-work.json` | `https://openlibrary.org/opds/search?work=OL1844074W&edition=OL23172040M`, a publication document (`application/opds-publication+json`). Cut: subjects to 3 |
+| `openlibrary-edition.json` | `https://openlibrary.org/opds/books/OL37044817M`, an edition's publication document, the one with a direct EPUB. Cut: subjects to 3 |
+| `komga2-authentication.json` | `https://demo.komga.org/opds/v2/auth`, as served. The demo answers `401` for `/opds/v2/catalog` with this document as the body (`application/opds-authentication+json`), a `WWW-Authenticate: Basic` header and a `Link` header (`rel="http://opds-spec.org/auth/document"`) |
+
+Open Library's publications carry no file of their own: the files are behind
+the editions' publication documents (`rel="alternate"`).
+
+### Reconstructed from Komga's source
+
+`komga2-catalog.json` and `komga2-series.json` are written out by following
+`gotson/komga` (`interfaces/api/opds/v2/Opds2Controller.kt` and its `dto`,
+`interfaces/api/OpdsGenerator.kt`, `WebPubGenerator.kt`) to the letter: the
+property order, the relations, the `self` link that is the Divina manifest of
+a comic, the acquisition link with no `open-access`, the thumbnail with no
+size, the `{?query}` search, a group whose publications are also in other
+groups. The library content is invented and the host is `komga.example.org`.
+They are as faithful as reading the code allows, not recordings.
+
 ## Reconstructed from the servers' source, not captured live
 
 These servers need a private instance, so each file was written out by

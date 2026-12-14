@@ -1,4 +1,4 @@
-/// Reading an OPDS 1.2 catalog.
+/// Reading an OPDS catalog.
 library;
 
 import 'dart:convert';
@@ -76,7 +76,11 @@ final class OpdsClient {
         'the address answered with a web page, not an OPDS feed',
       );
     }
-    return await OpdsFeedParser.parseInBackground(response.bytes, response.url);
+    return await OpdsFeedParser.parseInBackground(
+      response.bytes,
+      response.url,
+      contentType: response.contentType,
+    );
   }
 
   /// The template to search [from]'s catalog with, or null when it cannot
