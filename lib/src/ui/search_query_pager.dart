@@ -2,28 +2,33 @@
 ///
 /// A filter most notes pass (`type:note`, `status:`) names a million notes
 /// at a million-note library: a list nobody scrolls, and a million rows and
-/// hits in memory. So a query without words reads a page at a time, in path
-/// order, from a cursor on the last path it has shown, and knows the real
-/// count from the index — the way the tag list caps what opening one reads.
+/// hits in memory. So a query without words reads a page at a time, in the
+/// order asked for, from a cursor on the last note it has shown, and knows
+/// the real count from the index — the way the tag list caps what opening
+/// one reads.
 library;
 
+import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/search_repo.dart';
 
 /// One query's pages: where it stands and how to read the next one.
 final class QueryPager {
-  /// The pages of [query] over [_source].
-  new(this._source, this.query);
+  /// The pages of [query] over [_source], in [order].
+  new(this._source, this.query, {this.order = SearchOrder.relevance});
 
   final SearchSource _source;
 
   /// The query paged.
   final SearchQuery query;
 
+  /// The order the notes are listed in.
+  final SearchOrder order;
+
   /// How many notes a page holds.
   static const int pageSize = 500;
 
-  String? _after;
+  SearchHit? _after;
   int _total = 0;
   int _read = 0;
   bool _counted = false;
@@ -81,9 +86,10 @@ final class QueryPager {
       query,
       id: id,
       limit: pageSize,
+      order: order,
       after: _after,
     );
-    if (notes.isNotEmpty) _after = notes.last.path;
+    if (notes.isNotEmpty) _after = notes.last;
     _read += notes.length;
     return notes;
   }

@@ -1098,6 +1098,8 @@ final class UkrainianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Посилається на';
   @override
+  String get searchOrderRelevance => 'Релевантність';
+  @override
   String get searchHelpTitle => 'Синтаксис пошуку';
   @override
   String get searchHelpWords => 'Обидва слова; останнє також як початок слова';

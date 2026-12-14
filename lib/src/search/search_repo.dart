@@ -27,6 +27,8 @@ import 'package:niman/src/search/query/folder_index.dart';
 import 'package:niman/src/search/query/query_compiler.dart';
 import 'package:niman/src/search/query/query_needles.dart';
 import 'package:niman/src/search/query/query_note_source.dart';
+import 'package:niman/src/search/query/ranked_notes.dart';
+import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/search_excerpt.dart';
 import 'package:niman/src/search/vocab/contains_expander.dart';
@@ -46,6 +48,7 @@ final class SearchHit {
     required this.path,
     required this.title,
     required this.snippet,
+    this.orderKey,
   });
 
   /// The note row id (also the FTS rowid).
@@ -61,6 +64,10 @@ final class SearchHit {
   /// empty when there is none to show, or none yet — a word result's
   /// passage is read on demand ([SearchSource.passages]).
   final String snippet;
+
+  /// The note's place in the list it was read from, for a list read a page
+  /// at a time: what the next page starts after (`SearchSource.search`).
+  final Object? orderKey;
 }
 
 /// How far a contains scan has got (#1038): the hits so far, in path
@@ -74,6 +81,7 @@ final class ContainsProgress {
     this.done = false,
     this.looking = false,
     this.needsScan = false,
+    this.ordered = false,
   });
 
   /// Every hit found so far, in path order.
@@ -96,6 +104,10 @@ final class ContainsProgress {
   /// the notes can (`SearchSource.searchInsideWords`, #1504). Always with
   /// [done] and no hits.
   final bool needsScan;
+
+  /// Whether [hits] are in the order asked for: the index's answer is, a scan
+  /// of the notes gives them in path order as it reads.
+  final bool ordered;
 }
 
 /// The search data source the UI talks to: FTS word search and the
@@ -110,16 +122,17 @@ abstract interface class SearchSource {
   /// Whether [id] is still the latest query (results are still wanted).
   bool isCurrent(int id);
 
-  /// The notes [query] names: with words, the best [limit] of them ranked;
-  /// without, the filters' notes in path order, [limit] of them after the
-  /// path [after]. [id] from [begin]; superseded queries return no hits. A
-  /// null [id] is a read outside the typed sequence — the Home's search tile
-  /// (#535) — which supersedes nothing and is never superseded.
+  /// The notes [query] names in [order]: with words, the first [limit] of
+  /// them; without, the filters' notes, [limit] of them after [after], the
+  /// last hit of the page before. [id] from [begin]; superseded queries return
+  /// no hits. A null [id] is a read outside the typed sequence — the Home's
+  /// search tile (#535) — which supersedes nothing and is never superseded.
   Future<List<SearchHit>> search(
     SearchQuery query, {
     required int? id,
     int limit = 200,
-    String? after,
+    SearchOrder order = SearchOrder.relevance,
+    SearchHit? after,
   });
 
   /// How many notes a query of filters, without words, names in all; null
@@ -140,6 +153,7 @@ abstract interface class SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
     SearchQuery? within,
   });
 
@@ -151,6 +165,7 @@ abstract interface class SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
     SearchQuery? within,
   });
 
@@ -169,6 +184,7 @@ abstract interface class SearchSource {
     SearchQuery query, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
   });
 
   /// The best passage of [hit] for [needles], and how many matches it holds
@@ -211,6 +227,7 @@ final class SearchRepo implements SearchSource {
     this.rankedMatches = 20000,
     VocabularyRunner? vocabulary,
     Stream<void>? changes,
+    this._now = DateTime.now,
   }) : changes = changes ?? const Stream<void>.empty(),
        _lookups = vocabulary == null
            ? null
@@ -226,6 +243,9 @@ final class SearchRepo implements SearchSource {
   final Stream<void> changes;
 
   final IndexDatabase _db;
+
+  /// The clock the ranking tells a recent note by.
+  final DateTime Function() _now;
   final ContainsLookups? _lookups;
   final WordSuggester? _suggester;
   final Set<VocabularyJob<WordCheck>> _suggesting = {};
@@ -317,7 +337,8 @@ final class SearchRepo implements SearchSource {
     SearchQuery query, {
     required int? id,
     int limit = 200,
-    String? after,
+    SearchOrder order = SearchOrder.relevance,
+    SearchHit? after,
   }) async {
     if (query.isEmpty) return const [];
     const log = AppLogger(name: 'search');
@@ -329,9 +350,19 @@ final class SearchRepo implements SearchSource {
         return compiled.match == null
             ? await runQueryStatement(
                 _db,
-                compiled.listed(limit: limit, after: after),
+                compiled.listed(
+                  limit: limit,
+                  order: order,
+                  after: after == null ? null : _placeOf(after),
+                ),
               )
-            : await _ranked(compiled, limit);
+            : await _matched(
+                compiled,
+                limit: limit,
+                order: order,
+                // Alternatives are no one name.
+                name: query.branches.length == 1 ? query.containsText : '',
+              );
       });
     } on Object catch (e) {
       log.warning('search failed for "${query.text}": $e');
@@ -395,23 +426,23 @@ final class SearchRepo implements SearchSource {
     }
   }
 
-  /// The best [limit] matches of [compiled] by bm25 (title ten times the
-  /// body); ranked over at most [rankedMatches] of them when the query ends
-  /// in a short prefix, over all of them otherwise.
-  Future<List<QueryRow>> _ranked(CompiledQuery compiled, int limit) async {
-    // The matches come off the index in rowid order and the first query
-    // stops after the cap, so it is cheap however broad the query is. Short
-    // of the cap, nothing is left out; at it, the ranking sees the matches
-    // up to the cap-th one.
-    final edge = !compiled.endsInShortPrefix
-        ? const <QueryRow>[]
-        : await runQueryStatement(_db, compiled.edge(rankedMatches));
-    final bound = edge.isEmpty ? null : edge.single.read<int>('rowid');
-    return await runQueryStatement(
-      _db,
-      compiled.ranked(limit: limit, upTo: bound),
-    );
-  }
+  /// The notes the words of [compiled] match, at most [limit] in [order];
+  /// [name] is the text a note named exactly so is put first for.
+  Future<List<QueryRow>> _matched(
+    CompiledQuery compiled, {
+    required int limit,
+    required SearchOrder order,
+    required String name,
+  }) => order == SearchOrder.relevance
+      ? rankedNotes(
+          _db,
+          compiled,
+          limit: limit,
+          rankedMatches: rankedMatches,
+          name: name,
+          now: _now(),
+        )
+      : runQueryStatement(_db, compiled.ordered(order, limit: limit));
 
   @override
   Future<PassageSet?> passages(
@@ -432,6 +463,7 @@ final class SearchRepo implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
     SearchQuery? within,
   }) async {
     var hits = const <SearchHit>[];
@@ -439,6 +471,7 @@ final class SearchRepo implements SearchSource {
       pattern,
       id: id,
       limit: limit,
+      order: order,
       within: within,
     )) {
       hits = progress.hits;
@@ -451,6 +484,7 @@ final class SearchRepo implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
     SearchQuery? within,
   }) async* {
     // A scan of the notes themselves, in path order: the index keeps no
@@ -482,7 +516,13 @@ final class SearchRepo implements SearchSource {
           final expression = plan.expression;
           final found = expression == null
               ? const <SearchHit>[]
-              : await _expansionHits(expression, within, id, limit);
+              : await _expansionHits(
+                  expression,
+                  within,
+                  id,
+                  limit: limit,
+                  order: order,
+                );
           if (!isCurrent(id)) return;
           if (found != null) {
             log.debug(
@@ -494,6 +534,7 @@ final class SearchRepo implements SearchSource {
               scanned: found.length,
               total: found.length,
               done: true,
+              ordered: true,
             );
             return;
           }
@@ -565,9 +606,10 @@ final class SearchRepo implements SearchSource {
   Future<List<SearchHit>?> _expansionHits(
     String expression,
     SearchQuery? within,
-    int id,
-    int limit,
-  ) async {
+    int id, {
+    required int limit,
+    required SearchOrder order,
+  }) async {
     try {
       final rows = await _turn<List<QueryRow>?>(id, null, () async {
         final compiled = await compileFor(
@@ -576,7 +618,12 @@ final class SearchRepo implements SearchSource {
           folders: _folders,
           wordsExpression: expression,
         );
-        return await _ranked(compiled, limit);
+        return await _matched(
+          compiled,
+          limit: limit,
+          order: order,
+          name: within?.containsText ?? '',
+        );
       });
       if (rows == null) return const [];
       return [for (final row in rows) _hitOf(row, snippet: '')];
@@ -591,6 +638,7 @@ final class SearchRepo implements SearchSource {
     SearchQuery query, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
   }) async* {
     const unanswered = ContainsProgress(
       hits: [],
@@ -646,7 +694,8 @@ final class SearchRepo implements SearchSource {
       ].join(' AND '),
       query,
       id,
-      limit,
+      limit: limit,
+      order: order,
     );
     if (!isCurrent(id)) return;
     yield found == null || (found.isEmpty && broad.isNotEmpty)
@@ -656,8 +705,13 @@ final class SearchRepo implements SearchSource {
             scanned: found.length,
             total: found.length,
             done: true,
+            ordered: true,
           );
   }
+
+  /// Where [hit] stands in the list it was read from.
+  static OrderedRow _placeOf(SearchHit hit) =>
+      (id: hit.noteId, orderKey: hit.orderKey ?? hit.path);
 
   static SearchHit _hitOf(QueryRow row, {required String snippet}) => _hit(
     id: row.read<int>('id'),
@@ -665,6 +719,7 @@ final class SearchRepo implements SearchSource {
     name: row.read<String>('name'),
     title: row.read<String?>('title'),
     snippet: snippet,
+    orderKey: row.data['order_key'],
   );
 
   static SearchHit _scanHit(ScanRow row, {required String snippet}) => _hit(
@@ -681,6 +736,7 @@ final class SearchRepo implements SearchSource {
     required String name,
     required String? title,
     required String snippet,
+    Object? orderKey,
   }) => SearchHit(
     noteId: id,
     path: path,
@@ -690,6 +746,7 @@ final class SearchRepo implements SearchSource {
             ? name.substring(0, name.length - 3)
             : name),
     snippet: snippet,
+    orderKey: orderKey,
   );
 }
 

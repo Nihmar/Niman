@@ -1106,6 +1106,8 @@ final class PolishStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Linkuje do';
   @override
+  String get searchOrderRelevance => 'Trafność';
+  @override
   String get searchHelpTitle => 'Składnia wyszukiwania';
   @override
   String get searchHelpWords => 'Oba słowa; ostatnie także jako początek słowa';

@@ -1098,6 +1098,8 @@ final class BasqueStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Honetara estekatzen du';
   @override
+  String get searchOrderRelevance => 'Garrantzia';
+  @override
   String get searchHelpTitle => 'Bilaketaren sintaxia';
   @override
   String get searchHelpWords => 'Bi hitzak; azkena hitz hasiera gisa ere';

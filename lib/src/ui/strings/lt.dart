@@ -1098,6 +1098,8 @@ final class LithuanianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Nurodo į';
   @override
+  String get searchOrderRelevance => 'Aktualumas';
+  @override
   String get searchHelpTitle => 'Paieškos sintaksė';
   @override
   String get searchHelpWords =>

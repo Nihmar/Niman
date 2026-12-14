@@ -261,10 +261,49 @@ out because nothing measured needs it.
   of filters, Contains, the retry — and the hit cursor went to their own
   files.
 
+## Ranking and orders (#1506)
+
+- **Two steps.** The index picks twice as many notes as are wanted by bm25
+  (`CompiledQuery.best`), and `rankedNotes` puts those in order with signals
+  read for them alone, so what the signals cost does not grow with the
+  matches. The weights are in `note_rank.dart`: a note's bm25 times
+  `1 + 0.25` for its words within ten words of each other, `+ 0.15` halving
+  every 30 days since it was modified, `+ 0.15` growing with the logarithm of
+  the links to it up to 64. `test/unit/search_ranking_test.dart` is a small
+  library with its expected orders.
+- **An exact name goes first** and is looked up by name (`note_stems` and the
+  `title` field), so it is found past the cut of a short prefix, and by an
+  alias its text does not hold. The filters and exclusions still apply to it.
+- **Closeness is one pass, not a question per note.** `NEAR` asked of the
+  picked notes one by one took 23 ms for two whole words and 27–35 s when the
+  last word is a prefix of five letters or more, or the words are never near:
+  each question builds the whole prefix again. One pass over the matches,
+  filtered by the picked ids (`+rowid`), took 76–226 ms at a million notes.
+- **Links are counted to 64**, through `links_to`, rather than kept in a
+  column: a hub with half a million links costs no more than any note, and
+  the index file does not change shape.
+- **"Opened lately" is left out.** The index does not know it; only the
+  modification date is used.
+- **By date and by name every match counts**, so a short prefix is not cut.
+  The matches are read and sorted: 80–425 ms at a million notes. The join is a
+  `CROSS JOIN`, so that SQLite cannot walk the notes by date and ask the word
+  index about each.
+- **A page starts after the last row's place as it was read** (`order_key`
+  and the id), not after its path: a note edited between two pages moves in the
+  list by date, and the next page still starts where the last one ended.
+- **One index added: `notes_name (is_dir, name_key)`**, made as
+  `notes_created` is, with no schema bump and no rescan. Without it a page of
+  filters by name sorted every note that passes, up to 1.4 s at a million
+  notes for every page; with it, 0–119 ms.
+- A Contains scan of the notes stays in path order and the Sort button is off:
+  it stops at 200 hits, and the first 200 by path put by date would pass for
+  the last 200 modified.
+
+Ranked queries at a million notes (`search_query_perf_test.dart`): 8–606 ms,
+under the 1.5 s bar.
+
 ## Open
 
-- #1462 on this grammar: the folder scope, the order of a list, recent and
-  saved searches.
-- "Did you mean…" (#1503) and richer ranking (#1506): phase 1's other two.
+- #1462 on this grammar: the folder scope, recent and saved searches.
 - Nothing has been tried on a device: the chips, the Filters menu and the
   phone's field with its extra buttons are checked by widget tests only.

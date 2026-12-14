@@ -1094,6 +1094,8 @@ final class AlbanianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Lidhet me';
   @override
+  String get searchOrderRelevance => 'Përkatësia';
+  @override
   String get searchHelpTitle => 'Sintaksa e kërkimit';
   @override
   String get searchHelpWords => 'Të dyja fjalët; e fundit edhe si fillim fjale';

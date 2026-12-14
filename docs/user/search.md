@@ -183,7 +183,7 @@ yet — it comes with #1529, once the index knows about tasks), a quote that is 
 is not a filter.
 
 A search asks the index, so it stays fast up to ~1M notes. A search of
-filters alone lists 500 notes in path order, says how many there are in all,
+filters alone lists 500 notes, in path order until you sort them, says how many there are in all,
 and *Show more* reads the next 500.
 
 **What a result shows.** Under each note's path is the passage where the
@@ -295,6 +295,23 @@ other notes are not read. A phrase in quotes is looked for without its
 quotes, and a text that is not a word or a filter is looked for as typed:
 `"x = y"` finds that text. With no words in the box, Contains lists the
 notes of the filters.
+
+## The order of the results
+
+With words in the box the best match comes first. What counts, from the most:
+
+- a note whose whole title, file name or alias is what you typed goes first,
+  whatever its text says (accents, capitals and dashes aside: `caffe del
+  mattino` is `Caffè-del-mattino`);
+- a word in the title counts ten times one in the text, and a rare word more
+  than a common one;
+- between notes about as good, the one with your words close together, the
+  one modified lately and the one many notes link to come a little higher.
+
+The **Sort** button under the box puts the results by **Last modified** or by
+**Name** instead, as the tree orders names. A query of filters alone has no
+best match: *Relevance* lists it in path order. While Contains reads the notes
+themselves the button is off, because the hits come as they are found.
 
 ## Short queries
 

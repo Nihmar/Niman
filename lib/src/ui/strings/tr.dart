@@ -1088,6 +1088,8 @@ final class TurkishStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Şuna bağlanır';
   @override
+  String get searchOrderRelevance => 'Alaka düzeyi';
+  @override
   String get searchHelpTitle => 'Arama sözdizimi';
   @override
   String get searchHelpWords =>

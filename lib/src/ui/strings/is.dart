@@ -1096,6 +1096,8 @@ final class IcelandicStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Tengir á';
   @override
+  String get searchOrderRelevance => 'Mikilvægi';
+  @override
   String get searchHelpTitle => 'Setningafræði leitar';
   @override
   String get searchHelpWords =>

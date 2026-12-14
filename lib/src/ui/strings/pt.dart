@@ -1098,6 +1098,8 @@ final class PortugueseStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Liga a';
   @override
+  String get searchOrderRelevance => 'Relevância';
+  @override
   String get searchHelpTitle => 'Sintaxe de pesquisa';
   @override
   String get searchHelpWords =>

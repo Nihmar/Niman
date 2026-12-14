@@ -541,7 +541,7 @@ void main() {
         q,
         id: null,
         limit: 2,
-        after: first.last.path,
+        after: first.last,
       );
       expect([for (final h in next) h.path], ['work/done.md', 'work/plan.md']);
       expect(await search.count(q, id: null), 4);

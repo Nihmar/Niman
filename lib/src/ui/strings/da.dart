@@ -1090,6 +1090,8 @@ final class DanishStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Linker til';
   @override
+  String get searchOrderRelevance => 'Relevans';
+  @override
   String get searchHelpTitle => 'Søgesyntaks';
   @override
   String get searchHelpWords =>

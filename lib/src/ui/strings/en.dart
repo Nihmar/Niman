@@ -1088,6 +1088,8 @@ final class EnglishStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Links to';
   @override
+  String get searchOrderRelevance => 'Relevance';
+  @override
   String get searchHelpTitle => 'Search syntax';
   @override
   String get searchHelpWords =>

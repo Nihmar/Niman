@@ -1098,6 +1098,8 @@ final class GalicianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Liga con';
   @override
+  String get searchOrderRelevance => 'Relevancia';
+  @override
   String get searchHelpTitle => 'Sintaxe da busca';
   @override
   String get searchHelpWords =>

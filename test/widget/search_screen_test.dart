@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/search/passage_needle.dart';
 import 'package:niman/src/search/passage_set.dart';
 import 'package:niman/src/search/query/query_parser.dart';
+import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/search_repo.dart';
@@ -1193,7 +1194,8 @@ final class _SlowSource implements SearchSource {
     SearchQuery query, {
     required int? id,
     int limit = 200,
-    String? after,
+    SearchOrder order = SearchOrder.relevance,
+    SearchHit? after,
   }) {
     started++;
     final queryAtStart = query.text.trim();
@@ -1221,6 +1223,7 @@ final class _SlowSource implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
     SearchQuery? within,
   }) {
     return search(parseQuery(pattern), id: id, limit: limit);
@@ -1231,6 +1234,7 @@ final class _SlowSource implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
     SearchQuery? within,
   }) async* {
     final hits = await searchContains(pattern, id: id, limit: limit);
@@ -1256,6 +1260,7 @@ final class _SlowSource implements SearchSource {
     SearchQuery query, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
   }) => Stream.value(
     const ContainsProgress(hits: [], scanned: 0, total: 0, done: true),
   );
@@ -1288,7 +1293,8 @@ final class _HangingSource implements SearchSource {
     SearchQuery query, {
     required int? id,
     int limit = 200,
-    String? after,
+    SearchOrder order = SearchOrder.relevance,
+    SearchHit? after,
   }) async {
     started++;
     await _gate.future;
@@ -1307,6 +1313,7 @@ final class _HangingSource implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
     SearchQuery? within,
   }) {
     return search(parseQuery(pattern), id: id, limit: limit);
@@ -1317,6 +1324,7 @@ final class _HangingSource implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
     SearchQuery? within,
   }) async* {
     final hits = await searchContains(pattern, id: id, limit: limit);
@@ -1342,6 +1350,7 @@ final class _HangingSource implements SearchSource {
     SearchQuery query, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
   }) => Stream.value(
     const ContainsProgress(hits: [], scanned: 0, total: 0, done: true),
   );

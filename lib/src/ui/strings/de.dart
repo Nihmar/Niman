@@ -1106,6 +1106,8 @@ final class GermanStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Verlinkt auf';
   @override
+  String get searchOrderRelevance => 'Relevanz';
+  @override
   String get searchHelpTitle => 'Suchsyntax';
   @override
   String get searchHelpWords => 'Beide Wörter; das letzte auch als Wortanfang';

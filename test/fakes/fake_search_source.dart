@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:niman/src/search/passage_needle.dart';
 import 'package:niman/src/search/passage_set.dart';
 import 'package:niman/src/search/query/query_compiler.dart';
+import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/vocab/suggestion.dart';
@@ -35,6 +36,9 @@ final class FakeSearchSource implements SearchSource {
   @override
   bool isCurrent(int id) => id == _invocation;
 
+  /// The order each search was asked for in.
+  final List<SearchOrder> orders = [];
+
   /// The filters of every query of filters asked for, in order.
   final List<SearchQuery> filterQueries = [];
 
@@ -43,11 +47,13 @@ final class FakeSearchSource implements SearchSource {
     SearchQuery query, {
     required int? id,
     int limit = 200,
-    String? after,
+    SearchOrder order = SearchOrder.relevance,
+    SearchHit? after,
   }) async {
     // What the index would be asked: the full-text expression of the words,
     // or the typed text of a query of filters.
     queries.add(compileQuery(query).match ?? query.text.trim());
+    orders.add(order);
     if (!query.hasWords) filterQueries.add(query);
     await searchGate?.future;
     if (id != null && !isCurrent(id)) return const [];
@@ -56,7 +62,7 @@ final class FakeSearchSource implements SearchSource {
     // A query of filters is paged by path, as the index pages it.
     final listed = [
       for (final hit in hits)
-        if (after == null || hit.path.compareTo(after) > 0) hit,
+        if (after == null || hit.path.compareTo(after.path) > 0) hit,
     ]..sort((a, b) => a.path.compareTo(b.path));
     pagesRead++;
     return listed.take(limit).toList();
@@ -80,6 +86,7 @@ final class FakeSearchSource implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
     SearchQuery? within,
   }) async {
     queries.add(pattern);
@@ -108,6 +115,7 @@ final class FakeSearchSource implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
     SearchQuery? within,
   }) async* {
     containsStreams++;
@@ -147,6 +155,7 @@ final class FakeSearchSource implements SearchSource {
     SearchQuery query, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
   }) async* {
     queries.add(query.containsText);
     final events = insideWordsEvents;

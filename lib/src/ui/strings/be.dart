@@ -1096,6 +1096,8 @@ final class BelarusianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Спасылаецца на';
   @override
+  String get searchOrderRelevance => 'Рэлевантнасць';
+  @override
   String get searchHelpTitle => 'Сінтаксіс пошуку';
   @override
   String get searchHelpWords => 'Абодва словы; апошняе і як пачатак слова';

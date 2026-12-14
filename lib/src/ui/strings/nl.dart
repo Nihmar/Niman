@@ -1104,6 +1104,8 @@ final class DutchStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Linkt naar';
   @override
+  String get searchOrderRelevance => 'Relevantie';
+  @override
   String get searchHelpTitle => 'Zoeksyntaxis';
   @override
   String get searchHelpWords =>

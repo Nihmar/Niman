@@ -1092,6 +1092,8 @@ final class LatvianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Saistās ar';
   @override
+  String get searchOrderRelevance => 'Atbilstība';
+  @override
   String get searchHelpTitle => 'Meklēšanas sintakse';
   @override
   String get searchHelpWords => 'Abi vārdi; pēdējais arī kā vārda sākums';

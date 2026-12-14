@@ -1095,6 +1095,8 @@ final class CroatianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Povezuje na';
   @override
+  String get searchOrderRelevance => 'Relevantnost';
+  @override
   String get searchHelpTitle => 'Sintaksa pretraživanja';
   @override
   String get searchHelpWords => 'Obje riječi; zadnja i kao početak riječi';

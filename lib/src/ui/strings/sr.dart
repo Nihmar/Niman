@@ -1097,6 +1097,8 @@ final class SerbianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Повезује на';
   @override
+  String get searchOrderRelevance => 'Релевантност';
+  @override
   String get searchHelpTitle => 'Синтакса претраге';
   @override
   String get searchHelpWords => 'Обе речи; последња и као почетак речи';

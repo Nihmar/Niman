@@ -1102,6 +1102,8 @@ final class FinnishStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Linkittää kohteeseen';
   @override
+  String get searchOrderRelevance => 'Osuvuus';
+  @override
   String get searchHelpTitle => 'Hakusyntaksi';
   @override
   String get searchHelpWords => 'Molemmat sanat; viimeinen myös sanan alkuna';

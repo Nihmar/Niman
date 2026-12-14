@@ -764,6 +764,10 @@ abstract base class Strings {
   String get searchFilterHasLinks;
   String get searchFilterType;
   String get searchFilterLinksTo;
+
+  /// The search's own order, beside the tree's (#1506).
+  String get searchOrderRelevance;
+
   String get searchHelpTitle;
   String get searchHelpWords;
   String get searchHelpPhrase;

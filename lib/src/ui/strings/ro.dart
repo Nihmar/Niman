@@ -1112,6 +1112,8 @@ final class RomanianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Face legătură la';
   @override
+  String get searchOrderRelevance => 'Relevanță';
+  @override
   String get searchHelpTitle => 'Sintaxa căutării';
   @override
   String get searchHelpWords =>

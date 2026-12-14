@@ -26,6 +26,7 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/search/query/query_compiler.dart';
 import 'package:niman/src/search/query/query_note_source.dart';
 import 'package:niman/src/search/query/query_parser.dart';
+import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/search_repo.dart';
 
 /// Notes in the synthetic index; `NIMAN_SCALE=1000000` is the gate.
@@ -98,6 +99,9 @@ const Map<String, String> _through = {
   '-zebra': 'notes_fts',
   '#work -context': 'notes_fts',
 };
+
+/// The orders other than relevance (#1506).
+const List<SearchOrder> _orders = [SearchOrder.modified, SearchOrder.name];
 
 /// The keys the synthetic library has.
 const Set<String> _keys = {'status', 'type'};
@@ -198,12 +202,19 @@ void main() {
     final compiled = await compileFor(db, parseQuery(text, fieldKeys: _keys));
     final statements = <QueryStatement>[
       if (compiled.match != null) ...[
-        compiled.ranked(limit: 200, upTo: scale),
+        compiled.best(limit: 400, upTo: scale),
+        ?compiled.near([1, 2, 3], upTo: scale),
+        compiled.named(compiled.query.containsText, limit: 50),
+        for (final order in _orders) compiled.ordered(order, limit: 200),
         if (compiled.endsInShortPrefix) compiled.edge(20000),
         compiled.paths(),
       ] else ...[
         compiled.listed(limit: 500),
-        compiled.listed(limit: 500, after: 'f0003/n3000.md'),
+        compiled.listed(
+          limit: 500,
+          after: (id: 3000, orderKey: 'f0003/n3000.md'),
+        ),
+        for (final order in _orders) compiled.listed(limit: 500, order: order),
         compiled.count(),
       ],
     ];
@@ -267,6 +278,16 @@ void main() {
         '${countMs > 0 ? '  count $countMs ms' : ''}',
       );
       if (rankedMs > _bar(ceiling)) slow.add('$text: $rankedMs ms');
+      for (final order in _orders) {
+        await search.search(query, id: null, order: order);
+        clock
+          ..reset()
+          ..start();
+        await search.search(query, id: null, order: order);
+        final ms = clock.elapsedMilliseconds;
+        print('    by ${order.name}: $ms ms');
+        if (ms > _bar(ceiling)) slow.add('$text by ${order.name}: $ms ms');
+      }
     }
     expect(slow, isEmpty);
   });

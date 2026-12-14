@@ -1031,6 +1031,8 @@ final class ChineseStrings extends Strings {
   @override
   String get searchFilterLinksTo => '链接到';
   @override
+  String get searchOrderRelevance => '相关性';
+  @override
   String get searchHelpTitle => '搜索语法';
   @override
   String get searchHelpWords => '两个词都要有；最后一个词也可作词首';

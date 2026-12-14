@@ -1041,6 +1041,8 @@ final class JapaneseStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'リンク先';
   @override
+  String get searchOrderRelevance => '関連度';
+  @override
   String get searchHelpTitle => '検索構文';
   @override
   String get searchHelpWords => '両方の語。最後の語は語頭としても一致';

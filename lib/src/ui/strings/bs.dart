@@ -1099,6 +1099,8 @@ final class BosnianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Povezuje na';
   @override
+  String get searchOrderRelevance => 'Relevantnost';
+  @override
   String get searchHelpTitle => 'Sintaksa pretrage';
   @override
   String get searchHelpWords => 'Obje riječi; posljednja i kao početak riječi';

@@ -1092,6 +1092,8 @@ final class NorwegianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Lenker til';
   @override
+  String get searchOrderRelevance => 'Relevans';
+  @override
   String get searchHelpTitle => 'Søkesyntaks';
   @override
   String get searchHelpWords =>

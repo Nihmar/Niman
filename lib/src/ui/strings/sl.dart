@@ -1102,6 +1102,8 @@ final class SlovenianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Povezuje na';
   @override
+  String get searchOrderRelevance => 'Ustreznost';
+  @override
   String get searchHelpTitle => 'Sintaksa iskanja';
   @override
   String get searchHelpWords => 'Obe besedi; zadnja tudi kot začetek besede';

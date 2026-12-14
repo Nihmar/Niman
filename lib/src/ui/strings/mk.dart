@@ -1105,6 +1105,8 @@ final class MacedonianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Се врзува кон';
   @override
+  String get searchOrderRelevance => 'Релевантност';
+  @override
   String get searchHelpTitle => 'Синтакса на пребарување';
   @override
   String get searchHelpWords =>

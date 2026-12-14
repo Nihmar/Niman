@@ -1102,6 +1102,8 @@ final class SpanishStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Enlaza a';
   @override
+  String get searchOrderRelevance => 'Relevancia';
+  @override
   String get searchHelpTitle => 'Sintaxis de búsqueda';
   @override
   String get searchHelpWords =>

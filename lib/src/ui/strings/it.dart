@@ -1108,6 +1108,8 @@ final class ItalianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Collegate a';
   @override
+  String get searchOrderRelevance => 'Pertinenza';
+  @override
   String get searchHelpTitle => 'Sintassi di ricerca';
   @override
   String get searchHelpWords =>

@@ -1106,6 +1106,8 @@ final class CatalanStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Enllaça a';
   @override
+  String get searchOrderRelevance => 'Rellevància';
+  @override
   String get searchHelpTitle => 'Sintaxi de cerca';
   @override
   String get searchHelpWords =>

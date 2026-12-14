@@ -1100,6 +1100,8 @@ final class HungarianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Hivatkozik rá';
   @override
+  String get searchOrderRelevance => 'Relevancia';
+  @override
   String get searchHelpTitle => 'Keresési szintaxis';
   @override
   String get searchHelpWords => 'Mindkét szó; az utolsó szókezdetként is';

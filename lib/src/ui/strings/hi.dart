@@ -1083,6 +1083,8 @@ final class HindiStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'इससे लिंक करता है';
   @override
+  String get searchOrderRelevance => 'प्रासंगिकता';
+  @override
   String get searchHelpTitle => 'खोज का सिंटैक्स';
   @override
   String get searchHelpWords =>

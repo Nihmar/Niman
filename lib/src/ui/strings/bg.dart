@@ -1100,6 +1100,8 @@ final class BulgarianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Сочи към';
   @override
+  String get searchOrderRelevance => 'Релевантност';
+  @override
   String get searchHelpTitle => 'Синтаксис на търсенето';
   @override
   String get searchHelpWords => 'Двете думи; последната и като начало на дума';

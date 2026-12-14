@@ -1098,6 +1098,8 @@ final class SlovakStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Odkazuje na';
   @override
+  String get searchOrderRelevance => 'Relevancia';
+  @override
   String get searchHelpTitle => 'Syntax vyhľadávania';
   @override
   String get searchHelpWords => 'Obe slová; posledné aj ako začiatok slova';

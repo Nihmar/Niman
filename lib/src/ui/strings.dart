@@ -832,6 +832,7 @@ final class AppStrings {
   static String get searchFilterHasLinks => _s.searchFilterHasLinks;
   static String get searchFilterType => _s.searchFilterType;
   static String get searchFilterLinksTo => _s.searchFilterLinksTo;
+  static String get searchOrderRelevance => _s.searchOrderRelevance;
   static String get searchHelpTitle => _s.searchHelpTitle;
   static String get searchHelpWords => _s.searchHelpWords;
   static String get searchHelpPhrase => _s.searchHelpPhrase;

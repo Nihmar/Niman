@@ -68,7 +68,11 @@ final class QueryNoteSource implements NoteSource {
   Future<List<ScanRow>> page(String after, int limit) async {
     final rows = await runQueryStatement(
       _db,
-      _query.listed(limit: limit, after: after, markdownOnly: true),
+      _query.listed(
+        limit: limit,
+        after: (id: 0, orderKey: after),
+        markdownOnly: true,
+      ),
     );
     return [
       for (final row in rows)

@@ -1089,6 +1089,8 @@ final class EstonianStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Lingib märkmele';
   @override
+  String get searchOrderRelevance => 'Asjakohasus';
+  @override
   String get searchHelpTitle => 'Otsingu süntaks';
   @override
   String get searchHelpWords => 'Mõlemad sõnad; viimane ka sõna algusena';

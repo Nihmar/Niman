@@ -1121,6 +1121,8 @@ final class GreekStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Συνδέεται με';
   @override
+  String get searchOrderRelevance => 'Συνάφεια';
+  @override
   String get searchHelpTitle => 'Σύνταξη αναζήτησης';
   @override
   String get searchHelpWords =>

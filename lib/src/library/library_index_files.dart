@@ -95,7 +95,7 @@ final class LibraryIndexFiles {
   }
 
   /// [IndexDatabase.ensureRecentIndex], [IndexDatabase.ensureCreatedIndex],
-  /// [IndexDatabase.ensurePinnedIndex],
+  /// [IndexDatabase.ensureNameIndex], [IndexDatabase.ensurePinnedIndex],
   /// [IndexDatabase.ensureTagCounts] and
   /// [IndexDatabase.ensureStemTrigrams],
   /// logged rather than thrown: their readers answer without them, only
@@ -105,6 +105,7 @@ final class LibraryIndexFiles {
     try {
       await db.ensureRecentIndex();
       await db.ensureCreatedIndex();
+      await db.ensureNameIndex();
       await db.ensurePinnedIndex();
       await db.ensureTagCounts();
       await db.ensureStemTrigrams();

@@ -5,15 +5,24 @@
 /// syntax of the index: `AND`, `NEAR(`, `*`, `^`, `title:` and a lone quote
 /// are all words. The filters are conditions on `notes`
 /// (`query_filter_sql.dart`). A query of filters has no `MATCH` and lists the
-/// notes in path order; a query with words ranks them by bm25, the title ten
-/// times the body, as the search always has.
+/// notes in path order; a query with words ranks them (`ranked_notes.dart`)
+/// from their bm25, the title ten times the body.
 library;
 
 import 'package:niman/src/search/query/query_filter_sql.dart';
+import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
 
 /// A statement and the values it binds, in the order `?1`, `?2`, … name them.
 typedef QueryStatement = ({String sql, List<Object?> args});
+
+/// A row of a list in some order: its id, and its place in the order
+/// (`order_key`). Paths are unique, so in path order the id is not read.
+typedef OrderedRow = ({int id, Object orderKey});
+
+/// How many words may stand between the words of a query for them to count as
+/// close together (#1506).
+const int nearWords = 10;
 
 /// How many characters a prefix has at most for the word search to treat it
 /// as short (#1039): `co*` over a large library has hundreds of thousands of
@@ -81,24 +90,127 @@ final class CompiledQuery {
 
   static const String _markdown = "lower(substr(notes.name, -3)) = '.md'";
 
-  /// The notes the words match, best first, at most [limit]. With [upTo]
-  /// only the notes up to that row id (the cut of a short prefix).
-  QueryStatement ranked({required int limit, int? upTo}) {
+  static const String _hitColumns =
+      'notes.id, notes.path, notes.name, notes.title';
+
+  /// The ids of the best [limit] notes the words match, with the bm25 of each
+  /// as `score`, the lower the better: what the ranking orders
+  /// (`ranked_notes.dart`). With [upTo] only the notes up to that row id (the
+  /// cut of a short prefix).
+  QueryStatement best({required int limit, int? upTo}) {
     final args = SqlArgs();
     final matchRef = args.add(match);
-    final bound = upTo == null
-        ? ''
-        : ' AND notes_fts.rowid <= ${args.add(upTo)}';
+    final bound = _upTo(upTo, args);
     final conditions = _where(args);
     return (
       sql:
-          'SELECT notes.id, notes.path, notes.name, notes.title '
+          'SELECT notes.id, bm25(notes_fts, 10.0, 1.0) AS score '
           'FROM notes_fts JOIN notes ON notes.id = notes_fts.rowid '
           'WHERE notes_fts MATCH $matchRef$bound$conditions '
-          'ORDER BY bm25(notes_fts, 10.0, 1.0) LIMIT ${args.add(limit)}',
+          'ORDER BY score LIMIT ${args.add(limit)}',
       args: args.values,
     );
   }
+
+  /// Those of [ids] whose words stand close together, at most [nearWords]
+  /// words apart; null when the query is not two or more words that go
+  /// together.
+  ///
+  /// One pass over the index for the whole list: `+rowid` keeps SQLite from
+  /// asking the index once per note, which at a million notes is 0.15 s
+  /// against half a minute when the last word is a prefix.
+  QueryStatement? near(Iterable<int> ids, {int? upTo}) {
+    if (_raw || query.branches.length != 1) return null;
+    final words = query.branches.single;
+    if (words.length < 2 || ids.isEmpty) return null;
+    final args = SqlArgs();
+    final matchRef = args.add(
+      'NEAR(${words.map(_term).join(' ')}, $nearWords)',
+    );
+    return (
+      sql:
+          'SELECT rowid AS id FROM notes_fts '
+          'WHERE notes_fts MATCH $matchRef${_upTo(upTo, args)} '
+          'AND +rowid IN (${ids.join(', ')})',
+      args: args.values,
+    );
+  }
+
+  /// The ids of the notes that [name] is the whole title, file name or alias
+  /// of, case aside, among those the filters and the exclusions leave; the
+  /// [limit] modified last. They are found by name, so one whose text does
+  /// not hold the words (an alias) is found too.
+  QueryStatement named(String name, {required int limit}) {
+    final args = SqlArgs();
+    final nameRef = args.add(name.toLowerCase());
+    final conditions = _where(args, excludes: true);
+    return (
+      sql:
+          'SELECT notes.id FROM notes WHERE notes.id IN '
+          '(SELECT note_id FROM note_stems WHERE stem = $nameRef UNION '
+          'SELECT note_id FROM frontmatter_fields '
+          "WHERE key = 'title' AND value = $nameRef) "
+          'AND notes.is_dir = 0$conditions '
+          'ORDER BY notes.modified DESC LIMIT ${args.add(limit)}',
+      args: args.values,
+    );
+  }
+
+  /// The rows of the notes [ids], in no order, with what the ranking reads
+  /// of each: `modified`, and `links`, the links to it up to [mostLinks].
+  static QueryStatement signals(Iterable<int> ids, {required int mostLinks}) =>
+      (
+        sql:
+            'SELECT $_hitColumns, notes.modified, '
+            '(SELECT count(*) FROM (SELECT 1 FROM note_links '
+            'WHERE to_note = notes.id LIMIT $mostLinks)) AS links '
+            'FROM notes WHERE notes.id IN (${ids.join(', ')})',
+        args: const [],
+      );
+
+  /// The notes the words match, in [order], at most [limit]: by date or by
+  /// name every match counts, so a short prefix is not cut.
+  ///
+  /// The join is a `CROSS JOIN`, which SQLite never turns around: walking the
+  /// notes by date and asking the word index about each is half a minute
+  /// where reading the matches and sorting them is 0.2 s.
+  QueryStatement ordered(SearchOrder order, {required int limit}) {
+    final args = SqlArgs();
+    final matchRef = args.add(match);
+    final conditions = _where(args);
+    return (
+      sql:
+          'SELECT $_hitColumns '
+          'FROM notes_fts CROSS JOIN notes ON notes.id = notes_fts.rowid '
+          'WHERE notes_fts MATCH $matchRef$conditions '
+          'ORDER BY ${_by(order).sql} LIMIT ${args.add(limit)}',
+      args: args.values,
+    );
+  }
+
+  static String _upTo(int? upTo, SqlArgs args) =>
+      upTo == null ? '' : ' AND notes_fts.rowid <= ${args.add(upTo)}';
+
+  /// How [order] reads in SQL: the column, whether it goes down, and the
+  /// whole `ORDER BY`, the row id last where two notes can tie.
+  static ({String column, bool down, String sql}) _by(SearchOrder order) =>
+      switch (order) {
+        SearchOrder.relevance => (
+          column: 'notes.path',
+          down: false,
+          sql: 'notes.path',
+        ),
+        SearchOrder.modified => (
+          column: 'notes.modified',
+          down: true,
+          sql: 'notes.modified DESC, notes.id DESC',
+        ),
+        SearchOrder.name => (
+          column: 'notes.name_key',
+          down: false,
+          sql: 'notes.name_key, notes.id',
+        ),
+      };
 
   /// The row id of the [rank]-th match in id order: where the ranking of a
   /// short prefix stops.
@@ -116,22 +228,34 @@ final class CompiledQuery {
     );
   }
 
-  /// The notes of a query of filters, in path order: [limit] of them after
-  /// the path [after]. With [markdownOnly], only the Markdown notes.
+  /// The notes of a query of filters, in [order] (`relevance` is path order,
+  /// there being no words): [limit] of them after the row [after], the last
+  /// of the page before. Each row has its place in the order as `order_key`.
+  /// With [markdownOnly], only the Markdown notes.
   QueryStatement listed({
     required int limit,
-    String? after,
+    SearchOrder order = SearchOrder.relevance,
+    OrderedRow? after,
     bool markdownOnly = false,
   }) {
     final args = SqlArgs();
     final conditions = _where(args);
-    final cursor = after == null ? '' : ' AND notes.path > ${args.add(after)}';
+    final by = _by(order);
+    // The place is what the row had when its page was read: a note edited
+    // since moves in the list, and the next page still starts where the last
+    // one ended.
+    final cursor = after == null
+        ? ''
+        : order == SearchOrder.relevance
+        ? ' AND notes.path > ${args.add(after.orderKey)}'
+        : ' AND (${by.column}, notes.id) ${by.down ? '<' : '>'} '
+              '(${args.add(after.orderKey)}, ${args.add(after.id)})';
     return (
       sql:
-          'SELECT notes.id, notes.path, notes.name, notes.title FROM notes '
+          'SELECT $_hitColumns, ${by.column} AS order_key FROM notes '
           'WHERE notes.is_dir = 0'
           '${markdownOnly ? ' AND $_markdown' : ''}$conditions$cursor '
-          'ORDER BY notes.path LIMIT ${args.add(limit)}',
+          'ORDER BY ${by.sql} LIMIT ${args.add(limit)}',
       args: args.values,
     );
   }
@@ -174,14 +298,16 @@ final class CompiledQuery {
   /// rare word costs about the same, but a word that nearly every note has
   /// reads every note to find the few without it: 31 s at a million notes, with
   /// the one connection held all the while.
-  String _where(SqlArgs args) {
+  ///
+  /// With [excludes] it is asked for even when there is a `MATCH`.
+  String _where(SqlArgs args, {bool excludes = false}) {
     String one(QueryFilter filter) =>
         filterSql(filter, args, folders: _folders);
     final conditions = <String>[
       for (final group in query.filterGroups)
         '(${group.map(one).join(' OR ')})',
     ];
-    if (match == null && query.excluded.isNotEmpty) {
+    if ((match == null || excludes) && query.excluded.isNotEmpty) {
       final words = args.add(_alternatives(query.excluded));
       conditions.add(
         'notes.id NOT IN (SELECT rowid FROM notes_fts '

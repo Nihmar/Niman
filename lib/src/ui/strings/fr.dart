@@ -1115,6 +1115,8 @@ final class FrenchStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Pointe vers';
   @override
+  String get searchOrderRelevance => 'Pertinence';
+  @override
   String get searchHelpTitle => 'Syntaxe de recherche';
   @override
   String get searchHelpWords =>

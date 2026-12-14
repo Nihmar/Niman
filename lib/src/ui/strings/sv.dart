@@ -1101,6 +1101,8 @@ final class SwedishStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Länkar till';
   @override
+  String get searchOrderRelevance => 'Relevans';
+  @override
   String get searchHelpTitle => 'Söksyntax';
   @override
   String get searchHelpWords =>

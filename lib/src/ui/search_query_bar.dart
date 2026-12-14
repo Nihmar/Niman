@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/ui/search_filter_chips.dart';
 import 'package:niman/src/ui/search_filters_button.dart';
 import 'package:niman/src/ui/search_help_dialog.dart';
+import 'package:niman/src/ui/search_order_button.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The top of the Search screen: the query box with its Clear and, where
 /// a pointer aims, its Words/Contains toggle (#712), the row under it
-/// with the segmented mode, the Filters and the help (#1502), Replace and
-/// Tags, the chips of the filters in the box, and the replace panel when
-/// replace mode is on.
+/// with the segmented mode, the order (#1506), the Filters and the help
+/// (#1502), Replace and Tags, the chips of the filters in the box, and the
+/// replace panel when replace mode is on.
 final class SearchQueryBar extends StatelessWidget {
   /// Creates the bar over [query].
   const new({
@@ -29,6 +31,8 @@ final class SearchQueryBar extends StatelessWidget {
     required this.onReplace,
     required this.onOpenTags,
     required this.panel,
+    required this.order,
+    required this.onOrder,
     super.key,
   });
 
@@ -78,6 +82,12 @@ final class SearchQueryBar extends StatelessWidget {
 
   /// The replace panel under the row, or null outside replace mode.
   final Widget? panel;
+
+  /// The order of the results.
+  final SearchOrder order;
+
+  /// Puts the results in another order; null while they can be in one only.
+  final ValueChanged<SearchOrder>? onOrder;
 
   @override
   Widget build(BuildContext context) {
@@ -140,31 +150,17 @@ final class SearchQueryBar extends StatelessWidget {
             children: [
               // Words or contains is a toggle inside the field where a
               // pointer aims (#712); a phone keeps the segmented row.
-              if (!dense)
-                SegmentedButton<bool>(
-                  key: const Key('search-mode'),
-                  segments: [
-                    ButtonSegment(
-                      value: false,
-                      label: Text(AppStrings.searchModeWords),
-                    ),
-                    ButtonSegment(
-                      value: true,
-                      label: Text(AppStrings.searchModeContains),
-                    ),
-                  ],
-                  selected: {contains},
-                  onSelectionChanged: (selection) =>
-                      onContainsChanged(selection.single),
-                  showSelectedIcon: false,
-                  style: const ButtonStyle(
-                    visualDensity: VisualDensity.compact,
-                  ),
-                ),
-              const Spacer(),
-              // Compact so the row stays inside a phone's width with
-              // the replace button showing: at standard density it
-              // overflows by a few pixels at 390 px.
+              // It takes what the buttons leave: its two words are cut before
+              // the row is wider than a narrow phone.
+              Expanded(
+                child: dense
+                    ? const SizedBox.shrink()
+                    : Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: _modeSwitch(),
+                      ),
+              ),
+              SearchOrderButton(order: order, onChanged: onOrder),
               if (canReplace)
                 IconButton(
                   key: const Key('search-replace'),
@@ -194,6 +190,25 @@ final class SearchQueryBar extends StatelessWidget {
       ),
     );
   }
+
+  /// Words/contains as a segmented button, on a phone.
+  Widget _modeSwitch() => SegmentedButton<bool>(
+    key: const Key('search-mode'),
+    segments: [
+      for (final (value, label) in [
+        (false, AppStrings.searchModeWords),
+        (true, AppStrings.searchModeContains),
+      ])
+        ButtonSegment(
+          value: value,
+          label: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+        ),
+    ],
+    selected: {contains},
+    onSelectionChanged: (selection) => onContainsChanged(selection.single),
+    showSelectedIcon: false,
+    style: const ButtonStyle(visualDensity: VisualDensity.compact),
+  );
 
   /// Words/contains as a toggle in the query field, where a pointer aims
   /// (#712): selected means contains, unselected means whole words.

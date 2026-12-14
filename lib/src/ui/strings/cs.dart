@@ -1096,6 +1096,8 @@ final class CzechStrings extends Strings {
   @override
   String get searchFilterLinksTo => 'Odkazuje na';
   @override
+  String get searchOrderRelevance => 'Relevance';
+  @override
   String get searchHelpTitle => 'Syntaxe hledání';
   @override
   String get searchHelpWords => 'Obě slova; poslední i jako začátek slova';

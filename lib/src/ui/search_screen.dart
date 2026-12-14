@@ -7,6 +7,7 @@ import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/search/query/query_needles.dart';
+import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/search_excerpt.dart' show wordTermsOf;
@@ -213,6 +214,12 @@ final class _SearchScreenState extends State<SearchScreen> {
   /// index could not (#1504).
   InsideWords _insideWords = InsideWords.off;
 
+  /// The order the results are asked for in (#1506).
+  SearchOrder _order = SearchOrder.relevance;
+
+  /// Whether they are in it: a Contains scan gives them as it reads the notes.
+  bool _ordered = true;
+
   /// The words the hits on screen matched: what a hit opens at (#1045).
   List<String> _hitTerms = const [];
 
@@ -390,6 +397,12 @@ final class _SearchScreenState extends State<SearchScreen> {
     unawaited(_runSearch());
   }
 
+  void _setOrder(SearchOrder order) {
+    if (_order == order) return;
+    setState(() => _order = order);
+    unawaited(_runSearch());
+  }
+
   void _clearQuery() {
     _query.clear();
     setState(_clearResults);
@@ -399,6 +412,7 @@ final class _SearchScreenState extends State<SearchScreen> {
   void _clearResults() {
     _searched = false;
     _insideWords = InsideWords.off;
+    _ordered = true;
     _pages.clear();
     _taskEventToken = null;
   }
@@ -417,7 +431,7 @@ final class _SearchScreenState extends State<SearchScreen> {
       }
       setState(() => _source = source);
     }
-    await _runner.run(source, _parsed, contains: _contains);
+    await _runner.run(source, _parsed, contains: _contains, order: _order);
   }
 
   /// What runs a query and brings its results here.
@@ -473,6 +487,7 @@ final class _SearchScreenState extends State<SearchScreen> {
     QueryPager? pager,
     ContainsProgress? scan,
     InsideWords insideWords = InsideWords.off,
+    bool ordered = true,
   }) {
     final text = query.text.trim();
     final contains = mode == 'contains';
@@ -484,7 +499,7 @@ final class _SearchScreenState extends State<SearchScreen> {
       'id $id landed in ${clock.elapsedMilliseconds}ms '
       '(${results.length} hits)',
     );
-    final resultsFor = '$mode:$text';
+    final resultsFor = '$mode:${_order.name}:$text';
     final fresh = resultsFor != _resultsFor;
     _resultsFor = resultsFor;
     // Enter pressed while the results were out opens the first of them, once
@@ -495,6 +510,7 @@ final class _SearchScreenState extends State<SearchScreen> {
       _stale = false;
       _scan = scan;
       _insideWords = insideWords;
+      _ordered = ordered;
       // A new result set starts at its top, with nothing marked: the old
       // offset and mark belong to rows that are gone (#1044).
       if (fresh) {
@@ -620,6 +636,8 @@ final class _SearchScreenState extends State<SearchScreen> {
               focusNode: _queryFocus,
               dense: dense,
               contains: _contains,
+              order: _order,
+              onOrder: _ordered ? _setOrder : null,
               session: widget.controller,
               filters: _parsed.filters,
               onAddFilter: _box.add,
