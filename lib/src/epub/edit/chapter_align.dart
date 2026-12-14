@@ -1,0 +1,387 @@
+/// Which block of a chapter's Markdown became which block of the edited one
+/// (#1534): the alignment the write-back is made from, and what moves the
+/// highlights of a book with the text (#1536).
+///
+/// Blocks that read the same are kept. Of the blocks between them, those that
+/// share most of their words are the same block changed: a paragraph split
+/// is one changed block and one added, two joined are one changed and one
+/// removed. A block that moved a little is found by what it says.
+library;
+
+import 'package:niman/src/epub/edit/chapter_diff.dart';
+
+/// What became of a block.
+enum AlignKind {
+  /// It reads the same.
+  kept,
+
+  /// It is the same block with other words.
+  changed,
+
+  /// It is new.
+  added,
+
+  /// It is gone.
+  removed,
+}
+
+/// One block of a text, for alignment: what makes it the same as another,
+/// and its words.
+class AlignBlock {
+  /// A block whose sameness is [key] and whose words are [words].
+  const new(this.key, this.words);
+
+  /// A block of [text], its own key.
+  factory of(String text, {String? key}) =>
+      AlignBlock.lazy(key ?? text, () => text);
+
+  /// A block whose words are those of the text [text] gives, when they are
+  /// asked for: most blocks are never compared by their words.
+  factory lazy(String key, String Function() text) = _LazyBlock;
+
+  /// Two blocks with one key are the same.
+  final String key;
+
+  /// What the block says, word by word.
+  final List<String> words;
+}
+
+final class _LazyBlock extends AlignBlock {
+  new(String key, this._text) : super(key, const <String>[]);
+
+  final String Function() _text;
+  List<String>? _words;
+
+  @override
+  List<String> get words => _words ??= wordsOf(_text());
+}
+
+/// The words of [text]: its runs of letters and digits, in lower case.
+List<String> wordsOf(String text) => [
+  for (final match in _word.allMatches(text)) match[0]!.toLowerCase(),
+];
+
+final RegExp _word = RegExp(r'[\p{L}\p{N}]+', unicode: true);
+
+/// What became of one block, or one pair.
+final class BlockAlign {
+  /// An entry.
+  const new(this.kind, this.oldIndex, this.newIndex, {this.moved = false});
+
+  /// What became of it.
+  final AlignKind kind;
+
+  /// Its index in the old blocks; -1 when it is [AlignKind.added].
+  final int oldIndex;
+
+  /// Its index in the new blocks; -1 when it is [AlignKind.removed].
+  final int newIndex;
+
+  /// Whether the block is not where it was: it moves in the order.
+  final bool moved;
+
+  @override
+  String toString() =>
+      '${kind.name}($oldIndex, $newIndex${moved ? ', moved' : ''})';
+}
+
+/// The alignment of [oldBlocks] with [newBlocks]: every old block once and
+/// every new block once, in the new order, a removed block where it was.
+///
+/// Where blocks differ, [refineOld] and [refineNew] may give a better key and
+/// words for a block: what is the same once read, not only once written.
+List<BlockAlign> alignBlocks(
+  List<AlignBlock> oldBlocks,
+  List<AlignBlock> newBlocks, {
+  AlignBlock Function(int index)? refineOld,
+  AlignBlock Function(int index)? refineNew,
+}) {
+  final ids = <String, int>{};
+  int id(AlignBlock block) => ids.putIfAbsent(block.key, () => ids.length);
+  final matches = diffMatches(
+    [for (final block in oldBlocks) id(block)],
+    [for (final block in newBlocks) id(block)],
+  );
+  final out = <BlockAlign>[];
+  var i = 0;
+  var j = 0;
+  void gap(int i1, int j1) {
+    if (refineOld != null && refineNew != null && i1 > i && j1 > j) {
+      final base = i;
+      final from = j;
+      for (final entry in alignBlocks(
+        [for (var k = i; k < i1; k++) refineOld(k)],
+        [for (var k = j; k < j1; k++) refineNew(k)],
+      )) {
+        out.add(
+          BlockAlign(
+            entry.kind,
+            entry.oldIndex < 0 ? -1 : entry.oldIndex + base,
+            entry.newIndex < 0 ? -1 : entry.newIndex + from,
+            moved: entry.moved,
+          ),
+        );
+      }
+      return;
+    }
+    out.addAll(_pairGap(oldBlocks, i, i1, newBlocks, j, j1));
+  }
+
+  for (final (mi, mj) in matches) {
+    gap(mi, mj);
+    out.add(BlockAlign(AlignKind.kept, mi, mj));
+    i = mi + 1;
+    j = mj + 1;
+  }
+  gap(oldBlocks.length, newBlocks.length);
+  return _moved(out, oldBlocks, newBlocks);
+}
+
+/// The blocks old `[i0, i1)` and new `[j0, j1)`, none of which reads the
+/// same, paired by the words they share, in order.
+List<BlockAlign> _pairGap(
+  List<AlignBlock> oldBlocks,
+  int i0,
+  int i1,
+  List<AlignBlock> newBlocks,
+  int j0,
+  int j1,
+) {
+  final k = i1 - i0;
+  final m = j1 - j0;
+  if (k == 0 || m == 0) {
+    return [
+      for (var i = i0; i < i1; i++) BlockAlign(AlignKind.removed, i, -1),
+      for (var j = j0; j < j1; j++) BlockAlign(AlignKind.added, -1, j),
+    ];
+  }
+  final pairs = k * m <= _dpLimit
+      ? _bestPairs(oldBlocks, i0, i1, newBlocks, j0, j1)
+      : _greedyPairs(oldBlocks, i0, i1, newBlocks, j0, j1);
+  final out = <BlockAlign>[];
+  var i = i0;
+  var j = j0;
+  for (final (pi, pj) in [...pairs, (i1, j1)]) {
+    for (; i < pi; i++) {
+      out.add(BlockAlign(AlignKind.removed, i, -1));
+    }
+    for (; j < pj; j++) {
+      out.add(BlockAlign(AlignKind.added, -1, j));
+    }
+    if (pi < i1) out.add(BlockAlign(AlignKind.changed, pi, pj));
+    i = pi + 1;
+    j = pj + 1;
+  }
+  return out;
+}
+
+const int _dpLimit = 40000;
+
+/// How many words two blocks share, and whether they share enough to be the
+/// same block: at least two fifths of the shorter one's words.
+int _shared(AlignBlock a, AlignBlock b) {
+  if (a.words.isEmpty || b.words.isEmpty) return 0;
+  final seen = <String, int>{};
+  for (final word in a.words) {
+    seen[word] = (seen[word] ?? 0) + 1;
+  }
+  var common = 0;
+  for (final word in b.words) {
+    final left = seen[word] ?? 0;
+    if (left > 0) {
+      seen[word] = left - 1;
+      common++;
+    }
+  }
+  final shorter = a.words.length < b.words.length
+      ? a.words.length
+      : b.words.length;
+  return common * 5 >= shorter * 2 ? common : 0;
+}
+
+List<(int, int)> _bestPairs(
+  List<AlignBlock> oldBlocks,
+  int i0,
+  int i1,
+  List<AlignBlock> newBlocks,
+  int j0,
+  int j1,
+) {
+  final k = i1 - i0;
+  final m = j1 - j0;
+  final score = [
+    for (var a = 0; a < k; a++)
+      [
+        for (var b = 0; b < m; b++)
+          _shared(oldBlocks[i0 + a], newBlocks[j0 + b]),
+      ],
+  ];
+  final dp = [for (var a = 0; a <= k; a++) List<int>.filled(m + 1, 0)];
+  for (var a = k - 1; a >= 0; a--) {
+    for (var b = m - 1; b >= 0; b--) {
+      var best = dp[a + 1][b] > dp[a][b + 1] ? dp[a + 1][b] : dp[a][b + 1];
+      if (score[a][b] > 0 && dp[a + 1][b + 1] + score[a][b] > best) {
+        best = dp[a + 1][b + 1] + score[a][b];
+      }
+      dp[a][b] = best;
+    }
+  }
+  final out = <(int, int)>[];
+  var a = 0;
+  var b = 0;
+  while (a < k && b < m) {
+    if (score[a][b] > 0 && dp[a][b] == dp[a + 1][b + 1] + score[a][b]) {
+      out.add((i0 + a, j0 + b));
+      a++;
+      b++;
+    } else if (dp[a][b] == dp[a + 1][b]) {
+      a++;
+    } else {
+      b++;
+    }
+  }
+  return out;
+}
+
+List<(int, int)> _greedyPairs(
+  List<AlignBlock> oldBlocks,
+  int i0,
+  int i1,
+  List<AlignBlock> newBlocks,
+  int j0,
+  int j1,
+) {
+  final out = <(int, int)>[];
+  var from = j0;
+  for (var i = i0; i < i1; i++) {
+    for (var j = from; j < j1 && j < from + 8; j++) {
+      if (_shared(oldBlocks[i], newBlocks[j]) > 0) {
+        out.add((i, j));
+        from = j + 1;
+        break;
+      }
+    }
+  }
+  return out;
+}
+
+/// A removed block and an added one that read the same are one block that
+/// moved: kept, out of order.
+List<BlockAlign> _moved(
+  List<BlockAlign> entries,
+  List<AlignBlock> oldBlocks,
+  List<AlignBlock> newBlocks,
+) {
+  final removed = <String, List<int>>{};
+  for (final entry in entries) {
+    if (entry.kind == AlignKind.removed) {
+      (removed[oldBlocks[entry.oldIndex].key] ??= <int>[]).add(entry.oldIndex);
+    }
+  }
+  if (removed.isEmpty) return entries;
+  final taken = <int>{};
+  final out = <BlockAlign>[];
+  final pairedNew = <int, int>{};
+  for (final entry in entries) {
+    if (entry.kind != AlignKind.added) continue;
+    final queue = removed[newBlocks[entry.newIndex].key];
+    if (queue != null && queue.isNotEmpty) {
+      final from = queue.removeAt(0);
+      taken.add(from);
+      pairedNew[entry.newIndex] = from;
+    }
+  }
+  for (final entry in entries) {
+    if (entry.kind == AlignKind.removed && taken.contains(entry.oldIndex)) {
+      continue;
+    }
+    if (entry.kind == AlignKind.added &&
+        pairedNew.containsKey(entry.newIndex)) {
+      out.add(
+        BlockAlign(
+          AlignKind.kept,
+          pairedNew[entry.newIndex]!,
+          entry.newIndex,
+          moved: true,
+        ),
+      );
+    } else {
+      out.add(entry);
+    }
+  }
+  return out;
+}
+
+/// A stretch of text that is in both versions of a block: `length` UTF-16
+/// units from `oldStart` of the old text, and from `newStart` of the new.
+typedef TextRun = ({int oldStart, int newStart, int length});
+
+/// The stretches of [oldText] that are in [newText], in order: where each
+/// character of the old text went, for what points into a block by its
+/// characters.
+///
+/// Words that read the same match first; inside the words that changed, the
+/// characters that remain in order. A character not in any run was taken
+/// out or typed over.
+List<TextRun> keptRuns(String oldText, String newText) {
+  final a = oldText.codeUnits;
+  final b = newText.codeUnits;
+  final ids = <String, int>{};
+  int id(String word) => ids.putIfAbsent(word, () => ids.length);
+  final oldWords = _pieces(oldText);
+  final newWords = _pieces(newText);
+  final matches = diffMatches(
+    [for (final w in oldWords) id(oldText.substring(w.$1, w.$2))],
+    [for (final w in newWords) id(newText.substring(w.$1, w.$2))],
+  );
+  final pairs = <(int, int)>[];
+  var oi = 0;
+  var ni = 0;
+  void refine(int oldEnd, int newEnd) {
+    final from = oi < oldWords.length ? oldWords[oi].$1 : a.length;
+    final to = oldEnd < oldWords.length ? oldWords[oldEnd].$1 : a.length;
+    final fromNew = ni < newWords.length ? newWords[ni].$1 : b.length;
+    final toNew = newEnd < newWords.length ? newWords[newEnd].$1 : b.length;
+    for (final (x, y) in diffMatches(
+      a.sublist(from, to),
+      b.sublist(fromNew, toNew),
+      maxEdit: 400,
+    )) {
+      pairs.add((from + x, fromNew + y));
+    }
+  }
+
+  for (final (mi, mj) in matches) {
+    refine(mi, mj);
+    final w = oldWords[mi];
+    final v = newWords[mj];
+    for (var k = 0; k < w.$2 - w.$1; k++) {
+      pairs.add((w.$1 + k, v.$1 + k));
+    }
+    oi = mi + 1;
+    ni = mj + 1;
+  }
+  refine(oldWords.length, newWords.length);
+  final runs = <TextRun>[];
+  for (final (x, y) in pairs) {
+    if (runs.isNotEmpty) {
+      final last = runs.last;
+      if (last.oldStart + last.length == x &&
+          last.newStart + last.length == y) {
+        runs[runs.length - 1] = (
+          oldStart: last.oldStart,
+          newStart: last.newStart,
+          length: last.length + 1,
+        );
+        continue;
+      }
+    }
+    runs.add((oldStart: x, newStart: y, length: 1));
+  }
+  return runs;
+}
+
+/// [text] cut into words and the white space between them, as `[start, end)`.
+List<(int, int)> _pieces(String text) => [
+  for (final m in RegExp(r'\s+|\S+').allMatches(text)) (m.start, m.end),
+];
