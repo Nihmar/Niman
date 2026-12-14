@@ -174,7 +174,6 @@ void main() {
             config: repo,
             secrets: FakeCatalogSecretStore(),
           ),
-          syncChanges: () => null,
           wrote: (root, files) async {},
           cacheDirectory: () async => Directory(p.join(dir.path, '.cache')),
         );

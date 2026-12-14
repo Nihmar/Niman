@@ -51,6 +51,8 @@ final class DownloadNotices {
     messenger.showSnackBar(
       SnackBar(
         key: const Key('download-failed'),
+        // Said in passing: the row still offers the download.
+        persist: false,
         content: Text(
           AppStrings.catalogDownloadFailed(
             failure.title,

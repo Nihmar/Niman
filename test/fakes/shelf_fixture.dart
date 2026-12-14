@@ -46,7 +46,6 @@ final class ShelfFixture {
       root: dir.path,
       config: repo,
       catalogs: service,
-      syncChanges: () => null,
       wrote: (root, files) async {},
       cacheDirectory: () async => Directory(p.join(dir.path, '.cache')),
     );

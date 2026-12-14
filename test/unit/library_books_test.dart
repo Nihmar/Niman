@@ -17,6 +17,7 @@ import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/download/book_download.dart';
 import 'package:niman/src/opds/download/book_download_failure.dart';
+import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/opds/download/download_cancelled.dart';
 import 'package:niman/src/opds/download/download_progress.dart';
 import 'package:niman/src/opds/library_books.dart';
@@ -57,7 +58,6 @@ void main() {
       root: lib.path,
       config: repo,
       catalogs: catalogs,
-      syncChanges: () => null,
       wrote: (root, files) async => wrote.add((root: root, files: files)),
       cacheDirectory: () async {
         cacheAsked++;
@@ -147,7 +147,6 @@ void main() {
           root: lib.path,
           config: repo,
           catalogs: catalogs,
-          syncChanges: () => null,
           wrote: (root, files) async {
             wrote.add((root: root, files: files));
             told.complete();
@@ -260,7 +259,41 @@ void main() {
     });
   });
 
+  test(
+    'the sync handed over after the origins were asked for is heard',
+    () async {
+      // The Shelf on screen while the library opens: its rows ask before the
+      // library's sync is made.
+      await books.origins.refresh();
+      final sync = StreamController<Set<String>>.broadcast();
+      addTearDown(sync.close);
+      books.followSync(sync.stream);
+
+      File(p.join(lib.path, 'a.epub')).writeAsStringSync('x');
+      Directory(p.join(lib.path, '.niman')).createSync();
+      File(p.join(lib.path, BookOrigins.filePath)).writeAsStringSync(
+        '{"a.epub":{"catalog":"c1","entry":"a","url":"u",'
+        '"at":"2026-12-11T10:00:00Z"}}',
+      );
+      final changed = Completer<void>();
+      books.origins.addListener(changed.complete);
+      sync.add({BookOrigins.filePath});
+      await changed.future.timeout(_ceiling);
+      expect(books.origins.pathOf('c1', 'a'), 'a.epub');
+    },
+  );
+
   group('the library closing', () {
+    test('leaves a retry offered before it with nothing to do', () async {
+      server = await FakeOpdsServer.start((r) => r.response.statusCode = 503);
+      final said = books.failures.first;
+      await expectLater(start().result, throwsA(isA<OpdsNetworkFailure>()));
+      final failure = await said.timeout(_ceiling);
+      books.dispose();
+      failure.retry!();
+      expect(books.downloads.active, isEmpty);
+    });
+
     test('cancels what is downloading, and says and tells nothing', () async {
       final release = Completer<void>();
       server = await FakeOpdsServer.start((r) async {

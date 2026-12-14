@@ -165,8 +165,9 @@ page, or the window changes between a phone's shape and a wide one.
   still be cancelled, and then never goes out). Opening a library gains no
   work.
 - **The index follows the sync** through the sync service's `localChanges`
-  (library-relative paths), asked for when the index is made, since the sync
-  is made after the settings.
+  (library-relative paths). The sync is made after the settings, so it is
+  handed over (`LibraryBooks.followSync`) and not asked for: an index made
+  before, by a Shelf on screen while the library opens, hears it too.
 - **A book that is in is told to the library's index**:
   `LibraryBooks.download` waits for the result and calls
   `LibrarySession.wrote(root:, files: [absolute path])` with the root captured

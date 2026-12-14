@@ -39,7 +39,6 @@ void main() {
         config: repo,
         secrets: FakeCatalogSecretStore(),
       ),
-      syncChanges: () => null,
       wrote: (root, files) async {},
       cacheDirectory: () async => Directory(p.join(dir.path, '.cache')),
     );
@@ -186,6 +185,17 @@ void main() {
       findsNothing,
       reason: 'a book that came says nothing: its row does',
     );
+  });
+
+  testWidgets('goes by itself, with its Retry', (tester) async {
+    await serve(tester, (r) => r.response.statusCode = 503);
+    await pumpApp(tester);
+    await download(tester);
+    expect(find.byKey(const Key('download-retry')), findsOneWidget);
+    await tester.pumpAndSettle(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('download-failed')), findsNothing);
   });
 
   testWidgets('says neither the address nor a raw exception', (tester) async {

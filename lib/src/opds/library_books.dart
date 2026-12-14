@@ -37,16 +37,14 @@ import 'package:path/path.dart' as p;
 final class LibraryBooks {
   /// The books of the library at [root].
   ///
-  /// The sync's stream of locally written library-relative paths is asked
-  /// of `_syncChanges` when it is needed, since the sync is made after the
-  /// settings; `_wrote` tells the library's index of the files written,
-  /// which the watcher alone does not see on every platform; and
-  /// `_cacheDirectory` is where the device keeps thumbnails.
+  /// `_wrote` tells the library's index of the files written, which the
+  /// watcher alone does not see on every platform; `_cacheDirectory` is where
+  /// the device keeps thumbnails. The sync, made after the settings, is
+  /// handed over with [followSync].
   new({
     required this.root,
     required this._config,
     required this.catalogs,
-    required this._syncChanges,
     required this._wrote,
     this._cacheDirectory = thumbnailCacheDirectory,
   }) {
@@ -60,12 +58,14 @@ final class LibraryBooks {
   final CatalogService catalogs;
 
   final LibraryConfigRepo _config;
-  final Stream<Set<String>>? Function() _syncChanges;
   final Future<void> Function(String root, List<String> files) _wrote;
   final Future<Directory> Function() _cacheDirectory;
   final StreamController<BookDownloadFailure> _failures =
       StreamController<BookDownloadFailure>.broadcast();
+  final StreamController<Set<String>> _synced =
+      StreamController<Set<String>>.broadcast();
   late final StreamSubscription<String> _accounts;
+  StreamSubscription<Set<String>>? _sync;
   BookDownloads? _downloads;
   BookOriginIndex? _origins;
   Future<CatalogThumbnails>? _thumbnails;
@@ -84,7 +84,17 @@ final class LibraryBooks {
   /// Which entry of which catalog is a file of the library, and where; made
   /// on the first ask and not read until `refresh()`.
   BookOriginIndex get origins =>
-      _origins ??= BookOriginIndex(root: root, syncChanges: _syncChanges());
+      _origins ??= BookOriginIndex(root: root, syncChanges: _synced.stream);
+
+  /// Follows [changes], the library-relative paths the sync wrote here: a
+  /// book, or the record of one, that comes with it is in the [origins] from
+  /// then on. The index of origins may have been made already — the Shelf can
+  /// be on screen while the library opens — and hears it all the same.
+  void followSync(Stream<Set<String>> changes) {
+    if (_disposed) return;
+    unawaited(_sync?.cancel());
+    _sync = changes.listen(_synced.add);
+  }
 
   /// The books that did not come, wherever the user is by then.
   Stream<BookDownloadFailure> get failures => _failures.stream;
@@ -111,16 +121,17 @@ final class LibraryBooks {
     );
     if (running == null) {
       unawaited(
-        _seeThrough(
-          started,
-          () => download(
+        _seeThrough(started, () {
+          // The offer may outlive the library it was made for.
+          if (_disposed) return;
+          download(
             catalog: catalog,
             entry: entry,
             acquisition: acquisition,
             defaultFolder: defaultFolder,
             unknownAuthor: unknownAuthor,
-          ),
-        ),
+          );
+        }),
       );
     }
     return started;
@@ -202,6 +213,8 @@ final class LibraryBooks {
     if (_disposed) return;
     _disposed = true;
     unawaited(_accounts.cancel());
+    unawaited(_sync?.cancel());
+    unawaited(_synced.close());
     _downloads?.dispose();
     _origins?.dispose();
     _thumbnailsMade?.close();

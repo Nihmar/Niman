@@ -82,7 +82,6 @@ final class OpenLibrarySettings {
     String abs,
     AppDatabase appDb, {
     required bool opening,
-    Stream<Set<String>>? Function() syncChanges = _noSync,
     Future<void> Function(String root, List<String> files) wrote = _told,
   }) async {
     // Whether this open is a library being created: a folder with no
@@ -127,7 +126,6 @@ final class OpenLibrarySettings {
       root: abs,
       config: config,
       catalogs: catalogs,
-      syncChanges: syncChanges,
       wrote: wrote,
     );
     return config;
@@ -145,8 +143,6 @@ final class OpenLibrarySettings {
     // otherwise, so the next open never starts from the last one's.
     _features.value = const Features();
   }
-
-  static Stream<Set<String>>? _noSync() => null;
 
   static Future<void> _told(String root, List<String> files) async {}
 
