@@ -120,17 +120,7 @@ ChapterLoad loadChapterToEditNow({
     final entry = layout.named(file);
     if (entry == null) return ChapterUnreadable('no $file in the book');
     final bytes = readZipEntry(input, layout, entry, limit: epubMaxTextBytes);
-    final dir = p.posix.dirname(file);
-    String? resolve(String src) {
-      final decoded = percentDecoded(src.split('#').first);
-      if (decoded.isEmpty) return null;
-      final joined = dir == '.' || dir.isEmpty
-          ? decoded
-          : p.posix.join(dir, decoded);
-      final name = p.posix.normalize(joined);
-      return layout.named(name) == null ? null : name;
-    }
-
+    final resolve = chapterPictureResolver(layout, file);
     final source = EpubChapterSource.read(
       fileName: file,
       bytes: bytes,
@@ -234,4 +224,22 @@ Map<String, String> _extract(
     out[target] = stored.path;
   }
   return out;
+}
+
+/// Which file of the zip a picture of the chapter [file] names by its `src`,
+/// or null when the book has none.
+String? Function(String src) chapterPictureResolver(
+  ZipLayout layout,
+  String file,
+) {
+  final dir = p.posix.dirname(file);
+  return (src) {
+    final decoded = percentDecoded(src.split('#').first);
+    if (decoded.isEmpty) return null;
+    final joined = dir == '.' || dir.isEmpty
+        ? decoded
+        : p.posix.join(dir, decoded);
+    final name = p.posix.normalize(joined);
+    return layout.named(name) == null ? null : name;
+  };
 }

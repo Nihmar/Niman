@@ -13,11 +13,13 @@ import 'dart:async';
 import 'dart:isolate';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show TextSelection;
 import 'package:niman/src/core/disk_stamp.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/epub/draft/draft_merge.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
+import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/editing/changed_count.dart';
 import 'package:niman/src/epub/editing/chapter_editing.dart';
@@ -316,6 +318,54 @@ final class EpubEditSession extends ChangeNotifier {
     return _writing = _writing.then((_) => drafts.write(next));
   }
 
+  /// The Markdown of every chapter that has changes, by its file in the zip,
+  /// in reading order: the chapters open, and the draft's that were not
+  /// opened yet — opened now, which puts the draft on the book as it is.
+  ///
+  /// Throws [ChapterOpenException].
+  Future<Map<String, String>> editedChapters() async {
+    for (final entry
+        in (draft?.chapters ?? const <String, DraftChapter>{}).entries) {
+      if (!_open.containsKey(entry.key) && !entry.value.isEmpty) {
+        await open(entry.key);
+      }
+    }
+    return {
+      for (final file in chapters)
+        if (_open[file] case final editing? when editing.isChanged)
+          file: editing.text,
+    };
+  }
+
+  /// Undoes [change] of the chapter [file]: the block as it was, or none
+  /// where it was added. The editor, the counts and the draft follow, as for
+  /// any edit.
+  Future<void> revert(String file, ChapterChange change) async {
+    final editing = await open(file);
+    final text = revertChange(editing.text, change);
+    final at = editing.surface.selection.extent;
+    editing.surface.applyEdit(
+      text,
+      TextSelection.collapsed(offset: at.clamp(0, text.length)),
+    );
+    _schedule();
+  }
+
+  /// Lets go of every change made so far, in memory: a save took them into
+  /// the book, or they were thrown away. Nothing is written for them, and
+  /// nothing written is touched.
+  void forget() {
+    _timer?.cancel();
+    _timer = null;
+    _epoch++;
+    _open.clear();
+    _opening.clear();
+    _counts.clear();
+    _countedAt.clear();
+    draft = null;
+    _notify();
+  }
+
   /// Dismisses the paragraph at [index] of the chapter [file]'s unplaced
   /// ones: the user put it where it belongs, or does not want it.
   void dismissUnplaced(String file, int index) {
@@ -331,16 +381,9 @@ final class EpubEditSession extends ChangeNotifier {
   /// Throws every change away: the draft goes, and the chapters are read again
   /// from the book when they are next opened.
   Future<void> discard() async {
-    _timer?.cancel();
-    _timer = null;
-    _epoch++;
-    _open.clear();
-    _counts.clear();
-    _countedAt.clear();
-    draft = null;
+    forget();
     await _writing;
     await drafts.delete(root, relativePath);
-    _notify();
   }
 
   void _notify() {

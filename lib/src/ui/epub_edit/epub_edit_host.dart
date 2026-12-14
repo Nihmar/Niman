@@ -13,6 +13,7 @@ import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/edit/epub_edit_check.dart';
 import 'package:niman/src/epub/edit/epub_edit_refusal.dart';
+import 'package:niman/src/epub/editing/draft_reconcile.dart';
 import 'package:niman/src/epub/editing/epub_edit_session.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/markdown/render/read_selection.dart';
@@ -115,9 +116,18 @@ final class EpubEditHost extends ChangeNotifier with WidgetsBindingObserver {
     unawaited(drafts.cleanOnce());
     final key = positions?.keyOf(path);
     _cacheDir = await pane().cacheDir();
-    final saved = key == null || refusal != null
+    var saved = key == null || refusal != null
         ? null
         : await drafts.read(positions!.root, key);
+    if (saved != null) {
+      // A save that died after publishing the book left a draft the book
+      // already holds: it goes by itself.
+      final reconciled = await reconcileDraft(file, saved);
+      if (!identical(reconciled, saved)) {
+        await drafts.write(reconciled);
+        saved = reconciled.isEmpty ? null : reconciled;
+      }
+    }
     if (_disposed || attached != _attached) return;
     _readStamp = stamp;
     _refusal = refusal;
