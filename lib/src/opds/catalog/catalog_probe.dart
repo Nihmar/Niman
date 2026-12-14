@@ -157,8 +157,6 @@ final class CatalogProbe {
         trustedFingerprint: trustedFingerprint,
         user: user,
       ),
-      // The second try carried the account and the catalog still did not
-      // take it: it asks for a sign-in other than Basic.
       // The catalog said how to sign in, and it is not by user and password:
       // an account would be of no use, so none is asked for.
       OpdsAuthFailure(unsupportedSignIn: true) => CatalogNotOpds(
@@ -167,6 +165,8 @@ final class CatalogProbe {
         trustedFingerprint: trustedFingerprint,
         user: user,
       ),
+      // The second try carried the account and the catalog still did not
+      // take it: it asks for a sign-in other than Basic.
       OpdsAuthFailure() when withAccount => CatalogNotOpds(
         address: address,
         detail: CatalogNotOpds.unsupportedSignIn,
