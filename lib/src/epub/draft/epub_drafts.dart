@@ -15,6 +15,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:crypto/crypto.dart';
+import 'package:niman/src/core/files.dart' show isMarkdownNote;
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:path/path.dart' as p;
@@ -121,11 +122,15 @@ final class EpubDrafts {
   }
 
   /// Drops the drafts of the books [paths] of [root] — files the library saw
-  /// leave — and of the books under them.
+  /// leave — and of the books under them. A note has none, and costs nothing.
   Future<void> removed(String root, Iterable<String> paths) async {
+    final gone = [
+      for (final path in paths)
+        if (!isMarkdownNote(path)) path,
+    ];
+    if (gone.isEmpty) return;
     final folder = await _folder();
     if (folder == null || !Directory(folder).existsSync()) return;
-    final gone = paths.toList(growable: false);
     await _queued(folder, () async {
       try {
         await Isolate.run(() => removeDraftFiles(folder, root, gone));
