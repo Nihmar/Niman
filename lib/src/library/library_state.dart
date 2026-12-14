@@ -815,8 +815,8 @@ final class LibraryController implements LibrarySession {
       _changes.bump(tree: tree, folders: folders);
 
   /// Fires with the paths a re-index pruned, and drops their reading
-  /// positions, review states and book origins: those files are ones the library saw
-  /// leave (#492, #533).
+  /// positions, review states and book origins: those files are ones the
+  /// library saw leave (#492, #533, #1521).
   void _onRemoved(String root, Set<String> removed) {
     if (removed.isEmpty || _changes.isClosed) return;
     _changes.removed(removed);
