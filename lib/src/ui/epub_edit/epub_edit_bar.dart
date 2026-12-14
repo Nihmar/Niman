@@ -143,8 +143,10 @@ final class EpubEditBar extends StatelessWidget {
       child: Text(AppStrings.actionSave),
     );
     final status = Text(
-      '${AppStrings.epubEditChanged(changed)} · '
-      '${AppStrings.epubEditDraftKept}',
+      changed == 0
+          ? AppStrings.epubEditChanged(0)
+          : '${AppStrings.epubEditChanged(changed)} · '
+                '${AppStrings.epubEditDraftKept}',
       key: const Key('epub-edit-status'),
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
