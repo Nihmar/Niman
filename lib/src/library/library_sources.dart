@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
@@ -10,6 +11,7 @@ import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/tag_repo.dart';
+import 'package:niman/src/search/vocab/isolate_vocabulary.dart';
 import 'package:niman/src/templates/repo.dart';
 
 /// What the open library's surfaces read the index through: the search,
@@ -32,6 +34,7 @@ final class LibrarySources {
     required this.ops,
     required this.searchDbFactory,
     required this.indexChanges,
+    this.indexFileOf,
   });
 
   /// The open library's root, or null while none is open.
@@ -54,9 +57,14 @@ final class LibrarySources {
   /// the links re-resolve on (#867).
   final Stream<void> indexChanges;
 
+  /// Where a library's index file is, for the vocabulary questions that run
+  /// on a connection of their own (#1504); null — tests, with an index in
+  /// memory — answers Contains by reading the notes.
+  final Future<File> Function(String libraryPath)? indexFileOf;
+
   /// The cached search source; the background-isolate worker connection is
   /// created once per open library and reused (see [searchSource]).
-  SearchSource? _searchSource;
+  SearchRepo? _searchSource;
 
   /// The search connection when it is a distinct database from the index
   /// one; closed with the library, since it is that library's file.
@@ -85,7 +93,15 @@ final class LibrarySources {
     if (source == null) {
       final db = await searchDbFactory(root);
       _searchDb = identical(db, indexDb) ? null : db;
-      source = SearchRepo(db, root: root);
+      final locate = indexFileOf;
+      source = SearchRepo(
+        db,
+        root: root,
+        vocabulary: locate == null
+            ? null
+            : IsolateVocabulary((await locate(root)).path),
+        changes: indexChanges,
+      );
       _searchSource = source;
     }
     return source;
@@ -228,6 +244,7 @@ final class LibrarySources {
   /// caller to close when it is not the index connection itself.
   IndexDatabase? releaseSearch() {
     final searchDb = _searchDb;
+    unawaited(_searchSource?.close());
     _searchSource = null;
     _searchDb = null;
     return searchDb;

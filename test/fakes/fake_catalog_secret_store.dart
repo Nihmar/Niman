@@ -7,6 +7,10 @@ final class FakeCatalogSecretStore implements CatalogSecretStore {
   /// The stored secrets, by [SecureCatalogSecretStore.keyOf].
   final Map<String, CatalogSecret> secrets = {};
 
+  /// While set, a [read] waits for it: a test holds the device's answer back,
+  /// and decides what happens meanwhile.
+  Future<void>? gate;
+
   /// What [write] throws instead of storing, when set.
   Exception? writeFailure;
 
@@ -14,8 +18,10 @@ final class FakeCatalogSecretStore implements CatalogSecretStore {
       SecureCatalogSecretStore.keyOf(p.normalize(libraryPath), catalogId);
 
   @override
-  Future<CatalogSecret?> read(String libraryPath, String catalogId) async =>
-      secrets[_key(libraryPath, catalogId)];
+  Future<CatalogSecret?> read(String libraryPath, String catalogId) async {
+    await gate;
+    return secrets[_key(libraryPath, catalogId)];
+  }
 
   @override
   Future<void> write(

@@ -47,6 +47,8 @@ LibraryFeature? featureOf(AppCommand command) => switch (command) {
   AppCommand.newKanban => LibraryFeature.kindKanban,
   AppCommand.recognizeText => LibraryFeature.ocr,
   AppCommand.tabHome => LibraryFeature.home,
+  AppCommand.tabShelf => LibraryFeature.readers,
+  AppCommand.addCatalog => LibraryFeature.catalogs,
   AppCommand.newNote ||
   AppCommand.toggleSidebar ||
   AppCommand.closeTab ||

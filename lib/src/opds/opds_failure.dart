@@ -72,3 +72,15 @@ final class OpdsParseFailure extends OpdsFailure {
   /// See [OpdsFailure.new].
   const new(super.message);
 }
+
+/// The device could not keep the file: the disk is full, or the library's
+/// folder cannot be written (#1521). Not the catalog's fault, and not the
+/// network's: trying again helps only once the cause is gone.
+final class OpdsStorageFailure extends OpdsFailure {
+  /// [diskFull] says the cause is a full disk (or a quota), not another
+  /// I/O error.
+  const new(super.message, {this.diskFull = false});
+
+  /// Whether the device ran out of space.
+  final bool diskFull;
+}

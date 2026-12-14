@@ -18,7 +18,7 @@ ChapterChangeKind? retag(WriteContext c, MdLeaf o, MdLeaf n, Site site) {
   final element = site.element;
   if (o.kind == MdKind.item || o.kind == MdKind.note || element == null) {
     throw c.fail(
-      ChapterFailureReason.unsupported,
+      ChapterFailureReason.kindChange,
       n.line,
       'this block cannot become another kind of block',
     );
@@ -40,7 +40,7 @@ ChapterChangeKind? taskEdit(WriteContext c, MdLeaf o, MdLeaf n, Site site) {
       .firstOrNull;
   if (o.task == null || n.task == null || box == null) {
     throw c.fail(
-      ChapterFailureReason.unsupported,
+      ChapterFailureReason.taskBox,
       n.line,
       'a box cannot be added to an item or taken off it',
     );

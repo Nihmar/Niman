@@ -1,11 +1,16 @@
 // An edited chapter back into its XHTML (#1534): the bytes — encodings,
 // line endings, special spaces — and the markup a book may hold in a
 // paragraph that is not tags and words.
+//
+// XHTML is written in pieces, and a space between two would be a word
+// of the book: its literals run on without one.
+// ignore_for_file: missing_whitespace_between_adjacent_strings
 import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_source.dart';
 import 'package:niman/src/epub/edit/chapter_write.dart';
 
@@ -247,7 +252,8 @@ void main() {
         writeBackChapter(book, '${book.markdown}\n\n> [!tip] Titolo\n> corpo');
         fail('it wrote');
       } on ChapterWriteFailure catch (e) {
-        expect(e.reason, ChapterFailureReason.unsupported);
+        expect(e.reason, ChapterFailureReason.notStorable);
+        expect(e.lock?.reason, ChapterLockReason.callout);
         expect(e.line, 4);
         expect(e.excerpt, '> [!tip] Titolo');
         expect(e.detail, contains('callout'));
@@ -373,6 +379,106 @@ void main() {
         book.markdown.replaceFirst('c d', 'c e'),
       );
       expect(result.xhtml, contains('<p></p>'));
+    });
+  });
+
+  group('blocks of another kind are not the same block', () {
+    test('a paragraph that goes and a table that comes', () {
+      final book = chapterOf(
+        page('<p>uno due tre</p><p>onda la luce</p><p>fine</p>'),
+      );
+      final result = writeChecked(
+        book,
+        'uno due tre\n\n| onda | luce |\n| --- | --- |\n| a | b |\n\nfine',
+      );
+      expect(result.xhtml, contains('<table>'));
+      expect(result.xhtml, isNot(contains('<p></p>')));
+    });
+
+    test('text that was no element made a heading is a heading added', () {
+      final book = chapterOf(page('<div>uno</div>testo libero<div>due</div>'));
+      final result = writeChecked(
+        book,
+        book.markdown.replaceFirst('testo libero', '## testo libero'),
+      );
+      expect(result.xhtml, contains('<h2>testo libero</h2>'));
+    });
+  });
+
+  group('what is refused on its own account', () {
+    test('a heading with a break made a paragraph, the break a space', () {
+      final book = chapterOf(
+        page('<h2 class="t" id="h"><span>I</span><br/>Il mare</h2><p>x</p>'),
+      );
+      expect(book.markdown, startsWith('## I Il mare'));
+      final result = writeChecked(
+        book,
+        book.markdown.replaceFirst('## I Il mare', 'I Il mare'),
+      );
+      expect(
+        result.xhtml,
+        contains('<p class="t" id="h"><span>I</span> Il mare</p>'),
+      );
+      final back = writeChecked(chapterOf(result.xhtml), '## I Il mare\n\nx');
+      expect(
+        back.xhtml,
+        contains('<h2 class="t" id="h"><span>I</span> Il mare</h2>'),
+      );
+    });
+
+    test('a note taken out while it is cited', () {
+      final book = chapterOf(
+        page(
+          '<p>Testo<a href="#n" epub:type="noteref">1</a></p>'
+          '<aside id="n" epub:type="footnote"><p>Nota.</p></aside>',
+        ),
+      );
+      expect(
+        () => writeBackChapter(book, 'Testo[^1]'),
+        throwsA(
+          isA<ChapterWriteFailure>()
+              .having(
+                (e) => e.reason,
+                'reason',
+                ChapterFailureReason.noteStillCited,
+              )
+              .having((e) => e.line, 'line', 0),
+        ),
+      );
+    });
+
+    test('a reference no note answers', () {
+      final book = chapterOf(page('<p>uno</p><p>due</p>'));
+      expect(
+        () => writeBackChapter(book, 'uno[^7]\n\ndue'),
+        throwsA(
+          isA<ChapterWriteFailure>().having(
+            (e) => e.reason,
+            'reason',
+            ChapterFailureReason.danglingNote,
+          ),
+        ),
+      );
+      // Escaped, or in code, it is the characters it says.
+      final ok = writeChecked(book, 'uno \\[^7] `[^8]`\n\ndue');
+      expect(ok.xhtml, contains('[^7]'));
+    });
+
+    test('a chapter left with no text', () {
+      final book = chapterOf(page('<h2 id="a">uno</h2><p id="b">due</p>'));
+      for (final empty in ['', '  \n\n', '---']) {
+        expect(
+          () => writeBackChapter(book, empty),
+          throwsA(
+            isA<ChapterWriteFailure>().having(
+              (e) => e.reason,
+              'reason',
+              ChapterFailureReason.emptyChapter,
+            ),
+          ),
+          reason: '[$empty]',
+        );
+      }
     });
   });
 }

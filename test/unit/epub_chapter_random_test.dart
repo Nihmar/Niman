@@ -9,6 +9,7 @@ import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 
 import '../fakes/epub_chapter_edit.dart';
 import '../fakes/epub_chapter_gen.dart';
@@ -48,6 +49,14 @@ void main() {
           // The one refusal an edit may meet: a block taken out from between
           // two runs of bare text would run them into one paragraph.
           if (e.detail.contains('run the text before and after')) continue;
+          // And the ones that keep an element valid: nothing is written
+          // between the parts of a figure, a definition list, and nothing
+          // of a definition list is taken out alone.
+          if (e.reason == ChapterFailureReason.noPlace) continue;
+          if (e.reason == ChapterFailureReason.readOnly &&
+              e.lock?.reason == ChapterLockReason.term) {
+            continue;
+          }
           failures.add('#$n ${edit.log}: $e');
         } on TestFailure catch (e) {
           failures.add('#$n ${edit.log}: ${e.message}');

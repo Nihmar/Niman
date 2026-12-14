@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace.dart';
 
 /// In-memory [ReplaceSource] for widget tests: records every request and
@@ -19,7 +20,13 @@ base class FakeReplaceSource implements ReplaceSource {
 
   /// Every preview request, in order.
   final List<
-    ({String term, bool caseSensitive, ReplaceMode mode, String? onlyPath})
+    ({
+      String term,
+      bool caseSensitive,
+      ReplaceMode mode,
+      String? onlyPath,
+      SearchQuery? scope,
+    })
   >
   previews = [];
 
@@ -31,6 +38,7 @@ base class FakeReplaceSource implements ReplaceSource {
       bool caseSensitive,
       ReplaceMode mode,
       Set<String>? only,
+      SearchQuery? scope,
       Set<String> skip,
     })
   >
@@ -52,6 +60,7 @@ base class FakeReplaceSource implements ReplaceSource {
     required bool caseSensitive,
     ReplaceMode mode = ReplaceMode.words,
     String? onlyPath,
+    SearchQuery? scope,
     int limit = replacePreviewLimit,
   }) async* {
     previews.add((
@@ -59,6 +68,7 @@ base class FakeReplaceSource implements ReplaceSource {
       caseSensitive: caseSensitive,
       mode: mode,
       onlyPath: onlyPath,
+      scope: scope,
     ));
     var finished = false;
     try {
@@ -86,12 +96,14 @@ base class FakeReplaceSource implements ReplaceSource {
     required bool caseSensitive,
     ReplaceMode mode = ReplaceMode.words,
     String? onlyPath,
+    SearchQuery? scope,
   }) async {
     previews.add((
       term: term,
       caseSensitive: caseSensitive,
       mode: mode,
       onlyPath: onlyPath,
+      scope: scope,
     ));
     return preview;
   }
@@ -103,6 +115,7 @@ base class FakeReplaceSource implements ReplaceSource {
     required bool caseSensitive,
     ReplaceMode mode = ReplaceMode.words,
     Set<String>? only,
+    SearchQuery? scope,
     Set<String> skip = const {},
     void Function(int done, int total)? onProgress,
   }) async {
@@ -113,6 +126,7 @@ base class FakeReplaceSource implements ReplaceSource {
       caseSensitive: caseSensitive,
       mode: mode,
       only: only,
+      scope: scope,
       skip: skip,
     ));
     return report;

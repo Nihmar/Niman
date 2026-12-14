@@ -12,6 +12,7 @@ import 'package:meta/meta.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/flashcards/review_store.dart';
 import 'package:niman/src/home/home_file.dart';
+import 'package:niman/src/opds/download/book_origins.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/sync/webdav/webdav_multistatus.dart';
 import 'package:niman/src/sync/webdav/webdav_probe.dart';
@@ -28,6 +29,7 @@ const Set<String> libraryStateFiles = {
   '.niman/settings.json',
   '.niman/counters.json',
   '.niman/dictionary.txt',
+  BookOrigins.filePath,
   ReadingPositions.filePath,
   ReviewStore.filePath,
   HomeFile.filePath,

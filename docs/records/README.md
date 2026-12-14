@@ -32,6 +32,7 @@ block-parser plans followed on 2026-11-26.
 | [comic-reader.md](comic-reader.md) | Reading comic archives (CBZ, CBR, CB7, CBT): RAR in pure Dart, the costly archives and their cache, the look, the hints and the choice per comic, spreads (#1420) |
 | [annotations.md](annotations.md) | Annotating a PDF or a book in a companion note (#284) |
 | [dictionary.md](dictionary.md) | Looking up a selected word's meaning in packs built from Wiktionary, downloaded per language: the sources weighed, the owner's decisions, the 35 packs, the engine, the pipeline, the phases (#1379) |
+| [search-rework.md](search-rework.md) | What the search could not do and the plan to fix it in three phases; phase 1, one query language — the grammar's decisions, the filters left out, and what each filter costs at a million notes (#1511, #1502) |
 | [sync.md](sync.md) | Note history and WebDAV sync: the decisions, settled before the code |
 | [history-store.md](history-store.md) | The history as objects, deltas and an append-only log, with nothing flushed on a save's path (#1148) |
 | [index-reconcile.md](index-reconcile.md) | The index scan, a directory at a time with bounded memory (#302) |
@@ -51,4 +52,5 @@ block-parser plans followed on 2026-11-26.
 | [library-features.md](library-features.md) | A per-library switchboard for the macro features: the model, the gating seam, the introduction, the phases (#1109) — built in 0.2.6 |
 | [apple-platforms.md](apple-platforms.md) | The plan for macOS and iOS: storage grants, the Mac desktop, widgets, signing, CI, phases and the owner's decisions — built in 0.3.0 (preview) |
 | [opds-catalogs.md](opds-catalogs.md) | A library's OPDS catalogs: the list in `settings.json` and its merge, the password and the trusted certificate on the device, the address a user types, the probe (#1520) |
+| [opds-downloads.md](opds-downloads.md) | A book from a catalog into the library: the streamed download and where it lands, `.niman/books.json` and the lookup a page of rows asks, the thumbnails and their device cache (#1521) |
 | [review-v0.1.3.md](review-v0.1.3.md) | Code review of everything merged after v0.1.3: what was fixed, what is open |

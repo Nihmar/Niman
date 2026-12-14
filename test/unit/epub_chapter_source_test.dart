@@ -11,6 +11,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive_io.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_source.dart';
 import 'package:niman/src/epub/epub_archive.dart';
 import 'package:niman/src/epub/epub_book.dart';
@@ -143,25 +144,25 @@ void main() {
         book.blocks.where((b) => !b.editable),
         hasLength(book.blocks.length - 3),
       );
-      final all = reasons.whereType<String>().join('|');
-      for (final reason in [
-        'merged cells',
-        'SVG',
-        'MathML',
-        'code',
-        'callout',
-        'definition list',
-        'ruby',
-        'after its nested list',
-      ]) {
-        expect(all, contains(reason));
-      }
+      expect(
+        {for (final lock in reasons) lock?.reason},
+        containsAll([
+          ChapterLockReason.mergedCells,
+          ChapterLockReason.svg,
+          ChapterLockReason.mathml,
+          ChapterLockReason.code,
+          ChapterLockReason.callout,
+          ChapterLockReason.term,
+          ChapterLockReason.foreignElement,
+          ChapterLockReason.textAfterList,
+        ]),
+      );
     });
 
     test('a chapter that is not well-formed is read-only whole', () {
       final book = chapterOf(page('<p>One<br></p><p>Two</p>'));
       expect(book.editable, isFalse);
-      expect(book.lock, contains('well-formed'));
+      expect(book.lock?.reason, ChapterLockReason.notXml);
       expect(book.blocks.every((b) => !b.editable), isTrue);
     });
 
@@ -173,7 +174,7 @@ void main() {
       ];
       final book = chapterOf('', bytes: bytes);
       expect(book.editable, isFalse);
-      expect(book.lock, contains('bytes'));
+      expect(book.lock?.reason, ChapterLockReason.bytes);
     });
 
     test('blocks the trace could not reach are read-only, not guessed', () {

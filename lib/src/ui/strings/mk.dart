@@ -1198,14 +1198,80 @@ final class MacedonianStrings extends Strings {
   String get searchModeContains => 'Содержи';
   @override
   String get searchEmptyHint =>
-      'Пишете за да барате во библиотеката, или key = value за '
-      'филтрирање по frontmatter';
+      'Внесете за пребарување на библиотеката. Додајте филтри, на пр. #ознака, '
+      'in:папка или status:draft; копчето ? ја прикажува синтаксата';
   @override
   String get searchTooShortHint => 'Пишете барем 2 знака';
   @override
   String get searchNoMatches => 'Нема совпаѓања';
   @override
   String get searchLoadMore => 'Прикажи повеќе';
+  @override
+  String get searchFiltersTooltip => 'Филтри';
+  @override
+  String get searchFilterTag => 'Ознака';
+  @override
+  String get searchFilterFolder => 'Папка';
+  @override
+  String get searchFilterModifiedSince => 'Изменето од';
+  @override
+  String get searchFilterModifiedBefore => 'Изменето пред';
+  @override
+  String get searchFilterCreatedSince => 'Создадено од';
+  @override
+  String get searchFilterCreatedBefore => 'Создадено пред';
+  @override
+  String get searchFilterHasLinks => 'Има врски';
+  @override
+  String get searchFilterType => 'Вид белешка';
+  @override
+  String get searchFilterLinksTo => 'Се врзува кон';
+  @override
+  String get searchOrderRelevance => 'Релевантност';
+  @override
+  String get searchHelpTitle => 'Синтакса на пребарување';
+  @override
+  String get searchHelpWords =>
+      'Двата збора; последниот и како почеток на збор';
+  @override
+  String get searchHelpPhrase => 'Точната фраза';
+  @override
+  String get searchHelpNot => 'Без зборот';
+  @override
+  String get searchHelpOr => 'Едното или другото (OR со големи букви)';
+  @override
+  String get searchHelpTag => 'Ја има ознаката';
+  @override
+  String get searchHelpField => 'Поле frontmatter (важи и status = draft)';
+  @override
+  String get searchHelpFolder => 'Во папката';
+  @override
+  String get searchHelpDates =>
+      'Изменето или создадено: година, месец или ден, со > < >= <=';
+  @override
+  String get searchHelpLinks => 'Има врска кон друга белешка';
+  @override
+  String get searchHelpType => 'Белешки од тој вид';
+  @override
+  String get searchHelpLinksTo => 'Белешки што се врзуваат кон белешката';
+  @override
+  String get searchHelpNotes =>
+      'OR спојува два збора или два филтри; помеѓу збор и филтер е само зборот '
+      'OR. has:task сè уште не е достапен: индексот не познава задачи.';
+  @override
+  String get searchInFolderAction => 'Барај во оваа папка';
+  @override
+  String get searchRecentTitle => 'Неодамнешни пребарувања';
+  @override
+  String get searchSavedTitle => 'Зачувани пребарувања';
+  @override
+  String get searchRemoveRecent => 'Отстрани од неодамнешните пребарувања';
+  @override
+  String get searchSaveQuery => 'Зачувај го ова пребарување';
+  @override
+  String get searchUnsaveQuery => 'Отстрани од зачуваните пребарувања';
+  @override
+  String get searchSavedMoveToTop => 'Премести најгоре';
   @override
   String get searchStop => 'Запри';
   @override
@@ -1217,6 +1283,25 @@ final class MacedonianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Задачи и настани · $count';
   @override
   String searchNotes(int count) => 'Белешки · $count';
+  @override
+  String searchMatches(int count) => 'Совпаѓања: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Совпаѓања: $count+';
+  @override
+  String get searchMatchesFurther => 'Совпаѓања натаму';
+  @override
+  String get searchLookingInIndex => 'Пребарување меѓу зборовите на индексот…';
+  @override
+  String get searchInsideWords =>
+      'Не се најдени цели зборови — се прикажуваат '
+      'совпаѓања во рамки на зборови';
+  @override
+  String get searchNoWholeWords => 'Не се најдени цели зборови';
+  @override
+  String get searchInsideWordsScan =>
+      'Барај во рамки на зборови (ги чита сите белешки)';
+  @override
+  String searchDidYouMean(String text) => 'Дали мислевте $text?';
   @override
   String searchGoal(String scope) => 'Цел: $scope';
 
@@ -6093,4 +6178,137 @@ final class MacedonianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Не можеше да се создаде слика за оваа анотација.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Каталози';
+  @override
+  String get featureOffCatalogs =>
+      'Без каталози: полицата ги чува само книгите на самата библиотека.';
+  @override
+  String get shelfAddCatalog => 'Додај каталог';
+  @override
+  String get shelfNoCatalogs =>
+      'Сè уште нема каталози. Додајте еден за да ги прелистувате неговите '
+      'книги.';
+  @override
+  String get shelfOfferBody =>
+      'Полицата ги содржи вашите каталози и книги. Да се прикаже во '
+      'навигацијата?';
+  @override
+  String get catalogEdit => 'Уреди';
+  @override
+  String get catalogEditTitle => 'Уредување на каталог';
+  @override
+  String get catalogRemove => 'Отстрани';
+  @override
+  String catalogRemoveTitle(String name) => 'Да се отстрани „$name“?';
+  @override
+  String get catalogRemoveBody =>
+      'Каталогот се отстранува од библиотеката на сите уреди, а неговата '
+      'лозинка од овој. Веќе преземените книги остануваат.';
+  @override
+  String get catalogAddressLabel => 'Адреса на каталогот';
+  @override
+  String get catalogName => 'Име';
+  @override
+  String get catalogPasswordNote =>
+      'Лозинката останува на овој уред, во безбедното складиште на системот. '
+      'Името, адресата и корисникот на каталогот патуваат со библиотеката: '
+      'другите уреди бараат само лозинка.';
+  @override
+  String get catalogTry => 'Пробај';
+  @override
+  String get catalogAdd => 'Додај';
+  @override
+  String get catalogPlainWarning =>
+      'Адресата е http://: лозинката и книгите патуваат нешифрирани. Тоа е во '
+      'ред на домашна мрежа или преку VPN.';
+  @override
+  String catalogFound(String title) => 'OPDS каталог „$title“.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS каталог „$title“. Бара корисник и лозинка.';
+  @override
+  String get catalogNeedsCredentials => 'Каталогот бара корисник и лозинка.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Каталогот не го прифати овој корисник и лозинка.';
+  @override
+  String get catalogNotOpds => 'Адресата одговара, но не со OPDS каталог.';
+  @override
+  String get catalogNotFound => 'На оваа адреса нема ништо.';
+  @override
+  String get catalogUnreachable => 'Каталогот не може да се достигне.';
+  @override
+  String get catalogAddressEmpty => 'Внесете ја адресата на каталогот.';
+  @override
+  String get catalogAddressScheme =>
+      'Адресата мора да започнува со http:// или https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Не ставајте корисник и лозинка во адресата: за нив има посебни полиња.';
+  @override
+  String get catalogAddressInvalid => 'Ова не е веб-адреса.';
+  @override
+  String catalogPasswordTitle(String name) => 'Лозинка за „$name“';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Овој уред сè уште нема лозинка за $user. Ќе остане тука, во безбедното '
+      'складиште на системот.';
+  @override
+  String get catalogEnterPassword => 'Внеси лозинка';
+  @override
+  String get catalogBack => 'Назад';
+  @override
+  String get catalogSearchHint => 'Пребарај во каталогот';
+  @override
+  String get catalogEmpty => 'Овде нема ништо.';
+  @override
+  String get catalogMoreFailed => 'Следната страница не можеше да се вчита.';
+  @override
+  String get catalogStateDrm => 'Заштитено со DRM: Niman не може да го отвори';
+  @override
+  String get catalogStateNoFormat => 'Нема формат што Niman може да го отвори';
+  @override
+  String catalogDownloading(String percent) => 'Преземање $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Преземање…';
+  @override
+  String get catalogFormats => 'Формат';
+  @override
+  String get catalogFormatNoOpen => 'не се отвора во Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Од каталогот $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Преземи во библиотеката';
+  @override
+  String get tabShelf => 'Полица';
+  @override
+  String get shelfInLibrary => 'Во библиотеката';
+  @override
+  String get shelfReading => 'Во читање';
+  @override
+  String get shelfGridPending =>
+      'Овде ќе бидат книгите од библиотеката, со корици, филтри и '
+      'подредување. Тој дел допрва доаѓа.';
+  @override
+  String get catalogStorageFull => 'На уредот нема повеќе слободен простор.';
+  @override
+  String get catalogStorageFailed =>
+      'Во папката на библиотеката не може да се пишува.';
+  @override
+  String get catalogDownloadNotBook => 'Каталогот не прати книга.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ не е преземена. $reason';
+  @override
+  String get booksFolderDefault => 'Книги';
+  @override
+  String get unknownAuthorFolder => 'Непознат автор';
+  @override
+  String get catalogDownloadFolderTitle => 'Папка за преземања';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Книгите одат тука, по една папка за автор.';
 }

@@ -1208,14 +1208,79 @@ final class SlovenianStrings extends Strings {
   String get searchModeContains => 'Vsebuje';
   @override
   String get searchEmptyHint =>
-      'Vpisajte za iskanje po knjižnici ali ključ = vrednost za filtriranje '
-      'po frontmatterju';
+      'Vtipkajte za iskanje po knjižnici. Dodajte filtre, npr. #oznaka, '
+      'in:mapa ali status:draft; gumb ? prikaže sintakso';
   @override
   String get searchTooShortHint => 'Vpisajte vsaj 2 znaka';
   @override
   String get searchNoMatches => 'Ni zadetkov';
   @override
   String get searchLoadMore => 'Prikaži več';
+  @override
+  String get searchFiltersTooltip => 'Filtri';
+  @override
+  String get searchFilterTag => 'Oznaka';
+  @override
+  String get searchFilterFolder => 'Mapa';
+  @override
+  String get searchFilterModifiedSince => 'Spremenjeno od';
+  @override
+  String get searchFilterModifiedBefore => 'Spremenjeno pred';
+  @override
+  String get searchFilterCreatedSince => 'Ustvarjeno od';
+  @override
+  String get searchFilterCreatedBefore => 'Ustvarjeno pred';
+  @override
+  String get searchFilterHasLinks => 'Ima povezave';
+  @override
+  String get searchFilterType => 'Vrsta zapiska';
+  @override
+  String get searchFilterLinksTo => 'Povezuje na';
+  @override
+  String get searchOrderRelevance => 'Ustreznost';
+  @override
+  String get searchHelpTitle => 'Sintaksa iskanja';
+  @override
+  String get searchHelpWords => 'Obe besedi; zadnja tudi kot začetek besede';
+  @override
+  String get searchHelpPhrase => 'Natančna fraza';
+  @override
+  String get searchHelpNot => 'Brez besede';
+  @override
+  String get searchHelpOr => 'Ena ali druga (OR z velikimi črkami)';
+  @override
+  String get searchHelpTag => 'Ima oznako';
+  @override
+  String get searchHelpField => 'Polje frontmatter (velja tudi status = draft)';
+  @override
+  String get searchHelpFolder => 'Znotraj mape';
+  @override
+  String get searchHelpDates =>
+      'Spremenjeno ali ustvarjeno: leto, mesec ali dan, z > < >= <=';
+  @override
+  String get searchHelpLinks => 'Ima povezavo na drug zapisek';
+  @override
+  String get searchHelpType => 'Zapiski te vrste';
+  @override
+  String get searchHelpLinksTo => 'Zapiski, ki se povezujejo na zapisek';
+  @override
+  String get searchHelpNotes =>
+      'OR združuje dve besedi ali dva filtra; med besedo in filtrom je samo '
+      'beseda OR. has:task še ni na voljo: kazalo ne pozna opravil.';
+  @override
+  String get searchInFolderAction => 'Išči v tej mapi';
+  @override
+  String get searchRecentTitle => 'Nedavna iskanja';
+  @override
+  String get searchSavedTitle => 'Shranjena iskanja';
+  @override
+  String get searchRemoveRecent => 'Odstrani iz nedavnih iskanj';
+  @override
+  String get searchSaveQuery => 'Shrani to iskanje';
+  @override
+  String get searchUnsaveQuery => 'Odstrani iz shranjenih iskanj';
+  @override
+  String get searchSavedMoveToTop => 'Premakni na vrh';
   @override
   String get searchStop => 'Ustavi';
   @override
@@ -1227,6 +1292,24 @@ final class SlovenianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Opravila in dogodki · $count';
   @override
   String searchNotes(int count) => 'Zapiski · $count';
+  @override
+  String searchMatches(int count) => 'Ujemanja: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Ujemanja: $count+';
+  @override
+  String get searchMatchesFurther => 'Ujemanja naprej';
+  @override
+  String get searchLookingInIndex => 'Iskanje po besedah kazala…';
+  @override
+  String get searchInsideWords =>
+      'Ni celih besed — prikazana so ujemanja znotraj besed';
+  @override
+  String get searchNoWholeWords => 'Ni celih besed';
+  @override
+  String get searchInsideWordsScan =>
+      'Išči znotraj besed (prebere vse zapiske)';
+  @override
+  String searchDidYouMean(String text) => 'Ste mislili $text?';
   @override
   String searchGoal(String scope) => 'Cilj: $scope';
 
@@ -6110,4 +6193,134 @@ final class SlovenianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Za to opombo ni bilo mogoče ustvariti slike.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalogi';
+  @override
+  String get featureOffCatalogs =>
+      'Brez katalogov: Polica hrani samo knjige same knjižnice.';
+  @override
+  String get shelfAddCatalog => 'Dodaj katalog';
+  @override
+  String get shelfNoCatalogs =>
+      'Še ni katalogov. Dodajte enega in prebirajte njegove knjige.';
+  @override
+  String get shelfOfferBody =>
+      'Polica vsebuje vaše kataloge in knjige. Jo prikažem v navigaciji?';
+  @override
+  String get catalogEdit => 'Uredi';
+  @override
+  String get catalogEditTitle => 'Urejanje kataloga';
+  @override
+  String get catalogRemove => 'Odstrani';
+  @override
+  String catalogRemoveTitle(String name) => 'Odstranim »$name«?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalog se odstrani iz knjižnice na vseh napravah, njegovo geslo pa s '
+      'te. Že prenesene knjige ostanejo.';
+  @override
+  String get catalogAddressLabel => 'Naslov kataloga';
+  @override
+  String get catalogName => 'Ime';
+  @override
+  String get catalogPasswordNote =>
+      'Geslo ostane v tej napravi, v varnem shranjevalniku sistema. Ime, '
+      'naslov in uporabnik kataloga potujejo s knjižnico: druge naprave '
+      'vprašajo le za geslo.';
+  @override
+  String get catalogTry => 'Preizkusi';
+  @override
+  String get catalogAdd => 'Dodaj';
+  @override
+  String get catalogPlainWarning =>
+      'Naslov je http://: geslo in knjige potujejo nešifrirano. V domačem '
+      'omrežju ali prek VPN je to v redu.';
+  @override
+  String catalogFound(String title) => 'Katalog OPDS »$title«.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Katalog OPDS »$title«. Zahteva uporabnika in geslo.';
+  @override
+  String get catalogNeedsCredentials => 'Katalog zahteva uporabnika in geslo.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalog tega uporabnika in gesla ni sprejel.';
+  @override
+  String get catalogNotOpds => 'Naslov odgovori, vendar ne s katalogom OPDS.';
+  @override
+  String get catalogNotFound => 'Na tem naslovu ni ničesar.';
+  @override
+  String get catalogUnreachable => 'Katalog ni dosegljiv.';
+  @override
+  String get catalogAddressEmpty => 'Vnesite naslov kataloga.';
+  @override
+  String get catalogAddressScheme =>
+      'Naslov se mora začeti s http:// ali https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Uporabnika in gesla ne pišite v naslov: imata svoji polji.';
+  @override
+  String get catalogAddressInvalid => 'To ni spletni naslov.';
+  @override
+  String catalogPasswordTitle(String name) => 'Geslo za »$name«';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Ta naprava še nima gesla za $user. Ostalo bo tukaj, v varnem '
+      'shranjevalniku sistema.';
+  @override
+  String get catalogEnterPassword => 'Vnesi geslo';
+  @override
+  String get catalogBack => 'Nazaj';
+  @override
+  String get catalogSearchHint => 'Išči po katalogu';
+  @override
+  String get catalogEmpty => 'Tukaj ni ničesar.';
+  @override
+  String get catalogMoreFailed => 'Naslednje strani ni bilo mogoče naložiti.';
+  @override
+  String get catalogStateDrm => 'Zaščiteno z DRM: Niman ga ne more odpreti';
+  @override
+  String get catalogStateNoFormat => 'Ni oblike, ki jo Niman lahko odpre';
+  @override
+  String catalogDownloading(String percent) => 'Prenašanje $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Prenašanje…';
+  @override
+  String get catalogFormats => 'Oblika';
+  @override
+  String get catalogFormatNoOpen => 'se v Nimanu ne odpre';
+  @override
+  String catalogFromCatalog(String name) => 'Iz kataloga $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Prenesi v knjižnico';
+  @override
+  String get tabShelf => 'Polica';
+  @override
+  String get shelfInLibrary => 'V knjižnici';
+  @override
+  String get shelfReading => 'V branju';
+  @override
+  String get shelfGridPending =>
+      'Tukaj bodo knjige iz knjižnice z naslovnicami, filtri in razvrščanjem. '
+      'Ta del šele pride.';
+  @override
+  String get catalogStorageFull => 'V napravi ni več prostora.';
+  @override
+  String get catalogStorageFailed => 'V mapo knjižnice ni mogoče pisati.';
+  @override
+  String get catalogDownloadNotBook => 'Katalog ni poslal knjige.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '»$title« ni bil prenesen. $reason';
+  @override
+  String get booksFolderDefault => 'Knjige';
+  @override
+  String get unknownAuthorFolder => 'Neznani avtor';
+  @override
+  String get catalogDownloadFolderTitle => 'Mapa za prenesene knjige';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Knjige gredo sem, ena mapa na avtorja.';
 }

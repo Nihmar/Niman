@@ -1,10 +1,10 @@
 /// The Home's saved search tile (#535): a query of its own and its first
-/// results. The query is the search screen's: words, or `key = value`.
+/// results. The query is the search screen's (#1502): words, phrases and
+/// filters in one grammar.
 library;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/db/index_database.dart';
-import 'package:niman/src/search/query.dart';
+import 'package:niman/src/search/query/query_parser.dart';
 import 'package:niman/src/ui/home/home_host.dart';
 import 'package:niman/src/ui/home/home_tile_frame.dart';
 import 'package:niman/src/ui/home/home_tile_loader.dart';
@@ -34,23 +34,12 @@ final class SearchTile extends StatelessWidget {
   static const int limit = 8;
 
   Future<List<HomeNoteRow>> _load() async {
-    final controller = host.controller;
-    if (fieldQuery(query) case (:final key, :final value)) {
-      final notes = await (await controller.fieldSource)?.notesWithField(
-        key,
-        value,
-        limit: limit,
-      );
-      return [
-        for (final note in (notes ?? const <Note>[]).take(limit))
-          homeNoteRow(note),
-      ];
-    }
-    final source = await controller.searchSource;
+    final source = await host.controller.searchSource;
     if (source == null) return const [];
     // No id: a read beside the Search tab's own, never superseding it.
+    final keys = await source.fieldKeys();
     final hits = await source.search(
-      buildFtsQuery(query),
+      parseQuery(query, fieldKeys: keys),
       id: null,
       limit: limit,
     );

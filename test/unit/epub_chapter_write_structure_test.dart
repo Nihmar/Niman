@@ -43,10 +43,7 @@ void main() {
         book,
         book.markdown.replaceFirst('- uno\n\n', '- uno\n\n- uno bis\n\n'),
       );
-      expect(
-        result.xhtml,
-        contains('<li id="i1">uno</li>\n<li class="x">uno bis</li>'),
-      );
+      expect(result.xhtml, contains('<li id="i1">uno</li>\n<li>uno bis</li>'));
     });
 
     test('an item with a paragraph in it is written with one', () {
@@ -131,6 +128,18 @@ void main() {
       );
       expect(result.xhtml, contains('<ol>'));
     });
+  });
+
+  test('two lists the edit leaves side by side stay two lists', () {
+    final book = chapterOf(
+      page(
+        '<ul class="a"><li>uno</li></ul><p>x y z</p><ul class="b"><li>due</li></ul>',
+      ),
+    );
+    final result = writeChecked(book, '- uno\n\n- due\n\n- tre');
+    expect(result.xhtml, contains('<ul class="a"><li>uno</li></ul>'));
+    expect(result.xhtml, contains('<ul class="b"><li>due</li>'));
+    expect(result.xhtml, contains('<li>tre</li>'));
   });
 
   group('tasks', () {
@@ -339,7 +348,7 @@ void main() {
           isA<ChapterWriteFailure>().having(
             (e) => e.reason,
             'reason',
-            ChapterFailureReason.unsupported,
+            ChapterFailureReason.noteAdded,
           ),
         ),
       );

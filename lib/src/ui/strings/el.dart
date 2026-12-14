@@ -1219,14 +1219,82 @@ final class GreekStrings extends Strings {
   String get searchModeContains => 'Περιέχει';
   @override
   String get searchEmptyHint =>
-      'Γράψτε για αναζήτηση στη βιβλιοθήκη ή key = value για φίλτρο '
-      'frontmatter';
+      'Πληκτρολογήστε για αναζήτηση στη βιβλιοθήκη. Προσθέστε φίλτρα όπως '
+      '#ετικέτα, in:φάκελος ή status:draft· το κουμπί ? δείχνει τη σύνταξη';
   @override
   String get searchTooShortHint => 'Γράψτε τουλάχιστον 2 χαρακτήρες';
   @override
   String get searchNoMatches => 'Δεν υπάρχουν ταυτοτήτες';
   @override
   String get searchLoadMore => 'Εμφάνιση περισσότερων';
+  @override
+  String get searchFiltersTooltip => 'Φίλτρα';
+  @override
+  String get searchFilterTag => 'Ετικέτα';
+  @override
+  String get searchFilterFolder => 'Φάκελος';
+  @override
+  String get searchFilterModifiedSince => 'Τροποποιήθηκε από';
+  @override
+  String get searchFilterModifiedBefore => 'Τροποποιήθηκε πριν';
+  @override
+  String get searchFilterCreatedSince => 'Δημιουργήθηκε από';
+  @override
+  String get searchFilterCreatedBefore => 'Δημιουργήθηκε πριν';
+  @override
+  String get searchFilterHasLinks => 'Έχει συνδέσμους';
+  @override
+  String get searchFilterType => 'Είδος σημείωσης';
+  @override
+  String get searchFilterLinksTo => 'Συνδέεται με';
+  @override
+  String get searchOrderRelevance => 'Συνάφεια';
+  @override
+  String get searchHelpTitle => 'Σύνταξη αναζήτησης';
+  @override
+  String get searchHelpWords =>
+      'Και οι δύο λέξεις· η τελευταία και ως αρχή λέξης';
+  @override
+  String get searchHelpPhrase => 'Η ακριβής φράση';
+  @override
+  String get searchHelpNot => 'Χωρίς τη λέξη';
+  @override
+  String get searchHelpOr => 'Το ένα ή το άλλο (OR με κεφαλαία)';
+  @override
+  String get searchHelpTag => 'Έχει την ετικέτα';
+  @override
+  String get searchHelpField =>
+      'Πεδίο frontmatter (ισχύει και το status = draft)';
+  @override
+  String get searchHelpFolder => 'Μέσα στον φάκελο';
+  @override
+  String get searchHelpDates =>
+      'Τροποποιήθηκε ή δημιουργήθηκε: έτος, μήνας ή ημέρα, με > < >= <=';
+  @override
+  String get searchHelpLinks => 'Έχει σύνδεσμο σε άλλη σημείωση';
+  @override
+  String get searchHelpType => 'Σημειώσεις αυτού του είδους';
+  @override
+  String get searchHelpLinksTo => 'Σημειώσεις που συνδέονται με τη σημείωση';
+  @override
+  String get searchHelpNotes =>
+      'Το OR ενώνει δύο λέξεις ή δύο φίλτρα· ανάμεσα σε λέξη και φίλτρο είναι '
+      'απλώς η λέξη OR. Το has:task δεν είναι ακόμη διαθέσιμο: το ευρετήριο '
+      'δεν γνωρίζει εργασίες.';
+  @override
+  String get searchInFolderAction => 'Αναζήτηση σε αυτόν τον φάκελο';
+  @override
+  String get searchRecentTitle => 'Πρόσφατες αναζητήσεις';
+  @override
+  String get searchSavedTitle => 'Αποθηκευμένες αναζητήσεις';
+  @override
+  String get searchRemoveRecent => 'Αφαίρεση από τις πρόσφατες αναζητήσεις';
+  @override
+  String get searchSaveQuery => 'Αποθήκευση αυτής της αναζήτησης';
+  @override
+  String get searchUnsaveQuery => 'Αφαίρεση από τις αποθηκευμένες αναζητήσεις';
+  @override
+  String get searchSavedMoveToTop => 'Μετακίνηση στην κορυφή';
   @override
   String get searchStop => 'Διακοπή';
   @override
@@ -1239,6 +1307,26 @@ final class GreekStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Εργασίες και συμβάντα · $count';
   @override
   String searchNotes(int count) => 'Σημειώσεις · $count';
+  @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 αντιστοιχία' : '$count αντιστοιχίες';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ αντιστοιχίες';
+  @override
+  String get searchMatchesFurther => 'Αντιστοιχίες παρακάτω';
+  @override
+  String get searchLookingInIndex => 'Αναζήτηση στις λέξεις του ευρετηρίου…';
+  @override
+  String get searchInsideWords =>
+      'Δεν βρέθηκαν ολόκληρες λέξεις — εμφανίζονται '
+      'αντιστοιχίες μέσα σε λέξεις';
+  @override
+  String get searchNoWholeWords => 'Δεν βρέθηκαν ολόκληρες λέξεις';
+  @override
+  String get searchInsideWordsScan =>
+      'Αναζήτηση μέσα σε λέξεις (διαβάζει όλες τις σημειώσεις)';
+  @override
+  String searchDidYouMean(String text) => 'Εννοούσατε $text;';
   @override
   String searchGoal(String scope) => 'Στόχος: $scope';
 
@@ -6236,4 +6324,142 @@ final class GreekStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Δεν ήταν δυνατή η δημιουργία εικόνας για αυτό το σχόλιο.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Κατάλογοι';
+  @override
+  String get featureOffCatalogs =>
+      'Χωρίς καταλόγους: το Ράφι κρατά μόνο τα βιβλία της ίδιας της '
+      'βιβλιοθήκης.';
+  @override
+  String get shelfAddCatalog => 'Προσθήκη καταλόγου';
+  @override
+  String get shelfNoCatalogs =>
+      'Δεν υπάρχουν ακόμη κατάλογοι. Προσθέστε έναν για να περιηγηθείτε στα '
+      'βιβλία του.';
+  @override
+  String get shelfOfferBody =>
+      'Το Ράφι περιέχει τους καταλόγους και τα βιβλία σας. Να εμφανιστεί στην '
+      'πλοήγηση;';
+  @override
+  String get catalogEdit => 'Επεξεργασία';
+  @override
+  String get catalogEditTitle => 'Επεξεργασία καταλόγου';
+  @override
+  String get catalogRemove => 'Αφαίρεση';
+  @override
+  String catalogRemoveTitle(String name) => 'Αφαίρεση του «$name»;';
+  @override
+  String get catalogRemoveBody =>
+      'Ο κατάλογος αφαιρείται από τη βιβλιοθήκη σε όλες τις συσκευές και ο '
+      'κωδικός του από αυτήν. Τα βιβλία που έχουν ήδη ληφθεί παραμένουν.';
+  @override
+  String get catalogAddressLabel => 'Διεύθυνση καταλόγου';
+  @override
+  String get catalogName => 'Όνομα';
+  @override
+  String get catalogPasswordNote =>
+      'Ο κωδικός μένει σε αυτή τη συσκευή, στον ασφαλή χώρο αποθήκευσης του '
+      'συστήματος. Το όνομα, η διεύθυνση και ο χρήστης του καταλόγου '
+      'ταξιδεύουν με τη βιβλιοθήκη: οι άλλες συσκευές ζητούν μόνο τον κωδικό.';
+  @override
+  String get catalogTry => 'Δοκιμή';
+  @override
+  String get catalogAdd => 'Προσθήκη';
+  @override
+  String get catalogPlainWarning =>
+      'Η διεύθυνση είναι http://: ο κωδικός και τα βιβλία ταξιδεύουν χωρίς '
+      'κρυπτογράφηση. Αυτό είναι εντάξει σε οικιακό δίκτυο ή μέσω VPN.';
+  @override
+  String catalogFound(String title) => 'Κατάλογος OPDS «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Κατάλογος OPDS «$title». Ζητά χρήστη και κωδικό.';
+  @override
+  String get catalogNeedsCredentials => 'Ο κατάλογος ζητά χρήστη και κωδικό.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Ο κατάλογος δεν δέχτηκε αυτόν τον χρήστη και κωδικό.';
+  @override
+  String get catalogNotOpds => 'Η διεύθυνση απαντά, αλλά όχι με κατάλογο OPDS.';
+  @override
+  String get catalogNotFound => 'Δεν υπάρχει τίποτα σε αυτή τη διεύθυνση.';
+  @override
+  String get catalogUnreachable => 'Δεν ήταν δυνατή η πρόσβαση στον κατάλογο.';
+  @override
+  String get catalogAddressEmpty =>
+      'Πληκτρολογήστε τη διεύθυνση του καταλόγου.';
+  @override
+  String get catalogAddressScheme =>
+      'Η διεύθυνση πρέπει να αρχίζει με http:// ή https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Μην βάζετε χρήστη και κωδικό στη διεύθυνση: έχουν δικά τους πεδία.';
+  @override
+  String get catalogAddressInvalid => 'Αυτή δεν είναι διεύθυνση ιστού.';
+  @override
+  String catalogPasswordTitle(String name) => 'Κωδικός για το «$name»';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Αυτή η συσκευή δεν έχει ακόμη κωδικό για τον $user. Θα μείνει εδώ, '
+      'στον ασφαλή χώρο αποθήκευσης του συστήματος.';
+  @override
+  String get catalogEnterPassword => 'Εισαγωγή κωδικού';
+  @override
+  String get catalogBack => 'Πίσω';
+  @override
+  String get catalogSearchHint => 'Αναζήτηση στον κατάλογο';
+  @override
+  String get catalogEmpty => 'Δεν υπάρχει τίποτα εδώ.';
+  @override
+  String get catalogMoreFailed => 'Η επόμενη σελίδα δεν φορτώθηκε.';
+  @override
+  String get catalogStateDrm =>
+      'Προστατεύεται με DRM: το Niman δεν μπορεί να το ανοίξει';
+  @override
+  String get catalogStateNoFormat =>
+      'Κανένας μορφότυπος που να ανοίγει το Niman';
+  @override
+  String catalogDownloading(String percent) => 'Λήψη $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Λήψη…';
+  @override
+  String get catalogFormats => 'Μορφότυπος';
+  @override
+  String get catalogFormatNoOpen => 'δεν ανοίγει στο Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Από τον κατάλογο $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Λήψη στη βιβλιοθήκη';
+  @override
+  String get tabShelf => 'Ράφι';
+  @override
+  String get shelfInLibrary => 'Στη βιβλιοθήκη';
+  @override
+  String get shelfReading => 'Διαβάζω';
+  @override
+  String get shelfGridPending =>
+      'Εδώ θα εμφανίζονται τα βιβλία της βιβλιοθήκης, με εξώφυλλα, φίλτρα και '
+      'ταξινόμηση. Αυτό το μέρος έρχεται αργότερα.';
+  @override
+  String get catalogStorageFull => 'Δεν έχει μείνει χώρος στη συσκευή.';
+  @override
+  String get catalogStorageFailed =>
+      'Δεν είναι δυνατή η εγγραφή στον φάκελο της βιβλιοθήκης.';
+  @override
+  String get catalogDownloadNotBook => 'Ο κατάλογος δεν έστειλε βιβλίο.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      'Το «$title» δεν λήφθηκε. $reason';
+  @override
+  String get booksFolderDefault => 'Βιβλία';
+  @override
+  String get unknownAuthorFolder => 'Άγνωστος συγγραφέας';
+  @override
+  String get catalogDownloadFolderTitle =>
+      'Φάκελος για τα βιβλία που λαμβάνονται';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Τα βιβλία πηγαίνουν εδώ, ένας φάκελος ανά συγγραφέα.';
 }

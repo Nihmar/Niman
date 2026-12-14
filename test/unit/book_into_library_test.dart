@@ -142,4 +142,73 @@ void main() {
       );
     });
   });
+
+  group('placeBookFile', () {
+    late Directory books;
+
+    setUp(() => books = Directory(p.join(library.path, 'Books'))..createSync());
+
+    File written(String content, [String name = '.Dune.epub.niman-tmp-1']) =>
+        File(p.join(books.path, name))..writeAsStringSync(content);
+
+    Future<BookAdded> place(File temp, [String fileName = 'Dune.epub']) =>
+        placeBookFile(
+          directory: books,
+          folder: 'Books',
+          fileName: fileName,
+          temp: temp,
+        );
+
+    List<String> names() =>
+        [for (final file in books.listSync()) p.basename(file.path)]..sort();
+
+    test('renames the finished file in, under its name', () async {
+      expect(await place(written('the book')), (
+        path: 'Books/Dune.epub',
+        reused: false,
+      ));
+      expect(names(), ['Dune.epub']);
+      expect(
+        File(p.join(books.path, 'Dune.epub')).readAsStringSync(),
+        'the book',
+      );
+    });
+
+    test('takes a free name when another book has it', () async {
+      File(p.join(books.path, 'Dune.epub')).writeAsStringSync('another');
+      expect((await place(written('the book'))).path, 'Books/Dune_1.epub');
+      expect(names(), ['Dune.epub', 'Dune_1.epub']);
+    });
+
+    test('uses the same book already there, and drops the temp', () async {
+      File(p.join(books.path, 'Dune.epub')).writeAsStringSync('the book');
+      expect(await place(written('the book')), (
+        path: 'Books/Dune.epub',
+        reused: true,
+      ));
+      expect(names(), ['Dune.epub']);
+    });
+
+    test('finds the same book under a free name it was given before', () async {
+      File(p.join(books.path, 'Dune.epub')).writeAsStringSync('another');
+      File(p.join(books.path, 'Dune_1.epub')).writeAsStringSync('the book');
+      expect((await place(written('the book'))).path, 'Books/Dune_1.epub');
+      expect(names(), ['Dune.epub', 'Dune_1.epub']);
+    });
+
+    test(
+      'puts a book at the top of the library when there is no folder',
+      () async {
+        final top = File(p.join(library.path, '.Dune.epub.niman-tmp-2'))
+          ..writeAsStringSync('the book');
+        final placed = await placeBookFile(
+          directory: library,
+          folder: '',
+          fileName: 'Dune.epub',
+          temp: top,
+        );
+        expect(placed.path, 'Dune.epub');
+      },
+    );
+  });
 }

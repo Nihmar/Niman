@@ -1196,14 +1196,79 @@ final class SlovakStrings extends Strings {
   String get searchModeContains => 'Obsahuje';
   @override
   String get searchEmptyHint =>
-      'Napíšte pre vyhľadávanie v knižnici, alebo kľúč = hodnota pre '
-      'filtrovanie podľa frontmatteru';
+      'Píšte na hľadanie v knižnici. Pridajte filtre, napr. #značka, '
+      'in:priečinok alebo status:draft; tlačidlo ? ukáže syntax';
   @override
   String get searchTooShortHint => 'Napíšte aspoň 2 znaky';
   @override
   String get searchNoMatches => 'Žiadne výsledky';
   @override
   String get searchLoadMore => 'Zobraziť viac';
+  @override
+  String get searchFiltersTooltip => 'Filtre';
+  @override
+  String get searchFilterTag => 'Značka';
+  @override
+  String get searchFilterFolder => 'Priečinok';
+  @override
+  String get searchFilterModifiedSince => 'Zmenené od';
+  @override
+  String get searchFilterModifiedBefore => 'Zmenené pred';
+  @override
+  String get searchFilterCreatedSince => 'Vytvorené od';
+  @override
+  String get searchFilterCreatedBefore => 'Vytvorené pred';
+  @override
+  String get searchFilterHasLinks => 'Má odkazy';
+  @override
+  String get searchFilterType => 'Druh poznámky';
+  @override
+  String get searchFilterLinksTo => 'Odkazuje na';
+  @override
+  String get searchOrderRelevance => 'Relevancia';
+  @override
+  String get searchHelpTitle => 'Syntax vyhľadávania';
+  @override
+  String get searchHelpWords => 'Obe slová; posledné aj ako začiatok slova';
+  @override
+  String get searchHelpPhrase => 'Presná fráza';
+  @override
+  String get searchHelpNot => 'Bez slova';
+  @override
+  String get searchHelpOr => 'Jedno alebo druhé (OR veľkými písmenami)';
+  @override
+  String get searchHelpTag => 'Má značku';
+  @override
+  String get searchHelpField => 'Pole frontmatter (platí aj status = draft)';
+  @override
+  String get searchHelpFolder => 'Vnútri priečinka';
+  @override
+  String get searchHelpDates =>
+      'Zmenené alebo vytvorené: rok, mesiac alebo deň, s > < >= <=';
+  @override
+  String get searchHelpLinks => 'Má odkaz na inú poznámku';
+  @override
+  String get searchHelpType => 'Poznámky tohto druhu';
+  @override
+  String get searchHelpLinksTo => 'Poznámky odkazujúce na poznámku';
+  @override
+  String get searchHelpNotes =>
+      'OR spája dve slová alebo dva filtre; medzi slovom a filtrom je to len '
+      'slovo OR. has:task zatiaľ nie je k dispozícii: index úlohy nepozná.';
+  @override
+  String get searchInFolderAction => 'Hľadať v tomto priečinku';
+  @override
+  String get searchRecentTitle => 'Nedávne hľadania';
+  @override
+  String get searchSavedTitle => 'Uložené hľadania';
+  @override
+  String get searchRemoveRecent => 'Odstrániť z nedávnych hľadaní';
+  @override
+  String get searchSaveQuery => 'Uložiť toto hľadanie';
+  @override
+  String get searchUnsaveQuery => 'Odstrániť z uložených hľadaní';
+  @override
+  String get searchSavedMoveToTop => 'Presunúť nahor';
   @override
   String get searchStop => 'Zastaviť';
   @override
@@ -1215,6 +1280,24 @@ final class SlovakStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Úlohy a udalosti · $count';
   @override
   String searchNotes(int count) => 'Poznámky · $count';
+  @override
+  String searchMatches(int count) => 'Zhody: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Zhody: $count+';
+  @override
+  String get searchMatchesFurther => 'Zhody ďalej';
+  @override
+  String get searchLookingInIndex => 'Hľadanie v slovách indexu…';
+  @override
+  String get searchInsideWords =>
+      'Nenašli sa celé slová — zobrazené sú zhody vo vnútri slov';
+  @override
+  String get searchNoWholeWords => 'Nenašli sa celé slová';
+  @override
+  String get searchInsideWordsScan =>
+      'Hľadať vo vnútri slov (číta všetky poznámky)';
+  @override
+  String searchDidYouMean(String text) => 'Mali ste na mysli $text?';
   @override
   String searchGoal(String scope) => 'Cieľ: $scope';
 
@@ -6086,4 +6169,134 @@ final class SlovakStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Pre túto anotáciu sa nepodarilo vytvoriť obrázok.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalógy';
+  @override
+  String get featureOffCatalogs =>
+      'Bez katalógov: Polica drží len knihy samotnej knižnice.';
+  @override
+  String get shelfAddCatalog => 'Pridať katalóg';
+  @override
+  String get shelfNoCatalogs =>
+      'Zatiaľ žiadne katalógy. Pridajte jeden a prehliadajte jeho knihy.';
+  @override
+  String get shelfOfferBody =>
+      'Police obsahuje vaše katalógy a knihy. Zobraziť ju v navigácii?';
+  @override
+  String get catalogEdit => 'Upraviť';
+  @override
+  String get catalogEditTitle => 'Úprava katalógu';
+  @override
+  String get catalogRemove => 'Odstrániť';
+  @override
+  String catalogRemoveTitle(String name) => 'Odstrániť „$name“?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalóg zmizne z knižnice na všetkých zariadeniach a jeho heslo z '
+      'tohto. Už stiahnuté knihy zostanú.';
+  @override
+  String get catalogAddressLabel => 'Adresa katalógu';
+  @override
+  String get catalogName => 'Názov';
+  @override
+  String get catalogPasswordNote =>
+      'Heslo zostáva v tomto zariadení, v zabezpečenom úložisku systému. '
+      'Názov, adresa a používateľ katalógu putujú s knižnicou: ostatné '
+      'zariadenia sa pýtajú len na heslo.';
+  @override
+  String get catalogTry => 'Vyskúšať';
+  @override
+  String get catalogAdd => 'Pridať';
+  @override
+  String get catalogPlainWarning =>
+      'Adresa je http://: heslo aj knihy putujú nešifrované. V domácej sieti '
+      'alebo cez VPN to nevadí.';
+  @override
+  String catalogFound(String title) => 'Katalóg OPDS „$title“.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Katalóg OPDS „$title“. Žiada používateľa a heslo.';
+  @override
+  String get catalogNeedsCredentials => 'Katalóg žiada používateľa a heslo.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalóg tohto používateľa a heslo neprijal.';
+  @override
+  String get catalogNotOpds => 'Adresa odpovedá, ale nie katalógom OPDS.';
+  @override
+  String get catalogNotFound => 'Na tejto adrese nič nie je.';
+  @override
+  String get catalogUnreachable => 'Katalóg sa nepodarilo zastihnúť.';
+  @override
+  String get catalogAddressEmpty => 'Zadajte adresu katalógu.';
+  @override
+  String get catalogAddressScheme =>
+      'Adresa musí začínať http:// alebo https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Používateľa a heslo nepíšte do adresy: majú vlastné polia.';
+  @override
+  String get catalogAddressInvalid => 'Toto nie je webová adresa.';
+  @override
+  String catalogPasswordTitle(String name) => 'Heslo pre „$name“';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Toto zariadenie ešte nemá heslo pre $user. Zostane tu, v zabezpečenom '
+      'úložisku systému.';
+  @override
+  String get catalogEnterPassword => 'Zadať heslo';
+  @override
+  String get catalogBack => 'Späť';
+  @override
+  String get catalogSearchHint => 'Hľadať v katalógu';
+  @override
+  String get catalogEmpty => 'Nič tu nie je.';
+  @override
+  String get catalogMoreFailed => 'Ďalšiu stránku sa nepodarilo načítať.';
+  @override
+  String get catalogStateDrm => 'Chránené DRM: Niman to nevie otvoriť';
+  @override
+  String get catalogStateNoFormat => 'Žiadny formát, ktorý Niman otvorí';
+  @override
+  String catalogDownloading(String percent) => 'Sťahovanie $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Sťahovanie…';
+  @override
+  String get catalogFormats => 'Formát';
+  @override
+  String get catalogFormatNoOpen => 'v Nimane sa neotvorí';
+  @override
+  String catalogFromCatalog(String name) => 'Z katalógu $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Stiahnuť do knižnice';
+  @override
+  String get tabShelf => 'Polica';
+  @override
+  String get shelfInLibrary => 'V knižnici';
+  @override
+  String get shelfReading => 'Rozčítané';
+  @override
+  String get shelfGridPending =>
+      'Tu budú knihy knižnice s obálkami, filtrami a radením. Táto časť ešte '
+      'len príde.';
+  @override
+  String get catalogStorageFull => 'V zariadení už nie je miesto.';
+  @override
+  String get catalogStorageFailed => 'Do priečinka knižnice sa nedá zapisovať.';
+  @override
+  String get catalogDownloadNotBook => 'Katalóg neposlal knihu.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ sa nepodarilo stiahnuť. $reason';
+  @override
+  String get booksFolderDefault => 'Knihy';
+  @override
+  String get unknownAuthorFolder => 'Neznámy autor';
+  @override
+  String get catalogDownloadFolderTitle => 'Priečinok na stiahnuté knihy';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Knihy sa ukladajú sem, do priečinka pre každého autora.';
 }

@@ -13,7 +13,7 @@ library.
 Settings is split into areas, grouped by what they change: **App**
 (appearance, themes, editor, keyboard shortcuts, commands, text
 recognition, dictionaries, export, updates, diagnostics),
-the open **Library** (features, folders, journal, study, navigation, trash and history, sync,
+the open **Library** (features, folders, journal, study, catalogs, navigation, trash and history, sync,
 transcription, reminders), and **Maintenance** (re-index, rebuild the index, import a Notion
 export or a folder, import or export the calendar's events as `.ics` (see [journal](journal.md#import-and-export-ics)), convert an EPUB or an HTML file to Markdown, switch
 or close the library; in the settings window only the two library rows,
@@ -61,6 +61,20 @@ here, nor found by the search at the top (Reminders goes only when Todo
 and Calendar are both off). Nothing in the library's files is changed by a
 switch. The whole story is in [features.md](features.md).
 
+### Catalogs
+
+**Settings → Library → Catalogs** lists the library's OPDS catalogs, with
+**Add catalog** under them; tapping one, or its ⋮ menu's **Edit**, changes
+it, and **Remove** takes it away. Above them, **Download folder** shows where
+the books go (the default name, in the language of the app, until the first
+download names it) and picks another folder of the library, as the other
+folder settings do; it is in the settings search too. It is the way to the first catalog that
+needs no [Shelf](shelf.md), which starts hidden; the list lives in
+`settings.json` (`catalogs`, an object keyed by each catalog's id, with its
+name, address and user) and travels with the library, while the password and
+a trusted certificate stay on the device. It follows the **Catalogs** switch
+in [Features](features.md): off, the area is not listed.
+
 ### Navigation
 
 **Settings → Navigation** orders the phone's bottom bar and the
@@ -79,7 +93,8 @@ beside the list is a preview of the result.
 
 **Study** starts hidden: a library with no flashcards has no use for it.
 The first deck made offers to show it, once; its switch here shows it any
-time.
+time. The [Shelf](shelf.md) starts hidden too, and is offered the first time
+a catalog is added.
 
 A destination whose feature is switched off in
 [Features](features.md) stays in this list, greyed, *Off in this library*,
@@ -123,6 +138,8 @@ sync) in `.niman/settings.json`.
 | `attachmentsFolder` | `assets` | Where copied-in images and voice clips live, under the library root |
 | `annotationsFolder` | `Annotations` | Where a note annotating a PDF or a book is made, when the file has none yet (see [organization](organization.md)) |
 | `captureFolder` | `Clippings` | Where a web page or a quote captured as a new note goes (**Settings → Folders and paths → Web captures folder**), whatever `newItemLocation` says; the capture can still pick another folder for one page. Its pictures go in `attachmentsFolder` (see [web capture](web-capture.md)) |
+| `booksFolder` | none (= named by the first download) | Where books downloaded from a catalog go, one folder per author (**Settings → Catalogs → Download folder**, see [shelf](shelf.md#downloading)): the app's word for *Books* in its language the first time, kept from then on, and following the folder when it is renamed |
+| `catalogs` | none | The library's OPDS catalogs, an object keyed by each catalog's id: `{"name", "url", "user"}`; the password and a trusted certificate stay on the device (see [shelf](shelf.md#catalogs)) |
 | `highlightColour` | `yellow` | The colour a passage of a PDF or a book is highlighted in: the one last chosen (`yellow`, `green`, `blue`, `pink`; see [organization](organization.md)) |
 | `linkType` | `wikilink` | What the link button inserts (`wikilink` or `markdown`) |
 | `exportFolder` | `system` | Where an export's save dialog opens (**Settings → Folders and paths → Export folder**, #1286): `system` (wherever the system opens it) or `library` (this library's folder); see [export](export.md#where-it-lands) for what each platform's dialog takes |
@@ -147,8 +164,9 @@ sync) in `.niman/settings.json`.
 | `journalDayStart` | 0 | The hour a new day begins (0–6): at 4, until four in the morning is still yesterday |
 | `journalClockTimes` | false | Read an event's time as a clock (`09:00–12:00`, in the device's zone) rather than as `calendar.txt` writes it (`9-12`); the file is never touched by it (**Settings → Journal → Calendar → Event times**) |
 | `features` | none (= every feature on) | The switches that are off, by id: `{"todo": false}` (**Settings → Features**); an absent id reads as on, so a feature a later build adds is born on, and an id this build does not know is kept. Written only once a switch has been flipped (see [features](features.md)) |
+| `savedSearches` | [] (key absent) | The searches saved in Search (#1462), in the order they are listed: `[{"query": "#work in:Projects", "name": "Work"}]`, the `name` optional. The query is the text of the search box. An entry may be written as the bare query text; an entry this build cannot read (no query) is dropped, and the keys of an entry it does not know are kept. Written only once there is one (see [search](search.md#recent-and-saved-searches)) |
 | `featuresReviewed` | false | Whether the Features introduction has been through its screen: written when the screen is left, never when it opens, and synced with the library |
-| `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name}` with `files`, `todo`, `search`, `home`, `quicknote`, `study`, `settings`, where `study` starts hidden and `start` (**Opens on**) is absent for Files; a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
+| `navigation` | none (= every destination, in the shipped order) | The bar's and the rail's order, hidden destinations and start (**Settings → Navigation**): `{"order": [names], "hidden": [names], "start": name}` with `files`, `todo`, `search`, `home`, `shelf`, `quicknote`, `study`, `settings`, where `study` and `shelf` start hidden and `start` (**Opens on**) is absent for Files; a destination a later build adds goes in after its default neighbour, shown, and a name this build does not know is kept |
 
 The **Diagnostics and info** area also carries the first run again
 (#266): *What Niman can do* reopens the welcome deck read-only, and
@@ -169,6 +187,7 @@ leave the file at its next write.
 | `editorKind` | `source` | `source` or `wysiwyg` |
 | `enabledEditors` | both | Which editors the settings screen offers (never none) |
 | `treeSort` | `nameAsc` | Tree order and the way (`nameAsc`, `nameDesc`, `modifiedAsc`, `modifiedDesc`, `createdAsc`, `createdDesc`, `sizeAsc`, `sizeDesc`). Names order without regard to case or accents, and numbers by value: `note 2` before `note 10`, `apple` before `Zebra`, `Émile` among the e's |
+| `recentSearches` | [] (key absent) | The last 20 searches meant on this device (#1462), newest first, as the text of the box: never in the library file (see [search](search.md#recent-and-saved-searches)) |
 | `todoCollapsedSections` | `{done}` | The todo list's sections folded on this device, by section id (#1003): Done starts folded, and an empty set leaves every section open |
 | `treeView` | `list` | How the Files pane shows a folder: `list` (the tree) or `grid` |
 | `pinnedCollapsed` | false | Tree's pinned section rolled up |

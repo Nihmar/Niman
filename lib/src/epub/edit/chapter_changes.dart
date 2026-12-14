@@ -2,6 +2,8 @@
 /// user to confirm (#1534).
 library;
 
+import 'package:niman/src/epub/edit/chapter_align.dart';
+
 /// What was done to a block.
 enum ChapterChangeKind {
   /// Its words changed.
@@ -15,6 +17,10 @@ enum ChapterChangeKind {
 
   /// It is gone.
   removed,
+
+  /// It stands in another place, or is another kind of block, and is the
+  /// same block: its own source went with it.
+  moved,
 }
 
 /// One block's change.
@@ -29,6 +35,7 @@ final class ChapterChange {
     required this.oldLastLine,
     required this.newFirstLine,
     required this.newLastLine,
+    this.fromLine = -1,
   });
 
   /// What was done.
@@ -57,6 +64,14 @@ final class ChapterChange {
 
   /// See [newFirstLine].
   final int newLastLine;
+
+  /// For a block that moved: the line of the edited Markdown it stood
+  /// after, where it came from.
+  final int fromLine;
+
+  /// Where each character of [oldText] went in [newText]: the stretches
+  /// that are in both, for what points into a block by its characters.
+  List<TextRun> get keptText => keptRuns(oldText, newText);
 }
 
 /// [edited], the edited Markdown, with [change] undone: the block as it
@@ -83,6 +98,24 @@ String revertChange(String edited, ChapterChange change) {
     case ChapterChangeKind.removed:
       final at = change.newFirstLine.clamp(0, lines.length);
       lines.insertAll(at, [...old, '']);
+    case ChapterChangeKind.moved:
+      var from = change.newFirstLine;
+      var to = change.newLastLine + 1;
+      if (to < lines.length && lines[to].trim().isEmpty) {
+        to++;
+      } else if (from > 0 && lines[from - 1].trim().isEmpty) {
+        from--;
+      }
+      final back = change.fromLine.clamp(0, lines.length);
+      if (back >= to) {
+        lines
+          ..insertAll(back, [...old, ''])
+          ..removeRange(from, to);
+      } else {
+        lines
+          ..removeRange(from, to)
+          ..insertAll(back.clamp(0, lines.length), [...old, '']);
+      }
   }
   return lines.join('\n');
 }

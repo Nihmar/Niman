@@ -23,6 +23,8 @@ import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/settings_areas.dart';
 import 'package:niman/src/ui/settings_host.dart';
 import 'package:niman/src/ui/settings_tab.dart';
+import 'package:niman/src/ui/shelf/download_notices.dart';
+import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:niman/src/ui/shell_fab.dart';
 import 'package:niman/src/ui/shell_files_pane.dart';
 import 'package:niman/src/ui/shell_journal_ui.dart';
@@ -50,10 +52,10 @@ import 'package:niman/src/ui/unsaved_notes.dart';
 import 'package:niman/src/workspace/workspace.dart';
 
 /// The tabs' bodies (#1256): Files, Todo, Search, the quick note's
-/// chooser, Home, Study and Settings, each made on its first visit and
-/// kept; the tree's footer; and what Home and Search ask of the shell —
-/// a search shown, a hit stepped, an event or a task opened, Settings
-/// opened where it points.
+/// chooser, Home, Study, the Shelf and Settings, each made on its first
+/// visit and kept; the tree's footer; and what Home and Search ask of the
+/// shell — a search shown, a hit stepped, an event or a task opened,
+/// Settings opened where it points.
 final class ShellTabBodies {
   /// The bodies of [controller]'s tabs.
   new({
@@ -93,7 +95,17 @@ final class ShellTabBodies {
     required this.context,
     required this.update,
     required this.mounted,
-  });
+  }) {
+    // Listening from the start: a download goes on when the Shelf is out of
+    // sight, and its failure is said wherever the user is.
+    _downloadNotices = DownloadNotices(
+      session: controller,
+      context: context,
+      mounted: mounted,
+    );
+    // The folder menus ask the tab that holds Search to search in a folder.
+    treeMenus.searchInFolder = searchInFolder;
+  }
 
   /// The open library.
   final LibrarySession controller;
@@ -200,6 +212,9 @@ final class ShellTabBodies {
   /// The shell's `setState`.
   final void Function(VoidCallback change) update;
 
+  /// Says the downloads that failed (#1521).
+  late final DownloadNotices _downloadNotices;
+
   /// Whether the shell is still up.
   final bool Function() mounted;
 
@@ -248,6 +263,10 @@ final class ShellTabBodies {
         tab: nav.tabListenable,
       ),
       ShellTab.study => study().view(context()),
+      ShellTab.shelf => ShelfView(
+        session: controller,
+        openFile: openSearchNote,
+      ),
       ShellTab.settings => SettingsTab(
         // A palette pick opens the tab where it points, once (#229).
         key: ValueKey(_settingsTarget),
@@ -313,6 +332,14 @@ final class ShellTabBodies {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted()) _searchCommands.focus();
     });
+  }
+
+  /// Shows Search with the `in:` of [folder] typed in and the caret after
+  /// it (#1462): a folder menu's *Search in this folder*. A wide window
+  /// shows the sidebar the search lives in.
+  void searchInFolder(String folder) {
+    _showSearch(SearchRequest.inFolder(folder));
+    if (wide()) selection.showSidebar();
   }
 
   /// What the Home asks Search to show (#535).
@@ -452,6 +479,7 @@ final class ShellTabBodies {
 
   /// Lets go of what Search was asked.
   void dispose() {
+    _downloadNotices.dispose();
     _searchRequests.dispose();
     _searchCommands.dispose();
   }

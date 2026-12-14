@@ -1201,14 +1201,82 @@ final class CatalanStrings extends Strings {
   String get searchModeContains => 'Conté';
   @override
   String get searchEmptyHint =>
-      'Escriu per buscar a la biblioteca, o clau = valor per filtrar per '
-      'frontmatter';
+      'Escriu per cercar a la biblioteca. Afegeix filtres com #etiqueta, '
+      'in:carpeta o status:draft; el botó ? mostra la sintaxi';
   @override
   String get searchTooShortHint => 'Escriu com a mínim 2 caràcters';
   @override
   String get searchNoMatches => 'Cap coincidència';
   @override
   String get searchLoadMore => 'Mostra més';
+  @override
+  String get searchFiltersTooltip => 'Filtres';
+  @override
+  String get searchFilterTag => 'Etiqueta';
+  @override
+  String get searchFilterFolder => 'Carpeta';
+  @override
+  String get searchFilterModifiedSince => 'Modificada des de';
+  @override
+  String get searchFilterModifiedBefore => 'Modificada abans de';
+  @override
+  String get searchFilterCreatedSince => 'Creada des de';
+  @override
+  String get searchFilterCreatedBefore => 'Creada abans de';
+  @override
+  String get searchFilterHasLinks => 'Té enllaços';
+  @override
+  String get searchFilterType => 'Tipus de nota';
+  @override
+  String get searchFilterLinksTo => 'Enllaça a';
+  @override
+  String get searchOrderRelevance => 'Rellevància';
+  @override
+  String get searchHelpTitle => 'Sintaxi de cerca';
+  @override
+  String get searchHelpWords =>
+      "Les dues paraules; l'última també com a inici de paraula";
+  @override
+  String get searchHelpPhrase => 'La frase exacta';
+  @override
+  String get searchHelpNot => 'Sense la paraula';
+  @override
+  String get searchHelpOr => "L'una o l'altra (OR en majúscules)";
+  @override
+  String get searchHelpTag => "Té l'etiqueta";
+  @override
+  String get searchHelpField =>
+      'Camp del frontmatter (també val status = draft)';
+  @override
+  String get searchHelpFolder => 'Dins la carpeta';
+  @override
+  String get searchHelpDates =>
+      'Modificada o creada: un any, un mes o un dia, amb > < >= <=';
+  @override
+  String get searchHelpLinks => 'Té un enllaç a una altra nota';
+  @override
+  String get searchHelpType => "Notes d'aquest tipus";
+  @override
+  String get searchHelpLinksTo => 'Notes que enllacen a la nota';
+  @override
+  String get searchHelpNotes =>
+      'OR uneix dues paraules o dos filtres; entre una paraula i un filtre és '
+      "només la paraula OR. has:task encara no està disponible: l'índex no "
+      'coneix les tasques.';
+  @override
+  String get searchInFolderAction => 'Cerca en aquesta carpeta';
+  @override
+  String get searchRecentTitle => 'Cerques recents';
+  @override
+  String get searchSavedTitle => 'Cerques desades';
+  @override
+  String get searchRemoveRecent => 'Elimina de les cerques recents';
+  @override
+  String get searchSaveQuery => 'Desa aquesta cerca';
+  @override
+  String get searchUnsaveQuery => 'Elimina de les cerques desades';
+  @override
+  String get searchSavedMoveToTop => 'Mou al capdamunt';
   @override
   String get searchStop => 'Atura';
   @override
@@ -1221,6 +1289,26 @@ final class CatalanStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Tasques i esdeveniments · $count';
   @override
   String searchNotes(int count) => 'Notes · $count';
+  @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 coincidència' : '$count coincidències';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ coincidències';
+  @override
+  String get searchMatchesFurther => 'Coincidències més endavant';
+  @override
+  String get searchLookingInIndex => "Cercant entre les paraules de l'índex…";
+  @override
+  String get searchInsideWords =>
+      "No s'han trobat paraules senceres: es mostren coincidències "
+      'dins de paraules';
+  @override
+  String get searchNoWholeWords => "No s'han trobat paraules senceres";
+  @override
+  String get searchInsideWordsScan =>
+      'Cerca dins de paraules (llegeix totes les notes)';
+  @override
+  String searchDidYouMean(String text) => 'Volíeu dir $text?';
   @override
   String searchGoal(String scope) => 'Objectiu $scope';
 
@@ -6142,4 +6230,140 @@ final class CatalanStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       "No s'ha pogut crear cap imatge per a aquesta anotació.";
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Catàlegs';
+  @override
+  String get featureOffCatalogs =>
+      'Sense catàlegs: el Prestatge només guarda els llibres de la mateixa '
+      'biblioteca.';
+  @override
+  String get shelfAddCatalog => 'Afegeix un catàleg';
+  @override
+  String get shelfNoCatalogs =>
+      'Encara no hi ha cap catàleg. Afegiu-ne un per explorar-ne els llibres.';
+  @override
+  String get shelfOfferBody =>
+      'El Prestatge conté els vostres catàlegs i llibres. El mostro a la '
+      'navegació?';
+  @override
+  String get catalogEdit => 'Edita';
+  @override
+  String get catalogEditTitle => 'Edició del catàleg';
+  @override
+  String get catalogRemove => 'Suprimeix';
+  @override
+  String catalogRemoveTitle(String name) => 'Voleu suprimir «$name»?';
+  @override
+  String get catalogRemoveBody =>
+      'El catàleg se suprimeix de la biblioteca a tots els dispositius, i la '
+      "contrasenya, d'aquest. Els llibres ja baixats es queden.";
+  @override
+  String get catalogAddressLabel => 'Adreça del catàleg';
+  @override
+  String get catalogName => 'Nom';
+  @override
+  String get catalogPasswordNote =>
+      "La contrasenya es queda en aquest dispositiu, a l'emmagatzematge segur "
+      "del sistema. El nom, l'adreça i l'usuari del catàleg viatgen amb la "
+      'biblioteca: els altres dispositius només en demanen la contrasenya.';
+  @override
+  String get catalogTry => 'Prova';
+  @override
+  String get catalogAdd => 'Afegeix';
+  @override
+  String get catalogPlainWarning =>
+      "L'adreça és http://: la contrasenya i els llibres viatgen sense "
+      'xifrar. No hi ha problema en una xarxa domèstica o amb una VPN.';
+  @override
+  String catalogFound(String title) => 'Catàleg OPDS «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Catàleg OPDS «$title». Demana usuari i contrasenya.';
+  @override
+  String get catalogNeedsCredentials =>
+      'El catàleg demana usuari i contrasenya.';
+  @override
+  String get catalogCredentialsRefused =>
+      'El catàleg no ha acceptat aquest usuari i contrasenya.';
+  @override
+  String get catalogNotOpds =>
+      'Aquesta adreça respon, però no amb un catàleg OPDS.';
+  @override
+  String get catalogNotFound => 'No hi ha res en aquesta adreça.';
+  @override
+  String get catalogUnreachable => "No s'ha pogut accedir al catàleg.";
+  @override
+  String get catalogAddressEmpty => "Escriviu l'adreça del catàleg.";
+  @override
+  String get catalogAddressScheme =>
+      "L'adreça ha de començar per http:// o https://.";
+  @override
+  String get catalogAddressCredentials =>
+      "No poseu l'usuari ni la contrasenya a l'adreça: tenen els seus propis "
+      'camps.';
+  @override
+  String get catalogAddressInvalid => 'Això no és una adreça web.';
+  @override
+  String catalogPasswordTitle(String name) => 'Contrasenya de «$name»';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Aquest dispositiu encara no té contrasenya per a $user. Es quedarà '
+      "aquí, a l'emmagatzematge segur del sistema.";
+  @override
+  String get catalogEnterPassword => 'Introdueix la contrasenya';
+  @override
+  String get catalogBack => 'Enrere';
+  @override
+  String get catalogSearchHint => 'Cerca al catàleg';
+  @override
+  String get catalogEmpty => 'Aquí no hi ha res.';
+  @override
+  String get catalogMoreFailed => "No s'ha pogut carregar la pàgina següent.";
+  @override
+  String get catalogStateDrm => 'Protegit amb DRM: Niman no el pot obrir';
+  @override
+  String get catalogStateNoFormat => 'Cap format que Niman pugui obrir';
+  @override
+  String catalogDownloading(String percent) => 'Baixant $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Baixant…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => "no s'obre a Niman";
+  @override
+  String catalogFromCatalog(String name) => 'Del catàleg $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Baixa a la biblioteca';
+  @override
+  String get tabShelf => 'Prestatge';
+  @override
+  String get shelfInLibrary => 'A la biblioteca';
+  @override
+  String get shelfReading => 'Llegint';
+  @override
+  String get shelfGridPending =>
+      'Aquí hi haurà els llibres de la biblioteca, amb portades, filtres i '
+      "ordenació. Aquesta part encara ha d'arribar.";
+  @override
+  String get catalogStorageFull => 'No queda espai en aquest dispositiu.';
+  @override
+  String get catalogStorageFailed =>
+      'No es pot escriure a la carpeta de la biblioteca.';
+  @override
+  String get catalogDownloadNotBook => 'El catàleg no ha enviat cap llibre.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      "«$title» no s'ha baixat. $reason";
+  @override
+  String get booksFolderDefault => 'Llibres';
+  @override
+  String get unknownAuthorFolder => 'Autor desconegut';
+  @override
+  String get catalogDownloadFolderTitle => 'Carpeta de les baixades';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Els llibres hi van, una carpeta per autor.';
 }

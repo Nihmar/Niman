@@ -1178,13 +1178,81 @@ final class EnglishStrings extends Strings {
   String get searchModeContains => 'Contains';
   @override
   String get searchEmptyHint =>
-      'Type to search the library, or key = value to filter by frontmatter';
+      'Type to search the library. Add filters such as #tag, in:folder or '
+      'status:draft; the ? button shows the syntax';
   @override
   String get searchTooShortHint => 'Type at least 2 characters';
   @override
   String get searchNoMatches => 'No matches';
   @override
   String get searchLoadMore => 'Show more';
+  @override
+  String get searchFiltersTooltip => 'Filters';
+  @override
+  String get searchFilterTag => 'Tag';
+  @override
+  String get searchFilterFolder => 'Folder';
+  @override
+  String get searchFilterModifiedSince => 'Modified since';
+  @override
+  String get searchFilterModifiedBefore => 'Modified before';
+  @override
+  String get searchFilterCreatedSince => 'Created since';
+  @override
+  String get searchFilterCreatedBefore => 'Created before';
+  @override
+  String get searchFilterHasLinks => 'Has links';
+  @override
+  String get searchFilterType => 'Kind of note';
+  @override
+  String get searchFilterLinksTo => 'Links to';
+  @override
+  String get searchOrderRelevance => 'Relevance';
+  @override
+  String get searchHelpTitle => 'Search syntax';
+  @override
+  String get searchHelpWords =>
+      'Both words; the last one also as the start of a word';
+  @override
+  String get searchHelpPhrase => 'The exact phrase';
+  @override
+  String get searchHelpNot => 'Without the word';
+  @override
+  String get searchHelpOr => 'Either one (OR in capitals)';
+  @override
+  String get searchHelpTag => 'Has the tag';
+  @override
+  String get searchHelpField => 'Frontmatter field (status = draft works too)';
+  @override
+  String get searchHelpFolder => 'Inside the folder';
+  @override
+  String get searchHelpDates =>
+      'Modified or created: a year, a month or a day, with > < >= <=';
+  @override
+  String get searchHelpLinks => 'Has a link to another note';
+  @override
+  String get searchHelpType => 'Notes of that kind';
+  @override
+  String get searchHelpLinksTo => 'Notes that link to the note';
+  @override
+  String get searchHelpNotes =>
+      'OR joins two words or two filters; between a word and a filter it is '
+      'just the word OR. has:task is not available yet: the index does not '
+      'know about tasks.';
+  @override
+  String get searchInFolderAction => 'Search in this folder';
+  @override
+  String get searchRecentTitle => 'Recent searches';
+  @override
+  String get searchSavedTitle => 'Saved searches';
+  @override
+  String get searchRemoveRecent => 'Remove from recent searches';
+  @override
+  String get searchSaveQuery => 'Save this search';
+  @override
+  String get searchUnsaveQuery => 'Remove from saved searches';
+  @override
+  String get searchSavedMoveToTop => 'Move to top';
   @override
   String get searchStop => 'Stop';
   @override
@@ -1197,6 +1265,23 @@ final class EnglishStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Tasks and events · $count';
   @override
   String searchNotes(int count) => 'Notes · $count';
+  @override
+  String searchMatches(int count) => count == 1 ? '1 match' : '$count matches';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ matches';
+  @override
+  String get searchMatchesFurther => 'Matches further on';
+  @override
+  String get searchLookingInIndex => "Looking through the index's words…";
+  @override
+  String get searchInsideWords =>
+      'No whole words found — showing matches inside words';
+  @override
+  String get searchNoWholeWords => 'No whole words found';
+  @override
+  String get searchInsideWordsScan => 'Search inside words (reads every note)';
+  @override
+  String searchDidYouMean(String text) => 'Did you mean $text?';
   @override
   String searchGoal(String scope) => '$scope goal';
 
@@ -5975,4 +6060,137 @@ final class EnglishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'No picture could be made for this annotation.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Catalogs';
+  @override
+  String get featureOffCatalogs =>
+      "No catalogs: the Shelf keeps only the library's own books.";
+  @override
+  String get shelfAddCatalog => 'Add catalog';
+  @override
+  String get shelfNoCatalogs => 'No catalogs yet. Add one to browse its books.';
+  @override
+  String get shelfOfferBody =>
+      'The Shelf holds your catalogs and your books. Show it in the '
+      'navigation?';
+  @override
+  String get catalogEdit => 'Edit';
+  @override
+  String get catalogEditTitle => 'Edit catalog';
+  @override
+  String get catalogRemove => 'Remove';
+  @override
+  String catalogRemoveTitle(String name) => 'Remove “$name”?';
+  @override
+  String get catalogRemoveBody =>
+      'The catalog is removed from the library on every device, and its '
+      'password from this one. Books already downloaded stay.';
+  @override
+  String get catalogAddressLabel => 'Catalog address';
+  @override
+  String get catalogName => 'Name';
+  @override
+  String get catalogPasswordNote =>
+      "The password stays on this device, in the system's secure storage. The "
+      "catalog's name, address and user travel with the library: other "
+      'devices ask only for the password.';
+  @override
+  String get catalogTry => 'Try';
+  @override
+  String get catalogAdd => 'Add';
+  @override
+  String get catalogPlainWarning =>
+      'The address is http://: the password and the books travel unencrypted. '
+      'That is fine on a home network or a VPN.';
+  @override
+  String catalogFound(String title) => 'OPDS catalog “$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS catalog “$title”. It asks for a user and password.';
+  @override
+  String get catalogNeedsCredentials =>
+      'The catalog asks for a user and password.';
+  @override
+  String get catalogCredentialsRefused =>
+      'The catalog did not accept this user and password.';
+  @override
+  String get catalogNotOpds =>
+      'This address answers, but not with an OPDS catalog.';
+  @override
+  String get catalogNotFound => 'There is nothing at this address.';
+  @override
+  String get catalogUnreachable => 'The catalog could not be reached.';
+  @override
+  String get catalogAddressEmpty => "Type the catalog's address.";
+  @override
+  String get catalogAddressScheme =>
+      'The address must start with http:// or https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Leave the user and password out of the address: they have their own '
+      'fields.';
+  @override
+  String get catalogAddressInvalid => 'This is not a web address.';
+  @override
+  String catalogPasswordTitle(String name) => 'Password for “$name”';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'This device has no password for $user yet. It stays here, in the '
+      "system's secure storage.";
+  @override
+  String get catalogEnterPassword => 'Enter password';
+  @override
+  String get catalogBack => 'Back';
+  @override
+  String get catalogSearchHint => 'Search this catalog';
+  @override
+  String get catalogEmpty => 'Nothing here.';
+  @override
+  String get catalogMoreFailed => 'The next page could not be loaded.';
+  @override
+  String get catalogStateDrm => 'Protected by DRM: Niman cannot open it';
+  @override
+  String get catalogStateNoFormat => 'No format that Niman can open';
+  @override
+  String catalogDownloading(String percent) => 'Downloading $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Downloading…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => 'does not open in Niman';
+  @override
+  String catalogFromCatalog(String name) => 'From the catalog $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Download into the library';
+  @override
+  String get tabShelf => 'Shelf';
+  @override
+  String get shelfInLibrary => 'In the library';
+  @override
+  String get shelfReading => 'Reading';
+  @override
+  String get shelfGridPending =>
+      "The library's books will be listed here, with covers, filters and "
+      'sorting. That part is still to come.';
+  @override
+  String get catalogStorageFull => 'There is no room left on this device.';
+  @override
+  String get catalogStorageFailed => "The library's folder cannot be written.";
+  @override
+  String get catalogDownloadNotBook => 'The catalog did not send a book.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title” was not downloaded. $reason';
+  @override
+  String get booksFolderDefault => 'Books';
+  @override
+  String get unknownAuthorFolder => 'Unknown author';
+  @override
+  String get catalogDownloadFolderTitle => 'Download folder';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Books go here, one folder per author.';
 }

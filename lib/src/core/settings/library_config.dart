@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:meta/meta.dart';
 import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/core/files.dart';
@@ -28,6 +29,7 @@ import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/lint/lint_rule.dart';
 import 'package:niman/src/opds/catalog/catalog_list.dart';
+import 'package:niman/src/search/saved_search.dart';
 
 export 'package:niman/src/core/settings/library_config_store.dart';
 export 'package:niman/src/core/settings/library_config_values.dart';
@@ -69,6 +71,7 @@ final class LibraryConfig {
     this.attachmentsFolder = defaultAttachmentsFolder,
     this.annotationsFolder = defaultAnnotationsFolder,
     this.captureFolder = defaultCaptureFolder,
+    this.booksFolder = '',
     this.highlightColour = defaultHighlightColour,
     this.pinnedCollapsed = false,
     this.lineNumbers = true,
@@ -85,6 +88,8 @@ final class LibraryConfig {
     this.lintRulesOff = LintRule.offByDefaultIds,
     this.treeSort = TreeSort.nameAsc,
     this.todoCollapsedSections = defaultTodoCollapsedSections,
+    this.savedSearches = const <SavedSearch>[],
+    this.recentSearches = const <String>[],
     this.treeView = TreeView.list,
     this.linkType = LinkType.wikilink,
     this.linkUpdate = LinkUpdate.automatic,
@@ -177,6 +182,12 @@ final class LibraryConfig {
   /// new note goes in unless another is picked for it.
   final String captureFolder;
 
+  /// The folder (library-relative) the books downloaded from a catalog go in,
+  /// each under a folder of its author's name (#1521). Empty until the first
+  /// download names it: the default is the app's language's, so the file
+  /// keeps none until the user's device has said one.
+  final String booksFolder;
+
   /// The colour a passage is highlighted in (#626): the one last chosen,
   /// by its id — `yellow`, `green`, `blue`, `pink`.
   final String highlightColour;
@@ -256,6 +267,16 @@ final class LibraryConfig {
   /// ([defaultTodoCollapsedSections]); an empty set means every section is
   /// open.
   final Set<String> todoCollapsedSections;
+
+  /// The searches saved in the library (#1462), in the order Search lists
+  /// them: query texts, each with an optional name. Library-wide, so they
+  /// travel with the folder and the sync.
+  final List<SavedSearch> savedSearches;
+
+  /// The searches last meant on this device (#1462), newest first, at most
+  /// `recentSearchLimit` of them ([deviceKeys]): what one device looked for
+  /// is not a fact about the library.
+  final List<String> recentSearches;
 
   /// How the Files pane shows a folder, the tree or the grid (default
   /// [TreeView.list], #727).
@@ -408,6 +429,7 @@ final class LibraryConfig {
     String? attachmentsFolder,
     String? annotationsFolder,
     String? captureFolder,
+    String? booksFolder,
     String? highlightColour,
     bool? pinnedCollapsed,
     bool? lineNumbers,
@@ -424,6 +446,8 @@ final class LibraryConfig {
     Set<String>? lintRulesOff,
     TreeSort? treeSort,
     Set<String>? todoCollapsedSections,
+    List<SavedSearch>? savedSearches,
+    List<String>? recentSearches,
     TreeView? treeView,
     LinkType? linkType,
     LinkUpdate? linkUpdate,
@@ -471,6 +495,7 @@ final class LibraryConfig {
       attachmentsFolder: attachmentsFolder ?? this.attachmentsFolder,
       annotationsFolder: annotationsFolder ?? this.annotationsFolder,
       captureFolder: captureFolder ?? this.captureFolder,
+      booksFolder: booksFolder ?? this.booksFolder,
       highlightColour: highlightColour ?? this.highlightColour,
       pinnedCollapsed: pinnedCollapsed ?? this.pinnedCollapsed,
       lineNumbers: lineNumbers ?? this.lineNumbers,
@@ -488,6 +513,8 @@ final class LibraryConfig {
       treeSort: treeSort ?? this.treeSort,
       todoCollapsedSections:
           todoCollapsedSections ?? this.todoCollapsedSections,
+      savedSearches: savedSearches ?? this.savedSearches,
+      recentSearches: recentSearches ?? this.recentSearches,
       treeView: treeView ?? this.treeView,
       linkType: linkType ?? this.linkType,
       linkUpdate: linkUpdate ?? this.linkUpdate,
@@ -542,6 +569,7 @@ final class LibraryConfig {
       attachmentsFolder: rewrite(attachmentsFolder),
       annotationsFolder: rewrite(annotationsFolder),
       captureFolder: rewrite(captureFolder),
+      booksFolder: rewrite(booksFolder),
       journal: journal.copyWith(
         folder: rewrite(journal.folder),
         template: pathAfterMove(journal.template, from, to, isDir: isDir),
@@ -559,6 +587,7 @@ final class LibraryConfig {
     'editorAutofocus',
     'treeSort',
     'todoCollapsedSections',
+    'recentSearches',
     'treeView',
     'editorToolbar',
     'findOptions',
@@ -632,6 +661,7 @@ final class LibraryConfig {
         attachmentsFolder == other.attachmentsFolder &&
         annotationsFolder == other.annotationsFolder &&
         captureFolder == other.captureFolder &&
+        booksFolder == other.booksFolder &&
         highlightColour == other.highlightColour &&
         pinnedCollapsed == other.pinnedCollapsed &&
         lineNumbers == other.lineNumbers &&
@@ -649,6 +679,8 @@ final class LibraryConfig {
         treeSort == other.treeSort &&
         todoCollapsedSections.length == other.todoCollapsedSections.length &&
         todoCollapsedSections.containsAll(other.todoCollapsedSections) &&
+        listEquals(savedSearches, other.savedSearches) &&
+        jsonDeepEquals(recentSearches, other.recentSearches) &&
         treeView == other.treeView &&
         linkType == other.linkType &&
         linkUpdate == other.linkUpdate &&

@@ -17,16 +17,16 @@ import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_convert.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
 import 'package:niman/src/epub/edit/chapter_insertions.dart';
+import 'package:niman/src/epub/edit/chapter_leaf_edit.dart';
+import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
 import 'package:niman/src/epub/edit/chapter_md_canon.dart';
 import 'package:niman/src/epub/edit/chapter_removals.dart';
-import 'package:niman/src/epub/edit/chapter_site.dart';
 import 'package:niman/src/epub/edit/chapter_source.dart';
-import 'package:niman/src/epub/edit/chapter_table_edit.dart';
 import 'package:niman/src/epub/edit/chapter_verify.dart';
-import 'package:niman/src/epub/edit/chapter_words_edit.dart';
 import 'package:niman/src/epub/edit/chapter_write_context.dart';
 import 'package:niman/src/epub/edit/chapter_write_shapes.dart';
+import 'package:niman/src/markdown/inline/link_references.dart';
 import 'package:xml/xml.dart';
 
 /// A chapter written back.
@@ -76,13 +76,28 @@ ChapterWriteBack writeBackChapter(EpubChapterSource source, String edited) {
       -1,
       '',
       'the chapter is read-only: ${source.lock}',
+      lock: source.lock,
     );
   }
-  final c = WriteContext(source, MdDoc(text));
+  final doc = MdDoc(text);
+  if (!doc.leaves.any((l) => l.kind != MdKind.note && l.kind != MdKind.rule)) {
+    throw const ChapterWriteFailure(
+      ChapterFailureReason.emptyChapter,
+      -1,
+      '',
+      'the edit leaves the chapter with no text; chapters are not removed',
+    );
+  }
+  final c = WriteContext(source, doc);
+  _checkReferences(c);
   _pairs(c);
-  planRemovals(c);
+  final removals = planRemovals(c);
   planInsertions(c);
+  removals();
   planBoxes(c);
+  for (final MapEntry(key: n, value: o) in c.pairing.movedFromOld.entries) {
+    c.note(ChapterChangeKind.moved, from: o, to: n);
+  }
   if (c.splices.isEmpty) {
     // The Markdown is written otherwise, and says what it said.
     return ChapterWriteBack(
@@ -121,6 +136,47 @@ ChapterWriteBack writeBackChapter(EpubChapterSource source, String edited) {
   );
 }
 
+/// A reference to a note the Markdown does not define would be written as
+/// the characters it is: the note was taken out while it is cited, or the
+/// reference is one the user typed.
+void _checkReferences(WriteContext c) {
+  final code = RegExp('`[^`]*`');
+  final reference = RegExp(r'(?<!\\)\[\^([^\]\s]+)\]');
+  void check(String text, int line) {
+    if (!text.contains('[^')) return;
+    for (final match in reference.allMatches(text.replaceAll(code, ''))) {
+      final label = LinkReferences.normalize(match[1]!);
+      if (c.edited.notes.containsKey(label)) continue;
+      final cited = c.old.notes.containsKey(label);
+      throw c.fail(
+        cited
+            ? ChapterFailureReason.noteStillCited
+            : ChapterFailureReason.danglingNote,
+        line,
+        cited
+            ? 'the note ${match[1]} is taken out while it is still cited: '
+                  'take the reference out too'
+            : 'there is no note ${match[1]}',
+      );
+    }
+  }
+
+  for (final leaf in c.edited.leaves) {
+    switch (leaf.kind) {
+      case MdKind.paragraph || MdKind.heading || MdKind.item || MdKind.note:
+        check(leaf.text, leaf.line);
+      case MdKind.table:
+        for (final row in leaf.rows) {
+          for (final cell in row) {
+            check(cell, leaf.line);
+          }
+        }
+      case MdKind.code || MdKind.rule || MdKind.opaque:
+        break;
+    }
+  }
+}
+
 /// The leaves that are in both, the ones that differ made the same.
 void _pairs(WriteContext c) {
   for (final n in c.edited.leaves) {
@@ -136,36 +192,10 @@ void _pairs(WriteContext c) {
         ChapterFailureReason.readOnly,
         n.line,
         'the block is read-only: ${o.lock}',
+        lock: o.lock ?? const ChapterLock(ChapterLockReason.notTraced),
       );
     }
-    final kind = _edit(c, o, n, site);
+    final kind = editLeaf(c, o, n, site);
     c.note(kind, from: o, to: n);
-  }
-}
-
-ChapterChangeKind _edit(WriteContext c, MdLeaf o, MdLeaf n, Site site) {
-  switch (o.kind) {
-    case MdKind.table:
-      return editTable(c, o, n) ? tableChange : ChapterChangeKind.reformatted;
-    case MdKind.code:
-      throw c.fail(ChapterFailureReason.readOnly, n.line, 'code is not edited');
-    case MdKind.paragraph || MdKind.heading || MdKind.item || MdKind.note:
-      var kind = retag(c, o, n, site);
-      final words = editInline(
-        c,
-        site,
-        c.oldReading.tokens(o),
-        c.newReading.tokens(n),
-        n.line,
-      );
-      kind = words ?? kind;
-      final task = taskEdit(c, o, n, site);
-      return kind ?? task ?? ChapterChangeKind.reformatted;
-    case MdKind.rule || MdKind.opaque:
-      throw c.fail(
-        ChapterFailureReason.readOnly,
-        n.line,
-        'the block is not edited',
-      );
   }
 }

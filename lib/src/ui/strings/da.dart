@@ -1177,14 +1177,81 @@ final class DanishStrings extends Strings {
   String get searchModeContains => 'Indeholder';
   @override
   String get searchEmptyHint =>
-      'Skriv for at søge i biblioteket, eller nøgle = værdi for at filtrere '
-      'på frontmatter';
+      'Skriv for at søge i biblioteket. Tilføj filtre som #tag, in:mappe eller '
+      'status:draft; knappen ? viser syntaksen';
   @override
   String get searchTooShortHint => 'Skriv mindst 2 tegn';
   @override
   String get searchNoMatches => 'Ingen resultater';
   @override
   String get searchLoadMore => 'Vis mere';
+  @override
+  String get searchFiltersTooltip => 'Filtre';
+  @override
+  String get searchFilterTag => 'Tag';
+  @override
+  String get searchFilterFolder => 'Mappe';
+  @override
+  String get searchFilterModifiedSince => 'Ændret siden';
+  @override
+  String get searchFilterModifiedBefore => 'Ændret før';
+  @override
+  String get searchFilterCreatedSince => 'Oprettet siden';
+  @override
+  String get searchFilterCreatedBefore => 'Oprettet før';
+  @override
+  String get searchFilterHasLinks => 'Har links';
+  @override
+  String get searchFilterType => 'Notetype';
+  @override
+  String get searchFilterLinksTo => 'Linker til';
+  @override
+  String get searchOrderRelevance => 'Relevans';
+  @override
+  String get searchHelpTitle => 'Søgesyntaks';
+  @override
+  String get searchHelpWords =>
+      'Begge ord; det sidste også som begyndelsen på et ord';
+  @override
+  String get searchHelpPhrase => 'Den præcise frase';
+  @override
+  String get searchHelpNot => 'Uden ordet';
+  @override
+  String get searchHelpOr => 'Det ene eller det andet (OR med stort)';
+  @override
+  String get searchHelpTag => 'Har tagget';
+  @override
+  String get searchHelpField => 'Frontmatter-felt (status = draft virker også)';
+  @override
+  String get searchHelpFolder => 'I mappen';
+  @override
+  String get searchHelpDates =>
+      'Ændret eller oprettet: et år, en måned eller en dag, med > < >= <=';
+  @override
+  String get searchHelpLinks => 'Har et link til en anden note';
+  @override
+  String get searchHelpType => 'Noter af den type';
+  @override
+  String get searchHelpLinksTo => 'Noter der linker til noten';
+  @override
+  String get searchHelpNotes =>
+      'OR forbinder to ord eller to filtre; mellem et ord og et filter er det '
+      'bare ordet OR. has:task findes endnu ikke: indekset kender ikke '
+      'opgaver.';
+  @override
+  String get searchInFolderAction => 'Søg i denne mappe';
+  @override
+  String get searchRecentTitle => 'Seneste søgninger';
+  @override
+  String get searchSavedTitle => 'Gemte søgninger';
+  @override
+  String get searchRemoveRecent => 'Fjern fra seneste søgninger';
+  @override
+  String get searchSaveQuery => 'Gem denne søgning';
+  @override
+  String get searchUnsaveQuery => 'Fjern fra gemte søgninger';
+  @override
+  String get searchSavedMoveToTop => 'Flyt til toppen';
   @override
   String get searchStop => 'Stop';
   @override
@@ -1197,6 +1264,23 @@ final class DanishStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Opgaver og begivenheder · $count';
   @override
   String searchNotes(int count) => 'Noter · $count';
+  @override
+  String searchMatches(int count) => count == 1 ? '1 match' : '$count matches';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ matches';
+  @override
+  String get searchMatchesFurther => 'Matches længere nede';
+  @override
+  String get searchLookingInIndex => 'Søger i indeksets ord…';
+  @override
+  String get searchInsideWords =>
+      'Ingen hele ord fundet — viser forekomster inde i ord';
+  @override
+  String get searchNoWholeWords => 'Ingen hele ord fundet';
+  @override
+  String get searchInsideWordsScan => 'Søg inde i ord (læser alle noter)';
+  @override
+  String searchDidYouMean(String text) => 'Mente du $text?';
   @override
   String searchGoal(String scope) => 'Mål: $scope';
 
@@ -6016,4 +6100,135 @@ final class DanishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Der kunne ikke laves et billede til denne annotering.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Kataloger';
+  @override
+  String get featureOffCatalogs =>
+      'Ingen kataloger: Hylden rummer kun bibliotekets egne bøger.';
+  @override
+  String get shelfAddCatalog => 'Tilføj katalog';
+  @override
+  String get shelfNoCatalogs =>
+      'Ingen kataloger endnu. Tilføj et for at gennemse dets bøger.';
+  @override
+  String get shelfOfferBody =>
+      'Hylden rummer dine kataloger og bøger. Vis den i navigationen?';
+  @override
+  String get catalogEdit => 'Rediger';
+  @override
+  String get catalogEditTitle => 'Rediger katalog';
+  @override
+  String get catalogRemove => 'Fjern';
+  @override
+  String catalogRemoveTitle(String name) => 'Fjern “$name”?';
+  @override
+  String get catalogRemoveBody =>
+      'Kataloget fjernes fra biblioteket på alle enheder, og dets adgangskode '
+      'fra denne. Bøger, der allerede er hentet, bliver.';
+  @override
+  String get catalogAddressLabel => 'Katalogets adresse';
+  @override
+  String get catalogName => 'Navn';
+  @override
+  String get catalogPasswordNote =>
+      'Adgangskoden bliver på denne enhed, i systemets sikre lager. '
+      'Katalogets navn, adresse og bruger følger med biblioteket: andre '
+      'enheder spørger kun om adgangskoden.';
+  @override
+  String get catalogTry => 'Prøv';
+  @override
+  String get catalogAdd => 'Tilføj';
+  @override
+  String get catalogPlainWarning =>
+      'Adressen er http://: adgangskoden og bøgerne sendes ukrypteret. Det er '
+      'i orden på et hjemmenetværk eller via VPN.';
+  @override
+  String catalogFound(String title) => 'OPDS-katalog “$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS-katalog “$title”. Det kræver bruger og adgangskode.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Kataloget kræver bruger og adgangskode.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Kataloget accepterede ikke denne bruger og adgangskode.';
+  @override
+  String get catalogNotOpds => 'Adressen svarer, men ikke med et OPDS-katalog.';
+  @override
+  String get catalogNotFound => 'Der er intet på denne adresse.';
+  @override
+  String get catalogUnreachable => 'Kataloget kunne ikke nås.';
+  @override
+  String get catalogAddressEmpty => 'Skriv katalogets adresse.';
+  @override
+  String get catalogAddressScheme =>
+      'Adressen skal begynde med http:// eller https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Skriv ikke bruger og adgangskode i adressen: de har deres egne felter.';
+  @override
+  String get catalogAddressInvalid => 'Det er ikke en webadresse.';
+  @override
+  String catalogPasswordTitle(String name) => 'Adgangskode til “$name”';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Denne enhed har endnu ingen adgangskode til $user. Den bliver her, i '
+      'systemets sikre lager.';
+  @override
+  String get catalogEnterPassword => 'Indtast adgangskode';
+  @override
+  String get catalogBack => 'Tilbage';
+  @override
+  String get catalogSearchHint => 'Søg i kataloget';
+  @override
+  String get catalogEmpty => 'Der er intet her.';
+  @override
+  String get catalogMoreFailed => 'Næste side kunne ikke indlæses.';
+  @override
+  String get catalogStateDrm => 'Beskyttet af DRM: Niman kan ikke åbne den';
+  @override
+  String get catalogStateNoFormat => 'Intet format, som Niman kan åbne';
+  @override
+  String catalogDownloading(String percent) => 'Henter $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Henter…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => 'åbnes ikke i Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Fra kataloget $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Hent til biblioteket';
+  @override
+  String get tabShelf => 'Hylde';
+  @override
+  String get shelfInLibrary => 'I biblioteket';
+  @override
+  String get shelfReading => 'I gang med at læse';
+  @override
+  String get shelfGridPending =>
+      'Her kommer bibliotekets bøger med omslag, filtre og sortering. Den del '
+      'mangler endnu.';
+  @override
+  String get catalogStorageFull => 'Der er ikke mere plads på enheden.';
+  @override
+  String get catalogStorageFailed => 'Bibliotekets mappe kan ikke skrives til.';
+  @override
+  String get catalogDownloadNotBook => 'Kataloget sendte ikke en bog.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title” blev ikke hentet. $reason';
+  @override
+  String get booksFolderDefault => 'Bøger';
+  @override
+  String get unknownAuthorFolder => 'Ukendt forfatter';
+  @override
+  String get catalogDownloadFolderTitle => 'Mappe til hentede bøger';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Bøgerne lægges her, i en mappe for hver forfatter.';
 }

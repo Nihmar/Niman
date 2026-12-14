@@ -1192,14 +1192,81 @@ final class IcelandicStrings extends Strings {
   String get searchModeContains => 'Innifalið';
   @override
   String get searchEmptyHint =>
-      'Skrifa til að leita í bókasafninu, eða key = value til að '
-      'sila að frontmatter';
+      'Skrifaðu til að leita í safninu. Bættu við síum eins og #merki, '
+      'in:mappa eða status:draft; hnappurinn ? sýnir setningafræðina';
   @override
   String get searchTooShortHint => 'Skrifa að minnsta kosti 2 staf';
   @override
   String get searchNoMatches => 'Engar samanburðar';
   @override
   String get searchLoadMore => 'Sýna fleiri';
+  @override
+  String get searchFiltersTooltip => 'Síur';
+  @override
+  String get searchFilterTag => 'Merki';
+  @override
+  String get searchFilterFolder => 'Mappa';
+  @override
+  String get searchFilterModifiedSince => 'Breytt síðan';
+  @override
+  String get searchFilterModifiedBefore => 'Breytt fyrir';
+  @override
+  String get searchFilterCreatedSince => 'Búið til síðan';
+  @override
+  String get searchFilterCreatedBefore => 'Búið til fyrir';
+  @override
+  String get searchFilterHasLinks => 'Er með tengla';
+  @override
+  String get searchFilterType => 'Tegund minnisblaðs';
+  @override
+  String get searchFilterLinksTo => 'Tengir á';
+  @override
+  String get searchOrderRelevance => 'Mikilvægi';
+  @override
+  String get searchHelpTitle => 'Setningafræði leitar';
+  @override
+  String get searchHelpWords =>
+      'Bæði orðin; það síðasta einnig sem upphaf orðs';
+  @override
+  String get searchHelpPhrase => 'Nákvæma setningin';
+  @override
+  String get searchHelpNot => 'Án orðsins';
+  @override
+  String get searchHelpOr => 'Annað hvort (OR með hástöfum)';
+  @override
+  String get searchHelpTag => 'Er með merkið';
+  @override
+  String get searchHelpField =>
+      'Frontmatter-reitur (status = draft virkar líka)';
+  @override
+  String get searchHelpFolder => 'Inni í möppunni';
+  @override
+  String get searchHelpDates =>
+      'Breytt eða búið til: ár, mánuður eða dagur, með > < >= <=';
+  @override
+  String get searchHelpLinks => 'Er með tengil á annað minnisblað';
+  @override
+  String get searchHelpType => 'Minnisblöð af þeirri tegund';
+  @override
+  String get searchHelpLinksTo => 'Minnisblöð sem tengja á minnisblaðið';
+  @override
+  String get searchHelpNotes =>
+      'OR tengir tvö orð eða tvær síur; milli orðs og síu er það bara orðið '
+      'OR. has:task er ekki tiltækt enn: skráin þekkir ekki verkefni.';
+  @override
+  String get searchInFolderAction => 'Leita í þessari möppu';
+  @override
+  String get searchRecentTitle => 'Nýlegar leitir';
+  @override
+  String get searchSavedTitle => 'Vistaðar leitir';
+  @override
+  String get searchRemoveRecent => 'Fjarlægja úr nýlegum leitum';
+  @override
+  String get searchSaveQuery => 'Vista þessa leit';
+  @override
+  String get searchUnsaveQuery => 'Fjarlægja úr vistuðum leitum';
+  @override
+  String get searchSavedMoveToTop => 'Færa efst';
   @override
   String get searchStop => 'Stöðva';
   @override
@@ -1211,6 +1278,24 @@ final class IcelandicStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Verkefni og viðburðir · $count';
   @override
   String searchNotes(int count) => 'Nótur · $count';
+  @override
+  String searchMatches(int count) =>
+      count == 1 ? '1 niðurstaða' : '$count niðurstöður';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ niðurstöður';
+  @override
+  String get searchMatchesFurther => 'Niðurstöður neðar';
+  @override
+  String get searchLookingInIndex => 'Leita í orðum skrárinnar…';
+  @override
+  String get searchInsideWords =>
+      'Engin heil orð fundust — sýni samsvörun innan orða';
+  @override
+  String get searchNoWholeWords => 'Engin heil orð fundust';
+  @override
+  String get searchInsideWordsScan => 'Leita innan orða (les allar glósur)';
+  @override
+  String searchDidYouMean(String text) => 'Áttu við $text?';
   @override
   String searchGoal(String scope) => 'Markmið: $scope';
 
@@ -6053,4 +6138,135 @@ final class IcelandicStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Ekki tókst að búa til mynd fyrir þessa athugasemd.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Bókaskrár';
+  @override
+  String get featureOffCatalogs =>
+      'Engar bókaskrár: Hillan geymir aðeins bækur safnsins sjálfs.';
+  @override
+  String get shelfAddCatalog => 'Bæta við bókaskrá';
+  @override
+  String get shelfNoCatalogs =>
+      'Engar bókaskrár ennþá. Bættu einni við til að skoða bækur hennar.';
+  @override
+  String get shelfOfferBody =>
+      'Hillan geymir bókaskrárnar þínar og bækurnar. Sýna hana í leiðsögninni?';
+  @override
+  String get catalogEdit => 'Breyta';
+  @override
+  String get catalogEditTitle => 'Breyta bókaskrá';
+  @override
+  String get catalogRemove => 'Fjarlægja';
+  @override
+  String catalogRemoveTitle(String name) => 'Fjarlægja „$name“?';
+  @override
+  String get catalogRemoveBody =>
+      'Bókaskráin er fjarlægð úr safninu á öllum tækjum og lykilorðið af '
+      'þessu tæki. Bækur sem þegar hafa verið sóttar haldast.';
+  @override
+  String get catalogAddressLabel => 'Slóð bókaskrárinnar';
+  @override
+  String get catalogName => 'Heiti';
+  @override
+  String get catalogPasswordNote =>
+      'Lykilorðið er áfram á þessu tæki, í öruggri geymslu kerfisins. Heiti, '
+      'slóð og notandi bókaskrárinnar fylgja safninu: önnur tæki biðja aðeins '
+      'um lykilorðið.';
+  @override
+  String get catalogTry => 'Prófa';
+  @override
+  String get catalogAdd => 'Bæta við';
+  @override
+  String get catalogPlainWarning =>
+      'Slóðin er http://: lykilorðið og bækurnar fara ódulkóðuð. Það er í '
+      'lagi á heimaneti eða yfir VPN.';
+  @override
+  String catalogFound(String title) => 'OPDS-bókaskrá „$title“.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS-bókaskrá „$title“. Hún biður um notanda og lykilorð.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Bókaskráin biður um notanda og lykilorð.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Bókaskráin tók ekki við þessum notanda og lykilorði.';
+  @override
+  String get catalogNotOpds => 'Þessi slóð svarar, en ekki með OPDS-bókaskrá.';
+  @override
+  String get catalogNotFound => 'Ekkert er á þessari slóð.';
+  @override
+  String get catalogUnreachable => 'Ekki náðist í bókaskrána.';
+  @override
+  String get catalogAddressEmpty => 'Sláðu inn slóð bókaskrárinnar.';
+  @override
+  String get catalogAddressScheme =>
+      'Slóðin verður að byrja á http:// eða https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Hafðu notanda og lykilorð ekki í slóðinni: þau hafa sína eigin reiti.';
+  @override
+  String get catalogAddressInvalid => 'Þetta er ekki vefslóð.';
+  @override
+  String catalogPasswordTitle(String name) => 'Lykilorð fyrir „$name“';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Þetta tæki á ekki enn lykilorð fyrir $user. Það verður hér, í öruggri '
+      'geymslu kerfisins.';
+  @override
+  String get catalogEnterPassword => 'Slá inn lykilorð';
+  @override
+  String get catalogBack => 'Til baka';
+  @override
+  String get catalogSearchHint => 'Leita í bókaskránni';
+  @override
+  String get catalogEmpty => 'Ekkert hér.';
+  @override
+  String get catalogMoreFailed => 'Ekki tókst að hlaða næstu síðu.';
+  @override
+  String get catalogStateDrm => 'Varið með DRM: Niman getur ekki opnað það';
+  @override
+  String get catalogStateNoFormat => 'Ekkert snið sem Niman getur opnað';
+  @override
+  String catalogDownloading(String percent) => 'Sæki $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Sæki…';
+  @override
+  String get catalogFormats => 'Snið';
+  @override
+  String get catalogFormatNoOpen => 'opnast ekki í Niman';
+  @override
+  String catalogFromCatalog(String name) => 'Úr bókaskránni $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Sækja í safnið';
+  @override
+  String get tabShelf => 'Hilla';
+  @override
+  String get shelfInLibrary => 'Í safninu';
+  @override
+  String get shelfReading => 'Í lestri';
+  @override
+  String get shelfGridPending =>
+      'Bækur safnsins birtast hér, með kápum, síum og röðun. Sá hluti er enn '
+      'ókominn.';
+  @override
+  String get catalogStorageFull => 'Ekkert pláss er eftir á tækinu.';
+  @override
+  String get catalogStorageFailed => 'Ekki er hægt að skrifa í möppu safnsins.';
+  @override
+  String get catalogDownloadNotBook => 'Bókaskráin sendi ekki bók.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ var ekki sótt. $reason';
+  @override
+  String get booksFolderDefault => 'Bækur';
+  @override
+  String get unknownAuthorFolder => 'Óþekktur höfundur';
+  @override
+  String get catalogDownloadFolderTitle => 'Niðurhalsmappa';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Bækurnar fara hingað, ein mappa fyrir hvern höfund.';
 }

@@ -1102,13 +1102,77 @@ final class ChineseStrings extends Strings {
   @override
   String get searchModeContains => '包含';
   @override
-  String get searchEmptyHint => '输入以在文库中搜索，或输入 键 = 值 按 frontmatter 筛选';
+  String get searchEmptyHint =>
+      '输入以搜索资料库。可添加 #标签、in:文件夹、status:draft 等筛选；点击 ? 按钮查看语法';
   @override
   String get searchTooShortHint => '请至少输入 2 个字符';
   @override
   String get searchNoMatches => '没有匹配结果';
   @override
   String get searchLoadMore => '显示更多';
+  @override
+  String get searchFiltersTooltip => '筛选';
+  @override
+  String get searchFilterTag => '标签';
+  @override
+  String get searchFilterFolder => '文件夹';
+  @override
+  String get searchFilterModifiedSince => '修改于此后';
+  @override
+  String get searchFilterModifiedBefore => '修改于此前';
+  @override
+  String get searchFilterCreatedSince => '创建于此后';
+  @override
+  String get searchFilterCreatedBefore => '创建于此前';
+  @override
+  String get searchFilterHasLinks => '有链接';
+  @override
+  String get searchFilterType => '笔记类型';
+  @override
+  String get searchFilterLinksTo => '链接到';
+  @override
+  String get searchOrderRelevance => '相关性';
+  @override
+  String get searchHelpTitle => '搜索语法';
+  @override
+  String get searchHelpWords => '两个词都要有；最后一个词也可作词首';
+  @override
+  String get searchHelpPhrase => '精确短语';
+  @override
+  String get searchHelpNot => '不含该词';
+  @override
+  String get searchHelpOr => '二者之一（OR 须大写）';
+  @override
+  String get searchHelpTag => '带有该标签';
+  @override
+  String get searchHelpField => '前置元数据字段（status = draft 也可以）';
+  @override
+  String get searchHelpFolder => '在文件夹内';
+  @override
+  String get searchHelpDates => '修改或创建时间：年、月或日，可用 > < >= <=';
+  @override
+  String get searchHelpLinks => '含有指向其他笔记的链接';
+  @override
+  String get searchHelpType => '该类型的笔记';
+  @override
+  String get searchHelpLinksTo => '链接到该笔记的笔记';
+  @override
+  String get searchHelpNotes =>
+      'OR 连接两个词或两个筛选；位于词和筛选之间时，它只是单词 OR。has:task 暂不可用：索引中没有任务信息。';
+  @override
+  String get searchInFolderAction => '在此文件夹中搜索';
+  @override
+  String get searchRecentTitle => '最近的搜索';
+  @override
+  String get searchSavedTitle => '已保存的搜索';
+  @override
+  String get searchRemoveRecent => '从最近的搜索中移除';
+  @override
+  String get searchSaveQuery => '保存此搜索';
+  @override
+  String get searchUnsaveQuery => '从已保存的搜索中移除';
+  @override
+  String get searchSavedMoveToTop => '移到顶部';
   @override
   String get searchStop => '停止';
   @override
@@ -1120,6 +1184,22 @@ final class ChineseStrings extends Strings {
   String searchTasksAndEvents(int count) => '任务和事件 · $count';
   @override
   String searchNotes(int count) => '笔记 · $count';
+  @override
+  String searchMatches(int count) => '$count 处匹配';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ 处匹配';
+  @override
+  String get searchMatchesFurther => '后面还有匹配';
+  @override
+  String get searchLookingInIndex => '正在查找索引中的词…';
+  @override
+  String get searchInsideWords => '没有找到完整的词——显示词内的匹配项';
+  @override
+  String get searchNoWholeWords => '没有找到完整的词';
+  @override
+  String get searchInsideWordsScan => '在词内搜索（会读取每条笔记）';
+  @override
+  String searchDidYouMean(String text) => '您是不是想找：$text？';
   @override
   String searchGoal(String scope) => '$scope 的目标';
 
@@ -5458,4 +5538,117 @@ final class ChineseStrings extends Strings {
   String get annotationPictureHint => '图片会存入笔记,保存在附件文件夹中,并附带返回此处的链接。';
   @override
   String get annotationPictureFailed => '无法为此批注生成图片。';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => '目录';
+  @override
+  String get featureOffCatalogs => '没有目录:书架只保留资料库自己的书。';
+  @override
+  String get shelfAddCatalog => '添加目录';
+  @override
+  String get shelfNoCatalogs => '还没有目录。添加一个即可浏览其中的书。';
+  @override
+  String get shelfOfferBody => '书架收纳你的目录和书籍。要在导航中显示吗?';
+  @override
+  String get catalogEdit => '编辑';
+  @override
+  String get catalogEditTitle => '编辑目录';
+  @override
+  String get catalogRemove => '移除';
+  @override
+  String catalogRemoveTitle(String name) => '移除“$name”?';
+  @override
+  String get catalogRemoveBody => '该目录会在所有设备上从资料库中移除,其密码也会从本设备删除。已下载的书会保留。';
+  @override
+  String get catalogAddressLabel => '目录地址';
+  @override
+  String get catalogName => '名称';
+  @override
+  String get catalogPasswordNote =>
+      '密码保留在本设备上,存放于系统的安全存储中。目录的名称、地址和用户会随资料库同步:其他设备只需输入密码。';
+  @override
+  String get catalogTry => '试连';
+  @override
+  String get catalogAdd => '添加';
+  @override
+  String get catalogPlainWarning => '地址是 http://:密码和书会以明文传输。在家庭网络或 VPN 中这没有问题。';
+  @override
+  String catalogFound(String title) => 'OPDS 目录“$title”。';
+  @override
+  String catalogFoundAccount(String title) => 'OPDS 目录“$title”。需要用户和密码。';
+  @override
+  String get catalogNeedsCredentials => '该目录需要用户和密码。';
+  @override
+  String get catalogCredentialsRefused => '目录不接受此用户和密码。';
+  @override
+  String get catalogNotOpds => '该地址有响应,但不是 OPDS 目录。';
+  @override
+  String get catalogNotFound => '该地址下没有内容。';
+  @override
+  String get catalogUnreachable => '无法连接到该目录。';
+  @override
+  String get catalogAddressEmpty => '请输入目录地址。';
+  @override
+  String get catalogAddressScheme => '地址必须以 http:// 或 https:// 开头。';
+  @override
+  String get catalogAddressCredentials => '不要把用户和密码写进地址:它们有各自的输入框。';
+  @override
+  String get catalogAddressInvalid => '这不是网址。';
+  @override
+  String catalogPasswordTitle(String name) => '“$name”的密码';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      '本设备还没有 $user 的密码。它将保存在这里,存放于系统的安全存储中。';
+  @override
+  String get catalogEnterPassword => '输入密码';
+  @override
+  String get catalogBack => '返回';
+  @override
+  String get catalogSearchHint => '在目录中搜索';
+  @override
+  String get catalogEmpty => '这里什么都没有。';
+  @override
+  String get catalogMoreFailed => '无法加载下一页。';
+  @override
+  String get catalogStateDrm => '受 DRM 保护:Niman 无法打开';
+  @override
+  String get catalogStateNoFormat => '没有 Niman 能打开的格式';
+  @override
+  String catalogDownloading(String percent) => '正在下载 $percent%';
+  @override
+  String get catalogDownloadingUnknown => '正在下载…';
+  @override
+  String get catalogFormats => '格式';
+  @override
+  String get catalogFormatNoOpen => '无法在 Niman 中打开';
+  @override
+  String catalogFromCatalog(String name) => '来自目录 $name';
+  @override
+  String get catalogDownloadIntoLibrary => '下载到资料库';
+  @override
+  String get tabShelf => '书架';
+  @override
+  String get shelfInLibrary => '资料库中';
+  @override
+  String get shelfReading => '在读';
+  @override
+  String get shelfGridPending => '资料库中的书将在此列出,带封面、筛选和排序。这部分尚未推出。';
+  @override
+  String get catalogStorageFull => '设备上没有剩余空间了。';
+  @override
+  String get catalogStorageFailed => '无法写入资料库的文件夹。';
+  @override
+  String get catalogDownloadNotBook => '目录没有发来书。';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title”未能下载。$reason';
+  @override
+  String get booksFolderDefault => '书籍';
+  @override
+  String get unknownAuthorFolder => '作者不详';
+  @override
+  String get catalogDownloadFolderTitle => '下载文件夹';
+  @override
+  String get catalogDownloadFolderHint => '书会放在这里,每位作者一个文件夹。';
 }
