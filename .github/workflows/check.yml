@@ -169,12 +169,14 @@ jobs:
       # for it forever; the script gives that wait a limit and launches
       # again (#1162). The ceilings sit above the slowest green runs:
       # app_boot builds the simulator app first and took up to 20 minutes
-      # in October 2026, sync_e2e reuses that build and took up to 8.
+      # in October 2026, sync_e2e reuses that build and took up to 8. Theirs
+      # has room for a lost launch and the run after it: at 12 minutes
+      # sync_e2e was killed in the middle of its second one.
       - name: App boot (iPhone simulator)
         timeout-minutes: 25
         run: ./scripts/ios-sim-test.sh integration_test/app_boot_test.dart "$SIMULATOR" "$RUNNER_TEMP/app_boot.log"
       - name: WebDAV sync end to end (iPhone simulator)
-        timeout-minutes: 12
+        timeout-minutes: 25
         run: ./scripts/ios-sim-test.sh integration_test/sync_e2e_test.dart "$SIMULATOR" "$RUNNER_TEMP/sync_e2e.log"
       - name: What the simulator runs said
         if: failure()

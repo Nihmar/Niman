@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OpenSearchDescription xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName xmlns="">Search</ShortName>
+  <LongName xmlns=""></LongName>
+  <Description xmlns="">Search for Series, Collections, or Reading Lists</Description>
+  <Url xmlns="" type="application/atom+xml;profile=opds-catalog;kind=acquisition" rel="results" template="/api/opds/11111111-2222-3333-4444-555555555555/series?query={searchTerms}" />
+  <Tags xmlns=""></Tags>
+  <Image xmlns=""></Image>
+  <InputEncoding xmlns="">UTF-8</InputEncoding>
+  <OutputEncoding xmlns="">UTF-8</OutputEncoding>
+  <Developer xmlns="">kavitareader.com</Developer>
+</OpenSearchDescription>

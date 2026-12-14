@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://www.w3.org/2005/Atom">
+  <id>b3a2c1d4-1111-4222-8333-944455556666</id>
+  <updated>2026-12-10T20:15:00.1234567Z</updated>
+  <link rel="self" href="https://jelly.example.org/opds/books/letter/A?" type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation" />
+  <link rel="start" href="https://jelly.example.org/opds" type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation" />
+  <link rel="up" href="https://jelly.example.org/opds" type="application/atom+xml;profile=opds-catalog;type=feed;kind=navigation" />
+  <link rel="search" href="https://jelly.example.org/opds/osd" type="application/opensearchdescription+xml" />
+  <link rel="search" href="https://jelly.example.org/opds/search/{searchTerms}" type="application/atom+xml" title="Search" />
+  <title>Books - A - Jellyfin</title>
+  <author>
+    <name>Jellyfin</name>
+    <uri>https://github.com/jellyfin/jellyfin-plugin-opds</uri>
+  </author>
+  <entry>
+    <title>Anathem</title>
+    <id>0a1b2c3d4e5f60718293a4b5c6d7e8f9</id>
+    <updated>2026-12-10T20:15:00.1234567Z</updated>
+    <author>
+      <name>Neal Stephenson</name>
+    </author>
+    <summary>A novel of a world of scholars.</summary>
+    <link rel="http://opds-spec.org/image" href="https://jelly.example.org/opds/cover/0a1b2c3d4e5f60718293a4b5c6d7e8f9" type="image/jpeg" />
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://jelly.example.org/opds/cover/0a1b2c3d4e5f60718293a4b5c6d7e8f9" type="image/jpeg" />
+    <link rel="http://opds-spec.org/acquisition" href="https://jelly.example.org/opds/download/0a1b2c3d4e5f60718293a4b5c6d7e8f9" type="application/epub+zip" length="1834221" mtime="12/10/2026 20:15:00" />
+  </entry>
+  <entry>
+    <title>Akira, Vol. 1</title>
+    <id>1a1b2c3d4e5f60718293a4b5c6d7e8f9</id>
+    <updated>2026-12-10T20:15:00.1234567Z</updated>
+    <author>
+      <name>Katsuhiro Otomo</name>
+    </author>
+    <link rel="http://opds-spec.org/image" href="https://jelly.example.org/opds/cover/1a1b2c3d4e5f60718293a4b5c6d7e8f9" type="image/jpeg" />
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://jelly.example.org/opds/cover/1a1b2c3d4e5f60718293a4b5c6d7e8f9" type="image/jpeg" />
+    <link rel="http://opds-spec.org/acquisition" href="https://jelly.example.org/opds/download/1a1b2c3d4e5f60718293a4b5c6d7e8f9" type="application/vnd.comicbook+zip" length="203004211" mtime="12/10/2026 20:15:00" />
+  </entry>
+  <entry>
+    <title>A Brief History of Time</title>
+    <id>2a1b2c3d4e5f60718293a4b5c6d7e8f9</id>
+    <updated>2026-12-10T20:15:00.1234567Z</updated>
+    <author>
+      <name>Stephen Hawking</name>
+    </author>
+    <link rel="http://opds-spec.org/image" href="https://jelly.example.org/opds/cover/2a1b2c3d4e5f60718293a4b5c6d7e8f9" type="image/jpeg" />
+    <link rel="http://opds-spec.org/image/thumbnail" href="https://jelly.example.org/opds/cover/2a1b2c3d4e5f60718293a4b5c6d7e8f9" type="image/jpeg" />
+    <link rel="http://opds-spec.org/acquisition" href="https://jelly.example.org/opds/download/2a1b2c3d4e5f60718293a4b5c6d7e8f9" type="application/pdf" length="5120330" mtime="12/10/2026 20:15:00" />
+  </entry>
+  <entry>
+    <title>Ariel</title>
+    <id>3a1b2c3d4e5f60718293a4b5c6d7e8f9</id>
+    <updated>2026-12-10T20:15:00.1234567Z</updated>
+    <author>
+      <name>Sylvia Plath</name>
+    </author>
+    <link rel="http://opds-spec.org/acquisition" href="https://jelly.example.org/opds/download/3a1b2c3d4e5f60718293a4b5c6d7e8f9" type="application/octet-stream" length="401224" mtime="12/10/2026 20:15:00" />
+  </entry>
+</feed>

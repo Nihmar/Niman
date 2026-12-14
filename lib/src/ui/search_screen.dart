@@ -16,7 +16,6 @@ import 'package:niman/src/ui/indexing_notice.dart';
 import 'package:niman/src/ui/note_menu_source.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/search_box_query.dart';
-import 'package:niman/src/ui/search_hint.dart';
 import 'package:niman/src/ui/search_hit_actions.dart';
 import 'package:niman/src/ui/search_hit_cursor.dart';
 import 'package:niman/src/ui/search_hit_menu.dart';
@@ -732,15 +731,11 @@ final class _SearchScreenState extends State<SearchScreen> {
 
   Widget _results() {
     if (!_searched) {
-      final hint = SearchHint(
-        query: _query.text.trim(),
-        searchable: _canSearch(),
-      );
-      if (_query.text.trim().isNotEmpty) return hint;
       return SearchMemoryLists(
         memory: _memory,
         onRun: _useSuggestion,
-        empty: hint,
+        query: _query.text.trim(),
+        searchable: _canSearch(),
       );
     }
     return SearchResultsList(
@@ -808,6 +803,7 @@ final class _SearchScreenState extends State<SearchScreen> {
       anchor: anchor,
       // The list may have changed under the menu: the hit is found again.
       mark: (path) {
+        _memory.meant();
         final now = _hits.indexWhere((hit) => hit.path == path);
         if (now >= 0) _markHit(now);
       },

@@ -71,7 +71,15 @@ final class ComicPageImage extends ImageProvider<ComicPageKey> {
     codec: _decode(decode),
     scale: 1,
     debugLabel: 'comic page ${index + 1}',
-  );
+  )..addEphemeralErrorListener(_onError);
+
+  /// A page still on its way when its comic is closed has nobody left to
+  /// show it to: that is the closing, not an error. Any other failure,
+  /// thrown again, is told as it would be without this.
+  void _onError(Object error, StackTrace? stack) {
+    if (session.isClosed) return;
+    Error.throwWithStackTrace(error, stack ?? StackTrace.current);
+  }
 
   Future<ui.Codec> _decode(ImageDecoderCallback decode) async {
     final bytes = await session.page(index);

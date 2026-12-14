@@ -27,6 +27,7 @@ import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/lint/lint_rule.dart';
+import 'package:niman/src/opds/catalog/catalog_list.dart';
 import 'package:niman/src/search/saved_search.dart';
 
 /// The bool in [raw], or [fallback] when it is anything else.
@@ -193,6 +194,7 @@ const Set<String> _knownKeys = {
   'deviceHome',
   'features',
   'featuresReviewed',
+  'catalogs',
   ...JournalSettings.keys,
   ...EpubLook.keys,
   ...ComicLook.keys,
@@ -345,6 +347,7 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
     },
     features: Features.fromJson(json['features']),
     featuresReviewed: _boolOr(json['featuresReviewed'], false),
+    catalogs: CatalogList.fromJson(json['catalogs']),
     extra: extra,
   );
 }
@@ -437,6 +440,9 @@ Map<String, Object?> libraryConfigToJsonMap(LibraryConfig config) {
   final off = config.features.toJson();
   if (off.isNotEmpty) json['features'] = off;
   if (config.featuresReviewed) json['featuresReviewed'] = true;
+  // Only when the library has catalogs: one that never adds one keeps its
+  // file as it was.
+  if (!config.catalogs.isEmpty) json['catalogs'] = config.catalogs.toJson();
   // What the library changed from the defaults, in canonical order, so the
   // file does not churn on a set rebuilt insertion-ordered differently.
   final rulesOff = [
