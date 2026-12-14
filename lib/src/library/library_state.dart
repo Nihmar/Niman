@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:niman/src/comic/comic_looks.dart';
+import 'package:niman/src/core/files.dart' show isMarkdownNote;
 import 'package:niman/src/core/frame_log.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
@@ -13,6 +14,7 @@ import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_scan.dart';
 import 'package:niman/src/db/indexer.dart';
+import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/flashcards/review_store.dart';
 import 'package:niman/src/frontmatter/fields.dart';
@@ -821,6 +823,14 @@ final class LibraryController implements LibrarySession {
     _changes.removed(removed);
     unawaited(ReadingPositions(root).removed(removed));
     unawaited(ReviewStore(root).removed(removed));
+    // And the unsaved changes of a book (#1535).
+    final books = {
+      for (final path in removed)
+        if (!isMarkdownNote(path)) path,
+    };
+    if (books.isNotEmpty) {
+      unawaited(const EpubDrafts.device().removed(root, books));
+    }
   }
 
   /// Drops everything that belongs to the open library, the index file

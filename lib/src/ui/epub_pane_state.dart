@@ -129,6 +129,9 @@ final class EpubPaneState extends State<EpubPane> {
   /// What the pane does with the controls and the screen, so a test can ask.
   EpubControls get controls => _controls;
 
+  /// The editing of the book's text, so a test can ask (#1535).
+  EpubEditHost get edit => _edit;
+
   /// Whether the book is read in full screen, the system's bars gone.
   bool get fullScreen => _controls.immersive;
 

@@ -300,15 +300,15 @@ void main() {
       final marks = marksOf(buffer, text);
       marks.edited(
         buffer.replaceRange(
-          buffer.offsetOfLine(2) + 4,
-          buffer.offsetOfLine(2) + 4,
+          buffer.offsetOfLine(2) + 3,
+          buffer.offsetOfLine(2) + 3,
           ' four',
         ),
       );
-      expect(marks.changedIn(2), [(4, 9)]);
+      expect(marks.changedIn(2), [(4, 8)]);
       marks.edited(buffer.replaceRange(0, 0, 'New.\n\n'));
-      expect(marks.changedIn(4), [(4, 9)]);
-      expect(marks.changedIn(0), [(0, 4)]);
+      expect(marks.changedIn(4), [(4, 8)]);
+      expect(marks.changedIn(0), [(0, 3)]);
     });
 
     test('a draft restored knows where each line came from', () {

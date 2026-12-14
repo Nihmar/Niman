@@ -145,8 +145,9 @@ final class EpubEditSession extends ChangeNotifier {
   Future<ChapterEditing> open(String file) {
     final done = _open[file];
     if (done != null) return Future<ChapterEditing>.value(done);
-    return _opening[file] ??= _load(file)
-        .whenComplete(() => _opening.remove(file));
+    return _opening[file] ??= _load(file).whenComplete(() {
+      _opening.remove(file);
+    });
   }
 
   Future<ChapterEditing> _load(String file) async {
@@ -167,8 +168,10 @@ final class EpubEditSession extends ChangeNotifier {
         var edited = saved?.edited;
         var unplaced = saved?.unplaced ?? const <String>[];
         if (saved != null && saved.original != chapter.markdown) {
-          final merged = await Isolate.run(
-            () => _merge(saved, chapter.markdown, _lockedLines(chapter)),
+          final merged = await _mergeInBackground(
+            saved,
+            chapter.markdown,
+            _lockedLines(chapter),
           );
           edited = merged.text;
           unplaced = [...unplaced, ...merged.unplaced];
@@ -336,10 +339,18 @@ Set<int> _lockedLines(ChapterToEdit chapter) {
   };
 }
 
-DraftMerged _merge(DraftChapter saved, String current, Set<int> locked) =>
-    mergeDraftChapter(
-      base: saved.original,
-      user: saved.edited,
-      current: current,
-      isLocked: locked.contains,
-    );
+/// The merge of the draft of a chapter onto [current], on an isolate: a
+/// top-level function, so that the closure carries the arguments and nothing
+/// of a session.
+Future<DraftMerged> _mergeInBackground(
+  DraftChapter saved,
+  String current,
+  Set<int> locked,
+) => Isolate.run(
+  () => mergeDraftChapter(
+    base: saved.original,
+    user: saved.edited,
+    current: current,
+    isLocked: locked.contains,
+  ),
+);

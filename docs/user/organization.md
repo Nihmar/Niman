@@ -1025,9 +1025,10 @@ you can edit by hand:
 They are ordinary frontmatter and text: they sync with the note, and the
 search finds them as it finds any frontmatter field (`rating = 5`).
 
-Nothing is written to such a file, ever — it is never reported as saved,
-because there is nothing of it in the editor to save. A picture, a PDF or
-a book is shown, not edited, so the editor's controls are not offered
+Nothing is written to a PDF, a picture or a comic, ever — it is never
+reported as saved, because there is nothing of it in the editor to save. An
+EPUB is the exception: its text can be edited (see *Editing a book's text*).
+A picture, a PDF or a book is shown, not edited as a note, so the editor's controls are not offered
 around it: no editor/preview switch, and its ⋮ menu (on a phone) keeps
 the file's own actions — rename, move, delete — without the outline,
 tags, typewriter, **Tidy Markdown**, cheatsheet or history. The palette
@@ -1273,6 +1274,39 @@ look's **All comics** there means the comics read this way, on this
 device. There are no annotations or links to a page until **Add to
 library** copies it in — under its own name and extension — taking its
 place and its choices with it.
+
+## Editing a book's text
+
+An EPUB of a library can be edited, a chapter at a time, as a note is:
+**⋮ → Edit text**, or **Edit from here** in the menu of a selected
+passage, which opens the chapter with the cursor there. **Read | Edit**
+at the top goes back to the book, at the place you were writing.
+
+- The chapter is the live editor in the books' look. Bold, italic, a
+  heading, a quote, undo and redo, find and replace. **Enter** starts a
+  new paragraph (in a book a single line break is only a space);
+  **Shift+Enter** — on a phone **⋮ → Line break in the paragraph** — a
+  line break inside it. **Backspace** at the start of a paragraph joins it
+  to the one before. The contents and the previous and next chapter are in
+  the editor's ⋮ menu.
+- What cannot be written back faithfully — a table with merged cells, a
+  formula, a picture the book does not have — shows in its place, tinted,
+  with a lock that says why, and cannot be changed by typing, pasting,
+  replacing or undoing.
+- The words you changed are marked in green.
+- **Until you save**, your changes are a draft on this device: they
+  survive closing the app, are never synced and never go in the library's
+  folder. The book shows *N paragraphs to save* with **Continue** and
+  **Discard**. If the book changed meanwhile (a sync), the draft is applied
+  again where your paragraphs are unchanged, and the rest is kept and shown
+  to you — copy it from there — never dropped. Moving or renaming the book
+  takes the draft along; deleting the book deletes it.
+- A book that cannot be edited keeps the command greyed with the reason:
+  protected by DRM, signed by its publisher, a file that cannot be
+  rewritten safely, or a book opened from outside any library (**Add to
+  library** first).
+
+Saving the changes into the book is the next step of this work.
 
 ## Converting a book into notes
 
