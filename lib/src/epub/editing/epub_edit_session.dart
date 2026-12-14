@@ -1,0 +1,345 @@
+/// The editing of one book (#1535): the chapters opened to be edited, what
+/// was changed in them, and the draft that keeps it on this device until the
+/// changes are saved into the book (stage 2).
+///
+/// A session knows the book by its path and the stamp it had when the first
+/// chapter was read, so that a save can tell the file is still the one the
+/// edits are of. It opens a chapter on an isolate and puts the draft on it;
+/// counts the paragraphs changed and writes the draft a moment after the
+/// writer stops, off the UI isolate.
+library;
+
+import 'dart:async';
+import 'dart:isolate';
+
+import 'package:flutter/foundation.dart';
+import 'package:niman/src/core/disk_stamp.dart';
+import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/epub/draft/draft_merge.dart';
+import 'package:niman/src/epub/draft/epub_draft.dart';
+import 'package:niman/src/epub/draft/epub_drafts.dart';
+import 'package:niman/src/epub/editing/changed_count.dart';
+import 'package:niman/src/epub/editing/chapter_editing.dart';
+import 'package:niman/src/epub/editing/chapter_load.dart';
+
+/// Why a chapter could not be opened.
+enum ChapterOpenFailure {
+  /// The book is not the file the session knows.
+  bookChanged,
+
+  /// The chapter could not be read.
+  unreadable,
+}
+
+/// A chapter that could not be opened.
+final class ChapterOpenException implements Exception {
+  /// Not opened, for [failure].
+  const new(this.failure, [this.detail = '']);
+
+  /// Why.
+  final ChapterOpenFailure failure;
+
+  /// What, for the log.
+  final String detail;
+
+  @override
+  String toString() => 'ChapterOpenException($failure: $detail)';
+}
+
+/// The edits of one book.
+final class EpubEditSession extends ChangeNotifier {
+  /// Edits the book at [path], the file [relativePath] of the library at
+  /// [root]; its chapters, in reading order, are [chapters].
+  ///
+  /// [draft] is what is kept of it, and [expected] the stamp the book had
+  /// when the reader read it. The pictures go under [cacheDir]. The draft is
+  /// written [rest] after the last edit.
+  new({
+    required this.path,
+    required this.root,
+    required this.relativePath,
+    required this.chapters,
+    required this.cacheDir,
+    required this.drafts,
+    this.draft,
+    this.expected,
+    this.rest = const Duration(milliseconds: 500),
+    this.onRefused,
+  }) {
+    for (final entry in (draft?.chapters ?? const {}).entries) {
+      _counts[entry.key] = 0;
+      unawaited(_countDraftChapter(entry.key, entry.value));
+    }
+  }
+
+  static const AppLogger _log = AppLogger(name: 'epub-edit');
+
+  /// The book's absolute path.
+  final String path;
+
+  /// The library's absolute path.
+  final String root;
+
+  /// The book's path in the library.
+  final String relativePath;
+
+  /// The book's chapters with text, by their path in the zip, in reading
+  /// order.
+  final List<String> chapters;
+
+  /// Where the pictures are extracted.
+  final String cacheDir;
+
+  /// Where the draft is kept.
+  final EpubDrafts drafts;
+
+  /// What was kept of the book's edits before this session.
+  EpubDraft? draft;
+
+  /// The stamp the reader knew the book by.
+  final DiskStamp? expected;
+
+  /// How long after the last edit the draft is written.
+  final Duration rest;
+
+  /// Told why an edit of a locked line was not made.
+  final void Function(String reason)? onRefused;
+
+  DiskStamp? _stamp;
+  final Map<String, ChapterEditing> _open = {};
+  final Map<String, Future<ChapterEditing>> _opening = {};
+  final Map<String, int> _counts = {};
+  final Map<String, int> _countedAt = {};
+  Timer? _timer;
+  Future<void> _writing = Future<void>.value();
+  bool _disposed = false;
+
+  /// The book as it was when its first chapter was read: what a save checks
+  /// the file against.
+  DiskStamp? get stamp => _stamp;
+
+  /// The chapter [file], when it is open.
+  ChapterEditing? chapter(String file) => _open[file];
+
+  /// The chapters open, by their path in the zip.
+  Map<String, ChapterEditing> get opened => Map.unmodifiable(_open);
+
+  /// How many paragraphs are changed in the whole book, as last counted.
+  int get changedParagraphs =>
+      _counts.values.fold(0, (sum, count) => sum + count);
+
+  /// How many paragraphs wait for a place, in the chapters open.
+  int get unplacedParagraphs =>
+      _open.values.fold(0, (sum, chapter) => sum + chapter.unplaced.length);
+
+  /// Whether there is anything to keep.
+  bool get hasChanges => changedParagraphs > 0 || unplacedParagraphs > 0;
+
+  /// Whether the changes can be saved into the book. Stage 2.
+  bool get canSave => false;
+
+  /// Opens the chapter [file] to be edited, with the draft's changes on it.
+  /// The chapter once open is the same one every time it is asked for.
+  ///
+  /// Throws [ChapterOpenException].
+  Future<ChapterEditing> open(String file) {
+    final done = _open[file];
+    if (done != null) return Future<ChapterEditing>.value(done);
+    return _opening[file] ??= _load(file)
+        .whenComplete(() => _opening.remove(file));
+  }
+
+  Future<ChapterEditing> _load(String file) async {
+    final result = await loadChapterToEdit(
+      path: path,
+      file: file,
+      cacheDir: cacheDir,
+      expected: _stamp ?? expected,
+    );
+    switch (result) {
+      case ChapterBookChanged():
+        throw const ChapterOpenException(ChapterOpenFailure.bookChanged);
+      case ChapterUnreadable(:final detail):
+        throw ChapterOpenException(ChapterOpenFailure.unreadable, detail);
+      case ChapterLoaded(:final chapter):
+        _stamp ??= chapter.stamp;
+        final saved = draft?.chapters[file];
+        var edited = saved?.edited;
+        var unplaced = saved?.unplaced ?? const <String>[];
+        if (saved != null && saved.original != chapter.markdown) {
+          final merged = await Isolate.run(
+            () => _merge(saved, chapter.markdown, _lockedLines(chapter)),
+          );
+          edited = merged.text;
+          unplaced = [...unplaced, ...merged.unplaced];
+        }
+        final editing = ChapterEditing.open(
+          chapter: chapter,
+          edited: edited,
+          unplaced: unplaced,
+          onEdited: (_) => _edited(),
+          onRefused: onRefused,
+        );
+        _open[file] = editing;
+        _counts[file] = await changedParagraphsInBackground(
+          chapter.markdown,
+          editing.text,
+        );
+        _countedAt[file] = editing.buffer.revision;
+        if (editing.restored || unplaced.isNotEmpty) _schedule();
+        _notify();
+        return editing;
+    }
+  }
+
+  Future<void> _countDraftChapter(String file, DraftChapter saved) async {
+    final count = await changedParagraphsInBackground(
+      saved.original,
+      saved.edited,
+    );
+    if (_disposed || _open.containsKey(file)) return;
+    _counts[file] = count;
+    _notify();
+  }
+
+  void _edited() {
+    _schedule();
+  }
+
+  void _schedule() {
+    _timer?.cancel();
+    _timer = Timer(rest, () => unawaited(settle()));
+  }
+
+  /// Counts what changed and writes the draft now, rather than after the
+  /// rest.
+  Future<void> settle() async {
+    _timer?.cancel();
+    _timer = null;
+    if (_disposed) return;
+    for (final entry in _open.entries) {
+      final editing = entry.value;
+      if (_countedAt[entry.key] == editing.buffer.revision) continue;
+      _countedAt[entry.key] = editing.buffer.revision;
+      _counts[entry.key] = await changedParagraphsInBackground(
+        editing.chapter.markdown,
+        editing.text,
+      );
+    }
+    _notify();
+    await _keep();
+  }
+
+  /// Writes the draft the chapters stand for.
+  Future<void> _keep() {
+    final stamp = _stamp;
+    final chaptersNow = <String, DraftChapter>{
+      ...?draft?.chapters,
+      for (final entry in _open.entries)
+        entry.key: DraftChapter(
+          original: entry.value.chapter.markdown,
+          edited: entry.value.text,
+          unplaced: entry.value.unplaced,
+        ),
+    };
+    final base =
+        draft ??
+        EpubDraft(
+          root: root,
+          path: relativePath,
+          size: stamp?.size ?? 0,
+          modifiedMs: stamp?.modified.millisecondsSinceEpoch ?? 0,
+          chapters: const {},
+          savedAt: DateTime.now(),
+        );
+    final kept = base.withChapters(chaptersNow);
+    final next =
+        stamp != null &&
+            (stamp.size != base.size ||
+                stamp.modified.millisecondsSinceEpoch != base.modifiedMs)
+        ? base.forBook(
+            size: stamp.size,
+            modifiedMs: stamp.modified.millisecondsSinceEpoch,
+            chapters: kept.chapters,
+          )
+        : kept;
+    draft = next.isEmpty ? null : next;
+    return _writing = _writing.then((_) => drafts.write(next));
+  }
+
+  /// Dismisses the paragraph at [index] of the chapter [file]'s unplaced
+  /// ones: the user put it where it belongs, or does not want it.
+  void dismissUnplaced(String file, int index) {
+    final editing = _open[file];
+    if (editing == null || index < 0 || index >= editing.unplaced.length) {
+      return;
+    }
+    editing.unplaced.removeAt(index);
+    _schedule();
+    _notify();
+  }
+
+  /// Throws every change away: the draft goes, and the chapters open go back
+  /// to what the book has.
+  Future<void> discard() async {
+    _timer?.cancel();
+    _timer = null;
+    for (final editing in _open.values) {
+      editing.surface.replaceRange(
+        0,
+        editing.buffer.length,
+        editing.chapter.markdown,
+      );
+    }
+    _open.clear();
+    _counts.clear();
+    _countedAt.clear();
+    draft = null;
+    await _writing;
+    await drafts.delete(root, relativePath);
+    _notify();
+  }
+
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    if (_timer != null) {
+      _timer!.cancel();
+      _timer = null;
+      // What was changed since the last write is not lost with the pane.
+      unawaited(_keepOnClose());
+    }
+    super.dispose();
+  }
+
+  Future<void> _keepOnClose() async {
+    try {
+      await _keep();
+    } on Object catch (error) {
+      _log.warning('could not keep the draft on close: $error');
+    }
+  }
+}
+
+Set<int> _lockedLines(ChapterToEdit chapter) {
+  if (chapter.lock != null) {
+    return {for (var i = 0; i <= chapter.markdown.split('\n').length; i++) i};
+  }
+  return {
+    for (final block in chapter.blocks)
+      if (block.lock != null)
+        for (var i = block.firstLine; i <= block.lastLine; i++) i,
+  };
+}
+
+DraftMerged _merge(DraftChapter saved, String current, Set<int> locked) =>
+    mergeDraftChapter(
+      base: saved.original,
+      user: saved.edited,
+      current: current,
+      isLocked: locked.contains,
+    );

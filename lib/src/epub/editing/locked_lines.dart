@@ -22,6 +22,7 @@ final class LockedLines implements EditGuard {
     required bool Function(int line) isBlank,
     required int lineCount,
     this.onRefused,
+    this.onApplied,
   }) : _blocks = [...blocks]..sort((a, b) => a.first.compareTo(b.first)) {
     _zones = [];
     for (final block in _blocks) {
@@ -54,8 +55,11 @@ final class LockedLines implements EditGuard {
     onRefused: onRefused,
   );
 
-  /// Told, once per refusal, why an edit was not made.
+  /// Told why an edit was not made.
   void Function(String reason)? onRefused;
+
+  /// Told of every edit made, once the guard has followed its lines.
+  void Function(SourceEdit edit)? onApplied;
 
   final List<LockedStretch> _blocks;
   late List<LockedStretch> _zones;
@@ -113,6 +117,11 @@ final class LockedLines implements EditGuard {
 
   @override
   void applied(SourceEdit edit) {
+    _follow(edit);
+    onApplied?.call(edit);
+  }
+
+  void _follow(SourceEdit edit) {
     final delta = edit.lineDelta;
     if (delta == 0) return;
     final from = edit.firstUntouchedLine;
