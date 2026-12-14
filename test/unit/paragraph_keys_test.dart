@@ -23,7 +23,7 @@ void main() {
       expect(paragraphEnter(buffer, 3, 3, hard: true)?.text, '\\\n');
     });
 
-    test('lists, quotes and empty lines are the editor\'s own', () {
+    test("lists, quotes and empty lines are the editor's own", () {
       final buffer = SourceBuffer.fromText('- item\n> quote\n\n');
       expect(paragraphEnter(buffer, 3, 3, hard: false), isNull);
       expect(
