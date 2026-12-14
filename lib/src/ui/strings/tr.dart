@@ -441,6 +441,51 @@ final class TurkishStrings extends Strings {
   String get epubProgressShowChapter => 'Bölümdeki ilerlemeyi göster';
   @override
   String get epubMoreTooltip => 'Bu kitap için daha fazlası';
+
+  String get epubEditAction => 'Metni düzenle';
+  String get epubEditFromHere => 'Buradan düzenle';
+  String get epubEditBack => 'Okumaya dön';
+  String get epubEditPreviousChapter => 'Önceki bölüm';
+  String get epubEditNextChapter => 'Sonraki bölüm';
+  String get epubEditChecking =>
+      'Bu kitabın düzenlenip düzenlenemeyeceği denetleniyor…';
+  String get epubEditNeedsLibrary =>
+      'Düzenlemek için kitabı kitaplığa ekleyin.';
+  String get epubEditProtected => 'Bu kitap korumalı (DRM): düzenlenemez.';
+  String get epubEditSigned =>
+      'Bu kitap yayıncısı tarafından imzalanmış: bir değişiklik imzayı bozar.';
+  String get epubEditUnsupportedZip =>
+      'Bu kitabın dosyası güvenli biçimde yeniden yazılamayacak şekilde yapılandırılmış.';
+  String get epubEditNotABook => 'Bu dosya bir EPUB kitabı değil.';
+  String get epubEditUnreadable => 'Bu kitap denetlenmek üzere okunamadı.';
+  String epubEditLocked(String reason) => 'Salt okunur: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Bu bölüm düzenlenemez: $reason';
+  String epubEditChanged(int count) =>
+      count == 0 ? 'Değişiklik yok' : '$count paragraf değişti';
+  String get epubEditDraftKept => 'Taslak bu cihazda saklandı';
+  String epubEditStrip(int count) => 'Kaydedilecek $count paragraf';
+  String get epubEditStripMerged =>
+      'Kitap, bu değişiklikleri yazdıktan sonra değişti. Metnin aynı olduğu yerlerde yeniden uygulandı.';
+  String get epubEditContinue => 'Düzenlemeye devam et';
+  String get epubEditDiscard => 'Geri al';
+  String get epubEditDiscardTitle => 'Değişiklikler geri alınsın mı?';
+  String get epubEditDiscardBody =>
+      'Bu kitapta kaydedilmemiş değişiklikler kaybolacak. Bu işlem geri alınamaz.';
+  String epubEditUnplacedBanner(int count) =>
+      'Paragraflarınızdan $count tanesi değişen kitaba yerleştirilemedi';
+  String get epubEditShow => 'Göster';
+  String get epubEditUnplacedTitle => 'Yerleştirilemeyen paragraflar';
+  String get epubEditUnplacedBody =>
+      'Kitap, bunları yazdıktan sonra değişti. Siz doğru yere koyana ya da kapatana kadar burada tutulurlar.';
+  String get epubEditCopy => 'Kopyala';
+  String get epubEditDismiss => 'Kapat';
+  String get epubEditBookChanged =>
+      'Kitap, açıldığından beri diskte değişti. Yeniden okunuyor.';
+  String get epubEditLoadFailed => 'Bu bölüm düzenleme için açılamadı.';
+  String epubEditEditorLabel(String chapter) => '$chapter düzenleniyor';
+  String get epubEditLineBreak => 'Paragrafta satır sonu';
+  String get epubEditNewParagraph => 'Yeni paragraf';
   @override
   String get epubShowControlsHint => 'Denetimleri göster';
   @override

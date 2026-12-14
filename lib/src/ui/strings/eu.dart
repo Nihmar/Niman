@@ -450,6 +450,53 @@ final class BasqueStrings extends Strings {
   String get epubProgressShowChapter => 'Erakutsi kapituluko aurrerapena';
   @override
   String get epubMoreTooltip => 'Liburu honetarako gehiago';
+
+  String get epubEditAction => 'Editatu testua';
+  String get epubEditFromHere => 'Editatu hemendik';
+  String get epubEditBack => 'Itzuli irakurtzera';
+  String get epubEditPreviousChapter => 'Aurreko kapitulua';
+  String get epubEditNextChapter => 'Hurrengo kapitulua';
+  String get epubEditChecking => 'Liburu hau edita daitekeen egiaztatzen…';
+  String get epubEditNeedsLibrary => 'Gehitu liburua liburutegira editatzeko.';
+  String get epubEditProtected =>
+      'Liburu hau babestuta dago (DRM): ezin da editatu.';
+  String get epubEditSigned =>
+      'Liburu hau argitaratzaileak sinatu du: aldaketa batek sinadura hautsiko luke.';
+  String get epubEditUnsupportedZip =>
+      'Liburu honen fitxategia era horretan dago eraikita, ezin da segurtasunez berridatzi.';
+  String get epubEditNotABook => 'Fitxategi hau ez da EPUB liburu bat.';
+  String get epubEditUnreadable =>
+      'Liburu hau ezin izan da irakurri egiaztatzeko.';
+  String epubEditLocked(String reason) => 'Irakurtzeko soilik: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Kapitulu hau ezin da editatu: $reason';
+  String epubEditChanged(int count) =>
+      count == 0 ? 'Aldaketarik ez' : '$count paragrafo aldatu';
+  String get epubEditDraftKept => 'Zirriborroa gailu honetan gorde da';
+  String epubEditStrip(int count) => '$count paragrafo gordetzeko';
+  String get epubEditStripMerged =>
+      'Liburua aldatu egin da aldaketa horiek idatzi ondoren. Berriro aplikatu dira testua berdina den lekuetan.';
+  String get epubEditContinue => 'Jarraitu editatzen';
+  String get epubEditDiscard => 'Baztertu';
+  String get epubEditDiscardTitle => 'Aldaketak baztertu?';
+  String get epubEditDiscardBody =>
+      'Liburu honetako gorde gabeko aldaketak galdu egingo dira. Ezin da desegin.';
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? '1 paragrafo ezin izan da aldatutako liburuan kokatu'
+      : '$count paragrafo ezin izan dira aldatutako liburuan kokatu';
+  String get epubEditShow => 'Erakutsi';
+  String get epubEditUnplacedTitle => 'Kokatu ezin izan diren paragrafoak';
+  String get epubEditUnplacedBody =>
+      'Liburua aldatu egin da horiek idatzi ondoren. Hemen gordetzen dira, dagozkien lekuan jarri edo baztertu arte.';
+  String get epubEditCopy => 'Kopiatu';
+  String get epubEditDismiss => 'Baztertu';
+  String get epubEditBookChanged =>
+      'Liburua aldatu egin da diskoan irekitzeko garaitik. Berriro irakurtzen ari da.';
+  String get epubEditLoadFailed =>
+      'Kapitulu hau ezin izan da editatzeko ireki.';
+  String epubEditEditorLabel(String chapter) => 'Editatzen: $chapter';
+  String get epubEditLineBreak => 'Lerro-jauzia paragrafoan';
+  String get epubEditNewParagraph => 'Paragrafo berria';
   @override
   String get epubShowControlsHint => 'Erakutsi kontrolak';
   @override

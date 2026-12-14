@@ -450,6 +450,72 @@ final class CroatianStrings extends Strings {
   String get epubProgressShowChapter => 'Prikaži napredak u poglavlju';
   @override
   String get epubMoreTooltip => 'Više za ovu knjigu';
+
+  String get epubEditAction => 'Uredi tekst';
+  String get epubEditFromHere => 'Uredi odavde';
+  String get epubEditBack => 'Natrag na čitanje';
+  String get epubEditPreviousChapter => 'Prethodno poglavlje';
+  String get epubEditNextChapter => 'Sljedeće poglavlje';
+  String get epubEditChecking => 'Provjera može li se ova knjiga uređivati…';
+  String get epubEditNeedsLibrary =>
+      'Dodajte knjigu u knjižnicu da biste je uređivali.';
+  String get epubEditProtected =>
+      'Ova je knjiga zaštićena (DRM): ne može se uređivati.';
+  String get epubEditSigned =>
+      'Ovu je knjigu potpisao izdavač: izmjena bi narušila potpis.';
+  String get epubEditUnsupportedZip =>
+      'Datoteka ove knjige izgrađena je tako da se ne može sigurno ponovno zapisati.';
+  String get epubEditNotABook => 'Ova datoteka nije EPUB knjiga.';
+  String get epubEditUnreadable =>
+      'Ova se knjiga nije mogla pročitati radi provjere.';
+  String epubEditLocked(String reason) => 'Samo za čitanje: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Ovo se poglavlje ne može uređivati: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'Nema izmjena'
+      : count % 10 == 1 && count % 100 != 11
+      ? 'Izmijenjeno: $count odlomak'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Izmijenjeno: $count odlomka'
+      : 'Izmijenjeno: $count odlomaka';
+  String get epubEditDraftKept => 'Nacrt je spremljen na ovom uređaju';
+  String epubEditStrip(int count) => count % 10 == 1 && count % 100 != 11
+      ? 'Nespremljeno: $count odlomak'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Nespremljeno: $count odlomka'
+      : 'Nespremljeno: $count odlomaka';
+  String get epubEditStripMerged =>
+      'Knjiga je izmijenjena nakon što ste napisali ove izmjene. Primijenjene su ponovno tamo gdje je tekst isti.';
+  String get epubEditContinue => 'Nastavi uređivati';
+  String get epubEditDiscard => 'Odbaci';
+  String get epubEditDiscardTitle => 'Odbaciti izmjene?';
+  String get epubEditDiscardBody =>
+      'Nespremljene izmjene ove knjige bit će izgubljene. To se ne može poništiti.';
+  String epubEditUnplacedBanner(int count) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count vaš odlomak nije se mogao smjestiti u izmijenjenu knjigu'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count vaša odlomka nisu se mogla smjestiti u izmijenjenu knjigu'
+      : '$count vaših odlomaka nije se moglo smjestiti u izmijenjenu knjigu';
+  String get epubEditShow => 'Prikaži';
+  String get epubEditUnplacedTitle => 'Odlomci koji se nisu mogli smjestiti';
+  String get epubEditUnplacedBody =>
+      'Knjiga je izmijenjena nakon što ste ih napisali. Čuvaju se ovdje dok ih ne smjestite na pravo mjesto ili ih odbacite.';
+  String get epubEditCopy => 'Kopiraj';
+  String get epubEditDismiss => 'Odbaci';
+  String get epubEditBookChanged =>
+      'Knjiga je izmijenjena na disku otkad je otvorena. Ponovno se čita.';
+  String get epubEditLoadFailed =>
+      'Ovo se poglavlje nije moglo otvoriti za uređivanje.';
+  String epubEditEditorLabel(String chapter) => 'Uređivanje: $chapter';
+  String get epubEditLineBreak => 'Prijelom retka u odlomku';
+  String get epubEditNewParagraph => 'Novi odlomak';
   @override
   String get epubShowControlsHint => 'Prikaži kontrole';
   @override

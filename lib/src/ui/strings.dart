@@ -346,6 +346,44 @@ final class AppStrings {
   static String get epubMoreTooltip => _s.epubMoreTooltip;
   static String get epubShowControlsHint => _s.epubShowControlsHint;
 
+  // Books: editing the text (#1535).
+  static String get epubEditAction => _s.epubEditAction;
+  static String get epubEditFromHere => _s.epubEditFromHere;
+  static String get epubEditBack => _s.epubEditBack;
+  static String get epubEditPreviousChapter => _s.epubEditPreviousChapter;
+  static String get epubEditNextChapter => _s.epubEditNextChapter;
+  static String get epubEditChecking => _s.epubEditChecking;
+  static String get epubEditNeedsLibrary => _s.epubEditNeedsLibrary;
+  static String get epubEditProtected => _s.epubEditProtected;
+  static String get epubEditSigned => _s.epubEditSigned;
+  static String get epubEditUnsupportedZip => _s.epubEditUnsupportedZip;
+  static String get epubEditNotABook => _s.epubEditNotABook;
+  static String get epubEditUnreadable => _s.epubEditUnreadable;
+  static String epubEditLocked(String reason) => _s.epubEditLocked(reason);
+  static String epubEditChapterLocked(String reason) =>
+      _s.epubEditChapterLocked(reason);
+  static String epubEditChanged(int count) => _s.epubEditChanged(count);
+  static String get epubEditDraftKept => _s.epubEditDraftKept;
+  static String epubEditStrip(int count) => _s.epubEditStrip(count);
+  static String get epubEditStripMerged => _s.epubEditStripMerged;
+  static String get epubEditContinue => _s.epubEditContinue;
+  static String get epubEditDiscard => _s.epubEditDiscard;
+  static String get epubEditDiscardTitle => _s.epubEditDiscardTitle;
+  static String get epubEditDiscardBody => _s.epubEditDiscardBody;
+  static String epubEditUnplacedBanner(int count) =>
+      _s.epubEditUnplacedBanner(count);
+  static String get epubEditShow => _s.epubEditShow;
+  static String get epubEditUnplacedTitle => _s.epubEditUnplacedTitle;
+  static String get epubEditUnplacedBody => _s.epubEditUnplacedBody;
+  static String get epubEditCopy => _s.epubEditCopy;
+  static String get epubEditDismiss => _s.epubEditDismiss;
+  static String get epubEditBookChanged => _s.epubEditBookChanged;
+  static String get epubEditLoadFailed => _s.epubEditLoadFailed;
+  static String epubEditEditorLabel(String chapter) =>
+      _s.epubEditEditorLabel(chapter);
+  static String get epubEditLineBreak => _s.epubEditLineBreak;
+  static String get epubEditNewParagraph => _s.epubEditNewParagraph;
+
   /// The clock and the battery in full screen (#1414).
   static String get epubStatusClockTitle => _s.epubStatusClockTitle;
   static String get epubStatusBatteryTitle => _s.epubStatusBatteryTitle;

@@ -461,6 +461,61 @@ final class GreekStrings extends Strings {
   String get epubProgressShowChapter => 'Εμφάνιση προόδου στο κεφάλαιο';
   @override
   String get epubMoreTooltip => 'Περισσότερα για αυτό το βιβλίο';
+
+  String get epubEditAction => 'Επεξεργασία κειμένου';
+  String get epubEditFromHere => 'Επεξεργασία από εδώ';
+  String get epubEditBack => 'Επιστροφή στην ανάγνωση';
+  String get epubEditPreviousChapter => 'Προηγούμενο κεφάλαιο';
+  String get epubEditNextChapter => 'Επόμενο κεφάλαιο';
+  String get epubEditChecking =>
+      'Έλεγχος αν αυτό το βιβλίο μπορεί να επεξεργαστεί…';
+  String get epubEditNeedsLibrary =>
+      'Προσθέστε το βιβλίο στη βιβλιοθήκη για να το επεξεργαστείτε.';
+  String get epubEditProtected =>
+      'Αυτό το βιβλίο είναι προστατευμένο (DRM): δεν μπορεί να επεξεργαστεί.';
+  String get epubEditSigned =>
+      'Αυτό το βιβλίο είναι υπογεγραμμένο από τον εκδότη: μια αλλαγή θα έσπαγε την υπογραφή.';
+  String get epubEditUnsupportedZip =>
+      'Το αρχείο αυτού του βιβλίου είναι δομημένο με τρόπο που δεν επιτρέπει την ασφαλή επανεγγραφή του.';
+  String get epubEditNotABook => 'Αυτό το αρχείο δεν είναι βιβλίο EPUB.';
+  String get epubEditUnreadable =>
+      'Αυτό το βιβλίο δεν ήταν δυνατό να διαβαστεί για έλεγχο.';
+  String epubEditLocked(String reason) => 'Μόνο για ανάγνωση: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Αυτό το κεφάλαιο δεν μπορεί να επεξεργαστεί: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'Καμία αλλαγή'
+      : count == 1
+      ? '1 παράγραφος άλλαξε'
+      : '$count παράγραφοι άλλαξαν';
+  String get epubEditDraftKept => 'Πρόχειρο αποθηκευμένο σε αυτή τη συσκευή';
+  String epubEditStrip(int count) => count == 1
+      ? '1 παράγραφος προς αποθήκευση'
+      : '$count παράγραφοι προς αποθήκευση';
+  String get epubEditStripMerged =>
+      'Το βιβλίο άλλαξε αφού γράψατε αυτές τις αλλαγές. Εφαρμόστηκαν ξανά εκεί όπου το κείμενο είναι το ίδιο.';
+  String get epubEditContinue => 'Συνέχεια επεξεργασίας';
+  String get epubEditDiscard => 'Απόρριψη';
+  String get epubEditDiscardTitle => 'Απόρριψη των αλλαγών;';
+  String get epubEditDiscardBody =>
+      'Οι αλλαγές σε αυτό το βιβλίο που δεν έχουν αποθηκευτεί θα χαθούν. Αυτό δεν μπορεί να αναιρεθεί.';
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? '1 από τις παραγράφους σας δεν μπόρεσε να τοποθετηθεί στο αλλαγμένο βιβλίο'
+      : '$count από τις παραγράφους σας δεν μπόρεσαν να τοποθετηθούν στο αλλαγμένο βιβλίο';
+  String get epubEditShow => 'Εμφάνιση';
+  String get epubEditUnplacedTitle =>
+      'Παράγραφοι που δεν μπόρεσαν να τοποθετηθούν';
+  String get epubEditUnplacedBody =>
+      'Το βιβλίο άλλαξε αφού τις γράψατε. Διατηρούνται εδώ μέχρι να τις βάλετε εκεί που ανήκουν ή να τις απορρίψετε.';
+  String get epubEditCopy => 'Αντιγραφή';
+  String get epubEditDismiss => 'Απόρριψη';
+  String get epubEditBookChanged =>
+      'Το βιβλίο άλλαξε στον δίσκο από τότε που άνοιξε. Διαβάζεται ξανά.';
+  String get epubEditLoadFailed =>
+      'Αυτό το κεφάλαιο δεν ήταν δυνατό να ανοιχτεί για επεξεργασία.';
+  String epubEditEditorLabel(String chapter) => 'Επεξεργασία: $chapter';
+  String get epubEditLineBreak => 'Αλλαγή γραμμής στην παράγραφο';
+  String get epubEditNewParagraph => 'Νέα παράγραφος';
   @override
   String get epubShowControlsHint => 'Εμφάνιση των χειριστηρίων';
   @override

@@ -457,6 +457,60 @@ final class BulgarianStrings extends Strings {
   String get epubProgressShowChapter => 'Покажи напредъка в главата';
   @override
   String get epubMoreTooltip => 'Още за тази книга';
+
+  String get epubEditAction => 'Редактиране на текста';
+  String get epubEditFromHere => 'Редактиране оттук';
+  String get epubEditBack => 'Обратно към четенето';
+  String get epubEditPreviousChapter => 'Предишна глава';
+  String get epubEditNextChapter => 'Следваща глава';
+  String get epubEditChecking =>
+      'Проверява се дали тази книга може да се редактира…';
+  String get epubEditNeedsLibrary =>
+      'Добавете книгата в библиотеката, за да я редактирате.';
+  String get epubEditProtected =>
+      'Тази книга е защитена (DRM): не може да се редактира.';
+  String get epubEditSigned =>
+      'Тази книга е подписана от издателя: промяна би нарушила подписа.';
+  String get epubEditUnsupportedZip =>
+      'Файлът на тази книга е устроен по начин, който не позволява безопасно презаписване.';
+  String get epubEditNotABook => 'Този файл не е книга във формат EPUB.';
+  String get epubEditUnreadable =>
+      'Тази книга не можа да бъде прочетена, за да се провери.';
+  String epubEditLocked(String reason) => 'Само за четене: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Тази глава не може да се редактира: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'Няма промени'
+      : count == 1
+      ? '$count променен абзац'
+      : '$count променени абзаца';
+  String get epubEditDraftKept => 'Чернова, запазена на това устройство';
+  String epubEditStrip(int count) =>
+      count == 1 ? '$count абзац за запазване' : '$count абзаца за запазване';
+  String get epubEditStripMerged =>
+      'Книгата е променена, след като сте написали тези промени. Те са приложени отново там, където текстът съвпада.';
+  String get epubEditContinue => 'Продължи редактирането';
+  String get epubEditDiscard => 'Откажи';
+  String get epubEditDiscardTitle => 'Да се откажат ли промените?';
+  String get epubEditDiscardBody =>
+      'Незапазените промени в тази книга ще бъдат загубени. Това не може да се отмени.';
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? '$count от вашите абзаци не можа да бъде поставен в променената книга'
+      : '$count от вашите абзаци не можаха да бъдат поставени в променената книга';
+  String get epubEditShow => 'Покажи';
+  String get epubEditUnplacedTitle =>
+      'Абзаци, които не можаха да бъдат поставени';
+  String get epubEditUnplacedBody =>
+      'Книгата е променена, след като сте написали тези абзаци. Те се пазят тук, докато ги поставите там, където им е мястото, или ги отхвърлите.';
+  String get epubEditCopy => 'Копирай';
+  String get epubEditDismiss => 'Отхвърли';
+  String get epubEditBookChanged =>
+      'Книгата е променена на диска, откакто е отворена. Чете се отново.';
+  String get epubEditLoadFailed =>
+      'Тази глава не можа да бъде отворена за редактиране.';
+  String epubEditEditorLabel(String chapter) => 'Редактиране: $chapter';
+  String get epubEditLineBreak => 'Нов ред в абзаца';
+  String get epubEditNewParagraph => 'Нов абзац';
   @override
   String get epubShowControlsHint => 'Покажи контролите';
   @override

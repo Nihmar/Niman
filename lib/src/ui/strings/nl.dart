@@ -456,6 +456,59 @@ final class DutchStrings extends Strings {
   String get epubProgressShowChapter => 'Voortgang in het hoofdstuk tonen';
   @override
   String get epubMoreTooltip => 'Meer voor dit boek';
+
+  String get epubEditAction => 'Tekst bewerken';
+  String get epubEditFromHere => 'Vanaf hier bewerken';
+  String get epubEditBack => 'Terug naar lezen';
+  String get epubEditPreviousChapter => 'Vorig hoofdstuk';
+  String get epubEditNextChapter => 'Volgend hoofdstuk';
+  String get epubEditChecking => 'Controleren of dit boek kan worden bewerkt…';
+  String get epubEditNeedsLibrary =>
+      'Voeg het boek toe aan de bibliotheek om het te bewerken.';
+  String get epubEditProtected =>
+      'Dit boek is beveiligd (DRM): het kan niet worden bewerkt.';
+  String get epubEditSigned =>
+      'Dit boek is ondertekend door de uitgever: een wijziging zou de handtekening verbreken.';
+  String get epubEditUnsupportedZip =>
+      'Het bestand van dit boek is zo opgebouwd dat het niet veilig kan worden herschreven.';
+  String get epubEditNotABook => 'Dit bestand is geen EPUB-boek.';
+  String get epubEditUnreadable =>
+      'Dit boek kon niet worden gelezen om het te controleren.';
+  String epubEditLocked(String reason) => 'Alleen-lezen: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Dit hoofdstuk kan niet worden bewerkt: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'Geen wijzigingen'
+      : count == 1
+      ? '1 alinea gewijzigd'
+      : '$count alinea’s gewijzigd';
+  String get epubEditDraftKept => 'Concept bewaard op dit apparaat';
+  String epubEditStrip(int count) =>
+      count == 1 ? '1 alinea om op te slaan' : '$count alinea’s om op te slaan';
+  String get epubEditStripMerged =>
+      'Het boek is gewijzigd nadat je deze wijzigingen schreef. Ze zijn opnieuw toegepast waar de tekst hetzelfde is.';
+  String get epubEditContinue => 'Verder bewerken';
+  String get epubEditDiscard => 'Verwerpen';
+  String get epubEditDiscardTitle => 'De wijzigingen verwerpen?';
+  String get epubEditDiscardBody =>
+      'De niet-opgeslagen wijzigingen in dit boek gaan verloren. Dit kan niet ongedaan worden gemaakt.';
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? '1 van je alinea’s kon niet in het gewijzigde boek worden geplaatst'
+      : '$count van je alinea’s konden niet in het gewijzigde boek worden geplaatst';
+  String get epubEditShow => 'Tonen';
+  String get epubEditUnplacedTitle =>
+      'Alinea’s die niet konden worden geplaatst';
+  String get epubEditUnplacedBody =>
+      'Het boek is gewijzigd nadat je deze schreef. Ze blijven hier bewaard tot je ze op hun plek zet of negeert.';
+  String get epubEditCopy => 'Kopiëren';
+  String get epubEditDismiss => 'Negeren';
+  String get epubEditBookChanged =>
+      'Het boek is op schijf gewijzigd sinds het werd geopend. Het wordt opnieuw gelezen.';
+  String get epubEditLoadFailed =>
+      'Dit hoofdstuk kon niet worden geopend om te bewerken.';
+  String epubEditEditorLabel(String chapter) => '$chapter bewerken';
+  String get epubEditLineBreak => 'Regeleinde in de alinea';
+  String get epubEditNewParagraph => 'Nieuwe alinea';
   @override
   String get epubShowControlsHint => 'Bediening tonen';
   @override

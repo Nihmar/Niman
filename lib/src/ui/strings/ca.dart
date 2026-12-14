@@ -456,6 +456,59 @@ final class CatalanStrings extends Strings {
   String get epubProgressShowChapter => 'Mostra el progrés al capítol';
   @override
   String get epubMoreTooltip => 'Més per a aquest llibre';
+
+  String get epubEditAction => 'Edita el text';
+  String get epubEditFromHere => 'Edita des d’aquí';
+  String get epubEditBack => 'Torna a la lectura';
+  String get epubEditPreviousChapter => 'Capítol anterior';
+  String get epubEditNextChapter => 'Capítol següent';
+  String get epubEditChecking =>
+      'S’està comprovant si aquest llibre es pot editar…';
+  String get epubEditNeedsLibrary =>
+      'Afegiu el llibre a la biblioteca per editar-lo.';
+  String get epubEditProtected =>
+      'Aquest llibre està protegit (DRM): no es pot editar.';
+  String get epubEditSigned =>
+      'Aquest llibre està signat per l’editorial: un canvi trencaria la signatura.';
+  String get epubEditUnsupportedZip =>
+      'El fitxer d’aquest llibre està construït d’una manera que no es pot reescriure amb seguretat.';
+  String get epubEditNotABook => 'Aquest fitxer no és un llibre EPUB.';
+  String get epubEditUnreadable =>
+      'No s’ha pogut llegir aquest llibre per comprovar-lo.';
+  String epubEditLocked(String reason) => 'Només lectura: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Aquest capítol no es pot editar: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'Cap canvi'
+      : count == 1
+      ? '1 paràgraf canviat'
+      : '$count paràgrafs canviats';
+  String get epubEditDraftKept => 'Esborrany desat en aquest dispositiu';
+  String epubEditStrip(int count) =>
+      count == 1 ? '1 paràgraf per desar' : '$count paràgrafs per desar';
+  String get epubEditStripMerged =>
+      'El llibre ha canviat després que escrivíssiu aquests canvis. S’han tornat a aplicar allà on el text coincideix.';
+  String get epubEditContinue => 'Continua editant';
+  String get epubEditDiscard => 'Descarta';
+  String get epubEditDiscardTitle => 'Voleu descartar els canvis?';
+  String get epubEditDiscardBody =>
+      'Els canvis d’aquest llibre que no s’han desat es perdran. No es pot desfer.';
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? '1 dels vostres paràgrafs no s’ha pogut col·locar al llibre canviat'
+      : '$count dels vostres paràgrafs no s’han pogut col·locar al llibre canviat';
+  String get epubEditShow => 'Mostra';
+  String get epubEditUnplacedTitle => 'Paràgrafs que no s’han pogut col·locar';
+  String get epubEditUnplacedBody =>
+      'El llibre ha canviat després que els escrivíssiu. Es conserven aquí fins que els col·loqueu al lloc que els correspon o els descarteu.';
+  String get epubEditCopy => 'Copia';
+  String get epubEditDismiss => 'Descarta';
+  String get epubEditBookChanged =>
+      'El llibre ha canviat al disc des que es va obrir. Es torna a llegir.';
+  String get epubEditLoadFailed =>
+      'No s’ha pogut obrir aquest capítol per editar-lo.';
+  String epubEditEditorLabel(String chapter) => 'Edició: $chapter';
+  String get epubEditLineBreak => 'Salt de línia dins del paràgraf';
+  String get epubEditNewParagraph => 'Paràgraf nou';
   @override
   String get epubShowControlsHint => 'Mostra els controls';
   @override

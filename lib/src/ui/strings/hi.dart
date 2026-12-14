@@ -439,6 +439,57 @@ final class HindiStrings extends Strings {
   String get epubProgressShowChapter => 'अध्याय में प्रगति दिखाएँ';
   @override
   String get epubMoreTooltip => 'इस पुस्तक के लिए और';
+
+  String get epubEditAction => 'टेक्स्ट संपादित करें';
+  String get epubEditFromHere => 'यहाँ से संपादित करें';
+  String get epubEditBack => 'पढ़ने पर लौटें';
+  String get epubEditPreviousChapter => 'पिछला अध्याय';
+  String get epubEditNextChapter => 'अगला अध्याय';
+  String get epubEditChecking =>
+      'जाँचा जा रहा है कि यह किताब संपादित की जा सकती है या नहीं…';
+  String get epubEditNeedsLibrary =>
+      'किताब को संपादित करने के लिए उसे लाइब्रेरी में जोड़ें।';
+  String get epubEditProtected =>
+      'यह किताब सुरक्षित (DRM) है: इसे संपादित नहीं किया जा सकता।';
+  String get epubEditSigned =>
+      'यह किताब प्रकाशक द्वारा हस्ताक्षरित है: कोई बदलाव हस्ताक्षर को तोड़ देगा।';
+  String get epubEditUnsupportedZip =>
+      'इस किताब की फ़ाइल इस तरह बनी है कि उसे सुरक्षित रूप से दोबारा नहीं लिखा जा सकता।';
+  String get epubEditNotABook => 'यह फ़ाइल EPUB किताब नहीं है।';
+  String get epubEditUnreadable => 'जाँच के लिए यह किताब पढ़ी नहीं जा सकी।';
+  String epubEditLocked(String reason) => 'केवल पढ़ने के लिए: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'इस अध्याय को संपादित नहीं किया जा सकता: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'कोई बदलाव नहीं'
+      : count == 1
+      ? '1 अनुच्छेद बदला'
+      : '$count अनुच्छेद बदले';
+  String get epubEditDraftKept => 'ड्राफ़्ट इस डिवाइस पर रखा गया है';
+  String epubEditStrip(int count) => '$count अनुच्छेद सहेजना बाकी';
+  String get epubEditStripMerged =>
+      'आपके ये बदलाव लिखने के बाद किताब बदल गई। जहाँ पाठ वही था, वहाँ इन्हें फिर से लागू कर दिया गया।';
+  String get epubEditContinue => 'संपादन जारी रखें';
+  String get epubEditDiscard => 'छोड़ें';
+  String get epubEditDiscardTitle => 'बदलाव छोड़ दें?';
+  String get epubEditDiscardBody =>
+      'इस किताब के जो बदलाव सहेजे नहीं गए हैं, वे खो जाएँगे। इसे पूर्ववत नहीं किया जा सकता।';
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? 'आपका 1 अनुच्छेद बदली हुई किताब में नहीं रखा जा सका'
+      : 'आपके $count अनुच्छेद बदली हुई किताब में नहीं रखे जा सके';
+  String get epubEditShow => 'दिखाएँ';
+  String get epubEditUnplacedTitle => 'जो अनुच्छेद रखे नहीं जा सके';
+  String get epubEditUnplacedBody =>
+      'इन्हें लिखने के बाद किताब बदल गई। ये यहाँ तब तक रखे रहेंगे, जब तक आप इन्हें सही जगह नहीं रख देते या हटा नहीं देते।';
+  String get epubEditCopy => 'कॉपी करें';
+  String get epubEditDismiss => 'हटाएँ';
+  String get epubEditBookChanged =>
+      'खुलने के बाद डिस्क पर किताब बदल गई। इसे फिर से पढ़ा जा रहा है।';
+  String get epubEditLoadFailed =>
+      'इस अध्याय को संपादन के लिए खोला नहीं जा सका।';
+  String epubEditEditorLabel(String chapter) => '$chapter संपादित हो रहा है';
+  String get epubEditLineBreak => 'अनुच्छेद में पंक्ति विराम';
+  String get epubEditNewParagraph => 'नया अनुच्छेद';
   @override
   String get epubShowControlsHint => 'नियंत्रण दिखाएँ';
   @override

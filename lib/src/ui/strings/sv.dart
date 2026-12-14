@@ -454,6 +454,57 @@ final class SwedishStrings extends Strings {
   String get epubProgressShowChapter => 'Visa förlopp i kapitlet';
   @override
   String get epubMoreTooltip => 'Mer för den här boken';
+
+  String get epubEditAction => 'Redigera text';
+  String get epubEditFromHere => 'Redigera härifrån';
+  String get epubEditBack => 'Tillbaka till läsning';
+  String get epubEditPreviousChapter => 'Föregående kapitel';
+  String get epubEditNextChapter => 'Nästa kapitel';
+  String get epubEditChecking => 'Kontrollerar om den här boken kan redigeras…';
+  String get epubEditNeedsLibrary =>
+      'Lägg till boken i biblioteket för att redigera den.';
+  String get epubEditProtected =>
+      'Den här boken är skyddad (DRM): den kan inte redigeras.';
+  String get epubEditSigned =>
+      'Den här boken är signerad av utgivaren: en ändring skulle bryta signaturen.';
+  String get epubEditUnsupportedZip =>
+      'Bokens fil är uppbyggd på ett sätt som gör att den inte kan skrivas om på ett säkert sätt.';
+  String get epubEditNotABook => 'Den här filen är inte en EPUB-bok.';
+  String get epubEditUnreadable =>
+      'Den här boken kunde inte läsas för att kontrolleras.';
+  String epubEditLocked(String reason) => 'Skrivskyddad: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Det här kapitlet kan inte redigeras: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'Inga ändringar'
+      : count == 1
+      ? '1 stycke ändrat'
+      : '$count stycken ändrade';
+  String get epubEditDraftKept => 'Utkast sparat på den här enheten';
+  String epubEditStrip(int count) =>
+      count == 1 ? '1 stycke att spara' : '$count stycken att spara';
+  String get epubEditStripMerged =>
+      'Boken ändrades efter att du skrev de här ändringarna. De har använts igen där texten är densamma.';
+  String get epubEditContinue => 'Fortsätt redigera';
+  String get epubEditDiscard => 'Kasta';
+  String get epubEditDiscardTitle => 'Kasta ändringarna?';
+  String get epubEditDiscardBody =>
+      'Ändringarna i den här boken som inte är sparade går förlorade. Det går inte att ångra.';
+  String epubEditUnplacedBanner(int count) =>
+      '$count av dina stycken kunde inte placeras i den ändrade boken';
+  String get epubEditShow => 'Visa';
+  String get epubEditUnplacedTitle => 'Stycken som inte kunde placeras';
+  String get epubEditUnplacedBody =>
+      'Boken ändrades efter att du skrev dem. De sparas här tills du lägger dem där de hör hemma eller ignorerar dem.';
+  String get epubEditCopy => 'Kopiera';
+  String get epubEditDismiss => 'Ignorera';
+  String get epubEditBookChanged =>
+      'Boken har ändrats på disken sedan den öppnades. Den läses om.';
+  String get epubEditLoadFailed =>
+      'Det här kapitlet kunde inte öppnas för redigering.';
+  String epubEditEditorLabel(String chapter) => 'Redigerar $chapter';
+  String get epubEditLineBreak => 'Radbrytning i stycket';
+  String get epubEditNewParagraph => 'Nytt stycke';
   @override
   String get epubShowControlsHint => 'Visa kontrollerna';
   @override

@@ -454,6 +454,67 @@ final class PolishStrings extends Strings {
   String get epubProgressShowChapter => 'Pokaż postęp w rozdziale';
   @override
   String get epubMoreTooltip => 'Więcej dla tej książki';
+
+  String get epubEditAction => 'Edytuj tekst';
+  String get epubEditFromHere => 'Edytuj od tego miejsca';
+  String get epubEditBack => 'Wróć do czytania';
+  String get epubEditPreviousChapter => 'Poprzedni rozdział';
+  String get epubEditNextChapter => 'Następny rozdział';
+  String get epubEditChecking => 'Sprawdzanie, czy tę książkę można edytować…';
+  String get epubEditNeedsLibrary =>
+      'Dodaj książkę do biblioteki, aby ją edytować.';
+  String get epubEditProtected =>
+      'Ta książka jest chroniona (DRM): nie można jej edytować.';
+  String get epubEditSigned =>
+      'Ta książka jest podpisana przez wydawcę: zmiana zniszczyłaby podpis.';
+  String get epubEditUnsupportedZip =>
+      'Plik tej książki jest zbudowany w sposób, który nie pozwala go bezpiecznie przepisać.';
+  String get epubEditNotABook => 'Ten plik nie jest książką EPUB.';
+  String get epubEditUnreadable =>
+      'Nie udało się odczytać tej książki, aby ją sprawdzić.';
+  String epubEditLocked(String reason) => 'Tylko do odczytu: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Tego rozdziału nie można edytować: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'Brak zmian'
+      : count == 1
+      ? '$count akapit zmieniony'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? '$count akapity zmienione'
+      : '$count akapitów zmienionych';
+  String get epubEditDraftKept => 'Wersja robocza zachowana na tym urządzeniu';
+  String epubEditStrip(int count) => count == 1
+      ? 'Do zapisania: $count akapit'
+      : count % 10 >= 2 &&
+            count % 10 <= 4 &&
+            (count % 100 < 12 || count % 100 > 14)
+      ? 'Do zapisania: $count akapity'
+      : 'Do zapisania: $count akapitów';
+  String get epubEditStripMerged =>
+      'Książka zmieniła się po wprowadzeniu tych zmian. Zastosowano je ponownie tam, gdzie tekst jest taki sam.';
+  String get epubEditContinue => 'Kontynuuj edycję';
+  String get epubEditDiscard => 'Odrzuć';
+  String get epubEditDiscardTitle => 'Odrzucić zmiany?';
+  String get epubEditDiscardBody =>
+      'Niezapisane zmiany w tej książce zostaną utracone. Nie można tego cofnąć.';
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? 'Nie udało się umieścić w zmienionej książce $count twojego akapitu'
+      : 'Nie udało się umieścić w zmienionej książce $count twoich akapitów';
+  String get epubEditShow => 'Pokaż';
+  String get epubEditUnplacedTitle => 'Akapity, których nie udało się umieścić';
+  String get epubEditUnplacedBody =>
+      'Książka zmieniła się po ich napisaniu. Są tu przechowywane, dopóki nie umieścisz ich we właściwym miejscu lub ich nie odrzucisz.';
+  String get epubEditCopy => 'Kopiuj';
+  String get epubEditDismiss => 'Odrzuć';
+  String get epubEditBookChanged =>
+      'Książka zmieniła się na dysku od czasu otwarcia. Jest czytana ponownie.';
+  String get epubEditLoadFailed =>
+      'Nie udało się otworzyć tego rozdziału do edycji.';
+  String epubEditEditorLabel(String chapter) => 'Edycja: $chapter';
+  String get epubEditLineBreak => 'Złamanie wiersza w akapicie';
+  String get epubEditNewParagraph => 'Nowy akapit';
   @override
   String get epubShowControlsHint => 'Pokaż elementy sterujące';
   @override

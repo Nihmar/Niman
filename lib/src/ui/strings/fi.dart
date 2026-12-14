@@ -448,6 +448,58 @@ final class FinnishStrings extends Strings {
   String get epubProgressShowChapter => 'Näytä edistyminen luvussa';
   @override
   String get epubMoreTooltip => 'Lisää tälle kirjalle';
+
+  String get epubEditAction => 'Muokkaa tekstiä';
+  String get epubEditFromHere => 'Muokkaa tästä alkaen';
+  String get epubEditBack => 'Takaisin lukemiseen';
+  String get epubEditPreviousChapter => 'Edellinen luku';
+  String get epubEditNextChapter => 'Seuraava luku';
+  String get epubEditChecking => 'Tarkistetaan, voiko tätä kirjaa muokata…';
+  String get epubEditNeedsLibrary =>
+      'Lisää kirja kirjastoon muokataksesi sitä.';
+  String get epubEditProtected =>
+      'Tämä kirja on suojattu (DRM): sitä ei voi muokata.';
+  String get epubEditSigned =>
+      'Tämän kirjan on allekirjoittanut sen julkaisija: muutos rikkoisi allekirjoituksen.';
+  String get epubEditUnsupportedZip =>
+      'Tämän kirjan tiedosto on rakennettu tavalla, jota ei voi kirjoittaa uudelleen turvallisesti.';
+  String get epubEditNotABook => 'Tämä tiedosto ei ole EPUB-kirja.';
+  String get epubEditUnreadable =>
+      'Tätä kirjaa ei voitu lukea tarkistusta varten.';
+  String epubEditLocked(String reason) => 'Vain luku: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Tätä lukua ei voi muokata: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'Ei muutoksia'
+      : count == 1
+      ? '1 kappale muutettu'
+      : '$count kappaletta muutettu';
+  String get epubEditDraftKept => 'Luonnos tallennettu tälle laitteelle';
+  String epubEditStrip(int count) => count == 1
+      ? '1 kappale odottaa tallennusta'
+      : '$count kappaletta odottaa tallennusta';
+  String get epubEditStripMerged =>
+      'Kirja muuttui sen jälkeen, kun kirjoitit nämä muutokset. Ne käytettiin uudelleen niissä kohdissa, joissa teksti on sama.';
+  String get epubEditContinue => 'Jatka muokkausta';
+  String get epubEditDiscard => 'Hylkää';
+  String get epubEditDiscardTitle => 'Hylätäänkö muutokset?';
+  String get epubEditDiscardBody =>
+      'Tämän kirjan tallentamattomat muutokset menetetään. Tätä ei voi kumota.';
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? 'Yhtä kappaleistasi ei voitu sijoittaa muuttuneeseen kirjaan'
+      : '$count kappaleistasi ei voitu sijoittaa muuttuneeseen kirjaan';
+  String get epubEditShow => 'Näytä';
+  String get epubEditUnplacedTitle => 'Kappaleet, joita ei voitu sijoittaa';
+  String get epubEditUnplacedBody =>
+      'Kirja muuttui sen jälkeen, kun kirjoitit nämä. Ne säilytetään tässä, kunnes laitat ne oikeaan paikkaan tai hylkäät ne.';
+  String get epubEditCopy => 'Kopioi';
+  String get epubEditDismiss => 'Hylkää';
+  String get epubEditBookChanged =>
+      'Kirja on muuttunut levyllä sen avaamisen jälkeen. Se luetaan uudelleen.';
+  String get epubEditLoadFailed => 'Tätä lukua ei voitu avata muokattavaksi.';
+  String epubEditEditorLabel(String chapter) => 'Muokataan: $chapter';
+  String get epubEditLineBreak => 'Rivinvaihto kappaleessa';
+  String get epubEditNewParagraph => 'Uusi kappale';
   @override
   String get epubShowControlsHint => 'Näytä hallintapainikkeet';
   @override

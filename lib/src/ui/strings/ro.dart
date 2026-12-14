@@ -458,6 +458,64 @@ final class RomanianStrings extends Strings {
   String get epubProgressShowChapter => 'Arată progresul în capitol';
   @override
   String get epubMoreTooltip => 'Mai multe pentru această carte';
+
+  String get epubEditAction => 'Editează textul';
+  String get epubEditFromHere => 'Editează de aici';
+  String get epubEditBack => 'Înapoi la citit';
+  String get epubEditPreviousChapter => 'Capitolul anterior';
+  String get epubEditNextChapter => 'Capitolul următor';
+  String get epubEditChecking =>
+      'Se verifică dacă această carte poate fi editată…';
+  String get epubEditNeedsLibrary =>
+      'Adaugă cartea în bibliotecă pentru a o edita.';
+  String get epubEditProtected =>
+      'Această carte este protejată (DRM): nu poate fi editată.';
+  String get epubEditSigned =>
+      'Această carte este semnată de editor: o modificare ar strica semnătura.';
+  String get epubEditUnsupportedZip =>
+      'Fișierul acestei cărți este construit într-un mod care nu permite rescrierea lui în siguranță.';
+  String get epubEditNotABook => 'Acest fișier nu este o carte EPUB.';
+  String get epubEditUnreadable =>
+      'Această carte nu a putut fi citită pentru verificare.';
+  String epubEditLocked(String reason) => 'Doar citire: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Acest capitol nu poate fi editat: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'Nicio modificare'
+      : count == 1
+      ? '1 paragraf modificat'
+      : count % 100 >= 20 || count % 100 == 0
+      ? '$count de paragrafe modificate'
+      : '$count paragrafe modificate';
+  String get epubEditDraftKept => 'Ciornă păstrată pe acest dispozitiv';
+  String epubEditStrip(int count) => count == 1
+      ? '1 paragraf de salvat'
+      : count % 100 >= 20 || count % 100 == 0
+      ? '$count de paragrafe de salvat'
+      : '$count paragrafe de salvat';
+  String get epubEditStripMerged =>
+      'Cartea s-a schimbat după ce ai scris aceste modificări. Au fost aplicate din nou acolo unde textul este același.';
+  String get epubEditContinue => 'Continuă editarea';
+  String get epubEditDiscard => 'Renunță';
+  String get epubEditDiscardTitle => 'Renunți la modificări?';
+  String get epubEditDiscardBody =>
+      'Modificările acestei cărți care nu sunt salvate vor fi pierdute. Acțiunea nu poate fi anulată.';
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? '1 dintre paragrafele tale nu a putut fi plasat în cartea modificată'
+      : '$count dintre paragrafele tale nu au putut fi plasate în cartea modificată';
+  String get epubEditShow => 'Arată';
+  String get epubEditUnplacedTitle => 'Paragrafe care nu au putut fi plasate';
+  String get epubEditUnplacedBody =>
+      'Cartea s-a schimbat după ce le-ai scris. Sunt păstrate aici până le pui la locul lor sau le respingi.';
+  String get epubEditCopy => 'Copiază';
+  String get epubEditDismiss => 'Respinge';
+  String get epubEditBookChanged =>
+      'Cartea s-a schimbat pe disc de când a fost deschisă. Este citită din nou.';
+  String get epubEditLoadFailed =>
+      'Acest capitol nu a putut fi deschis pentru editare.';
+  String epubEditEditorLabel(String chapter) => 'Se editează $chapter';
+  String get epubEditLineBreak => 'Linie nouă în paragraf';
+  String get epubEditNewParagraph => 'Paragraf nou';
   @override
   String get epubShowControlsHint => 'Arată comenzile';
   @override

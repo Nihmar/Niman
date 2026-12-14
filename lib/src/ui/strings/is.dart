@@ -447,6 +447,60 @@ final class IcelandicStrings extends Strings {
   String get epubProgressShowChapter => 'Sýna framvindu í kaflanum';
   @override
   String get epubMoreTooltip => 'Meira fyrir þessa bók';
+
+  String get epubEditAction => 'Breyta texta';
+  String get epubEditFromHere => 'Breyta héðan';
+  String get epubEditBack => 'Aftur í lestur';
+  String get epubEditPreviousChapter => 'Fyrri kafli';
+  String get epubEditNextChapter => 'Næsti kafli';
+  String get epubEditChecking => 'Athuga hvort hægt sé að breyta þessari bók…';
+  String get epubEditNeedsLibrary =>
+      'Bættu bókinni við safnið til að breyta henni.';
+  String get epubEditProtected =>
+      'Þessi bók er varin (DRM): ekki er hægt að breyta henni.';
+  String get epubEditSigned =>
+      'Útgefandi hefur undirritað þessa bók: breyting myndi rjúfa undirskriftina.';
+  String get epubEditUnsupportedZip =>
+      'Skrá þessarar bókar er byggð þannig að ekki er hægt að endurskrifa hana á öruggan hátt.';
+  String get epubEditNotABook => 'Þessi skrá er ekki EPUB-bók.';
+  String get epubEditUnreadable =>
+      'Ekki tókst að lesa þessa bók til að athuga hana.';
+  String epubEditLocked(String reason) => 'Skrifvarið: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Ekki er hægt að breyta þessum kafla: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'Engar breytingar'
+      : count % 10 == 1 && count % 100 != 11
+      ? '$count málsgrein breytt'
+      : '$count málsgreinar breyttar';
+  String get epubEditDraftKept => 'Drög geymd á þessu tæki';
+  String epubEditStrip(int count) => count % 10 == 1 && count % 100 != 11
+      ? '$count málsgrein óvistuð'
+      : '$count málsgreinar óvistaðar';
+  String get epubEditStripMerged =>
+      'Bókin breyttist eftir að þú skrifaðir þessar breytingar. Þær voru færðar aftur inn þar sem textinn er sá sami.';
+  String get epubEditContinue => 'Halda áfram að breyta';
+  String get epubEditDiscard => 'Henda';
+  String get epubEditDiscardTitle => 'Henda breytingunum?';
+  String get epubEditDiscardBody =>
+      'Breytingum á þessari bók sem ekki eru vistaðar verður glatað. Ekki er hægt að afturkalla þetta.';
+  String epubEditUnplacedBanner(int count) =>
+      count % 10 == 1 && count % 100 != 11
+      ? '$count af málsgreinum þínum komst ekki fyrir í breyttu bókinni'
+      : '$count af málsgreinum þínum komust ekki fyrir í breyttu bókinni';
+  String get epubEditShow => 'Sýna';
+  String get epubEditUnplacedTitle => 'Málsgreinar sem komust ekki fyrir';
+  String get epubEditUnplacedBody =>
+      'Bókin breyttist eftir að þú skrifaðir þær. Þær eru geymdar hér þar til þú setur þær á réttan stað eða hafnar þeim.';
+  String get epubEditCopy => 'Afrita';
+  String get epubEditDismiss => 'Hafna';
+  String get epubEditBookChanged =>
+      'Bókinni var breytt á diskinum eftir að hún var opnuð. Hún er lesin aftur.';
+  String get epubEditLoadFailed =>
+      'Ekki tókst að opna þennan kafla til breytinga.';
+  String epubEditEditorLabel(String chapter) => 'Breyting á $chapter';
+  String get epubEditLineBreak => 'Línuskil í málsgrein';
+  String get epubEditNewParagraph => 'Ný málsgrein';
   @override
   String get epubShowControlsHint => 'Sýna stjórntækin';
   @override

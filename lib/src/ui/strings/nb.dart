@@ -449,6 +449,53 @@ final class NorwegianStrings extends Strings {
   String get epubProgressShowChapter => 'Vis framdrift i kapittelet';
   @override
   String get epubMoreTooltip => 'Mer for denne boken';
+
+  String get epubEditAction => 'Rediger tekst';
+  String get epubEditFromHere => 'Rediger herfra';
+  String get epubEditBack => 'Tilbake til lesing';
+  String get epubEditPreviousChapter => 'Forrige kapittel';
+  String get epubEditNextChapter => 'Neste kapittel';
+  String get epubEditChecking => 'Sjekker om denne boken kan redigeres…';
+  String get epubEditNeedsLibrary =>
+      'Legg boken til i biblioteket for å redigere den.';
+  String get epubEditProtected =>
+      'Denne boken er beskyttet (DRM): den kan ikke redigeres.';
+  String get epubEditSigned =>
+      'Denne boken er signert av utgiveren: en endring ville ødelegge signaturen.';
+  String get epubEditUnsupportedZip =>
+      'Filen til denne boken er bygget på en måte som gjør at den ikke kan skrives om trygt.';
+  String get epubEditNotABook => 'Denne filen er ikke en EPUB-bok.';
+  String get epubEditUnreadable =>
+      'Denne boken kunne ikke leses for å sjekkes.';
+  String epubEditLocked(String reason) => 'Skrivebeskyttet: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Dette kapittelet kan ikke redigeres: $reason';
+  String epubEditChanged(int count) =>
+      count == 0 ? 'Ingen endringer' : '$count avsnitt endret';
+  String get epubEditDraftKept => 'Kladd lagret på denne enheten';
+  String epubEditStrip(int count) => '$count avsnitt å lagre';
+  String get epubEditStripMerged =>
+      'Boken ble endret etter at du skrev disse endringene. De er brukt på nytt der teksten er den samme.';
+  String get epubEditContinue => 'Fortsett å redigere';
+  String get epubEditDiscard => 'Forkast';
+  String get epubEditDiscardTitle => 'Forkaste endringene?';
+  String get epubEditDiscardBody =>
+      'Endringene i denne boken som ikke er lagret, går tapt. Dette kan ikke angres.';
+  String epubEditUnplacedBanner(int count) =>
+      '$count av avsnittene dine kunne ikke plasseres i den endrede boken';
+  String get epubEditShow => 'Vis';
+  String get epubEditUnplacedTitle => 'Avsnitt som ikke kunne plasseres';
+  String get epubEditUnplacedBody =>
+      'Boken ble endret etter at du skrev dem. De beholdes her til du setter dem der de hører hjemme, eller avviser dem.';
+  String get epubEditCopy => 'Kopier';
+  String get epubEditDismiss => 'Avvis';
+  String get epubEditBookChanged =>
+      'Boken er endret på disken siden den ble åpnet. Den leses på nytt.';
+  String get epubEditLoadFailed =>
+      'Dette kapittelet kunne ikke åpnes for redigering.';
+  String epubEditEditorLabel(String chapter) => 'Redigerer $chapter';
+  String get epubEditLineBreak => 'Linjeskift i avsnittet';
+  String get epubEditNewParagraph => 'Nytt avsnitt';
   @override
   String get epubShowControlsHint => 'Vis kontrollene';
   @override

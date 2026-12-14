@@ -449,6 +449,62 @@ final class LithuanianStrings extends Strings {
   String get epubProgressShowChapter => 'Rodyti pažangą skyriuje';
   @override
   String get epubMoreTooltip => 'Daugiau šiai knygai';
+
+  String get epubEditAction => 'Redaguoti tekstą';
+  String get epubEditFromHere => 'Redaguoti nuo čia';
+  String get epubEditBack => 'Grįžti prie skaitymo';
+  String get epubEditPreviousChapter => 'Ankstesnis skyrius';
+  String get epubEditNextChapter => 'Kitas skyrius';
+  String get epubEditChecking => 'Tikrinama, ar šią knygą galima redaguoti…';
+  String get epubEditNeedsLibrary =>
+      'Pridėkite knygą į biblioteką, kad galėtumėte ją redaguoti.';
+  String get epubEditProtected =>
+      'Ši knyga apsaugota (DRM): jos redaguoti negalima.';
+  String get epubEditSigned =>
+      'Šią knygą pasirašė leidėjas: pakeitimas sugadintų parašą.';
+  String get epubEditUnsupportedZip =>
+      'Šios knygos failas sukurtas taip, kad jo negalima saugiai perrašyti.';
+  String get epubEditNotABook => 'Šis failas nėra EPUB knyga.';
+  String get epubEditUnreadable =>
+      'Šios knygos nepavyko perskaityti, kad būtų galima ją patikrinti.';
+  String epubEditLocked(String reason) => 'Tik skaitymui: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Šio skyriaus redaguoti negalima: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'Pakeitimų nėra'
+      : count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
+      ? '$count pastraipų pakeista'
+      : count % 10 == 1
+      ? '$count pastraipa pakeista'
+      : '$count pastraipos pakeistos';
+  String get epubEditDraftKept => 'Juodraštis išsaugotas šiame įrenginyje';
+  String epubEditStrip(int count) =>
+      count % 100 >= 11 && count % 100 <= 19 || count % 10 == 0
+      ? 'Neišsaugota: $count pastraipų'
+      : count % 10 == 1
+      ? 'Neišsaugota: $count pastraipa'
+      : 'Neišsaugota: $count pastraipos';
+  String get epubEditStripMerged =>
+      'Knyga pasikeitė po to, kai parašėte šiuos pakeitimus. Jie pritaikyti iš naujo ten, kur tekstas toks pat.';
+  String get epubEditContinue => 'Tęsti redagavimą';
+  String get epubEditDiscard => 'Atmesti';
+  String get epubEditDiscardTitle => 'Atmesti pakeitimus?';
+  String get epubEditDiscardBody =>
+      'Neišsaugoti šios knygos pakeitimai bus prarasti. To atšaukti negalima.';
+  String epubEditUnplacedBanner(int count) =>
+      'Pakeistoje knygoje nepavyko patalpinti jūsų pastraipų: $count';
+  String get epubEditShow => 'Rodyti';
+  String get epubEditUnplacedTitle => 'Pastraipos, kurių nepavyko patalpinti';
+  String get epubEditUnplacedBody =>
+      'Knyga pasikeitė po to, kai jas parašėte. Jos laikomos čia, kol įdėsite jas į tinkamą vietą arba atmesite.';
+  String get epubEditCopy => 'Kopijuoti';
+  String get epubEditDismiss => 'Atmesti';
+  String get epubEditBookChanged =>
+      'Knyga diske pasikeitė nuo jos atidarymo. Ji skaitoma iš naujo.';
+  String get epubEditLoadFailed => 'Šio skyriaus nepavyko atidaryti redaguoti.';
+  String epubEditEditorLabel(String chapter) => 'Redaguojama: $chapter';
+  String get epubEditLineBreak => 'Eilutės lūžis pastraipoje';
+  String get epubEditNewParagraph => 'Nauja pastraipa';
   @override
   String get epubShowControlsHint => 'Rodyti valdiklius';
   @override

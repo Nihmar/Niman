@@ -462,6 +462,61 @@ final class FrenchStrings extends Strings {
       'Afficher la progression dans le chapitre';
   @override
   String get epubMoreTooltip => 'Plus pour ce livre';
+
+  String get epubEditAction => 'Modifier le texte';
+  String get epubEditFromHere => 'Modifier à partir d’ici';
+  String get epubEditBack => 'Retour à la lecture';
+  String get epubEditPreviousChapter => 'Chapitre précédent';
+  String get epubEditNextChapter => 'Chapitre suivant';
+  String get epubEditChecking =>
+      'Vérification de la possibilité de modifier ce livre…';
+  String get epubEditNeedsLibrary =>
+      'Ajoutez le livre à la bibliothèque pour le modifier.';
+  String get epubEditProtected =>
+      'Ce livre est protégé (DRM) : il ne peut pas être modifié.';
+  String get epubEditSigned =>
+      'Ce livre est signé par son éditeur : une modification briserait la signature.';
+  String get epubEditUnsupportedZip =>
+      'Le fichier de ce livre est construit d’une façon qui ne permet pas de le réécrire en toute sécurité.';
+  String get epubEditNotABook => 'Ce fichier n’est pas un livre EPUB.';
+  String get epubEditUnreadable =>
+      'Ce livre n’a pas pu être lu pour être vérifié.';
+  String epubEditLocked(String reason) => 'Lecture seule : $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Ce chapitre ne peut pas être modifié : $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'Aucune modification'
+      : count == 1
+      ? '1 paragraphe modifié'
+      : '$count paragraphes modifiés';
+  String get epubEditDraftKept => 'Brouillon conservé sur cet appareil';
+  String epubEditStrip(int count) => count == 1
+      ? '1 paragraphe à enregistrer'
+      : '$count paragraphes à enregistrer';
+  String get epubEditStripMerged =>
+      'Le livre a changé après que vous avez écrit ces modifications. Elles ont été réappliquées là où le texte est identique.';
+  String get epubEditContinue => 'Continuer la modification';
+  String get epubEditDiscard => 'Abandonner';
+  String get epubEditDiscardTitle => 'Abandonner les modifications ?';
+  String get epubEditDiscardBody =>
+      'Les modifications de ce livre qui ne sont pas enregistrées seront perdues. Cette action est irréversible.';
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? '1 de vos paragraphes n’a pas pu être placé dans le livre modifié'
+      : '$count de vos paragraphes n’ont pas pu être placés dans le livre modifié';
+  String get epubEditShow => 'Afficher';
+  String get epubEditUnplacedTitle =>
+      'Paragraphes qui n’ont pas pu être placés';
+  String get epubEditUnplacedBody =>
+      'Le livre a changé après que vous les avez écrits. Ils sont conservés ici jusqu’à ce que vous les remettiez à leur place ou que vous les ignoriez.';
+  String get epubEditCopy => 'Copier';
+  String get epubEditDismiss => 'Ignorer';
+  String get epubEditBookChanged =>
+      'Le livre a changé sur le disque depuis son ouverture. Il est relu.';
+  String get epubEditLoadFailed =>
+      'Ce chapitre n’a pas pu être ouvert pour modification.';
+  String epubEditEditorLabel(String chapter) => 'Modification de $chapter';
+  String get epubEditLineBreak => 'Saut de ligne dans le paragraphe';
+  String get epubEditNewParagraph => 'Nouveau paragraphe';
   @override
   String get epubShowControlsHint => 'Afficher les commandes';
   @override

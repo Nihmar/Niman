@@ -448,6 +448,59 @@ final class AlbanianStrings extends Strings {
   String get epubProgressShowChapter => 'Shfaq përparimin në kapitull';
   @override
   String get epubMoreTooltip => 'Më shumë për këtë libër';
+
+  String get epubEditAction => 'Ndrysho tekstin';
+  String get epubEditFromHere => 'Ndrysho që këtu';
+  String get epubEditBack => 'Kthehu te leximi';
+  String get epubEditPreviousChapter => 'Kapitulli i mëparshëm';
+  String get epubEditNextChapter => 'Kapitulli tjetër';
+  String get epubEditChecking =>
+      'Po kontrollohet nëse ky libër mund të ndryshohet…';
+  String get epubEditNeedsLibrary =>
+      'Shtoni librin në bibliotekë që ta ndryshoni.';
+  String get epubEditProtected =>
+      'Ky libër është i mbrojtur (DRM): nuk mund të ndryshohet.';
+  String get epubEditSigned =>
+      'Ky libër është nënshkruar nga botuesi: një ndryshim do ta prishte nënshkrimin.';
+  String get epubEditUnsupportedZip =>
+      'Skedari i këtij libri është ndërtuar në mënyrë që nuk mund të rishkruhet me siguri.';
+  String get epubEditNotABook => 'Ky skedar nuk është libër EPUB.';
+  String get epubEditUnreadable =>
+      'Ky libër nuk mund të lexohej për t’u kontrolluar.';
+  String epubEditLocked(String reason) => 'Vetëm për lexim: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Ky kapitull nuk mund të ndryshohet: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'Pa ndryshime'
+      : count == 1
+      ? '1 paragraf i ndryshuar'
+      : '$count paragrafë të ndryshuar';
+  String get epubEditDraftKept => 'Skica u mbajt në këtë pajisje';
+  String epubEditStrip(int count) => count == 1
+      ? '1 paragraf për t’u ruajtur'
+      : '$count paragrafë për t’u ruajtur';
+  String get epubEditStripMerged =>
+      'Libri ndryshoi pasi i shkruatë këto ndryshime. Ato u zbatuan sërish aty ku teksti është i njëjtë.';
+  String get epubEditContinue => 'Vazhdo ndryshimin';
+  String get epubEditDiscard => 'Hiq';
+  String get epubEditDiscardTitle => 'Të hiqen ndryshimet?';
+  String get epubEditDiscardBody =>
+      'Ndryshimet e këtij libri që nuk janë ruajtur do të humbasin. Kjo nuk mund të zhbëhet.';
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? '1 nga paragrafët tuaj nuk u vendos dot në librin e ndryshuar'
+      : '$count nga paragrafët tuaj nuk u vendosën dot në librin e ndryshuar';
+  String get epubEditShow => 'Shfaq';
+  String get epubEditUnplacedTitle => 'Paragrafë që nuk u vendosën dot';
+  String get epubEditUnplacedBody =>
+      'Libri ndryshoi pasi i shkruatë ata. Ata mbahen këtu derisa t’i vendosni në vendin e tyre ose t’i hiqni.';
+  String get epubEditCopy => 'Kopjo';
+  String get epubEditDismiss => 'Hiq';
+  String get epubEditBookChanged =>
+      'Libri ndryshoi në disk që nga hapja. Po lexohet sërish.';
+  String get epubEditLoadFailed => 'Ky kapitull nuk u hap dot për ndryshim.';
+  String epubEditEditorLabel(String chapter) => 'Po ndryshohet $chapter';
+  String get epubEditLineBreak => 'Ndërprerje rreshti në paragraf';
+  String get epubEditNewParagraph => 'Paragraf i ri';
   @override
   String get epubShowControlsHint => 'Shfaq kontrollet';
   @override

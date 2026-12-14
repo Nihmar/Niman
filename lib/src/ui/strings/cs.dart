@@ -448,6 +448,65 @@ final class CzechStrings extends Strings {
   String get epubProgressShowChapter => 'Zobrazit postup v kapitole';
   @override
   String get epubMoreTooltip => 'Další akce pro tuto knihu';
+
+  String get epubEditAction => 'Upravit text';
+  String get epubEditFromHere => 'Upravit odsud';
+  String get epubEditBack => 'Zpět ke čtení';
+  String get epubEditPreviousChapter => 'Předchozí kapitola';
+  String get epubEditNextChapter => 'Další kapitola';
+  String get epubEditChecking => 'Kontroluje se, zda lze tuto knihu upravovat…';
+  String get epubEditNeedsLibrary =>
+      'Přidejte knihu do knihovny, abyste ji mohli upravovat.';
+  String get epubEditProtected =>
+      'Tato kniha je chráněná (DRM): nelze ji upravovat.';
+  String get epubEditSigned =>
+      'Tato kniha je podepsaná nakladatelem: změna by podpis porušila.';
+  String get epubEditUnsupportedZip =>
+      'Soubor této knihy je sestaven tak, že jej nelze bezpečně přepsat.';
+  String get epubEditNotABook => 'Tento soubor není kniha EPUB.';
+  String get epubEditUnreadable =>
+      'Tuto knihu se nepodařilo přečíst, aby šla zkontrolovat.';
+  String epubEditLocked(String reason) => 'Pouze pro čtení: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'Tuto kapitolu nelze upravovat: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'Žádné změny'
+      : count == 1
+      ? '$count změněný odstavec'
+      : count >= 2 && count <= 4
+      ? '$count změněné odstavce'
+      : '$count změněných odstavců';
+  String get epubEditDraftKept => 'Koncept uložený v tomto zařízení';
+  String epubEditStrip(int count) => count == 1
+      ? 'K uložení: $count odstavec'
+      : count >= 2 && count <= 4
+      ? 'K uložení: $count odstavce'
+      : 'K uložení: $count odstavců';
+  String get epubEditStripMerged =>
+      'Kniha se změnila poté, co jste tyto změny napsali. Použily se znovu tam, kde je text stejný.';
+  String get epubEditContinue => 'Pokračovat v úpravách';
+  String get epubEditDiscard => 'Zahodit';
+  String get epubEditDiscardTitle => 'Zahodit změny?';
+  String get epubEditDiscardBody =>
+      'Neuložené změny v této knize budou ztraceny. Nelze to vrátit zpět.';
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? 'Do změněné knihy se nepodařilo umístit $count váš odstavec'
+      : count >= 2 && count <= 4
+      ? 'Do změněné knihy se nepodařilo umístit $count vaše odstavce'
+      : 'Do změněné knihy se nepodařilo umístit $count vašich odstavců';
+  String get epubEditShow => 'Zobrazit';
+  String get epubEditUnplacedTitle => 'Odstavce, které se nepodařilo umístit';
+  String get epubEditUnplacedBody =>
+      'Kniha se změnila poté, co jste je napsali. Zůstávají tady, dokud je nedáte na správné místo nebo je nezavřete.';
+  String get epubEditCopy => 'Kopírovat';
+  String get epubEditDismiss => 'Zavřít';
+  String get epubEditBookChanged =>
+      'Kniha se na disku změnila od jejího otevření. Čte se znovu.';
+  String get epubEditLoadFailed =>
+      'Tuto kapitolu se nepodařilo otevřít k úpravám.';
+  String epubEditEditorLabel(String chapter) => 'Úpravy: $chapter';
+  String get epubEditLineBreak => 'Zalomení řádku v odstavci';
+  String get epubEditNewParagraph => 'Nový odstavec';
   @override
   String get epubShowControlsHint => 'Zobrazit ovládací prvky';
   @override

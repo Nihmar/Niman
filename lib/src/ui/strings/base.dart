@@ -248,6 +248,40 @@ abstract base class Strings {
   String get epubProgressShowTime;
   String get epubProgressShowChapter;
   String get epubMoreTooltip;
+
+  String get epubEditAction;
+  String get epubEditFromHere;
+  String get epubEditBack;
+  String get epubEditPreviousChapter;
+  String get epubEditNextChapter;
+  String get epubEditChecking;
+  String get epubEditNeedsLibrary;
+  String get epubEditProtected;
+  String get epubEditSigned;
+  String get epubEditUnsupportedZip;
+  String get epubEditNotABook;
+  String get epubEditUnreadable;
+  String epubEditLocked(String reason);
+  String epubEditChapterLocked(String reason);
+  String epubEditChanged(int count);
+  String get epubEditDraftKept;
+  String epubEditStrip(int count);
+  String get epubEditStripMerged;
+  String get epubEditContinue;
+  String get epubEditDiscard;
+  String get epubEditDiscardTitle;
+  String get epubEditDiscardBody;
+  String epubEditUnplacedBanner(int count);
+  String get epubEditShow;
+  String get epubEditUnplacedTitle;
+  String get epubEditUnplacedBody;
+  String get epubEditCopy;
+  String get epubEditDismiss;
+  String get epubEditBookChanged;
+  String get epubEditLoadFailed;
+  String epubEditEditorLabel(String chapter);
+  String get epubEditLineBreak;
+  String get epubEditNewParagraph;
   String get epubShowControlsHint;
 
   // Books: the clock and the battery in full screen (#1414).

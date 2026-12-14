@@ -448,6 +448,56 @@ final class EnglishStrings extends Strings {
   String get epubProgressShowChapter => 'Show progress in the chapter';
   @override
   String get epubMoreTooltip => 'More for this book';
+
+  String get epubEditAction => 'Edit text';
+  String get epubEditFromHere => 'Edit from here';
+  String get epubEditBack => 'Back to reading';
+  String get epubEditPreviousChapter => 'Previous chapter';
+  String get epubEditNextChapter => 'Next chapter';
+  String get epubEditChecking => 'Checking whether this book can be edited…';
+  String get epubEditNeedsLibrary => 'Add the book to the library to edit it.';
+  String get epubEditProtected =>
+      'This book is protected (DRM): it cannot be edited.';
+  String get epubEditSigned =>
+      'This book is signed by its publisher: a change would break the signature.';
+  String get epubEditUnsupportedZip =>
+      'This book\'s file is built in a way that cannot be rewritten safely.';
+  String get epubEditNotABook => 'This file is not an EPUB book.';
+  String get epubEditUnreadable => 'This book could not be read to check it.';
+  String epubEditLocked(String reason) => 'Read-only: $reason';
+  String epubEditChapterLocked(String reason) =>
+      'This chapter cannot be edited: $reason';
+  String epubEditChanged(int count) => count == 0
+      ? 'No changes'
+      : count == 1
+      ? '1 paragraph changed'
+      : '$count paragraphs changed';
+  String get epubEditDraftKept => 'Draft kept on this device';
+  String epubEditStrip(int count) =>
+      count == 1 ? '1 paragraph to save' : '$count paragraphs to save';
+  String get epubEditStripMerged =>
+      'The book changed after you wrote these changes. They were applied again where the text is the same.';
+  String get epubEditContinue => 'Continue editing';
+  String get epubEditDiscard => 'Discard';
+  String get epubEditDiscardTitle => 'Discard the changes?';
+  String get epubEditDiscardBody =>
+      'The changes to this book that are not saved will be lost. This cannot be undone.';
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? '1 of your paragraphs could not be placed in the changed book'
+      : '$count of your paragraphs could not be placed in the changed book';
+  String get epubEditShow => 'Show';
+  String get epubEditUnplacedTitle => 'Paragraphs that could not be placed';
+  String get epubEditUnplacedBody =>
+      'The book changed after you wrote these. They are kept here until you put them where they belong, or dismiss them.';
+  String get epubEditCopy => 'Copy';
+  String get epubEditDismiss => 'Dismiss';
+  String get epubEditBookChanged =>
+      'The book changed on disk since it was opened. It is being read again.';
+  String get epubEditLoadFailed =>
+      'This chapter could not be opened for editing.';
+  String epubEditEditorLabel(String chapter) => 'Editing $chapter';
+  String get epubEditLineBreak => 'Line break in the paragraph';
+  String get epubEditNewParagraph => 'New paragraph';
   @override
   String get epubShowControlsHint => 'Show the controls';
   @override

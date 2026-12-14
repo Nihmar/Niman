@@ -418,6 +418,42 @@ final class JapaneseStrings extends Strings {
   String get epubProgressShowChapter => '章の進み具合を表示';
   @override
   String get epubMoreTooltip => 'この本のその他の操作';
+
+  String get epubEditAction => 'テキストを編集';
+  String get epubEditFromHere => 'ここから編集';
+  String get epubEditBack => '読書に戻る';
+  String get epubEditPreviousChapter => '前の章';
+  String get epubEditNextChapter => '次の章';
+  String get epubEditChecking => 'この本を編集できるか確認しています…';
+  String get epubEditNeedsLibrary => '編集するには、本をライブラリに追加してください。';
+  String get epubEditProtected => 'この本は保護されています（DRM）：編集できません。';
+  String get epubEditSigned => 'この本は出版社の署名が付いています：変更すると署名が壊れます。';
+  String get epubEditUnsupportedZip => 'この本のファイルは、安全に書き換えられない構造になっています。';
+  String get epubEditNotABook => 'このファイルは EPUB の本ではありません。';
+  String get epubEditUnreadable => '確認のためにこの本を読み込めませんでした。';
+  String epubEditLocked(String reason) => '読み取り専用：$reason';
+  String epubEditChapterLocked(String reason) => 'この章は編集できません：$reason';
+  String epubEditChanged(int count) => count == 0 ? '変更なし' : '$count 段落を変更';
+  String get epubEditDraftKept => '下書きをこの端末に保存しました';
+  String epubEditStrip(int count) => '$count 段落が未保存';
+  String get epubEditStripMerged =>
+      'この変更を書いた後に、本が更新されました。テキストが同じ箇所には、変更をもう一度適用しました。';
+  String get epubEditContinue => '編集を続ける';
+  String get epubEditDiscard => '破棄';
+  String get epubEditDiscardTitle => '変更を破棄しますか？';
+  String get epubEditDiscardBody => 'この本の未保存の変更は失われます。元に戻すことはできません。';
+  String epubEditUnplacedBanner(int count) => '変更された本に配置できなかった段落が $count 件あります';
+  String get epubEditShow => '表示';
+  String get epubEditUnplacedTitle => '配置できなかった段落';
+  String get epubEditUnplacedBody =>
+      'これらを書いた後に、本が更新されました。正しい位置に戻すか、破棄するまで、ここに保管されます。';
+  String get epubEditCopy => 'コピー';
+  String get epubEditDismiss => '破棄';
+  String get epubEditBookChanged => 'この本は、開いた後にディスク上で変更されました。読み込み直しています。';
+  String get epubEditLoadFailed => 'この章を編集用に開けませんでした。';
+  String epubEditEditorLabel(String chapter) => '$chapter を編集中';
+  String get epubEditLineBreak => '段落内の改行';
+  String get epubEditNewParagraph => '新しい段落';
   @override
   String get epubShowControlsHint => 'コントロールを表示';
   @override
