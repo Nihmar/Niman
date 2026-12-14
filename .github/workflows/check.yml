@@ -213,28 +213,22 @@ jobs:
       # task: the Gradle plugin installs it when missing, and NDK 29 is only
       # on sdkmanager's beta channel, so that install fails (reported as a
       # licence not accepted). release.yml's step, for the same reason; drop
-      # both once whisper_ggml moves to a stable NDK. The plugins that name
-      # no NDK of their own take Flutter's: installed here too, because
-      # Gradle does not install it when it runs offline.
-      - name: Android NDKs
+      # both once whisper_ggml moves to a stable NDK.
+      - name: Android NDK (beta channel)
         run: |
-          APP="$(grep -oP 'ndkVersion\s*=\s*"\K[^"]+' android/app/build.gradle.kts)"
-          PLUGINS="$(grep -oP 'ndkVersion: String = "\K[^"]+' \
-            "$FLUTTER_ROOT/packages/flutter_tools/gradle/src/main/kotlin/FlutterExtension.kt")"
-          for NDK in "$APP" "$PLUGINS"; do
-            echo "installing ndk;$NDK"
-            # No pipefail here: sdkmanager exits before `yes` does, `yes`
-            # dies of SIGPIPE with 141, and under pipefail that sinks the
-            # step even though the install worked. The directory check
-            # below is what actually says whether it did.
-            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
-              --channel=1 "ndk;$NDK"
-            if [ ! -d "$ANDROID_HOME/ndk/$NDK" ]; then
-              echo "error: ndk;$NDK is not under $ANDROID_HOME/ndk" >&2
-              ls -1 "$ANDROID_HOME/ndk" 2>/dev/null >&2 || true
-              exit 1
-            fi
-          done
+          NDK="$(grep -oP 'ndkVersion\s*=\s*"\K[^"]+' android/app/build.gradle.kts)"
+          echo "installing ndk;$NDK"
+          # No pipefail here: sdkmanager exits before `yes` does, `yes`
+          # dies of SIGPIPE with 141, and under pipefail that sinks the
+          # step even though the install worked. The directory check
+          # below is what actually says whether it did.
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            --channel=1 "ndk;$NDK"
+          if [ ! -d "$ANDROID_HOME/ndk/$NDK" ]; then
+            echo "error: ndk;$NDK is not under $ANDROID_HOME/ndk" >&2
+            ls -1 "$ANDROID_HOME/ndk" 2>/dev/null >&2 || true
+            exit 1
+          fi
 
       - run: flutter pub get
 
@@ -265,6 +259,7 @@ jobs:
           path: |
             ~/.gradle/caches/modules-2
             ~/.gradle/wrapper
+            ~/.gradle/sdk-packages
           key: gradle-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-${{ steps.plugins.outputs.hash }}-${{ hashFiles('android/**/*.gradle.kts', 'android/gradle.properties', 'android/gradle/wrapper/gradle-wrapper.properties', 'packages/*/android/*.gradle*', '.github/workflows/check.yml') }}
           restore-keys: |
             gradle-${{ runner.os }}-${{ env.FLUTTER_VERSION }}-
@@ -272,9 +267,21 @@ jobs:
       # everything. Offline is what makes Gradle believe it — online it asks
       # again, a day later, for every file a repository said it does not have
       # (a plugin marker's jar), and one refusal there fails the build.
+      # Offline it does not install SDK packages either (the plugins' NDK,
+      # CMake), so the ones the green run ended with are put back first.
       - name: Gradle stays offline on an exact cache
         if: steps.gradle.outputs.cache-hit == 'true'
-        run: echo "GRADLE_OFFLINE=--offline" >> "$GITHUB_ENV"
+        run: |
+          mapfile -t missing < <(while read -r package; do
+            [ -d "$ANDROID_HOME/${package//;//}" ] || echo "$package"
+          done < ~/.gradle/sdk-packages)
+          echo "missing SDK packages: ${missing[*]:-none}"
+          if [ ${#missing[@]} -gt 0 ]; then
+            # No pipefail, as for the NDK above.
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+              --channel=1 "${missing[@]}"
+          fi
+          echo "GRADLE_OFFLINE=--offline" >> "$GITHUB_ENV"
 
       # android/gradlew and android/local.properties (which carries the
       # flutter.sdk path settings.gradle.kts reads) are not in the
@@ -293,3 +300,11 @@ jobs:
       - name: Android API-level lint
         working-directory: android
         run: ./gradlew $GRADLE_OFFLINE :app:lintBetaDebug
+      # Last, so it lists what the tasks above made Gradle install; a
+      # package's name is its folder's path.
+      - name: SDK packages the cache goes with
+        if: steps.gradle.outputs.cache-hit != 'true'
+        run: |
+          cd "$ANDROID_HOME"
+          ls -d build-tools/* cmake/* ndk/* platforms/* | tr / ';' \
+            | tee ~/.gradle/sdk-packages
