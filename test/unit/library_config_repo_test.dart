@@ -6,6 +6,7 @@ import 'package:niman/src/core/settings/device_settings_store.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show SourceFont;
+import 'package:niman/src/opds/catalog/catalog.dart';
 
 void main() {
   late Directory lib;
@@ -43,6 +44,38 @@ void main() {
     await repo.update((c) => c.copyWith(trashEnabled: true));
     expect(store.file.existsSync(), isFalse);
   });
+
+  test(
+    'the catalogs say when they change: a write, and a reload (#1520)',
+    () async {
+      final seen = <List<String>>[];
+      void note() =>
+          seen.add([for (final c in repo.catalogs.value.items) c.id]);
+      repo.catalogs.addListener(note);
+      expect(repo.catalogs.value.items, isEmpty, reason: 'before the file');
+
+      await repo.update(
+        (c) => c.copyWith(
+          catalogs: c.catalogs.put(
+            const Catalog(id: 'a', name: 'A', url: 'https://a.test/opds'),
+          ),
+        ),
+      );
+      expect(seen.last, ['a']);
+
+      // The sync brought the file of another device: a reload tells.
+      final other = LibraryConfigRepo(lib.path);
+      await other.update(
+        (c) => c.copyWith(
+          catalogs: c.catalogs.put(
+            const Catalog(id: 'b', name: 'B', url: 'https://b.test/opds'),
+          ),
+        ),
+      );
+      await repo.reload();
+      expect(seen.last, ['a', 'b']);
+    },
+  );
 
   test('concurrent updates all land', () async {
     // Read-modify-write over one file: without serialization the later

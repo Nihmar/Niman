@@ -71,6 +71,7 @@ final class LibraryConfig {
     this.attachmentsFolder = defaultAttachmentsFolder,
     this.annotationsFolder = defaultAnnotationsFolder,
     this.captureFolder = defaultCaptureFolder,
+    this.booksFolder = '',
     this.highlightColour = defaultHighlightColour,
     this.pinnedCollapsed = false,
     this.lineNumbers = true,
@@ -180,6 +181,12 @@ final class LibraryConfig {
   /// The folder (library-relative) a web page or a quote captured as a
   /// new note goes in unless another is picked for it.
   final String captureFolder;
+
+  /// The folder (library-relative) the books downloaded from a catalog go in,
+  /// each under a folder of its author's name (#1521). Empty until the first
+  /// download names it: the default is the app's language's, so the file
+  /// keeps none until the user's device has said one.
+  final String booksFolder;
 
   /// The colour a passage is highlighted in (#626): the one last chosen,
   /// by its id — `yellow`, `green`, `blue`, `pink`.
@@ -422,6 +429,7 @@ final class LibraryConfig {
     String? attachmentsFolder,
     String? annotationsFolder,
     String? captureFolder,
+    String? booksFolder,
     String? highlightColour,
     bool? pinnedCollapsed,
     bool? lineNumbers,
@@ -487,6 +495,7 @@ final class LibraryConfig {
       attachmentsFolder: attachmentsFolder ?? this.attachmentsFolder,
       annotationsFolder: annotationsFolder ?? this.annotationsFolder,
       captureFolder: captureFolder ?? this.captureFolder,
+      booksFolder: booksFolder ?? this.booksFolder,
       highlightColour: highlightColour ?? this.highlightColour,
       pinnedCollapsed: pinnedCollapsed ?? this.pinnedCollapsed,
       lineNumbers: lineNumbers ?? this.lineNumbers,
@@ -560,6 +569,7 @@ final class LibraryConfig {
       attachmentsFolder: rewrite(attachmentsFolder),
       annotationsFolder: rewrite(annotationsFolder),
       captureFolder: rewrite(captureFolder),
+      booksFolder: rewrite(booksFolder),
       journal: journal.copyWith(
         folder: rewrite(journal.folder),
         template: pathAfterMove(journal.template, from, to, isDir: isDir),
@@ -651,6 +661,7 @@ final class LibraryConfig {
         attachmentsFolder == other.attachmentsFolder &&
         annotationsFolder == other.annotationsFolder &&
         captureFolder == other.captureFolder &&
+        booksFolder == other.booksFolder &&
         highlightColour == other.highlightColour &&
         pinnedCollapsed == other.pinnedCollapsed &&
         lineNumbers == other.lineNumbers &&

@@ -6106,4 +6106,140 @@ final class CatalanStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       "No s'ha pogut crear cap imatge per a aquesta anotació.";
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Catàlegs';
+  @override
+  String get featureOffCatalogs =>
+      'Sense catàlegs: el Prestatge només guarda els llibres de la mateixa '
+      'biblioteca.';
+  @override
+  String get shelfAddCatalog => 'Afegeix un catàleg';
+  @override
+  String get shelfNoCatalogs =>
+      'Encara no hi ha cap catàleg. Afegiu-ne un per explorar-ne els llibres.';
+  @override
+  String get shelfOfferBody =>
+      'El Prestatge conté els vostres catàlegs i llibres. El mostro a la '
+      'navegació?';
+  @override
+  String get catalogEdit => 'Edita';
+  @override
+  String get catalogEditTitle => 'Edició del catàleg';
+  @override
+  String get catalogRemove => 'Suprimeix';
+  @override
+  String catalogRemoveTitle(String name) => 'Voleu suprimir «$name»?';
+  @override
+  String get catalogRemoveBody =>
+      'El catàleg se suprimeix de la biblioteca a tots els dispositius, i la '
+      "contrasenya, d'aquest. Els llibres ja baixats es queden.";
+  @override
+  String get catalogAddressLabel => 'Adreça del catàleg';
+  @override
+  String get catalogName => 'Nom';
+  @override
+  String get catalogPasswordNote =>
+      "La contrasenya es queda en aquest dispositiu, a l'emmagatzematge segur "
+      "del sistema. El nom, l'adreça i l'usuari del catàleg viatgen amb la "
+      'biblioteca: els altres dispositius només en demanen la contrasenya.';
+  @override
+  String get catalogTry => 'Prova';
+  @override
+  String get catalogAdd => 'Afegeix';
+  @override
+  String get catalogPlainWarning =>
+      "L'adreça és http://: la contrasenya i els llibres viatgen sense "
+      'xifrar. No hi ha problema en una xarxa domèstica o amb una VPN.';
+  @override
+  String catalogFound(String title) => 'Catàleg OPDS «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Catàleg OPDS «$title». Demana usuari i contrasenya.';
+  @override
+  String get catalogNeedsCredentials =>
+      'El catàleg demana usuari i contrasenya.';
+  @override
+  String get catalogCredentialsRefused =>
+      'El catàleg no ha acceptat aquest usuari i contrasenya.';
+  @override
+  String get catalogNotOpds =>
+      'Aquesta adreça respon, però no amb un catàleg OPDS.';
+  @override
+  String get catalogNotFound => 'No hi ha res en aquesta adreça.';
+  @override
+  String get catalogUnreachable => "No s'ha pogut accedir al catàleg.";
+  @override
+  String get catalogAddressEmpty => "Escriviu l'adreça del catàleg.";
+  @override
+  String get catalogAddressScheme =>
+      "L'adreça ha de començar per http:// o https://.";
+  @override
+  String get catalogAddressCredentials =>
+      "No poseu l'usuari ni la contrasenya a l'adreça: tenen els seus propis "
+      'camps.';
+  @override
+  String get catalogAddressInvalid => 'Això no és una adreça web.';
+  @override
+  String catalogPasswordTitle(String name) => 'Contrasenya de «$name»';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Aquest dispositiu encara no té contrasenya per a $user. Es quedarà '
+      "aquí, a l'emmagatzematge segur del sistema.";
+  @override
+  String get catalogEnterPassword => 'Introdueix la contrasenya';
+  @override
+  String get catalogBack => 'Enrere';
+  @override
+  String get catalogSearchHint => 'Cerca al catàleg';
+  @override
+  String get catalogEmpty => 'Aquí no hi ha res.';
+  @override
+  String get catalogMoreFailed => "No s'ha pogut carregar la pàgina següent.";
+  @override
+  String get catalogStateDrm => 'Protegit amb DRM: Niman no el pot obrir';
+  @override
+  String get catalogStateNoFormat => 'Cap format que Niman pugui obrir';
+  @override
+  String catalogDownloading(String percent) => 'Baixant $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Baixant…';
+  @override
+  String get catalogFormats => 'Format';
+  @override
+  String get catalogFormatNoOpen => "no s'obre a Niman";
+  @override
+  String catalogFromCatalog(String name) => 'Del catàleg $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Baixa a la biblioteca';
+  @override
+  String get tabShelf => 'Prestatge';
+  @override
+  String get shelfInLibrary => 'A la biblioteca';
+  @override
+  String get shelfReading => 'Llegint';
+  @override
+  String get shelfGridPending =>
+      'Aquí hi haurà els llibres de la biblioteca, amb portades, filtres i '
+      "ordenació. Aquesta part encara ha d'arribar.";
+  @override
+  String get catalogStorageFull => 'No queda espai en aquest dispositiu.';
+  @override
+  String get catalogStorageFailed =>
+      'No es pot escriure a la carpeta de la biblioteca.';
+  @override
+  String get catalogDownloadNotBook => 'El catàleg no ha enviat cap llibre.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      "«$title» no s'ha baixat. $reason";
+  @override
+  String get booksFolderDefault => 'Llibres';
+  @override
+  String get unknownAuthorFolder => 'Autor desconegut';
+  @override
+  String get catalogDownloadFolderTitle => 'Carpeta de les baixades';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Els llibres hi van, una carpeta per autor.';
 }

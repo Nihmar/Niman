@@ -52,6 +52,8 @@ import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/lint/lint_rule.dart';
 import 'package:niman/src/markdown/note_references.dart';
+import 'package:niman/src/opds/catalog/catalog_service.dart';
+import 'package:niman/src/opds/library_books.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/saved_search.dart';
 import 'package:niman/src/search/search_repo.dart';
@@ -160,6 +162,15 @@ final class FakeLibrarySession
     _config = _config.copyWith(features: features);
     this.features.value = features;
   }
+
+  /// The catalogs of the fake library; tests that browse or add some hand
+  /// in a service over a temporary settings file and a fake secret store.
+  @override
+  CatalogService? catalogs;
+
+  /// The fake library's books: a test that downloads hands in the engine.
+  @override
+  LibraryBooks? books;
 
   @override
   Future<FeaturesIntroduction> get featuresIntroduction async =>

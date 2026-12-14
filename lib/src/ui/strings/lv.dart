@@ -6014,4 +6014,133 @@ final class LatvianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Šai anotācijai neizdevās izveidot attēlu.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalogi';
+  @override
+  String get featureOffCatalogs =>
+      'Bez katalogiem: plauktā paliek tikai pašas bibliotēkas grāmatas.';
+  @override
+  String get shelfAddCatalog => 'Pievienot katalogu';
+  @override
+  String get shelfNoCatalogs =>
+      'Katalogu vēl nav. Pievienojiet vienu, lai pārlūkotu tā grāmatas.';
+  @override
+  String get shelfOfferBody =>
+      'Plauktā ir jūsu katalogi un grāmatas. Vai rādīt to navigācijā?';
+  @override
+  String get catalogEdit => 'Rediģēt';
+  @override
+  String get catalogEditTitle => 'Katalogu rediģēšana';
+  @override
+  String get catalogRemove => 'Noņemt';
+  @override
+  String catalogRemoveTitle(String name) => 'Vai noņemt “$name”?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalogs tiks noņemts no bibliotēkas visās ierīcēs, bet tā parole — no '
+      'šīs. Jau lejupielādētās grāmatas paliek.';
+  @override
+  String get catalogAddressLabel => 'Kataloga adrese';
+  @override
+  String get catalogName => 'Nosaukums';
+  @override
+  String get catalogPasswordNote =>
+      'Parole paliek šajā ierīcē, sistēmas drošajā krātuvē. Kataloga '
+      'nosaukums, adrese un lietotājs ceļo kopā ar bibliotēku: citas ierīces '
+      'prasa tikai paroli.';
+  @override
+  String get catalogTry => 'Pārbaudīt';
+  @override
+  String get catalogAdd => 'Pievienot';
+  @override
+  String get catalogPlainWarning =>
+      'Adrese ir http://: parole un grāmatas tiek sūtītas nešifrētas. Mājas '
+      'tīklā vai VPN tas ir pieņemami.';
+  @override
+  String catalogFound(String title) => 'OPDS katalogs “$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS katalogs “$title”. Tas prasa lietotāju un paroli.';
+  @override
+  String get catalogNeedsCredentials => 'Katalogs prasa lietotāju un paroli.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalogs nepieņēma šo lietotāju un paroli.';
+  @override
+  String get catalogNotOpds => 'Šī adrese atbild, taču ne ar OPDS katalogu.';
+  @override
+  String get catalogNotFound => 'Šajā adresē nekā nav.';
+  @override
+  String get catalogUnreachable => 'Katalogam neizdevās pieslēgties.';
+  @override
+  String get catalogAddressEmpty => 'Ievadiet kataloga adresi.';
+  @override
+  String get catalogAddressScheme => 'Adresei jāsākas ar http:// vai https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Neievadiet lietotāju un paroli adresē: tiem ir savi lauki.';
+  @override
+  String get catalogAddressInvalid => 'Šī nav tīmekļa adrese.';
+  @override
+  String catalogPasswordTitle(String name) => '“$name” parole';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Šajā ierīcē vēl nav $user paroles. Tā paliks šeit, sistēmas drošajā '
+      'krātuvē.';
+  @override
+  String get catalogEnterPassword => 'Ievadīt paroli';
+  @override
+  String get catalogBack => 'Atpakaļ';
+  @override
+  String get catalogSearchHint => 'Meklēt katalogā';
+  @override
+  String get catalogEmpty => 'Šeit nekā nav.';
+  @override
+  String get catalogMoreFailed => 'Nākamo lapu neizdevās ielādēt.';
+  @override
+  String get catalogStateDrm => 'Aizsargāts ar DRM: Niman to nevar atvērt';
+  @override
+  String get catalogStateNoFormat => 'Nav formāta, ko Niman var atvērt';
+  @override
+  String catalogDownloading(String percent) => 'Lejupielāde $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Lejupielāde…';
+  @override
+  String get catalogFormats => 'Formāts';
+  @override
+  String get catalogFormatNoOpen => 'Niman to neatver';
+  @override
+  String catalogFromCatalog(String name) => 'No kataloga $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Lejupielādēt bibliotēkā';
+  @override
+  String get tabShelf => 'Plaukts';
+  @override
+  String get shelfInLibrary => 'Bibliotēkā';
+  @override
+  String get shelfReading => 'Lasāmās';
+  @override
+  String get shelfGridPending =>
+      'Šeit būs bibliotēkas grāmatas ar vāciņiem, filtriem un kārtošanu. Šī '
+      'daļa vēl tiks pievienota.';
+  @override
+  String get catalogStorageFull => 'Ierīcē vairs nav vietas.';
+  @override
+  String get catalogStorageFailed => 'Bibliotēkas mapē rakstīt nevar.';
+  @override
+  String get catalogDownloadNotBook => 'Katalogs neatsūtīja grāmatu.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title” netika lejupielādēta. $reason';
+  @override
+  String get booksFolderDefault => 'Grāmatas';
+  @override
+  String get unknownAuthorFolder => 'Nezināms autors';
+  @override
+  String get catalogDownloadFolderTitle => 'Lejupielāžu mape';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Grāmatas nonāk šeit, katram autoram sava mape.';
 }

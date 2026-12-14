@@ -48,6 +48,13 @@ enum OpdsFormat {
   /// Whether Niman opens this format.
   final bool isOpenable;
 
+  /// The extension a file of this format is given in the library, with its
+  /// dot; empty for [other], which has none to say.
+  String get extension => switch (this) {
+    other => '',
+    _ => '.$name',
+  };
+
   /// The format a link of [type] delivers, or null when the type is too
   /// general to say (a zip, a RAR, an octet stream): the file's name then
   /// does ([fromName]).
