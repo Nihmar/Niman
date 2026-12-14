@@ -9,6 +9,7 @@ import 'package:niman/src/core/bounded_folder_cache.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
+import 'package:niman/src/opds/catalog/catalog_cache_names.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/download/book_download.dart';
 import 'package:niman/src/opds/download/book_download_failure.dart';
@@ -86,6 +87,7 @@ final class LibraryBooks {
   BookDownloads? _downloads;
   BookOriginIndex? _origins;
   Future<CatalogThumbnails>? _thumbnails;
+  Future<BoundedFolderCache>? _files;
   CatalogThumbnails? _thumbnailsMade;
   Future<OnlinePageCache>? _pages;
   Future<OnlineComics>? _comics;
@@ -237,12 +239,15 @@ final class LibraryBooks {
     });
   }
 
+  /// The folder of the thumbnails, one cache for the thumbnails and for the
+  /// dropping of a catalog's, so that what one counts the other knows.
+  Future<BoundedFolderCache> _thumbnailFiles() => _files ??= () async {
+    return BoundedFolderCache(await _cacheDirectory(), name: 'opds-thumbnails');
+  }();
+
   Future<CatalogThumbnails> _thumbnailsReady() => _thumbnails ??= () async {
     final made = CatalogThumbnails(
-      cache: BoundedFolderCache(
-        await _cacheDirectory(),
-        name: 'opds-thumbnails',
-      ),
+      cache: await _thumbnailFiles(),
       accessOf: catalogs.access,
     );
     _thumbnailsMade = made;
@@ -281,8 +286,26 @@ final class LibraryBooks {
   }();
 
   void _forget(String catalogId) {
-    // Not made yet: what it makes starts from the account of now.
-    _thumbnailsMade?.forget(catalogId);
+    final thumbnails = _thumbnailsMade;
+    if (thumbnails != null) {
+      thumbnails.forget(catalogId);
+    } else {
+      // Not made yet: what it makes starts from the account of now, and what
+      // an earlier run kept goes all the same.
+      unawaited(
+        _thumbnailFiles()
+            .then(
+              (files) => files.removeWithPrefix(
+                CatalogCacheNames.catalogPrefix(catalogId),
+              ),
+            )
+            .catchError((Object error) {
+              _log.warning(
+                'the pictures of a catalog were not dropped: $error',
+              );
+            }),
+      );
+    }
     final comics = _comicsMade;
     if (comics != null) {
       comics.forget(catalogId);

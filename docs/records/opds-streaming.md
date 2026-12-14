@@ -104,6 +104,8 @@ folder of their own, `opds-pages` in the application's cache folder, and a
 bound of their own, 256 MiB; the thumbnails keep their 64 MiB. Never in a
 library, never synced; the system may empty it.
 
+The first two parts are `CatalogCacheNames`, shared with the thumbnails, which are named by the same catalog and account and then the address's hash (see [opds-downloads.md](opds-downloads.md)).
+
 A file is `<catalog>.<account>.<entry>.<page>.<width>`: the catalog's id
 hashed; its origin and user hashed; the entry's id and page count hashed; the
 page; the width it was fetched at. So **one catalog's pages are never served to

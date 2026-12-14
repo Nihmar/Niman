@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_address.dart';
+import 'package:niman/src/opds/catalog/catalog_cache_names.dart';
 import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/download/book_download.dart';
@@ -23,7 +24,6 @@ import 'package:niman/src/opds/download/download_progress.dart';
 import 'package:niman/src/opds/library_books.dart';
 import 'package:niman/src/opds/opds_failure.dart';
 import 'package:niman/src/opds/opds_link.dart';
-import 'package:niman/src/opds/pages/online_page_cache.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/fake_catalog_secret_store.dart';
@@ -378,6 +378,41 @@ void main() {
           .timeout(_ceiling);
       expect(two, isNotNull, reason: 'the old password is not sent again');
     });
+
+    List<String> pictures() => cache.existsSync()
+        ? [for (final f in cache.listSync()) p.basename(f.path)]
+        : [];
+
+    test('drops the pictures of the catalog from the device, those of an '
+        'account fetched in this run', () async {
+      server = await FakeOpdsServer.start((r) {
+        r.response.headers.contentType = ContentType.parse('image/jpeg');
+        r.response.add(Uint8List.fromList(List.filled(50, 3)));
+      });
+      final added = await catalogs.add(found(''), name: 'calibre');
+      await books
+          .thumbnail(added, OpdsLink(href: '/1', url: server!.url('/1.jpg')))
+          .bytes
+          .timeout(_ceiling);
+      expect(pictures(), hasLength(1));
+      await catalogs.update(added.id, password: 'new', name: 'renamed');
+      await catalogs.update(added.id, trustedFingerprint: 'AB:CD');
+      await _until(() => pictures().isEmpty);
+    });
+
+    test('drops the pictures an earlier run kept, thumbnails not made yet '
+        'in this one, when the catalog is removed', () async {
+      server = await FakeOpdsServer.start((r) {});
+      final added = await catalogs.add(found(''), name: 'calibre');
+      await cache.create(recursive: true);
+      final mine = '${CatalogCacheNames.catalogPrefix(added.id)}a.b';
+      final others = '${CatalogCacheNames.catalogPrefix('other')}a.b';
+      File(p.join(cache.path, mine)).writeAsBytesSync([1]);
+      File(p.join(cache.path, others)).writeAsBytesSync([1]);
+      await catalogs.remove(added.id);
+      await _until(() => !File(p.join(cache.path, mine)).existsSync());
+      expect(File(p.join(cache.path, others)).existsSync(), isTrue);
+    });
   });
 
   group('the comics read online', () {
@@ -488,8 +523,8 @@ void main() {
       );
       // What an earlier run kept: the prefix is the catalog's.
       await pages.create(recursive: true);
-      final mine = '${OnlinePageCache.catalogPrefix(catalog.id)}a.b.0.256';
-      final others = '${OnlinePageCache.catalogPrefix('other')}a.b.0.256';
+      final mine = '${CatalogCacheNames.catalogPrefix(catalog.id)}a.b.0.256';
+      final others = '${CatalogCacheNames.catalogPrefix('other')}a.b.0.256';
       File(p.join(pages.path, mine)).writeAsBytesSync([1]);
       File(p.join(pages.path, others)).writeAsBytesSync([1]);
       await catalogs.remove(catalog.id);

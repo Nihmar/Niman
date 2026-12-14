@@ -1,12 +1,11 @@
 /// What the device keeps of the pages it fetched (#1526).
 library;
 
-import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:crypto/crypto.dart';
 import 'package:niman/src/core/bounded_folder_cache.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
+import 'package:niman/src/opds/catalog/catalog_cache_names.dart';
 import 'package:niman/src/opds/opds_entry.dart';
 
 /// The pages of the comics read online, kept in a folder of the device that
@@ -31,23 +30,16 @@ final class OnlinePageCache {
   /// What the pages of [entry], which has [count] pages, of [catalog] are
   /// kept as.
   OnlinePageStore storeFor(Catalog catalog, OpdsEntry entry, int count) {
-    final account = _hash('${catalog.origin}\u0000${catalog.user}', 12);
-    final comic = _hash('${entry.id}\u0000$count', 16);
+    final comic = CatalogCacheNames.hash('${entry.id}\u0000$count', 16);
     return OnlinePageStore._(
       files,
-      '${catalogPrefix(catalog.id)}$account.$comic.',
+      '${CatalogCacheNames.accountPrefix(catalog)}$comic.',
     );
   }
 
-  /// The start of the name of every file of the catalog [catalogId].
-  static String catalogPrefix(String catalogId) => '${_hash(catalogId, 16)}.';
-
   /// Drops everything kept for the catalog [catalogId].
   Future<void> removeCatalog(String catalogId) =>
-      files.removeWithPrefix(catalogPrefix(catalogId));
-
-  static String _hash(String text, int length) =>
-      sha256.convert(utf8.encode(text)).toString().substring(0, length);
+      files.removeWithPrefix(CatalogCacheNames.catalogPrefix(catalogId));
 }
 
 /// The pages of one comic, as they are kept.

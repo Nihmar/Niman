@@ -8,6 +8,7 @@ import 'package:niman/src/core/bounded_folder_cache.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_access.dart';
+import 'package:niman/src/opds/catalog/catalog_cache_names.dart';
 import 'package:niman/src/opds/opds_link.dart';
 import 'package:niman/src/opds/opds_transport.dart';
 import 'package:niman/src/opds/thumbnails/thumbnail_key.dart';
@@ -79,7 +80,7 @@ final class CatalogThumbnails {
     if (url.scheme != 'http' && url.scheme != 'https') {
       return ThumbnailRequest.answered(null);
     }
-    final key = thumbnailKeyOf(url);
+    final key = thumbnailKeyOf(catalog, url);
     final failed = _failed[key];
     if (failed != null && DateTime.now().difference(failed) < retryAfter) {
       return ThumbnailRequest.answered(null);
@@ -91,10 +92,20 @@ final class CatalogThumbnails {
     );
   }
 
-  /// Forgets the connection and the account kept for [catalogId]: its
-  /// address, user or password changed.
+  /// Forgets what was had with the account of [catalogId], whose address, user,
+  /// password or certificate changed, or which was removed: the connection,
+  /// the pictures kept on the device, and the failures remembered — a new
+  /// password does not wait out [retryAfter]. A picture whose fetch began
+  /// before is not kept after.
   void forget(String catalogId) {
     _epochs[catalogId] = (_epochs[catalogId] ?? 0) + 1;
+    final prefix = CatalogCacheNames.catalogPrefix(catalogId);
+    _failed.removeWhere((key, _) => key.startsWith(prefix));
+    unawaited(
+      cache.removeWithPrefix(prefix).catchError((Object error) {
+        _log.warning('the pictures of a catalog were not dropped: $error');
+      }),
+    );
     final stale = [
       for (final MapEntry(:key, :value) in _transports.entries)
         if (key.startsWith('$catalogId\u0000')) (key, value),
@@ -158,18 +169,22 @@ final class CatalogThumbnails {
   }
 
   Future<void> _fetch(_Fetch fetch) async {
+    final began = _epochs[fetch.catalog.id] ?? 0;
     Uint8List? bytes;
     try {
-      bytes = await cache.read(fetch.key) ?? await _download(fetch);
+      bytes = await cache.read(fetch.key) ?? await _download(fetch, began);
     } on Object catch (error) {
       _log.warning('a thumbnail did not come: ${error.runtimeType}');
     }
-    if (bytes == null) _failed[fetch.key] = DateTime.now();
+    // A failure of the account before it changed is not held against the new.
+    if (bytes == null && began == (_epochs[fetch.catalog.id] ?? 0)) {
+      _failed[fetch.key] = DateTime.now();
+    }
     if (identical(_fetches[fetch.key], fetch)) _fetches.remove(fetch.key);
     fetch.finish(bytes);
   }
 
-  Future<Uint8List?> _download(_Fetch fetch) async {
+  Future<Uint8List?> _download(_Fetch fetch, int began) async {
     final transport = await _transportFor(fetch.catalog);
     if (transport == null) return null;
     final response = await transport.get(
@@ -179,7 +194,10 @@ final class CatalogThumbnails {
     final type = (response.contentType ?? '').toLowerCase();
     if (response.bytes.isEmpty || type.startsWith('text/')) return null;
     if (type.contains('xml') && !type.contains('svg')) return null;
-    await cache.write(fetch.key, response.bytes);
+    // The account changed while it came: nothing of the old one is kept.
+    if (began == (_epochs[fetch.catalog.id] ?? 0)) {
+      await cache.write(fetch.key, response.bytes);
+    }
     return response.bytes;
   }
 
