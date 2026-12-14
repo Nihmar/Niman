@@ -24,9 +24,10 @@ const int defaultMaxDownloadBytes = 512 * 1024 * 1024;
 
 /// The downloads running in one library, and the way to start one.
 ///
-/// A [ChangeNotifier]: it tells when a download starts and when one ends, so
-/// a catalog's list can show **Downloading** on the rows that have one. The
-/// progress of each is its own ([BookDownload.progress]).
+/// A [ChangeNotifier]: it tells when a download starts, advances or ends, so
+/// a catalog's list can show **Downloading n%** on the rows that have one. A
+/// download advances a few times a second at most. Each one's progress is
+/// also its own ([BookDownload.progress]).
 final class BookDownloads extends ChangeNotifier {
   /// The downloads of the library at [libraryRoot], whose settings are in
   /// [config] and whose catalogs are [catalogs].
@@ -108,6 +109,16 @@ final class BookDownloads extends ChangeNotifier {
           _prepare(catalog, entry, acquisition, defaultFolder, unknownAuthor),
     );
     _active[key] = download;
+    void advanced() {
+      if (!_disposed) notifyListeners();
+    }
+
+    download.progress.addListener(advanced);
+    unawaited(
+      download.result
+          .then<void>((_) {}, onError: (Object _) {})
+          .whenComplete(() => download.progress.removeListener(advanced)),
+    );
     notifyListeners();
     unawaited(
       download.result.then<void>(

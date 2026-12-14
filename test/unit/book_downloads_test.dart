@@ -217,14 +217,20 @@ void main() {
       await first.result.timeout(_ceiling);
     });
 
-    test('tells its listeners when one starts and when it ends', () async {
+    test('tells its listeners when one starts, advances and ends', () async {
       await serveBook(bytes(10));
-      var told = 0;
-      downloads.addListener(() => told++);
-      await start().result.timeout(_ceiling);
+      final seen = <List<String>>[];
+      downloads.addListener(
+        () => seen.add([for (final d in downloads.active) d.title]),
+      );
+      final download = start();
+      expect(seen, [
+        ['Senilità'],
+      ]);
+      await download.result.timeout(_ceiling);
       // The registry hears of the end on the same turn the result does.
       await Future<void>.delayed(Duration.zero);
-      expect(told, 2);
+      expect(seen.last, isEmpty);
       expect(downloads.active, isEmpty);
     });
   });
