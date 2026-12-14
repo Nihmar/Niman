@@ -122,7 +122,8 @@ final class CatalogProbe {
         trustedFingerprint: trustedFingerprint,
         user: user,
       ),
-      OpdsNetworkFailure() => CatalogUnreachable(
+      // A probe writes nothing; the case only keeps the switch whole.
+      OpdsNetworkFailure() || OpdsStorageFailure() => CatalogUnreachable(
         address: address,
         detail: failure.message,
         trustedFingerprint: trustedFingerprint,

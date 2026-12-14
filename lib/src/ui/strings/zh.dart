@@ -5438,4 +5438,117 @@ final class ChineseStrings extends Strings {
   String get annotationPictureHint => '图片会存入笔记,保存在附件文件夹中,并附带返回此处的链接。';
   @override
   String get annotationPictureFailed => '无法为此批注生成图片。';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => '目录';
+  @override
+  String get featureOffCatalogs => '没有目录:书架只保留资料库自己的书。';
+  @override
+  String get shelfAddCatalog => '添加目录';
+  @override
+  String get shelfNoCatalogs => '还没有目录。添加一个即可浏览其中的书。';
+  @override
+  String get shelfOfferBody => '书架收纳你的目录和书籍。要在导航中显示吗?';
+  @override
+  String get catalogEdit => '编辑';
+  @override
+  String get catalogEditTitle => '编辑目录';
+  @override
+  String get catalogRemove => '移除';
+  @override
+  String catalogRemoveTitle(String name) => '移除“$name”?';
+  @override
+  String get catalogRemoveBody => '该目录会在所有设备上从资料库中移除,其密码也会从本设备删除。已下载的书会保留。';
+  @override
+  String get catalogAddressLabel => '目录地址';
+  @override
+  String get catalogName => '名称';
+  @override
+  String get catalogPasswordNote =>
+      '密码保留在本设备上,存放于系统的安全存储中。目录的名称、地址和用户会随资料库同步:其他设备只需输入密码。';
+  @override
+  String get catalogTry => '试连';
+  @override
+  String get catalogAdd => '添加';
+  @override
+  String get catalogPlainWarning => '地址是 http://:密码和书会以明文传输。在家庭网络或 VPN 中这没有问题。';
+  @override
+  String catalogFound(String title) => 'OPDS 目录“$title”。';
+  @override
+  String catalogFoundAccount(String title) => 'OPDS 目录“$title”。需要用户和密码。';
+  @override
+  String get catalogNeedsCredentials => '该目录需要用户和密码。';
+  @override
+  String get catalogCredentialsRefused => '目录不接受此用户和密码。';
+  @override
+  String get catalogNotOpds => '该地址有响应,但不是 OPDS 目录。';
+  @override
+  String get catalogNotFound => '该地址下没有内容。';
+  @override
+  String get catalogUnreachable => '无法连接到该目录。';
+  @override
+  String get catalogAddressEmpty => '请输入目录地址。';
+  @override
+  String get catalogAddressScheme => '地址必须以 http:// 或 https:// 开头。';
+  @override
+  String get catalogAddressCredentials => '不要把用户和密码写进地址:它们有各自的输入框。';
+  @override
+  String get catalogAddressInvalid => '这不是网址。';
+  @override
+  String catalogPasswordTitle(String name) => '“$name”的密码';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      '本设备还没有 $user 的密码。它将保存在这里,存放于系统的安全存储中。';
+  @override
+  String get catalogEnterPassword => '输入密码';
+  @override
+  String get catalogBack => '返回';
+  @override
+  String get catalogSearchHint => '在目录中搜索';
+  @override
+  String get catalogEmpty => '这里什么都没有。';
+  @override
+  String get catalogMoreFailed => '无法加载下一页。';
+  @override
+  String get catalogStateDrm => '受 DRM 保护:Niman 无法打开';
+  @override
+  String get catalogStateNoFormat => '没有 Niman 能打开的格式';
+  @override
+  String catalogDownloading(String percent) => '正在下载 $percent%';
+  @override
+  String get catalogDownloadingUnknown => '正在下载…';
+  @override
+  String get catalogFormats => '格式';
+  @override
+  String get catalogFormatNoOpen => '无法在 Niman 中打开';
+  @override
+  String catalogFromCatalog(String name) => '来自目录 $name';
+  @override
+  String get catalogDownloadIntoLibrary => '下载到资料库';
+  @override
+  String get tabShelf => '书架';
+  @override
+  String get shelfInLibrary => '资料库中';
+  @override
+  String get shelfReading => '在读';
+  @override
+  String get shelfGridPending => '资料库中的书将在此列出,带封面、筛选和排序。这部分尚未推出。';
+  @override
+  String get catalogStorageFull => '设备上没有剩余空间了。';
+  @override
+  String get catalogStorageFailed => '无法写入资料库的文件夹。';
+  @override
+  String get catalogDownloadNotBook => '目录没有发来书。';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title”未能下载。$reason';
+  @override
+  String get booksFolderDefault => '书籍';
+  @override
+  String get unknownAuthorFolder => '作者不详';
+  @override
+  String get catalogDownloadFolderTitle => '下载文件夹';
+  @override
+  String get catalogDownloadFolderHint => '书会放在这里,每位作者一个文件夹。';
 }

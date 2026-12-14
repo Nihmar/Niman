@@ -37,6 +37,7 @@ void main() {
           'kinds.kanban',
           'readers',
           'annotations',
+          'catalogs',
           'ocr',
           'home',
           'widgets',
@@ -51,7 +52,7 @@ void main() {
       expect(LibraryFeature.fromId('study'), isNull);
     });
 
-    test('name the three dependencies, and no other', () {
+    test('name the four dependencies, and no other', () {
       expect(
         {
           for (final feature in LibraryFeature.values)
@@ -61,6 +62,7 @@ void main() {
           'kinds.shopping': 'kinds.list',
           'transcription': 'kinds.audio',
           'annotations': 'readers',
+          'catalogs': 'readers',
         },
       );
     });
@@ -213,11 +215,12 @@ void main() {
       });
     });
 
-    test('Writing is search, templates and the readers', () {
+    test('Writing is search, templates, the readers and the catalogs', () {
       expect(on(const Features().withPreset(FeaturePreset.writing)), {
         LibraryFeature.search,
         LibraryFeature.templates,
         LibraryFeature.readers,
+        LibraryFeature.catalogs,
       });
     });
 

@@ -5558,4 +5558,122 @@ final class JapaneseStrings extends Strings {
       '画像は添付ファイルフォルダに保存され、ここへ戻るリンクとともにノートに入ります。';
   @override
   String get annotationPictureFailed => 'この注釈の画像を作成できませんでした。';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'カタログ';
+  @override
+  String get featureOffCatalogs => 'カタログなし: 本棚にはライブラリ自身の本だけが残ります。';
+  @override
+  String get shelfAddCatalog => 'カタログを追加';
+  @override
+  String get shelfNoCatalogs => 'カタログはまだありません。追加すると、その本を閲覧できます。';
+  @override
+  String get shelfOfferBody => '本棚にはカタログと本がまとまっています。ナビゲーションに表示しますか?';
+  @override
+  String get catalogEdit => '編集';
+  @override
+  String get catalogEditTitle => 'カタログを編集';
+  @override
+  String get catalogRemove => '削除';
+  @override
+  String catalogRemoveTitle(String name) => '「$name」を削除しますか?';
+  @override
+  String get catalogRemoveBody =>
+      'カタログはすべてのデバイスでライブラリから外れ、パスワードはこのデバイスから消えます。ダウンロード済みの本は残ります。';
+  @override
+  String get catalogAddressLabel => 'カタログのアドレス';
+  @override
+  String get catalogName => '名前';
+  @override
+  String get catalogPasswordNote =>
+      'パスワードはこのデバイスのシステムの安全な保管領域に残ります。カタログの名前、アドレス、ユーザーはライブラリとともに同期され、他のデバイスでは'
+      'パスワードだけを尋ねます。';
+  @override
+  String get catalogTry => '試す';
+  @override
+  String get catalogAdd => '追加';
+  @override
+  String get catalogPlainWarning =>
+      'アドレスは http:// です。パスワードと本は暗号化されずに送られます。家庭内ネットワークや VPN なら問題ありません。';
+  @override
+  String catalogFound(String title) => 'OPDS カタログ「$title」。';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS カタログ「$title」。ユーザーとパスワードが必要です。';
+  @override
+  String get catalogNeedsCredentials => 'このカタログにはユーザーとパスワードが必要です。';
+  @override
+  String get catalogCredentialsRefused => 'カタログがこのユーザーとパスワードを受け付けませんでした。';
+  @override
+  String get catalogNotOpds => 'このアドレスは応答しますが、OPDS カタログではありません。';
+  @override
+  String get catalogNotFound => 'このアドレスには何もありません。';
+  @override
+  String get catalogUnreachable => 'カタログに接続できませんでした。';
+  @override
+  String get catalogAddressEmpty => 'カタログのアドレスを入力してください。';
+  @override
+  String get catalogAddressScheme => 'アドレスは http:// または https:// で始めてください。';
+  @override
+  String get catalogAddressCredentials => 'ユーザーとパスワードはアドレスに含めず、専用の欄に入力してください。';
+  @override
+  String get catalogAddressInvalid => 'ウェブのアドレスではありません。';
+  @override
+  String catalogPasswordTitle(String name) => '「$name」のパスワード';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'このデバイスにはまだ $user のパスワードがありません。パスワードはここ、システムの安全な保管領域に残ります。';
+  @override
+  String get catalogEnterPassword => 'パスワードを入力';
+  @override
+  String get catalogBack => '戻る';
+  @override
+  String get catalogSearchHint => 'カタログ内を検索';
+  @override
+  String get catalogEmpty => 'ここには何もありません。';
+  @override
+  String get catalogMoreFailed => '次のページを読み込めませんでした。';
+  @override
+  String get catalogStateDrm => 'DRM で保護されています。Niman では開けません';
+  @override
+  String get catalogStateNoFormat => 'Niman で開ける形式がありません';
+  @override
+  String catalogDownloading(String percent) => 'ダウンロード中 $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'ダウンロード中…';
+  @override
+  String get catalogFormats => '形式';
+  @override
+  String get catalogFormatNoOpen => 'Niman では開けません';
+  @override
+  String catalogFromCatalog(String name) => 'カタログ $name より';
+  @override
+  String get catalogDownloadIntoLibrary => 'ライブラリにダウンロード';
+  @override
+  String get tabShelf => '本棚';
+  @override
+  String get shelfInLibrary => 'ライブラリ内';
+  @override
+  String get shelfReading => '読書中';
+  @override
+  String get shelfGridPending =>
+      'ここにライブラリの本が表紙、フィルター、並べ替えとともに並びます。この部分は今後追加されます。';
+  @override
+  String get catalogStorageFull => 'デバイスの空き容量がありません。';
+  @override
+  String get catalogStorageFailed => 'ライブラリのフォルダに書き込めません。';
+  @override
+  String get catalogDownloadNotBook => 'カタログから本が送られてきませんでした。';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '「$title」をダウンロードできませんでした。$reason';
+  @override
+  String get booksFolderDefault => '本';
+  @override
+  String get unknownAuthorFolder => '著者不明';
+  @override
+  String get catalogDownloadFolderTitle => 'ダウンロード先フォルダ';
+  @override
+  String get catalogDownloadFolderHint => '本はここに、著者ごとのフォルダに入ります。';
 }

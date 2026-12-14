@@ -33,6 +33,7 @@ AppCommand? _tabCommand(ShellTab tab) => switch (tab) {
   ShellTab.settings => AppCommand.tabSettings,
   ShellTab.home => AppCommand.tabHome,
   ShellTab.study => AppCommand.tabStudy,
+  ShellTab.shelf => AppCommand.tabShelf,
 };
 
 /// [destination]'s label, with the key that selects it when a keyboard is
@@ -70,9 +71,14 @@ enum ShellTab {
   /// puts it after Search.
   home,
 
-  /// The decks to study (#533). Last in the enum, which is the bodies'
-  /// slots; hidden until asked for ([defaultHiddenDestinations]).
+  /// The decks to study (#533). Hidden until asked for
+  /// ([defaultHiddenDestinations]).
   study,
+
+  /// The Shelf (#1523): the library's books and the OPDS catalogs. Last in
+  /// the enum, which is the bodies' slots; hidden until asked for
+  /// ([defaultHiddenDestinations]).
+  shelf,
 }
 
 /// The feature [tab] belongs to (#1109), or null for a destination that is
@@ -85,6 +91,7 @@ LibraryFeature? featureOfTab(ShellTab tab) => switch (tab) {
   ShellTab.quickNote => LibraryFeature.quickNote,
   ShellTab.home => LibraryFeature.home,
   ShellTab.study => LibraryFeature.kindFlashcards,
+  ShellTab.shelf => LibraryFeature.readers,
 };
 
 /// One destination, as both shapes draw it.
@@ -135,6 +142,13 @@ List<ShellDestination> shellDestinations() => <ShellDestination>[
     label: AppStrings.tabHome,
   ),
   (
+    tab: ShellTab.shelf,
+    name: 'shelf',
+    icon: Icons.collections_bookmark_outlined,
+    selectedIcon: Icons.collections_bookmark,
+    label: AppStrings.tabShelf,
+  ),
+  (
     tab: ShellTab.study,
     name: 'study',
     icon: Icons.style_outlined,
@@ -163,8 +177,9 @@ const Set<String> lockedDestinations = {'settings'};
 
 /// The destinations a library starts without (#533): a library with no
 /// deck does not grow a Study it has no use for; the first deck made
-/// offers it.
-const Set<String> defaultHiddenDestinations = {'study'};
+/// offers it. The Shelf (#1523) is the same: a library with no catalog does
+/// not grow one; the first catalog added offers it.
+const Set<String> defaultHiddenDestinations = {'study', 'shelf'};
 
 /// One destination as [placedDestinations] places it.
 ///

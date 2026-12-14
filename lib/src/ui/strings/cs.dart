@@ -6012,4 +6012,134 @@ final class CzechStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Pro tuto anotaci se nepodařilo vytvořit obrázek.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Katalogy';
+  @override
+  String get featureOffCatalogs =>
+      'Bez katalogů: Police drží jen knihy samotné knihovny.';
+  @override
+  String get shelfAddCatalog => 'Přidat katalog';
+  @override
+  String get shelfNoCatalogs =>
+      'Zatím žádné katalogy. Přidejte jeden a procházejte jeho knihy.';
+  @override
+  String get shelfOfferBody =>
+      'Police obsahuje vaše katalogy a knihy. Zobrazit ji v navigaci?';
+  @override
+  String get catalogEdit => 'Upravit';
+  @override
+  String get catalogEditTitle => 'Úprava katalogu';
+  @override
+  String get catalogRemove => 'Odebrat';
+  @override
+  String catalogRemoveTitle(String name) => 'Odebrat „$name“?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalog zmizí z knihovny na všech zařízeních a jeho heslo z tohoto. '
+      'Již stažené knihy zůstanou.';
+  @override
+  String get catalogAddressLabel => 'Adresa katalogu';
+  @override
+  String get catalogName => 'Název';
+  @override
+  String get catalogPasswordNote =>
+      'Heslo zůstává v tomto zařízení, v zabezpečeném úložišti systému. '
+      'Název, adresa a uživatel katalogu putují s knihovnou: ostatní zařízení '
+      'se ptají jen na heslo.';
+  @override
+  String get catalogTry => 'Vyzkoušet';
+  @override
+  String get catalogAdd => 'Přidat';
+  @override
+  String get catalogPlainWarning =>
+      'Adresa je http://: heslo i knihy putují nešifrovaně. V domácí síti '
+      'nebo přes VPN to nevadí.';
+  @override
+  String catalogFound(String title) => 'Katalog OPDS „$title“.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Katalog OPDS „$title“. Žádá uživatele a heslo.';
+  @override
+  String get catalogNeedsCredentials => 'Katalog žádá uživatele a heslo.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalog tohoto uživatele a heslo nepřijal.';
+  @override
+  String get catalogNotOpds => 'Adresa odpovídá, ale ne katalogem OPDS.';
+  @override
+  String get catalogNotFound => 'Na této adrese nic není.';
+  @override
+  String get catalogUnreachable => 'Katalog se nepodařilo zastihnout.';
+  @override
+  String get catalogAddressEmpty => 'Zadejte adresu katalogu.';
+  @override
+  String get catalogAddressScheme =>
+      'Adresa musí začínat http:// nebo https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Uživatele a heslo do adresy nepište: mají vlastní pole.';
+  @override
+  String get catalogAddressInvalid => 'Toto není webová adresa.';
+  @override
+  String catalogPasswordTitle(String name) => 'Heslo pro „$name“';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Toto zařízení zatím nemá heslo pro $user. Zůstane tady, v zabezpečeném '
+      'úložišti systému.';
+  @override
+  String get catalogEnterPassword => 'Zadat heslo';
+  @override
+  String get catalogBack => 'Zpět';
+  @override
+  String get catalogSearchHint => 'Hledat v katalogu';
+  @override
+  String get catalogEmpty => 'Tady nic není.';
+  @override
+  String get catalogMoreFailed => 'Další stránku se nepodařilo načíst.';
+  @override
+  String get catalogStateDrm => 'Chráněno DRM: Niman to neumí otevřít';
+  @override
+  String get catalogStateNoFormat => 'Žádný formát, který Niman otevře';
+  @override
+  String catalogDownloading(String percent) => 'Stahování $percent %';
+  @override
+  String get catalogDownloadingUnknown => 'Stahování…';
+  @override
+  String get catalogFormats => 'Formát';
+  @override
+  String get catalogFormatNoOpen => 'v Nimanu se neotevře';
+  @override
+  String catalogFromCatalog(String name) => 'Z katalogu $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Stáhnout do knihovny';
+  @override
+  String get tabShelf => 'Police';
+  @override
+  String get shelfInLibrary => 'V knihovně';
+  @override
+  String get shelfReading => 'Rozečtené';
+  @override
+  String get shelfGridPending =>
+      'Tady budou knihy knihovny s obálkami, filtry a řazením. Tahle část '
+      'teprve přijde.';
+  @override
+  String get catalogStorageFull => 'V zařízení už není místo.';
+  @override
+  String get catalogStorageFailed => 'Do složky knihovny nelze zapisovat.';
+  @override
+  String get catalogDownloadNotBook => 'Katalog neposlal knihu.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ se nepodařilo stáhnout. $reason';
+  @override
+  String get booksFolderDefault => 'Knihy';
+  @override
+  String get unknownAuthorFolder => 'Neznámý autor';
+  @override
+  String get catalogDownloadFolderTitle => 'Složka pro stažené knihy';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Knihy se ukládají sem, do složky pro každého autora.';
 }

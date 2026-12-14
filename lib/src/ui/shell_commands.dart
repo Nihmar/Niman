@@ -22,6 +22,7 @@ import 'package:niman/src/ui/ocr/ocr_file_actions.dart';
 import 'package:niman/src/ui/outside_files.dart';
 import 'package:niman/src/ui/palette/command_features.dart';
 import 'package:niman/src/ui/palette/command_needs.dart';
+import 'package:niman/src/ui/shelf/add_catalog_flow.dart';
 import 'package:niman/src/ui/shell_annotation_flow.dart';
 import 'package:niman/src/ui/shell_compare_tab.dart';
 import 'package:niman/src/ui/shell_create_flow.dart';
@@ -423,6 +424,9 @@ final class ShellCommands {
       AppCommand.tabSettings: () => tabs.destinationSelected(ShellTab.settings),
       AppCommand.tabHome: () => tabs.destinationSelected(ShellTab.home),
       AppCommand.tabStudy: () => tabs.destinationSelected(ShellTab.study),
+      AppCommand.tabShelf: () => tabs.destinationSelected(ShellTab.shelf),
+      AppCommand.addCatalog: () =>
+          unawaited(addCatalogFlow(context(), controller)),
       AppCommand.togglePreview: shown.togglePreview,
       AppCommand.switchEditor: () => unawaited(
         noteActions.setEditorKind(

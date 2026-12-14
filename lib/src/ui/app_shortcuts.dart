@@ -17,6 +17,10 @@ import 'package:niman/src/ui/keyboard_presence.dart';
 import 'package:niman/src/ui/navigation_shortcuts.dart';
 import 'package:niman/src/ui/strings.dart';
 
+// The commands' names moved out to keep this file under its ceiling; the
+// callers still find them here.
+export 'package:niman/src/ui/app_command_label.dart';
+
 /// A command the shell can run from the keyboard.
 enum AppCommand {
   /// A new note in the tree.
@@ -338,6 +342,12 @@ enum AppCommand {
   /// Select the Study tab (#533).
   tabStudy,
 
+  /// Select the Shelf tab (#1523).
+  tabShelf,
+
+  /// Add an OPDS catalog to the library (#1520).
+  addCatalog,
+
   /// Open the next search sidebar hit (#712).
   searchNextHit,
 
@@ -655,6 +665,10 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
     AppCommand.tabStudy,
     SingleActivator(LogicalKeyboardKey.digit7, control: true),
   ),
+  AppShortcut(
+    AppCommand.tabShelf,
+    SingleActivator(LogicalKeyboardKey.digit8, control: true),
+  ),
   // F4/Shift+F4, the key every editor's "find next" sits on (#712).
   AppShortcut(AppCommand.searchNextHit, SingleActivator(LogicalKeyboardKey.f4)),
   AppShortcut(
@@ -667,117 +681,6 @@ nimanAppShortcuts = List<AppShortcut>.unmodifiable(const <AppShortcut>[
     SingleActivator(LogicalKeyboardKey.keyF, control: true, shift: true),
   ),
 ]);
-
-/// The command's localized name, for the reference.
-String appCommandLabel(AppCommand command) => switch (command) {
-  AppCommand.newNote => AppStrings.shortcutNewNote,
-  AppCommand.newListNote => AppStrings.shortcutNewList,
-  AppCommand.newAudioNote => AppStrings.shortcutNewAudio,
-  AppCommand.newSlides => AppStrings.newSlidesTitle,
-  AppCommand.newFlashcards => AppStrings.newFlashcardsTitle,
-  AppCommand.newKanban => AppStrings.newKanbanTitle,
-  AppCommand.studyDeck => AppStrings.flashcardsStudyDeck,
-  AppCommand.deckColumns => AppStrings.flashcardsColumnsTitle,
-  AppCommand.deckReset => AppStrings.flashcardsResetAction,
-  AppCommand.makeFlashcards => AppStrings.makeFlashcardsTitle,
-  AppCommand.readAloud => AppStrings.readAloud,
-  AppCommand.presentSlides => AppStrings.slidesPresent,
-  AppCommand.presenterView => AppStrings.slidesPresenterView,
-  AppCommand.newTodo => AppStrings.shortcutNewTodo,
-  AppCommand.newTaskForNote => AppStrings.tasksForNoteNewHere,
-  AppCommand.captureWebPage => AppStrings.captureWebPage,
-  AppCommand.quickNote => AppStrings.shortcutQuickNote,
-  AppCommand.journalToday => AppStrings.journalToday,
-  AppCommand.journalPrevious => AppStrings.journalPrevious,
-  AppCommand.journalNext => AppStrings.journalNext,
-  AppCommand.journalCalendar => AppStrings.journalShowCalendar,
-  AppCommand.toggleSidebar => AppStrings.shortcutToggleSidebar,
-  AppCommand.closeTab => AppStrings.shortcutCloseTab,
-  AppCommand.reopenClosedTab => AppStrings.shortcutReopenTab,
-  AppCommand.nextTab => AppStrings.shortcutNextTab,
-  AppCommand.previousTab => AppStrings.shortcutPreviousTab,
-  AppCommand.noteBack => AppStrings.shortcutNoteBack,
-  AppCommand.noteForward => AppStrings.shortcutNoteForward,
-  AppCommand.splitRight => AppStrings.splitRight,
-  AppCommand.toggleDock => AppStrings.sidePanelTooltip,
-  AppCommand.splitDown => AppStrings.splitDown,
-  AppCommand.zenMode => AppStrings.zenMode,
-  AppCommand.typewriterMode => AppStrings.typewriterTitle,
-  AppCommand.zoomIn => AppStrings.zoomIn,
-  AppCommand.zoomOut => AppStrings.zoomOut,
-  AppCommand.zoomReset => AppStrings.zoomReset,
-  AppCommand.formatNote => AppStrings.formatNoteTitle,
-  AppCommand.formatPanel => AppStrings.formatPanelOpen,
-  AppCommand.expandSelection => AppStrings.commandExpandSelection,
-  AppCommand.shrinkSelection => AppStrings.commandShrinkSelection,
-  AppCommand.goToHeading => AppStrings.commandGoToHeading,
-  AppCommand.goToLine => AppStrings.commandGoToLine,
-  AppCommand.nextHeading => AppStrings.commandNextHeading,
-  AppCommand.previousHeading => AppStrings.commandPreviousHeading,
-  AppCommand.toggleFold => AppStrings.commandToggleFold,
-  AppCommand.foldAll => AppStrings.commandFoldAll,
-  AppCommand.unfoldAll => AppStrings.commandUnfoldAll,
-  AppCommand.insertDiagram => AppStrings.commandInsertDiagram,
-  AppCommand.editDiagram => AppStrings.diagramEdit,
-  AppCommand.insertMindMap => AppStrings.commandInsertMindMap,
-  AppCommand.insertColumns => AppStrings.commandInsertColumns,
-  AppCommand.insertEisenhower => AppStrings.commandInsertEisenhower,
-  AppCommand.convertListToMindMap => AppStrings.commandConvertListToMindMap,
-  AppCommand.moveToTasks => AppStrings.moveToTasks,
-  AppCommand.pasteAsMarkdown => AppStrings.pasteAsMarkdown,
-  AppCommand.insertTemplate => AppStrings.commandInsertTemplate,
-  AppCommand.markdownCheck => AppStrings.formatNoteTitle,
-  AppCommand.moveLineUp => AppStrings.commandMoveLineUp,
-  AppCommand.moveLineDown => AppStrings.commandMoveLineDown,
-  AppCommand.duplicateLineUp => AppStrings.commandDuplicateLineUp,
-  AppCommand.duplicateLineDown => AppStrings.commandDuplicateLineDown,
-  AppCommand.deleteLine => AppStrings.commandDeleteLine,
-  AppCommand.insertLineBelow => AppStrings.commandInsertLineBelow,
-  AppCommand.insertLineAbove => AppStrings.commandInsertLineAbove,
-  AppCommand.selectLine => AppStrings.commandSelectLine,
-  AppCommand.goToMatchingBracket => AppStrings.commandGoToMatchingBracket,
-  AppCommand.formatTable => AppStrings.commandFormatTable,
-  AppCommand.toggleComment => AppStrings.commandToggleComment,
-  AppCommand.joinLines => AppStrings.commandJoinLines,
-  AppCommand.changeToUpperCase => AppStrings.commandUpperCase,
-  AppCommand.changeToLowerCase => AppStrings.commandLowerCase,
-  AppCommand.changeToTitleCase => AppStrings.commandTitleCase,
-  AppCommand.sortLinesAscending => AppStrings.commandSortLinesAscending,
-  AppCommand.sortLinesDescending => AppStrings.commandSortLinesDescending,
-  AppCommand.exportNote => AppStrings.exportTitle,
-  AppCommand.recognizeText => AppStrings.ocrRecognizeAction,
-  AppCommand.exportLibrary => AppStrings.exportLibraryTitle,
-  AppCommand.renameTag => AppStrings.tagRenameTitle,
-  AppCommand.convertEpub => AppStrings.epubConvertCommand,
-  AppCommand.convertHtml => AppStrings.htmlConvertCommand,
-  AppCommand.highlightCards => AppStrings.highlightCardsCommand,
-  AppCommand.markdownCheatsheet => AppStrings.cheatsheetTitle,
-  AppCommand.welcomeTour => AppStrings.welcomeTourCommand,
-  AppCommand.welcomeDeck => AppStrings.welcomeDeckCommand,
-  AppCommand.openFile => AppStrings.openFileTitle,
-  AppCommand.openPalette => AppStrings.commandPaletteTitle,
-  AppCommand.goToNote => AppStrings.goToNoteTitle,
-  AppCommand.togglePreview => AppStrings.showPreviewTooltip,
-  AppCommand.switchEditor => AppStrings.switchToWysiwygTooltip,
-  AppCommand.renameNote => AppStrings.actionRename,
-  AppCommand.moveNote => AppStrings.actionMove,
-  AppCommand.deleteNote => AppStrings.actionDelete,
-  AppCommand.noteHistory => AppStrings.noteHistoryTitle,
-  AppCommand.reindexLibrary => AppStrings.reindexTitle,
-  AppCommand.switchLibrary => AppStrings.switchLibraryTitle,
-  AppCommand.tabFiles => AppStrings.tabFiles,
-  AppCommand.tabTodo => AppStrings.todoTitle,
-  AppCommand.tabSearch => AppStrings.tabSearch,
-  AppCommand.tabQuickNote => AppStrings.quickNoteTitle,
-  AppCommand.tabSettings => AppStrings.tabSettings,
-  AppCommand.tabHome => AppStrings.tabHome,
-  AppCommand.tabStudy => AppStrings.tabStudy,
-  // The find bar's own words: the same step, through the hits.
-  AppCommand.searchNextHit => AppStrings.editorFindNextTooltip,
-  AppCommand.searchPreviousHit => AppStrings.editorFindPreviousTooltip,
-  AppCommand.focusSearch => AppStrings.searchHint,
-  AppCommand.revealInTree => AppStrings.revealInTree,
-};
 
 /// The keys as a human reads them: "Ctrl+Shift+N", or on a Mac or an
 /// iPad the system's glyphs in its order, "⌃⌥⇧⌘N".

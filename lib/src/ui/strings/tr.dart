@@ -5975,4 +5975,136 @@ final class TurkishStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Bu açıklama için resim oluşturulamadı.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Kataloglar';
+  @override
+  String get featureOffCatalogs =>
+      'Katalog yok: Raf yalnızca kitaplığın kendi kitaplarını tutar.';
+  @override
+  String get shelfAddCatalog => 'Katalog ekle';
+  @override
+  String get shelfNoCatalogs =>
+      'Henüz katalog yok. Kitaplarına göz atmak için bir tane ekleyin.';
+  @override
+  String get shelfOfferBody =>
+      'Raf, kataloglarınızı ve kitaplarınızı barındırır. Gezinmede '
+      'gösterilsin mi?';
+  @override
+  String get catalogEdit => 'Düzenle';
+  @override
+  String get catalogEditTitle => 'Kataloğu düzenle';
+  @override
+  String get catalogRemove => 'Kaldır';
+  @override
+  String catalogRemoveTitle(String name) => '“$name” kaldırılsın mı?';
+  @override
+  String get catalogRemoveBody =>
+      'Katalog tüm cihazlarda kitaplıktan, parolası da bu cihazdan '
+      'kaldırılır. Önceden indirilen kitaplar kalır.';
+  @override
+  String get catalogAddressLabel => 'Katalog adresi';
+  @override
+  String get catalogName => 'Ad';
+  @override
+  String get catalogPasswordNote =>
+      'Parola bu cihazda, sistemin güvenli depolamasında kalır. Kataloğun '
+      'adı, adresi ve kullanıcısı kitaplıkla birlikte gider: diğer cihazlar '
+      'yalnızca parolayı sorar.';
+  @override
+  String get catalogTry => 'Dene';
+  @override
+  String get catalogAdd => 'Ekle';
+  @override
+  String get catalogPlainWarning =>
+      'Adres http://: parola ve kitaplar şifrelenmeden iletilir. Ev ağında ya '
+      'da VPN üzerinden bu sorun değildir.';
+  @override
+  String catalogFound(String title) => 'OPDS kataloğu “$title”.';
+  @override
+  String catalogFoundAccount(String title) =>
+      'OPDS kataloğu “$title”. Kullanıcı ve parola istiyor.';
+  @override
+  String get catalogNeedsCredentials => 'Katalog kullanıcı ve parola istiyor.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Katalog bu kullanıcıyı ve parolayı kabul etmedi.';
+  @override
+  String get catalogNotOpds =>
+      'Bu adres yanıt veriyor, ancak bir OPDS kataloğuyla değil.';
+  @override
+  String get catalogNotFound => 'Bu adreste hiçbir şey yok.';
+  @override
+  String get catalogUnreachable => 'Kataloğa ulaşılamadı.';
+  @override
+  String get catalogAddressEmpty => 'Kataloğun adresini yazın.';
+  @override
+  String get catalogAddressScheme =>
+      'Adres http:// veya https:// ile başlamalıdır.';
+  @override
+  String get catalogAddressCredentials =>
+      'Kullanıcıyı ve parolayı adrese yazmayın: bunların kendi alanları var.';
+  @override
+  String get catalogAddressInvalid => 'Bu bir web adresi değil.';
+  @override
+  String catalogPasswordTitle(String name) => '“$name” parolası';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'Bu cihazda henüz $user için parola yok. Burada, sistemin güvenli '
+      'depolamasında kalacak.';
+  @override
+  String get catalogEnterPassword => 'Parolayı gir';
+  @override
+  String get catalogBack => 'Geri';
+  @override
+  String get catalogSearchHint => 'Katalogda ara';
+  @override
+  String get catalogEmpty => 'Burada hiçbir şey yok.';
+  @override
+  String get catalogMoreFailed => 'Sonraki sayfa yüklenemedi.';
+  @override
+  String get catalogStateDrm => 'DRM korumalı: Niman bunu açamaz';
+  @override
+  String get catalogStateNoFormat => "Niman'ın açabileceği bir biçim yok";
+  @override
+  String catalogDownloading(String percent) => 'İndiriliyor %$percent';
+  @override
+  String get catalogDownloadingUnknown => 'İndiriliyor…';
+  @override
+  String get catalogFormats => 'Biçim';
+  @override
+  String get catalogFormatNoOpen => "Niman'da açılmaz";
+  @override
+  String catalogFromCatalog(String name) => '$name kataloğundan';
+  @override
+  String get catalogDownloadIntoLibrary => 'Kitaplığa indir';
+  @override
+  String get tabShelf => 'Raf';
+  @override
+  String get shelfInLibrary => 'Kitaplıkta';
+  @override
+  String get shelfReading => 'Okunuyor';
+  @override
+  String get shelfGridPending =>
+      'Kitaplıktaki kitaplar burada kapaklar, süzgeçler ve sıralamayla '
+      'listelenecek. Bu kısım henüz gelmedi.';
+  @override
+  String get catalogStorageFull => 'Cihazda yer kalmadı.';
+  @override
+  String get catalogStorageFailed => 'Kitaplığın klasörüne yazılamıyor.';
+  @override
+  String get catalogDownloadNotBook => 'Katalog bir kitap göndermedi.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title” indirilemedi. $reason';
+  @override
+  String get booksFolderDefault => 'Kitaplar';
+  @override
+  String get unknownAuthorFolder => 'Bilinmeyen yazar';
+  @override
+  String get catalogDownloadFolderTitle => 'İndirme klasörü';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Kitaplar buraya gelir, her yazar için bir klasör.';
 }
