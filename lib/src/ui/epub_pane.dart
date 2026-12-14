@@ -102,10 +102,10 @@ final class EpubPane extends StatefulWidget {
   /// was left.
   final String? anchor;
 
-  /// The word a hit of the library search found at [anchor] (#1510): the find
-  /// bar opens on it, and the first hit at or after the place is the current
-  /// one.
-  final String? find;
+  /// The words a hit of the library search found at [anchor] (#1510): the find
+  /// bar opens on the first, and the first hit at or after the place is the
+  /// current one. Taken once for each list handed.
+  final List<String>? find;
 
   /// Bumped when the same link is followed again, so the book goes back to
   /// its place.

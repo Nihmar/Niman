@@ -37,7 +37,7 @@ final class PdfFind extends ChangeNotifier implements ReaderFindSource {
   bool get truncated => false;
 
   @override
-  bool get hasQuery => _query.isNotEmpty;
+  String get query => _query;
 
   /// Paints the hits of a page.
   PdfViewerPagePaintCallback get paint => _searcher.pageTextMatchPaintCallback;
@@ -57,7 +57,11 @@ final class PdfFind extends ChangeNotifier implements ReaderFindSource {
   /// where a hit of the library search opened the PDF (#1510).
   void findFrom(String text, {required int page}) {
     _query = text;
-    _searcher.startTextSearch(text, startPageNumber: page);
+    // The search for a text already searched goes on from where it is: it is
+    // let go of, or the hit shown would stay the one of the place before.
+    _searcher
+      ..resetTextSearch()
+      ..startTextSearch(text, startPageNumber: page, searchImmediately: true);
     notifyListeners();
   }
 

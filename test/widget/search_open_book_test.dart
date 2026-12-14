@@ -12,42 +12,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/ui/epub_find.dart';
 import 'package:niman/src/ui/epub_pane.dart';
-import 'package:niman/src/ui/reader_find_bar.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/epub_builder.dart';
 
-String status(WidgetTester tester) =>
-    tester.widget<Text>(find.byKey(const Key('reader-find-status'))).data!;
+final Finder _pane = find.byType(EpubPane);
+final Finder _status = find.byKey(const Key('reader-find-status'));
+
+String status(WidgetTester tester) => tester.widget<Text>(_status).data!;
 
 String fieldText(WidgetTester tester) => tester
     .widget<TextField>(find.byKey(const Key('reader-find-field')))
     .controller!
     .text;
-
-final class _Search extends ChangeNotifier implements ReaderFindSource {
-  final List<String> asked = [];
-
-  @override
-  int count = 0;
-  @override
-  int current = 0;
-  @override
-  bool truncated = false;
-  @override
-  bool searching = false;
-  @override
-  bool hasQuery = false;
-
-  @override
-  void find(String text) => asked.add(text);
-
-  @override
-  void next() {}
-
-  @override
-  void previous() {}
-}
 
 void main() {
   late Directory dir;
@@ -82,7 +59,7 @@ void main() {
     WidgetTester tester,
     String path, {
     String? anchor,
-    String? findText,
+    List<String>? find,
   }) async {
     tester.view.physicalSize = const Size(900, 900);
     tester.view.devicePixelRatio = 1;
@@ -94,13 +71,13 @@ void main() {
             body: EpubPane(
               path: path,
               anchor: anchor,
-              find: findText,
+              find: find,
               cacheDir: () async => p.join(dir.path, 'cache'),
             ),
           ),
         ),
       );
-      final state = tester.state<EpubPaneState>(find.byType(EpubPane));
+      final state = tester.state<EpubPaneState>(_pane);
       for (var i = 0; i < 250 && state.document == null && !state.failed; i++) {
         await Future<void>.delayed(const Duration(milliseconds: 20));
       }
@@ -113,8 +90,8 @@ void main() {
         () => Future<void>.delayed(const Duration(milliseconds: 20)),
       );
       await tester.pump();
-      if (find.byKey(const Key('reader-find-status')).evaluate().isEmpty) break;
-      if (status(tester) != '...' && status(tester).isNotEmpty) break;
+      if (_status.evaluate().isEmpty) break;
+      if (!status(tester).endsWith('...') && status(tester).isNotEmpty) break;
     }
     await tester.pumpAndSettle();
   }
@@ -125,7 +102,7 @@ void main() {
       tester,
       book(),
       anchor: 'chapter=OEBPS/two.xhtml&line=0',
-      findText: 'lighthouse',
+      find: ['lighthouse'],
     );
     expect(fieldText(tester), 'lighthouse');
     // Three hits, one in chapter one, two in chapter two: the view is at
@@ -138,7 +115,7 @@ void main() {
   testWidgets('the same book from its start has the first hit current', (
     tester,
   ) async {
-    await pump(tester, book(), findText: 'lighthouse');
+    await pump(tester, book(), find: ['lighthouse']);
     expect(fieldText(tester), 'lighthouse');
     expect(status(tester), '1 / 3');
     await tester.pumpWidget(const SizedBox());
@@ -150,40 +127,47 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  testWidgets('the bar opened on a word does not raise the keyboard, and one '
-      'opened by hand does', (tester) async {
-    final search = _Search();
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: ReaderFindBar(
-            source: search,
-            onClose: () {},
-            initialText: 'spice',
-          ),
-        ),
-      ),
-    );
-    expect(fieldText(tester), 'spice');
-    expect(
-      tester
-          .widget<TextField>(find.byKey(const Key('reader-find-field')))
-          .autofocus,
-      isFalse,
-    );
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: ReaderFindBar(key: UniqueKey(), source: search, onClose: () {}),
-        ),
-      ),
-    );
-    expect(fieldText(tester), isEmpty);
-    expect(
-      tester
-          .widget<TextField>(find.byKey(const Key('reader-find-field')))
-          .autofocus,
-      isTrue,
-    );
+  testWidgets('another hit in the book open moves it, and the bar says its '
+      'word; the same hit again moves it back', (tester) async {
+    final path = book();
+    const place = 'chapter=OEBPS/two.xhtml&line=0';
+    final first = ['lighthouse'];
+    await pump(tester, path, anchor: place, find: first);
+    expect(status(tester), '2 / 3');
+
+    // The bar closed by hand stays closed, the same hit handed again.
+    await tester.tap(find.byKey(const Key('reader-find-close')));
+    await pump(tester, path, anchor: place, find: first);
+    expect(find.byKey(const Key('reader-find-field')), findsNothing);
+
+    // Asked for again, it opens; then another word, at the same place.
+    await pump(tester, path, anchor: place, find: ['lighthouse']);
+    expect(fieldText(tester), 'lighthouse');
+    expect(status(tester), '2 / 3');
+    await tester.tap(find.byKey(const Key('reader-find-next')));
+    await tester.pumpAndSettle();
+    expect(status(tester), '3 / 3');
+    await pump(tester, path, anchor: place, find: ['lighthouse']);
+    expect(status(tester), '2 / 3', reason: 'back at the place of the hit');
+    await pump(tester, path, anchor: place, find: ['keeper']);
+    expect(fieldText(tester), 'keeper');
+    expect(status(tester), '1 / 1');
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('a book renamed while it is read does not open its bar again', (
+    tester,
+  ) async {
+    final path = book();
+    const place = 'chapter=OEBPS/two.xhtml&line=0';
+    final words = ['lighthouse'];
+    await pump(tester, path, anchor: place, find: words);
+    await tester.tap(find.byKey(const Key('reader-find-close')));
+    await tester.pumpAndSettle();
+    final moved = p.join(dir.path, 'renamed.epub');
+    File(path).renameSync(moved);
+    await pump(tester, moved, anchor: place, find: words);
+    expect(find.byKey(const Key('reader-find-field')), findsNothing);
+    await tester.pumpWidget(const SizedBox());
   });
 }

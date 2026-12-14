@@ -120,7 +120,9 @@ final class AttachmentView extends StatelessWidget {
   final String? anchor;
 
   /// The words a hit of the library search found at [anchor]: a PDF or a book
-  /// opens its find bar on the first of them (#1510).
+  /// opens its find bar on the first of them (#1510). Each opening of a hit
+  /// hands a list of its own, which is how the same hit asked for again is
+  /// told from the same one handed again.
   final List<String>? find;
 
   /// Bumped when the same link is followed again.
@@ -163,7 +165,7 @@ final class AttachmentView extends StatelessWidget {
         onProgressView: onEpubProgressView,
         positions: positions,
         anchor: anchor,
-        find: find?.firstOrNull,
+        find: find,
         reloadToken: reloadToken,
         linkType: linkType,
         onAnnotate: onAnnotate,
@@ -204,7 +206,7 @@ final class AttachmentView extends StatelessWidget {
                 linkType: linkType,
                 positions: positions,
                 anchor: anchor,
-                find: find?.firstOrNull,
+                find: find,
                 reloadToken: reloadToken,
                 onAnnotate: onAnnotate,
                 marks: marks,

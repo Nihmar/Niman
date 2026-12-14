@@ -90,7 +90,7 @@ final class EpubFind extends ChangeNotifier implements ReaderFindSource {
   bool get searching => _searching;
 
   @override
-  bool get hasQuery => _query.isNotEmpty;
+  String get query => _query;
 
   @override
   void find(String text) {

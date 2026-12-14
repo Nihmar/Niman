@@ -75,8 +75,8 @@ final class EpubPaneState extends State<EpubPane> {
   EpubFind? _find;
   bool _finding = false;
 
-  /// The text the find bar was opened on by a hit of the library search.
-  String? _findOpenedOn;
+  /// The words of the last hit of the library search the bar was opened on.
+  List<String>? _findTaken;
 
   /// The engine books are read aloud with here; null where there is none.
   ReadAloudEngine? get _engine => widget.readAloud ?? ReadAloudEngine.platform;
@@ -187,7 +187,9 @@ final class EpubPaneState extends State<EpubPane> {
       final anchor = widget.anchor;
       final document = _document;
       final again =
-          anchor != _anchorTaken || widget.reloadToken != oldWidget.reloadToken;
+          anchor != _anchorTaken ||
+          widget.reloadToken != oldWidget.reloadToken ||
+          _findAsked;
       if (anchor == null || !again || document == null) return;
       // Still being read, the book takes the link when it opens.
       _anchorTaken = anchor;
@@ -322,24 +324,27 @@ final class EpubPaneState extends State<EpubPane> {
     if (_find != null) setState(() => _finding = true);
   }
 
+  /// Whether a hit of the library search is asked for that was not yet.
+  bool get _findAsked =>
+      widget.find != null && !identical(widget.find, _findTaken);
+
   /// Opens the find bar on the word a hit of the library search found, once
   /// the book is at its place: the first hit at or below it is the current
-  /// one (#1510).
+  /// one (#1510). Once for each hit asked for: a book read again, as after a
+  /// rename, does not open a bar that was closed.
   void _findFromSearch() {
-    final word = widget.find;
     final find = _find;
-    if (word == null || word.isEmpty || find == null || !mounted) return;
-    setState(() {
-      _findOpenedOn = word;
-      _finding = true;
-    });
+    if (!_findAsked || find == null || !mounted) return;
+    _findTaken = widget.find;
+    final word = widget.find!.firstOrNull ?? '';
+    if (word.isEmpty) return;
+    setState(() => _finding = true);
     find.find(word);
   }
 
   /// Shuts the bar, with its hits, and gives the keyboard back to the book.
   void _closeFind() {
     _find?.clear();
-    _findOpenedOn = null;
     setState(() => _finding = false);
     _readKey.currentState?.focus();
   }
@@ -664,7 +669,6 @@ final class EpubPaneState extends State<EpubPane> {
             ? ReaderFindBar(
                 source: _find!,
                 onClose: _closeFind,
-                initialText: _findOpenedOn,
                 onList: () => unawaited(_showFindResults()),
               )
             : null,

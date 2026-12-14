@@ -236,9 +236,13 @@ final class ShellSelection extends ChangeNotifier {
 
   /// The wide window's showing tab is [shown] (#23): the tree follows it;
   /// with no tab showing, only a selected folder stays.
+  ///
+  /// What the note opened before was asked is that note's alone: the tab
+  /// shown now is not sent to its place, nor searched for its words (#1510).
   void follow(String? shown) {
     if (shown != null) {
       if (_path == shown && !_isDir) return;
+      if (_path != shown) _request = OpenRequest.none;
       _path = shown;
       _isDir = false;
     } else if (!_isDir) {
