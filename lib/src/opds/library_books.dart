@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:niman/src/core/bounded_folder_cache.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
@@ -20,7 +21,6 @@ import 'package:niman/src/opds/opds_entry.dart';
 import 'package:niman/src/opds/opds_failure.dart';
 import 'package:niman/src/opds/opds_link.dart';
 import 'package:niman/src/opds/thumbnails/catalog_thumbnails.dart';
-import 'package:niman/src/opds/thumbnails/thumbnail_cache.dart';
 import 'package:niman/src/opds/thumbnails/thumbnail_directory.dart';
 import 'package:niman/src/opds/thumbnails/thumbnail_request.dart';
 import 'package:path/path.dart' as p;
@@ -195,7 +195,10 @@ final class LibraryBooks {
 
   Future<CatalogThumbnails> _thumbnailsReady() => _thumbnails ??= () async {
     final made = CatalogThumbnails(
-      cache: ThumbnailCache(await _cacheDirectory()),
+      cache: BoundedFolderCache(
+        await _cacheDirectory(),
+        name: 'opds-thumbnails',
+      ),
       accessOf: catalogs.access,
     );
     _thumbnailsMade = made;

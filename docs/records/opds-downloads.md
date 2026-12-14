@@ -133,7 +133,7 @@ null for none; `cancel()`), meant to be called as a row is drawn.
 
 - A `data:` address (Project Gutenberg) is decoded where it stands: no network,
   no cache.
-- Others are looked for in the `ThumbnailCache`, and fetched with the catalog's
+- Others are looked for in the `BoundedFolderCache` (`lib/src/core/`, #1526), and fetched with the catalog's
   account and trusted certificate (`accessOf`, `CatalogService.access`) when
   absent, then kept. Images over 4 MiB, web pages and XML are not taken.
 - **At most four at once**, the last asked first (a row just drawn is on

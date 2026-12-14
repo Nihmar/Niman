@@ -4,12 +4,13 @@ library;
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:niman/src/core/bounded_folder_cache.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_access.dart';
 import 'package:niman/src/opds/opds_link.dart';
 import 'package:niman/src/opds/opds_transport.dart';
-import 'package:niman/src/opds/thumbnails/thumbnail_cache.dart';
+import 'package:niman/src/opds/thumbnails/thumbnail_key.dart';
 import 'package:niman/src/opds/thumbnails/thumbnail_request.dart';
 
 /// Gives a row of a catalog the image of its book, fetched when the row is
@@ -17,7 +18,7 @@ import 'package:niman/src/opds/thumbnails/thumbnail_request.dart';
 ///
 /// - A `data:` address (Project Gutenberg's) is decoded where it stands: no
 ///   network, no cache.
-/// - Any other is looked for in the device's [ThumbnailCache] first, and
+/// - Any other is looked for in the device's [BoundedFolderCache] first, and
 ///   fetched from the catalog, with its account and its trusted certificate,
 ///   when it is not there — then kept. The cache lives outside the library
 ///   and is not synced.
@@ -41,7 +42,7 @@ final class CatalogThumbnails {
   });
 
   /// Where thumbnails are kept.
-  final ThumbnailCache cache;
+  final BoundedFolderCache cache;
 
   /// What this device opens [Catalog] with.
   final Future<CatalogAccess> Function(Catalog catalog) accessOf;
@@ -74,7 +75,7 @@ final class CatalogThumbnails {
     if (url.scheme != 'http' && url.scheme != 'https') {
       return ThumbnailRequest.answered(null);
     }
-    final key = ThumbnailCache.keyOf(url);
+    final key = thumbnailKeyOf(url);
     final failed = _failed[key];
     if (failed != null && DateTime.now().difference(failed) < retryAfter) {
       return ThumbnailRequest.answered(null);

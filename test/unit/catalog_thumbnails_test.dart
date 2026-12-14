@@ -7,12 +7,13 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/core/bounded_folder_cache.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_access.dart';
 import 'package:niman/src/opds/opds_credentials.dart';
 import 'package:niman/src/opds/opds_link.dart';
 import 'package:niman/src/opds/thumbnails/catalog_thumbnails.dart';
-import 'package:niman/src/opds/thumbnails/thumbnail_cache.dart';
+import 'package:niman/src/opds/thumbnails/thumbnail_key.dart';
 import 'package:path/path.dart' as p;
 
 import '../fakes/fake_opds_server.dart';
@@ -39,10 +40,10 @@ void main() {
   CatalogThumbnails make({
     int concurrency = 4,
     int maxImageBytes = 4 * 1024 * 1024,
-    int cacheBytes = ThumbnailCache.defaultMaxBytes,
+    int cacheBytes = BoundedFolderCache.defaultMaxBytes,
     Duration retryAfter = const Duration(minutes: 2),
   }) => CatalogThumbnails(
-    cache: ThumbnailCache(cacheDir, maxBytes: cacheBytes),
+    cache: BoundedFolderCache(cacheDir, maxBytes: cacheBytes),
     accessOf: (_) async => access,
     concurrency: concurrency,
     maxImageBytes: maxImageBytes,
@@ -88,7 +89,7 @@ void main() {
       final bytes = await thumbnails.request(catalog(), _link(url)).bytes;
       expect(bytes, image(100));
       expect(server!.requests, hasLength(1));
-      expect(cached(), [ThumbnailCache.keyOf(url)]);
+      expect(cached(), [thumbnailKeyOf(url)]);
     });
 
     test(
@@ -321,7 +322,7 @@ void main() {
   });
 
   group('the cache', () {
-    late ThumbnailCache cache;
+    late BoundedFolderCache cache;
 
     Future<void> put(String key, int n) => cache.write(key, image(n));
 
@@ -329,7 +330,7 @@ void main() {
         File(p.join(cacheDir.path, key))
             .setLastModifiedSync(DateTime.now().subtract(by));
 
-    setUp(() => cache = ThumbnailCache(cacheDir, maxBytes: 1000));
+    setUp(() => cache = BoundedFolderCache(cacheDir, maxBytes: 1000));
 
     test('has nothing for a key it never kept', () async {
       expect(await cache.read('nothing'), isNull);
@@ -382,14 +383,25 @@ void main() {
       expect(cached(), ['b']);
     });
 
+    test('drops the files of one prefix and leaves the others', () async {
+      await put('x.1', 100);
+      await put('x.2', 100);
+      await put('y.1', 100);
+      await cache.removeWithPrefix('x.');
+      expect(cached(), ['y.1']);
+      expect(await cache.size(), 100);
+      // What it held is counted again: the bound is still the bound.
+      await put('y.2', 450);
+      await put('y.3', 450);
+      expect(await cache.size(), lessThanOrEqualTo(1000));
+      expect(cached(), contains('y.3'));
+    });
+
     test('names a thumbnail by the hash of its address', () {
-      final key = ThumbnailCache.keyOf(Uri.parse('https://x.org/a.jpg'));
+      final key = thumbnailKeyOf(Uri.parse('https://x.org/a.jpg'));
       expect(key, hasLength(64));
       expect(key, matches(RegExp(r'^[0-9a-f]+$')));
-      expect(
-        ThumbnailCache.keyOf(Uri.parse('https://x.org/b.jpg')),
-        isNot(key),
-      );
+      expect(thumbnailKeyOf(Uri.parse('https://x.org/b.jpg')), isNot(key));
     });
   });
 }

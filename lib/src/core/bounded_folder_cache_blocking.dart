@@ -1,4 +1,5 @@
-/// The walks of the thumbnails' folder, for an isolate of their own (#1521).
+/// The walks of a bounded cache's folder, for an isolate of their own
+/// (#1521, #1526).
 library;
 
 import 'dart:io';
@@ -6,8 +7,8 @@ import 'dart:io';
 import 'package:niman/src/core/files.dart';
 import 'package:path/path.dart' as p;
 
-/// What the thumbnails' folder at [path] holds, in bytes.
-int thumbnailsSize(String path) {
+/// What the cache's folder at [path] holds, in bytes.
+int folderSize(String path) {
   var total = 0;
   for (final file in _files(path)) {
     total += file.lengthSync();
@@ -17,7 +18,7 @@ int thumbnailsSize(String path) {
 
 /// Deletes the least recently used files of [path] until at most [goal]
 /// bytes are held; answers what is left.
-int trimThumbnails(String path, int goal) {
+int trimFolder(String path, int goal) {
   final files = _files(path)
     ..sort((a, b) => a.statSync().modified.compareTo(b.statSync().modified));
   var total = 0;
@@ -37,7 +38,7 @@ int trimThumbnails(String path, int goal) {
   return total;
 }
 
-/// The thumbnails of [path]: its files, but for the temp files of a write in
+/// The files of [path]: but for the temp files of a write in
 /// flight, which are dropped once stale (a crash left them).
 List<File> _files(String path) {
   final folder = Directory(path);
@@ -59,4 +60,21 @@ List<File> _files(String path) {
     files.add(entry);
   }
   return files;
+}
+
+/// Deletes the files of [path] whose name starts with [prefix]; answers how
+/// many bytes that freed.
+int removePrefixed(String path, String prefix) {
+  var freed = 0;
+  for (final file in _files(path)) {
+    if (!p.basename(file.path).startsWith(prefix)) continue;
+    final size = file.lengthSync();
+    try {
+      file.deleteSync();
+      freed += size;
+    } on FileSystemException {
+      // Held by a reader, or already gone: it ages out with the rest.
+    }
+  }
+  return freed;
 }
