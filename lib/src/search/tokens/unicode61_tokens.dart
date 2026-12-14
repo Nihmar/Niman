@@ -28,7 +28,18 @@ void forEachToken(String text, void Function(String token) onToken) {
 /// Calls [onToken] with each token of [text] as written — case and accents
 /// kept — in order. The stemmers read words
 /// this way: Snowball's rules are written for the word with its accents.
-void forEachRawToken(String text, void Function(String raw) onToken) {
+void forEachRawToken(String text, void Function(String raw) onToken) =>
+    forEachRawTokenSpan(
+      text,
+      (start, end) => onToken(text.substring(start, end)),
+    );
+
+/// Calls [onToken] with where each token of [text] starts and ends, in code
+/// units, in order: the tokens of [forEachRawToken], by position.
+void forEachRawTokenSpan(
+  String text,
+  void Function(int start, int end) onToken,
+) {
   final units = text.length;
   var i = 0;
   while (i < units) {
@@ -62,7 +73,7 @@ void forEachRawToken(String text, void Function(String raw) onToken) {
       if (!isTokenRune(next) && !isAccentMark(next)) break;
       end += nextWidth;
     }
-    onToken(text.substring(start, end));
+    onToken(start, end);
     i = end;
   }
 }

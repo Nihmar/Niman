@@ -9,14 +9,18 @@ import 'package:drift/drift.dart';
 import 'package:niman/src/core/logging.dart';
 import 'package:niman/src/db/dangling_link_store.dart';
 import 'package:niman/src/db/dao.dart';
+import 'package:niman/src/db/index_columns.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_note_content.dart';
 import 'package:niman/src/db/index_scan.dart';
 import 'package:niman/src/db/notes_fts.dart';
+import 'package:niman/src/db/stem_state.dart';
 import 'package:niman/src/links/link_path.dart';
 import 'package:niman/src/links/link_query.dart';
 import 'package:niman/src/links/parser.dart';
 import 'package:niman/src/links/resolver.dart';
+import 'package:niman/src/search/tokens/stem_language.dart';
+import 'package:niman/src/search/tokens/stem_languages.dart';
 import 'package:path/path.dart' as p;
 
 /// A link edge whose target is resolved later than it was parsed: the note
@@ -48,6 +52,20 @@ final class IndexContentStore {
   /// writes are reported to it; whoever finishes a write settles them with
   /// [DanglingLinkStore.flush].
   final DanglingLinkStore dangling;
+
+  /// What the index remembers of the languages its stems were made with.
+  late final StemState stemState = StemState(_db);
+
+  /// The library's languages the notes are read with and stemmed in (#1508);
+  /// none leaves a note without stems unless it names its own language.
+  Set<StemLanguage> get stemLanguages => _stemLanguages;
+  Set<StemLanguage> _stemLanguages = const {};
+  String _signature = '';
+
+  set stemLanguages(Set<StemLanguage> languages) {
+    _stemLanguages = languages;
+    _signature = stemSignature(languages);
+  }
 
   /// How many notes' content rows are written per chunk transaction
   /// (T-M3-09: a big backfill must not hold frames for its whole run).
@@ -375,6 +393,7 @@ final class IndexContentStore {
         columns.body,
       ],
     );
+    await writeStems(row.id, columns);
     // The file stem (and the alias stems) are content-derived too: a
     // v7-era restore has no stems at all, so the content pass rebuilds
     // them instead of relying on the insert path alone.
@@ -384,6 +403,30 @@ final class IndexContentStore {
     await _writeAnchors(row.id, c);
     await writeFields(row.id, fields: c.fields, date: c.date, pinned: c.pinned);
     await _writeLinks(row, c, resolved, pendingLink);
+  }
+
+  /// Rewrites the row of note [noteId] in the stem table to the stems of
+  /// [columns] (none leaves it deleted).
+  ///
+  /// A note read before the languages changed carries the signature it was
+  /// read with: written all the same, and recorded as stale so that the pass
+  /// that makes the stems again makes this note's too.
+  Future<void> writeStems(int noteId, IndexColumns columns) async {
+    await _db.customStatement(
+      'DELETE FROM stems_fts WHERE rowid = ?',
+      <Object?>[noteId],
+    );
+    final stems = columns.stems;
+    if (stems != null) {
+      await _db.customStatement(
+        'INSERT INTO stems_fts (rowid, ${stemsFtsColumns.join(', ')}) '
+        'VALUES (?, ?, ?, ?)',
+        <Object?>[noteId, stems.title, stems.headings, stems.body],
+      );
+    }
+    if (columns.signature != _signature) {
+      await stemState.stale(noteId, _signature);
+    }
   }
 
   /// Rewrites the heading and block-id rows of note [noteId] to match [c]

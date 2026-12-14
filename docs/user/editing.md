@@ -2037,7 +2037,9 @@ and iOS. Everywhere but Android the dictionaries are chosen per library
 (`spellDictionaries`, a list of names in selection order; empty = locale
 default): hunspell dictionaries on Linux, the languages the system offers
 on Windows, macOS and iOS. A word passes when any selected dictionary
-knows it.
+knows it. The same languages are the ones Search finds the other forms of a
+word in (see [search](search.md#other-forms-of-a-word)); changing them makes
+the library's notes be read again for it, in the background.
 
 Every platform with a checker of its own (Linux, Windows, macOS and iOS)
 additionally has a per-library personal dictionary: right-clicking

@@ -22,11 +22,20 @@ import 'package:niman/src/search/saved_search.dart';
 final class OpenLibraryPreferences implements LibraryPreferences {
   /// Settings kept in [_settings]; [_publishEpubLook] and [_publishComicLook]
   /// put the books' and the comics' look on screen once it is written.
-  new(this._settings, this._publishEpubLook, this._publishComicLook);
+  new(
+    this._settings,
+    this._publishEpubLook,
+    this._publishComicLook,
+    this._spellDictionariesChanged,
+  );
 
   final OpenLibrarySettings _settings;
   final Future<void> Function(EpubLook) _publishEpubLook;
   final Future<void> Function(ComicLook) _publishComicLook;
+
+  /// Told the spell-check dictionaries that were just chosen: the stemmers of
+  /// the search index follow them.
+  final Future<void> Function(List<String>) _spellDictionariesChanged;
 
   static const _log = AppLogger(name: 'session');
 
@@ -165,6 +174,7 @@ final class OpenLibraryPreferences implements LibraryPreferences {
       '${names.isEmpty ? 'system' : names.join(', ')}',
     );
     await _settings.edit((c) => c.copyWith(spellDictionaries: names));
+    await _spellDictionariesChanged(names);
   }
 
   /// Which editor the library writes in (default source).

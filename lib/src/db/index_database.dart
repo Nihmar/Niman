@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:niman/src/db/notes_fts.dart';
+import 'package:niman/src/db/stem_state.dart';
 import 'package:niman/src/db/stem_trigrams.dart' as stem_trigrams;
 import 'package:niman/src/db/tag_counts.dart' as tag_counts;
 import 'package:sqlite3/sqlite3.dart' as sqlite3;
@@ -458,6 +459,8 @@ class IndexDatabase extends _$IndexDatabase {
   /// The tables an upgrade drops, dependents before the rows they key on.
   static const List<String> _allTables = [
     'notes_fts',
+    'stems_fts',
+    indexStateTable,
     stem_trigrams.stemTrigramsTable,
     'note_anchors_fts',
     'note_headings',
@@ -473,19 +476,27 @@ class IndexDatabase extends _$IndexDatabase {
     'notes',
   ];
 
+  /// What a new or upgraded file has besides the drift tables: the word
+  /// indexes, the indexes drift cannot say, the counts and the state.
+  static Future<void> _createDerivedTables(DatabaseConnectionUser db) async {
+    await db.customStatement(createNotesFts);
+    await db.customStatement(createStemsFts);
+    await db.customStatement(createIndexState);
+    await db.customStatement(_createAnchorsFts);
+    await db.customStatement(_createRecentIndex);
+    await db.customStatement(_createCreatedIndex);
+    await db.customStatement(_createNameIndex);
+    await db.customStatement(_createPinnedIndex);
+    await db.customStatement(_createTreeIndex);
+    await tag_counts.createTagCounts(db);
+    await stem_trigrams.createStemTrigrams(db);
+  }
+
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
-      await m.database.customStatement(createNotesFts);
-      await m.database.customStatement(_createAnchorsFts);
-      await m.database.customStatement(_createRecentIndex);
-      await m.database.customStatement(_createCreatedIndex);
-      await m.database.customStatement(_createNameIndex);
-      await m.database.customStatement(_createPinnedIndex);
-      await m.database.customStatement(_createTreeIndex);
-      await tag_counts.createTagCounts(m.database);
-      await stem_trigrams.createStemTrigrams(m.database);
+      await _createDerivedTables(m.database);
     },
     // Every row here is derived from the notes on disk, so an upgrade is a
     // wipe and a rescan: the file is emptied and recreated at the new
@@ -498,20 +509,14 @@ class IndexDatabase extends _$IndexDatabase {
         await m.database.customStatement('DROP TABLE IF EXISTS $table');
       }
       await m.createAll();
-      await m.database.customStatement(createNotesFts);
-      await m.database.customStatement(_createAnchorsFts);
-      await m.database.customStatement(_createRecentIndex);
-      await m.database.customStatement(_createCreatedIndex);
-      await m.database.customStatement(_createNameIndex);
-      await m.database.customStatement(_createPinnedIndex);
-      await m.database.customStatement(_createTreeIndex);
-      await tag_counts.createTagCounts(m.database);
-      await stem_trigrams.createStemTrigrams(m.database);
+      await _createDerivedTables(m.database);
     },
     beforeOpen: (details) async {
       // Belt and braces: an index file that predates the FTS table (or
       // lost it) rebuilds it here rather than failing every search.
       await customStatement(createNotesFts);
+      await customStatement(createStemsFts);
+      await customStatement(createIndexState);
       await customStatement(_createAnchorsFts);
       // Dropping the old tables freed their pages but kept them in the
       // file: without this, an index that held every note's text stays

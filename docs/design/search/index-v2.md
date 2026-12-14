@@ -7,9 +7,13 @@ them). This page is the design, and says at each part whether it is built:
 
 - **Built, #1507:** the five weighted columns of `notes_fts`, the weights in
   one place (`lib/src/db/notes_fts.dart`), every reader of the table.
-- **Not wired yet, #1508 and #1509:** the stem table and the CJK bigrams. The
-  libraries they need are written and tested, and wait for the issues that
-  wire them.
+- **Built, #1508:** the stem table, the stems written with each note, the
+  query side (the forms of each word, exact first), the passages and the open
+  of a hit at the form found, the pass that makes the stems again when the
+  library's languages change. What was measured and decided is in
+  [the record](../../records/search-rework.md#word-forms-1508).
+- **Not wired yet, #1509:** the CJK bigrams. The library it needs is written
+  and tested, and waits for the issue that wires it.
 
 What exists in `lib/src/search/tokens/`, each held by tests to SQLite itself:
 
@@ -75,28 +79,46 @@ negligible next to the body.
 
 ### Exact first, and how the two scores meet
 
-A word's hits are ranked by **one statement over the two tables**: the rowids
-of both matches are united and the scores added.
+**As built.** By relevance the exact statement is phase 1's, unchanged. Only
+when it gives fewer notes than the limit are the forms asked, and then for the
+notes it did not give; that second statement fills what is left of the limit.
+Exact is first because it is a statement of its own and not a sort key: every
+note that holds the words as written is before every note that holds a form of
+one of them, whatever the weights say.
+
+The second statement is the sets of rowids described under *The query side*,
+and scores the first 20 000 of them in rowid order with the sum of the two
+tables' weighted `bm25`, then the same signals as the exact ones (recency,
+links):
 
 ```sql
-WITH e  AS (SELECT rowid AS id, bm25(notes_fts, 10, 8, 4, 3, 1) AS s
-            FROM notes_fts WHERE notes_fts MATCH :exact),
-     st AS (SELECT rowid AS id, bm25(stems_fts, 4, 1.5, 0.4) AS s
-            FROM stems_fts WHERE stems_fts MATCH :stem),
-     ids AS (SELECT id FROM e UNION SELECT id FROM st)
-SELECT ids.id FROM ids
-LEFT JOIN e ON e.id = ids.id LEFT JOIN st ON st.id = ids.id
-ORDER BY (e.id IS NULL), COALESCE(e.s, 0) + COALESCE(st.s, 0);
+WITH candidates AS MATERIALIZED (
+       SELECT notes.id AS id FROM (…the sets…) AS found
+       CROSS JOIN notes ON notes.id = found.id
+       WHERE 1 AND notes.id NOT IN (…the notes given…) …filters…
+       ORDER BY notes.id LIMIT 20000),
+     exact AS MATERIALIZED (SELECT rowid AS id, bm25(notes_fts, 10, 8, 4, 3, 1) AS s
+       FROM notes_fts WHERE notes_fts MATCH :exactOr
+       AND rowid <= (SELECT max(id) FROM candidates)
+       AND +rowid IN (SELECT id FROM candidates)),
+     stemmed AS MATERIALIZED (SELECT rowid AS id, bm25(stems_fts, 4, 1.5, 0.4) AS s
+       FROM stems_fts WHERE stems_fts MATCH :stemOr
+       AND rowid <= (SELECT max(id) FROM candidates)
+       AND +rowid IN (SELECT id FROM candidates))
+SELECT candidates.id, COALESCE(exact.s, 0) + COALESCE(stemmed.s, 0) AS score
+FROM candidates LEFT JOIN exact … LEFT JOIN stemmed … ORDER BY score LIMIT :n
 ```
 
-`(e.id IS NULL)` is what makes **an exact word always first**: every note that
-holds the word as written comes before every note that holds only another form
-of it, whatever the weights say. The weights alone nearly do it (the stem of a
-word is weighed at two fifths of its exact column, and a note with the very
-word has both scores); the key promises it for any corpus, and costs one more
-sort key in a statement that already joins. Pinned by
-`test/unit/index_v2_ranking_test.dart` on a small corpus (exact in the title,
-exact in the body, stem in the title, stem in the body: `[3, 1, 4, 2]`).
+By last modified or by name every match counts and nothing is "first": the
+notes that hold a word as written are among the notes of its forms, so one
+statement over the sets, ordered, is the answer.
+
+*The sketch this replaced* was one statement over the two tables with an
+`(e.id IS NULL)` sort key; the form built costs less (the first statement stops
+when the limit is full) and answers by sets, which the sketch could not for a
+query of several words. `test/unit/index_v2_ranking_test.dart` still pins the
+orders of the weights on a small corpus (exact in the title, exact in the body,
+stem in the title, stem in the body: `[3, 1, 4, 2]`).
 
 The stem part is a real `bm25` because the table keeps `detail = full`. (With
 `detail = column`, which would be 14 points smaller, SQLite's `bm25()` is 0 for
@@ -248,32 +270,42 @@ with a Latin text, 1.9 bytes of index to the byte.
 
 ## The query side
 
-A typed word becomes an OR of its exact form, its stems and the stems as words;
-the words are AND-ed as they are today. For `corrono casa` in a library of
-Italian and English (the Italian stems `corr` and `cas`, the English ones
-`corrono` and `casa`), per word, in the exact table and the stem table:
+A typed word is asked of the two tables: the exact one for the word and its
+stems (a note may hold the stem itself as a word), the stem table for the
+stems. For `corrono casa` in a library of Italian and English (the Italian
+stems `corr` and `cas`, the English ones `corrono` and `casa`), per word:
 
 ```
-notes_fts :  {title aliases headings tags body} : ("corrono" OR "corr")
-stems_fts :  ("corr" OR "corrono")
-notes_fts :  {title aliases headings tags body} : ("casa"* OR "cas")
-stems_fts :  ("cas" OR "casa")
+notes_fts :  ("corrono" OR "corr")        stems_fts :  "corr" OR "corrono"
+notes_fts :  ("casa"* OR "cas")           stems_fts :  "cas" OR "casa"
 ```
 
-and the notes of each word are the union of its two matches, the words
-intersected, the rest as ranked above.
+The notes of a word are the union of the rowids its two matches give, and a
+query's notes are the words' sets intersected: **full-text cannot AND across two
+tables in one `MATCH`, so the answer is sets of rowids**, one compound select
+(`stem_queries.dart`): `SELECT id FROM (word 1: exact UNION stems) INTERSECT
+SELECT id FROM (word 2 …)`, the terms with no stem of a branch (a phrase, a
+number) in one `MATCH` of the exact table, the alternatives of an `OR` united.
+The sets come off the indexes in rowid order and the compound select is a
+merge. Asked note by note — `id IN (set)` for each word after the first, which
+asks the full-text table once for each row of the first set — it takes seconds
+at 200 000 notes and is not an option (numbers in the record).
 
 - The **last word** keeps its `*` on the exact columns (type as you grow) and
   is stemmed whole in the stem table, without one: the stem of a half-typed
   word means nothing, and its exact prefix already finds the forms that start
   with it.
-- A stem equal in several languages is asked once.
-- A **quoted phrase** is exact: `notes_fts` alone, the stem table has no
-  positions. It does not find another form of the words.
+- A stem equal in several languages is asked once; a stem equal to the word is
+  left out of the exact table's `OR` and still asked of the stem table.
+- A **quoted phrase** and an **exclusion** are exact: `notes_fts` alone, the
+  stem table has no positions. They do not find another form of the words.
+- A word is stemmed when it is one token with no CJK character, not a number,
+  and no longer than 64 code units.
 - A CJK run is searched in the exact columns alone, by the table above, and
-  AND-ed with the rest of the word.
-- A note with no stem row (over the size bound, or a language with no stemmer)
-  loses only the stem hits.
+  AND-ed with the rest of the word (#1509).
+- A note with no stem row (over 8 MB, or a language with no stemmer) loses only
+  the stem hits.
+- The replace, the retry inside words and Contains are compiled with no stems.
 
 ## Why `note_anchors_fts` stays separate
 
@@ -369,8 +401,8 @@ So **a few minutes on top of a scan whose reads and parses are the larger
 part**, once, and again only when the languages in effect change (the stems of
 a note with no `lang:` depend on the library's, and a contentless table cannot
 rewrite one column: the note is read again). A change of the library's
-languages offers the rescan; the stemmers' algorithm changing is another
-schema bump.
+languages makes the stems again by itself, in the background (built, #1508);
+the stemmers' algorithm changing is another schema bump.
 
 ## What wiring needs
 
@@ -381,9 +413,15 @@ schema bump.
   weights; both now read `notesBm25`, and a test fails a `bm25(` literal
   anywhere else in `lib/`. `note_finder`'s `title : (…)` filter keeps its
   meaning; `replace.dart` matches without ranking and never reads a column.
-- The query compiler of phase 1 emits the expressions above and the ranking
-  statement; `canSearchQuery`'s two-character floor learns that one CJK
-  character is a word.
+- **Done in #1508.** `stems_fts` and the `index_state` table (`notes_fts.dart`,
+  `stem_state.dart`), the stems made where the note is parsed
+  (`IndexColumns`, `differingStemText`), the library's languages
+  (`stem_languages.dart`, `LibraryIndexPasses`), the query compiler and the
+  ranking (`stem_queries.dart`, `stemmed_notes.dart`), the passages
+  (`passage_matcher.dart`) and `SearchPassageReads.openTerms`, the pass
+  (`index_restem.dart`).
+- The query compiler emits the expressions above; `canSearchQuery`'s
+  two-character floor learns that one CJK character is a word (#1509).
 - **Contains and CJK.** The vocabulary engine of #1503/#1504
   (`lib/src/search/vocab/`, on another branch) answers Contains with
   `instr(term, piece)` over the index's terms. Once CJK is indexed as bigrams a
@@ -392,10 +430,10 @@ schema bump.
   CJK Contains piece into its bigram phrase (`cjkMatch`) or fall back to the
   disk scan for it; a piece of one or two characters is still a term (or a
   prefix of one) and works as it is.
-- Tests to write then: the exact-before-stem order over a corpus built for it
-  (done here for the shape; to redo on the real tables); Italian and English
-  forms meeting; a CJK note found by a word inside a sentence; the
-  byte-for-byte index of a mixed note against `unicode61`.
+- Tests: the exact-before-stem order and Italian and English forms meeting are
+  in `test/unit/search_stems_test.dart` (#1508); still to write for #1509: a CJK
+  note found by a word inside a sentence, and the byte-for-byte index of a
+  mixed note against `unicode61`.
 - **A task table for `has:task` (#1529).** The new query language's `has:task`
   needs rows to ask; it should land with this schema bump, so a library is
   rescanned once and not twice.
@@ -404,6 +442,9 @@ schema bump.
 
 ## Open points
 
-- The size bound for stems, 8 MB, and whether the stress note deserves its
-  stems another way.
-- Whether the rescan after a change of languages is offered or automatic.
+- The size bound for stems stays at 8 MB of file (bytes): the stress note is
+  found by its words.
+- The rescan after a change of languages is automatic, in the background,
+  resumable (`index_restem.dart`, `stem_state.dart`); no dialog. It reads every
+  note again and takes about 2.7 ms a note on the measuring machine, a lighter
+  read for it is the way to shorten it.

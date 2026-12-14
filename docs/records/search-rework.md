@@ -408,6 +408,150 @@ The first of the three issues of phase 2 (the index changes once, schema 13 →
   about 66 minutes at this rate, JIT, with the disk of a laptop; that is a
   figure to read as a rate, not measured at that size.
 
+## Word forms (#1508)
+
+A word finds the notes that hold another form of it (`casa` finds `case`),
+after the notes that hold the word itself. The shape is the owner's
+(2026-12-11): a table of its own, `stems_fts(title_stem, headings_stem,
+body_stem)`, only the stems that differ from their word, `detail = full`, no
+prefix index.
+
+**Decisions taken while building it** (the design left them open):
+
+- **Languages.** A note is stemmed in its own `lang:` when it has one — none
+  when that language has no stemmer, not the library's — else in the
+  library's: the spell-check dictionaries of its settings that have a
+  stemmer, and the language of the system when none is chosen, as the
+  spell checker's own default is. A query is stemmed in the library's
+  languages together with the `lang:` values its notes have (a skip scan of
+  `fields_key_value`, kept until the index changes).
+- **Over 8 MB of text, no stem row.** Bytes of the file, not characters: the
+  index reads the bytes of the note and the passages the size of the file, so
+  both say the same thing.
+- **Tokens over 64 code units are not stemmed**: a hash or a run of base64 is
+  no word, and a stemmer's cost grows with its length. Numbers and words with
+  CJK characters have no stem either.
+- **A query word is stemmed only when it is one token.** `re-read` is two
+  tokens and a phrase of the index; it is exact.
+- **The stem equal to the word is still asked of the stem table.** The exact
+  table holds the word, the stem table holds the forms of it: `run` finds
+  `running` because `run` is in `stems_fts`. Only the exact table's `OR "run"`
+  is left out, being the word again.
+- **Exact first is by statement, and by the sets for the rest.** By relevance
+  the exact statement is the one of phase 1, unchanged; the stems are asked
+  only when it gave fewer notes than the limit, excluding the notes it gave —
+  which are all of its matches then — and the second statement fills what
+  is left. By date or by name every match counts, and there is no "first" to
+  keep: the notes with the words as written are in the set of the forms (every
+  word's exact notes are among its forms), so one statement over that set is
+  the answer and the exact one is not run beside it. The decision's wording
+  ("both are needed there") was about the result, which holds.
+- **The AND is per word, across the two tables** (see the numbers below): for
+  each word the rowids of both tables, the words intersected in one compound
+  select, the alternatives of an `OR` united, the filters and exclusions on the
+  notes joined. A phrase and an exclusion go to `notes_fts` alone.
+- **The matches are ranked over the first 20 000 in rowid order**, as a short
+  prefix's are (#1039), for the stem statement always, not only for a short
+  prefix: a word whose forms fill most of a library has more matches than
+  ranking them is worth, and they come after the exact ones anyway. The two
+  `bm25` passes that score the candidates stop at the last candidate's rowid.
+- **The score** of a note found by forms is the sum of the two tables'
+  weighted `bm25` (exact 10, 8, 4, 3, 1; stems 4, 1.5, 0.4), then the same
+  signals as an exact hit has (recency, links), not the closeness of the
+  words: another form is no word to stand beside another.
+- **Passages.** A needle with stems is found in the words of the note whose
+  stem is one of them, stemmed in the note's own language when it names one,
+  else the library's, so a word is marked as a form where the index found it
+  so. The matches of the forms are counted with the exact ones; the forms found
+  (as the note writes them, eight at most) come back with the passages, and
+  opening a hit sends the words typed and those forms to the editor's find.
+  A note over the size the index stems has none.
+- **What is stored.** `index_state` (a small table made with the file) holds
+  `stems_done`, the signature of the stemmers every row was written with,
+  `stems_pending`, the signature a pass is making, and `stems_cursor`. A
+  signature is the sorted codes of the stemmers (`en,it`): adding Russian
+  changes nothing.
+- **The pass.** When the languages change so that the signature does — in
+  settings, or an open that finds them differ — `stems_done` is cleared and
+  the pass is pending from the first note; it reads the notes in id order, as
+  the content pass reads them (progress in the tree's footer), writes the stem
+  rows alone, and moves the cursor in the same transaction as each chunk of
+  200. It is finished by the step that finds no note left, in the same
+  transaction as that look. Interrupted — the library closes, the app is
+  killed — it goes on from its cursor at the next open; a change of languages
+  during a pass starts it again; a note whose read began before the change and
+  is written after it rewinds the cursor to that note. A note changed on disk
+  between the pass's read and its write (the digest differs) is left to its
+  own write. A first index writes every row with the languages in effect and
+  owes no pass. Search answers throughout, with the stems of the notes made so
+  far and the exact words of all.
+- **The retry inside words and "Did you mean…"** are decided by the results
+  of the word search, which now include the notes found by forms: they run
+  after the stems found nothing (the retry) or fewer than three (the
+  suggestions), as they ran after the exact words.
+- **Replace stays exact.** The statements of a replace are compiled with no
+  stems; a note found by a form alone is neither previewed nor rewritten.
+
+**What was measured.**
+
+*How the words meet across the two tables* (`test/perf/search_stems_forms_test.dart`,
+the rows of the two tables of a synthetic index built in SQL; `sun` in the even
+notes and `moon` in the odd ones, the forms of both in a third; `casa` in one note
+of 20 000 and a fifth with its forms; `context` in 60 %):
+
+| query | sets, 1 M notes | sets, 200 000 | chained `IN`, 200 000 |
+|---|---|---|---|
+| `casa` | 40 ms | 36 ms | 8 ms |
+| `zebra casa` | 133 ms | 24 ms | 1 252 ms |
+| `context casa` | 367 ms | 118 ms | 985 ms |
+| `moon casa` | 415 ms | 135 ms | 1 260 ms |
+| `sun moon` (the worst: two words whose notes never meet, the forms in a third) | 641 ms | 180 ms | 4 062 ms |
+
+*Sets* is the form built: each word's two tables as one set of rowids, the words
+intersected, the first 20 000 in rowid order scored in one pass over each
+table. The *chained `IN`* is the first word's set with each other word as
+`id IN (set)`: SQLite asks the full-text table once for each row of the first
+set, as the per-note `NOT EXISTS` and `NEAR` of phase 1 did (35 s at a million
+notes), and it grows with the first set. Without the cap of 20 000 on the
+candidates the same sets took 109 to 1 593 ms at a million notes (the worst
+being `sun moon`): the cap is what keeps the worst case under the bar.
+
+*The queries of the phase-1 perf test with the forms added* (`NIMAN_PERF=1`, one
+million notes, the first page, after a warm-up; the ceiling is 1.5 s):
+
+| query | relevance | modified | name |
+|---|---|---|---|
+| `case` (a fifth of the notes by form) | 118 ms | 72 ms | 68 ms |
+| `casa` | 151 ms | 89 ms | 90 ms |
+| `case #big` | 214 ms | 158 ms | 153 ms |
+| `context case` | 365 ms | 282 ms | 280 ms |
+| `zebra case` | 147 ms | 60 ms | 70 ms |
+| `sun moon` | 699 ms | 524 ms | 557 ms |
+| `moon casa` | 461 ms | 356 ms | 409 ms |
+| `sun OR moon case` | 69 ms | 730 ms | 643 ms |
+| `sun moo` (the word being typed) | 547 ms | 411 ms | 462 ms |
+
+The queries of phase 1 are as they were (`#big context` 637 ms, `-#big
+context` 559 ms, the widest).
+
+*The cost of the stems at indexing time* (`test/perf/index_v2_scan_test.dart`,
+20 000 notes of 2.3 KB, 47.0 MB of text, Italian, the JIT):
+
+| | exact columns only | with the stems of Italian |
+|---|---|---|
+| first scan | 79.7 s (4.0 ms a note) | 100.6 s (5.0 ms a note), +26 % |
+| index file | 95.7 MB | 111.8 MB, +16.8 % |
+| making the stems again for another language | | 54.8 s (2.7 ms a note) |
+
+The pass reads and parses every note again, which is most of its 2.7 ms: at a
+million notes of this size it is some 45 minutes in the background on this
+machine, resumable. A lighter read for it (the frontmatter, the headings and
+the text, with no references or links) is the way to make it shorter, and was
+not built.
+
+**Not tried.** A device, and a library with two languages that mix inside
+notes.
+
 ## Open
 
 - Nothing has been tried on a device: the chips, the Filters menu and the

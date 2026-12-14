@@ -45,3 +45,31 @@ final String createNotesFts =
     "fts5(${notesFtsColumns.join(', ')}, content = '', "
     'contentless_delete = 1, '
     "tokenize = 'unicode61 remove_diacritics 2', prefix = '2 3 4')";
+
+/// The columns of `stems_fts` (#1508): the stems of `title`, `headings` and
+/// `body` — only those that differ from their word, which the exact columns
+/// hold already.
+const List<String> stemsFtsColumns = [
+  'title_stem',
+  'headings_stem',
+  'body_stem',
+];
+
+/// What a stem weighs in each of [stemsFtsColumns]: two fifths of the exact
+/// column it stems, so a note with the word itself, which has both, still
+/// ranks above one that has only another form.
+const List<double> stemsFtsWeights = [4, 1.5, 0.4];
+
+/// The `bm25` expression over `stems_fts`, weighted by [stemsFtsWeights].
+final String stemsBm25 =
+    'bm25(stems_fts, '
+    '${stemsFtsWeights.map((w) => w.toStringAsFixed(1)).join(', ')})';
+
+/// The statement that makes `stems_fts`: contentless like `notes_fts`, with
+/// no prefix index (a stem is looked up whole) and `detail = full`, the
+/// default, because `bm25` of a table without positions is 0 for every row.
+final String createStemsFts =
+    'CREATE VIRTUAL TABLE IF NOT EXISTS stems_fts USING '
+    "fts5(${stemsFtsColumns.join(', ')}, content = '', "
+    'contentless_delete = 1, '
+    "tokenize = 'unicode61 remove_diacritics 2')";

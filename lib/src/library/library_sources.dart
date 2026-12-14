@@ -101,6 +101,7 @@ final class LibrarySources {
             ? null
             : IsolateVocabulary((await locate(root)).path),
         changes: indexChanges,
+        stemLanguages: () => indexer()?.stemLanguages ?? const {},
       );
       _searchSource = source;
     }

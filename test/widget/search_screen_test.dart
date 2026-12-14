@@ -1119,6 +1119,44 @@ void main() {
     expect(at.last, 'a.md|re-read x1');
   });
 
+  // #1508: a note found by another form of the word opens at that form.
+  testWidgets('a hit opens at the forms of the words its note holds', (
+    tester,
+  ) async {
+    source.hits = [_hit('a.md'), _hit('b.md')];
+    source.passageSets['a.md'] = const PassageSet(
+      passages: ['le <mark>case</mark>'],
+      count: 1,
+      atLeast: false,
+      forms: ['case', 'Casa'],
+    );
+    final at = <String>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SearchScreen(
+            controller: session,
+            onOpenNote: opened.add,
+            onOpenHit: (path, terms) => at.add('$path|${terms.join(',')}'),
+            source: source,
+          ),
+        ),
+      ),
+    );
+    await tester.enterText(find.byKey(const Key('search-query')), 'casa');
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('search-hit-a.md')));
+    await tester.pump();
+    await tester.pump();
+    // The word as typed first, the forms the note holds after it, once each.
+    expect(at, ['a.md|casa,case']);
+    // A note with no form is opened at the words alone.
+    await tester.tap(find.byKey(const Key('search-hit-b.md')));
+    await tester.pump();
+    await tester.pump();
+    expect(at.last, 'b.md|casa');
+  });
+
   // #1038: the list on screen while a new query is out is the old one's:
   // it says so, and Enter and the arrows do not act on its rows.
   testWidgets('a pending query marks the old list stale; Enter waits', (

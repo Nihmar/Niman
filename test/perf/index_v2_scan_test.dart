@@ -23,6 +23,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
+import 'package:niman/src/search/tokens/stem_language.dart';
 import 'package:path/path.dart' as p;
 
 final bool _referenceHost = Platform.environment['NIMAN_PERF'] == '1';
@@ -103,14 +104,16 @@ void main() {
     final file = File(p.join(dir.path, 'index.db'));
     final db = IndexDatabase(NativeDatabase(file, setup: indexDatabaseSetup));
     final indexer = Indexer(db);
+    // The library's languages: Italian, as the notes are, unless the run
+    // asks for none (`NIMAN_SCAN_STEMS=0`), the index of before the stems.
+    final stemmed = Platform.environment['NIMAN_SCAN_STEMS'] != '0';
+    if (stemmed) await indexer.setStemLanguages({StemLanguage.italian});
 
     final clock = Stopwatch()..start();
     await indexer.fullScan(library.path);
     final millis = clock.elapsedMilliseconds;
     await db.customStatement('PRAGMA wal_checkpoint(TRUNCATE)');
     final size = file.lengthSync();
-    await db.close();
-
     print(
       '--- $_notes notes, ${_mb(bytes)} MB of text: first scan $millis ms '
       '(${(millis / _notes).toStringAsFixed(1)} ms a note, '
@@ -118,6 +121,21 @@ void main() {
       'index file ${_mb(size)} MB (${(size / bytes).toStringAsFixed(2)} bytes '
       'a byte of text)',
     );
+    // Another language: every note is read again for its stems.
+    var restemMillis = 0;
+    if (stemmed) {
+      expect(await indexer.setStemLanguages({StemLanguage.english}), isTrue);
+      clock
+        ..reset()
+        ..start();
+      await indexer.restemNotes(library.path);
+      restemMillis = clock.elapsedMilliseconds;
+      print(
+        'stems made again in English: $restemMillis ms '
+        '(${(restemMillis / _notes).toStringAsFixed(1)} ms a note)',
+      );
+    }
+    await db.close();
     expect(size, lessThan(bytes * 6), reason: 'the backstop');
     if (_referenceHost) {
       expect(millis / _notes, lessThan(60), reason: 'ms a note');

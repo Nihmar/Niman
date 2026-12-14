@@ -16,10 +16,13 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_move.dart';
 import 'package:niman/src/db/index_note_content.dart';
 import 'package:niman/src/db/index_reconcile.dart';
+import 'package:niman/src/db/index_restem.dart';
 import 'package:niman/src/db/index_scan.dart';
 import 'package:niman/src/db/index_tree.dart';
 import 'package:niman/src/db/read_cancel.dart';
 import 'package:niman/src/frontmatter/parser.dart';
+import 'package:niman/src/search/tokens/stem_language.dart';
+import 'package:niman/src/search/tokens/stem_languages.dart';
 import 'package:path/path.dart' as p;
 
 /// Builds and maintains the notes index so it mirrors the library on disk.
@@ -52,6 +55,35 @@ final class Indexer {
 
   /// The directory-at-a-time full scan (#302).
   late final IndexReconciler _scan = IndexReconciler(_db, _dao, _tree, _store);
+
+  /// The pass that makes the stems of the notes again (#1508).
+  late final IndexRestem _restem = IndexRestem(_db, _tree, _store);
+
+  /// The library's languages the notes are stemmed in: those of its spell
+  /// checker that have a stemmer. A note that names its own language is
+  /// stemmed in that one.
+  Set<StemLanguage> get stemLanguages => _store.stemLanguages;
+
+  /// Sets the languages the notes are read with from now on, and answers
+  /// whether the stems already in the index were made with other stemmers,
+  /// so that [restemNotes] owes a pass. Nothing is owed when the set of
+  /// stemmers is the one the index was stemmed with, or when the index holds
+  /// no note yet.
+  Future<bool> setStemLanguages(Set<StemLanguage> languages) {
+    return _synchronized(() async {
+      _store.stemLanguages = languages;
+      return await _store.stemState.arm(stemSignature(languages));
+    });
+  }
+
+  /// Makes the stems of every note again when [setStemLanguages] said a pass
+  /// is owed, or an earlier pass did not finish: the notes are read as the
+  /// content pass reads them, with [onProgress], and only the stem table is
+  /// written. The index answers searches meanwhile. [stopped] ends the pass
+  /// between two chunks; it resumes where it stopped, at the next call.
+  Future<void> restemNotes(String root, {bool Function()? stopped}) async {
+    await _restem.run(root, step: _synchronized, stopped: stopped);
+  }
 
   /// The DAO over the same database, exposed for read-side callers.
   NoteDao get dao => _dao;

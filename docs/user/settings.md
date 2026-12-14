@@ -139,7 +139,7 @@ sync) in `.niman/settings.json`.
 | `frontmatterPanel` | true | Whether a note's frontmatter is drawn as the properties panel above it (**Settings → Editor → Properties panel**): closed until it is opened, away while the note is scrolled past its head. Off, a note is its own text everywhere (see [frontmatter](organization.md)) |
 | `lintRulesOff` | [] | The #72 rules on by default turned off, by id (`tight-lists`, `task-marker`, `list-spacing`, `closing-fence`, `fence-language`, `join-wrapped-items`, `join-paragraph-lines`, `split-paragraph-lines`), chosen in **Settings → Editor → Markdown rules**; a rule added in a later build runs, or not, as it ships |
 | `lintRulesOn` | [] | The #72 rules off by default turned on, by id (`hard-breaks-as-paragraphs`), chosen in the same place |
-| `spellDictionaries` | [] (= locale default) | Spellcheck dictionaries, selection order: hunspell's on Linux, the system's languages (`it-IT`) on Windows, macOS and iOS |
+| `spellDictionaries` | [] (= locale default) | Spellcheck dictionaries, selection order: hunspell's on Linux, the system's languages (`it-IT`) on Windows, macOS and iOS. They are also the languages whose [other forms of a word](search.md#other-forms-of-a-word) Search finds |
 | `reminderShowTokens` | false | Keep `+`/`@`/`#` markers in reminder notifications |
 | `journalFolder` | `Journal` | Where the [journal](journal.md)'s entries go (empty = the root) |
 | `journalEntryName` | `YYYY/MM/YYYY-MM-DD` | An entry's name: `YYYY` `MM` `M` `DD` `D`, `/` for a folder, `'quoted'` text |

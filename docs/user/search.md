@@ -135,6 +135,17 @@ it is looser than the space: `sea hotel OR mountain hut` finds the notes with
 *sea* and *hotel*, or *mountain* and *hut*. There are no parentheses, and `|`
 is not an operator.
 
+**Other forms of a word.** A word also finds the notes that hold another form
+of it: `casa` finds a note that says `case`, `running` one that says `runs`.
+The notes with the word itself come first, then the ones that hold only
+another form. Every word of the query has to be in the note, as itself or as
+one of its forms: `gatto casa` finds a note with `gatti` and `casa` too. The
+word still being typed goes on matching the words that start with it. A
+phrase in quotes and a word left out with `-` are exact, and so is Replace:
+it never touches a note for a form of the word. A result found by another form
+shows that form marked under its title, counts it, and opens the note at it.
+See [the languages](#the-languages-of-the-forms) for which forms are found.
+
 **Tags.** `#work` finds the notes with the tag `work`, in the frontmatter or
 in the text. The tag is exact: `#work` does not find `#work/plans`. A hash
 followed by no letter (`#1502`) is text.
@@ -221,6 +232,25 @@ one more notes hold. The corrected query still finds the notes that write the
 word with its accents and capitals, because a search folds both the same way;
 only the line shows the folded form. The next key you type takes the line
 away.
+
+## The languages of the forms
+
+Forms are found in Italian, English, French, German, Spanish and Portuguese.
+A note is read in the language it says it is written in (its `lang:` property,
+`lang: en`), and a note that says none in the library's languages: the
+spell-check dictionaries chosen in **Settings → Editor**, or the language of
+the system when none is chosen. A note in a language without forms (`lang: ru`)
+is found by the words it holds. A word you type is looked for in the library's
+languages and in the languages its notes say, so an English note in an Italian
+library is found by the forms of its English words.
+
+The forms are made when a note is read into the index, so a change of the
+spell-check dictionaries that changes the languages with forms has every note
+read again, in the background: the tree's footer counts them as it does for a
+first index, and Search keeps answering, with the forms of the notes read so
+far. Closed or interrupted, it goes on at the next start. Adding a language
+with no forms (Russian) changes nothing. A note of more than 8 MB is found by
+its words alone.
 
 ## Search in a folder
 
@@ -357,6 +387,8 @@ With words in the box the best match comes first. What counts, from the most:
 - a note whose whole title, file name or alias is what you typed goes first,
   whatever its text says (accents, capitals and dashes aside: `caffe del
   mattino` is `Caffè-del-mattino`);
+- the notes that hold your words come before the ones that hold only another
+  form of them;
 - a word counts by where it stands: in the title ten times what it counts in
   the text, in an alias eight, in a heading four, in a tag three; and a rare
   word counts more than a common one;
@@ -379,4 +411,5 @@ exempt: `#a` and `x:1` run.
 A word of one to four letters matches a very large part of a big library, so
 the best of its matches are found among the first 20,000 the index gives. A
 longer word, or a word with a filter that narrows it, is ranked over every
-match.
+match. The notes found by another form of a word are always ranked among the
+first 20,000 of them.

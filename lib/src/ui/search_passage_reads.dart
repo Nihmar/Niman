@@ -50,6 +50,21 @@ final class SearchPassageReads {
     return _reads.putIfAbsent(hit.path, () => source.passages(hit, needles));
   }
 
+  /// The words to open the note of [hit] at: [terms], and the forms of them
+  /// the note holds (#1508) — a note found by `casa` may only say `case`, and
+  /// the words as typed would find nothing in it. The read is the row's own,
+  /// started if the row was never built.
+  Future<List<String>> openTerms(SearchHit hit, List<String> terms) async {
+    final forms = (await of(hit))?.forms ?? const <String>[];
+    if (forms.isEmpty) return terms;
+    final known = {for (final term in terms) term.toLowerCase()};
+    return [
+      ...terms,
+      for (final form in forms)
+        if (known.add(form.toLowerCase())) form,
+    ];
+  }
+
   /// Forgets what was read, for notes that have been rewritten.
   void forget() => _reads.clear();
 

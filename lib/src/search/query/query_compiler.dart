@@ -11,8 +11,14 @@ library;
 
 import 'package:niman/src/db/notes_fts.dart';
 import 'package:niman/src/search/query/query_filter_sql.dart';
+import 'package:niman/src/search/query/query_stems.dart';
 import 'package:niman/src/search/query/search_order.dart';
 import 'package:niman/src/search/query/search_query.dart';
+import 'package:niman/src/search/query/stem_queries.dart';
+import 'package:niman/src/search/query/stem_term.dart';
+import 'package:niman/src/search/query/word_expression.dart';
+
+export 'package:niman/src/search/query/word_expression.dart';
 
 /// A statement and the values it binds, in the order `?1`, `?2`, … name them.
 typedef QueryStatement = ({String sql, List<Object?> args});
@@ -30,11 +36,6 @@ const int nearWords = 10;
 /// matches.
 const int shortPrefixLength = 4;
 
-/// [text] as a quoted full-text phrase, the quotes in it doubled, so that no
-/// character of it is syntax; with [prefix] the words it starts too.
-String wordExpression(String text, {bool prefix = false}) =>
-    '"${text.replaceAll('"', '""')}"${prefix ? '*' : ''}';
-
 /// Compiles [query] into the statements that answer it.
 ///
 /// [folders] maps the folders typed in `in:` to the paths they name in the
@@ -47,18 +48,25 @@ String wordExpression(String text, {bool prefix = false}) =>
 /// answered from the index's terms, `vocab/contains_expander.dart`). It is
 /// never made from typed text: the terms in it are quoted by whoever built
 /// it. A query that has words of its own ignores its words then.
+///
+/// With [stems], each word of the query is also asked of the index as the
+/// stems it has in those languages (#1508); [CompiledQuery.stemmed] has the
+/// statements for it, and every other statement keeps to the words as written.
 CompiledQuery compileQuery(
   SearchQuery query, {
   Map<String, List<String>> folders = const {},
   String? wordsExpression,
-}) => CompiledQuery._(query, folders, wordsExpression);
+  QueryStems? stems,
+}) => CompiledQuery._(query, folders, wordsExpression, stems);
 
 /// A query ready to run: the full-text expression and the statements built
 /// over it.
 final class CompiledQuery {
-  new _(this.query, this._folders, String? words)
+  new _(this.query, this._folders, String? words, this._stems)
     : _raw = words != null,
       match = _match(query, words);
+
+  final QueryStems? _stems;
 
   final bool _raw;
 
@@ -70,6 +78,20 @@ final class CompiledQuery {
   /// The full-text expression of its words and what it leaves out, or null
   /// for a query of filters.
   final String? match;
+
+  /// The statements for the notes that hold a form of each word, or null when
+  /// the query has no word with a stem (#1508).
+  late final StemQueries? stemmed = _stemmed();
+
+  StemQueries? _stemmed() {
+    final stems = _stems;
+    // An expression the engine built is a list of whole terms.
+    if (_raw || stems == null || match == null) return null;
+    final terms = stemTermsOf(query, stems);
+    return terms == null
+        ? null
+        : StemQueries(terms, (args) => _where(args, excludes: true));
+  }
 
   /// Whether the last word is a prefix of at most [shortPrefixLength]
   /// characters: the case whose matches are most of the library, which the
@@ -188,6 +210,12 @@ final class CompiledQuery {
       args: args.values,
     );
   }
+
+  /// The notes that hold a form of each word, in [order], at most [limit]:
+  /// what by date or by name stands for [ordered] when the query has stems
+  /// ([stemmed]), the notes with the words as written among them.
+  QueryStatement stemmedOrdered(SearchOrder order, {required int limit}) =>
+      stemmed!.ordered(_hitColumns, _by(order).sql, limit: limit);
 
   static String _upTo(int? upTo, SqlArgs args) =>
       upTo == null ? '' : ' AND notes_fts.rowid <= ${args.add(upTo)}';
