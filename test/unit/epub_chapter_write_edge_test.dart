@@ -375,4 +375,27 @@ void main() {
       expect(result.xhtml, contains('<p></p>'));
     });
   });
+
+  group('blocks of another kind are not the same block', () {
+    test('a paragraph that goes and a table that comes', () {
+      final book = chapterOf(
+        page('<p>uno due tre</p><p>onda la luce</p><p>fine</p>'),
+      );
+      final result = writeChecked(
+        book,
+        'uno due tre\n\n| onda | luce |\n| --- | --- |\n| a | b |\n\nfine',
+      );
+      expect(result.xhtml, contains('<table>'));
+      expect(result.xhtml, isNot(contains('<p></p>')));
+    });
+
+    test('text that was no element made a heading is a heading added', () {
+      final book = chapterOf(page('<div>uno</div>testo libero<div>due</div>'));
+      final result = writeChecked(
+        book,
+        book.markdown.replaceFirst('testo libero', '## testo libero'),
+      );
+      expect(result.xhtml, contains('<h2>testo libero</h2>'));
+    });
+  });
 }

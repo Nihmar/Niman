@@ -77,7 +77,7 @@ Pairing pairDocuments(
       pairing.moved.add(n);
       continue;
     }
-    if (!_join(pairing, o, n)) continue;
+    if (!_alike(o, n) || !_join(pairing, o, n)) continue;
     pairing.oldOfNew[n] = o;
     pairing.newOfOld[o] = n;
   }
@@ -94,6 +94,16 @@ Pairing pairDocuments(
     }
   }
   return pairing;
+}
+
+/// Whether [n] can be [o] changed: the same kind of block, or a paragraph
+/// and a heading, which are one element renamed.
+bool _alike(MdLeaf o, MdLeaf n) {
+  if (o.kind == n.kind) return true;
+  final words = {MdKind.paragraph, MdKind.heading};
+  return words.contains(o.kind) &&
+      words.contains(n.kind) &&
+      o.site?.element != null;
 }
 
 List<MdBox> _chain(MdLeaf leaf) {
