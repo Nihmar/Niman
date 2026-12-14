@@ -40,6 +40,7 @@ import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/library_tree.dart';
 import 'package:niman/src/library/new_item_folder.dart';
+import 'package:niman/src/library/note_op_seams.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/library/note_relocation.dart';
 import 'package:niman/src/library/note_rewrites.dart';
@@ -2038,6 +2039,18 @@ final class FakeLibrarySession
     final root = _root;
     if (root != null) File(p.join(root, path)).writeAsBytesSync(bytes);
     _bump();
+  }
+
+  @override
+  Future<FileReplacement> replaceFileWith(
+    String path,
+    File temp, {
+    DiskStamp? unchanged,
+  }) async {
+    final trashed = _trashEnabled;
+    await replaceFile(path, temp.readAsBytesSync());
+    temp.deleteSync();
+    return (trashed: trashed, stamp: null);
   }
 
   @override
