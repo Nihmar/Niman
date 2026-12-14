@@ -47,11 +47,17 @@ extension OpdsXmlElement on XmlElement {
       // An attribute with no prefix has no namespace, whatever the default
       // namespace of its element is.
       if (attribute.name.prefix == null ||
-          (namespace != null && attribute.name.namespaceUri == namespace)) {
+          (namespace != null && _sameNamespace(attribute, namespace))) {
         return attribute.value;
       }
     }
     return null;
+  }
+
+  static bool _sameNamespace(XmlAttribute attribute, String namespace) {
+    final uri = attribute.name.namespaceUri;
+    return uri == namespace ||
+        (namespace == OpdsNamespaces.opds && uri == OpdsNamespaces.opdsLegacy);
   }
 
   static bool _in(XmlElement e, List<String> namespaces) {
