@@ -51,4 +51,28 @@ void main() {
     expect(read, lessThan(measured ? readBar : readBar * 10));
     expect(write, lessThan(measured ? writeBar : writeBar * 10));
   });
+
+  test('a megabyte with hundreds of blocks added and taken out', () {
+    final body = StringBuffer();
+    for (var i = 0; i < 5000; i++) {
+      body.write(
+        '<p class="indent" id="a$i">Paragrafo $i del capitolo, con '
+        '<i class="c3">enfasi</i> e un po&#8217; di testo <b>qualsiasi</b> che '
+        'segue, abbastanza lungo da riempire una riga oltre.</p>\n',
+      );
+    }
+    final source = chapterOf(page(body.toString()));
+    final blocks = source.markdown.split('\n\n');
+    final edited = <String>[];
+    for (final (i, block) in blocks.indexed) {
+      if (i % 10 == 3) continue;
+      edited.add(i % 10 == 7 ? '$block\n\nNuovo blocco dopo il $i.' : block);
+    }
+    final clock = Stopwatch()..start();
+    final result = writeBackChapter(source, edited.join('\n\n'));
+    final write = clock.elapsedMilliseconds;
+    print('${result.changes.length} blocks added and taken out: $write ms');
+    expect(result.changes, hasLength(1000));
+    expect(write, lessThan(measured ? 4000 : 40000));
+  });
 }

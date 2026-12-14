@@ -161,17 +161,19 @@ void _emit(WriteContext c, List<_Gone> all) {
     kept.add(range);
   }
   final notes = c.source.notes!.definitions.values.toSet();
+  final named = [
+    for (final e in c.markup.elements)
+      if (e.id.isNotEmpty && !notes.contains(e)) e,
+  ];
+  final homes = _homes(c);
   for (final range in kept) {
     _checkNeighbours(c, range);
-    final ids = [
-      for (final e in c.markup.elements)
-        if (e.start >= range.start &&
-            e.end <= range.end &&
-            e.id.isNotEmpty &&
-            !notes.contains(e))
-          e.id,
-    ];
-    final home = ids.isEmpty ? null : _home(c, range.start, range.end);
+    final ids = <String>[];
+    for (var i = _firstAt(named, range.start); i < named.length; i++) {
+      if (named[i].start >= range.end) break;
+      if (named[i].end <= range.end) ids.add(named[i].id);
+    }
+    final home = ids.isEmpty ? null : _home(homes, range.start, range.end);
     if (ids.isNotEmpty && home == null) {
       c.splices.replace(range.start, range.end, _anchors(ids));
       continue;
@@ -184,27 +186,53 @@ void _emit(WriteContext c, List<_Gone> all) {
 String _anchors(List<String> ids) =>
     [for (final id in ids) '<a id="${escapeAttribute(id)}"/>'].join();
 
+/// The first of [elements], in order of where they start, that starts at or
+/// after [offset].
+int _firstAt(List<XEl> elements, int offset) {
+  var lo = 0;
+  var hi = elements.length;
+  while (lo < hi) {
+    final mid = (lo + hi) >> 1;
+    if (elements[mid].start < offset) {
+      lo = mid + 1;
+    } else {
+      hi = mid;
+    }
+  }
+  return lo;
+}
+
+/// The blocks that stay and can take an id in, in order.
+List<Site> _homes(WriteContext c) => [
+  for (final leaf in c.old.leaves)
+    if (leaf.site case final site?
+        when site.element != null &&
+            c.pairing.newOfOld[leaf] != null &&
+            (site.kind == SiteKind.paragraph ||
+                site.kind == SiteKind.heading ||
+                site.kind == SiteKind.item ||
+                site.kind == SiteKind.note))
+      site,
+];
+
 /// Where the ids of a block taken out go: the start of the words of the next
 /// block that stays, else of the one before.
-int? _home(WriteContext c, int start, int end) {
-  Site? before;
-  for (final leaf in c.old.leaves) {
-    final site = leaf.site;
-    if (site == null ||
-        site.element == null ||
-        c.pairing.newOfOld[leaf] == null) {
-      continue;
+int? _home(List<Site> homes, int start, int end) {
+  var lo = 0;
+  var hi = homes.length;
+  while (lo < hi) {
+    final mid = (lo + hi) >> 1;
+    if (homes[mid].start < end) {
+      lo = mid + 1;
+    } else {
+      hi = mid;
     }
-    if (site.kind == SiteKind.table ||
-        site.kind == SiteKind.code ||
-        site.kind == SiteKind.rule ||
-        site.kind == SiteKind.other) {
-      continue;
-    }
-    if (site.start >= end) return site.contentStart;
-    if (site.end <= start) before = site;
   }
-  return before?.contentStart;
+  if (lo < homes.length) return homes[lo].contentStart;
+  for (var i = homes.length - 1; i >= 0; i--) {
+    if (homes[i].end <= start) return homes[i].contentStart;
+  }
+  return null;
 }
 
 /// Taking a block out must not run the text on either side of it into one
