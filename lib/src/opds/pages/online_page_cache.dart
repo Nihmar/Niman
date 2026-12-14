@@ -54,9 +54,10 @@ final class OnlinePageCache {
 ///
 /// A page is kept for the width it was fetched at, which a server that can
 /// scale answers by. One kept at a width at least as great as the width asked
-/// for serves it: the decode brings it down. Which widths are kept is known
-/// from this run's own writes and reads; a page kept in an earlier run is
-/// found at the width it is asked for.
+/// for serves it: the decode brings it down. Which widths are kept is learnt
+/// from the folder when the comic is opened ([learn]) and kept up to date by
+/// this run's writes and reads, so a page kept in an earlier run, at the width
+/// of another window or another way up of the phone, is found all the same.
 final class OnlinePageStore {
   new _(this._files, this._prefix);
 
@@ -69,6 +70,48 @@ final class OnlinePageStore {
   static const int unbounded = 0;
 
   String _key(int page, int width) => '$_prefix$page.$width';
+
+  /// Learns which pages are kept, and at which widths, from the folder: a walk
+  /// on a background isolate by this comic's prefix. Nothing throws; a folder
+  /// that cannot be listed is a comic with nothing kept.
+  Future<void> learn() async {
+    final List<String> names;
+    try {
+      names = await _files.keysWithPrefix(_prefix);
+    } on Object {
+      return;
+    }
+    for (final name in names) {
+      final parts = name.substring(_prefix.length).split('.');
+      if (parts.length != 2) continue;
+      final page = int.tryParse(parts[0]);
+      final width = int.tryParse(parts[1]);
+      if (page == null || width == null) continue;
+      _widths.putIfAbsent(page, () => {}).add(width);
+    }
+  }
+
+  /// Whether any width of page [page] is kept.
+  bool holds(int page) => _widths[page]?.isNotEmpty ?? false;
+
+  /// The widest picture kept of page [page], the unbounded one before any
+  /// other, or null when none is.
+  Future<Uint8List?> readWidest(int page) async {
+    final kept = _widths[page];
+    if (kept == null) return null;
+    final order = [...kept]
+      ..sort((a, b) {
+        if (a == unbounded) return b == unbounded ? 0 : -1;
+        if (b == unbounded) return 1;
+        return b.compareTo(a);
+      });
+    for (final candidate in order) {
+      final bytes = await _files.read(_key(page, candidate));
+      if (bytes != null) return bytes;
+      kept.remove(candidate);
+    }
+    return null;
+  }
 
   /// The bytes kept for page [page] that serve [width], or null.
   Future<Uint8List?> read(int page, int width) async {

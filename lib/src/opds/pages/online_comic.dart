@@ -9,6 +9,7 @@ import 'package:niman/src/comic/comic_info.dart';
 import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/comic/picture_size.dart';
 import 'package:niman/src/core/logging.dart';
+import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/opds_failure.dart';
 import 'package:niman/src/opds/opds_page_stream.dart';
 import 'package:niman/src/opds/pages/online_page_cache.dart';
@@ -27,6 +28,12 @@ typedef PageDownload = Future<Uint8List> Function(Uri url);
 /// there is fetched a few at a time, the page being read first; two asks for
 /// the same page — at the same width — share one fetch; a page that arrives is
 /// checked to be a picture, its size is learnt, and it is kept.
+///
+/// A page that cannot be had at the width asked — the network is down, the
+/// account refused — is given at the widest width kept, when one is: the page
+/// the reader is looking at is not taken away because a zoom asked for more.
+/// Such a picture [standsIn] for the one asked for, which is tried again at
+/// the next ask.
 final class OnlineComic implements ComicSource {
   /// The comic [pages], kept in [store] and fetched with [download], by
   /// [fetcher]. [onClosed] is told when it is closed.
@@ -35,6 +42,8 @@ final class OnlineComic implements ComicSource {
     required this.store,
     required this.download,
     required this.fetcher,
+    required this.catalog,
+    this.epoch = _always,
     this.onClosed,
   }) : id = nextComicSourceId(),
        _sizes = ValueNotifier([
@@ -42,6 +51,8 @@ final class OnlineComic implements ComicSource {
        ]);
 
   static const AppLogger _log = AppLogger(name: 'opds-pages');
+
+  static int _always() => 0;
 
   /// Where the pages are.
   final OnlinePages pages;
@@ -55,6 +66,13 @@ final class OnlineComic implements ComicSource {
   /// What fetches the pages a few at a time.
   final PageFetcher fetcher;
 
+  /// The catalog it was opened from, as it was then: its address and user.
+  final Catalog catalog;
+
+  /// Which way into the catalog is current: it changes when the account does,
+  /// and a page whose fetch began under another is not kept.
+  final int Function() epoch;
+
   /// Told once, when the comic is closed.
   final void Function(OnlineComic comic)? onClosed;
 
@@ -64,6 +82,7 @@ final class OnlineComic implements ComicSource {
   final ValueNotifier<List<PictureSize?>> _sizes;
   final Map<(int, int), Future<Uint8List>> _asked = {};
   final Set<Future<void>> _keeping = {};
+  final Set<(int, int)> _standIns = {};
   bool _closed = false;
 
   @override
@@ -118,16 +137,32 @@ final class OnlineComic implements ComicSource {
     });
   }
 
+  @override
+  bool standsIn(int index, {int width = 0}) =>
+      _standIns.contains((index, _widthFor(width)));
+
   Future<Uint8List> _get(int index, int width) async {
     final kept = await store.read(index, width);
     if (_closed) throw StateError('the comic is closed');
     if (kept != null) return kept;
-    final bytes = await fetcher.run(index, () => _fetch(index, width));
+    final Uint8List bytes;
+    try {
+      bytes = await fetcher.run(index, () => _fetch(index, width));
+    } on OpdsFailure {
+      // The page on screen stays: a narrower picture of it is kept.
+      final narrower = await store.readWidest(index);
+      if (_closed) throw StateError('the comic is closed');
+      if (narrower == null) rethrow;
+      _standIns.add((index, width));
+      return narrower;
+    }
     if (_closed) throw StateError('the comic is closed');
+    _standIns.remove((index, width));
     return bytes;
   }
 
   Future<Uint8List> _fetch(int index, int width) async {
+    final began = epoch();
     final bytes = await download(pages.urlOf(index, maxWidth: width));
     final size = pictureSizeOf(bytes);
     if (size == null) {
@@ -136,6 +171,8 @@ final class OnlineComic implements ComicSource {
       throw const OpdsProtocolFailure('the catalog did not send a picture');
     }
     learnSize(index, size);
+    // The account changed while it came: nothing of the old one is kept.
+    if (epoch() != began) return bytes;
     final keeping = store.write(index, width, bytes).catchError((Object error) {
       // Not kept, and read again from the catalog next time.
       _log.warning('page ${index + 1} was not kept: ${error.runtimeType}');

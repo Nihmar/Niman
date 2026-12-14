@@ -38,9 +38,10 @@ import 'package:niman/src/ui/window_controller.dart';
 /// library, since the pane is not given any.
 ///
 /// The engine that fetches the pages is [books]', the library's. When the
-/// library closes or another is opened, the catalog is removed or its feature
-/// is turned off, the screen goes: it never reads on with an engine that was
-/// disposed.
+/// library closes or another is opened, the catalog is removed, its address or
+/// its user changes, or its feature is turned off, the screen goes: it never
+/// reads on with an engine that was disposed, nor with a user's pages under
+/// another's. A new password or certificate does not close it.
 final class OnlineComicScreen extends ConsumerStatefulWidget {
   /// The screen for [entry] of [catalog] in [session]'s library, whose
   /// engine is [books].
@@ -107,12 +108,20 @@ final class _OnlineComicScreenState extends ConsumerState<OnlineComicScreen> {
     super.dispose();
   }
 
-  /// Goes when what the screen reads from is gone.
+  /// Goes when what the screen reads from is gone: the library, the catalog,
+  /// the feature, or the catalog's address or user — the sync brought
+  /// another —, which is another catalog to read from. A password or a
+  /// certificate that changed is the same one: the reading goes on, with the
+  /// account of now.
   void _check() {
     if (_closing || !mounted) return;
+    final current = _catalogs.byId(widget.catalog.id);
     final gone =
         _catalogs.loaded &&
-        (!_catalogs.enabled || _catalogs.byId(widget.catalog.id) == null);
+        (!_catalogs.enabled ||
+            current == null ||
+            current.url != widget.catalog.url ||
+            current.user != widget.catalog.user);
     final replaced = !identical(_catalogs.books, widget.books);
     if (gone || replaced) {
       _closing = true;

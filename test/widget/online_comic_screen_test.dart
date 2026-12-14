@@ -15,6 +15,7 @@ import 'package:niman/src/comic/comic_look.dart';
 import 'package:niman/src/comic/comic_looks.dart';
 import 'package:niman/src/comic/comic_options.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
+import 'package:niman/src/opds/opds_credentials.dart';
 import 'package:niman/src/opds/opds_entry.dart';
 import 'package:niman/src/opds/opds_entry_kind.dart';
 import 'package:niman/src/opds/opds_page_stream.dart';
@@ -70,13 +71,27 @@ void main() {
     WidgetTester tester, {
     Size size = const Size(360, 800),
     int pages = 6,
+    String user = '',
+    String? password,
   }) async {
-    server = (await tester.runAsync(() => FakePageServer.start(pages: pages)))!;
+    server = (await tester.runAsync(
+      () => FakePageServer.start(
+        pages: pages,
+        account: user.isEmpty
+            ? null
+            : OpdsCredentials(username: user, password: password!).basicHeader,
+      ),
+    ))!;
     addTearDown(() => tester.runAsync(server.close));
     fx = (await tester.runAsync(ShelfFixture.open))!;
     addTearDown(() => tester.runAsync(fx.dispose));
     catalog = (await tester.runAsync(
-      () => fx.addCatalog('Comics', url: server.catalog.toString()),
+      () => fx.addCatalog(
+        'Comics',
+        url: server.catalog.toString(),
+        user: user,
+        password: password,
+      ),
     ))!;
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -152,9 +167,14 @@ void main() {
     // The engine closes its connections, whose idle timers were made under
     // the test's clock.
     fx.books.dispose();
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 100)),
-    );
+    // What was on its way ends as the connections close, each end a real
+    // event and then a turn of the test's clock.
+    for (var i = 0; i < 5; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+      await tester.pump();
+    }
   }
 
   String key() => onlineComicKey(catalog.id, 'urn:comic:1');
@@ -292,6 +312,61 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(OnlineComicScreen), findsNothing);
       expect(tester.takeException(), isNull);
+      await leave(tester);
+    });
+
+    testWidgets('a catalog that has another user now goes with its reader', (
+      tester,
+    ) async {
+      await boot(tester, user: 'reader', password: 'old');
+      await read(tester);
+      await tester.runAsync(
+        () => fx.service.update(catalog.id, user: 'someone-else'),
+      );
+      await until(
+        tester,
+        () => find.byType(OnlineComicScreen).evaluate().isEmpty,
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('shelf'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await leave(tester);
+    });
+
+    testWidgets('a new password does not close it: it reads on with it', (
+      tester,
+    ) async {
+      await boot(tester, user: 'reader', password: 'old');
+      await read(tester);
+      const next = OpdsCredentials(username: 'reader', password: 'new');
+      server.account = next.basicHeader;
+      final before = server.asked.length;
+      await tester.runAsync(
+        () => fx.service.update(catalog.id, password: 'new'),
+      );
+      // Past the pages the views asked for ahead, so that one is fetched.
+      for (var turn = 0; turn < 3; turn++) {
+        await tester.tapAt(const Offset(350, 400));
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pump(const Duration(milliseconds: 400));
+      }
+      // The challenge first, then the page with the password of now.
+      await until(
+        tester,
+        () => server.asked.any(
+          (r) => r.page == 3 && r.authorization == next.basicHeader,
+        ),
+      );
+      expect(find.byType(OnlineComicScreen), findsOneWidget);
+      expect(
+        [
+          for (final r in server.asked.skip(before))
+            if (r.authorization != null) r.authorization,
+        ],
+        everyElement(next.basicHeader),
+        reason: 'the old password was not sent again',
+      );
+      expect(find.byKey(const Key('comic-page-failure')), findsNothing);
       await leave(tester);
     });
 

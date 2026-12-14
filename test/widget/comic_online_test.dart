@@ -43,6 +43,8 @@ void main() {
       BoundedFolderCache(Directory(p.join(dir.path, 'p'))),
     ),
     accessOf: (_) async => access,
+    catalogOf: (_) async =>
+        Catalog(id: 'c1', name: 'comics', url: server.catalog.toString()),
   );
 
   setUp(() async {

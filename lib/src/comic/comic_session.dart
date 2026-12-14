@@ -173,6 +173,9 @@ final class ComicSession implements ComicSource {
     return completer.future;
   }
 
+  @override
+  bool standsIn(int index, {int width = 0}) => false;
+
   /// Of the pages asked for and not yet served, those are served first, and
   /// after them the newest asked for, so a page the reader has moved past
   /// does not hold up the one they have reached.

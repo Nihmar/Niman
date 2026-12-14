@@ -448,6 +448,14 @@ void main() {
       expect(cached(), contains('y.3'));
     });
 
+    test('lists the keys of one prefix', () async {
+      await put('x.1', 10);
+      await put('x.2', 10);
+      await put('y.1', 10);
+      expect(await cache.keysWithPrefix('x.'), unorderedEquals(['x.1', 'x.2']));
+      expect(await cache.keysWithPrefix('z.'), isEmpty);
+    });
+
     test('names a thumbnail by the hash of its address', () {
       final key = thumbnailKeyOf(Uri.parse('https://x.org/a.jpg'));
       expect(key, hasLength(64));

@@ -62,6 +62,12 @@ List<File> _files(String path) {
   return files;
 }
 
+/// The names of the files of [path] that start with [prefix].
+List<String> namesWithPrefix(String path, String prefix) => [
+  for (final file in _files(path))
+    if (p.basename(file.path).startsWith(prefix)) p.basename(file.path),
+];
+
 /// Deletes the files of [path] whose name starts with [prefix]; answers how
 /// many bytes that freed.
 int removePrefixed(String path, String prefix) {

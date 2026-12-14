@@ -22,9 +22,12 @@ import 'package:niman/src/opds/opds_page_stream.dart';
 import 'package:niman/src/opds/pages/online_comic.dart';
 import 'package:niman/src/opds/pages/online_comics.dart';
 import 'package:niman/src/opds/pages/online_page_cache.dart';
+import 'package:niman/src/opds/pages/online_pages.dart';
+import 'package:niman/src/opds/pages/page_fetcher.dart';
 import 'package:niman/src/ui/comic_page_failure.dart';
 import 'package:path/path.dart' as p;
 
+import '../fakes/comic_builder.dart';
 import '../fakes/fake_opds_server.dart';
 import '../fakes/fake_page_server.dart';
 
@@ -38,9 +41,14 @@ void main() {
   late CatalogAccess access;
   final opened = <OnlineComic>[];
 
+  /// What the catalogs are now, by id: the last each was opened as, until a
+  /// test changes one.
+  final now = <String, Catalog?>{};
+
   OnlineComics freshEngine({Duration? timeout}) => OnlineComics(
     cache: OnlinePageCache(BoundedFolderCache(pages)),
     accessOf: (_) async => access,
+    catalogOf: (id) async => now[id],
     timeout: timeout ?? const Duration(seconds: 20),
   );
 
@@ -60,7 +68,15 @@ void main() {
     }
     opened.clear();
     await server.close();
-    await dir.delete(recursive: true);
+    // A drop of a catalog's pages may still be walking the folder.
+    for (var i = 0; i < 100; i++) {
+      try {
+        await dir.delete(recursive: true);
+        return;
+      } on FileSystemException {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+    }
   });
 
   Catalog catalog({String id = 'c1', String user = ''}) => Catalog(
@@ -75,8 +91,10 @@ void main() {
     OpdsEntry? entry,
     OnlineComics? using,
   }) async {
+    final catalogOpened = from ?? catalog();
+    now[catalogOpened.id] = catalogOpened;
     final comic = await (using ?? engine).open(
-      from ?? catalog(),
+      catalogOpened,
       entry ?? server.entry(),
     );
     opened.add(comic);
@@ -343,6 +361,7 @@ void main() {
       engine = OnlineComics(
         cache: OnlinePageCache(BoundedFolderCache(pages, maxBytes: 700)),
         accessOf: (_) async => access,
+        catalogOf: (id) async => now[id],
       );
       final comic = await open();
       for (var page = 0; page < 5; page++) {
@@ -401,6 +420,185 @@ void main() {
     });
   });
 
+  group('a page that cannot be had at the width asked', () {
+    test('is given at the widest width kept, and the sharper one comes '
+        'later', () async {
+      final comic = await open();
+      final narrow = await comic.page(0, width: 256).timeout(_ceiling);
+      await comic.kept;
+      // A zoom asks for more, and the network is down.
+      server.statuses[0] = 500;
+      final standIn = await comic.page(0, width: 1024).timeout(_ceiling);
+      expect(standIn, narrow);
+      expect(comic.standsIn(0, width: 1024), isTrue);
+      expect(comic.standsIn(0, width: 256), isFalse);
+      // Back up: the next ask is fetched again, and is the sharper one.
+      server.statuses.remove(0);
+      final sharp = await comic.page(0, width: 1024).timeout(_ceiling);
+      expect(sharp, isNot(narrow));
+      expect(comic.standsIn(0, width: 1024), isFalse);
+      expect(server.asked.map((r) => r.width), [256, 1024, 1024]);
+    });
+
+    test('has no stand-in when nothing of it is kept: the failure says '
+        'why', () async {
+      final comic = await open();
+      await comic.page(1, width: 256).timeout(_ceiling);
+      await comic.kept;
+      server.statuses[0] = 500;
+      await expectLater(
+        comic.page(0, width: 1024),
+        throwsA(isA<OpdsNetworkFailure>()),
+      );
+      expect(comic.standsIn(0, width: 1024), isFalse);
+    });
+
+    test('is given at the widest of the widths kept, not the first', () async {
+      final comic = await open();
+      await comic.page(0, width: 256).timeout(_ceiling);
+      final wider = await comic.page(0, width: 768).timeout(_ceiling);
+      await comic.kept;
+      server.statuses[0] = 500;
+      expect(await comic.page(0, width: 2048).timeout(_ceiling), wider);
+    });
+  });
+
+  group('what an earlier run kept', () {
+    test('is found at another width than the one it is asked for now: the '
+        'window was resized, the phone turned', () async {
+      final from = catalog();
+      final entry = server.entry();
+      var comic = await open();
+      final kept = await comic.page(0, width: 1024).timeout(_ceiling);
+      await comic.kept;
+      engine.close();
+      await server.close();
+      engine = freshEngine();
+      comic = await open(from: from, entry: entry);
+      // Narrower than what is kept: it serves.
+      expect(await comic.page(0, width: 256).timeout(_ceiling), kept);
+      // Wider: nothing can be fetched, and the page stays as it was.
+      expect(await comic.page(0, width: 2048).timeout(_ceiling), kept);
+      expect(comic.standsIn(0, width: 2048), isTrue);
+      // A page never kept cannot come.
+      await expectLater(
+        comic.page(1, width: 256),
+        throwsA(isA<OpdsNetworkFailure>()),
+      );
+      server = await FakePageServer.start();
+    });
+  });
+
+  group('the catalog changed under an open comic', () {
+    test('a new address or user closes it, a new password does not', () async {
+      final comic = await open();
+      final other = await open(from: catalog(id: 'c2'));
+      // Only the secret changed: the same catalog, the same user.
+      engine.forget('c1');
+      await comic.page(0, width: 256).timeout(_ceiling);
+      expect(comic.isClosed, isFalse);
+      // The sync brings another user for it.
+      now['c1'] = catalog(user: 'someone-else');
+      engine.forget('c1');
+      await _until(() => comic.isClosed);
+      expect(other.isClosed, isFalse);
+      expect(engine.openCount, 1);
+    });
+
+    test('a catalog that is gone closes it', () async {
+      final comic = await open();
+      now['c1'] = null;
+      engine.forget('c1');
+      await _until(() => comic.isClosed);
+    });
+
+    test('the secret of now is never paired with the user of before', () async {
+      final comic = await open(from: catalog(user: 'reader'));
+      // The catalog has another user now, and the device the secret for it.
+      now['c1'] = catalog(user: 'someone-else');
+      access = const CatalogAccess(
+        credentials: OpdsCredentials(username: 'someone-else', password: 'x'),
+      );
+      await expectLater(
+        comic.page(0, width: 256),
+        throwsA(isA<OpdsNetworkFailure>()),
+      );
+      expect(server.asked, isEmpty);
+    });
+  });
+
+  group('the account changing while a page is on its way', () {
+    test('an account read before it is not made into a connection after '
+        'it', () async {
+      await server.close();
+      server = await FakePageServer.start(
+        account: const OpdsCredentials(
+          username: 'reader',
+          password: 'new',
+        ).basicHeader,
+      );
+      final gate = Completer<void>();
+      var asked = 0;
+      engine.close();
+      engine = OnlineComics(
+        cache: OnlinePageCache(BoundedFolderCache(pages)),
+        accessOf: (_) async {
+          // The first read is held back until the password has changed.
+          if (++asked == 1) {
+            await gate.future;
+            return const CatalogAccess(
+              credentials: OpdsCredentials(username: 'reader', password: 'old'),
+            );
+          }
+          return const CatalogAccess(
+            credentials: OpdsCredentials(username: 'reader', password: 'new'),
+          );
+        },
+        catalogOf: (id) async => now[id],
+      );
+      final comic = await open(from: catalog(user: 'reader'));
+      final page = comic.page(0, width: 256);
+      await _until(() => asked == 1);
+      engine.forget('c1');
+      gate.complete();
+      expect(await page.timeout(_ceiling), isNotEmpty);
+      expect(asked, 2);
+    });
+
+    test('a page whose fetch began before is not kept after it', () async {
+      // Past the connection, which forgetting closes: the bytes are in hand
+      // when the account changes.
+      final gate = Completer<void>();
+      var epoch = 0;
+      final comic = OnlineComic(
+        pages: OnlinePages.template(
+          server.entry().pageStream! as OpdsPageTemplate,
+        ),
+        store: OnlinePageCache(BoundedFolderCache(pages))
+            .storeFor(catalog(), server.entry(), 6),
+        catalog: catalog(),
+        download: (url) async {
+          await gate.future;
+          return testPng(40, 60);
+        },
+        fetcher: PageFetcher(),
+        epoch: () => epoch,
+      );
+      opened.add(comic);
+      final page = comic.page(0, width: 256);
+      await pumpEventQueue();
+      epoch++;
+      gate.complete();
+      expect(await page.timeout(_ceiling), isNotEmpty);
+      await comic.kept;
+      expect(cachedFiles(), isEmpty);
+      // The next one, under the account of now, is kept.
+      await comic.page(1, width: 256).timeout(_ceiling);
+      await comic.kept;
+      expect(cachedFiles(), hasLength(1));
+    });
+  });
+
   group('closing', () {
     test('fails what is asked after, and what waits', () async {
       for (var page = 0; page < 6; page++) {
@@ -448,6 +646,8 @@ void main() {
       kind: OpdsEntryKind.acquisition,
       pageStream: OpdsPageManifest(url),
     );
+
+    setUp(() => now['c1'] = catalog());
 
     Future<FakeOpdsServer> serve(
       Object? Function(HttpRequest request) manifest, {

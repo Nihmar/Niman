@@ -17,7 +17,7 @@ typedef FakePageRequest = ({int page, int? width, String? authorization});
 /// (#1526): `/pages/<n>?w=<width>`, a PNG as wide as asked and no wider than
 /// [width], [height] to [width] in shape.
 final class FakePageServer {
-  new _(this.server, this.pages, this.width, this.height);
+  new _(this.server, this.pages, this.width, this.height, this.account);
 
   /// Serves [pages] pages of [width] by [height] pixels. With [account] the
   /// pages are served only to the Basic header it is.
@@ -29,12 +29,16 @@ final class FakePageServer {
   }) async {
     late FakePageServer self;
     final server = await FakeOpdsServer.start(
-      (request) => self._answer(request, account),
+      (request) => self._answer(request),
     );
-    return self = FakePageServer._(server, pages, width, height);
+    return self = FakePageServer._(server, pages, width, height, account);
   }
 
   final FakeOpdsServer server;
+
+  /// The Basic header the pages are served to, or null for any; a test changes
+  /// it to change the password.
+  String? account;
 
   /// How many pages there are.
   final int pages;
@@ -104,7 +108,7 @@ final class FakePageServer {
     ],
   });
 
-  Future<void> _answer(HttpRequest request, String? account) async {
+  Future<void> _answer(HttpRequest request) async {
     if (request.uri.path == '/books/1/manifest') {
       request.response.headers.contentType = ContentType.parse(
         'application/divina+json',

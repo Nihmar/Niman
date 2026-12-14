@@ -49,6 +49,12 @@ abstract interface class ComicSource {
   /// closed.
   Future<Uint8List> page(int index, {int width = 0});
 
+  /// Whether the picture last given for page [index] at [width] is a stand-in:
+  /// a narrower one, given because the page could not be had at [width]. The
+  /// reader shows it, and does not keep it as the picture of [width], so that
+  /// the next ask for it tries again. A source that has no such thing says no.
+  bool standsIn(int index, {int width = 0});
+
   /// Tells the source the reader is on pages [first] to [last] (from 0), so
   /// that what it has to fetch is fetched nearest those first.
   void focus(int first, int last);

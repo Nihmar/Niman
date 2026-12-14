@@ -273,6 +273,7 @@ final class LibraryBooks {
     final made = OnlineComics(
       cache: await _pagesReady(),
       accessOf: catalogs.access,
+      catalogOf: catalogs.byId,
     );
     _comicsMade = made;
     if (_disposed) made.close();

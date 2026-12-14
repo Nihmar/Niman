@@ -93,7 +93,7 @@ final class ComicPageImage extends ImageProvider<ComicPageKey> {
     ComicPageKey key,
     ImageDecoderCallback decode,
   ) => MultiFrameImageStreamCompleter(
-    codec: _decode(decode),
+    codec: _decode(key, decode),
     scale: 1,
     debugLabel: 'comic page ${index + 1}',
   )..addEphemeralErrorListener(_onError);
@@ -106,10 +106,15 @@ final class ComicPageImage extends ImageProvider<ComicPageKey> {
     Error.throwWithStackTrace(error, stack ?? StackTrace.current);
   }
 
-  Future<ui.Codec> _decode(ImageDecoderCallback decode) async {
-    final bytes = await session.page(index, width: fetchWidth);
+  Future<ui.Codec> _decode(
+    ComicPageKey key,
+    ImageDecoderCallback decode,
+  ) async {
+    final asked = fetchWidth;
+    final bytes = await session.page(index, width: asked);
+    final standIn = session.standsIn(index, width: asked);
     final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
-    return await decode(
+    final codec = await decode(
       buffer,
       getTargetSize: (intrinsicWidth, intrinsicHeight) {
         session.learnSize(index, (
@@ -125,6 +130,10 @@ final class ComicPageImage extends ImageProvider<ComicPageKey> {
         return ui.TargetImageSize(width: size.width, height: size.height);
       },
     );
+    // A stand-in is shown, but is not the picture of this size for good: the
+    // image cache does not keep it, so the next ask tries the source again.
+    if (standIn) PaintingBinding.instance.imageCache.evict(key);
+    return codec;
   }
 
   @override

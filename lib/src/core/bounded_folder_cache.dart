@@ -137,6 +137,14 @@ final class BoundedFolderCache {
     return job;
   }
 
+  /// The keys of the files that start with [prefix], read from the folder on a
+  /// background isolate.
+  Future<List<String>> keysWithPrefix(String prefix) =>
+      _keysWithPrefix(directory.path, prefix);
+
+  static Future<List<String>> _keysWithPrefix(String path, String prefix) =>
+      Isolate.run(() => namesWithPrefix(path, prefix));
+
   static Future<int> _removePrefixed(String path, String prefix) =>
       Isolate.run(() => removePrefixed(path, prefix));
 
