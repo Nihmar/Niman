@@ -29,9 +29,6 @@ enum ChapterFailureReason {
   /// A table's columns were given an alignment.
   tableAlignment,
 
-  /// A table's rows were moved.
-  tableRowsMoved,
-
   /// A box was added to an item, or taken off it.
   taskBox,
 

@@ -37,20 +37,37 @@ class AlignBlock {
 
   /// A block whose words are those of the text [text] gives, when they are
   /// asked for: most blocks are never compared by their words.
-  factory lazy(String key, String Function() text) = _LazyBlock;
+  ///
+  /// [moveKey] says what the block is wherever it stands, for finding it
+  /// again where it moved to: its [key] when it is none.
+  factory lazy(
+    String key,
+    String Function() text, {
+    String Function()? moveKey,
+  }) = _LazyBlock;
 
   /// Two blocks with one key are the same.
   final String key;
+
+  /// What a block that moved is known by: the same in blocks that differ in
+  /// the kind of block they are.
+  String get moveKey => key;
 
   /// What the block says, word by word.
   final List<String> words;
 }
 
 final class _LazyBlock extends AlignBlock {
-  new(String key, this._text) : super(key, const <String>[]);
+  new(String key, this._text, {String Function()? moveKey})
+    : _move = moveKey,
+      super(key, const <String>[]);
 
   final String Function() _text;
+  final String Function()? _move;
   List<String>? _words;
+
+  @override
+  String get moveKey => _move?.call() ?? key;
 
   @override
   List<String> get words => _words ??= wordsOf(_text());
@@ -134,7 +151,7 @@ List<BlockAlign> alignBlocks(
     j = mj + 1;
   }
   gap(oldBlocks.length, newBlocks.length);
-  return _moved(out, oldBlocks, newBlocks);
+  return _moved(out, oldBlocks, newBlocks, refineOld, refineNew);
 }
 
 /// The blocks old `[i0, i1)` and new `[j0, j1)`, none of which reads the
@@ -181,6 +198,15 @@ const int _dpLimit = 40000;
 /// same block: at least two fifths of the shorter one's words.
 int _shared(AlignBlock a, AlignBlock b) {
   if (a.words.isEmpty || b.words.isEmpty) return 0;
+  final common = _common(a, b);
+  final shorter = a.words.length < b.words.length
+      ? a.words.length
+      : b.words.length;
+  return common * 5 >= shorter * 2 ? common : 0;
+}
+
+/// How many words two blocks have in common.
+int _common(AlignBlock a, AlignBlock b) {
   final seen = <String, int>{};
   for (final word in a.words) {
     seen[word] = (seen[word] ?? 0) + 1;
@@ -193,10 +219,7 @@ int _shared(AlignBlock a, AlignBlock b) {
       common++;
     }
   }
-  final shorter = a.words.length < b.words.length
-      ? a.words.length
-      : b.words.length;
-  return common * 5 >= shorter * 2 ? common : 0;
+  return common;
 }
 
 List<(int, int)> _bestPairs(
@@ -266,51 +289,91 @@ List<(int, int)> _greedyPairs(
 }
 
 /// A removed block and an added one that read the same are one block that
-/// moved: kept, out of order.
+/// moved: kept, out of order. So are those that share most of their words,
+/// when they share a good many: a block moved and edited, changed, moved.
 List<BlockAlign> _moved(
   List<BlockAlign> entries,
   List<AlignBlock> oldBlocks,
   List<AlignBlock> newBlocks,
+  AlignBlock Function(int index)? refineOld,
+  AlignBlock Function(int index)? refineNew,
 ) {
-  final removed = <String, List<int>>{};
-  for (final entry in entries) {
-    if (entry.kind == AlignKind.removed) {
-      (removed[oldBlocks[entry.oldIndex].key] ??= <int>[]).add(entry.oldIndex);
-    }
+  final removed = [
+    for (final e in entries)
+      if (e.kind == AlignKind.removed) e.oldIndex,
+  ];
+  final added = [
+    for (final e in entries)
+      if (e.kind == AlignKind.added) e.newIndex,
+  ];
+  if (removed.isEmpty || added.isEmpty) return entries;
+  AlignBlock oldOf(int i) => refineOld?.call(i) ?? oldBlocks[i];
+  AlignBlock newOf(int j) => refineNew?.call(j) ?? newBlocks[j];
+  final byKey = <String, List<int>>{};
+  for (final i in removed) {
+    (byKey[oldOf(i).moveKey] ??= <int>[]).add(i);
   }
-  if (removed.isEmpty) return entries;
+  // Which old block each new block moved from, and whether it is the same.
+  final from = <int, (int, bool)>{};
   final taken = <int>{};
-  final out = <BlockAlign>[];
-  final pairedNew = <int, int>{};
-  for (final entry in entries) {
-    if (entry.kind != AlignKind.added) continue;
-    final queue = removed[newBlocks[entry.newIndex].key];
+  for (final j in added) {
+    final queue = byKey[newOf(j).moveKey];
     if (queue != null && queue.isNotEmpty) {
-      final from = queue.removeAt(0);
-      taken.add(from);
-      pairedNew[entry.newIndex] = from;
+      final i = queue.removeAt(0);
+      taken.add(i);
+      from[j] = (i, true);
     }
   }
-  for (final entry in entries) {
-    if (entry.kind == AlignKind.removed && taken.contains(entry.oldIndex)) {
-      continue;
+  final restOld = [
+    for (final i in removed)
+      if (!taken.contains(i)) i,
+  ];
+  final restNew = [
+    for (final j in added)
+      if (!from.containsKey(j)) j,
+  ];
+  if (restOld.isNotEmpty &&
+      restNew.isNotEmpty &&
+      restOld.length * restNew.length <= _moveLimit) {
+    final scored = <(int, int, int)>[];
+    for (final i in restOld) {
+      final a = oldOf(i);
+      for (final j in restNew) {
+        final b = newOf(j);
+        final common = _common(a, b);
+        final shorter = a.words.length < b.words.length
+            ? a.words.length
+            : b.words.length;
+        if (common >= 3 && common * 10 >= shorter * 6) {
+          scored.add((common, i, j));
+        }
+      }
     }
-    if (entry.kind == AlignKind.added &&
-        pairedNew.containsKey(entry.newIndex)) {
-      out.add(
+    scored.sort((x, y) => y.$1.compareTo(x.$1));
+    for (final (_, i, j) in scored) {
+      if (taken.contains(i) || from.containsKey(j)) continue;
+      taken.add(i);
+      from[j] = (i, false);
+    }
+  }
+  if (from.isEmpty) return entries;
+  return [
+    for (final e in entries)
+      if (e.kind == AlignKind.removed && taken.contains(e.oldIndex))
+        ...const <BlockAlign>[]
+      else if (e.kind == AlignKind.added && from.containsKey(e.newIndex))
         BlockAlign(
-          AlignKind.kept,
-          pairedNew[entry.newIndex]!,
-          entry.newIndex,
+          from[e.newIndex]!.$2 ? AlignKind.kept : AlignKind.changed,
+          from[e.newIndex]!.$1,
+          e.newIndex,
           moved: true,
-        ),
-      );
-    } else {
-      out.add(entry);
-    }
-  }
-  return out;
+        )
+      else
+        e,
+  ];
 }
+
+const int _moveLimit = 160000;
 
 /// A stretch of text that is in both versions of a block: `length` UTF-16
 /// units from `oldStart` of the old text, and from `newStart` of the new.

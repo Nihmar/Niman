@@ -79,6 +79,19 @@ final class Splices {
     return (out..write(source.substring(at))).toString();
   }
 
+  /// The text of `[start, end)` of [source] with every edit made, which
+  /// must all be inside it.
+  String applyWithin(String source, int start, int end) {
+    final inside = Splices();
+    for (final (splice, _) in _all) {
+      if (splice.start < start || splice.end > end) {
+        throw StateError('an edit is outside ${splice.start}');
+      }
+      inside.replace(splice.start - start, splice.end - start, splice.text);
+    }
+    return inside.applyTo(source.substring(start, end));
+  }
+
   static List<(Splice, int)> _order(List<(Splice, int)> all) =>
       [...all]..sort((a, b) {
         final by = a.$1.start.compareTo(b.$1.start);

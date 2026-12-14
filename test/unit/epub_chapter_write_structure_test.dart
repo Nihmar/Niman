@@ -45,7 +45,7 @@ void main() {
       );
       expect(
         result.xhtml,
-        contains('<li id="i1">uno</li>\n<li class="x">uno bis</li>'),
+        contains('<li id="i1">uno</li>\n<li>uno bis</li>'),
       );
     });
 

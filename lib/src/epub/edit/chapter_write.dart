@@ -17,15 +17,13 @@ import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_convert.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
 import 'package:niman/src/epub/edit/chapter_insertions.dart';
+import 'package:niman/src/epub/edit/chapter_leaf_edit.dart';
 import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
 import 'package:niman/src/epub/edit/chapter_md_canon.dart';
 import 'package:niman/src/epub/edit/chapter_removals.dart';
-import 'package:niman/src/epub/edit/chapter_site.dart';
 import 'package:niman/src/epub/edit/chapter_source.dart';
-import 'package:niman/src/epub/edit/chapter_table_edit.dart';
 import 'package:niman/src/epub/edit/chapter_verify.dart';
-import 'package:niman/src/epub/edit/chapter_words_edit.dart';
 import 'package:niman/src/epub/edit/chapter_write_context.dart';
 import 'package:niman/src/epub/edit/chapter_write_shapes.dart';
 import 'package:niman/src/markdown/inline/link_references.dart';
@@ -93,9 +91,13 @@ ChapterWriteBack writeBackChapter(EpubChapterSource source, String edited) {
   final c = WriteContext(source, doc);
   _checkReferences(c);
   _pairs(c);
-  planRemovals(c);
+  final removals = planRemovals(c);
   planInsertions(c);
+  removals();
   planBoxes(c);
+  for (final MapEntry(key: n, value: o) in c.pairing.movedFromOld.entries) {
+    c.note(ChapterChangeKind.moved, from: o, to: n);
+  }
   if (c.splices.isEmpty) {
     // The Markdown is written otherwise, and says what it said.
     return ChapterWriteBack(
@@ -193,40 +195,7 @@ void _pairs(WriteContext c) {
         lock: o.lock ?? const ChapterLock(ChapterLockReason.notTraced),
       );
     }
-    final kind = _edit(c, o, n, site);
+    final kind = editLeaf(c, o, n, site);
     c.note(kind, from: o, to: n);
-  }
-}
-
-ChapterChangeKind _edit(WriteContext c, MdLeaf o, MdLeaf n, Site site) {
-  switch (o.kind) {
-    case MdKind.table:
-      return editTable(c, o, n) ? tableChange : ChapterChangeKind.reformatted;
-    case MdKind.code:
-      throw c.fail(
-        ChapterFailureReason.readOnly,
-        n.line,
-        'code is not edited',
-        lock: const ChapterLock(ChapterLockReason.code),
-      );
-    case MdKind.paragraph || MdKind.heading || MdKind.item || MdKind.note:
-      var kind = retag(c, o, n, site);
-      final words = editInline(
-        c,
-        site,
-        c.oldReading.tokens(o),
-        c.newReading.tokens(n),
-        n.line,
-        breaksToSpaces: o.kind == MdKind.heading && n.kind == MdKind.paragraph,
-      );
-      kind = words ?? kind;
-      final task = taskEdit(c, o, n, site);
-      return kind ?? task ?? ChapterChangeKind.reformatted;
-    case MdKind.rule || MdKind.opaque:
-      throw c.fail(
-        ChapterFailureReason.readOnly,
-        n.line,
-        'the block is not edited',
-      );
   }
 }

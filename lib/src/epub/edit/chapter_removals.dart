@@ -15,11 +15,15 @@ import 'package:niman/src/epub/edit/chapter_write_context.dart';
 
 typedef _Gone = ({int start, int end, XEl? element, XEl? list, int line});
 
-/// Takes out every block of the chapter the edit has no block for.
-void planRemovals(WriteContext c) {
+/// Plans the taking out of every block of the chapter the edit has no block
+/// for; the edits are made by what it returns, once the blocks that moved
+/// have been written where they go: the `id`s they carry are not left as
+/// anchors.
+void Function() planRemovals(WriteContext c) {
   final gone = <_Gone>[];
   void leafOf(MdLeaf leaf) {
-    _checkLeaf(c, leaf);
+    final moved = c.pairing.movedToNew.containsKey(leaf);
+    if (!moved) _checkLeaf(c, leaf);
     final site = leaf.site!;
     gone.add((
       start: site.start,
@@ -28,22 +32,26 @@ void planRemovals(WriteContext c) {
       list: null,
       line: leaf.line,
     ));
-    c.note(
-      ChapterChangeKind.removed,
-      from: leaf,
-      insertLine: _lineAfter(c, leaf),
-    );
+    if (!moved) {
+      c.note(
+        ChapterChangeKind.removed,
+        from: leaf,
+        insertLine: c.lineAfter(leaf),
+      );
+    }
   }
 
   void boxOf(MdBox box) {
     void check(MdNode node) {
       switch (node) {
+        case MdLeaf() when c.pairing.movedToNew.containsKey(node):
+          break;
         case MdLeaf():
           _checkLeaf(c, node);
           c.note(
             ChapterChangeKind.removed,
             from: node,
-            insertLine: _lineAfter(c, node),
+            insertLine: c.lineAfter(node),
           );
         case MdBox():
           node.children.forEach(check);
@@ -73,7 +81,7 @@ void planRemovals(WriteContext c) {
   }
 
   c.old.nodes.forEach(visit);
-  _emit(c, gone);
+  return () => _emit(c, gone);
 }
 
 void _removeBox(
@@ -114,19 +122,6 @@ void _checkLeaf(WriteContext c, MdLeaf leaf) {
       lock: leaf.lock ?? const ChapterLock(ChapterLockReason.notTraced),
     );
   }
-}
-
-int _lineAfter(WriteContext c, MdLeaf leaf) {
-  // Where the block stood in the edited text: after the block before it that
-  // stayed.
-  final leaves = c.old.leaves;
-  for (var i = leaves.indexOf(leaf) - 1; i >= 0; i--) {
-    final mate = c.pairing.newOfOld[leaves[i]];
-    if (mate != null) {
-      return (mate.lastLine < mate.line ? mate.line : mate.lastLine) + 2;
-    }
-  }
-  return 0;
 }
 
 void _emit(WriteContext c, List<_Gone> all) {
@@ -174,7 +169,9 @@ void _emit(WriteContext c, List<_Gone> all) {
     final ids = <String>[];
     for (var i = _firstAt(named, range.start); i < named.length; i++) {
       if (named[i].start >= range.end) break;
-      if (named[i].end <= range.end) ids.add(named[i].id);
+      if (named[i].end <= range.end && !c.carried.contains(named[i].id)) {
+        ids.add(named[i].id);
+      }
     }
     final home = ids.isEmpty ? null : _home(homes, range.start, range.end);
     if (ids.isNotEmpty && home == null) {

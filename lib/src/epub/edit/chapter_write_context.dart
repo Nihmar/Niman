@@ -4,6 +4,7 @@ library;
 
 import 'package:niman/src/epub/edit/chapter_atoms.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
+import 'package:niman/src/epub/edit/chapter_dress.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
 import 'package:niman/src/epub/edit/chapter_lock.dart';
 import 'package:niman/src/epub/edit/chapter_markup.dart';
@@ -70,8 +71,52 @@ final class WriteContext {
   /// chapter.
   late final MdReading newReading;
 
+  /// What the paragraphs the editor added are dressed in.
+  late final DressBook dress = DressBook(this);
+
   /// The edits.
-  final Splices splices = Splices();
+  Splices splices = Splices();
+
+  /// The ids of the source a block that moved carries with it: they are not
+  /// left behind as anchors.
+  final Set<String> carried = <String>{};
+
+  /// Every element with an `id`, in order.
+  late final List<XEl> named = [
+    for (final e in markup.elements)
+      if (e.id.isNotEmpty) e,
+  ];
+
+  /// The ids in `[start, end)`, which are taken along with the source there.
+  void carryIds(int start, int end) {
+    var lo = 0;
+    var hi = named.length;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      if (named[mid].start < start) {
+        lo = mid + 1;
+      } else {
+        hi = mid;
+      }
+    }
+    for (var i = lo; i < named.length && named[i].start < end; i++) {
+      if (named[i].end <= end) carried.add(named[i].id);
+    }
+  }
+
+  /// The text of `[start, end)` of the chapter with the edits [edit] makes
+  /// to it, which are not made to the chapter: for source that goes
+  /// elsewhere.
+  String madeWithin(int start, int end, void Function() edit) {
+    final saved = splices;
+    splices = Splices();
+    try {
+      edit();
+      return splices.applyWithin(text, start, end);
+    } finally {
+      splices = saved;
+    }
+  }
 
   /// What the edits change.
   final List<ChapterChange> changes = <ChapterChange>[];
@@ -116,6 +161,19 @@ final class WriteContext {
     return before.trim().isEmpty ? before : '';
   }
 
+  /// The line of the edited Markdown after which the block [leaf] of the
+  /// chapter stood: after the block before it that stayed.
+  int lineAfter(MdLeaf leaf) {
+    final leaves = old.leaves;
+    for (var i = leaves.indexOf(leaf) - 1; i >= 0; i--) {
+      final mate = pairing.newOfOld[leaves[i]];
+      if (mate != null) {
+        return (mate.lastLine < mate.line ? mate.line : mate.lastLine) + 2;
+      }
+    }
+    return 0;
+  }
+
   /// Notes a change.
   void note(
     ChapterChangeKind kind, {
@@ -133,6 +191,9 @@ final class WriteContext {
         oldLastLine: from == null ? -1 : _last(from),
         newFirstLine: to?.line ?? insertLine,
         newLastLine: to == null ? insertLine : _last(to),
+        fromLine: kind == ChapterChangeKind.moved && from != null
+            ? lineAfter(from)
+            : -1,
       ),
     );
   }

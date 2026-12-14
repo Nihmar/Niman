@@ -2,6 +2,7 @@
 /// they come after, or before, and dressed as the blocks near them are.
 library;
 
+import 'package:niman/src/epub/edit/chapter_align.dart';
 import 'package:niman/src/epub/edit/chapter_boxes.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
@@ -20,7 +21,7 @@ void planInsertions(WriteContext c) {
 }
 
 /// The old element and range of [node], when it is a block of the book.
-({int start, int end, int near})? _present(
+({int start, int end, int near, MdLeaf? leaf})? _present(
   WriteContext c,
   MdNode node,
   Map<MdLeaf, int> index,
@@ -30,7 +31,12 @@ void planInsertions(WriteContext c) {
       final old = c.pairing.oldOfNew[node];
       final site = old?.site;
       if (old == null || site == null) return null;
-      return (start: site.start, end: site.end, near: index[old] ?? 0);
+      return (
+        start: site.start,
+        end: site.end,
+        near: index[old] ?? 0,
+        leaf: old,
+      );
     case MdBox():
       final old = c.pairing.oldBoxOfNew[node];
       final element = old == null ? null : boxElement(old);
@@ -46,7 +52,12 @@ void planInsertions(WriteContext c) {
       }
 
       first(old);
-      return (start: element.start, end: element.end, near: index[any] ?? 0);
+      return (
+        start: element.start,
+        end: element.end,
+        near: index[any] ?? 0,
+        leaf: any,
+      );
   }
 }
 
@@ -96,12 +107,19 @@ void _insertRun(
   WriteContext c,
   List<MdNode> run,
   MdBox? parent,
-  ({int start, int end, int near})? before,
-  ({int start, int end, int near})? next,
+  ({int start, int end, int near, MdLeaf? leaf})? before,
+  ({int start, int end, int near, MdLeaf? leaf})? next,
   Map<MdLeaf, int> index,
 ) {
   final near = next?.near ?? before?.near ?? _parentNear(c, parent, index);
-  final renderer = NodeRenderer(c, near);
+  final renderer = NodeRenderer(
+    c,
+    near,
+    itemNear: before?.near ?? next?.near,
+    before: before?.leaf,
+    next: next?.leaf,
+    splits: _splits(run, before?.leaf, next?.leaf),
+  );
   for (final node in run) {
     _note(c, node);
   }
@@ -144,7 +162,7 @@ void _insertRun(
 bool _isHead(
   WriteContext c,
   MdBox parent,
-  ({int start, int end, int near}) place,
+  ({int start, int end, int near, MdLeaf? leaf}) place,
 ) {
   final old = c.pairing.oldBoxOfNew[parent];
   final element = old == null ? null : boxElement(old);
@@ -174,6 +192,8 @@ int _parentNear(WriteContext c, MdBox? parent, Map<MdLeaf, int> index) {
 
 void _note(WriteContext c, MdNode node) {
   switch (node) {
+    case MdLeaf() when c.pairing.movedFromOld.containsKey(node):
+      break;
     case MdLeaf():
       if (node.kind == MdKind.opaque) {
         throw c.fail(
@@ -189,4 +209,24 @@ void _note(WriteContext c, MdNode node) {
         _note(c, child);
       }
   }
+}
+
+/// The blocks of [run] split from the block of the chapter next to them: the
+/// first from the one before, the last from the one after, when most of
+/// their words are in it.
+Map<MdNode, MdLeaf> _splits(List<MdNode> run, MdLeaf? before, MdLeaf? next) {
+  final out = <MdNode, MdLeaf>{};
+  bool part(MdNode node, MdLeaf? old) {
+    if (node is! MdLeaf || old == null || node.kind != MdKind.paragraph) {
+      return false;
+    }
+    final words = wordsOf(node.text);
+    if (words.length < 2) return false;
+    final there = wordsOf(old.text).toSet();
+    return words.where(there.contains).length * 10 >= words.length * 6;
+  }
+
+  if (part(run.first, before)) out[run.first] = before!;
+  if (part(run.last, next)) out[run.last] = next!;
+  return out;
 }

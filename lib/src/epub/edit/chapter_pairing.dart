@@ -24,8 +24,13 @@ final class Pairing {
   /// The new container each paired old container is.
   final Map<MdBox, MdBox> newBoxOfOld = Map<MdBox, MdBox>.identity();
 
-  /// The new leaves of paired blocks that moved: written as new.
-  final Set<MdLeaf> moved = Set<MdLeaf>.identity();
+  /// The old leaf each new leaf that moved is: a block that stands in
+  /// another place, or another kind of block, than it did, whose own source
+  /// is written where it goes.
+  final Map<MdLeaf, MdLeaf> movedFromOld = Map<MdLeaf, MdLeaf>.identity();
+
+  /// The new leaf each old leaf that moved became.
+  final Map<MdLeaf, MdLeaf> movedToNew = Map<MdLeaf, MdLeaf>.identity();
 }
 
 /// The alignment of the leaves of [oldDoc] with those of [newDoc]: by what
@@ -39,8 +44,11 @@ List<BlockAlign> alignLeaves(
 ) {
   final oldLeaves = oldDoc.leaves;
   final newLeaves = newDoc.leaves;
-  AlignBlock refine(MdReading reading, MdLeaf leaf) =>
-      AlignBlock.lazy(reading.shape(leaf), () => wordsOfLeaf(leaf));
+  AlignBlock refine(MdReading reading, MdLeaf leaf) => AlignBlock.lazy(
+    reading.shape(leaf),
+    () => wordsOfLeaf(leaf),
+    moveKey: () => reading.body(leaf),
+  );
   return alignBlocks(
     [
       for (final l in oldLeaves)
@@ -67,19 +75,24 @@ Pairing pairDocuments(
   final newLeaves = newDoc.leaves;
   final entries = alignLeaves(oldDoc, newDoc, oldShape, newShape);
   final pairing = Pairing();
+  final moving = <(MdLeaf, MdLeaf)>[];
   for (final entry in entries) {
     if (entry.kind != AlignKind.kept && entry.kind != AlignKind.changed) {
       continue;
     }
     final o = oldLeaves[entry.oldIndex];
     final n = newLeaves[entry.newIndex];
-    if (entry.moved) {
-      pairing.moved.add(n);
+    final notes = o.kind == MdKind.note && n.kind == MdKind.note;
+    if (entry.moved && !notes) {
+      moving.add((o, n));
       continue;
     }
-    if (!_alike(o, n) || !_join(pairing, o, n)) continue;
-    pairing.oldOfNew[n] = o;
-    pairing.newOfOld[o] = n;
+    if (_alike(o, n) && _join(pairing, o, n)) {
+      pairing.oldOfNew[n] = o;
+      pairing.newOfOld[o] = n;
+    } else if (!notes) {
+      moving.add((o, n));
+    }
   }
   // An item or a note whose words were all replaced is still that item.
   for (final entry in {...pairing.newBoxOfOld}.entries) {
@@ -93,7 +106,33 @@ Pairing pairDocuments(
       pairing.newOfOld[o] = n;
     }
   }
+  for (final (o, n) in moving) {
+    if (pairing.newOfOld.containsKey(o) || pairing.oldOfNew.containsKey(n)) {
+      continue;
+    }
+    if (!_movable(pairing, o, n)) continue;
+    pairing.movedFromOld[n] = o;
+    pairing.movedToNew[o] = n;
+  }
   return pairing;
+}
+
+/// Whether the block [o] can be written again where [n] stands, with its
+/// own source: it is the kind of block that has an element of its own and
+/// is no more than another block's words.
+bool _movable(Pairing pairing, MdLeaf o, MdLeaf n) {
+  final site = o.site;
+  if (site == null) return false;
+  const words = {MdKind.paragraph, MdKind.heading, MdKind.item};
+  if (words.contains(o.kind) && words.contains(n.kind)) {
+    // An item's words move on their own only with the whole item.
+    return o.kind != MdKind.item || !pairing.newBoxOfOld.containsKey(o.parent);
+  }
+  return o.kind == n.kind &&
+      (o.kind == MdKind.table ||
+          o.kind == MdKind.code ||
+          o.kind == MdKind.rule) &&
+      site.element != null;
 }
 
 /// Whether [n] can be [o] changed: the same kind of block, or a paragraph
