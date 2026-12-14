@@ -6108,9 +6108,6 @@ final class BasqueStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Deskargatu liburutegira';
   @override
-  String get catalogDownloadSoon =>
-      'Deskarga ez dago oraindik eskuragarri bertsio honetan.';
-  @override
   String get tabShelf => 'Apala';
   @override
   String get shelfInLibrary => 'Liburutegian';
@@ -6120,4 +6117,22 @@ final class BasqueStrings extends Strings {
   String get shelfGridPending =>
       'Hemen liburutegiko liburuak agertuko dira, azalekin, iragazkiekin eta '
       'ordenarekin. Zati hori oraindik badator.';
+  @override
+  String get catalogStorageFull => 'Ez dago leku libre gehiagorik gailuan.';
+  @override
+  String get catalogStorageFailed => 'Ezin da liburutegiaren karpetan idatzi.';
+  @override
+  String get catalogDownloadNotBook => 'Katalogoak ez du libururik bidali.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» ez da deskargatu. $reason';
+  @override
+  String get booksFolderDefault => 'Liburuak';
+  @override
+  String get unknownAuthorFolder => 'Egile ezezaguna';
+  @override
+  String get catalogDownloadFolderTitle => 'Deskargen karpeta';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Liburuak hemen gordetzen dira, egile bakoitzeko karpeta bat.';
 }

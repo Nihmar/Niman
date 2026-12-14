@@ -15,6 +15,7 @@ import 'package:niman/src/ui/shelf/catalog_feeds.dart';
 import 'package:niman/src/ui/shelf/catalog_level.dart';
 import 'package:niman/src/ui/shelf/catalog_search_facets.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
+import 'package:niman/src/ui/shelf/shelf_routes.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -36,6 +37,7 @@ final class CatalogBrowser extends StatefulWidget {
     required this.opener,
     required this.downloads,
     required this.thumbnail,
+    required this.routes,
     this.pushed = false,
     super.key,
   });
@@ -55,6 +57,9 @@ final class CatalogBrowser extends StatefulWidget {
   /// Draws the thumbnails.
   final CatalogThumbnailBuilder thumbnail;
 
+  /// The pages the Shelf has pushed: a book's goes there.
+  final ShelfRoutes routes;
+
   /// Whether this is the page of a pushed route.
   final bool pushed;
 
@@ -66,6 +71,11 @@ final class _CatalogBrowserState extends State<CatalogBrowser> {
   CatalogBrowseController? _controller;
   OpdsEntry? _selected;
   bool _denied = false;
+
+  /// Which opening of the catalog counts: each takes the next number, and an
+  /// answer that comes back under an older one — the catalog was edited
+  /// meanwhile — is the old account's, and is dropped.
+  int _opens = 0;
 
   /// Where a book's page went, as the last layout decided.
   BookPageShape _shape = BookPageShape.pushed;
@@ -89,6 +99,7 @@ final class _CatalogBrowserState extends State<CatalogBrowser> {
 
   @override
   void dispose() {
+    _opens++;
     _controller?.dispose();
     super.dispose();
   }
@@ -96,15 +107,17 @@ final class _CatalogBrowserState extends State<CatalogBrowser> {
   /// Opens the catalog with what the device holds, asking for the password
   /// it lacks.
   Future<void> _open() async {
-    final access = await widget.actions.access(context, widget.catalog);
-    if (!mounted) return;
+    final catalog = widget.catalog;
+    final open = ++_opens;
+    final access = await widget.actions.access(context, catalog);
+    if (!mounted || open != _opens) return;
     if (access == null) {
       setState(() => _denied = true);
       return;
     }
     final controller = CatalogBrowseController(
-      feeds: widget.opener(widget.catalog, access),
-      rootTitle: widget.catalog.name,
+      feeds: widget.opener(catalog, access),
+      rootTitle: catalog.name,
     );
     setState(() {
       _denied = false;
@@ -113,21 +126,33 @@ final class _CatalogBrowserState extends State<CatalogBrowser> {
     unawaited(controller.load());
   }
 
-  Future<void> _reopen(CatalogBrowseController controller) async {
-    final access = await widget.actions.access(context, widget.catalog);
-    if (access == null || !mounted) return;
-    unawaited(controller.reopen(widget.opener(widget.catalog, access)));
+  /// Opens [catalog] again for [controller]: what it asked for has been
+  /// given. Nothing happens if the page has moved on since — another
+  /// catalog, or the catalog edited — which opened it afresh already.
+  Future<void> _reopen(
+    CatalogBrowseController controller,
+    Catalog catalog,
+  ) async {
+    final access = await widget.actions.access(context, catalog);
+    if (access == null ||
+        !mounted ||
+        widget.catalog != catalog ||
+        !identical(_controller, controller)) {
+      return;
+    }
+    unawaited(controller.reopen(widget.opener(catalog, access)));
   }
 
   Future<void> _auth(CatalogBrowseController controller) async {
-    if (widget.catalog.user.isEmpty) {
+    final catalog = widget.catalog;
+    if (catalog.user.isEmpty) {
       // The catalog now asks for an account it was added without: the
       // edit is where one is given.
-      await widget.actions.edit(context, widget.catalog);
+      await widget.actions.edit(context, catalog);
       return;
     }
-    if (await widget.actions.askPassword(context, widget.catalog)) {
-      await _reopen(controller);
+    if (await widget.actions.askPassword(context, catalog)) {
+      await _reopen(controller, catalog);
     }
   }
 
@@ -137,33 +162,37 @@ final class _CatalogBrowserState extends State<CatalogBrowser> {
   ) async {
     final fingerprint = failure.fingerprint;
     if (fingerprint == null) return;
+    final catalog = widget.catalog;
     final trusted = await widget.actions.trustCertificate(
       context,
-      widget.catalog,
+      catalog,
       host: failure.host,
       fingerprint: fingerprint,
     );
-    if (trusted && mounted) await _reopen(controller);
+    if (trusted && mounted) await _reopen(controller, catalog);
   }
 
   void _select(OpdsEntry entry, BookPageShape shape) {
     if (shape == BookPageShape.pushed) {
-      Navigator.of(context).push<void>(
-        MaterialPageRoute(
-          builder: (context) => Scaffold(
-            appBar: AppBar(
-              title: Text(
-                [
-                  for (final level in _controller?.levels ?? <CatalogLevel>[])
-                    level.title,
-                ].join(' \u203a '),
+      unawaited(
+        widget.routes.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (context) => Scaffold(
+              appBar: AppBar(
+                title: Text(
+                  [
+                    for (final level in _controller?.levels ?? <CatalogLevel>[])
+                      level.title,
+                  ].join(' \u203a '),
+                ),
               ),
-            ),
-            body: CatalogBookPage(
-              entry: entry,
-              catalogName: widget.catalog.name,
-              downloads: widget.downloads,
-              thumbnail: widget.thumbnail,
+              body: CatalogBookPage(
+                entry: entry,
+                catalog: widget.catalog,
+                downloads: widget.downloads,
+                thumbnail: widget.thumbnail,
+              ),
             ),
           ),
         ),
@@ -295,7 +324,7 @@ final class _CatalogBrowserState extends State<CatalogBrowser> {
   Widget _bookPage(OpdsEntry entry) => CatalogBookPage(
     key: Key('catalog-page-${entry.id}'),
     entry: entry,
-    catalogName: widget.catalog.name,
+    catalog: widget.catalog,
     downloads: widget.downloads,
     thumbnail: widget.thumbnail,
   );
@@ -325,6 +354,7 @@ final class _CatalogBrowserState extends State<CatalogBrowser> {
       list = _loading();
     } else {
       list = CatalogEntryList(
+        catalog: widget.catalog,
         level: level,
         downloads: widget.downloads,
         thumbnail: widget.thumbnail,

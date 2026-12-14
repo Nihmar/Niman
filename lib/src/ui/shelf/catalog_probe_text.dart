@@ -110,4 +110,20 @@ CatalogProbeText catalogFailureText(OpdsFailure failure) => switch (failure) {
     message: AppStrings.catalogNotOpds,
     detail: null,
   ),
+  OpdsStorageFailure(:final diskFull) => (
+    icon: Icons.sd_storage_outlined,
+    ok: false,
+    message: diskFull
+        ? AppStrings.catalogStorageFull
+        : AppStrings.catalogStorageFailed,
+    detail: null,
+  ),
+};
+
+/// Why a book was not downloaded, in words: [catalogFailureText]'s, but for
+/// an answer that was no book.
+String downloadFailureReason(OpdsFailure failure) => switch (failure) {
+  OpdsProtocolFailure() ||
+  OpdsParseFailure() => AppStrings.catalogDownloadNotBook,
+  _ => catalogFailureText(failure).message,
 };

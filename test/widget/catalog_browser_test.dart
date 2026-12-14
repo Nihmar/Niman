@@ -2,26 +2,28 @@
 // not offer, the server's facets, the next page as the list scrolls, a book's
 // row and page (DRM, a format Niman cannot open, a download that is not wired
 // yet), and what a feed that fails says and offers.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_access.dart';
 import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
-import 'package:niman/src/opds/opds_acquisition.dart';
 import 'package:niman/src/opds/opds_drm.dart';
-import 'package:niman/src/opds/opds_entry.dart';
 import 'package:niman/src/opds/opds_facet.dart';
 import 'package:niman/src/opds/opds_facet_group.dart';
 import 'package:niman/src/opds/opds_failure.dart';
 import 'package:niman/src/opds/opds_format.dart';
 import 'package:niman/src/ui/shelf/catalog_actions.dart';
 import 'package:niman/src/ui/shelf/catalog_browser.dart';
-import 'package:niman/src/ui/shelf/catalog_downloads.dart';
+import 'package:niman/src/ui/shelf/catalog_format_list.dart';
 import 'package:niman/src/ui/shelf/catalog_row_state.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
+import 'package:niman/src/ui/shelf/shelf_routes.dart';
 import 'package:niman/src/ui/strings.dart';
 
+import '../fakes/fake_catalog_downloads.dart';
 import '../fakes/fake_catalog_feeds.dart';
 import '../fakes/fake_catalog_probe.dart';
 import '../fakes/shelf_fixture.dart';
@@ -41,10 +43,13 @@ void main() {
   late FakeCatalogFeeds feeds;
   late FakeCatalogProbe probe;
   late List<CatalogAccess> opened;
+  late List<Catalog> openedFor;
+  final routes = ShelfRoutes();
 
   setUp(() {
     probe = FakeCatalogProbe();
     opened = [];
+    openedFor = [];
     feeds = FakeCatalogFeeds(
       catalogFeed(
         '/opds',
@@ -107,15 +112,46 @@ void main() {
     );
   });
 
+  late CatalogActions actions;
+  late ({FakeCatalogDownloads downloads, double scale, bool pushed}) shown;
+
+  /// The browser of [of], as the page draws it; drawn again with another
+  /// catalog it is the same page after an edit.
+  Future<void> render(WidgetTester tester, Catalog of) => tester.pumpWidget(
+    MaterialApp(
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(shown.scale)),
+        child: child!,
+      ),
+      home: Scaffold(
+        body: CatalogBrowser(
+          catalog: of,
+          actions: actions,
+          opener: (catalog, access) {
+            opened.add(access);
+            openedFor.add(catalog);
+            return feeds;
+          },
+          downloads: shown.downloads,
+          routes: routes,
+          thumbnail: placeholderThumbnail,
+          pushed: shown.pushed,
+        ),
+      ),
+    ),
+  );
+
   Future<void> boot(
     WidgetTester tester, {
     Size size = _desktop,
     double textScale = 1,
     String user = '',
     String? password,
-    CatalogDownloads? downloads,
+    FakeCatalogDownloads? downloads,
     bool pushed = false,
     bool settle = true,
+    Future<void>? gate,
   }) async {
     fx = (await tester.runAsync(ShelfFixture.open))!;
     addTearDown(() => tester.runAsync(fx.dispose));
@@ -125,35 +161,20 @@ void main() {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    fx.secrets.gate = gate;
     final catalogs = ShelfCatalogs(fx.session);
     addTearDown(catalogs.dispose);
-    final actions = CatalogActions(
+    actions = CatalogActions(
       session: fx.session,
       catalogs: catalogs,
       probe: probe.call,
     );
-    await tester.pumpWidget(
-      MaterialApp(
-        builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context)
-              .copyWith(textScaler: TextScaler.linear(textScale)),
-          child: child!,
-        ),
-        home: Scaffold(
-          body: CatalogBrowser(
-            catalog: catalog,
-            actions: actions,
-            opener: (catalog, access) {
-              opened.add(access);
-              return feeds;
-            },
-            downloads: downloads ?? NoCatalogDownloads(),
-            thumbnail: placeholderThumbnail,
-            pushed: pushed,
-          ),
-        ),
-      ),
+    shown = (
+      downloads: downloads ?? FakeCatalogDownloads(),
+      scale: textScale,
+      pushed: pushed,
     );
+    await render(tester, catalog);
     // A catalog waiting for its password has a spinner behind the dialog,
     // which never settles: a few frames are what it takes to show it.
     if (settle) {
@@ -389,14 +410,14 @@ void main() {
     testWidgets(
       'what the engine says about a book shows, and what it offers works',
       (tester) async {
-        final downloads = _Downloads();
+        final downloads = FakeCatalogDownloads();
         await boot(tester, downloads: downloads);
         await walkToSvevo(tester);
         final started = <String>[];
         downloads
           ..states['senilita'] = const CatalogInLibrary('Libri/Senilita.epub')
           ..states['racconti'] = const CatalogDownloading(0.42)
-          ..onDownload = started.add
+          ..onDownload = ((catalog, entry, format) => started.add(entry.id))
           ..changed();
         await tester.pumpAndSettle();
         expect(
@@ -476,23 +497,22 @@ void main() {
     );
 
     testWidgets(
-      'Download into the library is disabled, and says it is not there yet',
+      'Download into the library is disabled while nothing can be done for it',
       (tester) async {
         await open(tester);
         expect(
           enabled(tester, find.byKey(const Key('catalog-download'))),
           isFalse,
         );
-        expect(find.byKey(const Key('catalog-download-soon')), findsOneWidget);
       },
       variant: _desktopVariant,
     );
 
     testWidgets("Download is the engine's once it answers", (tester) async {
-      final downloads = _Downloads();
+      final downloads = FakeCatalogDownloads();
       await boot(tester, downloads: downloads);
       final started = <String>[];
-      downloads.onDownload = started.add;
+      downloads.onDownload = (catalog, entry, format) => started.add(entry.id);
       await walkToSvevo(tester);
       await tester.tap(entry('senilita'));
       await tester.pumpAndSettle();
@@ -500,7 +520,6 @@ void main() {
         enabled(tester, find.byKey(const Key('catalog-download'))),
         isTrue,
       );
-      expect(find.byKey(const Key('catalog-download-soon')), findsNothing);
       await tester.tap(find.byKey(const Key('catalog-download')));
       expect(started, ['senilita']);
     }, variant: _desktopVariant);
@@ -666,6 +685,133 @@ void main() {
     });
   });
 
+  group('a catalog edited while it is being opened', () {
+    testWidgets('never has the old account sent to the new address', (
+      tester,
+    ) async {
+      final gate = Completer<void>();
+      await boot(
+        tester,
+        user: 'reader',
+        password: 'old-password',
+        settle: false,
+        gate: gate.future,
+      );
+      expect(opened, isEmpty, reason: 'the device has not answered yet');
+
+      // The address moves to another server while the account is read.
+      await render(
+        tester,
+        catalog.copyWith(url: 'https://elsewhere.test/opds'),
+      );
+      gate.complete();
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+
+      // The password was for the old server: this one asks for its own, and
+      // nothing was opened with the old one.
+      expect(opened, isEmpty);
+      expect(find.byKey(const Key('catalog-password-dialog')), findsOneWidget);
+    });
+
+    testWidgets('opens once, for the catalog as it is now', (tester) async {
+      final gate = Completer<void>();
+      await boot(
+        tester,
+        user: 'reader',
+        password: 'pw',
+        settle: false,
+        gate: gate.future,
+      );
+      await render(tester, catalog.copyWith(name: 'Renamed'));
+      gate.complete();
+      await tester.pumpAndSettle();
+
+      expect(opened, hasLength(1), reason: 'the loser opened nothing');
+      expect(openedFor.single.name, 'Renamed');
+      expect(opened.single.credentials?.password, 'pw');
+      expect(entry('b0'), findsOneWidget);
+      expect(feeds.closed, isFalse);
+    });
+
+    testWidgets('a password asked for before the edit does not reopen the old '
+        'catalog', (tester) async {
+      feeds.rootFailure = const OpdsAuthFailure(
+        'no',
+        status: 401,
+        credentialsSent: true,
+      );
+      await boot(tester, user: 'reader', password: 'old');
+      final before = opened.length;
+
+      feeds.rootFailure = null;
+      await tester.tap(find.byKey(const Key('catalog-failure-auth')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('catalog-password-field')),
+        'new',
+      );
+      await tester.tap(find.byKey(const Key('catalog-password-ok')));
+      // The catalog is edited while the password is being kept.
+      await tester.pump(const Duration(milliseconds: 300));
+      await render(tester, catalog.copyWith(name: 'Renamed'));
+      await writesDone(tester);
+
+      // Whatever opened after the edit opened the edited catalog.
+      expect(opened.length, greaterThan(before));
+      expect(openedFor.skip(before).every((c) => c.name == 'Renamed'), isTrue);
+    });
+  });
+
+  group('the format a row downloads', () {
+    testWidgets('is the one the page chooses first, EPUB before a PDF listed '
+        'earlier', (tester) async {
+      feeds.answers[_u('/opds/authors')] = catalogFeed(
+        '/opds/authors',
+        entries: [
+          catalogBook(
+            'both',
+            'Both',
+            formats: [
+              catalogFormat(OpdsFormat.pdf),
+              catalogFormat(OpdsFormat.epub),
+            ],
+          ),
+        ],
+      );
+      final downloads = FakeCatalogDownloads();
+      final chosen = <OpdsFormat>[];
+      downloads.onDownload = (catalog, entry, format) =>
+          chosen.add(format.format);
+      await boot(tester, downloads: downloads);
+      await tester.tap(folder('/opds/authors'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        inRow('both', find.byKey(const Key('catalog-download'))),
+      );
+      expect(chosen, [OpdsFormat.epub]);
+    });
+
+    testWidgets('and the page, preselected, is the same one', (tester) async {
+      final both = catalogBook(
+        'both',
+        'Both',
+        formats: [
+          catalogFormat(OpdsFormat.pdf),
+          catalogFormat(OpdsFormat.epub),
+        ],
+      );
+      final index = CatalogFormatList.preselected(both.acquisitions);
+      expect(both.acquisitions[index!].format, OpdsFormat.epub);
+      expect(
+        CatalogFormatList.preselectedOf(both),
+        same(both.acquisitions[index]),
+      );
+    });
+  });
+
   group('on the narrowest phone, with large text', () {
     testWidgets('the trail, the rows and the page do not overflow', (
       tester,
@@ -697,29 +843,4 @@ void main() {
       expect(find.byKey(const Key('catalog-book-page')), findsOneWidget);
     });
   });
-}
-
-/// The download engine as a test plays it: the state of each book by id, and
-/// what Download does.
-final class _Downloads extends ChangeNotifier implements CatalogDownloads {
-  final Map<String, CatalogRowState> states = {};
-  void Function(String id)? onDownload;
-
-  void changed() => notifyListeners();
-
-  @override
-  CatalogRowState stateOf(OpdsEntry entry) =>
-      states[entry.id] ?? CatalogRowState.of(entry);
-
-  @override
-  VoidCallback? downloadOf(OpdsEntry entry, OpdsAcquisition format) {
-    final start = onDownload;
-    return start == null ? null : () => start(entry.id);
-  }
-
-  @override
-  VoidCallback? cancelOf(OpdsEntry entry) => () {};
-
-  @override
-  VoidCallback? readOf(OpdsEntry entry) => () {};
 }

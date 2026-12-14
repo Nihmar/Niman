@@ -36,6 +36,7 @@ abstract final class SettingsKeys {
 
   // Catalogs (#1520).
   static const catalogs = Key('catalogs-setting');
+  static const booksFolder = Key('books-folder-setting');
 
   // Themes (issue #269).
   static const brightness = Key('theme-brightness-setting');

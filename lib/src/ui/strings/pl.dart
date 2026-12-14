@@ -6116,9 +6116,6 @@ final class PolishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Pobierz do biblioteki';
   @override
-  String get catalogDownloadSoon =>
-      'Pobieranie nie jest jeszcze dostępne w tej wersji.';
-  @override
   String get tabShelf => 'Półka';
   @override
   String get shelfInLibrary => 'W bibliotece';
@@ -6128,4 +6125,23 @@ final class PolishStrings extends Strings {
   String get shelfGridPending =>
       'Tu pojawią się książki z biblioteki, z okładkami, filtrami i '
       'sortowaniem. Ta część dopiero powstanie.';
+  @override
+  String get catalogStorageFull => 'Na urządzeniu nie ma już miejsca.';
+  @override
+  String get catalogStorageFailed =>
+      'Do folderu biblioteki nie można zapisywać.';
+  @override
+  String get catalogDownloadNotBook => 'Katalog nie przysłał książki.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title” nie została pobrana. $reason';
+  @override
+  String get booksFolderDefault => 'Książki';
+  @override
+  String get unknownAuthorFolder => 'Nieznany autor';
+  @override
+  String get catalogDownloadFolderTitle => 'Folder pobranych książek';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Książki trafiają tutaj, po jednym folderze na autora.';
 }

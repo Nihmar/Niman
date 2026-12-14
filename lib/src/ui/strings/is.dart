@@ -6032,9 +6032,6 @@ final class IcelandicStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Sækja í safnið';
   @override
-  String get catalogDownloadSoon =>
-      'Niðurhal er ekki enn í boði í þessari útgáfu.';
-  @override
   String get tabShelf => 'Hilla';
   @override
   String get shelfInLibrary => 'Í safninu';
@@ -6044,4 +6041,22 @@ final class IcelandicStrings extends Strings {
   String get shelfGridPending =>
       'Bækur safnsins birtast hér, með kápum, síum og röðun. Sá hluti er enn '
       'ókominn.';
+  @override
+  String get catalogStorageFull => 'Ekkert pláss er eftir á tækinu.';
+  @override
+  String get catalogStorageFailed => 'Ekki er hægt að skrifa í möppu safnsins.';
+  @override
+  String get catalogDownloadNotBook => 'Bókaskráin sendi ekki bók.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ var ekki sótt. $reason';
+  @override
+  String get booksFolderDefault => 'Bækur';
+  @override
+  String get unknownAuthorFolder => 'Óþekktur höfundur';
+  @override
+  String get catalogDownloadFolderTitle => 'Niðurhalsmappa';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Bækurnar fara hingað, ein mappa fyrir hvern höfund.';
 }

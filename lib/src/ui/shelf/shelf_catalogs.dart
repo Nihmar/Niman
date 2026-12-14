@@ -5,6 +5,7 @@ import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
+import 'package:niman/src/opds/library_books.dart';
 
 /// The library's catalogs as the Shelf and the settings show them (#1520,
 /// #1523): the list the settings keep, and whether the *Catalogs* switch
@@ -32,6 +33,10 @@ final class ShelfCatalogs extends ChangeNotifier {
 
   /// The service that keeps them; null while no library is open.
   CatalogService? get service => _service;
+
+  /// The library's downloads, origins and thumbnails; null while no library
+  /// is open. They are the library's, not this list's.
+  LibraryBooks? get books => session.librarySettings.books;
 
   /// The catalogs, in the order they were added.
   List<Catalog> get catalogs => _catalogs;

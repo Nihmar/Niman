@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
+import 'package:niman/src/ui/folder_picker.dart';
 import 'package:niman/src/ui/settings_area.dart';
 import 'package:niman/src/ui/settings_keys.dart';
+import 'package:niman/src/ui/settings_rows.dart';
 import 'package:niman/src/ui/shelf/catalog_actions.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs_body.dart';
@@ -34,6 +36,55 @@ final class _SettingsCatalogsScreenState extends State<SettingsCatalogsScreen> {
     catalogs: _catalogs,
   );
 
+  /// The folder the books go in; empty until a download names it.
+  String _folder = '';
+
+  /// The library's folders, for the "to create" badge.
+  Set<String> _folderPaths = const {};
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_load());
+  }
+
+  Future<void> _load() async {
+    final books = widget.controller.librarySettings.books;
+    final folder = await books?.downloads.folder.current() ?? '';
+    final folders = await widget.controller.tree.folders();
+    if (!mounted) return;
+    setState(() {
+      _folder = folder;
+      _folderPaths = {for (final f in folders) f.path};
+    });
+  }
+
+  /// Picks where the downloaded books go, among the library's folders as the
+  /// other folder settings do.
+  Future<void> _pickFolder() async {
+    final books = widget.controller.librarySettings.books;
+    final ops = widget.controller.ops;
+    if (books == null || ops == null) return;
+    final folders = await widget.controller.tree.folders();
+    if (!mounted) return;
+    final picked = await showFolderPicker(
+      context,
+      title: AppStrings.catalogDownloadFolderTitle,
+      folders: folders,
+      ops: ops,
+      current: _shownFolder,
+    );
+    if (picked == null) return;
+    await books.downloads.folder.set(picked);
+    widget.controller.notify();
+    await _load();
+  }
+
+  /// What the row shows: the folder, or the name the first download will
+  /// give it.
+  String get _shownFolder =>
+      _folder.isEmpty ? AppStrings.booksFolderDefault : _folder;
+
   @override
   void dispose() {
     _catalogs.dispose();
@@ -49,6 +100,18 @@ final class _SettingsCatalogsScreenState extends State<SettingsCatalogsScreen> {
     body: ListView(
       padding: const EdgeInsets.only(bottom: 16),
       children: [
+        HighlightRow(
+          key: SettingsKeys.booksFolder,
+          child: SettingsValueRow(
+            title: AppStrings.catalogDownloadFolderTitle,
+            subtitle: AppStrings.catalogDownloadFolderHint,
+            value: _shownFolder,
+            badge: _folderPaths.contains(_shownFolder)
+                ? null
+                : AppStrings.settingsFolderToCreate,
+            onTap: () => unawaited(_pickFolder()),
+          ),
+        ),
         HighlightRow(
           key: SettingsKeys.catalogs,
           child: ShelfCatalogsBody(

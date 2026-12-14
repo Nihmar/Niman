@@ -6078,8 +6078,6 @@ final class SlovenianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Prenesi v knjižnico';
   @override
-  String get catalogDownloadSoon => 'Prenos v tej različici še ni na voljo.';
-  @override
   String get tabShelf => 'Polica';
   @override
   String get shelfInLibrary => 'V knjižnici';
@@ -6089,4 +6087,22 @@ final class SlovenianStrings extends Strings {
   String get shelfGridPending =>
       'Tukaj bodo knjige iz knjižnice z naslovnicami, filtri in razvrščanjem. '
       'Ta del šele pride.';
+  @override
+  String get catalogStorageFull => 'V napravi ni več prostora.';
+  @override
+  String get catalogStorageFailed => 'V mapo knjižnice ni mogoče pisati.';
+  @override
+  String get catalogDownloadNotBook => 'Katalog ni poslal knjige.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '»$title« ni bil prenesen. $reason';
+  @override
+  String get booksFolderDefault => 'Knjige';
+  @override
+  String get unknownAuthorFolder => 'Neznani avtor';
+  @override
+  String get catalogDownloadFolderTitle => 'Mapa za prenesene knjige';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Knjige gredo sem, ena mapa na avtorja.';
 }

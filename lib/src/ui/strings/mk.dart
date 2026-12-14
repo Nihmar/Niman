@@ -6076,9 +6076,6 @@ final class MacedonianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Преземи во библиотеката';
   @override
-  String get catalogDownloadSoon =>
-      'Преземањето сè уште не е достапно во оваа верзија.';
-  @override
   String get tabShelf => 'Полица';
   @override
   String get shelfInLibrary => 'Во библиотеката';
@@ -6088,4 +6085,23 @@ final class MacedonianStrings extends Strings {
   String get shelfGridPending =>
       'Овде ќе бидат книгите од библиотеката, со корици, филтри и '
       'подредување. Тој дел допрва доаѓа.';
+  @override
+  String get catalogStorageFull => 'На уредот нема повеќе слободен простор.';
+  @override
+  String get catalogStorageFailed =>
+      'Во папката на библиотеката не може да се пишува.';
+  @override
+  String get catalogDownloadNotBook => 'Каталогот не прати книга.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ не е преземена. $reason';
+  @override
+  String get booksFolderDefault => 'Книги';
+  @override
+  String get unknownAuthorFolder => 'Непознат автор';
+  @override
+  String get catalogDownloadFolderTitle => 'Папка за преземања';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Книгите одат тука, по една папка за автор.';
 }

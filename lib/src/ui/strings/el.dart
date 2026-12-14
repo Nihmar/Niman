@@ -6217,9 +6217,6 @@ final class GreekStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Λήψη στη βιβλιοθήκη';
   @override
-  String get catalogDownloadSoon =>
-      'Η λήψη δεν είναι ακόμη διαθέσιμη σε αυτή την έκδοση.';
-  @override
   String get tabShelf => 'Ράφι';
   @override
   String get shelfInLibrary => 'Στη βιβλιοθήκη';
@@ -6229,4 +6226,24 @@ final class GreekStrings extends Strings {
   String get shelfGridPending =>
       'Εδώ θα εμφανίζονται τα βιβλία της βιβλιοθήκης, με εξώφυλλα, φίλτρα και '
       'ταξινόμηση. Αυτό το μέρος έρχεται αργότερα.';
+  @override
+  String get catalogStorageFull => 'Δεν έχει μείνει χώρος στη συσκευή.';
+  @override
+  String get catalogStorageFailed =>
+      'Δεν είναι δυνατή η εγγραφή στον φάκελο της βιβλιοθήκης.';
+  @override
+  String get catalogDownloadNotBook => 'Ο κατάλογος δεν έστειλε βιβλίο.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      'Το «$title» δεν λήφθηκε. $reason';
+  @override
+  String get booksFolderDefault => 'Βιβλία';
+  @override
+  String get unknownAuthorFolder => 'Άγνωστος συγγραφέας';
+  @override
+  String get catalogDownloadFolderTitle =>
+      'Φάκελος για τα βιβλία που λαμβάνονται';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Τα βιβλία πηγαίνουν εδώ, ένας φάκελος ανά συγγραφέα.';
 }

@@ -6060,9 +6060,6 @@ final class BulgarianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Изтегли в библиотеката';
   @override
-  String get catalogDownloadSoon =>
-      'Изтеглянето още не е налично в тази версия.';
-  @override
   String get tabShelf => 'Рафт';
   @override
   String get shelfInLibrary => 'В библиотеката';
@@ -6072,4 +6069,23 @@ final class BulgarianStrings extends Strings {
   String get shelfGridPending =>
       'Тук ще са книгите на библиотеката, с корици, филтри и подредба. Тази '
       'част предстои.';
+  @override
+  String get catalogStorageFull => 'На устройството не е останало място.';
+  @override
+  String get catalogStorageFailed =>
+      'В папката на библиотеката не може да се пише.';
+  @override
+  String get catalogDownloadNotBook => 'Каталогът не изпрати книга.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» не беше изтеглена. $reason';
+  @override
+  String get booksFolderDefault => 'Книги';
+  @override
+  String get unknownAuthorFolder => 'Неизвестен автор';
+  @override
+  String get catalogDownloadFolderTitle => 'Папка за изтеглените книги';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Книгите отиват тук, по една папка за автор.';
 }

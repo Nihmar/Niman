@@ -6004,9 +6004,6 @@ final class DanishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Hent til biblioteket';
   @override
-  String get catalogDownloadSoon =>
-      'Download er endnu ikke tilgængelig i denne version.';
-  @override
   String get tabShelf => 'Hylde';
   @override
   String get shelfInLibrary => 'I biblioteket';
@@ -6016,4 +6013,22 @@ final class DanishStrings extends Strings {
   String get shelfGridPending =>
       'Her kommer bibliotekets bøger med omslag, filtre og sortering. Den del '
       'mangler endnu.';
+  @override
+  String get catalogStorageFull => 'Der er ikke mere plads på enheden.';
+  @override
+  String get catalogStorageFailed => 'Bibliotekets mappe kan ikke skrives til.';
+  @override
+  String get catalogDownloadNotBook => 'Kataloget sendte ikke en bog.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title” blev ikke hentet. $reason';
+  @override
+  String get booksFolderDefault => 'Bøger';
+  @override
+  String get unknownAuthorFolder => 'Ukendt forfatter';
+  @override
+  String get catalogDownloadFolderTitle => 'Mappe til hentede bøger';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Bøgerne lægges her, i en mappe for hver forfatter.';
 }

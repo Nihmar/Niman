@@ -6033,9 +6033,6 @@ final class LatvianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Lejupielādēt bibliotēkā';
   @override
-  String get catalogDownloadSoon =>
-      'Lejupielāde šajā versijā vēl nav pieejama.';
-  @override
   String get tabShelf => 'Plaukts';
   @override
   String get shelfInLibrary => 'Bibliotēkā';
@@ -6045,4 +6042,22 @@ final class LatvianStrings extends Strings {
   String get shelfGridPending =>
       'Šeit būs bibliotēkas grāmatas ar vāciņiem, filtriem un kārtošanu. Šī '
       'daļa vēl tiks pievienota.';
+  @override
+  String get catalogStorageFull => 'Ierīcē vairs nav vietas.';
+  @override
+  String get catalogStorageFailed => 'Bibliotēkas mapē rakstīt nevar.';
+  @override
+  String get catalogDownloadNotBook => 'Katalogs neatsūtīja grāmatu.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title” netika lejupielādēta. $reason';
+  @override
+  String get booksFolderDefault => 'Grāmatas';
+  @override
+  String get unknownAuthorFolder => 'Nezināms autors';
+  @override
+  String get catalogDownloadFolderTitle => 'Lejupielāžu mape';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Grāmatas nonāk šeit, katram autoram sava mape.';
 }

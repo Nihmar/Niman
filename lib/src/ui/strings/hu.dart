@@ -6071,9 +6071,6 @@ final class HungarianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Letöltés a könyvtárba';
   @override
-  String get catalogDownloadSoon =>
-      'A letöltés még nem érhető el ebben a verzióban.';
-  @override
   String get tabShelf => 'Polc';
   @override
   String get shelfInLibrary => 'A könyvtárban';
@@ -6083,4 +6080,22 @@ final class HungarianStrings extends Strings {
   String get shelfGridPending =>
       'Itt fognak megjelenni a könyvtár könyvei borítóval, szűrőkkel és '
       'rendezéssel. Ez a rész még hátravan.';
+  @override
+  String get catalogStorageFull => 'Nincs több hely az eszközön.';
+  @override
+  String get catalogStorageFailed => 'A könyvtár mappájába nem lehet írni.';
+  @override
+  String get catalogDownloadNotBook => 'A katalógus nem könyvet küldött.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      'A(z) „$title” letöltése nem sikerült. $reason';
+  @override
+  String get booksFolderDefault => 'Könyvek';
+  @override
+  String get unknownAuthorFolder => 'Ismeretlen szerző';
+  @override
+  String get catalogDownloadFolderTitle => 'Letöltési mappa';
+  @override
+  String get catalogDownloadFolderHint =>
+      'A könyvek ide kerülnek, szerzőnként egy mappába.';
 }

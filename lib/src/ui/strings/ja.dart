@@ -5570,8 +5570,6 @@ final class JapaneseStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'ライブラリにダウンロード';
   @override
-  String get catalogDownloadSoon => 'このバージョンではまだダウンロードできません。';
-  @override
   String get tabShelf => '本棚';
   @override
   String get shelfInLibrary => 'ライブラリ内';
@@ -5580,4 +5578,21 @@ final class JapaneseStrings extends Strings {
   @override
   String get shelfGridPending =>
       'ここにライブラリの本が表紙、フィルター、並べ替えとともに並びます。この部分は今後追加されます。';
+  @override
+  String get catalogStorageFull => 'デバイスの空き容量がありません。';
+  @override
+  String get catalogStorageFailed => 'ライブラリのフォルダに書き込めません。';
+  @override
+  String get catalogDownloadNotBook => 'カタログから本が送られてきませんでした。';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '「$title」をダウンロードできませんでした。$reason';
+  @override
+  String get booksFolderDefault => '本';
+  @override
+  String get unknownAuthorFolder => '著者不明';
+  @override
+  String get catalogDownloadFolderTitle => 'ダウンロード先フォルダ';
+  @override
+  String get catalogDownloadFolderHint => '本はここに、著者ごとのフォルダに入ります。';
 }

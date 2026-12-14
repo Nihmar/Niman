@@ -6126,9 +6126,6 @@ final class CatalanStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Baixa a la biblioteca';
   @override
-  String get catalogDownloadSoon =>
-      'La baixada encara no està disponible en aquesta versió.';
-  @override
   String get tabShelf => 'Prestatge';
   @override
   String get shelfInLibrary => 'A la biblioteca';
@@ -6138,4 +6135,23 @@ final class CatalanStrings extends Strings {
   String get shelfGridPending =>
       'Aquí hi haurà els llibres de la biblioteca, amb portades, filtres i '
       "ordenació. Aquesta part encara ha d'arribar.";
+  @override
+  String get catalogStorageFull => 'No queda espai en aquest dispositiu.';
+  @override
+  String get catalogStorageFailed =>
+      'No es pot escriure a la carpeta de la biblioteca.';
+  @override
+  String get catalogDownloadNotBook => 'El catàleg no ha enviat cap llibre.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      "«$title» no s'ha baixat. $reason";
+  @override
+  String get booksFolderDefault => 'Llibres';
+  @override
+  String get unknownAuthorFolder => 'Autor desconegut';
+  @override
+  String get catalogDownloadFolderTitle => 'Carpeta de les baixades';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Els llibres hi van, una carpeta per autor.';
 }

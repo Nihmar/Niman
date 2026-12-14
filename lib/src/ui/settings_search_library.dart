@@ -206,6 +206,20 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
       open: () => pushTrash(SettingsKeys.trashAutoEmpty),
     ),
     SettingsSearchEntry(
+      title: AppStrings.catalogDownloadFolderTitle,
+      area: catalogs,
+      rowKey: SettingsKeys.booksFolder,
+      value: () async {
+        final folder =
+            await controller.librarySettings.books?.downloads.folder
+                .current() ??
+            '';
+        return folder.isEmpty ? AppStrings.booksFolderDefault : folder;
+      },
+      areaId: SettingsAreaId.catalogs,
+      open: () => pushCatalogs(SettingsKeys.booksFolder),
+    ),
+    SettingsSearchEntry(
       title: AppStrings.shelfAddCatalog,
       area: catalogs,
       rowKey: SettingsKeys.catalogs,

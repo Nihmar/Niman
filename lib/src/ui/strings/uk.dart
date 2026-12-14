@@ -6085,8 +6085,6 @@ final class UkrainianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Завантажити до бібліотеки';
   @override
-  String get catalogDownloadSoon => 'Завантаження ще недоступне в цій версії.';
-  @override
   String get tabShelf => 'Полиця';
   @override
   String get shelfInLibrary => 'У бібліотеці';
@@ -6096,4 +6094,22 @@ final class UkrainianStrings extends Strings {
   String get shelfGridPending =>
       "Тут з'являться книги бібліотеки з обкладинками, фільтрами та "
       'сортуванням. Ця частина ще попереду.';
+  @override
+  String get catalogStorageFull => 'На пристрої не лишилося місця.';
+  @override
+  String get catalogStorageFailed => 'У теку бібліотеки не можна записувати.';
+  @override
+  String get catalogDownloadNotBook => 'Каталог не надіслав книгу.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» не завантажено. $reason';
+  @override
+  String get booksFolderDefault => 'Книги';
+  @override
+  String get unknownAuthorFolder => 'Невідомий автор';
+  @override
+  String get catalogDownloadFolderTitle => 'Тека завантажень';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Книги потрапляють сюди, по одній теці на автора.';
 }

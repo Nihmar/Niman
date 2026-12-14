@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/opds_entry.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/shelf/catalog_format_text.dart';
@@ -15,6 +16,7 @@ import 'package:niman/src/ui/strings.dart';
 final class CatalogEntryRow extends StatelessWidget {
   /// The row of [entry] in [state].
   const new({
+    required this.catalog,
     required this.entry,
     required this.state,
     required this.thumbnail,
@@ -25,6 +27,9 @@ final class CatalogEntryRow extends StatelessWidget {
     this.selected = false,
     super.key,
   });
+
+  /// The catalog the book is of.
+  final Catalog catalog;
 
   /// The book.
   final OpdsEntry entry;
@@ -132,7 +137,7 @@ final class CatalogEntryRow extends StatelessWidget {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    thumbnail(context, entry, thumbnailSize),
+                    thumbnail(context, catalog, entry, thumbnailSize),
                     const SizedBox(width: 12),
                     Expanded(
                       child: narrow

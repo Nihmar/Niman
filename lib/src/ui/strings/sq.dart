@@ -6085,9 +6085,6 @@ final class AlbanianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Shkarko në bibliotekë';
   @override
-  String get catalogDownloadSoon =>
-      'Shkarkimi nuk është ende i disponueshëm në këtë version.';
-  @override
   String get tabShelf => 'Rafti';
   @override
   String get shelfInLibrary => 'Në bibliotekë';
@@ -6097,4 +6094,23 @@ final class AlbanianStrings extends Strings {
   String get shelfGridPending =>
       'Këtu do të dalin librat e bibliotekës, me kapakë, filtra dhe renditje. '
       'Kjo pjesë do të vijë më vonë.';
+  @override
+  String get catalogStorageFull => 'Në pajisje nuk ka më vend.';
+  @override
+  String get catalogStorageFailed =>
+      'Në dosjen e bibliotekës nuk mund të shkruhet.';
+  @override
+  String get catalogDownloadNotBook => 'Katalogu nuk dërgoi një libër.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» nuk u shkarkua. $reason';
+  @override
+  String get booksFolderDefault => 'Libra';
+  @override
+  String get unknownAuthorFolder => 'Autor i panjohur';
+  @override
+  String get catalogDownloadFolderTitle => 'Dosja e shkarkimeve';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Librat vendosen këtu, një dosje për çdo autor.';
 }

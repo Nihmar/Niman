@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
+import 'package:niman/src/opds/opds_link.dart';
+import 'package:niman/src/opds/thumbnails/thumbnail_request.dart';
 import 'package:niman/src/ui/shelf/catalog_actions.dart';
 import 'package:niman/src/ui/shelf/catalog_browser.dart';
 import 'package:niman/src/ui/shelf/catalog_browser_page.dart';
@@ -10,10 +12,12 @@ import 'package:niman/src/ui/shelf/catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/catalog_feeds.dart';
 import 'package:niman/src/ui/shelf/catalog_probe_fn.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
+import 'package:niman/src/ui/shelf/library_catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs_page.dart';
 import 'package:niman/src/ui/shelf/shelf_column.dart';
 import 'package:niman/src/ui/shelf/shelf_library_page.dart';
+import 'package:niman/src/ui/shelf/shelf_routes.dart';
 import 'package:niman/src/ui/shelf/shelf_shape.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -31,7 +35,9 @@ final class ShelfView extends StatefulWidget {
   /// PDF at its library-relative path in its reader, as the tree does.
   ///
   /// [opener], [downloads] and [thumbnail] are the seams of the catalogs'
-  /// browsing: the feeds, the download engine and the thumbnails.
+  /// browsing: the feeds, the answers about downloads and the thumbnails.
+  /// Left out, the library's own engine answers (`LibraryCatalogDownloads`,
+  /// its thumbnails); a test hands in fakes.
   const new({
     required this.session,
     required this.openFile,
@@ -39,7 +45,7 @@ final class ShelfView extends StatefulWidget {
     this.probe,
     this.reading = readShelfReading,
     this.downloads,
-    this.thumbnail = placeholderThumbnail,
+    this.thumbnail,
     super.key,
   });
 
@@ -58,11 +64,12 @@ final class ShelfView extends StatefulWidget {
   /// Reads the files being read, for the **Reading** row.
   final ShelfReadingLoader reading;
 
-  /// The download engine's answers; none until it is wired.
-  final CatalogDownloads? downloads;
+  /// Makes what answers the rows about downloads, given the library's
+  /// catalogs and what opens a book; the library's engine's when null.
+  final CatalogDownloadsFactory? downloads;
 
-  /// Draws a thumbnail.
-  final CatalogThumbnailBuilder thumbnail;
+  /// Draws a thumbnail; the library's when null.
+  final CatalogThumbnailBuilder? thumbnail;
 
   @override
   State<ShelfView> createState() => _ShelfViewState();
@@ -75,17 +82,47 @@ final class _ShelfViewState extends State<ShelfView> {
     catalogs: _catalogs,
     probe: widget.probe,
   );
-  late final CatalogDownloads _downloads =
-      widget.downloads ?? NoCatalogDownloads();
+  final ShelfRoutes _routes = ShelfRoutes();
+  late final CatalogDownloads _downloads = (widget.downloads ?? _engine)(
+    _catalogs,
+    _open,
+  );
+  late final CatalogThumbnailBuilder _thumbnail =
+      widget.thumbnail ?? thumbnailsFrom(_thumbnailOf);
   String? _selected;
 
   @override
   void dispose() {
+    if (_downloads case final ChangeNotifier notifier) notifier.dispose();
     _catalogs.dispose();
-    if (widget.downloads == null) {
-      (_downloads as NoCatalogDownloads).dispose();
-    }
     super.dispose();
+  }
+
+  /// The library's answers about downloads: its engine, in the language of
+  /// the moment.
+  static CatalogDownloads _engine(
+    ShelfCatalogs catalogs,
+    ValueChanged<String> open,
+  ) => LibraryCatalogDownloads(
+    catalogs: catalogs,
+    open: open,
+    defaultFolder: () => AppStrings.booksFolderDefault,
+    unknownAuthor: () => AppStrings.unknownAuthorFolder,
+  );
+
+  /// A thumbnail from the library's engine; none while no library is open.
+  ThumbnailRequest _thumbnailOf(Catalog catalog, OpdsLink link) {
+    final books = _catalogs.books;
+    return books == null
+        ? ThumbnailRequest.answered(null)
+        : books.thumbnail(catalog, link);
+  }
+
+  /// Opens a book: the pages the Shelf pushed over the shell go first, or the
+  /// reader would open behind them.
+  void _open(String path) {
+    _routes.closeAll();
+    widget.openFile(path);
   }
 
   Future<void> _add() async {
@@ -102,27 +139,34 @@ final class _ShelfViewState extends State<ShelfView> {
 
   /// Opens [catalog] on a page of its own.
   void _push(Catalog catalog) {
-    Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (context) => CatalogBrowserPage(
-          catalogs: _catalogs,
-          catalogId: catalog.id,
-          actions: _actions,
-          opener: widget.opener,
-          downloads: _downloads,
-          thumbnail: widget.thumbnail,
+    unawaited(
+      _routes.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (context) => CatalogBrowserPage(
+            catalogs: _catalogs,
+            catalogId: catalog.id,
+            actions: _actions,
+            opener: widget.opener,
+            downloads: _downloads,
+            thumbnail: _thumbnail,
+            routes: _routes,
+          ),
         ),
       ),
     );
   }
 
   void _openCatalogs() {
-    Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (context) => ShelfCatalogsPage(
-          catalogs: _catalogs,
-          actions: _actions,
-          onOpen: _push,
+    unawaited(
+      _routes.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (context) => ShelfCatalogsPage(
+            catalogs: _catalogs,
+            actions: _actions,
+            onOpen: _push,
+          ),
         ),
       ),
     );
@@ -164,7 +208,8 @@ final class _ShelfViewState extends State<ShelfView> {
                 actions: _actions,
                 opener: widget.opener,
                 downloads: _downloads,
-                thumbnail: widget.thumbnail,
+                thumbnail: _thumbnail,
+                routes: _routes,
               );
         if (!column) return page;
         return Row(

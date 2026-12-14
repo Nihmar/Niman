@@ -5969,9 +5969,6 @@ final class EstonianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Laadi raamatukokku alla';
   @override
-  String get catalogDownloadSoon =>
-      'Allalaadimine pole selles versioonis veel saadaval.';
-  @override
   String get tabShelf => 'Riiul';
   @override
   String get shelfInLibrary => 'Raamatukogus';
@@ -5981,4 +5978,22 @@ final class EstonianStrings extends Strings {
   String get shelfGridPending =>
       'Siia tulevad raamatukogu raamatud koos kaante, filtrite ja '
       'sortimisega. See osa on alles tulemas.';
+  @override
+  String get catalogStorageFull => 'Seadmes pole enam ruumi.';
+  @override
+  String get catalogStorageFailed => 'Raamatukogu kausta ei saa kirjutada.';
+  @override
+  String get catalogDownloadNotBook => 'Kataloog ei saatnud raamatut.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ ei laaditud alla. $reason';
+  @override
+  String get booksFolderDefault => 'Raamatud';
+  @override
+  String get unknownAuthorFolder => 'Tundmatu autor';
+  @override
+  String get catalogDownloadFolderTitle => 'Allalaaditud raamatute kaust';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Raamatud lähevad siia, iga autori jaoks eraldi kaust.';
 }

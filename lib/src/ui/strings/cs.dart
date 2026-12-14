@@ -6032,9 +6032,6 @@ final class CzechStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Stáhnout do knihovny';
   @override
-  String get catalogDownloadSoon =>
-      'Stahování zatím v této verzi není dostupné.';
-  @override
   String get tabShelf => 'Police';
   @override
   String get shelfInLibrary => 'V knihovně';
@@ -6044,4 +6041,22 @@ final class CzechStrings extends Strings {
   String get shelfGridPending =>
       'Tady budou knihy knihovny s obálkami, filtry a řazením. Tahle část '
       'teprve přijde.';
+  @override
+  String get catalogStorageFull => 'V zařízení už není místo.';
+  @override
+  String get catalogStorageFailed => 'Do složky knihovny nelze zapisovat.';
+  @override
+  String get catalogDownloadNotBook => 'Katalog neposlal knihu.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ se nepodařilo stáhnout. $reason';
+  @override
+  String get booksFolderDefault => 'Knihy';
+  @override
+  String get unknownAuthorFolder => 'Neznámý autor';
+  @override
+  String get catalogDownloadFolderTitle => 'Složka pro stažené knihy';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Knihy se ukládají sem, do složky pro každého autora.';
 }

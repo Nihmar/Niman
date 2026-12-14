@@ -6125,9 +6125,6 @@ final class RomanianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Descarcă în bibliotecă';
   @override
-  String get catalogDownloadSoon =>
-      'Descărcarea nu este încă disponibilă în această versiune.';
-  @override
   String get tabShelf => 'Raft';
   @override
   String get shelfInLibrary => 'În bibliotecă';
@@ -6137,6 +6134,25 @@ final class RomanianStrings extends Strings {
   String get shelfGridPending =>
       'Aici vor apărea cărțile bibliotecii, cu coperți, filtre și sortare. '
       'Această parte urmează.';
+  @override
+  String get catalogStorageFull => 'Pe acest dispozitiv nu mai este loc.';
+  @override
+  String get catalogStorageFailed =>
+      'În dosarul bibliotecii nu se poate scrie.';
+  @override
+  String get catalogDownloadNotBook => 'Catalogul nu a trimis o carte.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title” nu a fost descărcată. $reason';
+  @override
+  String get booksFolderDefault => 'Cărți';
+  @override
+  String get unknownAuthorFolder => 'Autor necunoscut';
+  @override
+  String get catalogDownloadFolderTitle => 'Dosarul descărcărilor';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Cărțile ajung aici, câte un dosar pentru fiecare autor.';
 }
 
 /// The "de" Romanian puts between a number from 20 up and what it counts:

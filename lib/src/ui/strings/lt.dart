@@ -6108,9 +6108,6 @@ final class LithuanianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Atsisiųsti į biblioteką';
   @override
-  String get catalogDownloadSoon =>
-      'Atsisiuntimas šioje versijoje dar nepasiekiamas.';
-  @override
   String get tabShelf => 'Lentyna';
   @override
   String get shelfInLibrary => 'Bibliotekoje';
@@ -6120,4 +6117,22 @@ final class LithuanianStrings extends Strings {
   String get shelfGridPending =>
       'Čia bus bibliotekos knygos su viršeliais, filtrais ir rikiavimu. Ši '
       'dalis dar bus pridėta.';
+  @override
+  String get catalogStorageFull => 'Įrenginyje nebėra vietos.';
+  @override
+  String get catalogStorageFailed => 'Į bibliotekos aplanką rašyti negalima.';
+  @override
+  String get catalogDownloadNotBook => 'Katalogas neatsiuntė knygos.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ neatsisiųsta. $reason';
+  @override
+  String get booksFolderDefault => 'Knygos';
+  @override
+  String get unknownAuthorFolder => 'Nežinomas autorius';
+  @override
+  String get catalogDownloadFolderTitle => 'Atsisiuntimų aplankas';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Knygos patenka čia, kiekvienam autoriui po aplanką.';
 }

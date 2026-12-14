@@ -6057,9 +6057,6 @@ final class CroatianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Preuzmi u knjižnicu';
   @override
-  String get catalogDownloadSoon =>
-      'Preuzimanje još nije dostupno u ovoj verziji.';
-  @override
   String get tabShelf => 'Polica';
   @override
   String get shelfInLibrary => 'U knjižnici';
@@ -6069,4 +6066,22 @@ final class CroatianStrings extends Strings {
   String get shelfGridPending =>
       'Ovdje će biti knjige iz knjižnice, s koricama, filtrima i sortiranjem. '
       'Taj dio tek dolazi.';
+  @override
+  String get catalogStorageFull => 'Na uređaju nema više slobodnog prostora.';
+  @override
+  String get catalogStorageFailed => 'U mapu knjižnice nije moguće pisati.';
+  @override
+  String get catalogDownloadNotBook => 'Katalog nije poslao knjigu.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ nije preuzeta. $reason';
+  @override
+  String get booksFolderDefault => 'Knjige';
+  @override
+  String get unknownAuthorFolder => 'Nepoznat autor';
+  @override
+  String get catalogDownloadFolderTitle => 'Mapa za preuzete knjige';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Knjige idu ovdje, jedna mapa po autoru.';
 }

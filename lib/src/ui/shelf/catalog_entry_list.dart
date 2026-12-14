@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/opds_entry.dart';
 import 'package:niman/src/ui/pointer_density.dart';
 import 'package:niman/src/ui/shelf/catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/catalog_entry_row.dart';
+import 'package:niman/src/ui/shelf/catalog_format_list.dart';
 import 'package:niman/src/ui/shelf/catalog_level.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -15,6 +17,7 @@ import 'package:niman/src/ui/strings.dart';
 final class CatalogEntryList extends StatelessWidget {
   /// The entries of [level].
   const new({
+    required this.catalog,
     required this.level,
     required this.downloads,
     required this.thumbnail,
@@ -24,6 +27,9 @@ final class CatalogEntryList extends StatelessWidget {
     this.selectedId,
     super.key,
   });
+
+  /// The catalog the feed is of.
+  final Catalog catalog;
 
   /// The feed on screen.
   final CatalogLevel level;
@@ -79,23 +85,25 @@ final class CatalogEntryList extends StatelessWidget {
             return _FolderRow(entry: entry, onTap: () => onOpenFolder(entry));
           }
           return CatalogEntryRow(
+            catalog: catalog,
             entry: entry,
-            state: downloads.stateOf(entry),
+            state: downloads.stateOf(catalog, entry),
             thumbnail: thumbnail,
             selected: entry.id == selectedId,
             onTap: () => onSelect(entry),
             onDownload: _download(entry),
-            onCancel: downloads.cancelOf(entry),
-            onRead: downloads.readOf(entry),
+            onCancel: downloads.cancelOf(catalog, entry),
+            onRead: downloads.readOf(catalog, entry),
           );
         },
       ),
     );
   }
 
+  /// The row downloads the format the book's page chooses first.
   VoidCallback? _download(OpdsEntry entry) {
-    final formats = entry.openable;
-    return formats.isEmpty ? null : downloads.downloadOf(entry, formats.first);
+    final format = CatalogFormatList.preselectedOf(entry);
+    return format == null ? null : downloads.downloadOf(catalog, entry, format);
   }
 }
 

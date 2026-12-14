@@ -3,6 +3,7 @@
 // upright; the Reading row; the catalogs added, changed, removed and
 // followed (the switch, the library, a sync); and the first catalog offering
 // the tab it can be reached from.
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/features.dart';
@@ -12,9 +13,12 @@ import 'package:niman/src/opds/catalog/catalog_address.dart';
 import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/ui/shelf/catalog_downloads.dart';
+import 'package:niman/src/ui/shelf/catalog_row_state.dart';
 import 'package:niman/src/ui/shelf/shelf_view.dart';
 import 'package:niman/src/ui/strings.dart';
 
+import '../fakes/fake_catalog_downloads.dart';
 import '../fakes/fake_catalog_feeds.dart';
 import '../fakes/fake_catalog_probe.dart';
 import '../fakes/fake_catalog_secret_store.dart';
@@ -66,6 +70,7 @@ void main() {
     Size size = _landscape,
     double textScale = 1,
     List<String> catalogs = const ['Home', 'Comics'],
+    CatalogDownloadsFactory? downloads,
   }) async {
     fx = (await tester.runAsync(ShelfFixture.open))!;
     addTearDown(() => tester.runAsync(fx.dispose));
@@ -89,6 +94,7 @@ void main() {
             opener: (catalog, access) => feeds,
             probe: probe.call,
             reading: (root) async => reading,
+            downloads: downloads,
           ),
         ),
       ),
@@ -231,6 +237,81 @@ void main() {
       expect(find.byKey(Key('catalog-browser-$id')), findsNothing);
       expect(find.byKey(const Key('shelf-catalogs-page')), findsOneWidget);
       expect(find.text('Renamed'), findsNothing);
+    });
+  });
+
+  group('Read, from a page pushed over the shell', () {
+    FakeCatalogDownloads? fake;
+
+    CatalogDownloadsFactory inLibrary() => (catalogs, open) {
+      fake = FakeCatalogDownloads()
+        ..states['b0'] = const CatalogInLibrary('Libri/Zeno.epub')
+        ..reads['b0'] = () => open('Libri/Zeno.epub');
+      return fake!;
+    };
+
+    testWidgets('opens the book with every page of the Shelf gone, from a '
+        "book's page", (tester) async {
+      await boot(tester, size: _phone, downloads: inLibrary());
+      await tester.tap(find.byKey(const Key('shelf-catalogs-button')));
+      await tester.pumpAndSettle();
+      await tester.tap(tile('Home'));
+      await tester.pumpAndSettle();
+      await tester.tap(entry('b0'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('catalog-book-page')), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('catalog-read')));
+      await tester.pumpAndSettle();
+
+      expect(opened, ['Libri/Zeno.epub']);
+      expect(find.byKey(const Key('catalog-book-page')), findsNothing);
+      expect(find.byKey(const Key('shelf-catalogs-page')), findsNothing);
+      expect(find.byKey(const Key('catalog-entries')), findsNothing);
+      expect(find.byKey(const Key('shelf-library-page')), findsOneWidget);
+      expect(
+        Navigator.of(
+          tester.element(find.byKey(const Key('shelf-library-page'))),
+        ).canPop(),
+        isFalse,
+        reason: 'the reader would otherwise open behind them',
+      );
+    });
+
+    testWidgets("and from a row of the catalog's page", (tester) async {
+      await boot(tester, size: _phone, downloads: inLibrary());
+      await tester.tap(find.byKey(const Key('shelf-catalogs-button')));
+      await tester.pumpAndSettle();
+      await tester.tap(tile('Home'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('catalog-read')));
+      await tester.pumpAndSettle();
+      expect(opened, ['Libri/Zeno.epub']);
+      expect(find.byKey(const Key('catalog-entries')), findsNothing);
+      expect(find.byKey(const Key('shelf-catalogs-page')), findsNothing);
+    });
+
+    testWidgets('takes away what the Shelf pushed, and nothing else', (
+      tester,
+    ) async {
+      await boot(tester, size: _phone, downloads: inLibrary());
+      await tester.tap(find.byKey(const Key('shelf-catalogs-button')));
+      await tester.pumpAndSettle();
+      await tester.tap(tile('Home'));
+      await tester.pumpAndSettle();
+      // A page that is not the Shelf's, over its pages.
+      final context = tester.element(find.byKey(const Key('catalog-entries')));
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(builder: (_) => const Scaffold(key: Key('other'))),
+      );
+      await tester.pumpAndSettle();
+
+      fake!.reads['b0']!();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('other')), findsOneWidget);
+      expect(find.byKey(const Key('shelf-catalogs-page')), findsNothing);
+      expect(opened, ['Libri/Zeno.epub']);
     });
   });
 

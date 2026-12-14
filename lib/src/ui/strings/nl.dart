@@ -6108,9 +6108,6 @@ final class DutchStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Downloaden naar de bibliotheek';
   @override
-  String get catalogDownloadSoon =>
-      'Downloaden is in deze versie nog niet beschikbaar.';
-  @override
   String get tabShelf => 'Plank';
   @override
   String get shelfInLibrary => 'In de bibliotheek';
@@ -6120,4 +6117,23 @@ final class DutchStrings extends Strings {
   String get shelfGridPending =>
       'Hier komen de boeken van de bibliotheek, met omslagen, filters en '
       'sortering. Dat deel komt nog.';
+  @override
+  String get catalogStorageFull => 'Er is geen ruimte meer op dit apparaat.';
+  @override
+  String get catalogStorageFailed =>
+      'In de map van de bibliotheek kan niet worden geschreven.';
+  @override
+  String get catalogDownloadNotBook => 'De catalogus heeft geen boek gestuurd.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '‘$title’ is niet gedownload. $reason';
+  @override
+  String get booksFolderDefault => 'Boeken';
+  @override
+  String get unknownAuthorFolder => 'Onbekende auteur';
+  @override
+  String get catalogDownloadFolderTitle => 'Downloadmap';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Boeken komen hier, één map per auteur.';
 }

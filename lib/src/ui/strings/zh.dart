@@ -5447,8 +5447,6 @@ final class ChineseStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => '下载到资料库';
   @override
-  String get catalogDownloadSoon => '此版本暂不支持下载。';
-  @override
   String get tabShelf => '书架';
   @override
   String get shelfInLibrary => '资料库中';
@@ -5456,4 +5454,21 @@ final class ChineseStrings extends Strings {
   String get shelfReading => '在读';
   @override
   String get shelfGridPending => '资料库中的书将在此列出,带封面、筛选和排序。这部分尚未推出。';
+  @override
+  String get catalogStorageFull => '设备上没有剩余空间了。';
+  @override
+  String get catalogStorageFailed => '无法写入资料库的文件夹。';
+  @override
+  String get catalogDownloadNotBook => '目录没有发来书。';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title”未能下载。$reason';
+  @override
+  String get booksFolderDefault => '书籍';
+  @override
+  String get unknownAuthorFolder => '作者不详';
+  @override
+  String get catalogDownloadFolderTitle => '下载文件夹';
+  @override
+  String get catalogDownloadFolderHint => '书会放在这里,每位作者一个文件夹。';
 }

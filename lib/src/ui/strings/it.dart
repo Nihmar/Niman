@@ -6088,9 +6088,6 @@ final class ItalianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Scarica nella libreria';
   @override
-  String get catalogDownloadSoon =>
-      'Lo scaricamento non è ancora disponibile in questa versione.';
-  @override
   String get tabShelf => 'Scaffale';
   @override
   String get shelfInLibrary => 'Nella libreria';
@@ -6100,4 +6097,23 @@ final class ItalianStrings extends Strings {
   String get shelfGridPending =>
       'Qui compariranno i libri della libreria, con copertine, filtri e '
       'ordinamento. Questa parte deve ancora arrivare.';
+  @override
+  String get catalogStorageFull => "Sul dispositivo non c'è più spazio.";
+  @override
+  String get catalogStorageFailed =>
+      'Non si può scrivere nella cartella della libreria.';
+  @override
+  String get catalogDownloadNotBook => 'Il catalogo non ha mandato un libro.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» non è stato scaricato. $reason';
+  @override
+  String get booksFolderDefault => 'Libri';
+  @override
+  String get unknownAuthorFolder => 'Autore sconosciuto';
+  @override
+  String get catalogDownloadFolderTitle => 'Cartella dei download';
+  @override
+  String get catalogDownloadFolderHint =>
+      'I libri vanno qui, una cartella per autore.';
 }

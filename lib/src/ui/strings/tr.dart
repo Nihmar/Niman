@@ -5995,8 +5995,6 @@ final class TurkishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Kitaplığa indir';
   @override
-  String get catalogDownloadSoon => 'İndirme bu sürümde henüz kullanılamıyor.';
-  @override
   String get tabShelf => 'Raf';
   @override
   String get shelfInLibrary => 'Kitaplıkta';
@@ -6006,4 +6004,22 @@ final class TurkishStrings extends Strings {
   String get shelfGridPending =>
       'Kitaplıktaki kitaplar burada kapaklar, süzgeçler ve sıralamayla '
       'listelenecek. Bu kısım henüz gelmedi.';
+  @override
+  String get catalogStorageFull => 'Cihazda yer kalmadı.';
+  @override
+  String get catalogStorageFailed => 'Kitaplığın klasörüne yazılamıyor.';
+  @override
+  String get catalogDownloadNotBook => 'Katalog bir kitap göndermedi.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title” indirilemedi. $reason';
+  @override
+  String get booksFolderDefault => 'Kitaplar';
+  @override
+  String get unknownAuthorFolder => 'Bilinmeyen yazar';
+  @override
+  String get catalogDownloadFolderTitle => 'İndirme klasörü';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Kitaplar buraya gelir, her yazar için bir klasör.';
 }

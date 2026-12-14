@@ -6068,9 +6068,6 @@ final class SwedishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Ladda ned till biblioteket';
   @override
-  String get catalogDownloadSoon =>
-      'Nedladdning är inte tillgänglig ännu i den här versionen.';
-  @override
   String get tabShelf => 'Hylla';
   @override
   String get shelfInLibrary => 'I biblioteket';
@@ -6080,4 +6077,23 @@ final class SwedishStrings extends Strings {
   String get shelfGridPending =>
       'Här visas bibliotekets böcker, med omslag, filter och sortering. Den '
       'delen kommer senare.';
+  @override
+  String get catalogStorageFull => 'Det finns inget utrymme kvar på enheten.';
+  @override
+  String get catalogStorageFailed =>
+      'Det går inte att skriva till bibliotekets mapp.';
+  @override
+  String get catalogDownloadNotBook => 'Katalogen skickade ingen bok.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '”$title” laddades inte ned. $reason';
+  @override
+  String get booksFolderDefault => 'Böcker';
+  @override
+  String get unknownAuthorFolder => 'Okänd författare';
+  @override
+  String get catalogDownloadFolderTitle => 'Mapp för nedladdade böcker';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Böckerna hamnar här, en mapp per författare.';
 }

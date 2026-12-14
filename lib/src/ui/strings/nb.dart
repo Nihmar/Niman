@@ -6015,9 +6015,6 @@ final class NorwegianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Last ned til biblioteket';
   @override
-  String get catalogDownloadSoon =>
-      'Nedlasting er ikke tilgjengelig ennå i denne versjonen.';
-  @override
   String get tabShelf => 'Hylle';
   @override
   String get shelfInLibrary => 'I biblioteket';
@@ -6027,4 +6024,23 @@ final class NorwegianStrings extends Strings {
   String get shelfGridPending =>
       'Her kommer bibliotekets bøker, med omslag, filtre og sortering. Den '
       'delen kommer senere.';
+  @override
+  String get catalogStorageFull => 'Det er ikke mer plass på enheten.';
+  @override
+  String get catalogStorageFailed =>
+      'Det går ikke an å skrive til bibliotekets mappe.';
+  @override
+  String get catalogDownloadNotBook => 'Katalogen sendte ikke en bok.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» ble ikke lastet ned. $reason';
+  @override
+  String get booksFolderDefault => 'Bøker';
+  @override
+  String get unknownAuthorFolder => 'Ukjent forfatter';
+  @override
+  String get catalogDownloadFolderTitle => 'Nedlastingsmappe';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Bøkene legges her, én mappe per forfatter.';
 }

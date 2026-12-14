@@ -6,6 +6,7 @@ import 'package:niman/src/ui/shelf/catalog_feeds.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
 import 'package:niman/src/ui/shelf/shelf_page_closing.dart';
+import 'package:niman/src/ui/shelf/shelf_routes.dart';
 
 /// A catalog on a page of its own (#1523): what a phone, and a tablet held
 /// upright, push when a catalog is opened from the **Catalogs** page.
@@ -22,6 +23,7 @@ final class CatalogBrowserPage extends StatefulWidget {
     required this.opener,
     required this.downloads,
     required this.thumbnail,
+    required this.routes,
     super.key,
   });
 
@@ -42,6 +44,9 @@ final class CatalogBrowserPage extends StatefulWidget {
 
   /// Draws the thumbnails.
   final CatalogThumbnailBuilder thumbnail;
+
+  /// The pages the Shelf has pushed.
+  final ShelfRoutes routes;
 
   @override
   State<CatalogBrowserPage> createState() => _CatalogBrowserPageState();
@@ -75,6 +80,7 @@ final class _CatalogBrowserPageState extends State<CatalogBrowserPage> {
             opener: widget.opener,
             downloads: widget.downloads,
             thumbnail: widget.thumbnail,
+            routes: widget.routes,
             pushed: true,
           ),
         );

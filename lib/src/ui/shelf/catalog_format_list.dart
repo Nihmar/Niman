@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:niman/src/opds/opds_acquisition.dart';
+import 'package:niman/src/opds/opds_entry.dart';
 import 'package:niman/src/ui/shelf/catalog_format_text.dart';
 import 'package:niman/src/ui/strings.dart';
 
@@ -34,6 +35,13 @@ final class CatalogFormatList extends StatelessWidget {
       first ??= i;
     }
     return first;
+  }
+
+  /// The format [entry]'s row and its page download unless another is
+  /// chosen: [preselected] of its acquisitions, or null when none opens.
+  static OpdsAcquisition? preselectedOf(OpdsEntry entry) {
+    final index = preselected(entry.acquisitions);
+    return index == null ? null : entry.acquisitions[index];
   }
 
   @override

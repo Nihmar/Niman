@@ -6070,9 +6070,6 @@ final class PortugueseStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Baixar para a biblioteca';
   @override
-  String get catalogDownloadSoon =>
-      'O download ainda não está disponível nesta versão.';
-  @override
   String get tabShelf => 'Estante';
   @override
   String get shelfInLibrary => 'Na biblioteca';
@@ -6082,4 +6079,23 @@ final class PortugueseStrings extends Strings {
   String get shelfGridPending =>
       'Aqui aparecerão os livros da biblioteca, com capas, filtros e '
       'ordenação. Essa parte ainda está por vir.';
+  @override
+  String get catalogStorageFull => 'Não há mais espaço neste dispositivo.';
+  @override
+  String get catalogStorageFailed =>
+      'Não é possível gravar na pasta da biblioteca.';
+  @override
+  String get catalogDownloadNotBook => 'O catálogo não enviou um livro.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title” não foi baixado. $reason';
+  @override
+  String get booksFolderDefault => 'Livros';
+  @override
+  String get unknownAuthorFolder => 'Autor desconhecido';
+  @override
+  String get catalogDownloadFolderTitle => 'Pasta de downloads';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Os livros vão para cá, uma pasta por autor.';
 }

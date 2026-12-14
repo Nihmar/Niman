@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/opds_entry.dart';
 import 'package:niman/src/ui/shelf/catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/catalog_format_list.dart';
@@ -10,13 +11,13 @@ import 'package:niman/src/ui/strings.dart';
 /// metadata the catalog gives, the formats, **Download into the library**
 /// and the summary, as the catalog words it.
 ///
-/// Download is the engine's: until [downloads] answers for it the button is
-/// there and disabled, and the page says so.
+/// Download is the library's engine's: the button is there, and enabled when
+/// [downloads] has something to do for the chosen format.
 final class CatalogBookPage extends StatefulWidget {
-  /// The page of [entry], from the catalog called [catalogName].
+  /// The page of [entry], from [catalog].
   const new({
     required this.entry,
-    required this.catalogName,
+    required this.catalog,
     required this.downloads,
     required this.thumbnail,
     super.key,
@@ -26,7 +27,7 @@ final class CatalogBookPage extends StatefulWidget {
   final OpdsEntry entry;
 
   /// The catalog it comes from.
-  final String catalogName;
+  final Catalog catalog;
 
   /// What it says about the library and the downloads.
   final CatalogDownloads downloads;
@@ -73,7 +74,7 @@ final class _CatalogBookPageState extends State<CatalogBookPage> {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                widget.thumbnail(context, entry, 140),
+                widget.thumbnail(context, widget.catalog, entry, 140),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
@@ -87,7 +88,7 @@ final class _CatalogBookPageState extends State<CatalogBookPage> {
                         ),
                       if (facts.isNotEmpty) Text(facts, style: muted),
                       Text(
-                        AppStrings.catalogFromCatalog(widget.catalogName),
+                        AppStrings.catalogFromCatalog(widget.catalog.name),
                         key: const Key('catalog-book-origin'),
                         style: muted,
                       ),
@@ -128,13 +129,12 @@ final class _CatalogBookPageState extends State<CatalogBookPage> {
   Widget _action(BuildContext context) {
     final entry = widget.entry;
     final downloads = widget.downloads;
-    final state = downloads.stateOf(entry);
+    final state = downloads.stateOf(widget.catalog, entry);
     final index = _format;
     final format = index == null ? null : entry.acquisitions[index];
     final onDownload = format == null
         ? null
-        : downloads.downloadOf(entry, format);
-    final theme = Theme.of(context);
+        : downloads.downloadOf(widget.catalog, entry, format);
     return switch (state) {
       CatalogInLibrary() => Row(
         children: [
@@ -144,7 +144,7 @@ final class _CatalogBookPageState extends State<CatalogBookPage> {
           const Spacer(),
           FilledButton(
             key: const Key('catalog-read'),
-            onPressed: downloads.readOf(entry),
+            onPressed: downloads.readOf(widget.catalog, entry),
             child: Text(AppStrings.actionOpen),
           ),
         ],
@@ -159,34 +159,21 @@ final class _CatalogBookPageState extends State<CatalogBookPage> {
           ),
           TextButton(
             key: const Key('catalog-cancel-download'),
-            onPressed: downloads.cancelOf(entry),
+            onPressed: downloads.cancelOf(widget.catalog, entry),
             child: Text(AppStrings.actionCancel),
           ),
         ],
       ),
       CatalogDownloadable() ||
       CatalogProtected() ||
-      CatalogNoOpenFormat() => Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          FilledButton.icon(
-            key: const Key('catalog-download'),
-            onPressed: state is CatalogDownloadable ? onDownload : null,
-            icon: const Icon(Icons.download_outlined),
-            label: Text(AppStrings.catalogDownloadIntoLibrary),
-          ),
-          if (state is CatalogDownloadable && onDownload == null)
-            Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text(
-                AppStrings.catalogDownloadSoon,
-                key: const Key('catalog-download-soon'),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-        ],
+      CatalogNoOpenFormat() => Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: FilledButton.icon(
+          key: const Key('catalog-download'),
+          onPressed: state is CatalogDownloadable ? onDownload : null,
+          icon: const Icon(Icons.download_outlined),
+          label: Text(AppStrings.catalogDownloadIntoLibrary),
+        ),
       ),
     };
   }

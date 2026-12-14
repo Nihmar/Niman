@@ -6075,9 +6075,6 @@ final class FinnishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Lataa kirjastoon';
   @override
-  String get catalogDownloadSoon =>
-      'Lataaminen ei ole vielä käytettävissä tässä versiossa.';
-  @override
   String get tabShelf => 'Hylly';
   @override
   String get shelfInLibrary => 'Kirjastossa';
@@ -6087,4 +6084,22 @@ final class FinnishStrings extends Strings {
   String get shelfGridPending =>
       'Tähän tulevat kirjaston kirjat kansineen, suodattimineen ja '
       'lajitteluineen. Tämä osa on vielä tulossa.';
+  @override
+  String get catalogStorageFull => 'Laitteessa ei ole enää tilaa.';
+  @override
+  String get catalogStorageFailed => 'Kirjaston kansioon ei voi kirjoittaa.';
+  @override
+  String get catalogDownloadNotBook => 'Luettelo ei lähettänyt kirjaa.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '”$title” ei latautunut. $reason';
+  @override
+  String get booksFolderDefault => 'Kirjat';
+  @override
+  String get unknownAuthorFolder => 'Tuntematon kirjoittaja';
+  @override
+  String get catalogDownloadFolderTitle => 'Ladattujen kirjojen kansio';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Kirjat tallennetaan tänne, yksi kansio kirjoittajaa kohden.';
 }

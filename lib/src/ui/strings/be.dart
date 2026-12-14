@@ -6096,9 +6096,6 @@ final class BelarusianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Спампаваць у бібліятэку';
   @override
-  String get catalogDownloadSoon =>
-      'Спампоўка пакуль недаступная ў гэтай версіі.';
-  @override
   String get tabShelf => 'Паліца';
   @override
   String get shelfInLibrary => 'У бібліятэцы';
@@ -6108,4 +6105,22 @@ final class BelarusianStrings extends Strings {
   String get shelfGridPending =>
       'Тут будуць кнігі бібліятэкі з вокладкамі, фільтрамі і сартаваннем. '
       'Гэтая частка яшчэ наперадзе.';
+  @override
+  String get catalogStorageFull => 'На прыладзе не засталося месца.';
+  @override
+  String get catalogStorageFailed => 'У тэчку бібліятэкі нельга запісаць.';
+  @override
+  String get catalogDownloadNotBook => 'Каталог не даслаў кнігу.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» не спампавана. $reason';
+  @override
+  String get booksFolderDefault => 'Кнігі';
+  @override
+  String get unknownAuthorFolder => 'Невядомы аўтар';
+  @override
+  String get catalogDownloadFolderTitle => 'Тэчка для спампаваных кніг';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Кнігі трапляюць сюды, у асобную тэчку для кожнага аўтара.';
 }

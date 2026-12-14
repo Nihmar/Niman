@@ -5962,9 +5962,6 @@ final class EnglishStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Download into the library';
   @override
-  String get catalogDownloadSoon =>
-      'Downloading is not available yet in this version.';
-  @override
   String get tabShelf => 'Shelf';
   @override
   String get shelfInLibrary => 'In the library';
@@ -5974,4 +5971,22 @@ final class EnglishStrings extends Strings {
   String get shelfGridPending =>
       "The library's books will be listed here, with covers, filters and "
       'sorting. That part is still to come.';
+  @override
+  String get catalogStorageFull => 'There is no room left on this device.';
+  @override
+  String get catalogStorageFailed => "The library's folder cannot be written.";
+  @override
+  String get catalogDownloadNotBook => 'The catalog did not send a book.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title” was not downloaded. $reason';
+  @override
+  String get booksFolderDefault => 'Books';
+  @override
+  String get unknownAuthorFolder => 'Unknown author';
+  @override
+  String get catalogDownloadFolderTitle => 'Download folder';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Books go here, one folder per author.';
 }

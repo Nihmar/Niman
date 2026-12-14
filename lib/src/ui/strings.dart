@@ -3016,9 +3016,17 @@ final class AppStrings {
   static String get catalogFormatNoOpen => _s.catalogFormatNoOpen;
   static String catalogFromCatalog(String name) => _s.catalogFromCatalog(name);
   static String get catalogDownloadIntoLibrary => _s.catalogDownloadIntoLibrary;
-  static String get catalogDownloadSoon => _s.catalogDownloadSoon;
   static String get tabShelf => _s.tabShelf;
   static String get shelfInLibrary => _s.shelfInLibrary;
   static String get shelfReading => _s.shelfReading;
   static String get shelfGridPending => _s.shelfGridPending;
+  static String get catalogStorageFull => _s.catalogStorageFull;
+  static String get catalogStorageFailed => _s.catalogStorageFailed;
+  static String get catalogDownloadNotBook => _s.catalogDownloadNotBook;
+  static String catalogDownloadFailed(String title, String reason) =>
+      _s.catalogDownloadFailed(title, reason);
+  static String get booksFolderDefault => _s.booksFolderDefault;
+  static String get unknownAuthorFolder => _s.unknownAuthorFolder;
+  static String get catalogDownloadFolderTitle => _s.catalogDownloadFolderTitle;
+  static String get catalogDownloadFolderHint => _s.catalogDownloadFolderHint;
 }

@@ -2,14 +2,20 @@
 // by its key while hidden, a destination of the rail and of the phone's bar
 // once shown, and gone with the readers; and in Settings, the way to the
 // first catalog that needs no Shelf.
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/app.dart';
 import 'package:niman/src/core/settings/features.dart';
+import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/library_features.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/opds/catalog/catalog.dart';
+import 'package:niman/src/opds/catalog/catalog_service.dart';
+import 'package:niman/src/opds/library_books.dart';
 import 'package:niman/src/todo/todo_source.dart';
 import 'package:niman/src/ui/settings_area_features.dart';
 import 'package:niman/src/ui/settings_areas.dart';
@@ -17,10 +23,14 @@ import 'package:niman/src/ui/shelf/settings_catalogs.dart';
 import 'package:niman/src/ui/shelf/shelf_offer.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/window_controller.dart';
+import 'package:path/path.dart' as p;
 
+import '../fakes/fake_catalog_secret_store.dart';
 import '../fakes/fake_library_session.dart';
+import '../fakes/fake_opds_server.dart';
 import '../fakes/fake_todo_source.dart';
 import '../fakes/fake_window_controller.dart';
+import '../fakes/opds_samples.dart';
 import '../fakes/shelf_fixture.dart';
 import '../fakes/shell_harness.dart';
 import '../fakes/tablet_shell.dart';
@@ -139,6 +149,78 @@ void main() {
     }, variant: tabletPlatform);
   });
 
+  group('a download that fails', () {
+    testWidgets('is said from wherever the user is, the Shelf out of sight', (
+      tester,
+    ) async {
+      await pumpTabletShell(
+        tester,
+        controller: controller,
+        filePicker: filePicker,
+      );
+      final dir = Directory.systemTemp.createTempSync('niman_shell_books_');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final server = (await tester.runAsync(
+        () => FakeOpdsServer.start((r) => r.response.statusCode = 404),
+      ))!;
+      addTearDown(() => tester.runAsync(server.close));
+      final books = (await tester.runAsync(() async {
+        final repo = LibraryConfigRepo(dir.path);
+        return LibraryBooks(
+          root: dir.path,
+          config: repo,
+          catalogs: CatalogService(
+            libraryPath: dir.path,
+            config: repo,
+            secrets: FakeCatalogSecretStore(),
+          ),
+          syncChanges: () => null,
+          wrote: (root, files) async {},
+          cacheDirectory: () async => Directory(p.join(dir.path, '.cache')),
+        );
+      }))!;
+      addTearDown(books.dispose);
+      controller
+        ..books = books
+        ..notify();
+      await tester.pump();
+      // Files is on screen: the Shelf was never visited.
+      expect(find.byKey(const Key('shelf-view')), findsNothing);
+
+      await tester.runAsync(() async {
+        final failed = books.failures.first;
+        final download = books.download(
+          catalog: Catalog(
+            id: 'c1',
+            name: 'x',
+            url: server.url('/opds').toString(),
+          ),
+          entry: sampleEntry(),
+          acquisition: sampleAcquisition(server.url('/get/1.epub')),
+          defaultFolder: 'Libri',
+          unknownAuthor: 'Autore',
+        );
+        try {
+          await download.result;
+        } on Object {
+          // Said, below.
+        }
+        await failed.timeout(const Duration(minutes: 2));
+      });
+      await tester.pump();
+      expect(find.byKey(const Key('download-failed')), findsOneWidget);
+      expect(
+        find.text(
+          AppStrings.catalogDownloadFailed(
+            'Senilità',
+            AppStrings.catalogNotFound,
+          ),
+        ),
+        findsOneWidget,
+      );
+    }, variant: tabletPlatform);
+  });
+
   group('a phone', () {
     Future<void> boot(WidgetTester tester) async {
       setSurfaceSize(tester, const Size(400, 800));
@@ -223,6 +305,65 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('catalog-dialog')), findsOneWidget);
       expect(find.text(AppStrings.catalogEditTitle), findsOneWidget);
+    });
+
+    testWidgets('shows where the books go, the default name until one is '
+        "set, and changes it from the library's folders", (tester) async {
+      final fx = (await tester.runAsync(ShelfFixture.open))!;
+      addTearDown(() => tester.runAsync(fx.dispose));
+      await fx.session.ops!.createFolder(parentPath: '', name: 'Shelves');
+      await tester.pumpWidget(
+        MaterialApp(home: SettingsCatalogsScreen(controller: fx.session)),
+      );
+      await tester.pump();
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      await tester.pumpAndSettle();
+
+      final row = find.byKey(const Key('books-folder-setting'));
+      expect(row, findsOneWidget);
+      expect(
+        find.descendant(
+          of: row,
+          matching: find.text(AppStrings.booksFolderDefault),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: row,
+          matching: find.text(AppStrings.settingsFolderToCreate),
+        ),
+        findsOneWidget,
+        reason: 'the folder is made by the first download',
+      );
+
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('folder-picker-row-Shelves')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('folder-picker-choose')));
+      // The choice goes down the settings' chain and into the file; the row
+      // shows it once it has landed.
+      final deadline = DateTime.now().add(const Duration(seconds: 20));
+      while (find
+          .descendant(of: row, matching: find.text('Shelves'))
+          .evaluate()
+          .isEmpty) {
+        if (DateTime.now().isAfter(deadline)) fail('the folder never landed');
+        await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+        await tester.pump();
+      }
+      expect(
+        await tester.runAsync(fx.books.downloads.folder.current),
+        'Shelves',
+      );
+      expect(
+        find.descendant(
+          of: row,
+          matching: find.text(AppStrings.settingsFolderToCreate),
+        ),
+        findsNothing,
+      );
     });
   });
 }

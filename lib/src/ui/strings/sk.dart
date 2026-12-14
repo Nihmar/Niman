@@ -6062,9 +6062,6 @@ final class SlovakStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Stiahnuť do knižnice';
   @override
-  String get catalogDownloadSoon =>
-      'Sťahovanie zatiaľ nie je v tejto verzii dostupné.';
-  @override
   String get tabShelf => 'Polica';
   @override
   String get shelfInLibrary => 'V knižnici';
@@ -6074,4 +6071,22 @@ final class SlovakStrings extends Strings {
   String get shelfGridPending =>
       'Tu budú knihy knižnice s obálkami, filtrami a radením. Táto časť ešte '
       'len príde.';
+  @override
+  String get catalogStorageFull => 'V zariadení už nie je miesto.';
+  @override
+  String get catalogStorageFailed => 'Do priečinka knižnice sa nedá zapisovať.';
+  @override
+  String get catalogDownloadNotBook => 'Katalóg neposlal knihu.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ sa nepodarilo stiahnuť. $reason';
+  @override
+  String get booksFolderDefault => 'Knihy';
+  @override
+  String get unknownAuthorFolder => 'Neznámy autor';
+  @override
+  String get catalogDownloadFolderTitle => 'Priečinok na stiahnuté knihy';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Knihy sa ukladajú sem, do priečinka pre každého autora.';
 }

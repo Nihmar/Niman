@@ -6076,9 +6076,6 @@ final class GalicianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Descargar na biblioteca';
   @override
-  String get catalogDownloadSoon =>
-      'A descarga aínda non está dispoñible nesta versión.';
-  @override
   String get tabShelf => 'Andel';
   @override
   String get shelfInLibrary => 'Na biblioteca';
@@ -6088,4 +6085,23 @@ final class GalicianStrings extends Strings {
   String get shelfGridPending =>
       'Aquí aparecerán os libros da biblioteca, con cubertas, filtros e orde. '
       'Esa parte aínda está por chegar.';
+  @override
+  String get catalogStorageFull => 'Non queda espazo neste dispositivo.';
+  @override
+  String get catalogStorageFailed =>
+      'Non se pode escribir no cartafol da biblioteca.';
+  @override
+  String get catalogDownloadNotBook => 'O catálogo non enviou un libro.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» non se descargou. $reason';
+  @override
+  String get booksFolderDefault => 'Libros';
+  @override
+  String get unknownAuthorFolder => 'Autor descoñecido';
+  @override
+  String get catalogDownloadFolderTitle => 'Cartafol das descargas';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Os libros van aquí, un cartafol por autor.';
 }

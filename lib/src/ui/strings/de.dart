@@ -6157,9 +6157,6 @@ final class GermanStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'In die Bibliothek herunterladen';
   @override
-  String get catalogDownloadSoon =>
-      'Das Herunterladen ist in dieser Version noch nicht verfügbar.';
-  @override
   String get tabShelf => 'Regal';
   @override
   String get shelfInLibrary => 'In der Bibliothek';
@@ -6169,4 +6166,23 @@ final class GermanStrings extends Strings {
   String get shelfGridPending =>
       'Hier erscheinen die Bücher der Bibliothek mit Covern, Filtern und '
       'Sortierung. Dieser Teil kommt noch.';
+  @override
+  String get catalogStorageFull => 'Auf dem Gerät ist kein Platz mehr.';
+  @override
+  String get catalogStorageFailed =>
+      'In den Ordner der Bibliothek kann nicht geschrieben werden.';
+  @override
+  String get catalogDownloadNotBook => 'Der Katalog hat kein Buch geschickt.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ wurde nicht heruntergeladen. $reason';
+  @override
+  String get booksFolderDefault => 'Bücher';
+  @override
+  String get unknownAuthorFolder => 'Unbekannter Autor';
+  @override
+  String get catalogDownloadFolderTitle => 'Ordner für heruntergeladene Bücher';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Die Bücher kommen hierher, ein Ordner je Autor.';
 }

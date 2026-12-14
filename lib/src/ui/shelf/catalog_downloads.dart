@@ -1,45 +1,38 @@
 import 'package:flutter/foundation.dart';
+import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/opds_acquisition.dart';
 import 'package:niman/src/opds/opds_entry.dart';
 import 'package:niman/src/ui/shelf/catalog_row_state.dart';
+import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
 
-/// The seam the download engine plugs into (#1521): what a catalog row
-/// says about a book that is in the library or on its way, and what
-/// **Download** does.
+/// What a catalog row says about a book that is in the library or on its
+/// way, and what its buttons do (#1521).
 ///
-/// The engine is written apart. Until it is wired, [NoCatalogDownloads]
-/// answers: every offered book is *Download*, and the action is not there,
-/// so the button stays disabled.
+/// An entry's id means something only inside its [Catalog], so every ask
+/// names both. `LibraryCatalogDownloads` answers from the library's own
+/// engine; a test answers from a fake.
 abstract interface class CatalogDownloads implements Listenable {
   /// The state of [entry]'s row.
-  CatalogRowState stateOf(OpdsEntry entry);
+  CatalogRowState stateOf(Catalog catalog, OpdsEntry entry);
 
-  /// What **Download** does for [format] of [entry], or null while it
-  /// cannot be done: the button is disabled, never faked.
-  VoidCallback? downloadOf(OpdsEntry entry, OpdsAcquisition format);
+  /// What **Download** does for [format] of [entry], or null where it cannot
+  /// be done: the button is disabled.
+  VoidCallback? downloadOf(
+    Catalog catalog,
+    OpdsEntry entry,
+    OpdsAcquisition format,
+  );
 
   /// What **Cancel** does for [entry]'s running download, or null.
-  VoidCallback? cancelOf(OpdsEntry entry);
+  VoidCallback? cancelOf(Catalog catalog, OpdsEntry entry);
 
   /// What **Read** does for [entry] once it is in the library, or null.
-  VoidCallback? readOf(OpdsEntry entry);
+  VoidCallback? readOf(Catalog catalog, OpdsEntry entry);
 }
 
-/// No download engine yet: the row's own state, and no action.
-final class NoCatalogDownloads extends ChangeNotifier
-    implements CatalogDownloads {
-  /// The default, until the engine is wired.
-  new();
-
-  @override
-  CatalogRowState stateOf(OpdsEntry entry) => CatalogRowState.of(entry);
-
-  @override
-  VoidCallback? downloadOf(OpdsEntry entry, OpdsAcquisition format) => null;
-
-  @override
-  VoidCallback? cancelOf(OpdsEntry entry) => null;
-
-  @override
-  VoidCallback? readOf(OpdsEntry entry) => null;
-}
+/// Makes the answers a Shelf's rows read, given the library's catalogs and
+/// what opens a book (which first takes the Shelf's pages away).
+typedef CatalogDownloadsFactory = CatalogDownloads Function(
+  ShelfCatalogs catalogs,
+  ValueChanged<String> open,
+);

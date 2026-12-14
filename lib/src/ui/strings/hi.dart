@@ -5967,9 +5967,6 @@ final class HindiStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'लाइब्रेरी में डाउनलोड करें';
   @override
-  String get catalogDownloadSoon =>
-      'इस संस्करण में डाउनलोड अभी उपलब्ध नहीं है।';
-  @override
   String get tabShelf => 'शेल्फ़';
   @override
   String get shelfInLibrary => 'लाइब्रेरी में';
@@ -5979,4 +5976,23 @@ final class HindiStrings extends Strings {
   String get shelfGridPending =>
       'यहाँ लाइब्रेरी की किताबें कवर, फ़िल्टर और क्रम के साथ दिखेंगी। यह '
       'हिस्सा अभी आना बाकी है।';
+  @override
+  String get catalogStorageFull => 'इस डिवाइस में जगह नहीं बची है।';
+  @override
+  String get catalogStorageFailed =>
+      'लाइब्रेरी के फ़ोल्डर में लिखा नहीं जा सकता।';
+  @override
+  String get catalogDownloadNotBook => 'कैटलॉग ने किताब नहीं भेजी।';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '“$title” डाउनलोड नहीं हुई। $reason';
+  @override
+  String get booksFolderDefault => 'किताबें';
+  @override
+  String get unknownAuthorFolder => 'अज्ञात लेखक';
+  @override
+  String get catalogDownloadFolderTitle => 'डाउनलोड फ़ोल्डर';
+  @override
+  String get catalogDownloadFolderHint =>
+      'किताबें यहीं जाती हैं, हर लेखक का एक फ़ोल्डर।';
 }

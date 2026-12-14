@@ -6047,9 +6047,6 @@ final class SerbianStrings extends Strings {
   @override
   String get catalogDownloadIntoLibrary => 'Преузми у библиотеку';
   @override
-  String get catalogDownloadSoon =>
-      'Преузимање још није доступно у овој верзији.';
-  @override
   String get tabShelf => 'Полица';
   @override
   String get shelfInLibrary => 'У библиотеци';
@@ -6059,4 +6056,23 @@ final class SerbianStrings extends Strings {
   String get shelfGridPending =>
       'Овде ће бити књиге из библиотеке, са корицама, филтерима и сортирањем. '
       'Тај део тек долази.';
+  @override
+  String get catalogStorageFull => 'На уређају нема више слободног простора.';
+  @override
+  String get catalogStorageFailed =>
+      'У фасциклу библиотеке није могуће писати.';
+  @override
+  String get catalogDownloadNotBook => 'Каталог није послао књигу.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '„$title“ није преузета. $reason';
+  @override
+  String get booksFolderDefault => 'Књиге';
+  @override
+  String get unknownAuthorFolder => 'Непознат аутор';
+  @override
+  String get catalogDownloadFolderTitle => 'Фасцикла за преузете књиге';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Књиге иду овде, једна фасцикла по аутору.';
 }

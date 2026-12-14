@@ -3188,9 +3188,16 @@ abstract base class Strings {
   String get catalogFormatNoOpen;
   String catalogFromCatalog(String name);
   String get catalogDownloadIntoLibrary;
-  String get catalogDownloadSoon;
   String get tabShelf;
   String get shelfInLibrary;
   String get shelfReading;
   String get shelfGridPending;
+  String get catalogStorageFull;
+  String get catalogStorageFailed;
+  String get catalogDownloadNotBook;
+  String catalogDownloadFailed(String title, String reason);
+  String get booksFolderDefault;
+  String get unknownAuthorFolder;
+  String get catalogDownloadFolderTitle;
+  String get catalogDownloadFolderHint;
 }
