@@ -20,6 +20,7 @@
 library;
 
 import 'dart:async';
+import 'dart:io';
 
 import 'package:niman/src/annotations/companion_notes.dart';
 import 'package:niman/src/annotations/epub_place_plan.dart';
@@ -81,10 +82,12 @@ final class EpubPlaceFollow {
       ops: ops,
     ).of(book)).toSet();
     final notes = <EpubNotePlan>[];
+    final unread = <String>{};
     if (changed.isNotEmpty) {
       final paths = {...companions, ...await _referrers(book)}.toList()..sort();
       for (final path in paths) {
-        // One note that cannot be read does not stop the others.
+        // One note that cannot be read does not stop the others, and is not
+        // left out unsaid: the plan lists it, and applying tries it again.
         try {
           final raw = await ops.readNote(path);
           final result = await _rewrite(
@@ -103,8 +106,10 @@ final class EpubPlaceFollow {
               writes: result.text != null,
             ),
           );
-        } on Object {
-          continue;
+        } on FileSystemException {
+          unread.add(path);
+        } on FormatException {
+          unread.add(path);
         }
       }
     }
@@ -114,6 +119,7 @@ final class EpubPlaceFollow {
       moves: changed,
       companions: companions,
       notes: notes,
+      unreadPaths: unread,
       position: await _position(book, changed),
     );
   }
@@ -187,6 +193,7 @@ final class _Plan implements EpubPlacePlan {
     required this.moves,
     required this.companions,
     required this.notes,
+    required this.unreadPaths,
     required this.position,
   });
 
@@ -195,6 +202,7 @@ final class _Plan implements EpubPlacePlan {
   final Map<String, ChapterMoves> moves;
   final Set<String> companions;
   final Set<String> _written = {};
+  final Set<String> unreadPaths;
   bool _moved = false;
 
   @override
@@ -202,6 +210,9 @@ final class _Plan implements EpubPlacePlan {
 
   @override
   final EpubPositionMove? position;
+
+  @override
+  List<String> get unread => unreadPaths.toList()..sort();
 
   @override
   EpubPlaceCounts get changing {
@@ -248,9 +259,16 @@ final class _Plan implements EpubPlacePlan {
   );
 
   @override
+  int get quotesKept => notes.fold(
+    0,
+    (sum, note) => sum + note.own.where((c) => c.move.quoteKept).length,
+  );
+
+  @override
   List<String> get pending => [
     for (final note in notes)
       if (note.writes && !_written.contains(note.path)) note.path,
+    ...unreadPaths,
     if (position != null && !_moved) book,
   ];
 
@@ -262,6 +280,7 @@ final class _Plan implements EpubPlacePlan {
     final todo = [
       for (final note in notes)
         if (note.writes && !_written.contains(note.path)) note.path,
+      ...unreadPaths,
     ];
     final wrote = <String>{};
     final report = await follow.ops.rewriteNotes(
@@ -283,6 +302,8 @@ final class _Plan implements EpubPlacePlan {
       onProgress: onProgress,
     );
     final failed = report.failed.toSet();
+    // A note that could not be read at the plan and is read now is done.
+    unreadPaths.removeWhere((path) => !failed.contains(path));
     _written.addAll(wrote.difference(failed));
     // A note that needed nothing by now is as done as one written.
     _written.addAll(todo.where((p) => !failed.contains(p)));

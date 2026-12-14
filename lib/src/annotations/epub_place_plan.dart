@@ -75,6 +75,16 @@ abstract interface class EpubPlacePlan {
   /// quote, nor found by them once: they are left as they are.
   int get unplaced;
 
+  /// How many quotes the user had touched — a title above the passage, a
+  /// comment under it, words left out — whose passage was edited: the link
+  /// follows, the quote is theirs and is left as it is. The review says so.
+  int get quotesKept;
+
+  /// The notes that could not be read when the plan was made, so nothing is
+  /// known of what they hold: the review says so, and [apply] tries them
+  /// again. They are not part of [notes].
+  List<String> get unread;
+
   /// The notes not yet written, and whether the position is yet to move.
   List<String> get pending;
 
@@ -86,6 +96,13 @@ abstract interface class EpubPlacePlan {
   /// report says which notes were not written; ask again for those.
   /// [flushOpen] saves the open notes' unsaved edits before each is read
   /// (`NoteOperations.rewriteNotes`).
+  ///
+  /// **Around it, the caller** closes or reloads the pane open on the book,
+  /// before and after: a pane holds where the reader is and writes it back
+  /// as the reader moves (`ReadingTracker`), so one left open would write the
+  /// old line over the moved position and draw its marks from the old
+  /// document. The open notes are saved by [flushOpen]; the book itself
+  /// must already be saved, since the marks are read against its new text.
   Future<EpubFollowReport> apply({
     FlushOpenNotes? flushOpen,
     LinkRewriteProgress? onProgress,

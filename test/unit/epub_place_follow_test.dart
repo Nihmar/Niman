@@ -304,4 +304,72 @@ void main() {
     expect(plan.notes, isEmpty);
     expect(plan.pending, isEmpty);
   });
+
+  test('a note that opens with the link is followed', () async {
+    const link =
+        '[[Books/Dune.epub#chapter=OEBPS/ch1.xhtml&line=2&chars=10-37|Dune]]';
+    final first = await note('Opens', '$link is where it starts.\n');
+    final plan = await follow.plan(_book, moves);
+    expect(plan.unread, isEmpty);
+    expect(plan.notes.map((n) => n.path), [first]);
+    await plan.apply();
+    expect(read(first), startsWith('[[Books/Dune.epub#chapter=OEBPS/ch1'));
+    expect(read(first), contains('line=4&chars=10-37|Dune]] is where'));
+  });
+
+  test('a note that cannot be read is in the plan, and tried again', () async {
+    const link =
+        '[[Books/Dune.epub#chapter=OEBPS/ch1.xhtml&line=2&chars=10-37|Dune]]';
+    final lost = await note('Locked', 'Read $link.\n');
+    final other = await note('Fine', 'Read $link.\n');
+    final file = File(p.join(root.path, lost));
+    final content = file.readAsStringSync();
+    file.deleteSync();
+    final plan = await follow.plan(_book, moves);
+    expect(plan.unread, [lost]);
+    expect(plan.notes.map((n) => n.path), [other]);
+    expect(plan.pending, containsAll([lost, other]));
+    final failed = await plan.apply();
+    expect(failed.failed, [lost]);
+    expect(failed.complete, isFalse);
+    expect(plan.unread, [lost]);
+    file.writeAsStringSync(content);
+    final again = await plan.apply();
+    expect(again.complete, isTrue);
+    expect(again.updated, [lost]);
+    expect(plan.unread, isEmpty);
+    expect(read(lost), contains('line=4&chars=10-37'));
+    expect(read(other), contains('line=4&chars=10-37'));
+  });
+
+  test('a quote the user touched is counted apart and left', () async {
+    final edited = {
+      _chapter: ChapterMoves.between(
+        before,
+        _md([
+          _a,
+          _b.replaceFirst('sentence about', 'sentence almost entirely about'),
+          _c,
+        ]),
+      ),
+    };
+    await annotate(passage(_words, comment: 'Mine.'));
+    final path = (await companions.of(_book)).single;
+    File(p.join(root.path, path)).writeAsStringSync(
+      read(path).replaceFirst(
+        '> $_words\n',
+        '> [!quote] A title\n> $_words\n> and my comment\n',
+      ),
+    );
+    await indexer.fullScan(root.path);
+    final text = read(path);
+    final plan = await follow.plan(_book, edited);
+    expect(plan.quotesKept, 1);
+    expect(plan.changing.annotations, 1);
+    await plan.apply();
+    final now = read(path);
+    expect(now, contains('> [!quote] A title\n> $_words\n> and my comment\n'));
+    expect(now, isNot(text));
+    expect((await follow.plan(_book, edited)).changing.annotations, 0);
+  });
 }
