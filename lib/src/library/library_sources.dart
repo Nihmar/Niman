@@ -7,7 +7,7 @@ import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/epub/epub_cache_dir.dart';
 import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/history/history_manifest.dart';
-import 'package:niman/src/library/library_books.dart';
+import 'package:niman/src/library/book_reading.dart';
 import 'package:niman/src/library/note_ops.dart';
 import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
@@ -72,7 +72,7 @@ final class LibrarySources {
 
   /// The reading of the open library's books (#1510), off until the library's
   /// switch is on.
-  late final LibraryBooks books = LibraryBooks(
+  late final BookReading bookReading = BookReading(
     host: (
       root: root,
       index: indexDb,

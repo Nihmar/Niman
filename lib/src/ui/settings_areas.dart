@@ -33,6 +33,7 @@ import 'package:niman/src/ui/settings_themes.dart';
 import 'package:niman/src/ui/settings_transcription.dart';
 import 'package:niman/src/ui/settings_trash_history.dart';
 import 'package:niman/src/ui/settings_updates.dart';
+import 'package:niman/src/ui/shelf/settings_catalogs.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/study/settings_study.dart';
 import 'package:niman/src/ui/sync/sync_labels.dart';
@@ -76,6 +77,9 @@ enum SettingsAreaId {
 
   /// Study: the flashcards' daily new cards and their reviews (#533).
   study,
+
+  /// The library's OPDS catalogs (#1520).
+  catalogs,
 
   /// The bar's and the rail's order and destinations (#536).
   navigation,
@@ -379,6 +383,17 @@ List<SettingsArea> settingsAreas({
       title: AppStrings.tabStudy,
       build: (highlight) =>
           SettingsStudyScreen(controller: controller, highlight: highlight),
+    ),
+    // The way to the first catalog that needs no Shelf (#1520): the tab
+    // starts hidden and is offered once a catalog is added.
+    SettingsArea(
+      id: SettingsAreaId.catalogs,
+      group: SettingsGroup.library,
+      rowKey: const Key('settings-area-catalogs'),
+      icon: () => Icons.cloud_outlined,
+      title: AppStrings.shelfCatalogs,
+      build: (highlight) =>
+          SettingsCatalogsScreen(controller: controller, highlight: highlight),
     ),
     SettingsArea(
       id: SettingsAreaId.search,

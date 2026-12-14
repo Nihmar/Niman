@@ -3012,4 +3012,70 @@ final class AppStrings {
   static String get comicCopyAreaLink => _s.comicCopyAreaLink;
   static String get annotationPictureHint => _s.annotationPictureHint;
   static String get annotationPictureFailed => _s.annotationPictureFailed;
+
+  // Shelf and catalogs (#1523).
+
+  /// [number], written with a point, in the language's decimal separator.
+  static String decimal(String number) =>
+      number.replaceAll('.', _s.decimalSeparator);
+
+  static String get shelfCatalogs => _s.shelfCatalogs;
+  static String get featureOffCatalogs => _s.featureOffCatalogs;
+  static String get shelfAddCatalog => _s.shelfAddCatalog;
+  static String get shelfNoCatalogs => _s.shelfNoCatalogs;
+  static String get shelfOfferBody => _s.shelfOfferBody;
+  static String get catalogEdit => _s.catalogEdit;
+  static String get catalogEditTitle => _s.catalogEditTitle;
+  static String get catalogRemove => _s.catalogRemove;
+  static String catalogRemoveTitle(String name) => _s.catalogRemoveTitle(name);
+  static String get catalogRemoveBody => _s.catalogRemoveBody;
+  static String get catalogAddressLabel => _s.catalogAddressLabel;
+  static String get catalogName => _s.catalogName;
+  static String get catalogPasswordNote => _s.catalogPasswordNote;
+  static String get catalogTry => _s.catalogTry;
+  static String get catalogAdd => _s.catalogAdd;
+  static String get catalogPlainWarning => _s.catalogPlainWarning;
+  static String catalogFound(String title) => _s.catalogFound(title);
+  static String catalogFoundAccount(String title) =>
+      _s.catalogFoundAccount(title);
+  static String get catalogNeedsCredentials => _s.catalogNeedsCredentials;
+  static String get catalogCredentialsRefused => _s.catalogCredentialsRefused;
+  static String get catalogNotOpds => _s.catalogNotOpds;
+  static String get catalogNotFound => _s.catalogNotFound;
+  static String get catalogUnreachable => _s.catalogUnreachable;
+  static String get catalogAddressEmpty => _s.catalogAddressEmpty;
+  static String get catalogAddressScheme => _s.catalogAddressScheme;
+  static String get catalogAddressCredentials => _s.catalogAddressCredentials;
+  static String get catalogAddressInvalid => _s.catalogAddressInvalid;
+  static String catalogPasswordTitle(String name) =>
+      _s.catalogPasswordTitle(name);
+  static String catalogPasswordPrompt(String user) =>
+      _s.catalogPasswordPrompt(user);
+  static String get catalogEnterPassword => _s.catalogEnterPassword;
+  static String get catalogBack => _s.catalogBack;
+  static String get catalogSearchHint => _s.catalogSearchHint;
+  static String get catalogEmpty => _s.catalogEmpty;
+  static String get catalogMoreFailed => _s.catalogMoreFailed;
+  static String get catalogStateDrm => _s.catalogStateDrm;
+  static String get catalogStateNoFormat => _s.catalogStateNoFormat;
+  static String catalogDownloading(String percent) =>
+      _s.catalogDownloading(percent);
+  static String get catalogDownloadingUnknown => _s.catalogDownloadingUnknown;
+  static String get catalogFormats => _s.catalogFormats;
+  static String get catalogFormatNoOpen => _s.catalogFormatNoOpen;
+  static String catalogFromCatalog(String name) => _s.catalogFromCatalog(name);
+  static String get catalogDownloadIntoLibrary => _s.catalogDownloadIntoLibrary;
+  static String get tabShelf => _s.tabShelf;
+  static String get shelfInLibrary => _s.shelfInLibrary;
+  static String get shelfReading => _s.shelfReading;
+  static String get shelfGridPending => _s.shelfGridPending;
+  static String get catalogStorageFull => _s.catalogStorageFull;
+  static String get catalogStorageFailed => _s.catalogStorageFailed;
+  static String get catalogDownloadNotBook => _s.catalogDownloadNotBook;
+  static String catalogDownloadFailed(String title, String reason) =>
+      _s.catalogDownloadFailed(title, reason);
+  static String get booksFolderDefault => _s.booksFolderDefault;
+  static String get unknownAuthorFolder => _s.unknownAuthorFolder;
+  static String get catalogDownloadFolderTitle => _s.catalogDownloadFolderTitle;
+  static String get catalogDownloadFolderHint => _s.catalogDownloadFolderHint;
 }

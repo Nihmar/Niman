@@ -1,276 +1,389 @@
-// The books of an open library (#1510): read into their own file while the
-// switch is on, the file deleted when it goes off and kept when the library
-// closes, each library with a queue and a connection of its own.
+// The library's own downloads, origins and thumbnails (#1521): made with its
+// settings and gone with them, told to the index when a book is in, saying a
+// failure and not a cancel, reading and creating nothing on disk until used,
+// and letting go of what an account changed.
 //
-// Real files, real pdfium: where it cannot be loaded the cases skip with the
-// reason printed.
+// Every wait is for the event itself; the ceiling is for a hung run.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
-import 'package:drift/drift.dart' show driftRuntimeOptions;
-import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
-import 'package:niman/src/db/book_index_database.dart';
-import 'package:niman/src/db/book_index_files.dart';
-import 'package:niman/src/db/index_database.dart';
-import 'package:niman/src/library/library_books.dart';
-import 'package:niman/src/search/query/query_parser.dart';
-import 'package:niman/src/search/tokens/stem_language.dart';
+import 'package:niman/src/opds/catalog/catalog.dart';
+import 'package:niman/src/opds/catalog/catalog_address.dart';
+import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
+import 'package:niman/src/opds/catalog/catalog_service.dart';
+import 'package:niman/src/opds/download/book_download.dart';
+import 'package:niman/src/opds/download/book_download_failure.dart';
+import 'package:niman/src/opds/download/book_origins.dart';
+import 'package:niman/src/opds/download/download_cancelled.dart';
+import 'package:niman/src/opds/download/download_progress.dart';
+import 'package:niman/src/opds/library_books.dart';
+import 'package:niman/src/opds/opds_failure.dart';
+import 'package:niman/src/opds/opds_link.dart';
 import 'package:path/path.dart' as p;
 
-import '../support/tiny_pdf.dart';
+import '../fakes/fake_catalog_secret_store.dart';
+import '../fakes/fake_opds_server.dart';
+import '../fakes/opds_samples.dart';
 
-/// One library: a folder with PDFs, an index that lists them, a switch.
-final class _Library {
-  new(this.root) {
-    index = IndexDatabase(NativeDatabase.memory());
-  }
-
-  final String root;
-  late final IndexDatabase index;
-  final ValueNotifier<bool> on = ValueNotifier(false);
-  final StreamController<void> changes = StreamController<void>.broadcast();
-
-  Future<void> addPdf(String name, List<String> lines) async {
-    final file = File(p.join(root, name))..writeAsBytesSync(tinyPdf([lines]));
-    final stat = file.statSync();
-    await index.customStatement(
-      'INSERT INTO notes (path, parent, name, name_key, is_dir, size, '
-      'modified, created) VALUES (?, 0, ?, ?, 0, ?, ?, ?)',
-      [
-        name,
-        name,
-        name,
-        stat.size,
-        stat.modified.millisecondsSinceEpoch ~/ 1000,
-        stat.modified.millisecondsSinceEpoch ~/ 1000,
-      ],
-    );
-    changes.add(null);
-  }
-}
+const Duration _ceiling = Duration(seconds: 120);
 
 void main() {
-  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
-  late Directory dir;
-  String? skip;
+  late Directory lib;
+  late Directory cache;
+  late LibraryConfigRepo repo;
+  late CatalogService catalogs;
+  late LibraryBooks books;
+  late List<({String root, List<String> files})> wrote;
+  late List<BookDownloadFailure> failures;
+  late int cacheAsked;
+  FakeOpdsServer? server;
 
-  setUpAll(() async {
-    dir = Directory.systemTemp.createTempSync('niman_lib_books_');
-    try {
-      await startPdfiumForTests(
-        Directory(p.join(dir.path, 'pdfium'))..createSync(),
-      );
-    } on Object catch (e) {
-      skip = '$e';
-      // The reason is the only trace the skip leaves.
-      // ignore: avoid_print
-      print('pdfium cannot be loaded here, these cases skip: $e');
-    }
+  setUp(() async {
+    lib = await Directory.systemTemp.createTemp('niman_books_');
+    cache = Directory(p.join(lib.path, '..', 'niman_books_cache'));
+    repo = LibraryConfigRepo(lib.path);
+    catalogs = CatalogService(
+      libraryPath: lib.path,
+      config: repo,
+      secrets: FakeCatalogSecretStore(),
+    );
+    wrote = [];
+    failures = [];
+    cacheAsked = 0;
+    books = LibraryBooks(
+      root: lib.path,
+      config: repo,
+      catalogs: catalogs,
+      wrote: (root, files) async => wrote.add((root: root, files: files)),
+      cacheDirectory: () async {
+        cacheAsked++;
+        return cache;
+      },
+    );
+    books.failures.listen(failures.add);
   });
 
-  tearDownAll(() => dir.deleteSync(recursive: true));
+  tearDown(() async {
+    books.dispose();
+    catalogs.close();
+    await server?.close();
+    server = null;
+    await lib.delete(recursive: true);
+    if (cache.existsSync()) await cache.delete(recursive: true);
+  });
 
-  _Library library(String name) {
-    final root = Directory(p.join(dir.path, name))..createSync();
-    return _Library(root.path);
-  }
-
-  File booksFile(String name) =>
-      File(p.join(dir.path, 'indexes', '$name.books.db'));
-
-  LibraryBooks booksOf(
-    _Library lib,
-    String name, {
-    Set<StemLanguage>? languages,
-  }) => LibraryBooks(
-    host: (
-      root: () => lib.root,
-      index: () => lib.index,
-      languages: () => languages ?? const {},
-      enabled: () => lib.on,
-      indexChanges: lib.changes.stream,
-    ),
-    locate: (_) async {
-      Directory(p.join(dir.path, 'indexes')).createSync(recursive: true);
-      return File(p.join(dir.path, 'indexes', '$name.db'));
-    },
-    cacheDir: () async => p.join(dir.path, 'cache'),
-    startPdfium: () async {},
+  Catalog catalog({String user = ''}) => Catalog(
+    id: 'c1',
+    name: 'calibre',
+    url: server!.url('/opds').toString(),
+    user: user,
   );
 
-  Future<void> until(bool Function() done, {String? why}) async {
-    for (var i = 0; i < 600; i++) {
-      if (done()) return;
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-    }
-    fail(why ?? 'timed out');
+  Future<void> serveBook([List<int>? body]) async {
+    final bytes = body ?? List.filled(2000, 7);
+    server = await FakeOpdsServer.start((r) {
+      r.response.headers.contentType = ContentType.parse(
+        'application/epub+zip',
+      );
+      r.response.contentLength = bytes.length;
+      r.response.add(bytes);
+    });
   }
 
-  Future<List<int>> partIds(String name) async {
-    final db = BookIndexDatabase(NativeDatabase(booksFile(name)));
-    try {
-      final rows = await db
-          .customSelect('SELECT id FROM book_parts ORDER BY id')
-          .get();
-      return [for (final row in rows) row.read<int>('id')];
-    } finally {
-      await db.close();
-    }
-  }
+  BookDownload start({String id = 'urn:book:1', String title = 'Senilità'}) =>
+      books.download(
+        catalog: catalog(),
+        entry: sampleEntry(id: id, title: title),
+        acquisition: sampleAcquisition(server!.url('/get/$id.epub')),
+        defaultFolder: 'Libri',
+        unknownAuthor: 'Autore sconosciuto',
+      );
 
-  test('off, nothing is read and no file is made', () async {
-    final lib = library('off');
-    await lib.addPdf('a.pdf', ['hello']);
-    final books = booksOf(lib, 'off')..attach();
-    await Future<void>.delayed(const Duration(milliseconds: 200));
-    expect(books.progress.value, isNull);
-    expect(booksFile('off').existsSync(), isFalse);
-    await books.dispose();
-  }, skip: skip);
+  group('a library with no use yet', () {
+    test('has read and made nothing on disk', () async {
+      expect(cacheAsked, 0);
+      expect(cache.existsSync(), isFalse);
+      expect(Directory(p.join(lib.path, '.niman')).existsSync(), isFalse);
+      expect(Directory(lib.path).listSync(), isEmpty);
+    });
 
-  test('switched on it reads the shelf, off it deletes the file', () async {
-    final lib = library('cycle');
-    await lib.addPdf('a.pdf', ['the rain in spain']);
-    final books = booksOf(lib, 'cycle')..attach();
-    lib.on.value = true;
-    await until(() => (books.progress.value?.read ?? 0) == 1);
-    expect(booksFile('cycle').existsSync(), isTrue);
-    expect(await partIds('cycle'), [1]);
-    lib.on.value = false;
-    await until(() => books.progress.value == null);
-    await until(() => !booksFile('cycle').existsSync());
-    expect(File('${booksFile('cycle').path}-wal').existsSync(), isFalse);
-    await books.dispose();
-  }, skip: skip);
+    test('a thumbnail asked for finds the cache folder then, once', () async {
+      await serveBook([1, 2, 3]);
+      final link = OpdsLink(href: '/t', url: server!.url('/t.jpg'));
+      final first = books.thumbnail(catalog(), link);
+      final second = books.thumbnail(catalog(), link);
+      // Not an image type: the server's answer is kept as it stands.
+      await first.bytes.timeout(_ceiling);
+      await second.bytes.timeout(_ceiling);
+      expect(cacheAsked, 1);
+    });
 
-  test('closing the library stops the queue and keeps the file; the next '
-      'open resumes from the rows', () async {
-    final lib = library('resume');
-    await lib.addPdf('a.pdf', ['one']);
-    lib.on.value = true;
-    final books = booksOf(lib, 'resume')..attach();
-    await until(() => (books.progress.value?.read ?? 0) == 1);
-    await books.detach();
-    expect(books.progress.value, isNull);
-    expect(booksFile('resume').existsSync(), isTrue);
-    // The next open: the switch is on, the file is there, and nothing is read
-    // again (the part keeps its id).
-    books.attach();
-    await until(() => (books.progress.value?.read ?? 0) == 1);
-    await books.detach();
-    expect(await partIds('resume'), [1]);
-    await books.dispose();
-  }, skip: skip);
-
-  test('a switch turned off and on at once leaves one reading', () async {
-    final lib = library('flip');
-    await lib.addPdf('a.pdf', ['one']);
-    final books = booksOf(lib, 'flip')..attach();
-    lib.on.value = true;
-    lib.on.value = false;
-    lib.on.value = true;
-    await until(() => (books.progress.value?.read ?? 0) == 1);
-    expect(booksFile('flip').existsSync(), isTrue);
-    await books.dispose();
-  }, skip: skip);
-
-  test('a new file of the library is read when the index says so', () async {
-    final lib = library('follow');
-    await lib.addPdf('a.pdf', ['one']);
-    lib.on.value = true;
-    final books = booksOf(lib, 'follow')..attach();
-    await until(() => (books.progress.value?.read ?? 0) == 1);
-    await lib.addPdf('b.pdf', ['two']);
-    await until(
-      () => (books.progress.value?.read ?? 0) == 2,
-      why: 'the new file was not read',
-    );
-    await books.dispose();
-  }, skip: skip);
-
-  test('each library has its own reading: switching libraries does not '
-      'carry the queue over', () async {
-    final first = library('lib-one');
-    final second = library('lib-two');
-    await first.addPdf('a.pdf', ['one']);
-    await second.addPdf('x.pdf', ['x1']);
-    await second.addPdf('y.pdf', ['y1']);
-    first.on.value = true;
-    second.on.value = true;
-    final one = booksOf(first, 'lib-one')..attach();
-    await until(() => (one.progress.value?.read ?? 0) == 1);
-    await one.detach();
-    final two = booksOf(second, 'lib-two')..attach();
-    await until(() => (two.progress.value?.read ?? 0) == 2);
-    expect(one.progress.value, isNull);
-    expect(await partIds('lib-one'), [1]);
-    expect(await partIds('lib-two'), [1, 2]);
-    await two.dispose();
-    await one.dispose();
-  }, skip: skip);
-
-  test('a switch brought by a sync turns the reading on', () async {
-    // The switch is the settings repo's observable: the file another device
-    // wrote is read again on a reload, and the books follow it.
-    final lib = library('sync');
-    await lib.addPdf('a.pdf', ['one']);
-    final repo = LibraryConfigRepo(lib.root);
-    await repo.config;
-    final books = LibraryBooks(
-      host: (
-        root: () => lib.root,
-        index: () => lib.index,
-        languages: () => const {},
-        enabled: () => repo.searchBooks,
-        indexChanges: lib.changes.stream,
-      ),
-      locate: (_) async =>
-          File(p.join(dir.path, 'indexes', 'sync.db'))..parent.createSync(),
-      cacheDir: () async => p.join(dir.path, 'cache'),
-      startPdfium: () async {},
-    )..attach();
-    await Future<void>.delayed(const Duration(milliseconds: 100));
-    expect(books.progress.value, isNull);
-    File(p.join(lib.root, '.niman', 'settings.json'))
-      ..createSync(recursive: true)
-      ..writeAsStringSync('{"searchBooks": true}');
-    await repo.reload();
-    await until(() => (books.progress.value?.read ?? 0) == 1);
-    File(p.join(lib.root, '.niman', 'settings.json'))
-        .writeAsStringSync('{"searchBooks": false}');
-    await repo.reload();
-    await until(() => books.progress.value == null);
-    await until(() => !booksFile('sync').existsSync());
-    await books.dispose();
-  }, skip: skip);
-
-  test('the search over what was read, closed with the reading', () async {
-    final lib = library('search');
-    await lib.addPdf('a.pdf', ['the rain in spain stays']);
-    final books = booksOf(lib, 'search')..attach();
-    expect(await books.searchSource, isNull);
-    lib.on.value = true;
-    await until(() => (books.progress.value?.read ?? 0) == 1);
-    final source = (await books.searchSource)!;
-    final hits = await source.search(parseQuery('rain'));
-    expect(hits.single.path, 'a.pdf');
-    // Asked again it is the same connection, which goes with the reading.
-    expect(identical(await books.searchSource, source), isTrue);
-    lib.on.value = false;
-    await until(() => books.progress.value == null);
-    expect(await books.searchSource, isNull);
-    expect(await source.search(parseQuery('rain')), isEmpty);
-    await books.dispose();
-  }, skip: skip);
-
-  test('the books file is beside the library index file', () {
-    final index = File(p.join(dir.path, 'indexes', 'abc123.db'));
-    expect(
-      bookIndexFileBeside(index).path,
-      p.join(dir.path, 'indexes', 'abc123.books.db'),
+    test(
+      'a thumbnail cancelled before the cache is found is never asked',
+      () async {
+        await serveBook();
+        final request = books.thumbnail(
+          catalog(),
+          OpdsLink(href: '/t', url: server!.url('/t.jpg')),
+        )..cancel();
+        expect(await request.bytes.timeout(_ceiling), isNull);
+        expect(server!.requests, isEmpty);
+      },
     );
   });
+
+  group('a book that comes', () {
+    test(
+      'is told to the index, by its absolute path, and then said no more',
+      () async {
+        await serveBook();
+        final told = Completer<void>();
+        books.dispose();
+        books = LibraryBooks(
+          root: lib.path,
+          config: repo,
+          catalogs: catalogs,
+          wrote: (root, files) async {
+            wrote.add((root: root, files: files));
+            told.complete();
+          },
+          cacheDirectory: () async => cache,
+        );
+        books.failures.listen(failures.add);
+        final book = await start().result.timeout(_ceiling);
+        await told.future.timeout(_ceiling);
+
+        expect(wrote, hasLength(1));
+        expect(wrote.single.root, lib.path);
+        expect(wrote.single.files, [
+          p.join(lib.path, 'Libri', 'Italo Svevo', 'Senilità.epub'),
+        ]);
+        expect(book.path, 'Libri/Italo Svevo/Senilità.epub');
+        expect(failures, isEmpty, reason: "success is the row's to say");
+      },
+    );
+
+    test('asked for twice, it is one download and one telling', () async {
+      await serveBook();
+      final a = start();
+      final b = start();
+      expect(identical(a, b), isTrue);
+      await a.result.timeout(_ceiling);
+      await Future<void>.delayed(Duration.zero);
+      expect(wrote, hasLength(1));
+    });
+  });
+
+  group('a book that does not', () {
+    test(
+      'a missing one is said, with no retry, and is not told to the index',
+      () async {
+        server = await FakeOpdsServer.start((r) {
+          r.response.statusCode = 404;
+        });
+        final said = books.failures.first;
+        final download = start();
+        await expectLater(download.result, throwsA(isA<OpdsNotFound>()));
+        final failure = await said.timeout(_ceiling);
+        expect(failure.title, 'Senilità');
+        expect(failure.failure, isA<OpdsNotFound>());
+        expect(failure.retry, isNull);
+        expect(wrote, isEmpty);
+      },
+    );
+
+    test(
+      'a server that failed offers a retry, which starts it again',
+      () async {
+        var served = 0;
+        server = await FakeOpdsServer.start((r) {
+          served++;
+          if (served == 1) {
+            r.response.statusCode = 503;
+            return;
+          }
+          r.response.headers.contentType = ContentType.parse(
+            'application/epub+zip',
+          );
+          r.response.add(List.filled(500, 1));
+        });
+        final said = books.failures.first;
+        final first = start();
+        await expectLater(first.result, throwsA(isA<OpdsNetworkFailure>()));
+        final failure = await said.timeout(_ceiling);
+        expect(failure.retry, isNotNull);
+
+        failure.retry!();
+        final again = books.downloads.activeFor('c1', 'urn:book:1');
+        expect(again, isNotNull);
+        expect(identical(again, first), isFalse);
+        final book = await again!.result.timeout(_ceiling);
+        expect(File(p.join(lib.path, book.path)).lengthSync(), 500);
+      },
+    );
+
+    test(
+      'a full disk or an unwritable folder is a storage failure, no retry',
+      () async {
+        await serveBook();
+        // The books folder is a file: nothing can be made in it.
+        File(p.join(lib.path, 'Libri')).writeAsStringSync('in the way');
+        final said = books.failures.first;
+        await expectLater(start().result, throwsA(isA<OpdsStorageFailure>()));
+        final failure = await said.timeout(_ceiling);
+        expect(failure.failure, isA<OpdsStorageFailure>());
+        expect(failure.retry, isNull);
+      },
+    );
+
+    test('a cancel says nothing', () async {
+      final release = Completer<void>();
+      server = await FakeOpdsServer.start((r) async {
+        r.response.headers.chunkedTransferEncoding = true;
+        r.response.add(List.filled(20000, 1));
+        await r.response.flush();
+        await release.future;
+      });
+      final download = start();
+      await _received(download.progress, 20000);
+      download.cancel();
+      await expectLater(download.result, throwsA(isA<DownloadCancelled>()));
+      release.complete();
+      await Future<void>.delayed(Duration.zero);
+      expect(failures, isEmpty);
+      expect(wrote, isEmpty);
+    });
+  });
+
+  test(
+    'the sync handed over after the origins were asked for is heard',
+    () async {
+      // The Shelf on screen while the library opens: its rows ask before the
+      // library's sync is made.
+      await books.origins.refresh();
+      final sync = StreamController<Set<String>>.broadcast();
+      addTearDown(sync.close);
+      books.followSync(sync.stream);
+
+      File(p.join(lib.path, 'a.epub')).writeAsStringSync('x');
+      Directory(p.join(lib.path, '.niman')).createSync();
+      File(p.join(lib.path, BookOrigins.filePath)).writeAsStringSync(
+        '{"a.epub":{"catalog":"c1","entry":"a","url":"u",'
+        '"at":"2026-12-11T10:00:00Z"}}',
+      );
+      final changed = Completer<void>();
+      books.origins.addListener(changed.complete);
+      sync.add({BookOrigins.filePath});
+      await changed.future.timeout(_ceiling);
+      expect(books.origins.pathOf('c1', 'a'), 'a.epub');
+    },
+  );
+
+  group('the library closing', () {
+    test('leaves a retry offered before it with nothing to do', () async {
+      server = await FakeOpdsServer.start((r) => r.response.statusCode = 503);
+      final said = books.failures.first;
+      await expectLater(start().result, throwsA(isA<OpdsNetworkFailure>()));
+      final failure = await said.timeout(_ceiling);
+      books.dispose();
+      failure.retry!();
+      expect(books.downloads.active, isEmpty);
+    });
+
+    test('cancels what is downloading, and says and tells nothing', () async {
+      final release = Completer<void>();
+      server = await FakeOpdsServer.start((r) async {
+        r.response.headers.chunkedTransferEncoding = true;
+        r.response.add(List.filled(20000, 1));
+        await r.response.flush();
+        await release.future;
+      });
+      final download = start();
+      await _received(download.progress, 20000);
+      books.dispose();
+      await expectLater(download.result, throwsA(isA<DownloadCancelled>()));
+      release.complete();
+      await Future<void>.delayed(Duration.zero);
+      expect(failures, isEmpty);
+      expect(wrote, isEmpty);
+      expect(
+        [
+          for (final e in Directory(lib.path).listSync(recursive: true))
+            if (e is File && !p.isWithin(p.join(lib.path, '.niman'), e.path))
+              p.basename(e.path),
+        ],
+        isEmpty,
+        reason: 'no partial file is left',
+      );
+    });
+  });
+
+  group('an account that changed', () {
+    CatalogFound found(String user) => CatalogFound(
+      address: CatalogAddress.parse(server!.url('/opds').toString()),
+      title: 'calibre',
+      credentialsNeeded: true,
+      searchable: false,
+      user: user,
+    );
+
+    test('reaches the thumbnails: the next one is asked for with it', () async {
+      // The server takes whatever password the test says it does now.
+      var password = 'old';
+      final seen = <String?>[];
+      server = await FakeOpdsServer.start((r) {
+        final header = r.headers.value(HttpHeaders.authorizationHeader);
+        seen.add(header);
+        final expected = 'Basic ${base64Credentials('reader', password)}';
+        if (header != expected) {
+          r.response
+            ..statusCode = 401
+            ..headers.set(HttpHeaders.wwwAuthenticateHeader, 'Basic realm="x"');
+          return;
+        }
+        r.response.headers.contentType = ContentType.parse('image/jpeg');
+        r.response.add(Uint8List.fromList(List.filled(50, 3)));
+      });
+      final added = await catalogs.add(
+        found('reader'),
+        name: 'calibre',
+        password: 'old',
+      );
+      final one = await books
+          .thumbnail(added, OpdsLink(href: '/1', url: server!.url('/1.jpg')))
+          .bytes
+          .timeout(_ceiling);
+      expect(one, isNotNull);
+
+      password = 'new';
+      await catalogs.update(added.id, password: 'new');
+      final two = await books
+          .thumbnail(added, OpdsLink(href: '/2', url: server!.url('/2.jpg')))
+          .bytes
+          .timeout(_ceiling);
+      expect(two, isNotNull, reason: 'the old password is not sent again');
+    });
+  });
+}
+
+String base64Credentials(String user, String password) =>
+    base64.encode(utf8.encode('$user:$password'));
+
+Future<void> _received(ValueListenable<DownloadProgress> progress, int bytes) {
+  final done = Completer<void>();
+  void check() {
+    if (progress.value.received >= bytes && !done.isCompleted) {
+      done.complete();
+    }
+  }
+
+  progress.addListener(check);
+  check();
+  return done.future
+      .timeout(_ceiling)
+      .whenComplete(() => progress.removeListener(check));
 }

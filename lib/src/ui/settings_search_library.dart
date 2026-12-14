@@ -11,8 +11,8 @@ import 'package:niman/src/ui/strings.dart';
 import 'package:niman/src/ui/trash.dart';
 
 /// The settings search's rows of the library's own areas (#104):
-/// Folders, Navigation, Features, Journal, Trash and history and Study,
-/// in the order the search lists them.
+/// Folders, Navigation, Features, Journal, Trash and history, Study and
+/// Catalogs, in the order the search lists them.
 List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
   final controller = scope.controller;
   void pushFolders(Key row) => scope.openArea(SettingsAreaId.folders, row);
@@ -20,6 +20,7 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
   void pushTrash(Key row) => scope.openArea(SettingsAreaId.trashHistory, row);
   void pushStudy(Key row) => scope.openArea(SettingsAreaId.study, row);
   void pushSearch(Key row) => scope.openArea(SettingsAreaId.search, row);
+  void pushCatalogs(Key row) => scope.openArea(SettingsAreaId.catalogs, row);
   void pushNavigation(Key row) =>
       scope.openArea(SettingsAreaId.navigation, row);
   final ops = controller.ops;
@@ -28,6 +29,7 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
   final trashHistory = scope.libraryArea(AppStrings.settingsAreaTrashHistory);
   final study = scope.libraryArea(AppStrings.tabStudy);
   final search = scope.libraryArea(AppStrings.tabSearch);
+  final catalogs = scope.libraryArea(AppStrings.shelfCatalogs);
   final navigation = scope.libraryArea(AppStrings.settingsAreaNavigation);
   final featuresArea = scope.libraryArea(AppStrings.featuresTitle);
   return [
@@ -213,6 +215,28 @@ List<SettingsSearchEntry> librarySearchEntries(SettingsSearchScope scope) {
           scope.onOff(on: controller.librarySettings.searchBooks.value),
       areaId: SettingsAreaId.search,
       open: () => pushSearch(SettingsKeys.searchBooks),
+    ),
+    SettingsSearchEntry(
+      title: AppStrings.catalogDownloadFolderTitle,
+      area: catalogs,
+      rowKey: SettingsKeys.booksFolder,
+      value: () async {
+        final folder =
+            await controller.librarySettings.books?.downloads.folder
+                .current() ??
+            '';
+        return folder.isEmpty ? AppStrings.booksFolderDefault : folder;
+      },
+      areaId: SettingsAreaId.catalogs,
+      open: () => pushCatalogs(SettingsKeys.booksFolder),
+    ),
+    SettingsSearchEntry(
+      title: AppStrings.shelfAddCatalog,
+      area: catalogs,
+      rowKey: SettingsKeys.catalogs,
+      value: scope.noValue,
+      areaId: SettingsAreaId.catalogs,
+      open: () => pushCatalogs(SettingsKeys.catalogs),
     ),
     SettingsSearchEntry(
       title: AppStrings.settingsNewCardsPerDay,

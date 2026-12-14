@@ -125,6 +125,7 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.convertHtml ||
   AppCommand.highlightCards ||
   AppCommand.renameTag ||
+  AppCommand.addCatalog ||
   AppCommand.switchLibrary => PaletteGroup.library,
   AppCommand.journalToday ||
   AppCommand.journalPrevious ||
@@ -137,7 +138,8 @@ PaletteGroup? paletteGroup(AppCommand command) => switch (command) {
   AppCommand.tabQuickNote ||
   AppCommand.tabSettings ||
   AppCommand.tabHome ||
-  AppCommand.tabStudy => PaletteGroup.goTo,
+  AppCommand.tabStudy ||
+  AppCommand.tabShelf => PaletteGroup.goTo,
   AppCommand.openPalette ||
   AppCommand.goToNote ||
   AppCommand.welcomeTour ||
@@ -167,6 +169,7 @@ bool paletteAsks(AppCommand command) => switch (command) {
   AppCommand.goToHeading ||
   AppCommand.goToLine ||
   AppCommand.switchLibrary ||
+  AppCommand.addCatalog ||
   AppCommand.insertDiagram => true,
   _ => false,
 };

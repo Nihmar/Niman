@@ -357,4 +357,58 @@ void main() {
       },
     );
   });
+
+  group('accountChanges', () {
+    late List<String> told;
+
+    setUp(() {
+      told = [];
+      service.accountChanges.listen(told.add);
+    });
+
+    test('tell the catalog whose address, user, password or certificate '
+        'changed', () async {
+      final catalog = await service.add(
+        _found('https://books.example.org/opds', user: 'reader'),
+        password: 'one',
+      );
+      expect(told, isEmpty, reason: 'a new catalog has no old account');
+
+      await service.update(catalog.id, password: 'two');
+      await service.update(catalog.id, trustedFingerprint: 'AB:CD');
+      await service.update(catalog.id, user: 'other');
+      await service.update(catalog.id, url: 'https://books.example.org/new');
+      expect(told, List.filled(4, catalog.id));
+    });
+
+    test('do not tell a rename', () async {
+      final catalog = await service.add(
+        _found('https://books.example.org/opds'),
+      );
+      await service.update(catalog.id, name: 'Home');
+      expect(told, isEmpty);
+    });
+
+    test(
+      'tell a removal, and nothing of a catalog that is not there',
+      () async {
+        final catalog = await service.add(
+          _found('https://books.example.org/opds'),
+        );
+        await service.remove(catalog.id);
+        expect(told, [catalog.id]);
+        told.clear();
+        await service.update('missing', password: 'x');
+        expect(told, isEmpty);
+      },
+    );
+
+    test('end with the service', () async {
+      var done = false;
+      service.accountChanges.listen(null, onDone: () => done = true);
+      service.close();
+      await Future<void>.delayed(Duration.zero);
+      expect(done, isTrue);
+    });
+  });
 }

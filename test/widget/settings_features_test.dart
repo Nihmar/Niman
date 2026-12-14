@@ -40,7 +40,7 @@ void main() {
   Future<void> pump(
     WidgetTester tester, {
     SettingsHost host = const SettingsHost(),
-    Size size = const Size(900, 1800),
+    Size size = const Size(900, 2000),
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;

@@ -65,27 +65,27 @@ void main() {
     final booksFile = bookIndexFileBeside(indexFile);
     // Off by default: nothing is read and there is no file.
     await Future<void>.delayed(const Duration(milliseconds: 200));
-    expect(controller.books.progress.value, isNull);
+    expect(controller.bookReading.progress.value, isNull);
     expect(booksFile.existsSync(), isFalse);
 
     await controller.librarySettings.setSearchBooks(enabled: true);
-    await until(() => (controller.books.progress.value?.read ?? 0) == 1);
+    await until(() => (controller.bookReading.progress.value?.read ?? 0) == 1);
     expect(booksFile.existsSync(), isTrue);
-    final books = (await controller.books.searchSource)!;
+    final books = (await controller.bookReading.searchSource)!;
     final hits = await books.search(parseQuery('lighthouse'));
     expect(hits.single.path, 'Docs.epub');
 
     // Closing the library stops the reading and keeps the file.
     await controller.close();
     expect(booksFile.existsSync(), isTrue);
-    expect(controller.books.progress.value, isNull);
+    expect(controller.bookReading.progress.value, isNull);
 
     // Open again with the switch on in the file: read from the rows.
     await controller.open(root.path, create: false);
-    await until(() => (controller.books.progress.value?.read ?? 0) == 1);
+    await until(() => (controller.bookReading.progress.value?.read ?? 0) == 1);
     await controller.librarySettings.setSearchBooks(enabled: false);
     await until(() => !booksFile.existsSync());
-    expect(controller.books.progress.value, isNull);
+    expect(controller.bookReading.progress.value, isNull);
   });
 
   test(
@@ -96,7 +96,9 @@ void main() {
       await controller.open(root.path, create: false);
       await controller.librarySettings.setSearchBooks(enabled: true);
       final booksFile = bookIndexFileBeside(indexFile);
-      await until(() => (controller.books.progress.value?.read ?? 0) == 1);
+      await until(
+        () => (controller.bookReading.progress.value?.read ?? 0) == 1,
+      );
       await controller.forgetLibrary(root.path);
       expect(booksFile.existsSync(), isFalse);
       expect(indexFile.existsSync(), isFalse);

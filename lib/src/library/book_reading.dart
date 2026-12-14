@@ -39,7 +39,7 @@ typedef BooksHost = ({
 });
 
 /// The reading of the open library's books.
-final class LibraryBooks {
+final class BookReading {
   /// Books of the library [host] describes; the file is made with [locate]
   /// (null — a test with no index file — reads nothing), pdfium started with
   /// [startPdfium] and the converted EPUBs found in [cacheDir]. A test hands

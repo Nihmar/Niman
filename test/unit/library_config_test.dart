@@ -706,6 +706,33 @@ void main() {
       );
     });
 
+    test('the books folder is unnamed until a download names it (#1521)', () {
+      expect(LibraryConfig.defaults.booksFolder, isEmpty);
+      expect(
+        LibraryConfig.defaults.toJsonMap(),
+        isNot(contains('booksFolder')),
+      );
+      String folderOf(String raw) =>
+          LibraryConfig.fromJsonMap({'booksFolder': raw}).booksFolder;
+      expect(folderOf('/Libri/Letti/'), 'Libri/Letti');
+      expect(folderOf('../'), isEmpty);
+      final config = LibraryConfig.defaults.copyWith(booksFolder: 'Libri');
+      expect(config.toJsonMap()['booksFolder'], 'Libri');
+      expect(LibraryConfig.fromJsonMap(config.toJsonMap()), config);
+    });
+
+    test('the books folder follows its folder when it is renamed', () {
+      final config = LibraryConfig.defaults.copyWith(booksFolder: 'Libri');
+      expect(
+        config.renamed('Libri', 'Letture', isDir: true).booksFolder,
+        'Letture',
+      );
+      expect(
+        LibraryConfig.defaults.renamed('a', 'b', isDir: true).booksFolder,
+        isEmpty,
+      );
+    });
+
     test('the annotations folder round-trips, sanitized on read (#284)', () {
       String folderOf(String raw) =>
           LibraryConfig.fromJsonMap({'annotationsFolder': raw})

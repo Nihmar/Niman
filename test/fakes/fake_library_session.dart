@@ -34,9 +34,9 @@ import 'package:niman/src/history/history_manifest.dart';
 import 'package:niman/src/home/home_layout.dart';
 import 'package:niman/src/journal/journal_settings.dart';
 import 'package:niman/src/library/app_preferences.dart';
+import 'package:niman/src/library/book_reading.dart';
 import 'package:niman/src/library/folder_spelling.dart';
 import 'package:niman/src/library/heading_link_rewrites.dart';
-import 'package:niman/src/library/library_books.dart';
 import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/library_state.dart';
 import 'package:niman/src/library/library_tree.dart';
@@ -53,6 +53,8 @@ import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/lint/lint_rule.dart';
 import 'package:niman/src/markdown/note_references.dart';
+import 'package:niman/src/opds/catalog/catalog_service.dart';
+import 'package:niman/src/opds/library_books.dart';
 import 'package:niman/src/search/books/book_store.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/saved_search.dart';
@@ -162,6 +164,15 @@ final class FakeLibrarySession
     _config = _config.copyWith(features: features);
     this.features.value = features;
   }
+
+  /// The catalogs of the fake library; tests that browse or add some hand
+  /// in a service over a temporary settings file and a fake secret store.
+  @override
+  CatalogService? catalogs;
+
+  /// The fake library's books: a test that downloads hands in the engine.
+  @override
+  LibraryBooks? books;
 
   @override
   Future<FeaturesIntroduction> get featuresIntroduction async =>
@@ -568,7 +579,7 @@ final class FakeLibrarySession
   final ValueNotifier<BookCounts?> bookProgress = ValueNotifier(null);
 
   @override
-  late final LibraryBooks books = LibraryBooks(
+  late final BookReading bookReading = BookReading(
     host: (
       root: () => null,
       index: () => null,

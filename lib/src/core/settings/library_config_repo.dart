@@ -3,6 +3,7 @@ import 'package:niman/src/core/settings/device_settings_store.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/settings/library_features.dart';
+import 'package:niman/src/opds/catalog/catalog_list.dart';
 
 /// The open library's settings, read once from
 /// `<library>/.niman/settings.json` and written back on every change
@@ -39,6 +40,9 @@ final class LibraryConfigRepo {
   final LibraryConfigStore _store;
   final ValueNotifier<Features> _features;
   final ValueNotifier<bool> _searchBooks;
+  final ValueNotifier<CatalogList> _catalogs = ValueNotifier(
+    const CatalogList(),
+  );
 
   Future<LibraryConfig>? _config;
   Future<void> _chain = Future<void>.value();
@@ -58,6 +62,12 @@ final class LibraryConfigRepo {
   /// reaches whoever listens.
   ValueListenable<bool> get searchBooks => _searchBooks;
 
+  /// The library's OPDS catalogs (#1520), as the settings hold them: empty
+  /// until the file has been read, then the list of each read, write and
+  /// reload that changes it — which is how a sync that brings another
+  /// device's catalogs reaches what shows them.
+  ValueListenable<CatalogList> get catalogs => _catalogs;
+
   /// The library's settings; the first call reads the file, later ones
   /// return the cached value.
   Future<LibraryConfig> get config => _config ??= _store.read().then(_seen);
@@ -65,6 +75,7 @@ final class LibraryConfigRepo {
   LibraryConfig _seen(LibraryConfig config) {
     _features.value = config.features;
     _searchBooks.value = _books(config);
+    _catalogs.value = config.catalogs;
     return config;
   }
 
@@ -97,6 +108,7 @@ final class LibraryConfigRepo {
       _config = Future<LibraryConfig>.value(updated);
       _features.value = updated.features;
       _searchBooks.value = _books(updated);
+      _catalogs.value = updated.catalogs;
       if (fileChanged) onWritten?.call();
     });
     _chain = next.then<void>((_) {}, onError: (Object _) {});

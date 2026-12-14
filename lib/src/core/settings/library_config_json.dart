@@ -136,6 +136,7 @@ const Set<String> _knownKeys = {
   'attachmentsFolder',
   'annotationsFolder',
   'captureFolder',
+  'booksFolder',
   'highlightColour',
   'pinnedCollapsed',
   'lineNumbers',
@@ -218,6 +219,7 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
   final attachments = json['attachmentsFolder'];
   final annotations = json['annotationsFolder'];
   final captures = json['captureFolder'];
+  final books = json['booksFolder'];
   final highlight = json['highlightColour'];
   return LibraryConfig(
     trashEnabled: switch (trash) {
@@ -245,6 +247,7 @@ LibraryConfig libraryConfigFromJsonMap(Map<String, Object?> json) {
     captureFolder: captures is String
         ? cleanCaptureFolder(captures)
         : defaultCaptureFolder,
+    booksFolder: books is String ? cleanBooksFolder(books) : '',
     highlightColour: highlight is String && highlight.trim().isNotEmpty
         ? highlight.trim()
         : defaultHighlightColour,
@@ -446,6 +449,8 @@ Map<String, Object?> libraryConfigToJsonMap(LibraryConfig config) {
   // Only when the library has catalogs: one that never adds one keeps its
   // file as it was.
   if (!config.catalogs.isEmpty) json['catalogs'] = config.catalogs.toJson();
+  // Only once a download has named it, for the same reason.
+  if (config.booksFolder.isNotEmpty) json['booksFolder'] = config.booksFolder;
   // What the library changed from the defaults, in canonical order, so the
   // file does not churn on a set rebuilt insertion-ordered differently.
   final rulesOff = [

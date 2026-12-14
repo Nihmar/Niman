@@ -13,6 +13,7 @@ LibraryFeature? featureOfArea(SettingsAreaId area) => switch (area) {
   SettingsAreaId.journal => LibraryFeature.journal,
   SettingsAreaId.search => LibraryFeature.search,
   SettingsAreaId.study => LibraryFeature.kindFlashcards,
+  SettingsAreaId.catalogs => LibraryFeature.catalogs,
   SettingsAreaId.transcription => LibraryFeature.transcription,
   SettingsAreaId.textRecognition => LibraryFeature.ocr,
   SettingsAreaId.appearance ||

@@ -34,6 +34,10 @@ abstract final class SettingsKeys {
   static const exportNote = Key('export-note-setting');
   static const exportLibrary = Key('export-library-setting');
 
+  // Catalogs (#1520).
+  static const catalogs = Key('catalogs-setting');
+  static const booksFolder = Key('books-folder-setting');
+
   // Themes (issue #269).
   static const brightness = Key('theme-brightness-setting');
 

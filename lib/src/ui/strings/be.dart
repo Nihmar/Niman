@@ -6092,4 +6092,136 @@ final class BelarusianStrings extends Strings {
   @override
   String get annotationPictureFailed =>
       'Для гэтай анатацыі не ўдалося стварыць малюнак.';
+
+  // Shelf and catalogs (#1523).
+  @override
+  String get shelfCatalogs => 'Каталогі';
+  @override
+  String get featureOffCatalogs =>
+      'Без каталогаў: на паліцы толькі ўласныя кнігі бібліятэкі.';
+  @override
+  String get shelfAddCatalog => 'Дадаць каталог';
+  @override
+  String get shelfNoCatalogs =>
+      'Каталогаў пакуль няма. Дадайце адзін, каб праглядаць яго кнігі.';
+  @override
+  String get shelfOfferBody =>
+      'Паліца змяшчае вашы каталогі і кнігі. Паказаць яе ў навігацыі?';
+  @override
+  String get catalogEdit => 'Рэдагаваць';
+  @override
+  String get catalogEditTitle => 'Рэдагаванне каталога';
+  @override
+  String get catalogRemove => 'Выдаліць';
+  @override
+  String catalogRemoveTitle(String name) => 'Выдаліць «$name»?';
+  @override
+  String get catalogRemoveBody =>
+      'Каталог выдаляецца з бібліятэкі на ўсіх прыладах, а яго пароль — з '
+      'гэтай. Ужо спампаваныя кнігі застаюцца.';
+  @override
+  String get catalogAddressLabel => 'Адрас каталога';
+  @override
+  String get catalogName => 'Назва';
+  @override
+  String get catalogPasswordNote =>
+      'Пароль застаецца на гэтай прыладзе, у бяспечным сховішчы сістэмы. '
+      'Назва, адрас і карыстальнік каталога перадаюцца разам з бібліятэкай: '
+      'іншыя прылады пытаюцца толькі пароль.';
+  @override
+  String get catalogTry => 'Праверыць';
+  @override
+  String get catalogAdd => 'Дадаць';
+  @override
+  String get catalogPlainWarning =>
+      'Адрас пачынаецца з http://: пароль і кнігі перадаюцца незашыфраванымі. '
+      'Гэта нармальна ў хатняй сетцы або праз VPN.';
+  @override
+  String catalogFound(String title) => 'Каталог OPDS «$title».';
+  @override
+  String catalogFoundAccount(String title) =>
+      'Каталог OPDS «$title». Патрабуе карыстальніка і пароль.';
+  @override
+  String get catalogNeedsCredentials =>
+      'Каталог патрабуе карыстальніка і пароль.';
+  @override
+  String get catalogCredentialsRefused =>
+      'Каталог не прыняў гэтага карыстальніка і пароль.';
+  @override
+  String get catalogNotOpds =>
+      'Па гэтым адрасе нешта адказвае, але гэта не каталог OPDS.';
+  @override
+  String get catalogNotFound => 'Па гэтым адрасе нічога няма.';
+  @override
+  String get catalogUnreachable => 'Не ўдалося злучыцца з каталогам.';
+  @override
+  String get catalogAddressEmpty => 'Увядзіце адрас каталога.';
+  @override
+  String get catalogAddressScheme =>
+      'Адрас павінен пачынацца з http:// або https://.';
+  @override
+  String get catalogAddressCredentials =>
+      'Не пішыце карыстальніка і пароль у адрасе: для іх ёсць асобныя палі.';
+  @override
+  String get catalogAddressInvalid => 'Гэта не вэб-адрас.';
+  @override
+  String catalogPasswordTitle(String name) => 'Пароль для «$name»';
+  @override
+  String catalogPasswordPrompt(String user) =>
+      'На гэтай прыладзе пакуль няма пароля для $user. Ён застанецца тут, у '
+      'бяспечным сховішчы сістэмы.';
+  @override
+  String get catalogEnterPassword => 'Увесці пароль';
+  @override
+  String get catalogBack => 'Назад';
+  @override
+  String get catalogSearchHint => 'Пошук у каталозе';
+  @override
+  String get catalogEmpty => 'Тут нічога няма.';
+  @override
+  String get catalogMoreFailed => 'Не ўдалося загрузіць наступную старонку.';
+  @override
+  String get catalogStateDrm => 'Абаронена DRM: Niman не можа яе адкрыць';
+  @override
+  String get catalogStateNoFormat => 'Няма фармату, які Niman можа адкрыць';
+  @override
+  String catalogDownloading(String percent) => 'Спампоўка $percent%';
+  @override
+  String get catalogDownloadingUnknown => 'Спампоўка…';
+  @override
+  String get catalogFormats => 'Фармат';
+  @override
+  String get catalogFormatNoOpen => 'не адкрываецца ў Niman';
+  @override
+  String catalogFromCatalog(String name) => 'З каталога $name';
+  @override
+  String get catalogDownloadIntoLibrary => 'Спампаваць у бібліятэку';
+  @override
+  String get tabShelf => 'Паліца';
+  @override
+  String get shelfInLibrary => 'У бібліятэцы';
+  @override
+  String get shelfReading => 'Чытаю';
+  @override
+  String get shelfGridPending =>
+      'Тут будуць кнігі бібліятэкі з вокладкамі, фільтрамі і сартаваннем. '
+      'Гэтая частка яшчэ наперадзе.';
+  @override
+  String get catalogStorageFull => 'На прыладзе не засталося месца.';
+  @override
+  String get catalogStorageFailed => 'У тэчку бібліятэкі нельга запісаць.';
+  @override
+  String get catalogDownloadNotBook => 'Каталог не даслаў кнігу.';
+  @override
+  String catalogDownloadFailed(String title, String reason) =>
+      '«$title» не спампавана. $reason';
+  @override
+  String get booksFolderDefault => 'Кнігі';
+  @override
+  String get unknownAuthorFolder => 'Невядомы аўтар';
+  @override
+  String get catalogDownloadFolderTitle => 'Тэчка для спампаваных кніг';
+  @override
+  String get catalogDownloadFolderHint =>
+      'Кнігі трапляюць сюды, у асобную тэчку для кожнага аўтара.';
 }

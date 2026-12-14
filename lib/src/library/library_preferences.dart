@@ -7,6 +7,8 @@ import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/week_start.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/library/new_item_folder.dart';
+import 'package:niman/src/opds/catalog/catalog_service.dart';
+import 'package:niman/src/opds/library_books.dart';
 import 'package:niman/src/search/saved_search.dart';
 
 /// The settings a library keeps for itself (#1258), in its
@@ -47,6 +49,15 @@ abstract interface class LibraryPreferences {
 
   /// Sets (and persists) whether the library's PDFs and EPUBs are searched.
   Future<void> setSearchBooks({required bool enabled});
+
+  /// The open library's OPDS catalogs (#1520): their list in the settings
+  /// and what this device keeps for each. Null while no library is open.
+  CatalogService? get catalogs;
+
+  /// The open library's downloads, the origins of its books and its
+  /// thumbnails (#1521); null while no library is open. They belong to the
+  /// library, not to a screen, and go on while the user is elsewhere.
+  LibraryBooks? get books;
 
   /// Whether the note editor shows the row-number column (default true).
   Future<bool> get lineNumbersEnabled;

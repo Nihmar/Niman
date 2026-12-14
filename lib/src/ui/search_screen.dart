@@ -237,7 +237,7 @@ final class _SearchScreenState extends State<SearchScreen> {
 
   /// The books the words were found in (#1510), a group after the notes.
   late final SearchBookResults _books = SearchBookResults(
-    () => widget.controller.books.searchSource,
+    () => widget.controller.bookReading.searchSource,
   );
 
   /// Opens a book at [place], with the reader's find on the words found there.

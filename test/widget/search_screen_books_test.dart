@@ -60,7 +60,7 @@ void main() {
       hits: [const SearchHit(noteId: 1, path: 'n.md', title: 'N', snippet: '')],
     );
     books = FakeBookSearch(hits: [_book('Docs/Dune.pdf')]);
-    session.books.searchOverride = books;
+    session.bookReading.searchOverride = books;
     opened = [];
   });
 
@@ -197,7 +197,7 @@ void main() {
 
   testWidgets('while the books are not searched there is no group and the '
       'notes are as they were', (tester) async {
-    session.books.searchOverride = null;
+    session.bookReading.searchOverride = null;
     await type(tester, 'spice');
     expect(find.byKey(const Key('search-hit-n.md')), findsOne);
     expect(find.byKey(const Key('search-group-books')), findsNothing);

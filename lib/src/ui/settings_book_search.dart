@@ -50,7 +50,7 @@ final class SettingsBookSearchScreen extends StatelessWidget {
                 ),
                 if (on)
                   ValueListenableBuilder<BookCounts?>(
-                    valueListenable: controller.books.progress,
+                    valueListenable: controller.bookReading.progress,
                     builder: (context, counts, _) => Padding(
                       key: SettingsKeys.searchBooksProgress,
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
