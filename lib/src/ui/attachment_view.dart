@@ -20,6 +20,7 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/epub/epub_progress.dart';
 import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/comic_look_target.dart';
 import 'package:niman/src/ui/comic_pane.dart';
 import 'package:niman/src/ui/epub_pane.dart';
@@ -83,6 +84,7 @@ final class AttachmentView extends StatelessWidget {
     this.marks,
     this.ocr,
     this.fullScreen,
+    this.spellCheck,
     super.key,
   });
 
@@ -143,6 +145,9 @@ final class AttachmentView extends StatelessWidget {
   /// [ComicPane.fullScreen]).
   final ValueNotifier<BookScreen?>? fullScreen;
 
+  /// The app's spelling, for editing a book's text ([EpubPane.spellCheck]).
+  final EditorSpellCheck? spellCheck;
+
   bool get _isPdf => p.extension(path).toLowerCase() == '.pdf';
 
   @override
@@ -167,6 +172,7 @@ final class AttachmentView extends StatelessWidget {
         },
         marks: marks,
         fullScreen: fullScreen,
+        spellCheck: spellCheck,
       );
     }
     // A comic reads on its own ground, and brings its own row.

@@ -268,6 +268,7 @@ final class ShellNotePanes {
           marks: annotating() ? annotations : null,
           ocr: ocrActions(),
           fullScreen: immersive.fullScreen,
+          spellCheck: spellCheck,
         ),
       );
     }

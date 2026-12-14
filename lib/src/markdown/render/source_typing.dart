@@ -504,8 +504,11 @@ final class SourceTyping {
   Future<void> cutSelection() async {
     final text = selectedText;
     if (text == null) return;
-    await Clipboard.setData(ClipboardData(text: text));
     final selection = _selection();
+    // A cut the note's guard refuses takes nothing to the clipboard.
+    if (_buffer().allows(selection.start, selection.end)) {
+      await Clipboard.setData(ClipboardData(text: text));
+    }
     // A cut is a decision: not a step of the deleting before it (#1339).
     _replace(selection.start, selection.end, '', alone: true);
   }

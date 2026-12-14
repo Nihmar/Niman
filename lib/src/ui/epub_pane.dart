@@ -20,6 +20,7 @@ import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_mark_source.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/editor/note_column.dart';
+import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/epub/epub_looks.dart';
 import 'package:niman/src/epub/epub_progress.dart';
@@ -27,6 +28,7 @@ import 'package:niman/src/reading/book_location.dart';
 import 'package:niman/src/reading/outside_place.dart';
 import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/reading/reading_tracker.dart';
+import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/epub_pane_state.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
@@ -61,6 +63,8 @@ final class EpubPane extends StatefulWidget {
     this.marks,
     this.fullScreen,
     this.readAloud,
+    this.spellCheck,
+    this.drafts = const EpubDrafts.device(),
     super.key,
   });
 
@@ -134,6 +138,14 @@ final class EpubPane extends StatefulWidget {
   /// platform's, which only Android has for now — elsewhere there is no
   /// control to read aloud.
   final ReadAloudEngine? readAloud;
+
+  /// The app's spelling, for the editor of the book's text (#1535); null
+  /// checks nothing.
+  final EditorSpellCheck? spellCheck;
+
+  /// Where the changes made to the book and not saved are kept, on this
+  /// device (#1535).
+  final EpubDrafts drafts;
 
   /// Follows the reader through the book: in [outside] when it is given,
   /// else in the library's [positions].

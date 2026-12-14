@@ -9,7 +9,6 @@ import 'dart:isolate';
 
 import 'package:flutter/material.dart';
 import 'package:niman/src/core/disk_stamp.dart';
-import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/epub/draft/epub_draft.dart';
 import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/edit/epub_edit_check.dart';
@@ -18,11 +17,11 @@ import 'package:niman/src/epub/editing/epub_edit_session.dart';
 import 'package:niman/src/epub/epub_document.dart';
 import 'package:niman/src/markdown/render/read_selection.dart';
 import 'package:niman/src/reading/reading_positions.dart';
-import 'package:niman/src/spellcheck/editor_spell_check.dart';
 import 'package:niman/src/ui/epub_controls.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_strip.dart';
 import 'package:niman/src/ui/epub_edit/epub_edit_words.dart';
 import 'package:niman/src/ui/epub_edit/epub_editor.dart';
+import 'package:niman/src/ui/epub_pane.dart';
 import 'package:niman/src/ui/strings.dart';
 
 /// The edit command of a book: whether it can be pressed, and if not, why.
@@ -33,32 +32,21 @@ final class EpubEditHost extends ChangeNotifier {
   /// Edits the book [path] of the library [positions] is of; null when the
   /// book is outside any library, which cannot be edited.
   new({
-    required this.path,
-    required this.positions,
+    required this.pane,
     required this.controls,
-    required this.cacheDir,
     required this.phone,
     required this.showPlace,
     required this.reread,
     required this.topLine,
-    this.drafts = const EpubDrafts.device(),
-    this.spellCheck,
-    this.column = NoteColumn.off,
   }) {
     controls.onEditingEnded = _backed;
   }
 
-  /// The book's absolute path.
-  final String path;
-
-  /// The library's reading positions, whose root the book is in.
-  final ReadingPositions? positions;
+  /// The book's pane, as it is now.
+  final EpubPane Function() pane;
 
   /// The pane's controls and the screen.
   final EpubControls controls;
-
-  /// Where the pictures are extracted.
-  final Future<String> Function() cacheDir;
 
   /// Whether the window is a phone's: the editor then has the whole screen.
   final bool Function() phone;
@@ -73,14 +61,14 @@ final class EpubEditHost extends ChangeNotifier {
   /// The line of the book's text at the top of the reader.
   final int Function() topLine;
 
+  /// The book's absolute path.
+  String get path => pane().path;
+
+  /// The library's reading positions; null outside any library.
+  ReadingPositions? get positions => pane().positions;
+
   /// Where the draft is kept.
-  final EpubDrafts drafts;
-
-  /// The app's spelling.
-  final EditorSpellCheck? spellCheck;
-
-  /// The note column the text is set in.
-  final NoteColumn column;
+  EpubDrafts get drafts => pane().drafts;
 
   String? _cacheDir;
   EpubDocument? _document;
@@ -108,12 +96,13 @@ final class EpubEditHost extends ChangeNotifier {
   }
 
   Future<void> _start0(EpubDocument document, int attached) async {
-    final stamp = await DiskStamp.ofAsync(path);
+    final file = path;
+    final stamp = await DiskStamp.ofAsync(file);
     final refusal = positions == null
         ? null
-        : await Isolate.run(() => epubEditRefusalOf(path));
+        : await Isolate.run(() => epubEditRefusalOf(file));
     final key = positions?.keyOf(path);
-    _cacheDir = await cacheDir();
+    _cacheDir = await pane().cacheDir();
     final saved = key == null || refusal != null
         ? null
         : await drafts.read(positions!.root, key);
@@ -264,8 +253,8 @@ final class EpubEditHost extends ChangeNotifier {
             session: session,
             document: document,
             start: start,
-            column: column,
-            spellCheck: spellCheck,
+            column: pane().column,
+            spellCheck: pane().spellCheck,
             onLeave: leave,
           ),
         ),

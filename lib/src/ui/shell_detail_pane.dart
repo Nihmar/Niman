@@ -276,6 +276,7 @@ final class ShellDetailPane extends StatelessWidget {
           ocr: ocr,
           marks: marks,
           fullScreen: epubFullScreen,
+          spellCheck: services.spellCheck,
         )
       : _noteView(root, tab);
 
