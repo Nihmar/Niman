@@ -15,7 +15,7 @@ import 'package:niman/src/search/tokens/stem_languages.dart';
 final class LibraryIndexPasses {
   /// Passes that report to [_progress], and ask [_changed] to redraw once
   /// one has ended.
-  const new(this._progress, this._changed);
+  new(this._progress, this._changed);
 
   final IndexProgressThrottle _progress;
   final void Function() _changed;
@@ -27,18 +27,8 @@ final class LibraryIndexPasses {
   ///
   /// Reported while it runs: the walk is long enough to be worth watching,
   /// and reporting costs a message per note.
-  Future<void> readContents(Indexer indexer, Future<void>? Function() rescan) {
-    return _report(indexer, () async {
-      _log.info('first index: reading the notes');
-      IndexingStatus.contentOwed.value = true;
-      try {
-        await rescan();
-      } finally {
-        IndexingStatus.contentOwed.value = false;
-      }
-      _log.info('first index complete');
-    });
-  }
+  Future<void> readContents(Indexer indexer, Future<void>? Function() rescan) =>
+      _report(indexer, rescan, contents: true);
 
   /// Sets the languages the notes of the library are stemmed in from its
   /// spell-check [dictionaries], and says whether the stems in the index were
@@ -56,25 +46,55 @@ final class LibraryIndexPasses {
     String root,
     Indexer indexer, {
     required bool Function() stopped,
-  }) {
-    return _report(indexer, () async {
-      try {
-        await indexer.restemNotes(root, stopped: stopped);
-      } on Object catch (error) {
-        // The pass resumes from its cursor at the next open.
-        _log.error('stems: the pass failed: $error');
-      }
-    });
+  }) async {
+    // Nothing owed is no pass: no progress to show, nothing to redraw.
+    if (!await indexer.restemOwed) return;
+    // A pass that fails resumes from its cursor at the next open.
+    return await _report(
+      indexer,
+      () => indexer.restemNotes(root, stopped: stopped),
+    );
   }
 
-  Future<void> _report(Indexer indexer, Future<void> Function() pass) async {
+  /// The end of the passes asked for so far: they run one after the other,
+  /// for they share the indexer's one progress callback, which the first to
+  /// end would clear for the one still running.
+  Future<void> _line = Future<void>.value();
+  int _waiting = 0;
+
+  Future<void> _report(
+    Indexer indexer,
+    Future<void>? Function() pass, {
+    bool contents = false,
+  }) {
+    // One that finds the line empty starts at once, as it did before there was
+    // a line: a pass that began a turn later would end after what asked for it
+    // has gone on.
+    final start = _waiting == 0
+        ? _run(indexer, pass, contents: contents)
+        : _line.then((_) => _run(indexer, pass, contents: contents));
+    _waiting++;
+    return _line = start.whenComplete(() => _waiting--);
+  }
+
+  Future<void> _run(
+    Indexer indexer,
+    Future<void>? Function() pass, {
+    required bool contents,
+  }) async {
     try {
       indexer.onProgress = _progress.report;
+      if (contents) {
+        _log.info('first index: reading the notes');
+        IndexingStatus.contentOwed.value = true;
+      }
       await pass();
+      if (contents) _log.info('first index complete');
     } on Object catch (error) {
       // The periodic rescan finds what is still missing and reads it.
       _log.error('index pass failed: $error');
     } finally {
+      if (contents) IndexingStatus.contentOwed.value = false;
       indexer.onProgress = null;
       _progress.end();
       _changed();

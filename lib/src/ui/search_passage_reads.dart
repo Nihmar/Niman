@@ -50,19 +50,42 @@ final class SearchPassageReads {
     return _reads.putIfAbsent(hit.path, () => source.passages(hit, needles));
   }
 
-  /// The words to open the note of [hit] at: [terms], and the forms of them
-  /// the note holds (#1508) — a note found by `casa` may only say `case`, and
-  /// the words as typed would find nothing in it. The read is the row's own,
-  /// started if the row was never built.
-  Future<List<String>> openTerms(SearchHit hit, List<String> terms) async {
-    final forms = (await of(hit))?.forms ?? const <String>[];
-    if (forms.isEmpty) return terms;
+  /// How long an open waits for the forms of the words its note holds.
+  static const Duration openWait = Duration(milliseconds: 300);
+
+  int _opening = 0;
+
+  /// Calls [open] with the words to open the note at [path] at: [terms], and
+  /// the forms of them the note holds (#1508) — a note found by `casa` may
+  /// only say `case`, and the words as typed would find nothing in it.
+  ///
+  /// The forms are those of the row's own read, started if the row was never
+  /// built, and are used if the read is there or lands within [wait]: a slow
+  /// read must not make the tap dead, and the note opens at the words as
+  /// typed. A later open takes the place of one still waiting, so that two
+  /// taps in a row end on the second. A note that is not among the [hits], or
+  /// no [terms], opens at once.
+  Future<void> openAt(
+    Iterable<SearchHit> hits,
+    String path,
+    List<String> terms,
+    void Function(List<String> terms) open, {
+    Duration wait = openWait,
+  }) async {
+    final turn = ++_opening;
+    final hit = hits.where((hit) => hit.path == path).firstOrNull;
+    final read = hit == null || terms.isEmpty ? null : of(hit);
+    var forms = const <String>[];
+    if (read != null) {
+      forms = (await read.timeout(wait, onTimeout: () => null))?.forms ?? forms;
+    }
+    if (turn != _opening) return;
     final known = {for (final term in terms) term.toLowerCase()};
-    return [
+    open([
       ...terms,
       for (final form in forms)
         if (known.add(form.toLowerCase())) form,
-    ];
+    ]);
   }
 
   /// Forgets what was read, for notes that have been rewritten.

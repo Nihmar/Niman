@@ -1,6 +1,7 @@
 // The library and the stems of its notes (#1508): the spell-check dictionaries
 // of its settings are the languages the notes are stemmed in, and choosing
 // others makes the stems again in the background.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:drift/drift.dart' show Variable, driftRuntimeOptions;
@@ -8,8 +9,12 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/db/app_database.dart';
 import 'package:niman/src/db/index_database.dart';
+import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/db/stem_state.dart';
+import 'package:niman/src/library/index_progress_throttle.dart';
+import 'package:niman/src/library/library_index_passes.dart';
 import 'package:niman/src/library/library_state.dart';
+import 'package:niman/src/search/tokens/stem_language.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -81,5 +86,39 @@ void main() {
     expect(await StemState(index).pending, isNull);
     expect(await StemState(index).done, 'en');
     await controller.close();
+  });
+  test('the passes run one after the other: the first to end does not clear '
+      'the progress of the one still running', () async {
+    final memory = IndexDatabase(NativeDatabase.memory());
+    addTearDown(memory.close);
+    final indexer = Indexer(memory);
+    await indexer.setStemLanguages({StemLanguage.italian});
+    await indexer.fullScan(root.path);
+    expect(await indexer.setStemLanguages({StemLanguage.english}), isTrue);
+
+    final passes = LibraryIndexPasses(
+      IndexProgressThrottle(show: ({required tree}) {}),
+      () {},
+    );
+    final gate = Completer<void>();
+    final first = passes.readContents(indexer, () => gate.future);
+    var restemmed = false;
+    final second = passes.restem(
+      root.path,
+      indexer,
+      stopped: () {
+        restemmed = true;
+        return false;
+      },
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    expect(restemmed, isFalse, reason: 'it waits for the pass that is on');
+    expect(indexer.onProgress, isNotNull);
+
+    gate.complete();
+    await Future.wait([first, second]);
+    expect(restemmed, isTrue);
+    expect(await StemState(memory).done, 'en');
+    expect(indexer.onProgress, isNull);
   });
 }

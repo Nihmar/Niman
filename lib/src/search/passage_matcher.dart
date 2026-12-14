@@ -1,6 +1,7 @@
 /// Finding every occurrence of a search's needles in a piece of folded text.
 library;
 
+import 'package:niman/src/search/index_fold.dart';
 import 'package:niman/src/search/passage_needle.dart';
 import 'package:niman/src/search/search_excerpt.dart';
 import 'package:niman/src/search/tokens/cjk_bigrams.dart';
@@ -34,25 +35,23 @@ final RegExp _spaces = RegExp(r'\s+');
 final class PassageMatcher {
   /// Reads [needles]; one with nothing to look for is left out.
   ///
-  /// With [stemmers], a word of the note whose stem is one a needle names is
-  /// an occurrence of that needle as well: another form of its word.
-  factory(
-    List<PassageNeedle> needles, {
-    List<WordStemmer> stemmers = const [],
-  }) {
+  /// With [stemmers], even none, a word of the note that is one of the stems a
+  /// needle names, or whose stem is one, is an occurrence of that needle as
+  /// well: another form of its word. Null leaves the forms out.
+  factory(List<PassageNeedle> needles, {List<WordStemmer>? stemmers}) {
     final patterns = <RegExp>[];
     final stems = <String, List<int>>{};
     for (final needle in needles) {
       final pattern = _patternOf(needle);
       if (pattern == null) continue;
-      if (stemmers.isNotEmpty) {
+      if (stemmers != null) {
         for (final stem in needle.stems) {
           (stems[stem] ??= []).add(patterns.length);
         }
       }
       patterns.add(pattern);
     }
-    return PassageMatcher._(patterns, stems, stemmers);
+    return PassageMatcher._(patterns, stems, stemmers ?? const []);
   }
 
   new _(this._patterns, this._stems, this._stemmers);
@@ -114,22 +113,25 @@ final class PassageMatcher {
       if (end - start > maxStemmedTokenLength) return;
       final word = text.substring(start, end);
       if (hasCjk(word)) return;
+      // The index asks the exact columns for a stem as a word too, so a word
+      // that is one of the stems is a form, whatever its own stem is.
+      var needles = _stems[foldForIndex(word.toLowerCase())];
       for (final stemmer in _stemmers) {
-        final needles = _stems[stemTerm(word, stemmer)];
-        if (needles == null) continue;
-        for (final needle in needles) {
-          final count = kept[needle] ?? 0;
-          if (count == limit) {
-            cut = true;
-            continue;
-          }
-          kept[needle] = count + 1;
-          hits.add((start: start, end: end, needle: needle));
+        if (needles != null) break;
+        needles = _stems[stemTerm(word, stemmer)];
+      }
+      if (needles == null) return;
+      for (final needle in needles) {
+        final count = kept[needle] ?? 0;
+        if (count == limit) {
+          cut = true;
+          continue;
         }
-        if (forms.length < formsKept && seen.add(word.toLowerCase())) {
-          forms.add(word);
-        }
-        break;
+        kept[needle] = count + 1;
+        hits.add((start: start, end: end, needle: needle));
+      }
+      if (forms.length < formsKept && seen.add(word.toLowerCase())) {
+        forms.add(word);
       }
     });
     return cut;

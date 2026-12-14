@@ -465,7 +465,15 @@ prefix index.
   so. The matches of the forms are counted with the exact ones; the forms found
   (as the note writes them, eight at most) come back with the passages, and
   opening a hit sends the words typed and those forms to the editor's find.
-  A note over the size the index stems has none.
+  A note over the size the index stems has none. The index also asks the exact
+  columns for each stem as a word, which finds a note by a word that *is* a
+  stem of the query whatever that word's own stem is (`universo` has the Italian
+  stem `univers`; a French note with `univers`, whose French stem is `univer`,
+  is found so): the passage marks that word too, in a note whose language has no
+  stemmer as well. Opening a hit waits 300 ms at most for the passage read of
+  its note (the row's own, started if the row was never built) and opens at the
+  words as typed if it has not landed; a later open takes the place of one
+  still waiting, so that two taps in a row end on the second.
 - **What is stored.** `index_state` (a small table made with the file) holds
   `stems_done`, the signature of the stemmers every row was written with,
   `stems_pending`, the signature a pass is making, and `stems_cursor`. A
@@ -482,7 +490,29 @@ prefix index.
   during a pass starts it again; a note whose read began before the change and
   is written after it rewinds the cursor to that note. A note changed on disk
   between the pass's read and its write (the digest differs) is left to its
-  own write. A first index writes every row with the languages in effect and
+  own write.
+
+  *Review of the first form, 2026-12-14.* A chunk is read off the lock and
+  written under it, and the languages can change between the two: the change
+  starts the pass again from note 0, and the old chunk's write then moved the
+  cursor to its last note, skipping every note up to it for good. A chunk is
+  now taken with the pass it belongs to (its signature and its cursor, read
+  together) and written only if both are still the pass's; else nothing is
+  written and the loop reads the new pass's first chunk. Each change of the
+  state (`arm`, `stale`, `finish`) is one transaction, so a process killed
+  between its writes leaves the state as it was. A note that exists but could
+  not be read (gone since the listing, locked) is no longer taken for a changed
+  note: it keeps its old stems, the cursor is left just before it when the pass
+  ends and the pass stays pending, so that the next open goes on from there,
+  and the session does not read it again. A note over 8 MB (its `size` in the
+  index) is not in the page or the count: it has no stem row and was read whole
+  for nothing. The passes of the library (the first read of the notes, the
+  stems made again) run one after the other, for they share the indexer's one
+  progress callback, which the first to end cleared for the other; one that
+  finds the line empty starts at once. The tests for each, with the failure they
+  were written against, are `index_stems_test`, `stem_state_test`,
+  `library_stems_test`, `query_languages_test`, `search_open_forms_test`,
+  `search_stems_test` and the widget test of the screen. A first index writes every row with the languages in effect and
   owes no pass. Search answers throughout, with the stems of the notes made so
   far and the exact words of all.
 - **The retry inside words and "Did you mean…"** are decided by the results

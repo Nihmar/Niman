@@ -66,6 +66,15 @@ final class StemState {
   /// ids, so every note up to it has the pending signature.
   Future<int> get cursor async => int.tryParse(await _get(_cursor) ?? '') ?? 0;
 
+  /// The pass under way as one reading: the signature it is making and its
+  /// cursor, null when none is.
+  Future<({String signature, int cursor})?> get pass async {
+    final signature = await pending;
+    return signature == null
+        ? null
+        : (signature: signature, cursor: await cursor);
+  }
+
   /// Records that the notes are to be stemmed with [signature], and answers
   /// whether a pass is owed.
   ///
@@ -73,8 +82,10 @@ final class StemState {
   /// holds no note yet (a first index writes every row with the signature in
   /// effect, so there is nothing to remake). Otherwise a pass is pending: a
   /// new one starts at the first note, and one for the same signature that was
-  /// interrupted goes on from its cursor.
-  Future<bool> arm(String signature) async {
+  /// interrupted goes on from its cursor. All of it in one transaction: a
+  /// process killed between two of its writes would leave a new signature with
+  /// the cursor of the old pass.
+  Future<bool> arm(String signature) => _db.transaction(() async {
     final pending = await this.pending;
     if (pending == null) {
       final done = await this.done;
@@ -90,16 +101,16 @@ final class StemState {
       await _set(_cursor, '0');
     }
     return true;
-  }
+  });
 
   /// Records that the pass made every row with the signature it was pending.
-  Future<void> finish() async {
+  Future<void> finish() => _db.transaction(() async {
     final pending = await this.pending;
     if (pending == null) return;
     await _set(_done, pending);
     await _set(_pending, null);
     await _set(_cursor, null);
-  }
+  });
 
   /// Records that the pass has finished the notes up to [id].
   Future<void> advance(int id) => _set(_cursor, '$id');
@@ -107,7 +118,7 @@ final class StemState {
   /// Records that the note [id] was written with a signature other than the
   /// one now in effect — a read that began before the languages changed — so
   /// that a pass makes it again.
-  Future<void> stale(int id, String signature) async {
+  Future<void> stale(int id, String signature) => _db.transaction(() async {
     final pending = await this.pending;
     if (pending == signature) {
       final cursor = await this.cursor;
@@ -117,7 +128,7 @@ final class StemState {
     await _set(_done, null);
     await _set(_pending, signature);
     await _set(_cursor, '${id - 1}');
-  }
+  });
 
   Future<bool> _hasContent() async =>
       (await _db.customSelect('SELECT 1 FROM notes_fts LIMIT 1').get())

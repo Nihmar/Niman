@@ -569,11 +569,10 @@ final class _SearchScreenState extends State<SearchScreen> {
   void _open(String path) {
     _memory.meant();
     final open = widget.onOpenHit;
-    final hit = _hits.where((hit) => hit.path == path).firstOrNull;
-    if (open == null || hit == null || _hitTerms.isEmpty) {
-      return widget.onOpenNote(path);
-    }
-    unawaited(_passages.openTerms(hit, _hitTerms).then((t) => open(path, t)));
+    final words = open == null ? const <String>[] : _hitTerms;
+    void opened(List<String> t) =>
+        t.isEmpty ? widget.onOpenNote(path) : open!(path, t);
+    unawaited(_passages.openAt(_hits, path, words, opened));
   }
 
   /// Makes the hit at [index] the current one, highlighted and in view,

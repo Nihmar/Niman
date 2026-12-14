@@ -238,4 +238,81 @@ void main() {
       expect(await StemState(db).done, 'en');
     });
   });
+
+  group('the pass, as the review found it', () {
+    // Italian leaves this word as it is, English cuts it to `caracteristiqu`,
+    // French to `caracterist`.
+    const word = 'caract\u00e9ristiques';
+
+    test('languages changed between a chunk read and written: nothing of that '
+        'chunk is written, and no note is skipped', () async {
+      for (var i = 0; i < 250; i++) {
+        write('n$i.md', '$word $i\n');
+      }
+      await indexer.setStemLanguages({StemLanguage.italian});
+      await indexer.fullScan(root.path);
+      expect(await indexer.setStemLanguages({StemLanguage.english}), isTrue);
+      var changed = false;
+      indexer.beforeRestemWrite = () async {
+        if (changed) return;
+        changed = true;
+        await indexer.setStemLanguages({StemLanguage.french});
+      };
+      await indexer.restemNotes(root.path);
+
+      final state = StemState(db);
+      expect(await state.done, 'fr');
+      expect(await state.pending, isNull);
+      expect((await withStem('caracterist')).length, 250);
+      expect(await withStem('caracteristiqu'), isEmpty);
+    });
+
+    test('a note that could not be read keeps the pass owed, from that note, '
+        'and the session does not loop on it', () async {
+      for (var i = 0; i < 5; i++) {
+        write('n$i.md', '$word $i\n');
+      }
+      await indexer.setStemLanguages({StemLanguage.italian});
+      await indexer.fullScan(root.path);
+      expect(await indexer.setStemLanguages({StemLanguage.english}), isTrue);
+      final gone = File(p.join(root.path, 'n2.md'));
+      final text = gone.readAsStringSync();
+      gone.deleteSync();
+
+      await indexer.restemNotes(root.path);
+      final state = StemState(db);
+      expect(await state.done, isNull, reason: 'not taken for done');
+      expect(await state.pending, 'en');
+      final id =
+          (await db
+                  .customSelect("SELECT id FROM notes WHERE path = 'n2.md'")
+                  .getSingle())
+              .read<int>('id');
+      expect(await state.cursor, id - 1);
+      expect(await withStem('caracteristiqu'), hasLength(4));
+
+      gone.writeAsStringSync(text);
+      await indexer.restemNotes(root.path);
+      expect(await state.done, 'en');
+      expect(await withStem('caracteristiqu'), hasLength(5));
+    });
+
+    test('a note too big to be stemmed is neither read nor counted', () async {
+      write('small.md', '$word\n');
+      final big = StringBuffer(word);
+      while (big.length < maxStemmedBytes + 1024) {
+        big.write(' parola');
+      }
+      write('big.md', big.toString());
+      await indexer.setStemLanguages({StemLanguage.italian});
+      await indexer.fullScan(root.path);
+      expect(await indexer.setStemLanguages({StemLanguage.english}), isTrue);
+      final read = <String>[];
+      indexer.onProgress = (progress) => read.add(progress.file);
+      await indexer.restemNotes(root.path);
+      indexer.onProgress = null;
+      expect(read, ['small.md']);
+      expect(await StemState(db).done, 'en');
+    });
+  });
 }

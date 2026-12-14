@@ -21,19 +21,33 @@ final class QueryLanguages {
 
   Set<StemLanguage>? _notes;
 
+  /// Counts the changes of the index: a read of the notes' languages that
+  /// began before one is old when it lands, and is not kept.
+  int _generation = 0;
+
   /// The library's own languages: the ones a note that names none is stemmed
   /// in.
   Set<StemLanguage> library() => _library();
 
   /// The index changed: a note may have gained or lost a language.
-  void invalidate() => _notes = null;
+  void invalidate() {
+    _generation++;
+    _notes = null;
+  }
 
   /// The languages the library's notes are stemmed in, in the order of
   /// [StemLanguage]: where there are none, a query is asked of the words as
   /// written alone.
   Future<List<StemLanguage>> all() async {
     final library = _library();
-    final notes = _notes ??= await _noteLanguages();
+    var notes = _notes;
+    if (notes == null) {
+      final generation = _generation;
+      notes = await _noteLanguages();
+      // Used by this query, kept only if the index has not changed since the
+      // read began.
+      if (generation == _generation) _notes = notes;
+    }
     return [
       for (final language in StemLanguage.values)
         if (library.contains(language) || notes.contains(language)) language,

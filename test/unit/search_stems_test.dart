@@ -296,6 +296,18 @@ void main() {
       expect(cats.forms, ['cats', 'cat']);
     });
 
+    test('a word that is one of the stems is marked, whatever its own stem '
+        'is', () async {
+      // The index asks the exact columns for `univers`, the Italian stem of
+      // `universo`, and finds it in a note in French, where its own stem is
+      // another: the passage marks it too.
+      await library({'fr.md': '---\nlang: fr\n---\nl univers entier\n'});
+      final set = await passages('universo', 'fr.md');
+      expect(set!.count, 1);
+      expect(set.forms, ['univers']);
+      expect(set.best, contains('<mark>univers</mark>'));
+    });
+
     test('a phrase has no other forms', () async {
       await library({'a.md': 'il gatto nero e i gatti neri\n'});
       final hit = (await search.search(

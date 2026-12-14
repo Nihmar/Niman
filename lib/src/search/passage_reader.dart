@@ -130,16 +130,17 @@ Future<PassageSet?> passagesInFile(
 }
 
 /// The stemmers the words of the note at [path], starting with [text], are
-/// read with: none when no needle has a stem, or the note is past the size
-/// the index stems.
-Future<List<WordStemmer>> _stemmersOf(
+/// read with: null when no needle has a stem, or the note is past the size
+/// the index stems; none when its language has no stemmer, the stems the index
+/// asks the exact columns for being found as words all the same.
+Future<List<WordStemmer>?> _stemmersOf(
   String path,
   String text,
   List<PassageNeedle> needles,
   Set<StemLanguage> library,
 ) async {
-  if (needles.every((needle) => needle.stems.isEmpty)) return const [];
-  if (await File(path).length() > maxStemmedBytes) return const [];
+  if (needles.every((needle) => needle.stems.isEmpty)) return null;
+  if (await File(path).length() > maxStemmedBytes) return null;
   return [
     for (final language in stemLanguagesOfNote(noteLanguage(text), library))
       language.createStemmer(),

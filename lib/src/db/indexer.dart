@@ -57,7 +57,12 @@ final class Indexer {
   late final IndexReconciler _scan = IndexReconciler(_db, _dao, _tree, _store);
 
   /// The pass that makes the stems of the notes again (#1508).
-  late final IndexRestem _restem = IndexRestem(_db, _tree, _store);
+  late final IndexRestem _restem = IndexRestem(
+    _db,
+    _tree,
+    _store,
+    () async => await beforeRestemWrite?.call(),
+  );
 
   /// The library's languages the notes are stemmed in: those of its spell
   /// checker that have a stemmer. A note that names its own language is
@@ -75,6 +80,16 @@ final class Indexer {
       return await _store.stemState.arm(stemSignature(languages));
     });
   }
+
+  /// Whether a pass that makes the stems again is owed: asked, it is
+  /// [restemNotes] that runs it.
+  Future<bool> get restemOwed async =>
+      await _synchronized(() => _store.stemState.pending) != null;
+
+  /// Awaited between a chunk of the stem pass being read and written: where a
+  /// test changes the languages, as a settings change does while a pass runs.
+  @visibleForTesting
+  Future<void> Function()? beforeRestemWrite;
 
   /// Makes the stems of every note again when [setStemLanguages] said a pass
   /// is owed, or an earlier pass did not finish: the notes are read as the
