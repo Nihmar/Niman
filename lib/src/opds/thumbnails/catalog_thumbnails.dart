@@ -62,6 +62,10 @@ final class CatalogThumbnails {
   static const AppLogger _log = AppLogger(name: 'opds-thumbnails');
 
   final Map<String, OpdsTransport> _transports = {};
+
+  /// How many times the account of a catalog was forgotten: an account read
+  /// before a change is not made into a connection after it.
+  final Map<String, int> _epochs = {};
   final Map<String, _Fetch> _fetches = {};
   final Map<String, DateTime> _failed = {};
   final List<_Fetch> _waiting = [];
@@ -90,6 +94,7 @@ final class CatalogThumbnails {
   /// Forgets the connection and the account kept for [catalogId]: its
   /// address, user or password changed.
   void forget(String catalogId) {
+    _epochs[catalogId] = (_epochs[catalogId] ?? 0) + 1;
     final stale = [
       for (final MapEntry(:key, :value) in _transports.entries)
         if (key.startsWith('$catalogId\u0000')) (key, value),
@@ -180,17 +185,23 @@ final class CatalogThumbnails {
 
   Future<OpdsTransport?> _transportFor(Catalog catalog) async {
     final id = '${catalog.id}\u0000${catalog.url}\u0000${catalog.user}';
-    final held = _transports[id];
-    if (held != null) return held;
-    final access = await accessOf(catalog);
-    if (access.needsPassword || _closed) return null;
-    return _transports[id] = OpdsTransport(
-      catalog: catalog.uri,
-      credentials: access.credentials,
-      trustedFingerprint: access.trustedFingerprint,
-      timeout: timeout,
-      maxBytes: maxImageBytes,
-    );
+    for (;;) {
+      final held = _transports[id];
+      if (held != null) return held;
+      final epoch = _epochs[catalog.id] ?? 0;
+      final access = await accessOf(catalog);
+      if (access.needsPassword || _closed) return null;
+      // The account changed while it was read: that is the old way in. Ask
+      // again, rather than keep a connection made with it.
+      if (epoch != (_epochs[catalog.id] ?? 0)) continue;
+      return _transports[id] ??= OpdsTransport(
+        catalog: catalog.uri,
+        credentials: access.credentials,
+        trustedFingerprint: access.trustedFingerprint,
+        timeout: timeout,
+        maxBytes: maxImageBytes,
+      );
+    }
   }
 }
 

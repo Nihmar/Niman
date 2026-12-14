@@ -42,9 +42,10 @@ void main() {
     int maxImageBytes = 4 * 1024 * 1024,
     int cacheBytes = BoundedFolderCache.defaultMaxBytes,
     Duration retryAfter = const Duration(minutes: 2),
+    Future<CatalogAccess> Function(Catalog catalog)? accessOf,
   }) => CatalogThumbnails(
     cache: BoundedFolderCache(cacheDir, maxBytes: cacheBytes),
-    accessOf: (_) async => access,
+    accessOf: accessOf ?? (_) async => access,
     concurrency: concurrency,
     maxImageBytes: maxImageBytes,
     retryAfter: retryAfter,
@@ -217,6 +218,56 @@ void main() {
           .bytes;
       expect(bytes, image(10));
     });
+
+    test(
+      'read before it changed is not made into a connection after it',
+      () async {
+        server = await FakeOpdsServer.start((r) {
+          final auth = r.headers.value(HttpHeaders.authorizationHeader);
+          if (auth != 'Basic ${base64.encode(utf8.encode('reader:new'))}') {
+            r.response.statusCode = HttpStatus.unauthorized;
+            r.response.headers.set(
+              HttpHeaders.wwwAuthenticateHeader,
+              'Basic realm="x"',
+            );
+            return;
+          }
+          r.response.headers.contentType = ContentType('image', 'png');
+          r.response.add(image(10));
+        });
+        final gate = Completer<void>();
+        var asked = 0;
+        thumbnails.close();
+        thumbnails = make(
+          accessOf: (_) async {
+            // The first read is held back until the account has changed.
+            if (++asked == 1) {
+              await gate.future;
+              return const CatalogAccess(
+                credentials: OpdsCredentials(
+                  username: 'reader',
+                  password: 'old',
+                ),
+              );
+            }
+            return const CatalogAccess(
+              credentials: OpdsCredentials(username: 'reader', password: 'new'),
+            );
+          },
+        );
+        final request = thumbnails.request(
+          catalog(user: 'reader'),
+          _link(server!.url('/a.png')),
+        );
+        while (asked == 0) {
+          await pumpEventQueue();
+        }
+        thumbnails.forget('c1');
+        gate.complete();
+        expect(await request.bytes.timeout(_ceiling), image(10));
+        expect(asked, 2, reason: 'the old account was not used');
+      },
+    );
 
     test('is not sent to another origin', () async {
       other = await FakeOpdsServer.start((r) {
