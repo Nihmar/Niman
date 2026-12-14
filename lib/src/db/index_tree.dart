@@ -162,9 +162,14 @@ final class IndexTree {
             ? i + _contentBatch
             : rels.length;
         final batch = rels.sublist(i, end);
-        final read = await readBatchOnIsolate(root, batch, send, {
-          for (final rel in batch) rel: ?known[rel],
-        }, cancel);
+        final read = await readBatchOnIsolate(
+          root,
+          batch,
+          send,
+          {for (final rel in batch) rel: ?known[rel]},
+          cancel,
+          _store.stemLanguages,
+        );
         for (final c in read) {
           contents[c.rel] = c;
         }

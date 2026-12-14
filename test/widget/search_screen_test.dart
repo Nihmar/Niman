@@ -15,6 +15,7 @@ import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/vocab/suggestion.dart';
+import 'package:niman/src/ui/search_passage_reads.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/search_screen.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -1124,6 +1125,110 @@ void main() {
     await tester.tap(find.byKey(const Key('search-hit-a.md')));
     await tester.pump();
     expect(at.last, 'a.md|re-read x1');
+  });
+
+  // #1508: the forms are waited for a moment, not for ever.
+  testWidgets('a slow passage read does not hold the open, and the last tap '
+      'wins', (tester) async {
+    source.hits = [_hit('a.md'), _hit('b.md')];
+    for (final path in ['a.md', 'b.md']) {
+      source.passageSets[path] = const PassageSet(
+        passages: ['<mark>case</mark>'],
+        count: 1,
+        atLeast: false,
+        forms: ['case'],
+      );
+    }
+    final gate = source.passageGates['a.md'] = Completer<void>();
+    final at = <String>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SearchScreen(
+            controller: session,
+            onOpenNote: opened.add,
+            onOpenHit: (path, terms) => at.add('$path|${terms.join(',')}'),
+            source: source,
+          ),
+        ),
+      ),
+    );
+    await tester.enterText(find.byKey(const Key('search-query')), 'casa');
+    await settle(tester);
+
+    // A: its read does not come. The tap is not dead: after the wait the note
+    // opens at the words as typed.
+    await tester.tap(find.byKey(const Key('search-hit-a.md')));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(at, isEmpty);
+    await tester.pump(SearchPassageReads.openWait);
+    expect(at, ['a.md|casa']);
+
+    // A then B: A is still waiting when B is tapped; only B opens.
+    at.clear();
+    await tester.tap(find.byKey(const Key('search-hit-a.md')));
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tap(find.byKey(const Key('search-hit-b.md')));
+    await tester.pump();
+    await tester.pump(SearchPassageReads.openWait);
+    expect(at, ['b.md|casa,case']);
+    gate.complete();
+    await tester.pump();
+  });
+
+  // #1509: one CJK character is a word; the floor stays for the others.
+  testWidgets('one CJK character is searched, one Latin letter is not', (
+    tester,
+  ) async {
+    source.hits = [_hit('a.md')];
+    await tester.pumpWidget(buildApp(source));
+    await tester.enterText(find.byKey(const Key('search-query')), '天');
+    await settle(tester);
+    expect(find.byKey(const Key('search-hit-a.md')), findsOne);
+    expect(find.text('Type at least 2 characters'), findsNothing);
+
+    await tester.enterText(find.byKey(const Key('search-query')), 'a');
+    await settle(tester);
+    expect(find.byKey(const Key('search-hit-a.md')), findsNothing);
+    expect(find.text('Type at least 2 characters'), findsOne);
+  });
+
+  // #1508: a note found by another form of the word opens at that form.
+  testWidgets('a hit opens at the forms of the words its note holds', (
+    tester,
+  ) async {
+    source.hits = [_hit('a.md'), _hit('b.md')];
+    source.passageSets['a.md'] = const PassageSet(
+      passages: ['le <mark>case</mark>'],
+      count: 1,
+      atLeast: false,
+      forms: ['case', 'Casa'],
+    );
+    final at = <String>[];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SearchScreen(
+            controller: session,
+            onOpenNote: opened.add,
+            onOpenHit: (path, terms) => at.add('$path|${terms.join(',')}'),
+            source: source,
+          ),
+        ),
+      ),
+    );
+    await tester.enterText(find.byKey(const Key('search-query')), 'casa');
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('search-hit-a.md')));
+    await tester.pump();
+    await tester.pump();
+    // The word as typed first, the forms the note holds after it, once each.
+    expect(at, ['a.md|casa,case']);
+    // A note with no form is opened at the words alone.
+    await tester.tap(find.byKey(const Key('search-hit-b.md')));
+    await tester.pump();
+    await tester.pump();
+    expect(at.last, 'b.md|casa');
   });
 
   // #1038: the list on screen while a new query is out is the old one's:

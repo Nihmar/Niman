@@ -1,4 +1,6 @@
 import 'package:drift/drift.dart';
+import 'package:niman/src/db/notes_fts.dart';
+import 'package:niman/src/db/stem_state.dart';
 import 'package:niman/src/db/stem_trigrams.dart' as stem_trigrams;
 import 'package:niman/src/db/tag_counts.dart' as tag_counts;
 import 'package:sqlite3/sqlite3.dart' as sqlite3;
@@ -364,33 +366,14 @@ class IndexDatabase extends _$IndexDatabase {
   /// v13: `name_key`, the tree's name order — case-insensitive, accent-folded,
   /// natural (#1070) — and the `notes_tree` index it is read through. An index
   /// written before has none: wiped and rescanned.
+  /// v14: the full-text table splits a note into `title`, `aliases`,
+  /// `headings`, `tags` and `body`, so a word in a title or an alias weighs
+  /// more than one in the text (#1507) — the same wipe and rescan.
   @override
-  int get schemaVersion => 13;
-
-  /// The FTS5 index (design.md: no drift class — raw SQL, `rowid` =
-  /// `notes.id`, one row per note, `title` weighted above `body` by the
-  /// search ranking). `IF NOT EXISTS` keeps a re-open idempotent.
-  ///
-  /// Contentless (`content=''`): the table is the index of the words and
-  /// holds no copy of the text they came from. The copy made the file as
-  /// big as the library's notes put together — the 247 MB stress note was
-  /// 247 MB of it — for what the notes on disk already hold: a result's
-  /// excerpt and the contains scan read the note instead
-  /// (`search/search_excerpt.dart`). `contentless_delete=1` lets a note's row
-  /// be deleted by its rowid alone, which a rewrite of the note does.
-  ///
-  /// `prefix='2 3 4'` keeps the documents of every two-, three- and
-  /// four-letter prefix in the index itself (#1039): `co*` is read off one
-  /// list instead of merged from the lists of every term that starts with
-  /// it, which is what the first keystrokes of a word cost on a library
-  /// with a large vocabulary. The file grows by those lists.
-  static const String _createFts =
-      'CREATE VIRTUAL TABLE IF NOT EXISTS notes_fts USING '
-      "fts5(title, body, content = '', contentless_delete = 1, "
-      "tokenize = 'unicode61 remove_diacritics 2', prefix = '2 3 4')";
+  int get schemaVersion => 14;
 
   /// The word index of every note's headings and block ids (#844, #845):
-  /// raw SQL like [_createFts], one row per note (`rowid` = `notes.id`) whose
+  /// raw SQL like `notes_fts`, one row per note (`rowid` = `notes.id`) whose
   /// `headings` column holds the note's headings and `blocks` its block ids
   /// and their first words. A `[[##term` or `[[^^term` search is a prefix
   /// query on it, cut to a bound, which names the notes to read the rows of
@@ -476,6 +459,8 @@ class IndexDatabase extends _$IndexDatabase {
   /// The tables an upgrade drops, dependents before the rows they key on.
   static const List<String> _allTables = [
     'notes_fts',
+    'stems_fts',
+    indexStateTable,
     stem_trigrams.stemTrigramsTable,
     'note_anchors_fts',
     'note_headings',
@@ -491,19 +476,27 @@ class IndexDatabase extends _$IndexDatabase {
     'notes',
   ];
 
+  /// What a new or upgraded file has besides the drift tables: the word
+  /// indexes, the indexes drift cannot say, the counts and the state.
+  static Future<void> _createDerivedTables(DatabaseConnectionUser db) async {
+    await db.customStatement(createNotesFts);
+    await db.customStatement(createStemsFts);
+    await db.customStatement(createIndexState);
+    await db.customStatement(_createAnchorsFts);
+    await db.customStatement(_createRecentIndex);
+    await db.customStatement(_createCreatedIndex);
+    await db.customStatement(_createNameIndex);
+    await db.customStatement(_createPinnedIndex);
+    await db.customStatement(_createTreeIndex);
+    await tag_counts.createTagCounts(db);
+    await stem_trigrams.createStemTrigrams(db);
+  }
+
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) async {
       await m.createAll();
-      await m.database.customStatement(_createFts);
-      await m.database.customStatement(_createAnchorsFts);
-      await m.database.customStatement(_createRecentIndex);
-      await m.database.customStatement(_createCreatedIndex);
-      await m.database.customStatement(_createNameIndex);
-      await m.database.customStatement(_createPinnedIndex);
-      await m.database.customStatement(_createTreeIndex);
-      await tag_counts.createTagCounts(m.database);
-      await stem_trigrams.createStemTrigrams(m.database);
+      await _createDerivedTables(m.database);
     },
     // Every row here is derived from the notes on disk, so an upgrade is a
     // wipe and a rescan: the file is emptied and recreated at the new
@@ -516,20 +509,14 @@ class IndexDatabase extends _$IndexDatabase {
         await m.database.customStatement('DROP TABLE IF EXISTS $table');
       }
       await m.createAll();
-      await m.database.customStatement(_createFts);
-      await m.database.customStatement(_createAnchorsFts);
-      await m.database.customStatement(_createRecentIndex);
-      await m.database.customStatement(_createCreatedIndex);
-      await m.database.customStatement(_createNameIndex);
-      await m.database.customStatement(_createPinnedIndex);
-      await m.database.customStatement(_createTreeIndex);
-      await tag_counts.createTagCounts(m.database);
-      await stem_trigrams.createStemTrigrams(m.database);
+      await _createDerivedTables(m.database);
     },
     beforeOpen: (details) async {
       // Belt and braces: an index file that predates the FTS table (or
       // lost it) rebuilds it here rather than failing every search.
-      await customStatement(_createFts);
+      await customStatement(createNotesFts);
+      await customStatement(createStemsFts);
+      await customStatement(createIndexState);
       await customStatement(_createAnchorsFts);
       // Dropping the old tables freed their pages but kept them in the
       // file: without this, an index that held every note's text stays

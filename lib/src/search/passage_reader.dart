@@ -13,12 +13,17 @@ library;
 import 'dart:async';
 import 'dart:io';
 
+import 'package:niman/src/frontmatter/note_language.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:niman/src/search/passage_matcher.dart';
 import 'package:niman/src/search/passage_needle.dart';
 import 'package:niman/src/search/passage_picker.dart';
 import 'package:niman/src/search/passage_set.dart';
 import 'package:niman/src/search/search_excerpt.dart';
+import 'package:niman/src/search/tokens/index_bounds.dart';
+import 'package:niman/src/search/tokens/stem_language.dart';
+import 'package:niman/src/search/tokens/stem_languages.dart';
+import 'package:niman/src/search/tokens/word_stemmer.dart';
 
 /// How much of a note is read to find its passages, in characters: whole
 /// slices, so a little more.
@@ -35,6 +40,11 @@ const int _lookahead = 1024;
 /// The passages of the note at [path] for [needles], null when there is no
 /// match or the note cannot be read.
 ///
+/// A needle with stems is found in another form of its word as well (#1508),
+/// stemmed in the note's own language when it names one, else in the
+/// [library]'s: what the index did with the note, so a word is marked as a
+/// form of the one searched for where the index found it so.
+///
 /// Top-level for `Isolate.run`: it carries the path, the needles and the
 /// numbers.
 Future<PassageSet?> passagesInFile(
@@ -42,9 +52,9 @@ Future<PassageSet?> passagesInFile(
   List<PassageNeedle> needles, {
   int cap = passageScanCap,
   int limit = passageLimit,
+  Set<StemLanguage> library = const {},
 }) async {
-  final matcher = PassageMatcher(needles);
-  if (matcher.isEmpty) return null;
+  if (PassageMatcher(needles).isEmpty) return null;
   final Stream<String> slices;
   try {
     slices = decodeNoteTextStream(File(path).openRead());
@@ -63,6 +73,10 @@ Future<PassageSet?> passagesInFile(
       }
     }
     var text = read.toString();
+    final matcher = PassageMatcher(
+      needles,
+      stemmers: await _stemmersOf(path, text, needles, library),
+    );
     // What was read and not scanned, and so what the note goes on with.
     var carry = '';
     var more = false;
@@ -115,6 +129,24 @@ Future<PassageSet?> passagesInFile(
   }
 }
 
+/// The stemmers the words of the note at [path], starting with [text], are
+/// read with: null when no needle has a stem, or the note is past the size
+/// the index stems; none when its language has no stemmer, the stems the index
+/// asks the exact columns for being found as words all the same.
+Future<List<WordStemmer>?> _stemmersOf(
+  String path,
+  String text,
+  List<PassageNeedle> needles,
+  Set<StemLanguage> library,
+) async {
+  if (needles.every((needle) => needle.stems.isEmpty)) return null;
+  if (await File(path).length() > maxStemmedBytes) return null;
+  return [
+    for (final language in stemLanguagesOfNote(noteLanguage(text), library))
+      language.createStemmer(),
+  ];
+}
+
 /// The start of what the note goes on with, enough to finish a match that
 /// starts before the cut.
 String _ahead(String carry) =>
@@ -129,7 +161,7 @@ PassageSet? _passagesIn(
   required int scanned,
   bool counted = true,
 }) {
-  final found = matcher.hitsIn(foldForSearch(text));
+  final found = matcher.hitsIn(foldForSearch(text), text: text);
   final hits = [
     for (final hit in found.hits)
       if (hit.start < scanned) hit,
@@ -155,6 +187,7 @@ PassageSet? _passagesIn(
     ],
     count: counted ? marks.length : null,
     atLeast: more || found.cut,
+    forms: found.forms,
   );
 }
 

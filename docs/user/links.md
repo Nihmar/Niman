@@ -278,7 +278,9 @@ names this note somewhere that is no link.
 The names are the note's file name, its frontmatter `title:` and its
 `aliases:`, written as whole words in any case (`celestia` is `Celestia`;
 `Planning` is not `plan`). A name under three characters is not looked for:
-a note called `A` would be mentioned by every other. What is running text is
+a note called `A` would be mentioned by every other; two characters are
+enough for a name with Chinese, Japanese or Korean characters, which is found
+inside a sentence, where there is no space around it to be a boundary. What is running text is
 what the note draws as text: a name inside a link, an embed, a code span, a
 code block, a formula, the frontmatter or a link definition is not a
 mention. The list shows the first 30 notes found, in the order of the

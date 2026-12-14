@@ -22,6 +22,7 @@ import 'dart:isolate';
 
 import 'package:niman/src/db/index_note_content.dart';
 import 'package:niman/src/db/read_cancel.dart';
+import 'package:niman/src/search/tokens/stem_language.dart';
 
 /// What the reader says when its files are read and closed.
 enum _Reader { parsing }
@@ -33,6 +34,7 @@ typedef _ReadRequest = ({
   List<String> batch,
   SendPort? progress,
   Map<String, KnownContent> known,
+  Set<StemLanguage> languages,
 });
 
 /// Reads and parses [batch] on an isolate of its own, which [cancel] stops
@@ -43,6 +45,7 @@ Future<List<NoteContent>> readNoteContentsKillable(
   SendPort? progress,
   Map<String, KnownContent> known,
   ReadCancel cancel,
+  Set<StemLanguage> languages,
 ) async {
   if (cancel.isCancelled) return const [];
   final release = cancel.holdFiles();
@@ -101,6 +104,7 @@ Future<List<NoteContent>> readNoteContentsKillable(
         batch: batch,
         progress: progress,
         known: known,
+        languages: languages,
       ),
       onError: answers.sendPort,
       onExit: answers.sendPort,
@@ -144,7 +148,7 @@ Future<void> _readEntry(_ReadRequest request) async {
     final raw = raws[i];
     // Let go of the bytes as the text takes their place.
     raws[i] = null;
-    if (raw != null) out.add(parseRawNote(raw));
+    if (raw != null) out.add(parseRawNote(raw, request.languages));
   }
   Isolate.exit(request.answers, out);
 }

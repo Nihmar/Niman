@@ -14,16 +14,17 @@ import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/index_scan.dart';
 import 'package:niman/src/db/indexer.dart';
 import 'package:niman/src/epub/epub_looks.dart';
-import 'package:niman/src/flashcards/review_store.dart';
 import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/library/app_preferences.dart';
 import 'package:niman/src/library/container_path.dart';
 import 'package:niman/src/library/file_watcher.dart';
+import 'package:niman/src/library/forget_removed_files.dart';
 import 'package:niman/src/library/index_library_tree.dart';
 import 'package:niman/src/library/index_progress_throttle.dart';
 import 'package:niman/src/library/indexing_status.dart';
 import 'package:niman/src/library/library_databases.dart';
 import 'package:niman/src/library/library_index_files.dart';
+import 'package:niman/src/library/library_index_passes.dart';
 import 'package:niman/src/library/library_open_chores.dart';
 import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/library_records.dart';
@@ -44,8 +45,6 @@ import 'package:niman/src/library/stored_app_preferences.dart';
 import 'package:niman/src/library/watch_batch_applier.dart';
 import 'package:niman/src/links/library_links.dart';
 import 'package:niman/src/links/suggester.dart';
-import 'package:niman/src/opds/download/book_origins.dart';
-import 'package:niman/src/reading/reading_positions.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/search_repo.dart';
 import 'package:niman/src/search/tag_repo.dart';
@@ -253,6 +252,9 @@ final class LibraryController implements LibrarySession {
   late final IndexProgressThrottle _progress = IndexProgressThrottle(
     show: _bump,
   );
+
+  /// The index's long passes, with that progress.
+  late final LibraryIndexPasses _passes = LibraryIndexPasses(_progress, _bump);
 
   /// Current phase.
   @override
@@ -481,6 +483,11 @@ final class LibraryController implements LibrarySession {
     // resume to show, and opening on it showed an empty library until the
     // delayed reconciliation. On an index that has rows this is one query and
     // writes nothing.
+    // The languages the notes are stemmed in, before any note is read.
+    await _passes.useLanguages(
+      indexer,
+      (await config.config).spellDictionaries,
+    );
     final contentOwed = await indexer.indexTreeFirst(abs);
     final watch = _watch = LibraryWatch(
       root: abs,
@@ -565,8 +572,15 @@ final class LibraryController implements LibrarySession {
       await _indexFiles.ensureDerived(indexDb);
       // A first index is a full walk already, running behind the tree.
       if (!contentOwed) await _safeRescan(abs);
+      await _restem(abs);
     });
-    if (contentOwed) unawaited(_indexContents(abs));
+    if (contentOwed) {
+      unawaited(
+        _passes
+            .readContents(indexer, () => _rescans?.run())
+            .then((_) => _restem(abs)),
+      );
+    }
   }
 
   /// Closes the current library (stops watching; keeps the index) and clears
@@ -770,6 +784,7 @@ final class LibraryController implements LibrarySession {
     _settings,
     _themes.publishEpubLook,
     _themes.publishComicLook,
+    _spellDictionariesChanged,
   );
 
   @override
@@ -817,15 +832,12 @@ final class LibraryController implements LibrarySession {
   void _bump({bool tree = true, Set<int>? folders}) =>
       _changes.bump(tree: tree, folders: folders);
 
-  /// Fires with the paths a re-index pruned, and drops their reading
-  /// positions, review states and book origins: those files are ones the
-  /// library saw leave (#492, #533, #1521).
+  /// Fires with the paths a re-index pruned, and drops what is kept about
+  /// them beside the index.
   void _onRemoved(String root, Set<String> removed) {
     if (removed.isEmpty || _changes.isClosed) return;
     _changes.removed(removed);
-    unawaited(ReadingPositions(root).removed(removed));
-    unawaited(ReviewStore(root).removed(removed));
-    unawaited(BookOrigins(root).removed(removed));
+    forgetRemovedFiles(root, removed);
   }
 
   /// Drops everything that belongs to the open library, the index file
@@ -866,30 +878,23 @@ final class LibraryController implements LibrarySession {
     await indexDb?.close();
   }
 
-  /// Reads the notes of a library whose first index wrote the tree alone
-  /// (`Indexer.indexTreeFirst`), once it is open.
-  Future<void> _indexContents(String abs) async {
+  /// Makes the stems of the open library's notes again when the languages
+  /// of its spell checker changed (#1508).
+  Future<void> _restem(String abs) async {
     final indexer = _indexer;
     if (indexer == null || phase != LibraryPhase.ready) return;
-    try {
-      _log.info('first index: reading the notes of $abs');
-      // Reported while it runs: the walk is long enough to be worth
-      // watching, and reporting costs a message per note.
-      indexer.onProgress = _progress.report;
-      IndexingStatus.contentOwed.value = true;
-      try {
-        await _rescans?.run();
-      } finally {
-        IndexingStatus.contentOwed.value = false;
-        indexer.onProgress = null;
-        _progress.end();
-        _bump();
-      }
-      _log.info('first index complete');
-    } on Object catch (error) {
-      // The periodic rescan finds what is still missing and reads it.
-      _log.error('first index failed: $error');
-    }
+    // Asked for when a first index ended: another library may be open by now.
+    if (_root != abs) return;
+    await _passes.restem(abs, indexer, stopped: () => _indexer != indexer);
+  }
+
+  /// The spell-check dictionaries were chosen again: the stemmers may differ,
+  /// and the stems of the notes with them.
+  Future<void> _spellDictionariesChanged(List<String> names) async {
+    final indexer = _indexer;
+    final root = _root;
+    if (indexer == null || root == null) return;
+    if (await _passes.useLanguages(indexer, names)) unawaited(_restem(root));
   }
 
   Future<void> _safeRescan(String abs) async {

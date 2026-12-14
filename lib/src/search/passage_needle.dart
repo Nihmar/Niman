@@ -28,11 +28,17 @@ enum PassageMode {
 /// anything but a letter or a digit may stand, as the index finds it
 /// (`lo wor` is found in `hello,` and `world` on the next line).
 final class PassageNeedle {
-  /// Creates the needle for [text].
-  const new(this.text, {this.mode = PassageMode.word});
+  /// Creates the needle for [text]; with [stems], the terms the stems of its
+  /// word are (`QueryStems`), it is found in another form of the word too.
+  const new(this.text, {this.mode = PassageMode.word, this.stems = const {}});
 
   /// What to look for.
   final String text;
+
+  /// The stems that make a word of the note another form of [text] (#1508):
+  /// the index's terms, folded. None for a phrase, a piece of text and a word
+  /// that has no stem.
+  final Set<String> stems;
 
   /// How it is looked for.
   final PassageMode mode;

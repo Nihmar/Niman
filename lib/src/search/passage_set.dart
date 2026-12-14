@@ -10,6 +10,7 @@ final class PassageSet {
     required this.passages,
     required this.count,
     required this.atLeast,
+    this.forms = const [],
   });
 
   /// The passages, each with its matches between `<mark>` and `</mark>` and
@@ -27,6 +28,11 @@ final class PassageSet {
   /// goes on past what was read, or past the number of matches that are
   /// kept. The row says `N+`.
   final bool atLeast;
+
+  /// The words of the note, as it writes them, that matched as another form
+  /// of a word searched for (#1508): what the note is opened at, since the
+  /// word as typed may not be in it.
+  final List<String> forms;
 
   /// The best passage, or empty when there is none.
   String get best => passages.isEmpty ? '' : passages.first;
