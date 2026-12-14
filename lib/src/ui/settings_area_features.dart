@@ -11,6 +11,7 @@ import 'package:niman/src/ui/settings_areas.dart';
 /// Reminders, for one that waits on two: see [areaShown].
 LibraryFeature? featureOfArea(SettingsAreaId area) => switch (area) {
   SettingsAreaId.journal => LibraryFeature.journal,
+  SettingsAreaId.search => LibraryFeature.search,
   SettingsAreaId.study => LibraryFeature.kindFlashcards,
   SettingsAreaId.transcription => LibraryFeature.transcription,
   SettingsAreaId.textRecognition => LibraryFeature.ocr,
@@ -28,7 +29,6 @@ LibraryFeature? featureOfArea(SettingsAreaId area) => switch (area) {
   SettingsAreaId.features ||
   SettingsAreaId.folders ||
   SettingsAreaId.navigation ||
-  SettingsAreaId.search ||
   SettingsAreaId.trashHistory ||
   SettingsAreaId.sync ||
   // Serves both todo and the calendar: see [areaShown].

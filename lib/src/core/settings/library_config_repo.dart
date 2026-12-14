@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/settings/device_settings_store.dart';
 import 'package:niman/src/core/settings/features.dart';
 import 'package:niman/src/core/settings/library_config.dart';
+import 'package:niman/src/core/settings/library_features.dart';
 
 /// The open library's settings, read once from
 /// `<library>/.niman/settings.json` and written back on every change
@@ -51,9 +52,10 @@ final class LibraryConfigRepo {
   /// and reload that changes it. What every surface rebuilds from.
   ValueListenable<Features> get features => _features;
 
-  /// Whether the library's PDFs and EPUBs are searched (#1510), as the
-  /// settings hold it: the value of each read, write and reload, so a switch a
-  /// sync brings from another device reaches whoever listens.
+  /// Whether the library's PDFs and EPUBs are searched (#1510): its switch is
+  /// on and so is Search itself, as the settings hold them. The value of each
+  /// read, write and reload, so a switch a sync brings from another device
+  /// reaches whoever listens.
   ValueListenable<bool> get searchBooks => _searchBooks;
 
   /// The library's settings; the first call reads the file, later ones
@@ -62,9 +64,12 @@ final class LibraryConfigRepo {
 
   LibraryConfig _seen(LibraryConfig config) {
     _features.value = config.features;
-    _searchBooks.value = config.searchBooks;
+    _searchBooks.value = _books(config);
     return config;
   }
+
+  static bool _books(LibraryConfig config) =>
+      config.searchBooks && config.features.isOn(LibraryFeature.search);
 
   /// Drops the cached settings, so the next read comes from the file —
   /// after something other than this repo replaced it (a sync download).
@@ -91,7 +96,7 @@ final class LibraryConfigRepo {
       final fileChanged = await _store.write(updated);
       _config = Future<LibraryConfig>.value(updated);
       _features.value = updated.features;
-      _searchBooks.value = updated.searchBooks;
+      _searchBooks.value = _books(updated);
       if (fileChanged) onWritten?.call();
     });
     _chain = next.then<void>((_) {}, onError: (Object _) {});

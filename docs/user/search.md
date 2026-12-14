@@ -2,7 +2,7 @@
 
 Full-text search across titles, aliases, headings, tags and text, with filters on tags, fields, folders, dates and links that combine with the words, powered by SQLite FTS5.
 
-Search is one of the [Features](features.md). Switched off, there is no search screen or command; the index is still kept, so switching it on again is instant.
+Search is one of the [Features](features.md). Switched off, there is no search screen or command; the index is still kept, so switching it on again is instant. The PDFs and books are not read either while it is off.
 
 On a wide window Search is a **sidebar view** beside the note: picking it
 shows the field and the results in the left island, with the tree, the
@@ -426,6 +426,50 @@ The **Sort** button under the box puts the results by **Last modified** or by
 **Name** instead, as the tree orders names. A query of filters alone has no
 best match: *Relevance* lists it in path order. While Contains reads the notes
 themselves the button is off, because the hits come as they are found.
+
+## PDFs and books
+
+Search can look inside the library's **PDFs and EPUB books** as well (#1510).
+It is off until you ask for it, library by library: **Settings → Search →
+Search inside PDFs and books**. The switch is a setting of the library, so
+it travels with it and with the sync; the reading it starts is each device's
+own.
+
+With it on, Niman reads the text of the PDFs and EPUBs in the background,
+one file at a time, the newest first, and the Settings row says how far it has
+got (*Books read: 12 / 240*, and how many could not be read). A first read of a
+big shelf takes minutes to hours; Search answers meanwhile with what has been
+read. The words are kept in a file of their own on the device, which is deleted
+when the switch goes off, and which a library you close keeps for the next
+time: Niman goes on from where it was. A file added, changed, moved or
+deleted is followed; a moved file is not read again. A file that cannot be
+read (damaged, protected) is tried again only when it changes, and a PDF with
+no text (a scan) is not read at all: the note its [text recognition](text-recognition.md)
+made is searched already.
+
+The results have a second group, **In books**, under the notes. A row is a
+book: its title, its file, how many places hold your words, and the best of
+them with where it is (*Page 34*, or the chapter's title) and the words marked.
+A tap on the count opens the other places, and a tap on the row or on a place
+opens the book there, with the reader's find bar open on the word found and
+the first hit at or after the place the current one. A book is a different
+kind of result from a note, so its group is never mixed into the notes and
+**Sort** applies inside it.
+
+What a query means for a book is what it means for a note, applied to a page
+or a chapter: every word has to be on the same page or chapter, a phrase in
+quotes has to be there whole, `OR` and `-word` work, and another form of a word
+finds a page as it finds a note. A filter of the file works: `in:`, `modified:`
+and `created:`. A filter a file cannot answer — a tag, a field, `has:link`,
+`linksto:` — asks the notes alone: with one in the box there is no *In books*
+group (and `-#draft` changes nothing for a book). Contains, the search inside
+words, the retry of a query that found nothing and *Did you mean…* are the
+notes' alone.
+
+A word cut by a hyphen at the end of a line of a PDF is read as one word, in
+what is searched and in what the row shows. A real compound at a line's end
+(`well-` / `known`) is joined too, since a PDF does not say which a hyphen is.
+A long chapter is cut into pieces at a paragraph, so a place is near its words.
 
 ## Short queries
 

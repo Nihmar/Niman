@@ -700,6 +700,27 @@ phone shows the tree or the note, never both, so it has nothing to drop
 onto: there the link is written from the note, with the link button or
 by typing `[[` and picking from the panel. A decision, not an omission.
 
+## Searching PDFs and books
+
+**Settings → Search → Search inside PDFs and books** ([search](search.md#pdfs-and-books),
+#1510) is one feature on all five platforms, the same code and the same file
+format: a PDF is read page by page through the PDF engine the reader uses
+(pdfium), an EPUB by the book reader's own conversion, and the words are kept in
+a file of their own beside the library's index in the app's private folder. What
+differs is the speed of the device, not the behaviour; a phone reads a shelf
+slower than a desktop, and the reading is a background task like the first index.
+
+- **Windows:** the PDF being read is let go of before a rename, move or delete
+  of that file, so a file is never held against a user's own action; the reading
+  tries it again later.
+- **macOS and iOS:** built from the same code and covered by the same tests
+  where those run (pdfium and the EPUB conversion are in the tests on the
+  desktop host); the reading of a shelf has not been tried on a Mac or an iPhone,
+  which is the gap macOS and iOS carry for everything new.
+- **Android:** the PDFs and books are read from the library's folder through
+  plain files, as the notes are; a very large shelf is read slowly on a phone
+  and the reading stops with the library.
+
 ## Words in Chinese, Japanese and Thai
 
 Where a word ends in text written without spaces (Chinese, Japanese, Thai,

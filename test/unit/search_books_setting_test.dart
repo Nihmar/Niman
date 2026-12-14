@@ -7,6 +7,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/library_config.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
+import 'package:niman/src/core/settings/library_features.dart';
 import 'package:path/path.dart' as p;
 
 void main() {
@@ -63,5 +64,24 @@ void main() {
     final repo = LibraryConfigRepo(lib.path);
     expect((await repo.config).searchBooks, isFalse);
     expect(repo.searchBooks.value, isFalse);
+  });
+
+  test('with Search itself switched off nothing is read', () async {
+    final repo = LibraryConfigRepo(lib.path);
+    await repo.update(
+      (c) => c.copyWith(
+        searchBooks: true,
+        features: c.features.withSwitch(LibraryFeature.search, on: false),
+      ),
+    );
+    expect(repo.searchBooks.value, isFalse);
+    // The switch itself is kept, and reads again when Search comes back.
+    expect((await repo.config).searchBooks, isTrue);
+    await repo.update(
+      (c) => c.copyWith(
+        features: c.features.withSwitch(LibraryFeature.search, on: true),
+      ),
+    );
+    expect(repo.searchBooks.value, isTrue);
   });
 }

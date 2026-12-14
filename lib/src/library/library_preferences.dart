@@ -39,9 +39,10 @@ abstract interface class LibraryPreferences {
   /// written when the Features screen is left, never when it opens.
   Future<void> markFeaturesReviewed();
 
-  /// Whether the library's PDFs and EPUBs are searched (#1510): off by
-  /// default. The value follows the settings file, so a switch a sync brings
-  /// from another device turns the reading on or off here too.
+  /// Whether the library's PDFs and EPUBs are searched (#1510): its switch is
+  /// on — off by default — and Search itself is. The value follows the
+  /// settings file, so a switch a sync brings from another device turns the
+  /// reading on or off here too.
   ValueListenable<bool> get searchBooks;
 
   /// Sets (and persists) whether the library's PDFs and EPUBs are searched.

@@ -684,7 +684,175 @@ page, after a warm-up):
 of a library; the 247 MB stress note with CJK text, which keeps its runs as one
 token by the bound above.
 
+## PDFs and books (#1510)
+
+The third phase: the text of the library's PDFs and EPUBs in the search, off by
+default, a switch per library (`searchBooks` in `.niman/settings.json`). The
+design is [books.md](../design/search/books.md); what follows is what was built,
+what was decided on the way, what the two last reviews' faults became here, and
+what was measured (2026-12-14, a Windows desktop, the JIT of `flutter test`).
+
+**What was built.**
+
+- `BookIndexDatabase` (`db/book_index_database.dart`): a file of its own beside
+  the library's index (`<digest>.books.db`), opened only while the switch is on,
+  deleted when it goes off, kept when the library closes. Tables `books`,
+  `book_parts`, `parts_fts` and `part_stems_fts`, the last two made as
+  `notes_fts` and `stems_fts` are (same tokenizer, the prefix lists of 2, 3 and
+  4, contentless with deletable rows). Its version is
+  `layout × 1 000 000 + pdf extraction × 1 000 + epubConversionVersion`: an
+  upgrade is a wipe, and the queue fills it.
+- The token code is the notes' own: `bookPartRow` makes a part's columns with
+  `cjkIndexText` and `differingStemText` (a test pins it equal to
+  `IndexColumns.of`), the query is cut by `wordMatch` and `stemTermsOf`, and the
+  sets of rowids are `StemQueries.sets` made generic over the two tables.
+- Reading (`search/books/`): a PDF page by page through pdfrx, an EPUB from
+  `readCachedEpub` when the reader has opened it, else `readEpub(…,
+  pictures: false)`, which extracts nothing and is never cached; a chapter is
+  `buildBookText` over its own lines, the paragraphs joined into parts of at
+  most 64 KB cut at a paragraph. `joinHyphenated` is the one function that joins
+  the words a PDF cuts at a line's end, for the index and for the excerpt.
+- The queue (`book_queue.dart`) and its owner (`library/library_books.dart`).
+- The group (`book_queries.dart`, `book_search.dart`, `ui/search_book_*.dart`),
+  and the open at the place (`find` through `AttachmentView` to the two panes).
+
+**Decisions taken while building it** (the design left them open):
+
+- **pdfium marks a cut hyphen itself.** Reading a hand-written PDF through
+  pdfium showed `esem\x02pio`: pdfium writes the hyphen it takes for a cut word,
+  with its line break, as U+0002, whatever follows it (`Nord-` / `Est` is
+  `NordEst`). `joinHyphenated` drops that character first and then joins the
+  hyphens other generators leave. A hyphen that really is the writer's, at a
+  line's end, is lost with it; the design accepts it.
+- **One statement groups the parts into books** (`GROUP BY` with SQLite's bare
+  columns: the best part's place and label come with `min(score)`, or with
+  `min(ordinal)` when the order is not by relevance). By relevance the parts are
+  ranked over the first 20 000 matches in the index's order, as the notes' are;
+  by date and by name every match counts.
+- **A file that cannot answer a filter.** A positive `#tag`, `status:`,
+  `has:link` or `linksto:` is false for a file, so the group has no row and the
+  statement is not run; the same filter negated is true. `in:`, `modified:` and
+  `created:` read the book's row, whose size, times and path the queue keeps in
+  step with the index's. (`type:` is not in the grammar yet.)
+- **The group follows the words query only.** It lands with the notes' results
+  when their mode is Words, is cleared by Contains and by a query of filters,
+  and is *kept* by the retry inside words, which is the notes' own.
+- **The place is a link's fragment**, `page=34` or `chapter=<file>&line=<n>`,
+  the line being the first paragraph's of the part in its chapter. The
+  fragment goes to the shell as the anchor of the open (`OpenRequest.anchor`
+  already carried it) and the word as its `find`; `onOpenHit` takes the anchor as
+  an optional third argument.
+- **The word the find opens on** is the first one marked in the place's
+  passage, as the book writes it (`Spices`, not `spice`), read from the passage
+  that was already on screen; a tap never waits for a read, and without one the
+  first word typed is used.
+- **PDF find from a page.** pdfrx's `startTextSearch(startPageNumber:)` makes the
+  first hit at or after the page the current one; the EPUB's find already
+  chooses the first hit at or after the line the view is at. The bar opens with
+  the word and without the keyboard.
+- **The switch is the library's Features rule too**: with Search itself off the
+  books are not read (`LibraryConfigRepo.searchBooks` is both).
+- **A change of the library's languages reads the books again**, a book at a
+  time, keeping its parts until the new ones land: a contentless table cannot
+  restem, and the stems depend on the languages, so the rows say which
+  signature they were made with (`books.stems`) and a book whose own language
+  (EPUB `dc:language`) has a stemmer is stemmed in it whatever the library says.
+  A shelf of PDFs read again for a change of spell-check language is hours; this
+  is the cost of the stems and is the design's.
+- **Following the index.** The queue compares its rows with the library's
+  (`shelfOf`: the `.pdf` and `.epub` rows of `notes`) before each file, at most
+  once in two seconds and at most once in ten times what the last comparison
+  cost. A move is a path that vanished and a new one with the same size, time
+  and name; its rows are kept.
+
+**What the reviews of #1508 and #1537 found, and where it is held here.**
+
+| Fault | Here | Test |
+|---|---|---|
+| A page of work read, then written after the state changed under it | `BookStore.write` checks that the row is still waiting, with the size and time the read began at, in the transaction that writes | `book_store_test` (changed meanwhile, read twice, forgotten), `book_queue_test` (changes during its read) |
+| State changed in several statements | `write`, `settle` and `reconcile` are each one transaction, parts and row together | `book_store_test` (killed in the middle; a read again killed keeps the parts it had) |
+| One unreadable file making every open redo the pass | a failed file is a state of its row with its size and time: not tried until the file changes; a busy file waits a minute and records nothing | `book_queue_test` (never retried, three opens) |
+| A pass of one library running on another opened meanwhile | each library has a queue, a connection and a progress of its own, and a switch or a close ends them one after the other | `library_books_test` (each library its own reading, a switch turned off and on at once) |
+| A shared progress callback | none: `BookQueue.progress` is its own notifier, not the indexer's `onProgress` | `book_queue_test` (two libraries) |
+| A tap that waits on a slow read | a tap uses the passage already read, else the word typed; the places are read when the row is built | `search_screen_books_test` (a tap does not wait) |
+| A cache filled by a read that began before an invalidation | the places are kept only if the results they were read for are still on screen, and are dropped when the books' index changes | `search_screen_books_test` (read again when the index changed) |
+| FTS5 asked row by row (`rowid IN` without the `+`) | the sets of rowids of `StemQueries`, and `rowid <= max AND +rowid IN (…)` for the scores; the places of one book ask the table by a `rowid BETWEEN` of the book's own parts | the perf table below |
+
+**What was measured.** `test/perf/book_search_perf_test.dart` and
+`book_read_perf_test.dart`, `NIMAN_PERF=1`.
+
+*A query at 400 000 parts* (4 000 books of 100 parts, in a file on disk, the
+`BookSearch` the app asks; the first page of 30 books, median of three after a
+warm-up; the bar is 500 ms):
+
+| query | relevance | modified | name |
+|---|---|---|---|
+| `zebra` (a part in a hundred) | 37 ms | 25 ms | 22 ms |
+| `casa` (and its form `cas`) | 88 | 106 | 96 |
+| `common` (three parts in five) | 135 | 228 | 186 |
+| `zebra casa` | 75 | 46 | 39 |
+| `common context` | 250 | 332 | 278 |
+| `sun moon` (words that never meet, their forms elsewhere) | 296 | 311 | 272 |
+| `"alpha beta"` (a phrase) | 183 | 306 | 295 |
+| `common -zebra` | 202 | 266 | 265 |
+| `zebra in:Folder3` | 15 | 11 | 11 |
+| `common modified:>2023-11-14` | 131 | 216 | 207 |
+| `wor` (a prefix) | 148 | 273 | 277 |
+
+The slowest is 332 ms. (A run with the two perf files at once on the same host
+read up to 405 ms; the bar holds in both.) The places of one book, with their
+SQL and no file to read passages from, take 40 ms.
+
+*The file*: the repository's own documentation as 3 000-character pages, 2.42
+MB of text in 847 parts, English stems: **3.81 MB, 1.57 bytes a byte**, written
+in 0.17 s. The fixture of 400 000 parts of about 25 words is 62 MB. (The notes'
+index is 1.9 bytes a byte on its Italian fixture of phase 2; this is another
+text and another language: the ratio to read is the order of magnitude.)
+
+*Reading*, in the JIT of `flutter test`; an AOT build is quicker:
+
+| | |
+|---|---|
+| a PDF of 1 000 pages (2.2 KB of text each, text only) | 1.7–2.2 s: **450–580 pages a second** |
+| an EPUB of 1 000 chapters (3 KB each) | 1.8–2.8 s: **350–550 chapters a second** |
+| the stall of the caller's event loop during the PDF | worst 5–6 ms, no tick over 16 ms in 850–1 100 |
+| the same during the EPUB | worst 15–24 ms, 0–9 ticks over 16 ms (167 ms in all) |
+| the resident set while a PDF of 500 pages is read | 255–260 MB before, **+6 MB** at the peak |
+
+pdfium runs on pdfrx's worker, so the page text reaches the reader as a string
+and the UI isolate does little: the stalls are the pieces of the loop between
+pages and the isolate's messages. The columns (bigrams, stems) are made on an
+isolate in chunks of 24 pages. The EPUB's conversion is one `Isolate.run`; its
+stalls are the hand-over of 1 000 parts.
+
+*Following the index*: listing the shelf at a million notes (3 000 PDFs and
+EPUBs among them) takes 0.3–0.4 s and the first comparison with the rows 0.14–0.2
+s; the queue does it before a file at most once in ten times what the last one
+cost, so a library of that size spends one tenth of its idle time on it while
+notes are being saved, and none while nothing changes.
+
+**Not measured, not tried.**
+
+- A real shelf: PDFs with fonts, images and scans (the fixtures are text-only
+  with one font, so the memory and the speed are the lower bound of a PDF of
+  that length), books with pictures, a shelf of thousands of files on a phone.
+- A device of any kind: Android, iOS and macOS were not run; the reading of a
+  shelf under battery and thermal limits is unknown.
+- The first read of a real library of a few hundred PDFs, end to end, with the
+  library open and being used; the queue was tried against scripted readers and
+  real small files.
+- Hyphens: only what pdfium and a hand-made PDF do. Text laid out in columns or
+  in an order the PDF does not give is searched as pdfium returns it.
+- The PDF pane's find from a page is not covered by a test: the viewer needs the
+  engine inside a widget test. The EPUB's is.
+- The translations of the new strings of the Search area and the results group
+  (37 languages) were written without a native review.
+- The indexing speed of a book in Chinese, Japanese or Korean (the bigrams of a
+  whole book): measured for notes in phase 2, not for a book.
+
 ## Open
 
 - Nothing has been tried on a device: the chips, the Filters menu and the
   phone's field with its extra buttons are checked by widget tests only.
+- The same for the books' group and the reader's find opened by a hit
+  (#1510).
