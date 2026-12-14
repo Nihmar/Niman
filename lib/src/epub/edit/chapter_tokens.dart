@@ -152,6 +152,11 @@ final class OTok extends Tok {
   /// For a joint, the ids that stood in the tags it takes out.
   final List<String> ids;
 
+  /// For a joint, whether a white space stays in the source next to it: at
+  /// the end of the first block, or at the start of the second, inside an
+  /// element or not. The joint then writes no space of its own.
+  bool spaced = false;
+
   /// Whether it is the joint of two blocks.
   final bool joint;
 
@@ -165,6 +170,13 @@ final class OTok extends Tok {
   /// Whether it is no character of the source.
   final bool virtual;
 }
+
+/// [outer] with the format [flag] of an element in it. An emphasis in an
+/// emphasis is what the converter writes as `**`: a strong text.
+Fmt nestedFmt(Fmt outer, int flag) =>
+    flag == fmtItalic && outer.flags & fmtItalic != 0
+    ? Fmt((outer.flags & ~fmtItalic) | fmtBold, outer.href)
+    : outer.withFlag(flag);
 
 /// The spaces of [tokens] take what the words around them share, so that
 /// `**a** **b**` and `**a b**` are one text, as are `<b>a</b> <b>b</b>` and

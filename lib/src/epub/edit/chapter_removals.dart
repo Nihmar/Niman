@@ -231,13 +231,22 @@ int _firstAt(List<XEl> elements, int offset) {
   return lo;
 }
 
+/// Whether [leaf] stays: it is paired, or it is the first block of a group
+/// that was written from its own source.
+bool _stays(WriteContext c, MdLeaf leaf) {
+  final group = c.pairing.groupOfOld[leaf];
+  return group == null
+      ? c.pairing.newOfOld[leaf] != null
+      : group.olds.first == leaf;
+}
+
 /// The blocks that stay and can take an id in, in order.
 List<Site> _homes(WriteContext c) => [
   for (final leaf in c.old.leaves)
     if (leaf.site case final site?
         when site.element != null &&
             site.nav == null &&
-            c.pairing.newOfOld[leaf] != null &&
+            _stays(c, leaf) &&
             (site.kind == SiteKind.paragraph ||
                 site.kind == SiteKind.heading ||
                 site.kind == SiteKind.item ||

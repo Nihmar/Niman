@@ -19,10 +19,14 @@ import 'package:niman/src/markdown/inline/link_references.dart';
 /// The state of one write-back.
 final class WriteContext {
   /// A write-back of [edited] into [source].
-  new(this.source, this.edited)
-    : old = source.document,
-      markup = source.markup!,
-      newline = _newlineOf(source.xhtml) {
+  new(
+    this.source,
+    this.edited, {
+    this.fromSource = true,
+    this.sourceFails = false,
+  }) : old = source.document,
+       markup = source.markup!,
+       newline = _newlineOf(source.xhtml) {
     final notes = source.notes!;
     reader = OldInlineReader(markup, notes, source.pictureInBook);
     atoms = AtomBank(markup, notes, source.pictureInBook);
@@ -45,6 +49,17 @@ final class WriteContext {
 
   /// The edited Markdown.
   final MdDoc edited;
+
+  /// Whether blocks that became more or fewer, and rows that moved, are
+  /// written from their own source; else from the Markdown.
+  final bool fromSource;
+
+  /// For a test: the blocks written from their own source come out wrong.
+  final bool sourceFails;
+
+  /// Whether the write-back used the source of blocks that became more or
+  /// fewer, or of rows that moved.
+  bool usedSource = false;
 
   /// The XHTML as a tree.
   final XDoc markup;

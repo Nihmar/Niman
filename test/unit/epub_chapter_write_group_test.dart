@@ -237,4 +237,203 @@ void main() {
       );
     });
   });
+
+  group('white space at the joint', () {
+    String joined(String xhtml, {String? words, String? to}) {
+      final chapter = chapterOf(page(xhtml));
+      final parts = chapter.markdown.split('\n\n');
+      final text = ['${parts[0]} ${parts[1]}', ...parts.skip(2)].join('\n\n');
+      final result = writeChecked(
+        chapter,
+        words == null ? text : text.replaceFirst(words, to!),
+      );
+      return result.xhtml;
+    }
+
+    test('inside the emphasis that ends the first and starts the second', () {
+      final out = joined(
+        '<p><em> one two three, </em></p>\n<p><em> four five six.</em></p>\n'
+        '<p>end</p>',
+      );
+      expect(
+        out,
+        contains('<em> one two three, </em><em> four five six.</em>'),
+      );
+    });
+
+    test('between emphasis and the text around it', () {
+      final out = joined(
+        '<p><em> "Ah dear," </em> The hat spoke. <em> "A mind." </em></p>\n'
+        '<p><em> " Thank." </em> She replied.</p>\n<p>end</p>',
+      );
+      expect(out, contains('<em> "A mind." </em><em> " Thank." </em> She'));
+    });
+
+    test('after two inlines of one tag with a space between', () {
+      final out = joined(
+        '<p><em> A b c. </em> <em> rats, toads, </em></p>\n'
+        '<p><em> frogs, or lions.</em></p>\n<p>end</p>',
+      );
+      expect(out, contains('toads, </em><em> frogs'));
+    });
+
+    test('strong, span, a, nested, an anchor beside the space', () {
+      for (final (open, close) in [
+        ('<strong>', '</strong>'),
+        ('<span class="s">', '</span>'),
+        ('<a href="c2.xhtml#t1">', '</a>'),
+        ('<span class="s"><em>', '</em></span>'),
+      ]) {
+        final out = joined(
+          '<p>${open}one two $close<a id="g1"/></p>\n'
+          '<p> $open four five$close</p>\n<p>end</p>',
+        );
+        expect(out, contains('four five$close'));
+        expect(out, contains('<a id="g1"/>'));
+      }
+    });
+
+    test('across an empty paragraph', () {
+      final out = joined(
+        '<p><b>By: Someone</b></p>\n<p/><p>In this world.</p>\n<p>end</p>',
+      );
+      expect(out, contains('<b>By: Someone</b> In this world.'));
+    });
+
+    test('with an emphasis in an emphasis', () {
+      final out = joined(
+        '<p>he came b<em> <em> ack. </em> </em></p>\n<p>and left</p>\n'
+        '<p>end</p>',
+      );
+      expect(out, contains('<em> ack. </em> </em>and left'));
+    });
+
+    test('with a word edited next to the joint', () {
+      final out = joined(
+        '<p><em> one two three, </em></p>\n<p><em> four five six.</em></p>\n'
+        '<p>end</p>',
+        words: 'three,* *four',
+        to: 'tre,* *quattro',
+      );
+      expect(out, contains('tre, </em><em>quattro five six.'));
+    });
+  });
+
+  group('the way round', () {
+    test('a write-back that comes out well did not need it', () {
+      final chapter = chapterOf(page('<p>one two</p>\n<p>three</p>\n<p>x</p>'));
+      final result = writeBackChapter(
+        chapter,
+        chapter.markdown.replaceFirst('two\n\nthree', 'two three'),
+      );
+      expect(result.usedSource, isTrue);
+      expect(result.fellBack, isFalse);
+    });
+
+    test('a join that comes out wrong is written from the Markdown', () {
+      final chapter = chapterOf(
+        page('<p>one <em class="k">two</em></p>\n<p>three</p>\n<p>x</p>'),
+      );
+      final result = writeBackChapter(
+        chapter,
+        chapter.markdown.replaceFirst('*\n\nthree', '* three'),
+        sourceFails: true,
+      );
+      expect(result.fellBack, isTrue);
+      expect(result.usedSource, isFalse);
+      expect(result.xhtml, contains('two</em> three</p>'));
+    });
+  });
+
+  group('what books have inside a paragraph', () {
+    test('an empty inline with a space stays out of the middle of a word', () {
+      final chapter = chapterOf(
+        page(
+          '<p> porto uomo mano tempo il luce <a href="c2.xhtml#t1"> strada '
+          'terra </a><em> </em>luce donna</p>\n<p>end</p>',
+        ),
+      );
+      writeChecked(chapter, 'monte *tutti porto e* il tempo\n\nend');
+    });
+
+    test('a word in a link with spaces inside is code in the link', () {
+      final chapter = chapterOf(
+        page(
+          '<p>one two <a href="c2.xhtml#t1"> nave  </a>nave luce</p>\n'
+          '<p>end</p>',
+        ),
+      );
+      final result = writeChecked(
+        chapter,
+        chapter.markdown.replaceFirst('[ nave ]', '[ `nave` ]'),
+      );
+      expect(result.xhtml, contains('<a href="c2.xhtml#t1"><code>nave'));
+    });
+
+    test('an anchor between two links that run into one is no link', () {
+      final chapter = chapterOf(
+        page(
+          '<p>a b <a href="c2.xhtml#t1">del</a><a id="pg1"/> '
+          '<a href="c2.xhtml#t1">voce il cielo</a></p>\n<p>end</p>',
+        ),
+      );
+      writeChecked(chapter, chapter.markdown.replaceFirst('a b', '`a` b'));
+    });
+
+    test('a block put in place of the one after two lists side by side', () {
+      final chapter = chapterOf(
+        page(
+          '<p>first</p>\n<ol start="3"><li><p>one</p></li><li><p>two</p></li>'
+          '</ol>\n<ol start="3"><li><p>three</p></li></ol>\n'
+          '<h2>last</h2>\n',
+        ),
+      );
+      final result = writeChecked(
+        chapter,
+        chapter.markdown.replaceFirst('## last', '## other'),
+      );
+      expect(
+        result.xhtml.indexOf('other'),
+        greaterThan(result.xhtml.indexOf('three')),
+      );
+    });
+
+    test('a block taken out before a join is no hindrance to it', () {
+      final chapter = chapterOf(
+        page(
+          '<p id="a">gone</p>\n<p id="b">one <em>two</em></p>\n'
+          '<p id="c">three</p>\n<p>end</p>',
+        ),
+      );
+      final result = writeChecked(
+        chapter,
+        chapter.markdown
+            .replaceFirst('gone\n\n', '')
+            .replaceFirst('*\n\nthree', '* three'),
+        movedIds: {'a'},
+      );
+      expect(result.xhtml, contains('<em>two</em><a id="c"/> three'));
+    });
+
+    test('a join is no move, however the blocks were guessed to pair', () {
+      final chapter = chapterOf(
+        page(
+          '<p>first one</p>\n<p>alpha <em>beta</em> gamma delta</p>\n'
+          '<p>epsilon <em>zeta</em> eta theta iota kappa</p>\n'
+          '<p>mu nu xi omicron pi rho sigma tau</p>\n<p>end</p>',
+        ),
+      );
+      final text = chapter.markdown
+          .replaceFirst('delta\n\nepsilon', 'delta epsilon')
+          .replaceFirst(
+            'kappa\n\nmu nu xi omicron',
+            'kappa\n\nmu nu\n\nxi omicron',
+          );
+      final result = writeChecked(chapter, text);
+      expect(
+        result.xhtml,
+        contains('<em>beta</em> gamma delta epsilon <em>zeta</em>'),
+      );
+    });
+  });
 }

@@ -26,6 +26,8 @@ ChapterWriteBack writeChecked(
   Set<String> lostIds = const {},
 }) {
   final result = writeBackChapter(source, edited);
+  // The way round is a net, not a way: it must not hide a fault.
+  expect(result.fellBack, isFalse, reason: 'written from its own source');
   final again = chapterOf(result.xhtml, bytes: result.bytes);
   expect(again.markdown, result.markdown, reason: 'the bytes read as the text');
   final ids = RegExp(r'\sid="([^"]*)"');

@@ -13,6 +13,8 @@ library;
 
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
 import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_convert.dart';
 import 'package:niman/src/epub/edit/chapter_failure.dart';
@@ -38,6 +40,8 @@ final class ChapterWriteBack {
     required this.bytes,
     required this.markdown,
     required this.changes,
+    this.usedSource = false,
+    this.fellBack = false,
   });
 
   /// The new XHTML.
@@ -52,6 +56,23 @@ final class ChapterWriteBack {
   /// What changed, block by block.
   final List<ChapterChange> changes;
 
+  /// Whether blocks that became more or fewer, or rows that moved, were
+  /// written from their own source.
+  final bool usedSource;
+
+  /// Whether writing them from their own source did not come out well, and
+  /// the chapter was written from the Markdown for them instead.
+  final bool fellBack;
+
+  /// This write-back, as the one that took the way round.
+  ChapterWriteBack afterFallback() => ChapterWriteBack(
+    xhtml: xhtml,
+    bytes: bytes,
+    markdown: markdown,
+    changes: changes,
+    fellBack: true,
+  );
+
   /// Whether anything changed.
   bool get changed => changes.isNotEmpty;
 }
@@ -61,7 +82,34 @@ final class ChapterWriteBack {
 /// Throws [ChapterWriteFailure] naming the block that cannot be written,
 /// and why, when the edit would need more than a chapter can do, or would
 /// not read back as it was written.
-ChapterWriteBack writeBackChapter(EpubChapterSource source, String edited) {
+ChapterWriteBack writeBackChapter(
+  EpubChapterSource source,
+  String edited, {
+  @visibleForTesting bool sourceFails = false,
+}) {
+  try {
+    return _write(source, edited, fromSource: true, sourceFails: sourceFails);
+  } on ChapterWriteFailure catch (failure) {
+    // Blocks written from their own source that do not come out well: written
+    // from the Markdown, as the others are, loses a class and refuses
+    // nothing.
+    if (!_sourceMayHaveFailed(failure)) rethrow;
+    final back = _write(source, edited, fromSource: false, sourceFails: false);
+    return back.afterFallback();
+  }
+}
+
+bool _sourceMayHaveFailed(ChapterWriteFailure failure) =>
+    failure.reason == ChapterFailureReason.malformed ||
+    failure.reason == ChapterFailureReason.mismatch ||
+    failure.reason == ChapterFailureReason.unreadable;
+
+ChapterWriteBack _write(
+  EpubChapterSource source,
+  String edited, {
+  required bool fromSource,
+  required bool sourceFails,
+}) {
   final text = edited.replaceAll('\r\n', '\n');
   if (text == source.markdown) {
     return ChapterWriteBack(
@@ -89,7 +137,12 @@ ChapterWriteBack writeBackChapter(EpubChapterSource source, String edited) {
       'the edit leaves the chapter with no text; chapters are not removed',
     );
   }
-  final c = WriteContext(source, doc);
+  final c = WriteContext(
+    source,
+    doc,
+    fromSource: fromSource,
+    sourceFails: sourceFails,
+  );
   findGroups(c);
   _checkReferences(c);
   _pairs(c);
@@ -135,6 +188,7 @@ ChapterWriteBack writeBackChapter(EpubChapterSource source, String edited) {
     bytes: source.encoding.encode(xhtml),
     markdown: written,
     changes: c.changes,
+    usedSource: c.usedSource,
   );
 }
 

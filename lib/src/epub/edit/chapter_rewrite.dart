@@ -97,7 +97,7 @@ String? rewriteWords({
     } else if (first == last) {
       // Holds no words: an anchor, a page break. It stays where it was.
       (anchors[boundary[first]] ??= <String>[]).add(
-        source.substring(element.start, element.end),
+        _withoutText(source, element),
       );
     } else {
       for (final id in [
@@ -200,7 +200,9 @@ String? rewriteWords({
             e,
             tag,
             '</${reuse.element.name}>',
-            100 + reuse.order,
+            // A link is outside what it holds: the converter reads
+            // a `code` that holds a link as the code alone.
+            reuse.href != null ? rank : 100 + reuse.order,
             reuse.element,
           ),
         );
@@ -287,7 +289,11 @@ String? rewriteWords({
 
   for (var j = 0; j <= neu.length; j++) {
     closeEnded(j);
-    anchors[j]?.forEach(out.write);
+    // An anchor is never a link in a link: inside one it is a span.
+    final inLink = stack.any((iv) => iv.close == '</a>');
+    for (final anchor in anchors[j] ?? const <String>[]) {
+      out.write(inLink ? anchor.replaceFirst('<a ', '<span ') : anchor);
+    }
     if (j == neu.length) break;
     while (next < intervals.length && intervals[next].start == j) {
       final iv = intervals[next++];
@@ -309,7 +315,7 @@ String? rewriteWords({
         stack.add(iv);
       }
     } else if (i >= 0 && tokens[i].joint) {
-      out.write(' ');
+      out.write(tokens[i].spaced ? '' : ' ');
     } else if (i >= 0) {
       out.write(source.substring(tokens[i].start, tokens[i].end));
     } else if (token.atom != null) {
@@ -319,6 +325,25 @@ String? rewriteWords({
     }
   }
   return (out..write(trail)).toString();
+}
+
+/// [element] as it is in [source], its white space left out: where it
+/// stays may be inside a word, and a space there is one the book has not.
+String _withoutText(String source, XEl element) {
+  if (element.selfClosed) return source.substring(element.start, element.end);
+  final out = StringBuffer(source.substring(element.start, element.openEnd));
+  for (final child in element.children) {
+    switch (child) {
+      case XEl():
+        out.write(_withoutText(source, child));
+      case XOther() || XCdata():
+        out.write(source.substring(child.start, child.end));
+      case XText():
+        break;
+    }
+  }
+  return (out..write(source.substring(element.closeStart, element.end)))
+      .toString();
 }
 
 String _openOf(String source, XEl element) =>

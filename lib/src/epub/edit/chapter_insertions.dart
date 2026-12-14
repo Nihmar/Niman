@@ -81,9 +81,18 @@ MdLeaf? _cutItem(WriteContext c, MdBox box) {
       }
 
       collect(old);
+      // Lists side by side in the book are one in the Markdown: it ends where
+      // the last of them does.
+      var end = element.end;
+      if (old.kind == MdBoxKind.list) {
+        for (final leaf in leaves) {
+          final holder = leaf.site?.element?.parent;
+          if (holder != null && holder.end > end) end = holder.end;
+        }
+      }
       return (
         start: element.start,
-        end: element.end,
+        end: end,
         near: index[leaves.firstOrNull] ?? 0,
         leaf: leaves.firstOrNull,
         last: leaves.lastOrNull,
