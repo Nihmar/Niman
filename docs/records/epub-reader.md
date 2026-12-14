@@ -535,6 +535,82 @@ actions' place with no progress), `test/widget/epub_controls_test.dart`,
 `test/widget/read_text_tap_test.dart`, `test/widget/epub_pane_test.dart`,
 `test/widget/epub_status_line_test.dart`.
 
+## Editing a book's text (#1532, #1535)
+
+The text of a book of a library is edited in the reader, a chapter at a
+time, in the live editor (`MarkdownSurface`, `live` mode) dressed in the
+books' look. Mockups: `docs/design/epub-edit/` (`sp.png` the phone,
+`sd1.png` the desktop). Stage 1 is the editor and the draft; the review
+and the save into the book are stage 2.
+
+- **Entering.** The book's ⋮ sheet has *Edit text*: greyed, with the
+  reason under it, while the check runs (`epubEditRefusalOf`, on an
+  isolate) and for a book that is protected, signed, or whose zip cannot be
+  rewritten, and for a book opened from outside any library (*Add the
+  book to the library*). A selection's menu has *Edit from here*, which
+  opens the chapter with the caret at that place. Both live in the
+  reader (`LibraryFeature.readers`): with the readers off the book is not
+  shown, so there is nothing to edit. On a phone the editor takes the
+  screen (`EpubControls.beginEditing`) and has its own bar; on a desktop
+  it is in place and holds the screen only so that Back steps out of it.
+- **The editor** is `lib/src/ui/epub_edit/epub_editor.dart`, with
+  `EpubEditHost` as the collaborator the pane wires in. One chapter at a
+  time; the contents, the previous and the next chapter are in its ⋮
+  menu. Only the formats the write-back can store are offered: bold,
+  italic, a heading, a quote, and a line break inside the paragraph.
+  There is no wikilink suggester, no context menu of inserts.
+- **Enter is a paragraph** (`SourceBehaviour.paragraphKeys`, off for
+  notes): a line break inside a paragraph is only a space in a book, so
+  Enter writes a blank line; Shift+Enter (the ⋮ menu's *Line break* on a
+  phone) a hard break, backslash and newline; lists and quotes go on as
+  they do in notes. Backspace at the start of a paragraph joins it to the
+  one before in one press. A paste is paragraphs where blank lines
+  separate them, and a single line break is a space, as Markdown reads it
+  (text with a list, a heading or a table in it is left as it is); brackets
+  are not paired.
+- **Read-only blocks** are guarded where every edit passes: the buffer asks
+  its `EditGuard` before it applies any edit (`SourceBuffer.guard`), and an
+  edit it refuses is not applied (`SourceEdit.refused`). Typing, an IME,
+  a paste, a cut, select all and delete, an undo, the toolbar's commands,
+  drag and drop and Replace all (which skips the matches in a locked
+  block) all end in `SourceBuffer.replaceRange`. The guard of a chapter is
+  `LockedLines`: the blocks `EpubChapterSource` says cannot be edited, with
+  the blank lines round them, followed as the lines above move. A refusal
+  says why once (`EpubEditNotice`), and a locked block is tinted with a
+  lock that says why on a hover or a tap.
+- **Changed words** are marked in the theme's *added* colour
+  (`SyntaxColors.task`, the diff's own): `ChapterMarks` remembers the line
+  of the chapter as it was each line came from and compares only the lines
+  an edit touched, word by word.
+- **The draft** (`lib/src/epub/draft/`, `lib/src/epub/editing/`): what was
+  changed and not saved is kept in `<application support>/epub-drafts/`,
+  one file a book named by its library and path — on this device only,
+  never in the library folder, never synced. Two lines of JSON: a header
+  (the book, the stamp of the file the draft was made on) and, per
+  chapter, the original Markdown, the edited one and the paragraphs that
+  could not be placed. It is written a moment after the last edit, off the
+  UI isolate, and atomically; a file that does not read is set aside
+  (`.unread-<time>`), never deleted. A chapter edited back to what it was
+  leaves it. If the book changed on disk since, the chapters whose
+  original is the same carry on, and the others are merged block by block
+  with the alignment of #1534 (`mergeDraftChapter`): a paragraph the writer
+  changed is changed again where the book has it as it was; what the book
+  changed too, or removed, is kept and shown (*N paragraphs could not be
+  placed*, with Copy and Dismiss), never dropped. A moved or renamed book
+  takes its draft along (`NoteRelocation`, as the reading positions), and
+  a deleted one loses it when the library sees the file leave.
+- **The reader** shows a strip over the book while there are unsaved
+  changes (*3 paragraphs to save*, Continue, Discard), which is also how
+  opening the book again offers to go on.
+- **Stage 2's seam**: `EpubEditSession` holds the book's path, the stamp
+  it was read at, the chapters open and their edits; `canSave` is false and
+  the Save button is in its place, greyed.
+
+Known limits: the reasons a block is read-only are the engine's English
+phrases, shown as they are inside a translated sentence; a book edited on
+two devices before a sync is a conflict of whole files, as any attachment
+is.
+
 ## Later, maybe
 
 - A chapter-per-scan cache is not needed once the converted book is kept

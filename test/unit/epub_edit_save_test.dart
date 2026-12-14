@@ -1,399 +1,427 @@
-// Saving the changes of a book (#1533): the book is written again beside the
-// old one, checked, and put in its place by the library's own operation; the
-// old one goes to the trash once.
-import 'dart:convert';
+// Saving the edits of a book into the book (#1535), over a real library and
+// its index: two chapters edited, a highlight in a companion note, the book
+// written back and put in its place, the old one in the trash, the note, the
+// reading position and the draft following — and what happens when the book
+// changed under the edits, or the app died halfway.
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:archive/archive.dart';
+import 'package:archive/archive_io.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:niman/src/core/files.dart';
+import 'package:niman/src/annotations/annotation.dart';
+import 'package:niman/src/annotations/companion_notes.dart';
+import 'package:niman/src/annotations/epub_place_follow.dart';
+import 'package:niman/src/annotations/epub_place_plan.dart';
+import 'package:niman/src/core/disk_stamp.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
+import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
-import 'package:niman/src/epub/edit/epub_edit_refusal.dart';
+import 'package:niman/src/epub/draft/epub_draft.dart';
+import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/epub/edit/epub_edit_save.dart';
-import 'package:niman/src/epub/edit/epub_edit_verify.dart' show EpubVerifier;
-import 'package:niman/src/epub/edit/epub_save_failure.dart';
-import 'package:niman/src/epub/edit/zip_unsupported.dart';
-import 'package:niman/src/library/file_changed_on_disk.dart';
-import 'package:niman/src/library/note_op_seams.dart' show FileReplacement;
+import 'package:niman/src/epub/editing/draft_reconcile.dart';
+import 'package:niman/src/epub/editing/epub_edit_review.dart';
+import 'package:niman/src/epub/editing/epub_edit_saver.dart';
+import 'package:niman/src/epub/editing/epub_edit_session.dart';
+import 'package:niman/src/epub/epub_archive.dart';
+import 'package:niman/src/epub/epub_book.dart';
+import 'package:niman/src/epub/epub_document.dart' show openEpub;
+import 'package:niman/src/frontmatter/fields.dart';
 import 'package:niman/src/library/note_ops.dart';
+import 'package:niman/src/library/note_relocation.dart'
+    show FlushOpenNotes, LinkRewriteProgress;
+import 'package:niman/src/links/mention_reader.dart';
+import 'package:niman/src/links/resolver.dart';
+import 'package:niman/src/reading/book_location.dart';
+import 'package:niman/src/reading/reading_positions.dart';
 import 'package:path/path.dart' as p;
 
-import '../fakes/epub_zip.dart';
-import '../fakes/zip_builder.dart';
-import '../fakes/zip_inspect.dart';
+import '../fakes/epub_builder.dart';
 
-Uint8List _bytes(String text) => Uint8List.fromList(utf8.encode(text));
-
-/// Fails the check of the written book.
-void _failingVerifier(String patched, Map<String, Uint8List> replaced) {
-  throw const EpubSaveUnverified('on purpose');
-}
-
-/// Whether this machine lets a program make a symbolic link: on Windows that
-/// takes a privilege.
-final bool _canLink = () {
-  final probe = Directory.systemTemp.createTempSync('niman_link_probe');
-  try {
-    File(p.join(probe.path, 't')).writeAsStringSync('t');
-    Link(p.join(probe.path, 'l')).createSync(p.join(probe.path, 't'));
-    return true;
-  } on FileSystemException {
-    return false;
-  } finally {
-    probe.deleteSync(recursive: true);
-  }
-}();
+const String _rel = 'Books/Dune.epub';
+const String _one = 'OEBPS/ch1.xhtml';
+const String _two = 'OEBPS/ch2.xhtml';
+const String _a = 'The first paragraph says nothing of interest to anyone.';
+const String _b = 'Second, a long sentence about quokkas and other marsupials.';
+const String _c = 'Third has the walrus, the carpenter and some oysters.';
+const String _words = 'long sentence about quokkas';
 
 void main() {
   late Directory root;
+  late Directory device;
   late Directory dbDir;
   late IndexDatabase db;
+  late Indexer indexer;
   late NoteOps ops;
-  late List<String> hints;
-  const book = 'Books/novel.epub';
+  late EpubPlaceFollow follow;
+  late ReadingPositions positions;
+  late EpubDrafts drafts;
+  late EpubSaveSeams seams;
+
+  String bookPath() => p.join(root.path, _rel);
+
+  File makeBook({String c = _c}) => writeTestEpub(
+    bookPath(),
+    chapters: [
+      (path: 'ch1.xhtml', body: '<p>$_a</p><p>$_b</p><p>$c</p>'),
+      (path: 'ch2.xhtml', body: '<p>Chapter two, the quiet one.</p>'),
+    ],
+    files: {
+      'OEBPS/cover.png': const [1, 2, 3, 4],
+    },
+  );
+
+  EpubEditSession session({DiskStamp? expected, EpubDraft? draft}) =>
+      EpubEditSession(
+        path: bookPath(),
+        root: root.path,
+        relativePath: _rel,
+        chapters: const [_one, _two],
+        cacheDir: p.join(root.path, '.cache'),
+        drafts: drafts,
+        expected: expected,
+        draft: draft,
+        rest: const Duration(milliseconds: 10),
+      );
 
   setUp(() async {
-    root = Directory.systemTemp.createTempSync('niman_save_');
-    dbDir = Directory.systemTemp.createTempSync('niman_save_db_');
-    db = IndexDatabase(NativeDatabase(File(p.join(dbDir.path, 'test.sqlite'))));
-    final indexer = Indexer(db);
+    root = await Directory.systemTemp.createTemp('niman_save_');
+    device = await Directory.systemTemp.createTemp('niman_save_dev_');
+    dbDir = await Directory.systemTemp.createTemp('niman_save_db_');
+    db = IndexDatabase(NativeDatabase(File(p.join(dbDir.path, 't.sqlite'))));
+    indexer = Indexer(db);
     ops = NoteOps(
       root: root.path,
       db: db,
       indexer: indexer,
       config: LibraryConfigRepo(root.path),
     );
-    hints = [];
-    ops.syncHints = (path, kind, {fromPath}) => hints.add('${kind.name} $path');
-    Directory(p.join(root.path, 'Books')).createSync();
+    positions = ReadingPositions(root.path);
+    final resolver = LinkResolver(db);
+    follow = EpubPlaceFollow(
+      ops: ops,
+      fields: FieldRepo(db),
+      links: resolver,
+      mentions: MentionReader(db, resolver),
+      positions: positions,
+    );
+    drafts = EpubDrafts(() async => device.path);
+    seams = EpubSaveSeams(
+      ops: ops,
+      follow: follow,
+      flushOpen: null,
+      syncs: () => false,
+    );
+    Directory(p.dirname(bookPath())).createSync(recursive: true);
+    makeBook();
     await indexer.fullScan(root.path);
   });
 
   tearDown(() async {
     await ops.writer.indexed;
     await db.close();
-    root.deleteSync(recursive: true);
-    dbDir.deleteSync(recursive: true);
+    await root.delete(recursive: true);
+    await device.delete(recursive: true);
+    await dbDir.delete(recursive: true);
   });
 
-  String abs(String path) => p.join(root.path, path);
-
-  /// The book of [parts] at [book], indexed.
-  Future<void> install(List<ZipPart> parts) async {
-    buildZip(parts, comment: 'kept').writeTo(abs(book));
-    await ops.writer.indexed;
-    await Indexer(db).fullScan(root.path);
+  /// The text of the chapters of the book on disk, by their files.
+  Map<String, String> chaptersOnDisk() {
+    final input = InputFileStream(bookPath());
+    try {
+      final book = parseEpub(EpubArchive.open(input));
+      return {for (final c in book.chapters) c.file: c.markdown};
+    } finally {
+      input.closeSync();
+    }
   }
 
-  Future<FileReplacement> save(
-    Map<String, Uint8List> replacements, {
-    DiskStamp? opened,
-    EpubVerifier? verify,
-    Future<FileReplacement> Function(File ready, DiskStamp opened)? publish,
-  }) => saveEpubEdits(
-    path: abs(book),
-    opened: opened ?? DiskStamp.of(abs(book))!,
-    replacements: replacements,
-    publish:
-        publish ??
-        (ready, stamp) => ops.replaceFileWith(book, ready, unchanged: stamp),
-    verify: verify,
+  Future<String> companionText() async {
+    final companion = (await CompanionNotes(
+      fields: FieldRepo(db),
+      links: LinkResolver(db),
+      ops: ops,
+    ).of(_rel)).single;
+    return File(p.join(root.path, companion)).readAsStringSync();
+  }
+
+  Future<void> annotate() async {
+    final markdown = chaptersOnDisk()[_one]!.split('\n');
+    final line = markdown.indexWhere((l) => l.contains(_words));
+    final at = markdown[line].indexOf(_words);
+    await CompanionNotes(
+      fields: FieldRepo(db),
+      links: LinkResolver(db),
+      ops: ops,
+    ).write(
+      Annotation(
+        path: _rel,
+        place: EpubLocation(
+          chapter: _one,
+          line: line,
+          chars: (start: at, end: at + _words.length),
+        ),
+        label: 'Dune, One',
+        quote: _words,
+        comment: 'A note of mine.',
+      ),
+      folder: 'Annotations',
+      suffix: 'Annotation',
+      linkType: LinkType.wikilink,
+    );
+    await ops.writer.indexed;
+  }
+
+  /// Two chapters edited: a paragraph added above the highlighted one, a
+  /// word in the third, a word in the second chapter.
+  Future<EpubEditSession> edited({DiskStamp? expected}) async {
+    final s = session(expected: expected);
+    final one = await s.open(_one);
+    final two = await s.open(_two);
+    one.surface.replaceRange(0, 0, 'A brand new opening paragraph.\n\n');
+    final c = one.buffer.text.indexOf('walrus');
+    one.surface.replaceRange(c, c, 'big ');
+    final q = two.buffer.text.indexOf('quiet');
+    two.surface.replaceRange(q, q, 'very ');
+    return s;
+  }
+
+  Future<EpubEditReview> reviewOf(EpubEditSession s) async => await reviewEdits(
+    path: s.path,
+    edited: await s.editedChapters(),
+    expected: s.stamp!,
   );
 
-  /// Nothing of a write is left in the book's folder.
-  void expectNoTemp() {
-    final names = Directory(p.dirname(abs(book)))
-        .listSync()
-        .map((e) => p.basename(e.path))
-        .toList();
-    expect(names, ['novel.epub']);
-  }
-
-  test('saves: the book replaced, the old one in the trash', () async {
-    await install(epubParts(streamed: true, extras: true));
-    final before = File(abs(book)).readAsBytesSync();
-    final stamp = DiskStamp.of(abs(book))!;
-    final result = await save({'OEBPS/c2.xhtml': _bytes('<p>new</p>')});
-    expect(result.trashed, isTrue);
-    expect(result.stamp, isNotNull);
-    expect(result.stamp!.sameAs(DiskStamp.of(abs(book))), isTrue);
-    final out = ZipInspection.read(abs(book));
-    expect(out.contents['OEBPS/c2.xhtml'], _bytes('<p>new</p>'));
-    expect(out.fileOrder.first, 'mimetype');
-    // The old book is in the trash, whole.
-    final item = (await ops.trashItems()).single;
-    expect(item.originalPath, book);
-    expect(File(abs('.trash/${item.name}')).readAsBytesSync(), before);
-    expect(hints, ['changed $book']);
-    expectNoTemp();
-    expect(stamp.sameAs(DiskStamp.of(abs(book))), isFalse);
+  test('the review says every change of every chapter', () async {
+    final s = await edited();
+    final review = await reviewOf(s);
+    expect(review.canSave, isTrue);
+    expect(review.chapters.map((c) => c.file), [_one, _two]);
+    expect(review.chapters.first.changes.length, 2);
+    expect(review.chapters.last.changes.length, 1);
+    expect(review.replacements.keys, unorderedEquals([_one, _two]));
+    s.dispose();
   });
 
-  test('nothing to replace is no save', () async {
-    await install(epubParts());
-    await expectLater(save({}), throwsArgumentError);
-    expect(await ops.trashItems(), isEmpty);
+  test('a chapter that cannot be written is refused with its block', () async {
+    final s = session();
+    final one = await s.open(_one);
+    // A link definition is no paragraph of a book.
+    one.surface.replaceRange(0, 0, '[a]: http://example.com\n\n');
+    final review = await reviewOf(s);
+    expect(review.canSave, isFalse);
+    expect(review.refused.single.failure, isNotNull);
+    s.dispose();
   });
 
-  test('every other entry is the bytes it was, header included', () async {
-    final parts = epubParts(streamed: true, extras: true);
-    await install(parts);
-    final before = ZipInspection.read(abs(book));
-    await save({'OEBPS/c1.xhtml': _bytes('<p>1</p>')});
-    final out = ZipInspection.read(abs(book));
-    for (final name in before.fileOrder) {
-      if (name == 'OEBPS/c1.xhtml') continue;
-      expect(out.records[name], before.records[name], reason: name);
-      expect(out.rows[name], before.rows[name], reason: name);
-    }
-    // And the archive reads the same book.
-    final read = ZipDecoder().decodeBytes(out.bytes);
-    expect(read.length, before.fileOrder.length);
-    expect(String.fromCharCodes(out.tail.sublist(22)), 'kept');
-  });
+  test(
+    'saved: the book, the trash, the note, the position, the draft',
+    () async {
+      await annotate();
+      // Where the reader is: the highlighted paragraph.
+      final before = chaptersOnDisk()[_one]!.split('\n');
+      final line = before.indexWhere((l) => l.contains(_words));
+      await positions.write(_rel, EpubLocation(chapter: _one, line: line));
+      final oldBytes = File(bookPath()).readAsBytesSync();
+      final s = await edited();
+      await s.settle();
+      expect(await drafts.read(root.path, _rel), isNotNull);
+      final review = await reviewOf(s);
+      final plan = await follow.plan(_rel, review.moves);
+      expect(plan.changing.highlights + plan.changing.annotations, 1);
 
-  test('with the trash off nothing is kept, and it says so', () async {
-    await install(epubParts());
-    await ops.setTrashEnabled(enabled: false);
-    final result = await save({'OEBPS/c2.xhtml': _bytes('<p>new</p>')});
-    expect(result.trashed, isFalse);
-    expect(await ops.trashItems(), isEmpty);
-    expect(
-      ZipInspection.read(abs(book)).contents['OEBPS/c2.xhtml'],
-      _bytes('<p>new</p>'),
-    );
-    expectNoTemp();
-  });
-
-  test('several saves keep one original each', () async {
-    await install(epubParts());
-    await save({'OEBPS/c1.xhtml': _bytes('<p>a</p>')});
-    await save({'OEBPS/c1.xhtml': _bytes('<p>b</p>')});
-    expect(await ops.trashItems(), hasLength(2));
-  });
-
-  group('the book is not the one that was opened', () {
-    test('changed before the save', () async {
-      await install(epubParts());
-      final opened = DiskStamp.of(abs(book))!;
-      File(abs(book))
-          .writeAsBytesSync([...File(abs(book)).readAsBytesSync(), 0]);
-      final changed = File(abs(book)).readAsBytesSync();
-      await expectLater(
-        save({'OEBPS/c1.xhtml': _bytes('<p>x</p>')}, opened: opened),
-        throwsA(isA<EpubChangedOnDisk>()),
+      final result = await saveEpubBook(
+        session: s,
+        review: review,
+        seams: seams,
+        plan: plan,
       );
-      expect(File(abs(book)).readAsBytesSync(), changed);
-      expect(await ops.trashItems(), isEmpty);
-      expectNoTemp();
-    });
 
-    test('changed while the new one was being written', () async {
-      await install(epubParts());
-      final opened = DiskStamp.of(abs(book))!;
-      final original = File(abs(book)).readAsBytesSync();
-      // A sync lands between the check in the isolate and the operation.
-      await expectLater(
-        save(
-          {'OEBPS/c1.xhtml': _bytes('<p>x</p>')},
-          opened: opened,
-          publish: (ready, stamp) {
-            File(abs(book)).writeAsBytesSync([...original, 1, 2, 3]);
-            return ops.replaceFileWith(book, ready, unchanged: stamp);
-          },
-        ),
-        throwsA(isA<FileChangedOnDisk>()),
-      );
-      expect(File(abs(book)).readAsBytesSync(), [...original, 1, 2, 3]);
-      expect(await ops.trashItems(), isEmpty);
-      expect(hints, isEmpty);
-      expectNoTemp();
-    });
-  });
-
-  group('a failure leaves the book and no temp', () {
-    test('a name the book does not hold', () async {
-      await install(epubParts());
-      final before = File(abs(book)).readAsBytesSync();
-      await expectLater(
-        save({'OEBPS/none.xhtml': _bytes('<p>x</p>')}),
-        throwsA(isA<ZipEntryNotReplaceable>()),
-      );
-      expect(File(abs(book)).readAsBytesSync(), before);
-      expectNoTemp();
-    });
-
-    test('a check of the written book that fails', () async {
-      await install(epubParts());
-      final before = File(abs(book)).readAsBytesSync();
-      await expectLater(
-        save({'OEBPS/c1.xhtml': _bytes('<p>x</p>')}, verify: _failingVerifier),
-        throwsA(isA<EpubSaveUnverified>()),
-      );
-      expect(File(abs(book)).readAsBytesSync(), before);
-      expect(await ops.trashItems(), isEmpty);
-      expectNoTemp();
-    });
-
-    test('a chapter that stopped being XML', () async {
-      await install(epubParts());
-      final before = File(abs(book)).readAsBytesSync();
-      await expectLater(
-        save({'OEBPS/c1.xhtml': _bytes('<p>unclosed')}),
-        throwsA(isA<EpubSaveUnverified>()),
-      );
-      expect(File(abs(book)).readAsBytesSync(), before);
-      expectNoTemp();
-    });
-
-    test('a publish that throws', () async {
-      await install(epubParts());
-      final before = File(abs(book)).readAsBytesSync();
-      await expectLater(
-        save({
-          'OEBPS/c1.xhtml': _bytes('<p>x</p>'),
-        }, publish: (ready, stamp) => throw StateError('no')),
-        throwsStateError,
-      );
-      expect(File(abs(book)).readAsBytesSync(), before);
-      expectNoTemp();
-    });
-
-    test('a book that is a folder in the index is refused by the ops', () {
+      expect(result, isA<EpubSaved>());
+      final saved = result as EpubSaved;
+      expect(saved.complete, isTrue);
+      expect(saved.trashed, isTrue);
+      // The book on disk is the new one, read back as written.
+      final text = chaptersOnDisk();
+      expect(text[_one], contains('A brand new opening paragraph.'));
+      expect(text[_one], contains('the big walrus'));
+      expect(text[_two], contains('very quiet'));
+      // Every other file of the zip is as it was.
+      final now = ZipDecoder().decodeBytes(File(bookPath()).readAsBytesSync());
       expect(
-        () => ops.replaceFileWith('Books', File(abs('x'))),
-        throwsArgumentError,
+        now.findFile('OEBPS/cover.png')?.content as List<int>,
+        Uint8List.fromList(const [1, 2, 3, 4]),
       );
-    });
+      // The book as it was is in the trash, whole.
+      final trashed = Directory(p.join(root.path, '.trash'))
+          .listSync()
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.epub'))
+          .toList();
+      expect(trashed, hasLength(1));
+      expect(trashed.single.readAsBytesSync(), oldBytes);
+      // The companion's link and quote follow the paragraph.
+      final note = await companionText();
+      expect(note, contains('line=${line + 2}'));
+      expect(note, contains(_words));
+      expect(note, contains('A note of mine.'));
+      // The reading position moved with it.
+      final left = await positions.read(_rel);
+      expect((left! as EpubLocation).line, line + 2);
+      // The draft is gone.
+      expect(await drafts.read(root.path, _rel), isNull);
+      s.dispose();
+    },
+  );
+
+  test('the app again: nothing is left to save, the marks are found', () async {
+    await annotate();
+    await openEpub(bookPath(), p.join(root.path, '.cache'));
+    final s = await edited();
+    final review = await reviewOf(s);
+    final plan = await follow.plan(_rel, review.moves);
+    await saveEpubBook(session: s, review: review, seams: seams, plan: plan);
+    s.dispose();
+    // The reader's converted copy was made before the save: opened again it
+    // is the new book's, not the cached old one.
+    final cache = p.join(root.path, '.cache');
+    final doc = await openEpub(bookPath(), cache);
+    expect(doc.markdown, contains('A brand new opening paragraph.'));
+    // A new session on the saved book, nothing in the draft.
+    final again = session();
+    final one = await again.open(_one);
+    expect(one.isChanged, isFalse);
+    expect(await again.editedChapters(), isEmpty);
+    final nothing = await reviewEdits(
+      path: bookPath(),
+      edited: {_one: one.text},
+      expected: again.stamp!,
+    );
+    expect(nothing.chapters, isEmpty);
+    expect(await follow.plan(_rel, nothing.moves), isNotNull);
+    again.dispose();
   });
 
-  group('the book may not be edited', () {
-    Future<void> refused(
-      List<ZipPart> parts,
-      EpubEditRefusal reason, {
-      Map<String, Uint8List>? replacements,
-    }) async {
-      await install(parts);
-      final before = File(abs(book)).readAsBytesSync();
-      await expectLater(
-        save(replacements ?? {'OEBPS/c1.xhtml': _bytes('<p>x</p>')}),
-        throwsA(isA<EpubEditRefused>().having((e) => e.reason, 'r', reason)),
+  test(
+    'a book that changed meanwhile is not saved, and nothing is lost',
+    () async {
+      final s = await edited();
+      await s.settle();
+      final review = await reviewOf(s);
+      // A sync brings another copy.
+      final other = makeBook(c: 'Third was rewritten by someone else.')
+        ..setLastModifiedSync(DateTime.now().add(const Duration(minutes: 5)));
+      final theirs = other.readAsBytesSync();
+      final result = await saveEpubBook(
+        session: s,
+        review: review,
+        seams: seams,
       );
-      expect(File(abs(book)).readAsBytesSync(), before);
-      expectNoTemp();
-    }
+      expect(result, isA<EpubSaveFailed>());
+      expect((result as EpubSaveFailed).problem, EpubSaveProblem.changedOnDisk);
+      expect(File(bookPath()).readAsBytesSync(), theirs);
+      // The draft is as it was, and nothing was trashed.
+      expect(await drafts.read(root.path, _rel), isNotNull);
+      expect(
+        Directory(p.join(root.path, '.trash')).existsSync() &&
+            Directory(p.join(root.path, '.trash')).listSync().isNotEmpty,
+        isFalse,
+      );
+      s.dispose();
+    },
+  );
 
-    test('DRM, a signature, a licence, a zip it cannot write', () async {
-      await refused(
-        epubParts(
-          metaInf: {
-            'encryption.xml': encryptionXml({
-              'OEBPS/c1.xhtml': 'http://www.w3.org/2001/04/xmlenc#aes128-cbc',
-            }),
-          },
-        ),
-        EpubEditRefusal.protected,
-      );
-      await refused(
-        epubParts(metaInf: {'signatures.xml': '<s/>'}),
-        EpubEditRefusal.signed,
-      );
-      await refused(
-        epubParts(metaInf: {'license.lcpl': '{}'}),
-        EpubEditRefusal.protected,
-      );
-      await refused([
-        ...epubParts(),
-        ZipPart('OEBPS/c3.xhtml', const []),
-      ], EpubEditRefusal.unsupportedZip);
-    });
+  test('a review of other text than the chapters say is stale', () async {
+    final s = await edited();
+    final review = await reviewOf(s);
+    final one = await s.open(_one);
+    one.surface.replaceRange(0, 0, 'More. ');
+    final result = await saveEpubBook(session: s, review: review, seams: seams);
+    expect((result as EpubSaveFailed).problem, EpubSaveProblem.stale);
+    s.dispose();
   });
 
-  group('obfuscated fonts', () {
-    final fonts = {'OEBPS/a.otf': List.generate(3000, (i) => i % 256)};
-    List<ZipPart> withFonts({String identifier = 'urn:uuid:1'}) => epubParts(
-      identifier: identifier,
-      extraFiles: fonts,
-      metaInf: {
-        'encryption.xml': encryptionXml({'OEBPS/a.otf': idpfObfuscation}),
-      },
+  test(
+    'the app died after the book was put in place: the draft goes',
+    () async {
+      final s = await edited();
+      await s.settle();
+      final kept = (await drafts.read(root.path, _rel))!;
+      final review = await reviewOf(s);
+      await saveEpubEdits(
+        path: bookPath(),
+        opened: s.stamp!,
+        replacements: review.replacements,
+        publish: (ready, opened) =>
+            ops.replaceFileWith(_rel, ready, unchanged: opened),
+      );
+      s.dispose();
+      final left = await reconcileDraft(bookPath(), kept);
+      expect(left.isEmpty, isTrue);
+    },
+  );
+
+  test('notes not written after the book: saved, the plan kept', () async {
+    final s = await edited();
+    final review = await reviewOf(s);
+    final plan = _FailingPlan();
+    final result = await saveEpubBook(
+      session: s,
+      review: review,
+      seams: seams,
+      plan: plan,
     );
-
-    test('the book is edited normally and the font stays as it was', () async {
-      await install(withFonts());
-      final before = ZipInspection.read(abs(book));
-      await save({'OEBPS/c1.xhtml': _bytes('<p>x</p>')});
-      final out = ZipInspection.read(abs(book));
-      expect(out.records['OEBPS/a.otf'], before.records['OEBPS/a.otf']);
-      expect(out.contents['OEBPS/c1.xhtml'], _bytes('<p>x</p>'));
-    });
-
-    test('the font itself is never replaced', () async {
-      await install(withFonts());
-      await expectLater(
-        save({'OEBPS/a.otf': Uint8List(10)}),
-        throwsA(isA<ZipEntryNotReplaceable>()),
-      );
-      expectNoTemp();
-    });
-
-    test('the package identifier is the fonts key, and stays', () async {
-      await install(withFonts());
-      final opf = ZipInspection.read(abs(book)).contents['OEBPS/content.opf']!;
-      final text = utf8.decode(opf);
-      // The title may change; the identifier may not.
-      await save({
-        'OEBPS/content.opf': _bytes(text.replaceFirst('A Test Book', 'Other')),
-      });
-      await expectLater(
-        save({
-          'OEBPS/content.opf': _bytes(
-            text.replaceFirst('urn:uuid:1', 'urn:uuid:2'),
-          ),
-        }),
-        throwsA(isA<ZipEntryNotReplaceable>()),
-      );
-      expectNoTemp();
-    });
-
-    test('a book with no fonts may change its identifier', () async {
-      await install(epubParts(identifier: 'urn:uuid:1'));
-      final opf = utf8.decode(
-        ZipInspection.read(abs(book)).contents['OEBPS/content.opf']!,
-      );
-      await save({
-        'OEBPS/content.opf': _bytes(
-          opf.replaceFirst('urn:uuid:1', 'urn:uuid:2'),
-        ),
-      });
-    });
+    final saved = result! as EpubSaved;
+    expect(saved.complete, isFalse);
+    expect(saved.plan, same(plan));
+    expect(chaptersOnDisk()[_one], contains('A brand new opening paragraph.'));
+    expect(await drafts.read(root.path, _rel), isNull);
+    s.dispose();
   });
 
-  test('a book through a link is written where the link points', () async {
-    await install(epubParts());
-    final target = Directory(p.join(root.path, 'Elsewhere'))..createSync();
-    File(abs(book)).renameSync(p.join(target.path, 'real.epub'));
-    Link(abs(book)).createSync(p.join(target.path, 'real.epub'));
-    // The index does not hold a link, so the publish is the file level one
-    // the operation ends in.
-    await save(
-      {'OEBPS/c1.xhtml': _bytes('<p>L</p>')},
-      publish: (ready, stamp) async =>
-          (trashed: false, stamp: await publishTempFile(ready, abs(book))),
-    );
-    expect(FileSystemEntity.isLinkSync(abs(book)), isTrue);
-    expect(
-      ZipInspection.read(p.join(target.path, 'real.epub'))
-          .contents['OEBPS/c1.xhtml'],
-      _bytes('<p>L</p>'),
-    );
-    expect(Directory(target.path).listSync().map((e) => p.basename(e.path)), [
-      'real.epub',
+  test('the paragraphs not placed stay in the draft after a save', () async {
+    final s = await edited();
+    (await s.open(_one)).unplaced.add('A paragraph that found no place.');
+    final review = await reviewOf(s);
+    await saveEpubBook(session: s, review: review, seams: seams);
+    final left = await drafts.read(root.path, _rel);
+    expect(left, isNotNull);
+    expect(left!.chapters[_one]?.unplaced, [
+      'A paragraph that found no place.',
     ]);
-    expect(Directory(p.dirname(abs(book))).listSync(), hasLength(1));
-  }, skip: _canLink ? null : 'symbolic links need a privilege here');
+    expect(left.chapters[_one]?.edited, left.chapters[_one]?.original);
+    s.dispose();
+  });
+}
+
+/// A plan whose notes cannot be written.
+final class _FailingPlan implements EpubPlacePlan {
+  @override
+  List<EpubNotePlan> get notes => const [];
+  @override
+  EpubPositionMove? get position => null;
+  @override
+  EpubPlaceCounts get changing => (highlights: 0, annotations: 0, links: 0);
+  @override
+  List<EpubLostPassage> get lost => const [];
+  @override
+  int get unplaced => 0;
+  @override
+  int get quotesKept => 0;
+  @override
+  List<String> get unread => const [];
+  @override
+  List<String> get pending => const ['Notes/A.md'];
+  @override
+  Future<EpubFollowReport> apply({
+    FlushOpenNotes? flushOpen,
+    LinkRewriteProgress? onProgress,
+  }) async => const EpubFollowReport(
+    updated: [],
+    failed: ['Notes/A.md'],
+    positionMoved: false,
+    positionFailed: false,
+  );
 }

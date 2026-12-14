@@ -20,13 +20,17 @@ import 'package:niman/src/ui/window_controller.dart';
 /// bars on Android.
 final class BookScreen {
   /// The screen held by [owner], the book's pane.
-  const new(this.owner, {required this.immersive});
+  const new(this.owner, {required this.immersive, this.inPlace = false});
 
   /// The pane that holds the screen: its state.
   final Object owner;
 
   /// Whether the system's bars are gone.
   final bool immersive;
+
+  /// Whether the pane stays where it is: it holds the screen only to be
+  /// stepped out of by Back (a book being edited, #1535).
+  final bool inPlace;
 }
 
 /// Takes the screen, or gives it back when [on] is false: [window] on the

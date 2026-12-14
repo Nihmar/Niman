@@ -8,6 +8,7 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkUpdate;
 import 'package:niman/src/db/dao.dart';
 import 'package:niman/src/db/index_database.dart';
 import 'package:niman/src/db/indexer.dart';
+import 'package:niman/src/epub/draft/epub_drafts.dart';
 import 'package:niman/src/flashcards/review_store.dart';
 import 'package:niman/src/history/note_history.dart';
 import 'package:niman/src/home/home_file.dart';
@@ -515,7 +516,11 @@ final class NoteRelocator {
   /// keeps none, and costs no read of the file.
   Future<void> _carryReading(String from, String to, {required bool isDir}) {
     if (!isDir && isMarkdownNote(from)) return Future<void>.value();
-    return ReadingPositions(root).moved(from, to);
+    // A book's unsaved changes (#1535) follow it.
+    return Future.wait([
+      ReadingPositions(root).moved(from, to),
+      const EpubDrafts.device().moved(root, from, to),
+    ]);
   }
 
   /// Carries the origins of the books that moved from [from] to [to] (#1521),

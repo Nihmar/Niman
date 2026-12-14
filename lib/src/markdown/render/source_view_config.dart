@@ -9,6 +9,7 @@ import 'package:niman/src/editor/toolbar_item.dart';
 import 'package:niman/src/links/dead_links.dart';
 import 'package:niman/src/links/suggester.dart';
 import 'package:niman/src/markdown/buffer_block_anchors.dart';
+import 'package:niman/src/markdown/edit/source_decorations.dart';
 import 'package:niman/src/markdown/edit/source_matches.dart';
 import 'package:niman/src/markdown/render/markdown_theme.dart';
 import 'package:niman/src/markdown/render/source_pointer.dart';
@@ -133,6 +134,8 @@ final class SourceBehaviour {
     this.templateCommands = false,
     this.autofocus = false,
     this.onStage = true,
+    this.paragraphKeys = false,
+    this.folding = true,
   });
 
   /// How many spaces Tab indents by (the library's own setting).
@@ -164,6 +167,14 @@ final class SourceBehaviour {
   /// keyboard-on-open setting, and a template's `{{cursor}}`).
   final bool autofocus;
 
+  /// Whether Enter, Backspace and a paste mean what they do in a book's text
+  /// (#1535): Enter ends the paragraph, Backspace at its start joins it to
+  /// the one before, a paste is paragraphs, and brackets are not paired.
+  final bool paragraphKeys;
+
+  /// Whether headings show the arrow that folds their section.
+  final bool folding;
+
   /// Whether this pane is the one on stage.
   ///
   /// Off stage the view keeps everything it has — the parent keeps it
@@ -183,7 +194,9 @@ final class SourceBehaviour {
       other.typographyLanguage == typographyLanguage &&
       other.templateCommands == templateCommands &&
       other.autofocus == autofocus &&
-      other.onStage == onStage;
+      other.onStage == onStage &&
+      other.paragraphKeys == paragraphKeys &&
+      other.folding == folding;
 
   @override
   int get hashCode => Object.hash(
@@ -195,6 +208,8 @@ final class SourceBehaviour {
     templateCommands,
     autofocus,
     onStage,
+    paragraphKeys,
+    folding,
   );
 }
 
@@ -216,6 +231,7 @@ final class SourceServices {
     this.blockAnchors,
     this.deadLinks,
     this.activeItems,
+    this.decorations,
   });
 
   /// The note's spelling: the words it underlines, and the context menu's
@@ -264,6 +280,10 @@ final class SourceServices {
   /// here, so the shell reads one notifier whichever engine draws the pane.
   final ValueNotifier<Set<ToolbarItem>>? activeItems;
 
+  /// The words changed and the lines locked, drawn over the lines (#1535);
+  /// null marks none.
+  final SourceDecorations? decorations;
+
   @override
   bool operator ==(Object other) =>
       other is SourceServices &&
@@ -276,7 +296,8 @@ final class SourceServices {
       other.notePath == notePath &&
       identical(other.blockAnchors, blockAnchors) &&
       identical(other.deadLinks, deadLinks) &&
-      identical(other.activeItems, activeItems);
+      identical(other.activeItems, activeItems) &&
+      identical(other.decorations, decorations);
 
   @override
   int get hashCode => Object.hash(
@@ -290,6 +311,7 @@ final class SourceServices {
     blockAnchors,
     deadLinks,
     activeItems,
+    decorations,
   );
 }
 

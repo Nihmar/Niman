@@ -448,6 +448,421 @@ final class FinnishStrings extends Strings {
   String get epubProgressShowChapter => 'Näytä edistyminen luvussa';
   @override
   String get epubMoreTooltip => 'Lisää tälle kirjalle';
+
+  @override
+  String get epubEditAction => 'Muokkaa tekstiä';
+
+  @override
+  String get epubEditFromHere => 'Muokkaa tästä alkaen';
+
+  @override
+  String get epubEditBack => 'Takaisin lukemiseen';
+
+  @override
+  String get epubEditPreviousChapter => 'Edellinen luku';
+
+  @override
+  String get epubEditNextChapter => 'Seuraava luku';
+
+  @override
+  String get epubEditChecking => 'Tarkistetaan, voiko tätä kirjaa muokata…';
+
+  @override
+  String get epubEditNeedsLibrary =>
+      'Lisää kirja kirjastoon muokataksesi sitä.';
+
+  @override
+  String get epubEditProtected =>
+      'Tämä kirja on suojattu (DRM): sitä ei voi muokata.';
+
+  @override
+  String get epubEditSigned =>
+      'Tämän kirjan on allekirjoittanut sen julkaisija: muutos rikkoisi '
+      'allekirjoituksen.';
+
+  @override
+  String get epubEditUnsupportedZip =>
+      'Tämän kirjan tiedosto on rakennettu tavalla, jota ei voi kirjoittaa '
+      'uudelleen turvallisesti.';
+
+  @override
+  String get epubEditNotABook => 'Tämä tiedosto ei ole EPUB-kirja.';
+
+  @override
+  String get epubEditUnreadable =>
+      'Tätä kirjaa ei voitu lukea tarkistusta varten.';
+
+  @override
+  String epubEditLocked(String reason) => 'Vain luku: $reason';
+
+  @override
+  String epubEditChapterLocked(String reason) =>
+      'Tätä lukua ei voi muokata: $reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0
+      ? 'Ei muutoksia'
+      : count == 1
+      ? '1 kappale muutettu'
+      : '$count kappaletta muutettu';
+
+  @override
+  String get epubEditDraftKept => 'Luonnos tallennettu tälle laitteelle';
+
+  @override
+  String epubEditStrip(int count) => count == 1
+      ? '1 kappale odottaa tallennusta'
+      : '$count kappaletta odottaa tallennusta';
+
+  @override
+  String get epubEditStripMerged =>
+      'Kirja muuttui sen jälkeen, kun kirjoitit nämä muutokset. Ne käytettiin '
+      'uudelleen niissä kohdissa, joissa teksti on sama.';
+
+  @override
+  String get epubEditContinue => 'Jatka muokkausta';
+
+  @override
+  String get epubEditDiscard => 'Hylkää';
+
+  @override
+  String get epubEditDiscardTitle => 'Hylätäänkö muutokset?';
+
+  @override
+  String get epubEditDiscardBody =>
+      'Tämän kirjan tallentamattomat muutokset menetetään. Tätä ei voi kumota.';
+
+  @override
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? 'Yhtä kappaleistasi ei voitu sijoittaa muuttuneeseen kirjaan'
+      : '$count kappaleistasi ei voitu sijoittaa muuttuneeseen kirjaan';
+
+  @override
+  String get epubEditShow => 'Näytä';
+
+  @override
+  String get epubEditUnplacedTitle => 'Kappaleet, joita ei voitu sijoittaa';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'Kirja muuttui sen jälkeen, kun kirjoitit nämä. Ne säilytetään tässä, '
+      'kunnes laitat ne oikeaan paikkaan tai hylkäät ne.';
+
+  @override
+  String get epubEditCopy => 'Kopioi';
+
+  @override
+  String get epubEditDismiss => 'Hylkää';
+
+  @override
+  String get epubEditBookChanged =>
+      'Kirja on muuttunut levyllä sen avaamisen jälkeen. Se luetaan uudelleen.';
+
+  @override
+  String get epubEditLoadFailed => 'Tätä lukua ei voitu avata muokattavaksi.';
+
+  @override
+  String epubEditEditorLabel(String chapter) => 'Muokataan: $chapter';
+
+  @override
+  String get epubEditLineBreak => 'Rivinvaihto kappaleessa';
+
+  @override
+  String get epubEditNewParagraph => 'Uusi kappale';
+
+  @override
+  String get epubLockBytes =>
+      'sen tekstiä ei voi kirjoittaa takaisin tavu tavulta';
+
+  @override
+  String get epubLockNotXml => 'luku ei ole oikein muodostettu';
+
+  @override
+  String get epubLockNoBody => 'luvulla ei ole runko-osaa';
+
+  @override
+  String get epubLockNotTraced => 'sen paikkaa kirjassa ei löytynyt';
+
+  @override
+  String get epubLockSeveralElements => 'se koostuu useasta kirjan elementistä';
+
+  @override
+  String get epubLockMergedCells => 'taulukko, jossa on yhdistettyjä soluja';
+
+  @override
+  String get epubLockNestedTable => 'taulukko taulukon sisällä';
+
+  @override
+  String get epubLockUnevenRows =>
+      'taulukko, jonka riveillä on eri määrä soluja';
+
+  @override
+  String get epubLockSvg => 'vektoripiirros';
+
+  @override
+  String get epubLockFormula => 'kaava';
+
+  @override
+  String get epubLockForeign =>
+      'se sisältää elementin, jota teksti ei voi säilyttää';
+
+  @override
+  String get epubLockMissingPicture => 'kuva, jota kirjassa ei ole';
+
+  @override
+  String get epubLockCode => 'koodi';
+
+  @override
+  String get epubLockTerm => 'määritelmäluettelon termi';
+
+  @override
+  String get epubLockCallout => 'korostettu laatikko tai kaavio';
+
+  @override
+  String get epubLockTextAfterList => 'sanoja sisäkkäisen luettelon jälkeen';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'HTML-lohko';
+
+  @override
+  String get epubLockLinkDefinition => 'linkin määritelmä';
+
+  @override
+  String get epubLockColumns => 'sarakkeet';
+
+  @override
+  String get epubLockAppBlock => 'lohko, jota kirja ei voi sisältää';
+
+  @override
+  String get epubLockContents => 'kirjan sisällysluettelo';
+
+  @override
+  String epubFailNotStorable(String what) =>
+      'Kirja ei voi tallentaa tätä: $what.';
+
+  @override
+  String get epubFailNoteAdded =>
+      'Alaviitettä ei voi lisätä: luvun alaviitteet kuuluvat kirjalle.';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'Alaviitteen teksti poistettiin, vaikka luku viittaa siihen yhä.';
+
+  @override
+  String get epubFailDanglingNote =>
+      'On viittaus alaviitteeseen, jota ei ole olemassa.';
+
+  @override
+  String get epubFailTableColumns =>
+      'Taulukon sarakkeita ei voi lisätä eikä poistaa.';
+
+  @override
+  String get epubFailTableAlignment =>
+      'Taulukon sarakkeille ei voi antaa tasausta.';
+
+  @override
+  String get epubFailTaskBox =>
+      'Valintaruutua ei voi lisätä luettelokohtaan eikä poistaa siitä.';
+
+  @override
+  String get epubFailKindChange => 'Lohkosta ei voi tehdä tämänlaista lohkoa.';
+
+  @override
+  String get epubFailNoPlace => 'Luvussa ei ole paikkaa tälle lohkolle.';
+
+  @override
+  String get epubFailFormatting => 'Tämän kappaleen muotoilua ei voi muuttaa.';
+
+  @override
+  String get epubFailRunsMerge =>
+      'Tämän poistaminen yhdistäisi sen molemmin puolin olevan tekstin '
+      'yhdeksi kappaleeksi.';
+
+  @override
+  String get epubFailItemShape =>
+      'Luettelokohta tai alaviite voi sisältää vain yhden lohkon.';
+
+  @override
+  String get epubFailEmptyChapter => 'Lukuun ei jäisi tekstiä.';
+
+  @override
+  String get epubFailUnreadable =>
+      'Kirjan lohkoa ei voitu lukea turvallisesti.';
+
+  @override
+  String get epubFailMismatch =>
+      'Luku ei lukisi takaisin sellaisena kuin se kirjoitettiin.';
+
+  @override
+  String get epubFailMalformed => 'Luku ei olisi oikein muodostettu.';
+
+  @override
+  String get epubEditElsewhere => 'Tätä kirjaa muokataan toisessa paikassa.';
+
+  @override
+  String epubReviewTitleIn(int count, String book) => count == 1
+      ? '1 kappale muutettu kirjassa ”$book”'
+      : '$count kappaletta muutettu kirjassa ”$book”';
+
+  @override
+  String get epubReviewWorking => 'Luetaan muutoksiasi…';
+
+  @override
+  String get epubReviewKindChanged => 'Muutettu';
+
+  @override
+  String get epubReviewKindReformatted => 'Muotoilu muutettu';
+
+  @override
+  String get epubReviewKindAdded => 'Lisätty';
+
+  @override
+  String get epubReviewKindRemoved => 'Poistettu';
+
+  @override
+  String get epubReviewKindMoved => 'Siirretty';
+
+  @override
+  String get epubReviewBefore => 'Ennen';
+
+  @override
+  String get epubReviewAfter => 'Jälkeen';
+
+  @override
+  String get epubReviewUndo => 'Kumoa tämä muutos';
+
+  @override
+  String epubReviewHintFollow(int count) => count == 1
+      ? '1 muistiinpanojesi merkintä päivitetään'
+      : '$count muistiinpanojesi merkintää päivitetään';
+
+  @override
+  String epubReviewHintLost(int count) => count == 1
+      ? '1 merkintä jää muistiinpanoonsa, eikä sille ole enää paikkaa kirjassa'
+      : '$count merkintää jää muistiinpanoihinsa, eikä niille ole enää '
+            'paikkaa kirjassa';
+
+  @override
+  String epubReviewHighlights(int count) => count == 1
+      ? '1 korostus seuraa tekstiä'
+      : '$count korostusta seuraa tekstiä';
+
+  @override
+  String epubReviewAnnotations(int count) => count == 1
+      ? '1 merkintä seuraa tekstiä'
+      : '$count merkintää seuraa tekstiä';
+
+  @override
+  String epubReviewLinks(int count) => count == 1
+      ? '1 tähän kirjaan osoittava linkki päivitetään'
+      : '$count tähän kirjaan osoittavaa linkkiä päivitetään';
+
+  @override
+  String epubReviewLost(int count) => count == 1
+      ? '1 kohdalla ei ole enää paikkaa kirjassa. Sen korostus jää '
+            'muistiinpanoon.'
+      : '$count kohdalla ei ole enää paikkaa kirjassa. Niiden korostukset '
+            'jäävät muistiinpanoihin.';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: ”$quote”';
+
+  @override
+  String epubReviewQuotesKept(int count) => count == 1
+      ? '1 lainaus, jonka muutit muistiinpanoissasi, jätetään ennalleen.'
+      : '$count lainausta, jotka muutit muistiinpanoissasi, jätetään '
+            'ennalleen.';
+
+  @override
+  String epubReviewUnread(int count) => count == 1
+      ? '1 muistiinpanoa ei voitu lukea. Sitä yritetään uudelleen '
+            'tallennettaessa.'
+      : '$count muistiinpanoa ei voitu lukea. Niitä yritetään uudelleen '
+            'tallennettaessa.';
+
+  @override
+  String get epubReviewTrash =>
+      'Kirja entisessä muodossaan siirtyy Korisiin, josta voit palauttaa sen.';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'Synkronointi lähettää koko tiedoston uudelleen ($size).';
+
+  @override
+  String get epubReviewNoTrash =>
+      'Korisi on pois päältä: kirjan entiseen muotoon ei ole paluuta.';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'Tallenna ilman paluuta';
+
+  @override
+  String get epubReviewCannot => 'Tätä kappaletta ei voi kirjoittaa';
+
+  @override
+  String get epubReviewGoTo => 'Siirry kappaleeseen';
+
+  @override
+  String get epubReviewSave => 'Tallenna kirjaan';
+
+  @override
+  String get epubReviewDiscardAll => 'Hylkää kaikki';
+
+  @override
+  String get epubReviewKeepWriting => 'Jatka kirjoittamista';
+
+  @override
+  String get epubReviewUnplacedNote => 'Ei sijoitettu: jää luonnokseesi';
+
+  @override
+  String get epubReviewEmpty => 'Ei ole mitään tallennettavaa.';
+
+  @override
+  String get epubReviewBroken => 'Muutoksia ei voitu tarkastaa.';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'Kirja muuttui levyllä. Palaa muokkaimeen: kirja luetaan uudelleen.';
+
+  @override
+  String get epubSaving => 'Tallennetaan…';
+
+  @override
+  String get epubSaved => 'Tallennettu kirjaan.';
+
+  @override
+  String get epubSaveChanged =>
+      'Kirja muuttui levyllä, kun kirjoitit. Muutoksesi käytettiin sen uuteen '
+      'tekstiin: tarkista ne ja tallenna uudelleen.';
+
+  @override
+  String get epubSaveUnverified =>
+      'Uusi kirja ei täsmännyt vanhaan, joten mitään ei muutettu.';
+
+  @override
+  String get epubSaveRefused =>
+      'Tätä kirjaa ei voi enää muokata, joten mitään ei muutettu.';
+
+  @override
+  String get epubSaveUnwritable =>
+      'Kirjaa ei voitu kirjoittaa: tilaa tai oikeuksia ei ole. Mitään ei '
+      'muutettu.';
+
+  @override
+  String get epubSaveStale =>
+      'Teksti muuttui muutoksia tarkistettaessa. Tarkista ne ja tallenna '
+      'uudelleen.';
+
+  @override
+  String epubSavedNotesFailed(int count) => count == 1
+      ? 'Kirja on tallennettu, mutta 1 muistiinpanoa ei voitu päivittää.'
+      : 'Kirja on tallennettu, mutta $count muistiinpanoa ei voitu päivittää.';
+
+  @override
+  String get epubSaveTryAgain => 'Yritä uudelleen';
+
   @override
   String get epubShowControlsHint => 'Näytä hallintapainikkeet';
   @override

@@ -20,6 +20,7 @@ import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/ui/action_sheet.dart';
 import 'package:niman/src/ui/attachment_bar.dart';
 import 'package:niman/src/ui/epub_book_sheet.dart';
+import 'package:niman/src/ui/epub_edit/epub_edit_host.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/file_tree_context.dart';
 import 'package:niman/src/ui/place_link_button.dart';
@@ -43,6 +44,7 @@ final class EpubBar extends StatelessWidget {
     this.onFind,
     this.onContents,
     this.onConvert,
+    this.edit,
     this.onGather,
     this.here,
     this.onAnnotate,
@@ -91,6 +93,10 @@ final class EpubBar extends StatelessWidget {
   /// Converts the book into notes (#1138); null while it is read, or
   /// where there is no library to convert it into.
   final VoidCallback? onConvert;
+
+  /// Edits the book's text (#1535): what it does, or why it cannot — it is
+  /// listed greyed with the reason; null leaves it out.
+  final EpubEditCommand? edit;
 
   /// Gathers the book's highlights and annotations (#1474); null while it is
   /// read, or outside a library.
@@ -289,6 +295,7 @@ final class EpubBar extends StatelessWidget {
         ],
         EpubBookAction.gather,
         EpubBookAction.convert,
+        if (edit != null) EpubBookAction.edit,
         if (supportsOpenInDefaultApp) EpubBookAction.openOutside,
       },
       enabled: {
@@ -299,8 +306,10 @@ final class EpubBar extends StatelessWidget {
         if (here != null) EpubBookAction.copyLink,
         if (onGather != null) EpubBookAction.gather,
         if (onConvert != null) EpubBookAction.convert,
+        if (edit?.run != null) EpubBookAction.edit,
         EpubBookAction.openOutside,
       },
+      reasons: {EpubBookAction.edit: ?edit?.reason},
       anchor: anchor,
     );
     if (action == null || !context.mounted) return;
@@ -320,6 +329,8 @@ final class EpubBar extends StatelessWidget {
         onGather?.call();
       case EpubBookAction.convert:
         onConvert?.call();
+      case EpubBookAction.edit:
+        edit?.run?.call();
       case EpubBookAction.openOutside:
         unawaited(openOutside(context, path: path, launcher: launcher));
     }

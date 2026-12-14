@@ -457,6 +457,430 @@ final class BulgarianStrings extends Strings {
   String get epubProgressShowChapter => 'Покажи напредъка в главата';
   @override
   String get epubMoreTooltip => 'Още за тази книга';
+
+  @override
+  String get epubEditAction => 'Редактиране на текста';
+
+  @override
+  String get epubEditFromHere => 'Редактиране оттук';
+
+  @override
+  String get epubEditBack => 'Обратно към четенето';
+
+  @override
+  String get epubEditPreviousChapter => 'Предишна глава';
+
+  @override
+  String get epubEditNextChapter => 'Следваща глава';
+
+  @override
+  String get epubEditChecking =>
+      'Проверява се дали тази книга може да се редактира…';
+
+  @override
+  String get epubEditNeedsLibrary =>
+      'Добавете книгата в библиотеката, за да я редактирате.';
+
+  @override
+  String get epubEditProtected =>
+      'Тази книга е защитена (DRM): не може да се редактира.';
+
+  @override
+  String get epubEditSigned =>
+      'Тази книга е подписана от издателя: промяна би нарушила подписа.';
+
+  @override
+  String get epubEditUnsupportedZip =>
+      'Файлът на тази книга е устроен по начин, който не позволява безопасно '
+      'презаписване.';
+
+  @override
+  String get epubEditNotABook => 'Този файл не е книга във формат EPUB.';
+
+  @override
+  String get epubEditUnreadable =>
+      'Тази книга не можа да бъде прочетена, за да се провери.';
+
+  @override
+  String epubEditLocked(String reason) => 'Само за четене: $reason';
+
+  @override
+  String epubEditChapterLocked(String reason) =>
+      'Тази глава не може да се редактира: $reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0
+      ? 'Няма промени'
+      : count == 1
+      ? '$count променен абзац'
+      : '$count променени абзаца';
+
+  @override
+  String get epubEditDraftKept => 'Чернова, запазена на това устройство';
+
+  @override
+  String epubEditStrip(int count) =>
+      count == 1 ? '$count абзац за запазване' : '$count абзаца за запазване';
+
+  @override
+  String get epubEditStripMerged =>
+      'Книгата е променена, след като сте написали тези промени. Те са '
+      'приложени отново там, където текстът съвпада.';
+
+  @override
+  String get epubEditContinue => 'Продължи редактирането';
+
+  @override
+  String get epubEditDiscard => 'Откажи';
+
+  @override
+  String get epubEditDiscardTitle => 'Да се откажат ли промените?';
+
+  @override
+  String get epubEditDiscardBody =>
+      'Незапазените промени в тази книга ще бъдат загубени. Това не може да '
+      'се отмени.';
+
+  @override
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? '$count от вашите абзаци не можа да бъде поставен в променената книга'
+      : '$count от вашите абзаци не можаха да бъдат поставени в променената '
+            'книга';
+
+  @override
+  String get epubEditShow => 'Покажи';
+
+  @override
+  String get epubEditUnplacedTitle =>
+      'Абзаци, които не можаха да бъдат поставени';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'Книгата е променена, след като сте написали тези абзаци. Те се пазят '
+      'тук, докато ги поставите там, където им е мястото, или ги отхвърлите.';
+
+  @override
+  String get epubEditCopy => 'Копирай';
+
+  @override
+  String get epubEditDismiss => 'Отхвърли';
+
+  @override
+  String get epubEditBookChanged =>
+      'Книгата е променена на диска, откакто е отворена. Чете се отново.';
+
+  @override
+  String get epubEditLoadFailed =>
+      'Тази глава не можа да бъде отворена за редактиране.';
+
+  @override
+  String epubEditEditorLabel(String chapter) => 'Редактиране: $chapter';
+
+  @override
+  String get epubEditLineBreak => 'Нов ред в абзаца';
+
+  @override
+  String get epubEditNewParagraph => 'Нов абзац';
+
+  @override
+  String get epubLockBytes =>
+      'текстът ѝ не може да се запише обратно байт по байт';
+
+  @override
+  String get epubLockNotXml => 'главата не е правилно оформена';
+
+  @override
+  String get epubLockNoBody => 'главата няма основна част';
+
+  @override
+  String get epubLockNotTraced =>
+      'мястото ѝ в книгата не можа да бъде намерено';
+
+  @override
+  String get epubLockSeveralElements =>
+      'състои се от няколко елемента на книгата';
+
+  @override
+  String get epubLockMergedCells => 'таблица със слети клетки';
+
+  @override
+  String get epubLockNestedTable => 'таблица в таблица';
+
+  @override
+  String get epubLockUnevenRows =>
+      'таблица, чиито редове имат различен брой клетки';
+
+  @override
+  String get epubLockSvg => 'векторна рисунка';
+
+  @override
+  String get epubLockFormula => 'формула';
+
+  @override
+  String get epubLockForeign =>
+      'съдържа елемент, който текстът не може да запази';
+
+  @override
+  String get epubLockMissingPicture => 'картина, която книгата няма';
+
+  @override
+  String get epubLockCode => 'код';
+
+  @override
+  String get epubLockTerm => 'термин от списък с определения';
+
+  @override
+  String get epubLockCallout => 'изнесен блок или диаграма';
+
+  @override
+  String get epubLockTextAfterList => 'думи след вложен списък';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'HTML блок';
+
+  @override
+  String get epubLockLinkDefinition => 'дефиниция на връзка';
+
+  @override
+  String get epubLockColumns => 'колони';
+
+  @override
+  String get epubLockAppBlock => 'блок, който книгата не може да съдържа';
+
+  @override
+  String get epubLockContents => 'съдържанието на книгата';
+
+  @override
+  String epubFailNotStorable(String what) =>
+      'Книгата не може да съхрани това: $what.';
+
+  @override
+  String get epubFailNoteAdded =>
+      'Не може да се добави бележка под линия: бележките под линия на една '
+      'глава принадлежат на цялата книга.';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'Текстът на бележка под линия беше премахнат, докато главата още я '
+      'цитира.';
+
+  @override
+  String get epubFailDanglingNote =>
+      'Има препратка към бележка под линия, която не съществува.';
+
+  @override
+  String get epubFailTableColumns =>
+      'Колоните на таблица не могат да се добавят или премахват.';
+
+  @override
+  String get epubFailTableAlignment =>
+      'На колоните на таблица не може да се зададе подравняване.';
+
+  @override
+  String get epubFailTaskBox =>
+      'Не може да се добави или премахне отметка от елемент на списък.';
+
+  @override
+  String get epubFailKindChange => 'Блокът не може да стане блок от този вид.';
+
+  @override
+  String get epubFailNoPlace => 'В главата няма място за този блок.';
+
+  @override
+  String get epubFailFormatting =>
+      'Форматирането на този абзац не може да се променя.';
+
+  @override
+  String get epubFailRunsMerge =>
+      'Ако това се премахне, текстът от двете му страни ще се слее в един '
+      'абзац.';
+
+  @override
+  String get epubFailItemShape =>
+      'Елемент на списък или бележка под линия може да съдържа само един блок.';
+
+  @override
+  String get epubFailEmptyChapter => 'В главата не би останал текст.';
+
+  @override
+  String get epubFailUnreadable =>
+      'Блок от книгата не можа да бъде прочетен безопасно.';
+
+  @override
+  String get epubFailMismatch =>
+      'Главата не би се прочела обратно така, както е написана.';
+
+  @override
+  String get epubFailMalformed => 'Главата не би била правилно оформена.';
+
+  @override
+  String get epubEditElsewhere => 'Тази книга се редактира на друго място.';
+
+  @override
+  String epubReviewTitleIn(int count, String book) => count == 1
+      ? '1 променен абзац в „$book“'
+      : '$count променени абзаца в „$book“';
+
+  @override
+  String get epubReviewWorking => 'Прочитат се вашите промени…';
+
+  @override
+  String get epubReviewKindChanged => 'Променено';
+
+  @override
+  String get epubReviewKindReformatted => 'Променено форматиране';
+
+  @override
+  String get epubReviewKindAdded => 'Добавено';
+
+  @override
+  String get epubReviewKindRemoved => 'Премахнато';
+
+  @override
+  String get epubReviewKindMoved => 'Преместено';
+
+  @override
+  String get epubReviewBefore => 'Преди';
+
+  @override
+  String get epubReviewAfter => 'След';
+
+  @override
+  String get epubReviewUndo => 'Отмени тази промяна';
+
+  @override
+  String epubReviewHintFollow(int count) => count == 1
+      ? '1 отметка във вашите бележки се обновява'
+      : '$count отметки във вашите бележки се обновяват';
+
+  @override
+  String epubReviewHintLost(int count) => count == 1
+      ? '1 отметка остава в бележката си, но в книгата вече няма място за нея'
+      : '$count отметки остават в бележките си, но в книгата вече няма място '
+            'за тях';
+
+  @override
+  String epubReviewHighlights(int count) => count == 1
+      ? '1 открояване следва текста'
+      : '$count открояния следват текста';
+
+  @override
+  String epubReviewAnnotations(int count) => count == 1
+      ? '1 анотация следва текста'
+      : '$count анотации следват текста';
+
+  @override
+  String epubReviewLinks(int count) => count == 1
+      ? '1 връзка към тази книга се обновява'
+      : '$count връзки към тази книга се обновяват';
+
+  @override
+  String epubReviewLost(int count) => count == 1
+      ? '1 откъс вече няма място в книгата. Откроеното остава в бележката.'
+      : '$count откъса вече нямат място в книгата. Откроеното остава в '
+            'бележките.';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: „$quote“';
+
+  @override
+  String epubReviewQuotesKept(int count) => count == 1
+      ? '1 цитат, който сте променили в бележките си, е оставен непроменен.'
+      : '$count цитата, които сте променили в бележките си, са оставени '
+            'непроменени.';
+
+  @override
+  String epubReviewUnread(int count) => count == 1
+      ? '1 бележка не можа да бъде прочетена. Опитва се отново при запазване.'
+      : '$count бележки не можаха да бъдат прочетени. Опитват се отново при '
+            'запазване.';
+
+  @override
+  String get epubReviewTrash =>
+      'Книгата във вида, в който беше, отива в коша, откъдето можете да я '
+      'възстановите.';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'Синхронизацията ще изпрати целия файл отново ($size).';
+
+  @override
+  String get epubReviewNoTrash =>
+      'Кошът е изключен: няма начин да се върнете към книгата във вида, в '
+      'който беше.';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'Запази без връщане назад';
+
+  @override
+  String get epubReviewCannot => 'Този абзац не може да бъде записан';
+
+  @override
+  String get epubReviewGoTo => 'Към абзаца';
+
+  @override
+  String get epubReviewSave => 'Запази в книгата';
+
+  @override
+  String get epubReviewDiscardAll => 'Откажи всички';
+
+  @override
+  String get epubReviewKeepWriting => 'Продължи писането';
+
+  @override
+  String get epubReviewUnplacedNote => 'Не е поставен: остава в черновата ви';
+
+  @override
+  String get epubReviewEmpty => 'Няма какво да се запази.';
+
+  @override
+  String get epubReviewBroken => 'Промените не можаха да бъдат прегледани.';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'Книгата е променена на диска. Върнете се в редактора: книгата ще бъде '
+      'прочетена отново.';
+
+  @override
+  String get epubSaving => 'Запазване…';
+
+  @override
+  String get epubSaved => 'Запазено в книгата.';
+
+  @override
+  String get epubSaveChanged =>
+      'Книгата е променена на диска, докато сте писали. Промените ви са '
+      'приложени към новия ѝ текст: прегледайте ги и запазете отново.';
+
+  @override
+  String get epubSaveUnverified =>
+      'Новата книга не съвпадна със старата, затова нищо не е променено.';
+
+  @override
+  String get epubSaveRefused =>
+      'Тази книга вече не може да се редактира, затова нищо не е променено.';
+
+  @override
+  String get epubSaveUnwritable =>
+      'Книгата не можа да бъде записана: няма място или права. Нищо не е '
+      'променено.';
+
+  @override
+  String get epubSaveStale =>
+      'Текстът се промени, докато промените се проверяваха. Прегледайте ги и '
+      'запазете отново.';
+
+  @override
+  String epubSavedNotesFailed(int count) => count == 1
+      ? 'Книгата е запазена, но 1 бележка не можа да бъде обновена.'
+      : 'Книгата е запазена, но $count бележки не можаха да бъдат обновени.';
+
+  @override
+  String get epubSaveTryAgain => 'Опитай отново';
+
   @override
   String get epubShowControlsHint => 'Покажи контролите';
   @override

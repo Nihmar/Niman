@@ -439,6 +439,413 @@ final class HindiStrings extends Strings {
   String get epubProgressShowChapter => 'अध्याय में प्रगति दिखाएँ';
   @override
   String get epubMoreTooltip => 'इस पुस्तक के लिए और';
+
+  @override
+  String get epubEditAction => 'टेक्स्ट संपादित करें';
+
+  @override
+  String get epubEditFromHere => 'यहाँ से संपादित करें';
+
+  @override
+  String get epubEditBack => 'पढ़ने पर लौटें';
+
+  @override
+  String get epubEditPreviousChapter => 'पिछला अध्याय';
+
+  @override
+  String get epubEditNextChapter => 'अगला अध्याय';
+
+  @override
+  String get epubEditChecking =>
+      'जाँचा जा रहा है कि यह किताब संपादित की जा सकती है या नहीं…';
+
+  @override
+  String get epubEditNeedsLibrary =>
+      'किताब को संपादित करने के लिए उसे लाइब्रेरी में जोड़ें।';
+
+  @override
+  String get epubEditProtected =>
+      'यह किताब सुरक्षित (DRM) है: इसे संपादित नहीं किया जा सकता।';
+
+  @override
+  String get epubEditSigned =>
+      'यह किताब प्रकाशक द्वारा हस्ताक्षरित है: कोई बदलाव हस्ताक्षर को तोड़ '
+      'देगा।';
+
+  @override
+  String get epubEditUnsupportedZip =>
+      'इस किताब की फ़ाइल इस तरह बनी है कि उसे सुरक्षित रूप से दोबारा नहीं '
+      'लिखा जा सकता।';
+
+  @override
+  String get epubEditNotABook => 'यह फ़ाइल EPUB किताब नहीं है।';
+
+  @override
+  String get epubEditUnreadable => 'जाँच के लिए यह किताब पढ़ी नहीं जा सकी।';
+
+  @override
+  String epubEditLocked(String reason) => 'केवल पढ़ने के लिए: $reason';
+
+  @override
+  String epubEditChapterLocked(String reason) =>
+      'इस अध्याय को संपादित नहीं किया जा सकता: $reason';
+
+  @override
+  String epubEditChanged(int count) => count == 0
+      ? 'कोई बदलाव नहीं'
+      : count == 1
+      ? '1 अनुच्छेद बदला'
+      : '$count अनुच्छेद बदले';
+
+  @override
+  String get epubEditDraftKept => 'ड्राफ़्ट इस डिवाइस पर रखा गया है';
+
+  @override
+  String epubEditStrip(int count) => '$count अनुच्छेद सहेजना बाकी';
+
+  @override
+  String get epubEditStripMerged =>
+      'आपके ये बदलाव लिखने के बाद किताब बदल गई। जहाँ पाठ वही था, वहाँ इन्हें '
+      'फिर से लागू कर दिया गया।';
+
+  @override
+  String get epubEditContinue => 'संपादन जारी रखें';
+
+  @override
+  String get epubEditDiscard => 'छोड़ें';
+
+  @override
+  String get epubEditDiscardTitle => 'बदलाव छोड़ दें?';
+
+  @override
+  String get epubEditDiscardBody =>
+      'इस किताब के जो बदलाव सहेजे नहीं गए हैं, वे खो जाएँगे। इसे पूर्ववत नहीं '
+      'किया जा सकता।';
+
+  @override
+  String epubEditUnplacedBanner(int count) => count == 1
+      ? 'आपका 1 अनुच्छेद बदली हुई किताब में नहीं रखा जा सका'
+      : 'आपके $count अनुच्छेद बदली हुई किताब में नहीं रखे जा सके';
+
+  @override
+  String get epubEditShow => 'दिखाएँ';
+
+  @override
+  String get epubEditUnplacedTitle => 'जो अनुच्छेद रखे नहीं जा सके';
+
+  @override
+  String get epubEditUnplacedBody =>
+      'इन्हें लिखने के बाद किताब बदल गई। ये यहाँ तब तक रखे रहेंगे, जब तक आप '
+      'इन्हें सही जगह नहीं रख देते या हटा नहीं देते।';
+
+  @override
+  String get epubEditCopy => 'कॉपी करें';
+
+  @override
+  String get epubEditDismiss => 'हटाएँ';
+
+  @override
+  String get epubEditBookChanged =>
+      'खुलने के बाद डिस्क पर किताब बदल गई। इसे फिर से पढ़ा जा रहा है।';
+
+  @override
+  String get epubEditLoadFailed =>
+      'इस अध्याय को संपादन के लिए खोला नहीं जा सका।';
+
+  @override
+  String epubEditEditorLabel(String chapter) => '$chapter संपादित हो रहा है';
+
+  @override
+  String get epubEditLineBreak => 'अनुच्छेद में पंक्ति विराम';
+
+  @override
+  String get epubEditNewParagraph => 'नया अनुच्छेद';
+
+  @override
+  String get epubLockBytes => 'इसका पाठ बाइट-दर-बाइट वापस नहीं लिखा जा सकता';
+
+  @override
+  String get epubLockNotXml => 'अध्याय सही ढंग से बना नहीं है';
+
+  @override
+  String get epubLockNoBody => 'अध्याय में मुख्य भाग नहीं है';
+
+  @override
+  String get epubLockNotTraced => 'किताब में इसकी जगह नहीं मिली';
+
+  @override
+  String get epubLockSeveralElements => 'यह किताब के कई तत्वों से बना है';
+
+  @override
+  String get epubLockMergedCells => 'मिली हुई कोशिकाओं वाली तालिका';
+
+  @override
+  String get epubLockNestedTable => 'तालिका के भीतर तालिका';
+
+  @override
+  String get epubLockUnevenRows =>
+      'ऐसी तालिका जिसकी पंक्तियों में कोशिकाओं की संख्या अलग-अलग है';
+
+  @override
+  String get epubLockSvg => 'वेक्टर चित्र';
+
+  @override
+  String get epubLockFormula => 'सूत्र';
+
+  @override
+  String get epubLockForeign => 'इसमें ऐसा तत्व है जिसे पाठ नहीं रख सकता';
+
+  @override
+  String get epubLockMissingPicture => 'ऐसी तस्वीर जो किताब में नहीं है';
+
+  @override
+  String get epubLockCode => 'कोड';
+
+  @override
+  String get epubLockTerm => 'परिभाषा सूची का एक शब्द';
+
+  @override
+  String get epubLockCallout => 'कॉलआउट या आरेख';
+
+  @override
+  String get epubLockTextAfterList => 'नेस्टेड सूची के बाद के शब्द';
+
+  @override
+  String get epubLockFrontMatter => 'frontmatter';
+
+  @override
+  String get epubLockHtmlBlock => 'HTML ब्लॉक';
+
+  @override
+  String get epubLockLinkDefinition => 'लिंक परिभाषा';
+
+  @override
+  String get epubLockColumns => 'कॉलम';
+
+  @override
+  String get epubLockAppBlock => 'ऐसा ब्लॉक जिसे किताब नहीं रख सकती';
+
+  @override
+  String get epubLockContents => 'किताब की विषय-सूची';
+
+  @override
+  String epubFailNotStorable(String what) => 'किताब इसे सहेज नहीं सकती: $what।';
+
+  @override
+  String get epubFailNoteAdded =>
+      'फ़ुटनोट नहीं जोड़ा जा सकता: किसी अध्याय के फ़ुटनोट पूरी किताब के होते '
+      'हैं।';
+
+  @override
+  String get epubFailNoteStillCited =>
+      'किसी फ़ुटनोट का पाठ हटा दिया गया, जबकि अध्याय अब भी उसका हवाला देता है।';
+
+  @override
+  String get epubFailDanglingNote =>
+      'ऐसे फ़ुटनोट का संदर्भ है जो मौजूद नहीं है।';
+
+  @override
+  String get epubFailTableColumns =>
+      'तालिका के कॉलम जोड़े या हटाए नहीं जा सकते।';
+
+  @override
+  String get epubFailTableAlignment =>
+      'तालिका के कॉलम में संरेखण नहीं दिया जा सकता।';
+
+  @override
+  String get epubFailTaskBox =>
+      'सूची की किसी प्रविष्टि में चेकबॉक्स जोड़ा या हटाया नहीं जा सकता।';
+
+  @override
+  String get epubFailKindChange =>
+      'किसी ब्लॉक को इस प्रकार का ब्लॉक नहीं बनाया जा सकता।';
+
+  @override
+  String get epubFailNoPlace => 'अध्याय में इस ब्लॉक के लिए कोई जगह नहीं है।';
+
+  @override
+  String get epubFailFormatting => 'इस अनुच्छेद का फ़ॉर्मैट नहीं बदला जा सकता।';
+
+  @override
+  String get epubFailRunsMerge =>
+      'इसे हटाने से इसके दोनों ओर का पाठ एक अनुच्छेद में मिल जाएगा।';
+
+  @override
+  String get epubFailItemShape =>
+      'सूची की एक प्रविष्टि या एक फ़ुटनोट में केवल एक ब्लॉक हो सकता है।';
+
+  @override
+  String get epubFailEmptyChapter => 'अध्याय में कोई पाठ नहीं बचेगा।';
+
+  @override
+  String get epubFailUnreadable =>
+      'किताब के एक ब्लॉक को सुरक्षित रूप से पढ़ा नहीं जा सका।';
+
+  @override
+  String get epubFailMismatch =>
+      'अध्याय वैसा वापस नहीं पढ़ा जाएगा जैसा लिखा गया था।';
+
+  @override
+  String get epubFailMalformed => 'अध्याय सही ढंग से बना नहीं होगा।';
+
+  @override
+  String get epubEditElsewhere => 'यह किताब किसी दूसरी जगह संपादित हो रही है।';
+
+  @override
+  String epubReviewTitleIn(int count, String book) => count == 1
+      ? '“$book” में 1 अनुच्छेद बदला'
+      : '“$book” में $count अनुच्छेद बदले';
+
+  @override
+  String get epubReviewWorking => 'आपके बदलाव पढ़े जा रहे हैं…';
+
+  @override
+  String get epubReviewKindChanged => 'बदला गया';
+
+  @override
+  String get epubReviewKindReformatted => 'फ़ॉर्मैट बदला गया';
+
+  @override
+  String get epubReviewKindAdded => 'जोड़ा गया';
+
+  @override
+  String get epubReviewKindRemoved => 'हटाया गया';
+
+  @override
+  String get epubReviewKindMoved => 'ले जाया गया';
+
+  @override
+  String get epubReviewBefore => 'पहले';
+
+  @override
+  String get epubReviewAfter => 'बाद में';
+
+  @override
+  String get epubReviewUndo => 'यह बदलाव पूर्ववत करें';
+
+  @override
+  String epubReviewHintFollow(int count) => count == 1
+      ? 'आपके नोट्स का 1 निशान अपडेट होता है'
+      : 'आपके नोट्स के $count निशान अपडेट होते हैं';
+
+  @override
+  String epubReviewHintLost(int count) => count == 1
+      ? '1 निशान अपने नोट में रहता है, किताब में उसके लिए जगह नहीं बची'
+      : '$count निशान अपने नोट्स में रहते हैं, किताब में उनके लिए जगह नहीं बची';
+
+  @override
+  String epubReviewHighlights(int count) => count == 1
+      ? '1 हाइलाइट पाठ के साथ चलता है'
+      : '$count हाइलाइट पाठ के साथ चलते हैं';
+
+  @override
+  String epubReviewAnnotations(int count) => count == 1
+      ? '1 एनोटेशन पाठ के साथ चलता है'
+      : '$count एनोटेशन पाठ के साथ चलते हैं';
+
+  @override
+  String epubReviewLinks(int count) => count == 1
+      ? 'इस किताब का 1 लिंक अपडेट होता है'
+      : 'इस किताब के $count लिंक अपडेट होते हैं';
+
+  @override
+  String epubReviewLost(int count) => count == 1
+      ? '1 अंश के लिए किताब में अब जगह नहीं है। उसका हाइलाइट नोट में रहता है।'
+      : '$count अंशों के लिए किताब में अब जगह नहीं है। उनके हाइलाइट नोट्स में '
+            'रहते हैं।';
+
+  @override
+  String epubReviewLostItem(String note, String quote) => '$note: “$quote”';
+
+  @override
+  String epubReviewQuotesKept(int count) => count == 1
+      ? 'आपके नोट्स में बदला गया 1 उद्धरण जैसा है वैसा छोड़ा जाता है।'
+      : 'आपके नोट्स में बदले गए $count उद्धरण जैसे हैं वैसे छोड़े जाते हैं।';
+
+  @override
+  String epubReviewUnread(int count) => count == 1
+      ? '1 नोट पढ़ा नहीं जा सका। सहेजते समय दोबारा कोशिश की जाएगी।'
+      : '$count नोट्स पढ़े नहीं जा सके। सहेजते समय दोबारा कोशिश की जाएगी।';
+
+  @override
+  String get epubReviewTrash =>
+      'किताब जैसी थी वैसी ट्रैश में जाती है, जहाँ से आप उसे बहाल कर सकते हैं।';
+
+  @override
+  String epubReviewSyncSize(String size) =>
+      'सिंक पूरी फ़ाइल फिर से भेजेगा ($size)।';
+
+  @override
+  String get epubReviewNoTrash =>
+      'ट्रैश बंद है: किताब को पहले जैसी करने का कोई रास्ता नहीं होगा।';
+
+  @override
+  String get epubReviewNoTrashConfirm => 'बिना वापसी के सहेजें';
+
+  @override
+  String get epubReviewCannot => 'यह अनुच्छेद लिखा नहीं जा सकता';
+
+  @override
+  String get epubReviewGoTo => 'अनुच्छेद पर जाएँ';
+
+  @override
+  String get epubReviewSave => 'किताब में सहेजें';
+
+  @override
+  String get epubReviewDiscardAll => 'सब छोड़ें';
+
+  @override
+  String get epubReviewKeepWriting => 'लिखते रहें';
+
+  @override
+  String get epubReviewUnplacedNote =>
+      'रखा नहीं गया: यह आपके ड्राफ़्ट में रहता है';
+
+  @override
+  String get epubReviewEmpty => 'सहेजने के लिए कुछ नहीं है।';
+
+  @override
+  String get epubReviewBroken => 'बदलावों की समीक्षा नहीं हो सकी।';
+
+  @override
+  String get epubReviewBrokenChanged =>
+      'डिस्क पर किताब बदल गई। संपादक पर लौटें: किताब फिर से पढ़ी जाएगी।';
+
+  @override
+  String get epubSaving => 'सहेजा जा रहा है…';
+
+  @override
+  String get epubSaved => 'किताब में सहेजा गया।';
+
+  @override
+  String get epubSaveChanged =>
+      'आपके लिखते समय डिस्क पर किताब बदल गई। आपके बदलाव उसके नए पाठ पर लागू '
+      'कर दिए गए: उन्हें देख लें और फिर से सहेजें।';
+
+  @override
+  String get epubSaveUnverified =>
+      'नई किताब पुरानी से मेल नहीं खाई, इसलिए कुछ नहीं बदला।';
+
+  @override
+  String get epubSaveRefused =>
+      'यह किताब अब संपादित नहीं की जा सकती, इसलिए कुछ नहीं बदला।';
+
+  @override
+  String get epubSaveUnwritable =>
+      'किताब लिखी नहीं जा सकी: जगह या अनुमति नहीं है। कुछ नहीं बदला।';
+
+  @override
+  String get epubSaveStale =>
+      'बदलावों की जाँच के दौरान पाठ बदल गया। उन्हें देख लें और फिर से सहेजें।';
+
+  @override
+  String epubSavedNotesFailed(int count) => count == 1
+      ? 'किताब सहेज ली गई, लेकिन 1 नोट अपडेट नहीं हो सका।'
+      : 'किताब सहेज ली गई, लेकिन $count नोट्स अपडेट नहीं हो सके।';
+
+  @override
+  String get epubSaveTryAgain => 'फिर कोशिश करें';
+
   @override
   String get epubShowControlsHint => 'नियंत्रण दिखाएँ';
   @override

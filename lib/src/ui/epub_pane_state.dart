@@ -22,12 +22,12 @@ import 'package:niman/src/reading/reading_tracker.dart';
 import 'package:niman/src/ui/annotation_mark_chooser.dart';
 import 'package:niman/src/ui/app_shortcuts.dart';
 import 'package:niman/src/ui/attachment_unreadable.dart';
-import 'package:niman/src/ui/dictionary_look_up_action.dart';
-import 'package:niman/src/ui/dictionary_lookup_flow.dart';
+import 'package:niman/src/ui/device_shape.dart';
 import 'package:niman/src/ui/epub_bar.dart';
 import 'package:niman/src/ui/epub_chrome.dart';
 import 'package:niman/src/ui/epub_contents_sheet.dart';
 import 'package:niman/src/ui/epub_controls.dart';
+import 'package:niman/src/ui/epub_edit/epub_edit_host.dart';
 import 'package:niman/src/ui/epub_find.dart';
 import 'package:niman/src/ui/epub_find_results.dart';
 import 'package:niman/src/ui/epub_line_keeper.dart';
@@ -37,16 +37,14 @@ import 'package:niman/src/ui/epub_places.dart';
 import 'package:niman/src/ui/epub_progress_line.dart';
 import 'package:niman/src/ui/epub_read_aloud_engine.dart';
 import 'package:niman/src/ui/epub_read_aloud_host.dart';
+import 'package:niman/src/ui/epub_selection_actions.dart';
 import 'package:niman/src/ui/epub_status_line.dart';
 import 'package:niman/src/ui/epub_text_zoom.dart';
 import 'package:niman/src/ui/epub_theme.dart';
 import 'package:niman/src/ui/file_marks.dart';
 import 'package:niman/src/ui/gather_groups.dart';
 import 'package:niman/src/ui/gather_highlights.dart';
-import 'package:niman/src/ui/highlight_menu.dart';
-import 'package:niman/src/ui/place_link_button.dart';
 import 'package:niman/src/ui/reader_find_bar.dart';
-import 'package:niman/src/ui/strings.dart';
 
 /// The pane's state, so a test can ask what it shows.
 final class EpubPaneState extends State<EpubPane> {
@@ -87,6 +85,9 @@ final class EpubPaneState extends State<EpubPane> {
 
   late ReadingTracker _reading;
 
+  /// Whether the book is read again, to keep its place.
+  bool _kept = false;
+
   /// The book's marks, while it is in a library that has them.
   FileMarks? _marks;
 
@@ -122,8 +123,25 @@ final class EpubPaneState extends State<EpubPane> {
   /// the book's top, so coming or going it moves the text.
   bool _status = false;
 
+  /// The editing of the book's text (#1535).
+  late final EpubEditHost _edit = EpubEditHost(
+    pane: () => widget,
+    controls: _controls,
+    phone: () => isPhone(context),
+    showPlace: _showChapterLine,
+    reread: () {
+      _kept = true;
+      return _open();
+    },
+    topLine: () => _readKey.currentState?.topAnchor?.line ?? 0,
+    holdReading: () => _reading.flush(),
+  );
+
   /// What the pane does with the controls and the screen, so a test can ask.
   EpubControls get controls => _controls;
+
+  /// The editing of the book's text, so a test can ask (#1535).
+  EpubEditHost get edit => _edit;
 
   /// Whether the book is read in full screen, the system's bars gone.
   bool get fullScreen => _controls.immersive;
@@ -136,9 +154,25 @@ final class EpubPaneState extends State<EpubPane> {
       ..follow(widget.fullScreen)
       ..addListener(_onControls);
     EpubLooks.revision.addListener(_onLook);
+    _edit
+      ..addListener(_onEdit)
+      ..follow(widget.fileChanges);
     _status = _withStatus;
     _keeper.attach();
     unawaited(_open());
+  }
+
+  void _onEdit() {
+    if (mounted) setState(() {});
+  }
+
+  /// The reader goes to [line] of the chapter [file]: where the editing left
+  /// off.
+  void _showChapterLine(String file, int line) {
+    final document = _document;
+    if (document != null) {
+      _show(document, EpubLocation(chapter: file, line: line));
+    }
   }
 
   /// Follows the controls and the shell's word on the screen: this pane's
@@ -184,6 +218,9 @@ final class EpubPaneState extends State<EpubPane> {
       _controls.follow(widget.fullScreen);
       _onControls();
     }
+    if (oldWidget.fileChanges != widget.fileChanges) {
+      _edit.follow(widget.fileChanges);
+    }
     if (oldWidget.path == widget.path) {
       final anchor = widget.anchor;
       final document = _document;
@@ -202,6 +239,7 @@ final class EpubPaneState extends State<EpubPane> {
     // The build that follows shows the spinner until the new book is read.
     _document = null;
     _buffer = null;
+    _edit.reset();
     _dropProgress();
     _dropAloud();
     _dropFind();
@@ -214,6 +252,9 @@ final class EpubPaneState extends State<EpubPane> {
     _keeper.detach();
     EpubLooks.revision.removeListener(_onLook);
     _controls.removeListener(_onControls);
+    _edit
+      ..removeListener(_onEdit)
+      ..dispose();
     // A book closed in full screen takes the window out with it.
     _controls
       ..release()
@@ -244,6 +285,7 @@ final class EpubPaneState extends State<EpubPane> {
       if (!mounted || open != _opens) return;
       setState(() {
         _document = document;
+        _edit.attach(document);
         _buffer = SourceBuffer.fromText(document.markdown);
         _dropProgress();
         final progress = _progress = document.progress();
@@ -269,11 +311,13 @@ final class EpubPaneState extends State<EpubPane> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || open != _opens) return;
         _anchorTaken = widget.anchor;
-        final place = [_linked(), saved].firstWhere(
+        // A book read again keeps its place, not the link it was opened by.
+        final place = [if (!_kept) _linked(), saved].firstWhere(
           (place) => place != null && _show(document, place),
           orElse: () => null,
         );
         reading.placed(place);
+        _kept = false;
         _followProgress();
       });
     } on Object catch (error) {
@@ -488,65 +532,17 @@ final class EpubPaneState extends State<EpubPane> {
     if (annotation != null) widget.onAnnotate?.call(annotation);
   }
 
-  /// What a selection of the book offers: looking it up — first, where a
-  /// phone keeps it in sight (#1383) — reading aloud from it (#1276),
-  /// highlighting it (#626), annotating it and a link to it, in a library;
-  /// copying it, anywhere.
-  List<ReadSelectionAction> _selectionActions() => [
-    lookUpReadAction(
-      context,
-      surface: DictionarySurface.book,
-      language: _document?.language,
-      annotate: _annotatesWithDefinition,
-    ),
-    if (_aloud != null)
-      ReadSelectionAction(
-        label: AppStrings.readAloudFromHere,
-        onPressed: (selection) => _readAloudFrom(selection.line),
-      ),
-    if (widget.positions != null && widget.marks != null)
-      ReadSelectionAction(
-        label: AppStrings.highlightAction,
-        onPressed: (selection) {
-          final source = widget.marks;
-          final annotation = _places.selectionAnnotation(selection);
-          if (source == null || annotation == null) return;
-          final following = _marks;
-          unawaited(
-            highlightPassage(
-              context,
-              source,
-              annotation,
-            ).then((_) => following?.refresh()),
-          );
-        },
-      ),
-    if (widget.positions != null && widget.onAnnotate != null)
-      ReadSelectionAction(
-        label: AppStrings.annotateAction,
-        onPressed: (selection) =>
-            _annotate(_places.selectionAnnotation(selection)),
-      ),
-    if (widget.positions != null)
-      ReadSelectionAction(
-        label: AppStrings.copyPlaceLink,
-        onPressed: (selection) {
-          final at = _places.selected(selection);
-          if (at != null) {
-            unawaited(copyPlaceLink(context, at, widget.linkType));
-          }
-        },
-      ),
-  ];
-
-  /// What annotates [selection] with a definition (#1383), where the book
-  /// is in a library that annotates; null elsewhere.
-  DictionaryAnnotate? _annotatesWithDefinition(ReadSelection selection) {
-    if (widget.positions == null || widget.onAnnotate == null) return null;
-    final annotation = _places.selectionAnnotation(selection);
-    if (annotation == null) return null;
-    return (definition) async => _annotate(annotation.withComment(definition));
-  }
+  /// What a selection of the book offers ([epubSelectionActions]).
+  List<ReadSelectionAction> _selectionActions() => epubSelectionActions(
+    context: context,
+    pane: widget,
+    document: _document,
+    places: _places,
+    marks: _marks,
+    readAloud: _aloud == null ? null : _readAloudFrom,
+    edit: _edit.selectionAction(),
+    annotate: _annotate,
+  );
 
   /// The zoom of the books' text, while the pane has a size to keep.
   EpubTextZoom? get _zoom => switch (widget.onTextScale) {
@@ -604,68 +600,72 @@ final class EpubPaneState extends State<EpubPane> {
     final status = _withStatus
         ? EpubStatusLine(clock: look.showClock, battery: look.showBattery)
         : null;
-    return ColoredBox(
-      color: Theme.of(context).colorScheme.surface,
-      child: EpubChrome(
-        book: _failed
-            ? const AttachmentUnreadable()
-            : document == null || buffer == null
-            ? const Center(child: CircularProgressIndicator())
-            : _book(context, document, buffer),
-        row: EpubBar(
-          path: widget.path,
-          launcher: widget.launcher,
-          linkType: widget.linkType,
-          title: document?.title,
-          onEditLook: widget.onEditLook,
-          onFind: _find == null ? null : _openFind,
-          onContents: document == null || document.contents.isEmpty
-              ? null
-              : (anchor) => unawaited(_showContents(anchor)),
-          onConvert: document == null ? null : widget.onConvert,
-          onGather:
-              document == null ||
-                  widget.positions == null ||
-                  widget.marks == null
-              ? null
-              : () => unawaited(_gather(document)),
-          here: document == null || widget.positions == null
-              ? null
-              : () => _places.here(),
-          onAnnotate:
-              document == null ||
-                  widget.positions == null ||
-                  widget.onAnnotate == null
-              ? null
-              : () => _annotate(_places.annotationHere()),
-          fullScreen: _controls.immersive,
-          onFullScreen: _controls.canTakeScreen
-              ? _controls.toggleFullScreen
+    return _edit.wrap(
+      ColoredBox(
+        color: Theme.of(context).colorScheme.surface,
+        child: EpubChrome(
+          book: _failed
+              ? const AttachmentUnreadable()
+              : document == null || buffer == null
+              ? const Center(child: CircularProgressIndicator())
+              : _book(context, document, buffer),
+          row: EpubBar(
+            path: widget.path,
+            launcher: widget.launcher,
+            linkType: widget.linkType,
+            title: document?.title,
+            onEditLook: widget.onEditLook,
+            onFind: _find == null ? null : _openFind,
+            onContents: document == null || document.contents.isEmpty
+                ? null
+                : (anchor) => unawaited(_showContents(anchor)),
+            onConvert: document == null ? null : widget.onConvert,
+            edit: _edit.command,
+            onGather:
+                document == null ||
+                    widget.positions == null ||
+                    widget.marks == null
+                ? null
+                : () => unawaited(_gather(document)),
+            here: document == null || widget.positions == null
+                ? null
+                : () => _places.here(),
+            onAnnotate:
+                document == null ||
+                    widget.positions == null ||
+                    widget.onAnnotate == null
+                ? null
+                : () => _annotate(_places.annotationHere()),
+            fullScreen: _controls.immersive,
+            onFullScreen: _controls.canTakeScreen
+                ? _controls.toggleFullScreen
+                : null,
+            progress: _progressLine,
+            readsAloud: _engine != null,
+            onReadAloud: _aloud == null
+                ? null
+                : () => _readAloudFrom(_places.topLine() ?? 0),
+          ),
+          find: _finding && _find != null
+              ? ReaderFindBar(
+                  source: _find!,
+                  onClose: _closeFind,
+                  onList: () => unawaited(_showFindResults()),
+                )
               : null,
-          progress: _progressLine,
-          readsAloud: _engine != null,
-          onReadAloud: _aloud == null
-              ? null
-              : () => _readAloudFrom(_places.topLine() ?? 0),
+          hairline: _progressLine?.call(shape: EpubProgressShape.hairline),
+          player: switch (_aloud) {
+            final aloud? when aloud.active => aloud.bar(context),
+            _ => null,
+          },
+          shown: _controls.shown,
+          floating: _controls.floating,
+          status: status,
+          inOverlay: _controls.holdsScreen,
+          onScroll: _controls.scrolled,
+          onPointer: _controls.pointer,
+          strip: _edit.strip(),
         ),
-        find: _finding && _find != null
-            ? ReaderFindBar(
-                source: _find!,
-                onClose: _closeFind,
-                onList: () => unawaited(_showFindResults()),
-              )
-            : null,
-        hairline: _progressLine?.call(shape: EpubProgressShape.hairline),
-        player: switch (_aloud) {
-          final aloud? when aloud.active => aloud.bar(context),
-          _ => null,
-        },
-        shown: _controls.shown,
-        floating: _controls.floating,
-        status: status,
-        inOverlay: _controls.holdsScreen,
-        onScroll: _controls.scrolled,
-        onPointer: _controls.pointer,
       ),
     );
   }

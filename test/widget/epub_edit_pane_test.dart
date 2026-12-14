@@ -1,0 +1,363 @@
+// A book of a library is edited in its pane (#1535): the command in the
+// book's sheet, greyed with its reason where the book cannot be edited, the
+// editor over the reader with Read | Edit, Edit from here and the caret's
+// place, the locked blocks, several chapters, and the draft across a restart.
+//
+// XHTML is written in pieces, and a space between two would be a word
+// of the book: its literals run on without one.
+// ignore_for_file: missing_whitespace_between_adjacent_strings
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/epub/draft/epub_drafts.dart';
+import 'package:niman/src/epub/epub_looks.dart';
+import 'package:niman/src/reading/outside_books.dart';
+import 'package:niman/src/reading/outside_place.dart';
+import 'package:niman/src/reading/reading_positions.dart';
+import 'package:niman/src/ui/epub_edit/epub_editor.dart';
+import 'package:niman/src/ui/epub_pane.dart';
+import 'package:niman/src/ui/epub_read_aloud_engine.dart';
+import 'package:niman/src/ui/strings.dart';
+import 'package:path/path.dart' as p;
+
+import '../fakes/epub_builder.dart';
+
+/// A few frames, in place of `pumpAndSettle`: the editor's caret blinks for
+/// ever, and a frame is always scheduled.
+Future<void> settle(WidgetTester tester) async {
+  for (var i = 0; i < 8; i++) {
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+}
+
+void main() {
+  late Directory dir;
+  late Directory device;
+  final engine = ReadAloudEngine.platform;
+  setUp(() {
+    dir = Directory.systemTemp.createTempSync('niman_epub_edit_');
+    device = Directory.systemTemp.createTempSync('niman_epub_device_');
+    ReadAloudEngine.platform = null;
+  });
+  tearDown(() {
+    dir.deleteSync(recursive: true);
+    device.deleteSync(recursive: true);
+    EpubLooks.reset();
+    ReadAloudEngine.platform = engine;
+  });
+
+  File book({Map<String, List<int>> files = const {}}) => writeTestEpub(
+    p.join(dir.path, 'novel.epub'),
+    files: files,
+    nav:
+        '<ol><li><a href="one.xhtml">Chapter one</a></li>'
+        '<li><a href="two.xhtml">Chapter two</a></li></ol>',
+    chapters: [
+      (
+        path: 'one.xhtml',
+        body:
+            '<h1>Chapter one</h1><p>It begins here.</p>'
+            '<p>A <math xmlns="http://www.w3.org/1998/Math/MathML">'
+            '<mi>x</mi></math> formula stays.</p>'
+            '<p>It goes on and on.</p>',
+      ),
+      (path: 'two.xhtml', body: '<h1>Chapter two</h1><p>Second story.</p>'),
+    ],
+  );
+
+  Widget pane(String path, {OutsidePlace? outside, bool library = true}) =>
+      MaterialApp(
+        home: Scaffold(
+          body: EpubPane(
+            key: const ValueKey('pane'),
+            path: path,
+            cacheDir: () async => p.join(dir.path, 'cache'),
+            positions: library ? ReadingPositions(dir.path) : null,
+            outside: outside,
+            drafts: EpubDrafts(() async => device.path),
+          ),
+        ),
+      );
+
+  /// Real time: the book is read, checked and its draft read on isolates,
+  /// and what they answer is handled by the next frame.
+  Future<void> until(WidgetTester tester, bool Function() done) async {
+    for (var i = 0; i < 300 && !done(); i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    await settle(tester);
+  }
+
+  /// The draft files this device holds.
+  List<FileSystemEntity> kept() {
+    final folder = Directory(p.join(device.path, EpubDrafts.folderName));
+    return folder.existsSync() ? folder.listSync() : const [];
+  }
+
+  EpubPaneState paneState(WidgetTester tester) =>
+      tester.state<EpubPaneState>(find.byType(EpubPane));
+
+  Future<EpubPaneState> open(
+    WidgetTester tester,
+    String path, {
+    OutsidePlace? outside,
+    bool library = true,
+  }) async {
+    await tester.runAsync(
+      () => tester.pumpWidget(pane(path, outside: outside, library: library)),
+    );
+    final state = paneState(tester);
+    await until(
+      tester,
+      () =>
+          state.document != null &&
+          state.edit.command.reason != AppStrings.epubEditChecking,
+    );
+    return state;
+  }
+
+  Future<void> openSheet(WidgetTester tester) async {
+    await tester.tap(find.byKey(const Key('epub-more-button')));
+    await settle(tester);
+  }
+
+  Future<EpubEditorState> editor(WidgetTester tester) async {
+    await until(
+      tester,
+      () =>
+          tester.any(find.byType(EpubEditor)) &&
+          tester.state<EpubEditorState>(find.byType(EpubEditor)).editing !=
+              null,
+    );
+    return tester.state<EpubEditorState>(find.byType(EpubEditor));
+  }
+
+  Future<EpubEditorState> startEditing(WidgetTester tester) async {
+    await openSheet(tester);
+    await tester.tap(find.byKey(const Key('epub-book-edit')));
+    await settle(tester);
+    return await editor(tester);
+  }
+
+  group('the command', () {
+    testWidgets('a signed book keeps it greyed, with the reason', (
+      tester,
+    ) async {
+      final file = book(
+        files: {
+          'META-INF/signatures.xml': const [1, 2],
+        },
+      );
+      await open(tester, file.path);
+      await openSheet(tester);
+      final tile = tester.widget<ListTile>(
+        find.byKey(const Key('epub-book-edit')),
+      );
+      expect(tile.enabled, isFalse);
+      expect(find.text(AppStrings.epubEditAction), findsOneWidget);
+      expect(find.text(AppStrings.epubEditSigned), findsOneWidget);
+    });
+
+    testWidgets('a protected book says so', (tester) async {
+      final file = book(
+        files: {
+          'META-INF/rights.xml': const [1],
+        },
+      );
+      await open(tester, file.path);
+      await openSheet(tester);
+      expect(find.text(AppStrings.epubEditProtected), findsOneWidget);
+    });
+
+    testWidgets('a book from outside any library says to add it first', (
+      tester,
+    ) async {
+      final file = book();
+      final place = OutsidePlace(OutsideBooks(() async => dir.path), 'id:x');
+      await tester.runAsync(
+        () =>
+            tester.pumpWidget(pane(file.path, outside: place, library: false)),
+      );
+      final state = paneState(tester);
+      await until(tester, () => state.document != null);
+      await openSheet(tester);
+      expect(
+        tester
+            .widget<ListTile>(find.byKey(const Key('epub-book-edit')))
+            .enabled,
+        isFalse,
+      );
+      expect(find.text(AppStrings.epubEditNeedsLibrary), findsOneWidget);
+    });
+
+    testWidgets('a book that can be edited has it pressable', (tester) async {
+      final file = book();
+      await open(tester, file.path);
+      await openSheet(tester);
+      expect(
+        tester
+            .widget<ListTile>(find.byKey(const Key('epub-book-edit')))
+            .enabled,
+        isTrue,
+      );
+    });
+  });
+
+  group('the editor', () {
+    testWidgets('opens over the book, and Read goes back to it', (
+      tester,
+    ) async {
+      final file = book();
+      final state = await open(tester, file.path);
+      final reading = state.edit;
+      expect(find.byType(EpubEditor), findsNothing);
+      await startEditing(tester);
+      expect(reading.editing, isTrue);
+      expect(find.byKey(const Key('epub-edit-mode')), findsOneWidget);
+      expect(find.textContaining('It begins here.'), findsOneWidget);
+      // Save is in its place, and greyed until the review comes.
+      final save = tester.widget<FilledButton>(
+        find.byKey(const Key('epub-edit-save')),
+      );
+      expect(save.onPressed, isNull);
+      await tester.tap(find.text(AppStrings.noteModeRead));
+      await settle(tester);
+      expect(find.byType(EpubEditor), findsNothing);
+      expect(reading.editing, isFalse);
+    });
+
+    testWidgets('Edit from here puts the caret at that place', (tester) async {
+      final file = book();
+      final state = await open(tester, file.path);
+      final markdown = state.document!.markdown.split('\n');
+      final line = markdown.indexWhere((l) => l.contains('It goes on'));
+      await tester.runAsync(() => state.edit.begin(line: line, column: 6));
+      final at = await editor(tester);
+      final editing = at.editing!;
+      final caret = editing.surface.selection.extent;
+      final inChapter = editing.buffer.lineOf(caret);
+      expect(editing.buffer.lineAt(inChapter), contains('It goes on'));
+      expect(editing.buffer.columnOf(caret), 6);
+    });
+
+    testWidgets('a locked block shows with its lock', (tester) async {
+      final file = book();
+      await open(tester, file.path);
+      final at = await startEditing(tester);
+      final editing = at.editing!;
+      final line = editing.guard.blocks.single.first;
+      expect(editing.lockOf(line), isNotNull);
+      expect(find.byIcon(Icons.lock_outline), findsWidgets);
+    });
+
+    testWidgets('leaving puts the reader at the place being written', (
+      tester,
+    ) async {
+      final file = book();
+      final state = await open(tester, file.path);
+      final markdown = state.document!.markdown.split('\n');
+      final line = markdown.indexWhere((l) => l.contains('It goes on'));
+      await tester.runAsync(() => state.edit.begin(line: line));
+      final at = await editor(tester);
+      expect(at.file, endsWith('one.xhtml'));
+      await tester.tap(find.text(AppStrings.noteModeRead));
+      await settle(tester);
+      expect(state.edit.editing, isFalse);
+    });
+
+    testWidgets('the next chapter opens from the menu, the draft of both', (
+      tester,
+    ) async {
+      final file = book();
+      final state = await open(tester, file.path);
+      final at = await startEditing(tester);
+      at.editing!.surface.replaceRange(0, 0, 'Prologue. ');
+      await tester.tap(find.byKey(const Key('epub-edit-more')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('epub-edit-next')));
+      await settle(tester);
+      await until(
+        tester,
+        () =>
+            tester
+                .state<EpubEditorState>(find.byType(EpubEditor))
+                .file
+                .endsWith('two.xhtml') &&
+            tester
+                    .state<EpubEditorState>(find.byType(EpubEditor))
+                    .editing
+                    ?.chapter
+                    .file
+                    .endsWith('two.xhtml') ==
+                true,
+      );
+      final two = tester.state<EpubEditorState>(find.byType(EpubEditor));
+      two.editing!.surface.replaceRange(0, 0, 'Part two. ');
+      await until(tester, () => state.edit.session!.changedParagraphs == 2);
+      expect(state.edit.session!.changedParagraphs, 2);
+    });
+  });
+
+  group('the draft', () {
+    testWidgets('shows over the book once the editing is left', (tester) async {
+      final file = book();
+      final state = await open(tester, file.path);
+      final at = await startEditing(tester);
+      at.editing!.surface.replaceRange(0, 0, 'Prologue. ');
+      await tester.tap(find.text(AppStrings.noteModeRead));
+      await until(tester, () => state.edit.session!.changedParagraphs == 1);
+      expect(find.byKey(const Key('epub-edit-strip')), findsOneWidget);
+      expect(find.text(AppStrings.epubEditStrip(1)), findsOneWidget);
+    });
+
+    testWidgets('survives closing the app: the book opens offering to go on', (
+      tester,
+    ) async {
+      final file = book();
+      await open(tester, file.path);
+      final at = await startEditing(tester);
+      at.editing!.surface.replaceRange(0, 0, 'Prologue. ');
+      await until(tester, () => kept().isNotEmpty);
+      // The app is closed: the pane goes.
+      await tester.pumpWidget(const SizedBox());
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 200)),
+      );
+      final again = await open(tester, file.path);
+      await until(
+        tester,
+        () => (again.edit.session?.changedParagraphs ?? 0) == 1,
+      );
+      expect(find.text(AppStrings.epubEditStrip(1)), findsOneWidget);
+      await tester.tap(find.byKey(const Key('epub-edit-continue')));
+      await settle(tester);
+      final back = await editor(tester);
+      expect(back.editing!.text, startsWith('Prologue. '));
+      expect(back.editing!.restored, isTrue);
+    });
+
+    testWidgets('discarded, it is gone', (tester) async {
+      final file = book();
+      await open(tester, file.path);
+      final at = await startEditing(tester);
+      at.editing!.surface.replaceRange(0, 0, 'Prologue. ');
+      await tester.tap(find.text(AppStrings.noteModeRead));
+      await until(tester, () => kept().isNotEmpty);
+      await tester.tap(find.byKey(const Key('epub-edit-discard')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('epub-edit-discard-confirm')));
+      await until(
+        tester,
+        () =>
+            kept().isEmpty &&
+            !tester.any(find.byKey(const Key('epub-edit-strip'))),
+      );
+      expect(find.byKey(const Key('epub-edit-strip')), findsNothing);
+      expect(kept(), isEmpty);
+    });
+  });
+}
