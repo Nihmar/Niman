@@ -42,6 +42,7 @@ final class PdfDocumentView extends StatefulWidget {
     this.linkType = LinkType.wikilink,
     this.positions,
     this.anchor,
+    this.find,
     this.reloadToken = 0,
     this.onAnnotate,
     this.marks,
@@ -65,6 +66,11 @@ final class PdfDocumentView extends StatefulWidget {
   /// The fragment of the link the PDF was opened by (#282): `page=34`. It
   /// wins over where the PDF was left.
   final String? anchor;
+
+  /// The word a hit of the library search found at [anchor] (#1510): the find
+  /// bar opens on it, and the first hit at or after the page is the current
+  /// one.
+  final String? find;
 
   /// Bumped when the same link is followed again, so the PDF goes back to
   /// its page.

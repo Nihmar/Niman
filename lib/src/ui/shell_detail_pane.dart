@@ -269,6 +269,7 @@ final class ShellDetailPane extends StatelessWidget {
           onEpubProgressView: onEpubProgressView,
           positions: ReadingPositions(root),
           anchor: tab.anchor,
+          find: tab.find,
           reloadToken: linksFollowed,
           linkType: options.linkType,
           onAnnotate: onAnnotate,

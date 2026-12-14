@@ -76,6 +76,7 @@ final class AttachmentView extends StatelessWidget {
     this.onEpubProgressView,
     this.positions,
     this.anchor,
+    this.find,
     this.reloadToken = 0,
     this.linkType = LinkType.wikilink,
     this.onAnnotate,
@@ -118,6 +119,10 @@ final class AttachmentView extends StatelessWidget {
   /// a PDF (#282), which it opens at.
   final String? anchor;
 
+  /// The words a hit of the library search found at [anchor]: a PDF or a book
+  /// opens its find bar on the first of them (#1510).
+  final List<String>? find;
+
   /// Bumped when the same link is followed again.
   final int reloadToken;
 
@@ -158,6 +163,7 @@ final class AttachmentView extends StatelessWidget {
         onProgressView: onEpubProgressView,
         positions: positions,
         anchor: anchor,
+        find: find?.firstOrNull,
         reloadToken: reloadToken,
         linkType: linkType,
         onAnnotate: onAnnotate,
@@ -198,6 +204,7 @@ final class AttachmentView extends StatelessWidget {
                 linkType: linkType,
                 positions: positions,
                 anchor: anchor,
+                find: find?.firstOrNull,
                 reloadToken: reloadToken,
                 onAnnotate: onAnnotate,
                 marks: marks,

@@ -46,6 +46,7 @@ final class ReaderFindBar extends StatefulWidget {
     required this.source,
     required this.onClose,
     this.onList,
+    this.initialText,
     super.key,
   });
 
@@ -58,12 +59,19 @@ final class ReaderFindBar extends StatefulWidget {
   /// Opens the list of every hit; null where the reader has none.
   final VoidCallback? onList;
 
+  /// The text the bar opens with, which the reader is already searching for
+  /// (#1510): a hit of the library search opens the book on its words. The
+  /// keyboard is not raised for it.
+  final String? initialText;
+
   @override
   State<ReaderFindBar> createState() => _ReaderFindBarState();
 }
 
 final class _ReaderFindBarState extends State<ReaderFindBar> {
-  final TextEditingController _text = TextEditingController();
+  late final TextEditingController _text = TextEditingController(
+    text: widget.initialText,
+  );
 
   @override
   void dispose() {
@@ -102,7 +110,7 @@ final class _ReaderFindBarState extends State<ReaderFindBar> {
                   child: TextField(
                     key: const Key('reader-find-field'),
                     controller: _text,
-                    autofocus: true,
+                    autofocus: widget.initialText == null,
                     textInputAction: TextInputAction.search,
                     decoration: InputDecoration(
                       hintText: AppStrings.editorFindHint,

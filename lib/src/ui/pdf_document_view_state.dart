@@ -58,6 +58,9 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   late final PdfFind _find = PdfFind(_controller);
   bool _finding = false;
 
+  /// The text the find bar was opened on by a hit of the library search.
+  String? _findOpenedOn;
+
   /// The PDF's contents, once read; empty for a PDF without an outline.
   List<PdfContentsEntry> _contents = const [];
 
@@ -119,7 +122,9 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
       _reading.flush();
       unawaited(
         _show(_controller, place).then((shown) {
-          if (shown) _reading.placed(place);
+          if (!shown) return;
+          _reading.placed(place);
+          _findFromSearch(place);
         }),
       );
       return;
@@ -210,6 +215,7 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
     for (final place in [_linked(), if (left is PdfLocation) left]) {
       if (place != null && await _show(controller, place)) {
         reading.placed(place);
+        _findFromSearch(place);
         return;
       }
     }
@@ -271,9 +277,22 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
 
   void _openFind() => setState(() => _finding = true);
 
+  /// Opens the find bar on the word a hit of the library search found, and
+  /// looks for it from [place]'s page on (#1510).
+  void _findFromSearch(PdfLocation place) {
+    final word = widget.find;
+    if (word == null || word.isEmpty || !mounted) return;
+    setState(() {
+      _findOpenedOn = word;
+      _finding = true;
+    });
+    _find.findFrom(word, page: place.page);
+  }
+
   /// Puts the find bar away, with its hits.
   void _closeFind() {
     _finding = false;
+    _findOpenedOn = null;
     _find.clear();
   }
 
@@ -490,7 +509,11 @@ final class PdfDocumentViewState extends State<PdfDocumentView> {
   Widget build(BuildContext context) => Column(
     children: [
       if (_finding)
-        ReaderFindBar(source: _find, onClose: () => setState(_closeFind)),
+        ReaderFindBar(
+          source: _find,
+          onClose: () => setState(_closeFind),
+          initialText: _findOpenedOn,
+        ),
       Expanded(
         child: switch (_document.ref) {
           // Let go of while its file is renamed, moved or deleted.

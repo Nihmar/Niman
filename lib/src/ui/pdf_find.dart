@@ -53,6 +53,14 @@ final class PdfFind extends ChangeNotifier implements ReaderFindSource {
     notifyListeners();
   }
 
+  /// Searches for [text] and shows the first hit at or after [page] (from 1),
+  /// where a hit of the library search opened the PDF (#1510).
+  void findFrom(String text, {required int page}) {
+    _query = text;
+    _searcher.startTextSearch(text, startPageNumber: page);
+    notifyListeners();
+  }
+
   @override
   void next() => _go(_searcher.goToNextMatch);
 

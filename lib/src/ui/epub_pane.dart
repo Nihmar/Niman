@@ -50,6 +50,7 @@ final class EpubPane extends StatefulWidget {
     this.positions,
     this.outside,
     this.anchor,
+    this.find,
     this.reloadToken = 0,
     this.linkType = LinkType.wikilink,
     this.onAnnotate,
@@ -100,6 +101,11 @@ final class EpubPane extends StatefulWidget {
   /// in it: `chapter=OEBPS/ch5.xhtml&line=12`. It wins over where the book
   /// was left.
   final String? anchor;
+
+  /// The word a hit of the library search found at [anchor] (#1510): the find
+  /// bar opens on it, and the first hit at or after the place is the current
+  /// one.
+  final String? find;
 
   /// Bumped when the same link is followed again, so the book goes back to
   /// its place.
