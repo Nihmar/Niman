@@ -6228,6 +6228,13 @@ final class PolishStrings extends Strings {
   String get catalogDownloadFolderHint =>
       'Książki trafiają tutaj, po jednym folderze na autora.';
   @override
+  String get catalogReadOnline => 'Czytaj online';
+  @override
+  String get catalogPageNotPicture => 'Katalog nie przysłał obrazu.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalog nie przysłał listy stron tego komiksu.';
+  @override
   String get catalogPublicTitle => 'Katalogi publiczne';
   @override
   String get catalogPublicAdded => 'Dodano';

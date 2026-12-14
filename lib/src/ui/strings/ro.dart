@@ -6241,6 +6241,13 @@ final class RomanianStrings extends Strings {
   String get catalogDownloadFolderHint =>
       'Cărțile ajung aici, câte un dosar pentru fiecare autor.';
   @override
+  String get catalogReadOnline => 'Citește online';
+  @override
+  String get catalogPageNotPicture => 'Catalogul nu a trimis o imagine.';
+  @override
+  String get catalogPagesNotListed =>
+      'Catalogul nu a trimis lista paginilor acestei benzi desenate.';
+  @override
   String get catalogPublicTitle => 'Cataloage publice';
   @override
   String get catalogPublicAdded => 'Adăugat';

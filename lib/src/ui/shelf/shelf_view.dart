@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:niman/src/library/session.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
+import 'package:niman/src/opds/opds_entry.dart';
 import 'package:niman/src/opds/opds_link.dart';
 import 'package:niman/src/opds/thumbnails/thumbnail_request.dart';
 import 'package:niman/src/ui/shelf/catalog_actions.dart';
@@ -13,6 +14,7 @@ import 'package:niman/src/ui/shelf/catalog_feeds.dart';
 import 'package:niman/src/ui/shelf/catalog_probe_fn.dart';
 import 'package:niman/src/ui/shelf/catalog_thumbnail.dart';
 import 'package:niman/src/ui/shelf/library_catalog_downloads.dart';
+import 'package:niman/src/ui/shelf/online_comic_screen.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs_page.dart';
 import 'package:niman/src/ui/shelf/shelf_column.dart';
@@ -86,6 +88,7 @@ final class _ShelfViewState extends State<ShelfView> {
   late final CatalogDownloads _downloads = (widget.downloads ?? _engine)(
     _catalogs,
     _open,
+    _readOnline,
   );
   late final CatalogThumbnailBuilder _thumbnail =
       widget.thumbnail ?? thumbnailsFrom(_thumbnailOf);
@@ -103,9 +106,11 @@ final class _ShelfViewState extends State<ShelfView> {
   static CatalogDownloads _engine(
     ShelfCatalogs catalogs,
     ValueChanged<String> open,
+    void Function(Catalog catalog, OpdsEntry entry) readOnline,
   ) => LibraryCatalogDownloads(
     catalogs: catalogs,
     open: open,
+    readOnline: readOnline,
     defaultFolder: () => AppStrings.booksFolderDefault,
     unknownAuthor: () => AppStrings.unknownAuthorFolder,
   );
@@ -123,6 +128,27 @@ final class _ShelfViewState extends State<ShelfView> {
   void _open(String path) {
     _routes.closeAll();
     widget.openFile(path);
+  }
+
+  /// Reads a comic the catalog serves page by page, on a page of its own over
+  /// the shell: one the Shelf pushed, so that opening a book of the library
+  /// takes it away with the others.
+  void _readOnline(Catalog catalog, OpdsEntry entry) {
+    final books = _catalogs.books;
+    if (books == null) return;
+    unawaited(
+      _routes.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (context) => OnlineComicScreen(
+            session: widget.session,
+            books: books,
+            catalog: catalog,
+            entry: entry,
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> _add() async {

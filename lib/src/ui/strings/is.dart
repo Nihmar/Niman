@@ -6145,6 +6145,13 @@ final class IcelandicStrings extends Strings {
   String get catalogDownloadFolderHint =>
       'Bækurnar fara hingað, ein mappa fyrir hvern höfund.';
   @override
+  String get catalogReadOnline => 'Lesa á netinu';
+  @override
+  String get catalogPageNotPicture => 'Bókaskráin sendi ekki mynd.';
+  @override
+  String get catalogPagesNotListed =>
+      'Bókaskráin sendi ekki lista yfir síður þessarar myndasögu.';
+  @override
   String get catalogPublicTitle => 'Opnar bókaskrár';
   @override
   String get catalogPublicAdded => 'Bætt við';

@@ -6173,6 +6173,13 @@ final class SlovakStrings extends Strings {
   String get catalogDownloadFolderHint =>
       'Knihy sa ukladajú sem, do priečinka pre každého autora.';
   @override
+  String get catalogReadOnline => 'Čítať online';
+  @override
+  String get catalogPageNotPicture => 'Katalóg neposlal obrázok.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalóg neposlal zoznam strán tohto komiksu.';
+  @override
   String get catalogPublicTitle => 'Verejné katalógy';
   @override
   String get catalogPublicAdded => 'Pridané';

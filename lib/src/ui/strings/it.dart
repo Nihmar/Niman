@@ -6205,6 +6205,13 @@ final class ItalianStrings extends Strings {
   String get catalogDownloadFolderHint =>
       'I libri vanno qui, una cartella per autore.';
   @override
+  String get catalogReadOnline => 'Leggi online';
+  @override
+  String get catalogPageNotPicture => "Il catalogo non ha mandato un'immagine.";
+  @override
+  String get catalogPagesNotListed =>
+      "Il catalogo non ha mandato l'elenco delle pagine di questo fumetto.";
+  @override
   String get catalogPublicTitle => 'Cataloghi pubblici';
   @override
   String get catalogPublicAdded => 'Aggiunto';

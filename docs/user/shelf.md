@@ -126,9 +126,10 @@ Opening a catalog shows its feeds:
 - A long feed loads its **next page** as the list reaches its end.
 - Each book is a row with its picture, title, authors and formats, and a
   state: **Download**; **Downloading n%** with **Cancel**; **In the library**
-  with **Open**; or **Protected by DRM** (Adobe or LCP) with the reason, which
-  Niman cannot open, or *No format that Niman can open* for a book offered
-  only as an AZW3, say.
+  with **Open**; **Read online** for a comic the catalog serves only page by
+  page; or **Protected by DRM** (Adobe or LCP) with the reason, which Niman
+  cannot open, or *No format that Niman can open* for a book offered only as
+  an AZW3, say.
 
 A tap on a book opens its **page**: cover, the metadata the catalog gives,
 the list of formats (EPUB chosen first; a format Niman cannot open is listed
@@ -177,6 +178,53 @@ If the catalog cannot be read the page says why, in plain words, and offers
 what helps: **Enter password** when the catalog asks for one or refuses the
 one this device holds, **Trust this certificate** for a certificate it cannot
 verify, **Retry** when it could not be reached.
+
+## Reading a comic without downloading it
+
+A catalog that speaks **OPDS-PSE** (Kavita, Komga, Codex, LANraragi) serves a
+comic page by page. Its page then has **Read online**, beside **Download** —
+or alone, for a comic the catalog offers no file of — and the comic opens on
+a page of its own over the app, on every platform, in the comic reader: the
+same row, pages grid, full screen (Back leaves it first), zoom and look as for
+a comic of the library, in the look kept on this device for comics read
+outside a library. A comic already **In the library** is opened from there, as
+before.
+
+- **How the pages come.** With the catalog's own account and the certificate
+  you trusted for it, three at a time, the page you are on first and the pages
+  around it with it. Pages you have left far behind are not fetched. A page is
+  asked for no wider than your screen shows it, a wider one when you zoom, for
+  the servers that can send it smaller.
+- **What is kept.** The pages fetched are kept in a cache on this device —
+  never in the library, never synced — up to 256 MB, the least recently used
+  going first. Turning back, or reading the comic again, fetches nothing, and
+  a page kept shows with the network down, at whatever size it was fetched:
+  after the window was resized or the phone turned, a page kept sharper serves
+  a smaller screen, and a smaller one stays on a larger screen rather than
+  give way to an error. Zooming in with the network down leaves the page as it
+  is, and asks for the sharper picture again the next time. Pages are kept for
+  the catalog and the account they were fetched with: changing the catalog's
+  address, user, password or trusted certificate, or removing it, empties
+  them.
+- **When a page does not come** it says why where it should be — the catalog
+  refused the account, asks for one, a certificate to trust, could not be
+  reached, or sent something that is no picture — with **Retry**, and the rest
+  of the comic reads on. A comic whose list of pages does not come says so,
+  with **Retry**.
+- **Your place** is kept on this device, under the catalog and the comic, with
+  the choices you made for it; it opens at the page the server says you read
+  last when you have none. **Download** the comic into the library and the
+  place and the choices go with it (a place the library already has for the
+  file stays); if it is open while it downloads, it goes on being kept in both.
+- **It goes with what it reads from.** Close the library or open another,
+  remove the catalog or turn the catalogs off, or let the sync bring another
+  address or another user for the catalog, and the comic closes: what it read
+  is not that catalog's any more. A new password or a new trusted certificate
+  does not close it; it reads on with them. Opening a book of the library
+  takes the comic away with the Shelf's other pages.
+- What needs a file or a note — *Open in default app*, a link to a page,
+  annotating, text recognition — is greyed, as for a comic opened from outside
+  a library.
 
 ## Pictures
 

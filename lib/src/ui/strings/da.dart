@@ -6116,6 +6116,13 @@ final class DanishStrings extends Strings {
   String get catalogDownloadFolderHint =>
       'Bøgerne lægges her, i en mappe for hver forfatter.';
   @override
+  String get catalogReadOnline => 'Læs online';
+  @override
+  String get catalogPageNotPicture => 'Kataloget sendte ikke et billede.';
+  @override
+  String get catalogPagesNotListed =>
+      'Kataloget sendte ikke en liste over denne tegneseries sider.';
+  @override
   String get catalogPublicTitle => 'Offentlige kataloger';
   @override
   String get catalogPublicAdded => 'Tilføjet';

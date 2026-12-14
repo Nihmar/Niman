@@ -324,6 +324,13 @@ tiles would take a decoder of our own. A profile build on the phone
 (`scripts/niman.bat apk frames`, #1144) splits the frames into build and
 raster and says whether that is where the time goes.
 
+## Read from a catalog
+
+A comic a catalog serves page by page (OPDS-PSE) reads in the same pane
+without being downloaded: `ComicPane` holds a `ComicSource`, which the archive's
+`ComicSession` and the catalog's `OnlineComic` both are; a page that does not
+come says why in its place, with Retry. See [opds-streaming.md](opds-streaming.md).
+
 ## Later, maybe
 
 - libarchive over FFI, if koni fails on real archives.

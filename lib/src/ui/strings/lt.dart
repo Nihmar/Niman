@@ -6220,6 +6220,13 @@ final class LithuanianStrings extends Strings {
   String get catalogDownloadFolderHint =>
       'Knygos patenka čia, kiekvienam autoriui po aplanką.';
   @override
+  String get catalogReadOnline => 'Skaityti internetu';
+  @override
+  String get catalogPageNotPicture => 'Katalogas neatsiuntė paveikslėlio.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalogas neatsiuntė šio komikso puslapių sąrašo.';
+  @override
   String get catalogPublicTitle => 'Viešieji katalogai';
   @override
   String get catalogPublicAdded => 'Pridėta';

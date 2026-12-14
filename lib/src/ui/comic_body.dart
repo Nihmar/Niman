@@ -7,7 +7,7 @@ import 'package:niman/src/comic/comic_choice.dart';
 import 'package:niman/src/comic/comic_detect.dart';
 import 'package:niman/src/comic/comic_layout.dart';
 import 'package:niman/src/comic/comic_looks.dart';
-import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/comic/comic_spreads.dart';
 import 'package:niman/src/comic/picture_size.dart';
 import 'package:niman/src/editor/note_column.dart';
@@ -18,7 +18,7 @@ import 'package:niman/src/ui/comic_reading.dart';
 /// How [session] is read: the comics' look, under what the comic says of
 /// itself from its [sizes] so far, under what the reader [choice] says.
 ComicLayout comicLayoutOf(
-  ComicSession session,
+  ComicSource session,
   List<PictureSize?> sizes,
   ComicChoice choice,
 ) => ComicLayout.resolve(
@@ -47,7 +47,7 @@ final class ComicBody extends StatelessWidget {
   });
 
   /// The comic.
-  final ComicSession session;
+  final ComicSource session;
 
   /// What the reader chose for it.
   final ComicChoice choice;

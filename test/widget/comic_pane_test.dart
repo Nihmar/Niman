@@ -169,7 +169,7 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 20));
       }
       // Every page measured, which a stream's extents wait for.
-      if (measured) await state.session?.settled;
+      if (measured) await (state.session as ComicSession?)?.settled;
     });
     await tester.pumpAndSettle();
     return state;
@@ -685,7 +685,7 @@ void main() {
         for (var i = 0; i < 250 && state.session == null; i++) {
           await Future<void>.delayed(const Duration(milliseconds: 20));
         }
-        await state.session?.settled;
+        await (state.session as ComicSession?)?.settled;
       });
       await tester.pumpAndSettle();
       expect(state.page, 3);

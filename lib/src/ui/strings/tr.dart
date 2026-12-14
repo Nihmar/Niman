@@ -6108,6 +6108,13 @@ final class TurkishStrings extends Strings {
   String get catalogDownloadFolderHint =>
       'Kitaplar buraya gelir, her yazar için bir klasör.';
   @override
+  String get catalogReadOnline => 'Çevrimiçi oku';
+  @override
+  String get catalogPageNotPicture => 'Katalog bir resim göndermedi.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalog bu çizgi romanın sayfa listesini göndermedi.';
+  @override
   String get catalogPublicTitle => 'Herkese açık kataloglar';
   @override
   String get catalogPublicAdded => 'Eklendi';

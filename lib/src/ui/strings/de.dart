@@ -6269,6 +6269,13 @@ final class GermanStrings extends Strings {
   String get catalogDownloadFolderHint =>
       'Die Bücher kommen hierher, ein Ordner je Autor.';
   @override
+  String get catalogReadOnline => 'Online lesen';
+  @override
+  String get catalogPageNotPicture => 'Der Katalog hat kein Bild geschickt.';
+  @override
+  String get catalogPagesNotListed =>
+      'Der Katalog hat keine Liste der Seiten dieses Comics geschickt.';
+  @override
   String get catalogPublicTitle => 'Öffentliche Kataloge';
   @override
   String get catalogPublicAdded => 'Hinzugefügt';

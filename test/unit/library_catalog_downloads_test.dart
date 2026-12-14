@@ -11,6 +11,7 @@ import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/library_books.dart';
 import 'package:niman/src/opds/opds_drm.dart';
 import 'package:niman/src/opds/opds_format.dart';
+import 'package:niman/src/opds/opds_page_stream.dart';
 import 'package:niman/src/ui/shelf/catalog_row_state.dart';
 import 'package:niman/src/ui/shelf/library_catalog_downloads.dart';
 import 'package:niman/src/ui/shelf/shelf_catalogs.dart';
@@ -63,6 +64,7 @@ void main() {
     downloads = LibraryCatalogDownloads(
       catalogs: catalogs,
       open: opened.add,
+      readOnline: (catalog, entry) => opened.add('online:${entry.id}'),
       defaultFolder: () => 'Libri',
       unknownAuthor: () => 'Autore sconosciuto',
     );
@@ -223,6 +225,46 @@ void main() {
         expect(downloads.stateOf(catalog(), book), isA<CatalogDownloadable>());
       },
     );
+  });
+
+  group('a comic the catalog serves page by page', () {
+    OpdsPageStream pages() => OpdsPageTemplate(
+      template: '/p/{pageNumber}',
+      base: Uri.parse('https://books.test/opds'),
+      count: 4,
+    );
+
+    test('is read online by the library, whatever else it is', () async {
+      server = await FakeOpdsServer.start((r) {});
+      final both = catalogBook('both', 'Both', pageStream: pages());
+      downloads.readOnlineOf(catalog(), both)!();
+      expect(opened, ['online:both']);
+      // A comic that has pages and no file is readable, not "no format".
+      final only = catalogBook(
+        'only',
+        'Only pages',
+        formats: const [],
+        pageStream: pages(),
+      );
+      expect(downloads.stateOf(catalog(), only), isA<CatalogOnlineOnly>());
+      expect(downloads.stateOf(catalog(), both), isA<CatalogDownloadable>());
+    });
+
+    test('and a book with no pages has nothing to read online', () async {
+      server = await FakeOpdsServer.start((r) {});
+      expect(downloads.readOnlineOf(catalog(), catalogBook('b', 'B')), isNull);
+    });
+
+    test('is left alone while no library is open', () async {
+      server = await FakeOpdsServer.start((r) {});
+      session
+        ..books = null
+        ..catalogs = null
+        ..notify();
+      await Future<void>.delayed(Duration.zero);
+      final both = catalogBook('both', 'Both', pageStream: pages());
+      expect(downloads.readOnlineOf(catalog(), both), isNull);
+    });
   });
 
   group('without a library', () {

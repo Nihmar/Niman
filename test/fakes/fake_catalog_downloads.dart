@@ -21,6 +21,10 @@ final class FakeCatalogDownloads extends ChangeNotifier
   /// What **Read** does for a book, by its entry's id, when the test sets it.
   final Map<String, VoidCallback> reads = {};
 
+  /// What **Read online** does for a book, by its entry's id, when the test
+  /// sets it.
+  final Map<String, VoidCallback> readOnlines = {};
+
   /// The books whose **Cancel** was pressed.
   final List<String> cancelled = [];
 
@@ -47,4 +51,8 @@ final class FakeCatalogDownloads extends ChangeNotifier
 
   @override
   VoidCallback? readOf(Catalog catalog, OpdsEntry entry) => reads[entry.id];
+
+  @override
+  VoidCallback? readOnlineOf(Catalog catalog, OpdsEntry entry) =>
+      readOnlines[entry.id];
 }

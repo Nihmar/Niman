@@ -6144,6 +6144,13 @@ final class LatvianStrings extends Strings {
   String get catalogDownloadFolderHint =>
       'Grāmatas nonāk šeit, katram autoram sava mape.';
   @override
+  String get catalogReadOnline => 'Lasīt tiešsaistē';
+  @override
+  String get catalogPageNotPicture => 'Katalogs neatsūtīja attēlu.';
+  @override
+  String get catalogPagesNotListed =>
+      'Katalogs neatsūtīja šī komiksa lappušu sarakstu.';
+  @override
   String get catalogPublicTitle => 'Publiskie katalogi';
   @override
   String get catalogPublicAdded => 'Pievienots';

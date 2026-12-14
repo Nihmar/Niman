@@ -6172,6 +6172,13 @@ final class BulgarianStrings extends Strings {
   String get catalogDownloadFolderHint =>
       'Книгите отиват тук, по една папка за автор.';
   @override
+  String get catalogReadOnline => 'Четене онлайн';
+  @override
+  String get catalogPageNotPicture => 'Каталогът не изпрати изображение.';
+  @override
+  String get catalogPagesNotListed =>
+      'Каталогът не изпрати списък със страниците на този комикс.';
+  @override
   String get catalogPublicTitle => 'Публични каталози';
   @override
   String get catalogPublicAdded => 'Добавен';

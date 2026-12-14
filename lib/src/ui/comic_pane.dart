@@ -16,6 +16,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:niman/src/annotations/annotation.dart';
 import 'package:niman/src/annotations/annotation_mark_source.dart';
+import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/core/settings/library_settings.dart' show LinkType;
 import 'package:niman/src/editor/note_column.dart';
 import 'package:niman/src/reading/outside_place.dart';
@@ -35,11 +36,22 @@ export 'package:niman/src/ui/comic_pane_state.dart' show ComicPaneState;
 Future<String> comicCacheDir() async =>
     p.join((await getApplicationCacheDirectory()).path, 'comic');
 
-/// The comic at [path], an absolute path, read in the note pane.
+/// Opens the comic a pane reads when it is not a file: a catalog's, whose
+/// pages come one by one.
+typedef ComicOpener = Future<ComicSource> Function();
+
+/// The comic at [path], an absolute path, read in the note pane; or, with
+/// no file, the comic [opener] opens, called [name].
 final class ComicPane extends StatefulWidget {
-  /// Reads the comic at [path].
+  /// Reads the comic at [path]; or the one [opener] opens, with a [name] to
+  /// show for it, a comic that is no file of the device's (a catalog's pages
+  /// one by one): it has no path for the system, for a link or for a note to
+  /// point at, and the controls that would act on one are greyed, as they
+  /// are for a comic outside any library.
   const new({
-    required this.path,
+    this.path,
+    this.opener,
+    this.name,
     this.launcher = const OsLauncher(),
     this.column = NoteColumn.off,
     this.cacheDir = comicCacheDir,
@@ -54,10 +66,24 @@ final class ComicPane extends StatefulWidget {
     this.ocr,
     this.fullScreen,
     super.key,
-  });
+  }) : assert(
+         (path != null) != (opener != null),
+         'a comic is a file or is opened, not both',
+       ),
+       assert(path != null || name != null, 'a comic opened has a name');
 
-  /// The comic's absolute path.
-  final String path;
+  /// The comic's absolute path; null for a comic that is no file.
+  final String? path;
+
+  /// What opens the comic when it is no file.
+  final ComicOpener? opener;
+
+  /// What the comic is called, where it is not its file's name.
+  final String? name;
+
+  /// What names the comic on screen: [name], else its file's without the
+  /// extension.
+  String get title => name ?? p.basenameWithoutExtension(path!);
 
   /// The OS seam behind the button to the system's application.
   final OsLauncher launcher;
@@ -116,9 +142,10 @@ final class ComicPane extends StatefulWidget {
 
   /// Follows the reader through the comic: in [outside] when it is given,
   /// else in the library's [positions].
-  ReadingTracker readingTracker() => switch (outside) {
-    final place? => ReadingTracker.keyed(place.store, place.key),
-    null => ReadingTracker(positions, path),
+  ReadingTracker readingTracker() => switch ((outside, path)) {
+    (final place?, _) => ReadingTracker.keyed(place.store, place.key),
+    (null, final path?) => ReadingTracker(positions, path),
+    (null, null) => ReadingTracker.keyed(null, null),
   };
 
   @override

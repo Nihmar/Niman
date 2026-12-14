@@ -9,7 +9,7 @@ final class ComicPageKey {
   /// The page [index] of the session [session], decoded inside the box.
   const new(this.session, this.index, this.width, this.height);
 
-  /// The session's id (`ComicSession.id`).
+  /// The source's id (`ComicSource.id`).
   final int session;
 
   /// The page, counted from 0.

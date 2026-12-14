@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_address.dart';
+import 'package:niman/src/opds/catalog/catalog_cache_names.dart';
 import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/download/book_download.dart';
@@ -27,6 +28,7 @@ import 'package:path/path.dart' as p;
 
 import '../fakes/fake_catalog_secret_store.dart';
 import '../fakes/fake_opds_server.dart';
+import '../fakes/fake_page_server.dart';
 import '../fakes/opds_samples.dart';
 
 const Duration _ceiling = Duration(seconds: 120);
@@ -34,12 +36,14 @@ const Duration _ceiling = Duration(seconds: 120);
 void main() {
   late Directory lib;
   late Directory cache;
+  late Directory pages;
   late LibraryConfigRepo repo;
   late CatalogService catalogs;
   late LibraryBooks books;
   late List<({String root, List<String> files})> wrote;
   late List<BookDownloadFailure> failures;
   late int cacheAsked;
+  late int pagesAsked;
   FakeOpdsServer? server;
 
   setUp(() async {
@@ -54,6 +58,8 @@ void main() {
     wrote = [];
     failures = [];
     cacheAsked = 0;
+    pagesAsked = 0;
+    pages = Directory(p.join(lib.path, '..', 'niman_books_pages'));
     books = LibraryBooks(
       root: lib.path,
       config: repo,
@@ -62,6 +68,10 @@ void main() {
       cacheDirectory: () async {
         cacheAsked++;
         return cache;
+      },
+      pagesDirectory: () async {
+        pagesAsked++;
+        return pages;
       },
     );
     books.failures.listen(failures.add);
@@ -74,6 +84,7 @@ void main() {
     server = null;
     await lib.delete(recursive: true);
     if (cache.existsSync()) await cache.delete(recursive: true);
+    if (pages.existsSync()) await pages.delete(recursive: true);
   });
 
   Catalog catalog({String user = ''}) => Catalog(
@@ -367,6 +378,159 @@ void main() {
           .timeout(_ceiling);
       expect(two, isNotNull, reason: 'the old password is not sent again');
     });
+
+    List<String> pictures() => cache.existsSync()
+        ? [for (final f in cache.listSync()) p.basename(f.path)]
+        : [];
+
+    test('drops the pictures of the catalog from the device, those of an '
+        'account fetched in this run', () async {
+      server = await FakeOpdsServer.start((r) {
+        r.response.headers.contentType = ContentType.parse('image/jpeg');
+        r.response.add(Uint8List.fromList(List.filled(50, 3)));
+      });
+      final added = await catalogs.add(found(''), name: 'calibre');
+      await books
+          .thumbnail(added, OpdsLink(href: '/1', url: server!.url('/1.jpg')))
+          .bytes
+          .timeout(_ceiling);
+      expect(pictures(), hasLength(1));
+      await catalogs.update(added.id, password: 'new', name: 'renamed');
+      await catalogs.update(added.id, trustedFingerprint: 'AB:CD');
+      await _until(() => pictures().isEmpty);
+    });
+
+    test('drops the pictures an earlier run kept, thumbnails not made yet '
+        'in this one, when the catalog is removed', () async {
+      server = await FakeOpdsServer.start((r) {});
+      final added = await catalogs.add(found(''), name: 'calibre');
+      await cache.create(recursive: true);
+      final mine = '${CatalogCacheNames.catalogPrefix(added.id)}a.b';
+      final others = '${CatalogCacheNames.catalogPrefix('other')}a.b';
+      File(p.join(cache.path, mine)).writeAsBytesSync([1]);
+      File(p.join(cache.path, others)).writeAsBytesSync([1]);
+      await catalogs.remove(added.id);
+      await _until(() => !File(p.join(cache.path, mine)).existsSync());
+      expect(File(p.join(cache.path, others)).existsSync(), isTrue);
+    });
+  });
+
+  group('the comics read online', () {
+    late FakePageServer pageServer;
+
+    setUp(() async {
+      pageServer = await FakePageServer.start();
+    });
+
+    tearDown(() => pageServer.close());
+
+    Catalog onPages({String user = '', String id = 'c1'}) => Catalog(
+      id: id,
+      name: 'comics',
+      url: pageServer.catalog.toString(),
+      user: user,
+    );
+
+    List<String> kept() => pages.existsSync()
+        ? [for (final f in pages.listSync()) p.basename(f.path)]
+        : [];
+
+    test('are made on first use, and the folder is looked for then', () async {
+      expect(pagesAsked, 0);
+      // A catalog of the library: what is read from is the one it has now.
+      final catalog = await catalogs.add(
+        CatalogFound(
+          address: CatalogAddress.parse(pageServer.catalog.toString()),
+          title: 'comics',
+          credentialsNeeded: false,
+          searchable: false,
+        ),
+      );
+      final comic = await books.readOnline(catalog, pageServer.entry());
+      expect(pagesAsked, 1);
+      await comic.page(0, width: 256).timeout(_ceiling);
+      await comic.kept;
+      expect(kept(), hasLength(1));
+      final other = await books.readOnline(catalog, pageServer.entry());
+      expect(pagesAsked, 1);
+      expect(other.id, isNot(comic.id));
+    });
+
+    test('go with the library: what is open is closed', () async {
+      final comic = await books.readOnline(onPages(), pageServer.entry());
+      books.dispose();
+      expect(comic.isClosed, isTrue);
+      await expectLater(
+        books.readOnline(onPages(), pageServer.entry()),
+        throwsA(isA<StateError>()),
+      );
+    });
+
+    test('lose their pages with an account that changed, and are asked for '
+        'with the new one', () async {
+      var password = 'old';
+      await pageServer.close();
+      pageServer = await FakePageServer.start(
+        account: 'Basic ${base64Credentials('reader', 'old')}',
+      );
+      final added = await catalogs.add(
+        CatalogFound(
+          address: CatalogAddress.parse(pageServer.catalog.toString()),
+          title: 'comics',
+          credentialsNeeded: true,
+          searchable: false,
+          user: 'reader',
+        ),
+        name: 'comics',
+        password: password,
+      );
+      final comic = await books.readOnline(added, pageServer.entry());
+      await comic.page(0, width: 256).timeout(_ceiling);
+      await comic.kept;
+      expect(kept(), hasLength(1));
+
+      password = 'new';
+      await pageServer.close();
+      pageServer = await FakePageServer.start(
+        account: 'Basic ${base64Credentials('reader', password)}',
+      );
+      // The same catalog, at the new server's address and password.
+      await catalogs.update(
+        added.id,
+        url: pageServer.catalog.toString(),
+        password: password,
+      );
+      await _until(() => kept().isEmpty);
+      final moved = (await catalogs.byId(added.id))!;
+      final again = await books.readOnline(moved, pageServer.entry());
+      await again.page(0, width: 256).timeout(_ceiling);
+      await again.kept;
+      expect(
+        pageServer.asked.last.authorization,
+        'Basic ${base64Credentials('reader', password)}',
+      );
+    });
+
+    test('lose their pages with a catalog that was removed, though they were '
+        'kept by an earlier run', () async {
+      final catalog = await catalogs.add(
+        CatalogFound(
+          address: CatalogAddress.parse(pageServer.catalog.toString()),
+          title: 'comics',
+          credentialsNeeded: false,
+          searchable: false,
+        ),
+      );
+      // What an earlier run kept: the prefix is the catalog's.
+      await pages.create(recursive: true);
+      final mine = '${CatalogCacheNames.catalogPrefix(catalog.id)}a.b.0.256';
+      final others = '${CatalogCacheNames.catalogPrefix('other')}a.b.0.256';
+      File(p.join(pages.path, mine)).writeAsBytesSync([1]);
+      File(p.join(pages.path, others)).writeAsBytesSync([1]);
+      await catalogs.remove(catalog.id);
+      await _until(() => !File(p.join(pages.path, mine)).existsSync());
+      expect(File(p.join(pages.path, others)).existsSync(), isTrue);
+    });
   });
 }
 
@@ -386,4 +550,13 @@ Future<void> _received(ValueListenable<DownloadProgress> progress, int bytes) {
   return done.future
       .timeout(_ceiling)
       .whenComplete(() => progress.removeListener(check));
+}
+
+/// Waits, a little at a time, until [done].
+Future<void> _until(bool Function() done) async {
+  final until = DateTime.now().add(_ceiling);
+  while (!done()) {
+    if (DateTime.now().isAfter(until)) fail('never came to be');
+    await Future<void>.delayed(const Duration(milliseconds: 5));
+  }
 }

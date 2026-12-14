@@ -6,6 +6,7 @@ import 'package:niman/src/opds/catalog/catalog_address.dart';
 import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
 import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:niman/src/opds/library_books.dart';
+import 'package:niman/src/reading/outside_books.dart';
 import 'package:path/path.dart' as p;
 
 import 'fake_catalog_secret_store.dart';
@@ -48,6 +49,8 @@ final class ShelfFixture {
       catalogs: service,
       wrote: (root, files) async {},
       cacheDirectory: () async => Directory(p.join(dir.path, '.cache')),
+      pagesDirectory: () async => Directory(p.join(dir.path, '.pages')),
+      places: OutsideBooks(() async => p.join(dir.path, '.device')),
     );
     session
       ..catalogs = service

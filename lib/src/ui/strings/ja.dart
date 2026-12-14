@@ -5677,6 +5677,12 @@ final class JapaneseStrings extends Strings {
   @override
   String get catalogDownloadFolderHint => '本はここに、著者ごとのフォルダに入ります。';
   @override
+  String get catalogReadOnline => 'オンラインで読む';
+  @override
+  String get catalogPageNotPicture => 'カタログから画像が送られてきませんでした。';
+  @override
+  String get catalogPagesNotListed => 'カタログからこのコミックのページ一覧が送られてきませんでした。';
+  @override
   String get catalogPublicTitle => '公開カタログ';
   @override
   String get catalogPublicAdded => '追加済み';

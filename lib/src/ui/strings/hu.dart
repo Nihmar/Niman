@@ -6183,6 +6183,13 @@ final class HungarianStrings extends Strings {
   String get catalogDownloadFolderHint =>
       'A könyvek ide kerülnek, szerzőnként egy mappába.';
   @override
+  String get catalogReadOnline => 'Olvasás online';
+  @override
+  String get catalogPageNotPicture => 'A katalógus nem küldött képet.';
+  @override
+  String get catalogPagesNotListed =>
+      'A katalógus nem küldte el a képregény oldalainak listáját.';
+  @override
   String get catalogPublicTitle => 'Nyilvános katalógusok';
   @override
   String get catalogPublicAdded => 'Hozzáadva';

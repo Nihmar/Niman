@@ -6080,6 +6080,13 @@ final class HindiStrings extends Strings {
   String get catalogDownloadFolderHint =>
       'किताबें यहीं जाती हैं, हर लेखक का एक फ़ोल्डर।';
   @override
+  String get catalogReadOnline => 'ऑनलाइन पढ़ें';
+  @override
+  String get catalogPageNotPicture => 'कैटलॉग ने चित्र नहीं भेजा।';
+  @override
+  String get catalogPagesNotListed =>
+      'कैटलॉग ने इस कॉमिक के पन्नों की सूची नहीं भेजी।';
+  @override
   String get catalogPublicTitle => 'सार्वजनिक कैटलॉग';
   @override
   String get catalogPublicAdded => 'जोड़ा गया';

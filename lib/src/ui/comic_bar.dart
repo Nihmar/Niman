@@ -25,17 +25,20 @@ import 'package:niman/src/ui/row_group_divider.dart';
 import 'package:niman/src/ui/strings.dart';
 import 'package:path/path.dart' as p;
 
-/// The row of the comic at [path].
+/// The row of the comic at [path], or of a comic [name]d that is no file.
 ///
 /// Every button keeps its place while the comic is read, and while it is
 /// opened: a null callback disables it, so the row does not move under a
 /// thumb.
 final class ComicBar extends StatelessWidget {
-  /// The row of the comic at [path], an absolute path.
+  /// The row of the comic at [path], an absolute path; or, with no file, of
+  /// the comic called [name]: nothing is left to hand to the system's
+  /// application.
   const new({
-    required this.path,
     required this.launcher,
     required this.linkType,
+    this.path,
+    this.name,
     this.onEditLook,
     this.onPages,
     this.onAnnotate,
@@ -45,15 +48,23 @@ final class ComicBar extends StatelessWidget {
     this.onFullScreen,
     this.progress,
     super.key,
-  });
+  }) : assert(path != null || name != null, 'a comic has a path or a name');
 
   /// Below this width the row is a phone's: the comic's name is left to the
   /// app bar, and the progress takes the room between the buttons. From it
   /// the row names the comic over the progress, its track across the row.
   static const double inlineProgressWidth = 600;
 
-  /// The comic's absolute path.
-  final String path;
+  /// The comic's absolute path; null for a comic that is no file.
+  final String? path;
+
+  /// What the comic is called, where it is not its file's name.
+  final String? name;
+
+  String get _heading => name ?? p.basenameWithoutExtension(path!);
+
+  /// Whether there is a file to hand to the system's application.
+  bool get _opensOutside => path != null && supportsOpenInDefaultApp;
 
   /// The OS seam behind the button to the system's application.
   final OsLauncher launcher;
@@ -126,7 +137,7 @@ final class ComicBar extends StatelessWidget {
   /// The wider pane's row: the name over the progress, its track across the
   /// room left, then the actions by how often they are used, in groups.
   Widget _wide(BuildContext context) {
-    final name = p.basenameWithoutExtension(path);
+    final name = _heading;
     final theme = Theme.of(context);
     return SafeArea(
       top: false,
@@ -190,7 +201,7 @@ final class ComicBar extends StatelessWidget {
               PlaceLinkButton(here: here, linkType: linkType),
               const RowGroupDivider(),
               _fullScreen(density: VisualDensity.compact),
-              if (supportsOpenInDefaultApp)
+              if (_opensOutside)
                 _more(narrow: false, density: VisualDensity.compact),
             ],
           ),
@@ -247,7 +258,7 @@ final class ComicBar extends StatelessWidget {
     final anchor = menuAnchorOf(context);
     final action = await showComicSheet(
       context,
-      path: path,
+      name: name ?? p.basename(path!),
       listed: {
         if (narrow) ...[
           ComicAction.annotate,
@@ -255,7 +266,7 @@ final class ComicBar extends StatelessWidget {
           ComicAction.look,
           ComicAction.copyLink,
         ],
-        if (supportsOpenInDefaultApp) ComicAction.openOutside,
+        if (_opensOutside) ComicAction.openOutside,
       },
       enabled: {
         if (onAnnotate != null) ComicAction.annotate,
@@ -278,7 +289,10 @@ final class ComicBar extends StatelessWidget {
         final at = here?.call();
         if (at != null) unawaited(copyPlaceLink(context, at, linkType));
       case ComicAction.openOutside:
-        unawaited(openOutside(context, path: path, launcher: launcher));
+        final file = path;
+        if (file != null) {
+          unawaited(openOutside(context, path: file, launcher: launcher));
+        }
     }
   }
 }
