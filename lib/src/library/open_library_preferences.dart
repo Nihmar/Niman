@@ -11,6 +11,7 @@ import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/library/library_preferences.dart';
 import 'package:niman/src/library/new_item_folder.dart';
 import 'package:niman/src/library/open_library_settings.dart';
+import 'package:niman/src/opds/catalog/catalog_service.dart';
 
 /// The [LibraryPreferences] of the open library, read from and written to
 /// its `.niman/settings.json` through [OpenLibrarySettings]: the shipped
@@ -201,6 +202,9 @@ final class OpenLibraryPreferences implements LibraryPreferences {
   @override
   Future<void> setFeatures(Features features) =>
       _settings.edit((c) => c.copyWith(features: features));
+
+  @override
+  CatalogService? get catalogs => _settings.catalogs;
 
   @override
   Future<FeaturesIntroduction> get featuresIntroduction =>

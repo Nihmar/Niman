@@ -1,11 +1,13 @@
 /// Keeping a library's catalogs.
 library;
 
+import 'package:flutter/foundation.dart';
 import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/opds/catalog/catalog.dart';
 import 'package:niman/src/opds/catalog/catalog_access.dart';
 import 'package:niman/src/opds/catalog/catalog_address.dart';
 import 'package:niman/src/opds/catalog/catalog_id.dart';
+import 'package:niman/src/opds/catalog/catalog_list.dart';
 import 'package:niman/src/opds/catalog/catalog_probe.dart';
 import 'package:niman/src/opds/catalog/catalog_probe_result.dart';
 import 'package:niman/src/opds/catalog/catalog_secret.dart';
@@ -33,6 +35,10 @@ final class CatalogService {
 
   final LibraryConfigRepo _config;
   final CatalogSecretStore _secrets;
+
+  /// The list, as it changes: after a change here, and after a sync brought
+  /// the settings of another device.
+  ValueListenable<CatalogList> get changes => _config.catalogs;
 
   /// The library's catalogs, in the order they were added.
   Future<List<Catalog>> list() async => (await _config.config).catalogs.items;

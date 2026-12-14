@@ -11,6 +11,7 @@ import 'package:niman/src/core/settings/library_config_repo.dart';
 import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/welcome.dart';
 import 'package:niman/src/db/app_database.dart';
+import 'package:niman/src/opds/catalog/catalog_service.dart';
 import 'package:path/path.dart' as p;
 
 /// The open library's `.niman/settings.json` (T-ML-10): its reader, the
@@ -37,6 +38,12 @@ final class OpenLibrarySettings {
 
   /// The open library's features (#1109); every one on while none is open.
   ValueListenable<Features> get features => _features;
+
+  CatalogService? _catalogs;
+
+  /// The open library's catalogs (#1520), over the one reader of its
+  /// settings; null while none is open.
+  CatalogService? get catalogs => _catalogs;
 
   /// The open library's settings, or the shipped defaults while none is
   /// open (T-ML-10).
@@ -99,12 +106,14 @@ final class OpenLibrarySettings {
       features: _features,
     );
     _configRepo = config;
+    _catalogs = CatalogService(libraryPath: abs, config: config);
     return config;
   }
 
   /// Drops the library's settings: nothing is open.
   void detach() {
     _configRepo = null;
+    _catalogs = null;
     // Nothing is open: every feature reads as on until a library says
     // otherwise, so the next open never starts from the last one's.
     _features.value = const Features();

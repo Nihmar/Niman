@@ -7,6 +7,7 @@ import 'package:niman/src/core/settings/library_settings.dart';
 import 'package:niman/src/core/week_start.dart';
 import 'package:niman/src/epub/epub_look.dart';
 import 'package:niman/src/library/new_item_folder.dart';
+import 'package:niman/src/opds/catalog/catalog_service.dart';
 
 /// The settings a library keeps for itself (#1258), in its
 /// `.niman/settings.json`: the features it offers, its editor, its tree,
@@ -37,6 +38,10 @@ abstract interface class LibraryPreferences {
   /// Records that the introduction was seen (#1109): `featuresReviewed`,
   /// written when the Features screen is left, never when it opens.
   Future<void> markFeaturesReviewed();
+
+  /// The open library's OPDS catalogs (#1520): their list in the settings
+  /// and what this device keeps for each. Null while no library is open.
+  CatalogService? get catalogs;
 
   /// Whether the note editor shows the row-number column (default true).
   Future<bool> get lineNumbersEnabled;
