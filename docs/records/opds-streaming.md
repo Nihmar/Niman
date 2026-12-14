@@ -109,14 +109,49 @@ hashed; its origin and user hashed; the entry's id and page count hashed; the
 page; the width it was fetched at. So **one catalog's pages are never served to
 another's, nor one account's to another's**, across restarts as well, since
 nothing but the name says whose they are. A page kept at a width at least as
-great serves a narrower ask (the decode brings it down); which widths are kept
-is known from this run's reads and writes. `LibraryBooks` drops everything of a
+great serves a narrower ask (the decode brings it down). Which widths are
+kept is learnt from the folder when the comic is opened (`OnlinePageStore.learn`,
+a walk by prefix on an isolate, in `bounded_folder_cache_blocking.dart`) and
+kept up to date by the run's reads and writes, so a comic reopened offline
+after the window was resized or the phone turned finds its pages under another
+width.
+
+**A stand-in.** When a page cannot be had at the width asked — the network is
+down, the account refused, any `OpdsFailure` — and some width of it is kept,
+`OnlineComic` gives the widest kept (`standsIn` says so for that page and
+width) instead of failing: the page on screen is not replaced by the failure box
+because a zoom asked for more. Nothing kept means the failure, as before. The
+reader must not keep the stand-in as the picture of the deeper size:
+`ComicPageImage` evicts its key from the image cache when the source says the
+picture stands in, so the next ask goes to the source again, and gets the
+sharper one once the network is back (`test/widget/comic_page_image_test.dart`). `LibraryBooks` drops everything of a
 catalog (`removeCatalog`, by the first part of the name) when
 `CatalogService.accountChanges` names it — an edit of its address, user,
 password or certificate, or its removal — and does it when the engine was not
 made yet this run too, for pages an earlier run kept. A catalog removed by the
 sync alone, from another device, is not announced; its pages are never served
 and go with the least-recently-used.
+
+**The account changing under an open comic** (`OnlineComics.forget`):
+
+- Each catalog has a count of how many times its way in changed. A connection
+  is made only from an account read under the current count (a read still
+  pending when `forget` runs is asked again), so a transport made with the old
+  account is never put back in the map; and a page whose fetch began under an
+  older count is served but not kept, so nothing the old account fetched
+  lands after `removeCatalog`. `CatalogThumbnails` has the same guard for its
+  connections. (Forgetting force-closes the connections, so a fetch still on the
+  wire fails and is asked for again; the guard covers the bytes already in
+  hand.)
+- A source is opened from a `Catalog` as it was then. When the catalog's
+  address or user is no longer that — or the catalog is gone — `forget` closes
+  the source, and a connection is not made for it either: a secret of now is
+  never paired with the user of before. The screen closes with it
+  (`OnlineComicScreen._check`, which reads the same change through
+  `ShelfCatalogs`), so no "closed" error is shown.
+- Only the password or the certificate changed: the same catalog and user, so
+  reading on is right. The cache of the catalog is dropped, and what is fetched
+  next is fetched with the account of now.
 
 ## Failures
 
@@ -163,8 +198,9 @@ app bar elsewhere —, the device's looks put over the library's, full screen
 for the window, and Back leaving full screen first), and the device's comic
 look (`OutsideComicLook`). The screen watches the library through
 `ShelfCatalogs`: when it closes or another opens (the engine it read with is
-not the library's), the catalog is removed or the feature is switched off, the
-screen goes; it never reads on with a disposed engine.
+not the library's), the catalog is removed or its address or user changes, or
+the feature is switched off, the screen goes; it never reads on with a disposed
+engine. A new password or certificate does not close it.
 
 **Read online** is on the book's page beside **Download** for an entry with a
 page stream; an entry with a stream and no file Niman opens is shown as

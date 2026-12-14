@@ -174,6 +174,11 @@ the library.
 - **DRM.** A protected book is shown and never downloaded; a format Niman
   does not open is listed and disabled.
 
+If the catalog cannot be read the page says why, in plain words, and offers
+what helps: **Enter password** when the catalog asks for one or refuses the
+one this device holds, **Trust this certificate** for a certificate it cannot
+verify, **Retry** when it could not be reached.
+
 ## Reading a comic without downloading it
 
 A catalog that speaks **OPDS-PSE** (Kavita, Komga, Codex, LANraragi) serves a
@@ -193,9 +198,14 @@ before.
 - **What is kept.** The pages fetched are kept in a cache on this device —
   never in the library, never synced — up to 256 MB, the least recently used
   going first. Turning back, or reading the comic again, fetches nothing, and
-  a page kept shows with the network down. Pages are kept for the catalog and
-  the account they were fetched with: changing the catalog's address, user,
-  password or trusted certificate, or removing it, empties them.
+  a page kept shows with the network down, at whatever size it was fetched:
+  after the window was resized or the phone turned, a page kept sharper serves
+  a smaller screen, and a smaller one stays on a larger screen rather than
+  give way to an error. Zooming in with the network down leaves the page as it
+  is, and asks for the sharper picture again the next time. Pages are kept for
+  the catalog and the account they were fetched with: changing the catalog's
+  address, user, password or trusted certificate, or removing it, empties
+  them.
 - **When a page does not come** it says why where it should be — the catalog
   refused the account, asks for one, a certificate to trust, could not be
   reached, or sent something that is no picture — with **Retry**, and the rest
@@ -207,16 +217,14 @@ before.
   place and the choices go with it (a place the library already has for the
   file stays); if it is open while it downloads, it goes on being kept in both.
 - **It goes with what it reads from.** Close the library or open another,
-  remove the catalog or turn the catalogs off, and the comic closes; opening
-  a book of the library takes it away with the Shelf's other pages.
+  remove the catalog or turn the catalogs off, or let the sync bring another
+  address or another user for the catalog, and the comic closes: what it read
+  is not that catalog's any more. A new password or a new trusted certificate
+  does not close it; it reads on with them. Opening a book of the library
+  takes the comic away with the Shelf's other pages.
 - What needs a file or a note — *Open in default app*, a link to a page,
   annotating, text recognition — is greyed, as for a comic opened from outside
   a library.
-
-If the catalog cannot be read the page says why, in plain words, and offers
-what helps: **Enter password** when the catalog asks for one or refuses the
-one this device holds, **Trust this certificate** for a certificate it cannot
-verify, **Retry** when it could not be reached.
 
 ## Pictures
 
