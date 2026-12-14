@@ -123,18 +123,23 @@ final class _Reader {
       tokens.removeLast();
     }
     settleSpaces(tokens);
+    for (var i = 0; i < tokens.length; i++) {
+      final t = tokens[i];
+      if (t.joint &&
+          ((i > 0 && tokens[i - 1].isBreak) ||
+              (i + 1 < tokens.length && tokens[i + 1].isBreak))) {
+        lock ??= const ChapterLock(
+          ChapterLockReason.severalElements,
+          'a line break stands where two blocks are joined',
+        );
+      }
+    }
     return OldRun(tokens, elements, lock);
   }
 
   /// The place the block [next] runs into the block [prev] before it.
   void joint(Site prev, Site next) {
     var start = prev.contentEnd;
-    if (tokens.isNotEmpty && tokens.last.isBreak) {
-      lock ??= const ChapterLock(
-        ChapterLockReason.severalElements,
-        'a line break ends the block a block is joined to',
-      );
-    }
     if (tokens.isNotEmpty && tokens.last.isSpace && !tokens.last.virtual) {
       start = tokens.removeLast().start;
     }
@@ -241,7 +246,10 @@ final class _Reader {
       _space(el.start, el.end, parent, fmt);
       return;
     }
-    if (tokens.isNotEmpty && tokens.last.isSpace && !tokens.last.virtual) {
+    if (tokens.isNotEmpty &&
+        tokens.last.isSpace &&
+        !tokens.last.virtual &&
+        !tokens.last.joint) {
       tokens.removeLast();
     }
     if (tokens.isEmpty) {

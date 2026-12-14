@@ -276,7 +276,7 @@ Map<MdNode, MdLeaf> _splits(List<MdNode> run, MdLeaf? before, MdLeaf? next) {
 
 /// The element a block is a part of that holds nothing else but such parts:
 /// the contents list, a definition list, a figure.
-XEl? _strictOf(Site? site) {
+XEl? strictGroupOf(Site? site) {
   if (site == null) return null;
   final nav = site.nav;
   if (nav != null) return nav;
@@ -295,7 +295,7 @@ int _outside(
   required int line,
 }) {
   final leaf = first ? place.leaf : place.last;
-  final group = _strictOf(leaf?.site);
+  final group = strictGroupOf(leaf?.site);
   if (group == null) return first ? place.start : place.end;
   final all = c.strictGroups[group]!;
   if (leaf != (first ? all.first : all.last)) {

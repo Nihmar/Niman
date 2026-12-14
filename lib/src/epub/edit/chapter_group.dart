@@ -7,6 +7,7 @@ library;
 import 'package:niman/src/epub/edit/chapter_align.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
 import 'package:niman/src/epub/edit/chapter_dress.dart';
+import 'package:niman/src/epub/edit/chapter_insertions.dart';
 import 'package:niman/src/epub/edit/chapter_markup.dart';
 import 'package:niman/src/epub/edit/chapter_md.dart';
 import 'package:niman/src/epub/edit/chapter_md_canon.dart';
@@ -99,6 +100,7 @@ MdNode? _holder(MdLeaf leaf) =>
 bool _fit(MdLeaf leaf) {
   final site = leaf.site;
   if (site == null || site.element == null || leaf.lock != null) return false;
+  if (strictGroupOf(site) != null) return false;
   if (site.kind != SiteKind.paragraph && site.kind != SiteKind.item) {
     return false;
   }

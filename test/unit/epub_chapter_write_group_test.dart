@@ -7,6 +7,8 @@
 // ignore_for_file: missing_whitespace_between_adjacent_strings
 import 'package:flutter_test/flutter_test.dart';
 import 'package:niman/src/epub/edit/chapter_changes.dart';
+import 'package:niman/src/epub/edit/chapter_failure.dart';
+import 'package:niman/src/epub/edit/chapter_write.dart';
 
 import '../fakes/epub_chapter_edit.dart';
 
@@ -198,6 +200,41 @@ void main() {
         contains('<li id="x">uno <i class="k">due</i></li>'),
       );
       expect(result.xhtml, contains('<li>tre quattro</li>'));
+    });
+  });
+
+  group('what a group leaves alone', () {
+    test('a break where two paragraphs would run into one stays as it was', () {
+      final breaks = chapterOf(
+        page('<p>uno due tre</p><p><br/>quattro cinque sei</p><p>sette</p>'),
+      );
+      final result = writeChecked(
+        breaks,
+        breaks.markdown.replaceFirst('tre\n\n', 'tre '),
+      );
+      expect(result.xhtml, contains('quattro cinque sei'));
+    });
+
+    test('a caption of a figure cannot be cut in two', () {
+      final figures = chapterOf(
+        page(
+          '<figure><img src="a.png" alt="x"/>'
+          '<figcaption>una didascalia lunga</figcaption></figure>',
+        ),
+      );
+      expect(
+        () => writeBackChapter(
+          figures,
+          figures.markdown.replaceFirst('una', 'una\n\ndidascalia'),
+        ),
+        throwsA(
+          isA<ChapterWriteFailure>().having(
+            (e) => e.reason,
+            'reason',
+            ChapterFailureReason.noPlace,
+          ),
+        ),
+      );
     });
   });
 }
