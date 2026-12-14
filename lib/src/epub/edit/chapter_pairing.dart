@@ -175,13 +175,15 @@ bool _join(Pairing pairing, MdLeaf o, MdLeaf n) {
     }
     final seenOld = pairing.oldBoxOfNew[b];
     final seenNew = pairing.newBoxOfOld[a];
-    if ((seenOld != null && seenOld != a) ||
+    // Two lists the edit left side by side are one list to the Markdown.
+    final merged = a.kind == MdBoxKind.list;
+    if ((seenOld != null && seenOld != a && !merged) ||
         (seenNew != null && seenNew != b)) {
       return false;
     }
   }
   for (var i = 0; i < old.length; i++) {
-    pairing.oldBoxOfNew[neu[i]] = old[i];
+    pairing.oldBoxOfNew.putIfAbsent(neu[i], () => old[i]);
     pairing.newBoxOfOld[old[i]] = neu[i];
   }
   return true;

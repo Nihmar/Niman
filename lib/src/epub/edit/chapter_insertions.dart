@@ -126,12 +126,10 @@ void _insertRun(
   for (final node in run) {
     _note(c, node);
   }
-  final held = parent == null
-      ? null
-      : (c.pairing.oldBoxOfNew[parent] == null
-            ? null
-            : boxElement(c.pairing.oldBoxOfNew[parent]!));
-  if (held != null && _inNav(held)) {
+  // Blocks beside a block of the contents list, in a list, are in it: the
+  // list holds nothing else.
+  final beside = (next ?? before)?.leaf;
+  if (parent != null && beside?.site?.nav != null) {
     throw c.fail(
       ChapterFailureReason.readOnly,
       run.first.line,
@@ -247,13 +245,6 @@ Map<MdNode, MdLeaf> _splits(List<MdNode> run, MdLeaf? before, MdLeaf? next) {
   if (part(run.first, before)) out[run.first] = before!;
   if (part(run.last, next)) out[run.last] = next!;
   return out;
-}
-
-bool _inNav(XEl element) {
-  for (var up = element.parent; up != null; up = up.parent) {
-    if (up.local == 'nav') return true;
-  }
-  return element.local == 'nav';
 }
 
 /// The element a block is a part of that holds nothing else but such parts:

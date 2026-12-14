@@ -130,6 +130,18 @@ void main() {
     });
   });
 
+  test('two lists the edit leaves side by side stay two lists', () {
+    final book = chapterOf(
+      page(
+        '<ul class="a"><li>uno</li></ul><p>x y z</p><ul class="b"><li>due</li></ul>',
+      ),
+    );
+    final result = writeChecked(book, '- uno\n\n- due\n\n- tre');
+    expect(result.xhtml, contains('<ul class="a"><li>uno</li></ul>'));
+    expect(result.xhtml, contains('<ul class="b"><li>due</li>'));
+    expect(result.xhtml, contains('<li>tre</li>'));
+  });
+
   group('tasks', () {
     final book = chapterOf(
       page(
