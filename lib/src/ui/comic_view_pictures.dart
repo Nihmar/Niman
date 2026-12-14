@@ -3,7 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/comic/comic_view.dart';
 import 'package:niman/src/ui/comic_picture.dart';
 
@@ -21,7 +21,7 @@ final class ComicViewPictures extends StatelessWidget {
   });
 
   /// The comic.
-  final ComicSession session;
+  final ComicSource session;
 
   /// The pages to draw.
   final ComicView view;

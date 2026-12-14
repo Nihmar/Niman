@@ -1,10 +1,11 @@
 /// A comic's page as an image (#1420), decoded at the size it is seen at.
 ///
-/// The bytes come from the comic's session (`ComicSession.page`, moved off
-/// the worker's isolate without a copy), and the decode is bounded by a box
-/// in physical pixels, as `attachment_picture.dart` bounds a picture, so a
-/// 3000 px page seen on a phone is a bitmap of the phone's size. The image
-/// cache keys what is decoded by the session, the page and the box.
+/// The bytes come from the comic's source (`ComicSource.page`: an archive's,
+/// moved off the worker's isolate without a copy, or a catalog's), and the
+/// decode is bounded by a box in physical pixels, as `attachment_picture.dart`
+/// bounds a picture, so a 3000 px page seen on a phone is a bitmap of the
+/// phone's size. The image cache keys what is decoded by the source, the page
+/// and the box.
 library;
 
 import 'dart:math' as math;
@@ -12,7 +13,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
-import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/ui/comic_page_key.dart';
 
 /// The most pixels a decoded page holds, whatever it is zoomed to: a page of
@@ -48,7 +49,7 @@ final class ComicPageImage extends ImageProvider<ComicPageKey> {
   const new(this.session, this.index, {this.width = 0, this.height = 0});
 
   /// The comic the page is read from.
-  final ComicSession session;
+  final ComicSource session;
 
   /// The page, counted from 0.
   final int index;
@@ -58,6 +59,30 @@ final class ComicPageImage extends ImageProvider<ComicPageKey> {
 
   /// The decode box's height in physical pixels; 0 for none.
   final int height;
+
+  /// How wide, in physical pixels, the page is decoded at most: what a
+  /// source that can send it smaller is told, so that it sends no more than
+  /// the decode keeps (0 when the box does not bound it).
+  ///
+  /// The box's width, or, when its height binds the page first, the width the
+  /// page has at that height — from the page's shape, which a source learns
+  /// as it goes. Never from a size learnt of a page that was fetched small: a
+  /// zoom that then asks for a deeper decode must get a sharper picture.
+  int get fetchWidth {
+    final sizes = session.sizes.value;
+    final size = index < sizes.length ? sizes[index] : null;
+    var wide = width;
+    if (height > 0 && size != null && size.height > 0) {
+      final byHeight = (height * size.width / size.height).ceil();
+      wide = wide == 0 ? byHeight : math.min(wide, byHeight);
+    }
+    if (wide > 0 && size != null && size.height > 0) {
+      // The decode never keeps more pixels than the cap.
+      final cap = math.sqrt(maxPagePixels * size.width / size.height).floor();
+      wide = math.min(wide, math.max(1, cap));
+    }
+    return wide;
+  }
 
   @override
   Future<ComicPageKey> obtainKey(ImageConfiguration configuration) =>
@@ -82,7 +107,7 @@ final class ComicPageImage extends ImageProvider<ComicPageKey> {
   }
 
   Future<ui.Codec> _decode(ImageDecoderCallback decode) async {
-    final bytes = await session.page(index);
+    final bytes = await session.page(index, width: fetchWidth);
     final buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
     return await decode(
       buffer,

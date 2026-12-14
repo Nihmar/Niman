@@ -3,7 +3,7 @@
 library;
 
 import 'package:flutter/material.dart';
-import 'package:niman/src/comic/comic_session.dart';
+import 'package:niman/src/comic/comic_source.dart';
 import 'package:niman/src/preview/decode_bound.dart';
 import 'package:niman/src/ui/comic_page_image.dart';
 
@@ -15,7 +15,7 @@ import 'package:niman/src/ui/comic_page_image.dart';
 /// What a picture draws with and what a neighbour is prefetched with, so that
 /// the second finds the first's decode in the image cache.
 ComicPageImage comicPageImage(
-  ComicSession session,
+  ComicSource session,
   int page,
   Size box,
   double ratio, {
@@ -47,7 +47,7 @@ final class ComicPicture extends StatelessWidget {
   });
 
   /// The comic.
-  final ComicSession session;
+  final ComicSource session;
 
   /// The page, counted from 0.
   final int page;
