@@ -822,6 +822,37 @@ final class AppStrings {
   static String searchShowingFirst(int shown, int total) =>
       _s.searchShowingFirst(shown, total);
   static String get searchStop => _s.searchStop;
+  static String get searchFiltersTooltip => _s.searchFiltersTooltip;
+  static String get searchFilterTag => _s.searchFilterTag;
+  static String get searchFilterFolder => _s.searchFilterFolder;
+  static String get searchFilterModifiedSince => _s.searchFilterModifiedSince;
+  static String get searchFilterModifiedBefore => _s.searchFilterModifiedBefore;
+  static String get searchFilterCreatedSince => _s.searchFilterCreatedSince;
+  static String get searchFilterCreatedBefore => _s.searchFilterCreatedBefore;
+  static String get searchFilterHasLinks => _s.searchFilterHasLinks;
+  static String get searchFilterType => _s.searchFilterType;
+  static String get searchFilterLinksTo => _s.searchFilterLinksTo;
+  static String get searchOrderRelevance => _s.searchOrderRelevance;
+  static String get searchHelpTitle => _s.searchHelpTitle;
+  static String get searchHelpWords => _s.searchHelpWords;
+  static String get searchHelpPhrase => _s.searchHelpPhrase;
+  static String get searchHelpNot => _s.searchHelpNot;
+  static String get searchHelpOr => _s.searchHelpOr;
+  static String get searchHelpTag => _s.searchHelpTag;
+  static String get searchHelpField => _s.searchHelpField;
+  static String get searchHelpFolder => _s.searchHelpFolder;
+  static String get searchHelpDates => _s.searchHelpDates;
+  static String get searchHelpLinks => _s.searchHelpLinks;
+  static String get searchHelpType => _s.searchHelpType;
+  static String get searchHelpLinksTo => _s.searchHelpLinksTo;
+  static String get searchHelpNotes => _s.searchHelpNotes;
+  static String get searchInFolderAction => _s.searchInFolderAction;
+  static String get searchRecentTitle => _s.searchRecentTitle;
+  static String get searchSavedTitle => _s.searchSavedTitle;
+  static String get searchRemoveRecent => _s.searchRemoveRecent;
+  static String get searchSaveQuery => _s.searchSaveQuery;
+  static String get searchUnsaveQuery => _s.searchUnsaveQuery;
+  static String get searchSavedMoveToTop => _s.searchSavedMoveToTop;
   static String searchScanning(int scanned, int total) =>
       _s.searchScanning(scanned, total);
 
@@ -829,6 +860,15 @@ final class AppStrings {
   static String searchTasksAndEvents(int count) =>
       _s.searchTasksAndEvents(count);
   static String searchNotes(int count) => _s.searchNotes(count);
+  static String searchMatches(int count) => _s.searchMatches(count);
+  static String searchMatchesAtLeast(int count) =>
+      _s.searchMatchesAtLeast(count);
+  static String get searchMatchesFurther => _s.searchMatchesFurther;
+  static String get searchLookingInIndex => _s.searchLookingInIndex;
+  static String get searchInsideWords => _s.searchInsideWords;
+  static String get searchNoWholeWords => _s.searchNoWholeWords;
+  static String get searchInsideWordsScan => _s.searchInsideWordsScan;
+  static String searchDidYouMean(String text) => _s.searchDidYouMean(text);
   static String searchGoal(String scope) => _s.searchGoal(scope);
 
   // Replace (T-M3-10): the search screen's optional exact-word replace.

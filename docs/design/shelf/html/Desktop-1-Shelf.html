@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Scaffale — scaffale, desktop</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Literata:opsz,wght@7..72,400;7..72,600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1A5FB4}a:hover{color:#134a8c}
+.rl{all:unset;box-sizing:border-box;width:56px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:#5F6368;border-radius:10px;cursor:pointer}
+.sd{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;height:32px;padding:0 10px;border-radius:6px;font-size:13px;color:#2B2D31;cursor:pointer}
+.sd:hover{background:#ECEDEF}
+.chip{all:unset;box-sizing:border-box;height:28px;padding:0 12px;border-radius:14px;border:1px solid #D5D7DA;font-size:12px;color:#3C4043;display:flex;align-items:center;gap:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; display: flex; background: #FFFFFF; font-family: Inter, system-ui, sans-serif; color: #1F1F1F; overflow: hidden">
+  <nav aria-label="Destinazioni" style="width: 72px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 12px; background: #F7F7F8; border-right: 1px solid #E3E4E6">
+    <button class="rl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path></svg>File</button>
+    <button class="rl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Cerca</button>
+    <button class="rl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg>Home</button>
+    <button class="rl" aria-current="page" style="color: #123F78; font-weight: 600"><span style="display: flex; width: 48px; height: 28px; border-radius: 14px; background: #D6E3F7; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="#123F78" stroke="#123F78" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h4v15H4zM10 5h4v15h-4zM15.5 6.2l3.6-1 3.4 13.6-3.6 1z"></path></svg></span>Scaffale</button>
+    <button class="rl"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="14" height="12" rx="2"></rect><path d="M7 5h12a2 2 0 012 2v9"></path></svg>Studio</button>
+    <span style="flex: 1"></span>
+    <button class="rl" style="margin-bottom: 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg>Impostazioni</button>
+  </nav>
+  <aside aria-label="Scaffale e cataloghi" style="width: 248px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px; padding: 16px 10px; background: #F7F7F8; border-right: 1px solid #E3E4E6">
+    <button class="sd" style="background: #E4ECF8; color: #123F78; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h4v15H4zM10 5h4v15h-4zM15.5 6.2l3.6-1 3.4 13.6-3.6 1z"></path></svg><span style="flex: 1">Nella libreria</span><span style="font-size: 12px">34</span></button>
+    <div style="margin: 18px 10px 6px; font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #5F6368">Cataloghi</div>
+    <button class="sd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"></rect><rect x="3" y="13" width="18" height="7" rx="1.5"></rect></svg>Calibre di casa</button>
+    <button class="sd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"></rect><rect x="3" y="13" width="18" height="7" rx="1.5"></rect></svg>Kavita — fumetti</button>
+    <button class="sd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"></rect><rect x="3" y="13" width="18" height="7" rx="1.5"></rect></svg>Jellyfin</button>
+    <button class="sd"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg>Project Gutenberg</button>
+    <button class="sd" style="color: #1A5FB4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Aggiungi catalogo</button>
+    <span style="flex: 1"></span>
+    <div style="padding: 10px; font-size: 12px; line-height: 1.45; color: #5F6368">I libri scaricati vanno in <b style="color: #2B2D31; font-weight: 500">Libri/</b>, una cartella per autore, e si sincronizzano con la libreria.</div>
+  </aside>
+  <main style="flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 20px 32px; gap: 18px; overflow: hidden">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <h1 style="margin: 0; font-size: 22px; font-weight: 600">Nella libreria</h1>
+      <span style="flex: 1"></span>
+      <label style="display: flex; align-items: center; gap: 8px; width: 280px; height: 34px; box-sizing: border-box; padding: 0 12px; border: 1px solid #D5D7DA; border-radius: 8px; color: #5F6368; font-size: 13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input placeholder="Titolo o autore" style="all: unset; flex: 1; font-size: 13px"></label>
+      <button class="chip" style="height: 34px; border-radius: 8px">Ultima lettura<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center">
+      <button class="chip" style="background: #E4ECF8; border-color: #B7CBEA; color: #123F78; font-weight: 500">Tutti · 34</button>
+      <button class="chip">In lettura · 3</button>
+      <button class="chip">Non letti · 27</button>
+      <button class="chip">Letti · 4</button>
+      <span style="width: 1px; height: 20px; background: #E3E4E6; margin: 0 6px"></span>
+      <button class="chip">EPUB</button>
+      <button class="chip">PDF</button>
+      <button class="chip">Fumetti</button>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center; margin-top: -8px">
+      <button class="chip">Voto<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <button class="chip">Con recensione</button>
+      <button class="chip">Con evidenziazioni</button>
+      <span style="width: 1px; height: 20px; background: #E3E4E6; margin: 0 6px"></span>
+      <button class="chip">Catalogo<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <button class="chip">Autore<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <button class="chip">Serie<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+    </div>
+    <section aria-label="In lettura" style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #3C4043">In lettura</h2>
+      <div style="display: flex; gap: 16px">
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; width: 330px; height: 132px; display: flex; gap: 14px; padding: 12px; border: 1px solid #E3E4E6; border-radius: 10px">
+            <span style="width: 72px; height: 106px; flex-shrink: 0; border-radius: 3px; background: #7A3B2E; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 10px; line-height: 1.2; padding: 8px 6px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">I promessi sposi</span>
+            <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1">
+              <span style="font-size: 14px; font-weight: 600; color: #1F1F1F">I promessi sposi</span>
+              <span style="font-size: 12px; color: #5F6368">Alessandro Manzoni</span>
+              <span style="flex: 1"></span>
+              <span style="font-size: 12px; color: #3C4043">Capitolo XII · 34%</span>
+              <span style="display: block; height: 4px; border-radius: 2px; background: #E3E4E6; overflow: hidden"><span style="display: block; height: 4px; background: #1A5FB4; width: 34%"></span></span>
+            </span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; width: 330px; height: 132px; display: flex; gap: 14px; padding: 12px; border: 1px solid #E3E4E6; border-radius: 10px">
+            <span style="width: 72px; height: 106px; flex-shrink: 0; border-radius: 3px; background: #1F4E6B; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 10px; line-height: 1.2; padding: 8px 6px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Moby Dick</span>
+            <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1">
+              <span style="font-size: 14px; font-weight: 600; color: #1F1F1F">Moby Dick</span>
+              <span style="font-size: 12px; color: #5F6368">Herman Melville</span>
+              <span style="flex: 1"></span>
+              <span style="font-size: 12px; color: #3C4043">Chapter 41 · 29%</span>
+              <span style="display: block; height: 4px; border-radius: 2px; background: #E3E4E6; overflow: hidden"><span style="display: block; height: 4px; background: #1A5FB4; width: 29%"></span></span>
+            </span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; width: 330px; height: 132px; display: flex; gap: 14px; padding: 12px; border: 1px solid #E3E4E6; border-radius: 10px">
+            <span style="width: 72px; height: 106px; flex-shrink: 0; border-radius: 3px; background: #B5651D; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 10px; line-height: 1.2; padding: 8px 6px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Little Nemo (1905)</span>
+            <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1">
+              <span style="font-size: 14px; font-weight: 600; color: #1F1F1F">Little Nemo (1905)</span>
+              <span style="font-size: 12px; color: #5F6368">Winsor McCay</span>
+              <span style="flex: 1"></span>
+              <span style="font-size: 12px; color: #3C4043">Pagina 18 di 64 · 28%</span>
+              <span style="display: block; height: 4px; border-radius: 2px; background: #E3E4E6; overflow: hidden"><span style="display: block; height: 4px; background: #1A5FB4; width: 28%"></span></span>
+            </span>
+          </button>
+        
+      </div>
+    </section>
+    <section aria-label="Tutti i libri" style="display: flex; flex-direction: column; gap: 10px">
+      <h2 style="margin: 0; font-size: 13px; font-weight: 600; color: #3C4043">Tutti</h2>
+      <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 22px 18px">
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #3E5C3A; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">La coscienza di Zeno<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">EPUB</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">La coscienza di Zeno</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Italo Svevo</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="Nessun voto"></span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: transparent; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 0%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #5B3A6B; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Il fu Mattia Pascal<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">EPUB</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Il fu Mattia Pascal</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Luigi Pirandello</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="5 stelle su 5">★★★★★</span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: #E3E4E6; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 100%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #2F3B45; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Frankenstein<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">EPUB</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Frankenstein</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Mary Shelley</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="Nessun voto"></span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: transparent; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 0%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #8A5A44; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Pride and Prejudice<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">EPUB</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Pride and Prejudice</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Jane Austen</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="4 stelle su 5">★★★★☆</span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: #E3E4E6; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 62%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #6B4E2E; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Le confessioni d’un italiano<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">EPUB</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Le confessioni d’un italiano</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ippolito Nievo</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="Nessun voto"></span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: transparent; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 0%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #4A5560; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Manuale del NAS<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">PDF</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Manuale del NAS</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Synology</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="Nessun voto"></span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: #E3E4E6; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 12%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #1D5C63; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Ventimila leghe sotto i mari<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">EPUB</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Ventimila leghe sotto i mari</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Jules Verne</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="Nessun voto"></span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: transparent; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 0%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #5C1F24; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Dracula<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">EPUB</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Dracula</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Bram Stoker</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="3 stelle su 5">★★★☆☆</span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: #E3E4E6; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 100%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #7B6A2E; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Cuore<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">EPUB</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Cuore</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Edmondo De Amicis</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="Nessun voto"></span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: transparent; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 0%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #A0522D; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Krazy Kat (1918)<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">CBZ</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Krazy Kat (1918)</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">George Herriman</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="Nessun voto"></span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: transparent; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 0%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #3B3B58; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Il Principe<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">PDF</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Il Principe</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Niccolò Machiavelli</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="Nessun voto"></span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: transparent; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 0%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #6E7F3A; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Siddhartha<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">EPUB</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Siddhartha</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Hermann Hesse</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="Nessun voto"></span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: transparent; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 0%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #3A3A3A; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Sherlock Holmes<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">EPUB</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Sherlock Holmes</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Arthur Conan Doyle</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="4 stelle su 5">★★★★☆</span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: #E3E4E6; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 100%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #4F6D7A; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Il ritratto di Dorian Gray<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">EPUB</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Il ritratto di Dorian Gray</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Oscar Wilde</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="Nessun voto"></span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: transparent; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 0%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #9C4A1A; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Le avventure di Pinocchio<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">EPUB</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Le avventure di Pinocchio</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Carlo Collodi</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="Nessun voto"></span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: #E3E4E6; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 45%"></span></span>
+          </button>
+        
+          <button style="all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 6px">
+            <span style="position: relative; display: block; aspect-ratio: 2 / 3; border-radius: 3px; background: #5A2A27; color: #FFFFFF; font-family: Literata, Georgia, serif; font-size: 13px; line-height: 1.25; padding: 12px 10px; box-sizing: border-box; box-shadow: 0 1px 3px rgba(0,0,0,.2)">Divina Commedia<span style="position: absolute; left: 6px; bottom: 6px; font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; padding: 2px 5px; border-radius: 3px; background: rgba(255,255,255,.92); color: #2B2D31">EPUB</span></span>
+            <span style="font-size: 12px; font-weight: 500; color: #1F1F1F; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Divina Commedia</span>
+            <span style="font-size: 11px; color: #5F6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Dante Alighieri</span>
+            <span style="font-size: 11px; letter-spacing: 1px; color: #B06000; height: 14px" aria-label="Nessun voto"></span>
+            <span style="display: block; height: 3px; border-radius: 2px; background: transparent; overflow: hidden"><span style="display: block; height: 3px; background: #1A5FB4; width: 0%"></span></span>
+          </button>
+        
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

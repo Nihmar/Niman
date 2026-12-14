@@ -1069,14 +1069,79 @@ final class UkrainianStrings extends Strings {
   String get searchModeContains => 'Містить';
   @override
   String get searchEmptyHint =>
-      'Напишіть, щоб шукати в бібліотеці, або ключ = значення, щоб '
-      'фільтрувати за метаданими';
+      'Введіть, щоб шукати в бібліотеці. Додайте фільтри, наприклад #мітка, '
+      'in:тека або status:draft; кнопка ? показує синтаксис';
   @override
   String get searchTooShortHint => 'Введіть щонайменше 2 символи';
   @override
   String get searchNoMatches => 'Немає результатів';
   @override
   String get searchLoadMore => 'Показати ще';
+  @override
+  String get searchFiltersTooltip => 'Фільтри';
+  @override
+  String get searchFilterTag => 'Мітка';
+  @override
+  String get searchFilterFolder => 'Тека';
+  @override
+  String get searchFilterModifiedSince => 'Змінено з';
+  @override
+  String get searchFilterModifiedBefore => 'Змінено до';
+  @override
+  String get searchFilterCreatedSince => 'Створено з';
+  @override
+  String get searchFilterCreatedBefore => 'Створено до';
+  @override
+  String get searchFilterHasLinks => 'Має посилання';
+  @override
+  String get searchFilterType => 'Тип нотатки';
+  @override
+  String get searchFilterLinksTo => 'Посилається на';
+  @override
+  String get searchOrderRelevance => 'Релевантність';
+  @override
+  String get searchHelpTitle => 'Синтаксис пошуку';
+  @override
+  String get searchHelpWords => 'Обидва слова; останнє також як початок слова';
+  @override
+  String get searchHelpPhrase => 'Точна фраза';
+  @override
+  String get searchHelpNot => 'Без слова';
+  @override
+  String get searchHelpOr => 'Одне або інше (OR великими літерами)';
+  @override
+  String get searchHelpTag => 'Має мітку';
+  @override
+  String get searchHelpField => 'Поле frontmatter (підходить і status = draft)';
+  @override
+  String get searchHelpFolder => 'Усередині теки';
+  @override
+  String get searchHelpDates =>
+      'Змінено або створено: рік, місяць або день, з > < >= <=';
+  @override
+  String get searchHelpLinks => 'Має посилання на іншу нотатку';
+  @override
+  String get searchHelpType => 'Нотатки такого типу';
+  @override
+  String get searchHelpLinksTo => 'Нотатки, що посилаються на нотатку';
+  @override
+  String get searchHelpNotes =>
+      'OR поєднує два слова або два фільтри; між словом і фільтром це просто '
+      'слово OR. has:task ще недоступний: індекс не знає завдань.';
+  @override
+  String get searchInFolderAction => 'Шукати в цій теці';
+  @override
+  String get searchRecentTitle => 'Нещодавні пошуки';
+  @override
+  String get searchSavedTitle => 'Збережені пошуки';
+  @override
+  String get searchRemoveRecent => 'Видалити з нещодавніх пошуків';
+  @override
+  String get searchSaveQuery => 'Зберегти цей пошук';
+  @override
+  String get searchUnsaveQuery => 'Видалити зі збережених пошуків';
+  @override
+  String get searchSavedMoveToTop => 'Перемістити нагору';
   @override
   String get searchStop => 'Зупинити';
   @override
@@ -1088,6 +1153,24 @@ final class UkrainianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Завдання та події · $count';
   @override
   String searchNotes(int count) => 'Нотатки · $count';
+  @override
+  String searchMatches(int count) => 'Збіги: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Збіги: $count+';
+  @override
+  String get searchMatchesFurther => 'Збіги далі';
+  @override
+  String get searchLookingInIndex => 'Пошук у словах індексу…';
+  @override
+  String get searchInsideWords =>
+      'Цілих слів не знайдено — показано збіги всередині слів';
+  @override
+  String get searchNoWholeWords => 'Цілих слів не знайдено';
+  @override
+  String get searchInsideWordsScan =>
+      'Шукати всередині слів (читає всі нотатки)';
+  @override
+  String searchDidYouMean(String text) => 'Можливо, ви мали на увазі $text?';
   @override
   String searchGoal(String scope) => 'Мета: $scope';
 

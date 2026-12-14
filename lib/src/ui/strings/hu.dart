@@ -1071,14 +1071,80 @@ final class HungarianStrings extends Strings {
   String get searchModeContains => 'Tartalmaz';
   @override
   String get searchEmptyHint =>
-      'Írj valamit a könyvtár kereséséhez, vagy kulcs = érték a frontmatter '
-      'szerinti szűréshez';
+      'Írjon a könyvtárban való kereséshez. Adjon hozzá szűrőket, pl. #címke, '
+      'in:mappa vagy status:draft; a ? gomb mutatja a szintaxist';
   @override
   String get searchTooShortHint => 'Írd be legalább 2 jelet';
   @override
   String get searchNoMatches => 'Nincs találat';
   @override
   String get searchLoadMore => 'Több megjelenítése';
+  @override
+  String get searchFiltersTooltip => 'Szűrők';
+  @override
+  String get searchFilterTag => 'Címke';
+  @override
+  String get searchFilterFolder => 'Mappa';
+  @override
+  String get searchFilterModifiedSince => 'Módosítva ettől';
+  @override
+  String get searchFilterModifiedBefore => 'Módosítva eddig';
+  @override
+  String get searchFilterCreatedSince => 'Létrehozva ettől';
+  @override
+  String get searchFilterCreatedBefore => 'Létrehozva eddig';
+  @override
+  String get searchFilterHasLinks => 'Vannak hivatkozásai';
+  @override
+  String get searchFilterType => 'Jegyzet típusa';
+  @override
+  String get searchFilterLinksTo => 'Hivatkozik rá';
+  @override
+  String get searchOrderRelevance => 'Relevancia';
+  @override
+  String get searchHelpTitle => 'Keresési szintaxis';
+  @override
+  String get searchHelpWords => 'Mindkét szó; az utolsó szókezdetként is';
+  @override
+  String get searchHelpPhrase => 'A pontos kifejezés';
+  @override
+  String get searchHelpNot => 'A szó nélkül';
+  @override
+  String get searchHelpOr => 'Az egyik vagy a másik (OR nagybetűvel)';
+  @override
+  String get searchHelpTag => 'Megvan a címkéje';
+  @override
+  String get searchHelpField => 'Frontmatter mező (a status = draft is jó)';
+  @override
+  String get searchHelpFolder => 'A mappán belül';
+  @override
+  String get searchHelpDates =>
+      'Módosítva vagy létrehozva: év, hónap vagy nap, > < >= <= jelekkel';
+  @override
+  String get searchHelpLinks => 'Hivatkozik egy másik jegyzetre';
+  @override
+  String get searchHelpType => 'Ilyen típusú jegyzetek';
+  @override
+  String get searchHelpLinksTo =>
+      'Jegyzetek, amelyek erre a jegyzetre hivatkoznak';
+  @override
+  String get searchHelpNotes =>
+      'Az OR két szót vagy két szűrőt kapcsol; szó és szűrő között csak az OR '
+      'szó. A has:task még nem érhető el: az index nem ismeri a feladatokat.';
+  @override
+  String get searchInFolderAction => 'Keresés ebben a mappában';
+  @override
+  String get searchRecentTitle => 'Legutóbbi keresések';
+  @override
+  String get searchSavedTitle => 'Mentett keresések';
+  @override
+  String get searchRemoveRecent => 'Eltávolítás a legutóbbi keresések közül';
+  @override
+  String get searchSaveQuery => 'Keresés mentése';
+  @override
+  String get searchUnsaveQuery => 'Eltávolítás a mentett keresések közül';
+  @override
+  String get searchSavedMoveToTop => 'Mozgatás az élre';
   @override
   String get searchStop => 'Leállítás';
   @override
@@ -1091,6 +1157,24 @@ final class HungarianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Feladatok és események · $count';
   @override
   String searchNotes(int count) => 'Jegyzetek · $count';
+  @override
+  String searchMatches(int count) => '$count találat';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ találat';
+  @override
+  String get searchMatchesFurther => 'Találatok lejjebb';
+  @override
+  String get searchLookingInIndex => 'Keresés az index szavai között…';
+  @override
+  String get searchInsideWords =>
+      'Nincs egész szó — a szavakon belüli találatok láthatók';
+  @override
+  String get searchNoWholeWords => 'Nincs egész szó';
+  @override
+  String get searchInsideWordsScan =>
+      'Keresés szavakon belül (minden jegyzetet beolvas)';
+  @override
+  String searchDidYouMean(String text) => 'Erre gondolt: $text?';
   @override
   String searchGoal(String scope) => '$scope cél';
 

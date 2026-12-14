@@ -1077,14 +1077,79 @@ final class PolishStrings extends Strings {
   String get searchModeContains => 'Zawiera';
   @override
   String get searchEmptyHint =>
-      'Wpisz, aby przeszukać bibliotekę, lub klucz = wartość, aby '
-      'filtrować po frontmatter';
+      'Wpisz, aby przeszukać bibliotekę. Dodaj filtry, np. #tag, in:folder lub '
+      'status:draft; przycisk ? pokazuje składnię';
   @override
   String get searchTooShortHint => 'Wpisz co najmniej 2 znaki';
   @override
   String get searchNoMatches => 'Brak wyników';
   @override
   String get searchLoadMore => 'Pokaż więcej';
+  @override
+  String get searchFiltersTooltip => 'Filtry';
+  @override
+  String get searchFilterTag => 'Tag';
+  @override
+  String get searchFilterFolder => 'Folder';
+  @override
+  String get searchFilterModifiedSince => 'Zmieniona od';
+  @override
+  String get searchFilterModifiedBefore => 'Zmieniona przed';
+  @override
+  String get searchFilterCreatedSince => 'Utworzona od';
+  @override
+  String get searchFilterCreatedBefore => 'Utworzona przed';
+  @override
+  String get searchFilterHasLinks => 'Ma łącza';
+  @override
+  String get searchFilterType => 'Rodzaj notatki';
+  @override
+  String get searchFilterLinksTo => 'Linkuje do';
+  @override
+  String get searchOrderRelevance => 'Trafność';
+  @override
+  String get searchHelpTitle => 'Składnia wyszukiwania';
+  @override
+  String get searchHelpWords => 'Oba słowa; ostatnie także jako początek słowa';
+  @override
+  String get searchHelpPhrase => 'Dokładna fraza';
+  @override
+  String get searchHelpNot => 'Bez słowa';
+  @override
+  String get searchHelpOr => 'Jedno lub drugie (OR wielkimi literami)';
+  @override
+  String get searchHelpTag => 'Ma tag';
+  @override
+  String get searchHelpField => 'Pole frontmatter (status = draft też działa)';
+  @override
+  String get searchHelpFolder => 'Wewnątrz folderu';
+  @override
+  String get searchHelpDates =>
+      'Zmieniona lub utworzona: rok, miesiąc lub dzień, z > < >= <=';
+  @override
+  String get searchHelpLinks => 'Ma link do innej notatki';
+  @override
+  String get searchHelpType => 'Notatki tego rodzaju';
+  @override
+  String get searchHelpLinksTo => 'Notatki linkujące do notatki';
+  @override
+  String get searchHelpNotes =>
+      'OR łączy dwa słowa lub dwa filtry; między słowem a filtrem to po prostu '
+      'słowo OR. has:task jeszcze nie jest dostępne: indeks nie zna zadań.';
+  @override
+  String get searchInFolderAction => 'Szukaj w tym folderze';
+  @override
+  String get searchRecentTitle => 'Ostatnie wyszukiwania';
+  @override
+  String get searchSavedTitle => 'Zapisane wyszukiwania';
+  @override
+  String get searchRemoveRecent => 'Usuń z ostatnich wyszukiwań';
+  @override
+  String get searchSaveQuery => 'Zapisz to wyszukiwanie';
+  @override
+  String get searchUnsaveQuery => 'Usuń z zapisanych wyszukiwań';
+  @override
+  String get searchSavedMoveToTop => 'Przenieś na górę';
   @override
   String get searchStop => 'Zatrzymaj';
   @override
@@ -1096,6 +1161,24 @@ final class PolishStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Zadania i wydarzenia · $count';
   @override
   String searchNotes(int count) => 'Notatki · $count';
+  @override
+  String searchMatches(int count) => 'Dopasowania: $count';
+  @override
+  String searchMatchesAtLeast(int count) => 'Dopasowania: $count+';
+  @override
+  String get searchMatchesFurther => 'Dopasowania dalej';
+  @override
+  String get searchLookingInIndex => 'Szukanie wśród słów indeksu…';
+  @override
+  String get searchInsideWords =>
+      'Nie znaleziono całych słów — pokazano trafienia wewnątrz słów';
+  @override
+  String get searchNoWholeWords => 'Nie znaleziono całych słów';
+  @override
+  String get searchInsideWordsScan =>
+      'Szukaj wewnątrz słów (czyta wszystkie notatki)';
+  @override
+  String searchDidYouMean(String text) => 'Czy chodziło Ci o $text?';
   @override
   String searchGoal(String scope) => 'Cel: $scope';
 

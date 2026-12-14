@@ -32,7 +32,9 @@ import 'package:niman/src/history/snapshot_policy.dart';
 import 'package:niman/src/markdown/note_bytes.dart';
 import 'package:niman/src/markdown/note_framing.dart';
 import 'package:niman/src/search/note_scan.dart';
+import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace_pattern.dart';
+import 'package:niman/src/search/replace_scope.dart';
 import 'package:path/path.dart' as p;
 
 export 'package:niman/src/search/replace_pattern.dart'
@@ -146,12 +148,13 @@ abstract interface class ReplaceSource {
   /// Scans the candidate notes for occurrences of [term], read as [mode]
   /// says, and returns the matching notes (occurrence counts + sample
   /// contexts), read off the UI isolate. [onlyPath] narrows the scan to one
-  /// note.
+  /// note; [scope], to the notes the search it follows named (#1502).
   Future<List<ReplaceMatchNote>> previewMatches(
     String term, {
     required bool caseSensitive,
     ReplaceMode mode,
     String? onlyPath,
+    SearchQuery? scope,
   });
 
   /// The preview as it is read (#1463): an event after each step with the
@@ -163,6 +166,7 @@ abstract interface class ReplaceSource {
     required bool caseSensitive,
     ReplaceMode mode,
     String? onlyPath,
+    SearchQuery? scope,
     int limit,
   });
 
@@ -173,13 +177,15 @@ abstract interface class ReplaceSource {
   /// many there are.
   ///
   /// [only] narrows the run to those library-relative paths (the
-  /// single-note replace); [skip] paths are never touched (open notes).
+  /// single-note replace); [scope] to the notes the search it follows named
+  /// (#1502); [skip] paths are never touched (open notes).
   Future<ReplaceReport> replaceAll({
     required String term,
     required String replacement,
     required bool caseSensitive,
     ReplaceMode mode,
     Set<String>? only,
+    SearchQuery? scope,
     Set<String> skip,
     void Function(int done, int total)? onProgress,
   });
@@ -217,12 +223,14 @@ final class ReplaceRunner implements ReplaceSource {
     required bool caseSensitive,
     ReplaceMode mode = ReplaceMode.words,
     String? onlyPath,
+    SearchQuery? scope,
   }) async {
     final preview = await previewStream(
       term,
       caseSensitive: caseSensitive,
       mode: mode,
       onlyPath: onlyPath,
+      scope: scope,
       limit: 1 << 30,
     ).last;
     return preview.notes;
@@ -234,13 +242,22 @@ final class ReplaceRunner implements ReplaceSource {
     required bool caseSensitive,
     ReplaceMode mode = ReplaceMode.words,
     String? onlyPath,
+    SearchQuery? scope,
     int limit = replacePreviewLimit,
   }) async* {
     // Whole words come from the full-text index; any occurrence and an
     // expression have no index to ask, and read every note — the walk the
     // Contains search takes (`scanNotes`), cancellable and with its progress.
+    // A search with filters narrows the notes to the ones it named.
     final only = onlyPath == null ? null : {onlyPath};
-    final source = only == null && mode != ReplaceMode.words
+    final scoped = only == null && (scope?.hasRestrictions ?? false);
+    final source = scoped
+        ? await replaceScopeSource(
+            _db,
+            scope!,
+            words: mode == ReplaceMode.words,
+          )
+        : only == null && mode != ReplaceMode.words
         ? IndexNoteSource(_db)
         : ListNoteSource(await _candidates(term, mode, only: only));
     yield* _preview(
@@ -355,11 +372,19 @@ final class ReplaceRunner implements ReplaceSource {
     required bool caseSensitive,
     ReplaceMode mode = ReplaceMode.words,
     Set<String>? only,
+    SearchQuery? scope,
     Set<String> skip = const {},
     void Function(int done, int total)? onProgress,
   }) async {
+    final scoped = only == null && (scope?.hasRestrictions ?? false);
     return await replaceNotes(
-      await _candidates(term, mode, only: only),
+      scoped
+          ? await replaceScopePaths(
+              _db,
+              scope!,
+              words: mode == ReplaceMode.words,
+            )
+          : await _candidates(term, mode, only: only),
       term: term,
       replacement: replacement,
       mode: mode,

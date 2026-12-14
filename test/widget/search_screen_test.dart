@@ -7,8 +7,14 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:niman/src/search/passage_needle.dart';
+import 'package:niman/src/search/passage_set.dart';
+import 'package:niman/src/search/query/query_parser.dart';
+import 'package:niman/src/search/query/search_order.dart';
+import 'package:niman/src/search/query/search_query.dart';
 import 'package:niman/src/search/replace.dart';
 import 'package:niman/src/search/search_repo.dart';
+import 'package:niman/src/search/vocab/suggestion.dart';
 import 'package:niman/src/ui/search_request.dart';
 import 'package:niman/src/ui/search_screen.dart';
 import 'package:niman/src/ui/strings.dart';
@@ -398,7 +404,8 @@ void main() {
     await tester.enterText(find.byKey(const Key('search-query')), 'en');
     await tester.pump(const Duration(milliseconds: 200));
     await tester.pump();
-    expect(source.queries, ['"en"*']);
+    // The word search found nothing, so the same words ran inside words.
+    expect(source.queries, ['"en"*', 'en']);
     expect(find.text('Type at least 2 characters'), findsNothing);
   });
 
@@ -1142,12 +1149,16 @@ void main() {
   });
 
   // #1044
-  testWidgets('a word hit keeps its height while its excerpt loads', (
+  testWidgets('a word hit keeps its height while its passage loads', (
     tester,
   ) async {
     source.hits = [_hit('a.md')];
-    source.excerpts['a.md'] = 'one <mark>xy</mark> two';
-    final gate = source.excerptGates['a.md'] = Completer<void>();
+    source.passageSets['a.md'] = const PassageSet(
+      passages: ['one <mark>xy</mark> two'],
+      count: 1,
+      atLeast: false,
+    );
+    final gate = source.passageGates['a.md'] = Completer<void>();
     await tester.pumpWidget(buildApp(source));
     await tester.enterText(find.byKey(const Key('search-query')), 'xy');
     await settle(tester);
@@ -1180,12 +1191,14 @@ final class _SlowSource implements SearchSource {
 
   @override
   Future<List<SearchHit>> search(
-    String? query, {
+    SearchQuery query, {
     required int? id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
+    SearchHit? after,
   }) {
     started++;
-    final queryAtStart = query;
+    final queryAtStart = query.text.trim();
     return Future<List<SearchHit>>.delayed(
       Duration.zero,
       () => id == null || isCurrent(id)
@@ -1200,12 +1213,20 @@ final class _SlowSource implements SearchSource {
   }
 
   @override
+  Future<int?> count(SearchQuery query, {required int? id}) async => 0;
+
+  @override
+  Future<Set<String>> fieldKeys() async => const {};
+
+  @override
   Future<List<SearchHit>> searchContains(
     String pattern, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
+    SearchQuery? within,
   }) {
-    return search(pattern, id: id, limit: limit);
+    return search(parseQuery(pattern), id: id, limit: limit);
   }
 
   @override
@@ -1213,6 +1234,8 @@ final class _SlowSource implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
+    SearchQuery? within,
   }) async* {
     final hits = await searchContains(pattern, id: id, limit: limit);
     yield ContainsProgress(
@@ -1224,7 +1247,27 @@ final class _SlowSource implements SearchSource {
   }
 
   @override
-  Future<String> excerpt(SearchHit hit, String userText) async => '';
+  Future<PassageSet?> passages(
+    SearchHit hit,
+    List<PassageNeedle> needles,
+  ) async => null;
+
+  @override
+  Stream<void> get changes => const Stream<void>.empty();
+
+  @override
+  Stream<ContainsProgress> searchInsideWords(
+    SearchQuery query, {
+    required int id,
+    int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
+  }) => Stream.value(
+    const ContainsProgress(hits: [], scanned: 0, total: 0, done: true),
+  );
+
+  @override
+  Future<List<Suggestion>> suggest(String word, {bool prefix = false}) async =>
+      const [];
 }
 
 /// A source whose queries stay pending until [complete] — for the
@@ -1247,9 +1290,11 @@ final class _HangingSource implements SearchSource {
 
   @override
   Future<List<SearchHit>> search(
-    String? query, {
+    SearchQuery query, {
     required int? id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
+    SearchHit? after,
   }) async {
     started++;
     await _gate.future;
@@ -1258,12 +1303,20 @@ final class _HangingSource implements SearchSource {
   }
 
   @override
+  Future<int?> count(SearchQuery query, {required int? id}) async => 0;
+
+  @override
+  Future<Set<String>> fieldKeys() async => const {};
+
+  @override
   Future<List<SearchHit>> searchContains(
     String pattern, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
+    SearchQuery? within,
   }) {
-    return search(pattern, id: id, limit: limit);
+    return search(parseQuery(pattern), id: id, limit: limit);
   }
 
   @override
@@ -1271,6 +1324,8 @@ final class _HangingSource implements SearchSource {
     String pattern, {
     required int id,
     int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
+    SearchQuery? within,
   }) async* {
     final hits = await searchContains(pattern, id: id, limit: limit);
     yield ContainsProgress(
@@ -1282,5 +1337,25 @@ final class _HangingSource implements SearchSource {
   }
 
   @override
-  Future<String> excerpt(SearchHit hit, String userText) async => '';
+  Future<PassageSet?> passages(
+    SearchHit hit,
+    List<PassageNeedle> needles,
+  ) async => null;
+
+  @override
+  Stream<void> get changes => const Stream<void>.empty();
+
+  @override
+  Stream<ContainsProgress> searchInsideWords(
+    SearchQuery query, {
+    required int id,
+    int limit = 200,
+    SearchOrder order = SearchOrder.relevance,
+  }) => Stream.value(
+    const ContainsProgress(hits: [], scanned: 0, total: 0, done: true),
+  );
+
+  @override
+  Future<List<Suggestion>> suggest(String word, {bool prefix = false}) async =>
+      const [];
 }

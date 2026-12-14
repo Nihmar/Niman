@@ -48,8 +48,8 @@ the tiles use the width.
 - **Top tags** — the twelve tags used most; a tap shows a tag's notes.
 - **Random note** — a note picked at random, to read again; ↻ picks
   another.
-- **Saved search** — a query of its own and its first results: words, or
-  `key = value` as in [search](search.md).
+- **Saved search** — a query of its own and its first results: the words
+  and filters of [search](search.md), `#work status:draft` as much as `budget`.
 - **Study** — the flashcard decks with cards to study today, the most
   cards first, and the day's due and new cards over them; a row opens its
   deck, **Study** reviews the first. With nothing due it says so.

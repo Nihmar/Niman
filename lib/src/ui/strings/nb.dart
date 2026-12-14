@@ -1063,14 +1063,82 @@ final class NorwegianStrings extends Strings {
   String get searchModeContains => 'Inneholder';
   @override
   String get searchEmptyHint =>
-      'Skriv for å søke i biblioteket, eller nøkkel = verdi for å filtrere '
-      'på frontmatter';
+      'Skriv for å søke i biblioteket. Legg til filtre som #tag, in:mappe '
+      'eller status:draft; knappen ? viser syntaksen';
   @override
   String get searchTooShortHint => 'Skriv minst 2 tegn';
   @override
   String get searchNoMatches => 'Ingen treff';
   @override
   String get searchLoadMore => 'Vis mer';
+  @override
+  String get searchFiltersTooltip => 'Filtre';
+  @override
+  String get searchFilterTag => 'Tag';
+  @override
+  String get searchFilterFolder => 'Mappe';
+  @override
+  String get searchFilterModifiedSince => 'Endret siden';
+  @override
+  String get searchFilterModifiedBefore => 'Endret før';
+  @override
+  String get searchFilterCreatedSince => 'Opprettet siden';
+  @override
+  String get searchFilterCreatedBefore => 'Opprettet før';
+  @override
+  String get searchFilterHasLinks => 'Har lenker';
+  @override
+  String get searchFilterType => 'Notattype';
+  @override
+  String get searchFilterLinksTo => 'Lenker til';
+  @override
+  String get searchOrderRelevance => 'Relevans';
+  @override
+  String get searchHelpTitle => 'Søkesyntaks';
+  @override
+  String get searchHelpWords =>
+      'Begge ordene; det siste også som begynnelsen på et ord';
+  @override
+  String get searchHelpPhrase => 'Den nøyaktige frasen';
+  @override
+  String get searchHelpNot => 'Uten ordet';
+  @override
+  String get searchHelpOr => 'Det ene eller det andre (OR med store bokstaver)';
+  @override
+  String get searchHelpTag => 'Har taggen';
+  @override
+  String get searchHelpField =>
+      'Frontmatter-felt (status = draft fungerer også)';
+  @override
+  String get searchHelpFolder => 'I mappen';
+  @override
+  String get searchHelpDates =>
+      'Endret eller opprettet: et år, en måned eller en dag, med > < >= <=';
+  @override
+  String get searchHelpLinks => 'Har en lenke til et annet notat';
+  @override
+  String get searchHelpType => 'Notater av den typen';
+  @override
+  String get searchHelpLinksTo => 'Notater som lenker til notatet';
+  @override
+  String get searchHelpNotes =>
+      'OR forbinder to ord eller to filtre; mellom et ord og et filter er det '
+      'bare ordet OR. has:task finnes ikke ennå: indeksen kjenner ikke '
+      'oppgaver.';
+  @override
+  String get searchInFolderAction => 'Søk i denne mappen';
+  @override
+  String get searchRecentTitle => 'Siste søk';
+  @override
+  String get searchSavedTitle => 'Lagrede søk';
+  @override
+  String get searchRemoveRecent => 'Fjern fra siste søk';
+  @override
+  String get searchSaveQuery => 'Lagre dette søket';
+  @override
+  String get searchUnsaveQuery => 'Fjern fra lagrede søk';
+  @override
+  String get searchSavedMoveToTop => 'Flytt til toppen';
   @override
   String get searchStop => 'Stopp';
   @override
@@ -1083,6 +1151,23 @@ final class NorwegianStrings extends Strings {
   String searchTasksAndEvents(int count) => 'Oppgaver og hendelser · $count';
   @override
   String searchNotes(int count) => 'Notater · $count';
+  @override
+  String searchMatches(int count) => '$count treff';
+  @override
+  String searchMatchesAtLeast(int count) => '$count+ treff';
+  @override
+  String get searchMatchesFurther => 'Treff lenger ned';
+  @override
+  String get searchLookingInIndex => 'Søker i indeksens ord…';
+  @override
+  String get searchInsideWords =>
+      'Fant ingen hele ord — viser treff inne i ord';
+  @override
+  String get searchNoWholeWords => 'Fant ingen hele ord';
+  @override
+  String get searchInsideWordsScan => 'Søk inne i ord (leser alle notater)';
+  @override
+  String searchDidYouMean(String text) => 'Mente du $text?';
   @override
   String searchGoal(String scope) => 'Mål: $scope';
 
