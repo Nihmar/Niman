@@ -90,8 +90,9 @@ final class BookQueue {
   /// The files that were busy, and when they may be tried again.
   final Map<int, DateTime> _busy = {};
 
-  /// When the shelf was last compared.
+  /// When the shelf was last compared, and how long that took.
   DateTime? _compared;
+  Duration _took = Duration.zero;
 
   /// Whether nothing is being read and nothing is scheduled.
   bool get isIdle => _loop == null && _timer == null;
@@ -157,20 +158,25 @@ final class BookQueue {
   /// the queue was stopped meanwhile.
   Future<bool> _compare() async {
     final last = _compared;
-    if (last != null && _now().difference(last) < settle) {
+    // Paced by what the last comparison cost, as the library's own walks are:
+    // listing the shelf reads the index's rows, 0.3 s at a million notes.
+    final gap = _took * 10 > settle ? _took * 10 : settle;
+    if (last != null && _now().difference(last) < gap) {
       // Compared a moment ago: the change is looked at when that moment is
       // over, not before each file.
-      _timer ??= Timer(settle, () {
+      _timer ??= Timer(gap, () {
         _timer = null;
         _kick();
       });
       return true;
     }
     _dirty = false;
+    final clock = Stopwatch()..start();
     final files = await shelf();
     if (_stopped) return false;
     final change = await store.reconcile(files, library: languages());
     _compared = _now();
+    _took = clock.elapsed;
     if (change.any) {
       _log.info(
         'shelf: ${change.added} new, ${change.changed} changed, '
